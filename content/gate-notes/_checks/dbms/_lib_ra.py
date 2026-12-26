@@ -327,6 +327,9 @@ def of_figure(tables_):
         if isinstance(g, dict) and "rows" in g:
             out[name] = ([c.rstrip("*") for c in g["cols"].split()], [tuple(r) for r in g["rows"]])
             continue
+        if isinstance(g, dict) and "ask" in g:
+            out[name] = rel(g["ask"])
+            continue
         g = {"of": g} if isinstance(g, str) else g
         cols, rows = COLLEGE[g["of"]]
         want = g["cols"].split() if g.get("cols") else cols

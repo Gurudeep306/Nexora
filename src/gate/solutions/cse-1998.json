@@ -1903,7 +1903,8 @@
       "pitfalls": [
         "Strictly the join has 4 columns (A, B, C, D) with A = C and B = D; the intended answer identifies it with the intersection."
       ],
-      "verification": "Example: $R_1=\\{(1,2),(3,4)\\}$, $R_2=\\{(3,4),(5,6)\\}$ → join gives only $(3,4,3,4)$ ≡ $(3,4)=R_1\\cap R_2$."
+      "verification": "Example: $R_1=\\{(1,2),(3,4)\\}$, $R_2=\\{(3,4),(5,6)\\}$ → join gives only $(3,4,3,4)$ ≡ $(3,4)=R_1\\cap R_2$.",
+      "shortcut": "The test compares **every** column of $R_1$ with a column of $R_2$. A row meets a partner only if the same row stands on the other side. That is $\\cap$, option **D**.\n\n- **Works when:** all columns are compared with $=$ and joined by $\\wedge$.\n- **Fails when:** one column is left out of the test, or somebody asks for the exact columns: the join has $A, B, C, D$, and needs $\\pi_{A, B}$ to be $R_1 \\cap R_2$ exactly."
     },
     "cse-1998-a-34": {
       "approach": "3NF is the standard target in practical relational design: it removes partial and transitive dependencies while always allowing a lossless, dependency-preserving decomposition.",

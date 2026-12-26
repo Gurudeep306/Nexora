@@ -219,5 +219,191 @@
       "rule-laws"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-02-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "$r$ and $s$ are union compatible. $r$ has 40 tuples, $s$ has 25 and $r \\cup s$ has 50. How many tuples has $r - (r - s)$?",
+    "answer": 15,
+    "solution": [
+      "$r - (r - s)$ is $r \\cap s$.",
+      "$|r \\cap s| = |r| + |s| - |r \\cup s| = 40 + 25 - 50 = 15$."
+    ],
+    "concept": "Two differences are an intersection, and its size is what the union has too few.",
+    "common_wrong": [
+      {
+        "answer": 25,
+        "why": "That is $|r - s| = 40 - 15$, the inner bracket."
+      },
+      {
+        "answer": 10,
+        "why": "This is $|s - r|$, the rows that only $s$ has."
+      }
+    ],
+    "blocks": [
+      "rule-set-sizes",
+      "rule-intersection"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-02-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$r$ and $s$ are union compatible. Which expressions are equal to $r \\cap s$ for all $r$ and $s$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$s - (s - r)$"
+      },
+      {
+        "l": "B",
+        "t": "$(r \\cup s) - (r - s)$"
+      },
+      {
+        "l": "C",
+        "t": "$(r \\cup s) - ((r - s) \\cup (s - r))$"
+      },
+      {
+        "l": "D",
+        "t": "$r - (s - r)$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "Call the areas $a$ (only $r$), $b$ (both), $c$ (only $s$).",
+      "A: $\\{b, c\\}$ without $c$ is $b$. C: $\\{a, b, c\\}$ without $\\{a, c\\}$ is $b$.",
+      "B: $\\{a, b, c\\}$ without $a$ is $\\{b, c\\}$, which is $s$.",
+      "D: $\\{a, b\\}$ without $c$ is $\\{a, b\\}$, which is $r$."
+    ],
+    "concept": "Write each expression as a choice of three areas and compare.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "B wipes only one side and gives $s$."
+      },
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "In D nothing is taken away: $s - r$ has no row of $r$."
+      }
+    ],
+    "blocks": [
+      "trick-three-areas",
+      "trick-only-then-not"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-02-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$examinee(regno, name)$ with key $regno$ holds 6 rows: three with the name Asha, two with Ravi and one with Nisha. How many tuples has $\\sigma_{e_1.name = e_2.name \\wedge e_1.regno \\ne e_2.regno}(\\rho_{e_1}(examinee) \\times \\rho_{e_2}(examinee))$?",
+    "answer": 8,
+    "solution": [
+      "Three rows called Asha: each has 2 partners, so $3 \\times 2 = 6$ pairs.",
+      "Two rows called Ravi: $2 \\times 1 = 2$ pairs.",
+      "Nisha has only herself: 0 pairs. Together 8."
+    ],
+    "concept": "A name that stands $n$ times makes $n(n - 1)$ pairs with ≠.",
+    "common_wrong": [
+      {
+        "answer": 14,
+        "why": "$9 + 4 + 1$ also counts each row with itself."
+      },
+      {
+        "answer": 4,
+        "why": "That is the number with $e_1.regno < e_2.regno$, where each pair stands once."
+      }
+    ],
+    "blocks": [
+      "rule-self-pair",
+      "trick-two-tests"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-02-q04",
+    "type": "NAT",
+    "marks": 1,
+    "text": "$Bought(customer, item)$ has the key $\\{customer, item\\}$. Only selection, projection, cross product and rename are allowed. What is the smallest number of cross products in a query for the customers who bought at least 4 different items?",
+    "answer": 3,
+    "solution": [
+      "Four different rows of one customer must be seen at the same time, so 4 copies of the table.",
+      "Four tables are put together with 3 products.",
+      "With 2 products an answer row rests on at most 3 rows, and it would stay when the fourth item is deleted."
+    ],
+    "concept": "k copies have k − 1 products between them.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "The number of copies, not of the signs between them."
+      },
+      {
+        "answer": 1,
+        "why": "One product can compare two items, never four."
+      }
+    ],
+    "blocks": [
+      "rule-at-least-k",
+      "trick-fingers"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-02-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$Person(pid, city)$ has the key $pid$ and no NULLs. What does the query $\\pi_{p_1.city}(\\sigma_{F}(\\rho_{p_1}(Person) \\times \\rho_{p_2}(Person) \\times \\rho_{p_3}(Person)))$ return, where $F$ is $p_1.city = p_2.city \\wedge p_2.city = p_3.city \\wedge p_1.pid \\ne p_2.pid \\wedge p_2.pid \\ne p_3.pid$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Cities with at least 3 persons"
+      },
+      {
+        "l": "B",
+        "t": "Cities with at least 2 persons"
+      },
+      {
+        "l": "C",
+        "t": "Cities with exactly 2 persons"
+      },
+      {
+        "l": "D",
+        "t": "Every city in the table"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "$F$ does not ask for $p_1.pid \\ne p_3.pid$.",
+      "In a city with persons 1 and 2 take $p_1 = 1$, $p_2 = 2$, $p_3 = 1$. All tests pass.",
+      "In a city with one person $p_1.pid \\ne p_2.pid$ fails. So exactly the cities with 2 or more are returned."
+    ],
+    "concept": "≠ does not pass from hand to hand: the first and the third may be equal.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The test between $p_1$ and $p_3$ is missing."
+      },
+      {
+        "answer": "C",
+        "why": "A city with 3 persons passes as well."
+      }
+    ],
+    "blocks": [
+      "trick-chain-less"
+    ],
+    "source": "nexora"
   }
 ]

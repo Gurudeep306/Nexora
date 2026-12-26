@@ -1,0 +1,21 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "At least two, but not three",
+  "data": {
+    "tables": {
+      "two": {
+        "ask": "π[a.course_id](ρ[a](enrolled) ⋈[a.course_id = b.course_id ∧ a.roll < b.roll] ρ[b](enrolled))"
+      },
+      "three": {
+        "ask": "π[a.course_id](ρ[a](enrolled) ⋈[a.course_id = b.course_id ∧ a.roll < b.roll] ρ[b](enrolled) ⋈[b.course_id = c.course_id ∧ b.roll < c.roll] ρ[c](enrolled))"
+      }
+    },
+    "ask": [
+      {
+        "name": "exactly two",
+        "expr": "two − three"
+      }
+    ]
+  }
+}

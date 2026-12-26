@@ -5109,7 +5109,7 @@
           "reason": "Four products are never needed here; the minimum is 2."
         }
       ],
-      "shortcut": "\"At least $k$\" with only $\\sigma, \\pi, \\times, \\rho$ needs $k$ copies of the relation, i.e. $k - 1$ cross products; here $k = 3$.",
+      "shortcut": "Three persons need three fingers in $Person$, so three copies and **2** signs $\\times$. Answer **B**.\n\n- **Works when:** only $\\sigma$, $\\pi$, $\\rho$ and $\\times$ are allowed, and city stands in the same table.\n- **Fails when:** a counting operator is allowed: then no product is needed. If the city’s name stood in a second table, one more product would be.",
       "pitfalls": [
         "Forgetting the pairwise $pid$ inequalities — without them one person can be matched with himself and every city qualifies.",
         "Counting the copies (3) instead of the products (2)."

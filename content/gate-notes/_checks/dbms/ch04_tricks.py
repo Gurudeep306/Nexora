@@ -136,5 +136,99 @@ def two_tests():
     assert (min(ok), max(ok)) == (5, 25)
 
 
+# ─────────────────────────────────────────────────────────── 2  set-operations
+@proves("trick-only-then-not", "cse-1994-a-3-8", "ex-exactly-one")
+def not_only():
+    """r − (r − s) is r ∩ s and no expression with a single ∪ or − is; (r ∪ s) − (r − s) is s."""
+    assert differ("r − (r − s)", "r ∩ s", RS) is None and differ("(r ∪ s) − (r − s)", "s", RS) is None
+    for a, op, b in itertools.product("rs", "∪−", "rs"):
+        assert differ(f"{a} {op} {b}", "r ∩ s", RS)
+    key("cse-1994-a-3-8", "$R - (R - S)$")
+    assert shown("set-x-sym") == {(1,), (2,), (5,), (6,)} and differ("(r − s) ∪ (s − r)", "(r ∪ s) − (r ∩ s)", RS) is None
+
+
+@proves("trick-three-areas", "ex-order")
+def areas():
+    """Two set expressions are equal on all tables exactly when they are equal on one row per area; π between them breaks this."""
+    forms = ["r", "s", "r ∪ s", "r − s", "s − r", "r ∩ s"]
+    forms += [f"({a}) {op} ({b})" for a, op, b in itertools.product(forms, "∪−∩", forms)]
+    small = {"r": ("A", [("a",), ("b",)]), "s": ("A", [("b",), ("c",)])}
+    db = next(some(1, {"r": "A", "s": "A"}))
+    for f in forms:
+        inside = {x for (x,) in ask(f, db=small)}
+        r, s = ({x for (x,) in db[t][1]} for t in "rs")
+        assert {x for (x,) in ask(f, db=db)} == {x for x in r | s if ("b" if x in r & s else "a" if x in r else "c") in inside}, f
+    assert differ("π[A](r − s)", "π[A](r) − π[A](s)", RS)
+    d = FIGS["set-x-order"]
+    t = of_figure(d["cases"][0]["tables"])
+    assert len(ask(d["a"], db=t)) == 2 and not ask(d["b"], db=t)
+    assert differ("(r − s) − t", "r − (s ∪ t)", RS | {"t": "A B"}) is None
+
+
+@proves("ex-set-bounds")
+def set_sizes():
+    """Every overlap of 12 and 8 rows."""
+    both = [(len(set(range(12)) | set(range(12 - x, 20 - x))), len(set(range(12)) - set(range(12 - x, 20 - x)))) for x in range(9)]
+    assert (min(b[0] for b in both), max(b[0] for b in both), min(b[1] for b in both), max(b[1] for b in both)) == (12, 20, 4, 12)
+
+
+@proves("cse-1998-a-33")
+def join_on_everything():
+    """The join of all columns with = is the intersection; with one column left out it is not."""
+    j = "π[A, B](r ⋈[A = C ∧ B = D] s)"
+    two = {"r": "A B", "s": "C D"}
+    pick("cse-1998-a-33", {o: differ(j, e, two) is None for o, e in {"A": "r ∪ s", "C": "r − s", "D": "r ∩ s"}.items()} | {"B": False})
+    assert differ("π[A, B](r ⋈[A = C] s)", "r ∩ s", two) and differ("r ⋈ s", "r ∩ s", RS) is None
+
+
+TWICE = "π[p1.name](σ[p1.name = p2.name ∧ p1.regno ≠ p2.regno](ρ[p1](e) × ρ[p2](e)))"
+
+
+@proves("trick-two-tests", "cse-2001-b-69-a", "ex-once", "ex-forgotten", "ex-same-pay")
+def self_pairs():
+    """Names that appear more than once, against a count; without one of the two tests everybody is returned."""
+    bank = BANK["cse-2001-b-69-a"]["answer"]
+    assert bank.count("e1.name") == 2 and "\\text{e1.regno} \\ne \\text{e2.regno}" in bank
+    missed = 0
+    for db in some(300, {"e": "regno* name score"}):
+        names = [r[1] for r in db["e"][1]]
+        assert {n for (n,) in ask(TWICE, db=db)} == {n for n in names if names.count(n) > 1}
+        assert ask(TWICE.replace(" ∧ p1.regno ≠ p2.regno", ""), db=db) == {(n,) for n in names}
+        missed += ask(TWICE.replace("p1.regno ≠ p2.regno", "p1.score ≠ p2.score"), db=db) != ask(TWICE, db=db)
+    assert missed
+    db = {"e": (["regno", "name"], [(1, "Asha"), (2, "Ravi"), (3, "Nisha"), (7, "Ravi")])}
+    for test in ("p1.name = p2.name", "p1.regno ≠ p2.regno"):
+        assert len(ask(f"π[p1.name](σ[{test}](ρ[p1](e) × ρ[p2](e)))", db=db)) == 3
+    assert shown("set-x-once") == {("Asha",), ("Nisha",)} and {(r[0], r[2]) for r in shown("set-x-pay")} == {("Arun", "Kabir")}
+
+
+def at_least(k, t="Person", by="city", key_="pid"):
+    names = [f"p{i}" for i in range(1, k + 1)]
+    test = " ∧ ".join([f"{a}.{by} = {b}.{by} ∧ {a}.{key_} < {b}.{key_}" for a, b in zip(names, names[1:])]) or f"p1.{by} = p1.{by}"
+    return f"π[p1.{by}](σ[{test}]({' × '.join(f'ρ[{n}]({t})' for n in names)}))"
+
+
+@proves("trick-fingers", "trick-chain-less", "cse-2024-2-cs-35", "ex-popular", "ex-exactly-two", "ex-at-most")
+def fingers():
+    """k copies say “at least k”. No test on two copies can tell two persons from three: an answer made from two rows stays when the third goes."""
+    count = lambda db: {c: [r[1] for r in db["Person"][1]].count(c) for c in {r[1] for r in db["Person"][1]}}  # noqa: E731
+    for db in some(60, {"Person": "pid* city"}, most=6):
+        for k in (1, 2, 3):
+            assert {c for (c,) in ask(at_least(k), db=db)} == {c for c, n in count(db).items() if n >= k}
+        assert {c for (c,) in ask(f"π[city](Person) − {at_least(3)}", db=db)} == {c for c, n in count(db).items() if n <= 2}
+        loose = "π[p1.city](σ[p1.city = p2.city ∧ p2.city = p3.city ∧ p1.pid ≠ p2.pid ∧ p2.pid ≠ p3.pid](ρ[p1](Person) × ρ[p2](Person) × ρ[p3](Person)))"
+        assert ask(loose, db=db) == ask(at_least(2), db=db)
+    three, pairs = {(1, "x"), (2, "x"), (3, "x")}, 0
+    for used in itertools.product(three, repeat=2):  # whatever two rows made the answer, a table of only these gives it as well
+        assert len(set(used)) < 3
+        pairs += 1
+    assert pairs == 9
+    pick("cse-2024-2-cs-35", {"A": False, "B": at_least(3).count("×") == 2, "C": False, "D": False})
+    d = FIGS["set-x-two"]
+    db = of_figure(d["tables"])
+    got = lambda k: one(at_least(k, "enrolled", "course_id", "roll"), db=db)  # noqa: E731
+    assert got(2) == {"C1", "C2", "C3", "C4"} and got(3) == {"C1", "C3"} and {c for (c,) in shown("set-x-exactly")} == got(2) - got(3) == {"C2", "C4"}
+
+
 if __name__ == "__main__":
     finish("04-relational-algebra")

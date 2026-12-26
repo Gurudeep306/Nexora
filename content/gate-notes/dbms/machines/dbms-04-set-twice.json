@@ -1,0 +1,30 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "Take away what is only here",
+  "hint": "Then the other way to the same rows.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "databases": {
+        "ask": "π[roll, name](σ[course_id = 'C1'](student ⋈ enrolled))"
+      },
+      "circuits": {
+        "ask": "π[roll, name](σ[course_id = 'C4'](student ⋈ enrolled))"
+      }
+    },
+    "label": "Written with",
+    "ask": [
+      {
+        "name": "two −",
+        "expr": "databases − (databases − circuits)",
+        "end": "That is ∩."
+      },
+      {
+        "name": "one join",
+        "expr": "databases ⋈ circuits",
+        "end": "All columns are compared, so only rows that are in both can meet."
+      }
+    ]
+  }
+}

@@ -16,4 +16,15 @@ RS = {"r": "A B", "s": "A B"}
 answer("nx-dbms-04-01-q05", choices(**{o: differ(a, b, RS) is None for o, (a, b) in {
     "A": ("π[A](r ∪ s)", "π[A](r) ∪ π[A](s)"), "B": ("π[A](r − s)", "π[A](r) − π[A](s)"), "C": ("σ[A = 1](r − s)", "σ[A = 1](r) − σ[A = 1](s)"), "D": ("σ[A = 1 ∨ B = 1](r)", "σ[A = 1](r) ∪ σ[B = 1](r)")}.items()}))
 
+# ── set-operations ──────────────────────────────────────────────────────────
+r, s = set(range(40)), set(range(25, 50))
+assert (len(r), len(s), len(r | s)) == (40, 25, 50)
+answer("nx-dbms-04-02-q01", len(r - (r - s)))
+answer("nx-dbms-04-02-q02", choices(**{o: differ(e, "r ∩ s", RS) is None for o, e in {"A": "s − (s − r)", "B": "(r ∪ s) − (r − s)", "C": "(r ∪ s) − ((r − s) ∪ (s − r))", "D": "r − (s − r)"}.items()}))
+answer("nx-dbms-04-02-q03", len(ask("ρ[e1](e) ⋈[e1.name = e2.name ∧ e1.regno ≠ e2.regno] ρ[e2](e)", e=("regno name", list(enumerate(["Asha"] * 3 + ["Ravi"] * 2 + ["Nisha"]))))))
+answer("nx-dbms-04-02-q04", 4 - 1)  # why k copies are needed: ch04_tricks.py, fingers
+LOOSE = "π[p1.city](σ[p1.city = p2.city ∧ p2.city = p3.city ∧ p1.pid ≠ p2.pid ∧ p2.pid ≠ p3.pid](ρ[p1](P) × ρ[p2](P) × ρ[p3](P)))"
+assert {c: (c,) in ask(LOOSE, P=("pid city", [(i, n) for i, n in enumerate("abbccc")])) for c in "abc"} == {"a": False, "b": True, "c": True}
+answer("nx-dbms-04-02-q05", "B")
+
 all_answered("nx-dbms-04-")

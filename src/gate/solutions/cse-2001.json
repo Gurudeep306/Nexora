@@ -5764,7 +5764,8 @@
       "pitfalls": [
         "Omitting $e1.regno \\ne e2.regno$: every tuple matches itself, so every name would be returned."
       ],
-      "verification": "With tuples (1, Ann), (2, Ann), (3, Bob): only the pairs (1,2) and (2,1) survive, giving {Ann}."
+      "verification": "With tuples (1, Ann), (2, Ann), (3, Bob): only the pairs (1,2) and (2,1) survive, giving {Ann}.",
+      "shortcut": "Two readers in one table: $\\rho_{e_1}$ and $\\rho_{e_2}$. One test for what is the same ($name$), one for “not the same row” ($regno$, the key). Then $\\pi_{e_1.name}$ strikes the copies.\n\n- **Works when:** the two rows can be told apart by a key.\n- **Fails when:** the second test is on $score$. Two namesakes with the same score would be missed."
     },
     "cse-2001-b-69-b": {
       "approach": "Compare each score with a scalar subquery that computes the overall average.",

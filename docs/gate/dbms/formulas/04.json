@@ -18,5 +18,35 @@
     "lesson": "select-project",
     "derive": "fig-sel-swap",
     "example": "ex-swap"
+  },
+  {
+    "id": "intersection-from-difference",
+    "name": "Intersection with two differences",
+    "tex": "r \\cap s = r - (r - s) = s - (s - r)",
+    "when": "r and s have the same shape",
+    "wrong": "(r ∪ s) − (r − s), which is s",
+    "lesson": "set-operations",
+    "derive": "fig-set-twice",
+    "example": "ex-both-lists"
+  },
+  {
+    "id": "set-sizes",
+    "name": "Sizes of union and difference",
+    "tex": "|r \\cup s| = |r| + |s| - |r \\cap s| \\qquad |r - s| = |r| - |r \\cap s|",
+    "when": "r and s have the same shape",
+    "wrong": "|r − s| = |r| − |s|: rows of s that are not in r take nothing away",
+    "lesson": "set-operations",
+    "derive": "fig-set-walk",
+    "example": "ex-set-bounds"
+  },
+  {
+    "id": "at-least-k",
+    "name": "Products for “at least k”",
+    "tex": "k \\text{ copies of the table} \\;\\Rightarrow\\; k - 1 \\text{ products}",
+    "when": "only σ, π, ρ and × are allowed and all rows stand in one table",
+    "wrong": "giving the number of copies instead of the products between them",
+    "lesson": "set-operations",
+    "derive": "fig-set-fingers",
+    "example": "ex-two-courses"
   }
 ]

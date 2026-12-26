@@ -75,6 +75,35 @@ export const pictures = {
       return L.done()
     },
   }),
+  /** k copies of a table are k fingers: can they stand on k different rows of one group? */
+  atleast: view<{ tables: Tables; table: string; key: string; by: string; one: string; many: string; most?: number; k?: number }>({
+    controls: (d) => [{ kind: 'number', key: 'k', label: 'Copies', min: 1, max: d.most ?? 4, value: d.k ?? 3 }],
+    make: (d, input) => {
+      const k = Number(input.k)
+      const { db: base, marks } = load(d.tables)
+      const t = base[d.table]
+      const by = find(t.cols, d.by)
+      const names = Array.from({ length: k }, (_, i) => `p${i + 1}`)
+      const link = (i: number) => `${names[i - 1]}.${d.by} = ${names[i]}.${d.by} ∧ ${names[i - 1]}.${d.key} < ${names[i]}.${d.key}`
+      const expr = k === 1 ? `π[${d.by}](${d.table})` : `π[p1.${d.by}](${names.map((x, i) => `${i ? ` ⋈[${link(i)}] ` : ''}ρ[${x}](${d.table})`).join('')})`
+      const answer = run(parse(expr), base).out.rows.map((r) => r.cells[0])
+      const groups = [...new Set(t.rows.map((r) => r.cells[by]))].filter((g) => g !== null)
+      const n = db(`At least ${k}`)
+      const at = (tones: Record<string, Tone>, got: Value[], now?: Value): AnyPanel[] => [
+        { id: 'rows', kind: 'relations', tables: [sheet('t', d.table, t, { marks: marks[d.table], rows: tones }), { id: 'out', name: `at least ${k}`, cols: [d.by], rows: got.map((g) => ({ id: `g${text(g)}`, cells: [g], tone: g === now ? 'now' : 'done', from: g === now ? `t.${t.rows.find((r) => r.cells[by] === g)!.id}` : undefined })) }] },
+      ]
+      n.step(k === 1 ? 'One copy: one finger' : `${k} copies: ${k} fingers`, `Every copy of the table can point at one row. ${k > 1 ? `The fingers must stand on ${k} different rows of one ${d.one}.` : `With one finger you see one row, and never that there is a second.`}`, at({}, []), { result: `${k - 1} product${k === 2 ? '' : 's'}` })
+      const got: Value[] = []
+      for (const g of groups) {
+        const mine = t.rows.filter((r) => r.cells[by] === g)
+        const ok = answer.includes(g)
+        if (ok) got.push(g)
+        n.step(`${text(g)}: ${count(mine.length, 'row')}`, ok ? `${k === 1 ? 'The finger finds a place' : `${k} fingers find ${k} different rows`}: ${text(g)} is in.${mine.length > k ? ` That there are ${mine.length} is not seen.` : ''}` : `${k} fingers and only ${count(mine.length, 'row')}: ${k - mine.length === 1 ? 'one finger has' : `${k - mine.length} fingers have`} no row left.`, at(Object.fromEntries(mine.map((r, i): [string, Tone] => [r.id, i < k ? (ok ? 'now' : 'bad') : 'seen'])), got, ok ? g : undefined), { result: list(got.map(text)) || 'nothing yet' })
+      }
+      n.step(k > 1 ? `${k} copies need ${count(k - 1, 'product')}` : 'No product', `The answer has every ${d.one} with ${k} ${d.many} or more. With one copy less, a ${d.one} with ${k > 1 ? `${k - 1}` : 'none'} looks just the same as one with ${k}.`, at({}, got), { result: list(got.map(text)) || 'nothing' })
+      return n.done()
+    },
+  }),
   /** Every pair that should be there, the ones that are, and those who miss one: division without ÷. */
   missing: view<{ tables: Tables; have: string; need: string; who?: string; ask: string; end?: string }>({
     make: (d) => {

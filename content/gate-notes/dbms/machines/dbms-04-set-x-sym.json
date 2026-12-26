@@ -1,0 +1,43 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "In exactly one of the two",
+  "data": {
+    "tables": {
+      "a": {
+        "cols": "roll*",
+        "rows": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ]
+        ]
+      },
+      "b": {
+        "cols": "roll*",
+        "rows": [
+          [
+            3
+          ],
+          [
+            6
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "exactly one",
+        "expr": "(a − b) ∪ (b − a)"
+      }
+    ]
+  }
+}

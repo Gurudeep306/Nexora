@@ -13,4 +13,13 @@ assert ask("π[B](σ[C = 'x'](r))", **r) == {(5,), (7,)} and len(ask("σ[C = 'x'
 assert one("π[{}](σ[{} {} cgpa > 8](student))".format(*RIGHT), **{k: (" ".join(c), v) for k, (c, v) in of_figure(d["tables"]).items()}) == {"Nisha", "Divya"}
 for a, b in (("σ[A = 1](σ[B = 1](r))", "σ[A = 1 ∧ B = 1](r)"), ("π[A](π[A, B](r))", "π[A](r)"), ("π[A, B](σ[A > 1](r))", "σ[A > 1](π[A, B](r))"), ("σ[A > 1](r ∪ s)", "σ[A > 1](r) ∪ σ[A > 1](s)")):
     assert differ(a, b, {"r": "A B C", "s": "A B C"}) is None, (a, b)
+# ── set-operations ──────────────────────────────────────────────────────────
+r = dict(r=("A", [(1,), (2,), (3,), (5,)]), s=("A", [(3,), (6,)]))
+assert one("r − s", **r) == {1, 2, 5} and one("r − (r − s)", **r) == one("r ∩ s", **r) == {3}
+two = of_figure(FIGS["set-walk"]["tables"])
+assert [len(ask(x["expr"], db=two)) for x in FIGS["set-walk"]["ask"]] == [5, 1, 3, 1]
+db = of_figure(FIGS["set-self"]["tables"])
+assert set(db["student"][1]) == {(1, "Asha"), (2, "Ravi"), (3, "Nisha"), (7, "Ravi")} and [len(ask(x["expr"], db=db)) for x in FIGS["set-self"]["ask"]] == [2, 6, 1]
+assert one("π[a.roll](σ[a.roll = b.roll ∧ a.course_id < b.course_id](ρ[a](enrolled) × ρ[b](enrolled)))") == {1, 2, 3, 5}
+
 print("chapter 4: figures and open examples agree with the definitions")

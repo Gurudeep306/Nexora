@@ -978,7 +978,8 @@
       "pitfalls": [
         "Writing $(R\\cup S) - (R - S) - (S - R)$ — correct but uses more operators."
       ],
-      "verification": "$R=\\{1,2,3\\}$, $S=\\{2,3,4\\}$: $R-S=\\{1\\}$, $R-\\{1\\}=\\{2,3\\}=R\\cap S$ ✔"
+      "verification": "$R=\\{1,2,3\\}$, $S=\\{2,3,4\\}$: $R-S=\\{1\\}$, $R-\\{1\\}=\\{2,3\\}=R\\cap S$ ✔",
+      "shortcut": "In both means: in $R$, and not only in $R$. Only in $R$ is $R - S$, so $R \\cap S = R - (R - S)$, two operators. One operator gives $R \\cup S$, $R - S$ or $S - R$, and none of them is $\\cap$.\n\n- **Works when:** $R$ and $S$ have the same shape.\n- **Fails when:** you start with $R \\cup S$ and take $R - S$ away. That leaves all of $S$."
     },
     "cse-1994-a-3-9": {
       "approach": "Restrict the injection that witnesses countability of the set to the subset.",

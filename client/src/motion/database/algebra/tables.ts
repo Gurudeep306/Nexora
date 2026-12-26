@@ -1,13 +1,13 @@
 /* Chapters 4 and 5: the tables of a figure file, and a relation as a table of the `relations` panel. */
 import { COLLEGE, type TableName } from '../college.ts'
 import type { Column, PlanPanel, Relation, Row, Tone, Value } from '../picture.ts'
-import { colName, isUnary, kids, label, type Database, type Expr, type Rel, type Run, type Tuple } from '../rules/algebra.ts'
+import { colName, isUnary, kids, label, parse, run, type Database, type Expr, type Rel, type Run, type Tuple } from '../rules/algebra.ts'
 
 /**
- * One table of a figure: a table of the college ("student"), a part of it, or rows of its own. Columns are names between spaces.
- * An underlined column has a star: "roll* name".
+ * One table of a figure: a table of the college ("student"), a part of it, the answer of a query on the college, or rows of its own.
+ * Columns are names between spaces. An underlined column has a star: "roll* name".
  */
-export type Given = string | { of: string; cols?: string; keep?: string[] } | { cols: string; rows: Value[][] }
+export type Given = string | { ask: string } | { of: string; cols?: string; keep?: string[] } | { cols: string; rows: Value[][] }
 export interface Tables { [name: string]: Given }
 type Marks = Record<string, (Column['mark'] | undefined)[]>
 
@@ -20,6 +20,12 @@ export function load(tables: Tables): { db: Database; marks: Marks } {
       const cols = g.cols.split(' ')
       marks[name] = cols.map((c) => (c.endsWith('*') ? 'key' : undefined))
       db[name] = { cols: cols.map((c) => ({ name: c.replace('*', '') })), rows: g.rows.map((cells, i) => ({ id: String(i + 1), cells, from: [] })) }
+      continue
+    }
+    if (typeof g === 'object' && 'ask' in g) {
+      const { out } = run(parse(g.ask), load(Object.fromEntries(Object.keys(COLLEGE).map((t) => [t, t]))).db)
+      marks[name] = []
+      db[name] = { cols: out.cols.map((c) => ({ name: c.name })), rows: out.rows.map((r) => ({ id: r.id, cells: r.cells, from: [] })) }
       continue
     }
     const { of, cols, keep } = typeof g === 'string' ? { of: g, cols: undefined, keep: undefined } : g

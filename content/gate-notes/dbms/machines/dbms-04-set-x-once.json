@@ -1,0 +1,26 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "Names that stand once",
+  "data": {
+    "tables": {
+      "student": {
+        "of": "student",
+        "cols": "roll name",
+        "keep": [
+          "1",
+          "2",
+          "3",
+          "7"
+        ]
+      }
+    },
+    "tree": false,
+    "ask": [
+      {
+        "name": "once",
+        "expr": "π[name](student) − π[s1.name](ρ[s1](student) ⋈[s1.name = s2.name ∧ s1.roll ≠ s2.roll] ρ[s2](student))"
+      }
+    ]
+  }
+}
