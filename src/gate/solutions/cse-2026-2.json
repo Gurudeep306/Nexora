@@ -1548,7 +1548,7 @@
           "reason": "Gets logical ↔ relations right but swaps the other two: views are external, file organization is physical."
         }
       ],
-      "shortcut": "Physical = how it is stored (files, indexes); external = what users see (views); the remaining level, logical, is the relations.",
+      "shortcut": "Place the two ends first: files and indexes are physical (II with M), views are external (III with L). The relations are left for the logical schema (I with N). That is option C.\n\n- **Works when:** every level stands once on each side.\n- **Fails when:** you read “logical” as “what the user sees”. Users see the external schema.",
       "pitfalls": [
         "Thinking \"logical schema\" means views because views are logical constructs; views form the **external** level."
       ],

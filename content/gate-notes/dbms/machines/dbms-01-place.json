@@ -1,0 +1,40 @@
+{
+  "kind": "database",
+  "view": "intro/sort",
+  "title": "Your turn: put them on their level",
+  "data": {
+    "ask": "On which level does each of these live?",
+    "options": [
+      "external",
+      "conceptual",
+      "internal"
+    ],
+    "items": [
+      {
+        "name": "A view with name and building",
+        "is": "external",
+        "why": "it is what one kind of user sees."
+      },
+      {
+        "name": "The table student and its key",
+        "is": "conceptual",
+        "why": "it says what is stored, not how."
+      },
+      {
+        "name": "An index on roll",
+        "is": "internal",
+        "why": "it only makes finding faster. No answer changes."
+      },
+      {
+        "name": "A rule: marks from 0 to 100",
+        "is": "conceptual",
+        "why": "it is about the data itself, for all users."
+      },
+      {
+        "name": "Block 1 holds the rows 3 and 4",
+        "is": "internal",
+        "why": "it says where rows lie on the disk."
+      }
+    ]
+  }
+}

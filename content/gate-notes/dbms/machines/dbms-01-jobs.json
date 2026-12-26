@@ -1,0 +1,36 @@
+{
+  "kind": "database",
+  "view": "intro/sort",
+  "title": "Your turn: who does it?",
+  "data": {
+    "ask": "Which part does this job?",
+    "options": [
+      "optimiser",
+      "buffer manager",
+      "log",
+      "catalog"
+    ],
+    "items": [
+      {
+        "name": "Choose between two indexes",
+        "is": "optimiser",
+        "why": "a choice between ways is a plan."
+      },
+      {
+        "name": "Keep a block for the next reader",
+        "is": "buffer manager",
+        "why": "blocks in memory are its business."
+      },
+      {
+        "name": "Know the type of a column",
+        "is": "catalog",
+        "why": "data about tables is in the catalog."
+      },
+      {
+        "name": "Take back half a transfer",
+        "is": "log",
+        "why": "only the log still knows the old value."
+      }
+    ]
+  }
+}

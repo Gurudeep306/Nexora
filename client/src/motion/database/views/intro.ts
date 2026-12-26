@@ -14,6 +14,14 @@ const taken = COLLEGE.enrolled.rows.filter((r) => PICKED.includes(String(r[0])) 
 const titles = Object.fromEntries(COLLEGE.course.rows.map((r) => [String(r[0]), String(r[1])]))
 const subjects = [...new Set(taken.map((t) => t.c))].sort()
 
+/* -------------------------------------------- tables written in the data */
+
+/** `now`, `bad`, `seen` and `gone` name rows ("Asha") or cells ("Asha.city"). */
+interface Sheet { name: string; /** The same table under a new name keeps its place. */ id?: string; cols: string[]; rows: Value[][]; ids?: string[]; tone?: Tone; now?: string[]; bad?: string[]; seen?: string[]; gone?: string[]; done?: string[] }
+interface Shown { title: string; why: string; result?: string; tables: Sheet[]; arrows?: [string, string][] }
+const rowId = (t: Sheet, r: Value[], i: number) => t.ids?.[i] ?? String(r[0])
+const marks = (t: Sheet): [string, Tone][] => (['now', 'bad', 'seen', 'gone', 'done'] as const).flatMap((k) => (t[k] ?? []).map((at): [string, Tone] => [at, k]))
+
 /* ------------------------------------------------------ the three levels */
 
 const LEVELS = ['External', 'Conceptual', 'Internal'] as const
@@ -51,7 +59,7 @@ export const views: Views = {
       if (c === 'copy') {
         const [fees, marks] = [(a: string, t?: Tone) => T('fees', 'fees file', ['name', 'city', 'due'], [['Asha', a, 500], ['Omar', 'Delhi', 0]], t && { 0: cell(1, 3, t) }), (a: string, t?: Tone) => T('marks', 'marks file', ['name', 'city', 'marks'], [['Asha', a, 88], ['Omar', 'Delhi', 55]], t && { 0: cell(1, 3, t) })]
         n.step('Each program keeps its own file', 'The fee program and the marks program were written by different people. Both need the city, so both store it.', show(fees('Pune'), marks('Pune')))
-        n.step('Asha moves to Chennai', 'She tells the fee office. The clerk changes the fees file, and nobody thinks of the other one.', show(fees('Chennai', 'now'), marks('Pune')))
+        n.step('Asha moves to Chennai', 'The fee office hears of it and changes its file. Nobody thinks of the other one.', show(fees('Chennai', 'now'), marks('Pune')))
         n.step('Where does Asha live?', 'The two files disagree, and nothing shows which one is right. This is inconsistency, and the second copy is redundancy.', show(fees('Chennai', 'bad'), marks('Pune', 'bad')), { result: '2 answers to 1 question' })
         n.step('In a database', 'The city stands once, and both programs read it there. One change is enough.', show(T('fees', 'student', ['name', 'city'], [['Asha', 'Chennai'], ['Omar', 'Delhi']], { 0: cell(1, 2, 'now') })), { result: 'one fact, one place' })
         return n.done()
@@ -60,7 +68,7 @@ export const views: Views = {
         const due = 500
         const [a, b] = [200, 100]
         const at = (stored: number, x?: string, y?: string, bad?: boolean) => show(T('fees', 'fees file', ['name', 'due'], [['Asha', stored]], { 0: cell(1, 2, bad ? 'bad' : 'now') }), T('clerks', 'on the screens', ['clerk', 'has read', 'will write'], [['Meera', x ? due : '', x ?? ''], ['Arun', y ? due : '', y ?? '']]))
-        n.step(`Asha owes ${due}`, `She pays ${a} at one desk while her father pays ${b} at another.`, at(due))
+        n.step(`Asha owes ${due}`, `Asha pays ${a} at one desk while a parent pays ${b} at another.`, at(due))
         n.step('Both clerks read the file', `Both see ${due}, and both work out the new sum.`, at(due, String(due - a), String(due - b)))
         n.step(`Meera saves ${due - a}`, `${due} − ${a} = ${due - a}. So far all is well.`, at(due - a, String(due - a), String(due - b)))
         n.step(`Arun saves ${due - b}`, `This screen still held the old sum, and it writes over the new one. The payment of ${a} is lost.`, at(due - b, String(due - a), String(due - b), true), { result: `${due - b}, but right is ${due - a - b}` })
@@ -79,6 +87,42 @@ export const views: Views = {
       n.step('Marks go from 0 to 100', 'The marks program checks this. A second program, written later for retests, does not.', at(64))
       n.step('Someone types 640', 'The second program writes what it is given. The file takes everything.', at(640, 'bad'), { result: 'a false value is stored' })
       n.step('In a database', 'The rule is stored with the data, not in each program. Whoever writes, the DBMS checks it and refuses.', at(64, 'now'), { result: '640 is refused' })
+      return n.done()
+    },
+  }),
+
+  /** Three programs and their files; one shared file; then a DBMS between them. */
+  middle: view({
+    make: () => {
+      const n = db('Who looks after the data?')
+      const programs = ['Fees', 'Marks', 'Library']
+      const men = programs.map((name, i): MapNode => ({ id: name, part: 'host', name, at: [0, i] }))
+      const show = (rest: MapNode[], links: MapLink[], lit: Record<string, Tone> = {}, notes: Record<string, string> = {}): AnyPanel[] => [{ id: 'map', kind: 'map', nodes: [...men, ...rest].map((m) => ({ ...m, tone: lit[m.id], note: notes[m.id] })), links }]
+      const own = programs.map((p, i): MapNode => ({ id: `f${i}`, part: 'file', name: `${p.toLowerCase()} file`, at: [3, i] }))
+      const one: MapNode = { id: 'data', part: 'file', name: 'one file', at: [3, 1] }
+      n.step('Each program has its own file', 'Nobody planned it. Each program was written when it was needed, and it stored what it needed.', show(own, programs.map((p, i) => ({ a: p, b: `f${i}` }))))
+      n.step('The city stands three times', 'All three write to Asha, so all three store the city.', show(own, programs.map((p, i) => ({ a: p, b: `f${i}` })), { f0: 'bad', f1: 'bad', f2: 'bad' }, { f0: 'Pune', f1: 'Pune', f2: 'Pune' }), { result: '3 copies of 1 fact' })
+      n.step('One file for all', 'The copies are gone. Now three programs write into the same file, and none of them knows what the others are doing.', show([one], programs.map((p) => ({ a: p, b: 'data' })), { data: 'bad' }, { data: 'Pune' }))
+      n.step('One keeper in between', 'Only one program may touch the data: the DBMS. The others ask it, and it can check, line up and note down everything.', show([{ id: 'dbms', part: 'server', name: 'DBMS', at: [1.5, 1] }, { id: 'data', part: 'database', name: 'database', at: [3, 1] }], [...programs.map((p) => ({ a: p, b: 'dbms' })), { a: 'dbms', b: 'data' }], { dbms: 'now' }), { result: 'DBMS + database = database system' })
+      return n.done()
+    },
+  }),
+
+  /** Small tables that change from step to step, written out in the figure's data. A row is known by its first value, or by `id`. */
+  rows: view<{ steps: Shown[] }>({
+    problems: (d) => d.steps.flatMap((s) => s.tables.flatMap((t) => marks(t).filter(([at]) => !t.rows.some((r, i) => at.split('.')[0] === rowId(t, r, i)) || (at.includes('.') && !t.cols.includes(at.split('.')[1]))).map(([at]) => `“${s.title}”: ${t.name} has no ${at}`))),
+    make: (d) => {
+      const n = db('Tables that change')
+      for (const s of d.steps) {
+        const tables = s.tables.map((t): Relation => {
+          const tone = new Map(marks(t))
+          return {
+            id: t.id ?? t.name, name: t.name, cols: t.cols, tone: t.tone,
+            rows: t.rows.map((cells, i) => { const id = rowId(t, cells, i); return { id, cells, tone: tone.get(id), tones: t.cols.map((c) => tone.get(`${id}.${c}`)) } }),
+          }
+        })
+        n.step(s.title, s.why, [{ id: 'rows', kind: 'relations', tables, arrows: s.arrows?.map(([from, to]) => ({ id: `${from}>${to}`, from, to, tone: 'now' as const })) }], { result: s.result })
+      }
       return n.done()
     },
   }),

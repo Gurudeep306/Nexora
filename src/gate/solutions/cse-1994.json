@@ -628,7 +628,8 @@
       "pitfalls": [
         "Swapping the two definitions: physical = storage-level changes, logical = conceptual-schema changes."
       ],
-      "verification": "Standard textbook statement (Elmasri–Navathe, Silberschatz): physical independence is easier and more common."
+      "verification": "Standard textbook statement (Elmasri–Navathe, Silberschatz): physical independence is easier and more common.",
+      "shortcut": "Ask what the change is hidden from. A new index hides behind the tables. A changed table must be hidden from every program that knows its columns, and a deleted column cannot be hidden at all. So the logical kind is harder: False.\n\n- **Works when:** the two kinds are compared.\n- **Fails when:** you name the kind after the part that stays. Physical independence keeps the **logical** schema unchanged."
     },
     "cse-1994-a-3-12": {
       "approach": "Use $A^{-1}=\\dfrac{\\operatorname{adj}A}{\\det A}$: compute the determinant, the cofactors, transpose, divide, and check $AA^{-1}=I$.",

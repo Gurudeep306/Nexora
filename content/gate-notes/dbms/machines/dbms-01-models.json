@@ -1,0 +1,8 @@
+{
+  "kind": "database",
+  "view": "intro/models",
+  "title": "The same facts in three models",
+  "hint": "Ask both questions in each model.",
+  "wide": true,
+  "data": {}
+}

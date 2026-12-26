@@ -1,0 +1,127 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "A new field in the file",
+  "data": {
+    "steps": [
+      {
+        "title": "The program knows the places",
+        "why": "It was written for this file: the third field is the money that is due.",
+        "result": "due = 500",
+        "tables": [
+          {
+            "name": "file",
+            "cols": [
+              "f1",
+              "f2",
+              "f3"
+            ],
+            "rows": [
+              [
+                "Asha",
+                "Pune",
+                500
+              ]
+            ],
+            "ids": [
+              "r"
+            ],
+            "now": [
+              "r.f3"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Someone adds the phone",
+        "why": "The new field goes in after the name. All fields behind it move by one.",
+        "tables": [
+          {
+            "name": "file",
+            "cols": [
+              "f1",
+              "f2",
+              "f3",
+              "f4"
+            ],
+            "rows": [
+              [
+                "Asha",
+                "98450",
+                "Pune",
+                500
+              ]
+            ],
+            "ids": [
+              "r"
+            ],
+            "now": [
+              "r.f2"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The old program runs",
+        "why": "It still reads the third field, and gets a city where it wants money.",
+        "result": "due = Pune",
+        "tables": [
+          {
+            "name": "file",
+            "cols": [
+              "f1",
+              "f2",
+              "f3",
+              "f4"
+            ],
+            "rows": [
+              [
+                "Asha",
+                "98450",
+                "Pune",
+                500
+              ]
+            ],
+            "ids": [
+              "r"
+            ],
+            "bad": [
+              "r.f3"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "With a DBMS",
+        "why": "The program asks for due by its name. Where due is stored is looked up at that moment.",
+        "result": "due = 500",
+        "tables": [
+          {
+            "name": "student",
+            "cols": [
+              "name",
+              "phone",
+              "city",
+              "due"
+            ],
+            "rows": [
+              [
+                "Asha",
+                "98450",
+                "Pune",
+                500
+              ]
+            ],
+            "id": "file",
+            "ids": [
+              "r"
+            ],
+            "now": [
+              "r.due"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
