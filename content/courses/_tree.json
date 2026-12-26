@@ -2165,14 +2165,22 @@
     1756,
     344
    ],
-   "lessons": 20,
-   "pyqs": 6,
-   "written": 1,
+   "lessons": 24,
+   "pyqs": 14,
+   "written": 4,
    "size": {
-    "w": 800,
+    "w": 1074,
     "h": 350
    },
    "links": [
+    [
+     "01-why-databases",
+     "07-functional-dependencies"
+    ],
+    [
+     "07-functional-dependencies",
+     "09-storage"
+    ],
     [
      "07-functional-dependencies",
      "z2"
@@ -2182,15 +2190,49 @@
      "z3"
     ],
     [
-     "07-functional-dependencies",
-     "z5"
-    ],
-    [
      "z2",
-     "z4"
+     "14-recovery"
     ]
    ],
    "chapters": [
+    {
+     "id": "01-why-databases",
+     "title": "What a database is for",
+     "written": true,
+     "lessons": [
+      {
+       "id": "files-to-databases",
+       "title": "From files to a database",
+       "href": "/courses/dbms/files-to-databases",
+       "minutes": 30,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "three-levels",
+       "title": "Three levels and data independence",
+       "href": "/courses/dbms/three-levels",
+       "minutes": 28,
+       "pyq": [
+        "db/er"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "inside-a-dbms",
+       "title": "Inside a database system",
+       "href": "/courses/dbms/inside-a-dbms",
+       "minutes": 30
+      }
+     ],
+     "zone": 1,
+     "at": [
+      126,
+      175
+     ]
+    },
     {
      "id": "07-functional-dependencies",
      "title": "Functional dependencies",
@@ -2209,7 +2251,7 @@
      ],
      "zone": 1,
      "at": [
-      126,
+      400,
       175
      ]
     },
@@ -2251,8 +2293,8 @@
      ],
      "zone": 2,
      "at": [
-      400,
-      285
+      674,
+      175
      ]
     },
     {
@@ -2288,72 +2330,102 @@
      ],
      "zone": 3,
      "at": [
-      400,
-      175
+      674,
+      65
      ]
     },
     {
-     "id": "z4",
-     "title": "Transactions",
-     "written": false,
+     "id": "14-recovery",
+     "title": "Recovery",
+     "written": true,
      "lessons": [
       {
-       "id": "transactions",
-       "title": "Transactions",
-       "href": "/courses/dbms/skill/transactions"
+       "id": "write-ahead-log",
+       "title": "Failures and the write-ahead log",
+       "href": "/courses/dbms/write-ahead-log",
+       "minutes": 30
       },
       {
-       "id": "serializability",
-       "title": "Serializability",
-       "href": "/courses/dbms/skill/serializability"
+       "id": "undo-redo",
+       "title": "Undo and redo",
+       "href": "/courses/dbms/undo-redo",
+       "minutes": 38,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 2
       },
       {
-       "id": "recoverability",
-       "title": "Recoverable schedules",
-       "href": "/courses/dbms/skill/recoverability"
+       "id": "checkpoints",
+       "title": "Checkpoints",
+       "href": "/courses/dbms/checkpoints",
+       "minutes": 30,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 1
       },
       {
-       "id": "concurrency-control",
-       "title": "Concurrency control",
-       "href": "/courses/dbms/skill/concurrency-control"
+       "id": "aries",
+       "title": "ARIES in three passes",
+       "href": "/courses/dbms/aries",
+       "minutes": 36
       },
       {
-       "id": "recovery",
-       "title": "Logging & recovery",
-       "href": "/courses/dbms/skill/recovery"
+       "id": "backups",
+       "title": "Shadow paging, backups and disk loss",
+       "href": "/courses/dbms/backups",
+       "minutes": 30
       }
      ],
      "zone": 4,
      "at": [
-      674,
-      285
+      948,
+      175
      ]
     },
     {
-     "id": "z5",
-     "title": "Storage & indexing",
-     "written": false,
+     "id": "09-storage",
+     "title": "Storage and files",
+     "written": true,
      "lessons": [
       {
-       "id": "file-organization",
-       "title": "File organisation",
-       "href": "/courses/dbms/skill/file-organization"
+       "id": "disks-and-pages",
+       "title": "Disks, SSDs and pages",
+       "href": "/courses/dbms/disks-and-pages",
+       "minutes": 30,
+       "pyq": [
+        "db/indexing"
+       ],
+       "pyqs": 1
       },
       {
-       "id": "b-trees",
-       "title": "B-trees",
-       "href": "/courses/dbms/skill/b-trees"
+       "id": "records-in-blocks",
+       "title": "Records in blocks",
+       "href": "/courses/dbms/records-in-blocks",
+       "minutes": 30
       },
       {
-       "id": "bplus-trees",
-       "title": "B+ trees",
-       "href": "/courses/dbms/skill/bplus-trees"
+       "id": "file-organisations",
+       "title": "Heap, sorted and hashed files",
+       "href": "/courses/dbms/file-organisations",
+       "minutes": 32,
+       "pyq": [
+        "db/indexing"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "buffer-manager",
+       "title": "The buffer manager",
+       "href": "/courses/dbms/buffer-manager",
+       "minutes": 28
       }
      ],
      "zone": 5,
      "at": [
-      400,
-      65
+      674,
+      285
      ]
     }
    ]
