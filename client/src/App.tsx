@@ -421,7 +421,7 @@ const router = createBrowserRouter(
         <Route path="/gate/cbt/:paperId" element={<GateCbtPage />} />
         <Route path="/social" element={<SocialPage />} />
         <Route path="/messages" element={<MessagesPage />} />
-        <Route path="/learn/sql" element={<SqlEditorPage />} />
+        <Route path="/learn/sql-editor" element={<SqlEditorPage />} />
         <Route path="/explore" element={<ExplorePage />} />
         <Route path="/jobs" element={<JobsFeedPage />} />
         <Route path="/jobs/psu" element={<Navigate to="/jobs?kind=psu,govt" replace />} />

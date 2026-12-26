@@ -206,7 +206,7 @@ const DATA_BY_SEGMENT: Record<string, () => void> = {
 }
 
 /** A subject page (/learn/<id>[/<node>], /learn/dsa…): its tree, warmed. */
-const NOT_SUBJECTS = new Set(['system-design', 'ai-courses', 'languages'])
+const NOT_SUBJECTS = new Set(['system-design', 'ai-courses', 'languages', 'sql-editor'])
 export function prefetchSubjectRoute(to: string): void {
   const m = /^\/learn\/([a-z0-9][a-z0-9-]*)/.exec(to)
   if (!m || NOT_SUBJECTS.has(m[1])) return

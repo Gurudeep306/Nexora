@@ -56,7 +56,7 @@ export const PAGE_MODULES: { path: string; modules: string[]; frame?: Frame; gue
   { path: '^/(profile|u/[^/]+)$', modules: ['pages/ProfilePage.tsx'] },
   { path: '^/saved$', modules: ['pages/saved/SavedPageInk.tsx'] },
   { path: '^/submissions$', modules: ['pages/SubmissionsPage.tsx', 'pages/submissions/SubmissionsInk.tsx'] },
-  { path: '^/learn/sql$', modules: ['pages/learn-ink/SqlEditorPage.tsx'] },
+  { path: '^/learn/sql-editor$', modules: ['pages/learn-ink/SqlEditorPage.tsx'] },
   { path: '^/explore$', modules: ['pages/explore/ExplorePage.tsx', 'pages/explore/InkExplore.tsx'] },
   { path: '^/(settings(/.*)?|theme)$', modules: ['pages/settings/SettingsInk.tsx'] },
   { path: '^/admin(/.*)?$', modules: ['pages/AdminPage.tsx'], frame: 'admin' },

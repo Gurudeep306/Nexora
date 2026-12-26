@@ -1,5 +1,5 @@
 /*
-  The SQL editor on a page of its own (/learn/sql): a real PostgreSQL in the browser,
+  The SQL editor on a page of its own (/learn/sql-editor): a real PostgreSQL in the browser,
   three sample databases, and "How it runs" for any SELECT. `?db=` chooses the
   tables and `?q=` brings a query, so a lesson or a friend can link to one.
 */
