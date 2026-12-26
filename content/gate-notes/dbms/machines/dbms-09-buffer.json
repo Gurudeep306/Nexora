@@ -1,0 +1,21 @@
+{
+  "kind": "database",
+  "view": "storage/buffer",
+  "title": "Hit or miss?",
+  "hint": "Change who leaves. Which policy reads least here?",
+  "data": {
+    "asks": [
+      "A B C A D A B E",
+      "A B C D A B E A B C",
+      "A B* C! D E ~C F"
+    ],
+    "frames": 3,
+    "policy": "LRU",
+    "policies": [
+      "LRU",
+      "FIFO",
+      "CLOCK",
+      "MRU"
+    ]
+  }
+}

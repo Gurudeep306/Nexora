@@ -145,6 +145,37 @@ export const views: Views = {
       return d.done()
     },
   }),
+  /** Panel `disk`: the arm moves, then the platter turns the block under it. */
+  disk: view({
+    make: () => {
+      const d = db('One block of a disk')
+      const at = (head: number, away: number, tone?: 'now'): AnyPanel[] => [{ id: 'disk', kind: 'disk', tracks: 5, head, block: { track: 3, away, tone } }]
+      d.step('The arm is elsewhere', 'The head stands over one track, the wanted block lies on another.', at(1, 0.75))
+      d.step('The arm moves', 'It swings to the right track: the seek.', at(3, 0.5))
+      d.step('The platter turns', 'The head waits until the block comes round.', at(3, 0, 'now'), { result: 'the block can be read' })
+      return d.done()
+    },
+  }),
+  /** Panel `blocks`: an entry of an index points at a block of the file. */
+  blocks: view({
+    make: () => {
+      const d = db('A signpost for each block')
+      const row = (id: number, tone?: 'now' | 'seen') => ({ id: `r${id}`, cells: [id, `S${id}`], tone })
+      const file = (lit?: number) => [0, 1].map((b) => ({ id: `b${b}`, name: `Block ${b}`, rows: [1, 2].map((i) => row(b * 2 + i, b === lit ? (i === 1 ? 'now' : 'seen') : undefined)) }))
+      const at = (n: number, lit?: number): AnyPanel[] => [{
+        id: 'x', kind: 'blocks',
+        cols: [
+          { id: 'index', name: 'Index', blocks: [{ id: 'i', size: 2, rows: [1, 3].slice(0, n).map((k, i) => ({ id: `k${k}`, cells: [k], tone: i === lit ? 'now' as const : undefined, from: `file.b${i}.r${k}` })) }] },
+          { id: 'file', name: 'File', blocks: file(lit) },
+        ],
+        arrows: [1, 3].slice(0, n).map((k, i) => ({ from: `index.i.k${k}`, to: `file.b${i}`, tone: i === lit ? 'now' as const : undefined })),
+      }]
+      d.step('Two blocks of a file', 'Two records fit in a block. The index is still empty.', at(0))
+      d.step('One entry for each block', 'The first key of a block is copied out, with a pointer to the block.', at(2))
+      d.step('Look for 3', 'The entry 3 points straight at block 1.', at(2, 1), { result: 'one block of the file read' })
+      return d.done()
+    },
+  }),
   /** Panel `fds`: the closure of a set grows. */
   closure: view({
     make: () => {

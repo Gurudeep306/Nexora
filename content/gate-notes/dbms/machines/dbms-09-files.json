@@ -1,0 +1,31 @@
+{
+  "kind": "database",
+  "view": "storage/files",
+  "title": "Four operations, three files",
+  "hint": "Choose an operation, then change the file.",
+  "data": {
+    "keys": [
+      23,
+      8,
+      41,
+      14,
+      35,
+      2,
+      29,
+      17,
+      50,
+      11,
+      38,
+      5,
+      44,
+      32
+    ],
+    "per": 4,
+    "find": 35,
+    "range": [
+      14,
+      30
+    ],
+    "add": 20
+  }
+}

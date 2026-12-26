@@ -2622,7 +2622,7 @@
           "reason": "Same problem as (C), and hash buckets are typically only ~80% full, adding more pages."
         }
       ],
-      "shortcut": "Scan efficiency = \"are the records stored densely and read in page order?\" Yes for heap/sorted; no for anything accessed via unclustered pointers.",
+      "shortcut": "Ask if the records stand densely in blocks that are read one after another. For a heap and a sorted file: yes. An unclustered index jumps to another block for each record. So A and B.\n\n- **Works when:** **all** records are wanted.\n- **Fails when:** few records are wanted. Then the unclustered index is far better than reading the whole file.",
       "pitfalls": [
         "Assuming any index helps every operation — indexes help selections, not full scans."
       ],

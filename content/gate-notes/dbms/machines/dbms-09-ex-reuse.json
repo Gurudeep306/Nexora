@@ -1,0 +1,16 @@
+{
+  "kind": "database",
+  "view": "storage/slotted",
+  "title": "A slot is used again",
+  "data": {
+    "ops": [
+      "+Asha 60",
+      "+Ravi 60",
+      "-0",
+      "+Divya 50"
+    ],
+    "size": 320,
+    "head": 24,
+    "slot": 8
+  }
+}
