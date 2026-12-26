@@ -143,6 +143,8 @@ export interface PlanNode {
   note?: string
   children?: string[]
   tone?: Tone
+  /** How much flows out of it, 1 to 4: the line to the operator above it gets thicker. */
+  flow?: 1 | 2 | 3 | 4
 }
 /** An expression or a plan, rows flowing upwards. */
 export interface PlanPanel extends Base {
@@ -276,7 +278,57 @@ export interface DiskPanel extends Base {
   block: { track: number; /** Turns until its beginning is under the head: 0.4, then 0; a little below 0 when it has passed. */ away: number; name?: string; tone?: Tone }
 }
 
-export type DbPanel = RelationsPanel | ErPanel | KeysPanel | PlanPanel | GraphPanel | SchedulePanel | LatticePanel | PagesPanel | FdsPanel | BlocksPanel | DiskPanel
+/* ------------------------------------------------- fields of pairs */
+
+export interface GridAxis {
+  name: string
+  /** How many columns or rows. */
+  n: number
+  /** Numbers at the lines between them: 0 is the first line, n the last. Halves stand in the middle of a cell. */
+  ticks?: { at: number; label: string }[]
+}
+/** All pairs of two lists as a field, with rectangles painted on it: shares of rows, blocks against blocks, bars. */
+export interface GridPanel extends Base {
+  kind: 'grid'
+  cols: GridAxis
+  rows: GridAxis
+  /** `to` is not included. Drawn in this order. `tag` stands in where the label has no room; '' for nothing. `from`: the area it grows out of. */
+  areas: { id: string; c: [from: number, to: number]; r: [from: number, to: number]; tone?: Tone; label?: string; tag?: string; from?: string }[]
+}
+
+/** Machines and keys at positions on a circle, clockwise: consistent hashing. */
+export interface RingPanel extends Base {
+  kind: 'ring'
+  max: number
+  machines: { id: string; name: string; at: number; tone?: Tone }[]
+  keys: { id: string; name: string; at: number; tone?: Tone }[]
+  /** The stretch from one position clockwise to another. */
+  arcs?: { id: string; from: number; to: number; tone?: Tone }[]
+}
+
+/** A cube of numbers: columns, rows, and a slab for each value of the third dimension, the first one in front. */
+export interface CubePanel extends Base {
+  kind: 'cube'
+  cols: { name: string; values: string[] }
+  rows: { name: string; values: string[] }
+  slabs: { id: string; name: string; cells: (string | number)[][]; tones?: (Tone | undefined)[][]; tone?: Tone; /** Drawn out to the front. */ out?: boolean }[]
+}
+
+export type DbPanel =
+  | RelationsPanel
+  | ErPanel
+  | KeysPanel
+  | PlanPanel
+  | GraphPanel
+  | SchedulePanel
+  | LatticePanel
+  | PagesPanel
+  | FdsPanel
+  | BlocksPanel
+  | DiskPanel
+  | GridPanel
+  | RingPanel
+  | CubePanel
 export type AnyPanel = DbPanel | Panel
 
 /**

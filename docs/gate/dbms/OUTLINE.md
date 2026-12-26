@@ -923,7 +923,7 @@ The chapters of the SQL course stand here in the list of lessons and open the sa
 - Goal: Give the block accesses of tuple, block and index nested loops.
 - Needs first: estimating-sizes
 - `pyq_topics`: db/indexing, db/ra
-- Traps: Outer: the relation with fewer tuples for the simple form, with fewer blocks for the block form.
+- Traps: Row by row the table with fewer rows in a block goes outside, block by block the one with fewer blocks.
 - PYQs: 4
 
 | Category | The animation | PYQs |

@@ -1,0 +1,18 @@
+{
+  "kind": "database",
+  "view": "processing/orders",
+  "title": "Four tables",
+  "data": {
+    "rows": {
+      "A": 100,
+      "B": 10,
+      "C": 50,
+      "D": 200
+    },
+    "share": {
+      "AB": 0.1,
+      "BC": 0.02,
+      "CD": 0.005
+    }
+  }
+}

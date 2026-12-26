@@ -1,0 +1,47 @@
+{
+  "kind": "database",
+  "view": "processing/sort",
+  "title": "Eight blocks, three frames",
+  "hint": "Then give it four frames: which pass disappears?",
+  "wide": true,
+  "data": {
+    "blocks": [
+      [
+        41,
+        7
+      ],
+      [
+        28,
+        63
+      ],
+      [
+        12,
+        90
+      ],
+      [
+        55,
+        3
+      ],
+      [
+        77,
+        34
+      ],
+      [
+        9,
+        60
+      ],
+      [
+        88,
+        21
+      ],
+      [
+        46,
+        15
+      ]
+    ],
+    "m": [
+      3,
+      4
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "title": "One query, all the way",
+  "hint": "Five acts. The numbers under each figure can be changed.",
+  "acts": [
+    "dbms-11-life",
+    "dbms-11-rewrite",
+    "dbms-11-share",
+    "dbms-11-race",
+    "dbms-11-pull"
+  ]
+}
