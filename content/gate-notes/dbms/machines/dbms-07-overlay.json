@@ -1,0 +1,34 @@
+{
+  "kind": "database",
+  "view": "dependencies/overlay",
+  "title": "Two rows, one promise",
+  "hint": "Watch which column is forced and which ones are free.",
+  "data": {
+    "cols": [
+      "roll",
+      "name",
+      "course_id"
+    ],
+    "fd": "roll -> name",
+    "one": [
+      1,
+      "Asha",
+      "C1"
+    ],
+    "same": [
+      1,
+      "Asha",
+      "C2"
+    ],
+    "not": [
+      1,
+      "Zoya",
+      "C2"
+    ],
+    "other": [
+      9,
+      "Asha",
+      "C2"
+    ]
+  }
+}

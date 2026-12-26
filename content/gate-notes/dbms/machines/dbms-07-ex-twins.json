@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "dependencies/all",
+  "title": "Two names for one thing",
+  "data": {
+    "tables": [
+      {
+        "name": "t",
+        "schema": "ABC",
+        "fds": "A -> B; B -> A"
+      }
+    ]
+  }
+}

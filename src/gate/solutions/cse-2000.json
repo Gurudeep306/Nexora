@@ -2545,7 +2545,8 @@
           "reason": "$XZ\\to Y$ fails: (1, 3) maps to Y = 5 and 6."
         }
       ],
-      "verification": "An instance can only refute an FD; (B) is the only option with no violating pair."
+      "verification": "An instance can only refute an FD; (B) is the only option with no violating pair.",
+      "shortcut": "$Y$ holds 4, 5, 6, 2: no value comes twice. So every arrow with $Y$ on the left is satisfied. Only B has $Y$ on both left sides.\n\n- **Works when:** one column has no repeated value.\n- **Fails when:** such a column stands on the **right**: $Z \\to Y$ breaks, because $Z = 3$ comes twice."
     },
     "cse-2000-a-2-25": {
       "approach": "The query projects the Cartesian product $r\\times s$ onto $r$’s columns and removes duplicates. This gives back $r$ exactly when $s$ contributes at least one row and $r$ has no duplicates to lose.",

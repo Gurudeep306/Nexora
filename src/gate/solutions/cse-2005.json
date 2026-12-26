@@ -5422,7 +5422,8 @@
       "pitfalls": [
         "Forgetting an attribute (H) that appears in no FD at all — it must be in every key."
       ],
-      "verification": "Closures recomputed: AEH, BEH, DEH each give ABCDEH; CEH gives only CEH."
+      "verification": "Closures recomputed: AEH, BEH, DEH each give ABCDEH; CEH gives only CEH.",
+      "shortcut": "No arrow gives $E$ or $H$, so every key has both. In A, B and C some key lacks one of them. Only D has $E$ and $H$ in each key, and no closure is needed.\n\n- **Works when:** the options are complete lists of keys.\n- **Fails when:** two options have the core in every key. Then test the keys in which they differ."
     },
     "cse-2005-cs-79": {
       "approach": "On a single bus only one register can drive the bus per cycle, and the ALU reads only from S and T. So the two operands go to S and T in separate cycles and the sum returns over the bus in a third.",

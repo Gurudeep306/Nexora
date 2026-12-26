@@ -1,0 +1,56 @@
+{
+  "kind": "database",
+  "view": "dependencies/instance",
+  "title": "Four rows cannot promise",
+  "hint": "Do the first rows prove that a name has one department?",
+  "wide": true,
+  "data": {
+    "table": {
+      "name": "student",
+      "cols": [
+        "roll",
+        "name",
+        "dept_id",
+        "year"
+      ],
+      "key": [
+        "roll"
+      ],
+      "rows": [
+        [
+          1,
+          "Asha",
+          "CS",
+          2
+        ],
+        [
+          2,
+          "Ravi",
+          "CS",
+          2
+        ],
+        [
+          3,
+          "Nisha",
+          "EE",
+          3
+        ],
+        [
+          5,
+          "Divya",
+          "CS",
+          3
+        ]
+      ]
+    },
+    "fds": [
+      "name -> dept_id"
+    ],
+    "next": [
+      7,
+      "Ravi",
+      "ME",
+      3
+    ]
+  }
+}

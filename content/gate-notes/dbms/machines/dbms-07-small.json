@@ -1,0 +1,17 @@
+{
+  "kind": "database",
+  "view": "dependencies/switches",
+  "title": "All sets of three attributes",
+  "hint": "The grid holds every set. Watch which ones contain A.",
+  "data": {
+    "tables": [
+      {
+        "name": "t",
+        "schema": "ABC",
+        "keys": [
+          "A"
+        ]
+      }
+    ]
+  }
+}

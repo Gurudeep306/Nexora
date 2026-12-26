@@ -2223,7 +2223,8 @@
           "reason": "Attributes of other candidate keys are prime too."
         }
       ],
-      "verification": "Matches the textbook definition used for 2NF and 3NF."
+      "verification": "Matches the textbook definition used for 2NF and 3NF.",
+      "shortcut": "Take a table with the keys $AB$ and $AC$. $B$ is prime and not in every key: A is out. The primary key may be $AC$: D is out. So B, in **some** candidate key.\n\n- **Works when:** a definition is asked: test each option on one table with two keys.\n- **Fails when:** your example has a single key. Then A, B and D say the same."
     },
     "cse-2014-3-cs-23": {
       "approach": "Bit synchronisation (keeping the sender's and receiver's bit timing aligned) is a physical-layer function, not a data link layer one.",

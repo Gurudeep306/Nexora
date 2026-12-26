@@ -93,3 +93,21 @@ test('rows: broken dependencies, cutting and joining', async () => {
     assert.equal(R.swaps(s, ['A'], ['B']).every((x) => x.at >= 0), again.size === words.size);
   }
 });
+
+test('exchanging finds every candidate key, and a cover says the same with nothing to spare', async () => {
+  const [F, X] = await Promise.all(['fd.ts', 'exchange.ts'].map(load));
+  const w = (s) => [...s].sort().join('');
+  for (let n = 0; n < 300; n++) {
+    const all = [...'ABCDE'].slice(0, 3 + rnd(3));
+    const text = list(all, 5), fs = F.fds(text);
+    assert.deepEqual(X.exchange(all, fs).keys.map(w).sort(), F.keys(all, fs).map(w).sort(), text);
+    const { cover } = X.coverSteps(fs);
+    const same = (g) => fs.every((f) => F.determines(f.left, f.right, g)) && g.every((f) => F.determines(f.left, f.right, fs));
+    assert.ok(same(cover), text);
+    cover.forEach((f, i) => {
+      assert.equal(f.right.length, 1, text);
+      assert.ok(!same(cover.filter((_, k) => k !== i)), `${text}: ${w(f.left)} → ${w(f.right)} can go`);
+      if (f.left.length > 1) for (const a of f.left) assert.ok(!same(cover.map((g, k) => (k === i ? { left: f.left.filter((x) => x !== a), right: f.right } : g))), `${text}: ${a} is spare`);
+    });
+  }
+});

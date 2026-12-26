@@ -1,0 +1,26 @@
+{
+  "kind": "database",
+  "view": "dependencies/proof",
+  "title": "Two arrows become one",
+  "hint": "The third column gives the reason of each line.",
+  "wide": true,
+  "data": {
+    "rules": [
+      {
+        "name": "Union",
+        "given": "X -> Y; X -> Z",
+        "goal": "X -> YZ"
+      },
+      {
+        "name": "Decomposition",
+        "given": "X -> YZ",
+        "goal": "X -> Y"
+      },
+      {
+        "name": "Pseudotransitivity",
+        "given": "X -> Y; WY -> Z",
+        "goal": "WX -> Z"
+      }
+    ]
+  }
+}

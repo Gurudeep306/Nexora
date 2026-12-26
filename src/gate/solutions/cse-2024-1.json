@@ -5394,7 +5394,7 @@
           "reason": "Transitivity is one of Armstrong's axioms."
         }
       ],
-      "shortcut": "Right sides may be split (B) and chained (D, C via augmentation); left sides may be enlarged but never shrunk — so only (A) is false.",
+      "shortcut": "Right sides may shrink: B. Chains are safe: D, and C, where $W$ stands in for the $Y$ that it gives. A drops $Y$ on the left without a reason. So B, C, D.\n\n- **Works when:** each option changes one side in one way.\n- **Fails when:** the dropped letter is given by the rest: with $X \\to Y$ option A would be true as well.",
       "pitfalls": [
         "Confusing decomposition of the right side (valid) with decomposition of the left side (invalid).",
         "Missing that (C) needs augmentation by $X$ before transitivity."

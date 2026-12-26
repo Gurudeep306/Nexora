@@ -18,5 +18,105 @@
     "lesson": "closure",
     "derive": "fig-key",
     "example": "ex-circle"
+  },
+  {
+    "id": "copies-told-again",
+    "name": "Cells that are copies",
+    "tex": "(n - k)\\,m",
+    "when": "n rows, k different values of X, and X gives m columns that are not in the key of the table",
+    "wrong": "n · m: the first row of each value is no copy",
+    "lesson": "why-redundancy-hurts",
+    "derive": "fig-wide",
+    "example": "ex-count"
+  },
+  {
+    "id": "count-dependencies",
+    "name": "Dependencies whose sides share nothing",
+    "tex": "3^n - 2^{n+1} + 1",
+    "when": "n attributes, both sides not empty and with no attribute in common",
+    "wrong": "3ⁿ alone: it also counts the empty sides",
+    "lesson": "dependencies",
+    "derive": "fig-howmany",
+    "example": "ex-howmany"
+  },
+  {
+    "id": "core-of-keys",
+    "name": "The core is in every candidate key",
+    "tex": "a \\text{ on no right side} \\implies a \\in K \\text{ for every key } K",
+    "when": "right sides are read without the attributes that also stand on the left of the same dependency",
+    "wrong": "ending with the core when its closure is not everything",
+    "lesson": "candidate-keys",
+    "derive": "fig-sort",
+    "example": "ex-core-only"
+  },
+  {
+    "id": "exchange",
+    "name": "The next key by exchange",
+    "tex": "X \\to Y,\\ Y \\cap K \\ne \\emptyset \\implies (K - Y) \\cup X \\text{ is a superkey}",
+    "when": "K is a candidate key; shrink the result before you call it a key",
+    "wrong": "calling the result a candidate key without shrinking it",
+    "lesson": "candidate-keys",
+    "derive": "fig-exchange",
+    "example": "ex-exchange"
+  },
+  {
+    "id": "prime-attribute",
+    "name": "Prime attributes",
+    "tex": "a \\text{ is prime} \\iff a \\in K \\text{ for some candidate key } K",
+    "when": "all candidate keys are known",
+    "wrong": "asking for the attribute in every key",
+    "lesson": "candidate-keys",
+    "derive": "fig-prime",
+    "example": "ex-prime"
+  },
+  {
+    "id": "superkeys-one-key",
+    "name": "Superkeys with one candidate key",
+    "tex": "2^{\\,n-k}",
+    "when": "exactly one candidate key, with k of the n attributes",
+    "wrong": "using it when there is a second key",
+    "lesson": "counting-superkeys",
+    "derive": "fig-switches",
+    "example": "ex-one-key-count"
+  },
+  {
+    "id": "superkeys-two-keys",
+    "name": "Superkeys with two candidate keys",
+    "tex": "2^{\\,n-|K_1|} + 2^{\\,n-|K_2|} - 2^{\\,n-|K_1 \\cup K_2|}",
+    "when": "exactly two candidate keys",
+    "wrong": "forgetting to take away the sets that hold both keys",
+    "lesson": "counting-superkeys",
+    "derive": "fig-overlap",
+    "example": "ex-two-keys-count"
+  },
+  {
+    "id": "spare-left",
+    "name": "A spare attribute on the left",
+    "tex": "a \\text{ is spare in } X \\to Y \\iff Y \\subseteq (X - \\{a\\})^+_F",
+    "when": "the closure is taken with the whole list F",
+    "wrong": "taking the dependency itself out of the list first",
+    "lesson": "minimal-cover",
+    "derive": "fig-cover",
+    "example": "ex-reduce"
+  },
+  {
+    "id": "spare-dependency",
+    "name": "A spare dependency",
+    "tex": "X \\to Y \\text{ is spare} \\iff Y \\subseteq X^+_{F - \\{X \\to Y\\}}",
+    "when": "the dependency is left out while its closure is taken",
+    "wrong": "leaving it in: then the answer is always yes",
+    "lesson": "minimal-cover",
+    "derive": "fig-cover",
+    "example": "ex-reduce"
+  },
+  {
+    "id": "equal-lists",
+    "name": "Two lists say the same",
+    "tex": "F \\equiv G \\iff F \\text{ proves all of } G \\text{ and } G \\text{ proves all of } F",
+    "when": "both directions are checked by closure",
+    "wrong": "checking one direction only",
+    "lesson": "minimal-cover",
+    "derive": "fig-equal",
+    "example": "ex-equal"
   }
 ]

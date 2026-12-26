@@ -6448,7 +6448,7 @@
         "number": 50,
         "matchesKey": true
       },
-      "shortcut": "For $n$ attributes: $3^n-2^{n+1}+1$; with $n=4$: $81-32+1=50$.",
+      "shortcut": "Give each attribute three places: $X$, $Y$ or neither. That is $3^4 = 81$. Remove the empty sides, $16$ each, and put back the one way counted twice: $81 - 32 + 1 = 50$.\n\n- **Works when:** the sides may not overlap and may not be empty.\n- **Fails when:** overlapping sides are allowed. Then each attribute has four places, and the count is $15 \\cdot 15 = 225$.",
       "pitfalls": [
         "Counting all pairs of non-empty subsets $(2^4-1)^2=225$ — ignores the disjointness condition.",
         "Forgetting to add back the case where both are empty (gives 49).",

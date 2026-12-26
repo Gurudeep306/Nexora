@@ -1,0 +1,15 @@
+{
+  "kind": "database",
+  "view": "dependencies/all",
+  "title": "One key leads to the next",
+  "hint": "The arrow in the drawing says which key a new one was made from.",
+  "data": {
+    "tables": [
+      {
+        "name": "plan",
+        "schema": "RSTC",
+        "fds": "RS -> C; C -> T; TS -> R"
+      }
+    ]
+  }
+}

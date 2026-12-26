@@ -1,0 +1,7 @@
+{
+  "kind": "database",
+  "view": "dependencies/axioms",
+  "title": "Three rules on two rows",
+  "hint": "A question mark is a value that nothing has fixed yet.",
+  "data": {}
+}
