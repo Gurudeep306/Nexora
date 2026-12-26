@@ -1,0 +1,223 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "Every row that can exist",
+  "data": {
+    "steps": [
+      {
+        "title": "Two small domains",
+        "why": "A may be 0 or 1, and B may be x, y or z.",
+        "tables": [
+          {
+            "name": "dom A",
+            "cols": [
+              "A"
+            ],
+            "rows": [
+              [
+                0
+              ],
+              [
+                1
+              ]
+            ],
+            "id": "A"
+          },
+          {
+            "name": "dom B",
+            "cols": [
+              "B"
+            ],
+            "rows": [
+              [
+                "x"
+              ],
+              [
+                "y"
+              ],
+              [
+                "z"
+              ]
+            ],
+            "id": "B"
+          }
+        ]
+      },
+      {
+        "title": "Every value of A with every value of B",
+        "why": "This is the Cartesian product of the domains. No other row is possible.",
+        "result": "2 · 3 = 6 rows",
+        "tables": [
+          {
+            "name": "dom A",
+            "cols": [
+              "A"
+            ],
+            "rows": [
+              [
+                0
+              ],
+              [
+                1
+              ]
+            ],
+            "id": "A"
+          },
+          {
+            "name": "dom B",
+            "cols": [
+              "B"
+            ],
+            "rows": [
+              [
+                "x"
+              ],
+              [
+                "y"
+              ],
+              [
+                "z"
+              ]
+            ],
+            "id": "B"
+          },
+          {
+            "name": "all rows",
+            "cols": [
+              "A",
+              "B"
+            ],
+            "rows": [
+              [
+                0,
+                "x"
+              ],
+              [
+                0,
+                "y"
+              ],
+              [
+                0,
+                "z"
+              ],
+              [
+                1,
+                "x"
+              ],
+              [
+                1,
+                "y"
+              ],
+              [
+                1,
+                "z"
+              ]
+            ],
+            "id": "all",
+            "ids": [
+              "0x",
+              "0y",
+              "0z",
+              "1x",
+              "1y",
+              "1z"
+            ],
+            "now": [
+              "0x",
+              "0y",
+              "0z",
+              "1x",
+              "1y",
+              "1z"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "One relation chooses some of them",
+        "why": "Each of the 6 rows is in or out. This instance took three.",
+        "result": "2⁶ = 64 instances",
+        "tables": [
+          {
+            "name": "all rows",
+            "cols": [
+              "A",
+              "B"
+            ],
+            "rows": [
+              [
+                0,
+                "x"
+              ],
+              [
+                0,
+                "y"
+              ],
+              [
+                0,
+                "z"
+              ],
+              [
+                1,
+                "x"
+              ],
+              [
+                1,
+                "y"
+              ],
+              [
+                1,
+                "z"
+              ]
+            ],
+            "id": "all",
+            "ids": [
+              "0x",
+              "0y",
+              "0z",
+              "1x",
+              "1y",
+              "1z"
+            ],
+            "done": [
+              "0x",
+              "1x",
+              "1z"
+            ]
+          },
+          {
+            "name": "R",
+            "cols": [
+              "A",
+              "B"
+            ],
+            "rows": [
+              [
+                0,
+                "x"
+              ],
+              [
+                1,
+                "x"
+              ],
+              [
+                1,
+                "z"
+              ]
+            ],
+            "ids": [
+              "0x",
+              "1x",
+              "1z"
+            ],
+            "now": [
+              "0x",
+              "1x",
+              "1z"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

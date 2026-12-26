@@ -1,0 +1,211 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "Unknown meets true and false",
+  "data": {
+    "steps": [
+      {
+        "title": "Two tests",
+        "why": "Is the department CS? Is the year 1?",
+        "tables": [
+          {
+            "name": "student",
+            "cols": [
+              "name",
+              "dept_id",
+              "year"
+            ],
+            "rows": [
+              [
+                "Ravi",
+                "CS",
+                2
+              ],
+              [
+                "Omar",
+                "ME",
+                1
+              ],
+              [
+                "Zoya",
+                null,
+                1
+              ],
+              [
+                "Vik",
+                null,
+                4
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Each test alone",
+        "why": "For an empty department the first answer is unknown.",
+        "tables": [
+          {
+            "name": "student",
+            "cols": [
+              "name",
+              "dept_id",
+              "year"
+            ],
+            "rows": [
+              [
+                "Ravi",
+                "CS",
+                2
+              ],
+              [
+                "Omar",
+                "ME",
+                1
+              ],
+              [
+                "Zoya",
+                null,
+                1
+              ],
+              [
+                "Vik",
+                null,
+                4
+              ]
+            ]
+          },
+          {
+            "name": "tests",
+            "cols": [
+              "name",
+              "CS?",
+              "year_1?"
+            ],
+            "rows": [
+              [
+                "Ravi",
+                "true",
+                "false"
+              ],
+              [
+                "Omar",
+                "false",
+                "true"
+              ],
+              [
+                "Zoya",
+                "unknown",
+                "true"
+              ],
+              [
+                "Vik",
+                "unknown",
+                "false"
+              ]
+            ],
+            "now": [
+              "Zoya.CS?",
+              "Vik.CS?"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Joined by “or”",
+        "why": "One true is enough. For Zoya the year decides, whatever the department is.",
+        "result": "3 rows",
+        "tables": [
+          {
+            "name": "tests",
+            "cols": [
+              "name",
+              "CS?",
+              "year_1?",
+              "or"
+            ],
+            "rows": [
+              [
+                "Ravi",
+                "true",
+                "false",
+                "true"
+              ],
+              [
+                "Omar",
+                "false",
+                "true",
+                "true"
+              ],
+              [
+                "Zoya",
+                "unknown",
+                "true",
+                "true"
+              ],
+              [
+                "Vik",
+                "unknown",
+                "false",
+                "unknown"
+              ]
+            ],
+            "now": [
+              "Zoya.or"
+            ],
+            "bad": [
+              "Vik.or"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Joined by “and”",
+        "why": "One false is enough for false. For Zoya nothing decides, so it stays unknown.",
+        "result": "0 rows",
+        "tables": [
+          {
+            "name": "tests",
+            "cols": [
+              "name",
+              "CS?",
+              "year_1?",
+              "and"
+            ],
+            "rows": [
+              [
+                "Ravi",
+                "true",
+                "false",
+                "false"
+              ],
+              [
+                "Omar",
+                "false",
+                "true",
+                "false"
+              ],
+              [
+                "Zoya",
+                "unknown",
+                "true",
+                "unknown"
+              ],
+              [
+                "Vik",
+                "unknown",
+                "false",
+                "false"
+              ]
+            ],
+            "now": [
+              "Vik.and"
+            ],
+            "bad": [
+              "Zoya.and"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

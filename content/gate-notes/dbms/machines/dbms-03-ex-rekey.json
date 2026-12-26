@@ -1,0 +1,94 @@
+{
+  "kind": "database",
+  "view": "relations/change",
+  "title": "Four updates",
+  "data": {
+    "tables": [
+      {
+        "name": "book",
+        "cols": [
+          "bno",
+          "title",
+          "sno"
+        ],
+        "key": "bno",
+        "rows": [
+          [
+            1,
+            "Sets",
+            "S1"
+          ],
+          [
+            2,
+            "Maps",
+            "S1"
+          ],
+          [
+            3,
+            "Trees",
+            null
+          ]
+        ]
+      },
+      {
+        "name": "shelf",
+        "cols": [
+          "sno",
+          "room"
+        ],
+        "key": "sno",
+        "rows": [
+          [
+            "S1",
+            "A"
+          ],
+          [
+            "S2",
+            "B"
+          ]
+        ]
+      }
+    ],
+    "refs": [
+      {
+        "from": "book",
+        "col": "sno",
+        "to": "shelf"
+      }
+    ],
+    "ops": [
+      {
+        "name": "Book 1 moves to S2",
+        "kind": "update",
+        "table": "book",
+        "key": 1,
+        "col": "sno",
+        "value": "S2"
+      },
+      {
+        "name": "Book 1 moves to S9",
+        "kind": "update",
+        "table": "book",
+        "key": 1,
+        "col": "sno",
+        "value": "S9"
+      },
+      {
+        "name": "Shelf S2 becomes S9",
+        "kind": "update",
+        "table": "shelf",
+        "key": "S2",
+        "col": "sno",
+        "value": "S9"
+      },
+      {
+        "name": "Shelf S1 becomes S9",
+        "kind": "update",
+        "table": "shelf",
+        "key": "S1",
+        "col": "sno",
+        "value": "S9"
+      }
+    ]
+  }
+}

@@ -5311,7 +5311,8 @@
       "pitfalls": [
         "Cascade follows rows whose foreign key equals the deleted row's **primary key**, not its foreign key."
       ],
-      "verification": "Remaining rows (3,4), (4,3), (6,4) reference 4 and 3, both still present — integrity holds."
+      "verification": "Remaining rows (3,4), (4,3), (6,4) reference 4 and 3, both still present — integrity holds.",
+      "shortcut": "Key left, foreign key right. Look for 2 in column C: 5 and 7. Look for 5: 9. Look for 7 and 9: none. So (5,2), (7,2), (9,5).\n\n- **Works when:** C points at A of the same table with cascade.\n- **Fails when:** you look for 4, the other number of the deleted row. That gives the trap A."
     },
     "cse-2005-cs-77": {
       "approach": "For each book B the subquery counts strictly more expensive books. B qualifies when fewer than 5 books cost more, i.e. B is among the top 5 by price.",

@@ -1,0 +1,88 @@
+{
+  "kind": "database",
+  "view": "relations/change",
+  "title": "A restrict behind a cascade",
+  "data": {
+    "tables": [
+      {
+        "name": "invoice",
+        "cols": [
+          "ino",
+          "ono"
+        ],
+        "key": "ino",
+        "rows": [
+          [
+            "i1",
+            2
+          ]
+        ]
+      },
+      {
+        "name": "orders",
+        "cols": [
+          "ono",
+          "cid"
+        ],
+        "key": "ono",
+        "rows": [
+          [
+            1,
+            "c1"
+          ],
+          [
+            2,
+            "c1"
+          ],
+          [
+            3,
+            "c2"
+          ]
+        ]
+      },
+      {
+        "name": "customer",
+        "cols": [
+          "cid"
+        ],
+        "key": "cid",
+        "rows": [
+          [
+            "c1"
+          ],
+          [
+            "c2"
+          ]
+        ]
+      }
+    ],
+    "refs": [
+      {
+        "from": "orders",
+        "col": "cid",
+        "to": "customer",
+        "onDelete": "cascade"
+      },
+      {
+        "from": "invoice",
+        "col": "ono",
+        "to": "orders",
+        "onDelete": "restrict"
+      }
+    ],
+    "ops": [
+      {
+        "name": "Delete customer c1",
+        "kind": "delete",
+        "table": "customer",
+        "key": "c1"
+      },
+      {
+        "name": "Delete customer c2",
+        "kind": "delete",
+        "table": "customer",
+        "key": "c2"
+      }
+    ]
+  }
+}

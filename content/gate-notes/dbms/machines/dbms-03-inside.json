@@ -1,0 +1,57 @@
+{
+  "kind": "database",
+  "view": "relations/inside",
+  "title": "One difference is always empty",
+  "hint": "Which of the two can you promise for every legal state?",
+  "wide": true,
+  "data": {
+    "a": {
+      "name": "student",
+      "cols": [
+        "roll",
+        "dept_id"
+      ],
+      "col": "dept_id",
+      "rows": [
+        [
+          1,
+          "CS"
+        ],
+        [
+          2,
+          "CS"
+        ],
+        [
+          3,
+          "EE"
+        ]
+      ]
+    },
+    "b": {
+      "name": "department",
+      "cols": [
+        "dept_id",
+        "name"
+      ],
+      "col": "dept_id",
+      "rows": [
+        [
+          "CS",
+          "Computer"
+        ],
+        [
+          "EE",
+          "Electrical"
+        ],
+        [
+          "ME",
+          "Mechanical"
+        ]
+      ]
+    },
+    "more": [
+      4,
+      "ME"
+    ]
+  }
+}

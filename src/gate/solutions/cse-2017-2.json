@@ -1694,7 +1694,8 @@
       "pitfalls": [
         "Assuming that deleting $\\langle 3, 8\\rangle$ cascades to T2 row $R = 8$ and then to T1 rows with $Q = 8$; the cascade direction is from the referenced table to the referencing table, and T2's action is SET NULL."
       ],
-      "verification": "Q = 8 in T1 refers to R = 8 in T2; deleting the T1 row (a referencing row) never deletes the T2 row it points to."
+      "verification": "Q = 8 in T1 refers to R = 8 in T2; deleting the T1 row (a referencing row) never deletes the T2 row it points to.",
+      "shortcut": "Who points at T1? Only T2.S, and that arrow says **set null** on delete. No row of T2 goes, so nothing can come back to T1: **0** more.\n\n- **Works when:** only the first arrow matters, because the wave ends there.\n- **Fails when:** S were on delete cascade. Then (8, 3) of T2 goes, and with it all T1 rows with Q = 8."
     },
     "cse-2017-2-cs-20": {
       "approach": "IPv4 options take at most 40 bytes; the record route option spends 3 bytes on type, length and pointer, and each address takes 4 bytes.",

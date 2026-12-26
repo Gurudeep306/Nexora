@@ -1,0 +1,110 @@
+{
+  "kind": "database",
+  "view": "relations/change",
+  "title": "One delete, three answers",
+  "hint": "Choose what shall happen to the rows that point at the deleted one.",
+  "wide": true,
+  "data": {
+    "tables": [
+      {
+        "name": "enrolled",
+        "cols": [
+          "eno",
+          "roll"
+        ],
+        "key": "eno",
+        "rows": [
+          [
+            "e1",
+            1
+          ],
+          [
+            "e2",
+            1
+          ],
+          [
+            "e3",
+            3
+          ]
+        ]
+      },
+      {
+        "name": "student",
+        "cols": [
+          "roll",
+          "dept_id"
+        ],
+        "key": "roll",
+        "rows": [
+          [
+            1,
+            "CS"
+          ],
+          [
+            3,
+            "EE"
+          ],
+          [
+            5,
+            "CS"
+          ]
+        ]
+      },
+      {
+        "name": "department",
+        "cols": [
+          "dept_id"
+        ],
+        "key": "dept_id",
+        "rows": [
+          [
+            "CS"
+          ],
+          [
+            "EE"
+          ],
+          [
+            "ME"
+          ]
+        ]
+      }
+    ],
+    "refs": [
+      {
+        "from": "student",
+        "col": "dept_id",
+        "to": "department"
+      },
+      {
+        "from": "enrolled",
+        "col": "roll",
+        "to": "student"
+      }
+    ],
+    "ops": [
+      {
+        "name": "Delete department CS",
+        "kind": "delete",
+        "table": "department",
+        "key": "CS"
+      },
+      {
+        "name": "Delete student 3",
+        "kind": "delete",
+        "table": "student",
+        "key": 3
+      },
+      {
+        "name": "Delete department ME",
+        "kind": "delete",
+        "table": "department",
+        "key": "ME"
+      }
+    ],
+    "choose": [
+      "cascade",
+      "set null",
+      "restrict"
+    ]
+  }
+}

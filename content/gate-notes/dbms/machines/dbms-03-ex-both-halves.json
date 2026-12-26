@@ -1,0 +1,169 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "A question and its opposite",
+  "data": {
+    "steps": [
+      {
+        "title": "Four students",
+        "why": "One of them has no department yet.",
+        "tables": [
+          {
+            "name": "student",
+            "cols": [
+              "roll",
+              "name",
+              "dept_id"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha",
+                "CS"
+              ],
+              [
+                3,
+                "Nisha",
+                "EE"
+              ],
+              [
+                5,
+                "Divya",
+                "CS"
+              ],
+              [
+                8,
+                "Zoya",
+                null
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Those in CS",
+        "why": "Two rows answer true.",
+        "result": "2 rows",
+        "tables": [
+          {
+            "name": "student",
+            "cols": [
+              "roll",
+              "name",
+              "dept_id"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha",
+                "CS"
+              ],
+              [
+                3,
+                "Nisha",
+                "EE"
+              ],
+              [
+                5,
+                "Divya",
+                "CS"
+              ],
+              [
+                8,
+                "Zoya",
+                null
+              ]
+            ],
+            "done": [
+              "1",
+              "5"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Those not in CS",
+        "why": "Only Nisha answers true. For Zoya “not equal” is unknown as well.",
+        "result": "1 row",
+        "tables": [
+          {
+            "name": "student",
+            "cols": [
+              "roll",
+              "name",
+              "dept_id"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha",
+                "CS"
+              ],
+              [
+                3,
+                "Nisha",
+                "EE"
+              ],
+              [
+                5,
+                "Divya",
+                "CS"
+              ],
+              [
+                8,
+                "Zoya",
+                null
+              ]
+            ],
+            "done": [
+              "3"
+            ],
+            "bad": [
+              "8"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "2 + 1 is not 4",
+        "why": "The row with the empty place is in neither list.",
+        "result": "Zoya is lost",
+        "tables": [
+          {
+            "name": "student",
+            "cols": [
+              "roll",
+              "name",
+              "dept_id"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha",
+                "CS"
+              ],
+              [
+                3,
+                "Nisha",
+                "EE"
+              ],
+              [
+                5,
+                "Divya",
+                "CS"
+              ],
+              [
+                8,
+                "Zoya",
+                null
+              ]
+            ],
+            "bad": [
+              "8"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "kind": "database",
+  "view": "relations/change",
+  "title": "Which change is refused?",
+  "hint": "Guess first: which of the changes are refused?",
+  "data": {
+    "tables": [
+      {
+        "name": "student",
+        "cols": [
+          "roll",
+          "name",
+          "dept_id"
+        ],
+        "key": "roll",
+        "rows": [
+          [
+            1,
+            "Asha",
+            "CS"
+          ],
+          [
+            3,
+            "Nisha",
+            "EE"
+          ],
+          [
+            8,
+            "Zoya",
+            null
+          ]
+        ]
+      },
+      {
+        "name": "department",
+        "cols": [
+          "dept_id",
+          "name"
+        ],
+        "key": "dept_id",
+        "rows": [
+          [
+            "CS",
+            "Computer Science"
+          ],
+          [
+            "EE",
+            "Electrical"
+          ],
+          [
+            "ME",
+            "Mechanical"
+          ]
+        ]
+      }
+    ],
+    "refs": [
+      {
+        "from": "student",
+        "col": "dept_id",
+        "to": "department"
+      }
+    ],
+    "ops": [
+      {
+        "name": "Insert a student in CS",
+        "kind": "insert",
+        "table": "student",
+        "row": [
+          9,
+          "Vik",
+          "CS"
+        ]
+      },
+      {
+        "name": "Insert a student in LAW",
+        "kind": "insert",
+        "table": "student",
+        "row": [
+          9,
+          "Vik",
+          "LAW"
+        ]
+      },
+      {
+        "name": "Delete student 1",
+        "kind": "delete",
+        "table": "student",
+        "key": 1
+      },
+      {
+        "name": "Insert department CH",
+        "kind": "insert",
+        "table": "department",
+        "row": [
+          "CH",
+          "Chemistry"
+        ]
+      },
+      {
+        "name": "Delete department EE",
+        "kind": "delete",
+        "table": "department",
+        "key": "EE"
+      },
+      {
+        "name": "Delete department ME",
+        "kind": "delete",
+        "table": "department",
+        "key": "ME"
+      }
+    ]
+  }
+}

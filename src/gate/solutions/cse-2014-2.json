@@ -1793,7 +1793,8 @@
       "pitfalls": [
         "Comparing X with ages of other students (Swati, Ganesh) — only tuples with the same name matter."
       ],
-      "verification": "With X = 18 or 20, all five (name, age) pairs are distinct."
+      "verification": "With X = 18 or 20, all five (name, age) pairs are distinct.",
+      "shortcut": "Mark the rows with the same name as the row with X: only the other Shankar, whose age is 19. So X must not be **19**. The two called Swati have 19 and 18, which is fine.\n\n- **Works when:** a pair must be a key of the given rows.\n- **Fails when:** more rows share the name. Then each of their ages is forbidden."
     },
     "cse-2014-2-cs-23": {
       "approach": "Fact recall: RIP is the classic distance-vector protocol (Bellman–Ford, hop count); OSPF is the classic link-state protocol (Dijkstra on flooded LSAs).",

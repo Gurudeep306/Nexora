@@ -1,0 +1,22 @@
+{
+  "kind": "database",
+  "view": "relations/keys",
+  "title": "A table with one row",
+  "data": {
+    "tries": [
+      {
+        "name": "One row",
+        "lines": [
+          "1 x 5"
+        ]
+      },
+      {
+        "name": "And one more",
+        "lines": [
+          "1 x 5",
+          "2 x 5"
+        ]
+      }
+    ]
+  }
+}

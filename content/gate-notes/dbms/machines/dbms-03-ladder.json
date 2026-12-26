@@ -1,0 +1,36 @@
+{
+  "kind": "database",
+  "view": "intro/sort",
+  "title": "Your turn: which name fits best?",
+  "data": {
+    "ask": "Vehicle(plate, engine_no, owner). Plate and engine number are unique, and the office works with the plate. What is each set?",
+    "options": [
+      "primary key",
+      "other candidate key",
+      "only a superkey",
+      "no key"
+    ],
+    "items": [
+      {
+        "name": "{plate}",
+        "is": "primary key",
+        "why": "it is unique, one column, and the office chose it."
+      },
+      {
+        "name": "{engine_no}",
+        "is": "other candidate key",
+        "why": "it is just as unique, but it was not chosen. It is an alternate key."
+      },
+      {
+        "name": "{plate, owner}",
+        "is": "only a superkey",
+        "why": "it is unique, but the owner can be left out."
+      },
+      {
+        "name": "{owner}",
+        "is": "no key",
+        "why": "one person may own two vehicles."
+      }
+    ]
+  }
+}

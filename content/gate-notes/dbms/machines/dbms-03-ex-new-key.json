@@ -1,0 +1,94 @@
+{
+  "kind": "database",
+  "view": "relations/change",
+  "title": "The key itself changes",
+  "data": {
+    "tables": [
+      {
+        "name": "club",
+        "cols": [
+          "cno",
+          "roll"
+        ],
+        "key": "cno",
+        "rows": [
+          [
+            "k1",
+            1
+          ]
+        ]
+      },
+      {
+        "name": "student",
+        "cols": [
+          "roll",
+          "dept_id"
+        ],
+        "key": "roll",
+        "rows": [
+          [
+            1,
+            "CS"
+          ],
+          [
+            2,
+            "CS"
+          ],
+          [
+            3,
+            "EE"
+          ]
+        ]
+      },
+      {
+        "name": "department",
+        "cols": [
+          "dept_id"
+        ],
+        "key": "dept_id",
+        "rows": [
+          [
+            "CS"
+          ],
+          [
+            "EE"
+          ]
+        ]
+      }
+    ],
+    "refs": [
+      {
+        "from": "student",
+        "col": "dept_id",
+        "to": "department",
+        "onDelete": "restrict",
+        "onUpdate": "cascade"
+      },
+      {
+        "from": "club",
+        "col": "roll",
+        "to": "student",
+        "onDelete": "cascade",
+        "onUpdate": "cascade"
+      }
+    ],
+    "ops": [
+      {
+        "name": "CS becomes CSE",
+        "kind": "update",
+        "table": "department",
+        "key": "CS",
+        "col": "dept_id",
+        "value": "CSE"
+      },
+      {
+        "name": "Student 1 becomes 9",
+        "kind": "update",
+        "table": "student",
+        "key": 1,
+        "col": "roll",
+        "value": 9
+      }
+    ]
+  }
+}

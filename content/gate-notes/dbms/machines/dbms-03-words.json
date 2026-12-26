@@ -1,0 +1,213 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "The table and its proper words",
+  "hint": "Each step points at one part. Say its name before you read it.",
+  "data": {
+    "steps": [
+      {
+        "title": "The heading",
+        "why": "The name of the table with the names of its columns is the relation schema: student(roll, name, dept_id, year). It changes almost never.",
+        "result": "schema",
+        "tables": [
+          {
+            "name": "student",
+            "cols": [
+              "roll",
+              "name",
+              "dept_id",
+              "year"
+            ],
+            "rows": []
+          }
+        ]
+      },
+      {
+        "title": "The rows of today",
+        "why": "All rows at one moment are the instance, or state. It changes with every insert and delete.",
+        "result": "instance",
+        "tables": [
+          {
+            "name": "student",
+            "cols": [
+              "roll",
+              "name",
+              "dept_id",
+              "year"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha",
+                "CS",
+                2
+              ],
+              [
+                2,
+                "Ravi",
+                "CS",
+                2
+              ],
+              [
+                3,
+                "Nisha",
+                "EE",
+                3
+              ],
+              [
+                4,
+                "Omar",
+                "ME",
+                1
+              ]
+            ],
+            "now": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "One row",
+        "why": "A row is a tuple: one value for each attribute.",
+        "result": "tuple",
+        "tables": [
+          {
+            "name": "student",
+            "cols": [
+              "roll",
+              "name",
+              "dept_id",
+              "year"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha",
+                "CS",
+                2
+              ],
+              [
+                2,
+                "Ravi",
+                "CS",
+                2
+              ],
+              [
+                3,
+                "Nisha",
+                "EE",
+                3
+              ],
+              [
+                4,
+                "Omar",
+                "ME",
+                1
+              ]
+            ],
+            "now": [
+              "3"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "One column",
+        "why": "A column is an attribute. The values that may stand in it are its domain: for year the numbers 1 to 4.",
+        "result": "attribute, domain",
+        "tables": [
+          {
+            "name": "student",
+            "cols": [
+              "roll",
+              "name",
+              "dept_id",
+              "year"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha",
+                "CS",
+                2
+              ],
+              [
+                2,
+                "Ravi",
+                "CS",
+                2
+              ],
+              [
+                3,
+                "Nisha",
+                "EE",
+                3
+              ],
+              [
+                4,
+                "Omar",
+                "ME",
+                1
+              ]
+            ],
+            "now": [
+              "1.year",
+              "2.year",
+              "3.year",
+              "4.year"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "One cell",
+        "why": "A cell holds one value that is not taken apart. Such a value is called atomic. Two phones in one cell are not allowed.",
+        "result": "atomic value",
+        "tables": [
+          {
+            "name": "student",
+            "cols": [
+              "roll",
+              "name",
+              "dept_id",
+              "year"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha",
+                "CS",
+                2
+              ],
+              [
+                2,
+                "Ravi",
+                "CS",
+                2
+              ],
+              [
+                3,
+                "Nisha",
+                "EE",
+                3
+              ],
+              [
+                4,
+                "Omar",
+                "ME",
+                1
+              ]
+            ],
+            "now": [
+              "2.dept_id"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

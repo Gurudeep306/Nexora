@@ -2272,7 +2272,7 @@
           "reason": "Several attributes can share one domain (e.g. two INTEGER columns), so the number of distinct domains can be smaller than the degree."
         }
       ],
-      "shortcut": "Degree ↔ columns, cardinality ↔ rows.",
+      "shortcut": "Cover the rows. The columns of the heading remain: degree, or arity, is the number of attributes. B is the cardinality, and C (all cells) has no name.\n\n- **Works when:** a size of a **relation** is asked.\n- **Fails when:** the question is about the degree of a **relationship** in an ER diagram: there it is the number of entity sets.",
       "pitfalls": [
         "Swapping degree and cardinality.",
         "Thinking domains, not attributes, define arity — two attributes may share the same domain."

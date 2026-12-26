@@ -3923,7 +3923,8 @@
       "pitfalls": [
         "Reversing the direction of the subset."
       ],
-      "verification": "Counterexample for B/C: r2 = {(1,x),(2,y)}, r1 = {(a,1)}: $\\Pi_B(r_1) = \\{1\\}$, $\\Pi_C(r_2) = \\{1,2\\}$; A holds, B and C fail."
+      "verification": "Counterexample for B/C: r2 = {(1,x),(2,y)}, r1 = {(a,1)}: $\\Pi_B(r_1) = \\{1\\}$, $\\Pi_C(r_2) = \\{1,2\\}$; A holds, B and C fail.",
+      "shortcut": "Pointer minus target is empty. B points, C is the target: $\\Pi_B(r_1) - \\Pi_C(r_2) = \\emptyset$.\n\n- **Works when:** “always” is asked and B has no NULL.\n- **Fails when:** every key of r2 happens to be used. Then B and C are true too, but only in that state."
     },
     "cse-2012-cs-44": {
       "approach": "Store-and-forward pipelining: the first packet needs 3 transmissions and 3 propagations; after that one packet arrives every transmission time.",

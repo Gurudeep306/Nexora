@@ -4824,7 +4824,8 @@
       "pitfalls": [
         "Referential integrity checks only non-NULL foreign-key values."
       ],
-      "verification": "Entity integrity: no primary-key attribute is NULL; referential integrity: every non-NULL foreign key matches a primary key."
+      "verification": "Entity integrity: no primary-key attribute is NULL; referential integrity: every non-NULL foreign key matches a primary key.",
+      "shortcut": "(i) sets a **foreign** key to NULL: allowed. (ii) sets a **primary** key to NULL: refused, whoever points at it. So (i) succeeds and (ii) fails.\n\n- **Works when:** the column is not declared NOT NULL.\n- **Fails when:** Student.Dept_id were NOT NULL, or part of the primary key. Then (i) fails as well."
     },
     "it-2004-it-79": {
       "approach": "A B-tree node of order p holds p block pointers, $p-1$ keys and $p-1$ data pointers; make the total fit in 512 bytes.",

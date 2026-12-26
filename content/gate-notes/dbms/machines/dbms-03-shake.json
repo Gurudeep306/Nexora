@@ -1,0 +1,23 @@
+{
+  "kind": "database",
+  "view": "relations/set",
+  "title": "Shake the table",
+  "hint": "What changes when the rows trade places? What when a row is written twice?",
+  "data": {
+    "college": {
+      "table": "student",
+      "cols": [
+        "roll",
+        "name",
+        "dept_id",
+        "year"
+      ],
+      "rows": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    }
+  }
+}

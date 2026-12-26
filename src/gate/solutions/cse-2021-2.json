@@ -1006,7 +1006,8 @@
           "reason": "Correct."
         }
       ],
-      "verification": "SQL allows multiple `FOREIGN KEY` clauses per table and `REFERENCES` to the same table."
+      "verification": "SQL allows multiple `FOREIGN KEY` clauses per table and `REFERENCES` to the same table.",
+      "shortcut": "Kill both with one table: teacher(teacher_id, dept_id, head_id) has two foreign keys, and head_id points at teacher itself. Both are false.\n\n- **Works when:** a statement says “at most one” or “cannot”.\n- **Fails when:** it speaks of the primary key. A relation has exactly one."
     },
     "cse-2021-2-cs-7": {
       "approach": "The second segment of the handshake is the SYN-ACK: Q announces its own ISN $Y$ (SYN = 1) and acknowledges P's SYN, which consumes one sequence number, so ACK number $= X+1$.",

@@ -1,0 +1,34 @@
+{
+  "kind": "database",
+  "view": "intro/sort",
+  "title": "Your turn: heading or rows?",
+  "data": {
+    "ask": "Does it belong to the schema or to today’s instance?",
+    "options": [
+      "schema",
+      "instance"
+    ],
+    "items": [
+      {
+        "name": "The degree",
+        "is": "schema",
+        "why": "it counts the columns, and they stand in the heading."
+      },
+      {
+        "name": "The cardinality",
+        "is": "instance",
+        "why": "it counts the rows, and a new student changes it."
+      },
+      {
+        "name": "The domain of year",
+        "is": "schema",
+        "why": "it says which values are allowed, not which are there."
+      },
+      {
+        "name": "Asha is in year 2",
+        "is": "instance",
+        "why": "it is a fact of today. Next year it is another."
+      }
+    ]
+  }
+}

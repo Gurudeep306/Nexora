@@ -1,0 +1,40 @@
+{
+  "kind": "database",
+  "view": "relations/refute",
+  "title": "A phone for each customer",
+  "data": {
+    "cols": [
+      "cid",
+      "name",
+      "phone"
+    ],
+    "rows": [
+      [
+        1,
+        "Asha",
+        98450
+      ],
+      [
+        2,
+        "Omar",
+        98451
+      ],
+      [
+        3,
+        "Nisha",
+        98452
+      ]
+    ],
+    "claim": "phone",
+    "more": [
+      {
+        "cells": [
+          4,
+          "Zoya",
+          98450
+        ],
+        "why": "Zoya gives the phone of the family, which is Asha’s number too. No rule forbids it."
+      }
+    ]
+  }
+}

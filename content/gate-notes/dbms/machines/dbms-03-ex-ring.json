@@ -1,0 +1,24 @@
+{
+  "kind": "database",
+  "view": "relations/cascade",
+  "title": "A ring of rows",
+  "data": {
+    "cols": [
+      "K",
+      "F"
+    ],
+    "tries": [
+      {
+        "name": "The ring",
+        "lines": [
+          "1 2",
+          "2 3",
+          "3 1",
+          "4 2",
+          "5 5"
+        ],
+        "del": 3
+      }
+    ]
+  }
+}

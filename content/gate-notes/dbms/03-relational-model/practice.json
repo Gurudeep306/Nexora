@@ -1,0 +1,821 @@
+[
+  {
+    "id": "nx-dbms-03-01-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A relation has the attributes flight, day, gate, pilot. On Monday it has 40 tuples. On Tuesday 12 tuples are deleted and 7 are inserted. What is the sum of its degree and its cardinality on Tuesday evening?",
+    "answer": 39,
+    "solution": [
+      "Degree: 4 attributes. No insert or delete changes this.",
+      "Cardinality: $40 - 12 + 7 = 35$.",
+      "Sum: $4 + 35 = 39$."
+    ],
+    "concept": "Inserts and deletes change the cardinality, never the degree.",
+    "common_wrong": [
+      {
+        "answer": 44,
+        "why": "The degree with the old number of tuples. The changes are left out."
+      },
+      {
+        "answer": 35,
+        "why": "This is the cardinality alone."
+      }
+    ],
+    "blocks": [
+      "rule-sizes",
+      "trick-degree-heading"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-03-01-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "r is an instance of R(A, B, C). The domain of A has 2 values, that of B has 4 and that of C has 5. Which statements are always true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "r has at most 40 tuples."
+      },
+      {
+        "l": "B",
+        "t": "r has at least one tuple."
+      },
+      {
+        "l": "C",
+        "t": "No two tuples of r agree in A, B and C."
+      },
+      {
+        "l": "D",
+        "t": "If r has more than 20 tuples, both values of A occur in it."
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "Possible tuples: $2 \\cdot 4 \\cdot 5 = 40$. A is right.",
+      "An empty relation is legal, so B is wrong.",
+      "A relation is a set, so C is right.",
+      "With one value of A there are only $4 \\cdot 5 = 20$ tuples. More than 20 need the second value: D is right."
+    ],
+    "concept": "A relation is a subset of the product of its domains.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "C"
+        ],
+        "why": "Count the tuples that share one value of A: there are at most 20."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "The empty set is a set too."
+      }
+    ],
+    "blocks": [
+      "rule-sizes",
+      "ex-largest"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-03-01-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "In a table of 50 employees, 8 have NULL as their bonus. 30 have a bonus above 1000, and the others have exactly 1000 or less. How many rows satisfy “not (bonus > 1000)”?",
+    "answer": 12,
+    "solution": [
+      "With a value: $50 - 8 = 42$ rows. Of them 30 answer true and 12 false.",
+      "Not false is true: 12 rows.",
+      "For the 8 empty places the answer is unknown, and not unknown is unknown."
+    ],
+    "concept": "“not” does not turn unknown into true.",
+    "common_wrong": [
+      {
+        "answer": 20,
+        "why": "The 8 rows with NULL are counted as “not above 1000”."
+      }
+    ],
+    "blocks": [
+      "rule-null",
+      "ex-both-halves"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-03-01-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In one row, x is NULL and y is 4. What does the condition “(x > 3 or y = 4) and not (x = 3)” give?",
+    "options": [
+      {
+        "l": "A",
+        "t": "true"
+      },
+      {
+        "l": "B",
+        "t": "false"
+      },
+      {
+        "l": "C",
+        "t": "unknown"
+      },
+      {
+        "l": "D",
+        "t": "an error"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "x > 3 is unknown, y = 4 is true: unknown or true is true.",
+      "x = 3 is unknown, so “not (x = 3)” is unknown.",
+      "true and unknown is unknown."
+    ],
+    "concept": "“and” needs both sides true.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "“not (x = 3)” looks true, because NULL is not 3. But every comparison with NULL is unknown."
+      },
+      {
+        "answer": "B",
+        "why": "For “false”, one side of “and” would have to be false. None is."
+      }
+    ],
+    "blocks": [
+      "rule-null",
+      "trick-put-any-value"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-03-01-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The column `end_day` of a table of jobs is NULL in one row. Which conclusion is allowed?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The job has ended on an unknown day."
+      },
+      {
+        "l": "B",
+        "t": "The job has not ended."
+      },
+      {
+        "l": "C",
+        "t": "The value is 0."
+      },
+      {
+        "l": "D",
+        "t": "From the table alone, none of the three follows."
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "NULL can mean “not known” or “does not exist”.",
+      "A takes the first meaning, B the second. The table does not say which.",
+      "C is wrong because 0 is a value, and NULL is none."
+    ],
+    "concept": "NULL says that a value is missing, not why.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "This is how many people use it, but it must be agreed on. NULL itself does not say it."
+      }
+    ],
+    "blocks": [
+      "rule-null"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-03-02-q01",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "R(A, B, C) has the rows (1, 1, 2), (1, 2, 1), (2, 1, 1), (2, 2, 2), (3, 1, 3), (3, 3, 1). Which sets are candidate keys of this instance?",
+    "options": [
+      {
+        "l": "A",
+        "t": "{A}"
+      },
+      {
+        "l": "B",
+        "t": "{A, B}"
+      },
+      {
+        "l": "C",
+        "t": "{B, C}"
+      },
+      {
+        "l": "D",
+        "t": "{A, C}"
+      }
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "Every single column repeats a value, so no single attribute is a key.",
+      "AB: 11, 12, 21, 22, 31, 33 all differ. AC: 12, 11, 21, 22, 33, 31 all differ.",
+      "BC: 12, 21, 11, 22, 13, 31 all differ.",
+      "No part of these pairs is a key, so all three pairs are candidate keys."
+    ],
+    "concept": "Test single attributes first, then pairs.",
+    "common_wrong": [
+      {
+        "answer": [
+          "B",
+          "D"
+        ],
+        "why": "BC has six different pairs too: 12, 21, 11, 22, 13, 31."
+      }
+    ],
+    "blocks": [
+      "rule-keys",
+      "ex-by-hand"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-03-02-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Each row of loan(card_no, copy_no, day_out, day_back) is one loan. A copy can be lent again after it is back, also to the same card and even on the same day it came back, but it is lent at most once on any one day. Which is a candidate key?",
+    "options": [
+      {
+        "l": "A",
+        "t": "{card_no}"
+      },
+      {
+        "l": "B",
+        "t": "{copy_no}"
+      },
+      {
+        "l": "C",
+        "t": "{copy_no, day_out}"
+      },
+      {
+        "l": "D",
+        "t": "{card_no, copy_no, day_out}"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "One card has many loans, and one copy is lent many times. A and B repeat.",
+      "On one day a copy goes out at most once: {copy_no, day_out} never repeats, and no part of it is enough.",
+      "In D the card can be left out."
+    ],
+    "concept": "Unique, and with nothing to leave out.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "It is a superkey, but `card_no` is a spare part."
+      },
+      {
+        "answer": "B",
+        "why": "“One row for each copy” is not said. A copy goes out again and again."
+      }
+    ],
+    "blocks": [
+      "trick-shared-thing",
+      "ex-room-hour"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-03-02-q03",
+    "type": "NAT",
+    "marks": 1,
+    "text": "T(P, Q) has the rows (4, 7), (5, 7), (4, 9), (5, X), (6, 2). For which value of X is {P, Q} **not** a superkey of this instance?",
+    "answer": 7,
+    "solution": [
+      "The row (5, X) can clash only with a row with P = 5.",
+      "The only one is (5, 7).",
+      "So X = 7 makes two equal rows."
+    ],
+    "concept": "Only rows that agree in P matter.",
+    "common_wrong": [
+      {
+        "answer": 9,
+        "why": "(4, 9) has another P, so it never clashes."
+      }
+    ],
+    "blocks": [
+      "trick-only-equal-partner"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-03-02-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "A legal instance of R(A, B, C) has the rows (1, 2, 3), (1, 2, 4), (2, 2, 5). Which statements are certain for the schema R?",
+    "options": [
+      {
+        "l": "A",
+        "t": "{A, B} is not a superkey."
+      },
+      {
+        "l": "B",
+        "t": "{C} is a candidate key."
+      },
+      {
+        "l": "C",
+        "t": "{B} is not a superkey."
+      },
+      {
+        "l": "D",
+        "t": "{A, B, C} is a superkey."
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "Rows 1 and 2 agree in A and B. So AB is no superkey, and neither is its part B.",
+      "C differs in these rows, but tomorrow it may repeat. B is not certain.",
+      "A relation is a set: no two tuples agree in all attributes. D is always true."
+    ],
+    "concept": "Rows refute keys. That all attributes together are a superkey comes from the definition.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "Distinct values in C prove nothing for later rows."
+      },
+      {
+        "answer": [
+          "A",
+          "C"
+        ],
+        "why": "D needs no rows: a relation has no two equal tuples."
+      }
+    ],
+    "blocks": [
+      "rule-instance",
+      "trick-no-is-certain"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-03-02-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "An instance of R(A, B) has 5 tuples, and all values of A differ. A sixth tuple is inserted and is legal. Which statement is right?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A must still differ in all tuples."
+      },
+      {
+        "l": "B",
+        "t": "A may repeat now, unless A was declared a key."
+      },
+      {
+        "l": "C",
+        "t": "B cannot be a key."
+      },
+      {
+        "l": "D",
+        "t": "{A, B} may repeat now."
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Nothing was promised about A, so it may repeat.",
+      "D is impossible: a relation has no two equal tuples.",
+      "C is not known: nothing is said about B."
+    ],
+    "concept": "Only a declared rule binds future rows.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Five rows without a clash are not a promise."
+      }
+    ],
+    "blocks": [
+      "rule-instance",
+      "ex-shared-phone"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-03-03-q01",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "orders(ono, cid) has the foreign key cid to customer(cid, name). NULL is allowed in orders.cid. No action is declared for deletes and updates, so a change that breaks the constraint is refused. Which changes can **never** be refused because of this foreign key?",
+    "options": [
+      {
+        "l": "A",
+        "t": "inserting a customer"
+      },
+      {
+        "l": "B",
+        "t": "deleting an order"
+      },
+      {
+        "l": "C",
+        "t": "setting cid of an order to NULL"
+      },
+      {
+        "l": "D",
+        "t": "changing the name of a customer"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A new customer brings no thread, and a deleted order takes one away.",
+      "NULL points nowhere.",
+      "The name is not the key that orders point at."
+    ],
+    "concept": "Only new foreign key values and lost keys are dangerous.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "NULL is a legal foreign key value, and the name plays no part."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "C is safe as well: NULL never dangles."
+      }
+    ],
+    "blocks": [
+      "rule-operations",
+      "trick-new-thread-lost-post"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-03-03-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "emp(eno, dno) has the primary key eno, and dno is a foreign key to dept(dno, name) with the primary key dno. No column is declared NOT NULL beyond that. Which insert is refused in any state?",
+    "options": [
+      {
+        "l": "A",
+        "t": "(7, NULL) into emp"
+      },
+      {
+        "l": "B",
+        "t": "(NULL, 'Sales') into dept"
+      },
+      {
+        "l": "C",
+        "t": "(9, NULL) into dept"
+      },
+      {
+        "l": "D",
+        "t": "none of them"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "A leaves the foreign key empty: allowed.",
+      "B leaves the primary key empty: refused by entity integrity.",
+      "C leaves the name empty: allowed. A and C fail only if the key 7 or 9 is taken already."
+    ],
+    "concept": "Primary key never NULL, foreign key may be NULL.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "A foreign key may be NULL when nothing else is said."
+      }
+    ],
+    "blocks": [
+      "rule-operations"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-03-03-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "P(a, x) and Q(b, y) both have foreign keys to T(t): x and y point at t. There are no NULLs. Which is always empty?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\Pi_x(P) - \\Pi_y(Q)$"
+      },
+      {
+        "l": "B",
+        "t": "$\\Pi_t(T) - \\Pi_x(P)$"
+      },
+      {
+        "l": "C",
+        "t": "$(\\Pi_x(P) \\cup \\Pi_y(Q)) - \\Pi_t(T)$"
+      },
+      {
+        "l": "D",
+        "t": "$\\Pi_x(P) \\cap \\Pi_y(Q)$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "All x and all y lie in T, so their union does too: C is empty.",
+      "A: x may be 1 while y is always 2.",
+      "B: an unused t is left over. D: both may use the same t."
+    ],
+    "concept": "Pointer minus target is empty. Two pointers know nothing of each other.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Both lie in T, but one need not lie in the other."
+      }
+    ],
+    "blocks": [
+      "rule-subset",
+      "trick-user-minus-owner"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-03-03-q04",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which statements about the relational model are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A foreign key can be part of the primary key of its relation."
+      },
+      {
+        "l": "B",
+        "t": "A foreign key must have the same name as the key it refers to."
+      },
+      {
+        "l": "C",
+        "t": "Two foreign keys of one relation can refer to the same relation."
+      },
+      {
+        "l": "D",
+        "t": "A foreign key may refer to a candidate key that is not the primary key."
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: `enrolled.roll` is part of the key and points at student.",
+      "B: `head_id` points at `teacher_id`. Names are free.",
+      "C: home and guest both point at team.",
+      "D: the target must be a candidate key. Which one was chosen as primary does not matter."
+    ],
+    "concept": "One example is enough to show “can”.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "C"
+        ],
+        "why": "A foreign key needs a target that names one row. Every candidate key does that."
+      }
+    ],
+    "blocks": [
+      "rule-freedom",
+      "trick-kill-with-college"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-03-03-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Every box gets a table, and M:N relationships get tables of their own; other diamonds fold into a box. Author *writes* Book, M:N. Book *has* Copy, 1:N, where Copy is weak. Member *borrows* Copy, 1:N. Member *invites* Member, 1:N. A foreign key with several attributes counts as one. How many foreign keys are there in all?",
+    "answer": 5,
+    "solution": [
+      "*writes* has its own table with 2 foreign keys, to Author and to Book.",
+      "Copy holds the key of its owner Book: 1. It also holds the member who borrows it: 1.",
+      "Member holds the member who invited them: 1.",
+      "$2 + 2 + 1 = 5$."
+    ],
+    "concept": "Every folded diamond is one foreign key, every M:N diamond two.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "The weak entity set’s owner key is a foreign key as well."
+      },
+      {
+        "answer": 6,
+        "why": "*invites* is 1:N, so it folds into one column."
+      }
+    ],
+    "blocks": [
+      "rule-freedom",
+      "ex-match"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-03-04-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "R(P, Q) has the key P, and Q refers to P with on delete cascade. The rows are (1, 1), (2, 1), (3, 2), (4, 2), (5, 4), (6, 5), (7, 3), (8, 1). The row (2, 1) is deleted. How many additional rows are deleted?",
+    "answer": 5,
+    "solution": [
+      "Q = 2: rows 3 and 4.",
+      "Q = 3: row 7. Q = 4: row 5.",
+      "Q = 5: row 6. Q = 6 and Q = 7: none.",
+      "Rows 3, 4, 5, 6, 7: 5 more."
+    ],
+    "concept": "From the key to the foreign key, round by round.",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "The row (2, 1) itself is not additional."
+      },
+      {
+        "answer": 2,
+        "why": "This is only the first round."
+      }
+    ],
+    "blocks": [
+      "rule-cascade",
+      "trick-key-to-foreign"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-03-04-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A(a) is pointed at by B(b, a) with on delete cascade. B is pointed at by C(c, b) with on delete set null. C is pointed at by D(d, c) with on delete cascade. A has the row 1. B has (10, 1), (11, 1). C has (20, 10), (21, 11), (22, 11). D has (30, 20), (31, 21). The row 1 of A is deleted. How many additional rows are deleted in all tables together?",
+    "answer": 2,
+    "solution": [
+      "B: both rows have a = 1 and go: 2.",
+      "C: all three rows lose their value b, but they stay.",
+      "D points at C, and no row of C has gone: 0. Together 2."
+    ],
+    "concept": "Set null stops the wave.",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "This follows the wave through C as if it said cascade."
+      },
+      {
+        "answer": 5,
+        "why": "The rows of C are changed, not deleted."
+      }
+    ],
+    "blocks": [
+      "trick-first-arrow",
+      "rule-cascade"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-03-04-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "child.pid is a foreign key to parent.pid with on delete cascade. The only child of parent 5 is deleted from the table child. What happens to parent 5?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It is deleted by the cascade."
+      },
+      {
+        "l": "B",
+        "t": "Its key is set to NULL."
+      },
+      {
+        "l": "C",
+        "t": "Nothing."
+      },
+      {
+        "l": "D",
+        "t": "The delete is refused."
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The arrow starts at child. The action speaks of what happens to **child** when a **parent** goes.",
+      "Deleting a pointing row leaves no value without a target."
+    ],
+    "concept": "A cascade runs against the arrow: from the target to the pointers.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "This reads the cascade the wrong way round."
+      }
+    ],
+    "blocks": [
+      "trick-key-to-foreign",
+      "ex-manager"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-03-04-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "With on delete set null, the foreign key column must allow NULL."
+      },
+      {
+        "l": "B",
+        "t": "With on delete cascade everywhere, a delete in a table with foreign keys to itself can empty the whole table."
+      },
+      {
+        "l": "C",
+        "t": "With on delete restrict, a row that nobody points at can be deleted."
+      },
+      {
+        "l": "D",
+        "t": "With on update cascade, a change of any column of the target is passed on."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "A: a column declared NOT NULL cannot take the NULL, so the delete would fail.",
+      "B: in a ring of rows all of them go.",
+      "C: restrict refuses only when somebody points at the row.",
+      "D: only a change of the **key** that is pointed at is passed on."
+    ],
+    "concept": "The action needs a pointing row, and an update needs a changed key.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "C"
+        ],
+        "why": "Think of the ring: rows that point at each other in a circle all go."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "A changed name in department does not reach student."
+      }
+    ],
+    "blocks": [
+      "rule-cascade",
+      "ex-ring",
+      "ex-new-key"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-03-04-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "dept(dno, head) and emp(eno, dno). emp.dno refers to dept.dno and dept.head refers to emp.eno, both with on update cascade. dept has (1, 7), (2, 9). emp has (7, 1), (8, 1), (9, 2). In dept, dno 1 is changed to 5. How many rows change in the two tables together, with the row of dept?",
+    "answer": 3,
+    "solution": [
+      "The row of dept becomes (5, 7).",
+      "emp rows with dno 1: (7, 1) and (8, 1). They become (7, 5) and (8, 5).",
+      "No eno has changed, so dept.head is not touched. $1 + 2 = 3$."
+    ],
+    "concept": "An update goes on only where a key that is pointed at has changed.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "dept.head points at eno, and eno is still 7."
+      }
+    ],
+    "blocks": [
+      "ex-new-key",
+      "rule-cascade"
+    ],
+    "source": "nexora"
+  }
+]

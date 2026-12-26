@@ -1,0 +1,81 @@
+{
+  "kind": "database",
+  "view": "relations/schema",
+  "title": "Our college, drawn with arrows",
+  "hint": "Each arrow starts at a foreign key and ends at the key it points at.",
+  "wide": true,
+  "data": {
+    "tables": [
+      {
+        "name": "enrolled",
+        "cols": [
+          "roll",
+          "course_id",
+          "marks"
+        ],
+        "key": [
+          "roll",
+          "course_id"
+        ]
+      },
+      {
+        "name": "student",
+        "cols": [
+          "roll",
+          "name",
+          "dept_id"
+        ],
+        "key": [
+          "roll"
+        ]
+      },
+      {
+        "name": "department",
+        "cols": [
+          "dept_id",
+          "name"
+        ],
+        "key": [
+          "dept_id"
+        ]
+      },
+      {
+        "name": "teacher",
+        "cols": [
+          "teacher_id",
+          "dept_id",
+          "head_id"
+        ],
+        "key": [
+          "teacher_id"
+        ]
+      }
+    ],
+    "refs": [
+      {
+        "from": "student",
+        "col": "dept_id",
+        "to": "department",
+        "why": "A student belongs to a department that exists, or to none yet."
+      },
+      {
+        "from": "enrolled",
+        "col": "roll",
+        "to": "student",
+        "why": "A column can be part of the key and a foreign key at once. course_id points at the table course in the same way; that table is left out here."
+      },
+      {
+        "from": "teacher",
+        "col": "dept_id",
+        "to": "department",
+        "why": "Two tables may point at the same one."
+      },
+      {
+        "from": "teacher",
+        "col": "head_id",
+        "to": "teacher",
+        "why": "The head of a teacher is a teacher, so the arrow comes back to its own table. And one table may have many foreign keys."
+      }
+    ]
+  }
+}

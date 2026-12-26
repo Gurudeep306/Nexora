@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "title": "Tables that keep their word",
+  "hint": "Four acts: a set, a key, an arrow, and a delete that runs along the arrows.",
+  "acts": [
+    "dbms-03-shake",
+    "dbms-03-cover",
+    "dbms-03-four",
+    "dbms-03-wave"
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "Two foreign keys in a row",
+  "data": {
+    "steps": [
+      {
+        "title": "Three tables",
+        "why": "In B the key x is also a foreign key to C. A.x points at B.",
+        "tables": [
+          {
+            "name": "A",
+            "cols": [
+              "id",
+              "x"
+            ],
+            "rows": [
+              [
+                "a1",
+                1
+              ],
+              [
+                "a2",
+                1
+              ]
+            ]
+          },
+          {
+            "name": "B",
+            "cols": [
+              "x"
+            ],
+            "rows": [
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ]
+          },
+          {
+            "name": "C",
+            "cols": [
+              "x"
+            ],
+            "rows": [
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Values of A lie in B",
+        "why": "The value 1 is there.",
+        "result": "A ⊆ B",
+        "tables": [
+          {
+            "name": "A",
+            "cols": [
+              "id",
+              "x"
+            ],
+            "rows": [
+              [
+                "a1",
+                1
+              ],
+              [
+                "a2",
+                1
+              ]
+            ],
+            "now": [
+              "a1.x",
+              "a2.x"
+            ]
+          },
+          {
+            "name": "B",
+            "cols": [
+              "x"
+            ],
+            "rows": [
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            "now": [
+              "1"
+            ]
+          },
+          {
+            "name": "C",
+            "cols": [
+              "x"
+            ],
+            "rows": [
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Values of B lie in C",
+        "why": "So 1 is there too, although A never mentions C.",
+        "result": "A ⊆ B ⊆ C",
+        "tables": [
+          {
+            "name": "A",
+            "cols": [
+              "id",
+              "x"
+            ],
+            "rows": [
+              [
+                "a1",
+                1
+              ],
+              [
+                "a2",
+                1
+              ]
+            ]
+          },
+          {
+            "name": "B",
+            "cols": [
+              "x"
+            ],
+            "rows": [
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ],
+            "now": [
+              "1",
+              "2"
+            ]
+          },
+          {
+            "name": "C",
+            "cols": [
+              "x"
+            ],
+            "rows": [
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                3
+              ]
+            ],
+            "now": [
+              "1",
+              "2"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

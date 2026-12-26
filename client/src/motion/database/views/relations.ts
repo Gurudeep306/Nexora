@@ -46,13 +46,18 @@ function rows(s: Store, tones: Record<string, Tone> = {}, cells: Record<string, 
       return onlyLit && !lit[at] ? [] : [{ id: at, from: `${a.name}.${id}.${f.col}`, to: `${b.name}.${rid(v)}`, tone: lit[at] }]
     })
   })
-  return { id: 'rows', kind: 'relations', tables: s.tables.map((t) => rel(s, t, tones, cells)), arrows }
+  return { id: 'rows', kind: 'relations', stack: true, tables: s.tables.map((t) => rel(s, t, tones, cells)), arrows }
 }
-const refusal = (o: Outcome, c: Change): [string, string] => {
+const refusal = (o: Outcome, c: Change, s: Store): [string, string] => {
   const b = o.because!
   if (b.rule === 'no such row') { const f = b.ref!; return ['Refused: it would point at nothing', `${f.from}.${f.col} must meet a row of ${f.to}, and there is none with this value.`] }
   if (b.rule === 'key taken') return ['Refused: the key is taken', `Another row of ${b.table} has this key already. Two rows with one key could not be told apart.`]
   if (b.rule === 'key empty') return ['Refused: the key would be empty', `A primary key is never NULL: a row without a key cannot be named.`]
+  if (b.rule === 'still in use') {
+    const t = s.tables.find((x) => x.name === b.table)!
+    const met = t.rows.find((r) => r[t.cols.indexOf(t.key)] === b.key)![t.cols.indexOf(b.ref!.col)]
+    if (b.ref!.to !== c.table || (c.kind !== 'insert' && met !== c.key)) return ['Refused: a later row is still in use', `The cascade would reach ${b.ref!.to} ${say(met)}, and ${b.table} ${say(b.key)} points at that row and restricts it. So not one row is deleted.`]
+  }
   if (b.rule === 'still in use') return ['Refused: the row is still in use', `${b.table} ${say(b.key)} points at it. After the ${c.kind} it would point at nothing.`]
   return ['Nothing happens', 'There is no such row.']
 }
@@ -74,7 +79,7 @@ function play(d: Changes, name: string | undefined, act?: Action): ReturnType<Re
     if (o.ok) for (const g of s.refs.filter((x) => x.from === t.name)) { const v = op.row[t.cols.indexOf(g.col)]; if (v !== null) p.arrows!.push({ id: `new-${g.col}`, from: `${t.name}.new.${g.col}`, to: `${g.to}.${g.to === t.name && v === op.row[t.cols.indexOf(t.key)] ? 'new' : rid(v)}`, tone: 'now' }) }
     const free = s.refs.filter((x) => x.from === t.name && op.row[t.cols.indexOf(x.col)] === null)
     if (o.ok) n.step('Allowed', free.length ? `${list(free.map((x) => x.col))} is NULL: this row points nowhere, and that breaks nothing.` : s.refs.some((x) => x.from === t.name) ? 'The key is new, and every foreign key value finds its row.' : `The key is new. Nothing points at this row yet, and nothing has to.`, [p], { result: 'done' })
-    else n.step(...refusal(o, op), [p], { result: 'nothing is changed' })
+    else n.step(...refusal(o, op, s), [p], { result: 'nothing is changed' })
     return n.done()
   }
   const incoming = (hits: Hit[]) => Object.fromEntries(hits.flatMap((h) => s.refs.filter((f) => f.from === h.table && f.to === h.by?.table).map((f) => [`${h.table}-${rid(h.key)}-${f.col}`, 'now' as Tone])))
@@ -83,7 +88,7 @@ function play(d: Changes, name: string | undefined, act?: Action): ReturnType<Re
     const cells = b.rule === 'still in use' ? { [`${b.table}.${rid(b.key)}`]: { [b.ref!.col]: 'bad' as Tone } } : op.kind === 'update' ? { [at]: { [op.col]: 'bad' as Tone } } : {}
     const lit = b.rule === 'still in use' ? { [`${b.table}-${rid(b.key)}-${b.ref!.col}`]: 'bad' as Tone } : {}
     n.step(op.name, op.kind === 'delete' ? 'Who points at this row?' : `${op.col} should become ${say(op.value)}.`, [rows(s, { [at]: 'now' }, {}, {}, arrowsIn)])
-    n.step(...refusal(o, op), [rows(s, b.rule === 'still in use' ? { [at]: 'now' } : {}, cells, lit, arrowsIn)], { result: 'nothing is changed' })
+    n.step(...refusal(o, op, s), [rows(s, b.rule === 'still in use' ? { [at]: 'now' } : {}, cells, lit, arrowsIn)], { result: 'nothing is changed' })
     return n.done()
   }
   n.step(op.name, op.kind === 'delete' ? 'This row goes. Who points at it?' : `${op.col} becomes ${say(op.value)}.`, [rows(s, op.kind === 'delete' ? { [at]: 'now' } : {}, op.kind === 'update' ? { [at]: { [op.col]: 'now' } } : {}, incoming(o.waves[0] ?? []), arrowsIn)])
@@ -103,7 +108,7 @@ function play(d: Changes, name: string | undefined, act?: Action): ReturnType<Re
     }
     const [del, nul, chg] = (['delete', 'null', 'change'] as const).map((k) => w.filter((h) => h.what === k))
     const names = (hs: Hit[]) => list([...new Set(hs.map((h) => h.table))].map((t) => `${t} ${list(hs.filter((h) => h.table === t).map((h) => say(h.key)))}`))
-    const why = [del.length ? `${names(del)} pointed at a row that is gone. With cascade they go too${o.waves[i + 1] ? ', and someone points at them' : ', and nobody points at them'}.` : '', nul.length ? `In ${names(nul)} the value becomes NULL. The rows stay, so nothing goes on from here.` : '', chg.length ? `${names(chg)} follow the new value.` : ''].filter(Boolean).join(' ')
+    const why = [del.length ? `${names(del)} pointed at a row that is gone. With cascade ${del.length > 1 ? 'they go' : 'it goes'} too, and ${o.waves[i + 1] ? 'someone' : 'nobody'} points at ${del.length > 1 ? 'them' : 'it'}.` : '', nul.length ? `In ${names(nul)} the value becomes NULL. The rows stay, so nothing goes on from here.` : '', chg.length ? `${names(chg)} follow the new value.` : ''].filter(Boolean).join(' ')
     n.step(del.length ? `Round ${i + 1}: ${many(del.length)} more` : nul.length ? 'The value is emptied' : 'The value follows', why, [rows(cur, tones, cells, lit, arrowsIn)], { result: op.kind === 'delete' ? `${many(gone)} more deleted` : undefined })
     for (const h of del) past[`${h.table}.${rid(h.key)}`] = 'gone'
   })
@@ -258,6 +263,7 @@ export const views: Views = {
   inside: view<{ a: { name: string; cols: string[]; col: string; rows: Cells[] }; b: { name: string; cols: string[]; col: string; rows: Cells[] }; more: Cells }>({
     make: (d) => {
       const n = db('Which difference is empty?')
+      const [A, B] = [d.a, d.b].map((t) => (d.a.col === d.b.col ? `${t.name}.${t.col}` : t.col))
       const pro = (t: typeof d.a, rs: Cells[]): Value[] => [...new Set(rs.map((r) => r[t.cols.indexOf(t.col)]).filter((v) => v !== null))]
       const T = (t: typeof d.a, rs: Cells[], key: boolean): Relation => ({ id: t.name, name: t.name, cols: t.cols.map((c): Column => ({ name: c, mark: c === t.col ? (key ? 'key' : 'foreign') : !key && c === t.cols[0] ? 'key' : undefined })), rows: rs.map((r) => ({ id: rid(r[0]), cells: r })) })
       const set = (id: string, name: string, col: string, vs: Value[], from: (v: Value) => string | undefined, tone: (v: Value) => Tone | undefined): Relation => ({ id, name, cols: [col], rows: vs.map((v) => ({ id: rid(v), cells: [v], from: from(v), tone: tone(v) })) })
@@ -266,28 +272,33 @@ export const views: Views = {
         const [ab, ba] = [pa.filter((v) => !pb.includes(v)), pb.filter((v) => !pa.includes(v))]
         const base = [T(d.a, rs, false), T(d.b, d.b.rows, true)]
         const src = (t: typeof d.a, all: Cells[]) => (v: Value) => (first ? `${t.name}.${rid(all.find((r) => r[t.cols.indexOf(t.col)] === v)![0])}` : undefined)
-        const show = (tone: (v: Value) => Tone | undefined, from = false): AnyPanel[] => [{ id: 'rows', kind: 'relations', tables: [...base, set('pa', `all ${d.a.col}`, d.a.col, pa, from ? src(d.a, rs) : () => undefined, tone), set('pb', `all ${d.b.col}`, d.b.col, pb, from ? src(d.b, d.b.rows) : () => undefined, tone)] }]
+        const show = (tone: (v: Value) => Tone | undefined, from = false): AnyPanel[] => [{ id: 'rows', kind: 'relations', tables: [...base, set('pa', `in ${d.a.name}`, d.a.col, pa, from ? src(d.a, rs) : () => undefined, tone), set('pb', `in ${d.b.name}`, d.b.col, pb, from ? src(d.b, d.b.rows) : () => undefined, tone)] }]
         return { ab, ba, show, base }
       }
       const one = run(d.a.rows, true)
       n.step('A foreign key and its key', `${d.a.name}.${d.a.col} points at ${d.b.name}.${d.b.col}. This state is legal.`, [{ id: 'rows', kind: 'relations', tables: one.base, arrows: d.a.rows.filter((r) => r[d.a.cols.indexOf(d.a.col)] !== null).map((r) => ({ id: rid(r[0]), from: `${d.a.name}.${rid(r[0])}.${d.a.col}`, to: `${d.b.name}.${rid(d.b.rows.find((q) => q[d.b.cols.indexOf(d.b.col)] === r[d.a.cols.indexOf(d.a.col)])![0])}` })) }])
-      n.step('Write each value once', `On one side all values of ${d.a.col}, on the other all values of ${d.b.col}.`, one.show(() => undefined, true))
-      n.step(`${d.a.col} without ${d.b.col}`, `Every value of ${d.a.col} has its row in ${d.b.name}. So nothing is left over, and that is true in every legal state.`, one.show((v) => (one.ab.includes(v) ? 'bad' : one.ba.includes(v) ? undefined : 'done')), { result: one.ab.length ? `{${one.ab.map(say).join(', ')}}` : 'empty' })
-      n.step(`${d.b.col} without ${d.a.col}`, one.ba.length ? `${list(one.ba.map(say))} ${one.ba.length > 1 ? 'are' : 'is'} there, and nobody points at ${one.ba.length > 1 ? 'them' : 'it'}. That is allowed.` : 'Here nothing is left either.', one.show((v) => (one.ba.includes(v) ? 'now' : 'gone')), { result: one.ba.length ? `{${one.ba.map(say).join(', ')}}` : 'empty' })
+      n.step('Write each value once', `On one side all values of ${A}, on the other all values of ${B}.`, one.show(() => undefined, true))
+      n.step(`${A} without ${B}`, `Every value of ${A} has its row in ${d.b.name}. So nothing is left over, and that is true in every legal state.`, one.show((v) => (one.ab.includes(v) ? 'bad' : one.ba.includes(v) ? undefined : 'done')), { result: one.ab.length ? `{${one.ab.map(say).join(', ')}}` : 'empty' })
+      n.step(`${B} without ${A}`, one.ba.length ? `${list(one.ba.map(say))} ${one.ba.length > 1 ? 'are' : 'is'} there, and nobody points at ${one.ba.length > 1 ? 'them' : 'it'}. That is allowed.` : 'Here nothing is left either.', one.show((v) => (one.ba.includes(v) ? 'now' : 'gone')), { result: one.ba.length ? `{${one.ba.map(say).join(', ')}}` : 'empty' })
       const two = run([...d.a.rows, d.more], false)
-      n.step('One more row', `Now ${d.b.col} without ${d.a.col} is ${two.ba.length ? `{${two.ba.map(say).join(', ')}}` : 'empty as well'}. It changes with the data; ${d.a.col} without ${d.b.col} stays empty.`, two.show((v) => (two.ba.includes(v) ? 'now' : 'done')), { result: 'only one of the two is certain' })
+      n.step('One more row', `Now ${B} without ${A} is ${two.ba.length ? `{${two.ba.map(say).join(', ')}}` : 'empty as well'}. It changes with the data; ${A} without ${B} stays empty.`, two.show((v) => (two.ba.includes(v) ? 'now' : 'done')), { result: 'only one of the two is certain' })
       return n.done()
     },
   }),
 
-  /** A schema diagram: only the headings, and one arrow after another. */
+  /** A schema diagram: every table is a card of its columns, and one arrow comes after another. Give the tables so that each arrow meets a neighbour. */
   schema: view<{ tables: { name: string; cols: string[]; key: string[] }[]; refs: { from: string; col: string; to: string; why: string }[] }>({
     problems: (d) => d.refs.filter((r) => !d.tables.some((t) => t.name === r.from && t.cols.includes(r.col)) || !d.tables.some((t) => t.name === r.to)).map((r) => `there is no ${r.from}.${r.col} or no ${r.to}`),
     make: (d) => {
       const n = db('A schema diagram')
-      const at = (k: number): AnyPanel[] => [{ id: 'rows', kind: 'relations', tables: d.tables.map((t) => ({ id: t.name, name: t.name, cols: t.cols.map((c): Column => ({ name: c, mark: t.key.includes(c) ? 'key' : d.refs.some((r) => r.from === t.name && r.col === c) ? 'foreign' : undefined, tone: k >= 0 && d.refs[k].from === t.name && d.refs[k].col === c ? 'now' : undefined })), rows: [] })), arrows: d.refs.slice(0, k + 1).map((r, i) => ({ id: `${r.from}-${r.col}`, from: `${r.from}.*.${r.col}`, to: `${r.to}.*`, tone: i === k ? 'now' : undefined })) }]
-      n.step('Only the headings', 'A schema diagram shows each table by its name and its columns. A full line under a name marks the key, a dotted line a foreign key.', at(-1), { result: many(d.tables.length, 'table') })
-      d.refs.forEach((r, i) => n.step(`${r.from}.${r.col} points at ${r.to}`, r.why, at(i), { result: many(i + 1, 'foreign key') }))
+      const role = (t: (typeof d.tables)[number], c: string) => [t.key.includes(c) ? 'key' : '', d.refs.some((r) => r.from === t.name && r.col === c) ? 'foreign' : ''].filter(Boolean).join(', ')
+      const at = (k: number): AnyPanel[] => [{
+        id: 'rows', kind: 'relations', stack: true,
+        tables: d.tables.map((t) => ({ id: t.name, name: t.name, cols: ['column', 'role'], rows: t.cols.map((c) => ({ id: `c-${c}`, cells: [c, role(t, c)], tone: k >= 0 && d.refs[k].from === t.name && d.refs[k].col === c ? 'now' as const : undefined })) })),
+        arrows: d.refs.slice(0, k + 1).map((r, i) => ({ id: `${r.from}-${r.col}`, from: `${r.from}.c-${r.col}`, to: `${r.to}.c-${d.tables.find((t) => t.name === r.to)!.key[0]}`, tone: i === k ? 'now' : undefined })),
+      }]
+      n.step('Only the headings', 'A schema diagram shows no data. Each card is one table with its columns, and says which of them are keys.', at(-1), { result: many(d.tables.length, 'table') })
+      d.refs.forEach((r, i) => n.step(`${r.col} points at ${r.to}`, r.why, at(i), { result: many(i + 1, 'foreign key') }))
       return n.done()
     },
   }),
