@@ -140,5 +140,23 @@ RAVI = {"took": {"cols": "roll* name course*", "rows": [[1, "Asha", "C1"], [1, "
 add("write-x-names", "algebra/run", "Two people, one name", tables=RAVI, tree=False, ask=ask(("by name", "π[name](σ[course = 'C1'](took)) ∩ π[name](σ[course = 'C2'](took))", "Ravi is in, and no Ravi took both: these are roll 2 and roll 7.")))
 add("write-x-offers", "algebra/run", "An offer after every interview", tables={"interview": {"cols": "firm* roll*", "rows": [["A", 1], ["B", 1], ["A", 2], ["B", 2]]}, "offer": {"cols": "firm* roll*", "rows": [["A", 1], ["B", 1], ["A", 2]]}}, tree=False, ask=ask(("every", "π[roll](interview) − π[roll](interview − offer)")))
 
+# ── reading-queries ─────────────────────────────────────────────────────────
+AGES = {"emp": {"cols": "id* age", "rows": [["e1", 30], ["e2", 25], ["e3", 41], ["e4", 25]]}}
+WORK = {"emp": {"cols": "id* age", "rows": [["e1", 50], ["e2", 40], ["e3", 45]]}, "dep": {"cols": "name* of age", "rows": [["Ila", "e1", 20], ["Dev", "e1", 14], ["Om", "e2", 12], ["Rani", "e2", 63], ["Tara", "e3", 47]]}}
+add("read-some", "algebra/partners", "What does the join leave?", "Who has no partner at all?", wide=True, tables=AGES, outer="emp", inner="emp", test="i.age < o.age", keep="some", words=["younger", "not younger"], called="id",
+    open=["Pairs with somebody younger", "The join puts each employee beside everybody who is younger. π then keeps the employee, however many partners there are."], end="One partner is enough to be here. Only those with the smallest age have none.")
+add("read-parts", "algebra/run", "The second half names the losers", "Read the right side of the minus first.", wide=True, tables=AGES, tree=False,
+    ask=ask(("all minus losers", "π[id](emp) − π[emp.id](emp ⋈[emp.age > b.age] ρ[b](emp))", "Everybody without those who have somebody younger: the youngest are left.")))
+add("read-none", "algebra/partners", "Who never loses?", "There are two at the end. Why?", wide=True, tables=AGES, outer="emp", inner="emp", test="i.age < o.age", keep="none", words=["younger", "not younger"], called="id",
+    open=["One person younger, and you go", "Each employee is held against all others. Whoever has somebody younger is taken away by the minus."], end="Nobody is younger than e2 and e4. A tie at the bottom leaves both.")
+add("read-x-second", "algebra/run", "The second largest", tables={"s": {"cols": "pay", "rows": [[90], [80], [70]]}}, tree=False,
+    ask=ask(("second", "π[a.pay](ρ[a](s) ⋈[a.pay < b.pay] ρ[b](s)) − π[a.pay](ρ[a](s) ⋈[a.pay < b.pay] ρ[b](s) ⋈[b.pay < c.pay] ρ[c](s))", "Beaten by one, but not by two in a row.")))
+add("read-x-self", "algebra/rows", "Everybody meets themselves", tables={"e": {"cols": "id age", "rows": [["e1", 30], ["e2", 25]]}}, ask=ask(("≥", "ρ[a](e) ⋈[a.age ≥ b.age] ρ[b](e)")))
+add("read-own", "algebra/partners", "Older than all of their own", "Rani is old. Whom does she spoil?", wide=True, tables=WORK, outer="emp", inner="dep", link="o.id = i.of", test="i.age ≥ o.age", keep="none", words=["as old or older", "younger"], called="id",
+    open=["Each employee with their own dependents", "The join has id = of, so only their own stand beside them. One who is as old or older is a counterexample."], end="e1 is older than all of their dependents. That is what the minus says: no counterexample.")
+add("read-x-some", "algebra/partners", "Without the minus: some", tables={"emp": WORK["emp"], "dep": {"cols": "of age", "rows": [[x[1], x[2]] for x in WORK["dep"]["rows"]]}}, outer="emp", inner="dep", link="o.id = i.of", test="i.age ≥ o.age", keep="some", words=["as old or older", "younger"], called="id",
+    open=["Now one is enough to stay", "The same join, but no minus around it."], end="e2 and e3 have a dependent who is as old or older.")
+add("read-x-girls", "algebra/missing", "A hole in the row of a course", tables={"took": {"cols": "course girl", "rows": [["c1", "f1"], ["c1", "f2"], ["c2", "f1"], ["c3", "f2"]]}, "girls": {"cols": "girl", "rows": [["f1"], ["f2"]]}}, have="took", need="girls", ask="Which course lacks a girl?", end="Step 5 is the answer of the question: c2 and c3.")
+
 if __name__ == "__main__":
     FIGS.write()

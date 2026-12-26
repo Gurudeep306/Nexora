@@ -2112,7 +2112,8 @@
           "reason": "Minimum-age employees are precisely the ones that never join."
         }
       ],
-      "verification": "Ages {20, 20, 30, 40}: output = employees aged 30 and 40 — all but the minimum-age ones."
+      "verification": "Ages {20, 20, 30, 40}: output = employees aged 30 and 40 — all but the minimum-age ones.",
+      "shortcut": "Ask who can never satisfy $age > age1$: the youngest. They alone are missing, so the result is everybody whose age is not the minimum. Check with 20, 30, 40: $\\{30, 40\\}$, which rules out A, B and D.\n\n- **Works when:** the table is compared with its own copy.\n- **Fails when:** you see $>$ and think “maximum”. The oldest are only some of those who are in."
     },
     "cse-2021-1-cs-28": {
       "approach": "Concept tested: **tracing a synchronous T counter**. Each T input says which bit flips; compute all three from the present state, then flip them together.",

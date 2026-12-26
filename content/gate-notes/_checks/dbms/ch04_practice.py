@@ -131,4 +131,33 @@ answer("nx-dbms-04-07-q04", fits({"W": "a b"}, lambda t: {b for _, b in t["W"] i
 answer("nx-dbms-04-07-q05", len(ask("Emp − π[emp](Task − Done)", Emp=("emp", [(i,) for i in range(1, 6)]), Task=("emp job", [(1, "a"), (1, "b"), (2, "a"), (3, "b"), (3, "c"), (4, "c")]),
     Done=("emp job", [(1, "a"), (2, "a"), (2, "b"), (3, "b"), (3, "c")]))))
 
+# ── reading-queries ─────────────────────────────────────────────────────────
+def says(schemas, expr, sentences):
+    """Which sentences describe the expression, on random tables."""
+    right = dict.fromkeys(sentences, True)
+    for x in (tables(rnd, schemas) for _ in range(500)):
+        got, t = ask(expr, db=x), {k: set(rows) for k, (_, rows) in x.items()}
+        for o, f in sentences.items():
+            right[o] &= got == {(w,) for w in f(t)}
+    return choices(**right)
+
+
+more = lambda t, i: sum(b < a for j, a in t["book"] if j == i for _, b in t["book"])  # noqa: E731
+prices = lambda t: [p for _, p in t["book"]]  # noqa: E731
+answer("nx-dbms-04-08-q01", says({"book": "id* price"}, "π[id](book) − π[id](book ⋈[price < price1] ρ[b(id1, price1)](book))", {
+    "A": lambda t: {i for i, p in t["book"] if p == min(prices(t))}, "B": lambda t: {i for i, p in t["book"] if p == max(prices(t))},
+    "C": lambda t: {i for i, p in t["book"] if p < max(prices(t))}, "D": lambda t: {i for i, _ in t["book"] if more(t, i) == 1}})[0])
+answer("nx-dbms-04-08-q02", len(ask("π[id](emp ⋈[pay < pay1] ρ[b(id1, pay1)](emp))", emp=("id pay", [(1, 10), (2, 20), (3, 20), (4, 30), (5, 30)]))))
+near = lambda t, c: [r for _, x, r in t["flat"] if x == c]  # noqa: E731
+answer("nx-dbms-04-08-q03", says({"shop": "sid* city rent", "flat": "fid* city rent"}, "π[sid](shop) − π[sid](shop ⋈[shop.city = flat.city ∧ shop.rent ≥ flat.rent] flat)", {
+    "A": lambda t: {s for s, _, r in t["shop"] if all(r < x for *_, x in t["flat"])}, "B": lambda t: {s for s, c, r in t["shop"] if any(r < x for x in near(t, c))},
+    "C": lambda t: {s for s, c, r in t["shop"] if all(r < x for x in near(t, c))}, "D": lambda t: {s for s, c, r in t["shop"] if all(r >= x for x in near(t, c))}})[0])
+staff, X = {"T": "tid* pay", "C": "cid* pay"}, "π[tid](T ⋈[T.pay > C.pay] C)"
+clerks = lambda t: [p for _, p in t["C"]]  # noqa: E731
+answer("nx-dbms-04-08-q04", says(staff, X, {"A": lambda t: {i for i, p in t["T"] if any(p > c for c in clerks(t))}, "B": lambda t: {i for i, p in t["T"] if all(p > c for c in clerks(t))}})
+       + says(staff, f"π[tid](T) − {X}", {"C": lambda t: {i for i, p in t["T"] if all(p <= c for c in clerks(t))}})
+       + (["D"] if len(ask(f"π[tid](T) − {X}", T=("tid pay", [(1, 5), (2, 6)]), C=("cid pay", []))) == 2 else []))
+tools = [(1, "a"), (1, "b"), (1, "c"), (2, "a"), (2, "c"), (3, "b"), (4, "a"), (4, "b"), (4, "c")]
+answer("nx-dbms-04-08-q05", len(ask("π[man]((π[man](has) × need) − has)", need=("tool", [("a",), ("b",), ("c",)]), has=("man tool", tools))))
+
 all_answered("nx-dbms-04-")

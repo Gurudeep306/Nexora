@@ -1492,5 +1492,207 @@
       "rule-both"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-08-q01",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$book(id, price)$ has the key $id$. What does the expression return?\n\n$$\\pi_{id}(book) - \\pi_{id}\\big(book \\bowtie_{price < price1} \\rho_{b(id1, price1)}(book)\\big)$$",
+    "options": [
+      {
+        "l": "A",
+        "t": "the ids of the cheapest books"
+      },
+      {
+        "l": "B",
+        "t": "the ids of the most expensive books"
+      },
+      {
+        "l": "C",
+        "t": "the ids of all books except the most expensive ones"
+      },
+      {
+        "l": "D",
+        "t": "the id of a book that is dearer than exactly one other"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The join finds books with a dearer partner.",
+      "The minus leaves the books without a dearer one.",
+      "These are the most expensive ones. Several books can share the highest price."
+    ],
+    "concept": "First name those who are thrown out.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "With $<$ the cheap ones find a partner, so they are thrown out."
+      },
+      {
+        "answer": "C",
+        "why": "That is the part behind the minus."
+      }
+    ],
+    "blocks": [
+      "rule-extreme",
+      "trick-losers"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-08-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$emp(id, pay)$ is $\\{(1, 10), (2, 20), (3, 20), (4, 30), (5, 30)\\}$. How many tuples does $\\pi_{id}(emp \\bowtie_{pay < pay1} \\rho_{b(id1, pay1)}(emp))$ have?",
+    "answer": 3,
+    "solution": [
+      "The ids 1, 2 and 3 have somebody who earns more.",
+      "4 and 5 earn the most and find no partner.",
+      "Three ids are left. $\\pi$ on the key keeps them apart."
+    ],
+    "concept": "Count the rows that are not the largest, with ties.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "2 and 3 earn the same, but they are two ids."
+      },
+      {
+        "answer": 8,
+        "why": "That is the size of the join before $\\pi$."
+      }
+    ],
+    "blocks": [
+      "rule-extreme",
+      "trick-three-rows"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-08-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$shop(sid, city, rent)$ and $flat(fid, city, rent)$. What does the expression return?\n\n$$\\pi_{sid}(shop) - \\pi_{sid}\\big(shop \\bowtie_{shop.city = flat.city \\wedge shop.rent \\ge flat.rent} flat\\big)$$",
+    "options": [
+      {
+        "l": "A",
+        "t": "shops that are cheaper than all flats"
+      },
+      {
+        "l": "B",
+        "t": "shops that are cheaper than some flat in their city"
+      },
+      {
+        "l": "C",
+        "t": "shops that are cheaper than all flats in their city"
+      },
+      {
+        "l": "D",
+        "t": "shops that are at least as dear as all flats in their city"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Thrown out: shops with a flat in the same city that costs the same or less.",
+      "Left: no such flat. So each flat in the city costs more.",
+      "The equality on the city makes it “in their city”."
+    ],
+    "concept": "Turn the sign, say “all”, and look for the equality.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The minus makes it “all”, not “some”."
+      },
+      {
+        "answer": "A",
+        "why": "Flats in other cities are never compared."
+      }
+    ],
+    "blocks": [
+      "trick-own",
+      "trick-turn"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-08-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$T(tid, pay)$ are teachers and $C(cid, pay)$ are clerks. $X = \\pi_{tid}(T \\bowtie_{T.pay > C.pay} C)$ and $Y = \\pi_{tid}(T) - X$. Which statements are true for all contents?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$X$ holds the teachers who earn more than some clerk."
+      },
+      {
+        "l": "B",
+        "t": "$X$ holds the teachers who earn more than all clerks."
+      },
+      {
+        "l": "C",
+        "t": "$Y$ holds the teachers who earn no more than any clerk."
+      },
+      {
+        "l": "D",
+        "t": "If $C$ is empty, then $Y$ holds all teachers."
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: one clerk with less pay is enough for $X$.",
+      "B: a teacher with one poorer and one richer clerk is in $X$. False.",
+      "C: in $Y$ there is no clerk with less pay, so each clerk earns as much or more.",
+      "D: without clerks nobody finds a partner, and nothing is taken away."
+    ],
+    "concept": "Join and π say “some”, the minus says “none”.",
+    "common_wrong": [
+      {
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "“All” would need a minus."
+      },
+      {
+        "answer": [
+          "A",
+          "C"
+        ],
+        "why": "With an empty $C$, the join is empty and $Y$ is everybody."
+      }
+    ],
+    "blocks": [
+      "rule-flip",
+      "ex-no-partner"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-08-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$need(tool) = \\{a, b, c\\}$ and $has(man, tool)$ is $\\{(1, a), (1, b), (1, c), (2, a), (2, c), (3, b), (4, a), (4, b), (4, c)\\}$. How many tuples does $\\pi_{man}((\\pi_{man}(has) \\times need) - has)$ have?",
+    "answer": 2,
+    "solution": [
+      "The product has $4 \\cdot 3 = 12$ pairs, and 9 of them are real.",
+      "Missing are $(2, b)$, $(3, a)$ and $(3, c)$.",
+      "$\\pi_{man}$ leaves 2 and 3."
+    ],
+    "concept": "The expression names people with at least one missing tool.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "There are three missing pairs, but two of them are of the same man."
+      }
+    ],
+    "blocks": [
+      "ex-girls-missing",
+      "trick-turn"
+    ],
+    "source": "nexora"
   }
 ]

@@ -20,7 +20,7 @@ interface Partners {
   /** What a partner that passes, and one that fails, is called: ["older", "not older"]. */
   words: [string, string]
   /** The column that names a row in the titles. */
-  name: string
+  called: string
   open: [title: string, why: string]
   end: string
 }
@@ -184,14 +184,14 @@ export const pictures = {
       n.step(d.open[0], d.open[1], at({}, {}, []))
       const tone: Record<string, Tone> = {}
       const got: Tuple[] = []
-      const at_ = find(o.cols, d.name)
+      const at_ = find(o.cols, d.called)
       for (const r of o.rows) {
         const { mates, pass, stays, settles } = judge(d, o, i, r)
         if (stays) got.push(r)
         const who = text(r.cells[at_])
         const k = `${pass.length} of ${count(mates.length, 'partner')} ${pass.length === 1 ? 'is' : 'are'} ${d.words[0]}`
         const why = !mates.length ? `No partner at all, so ${d.keep === 'some' ? 'there is no example' : 'nothing speaks against it'}.` : settles ? `One that is ${d.keep === 'all' ? d.words[1] : d.words[0]} is found. ${d.keep === 'some' ? 'That is enough to stay.' : 'That is enough to go.'}` : `${k}. ${d.keep === 'some' ? 'There is no example.' : 'Nothing speaks against it.'}`
-        n.step(`${who} ${stays ? 'stays' : 'goes'}`, why, at({ ...tone, [r.id]: stays ? 'now' : 'bad' }, Object.fromEntries(mates.map((s): [string, Tone] => [s.id, s === settles ? (d.keep === 'some' ? 'done' : 'bad') : 'seen'])), got, stays ? r.id : undefined, settles && [r.id, settles.id]), { result: `${got.length} stay` })
+        n.step(`${who} ${stays ? 'stays' : 'goes'}`, why, at({ ...tone, [r.id]: stays ? 'now' : 'bad' }, Object.fromEntries(mates.map((s): [string, Tone] => [s.id, s === settles ? (d.keep === 'some' ? 'done' : 'bad') : 'seen'])), got, stays ? r.id : undefined, settles && [r.id, settles.id]), { result: `${got.length} ${got.length === 1 ? 'stays' : 'stay'}` })
         tone[r.id] = stays ? 'seen' : 'gone'
       }
       n.step(`${count(got.length)} left`, d.end, at(tone, {}, got), { result: list(got.map((r) => text(r.cells[at_]))) || 'nobody' })

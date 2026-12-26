@@ -66,4 +66,12 @@ for db in (tables(random.Random(i), {"I": "firm roll", "O": "firm roll"}) for i 
     want = {(r_,) for _, r_ in db["I"][1] if all((f, r_) in db["O"][1] for f, x in db["I"][1] if x == r_)}
     assert ask("π[roll](I) − π[roll](I − O)", db=db) == want
 
+# ── reading-queries ─────────────────────────────────────────────────────────
+db = of_figure(FIGS["read-some"]["tables"])
+assert one("π[id](emp ⋈[age > age1] ρ[b(id1, age1)](emp))", db=db) == {"e1", "e3"} and one(FIGS["read-parts"]["ask"][0]["expr"], db=db) == {"e2", "e4"}
+db = of_figure(FIGS["read-own"]["tables"])
+assert one("π[id](emp ⋈[emp.id = dep.of ∧ emp.age ≤ dep.age] dep)", db=db) == {"e2", "e3"}
+marks = dict(boys=("b m", [("b1", 50), ("b2", 70)]), girls=("g mark", [("g1", 60), ("g2", 80)]))
+assert one("π[g](girls) − π[g](girls ⋈[mark ≤ m] boys)", **marks) == {"g2"}
+
 print("chapter 4: figures and open examples agree with the definitions")

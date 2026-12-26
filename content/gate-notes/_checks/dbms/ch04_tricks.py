@@ -603,5 +603,47 @@ def two_rows_two_answers():
     assert shown("write-x-offers") == {(1,)}
 
 
+# ─────────────────────────────────────────────────────────── 8  reading-queries
+@proves("trick-losers", "trick-three-rows", "cse-2021-1-cs-27", "cse-1997-b-76-b-ii", "ex-with-equal", "ex-second", "ex-one-row")
+def who_never_loses():
+    """A table against its own copy: all but one end, the end itself with the minus, everybody with “or equal”, and the second value."""
+    r = {"r": "id* a"}
+    ages = lambda t: {a for _, a in t["r"]}  # noqa: E731
+    beaten = "π[x.a](ρ[x](r) ⋈[x.a < y.a] ρ[y](r))"
+    twice = "π[x.a](ρ[x](r) ⋈[x.a < y.a] ρ[y](r) ⋈[y.a < z.a] ρ[z](r))"
+    agree(r, ("π[id](r ⋈[a > a1] ρ[b(id1, a1)](r))", lambda t: {i for i, a in t["r"] if a > min(ages(t))}),
+          (f"π[a](r) − {beaten}", lambda t: {max(ages(t))} if t["r"] else set()),
+          ("π[x.id](ρ[x](r) ⋈[x.a ≥ y.a] ρ[y](r))", lambda t: {i for i, _ in t["r"]}),
+          (f"{beaten} − {twice}", lambda t: set(sorted(ages(t))[-2:-1])))
+    assert ask("π[id](r ⋈[a > a1] ρ[b(id1, a1)](r))", r=("id a", [(1, 20), (2, 30), (3, 40)])) == {(2,), (3,)}
+    assert not ask(beaten, r=("id a", [(1, 5)]))
+    assert shown("read-x-second") == {(80,)} and len(shown("read-x-self")) == 3
+
+
+@proves("trick-turn", "trick-own", "cse-2014-3-cs-30", "cse-2004-cs-51", "ex-drop-minus", "ex-no-partner")
+def none_is_means_all_are_not():
+    """The minus says “all” with the sign turned, the join alone says “some”, and the equality ties the comparison to one's own."""
+    db = {"e": "id* age", "d": "did* of dage"}
+    agree(db, ("π[id](e) − π[id](e ⋈[id = of ∧ age ≤ dage] d)", lambda t: {i for i, a in t["e"] if all(a > x for _, o, x in t["d"] if o == i)}),
+          ("π[id](e) − π[id](e ⋈[age ≤ dage] d)", lambda t: {i for i, a in t["e"] if all(a > x for _, _, x in t["d"])}),
+          ("π[id](e ⋈[id = of ∧ age ≤ dage] d)", lambda t: {i for i, a in t["e"] if any(a <= x for _, o, x in t["d"] if o == i)}))
+    assert differ("π[id](e) − π[id](e ⋈[id = of ∧ age ≤ dage] d)", "π[id](e) − π[id](e ⋈[age ≤ dage] d)", db)
+    assert ask("π[id](e) − π[id](e ⋈[id = of ∧ age ≤ dage] d)", e=("id age", [(1, 30)]), d=("did of dage", [])) == {(1,)}
+    for sign, better in (("≤", lambda a, b: a > b), ("<", lambda a, b: a >= b)):  # the sign that the scan does not show
+        agree({"s": "name* sex marks"}, (f"π[name](σ[sex = 1](s)) − π[name](s ⋈[sex = 1 ∧ x = 2 ∧ marks {sign} m] ρ[b(n, x, m)](s))",
+                                         lambda t, better=better: {n for n, x, m in t["s"] if x == 1 and all(better(m, k) for _, y, k in t["s"] if y == 2)}))
+
+
+@proves("cse-2007-cs-59", "ex-girls-missing")
+def missing_pairs():
+    """The inner half of a division: courses that some girl does not take; with one more minus, those that all girls take."""
+    db = {"i": "sid* name sex", "e": "sid cid"}
+    inner = "π[cid]((π[sid](σ[sex = 1](i)) × π[cid](e)) − e)"
+    girls = lambda t: {s for s, _, x in t["i"] if x == 1}  # noqa: E731
+    agree(db, (inner, lambda t: {c for _, c in t["e"] if not girls(t) <= {s for s, k in t["e"] if k == c}}),
+          (f"π[cid](e) − {inner}", lambda t: {c for _, c in t["e"] if girls(t) <= {s for s, k in t["e"] if k == c}}))
+    assert ask("π[course]((π[course](took) × girls) − took)", db=of_figure(FIGS["read-x-girls"]["tables"])) == {("c2",), ("c3",)}
+
+
 if __name__ == "__main__":
     finish("04-relational-algebra")

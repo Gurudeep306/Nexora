@@ -3546,7 +3546,8 @@
       "pitfalls": [
         "Reading the subtracted set as the answer."
       ],
-      "verification": "Example: boys 50, 70; girls 60, 80 → girl 60 joins boy 70 and is removed; only girl 80 (> all boys) remains."
+      "verification": "Example: boys 50, 70; girls 60, 80 → girl 60 joins boy 70 and is removed; only girl 80 (> all boys) remains.",
+      "shortcut": "Thrown out are girls with a boy who has as many marks or more. Turn the sign and say “all”: more marks than **all** the boys. D.\n\n- **Works when:** the minus is on the key $name$.\n- **Fails when:** you stop at the join. It says “some boy”, which is B or C."
     },
     "cse-2004-cs-52": {
       "approach": "An internal node of order $p$ holds $p$ child pointers and $p-1$ keys; take the largest $p$ that fits in one block.",

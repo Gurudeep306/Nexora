@@ -2759,7 +2759,8 @@
           "reason": "Correct."
         }
       ],
-      "verification": "Example: an employee aged 40 with dependents aged 10 and 45 appears in the join (45 ≥ 40) and is removed; one with dependents aged 10 and 12 remains."
+      "verification": "Example: an employee aged 40 with dependents aged 10 and 45 appears in the join (45 ≥ 40) and is removed; one with dependents aged 10 and 12 remains.",
+      "shortcut": "Behind the minus stands $empAge \\le depAge$. Turn it: $>$, and say “all”. The equality $empId = eId$ makes it their **own** dependents. So D.\n\n- **Works when:** every employee has a dependent, as the question promises.\n- **Fails when:** you miss the equality. Then B looks the same as D."
     },
     "cse-2014-3-cs-31": {
       "approach": "Deadlock is possible only if every program can hold one unit less than it needs with nothing left. Give each program $3 - 1$ units and add one more.",

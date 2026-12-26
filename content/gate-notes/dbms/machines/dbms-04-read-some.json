@@ -1,0 +1,46 @@
+{
+  "kind": "database",
+  "view": "algebra/partners",
+  "title": "What does the join leave?",
+  "hint": "Who has no partner at all?",
+  "wide": true,
+  "data": {
+    "tables": {
+      "emp": {
+        "cols": "id* age",
+        "rows": [
+          [
+            "e1",
+            30
+          ],
+          [
+            "e2",
+            25
+          ],
+          [
+            "e3",
+            41
+          ],
+          [
+            "e4",
+            25
+          ]
+        ]
+      }
+    },
+    "outer": "emp",
+    "inner": "emp",
+    "test": "i.age < o.age",
+    "keep": "some",
+    "words": [
+      "younger",
+      "not younger"
+    ],
+    "called": "id",
+    "open": [
+      "Pairs with somebody younger",
+      "The join puts each employee beside everybody who is younger. π then keeps the employee, however many partners there are."
+    ],
+    "end": "One partner is enough to be here. Only those with the smallest age have none."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "The second half names the losers",
+  "hint": "Read the right side of the minus first.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "emp": {
+        "cols": "id* age",
+        "rows": [
+          [
+            "e1",
+            30
+          ],
+          [
+            "e2",
+            25
+          ],
+          [
+            "e3",
+            41
+          ],
+          [
+            "e4",
+            25
+          ]
+        ]
+      }
+    },
+    "tree": false,
+    "ask": [
+      {
+        "name": "all minus losers",
+        "expr": "π[id](emp) − π[emp.id](emp ⋈[emp.age > b.age] ρ[b](emp))",
+        "end": "Everybody without those who have somebody younger: the youngest are left."
+      }
+    ]
+  }
+}

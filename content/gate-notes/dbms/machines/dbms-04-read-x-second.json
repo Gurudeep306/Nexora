@@ -1,0 +1,31 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "The second largest",
+  "data": {
+    "tables": {
+      "s": {
+        "cols": "pay",
+        "rows": [
+          [
+            90
+          ],
+          [
+            80
+          ],
+          [
+            70
+          ]
+        ]
+      }
+    },
+    "tree": false,
+    "ask": [
+      {
+        "name": "second",
+        "expr": "π[a.pay](ρ[a](s) ⋈[a.pay < b.pay] ρ[b](s)) − π[a.pay](ρ[a](s) ⋈[a.pay < b.pay] ρ[b](s) ⋈[b.pay < c.pay] ρ[c](s))",
+        "end": "Beaten by one, but not by two in a row."
+      }
+    ]
+  }
+}

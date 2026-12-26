@@ -5279,7 +5279,8 @@
       "pitfalls": [
         "Projecting EMP.age instead of E.age would remove the non-minimum ages and give the minimum — the projected attribute is E.age."
       ],
-      "verification": "Ages {25, 30, 40}: ages smaller than some other = {25, 30}; difference = {40}, the maximum."
+      "verification": "Ages {25, 30, 40}: ages smaller than some other = {25, 30}; difference = {40}, the maximum.",
+      "shortcut": "Right side: ages that are smaller than some other age. All ages minus these: the one age that is smaller than none. **The highest age among the employees.** On paper the $\\sigma$ has slipped into the index of $\\pi$; read it as $\\pi_{E.age}(\\sigma_{E.age < EMP.age}(\\dots))$.\n\n- **Works when:** both sides of the minus have only the column $age$.\n- **Fails when:** you answer “the oldest employees”. The result is an age, not a person."
     }
   }
 }

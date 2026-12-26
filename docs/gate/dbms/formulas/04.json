@@ -138,5 +138,45 @@
     "lesson": "division",
     "derive": "fig-div-missing",
     "example": "ex-holes"
+  },
+  {
+    "id": "not-as-minus",
+    "name": "“Not” is a difference",
+    "tex": "\\text{without } P = \\text{everybody} - \\text{with } P",
+    "when": "the left side lists every candidate, also those without a row",
+    "wrong": "a σ with ≠, which finds a row and does not exclude a person",
+    "lesson": "writing-queries",
+    "derive": "fig-write-not",
+    "example": "ex-not-c1"
+  },
+  {
+    "id": "both",
+    "name": "Has a and has b",
+    "tex": "\\pi_{K}(\\sigma_{y = a}(r)) \\cap \\pi_{K}(\\sigma_{y = b}(r))",
+    "when": "K is a key of the person; the two values stand in two rows",
+    "wrong": "one σ with ∧ on one column, or ∩ on names",
+    "lesson": "writing-queries",
+    "derive": "fig-write-both",
+    "example": "ex-namesakes"
+  },
+  {
+    "id": "max-by-minus",
+    "name": "The largest value without MAX",
+    "tex": "\\pi_{a}(r) - \\pi_{r.a}(r \\bowtie_{r.a < b.a} \\rho_{b}(r))",
+    "when": "ties are all kept when a key is projected; turn the sign for the smallest",
+    "wrong": "reading < as “the smallest”: it names those who are thrown out",
+    "lesson": "reading-queries",
+    "derive": "fig-read-none",
+    "example": "ex-not-min"
+  },
+  {
+    "id": "none-is-all-not",
+    "name": "None is: all are not",
+    "tex": "\\pi_{K}(r) - \\pi_{K}(r \\bowtie_{\\theta} s) = \\{k \\mid \\theta \\text{ false with every row of } s\\}",
+    "when": "somebody without partners stays in",
+    "wrong": "leaving the sign as it is, or saying “some”",
+    "lesson": "reading-queries",
+    "derive": "fig-read-own",
+    "example": "ex-boys-girls"
   }
 ]
