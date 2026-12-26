@@ -5,7 +5,7 @@ import { db, type AnyPanel, type PlanNode, type Row } from '../picture.ts'
 import { bestOrders, leftDeep, rowsOf, treesOf, type JoinGraph } from '../rules/cost.ts'
 import { apply, childrenOf, middle, nodesOf, run, type Plan, type Rows } from '../rules/plans.ts'
 
-const rows = (n: number) => `${n.toLocaleString('en-IN')} ${n === 1 ? 'row' : 'rows'}`
+const rows = (n: number) => `${n.toLocaleString('en-US')} ${n === 1 ? 'row' : 'rows'}`
 const flow = (n: number) => (n > 12 ? 4 : n > 4 ? 3 : n > 1 ? 2 : 1)
 const operators = (p: Plan, now?: string, bad?: boolean): PlanNode[] =>
   nodesOf(p).nodes.map((n) => ({ id: n.id, label: n.label, children: n.children, note: rows(n.rows), flow: flow(n.rows), tone: n.label === now ? (bad ? 'bad' : 'now') : undefined }))
@@ -118,7 +118,7 @@ export const views: Views = {
         n.step(given.length > out.length ? 'Give me one more' : 'The first row arrives', `${skipped ? `${skipped === 1 ? 'One row does' : `${skipped} rows do`} not pass and ${skipped === 1 ? 'is' : 'are'} dropped at once. ` : ''}This row passes every operator and leaves at the top. Then everything waits for the next question.`, show(i + 1, i, all), { result: `${i + 1} rows read, ${given.length} given` })
         last = i + 1
       })
-      n.step('No more rows', last < t.rows.length ? `The last ${t.rows.length - last} rows are read and dropped. The table is at its end, and so is the answer.` : 'The table is at its end, and so is the answer.', show(t.rows.length, -1, []), { result: `${t.rows.length} rows read, ${given.length} given` })
+      n.step('No more rows', last < t.rows.length ? `${t.rows.length - last === 1 ? 'The last row is' : `The last ${t.rows.length - last} rows are`} read and dropped. The table is at its end, and so is the answer.` : 'The table is at its end, and so is the answer.', show(t.rows.length, -1, []), { result: `${t.rows.length} rows read, ${given.length} given` })
       return n.done()
     },
   }),
@@ -128,7 +128,7 @@ export const views: Views = {
       const n = db('In which order to join?')
       const names = Object.keys(d.rows)
       const found = bestOrders(d)
-      const say = (x: number) => Math.round(x).toLocaleString('en-IN')
+      const say = (x: number) => Math.round(x).toLocaleString('en-US')
       const linked = (set: string[]) => set.some((a, i) => set.slice(i + 1).some((b) => d.share[[a, b].toSorted().join('')] !== undefined))
       const lines: { id: string; cells: string[] }[] = found.filter((f) => f.set.length === 1).map((f) => ({ id: f.set[0], cells: [f.set[0], say(f.rows), 'read it'] }))
       const tree = (word: string): PlanNode[] => {
@@ -176,7 +176,7 @@ export const views: Views = {
       const n = db('How many trees?')
       const ns = Array.from({ length: k - 1 }, (_x, i) => i + 2)
       ns.forEach((x, i) => n.step(`${x} tables`, x === 2 ? 'Two tables: either of them may stand on the left.' : `One more table can go to every place of every smaller tree. That is why the number does not grow, it explodes.`,
-        [{ id: 't', kind: 'table', cols: ['Tables', 'Left-deep trees', 'All trees'], rows: ns.slice(0, i + 1).map((y) => ({ id: `n${y}`, cells: [String(y), leftDeep(y).toLocaleString('en-IN'), treesOf(y).toLocaleString('en-IN')], tone: y === x ? 'now' : undefined })) },
+        [{ id: 't', kind: 'table', cols: ['Tables', 'Left-deep trees', 'All trees'], rows: ns.slice(0, i + 1).map((y) => ({ id: `n${y}`, cells: [String(y), leftDeep(y).toLocaleString('en-US'), treesOf(y).toLocaleString('en-IN')], tone: y === x ? 'now' : undefined })) },
           { id: 'f', kind: 'formula', lines: [{ id: 'l', tex: String.raw`\text{left-deep} = ${x}! = ${leftDeep(x)}` }, { id: 'a', tex: String.raw`\text{all} = \frac{(2 \cdot ${x} - 2)!}{(${x} - 1)!} = ${treesOf(x)}` }] }]))
       return n.done()
     },

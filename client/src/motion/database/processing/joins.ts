@@ -4,7 +4,7 @@ import { table, type TableName } from '../college.ts'
 import { db, type AnyPanel, type GridPanel, type KeysPanel, type Page, type Relation, type Value } from '../picture.ts'
 import { blockLoop, hashJoin, indexLoop, mergeJoin, sortCost, splits, tupleLoop, ways, type Size } from '../rules/cost.ts'
 
-const say = (x: number) => x.toLocaleString('en-IN')
+const say = (x: number) => x.toLocaleString('en-US')
 interface Named extends Size { name: string }
 
 const up = (a: number, b: number) => Math.ceil(a / b - 1e-9)

@@ -3,7 +3,7 @@ import { view, type Views } from '../../compiler/view.ts'
 import { db, type AnyPanel, type Page } from '../picture.ts'
 import { runs, sortCost, sortPasses, sortRuns } from '../rules/cost.ts'
 
-const say = (x: number) => x.toLocaleString('en-IN')
+const say = (x: number) => x.toLocaleString('en-US')
 const plural = (n: number, w: string) => `${say(n)} ${w}${n === 1 ? '' : 's'}`
 const cutUp = <T>(xs: T[], n: number) => Array.from({ length: Math.ceil(xs.length / n) }, (_, i) => xs.slice(i * n, (i + 1) * n))
 

@@ -86,7 +86,7 @@ This holds when $a$ reads only columns of $r$, and $b$ reads only columns of $s$
 :::
 
 ::::example{#ex-push level="medium" title="Where does each condition go?" depth="quick"}
-$\sigma_{\text{year}=2 \,\wedge\, \text{credits}=4 \,\wedge\, \text{marks}>\text{credits}\cdot 20}(\text{student} \bowtie (\text{enrolled} \bowtie \text{course}))$. Push every part as low as it goes.
+$J = \text{student} \bowtie (\text{enrolled} \bowtie \text{course})$ is filtered by three conditions: $\text{year} = 2$, $\text{credits} = 4$ and $\text{marks} > 20 \cdot \text{credits}$. Push each one as low as it goes.
 
 
 :::step{why="year is a column of student only."}
@@ -102,7 +102,7 @@ The third part stays right above $\text{enrolled} \bowtie \text{course}$.
 :::
 
 :::answer
-$\sigma_{\text{year}=2}(\text{student}) \bowtie \sigma_{\text{marks}>\text{credits}\cdot 20}(\text{enrolled} \bowtie \sigma_{\text{credits}=4}(\text{course}))$
+$\sigma_{\text{year}=2}(\text{student}) \bowtie \sigma_{\text{marks}>20\cdot\text{credits}}(\text{enrolled} \bowtie \sigma_{\text{credits}=4}(\text{course}))$
 :::
 ::::
 
@@ -207,7 +207,9 @@ depend on whom you put together first.
 The figure keeps only the **best** tree for each set of tables. A larger set is then built from two smaller ones, and no smaller question is asked twice. This is **dynamic programming**.
 
 :::note{#rule-trees title="Rule: how many trees?" depth="quick"}
-$$\text{left-deep trees: } n! \qquad \text{all trees: } \frac{(2(n-1))!}{(n-1)!}$$
+$$\text{left-deep trees: } n!$$
+
+$$\text{all trees: } \frac{(2(n-1))!}{(n-1)!}$$
 
 Left and right are told apart. For $n = 4$: 24 and 120. With dynamic programming only $2^n - 1$ sets of tables are kept.
 :::

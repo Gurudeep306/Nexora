@@ -3,7 +3,7 @@ import { view, type Views } from '../../compiler/view.ts'
 import { db, type AnyPanel, type GridPanel, type Tone } from '../picture.ts'
 import { both, either, joinRows, kept, passes, share, values, type Range } from '../rules/cost.ts'
 
-const say = (x: number) => (Math.round(x * 100) / 100).toLocaleString('en-IN')
+const say = (x: number) => (Math.round(x * 100) / 100).toLocaleString('en-US')
 const tex = (x: number) => String(Math.round(x * 100) / 100)
 type Cond = Range & { name: string }
 

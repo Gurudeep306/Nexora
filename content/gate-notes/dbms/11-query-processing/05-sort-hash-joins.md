@@ -89,7 +89,9 @@ $P$ is the number of passes needed to sort that table. A table that is already s
 :::
 
 :::note{#rule-hash title="Rule: hash join" depth="quick"}
-$$3\,(b_r + b_s) \quad\text{if}\quad \left\lceil \frac{b}{M-1} \right\rceil \le M - 2$$
+$$3\,(b_r + b_s)$$
+
+$$\text{if}\quad \left\lceil \frac{b}{M-1} \right\rceil \le M - 2$$
 
 $b$ is the **smaller** table: only its bucket must fit into memory. Each block is read, written into a bucket and read again.
 
