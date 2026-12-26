@@ -149,7 +149,7 @@ export function lens(t: Trace, o: LensOptions = {}) {
       const links = pairs.map((r) => ({ a: `w:${left(r)}`, b: `s${s.source}:${r[s.source]}`, tone: 'now' as const })).filter((l) => on.has(l.a) && on.has(l.b))
       const KIND = { first: '', comma: 'The comma', cross: 'CROSS JOIN', inner: 'JOIN', left: 'LEFT JOIN', right: 'RIGHT JOIN', full: 'FULL JOIN' }[s.kind]
       const lonely = s.rows.length - pairs.length
-      step(every && t.sources[s.source].is === 'table' ? `${KIND} pairs every row with every row` : `${KIND} ${what}: find the partners of each row`, every && t.sources[s.source].is !== 'table' ? 'What stands on the right was worked out for each row on the left, so a row meets only its own results.' : every ? 'There is no condition here, so each row on the left meets each row on the right. A later WHERE has to throw the wrong pairs away.' : `A line joins two rows for which ${cond}. ${keepA || keepB ? 'Grey rows have no partner, but this join keeps them.' : 'Rows without a line have no partner, and this join drops them.'}`, s.at, [a, b], { links: links.length > 48 ? [] : links, result: pairs.length === was.rows.length * own.rows.length ? `${was.rows.length} × ${own.rows.length} pairs` : rowsOf(pairs.length).replace(/row/, 'pair') })
+      step(every && t.sources[s.source].is === 'table' ? `${KIND} pairs every row with every row` : `${KIND} ${what}: find the partners of each row`, every && t.sources[s.source].is !== 'table' ? 'What stands on the right was worked out for each row on the left, so a row meets only its own results.' : every ? `There is no condition here, so each row on the left meets each row on the right.${where ? ' WHERE has to throw the wrong pairs away later.' : ''}` : `A line joins two rows for which ${cond}. ${keepA || keepB ? 'Grey rows have no partner, but this join keeps them.' : 'Rows without a line have no partner, and this join drops them.'}`, s.at, [a, b], { links: links.length > 48 ? [] : links, result: pairs.length === was.rows.length * own.rows.length ? `${was.rows.length} × ${own.rows.length} pairs` : rowsOf(pairs.length).replace(/row/, 'pair') })
       now = {
         cols: [...was.cols, ...own.cols],
         rows: s.rows.map((r) => {
@@ -171,7 +171,10 @@ export function lens(t: Trace, o: LensOptions = {}) {
         const j = parts.get(r.id)!
         return { ...r, tone: lonely && (j[s.source] < 0 || j.slice(0, -1).every((v) => v < 0)) ? 'seen' : undefined, cells: r.cells.map((v, i) => { const x = v as Cell; return x === null ? null : { v: x, from: i < m ? `w:${left(j)}:${now.cols[i].id}` : `s${s.source}:${j[s.source]}:${now.cols[i].id}` } }) }
       })
-      step('Each pair becomes one longer row', lonely ? `A kept row without a partner gets NULL in the columns of the other table (${rowsOf(lonely)} here).` : 'A row with two partners is written twice, once for each. From now on this is one table.', s.at, [joined], { result: rowsOf(now.rows.length) })
+      const partners = new Map<string, number>()
+      for (const r of pairs) for (const k of [`l${left(r)}`, `r${r[s.source]}`]) partners.set(k, (partners.get(k) ?? 0) + 1)
+      const most = Math.max(0, ...partners.values())
+      step('Each pair becomes one longer row', lonely ? `A kept row without a partner gets NULL in the columns of the other table (${rowsOf(lonely)} here).` : `${most > 1 ? `A row with ${most} partners is written ${most} times, once for each.` : !most ? 'There is no pair, so there is nothing to write.' : 'No row had more than one partner, so nothing is written twice.'} From now on this is one table.`, s.at, [joined], { result: rowsOf(now.rows.length) })
     },
     sub: (s) => {
       const inner = clip(s.text, 60)
@@ -263,9 +266,20 @@ export function lens(t: Trace, o: LensOptions = {}) {
       const byId = new Map(from.rows.map((r) => [r.id, r]))
       const taken = new Set<string>()
       const starred = words.some((w, i) => w.v === '*' && ['select', ',', '.', 'distinct', 'all'].includes(words[i - 1]?.v))
+      // t.name AS guide only gives a new name: which column of the stage it is.
+      const word = (i: number) => (words[i]?.k === 'word' || words[i]?.k === 'quoted' ? plain(words[i].v) : undefined)
+      const renamed = new Map<string, RelCol>()
+      words.forEach((w, i) => {
+        if (w.v !== 'as' || w.from < s.at[0] || w.to > s.at[1] || !word(i - 1) || !word(i + 1)) return
+        const dot = words[i - 2]?.v === '.'
+        if (![',', 'select', 'distinct', 'all'].includes(words[i - (dot ? 4 : 2)]?.v)) return
+        const [table, col] = [dot ? word(i - 3) : undefined, word(i - 1)!]
+        const c = from.cols.find((x) => { const [, k, name] = /^(\d+)\.([^]*)$/.exec(x.id ?? '') ?? []; return name === undefined ? !table && plain(x.name) === col : plain(name) === col && (!table || plain(t.sources[Number(k)].name) === table) })
+        if (c) renamed.set(word(i + 1)!, c)
+      })
       // A column that is only copied keeps its id, and so glides to its new place.
       const cols = s.cols.map((name, i): RelCol => {
-        const same = from.cols.find((c, k) => !taken.has(c.id!) && (c.name === name || c.id!.endsWith(`.${name}`) || (c.id!.startsWith('agg:') || c.id!.startsWith('win:'))) && s.rows.every((r, j) => { const x = byId.get(id(s.of[j])); return !x || x.cells[k] === r[i] }))
+        const same = from.cols.find((c, k) => !taken.has(c.id!) && (renamed.get(plain(name)) === c || c.name === name || c.id!.endsWith(`.${name}`) || (c.id!.startsWith('agg:') || c.id!.startsWith('win:'))) && s.rows.every((r, j) => { const x = byId.get(id(s.of[j])); return !x || x.cells[k] === r[i] }))
         if (same) taken.add(same.id!)
         return { id: same?.id ?? `out${i}`, name, soft: starred && !used.has(plain(name)) && i > 1 }
       })

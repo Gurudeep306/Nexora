@@ -29,6 +29,8 @@ interface Plan {
   hs: number[]
   marks: boolean
   w: number
+  /** With the name over it, which may be wider than a table of one narrow column. */
+  out: number
   h: number
 }
 
@@ -63,7 +65,7 @@ export const layout: Layout<RelPanel> = (steps, width) => {
     let x = Math.max(PAD, 8)
     const cols = t.cols.flatMap((c, at) => {
       if (isGone(t, c, step)) return []
-      const w = Math.max(wide(c.name, true), ...all[at].map((v) => (tight ? Math.max(...v.split(' ').map((y) => wide(y))) : wide(v)))) + PAD
+      const w = Math.max(width < 420 ? 10 : 20, wide(c.name, true), ...all[at].map((v) => (tight ? Math.max(...v.split(' ').map((y) => wide(y))) : wide(v)))) + PAD
       const col = { c, at, x, w }
       x += w + PAD
       return [col]
@@ -72,12 +74,13 @@ export const layout: Layout<RelPanel> = (steps, width) => {
     const hs = t.rows.map((r) => ROW + (Math.max(1, ...cols.map((c) => words(shown(value(r.cells[c.at] ?? null).v), c.w - PAD).length)) - 1) * WRAP)
     const gaps = t.rows.reduce((n, r, i) => n + Number(i > 0 && (r.group ?? '') !== (t.rows[i - 1].group ?? '')), 0) * GROUP
     const framed = t.rows.some((r) => r.group !== undefined) ? 6 : 0
-    // The name may be wider than a table of one narrow column.
-    return { cols, hs, marks, w: x + (marks ? 0 : 8 - PAD) + (marks ? MARK : 0), h: (t.name ? NAME : 0) + HEAD + (hs.reduce((a, b) => a + b, 0) || ROW) + gaps + framed + (t.more ? MORE : 0) + 3 }
+    if (!t.rows.length) x = Math.max(x, PAD + wide('no rows'))
+    const w = x + (marks ? MARK : 8 - PAD)
+    return { cols, hs, marks, w, out: Math.max(w, t.name ? textWidth(t.name, SIZE, true, 600) + 4 : 0), h: (t.name ? NAME : 0) + HEAD + (hs.reduce((a, b) => a + b, 0) || ROW) + gaps + framed + (t.more ? MORE : 0) + 3 }
   }
   const between = linked ? (width < 420 ? 34 : 64) : width < 420 ? 14 : 30
-  const row = (i: number, tight: boolean) => steps[i].tables.reduce((n, t) => n + plan(t, tight, i).w, 0) + between * (steps[i].tables.length - 1)
-  const column = (i: number, tight: boolean) => Math.max(...steps[i].tables.map((t) => plan(t, tight, i).w))
+  const row = (i: number, tight: boolean) => steps[i].tables.reduce((n, t) => n + plan(t, tight, i).out, 0) + between * (steps[i].tables.length - 1)
+  const column = (i: number, tight: boolean) => Math.max(...steps[i].tables.map((t) => plan(t, tight, i).out))
   /** Leaves out soft columns, the last one first, until a step fits; false when it cannot. */
   const drop = (i: number, need: (i: number, tight: boolean) => number, room: number): boolean => {
     while (need(i, true) > room) {
@@ -162,7 +165,7 @@ export const layout: Layout<RelPanel> = (steps, width) => {
       close()
       if (t.more) front.push({ k: 'text', id: `${t.id}:more`, cls: 'sq-more', x: x + PAD, y: top + end + MORE / 2 + 1, t: t.more })
       if (stack) y += p.h + (named && !t.name ? NAME : 0) + 12
-      else x += p.w + between
+      else x += p.out + between
       h = Math.max(h, stack ? y - 12 : p.h + (named && !t.name ? NAME : 0))
     }
     if (s.links?.length) {

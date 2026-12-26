@@ -3,7 +3,7 @@ import type { Answered } from '../../../sql/fill.ts'
 import type { Cell } from '../../../sql/lens/trace.ts'
 import { view, type Views } from '../../compiler/view.ts'
 import { net } from '../../network/picture.ts'
-import type { RelPanel, RelTable } from '../panels.ts'
+import type { RelPanel, RelTable, SqlPanel } from '../panels.ts'
 import { statement, table, tidy } from '../tables.ts'
 
 interface Two extends Answered {
@@ -37,18 +37,28 @@ export const views: Views = {
       const f = net('Two queries side by side', 'SQL')
       const [a, b] = [d.got!.a, d.got!.b]
       const rel = (tables: RelTable[]): RelPanel => ({ id: 'rel', kind: 'rel', beside: true, tables })
-      const q = (k: 'a' | 'b', i: number) => statement(k, tidy(d.asks[k]), d.lit?.[i])
+      // Both statements stand there all the time, each under its name; the light moves.
+      const [headA, headB] = d.names.map((x) => `-- ${x}\n`)
+      const texts = [headA + tidy(d.asks.a), headB + tidy(d.asks.b)]
+      const text = texts.join('\n\n')
+      const start = [0, texts[0].length + 2]
+      const q = (on: number[]): SqlPanel => ({
+        id: 'q',
+        kind: 'sql',
+        text,
+        lit: on.flatMap((i) => (statement('q', texts[i], d.lit?.[i]).lit ?? []).map((l) => ({ ...l, from: l.from + start[i], to: l.to + start[i] }))),
+      })
       const t = (k: 'a' | 'b', i: number, only?: Set<number>): RelTable => {
         const x = table(k, d.got![k], d.names[i])
         // Rows are told apart by their place: both answers may hold the same row many times.
         return { ...x, rows: x.rows.map((r, j) => ({ ...r, id: String(j), tone: only ? (only.has(j) ? 'now' : undefined) : undefined })) }
       }
       if (d.first?.length) f.step('The rows both queries read', 'Before you go on: do the two queries give the same rows?', [rel(d.first.map((x) => table(x, d.got![x], x)))])
-      f.step(`${d.names[0]}: ${n(a.rows.length)}`, d.say[0], [q('a', 0), rel([t('a', 0)])], { result: n(a.rows.length) })
-      f.step(`${d.names[1]}: ${n(b.rows.length)}`, d.say[1], [q('b', 1), rel([t('b', 1)])], { result: n(b.rows.length) })
+      f.step(`${d.names[0]}: ${n(a.rows.length)}`, d.say[0], [q([0]), rel([t('a', 0)])], { result: n(a.rows.length) })
+      f.step(`${d.names[1]}: ${n(b.rows.length)}`, d.say[1], [q([1]), rel([t('b', 1)])], { result: n(b.rows.length) })
       const [x, y] = [alone(a.rows, b.rows), alone(b.rows, a.rows)]
       const same = !x.size && !y.size
-      f.step(same ? 'The same rows' : 'Where they differ', d.say[2], [rel([t('a', 0, x), t('b', 1, y)])], { result: same ? 'same answer here' : `${n(x.size + y.size)} not in both` })
+      f.step(same ? 'The same rows' : 'Where they differ', d.say[2], [q([0, 1]), rel([t('a', 0, x), t('b', 1, y)])], { result: same ? 'same answer here' : `${n(x.size + y.size)} not in both` })
       return f.done()
     },
   }),

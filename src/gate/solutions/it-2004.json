@@ -4530,6 +4530,7 @@
           "body": "Rows $=3\\times2=6$; columns $=3+2=5$ (both dept_id columns are kept)."
         }
       ],
+      "shortcut": "With a comma and no WHERE, multiply the rows and add the columns: $3\\times2=6$ and $3+2=5$.\n\n- **Works when:** the FROM list has no condition and SELECT is a star.\n- **Fails when:** the tables are joined with NATURAL JOIN or USING. Then the common column appears once, and only the rows that fit are counted.",
       "answer": {
         "value": "6 rows and 5 columns",
         "choice": [

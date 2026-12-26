@@ -10,17 +10,22 @@ const LINE = 21
 const PAD = 5
 const BREAK: ReadonlySet<string> = new Set('from where group having order limit offset window union intersect except join left right full inner cross natural and or on set values returning'.split(' '))
 
-interface Line { from: number; to: number; indent: number }
+interface Line { from: number; to: number; indent: number; /** Room above it for the empty lines so far. */ down: number }
+/** An empty line takes less room than a written one. */
+const EMPTY = 11
 
 /** The lines on the stage: those of the text, cut where they are longer than `most` letters. */
 export function lines(sql: string, most: number): Line[] {
   const ts = tokens(sql)
   const out: Line[] = []
-  let at = 0
+  let [at, down] = [0, 0]
   for (const l of sql.split('\n')) {
     const [start, end] = [at, at + l.length]
     at = end + 1
-    if (!l.trim()) continue
+    if (!l.trim()) {
+      if (out.length) down += EMPTY
+      continue
+    }
     let from = start + l.search(/\S/)
     let indent = from - start
     const deeper = Math.min(indent + 2, Math.max(0, most - 14))
@@ -33,11 +38,11 @@ export function lines(sql: string, most: number): Line[] {
       const low = Math.min(...fit.map((t) => t.depth))
       const clause = fit.filter((t) => t.k === 'word' && BREAK.has(t.v) && t.depth === low && !(t.v === 'join' && /\b(left|right|full|inner|cross|natural)\s+$/i.test(sql.slice(from, t.from))))
       const cut = (clause.at(-1) ?? fit.at(-1))?.from ?? room
-      out.push({ from, to: from + sql.slice(from, cut).trimEnd().length, indent })
+      out.push({ from, to: from + sql.slice(from, cut).trimEnd().length, indent, down })
       from = cut
       indent = deeper
     }
-    out.push({ from, to: last, indent })
+    out.push({ from, to: last, indent, down })
   }
   return out
 }
@@ -51,7 +56,7 @@ export const layout: Layout<SqlPanel> = (steps, width) => {
   // Another statement in its place is another thing: it fades in.
   const name = [...all.keys()]
   return {
-    h: Math.max(...[...all.values()].map((x) => x.ls.length)) * LINE + 4,
+    h: Math.max(...[...all.values()].map((x) => x.ls.length * LINE + (x.ls.at(-1)?.down ?? 0))) + 4,
     need: longest * char + PAD * 2,
     steps: steps.map((s) => {
       const { ls, bs } = all.get(s.text)!
@@ -67,7 +72,7 @@ export const layout: Layout<SqlPanel> = (steps, width) => {
           if (a >= b || !inside.trim()) return []
           const from = a + inside.search(/\S/)
           const to = a + inside.trimEnd().length
-          return [{ tone: m.tone ?? ('now' as const), x: x(l, from) - 4, y: row * LINE + 1.5, w: (to - from) * char + 8 }]
+          return [{ tone: m.tone ?? ('now' as const), x: x(l, from) - 4, y: row * LINE + l.down + 1.5, w: (to - from) * char + 8 }]
         }),
       )
       // The quiet ones lie under this step's.
@@ -77,7 +82,7 @@ export const layout: Layout<SqlPanel> = (steps, width) => {
           const [from, to] = [Math.max(l.from, b.from), Math.min(l.to, b.to)]
           if (from >= to) continue
           // Several spaces in a row shrink to one in SVG, so the words stand one by one.
-          for (const m of s.text.slice(from, to).matchAll(/\S+(?: \S+)*/g)) out.push({ k: 'text', id: `t.${n}${from + m.index}`, cls: `sq-t ${b.cls}`, x: x(l, from + m.index), y: row * LINE + LINE / 2, t: m[0] })
+          for (const m of s.text.slice(from, to).matchAll(/\S+(?: \S+)*/g)) out.push({ k: 'text', id: `t.${n}${from + m.index}`, cls: `sq-t ${b.cls}`, x: x(l, from + m.index), y: row * LINE + l.down + LINE / 2, t: m[0] })
         }
       })
       return out
