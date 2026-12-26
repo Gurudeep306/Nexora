@@ -1,0 +1,30 @@
+{
+  "kind": "database",
+  "view": "beyond/lookup",
+  "title": "A deleted key",
+  "data": {
+    "key": 5,
+    "from": 1,
+    "to": 9,
+    "writes": [
+      [
+        5,
+        "a"
+      ],
+      [
+        2,
+        "b"
+      ],
+      [
+        5,
+        "×"
+      ],
+      [
+        8,
+        "c"
+      ]
+    ],
+    "size": 2,
+    "files": 3
+  }
+}

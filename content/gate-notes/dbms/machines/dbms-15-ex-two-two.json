@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "beyond/quorum",
+  "title": "Two and two of three",
+  "data": {
+    "n": 3,
+    "r": 2,
+    "w": 2,
+    "fixed": true
+  }
+}

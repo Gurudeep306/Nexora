@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "title": "A shop grows",
+  "hint": "Five acts. In each one, change something and look at what it costs.",
+  "acts": [
+    "dbms-15-place",
+    "dbms-15-commit",
+    "dbms-15-lsm",
+    "dbms-15-layout",
+    "dbms-15-olap"
+  ]
+}

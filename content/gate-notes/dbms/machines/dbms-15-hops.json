@@ -1,0 +1,87 @@
+{
+  "kind": "database",
+  "view": "beyond/hops",
+  "title": "Friends of friends",
+  "hint": "Every step follows the lines of the last ring.",
+  "wide": true,
+  "data": {
+    "start": "Asha",
+    "nodes": [
+      {
+        "id": "Asha",
+        "at": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "Ravi",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "Nisha",
+        "at": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "Omar",
+        "at": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "Divya",
+        "at": [
+          2,
+          1
+        ]
+      },
+      {
+        "id": "Kiran",
+        "at": [
+          2,
+          2
+        ]
+      },
+      {
+        "id": "Zoya",
+        "at": [
+          3,
+          1
+        ]
+      }
+    ],
+    "edges": [
+      [
+        "Asha",
+        "Ravi"
+      ],
+      [
+        "Asha",
+        "Nisha"
+      ],
+      [
+        "Ravi",
+        "Omar"
+      ],
+      [
+        "Ravi",
+        "Divya"
+      ],
+      [
+        "Nisha",
+        "Kiran"
+      ],
+      [
+        "Divya",
+        "Zoya"
+      ]
+    ]
+  }
+}

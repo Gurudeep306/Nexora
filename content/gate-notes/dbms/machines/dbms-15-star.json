@@ -1,0 +1,99 @@
+{
+  "kind": "database",
+  "view": "beyond/star",
+  "title": "Facts in the middle",
+  "hint": "Follow the codes from the first sale.",
+  "wide": true,
+  "data": {
+    "facts": [
+      [
+        "D1",
+        "S1",
+        "I1",
+        20
+      ],
+      [
+        "D1",
+        "S2",
+        "I2",
+        90
+      ],
+      [
+        "D2",
+        "S1",
+        "I3",
+        60
+      ],
+      [
+        "D2",
+        "S3",
+        "I1",
+        30
+      ],
+      [
+        "D3",
+        "S2",
+        "I1",
+        10
+      ],
+      [
+        "D3",
+        "S3",
+        "I2",
+        80
+      ]
+    ],
+    "days": [
+      [
+        "D1",
+        "Jan",
+        "2026"
+      ],
+      [
+        "D2",
+        "Jan",
+        "2026"
+      ],
+      [
+        "D3",
+        "Feb",
+        "2026"
+      ]
+    ],
+    "stores": [
+      [
+        "S1",
+        "Pune",
+        "MH"
+      ],
+      [
+        "S2",
+        "Agra",
+        "UP"
+      ],
+      [
+        "S3",
+        "Pune",
+        "MH"
+      ]
+    ],
+    "items": [
+      [
+        "I1",
+        "Pen",
+        "writing"
+      ],
+      [
+        "I2",
+        "Lamp",
+        "light"
+      ],
+      [
+        "I3",
+        "Marker",
+        "writing"
+      ]
+    ],
+    "group": "writing"
+  }
+}

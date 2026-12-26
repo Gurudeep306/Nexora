@@ -149,6 +149,8 @@ export interface TimePanel extends Base {
   shared?: boolean
   /** A line across: the present moment. Nothing below it has happened, so it is not drawn yet: give all sends at once and move `now`. */
   now?: number
+  /** false: no number at that line, for a story in which only the order counts. */
+  clock?: false
 }
 
 /* ------------------------------------------------- headers, bits, units */

@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "beyond/quorum",
+  "title": "Fast, and perhaps old",
+  "data": {
+    "n": 3,
+    "r": 1,
+    "w": 1,
+    "fixed": true
+  }
+}

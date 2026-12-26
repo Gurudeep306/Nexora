@@ -1,0 +1,8 @@
+{
+  "kind": "database",
+  "view": "beyond/cut",
+  "title": "One seat, and a broken cable",
+  "hint": "Choose what the machines shall do while the cable is broken.",
+  "wide": true,
+  "data": {}
+}

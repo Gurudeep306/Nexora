@@ -13,7 +13,8 @@ const closed = (...p: Pt[]) => `${line(...p)}Z`
 export const layout: Layout<CubePanel> = (steps, width) => {
   const most = (f: (s: CubePanel) => number) => Math.max(...steps.map(f))
   const deep = most((s) => s.slabs.length)
-  const side = most((s) => Math.max(...s.rows.values.map((v) => sans(v, 12, 500)))) + 10
+  const pull = steps.some((s) => s.slabs.some((b) => b.out)) ? 22 : 0
+  const side = most((s) => Math.max(...s.rows.values.map((v) => sans(v, 12, 500)))) + (pull ? 17 : 10)
   const names = most((s) => Math.max(...s.slabs.map((b) => sans(b.name, 12, 500)))) + 10
   const text = most((s) => Math.max(...s.slabs.flatMap((b) => b.cells.flat().map((v) => mono(String(v), 12.5))), ...s.cols.values.map((v) => sans(v, 12, 500))))
   const nc = most((s) => s.cols.values.length)
@@ -21,7 +22,6 @@ export const layout: Layout<CubePanel> = (steps, width) => {
   const least = Math.ceil(text) + 8
   const free = width - side - names - deep * D[0]
   const cw = Math.max(least, Math.min(58, free / nc))
-  const pull = steps.some((s) => s.slabs.some((b) => b.out)) ? 22 : 0
   const need = side + names + deep * D[0] + nc * least
   const all = side + names + deep * D[0] + nc * cw
   const x0 = Math.max(0, (width - all) / 2) + side
@@ -31,9 +31,10 @@ export const layout: Layout<CubePanel> = (steps, width) => {
     steps: steps.map((s) => {
       const out: Item[] = []
       const [w, h] = [s.cols.values.length * cw, s.rows.values.length * H]
-      // From the back to the front.
-      for (let k = s.slabs.length - 1; k >= 0; k--) {
-        const b = s.slabs[k]
+      // A slab that is drawn out comes to the front; the others close up behind it. From the back to the front.
+      const slabs = [...s.slabs.filter((b) => b.out), ...s.slabs.filter((b) => !b.out)]
+      for (let k = slabs.length - 1; k >= 0; k--) {
+        const b = slabs[k]
         const x = x0 + k * D[0] - (b.out ? 6 : 0)
         const y = y0 - k * D[1] + (b.out ? pull : 0)
         const id = `s.${b.id}`
@@ -42,7 +43,7 @@ export const layout: Layout<CubePanel> = (steps, width) => {
         out.push({ k: 'rect', id, cls: 'db-slab', x, y, w, h, r: 0, tone: b.tone })
         out.push({ k: 'text', id: `${id}.name`, cls: 'db-col', x: x0 + w + deep * D[0] + 7, y: y + h - D[1] - 6, t: b.name, tone: b.tone })
         // Only a slab that nothing covers shows its numbers.
-        if (k > 0 && !b.out) continue
+        if (k > 0) continue
         for (let c = 1; c < s.cols.values.length; c++) out.push({ k: 'path', id: `${id}.c${c}`, cls: 'db-slot', d: line([x + c * cw, y], [x + c * cw, y + h]) })
         for (let r = 1; r < s.rows.values.length; r++) out.push({ k: 'path', id: `${id}.r${r}`, cls: 'db-slot', d: line([x, y + r * H], [x + w, y + r * H]) })
         b.cells.forEach((row, r) => row.forEach((v, c) => {
@@ -52,7 +53,7 @@ export const layout: Layout<CubePanel> = (steps, width) => {
           out.push({ k: 'text', id: at, cls: 'db-cell-n', x: x + (c + 0.5) * cw, y: y + (r + 0.5) * H, t: String(v), anchor: 'middle', tone })
         }))
       }
-      const front = s.slabs[0]?.out ? pull : 0
+      const front = slabs[0]?.out ? pull : 0
       s.rows.values.forEach((v, r) => out.push({ k: 'text', id: `row.${v}`, cls: 'db-col', x: x0 - 8 - (front ? 6 : 0), y: y0 + front + (r + 0.5) * H, t: v, anchor: 'end' }))
       s.cols.values.forEach((v, c) => out.push({ k: 'text', id: `col.${v}`, cls: 'db-col', x: x0 + (c + 0.5) * cw - (front ? 6 : 0), y: y0 + front + h + 12, t: v, anchor: 'middle' }))
       return out

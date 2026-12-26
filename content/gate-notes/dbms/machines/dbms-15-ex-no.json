@@ -1,0 +1,9 @@
+{
+  "kind": "database",
+  "view": "beyond/commit",
+  "title": "One machine says no",
+  "data": {
+    "crash": "no",
+    "fixed": true
+  }
+}

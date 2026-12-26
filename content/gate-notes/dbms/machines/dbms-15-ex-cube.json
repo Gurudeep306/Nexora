@@ -1,0 +1,23 @@
+{
+  "kind": "database",
+  "view": "beyond/groupings",
+  "title": "Every sum there is",
+  "data": {
+    "op": "cube",
+    "fixed": true,
+    "dims": [
+      {
+        "name": "year",
+        "values": 2
+      },
+      {
+        "name": "city",
+        "values": 2
+      },
+      {
+        "name": "item",
+        "values": 3
+      }
+    ]
+  }
+}
