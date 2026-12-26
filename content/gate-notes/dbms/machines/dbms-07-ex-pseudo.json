@@ -1,0 +1,15 @@
+{
+  "kind": "database",
+  "view": "dependencies/proof",
+  "title": "Swap inside a left side",
+  "data": {
+    "without": true,
+    "rules": [
+      {
+        "name": "Pseudo",
+        "given": "A -> B; BC -> D",
+        "goal": "AC -> D"
+      }
+    ]
+  }
+}

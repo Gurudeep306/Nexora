@@ -5062,7 +5062,7 @@
           "reason": "$X\\to Y \\Rightarrow X \\to XY$; $X \\to Z \\Rightarrow XY \\to YZ$; transitivity gives $X \\to YZ$. Each of the two rules is indispensable."
         }
       ],
-      "shortcut": "Union needs (1) a rule that combines two FDs — only transitivity takes two premises — and (2) a rule that enlarges a right-hand side — only augmentation does. Reflexivity just produces trivial FDs, which this proof does not need.",
+      "shortcut": "Compare the goal $X \\to YZ$ with what is given. The right side is larger than any given one: augmentation. Two arrows work together: transitivity. No letter is dropped, so reflexivity is not needed: D.\n\n- **Works when:** you compare whole sides of the goal with the given arrows.\n- **Fails when:** letters must go: decomposition, $X \\to YZ$ to $X \\to Y$, needs reflexivity.",
       "pitfalls": [
         "Answering \"all three\" because Armstrong's axioms are usually quoted together — the question asks for a set that is both *necessary* and sufficient.",
         "Thinking reflexivity is needed to get $X \\to X$; augmenting $X \\to Y$ with $X$ already gives $X \\to XY$ directly."

@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "dependencies/equal",
+  "title": "Only one direction",
+  "data": {
+    "pairs": [
+      {
+        "name": "t",
+        "f": "AB -> C; A -> B",
+        "g": "AB -> C; B -> A"
+      }
+    ]
+  }
+}

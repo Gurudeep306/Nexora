@@ -1,0 +1,18 @@
+{
+  "kind": "database",
+  "view": "dependencies/overlap",
+  "title": "Three keys",
+  "data": {
+    "tables": [
+      {
+        "name": "t",
+        "schema": "ABCD",
+        "keys": [
+          "AB",
+          "BC",
+          "CD"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "dependencies/all",
+  "title": "The new set is too large",
+  "data": {
+    "tables": [
+      {
+        "name": "t",
+        "schema": "ABCD",
+        "fds": "AB -> CD; C -> B; CD -> A"
+      }
+    ]
+  }
+}
