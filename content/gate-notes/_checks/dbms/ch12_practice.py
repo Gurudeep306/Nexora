@@ -3,7 +3,7 @@ import itertools
 import re
 
 from _lib_run import run, serial_ends
-from _lib_schedule import cascadeless, conflict, conflicts, is_serial, mixes, orders, parse, reach, reads_from, view_orders
+from _lib_schedule import cascadeless, conflict, conflicts, fall, is_serial, mixes, orders, parse, reach, reads_from, recoverable, strict, view_orders
 from _practice import BANK, all_answered, answer, choices
 
 # ── acid ────────────────────────────────────────────────────────────────────
@@ -107,5 +107,19 @@ answer("nx-dbms-12-06-q03", "D")
 assert view_orders(parse("r1(X) w2(X) w1(X) w3(X)")) and not orders(parse("r1(X) w2(X) w1(X) w3(X)"))
 answer("nx-dbms-12-06-q04", choices(A=True, B=False, C=True, D=True))  # A, C and D: proved on random schedules in ch12_tricks.py
 answer("nx-dbms-12-06-q05", sum(bool(view_orders((*m, ("3", "w", "X")))) for m in mixes(parse("r1(X) w1(X)"), parse("w2(X)"))))
+
+# ── recoverability ──────────────────────────────────────────────────────────
+answer("nx-dbms-12-07-q01", len(fall(parse("w1(A) r2(A) w2(B) w3(B) r4(B) r5(A)"), "1")))
+gone = fall(parse("w1(X) r2(X) w2(Y) r3(Y) w3(Z) r4(Z) r5(X)"), "2")
+answer("nx-dbms-12-07-q02", choices(**{o["l"]: re.findall(r"\d", o["t"])[0] in gone for o in BANK["nx-dbms-12-07-q02"]["options"]}))
+s = parse("r1(X) w1(X) r2(X) w2(Y) c1 c2")
+answer("nx-dbms-12-07-q03", "A" if strict(s) else "B" if cascadeless(s) else "C" if recoverable(s) else "D")
+s = parse("w1(X) r2(X) c2 w1(Y) c1")
+assert orders(s) and not recoverable(s)
+s = parse("r1(X) r2(Y) w2(X) c2 w1(Y) c1")
+assert strict(s) and not orders(s)
+answer("nx-dbms-12-07-q04", choices(A=False, B=True, C=True, D=False))
+s = parse("w1(X) r2(X) r3(X) w4(Y)")
+answer("nx-dbms-12-07-q05", sum(recoverable((*s, *((t, "c", "") for t in o))) for o in itertools.permutations("1234")))
 
 all_answered("nx-dbms-12-")

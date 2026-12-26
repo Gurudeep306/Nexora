@@ -1248,5 +1248,221 @@
       "trick-covered"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-07-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$w_1(A)\\; r_2(A)\\; w_2(B)\\; w_3(B)\\; r_4(B)\\; r_5(A)$. All five are still running, and $T_1$ aborts. How many **other** transactions must be rolled back?",
+    "answer": 2,
+    "solution": [
+      "$T_1$ has written $A$. $T_2$ and $T_5$ have read it.",
+      "$T_2$ has written $B$, but $T_3$ wrote over it before $T_4$ read.",
+      "So $T_4$ has the value of $T_3$ and is safe.",
+      "$T_2$ and $T_5$: 2."
+    ],
+    "concept": "The nearest write before a read decides from whom it comes.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "$T_4$ reads $B$ from $T_3$, not from $T_2$."
+      },
+      {
+        "answer": 1,
+        "why": "$T_5$ reads $A$ late, but still from $T_1$."
+      }
+    ],
+    "blocks": [
+      "rule-fall",
+      "ex-overwritten"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-07-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$w_1(X)\\; r_2(X)\\; w_2(Y)\\; r_3(Y)\\; w_3(Z)\\; r_4(Z)\\; r_5(X)$. All are still running, and $T_2$ aborts. Which others must be rolled back?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$T_1$"
+      },
+      {
+        "l": "B",
+        "t": "$T_3$"
+      },
+      {
+        "l": "C",
+        "t": "$T_4$"
+      },
+      {
+        "l": "D",
+        "t": "$T_5$"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "solution": [
+      "$T_2$ has written $Y$, and $T_3$ has read it.",
+      "$T_3$ has written $Z$, and $T_4$ has read it.",
+      "$T_5$ has read the $X$ of $T_1$, and $T_1$ is well.",
+      "$T_1$ has read nothing. So $T_3$ and $T_4$."
+    ],
+    "concept": "The abort spreads forward along the reads, never backward.",
+    "common_wrong": [
+      {
+        "answer": [
+          "B"
+        ],
+        "why": "$T_4$ depends on $T_2$ through $T_3$."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "$T_1$ gave a value to $T_2$, it did not take one."
+      }
+    ],
+    "blocks": [
+      "rule-fall",
+      "ex-long-chain"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-07-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "What is $r_1(X)\\; w_1(X)\\; r_2(X)\\; w_2(Y)\\; c_1\\; c_2$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Strict"
+      },
+      {
+        "l": "B",
+        "t": "Cascadeless, but not strict"
+      },
+      {
+        "l": "C",
+        "t": "Recoverable, but not cascadeless"
+      },
+      {
+        "l": "D",
+        "t": "Not recoverable"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "$T_2$ reads the $X$ of $T_1$.",
+      "$c_1$ stands behind this read: not cascadeless, so not strict.",
+      "$c_1$ stands before $c_2$: recoverable."
+    ],
+    "concept": "Find the writer's commit: before the read, after it, or after the reader's commit.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The read is dirty: $T_1$ has not committed when $T_2$ reads."
+      },
+      {
+        "answer": "D",
+        "why": "The commits stand in the right order."
+      }
+    ],
+    "blocks": [
+      "rule-classes",
+      "trick-three-places"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-07-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "In every schedule, each transaction ends with its commit. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Every conflict serializable schedule is recoverable."
+      },
+      {
+        "l": "B",
+        "t": "Every serial schedule is strict."
+      },
+      {
+        "l": "C",
+        "t": "Every strict schedule is cascadeless."
+      },
+      {
+        "l": "D",
+        "t": "Every strict schedule is conflict serializable."
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "solution": [
+      "A is false: $w_1(X)\\; r_2(X)\\; c_2\\; w_1(Y)\\; c_1$ has no circle, and $T_2$ commits too early.",
+      "B is true: in a serial schedule, every writer has ended before the next transaction begins.",
+      "C is true: strict forbids dirty reads, and cascadeless asks for no more than that.",
+      "D is false: $r_1(X)\\; r_2(Y)\\; w_2(X)\\; c_2\\; w_1(Y)\\; c_1$ is strict and has a circle."
+    ],
+    "concept": "The three classes lie inside each other; serializable stands apart.",
+    "common_wrong": [
+      {
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "Strict looks at commits, not at the order of the conflicts."
+      },
+      {
+        "answer": [
+          "C"
+        ],
+        "why": "One after the other, nothing dirty can ever be touched."
+      }
+    ],
+    "blocks": [
+      "rule-classes",
+      "ex-circle-strict"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-07-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$w_1(X)\\; r_2(X)\\; r_3(X)\\; w_4(Y)$ is followed by the four commits. In how many orders can the commits stand so that the schedule is recoverable?",
+    "answer": 8,
+    "solution": [
+      "$T_2$ and $T_3$ have read from $T_1$: $c_1$ stands before $c_2$ and before $c_3$.",
+      "For $c_1$, $c_2$, $c_3$ that leaves 2 orders.",
+      "$c_4$ depends on nobody and fits into 4 places of each.",
+      "$2 \\cdot 4 = 8$"
+    ],
+    "concept": "Only a read of a foreign value orders two commits.",
+    "common_wrong": [
+      {
+        "answer": 24,
+        "why": "All $4!$ orders would be allowed only if nobody had read a foreign value."
+      },
+      {
+        "answer": 2,
+        "why": "$T_4$ commits as well, and it may do so at any moment."
+      }
+    ],
+    "blocks": [
+      "ex-commit-orders",
+      "rule-late"
+    ],
+    "source": "nexora"
   }
 ]

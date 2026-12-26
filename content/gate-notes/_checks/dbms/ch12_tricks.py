@@ -7,7 +7,26 @@ import re
 from _figs12 import FIGS
 from _lib_run import run, serial_ends
 from _lib_schedule import run as marks
-from _lib_schedule import at, conflict, conflicts, is_serial, mixes, names, orders, parse, program, reach, serial, view_orders, write
+from _lib_schedule import (
+    at,
+    cascadeless,
+    conflict,
+    conflicts,
+    fall,
+    is_serial,
+    mixes,
+    names,
+    orders,
+    parse,
+    program,
+    reach,
+    reads_from,
+    recoverable,
+    serial,
+    strict,
+    view_orders,
+    write,
+)
 from _tricks import finish, proves
 from college import ROWS
 from dbmslib import BANK, key, options, pick
@@ -507,6 +526,104 @@ def the_gap():
     assert not blind(parse(FIGS["ex-no-blind"]["cases"][0]["schedule"]))
     # Swapping the covered pair of ex-covered leaves a schedule that swaps turn into T2, T1, T3.
     assert "213" in orders(parse("r2(X) w1(X) w2(Y) w1(Y) w3(X) w3(Y)"))
+
+
+# ────────────────────────────────────────────────────────────── 7  recoverability
+def with_ends(n=300):
+    """Random schedules in which every transaction commits at some time after its last step."""
+    for s in some(n, steps=3, items="XY"):
+        out = list(s)
+        for t in names(s):
+            last = max(i for i, o in enumerate(out) if o[0] == t)
+            out.insert(rnd.randint(last + 1, len(out)), (t, "c", ""))
+        yield tuple(out)
+
+
+def marked(s, t):
+    """Who falls with t: from each write of a fallen one forward to the reads of the item, up to the next write of it."""
+    red, todo = {t}, [t]
+    while todo:
+        now = todo.pop()
+        for i, o in enumerate(s):
+            if o[0] == now and o[1] == "w":
+                for q in s[i + 1:]:
+                    if q[2] == o[2] and q[1] == "w":
+                        break
+                    if q[2] == o[2] and q[1] == "r" and q[0] not in red:
+                        red.add(q[0])
+                        todo.append(q[0])
+    return sorted(red - {t})
+
+
+@proves("trick-who-read", "ex-only-read", "ex-overwritten", "ex-long-chain", "cse-2025-1-cs-5")
+def who_falls():
+    """The marks reach exactly those who read a value that depends on the failed one."""
+    for s in some():
+        assert all(marked(s, t) == fall(s, t) for t in names(s))
+    assert fall(parse("r1(X) w1(Y) r2(X) r3(Y)"), "1") == ["3"]
+    for fig, right in (("ex-only-read", {"1": []}), ("ex-overwritten", {"1": [], "2": ["3"]}), ("ex-long-chain", {"1": ["2", "3", "4"], "3": ["4"]})):
+        s = parse(FIGS[fig]["schedule"])
+        assert {t: fall(s, t) for t in right} == right, fig
+    s = tuple(o for o in parse(BANK["cse-2025-1-cs-5"]["text"].split("$$")[1]) if o[2])
+    assert write(s).lower() == "r1(x) w1(y) r2(x) r2(y) r3(y)" and fall(s, "1") == ["2", "3"]
+    key("cse-2025-1-cs-5", "C")
+
+
+@proves("trick-strict-first", "trick-three-places", "ex-no-reader", "ex-circle-strict", "ex-order-only", "cse-2021-2-cs-32", "cse-2016-2-cs-51", "cse-2014-2-cs-29")
+def the_classes():
+    """Strict in cascadeless in recoverable; the place of the writer's commit decides; serializable is another question."""
+    seen = set()
+    for s in with_ends():
+        k = recoverable(s), cascadeless(s), strict(s)
+        seen.add((*k, bool(orders(s))))
+        assert k[0] >= k[1] >= k[2]
+        places = []
+        for i, r, w in reads_from(s):
+            places.append(0 if at(s, w, "c") < i else 1 if at(s, w, "c") < at(s, r, "c") else 2)
+        assert (max(places, default=0) == 0) == k[1] and (max(places, default=0) <= 1) == k[0]
+    assert len(seen) == 8  # each of the four classes, with and without a circle
+    case = lambda f: parse(FIGS[f]["cases"][0]["schedule"])  # noqa: E731
+    assert strict(case("ex-no-reader")) and strict(case("ex-circle-strict")) and not orders(case("ex-circle-strict"))
+    assert orders(case("ex-order-only")) == ["12"] and not recoverable(case("ex-order-only"))
+    assert strict(parse("w3(X) c3 w1(X) c1 r4(X)"))
+    s = parse(BANK["cse-2021-2-cs-32"]["text"].split("$$")[1])
+    assert len(s) == 9 and orders(s) == ["123"] and not recoverable((*s, ("3", "c", ""), ("2", "c", ""), ("1", "c", "")))
+    key("cse-2021-2-cs-32", "B")
+    s = parse(BANK["cse-2016-2-cs-51"]["text"].split("$")[5])
+    assert len(s) == 8 and recoverable(s) and cascadeless(s) and not strict(s)
+    key("cse-2016-2-cs-51", "C")
+    rows = [[c.strip() for c in r.split("|")] for r in re.findall(r"^\|(.*)\|$", BANK["cse-2014-2-cs-29"]["text"], re.M)][2:]
+    s = []
+    for row in rows:
+        t, c = next((i, c) for i, c in enumerate(row, 1) if c)
+        s.append((str(t), "c", "") if c == "Commit" else (str(t), c[0].lower(), re.search(r"\((\w)\)", c)[1]))
+    s = tuple(s)
+    assert len(s) == 11 and orders(s) == ["2314"] and recoverable(s) and strict(s)
+    key("cse-2014-2-cs-29", "C")
+
+
+@proves("trick-too-late", "ex-in-time", "ex-second-hand", "ex-commit-orders", "cse-2015-3-cs-29", "cse-2003-cs-29")
+def too_late():
+    """A schedule is not recoverable exactly when some reader commits before the writer it has read from."""
+    for s in with_ends():
+        signs = any(at(s, r, "c") < at(s, w, "c") for _, r, w in reads_from(s))
+        assert signs == (not recoverable(s))
+    s = parse(FIGS["ex-in-time"]["schedule"])
+    assert fall(s, "1") == ["2"] and all(o[1] != "c" for o in s)
+    s = parse(FIGS["ex-second-hand"]["schedule"])
+    assert fall(s, "1") == ["2", "3"] and at(s, "3", "c") < 10**6 and not [1 for _, r, w in reads_from(s) if (r, w) == ("3", "1")]
+    s = parse("w1(X) w3(Y) r2(X) r2(Y)")
+    assert ["".join(o) for o in itertools.permutations("123") if recoverable((*s, *((t, "c", "") for t in o)))] == ["132", "312"]
+    rows = [[c.strip() for c in r.split("|")] for r in re.findall(r"^\|(.*)\|$", BANK["cse-2015-3-cs-29"]["text"], re.M)][2:]
+    s = []
+    for _, *row in rows:
+        t, c = next((i, c) for i, c in enumerate(row, 1) if c)
+        s.append((str(t), "c", "") if c == "commit" else (str(t), c[0], re.search(r"\((\w)\)", c)[1]))
+    s = tuple(s)
+    assert len(s) == 9 and at(s, "2", "c") == 7 and fall(s, "1") == ["2"] and not recoverable((*s, ("1", "c", "")))
+    key("cse-2015-3-cs-29", "B")
+    text = {o: t for o, t in options("cse-2003-cs-29").items()}
+    pick("cse-2003-cs-29", {o: "reads a data item after it is written by an uncommitted" in t for o, t in text.items()})
 
 
 if __name__ == "__main__":

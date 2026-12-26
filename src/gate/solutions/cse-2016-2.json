@@ -3450,7 +3450,8 @@
       "pitfalls": [
         "Treating the write–write conflict $w_1(X) \\ldots w_2(X)$ as a cascading-abort cause; only dirty reads cascade."
       ],
-      "verification": "Listed all read operations and the last writer before each — none had an uncommitted writer."
+      "verification": "Listed all read operations and the last writer before each — none had an uncommitted writer.",
+      "shortcut": "Does anybody read a foreign value? Both read $X$ before the first write, and $Y$ is never written. So no abort can cascade: C. $w_2(X)$ covers $w_1(X)$ before $a_1$, so it is not strict.\n\n- **Works when:** no foreign value is read.\n- **Fails when:** one is read. Then compare the place of the writer's commit with the read and with the reader's commit."
     },
     "cse-2016-2-cs-52": {
       "approach": "Compute total capacity per district, average those totals, and count districts at or above the average.",

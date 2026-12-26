@@ -1843,7 +1843,8 @@
           "reason": "Correct: a dirty read can lead to an irrecoverable schedule if the reader commits first."
         }
       ],
-      "verification": "Example: $W_1(X), R_2(X), C_2, A_1$ — $T_2$ committed on a value that never existed."
+      "verification": "Example: $W_1(X), R_2(X), C_2, A_1$ — $T_2$ committed on a value that never existed.",
+      "shortcut": "Ask for a **read** of a **written** value whose writer is **uncommitted**. Only D has all three words. If the reader commits first and the writer then aborts, nothing can be repaired.\n\n- **Works when:** the options describe one pair of steps.\n- **Fails when:** the question says that the reader waits with its commit. Then a dirty read costs work, but it is never irrecoverable."
     },
     "cse-2003-cs-30": {
       "approach": "Translate clause by clause: FROM = Cartesian product, WHERE = selection, SELECT DISTINCT = projection (which removes duplicates in RA).",

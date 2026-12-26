@@ -1580,7 +1580,8 @@
           ]
         ],
         "mono": true
-      }
+      },
+      "shortcut": "Mark the writes of $T_1$: only $W_1(Y)$. Who reads $Y$ after it? $T_2$ and $T_3$, and nobody writes $Y$ in between. Both fall: C. The reads of $X$ do not matter.\n\n- **Works when:** nobody writes the item between the mark and the read.\n- **Fails when:** another write stands there. Then the reader has a value of somebody else and may stay."
     },
     "cse-2025-1-cs-6": {
       "approach": "Recall the one-line job of each layer: network = routing packets across networks, transport = end-to-end (host-to-host/process-to-process) delivery, data link = framing and error handling on one link.",

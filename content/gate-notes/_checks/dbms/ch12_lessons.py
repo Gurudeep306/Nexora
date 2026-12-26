@@ -3,7 +3,7 @@ import math
 
 from _figs12 import FIGS
 from _lib_run import run, serial_ends
-from _lib_schedule import conflicts, is_serial, mixes, orders, parse, reach, view_orders
+from _lib_schedule import cascadeless, conflicts, fall, is_serial, mixes, orders, parse, reach, recoverable, strict, view_orders
 
 FIGS.check()
 
@@ -79,6 +79,24 @@ assert [view_orders(parse(c["schedule"])) for c in FIGS["same-view"]["cases"]] =
 assert [view_orders(parse(c["schedule"])) for c in FIGS["circle"]["cases"]] == [["123"], []]
 s = parse(FIGS["kind"]["schedule"])
 assert view_orders(s) and not orders(s)
+
+
+# ── recoverability ──────────────────────────────────────────────────────────
+def classes(text):
+    s = parse(text)
+    return recoverable(s), cascadeless(s), strict(s)
+
+
+early, wait = (ends(FIGS["ghost"], i) for i in (0, 1))
+assert early[0] == {"A": 5000, "B": 6000} and early[0] not in early[1].values() and wait[0] in wait[1].values()
+assert not recoverable(parse(FIGS["ghost"]["runs"][0]["script"]))
+over, wait = (ends(FIGS["before"], i) for i in (0, 1))
+assert over[0] == {"A": 5000} and wait[0] == {"A": 8000} == over[1]["2"]
+assert fall(parse("w1(X) r2(X) r3(X) w3(Y) r4(Y) r5(Z)"), "1") == ["2", "3", "4"]
+assert [classes(t) for t in ("w1(X) r2(X) c2 c1", "w1(X) r2(X) c1 c2", "w1(X) c1 r2(X) c2")] == [(False,) * 3, (True, False, False), (True,) * 3]
+assert [classes(c["schedule"]) for c in FIGS["gates"]["cases"]] == [(False,) * 3, (True, False, False), (True, True, False), (True,) * 3]
+assert classes(FIGS["class"]["schedule"]) == (True, True, False)
+assert not recoverable(parse(FIGS["late"]["schedule"] + " c1"))
 
 
 print("chapter 12: figures and open examples agree with the definitions")

@@ -2692,7 +2692,8 @@
       "pitfalls": [
         "Thinking a committed transaction can still be aborted to fix the problem."
       ],
-      "verification": "Reads-from pair (T1 → T2 on A) with commit(T2) before T1 ends ⇒ recoverability fails."
+      "verification": "Reads-from pair (T1 → T2 on A) with commit(T2) before T1 ends ⇒ recoverability fails.",
+      "shortcut": "Three signs: $T_1$ writes $A$ (2), $T_2$ reads $A$ (7), $T_2$ commits (8), and $T_1$ has not committed. It is too late, so B. Every option that aborts $T_2$ now is impossible.\n\n- **Works when:** the reader has already committed.\n- **Fails when:** the reader is still running. Then aborting and starting it again is exactly the right repair."
     },
     "cse-2015-3-cs-30": {
       "approach": "Evaluate Y in both loops (X[0][i] = i = X[i][0]) and use C's row-major layout: a row is contiguous, a column is strided by n.",

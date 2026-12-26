@@ -32,13 +32,13 @@ or used twice.
 | 9 | Storage and files | `09-storage` | D | 4 | 7 | 2 | 1 |
 | 10 | Indexes | `10-indexing` | D | 10 | 27 | 47 | 10 |
 | 11 | Query processing | `11-query-processing` | E | 6 | 9 | 7 | 1 |
-| 12 | Transactions and schedules | `12-transactions` | F | 7 | 15 | 30 | 14 |
+| 12 | Transactions and schedules | `12-transactions` | F | 7 | 17 | 30 | 14 |
 | 13 | Concurrency control | `13-concurrency-control` | G | 8 | 15 | 7 | 4 |
 | 14 | Recovery | `14-recovery` | G | 5 | 7 | 3 | 1 |
 | 15 | Beyond one relational server | `15-beyond-relational` | E | 4 | 7 | 0 | 0 |
 | 16 | The whole database at work | `16-whole-database` | Base | 1 | 1 | 0 | 0 |
 | 17 | Revision | `17-revision` | Base | 3 | 0 | 0 | 0 |
-| | **Total here** | | | **91** | **182** | **236** | **69** |
+| | **Total here** | | | **91** | **184** | **236** | **69** |
 
 ## Chapter 1: What a database is for
 
@@ -1028,6 +1028,7 @@ The chapters of the SQL course stand here in the list of lessons and open the sa
 
 | Category | The animation | PYQs |
 |---|---|---|
+| How many schedules are there? | One schedule becomes a way through a grid; the ways to every corner are added up | — |
 | How many are serializable? | Interleavings as paths on a grid; conflicts are walls, and the allowed paths are counted | **`cse-2017-2-cs-44`** |
 
 ### dbms-12-06-view-serializability · View serializability
@@ -1041,6 +1042,7 @@ The chapters of the SQL course stand here in the list of lessons and open the sa
 
 | Category | The animation | PYQs |
 |---|---|---|
+| Is the view the same? | A table says who reads from whom and who writes last; one serial order after the other is laid beside it | — |
 | View serializable though there is a cycle? | Who reads from whom and who writes last are drawn; a blind write makes the cycle harmless | — |
 
 ### dbms-12-07-recoverability · Recoverable, cascadeless, strict

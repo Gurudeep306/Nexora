@@ -2488,7 +2488,8 @@
       "pitfalls": [
         "Missing $T_2\\to T_1$ and thinking $T_1$ must precede $T_2$ because $T_1$ commits first — commit order alone does not create conflict edges."
       ],
-      "verification": "Serial schedule $T_2,T_3,T_1,T_4$ reproduces every conflicting pair's order."
+      "verification": "Serial schedule $T_2,T_3,T_1,T_4$ reproduces every conflicting pair's order.",
+      "shortcut": "Try strict: $W_3(X)$, then $C_3$, before $T_1$ writes $X$. $W_1(X)$, then $C_1$, before $T_4$ reads. $W_2(Y)$, then $C_2$, before $T_4$ reads. It is strict, so it is recoverable: A and D are out. The arrows run $T_2, T_3, T_1, T_4$ without a circle.\n\n- **Works when:** every writer has ended before its item is touched again.\n- **Fails when:** one has not. Then not strict says nothing yet about recoverable."
     },
     "cse-2014-2-cs-30": {
       "approach": "Block nested-loop join with 2 usable buffers costs $b_{outer} + b_{outer}\\cdot b_{inner}$. The product term is symmetric, so cost is smaller when the smaller relation is outer.",
