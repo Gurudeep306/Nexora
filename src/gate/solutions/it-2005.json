@@ -4676,7 +4676,8 @@
       "pitfalls": [
         "Assuming separate transactions are automatically isolated from slab migration. The problem is the order, not atomicity."
       ],
-      "verification": "Values 49,500, 99,000 and 150,000 each get exactly one enhancement under order D."
+      "verification": "Values 49,500, 99,000 and 150,000 each get exactly one enhancement under order D.",
+      "shortcut": "Commissions only rise, so a row can climb into a higher slab. Close the highest slab first: $T_3$, then $T_2$, then $T_1$.\n\n- **Works when:** every update makes the value larger.\n- **Fails when:** values are cut. Then rows fall into a lower slab, and the lowest one must run first."
     },
     "it-2005-cs-68": {
       "approach": "Count the joined rows for the SQL query (bag semantics, so duplicates stay) and the distinct hostels for the relational-algebra projection (set semantics), then subtract.",

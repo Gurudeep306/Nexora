@@ -258,5 +258,213 @@
       "ex-late"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-02-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$w_1(X)\\; r_2(X)\\; w_2(Y)\\; a_1\\; c_2$. Here $a_1$ means that $T_1$ aborts, and $c_2$ that $T_2$ commits. Which problem occurs?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Lost update"
+      },
+      {
+        "l": "B",
+        "t": "Unrepeatable read"
+      },
+      {
+        "l": "C",
+        "t": "Dirty read"
+      },
+      {
+        "l": "D",
+        "t": "Phantom"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "$T_1$ writes $X$ and has not ended.",
+      "$T_2$ reads this value, uses it for $Y$ and commits.",
+      "Then $T_1$ takes its value back. $T_2$ has used a value that never counted: a dirty read."
+    ],
+    "concept": "Reading a value before its writer has committed is a dirty read.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Nobody writes over the change of another transaction here."
+      },
+      {
+        "answer": "B",
+        "why": "$T_2$ reads $X$ only once."
+      }
+    ],
+    "blocks": [
+      "rule-anomalies",
+      "ex-mark"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-02-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$X = 100$. $T_1$ reads $X$ and writes $X + 20$. $T_2$ reads $X$ and writes $3X$. The four steps may be mixed in any way. How many different final values of $X$ are possible?",
+    "answer": 4,
+    "solution": [
+      "$T_1$ completely first: $(100 + 20) \\cdot 3 = 360$.",
+      "$T_2$ completely first: $100 \\cdot 3 + 20 = 320$.",
+      "Both read 100, and $T_1$ writes last: 120. Both read 100, and $T_2$ writes last: 300.",
+      "360, 320, 120 and 300: 4 values. The last two are lost updates."
+    ],
+    "concept": "If both read first, only the last writer counts.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "These are the two serial ends. Mixed runs are allowed here as well."
+      },
+      {
+        "answer": 6,
+        "why": "There are 6 ways to mix the steps, but some of them end with the same value."
+      }
+    ],
+    "blocks": [
+      "trick-middle",
+      "ex-double"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-02-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$T_1$ counts the students of the second year. Then $T_2$ moves one student from the third to the second year and commits. Then $T_1$ counts again, and commits. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$T_1$ meets a phantom."
+      },
+      {
+        "l": "B",
+        "t": "Locks on all rows that $T_1$ counted first would have prevented it."
+      },
+      {
+        "l": "C",
+        "t": "Every row of the first count is unchanged at the second count."
+      },
+      {
+        "l": "D",
+        "t": "$T_1$ makes a dirty read."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "The second count is higher by one: a row has come into the set. This is a phantom, so A is true.",
+      "That student was not in the second year at the first count. So no lock on a counted row is in the way, and B is false.",
+      "The rows that were counted first have not changed: C is true.",
+      "$T_2$ had committed before $T_1$ read again, so D is false."
+    ],
+    "concept": "A phantom is a change in the set of rows, not in a row that was read.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "A lock can only sit on rows that belong to the answer. This one came later."
+      },
+      {
+        "answer": [
+          "C",
+          "D"
+        ],
+        "why": "A dirty read needs a writer that has not committed."
+      }
+    ],
+    "blocks": [
+      "trick-value-or-rows",
+      "rule-anomalies"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-02-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Fees up to 1000 are raised by 20%, fees above 1000 by 10%. The script for the lower group runs first, then the one for the higher group. The fees are 500, 850, 900, 1000 and 1200. How many of them are raised twice?",
+    "answer": 3,
+    "solution": [
+      "The first script gives 600, 1020, 1080 and 1200. The fee of 1200 is not touched yet.",
+      "1020, 1080 and 1200 are above 1000 now, so the second script raises them again.",
+      "600 stays below the limit. The old 1200 is raised once.",
+      "So 3 fees are raised twice."
+    ],
+    "concept": "A row that climbs over the limit is found again by the next script.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "The fee of 500 only climbs to 600."
+      },
+      {
+        "answer": 2,
+        "why": "The fee of exactly 1000 belongs to the lower group and climbs to 1200."
+      }
+    ],
+    "blocks": [
+      "ex-john",
+      "trick-edge"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-02-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$T_1$ cuts prices up to 500 by 10%. $T_2$ cuts prices above 500 and up to 1000 by 20%. $T_3$ cuts prices above 1000 by 30%. They run one after the other. Which order cuts every price exactly once?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$T_1$, $T_2$, $T_3$"
+      },
+      {
+        "l": "B",
+        "t": "$T_3$, $T_2$, $T_1$"
+      },
+      {
+        "l": "C",
+        "t": "$T_2$, $T_1$, $T_3$"
+      },
+      {
+        "l": "D",
+        "t": "$T_1$, $T_3$, $T_2$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Cut prices fall, so a row can only move into a lower range.",
+      "The lower range must be finished before a row arrives there.",
+      "So the lowest range runs first: $T_1$, $T_2$, $T_3$.",
+      "Test 1100: $T_3$ makes it 770. If $T_2$ still came, it would be cut again."
+    ],
+    "concept": "Values that fall: start with the lowest range.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "This is the order for raises. Here 1100 becomes 770, then 616."
+      },
+      {
+        "answer": "D",
+        "why": "$T_3$ comes before $T_2$, so 1100 becomes 770 and is cut again."
+      }
+    ],
+    "blocks": [
+      "trick-top-down",
+      "ex-sale"
+    ],
+    "source": "nexora"
   }
 ]

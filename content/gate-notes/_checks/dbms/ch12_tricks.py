@@ -1,9 +1,12 @@
 """Chapter 12: every trick where it works and where it is said to fail, every folded example, and each past question with its trick."""
+import itertools
 import random
 
 from _figs12 import FIGS
 from _lib_run import run, serial_ends
+from _lib_schedule import at, parse
 from _tricks import finish, proves
+from college import ROWS
 from dbmslib import BANK, key
 
 rnd = random.Random(12)
@@ -103,6 +106,75 @@ def the_states():
     assert possible("partially committed", "failed") and not possible("failed", "active") and not possible("committed", "aborted")
     half = run("r1(A); w1(A) = A - 1000", {"A": 5000, "B": 1000})
     assert half == {"A": 4000, "B": 1000} and sum(half.values()) != 6000
+
+
+# ────────────────────────────────────────────────────────────── 2  anomalies
+def patterns(s):
+    """The names of the troubles that one single item shows."""
+    out = set()
+    for x in {o[2] for o in s if o[2]}:
+        on = [(i, o) for i, o in enumerate(s) if o[2] == x]
+        for (i, a), (j, b), (k, c) in itertools.combinations(on, 3):
+            if a[0] == c[0] != b[0] and a[1] == "r" and b[1] == "w":
+                out.add("lost update" if c[1] == "w" else "unrepeatable read")
+        for (i, a), (j, b) in itertools.combinations(on, 2):
+            if a[0] != b[0] and a[1] + b[1] == "wr" and i < j < min(at(s, a[0], "c"), at(s, a[0], "a")):
+                out.add("dirty read")
+    return out
+
+
+@proves("trick-middle", "ex-mark", "ex-price", "ex-skew")
+def the_step_in_the_middle():
+    """The pattern on one item gives the name; the sum of an old A and a new B shows no pattern and is still wrong."""
+    names = {"w1(X) r2(X) a1 c2": "dirty read", "r1(X) w2(X) c2 r1(X)": "unrepeatable read", "r1(X) r2(X) w2(X) w1(X)": "lost update"}
+    for text, name in names.items():
+        assert patterns(parse(text)) == {name}
+    d = FIGS["spot"]
+    assert patterns(parse(d["script"])) == {"lost update"}
+    for fig, name in (("ex-mark", {"dirty read"}), ("ex-price", {"unrepeatable read"}), ("ex-skew", set())):
+        assert patterns(parse(FIGS[fig]["runs"][0]["script"])) == name, fig
+    assert run(FIGS["ex-mark"]["runs"][0]["script"], {"Mark": 64}) == {"Mark": 64}
+    end, serial = ends(FIGS["ex-skew"])
+    assert end["S"] == 7000 and {s["S"] for s in serial.values()} == {6000}
+
+
+@proves("trick-value-or-rows")
+def rows_or_values():
+    """The CS students of the college before and after Zoya joins; the rows that were there have not changed."""
+    before = [s for s in ROWS["student"] if s[2] == "CS"]
+    after = [s for s in (s if s[1] != "Zoya" else (*s[:2], "CS", *s[3:]) for s in ROWS["student"]) if s[2] == "CS"]
+    assert len(before) == 3 and len(after) == 4 and set(before) < set(after)
+
+
+def slabs(order, rules, value):
+    """How often a value is changed when the rules run in this order; a rule is (over, up to, factor)."""
+    n = 0
+    for name in order:
+        low, high, by = rules[name]
+        if low < value <= high:
+            value, n = value * by, n + 1
+    return value, n
+
+
+@proves("trick-top-down", "trick-edge", "ex-double", "ex-adds", "ex-sale", "it-2005-cs-67")
+def ranges():
+    """Raises: from the top down every row is changed once. Cuts: from the bottom up."""
+    big = 10**9
+    pay = {"1": (0, 50000, 1.02), "2": (50000, 100000, 1.04), "3": (100000, big, 1.06)}
+    values = range(500, 200000, 500)
+    good = [o for o in itertools.permutations("123") if all(slabs(o, pay, v)[1] == 1 for v in values)]
+    assert good == [("3", "2", "1")]
+    # Options B and C also let T1 run at any moment in between.
+    assert slabs("23", pay, 99000)[1] == 2 and abs(slabs("2", pay, 99000)[0] - 102960) < 1e-6
+    assert slabs("312", pay, 49500)[1] == 2 and abs(slabs("1", pay, 49500)[0] - 50490) < 1e-6 and slabs("123", pay, 40000)[1] == 1
+    key("it-2005-cs-67", "D")
+    assert BANK["it-2005-cs-67"]["options"][3]["t"] == "Execute T3 followed by T2 followed by T1"
+    sale = {"1": (0, 500, 0.9), "2": (500, big, 0.8)}
+    assert all(slabs("12", sale, v)[1] == 1 for v in range(5, 3000, 5)) and round(slabs("21", sale, 600)[0]) == 432
+    for fig, right in (("ex-double", {300, 250}), ("ex-adds", {170})):
+        assert {ends(FIGS[fig], i)[0]["X"] for i in (0, 1)} == right
+    both = {run(f"r1(X); r2(X); {w}", {"X": 100})["X"] for w in ("w1(X) = X + 50; w2(X) = X + 20", "w2(X) = X + 20; w1(X) = X + 50")}
+    assert both == {120, 150}
 
 
 if __name__ == "__main__":

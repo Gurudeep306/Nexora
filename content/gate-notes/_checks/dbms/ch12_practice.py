@@ -1,5 +1,8 @@
 """The answers of chapter 12's own practice questions, worked out from the words of each question."""
+import itertools
+
 from _lib_run import run, serial_ends
+from _lib_schedule import cascadeless, parse, reads_from
 from _practice import all_answered, answer, choices
 
 # ── acid ────────────────────────────────────────────────────────────────────
@@ -21,5 +24,36 @@ lines = ["active, partially committed, committed, aborted", "active, failed, com
 fits = [all(b in ARROWS[a] for a, b in zip(s, s[1:])) for s in (x.split(", ") for x in lines)]
 answer("nx-dbms-12-01-q05", "ABCD"[fits.index(True)])
 answer("nx-dbms-12-01-q06", ways("active"))
+
+# ── anomalies ───────────────────────────────────────────────────────────────
+text = "w1(X) r2(X) w2(Y) a1 c2"
+assert reads_from(parse(text)) and not cascadeless(parse(text))
+answer("nx-dbms-12-02-q01", "C")
+one, two = ["r1(X)", "w1(X) = X + 20"], ["r2(X)", "w2(X) = X * 3"]
+values = set()
+for places in itertools.combinations(range(4), 2):
+    a, b = iter(one), iter(two)
+    values.add(run("; ".join(next(a) if i in places else next(b) for i in range(4)), {"X": 100})["X"])
+assert values == {360, 320, 120, 300}
+answer("nx-dbms-12-02-q02", len(values))
+answer("nx-dbms-12-02-q03", choices(A=True, B=False, C=True, D=False))
+
+
+def changes(order, rules, value):
+    """How often a value is changed when the rules (over, up to, factor) run in this order."""
+    n = 0
+    for name in order:
+        low, high, by = rules[name]
+        if low < value <= high:
+            value, n = value * by, n + 1
+    return n
+
+
+fees = {"1": (0, 1000, 1.2), "2": (1000, 10**9, 1.1)}
+answer("nx-dbms-12-02-q04", sum(changes("12", fees, v) == 2 for v in (500, 850, 900, 1000, 1200)))
+cuts = {"1": (0, 500, 0.9), "2": (500, 1000, 0.8), "3": (1000, 10**9, 0.7)}
+good = [o for o, order in zip("ABCD", ("123", "321", "213", "132")) if all(changes(order, cuts, v) == 1 for v in range(5, 4000, 5))]
+answer("nx-dbms-12-02-q05", good[0])
+assert len(good) == 1
 
 all_answered("nx-dbms-12-")
