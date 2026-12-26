@@ -1,0 +1,46 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "Put everything on the larger heap",
+  "data": {
+    "tables": {
+      "R": {
+        "cols": "A B",
+        "rows": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            3,
+            6
+          ]
+        ]
+      },
+      "S": {
+        "cols": "B C",
+        "rows": [
+          [
+            5,
+            "x"
+          ],
+          [
+            5,
+            "y"
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "R ⋈ S",
+        "expr": "R ⋈ S",
+        "end": "All rows of S sit on the heap with 2."
+      }
+    ]
+  }
+}

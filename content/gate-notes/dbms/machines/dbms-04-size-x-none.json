@@ -1,0 +1,40 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "Nothing in common",
+  "data": {
+    "tables": {
+      "r": {
+        "cols": "A",
+        "rows": [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "s": {
+        "cols": "B",
+        "rows": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "r ⋈ s",
+        "expr": "r ⋈ s"
+      }
+    ]
+  }
+}

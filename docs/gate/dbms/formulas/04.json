@@ -78,5 +78,25 @@
     "lesson": "joins",
     "derive": "fig-join-push",
     "example": "ex-where-to"
+  },
+  {
+    "id": "join-bounds",
+    "name": "Largest and smallest join",
+    "tex": "0 \\le |R \\bowtie S| \\le m \\cdot n",
+    "when": "there is a common column and no key or foreign key is known; without a common column the size is always m · n",
+    "wrong": "m + n as the maximum: rows are paired, not added",
+    "lesson": "join-sizes",
+    "derive": "fig-size-free",
+    "example": "ex-three-four"
+  },
+  {
+    "id": "join-with-key",
+    "name": "A join with a key on one side",
+    "tex": "|R \\bowtie S| \\le |S|",
+    "when": "the common columns contain a key of R; equal when S refers to it without NULLs",
+    "wrong": "taking the size of the table that has the key",
+    "lesson": "join-sizes",
+    "derive": "fig-size-key",
+    "example": "ex-hidden"
   }
 ]

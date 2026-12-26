@@ -811,7 +811,8 @@
           "reason": "No basis."
         }
       ],
-      "verification": "Example: $r_2$ holds R = 1..2500, every $r_1$ tuple has R in 1..2500 ⇒ 2000 rows."
+      "verification": "Example: $r_2$ holds R = 1..2500, every $r_1$ tuple has R in 1..2500 ⇒ 2000 rows.",
+      "shortcut": "The common column is $R$, the key of $r_2$. A row of $r_1$ has at most one partner there, so at most $|r_1| = 2000$: option **A**. From the other side nothing helps, because $R$ is no key of $r_1$.\n\n- **Works when:** the common column is a whole key on one side.\n- **Fails when:** you take the size of the table with the key. The bound is the size of the **other** table."
     },
     "it-2006-cs-15": {
       "approach": "Codd's theorem: relational algebra, safe tuple calculus and safe domain calculus are equally expressive.",

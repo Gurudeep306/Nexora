@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "view": "algebra/size",
+  "title": "A value stands only once in R",
+  "hint": "Make R larger. Does the join grow?",
+  "wide": true,
+  "data": {
+    "mode": "key",
+    "m": 4,
+    "n": 3
+  }
+}

@@ -893,7 +893,8 @@
       "pitfalls": [
         "Using 120 × 8 = 960 — that ignores the join condition on the key."
       ],
-      "verification": "Join size ≤ |Enroll| because rollno is unique in Student; equality under referential integrity."
+      "verification": "Join size ≤ |Enroll| because rollno is unique in Student; equality under referential integrity.",
+      "shortcut": "$rollno$ is the key of $Student$, so every enrolment has at most one student: at most 8. Every enrolment belongs to a student: at least 8. Option **A**.\n\n- **Works when:** $Enroll.rollno$ refers to $Student$, as the question means it.\n- **Fails when:** this promise is missing. Then the minimum is 0, which is not among the options."
     },
     "cse-2004-cs-15": {
       "approach": "Map each layer to its defining job: data link = reliable hop over one physical link, network = routing between nodes, transport = process-to-process (end-to-end) delivery.",

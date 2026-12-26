@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "view": "algebra/size",
+  "title": "From nothing to every pair",
+  "hint": "Change the numbers of rows.",
+  "wide": true,
+  "data": {
+    "mode": "free",
+    "m": 3,
+    "n": 4
+  }
+}

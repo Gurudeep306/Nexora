@@ -31,4 +31,9 @@ assert not ask("π[P](R ⋈ S)", **half) and one("π[P](R) ⋈ π[P](S)", **half
 assert differ("σ[pay > 1 ∧ city = 2 ∧ emp.did = dept.did](emp × dept)", "σ[pay > 1](emp) ⋈[emp.did = dept.did] σ[city = 2](dept)", {"emp": "eid did pay", "dept": "did city"}) is None
 assert FIGS["join-push"]["before"].startswith("σ[year = 2]") and len(ask("σ[year = 2](student)")) == 3
 
+# ── join-sizes ──────────────────────────────────────────────────────────────
+assert [len(ask(x["expr"], db=of_figure(FIGS["size-same"]["tables"]))) for x in FIGS["size-same"]["ask"]] == [0, 2, 6]
+wide = dict(R=("A B C", [(i, i, i % 7) for i in range(500)]), S=("B D", [(i, i) for i in range(80)]))
+assert len({b: (a, c) for a, b, c in wide["R"][1]}) == 500 and len(ask("R ⋈ S", **wide)) == 80  # B is a key of R, and 80 is reached
+
 print("chapter 4: figures and open examples agree with the definitions")

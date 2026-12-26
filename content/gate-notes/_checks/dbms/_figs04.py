@@ -74,5 +74,18 @@ add("join-push", "algebra/push", "Ask before you join", "Compare the numbers ove
 add("join-x-both", "algebra/push", "Two tests, two sides", tables={"r": {"cols": "A B", "rows": [[1, 5], [2, 5], [2, 6], [3, 5], [1, 6]]}, "s": {"cols": "B C", "rows": [[5, "x"], [5, "z"], [6, "y"]]}}, before="σ[A = 2 ∧ C = 'x'](r ⋈ s)", after="σ[A = 2](r) ⋈ σ[C = 'x'](s)", move=["Split at the ∧", "A stands in r and C stands in s. Each half goes to its own table."], end="Each side is smaller before the two meet.")
 add("join-x-or", "algebra/same", "“Or” does not split", a="σ[A = 1 ∨ C = 'y'](r ⋈ s)", b="σ[A = 1](r) ⋈ σ[C = 'y'](s)", names=["σ outside", "σ inside"], cases=[dict(name="r and s", tables={k: NAMES[k] for k in "rs"})])
 
+# ── join-sizes ──────────────────────────────────────────────────────────────
+B2 = lambda *v: {"cols": "A B", "rows": [[i + 1, x] for i, x in enumerate(v)]}  # noqa: E731
+C2 = lambda *v: {"cols": "B C", "rows": [[x, c] for x, c in zip(v, "xyzw")]}  # noqa: E731
+add("size-same", "algebra/rows", "Two rows and three rows, three times", "The sizes stay the same. Only the values change.", wide=True, label="Rows of S",
+    tables={"R": B2(5, 5), "s": C2(6, 7, 8), "t": C2(5, 6, 7), "u": C2(5, 5, 5)}, ask=ask(("no 5", "R ⋈ s"), ("one 5", "R ⋈ t"), ("only 5", "R ⋈ u")))
+add("size-free", "algebra/size", "From nothing to every pair", "Change the numbers of rows.", wide=True, mode="free", m=3, n=4)
+add("size-key", "algebra/size", "A value stands only once in R", "Make R larger. Does the join grow?", wide=True, mode="key", m=4, n=3)
+add("size-foreign", "algebra/size", "Every value of S stands in R", "Make R larger, then S.", wide=True, mode="foreign", m=3, n=4)
+add("size-x-none", "algebra/rows", "Nothing in common", tables={"r": {"cols": "A", "rows": [[1], [2]]}, "s": {"cols": "B", "rows": [[1], [2], [3]]}}, ask=ask(("r ⋈ s", "r ⋈ s")))
+add("size-x-heap", "algebra/rows", "Put everything on the larger heap", tables={"R": B2(5, 5, 6), "S": C2(5, 5)}, ask=ask(("R ⋈ S", "R ⋈ S", "All rows of S sit on the heap with 2.")))
+add("size-x-fk", "algebra/rows", "One partner for each row", tables={"took": {"cols": "roll* course*", "rows": [[1, "C1"], [1, "C2"], [3, "C1"], [3, "C4"]]}, "stud": {"cols": "roll* name", "rows": [[1, "Asha"], [2, "Ravi"], [3, "Nisha"]]}}, ask=ask(("took ⋈ stud", "took ⋈ stud")))
+add("size-x-both", "algebra/rows", "A key on both sides", tables={"p": {"cols": "K* A", "rows": [[1, "a"], [2, "b"], [3, "c"]]}, "q": {"cols": "K* B", "rows": [[2, "x"], [3, "y"]]}}, ask=ask(("p ⋈ q", "p ⋈ q")))
+
 if __name__ == "__main__":
     FIGS.write()

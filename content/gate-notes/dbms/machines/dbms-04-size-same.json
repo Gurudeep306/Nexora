@@ -1,0 +1,90 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "Two rows and three rows, three times",
+  "hint": "The sizes stay the same. Only the values change.",
+  "wide": true,
+  "data": {
+    "label": "Rows of S",
+    "tables": {
+      "R": {
+        "cols": "A B",
+        "rows": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            5
+          ]
+        ]
+      },
+      "s": {
+        "cols": "B C",
+        "rows": [
+          [
+            6,
+            "x"
+          ],
+          [
+            7,
+            "y"
+          ],
+          [
+            8,
+            "z"
+          ]
+        ]
+      },
+      "t": {
+        "cols": "B C",
+        "rows": [
+          [
+            5,
+            "x"
+          ],
+          [
+            6,
+            "y"
+          ],
+          [
+            7,
+            "z"
+          ]
+        ]
+      },
+      "u": {
+        "cols": "B C",
+        "rows": [
+          [
+            5,
+            "x"
+          ],
+          [
+            5,
+            "y"
+          ],
+          [
+            5,
+            "z"
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "no 5",
+        "expr": "R ⋈ s"
+      },
+      {
+        "name": "one 5",
+        "expr": "R ⋈ t"
+      },
+      {
+        "name": "only 5",
+        "expr": "R ⋈ u"
+      }
+    ]
+  }
+}

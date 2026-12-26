@@ -1,0 +1,53 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "One partner for each row",
+  "data": {
+    "tables": {
+      "took": {
+        "cols": "roll* course*",
+        "rows": [
+          [
+            1,
+            "C1"
+          ],
+          [
+            1,
+            "C2"
+          ],
+          [
+            3,
+            "C1"
+          ],
+          [
+            3,
+            "C4"
+          ]
+        ]
+      },
+      "stud": {
+        "cols": "roll* name",
+        "rows": [
+          [
+            1,
+            "Asha"
+          ],
+          [
+            2,
+            "Ravi"
+          ],
+          [
+            3,
+            "Nisha"
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "took ⋈ stud",
+        "expr": "took ⋈ stud"
+      }
+    ]
+  }
+}

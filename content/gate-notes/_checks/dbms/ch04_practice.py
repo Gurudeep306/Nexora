@@ -42,4 +42,16 @@ three = RT | {"t": "A B"}
 answer("nx-dbms-04-03-q05", choices(A=differ("σ[A = 1 ∨ C = 1](r ⋈ s)", "σ[A = 1](r) ⋈ σ[C = 1](s)", three) is None, B=differ("σ[B = 1](r ⋈ s)", "r ⋈ σ[B = 1](s)", three) is None,
     C=differ("σ[A = 1](r − t)", "σ[A = 1](r) − t", three) is None, D=False))
 
+# ── join-sizes ──────────────────────────────────────────────────────────────
+answer("nx-dbms-04-04-q01", max(max(h) * 6 for h in ((a, b, c, 10 - a - b - c) for a in range(1, 8) for b in range(1, 8) for c in range(1, 8)) if h[3] > 0))
+answer("nx-dbms-04-04-q02", len(ask("R ⋈ S", R=("A B C D", [(i, 0, i, i) for i in range(300)]), S=("A B E", [(i, 0, i) for i in range(70)]))))
+two = lambda ref: dict(R=("A B", [(i, 1) for i in range(40)]), S=("C A", [(i, ref(i)) for i in range(90)]))  # noqa: E731
+contents = [two(lambda i: i % 40), two(lambda i: 0)]
+answer("nx-dbms-04-04-q03", choices(A=all(len(ask("R ⋈ S", **t)) == 90 for t in contents), B=all(len(ask("π[A](R ⋈ S)", **t)) == 40 for t in contents),
+    C=all(len(ask("σ[B = 1](R) ⋈ S", **t)) <= 90 for t in contents), D=all(len(ask("π[A, B](R ⋈ S)", **t)) <= 40 for t in contents)))
+hall = dict(Seat=("hall no price", [(h, n, 9) for h in range(5) for n in range(100)]), Hall=("hall city", [(h, "x") for h in range(5)]))
+assert {len(ask("Sold ⋈ Hall ⋈ Seat", Sold=("ticket hall no", [(i, *f(i)) for i in range(300)]), **hall)) for f in (lambda i: (i % 5, i % 100), lambda i: (0, 0))} == {300}
+answer("nx-dbms-04-04-q04", "A")
+answer("nx-dbms-04-04-q05", len(ask("Teacher ⋈ Course", Teacher=("tid name", [(i, "n") for i in range(25)]), Course=("cid title tid", [(i, "t", i % 25 if i < 52 else None) for i in range(60)]))))
+
 all_answered("nx-dbms-04-")

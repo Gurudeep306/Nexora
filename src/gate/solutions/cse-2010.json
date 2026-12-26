@@ -3661,7 +3661,8 @@
           "reason": "Product-like counts need duplicate B values in R."
         }
       ],
-      "verification": "Example: R has B = 1..200, S has B = 1..100 → exactly 100 joined tuples."
+      "verification": "Example: R has B = 1..200, S has B = 1..100 → exactly 100 joined tuples.",
+      "shortcut": "The common column is $B$. $B \\to A \\to C$ makes it a key of $R$, so each of the 100 tuples of $S$ has at most one partner: **100**, option **A**. The 200 is only there to mislead.\n\n- **Works when:** the common columns determine all of one table.\n- **Fails when:** only $A \\to C$ were given. Then $B$ could repeat, and the bound would be $200 \\cdot 100$ pairs."
     },
     "cse-2010-cs-44": {
       "approach": "Map each statement to the condition that reaches it, then pick a suite that covers all four.",

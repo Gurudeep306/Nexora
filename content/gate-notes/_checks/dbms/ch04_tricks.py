@@ -338,5 +338,66 @@ def sigma_and_minus():
     assert differ("σ[A = 1](r − s)", "r − σ[A = 1](s)", RS)
 
 
+# ─────────────────────────────────────────────────────────── 4  join-sizes
+def sizes(m, n, left=lambda v: True, right=lambda v, r: True, values=4):
+    """Every size of a join of m and n rows: only the values in the common column matter. left and right say which values are allowed."""
+    rs = [r for r in itertools.combinations_with_replacement(range(values), m) if left(r)]
+    ss = list(itertools.combinations_with_replacement(range(values), n))
+    return {sum(r.count(v) for v in s) for r in rs for s in ss if right(s, r)}
+
+
+def unique(v):
+    return len(set(v)) == len(v)
+
+
+def refers(s, r):
+    return set(s) <= set(r)
+
+
+@proves("trick-push-ends", "cse-1999-a-18", "ex-no-common", "ex-big-heap", "ex-same-scheme")
+def both_ends():
+    """0 and m·n without rules; less with a number of different values; the product without a common column; ∩ with the same columns."""
+    for m, n in itertools.product(range(1, 4), repeat=2):
+        got = sizes(m, n)
+        assert (min(got), max(got)) == (0, m * n)
+    m, n = 3, 2
+    pick("cse-1999-a-18", {"A": (max(sizes(m, n)), min(sizes(m, n))) == (m + n, 0), "B": (max(sizes(m, n)), min(sizes(m, n))) == (m * n, 0), "C": False, "D": False})
+    assert max(sizes(3, 2, left=unique)) < 6
+    assert len(shown("size-x-none")) == 6 and len(shown("size-x-heap")) == 4 == max(sizes(3, 2, left=lambda v: len(set(v)) == 2))
+    big = {"r": ("A B", [(i, 0) for i in range(30)]), "s": ("A B", [(i, 0) for i in range(20)])}
+    assert len(ask("r ⋈ s", **big)) == 20
+    for db in some(200, RS):
+        assert len(ask("r ⋈ s", db=db)) <= min(len(db["r"][1]), len(db["s"][1]))
+
+
+@proves("trick-partners", "cse-2010-cs-43", "it-2006-cs-14", "ex-both-keys")
+def one_partner():
+    """With a key on one side the join is at most the other side, and this is reached; a part of a key gives no bound."""
+    for m, n in itertools.product(range(1, 5), repeat=2):
+        assert max(sizes(m, n, left=unique)) == n
+        assert (min(sizes(m, n, left=unique, right=lambda v, r: unique(v), values=8)), max(sizes(m, n, left=unique, right=lambda v, r: unique(v)))) == (0, min(m, n))
+    pick("cse-2010-cs-43", {o: int(t) == len(ask("R ⋈ S", R=("A B C", [(i, i, 0) for i in range(200)]), S=("B D E", [(i, 0, 0) for i in range(100)]))) for o, t in {"A": "100", "B": "200", "C": "300", "D": "2000"}.items()})
+    pick("it-2006-cs-14", {o: int(t) == len(ask("a ⋈ b", a=("P Q R", [(i, 0, i) for i in range(2000)]), b=("R S T", [(i, 0, 0) for i in range(2500)]))) for o, t in {"A": "2000", "B": "2500", "C": "4500", "D": "5000"}.items()})
+    assert len(ask("st ⋈ en", st=("roll name", [(1, "a")]), en=("roll cid", [(1, i) for i in range(5)]))) == 5
+    assert len(shown("size-x-both")) == 2
+
+
+@proves("trick-minimum", "cse-2004-cs-14", "ex-papers", "ex-star", "ex-extra-column")
+def promised_partner():
+    """With a foreign key the size is exact; a NULL or one more common column takes the promise away."""
+    for m, n in itertools.product(range(1, 5), repeat=2):
+        assert sizes(m, n, left=unique, right=refers) == {n}
+    lo, hi = 8, 8
+    pick("cse-2004-cs-14", {o: t == (hi, lo) for o, t in {"A": (8, 8), "B": (120, 8), "C": (960, 8), "D": (960, 120)}.items()})
+    assert len(ask("e ⋈ s", e=("roll cid", [(1, 1), (None, 2)]), s=("roll name", [(1, "a"), (2, "b")]))) == 1
+    db, expr = fig("size-x-fk")
+    assert len(ask(expr, db=db)) == len(db["took"][1]) == 4
+    star = dict(E=("roll cid marks", [(r, c, 0) for r in range(200) for c in range(3)]), S=("roll name", [(r, "n") for r in range(200)]), C=("cid title", [(c, "t") for c in range(20)]))
+    assert len(ask("S ⋈ E ⋈ C", **star)) == 600 and len(ask("S ⋈ C", **star)) == 4000
+    emp = lambda name: dict(Emp=("eid name did", [(i, name, i % 5) for i in range(50)]), Dept=("did name", [(i, "d") for i in range(5)]))  # noqa: E731
+    assert len(ask("Emp ⋈ Dept", **emp("d"))) == 50 and not ask("Emp ⋈ Dept", **emp("e"))
+    assert len(ask("Emp ⋈ ρ[Dept(did, dname)](Dept)", **emp("e"))) == 50
+
+
 if __name__ == "__main__":
     finish("04-relational-algebra")

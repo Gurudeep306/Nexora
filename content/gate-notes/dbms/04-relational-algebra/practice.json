@@ -642,5 +642,194 @@
       "rule-push"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-04-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R(A, B)$ has 10 tuples with exactly 4 different values of $B$. $S(B, C)$ has 6 tuples. What is the largest possible number of tuples in $R \\bowtie S$?",
+    "answer": 42,
+    "solution": [
+      "The other 3 values need one tuple of $R$ each. The largest heap has $10 - 3 = 7$ tuples.",
+      "All 6 tuples of $S$ carry the value of this heap: $7 \\cdot 6 = 42$."
+    ],
+    "concept": "Make one heap as large as the rules allow and put the whole other table on it.",
+    "common_wrong": [
+      {
+        "answer": 60,
+        "why": "For $10 \\cdot 6$ all tuples of $R$ would need the same $B$."
+      },
+      {
+        "answer": 24,
+        "why": "$4 \\cdot 6$ counts one tuple per value, but heaps may be larger."
+      }
+    ],
+    "blocks": [
+      "ex-big-heap",
+      "rule-bounds"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-04-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R(A, B, C, D)$ has 300 tuples and the dependencies $AB \\to C$ and $C \\to D$. $S(A, B, E)$ has 70 tuples and the dependency $E \\to AB$. What is the largest possible number of tuples in $R \\bowtie S$?",
+    "answer": 70,
+    "solution": [
+      "The common columns are $A$ and $B$. They give $C$, and $C$ gives $D$: a key of $R$.",
+      "Each tuple of $S$ has at most one partner, so at most 70.",
+      "$E \\to AB$ makes $E$ a key of $S$, but $E$ is not common, so it does not lower the bound. 70 is reached when all pairs $(A, B)$ of $S$ stand in $R$."
+    ],
+    "concept": "Work out what the common columns determine on each side.",
+    "common_wrong": [
+      {
+        "answer": 300,
+        "why": "A tuple of $R$ can have several partners, but every tuple of $S$ only one. The smaller bound counts."
+      },
+      {
+        "answer": 21000,
+        "why": "All pairs would need the same $(A, B)$ in all of $R$, and then $R$ had one tuple."
+      }
+    ],
+    "blocks": [
+      "ex-hidden",
+      "rule-key-bound"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-04-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$R(\\underline{A}, B)$ has 40 tuples and $S(\\underline{C}, A)$ has 90. $S.A$ is a foreign key to $R$ without NULLs. Which statements are certain?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$|R \\bowtie S| = 90$"
+      },
+      {
+        "l": "B",
+        "t": "$|\\pi_{A}(R \\bowtie S)| = 40$"
+      },
+      {
+        "l": "C",
+        "t": "$|\\sigma_{B = 1}(R) \\bowtie S| \\le 90$"
+      },
+      {
+        "l": "D",
+        "t": "$|\\pi_{A, B}(R \\bowtie S)| \\le 40$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: each of the 90 tuples of $S$ has exactly one partner.",
+      "B: perhaps all tuples of $S$ refer to the same tuple of $R$. Then only one $A$ is left. False.",
+      "C: fewer rows in $R$ can only take partners away.",
+      "D: these are tuples of $R$, and there are 40 of them."
+    ],
+    "concept": "A foreign key promises a partner to the referencing row, never to the referenced one.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "A tuple of $R$ that nobody refers to is not in the join."
+      },
+      {
+        "answer": [
+          "A",
+          "C"
+        ],
+        "why": "$\\pi_{A, B}(R \\bowtie S)$ is a part of $R$."
+      }
+    ],
+    "blocks": [
+      "rule-key-bound",
+      "ex-star",
+      "ex-same-scheme"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-04-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$Seat(\\underline{hall, no}, price)$ has 500 tuples and $Hall(\\underline{hall}, city)$ has 5. $Seat.hall$ refers to $Hall$. $Sold(\\underline{ticket}, hall, no)$ has 300 tuples, and $(hall, no)$ in $Sold$ refers to $Seat$. How many tuples has $Sold \\bowtie Hall \\bowtie Seat$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "300"
+      },
+      {
+        "l": "B",
+        "t": "500"
+      },
+      {
+        "l": "C",
+        "t": "1500"
+      },
+      {
+        "l": "D",
+        "t": "between 0 and 300, depending on the contents"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$Sold \\bowtie Hall$: the value of $hall$ stands in $Seat$, and from there in $Hall$. So each of the 300 tuples has one partner.",
+      "The common columns with $Seat$ are $hall$ and $no$, its whole key, and they refer to it: again one partner each.",
+      "300 tuples."
+    ],
+    "concept": "Two foreign keys in a row still promise a partner.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "The promise goes from $Sold$ to $Seat$ and on to $Hall$, so nothing is lost."
+      },
+      {
+        "answer": "C",
+        "why": "$hall$ alone would match many seats, but $no$ is compared too."
+      }
+    ],
+    "blocks": [
+      "trick-partners",
+      "rule-key-bound"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-04-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$Course(\\underline{cid}, title, tid)$ has 60 tuples, and $tid$ is a foreign key to $Teacher(\\underline{tid}, name)$ with 25 tuples. For 8 courses $tid$ is NULL. How many tuples has $Teacher \\bowtie Course$?",
+    "answer": 52,
+    "solution": [
+      "52 courses have a teacher. Each finds exactly one partner, because $tid$ is the key of $Teacher$.",
+      "8 courses have NULL, which is equal to nothing. They drop out.",
+      "Teachers without a course add nothing. $60 - 8 = 52$."
+    ],
+    "concept": "NULL finds no partner, everything else in a foreign key finds exactly one.",
+    "common_wrong": [
+      {
+        "answer": 60,
+        "why": "The 8 courses without a teacher are lost."
+      },
+      {
+        "answer": 25,
+        "why": "The size is counted from the table that holds the foreign key."
+      }
+    ],
+    "blocks": [
+      "trick-minimum",
+      "rule-key-bound"
+    ],
+    "source": "nexora"
   }
 ]
