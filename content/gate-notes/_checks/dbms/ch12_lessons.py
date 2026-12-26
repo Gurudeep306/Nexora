@@ -1,4 +1,6 @@
 """Chapter 12: what the lessons and figures say, worked out from the definitions (_lib_schedule.py and _lib_run.py)."""
+import math
+
 from _figs12 import FIGS
 from _lib_run import run, serial_ends
 from _lib_schedule import conflicts, is_serial, mixes, orders, parse, reach
@@ -52,6 +54,20 @@ assert orders(parse("w1(X) r3(X) w2(Y) r3(Y)")) == ["123", "213"]
 assert orders(parse(FIGS["try"]["schedule"])) == ["213"]
 one, two = map(parse, FIGS["mixes"]["programs"])
 assert [is_serial(m) for m in mixes(one, two) if orders(m)] == [True, True] and len(list(mixes(one, two))) == 6
+
+
+# ── counting-schedules ──────────────────────────────────────────────────────
+def count(fig):
+    """All schedules of the two programs of a figure, and the conflict serializable ones, one after the other."""
+    all_ = list(mixes(*map(parse, FIGS[fig]["programs"])))
+    return len(all_), sum(bool(orders(m)) for m in all_)
+
+
+assert math.comb(20, 10) == 184756 and math.comb(8, 4) == 70
+assert count("riffle") == (3, 2) and count("ways-small")[0] == math.comb(4, 2) == 6 and count("ways-all")[0] == 20
+assert count("walls") == (20, 8)
+one, two = map(parse, FIGS["walls"]["programs"])
+assert [sum(orders(m) == [o] for m in mixes(one, two)) for o in ("12", "21")] == [4, 4]
 
 
 print("chapter 12: figures and open examples agree with the definitions")

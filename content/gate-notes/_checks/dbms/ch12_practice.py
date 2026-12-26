@@ -3,7 +3,7 @@ import itertools
 import re
 
 from _lib_run import run, serial_ends
-from _lib_schedule import cascadeless, conflict, conflicts, mixes, orders, parse, reach, reads_from
+from _lib_schedule import cascadeless, conflict, conflicts, is_serial, mixes, orders, parse, reach, reads_from
 from _practice import BANK, all_answered, answer, choices
 
 # ── acid ────────────────────────────────────────────────────────────────────
@@ -84,5 +84,15 @@ fit = orders(parse("w1(X) r2(X) r3(X) w3(Y) r4(Y)"))
 answer("nx-dbms-12-04-q03", [o["l"] for o in BANK["nx-dbms-12-04-q03"]["options"] if "".join(re.findall(r"\d", o["t"])) in fit])
 answer("nx-dbms-12-04-q04", len(orders(parse("r1(X) w3(X) r2(Y) w3(Y) r4(Z)"))))
 answer("nx-dbms-12-04-q05", sum(bool(orders(m)) for m in mixes(parse("r1(X) w1(Y)"), parse("r2(X) w2(Y)"))))
+
+# ── counting-schedules ──────────────────────────────────────────────────────
+length = lambda t, n: tuple((t, "r", "X") for _ in range(n))  # noqa: E731
+right = lambda a, b: sum(bool(orders(m)) for m in mixes(parse(a), parse(b)))  # noqa: E731
+answer("nx-dbms-12-05-q01", len(list(mixes(length("1", 2), length("2", 5)))))
+answer("nx-dbms-12-05-q02", sum(not is_serial(m) for m in mixes(length("1", 1), length("2", 2), length("3", 2))))
+answer("nx-dbms-12-05-q03", right("r1(X) w1(X) r1(Z)", "r2(X) w2(X)"))
+answer("nx-dbms-12-05-q04", right("r1(A) w1(A) r1(B) w1(B)", "r2(C) r2(B) w2(B)"))
+assert not orders(parse("r1(X) w2(X) w1(X) r2(X)"))
+answer("nx-dbms-12-05-q05", choices(A=True, B=False, C=False, D=True))
 
 all_answered("nx-dbms-12-")

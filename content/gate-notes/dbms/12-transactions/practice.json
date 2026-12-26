@@ -874,5 +874,173 @@
       "trick-ends"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-05-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "$T_1$ has 2 steps and $T_2$ has 5. How many schedules of the two are there?",
+    "answer": 21,
+    "solution": [
+      "There are 7 places in the schedule.",
+      "Choose the 2 places for $T_1$: $\\binom{7}{2} = \\frac{7 \\cdot 6}{2} = 21$."
+    ],
+    "concept": "A schedule is fixed by the places of one transaction.",
+    "common_wrong": [
+      {
+        "answer": 10,
+        "why": "This multiplies the lengths. The steps choose places among all 7."
+      },
+      {
+        "answer": 5040,
+        "why": "$7!$ would let the steps of one program change their order."
+      }
+    ],
+    "blocks": [
+      "rule-all",
+      "trick-places"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-05-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Three transactions have 1, 2 and 2 steps. How many of their schedules are not serial?",
+    "answer": 24,
+    "solution": [
+      "All: $\\frac{5!}{1!\\;2!\\;2!} = \\frac{120}{4} = 30$.",
+      "Serial: $3! = 6$.",
+      "$30 - 6 = 24$"
+    ],
+    "concept": "All schedules minus $k!$ serial ones.",
+    "common_wrong": [
+      {
+        "answer": 30,
+        "why": "The serial schedules are still in this number."
+      },
+      {
+        "answer": 28,
+        "why": "With three transactions there are 6 serial orders, not 2."
+      }
+    ],
+    "blocks": [
+      "ex-three-of-two",
+      "trick-minus-serial"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-05-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$T_1$: $r_1(X)\\; w_1(X)\\; r_1(Z)$ and $T_2$: $r_2(X)\\; w_2(X)$. How many schedules are conflict serializable?",
+    "answer": 4,
+    "solution": [
+      "$T_1$ first on $X$: $w_1(X)$ before $r_2(X)$. Only $r_1(Z)$ is free, and it has 3 places among the steps of $T_2$.",
+      "$T_2$ first on $X$: $w_2(X)$ before $r_1(X)$. That is the serial run, 1 schedule.",
+      "$3 + 1 = 4$ of 10."
+    ],
+    "concept": "Count both directions, and look for free steps.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "These are the serial ones. $r_1(Z)$ can still move without a conflict."
+      },
+      {
+        "answer": 6,
+        "why": "With $T_2$ first, nothing is free: $r_1(X)$ starts $T_1$ and $w_2(X)$ ends $T_2$."
+      }
+    ],
+    "blocks": [
+      "ex-wall",
+      "trick-last-first"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-05-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$T_1$: $r_1(A)\\; w_1(A)\\; r_1(B)\\; w_1(B)$ and $T_2$: $r_2(C)\\; r_2(B)\\; w_2(B)$. How many schedules are conflict serializable?",
+    "answer": 15,
+    "solution": [
+      "Only $B$ is shared.",
+      "$T_1$ first: $w_1(B)$ before $r_2(B)$. All of $T_1$ stands before $r_2(B)$, and $r_2(C)$ is free: 5 places.",
+      "$T_2$ first: $w_2(B)$ before $r_1(B)$. All of $T_2$ stands before $r_1(B)$, and it mixes freely with $r_1(A)\\; w_1(A)$: $\\binom{5}{2} = 10$.",
+      "$5 + 10 = 15$ of 35."
+    ],
+    "concept": "One shared item gives one condition for each direction.",
+    "common_wrong": [
+      {
+        "answer": 11,
+        "why": "With $T_1$ first there is more than one schedule, because $r_2(C)$ stands before the conflict and is free."
+      },
+      {
+        "answer": 35,
+        "why": "This is the number of all schedules."
+      }
+    ],
+    "blocks": [
+      "ex-corner",
+      "trick-sort"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-05-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Two transactions with at least two steps each are given. Which statements are true for **every** two such programs?",
+    "options": [
+      {
+        "l": "A",
+        "t": "If they share no item, every schedule is conflict serializable."
+      },
+      {
+        "l": "B",
+        "t": "Every schedule that is not serial is not conflict serializable."
+      },
+      {
+        "l": "C",
+        "t": "If they share exactly one item, every schedule is conflict serializable."
+      },
+      {
+        "l": "D",
+        "t": "At least two of their schedules are conflict serializable."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "solution": [
+      "A is true: without a shared item there is no conflict, so no circle.",
+      "B is false: with free steps, mixed schedules can be right as well.",
+      "C is false: $r_1(X)\\; w_2(X)\\; w_1(X)\\; r_2(X)$ uses one item only, and it has a circle.",
+      "D is true: the two serial schedules are always right."
+    ],
+    "concept": "Serial schedules are always serializable; mixed ones may be.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "Look at the figure with the walls: 8 are right, and only 2 of them are serial."
+      },
+      {
+        "answer": [
+          "D"
+        ],
+        "why": "Without a common item nothing can go wrong, so every mix is right."
+      }
+    ],
+    "blocks": [
+      "rule-count",
+      "ex-late-item"
+    ],
+    "source": "nexora"
   }
 ]

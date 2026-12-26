@@ -1,5 +1,6 @@
 """Chapter 12: every trick where it works and where it is said to fail, every folded example, and each past question with its trick."""
 import itertools
+import math
 import random
 import re
 
@@ -387,6 +388,55 @@ def every_mix():
     a, b = parse("r1(P) r1(Q) w1(Q)"), parse("r2(Q) r2(P) w2(P)")
     assert not any(orders(m) for m in mixes(a, b) if not is_serial(m))
     key("cse-2012-cs-27", "B")
+
+
+# ───────────────────────────────────────────────────────── 5  counting-schedules
+def steps_of(t, n):
+    """A program of n steps that conflict with nobody."""
+    return tuple((t, "r", "X") for _ in range(n))
+
+
+@proves("trick-places", "trick-minus-serial", "ex-two-two", "ex-not-serial", "ex-three-of-two")
+def all_and_serial():
+    """The formulas against a list of all mixes; the serial ones are counted one by one."""
+    for a, b, c in itertools.product(range(1, 5), range(1, 4), range(0, 3)):
+        programs = [steps_of(str(t + 1), n) for t, n in enumerate((a, b, c)) if n]
+        found = list(mixes(*programs))
+        assert len(found) == len(set(found)) == math.factorial(a + b + c) // (math.factorial(a) * math.factorial(b) * math.factorial(c))
+        if a + b + c <= 6:
+            assert sum(is_serial(m) for m in found) == math.factorial(len(programs))
+    assert math.comb(8, 2) == 28
+    lengths = {f: [len(parse(x)) for x in FIGS[f]["programs"]] for f in ("ex-two-two", "ex-not-serial")}
+    assert lengths == {"ex-two-two": [4, 2], "ex-not-serial": [4, 3]} and math.comb(6, 2) == 15 and math.comb(7, 3) == 35
+    assert math.factorial(6) // 8 - math.factorial(3) == 84
+
+
+def one_way(a, b, order):
+    """The mixes in which every conflict points from the first name to the second."""
+    return sum(all(s[i][0] == order[0] for i, _ in conflicts(s)) for s in mixes(a, b))
+
+
+@proves("trick-last-first", "trick-sort", "ex-late-item", "ex-corner", "ex-two-items", "cse-2017-2-cs-44")
+def right_ways():
+    """With a conflict, the two groups do not meet and together are the serializable ones."""
+    for _ in range(80):
+        a, b = (tuple((t, rnd.choice("rw"), rnd.choice("XYZ")) for _ in range(rnd.randint(1, 3))) for t in "12")
+        good = sum(bool(orders(m)) for m in mixes(a, b))
+        meets = any(conflict(x, y) for x in a for y in b)
+        assert good == one_way(a, b, "12") + one_way(a, b, "21") if meets else good == math.comb(len(a) + len(b), len(a))
+        if conflict(a[-1], b[0]):
+            assert one_way(a, b, "12") == 1
+    want = {"ex-late-item": (6, 3, 3), "ex-corner": (20, 1, 10), "ex-two-items": (70, 6, 6)}
+    for fig, (n, x, y) in want.items():
+        a, b = map(parse, FIGS[fig]["programs"])
+        assert (math.comb(len(a) + len(b), len(a)), one_way(a, b, "12"), one_way(a, b, "21")) == (n, x, y), fig
+        assert sum(bool(orders(m)) for m in mixes(a, b)) == x + y
+    a, b = parse("r1(X) w1(X) r1(Y) w1(Y)"), parse("r2(Y) w2(Y) r2(Z) w2(Z)")
+    printed = write(parse(BANK["cse-2017-2-cs-44"]["text"]))
+    assert write(a) in printed and write(b) in printed
+    assert (one_way(a, b, "12"), one_way(a, b, "21")) == (1, 53)
+    assert [math.comb(1 + i, i) * math.comb(4 - i + 2, 2) for i in range(3)] == [15, 20, 18]
+    key("cse-2017-2-cs-44", 54)
 
 
 if __name__ == "__main__":

@@ -3605,7 +3605,8 @@
         "Forgetting the serial schedule $T_1 T_2$.",
         "Counting only the two serial schedules."
       ],
-      "verification": "Complement: non-serializable schedules have $r_1(Y)$ before $w_2(Y)$ and $r_2(Y)$ before $w_1(Y)$; $70 - 54 = 16$ of them."
+      "verification": "Complement: non-serializable schedules have $r_1(Y)$ before $w_2(Y)$ and $r_2(Y)$ before $w_1(Y)$; $70 - 54 = 16$ of them.",
+      "shortcut": "Only $Y$ is shared. $T_1$ first: $w_1(Y)$ is the last step of $T_1$ and $r_2(Y)$ the first of $T_2$, so 1 schedule. $T_2$ first: $w_2(Y)$ before $r_1(Y)$, with 0, 1 or 2 steps of $T_1$ in front: $15 + 20 + 18 = 53$. Together 54.\n\n- **Works when:** there is one shared item, so one condition for each direction.\n- **Fails when:** a second item is shared. Then both conditions must hold at once, and you fill the grid instead."
     },
     "cse-2017-2-cs-45": {
       "approach": "Compute the average read time separately for instruction fetches (I-cache → L2 → memory) and operand fetches (D-cache → L2 → memory) using the hierarchical formula $T = t_1 + (1-h_1)(t_2 + (1-h_2)t_m)$, then weight them 60 : 40.",
