@@ -80,7 +80,7 @@ At the end you look at the picture, not at the schedule.
 :::
 
 :::note{#rule-graph title="Rule: no circle, and it is right" depth="quick"}
-$$S \text{ is conflict serializable} \iff \text{its precedence graph has no circle}$$
+$$S \text{ is conflict serializable} \iff \text{its precedence graph}\; \text{has no circle}$$
 
 Read it in both directions. A circle is a certain no. No circle is a certain yes, and the graph even tells you the order. Draw an arrow for **every** conflict, not only between neighbours.
 :::

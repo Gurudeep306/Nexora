@@ -83,7 +83,7 @@ only along them.
 :::
 
 :::note{#rule-fall title="Rule: follow the reads" depth="quick"}
-$$T_i \text{ aborts and } T_j \text{ read a value of } T_i \;\Longrightarrow\; T_j \text{ aborts too}$$
+$$T_i \text{ aborts and }\; T_j \text{ read a value of } T_i \;\Longrightarrow\; T_j \text{ aborts too}$$
 
 Read it again and again, until nobody new falls. A read of an item that $T_i$ **only read** is harmless. So is writing over it.
 :::

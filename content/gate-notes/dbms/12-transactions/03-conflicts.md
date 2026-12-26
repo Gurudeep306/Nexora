@@ -82,7 +82,7 @@ the last one's text stays.
 :::
 
 :::note{#rule-conflict title="Rule: three things make a conflict" depth="quick"}
-$$p,\, q \text{ conflict} \iff \text{different transactions, the same item, at least one write}$$
+$$p,\, q \text{ conflict} \iff \text{different transactions,}\; \text{the same item,}\; \text{at least one write}$$
 
 Read it as: all three must hold. Two reads never conflict. Different items never conflict. Commits conflict with nothing.
 :::
