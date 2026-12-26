@@ -2165,8 +2165,8 @@
     1756,
     344
    ],
-   "lessons": 24,
-   "pyqs": 14,
+   "lessons": 30,
+   "pyqs": 30,
    "written": 4,
    "size": {
     "w": 1074,
@@ -2239,6 +2239,32 @@
      "written": true,
      "lessons": [
       {
+       "id": "why-redundancy-hurts",
+       "title": "Redundancy and its three anomalies",
+       "href": "/courses/dbms/why-redundancy-hurts",
+       "minutes": 24
+      },
+      {
+       "id": "dependencies",
+       "title": "Functional dependencies",
+       "href": "/courses/dbms/dependencies",
+       "minutes": 30,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "armstrong",
+       "title": "Armstrong's axioms",
+       "href": "/courses/dbms/armstrong",
+       "minutes": 32,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 3
+      },
+      {
        "id": "closure",
        "title": "The closure of a set of attributes",
        "href": "/courses/dbms/closure",
@@ -2247,6 +2273,36 @@
         "db/normalization"
        ],
        "pyqs": 6
+      },
+      {
+       "id": "candidate-keys",
+       "title": "All candidate keys",
+       "href": "/courses/dbms/candidate-keys",
+       "minutes": 34,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "counting-superkeys",
+       "title": "Counting superkeys",
+       "href": "/courses/dbms/counting-superkeys",
+       "minutes": 26,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "minimal-cover",
+       "title": "Equivalent sets and the minimal cover",
+       "href": "/courses/dbms/minimal-cover",
+       "minutes": 30,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 1
       }
      ],
      "zone": 1,
