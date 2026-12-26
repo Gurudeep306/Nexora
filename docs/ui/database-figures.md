@@ -40,6 +40,7 @@ Steps, titles and reasons have the limits of the network figures: at most 14 ste
 | `plan` | Operator trees | `note` over a node: rows or blocks that come out. A node keeps its id when it moves |
 | `graph` | Precedence and wait-for graphs, any small graph | On a ring, or `at` a column and row |
 | `schedule` | Transactions as columns, time running down | At most 14 operations. A swap is seen as a swap. `arrows` for conflicts |
+| `lattice` | All ways to mix two programs, as ways through a grid | At most 5 steps on a side. `walls` are pairs that conflict, `corners` carry the number of ways that lead there, `path` is one way |
 | `pages` | Blocks on a disk, frames of a buffer, buckets, sorted runs | `size`: records in a page. `frames` draws empty places. `from: 'disk.b2'` copies a page |
 | `disk` | A platter from above, with its arm | `head`: the track under the head, 0 is the outermost. `block.away`: turns until the block is under the head (0.4, then 0; a little below 0 once it has passed) |
 | `blocks` | Columns of blocks and arrows between them: an index and its file, levels, a directory and its buckets, overflow chains | A row's id is `column.block.row`. `arrows` go from a row or a block to a later column, or to the next block of the same column. `size` draws the free places. `from` lets a new row fly out of another one |

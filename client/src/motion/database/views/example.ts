@@ -4,7 +4,7 @@
 */
 import { view, type Views } from '../../compiler/view.ts'
 import { table } from '../college.ts'
-import { db, type AnyPanel, type ErPanel, type FdsPanel, type KeysPanel, type Op, type PagesPanel, type PlanPanel, type Relation } from '../picture.ts'
+import { db, type AnyPanel, type ErPanel, type FdsPanel, type KeysPanel, type LatticePanel, type Op, type PagesPanel, type PlanPanel, type Relation } from '../picture.ts'
 import { closure, fds, show } from '../rules/fd.ts'
 
 export const views: Views = {
@@ -104,6 +104,16 @@ export const views: Views = {
       d.step('Two transactions', 'Time runs down. Both touch X and Y, and one of them writes.', at(0))
       d.step('First conflict: X', 'T1 read X before T2 wrote it, so T1 must come before T2.', at(1))
       d.step('Second conflict: Y', 'Here T2 comes first. Each must come before the other: a circle, so no order of the two gives the same result.', at(2), { result: 'not conflict serializable' })
+      return d.done()
+    },
+  }),
+  /** Panel `lattice`: mixes of two programs as ways through a grid. */
+  lattice: view({
+    make: () => {
+      const d = db('Ways through a grid')
+      const g = (o: Partial<LatticePanel>): AnyPanel[] => [{ id: 'g', kind: 'lattice', across: ['r1(X)', 'w1(X)'], down: ['r2(X)', 'w2(X)'], ...o }]
+      d.step('One mix is one way', 'Across for a step of T1, down for a step of T2.', g({ path: [[0, 0], [1, 0], [1, 1], [2, 1], [2, 2]] }))
+      d.step('Walls and counts', 'A marked field is a pair of steps that conflict. A corner carries the number of ways that lead there.', g({ walls: [{ i: 0, j: 1 }, { i: 1, j: 0 }, { i: 1, j: 1 }], corners: [[0, 1], [1, 0], [1, 1]].map(([i, j]) => ({ i, j, text: i && j ? '2' : '1', tone: i && j ? 'now' as const : undefined })) }))
       return d.done()
     },
   }),
