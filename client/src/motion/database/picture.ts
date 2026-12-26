@@ -53,7 +53,7 @@ export interface Relation {
 export interface RelationsPanel extends Base {
   kind: 'relations'
   tables: Relation[]
-  /** From a cell or row ("student.r1.dept_id" by column name, "student.r1") to a row ("department.r2"). */
+  /** From a cell or row ("student.r1.dept_id" by column name, "student.r1") to a row ("department.r2"). The row "*" is the line of column names: a schema diagram. */
   arrows?: { id: string; from: string; to: string; tone?: Tone }[]
 }
 
@@ -84,12 +84,22 @@ export interface ErLink {
   label?: string
   /** Total participation of a: a double line. */
   total?: boolean
+  /** An arrowhead at a's end: at most one of a, as some books and exam papers draw it. */
+  arrow?: boolean
+  /** Crow's foot marks at a's end and at b's end, for a line straight between two entities. */
+  feet?: [Foot, Foot]
+  /** Bends the line to one side by this many px: the two lines of a relationship from an entity to itself. */
+  bend?: number
   tone?: Tone
 }
+/** Fewest and most, as the crow's foot notation draws them: ring or bar, then bar or foot. */
+export type Foot = '0..1' | '1..1' | '0..N' | '1..N'
 export interface ErPanel extends Base {
   kind: 'er'
   nodes: ErNode[]
   links: ErLink[]
+  /** A dashed box round some symbols: an aggregation. */
+  frames?: { id: string; name?: string; nodes: string[]; tone?: Tone }[]
 }
 
 /* --------------------------------------------- B-trees and B+ trees */
