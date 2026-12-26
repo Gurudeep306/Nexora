@@ -49,7 +49,7 @@ export type Stage =
 
 export interface Trace {
   sql: string
-  sources: TraceSource[]
+  from: TraceSource[]
   stages: Stage[]
   result: Rows
 }
@@ -67,7 +67,7 @@ const bag = (rows: Cell[][]) => rows.map(key).sort().join('\n')
 export const AGGREGATES: ReadonlySet<string> = new Set('count sum avg min max array_agg string_agg json_agg jsonb_agg json_object_agg jsonb_object_agg bool_and bool_or every bit_and bit_or stddev stddev_pop stddev_samp variance var_pop var_samp corr covar_pop covar_samp mode percentile_cont percentile_disc any_value'.split(' '))
 
 class Tracer {
-  readonly sources: TraceSource[] = []
+  readonly from: TraceSource[] = []
   readonly stages: Stage[] = []
   private readonly db: Db
   private n = 0
@@ -246,12 +246,12 @@ class Tracer {
         t = { cols: r.cols.slice(1), rows: real.map((y) => y.slice(1)) }
         find.push(new Map(real.map((y, i) => [y[0]!, i])))
       }
-      this.sources.push({ ...t!, name: x.name, body: x.body, is: x.is, at: x.at })
+      this.from.push({ ...t!, name: x.name, body: x.body, is: x.is, at: x.at })
       const r = await this.table(`SELECT ${ids.join(', ')} FROM ${from}`)
       joined = r.rows.map((y) => y.map((v, i) => (v === null ? -1 : find[i].get(v)!)))
       // Without ORDER BY no order is promised; the picture keeps the order of the tables, missing partners last.
       joined.sort((a, b) => a.reduce((d, v, i) => d || (v < 0 ? 1e9 : v) - (b[i] < 0 ? 1e9 : b[i]), 0))
-      const left = this.sources.slice(0, -1).flatMap((y) => y.cols)
+      const left = this.from.slice(0, -1).flatMap((y) => y.cols)
       const merged = x.natural ? t!.cols.filter((c) => left.includes(c)) : /^using\s*\((.*)\)/is.exec(x.on ?? '')?.[1].split(',').map((c) => c.trim())
       this.stages.push({ op: 'join', at: x.at, source: k, kind: x.join, on: x.on, merged: merged?.length ? merged : undefined, rows: joined })
     }
@@ -302,7 +302,6 @@ class Tracer {
     /* GROUP BY, aggregates, HAVING */
     // From here on a "unit" is a row, or a group; UID names it in SQL.
     let UID = ids
-    let units = rows
     let unit = (r: Cell[]): number => place(r)
     let TAIL = `${FROM}${WHERE}`
     if (grouped) {
@@ -333,7 +332,6 @@ class Tracer {
       const list = aggs.map((text, j) => ({ text, j, values: groups.map((): Cell => null) }))
       for (const y of values.rows) for (const a of list) a.values[of.get(key(y.slice(0, k)))!] = y[k + a.j]
       this.stages.push({ op: 'group', at: s.group?.at ?? s.listAt, keys, groups, aggs: list.map(({ text, values }) => ({ text, values })) })
-      units = groups.map((_, i) => i)
       unit = (y) => of.get(key(y))!
       UID = shown
       TAIL += GROUP
@@ -343,7 +341,6 @@ class Tracer {
         const keep: Truth[] = groups.map(() => 'f')
         for (const y of h.rows) keep[unit(y.slice(1))] = truth(y[0])
         this.stages.push({ op: 'having', at: s.having.at, text: s.having.text, keep })
-        units = units.filter((i) => keep[i] === 't')
         TAIL += ` HAVING ${s.having.text}`
       }
     }
@@ -440,7 +437,7 @@ export async function trace(db: Db, sql: string): Promise<Trace | { no: string }
     // The safety net: the pieces must give what the statement gives. Which of several equal rows a LIMIT takes is open.
     const same = bag(result.rows) === bag(whole.rows) || (!!q.limit && result.rows.length === whole.rows.length)
     if (!same || result.cols.join() !== whole.cols.join()) return { no: 'the steps would not match the answer' }
-    return { sql, sources: t.sources, stages: t.stages, result }
+    return { sql, from: t.from, stages: t.stages, result }
   } finally {
     await db.exec('ROLLBACK')
   }

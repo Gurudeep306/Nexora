@@ -55,7 +55,7 @@ export function lens(t: Trace, o: LensOptions = {}) {
   const needed = (c: RelCol) => {
     const [, k, name] = /^(\d+)\.([^]*)$/.exec(c.id ?? '') ?? []
     if (name === undefined) return !c.soft
-    return words.some((w, i) => (w.k === 'word' || w.k === 'quoted') && plain(w.v) === name.toLowerCase() && !done.some((d) => w.from >= d.from && w.to <= d.to) && (words[i - 1]?.v !== '.' || plain(words[i - 2].v) === t.sources[Number(k)].name.toLowerCase()))
+    return words.some((w, i) => (w.k === 'word' || w.k === 'quoted') && plain(w.v) === name.toLowerCase() && !done.some((d) => w.from >= d.from && w.to <= d.to) && (words[i - 1]?.v !== '.' || plain(words[i - 2].v) === t.from[Number(k)].name.toLowerCase()))
   }
   const done: { from: number; to: number }[] = []
   let now: Now = { cols: [], rows: [] }
@@ -120,7 +120,7 @@ export function lens(t: Trace, o: LensOptions = {}) {
       })
     },
     join: (s) => {
-      const srcs = t.sources.slice(0, s.source + 1)
+      const srcs = t.from.slice(0, s.source + 1)
       const src = srcs[s.source]
       const cols = sourceCols(s.source, srcs, s.merged)
       const own: Now = { cols: cols.map((c) => c.col), rows: src.rows.map((r, i) => ({ id: String(i), cells: cols.map((c) => r[c.at]) })) }
@@ -149,7 +149,7 @@ export function lens(t: Trace, o: LensOptions = {}) {
       const links = pairs.map((r) => ({ a: `w:${left(r)}`, b: `s${s.source}:${r[s.source]}`, tone: 'now' as const })).filter((l) => on.has(l.a) && on.has(l.b))
       const KIND = { first: '', comma: 'The comma', cross: 'CROSS JOIN', inner: 'JOIN', left: 'LEFT JOIN', right: 'RIGHT JOIN', full: 'FULL JOIN' }[s.kind]
       const lonely = s.rows.length - pairs.length
-      step(every && t.sources[s.source].is === 'table' ? `${KIND} pairs every row with every row` : `${KIND} ${what}: find the partners of each row`, every && t.sources[s.source].is !== 'table' ? 'What stands on the right was worked out for each row on the left, so a row meets only its own results.' : every ? `There is no condition here, so each row on the left meets each row on the right.${where ? ' WHERE has to throw the wrong pairs away later.' : ''}` : `A line joins two rows for which ${cond}. ${keepA || keepB ? 'Grey rows have no partner, but this join keeps them.' : 'Rows without a line have no partner, and this join drops them.'}`, s.at, [a, b], { links: links.length > 48 ? [] : links, result: pairs.length === was.rows.length * own.rows.length ? `${was.rows.length} × ${own.rows.length} pairs` : rowsOf(pairs.length).replace(/row/, 'pair') })
+      step(every && t.from[s.source].is === 'table' ? `${KIND} pairs every row with every row` : `${KIND} ${what}: find the partners of each row`, every && t.from[s.source].is !== 'table' ? 'What stands on the right was worked out for each row on the left, so a row meets only its own results.' : every ? `There is no condition here, so each row on the left meets each row on the right.${where ? ' WHERE has to throw the wrong pairs away later.' : ''}` : `A line joins two rows for which ${cond}. ${keepA || keepB ? 'Grey rows have no partner, but this join keeps them.' : 'Rows without a line have no partner, and this join drops them.'}`, s.at, [a, b], { links: links.length > 48 ? [] : links, result: pairs.length === was.rows.length * own.rows.length ? `${was.rows.length} × ${own.rows.length} pairs` : rowsOf(pairs.length).replace(/row/, 'pair') })
       now = {
         cols: [...was.cols, ...own.cols],
         rows: s.rows.map((r) => {
@@ -274,7 +274,7 @@ export function lens(t: Trace, o: LensOptions = {}) {
         const dot = words[i - 2]?.v === '.'
         if (![',', 'select', 'distinct', 'all'].includes(words[i - (dot ? 4 : 2)]?.v)) return
         const [table, col] = [dot ? word(i - 3) : undefined, word(i - 1)!]
-        const c = from.cols.find((x) => { const [, k, name] = /^(\d+)\.([^]*)$/.exec(x.id ?? '') ?? []; return name === undefined ? !table && plain(x.name) === col : plain(name) === col && (!table || plain(t.sources[Number(k)].name) === table) })
+        const c = from.cols.find((x) => { const [, k, name] = /^(\d+)\.([^]*)$/.exec(x.id ?? '') ?? []; return name === undefined ? !table && plain(x.name) === col : plain(name) === col && (!table || plain(t.from[Number(k)].name) === table) })
         if (c) renamed.set(word(i + 1)!, c)
       })
       // A column that is only copied keeps its id, and so glides to its new place.
