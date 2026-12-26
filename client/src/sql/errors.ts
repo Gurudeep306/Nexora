@@ -100,7 +100,7 @@ async function help(e: SqlError, sql: string, db: Db): Promise<string | undefine
     case '23505':
       return 'A row with this key is there already. A primary key or UNIQUE column holds each value once.'
     case '23503':
-      return /still referenced/.test(m) ? 'Rows of another table point at this row. Delete those first, or declare the foreign key with ON DELETE.' : 'The foreign key points at a row that does not exist. Insert that row first.'
+      return /^update or delete/i.test(m) ? 'Rows of another table point at this row. Delete those first, or declare the foreign key with ON DELETE.' : 'The foreign key points at a row that does not exist. Insert that row first.'
     case '23502':
       return 'This column is NOT NULL: it needs a value.'
     case '23514':

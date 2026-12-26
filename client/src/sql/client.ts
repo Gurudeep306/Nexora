@@ -4,6 +4,7 @@
   the database is loaded again and what that editor had changed is run again. A
   query that takes too long is stopped by ending the thread it runs in.
 */
+import { statements } from './lens/tokens.ts'
 import type { Problem, Verdict } from './judge.ts'
 import type { Ran, TableInfo } from './lab.ts'
 import type { Trace } from './lens/trace.ts'
@@ -104,7 +105,8 @@ export class Bench {
     queue(async () => {
       await this.mine()
       const r = await ask<Ran>({ op: 'run', sql })
-      if (r.outcomes.some((o) => !/^(SELECT|EXPLAIN|SHOW|VALUES)$/.test(o.command)) || r.error) this.past.push(sql)
+      // A script that failed may have changed something before its error, but not when it only reads.
+      if (r.outcomes.some((o) => !/^(SELECT|EXPLAIN|SHOW|VALUES)$/.test(o.command)) || (r.error && statements(sql).some((s) => !/^[(\s]*(select|values|table|explain|show)\b/i.test(s.text)))) this.past.push(sql)
       return r
     })
   tables = () => queue(async () => (await this.mine(), ask<TableInfo[]>({ op: 'tables' })))

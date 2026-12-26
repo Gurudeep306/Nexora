@@ -94,9 +94,11 @@ export function SqlPad({ db, setup, start = '', label = 'Your SQL', problem, onV
       }
       // A script may have made or dropped a table.
       setTables(await b.tables())
+      // The table that stands open shows its rows after the change.
+      if (open) setPeek(await b.run(`TABLE "${open}"`))
       return { k: 'ran', ran }
     })
-  }, [work])
+  }, [work, open])
   const steps = () => {
     const { sql } = editor.current!.chosen()
     const last = statements(sql).at(-1)
@@ -119,15 +121,16 @@ export function SqlPad({ db, setup, start = '', label = 'Your SQL', problem, onV
   }
   const reset = () => void work('reset', async (b) => (await b.reset(), setTables(await b.tables()), setPeek(undefined), setOpen(undefined), { k: 'say', text: 'The tables are as they were at the start.' }))
 
+  const list = useCallback(() => {
+    if (bench && !tables) void bench.tables().then(setTables, (e: Error) => setShow({ k: 'say', text: e.message }))
+  }, [bench, tables])
   const look = (name: string) => {
     if (open === name) return setOpen(undefined)
     setOpen(name)
     setPeek(undefined)
+    list()
     if (bench) void bench.run(`TABLE "${name}"`).then(setPeek, (e: Error) => setShow({ k: 'say', text: e.message }))
   }
-  const list = useCallback(() => {
-    if (bench && !tables) void bench.tables().then(setTables, (e: Error) => setShow({ k: 'say', text: e.message }))
-  }, [bench, tables])
 
   const info = tables?.find((t) => t.name === open)
   const names = tables?.map((t) => t.name) ?? (set ? [...`${set.sql}\n${setup ?? ''}`.matchAll(/CREATE TABLE (\w+)/gi)].map((m) => m[1]) : [])
