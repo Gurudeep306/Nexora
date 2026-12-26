@@ -83,7 +83,7 @@ The same in numbers, for the 1000 blocks of the college:
 :::machine{#fig-costs spec="dbms-09-costs" depth="quick"}
 :::
 
-:::note{#rule-costs title="Rule: what each file does in $b$ blocks" depth="quick"}
+:::note{#rule-costs title="Rule: what each file does in b blocks" depth="quick"}
 $$\text{find one:}\quad \tfrac{b}{2} \;\text{(heap)}, \quad \lceil \log_2 b \rceil \;\text{(sorted)}, \quad 1 \;\text{(hashed)}$$
 
 A scan costs $b$ in all three. Only the sorted file is good at a range. Heap and hashed files are good at inserting: 2 accesses.

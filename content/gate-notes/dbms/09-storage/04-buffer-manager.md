@@ -252,7 +252,7 @@ And how does it depend on the number of frames?
 :::machine{#fig-policies spec="dbms-09-policies" depth="quick"}
 :::
 
-:::note{#rule-loop title="Rule: $k$ scans of $N$ pages, $M$ frames, LRU" depth="quick"}
+:::note{#rule-loop title="Rule: k scans of N pages, M frames, LRU" depth="quick"}
 $$\text{reads} = \begin{cases} N & \text{if } N \le M \\ k \cdot N & \text{if } N > M \end{cases}$$
 
 If all pages fit, only the first scan costs something. If a single page is missing, **every** request is a miss. There is nothing in between.
