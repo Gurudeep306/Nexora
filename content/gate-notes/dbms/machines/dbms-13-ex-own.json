@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "locking/snap",
+  "title": "Its own write",
+  "data": {
+    "run": "w1(A) r1(A) r2(A) c1 c2",
+    "start": {
+      "A": 5
+    },
+    "writes": {
+      "w1A": 9
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "kind": "database",
+  "view": "locking/ask-seen",
+  "title": "Your turn: which version?",
+  "data": {
+    "run": "r2(B) w1(A) c1 w3(A) r2(A)",
+    "start": {
+      "A": 10,
+      "B": 1
+    },
+    "writes": {
+      "w1A": 20,
+      "w3A": 30
+    },
+    "ask": "Snapshot isolation. A was 10 at the beginning. What does T2 read in the last line?",
+    "options": [
+      "10",
+      "20",
+      "30"
+    ]
+  }
+}

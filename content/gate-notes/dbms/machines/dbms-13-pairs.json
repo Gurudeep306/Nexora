@@ -1,0 +1,15 @@
+{
+  "kind": "database",
+  "view": "locking/pair",
+  "title": "Your turn: who may join?",
+  "data": {
+    "held": "SIX",
+    "ask": "A report reads the whole table and corrects a few rows. Which locks may T2 get on the same table?",
+    "options": [
+      "IS",
+      "IS, IX",
+      "IS, S",
+      "none"
+    ]
+  }
+}

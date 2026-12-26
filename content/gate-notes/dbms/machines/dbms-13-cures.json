@@ -1,0 +1,15 @@
+{
+  "kind": "database",
+  "view": "locking/manager",
+  "title": "Two rules against the same circle",
+  "hint": "Who is rolled back, and at which moment?",
+  "wide": true,
+  "data": {
+    "run": "w1(A) w2(B) w1(B) w2(A) c1 c2",
+    "protocol": "rigorous",
+    "cure": [
+      "wait-die",
+      "wound-wait"
+    ]
+  }
+}

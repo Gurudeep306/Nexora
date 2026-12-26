@@ -1,0 +1,35 @@
+{
+  "kind": "database",
+  "view": "locking/validation",
+  "title": "Two that do not meet",
+  "hint": "Nobody waits, and both pass.",
+  "wide": true,
+  "data": {
+    "all": [
+      {
+        "t": "T1",
+        "start": 0,
+        "check": 5,
+        "end": 6,
+        "reads": [
+          "A"
+        ],
+        "writes": [
+          "A"
+        ]
+      },
+      {
+        "t": "T2",
+        "start": 2,
+        "check": 8,
+        "end": 9,
+        "reads": [
+          "B"
+        ],
+        "writes": [
+          "B"
+        ]
+      }
+    ]
+  }
+}

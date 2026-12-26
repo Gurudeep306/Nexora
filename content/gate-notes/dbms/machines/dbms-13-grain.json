@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "locking/grain",
+  "title": "One lock for how many rows?",
+  "hint": "Try all four sizes.",
+  "wide": true,
+  "data": {
+    "one": 1,
+    "two": 6
+  }
+}

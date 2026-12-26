@@ -1,0 +1,24 @@
+{
+  "kind": "database",
+  "view": "locking/snap",
+  "title": "The second one begins later",
+  "wide": true,
+  "data": {
+    "run": "r1(A) w1(M) c1 r2(M) c2",
+    "writes": {
+      "w1M": 0
+    },
+    "start": {
+      "M": 1,
+      "A": 1
+    },
+    "names": {
+      "M": "Meera",
+      "A": "Arun"
+    },
+    "rule": {
+      "text": "1 means on duty. At least one of the two has to stay.",
+      "min": 1
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "locking/manager",
+  "title": "Given back too early",
+  "hint": "Switch to strict 2PL and play it again.",
+  "wide": true,
+  "data": {
+    "run": "w1(A) r2(A) c2 a1",
+    "protocol": [
+      "basic",
+      "strict"
+    ]
+  }
+}

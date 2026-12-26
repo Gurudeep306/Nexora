@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "locking/manager",
+  "title": "Locked, and still wrong",
+  "hint": "Every access has its lock. Look at the order of the conflicts.",
+  "wide": true,
+  "data": {
+    "run": "w1(A) r2(A) r2(B) w1(B) c2 c1",
+    "protocol": "each",
+    "show": [
+      "order"
+    ]
+  }
+}

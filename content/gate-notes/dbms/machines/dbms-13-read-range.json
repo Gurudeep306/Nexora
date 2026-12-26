@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "locking/levels",
+  "title": "One more row",
+  "hint": "R(cs) reads all students of CS, W(cs) adds one.",
+  "wide": true,
+  "data": {
+    "start": "repeatable read",
+    "run": "r1(cs) w2(cs) c2 r1(cs) c1"
+  }
+}

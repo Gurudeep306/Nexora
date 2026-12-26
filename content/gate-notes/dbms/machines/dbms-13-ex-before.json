@@ -1,0 +1,33 @@
+{
+  "kind": "database",
+  "view": "locking/validation",
+  "title": "One after the other",
+  "data": {
+    "all": [
+      {
+        "t": "T1",
+        "start": 0,
+        "check": 3,
+        "end": 4,
+        "reads": [
+          "A"
+        ],
+        "writes": [
+          "A"
+        ]
+      },
+      {
+        "t": "T2",
+        "start": 4,
+        "check": 7,
+        "end": 8,
+        "reads": [
+          "A"
+        ],
+        "writes": [
+          "A"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "kind": "database",
+  "view": "locking/stamps",
+  "title": "Two late writes",
+  "data": {
+    "run": "w3(A) w1(A) w2(A) c1 c2 c3",
+    "thomas": true
+  }
+}

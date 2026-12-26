@@ -1,0 +1,46 @@
+{
+  "kind": "database",
+  "view": "locking/validation",
+  "title": "A failed one does not count",
+  "wide": true,
+  "data": {
+    "all": [
+      {
+        "t": "T1",
+        "start": 0,
+        "check": 3,
+        "end": 4,
+        "reads": [
+          "A"
+        ],
+        "writes": [
+          "A"
+        ]
+      },
+      {
+        "t": "T2",
+        "start": 1,
+        "check": 5,
+        "end": 6,
+        "reads": [
+          "A"
+        ],
+        "writes": [
+          "B"
+        ]
+      },
+      {
+        "t": "T3",
+        "start": 2,
+        "check": 8,
+        "end": 9,
+        "reads": [
+          "B"
+        ],
+        "writes": [
+          "C"
+        ]
+      }
+    ]
+  }
+}

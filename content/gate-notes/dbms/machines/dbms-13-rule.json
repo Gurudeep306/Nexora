@@ -1,0 +1,9 @@
+{
+  "kind": "database",
+  "view": "locking/ask-family",
+  "title": "Your turn: which rules does it keep?",
+  "data": {
+    "run": "s1(A) r1(A) x1(B) w1(B) u1(A) c1 u1(B)",
+    "ask": "Read the program of T1 from top to bottom. Which of the three rules does it keep?"
+  }
+}

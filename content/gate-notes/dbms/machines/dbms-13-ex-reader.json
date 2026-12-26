@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "locking/phases",
+  "title": "A transaction that only reads",
+  "data": {
+    "runs": [
+      {
+        "name": "T1",
+        "run": "s1(A) r1(A) s1(B) u1(A) r1(B) u1(B) c1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "locking/stamps",
+  "title": "A write that nobody would have seen",
+  "hint": "Switch between the two rules.",
+  "wide": true,
+  "data": {
+    "run": "r1(A) w2(A) w1(A) c1 c2",
+    "thomas": "choose"
+  }
+}

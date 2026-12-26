@@ -1,0 +1,8 @@
+{
+  "kind": "database",
+  "view": "locking/stamps",
+  "title": "Committed too soon",
+  "data": {
+    "run": "r2(B) w1(A) r2(A) c2 w1(B)"
+  }
+}

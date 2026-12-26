@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "locking/manager",
+  "title": "The older one asks: wound-wait",
+  "data": {
+    "run": "w2(A) w1(A) c1 c2",
+    "protocol": "rigorous",
+    "cure": "wound-wait"
+  }
+}

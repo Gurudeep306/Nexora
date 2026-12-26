@@ -1,0 +1,18 @@
+{
+  "kind": "database",
+  "view": "locking/levels",
+  "title": "Read, then write",
+  "data": {
+    "start": "repeatable read",
+    "run": "r1(A) r2(A) w1(A) w2(A) c1 c2",
+    "money": {
+      "start": {
+        "A": 200
+      },
+      "add": {
+        "w1A": 500,
+        "w2A": 300
+      }
+    }
+  }
+}

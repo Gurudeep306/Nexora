@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "locking/manager",
+  "title": "From S to X",
+  "data": {
+    "run": "r1(A) r2(A) c2 w1(A) c1",
+    "protocol": "rigorous",
+    "upgrade": true
+  }
+}

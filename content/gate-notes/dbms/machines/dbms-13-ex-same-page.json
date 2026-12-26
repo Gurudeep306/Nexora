@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "locking/grain",
+  "title": "Two rows of one page",
+  "data": {
+    "one": 1,
+    "two": 2,
+    "size": "page"
+  }
+}

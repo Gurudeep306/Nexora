@@ -1,0 +1,27 @@
+{
+  "kind": "database",
+  "view": "locking/manager",
+  "title": "Two payments at once",
+  "hint": "Choose “Rigorous 2PL”: now each one locks C and keeps it.",
+  "wide": true,
+  "data": {
+    "protocol": [
+      "none",
+      "rigorous"
+    ],
+    "show": [
+      "values",
+      "locks"
+    ],
+    "run": "r1(C) r2(C) w1(C) w2(C) c1 c2",
+    "money": {
+      "start": {
+        "C": 200
+      },
+      "add": {
+        "w1C": 500,
+        "w2C": 300
+      }
+    }
+  }
+}

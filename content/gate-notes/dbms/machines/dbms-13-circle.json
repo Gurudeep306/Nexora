@@ -1,0 +1,19 @@
+{
+  "kind": "database",
+  "view": "locking/manager",
+  "title": "Two payments the other way round",
+  "hint": "Choose “Find it, roll one back”.",
+  "wide": true,
+  "data": {
+    "run": "w1(A) w2(B) w1(B) w2(A) c1 c2",
+    "protocol": "rigorous",
+    "cure": [
+      "none",
+      "youngest"
+    ],
+    "show": [
+      "locks",
+      "waits"
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "kind": "database",
+  "view": "locking/stamps",
+  "title": "A read that comes too late",
+  "data": {
+    "run": "w2(A) r1(A) c2"
+  }
+}

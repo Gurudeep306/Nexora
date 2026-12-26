@@ -1,0 +1,20 @@
+{
+  "kind": "database",
+  "view": "locking/gaps",
+  "title": "A lock on what is not there",
+  "hint": "Lock the gaps too, then move the new row.",
+  "wide": true,
+  "data": {
+    "from": 12,
+    "to": 20,
+    "insert": 16,
+    "keys": [
+      10,
+      14,
+      18,
+      26
+    ],
+    "max": 32,
+    "what": "Keys in the index"
+  }
+}

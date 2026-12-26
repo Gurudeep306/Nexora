@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "locking/stamps",
+  "title": "Who comes too late?",
+  "hint": "Look at the two stamps of the item before each step.",
+  "wide": true,
+  "data": {
+    "run": "r1(A) r2(B) w2(A) r3(A) w1(B) c2 c3"
+  }
+}

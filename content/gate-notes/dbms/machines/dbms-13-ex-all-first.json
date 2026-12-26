@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "locking/phases",
+  "title": "All locks first",
+  "data": {
+    "runs": [
+      {
+        "name": "T1",
+        "run": "x1(A) x1(B) w1(A) u1(A) w1(B) u1(B) c1"
+      }
+    ]
+  }
+}

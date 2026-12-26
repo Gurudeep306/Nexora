@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "locking/family",
+  "title": "One schedule under five rules",
+  "hint": "The schedule changes when somebody has to wait.",
+  "wide": true,
+  "data": {
+    "run": "w1(A) r2(A) r2(B) w1(B) c2 c1"
+  }
+}

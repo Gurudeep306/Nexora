@@ -1,0 +1,53 @@
+{
+  "kind": "database",
+  "view": "locking/validation",
+  "title": "Three at work",
+  "hint": "Let T3 begin later. When does it pass?",
+  "wide": true,
+  "data": {
+    "all": [
+      {
+        "t": "T1",
+        "start": 0,
+        "check": 4,
+        "end": 5,
+        "reads": [
+          "A"
+        ],
+        "writes": [
+          "B"
+        ]
+      },
+      {
+        "t": "T2",
+        "start": 2,
+        "check": 7,
+        "end": 8,
+        "reads": [
+          "A",
+          "C"
+        ],
+        "writes": [
+          "C"
+        ]
+      },
+      {
+        "t": "T3",
+        "start": 3,
+        "check": 10,
+        "end": 11,
+        "reads": [
+          "B",
+          "C"
+        ],
+        "writes": [
+          "A"
+        ]
+      }
+    ],
+    "move": {
+      "t": "T3",
+      "by": 5
+    }
+  }
+}
