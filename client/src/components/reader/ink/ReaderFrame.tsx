@@ -1,7 +1,7 @@
 /*
   ReaderFrame — the one reading layout under Nexora Ink (docs/redesign/03-learn.md §E1, §E20).
 
-    ≥1280   rail 264 │ 48 │ column (all the room, to --lesson-max) │ 48 │ "On this page" 224
+    ≥1280   rail 264 │ 48 │ column (all the room, to --lesson-max) │ 48 │ "On this page" 224 (gaps 32, 192 below 1600)
             each side folds to a 48px strip ([ and ], \ both), remembered on this device
     1024–1279  the rail starts folded; "On this page" stays
     768–1023   one centred column; both sides open as sheets from their strips
