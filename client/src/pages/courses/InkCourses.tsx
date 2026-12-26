@@ -68,7 +68,7 @@ export default function InkCourses() {
 
   return (
     <IndexTemplate
-      variant="default"
+      variant="course"
       className="cx"
       header={<PageHeader title="Courses" fact={fact} secondary={<LessonFinder className="cx-finder" />} tabs={tabs} />}
     >

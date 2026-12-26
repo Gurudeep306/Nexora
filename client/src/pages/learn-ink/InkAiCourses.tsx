@@ -53,7 +53,7 @@ function AllCourses() {
   const hits = q ? ALL_IDS.filter((id) => matchesAll(searchText(id), q)) : []
 
   return (
-    <IndexTemplate variant="narrow" header={<PageHeader title="AI courses" fact={`Ten courses in teaching order. ${written} of ${ALL_IDS.length} topics written so far.`} />}>
+    <IndexTemplate variant="course" header={<PageHeader title="AI courses" fact={`Ten courses in teaching order. ${written} of ${ALL_IDS.length} topics written so far.`} />}>
       <div className="lc-search">
         <SearchInput value={q} onChange={(e) => setQ(e.target.value)} onClear={() => setQ('')} placeholder="Find a topic, page or section" aria-label="Find a topic" />
         {q && (
@@ -117,7 +117,7 @@ function CoursePage({ courseId }: { courseId: string }) {
         </ol>
       </nav>
       <IndexTemplate
-        variant="narrow"
+        variant="course"
         header={<PageHeader title={course.title} fact={`Course ${COURSE_NO.get(course.id)} of ${AI_COURSES.length} · ${written} of ${ids.length} topics written`} />}
       >
         <div className="lc-switch">

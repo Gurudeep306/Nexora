@@ -11,7 +11,7 @@ const InkCourses = pageLazy(() => import('./courses/InkCourses'), { withParent: 
 
 export default function CoursesPage() {
   return (
-    <Suspense fallback={<IndexTemplate.Skeleton />}>
+    <Suspense fallback={<IndexTemplate.Skeleton variant="course" />}>
       <InkCourses />
     </Suspense>
   )
