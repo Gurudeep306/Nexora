@@ -100,6 +100,70 @@ def judge(p):
     return dict(twoPhase=two, strict=two and kept(p, "x"), rigorous=two and kept(p, "sx"), conservative=two and all(o[1] not in "sx" for o in p[first:]))
 
 
+def queue(requests):
+    """Requests in their order, nobody gives anything back. Who waits, and for whom: a request gets in when it goes with all that is held by
+    others and with all that wait before it, and a transaction that waits asks for nothing more."""
+    held, line, waits = [], [], set()
+    for t, act, x in parse(requests):
+        if any(q[0] == t for q in line):
+            continue
+        mode = act.upper()
+        front = [q for q in held if q[2] == x and q[0] != t]
+        if not any(q[0] == t and q[2] == x for q in held):
+            front += [q for q in line if q[2] == x]
+        block = {q[0] for q in front if "X" in (q[1], mode)}
+        if block:
+            line.append((t, mode, x))
+            waits |= {(t, b) for b in block}
+        else:
+            held.append((t, mode, x))
+    return sorted({q[0] for q in line}), waits
+
+
+def rigorous(program):
+    """The program with a lock before each first use, X when it will write, and all of them given back after its end."""
+    p, out, seen = parse(program), [], set()
+    for t, act, x in p:
+        if x and x not in seen:
+            seen.add(x)
+            out.append((t, "x" if any(q == (t, "w", x) for q in p) else "s", x))
+        out.append((t, act, x))
+    return out + [(p[0][0], "u", x) for x in sorted(seen)]
+
+
+def stuck(*programs):
+    """Can some order of the locks of these programs lead to a state from which they cannot all finish?"""
+    ps = {p[0][0]: p for p in programs}
+    order = sorted(ps)
+    seen, todo = set(), [tuple(0 for _ in order)]
+    while todo:
+        pos = todo.pop()
+        if pos in seen:
+            continue
+        seen.add(pos)
+        if not can_finish(ps, dict(zip(order, pos))):
+            return True
+        for i, t in enumerate(order):
+            if pos[i] < len(ps[t]) and may_go(ps, dict(zip(order, pos)), t):
+                todo.append(pos[:i] + (pos[i] + 1,) + pos[i + 1:])
+    return False
+
+
+def may_go(ps, at, t):
+    """Is the next step of t possible now?"""
+    _, act, x = ps[t][at[t]]
+    if act not in "sx":
+        return True
+    held = {}
+    for u in ps:
+        for _, a, y in ps[u][:at[u]]:
+            if a in "sx":
+                held[u, y] = "X" if a == "x" else held.get((u, y), "S")
+            elif a == "u":
+                held.pop((u, y), None)
+    return not any(y == x and u != t and "X" in (m, act.upper()) for (u, y), m in held.items())
+
+
 def can_finish(programs, at):
     """Is there any order in which all can run to their end from here? at[t] steps of t are done."""
     order = sorted(programs)

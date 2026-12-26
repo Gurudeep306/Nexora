@@ -1,7 +1,7 @@
 {
   "kind": "database",
   "view": "locking/snap",
-  "title": "A reader and a writer, side by side",
+  "title": "Reader beside writer",
   "hint": "The upright line is the moment at which the transaction began.",
   "wide": true,
   "data": {

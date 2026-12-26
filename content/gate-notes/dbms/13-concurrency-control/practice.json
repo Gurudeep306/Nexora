@@ -1,0 +1,954 @@
+[
+  {
+    "id": "nx-dbms-13-01-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Lock requests arrive in this order: $T_1$: S($A$), $T_2$: X($B$), $T_3$: S($A$), $T_4$: S($B$). Nobody gives a lock back. Which requests are granted?",
+    "options": [
+      {
+        "l": "A",
+        "t": "all four"
+      },
+      {
+        "l": "B",
+        "t": "those of $T_1$, $T_2$ and $T_3$"
+      },
+      {
+        "l": "C",
+        "t": "those of $T_1$ and $T_2$ only"
+      },
+      {
+        "l": "D",
+        "t": "those of $T_1$ and $T_3$ only"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "$A$ is held with S by $T_1$, and S goes with S: $T_3$ gets in.",
+      "$B$ is held with X by $T_2$. Nothing goes with X, so $T_4$ waits."
+    ],
+    "concept": "S goes with S, X goes with nothing.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "A reader cannot join a writer: $T_4$ would see a value that is not final."
+      },
+      {
+        "answer": "C",
+        "why": "$T_3$ only reads, like $T_1$."
+      }
+    ],
+    "blocks": [
+      "rule-grant",
+      "fig-requests"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-01-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "With a fair queue, these requests for one item $A$ arrive: $T_1$: S, $T_2$: S, $T_3$: X, $T_4$: S, $T_5$: S. Nobody gives a lock back. How many transactions are waiting?",
+    "answer": 3,
+    "solution": [
+      "$T_1$ and $T_2$ hold S.",
+      "$T_3$ asks for X and waits for both.",
+      "$T_4$ and $T_5$ would go with the holders, but $T_3$ came first. They stand behind it."
+    ],
+    "concept": "A new reader does not pass a waiting writer.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "This would be right if readers could pass the queue. Then a writer might wait for ever."
+      },
+      {
+        "answer": 4,
+        "why": "The first two readers are granted at once."
+      }
+    ],
+    "blocks": [
+      "rule-grant",
+      "ex-queue"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-01-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Every read is enclosed in lock-S and unlock, every write in lock-X and unlock, and each lock is given back right after the access. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Two transactions never write the same item at the same moment."
+      },
+      {
+        "l": "B",
+        "t": "Every schedule is conflict serializable."
+      },
+      {
+        "l": "C",
+        "t": "A lost update is still possible."
+      },
+      {
+        "l": "D",
+        "t": "A deadlock is possible."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A: a write needs X, and only one can hold it.",
+      "B: the transfer and the sum in this lesson had all these locks, and the conflicts ran in a circle.",
+      "C: both read, then both write. The locks of the reads are gone by then.",
+      "D: whoever asks for a lock holds none, so nobody waits for one that waits."
+    ],
+    "concept": "A lock around each access protects the access, not the transaction.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "Between two accesses of one transaction everybody else can slip in."
+      },
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "A circle needs somebody who holds one lock while asking for another."
+      }
+    ],
+    "blocks": [
+      "fig-early",
+      "fig-lost"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-01-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A nightly report reads every row of a table with a million rows. Nobody else uses the table at that time. Which lock is best for it?",
+    "options": [
+      {
+        "l": "A",
+        "t": "one S lock on the table"
+      },
+      {
+        "l": "B",
+        "t": "one S lock on each page"
+      },
+      {
+        "l": "C",
+        "t": "one S lock on each row"
+      },
+      {
+        "l": "D",
+        "t": "one X lock on each row"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Nobody else is there, so small locks would not let more work happen.",
+      "One lock is one line in the lock table; a million locks are a million lines."
+    ],
+    "concept": "Coarse locks are cheap when nearly everything is used.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Row locks help when others want different rows. Here they only cost time."
+      },
+      {
+        "answer": "D",
+        "why": "The report changes nothing, so S is enough."
+      }
+    ],
+    "blocks": [
+      "rule-grain",
+      "trick-finest"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-01-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about locks are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Many transactions can hold S on one item at the same time."
+      },
+      {
+        "l": "B",
+        "t": "A transaction that holds S on an item may write it."
+      },
+      {
+        "l": "C",
+        "t": "A transaction that holds S on an item and is its only holder can get X on it."
+      },
+      {
+        "l": "D",
+        "t": "With row locks a transaction that reads a whole table needs fewer locks than with a table lock."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A: readers do not disturb each other.",
+      "B: writing needs X.",
+      "C: this is an upgrade. Nobody else is in the way.",
+      "D: it needs one lock for each row, so more of them."
+    ],
+    "concept": "S for reading, X for writing, and an upgrade when nobody else holds the item.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "Others may be reading under their own S. A write would change the value under their eyes."
+      },
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "An upgrade is allowed. It has to wait only for other holders."
+      }
+    ],
+    "blocks": [
+      "rule-grant",
+      "rule-grain"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-02-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A transaction runs: lock-X($A$), write($A$), lock-S($B$), read($B$), unlock($A$), lock-S($C$), read($C$), unlock($B$), unlock($C$), commit. Which line breaks two-phase locking?",
+    "options": [
+      {
+        "l": "A",
+        "t": "lock-S($B$)"
+      },
+      {
+        "l": "B",
+        "t": "unlock($A$)"
+      },
+      {
+        "l": "C",
+        "t": "lock-S($C$)"
+      },
+      {
+        "l": "D",
+        "t": "none, it is two-phase"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The first unlock is unlock($A$). From there on no new lock is allowed.",
+      "lock-S($C$) comes after it."
+    ],
+    "concept": "The first unlock ends the growing phase, for all items.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "That $C$ was never locked before does not help: no lock at all may follow an unlock."
+      },
+      {
+        "answer": "B",
+        "why": "An unlock may come at any time. It only ends the first phase."
+      }
+    ],
+    "blocks": [
+      "rule-phases",
+      "fig-phases"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-02-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A transaction runs under 2PL: 1 lock-S($A$), 2 read($A$), 3 lock-X($B$), 4 read($B$), 5 lock-X($C$), 6 unlock($A$), 7 write($B$), 8 write($C$), 9 unlock($B$), 10 unlock($C$), 11 commit. In which line is its lock point?",
+    "answer": 5,
+    "solution": [
+      "Locks are taken in lines 1, 3 and 5.",
+      "The last one is the lock point."
+    ],
+    "concept": "The lock point is the last lock, not the first unlock.",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "Line 6 is the first unlock. The lock point comes before it."
+      },
+      {
+        "answer": 1,
+        "why": "This is the first lock."
+      }
+    ],
+    "blocks": [
+      "fig-phases",
+      "why-serial"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-02-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which program keeps **strict** 2PL but not rigorous 2PL?",
+    "options": [
+      {
+        "l": "A",
+        "t": "lock-X($A$), write($A$), commit, unlock($A$)"
+      },
+      {
+        "l": "B",
+        "t": "lock-S($A$), read($A$), lock-X($B$), unlock($A$), write($B$), commit, unlock($B$)"
+      },
+      {
+        "l": "C",
+        "t": "lock-S($A$), read($A$), unlock($A$), lock-X($B$), write($B$), commit, unlock($B$)"
+      },
+      {
+        "l": "D",
+        "t": "lock-S($A$), lock-X($B$), read($A$), write($B$), unlock($B$), commit, unlock($A$)"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "A keeps everything to the commit: rigorous.",
+      "B gives back only an S lock early, after its last lock: strict, not rigorous.",
+      "C locks $B$ after an unlock: not 2PL.",
+      "D gives back an X lock before the commit: not strict."
+    ],
+    "concept": "Early unlocks of S are allowed under strict, of X they are not.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "It is strict and also rigorous."
+      },
+      {
+        "answer": "C",
+        "why": "Its X lock stays to the end, but the two phases are broken first."
+      }
+    ],
+    "blocks": [
+      "rule-phases",
+      "trick-two-marks"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-02-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "What does strict 2PL promise that basic 2PL does not?",
+    "options": [
+      {
+        "l": "A",
+        "t": "conflict serializability"
+      },
+      {
+        "l": "B",
+        "t": "freedom from deadlock"
+      },
+      {
+        "l": "C",
+        "t": "schedules without cascading rollback"
+      },
+      {
+        "l": "D",
+        "t": "that every serializable schedule can happen"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Both have two phases, so both give serializability.",
+      "X locks stay to the commit, so nobody reads a value that may be taken back.",
+      "Both can end in a deadlock, and both refuse some serializable schedules."
+    ],
+    "concept": "Holding X to the end is about rollback, not about order.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Basic 2PL promises this already."
+      },
+      {
+        "answer": "B",
+        "why": "Two transactions can still each hold what the other one needs."
+      }
+    ],
+    "blocks": [
+      "rule-promise",
+      "fig-dirty"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-02-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "A schedule was produced by basic 2PL. Which statements are **certainly** true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It is conflict serializable."
+      },
+      {
+        "l": "B",
+        "t": "It is view serializable."
+      },
+      {
+        "l": "C",
+        "t": "It is recoverable."
+      },
+      {
+        "l": "D",
+        "t": "It is equivalent to the serial order of the lock points."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: the proof with the lock points.",
+      "B: every conflict serializable schedule is view serializable.",
+      "C: a lock may be given back before the commit, so somebody can read the value and commit first.",
+      "D: this is what the proof shows."
+    ],
+    "concept": "Two phases say everything about the order and nothing about the commits.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "Recoverable needs X locks that stay to the commit."
+      },
+      {
+        "answer": [
+          "A",
+          "D"
+        ],
+        "why": "View serializable is weaker than conflict serializable, so it holds as well."
+      }
+    ],
+    "blocks": [
+      "why-serial",
+      "rule-promise"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-02-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Four transactions run under basic 2PL. Their first locks are at times 1, 2, 3, 4 and their last locks at times 9, 5, 12, 7 ($T_1$ to $T_4$). In the serial order of the lock points, at which place does $T_1$ stand?",
+    "answer": 3,
+    "solution": [
+      "Sort by the last lock: $T_2$ (5), $T_4$ (7), $T_1$ (9), $T_3$ (12).",
+      "$T_1$ is the third."
+    ],
+    "concept": "The last lock counts, not the first.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "$T_1$ began first, but the beginning plays no part."
+      },
+      {
+        "answer": 4,
+        "why": "$T_3$ has its lock point at 12, later than $T_1$."
+      }
+    ],
+    "blocks": [
+      "ex-order",
+      "why-serial"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-03-q01",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "The wait-for graph has the arrows $T_1 \\to T_2$, $T_2 \\to T_3$, $T_3 \\to T_1$, $T_4 \\to T_3$, $T_5 \\to T_4$. Rolling back which single transaction does **not** end the deadlock?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$T_1$"
+      },
+      {
+        "l": "B",
+        "t": "$T_2$"
+      },
+      {
+        "l": "C",
+        "t": "$T_3$"
+      },
+      {
+        "l": "D",
+        "t": "$T_4$"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "The circle is $T_1, T_2, T_3$.",
+      "Without any one of these three the circle is open.",
+      "$T_4$ only waits behind it."
+    ],
+    "concept": "The victim has to be on the circle.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "$T_3$ is on the circle. Without it $T_2$ and $T_4$ can go on."
+      },
+      {
+        "answer": "A",
+        "why": "$T_1$ is on the circle too."
+      }
+    ],
+    "blocks": [
+      "rule-circle",
+      "fig-graph"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-03-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "$T_1$, $T_2$ and $T_3$ hold S locks on $A$. $T_4$ asks for X on $A$, then $T_5$ asks for X on $A$. With a fair queue, how many arrows does the wait-for graph have?",
+    "answer": 7,
+    "solution": [
+      "$T_4$ waits for the three readers: 3 arrows.",
+      "$T_5$ waits for the three readers and for $T_4$, which came first: 4 arrows."
+    ],
+    "concept": "One waiting request can give several arrows.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "There are two waiting requests, but each waits for more than one transaction."
+      },
+      {
+        "answer": 6,
+        "why": "$T_5$ also waits for $T_4$."
+      }
+    ],
+    "blocks": [
+      "rule-circle",
+      "ex-readers-circle"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-03-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$T_1, T_2, T_3, T_4$ have the timestamps 10, 20, 30, 40. $T_3$ holds an X lock on $A$. Under **wait-die**, $T_1$, $T_2$ and $T_4$ ask for $A$, in this order. Who is rolled back?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$T_4$"
+      },
+      {
+        "l": "B",
+        "t": "$T_3$"
+      },
+      {
+        "l": "C",
+        "t": "$T_1$ and $T_2$"
+      },
+      {
+        "l": "D",
+        "t": "nobody"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$T_1$ and $T_2$ are older than $T_3$: they wait.",
+      "$T_4$ is younger than the holder: it dies."
+    ],
+    "concept": "In wait-die only the asking one can be rolled back, and only if it is younger.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "This would be wound-wait: the older $T_1$ would wound the holder."
+      },
+      {
+        "answer": "C",
+        "why": "These two are older. The older one waits."
+      }
+    ],
+    "blocks": [
+      "rule-ages",
+      "fig-old"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-03-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about wait-die and wound-wait are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Under both, no deadlock can happen."
+      },
+      {
+        "l": "B",
+        "t": "Under both, the one that is rolled back is the younger one of the two."
+      },
+      {
+        "l": "C",
+        "t": "Under wound-wait, a transaction that waits is older than the one it waits for."
+      },
+      {
+        "l": "D",
+        "t": "A transaction can be rolled back although no deadlock would have happened."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: all arrows go one way.",
+      "B: see the four cases.",
+      "C: under wound-wait the **younger** one waits.",
+      "D: the rules compare two numbers and never look at the graph."
+    ],
+    "concept": "One direction of waiting, and the younger one goes.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "C describes wait-die."
+      },
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "Prevention does not know whether a circle would have closed. It acts at once."
+      }
+    ],
+    "blocks": [
+      "rule-ages",
+      "ex-needless"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-03-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "All transactions use rigorous 2PL with X locks. $T_1$ locks $A, B, D$. $T_2$ locks $B, C$. $T_3$ locks $C, D$, each in the order written. Is a deadlock possible?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Yes, among all three"
+      },
+      {
+        "l": "B",
+        "t": "Yes, between $T_1$ and $T_2$"
+      },
+      {
+        "l": "C",
+        "t": "No, all follow the order $A, B, C, D$"
+      },
+      {
+        "l": "D",
+        "t": "No, because 2PL prevents deadlocks"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "$A, B, D$; $B, C$; $C, D$: all go upwards in the alphabet.",
+      "With one common order no circle can close."
+    ],
+    "concept": "Look for one order that fits every program.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "2PL alone allows deadlocks. The common order prevents them here."
+      },
+      {
+        "answer": "A",
+        "why": "For a circle one of them would have to go back down."
+      }
+    ],
+    "blocks": [
+      "rule-ladder",
+      "trick-any-order"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-03-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$T_1$ locks $A$ and $B$, $T_2$ locks $B$ and $C$, $T_3$ locks $A$ and $C$, all with X and rigorous 2PL. Each program may take its two locks in either order, so there are 8 combinations. In how many of them is a deadlock **impossible**?",
+    "answer": 6,
+    "solution": [
+      "No two programs share both items, so a deadlock needs all three in a circle.",
+      "The circle $A \\to B \\to C \\to A$ needs $T_1$: $A, B$; $T_2$: $B, C$; $T_3$: $C, A$. The other direction is the second one.",
+      "$8 - 2 = 6$."
+    ],
+    "concept": "Only an order that runs in a circle is dangerous.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "There is more than one common order: each order of $A, B, C$ gives a safe combination."
+      },
+      {
+        "answer": 8,
+        "why": "Two combinations let the three wait in a circle."
+      }
+    ],
+    "blocks": [
+      "rule-ladder",
+      "ex-three"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-04-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A transaction wants to read all rows of one page. The tree is database, table, page, row. Which locks does it take?",
+    "options": [
+      {
+        "l": "A",
+        "t": "S on the page only"
+      },
+      {
+        "l": "B",
+        "t": "IS on database and table, S on the page"
+      },
+      {
+        "l": "C",
+        "t": "IX on database and table, S on the page"
+      },
+      {
+        "l": "D",
+        "t": "IS on database and table, S on the page and on each row"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "A read further down is announced with IS.",
+      "S on the page covers its rows."
+    ],
+    "concept": "Signs above, the real lock at the object, nothing below.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Without the signs a table lock would not notice it."
+      },
+      {
+        "answer": "D",
+        "why": "The rows are covered by the lock on the page."
+      }
+    ],
+    "blocks": [
+      "rule-modes",
+      "fig-signs"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-04-q02",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which pairs of locks may two transactions hold on the same table at the same time?",
+    "options": [
+      {
+        "l": "A",
+        "t": "IX and IX"
+      },
+      {
+        "l": "B",
+        "t": "S and IX"
+      },
+      {
+        "l": "C",
+        "t": "SIX and IS"
+      },
+      {
+        "l": "D",
+        "t": "IS and X"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A: both ask again further down.",
+      "B: S reads all rows without asking, IX changes some.",
+      "C: IS asks again at the rows.",
+      "D: X goes with nothing."
+    ],
+    "concept": "Two intentions go together. A whole lock and a write do not.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "S would read rows that the other one is changing."
+      },
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "SIX asks before it writes a row, so single readers may come in."
+      }
+    ],
+    "blocks": [
+      "rule-modes",
+      "trick-without-asking"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-04-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A table has 50 pages with 20 rows each. A transaction changes 30 rows that lie in 3 different pages, with X locks on the rows. The tree is database, table, page, row. How many locks does it hold at the end?",
+    "answer": 35,
+    "solution": [
+      "IX on the database and on the table: 2.",
+      "IX on each of the 3 pages: 3.",
+      "X on each row: 30.",
+      "$2 + 3 + 30 = 35$."
+    ],
+    "concept": "One sign for each object on the way, counted once.",
+    "common_wrong": [
+      {
+        "answer": 30,
+        "why": "The signs above the rows are locks too."
+      },
+      {
+        "answer": 120,
+        "why": "The three upper levels are not locked again for every row."
+      }
+    ],
+    "blocks": [
+      "ex-walk",
+      "ex-many"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-04-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$T_1$ holds X on row 5 in page 2 of table $R$, with the usual intention locks. $T_2$ asks for S on page 2. At which object is it stopped?",
+    "options": [
+      {
+        "l": "A",
+        "t": "at the database"
+      },
+      {
+        "l": "B",
+        "t": "at the table $R$"
+      },
+      {
+        "l": "C",
+        "t": "at page 2"
+      },
+      {
+        "l": "D",
+        "t": "at row 5"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Database and table: IS against IX goes together.",
+      "Page 2: $T_2$ wants S, and $T_1$ has IX there. This does not go."
+    ],
+    "concept": "The clash shows where the larger lock is asked for.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "$T_2$ asks for no row lock. The sign on the page stops it before."
+      },
+      {
+        "answer": "B",
+        "why": "At the table $T_2$ only announces with IS."
+      }
+    ],
+    "blocks": [
+      "fig-signs",
+      "ex-page-row"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-04-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$T_1$ holds S on a table and now wants to change one of its rows. Nobody else holds a lock. Which lock does it need on the table?",
+    "options": [
+      {
+        "l": "A",
+        "t": "S is enough"
+      },
+      {
+        "l": "B",
+        "t": "IS"
+      },
+      {
+        "l": "C",
+        "t": "SIX"
+      },
+      {
+        "l": "D",
+        "t": "X is the only possibility"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "For X on a row the table must be locked in IX or stronger.",
+      "S and IX in one hand are SIX."
+    ],
+    "concept": "SIX: read all, change some.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Under S on the table others think that nothing is changed."
+      },
+      {
+        "answer": "D",
+        "why": "X works too, but it would keep out every single reader without need."
+      }
+    ],
+    "blocks": [
+      "rule-modes",
+      "ex-six"
+    ],
+    "source": "nexora"
+  }
+]

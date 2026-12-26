@@ -3452,7 +3452,8 @@
       "pitfalls": [
         "Remembering only that basic 2PL can deadlock — the fixed acquisition order removes that."
       ],
-      "verification": "Same argument as resource ordering for OS deadlock prevention: a total order on resources breaks the circular-wait condition."
+      "verification": "Same argument as resource ordering for OS deadlock prevention: a total order on resources breaks the circular-wait condition.",
+      "shortcut": "Two checks. All locks come before the first unlock: two phases, so serializable. All ask in **one common order** of addresses: no circle, so no deadlock. Option A.\n\n- **Works when:** every transaction uses the same order and X locks from the start.\n- **Fails when:** each one takes its locks in its own order. Then only serializability is left."
     },
     "cse-2016-1-cs-52": {
       "approach": "A digital signature is the digest encrypted with the **sender's private** key; anyone can verify it with the sender's public key.",

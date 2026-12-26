@@ -1,7 +1,7 @@
 {
   "kind": "database",
   "view": "locking/manager",
-  "title": "The same two, with two phases",
+  "title": "Now with two phases",
   "hint": "Now T1 asks for B before it gives A back.",
   "wide": true,
   "data": {

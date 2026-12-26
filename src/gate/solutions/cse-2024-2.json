@@ -2726,7 +2726,7 @@
           "reason": "Two transactions in their growing phases can each hold one item and request the other's, giving a circular wait; basic 2PL does not prevent deadlock."
         }
       ],
-      "shortcut": "Remember the pair of facts: 2PL ⇒ conflict serializable (yes), 2PL ⇒ deadlock-free (no). Statement (C) is the definition and (B) contradicts it.",
+      "shortcut": "Two phases: take locks, then only give back. C is the rule itself. The phases give serializability (A), and nothing in them stops a circle of waiting (D). B describes a lock around each access, which breaks the rule.\n\n- **Works when:** the question means basic 2PL.\n- **Fails when:** it says conservative 2PL. There all locks come first, and D would be false.",
       "pitfalls": [
         "Thinking 2PL prevents deadlocks — that is conservative (static) 2PL, not basic 2PL.",
         "Reading (A) as \"2PL permits all serializable schedules\" — it does not, but every schedule it permits is serializable, which is what (A) says."

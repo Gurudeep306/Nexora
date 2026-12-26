@@ -1,7 +1,7 @@
 {
   "kind": "database",
   "view": "locking/stamps",
-  "title": "A write that nobody would have seen",
+  "title": "A write nobody would see",
   "hint": "Switch between the two rules.",
   "wide": true,
   "data": {

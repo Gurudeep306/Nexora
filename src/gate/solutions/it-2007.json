@@ -4914,7 +4914,8 @@
         "Strict 2PL restricts only exclusive locks; shared locks may be released before commit.",
         "Rigorous 2PL (all locks held to commit) is stricter than what is asked."
       ],
-      "verification": "Checked the lock mode used for each write and the position of each X-unlock relative to commit, in all four options."
+      "verification": "Checked the lock mode used for each write and the position of each X-unlock relative to commit, in all four options.",
+      "shortcut": "Strict 2PL: a write needs X, and an X lock stays until after the commit.\n\n- A writes $B$ with only a shared lock. Out.\n- B locks $A$ with X in S1 and unlocks it before the commit. Out.\n- D unlocks everything before the commit. Out.\n\nC is left.\n\n- **Works when:** you check the lock mode first, then the unlocks above the commit.\n- **Fails when:** you expect a perfect option: as printed, the last two unlocks of S2 in C stand the wrong way round."
     },
     "it-2007-cs-67": {
       "approach": "Use two facts: every FD is also an MVD (X → Y ⇒ X →→ Y), but an MVD never yields an FD. Then check each implication with union/decomposition of FDs.",

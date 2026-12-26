@@ -1,0 +1,5 @@
+{
+  "title": "Concurrency control",
+  "summary": "Many transactions at once without lost money: locks and their two phases, deadlocks, locks on trees, timestamps, validation, many versions, and the isolation levels of SQL.",
+  "flow": true
+}

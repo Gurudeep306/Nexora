@@ -30,7 +30,7 @@ add("phases", "locking/phases", "The locks of one transaction", "Compare the fou
     dict(name="Strict", run="s1(A) r1(A) x1(B) u1(A) w1(B) c1 u1(B)"),
     dict(name="Rigorous", run="s1(A) r1(A) x1(B) w1(B) c1 u1(A) u1(B)"),
 ])
-add("keep", "locking/manager", "The same two, with two phases", "Now T1 asks for B before it gives A back.", wide=True, run=SUM, protocol=["each", "basic"], fine=True, show=["order"])
+add("keep", "locking/manager", "Now with two phases", "Now T1 asks for B before it gives A back.", wide=True, run=SUM, protocol=["each", "basic"], fine=True, show=["order"])
 add("rule", "locking/ask-family", "Your turn: which rules does it keep?", run="s1(A) r1(A) x1(B) w1(B) u1(A) c1 u1(B)", ask="Read the program of T1 from top to bottom. Which of the three rules does it keep?")
 add("ex-twice", "locking/phases", "Two short visits", runs=[dict(name="T1", run="s1(A) r1(A) u1(A) x1(A) w1(A) u1(A) c1")])
 add("ex-reader", "locking/phases", "A transaction that only reads", runs=[dict(name="T1", run="s1(A) r1(A) s1(B) u1(A) r1(B) u1(B) c1")])
@@ -41,15 +41,15 @@ add("ex-standstill", "locking/manager", "Two phases, and nobody moves", run=CROS
 add("ex-both-upgrade", "locking/manager", "Both want to write what both have read", run="r1(A) r2(A) w1(A) w2(A) c1 c2", protocol="rigorous", upgrade=True)
 
 # ── deadlocks ───────────────────────────────────────────────────────────────
-add("circle", "locking/manager", "Two payments the other way round", "Choose “Find it, roll one back”.", wide=True, run=CROSS, protocol="rigorous", cure=["none", "youngest"], show=["locks", "waits"])
+add("circle", "locking/manager", "Two payments, two directions", "Choose “Find it, roll one back”.", wide=True, run=CROSS, protocol="rigorous", cure=["none", "youngest"], show=["locks", "waits"])
 add("graph", "locking/ask-stuck", "Your turn: who is in the deadlock?", waits=[["T1", "T2"], ["T2", "T3"], ["T3", "T4"], ["T4", "T2"], ["T5", "T1"]], ask="Five transactions wait. Which of them form the deadlock?", options=["T2, T3, T4", "T1, T2, T3, T4", "T1, T2, T3, T4, T5", "nobody"])
 add("ex-three", "locking/manager", "A circle of three", wide=True, run="w1(A) w2(B) w3(C) w1(B) w2(C) w3(A) c1 c2 c3", protocol="rigorous", show=["waits"])
 add("ex-chain", "locking/manager", "A long queue is no circle", wide=True, run="w1(A) w2(B) w2(A) w3(B) c1 c2 c3", protocol="rigorous", show=["waits"])
 add("old", "locking/old", "Old meets young", "Try all four cases.", wide=True, old=2, young=7)
-add("cures", "locking/manager", "Two rules against the same circle", "Who is rolled back, and at which moment?", wide=True, run=CROSS, protocol="rigorous", cure=["wait-die", "wound-wait"])
+add("cures", "locking/manager", "Two rules against a circle", "Who is rolled back, and at which moment?", wide=True, run=CROSS, protocol="rigorous", cure=["wait-die", "wound-wait"])
 add("ex-die", "locking/manager", "The younger one asks: wait-die", run="w1(A) w2(A) c1 c2", protocol="rigorous", cure="wait-die")
 add("ex-wound", "locking/manager", "The older one asks: wound-wait", run="w2(A) w1(A) c1 c2", protocol="rigorous", cure="wound-wait")
-add("ladder", "locking/manager", "The same items in a fixed order", "Switch the order and play it again.", wide=True, run="w1(B) w2(A) w1(A) w2(B) c1 c2", protocol="rigorous", sorted=True, show=["locks", "waits"])
+add("ladder", "locking/manager", "Items in a fixed order", "Switch the order and play it again.", wide=True, run="w1(B) w2(A) w1(A) w2(B) c1 c2", protocol="rigorous", sorted=True, show=["locks", "waits"])
 add("ex-ladder", "locking/manager", "Three on one ladder", wide=True, run="w1(A) w2(B) w3(C) w1(B) w2(C) w3(D) c1 c2 c3", protocol="rigorous", show=["waits"])
 add("ex-off-order", "locking/manager", "One of them does not keep the order", run="w1(A) w2(C) w1(B) w2(A) w1(C) c1 c2", protocol="rigorous", show=["waits"])
 
@@ -66,7 +66,7 @@ add("ex-six", "locking/tree", "Read all, change some", wide=True, tree=TREE, nam
 
 # ── timestamp-ordering ──────────────────────────────────────────────────────
 add("stamps", "locking/stamps", "Who comes too late?", "Look at the two stamps of the item before each step.", wide=True, run="r1(A) r2(B) w2(A) r3(A) w1(B) c2 c3")
-add("thomas", "locking/stamps", "A write that nobody would have seen", "Switch between the two rules.", wide=True, run="r1(A) w2(A) w1(A) c1 c2", thomas="choose")
+add("thomas", "locking/stamps", "A write nobody would see", "Switch between the two rules.", wide=True, run="r1(A) w2(A) w1(A) c1 c2", thomas="choose")
 add("late", "locking/ask-late", "Your turn: who is rolled back?", run="r2(A) w3(B) w1(A) r2(B) w3(A)", ask="Basic timestamp ordering, the number is the stamp. Who is rolled back?", options=["T1", "T2", "T1, T2", "nobody"])
 add("ex-read-late", "locking/stamps", "A read that comes too late", run="w2(A) r1(A) c2")
 add("ex-other-stamps", "locking/stamps", "The number is not the stamp", run="r1(A) w2(A) r3(A)", ts=dict(T1=30, T2=20, T3=10))
@@ -87,7 +87,7 @@ add("ex-failed-one", "locking/validation", "A failed one does not count", wide=T
     dict(t="T1", start=0, check=3, end=4, reads=["A"], writes=["A"]), dict(t="T2", start=1, check=5, end=6, reads=["A"], writes=["B"]), dict(t="T3", start=2, check=8, end=9, reads=["B"], writes=["C"])])
 
 # ── mvcc ────────────────────────────────────────────────────────────────────
-add("versions", "locking/snap", "A reader and a writer, side by side", "The upright line is the moment at which the transaction began.", wide=True, run="r1(A) w2(A) c2 r3(A) r1(A) c3 c1", start=dict(A=5), writes=dict(w2A=8))
+add("versions", "locking/snap", "Reader beside writer", "The upright line is the moment at which the transaction began.", wide=True, run="r1(A) w2(A) c2 r3(A) r1(A) c3 c1", start=dict(A=5), writes=dict(w2A=8))
 add("wins", "locking/snap", "Two writers of one item", "Who commits first?", wide=True, run="r1(A) r2(A) w1(A) w2(A) c1 c2", start=dict(A=5), writes=dict(w1A=6, w2A=7))
 add("seen", "locking/ask-seen", "Your turn: which version?", run="r2(B) w1(A) c1 w3(A) r2(A)", start=dict(A=10, B=1), writes=dict(w1A=20, w3A=30), ask="Snapshot isolation. A was 10 at the beginning. What does T2 read in the last line?", options=["10", "20", "30"])
 add("ex-between", "locking/snap", "Written, but not committed", run="w1(A) r2(A) c1 r3(A) c2 c3", start=dict(A=5), writes=dict(w1A=9))

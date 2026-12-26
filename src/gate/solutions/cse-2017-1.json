@@ -3125,7 +3125,8 @@
           "reason": "It is both deadlock-free and starvation-free."
         }
       ],
-      "verification": "Matches the standard wound-wait properties (and the official key A)."
+      "verification": "Matches the standard wound-wait properties (and the official key A).",
+      "shortcut": "Who asks is $T_2$, who holds is $T_1$. The older asker kills the holder, the younger asker waits: **wound-wait**. All waiting goes from young to old, so no circle. The timestamp is kept, so everyone becomes the oldest one day: no starvation. Option A.\n\n- **Works when:** a killed transaction keeps its timestamp.\n- **Fails when:** it gets a new one. Then it can starve, and B would be right."
     },
     "cse-2017-1-cs-43": {
       "approach": "The grammar only allows a sequence of if-then-else statements (no nesting: then/else parts are expressions). Each independent 2-way branch doubles the number of paths.",

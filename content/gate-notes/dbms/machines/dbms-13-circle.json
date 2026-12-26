@@ -1,7 +1,7 @@
 {
   "kind": "database",
   "view": "locking/manager",
-  "title": "Two payments the other way round",
+  "title": "Two payments, two directions",
   "hint": "Choose “Find it, roll one back”.",
   "wide": true,
   "data": {

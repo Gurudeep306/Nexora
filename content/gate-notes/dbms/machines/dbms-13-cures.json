@@ -1,7 +1,7 @@
 {
   "kind": "database",
   "view": "locking/manager",
-  "title": "Two rules against the same circle",
+  "title": "Two rules against a circle",
   "hint": "Who is rolled back, and at which moment?",
   "wide": true,
   "data": {
