@@ -2165,11 +2165,11 @@
     1756,
     344
    ],
-   "lessons": 31,
-   "pyqs": 49,
-   "written": 6,
+   "lessons": 38,
+   "pyqs": 79,
+   "written": 7,
    "size": {
-    "w": 1074,
+    "w": 1348,
     "h": 350
    },
    "links": [
@@ -2191,6 +2191,10 @@
     ],
     [
      "11-query-processing",
+     "12-transactions"
+    ],
+    [
+     "12-transactions",
      "14-recovery"
     ]
    ],
@@ -2441,6 +2445,84 @@
      ]
     },
     {
+     "id": "12-transactions",
+     "title": "Transactions and schedules",
+     "written": true,
+     "lessons": [
+      {
+       "id": "acid",
+       "title": "Transactions and ACID",
+       "href": "/courses/dbms/acid",
+       "minutes": 30,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "anomalies",
+       "title": "What goes wrong when transactions mix",
+       "href": "/courses/dbms/anomalies",
+       "minutes": 28,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "conflicts",
+       "title": "Schedules and conflicts",
+       "href": "/courses/dbms/conflicts",
+       "minutes": 28,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "conflict-serializability",
+       "title": "The precedence graph",
+       "href": "/courses/dbms/conflict-serializability",
+       "minutes": 38,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 13
+      },
+      {
+       "id": "counting-schedules",
+       "title": "Counting schedules",
+       "href": "/courses/dbms/counting-schedules",
+       "minutes": 26,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "view-serializability",
+       "title": "View serializability",
+       "href": "/courses/dbms/view-serializability",
+       "minutes": 26
+      },
+      {
+       "id": "recoverability",
+       "title": "Recoverable, cascadeless, strict",
+       "href": "/courses/dbms/recoverability",
+       "minutes": 34,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 6
+      }
+     ],
+     "zone": 4,
+     "at": [
+      948,
+      65
+     ]
+    },
+    {
      "id": "14-recovery",
      "title": "Recovery",
      "written": true,
@@ -2486,7 +2568,7 @@
      ],
      "zone": 4,
      "at": [
-      948,
+      1222,
       65
      ]
     },
