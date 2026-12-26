@@ -3,7 +3,7 @@ import math
 
 from _figs12 import FIGS
 from _lib_run import run, serial_ends
-from _lib_schedule import conflicts, is_serial, mixes, orders, parse, reach
+from _lib_schedule import conflicts, is_serial, mixes, orders, parse, reach, view_orders
 
 FIGS.check()
 
@@ -68,6 +68,17 @@ assert count("riffle") == (3, 2) and count("ways-small")[0] == math.comb(4, 2) =
 assert count("walls") == (20, 8)
 one, two = map(parse, FIGS["walls"]["programs"])
 assert [sum(orders(m) == [o] for m in mixes(one, two)) for o in ("12", "21")] == [4, 4]
+
+
+# ── view-serializability ────────────────────────────────────────────────────
+blind_run = FIGS["blind-run"]["runs"][0]["script"]
+end = run(blind_run, FIGS["blind-run"]["start"])
+assert end == {"X": 90} and not orders(parse(blind_run)) and "123" in view_orders(parse(blind_run))
+assert view_orders(parse("r2(X) w1(X) r3(X) w3(Y) w2(Y)")) == []
+assert [view_orders(parse(c["schedule"])) for c in FIGS["same-view"]["cases"]] == [["12"], []]
+assert [view_orders(parse(c["schedule"])) for c in FIGS["circle"]["cases"]] == [["123"], []]
+s = parse(FIGS["kind"]["schedule"])
+assert view_orders(s) and not orders(s)
 
 
 print("chapter 12: figures and open examples agree with the definitions")

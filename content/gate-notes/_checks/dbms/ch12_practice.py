@@ -3,7 +3,7 @@ import itertools
 import re
 
 from _lib_run import run, serial_ends
-from _lib_schedule import cascadeless, conflict, conflicts, is_serial, mixes, orders, parse, reach, reads_from
+from _lib_schedule import cascadeless, conflict, conflicts, is_serial, mixes, orders, parse, reach, reads_from, view_orders
 from _practice import BANK, all_answered, answer, choices
 
 # ── acid ────────────────────────────────────────────────────────────────────
@@ -94,5 +94,18 @@ answer("nx-dbms-12-05-q03", right("r1(X) w1(X) r1(Z)", "r2(X) w2(X)"))
 answer("nx-dbms-12-05-q04", right("r1(A) w1(A) r1(B) w1(B)", "r2(C) r2(B) w2(B)"))
 assert not orders(parse("r1(X) w2(X) w1(X) r2(X)"))
 answer("nx-dbms-12-05-q05", choices(A=True, B=False, C=False, D=True))
+
+# ── view-serializability ────────────────────────────────────────────────────
+fit = view_orders(parse("w1(X) r2(X) w2(X) r3(X)"))
+answer("nx-dbms-12-06-q01", next(o["l"] for o in BANK["nx-dbms-12-06-q01"]["options"] if "".join(re.findall(r"\d", o["t"])) in fit))
+s = parse("r1(X) w2(X) w3(X) w4(X)")
+answer("nx-dbms-12-06-q02", len(view_orders(s)))
+assert len(orders(s)) == 1
+s = parse("r1(X) w2(X) w1(X)")
+assert not orders(s) and not view_orders(s)
+answer("nx-dbms-12-06-q03", "D")
+assert view_orders(parse("r1(X) w2(X) w1(X) w3(X)")) and not orders(parse("r1(X) w2(X) w1(X) w3(X)"))
+answer("nx-dbms-12-06-q04", choices(A=True, B=False, C=True, D=True))  # A, C and D: proved on random schedules in ch12_tricks.py
+answer("nx-dbms-12-06-q05", sum(bool(view_orders((*m, ("3", "w", "X")))) for m in mixes(parse("r1(X) w1(X)"), parse("w2(X)"))))
 
 all_answered("nx-dbms-12-")

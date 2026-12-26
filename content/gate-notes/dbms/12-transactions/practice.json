@@ -1042,5 +1042,211 @@
       "ex-late-item"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-06-q01",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$S = w_1(X)\\; r_2(X)\\; w_2(X)\\; r_3(X)$. To which serial order is $S$ view equivalent?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$T_1, T_3, T_2$"
+      },
+      {
+        "l": "B",
+        "t": "$T_1, T_2, T_3$"
+      },
+      {
+        "l": "C",
+        "t": "$T_3, T_1, T_2$"
+      },
+      {
+        "l": "D",
+        "t": "to none"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Look back from each read: $T_2$ reads from $T_1$, and $T_3$ reads from $T_2$.",
+      "The final write of $X$ belongs to $T_2$.",
+      "Only $T_1, T_2, T_3$ gives the same.",
+      "With $T_1, T_3, T_2$, $T_3$ would read from $T_1$."
+    ],
+    "concept": "Every read must get its value from the same write.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Here $T_3$ would read the value of $T_1$, not of $T_2$."
+      },
+      {
+        "answer": "D",
+        "why": "$S$ is itself the serial order $T_1, T_2, T_3$."
+      }
+    ],
+    "blocks": [
+      "rule-view",
+      "trick-look-back"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-06-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "To how many serial orders is $r_1(X)\\; w_2(X)\\; w_3(X)\\; w_4(X)$ view equivalent?",
+    "answer": 2,
+    "solution": [
+      "$T_1$ gets the first value, so it stands before all writers: first place.",
+      "The final write belongs to $T_4$: last place.",
+      "Nobody reads the values of $T_2$ and $T_3$, so these two may stand either way.",
+      "2 orders. Only one of them is conflict equivalent."
+    ],
+    "concept": "Covered writes that nobody reads have no fixed order.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "This is the number of conflict equivalent orders. The order of $T_2$ and $T_3$ cannot be seen."
+      },
+      {
+        "answer": 6,
+        "why": "$T_4$ must stay last, because its value stays."
+      }
+    ],
+    "blocks": [
+      "trick-fix-ends",
+      "ex-circle"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-06-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "What is true for $S = r_1(X)\\; w_2(X)\\; w_1(X)$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It is conflict serializable and view serializable."
+      },
+      {
+        "l": "B",
+        "t": "It is conflict serializable, but not view serializable."
+      },
+      {
+        "l": "C",
+        "t": "It is view serializable, but not conflict serializable."
+      },
+      {
+        "l": "D",
+        "t": "It is neither of the two."
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "$w_2(X)$ stands between two steps of $T_1$: a circle, so A and B are out.",
+      "There is a blind write, $w_2(X)$, so the view must be checked.",
+      "$T_1$ gets the first value: $T_1$ before $T_2$. The final write belongs to $T_1$: $T_1$ after $T_2$.",
+      "No order fits, so it is neither."
+    ],
+    "concept": "A blind write makes a harmless circle possible, not certain.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "This would need a third transaction whose write covers the other two."
+      },
+      {
+        "answer": "B",
+        "why": "That does not exist: conflict serializable is always view serializable."
+      }
+    ],
+    "blocks": [
+      "trick-blind",
+      "ex-circle"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-06-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Every conflict serializable schedule is view serializable."
+      },
+      {
+        "l": "B",
+        "t": "Every view serializable schedule is conflict serializable."
+      },
+      {
+        "l": "C",
+        "t": "If every transaction reads an item before it writes it, the two properties are the same."
+      },
+      {
+        "l": "D",
+        "t": "A schedule that is view but not conflict serializable has a blind write."
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A is true: swaps without a conflict change nothing that can be seen.",
+      "B is false: $r_1(X)\\; w_2(X)\\; w_1(X)\\; w_3(X)$ is the counterexample.",
+      "C is true: without blind writes the view fixes the order of all conflicts.",
+      "D is true: it says the same as C from the other side."
+    ],
+    "concept": "Conflict serializable lies inside view serializable, and blind writes fill the gap.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "C and D say the same thing in two ways, and both hold."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "The other direction fails when a blind write covers a circle."
+      }
+    ],
+    "blocks": [
+      "rule-inside",
+      "trick-blind"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-06-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$T_1$: $r_1(X)\\; w_1(X)$ and $T_2$: $w_2(X)$ are mixed in any way. After them, $T_3$: $w_3(X)$ runs. How many of the 3 schedules are view serializable?",
+    "answer": 3,
+    "solution": [
+      "$w_2$ before $r_1$: the serial order $T_2, T_1, T_3$.",
+      "$w_2$ after $w_1$: the serial order $T_1, T_2, T_3$.",
+      "$w_2$ between $r_1$ and $w_1$: a circle, but $T_1$ got the first value, and $w_3$ covers the rest. View equivalent to $T_1, T_2, T_3$.",
+      "All 3."
+    ],
+    "concept": "A last blind write hides the order of the writes before it.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "This counts the conflict serializable ones. The third schedule is still view serializable."
+      }
+    ],
+    "blocks": [
+      "ex-circle",
+      "trick-covered"
+    ],
+    "source": "nexora"
   }
 ]

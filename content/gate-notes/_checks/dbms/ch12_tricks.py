@@ -6,6 +6,7 @@ import re
 
 from _figs12 import FIGS
 from _lib_run import run, serial_ends
+from _lib_schedule import run as marks
 from _lib_schedule import at, conflict, conflicts, is_serial, mixes, names, orders, parse, program, reach, serial, view_orders, write
 from _tricks import finish, proves
 from college import ROWS
@@ -437,6 +438,75 @@ def right_ways():
     assert (one_way(a, b, "12"), one_way(a, b, "21")) == (1, 53)
     assert [math.comb(1 + i, i) * math.comb(4 - i + 2, 2) for i in range(3)] == [15, 20, 18]
     key("cse-2017-2-cs-44", 54)
+
+
+# ───────────────────────────────────────────────────────── 6  view-serializability
+def same_view(s, o):
+    (a, fa), (b, fb) = marks(s), marks(o)
+    return sorted(a) == sorted(b) and fa == fb
+
+
+def blind(s):
+    """Writes of a transaction that has not read the item before."""
+    return [i for i, (t, act, x) in enumerate(s) if act == "w" and (t, "r", x) not in s[:i]]
+
+
+def looking_back(s):
+    """(reader, item, writer or None): from each read back to the nearest write whose transaction has not aborted by then."""
+    out = []
+    for i, (t, act, x) in enumerate(s):
+        if act == "r":
+            out.append((t, x, next((o[0] for o in reversed(s[:i]) if o[1] == "w" and o[2] == x and at(s, o[0], "a") > i), None)))
+    return out
+
+
+@proves("trick-look-back", "trick-fix-ends", "ex-initial", "ex-last", "ex-two-mixes")
+def the_view():
+    """The nearest write gives the value; first reads and final writes strike orders, but a middle read can still spoil what is left."""
+    wrong = 0
+    for s in some(250):
+        seen = [(t, x, None if m is None else m[0]) for ((t, _), x, m) in marks(s)[0]]
+        assert sorted(looking_back(s), key=str) == sorted(seen, key=str)
+        final = {x: m[0] for x, m in marks(s)[1].items()}
+        first = [(t, x) for t, x, w in looking_back(s) if w is None]
+        writers = {(o[0], o[2]) for o in s if o[1] == "w"}
+        fits = ["".join(o) for o in itertools.permutations(names(s))
+                if all(o.index(t) < o.index(w) for t, x in first for w, y in writers if y == x and w != t)
+                and all(o.index(w) <= o.index(final[x]) for w, x in writers)]
+        assert set(view_orders(s)) <= set(fits)
+        wrong += set(fits) != set(view_orders(s))
+    assert wrong
+    assert looking_back(parse("w1(X) w2(X) a2 r3(X)"))[0] == ("3", "X", "1") and looking_back(parse("w1(X) w2(X) r3(X)"))[0][2] == "2"
+    assert view_orders(parse(FIGS["ex-initial"]["cases"][0]["schedule"])) == ["12"]
+    assert view_orders(parse(FIGS["ex-last"]["cases"][0]["schedule"])) == []
+    a, b = parse("w1(X) r2(X) w2(Y) w1(Y) w3(Y)"), parse("w1(X) r2(X) w1(Y) w2(Y) w3(Y)")
+    assert same_view(a, b) and b not in reach(a)
+
+
+@proves("trick-blind", "trick-covered", "ex-no-blind", "ex-covered", "ex-late-read")
+def the_gap():
+    """Conflict lies inside view; without blind writes they are the same; two covered neighbours can be swapped."""
+    kinds = set()
+    for s in some(500, steps=3, items="XY"):
+        c, v = orders(s), view_orders(s)
+        assert set(c) <= set(v)
+        if not blind(s):
+            assert c == v
+        elif not c:
+            kinds.add(bool(v))
+        for i, (a, b) in enumerate(zip(s, s[1:])):
+            if a[1] == b[1] == "w" and a[2] == b[2] and a[0] != b[0]:
+                later = [o for o in s[i + 2:] if o[2] == a[2]]
+                swapped = s[:i] + (b, a) + s[i + 2:]
+                assert same_view(s, swapped) == bool(later and later[0][1] == "w")
+    assert kinds == {True, False}
+    assert not view_orders(parse("r1(X) w2(X) w1(X)")) and is_serial(parse("r1(X) w1(X) w2(X) w3(X)"))
+    for fig, right in (("ex-no-blind", []), ("ex-covered", ["213"]), ("ex-late-read", ["123"])):
+        s = parse(FIGS[fig]["cases"][0]["schedule"])
+        assert view_orders(s) == right and not orders(s), fig
+    assert not blind(parse(FIGS["ex-no-blind"]["cases"][0]["schedule"]))
+    # Swapping the covered pair of ex-covered leaves a schedule that swaps turn into T2, T1, T3.
+    assert "213" in orders(parse("r2(X) w1(X) w2(Y) w1(Y) w3(X) w3(Y)"))
 
 
 if __name__ == "__main__":
