@@ -1,5 +1,6 @@
 /* PostgreSQL in a thread of its own: a query that never ends can be stopped by ending the thread (client.ts). */
 import { PGlite } from '@electric-sql/pglite'
+import { answer, type Asked } from './fill.ts'
 import type { Problem } from './judge.ts'
 import { Lab } from './lab.ts'
 
@@ -9,6 +10,7 @@ export type Job =
   | { op: 'tables' }
   | { op: 'trace'; sql: string }
   | { op: 'check'; problem: Problem; data: string; sql: string }
+  | { op: 'answer'; asked: Asked; data: string }
 
 const lab = PGlite.create().then((pg) => new Lab(pg))
 const post = (m: unknown) => (self as unknown as { postMessage: (m: unknown) => void }).postMessage(m)
@@ -23,6 +25,7 @@ async function work(j: Job): Promise<unknown> {
   if (j.op === 'run') return l.run(j.sql)
   if (j.op === 'tables') return l.tables()
   if (j.op === 'trace') return l.trace(j.sql)
+  if (j.op === 'answer') return answer(l, j.asked, () => j.data)
   return l.check(j.problem, j.data, j.sql)
 }
 

@@ -215,6 +215,7 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
     <>
       {notesId && <DropdownMenuItem onClick={() => go('questions')}>Search questions</DropdownMenuItem>}
       {hasPyq && <DropdownMenuItem onClick={() => navigate(`/gate/practice?subject=${encodeURIComponent(cluster!.gate!.pyq!)}`)}>Past GATE questions</DropdownMenuItem>}
+      {(subject === 'sql' || subject === 'dbms') && <DropdownMenuItem onClick={() => navigate('/learn/sql')}>SQL editor</DropdownMenuItem>}
       {isDsa && <DropdownMenuItem onClick={() => navigate('/problems')}>Practice problems</DropdownMenuItem>}
       <DropdownMenuItem onClick={() => (offered.map ? go('map') : navigate('/courses?view=map'))}>Show map</DropdownMenuItem>
       <DropdownMenuItem onClick={() => go('plan')}>Today's plan</DropdownMenuItem>

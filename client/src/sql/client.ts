@@ -5,6 +5,7 @@
   query that takes too long is stopped by ending the thread it runs in.
 */
 import { statements } from './lens/tokens.ts'
+import type { Answered, Asked } from './fill.ts'
 import type { Problem, Verdict } from './judge.ts'
 import type { Ran, TableInfo } from './lab.ts'
 import type { Trace } from './lens/trace.ts'
@@ -127,6 +128,14 @@ export class Bench {
     return this.past.length > 0
   }
 }
+
+/** The answers a figure file needs, for /viz-lab: a lesson's figures come with theirs from the notes build. */
+export const answerFigure = (asked: Asked, data: string) =>
+  queue(async () => {
+    await start()
+    owner = undefined
+    return ask<Partial<Answered>>({ op: 'answer', asked, data }, LIMIT * 2)
+  })
 
 /** Fetches PostgreSQL before it is needed: when somebody begins to write. */
 export const warm = () => void start().catch(() => undefined)

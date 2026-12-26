@@ -72,3 +72,10 @@ test('a category with too few folded examples is caught', async () => {
   const said = lessonProblems('---\nid: x\n---\n\nHello.\n\n## A category\n\n**Spot it:** this.\n\n:::pyq{id="a" view="row" title="A"}\n:::\n', { practice: [], years: { a: 2020 }, shortcuts: { a: '' } }).join('\n');
   assert.ok(said.includes('0 folded examples; a category has at least 3'));
 });
+
+test('the SQL course is held to it too, with problems to solve in every lesson', async () => {
+  const { checkCourse } = await load();
+  const rows = checkCourse(undefined, '', 'sql');
+  assert.ok(rows.length);
+  for (const r of rows) assert.deepEqual(r.problems, [], r.lesson);
+});
