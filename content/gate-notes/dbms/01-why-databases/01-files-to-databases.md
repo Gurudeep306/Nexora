@@ -72,9 +72,9 @@ storekeeper goes in. The store room is the database. The storekeeper is the DBMS
 :::
 
 :::world{#world}
-- **Your phone:** Most apps keep their data in SQLite, a DBMS that is a small library inside the app.
+- **Your phone:** Many apps keep their data in SQLite, a DBMS that is a small library inside the app.
 - **A flight to the moon:** IBM built its hierarchical database IMS in the 1960s for the parts list of the Apollo programme. Banks still run it.
-- **1970:** Edgar Codd at IBM published the idea of storing data as tables. The relational model of this course is his paper.
+- **1970:** Edgar Codd at IBM published the idea of storing data as tables. The relational model of this course goes back to that paper.
 - **Trees today:** Folders on a disk, web pages and JSON files are trees. They have the same trouble with things that belong in two places.
 :::
 
