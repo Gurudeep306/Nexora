@@ -1,0 +1,9 @@
+{
+  "kind": "database",
+  "view": "storage/values",
+  "title": "Ten digits",
+  "data": {
+    "digits": 10,
+    "signed": false
+  }
+}

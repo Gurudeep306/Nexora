@@ -1,0 +1,34 @@
+{
+  "kind": "database",
+  "view": "storage/record",
+  "title": "One row as bytes",
+  "hint": "Switch to the other form and compare the last step.",
+  "wide": true,
+  "data": {
+    "mark": 2,
+    "cols": [
+      {
+        "name": "roll",
+        "max": 4
+      },
+      {
+        "name": "name",
+        "max": 40,
+        "used": 4
+      },
+      {
+        "name": "dept",
+        "max": 2
+      },
+      {
+        "name": "year",
+        "max": 1
+      },
+      {
+        "name": "email",
+        "max": 33,
+        "used": 15
+      }
+    ]
+  }
+}

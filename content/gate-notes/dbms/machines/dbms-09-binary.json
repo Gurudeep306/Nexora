@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "view": "storage/binary",
+  "title": "Searching a sorted file",
+  "hint": "Type a key that is not there, for example 50.",
+  "data": {
+    "blocks": 12,
+    "per": 3,
+    "step": 3,
+    "key": 96
+  }
+}

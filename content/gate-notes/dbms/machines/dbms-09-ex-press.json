@@ -1,0 +1,21 @@
+{
+  "kind": "database",
+  "view": "storage/slotted",
+  "title": "Two holes become one",
+  "data": {
+    "ops": [
+      "+A 60",
+      "+B 60",
+      "+C 60",
+      "+D 60",
+      "-0",
+      "-2",
+      "+E 90",
+      "press",
+      "+E 90"
+    ],
+    "size": 320,
+    "head": 24,
+    "slot": 8
+  }
+}

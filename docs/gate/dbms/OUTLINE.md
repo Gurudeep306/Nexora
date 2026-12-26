@@ -29,7 +29,7 @@ or used twice.
 | 6 | SQL | the subject `sql` | SQL course | its own | its own | 53 there | |
 | 7 | Functional dependencies | `07-functional-dependencies` | C | 7 | 14 | 22 | 9 |
 | 8 | Normal forms | `08-normal-forms` | C | 9 | 21 | 40 | 10 |
-| 9 | Storage and files | `09-storage` | D | 4 | 7 | 2 | 1 |
+| 9 | Storage and files | `09-storage` | D | 4 | 8 | 2 | 1 |
 | 10 | Indexes | `10-indexing` | D | 10 | 27 | 47 | 10 |
 | 11 | Query processing | `11-query-processing` | E | 6 | 9 | 7 | 1 |
 | 12 | Transactions and schedules | `12-transactions` | F | 7 | 15 | 30 | 14 |
@@ -38,7 +38,7 @@ or used twice.
 | 15 | Beyond one relational server | `15-beyond-relational` | E | 4 | 7 | 0 | 0 |
 | 16 | The whole database at work | `16-whole-database` | Base | 1 | 1 | 0 | 0 |
 | 17 | Revision | `17-revision` | Base | 3 | 0 | 0 | 0 |
-| | **Total here** | | | **91** | **182** | **236** | **69** |
+| | **Total here** | | | **91** | **183** | **236** | **69** |
 
 ## Chapter 1: What a database is for
 
@@ -724,6 +724,7 @@ The chapters of the SQL course stand here in the list of lessons and open the sa
 | Category | The animation | PYQs |
 |---|---|---|
 | Hit or miss? | Pages walk into a few frames; pin counts and dirty marks decide who may leave | — |
+| A scan that is one page too long | A loop reads four pages through three frames: LRU always throws out the page needed next, MRU keeps most of them | — |
 
 ## Chapter 10: Indexes
 

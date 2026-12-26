@@ -1,0 +1,132 @@
+{
+  "kind": "database",
+  "view": "story/tell",
+  "title": "Asha asks for her result",
+  "hint": "Which step takes long?",
+  "wide": true,
+  "data": {
+    "nodes": [
+      {
+        "id": "asha",
+        "part": "person",
+        "name": "Asha",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "prog",
+        "part": "server",
+        "name": "Database",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "mem",
+        "part": "file",
+        "name": "Memory",
+        "at": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "disk",
+        "part": "database",
+        "name": "Disk",
+        "at": [
+          3,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "asha",
+        "b": "prog"
+      },
+      {
+        "a": "prog",
+        "b": "mem"
+      },
+      {
+        "a": "mem",
+        "b": "disk"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Asha opens the page",
+        "why": "The database must show row 1 of the student table. It can only read what stands in memory.",
+        "packets": [
+          {
+            "id": "q",
+            "at": "prog",
+            "name": "row 1?",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "Memory does not have it",
+        "why": "The look into memory takes 100 nanoseconds. The row is not there, so there is one more way to go.",
+        "packets": [
+          {
+            "id": "q",
+            "at": "mem",
+            "name": "row 1?",
+            "tone": "now"
+          }
+        ],
+        "result": "100 ns"
+      },
+      {
+        "title": "The disk is asked",
+        "why": "A disk is a machine with moving parts. It needs about 13 milliseconds. That is 1,30,000 looks into memory.",
+        "packets": [
+          {
+            "id": "q",
+            "at": "disk",
+            "name": "row 1?",
+            "tone": "now"
+          }
+        ],
+        "result": "13 ms"
+      },
+      {
+        "title": "A whole block comes",
+        "why": "The disk sends 4096 bytes: the row of Asha and those of 19 other students. All of them stay in memory now.",
+        "packets": [
+          {
+            "id": "b",
+            "at": "mem",
+            "via": [
+              "disk"
+            ],
+            "name": "20 rows",
+            "tone": "now"
+          }
+        ],
+        "notes": {
+          "mem": "block 1"
+        }
+      },
+      {
+        "title": "Ravi asks next",
+        "why": "His row came with the same block. This time the disk is not needed at all.",
+        "packets": [
+          {
+            "id": "r",
+            "at": "mem",
+            "name": "row 2?",
+            "tone": "now"
+          }
+        ],
+        "result": "100 ns"
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "storage/buffer",
+  "title": "Pinned and dirty pages",
+  "hint": "* means changed, ! means still in use, ~ means given back.",
+  "data": {
+    "asks": "A! B* C D ~A E",
+    "frames": 3,
+    "policy": "LRU"
+  }
+}

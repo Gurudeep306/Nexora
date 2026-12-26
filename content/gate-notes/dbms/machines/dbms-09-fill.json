@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "storage/fill",
+  "title": "Records drop into a block",
+  "hint": "Try 260, then let the record be cut.",
+  "data": {
+    "block": 1024,
+    "record": 240,
+    "n": 1000
+  }
+}
