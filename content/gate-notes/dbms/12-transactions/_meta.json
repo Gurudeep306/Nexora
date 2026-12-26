@@ -1,0 +1,5 @@
+{
+  "title": "Transactions and schedules",
+  "summary": "Many programs change the same data at the same moment: what may go wrong, which mixes are right, and what a failure costs.",
+  "flow": true
+}

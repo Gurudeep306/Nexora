@@ -574,7 +574,8 @@
           "reason": "Durability is about surviving crashes after commit."
         }
       ],
-      "verification": "Standard textbook (Silberschatz) example: the sum-preservation requirement of the funds transfer is labelled the consistency requirement."
+      "verification": "Standard textbook (Silberschatz) example: the sum-preservation requirement of the funds transfer is labelled the consistency requirement.",
+      "shortcut": "Find the word that names the danger. “Constraint” and “sum should remain constant” name a rule about the data: consistency.\n\n- **Works when:** the sentence states a rule that must hold before and after.\n- **Fails when:** the story is about a transfer that stopped half-way. The sum is then wrong too, but the promise that was broken first is atomicity."
     },
     "cse-2015-2-cs-2": {
       "approach": "$Q_1 \\le_p$ 3-SAT puts $Q_1$ in NP (3-SAT ∈ NP). 3-SAT $\\le_p Q_2$ makes $Q_2$ NP-hard (3-SAT is NP-complete).",

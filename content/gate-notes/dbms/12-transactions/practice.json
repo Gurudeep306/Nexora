@@ -1,0 +1,262 @@
+[
+  {
+    "id": "nx-dbms-12-01-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A booking program takes 800 rupees from an account and then writes a ticket. The system crashes after the first of the two writes. After the restart, the 800 rupees are back in the account and there is no ticket. Which property did the system show here?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Durability"
+      },
+      {
+        "l": "B",
+        "t": "Atomicity"
+      },
+      {
+        "l": "C",
+        "t": "Isolation"
+      },
+      {
+        "l": "D",
+        "t": "None: the ticket is lost"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The transaction was cut off before its commit.",
+      "Its one finished write was taken back, so nothing of it is left.",
+      "All or nothing: this is atomicity."
+    ],
+    "concept": "A crash before the commit is a matter of atomicity.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Durability keeps what was committed. This transaction never committed."
+      },
+      {
+        "answer": "C",
+        "why": "Nobody else was running, so nobody had to be kept away."
+      }
+    ],
+    "blocks": [
+      "rule-acid",
+      "trick-told-done"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-01-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of these statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "If every transaction is correct when it runs alone, then atomicity and isolation keep the database consistent."
+      },
+      {
+        "l": "B",
+        "t": "Durability means that at the commit all changed table pages have reached the disk."
+      },
+      {
+        "l": "C",
+        "t": "Isolation means that two transactions never run at the same time."
+      },
+      {
+        "l": "D",
+        "t": "Atomicity can be provided by keeping the old values in a log."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "solution": [
+      "A is true: correct programs, run as if one after the other, each complete or not at all, lead from one correct state to the next.",
+      "B is false: the log must be on the disk. The changed table pages may follow later.",
+      "C is false: they may run at the same time. Only the result must be as if they had not.",
+      "D is true: the log keeps the old values, and undo writes them back."
+    ],
+    "concept": "Isolation is about the result, durability is about the log.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "At the commit the log is safe. The tables themselves are often written later."
+      },
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "Running one after the other is one way to get isolation, but a slow one."
+      }
+    ],
+    "blocks": [
+      "rule-acid",
+      "ex-guards"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-01-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "An account holds 2000 rupees. $T_1$ takes out 300 and $T_2$ takes out 500. Both read 2000, then $T_2$ writes its result, then $T_1$ writes its result, and both commit. How many rupees too high is the balance now?",
+    "answer": 500,
+    "solution": [
+      "$T_2$ writes $2000 - 500 = 1500$.",
+      "$T_1$ worked with its own copy and writes $2000 - 300 = 1700$.",
+      "One after the other gives $2000 - 300 - 500 = 1200$.",
+      "$1700 - 1200 = 500$: the change of $T_2$ is lost."
+    ],
+    "concept": "The last writer covers the change of the other one.",
+    "common_wrong": [
+      {
+        "answer": 300,
+        "why": "This is the change of $T_1$, and that one is still there. The first writer is lost."
+      },
+      {
+        "answer": 0,
+        "why": "It would be right only if $T_1$ had read the balance after $T_2$ wrote it."
+      }
+    ],
+    "blocks": [
+      "ex-shared",
+      "trick-alone"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-01-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "One transaction raises the salaries of 100 teachers. It crashes after 30 rows, before its commit. After the restart, 30 teachers have the new salary and 70 the old one. No other transaction was running, and no rule links the salaries of two teachers. Which properties are certain to be violated?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Atomicity"
+      },
+      {
+        "l": "B",
+        "t": "Consistency"
+      },
+      {
+        "l": "C",
+        "t": "Isolation"
+      },
+      {
+        "l": "D",
+        "t": "Durability"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "solution": [
+      "The transaction never committed, but 30 of its writes are still there: atomicity is broken.",
+      "No rule of the data is broken, because none speaks about two salaries.",
+      "Nobody else was running: isolation has nothing to do with it.",
+      "Durability speaks only about committed changes."
+    ],
+    "concept": "“Certain” asks only for what the facts force.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "A half-done raise is ugly, but consistency needs a rule that is broken. The question says that there is none."
+      },
+      {
+        "answer": [
+          "A",
+          "D"
+        ],
+        "why": "Nothing was committed, so nothing committed is lost."
+      }
+    ],
+    "blocks": [
+      "rule-story",
+      "ex-crashes"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-01-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which sequence of states can one single transaction pass through?",
+    "options": [
+      {
+        "l": "A",
+        "t": "active, partially committed, committed, aborted"
+      },
+      {
+        "l": "B",
+        "t": "active, failed, committed"
+      },
+      {
+        "l": "C",
+        "t": "active, partially committed, failed, aborted"
+      },
+      {
+        "l": "D",
+        "t": "active, partially committed, active, committed"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "A goes on after committed, which is an end.",
+      "B leaves failed for committed, but failed leads only to aborted.",
+      "D goes back from partially committed to active. No arrow does that.",
+      "C is a crash after the last step, before the commit is safe."
+    ],
+    "concept": "Committed and aborted are ends; failed leads only to aborted.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "A committed transaction can never be aborted."
+      },
+      {
+        "answer": "D",
+        "why": "After the last step there is no way back to work."
+      }
+    ],
+    "blocks": [
+      "rule-states",
+      "trick-two-ends"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-01-q06",
+    "type": "NAT",
+    "marks": 1,
+    "text": "In the picture of the five states, how many different ways lead from active to one of the two ends?",
+    "answer": 3,
+    "solution": [
+      "Active, partially committed, committed.",
+      "Active, partially committed, failed, aborted.",
+      "Active, failed, aborted.",
+      "That makes 3 ways: one to committed, two to aborted."
+    ],
+    "concept": "A transaction can fail before its last step or after it.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "There are 2 ends, but aborted can be reached in two ways."
+      }
+    ],
+    "blocks": [
+      "rule-states",
+      "ex-late"
+    ],
+    "source": "nexora"
+  }
+]

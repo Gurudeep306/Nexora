@@ -1608,7 +1608,8 @@
           "reason": "Correct: the \"D\" is Durability, not deadlock-freedom."
         }
       ],
-      "verification": "Direct from the definition of ACID."
+      "verification": "Direct from the definition of ACID.",
+      "shortcut": "Say the four words behind the letters: atomicity, consistency, isolation, durability. The option that is none of them is the answer: deadlock-freedom.\n\n- **Works when:** the question asks what ACID stands for.\n- **Fails when:** it asks what a **method** gives. Two-phase locking gives isolation and still allows deadlocks, so there deadlock-freedom would be a fair question."
     },
     "cse-2016-1-cs-23": {
       "approach": "Find the weakest normal form the old schema violates: the partial dependency (VOLUME, NUMBER) → YEAR on a proper subset of the key breaks 2NF; the decomposition removes it.",

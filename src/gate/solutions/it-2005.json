@@ -1442,7 +1442,8 @@
           "reason": "Correct: committed changes persist regardless of the failure type."
         }
       ],
-      "verification": "Matches the standard definition (Silberschatz: changes persist even if there are system failures)."
+      "verification": "Matches the standard definition (Silberschatz: changes persist even if there are system failures).",
+      "shortcut": "“Durable” knows no exception. Strike every option that starts with “except”: an operating system crash, a disk crash and a power failure are the very things it is for.\n\n- **Works when:** the definition of durability is asked.\n- **Fails when:** the question is how a system **reaches** it. The log alone survives a power failure, but a broken disk also needs a copy on another disk."
     },
     "it-2005-cs-25": {
       "approach": "Match each command to the protocol whose command set contains it: PROMPT is an FTP client command, HEAD an HTTP method, RCPT (RCPT TO) an SMTP command.",
@@ -4627,7 +4628,7 @@
       "verification": "This agrees with Pressman's transaction-mapping steps: a transaction controller over the incoming path and the dispatch branch."
     },
     "it-2005-cs-67": {
-      "approach": "Each update moves salaries upward, which can push a row into a higher slab. Run the highest slab first, so a row raised by a later script never meets a script that has not run yet.",
+      "approach": "Each update raises commissions, which can push a row into a higher slab. Run the highest slab first, so a row raised by a later script never meets a script that has not run yet.",
       "concepts": [
         "Transaction ordering",
         "Update anomalies",
@@ -4659,7 +4660,7 @@
         {
           "option": "B",
           "correct": false,
-          "reason": "T1 running concurrently can raise a row that T2 or T3 then picks up again."
+          "reason": "T2 before T3 already raises a row twice, even without T1: 99,000 becomes 102,960 in T2, and T3 raises it again. T1 running at the same time can add the same mistake one slab lower."
         },
         {
           "option": "C",

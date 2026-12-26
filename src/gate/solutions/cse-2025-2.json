@@ -2733,7 +2733,7 @@
           "reason": "Durability concerns committed data surviving failures. No failure occurred and no committed write was undone by a crash; the overwrite came from concurrency control."
         }
       ],
-      "shortcut": "Two transactions \"read the same initial value\" of a shared item and one update vanished = lost update ⇒ Isolation. Money appeared from nowhere ⇒ Consistency.",
+      "shortcut": "Add up: $B$ gained $20000$ and $A$ lost only $10000$, so $10000$ rupees were made from nothing: consistency. One after the other, the second transfer would have read $1000$: isolation.\n\n- **Works when:** transfers only move money, and the end balances are given.\n- **Fails when:** a sum fits. Two transfers can lose each other in both accounts: the sum is right, and isolation is still broken.",
       "pitfalls": [
         "Marking Durability because \"one debit was lost\" — it was overwritten by a concurrent write, not lost to a crash.",
         "Marking Atomicity: atomicity is about a single transaction completing partially; here both ran to completion."
