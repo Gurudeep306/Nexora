@@ -49,7 +49,8 @@ A part may split or join lessons inside its own chapters when its plan is better
 
 ## Branches
 
-- **The shared branch is `claude/project-thread-bsfq9u`** until its pull request is merged, `main` after that. Start yours from it.
+- **The shared branch is `claude/project-thread-bsfq9u`.** Start yours from it. The base (pull request 856) went live on 2026-12-26; the branch stays the place
+  where the parts meet, and the base keeps it level with `main`.
 - Push after every finished lesson. Unpushed work is lost when a session stops.
 - **Parts do not merge to `main`** and open no pull request there: report the branch and what is finished. The base merges it in, builds the shared files and
   releases. The subject is `hidden` (staff only) until all parts are in.
