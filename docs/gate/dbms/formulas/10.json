@@ -1,0 +1,3 @@
+[
+  { "id": "matching-blocks", "name": "Blocks of the file for k matching rows", "tex": "\\lceil k/\\text{bfr} \\rceil \\text{ (clustered)}, \\quad \\le k \\text{ (unclustered)}", "when": "k rows match; one block more if they begin inside a block", "wrong": "k/bfr for a secondary index: its rows are no neighbours", "lesson": "index-kinds", "derive": "fig-clustered", "example": "ex-clustered" }
+]

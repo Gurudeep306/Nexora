@@ -941,7 +941,8 @@
           "reason": "Non-ordering key → secondary (key) index."
         }
       ],
-      "verification": "Elmasri–Navathe, single-level ordered indexes."
+      "verification": "Elmasri–Navathe, single-level ordered indexes.",
+      "shortcut": "Two questions: is the file in this order (ordering), and is each value unique (key)? Ordering and key: primary. Ordering and non-key: clustering. So A.\n\n- **Works when:** the strict names of the textbook are used.\n- **Fails when:** “clustered” only means that file and index have the same order. Then C would also be clustered."
     },
     "cse-2008-cs-17": {
       "approach": "The active open — the client's `connect()` — starts the three-way handshake by sending SYN.",

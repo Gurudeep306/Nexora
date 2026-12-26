@@ -1,0 +1,60 @@
+{
+  "kind": "database",
+  "view": "index/listed",
+  "title": "Six courses",
+  "data": {
+    "cols": [
+      "No.",
+      "title",
+      "credits",
+      "dept"
+    ],
+    "rows": [
+      [
+        1,
+        "Databases",
+        4,
+        "CS"
+      ],
+      [
+        2,
+        "Networks",
+        3,
+        "CS"
+      ],
+      [
+        3,
+        "Algorithms",
+        4,
+        "CS"
+      ],
+      [
+        4,
+        "Circuits",
+        3,
+        "EE"
+      ],
+      [
+        5,
+        "Machines",
+        3,
+        "ME"
+      ],
+      [
+        6,
+        "Robotics",
+        2,
+        "ME"
+      ]
+    ],
+    "list": [
+      3,
+      4,
+      1,
+      5,
+      2,
+      6
+    ],
+    "start": "title"
+  }
+}

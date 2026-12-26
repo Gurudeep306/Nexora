@@ -1462,7 +1462,8 @@
       "pitfalls": [
         "Equating clustered index with primary-key index."
       ],
-      "verification": "Standard textbook (Ramakrishnan–Gehrke) definition: \"the ordering of data records is the same as, or close to, the ordering of data entries\"."
+      "verification": "Standard textbook (Ramakrishnan–Gehrke) definition: \"the ordering of data records is the same as, or close to, the ordering of data entries\".",
+      "shortcut": "Ask the file, not the key. A and B only speak about keys, so strike them. D says the orders differ, which is unclustered. C is left.\n\n- **Works when:** the options mix keys with the order of the file.\n- **Fails when:** the question asks for a **primary** index. That one needs a key as well."
     },
     "cse-2013-cs-16": {
       "approach": "A set of processes is deadlock-free if every process acquires its semaphores in an order consistent with one global ordering (no circular wait). Check each option for such an order.",

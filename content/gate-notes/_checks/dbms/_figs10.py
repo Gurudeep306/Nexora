@@ -25,6 +25,15 @@ MIXED = [31, 4, 18, 50, 9, 36, 13, 42, 25]
 add("strike", "index/strike", "From dense to sparse", "Look for 42 in the file that is not sorted.", keys=MIXED, per=3, find=25)
 add("listed", "index/listed", "Which column is the index built on?", "Only one column runs sorted.", cols=["No.", "name", "year", "cgpa"], rows=[[r[0], r[1], r[3], r[4]] for r in ROWS], list=[4, 7, 6, 2, 3, 8, 1, 5], start="name")
 
+TEACHERS = [[i + 1, r[1], r[2], r[3]] for i, r in enumerate(COLLEGE["teacher"])]
+COURSES = [[i + 1, r[1], r[3], r[2]] for i, r in enumerate(COLLEGE["course"])]
+add("ex-grade", "index/entries", "Two students with 8.2", fixed=True, rows=[[r[0], r[1], r[4]] for r in ROWS], id=0, by=2, field="cgpa", per=2, want=8.2, sorted=False)
+add("ex-first-year", "index/entries", "The students of year 1", fixed=True, rows=SHORT, id=0, by=2, field="year", per=2, want=1, sorted=True)
+add("ex-not-there", "index/strike", "A key between two entries", fixed=True, keys=MIXED, per=3, find=30)
+add("ex-lost", "index/strike", "A key that gets lost", fixed=True, keys=MIXED, per=3, find=42, sorted=False)
+add("ex-teachers", "index/listed", "Five teachers", cols=["No.", "name", "dept", "salary"], rows=TEACHERS, list=[4, 2, 5, 3, 1], start="salary")
+add("ex-courses", "index/listed", "Six courses", cols=["No.", "title", "credits", "dept"], rows=COURSES, list=[3, 4, 1, 5, 2, 6], start="title")
+
 # ── index-sizes ─────────────────────────────────────────────────────────────
 add("levels", "index/levels", "An index of the index", "Type a key that is not there, for example 30.", keys=[3 * i for i in range(1, 19)], per=2, fan=3, find=39)
 SIZES = dict(records=STUDENTS, record=RECORD, block=BLOCK, entry=ENTRY)

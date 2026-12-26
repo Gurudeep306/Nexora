@@ -2010,7 +2010,8 @@
           "reason": "Category order is 1, 2, 3, 5, 4."
         }
       ],
-      "verification": "Alphabetical check of the occupations CON, DOC, ENG, MUS, SER confirms 1, 3, 2, 5, 4."
+      "verification": "Alphabetical check of the occupations CON, DOC, ENG, MUS, SER confirms 1, 3, 2, 5, 4.",
+      "shortcut": "Write down the columns in the order 1, 3, 2, 5, 4 and stop at the first wrong pair. Age: 27, 28, 22 is out. Name: Rama, Jeniffer is out. Category: A, B, A is out. Occupation: CON, DOC, ENG, MUS, SER is sorted: C.\n\n- **Works when:** the index is sorted upwards and one column fits.\n- **Fails when:** two columns fit. Then the list alone cannot decide."
     },
     "cse-1998-a-36": {
       "approach": "Spot that row 4 is exactly 3 × row 1, so rank ≤ 3; then show a non-zero 3×3 minor from rows 1–3.",

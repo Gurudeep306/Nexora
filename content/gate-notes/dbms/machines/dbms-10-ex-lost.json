@@ -1,0 +1,22 @@
+{
+  "kind": "database",
+  "view": "index/strike",
+  "title": "A key that gets lost",
+  "data": {
+    "fixed": true,
+    "keys": [
+      31,
+      4,
+      18,
+      50,
+      9,
+      36,
+      13,
+      42,
+      25
+    ],
+    "per": 3,
+    "find": 42,
+    "sorted": false
+  }
+}
