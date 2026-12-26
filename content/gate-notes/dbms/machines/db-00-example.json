@@ -8,6 +8,8 @@
     "db-00-push",
     "db-00-conflict",
     "db-00-buffer",
+    "db-00-disk",
+    "db-00-blocks",
     "db-00-closure"
   ]
 }

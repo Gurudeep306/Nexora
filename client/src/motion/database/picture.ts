@@ -207,7 +207,49 @@ export interface FdsPanel extends Base {
   groups?: { id: string; name: string; attrs: string[]; tone?: Tone }[]
 }
 
-export type DbPanel = RelationsPanel | ErPanel | KeysPanel | PlanPanel | GraphPanel | SchedulePanel | PagesPanel | FdsPanel
+/* ------------------------------------------ blocks that point at blocks */
+
+export interface BlockRow {
+  id: string
+  cells: Value[]
+  tone?: Tone
+  /** New on this step: the row it comes out of, "column.block.row". */
+  from?: string
+}
+export interface Block {
+  id: string
+  /** Over it: "Block 3", "00". */
+  name?: string
+  /** Under it: "local depth 2", "full". */
+  note?: string
+  rows: BlockRow[]
+  /** Rows that fit: the free ones are drawn. */
+  size?: number
+  tone?: Tone
+}
+/**
+ * Columns of blocks from the front to the back, and arrows from an entry to what it points at: an index and its file, the levels of an
+ * index, a directory and its buckets, a bucket and its overflow blocks.
+ */
+export interface BlocksPanel extends Base {
+  kind: 'blocks'
+  cols: { id: string; name?: string; blocks: Block[] }[]
+  /** From a row ("index.b0.CS") or a block ("bucket.b0") to a block or a row of a later column, or to the next block of the same column. */
+  arrows?: { from: string; to: string; tone?: Tone }[]
+}
+
+/* -------------------------------------------------------------- the disk */
+
+/** A platter from above. The arm stands over a track; the wanted block comes round to it. */
+export interface DiskPanel extends Base {
+  kind: 'disk'
+  tracks: number
+  /** The track under the head; 0 is the outermost. */
+  head: number
+  block: { track: number; /** Turns until its beginning is under the head: 0.4, then 0; a little below 0 when it has passed. */ away: number; name?: string; tone?: Tone }
+}
+
+export type DbPanel = RelationsPanel | ErPanel | KeysPanel | PlanPanel | GraphPanel | SchedulePanel | PagesPanel | FdsPanel | BlocksPanel | DiskPanel
 export type AnyPanel = DbPanel | Panel
 
 /**

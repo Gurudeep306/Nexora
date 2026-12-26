@@ -89,3 +89,8 @@
 .nt .db-head[data-tone='seen'] { fill: var(--fig-faint); }
 .nt .db-fd[data-tone='bad'] { stroke: var(--err); stroke-width: 2.25px; }
 .nt .db-dot[data-tone='bad'] { fill: var(--err); }
+
+/* the disk */
+.db-arm { fill: none; stroke: var(--fig-ink); stroke-width: 3px; stroke-linecap: round; stroke-linejoin: round; }
+.db-arm.db-tip { fill: var(--fig-paper); stroke-width: 2px; }
+.nt .db-slot[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 1.75px; }
