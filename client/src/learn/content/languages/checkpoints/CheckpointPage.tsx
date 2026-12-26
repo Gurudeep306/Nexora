@@ -52,7 +52,7 @@ export default function CheckpointPage({ stage }: { stage: string }) {
   const fact = !shared || !loaded ? undefined : passed ? 'Passed. You can take either part again.' : `${built} of ${shared.steps.length} steps built, ${proved ? 'proved' : 'not proved yet'}`
   return (
     <IndexTemplate
-      variant="narrow"
+      variant="course"
       header={
         <PageHeader
           title={TITLES[stage] ?? 'Checkpoint'}
