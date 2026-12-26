@@ -1,0 +1,81 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "The age that was stored",
+  "data": {
+    "steps": [
+      {
+        "title": "The age is typed in",
+        "why": "Asha was born in March 2006. In January 2026 the clerk writes 19.",
+        "tables": [
+          {
+            "name": "student",
+            "cols": [
+              "name",
+              "born",
+              "age"
+            ],
+            "rows": [
+              [
+                "Asha",
+                "2006-03",
+                19
+              ]
+            ],
+            "now": [
+              "Asha.age"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "March goes by",
+        "why": "Nobody changed the row. The date is still right, the age is not.",
+        "result": "19, but Asha is 20",
+        "tables": [
+          {
+            "name": "student",
+            "cols": [
+              "name",
+              "born",
+              "age"
+            ],
+            "rows": [
+              [
+                "Asha",
+                "2006-03",
+                19
+              ]
+            ],
+            "bad": [
+              "Asha.age"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Do not store it",
+        "why": "The date stays. Whoever asks for the age gets it worked out from today’s date.",
+        "result": "20",
+        "tables": [
+          {
+            "name": "student",
+            "cols": [
+              "name",
+              "born"
+            ],
+            "rows": [
+              [
+                "Asha",
+                "2006-03"
+              ]
+            ],
+            "now": [
+              "Asha.born"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

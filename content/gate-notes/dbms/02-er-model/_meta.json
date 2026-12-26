@@ -1,0 +1,5 @@
+{
+  "title": "The ER model",
+  "summary": "A described world becomes a diagram: entities, attributes, relationships and weak entities. Then the diagram becomes tables, and you count the fewest.",
+  "flow": true
+}

@@ -1,0 +1,510 @@
+---
+id: relationships
+subject: dbms
+chapter: er-model
+title: Relationships: how many, and who must
+order: 2
+prerequisites: []
+pyq_topics: [db/er]
+est_minutes: 45
+difficulty: core
+status: published
+needs_review: false
+sources:
+  - "Nexora's own text, examples and figures. Every statement with a number, every example and every trick is worked out by _checks/dbms/ch02_lessons.py, ch02_tricks.py and ch02_practice.py."
+  - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch02_tricks.py."
+  - "Cardinality, participation and the notations checked against Silberschatz, Korth and Sudarshan, Database System Concepts, and Elmasri and Navathe, Fundamentals of Database Systems (relationship types, structural constraints, relationships of higher degree)."
+updated: "2026-12-26"
+---
+
+A diamond joins Teacher and Department. That is all it says. May Meera work in two departments? May a department be empty?
+
+The head of the college knows the answers at once. The diagram does not say them, and the first wrong row
+is already on its way.
+
+:::why{#why}
+- **The problem:** “Teachers work in departments” does not say how many, and does not say who must.
+- **The obvious way:** Write the rule beside the diagram as a sentence.
+- **Where it hurts:** “A teacher works in one department.” At most one? Exactly one? Two readers build two different databases.
+- **The idea:** Two marks on each line. One says **at most how many**, the other says **at least one or not**.
+:::
+
+:::terms{#terms}
+- **Relationship set:** The set of all pairs that belong together now, such as (Meera, CS), (Arun, CS).
+- **Cardinality ratio:** At most how many partners: 1:1, 1:N, N:1, M:N.
+- **Total participation:** Every entity has **at least one** partner. A double line.
+- **Partial participation:** Some entities may have none. A single line.
+- **(min, max):** Both answers in one pair, written next to the entity set it counts.
+- **Degree:** How many entity sets meet in one diamond: 2 is binary, 3 is ternary.
+:::
+
+## A relationship is a set of pairs
+
+You can draw boxes, ovals and diamonds. Now look **inside** a diamond: there is nothing but a list of pairs. Count at each dot how many lines it has.
+
+:::machine{#fig-minmax spec="dbms-02-minmax" depth="quick"}
+:::
+
+- The **fewest** lines at a dot answer the question “who must?”.
+- The **most** lines answer “how many?”.
+- One day proves nothing about the rule. Today CS has two teachers, and the rule may allow a hundred.
+
+## One rule, four notations
+
+Say the rule as two full sentences before you draw anything:
+
+1. One **teacher** has how many departments, at least and at most? One, and one.
+2. One **department** has how many teachers? None or more, and no upper limit.
+
+:::machine{#fig-notations spec="dbms-02-notations" depth="quick"}
+:::
+
+Now the trap. In Chen’s diagram the **1** of “one department” stands at the **Department** end. In (min, max) the same fact is written at the **Teacher** end, because the pair counts the lines of a teacher.
+
+- Letters and arrows: read **across** to the other side.
+- (min, max): read **here**, at the box.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+Two groups of people, and strings between them. The cardinality says how many strings one hand may hold. The participation says whether an empty hand is allowed.
+:::
+
+:::world{#world}
+- **An Aadhaar number:** One person, one number, and one number belongs to one person: 1:1.
+- **Followers:** You follow many people and many follow you: M:N, between Person and Person itself.
+- **An order in a shop:** One customer has many orders, each order has exactly one customer. 1:N is by far the most common ratio.
+- **PostgreSQL and MySQL:** They have no diamond. The next lessons turn each ratio into columns and keys.
+:::
+
+## What does many-to-one allow?
+
+**Picture it:** you read “R is many-to-one from Teacher to Department”, and four options tell you what must follow. Some of them speak of “at most”, some of “exactly”, some have the direction the wrong way
+round. You check them with dots and lines.
+
+:::machine{#fig-ratio spec="dbms-02-ratio" depth="quick"}
+:::
+
+:::note{#rule-ratio title="Rule: the word order gives the ratio" depth="quick"}
+“R is **many-to-one from E1 to E2**” means: many of E1 may share one of E2, and each of E1 has **at most one** of E2.
+
+With $m$ entities in E1 and $n$ in E2, the largest possible number of pairs is
+
+$$\text{1:1} \Rightarrow \min(m, n), \qquad \text{N:1} \Rightarrow m, \qquad \text{M:N} \Rightarrow m \cdot n$$
+
+The ratio alone never says “at least”. A relationship without any pair satisfies all four.
+:::
+
+::::example{#ex-hostel-pairs level="medium" title="How full can it get?" depth="quick"}
+`lives_in` is many-to-one from 30 students to 4 hostels. How many pairs can it have at most? How many if it were M:N, and how many if it were 1:1?
+
+:::step{why="N:1: each **student** has at most one line."}
+$30 \cdot 1 = 30$
+:::
+
+:::step{why="M:N: every student with every hostel."}
+$30 \cdot 4 = 120$
+:::
+
+:::step{why="1:1: each hostel has at most one line too."}
+$\min(30, 4) = 4$
+:::
+
+:::answer
+**30, 120 and 4.**
+:::
+::::
+
+**Spot it:** “many-to-one from E1 to E2”, “associated with at most one”, “maximum number of pairs”.
+
+:::trick{#trick-many-first title="The “many” side holds one line" depth="quick"}
+In “many-to-one from E1 to E2” the first word belongs to E1. An entity on the **many** side has at most **one** partner. The other may have many.
+
+- **Works when:** the ratio is given in words or as letters at the ends.
+- **Fails when:** the diagram uses (min, max). There the pair (0,1) stands at the many side itself.
+- **Example:** Orders and customers, N:1. Order 7 has one customer. A customer has many orders.
+:::
+
+::::example{#ex-read-diagram view="row" level="easy" title="Letters at the ends" adds="the letter counts the box it stands at" depth="quick"}
+Customer has a 1 at its end, Order has an N. Which sentence is right: “one customer has many orders” or “one order has many customers”?
+
+:::step{why="Start at Customer and read the letter on the **other** side."}
+One customer: N orders.
+:::
+
+:::step{why="Start at Order."}
+One order: 1 customer.
+:::
+
+:::answer
+**One customer has many orders.** The ratio is 1:N from Customer to Order.
+:::
+::::
+
+::::example{#ex-most view="row" level="medium" title="As many lines as possible" adds="the many side fixes the largest number" depth="quick"}
+4 students and 2 hostels, N:1. Draw as many lines as you can. What happens if you change the ratio to 1:1?
+
+:::step{why="Each student may hold one line."}
+4 lines
+:::
+
+:::step{why="With 1:1 each hostel holds one line only."}
+s2 to h1 is refused.
+:::
+
+:::answer
+**4**, and at 1:1 only **2**.
+:::
+
+:::machine{#fig-x-most spec="dbms-02-ex-most" depth="quick"}
+:::
+::::
+
+::::example{#ex-crowd view="row" level="gate" title="More teachers than rooms" adds="counting forces a shared partner" depth="quick"}
+4 teachers, 3 rooms. Every teacher has exactly one room, and every room is used. What must be true about the rooms?
+
+:::step{why="4 teachers give 4 lines."}
+These 4 lines end at 3 rooms.
+:::
+
+:::step{why="Can every room have just one line?"}
+Then there would be only 3 lines.
+:::
+
+:::answer
+**At least one room has two teachers.** The rule N:1 allows it, and the counting forces it.
+:::
+
+:::machine{#fig-x-crowd spec="dbms-02-ex-crowd" depth="quick"}
+:::
+::::
+
+:::pyq{id="cse-2018-cs-11" view="row" title="Many-to-one, both sides total" tests="trick-many-first" depth="quick"}
+:::
+
+:::practice{id="nx-dbms-02-02-q01" view="row" title="Pairs of a one-to-many relationship" depth="quick"}
+:::
+:::practice{id="nx-dbms-02-02-q02" view="row" title="What follows from counting?" depth="quick"}
+:::
+
+## Total or partial? (min, max)
+
+**Picture it:** a new department opens on 1 July, and its first teacher comes on 1 August. Is the database allowed to hold it in between?
+
+If the line at Department is double, the answer is no: nobody can enter a department without a teacher.
+So a double line is a promise you must be able to keep on every day.
+
+:::machine{#fig-part spec="dbms-02-part" depth="quick"}
+:::
+
+:::note{#rule-minmax title="Rule: ratio and participation in one pair" depth="quick"}
+Next to each box stands (min, max): how many lines **one** entity of this box has.
+
+| Pair at E | Meaning | In Chen’s drawing |
+|---|---|---|
+| (0, 1) | none or one | single line at E, 1 on the other side |
+| (1, 1) | exactly one | **double** line at E, 1 on the other side |
+| (0, N) | any number | single line at E, N on the other side |
+| (1, N) | at least one | **double** line at E, N on the other side |
+:::
+
+::::example{#ex-write-pairs level="medium" title="From sentences to pairs" depth="quick"}
+“Each account belongs to one or more customers. A customer may have several accounts, or none yet.” Write the pairs and the ratio.
+
+:::step{why="One account: at least 1 customer, no upper limit."}
+Account (1, N)
+:::
+
+:::step{why="One customer: 0 or more accounts."}
+Customer (0, N)
+:::
+
+:::step{why="The two maxima are N and N."}
+M:N
+:::
+
+:::answer
+**Account (1, N), Customer (0, N)**, M:N. The double line is at Account.
+:::
+::::
+
+**Spot it:** “must”, “every”, “at least one”, “exactly one”, a double line, or pairs such as (0, 1).
+
+:::trick{#trick-at-most-at-least title="Split “exactly” into two questions" depth="quick"}
+“At most” is the **ratio**. “At least” is the **participation**. “Exactly one” needs both: a 1 on the other side and a double line on this side.
+
+- **Works when:** a statement about one entity has to be translated.
+- **Fails when:** the statement is about the other box. “Every department has a teacher” puts the double line at **Department**, not at Teacher.
+- **Example:** “Each car has one owner, each owner has a car.” Car (1,1), Owner (1,N).
+:::
+
+::::example{#ex-heads view="row" level="easy" title="Heads of departments" adds="one of the sides can be free in a 1:1" depth="quick"}
+Every department has exactly one head, a teacher. A teacher heads at most one department. Write both pairs.
+
+:::step{why="One department: at least 1 head, at most 1."}
+Department (1, 1)
+:::
+
+:::step{why="One teacher: perhaps none, at most 1."}
+Teacher (0, 1)
+:::
+
+:::answer
+1:1, with a double line only at **Department**.
+:::
+
+:::machine{#fig-x-heads spec="dbms-02-ex-heads" depth="quick"}
+:::
+::::
+
+::::example{#ex-day-one view="row" level="medium" title="A new department" adds="total participation can make a normal day illegal" depth="quick"}
+Every department must have a teacher. Chemistry is founded before its first teacher is hired. What does the diagram say?
+
+:::step{why="Department has a double line."}
+(1, N)
+:::
+
+:::step{why="Chemistry has 0 lines."}
+This state is not allowed.
+:::
+
+:::answer
+The rule is too strict for real life. If the day between is normal, the pair must be **(0, N)**.
+:::
+
+:::machine{#fig-x-day-one spec="dbms-02-ex-day-one" depth="quick"}
+:::
+::::
+
+::::example{#ex-two-notations view="row" level="gate" title="Two diagrams, one meaning?" adds="(min, max) stands on the opposite side of the letter" depth="quick"}
+Diagram 1 has the letters 1 at Dept and N at Emp, with a double line at Emp. Diagram 2 has (1, 1) at Emp and (0, N) at Dept. Do they say the same?
+
+:::step{why="Diagram 1, one employee: the letter at Dept is 1, and the line at Emp is double."}
+exactly one department
+:::
+
+:::step{why="Diagram 2, one employee: read at Emp."}
+(1, 1): exactly one
+:::
+
+:::step{why="One department: N employees, single line."}
+(0, N) in both
+:::
+
+:::answer
+**Yes.** The 1 stands at Dept in one drawing and at Emp in the other.
+:::
+::::
+
+:::practice{id="nx-dbms-02-02-q03" view="row" title="A double line in words" depth="quick"}
+:::
+
+## Where does the attribute belong?
+
+**Picture it:** Asha has 88 marks. “In what?”, you ask. You see that 88 is not a fact about Asha alone, and not a fact about a course alone.
+
+If you write it at one of the two boxes, sooner or later one value overwrites another.
+Try all three places.
+
+:::machine{#fig-attach spec="dbms-02-attach" depth="quick"}
+:::
+
+:::note{#rule-attach title="Rule: ask what one value is about" depth="quick"}
+- A value for each **pair** belongs on the **diamond**. In M:N there is no other place.
+- In N:1 each entity of the many side has only one pair. So the value may also stand at the **many side**.
+- In 1:1 it may stand at either side.
+:::
+
+::::example{#ex-two-dates level="medium" title="Two dates in a library" depth="quick"}
+“Members borrow books” is M:N. Where do `date of joining` (when somebody became a member) and `due date` (when a book must be back) belong?
+
+:::step{why="Date of joining: one value for each member, whatever is borrowed."}
+an oval at **Member**
+:::
+
+:::step{why="Due date: ask “whose, and for which book?”."}
+It needs the pair.
+:::
+
+:::answer
+`due date` hangs on the diamond **borrows**.
+:::
+::::
+
+**Spot it:** “this information should appear as an attribute of …”, a relationship with rent, marks, hours or a date.
+
+:::trick{#trick-ask-of-which title="Ask “of which?”" depth="quick"}
+Say the value to a friend. If one name makes it clear, it belongs to that box. If the friend asks “with whom?” or “in what?”, it belongs to the diamond.
+
+- **Works when:** the relationship is M:N.
+- **Fails when:** it is N:1. “Meera works here since 2015” is clear without the department, because there is only one.
+- **Example:** “20 hours a week.” Of Ravi? On which project? So on `works_on`.
+:::
+
+::::example{#ex-since view="row" level="easy" title="Since when?" adds="in N:1 the many side is a good place too" depth="quick"}
+Each teacher works in one department, since a certain year. Is `since` lost if you store it with the teacher? With the department?
+
+:::step{why="One teacher has one department, so one year."}
+Nothing is lost at Teacher.
+:::
+
+:::step{why="CS has two teachers and one place."}
+2019 overwrites 2015.
+:::
+
+:::answer
+**Teacher or the diamond**, but not Department.
+:::
+
+:::machine{#fig-x-since spec="dbms-02-ex-since" depth="quick"}
+:::
+::::
+
+::::example{#ex-move view="row" level="medium" title="The ratio changes" adds="a new ratio can push an attribute off its box" depth="quick"}
+`since` was stored with the teacher. Next year teachers may work in several departments. What must change?
+
+:::step{why="The ratio becomes M:N."}
+A teacher can have two pairs, with two years.
+:::
+
+:::step{why="One place at Teacher is not enough."}
+One year would overwrite the other.
+:::
+
+:::answer
+`since` has to move to the **diamond**. Drawn there from the start, nothing would have changed.
+:::
+::::
+
+::::example{#ex-again view="row" level="gate" title="The same guest comes back" adds="a pair can stand in a relationship only once" depth="quick"}
+Zoya stays in room 12 in May and again in June, with a different rent. Does an attribute `rent` on the M:N relationship `lodging` hold both?
+
+:::step{why="A relationship is a **set** of pairs."}
+(Zoya, 12) is in it once.
+:::
+
+:::step{why="So there is one place for the rent."}
+The second stay finds it taken.
+:::
+
+:::answer
+**No.** Make `Stay` an entity set with its own number, or let the day be part of what is connected.
+:::
+
+:::machine{#fig-x-again spec="dbms-02-ex-again" depth="quick"}
+:::
+::::
+
+:::pyq{id="it-2005-cs-21" view="row" title="Rent of a hotel room" tests="trick-ask-of-which" depth="quick"}
+:::
+
+:::practice{id="nx-dbms-02-02-q04" view="row" title="Hours on a project" depth="quick"}
+:::
+
+## Degree: three at once or three pairs?
+
+**Picture it:** a sentence has three nouns: “Meera teaches Databases from the red book”. A diamond with three lines looks strange, so you want to draw three normal ones: teacher and course, course and book, teacher and book.
+
+Does this say the
+same? Cut the facts into pairs, and put them together again.
+
+:::machine{#fig-ternary spec="dbms-02-ternary" depth="quick"}
+:::
+
+:::note{#rule-degree title="Rule: when three lines are needed" depth="quick"}
+- One fact that names three things needs **one** diamond with three lines, a **ternary** relationship.
+- Three binary relationships hold **less**: all three pairs may be there, although nobody stated the triple.
+- The other direction always works: the pairs can be read off the triples.
+:::
+
+::::example{#ex-prescriptions level="medium" title="A doctor, a patient, a medicine" depth="quick"}
+Facts: Dr. Rao gives Asha pills. Dr. Rao gives Omar drops. Dr. Sen gives Asha drops. If only the three lists of pairs are kept, which false fact appears?
+
+:::step{why="Which doctor treats whom?"}
+Rao–Asha, Rao–Omar, Sen–Asha
+:::
+
+:::step{why="Who takes what, and who prescribes what?"}
+Asha–pills, Omar–drops, Asha–drops, and Rao–pills, Rao–drops, Sen–drops
+:::
+
+:::step{why="Look for a triple with all three pairs that is not a fact."}
+Rao–Asha, Asha–drops, Rao–drops
+:::
+
+:::answer
+“**Dr. Rao gives Asha drops**.” Nobody said that.
+:::
+::::
+
+**Spot it:** “ternary relationship”, “relationship of degree three”, a sentence with three nouns and one verb.
+
+:::trick{#trick-find-the-ghost title="Look for the ghost fact" depth="quick"}
+Take two facts that share one thing. Mix them into a new triple, and look for its last pair in a third fact. If yes, the pairs are not enough.
+
+- **Works when:** some example facts are given, or you may invent them.
+- **Fails when:** the facts happen to survive. One lucky example is no rule.
+- **Example:** (a, b, x), (a, c, y), (d, b, y): the ghost is (a, b, y).
+:::
+
+::::example{#ex-slot view="row" level="easy" title="A free slot that is not free" adds="false facts appear in timetables too" depth="quick"}
+Arun is in R1 at 9 and in R2 at 10. Leela is in R1 at 10. What do the three lists of pairs say about Arun, R1 and 10?
+
+:::step{why="Arun–R1 is there (at 9). Arun–10 is there (in R2). R1–10 is there (Leela)."}
+all three pairs
+:::
+
+:::answer
+They say that **Arun is in R1 at 10**, which is false.
+:::
+
+:::machine{#fig-x-slot spec="dbms-02-ex-slot" depth="quick"}
+:::
+::::
+
+::::example{#ex-shops view="row" level="medium" title="Four deliveries" adds="sometimes the ghost is a real fact" depth="quick"}
+S1 brings nuts to X, bolts to Y and nuts to Y. S2 brings nuts to Y. Are any false facts made by the pairs?
+
+:::step{why="Candidate: S1, nut, Y"}
+It is one of the facts.
+:::
+
+:::step{why="Candidate: S2, nut, X"}
+The pair S2–X is missing.
+:::
+
+:::answer
+**No false fact today.** Take away the delivery (S1, nut, Y), and it comes back as a ghost.
+:::
+
+:::machine{#fig-x-shops spec="dbms-02-ex-shops" depth="quick"}
+:::
+::::
+
+::::example{#ex-degree-and-ratio view="row" level="gate" title="One book for each class" adds="a ternary relationship has ratios too" depth="quick"}
+In (teacher, course, book) the rule is: a teacher uses **one** book for a course, but another teacher may use another book. Where does the 1 stand, and how many triples are possible with 3 teachers, 4 courses, 5 books?
+
+:::step{why="Fix the other two: teacher and course."}
+At most one book: the **1** stands at Book.
+:::
+
+:::step{why="Each pair (teacher, course) has at most one triple."}
+$3 \cdot 4 = 12$
+:::
+
+:::answer
+The 1 stands at **Book**, and there are at most **12** triples. The key is {teacher, course}.
+:::
+::::
+
+:::practice{id="nx-dbms-02-02-q05" view="row" title="What do the pairs say?" depth="quick"}
+:::
+
+
+:::summary{#summary title="On one screen"}
+- Ratio: **at most** how many. Participation: **at least** one or not. A double line means total.
+- Letters and arrows are read across. (min, max) stands at the box it counts.
+- N:1 from E1 to E2: an E1 has at most one partner. At most $m$ pairs.
+- A value for a pair belongs on the diamond. In N:1 the many side is possible too.
+- Three things in one fact: one ternary diamond. Three pairs can invent facts.
+:::
+
+Next: some things cannot be told apart by their own attributes. Room 101 is one of them: in which hostel?

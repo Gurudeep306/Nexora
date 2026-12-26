@@ -1,0 +1,328 @@
+---
+id: weak-entities
+subject: dbms
+chapter: er-model
+title: Weak entity sets
+order: 3
+prerequisites: []
+pyq_topics: [db/er]
+est_minutes: 28
+difficulty: core
+status: published
+needs_review: false
+sources:
+  - "Nexora's own text, examples and figures. Every statement with a number, every example and every trick is worked out by _checks/dbms/ch02_lessons.py, ch02_tricks.py and ch02_practice.py."
+  - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch02_tricks.py."
+  - "Weak entity sets, discriminators and identifying relationships checked against Silberschatz, Korth and Sudarshan, Database System Concepts, and Elmasri and Navathe, Fundamentals of Database Systems (weak entity types)."
+updated: "2026-12-26"
+---
+
+A parcel arrives at the college: “For room 101”. The guard looks up. There are five hostels, and each of them has a room 101. The number on the parcel is right, and it still finds nobody.
+
+:::why{#why}
+- **The problem:** Some things have a number that is only good inside something else: room 101 of a hostel, line 3 of a bill.
+- **The obvious way:** Take the number as the key.
+- **Where it hurts:** The number comes back in every hostel. Two rooms, one key: the second one cannot be stored.
+- **The idea:** Borrow the key of the thing around it. Hostel **and** number together find one room.
+:::
+
+:::terms{#terms}
+- **Strong entity set:** It has a key of its own: Hostel, with its name.
+- **Weak entity set:** Its own attributes are not enough for a key: Room.
+- **Owner:** The entity set that lends its key.
+- **Identifying relationship:** The relationship that leads to the owner. Some books say **supporting** relationship.
+- **Partial key (discriminator):** The attribute that tells apart the weak entities of **one** owner: the room number.
+:::
+
+## Room 101 in two hostels
+
+You know that a key must tell all entities of a set apart. Test it on rooms.
+
+:::machine{#fig-rooms spec="dbms-02-rooms" depth="quick"}
+:::
+
+- `number` alone fails: 101 is there twice.
+- `hostel` alone fails too: a hostel has many rooms.
+- Together they find one room. So the full key is **the owner’s key and the partial key**.
+
+## Could you avoid it?
+
+1. **Invent a number for every room of the college.** It works, and then Room is strong. *But:* nobody knows it. On the door stands 101.
+2. **Write the hostel name as a normal attribute of Room.** *Fails:* the connection to Hostel is hidden in a word. A spelling mistake makes a hostel that does not exist.
+3. **Draw the connection, and mark that it lends a key.** Now everybody sees that a room makes no sense without its hostel.
+
+:::intuition{#picture title="Keep this picture" depth="quick"}
+A first name in a family. “Ravi” finds one person at home and hundreds in a city. The family name is the owner’s key, the first name is the partial key.
+:::
+
+:::world{#world}
+- **A bill:** Line 1, line 2, line 3. The next bill starts again with line 1.
+- **A seat in a train:** Seat 24 exists in every coach. Coach, train and day come before it.
+- **Files on a disk:** Two files may both be called `notes.txt`, in two folders. The path is the full key.
+- **IP addresses at home:** Your laptop may be 192.168.1.5, and so may your neighbour’s. The number is only good inside one network.
+:::
+
+## Which side must take part?
+
+**Picture it:** the options sound alike: the weak side must participate totally, the owner must, both must, neither must. Do not guess. Pull down a hostel and see what is left of its rooms. Then build a new hostel
+that has no room yet.
+
+:::machine{#fig-orphans spec="dbms-02-orphans" depth="quick"}
+:::
+
+:::note{#rule-weak-key title="Rule: the full key, and who must take part" depth="quick"}
+$$\text{key of } W = \text{key of the owner} \;\cup\; \text{partial key of } W$$
+
+- The **weak** side participates **totally**. Without an owner it has only half a key.
+- The **owner** side is free: a hostel may have no room.
+- One weak entity has **one** owner entity. The relationship is **1:N** from owner to weak, or 1:1.
+:::
+
+::::example{#ex-train level="medium" title="A seat in a train" depth="quick"}
+`Train(tno, name)` has coaches, and `Coach(cno, class)` is weak: S1 exists in many trains. Give the key of Coach, and say what a double line and a single line mean here.
+
+:::step{why="Partial key of Coach"}
+`cno`
+:::
+
+:::step{why="Add the key of the owner."}
+{`tno`, `cno`}
+:::
+
+:::step{why="Double line at Coach, single line at Train"}
+Every coach belongs to a train. A train may have no coach yet.
+:::
+
+:::answer
+Key **{tno, cno}**, total at Coach, partial at Train.
+:::
+::::
+
+**Spot it:** “owner entity set”, “identifying relationship”, “MUST have total participation”, “discriminator”.
+
+:::trick{#trick-who-needs-whom title="Take the owner away, then the weak one" depth="quick"}
+Delete the owner: does the other lose its name? Then the other one is weak, and **its** side is total. The owner keeps its key, so nothing is forced there.
+
+- **Works when:** the question asks which side **must** take part.
+- **Fails when:** the story adds a rule, such as “every hostel has a room”. Then the owner side is total too.
+- **Example:** A line without its bill has no name. Line is total.
+:::
+
+::::example{#ex-lines view="row" level="easy" title="The lines of a bill" adds="the partial key starts again for every owner" depth="quick"}
+A bill has a number and a day. Its lines are numbered 1, 2, 3 and hold an item and a price. What is the key of Line?
+
+:::step{why="Is `lno` enough?"}
+No, every bill has a line 1.
+:::
+
+:::step{why="Borrow the owner’s key."}
+{`bno`, `lno`}
+:::
+
+:::answer
+**{bno, lno}**.
+:::
+
+:::machine{#fig-x-lines spec="dbms-02-ex-lines" depth="quick"}
+:::
+::::
+
+::::example{#ex-childless view="row" level="medium" title="Employees and their children" adds="the owner may stand alone" depth="quick"}
+A company stores the children of its employees for the health insurance. A child is found by the employee and the first name. John has no children. Is this state allowed?
+
+:::step{why="Weak side: Child. Has every child an employee?"}
+Yes, all three do.
+:::
+
+:::step{why="Owner side: John has no line."}
+The owner side is not forced.
+:::
+
+:::answer
+**Allowed.** Only a child without an employee would break the diagram.
+:::
+
+:::machine{#fig-x-childless spec="dbms-02-ex-childless" depth="quick"}
+:::
+::::
+
+::::example{#ex-chain view="row" level="gate" title="A bed in a room in a hostel" adds="an owner can be weak itself, and keys grow" depth="quick"}
+Hostel has the key `hname`. Room is weak with `rno`, and Bed is weak with `bno` and belongs to a room. What is the key of Bed, and how many attributes has it?
+
+:::step{why="Key of Room"}
+{`hname`, `rno`}
+:::
+
+:::step{why="The owner of Bed is Room. Borrow its **full** key."}
+{`hname`, `rno`, `bno`}
+:::
+
+:::answer
+**Three attributes.**
+:::
+
+:::machine{#fig-x-chain spec="dbms-02-ex-chain" depth="quick"}
+:::
+::::
+
+:::pyq{id="cse-2024-2-cs-10" view="row" title="Who MUST participate totally?" tests="trick-who-needs-whom" depth="quick"}
+:::
+
+:::practice{id="nx-dbms-02-03-q01" view="row" title="How long is the key?" depth="quick"}
+:::
+:::practice{id="nx-dbms-02-03-q02" view="row" title="Weak entity sets" depth="quick"}
+:::
+
+## Which symbol stands for it?
+
+**Picture it:** a diagram from an exam paper is full of double lines, double boxes and dashed lines, and the question asks for just one of them. The marks are not decoration. Each one says the same thing about
+another symbol: “not on its own”.
+
+:::machine{#fig-double spec="dbms-02-double" depth="quick"}
+:::
+
+:::note{#rule-symbols title="Rule: the marks of weakness" depth="quick"}
+| What | Symbol |
+|---|---|
+| weak entity set | **rectangle** with a double border |
+| identifying (supporting) relationship | **diamond** with a double border |
+| every weak entity takes part | double **line** |
+| partial key | **dashed** underline |
+
+An **oval** with a double border has nothing to do with weakness. It is a multivalued attribute.
+:::
+
+Now you: say what each symbol stands for.
+
+:::machine{#fig-symbols spec="dbms-02-symbols" depth="quick"}
+:::
+
+::::example{#ex-read-figure level="medium" title="Read a diagram" depth="quick"}
+A figure shows Bank (rectangle), Branch (double rectangle), a double diamond `has` between them, `code` underlined at Bank and `bno` with a dashed underline at Branch. Write down what you know.
+
+:::step{why="Double rectangle"}
+Branch is weak.
+:::
+
+:::step{why="Double diamond"}
+Bank is the owner.
+:::
+
+:::step{why="Dashed underline"}
+`bno` is only a partial key.
+:::
+
+:::answer
+Key of Branch: **{code, bno}**. Every branch belongs to exactly one bank.
+:::
+::::
+
+**Spot it:** “which symbol represents”, “double border”, “bold border”, “dashed underline”.
+
+:::trick{#trick-shape-first title="Read the shape, then the border" depth="quick"}
+The shape says **what** it is: rectangle entity set, diamond relationship, oval attribute. The border comes second. Strike all options with the wrong shape before you think about borders.
+
+- **Works when:** the question asks for the symbol of one named thing.
+- **Fails when:** you expect double to mean weak everywhere. A double oval means several values.
+- **Example:** “Supporting relationship”: a relationship is a diamond. Only one option has diamonds.
+:::
+
+::::example{#ex-two-diamonds view="row" level="easy" title="Two diamonds at one weak box" adds="only the diamond that lends the key is double" depth="quick"}
+Line is weak and belongs to Bill through `contains`. It is also joined to Item through `of`. Which diamonds have a double border?
+
+:::step{why="Which one leads to the owner whose key is borrowed?"}
+`contains`
+:::
+
+:::step{why="What does `of` do?"}
+It only says which item is meant.
+:::
+
+:::answer
+Only **contains**.
+:::
+::::
+
+::::example{#ex-symbol-sort view="row" level="medium" title="A hostel, drawn step by step" adds="all four marks come together" depth="quick"}
+Someone draws Room with a double rectangle, but leaves `has` single and the line single. What is missing, and why?
+
+:::step{why="Room is weak, so it borrows a key."}
+The diamond must show through which relationship: double.
+:::
+
+:::step{why="A room without a hostel has no name."}
+The line must be double.
+:::
+
+:::step{why="`number` is only half a key."}
+dashed underline
+:::
+
+:::answer
+Three marks are missing. **The four always come together.** Play the figure once more and watch their order.
+:::
+::::
+
+::::example{#ex-make-strong view="row" level="gate" title="Give it a number, and it is strong" adds="weakness is a choice of the designer" depth="quick"}
+A copy of a book was found by ISBN and copy number. Now each copy gets a barcode that is unique in the whole library. What changes in the diagram?
+
+:::step{why="Is there a key of its own now?"}
+Yes: `barcode`. A normal rectangle, underlined key.
+:::
+
+:::step{why="Does Copy still belong to a book?"}
+Yes, but no key is borrowed: a normal diamond.
+:::
+
+:::step{why="May the double line stay?"}
+Yes, if every copy must have a book. That is a rule of the library now.
+:::
+
+:::answer
+Copy is **strong**, and only the double **line** may stay.
+:::
+
+:::machine{#fig-x-copy spec="dbms-02-ex-copy" depth="quick"}
+:::
+::::
+
+::::example{#ex-total-not-weak view="row" level="gate" title="Total, but not weak" adds="a double line alone proves nothing" depth="quick"}
+Every order must have a customer, and orders are numbered through the whole shop. Is Order weak?
+
+:::step{why="Total participation at Order"}
+double line
+:::
+
+:::step{why="Has Order a key of its own?"}
+Yes, the order number.
+:::
+
+:::answer
+**No.** Weak entities are always total, but total does not mean weak.
+:::
+
+:::machine{#fig-x-day-one spec="dbms-02-ex-day-one" depth="quick"}
+:::
+::::
+
+:::pyq{id="cse-2020-cs-14" view="row" title="The supporting relationship" tests="trick-shape-first" depth="quick"}
+:::
+
+:::practice{id="nx-dbms-02-03-q03" view="row" title="One figure, one question" depth="quick"}
+:::
+:::practice{id="nx-dbms-02-03-q04" view="row" title="Strong or weak?" depth="quick"}
+:::
+
+:::practice{id="nx-dbms-02-03-q05" view="row" title="The marks of a new design" depth="quick"}
+:::
+
+
+:::summary{#summary title="On one screen"}
+- A weak entity set has no key of its own. It borrows the **full** key of its owner.
+- Key = owner’s key and partial key. In a chain the keys grow.
+- The weak side is total and has exactly one owner. The owner side is free.
+- Double rectangle, double diamond, double line, dashed underline. A double oval means several values.
+- Total does not mean weak.
+:::
+
+Next: Student and Teacher share a name and a phone. How do you draw that one thing is also another?

@@ -1,0 +1,159 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "One more column",
+  "hint": "Each teacher has one department. Where can it be written?",
+  "data": {
+    "steps": [
+      {
+        "title": "Two boxes, two tables",
+        "why": "Each entity set gives a table. The diamond is not stored yet.",
+        "tables": [
+          {
+            "name": "Teacher",
+            "cols": [
+              "tid",
+              "tname"
+            ],
+            "rows": [
+              [
+                "T1",
+                "Meera"
+              ],
+              [
+                "T2",
+                "Arun"
+              ],
+              [
+                "T3",
+                "Leela"
+              ]
+            ]
+          },
+          {
+            "name": "Dept",
+            "cols": [
+              "did",
+              "building"
+            ],
+            "rows": [
+              [
+                "CS",
+                "Block A"
+              ],
+              [
+                "EE",
+                "Block B"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Try the department’s table",
+        "why": "CS has two teachers. Two values do not fit into one cell.",
+        "result": "more than one value",
+        "tables": [
+          {
+            "name": "Teacher",
+            "cols": [
+              "tid",
+              "tname"
+            ],
+            "rows": [
+              [
+                "T1",
+                "Meera"
+              ],
+              [
+                "T2",
+                "Arun"
+              ],
+              [
+                "T3",
+                "Leela"
+              ]
+            ]
+          },
+          {
+            "name": "Dept",
+            "cols": [
+              "did",
+              "building",
+              "tid"
+            ],
+            "rows": [
+              [
+                "CS",
+                "Block A",
+                "T1, T2"
+              ],
+              [
+                "EE",
+                "Block B",
+                "T3"
+              ]
+            ],
+            "bad": [
+              "CS.tid"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Try the teacher’s table",
+        "why": "Every teacher has one department: one value for each cell. The key of the one side travels to the many side.",
+        "result": "2 tables, nothing lost",
+        "tables": [
+          {
+            "name": "Teacher",
+            "cols": [
+              "tid",
+              "tname",
+              "did"
+            ],
+            "rows": [
+              [
+                "T1",
+                "Meera",
+                "CS"
+              ],
+              [
+                "T2",
+                "Arun",
+                "CS"
+              ],
+              [
+                "T3",
+                "Leela",
+                "EE"
+              ]
+            ],
+            "now": [
+              "T1.did",
+              "T2.did",
+              "T3.did"
+            ]
+          },
+          {
+            "name": "Dept",
+            "cols": [
+              "did",
+              "building"
+            ],
+            "rows": [
+              [
+                "CS",
+                "Block A"
+              ],
+              [
+                "EE",
+                "Block B"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

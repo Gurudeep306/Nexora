@@ -1,0 +1,178 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "Two tables folded into one",
+  "data": {
+    "steps": [
+      {
+        "title": "Each person has one passport",
+        "why": "And each passport one person: 1:1, both sides total.",
+        "tables": [
+          {
+            "name": "person",
+            "cols": [
+              "pid",
+              "name"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha"
+              ],
+              [
+                2,
+                "Omar"
+              ]
+            ]
+          },
+          {
+            "name": "passport",
+            "cols": [
+              "pno",
+              "until",
+              "pid"
+            ],
+            "rows": [
+              [
+                "Z7",
+                2030,
+                1
+              ],
+              [
+                "Z9",
+                2031,
+                2
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Every row has exactly one partner",
+        "why": "So the two rows fit into one, and no cell is empty.",
+        "result": "1 table",
+        "tables": [
+          {
+            "name": "person",
+            "cols": [
+              "pid",
+              "name",
+              "pno",
+              "until"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha",
+                "Z7",
+                2030
+              ],
+              [
+                2,
+                "Omar",
+                "Z9",
+                2031
+              ]
+            ],
+            "now": [
+              "1",
+              "2"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Now Kiran has no passport",
+        "why": "Two cells are empty. The table still has a key, but only pid: pno may be NULL.",
+        "result": "one side partial: NULLs",
+        "tables": [
+          {
+            "name": "person",
+            "cols": [
+              "pid",
+              "name",
+              "pno",
+              "until"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha",
+                "Z7",
+                2030
+              ],
+              [
+                2,
+                "Omar",
+                "Z9",
+                2031
+              ],
+              [
+                3,
+                "Kiran",
+                null,
+                null
+              ]
+            ],
+            "bad": [
+              "3.pno",
+              "3.until"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "And a passport without a person",
+        "why": "A blank passport in the drawer. Its row has no pid, so neither column can be the key.",
+        "result": "both sides partial: 2 tables",
+        "tables": [
+          {
+            "name": "person",
+            "cols": [
+              "pid",
+              "name",
+              "pno",
+              "until"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha",
+                "Z7",
+                2030
+              ],
+              [
+                2,
+                "Omar",
+                "Z9",
+                2031
+              ],
+              [
+                3,
+                "Kiran",
+                null,
+                null
+              ],
+              [
+                null,
+                null,
+                "Z8",
+                2032
+              ]
+            ],
+            "ids": [
+              "1",
+              "2",
+              "3",
+              "x"
+            ],
+            "bad": [
+              "3",
+              "x"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

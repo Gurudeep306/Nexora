@@ -1,0 +1,30 @@
+{
+  "kind": "database",
+  "view": "er/tables",
+  "title": "Phones and an address",
+  "data": {
+    "model": {
+      "entities": [
+        {
+          "name": "Clinic",
+          "key": [
+            "cno"
+          ],
+          "attrs": [
+            "address"
+          ],
+          "parts": {
+            "address": [
+              "street",
+              "city"
+            ]
+          },
+          "multi": [
+            "phone"
+          ]
+        }
+      ],
+      "rels": []
+    }
+  }
+}

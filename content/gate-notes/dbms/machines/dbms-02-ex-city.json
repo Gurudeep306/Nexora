@@ -1,0 +1,85 @@
+{
+  "kind": "database",
+  "view": "er/story",
+  "title": "The city gets facts of its own",
+  "data": {
+    "model": {
+      "entities": [
+        {
+          "name": "Student",
+          "key": [
+            "roll"
+          ],
+          "attrs": [
+            "name",
+            "city"
+          ]
+        },
+        {
+          "name": "City",
+          "key": [
+            "cname"
+          ],
+          "attrs": [
+            "state",
+            "pin"
+          ]
+        }
+      ],
+      "rels": [
+        {
+          "name": "lives_in",
+          "ends": [
+            {
+              "e": "Student",
+              "max": "N"
+            },
+            {
+              "e": "City",
+              "max": "1"
+            }
+          ]
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "A city as an oval",
+        "why": "As long as only its name is needed, the city is a property of the student.",
+        "add": [
+          "Student",
+          "Student-roll",
+          "Student-name",
+          "Student-city"
+        ]
+      },
+      {
+        "title": "Now its state is needed",
+        "why": "The state is a fact about the city, not about the student. An oval cannot have a property of another thing.",
+        "now": [
+          "Student-city"
+        ],
+        "bad": [
+          "Student-city"
+        ]
+      },
+      {
+        "title": "So the city becomes a box",
+        "why": "It has a name, a state and a pin code. The students are joined to it by a relationship.",
+        "result": "attribute turned into an entity",
+        "add": [
+          "City",
+          "City-cname",
+          "City-state",
+          "City-pin",
+          "lives-in"
+        ],
+        "nodes": {
+          "Student-city": {
+            "tone": "gone"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "kind": "database",
+  "view": "er/ratio",
+  "title": "Employees and their children",
+  "data": {
+    "ratio": "1:N",
+    "ask": "part",
+    "part": "right",
+    "left": [
+      "Meera",
+      "Arun",
+      "John"
+    ],
+    "right": [
+      "Anu",
+      "Dev",
+      "Isha"
+    ],
+    "names": [
+      "employee",
+      "child"
+    ],
+    "pairs": [
+      [
+        "Meera",
+        "Anu"
+      ],
+      [
+        "Meera",
+        "Dev"
+      ],
+      [
+        "Arun",
+        "Isha"
+      ]
+    ]
+  }
+}

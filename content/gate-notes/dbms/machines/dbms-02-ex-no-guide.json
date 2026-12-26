@@ -1,0 +1,111 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "A pair without a guide",
+  "data": {
+    "steps": [
+      {
+        "title": "One diamond with three lines",
+        "why": "Each row needs a teacher.",
+        "result": "who guides (Asha, app)?",
+        "tables": [
+          {
+            "name": "work",
+            "cols": [
+              "student",
+              "project",
+              "teacher"
+            ],
+            "rows": [
+              [
+                "Asha",
+                "robot",
+                "Meera"
+              ],
+              [
+                "Asha",
+                "app",
+                null
+              ],
+              [
+                "Omar",
+                "robot",
+                "Arun"
+              ]
+            ],
+            "ids": [
+              "a",
+              "b",
+              "c"
+            ],
+            "bad": [
+              "b.teacher"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Aggregation keeps two lists",
+        "why": "The work is there from the first day. The guide comes when there is one.",
+        "result": "nothing is empty",
+        "tables": [
+          {
+            "name": "works_on",
+            "cols": [
+              "student",
+              "project"
+            ],
+            "rows": [
+              [
+                "Asha",
+                "robot"
+              ],
+              [
+                "Asha",
+                "app"
+              ],
+              [
+                "Omar",
+                "robot"
+              ]
+            ],
+            "id": "work",
+            "ids": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "name": "guides",
+            "cols": [
+              "student",
+              "project",
+              "teacher"
+            ],
+            "rows": [
+              [
+                "Asha",
+                "robot",
+                "Meera"
+              ],
+              [
+                "Omar",
+                "robot",
+                "Arun"
+              ]
+            ],
+            "ids": [
+              "a",
+              "c"
+            ],
+            "now": [
+              "a",
+              "c"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

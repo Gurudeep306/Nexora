@@ -1,0 +1,39 @@
+{
+  "kind": "database",
+  "view": "er/ratio",
+  "title": "Who must have a line?",
+  "hint": "The lines stay the same. Switch on who must take part.",
+  "data": {
+    "ratio": "N:1",
+    "ask": "part",
+    "part": "left",
+    "pairs": [
+      [
+        "Meera",
+        "CS"
+      ],
+      [
+        "Arun",
+        "CS"
+      ],
+      [
+        "Leela",
+        "EE"
+      ]
+    ],
+    "left": [
+      "Meera",
+      "Arun",
+      "Leela"
+    ],
+    "right": [
+      "CS",
+      "EE",
+      "ME"
+    ],
+    "names": [
+      "teacher",
+      "department"
+    ]
+  }
+}

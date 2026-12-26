@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "title": "From sentences to tables",
+  "hint": "Four acts. Stop at any step and say what comes next.",
+  "acts": [
+    "dbms-02-words",
+    "dbms-02-double",
+    "dbms-02-place",
+    "dbms-02-fold"
+  ]
+}
