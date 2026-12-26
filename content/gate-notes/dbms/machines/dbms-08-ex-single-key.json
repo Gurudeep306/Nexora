@@ -1,0 +1,19 @@
+{
+  "kind": "database",
+  "view": "forms/rings",
+  "title": "Only one key",
+  "data": {
+    "items": [
+      {
+        "name": "A→B, B→C",
+        "schema": "ABC",
+        "fds": "A -> B; B -> C"
+      },
+      {
+        "name": "A→BC",
+        "schema": "ABC",
+        "fds": "A -> BC"
+      }
+    ]
+  }
+}

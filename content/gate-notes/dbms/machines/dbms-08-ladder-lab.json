@@ -1,0 +1,25 @@
+{
+  "kind": "database",
+  "view": "forms/ladderLab",
+  "title": "The form of your own table",
+  "hint": "One dependency on each line. A letter that none of them names goes into the second field.",
+  "data": {
+    "tries": [
+      {
+        "name": "Half a key",
+        "schema": "ABCD",
+        "fds": "AB -> C; B -> D"
+      },
+      {
+        "name": "Way back",
+        "schema": "ABCD",
+        "fds": "AB -> C; C -> D; D -> A"
+      },
+      {
+        "name": "All clean",
+        "schema": "ABCD",
+        "fds": "A -> BC; BC -> A"
+      }
+    ]
+  }
+}

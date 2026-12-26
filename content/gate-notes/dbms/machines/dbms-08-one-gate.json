@@ -1,0 +1,20 @@
+{
+  "kind": "database",
+  "view": "forms/gates",
+  "title": "One gate is closed for good",
+  "hint": "Compare the two tests.",
+  "wide": true,
+  "data": {
+    "tables": [
+      {
+        "name": "learns",
+        "schema": "roll, subject, teacher",
+        "fds": "roll, subject -> teacher; teacher -> subject"
+      }
+    ],
+    "forms": [
+      "BCNF",
+      "3NF"
+    ]
+  }
+}

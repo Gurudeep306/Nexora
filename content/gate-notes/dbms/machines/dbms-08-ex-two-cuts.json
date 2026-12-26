@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "forms/bcnf",
+  "title": "Two cuts",
+  "data": {
+    "tables": [
+      {
+        "name": "R",
+        "schema": "ABCDE",
+        "fds": "A -> B; C -> D"
+      }
+    ]
+  }
+}

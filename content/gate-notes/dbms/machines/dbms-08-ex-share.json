@@ -1,0 +1,53 @@
+{
+  "kind": "database",
+  "view": "forms/rejoin",
+  "title": "The shared column is a key",
+  "data": {
+    "cases": [
+      {
+        "name": "R",
+        "table": {
+          "name": "r",
+          "cols": [
+            "A",
+            "B",
+            "C"
+          ],
+          "rows": [
+            [
+              1,
+              4,
+              6
+            ],
+            [
+              1,
+              4,
+              7
+            ],
+            [
+              2,
+              4,
+              6
+            ]
+          ]
+        },
+        "parts": [
+          {
+            "name": "AB",
+            "cols": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "name": "AC",
+            "cols": [
+              "A",
+              "C"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

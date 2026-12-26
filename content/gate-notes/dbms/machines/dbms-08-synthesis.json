@@ -1,0 +1,25 @@
+{
+  "kind": "database",
+  "view": "forms/synthesis",
+  "title": "Four steps to 3NF",
+  "hint": "The second table needs a key of its own.",
+  "data": {
+    "tables": [
+      {
+        "name": "Key inside",
+        "schema": "ABCDE",
+        "fds": "AB -> C; C -> D; C -> E"
+      },
+      {
+        "name": "Key missing",
+        "schema": "ABCD",
+        "fds": "A -> B; C -> D"
+      },
+      {
+        "name": "Table in table",
+        "schema": "ABC",
+        "fds": "AB -> C; C -> B"
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "kind": "database",
+  "view": "forms/hidden",
+  "title": "In 3NF, and still a copy",
+  "hint": "Each teacher teaches one subject.",
+  "data": {
+    "tables": [
+      {
+        "name": "learns",
+        "table": {
+          "name": "learns",
+          "cols": [
+            "roll",
+            "subject",
+            "teacher"
+          ],
+          "key": [
+            "roll",
+            "subject"
+          ],
+          "rows": [
+            [
+              1,
+              "DB",
+              "Meera"
+            ],
+            [
+              2,
+              "DB",
+              "Meera"
+            ],
+            [
+              3,
+              "DB",
+              "Kabir"
+            ],
+            [
+              1,
+              "CN",
+              "Arun"
+            ],
+            [
+              2,
+              "CN",
+              "Arun"
+            ]
+          ]
+        },
+        "fds": "roll, subject -> teacher; teacher -> subject"
+      }
+    ]
+  }
+}

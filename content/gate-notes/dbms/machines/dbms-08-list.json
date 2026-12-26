@@ -1,0 +1,50 @@
+{
+  "kind": "database",
+  "view": "forms/atomic",
+  "title": "A list in one cell",
+  "hint": "Watch the key when the rows appear.",
+  "data": {
+    "table": {
+      "name": "student",
+      "cols": [
+        "roll",
+        "name",
+        "course"
+      ],
+      "key": [
+        "roll"
+      ],
+      "rows": [
+        [
+          1,
+          "Asha",
+          [
+            "C1",
+            "C2",
+            "C3"
+          ]
+        ],
+        [
+          2,
+          "Ravi",
+          [
+            "C1",
+            "C3"
+          ]
+        ],
+        [
+          4,
+          "Omar",
+          "C5"
+        ]
+      ]
+    },
+    "col": "course",
+    "key": [
+      "roll",
+      "course"
+    ],
+    "ask": "Who takes C3?",
+    "depends": "roll -> name"
+  }
+}

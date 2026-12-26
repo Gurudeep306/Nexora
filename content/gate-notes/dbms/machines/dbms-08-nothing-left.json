@@ -1,0 +1,91 @@
+{
+  "kind": "database",
+  "view": "forms/hidden",
+  "title": "Search a table in BCNF",
+  "hint": "Meera stands there twice. Is that a copy?",
+  "wide": true,
+  "data": {
+    "tables": [
+      {
+        "name": "BCNF",
+        "table": {
+          "name": "course",
+          "cols": [
+            "course_id",
+            "title",
+            "teacher"
+          ],
+          "key": [
+            "course_id"
+          ],
+          "rows": [
+            [
+              "C1",
+              "Databases",
+              "Meera"
+            ],
+            [
+              "C2",
+              "Networks",
+              "Arun"
+            ],
+            [
+              "C3",
+              "Algorithms",
+              "Meera"
+            ],
+            [
+              "C4",
+              "Circuits",
+              "Leela"
+            ]
+          ]
+        },
+        "fds": "course_id -> title, teacher"
+      },
+      {
+        "name": "Only 3NF",
+        "table": {
+          "name": "learns",
+          "cols": [
+            "roll",
+            "subject",
+            "teacher"
+          ],
+          "key": [
+            "roll",
+            "subject"
+          ],
+          "rows": [
+            [
+              1,
+              "DB",
+              "Meera"
+            ],
+            [
+              2,
+              "DB",
+              "Meera"
+            ],
+            [
+              3,
+              "DB",
+              "Kabir"
+            ],
+            [
+              1,
+              "CN",
+              "Arun"
+            ],
+            [
+              2,
+              "CN",
+              "Arun"
+            ]
+          ]
+        },
+        "fds": "roll, subject -> teacher; teacher -> subject"
+      }
+    ]
+  }
+}

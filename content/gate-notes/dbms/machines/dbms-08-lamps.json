@@ -1,0 +1,37 @@
+{
+  "kind": "database",
+  "view": "forms/lamps",
+  "title": "Three questions, three answers",
+  "hint": "Move one attribute and see which answer changes.",
+  "data": {
+    "splits": [
+      {
+        "name": "AB, BC",
+        "schema": "ABC",
+        "fds": "A -> B; B -> C",
+        "parts": [
+          "AB",
+          "BC"
+        ]
+      },
+      {
+        "name": "AB, AC",
+        "schema": "ABC",
+        "fds": "A -> B; B -> C",
+        "parts": [
+          "AB",
+          "AC"
+        ]
+      },
+      {
+        "name": "AC, BC",
+        "schema": "ABC",
+        "fds": "A -> B; B -> C",
+        "parts": [
+          "AC",
+          "BC"
+        ]
+      }
+    ]
+  }
+}

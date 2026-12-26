@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "forms/ladder",
+  "title": "Three good arrows, one bad",
+  "data": {
+    "tables": [
+      {
+        "name": "R",
+        "schema": "ABCDE",
+        "fds": "A -> BCDE; BC -> ADE; D -> E"
+      }
+    ]
+  }
+}

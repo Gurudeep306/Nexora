@@ -1,0 +1,25 @@
+{
+  "kind": "database",
+  "view": "forms/splitLab",
+  "title": "Your own split",
+  "hint": "Parts with spaces between them. Then choose what to look at.",
+  "data": {
+    "tries": [
+      {
+        "name": "A chain",
+        "schema": "ABC",
+        "fds": "A -> B; B -> C"
+      },
+      {
+        "name": "Way back",
+        "schema": "ABC",
+        "fds": "AB -> C; C -> B"
+      }
+    ],
+    "parts": [
+      "AB BC",
+      "AB AC",
+      "AC BC"
+    ]
+  }
+}

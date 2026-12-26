@@ -1,0 +1,18 @@
+{
+  "kind": "database",
+  "view": "forms/lamps",
+  "title": "Good, but not BCNF",
+  "data": {
+    "splits": [
+      {
+        "name": "R",
+        "schema": "ABCD",
+        "fds": "AB -> C; C -> B; A -> D",
+        "parts": [
+          "ABC",
+          "AD"
+        ]
+      }
+    ]
+  }
+}

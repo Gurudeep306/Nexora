@@ -1,0 +1,20 @@
+{
+  "kind": "database",
+  "view": "forms/lamps",
+  "title": "7. Three questions",
+  "wide": true,
+  "data": {
+    "splits": [
+      {
+        "name": "college",
+        "schema": "roll, name, course_id, title, marks",
+        "fds": "roll -> name; course_id -> title; roll, course_id -> marks",
+        "parts": [
+          "roll, name",
+          "course_id, title",
+          "roll, course_id, marks"
+        ]
+      }
+    ]
+  }
+}

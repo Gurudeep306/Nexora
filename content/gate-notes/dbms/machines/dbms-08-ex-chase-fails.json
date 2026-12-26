@@ -1,0 +1,19 @@
+{
+  "kind": "database",
+  "view": "forms/chase",
+  "title": "The chase gets stuck",
+  "data": {
+    "splits": [
+      {
+        "name": "R",
+        "schema": "ABCD",
+        "fds": "B -> C; D -> A",
+        "parts": [
+          "AB",
+          "BC",
+          "CD"
+        ]
+      }
+    ]
+  }
+}

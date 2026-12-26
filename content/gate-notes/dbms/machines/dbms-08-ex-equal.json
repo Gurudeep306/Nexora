@@ -1,0 +1,19 @@
+{
+  "kind": "database",
+  "view": "forms/gates",
+  "title": "Two names for a student",
+  "wide": true,
+  "data": {
+    "tables": [
+      {
+        "name": "grade",
+        "schema": "roll, name, course, grade",
+        "fds": "roll -> name; name -> roll; roll, course -> grade"
+      }
+    ],
+    "forms": [
+      "BCNF",
+      "3NF"
+    ]
+  }
+}

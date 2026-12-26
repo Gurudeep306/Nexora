@@ -1,0 +1,25 @@
+{
+  "kind": "database",
+  "view": "forms/gates",
+  "title": "Every arrow needs an open gate",
+  "hint": "Look at the second table: which gate lets C → A pass?",
+  "data": {
+    "tables": [
+      {
+        "name": "A chain",
+        "schema": "ABC",
+        "fds": "A -> B; B -> C"
+      },
+      {
+        "name": "A way back",
+        "schema": "ABC",
+        "fds": "AB -> C; C -> A"
+      },
+      {
+        "name": "Three arrows",
+        "schema": "ABCD",
+        "fds": "AB -> C; C -> D; D -> A"
+      }
+    ]
+  }
+}

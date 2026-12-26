@@ -1,0 +1,16 @@
+{
+  "kind": "database",
+  "view": "forms/mix",
+  "title": "Mostly reading",
+  "data": {
+    "reads": [
+      5,
+      1
+    ],
+    "writes": [
+      2,
+      10
+    ],
+    "share": 80
+  }
+}

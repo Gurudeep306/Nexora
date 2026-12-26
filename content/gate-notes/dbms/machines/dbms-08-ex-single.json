@@ -1,0 +1,15 @@
+{
+  "kind": "database",
+  "view": "forms/partial",
+  "title": "A key of one attribute",
+  "wide": true,
+  "data": {
+    "tables": [
+      {
+        "name": "student",
+        "schema": "roll, name, dept, building",
+        "fds": "roll -> name, dept; dept -> building"
+      }
+    ]
+  }
+}

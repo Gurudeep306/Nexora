@@ -1,0 +1,15 @@
+{
+  "kind": "database",
+  "view": "forms/ladder",
+  "title": "Each arrow climbs a ladder",
+  "hint": "The lowest rung that is taken is the answer.",
+  "data": {
+    "tables": [
+      {
+        "name": "R",
+        "schema": "ABCDE",
+        "fds": "AB -> C; C -> D; B -> E"
+      }
+    ]
+  }
+}

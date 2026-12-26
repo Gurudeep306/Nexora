@@ -1,0 +1,91 @@
+{
+  "kind": "database",
+  "view": "dependencies/split",
+  "title": "6. Cut and joined",
+  "wide": true,
+  "data": {
+    "table": {
+      "name": "college",
+      "cols": [
+        "roll",
+        "course_id",
+        "title",
+        "teacher",
+        "marks"
+      ],
+      "key": [
+        "roll",
+        "course_id"
+      ],
+      "rows": [
+        [
+          1,
+          "C1",
+          "Databases",
+          "Meera",
+          88
+        ],
+        [
+          1,
+          "C2",
+          "Networks",
+          "Arun",
+          75
+        ],
+        [
+          2,
+          "C1",
+          "Databases",
+          "Meera",
+          64
+        ],
+        [
+          4,
+          "C5",
+          "Machines",
+          "John",
+          55
+        ],
+        [
+          5,
+          "C1",
+          "Databases",
+          "Meera",
+          95
+        ],
+        [
+          5,
+          "C2",
+          "Networks",
+          "Arun",
+          89
+        ]
+      ]
+    },
+    "parts": [
+      {
+        "name": "enrolled",
+        "cols": [
+          "roll",
+          "course_id",
+          "marks"
+        ],
+        "key": [
+          "roll",
+          "course_id"
+        ]
+      },
+      {
+        "name": "course",
+        "cols": [
+          "course_id",
+          "title",
+          "teacher"
+        ],
+        "key": [
+          "course_id"
+        ]
+      }
+    ]
+  }
+}

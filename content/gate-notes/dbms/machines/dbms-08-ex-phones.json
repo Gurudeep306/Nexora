@@ -1,0 +1,40 @@
+{
+  "kind": "database",
+  "view": "forms/atomic",
+  "title": "Two phones in one cell",
+  "data": {
+    "table": {
+      "name": "person",
+      "cols": [
+        "id",
+        "name",
+        "phone"
+      ],
+      "key": [
+        "id"
+      ],
+      "rows": [
+        [
+          1,
+          "Asha",
+          [
+            "98",
+            "70"
+          ]
+        ],
+        [
+          2,
+          "Ravi",
+          "81"
+        ]
+      ]
+    },
+    "col": "phone",
+    "key": [
+      "id",
+      "phone"
+    ],
+    "ask": "Whose number is 70?",
+    "depends": "id -> name"
+  }
+}

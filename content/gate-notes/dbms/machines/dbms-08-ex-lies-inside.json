@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "forms/synthesis",
+  "title": "One table lies in another",
+  "data": {
+    "tables": [
+      {
+        "name": "R",
+        "schema": "ABCD",
+        "fds": "AB -> CD; D -> A"
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "kind": "database",
+  "view": "forms/hidden",
+  "title": "Which cells are copies?",
+  "data": {
+    "tables": [
+      {
+        "name": "posted",
+        "table": {
+          "name": "post",
+          "cols": [
+            "street",
+            "city",
+            "pin"
+          ],
+          "key": [
+            "street",
+            "city"
+          ],
+          "rows": [
+            [
+              "MG Road",
+              "Pune",
+              411
+            ],
+            [
+              "Hill St",
+              "Pune",
+              411
+            ],
+            [
+              "MG Road",
+              "Surat",
+              395
+            ],
+            [
+              "Lake St",
+              "Pune",
+              412
+            ]
+          ]
+        },
+        "fds": "street, city -> pin; pin -> city"
+      }
+    ]
+  }
+}

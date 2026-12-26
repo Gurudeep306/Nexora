@@ -1,0 +1,18 @@
+{
+  "kind": "database",
+  "view": "forms/preserved",
+  "title": "Kept, but in no part",
+  "data": {
+    "splits": [
+      {
+        "name": "R",
+        "schema": "ABC",
+        "fds": "A -> B; B -> C; A -> C",
+        "parts": [
+          "AB",
+          "BC"
+        ]
+      }
+    ]
+  }
+}

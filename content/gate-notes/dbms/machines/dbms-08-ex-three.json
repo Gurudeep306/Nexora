@@ -1,0 +1,19 @@
+{
+  "kind": "database",
+  "view": "forms/chase",
+  "title": "Three parts on a chain",
+  "data": {
+    "splits": [
+      {
+        "name": "R",
+        "schema": "ABCD",
+        "fds": "A -> B; A -> C; C -> D",
+        "parts": [
+          "AB",
+          "AC",
+          "CD"
+        ]
+      }
+    ]
+  }
+}

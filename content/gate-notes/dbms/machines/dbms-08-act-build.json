@@ -1,0 +1,15 @@
+{
+  "kind": "database",
+  "view": "forms/synthesis",
+  "title": "5. Three tables",
+  "wide": true,
+  "data": {
+    "tables": [
+      {
+        "name": "college",
+        "schema": "roll, name, course_id, title, teacher, marks",
+        "fds": "roll -> name; course_id -> title, teacher; roll, course_id -> marks"
+      }
+    ]
+  }
+}

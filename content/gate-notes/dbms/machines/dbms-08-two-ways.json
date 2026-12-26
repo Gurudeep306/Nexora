@@ -1,0 +1,104 @@
+{
+  "kind": "database",
+  "view": "forms/rejoin",
+  "title": "Two ways to cut",
+  "hint": "Cut on roll first, then on dept.",
+  "data": {
+    "cases": [
+      {
+        "name": "Share roll",
+        "table": {
+          "name": "stay",
+          "cols": [
+            "roll",
+            "dept",
+            "room"
+          ],
+          "key": [
+            "roll"
+          ],
+          "rows": [
+            [
+              1,
+              "CS",
+              "R1"
+            ],
+            [
+              2,
+              "CS",
+              "R2"
+            ],
+            [
+              4,
+              "ME",
+              "R3"
+            ]
+          ]
+        },
+        "parts": [
+          {
+            "name": "part 1",
+            "cols": [
+              "roll",
+              "dept"
+            ]
+          },
+          {
+            "name": "part 2",
+            "cols": [
+              "roll",
+              "room"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Share dept",
+        "table": {
+          "name": "stay",
+          "cols": [
+            "roll",
+            "dept",
+            "room"
+          ],
+          "key": [
+            "roll"
+          ],
+          "rows": [
+            [
+              1,
+              "CS",
+              "R1"
+            ],
+            [
+              2,
+              "CS",
+              "R2"
+            ],
+            [
+              4,
+              "ME",
+              "R3"
+            ]
+          ]
+        },
+        "parts": [
+          {
+            "name": "part 1",
+            "cols": [
+              "roll",
+              "dept"
+            ]
+          },
+          {
+            "name": "part 2",
+            "cols": [
+              "dept",
+              "room"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

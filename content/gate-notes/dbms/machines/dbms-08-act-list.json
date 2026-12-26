@@ -1,0 +1,48 @@
+{
+  "kind": "database",
+  "view": "forms/atomic",
+  "title": "1. A list in a cell",
+  "data": {
+    "table": {
+      "name": "college",
+      "cols": [
+        "roll",
+        "name",
+        "course_id"
+      ],
+      "key": [
+        "roll"
+      ],
+      "rows": [
+        [
+          1,
+          "Asha",
+          [
+            "C1",
+            "C2"
+          ]
+        ],
+        [
+          2,
+          "Ravi",
+          "C1"
+        ],
+        [
+          5,
+          "Divya",
+          [
+            "C1",
+            "C2"
+          ]
+        ]
+      ]
+    },
+    "col": "course_id",
+    "key": [
+      "roll",
+      "course_id"
+    ],
+    "ask": "Who takes C2?",
+    "depends": "roll -> name"
+  }
+}

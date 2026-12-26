@@ -1,0 +1,17 @@
+{
+  "kind": "database",
+  "view": "forms/mix",
+  "title": "When does a copy pay?",
+  "hint": "Pull the point. Where does the cheaper line change?",
+  "data": {
+    "reads": [
+      6,
+      2
+    ],
+    "writes": [
+      2,
+      14
+    ],
+    "share": 90
+  }
+}

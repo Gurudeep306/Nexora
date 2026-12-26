@@ -1,0 +1,105 @@
+{
+  "kind": "database",
+  "view": "forms/swap",
+  "title": "Try a claim on rows",
+  "hint": "The first table keeps A →→ B, and A gives no single B.",
+  "data": {
+    "cases": [
+      {
+        "name": "Only MVD",
+        "table": {
+          "name": "r",
+          "cols": [
+            "A",
+            "B",
+            "C"
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              2
+            ],
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              1,
+              2,
+              2
+            ]
+          ]
+        },
+        "x": "A",
+        "y": "B"
+      },
+      {
+        "name": "A → B",
+        "table": {
+          "name": "r",
+          "cols": [
+            "A",
+            "B",
+            "C"
+          ],
+          "rows": [
+            [
+              1,
+              5,
+              1
+            ],
+            [
+              1,
+              5,
+              2
+            ],
+            [
+              2,
+              6,
+              1
+            ]
+          ]
+        },
+        "x": "A",
+        "y": "B"
+      },
+      {
+        "name": "Broken",
+        "table": {
+          "name": "r",
+          "cols": [
+            "A",
+            "B",
+            "C"
+          ],
+          "rows": [
+            [
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              2,
+              1,
+              2
+            ]
+          ]
+        },
+        "x": "A",
+        "y": "B"
+      }
+    ]
+  }
+}

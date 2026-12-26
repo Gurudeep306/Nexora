@@ -1,0 +1,20 @@
+{
+  "kind": "database",
+  "view": "forms/gates",
+  "title": "The gate that let it in",
+  "hint": "Switch to BCNF: the second gate is gone.",
+  "wide": true,
+  "data": {
+    "tables": [
+      {
+        "name": "learns",
+        "schema": "roll, subject, teacher",
+        "fds": "roll, subject -> teacher; teacher -> subject"
+      }
+    ],
+    "forms": [
+      "3NF",
+      "BCNF"
+    ]
+  }
+}

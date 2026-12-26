@@ -1,0 +1,15 @@
+{
+  "kind": "database",
+  "view": "forms/bcnf",
+  "title": "Cut where BCNF breaks",
+  "hint": "The name over a box is the arrow that breaks it.",
+  "data": {
+    "tables": [
+      {
+        "name": "R",
+        "schema": "ABCD",
+        "fds": "A -> B; B -> C; C -> D"
+      }
+    ]
+  }
+}

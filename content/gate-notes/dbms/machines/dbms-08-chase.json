@@ -1,0 +1,30 @@
+{
+  "kind": "database",
+  "view": "forms/chase",
+  "title": "Chase it to the end",
+  "hint": "The second split ends without a row of a's.",
+  "data": {
+    "splits": [
+      {
+        "name": "Lossless",
+        "schema": "ABCDE",
+        "fds": "A -> C; C -> D; B -> E",
+        "parts": [
+          "ABE",
+          "AC",
+          "CD"
+        ]
+      },
+      {
+        "name": "Lossy",
+        "schema": "ABCD",
+        "fds": "A -> B; C -> D",
+        "parts": [
+          "AB",
+          "BC",
+          "CD"
+        ]
+      }
+    ]
+  }
+}

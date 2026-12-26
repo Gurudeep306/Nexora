@@ -1,0 +1,79 @@
+{
+  "kind": "database",
+  "view": "dependencies/split",
+  "title": "The half gets its own table",
+  "hint": "The column that both tables share joins them again.",
+  "wide": true,
+  "data": {
+    "table": {
+      "name": "college",
+      "cols": [
+        "roll",
+        "course_id",
+        "title",
+        "marks"
+      ],
+      "key": [
+        "roll",
+        "course_id"
+      ],
+      "rows": [
+        [
+          1,
+          "C1",
+          "Databases",
+          88
+        ],
+        [
+          1,
+          "C2",
+          "Networks",
+          75
+        ],
+        [
+          2,
+          "C1",
+          "Databases",
+          64
+        ],
+        [
+          5,
+          "C1",
+          "Databases",
+          95
+        ],
+        [
+          5,
+          "C2",
+          "Networks",
+          89
+        ]
+      ]
+    },
+    "parts": [
+      {
+        "name": "enrolled",
+        "cols": [
+          "roll",
+          "course_id",
+          "marks"
+        ],
+        "key": [
+          "roll",
+          "course_id"
+        ]
+      },
+      {
+        "name": "course",
+        "cols": [
+          "course_id",
+          "title"
+        ],
+        "key": [
+          "course_id"
+        ]
+      }
+    ],
+    "end": "The title hangs on the whole key of its own table. Both tables are in 2NF."
+  }
+}

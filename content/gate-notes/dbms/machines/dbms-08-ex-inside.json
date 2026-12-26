@@ -1,0 +1,18 @@
+{
+  "kind": "database",
+  "view": "forms/preserved",
+  "title": "All inside",
+  "data": {
+    "splits": [
+      {
+        "name": "R",
+        "schema": "ABCD",
+        "fds": "A -> BC; C -> D",
+        "parts": [
+          "ABC",
+          "CD"
+        ]
+      }
+    ]
+  }
+}
