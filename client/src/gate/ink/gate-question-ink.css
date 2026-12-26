@@ -22,9 +22,9 @@
 :root[data-ui='ink'] :is([data-gate-q], [data-check-q]) .qc-masthead-line a:hover { text-decoration: underline; text-underline-offset: 3px; }
 :root[data-ui='ink'] :is([data-gate-q], [data-check-q]) .qc-body { padding: var(--s5) 0 0; }
 
-/* The stem: reading face, 68ch. */
+/* The stem: reading face, 68ch, or the whole column where a page sets --q-max (lessons do). */
 :root[data-ui='ink'] :is([data-gate-q], [data-check-q]) .qc-text {
-  max-inline-size: 68ch; color: var(--text); font: var(--w-ui) var(--t-read) / var(--lh-read) var(--font-read);
+  max-inline-size: var(--q-max, 68ch); color: var(--text); font: var(--w-ui) var(--t-read) / var(--lh-read) var(--font-read);
 }
 :root[data-ui='ink'] :is([data-gate-q], [data-check-q]) .qc-hint { color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 
@@ -83,9 +83,9 @@
 :root[data-ui='ink'] :is([data-gate-q], [data-check-q]) .qc-text-action:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 :root[data-ui='ink'] :is([data-gate-q], [data-check-q]) .qc-timer { color: var(--text-2); font: var(--w-ui) var(--t-sm) / 1 var(--font-ui); font-variant-numeric: tabular-nums; }
 
-/* The solution reads like the reader: reading face, 68ch, no slab. */
+/* The solution reads like the reader: reading face, 68ch (the column in a lesson), no slab. */
 :root[data-ui='ink'] :is([data-gate-q], [data-check-q]) .qc-solution { background: none; background-image: none; box-shadow: none; border: 1px solid transparent; padding-inline: 0; }
-:root[data-ui='ink'] :is([data-gate-q], [data-check-q]) .qc-solution-body { max-inline-size: 68ch; font: var(--w-ui) var(--t-read) / var(--lh-read) var(--font-read); color: var(--text); }
+:root[data-ui='ink'] :is([data-gate-q], [data-check-q]) .qc-solution-body { max-inline-size: var(--q-max, 68ch); font: var(--w-ui) var(--t-read) / var(--lh-read) var(--font-read); color: var(--text); }
 
 /* Check, and Next after it, is the one primary: an ink button (D5). */
 :root[data-ui='ink'] :is([data-gate-q], [data-check-q]) :is(.qc-check, .qc-next) {
@@ -162,7 +162,7 @@
 :root[data-ui='ink'] :is(.rf-prose, body) .gfx-label { color: var(--text-2); font-weight: var(--w-label); }
 :root[data-ui='ink'] :is(.rf-prose, body) .gfx-link { padding: 0; border: 0; background: none; color: var(--text-2); font: inherit; cursor: pointer; }
 :root[data-ui='ink'] :is(.rf-prose, body) .gfx-link:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
-:root[data-ui='ink'] :is(.rf-prose, body) .gfx-alt { max-inline-size: 68ch; margin-block-start: var(--s1); color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] :is(.rf-prose, body) .gfx-alt { max-inline-size: var(--q-max, 68ch); margin-block-start: var(--s1); color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-sm) var(--font-ui); }
 
 /* ── Practice polish (2026-12-19), in the finish layer's language (styles/ink-finish.css) ──
    The subject and topic sit on their own line under the paper line; the timer sits with the

@@ -8,9 +8,9 @@
 */
 
 /* ── The page (being written, error, loading, question bank) ─────────────── */
-:root[data-ui='ink'] .lbi-page { inline-size: 100%; max-inline-size: 900px; margin-inline: auto; padding-block-end: var(--s7, 48px); }
-:root[data-ui='ink'] .lbi-lead { max-inline-size: 68ch; margin: 0 0 var(--s4); color: var(--text); font: var(--w-ui) var(--t-read) / var(--lh-read) var(--font-read); }
-:root[data-ui='ink'] .lbi-body { max-inline-size: 68ch; margin: 0 0 var(--s5); color: var(--text-2); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
+:root[data-ui='ink'] .lbi-page { inline-size: 100%; max-inline-size: var(--lesson-max); margin-inline: auto; padding-block-end: var(--s7, 48px); }
+:root[data-ui='ink'] .lbi-lead { margin: 0 0 var(--s4); color: var(--text); font: var(--w-ui) var(--t-read) / var(--lh-read) var(--font-read); }
+:root[data-ui='ink'] .lbi-body { margin: 0 0 var(--s5); color: var(--text-2); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
 :root[data-ui='ink'] .lbi-links { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin: 0; }
 :root[data-ui='ink'] .lbi-link { color: var(--link); font: var(--w-label) var(--t-ui) / var(--lh-sm) var(--font-ui); text-decoration: none; }
 :root[data-ui='ink'] .lbi-link:hover { text-decoration: underline; text-underline-offset: 3px; }

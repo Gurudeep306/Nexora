@@ -206,7 +206,23 @@
 
 /* Text */
 :root[data-ui='ink'] :is(h1, h2, h3, h4, figcaption, .t-h1, .t-h2, .t-h3, .t-h4) { text-wrap: balance; }
-:root[data-ui='ink'] :is(p, li, dd, blockquote) { text-wrap: pretty; }
+:where(:root[data-ui='ink']) :is(p, li, dd, blockquote) { text-wrap: pretty; }
+
+/* Book text: running text everywhere (lessons, questions, problem statements, solutions, posts, answers,
+   job pages) has straight left and right edges; a long word breaks with a hyphen instead of leaving a wide gap. Not in tables,
+   figures, stages, labs, buttons or code, nor on phones, where lines are too short for it. A new kind of page text joins the list here, never with its own rule. */
+@media (min-width: 640px) {
+  :where(:root[data-ui='ink']) :is(.rf-standfirst, .ph-fact, .lc-blurb, .ep-lead, .ep-hop-why, .ci-stream-line, .tsi-quiet, .pfx-bio),
+  :where(:root[data-ui='ink']) :where(.rf-prose, .nr-prose, .md, .sj-bank, [data-gate-q], .sv-statement, .nx-statement, .iws-prose, .jo-prose, .learn-prose, .so-body, .pti-body, .ai-md:not(.ai-md-compact)) :is(p, li, dd, blockquote):where(:not(.pls-scene, .lab-hint, .lab-lists, :is(table, figure, .fig, .el-stage, button, label, pre, nav, .plb dl, .is-trick) *)) {
+    text-align: justify; text-wrap: wrap; hyphens: auto; hyphenate-limit-chars: 8 4 4;
+  }
+  :where(:root[data-ui='ink']) :is(p, li, blockquote) > :where(table, figure, .fig, button, label, pre, nav, code, .katex) { text-align: start; hyphens: manual; }
+}
+/* Lessons read larger where there is room, the same in every course, and their questions fill the column. */
+@media (min-width: 1440px) { :root[data-ui='ink'] :is(.rf-col, .nr-main) { --t-read: 1.1875rem; } }
+@media (min-width: 1800px) { :root[data-ui='ink'] :is(.rf-col, .nr-main) { --t-read: 1.25rem; } }
+:root[data-ui='ink'] :is(.rf-col, .lbi-page, .sj-bank) { --q-max: none; }
+
 :root[data-ui='ink'] :is(table, time, .t-num, [data-num]) { font-variant-numeric: tabular-nums; }
 :root[data-ui='ink'] :is(h1, h2, h3, [id]) { scroll-margin-top: calc(var(--topbar) + 16px); }
 

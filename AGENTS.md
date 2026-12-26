@@ -426,7 +426,7 @@ from a range, since test files run in parallel and a clash fails the run.
   between. **Every lesson of every course has the same width (owner,
   2026-12-25)**: the column fills the room between the panels, up to
   `--lesson-max` (`styles/ink.css`); simple drawings stop at `--lesson-fig`,
-  centred. Never cap a lesson's text narrower, and add a new course's lesson
+  centred. The blocks inside follow it (no `68ch` caps; a question's text reads `--q-max`). Running text is set like a book, justified and hyphenated, by one rule for the whole site ("Book text" in `styles/ink.css`): add a new kind of page text to its list, never a rule of its own. Never cap a lesson's text narrower, and add a new course's lesson
   address to `isReaderRoute` and `focusMode` or its lessons keep the site's
   sidebar. Reading pages use the whole window (`isReaderRoute`), with
   no GATE frame and no Dock. GATE notes and DSA lessons both use it, and a

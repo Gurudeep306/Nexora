@@ -104,7 +104,7 @@ export function AtlasView({ id, label, data, lang }: { id: string; label: string
   }, [id])
 
   return (
-    <IndexTemplate variant="narrow" header={<PageHeader title={label} fact={data.line} />}>
+    <IndexTemplate variant="course" header={<PageHeader title={label} fact={data.line} />}>
       <div className="lh lh-atlas">
         <div className="lh-atlas-top">
           <dl className="lh-atlas-about">
