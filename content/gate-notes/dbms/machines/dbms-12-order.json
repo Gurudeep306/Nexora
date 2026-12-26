@@ -1,0 +1,18 @@
+{
+  "kind": "database",
+  "view": "schedules/order",
+  "title": "Read the order from the graph",
+  "hint": "In the second schedule somebody has a choice.",
+  "data": {
+    "cases": [
+      {
+        "name": "One order",
+        "schedule": "r2(X) w3(X) r3(Y) w1(Y) w2(Z) r1(Z)"
+      },
+      {
+        "name": "More than one",
+        "schedule": "r2(X) w3(X) w2(Z) r1(Z)"
+      }
+    ]
+  }
+}

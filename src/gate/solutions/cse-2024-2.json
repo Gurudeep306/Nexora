@@ -1957,7 +1957,7 @@
           "reason": "Isolation is about concurrent transactions not seeing each other's intermediate states."
         }
       ],
-      "shortcut": "\"Persist after commit despite crash\" → D of ACID.",
+      "shortcut": "Was “done” said before the crash? Yes: the user has been informed. What was said to be done must stay, and that is durability.\n\n- **Works when:** a sentence has a crash and tells you whether the commit came first.\n- **Fails when:** the crash comes **before** the commit. The same words “system crashes” then ask for atomicity: the half must go.",
       "pitfalls": [
         "Confusing durability with atomicity — atomicity is about *partial* transactions, durability about *committed* ones."
       ],

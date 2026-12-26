@@ -2040,7 +2040,8 @@
           "reason": "Cyclic precedence graph and fails view equivalence with both serial orders."
         }
       ],
-      "verification": "Re-listed every pair of conflicting operations on A and B from the table."
+      "verification": "Re-listed every pair of conflicting operations on A and B from the table.",
+      "shortcut": "On $A$, $T_1$ is first: step 3 before step 4. On $B$, $T_2$ is first: step 2 before step 8. That is a circle, so A and B are out. 2PL lets only conflict serializable schedules through, so C is out as well.\n\n- **Works when:** the schedule is not serializable.\n- **Fails when:** it **is** serializable. Then 2PL may still refuse it, and you must place the locks."
     },
     "cse-1999-a-32": {
       "approach": "The FDs form a cycle S→T→U→V→S, so every single attribute is a candidate key; every attribute is prime, so any decomposition is in 3NF (hence 2NF).",

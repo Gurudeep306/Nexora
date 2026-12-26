@@ -85,7 +85,7 @@ function tex(src: string, display: boolean) {
   if (html === undefined) {
     try {
       // Long inline maths may wrap after a comma or a plus on narrow screens.
-      const body = display ? src : src.replace(/\\text\w*\{[^{}]*\}|(?<!\\)[,+]/g, (m) => (m.length > 1 ? m : `${m}\\allowbreak `))
+      const body = display ? src : src.replace(/\\text\w*\{[^{}]*\}|(?<!\\)(?:[,+]|\\;)/g, (m) => (m.startsWith('\\text') ? m : `${m}\\allowbreak `))
       html = katex.renderToString(body, { displayMode: display, throwOnError: false, strict: 'ignore', output: 'htmlAndMathml' })
     } catch {
       html = src.replace(/&/g, '&amp;').replace(/</g, '&lt;')

@@ -4547,7 +4547,8 @@
           "reason": "$S_2$ is conflict-equivalent to the serial schedule $T_2,T_1$."
         }
       ],
-      "verification": "Reordered $S_2$ by swapping non-conflicting adjacent operations into $r_2(X)r_2(Y)w_2(Y)r_1(X)r_1(Y)w_1(X)$ — a serial $T_2T_1$ schedule."
+      "verification": "Reordered $S_2$ by swapping non-conflicting adjacent operations into $r_2(X)r_2(Y)w_2(Y)r_1(X)r_1(Y)w_1(X)$ — a serial $T_2T_1$ schedule.",
+      "shortcut": "Who is first on each item? $S_1$: $T_1$ on $Y$, $T_2$ on $X$. Circle. $S_2$: $T_2$ on both. Right.\n\n- **Works when:** only two transactions take part.\n- **Fails when:** you count a pair of reads as “first”. $r_1(X)$ before $r_2(X)$ says nothing, because nobody writes."
     },
     "cse-2007-cs-65": {
       "shortcut": "Test the options with $n = 1$. A lone station succeeds with chance $p$. Only (A) and (C) give $p$. With $n = 2$ there are two ways to be the only one, so the factor $n$ is needed: (A).\n\n- **Works when:** some station, no matter which, is the only sender.\n- **Fails when:** the question names one station. Then (C) is right.",

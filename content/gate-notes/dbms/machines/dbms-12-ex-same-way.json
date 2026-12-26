@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "schedules/graph",
+  "title": "Mixed, and still right",
+  "data": {
+    "cases": [
+      {
+        "name": "Mixed and right",
+        "schedule": "r2(X) r1(Y) w2(X) r1(X) w1(Y) w1(X)"
+      }
+    ]
+  }
+}

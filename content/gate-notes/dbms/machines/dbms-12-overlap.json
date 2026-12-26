@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "schedules/overlap",
+  "title": "Why mix them at all?",
+  "hint": "Add transactions, and compare the two times again.",
+  "data": {
+    "n": 3,
+    "cpu": 2,
+    "disk": 6
+  }
+}

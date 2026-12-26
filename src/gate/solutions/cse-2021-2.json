@@ -2883,7 +2883,8 @@
           }
         ],
         "edges": []
-      }
+      },
+      "shortcut": "For Q: $T_3$ reads the $X$ that $T_1$ wrote. If $T_3$ commits first, the reader's commit stands before the writer's. Q is false: A and C are out. For P draw the arrows: $T_1 \\to T_2 \\to T_3$ and $T_1 \\to T_3$, no circle.\n\n- **Works when:** a transaction reads a foreign value.\n- **Fails when:** no value is read from another transaction. Then any order of the commits is recoverable."
     },
     "cse-2021-2-cs-33": {
       "approach": "Show by induction that in this (Pólya) urn the probability of red on every trial stays $\\frac{r}{r+b}$: compute trial 2 explicitly and note the same algebra repeats.",

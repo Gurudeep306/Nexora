@@ -86,3 +86,50 @@ test('mixes are counted right, and a circle is a shortest one', async () => {
   assert.equal(S.circle(g('AB BC CD')), null);
   assert.deepEqual(S.circle(g('AB BC CA CB')).toSorted(), ['B', 'C']);
 });
+
+test('values, aborts and serial ends are those of the second program', async () => {
+  const R = await import(pathToFileURL(path.join(root, 'client/src/motion/database/rules/run.ts')).href);
+  const { parse, transactions } = await load();
+  const start = { X: 100, Y: 7, Z: 40 };
+  const cases = Array.from({ length: 300 }, (_, i) => {
+    const known = {};
+    return parse(some(i % 2 === 0)).map((s) => {
+      const mine = (known[s.t] ??= new Set());
+      const id = `${s.act}${s.t.slice(1)}${s.item ? `(${s.item})` : ''}`;
+      if (s.act === 'r') mine.add(s.item);
+      if (s.act !== 'w') return id;
+      const from = [...mine];
+      mine.add(s.item);
+      return `${id} = ${from.length ? `${from[rnd(from.length)]} ${['+', '-', '*'][rnd(3)]} ${[2, 5, 1.1][rnd(3)]}` : rnd(90)}`;
+    }).join('; ');
+  });
+  const lib = path.join(root, 'content/gate-notes/_checks/dbms/_lib_run.py');
+  const said = JSON.parse(execFileSync('python3', ['-B', lib, '--json'], { input: JSON.stringify(cases.map((text) => ({ text, start }))), encoding: 'utf8' }));
+  const near = (a, b, c) => { for (const x of Object.keys(b)) assert.ok(Math.abs(a[x] - b[x]) < 1e-3, `${c}: ${x} is ${a[x]}, not ${b[x]}`); };
+  cases.forEach((c, i) => {
+    const m = R.script(c);
+    R.run(m, start).forEach((s, k) => near(s.store, said[i].trace[k], c));
+    const live = transactions(m).filter((t) => !m.some((s) => s.t === t && s.act === 'a'));
+    if (live.length) for (const e of R.serialEnds(m, start)) near(e.store, said[i].ends[digits(e.order)], c);
+  });
+  assert.throws(() => R.run(R.script('w1(X) = Y + 1'), start), /not read before/);
+  assert.throws(() => R.script('r1(X) = 5'), /Only a write/);
+});
+
+test('ways through the grid count the mixes, all and serializable', async () => {
+  const S = await load();
+  const { ways } = await import(pathToFileURL(path.join(root, 'client/src/motion/database/rules/ways.ts')).href);
+  const program = (t) => S.parse(Array.from({ length: 1 + rnd(4) }, () => `${'rw'[rnd(2)]}${t}(${'XYZ'[rnd(3)]})`).join(' '));
+  for (let i = 0; i < 150; i++) {
+    const [a, b] = [program(1), program(2)];
+    const w = ways(a, b);
+    const all = S.mixes([a, b]);
+    const good = all.map((m) => S.orders(m).map(digits));
+    const end = (g) => g[a.length][b.length];
+    const name = `${S.write(a)} | ${S.write(b)}`;
+    assert.equal(end(w.all), all.length, name);
+    assert.equal(end(w.first), good.filter((o) => o.includes('12')).length, name);
+    assert.equal(end(w.second), good.filter((o) => o.includes('21')).length, name);
+    assert.equal(!!w.split, good.some((o) => !o.length), name);
+  }
+});

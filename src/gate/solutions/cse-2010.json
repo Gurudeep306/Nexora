@@ -3606,7 +3606,8 @@
           }
         ],
         "edgeTones": {}
-      }
+      },
+      "shortcut": "Who has no arrow coming in? $T_1$: Read(X) and Write(X) stand before all other writes of $X$, and nothing conflicts with it from before. Only A starts with $T_1$.\n\n- **Works when:** exactly one transaction is free at the start.\n- **Fails when:** two are free. Then options with different starts may both be right."
     },
     "cse-2010-cs-43": {
       "approach": "B → A and A → C make B a key of R, so each S tuple matches at most one R tuple on B.",

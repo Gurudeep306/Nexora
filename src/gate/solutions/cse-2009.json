@@ -3882,7 +3882,8 @@
       "pitfalls": [
         "Counting $R_1[x]$ vs $R_2[x]$ as a conflict — two reads never conflict."
       ],
-      "verification": "Swapping non-conflicting operations turns $S_2$ into $R_2[x]R_2[y]W_2[y]R_1[x]W_1[x]W_1[y]$ = serial $T_2T_1$, and $S_3$ into serial $T_1T_2$."
+      "verification": "Swapping non-conflicting operations turns $S_2$ into $R_2[x]R_2[y]W_2[y]R_1[x]W_1[x]W_1[y]$ = serial $T_2T_1$, and $S_3$ into serial $T_1T_2$.",
+      "shortcut": "$T_2$ only reads $x$, so look at $r_2(x)$ and $w_1(x)$, and at $y$. $S_1$ and $S_4$: $T_2$ is first on $x$, but $w_1(y)$ stands before $w_2(y)$ and after $r_2(y)$. Out. In $S_2$ $T_2$ is first everywhere, in $S_3$ $T_1$.\n\n- **Works when:** only two transactions take part.\n- **Fails when:** three take part. Then “who is first” can agree for each two, and there is still a circle."
     },
     "cse-2009-cs-44": {
       "approach": "Simulate the insertions. A leaf holds at most 2 keys, so a third key forces a split. Taking the split that keeps leaves full on the left (2 keys left, 1 right, separator = largest key of the left leaf, keys ≤ separator go left) maximises the splits and gives 4.",
