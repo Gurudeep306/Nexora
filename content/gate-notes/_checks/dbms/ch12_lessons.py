@@ -1,6 +1,7 @@
 """Chapter 12: what the lessons and figures say, worked out from the definitions (_lib_schedule.py and _lib_run.py)."""
 from _figs12 import FIGS
 from _lib_run import run, serial_ends
+from _lib_schedule import conflicts, orders, parse, reach
 
 FIGS.check()
 
@@ -29,6 +30,16 @@ assert one == {"A": 4400, "B": 2200} and two == {"A": 4500, "B": 2100} and sum(o
 assert good == one and bad == {"A": 4400, "B": 2100} and bad not in ends(r, 3)[1].values()
 assert ends(FIGS["which"])[0] == {"A": 5500}
 assert round(60000 * 1.2) == 72000 and round(72000 * 1.1) == 79200
+
+
+# ── conflicts ───────────────────────────────────────────────────────────────
+luck = FIGS["luck"]
+assert ends(luck, 0)[0]["X"] == 100 == ends(luck, 0)[1]["12"]["X"]
+assert ends(luck, 1)[0]["X"] == 150 and {s["X"] for s in ends(luck, 1)[1].values()} == {200, 300}
+assert len(conflicts(parse("r1(X) w2(X) r2(Y) w1(X) w1(Y)"))) == 3
+assert parse("r2(X) w1(Y) r1(X) w2(Y)") in reach(parse("w1(Y) r2(X) w2(Y) r1(X)"))
+w = FIGS["walk"]
+assert orders(parse(w["schedule"])) == ["12"]
 
 
 print("chapter 12: figures and open examples agree with the definitions")

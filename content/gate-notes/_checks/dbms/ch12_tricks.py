@@ -1,13 +1,14 @@
 """Chapter 12: every trick where it works and where it is said to fail, every folded example, and each past question with its trick."""
 import itertools
 import random
+import re
 
 from _figs12 import FIGS
 from _lib_run import run, serial_ends
-from _lib_schedule import at, parse
+from _lib_schedule import at, conflicts, names, orders, parse, program, reach, serial, write
 from _tricks import finish, proves
 from college import ROWS
-from dbmslib import BANK, key
+from dbmslib import BANK, key, options, pick
 
 rnd = random.Random(12)
 
@@ -175,6 +176,94 @@ def ranges():
         assert {ends(FIGS[fig], i)[0]["X"] for i in (0, 1)} == right
     both = {run(f"r1(X); r2(X); {w}", {"X": 100})["X"] for w in ("w1(X) = X + 50; w2(X) = X + 20", "w2(X) = X + 20; w1(X) = X + 50")}
     assert both == {120, 150}
+
+
+# ────────────────────────────────────────────────────────────── 3  conflicts
+def some(n=200, ts=(2, 3), items="XYZ", steps=4):
+    """Random schedules without commits."""
+    for _ in range(n):
+        programs = [[(str(t + 1), rnd.choice("rw"), rnd.choice(items)) for _ in range(rnd.randint(1, steps))] for t in range(rnd.choice(ts))]
+        out = []
+        while any(programs):
+            p = rnd.choice([p for p in programs if p])
+            out.append(p.pop(0))
+        yield tuple(out)
+
+
+def in_text(qid, schedule):
+    """The schedule typed here is the one that the question prints."""
+    printed = write(parse(BANK[qid]["text"].replace("[", "(").replace("]", ")"))).lower()
+    assert write(schedule).lower() in printed, f"{qid}: {write(schedule)} is not printed"
+
+
+def lines(s):
+    """For each item its steps in order; neighbouring reads are sorted."""
+    out = {}
+    for t, act, x in s:
+        if x:
+            out.setdefault(x, []).append((t, act))
+    return {x: [tuple(sorted(g)) if k else tuple(g) for k, g in ((k, list(g)) for k, g in itertools.groupby(on, key=lambda o: o[1] == "r"))] for x, on in out.items()}
+
+
+@proves("trick-no-write", "trick-minus-reads", "ex-reads", "ex-count", "ex-three", "cse-2026-2-cs-10")
+def counting_conflicts():
+    """No conflict sits on an item without a write or with one user; a times b minus the pairs of reads counts the others."""
+    for s in some():
+        found = conflicts(s)
+        for x in {o[2] for o in s}:
+            on = [o for o in s if o[2] == x]
+            here = [c for c in found if s[c[0]][2] == x]
+            if all(o[1] == "r" for o in on) or len({o[0] for o in on}) == 1:
+                assert not here
+            else:
+                assert here or len({o[0] for o in on if o[1] == "w"}) == 0
+            n = 0
+            for a, b in itertools.combinations(sorted({o[0] for o in on}), 2):
+                mine, other = ([o[1] for o in on if o[0] == t] for t in (a, b))
+                n += len(mine) * len(other) - mine.count("r") * other.count("r")
+            assert n == len(here)
+    assert not conflicts(parse("r1(X) r2(X) w2(Y) w2(Z)")) and not conflicts(parse("r1(X) r2(X)"))
+    for fig, n in (("ex-count", 3), ("ex-three", 3)):
+        assert len(conflicts(parse(FIGS[fig]["cases"][0]["schedule"]))) == n
+    pairs = {"A": "r1(A) r2(A)", "B": "r1(A) w2(A)", "C": "w1(A) r2(A)", "D": "w1(A) w2(A)"}
+    pick("cse-2026-2-cs-10", {o: not conflicts(parse(s)) for o, s in pairs.items()})
+
+
+@proves("trick-one-turned", "trick-item-lines", "ex-far", "ex-blocked", "ex-items", "cse-2024-1-cs-36", "cse-2020-cs-37", "it-2008-it-63")
+def the_same_conflicts():
+    """Lines by item agree, up to neighbouring reads, exactly when swaps lead from one schedule to the other."""
+    for s in some(120, steps=3):
+        near = reach(s)
+        for _ in range(6):
+            left = {t: list(program(s, t)) for t in names(s)}
+            other = []
+            while any(left.values()):
+                other.append(left[rnd.choice([t for t in left if left[t]])].pop(0))
+            other = tuple(other)
+            assert (other in near) == (lines(s) == lines(other))
+    s = parse(FIGS["ex-far"]["schedule"])
+    assert not conflicts(s) and orders(s) == ["12", "21"]
+    d = FIGS["ex-blocked"]
+    assert parse(d["to"][0]) not in reach(parse(d["schedule"]))
+    d = FIGS["ex-items"]
+    assert [parse(t) in reach(parse(d["schedule"])) for t in d["to"]] == [True, False]
+    s = parse("r1(z) w1(z) r2(x) r3(y) w3(y) r2(y) w2(x) w2(y)")
+    in_text("cse-2024-1-cs-36", s)
+    pick("cse-2024-1-cs-36", {o: "".join(re.findall(r"T_(\d)", t)) in orders(s) for o, t in options("cse-2024-1-cs-36").items()})
+    # 2020: the schedules are figures; their alternative texts give the order of the steps.
+    alt = [parse(re.search(r"Order: (.*)", f["alt"])[1]) if "R1(" in f["alt"].split("Order:")[1] and "all of" not in f["alt"] else None for f in BANK["cse-2020-cs-37"]["figures"]]
+    steps = lambda x: tuple(o for o in x if o[2])  # noqa: E731
+    s, a, b, c, d = alt
+    s = steps(s)
+    wanted = {"A": steps(a), "B": serial(s, "12"), "C": steps(c), "D": serial(s, "21")}
+    assert b is None and d is None
+    near = reach(s)
+    pick("cse-2020-cs-37", {o: x in near for o, x in wanted.items()})
+    three = [tuple((a, b.lower(), c) for a, b, c in re.findall(r"(\d)([RW])([ABC])", part)) for part in re.findall(r"\(S\d\)([^\n]*)", BANK["it-2008-it-63"]["text"])[:3]]
+    assert [len(x) for x in three] == [10, 10, 10]
+    same = [three[j] in reach(three[i]) for i, j in ((0, 1), (0, 2), (1, 2))]
+    assert same == [True, False, False]
+    key("it-2008-it-63", "D")
 
 
 if __name__ == "__main__":

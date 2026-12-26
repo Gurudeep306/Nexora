@@ -466,5 +466,223 @@
       "ex-sale"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-03-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many pairs of steps conflict in $w_1(X)\\; r_2(X)\\; w_2(Y)\\; r_1(Y)\\; w_1(Y)\\; r_3(X)$?",
+    "answer": 4,
+    "solution": [
+      "On $X$: $w_1$ with $r_2$, and $w_1$ with $r_3$. The two reads do not conflict.",
+      "On $Y$: $w_2$ with $r_1$, and $w_2$ with $w_1$.",
+      "$2 + 2 = 4$"
+    ],
+    "concept": "Compare each step with all later steps on its item.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "$w_1(X)$ also conflicts with $r_3(X)$, although many steps stand between them."
+      },
+      {
+        "answer": 5,
+        "why": "$r_1(Y)$ and $w_1(Y)$ belong to the same transaction."
+      }
+    ],
+    "blocks": [
+      "rule-conflict",
+      "ex-three"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-03-q02",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of these pairs of steps conflict?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$r_1(X)$ and $r_2(X)$"
+      },
+      {
+        "l": "B",
+        "t": "$r_1(X)$ and $w_2(X)$"
+      },
+      {
+        "l": "C",
+        "t": "$w_1(X)$ and $w_2(Y)$"
+      },
+      {
+        "l": "D",
+        "t": "$w_1(X)$ and $w_2(X)$"
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: two reads never conflict.",
+      "B: the same item, two transactions, one write. They conflict.",
+      "C: different items.",
+      "D: two writes of the same item. The last one stays, so the order can be seen."
+    ],
+    "concept": "Three things must hold together: two transactions, one item, a write.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "The two reads see the same value in either order."
+      },
+      {
+        "answer": [
+          "B"
+        ],
+        "why": "Two writes conflict too: the order decides what stays."
+      }
+    ],
+    "blocks": [
+      "rule-conflict",
+      "trick-no-write"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-03-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$S = r_1(X)\\; w_2(Y)\\; w_1(X)\\; r_2(X)\\; w_1(Y)$. Which schedule is conflict equivalent to $S$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$r_1(X)\\; w_1(X)\\; w_1(Y)\\; w_2(Y)\\; r_2(X)$"
+      },
+      {
+        "l": "B",
+        "t": "$w_2(Y)\\; r_1(X)\\; w_1(X)\\; w_1(Y)\\; r_2(X)$"
+      },
+      {
+        "l": "C",
+        "t": "$w_2(Y)\\; r_2(X)\\; r_1(X)\\; w_1(X)\\; w_1(Y)$"
+      },
+      {
+        "l": "D",
+        "t": "$r_1(X)\\; w_1(X)\\; r_2(X)\\; w_2(Y)\\; w_1(Y)$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The conflicts of $S$: $w_1(X)$ before $r_2(X)$, and $w_2(Y)$ before $w_1(Y)$.",
+      "A turns the conflict on $Y$ round. C turns the one on $X$ round.",
+      "D keeps both, but $T_2$ now reads $X$ before it writes $Y$. That is not the program of $T_2$.",
+      "B keeps both conflicts and both programs."
+    ],
+    "concept": "Keep every conflict, and the order inside each transaction.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "The conflicts fit, but the two steps of $T_2$ have changed places. A transaction always keeps its own order."
+      },
+      {
+        "answer": "A",
+        "why": "Here $w_1(Y)$ stands before $w_2(Y)$."
+      }
+    ],
+    "blocks": [
+      "rule-equivalent",
+      "trick-one-turned"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-03-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "At least how many swaps of neighbours turn $r_2(X)\\; r_1(Y)\\; w_2(X)\\; w_1(Y)$ into the serial schedule $T_1$ then $T_2$?",
+    "answer": 3,
+    "solution": [
+      "There is no conflict, so every swap is allowed.",
+      "Each step of $T_2$ must pass every step of $T_1$ that stands behind it.",
+      "$r_2(X)$ passes $r_1(Y)$ and $w_1(Y)$, and $w_2(X)$ passes $w_1(Y)$.",
+      "One swap turns exactly one pair: $2 + 1 = 3$."
+    ],
+    "concept": "One swap turns round exactly one pair.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "It looks as if only two steps must move, but $r_2(X)$ has to pass two steps."
+      },
+      {
+        "answer": 4,
+        "why": "$w_2(X)$ stands behind $r_1(Y)$ already."
+      }
+    ],
+    "blocks": [
+      "ex-far",
+      "fig-walk"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-03-q05",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Two conflict equivalent schedules leave the same values, from every start."
+      },
+      {
+        "l": "B",
+        "t": "Two schedules that leave the same values from one start are conflict equivalent."
+      },
+      {
+        "l": "C",
+        "t": "Two neighbouring reads of the same item may change places."
+      },
+      {
+        "l": "D",
+        "t": "Two neighbouring steps of the same transaction may change places if their items differ."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A is true: a swap without a conflict changes neither a read value nor what stays.",
+      "B is false: from one start the numbers may agree by luck.",
+      "C is true: two reads never conflict.",
+      "D is false: the steps of one transaction always keep their order."
+    ],
+    "concept": "Conflict equivalence holds for all values, luck for one.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "The first figure of the lesson shows a schedule that is right from 0 and wrong from 50."
+      },
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "Even on different items the program's own order must stay."
+      }
+    ],
+    "blocks": [
+      "rule-equivalent",
+      "fig-luck"
+    ],
+    "source": "nexora"
   }
 ]

@@ -2085,7 +2085,7 @@
           "reason": "Write–write conflict: the final value of $A$ depends on which write is last (lost update)."
         }
       ],
-      "shortcut": "Conflict ⇔ same item + different transactions + at least one write. No write ⇒ no conflict.",
+      "shortcut": "No write, no conflict. Three of the options hold a write on $A$. Only “both read” has none.\n\n- **Works when:** both steps are on the same item.\n- **Fails when:** an item is named only once. Steps on **different** items never conflict, even if both write.",
       "pitfalls": [
         "Thinking only write–write is a conflict; read–write pairs conflict too."
       ],

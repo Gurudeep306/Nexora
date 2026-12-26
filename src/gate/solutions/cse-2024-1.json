@@ -5648,7 +5648,7 @@
           "reason": "$T_3$ before $T_2$, with $T_1$ in between."
         }
       ],
-      "shortcut": "$T_1$ only touches $z$, which nobody else uses, so it floats freely. On $y$, $T_3$ finishes all its operations before $T_2$ touches $y$, so any order with $T_3$ before $T_2$ works.",
+      "shortcut": "Only $y$ is used by two transactions, and one writes it: $T_3$ stands before $T_2$. Strike the option with $T_2$ before $T_3$. $T_1$ meets nobody, so it may stand anywhere: B, C and D.\n\n- **Works when:** few items are shared, and the options are serial orders.\n- **Fails when:** you stop at the first conflict that fits. Another item may ask for the opposite order, and then no option fits.",
       "pitfalls": [
         "Treating $r_2(x)$ and $r_3(y)$ (different items) as a conflict.",
         "Assuming the serial order must follow the order in which transactions **start** ($T_1, T_2, T_3$)."

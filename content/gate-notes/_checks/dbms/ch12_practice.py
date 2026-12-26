@@ -2,8 +2,8 @@
 import itertools
 
 from _lib_run import run, serial_ends
-from _lib_schedule import cascadeless, parse, reads_from
-from _practice import all_answered, answer, choices
+from _lib_schedule import cascadeless, conflict, conflicts, parse, reach, reads_from
+from _practice import BANK, all_answered, answer, choices
 
 # ── acid ────────────────────────────────────────────────────────────────────
 # One transaction, cut off after its first write and taken back.
@@ -55,5 +55,21 @@ cuts = {"1": (0, 500, 0.9), "2": (500, 1000, 0.8), "3": (1000, 10**9, 0.7)}
 good = [o for o, order in zip("ABCD", ("123", "321", "213", "132")) if all(changes(order, cuts, v) == 1 for v in range(5, 4000, 5))]
 answer("nx-dbms-12-02-q05", good[0])
 assert len(good) == 1
+
+# ── conflicts ───────────────────────────────────────────────────────────────
+answer("nx-dbms-12-03-q01", len(conflicts(parse("w1(X) r2(X) w2(Y) r1(Y) w1(Y) r3(X)"))))
+answer("nx-dbms-12-03-q02", choices(**{k: bool(conflicts(parse(s))) for k, s in dict(A="r1(X) r2(X)", B="r1(X) w2(X)", C="w1(X) w2(Y)", D="w1(X) w2(X)").items()}))
+near = reach(parse("r1(X) w2(Y) w1(X) r2(X) w1(Y)"))
+good = [o["l"] for o in BANK["nx-dbms-12-03-q03"]["options"] if parse(o["t"].replace("_", "")) in near]
+assert len(good) == 1
+answer("nx-dbms-12-03-q03", good[0])
+s, goal = parse("r2(X) r1(Y) w2(X) w1(Y)"), parse("r1(Y) w1(Y) r2(X) w2(X)")
+far, seen, todo = 0, {s}, {s}
+while goal not in todo:
+    todo = {x[:i] + (x[i + 1], x[i]) + x[i + 2:] for x in todo for i in range(len(x) - 1) if x[i][0] != x[i + 1][0] and not conflict(x[i], x[i + 1])} - seen
+    seen |= todo
+    far += 1
+answer("nx-dbms-12-03-q04", far)
+answer("nx-dbms-12-03-q05", choices(A=True, B=False, C=True, D=False))
 
 all_answered("nx-dbms-12-")

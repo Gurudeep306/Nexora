@@ -4219,7 +4219,8 @@
       "pitfalls": [
         "Comparing only reads/writes of the same transaction, which never conflict."
       ],
-      "verification": "Precedence graphs: S1, S2: T2→T3, T2→T1, T3→T1; S3: T3→T2, T2→T1, T3→T1 — different."
+      "verification": "Precedence graphs: S1, S2: T2→T3, T2→T1, T3→T1; S3: T3→T2, T2→T1, T3→T1 — different.",
+      "shortcut": "Write one line for each item. $A$ in $S_1$ and $S_2$: $r_2 w_2 w_3 r_1 w_1$. In $S_3$: $r_2 w_3 w_2 r_1 w_1$. One turned pair, so $S_3$ is out. $B$ and $C$ agree everywhere.\n\n- **Works when:** all schedules hold the same steps.\n- **Fails when:** lines differ only in neighbouring reads. $r_1 r_2$ and $r_2 r_1$ are still equivalent."
     },
     "it-2008-it-64": {
       "shortcut": "One quarter: the window of 127 frames fills a quarter of the cycle. So $T_t \\approx 0.25 \\times 487\\ \\text{ms}/127 = 0.96$ ms, 960 bits, 120 bytes.\n\n- **Works when:** $T_t$ is tiny against the round trip, so the cycle is nearly $2T_p$.\n- **Fails when:** you count the height once for each direction. The signal goes up **and** down: otherwise you get 60 bytes, option B.",

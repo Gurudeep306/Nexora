@@ -3233,7 +3233,8 @@
       "pitfalls": [
         "The given schedule is not conflict serializable (cycle T1→T2→T1), so the serial options cannot be right."
       ],
-      "verification": "Option A can also be reached from the given schedule by swapping only adjacent non-conflicting operations (e.g. moving R1A and R1C after R2D, which touch different items)."
+      "verification": "Option A can also be reached from the given schedule by swapping only adjacent non-conflicting operations (e.g. moving R1A and R1C after R2D, which touch different items).",
+      "shortcut": "Take one conflict at a time. $T_2$ writes $B$ before $T_1$ does: strikes B. $T_2$ reads $D$ before $T_1$ writes it: strikes C as well. $T_1$ reads $C$ before $T_2$ writes it: strikes D. A is left.\n\n- **Works when:** options are struck until one is left.\n- **Fails when:** several options may be right. Then the ones that are left must be checked against **every** conflict."
     },
     "cse-2020-cs-38": {
       "approach": "1500 hosts need a /21 block (2048 addresses). A valid candidate must be a properly aligned /21 (third octet a multiple of 8) lying inside the ISP's 202.61.0.0/17.",
