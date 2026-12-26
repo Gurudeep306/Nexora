@@ -178,5 +178,35 @@
     "lesson": "reading-queries",
     "derive": "fig-read-own",
     "example": "ex-boys-girls"
+  },
+  {
+    "id": "path-joins",
+    "name": "Paths and joins",
+    "tex": "\\text{a path of } n \\text{ arrows} \\Rightarrow n - 1 \\text{ joins of } E \\text{ with itself}",
+    "when": "the length n is fixed in advance",
+    "wrong": "taking it for reachability, which has no fixed n",
+    "lesson": "extended-algebra",
+    "derive": "fig-ext-reach",
+    "example": "ex-joins-needed"
+  },
+  {
+    "id": "sql-as-algebra",
+    "name": "A plain query in algebra",
+    "tex": "\\pi_{a}(\\sigma_{P}(r_1 \\times r_2 \\times \\dots \\times r_m))",
+    "when": "SELECT DISTINCT a FROM r₁, …, rₘ WHERE P",
+    "wrong": "a natural join for the comma, which adds conditions",
+    "lesson": "extended-algebra",
+    "derive": "fig-ext-sql",
+    "example": "ex-to-algebra"
+  },
+  {
+    "id": "group-count",
+    "name": "Rows after grouping",
+    "tex": "\\max(V_A, V_B) \\le |\\gamma_{A, B}(r)| \\le \\min(|r|, V_A \\cdot V_B)",
+    "when": "V counts the different values that stand in r",
+    "wrong": "multiplying the numbers of values and forgetting that r has fewer rows",
+    "lesson": "extended-algebra",
+    "derive": "fig-ext-piles",
+    "example": "ex-group-sizes"
   }
 ]

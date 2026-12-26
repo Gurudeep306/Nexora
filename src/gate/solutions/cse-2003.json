@@ -1903,7 +1903,8 @@
           "reason": "Intersection is likewise unrelated to the FROM list."
         }
       ],
-      "verification": "With no common attribute names, ⋈ equals ×, but in general they differ — so only (A) is always equivalent."
+      "verification": "With no common attribute names, ⋈ equals ×, but in general they differ — so only (A) is always equivalent.",
+      "shortcut": "Translate from the inside: FROM with commas is $\\times$, WHERE is $\\sigma_P$, SELECT DISTINCT is $\\Pi$. Only A has $\\times$.\n\n- **Works when:** nothing is said about common column names.\n- **Fails when:** you take $\\bowtie$ because it looks like a join. It adds conditions that are not in $P$."
     },
     "cse-2003-cs-31": {
       "approach": "P is upward closed (true at x ⇒ true at every y ≥ x). Since a ≤ c (c is the maximum), P(c) must be True — test which option forces P(c) false.",

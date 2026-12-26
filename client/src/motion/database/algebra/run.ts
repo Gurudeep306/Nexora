@@ -14,7 +14,7 @@ export function words(r: Run): [title: string, why: string] {
     case 'σ': return [`σ keeps ${m} of ${count(n, 'row')}`, `Each row is asked: ${condText(e.cond)}? ${m === n ? 'All of them pass.' : m ? 'The others are left behind.' : 'None passes.'} The columns stay as they are.`]
     case 'π': return [`π keeps ${list(e.cols)}`, m < n ? `The other columns close. ${n - m === 1 ? 'One row is' : `${n - m} rows are`} then equal to another one, and a set holds each row once: ${n} become ${m}.` : 'The other columns close. No two rows became equal, so none is lost.']
     case 'ρ': return ['ρ changes names only', `The rows are the same. The columns are now ${list(out.cols.map((c) => colName(c, out.cols)))}.`]
-    case 'γ': return [e.by.length ? `γ makes one row for each ${list(e.by)}` : 'γ makes one row of all', `Rows that agree in ${list(e.by) || 'nothing at all'} form a pile. Each pile becomes one row with ${list(e.aggs.map((g) => `${g.fn}(${g.col})`))}.`]
+    case 'γ': return [e.by.length ? `γ makes one row for each ${list(e.by)}` : 'γ makes one row of all', `${e.by.length ? `Rows that agree in ${list(e.by)} form a pile. Each pile` : 'Without a column to group by, all rows are one pile. It'} becomes one row with ${list(e.aggs.map((g) => `${g.fn}(${g.col})`))}.`]
     case 'δ': return ['δ drops the copies', `Equal rows become one: ${n} rows, ${m} left.`]
     case '∪': return ['∪ takes the rows of both', `${n} and ${b.rows.length} rows, ${n + b.rows.length === m ? 'none in both' : `${n + b.rows.length - m} of them in both and written once`}: ${count(m, 'row')}.`]
     case '∩': return ['∩ keeps what is in both', `A row stays when the other side has the very same row: ${m} of ${n}.`]

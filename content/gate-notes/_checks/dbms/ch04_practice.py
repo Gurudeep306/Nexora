@@ -160,4 +160,23 @@ answer("nx-dbms-04-08-q04", says(staff, X, {"A": lambda t: {i for i, p in t["T"]
 tools = [(1, "a"), (1, "b"), (1, "c"), (2, "a"), (2, "c"), (3, "b"), (4, "a"), (4, "b"), (4, "c")]
 answer("nx-dbms-04-08-q05", len(ask("π[man]((π[man](has) × need) − has)", need=("tool", [("a",), ("b",), ("c",)]), has=("man tool", tools))))
 
+# ── extended-algebra ────────────────────────────────────────────────────────
+graph = {"E": "x y"}
+loops = says(graph, "π[x](σ[x = y](E))", {"A": lambda t: {a for a, b in t["E"] if a == b}})
+threes = says(graph, "π[p.x](ρ[p](E) ⋈[p.y = q.x] ρ[q](E) ⋈[q.y = r.x ∧ r.y = p.x] ρ[r](E))", {"B": lambda t: {a for a, b in t["E"] for c, d in t["E"] if c == b and (d, a) in t["E"]}})
+several = says(graph, "π[p.x](ρ[p](E) ⋈[p.x = q.x ∧ p.y ≠ q.y] ρ[q](E))", {"D": lambda t: {a for a, b in t["E"] if any(c == a and d != b for c, d in t["E"])}})
+answer("nx-dbms-04-09-q01", loops + threes + several)  # C makes a number that stands in no row: 0 to 2 arrows among vertices called 10, 11, 12
+steps = "ρ[p0](E)" + "".join(f" ⋈[p{i - 1}.y = p{i}.x] ρ[p{i}](E)" for i in range(1, 5))
+answer("nx-dbms-04-09-q02", len(ask(f"π[p4.y]({steps})", E=("x y", [(i, i + 1) for i in range(9)]))))
+bs = {"r": "A B", "s": "B C"}
+want = lambda t: {(a, c) for a, b in t["r"] for d, c in t["s"] if b > d}  # noqa: E731
+q3 = {"A": "π[A, C](r ⋈ s)", "B": "π[A, C](σ[r.B > s.B](r × s))", "C": "π[A, C](σ[r.B > s.B](r ⋈[r.B = s.B] s))"}  # D cannot be read: B is closed
+answer("nx-dbms-04-09-q03", choices(**{o: all(ask(e, db=x) == want({k: v[1] for k, v in x.items()}) for x in [tables(random.Random(i), bs) for i in range(100)]) for o, e in q3.items()})[0])
+sale = [("P", 1, 50), ("P", 2, 20), ("P", 3, 70), ("Q", 1, 90), ("Q", 2, 10), ("R", 1, 60), ("R", 2, 40), ("R", 3, 80)]
+answer("nx-dbms-04-09-q04", len(ask("σ[n ≥ 2](γ[shop; count(*) → n](σ[amount > 45](sale)))", sale=("shop day amount", sale))))
+pairs = {"A": ("γ[dept; sum(sal) → x](t)", "γ[dept; sum(sal) → x](π[dept, sal](t))"), "B": ("γ[dept; max(sal) → x](t)", "γ[dept; max(sal) → x](π[dept, sal](t))"),
+         "C": ("σ[dept = 1](γ[dept; count(*) → n](t))", "γ[dept; count(*) → n](σ[dept = 1](t))"), "D": ("γ[dept; count(*) → n](t)", "γ[dept; count(sal) → n](t)")}
+pay = [("id dept sal", [(i, rnd.randint(1, 2), rnd.choice([1, 2, 3, None])) for i in range(rnd.randint(1, 5))]) for _ in range(300)]
+answer("nx-dbms-04-09-q05", choices(**{o: all(ask(a, t=t) == ask(b, t=t) for t in pay) for o, (a, b) in pairs.items()}))
+
 all_answered("nx-dbms-04-")

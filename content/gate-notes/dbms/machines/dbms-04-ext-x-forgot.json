@@ -1,0 +1,50 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "The forgotten condition",
+  "data": {
+    "tables": {
+      "stud": {
+        "cols": "roll* name did",
+        "rows": [
+          [
+            1,
+            "Asha",
+            "CS"
+          ],
+          [
+            2,
+            "Ravi",
+            "CS"
+          ],
+          [
+            3,
+            "Nisha",
+            "EE"
+          ]
+        ]
+      },
+      "dept": {
+        "cols": "id* block",
+        "rows": [
+          [
+            "CS",
+            "A"
+          ],
+          [
+            "EE",
+            "B"
+          ]
+        ]
+      }
+    },
+    "tree": false,
+    "ask": [
+      {
+        "name": "no join condition",
+        "expr": "π[name](σ[block = 'A'](stud × dept))",
+        "end": "Nisha is here, although her department is in block B."
+      }
+    ]
+  }
+}

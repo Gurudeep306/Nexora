@@ -1,0 +1,55 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "The department with nobody",
+  "data": {
+    "tables": {
+      "dept": {
+        "cols": "did* title",
+        "rows": [
+          [
+            "CS",
+            "Computing"
+          ],
+          [
+            "EE",
+            "Electrical"
+          ],
+          [
+            "CE",
+            "Civil"
+          ]
+        ]
+      },
+      "stud": {
+        "cols": "roll* did",
+        "rows": [
+          [
+            1,
+            "CS"
+          ],
+          [
+            2,
+            "CS"
+          ],
+          [
+            3,
+            "EE"
+          ]
+        ]
+      }
+    },
+    "tree": false,
+    "ask": [
+      {
+        "name": "count(roll)",
+        "expr": "γ[did; count(roll) → n](dept ⟕ stud)"
+      },
+      {
+        "name": "count(*)",
+        "expr": "γ[did; count(*) → n](dept ⟕ stud)",
+        "end": "The padded row of CE is counted as a student."
+      }
+    ]
+  }
+}

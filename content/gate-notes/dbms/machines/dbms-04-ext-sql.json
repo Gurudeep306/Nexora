@@ -1,0 +1,64 @@
+{
+  "kind": "database",
+  "view": "algebra/sql",
+  "title": "From three clauses to a tree",
+  "hint": "Which clause works last?",
+  "wide": true,
+  "data": {
+    "tables": {
+      "stud": {
+        "cols": "roll* name did",
+        "rows": [
+          [
+            1,
+            "Asha",
+            "CS"
+          ],
+          [
+            2,
+            "Ravi",
+            "CS"
+          ],
+          [
+            3,
+            "Nisha",
+            "EE"
+          ]
+        ]
+      },
+      "dept": {
+        "cols": "id* block",
+        "rows": [
+          [
+            "CS",
+            "A"
+          ],
+          [
+            "EE",
+            "B"
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "students in block A",
+        "select": "name",
+        "from": [
+          "stud",
+          "dept"
+        ],
+        "where": "did = id ∧ block = 'A'"
+      },
+      {
+        "name": "departments with a student",
+        "select": "block",
+        "from": [
+          "stud",
+          "dept"
+        ],
+        "where": "did = id"
+      }
+    ]
+  }
+}

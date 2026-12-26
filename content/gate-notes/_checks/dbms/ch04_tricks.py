@@ -1,6 +1,7 @@
 """Chapter 4: every trick where it works and where it is said to fail, every folded example, and each past question with its trick."""
 import itertools
 import random
+import sqlite3
 
 from _figs04 import FIGS
 from _lib_ra import ask, differ, of_figure, one, rel, tables
@@ -643,6 +644,65 @@ def missing_pairs():
     agree(db, (inner, lambda t: {c for _, c in t["e"] if not girls(t) <= {s for s, k in t["e"] if k == c}}),
           (f"π[cid](e) − {inner}", lambda t: {c for _, c in t["e"] if girls(t) <= {s for s, k in t["e"] if k == c}}))
     assert ask("π[course]((π[course](took) × girls) − took)", db=of_figure(FIGS["read-x-girls"]["tables"])) == {("c2",), ("c3",)}
+
+
+# ─────────────────────────────────────────────────────────── 9  extended-algebra
+def walk(k):
+    """The expression with k joins: from where to where a path of k + 1 arrows leads."""
+    return "π[p0.x, p%d.y](ρ[p0](e)%s)" % (k, "".join(f" ⋈[p{i - 1}.y = p{i}.x] ρ[p{i}](e)" for i in range(1, k + 1)))
+
+
+@proves("trick-how-many-rows", "cse-2001-a-24", "cse-2000-a-1-23", "ex-pairs", "ex-most", "ex-joins-needed")
+def fixed_number_of_rows():
+    """Neighbours, loops and cycles of two on random graphs; the same k joins fail on a chain that is one arrow longer; a sum is a value that stands in no row."""
+    agree({"e": "x y"}, ("π[y](σ[x = 1](e))", lambda t: {b for a, b in t["e"] if a == 1}), ("π[x](σ[x = y](e))", lambda t: {a for a, b in t["e"] if a == b}),
+          ("π[x](σ[x = y](e)) ∪ π[p.x](ρ[p](e) ⋈[p.y = q.x ∧ p.x = q.y] ρ[q](e))", lambda t: {a for a, b in t["e"] if (b, a) in t["e"]}))
+    for k in (0, 1, 4, 9):
+        chain = [(i, i + 1) for i in range(k + 1)]
+        assert (0, k + 1) in ask(walk(k), e=("x y", chain)) and (0, k + 2) not in ask(walk(k), e=("x y", [*chain, (k + 1, k + 2)]))
+    assert len(shown("ext-x-pairs")) == 3 and shown("ext-x-most") == {(90,)}
+    pays = {x for (x,) in ask("π[pay](t)", db=fig("ext-x-most")[0])}
+    assert sum(pays) == 240 and 240 not in pays
+    agree({"emp": "name* sal d", "dep": "d* dname addr"}, ("π[name, addr](emp ⋈ dep)", lambda t: {(n, a) for n, _, d in t["emp"] for k, _, a in t["dep"] if k == d}),
+          ("π[name](σ[name = dname](emp ⋈ dep))", lambda t: {n for n, _, d in t["emp"] for k, m, _ in t["dep"] if k == d and m == n}), ("σ[d = 1](emp)", lambda t: {e for e in t["emp"] if e[2] == 1}))
+
+
+def in_sql(query, db):
+    """What a real database answers."""
+    con = sqlite3.connect(":memory:")
+    for name, (cols, rows) in db.items():
+        cols = [c.replace("*", "") for c in (cols.split() if isinstance(cols, str) else cols)]
+        con.execute(f"create table {name} ({', '.join(cols)})")
+        con.executemany(f"insert into {name} values ({', '.join('?' * len(cols))})", rows)
+    return con.execute(query).fetchall()
+
+
+@proves("trick-from-first", "cse-2003-cs-30", "ex-forgot", "ex-natural", "ex-bag-copies")
+def comma_is_a_product():
+    """The query of 2003 run by a real database: only the product under σ and π gives its rows, whatever the tables hold."""
+    q, schema, right = "select distinct r.a, s.c from r, s where r.b <= s.b", {"r": "a b", "s": "b c"}, True
+    for db in some(200, schema):
+        want = set(in_sql(q, db))
+        right &= ask("π[a, c](σ[r.b ≤ s.b](r × s))", db=db) == want
+    assert right and any(ask("π[a, c](σ[r.b ≤ s.b](r ⋈[r.b = s.b] s))", db=db) != set(in_sql(q, db)) for db in some(50, schema))
+    key("cse-2003-cs-30", "A" if right else "?")  # C and D would need equal columns
+    assert shown("ext-x-forgot") == {("Asha",), ("Ravi",), ("Nisha",)}
+    rows = {"r": ("A B", [(1, "x"), (1, "y"), (2, "x")])}
+    assert len(in_sql("select A from r", rows)) == 3 and len(ask("π[A](r)", db=rows)) == len(in_sql("select distinct A from r", rows)) == 2
+    assert differ("π[r.A](σ[r.A = s.A](r × s))", "π[A](r ⋈ s)", {"r": "A B", "s": "A C"}) is None and differ("π[r.A](σ[r.A = s.A](r × s))", "π[A](r ⋈ s)", {"r": "A B", "s": "A B"})
+
+
+@proves("trick-row-or-pile", "trick-star-or-column", "ex-zero", "ex-group-sizes")
+def rows_and_piles():
+    """WHERE and HAVING of a real database against σ inside and outside γ; count(*) against count(column); the bounds of the group count are reached."""
+    for db in some(100, {"t": "id* d s"}):
+        assert ask("σ[n ≥ 2](γ[d; count(*) → n](σ[s > 1](t)))", db=db) == set(in_sql("select d, count(*) from t where s > 1 group by d having count(*) >= 2", db))
+        assert ask("σ[d = 1](γ[d; count(*) → n](t))", db=db) == ask("γ[d; count(*) → n](σ[d = 1](t))", db=db)
+    assert shown("ext-x-null") == {(3, 2, 70)}
+    assert shown("ext-x-zero") == {("CS", 2), ("EE", 1), ("CE", 0)} and ("CE", 1) in shown("ext-x-zero", 1)
+    most, least = [(i, i % 5, (i + i // 30) % 30) for i in range(100)], [(i, i % 5, i % 30) for i in range(100)]
+    for rows, n in ((most, 100), (least, 30)):
+        assert len({r[1] for r in rows}) == 5 and len({r[2] for r in rows}) == 30 and len(ask("γ[a, b; count(*) → n](r)", r=("i a b", rows))) == n
 
 
 if __name__ == "__main__":

@@ -1366,7 +1366,8 @@
           "reason": "Needs transitive closure — unbounded length."
         }
       ],
-      "verification": "Aho–Ullman (1979): transitive closure is not expressible in relational algebra."
+      "verification": "Aho–Ullman (1979): transitive closure is not expressible in relational algebra.",
+      "shortcut": "Count the arrows you need at once: a neighbour 1, a self loop 1, a cycle of less than three vertices 2. Reachable: as many as the path is long, and that has no limit. D.\n\n- **Works when:** the expression must have a fixed length for all graphs.\n- **Fails when:** the number of vertices were fixed. Then a long expression with enough joins would do."
     },
     "cse-2001-a-25": {
       "approach": "A selection on an attribute of $r$ can be pushed down into $r$ before the join.",

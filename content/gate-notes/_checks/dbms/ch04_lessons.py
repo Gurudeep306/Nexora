@@ -74,4 +74,11 @@ assert one("π[id](emp ⋈[emp.id = dep.of ∧ emp.age ≤ dep.age] dep)", db=db
 marks = dict(boys=("b m", [("b1", 50), ("b2", 70)]), girls=("g mark", [("g1", 60), ("g2", 80)]))
 assert one("π[g](girls) − π[g](girls ⋈[mark ≤ m] boys)", **marks) == {"g2"}
 
+# ── extended-algebra ────────────────────────────────────────────────────────
+assert [one(x["expr"]) for x in FIGS["ext-bag"]["ask"]] == [{370000}, {300000}]
+means = {d: m for d, m in ask("γ[dept_id; avg(salary) → mean](teacher)")}
+assert round(means["CS"], 2) == 76666.67 and means["EE"] == 80000 and means["ME"] == 60000
+assert [{x[0] for x in ask(x["expr"])} for x in FIGS["ext-having"]["ask"]] == [{"CS"}, {"CS"}, {"CS", "EE"}]
+assert differ("π[A](σ[C = 1](r × s))", "π[A](σ[C = 1](r ⋈ s))", {"r": "A B", "s": "B C"})
+
 print("chapter 4: figures and open examples agree with the definitions")

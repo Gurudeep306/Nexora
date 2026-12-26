@@ -1694,5 +1694,225 @@
       "trick-turn"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-09-q01",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$E(x, y)$ holds the arrows of a graph. Which of these can be written with $\\sigma, \\pi, \\times, \\cup, -$ and $\\rho$ for every graph?",
+    "options": [
+      {
+        "l": "A",
+        "t": "the vertices with an arrow to themselves"
+      },
+      {
+        "l": "B",
+        "t": "the vertices that lie on a triangle"
+      },
+      {
+        "l": "C",
+        "t": "the number of arrows that leave each vertex"
+      },
+      {
+        "l": "D",
+        "t": "the vertices that have at least two different successors"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: one row, $\\sigma_{x = y}(E)$.",
+      "B: three arrows, so two joins of $E$ with itself.",
+      "D: two rows with the same $x$ and different $y$, one self-join.",
+      "C: a count is a new number. It needs $\\gamma$."
+    ],
+    "concept": "A fixed number of rows to look at means a fixed number of joins.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "“At least two” compares two rows. It does not count."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "The number itself stands in no row."
+      }
+    ],
+    "blocks": [
+      "rule-limits",
+      "trick-how-many-rows"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-09-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "$E$ holds the arrows $v_0 \\to v_1 \\to \\dots \\to v_9$ of a chain. $X$ is the expression with 4 joins that finds the vertices at the end of a path with exactly 5 arrows, whatever the start. How many vertices does $X$ return?",
+    "answer": 5,
+    "solution": [
+      "A path with 5 arrows ends at $v_5$ or later.",
+      "The ends are $v_5, v_6, v_7, v_8, v_9$."
+    ],
+    "concept": "Four joins put five arrows side by side.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "The start is not fixed, so there are several ends."
+      },
+      {
+        "answer": 6,
+        "why": "With $k$ joins there are $k + 1$ arrows, not $k$."
+      }
+    ],
+    "blocks": [
+      "ex-joins-needed",
+      "rule-limits"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-09-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$r(A, B)$ and $s(B, C)$. Which expression always equals this query?\n\n```sql\nSELECT DISTINCT A, C\nFROM r, s\nWHERE r.B > s.B\n```",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\pi_{A, C}(r \\bowtie s)$"
+      },
+      {
+        "l": "B",
+        "t": "$\\pi_{A, C}(\\sigma_{r.B > s.B}(r \\times s))$"
+      },
+      {
+        "l": "C",
+        "t": "$\\pi_{A, C}(\\sigma_{r.B > s.B}(r \\bowtie s))$"
+      },
+      {
+        "l": "D",
+        "t": "$\\sigma_{r.B > s.B}(\\pi_{A, C}(r \\times s))$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "FROM with a comma is $\\times$.",
+      "WHERE is the $\\sigma$ on it.",
+      "SELECT DISTINCT is the $\\pi$ outside.",
+      "In C the natural join makes the two $B$ equal, so “greater” is never true. In D the columns $B$ are already closed."
+    ],
+    "concept": "Product, selection, projection, from the inside to the outside.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Behind $\\bowtie$ both $B$ are the same value."
+      },
+      {
+        "answer": "D",
+        "why": "After $\\pi_{A, C}$ there is no $B$ left to test."
+      }
+    ],
+    "blocks": [
+      "rule-translate",
+      "ex-natural"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-09-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$sale(shop, day, amount)$ is $\\{(P, 1, 50), (P, 2, 20), (P, 3, 70), (Q, 1, 90), (Q, 2, 10), (R, 1, 60), (R, 2, 40), (R, 3, 80)\\}$. How many rows does the expression return?\n\n$$\\sigma_{n \\ge 2}\\big(\\gamma_{shop;\\ count(*) \\to n}(\\sigma_{amount > 45}(sale))\\big)$$",
+    "answer": 2,
+    "solution": [
+      "Over 45: P has 50 and 70, Q has 90, R has 60 and 80.",
+      "The counts are P 2, Q 1, R 2.",
+      "Two of them are at least 2."
+    ],
+    "concept": "First the rows, then the piles.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "Q has two sales, but only one over 45."
+      },
+      {
+        "answer": 5,
+        "why": "That is the number of rows before grouping."
+      }
+    ],
+    "blocks": [
+      "rule-before-after",
+      "trick-row-or-pile"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-09-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$t(id, dept, sal)$ has the key $id$, and $dept$ and $sal$ may repeat. $sal$ may be NULL. Which statements are always true? $\\pi$ removes copies.",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\gamma_{dept;\\ sum(sal) \\to x}(t) = \\gamma_{dept;\\ sum(sal) \\to x}(\\pi_{dept, sal}(t))$"
+      },
+      {
+        "l": "B",
+        "t": "$\\gamma_{dept;\\ max(sal) \\to x}(t) = \\gamma_{dept;\\ max(sal) \\to x}(\\pi_{dept, sal}(t))$"
+      },
+      {
+        "l": "C",
+        "t": "$\\sigma_{dept = CS}(\\gamma_{dept;\\ count(*) \\to n}(t)) = \\gamma_{dept;\\ count(*) \\to n}(\\sigma_{dept = CS}(t))$"
+      },
+      {
+        "l": "D",
+        "t": "$\\gamma_{dept;\\ count(*) \\to n}(t) = \\gamma_{dept;\\ count(sal) \\to n}(t)$"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "solution": [
+      "A: two people of one department with the same salary become one row, and the sum is too small.",
+      "B: a copy does not change the largest value.",
+      "C: the test is on the grouping column, so it may stand on both sides.",
+      "D: $count(sal)$ leaves out the NULLs."
+    ],
+    "concept": "max and min do not mind copies, sum, count and avg do.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "Copies count in a sum."
+      },
+      {
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "$count(sal)$ skips the rows without a salary."
+      }
+    ],
+    "blocks": [
+      "trick-star-or-column",
+      "trick-row-or-pile",
+      "ex-bag-copies"
+    ],
+    "source": "nexora"
   }
 ]

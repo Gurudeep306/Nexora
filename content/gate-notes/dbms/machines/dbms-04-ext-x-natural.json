@@ -1,0 +1,79 @@
+{
+  "kind": "database",
+  "view": "algebra/same",
+  "title": "A product or a natural join?",
+  "data": {
+    "a": "σ[r.A = s.A](r × s)",
+    "b": "r ⋈ s",
+    "names": [
+      "σ over ×",
+      "natural join"
+    ],
+    "same": "Here A is the only common name, and both ask the same.",
+    "differ": "The natural join also compares B, and nobody asked for that.",
+    "cases": [
+      {
+        "name": "only A in common",
+        "tables": {
+          "r": {
+            "cols": "A B",
+            "rows": [
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                6
+              ]
+            ]
+          },
+          "s": {
+            "cols": "A C",
+            "rows": [
+              [
+                1,
+                7
+              ],
+              [
+                2,
+                8
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "name": "A and B in common",
+        "tables": {
+          "r": {
+            "cols": "A B",
+            "rows": [
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                6
+              ]
+            ]
+          },
+          "s": {
+            "cols": "A B",
+            "rows": [
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                9
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

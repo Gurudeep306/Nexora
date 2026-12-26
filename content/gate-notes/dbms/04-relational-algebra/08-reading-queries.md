@@ -73,7 +73,7 @@ A knockout tournament. The join is the match, the $\pi$ writes down everybody wh
 
 ## The smallest and the largest
 
-**Picture it:** algebra has no word for “maximum”. But every row can be sent against all rows of the same table. Whoever meets somebody younger is out. In the end only the youngest have never lost. Two who are equally young do not beat each other.
+**Picture it:** algebra has no word for “maximum”. But every row can play against all rows of its table. Meet somebody younger and you are out. In the end only the youngest have never lost. Two who are equally young do not beat each other.
 
 :::machine{#fig-read-none spec="dbms-04-read-none" depth="quick"}
 :::
@@ -88,12 +88,12 @@ Without the minus: everything that is **not** the largest. With $>$ in place of 
 $emp(id, age)$ is $\{(e_1, 30), (e_2, 25), (e_3, 41), (e_4, 25)\}$. What does $\pi_{id}(emp \bowtie_{age > age1} \rho_{b(id1, age1)}(emp))$ return?
 
 
-:::step{why="The condition says: older than the partner."}
-$e_1$ beats 25, $e_3$ beats 30 and 25
+:::step{why="$e_1$ is older than the two with 25, and $e_3$ than all others."}
+$e_1$ and $e_3$ find a partner.
 :::
 
-:::step{why="$e_2$ and $e_4$ are the youngest."}
-no partner
+:::step{why="They are the youngest, and 25 is not greater than 25."}
+$e_2$ and $e_4$ find none.
 :::
 
 :::answer
@@ -125,12 +125,12 @@ Take the values 1, 2, 2 or 1, 2, 3 and work the expression out. Cross out every 
 $emp$ is $\{(e_1, 30), (e_2, 25)\}$. What is $\pi_{a.id}(\rho_{a}(emp) \bowtie_{a.age \ge b.age} \rho_{b}(emp))$?
 
 
-:::step{why="Each row stands beside its own copy, too."}
-$30 \ge 30$ and $25 \ge 25$
+:::step{why="$30 \ge 30$ and $25 \ge 25$ are true."}
+Each row is a partner of its own copy.
 :::
 
-:::step{why="Everybody has at least one partner."}
-nobody is missing
+:::step{why="One partner is enough for $\pi$."}
+Nobody is missing.
 :::
 
 :::answer
@@ -145,11 +145,11 @@ nobody is missing
 Let $L_1$ be the values that are smaller than some other, and $L_2$ those that are smaller than one that is itself smaller than some other. What is $L_1 - L_2$ for 90, 80, 70?
 
 
-:::step{why="Beaten once:"}
+:::step{why="80 is smaller than 90, and 70 is smaller than both."}
 $L_1 = \{80, 70\}$
 :::
 
-:::step{why="At the bottom of a chain of three:"}
+:::step{why="Only 70 stands at the bottom of a chain of three."}
 $L_2 = \{70\}$
 :::
 
@@ -165,12 +165,12 @@ $L_2 = \{70\}$
 $r(a)$ has exactly one row. What do $\pi_{r.a}(r \bowtie_{r.a < b.a} \rho_{b}(r))$ and $\pi_{a}(r)$ minus this return?
 
 
-:::step{why="The only possible partner is the row itself."}
-$a < a$ is false.
+:::step{why="The only possible partner is the row itself, and $a < a$ is false."}
+Nobody loses.
 :::
 
-:::step{why="So nobody loses."}
-the first is $\varnothing$
+:::step{why="No row passes the join condition."}
+The first result is $\varnothing$.
 :::
 
 :::answer
@@ -205,16 +205,16 @@ The opposite of $\le$ is $>$, and the opposite of $\ge$ is $<$. Without the minu
 Boys have 50 and 70 marks, girls 60 and 80. The expression is: all girls minus the girls who have a boy with $marks_{girl} \le marks_{boy}$. Who is left?
 
 
-:::step{why="The girl with 60: is there such a boy?"}
-yes, 70: thrown out
+:::step{why="The boy with 70 has as many or more."}
+The girl with 60 is thrown out.
 :::
 
-:::step{why="The girl with 80?"}
-no boy: stays
+:::step{why="Neither 50 nor 70 reaches 80."}
+The girl with 80 stays.
 :::
 
-:::step{why="The sign in words:"}
-no boy has as many, so she has **more than all** boys
+:::step{why="No boy has as many marks as she has."}
+In words: she has **more than all** boys.
 :::
 
 :::answer
@@ -247,7 +247,7 @@ What does $\pi_{empId}(employee \bowtie_{empId = eId \wedge empAge \le depAge} d
 
 
 :::step{why="A partner is an own dependent who is as old or older."}
-One is enough.
+One such dependent is enough.
 :::
 
 :::answer
@@ -262,12 +262,12 @@ One is enough.
 $girls = \{f_1, f_2\}$. $took$ is $\{(c_1, f_1), (c_1, f_2), (c_2, f_1), (c_3, f_2)\}$. What does $\pi_{c}((\pi_{c}(took) \times girls) - took)$ say?
 
 
-:::step{why="All pairs that could be there, without the real ones:"}
-$(c_2, f_2)$ and $(c_3, f_1)$
+:::step{why="The product has all 6 pairs, and 4 of them are real."}
+Missing: $(c_2, f_2)$ and $(c_3, f_1)$.
 :::
 
-:::step{why="$\pi_{c}$:"}
-courses with at least one missing girl
+:::step{why="$\pi_{c}$ closes the girl."}
+Courses with at least one missing girl.
 :::
 
 :::answer
@@ -282,12 +282,12 @@ $\{c_2, c_3\}$: courses that **not all** girls take. It is the inner half of a d
 An employee without dependents: is the id in $\pi_{empId}(employee) - \pi_{empId}(employee \bowtie_{\theta} dependent)$?
 
 
-:::step{why="Without a dependent there is no partner."}
-not in the second part
+:::step{why="There is no partner for the join."}
+The employee is not in the second part.
 :::
 
-:::step{why="The minus takes nothing away."}
-stays
+:::step{why="What is not there cannot be taken away."}
+The employee stays.
 :::
 
 :::answer

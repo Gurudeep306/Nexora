@@ -83,8 +83,8 @@ $student(roll, name, dept)$, $enrolled(roll, cid)$, $course(cid, title, dept)$. 
 $\sigma_{title = Databases}(course)$
 :::
 
-:::step{why="The way back: $cid$ to $enrolled$, $roll$ to $student$."}
-two joins
+:::step{why="The known $cid$ leads to $enrolled$, and $roll$ leads to $student$."}
+Two joins on the way back.
 :::
 
 :::step{why="$dept$ stands in $student$ and in $course$."}
@@ -126,8 +126,8 @@ Print the names of the students who got more than 90 in some course.
 $\sigma_{marks > 90}(took)$
 :::
 
-:::step{why="Shown: the name, one step away."}
-$stud \bowtie \dots$
+:::step{why="The name stands one step away, in $stud$."}
+One join: $stud \bowtie \dots$
 :::
 
 :::answer
@@ -209,16 +209,16 @@ $\sigma_{course \ne C1}$ answers another question: “who has a row that is **no
 Students 1, 2, 3, 4. $took = \{(1, C1), (1, C2), (2, C1), (3, C2)\}$. Who took no C1, and what does $\pi_{roll}(\sigma_{course \ne C1}(took))$ return?
 
 
-:::step{why="Those with C1."}
-1 and 2
+:::step{why="Look for a row with C1."}
+With C1: 1 and 2.
 :::
 
-:::step{why="Everybody without them."}
-3 and 4
+:::step{why="Everybody, without those two."}
+Without C1: 3 and 4.
 :::
 
-:::step{why="$\sigma$ with $\ne$ keeps the two rows with C2."}
-1 and 3
+:::step{why="It keeps the rows with C2, whoever they belong to."}
+$\sigma$ with $\ne$ returns 1 and 3.
 :::
 
 :::answer
@@ -250,12 +250,12 @@ Do the minus on the key, and join the names on afterwards.
 Who has taken nothing? $stud = \{1, 2, 3, 4\}$, $took$ as above.
 
 
-:::step{why="Those with a row."}
-1, 2, 3
+:::step{why="These rolls stand in $took$."}
+With a course: 1, 2, 3.
 :::
 
 :::step{why="Everybody minus these."}
-4
+Without one: 4.
 :::
 
 :::answer
@@ -274,8 +274,8 @@ $took(roll, dept)$ says in which departments a student took courses: $(1, CS)$, 
 Look for the opposite.
 :::
 
-:::step{why="Those with a course outside CS."}
-3 and 6
+:::step{why="3 has CS and EE, 6 has EE."}
+With a course outside CS: 3 and 6.
 :::
 
 :::answer
@@ -290,12 +290,12 @@ $\pi_{roll}(took) - \pi_{roll}(\sigma_{dept \ne CS}(took)) = \{1\}$. Here $\sigm
 Who took neither C1 nor C2? Compare $E - \pi_{roll}(\sigma_{course = C1 \vee course = C2}(took))$ with $(E - A_1) \cup (E - A_2)$, where $E$ is everybody and $A_i$ those with $C_i$.
 
 
-:::step{why="Neither: must not have C1 and must not have C2."}
-take away both groups: $E - (A_1 \cup A_2)$
+:::step{why="“Neither” means not C1 and also not C2."}
+Take away both groups: $E - (A_1 \cup A_2)$.
 :::
 
-:::step{why="The second form keeps whoever misses **one** of them."}
-too many
+:::step{why="It keeps whoever misses **one** of the two."}
+The second form returns too many.
 :::
 
 :::answer
@@ -336,12 +336,12 @@ $I(firm, roll)$ are interviews and $O(firm, roll)$ offers. Who got an offer from
 No product is needed.
 :::
 
-:::step{why="Interviews without an offer."}
-$I - O$
+:::step{why="These pairs are in $I$ but not in $O$."}
+Interviews without an offer: $I - O$.
 :::
 
-:::step{why="Take these students away."}
-$\pi_{roll}(I) - \pi_{roll}(I - O)$
+:::step{why="One such interview spoils “every”."}
+Take these students away: $\pi_{roll}(I) - \pi_{roll}(I - O)$.
 :::
 
 :::answer
@@ -373,12 +373,12 @@ Describe one thing that spoils the sentence, find everybody who has one, and tak
 Roll 2 is called Ravi and took C1. Roll 7 is called Ravi and took C2. Asha took both. What does the $\cap$ of the two **name** lists return?
 
 
-:::step{why="Names with C1."}
-Asha, Ravi
+:::step{why="Rolls 1 and 2 have C1."}
+Names with C1: Asha, Ravi.
 :::
 
-:::step{why="Names with C2."}
-Asha, Ravi
+:::step{why="Rolls 1 and 7 have C2."}
+Names with C2: Asha, Ravi.
 :::
 
 :::answer
@@ -393,12 +393,12 @@ Asha, Ravi
 $I = \{(A, 1), (B, 1), (A, 2), (B, 2)\}$ and $O = \{(A, 1), (B, 1), (A, 2)\}$. Who has an offer from every firm that interviewed them?
 
 
-:::step{why="$I - O$"}
-$(B, 2)$
+:::step{why="The other three pairs stand in both tables."}
+$I - O = \{(B, 2)\}$
 :::
 
-:::step{why="Take student 2 away."}
-$\{1, 2\} - \{2\}$
+:::step{why="Student 2 has a hole."}
+$\{1, 2\} - \{2\} = \{1\}$
 :::
 
 :::answer
@@ -414,7 +414,7 @@ $S(sno, city)$, $P(pno, city)$ and $SP(sno, pno)$. Which projects get something 
 
 
 :::step{why="“At least one supplier” is a “there is”."}
-no minus
+No minus is needed.
 :::
 
 :::step{why="$S \bowtie SP \bowtie P$ would compare the cities with $=$."}

@@ -1,0 +1,20 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "One row for each pile",
+  "hint": "How many rows will the answer have?",
+  "data": {
+    "tables": {
+      "teacher": {
+        "of": "teacher",
+        "cols": "teacher_id name dept_id salary"
+      }
+    },
+    "ask": [
+      {
+        "name": "by dept_id",
+        "expr": "γ[dept_id; count(*) → n, max(salary) → top](teacher)"
+      }
+    ]
+  }
+}

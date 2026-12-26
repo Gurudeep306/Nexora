@@ -158,5 +158,28 @@ add("read-x-some", "algebra/partners", "Without the minus: some", tables={"emp":
     open=["Now one is enough to stay", "The same join, but no minus around it."], end="e2 and e3 have a dependent who is as old or older.")
 add("read-x-girls", "algebra/missing", "A hole in the row of a course", tables={"took": {"cols": "course girl", "rows": [["c1", "f1"], ["c1", "f2"], ["c2", "f1"], ["c3", "f2"]]}, "girls": {"cols": "girl", "rows": [["f1"], ["f2"]]}}, have="took", need="girls", ask="Which course lacks a girl?", end="Step 5 is the answer of the question: c2 and c3.")
 
+# ── extended-algebra ────────────────────────────────────────────────────────
+PAY = {"teacher": {"of": "teacher", "cols": "teacher_id name dept_id salary"}}
+ADJ = {"adj": {"cols": "x y", "rows": [["a", "b"], ["b", "a"], ["b", "c"], ["c", "c"]]}}
+FIRMS = {"dept": {"cols": "did* title", "rows": [["CS", "Computing"], ["EE", "Electrical"], ["CE", "Civil"]]}, "stud": {"cols": "roll* did", "rows": [[1, "CS"], [2, "CS"], [3, "EE"]]}}
+add("ext-piles", "algebra/rows", "One row for each pile", "How many rows will the answer have?", tables=PAY, ask=ask(("by dept_id", "γ[dept_id; count(*) → n, max(salary) → top](teacher)")))
+add("ext-bag", "algebra/run", "Does π change the sum?", "Two teachers earn 70000. Watch them.", tables={"teacher": {"of": "teacher", "cols": "teacher_id salary"}}, tree=False,
+    ask=ask(("sum of all salaries", "γ[; sum(salary) → total](teacher)"), ("π first", "γ[; sum(salary) → total](π[salary](teacher))", "One 70000 was lost in the π, so the sum is too small.")))
+add("ext-reach", "algebra/reach", "How far does an expression see?", "Add joins until everything is reached. Then think of a longer chain.", wide=True, edges=[["a", "b"], ["b", "c"], ["c", "d"], ["d", "e"], ["a", "f"]],
+    at={"a": [0, 0], "b": [1, 0], "c": [2, 0], "d": [2, 1], "e": [1, 1], "f": [0, 1]}, **{"from": "a"}, what="An arrow is one row of the table Adj. Which places can be reached? One σ sees only the arrows that leave a.")
+add("ext-x-pairs", "algebra/rows", "There and back in two steps", tables=ADJ, ask=ask(("a cycle of two", "ρ[p](adj) ⋈[p.y = q.x ∧ p.x = q.y] ρ[q](adj)")))
+add("ext-x-most", "algebra/run", "The highest salary, without max", tables={"t": {"cols": "tid* pay", "rows": [["T1", 90], ["T2", 70], ["T3", 80]]}}, tree=False,
+    ask=ask(("max without γ", "π[pay](t) − π[a.pay](ρ[a](t) ⋈[a.pay < b.pay] ρ[b](t))", "Comparing is enough for a maximum. A sum would need all rows at once.")))
+SMALL = {"stud": {"cols": "roll* name did", "rows": [[1, "Asha", "CS"], [2, "Ravi", "CS"], [3, "Nisha", "EE"]]}, "dept": {"cols": "id* block", "rows": [["CS", "A"], ["EE", "B"]]}}
+add("ext-sql", "algebra/sql", "From three clauses to a tree", "Which clause works last?", wide=True, tables=SMALL,
+    ask=[{"name": "students in block A", "select": "name", "from": ["stud", "dept"], "where": "did = id ∧ block = 'A'"}, {"name": "departments with a student", "select": "block", "from": ["stud", "dept"], "where": "did = id"}])
+add("ext-x-forgot", "algebra/run", "The forgotten condition", tables=SMALL, tree=False, ask=ask(("no join condition", "π[name](σ[block = 'A'](stud × dept))", "Nisha is here, although her department is in block B.")))
+add("ext-x-natural", "algebra/same", "A product or a natural join?", a="σ[r.A = s.A](r × s)", b="r ⋈ s", names=["σ over ×", "natural join"], same="Here A is the only common name, and both ask the same.", differ="The natural join also compares B, and nobody asked for that.",
+    cases=[{"name": "only A in common", "tables": {"r": {"cols": "A B", "rows": [[1, 5], [2, 6]]}, "s": {"cols": "A C", "rows": [[1, 7], [2, 8]]}}}, {"name": "A and B in common", "tables": {"r": {"cols": "A B", "rows": [[1, 5], [2, 6]]}, "s": {"cols": "A B", "rows": [[1, 5], [2, 9]]}}}])
+add("ext-having", "algebra/run", "A test on the row, a test on the pile", "Which σ sees rows, and which sees piles?", wide=True, tables=PAY,
+    ask=ask(("at least 2 teachers", "σ[n ≥ 2](γ[dept_id; count(*) → n](teacher))"), ("at least 2 over 65000", "σ[n ≥ 2](γ[dept_id; count(*) → n](σ[salary > 65000](teacher)))"), ("average over 70000", "σ[mean > 70000](γ[dept_id; avg(salary) → mean](teacher))")))
+add("ext-x-null", "algebra/run", "Three rows, two marks", tables={"took": {"cols": "roll* marks", "rows": [[1, 80], [2, None], [3, 60]]}}, tree=False, ask=ask(("three counts", "γ[; count(*) → rows, count(marks) → known, avg(marks) → mean](took)")))
+add("ext-x-zero", "algebra/run", "The department with nobody", tables=FIRMS, tree=False, ask=ask(("count(roll)", "γ[did; count(roll) → n](dept ⟕ stud)"), ("count(*)", "γ[did; count(*) → n](dept ⟕ stud)", "The padded row of CE is counted as a student.")))
+
 if __name__ == "__main__":
     FIGS.write()
