@@ -2165,9 +2165,9 @@
     1756,
     344
    ],
-   "lessons": 30,
-   "pyqs": 30,
-   "written": 4,
+   "lessons": 31,
+   "pyqs": 49,
+   "written": 6,
    "size": {
     "w": 1074,
     "h": 350
@@ -2175,22 +2175,22 @@
    "links": [
     [
      "01-why-databases",
+     "02-er-model"
+    ],
+    [
+     "02-er-model",
      "07-functional-dependencies"
     ],
     [
-     "07-functional-dependencies",
+     "02-er-model",
      "09-storage"
     ],
     [
-     "07-functional-dependencies",
-     "z2"
+     "02-er-model",
+     "11-query-processing"
     ],
     [
-     "07-functional-dependencies",
-     "z3"
-    ],
-    [
-     "z2",
+     "11-query-processing",
      "14-recovery"
     ]
    ],
@@ -2231,6 +2231,135 @@
      "at": [
       126,
       175
+     ]
+    },
+    {
+     "id": "02-er-model",
+     "title": "The ER model",
+     "written": true,
+     "lessons": [
+      {
+       "id": "entities-attributes",
+       "title": "Entities and attributes",
+       "href": "/courses/dbms/entities-attributes",
+       "minutes": 30,
+       "pyq": [
+        "db/er"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "relationships",
+       "title": "Relationships: how many, and who must",
+       "href": "/courses/dbms/relationships",
+       "minutes": 45,
+       "pyq": [
+        "db/er"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "weak-entities",
+       "title": "Weak entity sets",
+       "href": "/courses/dbms/weak-entities",
+       "minutes": 28,
+       "pyq": [
+        "db/er"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "extended-er",
+       "title": "Kinds of things: ISA and aggregation",
+       "href": "/courses/dbms/extended-er",
+       "minutes": 28
+      },
+      {
+       "id": "er-to-tables",
+       "title": "From the diagram to tables",
+       "href": "/courses/dbms/er-to-tables",
+       "minutes": 36,
+       "pyq": [
+        "db/er"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "fewest-tables",
+       "title": "The fewest tables",
+       "href": "/courses/dbms/fewest-tables",
+       "minutes": 34,
+       "pyq": [
+        "db/er"
+       ],
+       "pyqs": 5
+      }
+     ],
+     "zone": 1,
+     "at": [
+      400,
+      175
+     ]
+    },
+    {
+     "id": "11-query-processing",
+     "title": "Query processing",
+     "written": true,
+     "lessons": [
+      {
+       "id": "life-of-a-query",
+       "title": "The life of a query",
+       "href": "/courses/dbms/life-of-a-query",
+       "minutes": 26
+      },
+      {
+       "id": "estimating-sizes",
+       "title": "Estimating sizes",
+       "href": "/courses/dbms/estimating-sizes",
+       "minutes": 34,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "external-sorting",
+       "title": "External merge sort",
+       "href": "/courses/dbms/external-sorting",
+       "minutes": 28
+      },
+      {
+       "id": "nested-loop-joins",
+       "title": "Nested loop joins",
+       "href": "/courses/dbms/nested-loop-joins",
+       "minutes": 40,
+       "pyq": [
+        "db/ra",
+        "db/indexing"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "sort-hash-joins",
+       "title": "Sort-merge and hash join",
+       "href": "/courses/dbms/sort-hash-joins",
+       "minutes": 35
+      },
+      {
+       "id": "optimisation",
+       "title": "Better plans: rewriting the tree",
+       "href": "/courses/dbms/optimisation",
+       "minutes": 40,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 1
+      }
+     ],
+     "zone": 2,
+     "at": [
+      674,
+      65
      ]
     },
     {
@@ -2305,89 +2434,10 @@
        "pyqs": 1
       }
      ],
-     "zone": 1,
-     "at": [
-      400,
-      175
-     ]
-    },
-    {
-     "id": "z2",
-     "title": "Query languages",
-     "written": false,
-     "lessons": [
-      {
-       "id": "relational-algebra",
-       "title": "Relational algebra",
-       "href": "/courses/dbms/skill/relational-algebra"
-      },
-      {
-       "id": "joins-division",
-       "title": "Joins & division",
-       "href": "/courses/dbms/skill/joins-division"
-      },
-      {
-       "id": "relational-calculus",
-       "title": "Relational calculus",
-       "href": "/courses/dbms/skill/relational-calculus"
-      },
-      {
-       "id": "sql",
-       "title": "SQL",
-       "href": "/courses/dbms/skill/sql"
-      },
-      {
-       "id": "sql-aggregation",
-       "title": "Aggregation & grouping",
-       "href": "/courses/dbms/skill/sql-aggregation"
-      },
-      {
-       "id": "nested-queries",
-       "title": "Nested queries",
-       "href": "/courses/dbms/skill/nested-queries"
-      }
-     ],
-     "zone": 2,
-     "at": [
-      674,
-      175
-     ]
-    },
-    {
-     "id": "z3",
-     "title": "Design theory",
-     "written": false,
-     "lessons": [
-      {
-       "id": "functional-dependencies",
-       "title": "Functional deps",
-       "href": "/courses/dbms/skill/functional-dependencies"
-      },
-      {
-       "id": "candidate-keys",
-       "title": "Finding keys",
-       "href": "/courses/dbms/skill/candidate-keys"
-      },
-      {
-       "id": "normalization",
-       "title": "Normalisation",
-       "href": "/courses/dbms/skill/normalization"
-      },
-      {
-       "id": "normal-forms",
-       "title": "Normal forms",
-       "href": "/courses/dbms/skill/normal-forms"
-      },
-      {
-       "id": "decomposition",
-       "title": "Decomposition",
-       "href": "/courses/dbms/skill/decomposition"
-      }
-     ],
      "zone": 3,
      "at": [
       674,
-      65
+      285
      ]
     },
     {
@@ -2437,7 +2487,7 @@
      "zone": 4,
      "at": [
       948,
-      175
+      65
      ]
     },
     {
@@ -2481,7 +2531,7 @@
      "zone": 5,
      "at": [
       674,
-      285
+      175
      ]
     }
    ]
