@@ -4,13 +4,19 @@
   state, the course's reading line and its next topic. Pure: no React and no
   "@/" imports (tests/ink-course-lists.test.js loads it directly).
 */
+import { TOPIC_PAGES } from '../../learn/content/pages.gen.ts'
+
 export type TopicStateName = 'none' | 'part' | 'done'
 
-/** Pages read in a topic, from the done progress keys. */
+/**
+ * Pages read in a topic, from the done progress keys. Only pages the topic still
+ * has count: one that was renamed or removed must not make the topic look finished.
+ */
 export function pagesRead(doneKeys: Iterable<string>, topic: string): number {
   const prefix = `page:${topic}/`
+  const pages = TOPIC_PAGES[topic]?.split(' ')
   let n = 0
-  for (const k of doneKeys) if (k.startsWith(prefix)) n++
+  for (const k of doneKeys) if (k.startsWith(prefix) && (!pages || pages.includes(k.slice(prefix.length)))) n++
   return n
 }
 

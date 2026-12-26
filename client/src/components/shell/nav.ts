@@ -11,6 +11,7 @@
 */
 import type { LineIconName } from '@/icons/line/data'
 import { HUB_OPEN } from '../../pages/engineering/release.ts'
+import { WRITTEN_COURSES } from './courses.gen.ts'
 import { languageName } from '../../pages/learn-ink/languages/slugs.ts'
 
 export type AreaId = 'home' | 'courses' | 'gate' | 'practice' | 'community' | 'live' | 'career' | 'progress' | 'saved'
@@ -174,7 +175,8 @@ export interface SubPage {
 
 export const AREA_PAGES: Partial<Record<AreaId, readonly SubPage[]>> = {
   courses: [
-    { id: 'dsa', label: 'DSA', to: '/courses/dsa', paths: ['/courses/dsa'] },
+    // Every subject with written lessons, in the Courses page's order; made with the course tree (npm run courses:tree).
+    ...WRITTEN_COURSES.map(({ id, label }) => ({ id, label, to: `/courses/${id}`, paths: [`/courses/${id}`] })),
     // Hidden while the course is closed (pages/engineering/release.ts).
     ...(HUB_OPEN ? [{ id: 'engineering', label: 'How Software Works', to: '/engineering', paths: ['/engineering'] }] : []),
     { id: 'languages', label: 'Languages', to: '/learn/languages', paths: ['/learn/languages'] },

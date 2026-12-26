@@ -31,12 +31,17 @@ export interface ChapterFoldProps {
   facts?: string
   /** Draw a thin bar filled to the share done (chapter cards on the subject page). */
   meter?: boolean
+  /**
+   * The lesson sidebar's way: the chapter being read always starts open, even if it was
+   * folded once, and the others stay folded unless the member opened them.
+   */
+  follow?: boolean
   children: ReactNode
   className?: string
 }
 
-export function ChapterFold({ subject, id, n, title, done, total, current = false, writing = false, facts, meter = false, children, className }: ChapterFoldProps) {
-  const [open, setOpen] = useState(() => readFolds(subject)[id] ?? chapterOpenByDefault(done, total, current))
+export function ChapterFold({ subject, id, n, title, done, total, current = false, writing = false, facts, meter = false, follow = false, children, className }: ChapterFoldProps) {
+  const [open, setOpen] = useState(() => (follow ? current || (readFolds(subject)[id] ?? false) : (readFolds(subject)[id] ?? chapterOpenByDefault(done, total, current))))
   const panel = useId()
   const toggle = (next: boolean) => {
     setOpen(next)

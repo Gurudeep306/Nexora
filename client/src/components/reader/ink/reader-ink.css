@@ -124,11 +124,21 @@
   content: ''; position: absolute; inset-block: var(--s1); inset-inline-start: 0;
   inline-size: var(--ink-line); background-color: var(--text);
 }
-:root[data-ui='ink'] .rf-rail-n { color: var(--text-3); min-inline-size: 1.25em; }
-:root[data-ui='ink'] .rf-rail-title { min-inline-size: 0; }
-:root[data-ui='ink'] .rf-rail-extra { margin-block-start: var(--s3); padding-block-start: var(--s3); box-shadow: inset 0 var(--hair-w) 0 var(--hair); }
-:root[data-ui='ink'] .rf-rail .lk-fold-h,
-:root[data-ui='ink'] .rf-sheet-body .lk-fold-h { font-size: var(--t-sm); }
+:root[data-ui='ink'] .rf-rail-n { flex: none; color: var(--text-3); min-inline-size: 1.5em; font-weight: var(--w-regular); }
+:root[data-ui='ink'] .rf-rail-title { min-inline-size: 0; overflow-wrap: break-word; }
+:root[data-ui='ink'] .rf-rail-row > :is(.lk-state, .rf-rail-icon, .rf-rail-gap) { flex: none; }
+:root[data-ui='ink'] .rf-rail-icon { color: var(--text-3); }
+:root[data-ui='ink'] .rf-rail-gap { inline-size: 16px; }
+:root[data-ui='ink'] .rf-rail-row[data-open] { color: var(--text); font-weight: var(--w-label); }
+:root[data-ui='ink'] .rf-rail-row[data-soon],
+:root[data-ui='ink'] .rf-rail-row[data-soon]:hover { color: var(--text-3); background-color: transparent; cursor: default; }
+/* The pages of the topic being read, on a guide line under its state glyph. */
+:root[data-ui='ink'] .rf-rail-list[data-sub] { margin: 2px 0 var(--s2) 15px; padding-inline-start: var(--s2); box-shadow: inset var(--hair-w) 0 0 var(--hair); }
+/* Chapter headings: one size with the rows, and lessons that use the panel's whole width. */
+:root[data-ui='ink'] .rf-rail-scroll .lk-fold-title { font: var(--w-title) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .rf-rail-scroll .lk-fold-count { flex: none; font-size: var(--t-cap); }
+:root[data-ui='ink'] .rf-rail-scroll .lk-fold-panel { padding-inline-start: 0; }
+:root[data-ui='ink'] .rf-rail-scroll .lk-fold-panel > .rf-rail-list { padding-block-end: var(--s2); }
 
 /* ── right rail: On this page ──────────────────────────────────────────── */
 :root[data-ui='ink'] .rf-toc-inner { overflow: auto; min-block-size: 0; }
