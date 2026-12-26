@@ -831,5 +831,222 @@
       "rule-key-bound"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-05-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$r(A, B) = \\{(1, 1), (2, 1), (3, 2), (4, 5)\\}$ and $s(B, C) = \\{(1, 6), (1, 7), (2, 6), (3, 8)\\}$. What is $|r \\bowtie s| + |r \\mathrel{⟕} s| + |r \\mathrel{⟖} s| + |r \\mathrel{⟗} s|$?",
+    "answer": 24,
+    "solution": [
+      "Join: the value 1 gives $2 \\cdot 2 = 4$ and the value 2 gives 1. Together 5.",
+      "Lonely in $r$: $(4, 5)$, one row. So $|r \\mathrel{⟕} s| = 6$.",
+      "Lonely in $s$: $(3, 8)$, one row. So $|r \\mathrel{⟖} s| = 6$ and $|r \\mathrel{⟗} s| = 7$.",
+      "$5 + 6 + 6 + 7 = 24$."
+    ],
+    "concept": "Count the join once and add the lonely rows of the sides that are kept.",
+    "common_wrong": [
+      {
+        "answer": 22,
+        "why": "The full outer join keeps the lonely rows of both sides."
+      }
+    ],
+    "blocks": [
+      "rule-outer-size",
+      "trick-matched-first"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-05-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$r(A, B)$ and $s(B, C)$ hold no NULLs. Which statements are true for all contents?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$r ⋉ s = \\pi_{A, B}(r \\bowtie s)$"
+      },
+      {
+        "l": "B",
+        "t": "$r \\mathrel{▷} s = r - (r ⋉ s)$"
+      },
+      {
+        "l": "C",
+        "t": "$|r ⋉ s| = |r \\bowtie s|$"
+      },
+      {
+        "l": "D",
+        "t": "$|r \\mathrel{⟕} s| \\ge |r|$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: both are the rows of $r$ with a partner, each once.",
+      "B: a row without a partner is a row that is not in the semijoin.",
+      "C: a row with two partners stands twice in the join and once in the semijoin. False.",
+      "D: every row of $r$ gives at least one row."
+    ],
+    "concept": "⋉ and ▷ split r. They never multiply rows.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "The semijoin does not count partners."
+      },
+      {
+        "answer": [
+          "B",
+          "D"
+        ],
+        "why": "$\\pi_{A, B}$ removes the repeated rows, so A holds too."
+      }
+    ],
+    "blocks": [
+      "rule-outer-size"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-05-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$emp(\\underline{eid}, did)$ and $dept(\\underline{did}, city)$. $emp.did$ is a foreign key to $dept$, and there are no NULLs. Which query is NOT equivalent to $emp \\bowtie \\sigma_{city = X}(dept)$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\sigma_{city = X}(emp \\mathrel{⟕} dept)$"
+      },
+      {
+        "l": "B",
+        "t": "$\\sigma_{city = X}(emp \\bowtie dept)$"
+      },
+      {
+        "l": "C",
+        "t": "$emp \\mathrel{⟕} \\sigma_{city = X}(dept)$"
+      },
+      {
+        "l": "D",
+        "t": "$\\sigma_{city = X}(dept) \\mathrel{⟕} emp$, without the rows whose $eid$ is NULL"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Follow an employee whose department is in another city.",
+      "A and B: the row is built and then fails the test. D: this department is gone before the join.",
+      "C: the employee finds no partner and stays, with NULL for the city."
+    ],
+    "concept": "A filter below the right side of ⟕ pads rows, it does not remove them.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "NULL = X is not true, so padded rows leave, and with the foreign key there are none."
+      },
+      {
+        "answer": "D",
+        "why": "It keeps departments in X without employees, but those rows have an empty eid and are taken out."
+      }
+    ],
+    "blocks": [
+      "trick-orphan",
+      "rule-filter"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-05-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$Student$ has 100 rows with key $roll$. $Took(\\underline{roll, cid}, marks)$ has 260 rows, and $roll$ refers to $Student$. 30 students took no course. In 40 rows of $Took$ the marks are over 90. How many rows has $\\sigma_{marks > 90}(Student \\mathrel{⟕} Took)$ plus the number of rows of $Student \\mathrel{⟕} Took$?",
+    "answer": 330,
+    "solution": [
+      "Each of the 260 rows of $Took$ has exactly one student: the join has 260 rows.",
+      "30 lonely students are padded: $260 + 30 = 290$.",
+      "NULL $> 90$ is not true, so only the 40 rows pass. $290 + 40 = 330$."
+    ],
+    "concept": "Padded rows count in the outer join and fail every comparison on the padded side.",
+    "common_wrong": [
+      {
+        "answer": 360,
+        "why": "The 30 padded rows do not pass the test on marks."
+      },
+      {
+        "answer": 300,
+        "why": "The lonely students are missing in $Student \\mathrel{⟕} Took$."
+      }
+    ],
+    "blocks": [
+      "trick-nobody-lonely",
+      "ex-with-key"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-05-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$r(A, B)$, $s(B, C)$ and $t(C, D)$ hold no NULLs. Which equations hold for all contents?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(r \\mathrel{⟕} s) \\bowtie t = (r \\bowtie s) \\bowtie t$"
+      },
+      {
+        "l": "B",
+        "t": "$(r \\bowtie s) \\mathrel{⟕} t = r \\bowtie (s \\mathrel{⟕} t)$"
+      },
+      {
+        "l": "C",
+        "t": "$r \\mathrel{⟕} (s \\bowtie t) = (r \\mathrel{⟕} s) \\bowtie t$"
+      },
+      {
+        "l": "D",
+        "t": "$\\sigma_{A = 1}(r \\mathrel{⟕} s) = \\sigma_{A = 1}(r) \\mathrel{⟕} s$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: padded rows have $C = \\text{NULL}$ and die in the join with $t$.",
+      "B: each row of $r \\bowtie s$ is kept on both sides, with its row of $t$ or with NULL.",
+      "C: on the left every row of $r$ stays. On the right the last join throws rows out. False.",
+      "D: $A$ belongs to the kept table."
+    ],
+    "concept": "Ask for each form which table is safe, and until when.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "Take $t$ empty: the left side of C still has all of $r$."
+      },
+      {
+        "answer": [
+          "A",
+          "D"
+        ],
+        "why": "In B the outer join only protects rows of $s$ that already met a row of $r$, or meet one later."
+      }
+    ],
+    "blocks": [
+      "rule-filter",
+      "ex-chain",
+      "ex-left-test"
+    ],
+    "source": "nexora"
   }
 ]

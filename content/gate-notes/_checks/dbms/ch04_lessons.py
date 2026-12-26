@@ -36,4 +36,11 @@ assert [len(ask(x["expr"], db=of_figure(FIGS["size-same"]["tables"]))) for x in 
 wide = dict(R=("A B C", [(i, i, i % 7) for i in range(500)]), S=("B D", [(i, i) for i in range(80)]))
 assert len({b: (a, c) for a, b, c in wide["R"][1]}) == 500 and len(ask("R ⋈ S", **wide)) == 80  # B is a key of R, and 80 is reached
 
+# ── outer-joins ─────────────────────────────────────────────────────────────
+db = of_figure(FIGS["outer-sides"]["tables"])
+assert ask("R ⟗ S", db=db) == {(2, 6, 8), (2, 7, 8), (1, 5, None), (3, None, 9)}
+db = of_figure(FIGS["outer-filter"]["tables"])
+assert db["r"][1] == [(1, 3), (2, 7), (3, 4)] and db["s"][1] == [(3, "x"), (7, "y"), (9, "z")]
+assert [len(ask(x["expr"], db=db)) for x in FIGS["outer-filter"]["ask"]] == [3, 3, 1]
+
 print("chapter 4: figures and open examples agree with the definitions")

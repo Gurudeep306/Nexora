@@ -3142,7 +3142,8 @@
       "pitfalls": [
         "Padding matched tuples with null as well (producing a and b)."
       ],
-      "verification": "|R| = matched (1) + left-only (1) + right-only (1) = 3 tuples."
+      "verification": "|R| = matched (1) + left-only (1) + right-only (1) = 3 tuples.",
+      "shortcut": "Match first: only $A = 1$ stands on both sides, so $e = (1, 5, 7)$. Now $(1, 5)$ and $(1, 7)$ are used up, and $a$ and $b$ are out. The lonely rows are $(3, 7)$ and $(4, 9)$: $f$ and $g$. Option **C**.\n\n- **Works when:** the common column decides who is used up.\n- **Fails when:** a row stands twice with different partners. It is still never padded."
     },
     "cse-2015-2-cs-33": {
       "approach": "Look at which last digits each function can produce; a function that hits all 10 digits equally often (a bijection on last digits) is most uniform.",

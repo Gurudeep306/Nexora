@@ -98,5 +98,25 @@
     "lesson": "join-sizes",
     "derive": "fig-size-key",
     "example": "ex-hidden"
+  },
+  {
+    "id": "outer-join-size",
+    "name": "Sizes of outer joins",
+    "tex": "|r ⟗ s| = |r \\bowtie s| + |r ▷ s| + |s ▷ r|",
+    "when": "the left outer join adds only |r ▷ s|, the right one only |s ▷ r|",
+    "wrong": "padding rows that already have a partner",
+    "lesson": "outer-joins",
+    "derive": "fig-outer-sides",
+    "example": "ex-pad"
+  },
+  {
+    "id": "outer-join-filter",
+    "name": "A test after an outer join",
+    "tex": "\\sigma_{G}(r ⟕ s) = r \\bowtie \\sigma_{G}(s)",
+    "when": "G compares columns of s only; a test on r may move inside: σ_F(r) ⟕ s",
+    "wrong": "writing r ⟕ σ_G(s), which keeps every row of r",
+    "lesson": "outer-joins",
+    "derive": "fig-outer-filter",
+    "example": "ex-three-places"
   }
 ]

@@ -1,0 +1,41 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "Two empty places never meet",
+  "data": {
+    "tables": {
+      "r": {
+        "cols": "A B",
+        "rows": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            null
+          ]
+        ]
+      },
+      "s": {
+        "cols": "B C",
+        "rows": [
+          [
+            5,
+            "x"
+          ],
+          [
+            null,
+            "y"
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "r ⟗ s",
+        "expr": "r ⟗ s"
+      }
+    ]
+  }
+}

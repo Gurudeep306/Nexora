@@ -1,0 +1,63 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "One test at three places",
+  "hint": "Watch the rows with B = 7 and B = 4.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "r": {
+        "cols": "A B",
+        "rows": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "s": {
+        "cols": "B C",
+        "rows": [
+          [
+            3,
+            "x"
+          ],
+          [
+            7,
+            "y"
+          ],
+          [
+            9,
+            "z"
+          ]
+        ]
+      }
+    },
+    "label": "Where is C = x asked?",
+    "ask": [
+      {
+        "name": "before",
+        "expr": "r ⟕ σ[C = 'x'](s)",
+        "end": "Every row of r is still there."
+      },
+      {
+        "name": "in the join",
+        "expr": "r ⟕[r.B = s.B ∧ s.C = 'x'] s",
+        "end": "The same: a failed test only means “no partner”."
+      },
+      {
+        "name": "after",
+        "expr": "σ[C = 'x'](r ⟕ s)",
+        "end": "The padded rows fail, because NULL = x is not true."
+      }
+    ]
+  }
+}

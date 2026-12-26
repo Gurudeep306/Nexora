@@ -87,5 +87,19 @@ add("size-x-heap", "algebra/rows", "Put everything on the larger heap", tables={
 add("size-x-fk", "algebra/rows", "One partner for each row", tables={"took": {"cols": "roll* course*", "rows": [[1, "C1"], [1, "C2"], [3, "C1"], [3, "C4"]]}, "stud": {"cols": "roll* name", "rows": [[1, "Asha"], [2, "Ravi"], [3, "Nisha"]]}}, ask=ask(("took ⋈ stud", "took ⋈ stud")))
 add("size-x-both", "algebra/rows", "A key on both sides", tables={"p": {"cols": "K* A", "rows": [[1, "a"], [2, "b"], [3, "c"]]}, "q": {"cols": "K* B", "rows": [[2, "x"], [3, "y"]]}}, ask=ask(("p ⋈ q", "p ⋈ q")))
 
+# ── outer-joins ─────────────────────────────────────────────────────────────
+add("outer-walk", "algebra/rows", "The course that got lost", "Compare the last row of the two answers.", wide=True, tables=CT, label="Operator",
+    ask=ask(("⋈ join", "course ⋈ teacher", "C6 is a course, and the answer does not know it."), ("⟕ left outer", "course ⟕ teacher", "Now every course is there.")))
+SIDES = {"R": {"cols": "A B", "rows": [[1, 5], [2, 6], [2, 7]]}, "S": {"cols": "A C", "rows": [[2, 8], [3, 9]]}}
+add("outer-sides", "algebra/rows", "Who is kept, and what is missing?", "Try all three.", wide=True, tables=SIDES, label="Keeps", ask=ask(("⟕ left", "R ⟕ S"), ("⟖ right", "R ⟖ S"), ("⟗ both", "R ⟗ S")))
+add("outer-x-count", "algebra/rows", "Nobody on the left is lost", tables={"dept": {"cols": "dept*", "rows": [["CS"], ["EE"], ["CH"]]}, "stud": {"cols": "name* dept", "rows": [["Asha", "CS"], ["Ravi", "CS"], ["Nisha", "EE"]]}}, ask=ask(("dept ⟕ stud", "dept ⟕ stud")))
+add("outer-x-null", "algebra/rows", "Two empty places never meet", tables={"r": {"cols": "A B", "rows": [[1, 5], [2, None]]}, "s": {"cols": "B C", "rows": [[5, "x"], [None, "y"]]}}, ask=ask(("r ⟗ s", "r ⟗ s")))
+LOJ = {"r": {"cols": "A B", "rows": [[1, 3], [2, 7], [3, 4]]}, "s": {"cols": "B C", "rows": [[3, "x"], [7, "y"], [9, "z"]]}}
+add("outer-filter", "algebra/run", "One test at three places", "Watch the rows with B = 7 and B = 4.", wide=True, tables=LOJ, label="Where is C = x asked?",
+    ask=ask(("before", "r ⟕ σ[C = 'x'](s)", "Every row of r is still there."), ("in the join", "r ⟕[r.B = s.B ∧ s.C = 'x'] s", "The same: a failed test only means “no partner”."), ("after", "σ[C = 'x'](r ⟕ s)", "The padded rows fail, because NULL = x is not true.")))
+add("outer-x-fk", "algebra/same", "Every row has its partner", a="r ⟕ s", b="r ⋈ s", names=["⟕", "⋈"], cases=[dict(name="a foreign key", tables={"r": {"cols": "A* B", "rows": [[1, 3], [2, 7]]}, "s": {"cols": "B* C", "rows": [[3, "x"], [7, "y"], [9, "z"]]}}), dict(name="one B is not there", tables={"r": {"cols": "A* B", "rows": [[1, 3], [2, 8]]}, "s": {"cols": "B* C", "rows": [[3, "x"], [7, "y"], [9, "z"]]}})],
+    same="Nobody was left over, so nobody had to be padded.")
+add("outer-x-lonely", "algebra/run", "Ask for the empty place", tables={"stud": {"cols": "roll* name", "rows": [[1, "Asha"], [7, "Ravi"], [8, "Zoya"]]}, "took": {"cols": "roll* course*", "rows": [[1, "C1"], [1, "C2"]]}}, tree=False, ask=ask(("nothing taken", "π[name](σ[course is null](stud ⟕ took))")))
+
 if __name__ == "__main__":
     FIGS.write()

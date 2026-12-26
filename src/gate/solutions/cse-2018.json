@@ -3211,7 +3211,8 @@
       "pitfalls": [
         "Forgetting that filtering the right operand of a left outer join creates dangling left tuples."
       ],
-      "verification": "Counter-example: r = {(1,7)}, s = {(7,x)}. Q is empty; C returns (1,7,NULL)."
+      "verification": "Counter-example: r = {(1,7)}, s = {(7,x)}. Q is empty; C returns (1,7,NULL).",
+      "shortcut": "Send one row with $B \\ge 5$ through the options. In A, B and D it fails the test on the way. In **C** only $s$ is filtered: the row finds no partner and comes out with NULL.\n\n- **Works when:** the foreign key promises a partner in the unfiltered $s$, so LOJ adds nothing in B and D.\n- **Fails when:** there is no foreign key. Then D can also differ: a row with $B < 5$ and no partner would be padded."
     },
     "cse-2018-cs-42": {
       "approach": "For each schema find the candidate keys, then test every FD X → A: BCNF needs X to be a superkey; 3NF also accepts A being a prime attribute.",

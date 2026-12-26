@@ -1,0 +1,46 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "Nobody on the left is lost",
+  "data": {
+    "tables": {
+      "dept": {
+        "cols": "dept*",
+        "rows": [
+          [
+            "CS"
+          ],
+          [
+            "EE"
+          ],
+          [
+            "CH"
+          ]
+        ]
+      },
+      "stud": {
+        "cols": "name* dept",
+        "rows": [
+          [
+            "Asha",
+            "CS"
+          ],
+          [
+            "Ravi",
+            "CS"
+          ],
+          [
+            "Nisha",
+            "EE"
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "dept ⟕ stud",
+        "expr": "dept ⟕ stud"
+      }
+    ]
+  }
+}

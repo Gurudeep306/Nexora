@@ -54,4 +54,20 @@ assert {len(ask("Sold ⋈ Hall ⋈ Seat", Sold=("ticket hall no", [(i, *f(i)) fo
 answer("nx-dbms-04-04-q04", "A")
 answer("nx-dbms-04-04-q05", len(ask("Teacher ⋈ Course", Teacher=("tid name", [(i, "n") for i in range(25)]), Course=("cid title tid", [(i, "t", i % 25 if i < 52 else None) for i in range(60)]))))
 
+# ── outer-joins ─────────────────────────────────────────────────────────────
+t = dict(r=("A B", [(1, 1), (2, 1), (3, 2), (4, 5)]), s=("B C", [(1, 6), (1, 7), (2, 6), (3, 8)]))
+answer("nx-dbms-04-05-q01", sum(len(ask(f"r {o} s", **t)) for o in "⋈⟕⟖⟗"))
+answer("nx-dbms-04-05-q02", choices(A=differ("r ⋉ s", "π[A, B](r ⋈ s)", RT) is None, B=differ("r ▷ s", "r − (r ⋉ s)", RT) is None,
+    C=all(len(ask("r ⋉ s", **x)) == len(ask("r ⋈ s", **x)) for x in [t]), D=len(ask("r ⟕ s", **t)) >= 4))
+two = {"emp": "eid* did", "dept": "did* city"}
+refers = lambda db: {e[1] for e in db["emp"][1]} <= {d[0] for d in db["dept"][1]}  # noqa: E731
+q = "π[eid, did, city](emp ⋈ σ[city = 1](dept))"
+answer("nx-dbms-04-05-q03", [o for o, e in {"A": "σ[city = 1](emp ⟕ dept)", "B": "σ[city = 1](emp ⋈ dept)", "C": "emp ⟕ σ[city = 1](dept)", "D": "σ[¬(eid is null)](σ[city = 1](dept) ⟕ emp)"}.items()
+    if differ(q, f"π[eid, did, city]({e})", two, only=refers, n=2000)][0])
+big = dict(St=("roll", [(i,) for i in range(100)]), Tk=("roll cid marks", [(i % 70, i // 70, 95 if i < 40 else 50) for i in range(260)]))
+answer("nx-dbms-04-05-q04", len(ask("σ[marks > 90](St ⟕ Tk)", **big)) + len(ask("St ⟕ Tk", **big)))
+three = RT | {"t": "C D"}
+answer("nx-dbms-04-05-q05", choices(A=differ("(r ⟕ s) ⋈ t", "(r ⋈ s) ⋈ t", three) is None, B=differ("(r ⋈ s) ⟕ t", "r ⋈ (s ⟕ t)", three) is None,
+    C=differ("r ⟕ (s ⋈ t)", "(r ⟕ s) ⋈ t", three) is None, D=differ("σ[A = 1](r ⟕ s)", "σ[A = 1](r) ⟕ s", three) is None))
+
 all_answered("nx-dbms-04-")

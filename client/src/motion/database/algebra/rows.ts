@@ -135,7 +135,7 @@ export function byRow(title: string, tables: Tables, expr: string, end = '') {
       const lone = b.rows.filter((s) => !met.has(s.id))
       if (rest.length) {
         got.push(...rest)
-        n.step(`${list(lone.map((s) => say(s, b)))}: nobody came`, 'These rows of the second table met no one. This join keeps them as well, with NULL on the other side.', at({ x: { rows: tone }, y: { rows: Object.fromEntries(lone.map((s) => [s.id, 'now'])) }, got, now: rest.map((r) => r.id) }), { result: count(got.length) })
+        n.step(`${list(lone.map((s) => say(s, b)))}: nobody came`, 'On the second side somebody is left over. This join keeps them as well, with NULL on the other side.', at({ x: { rows: tone }, y: { rows: Object.fromEntries(lone.map((s) => [s.id, 'now'])) }, got, now: rest.map((r) => r.id) }), { result: count(got.length) })
       }
     }
     const lone = b.rows.filter((s) => !met.has(s.id))

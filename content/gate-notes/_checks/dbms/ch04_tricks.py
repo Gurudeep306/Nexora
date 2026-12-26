@@ -399,5 +399,56 @@ def promised_partner():
     assert len(ask("Emp ⋈ ρ[Dept(did, dname)](Dept)", **emp("e"))) == 50
 
 
+# ─────────────────────────────────────────────────────────── 5  outer-joins
+@proves("trick-matched-first", "cse-2015-2-cs-32", "ex-at-least-once", "ex-null-null", "ex-outer-bounds")
+def matched_then_padded():
+    """Sizes and contents of the outer joins from the join and the lonely rows."""
+    for db in some(300, RT):
+        r, s_ = db["r"][1], db["s"][1]
+        mates = lambda x: [y for y in s_ if y[0] == x[1]]  # noqa: E731
+        j, left, right = len(ask("r ⋈ s", db=db)), [x for x in r if not mates(x)], [y for y in s_ if y[0] not in {x[1] for x in r}]
+        assert len(ask("r ⟕ s", db=db)) == j + len(left) == sum(max(1, len(mates(x))) for x in r)
+        assert ask("r ⟗ s", db=db) == ask("r ⋈ s", db=db) | {(*x, None) for x in left} | {(None, *y) for y in right}
+        assert ask("r ▷ s", db=db) == set(left) and ask("r ⋉ s", db=db) == set(r) - set(left)
+    got = ask("R1 ⟗ R2", R1=("A B", [(1, 5), (3, 7)]), R2=("A C", [(1, 7), (4, 9)]))
+    t = dict(a=(1, 5, None), b=(1, None, 7), c=(3, None, 9), d=(4, 7, None), e=(1, 5, 7), f=(3, 7, None), g=(4, None, 9))
+    in_ = {k for k, v in t.items() if v in got}
+    pick("cse-2015-2-cs-32", {"A": in_ == set("abefg"), "B": in_ == set("abcdefg"), "C": in_ == set("efg"), "D": "e" in in_ and not in_ & set("fg")})
+    assert len(shown("outer-x-count")) == 4 and shown("outer-x-null") == {(1, 5, "x"), (2, None, None), (None, None, "y")}
+    left = {j + sum(v not in s for v in r) for r in itertools.combinations_with_replacement(range(3), 3) for s in itertools.combinations_with_replacement(range(3), 2) for j in [sum(r.count(v) for v in s)]}
+    assert (min(left), max(left)) == (3, 6)
+    sixteen = lambda match: len(ask("r ⟗ s", r=("A B", [(i, 0 if match == "all" else i) for i in range(10)]), s=("B C", [(0 if match == "all" else i + (0 if match else 50), i) for i in range(6)])))  # noqa: E731
+    assert (sixteen("all"), sixteen(True), sixteen(False)) == (60, 10, 16)
+
+
+def fk(db):
+    """s.B is a key and every r.B stands in it."""
+    b = [y[0] for y in db["s"][1]]
+    return len(set(b)) == len(b) and {x[1] for x in db["r"][1]} <= set(b)
+
+
+@proves("trick-orphan", "trick-nobody-lonely", "cse-2018-cs-41", "ex-with-key", "ex-left-test")
+def filter_places():
+    """The four queries of 2018 under the foreign key, and without it; a test on the kept side goes in."""
+    q = "r ⋈ σ[B < 2](s)"
+    forms = {"A": "σ[B < 2](r ⋈ s)", "B": "σ[B < 2](r ⟕ s)", "C": "r ⟕ σ[B < 2](s)", "D": "σ[B < 2](r) ⟕ s"}
+    pick("cse-2018-cs-41", {o: differ(q, e, RT, only=fk, n=2000) is not None for o, e in forms.items()})
+    assert differ(q, forms["D"], RT)
+    one_row = dict(r=("A B", [(1, 7)]), s=("B C", [(7, "x")]))
+    assert ask("r ⟕ σ[B < 5](s)", **one_row) == {(1, 7, None)} and not ask("r ⋈ σ[B < 5](s)", **one_row)
+    assert differ("r ⟕ s", "r ⋈ s", RT, only=fk, n=2000) is None and differ("r ⟖ s", "r ⋈ s", RT, only=fk, n=2000)
+    assert differ("σ[C = 1](r ⟕ s)", "r ⋈ σ[C = 1](s)", RT) is None
+    assert differ("σ[A = 1](r ⟕ s)", "σ[A = 1](r) ⟕ s", RT) is None
+    assert differ("σ[A = 1](r ⟕[r.B = s.B] s)", "r ⟕[r.B = s.B ∧ r.A = 1] s", RT)
+
+
+@proves("ex-gaps", "ex-chain")
+def lonely_rows():
+    """The empty place gives the antijoin; a later plain join throws the padded rows out."""
+    assert shown("outer-x-lonely") == {("Ravi",), ("Zoya",)} == ask("π[name](stud ▷ took)", db=fig("outer-x-lonely")[0])
+    assert differ("π[A, B](σ[C is null](r ⟕ s))", "r ▷ s", RT) is None
+    assert differ("(r ⟕ s) ⋈ t", "r ⋈ s ⋈ t", RT | {"t": "C D"}) is None
+
+
 if __name__ == "__main__":
     finish("04-relational-algebra")
