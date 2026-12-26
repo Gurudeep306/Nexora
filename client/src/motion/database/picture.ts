@@ -55,6 +55,8 @@ export interface RelationsPanel extends Base {
   tables: Relation[]
   /** From a cell or row ("student.r1.dept_id" by column name, "student.r1") to a row ("department.r2"). The row "*" is the line of column names: a schema diagram. */
   arrows?: { id: string; from: string; to: string; tone?: Tone }[]
+  /** Where the tables do not fit side by side, each gets a line of its own, so that no arrow runs through a neighbour. */
+  stack?: boolean
 }
 
 /* ------------------------------------------------------------ ER diagram */
