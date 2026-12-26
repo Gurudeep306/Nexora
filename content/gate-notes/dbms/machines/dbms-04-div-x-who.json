@@ -1,0 +1,59 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "Who are the candidates?",
+  "data": {
+    "tables": {
+      "emp": {
+        "cols": "eid*",
+        "rows": [
+          [
+            "e1"
+          ],
+          [
+            "e2"
+          ],
+          [
+            "e4"
+          ]
+        ]
+      },
+      "own": {
+        "cols": "eid* bid*",
+        "rows": [
+          [
+            "e1",
+            1
+          ],
+          [
+            "e1",
+            2
+          ],
+          [
+            "e2",
+            1
+          ]
+        ]
+      },
+      "brand": {
+        "cols": "bid*",
+        "rows": [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      }
+    },
+    "tree": false,
+    "ask": [
+      {
+        "name": "holes",
+        "expr": "π[eid]((emp × brand) − own)",
+        "end": "e4 owns nothing at all and is found as well."
+      }
+    ]
+  }
+}

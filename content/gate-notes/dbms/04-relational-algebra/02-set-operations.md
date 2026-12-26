@@ -2,7 +2,7 @@
 id: set-operations
 subject: dbms
 chapter: relational-algebra
-title: Union, difference, intersection and rename
+title: "Union, difference, intersection and rename"
 order: 2
 prerequisites: []
 pyq_topics: [db/ra]

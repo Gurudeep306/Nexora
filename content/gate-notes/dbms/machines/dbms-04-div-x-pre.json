@@ -1,0 +1,26 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "Which courses are open to Nisha?",
+  "data": {
+    "tables": {
+      "course": {
+        "ask": "ρ[k(cno)](π[course_id](course))"
+      },
+      "need": {
+        "ask": "ρ[k(cno, pre)](prereq)"
+      },
+      "done": {
+        "ask": "ρ[k(pre)](π[course_id](σ[roll = 3](enrolled)))"
+      }
+    },
+    "tree": false,
+    "ask": [
+      {
+        "name": "open",
+        "expr": "course − π[cno](need ▷ done)",
+        "end": "C3 and C4 need nothing, so nothing is missing for them."
+      }
+    ]
+  }
+}

@@ -1,5 +1,7 @@
 """The answers of chapter 4's own practice questions, worked out from the words of each question."""
-from _lib_ra import ask, differ
+import random
+
+from _lib_ra import ask, differ, tables
 from _practice import all_answered, answer, choices
 
 # ── select-project ──────────────────────────────────────────────────────────
@@ -69,5 +71,31 @@ answer("nx-dbms-04-05-q04", len(ask("σ[marks > 90](St ⟕ Tk)", **big)) + len(a
 three = RT | {"t": "C D"}
 answer("nx-dbms-04-05-q05", choices(A=differ("(r ⟕ s) ⋈ t", "(r ⋈ s) ⋈ t", three) is None, B=differ("(r ⋈ s) ⟕ t", "r ⋈ (s ⟕ t)", three) is None,
     C=differ("r ⟕ (s ⋈ t)", "(r ⟕ s) ⋈ t", three) is None, D=differ("σ[A = 1](r ⟕ s)", "σ[A = 1](r) ⟕ s", three) is None))
+
+# ── division ────────────────────────────────────────────────────────────────
+answer("nx-dbms-04-06-q01", len(ask("T ÷ π[Q](σ[P = 1](T))", T=("P Q", [(1, "a"), (1, "b"), (2, "a"), (2, "b"), (2, "c"), (3, "b"), (3, "c"), (4, "a"), (4, "b"), (4, "d"), (5, "a")]))))
+four, dbs = {"r": "X Y", "s": "Y", "t": "Y", "q": "X"}, []
+rnd = random.Random(6)
+dbs = [tables(rnd, four) for _ in range(800)]
+holds = lambda f: all(f(lambda e, db=db: ask(e, db=db), db) for db in dbs)  # noqa: E731
+answer("nx-dbms-04-06-q02", choices(A=holds(lambda a, _: a("(r ÷ s) × s") <= a("r")), B=holds(lambda a, _: not a("s") <= a("t") or a("r ÷ s") <= a("r ÷ t")),
+    C=holds(lambda a, _: not a("s") or a("(q × s) ÷ s") == a("q")), D=holds(lambda a, _: a("r ÷ (s ∪ t)") == a("(r ÷ s) ∩ (r ÷ t)"))))
+two = {"L": "person dish", "M": "dish"}
+for db in (tables(rnd, two) for _ in range(300)):
+    likes, menu = set(db["L"][1]), [d for (d,) in db["M"][1]]
+    assert ask("π[person]((π[person](L) × M) − L)", db=db) == {(p,) for p, _ in likes if any((p, d) not in likes for d in menu)}
+answer("nx-dbms-04-06-q03", "C")
+three, right = {"W": "eid pid", "Pr": "pid* dept", "E": "eid* dept"}, dict.fromkeys("ABCD", True)
+P = "π[pid](σ[dept = 1](Pr))"
+for db in (tables(rnd, three) for _ in range(3000)):
+    mine = {p for p, d in db["Pr"][1] if d == 1}
+    work = set(db["W"][1])
+    if not mine or not {e for e, _ in work} <= {e[0] for e in db["E"][1]}:
+        continue
+    want = {(e,) for e, _ in work if all((e, p) in work for p in mine)}
+    for o, x in {"A": f"W ÷ {P}", "B": f"π[eid](E) − π[eid]((π[eid](E) × {P}) − W)", "C": f"W ÷ π[pid](W ⋈ {P})", "D": f"π[eid](W ⋈ {P})"}.items():
+        right[o] &= ask(x, db=db) == want
+answer("nx-dbms-04-06-q04", choices(**right))
+answer("nx-dbms-04-06-q05", 10 - (10 * 4 - 34))
 
 all_answered("nx-dbms-04-")

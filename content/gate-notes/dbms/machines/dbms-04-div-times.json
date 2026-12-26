@@ -1,0 +1,43 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "Multiply, then divide",
+  "wide": true,
+  "data": {
+    "tables": {
+      "q": {
+        "cols": "roll",
+        "rows": [
+          [
+            1
+          ],
+          [
+            5
+          ]
+        ]
+      },
+      "s": {
+        "cols": "course",
+        "rows": [
+          [
+            "C1"
+          ],
+          [
+            "C2"
+          ],
+          [
+            "C3"
+          ]
+        ]
+      }
+    },
+    "tree": false,
+    "ask": [
+      {
+        "name": "back again",
+        "expr": "(q × s) ÷ s",
+        "end": "The product paired everybody with everything. Dividing by s gives q back."
+      }
+    ]
+  }
+}

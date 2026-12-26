@@ -5243,7 +5243,8 @@
       "pitfalls": [
         "Reading it as \"employees not in any project\" — the subtraction removes only those who miss some project."
       ],
-      "verification": "Example: projects {1, 2}; INVOLVED = {(e1,1),(e1,2),(e2,1)}. Missing pairs {(e2,2)} → result {e1}, the only employee in all projects."
+      "verification": "Example: projects {1, 2}; INVOLVED = {(e1,1),(e1,2),(e2,1)}. Missing pairs {(e2,2)} → result {e1}, the only employee in all projects.",
+      "shortcut": "Two minus signs with a $\\times$ inside: candidates minus those who miss something. In words: “employees who are involved in **every** project”.\n\n- **Works when:** the same relation stands first and at the end.\n- **Fails when:** only the bracket after the first minus is asked for. That is “employees who miss at least one project”."
     },
     "cse-1997-b-76-b-ii": {
       "approach": "Read the second term as $\\pi_{E.age}(\\sigma_{E.age<EMP.age}(\\rho_E(EMP)\\times EMP))$: the ages that are smaller than some other age. Subtracting them from all ages leaves the largest age.",

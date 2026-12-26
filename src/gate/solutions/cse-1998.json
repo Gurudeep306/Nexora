@@ -5321,7 +5321,7 @@
         "value": "$T \\leftarrow \\rho_{\\text{pre-Cno}}(\\pi_{\\text{Cno}}(\\sigma_{\\text{student no}=2310}(\\text{COMPLETED})))$; result $= \\pi_{\\text{Cno}}(\\text{COURSES}) - \\pi_{\\text{Cno}}(\\text{PRE-REQ} - (\\pi_{\\text{Cno}}(\\text{PRE-REQ}) \\times T))$",
         "matchesKey": true
       },
-      "shortcut": "Equivalently π_Cno(COURSES) − π_Cno(PRE-REQ ▷ T) (anti-join on pre-Cno).",
+      "shortcut": "Every course has its own list, so no $\\times$ for the holes: they are the rows of PRE-REQ whose pre-Cno the student has not completed. $\\pi_{Cno}(COURSES) - \\pi_{Cno}(PRE\\text{-}REQ \\mathrel{▷} T)$, where $T$ holds the completed courses under the name pre-Cno.\n\n- **Works when:** the list is written row by row in a table. Start from COURSES, so that courses without prerequisites stay.\n- **Fails when:** you start from PRE-REQ. Courses without any prerequisite would be missing.",
       "pitfalls": [
         "Using PRE-REQ ÷ T — that returns courses whose prerequisites include ALL of the student's completed courses, the reverse condition."
       ],

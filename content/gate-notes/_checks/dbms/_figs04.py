@@ -101,5 +101,19 @@ add("outer-x-fk", "algebra/same", "Every row has its partner", a="r ⟕ s", b="r
     same="Nobody was left over, so nobody had to be padded.")
 add("outer-x-lonely", "algebra/run", "Ask for the empty place", tables={"stud": {"cols": "roll* name", "rows": [[1, "Asha"], [7, "Ravi"], [8, "Zoya"]]}, "took": {"cols": "roll* course*", "rows": [[1, "C1"], [1, "C2"]]}}, tree=False, ask=ask(("nothing taken", "π[name](σ[course is null](stud ⟕ took))")))
 
+# ── division ────────────────────────────────────────────────────────────────
+ALL_CS = {"took": {"ask": "ρ[k(roll, course)](π[roll, course_id](enrolled))"}, "cs": {"ask": "ρ[k(course)](π[course_id](σ[dept_id = 'CS'](course)))"}, "ee": {"ask": "ρ[k(course)](π[course_id](σ[dept_id = 'EE'](course)))"}}
+add("div-walk", "algebra/rows", "Who took every course on the list?", "Then divide by the shorter list.", wide=True, tables=ALL_CS, label="Course list of", ask=ask(("CS", "took ÷ cs"), ("EE", "took ÷ ee")))
+add("div-times", "algebra/run", "Multiply, then divide", tables={"q": {"cols": "roll", "rows": [[1], [5]]}, "s": {"cols": "course", "rows": [["C1"], ["C2"], ["C3"]]}}, tree=False, wide=True, ask=ask(("back again", "(q × s) ÷ s", "The product paired everybody with everything. Dividing by s gives q back.")))
+BRANDS = {"own": {"cols": "eid* bid*", "rows": [["e1", 1], ["e1", 2], ["e2", 1], ["e3", 1], ["e3", 2]]}, "brand": {"cols": "bid*", "rows": [[1], [2], [3]]}}
+add("div-list", "algebra/run", "Which list do you divide by?", "Nobody owns brand 3. Try the other list.", wide=True, tables=BRANDS, tree=False, label="Divide by",
+    ask=ask(("all brands", "own ÷ π[bid](brand)", "Nobody owns brand 3, so nobody owns all brands."), ("brands somebody owns", "own ÷ π[bid](own)", "This list forgot brand 3. e1 and e3 are called owners of everything, which is wrong.")))
+add("div-x-more", "algebra/rows", "More than asked is fine", tables={"CR": {"cols": "st* co*", "rows": [["P", "A"], ["P", "B"], ["Q", "B"], ["R", "A"], ["R", "B"], ["R", "D"]]}, "t": {"cols": "co", "rows": [["A"], ["B"]]}}, ask=ask(("CR ÷ t", "CR ÷ t")))
+add("div-x-pair", "algebra/rows", "The answer has two columns", tables={"r": {"cols": "a b c", "rows": [[1, 1, "x"], [1, 1, "y"], [1, 2, "x"], [2, 1, "y"]]}, "s": {"cols": "c", "rows": [["x"], ["y"]]}}, ask=ask(("r ÷ s", "r ÷ s")))
+add("div-missing", "algebra/missing", "Look for the holes", "Follow one student with a hole.", wide=True, tables=ALL_CS, have="took", need="cs", ask="Who took every CS course?", end="This is took ÷ cs, made of ×, − and π.")
+add("div-x-pre", "algebra/run", "Which courses are open to Nisha?", tables={"course": {"ask": "ρ[k(cno)](π[course_id](course))"}, "need": {"ask": "ρ[k(cno, pre)](prereq)"}, "done": {"ask": "ρ[k(pre)](π[course_id](σ[roll = 3](enrolled)))"}}, tree=False,
+    ask=ask(("open", "course − π[cno](need ▷ done)", "C3 and C4 need nothing, so nothing is missing for them.")))
+add("div-x-who", "algebra/run", "Who are the candidates?", tables={"emp": {"cols": "eid*", "rows": [["e1"], ["e2"], ["e4"]]}, "own": {"cols": "eid* bid*", "rows": [["e1", 1], ["e1", 2], ["e2", 1]]}, "brand": {"cols": "bid*", "rows": [[1], [2]]}}, tree=False, ask=ask(("holes", "π[eid]((emp × brand) − own)", "e4 owns nothing at all and is found as well.")))
+
 if __name__ == "__main__":
     FIGS.write()

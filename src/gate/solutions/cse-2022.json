@@ -1537,7 +1537,8 @@
       "pitfalls": [
         "Using $\\Pi_{bId}(Own)$ instead of $\\Pi_{bId}(Brand)$ as the divisor."
       ],
-      "verification": "Tested with Brand = {1,2,3}, Own = {(e1,1),(e1,2),(e1,3),(e2,1)}: A and B return {e1}; with brand 3 unowned C returns e1 too but should be empty; D returns {e1, e2} when all brands are owned."
+      "verification": "Tested with Brand = {1,2,3}, Own = {(e1,1),(e1,2),(e1,3),(e2,1)}: A and B return {e1}; with brand 3 unowned C returns e1 too but should be empty; D returns {e1, e2} when all brands are owned.",
+      "shortcut": "Look at the table under the divisor. A divides by $Brand$, the whole list: right. C divides by the brands in $Own$ and forgets brands without an owner. B is the formula with two minus signs and the list from $Brand$: right. D builds pairs that are not real before it divides. **A, B**.\n\n- **Works when:** the question asks for **all** brands, so the list must come from $Brand$.\n- **Fails when:** somebody owns every brand. Then C gives the right rows too, but only by luck."
     },
     "cse-2022-cs-16": {
       "approach": "Test each statement against the four Coffman conditions and the difference between single-instance and multi-instance resources.",

@@ -3395,7 +3395,8 @@
           }
         ],
         "caption": "Divisor $T1$ = columns CA, CB, CC."
-      }
+      },
+      "shortcut": "Write SA’s list on top: CA, CB, CC. Tick per student. SB has no CA, SE has no CC. SA, SC, SD and SF are full, and SD’s extra CD does not matter. **4 rows**.\n\n- **Works when:** you go through students, not through rows.\n- **Fails when:** you leave out SA. A student always has all of their own courses."
     },
     "cse-2017-1-cs-47": {
       "approach": "Inclusion–exclusion on the three divisibility sets, using $\\lfloor 500/d \\rfloor$ for each divisor and for each lcm.",

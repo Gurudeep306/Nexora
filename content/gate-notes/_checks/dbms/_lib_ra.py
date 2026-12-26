@@ -7,6 +7,7 @@ tests/database-queries.test.js compares the two on random tables.
     rel("r − s", ...)                               -> (columns, list of rows), for column names and bags
 """
 import collections
+import functools
 import itertools
 import json
 import random
@@ -160,10 +161,16 @@ class Reader:
             on(lambda ref: both.at(ref) and None)
         shared = [] if on or op == "×" else [n for _, n in a.cols if n in {m for _, m in b.cols}]
 
+        at = functools.lru_cache(None)(both.at)
+        same = [(a.at(n), b.at(n)) for n in shared]
+        heaps = collections.defaultdict(list)  # rows of b by their values in the common columns
+        for s in b.rows:
+            heaps[tuple(s[j] for _, j in same)].append(s)
+
         def fits(r, s):
             if on:
-                return on(lambda ref: (r + s)[both.at(ref)]) is True
-            return all(r[a.at(n)] is not None and r[a.at(n)] == s[b.at(n)] for n in shared)
+                return on(lambda ref: (r + s)[at(ref)]) is True
+            return all(r[i] is not None and r[i] == s[j] for i, j in same)
 
         if op in "⋉▷":
             return Rel(a.cols, [r for r in a.rows if any(fits(r, s) for s in b.rows) == (op == "⋉")], self.bag)
@@ -171,7 +178,7 @@ class Reader:
         cols = a.cols + [b.cols[i] for i in rest]
         if len(set(cols)) < len(cols):
             raise ValueError("a column twice")
-        out = [r + tuple(s[i] for i in rest) for r, s in itertools.product(a.rows, b.rows) if fits(r, s)]
+        out = [r + tuple(s[i] for i in rest) for r in a.rows for s in (b.rows if on else heaps[tuple(r[i] for i, _ in same)]) if fits(r, s)]
         if op in "⟕⟗":
             out += [r + (None,) * len(rest) for r in a.rows if not any(fits(r, s) for s in b.rows)]
         if op in "⟖⟗":

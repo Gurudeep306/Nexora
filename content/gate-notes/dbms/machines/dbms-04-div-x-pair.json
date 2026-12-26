@@ -1,0 +1,51 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "The answer has two columns",
+  "data": {
+    "tables": {
+      "r": {
+        "cols": "a b c",
+        "rows": [
+          [
+            1,
+            1,
+            "x"
+          ],
+          [
+            1,
+            1,
+            "y"
+          ],
+          [
+            1,
+            2,
+            "x"
+          ],
+          [
+            2,
+            1,
+            "y"
+          ]
+        ]
+      },
+      "s": {
+        "cols": "c",
+        "rows": [
+          [
+            "x"
+          ],
+          [
+            "y"
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "r ÷ s",
+        "expr": "r ÷ s"
+      }
+    ]
+  }
+}

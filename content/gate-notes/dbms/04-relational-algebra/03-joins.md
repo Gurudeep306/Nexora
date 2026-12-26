@@ -2,7 +2,7 @@
 id: joins
 subject: dbms
 chapter: relational-algebra
-title: Products and joins
+title: "Products and joins"
 order: 3
 prerequisites: []
 pyq_topics: [db/ra]

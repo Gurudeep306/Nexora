@@ -43,4 +43,12 @@ db = of_figure(FIGS["outer-filter"]["tables"])
 assert db["r"][1] == [(1, 3), (2, 7), (3, 4)] and db["s"][1] == [(3, "x"), (7, "y"), (9, "z")]
 assert [len(ask(x["expr"], db=db)) for x in FIGS["outer-filter"]["ask"]] == [3, 3, 1]
 
+# ── division ────────────────────────────────────────────────────────────────
+db = of_figure(FIGS["div-list"]["tables"])
+assert not ask("own ÷ brand", db=db) and one("own ÷ π[bid](own)", db=db) == {"e1", "e3"}
+db = of_figure(FIGS["div-missing"]["tables"])
+gaps = ask("(π[roll](took) × cs) − took", db=db)
+assert len(ask("π[roll](took) × cs", db=db)) == 18 and len(gaps) == 9 and sorted(sum(g[0] == r for g in gaps) for r in (2, 3, 4, 6)) == [1, 2, 3, 3]
+assert one("took ÷ cs", db=db) == {1, 5} and one(FIGS["div-times"]["ask"][0]["expr"], db=of_figure(FIGS["div-times"]["tables"])) == {1, 5}
+
 print("chapter 4: figures and open examples agree with the definitions")

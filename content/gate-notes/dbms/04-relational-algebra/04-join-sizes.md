@@ -2,7 +2,7 @@
 id: join-sizes
 subject: dbms
 chapter: relational-algebra
-title: How large can a join be?
+title: "How large can a join be?"
 order: 4
 prerequisites: []
 pyq_topics: [db/normalization, db/ra]

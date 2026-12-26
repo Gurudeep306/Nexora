@@ -1048,5 +1048,223 @@
       "ex-left-test"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-06-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "$T(P, Q)$ holds $(1, a)$, $(1, b)$, $(2, a)$, $(2, b)$, $(2, c)$, $(3, b)$, $(3, c)$, $(4, a)$, $(4, b)$, $(4, d)$, $(5, a)$. How many tuples has $T \\div \\pi_{Q}(\\sigma_{P = 1}(T))$?",
+    "answer": 3,
+    "solution": [
+      "The divisor is what 1 has: $\\{a, b\\}$.",
+      "1, 2 and 4 have both $a$ and $b$. 3 has no $a$, 5 has no $b$."
+    ],
+    "concept": "The divisor is a list. Extra entries do no harm.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "2 and 4 have more than the list and pass as well."
+      },
+      {
+        "answer": 0,
+        "why": "That is $T \\div \\pi_{Q}(T)$: nobody has all of $a, b, c, d$."
+      }
+    ],
+    "blocks": [
+      "rule-divide",
+      "trick-tick"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-06-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$r(X, Y)$, $s(Y)$, $t(Y)$ and $q(X)$ are relations. Which statements are true for all contents?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$(r \\div s) \\times s \\subseteq r$"
+      },
+      {
+        "l": "B",
+        "t": "If $s \\subseteq t$, then $r \\div s \\subseteq r \\div t$."
+      },
+      {
+        "l": "C",
+        "t": "$(q \\times s) \\div s = q$ whenever $s$ is not empty."
+      },
+      {
+        "l": "D",
+        "t": "$r \\div (s \\cup t) = (r \\div s) \\cap (r \\div t)$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: whoever is in the quotient stands beside every $y$ of $s$, and these pairs are in $r$.",
+      "B: a longer list is harder. The quotient shrinks: $r \\div t \\subseteq r \\div s$. False.",
+      "C: everybody in $q$ is paired with all of $s$, and nobody else is there.",
+      "D: to have everything in both lists is to have the first list and the second one."
+    ],
+    "concept": "A longer divisor gives a smaller quotient, as with numbers.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "B is turned round."
+      },
+      {
+        "answer": [
+          "A",
+          "C"
+        ],
+        "why": "D holds even when one list is empty: then everybody in r passes it."
+      }
+    ],
+    "blocks": [
+      "rule-divide",
+      "ex-empty-list",
+      "ex-how-many"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-06-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$Likes(person, dish)$ and $Menu(dish)$. What does $\\pi_{person}\\big((\\pi_{person}(Likes) \\times Menu) - Likes\\big)$ return?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Persons who like every dish on the menu"
+      },
+      {
+        "l": "B",
+        "t": "Persons who like no dish on the menu"
+      },
+      {
+        "l": "C",
+        "t": "Persons in $Likes$ who do not like at least one dish on the menu"
+      },
+      {
+        "l": "D",
+        "t": "Persons who like a dish that is not on the menu"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The product has every pair of a person and a dish on the menu.",
+      "The minus leaves the pairs that are not in $Likes$: a dish on the menu that this person does not like.",
+      "One such pair is enough to be in the answer."
+    ],
+    "concept": "One minus finds the holes, the second would take these persons away.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "For this you still have to subtract the result from $\\pi_{person}(Likes)$."
+      },
+      {
+        "answer": "B",
+        "why": "One missing dish is enough, not all of them."
+      }
+    ],
+    "blocks": [
+      "trick-double-minus",
+      "rule-three-steps"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-06-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$Work(eid, pid)$, $Proj(pid, dept)$ and $Emp(eid, dept)$. Which expressions return the employees who work on every project of the department $D$, for all contents in which $D$ has at least one project? Let $P = \\pi_{pid}(\\sigma_{dept = D}(Proj))$.",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\pi_{eid, pid}(Work) \\div P$"
+      },
+      {
+        "l": "B",
+        "t": "$\\pi_{eid}(Emp) - \\pi_{eid}\\big((\\pi_{eid}(Emp) \\times P) - Work\\big)$, when every $eid$ of $Work$ is in $Emp$"
+      },
+      {
+        "l": "C",
+        "t": "$Work \\div \\pi_{pid}(Work \\bowtie P)$"
+      },
+      {
+        "l": "D",
+        "t": "$\\pi_{eid}(Work \\bowtie P)$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "A: the list is exactly the projects of $D$.",
+      "B: the same with holes. Candidates from $Emp$ do no harm, because whoever has no work has a hole.",
+      "C: the list leaves out projects of $D$ on which nobody works.",
+      "D: one project of $D$ is already enough here."
+    ],
+    "concept": "The divisor must come from the table that defines the projects of D.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "With a project of D that nobody works on, C still returns people."
+      },
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "Employees without any work are taken away by their holes, so B is right too."
+      }
+    ],
+    "blocks": [
+      "trick-source",
+      "trick-own-list",
+      "rule-three-steps"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-06-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$r(X, Y)$ has 34 tuples with 10 different values of $X$. $s(Y)$ has 4 tuples, and every $y$ in $r$ stands in $s$. What is the smallest possible number of tuples in $r \\div s$?",
+    "answer": 4,
+    "solution": [
+      "$10 \\cdot 4 = 40$ pairs should be there, 34 are. So there are 6 holes.",
+      "Each hole spoils at most one $x$. Spread them over 6 different ones.",
+      "$10 - 6 = 4$ have no hole."
+    ],
+    "concept": "Count the holes and give each to another person.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "There are not enough holes for all 10."
+      },
+      {
+        "answer": 8,
+        "why": "$\\lfloor 34 / 4 \\rfloor$ is the largest quotient, not the smallest."
+      }
+    ],
+    "blocks": [
+      "rule-three-steps",
+      "ex-how-many"
+    ],
+    "source": "nexora"
   }
 ]

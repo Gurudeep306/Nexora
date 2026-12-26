@@ -450,5 +450,89 @@ def lonely_rows():
     assert differ("(r ⟕ s) ⋈ t", "r ⋈ s ⋈ t", RT | {"t": "C D"}) is None
 
 
+# ─────────────────────────────────────────────────────────── 6  division
+def quotient(r, s_):
+    """r ÷ s by its definition: every y of s stands beside x."""
+    return {(x,) for x in {a for a, _ in r} if all((x, y) in r for (y,) in s_)}
+
+
+RY = {"r": "X Y", "s": "Y"}
+
+
+@proves("trick-tick", "trick-source", "cse-2022-cs-15", "cse-2017-1-cs-46", "ex-more", "ex-pair", "ex-empty-list")
+def every_box():
+    """÷ against its definition; the four expressions of 2022; the rows of 2017."""
+    for db in some(300, RY):
+        assert ask("r ÷ s", db=db) == quotient(set(db["r"][1]), db["s"][1])
+    two = {"Own": "eId bId", "Brand": "bId"}
+    want = lambda db: quotient(set(db["Own"][1]), db["Brand"][1])  # noqa: E731
+    forms = {"A": "π[eId](π[eId, bId](Own) ÷ π[bId](Brand))", "B": "π[eId](Own) − π[eId]((π[eId](Own) × π[bId](Brand)) − π[eId, bId](Own))",
+             "C": "π[eId](π[eId, bId](Own) ÷ π[bId](Own))", "D": "π[eId]((π[eId](Own) × π[bId](Own)) ÷ π[bId](Brand))"}
+    dbs = [db for db in some(500, two) if {r[1] for r in db["Own"][1]} <= {b for (b,) in db["Brand"][1]}]  # Own.bId refers to Brand
+    key("cse-2022-cs-15", ",".join(o for o, e in forms.items() if all(ask(e, db=db) == want(db) for db in dbs)))
+    assert all(ask(forms["C"], db=db) == want(db) for db in dbs if db["Own"][1] and {r[1] for r in db["Own"][1]} == {b for (b,) in db["Brand"][1]})
+    cr = table(next(t for t in BANK["cse-2017-1-cs-46"]["text"].split("\n\n") if t.startswith("|")))
+    got = ask("CR ÷ π[CourseName](σ[StudentName = 'SA'](CR))", CR=(list(cr[0]), cr[1]))
+    key("cse-2017-1-cs-46", len(got))
+    assert got == {("SA",), ("SC",), ("SD",), ("SF",)}
+    assert shown("div-x-more") == {("P",), ("R",)} and shown("div-x-pair") == {(1, 1)}
+    assert ask("r ÷ s", r=("X Y", [(1, 2), (3, 4)]), s=("Y", [])) == {(1,), (3,)}
+
+
+@proves("ex-how-many")
+def uses_up_rows():
+    """Everybody in the quotient has |s| rows of r, tried on every split of 20 rows."""
+    assert max(k for k in range(21) if 3 * k <= 20) == 6
+    full = [(k, y) for k in range(6) for y in range(3)] + [(6, 0), (6, 1)]
+    assert len(full) == 20 and len(ask("r ÷ s", r=("X Y", full), s=("Y", [(y,) for y in range(3)]))) == 6
+
+
+@proves("trick-double-minus", "cse-2009-cs-45", "cse-1997-b-76-b-i", "ex-candidates")
+def two_minus_signs():
+    """×, − and π give the quotient; one minus gives those with a hole; queries I to IV of 2009 by their definitions."""
+    long = "π[X](r) − π[X]((π[X](r) × s) − r)"
+    differ_on = dict(schemas=RY, n=2000)
+    assert differ("r ÷ s", long, **differ_on) is None
+    same = {k: True for k in (1, 2, 3, 4)}
+    for db in some(1500, {"r": "a b c", "s": "c"}):
+        r, s_ = db["r"][1], [c for (c,) in db["s"][1]]
+        ab = {(x[0], x[1]) for x in r}
+        q = {1: ask("π[a, b](r) − π[a, b]((π[a, b](r) × s) − r)", db=db),
+             2: {t for t in ab if all(any(v[2] == u and v[:2] == t for v in r) for u in s_)},
+             3: {t for t in ab if all(any(v[2] == u and v[:2] == t for u in s_) for v in r)},
+             4: ask("π[a, b](r ⋈ s)", db=db)}
+        same = {k: same[k] and q[k] == q[1] for k in q}
+        assert len(s_) != 1 or q[4] == q[1]  # one row: every is some
+    assert same[1] and not same[3] and not same[4]
+    pick("cse-2009-cs-45", {"A": same[2], "B": same[3], "C": False, "D": False})
+    assert "involved in every project" in BANK["cse-1997-b-76-b-i"]["answer"]
+    db, _ = fig("div-x-who")
+    assert shown("div-x-who") == {("e2",), ("e4",)} and ask("π[eid]((π[eid](own) × brand) − own)", db=db) == {("e2",)}
+
+
+@proves("trick-own-list", "cse-1998-b-79", "ex-own-lists")
+def lists_of_their_own():
+    """Courses whose prerequisites are all done, against the definition; the key's form with × says the same."""
+    three = {"C": "cno", "P": "cno pre", "T": "pre"}
+    for db in some(600, three):
+        done = {t for (t,) in db["T"][1]}
+        want = {(c,) for (c,) in db["C"][1] if all(p in done for k, p in db["P"][1] if k == c)}
+        assert ask("C − π[cno](P ▷ T)", db=db) == ask("C − π[cno](P − (π[cno](P) × T))", db=db) == want
+    assert "\\pi_{\\text{Cno}}(\\text{PRE-REQ}) \\times T" in BANK["cse-1998-b-79"]["answer"]
+    assert shown("div-x-pre") == {("C3",), ("C4",), ("C5",)}
+    db = fig("div-x-pre")[0]
+    assert set(db["need"][1]) == {("C1", "C3"), ("C2", "C3"), ("C5", "C4"), ("C6", "C5")} and set(db["done"][1]) == {("C1",), ("C4",)}
+
+
+@proves("ex-joins-in-formula")
+def a_minus_is_needed():
+    """σ, π, ×, ⋈ and ∪ keep every old row when a table grows; ÷ does not when the divisor grows."""
+    exprs = ["σ[X = 1](r)", "π[Y](r)", "r ⋈ s", "π[X](r) × s", "π[Y](r) ∪ s", "π[X](σ[Y = 2](r ⋈ s))"]
+    for db in some(100, RY):
+        more = {"r": (db["r"][0], db["r"][1] + [(9, 9)]), "s": (db["s"][0], db["s"][1] + [(9,)])}
+        assert all(ask(e, db=db) <= ask(e, db=more) for e in exprs)
+    assert ask("r ÷ s", r=("X Y", [(1, 2)]), s=("Y", [(2,)])) and not ask("r ÷ s", r=("X Y", [(1, 2)]), s=("Y", [(2,), (3,)]))
+
+
 if __name__ == "__main__":
     finish("04-relational-algebra")

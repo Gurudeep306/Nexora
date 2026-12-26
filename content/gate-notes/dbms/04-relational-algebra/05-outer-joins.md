@@ -2,7 +2,7 @@
 id: outer-joins
 subject: dbms
 chapter: relational-algebra
-title: Outer joins
+title: "Outer joins"
 order: 5
 prerequisites: []
 pyq_topics: [db/ra]

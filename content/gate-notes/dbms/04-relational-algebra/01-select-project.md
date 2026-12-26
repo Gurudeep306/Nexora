@@ -2,7 +2,7 @@
 id: select-project
 subject: dbms
 chapter: relational-algebra
-title: Selection and projection
+title: "Selection and projection"
 order: 1
 prerequisites: []
 pyq_topics: [db/ra]

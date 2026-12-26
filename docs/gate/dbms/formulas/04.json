@@ -118,5 +118,25 @@
     "lesson": "outer-joins",
     "derive": "fig-outer-filter",
     "example": "ex-three-places"
+  },
+  {
+    "id": "division",
+    "name": "Division",
+    "tex": "x \\in r \\div s \\iff \\{x\\} \\times s \\subseteq r",
+    "when": "the columns of s all stand in r; an empty s gives every candidate",
+    "wrong": "dividing by a list that lacks entries nobody has",
+    "lesson": "division",
+    "derive": "fig-div-list",
+    "example": "ex-by-list"
+  },
+  {
+    "id": "division-basic",
+    "name": "Division with the basic operators",
+    "tex": "r \\div s = \\pi_{X}(r) - \\pi_{X}((\\pi_{X}(r) \\times s) - r)",
+    "when": "X are the columns of r that are not in s",
+    "wrong": "stopping after the first minus, which gives those who miss something",
+    "lesson": "division",
+    "derive": "fig-div-missing",
+    "example": "ex-holes"
   }
 ]

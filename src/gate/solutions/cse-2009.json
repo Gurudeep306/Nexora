@@ -4205,7 +4205,8 @@
       "pitfalls": [
         "Confusing \"some matching $c$\" (join) with \"every $c$\" (division)."
       ],
-      "verification": "$r=\\{(1,1,x),(1,1,y),(2,2,x)\\}$, $s=\\{x,y\\}$: I and II give $\\{(1,1)\\}$, IV gives $\\{(1,1),(2,2)\\}$, III gives $\\varnothing$."
+      "verification": "$r=\\{(1,1,x),(1,1,y),(2,2,x)\\}$, $s=\\{x,y\\}$: I and II give $\\{(1,1)\\}$, IV gives $\\{(1,1),(2,2)\\}$, III gives $\\varnothing$.",
+      "shortcut": "I has two minus signs with a $\\times$ inside: division, “beside **every** $c$ of $s$”. II says the same with $\\forall u \\in s$. III has $\\forall v \\in r$, the wrong table. IV is a join: **some** $c$ is enough. So I and II, option **A**.\n\n- **Works when:** each query is read as “every” or “some”, and over which table.\n- **Fails when:** $s$ has a single row. Then “every” and “some” are the same, and IV would look right as well."
     },
     "cse-2009-cs-46": {
       "approach": "Recall RSA: encryption and decryption are exponentiation modulo $n$, and the exponents are inverses modulo $\\phi(n)$ so that $M^{ed} \\equiv M \\pmod n$ by Euler's theorem.",
