@@ -27,4 +27,19 @@ LOOSE = "π[p1.city](σ[p1.city = p2.city ∧ p2.city = p3.city ∧ p1.pid ≠ p
 assert {c: (c,) in ask(LOOSE, P=("pid city", [(i, n) for i, n in enumerate("abbccc")])) for c in "abc"} == {"a": False, "b": True, "c": True}
 answer("nx-dbms-04-02-q05", "B")
 
+# ── joins ───────────────────────────────────────────────────────────────────
+answer("nx-dbms-04-03-q01", len(ask("R ⋈ S ⋈ T", R=("A B", [(1, 1), (2, 1), (3, 2), (4, 3)]), S=("B C", [(1, 5), (2, 5), (2, 6), (4, 6)]), T=("C D", [(5, 7), (5, 8), (6, 7)]))))
+RT, some_rows = {"r": "A B", "s": "B C"}, lambda db: db["r"][1] and db["s"][1]
+answer("nx-dbms-04-03-q02", choices(
+    A=True, B=differ("π[A, r.B, C](r ⋈[r.B = s.B] s)", "r ⋈ s", RT, only=some_rows) is None, C=differ("π[A, B](r ⋈ s)", "r", RT, only=some_rows) is None, D=differ("π[A](r) ⋈ π[C](s)", "π[A](r) × π[C](s)", RT, only=some_rows) is None))
+two, q = {"book": "bno* title year", "loan": "bno uno day"}, "π[title](σ[year = 2](book ⋈ loan))"
+assert differ(q, "π[title](π[bno, title](σ[year = 2](book)) ⋈ π[bno](loan))", two) is None and differ(q, "π[title](π[title](σ[year = 2](book)) ⋈ π[bno](loan))", two)
+answer("nx-dbms-04-03-q03", "B")  # A has the columns of loan, D has closed year
+q = "σ[A = 1 ∧ B = 2 ∧ C = 3](r ⋈ s)"
+assert [differ(q, e, RT) is None for e in ("σ[A = 1](r) ⋈ σ[C = 3](s)", "σ[A = 1 ∧ B = 2](r) ⋈ σ[C = 3](s)", "σ[A = 1 ∧ B = 2](r) ⋈ σ[B = 2 ∧ C = 3](s)")] == [False, True, True]
+answer("nx-dbms-04-03-q04", "C")
+three = RT | {"t": "A B"}
+answer("nx-dbms-04-03-q05", choices(A=differ("σ[A = 1 ∨ C = 1](r ⋈ s)", "σ[A = 1](r) ⋈ σ[C = 1](s)", three) is None, B=differ("σ[B = 1](r ⋈ s)", "r ⋈ σ[B = 1](s)", three) is None,
+    C=differ("σ[A = 1](r − t)", "σ[A = 1](r) − t", three) is None, D=False))
+
 all_answered("nx-dbms-04-")

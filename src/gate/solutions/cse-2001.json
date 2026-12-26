@@ -1417,7 +1417,8 @@
           "reason": "C holds."
         }
       ],
-      "verification": "Silberschatz equivalence rule: $\\sigma_\\theta(E_1\\bowtie E_2)=\\sigma_\\theta(E_1)\\bowtie E_2$ when $\\theta$ uses only attributes of $E_1$."
+      "verification": "Silberschatz equivalence rule: $\\sigma_\\theta(E_1\\bowtie E_2)=\\sigma_\\theta(E_1)\\bowtie E_2$ when $\\theta$ uses only attributes of $E_1$.",
+      "shortcut": "Where does $A$ live? In $R$. So the test goes to $r$ and $s$ stays: $\\sigma_{A = a}(r) \\bowtie s$, option **C**. A and B cannot be right, because they have no columns of $s$.\n\n- **Works when:** the operator below is a join or a product.\n- **Fails when:** the join is an outer join that pads $r$. Then a test on $A$ after the join and before it can differ."
     },
     "cse-2001-a-26": {
       "approach": "Fix the units digit first (it decides evenness) and split on whether it is 0, because 0 cannot also be the leading digit.",

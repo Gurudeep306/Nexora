@@ -16,7 +16,7 @@ import sys
 import college
 
 TOKEN = re.compile(r"\s*('[^']*'|\d+(?:\.\d+)?|(?:left|right|full)\s+join\b|[A-Za-z_][\w#]*(?:\.[A-Za-z_][\w#]*)?|->|<>|!=|<=|>=|\S)")
-SIGNS = {"select": "σ", "project": "π", "rename": "ρ", "group": "γ", "distinct": "δ", "join": "⋈", "x": "×", "times": "×", "divide": "÷", "union": "∪", "intersect": "∩", "minus": "−", "semijoin": "⋉",
+SIGNS = {"select": "σ", "project": "π", "rename": "ρ", "group": "γ", "distinct": "δ", "join": "⋈", "times": "×", "divide": "÷", "union": "∪", "intersect": "∩", "minus": "−", "semijoin": "⋉",
          "antijoin": "▷", "and": "∧", "or": "∨", "not": "¬", "-": "−", "/": "÷", "<>": "≠", "!=": "≠", "<=": "≤", ">=": "≥", "->": "→", "left join": "⟕", "right join": "⟖", "full join": "⟗"}
 ALLOWED = set("σπργδ×⋈⟕⟖⟗⋉▷÷∪∩−=≠<≤>≥∧∨¬→()[],;*")
 COLLEGE = {t: (list(college.COLUMNS[t]), list(college.ROWS[t])) for t in college.COLUMNS}

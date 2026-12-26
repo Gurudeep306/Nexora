@@ -48,5 +48,35 @@
     "lesson": "set-operations",
     "derive": "fig-set-fingers",
     "example": "ex-two-courses"
+  },
+  {
+    "id": "join-count",
+    "name": "Tuples of a natural join",
+    "tex": "|r \\bowtie s| = \\sum_{v} r_v \\cdot s_v",
+    "when": "r_v and s_v count the rows with the value v in all common columns",
+    "wrong": "adding the matching rows of both sides instead of multiplying them",
+    "lesson": "joins",
+    "derive": "fig-join-groups",
+    "example": "ex-heaps"
+  },
+  {
+    "id": "project-before-join",
+    "name": "Projection before a join",
+    "tex": "\\pi_{X}(r \\bowtie s) \\subseteq \\pi_{X}(r) \\bowtie \\pi_{X}(s)",
+    "when": "X holds common columns; equal for sure when X holds all of them",
+    "wrong": "closing a common column before the join and expecting the same rows",
+    "lesson": "joins",
+    "derive": "fig-join-half",
+    "example": "ex-pairs-or-halves"
+  },
+  {
+    "id": "push-selection",
+    "name": "Selection through a join",
+    "tex": "\\sigma_{F}(r \\bowtie s) = \\sigma_{F}(r) \\bowtie s",
+    "when": "F uses only columns of r",
+    "wrong": "splitting an “or” over two tables",
+    "lesson": "joins",
+    "derive": "fig-join-push",
+    "example": "ex-where-to"
   }
 ]

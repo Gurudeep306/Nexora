@@ -19,6 +19,8 @@ const bare = (n: string) => n.split('.').at(-1)!
 
 export const layout: Layout<RelationsPanel> = (steps, width) => {
   const ids = union(steps.map((s) => s.tables), (t) => t.id)
+  const order = steps.find((s) => s.order)?.order
+  if (order) ids.sort((a, b) => order.indexOf(a) - order.indexOf(b))
   const arrows = steps.some((s) => s.arrows?.length)
   const size = new Map(ids.map((id) => {
     const seen = steps.flatMap((s) => s.tables.filter((t) => t.id === id))

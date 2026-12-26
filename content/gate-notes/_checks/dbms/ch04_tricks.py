@@ -230,5 +230,113 @@ def fingers():
     assert got(2) == {"C1", "C2", "C3", "C4"} and got(3) == {"C1", "C3"} and {c for (c,) in shown("set-x-exactly")} == got(2) - got(3) == {"C2", "C4"}
 
 
+# ─────────────────────────────────────────────────────────── 3  joins
+def table(text):
+    """The first table with the columns of a markdown question: rows of cells, numbers as numbers."""
+    rows = [[c.strip() for c in ln.strip().strip("|").split("|")] for ln in text.strip().splitlines()]
+    return rows[0], [tuple(int(c) if c.isdigit() else c for c in r) for r in rows[2:]]
+
+
+def tables_of(qid):
+    """Every table printed in a question, by its bold name."""
+    parts = BANK[qid]["text"].split("**")
+    return {parts[i]: table("\n".join(ln for ln in parts[i + 1].splitlines() if ln.startswith("|"))) for i in range(1, len(parts) - 1, 2)}
+
+
+@proves("trick-heap", "cse-2024-1-cs-25", "cse-2019-cs-55", "ex-two-common", "ex-three-tables")
+def heaps():
+    """Left × right per common value is the size of the join, and for a chain the middle rows decide; with < it is not."""
+    failed = 0
+    for db in some(300, {"r": "A B", "s": "B C", "t": "C D"}):
+        r, s_, t = (db[x][1] for x in "rst")
+        heap = sum(sum(x[1] == v for x in r) * sum(y[0] == v for y in s_) for v in {x[1] for x in r})
+        assert len(ask("r ⋈ s", db=db)) == heap
+        assert len(ask("r ⋈ s ⋈ t", db=db)) == sum(sum(x[1] == b for x in r) * sum(z[0] == c for z in t) for b, c in s_)
+        failed += len(ask("r ⋈[r.B < s.B] s", db=db)) != heap
+    assert failed
+    db = tables_of("cse-2024-1-cs-25")
+    key("cse-2024-1-cs-25", len(ask("σ[B < C](R ⋈[R.A = S.A] S)", db=db)))
+    assert len(ask("R ⋈ S", db=db)) == 3
+    db = tables_of("cse-2019-cs-55")
+    left, right = ask("π[X](σ[P.Y = R.Y ∧ R.V = 'V2'](P × R))", db=db), ask("π[X](σ[Q.Y = R.Y ∧ Q.T > 2](Q × R))", db=db)
+    key("cse-2019-cs-55", len(left - right))
+    assert left == {("X2",)} and right == {("X1",)}
+    db, expr = fig("join-x-two")
+    assert len(ask(expr, db=db)) == 2 and len(ask("p ⋈[p.A = q.A] q", db=db)) == 4
+    chain = {"r": ("A B", [(i, 1 if i < 2 else 2) for i in range(5)]), "s": ("B C", [(1, "x"), (1, "y"), (2, "x")]), "t": ("C D", [("x", i) for i in range(4)] + [("y", 9)])}
+    assert len(ask("r ⋈ s ⋈ t", **chain)) == 22
+
+
+@proves("trick-hold-one", "cse-2012-cs-50", "ex-less-than")
+def hold_one_still():
+    """The question of 2012 row by row of C; adding the two halves of an “or” counts some pairs twice."""
+    db = tables_of("cse-2012-cs-50")
+    n = lambda c: len(ask(f"(A ∪ B) ⋈[{c}] C", db=db))  # noqa: E731
+    pick("cse-2012-cs-50", {o: int(t) == n("A.Id > 40 ∨ C.Id < 15") for o, t in {"A": "7", "B": "4", "C": "5", "D": "9"}.items()})
+    assert n("C.Id = 10") == 5 and n("C.Id = 99 ∧ A.Id > 40") == 2 and n("A.Id > 40") + n("C.Id < 15") > 7
+    left = [r[0] for t in "AB" for r in db[t][1]]  # the slip: rows counted twice
+    assert sum(a > 40 or c < 15 for a in left for c in (10, 99)) == 10
+    assert len(shown("join-x-less")) == 6
+
+
+PQ = {"R": "P Q X", "S": "P Q Y"}
+
+
+@proves("trick-one-row-each", "cse-2008-cs-68", "ex-whole-key")
+def lost_tie():
+    """Queries I to IV of 2008; the single rows (1, a) and (1, b) part exactly the one that differs."""
+    q = {1: "π[P](R ⋈ S)", 2: "π[P](R) ⋈ π[P](S)", 3: "π[P](π[P, Q](R) ∩ π[P, Q](S))", 4: "π[P](π[P, Q](R) − (π[P, Q](R) − π[P, Q](S)))"}
+    same = {k for k in q if differ(q[1], q[k], PQ) is None}
+    pick("cse-2008-cs-68", {"A": same == {1, 2}, "B": False, "C": same == {1, 2, 3}, "D": same == {1, 3, 4}})
+    rows = dict(R=("P Q X", [(1, "a", 0)]), S=("P Q Y", [(1, "b", 0)]))
+    assert {k for k in q if ask(q[k], **rows)} == {2}
+    assert differ(q[1], q[2], PQ, only=lambda db: len({(r[0], r[1]) for t in "RS" for r in db[t][1]}) == len({r[0] for t in "RS" for r in db[t][1]})) is None  # Q follows from P
+    for b in ("π[P, Q](R) ⋈ π[P, Q](S)", "π[P, Q](R) ∩ π[P, Q](S)"):
+        assert differ("π[P, Q](R ⋈ S)", b, PQ) is None
+    for db in some(200, PQ):
+        assert ask(q[1], db=db) <= ask(q[2], db=db)
+
+
+@proves("ex-early")
+def close_early():
+    """The two forms agree on random tables; without roll they do not."""
+    two = {"student": "roll name year", "took": "roll course_id"}
+    d = FIGS["join-x-early"]
+    assert differ(d["a"], d["b"], two) is None and differ(d["a"], "π[name](π[name](student) ⋈ π[roll](took))", two)
+
+
+@proves("ex-false-rows")
+def false_rows():
+    """Four rows, two of them new."""
+    db, expr = fig("join-x-false")
+    assert ask(expr, db=db) - set(db["R"][1]) == {(1, 5, "y"), (2, 5, "x")} and len(ask(expr, db=db)) == 4
+
+
+RT = {"r": "A B", "s": "B C"}
+
+
+@proves("trick-follow", "trick-common-both", "cse-2001-a-25", "ex-both-sides", "ex-or-stays")
+def sigma_goes_down():
+    """σ goes to the table with its columns; a common column to both sides; not through an outer join, not with ∨ over two tables."""
+    q = "σ[A = 1](r ⋈ s)"
+    pick("cse-2001-a-25", {"A": False, "B": False, "C": differ(q, "σ[A = 1](r) ⋈ s", RT) is None, "D": False})  # A and B lack the columns of s
+    assert differ("σ[A = 1](r ⟗ s)", "σ[A = 1](r) ⟗ s", RT)
+    assert differ("σ[B = 2](r ⋈ s)", "σ[B = 2](r) ⋈ σ[B = 2](s)", RT) is None
+    assert differ("σ[r.B = 2](r ⋈[r.B < s.B] s)", "σ[B = 2](r) ⋈[r.B < s.B] σ[B = 2](s)", RT)
+    d = FIGS["join-x-both"]
+    assert differ("σ[A = 2 ∧ C = 1](r ⋈ s)", "σ[A = 2](r) ⋈ σ[C = 1](s)", RT) is None and ask(d["before"], db=of_figure(d["tables"])) == ask(d["after"], db=of_figure(d["tables"]))
+    d = FIGS["join-x-or"]
+    db = of_figure(d["cases"][0]["tables"])
+    assert ask(d["a"], db=db) and not ask(d["b"], db=db) and (1, 5, "x") in ask(d["a"], db=db)
+
+
+@proves("ex-wrong-side")
+def sigma_and_minus():
+    """σ on both sides of −, or on the first alone; on the second alone it is wrong."""
+    for b in ("σ[A = 1](r) − s", "σ[A = 1](r) − σ[A = 1](s)"):
+        assert differ("σ[A = 1](r − s)", b, RS) is None
+    assert differ("σ[A = 1](r − s)", "r − σ[A = 1](s)", RS)
+
+
 if __name__ == "__main__":
     finish("04-relational-algebra")

@@ -1,0 +1,58 @@
+{
+  "kind": "database",
+  "view": "algebra/push",
+  "title": "Two tests, two sides",
+  "data": {
+    "tables": {
+      "r": {
+        "cols": "A B",
+        "rows": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            1,
+            6
+          ]
+        ]
+      },
+      "s": {
+        "cols": "B C",
+        "rows": [
+          [
+            5,
+            "x"
+          ],
+          [
+            5,
+            "z"
+          ],
+          [
+            6,
+            "y"
+          ]
+        ]
+      }
+    },
+    "before": "σ[A = 2 ∧ C = 'x'](r ⋈ s)",
+    "after": "σ[A = 2](r) ⋈ σ[C = 'x'](s)",
+    "move": [
+      "Split at the ∧",
+      "A stands in r and C stands in s. Each half goes to its own table."
+    ],
+    "end": "Each side is smaller before the two meet."
+  }
+}

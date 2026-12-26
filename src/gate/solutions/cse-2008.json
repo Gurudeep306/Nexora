@@ -4580,7 +4580,8 @@
       "pitfalls": [
         "Projecting to P before joining loses the Q constraint."
       ],
-      "verification": "Checked with the two-tuple counter-example: II returns {1}, the others return the empty set."
+      "verification": "Checked with the two-tuple counter-example: II returns {1}, the others return the empty set.",
+      "shortcut": "One row each: $R$ has $(P, Q) = (1, a)$, $S$ has $(1, b)$. I, III and IV compare the pairs and find nothing. II compares only $P$ and returns 1. So II is out, and only option **D** has no II. IV is III, because $x - (x - y) = x \\cap y$.\n\n- **Works when:** one query compares fewer columns than the others.\n- **Fails when:** $P$ alone were the key of both tables and $Q$ depended on it in the same way. Then $a \\ne b$ could not happen."
     },
     "cse-2008-cs-69": {
       "approach": "Find all candidate keys of each scheme, then test BCNF/3NF/2NF against each FD that applies.",

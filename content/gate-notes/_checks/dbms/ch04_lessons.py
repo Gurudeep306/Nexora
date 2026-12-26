@@ -22,4 +22,13 @@ db = of_figure(FIGS["set-self"]["tables"])
 assert set(db["student"][1]) == {(1, "Asha"), (2, "Ravi"), (3, "Nisha"), (7, "Ravi")} and [len(ask(x["expr"], db=db)) for x in FIGS["set-self"]["ask"]] == [2, 6, 1]
 assert one("π[a.roll](σ[a.roll = b.roll ∧ a.course_id < b.course_id](ρ[a](enrolled) × ρ[b](enrolled)))") == {1, 2, 3, 5}
 
+# ── joins ───────────────────────────────────────────────────────────────────
+db = of_figure(FIGS["join-groups"]["tables"])
+assert db["R"][1] == [(1, 10), (1, 30), (2, 20), (4, 50)] and db["S"][1] == [(1, 20), (1, 40), (1, 60), (2, 10), (3, 70)]
+assert len(ask("R ⋈ S", db=db)) == 7 and len(ask("σ[B < C](R ⋈ S)", db=db)) == len(ask(FIGS["join-groups"]["ask"][1]["expr"], db=db)) == 5
+half = dict(R=("P Q X", [(1, "a", 5)]), S=("P Q Y", [(1, "b", 7)]))
+assert not ask("π[P](R ⋈ S)", **half) and one("π[P](R) ⋈ π[P](S)", **half) == {1}
+assert differ("σ[pay > 1 ∧ city = 2 ∧ emp.did = dept.did](emp × dept)", "σ[pay > 1](emp) ⋈[emp.did = dept.did] σ[city = 2](dept)", {"emp": "eid did pay", "dept": "did city"}) is None
+assert FIGS["join-push"]["before"].startswith("σ[year = 2]") and len(ask("σ[year = 2](student)")) == 3
+
 print("chapter 4: figures and open examples agree with the definitions")

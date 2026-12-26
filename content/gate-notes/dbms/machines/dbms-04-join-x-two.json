@@ -1,0 +1,52 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "Two columns must agree",
+  "data": {
+    "tables": {
+      "p": {
+        "cols": "A B",
+        "rows": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "q": {
+        "cols": "A B C",
+        "rows": [
+          [
+            1,
+            2,
+            7
+          ],
+          [
+            2,
+            1,
+            8
+          ],
+          [
+            2,
+            2,
+            9
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "p ⋈ q",
+        "expr": "p ⋈ q"
+      }
+    ]
+  }
+}

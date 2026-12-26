@@ -4879,7 +4879,8 @@
           ]
         ],
         "mono": true
-      }
+      },
+      "shortcut": "$A \\cup B$ has $3 + 4 - 2 = 5$ rows. Hold each row of $C$ still. $C.Id = 10$ makes the “or” true alone: 5 partners. $C.Id = 99$ does not, so $A.Id > 40$ must hold: 98 and 99, 2 partners. $5 + 2 = 7$, option **A**.\n\n- **Works when:** the smaller table has few rows, here two.\n- **Fails when:** you forget that a union is a set: $3 + 4 = 7$ rows on the left would give 10."
     },
     "cse-2012-cs-51": {
       "approach": "The subquery returns the ages of B-tuples named Arun — there are none. `> ALL` over an empty set is vacuously true, so every row of A is returned.",

@@ -1,0 +1,34 @@
+{
+  "kind": "database",
+  "view": "algebra/same",
+  "title": "Close early what nobody needs",
+  "data": {
+    "a": "π[name](student ⋈ took)",
+    "b": "π[name](π[roll, name](student) ⋈ π[roll](took))",
+    "names": [
+      "π at the end",
+      "π early"
+    ],
+    "cases": [
+      {
+        "name": "four students",
+        "tables": {
+          "student": {
+            "of": "student",
+            "cols": "roll name year",
+            "keep": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ]
+          },
+          "took": {
+            "ask": "ρ[k](π[roll, course_id](σ[roll < 4](enrolled)))"
+          }
+        }
+      }
+    ],
+    "same": "roll stayed open on both sides, so every row met the partners it had before."
+  }
+}

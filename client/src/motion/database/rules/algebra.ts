@@ -45,7 +45,7 @@ export const isUnary = (e: Expr): e is Extract<Expr, { of: Expr }> => 'of' in e
 export const kids = (e: Expr): Expr[] => (e.op === 'table' ? [] : isUnary(e) ? [e.of] : [(e as { a: Expr }).a, (e as { b: Expr }).b])
 
 const WORDS: Record<string, string> = {
-  select: 'σ', project: 'π', rename: 'ρ', group: 'γ', distinct: 'δ', join: '⋈', x: '×', times: '×', divide: '÷', union: '∪', intersect: '∩', minus: '−',
+  select: 'σ', project: 'π', rename: 'ρ', group: 'γ', distinct: 'δ', join: '⋈', times: '×', divide: '÷', union: '∪', intersect: '∩', minus: '−',
   semijoin: '⋉', antijoin: '▷', and: '∧', or: '∨', not: '¬',
 }
 const SAME: Record<string, string> = { '-': '−', '/': '÷', '<>': '≠', '!=': '≠', '<=': '≤', '>=': '≥', '->': '→', '*': '*' }

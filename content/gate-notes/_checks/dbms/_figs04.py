@@ -50,5 +50,29 @@ add("set-x-two", "algebra/atleast", "Courses with at least two students", tables
 add("set-x-exactly", "algebra/run", "At least two, but not three", tables={"two": {"ask": "π[a.course_id](ρ[a](enrolled) ⋈[a.course_id = b.course_id ∧ a.roll < b.roll] ρ[b](enrolled))"},
     "three": {"ask": "π[a.course_id](ρ[a](enrolled) ⋈[a.course_id = b.course_id ∧ a.roll < b.roll] ρ[b](enrolled) ⋈[b.course_id = c.course_id ∧ b.roll < c.roll] ρ[c](enrolled))"}}, ask=ask(("exactly two", "two − three")))
 
+# ── joins ───────────────────────────────────────────────────────────────────
+CT = {"course": {"ask": "ρ[c(course, tid)](π[course_id, teacher_id](σ[course_id = 'C1' ∨ course_id = 'C2' ∨ course_id = 'C3' ∨ course_id = 'C6'](course)))"},
+      "teacher": {"ask": "ρ[t(tid, name)](π[teacher_id, name](σ[dept_id = 'CS'](teacher)))"}}
+add("join-walk", "algebra/rows", "Who teaches which course?", "Switch from all pairs to the pairs that fit.", wide=True, tables=CT, label="Operator",
+    ask=ask(("× all pairs", "course × teacher"), ("⋈ only what fits", "course ⋈ teacher", "C6 has no teacher yet and Kabir has no course: both are gone.")))
+NAMES = {"r": {"cols": "A B", "rows": [[1, 5], [2, 5], [2, 6]]}, "s": {"cols": "B C", "rows": [[5, "x"], [6, "y"]]}, "t": {"cols": "A B", "rows": [[2, 5], [1, 6]]}, "u": {"cols": "C D", "rows": [["x", 8], ["y", 9]]}}
+add("join-names", "algebra/rows", "The names decide", "How many columns have the same name on both sides?", wide=True, tables=NAMES, label="Same names",
+    ask=ask(("one: B", "r ⋈ s"), ("two: A and B", "r ⋈ t", "Both columns must agree, so this is r ∩ t."), ("none", "r ⋈ u", "Nothing to compare, so every pair fits: this is r × u.")))
+GROUPS = {"R": {"cols": "A B", "rows": [[1, 10], [1, 30], [2, 20], [4, 50]]}, "S": {"cols": "A C", "rows": [[1, 20], [1, 40], [1, 60], [2, 10], [3, 70]]}}
+add("join-groups", "algebra/rows", "Two rows meet three rows", "Then ask for B < C as well.", wide=True, tables=GROUPS, label="Expression", ask=ask(("R ⋈ S", "R ⋈ S", "The value 1 gives 2 · 3 = 6, the value 2 gives 1. The values 3 and 4 stand on one side only."), ("with B < C", "R ⋈[R.A = S.A ∧ R.B < S.C] S")))
+add("join-x-two", "algebra/rows", "Two columns must agree", tables={"p": {"cols": "A B", "rows": [[1, 1], [1, 2], [2, 2]]}, "q": {"cols": "A B C", "rows": [[1, 2, 7], [2, 1, 8], [2, 2, 9]]}}, ask=ask(("p ⋈ q", "p ⋈ q")))
+add("join-x-less", "algebra/rows", "A join without =", tables={"r": {"cols": "A", "rows": [[1], [3], [5]]}, "s": {"cols": "B", "rows": [[2], [4], [6]]}}, ask=ask(("A < B", "r ⋈[A < B] s")))
+KEYS = lambda r, s: {"R": {"cols": "P* Q* X", "rows": r}, "S": {"cols": "P* Q* Y", "rows": s}}  # noqa: E731
+add("join-half", "algebra/same", "Close Q, then join?", "Look at the second case.", wide=True, a="π[P](R ⋈ S)", b="π[P](R) ⋈ π[P](S)", names=["join first", "π first"],
+    cases=[dict(name="same P and Q", tables=KEYS([[1, "a", 5], [2, "b", 6]], [[1, "a", 7]])), dict(name="same P, other Q", tables=KEYS([[1, "a", 5], [2, "b", 6]], [[1, "a", 7], [2, "c", 8]]))])
+SN = {"student": {"of": "student", "cols": "roll name year", "keep": ["1", "2", "3", "4"]}, "took": {"ask": "ρ[k](π[roll, course_id](σ[roll < 4](enrolled)))"}}
+add("join-x-early", "algebra/same", "Close early what nobody needs", a="π[name](student ⋈ took)", b="π[name](π[roll, name](student) ⋈ π[roll](took))", names=["π at the end", "π early"], cases=[dict(name="four students", tables=SN)],
+    same="roll stayed open on both sides, so every row met the partners it had before.")
+add("join-x-false", "algebra/run", "Cut in two, joined again", tables={"R": {"cols": "A B C", "rows": [[1, 5, "x"], [2, 5, "y"]]}}, tree=False, ask=ask(("again", "π[A, B](R) ⋈ π[B, C](R)")))
+add("join-push", "algebra/push", "Ask before you join", "Compare the numbers over the boxes.", wide=True, tables={"student": {"of": "student", "cols": "roll name year"}, "enrolled": {"of": "enrolled", "cols": "roll course_id"}},
+    before="σ[year = 2](student ⋈ enrolled)", after="σ[year = 2](student) ⋈ enrolled", move=["σ slides down to its column", "The test reads only year, and year stands in student. So it can be asked there."], end="The rows of the other years never enter the join.")
+add("join-x-both", "algebra/push", "Two tests, two sides", tables={"r": {"cols": "A B", "rows": [[1, 5], [2, 5], [2, 6], [3, 5], [1, 6]]}, "s": {"cols": "B C", "rows": [[5, "x"], [5, "z"], [6, "y"]]}}, before="σ[A = 2 ∧ C = 'x'](r ⋈ s)", after="σ[A = 2](r) ⋈ σ[C = 'x'](s)", move=["Split at the ∧", "A stands in r and C stands in s. Each half goes to its own table."], end="Each side is smaller before the two meet.")
+add("join-x-or", "algebra/same", "“Or” does not split", a="σ[A = 1 ∨ C = 'y'](r ⋈ s)", b="σ[A = 1](r) ⋈ σ[C = 'y'](s)", names=["σ outside", "σ inside"], cases=[dict(name="r and s", tables={k: NAMES[k] for k in "rs"})])
+
 if __name__ == "__main__":
     FIGS.write()

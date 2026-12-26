@@ -53,6 +53,8 @@ export interface Relation {
 export interface RelationsPanel extends Base {
   kind: 'relations'
   tables: Relation[]
+  /** Ids of tables from left to right. Without it a table takes the place where it first comes up in the run. */
+  order?: string[]
   /** From a cell or row ("student.r1.dept_id" by column name, "student.r1") to a row ("department.r2"). */
   arrows?: { id: string; from: string; to: string; tone?: Tone }[]
 }

@@ -405,5 +405,242 @@
       "trick-chain-less"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-03-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R(A, B)$ is $\\{(1, 1), (2, 1), (3, 2), (4, 3)\\}$, $S(B, C)$ is $\\{(1, 5), (2, 5), (2, 6), (4, 6)\\}$ and $T(C, D)$ is $\\{(5, 7), (5, 8), (6, 7)\\}$. How many tuples has $R \\bowtie S \\bowtie T$?",
+    "answer": 7,
+    "solution": [
+      "Follow the rows of $S$. $(1, 5)$: 2 rows of $R$ and 2 rows of $T$, so 4.",
+      "$(2, 5)$: 1 row of $R$, 2 of $T$: 2. $(2, 6)$: 1 and 1: 1.",
+      "$(4, 6)$: no row of $R$ has $B = 4$, so 0. Together $4 + 2 + 1 = 7$."
+    ],
+    "concept": "Count per row of the middle table: partners on the left times partners on the right.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "That is $|R \\bowtie S|$. The third table still multiplies."
+      },
+      {
+        "answer": 12,
+        "why": "$|R \\bowtie S| \\cdot |T|$ pairs rows whose $C$ values differ."
+      }
+    ],
+    "blocks": [
+      "rule-count",
+      "ex-three-tables"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-03-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$r(A, B)$ and $s(B, C)$ are relations with at least one tuple each. Which statements are always true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$r \\bowtie s$ has degree 3."
+      },
+      {
+        "l": "B",
+        "t": "$r \\bowtie_{r.B = s.B} s$ has the same number of tuples as $r \\bowtie s$."
+      },
+      {
+        "l": "C",
+        "t": "$\\pi_{A, B}(r \\bowtie s) = r$"
+      },
+      {
+        "l": "D",
+        "t": "$\\pi_{A}(r) \\bowtie \\pi_{C}(s)$ is the product of the two projections."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: the columns are $A$, $B$ and $C$, with $B$ written once.",
+      "B: both keep the pairs with equal $B$. The equijoin only writes $B$ twice.",
+      "C: a tuple of $r$ whose $B$ is not in $s$ is lost. False.",
+      "D: $A$ and $C$ are different names, so nothing is compared."
+    ],
+    "concept": "The natural join compares the common names, writes them once, and drops lonely rows.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "Only $\\pi_{A, B}(r \\bowtie s) \\subseteq r$ is certain."
+      },
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "Without a common name the natural join is the product."
+      }
+    ],
+    "blocks": [
+      "rule-count",
+      "ex-two-common"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-03-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$book(bno, title, year)$ and $loan(bno, uno, day)$. Which expression always gives the same result as $\\pi_{title}(\\sigma_{year = 2020}(book \\bowtie loan))$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\pi_{title}(\\sigma_{year = 2020}(book)) \\bowtie loan$"
+      },
+      {
+        "l": "B",
+        "t": "$\\pi_{title}(\\pi_{bno, title}(\\sigma_{year = 2020}(book)) \\bowtie \\pi_{bno}(loan))$"
+      },
+      {
+        "l": "C",
+        "t": "$\\pi_{title}(\\pi_{title}(\\sigma_{year = 2020}(book)) \\bowtie \\pi_{bno}(loan))$"
+      },
+      {
+        "l": "D",
+        "t": "$\\pi_{title}(\\sigma_{year = 2020}(\\pi_{bno, title}(book) \\bowtie loan))$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The join needs $bno$ on both sides, the answer needs $title$, and the test needs $year$ before it closes.",
+      "B keeps all of this: $\\sigma$ first, then $bno$ and $title$, then the join on $bno$.",
+      "A and C close $bno$ in $book$, so the join has no common name and pairs every title with every loan.",
+      "D closes $year$ before it is tested."
+    ],
+    "concept": "Before a join keep the join column, what the answer shows, and what a later test reads.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Without $bno$ the join is a product, and the columns of $loan$ stay as well."
+      },
+      {
+        "answer": "C",
+        "why": "It returns titles from 2020 that nobody borrowed."
+      }
+    ],
+    "blocks": [
+      "rule-tie",
+      "ex-early"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-03-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$r(A, B)$ and $s(B, C)$. Which expression is equal to $\\sigma_{A = 1 \\wedge B = 2 \\wedge C = 3}(r \\bowtie s)$ and gives the smallest inputs to the join?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\sigma_{A = 1}(r) \\bowtie \\sigma_{C = 3}(s)$"
+      },
+      {
+        "l": "B",
+        "t": "$\\sigma_{A = 1 \\wedge B = 2}(r) \\bowtie \\sigma_{C = 3}(s)$"
+      },
+      {
+        "l": "C",
+        "t": "$\\sigma_{A = 1 \\wedge B = 2}(r) \\bowtie \\sigma_{B = 2 \\wedge C = 3}(s)$"
+      },
+      {
+        "l": "D",
+        "t": "$\\sigma_{A = 1 \\wedge C = 3}(r) \\bowtie \\sigma_{B = 2}(s)$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "$A$ lives only in $r$, $C$ only in $s$, and $B$ in both.",
+      "The join makes the two $B$ equal, so $B = 2$ may be asked on both sides.",
+      "B is equal too, but it lets rows of $s$ with another $B$ into the join."
+    ],
+    "concept": "A test on the join column goes down on both sides.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Correct answer, but $s$ is larger than it has to be."
+      },
+      {
+        "answer": "A",
+        "why": "$B = 2$ is not asked anywhere."
+      }
+    ],
+    "blocks": [
+      "rule-push",
+      "trick-follow"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-04-03-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$r(A, B)$, $s(B, C)$ and $t(A, B)$ hold no NULLs. Which equations are true for all contents?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\sigma_{A = 1 \\vee C = 1}(r \\bowtie s) = \\sigma_{A = 1}(r) \\bowtie \\sigma_{C = 1}(s)$"
+      },
+      {
+        "l": "B",
+        "t": "$\\sigma_{B = 1}(r \\bowtie s) = r \\bowtie \\sigma_{B = 1}(s)$"
+      },
+      {
+        "l": "C",
+        "t": "$\\sigma_{A = 1}(r - t) = \\sigma_{A = 1}(r) - t$"
+      },
+      {
+        "l": "D",
+        "t": "$\\sigma_{A = C}(r \\bowtie s) = \\sigma_{A = C}(r) \\bowtie s$"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "solution": [
+      "A: an “or” over two tables cannot be split. $(1, 5, 2)$ passes on the left and is lost on the right.",
+      "B: after the join both $B$ are equal, so it is enough to test one side.",
+      "C: rows of $t$ with $A \\ne 1$ cannot take away a row with $A = 1$.",
+      "D: $r$ has no column $C$, so $\\sigma_{A = C}(r)$ is not even valid."
+    ],
+    "concept": "Look at each test for its columns, and at ∨ twice.",
+    "common_wrong": [
+      {
+        "answer": [
+          "B"
+        ],
+        "why": "One side of a difference is enough for $\\sigma$."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "The first equation holds with ∧, not with ∨."
+      }
+    ],
+    "blocks": [
+      "ex-or-stays",
+      "ex-wrong-side",
+      "rule-push"
+    ],
+    "source": "nexora"
   }
 ]

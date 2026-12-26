@@ -39,7 +39,7 @@ const ab = (n) => {
 };
 const query = () => one([
   () => ab(3), () => `(${ab(2)}) divide u`, () => `project[A](${ab(2)})`, () => `(${ab(1)}) join s`, () => `(${ab(1)}) full join s`,
-  () => `project[r.A, C](r x s)`, () => `group[A; count(*) -> n, sum(B) -> m, max(B) -> k](${ab(1)})`, () => `group[; count(B), min(A), avg(B)](${ab(1)})`,
+  () => `project[r.A, C](r times s)`, () => `group[A; count(*) -> n, sum(B) -> m, max(B) -> k](${ab(1)})`, () => `group[; count(B), min(A), avg(B)](${ab(1)})`,
 ])();
 const sorted = (rows) => rows.map((r) => JSON.stringify(r)).sort();
 

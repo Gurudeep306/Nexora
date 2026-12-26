@@ -64,7 +64,7 @@ export function play(title: string, tables: Tables, expr: string, o: { say?: Rec
       // On the first step nothing has stood there before: the rows fade in.
       from: i && ops[i - 1] !== undefined ? (x) => x.from.filter(([s]) => ops[i - 1] === r.kids[s]).slice(0, 2).map(([, id]) => `out.${id}`) : undefined,
     })
-    const panels: AnyPanel[] = [{ id: 'rows', kind: 'relations', tables: [...tables_, out] }]
+    const panels: AnyPanel[] = [{ id: 'rows', kind: 'relations', order: ['x', 'y', 'out'], tables: [...tables_, out] }]
     if (o.tree !== false && (ops.length > 1 || r.kids.length > 1))
       panels.push(tree('tree', top, { tone: (x) => (x === r ? 'now' : no.has(x) && no.get(x)! <= i ? 'done' : undefined), note: (x) => (no.has(x) && no.get(x)! <= i + 1 ? count(x.out.rows.length) : undefined), beside: true }))
     n.step(t, last && o.end ? `${why} ${o.end}` : why, panels, { result: count(r.out.rows.length) })

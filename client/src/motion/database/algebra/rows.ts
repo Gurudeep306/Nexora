@@ -114,7 +114,7 @@ export function byRow(title: string, tables: Tables, expr: string, end = '') {
     const both = [...a.cols, ...b.cols]
     const link = e.on ? reads(e.on).map((c) => find(both, c)) : [...ca, ...cb.map((i) => i + a.cols.length)]
     const lit = (cols: Rel['cols'], from: number) => cols.map((_, i): Tone | undefined => (link.includes(i + from) ? 'now' : undefined))
-    n.step(e.op === '×' ? 'Every row meets every row' : e.on ? `Pairs with ${condText(e.on)}` : names.length ? `The common column: ${list(names)}` : 'No common column', e.op === '×' ? 'Nothing is asked. Each row of the first table is paired with each row of the second.' : e.on ? 'Each row of the first table is held against each row of the second.' : names.length ? 'A natural join finds the names that both tables have, and compares only them.' : 'There is nothing to compare, so every pair fits.', at({ x: { cols: lit(a.cols, 0) }, y: { cols: lit(b.cols, a.cols.length) }, got: [] }))
+    n.step(e.op === '×' ? 'Every row meets every row' : e.on ? `Pairs with ${condText(e.on)}` : names.length ? `The common column${names.length > 1 ? 's' : ''}: ${list(names)}` : 'No common column', e.op === '×' ? 'Nothing is asked. Each row of the first table is paired with each row of the second.' : e.on ? 'Each row of the first table is held against each row of the second.' : names.length ? 'A natural join finds the names that both tables have, and compares only them.' : 'There is nothing to compare, so every pair fits.', at({ x: { cols: lit(a.cols, 0) }, y: { cols: lit(b.cols, a.cols.length) }, got: [] }))
     const got: Tuple[] = []
     const tone: Record<string, Tone> = {}
     const met = new Set<string>()
@@ -124,7 +124,7 @@ export function byRow(title: string, tables: Tables, expr: string, end = '') {
       mates.forEach((s) => met.add(s.id))
       got.push(...mine)
       const pad = !mates.length && mine.length > 0
-      const col = ca.length ? `.${colName(a.cols[ca[0]], a.cols)}` : ''
+      const col = ca.length && ca[0] === a.cols.length - 1 ? `.${colName(a.cols[ca[0]], a.cols)}` : ''
       const key = ca.length ? `${list(ca.map((i) => `${a.cols[i].name} ${text(r.cells[i])}`))}` : ''
       const why = mates.length ? (e.op === '⋉' ? 'It has a partner, so it stays. The partner itself is not written.' : e.op === '▷' ? 'It has a partner, so it goes.' : `${mates.length > 1 ? `${mates.length} partners: one new row for each.` : 'One partner: one new row.'}`) : pad ? (e.op === '▷' ? 'Nobody fits, and that is what is asked for.' : 'Nobody fits. An outer join keeps the row and writes NULL where the partner would stand.') : ca.length && ca.some((i) => r.cells[i] === null) ? 'NULL is not equal to anything, so it finds no partner.' : 'Nobody fits, so this row is not in the answer.'
       n.step(`${say(r, a)}${key ? `, ${key}` : ''}: ${mates.length || 'no'} partner${mates.length === 1 ? '' : 's'}`, why, at({ x: { rows: { ...tone, [r.id]: mine.length ? 'now' : 'bad' } }, y: { rows: Object.fromEntries(mates.map((s) => [s.id, 'seen'])) }, got, now: mine.map((o) => o.id) }, mates.slice(0, 5).map((s) => ({ id: `m${s.id}`.replaceAll('.', '_'), from: `x.${r.id}${col}`, to: `y.${s.id}`, tone: 'now' }))), { result: count(got.length) })

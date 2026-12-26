@@ -3373,7 +3373,8 @@
         "number": 1,
         "matchesKey": true
       },
-      "verification": "Projection removes duplicates (relational algebra is set-based), so each side has exactly one tuple."
+      "verification": "Projection removes duplicates (relational algebra is set-based), so each side has exactly one tuple.",
+      "shortcut": "Each half is “which $X$ has a $Y$ that is in a list”. $V = V2$ gives the list $Y3, Y2$, and in $P$ only $X2$ has one. For $Q$ the list is every $Y$ of $R$, and rows with $T > 2$ give $X1$. $\\{X2\\} - \\{X1\\}$ has **1** row.\n\n- **Works when:** $\\pi_X$ comes at the end of each half, so partners need no counting.\n- **Fails when:** the question asked for the size of the join itself. Then $Y2$ counts twice."
     }
   }
 }

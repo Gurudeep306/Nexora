@@ -1,0 +1,43 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "A join without =",
+  "data": {
+    "tables": {
+      "r": {
+        "cols": "A",
+        "rows": [
+          [
+            1
+          ],
+          [
+            3
+          ],
+          [
+            5
+          ]
+        ]
+      },
+      "s": {
+        "cols": "B",
+        "rows": [
+          [
+            2
+          ],
+          [
+            4
+          ],
+          [
+            6
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "A < B",
+        "expr": "r ⋈[A < B] s"
+      }
+    ]
+  }
+}

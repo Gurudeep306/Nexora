@@ -1,0 +1,84 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "The names decide",
+  "hint": "How many columns have the same name on both sides?",
+  "wide": true,
+  "data": {
+    "tables": {
+      "r": {
+        "cols": "A B",
+        "rows": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ]
+        ]
+      },
+      "s": {
+        "cols": "B C",
+        "rows": [
+          [
+            5,
+            "x"
+          ],
+          [
+            6,
+            "y"
+          ]
+        ]
+      },
+      "t": {
+        "cols": "A B",
+        "rows": [
+          [
+            2,
+            5
+          ],
+          [
+            1,
+            6
+          ]
+        ]
+      },
+      "u": {
+        "cols": "C D",
+        "rows": [
+          [
+            "x",
+            8
+          ],
+          [
+            "y",
+            9
+          ]
+        ]
+      }
+    },
+    "label": "Same names",
+    "ask": [
+      {
+        "name": "one: B",
+        "expr": "r ⋈ s"
+      },
+      {
+        "name": "two: A and B",
+        "expr": "r ⋈ t",
+        "end": "Both columns must agree, so this is r ∩ t."
+      },
+      {
+        "name": "none",
+        "expr": "r ⋈ u",
+        "end": "Nothing to compare, so every pair fits: this is r × u."
+      }
+    ]
+  }
+}

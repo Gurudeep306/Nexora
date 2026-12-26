@@ -1,0 +1,50 @@
+{
+  "kind": "database",
+  "view": "algebra/same",
+  "title": "“Or” does not split",
+  "data": {
+    "a": "σ[A = 1 ∨ C = 'y'](r ⋈ s)",
+    "b": "σ[A = 1](r) ⋈ σ[C = 'y'](s)",
+    "names": [
+      "σ outside",
+      "σ inside"
+    ],
+    "cases": [
+      {
+        "name": "r and s",
+        "tables": {
+          "r": {
+            "cols": "A B",
+            "rows": [
+              [
+                1,
+                5
+              ],
+              [
+                2,
+                5
+              ],
+              [
+                2,
+                6
+              ]
+            ]
+          },
+          "s": {
+            "cols": "B C",
+            "rows": [
+              [
+                5,
+                "x"
+              ],
+              [
+                6,
+                "y"
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
