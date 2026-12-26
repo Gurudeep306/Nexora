@@ -1,0 +1,18 @@
+{
+  "kind": "database",
+  "view": "index/insert",
+  "title": "Keys drop into a B+ tree",
+  "hint": "Watch what is copied up and what is moved up.",
+  "data": {
+    "rules": {
+      "type": "b+",
+      "order": 4,
+      "leaf": 3
+    },
+    "tries": [
+      "5 10 15 20 25 30 35 40 45 50",
+      "50 10 40 20 30 60 5 25",
+      "8 5 1 7 3 12 9 6"
+    ]
+  }
+}

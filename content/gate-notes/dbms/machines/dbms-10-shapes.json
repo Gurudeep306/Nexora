@@ -1,0 +1,29 @@
+{
+  "kind": "database",
+  "view": "index/shapes",
+  "title": "The same 15 keys in three trees",
+  "hint": "Which tree reads the fewest blocks?",
+  "wide": true,
+  "data": {
+    "keys": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75
+    ],
+    "order": 5,
+    "leaf": 4,
+    "find": 55
+  }
+}

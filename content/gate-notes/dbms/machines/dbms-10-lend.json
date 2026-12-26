@@ -1,0 +1,35 @@
+{
+  "kind": "database",
+  "view": "index/insert",
+  "title": "A full leaf asks its neighbour",
+  "hint": "Switch the rule and compare how full the leaves are.",
+  "data": {
+    "rules": {
+      "type": "b+",
+      "order": 4,
+      "leaf": 3
+    },
+    "tries": [
+      "10 20 30 40 5 50 60 70"
+    ],
+    "fixed": true,
+    "compare": {
+      "key": "rule",
+      "label": "A full leaf",
+      "options": [
+        [
+          "split",
+          "splits at once",
+          {}
+        ],
+        [
+          "lend",
+          "asks its left neighbour",
+          {
+            "lend": true
+          }
+        ]
+      ]
+    }
+  }
+}

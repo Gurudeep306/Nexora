@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "index/node",
+  "title": "An inner node is filled",
+  "hint": "Pointers and keys take turns.",
+  "data": {
+    "form": "inner",
+    "block": 100,
+    "key": 10,
+    "ptr": 6,
+    "rec": 8
+  }
+}

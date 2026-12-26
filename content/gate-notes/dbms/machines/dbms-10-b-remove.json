@@ -1,0 +1,60 @@
+{
+  "kind": "database",
+  "view": "index/remove",
+  "title": "Borrow or merge?",
+  "hint": "Delete other keys. Which one makes the tree lower?",
+  "data": {
+    "rules": {
+      "type": "b",
+      "order": 4
+    },
+    "start": [
+      [
+        40
+      ],
+      [
+        [
+          20
+        ],
+        [
+          [
+            10
+          ]
+        ],
+        [
+          [
+            30,
+            35
+          ]
+        ]
+      ],
+      [
+        [
+          60,
+          80
+        ],
+        [
+          [
+            50
+          ]
+        ],
+        [
+          [
+            70
+          ]
+        ],
+        [
+          [
+            90
+          ]
+        ]
+      ]
+    ],
+    "tries": [
+      "10",
+      "50 70",
+      "40",
+      "90 80"
+    ]
+  }
+}

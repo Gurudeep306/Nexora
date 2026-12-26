@@ -1,0 +1,78 @@
+"""The figures of chapter 10. Run `python3 content/gate-notes/_checks/dbms/_figs10.py` after a change."""
+from _figs import Figures
+from college import ROWS as COLLEGE
+
+FIGS = Figures("10")
+add = FIGS.add
+
+# The file that runs through chapters 9 and 10, and the entries of its indexes: a key of 8 bytes and a pointer of 8.
+STUDENTS, RECORD, BLOCK, ENTRY = 20000, 200, 4096, 16
+ROWS = [list(r) for r in COLLEGE["student"]]            # roll, name, dept_id, year, cgpa
+SHORT = [[r[0], r[1], r[3]] for r in ROWS]            # roll, name, year
+
+
+def yn(b, k, **more):
+    """A tree's rules: B-tree or B+ tree, the most children, and what a book does differently."""
+    return dict(type=b, order=k, **more)
+
+
+# ── index-kinds ─────────────────────────────────────────────────────────────
+add("names", "index/entries", "An index on the names", "The index is sorted, whatever the order of the file.", fixed=True, rows=SHORT, id=0, by=1, field="name", per=2, want="Ravi", sorted=False)
+add("rolls", "index/entries", "An index on the roll number", "Compare the arrows with those of the figure before.", fixed=True, rows=SHORT, id=0, by=0, field="roll", per=2, want=5, sorted=True)
+add("clustered", "index/entries", "Side by side, or crossing", "Change the order of the file and count the blocks again.", rows=SHORT, id=0, by=2, field="year", per=2, want=3, sorted=True)
+KEYS12 = [4, 9, 13, 18, 25, 31, 36, 42, 50]
+MIXED = [31, 4, 18, 50, 9, 36, 13, 42, 25]
+add("strike", "index/strike", "From dense to sparse", "Look for 42 in the file that is not sorted.", keys=MIXED, per=3, find=25)
+add("listed", "index/listed", "Which column is the index built on?", "Only one column runs sorted.", cols=["No.", "name", "year", "cgpa"], rows=[[r[0], r[1], r[3], r[4]] for r in ROWS], list=[4, 7, 6, 2, 3, 8, 1, 5], start="name")
+
+# ── index-sizes ─────────────────────────────────────────────────────────────
+add("levels", "index/levels", "An index of the index", "Type a key that is not there, for example 30.", keys=[3 * i for i in range(1, 19)], per=2, fan=3, find=39)
+SIZES = dict(records=STUDENTS, record=RECORD, block=BLOCK, entry=ENTRY)
+add("pour", "index/pour", "Pour the entries into blocks", "Change the first level to dense.", kind="sparse", **SIZES)
+add("ways", "index/ways", "Six ways to one record", "Set five million records. Which rows hardly change?", **SIZES)
+
+# ── b-trees ─────────────────────────────────────────────────────────────────
+B4, B3 = yn("b", 4), yn("b", 3)
+add("b-insert", "index/insert", "Keys drop into a B-tree", "Type your own keys. When does the tree get a new level?", rules=B4, tries=["10 20 30 40 50 60 70 80", "50 20 80 10 30 60 90 70 40", "5 15 25 35 45 55 65"])
+add("b-search", "index/search", "One key in a B-tree", "Look for 40, then for 45.", rules=B4, start=[[40], [[20], [[10]], [[30]]], [[60, 80], [[50]], [[70]], [[90]]]], find=70)
+add("b-node", "index/node", "A B-tree node is filled", "Make the key longer. What happens to the order?", form="b", block=128, key=10, ptr=6, rec=8)
+add("bounds", "index/bounds", "The thinnest and the fattest tree", "Set order 100. How many keys do 4 levels hold at least?", order=3, high=3)
+
+# ── b-tree-deletion ─────────────────────────────────────────────────────────
+add("b-remove", "index/remove", "Borrow or merge?", "Delete other keys. Which one makes the tree lower?", rules=B4, start=[[40], [[20], [[10]], [[30, 35]]], [[60, 80], [[50]], [[70]], [[90]]]], tries=["10", "50 70", "40", "90 80"])
+
+# ── bplus-trees ─────────────────────────────────────────────────────────────
+add("shapes", "index/shapes", "The same 15 keys in three trees", "Which tree reads the fewest blocks?", keys=[5 * i for i in range(1, 16)], order=5, leaf=4, find=55, wide=True)
+add("inner", "index/node", "An inner node is filled", "Pointers and keys take turns.", form="inner", block=100, key=10, ptr=6, rec=8)
+add("leaf", "index/node", "A leaf is filled", "The link to the next leaf comes first.", form="leaf", block=100, key=10, ptr=6, rec=8)
+P43 = yn("b+", 4, leaf=3)
+FULL = [[45], [[15, 30], [[5, 10]], [[15, 20, 25]], [[30, 40]]], [[60], [[45, 50, 55]], [[60, 70]]]]
+add("full", "index/full", "How full is each node?", "The number under a node: keys it has, and places.", rules=P43, start=FULL)
+
+# ── bplus-search ────────────────────────────────────────────────────────────
+add("grow", "index/grow", "How far do the levels reach?", "Set a hundred million keys.", records=STUDENTS, leaf=255, fan=256)
+add("signs", "index/signs", "One signpost for each new leaf", rules=P43, keys=[5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60])
+add("range", "index/range", "Down once, then along", "Ask for 1 to 99.", rules=P43, start=FULL, from_=17, to=52)
+add("early", "index/search", "Early in a B-tree, last in a B+ tree", "Look for 30 in both trees.", rules=B4, keys=[10, 20, 30, 40, 50, 60, 70], find=30, types=True)
+
+# ── bplus-insertion, bplus-deletion ─────────────────────────────────────────
+add("insert", "index/insert", "Keys drop into a B+ tree", "Watch what is copied up and what is moved up.", rules=P43, tries=["5 10 15 20 25 30 35 40 45 50", "50 10 40 20 30 60 5 25", "8 5 1 7 3 12 9 6"])
+add("orders", "index/insert", "The same keys in another order", "Which order splits least?", rules=P43, brief=True, tries=["1 2 3 4 5 6 7 8 9 10", "10 9 8 7 6 5 4 3 2 1", "5 6 1 2 9 10 3 4 7 8"])
+add("lend", "index/insert", "A full leaf asks its neighbour", "Switch the rule and compare how full the leaves are.", rules=P43, tries=["10 20 30 40 5 50 60 70"], fixed=True, compare=dict(key="rule", label="A full leaf", options=[["split", "splits at once", {}], ["lend", "asks its left neighbour", dict(lend=True)]]))
+add("remove", "index/remove", "Borrow or merge?", "Delete 45. What happens to the signpost 45?", rules=P43, start=FULL, tries=["10 5", "45", "70 60", "30 40"])
+
+# ── hash-indexes ────────────────────────────────────────────────────────────
+add("fixed", "index/fixed", "Buckets and overflow blocks", "Try the second list. Is this still fast?", buckets=4, size=2, tries=["12 7 21 9 30 5 17", "4 8 12 16 20 24 28"], find=17)
+add("which", "index/which", "One question, two indexes", "Now ask for the range.", keys=[3, 8, 14, 17, 21, 26, 30, 35, 39, 44], buckets=4, size=4, order=4, leaf=3, find=26, range=[14, 26])
+add("extendible", "index/extendible", "Extendible hashing", "Count the buckets that change when the directory doubles.", depth=1, size=2, tries=["4 7 12 1 8 3 16", "5 9 13 2 6 10"])
+add("linear", "index/linear", "Linear hashing", "Which bucket overflows, and which one splits?", first=2, size=2, tries=["4 7 12 1 8 3 16", "2 4 6 8 10"])
+
+# ── choosing-indexes ────────────────────────────────────────────────────────
+ENROLLED = [[r[0], r[1], r[2] if r[2] is not None else "–"] for r in COLLEGE["enrolled"]]
+add("composite", "index/composite", "Sorted by two columns", "Now ask for a course alone.", cols=["roll", "course_id"], rows=[r[:2] for r in ENROLLED], asks=[dict(name="roll = 1", first=1), dict(name="roll = 5 AND course_id = 'C2'", first=5, second=["C2", "C2"]), dict(name="course_id = 'C1'", second=["C1", "C1"])])
+add("cover", "index/cover", "Is the file needed at all?", "Ask for the name.", rows=[[r[0], r[1], r[3], r[4]] for r in ROWS], cols=["roll", "name", "year", "cgpa"], keep=[2, 3], id=0, first=2, per=2, asks=[dict(name="cgpa", inside=True), dict(name="name", inside=False)])
+MAPS = [dict(id="cs", name="dept CS", bits="11001000"), dict(id="ee", name="dept EE", bits="00100100"), dict(id="me", name="dept ME", bits="00010010"), dict(id="y1", name="year 1", bits="00010001"), dict(id="y2", name="year 2", bits="11000100"), dict(id="y3", name="year 3", bits="00101010")]
+add("bitmap", "index/bitmap", "Conditions as rows of bits", "The number over a column is the roll number.", names=[str(r[0]) for r in ROWS], maps=MAPS, asks=[dict(name="CS and year 2", a="cs", op="and", b="y2"), dict(name="EE or ME", a="ee", op="or", b="me"), dict(name="not year 3", a="y3", op="not")])
+
+if __name__ == "__main__":
+    FIGS.write()

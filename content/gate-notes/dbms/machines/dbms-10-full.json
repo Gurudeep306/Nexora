@@ -1,0 +1,61 @@
+{
+  "kind": "database",
+  "view": "index/full",
+  "title": "How full is each node?",
+  "hint": "The number under a node: keys it has, and places.",
+  "data": {
+    "rules": {
+      "type": "b+",
+      "order": 4,
+      "leaf": 3
+    },
+    "start": [
+      [
+        45
+      ],
+      [
+        [
+          15,
+          30
+        ],
+        [
+          [
+            5,
+            10
+          ]
+        ],
+        [
+          [
+            15,
+            20,
+            25
+          ]
+        ],
+        [
+          [
+            30,
+            40
+          ]
+        ]
+      ],
+      [
+        [
+          60
+        ],
+        [
+          [
+            45,
+            50,
+            55
+          ]
+        ],
+        [
+          [
+            60,
+            70
+          ]
+        ]
+      ]
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "index/node",
+  "title": "A B-tree node is filled",
+  "hint": "Make the key longer. What happens to the order?",
+  "data": {
+    "form": "b",
+    "block": 128,
+    "key": 10,
+    "ptr": 6,
+    "rec": 8
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "database",
+  "view": "index/strike",
+  "title": "From dense to sparse",
+  "hint": "Look for 42 in the file that is not sorted.",
+  "data": {
+    "keys": [
+      31,
+      4,
+      18,
+      50,
+      9,
+      36,
+      13,
+      42,
+      25
+    ],
+    "per": 3,
+    "find": 25
+  }
+}
