@@ -5,7 +5,7 @@ import re
 
 from _figs12 import FIGS
 from _lib_run import run, serial_ends
-from _lib_schedule import at, conflicts, names, orders, parse, program, reach, serial, write
+from _lib_schedule import at, conflict, conflicts, is_serial, mixes, names, orders, parse, program, reach, serial, view_orders, write
 from _tricks import finish, proves
 from college import ROWS
 from dbmslib import BANK, key, options, pick
@@ -264,6 +264,129 @@ def the_same_conflicts():
     same = [three[j] in reach(three[i]) for i, j in ((0, 1), (0, 2), (1, 2))]
     assert same == [True, False, False]
     key("it-2008-it-63", "D")
+
+
+# ─────────────────────────────────────────────────── 4  conflict-serializability
+def firsts(s, a, b):
+    """For two transactions: who comes first in the conflicts of each item."""
+    out = {}
+    for i, j in conflicts(s):
+        if {s[i][0], s[j][0]} == {a, b}:
+            out.setdefault(s[i][2], set()).add(s[i][0])
+    return out
+
+
+def split(s):
+    """An item where a foreign write stands between two steps of one transaction, or a foreign read between two writes."""
+    for x in {o[2] for o in s if o[2]}:
+        on = [o for o in s if o[2] == x]
+        for a, b, c in itertools.combinations(on, 3):
+            if a[0] == c[0] != b[0] and (b[1] == "w" or a[1] == c[1] == "w"):
+                return True
+    return False
+
+
+def printed_schedules(qid):
+    """The schedules S1, S2, … of a question, read from its text."""
+    text = BANK[qid]["text"].replace("[", "(").replace("]", ")").replace("$", "")
+    return [parse(m) for m in re.findall(r"S_?\d\s*:\s*([^\n]+)", text)]
+
+
+def table(qid, item):
+    """A schedule printed as a table: one line for each step, one column for each transaction."""
+    out = []
+    for row in re.findall(r"^\|(.*)\|$", BANK[qid]["text"], re.M):
+        cells = [c.strip() for c in row.split("|")]
+        cells = cells[-3:] if qid == "cse-2003-cs-87" else cells[-2:] if qid == "cse-1999-a-31" else cells
+        for t, c in enumerate(cells):
+            m = re.match(item, c)
+            if m:
+                out.append((str(t + 1), m[1][0].lower(), m[2]))
+    return tuple(out)
+
+
+@proves("trick-two-first", "trick-sandwich", "ex-one-item", "ex-same-way", "ex-triangle", "cse-2025-2-cs-43", "cse-2021-1-cs-32", "cse-2014-1-cs-29", "cse-2014-3-cs-29",
+        "cse-2009-cs-43", "cse-2007-cs-64", "it-2004-it-77", "cse-2003-cs-87", "cse-1999-a-31")
+def serializable_or_not():
+    """Two transactions: one name on all items is exactly the yes. A split item is a sure no; three may agree two by two and still run in a circle."""
+    for s in some(300):
+        if len(names(s)) == 2:
+            assert bool(orders(s)) == (len(set().union(*firsts(s, "1", "2").values(), set())) <= 1)
+        if split(s):
+            assert not orders(s)
+    figure = {f: parse(FIGS[f]["cases"][0]["schedule"]) for f in ("ex-one-item", "ex-same-way", "ex-triangle")}
+    assert {f: orders(s) for f, s in figure.items()} == {"ex-one-item": [], "ex-same-way": ["21"], "ex-triangle": []}
+    s = figure["ex-triangle"]
+    assert not split(s) and all(len(set().union(*firsts(s, a, b).values())) == 1 for a, b in ("12", "13", "23"))
+    assert split(figure["ex-one-item"])
+
+    def schedule_of(t):
+        return tuple(o for o in parse(re.sub(r"COMMIT\(T(\d)\)", r"c\1", t)) if o[2])
+    given = {o: schedule_of(t) for o, t in options("cse-2025-2-cs-43").items()}
+    pick("cse-2025-2-cs-43", {o: bool(orders(s)) for o, s in given.items()})
+    assert [split(s) for s in given.values()] == [True, False, True, False]
+    given = {o: parse(t) for o, t in options("cse-2014-1-cs-29").items()}
+    pick("cse-2014-1-cs-29", {o: bool(orders(s)) for o, s in given.items()})
+    assert [split(s) for s in given.values()] == [True, True, True, False]
+    for qid, yes, answer in (("cse-2021-1-cs-32", [False, True], "B"), ("cse-2007-cs-64", [False, True], "C"), ("cse-2014-3-cs-29", [True, False], "A"), ("cse-2009-cs-43", [False, True, True, False], "B")):
+        read = printed_schedules(qid)
+        assert [bool(orders(s)) for s in read] == yes, qid
+        key(qid, answer)
+    assert orders(printed_schedules("cse-2014-3-cs-29")[0]) == ["231"] and split(printed_schedules("cse-2014-3-cs-29")[1])
+    s = table("it-2004-it-77", r"(Read|Write)\((\w)\)")
+    assert len(s) == 8 and split(s) and not orders(s) and not view_orders(s)
+    key("it-2004-it-77", "D")
+    s = table("cse-2003-cs-87", r"([RW])\((D\d)\)")
+    assert len(s) == 13 and not orders(s) and firsts(s, "1", "2") == {"D1": {"1"}, "D2": {"2"}}
+    key("cse-2003-cs-87", "D")
+    s = table("cse-1999-a-31", r"(Read|Write) (\w)")
+    assert len(s) == 8 and not orders(s) and not view_orders(s) and firsts(s, "1", "2") == {"A": {"1"}, "B": {"2"}}
+    assert BANK["cse-1999-a-31"]["answer"] == ["D"]
+
+
+@proves("trick-strike", "trick-start", "ex-chain", "ex-free", "ex-four", "cse-2022-cs-29", "cse-2016-2-cs-22", "cse-2010-cs-42")
+def which_order():
+    """Every equivalent order keeps each arrow, and starts with a transaction that no arrow enters."""
+    for s in some(200):
+        edges = {(s[i][0], s[j][0]) for i, j in conflicts(s)}
+        free = set(names(s)) - {b for _, b in edges}
+        good = orders(s)
+        assert all(o.index(a) < o.index(b) for o in good for a, b in edges)
+        assert not good or {o[0] for o in good} == free
+        assert good == (["".join(o) for o in itertools.permutations(names(s)) if all(o.index(a) < o.index(b) for a, b in edges)])
+    for fig, right in (("ex-chain", ["312"]), ("ex-free", ["123", "132", "312"]), ("ex-four", ["1243", "1423"])):
+        assert orders(parse(FIGS[fig]["cases"][0]["schedule"])) == right, fig
+    s = parse(BANK["cse-2022-cs-29"]["text"].split("S:")[1])
+    assert len(s) == 8
+    order = lambda t: "".join(re.findall(r"T_?(\d)", t))  # noqa: E731
+    pick("cse-2022-cs-29", {o: order(t) in orders(s) for o, t in options("cse-2022-cs-29").items()})
+    left = [o for o, t in options("cse-2022-cs-29").items() if order(t).index("3") < order(t).index("4") and order(t).index("1") < order(t).index("3")]
+    assert left == ["A"]
+    key("cse-2016-2-cs-22", "A")
+    assert BANK["cse-2016-2-cs-22"]["options"][0]["t"] == "Topological order"
+    s = table("cse-2010-cs-42", r"(Read|Write)\((\w)\)")
+    assert len(s) == 8
+    pick("cse-2010-cs-42", {o: order(t) in orders(s) for o, t in options("cse-2010-cs-42").items()})
+    assert [o for o, t in options("cse-2010-cs-42").items() if order(t)[0] == "1"] == ["A"]
+
+
+@proves("trick-ends", "ex-apart", "ex-writers", "ex-ends", "cse-2012-cs-27")
+def every_mix():
+    """When both first steps conflict with the other last step, only the two serial runs are right."""
+    seen = 0
+    for _ in range(400):
+        a, b = (tuple((t, rnd.choice("rw"), rnd.choice("XY")) for _ in range(rnd.randint(1, 3))) for t in "12")
+        if conflict(a[0], b[-1]) and conflict(b[0], a[-1]):
+            seen += 1
+            assert all(is_serial(m) for m in mixes(a, b) if orders(m))
+    assert seen > 30
+    count = lambda a, b: (sum(bool(orders(m)) for m in mixes(parse(a), parse(b))), len(list(mixes(parse(a), parse(b)))))  # noqa: E731
+    assert count(*FIGS["ex-apart"]["programs"]) == (6, 6) and count(*FIGS["ex-writers"]["programs"]) == (4, 6)
+    assert count("r1(A) r1(B) w1(B)", "r2(B) w2(A)") == (2, 10)
+    says("cse-2012-cs-27", "read (p);\n    read (q)", "read (q);\n    read (p)")
+    a, b = parse("r1(P) r1(Q) w1(Q)"), parse("r2(Q) r2(P) w2(P)")
+    assert not any(orders(m) for m in mixes(a, b) if not is_serial(m))
+    key("cse-2012-cs-27", "B")
 
 
 if __name__ == "__main__":

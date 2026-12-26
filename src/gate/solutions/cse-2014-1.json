@@ -2299,7 +2299,8 @@
           }
         ],
         "edges": []
-      }
+      },
+      "shortcut": "One item only: find a foreign write between two steps of one transaction. A: $w_1$ between $r_2$ and $w_2$. B and C: $w_2$ between $r_1$ and $w_1$. In D nothing is split.\n\n- **Works when:** all steps are on one item.\n- **Fails when:** there are several items. A schedule without such a place can still have a circle across two items."
     },
     "cse-2014-1-cs-30": {
       "approach": "S1: with two attributes every non-trivial FD has a key on its left. S2: a cover must be equivalent to the original set — test whether it still implies $AB\\to E$.",

@@ -5516,7 +5516,7 @@
           "reason": "T2 is first on X but W1(Y) precedes W2(Y): edges both ways. Note the COMMIT positions are irrelevant to conflict serializability."
         }
       ],
-      "shortcut": "With two transactions, look only at \"who touches each item first\". T2 must be first on both X and Y (it writes both), and T1 must not read or write X before W2(X). Only (B) starts with W2(X) and has W2(Y) before W1(Y).",
+      "shortcut": "Look for a foreign write between two steps on $X$. In A and C, $W_2(X)$ stands between the two reads of $T_1$: out. In B and D $T_2$ is first on $X$. In D $T_1$ is first on $Y$: out. B is left.\n\n- **Works when:** one transaction touches the same item twice.\n- **Fails when:** you find no such place. That is no proof of a yes: D has none on $X$, and its circle runs over two items.",
       "pitfalls": [
         "Treating the two R1(X) operations as non-conflicting with W2(X) — a read conflicts with a write by another transaction.",
         "Letting COMMIT positions decide; conflict serializability ignores commits (they matter for recoverability, not for the precedence graph).",

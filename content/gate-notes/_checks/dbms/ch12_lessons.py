@@ -1,7 +1,7 @@
 """Chapter 12: what the lessons and figures say, worked out from the definitions (_lib_schedule.py and _lib_run.py)."""
 from _figs12 import FIGS
 from _lib_run import run, serial_ends
-from _lib_schedule import conflicts, orders, parse, reach
+from _lib_schedule import conflicts, is_serial, mixes, orders, parse, reach
 
 FIGS.check()
 
@@ -40,6 +40,18 @@ assert len(conflicts(parse("r1(X) w2(X) r2(Y) w1(X) w1(Y)"))) == 3
 assert parse("r2(X) w1(Y) r1(X) w2(Y)") in reach(parse("w1(Y) r2(X) w2(Y) r1(X)"))
 w = FIGS["walk"]
 assert orders(parse(w["schedule"])) == ["12"]
+
+
+# ── conflict-serializability ────────────────────────────────────────────────
+assert orders(parse(FIGS["undo"]["schedule"])) == ["12"]
+assert [orders(parse(c["schedule"])) for c in FIGS["arrow"]["cases"]] == [["12"], []]
+assert [orders(parse(c["schedule"])) for c in FIGS["graph"]["cases"]] == [[], ["123"]]
+assert [orders(parse(c["schedule"])) for c in FIGS["order"]["cases"]] == [["231"], ["213", "231"]]
+assert orders(parse("r1(A) w2(A) r2(B) w3(B) r1(C) w3(C)")) == ["123"]
+assert orders(parse("w1(X) r3(X) w2(Y) r3(Y)")) == ["123", "213"]
+assert orders(parse(FIGS["try"]["schedule"])) == ["213"]
+one, two = map(parse, FIGS["mixes"]["programs"])
+assert [is_serial(m) for m in mixes(one, two) if orders(m)] == [True, True] and len(list(mixes(one, two))) == 6
 
 
 print("chapter 12: figures and open examples agree with the definitions")

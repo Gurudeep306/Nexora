@@ -4771,7 +4771,8 @@
         ],
         "edges": [],
         "caption": "Precedence graph of S"
-      }
+      },
+      "shortcut": "Forget the calculations. On $A$, Write(A) of $T_2$ stands between Read(A) and Write(A) of $T_1$. That is a circle at once, so neither order fits.\n\n- **Works when:** a foreign write stands between two steps on one item.\n- **Fails when:** the question asks for **view** serializability. Then a third transaction that writes last could still save such a schedule."
     },
     "it-2004-it-78": {
       "approach": "A foreign-key column may be NULL (unless declared NOT NULL); a primary-key column may never be NULL.",

@@ -2382,7 +2382,8 @@
       "pitfalls": [
         "Testing a single interleaving only — the argument must hold for all non-serial ones."
       ],
-      "verification": "Serial T1;T2 gives (P,Q) = (0,1); T2;T1 gives (1,0). Interleaving R1(P) R2(Q) … gives (1,1), matching neither serial result."
+      "verification": "Serial T1;T2 gives (P,Q) = (0,1); T2;T1 gives (1,0). Interleaving R1(P) R2(Q) … gives (1,1), matching neither serial result.",
+      "shortcut": "Compare the ends of the programs. read(P) is first in $T_1$ and write(P) last in $T_2$; read(Q) is first in $T_2$ and write(Q) last in $T_1$. Both pairs conflict, so every mixed run has a circle.\n\n- **Works when:** the first step of each conflicts with the last step of the other.\n- **Fails when:** one of the pairs does not conflict. Then some mixed runs can be right, and you have to look at them."
     },
     "cse-2012-cs-28": {
       "approach": "Apply bisection directly: evaluate f at successive midpoints and stop when f(mid) = 0.",

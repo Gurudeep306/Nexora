@@ -2571,7 +2571,8 @@
           "reason": "S2 is conflict serializable (≡ T2 T1)."
         }
       ],
-      "verification": "Serial T2 T1 keeps every conflicting pair of S2 in the same order: w2(y) < r1(y) and r2(x) < w1(x) ✓."
+      "verification": "Serial T2 T1 keeps every conflicting pair of S2 in the same order: w2(y) < r1(y) and r2(x) < w1(x) ✓.",
+      "shortcut": "Two transactions: who is first on each item? $S_1$: on $y$ it is $T_1$, on $x$ it is $T_2$. Circle. $S_2$: on both it is $T_2$. Right.\n\n- **Works when:** only two transactions take part.\n- **Fails when:** there are three. Each two can agree, and the circle still runs through all of them."
     },
     "cse-2021-1-cs-33": {
       "approach": "Join the fragments step by step; each join is lossless when the common attributes are a key (via the FDs) of one side. A fragment sharing no attributes with the rest makes the decomposition lossy.",

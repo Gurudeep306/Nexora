@@ -2207,7 +2207,8 @@
       "pitfalls": [
         "Missing the read-write conflict $R_1(y)$ / $W_3(y)$ (any pair with at least one write counts)."
       ],
-      "verification": "Matches the official key A."
+      "verification": "Matches the official key A.",
+      "shortcut": "$W_3(y)$ stands before $R_4(y)$: strike B and C, where $T_4$ comes before $T_3$. $W_1(y)$ stands before $W_3(y)$: strike D. A is left after two conflicts.\n\n- **Works when:** exactly one option is right.\n- **Fails when:** “none of these” is offered. Then check the option that is left against every conflict."
     },
     "cse-2022-cs-30": {
       "approach": "Concept tested: **naming blocks by their job**. An address field must switch on one word of a memory: number in, one-hot out, a decoder. A mode bit that chooses between two words is the select of a multiplexer.",

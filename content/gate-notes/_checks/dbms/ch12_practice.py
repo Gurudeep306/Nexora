@@ -1,8 +1,9 @@
 """The answers of chapter 12's own practice questions, worked out from the words of each question."""
 import itertools
+import re
 
 from _lib_run import run, serial_ends
-from _lib_schedule import cascadeless, conflict, conflicts, parse, reach, reads_from
+from _lib_schedule import cascadeless, conflict, conflicts, mixes, orders, parse, reach, reads_from
 from _practice import BANK, all_answered, answer, choices
 
 # ── acid ────────────────────────────────────────────────────────────────────
@@ -71,5 +72,17 @@ while goal not in todo:
     far += 1
 answer("nx-dbms-12-03-q04", far)
 answer("nx-dbms-12-03-q05", choices(A=True, B=False, C=True, D=False))
+
+# ── conflict-serializability ────────────────────────────────────────────────
+step = lambda t: parse(t.replace("_", ""))  # noqa: E731
+good = [o["l"] for o in BANK["nx-dbms-12-04-q01"]["options"] if orders(step(o["t"]))]
+assert len(good) == 1
+answer("nx-dbms-12-04-q01", good[0])
+s = parse("r1(X) w2(X) r3(X) w3(Y) r4(Y) w1(Z) r4(Z)")
+answer("nx-dbms-12-04-q02", len({(s[i][0], s[j][0]) for i, j in conflicts(s)}))
+fit = orders(parse("w1(X) r2(X) r3(X) w3(Y) r4(Y)"))
+answer("nx-dbms-12-04-q03", [o["l"] for o in BANK["nx-dbms-12-04-q03"]["options"] if "".join(re.findall(r"\d", o["t"])) in fit])
+answer("nx-dbms-12-04-q04", len(orders(parse("r1(X) w3(X) r2(Y) w3(Y) r4(Z)"))))
+answer("nx-dbms-12-04-q05", sum(bool(orders(m)) for m in mixes(parse("r1(X) w1(Y)"), parse("r2(X) w2(Y)"))))
 
 all_answered("nx-dbms-12-")
