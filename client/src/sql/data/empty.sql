@@ -1,0 +1,2 @@
+-- Empty database
+-- No tables yet: the statements make their own.

@@ -9,6 +9,7 @@ import type { Rows } from '../lens/trace.ts'
 import type { Problem, Verdict } from '../judge.ts'
 import { ErrorBox, RowTable } from './Results.tsx'
 import { SqlPad } from './SqlPad.tsx'
+import { SqlText } from './SqlText.tsx'
 
 /** N is what the page draws a text with: nodes of a lesson, or a plain string. */
 export interface SolveProblem<N> extends Omit<Problem, 'solutions' | 'wrong'> {
@@ -80,7 +81,7 @@ export function SolveCard<N>({ p, draw, onTried, solved }: { p: SolveProblem<N>;
           {p.solutions.map((s, i) => (
             <div key={i}>
               {(s.name || p.solutions.length > 1) && <p className="sv-way">{s.name ?? `Way ${i + 1}`}</p>}
-              <pre className="notes-pre" tabIndex={0}><code>{s.sql}</code></pre>
+              <SqlText sql={s.sql} />
               {s.note !== undefined && draw(s.note)}
             </div>
           ))}

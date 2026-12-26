@@ -8,8 +8,9 @@ import { useEffect, useRef } from 'react'
 import { autocompletion, closeBrackets, closeBracketsKeymap, completionKeymap } from '@codemirror/autocomplete'
 import { defaultKeymap, history, historyKeymap, toggleComment } from '@codemirror/commands'
 import { PostgreSQL, sql, SQLDialect } from '@codemirror/lang-sql'
-import { bracketMatching, indentOnInput } from '@codemirror/language'
+import { bracketMatching, HighlightStyle, indentOnInput, syntaxHighlighting } from '@codemirror/language'
 import { Compartment, EditorState, Prec, StateEffect, StateField } from '@codemirror/state'
+import { tags } from '@lezer/highlight'
 import { Decoration, drawSelection, EditorView, keymap, lineNumbers, placeholder, type DecorationSet } from '@codemirror/view'
 import { useTheme } from '@/context/ThemeContext'
 import { codemirrorInk } from '@/theme/codemirrorInk'
@@ -17,6 +18,12 @@ import type { TableInfo } from '../lab.ts'
 import { KEYWORDS } from '../lens/keywords.ts'
 
 const dialect = SQLDialect.define({ ...PostgreSQL.spec, keywords: [...KEYWORDS].join(' ') })
+
+/** The colours of the statements in the lessons and drawings (.sq-code). */
+const COLOURS = HighlightStyle.define([
+  { tag: tags.keyword, color: 'var(--text)', fontWeight: '700' },
+  { tag: [tags.string, tags.number, tags.bool, tags.null], color: 'var(--hue-jade-11)' },
+])
 
 const setBad = StateEffect.define<[from: number, to: number] | null>()
 const bad = StateField.define<DecorationSet>({
@@ -73,6 +80,7 @@ export function SqlEditor({ start, label, tables, onChange, onRun, onFocus, hand
           drawSelection(),
           indentOnInput(),
           bracketMatching(),
+          Prec.highest(syntaxHighlighting(COLOURS)),
           closeBrackets(),
           autocompletion({ activateOnTyping: true, icons: false }),
           keymap.of([...closeBracketsKeymap, ...defaultKeymap, ...historyKeymap, ...completionKeymap]),

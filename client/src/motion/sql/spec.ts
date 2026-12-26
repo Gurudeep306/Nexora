@@ -6,10 +6,13 @@ import { viewProblems } from '../compiler/spec.ts'
 import type { View, Views } from '../compiler/view.ts'
 import { PHONE, PHONE_WIDE, runProblems } from '../network/spec.ts'
 import type { SqlFigureSpec } from './view.ts'
+import { views as change } from './views/change.ts'
+import { views as compare } from './views/compare.ts'
 import { views as lens } from './views/lens.ts'
+import { views as story } from './views/story.ts'
 
 /** One file per topic; SqlFigure.tsx loads only the one a figure needs. */
-export const MODULES: Record<string, Views> = { lens }
+export const MODULES: Record<string, Views> = { change, compare, lens, story }
 export const viewOf = (name: string): View | undefined => {
   const [file, v] = String(name).split('/')
   return Object.hasOwn(MODULES, file) && Object.hasOwn(MODULES[file], v ?? '') ? MODULES[file][v] : undefined

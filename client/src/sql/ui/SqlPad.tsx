@@ -33,8 +33,8 @@ export interface SqlPadProps {
   verdict?: (v: Verdict) => React.ReactNode
   /** Keeps what was written on this device. */
   keep?: string
-  /** Run `start` as soon as the pad opens: the reader asked for it. */
-  runNow?: boolean
+  /** What `start` gives, when that is known already: then nothing has to load before the reader writes. */
+  known?: Ran
 }
 
 const read = (k?: string) => {
@@ -45,14 +45,14 @@ const read = (k?: string) => {
   }
 }
 
-export function SqlPad({ db, setup, start = '', label = 'Your SQL', problem, onVerdict, verdict, keep, runNow }: SqlPadProps) {
+export function SqlPad({ db, setup, start = '', label = 'Your SQL', problem, onVerdict, verdict, keep, known }: SqlPadProps) {
   const [set, setSet] = useState<Dataset>()
   const [tables, setTables] = useState<TableInfo[]>()
   const [open, setOpen] = useState<string>()
   const [peek, setPeek] = useState<Ran>()
   const [busy, setBusy] = useState<string>()
   const [slow, setSlow] = useState(false)
-  const [show, setShow] = useState<Show>()
+  const [show, setShow] = useState<Show | undefined>(known && { k: 'ran', ran: known })
   const [changed, setChanged] = useState(false)
   const editor = useRef<SqlEditorHandle | null>(null)
   const key = keep && `nexora:sql:${keep}`
@@ -129,16 +129,8 @@ export function SqlPad({ db, setup, start = '', label = 'Your SQL', problem, onV
     if (bench && !tables) void bench.tables().then(setTables, (e: Error) => setShow({ k: 'say', text: e.message }))
   }, [bench, tables])
 
-  const asked = useRef(false)
-  useEffect(() => {
-    if (!runNow || !bench || asked.current) return
-    asked.current = true
-    list()
-    run()
-  }, [runNow, bench, list, run])
-
   const info = tables?.find((t) => t.name === open)
-  const names = tables?.map((t) => t.name) ?? (set ? [...set.sql.matchAll(/CREATE TABLE (\w+)/g)].map((m) => m[1]) : [])
+  const names = tables?.map((t) => t.name) ?? (set ? [...`${set.sql}\n${setup ?? ''}`.matchAll(/CREATE TABLE (\w+)/gi)].map((m) => m[1]) : [])
   const mac = typeof navigator !== 'undefined' && /Mac|iP(hone|ad)/.test(navigator.platform)
   return (
     <div className="sp" data-busy={busy || undefined}>

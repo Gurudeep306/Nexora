@@ -163,6 +163,8 @@ export function lens(t: Trace, o: LensOptions = {}) {
         s.rows.forEach((r, i) => { if (c >= 0 && now.rows[i].cells[c] === null && r[s.source] >= 0) now.rows[i].cells[c] = src.rows[r[s.source]][src.cols.indexOf(m)] })
       }
       const m = was.cols.length
+      // The lines have been drawn: the columns of the condition may go where there is no room.
+      past(s.at)
       const joined = table('w', now, undefined, srcs.map((x) => x.name).join(' + '), (r) => reaches(r.id.split('-').map(Number)))
       const parts = new Map(s.rows.map((r) => [r.join('-'), r]))
       joined.rows = joined.rows.map((r) => {

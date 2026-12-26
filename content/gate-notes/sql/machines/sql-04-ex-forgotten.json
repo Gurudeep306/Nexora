@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "With the bridge, and without it",
+  "hint": "Zoya belongs to no department, and still stands in the second answer.",
+  "data": {
+    "db": "college",
+    "names": [
+      "With the bridge",
+      "Without it"
+    ],
+    "asks": {
+      "a": "SELECT s.name\nFROM student s, department d\nWHERE s.dept_id = d.dept_id\n  AND d.building = 'Block A'\n  AND s.cgpa > 8.5",
+      "b": "SELECT s.name\nFROM student s, department d\nWHERE d.building = 'Block A'\n  AND s.cgpa > 8.5"
+    },
+    "lit": [
+      [
+        "s.dept_id = d.dept_id"
+      ],
+      [
+        "d.building = 'Block A'"
+      ]
+    ],
+    "say": [
+      "The bridge first keeps each student beside the own department. Then the filters choose.",
+      "Every good student is paired with the one department in Block A, whether they belong to it or not.",
+      "One name too many, and no error. A wrong join often looks like a right answer."
+    ]
+  }
+}

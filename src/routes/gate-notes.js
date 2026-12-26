@@ -155,7 +155,7 @@ function view(doc) {
         prerequisites: l.prerequisites,
         pyq_topics: l.pyq_topics,
         pyqCount: (l.pyqLinks || l.pyqs).length,
-        practiceCount: l.practice.length,
+        practiceCount: l.practice.length + (l.solves?.length ?? 0),
       };
     }),
   }));
@@ -185,6 +185,7 @@ function view(doc) {
       lesson: l,
       chapter: { id: ch.id, n: ch.n, title: ch.title },
       practice: Object.fromEntries(l.practice.map((q) => [q, doc.practice[q]]).filter(([, q]) => q)),
+      ...(l.solves ? { solves: Object.fromEntries(l.solves.map((q) => [q, doc.solves?.[q]]).filter(([, q]) => q)) } : {}),
       viz: Object.fromEntries(l.viz.map((v) => [v, doc.viz[v]]).filter(([, v]) => v)),
       ...(l.machines ? { machines: Object.fromEntries(l.machines.map((v) => [v, doc.machines?.[v]]).filter(([, v]) => v)) } : {}),
       ...(l.strings ? { strings: Object.fromEntries(l.strings.map((v) => [v, doc.strings?.[v]]).filter(([, v]) => v)) } : {}),
@@ -501,7 +502,7 @@ function createGateNotesRouter() {
     if (b.scrollPct !== undefined && (typeof b.scrollPct !== "number" || !Number.isFinite(b.scrollPct) || b.scrollPct < 0 || b.scrollPct > 100)) {
       return fail(res, 400, "scrollPct must be 0–100");
     }
-    const checkIds = Object.keys(lesson.practice || {});
+    const checkIds = [...Object.keys(lesson.practice || {}), ...Object.keys(lesson.solves || {})];
     if (b.checked !== undefined && (typeof b.checked !== "string" || !checkIds.includes(b.checked))) {
       return fail(res, 400, "checked must be one of this lesson's check questions");
     }

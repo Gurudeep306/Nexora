@@ -97,6 +97,12 @@ const BLOCKS = {
   pattern: { attrs: { spec: "ref" }, required: ["spec"], leaf: true },
   // Regular expression and linear grammar figures (client/src/motion/regex).
   regex: { attrs: { spec: "ref" }, required: ["spec"], leaf: true },
+  // A query with what PostgreSQL answers to it, and an editor that opens in place (scripts/gate-notes/sql.mjs).
+  // It holds a ```sql fence, after a ```setup fence when the tables need a change first.
+  // guess="…" asks the reader before the answer is shown.
+  sql: { attrs: { db: "ref", title: "text", expect: ["error"], guess: "text" }, required: ["db"] },
+  // A problem whose answer is run and checked, from the chapter's problems.json.
+  solve: { attrs: { id: "ref", view: ["full", "row"] }, required: ["id"], leaf: true },
   // Interactive Live Labs (client/src/gate/notes/labs): :::lab{#id lab="gate-bench" tab="bench"}.
   // tab must be one of that lab's tabs (LAB_TABS); the check is in Compiler.directive.
   lab: { attrs: { lab: LABS, tab: "text", title: "text" }, required: ["lab"], leaf: true },
@@ -270,6 +276,8 @@ class Compiler {
     this.practice = [];
     this.viz = [];
     this.machines = [];
+    this.queries = [];
+    this.solves = [];
     this.sheets = [];
     this.trickNodes = [];
     this.strings = [];
@@ -580,6 +588,15 @@ class Compiler {
     }
 
     const node = { t: "block", name, id, depth, attrs, ...(label ? { label } : {}), c, line };
+    if (name === "sql") {
+      const setup = c.length === 2 && c[0].t === "pre" && c[0].lang === "setup" ? c.shift().v : undefined;
+      if (c.length !== 1 || c[0].t !== "pre" || c[0].lang !== "sql") this.err(n, ":::sql holds one ```sql fence (a ```setup fence may come before it) and nothing else");
+      else {
+        Object.assign(node, { c: [], sql: c[0].v, ...(setup ? { setup } : {}) });
+        this.queries.push({ node, line });
+      }
+    }
+    if (name === "solve" && attrs.id) this.solves.push({ id: attrs.id, line });
     // A step's reason is written in an attribute; its maths, code and bold are compiled like any other line.
     if (name === "step" && attrs.why && this.parse && /[$`*_\\]/.test(attrs.why)) {
       // A reason such as "* is the strongest" starts with an operator, not with a list.
@@ -733,6 +750,70 @@ function compilePractice(file, raw, list, ctx) {
   return out;
 }
 
+/* ── SQL problems ────────────────────────────────────────────────────── */
+
+const PROBLEM_KEYS = new Set(["id", "title", "level", "db", "setup", "ask", "start", "hints", "solutions", "wrong", "cases", "ordered", "probe", "uses", "avoid", "tags"]);
+
+/** The problems of a chapter. Their queries are run, and checked against each other, by scripts/gate-notes/sql.mjs. */
+function compileProblems(file, raw, list, ctx) {
+  const { report, katex, subject, chapterNum } = ctx;
+  if (!Array.isArray(list)) {
+    report.error(file, 1, "problems.json must be a list of problems");
+    return [];
+  }
+  const out = [];
+  const seen = new Set();
+  list.forEach((p, i) => {
+    const line = isObj(p) && typeof p.id === "string" ? lineOf(raw, new RegExp(`"id"\\s*:\\s*"${p.id}"`)) : 1;
+    let good = true;
+    const err = (msg) => {
+      good = false;
+      report.error(file, line, `${isObj(p) && p.id ? p.id : `problem ${i + 1}`}: ${msg}`);
+    };
+    if (!isObj(p)) return err("must be an object");
+    for (const k of Object.keys(p)) if (!PROBLEM_KEYS.has(k)) err(`unknown field "${k}"`);
+    const m = new RegExp(`^nx-${subject}-(\\d{2})-(\\d{2})-s(\\d{2})$`).exec(p.id || "");
+    if (!m || m[1] !== chapterNum) return err(`id must look like nx-${subject}-${chapterNum}-<lesson NN>-s<NN>`);
+    if (seen.has(p.id)) err("duplicate id");
+    seen.add(p.id);
+    const md = (s, what) => {
+      const c = new Compiler({ file, src: s, report: { error: (_f, _l, msg) => err(`${what}: ${msg}`), warn() {} }, katex, allowBlocks: false });
+      return c.blocksOf(ctx.parse(s).children);
+    };
+    const all = (v, what, min, check) => {
+      if (!Array.isArray(v) || v.length < min || !v.every(check)) err(`${what} must be a list of at least ${min}, each complete`);
+      return Array.isArray(v) ? v.filter(check) : [];
+    };
+    if (!isStr(p.title, 80)) err("title is required (≤ 80 characters)");
+    if (!["easy", "medium", "hard"].includes(p.level)) err("level must be easy | medium | hard");
+    if (!isStr(p.db, 40)) err("db is required (a file of client/src/sql/data)");
+    if (!isStr(p.ask, 2000)) err("ask is required");
+    const hints = all(p.hints, "hints", 1, (h) => isStr(h, 600));
+    const solutions = all(p.solutions, "solutions ({ sql, name?, note? })", 1, (s) => isObj(s) && isStr(s.sql, 4000));
+    const wrong = all(p.wrong, "wrong ({ sql, why }: answers people really give)", 1, (w) => isObj(w) && isStr(w.sql, 4000) && isStr(w.why, 800));
+    const cases = all(p.cases, "cases ({ name, sql }: tables on which a careless answer fails)", 1, (c) => isObj(c) && isStr(c.name, 120) && isStr(c.sql, 6000));
+    for (const k of ["uses", "avoid", "tags"]) if (p[k] !== undefined && !strList(p[k], 8, 40)) err(`${k} must be a list of words`);
+    if (!good) return;
+    const { ask, title, level, db, setup, start, ordered, probe, uses, avoid, tags, id } = p;
+    const compiled = {
+      id, title, level, db, setup, start, ordered, probe, uses, avoid, tags,
+      ask: md(ask, "ask"),
+      hints: hints.map((h, k) => md(h, `hints[${k}]`)),
+      solutions: solutions.map((s, k) => ({ name: s.name, sql: s.sql, ...(s.note ? { note: md(s.note, `solutions[${k}].note`) } : {}) })),
+      wrong: wrong.map((w, k) => ({ sql: w.sql, why: md(w.why, `wrong[${k}].why`) })),
+      cases: cases.map(({ name, sql }) => ({ name, sql })),
+    };
+    out.push({ id, lessonNum: m[2], line, compiled });
+    ctx.later.push({
+      kind: "problem",
+      q: { db, setup, ordered, probe, uses, avoid, solutions: compiled.solutions.map(({ sql }) => ({ sql })), wrong: wrong.map(({ sql }) => ({ sql })), cases: compiled.cases },
+      put: (expected) => void (compiled.expected = expected),
+      fail: (msg) => report.error(file, line, `${id}: ${msg}`),
+    });
+  });
+  return out;
+}
+
 /* ── The build ───────────────────────────────────────────────────────── */
 
 async function loadTools() {
@@ -828,17 +909,20 @@ async function build(opts = {}) {
   const bank = loadBank(o.questions);
 
   const subjects = [];
+  const later = []; // SQL to be answered by PostgreSQL, all together
   for (const ent of listDir(o.content)) {
     if (!ent.isDirectory() || ent.name.startsWith("_") || ent.name.startsWith(".")) continue;
-    const s = loadSubject(path.join(o.content, ent.name), ent.name, { ...tools, report, bank, drafts: o.drafts });
+    const s = loadSubject(path.join(o.content, ent.name), ent.name, { ...tools, report, bank, drafts: o.drafts, later });
     if (s) subjects.push(s);
   }
+  if (later.length) await (await import(pathToFileURL(path.join(__dirname, "gate-notes", "sql.mjs")).href)).run(later);
 
   // Every lesson of every subject, for links and prerequisites.
   const lessonIndex = new Map(); // "subject/lesson" → lesson
   for (const s of subjects) for (const l of s.lessons) lessonIndex.set(`${s.id}/${l.fm.id}`, l);
   const practiceIndex = new Map(); // question id → { subject, q }
   for (const s of subjects) for (const q of s.practice) practiceIndex.set(q.id, { subject: s, q });
+  const solveIndex = new Map(subjects.flatMap((s) => s.problems.map((p) => [p.id, s])));
 
   const resolveLesson = (ref, fromSubject) => {
     const [a, b] = String(ref).split("/");
@@ -889,6 +973,7 @@ async function build(opts = {}) {
       // Embeds.
       for (const p of c.pyqs) if (!bank.ids.has(p.id)) report.error(file, p.line, `:::pyq id "${p.id}" is not in src/gate/questions.json`);
       for (const p of c.practice) if (!practiceIndex.has(p.id)) report.error(file, p.line, `:::practice id "${p.id}" is not in any practice.json`);
+      for (const p of c.solves) if (solveIndex.get(p.id) !== s) report.error(file, p.line, `:::solve id "${p.id}" is not in a problems.json of ${s.id}`);
       for (const v of c.viz) {
         if (!s.viz.has(v.spec)) {
           report.error(file, v.line, `:::viz spec "${v.spec}" — no file content/gate-notes/${s.id}/viz/${v.spec}.json`);
@@ -1067,6 +1152,7 @@ async function build(opts = {}) {
         pyqLinks: l.pyqLinks || [],
         pyqs: [...new Set(l.c.pyqs.map((p) => p.id))],
         practice: [...new Set(l.c.practice.map((p) => p.id))],
+        ...(l.c.solves.length ? { solves: [...new Set(l.c.solves.map((p) => p.id))] } : {}),
         viz: [...new Set(l.c.viz.map((v) => v.spec))],
         ...(l.c.regex.length ? { regex: [...new Set(l.c.regex.map((v) => v.spec))] } : {}),
         ...(l.c.machines.length ? { machines: [...new Set(l.c.machines.map((v) => v.spec))] } : {}),
@@ -1108,6 +1194,7 @@ async function build(opts = {}) {
       })),
       lessons,
       practice,
+      ...(s.problems.length ? { solves: Object.fromEntries(s.problems.map((p) => [p.id, p.compiled])) } : {}),
       viz,
       ...(Object.keys(regex).length ? { regex } : {}),
       ...(Object.keys(machines).length ? { machines } : {}),
@@ -1195,7 +1282,7 @@ function loadSubject(dir, id, ctx) {
   // Which bank PYQs this subject must teach: explicit, else the bank subject with the same id.
   const pyqScope = Array.isArray(m.pyq_scope) ? m.pyq_scope : ctx.bank.subjects.has(id) ? [id] : [];
 
-  const subject = { id, dir, meta, pyqScope, chapters: [], lessons: [], practice: [], pyqMap: [], viz: new Map(), vizUsed: new Set(), machines: new Map(), machinesUsed: new Set(), strings: new Map(), stringsUsed: new Set(), patterns: new Map(), patternsUsed: new Set(), regex: new Map(), regexUsed: new Set() };
+  const subject = { id, dir, meta, pyqScope, chapters: [], lessons: [], practice: [], problems: [], pyqMap: [], viz: new Map(), vizUsed: new Set(), machines: new Map(), machinesUsed: new Set(), strings: new Map(), stringsUsed: new Set(), patterns: new Map(), patternsUsed: new Set(), regex: new Map(), regexUsed: new Set() };
 
   // Viz specs.
   for (const ent of listDir(path.join(dir, "viz"))) {
@@ -1228,6 +1315,22 @@ function loadSubject(dir, id, ctx) {
     }
     const j = readJson(file, report);
     if (!j) continue;
+    // The queries of an SQL figure are answered first; then it is checked like any other.
+    if (j.value?.kind === "sql" && isObj(j.value.data)) {
+      const { trace, got, states, ...asked } = j.value.data;
+      const { db, setup, sql, asks, script, watch } = asked;
+      subject.machines.set(mm[1], j.value);
+      ctx.later.push({
+        kind: "figure",
+        q: { db, setup, sql, asks, script, watch },
+        put: (a) => {
+          j.value.data = { ...asked, ...a };
+          for (const p of ctx.figureProblems(j.value)) report.error(file, 1, `machine: ${p}`);
+        },
+        fail: (msg) => report.error(file, 1, `machine: ${msg}`),
+      });
+      continue;
+    }
     const problems = ctx.figureProblems(j.value);
     for (const p of problems) report.error(file, 1, `machine: ${p}`);
     if (!problems.length) subject.machines.set(mm[1], j.value);
@@ -1343,9 +1446,14 @@ function loadSubject(dir, id, ctx) {
         }
         continue;
       }
+      if (f.name === "problems.json") {
+        const j = readJson(file, report);
+        if (j) subject.problems.push(...compileProblems(file, j.raw, j.value, { ...ctx, subject: id, chapterNum: cm[1] }).map((p) => ({ ...p, file, chapterNum: cm[1] })));
+        continue;
+      }
       const lm = /^(\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)\.md$/.exec(f.name);
       if (!f.isFile() || !lm) {
-        report.error(file, 1, "chapters hold NN-lesson-slug.md lessons, practice.json, pyq-map.json and _meta.json only");
+        report.error(file, 1, "chapters hold NN-lesson-slug.md lessons, practice.json, problems.json, pyq-map.json and _meta.json only");
         continue;
       }
       const lesson = loadLesson(file, { ...ctx, subject: id, chapter, lessonNum: lm[1], lessonSlug: lm[2] });
@@ -1418,6 +1526,13 @@ function loadLesson(file, ctx) {
   }
   const body = c.blocksOf(tree.children);
   if (!body.length) report.error(file, split.end + 2, "lesson body is empty");
+  for (const { node, line } of c.queries)
+    ctx.later.push({
+      kind: "query",
+      q: { db: node.attrs.db, setup: node.setup, sql: node.sql, expect: node.attrs.expect },
+      put: (ran) => void (node.ran = ran),
+      fail: (msg) => report.error(file, line, `:::sql: ${msg}`),
+    });
   return { file, fm, fmLine, c, body, subject, chapterId: chapter.id, chapterN: chapter.n, chapterNum: chapter.id.slice(0, 2), lessonNum };
 }
 

@@ -67,6 +67,17 @@
 .sv-ok { padding: 10px 12px; border-radius: var(--r-sm); background: color-mix(in oklab, var(--ok) 12%, transparent); font-size: 15px; }
 .sv-no { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; font-size: 15px; }
 
+/* A query in a lesson: the statement, then what PostgreSQL answered, on one card. */
+.sq-code { margin: 0; padding: 12px 16px; border: 0; border-radius: 0; background: none; box-shadow: none; overflow-x: auto; font: 500 14px/1.65 var(--font-code); color: var(--text); white-space: pre; tab-size: 2; }
+.sq-code code { font: inherit; background: none; padding: 0; border: 0; color: inherit; }
+.sq-code .sq-key { font-weight: 700; }
+.sq-code .sq-value { color: var(--hue-jade-11); }
+.sq-code .sq-quiet { color: var(--text-2); }
+.sq-shown { border-block-start: 1px solid var(--hair); padding: 10px 16px 14px; min-width: 0; }
+.sq-guess { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; font-size: 15px; }
+.sq-try { padding-inline: 16px; padding-block: 0 12px; }
+.sv-answer .sq-code { padding: 12px 14px; border-radius: var(--r-sm); background: var(--surface-2); }
+
 /* The figure stands on the card, so its paper is the card's. */
 .sp .nt, .sp .cp { --fig-paper: var(--surface-1); }
 
@@ -79,3 +90,25 @@
   .sql-page > .sp > .sp-peek { grid-column: 1; }
   .sql-page > .sp > .sp-out { grid-column: 2; grid-row: 2 / -1; border-block-start: 1px solid var(--hair); border-inline-start: 1px solid var(--hair); padding: 14px 16px; }
 }
+
+/* In a lesson the reader's own rules for text and tables would win; the card keeps its own. */
+:root[data-ui='ink'] .rf-prose .nb.nb-sql { padding: 0; background: none; }
+:root[data-ui='ink'] .rf-prose .nb.nb-solve { padding: var(--s4) var(--s5); background: var(--surface-2); }
+:root[data-ui='ink'] .rf-prose .sp.sp p { margin: 0; font-size: 14px; line-height: 1.5; font-family: var(--font-ui); }
+:root[data-ui='ink'] .rf-prose .sp.sp p.sp-count { margin-block-start: 6px; color: var(--text-2); }
+:root[data-ui='ink'] .rf-prose .sp.sp p.sq-title { font-weight: 600; font-size: 15px; padding: 12px 16px 0; }
+:root[data-ui='ink'] .rf-prose .sp.sp p.sp-error-m { font: 500 13px/1.5 var(--font-code); }
+:root[data-ui='ink'] .rf-prose .sp-table.sp-table :is(th, td) { padding: 5px 14px 5px 0; box-shadow: none; }
+:root[data-ui='ink'] .rf-prose .sp-table.sp-table tr:not(:last-child) td, :root[data-ui='ink'] .rf-prose .sp-table.sp-table th { border-block-end: 1px solid var(--hair); }
+:root[data-ui='ink'] .rf-prose .sp-table.sp-table tr[data-mark='missing'] td { background: color-mix(in oklab, var(--ok) 12%, transparent); }
+:root[data-ui='ink'] .rf-prose .sp-table.sp-table tr[data-mark='extra'] td { background: color-mix(in oklab, var(--err) 12%, transparent); }
+:root[data-ui='ink'] .rf-prose .sp.sp .cm-tooltip-autocomplete > ul { margin: 0; padding: 0; }
+:root[data-ui='ink'] .rf-prose .sp.sp .cm-tooltip-autocomplete > ul > li { margin: 0; font: 400 13px var(--font-code); }
+:root[data-ui='ink'] .rf-prose .sp-table.sp-table th { font: 500 13px var(--font-code); }
+:root[data-ui='ink'] .rf-prose .sp-table.sp-table .sp-mark { padding-inline-start: 8px; }
+:root[data-ui='ink'] .rf-prose .sv.sv :is(p, ol, h4) { margin: 0; }
+:root[data-ui='ink'] .rf-prose .sv.sv .sv-ask > * + * { margin-block-start: 8px; }
+:root[data-ui='ink'] .rf-prose .sv.sv .sv-meta { font: 400 14px/1.5 var(--font-ui); color: var(--text-2); }
+:root[data-ui='ink'] .rf-prose .sq-code { max-inline-size: 100%; }
+/* Long lines of a query break on a phone, so that nothing of it is out of sight. */
+@container (max-width: 480px) { :root[data-ui='ink'] .rf-prose .sp.sp p.sq-title { padding-inline: 12px; } .sq-code { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; padding-inline: 12px; } .sq-shown { padding-inline: 12px; } .sq-try { padding-inline: 12px; } }
