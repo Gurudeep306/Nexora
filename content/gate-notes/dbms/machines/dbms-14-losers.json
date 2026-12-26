@@ -1,0 +1,21 @@
+{
+  "kind": "database",
+  "view": "recovery/lost",
+  "title": "Your turn: the first pass",
+  "data": {
+    "run": "start T1; T1 P1 5 8; start T2; T2 P2 6 9; flush P1; checkpoint; commit T2; start T3; T3 P4 8 4; T1 P3 1 2",
+    "ask": "The crash comes after the last record. What does the analysis find?",
+    "losers": [
+      "T1",
+      "T1, T3",
+      "T1, T2, T3",
+      "T3"
+    ],
+    "from": [
+      "20",
+      "40",
+      "50",
+      "80"
+    ]
+  }
+}

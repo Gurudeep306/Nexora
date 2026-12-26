@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "recovery/bars",
+  "title": "All kinds at once",
+  "data": {
+    "log": "start T1; start T2; T1 X 5 8; commit T1; start T3; T2 Y 6 9; T3 Z 1 2; commit T3; start T4; T4 X 8 3",
+    "at": 5,
+    "fixed": true
+  }
+}

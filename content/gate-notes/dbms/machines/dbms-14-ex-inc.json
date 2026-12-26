@@ -1,0 +1,53 @@
+{
+  "kind": "database",
+  "view": "recovery/copies",
+  "title": "A copy every night",
+  "data": {
+    "max": 120,
+    "copies": [
+      {
+        "at": 0,
+        "kind": "full"
+      },
+      {
+        "at": 24,
+        "kind": "inc"
+      },
+      {
+        "at": 48,
+        "kind": "inc"
+      },
+      {
+        "at": 72,
+        "kind": "inc"
+      }
+    ],
+    "want": 80,
+    "days": [
+      [
+        0,
+        "Sun"
+      ],
+      [
+        24,
+        "Mon"
+      ],
+      [
+        48,
+        "Tue"
+      ],
+      [
+        72,
+        "Wed"
+      ],
+      [
+        96,
+        "Thu"
+      ],
+      [
+        120,
+        "Fri"
+      ]
+    ]
+  }
+}

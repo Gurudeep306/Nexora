@@ -34,11 +34,11 @@ or used twice.
 | 11 | Query processing | `11-query-processing` | E | 6 | 9 | 7 | 1 |
 | 12 | Transactions and schedules | `12-transactions` | F | 7 | 15 | 30 | 14 |
 | 13 | Concurrency control | `13-concurrency-control` | G | 8 | 15 | 7 | 4 |
-| 14 | Recovery | `14-recovery` | G | 5 | 7 | 3 | 1 |
+| 14 | Recovery | `14-recovery` | G | 5 | 11 | 3 | 1 |
 | 15 | Beyond one relational server | `15-beyond-relational` | E | 4 | 7 | 0 | 0 |
 | 16 | The whole database at work | `16-whole-database` | Base | 1 | 1 | 0 | 0 |
 | 17 | Revision | `17-revision` | Base | 3 | 0 | 0 | 0 |
-| | **Total here** | | | **91** | **182** | **236** | **69** |
+| | **Total here** | | | **91** | **186** | **236** | **69** |
 
 ## Chapter 1: What a database is for
 
@@ -1185,6 +1185,7 @@ The chapters of the SQL course stand here in the list of lessons and open the sa
 | Category | The animation | PYQs |
 |---|---|---|
 | What survives the crash? | Memory goes dark; pages and log on disk stay, and the reader chooses the moment | — |
+| May this page go to the disk now? | A page wants to leave memory; the log's tail goes first, up to the last change of this page | — |
 
 ### dbms-14-02-undo-redo · Undo and redo
 
@@ -1213,6 +1214,7 @@ The chapters of the SQL course stand here in the list of lessons and open the sa
 | Category | The animation | PYQs |
 |---|---|---|
 | Which list does it go in? | Transactions as bars across the checkpoint and the crash; each falls into undo, redo or nothing | `cse-2015-2-cs-46` |
+| How far back must it read? | The checkpoint moves along the log; lists, undo and redo each light up the part they need | — |
 
 ### dbms-14-04-aries · ARIES in three passes
 
@@ -1225,7 +1227,8 @@ The chapters of the SQL course stand here in the list of lessons and open the sa
 
 | Category | The animation | PYQs |
 |---|---|---|
-| What does each pass do? | LSNs on pages and in the log are compared; repeated history is skipped or done, then the losers go | — |
+| Is this change repeated? | LSNs in the log and stamps on pages are compared; repeated history is skipped or done, losers too | — |
+| What does the undo write? | The losers go, largest LSN first; each CLR points to the next change, and a second crash goes on there | — |
 
 ### dbms-14-05-backups · Shadow paging, backups and disk loss
 
@@ -1239,6 +1242,7 @@ The chapters of the SQL course stand here in the list of lessons and open the sa
 | Category | The animation | PYQs |
 |---|---|---|
 | From which copy do we restore? | A full backup, the log after it, and the moment to stop | — |
+| What does one pointer change? | Shadow paging: new pages and a new page table beside the old ones, then the root is switched | — |
 
 ## Chapter 15: Beyond one relational server
 

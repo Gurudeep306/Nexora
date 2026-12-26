@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "recovery/run",
+  "title": "Pages first, commit last",
+  "data": {
+    "start": {
+      "X": 5,
+      "Y": 6
+    },
+    "do": "start T1; T1 X 5 8; T1 Y 6 9; page X; page Y; commit T1",
+    "calm": true
+  }
+}

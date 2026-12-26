@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "recovery/run",
+  "title": "No-steal and no-force",
+  "data": {
+    "start": {
+      "X": 5,
+      "Y": 6
+    },
+    "do": "start T1; start T2; T1 X 5 8; T2 Y 6 9; commit T1",
+    "crash": 5
+  }
+}
