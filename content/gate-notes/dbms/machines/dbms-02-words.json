@@ -1,0 +1,126 @@
+{
+  "kind": "database",
+  "view": "er/story",
+  "title": "Sentences become a diagram",
+  "hint": "Nouns that we keep facts about become boxes, verbs between them become diamonds.",
+  "wide": true,
+  "data": {
+    "model": {
+      "entities": [
+        {
+          "name": "Author",
+          "key": [
+            "aid"
+          ],
+          "attrs": [
+            "name"
+          ]
+        },
+        {
+          "name": "Book",
+          "key": [
+            "isbn"
+          ],
+          "attrs": [
+            "title"
+          ]
+        },
+        {
+          "name": "Member",
+          "key": [
+            "mid"
+          ],
+          "multi": [
+            "phone"
+          ]
+        }
+      ],
+      "rels": [
+        {
+          "name": "writes",
+          "ends": [
+            {
+              "e": "Author",
+              "max": "N"
+            },
+            {
+              "e": "Book",
+              "max": "N"
+            }
+          ]
+        },
+        {
+          "name": "borrows",
+          "ends": [
+            {
+              "e": "Book",
+              "max": "N"
+            },
+            {
+              "e": "Member",
+              "max": "N"
+            }
+          ],
+          "attrs": [
+            "day"
+          ]
+        }
+      ]
+    },
+    "lines": [
+      "Authors write books.",
+      "Members borrow books, each on a certain day.",
+      "A book has a title, a member has phones."
+    ],
+    "steps": [
+      {
+        "title": "Two nouns",
+        "why": "Authors and books: we want to store something about each of them, and each can be told apart.",
+        "read": 0,
+        "add": [
+          "Author",
+          "Book",
+          "Author-aid",
+          "Author-name",
+          "Book-isbn"
+        ]
+      },
+      {
+        "title": "The verb between them",
+        "why": "“Write” joins two boxes, so it is a diamond. It has no box of its own.",
+        "read": 0,
+        "add": [
+          "writes"
+        ]
+      },
+      {
+        "title": "A new noun and a verb",
+        "why": "Members are new. Books are there already: one box, however often the word is used.",
+        "read": 1,
+        "add": [
+          "Member",
+          "Member-mid",
+          "borrows"
+        ]
+      },
+      {
+        "title": "On a certain day",
+        "why": "The day belongs to the borrowing, not to the book and not to the member. So its oval hangs on the diamond.",
+        "read": 1,
+        "add": [
+          "borrows-day"
+        ]
+      },
+      {
+        "title": "Nouns that are only a value",
+        "why": "Nobody stores facts about a title. It describes a book, so it is an oval. So is a phone, with a double border.",
+        "result": "3 entity sets, 2 relationship sets",
+        "read": 2,
+        "add": [
+          "Book-title",
+          "Member-phone"
+        ]
+      }
+    ]
+  }
+}

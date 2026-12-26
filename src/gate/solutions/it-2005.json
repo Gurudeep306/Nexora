@@ -1296,7 +1296,8 @@
           "reason": "Lodging is the right place."
         }
       ],
-      "verification": "For M:N relationships, attributes cannot migrate to either entity without losing information."
+      "verification": "For M:N relationships, attributes cannot migrate to either entity without losing information.",
+      "shortcut": "Say “900 rupees” and ask of which person, and for which room. Both are needed, and the relationship is many-to-many. So the rent belongs to the diamond, Lodging.\n\n- **Works when:** one value belongs to a pair of an M:N relationship.\n- **Fails when:** each person had only one room (N:1). Then Person would be a possible place as well."
     },
     "it-2005-cs-22": {
       "approach": "Find the key, then look for partial dependencies (a non-prime attribute depending on part of the key).",

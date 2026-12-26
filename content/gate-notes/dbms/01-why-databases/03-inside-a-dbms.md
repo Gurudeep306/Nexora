@@ -2,7 +2,7 @@
 id: inside-a-dbms
 subject: dbms
 chapter: why-databases
-title: Inside a database system
+title: "Inside a database system"
 order: 3
 prerequisites: []
 pyq_topics: []

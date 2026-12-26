@@ -6,6 +6,8 @@ import { broken, ratioOf, rejoin, toTables, type Fact, type Model, type Pair, ty
 
 /* ------------------------------------------------------- a drawn diagram */
 
+/** A line that waits for its step is `hidden`. */
+type Line = ErLink & { hidden?: boolean }
 interface Beat {
   title: string
   why: string
@@ -18,13 +20,17 @@ interface Beat {
   gone?: string[]
   /** Changes that stay: by node id, and by "a>b" for a line. */
   nodes?: Record<string, Partial<ErNode>>
-  links?: Record<string, Partial<ErLink>>
+  links?: Record<string, Partial<Line>>
+  /** Symbols that leave the diagram, with their lines. */
+  drop?: string[]
   frames?: ErPanel['frames']
   tables?: Relation[]
   /** Sentences beside the diagram, and which of them is read now. */
   read?: number
 }
-interface Drawn { nodes: ErNode[]; links: ErLink[]; lines?: string[]; steps: Beat[] }
+interface Drawn { /** Symbols with their places, or a model that is laid out by itself. */ nodes?: ErNode[]; links?: Line[]; model?: Model; lines?: string[]; steps: Beat[] }
+
+const drawn = (d: Drawn): { nodes: ErNode[]; links: Line[] } => (d.model ? draw(d.model) : { nodes: d.nodes ?? [], links: d.links ?? [] })
 
 /* -------------------------------------------------- tables from a model */
 
@@ -78,30 +84,33 @@ export const views: Views = {
   /** A diagram that is given in the file and grows step by step. */
   story: view<Drawn>({
     problems: (d) => {
-      const ids = new Set(d.nodes.map((n) => n.id))
-      const named = d.steps.flatMap((s) => [...(s.add ?? []), ...(s.now ?? []), ...(s.bad ?? []), ...(s.gone ?? []), ...Object.keys(s.nodes ?? {})])
-      const lines = new Set(d.links.map((l) => `${l.a}>${l.b}`))
+      const { nodes, links } = drawn(d)
+      const ids = new Set(nodes.map((n) => n.id))
+      const named = d.steps.flatMap((s) => [...(s.add ?? []), ...(s.now ?? []), ...(s.bad ?? []), ...(s.gone ?? []), ...(s.drop ?? []), ...Object.keys(s.nodes ?? {})])
+      const lines = new Set(links.map((l) => `${l.a}>${l.b}`))
       return [...named.filter((x) => !ids.has(x)).map((x) => `there is no symbol “${x}”`), ...d.steps.flatMap((s) => Object.keys(s.links ?? {})).filter((x) => !lines.has(x)).map((x) => `there is no line “${x}”`)]
     },
     make: (d) => {
       const n = db(d.steps[0].title)
+      const shape = drawn(d)
       const grows = d.steps.some((s) => s.add)
-      const here = new Set(grows ? [] : d.nodes.map((x) => x.id))
+      const here = new Set(grows ? [] : shape.nodes.map((x) => x.id))
       const nodes: Record<string, Partial<ErNode>> = {}
-      const links: Record<string, Partial<ErLink>> = {}
+      const links: Record<string, Partial<Line>> = {}
       for (const s of d.steps) {
         for (const x of s.add ?? []) here.add(x)
+        for (const x of s.drop ?? []) here.delete(x)
         for (const [k, v] of Object.entries(s.nodes ?? {})) nodes[k] = { ...nodes[k], ...v }
         for (const [k, v] of Object.entries(s.links ?? {})) links[k] = { ...links[k], ...v }
         const now = s.now ?? s.add ?? []
         const tone = (x: string): Tone | undefined => (s.bad?.includes(x) ? 'bad' : now.includes(x) ? 'now' : s.gone?.includes(x) ? 'gone' : undefined)
         const er: ErPanel = {
           id: 'er', kind: 'er', frames: s.frames,
-          nodes: d.nodes.filter((x) => here.has(x.id)).map((x) => ({ ...x, ...nodes[x.id], tone: tone(x.id) ?? nodes[x.id]?.tone })),
-          links: d.links.filter((l) => here.has(l.a) && here.has(l.b)).map((l) => ({ ...l, ...links[`${l.a}>${l.b}`], tone: s.links?.[`${l.a}>${l.b}`] ? 'now' : undefined })),
+          nodes: shape.nodes.filter((x) => here.has(x.id)).map((x) => ({ ...x, ...nodes[x.id], tone: tone(x.id) ?? nodes[x.id]?.tone })),
+          links: shape.links.filter((l) => here.has(l.a) && here.has(l.b)).map((l) => ({ ...l, ...links[`${l.a}>${l.b}`], tone: s.links?.[`${l.a}>${l.b}`] ? 'now' as const : undefined })).filter((l) => !l.hidden),
         }
         const show: AnyPanel[] = [er]
-        if (d.lines) show.unshift({ id: 'text', kind: 'table', cols: ['What the college says'], rows: d.lines.map((t, i) => ({ id: `s${i}`, cells: [t], tone: i === s.read ? 'now' : undefined })) })
+        if (d.lines) show.unshift({ id: 'text', kind: 'table', cols: ['What you are told'], rows: d.lines.map((t, i) => ({ id: `s${i}`, cells: [t], tone: i === s.read ? 'now' : undefined })) })
         if (s.tables) show.push({ id: 'rows', kind: 'relations', tables: s.tables })
         n.step(s.title, s.why, show, { result: s.result })
       }
@@ -213,7 +222,7 @@ export const views: Views = {
         store.set(key, { cells: at === 2 ? [...f] : [f[at], f[2]], tones: clash ? [...cols.slice(1).map(() => undefined), 'bad'] : cols.map(() => 'now'), from: old ? undefined : `facts.f${i}` })
         n.step(clash ? `${f[2]} replaces ${old.cells.at(-1)}` : `${f[0]} and ${f[1]}: ${f[2]}`, clash ? `${f[at]} has a row already, and it has one place. The first value is gone, and it was still true.` : 'There is a free place for this value.', show(i), { result: lost ? `${many(lost, 'fact')} lost` : `${many(i + 1, 'fact')} kept` })
       })
-      n.step(lost ? 'The wrong place' : 'Nothing is lost', lost ? `${d.value} is not a fact about one ${d.sides[at]}. It belongs to a pair.` : at === 2 ? 'Every pair keeps its own value.' : `Here each ${d.sides[at]} has one value only, so its table is a good place too.`, show(d.facts.length), { result: lost ? `${many(lost, 'fact')} lost` : 'all facts kept' })
+      n.step(lost ? 'The wrong place' : 'Nothing is lost', lost ? `${d.value[0].toUpperCase()}${d.value.slice(1)}: not a fact about one ${d.sides[at]}. It belongs to a pair.` : at === 2 ? 'Every pair keeps its own value.' : `Here each ${d.sides[at]} has one value only, so its table is a good place too.`, show(d.facts.length), { result: lost ? `${many(lost, 'fact')} lost` : 'all facts kept' })
       return n.done()
     },
   }),
@@ -265,7 +274,7 @@ export const views: Views = {
   }),
 
   /** Three ways to store a hierarchy, on the same people. */
-  isaTables: view<{ whole: string; key: string; attr: string; kinds: { name: string; attr: string }[]; people: { key: Value; attr: Value; own: (Value | undefined)[] }[] }>({
+  isaTables: view<{ whole: string; key: string; attr: string; kinds: { name: string; attr: string }[]; people: { key: Value; attr: Value; /** The own value for each kind, null when not of that kind. */ own: Value[] }[] }>({
     controls: (d) => [{ kind: 'choice', key: 'way', label: 'Tables', options: [['all', `${d.kinds.length + 1}: one for each box`], ['kinds', `${d.kinds.length}: only the kinds`], ['one', '1: everything together']] }],
     make: (d, input) => {
       const way = input.way ?? 'all'
@@ -274,15 +283,15 @@ export const views: Views = {
       const T = (k: number, now: number): Relation[] => {
         const some = d.people.slice(0, k)
         const tone = (i: number): Tone | undefined => (i === now ? 'now' : undefined)
-        if (way === 'one') return [{ id: 'one', name: d.whole, cols: [key, d.attr, ...d.kinds.map((x) => x.attr)], rows: some.map((p, i) => ({ id: `r${i}`, cells: [p.key, p.attr, ...p.own.map((v) => v ?? null)], tone: tone(i) })) }]
-        const subs = d.kinds.map((x, j): Relation => ({ id: `k${j}`, name: x.name, cols: way === 'all' ? [key, x.attr] : [key, d.attr, x.attr], rows: some.flatMap((p, i) => (p.own[j] === undefined ? [] : [{ id: `r${i}`, cells: way === 'all' ? [p.key, p.own[j]!] : [p.key, p.attr, p.own[j]!], tone: tone(i) }])) }))
+        if (way === 'one') return [{ id: 'one', name: d.whole, cols: [key, d.attr, ...d.kinds.map((x) => x.attr)], rows: some.map((p, i) => ({ id: `r${i}`, cells: [p.key, p.attr, ...d.kinds.map((_, j) => p.own[j] ?? null)], tone: tone(i) })) }]
+        const subs = d.kinds.map((x, j): Relation => ({ id: `k${j}`, name: x.name, cols: way === 'all' ? [key, x.attr] : [key, d.attr, x.attr], rows: some.flatMap((p, i) => (p.own[j] == null ? [] : [{ id: `r${i}`, cells: way === 'all' ? [p.key, p.own[j]!] : [p.key, p.attr, p.own[j]!], tone: tone(i) }])) }))
         return way === 'all' ? [{ id: 'whole', name: d.whole, cols: [key, d.attr], rows: some.map((p, i) => ({ id: `r${i}`, cells: [p.key, p.attr], tone: tone(i) })) }, ...subs] : subs
       }
       const show = (k: number, now = -1): AnyPanel[] => [{ id: 'rows', kind: 'relations', tables: T(k, now) }]
       n.step(way === 'all' ? 'One table for each box' : way === 'kinds' ? 'Only the kinds get tables' : 'One table for all', way === 'all' ? `What all share stands in ${d.whole}. Each kind keeps the same key and only what is its own.` : way === 'kinds' ? 'Each kind repeats the shared columns.' : 'Every column of every kind is there for everybody.', show(0))
       d.people.forEach((p, i) => {
-        const of = d.kinds.filter((_, j) => p.own[j] !== undefined).map((x) => x.name)
-        n.step(`${p.attr}: ${of.length ? of.join(' and ') : `only a ${d.whole}`}`, way === 'all' ? `${of.length + 1} ${of.length ? 'rows' : 'row'}, joined by the same key.` : way === 'kinds' ? (of.length === 1 ? 'One row, in one table.' : of.length ? 'The name is now stored twice.' : 'There is no table for this person. This way needs a total specialisation.') : `One row, with ${p.own.filter((v) => v === undefined).length} empty places.`, show(i + 1, i), { result: way === 'kinds' && !of.length ? 'a person is lost' : undefined })
+        const of = d.kinds.filter((_, j) => p.own[j] != null).map((x) => x.name)
+        n.step(`${p.attr}: ${of.length ? of.join(' and ') : `only a ${d.whole}`}`, way === 'all' ? `${of.length + 1} ${of.length ? 'rows' : 'row'}, joined by the same key.` : way === 'kinds' ? (of.length === 1 ? 'One row, in one table.' : of.length ? 'The name is now stored twice.' : 'There is no table for this person. This way needs a total specialisation.') : `One row, with ${d.kinds.filter((_, j) => p.own[j] == null).length} empty places.`, show(i + 1, i), { result: way === 'kinds' && !of.length ? 'a person is lost' : undefined })
       })
       n.step('What it costs', way === 'all' ? 'It works for all four settings. A question about one kind has to read two tables.' : way === 'kinds' ? 'Good for disjoint and total. Otherwise people are lost or written twice.' : 'No joins at all, and always 1 table. The price is NULLs, and a column that says of which kind a row is.', show(d.people.length))
       return n.done()

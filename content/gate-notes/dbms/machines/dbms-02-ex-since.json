@@ -1,0 +1,29 @@
+{
+  "kind": "database",
+  "view": "er/attach",
+  "title": "Since when?",
+  "data": {
+    "sides": [
+      "teacher",
+      "dept"
+    ],
+    "value": "since",
+    "facts": [
+      [
+        "Meera",
+        "CS",
+        2015
+      ],
+      [
+        "Arun",
+        "CS",
+        2019
+      ],
+      [
+        "Leela",
+        "EE",
+        2017
+      ]
+    ]
+  }
+}

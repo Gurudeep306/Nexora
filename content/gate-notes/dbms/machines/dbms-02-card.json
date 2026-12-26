@@ -1,0 +1,179 @@
+{
+  "kind": "database",
+  "view": "er/story",
+  "title": "A student card, taken apart",
+  "hint": "Four kinds of ovals. Say the reason before you go on.",
+  "data": {
+    "nodes": [
+      {
+        "id": "s",
+        "part": "entity",
+        "name": "Student",
+        "at": [
+          2,
+          1
+        ],
+        "small": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "roll",
+        "part": "key",
+        "name": "roll",
+        "at": [
+          0.8,
+          1
+        ],
+        "small": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": "name",
+        "part": "attr",
+        "name": "name",
+        "at": [
+          1.4,
+          0
+        ],
+        "small": [
+          0.45,
+          1
+        ]
+      },
+      {
+        "id": "first",
+        "part": "attr",
+        "name": "first",
+        "at": [
+          0.7,
+          -1
+        ],
+        "small": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "last",
+        "part": "attr",
+        "name": "last",
+        "at": [
+          1.7,
+          -1
+        ],
+        "small": [
+          0.95,
+          0
+        ]
+      },
+      {
+        "id": "phone",
+        "part": "multi",
+        "name": "phone",
+        "at": [
+          3,
+          0
+        ],
+        "small": [
+          1.75,
+          1
+        ]
+      },
+      {
+        "id": "born",
+        "part": "attr",
+        "name": "born",
+        "at": [
+          3.2,
+          1
+        ],
+        "small": [
+          2,
+          2
+        ]
+      },
+      {
+        "id": "age",
+        "part": "derived",
+        "name": "age",
+        "at": [
+          2,
+          2
+        ],
+        "small": [
+          1,
+          3
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "s",
+        "b": "roll"
+      },
+      {
+        "a": "s",
+        "b": "name"
+      },
+      {
+        "a": "s",
+        "b": "phone"
+      },
+      {
+        "a": "s",
+        "b": "born"
+      },
+      {
+        "a": "s",
+        "b": "age"
+      },
+      {
+        "a": "name",
+        "b": "first"
+      },
+      {
+        "a": "name",
+        "b": "last"
+      }
+    ],
+    "steps": [
+      {
+        "title": "One value, no parts",
+        "why": "A roll number is one number for each student: simple and single-valued. It is also the key.",
+        "add": [
+          "s",
+          "roll"
+        ]
+      },
+      {
+        "title": "One value with parts",
+        "why": "The name splits into first and last name. The big oval holds the smaller ones: a composite attribute.",
+        "add": [
+          "name",
+          "first",
+          "last"
+        ]
+      },
+      {
+        "title": "Several values",
+        "why": "Asha has two phones. The double oval says that one student may have many values: multivalued.",
+        "add": [
+          "phone"
+        ]
+      },
+      {
+        "title": "Stored or worked out?",
+        "why": "The date of birth is stored. The age follows from it and from today’s date: a derived attribute, drawn dashed.",
+        "result": "age is not stored",
+        "add": [
+          "born",
+          "age"
+        ]
+      }
+    ]
+  }
+}

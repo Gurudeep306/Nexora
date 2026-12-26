@@ -1,0 +1,112 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "The same guest comes back",
+  "data": {
+    "steps": [
+      {
+        "title": "One stay, one row",
+        "why": "The pair (guest, room) is the key of the relationship.",
+        "tables": [
+          {
+            "name": "stays",
+            "cols": [
+              "guest",
+              "room",
+              "rent"
+            ],
+            "rows": [
+              [
+                "Zoya",
+                12,
+                900
+              ]
+            ],
+            "ids": [
+              "a"
+            ],
+            "now": [
+              "a"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Zoya comes again, same room",
+        "why": "The same pair a second time, with another rent. The pair may stand there only once.",
+        "result": "the key is taken",
+        "tables": [
+          {
+            "name": "stays",
+            "cols": [
+              "guest",
+              "room",
+              "rent"
+            ],
+            "rows": [
+              [
+                "Zoya",
+                12,
+                900
+              ],
+              [
+                "Zoya",
+                12,
+                1100
+              ]
+            ],
+            "ids": [
+              "a",
+              "b"
+            ],
+            "bad": [
+              "b"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The stay becomes a thing",
+        "why": "Each stay gets a number, and has a guest, a room, a date and a rent.",
+        "result": "both stays kept",
+        "tables": [
+          {
+            "name": "stay",
+            "cols": [
+              "no",
+              "guest",
+              "room",
+              "day",
+              "rent"
+            ],
+            "rows": [
+              [
+                1,
+                "Zoya",
+                12,
+                "3 May",
+                900
+              ],
+              [
+                2,
+                "Zoya",
+                12,
+                "9 June",
+                1100
+              ]
+            ],
+            "id": "stays",
+            "ids": [
+              "a",
+              "b"
+            ],
+            "now": [
+              "a.no",
+              "b.no"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

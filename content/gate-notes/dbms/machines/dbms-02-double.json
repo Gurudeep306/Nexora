@@ -1,0 +1,122 @@
+{
+  "kind": "database",
+  "view": "er/story",
+  "title": "A strong diagram turns weak",
+  "hint": "Three symbols get a second border or a second line. Say why.",
+  "data": {
+    "model": {
+      "entities": [
+        {
+          "name": "Hostel",
+          "key": [
+            "hname"
+          ],
+          "attrs": [
+            "warden"
+          ]
+        },
+        {
+          "name": "Room",
+          "key": [
+            "number"
+          ],
+          "attrs": [
+            "beds"
+          ]
+        }
+      ],
+      "rels": [
+        {
+          "name": "has",
+          "ends": [
+            {
+              "e": "Hostel",
+              "max": "1"
+            },
+            {
+              "e": "Room",
+              "max": "N",
+              "total": true
+            }
+          ],
+          "weak": "Room"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "As if both were strong",
+        "why": "Hostel has the key hname. Room has number, underlined, as if it were a key.",
+        "now": [
+          "Hostel",
+          "Room"
+        ],
+        "nodes": {
+          "Room": {
+            "part": "entity"
+          },
+          "Room-number": {
+            "part": "key"
+          },
+          "has": {
+            "part": "rel"
+          }
+        },
+        "links": {
+          "Room>has": {
+            "total": false
+          }
+        }
+      },
+      {
+        "title": "The number is only half a key",
+        "why": "101 is there twice. It gets a dashed underline: partial key, or discriminator.",
+        "now": [
+          "Room-number"
+        ],
+        "nodes": {
+          "Room-number": {
+            "part": "partial"
+          }
+        }
+      },
+      {
+        "title": "So the box is weak",
+        "why": "Room has no key of its own. Double rectangle.",
+        "now": [
+          "Room"
+        ],
+        "nodes": {
+          "Room": {
+            "part": "weak"
+          }
+        }
+      },
+      {
+        "title": "The diamond lends the key",
+        "why": "“has” leads to the owner whose key is borrowed: the identifying relationship. Double diamond.",
+        "now": [
+          "has"
+        ],
+        "nodes": {
+          "has": {
+            "part": "idrel"
+          }
+        }
+      },
+      {
+        "title": "Every room needs it",
+        "why": "Total participation: a double line on the side of Room. At Hostel the line stays single.",
+        "result": "key of Room: hname, number",
+        "now": [
+          "Room"
+        ],
+        "links": {
+          "Room>has": {
+            "total": true
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,1303 @@
+[
+  {
+    "id": "nx-dbms-02-01-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "For each book a library notes: ISBN, title, the names of all authors, the year of printing, and how old the book is. Which attributes are multivalued and which are derived?",
+    "options": [
+      {
+        "l": "A",
+        "t": "multivalued: title. Derived: year"
+      },
+      {
+        "l": "B",
+        "t": "multivalued: authors. Derived: age"
+      },
+      {
+        "l": "C",
+        "t": "multivalued: authors. Derived: year"
+      },
+      {
+        "l": "D",
+        "t": "multivalued: age. Derived: authors"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "One book can have several authors, all of the same sort: multivalued.",
+      "The age follows from the year of printing and today’s date: derived.",
+      "The year itself is stored. Nothing else gives it."
+    ],
+    "concept": "Several of the same sort: multivalued. Can be worked out: derived.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "The year is the stored fact. The age is worked out from it."
+      }
+    ],
+    "blocks": [
+      "rule-attributes",
+      "ex-birthday"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-01-q02",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "In an ER diagram an attribute can be composite and multivalued at the same time."
+      },
+      {
+        "l": "B",
+        "t": "In a relational table a cell can hold a set of values if the attribute was multivalued in the diagram."
+      },
+      {
+        "l": "C",
+        "t": "An entity set can have a key made of two attributes."
+      },
+      {
+        "l": "D",
+        "t": "A derived attribute is drawn with a double border."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A: “has parts” and “has several values” are separate questions. Both may be yes.",
+      "B is false. A cell holds one value or NULL, whatever the diagram looked like.",
+      "C: a flight is found by its number and its day.",
+      "D is false. Double means multivalued, dashed means derived."
+    ],
+    "concept": "Two separate questions, two separate marks in the drawing.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "Several values need several rows, in a table of their own."
+      },
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "Double border and dashed border are easy to change over."
+      }
+    ],
+    "blocks": [
+      "trick-er-or-table",
+      "ex-two-homes",
+      "ex-flight-key"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-01-q03",
+    "type": "NAT",
+    "marks": 1,
+    "text": "“Farmers own fields. Each field has an area. Farmers rent machines. A machine has a type and is stored in a shed. For each shed the place and the number of gates are known.” Let $b$ be the number of rectangles and $d$ the number of diamonds in the ER diagram. What is $10b + d$?",
+    "answer": 43,
+    "solution": [
+      "Nouns with facts of their own: Farmer, Field, Machine, Shed. So $b = 4$.",
+      "Area, type, place and number of gates describe one of them: ovals.",
+      "Verbs between boxes: own, rent, stored in. So $d = 3$.",
+      "$10 \\cdot 4 + 3 = 43$."
+    ],
+    "concept": "Boxes for things with facts, diamonds for the verbs between them.",
+    "common_wrong": [
+      {
+        "answer": 32,
+        "why": "The shed has facts of its own (place, gates). It is more than an attribute of the machine."
+      },
+      {
+        "answer": 42,
+        "why": "“Is stored in” is a verb between two boxes too."
+      }
+    ],
+    "blocks": [
+      "rule-words",
+      "ex-city"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-01-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A shop stores for each shirt its colour. In which case should Colour become an entity set of its own?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A shirt can have several colours."
+      },
+      {
+        "l": "B",
+        "t": "For each colour the shop also stores the supplier of the dye."
+      },
+      {
+        "l": "C",
+        "t": "Many shirts have the same colour."
+      },
+      {
+        "l": "D",
+        "t": "The colour is often asked for."
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "A thing becomes a box when there are facts **about it**. The supplier of the dye is a fact about the colour.",
+      "Several colours (A) only ask for a double oval.",
+      "Many shirts with one value (C), or many questions about it (D), change nothing."
+    ],
+    "concept": "An attribute with facts of its own is an entity set.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Multivalued is a kind of attribute. It is still an attribute."
+      }
+    ],
+    "blocks": [
+      "ex-city",
+      "rule-words"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-01-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A cinema stores its shows. A show has a film title, a hall, a day, a starting time and a price. In one hall only one show can start at a given time of a day. The same film runs in many halls. Which attributes together are a key of Show, with nothing to spare?",
+    "options": [
+      {
+        "l": "A",
+        "t": "film title and day"
+      },
+      {
+        "l": "B",
+        "t": "hall, day and starting time"
+      },
+      {
+        "l": "C",
+        "t": "hall and starting time"
+      },
+      {
+        "l": "D",
+        "t": "film title, hall, day and starting time"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Two shows can share film and day, in two halls: A fails.",
+      "Hall and time repeat on the next day: C fails.",
+      "Hall, day and time belong to one show only. So B is a key.",
+      "D also tells all shows apart, but the title is not needed."
+    ],
+    "concept": "A key tells all apart, with nothing to spare.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "Take the title away, and the other three still find the show."
+      },
+      {
+        "answer": "C",
+        "why": "The 6 o’clock show in hall 1 is there every day."
+      }
+    ],
+    "blocks": [
+      "ex-flight-key",
+      "fig-first"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-02-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "R is **one-to-many** from A to B. A has 6 entities and B has 15. What is the largest number of pairs that R can hold?",
+    "answer": 15,
+    "solution": [
+      "One-to-many from A to B: each **B** has at most one A.",
+      "So each of the 15 entities of B holds at most one line.",
+      "15 lines are possible, for example all to one A."
+    ],
+    "concept": "The many side holds one line each.",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "That is $\\min(6, 15)$, the bound for 1:1."
+      },
+      {
+        "answer": 90,
+        "why": "That is $6 \\cdot 15$, the bound for M:N."
+      }
+    ],
+    "blocks": [
+      "rule-ratio",
+      "ex-most"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-02-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "R is many-to-one from P to Q. P has 10 entities, Q has 4, and **both** participate totally. Which statements are true in every such state?",
+    "options": [
+      {
+        "l": "A",
+        "t": "R has exactly 10 pairs."
+      },
+      {
+        "l": "B",
+        "t": "Some entity of Q has at least 3 partners."
+      },
+      {
+        "l": "C",
+        "t": "Every entity of Q has at least 2 partners."
+      },
+      {
+        "l": "D",
+        "t": "Some entity of P has 2 partners."
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "Each of P has at most one partner (N:1) and at least one (total): exactly one. So 10 pairs.",
+      "10 lines end at 4 entities. If each had at most 2, there would be at most 8 lines. So one has 3 or more.",
+      "C is false: 7, 1, 1, 1 is allowed.",
+      "D contradicts N:1."
+    ],
+    "concept": "Count the lines from the side where the number is fixed.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "$10 > 4 \\cdot 2$, so two partners for each Q are not enough."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "Total means at least **one**. The rest may all go to one entity."
+      }
+    ],
+    "blocks": [
+      "ex-crowd",
+      "trick-many-first"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-02-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A diagram shows Project with a double line to `led_by` and Employee with a single line. The letter at the Project end is N, and the letter at the Employee end is 1. What does it say?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Every project is led by exactly one employee."
+      },
+      {
+        "l": "B",
+        "t": "Every project is led by at most one employee, perhaps by none."
+      },
+      {
+        "l": "C",
+        "t": "Every employee leads at least one project."
+      },
+      {
+        "l": "D",
+        "t": "Every employee leads exactly one project."
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "One project: read the letter at the other end: 1. So at most one leader.",
+      "The double line at Project: at least one leader.",
+      "Together: exactly one. An employee may lead none, because that line is single."
+    ],
+    "concept": "At most from the far letter, at least from the near line.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The double line forbids a project without a leader."
+      },
+      {
+        "answer": "C",
+        "why": "The double line is at Project, not at Employee."
+      }
+    ],
+    "blocks": [
+      "rule-minmax",
+      "trick-at-most-at-least"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-02-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Employees work on projects, M:N. For each employee the company stores the salary. For each project it stores the budget. It also wants to know how many hours a week each employee spends on each project. Where does `hours` go?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Employee, because the employee works"
+      },
+      {
+        "l": "B",
+        "t": "Project, because the hours are paid from its budget"
+      },
+      {
+        "l": "C",
+        "t": "Employee and Project, one half each"
+      },
+      {
+        "l": "D",
+        "t": "The relationship between them"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "Say “12 hours”. You must ask: whose, and on which project?",
+      "So one value belongs to a pair.",
+      "The relationship is M:N, so only the diamond has one place for each pair."
+    ],
+    "concept": "A value for a pair belongs on the diamond.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "An employee with two projects has two numbers and one place."
+      }
+    ],
+    "blocks": [
+      "rule-attach",
+      "trick-ask-of-which"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-02-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Facts of a ternary relationship (player, team, year): (Kim, Lions, 2024), (Kim, Tigers, 2025), (Lee, Lions, 2025). Only the three binary projections are stored, and triples are rebuilt from them. Which triples appear?",
+    "options": [
+      {
+        "l": "A",
+        "t": "(Kim, Lions, 2024)"
+      },
+      {
+        "l": "B",
+        "t": "(Kim, Lions, 2025)"
+      },
+      {
+        "l": "C",
+        "t": "(Lee, Tigers, 2025)"
+      },
+      {
+        "l": "D",
+        "t": "(Lee, Lions, 2024)"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "Pairs: Kim–Lions, Kim–Tigers, Lee–Lions; Lions–2024, Tigers–2025, Lions–2025; Kim–2024, Kim–2025, Lee–2025.",
+      "A is a real fact, so all its pairs are there.",
+      "B: Kim–Lions, Lions–2025, Kim–2025 are all there. It is a ghost.",
+      "C lacks Lee–Tigers, and D lacks Lee–2024."
+    ],
+    "concept": "A triple comes back when all three of its pairs are stored.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "B was never said, but its three pairs come from three different facts."
+      }
+    ],
+    "blocks": [
+      "rule-degree",
+      "trick-find-the-ghost"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-03-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A university has campuses with the key `cname`. A campus has buildings, numbered inside the campus. A building has floors, numbered inside the building, and a floor has rooms, numbered inside the floor. Building, Floor and Room are weak\nentity sets, each with one partial key. How many attributes are in the key of Room?",
+    "answer": 4,
+    "solution": [
+      "Building: campus and building number, 2 attributes.",
+      "Floor borrows the full key of Building: 3.",
+      "Room borrows the full key of Floor: 4."
+    ],
+    "concept": "A weak entity set borrows the whole key of its owner.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "The key of Floor alone has three parts, not one."
+      },
+      {
+        "answer": 3,
+        "why": "Count the campus name as well."
+      }
+    ],
+    "blocks": [
+      "rule-weak-key",
+      "ex-chain"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-03-q02",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which statements are true for every weak entity set W with owner O?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Each entity of W is connected to exactly one entity of O through the identifying relationship."
+      },
+      {
+        "l": "B",
+        "t": "Each entity of O is connected to at least one entity of W."
+      },
+      {
+        "l": "C",
+        "t": "Two entities of W may have the same value of the partial key."
+      },
+      {
+        "l": "D",
+        "t": "The identifying relationship can be many-to-many."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A: at least one (total), and at most one (it lends **one** key).",
+      "B is false. A hostel may be empty.",
+      "C is the reason for the word “partial”: 101 in two hostels.",
+      "D is false. With two owners the key would not be one key."
+    ],
+    "concept": "Exactly one owner, and no duty for the owner.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "Totality is only needed on the weak side."
+      },
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "The partial key repeats from owner to owner."
+      }
+    ],
+    "blocks": [
+      "rule-weak-key",
+      "trick-who-needs-whom"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-03-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In an ER diagram, attribute `phone` at Person has a double border, Person is a rectangle with a single border, and Person has a double line to the diamond `lives_at`. What follows?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Person is a weak entity set."
+      },
+      {
+        "l": "B",
+        "t": "Every person has at least two phones."
+      },
+      {
+        "l": "C",
+        "t": "Every person lives at some address, and may have several phones."
+      },
+      {
+        "l": "D",
+        "t": "`lives_at` is an identifying relationship."
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The rectangle has a single border: Person is strong.",
+      "The double line: every person takes part in `lives_at`.",
+      "The double oval: several phones are possible, none are required."
+    ],
+    "concept": "Read each symbol by its own shape.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "A double line alone does not make a box weak."
+      },
+      {
+        "answer": "B",
+        "why": "Multivalued means that several are allowed."
+      }
+    ],
+    "blocks": [
+      "rule-symbols",
+      "ex-total-not-weak"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-03-q04",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "In which cases should the entity set be drawn as weak?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A chapter of a book, found by the book and the chapter number"
+      },
+      {
+        "l": "B",
+        "t": "A car, found by its number plate, that always belongs to an owner"
+      },
+      {
+        "l": "C",
+        "t": "A match of a tournament, found by the tournament and the match number"
+      },
+      {
+        "l": "D",
+        "t": "A student who has a roll number unique in the college and sits in a class"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A and C: the number starts again in every book and in every tournament.",
+      "B: the number plate is a key. The car must have an owner, but it does not borrow its key.",
+      "D: the roll number is a key."
+    ],
+    "concept": "Weak means without a key of its own.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "Belonging to somebody is total participation. It is not weakness."
+      }
+    ],
+    "blocks": [
+      "trick-who-needs-whom",
+      "ex-total-not-weak"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-03-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Room was weak: number inside a hostel. From today every room of the college has a unique code, and every room still belongs to exactly one hostel. Which marks stay in the diagram?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The double rectangle and the double diamond"
+      },
+      {
+        "l": "B",
+        "t": "Only the double diamond"
+      },
+      {
+        "l": "C",
+        "t": "Only the double line at Room"
+      },
+      {
+        "l": "D",
+        "t": "None of them"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Room has a key of its own now, so it is strong: single rectangle, full underline.",
+      "`has` lends no key any more: single diamond.",
+      "Every room must still have a hostel: the double line stays."
+    ],
+    "concept": "Weakness is about the key, a double line is about taking part.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "They would say that Room has no key of its own."
+      },
+      {
+        "answer": "D",
+        "why": "“Belongs to exactly one hostel” still includes “at least one”."
+      }
+    ],
+    "blocks": [
+      "ex-make-strong",
+      "rule-symbols"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-04-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Every item of a library is a book, a journal or a film, and no item is two of them at once. The library also has 12 board games, stored as items without any of these kinds. How is the specialisation described?",
+    "options": [
+      {
+        "l": "A",
+        "t": "disjoint and total"
+      },
+      {
+        "l": "B",
+        "t": "disjoint and partial"
+      },
+      {
+        "l": "C",
+        "t": "overlapping and total"
+      },
+      {
+        "l": "D",
+        "t": "overlapping and partial"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "No item is of two kinds: disjoint.",
+      "The games are items of none of the three kinds: partial."
+    ],
+    "concept": "One example in none makes it partial.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The games have no box below the triangle, so “total” is false."
+      },
+      {
+        "answer": "D",
+        "why": "Partial and overlapping are two different answers."
+      }
+    ],
+    "blocks": [
+      "rule-isa",
+      "trick-both-and-none"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-04-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A company has 50 employees. The specialisation into Engineer, Manager and Clerk is **total**. There are 30 engineers, 12 managers and 15 clerks. No clerk is an engineer or a manager. How many employees are both engineer and manager?",
+    "answer": 7,
+    "solution": [
+      "Total: engineers, managers and clerks together cover all 50.",
+      "The 15 clerks stand alone, so engineers and managers together are $50 - 15 = 35$ people.",
+      "$30 + 12 - 35 = 7$ are counted twice."
+    ],
+    "concept": "Total means that the union is everybody.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "Then there would be $30 + 12 + 15 = 57$ people."
+      }
+    ],
+    "blocks": [
+      "ex-overlap",
+      "rule-isa"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-04-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "“Customers order dishes. For some orders of a dish a coupon is used.” Each coupon can be used for many (customer, dish) pairs, and most pairs have no coupon. Which design fits best?",
+    "options": [
+      {
+        "l": "A",
+        "t": "One ternary diamond between Customer, Dish and Coupon"
+      },
+      {
+        "l": "B",
+        "t": "An attribute `coupon` at Customer"
+      },
+      {
+        "l": "C",
+        "t": "Aggregation of *orders*, joined to Coupon by a diamond *uses*"
+      },
+      {
+        "l": "D",
+        "t": "A binary diamond between Customer and Coupon only"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The pair (customer, dish) exists without a coupon.",
+      "So it gets a frame, and *uses* joins the frame with Coupon."
+    ],
+    "concept": "What stands alone first is framed.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Then an order without a coupon has no place."
+      },
+      {
+        "answer": "D",
+        "why": "It would be lost for which dish the coupon was used."
+      }
+    ],
+    "blocks": [
+      "rule-aggregation",
+      "ex-no-guide"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-04-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A subclass has the key of its superclass."
+      },
+      {
+        "l": "B",
+        "t": "If a specialisation is disjoint, it is also total."
+      },
+      {
+        "l": "C",
+        "t": "Aggregation lets a relationship take part in another relationship."
+      },
+      {
+        "l": "D",
+        "t": "A relationship of the superclass holds for the members of the subclass too."
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A and D are inheritance: attributes, key and relationships come from above.",
+      "B is false: a guard is neither student nor teacher, although nobody is both.",
+      "C is what the frame is for."
+    ],
+    "concept": "Disjoint and total are two separate choices.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "Disjoint limits from above, total from below."
+      },
+      {
+        "answer": [
+          "A",
+          "C"
+        ],
+        "why": "Not only attributes are inherited. Relationships are too."
+      }
+    ],
+    "blocks": [
+      "rule-isa",
+      "rule-aggregation",
+      "fig-triangle"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-04-q05",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Person has the attributes `id` and `name` and the subclasses Student (`cgpa`) and Teacher (`salary`). The specialisation is overlapping and partial. Which objects are possible?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A person who has a CGPA and a salary"
+      },
+      {
+        "l": "B",
+        "t": "A person who has neither a CGPA nor a salary"
+      },
+      {
+        "l": "C",
+        "t": "A student without a name, because Name is drawn only at Person"
+      },
+      {
+        "l": "D",
+        "t": "A teacher whose id differs from the id of the same human as a person"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "Overlapping allows both kinds at once: A.",
+      "Partial allows none: B.",
+      "C and D are false: a subclass inherits `name`, and it has the **same** key."
+    ],
+    "concept": "The lower set is a part of the upper one.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "What stands above holds below as well."
+      },
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "A guard is a person of no kind. Partial allows it."
+      }
+    ],
+    "blocks": [
+      "rule-isa",
+      "fig-triangle"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-05-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A country has many cities, and a city lies in exactly one country. The relationship *lies in* has an attribute `since`. There are the tables Country and City. How is *lies in* stored without a new table and without NULLs?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`cid` of the city and `since` in Country"
+      },
+      {
+        "l": "B",
+        "t": "the key of the country in City, and `since` in Country"
+      },
+      {
+        "l": "C",
+        "t": "the key of the country and `since` in City"
+      },
+      {
+        "l": "D",
+        "t": "It needs a table of its own, because it has an attribute."
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "From City the ratio is N:1, so a city’s row has room for its country.",
+      "The attribute belongs to the pair, and every city has exactly one pair: it goes along.",
+      "City is total, so no cell is empty."
+    ],
+    "concept": "Attributes of the diamond go where the diamond goes.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "`since` differs from city to city. One place in Country is not enough."
+      },
+      {
+        "answer": "D",
+        "why": "An attribute alone never asks for a table. Only M:N does."
+      }
+    ],
+    "blocks": [
+      "rule-place",
+      "trick-one-free-cell"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-05-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "120 students and 5 hostels. *lives in* is N:1 from Student to Hostel, and 45 students live at home. *lives in* is stored as a column of Student. How many cells of this column are NULL?",
+    "answer": 45,
+    "solution": [
+      "The column stands in Student, so it has 120 cells.",
+      "Only students with a hostel fill theirs: $120 - 45 = 75$.",
+      "The other 45 are empty."
+    ],
+    "concept": "Partial participation of the many side means NULLs.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "Then every student would need a hostel: total participation."
+      },
+      {
+        "answer": 5,
+        "why": "The 5 hostels are values in the cells, not cells."
+      }
+    ],
+    "blocks": [
+      "rule-place",
+      "ex-heads"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-05-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "`Class(cname, room)` owns the weak entity set `Desk` with partial key `dno` and attribute `colour`. `Pupil(pid, name)` has the multivalued attribute `hobby`. *sits at* is 1:1 between Pupil and Desk, and every pupil has a desk. Which tables can be part of a correct\ndesign with the fewest tables and without NULLs?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`Desk(cname, dno, colour)`"
+      },
+      {
+        "l": "B",
+        "t": "`Pupil(pid, name, cname, dno)`"
+      },
+      {
+        "l": "C",
+        "t": "`Pupil(pid, name, hobby, cname, dno)`"
+      },
+      {
+        "l": "D",
+        "t": "`has(cname, dno)`"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "Desk borrows `cname`: A is right.",
+      "*sits at*: Pupil is total, so it takes the **full** key of Desk, two columns: B is right.",
+      "C puts a multivalued attribute into the row. Hobby needs its own table.",
+      "D is the double diamond. Desk says it already."
+    ],
+    "concept": "A foreign key to a weak table has all columns of its key.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "The identifying relationship never gets a table."
+      },
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "A foreign key can have two columns."
+      }
+    ],
+    "blocks": [
+      "rule-others",
+      "trick-double-border-key"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-05-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Song(sno, title) has the multivalued attribute `singer`. A song may have several singers, and a singer has many songs. What is the key of the table that stores `singer`?",
+    "options": [
+      {
+        "l": "A",
+        "t": "{sno}"
+      },
+      {
+        "l": "B",
+        "t": "{singer}"
+      },
+      {
+        "l": "C",
+        "t": "{sno, singer}"
+      },
+      {
+        "l": "D",
+        "t": "{sno, title}"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The table has one row for each pair of a song and one of its singers.",
+      "`sno` repeats for a song with two singers, and a singer repeats for each song.",
+      "Only both together find one row."
+    ],
+    "concept": "A multivalued attribute: key of the box and the value.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Then each song could have one singer only."
+      },
+      {
+        "answer": "D",
+        "why": "The title stays in Song."
+      }
+    ],
+    "blocks": [
+      "rule-others",
+      "trick-double-border-key"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-05-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Ward(wno, floor) has Bed, a weak entity set with partial key `bno`. Patient(pid, pname, born) *lies in* Bed, N:1, since a `day`. Each box is one table, and the relationship is folded into Patient. How many columns has the table Patient?",
+    "answer": 6,
+    "solution": [
+      "Own attributes: `pid`, `pname`, `born`: 3.",
+      "The foreign key is the **full** key of Bed: `wno`, `bno`: 2.",
+      "The attribute of the diamond comes along: `day`: 1. Together 6."
+    ],
+    "concept": "The key of a weak entity set travels as a whole.",
+    "common_wrong": [
+      {
+        "answer": 5,
+        "why": "A bed number alone does not find a bed. `wno` belongs to it."
+      },
+      {
+        "answer": 4,
+        "why": "Neither the ward number nor the day may be left out."
+      }
+    ],
+    "blocks": [
+      "rule-place",
+      "ex-weak-loan"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-06-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Cinema *has* Hall (weak, identified by the cinema). Film *runs in* Hall, M:N, with a time. Film has a multivalued attribute `language`. Actor *plays in* Film, M:N. Director *directs* Film, 1:N. Directors and cinemas have only simple attributes. How many tables are needed at least? Every film has exactly one director.",
+    "answer": 8,
+    "solution": [
+      "Boxes: Cinema, Hall, Film, Actor, Director: 5.",
+      "M:N diamonds: *runs in*, *plays in*: 2.",
+      "Double oval: `language`: 1.",
+      "*has* and *directs* fold. $5 + 2 + 1 = 8$."
+    ],
+    "concept": "Boxes, M:N diamonds and double ovals.",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "The double oval `language` needs a table as well."
+      },
+      {
+        "answer": 9,
+        "why": "*directs* is 1:N and folds into Film."
+      }
+    ],
+    "blocks": [
+      "rule-count",
+      "ex-clinic"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-06-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A and B are strong entity sets with simple attributes. R1 between them is 1:1, and both participate totally in it. R2 between them is M:N. What is the minimum number of tables?",
+    "options": [
+      {
+        "l": "A",
+        "t": "1"
+      },
+      {
+        "l": "B",
+        "t": "2"
+      },
+      {
+        "l": "C",
+        "t": "3"
+      },
+      {
+        "l": "D",
+        "t": "4"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "R1 is 1:1 with two double lines: A and B melt into one table.",
+      "R2 is M:N and does not fold: one more table.",
+      "$2 + 1 - 1 = 2$."
+    ],
+    "concept": "First fold the boxes, then add the stiff diamonds.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "The boxes need not stay two: every A has exactly one B."
+      },
+      {
+        "answer": "A",
+        "why": "One row of the merged table cannot hold many partners of R2."
+      }
+    ],
+    "blocks": [
+      "rule-count",
+      "ex-passport"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-06-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Agency(ano, name) *offers* Trip(tno, price), 1:N, and every trip has an agency. Traveller(pid, pname) *books* Trip, M:N, with `day`. Trip has the multivalued attribute `stop`. Which attribute sets are tables of the smallest design without NULLs?",
+    "options": [
+      {
+        "l": "A",
+        "t": "{tno, price, ano}"
+      },
+      {
+        "l": "B",
+        "t": "{pid, tno, day}"
+      },
+      {
+        "l": "C",
+        "t": "{tno, price, stop}"
+      },
+      {
+        "l": "D",
+        "t": "{ano, name, tno}"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "Trip is on the many side of *offers*: it takes `ano`. A is right.",
+      "*books* is M:N: both keys and `day`. B is right.",
+      "C mixes the price with the stops. The table of stops is {tno, stop}.",
+      "D puts a trip into Agency, but an agency has many."
+    ],
+    "concept": "Foreign keys stand on the many side.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "A trip with four stops would repeat its price four times."
+      },
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "An M:N diamond always has its own table."
+      }
+    ],
+    "blocks": [
+      "rule-columns",
+      "trick-strike-by-key"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-06-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "E1 is strong, E2 is weak and owned by E1. E3 is strong and joined to E2 by an M:N relationship R. Keys: `a` for E1, partial key `b` for E2, `c` for E3. Which attribute set is the table of R?",
+    "options": [
+      {
+        "l": "A",
+        "t": "{b, c}"
+      },
+      {
+        "l": "B",
+        "t": "{a, b, c}"
+      },
+      {
+        "l": "C",
+        "t": "{a, c}"
+      },
+      {
+        "l": "D",
+        "t": "{a, b}"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "An M:N table has the full keys of both sides.",
+      "The full key of E2 is its partial key with the owner’s key: {a, b}.",
+      "With `c` from E3: {a, b, c}."
+    ],
+    "concept": "The full key of a weak set travels, not its partial key.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "`b` alone does not say which entity of E2 is meant."
+      },
+      {
+        "answer": "C",
+        "why": "This would join E3 with E1."
+      }
+    ],
+    "blocks": [
+      "rule-columns",
+      "ex-weak-columns"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-02-06-q05",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A strong entity set Staff has the subclasses Nurse and Doctor, and each of the three boxes gets a table of its own. Doctor is joined to Ward by an M:N relationship, and Nurse to Ward by an N:1 relationship. Ward has a multivalued attribute `phone`. How many tables are there?",
+    "answer": 6,
+    "solution": [
+      "Boxes: Staff, Nurse, Doctor, Ward: 4. The triangle itself is no table.",
+      "Doctor and Ward, M:N: 1. Nurse and Ward, N:1: folds into Nurse.",
+      "Phones of a ward: 1. Together $4 + 1 + 1 = 6$."
+    ],
+    "concept": "Count the boxes, then the stiff pieces.",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "The N:1 diamond is a column of Nurse."
+      },
+      {
+        "answer": 5,
+        "why": "The double oval needs its own table."
+      }
+    ],
+    "blocks": [
+      "rule-count",
+      "trick-add-the-stiff"
+    ],
+    "source": "nexora"
+  }
+]

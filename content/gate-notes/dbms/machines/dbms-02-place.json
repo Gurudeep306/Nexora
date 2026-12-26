@@ -1,0 +1,136 @@
+{
+  "kind": "database",
+  "view": "er/tables",
+  "title": "Where does the diamond go?",
+  "hint": "Choose a ratio. Watch the diamond become a column or a table.",
+  "wide": true,
+  "data": {
+    "cases": [
+      {
+        "name": "N : 1",
+        "model": {
+          "entities": [
+            {
+              "name": "Teacher",
+              "key": [
+                "tid"
+              ],
+              "attrs": [
+                "tname"
+              ]
+            },
+            {
+              "name": "Dept",
+              "key": [
+                "did"
+              ],
+              "attrs": [
+                "building"
+              ]
+            }
+          ],
+          "rels": [
+            {
+              "name": "works_in",
+              "ends": [
+                {
+                  "e": "Teacher",
+                  "max": "N",
+                  "total": true
+                },
+                {
+                  "e": "Dept",
+                  "max": "1"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "M : N",
+        "model": {
+          "entities": [
+            {
+              "name": "Student",
+              "key": [
+                "roll"
+              ],
+              "attrs": [
+                "name"
+              ]
+            },
+            {
+              "name": "Course",
+              "key": [
+                "cid"
+              ],
+              "attrs": [
+                "title"
+              ]
+            }
+          ],
+          "rels": [
+            {
+              "name": "takes",
+              "ends": [
+                {
+                  "e": "Student",
+                  "max": "N"
+                },
+                {
+                  "e": "Course",
+                  "max": "N"
+                }
+              ],
+              "attrs": [
+                "marks"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "name": "1 : 1",
+        "model": {
+          "entities": [
+            {
+              "name": "Teacher",
+              "key": [
+                "tid"
+              ],
+              "attrs": [
+                "tname"
+              ]
+            },
+            {
+              "name": "Dept",
+              "key": [
+                "did"
+              ],
+              "attrs": [
+                "building"
+              ]
+            }
+          ],
+          "rels": [
+            {
+              "name": "heads",
+              "ends": [
+                {
+                  "e": "Teacher",
+                  "max": "1"
+                },
+                {
+                  "e": "Dept",
+                  "max": "1",
+                  "total": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

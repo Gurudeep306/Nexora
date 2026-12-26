@@ -5145,7 +5145,8 @@
           "reason": "5 would also split something further — never minimal."
         }
       ],
-      "verification": "Each M:N pair needs a separate table because a row of either entity table can only hold one partner key."
+      "verification": "Each M:N pair needs a separate table because a row of either entity table can only hold one partner key.",
+      "shortcut": "Judge each relationship alone. Two boxes, the 1:N folds, the M:N does not: $2 + 0 + 1 = 3$.\n\n- **Works when:** the attributes are simple and single-valued, as the question says.\n- **Fails when:** the 1:N were a 1:1 with total participation on both sides. Then the answer would be $1 + 1 = 2$."
     },
     "cse-2005-cs-76": {
       "approach": "Follow the cascade: deleting key value 2 deletes every row whose C = 2, and each of those deletions cascades again on its own A value.",

@@ -1,0 +1,135 @@
+{
+  "kind": "database",
+  "view": "er/story",
+  "title": "The frame has a key",
+  "data": {
+    "nodes": [
+      {
+        "id": "s",
+        "part": "entity",
+        "name": "Student",
+        "at": [
+          0,
+          1
+        ],
+        "small": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "w",
+        "part": "rel",
+        "name": "works on",
+        "at": [
+          1.5,
+          1
+        ],
+        "small": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "p",
+        "part": "entity",
+        "name": "Project",
+        "at": [
+          3,
+          1
+        ],
+        "small": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "g",
+        "part": "rel",
+        "name": "guides",
+        "at": [
+          1.5,
+          2.4
+        ],
+        "small": [
+          1,
+          3.4
+        ]
+      },
+      {
+        "id": "t",
+        "part": "entity",
+        "name": "Teacher",
+        "at": [
+          3.6,
+          2.4
+        ],
+        "small": [
+          1,
+          4.4
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "s",
+        "b": "w",
+        "label": "M"
+      },
+      {
+        "a": "p",
+        "b": "w",
+        "label": "N"
+      },
+      {
+        "a": "w",
+        "b": "g"
+      },
+      {
+        "a": "t",
+        "b": "g",
+        "label": "1"
+      }
+    ],
+    "steps": [
+      {
+        "title": "What finds the framed thing?",
+        "why": "The pair: the key of Student and the key of Project.",
+        "result": "key: roll, pno",
+        "now": [
+          "s",
+          "p"
+        ],
+        "frames": [
+          {
+            "id": "f",
+            "nodes": [
+              "s",
+              "w",
+              "p"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "One guide for each pair",
+        "why": "The 1 stands at Teacher. So a row of “guides” is found by the pair alone, and the teacher is one more column.",
+        "result": "guides: roll, pno, tid",
+        "now": [
+          "g",
+          "t"
+        ],
+        "frames": [
+          {
+            "id": "f",
+            "nodes": [
+              "s",
+              "w",
+              "p"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

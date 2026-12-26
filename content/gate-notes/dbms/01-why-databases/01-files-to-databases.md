@@ -2,7 +2,7 @@
 id: files-to-databases
 subject: dbms
 chapter: why-databases
-title: From files to a database
+title: "From files to a database"
 order: 1
 prerequisites: []
 pyq_topics: [db/normalization]

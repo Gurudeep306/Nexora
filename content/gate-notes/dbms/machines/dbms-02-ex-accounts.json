@@ -1,0 +1,35 @@
+{
+  "kind": "database",
+  "view": "er/isa",
+  "title": "Savings or current",
+  "data": {
+    "whole": "Account",
+    "kinds": [
+      "Savings",
+      "Current"
+    ],
+    "people": [
+      {
+        "name": "A1",
+        "in": [
+          true,
+          false
+        ]
+      },
+      {
+        "name": "A2",
+        "in": [
+          false,
+          true
+        ]
+      },
+      {
+        "name": "A3",
+        "in": [
+          true,
+          false
+        ]
+      }
+    ]
+  }
+}

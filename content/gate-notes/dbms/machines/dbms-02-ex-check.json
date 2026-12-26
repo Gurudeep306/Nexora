@@ -1,0 +1,121 @@
+{
+  "kind": "database",
+  "view": "er/story",
+  "title": "A diagram against its text",
+  "data": {
+    "nodes": [
+      {
+        "id": "d",
+        "part": "entity",
+        "name": "Doctor",
+        "at": [
+          0,
+          0
+        ],
+        "small": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "t",
+        "part": "rel",
+        "name": "treats",
+        "at": [
+          1.5,
+          0
+        ],
+        "small": [
+          1,
+          0.8
+        ]
+      },
+      {
+        "id": "p",
+        "part": "entity",
+        "name": "Patient",
+        "at": [
+          3,
+          0
+        ],
+        "small": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "w",
+        "part": "entity",
+        "name": "Ward",
+        "at": [
+          3,
+          1.6
+        ],
+        "small": [
+          2,
+          2
+        ]
+      },
+      {
+        "id": "l",
+        "part": "rel",
+        "name": "lies in",
+        "at": [
+          0,
+          1.6
+        ],
+        "small": [
+          0,
+          2
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "d",
+        "b": "t"
+      },
+      {
+        "a": "p",
+        "b": "t"
+      },
+      {
+        "a": "d",
+        "b": "l"
+      },
+      {
+        "a": "w",
+        "b": "l"
+      }
+    ],
+    "lines": [
+      "Doctors treat patients.",
+      "Patients lie in wards."
+    ],
+    "steps": [
+      {
+        "title": "First sentence",
+        "why": "Doctor and Patient are boxes, and “treats” joins exactly these two.",
+        "read": 0,
+        "now": [
+          "d",
+          "t",
+          "p"
+        ]
+      },
+      {
+        "title": "Second sentence",
+        "why": "“Lie in” should join Patient and Ward. Here it is tied to Doctor.",
+        "result": "the diagram is wrong",
+        "read": 1,
+        "bad": [
+          "l"
+        ],
+        "now": [
+          "w",
+          "p"
+        ]
+      }
+    ]
+  }
+}

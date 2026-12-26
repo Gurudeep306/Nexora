@@ -1,0 +1,146 @@
+{
+  "kind": "database",
+  "view": "er/story",
+  "title": "A guide for a piece of work",
+  "hint": "A teacher guides one student on one project.",
+  "wide": true,
+  "data": {
+    "nodes": [
+      {
+        "id": "s",
+        "part": "entity",
+        "name": "Student",
+        "at": [
+          0,
+          1
+        ],
+        "small": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "w",
+        "part": "rel",
+        "name": "works on",
+        "at": [
+          1.5,
+          1
+        ],
+        "small": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "p",
+        "part": "entity",
+        "name": "Project",
+        "at": [
+          3,
+          1
+        ],
+        "small": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "g",
+        "part": "rel",
+        "name": "guides",
+        "at": [
+          1.5,
+          2.4
+        ],
+        "small": [
+          1,
+          3.4
+        ]
+      },
+      {
+        "id": "t",
+        "part": "entity",
+        "name": "Teacher",
+        "at": [
+          3.6,
+          2.4
+        ],
+        "small": [
+          1,
+          4.4
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "s",
+        "b": "w",
+        "label": "M"
+      },
+      {
+        "a": "p",
+        "b": "w",
+        "label": "N"
+      },
+      {
+        "a": "w",
+        "b": "g"
+      },
+      {
+        "a": "t",
+        "b": "g",
+        "label": "1"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Students work on projects",
+        "why": "Asha works on the robot and on the app. Omar works on the robot.",
+        "result": "3 pairs",
+        "add": [
+          "s",
+          "w",
+          "p"
+        ]
+      },
+      {
+        "title": "Each pair gets a guide",
+        "why": "Meera guides Asha on the robot. Who guides the pair (Asha, app)? The guide belongs to the pair, not to Asha and not to the robot.",
+        "add": [
+          "t"
+        ]
+      },
+      {
+        "title": "A diamond on a diamond?",
+        "why": "The plain ER model does not allow it: a line joins a diamond with a box.",
+        "add": [
+          "g"
+        ],
+        "bad": [
+          "g",
+          "w"
+        ]
+      },
+      {
+        "title": "A frame makes one thing",
+        "why": "The student, the project and their diamond are taken together and treated as one box. This is aggregation.",
+        "result": "now “guides” joins two boxes",
+        "now": [
+          "g"
+        ],
+        "frames": [
+          {
+            "id": "f",
+            "nodes": [
+              "s",
+              "w",
+              "p"
+            ],
+            "tone": "now"
+          }
+        ]
+      }
+    ]
+  }
+}
