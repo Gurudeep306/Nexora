@@ -2,7 +2,7 @@
 id: extended-er
 subject: dbms
 chapter: er-model
-title: Kinds of things: ISA and aggregation
+title: "Kinds of things: ISA and aggregation"
 order: 4
 prerequisites: []
 pyq_topics: []

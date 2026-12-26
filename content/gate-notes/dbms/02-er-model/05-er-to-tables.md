@@ -2,7 +2,7 @@
 id: er-to-tables
 subject: dbms
 chapter: er-model
-title: From the diagram to tables
+title: "From the diagram to tables"
 order: 5
 prerequisites: []
 pyq_topics: [db/er]

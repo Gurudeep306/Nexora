@@ -2,7 +2,7 @@
 id: relationships
 subject: dbms
 chapter: er-model
-title: Relationships: how many, and who must
+title: "Relationships: how many, and who must"
 order: 2
 prerequisites: []
 pyq_topics: [db/er]

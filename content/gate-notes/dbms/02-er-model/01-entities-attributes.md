@@ -2,7 +2,7 @@
 id: entities-attributes
 subject: dbms
 chapter: er-model
-title: Entities and attributes
+title: "Entities and attributes"
 order: 1
 prerequisites: []
 pyq_topics: [db/er]

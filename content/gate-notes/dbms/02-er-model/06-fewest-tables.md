@@ -2,7 +2,7 @@
 id: fewest-tables
 subject: dbms
 chapter: er-model
-title: The fewest tables
+title: "The fewest tables"
 order: 6
 prerequisites: []
 pyq_topics: [db/er]

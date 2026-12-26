@@ -2,7 +2,7 @@
 id: weak-entities
 subject: dbms
 chapter: er-model
-title: Weak entity sets
+title: "Weak entity sets"
 order: 3
 prerequisites: []
 pyq_topics: [db/er]

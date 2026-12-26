@@ -2,7 +2,7 @@
 id: three-levels
 subject: dbms
 chapter: why-databases
-title: Three levels and data independence
+title: "Three levels and data independence"
 order: 2
 prerequisites: []
 pyq_topics: [db/er]
