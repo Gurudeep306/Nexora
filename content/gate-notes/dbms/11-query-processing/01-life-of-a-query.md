@@ -63,8 +63,9 @@ Follow the query through the system. Every part hands something new to the next 
 The rest of the chapter opens these parts. First guessing sizes, then sorting, then the ways to join, and last the choice of the plan.
 
 :::intuition{#picture title="Keep this picture" depth="quick"}
-A query is an address in a taxi. You say where you want to go. The driver knows the map, thinks of a few ways, guesses how long each takes, and drives one of them. SQL is the
-address, the catalog is the map, and the plan is the way.
+A query is an address in a taxi. You say where you want to go. The driver knows the map, guesses how long each way takes, and drives one.
+
+SQL is the address, the catalog is the map, and the plan is the way.
 :::
 
 :::world{#world}

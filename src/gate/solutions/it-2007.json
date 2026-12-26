@@ -4814,6 +4814,7 @@
     },
     "it-2007-cs-65": {
       "approach": "Under a uniform distribution, the selectivity of A ≤ v is (v − min)/(max − min). Multiply by the number of tuples.",
+      "shortcut": "Read it as a length: 100 out of 500 is a fifth. A fifth of 1000 rows is 200: option (D).\n\n- **Works when:** the values are spread evenly over an interval.\n- **Fails when:** the values are whole numbers and few. Then count them: from 0 to 5, the condition $A \\le 1$ keeps 2 of 6 values, not a fifth.",
       "concepts": [
         "selectivity estimation",
         "uniform distribution",
@@ -4974,6 +4975,7 @@
     },
     "it-2007-cs-68": {
       "approach": "First discard rewrites that are not even legal (selections on attributes the relation lacks), then pick the legal plan that filters the small branch relation first and joins the large relations last.",
+      "shortcut": "Strike first: `account` and `depositor` have no `b-city`, so (C) and (D) are not even allowed. (B) joins the two big tables first. (A) is left.\n\n- **Works when:** the schemas are printed and one table is said to be small.\n- **Fails when:** all four options are allowed. Then compare the rows in the middle of each.",
       "concepts": [
         "Selection pushdown",
         "Join ordering",

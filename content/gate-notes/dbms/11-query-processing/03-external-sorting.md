@@ -82,7 +82,9 @@ $$P = 1 + \left\lceil \log_{M-1} \left\lceil \frac{b}{M} \right\rceil \right\rce
 
 $$\text{transfers} = 2 \cdot b \cdot P$$
 
-The 1 is pass 0. The logarithm says how often the runs can be divided by $M - 1$. Each pass reads and writes every block. If the sorted rows go straight to the next operator, the last writing is not done: $2bP - b$. The question says which one it wants.
+The 1 is pass 0. The logarithm says how often the runs can be divided by $M - 1$. Each pass reads and writes every block.
+
+If the sorted rows go straight to the next operator, the last writing is not done: $2bP - b$. The question says which one it wants.
 :::
 
 ::::example{#ex-passes level="medium" title="100 blocks, 5 frames" depth="quick"}

@@ -1873,6 +1873,7 @@
     },
     "cse-2021-1-cs-23": {
       "approach": "With uniform, independent attributes, estimate the selectivity of the OR with inclusion–exclusion: $P(X \\lor Y) = P(X) + P(Y) - P(X)P(Y)$.",
+      "shortcut": "Count who is **left out**: neither condition holds. $\\tfrac{5}{15} \\cdot \\tfrac{19}{20} \\cdot 1200 = 380$ are out, so 820 are in.\n\n- **Works when:** the conditions are joined by OR and are independent. No overlap has to be subtracted.\n- **Fails when:** they are joined by AND. Then multiply the two shares directly: $\\tfrac{10}{15} \\cdot \\tfrac{1}{20} \\cdot 1200 = 40$.",
       "concepts": [
         "Selectivity estimation",
         "Inclusion–exclusion",

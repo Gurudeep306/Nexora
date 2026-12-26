@@ -72,8 +72,8 @@ of the rows.
 
 ## How many rows does σ keep?
 
-**Picture it:** in a lottery you win with a number above 6, **or** with a red ticket. How many winners will there be? Counting the high numbers and the red tickets and adding them is
-nearly right. But the red ticket with a high number has been counted two times.
+**Picture it:** in a lottery you win with a number above 6, **or** with a red ticket. How many winners will there be? Adding high numbers and red tickets is
+nearly right. But a red ticket with a high number has been counted two times.
 
 - One condition paints whole columns of the field. The other one paints whole rows.
 - With **and**, only the crossing counts. With **or**, everything painted counts, and the crossing counts once.

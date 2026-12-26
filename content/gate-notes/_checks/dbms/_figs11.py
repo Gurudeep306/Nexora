@@ -96,6 +96,11 @@ add("product", "processing/tree", "A product is never needed here", "The lines a
     dict(title="Everything with everything", why="6 courses and 12 enrolments give {rows} pairs. Nearly all of them say nothing.", plan=["project", "title", ["product", "course", "enrolled"]], now="×"),
     dict(title="Only pairs that belong together", why="The same two tables, joined on course_id: {rows} rows. A product followed by its condition is a join, so take the join at once.", plan=["project", "title", JOIN], now="⋈ course_id"),
 ])
+add("lower", "processing/tree", "One floor lower, the same answer", "Compare the thickness of the line below the top.", steps=[
+    dict(title="The condition on top", why="All {rows} rows of the join are made. Then the condition looks for Asha.", plan=["project", "course_id", ["select", "name = Asha", ["join", "roll", "student", "enrolled"]]], now="⋈ roll"),
+    dict(title="The condition below", why="name is a column of student. So look for Asha there first: {rows} row is left for the join.", plan=["project", "course_id", ["join", "roll", ["select", "name = Asha", "student"], "enrolled"]], now="σ name = Asha"),
+    dict(title="The same courses come out", why="{rows} rows, exactly those that came out before.", plan=["project", "course_id", ["join", "roll", ["select", "name = Asha", "student"], "enrolled"]], now="π course_id"),
+])
 add("rewrite", "processing/tree", "The tree gets lighter", "Titles of CS courses with an enrolment above 85 marks.", wide=True, steps=[
     dict(title="As it stands", why="Join first: {rows} rows go up, and the condition above throws most of them away.", plan=W1, now="⋈ course_id"),
     dict(title="Cut the condition in two", why="marks > 85 reads only enrolled, so it goes down on that side. {rows} rows pass.", plan=W2, now="σ marks > 85"),
