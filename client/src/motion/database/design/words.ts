@@ -31,3 +31,5 @@ export function relation(id: string, t: Given, o: { row?: (i: number) => Partial
 /** Several cases of one figure as buttons; nothing when there is only one. */
 export const cases = <T extends { name: string }>(key: string, label: string, all: T[]): Control[] => (all.length > 1 ? [{ kind: 'choice', key, label, options: all.map((x, i): [string, string] => [String(i), x.name]) }] : [])
 export const chosen = <T,>(all: T[], v: string | undefined) => all[Number(v ?? 0)] ?? all[0]
+/** A small number written as a power: 2³. */
+export const raised = (n: number) => [...String(n)].map((c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('')

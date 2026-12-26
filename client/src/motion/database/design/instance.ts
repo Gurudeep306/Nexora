@@ -81,7 +81,7 @@ export const views: Views = {
         n.step('Take away the empty Y', 'The same count again. Now the one way in which both are empty was taken away twice.', [formula(String.raw`3^{${size}} - 2^{${size}} - \now{2^{${size}}} = ${p3 - 2 * p2}`)])
         n.step('Put one back', 'It was counted out two times and must go only once.', [formula(String.raw`3^{${size}} - 2 \cdot 2^{${size}} + \now{1} = ${pairs.length}`)], { result: `${pairs.length} dependencies` })
       } else n.step('Take away the empty Y', `The attributes are in X or in neither: ${p2} ways, and the one with an empty X is already gone.`, [formula(String.raw`3^{${size}} - \now{2^{${size}}} = ${pairs.length}`)], { result: `${pairs.length} dependencies` })
-      n.step('Count again by the size of X', kind === 'apart' ? 'Choose X. Then Y is any set of the other attributes, but not the empty one.' : 'Choose X. Then Y is any part of it, but not the empty one.', [table(0), formula(String.raw`\text{sum} = 0`)])
+      n.step('Count again by the size of X', kind === 'apart' ? 'Choose X. Then Y is any set of the other attributes, but not the empty one.' : 'Choose X. Then Y is any part of it, but not the empty one.', [table(0)])
       by.forEach((r, i) => n.step(`X has ${many(r.k, 'attribute')}`, r.y ? `${r.x} ${r.x === 1 ? 'set' : 'sets'} of this size, and ${r.y} ${r.y === 1 ? 'set' : 'sets'} Y for each.` : 'No attribute is left for Y.', [table(i + 1, i), formula(String.raw`\text{sum} = \now{${by.slice(0, i + 1).reduce((s, q) => s + q.x * q.y, 0)}}`)], i === size - 1 ? { result: `${pairs.length}, as before` } : {}))
       return n.done()
     },
@@ -96,7 +96,7 @@ export const views: Views = {
       n.step(`Two rows with the same ${show(f.left)}`, `Take any two rows of the table. Only when they agree in ${show(f.left)} does ${showFd(f)} speak at all.`, at(d.same, (_, c) => (f.left.includes(c) ? 'seen' : undefined)))
       n.step(`Then ${show(f.right)} is the same too`, `The other columns are free: ${list(d.cols.filter((c) => !f.left.includes(c) && !f.right.includes(c)))} may be equal or not.`, at(d.same, (_, c) => (f.left.includes(c) ? 'seen' : f.right.includes(c) ? 'done' : undefined)), { result: `agree in ${list(eq(d.same))}` })
       n.step('This is what it forbids', `The same ${show(f.left)} with two values of ${show(f.right)}. A table in which this can happen does not have the dependency.`, at(d.not, (_, c) => (f.left.includes(c) ? 'seen' : f.right.includes(c) ? 'bad' : undefined)), { result: `${showFd(f)} is broken` })
-      n.step('The other direction is free', `Two different ${show(f.left)} may have the same ${show(f.right)}. ${showFd({ left: f.right, right: f.left })} is another sentence, and nobody promised it.`, at(d.other, (_, c) => (f.right.includes(c) ? 'done' : f.left.includes(c) ? 'now' : undefined)))
+      n.step('The other direction is free', `Two rows with different values of ${show(f.left)} may have the same ${show(f.right)}. ${showFd({ left: f.right, right: f.left })} is another sentence, and nobody promised it.`, at(d.other, (_, c) => (f.right.includes(c) ? 'done' : f.left.includes(c) ? 'now' : undefined)))
       return n.done()
     },
   }),

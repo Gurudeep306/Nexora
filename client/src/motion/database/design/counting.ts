@@ -3,7 +3,7 @@ import { view, type Views } from '../../compiler/view.ts'
 import { db, type AnyPanel, type Tone } from '../picture.ts'
 import { attrs, show } from '../rules/fd.ts'
 import { subsets } from '../rules/nf.ts'
-import { cases, chosen, formula, list, many, tablePanel } from './words.ts'
+import { cases, chosen, formula, list, many, raised, tablePanel } from './words.ts'
 
 interface Case { name: string; schema: string; keys: string[] }
 const has = (a: string[], b: string[]) => b.every((x) => a.includes(x))
@@ -34,7 +34,7 @@ export const views: Views = {
       }
       n.step(`${show(key)} alone`, `The smallest superkey is the key itself. Every other superkey contains ${show(key)} and something more.`, at(0), { result: '1 superkey' })
       free.forEach((a, i) => n.step(`Switch ${a} on or off`, `Each superkey so far exists once without ${a} and once with it. The number doubles.`, at(i + 1), { result: `${2 ** (i + 1)} superkeys` }))
-      n.step(`${2 ** free.length} superkeys of ${2 ** all.length} sets`, `${many(free.length, 'attribute')} outside the key, each in or out. A set without all of ${show(key)} is none.`, at(free.length, true), { result: `2^(${all.length} − ${key.length}) = ${2 ** free.length}` })
+      n.step(`${many(2 ** free.length, 'superkey')} of ${2 ** all.length} sets`, `${free.length ? `${many(free.length, 'attribute')} outside the key, each in or out` : 'The key takes every attribute, so nothing is free'}. A set without all of ${show(key)} is none.`, at(free.length, true), { result: `2${raised(free.length)} = ${2 ** free.length}` })
       return n.done()
     },
   }),

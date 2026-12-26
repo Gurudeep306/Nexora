@@ -5,9 +5,9 @@
   "data": {
     "ask": "One hostel table: stay(student, room, warden). A room has one warden, and the key is student. What goes wrong?",
     "lines": [
-      "1. A room is empty, so its warden cannot be stored.",
-      "2. The last student leaves, and the warden is lost.",
-      "3. A warden changes in one row of four."
+      "1. note the warden of an empty room",
+      "2. the last student leaves a room",
+      "3. a warden changes in 1 row of 4"
     ],
     "events": [
       {

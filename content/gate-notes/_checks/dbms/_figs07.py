@@ -40,7 +40,7 @@ add("anomalies", "dependencies/anomaly", "Change, add, delete", "Try all three. 
 add("split", "dependencies/split", "The table falls into two", "Compare the number of cells before and after.", wide=True, table=WIDE,
     parts=[dict(name="enrolled", cols=["roll", "course_id", "marks"], key=["roll", "course_id"]), dict(name="course", cols=["course_id", "title", "teacher"], key=["course_id"])],
     end="Arun takes over C1: one row changes. C6 without students: one new row. Omar leaves: the course stays.")
-add("which", "dependencies/which", "Name the anomaly", ask="One hostel table: stay(student, room, warden). A room has one warden, and the key is student. What goes wrong?", lines=["1. A room is empty, so its warden cannot be stored.", "2. The last student leaves, and the warden is lost.", "3. A warden changes in one row of four."],
+add("which", "dependencies/which", "Name the anomaly", ask="One hostel table: stay(student, room, warden). A room has one warden, and the key is student. What goes wrong?", lines=["1. note the warden of an empty room", "2. the last student leaves a room", "3. a warden changes in 1 row of 4"],
     events=[dict(text="Event 1", is_="insertion"), dict(text="Event 2", is_="deletion"), dict(text="Event 3", is_="update")])
 for e in FIGS["which"]["events"]:
     e["is"] = e.pop("is_")
