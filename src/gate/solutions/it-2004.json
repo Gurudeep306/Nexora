@@ -4618,7 +4618,8 @@
       "pitfalls": [
         "{street, city, state} and pincode are not keys — they don't determine empcode or name."
       ],
-      "verification": "$pincode^+=\\{pincode, city, state\\}$ — not a superkey, and the RHS is non-prime ⇒ 3NF violation."
+      "verification": "$pincode^+=\\{pincode, city, state\\}$ — not a superkey, and the RHS is non-prime ⇒ 3NF violation.",
+      "shortcut": "Key: `empcode`. The pin code gives city and state, and it is no key: 2NF, not 3NF. Now see which option names exactly this.\n\n- **Works when:** the key is a single attribute, so 2NF is certain.\n- **Fails when:** the key has several attributes. Then test the halves first."
     },
     "it-2004-it-76": {
       "approach": "Arithmetic on NULL stays NULL, and AVG ignores NULLs in both the sum and the count.",

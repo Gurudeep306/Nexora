@@ -4970,7 +4970,8 @@
         "Treating A →→ C as if it implied A → C.",
         "Forgetting that every FD is also an MVD."
       ],
-      "verification": "The two-tuple relation (1,1,1), (1,1,2) satisfies the premises of (i) and (iii) but violates their conclusions."
+      "verification": "The two-tuple relation (1,1,1), (1,1,2) satisfies the premises of (i) and (iii) but violates their conclusions.",
+      "shortcut": "From $\\to$ you may go to $\\twoheadrightarrow$, never back. (i) and (iii) end in $\\to$ with nothing but $\\twoheadrightarrow$ to support it: out. (ii) and (iv) end in $\\twoheadrightarrow$: valid.\n\n- **Works when:** the claim can be traced from an FD to an MVD.\n- **Fails when:** the FD that is claimed follows from another FD that is given."
     },
     "it-2007-cs-68": {
       "approach": "First discard rewrites that are not even legal (selections on attributes the relation lacks), then pick the legal plan that filters the small branch relation first and joins the large relations last.",

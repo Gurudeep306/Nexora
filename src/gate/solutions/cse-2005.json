@@ -1726,7 +1726,8 @@
           "reason": "True: with attributes $\\{X, Y\\}$ the only possible non-trivial FDs are $X\\to Y$ or $Y\\to X$, whose LHS is then a key."
         }
       ],
-      "verification": "The classic (street, city, zip) example confirms the BCNF limitation."
+      "verification": "The classic (street, city, zip) example confirms the BCNF limitation.",
+      "shortcut": "Two guarantees: 3NF always gives lossless **and** preserving. BCNF always gives only lossless. The option that promises both for BCNF is false.\n\n- **Works when:** an option contains “always possible”.\n- **Fails when:** only “lossless” is promised for BCNF. That is true."
     },
     "cse-2005-cs-30": {
       "approach": "Joining the projections of $r$ always reproduces every original tuple, so $r \\subseteq s$; \"lossy\" means the join adds spurious tuples, making the containment proper.",
@@ -1782,7 +1783,8 @@
           "reason": "$r * s$ on the same scheme is the intersection $r \\cap s = r$, which is not $s$ (they differ)."
         }
       ],
-      "verification": "The two-tuple example gives |r| = 2, |s| = 4."
+      "verification": "The two-tuple example gives |r| = 2, |s| = 4.",
+      "shortcut": "A join of projections always gives back the old rows: $r \\subseteq s$. Lossy only means that there are more: $r \\subset s$.\n\n- **Works when:** $s$ is the natural join of projections of $r$.\n- **Fails when:** the decomposition is lossless. Then $r = s$."
     },
     "cse-2005-cs-31": {
       "approach": "sum is passed by value, so main's sum stays 0. foo peels the last digit and recurses before printing, so the digits are printed in reverse order of peeling — i.e. most significant first.",

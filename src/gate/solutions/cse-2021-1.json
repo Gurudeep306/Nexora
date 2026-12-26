@@ -2627,7 +2627,8 @@
           "reason": "D1 is lossless."
         }
       ],
-      "verification": "Chase test for D1: the row of (P,Q,S,T) becomes all-distinguished after applying Q → Y, Y → ZW and P → X ✓."
+      "verification": "Chase test for D1: the row of (P,Q,S,T) becomes all-distinguished after applying Q → Y, Y → ZW and P → X ✓.",
+      "shortcut": "The key is $PQST$. $D_1$ has it as a part. In $D_2$ no part holds it: lossy at once. For $D_1$ merge over $PT$, $Q$ and $Y$, each a key of the part that comes in.\n\n- **Works when:** no part holds a candidate key. That alone proves “lossy”.\n- **Fails when:** a part does hold a key. Then lossless still has to be shown."
     },
     "cse-2021-1-cs-34": {
       "approach": "By Lagrange, a proper non-trivial subgroup of a group of order 6 has order 2 or 3 — prime, hence cyclic; G itself can be the non-abelian S3.",

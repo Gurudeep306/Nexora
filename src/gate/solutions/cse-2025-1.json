@@ -5456,7 +5456,7 @@
           "reason": "BCNF implies 3NF, and team is in BCNF."
         }
       ],
-      "shortcut": "Every FD has the key on its left ⇒ team is BCNF ⇒ (A), (D) false. Splitting on the key is always lossless and gives 2-attribute (BCNF) relations ⇒ (B), (C) true.",
+      "shortcut": "The key `name` is the left side of both arrows: BCNF, so (A) and (D) are false. A split on the key with two columns each is lossless and in BCNF: (B) and (C).\n\n- **Works when:** every left side is a key and each part keeps the key.\n- **Fails when:** an arrow starts from another column. Then test the whole table first.",
       "pitfalls": [
         "Assuming a relation must be \"not normalized\" because the question decomposes it — here the decomposition is unnecessary but harmless."
       ],

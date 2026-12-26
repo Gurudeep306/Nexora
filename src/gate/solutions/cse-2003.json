@@ -6026,7 +6026,8 @@
       "pitfalls": [
         "Treating Roll_number alone as the key: it does not determine Date_of_birth."
       ],
-      "verification": "Closure {Roll, DOB}+ = {Roll, DOB, Name, Age}, confirming the key."
+      "verification": "Closure {Roll, DOB}+ = {Roll, DOB, Name, Age}, confirming the key.",
+      "shortcut": "Look at the four named columns only. `Date_of_birth` is on no right side, so every key holds it, together with the roll number or the name. It gives `Age` alone, and `Age` is in no key: 1NF only.\n\n- **Works when:** only the arrows inside the named columns are taken.\n- **Fails when:** an arrow runs over a column that was left out. Then work out the inherited arrow first."
     },
     "cse-2003-cs-86": {
       "approach": "The query joins each grade with its student and its course, keeps rows where the course is Korth's and the grade is A, and projects names. A join with filters is existential: one qualifying row suffices.",

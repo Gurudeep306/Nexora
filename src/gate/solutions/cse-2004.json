@@ -3486,7 +3486,8 @@
       "pitfalls": [
         "Missing the second candidate key and calling rollNo non-prime (would give 2NF)."
       ],
-      "verification": "Closure of {name} alone is {name, rollNo} — not a key, confirming the BCNF violation."
+      "verification": "Closure of {name} alone is {name, rollNo} — not a key, confirming the BCNF violation.",
+      "shortcut": "`name` and `rollNo` give each other, so both stand in a key together with `courseNo`. `name → rollNo` starts from a non-key and ends in a prime column: exactly 3NF.\n\n- **Works when:** two columns are names for the same thing, and the key needs a further column.\n- **Fails when:** `name` alone were a key of the whole. Then it would be BCNF."
     },
     "cse-2004-cs-51": {
       "approach": "The join pairs each girl with every boy who has at least as many marks; projecting those girls and subtracting them from all girls leaves girls who beat every boy.",

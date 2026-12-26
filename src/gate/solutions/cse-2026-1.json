@@ -3675,7 +3675,7 @@
           "reason": "3NF ⊂ 2NF, so the always-available dependency-preserving 3NF decomposition is also a 2NF one."
         }
       ],
-      "shortcut": "Only BCNF can force losing an FD. So every \"always possible\" claim for 1NF/2NF/3NF is true and every \"not always possible\" claim for them is false; for BCNF it is the reverse.",
+      "shortcut": "3NF always keeps all dependencies, and the weaker forms 1NF and 2NF contain it. Only BCNF may lose one. So “always” is right for 1NF to 3NF, “not always” only for BCNF.\n\n- **Works when:** the statements speak about what is possible for **every** table.\n- **Fails when:** lossless alone is asked. That is always possible, also for BCNF.",
       "pitfalls": [
         "Reading (C) and (D) as positive claims — both are phrased \"*not* always possible\".",
         "Thinking a stronger form (2NF) is easier than 3NF to preserve — it is weaker, so any 3NF solution works."

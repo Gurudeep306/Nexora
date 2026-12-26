@@ -3112,7 +3112,8 @@
       "pitfalls": [
         "3NF is a relaxation of BCNF only for prime right-hand sides."
       ],
-      "verification": "The example $R(A,B,C)$, $AB\\rightarrow C$, $C\\rightarrow B$ is in 3NF (B is prime) but not in BCNF ($C$ is not a superkey)."
+      "verification": "The example $R(A,B,C)$, $AB\\rightarrow C$, $C\\rightarrow B$ is in 3NF (B is prime) but not in BCNF ($C$ is not a superkey).",
+      "shortcut": "In 3NF, but not in BCNF: BCNF fails, so $X$ is **no superkey**. 3NF holds, so the second gate was open: $Y$ is **prime**.\n\n- **Works when:** the arrow in question is the one that breaks BCNF.\n- **Fails when:** the table is in BCNF. Then no such arrow exists."
     },
     "cse-2020-cs-37": {
       "approach": "Two schedules are conflict equivalent iff they order every conflicting pair (same item, different transactions, at least one write) the same way. List the conflicting pairs of the given schedule and check each option.",

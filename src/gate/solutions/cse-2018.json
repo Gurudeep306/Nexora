@@ -3267,7 +3267,8 @@
       "pitfalls": [
         "Missing the second candidate key {email, courseid} in Schema II, which is what makes rollno prime."
       ],
-      "verification": "Closure: {email, courseid}+ = {email, rollno, courseid}, confirming it is a key and rollno is prime."
+      "verification": "Closure: {email, courseid}+ = {email, rollno, courseid}, confirming it is a key and rollno is prime.",
+      "shortcut": "“In 3NF, not in BCNF” means: some left side is no key, and what it gives is **in** a key. Only one table has a non-key that gives a key column.\n\n- **Works when:** the primary key and all arrows of each table are given.\n- **Fails when:** a table has a second key that is not marked. Work it out first."
     },
     "cse-2018-cs-43": {
       "approach": "A permutation of 100 numbers has 99 adjacent positions to swap, giving the degree; adjacent swaps (bubble-sort moves) can turn any permutation into any other, so the graph is connected.",

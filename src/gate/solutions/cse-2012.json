@@ -694,7 +694,8 @@
           "reason": "Every BCNF relation is simultaneously in 3NF."
         }
       ],
-      "verification": "Hierarchy 1NF ⊃ 2NF ⊃ 3NF ⊃ BCNF ⊃ 4NF is standard."
+      "verification": "Hierarchy 1NF ⊃ 2NF ⊃ 3NF ⊃ BCNF ⊃ 4NF is standard.",
+      "shortcut": "Stricter lies inside: BCNF ⊂ 3NF. So “every BCNF table is in 3NF” is true. The three others fall by $AB \\to C$, $C \\to B$, or by a chain.\n\n- **Works when:** a statement compares two of the forms 1NF to BCNF.\n- **Fails when:** dependency preservation is mentioned. That is no matter of the rings."
     },
     "cse-2012-cs-3": {
       "approach": "A `switch` jumps to the matching `case` and then falls through every following case until a `break` — there is none here, so all three `printf`s run.",

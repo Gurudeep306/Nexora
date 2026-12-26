@@ -2314,7 +2314,8 @@
       "pitfalls": [
         "Seeing that S → Q has a prime attribute on the right and calling Z BCNF — that only makes it 3NF."
       ],
-      "verification": "Closure of S in Z is {S, Q} ≠ QRS, so S is not a superkey of Z."
+      "verification": "Closure of S in Z is {S, Q} ≠ QRS, so S is not a superkey of Z.",
+      "shortcut": "Cheapest first. Common: $R$, and $R \\to P$ covers $Y$: lossless, and each arrow lies in a part. In $Z$ the arrow $S \\to Q$ starts from no key: not BCNF. So only II.\n\n- **Works when:** each given arrow lies completely in one part.\n- **Fails when:** an arrow lies in no part. Then II needs the walk."
     },
     "cse-2019-cs-33": {
       "approach": "Each TLB entry maps one whole page, so translation without a miss covers 128 pages. Count addresses per page in words because memory is word-addressable.",

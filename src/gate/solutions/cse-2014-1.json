@@ -2355,7 +2355,8 @@
           "reason": "S1 is true."
         }
       ],
-      "verification": "Original set: $AB^+ = \\{A,B,C,E\\}$; proposed: $\\{A,B,C\\}$ — they differ."
+      "verification": "Original set: $AB^+ = \\{A,B,C,E\\}$; proposed: $\\{A,B,C\\}$ — they differ.",
+      "shortcut": "S1: with two attributes each left side is a key, so BCNF. S2: test **one** old arrow with the new list: $(AB)^+ = ABC$ lacks $E$. So S2 is false.\n\n- **Works when:** the claimed cover lost something. One closure shows it.\n- **Fails when:** the closures all agree. Then all arrows must be checked in both directions."
     },
     "cse-2014-1-cs-31": {
       "approach": "For each request: check it against Need and Available, pretend to grant it, then run the safety algorithm on the new state.",

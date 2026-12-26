@@ -1,0 +1,58 @@
+"""Chapter 8: what the lessons and figures say, worked out from the definitions (_lib_nf.py)."""
+import itertools
+
+from _figs08 import FIGS
+from _lib_fd import as_fds, follows, keys, plus, superkeys, word
+from _lib_nf import level, level_of_part, lossless, lost, mvd, prime, says
+
+FIGS.check()
+ks = lambda s, f: sorted(map(word, keys(s, f)))  # noqa: E731
+three = lambda p, s, f: (lossless(p, s, f), not lost(p, s, f), all(level_of_part(x, s, f) == 4 for x in p))  # noqa: E731
+
+# ── first-second-form ───────────────────────────────────────────────────────
+flat = {(c, f"t{c}", b) for c, n in enumerate([2, 3, 1]) for b in range(n)}
+assert len(flat) == 6 and not says("ITB", flat, "I", "B") and says("ITB", flat, "I", "T")
+s, f = "ABCDE", "AB -> C; B -> D; D -> E"
+assert ks(s, f) == ["AB"] and plus("B", s, f) == set("BDE") and level(s, f) == 1 and three(["BDE", "ABC"], s, f)[:2] == (True, True)
+# H hostel, N number, F floor, B beds
+assert level("NFB", "N -> FB") == 4 and ks("HNFB", "HN -> B; N -> F") == ["HN"] and level("HNFB", "HN -> B; N -> F") == 1
+# One letter less than the key is enough: a smaller part never gives more.
+assert all(plus(a, s, f) <= plus(b, s, f) for n in (1, 2) for b in itertools.combinations(s, n + 1) for a in itertools.combinations(b, n))
+
+# ── third-form ──────────────────────────────────────────────────────────────
+s, f = "ABCDE", "AB -> C; C -> D; D -> BE"
+assert ks(s, f) == ["AB", "AC", "AD"] and level(s, f) < 3
+assert [(word(x), a) for x, y in as_fds(f) for a in y if set(x) not in superkeys(s, f) and a not in prime(s, f)] == [("D", "E")]
+# F flat, M month, T tenant, A agent
+assert ks("FMTA", "FM -> TA; A -> F") == ["AM", "FM"] and "F" in prime("FMTA", "FM -> TA; A -> F") and level("FMTA", "FM -> TA; A -> F") == 3
+
+# ── bcnf ────────────────────────────────────────────────────────────────────
+assert ks("ABCD", "AB -> CD; C -> A") == ["AB", "BC"] and level("ABCD", "AB -> CD; C -> A") == 3
+learns = "RS -> T; T -> S"
+assert level("RST", learns) == 3 and three(["TS", "RT"], "RST", learns) == (True, False, True)
+assert level("ABCD", "A -> BCD; BC -> AD") == 4 and level("IMN", "I -> MN") == 4
+
+# ── highest-form ────────────────────────────────────────────────────────────
+assert level("ABC", "A -> B; B -> C") == 2  # every non-prime attribute depends fully on the key A, and 3NF fails
+
+# ── dependency-preservation ─────────────────────────────────────────────────
+s, f = "ABC", "A -> B; B -> C; C -> A"
+assert follows("C", "B", s, f) and follows("B", "A", s, f) and not lost(["AB", "BC"], s, f) and 2**5 - 1 == 31
+shown = [[three(x["parts"], x["schema"], x["fds"]) for x in FIGS[n]["splits"]] for n in ("lamps", "preserved")]
+assert shown[0] == [(True, True, True), (True, False, True), (False, False, True)]
+assert [x[1] for x in shown[1]] == [True, False]
+
+# ── multivalued ─────────────────────────────────────────────────────────────
+for name, want in (("swap", [True, False]), ("claims", [True, True, False])):
+    cases = FIGS[name]["cases"]
+    got = [mvd("ABC", {tuple(r) for r in c["table"]["rows"]}, "A", "B") for c in cases]
+    assert got == want, name
+assert 3 * 4 == 12 and 3 + 4 == 7
+
+# ── design-in-practice ──────────────────────────────────────────────────────
+# L roll, N name, R room, B block, W warden, P rent
+f = "L -> N; L -> R; R -> BP; B -> W"
+assert three(["LNR", "RBP", "BW"], "LNRBWP", f) == (True, True, True)
+# C copy, I isbn, T title, M member, D due
+assert three(["CIMD", "IT"], "CITMD", "C -> I; I -> T; C -> MD") == (True, True, True)
+print("chapter 8: figures and open examples agree with the definitions")

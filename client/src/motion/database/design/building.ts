@@ -90,10 +90,11 @@ export const views: Views = {
       const yes = (b: boolean) => (b ? 'yes' : 'no')
       const at = (k: number): AnyPanel[] => [fdsPanel(all, fs, () => undefined, (i) => (k >= 0 && rows[k]?.keep.includes(fs[i]) ? 'bad' : undefined)), tablePanel('t', ['split', 'lossless', 'keeps FDs', 'BCNF'], rows.map((r, i) => ({ id: `r${i}`, cells: [r.name, ...(i <= k ? [yes(r.loss), yes(!r.keep.length), yes(r.bc)] : ['', '', ''])], tone: i === k ? ('now' as const) : undefined, tones: i < k ? [undefined, r.loss ? 'done' : 'bad', r.keep.length ? 'bad' : 'done', r.bc ? 'done' : 'bad'] : undefined })))]
       const bad = fs.find((f) => !isSuperkey(f.left, all, fs))
-      n.step(`R(${show(all)}) with ${fs.map(showFd).join(', ')}`, `${keys(all, fs).length > 1 ? 'Keys' : 'Key'} ${list(keys(all, fs).map(setOf))}. ${bad ? `${showFd(bad)} breaks BCNF, so the table must be split.` : ''} There are only ${rows.length} ways.`, at(-1))
+      n.step(`R(${show(all)}) with ${fs.map(showFd).join(', ')}`, `${keys(all, fs).length > 1 ? 'Keys' : 'Key'} ${list(keys(all, fs).map(setOf))}. ${bad ? `${showFd(bad)} breaks BCNF, so the table must be split.` : ''} ${rows.some((r) => r.parts.length > 2) ? `Compare ${rows.length} ways.` : `There are only ${rows.length} ways.`}`, at(-1))
       rows.forEach((r, i) => {
         const common = r.parts[0].filter((a) => r.parts[1]?.includes(a))
-        n.step(r.name, r.parts.length === 1 ? 'No split: nothing is lost, and nothing is repaired.' : `They share ${show(common)}, which ${r.loss ? 'is' : 'is not'} a key of a part. ${r.keep.length ? `${list(r.keep.map(showFd))} ${isAre(r.keep)} lost.` : 'No dependency is lost.'}`, at(i))
+        const join = r.parts.length > 2 ? `The chase says: ${r.loss ? 'lossless' : 'lossy'}.` : `They share ${show(common)}, which ${r.loss ? 'is' : 'is not'} a key of a part.`
+        n.step(r.name, r.parts.length === 1 ? 'No split: nothing is lost, and nothing is repaired.' : `${join} ${r.keep.length ? `${list(r.keep.map(showFd))} ${isAre(r.keep)} lost.` : 'No dependency is lost.'}`, at(i))
       })
       const all3 = rows.filter((r) => r.loss && !r.keep.length && r.bc).length
       n.step(all3 ? `${many(all3, 'split')} with three times yes` : 'No row has three times yes', all3 ? 'Here BCNF costs nothing.' : 'This table cannot have BCNF, a lossless join and all its dependencies at once. The designer has to choose.', at(rows.length), { result: all3 ? 'possible' : 'impossible here' })

@@ -4850,7 +4850,8 @@
       "pitfalls": [
         "Inventing $\\text{street} \\to \\text{city}$ from \"unique street names\" — the question says no other FDs hold."
       ],
-      "verification": "With only key-based FDs, every relation is in BCNF by definition."
+      "verification": "With only key-based FDs, every relation is in BCNF by definition.",
+      "shortcut": "Write the keys: `sid` and (`sname`, `city`); `pid`; (`sid`, `pid`). No other arrow exists, so every left side is a key: BCNF.\n\n- **Works when:** the text says that only the keys give something.\n- **Fails when:** a further arrow is stated, such as `pincode → city`. Then test it."
     },
     "cse-2009-cs-57": {
       "shortcut": "Frames on the link: $T_p/T_t = 25$. The next power of two is $32 = 2^5$.\n\n- **Works when:** the question asks for the frames **in transit within the link**.\n- **Fails when:** full utilization is asked. Then it is $1 + 2a = 51$ frames and 6 bits, and that is no option here.",

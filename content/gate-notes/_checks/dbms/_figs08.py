@@ -134,6 +134,7 @@ add("ex-one-cut", "bcnf", "One cut", tables=one("R", "ABCD", "A -> BCD; C -> D")
 add("ex-two-cuts", "bcnf", "Two cuts", tables=one("R", "ABCDE", "A -> B; C -> D"))
 add("ex-price", "bcnf", "A cut with a price", tables=one("R", "ABCD", "ABC -> D; D -> A"))
 add("ex-possible", "tried", "Here all three are possible", wide=True, schema="ABC", fds="A -> B; B -> C", splits=[["ABC"], ["AB", "AC"], ["AB", "BC"], ["AC", "BC"]])
+add("ex-both-orders", "tried", "Two orders of cutting, and a third way", wide=True, schema="ABC", fds="A -> B; C -> B", splits=[["AB", "AC"], ["BC", "AC"], ["AB", "BC", "AC"]])
 
 # ── multivalued ─────────────────────────────────────────────────────────────
 CTB = dict(name="uses", cols=["course", "teacher", "book"], rows=[["C1", "Meera", "Korth"], ["C1", "Meera", "Date"], ["C1", "Kabir", "Korth"], ["C1", "Kabir", "Date"]])

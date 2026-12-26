@@ -1344,7 +1344,8 @@
           "reason": "The table (atomic fields) is in 1NF."
         }
       ],
-      "verification": "Decomposing into (F1,F3), (F2,F4), (F1,F2,F5) would be needed for 2NF."
+      "verification": "Decomposing into (F1,F3), (F2,F4), (F1,F2,F5) would be needed for 2NF.",
+      "shortcut": "$F_1$ and $F_2$ stand on no right side and reach everything: the only key is $F_1F_2$. $F_1 \\to F_3$ starts from half of it. Not in 2NF, stop.\n\n- **Works when:** the core alone is a key, so it is the only one.\n- **Fails when:** the core does not reach everything. Then find the other keys first."
     },
     "it-2005-cs-23": {
       "approach": "Worst case: the insertion causes a split at every level (each split creates one new node), and the root split also creates a new root.",

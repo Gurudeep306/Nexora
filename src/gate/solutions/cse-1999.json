@@ -2097,7 +2097,8 @@
           "reason": "All attributes are prime in every component."
         }
       ],
-      "verification": "Example $R_1=(S,T,U)$, $R_2=(U,V)$: each attribute of $R_1$ determines the others through the cycle."
+      "verification": "Example $R_1=(S,T,U)$, $R_2=(U,V)$: each attribute of $R_1$ determines the others through the cycle.",
+      "shortcut": "The arrows run in a circle, so each single attribute gives all others. In every part each column is a key, and no arrow can break any form.\n\n- **Works when:** the dependencies form one circle through **all** attributes.\n- **Fails when:** one attribute lies outside the circle. Then not every column is a key."
     },
     "cse-1999-a-33": {
       "approach": "Concept tested: **steady states of a feedback loop**. The three AND gates in a chain collapse to one loop function $Y^+ = A\\,B\\,C\\,Y$; a steady state with $Y = 1$ needs $f(A, B, C, 1) = 1$.",

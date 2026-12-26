@@ -1664,7 +1664,8 @@
       "pitfalls": [
         "Picking BCNF because the new design is in BCNF; the question asks for the weakest separating form."
       ],
-      "verification": "Old schema: (VOLUME, NUMBER) → YEAR is a partial dependency, so it is not 2NF."
+      "verification": "Old schema: (VOLUME, NUMBER) → YEAR is a partial dependency, so it is not 2NF.",
+      "shortcut": "Only the old table needs a full test. (VOLUME, NUMBER) is a part of the key and gives YEAR: old is 1NF. The rung above is the answer: 2NF.\n\n- **Works when:** the question asks for the **weakest** form that is new.\n- **Fails when:** it asks for the highest form of the new design. That is BCNF here."
     },
     "cse-2016-1-cs-24": {
       "approach": "DNS, ARP and RARP translate one address form into another; DHCP assigns (leases) IP configuration to a host.",

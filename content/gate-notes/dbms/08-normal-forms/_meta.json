@@ -1,0 +1,5 @@
+{
+  "title": "Normal forms",
+  "summary": "From a list in a cell to BCNF and beyond: test a table, cut it without loss, and know what each cut costs.",
+  "flow": true
+}

@@ -1311,7 +1311,8 @@
           "reason": "It is dependency preserving."
         }
       ],
-      "verification": "Lossless test: $R_1\\cap R_2 \\to R_1$ or $R_1\\cap R_2\\to R_2$ fails because the intersection is empty."
+      "verification": "Lossless test: $R_1\\cap R_2 \\to R_1$ or $R_1\\cap R_2\\to R_2$ fails because the intersection is empty.",
+      "shortcut": "The parts share **no** column: the join pairs everything with everything, so lossy. Both arrows lie inside a part, so preserved.\n\n- **Works when:** no column is shared, and each arrow fits into one part.\n- **Fails when:** a column is shared. Then close it before you decide."
     },
     "cse-2001-a-24": {
       "approach": "Relational algebra has no recursion; a fixed-length expression can follow only a bounded number of edges, so reachability (transitive closure) is not expressible.",
@@ -2897,7 +2898,8 @@
       "pitfalls": [
         "Missing that BC is also a key in (C)."
       ],
-      "verification": "Same pattern as the textbook street-city-zip example."
+      "verification": "Same pattern as the textbook street-city-zip example.",
+      "shortcut": "Look for an arrow that leads from a non-key **back into the key**: $AB \\to C$ with $C \\to A$. Cutting there tears $AB$ apart. The other options are chains or have one key.\n\n- **Works when:** no other arrow replaces the one that is lost.\n- **Fails when:** the arrow back starts from a key. Then the table is in BCNF already."
     },
     "cse-2001-a-49": {
       "approach": "An expression is unsafe if its result can contain tuples not drawn from the database domain — a bare negation is the typical case.",

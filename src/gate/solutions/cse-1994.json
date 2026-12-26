@@ -916,7 +916,8 @@
       "pitfalls": [
         "Confusing with 3NF, which always has a lossless and dependency-preserving decomposition."
       ],
-      "verification": "Classic example: Street–City–Zip with $\\{Street, City\\}\\to Zip$, $Zip \\to City$."
+      "verification": "Classic example: Street–City–Zip with $\\{Street, City\\}\\to Zip$, $Zip \\to City$.",
+      "shortcut": "One table is enough: $AB \\to C$, $C \\to B$. It must be cut at $C \\to B$, and then no part holds $A$, $B$ and $C$. So: false.\n\n- **Works when:** the statement promises both properties for every table.\n- **Fails when:** the statement is about 3NF. For 3NF it is true."
     },
     "cse-1994-a-3-7": {
       "approach": "Keys are properties of the schema (all legal instances), not of one instance; one instance can only refute a key, never prove it.",

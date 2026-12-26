@@ -5016,7 +5016,8 @@
       "pitfalls": [
         "Claiming C → A violates 3NF — it does not, because A is prime."
       ],
-      "verification": "Classic example (e.g. Street, City → Zip; Zip → City) of 3NF-but-not-BCNF."
+      "verification": "Classic example (e.g. Street, City → Zip; Zip → City) of 3NF-but-not-BCNF.",
+      "shortcut": "Find all keys. If together they cover every column, 3NF is shown in one line. Then name one left side that is no superkey, and BCNF is refuted.\n\n- **Works when:** all attributes are prime.\n- **Fails when:** one attribute is in no key. Then each arrow that ends in it must start from a superkey."
     },
     "cse-1995-b-74-b": {
       "approach": "B appears on no right side, so B is in every key; try B with one more attribute and check closures.",
