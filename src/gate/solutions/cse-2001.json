@@ -3013,7 +3013,8 @@
       "pitfalls": [
         "Mixing up which column references which: ub references the primary key lb."
       ],
-      "verification": "Example: (1,2), (2,3), (3,4); delete (3,4) → (2,3) deleted ($w = 3 = x$) → (1,2) deleted ($w = 2 < 3$)."
+      "verification": "Example: (1,2), (2,3), (3,4); delete (3,4) → (2,3) deleted ($w = 3 = x$) → (1,2) deleted ($w = 2 < 3$).",
+      "shortcut": "Deleted rows have ub = x, so lb ≤ x. The next ones have ub = that lb. So numbers only go **down**: w < x is possible, z > x is not.\n\n- **Works when:** every row has lb ≤ ub.\n- **Fails when:** the foreign key were lb and the key ub. Then the wave would go up."
     },
     "cse-2001-b-51-a": {
       "approach": "Prove set equality by a chain of equivalences on an arbitrary set $X$: membership in a powerset is just the subset relation, and \"subset of an intersection\" splits into two subset conditions.",

@@ -1,0 +1,5 @@
+{
+  "title": "The relational model",
+  "summary": "A table is a set of rows. Keys name a row, foreign keys point at one, and referential actions say what happens when it goes.",
+  "flow": true
+}

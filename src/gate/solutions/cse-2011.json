@@ -1223,7 +1223,8 @@
       "pitfalls": [
         "Reading \"unique account number at the bank\" as uniqueness across students — uniqueness of the account does not mean each account belongs to one student."
       ],
-      "verification": "Counter-example: students X and Y share joint account 123 as primary ⇒ two rows with BankAccount_Num = 123."
+      "verification": "Counter-example: students X and Y share joint account 123 as primary ⇒ two rows with BankAccount_Num = 123.",
+      "shortcut": "Ask “can two students share it?” Two students can hold a joint account and both give it as their primary account. So A is the incorrect one. In D, a superkey with one more attribute stays a superkey.\n\n- **Works when:** the meaning of each attribute is written in the question.\n- **Fails when:** you read “unique account number” as unique for each student."
     },
     "cse-2011-cs-13": {
       "approach": "Concept tested: **XOR/XNOR in circuits**. Write each circuit's function using $\\bar{X} \\oplus Y = X \\oplus \\bar{Y} = \\overline{X \\oplus Y}$ and $\\bar{X} \\oplus \\bar{Y} = X \\oplus Y$; simplify the AND/OR network of option D.",

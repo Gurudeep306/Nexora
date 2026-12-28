@@ -1,0 +1,147 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "Count twice, along and down",
+  "data": {
+    "steps": [
+      {
+        "title": "Along the heading",
+        "why": "Three attributes: roll, course_id, marks.",
+        "result": "degree 3",
+        "tables": [
+          {
+            "name": "enrolled",
+            "cols": [
+              "roll",
+              "course_id",
+              "marks"
+            ],
+            "rows": [
+              [
+                1,
+                "C1",
+                88
+              ],
+              [
+                1,
+                "C2",
+                75
+              ],
+              [
+                2,
+                "C1",
+                64
+              ],
+              [
+                2,
+                "C3",
+                null
+              ]
+            ],
+            "ids": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Down the rows",
+        "why": "Four tuples. Values that come again do not matter: every row as a whole is different.",
+        "result": "cardinality 4",
+        "tables": [
+          {
+            "name": "enrolled",
+            "cols": [
+              "roll",
+              "course_id",
+              "marks"
+            ],
+            "rows": [
+              [
+                1,
+                "C1",
+                88
+              ],
+              [
+                1,
+                "C2",
+                75
+              ],
+              [
+                2,
+                "C1",
+                64
+              ],
+              [
+                2,
+                "C3",
+                null
+              ]
+            ],
+            "ids": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "now": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Cells",
+        "why": "3 · 4 places. One of them is empty, but it is a place. This number has no name of its own.",
+        "result": "12 cells",
+        "tables": [
+          {
+            "name": "enrolled",
+            "cols": [
+              "roll",
+              "course_id",
+              "marks"
+            ],
+            "rows": [
+              [
+                1,
+                "C1",
+                88
+              ],
+              [
+                1,
+                "C2",
+                75
+              ],
+              [
+                2,
+                "C1",
+                64
+              ],
+              [
+                2,
+                "C3",
+                null
+              ]
+            ],
+            "ids": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "bad": [
+              "d.marks"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "kind": "database",
+  "view": "relations/unique",
+  "title": "A room at an hour",
+  "data": {
+    "cols": [
+      "room",
+      "hour",
+      "teacher"
+    ],
+    "rows": [
+      [
+        "R1",
+        9,
+        "Meera"
+      ],
+      [
+        "R1",
+        10,
+        "Arun"
+      ],
+      [
+        "R2",
+        9,
+        "Arun"
+      ],
+      [
+        "R2",
+        10,
+        "Meera"
+      ]
+    ],
+    "from": [
+      "room",
+      "room, hour",
+      "teacher, hour",
+      "room, hour, teacher"
+    ]
+  }
+}

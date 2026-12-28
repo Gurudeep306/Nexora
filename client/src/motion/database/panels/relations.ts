@@ -50,8 +50,9 @@ export const layout: Layout<RelationsPanel> = (steps, width) => {
     y += Math.max(...line_.map((id) => { const s = size.get(id)!; return (s.named ? NAME : 0) + HEAD + s.rows * ROW })) + 18
     line_ = []
   }
+  const stacked = steps.some((s) => s.stack) && sum(ids.map((id) => wide(id, pad))) + gap * (ids.length - 1) > width - side
   for (const id of ids) {
-    if (line_.length && sum([...line_, id].map((i) => wide(i, pad))) + gap * line_.length > width - side) flush()
+    if (line_.length && (stacked || sum([...line_, id].map((i) => wide(i, pad))) + gap * line_.length > width - side)) flush()
     line_.push(id)
   }
   flush()
@@ -121,6 +122,11 @@ export const layout: Layout<RelationsPanel> = (steps, width) => {
           const from = at < 0 ? p.x0 : p.cells[at][0] + 3
           const m = Math.max(10, (from - end[0]) / 2)
           d = curve([from, p.y], [from - m, p.y], [end[0] + m, q.y], end)
+        } else if (p === q) {
+          // A row that points at itself: a small loop at its side.
+          end = [q.x1 + 1, q.y + 5]
+          near = [end[0] + 10, end[1]]
+          d = curve([x0, p.y - 5], [p.x1 + 18, p.y - 9], [p.x1 + 18, end[1]], end)
         } else {
           // Below, above, or in the same table: round the right side.
           end = [q.x1 + 1, q.y]

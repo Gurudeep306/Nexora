@@ -1,0 +1,92 @@
+{
+  "kind": "database",
+  "view": "relations/change",
+  "title": "Two tables that point at each other",
+  "hint": "One arrow cascades, the other empties the value. Follow each one.",
+  "data": {
+    "tables": [
+      {
+        "name": "project",
+        "cols": [
+          "pno",
+          "lead"
+        ],
+        "key": "pno",
+        "rows": [
+          [
+            "P1",
+            10
+          ],
+          [
+            "P2",
+            11
+          ],
+          [
+            "P3",
+            null
+          ]
+        ]
+      },
+      {
+        "name": "employee",
+        "cols": [
+          "pno",
+          "eno"
+        ],
+        "key": "eno",
+        "rows": [
+          [
+            "P2",
+            10
+          ],
+          [
+            "P1",
+            11
+          ],
+          [
+            "P1",
+            12
+          ]
+        ]
+      }
+    ],
+    "refs": [
+      {
+        "from": "project",
+        "col": "lead",
+        "to": "employee",
+        "onDelete": "set null",
+        "onUpdate": "cascade"
+      },
+      {
+        "from": "employee",
+        "col": "pno",
+        "to": "project",
+        "onDelete": "cascade",
+        "onUpdate": "cascade"
+      }
+    ],
+    "ops": [
+      {
+        "name": "Delete project P1",
+        "kind": "delete",
+        "table": "project",
+        "key": "P1"
+      },
+      {
+        "name": "Delete employee 10",
+        "kind": "delete",
+        "table": "employee",
+        "key": 10
+      },
+      {
+        "name": "Project P1 becomes P9",
+        "kind": "update",
+        "table": "project",
+        "key": "P1",
+        "col": "pno",
+        "value": "P9"
+      }
+    ]
+  }
+}

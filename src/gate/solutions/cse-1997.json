@@ -2874,7 +2874,8 @@
       "pitfalls": [
         "Mixing up the referencing table (S) and the referenced table (R)."
       ],
-      "verification": "For each operation, checked whether some S tuple can end up with a $d$ value missing from R."
+      "verification": "For each operation, checked whether some S tuple can end up with a $d$ value missing from R.",
+      "shortcut": "S points at R. New thread: insert into **S**. Lost post: delete from **R**. So (2) and (3).\n\n- **Works when:** a violation means that the foreign key value finds no partner.\n- **Fails when:** you read the arrow the wrong way. “d is the foreign key **of S**”: the threads start in S."
     },
     "cse-1997-a-51-a": {
       "approach": "Decode the I/O write cycle to port FFH with one NAND gate: all 8 address bits, $IO/\\overline{M}$, and an active-high write strobe (the NOT gate inverts $\\overline{WR}$). The NAND output clocks the D flip-flop with $D_3$ on D, and the 8085 reset drives the clear.",

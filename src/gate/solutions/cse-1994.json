@@ -950,7 +950,8 @@
       "pitfalls": [
         "Inferring constraints from sample data."
       ],
-      "verification": "The converse does hold: a repeated $A$ value in an instance proves $A$ is *not* a key."
+      "verification": "The converse does hold: a repeated $A$ value in an instance proves $A$ is *not* a key.",
+      "shortcut": "Rows can only say no. Distinct values in one instance do not bind the next one: **No**.\n\n- **Works when:** the claim is about the schema R.\n- **Fails when:** the question asks for a key of **this instance**. Then distinct values are enough."
     },
     "cse-1994-a-3-8": {
       "approach": "Remove from $R$ everything that is not in $S$; what remains is exactly $R\\cap S$.",

@@ -88,7 +88,7 @@ round. You check them with dots and lines.
 
 With $m$ entities in E1 and $n$ in E2, the largest possible number of pairs is
 
-$$\text{1:1} \Rightarrow \min(m, n), \qquad \text{N:1} \Rightarrow m, \qquad \text{M:N} \Rightarrow m \cdot n$$
+$$\begin{aligned}\text{1:1} &\Rightarrow \min(m, n)\\ \text{N:1} &\Rightarrow m\\ \text{M:N} &\Rightarrow m \cdot n\end{aligned}$$
 
 The ratio alone never says “at least”. A relationship without any pair satisfies all four.
 :::
@@ -200,21 +200,21 @@ Next to each box stands (min, max): how many lines **one** entity of this box ha
 
 | Pair at E | Meaning | In Chen’s drawing |
 |---|---|---|
-| (0, 1) | none or one | single line at E, 1 on the other side |
-| (1, 1) | exactly one | **double** line at E, 1 on the other side |
-| (0, N) | any number | single line at E, N on the other side |
-| (1, N) | at least one | **double** line at E, N on the other side |
+| (0, 1) | none or one | single line at E, 1 on the other side |
+| (1, 1) | exactly one | **double** line at E, 1 on the other side |
+| (0, N) | any number | single line at E, N on the other side |
+| (1, N) | at least one | **double** line at E, N on the other side |
 :::
 
 ::::example{#ex-write-pairs level="medium" title="From sentences to pairs" depth="quick"}
 “Each account belongs to one or more customers. A customer may have several accounts, or none yet.” Write the pairs and the ratio.
 
 :::step{why="One account: at least 1 customer, no upper limit."}
-Account (1, N)
+Account (1, N)
 :::
 
 :::step{why="One customer: 0 or more accounts."}
-Customer (0, N)
+Customer (0, N)
 :::
 
 :::step{why="The two maxima are N and N."}
@@ -222,11 +222,11 @@ M:N
 :::
 
 :::answer
-**Account (1, N), Customer (0, N)**, M:N. The double line is at Account.
+**Account (1, N), Customer (0, N)**, M:N. The double line is at Account.
 :::
 ::::
 
-**Spot it:** “must”, “every”, “at least one”, “exactly one”, a double line, or pairs such as (0, 1).
+**Spot it:** “must”, “every”, “at least one”, “exactly one”, a double line, or pairs such as (0, 1).
 
 :::trick{#trick-at-most-at-least title="Split “exactly” into two questions" depth="quick"}
 “At most” is the **ratio**. “At least” is the **participation**. “Exactly one” needs both: a 1 on the other side and a double line on this side.
@@ -240,11 +240,11 @@ M:N
 Every department has exactly one head, a teacher. A teacher heads at most one department. Write both pairs.
 
 :::step{why="One department: at least 1 head, at most 1."}
-Department (1, 1)
+Department (1, 1)
 :::
 
 :::step{why="One teacher: perhaps none, at most 1."}
-Teacher (0, 1)
+Teacher (0, 1)
 :::
 
 :::answer
@@ -259,7 +259,7 @@ Teacher (0, 1)
 Every department must have a teacher. Chemistry is founded before its first teacher is hired. What does the diagram say?
 
 :::step{why="Department has a double line."}
-(1, N)
+(1, N)
 :::
 
 :::step{why="Chemistry has 0 lines."}
@@ -267,7 +267,7 @@ This state is not allowed.
 :::
 
 :::answer
-The rule is too strict for real life. If the day between is normal, the pair must be **(0, N)**.
+The rule is too strict for real life. If the day between is normal, the pair must be **(0, N)**.
 :::
 
 :::machine{#fig-x-day-one spec="dbms-02-ex-day-one" depth="quick"}
@@ -275,18 +275,18 @@ The rule is too strict for real life. If the day between is normal, the pair mus
 ::::
 
 ::::example{#ex-two-notations view="row" level="gate" title="Two diagrams, one meaning?" adds="(min, max) stands on the opposite side of the letter" depth="quick"}
-Diagram 1 has the letters 1 at Dept and N at Emp, with a double line at Emp. Diagram 2 has (1, 1) at Emp and (0, N) at Dept. Do they say the same?
+Diagram 1 has the letters 1 at Dept and N at Emp, with a double line at Emp. Diagram 2 has (1, 1) at Emp and (0, N) at Dept. Do they say the same?
 
 :::step{why="Diagram 1, one employee: the letter at Dept is 1, and the line at Emp is double."}
 exactly one department
 :::
 
 :::step{why="Diagram 2, one employee: read at Emp."}
-(1, 1): exactly one
+(1, 1): exactly one
 :::
 
 :::step{why="One department: N employees, single line."}
-(0, N) in both
+(0, N) in both
 :::
 
 :::answer
