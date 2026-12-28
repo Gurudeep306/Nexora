@@ -1,0 +1,290 @@
+[
+ {
+  "id": "nx-sql-06-01-s01",
+  "title": "Above the average pay",
+  "level": "easy",
+  "db": "company",
+  "tags": [
+   "One value"
+  ],
+  "ask": "Print `name` and `salary` of everybody who earns **more than the average salary** of the company.",
+  "hints": [
+   "What is the average? Write that query alone first.",
+   "Put it in round brackets after `salary >`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT name, salary\nFROM emp\nWHERE salary > (SELECT avg(salary) FROM emp);"
+   },
+   {
+    "sql": "SELECT e.name, e.salary\nFROM emp e\nCROSS JOIN (SELECT avg(salary) AS mean FROM emp) t\nWHERE e.salary > t.mean;",
+    "name": "The average as a table",
+    "note": "A table of one row beside every employee. It changes no number of rows."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT name, salary FROM emp WHERE salary > 130500",
+    "why": "The number was right for the rows you saw. On other rows the average is another one."
+   },
+   {
+    "sql": "SELECT name, salary FROM emp e WHERE salary > (SELECT avg(salary) FROM emp x WHERE x.dept_id = e.dept_id)",
+    "why": "This compares with the average of the own department. The question asks for the whole company."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a new boss changes the average",
+    "sql": "INSERT INTO emp VALUES (11, 'Kala', 40, NULL, 900000, '2024-01-01');"
+   },
+   {
+    "name": "everybody earns the same",
+    "sql": "UPDATE emp SET salary = 50000;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-06-01-s02",
+  "title": "The second highest salary",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "One value",
+   "Interview classic"
+  ],
+  "ask": "Print one row with one column `second`: the **highest salary below the highest**. If two people share the top, the second is still the next smaller amount. If there is none, print `NULL`.",
+  "hints": [
+   "The highest is `(SELECT max(salary) FROM emp)`.",
+   "Take away everybody who earns that. What is the highest of the rest?",
+   "`max` of no rows is `NULL`, which is just what is wanted."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT max(salary) AS second\nFROM emp\nWHERE salary < (SELECT max(salary) FROM emp);",
+    "name": "The best of the rest"
+   },
+   {
+    "sql": "SELECT (SELECT DISTINCT salary\n        FROM emp\n        ORDER BY salary DESC\n        LIMIT 1 OFFSET 1) AS second;",
+    "name": "Pass over one",
+    "note": "`DISTINCT` puts equal salaries together first. The outer `SELECT` turns “no row” into `NULL`."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT salary AS second FROM emp ORDER BY salary DESC LIMIT 1 OFFSET 1",
+    "why": "Two people may share the highest salary. Then the second row holds the highest once more."
+   },
+   {
+    "sql": "SELECT DISTINCT salary AS second FROM emp ORDER BY salary DESC LIMIT 1 OFFSET 1",
+    "why": "When everybody earns the same, this gives no row. The question wants one row with `NULL`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two people share the top",
+    "sql": "UPDATE emp SET salary = 250000 WHERE emp_id = 2;"
+   },
+   {
+    "name": "all salaries are equal",
+    "sql": "UPDATE emp SET salary = 50000;"
+   },
+   {
+    "name": "nobody works here",
+    "sql": "DELETE FROM works_on; DELETE FROM emp;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-06-01-s03",
+  "title": "Departments that cost more than usual",
+  "level": "hard",
+  "db": "company",
+  "tags": [
+   "Query in FROM",
+   "Average of totals"
+  ],
+  "ask": "The **cost** of a department is the sum of the salaries of its employees. Print `dept_id` and `cost` of each department whose cost is above the **average cost of a department**. Only departments that have employees count, and employees without a department are left out.",
+  "hints": [
+   "First step: one row for each department with its cost. Remember `dept_id IS NOT NULL`.",
+   "The average cost is an average of these sums. It needs that first step as a table.",
+   "The same first step is needed twice: once for the rows, once for the average."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT dept_id, cost\nFROM (SELECT dept_id, sum(salary) AS cost\n      FROM emp\n      WHERE dept_id IS NOT NULL\n      GROUP BY dept_id) t\nWHERE cost > (SELECT avg(cost)\n              FROM (SELECT sum(salary) AS cost\n                    FROM emp\n                    WHERE dept_id IS NOT NULL\n                    GROUP BY dept_id) u);",
+    "name": "The step written twice"
+   },
+   {
+    "sql": "SELECT dept_id, sum(salary) AS cost\nFROM emp\nWHERE dept_id IS NOT NULL\nGROUP BY dept_id\nHAVING sum(salary) > (SELECT sum(salary) * 1.0 / count(DISTINCT dept_id)\n                      FROM emp\n                      WHERE dept_id IS NOT NULL);",
+    "name": "Total divided by the departments",
+    "note": "The average of the sums is the whole sum divided by the number of groups."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT dept_id, sum(salary) AS cost FROM emp WHERE dept_id IS NOT NULL GROUP BY dept_id HAVING sum(salary) > (SELECT avg(salary) FROM emp WHERE dept_id IS NOT NULL)",
+    "why": "This compares the cost of a department with the pay of one person. The average has to be taken over the sums."
+   },
+   {
+    "sql": "SELECT dept_id, sum(salary) AS cost FROM emp GROUP BY dept_id HAVING sum(salary) > (SELECT avg(c) FROM (SELECT sum(salary) AS c FROM emp GROUP BY dept_id) t)",
+    "why": "People without a department have become a group of their own. It is no department, and it pulls the average down."
+   }
+  ],
+  "cases": [
+   {
+    "name": "somebody without a department earns a lot",
+    "sql": "UPDATE emp SET salary = 990000 WHERE emp_id = 10;"
+   },
+   {
+    "name": "all departments cost the same",
+    "sql": "UPDATE emp SET salary = 60000; UPDATE emp SET dept_id = NULL WHERE emp_id NOT IN (2, 3, 8);"
+   },
+   {
+    "name": "only small salaries",
+    "sql": "UPDATE emp SET salary = 1000 * emp_id;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-06-01-s04",
+  "title": "Orders for each customer",
+  "level": "medium",
+  "db": "shop",
+  "tags": [
+   "Average of counts"
+  ],
+  "ask": "How many orders does a customer have **on average**? Print one number, `mean`, rounded to **2** decimals. Customers who never ordered count with 0.",
+  "hints": [
+   "One row for each customer first, with the number of the orders. Who would be missing?",
+   "A subquery in `SELECT` keeps every customer: `(SELECT count(*) FROM orders o WHERE …)`.",
+   "Then `avg` over that table, and `round(…, 2)`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT round(avg(n), 2) AS mean\nFROM (SELECT (SELECT count(*)\n              FROM orders o\n              WHERE o.customer_id = c.customer_id) AS n\n      FROM customer c) t;",
+    "name": "A count beside each customer"
+   },
+   {
+    "sql": "SELECT round((SELECT count(*) FROM orders) * 1.0 / (SELECT count(*) FROM customer), 2) AS mean;",
+    "name": "Two values divided",
+    "note": "Every order has exactly one customer, so the counts add up to all orders. `* 1.0` stops whole-number division."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT round(avg(n), 2) AS mean FROM (SELECT count(*) AS n FROM orders GROUP BY customer_id) t",
+    "why": "Elsa never ordered, so she is in no group. The average is taken over too few customers."
+   },
+   {
+    "sql": "SELECT round((SELECT count(*) FROM orders) / (SELECT count(*) FROM customer), 2) AS mean",
+    "why": "A whole number divided by a whole number is cut to a whole number."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two more who never ordered",
+    "sql": "INSERT INTO customer VALUES (6, 'Farid', NULL, '2026-03-06'), (7, 'Gul', 'Pune', '2026-03-07');"
+   },
+   {
+    "name": "everybody has ordered",
+    "sql": "INSERT INTO orders VALUES (20, 5, '2026-03-20', 'pending');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-06-01-s05",
+  "title": "Every course and its best mark",
+  "level": "easy",
+  "db": "college",
+  "tags": [
+   "Subquery in SELECT"
+  ],
+  "ask": "Print for **every** course: `title`, `students` (how many are enrolled) and `best` (the highest mark, `NULL` when there is none).",
+  "hints": [
+   "Two columns to work out, so two subqueries in `SELECT`.",
+   "Each one is tied to the course: `WHERE e.course_id = c.course_id`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT c.title,\n       (SELECT count(*) FROM enrolled e WHERE e.course_id = c.course_id) AS students,\n       (SELECT max(e.marks) FROM enrolled e WHERE e.course_id = c.course_id) AS best\nFROM course c;",
+    "name": "Two subqueries"
+   },
+   {
+    "sql": "SELECT c.title, count(e.roll) AS students, max(e.marks) AS best\nFROM course c\nLEFT JOIN enrolled e ON e.course_id = c.course_id\nGROUP BY c.course_id, c.title;",
+    "name": "LEFT JOIN and groups",
+    "note": "One pass over `enrolled` in place of two questions for each course."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT c.title, count(*) AS students, max(e.marks) AS best FROM course c JOIN enrolled e ON e.course_id = c.course_id GROUP BY c.course_id, c.title",
+    "why": "A course that nobody takes has no partner, and an inner join drops it."
+   },
+   {
+    "sql": "SELECT c.title, count(*) AS students, max(e.marks) AS best FROM course c LEFT JOIN enrolled e ON e.course_id = c.course_id GROUP BY c.course_id, c.title",
+    "why": "`count(*)` counts the row of `NULL`s too, so an empty course shows 1. Count a column of `enrolled`."
+   },
+   {
+    "sql": "SELECT c.title, (SELECT count(e.marks) FROM enrolled e WHERE e.course_id = c.course_id) AS students, (SELECT max(e.marks) FROM enrolled e WHERE e.course_id = c.course_id) AS best FROM course c",
+    "why": "`count(marks)` leaves out students whose mark is not known yet. They are enrolled all the same."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a course with a mark that is not known",
+    "sql": "INSERT INTO enrolled VALUES (4, 'C6', NULL);"
+   },
+   {
+    "name": "two courses with one title",
+    "sql": "INSERT INTO course VALUES ('C7', 'Databases', 'EE', 3, NULL);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-06-01-s06",
+  "title": "How far from the own department?",
+  "level": "hard",
+  "db": "company",
+  "tags": [
+   "Query in FROM",
+   "Correlated"
+  ],
+  "ask": "Print for every employee **with a department**: `name` and `diff`, the salary minus the average salary of the **own** department, rounded to a whole number with `round(…)`. Somebody alone in a department gets 0.",
+  "hints": [
+   "The average of each department is a small table: `dept_id` and `mean`.",
+   "Join it to `emp` on `dept_id`. Who has no department finds no partner.",
+   "Or write the average as a subquery in `SELECT`. Then you must leave the others out yourself."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT e.name, round(e.salary - t.mean) AS diff\nFROM emp e\nJOIN (SELECT dept_id, avg(salary) AS mean\n      FROM emp\n      GROUP BY dept_id) t ON t.dept_id = e.dept_id;",
+    "name": "A small table of averages"
+   },
+   {
+    "sql": "SELECT e.name,\n       round(e.salary - (SELECT avg(x.salary)\n                         FROM emp x\n                         WHERE x.dept_id = e.dept_id)) AS diff\nFROM emp e\nWHERE e.dept_id IS NOT NULL;",
+    "name": "A question for each row",
+    "note": "Easy to read. The first form works out each average only once."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT name, round(salary - (SELECT avg(salary) FROM emp)) AS diff FROM emp WHERE dept_id IS NOT NULL",
+    "why": "This is the average of the whole company, not of the own department."
+   },
+   {
+    "sql": "SELECT e.name, round(e.salary - (SELECT avg(x.salary) FROM emp x WHERE x.dept_id = e.dept_id)) AS diff FROM emp e",
+    "why": "Jai has no department and appears with `NULL`. The question leaves such people out."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one more without a department",
+    "sql": "INSERT INTO emp VALUES (12, 'Lata', NULL, 1, 70000, '2024-02-02');"
+   },
+   {
+    "name": "somebody alone in Legal",
+    "sql": "INSERT INTO emp VALUES (13, 'Mohan', 40, 1, 99000, '2024-02-02');"
+   }
+  ]
+ }
+]

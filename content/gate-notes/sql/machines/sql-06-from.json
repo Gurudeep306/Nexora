@@ -1,0 +1,88 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "The inner answer stands there as a table",
+  "hint": "First the rows become groups, then the groups become one number.",
+  "data": {
+    "db": "college",
+    "keys": {
+      "ones": [
+        "roll"
+      ]
+    },
+    "asks": {
+      "ones": "SELECT dept_id, roll, name FROM student WHERE dept_id IS NOT NULL ORDER BY dept_id, roll",
+      "t": "SELECT dept_id, count(*) AS n FROM student WHERE dept_id IS NOT NULL GROUP BY dept_id ORDER BY dept_id",
+      "mean": "SELECT round(avg(n), 2) AS avg FROM (SELECT count(*) AS n FROM student WHERE dept_id IS NOT NULL GROUP BY dept_id) t"
+    },
+    "steps": [
+      {
+        "title": "The query in brackets goes first",
+        "text": "It reads the students. Those with the same department belong together.",
+        "sql": "SELECT avg(t.n)\nFROM (SELECT dept_id, count(*) AS n\n      FROM student\n      WHERE dept_id IS NOT NULL\n      GROUP BY dept_id) t",
+        "lit": [
+          "(SELECT dept_id, count(*) AS n\n      FROM student\n      WHERE dept_id IS NOT NULL\n      GROUP BY dept_id)"
+        ],
+        "show": [
+          {
+            "of": "ones",
+            "name": "student",
+            "lit": {
+              "1": "seen",
+              "2": "seen",
+              "5": "seen",
+              "4": "seen",
+              "7": "seen"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Its answer is a small table",
+        "text": "One row for each department. It gets the name t, and the students cannot be seen any more.",
+        "sql": "SELECT avg(t.n)\nFROM (SELECT dept_id, count(*) AS n\n      FROM student\n      WHERE dept_id IS NOT NULL\n      GROUP BY dept_id) t",
+        "lit": [
+          "(SELECT dept_id, count(*) AS n\n      FROM student\n      WHERE dept_id IS NOT NULL\n      GROUP BY dept_id)",
+          ") t"
+        ],
+        "show": [
+          {
+            "of": "ones",
+            "name": "student"
+          },
+          {
+            "of": "t",
+            "lit": {
+              "n": "now"
+            }
+          }
+        ],
+        "result": "3 rows"
+      },
+      {
+        "title": "The outer query reads only t",
+        "text": "For it, t is a table like any other. avg goes over the three counts: (3 + 2 + 2) / 3.",
+        "sql": "SELECT avg(t.n)\nFROM (SELECT dept_id, count(*) AS n\n      FROM student\n      WHERE dept_id IS NOT NULL\n      GROUP BY dept_id) t",
+        "lit": [
+          "SELECT avg(t.n)"
+        ],
+        "show": [
+          {
+            "of": "t",
+            "lit": {
+              "n": "seen"
+            }
+          },
+          {
+            "of": "mean",
+            "name": "the answer",
+            "lit": {
+              "avg": "now"
+            }
+          }
+        ],
+        "result": "2.33 students in a department"
+      }
+    ]
+  }
+}

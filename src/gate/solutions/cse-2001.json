@@ -5791,6 +5791,7 @@
         "value": "`SELECT regno FROM examinee WHERE score > (SELECT AVG(score) FROM examinee);`",
         "matchesKey": true
       },
+      "shortcut": "“Greater than the average” needs one value that no single row knows. Write that value as its own query in brackets, then compare: `score > (SELECT AVG(score) FROM examinee)`.\n\n- **Works when:** the average is taken over the whole table, so the inner query stands alone.\n- **Fails when:** the question says “the average **of the own class**”. Then the inner query needs `WHERE` with a value of the outer row.",
       "pitfalls": [
         "`WHERE score > AVG(score)` is illegal: aggregates cannot appear in WHERE without a subquery."
       ],
