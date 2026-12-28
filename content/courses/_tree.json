@@ -1467,7 +1467,7 @@
     1452,
     334
    ],
-   "lessons": 95,
+   "lessons": 97,
    "pyqs": 272,
    "written": 18,
    "size": {
@@ -1826,6 +1826,15 @@
        "title": "Multiply and divide with one adder",
        "href": "/courses/coa/multiply-and-divide",
        "minutes": 40,
+       "pyq": [
+        "coa/datapath"
+       ]
+      },
+      {
+       "id": "floating-point-unit",
+       "title": "Numbers with a point, and products at once",
+       "href": "/courses/coa/floating-point-unit",
+       "minutes": 45,
        "pyq": [
         "coa/datapath"
        ]
@@ -2275,6 +2284,15 @@
         "coa/io"
        ],
        "pyqs": 10
+      },
+      {
+       "id": "who-gets-the-bus",
+       "title": "Who may use the bus?",
+       "href": "/courses/coa/who-gets-the-bus",
+       "minutes": 35,
+       "pyq": [
+        "coa/io"
+       ]
       }
      ],
      "zone": 5,

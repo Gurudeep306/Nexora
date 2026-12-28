@@ -1,7 +1,9 @@
 """Chapter 11, "Input and output": every number of the lessons, their practice questions and all 32 past questions."""
 from fractions import Fraction as F
+from itertools import product
 from math import ceil, floor
 
+from _arbiter import choose, rides, winner, wires
 from _devices import block_share, bus, found_at, frame, polling, refills, serve, stolen
 from _n16 import assemble, run
 from _practice import all_answered, answer
@@ -299,5 +301,50 @@ answer("nx-coa-11-05-q03", float(block_share(400, 2000, 10_000, 25 * 10**6) * 10
 answer("nx-coa-11-05-q04", int(stolen(10**7, F(2, 100), 2) * 8))
 answer("nx-coa-11-05-q05", refills(64 * 1024 // 4, 12))
 answer("nx-coa-11-05-q06", next(b for b in range(1, 40) if refills(10**6, b) == 1))
+
+
+# ---------------------------------------------------------------- who may use the bus
+def silent(ids, bits=4):
+    """Digit by digit, highest first: who has a 0 where another one still has a 1 falls silent."""
+    left = list(ids)
+    for b in reversed(range(bits)):
+        if any(i >> b & 1 for i in left):
+            left = [i for i in left if i >> b & 1]
+    return left
+
+
+@proves("trick-place", "trick-turn", "trick-largest", "ex-wires", "ex-turn", "ex-contest", "ex-block")
+def one_master_at_a_time():
+    """The nearest in a chain, the next in turn, the largest number; what wires and blocks cost."""
+    assert choose([i in (2, 5, 7) for i in range(8)], "fixed") == 2 and (8 * 3, 32 * 3) == (24, 96)
+    for n in range(2, 7):
+        for m in range(n):
+            last, seen = m, []
+            for k in range(1, 15):
+                last = choose([True] * n, "turn", last)
+                seen.append(last)
+                assert last == (m + k) % n
+            if (n, m) == (4, 2):
+                assert seen[:6] == [3, 0, 1, 2, 3, 0]
+        busy = rides([0] * n, 2, 200, "turn")
+        for m in range(n):
+            mine = [r for r in busy if r[0] == m]
+            assert all(b[1] - a[2] == (n - 1) * 2 for a, b in zip(mine, mine[1:]))
+        assert {r[0] for r in rides([0] * n, 2, 200, "fixed")} == {0}
+    assert choose([True, True, False, True], "turn", 1) == 3  # a quiet one is passed over
+    for ids in product(range(16), repeat=3):
+        assert set(silent(ids)) == {winner(ids)}
+    assert 0b0100 | 0b0101 | 0b0111 == 0b0111 and 0b0101 | 0b0110 == 0b0111 and winner([5, 6, 3]) == 6
+    assert wires(16) == [3, 6, 33]
+    rate = lambda k, w, size, mhz: F(k * size * mhz, 1 + w + k)
+    assert (rate(16, 3, 4, 100), rate(1, 3, 4, 100)) == (320, 80) and ceil(F(45, 10)) == 5
+
+
+answer("nx-coa-11-06-q01", ["A", "D"])
+answer("nx-coa-11-06-q02", wires(20)[1])
+answer("nx-coa-11-06-q03", (3 + 10) % 5)
+answer("nx-coa-11-06-q04", {(15, 15): "A", (15, 9): "B", (15, 10): "C", (11, 10): "D"}[9 | 10 | 7, winner([9, 10, 7])])
+answer("nx-coa-11-06-q05", F(8 * 8 * 200, 1 + 7 + 8))
+answer("nx-coa-11-06-q06", (1 + ceil(F(70, 20)) + 1) * 20)
 all_answered("nx-coa-11-")
 finish("11-input-output")

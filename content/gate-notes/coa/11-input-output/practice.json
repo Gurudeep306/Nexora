@@ -898,5 +898,222 @@
    "fig-count"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-06-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements about giving out the bus are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "In a daisy chain the master nearest to the arbiter has the highest priority."
+   },
+   {
+    "l": "B",
+    "t": "In a daisy chain the time to decide does not depend on the number of masters."
+   },
+   {
+    "l": "C",
+    "t": "A pair of request and grant wires for each master needs the fewest wires."
+   },
+   {
+    "l": "D",
+    "t": "With a pair of wires for each master the arbiter can serve the masters in turn."
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "A: the grant stops at the first master that asks, so the place is the priority.",
+   "B: the grant passes one master after another, so the time grows with their number.",
+   "C: a chain needs 3 wires, a pair for each needs $2n + 1$.",
+   "D: the arbiter sees every request on its own wire, so it can apply any rule."
+  ],
+  "concept": "Chain: few wires, slow, fixed. Pair for each: many wires, fast, any rule.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A"
+    ],
+    "why": "D is true as well: nothing hides a request from the arbiter."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "D"
+    ],
+    "why": "In a chain the grant has to pass every master on the way."
+   }
+  ],
+  "blocks": [
+   "fig-chain",
+   "fig-own",
+   "fig-wires"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-06-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "An arbiter calls the numbers of 20 masters over shared number wires. One request wire and one busy wire are shared by all. How many wires does arbitration use in all?",
+  "answer": 7,
+  "solution": [
+   "20 numbers need $\\lceil \\log_2 20 \\rceil = 5$ wires, because 4 wires give only 16.",
+   "With request and busy: $5 + 2 = 7$."
+  ],
+  "concept": "Number wires, request, busy.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "Request and busy are missing."
+   },
+   {
+    "answer": 41,
+    "why": "That is a pair for each master and a busy wire."
+   }
+  ],
+  "blocks": [
+   "fig-poll",
+   "fig-wires"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-06-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Five masters 0 to 4 share a bus in turn, and all of them ask all the time. Master 3 was just served. Which master gets the 10th trip from now?",
+  "answer": 3,
+  "solution": [
+   "The first trip goes to 4, the second to 0, the third to 1.",
+   "The $k$-th goes to $(3 + k) \\bmod 5$. For $k = 10$: $13 \\bmod 5 = 3$.",
+   "After five trips the order repeats, so after ten it is master 3 again."
+  ],
+  "concept": "$(m + k) \\bmod n$.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "That is the 9th trip: the first one goes to 4, not to 3."
+   },
+   {
+    "answer": 4,
+    "why": "Counted one too far."
+   }
+  ],
+  "blocks": [
+   "fig-own",
+   "trick-turn"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-06-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Three masters with the numbers 1001, 1010 and 0111 choose the next master themselves. A wire shows 1 as soon as one of them drives a 1. A master that sees a 1 where it has a 0 takes back this bit and all lower ones. What do the wires show at the very start, and what at the end?",
+  "options": [
+   {
+    "l": "A",
+    "t": "1111, then 1111"
+   },
+   {
+    "l": "B",
+    "t": "1111, then 1001"
+   },
+   {
+    "l": "C",
+    "t": "1111, then 1010"
+   },
+   {
+    "l": "D",
+    "t": "1011, then 1010"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "At the start each wire is the OR of all three: $1001 \\lor 1010 \\lor 0111 = 1111$.",
+   "0111 drops out at the highest bit. 1001 drops out at the second lowest, where 1010 has a 1.",
+   "1010 is left, the largest number."
+  ],
+  "concept": "First the OR, in the end the largest.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "1111 is nobody's number, so it cannot stay."
+   },
+   {
+    "answer": "B",
+    "why": "1001 and 1010 differ in the second lowest bit, and there 1010 has the 1."
+   },
+   {
+    "answer": "D",
+    "why": "At the start 0111 still drives its bits."
+   }
+  ],
+  "blocks": [
+   "fig-contest",
+   "trick-largest"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-06-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A synchronous bus runs at 200 MHz and carries 8 bytes in a cycle. A trip has 1 cycle for the address, 7 waiting cycles, and then one word of 8 bytes in each cycle. Which data rate, in MB/s ($10^6$ bytes per second), do blocks of 8 words reach?",
+  "answer": 800,
+  "solution": [
+   "Cycles: $1 + 7 + 8 = 16$. One cycle takes 5 ns, so 80 ns.",
+   "Data: $8 \\times 8 = 64$ bytes.",
+   "$64 / (80 \\times 10^{-9}) = 800 \\times 10^6$ bytes per second."
+  ],
+  "concept": "Bytes of the block by all cycles of the trip.",
+  "common_wrong": [
+   {
+    "answer": 1600,
+    "why": "That is the best the wires can do, without address and waiting."
+   },
+   {
+    "answer": 100,
+    "why": "That is in million words, not bytes."
+   }
+  ],
+  "blocks": [
+   "fig-block"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-06-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "On a synchronous bus with a clock of 50 MHz a read has 1 cycle for the address, then the time memory needs, then 1 cycle for the data. Memory needs 70 ns. How long does the read take, in ns?",
+  "answer": 120,
+  "solution": [
+   "A cycle takes 20 ns.",
+   "70 ns are 3.5 cycles, so 4 whole cycles must pass.",
+   "$1 + 4 + 1 = 6$ cycles, $6 \\times 20 = 120$ ns."
+  ],
+  "concept": "Round every wait up to whole cycles.",
+  "common_wrong": [
+   {
+    "answer": 110,
+    "why": "$20 + 70 + 20$ would be right only if the bus could stop in the middle of a cycle."
+   },
+   {
+    "answer": 100,
+    "why": "70 ns do not fit into 3 cycles of 20 ns."
+   }
+  ],
+  "blocks": [
+   "fig-sync",
+   "trap-cycles"
+  ],
+  "source": "nexora"
  }
 ]

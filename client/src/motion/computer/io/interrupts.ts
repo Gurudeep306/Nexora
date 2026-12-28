@@ -5,9 +5,9 @@ import { HANDLER, interrupt, serve, type Moment, type Request } from '../rules/i
 import { assemble } from '../rules/n16.ts'
 
 interface Chain { devices: string[]; start: string[] }
-const CHAIN = (names: string[], wide: boolean): Drawing => {
+export const CHAIN = (names: string[], wide: boolean, head: Pick<BoardPart, 'name' | 'hue'> = { name: 'Processor', hue: 'register' }): Drawing => {
   const n = names.length
-  const parts: BoardPart[] = [{ id: 'cpu', shape: 'box', name: 'Processor', hue: 'register', at: wide ? [0, 5, 12, 6] : [1, 0, 21.8, 4.4] }]
+  const parts: BoardPart[] = [{ id: 'cpu', shape: 'box', ...head, at: wide ? [0, 5, 12, 6] : [1, 0, 21.8, 4.4] }]
   const wires: BoardWire[] = []
   const at = (i: number): [number, number] => (wide ? [19 + i * 15.4, 5] : [6, 9 + i * 8])
   names.forEach((name, i) => {

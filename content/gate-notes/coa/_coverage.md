@@ -289,7 +289,7 @@ _None._
 
 _None._
 
-## Lessons with no PYQs (46)
+## Lessons with no PYQs (48)
 
 - bit-from-a-switch
 - gates-from-switches
@@ -303,6 +303,8 @@ _None._
 - whole-alu
 - faster-carry
 - multiply-and-divide
+- floating-point-unit
+- who-gets-the-bus
 - whole-machine
 - formula-sheet
 - trick-sheet

@@ -108,5 +108,45 @@
     "lesson": "dma",
     "derive": "fig-count",
     "example": "ex-times"
+  },
+  {
+    "id": "chain-time",
+    "name": "Worst time of a grant in a chain",
+    "tex": "n \\times t_{\\text{one master}}",
+    "when": "the grant passes every master up to the last",
+    "wrong": "taking it as the same for all",
+    "lesson": "who-gets-the-bus",
+    "derive": "fig-chain",
+    "example": "ex-chain"
+  },
+  {
+    "id": "arbiter-wires",
+    "name": "Wires for arbitration",
+    "tex": "3,\\ \\lceil \\log_2 n \\rceil + 2,\\ 2n + 1",
+    "when": "chain, counter, a pair for each; busy counted once",
+    "wrong": "leaving out request and busy",
+    "lesson": "who-gets-the-bus",
+    "derive": "fig-wires",
+    "example": "ex-wires"
+  },
+  {
+    "id": "turn-wait",
+    "name": "Longest wait in turn",
+    "tex": "(n - 1) \\times T_{\\text{trip}}",
+    "when": "round robin; no limit exists with a fixed order",
+    "wrong": "using it for a chain",
+    "lesson": "who-gets-the-bus",
+    "derive": "fig-fair",
+    "example": "ex-turn"
+  },
+  {
+    "id": "block-rate",
+    "name": "Data rate of blocks on a synchronous bus",
+    "tex": "\\frac{k \\times \\text{bytes}}{(1 + w + k) \\times T}",
+    "when": "k words, w waiting cycles, one address cycle",
+    "wrong": "leaving out address and waiting",
+    "lesson": "who-gets-the-bus",
+    "derive": "fig-block",
+    "example": "ex-block"
   }
 ]

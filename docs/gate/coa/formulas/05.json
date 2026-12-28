@@ -108,5 +108,55 @@
     "lesson": "multiply-and-divide",
     "derive": "fig-divide",
     "example": "ex-steps"
+  },
+  {
+    "id": "float-align",
+    "name": "Places to shift before a float sum",
+    "tex": "E_{\\text{larger}} - E_{\\text{smaller}}",
+    "when": "the digits of the smaller number go right",
+    "wrong": "subtracting the bias as well",
+    "lesson": "floating-point-unit",
+    "derive": "fig-unit",
+    "example": "ex-shift"
+  },
+  {
+    "id": "float-product",
+    "name": "Exponent field of a float product",
+    "tex": "E = E_1 + E_2 - \\text{bias}",
+    "when": "plus 1 if the digits give 2 or more",
+    "wrong": "keeping the bias twice",
+    "lesson": "floating-point-unit",
+    "derive": "fig-multiply",
+    "example": "ex-field"
+  },
+  {
+    "id": "tree-level",
+    "name": "Rows after one level of carry-save adders",
+    "tex": "2\\lfloor r/3 \\rfloor + (r \\bmod 3)",
+    "when": "until two rows are left",
+    "wrong": "forgetting the rows left over",
+    "lesson": "floating-point-unit",
+    "derive": "fig-levels",
+    "example": "ex-levels"
+  },
+  {
+    "id": "tree-time",
+    "name": "Time of a tree multiplier",
+    "tex": "T_{\\text{AND}} + \\text{levels} \\times T_{\\text{FA}} + T_{\\text{last}}",
+    "when": "all rows are written at once",
+    "wrong": "leaving out the last real addition",
+    "lesson": "floating-point-unit",
+    "derive": "fig-race",
+    "example": "ex-tree-time"
+  },
+  {
+    "id": "newton-bits",
+    "name": "Right bits of a guessed reciprocal",
+    "tex": "2^k \\times \\text{right bits at the start}",
+    "when": "k steps of r(2 − yr)",
+    "wrong": "one bit for each step",
+    "lesson": "floating-point-unit",
+    "derive": "fig-newton",
+    "example": "ex-newton"
   }
 ]

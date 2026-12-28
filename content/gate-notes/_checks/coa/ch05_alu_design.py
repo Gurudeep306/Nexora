@@ -1,8 +1,10 @@
 """Chapter 5, "Building the ALU": every trick, every folded example and every practice answer, worked out from numbers, not from circuits."""
+from fractions import Fraction as F
 from itertools import product
 from math import ceil, log2
 
 from _alu import add_sub, additions, ahead_times, arith, carries, divide, multiply, ripple_times, shift, signed
+from _fpu import nearest, rows_left, times, value
 from _practice import all_answered, answer, choices
 from _tricks import finish, proves
 
@@ -187,6 +189,48 @@ def dividing():
     assert 4000 // 20 == 200 < 256 <= 6000 // 20 and divmod(4000, 256) == (15, 160) and divmod(6000, 256) == (23, 112)
 
 
+# ---------------------------------------------------------------- the floating-point unit
+def sums(p):
+    """Every sum of two floats with p digits whose exponents lie `gap` apart, and what is stored."""
+    for gap in range(p + 3):
+        for a, b in product(range(2 ** (p - 1), 2**p), repeat=2):
+            yield gap, a, b, F(a), F(b) / 2**gap
+
+
+@proves("trick-vanish", "ex-order", "ex-cancel")
+def small_beside_large():
+    """From p + 1 on the smaller number is gone; not for a difference from a power of two."""
+    for p in (3, 4, 5):
+        gone = {g: True for g in range(p + 3)}
+        for gap, _a, _b, x, y in sums(p):
+            gone[gap] &= nearest(x + y, p) == x
+        assert [g for g in gone if gone[g]] == [p + 1, p + 2]
+        assert any(nearest(x - y, p) != x for gap, a, _b, x, y in sums(p) if gap == p + 1)
+        assert all(nearest(x - y, p) == x for gap, a, _b, x, y in sums(p) if gap == p + 1 and a != 2 ** (p - 1))
+    assert nearest(F(2**25 + 1), 24) == 2**25
+    keep = lambda v: nearest(F(v), 4)
+    assert keep(keep(F(33, 2)) - 16) == 0 and keep(keep(0) + F(1, 2)) == F(1, 2)
+    assert F(9, 8) - 1 == F(1, 8) == F(1, 2**3)
+
+
+@proves("trick-levels", "ex-levels", "ex-tree-time", "ex-field", "ex-newton")
+def trees_and_fields():
+    """The list counted backwards gives the levels of every tree; the field of a product; the guesses."""
+    most = [2]
+    while most[-1] < 400:
+        most.append(most[-1] * 3 // 2)
+    assert most[:11] == [2, 3, 4, 6, 9, 13, 19, 28, 42, 63, 94]
+    count = lambda n: len(rows_left(n)) - 1
+    assert all(count(n) == next(i for i, m in enumerate(most) if m >= n) for n in range(2, 400))
+    assert (count(32), count(12), count(8), count(64)) == (8, 5, 4, 10) and rows_left(12) == [12, 8, 6, 4, 3, 2]
+    assert F(1, 10) + 4 * F(2, 10) + F(9, 10) == F(18, 10) and F(1, 10) + 6 * F(2, 10) + F(9, 10) == F(22, 10)
+    assert times((0, 0, 12), (0, 3, 12)) == 18 == F(9, 8) * 2 ** (7 + 10 - 7 + 1 - 7)
+    assert [next(k for k in range(9) if 8 * 2**k >= bits) for bits in (24, 53)] == [2, 3]
+    for y in (F(6, 5), F(3, 2), F(17, 10)):
+        r = F(5, 8)
+        assert 1 - y * (r * (2 - y * r)) == (1 - y * r) ** 2
+
+
 P = "nx-coa-05-"
 answer(P + "01-q01", {"110": "A", "111": "B", "101": "C", "011": "D"}["".join(str(slice_out(1, 1, 1, s)) for s in range(3))])
 answer(P + "01-q02", ceil(log2(20)))
@@ -228,5 +272,11 @@ answer(P + "04-q04", additions(200, 9, 8, True))
 answer(P + "04-q05", divide(45, 7, 6)[3][1])
 counts = {way: {additions(x, d, 4, way) for x, d in product(range(16), range(1, 16))} for way in (True, False)}
 answer(P + "04-q06", choices(A=counts[True] == {4}, B=counts[False] <= {4, 5}, C=True, D=True))
+answer(P + "05-q01", int(value(0, 0b1010 - 7, 0b1110)))
+answer(P + "05-q02", {11: "A", 12: "B", 13: "C", 10: "D"}[int(nearest(F(0b1011100, 8), 4))])
+answer(P + "05-q03", choices(A=True, B=0b1100 + 0b1100 < 16, C=True, D=nearest(nearest(F(2**25 + 1), 24) - 2**25, 24) == 1))
+answer(P + "05-q04", len(rows_left(24)) - 1)
+answer(P + "05-q05", float(F(1, 10) + (len(rows_left(16)) - 1) * F(3, 10) + F(12, 10)))
+answer(P + "05-q06", next(k for k in range(9) if 7 * 2**k >= 53))
 all_answered(P)
 finish("05-alu-design")

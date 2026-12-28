@@ -1,0 +1,18 @@
+{
+ "kind": "computer",
+ "view": "arbiter/poll",
+ "title": "The arbiter calls out numbers",
+ "hint": "Tap the masters. Who has the shortest wait?",
+ "wide": true,
+ "data": {
+  "masters": [
+   "Processor",
+   "Disk",
+   "Network",
+   "Graphics"
+  ],
+  "ask": [
+   "Network"
+  ]
+ }
+}

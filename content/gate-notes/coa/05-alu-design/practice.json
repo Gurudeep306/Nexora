@@ -905,5 +905,217 @@
    "ex-not"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-05-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A small format has 1 sign bit, 4 bits of exponent with bias 7 and 3 bits of fraction, read as in IEEE 754. Which number is 0 1010 110?",
+  "answer": 14,
+  "solution": [
+   "The exponent field is $1010_2 = 10$, so the exponent is $10 - 7 = 3$.",
+   "The digits are $1.110_2 = 1.75$.",
+   "$1.75 \\times 2^3 = 14$."
+  ],
+  "concept": "Subtract the bias, and put the free 1 before the point.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "The free 1 before the point is missing: $0.75 \\times 8$."
+   },
+   {
+    "answer": 1792,
+    "why": "The bias was not subtracted: $1.75 \\times 2^{10}$."
+   }
+  ],
+  "blocks": [
+   "fig-number"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-05-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "After normalising, an adder holds the digits 1.011 and behind them G R S = 100. It rounds to the nearest, and to the even neighbour in the middle. Which digits are stored?",
+  "options": [
+   {
+    "l": "A",
+    "t": "1.011"
+   },
+   {
+    "l": "B",
+    "t": "1.100"
+   },
+   {
+    "l": "C",
+    "t": "1.101"
+   },
+   {
+    "l": "D",
+    "t": "1.010"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "100 means exactly half of the last place. So both neighbours are equally near.",
+   "The neighbours are 1.011 and 1.100. The one that ends in 0 is taken.",
+   "1.100 is stored."
+  ],
+  "concept": "Exactly half: the neighbour that ends in 0.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "1.011 ends in 1, so it is the odd neighbour."
+   },
+   {
+    "answer": "C",
+    "why": "Only the last place changes: 1.011 + 0.001 = 1.100."
+   }
+  ],
+  "blocks": [
+   "fig-add"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-05-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about a floating-point adder are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The digits of the number with the smaller exponent are shifted to the right."
+   },
+   {
+    "l": "B",
+    "t": "Normalising is only needed when the signs of the two numbers differ."
+   },
+   {
+    "l": "C",
+    "t": "The sticky bit is 1 if any 1 was shifted out behind the round bit."
+   },
+   {
+    "l": "D",
+    "t": "The order in which three floats are added never changes the result."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: the larger exponent stays, and the digits of the smaller number move to the right.",
+   "B: the sum of two floats can need a shift by one place to the right, a difference many places to the left. So a shift is not needed only for differences.",
+   "C: S collects all digits that fall out behind R.",
+   "D: with $2^{25} + 1 - 2^{25}$ in a float the order changes the result."
+  ],
+  "concept": "Follow the five steps.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "$1.1 + 1.1 = 11.0$ in binary must be normalised too."
+   },
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "A small number can vanish beside a large one, so the order counts."
+   }
+  ],
+  "blocks": [
+   "fig-unit",
+   "fig-add"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-05-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A multiplier for 24-bit digits writes 24 rows and reduces them with carry-save adders, always as many groups of three as possible, until two rows are left. How many levels does it need?",
+  "answer": 7,
+  "solution": [
+   "$24 \\to 16 \\to 11 \\to 8 \\to 6 \\to 4 \\to 3 \\to 2$.",
+   "These are 7 arrows.",
+   "Check backwards: 2, 3, 4, 6, 9, 13, 19, 28. The first number that is not below 24 is 28, 7 places after the 2."
+  ],
+  "concept": "Three rows become two, and what is left over goes on.",
+  "common_wrong": [
+   {
+    "answer": 22,
+    "why": "That is the number of carry-save rows below each other, one new line in each."
+   },
+   {
+    "answer": 8,
+    "why": "8 is the length of the list with its start. Count the steps between."
+   }
+  ],
+  "blocks": [
+   "fig-tree",
+   "trick-levels"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-05-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A $16 \\times 16$ bit multiplier uses a Wallace tree. An AND gate takes 0.1 ns, a full adder 0.3 ns, and the adder at the end 1.2 ns. How long does a product take, in ns?",
+  "answer": 3.1,
+  "solution": [
+   "All partial products are there after one AND gate: 0.1 ns.",
+   "$16 \\to 11 \\to 8 \\to 6 \\to 4 \\to 3 \\to 2$: 6 levels, $6 \\times 0.3 = 1.8$ ns.",
+   "$0.1 + 1.8 + 1.2 = 3.1$ ns."
+  ],
+  "concept": "AND, levels, last adder.",
+  "common_wrong": [
+   {
+    "answer": 1.9,
+    "why": "The adder at the end is missing."
+   },
+   {
+    "answer": 5.5,
+    "why": "14 rows below each other are not a tree."
+   }
+  ],
+  "blocks": [
+   "fig-tree",
+   "fig-race"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-05-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A unit divides by making a guess for $1/y$ better with $r(2 - yr)$. The table gives 7 right bits. After how many steps are at least 53 bits right, if their number doubles in each step?",
+  "answer": 3,
+  "solution": [
+   "$7 \\to 14 \\to 28 \\to 56$.",
+   "56 is enough for 53, and 28 is not. So 3 steps."
+  ],
+  "concept": "The number of right bits doubles.",
+  "common_wrong": [
+   {
+    "answer": 46,
+    "why": "The missing bits do not come one by one."
+   },
+   {
+    "answer": 2,
+    "why": "After two steps only 28 bits are right."
+   }
+  ],
+  "blocks": [
+   "fig-newton"
+  ],
+  "source": "nexora"
  }
 ]
