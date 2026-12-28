@@ -1453,6 +1453,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Look for what is **false**. “Dirty” belongs to write back only, so A is false. A write hit in WB stays in the cache: B is false. WT has nothing to copy home: C is true. A read miss can push out a dirty block: D is false. Answer A, B, D.\n\n- **Works when:** each statement is tested with “can a line be newer than memory?”\n- **Fails when:** you mark the true ones. The question asks for the false ones.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -1836,6 +1837,7 @@
         "number": 0.85,
         "matchesKey": true
       },
+      "shortcut": "A hit takes 5 ns more. The misses have to save that: $5/100 = 0.05$. So $0.80 + 0.05 = 0.85$.\n\n- **Works when:** the penalty stays the same and is extra time.\n- **Fails when:** the hit time is inside the 100 ns. Then set up both averages.",
       "pitfalls": [
         "The other convention $h\\,t_c + (1-h)\\,t_m$ gives $28 \\ge 15h + 100(1-h)$, i.e. $h \\ge 72/85 = 0.847 \\approx 0.85$ — same answer here."
       ],
@@ -3325,6 +3327,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Offset 6 bits, line 5 bits. P and S share block and line 9. Q and R both have line 10 with other tags: rivals. So S always hits, P never leaves, and R throws out Q each time: A, B, D. At the end P is there too, so C is false.\n\n- **Works when:** direct mapped: compare the last 11 bits.\n- **Fails when:** “only” is overlooked in C.",
       "optionAnalysis": [
         {
           "option": "A",

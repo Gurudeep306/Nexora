@@ -2339,6 +2339,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "4 sets, 4 ways. Test each option against the later blocks of its set (mod 4). 216 is in set 0, and after it come 8, 48, 32, 92: four different ones. So 216 is gone: D.\n\n- **Works when:** LRU, and you ask whether one block is still there.\n- **Fails when:** you count later blocks of other sets too. Only the same set matters.",
       "optionAnalysis": [
         {
           "option": "A",

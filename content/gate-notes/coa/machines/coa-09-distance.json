@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "cache/distance",
+ "title": "Count the others in between",
+ "hint": "Only different blocks count, and only those since the last use.",
+ "wide": true,
+ "data": {
+  "tries": [
+   "1, 2, 3, 2, 1, 4, 5, 2",
+   "6, 7, 6, 7, 8, 6",
+   "1, 2, 3, 4, 1"
+  ],
+  "ways": 3
+ }
+}

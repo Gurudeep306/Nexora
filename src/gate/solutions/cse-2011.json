@@ -3404,6 +3404,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Direct mapped: tag $= 32 - 13 = 19$, entry $19 + 2 = 21$ bits. $8\\text{ KB}/32 = 256$ lines. $256 \\times 21 = 5376$: D. Quick test: the answer must be a multiple of 21.\n\n- **Works when:** valid and modified bit are the only extra bits.\n- **Fails when:** the two extra bits are forgotten: $256 \\times 19 = 4864$ is offered as A.",
       "optionAnalysis": [
         {
           "option": "A",

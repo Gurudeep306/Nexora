@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "cache/average",
+ "title": "The penalty comes on top",
+ "data": {
+  "hit": 95,
+  "t": 4,
+  "miss": 80
+ }
+}

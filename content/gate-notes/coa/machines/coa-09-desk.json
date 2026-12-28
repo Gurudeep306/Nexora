@@ -1,0 +1,31 @@
+{
+ "kind": "computer",
+ "view": "cache/run",
+ "title": "Books on a desk",
+ "hint": "Tap a book in the library: you need it next.",
+ "wide": true,
+ "data": {
+  "tries": [
+   "Maths, Bio, Maths, Bio, Atlas, Maths, Music, Maths"
+  ],
+  "lines": 3,
+  "ways": 3,
+  "memory": 6,
+  "names": {
+   "who": "You",
+   "cache": "Desk",
+   "memory": "Library",
+   "block": "book",
+   "set": "place",
+   "ask": "you need"
+  },
+  "things": [
+   "Maths",
+   "Atlas",
+   "Bio",
+   "Music",
+   "Art",
+   "Tamil"
+  ]
+ }
+}

@@ -2011,6 +2011,7 @@
         "number": 2,
         "matchesKey": true
       },
+      "shortcut": "The tag leaves $32 - 22 = 10$ bits: one way has 1 KB. The cache has 2 KB, so there are **2** ways.\n\n- **Works when:** tag, address and capacity are known. The 64 bytes are not needed.\n- **Fails when:** the tag entry is given with valid or dirty bits in it. Take those off first.",
       "animation": {
         "kind": "bits",
         "rows": [
@@ -2452,6 +2453,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "A write through L1 has no dirty lines, so nothing is written back: $S_1$ is true. $S_2$ says “must” for a mere habit, and has the usual pairs the wrong way round: false.\n\n- **Works when:** a statement says “must” about write policies: look for one machine that does it differently.\n- **Fails when:** the statement only says “usually”.",
       "optionAnalysis": [
         {
           "option": "A",

@@ -1730,6 +1730,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Small numbers: $v = 4$ sets, $k = 2$ lines, block 6. Set $6 \\bmod 4 = 2$, lines 4 and 5. A gives 4 to 5, B gives 2 to 3, C and D begin at 0. So A.\n\n- **Works when:** the numbers are all different and the block is not 0.\n- **Fails when:** you take $v = k$ or block 0: several options agree.",
       "optionAnalysis": [
         {
           "option": "A",

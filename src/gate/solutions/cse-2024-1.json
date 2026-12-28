@@ -6568,7 +6568,7 @@
           "reason": "Write-through blocks are never dirty, so victims are never written back; typically the write miss does not even allocate a block."
         }
       ],
-      "shortcut": "Ask \"can a dirty block exist?\" — in WBC yes (so A fails, C holds), in WTC never (so B holds, D fails).",
+      "shortcut": "Write through has nothing to send home, so B is true and D is false. In write back a miss of any kind can push out a dirty block: A is false. A write hit turns the dirty bit from 0 to 1: C is true. Answer B, C.\n\n- **Works when:** statements compare the two write policies.\n- **Fails when:** the words “always” and “never” are read too quickly. One example against them is enough.",
       "pitfalls": [
         "Thinking write-back only happens on write misses — any miss (read or write) can evict a dirty victim.",
         "Reading \"can modify\" in (C) as \"always modifies\" — it is enough that a clean line becomes dirty.",

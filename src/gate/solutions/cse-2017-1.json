@@ -1944,6 +1944,7 @@
         "number": 0.05,
         "matchesKey": true
       },
+      "shortcut": "For 1000 instructions: 1400 accesses, 140 of them miss in L1 and reach L2. $7/140 = 0.05$.\n\n- **Works when:** the local miss rate is meant, as always without a hint.\n- **Fails when:** the global one is asked: $7/1400 = 0.005$.",
       "pitfalls": [
         "Dividing by instructions (7/1000 = 0.007) or by all memory accesses (7/1400 = 0.005) — those are not the L2 miss rate."
       ],
@@ -3646,6 +3647,7 @@
         "number": 76,
         "matchesKey": true
       },
+      "shortcut": "128 sets: 0, 128, 256 share one, and the second half does the same in the next. In one set 128 stays, while 0 and 256 push each other out: 4 misses in a round, 5 in the first. $2 \\times (5 + 9 \\times 4) = 82$, minus 6 first misses: **76**.\n\n- **Works when:** all blocks would fit into the cache: 6 blocks, 256 lines.\n- **Fails when:** more blocks are used than there are lines. Then some misses are due to capacity.",
       "pitfalls": [
         "Counting the first-time misses of 0, 128, 256 (and 1, 129, 257) as conflict misses.",
         "Forgetting set 1 (doubling).",
@@ -3917,6 +3919,7 @@
         "number": 14,
         "matchesKey": true
       },
+      "shortcut": "Same cache, 16 ways instead of 1: the tag grows by $\\log_2 16 = 4$ bits. $10 + 4 = 14$.\n\n- **Works when:** capacity and block stay the same.\n- **Fails when:** ways are added to a cache that keeps its sets. Then the tag does not change.",
       "pitfalls": [
         "Subtracting 4 instead of adding — fewer sets means fewer index bits and more tag bits.",
         "Using 16 instead of $\\log_2 16 = 4$."

@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "cache/vars",
+ "title": "Same line, other tag",
+ "data": {
+  "tries": [
+   "X=2F08, Y=6F08"
+  ],
+  "bits": 16,
+  "size": 1024,
+  "block": 16
+ }
+}

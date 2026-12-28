@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "cache/back",
+ "title": "From direct mapped to eight ways",
+ "data": {
+  "find": "tag",
+  "bits": 28,
+  "size": 131072,
+  "ways": 8,
+  "waysOf": [
+   1,
+   8
+  ]
+ }
+}

@@ -4599,6 +4599,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Index and offset together name the bytes of the cache: $32\\text{ KB} = 2^{15}$, so 15 bits, and the tag is $32 - 15 = 17$. Take the offset away: $15 - 5 = 10$. Answer A.\n\n- **Works when:** the cache is direct mapped and addresses name bytes.\n- **Fails when:** a set has several lines: each doubling moves one bit from the index to the tag.",
       "optionAnalysis": [
         {
           "option": "A",

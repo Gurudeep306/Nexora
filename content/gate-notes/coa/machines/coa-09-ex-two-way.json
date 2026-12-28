@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "cache/vars",
+ "title": "Rivals with two lines",
+ "data": {
+  "tries": [
+   "X=2F08, Y=6F08, Z=AF08",
+   "X=2F08, Y=6F08"
+  ],
+  "bits": 16,
+  "size": 2048,
+  "block": 16,
+  "ways": 2
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "kind": "computer",
+ "view": "cache/wrap",
+ "title": "Eight hooks for all tickets",
+ "hint": "Write another ticket number.",
+ "wide": true,
+ "data": {
+  "tries": [
+   "21",
+   "8",
+   "30",
+   "13"
+  ],
+  "sets": 8,
+  "names": {
+   "block": "ticket",
+   "set": "hook",
+   "round": "round",
+   "intro": "The numbers over the picture are the hooks of a cloakroom."
+  }
+ }
+}

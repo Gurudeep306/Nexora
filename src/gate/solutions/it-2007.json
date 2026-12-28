@@ -2642,6 +2642,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Direct mapped: only the **last** block of each line is there. Test the options mod 8: 3 is line 3, 18 is line 2, 20 is line 4, 30 is line 6. Only line 2 is used again later, by 2 and 82. So 18 is gone: B.\n\n- **Works when:** the cache is direct mapped.\n- **Fails when:** a line can hold several blocks of the set. Then keep the last $k$.",
       "optionAnalysis": [
         {
           "option": "A",

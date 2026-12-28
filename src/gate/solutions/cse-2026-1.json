@@ -4523,7 +4523,7 @@
           "reason": "Both the sign and the quantity are wrong ($K$ instead of $L$)."
         }
       ],
-      "shortcut": "Doubling associativity moves one bit from index to tag; $2^L$-way moves $L$ bits ⇒ $N = M + L$, independent of the sizes.",
+      "shortcut": "Going from 1 to $K = 2^L$ ways halves the sets $L$ times. Each time the index gives one bit to the tag: $N = M + L$, A.\n\n- **Works when:** capacity and block stay the same.\n- **Fails when:** you mix up $K$ and $L$: 8 ways add 3 bits, not 8.",
       "pitfalls": [
         "Confusing $K$ (number of ways) with $L = \\log_2 K$ (bits moved).",
         "Thinking the tag shrinks with associativity — it grows because the index shrinks."

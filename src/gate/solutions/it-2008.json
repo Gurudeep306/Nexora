@@ -5295,6 +5295,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "A word is one byte here. One way has $8/4 = 2$ KB, 11 bits. Memory of 1 MB has 20 bits, so the tag is $20 - 11 = 9$. Only D has 9.\n\n- **Works when:** one field alone picks the option.\n- **Fails when:** words are longer than a byte and memory is given in bytes: bring both to one unit first.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -5387,6 +5388,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Index and offset take 11 bits, the tag is the 9 bits in front. `0C795` = 0000 1100 0 | 111 1001 0101. Read off 000011000: A.\n\n- **Works when:** you know how many bits belong to one way: here 2 KB, 11 bits.\n- **Fails when:** leading zeros are dropped. The address has 20 bits, so the tag must show 9.",
       "optionAnalysis": [
         {
           "option": "A",

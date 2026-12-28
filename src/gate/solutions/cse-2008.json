@@ -2117,6 +2117,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Inclusion asks which blocks are **there**. I and II are about when copies become new, so both are out. That already leaves only A.\n\n- **Works when:** the options can be cut down with one statement.\n- **Fails when:** “sufficient” is asked. IV alone is not: L1 must also drop what L2 drops.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -4733,6 +4734,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Lines: $64/16 = 4$ K. So the answer is 4 times the tag, in Kbits. One way has 32 KB, tag $= 32 - 15 = 17$. $4 \\times 17 = 68$ Kbits: D. The loop and the pages do not matter.\n\n- **Works when:** only the tags are counted.\n- **Fails when:** the directory also holds valid or dirty bits.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -4788,6 +4790,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Same index: the distance is a multiple of one way, 32 KB. A row has $1024 \\times 8 = 8$ KB, so that is **4 rows** further: `ARR[4][0]`, B.\n\n- **Works when:** the options are whole rows or elements of row 0.\n- **Fails when:** you use the whole 64 KB instead of one way: that would be 8 rows.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -4843,6 +4846,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Row by row: 2 doubles in a block of 16 bytes. The first misses, the second hits: **50%**, C. Size, ways and page do not matter.\n\n- **Works when:** the loop walks through neighbours, as `ARR[i][j]` with `j` inside does.\n- **Fails when:** `i` and `j` are swapped: then the next access is 8 KB away and nothing hits.",
       "optionAnalysis": [
         {
           "option": "A",

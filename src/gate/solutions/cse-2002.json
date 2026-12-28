@@ -3730,6 +3730,7 @@
         "value": "None — the 8 KB array fits exactly in the 8 KB cache (blocks 0–511 map to distinct lines); $A[1..3]$ share $A[0]$’s block, so they do not conflict",
         "matchesKey": true
       },
+      "shortcut": "The array has $2048 \\times 4 = 8$ KB, exactly the size of the cache. So each block has a line of its own, and nothing conflicts with A[0]. A[1] to A[3] are in its block: friends, not rivals.\n\n- **Works when:** the array is not larger than one way and lies in one piece.\n- **Fails when:** the array is larger. Then the element one cache size further on is a rival.",
       "pitfalls": [
         "Calling $A[1..3]$ conflicts — same block means same tag, so they hit together.",
         "Mixing pages (virtual memory) with cache lines."
@@ -3761,6 +3762,7 @@
         "value": "512 misses (one compulsory miss per 16-byte block; no conflict misses)",
         "matchesKey": true
       },
+      "shortcut": "Blocks, not elements: $8192/16 = 512$ blocks, one miss each. Forwards or backwards makes no difference: **512**.\n\n- **Works when:** one pass over new data, neighbour by neighbour.\n- **Fails when:** the loop jumps by a block or more. Then every access misses.",
       "pitfalls": [
         "Answering 2048 — that ignores that a 16-byte line brings in 4 elements at once."
       ],
