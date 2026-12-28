@@ -289,7 +289,7 @@ _None._
 
 _None._
 
-## Lessons with no PYQs (41)
+## Lessons with no PYQs (46)
 
 - bit-from-a-switch
 - gates-from-switches
@@ -332,3 +332,8 @@ _None._
 - sand-to-chip
 - chiplets
 - open-a-laptop
+- system-on-a-chip
+- power-button
+- key-to-pixel
+- phone-to-supercomputer
+- the-whole-story

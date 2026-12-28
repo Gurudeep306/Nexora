@@ -234,4 +234,4 @@
 .cu-desk .cu-now { fill: rgb(255 255 255 / 0.05); }
 /* a picture of a board has its own ground: only a thin rim of the desk is left round it */
 .cu-desk:has(.cu-shot) { padding: 12px; }
-@media (max-width: 640px) { .cu-desk, .cu-desk:has(.cu-shot) { padding: 14px 10px; margin-inline: -8px; } }
+@media (max-width: 640px) { .cu-desk, .cu-desk:has(.cu-shot) { width: auto; padding: 14px 10px; margin-inline: -8px; } }

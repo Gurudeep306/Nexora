@@ -1,23 +1,25 @@
 {
   "kind": "computer",
-  "view": "whole/reach",
-  "title": "Why everything moves closer",
+  "view": "today/reach",
+  "title": "Distance is time",
   "wide": true,
-  "hint": "Step through the machines.",
   "data": {
-    "clocks": [
-      [
-        "Zuse Z3, 5 Hz",
-        5.33
-      ],
-      [
-        "Intel 4004, 740 kHz",
-        740000
-      ],
-      [
-        "A core today, 3.2 GHz",
-        3200000000.0
-      ]
+    "ways": [
+      {
+        "name": "Own cache",
+        "ns": 1,
+        "says": "Millimetres away. The core hardly waits."
+      },
+      {
+        "name": "Main memory",
+        "ns": 100,
+        "says": "Some centimetres of wire, and a row to be opened."
+      },
+      {
+        "name": "End of the hall",
+        "ns": 300,
+        "says": "30 metres of glass fibre and back. That is light alone: 5 ns for each metre. All switches on the way come on top."
+      }
     ]
   }
 }

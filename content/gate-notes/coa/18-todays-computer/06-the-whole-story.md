@@ -4,7 +4,7 @@ subject: coa
 chapter: todays-computer
 title: The whole story
 order: 6
-prerequisites: [open-a-laptop, chiplets]
+prerequisites: [phone-to-supercomputer, chiplets]
 pyq_topics: []
 scope: beyond
 est_minutes: 25
@@ -79,7 +79,7 @@ $46 / (2.407 \times 10^9) \approx 19 \times 10^{-9}$ s
 
 ## Then distance became the wall
 
-:::machine{#fig-reach spec="coa-18-reach" depth="quick"}
+:::machine{#fig-reach spec="coa-18-closer" depth="quick"}
 :::
 
 ::::example{#ex-bring level="medium" title="Adding against bringing" depth="quick"}

@@ -1,0 +1,46 @@
+/* The laptop with a live screen, the two pictures side by side, the strip of time, and machines side by side. */
+.tl { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--r-md); background: #15171b; }
+.tl .tl-real img { display: block; width: 1440px; max-width: none; height: 1080px; margin: 0; border-radius: 0; }
+.tl-real { position: absolute; left: 0; top: 0; width: 1440px; height: 1080px; transform-origin: 0 0; }
+.tl-real svg { position: absolute; inset: 0; }
+.tl-page { position: absolute; left: 0; top: 0; box-sizing: border-box; overflow: hidden; transform-origin: 0 0; background: #030406; color: #e6e9ef; font-family: var(--font-mono); font-size: 38px; line-height: 1.5; text-align: left; }
+.tl-key { fill: transparent; cursor: pointer; }
+.tl-key:hover { fill: rgb(255 255 255 / .18); }
+.tl-down { fill: rgb(124 196 255 / .62); stroke: #d3ecff; stroke-width: 2; }
+.td-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
+.td-strip { display: flex; gap: 2px; height: 34px; margin-top: 12px; }
+.td-strip button { position: relative; min-width: 3px; padding: 0; overflow: hidden; border: 0; border-radius: 4px; background: var(--surface-2); color: var(--text-2); font: 500 12px/1 var(--font-ui); white-space: nowrap; cursor: pointer; }
+.td-strip button[data-done] { background: color-mix(in srgb, var(--link) 34%, var(--surface-2)); color: var(--text); }
+.td-strip button[aria-pressed='true'] { background: var(--link); color: var(--bg); }
+.td-strip button[data-broken] { background: #d9483b; color: var(--bg); }
+.td-screen { display: flex; flex-direction: column; height: 100%; padding: 44px 56px; box-sizing: border-box; }
+.td-screen[data-center] { align-items: center; justify-content: center; gap: 40px; font-family: var(--font-ui); }
+.td-screen b { font-weight: 600; font-size: 84px; }
+.td-screen em { color: #8b93a3; font-style: normal; }
+.td-screen .td-bar { width: 420px; height: 12px; border-radius: 4px; background: #262a33; }
+.td-screen .td-bar::after { content: ''; display: block; width: 46%; height: 100%; border-radius: 4px; background: #e6e9ef; }
+.td-doc { height: 100%; padding: 40px 60px; box-sizing: border-box; background: #14171f; color: #eef0f4; font: 400 72px/1.4 var(--font-ui); overflow-wrap: anywhere; }
+.td-doc header { margin: -40px -60px 34px; padding: 14px 28px; background: #1f2430; color: #9aa3b5; font-size: 32px; }
+.td-doc i { display: inline-block; width: 5px; height: 78px; margin-left: 4px; background: #8ab8ff; vertical-align: -14px; }
+.td-doc mark { background: #2f5fa8; color: #fff; border-radius: 6px; }
+.tm-pics { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.tm-pics figure { margin: 0; }
+.tm-pics img { display: block; width: 100%; height: auto; margin: 0; border-radius: var(--r-md); }
+.tm-pics figcaption { margin-top: 6px; color: var(--text-2); font-size: var(--t-sm); }
+.tm-pics figcaption b { display: block; color: var(--text); font-weight: 600; font-size: var(--t-ui); }
+.tm-table { display: grid; gap: 10px; margin-top: 14px; font-size: var(--t-sm); }
+.tm-table > div { display: grid; grid-template-columns: minmax(0, 1fr) 9.5em minmax(0, 1fr); gap: 4px 12px; align-items: center; }
+.tm-table span { text-align: center; color: var(--text-2); }
+.tm-table b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.tm-table i { display: block; height: 8px; border-radius: 4px; background: var(--link); transition: width .4s; }
+.tm-table > div > div:first-child { text-align: right; }
+.tm-table > div > div:first-child i { margin-left: auto; }
+@container (max-width: 560px) {
+  .td-two { grid-template-columns: minmax(0, 1fr); }
+  .td-strip button { font-size: 0; }
+  .tm-table > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .tm-table span { grid-column: 1 / -1; grid-row: 1; text-align: left; }
+  .tm-table > div > div:first-child { text-align: left; }
+  .tm-table > div > div:first-child i { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .tm-table i { transition: none; } }

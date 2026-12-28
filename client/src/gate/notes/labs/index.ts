@@ -42,7 +42,7 @@ export const LABS = {
   'line-walk': lazy(() => import('@/motion/computer/beyond/mem/WalkLab')),
   'one-read': lazy(() => import('@/motion/computer/beyond/mem/OneReadLab')),
   'wear-out': lazy(() => import('@/motion/computer/beyond/mem/WearLab')),
-  'stack-parts': lazy(() => import('@/motion/computer/beyond/photo/PhotoParts').then((m) => ({ default: m.StackParts }))),
+  'tower-parts': lazy(() => import('@/motion/computer/beyond/photo/PhotoParts').then((m) => ({ default: m.StackParts }))),
   'nand-parts': lazy(() => import('@/motion/computer/beyond/photo/PhotoParts').then((m) => ({ default: m.NandParts }))),
   'gate-shapes': lazy(() => import('@/motion/computer/beyond/fab/GateLab')),
   'print-layers': lazy(() => import('@/motion/computer/beyond/fab/PrintLab')),
@@ -51,6 +51,11 @@ export const LABS = {
   'euv-parts': lazy(() => import('@/motion/computer/beyond/fab/Pictures').then((m) => ({ default: m.EuvParts }))),
   'chiplet-parts': lazy(() => import('@/motion/computer/beyond/fab/Pictures').then((m) => ({ default: m.StackParts }))),
   'whole-story': lazy(() => import('@/motion/computer/beyond/story/StoryFilm')),
+  'app-blocks': lazy(() => import('@/motion/computer/beyond/today/BlocksLab')),
+  'power-on': lazy(() => import('@/motion/computer/beyond/today/PowerLab')),
+  'key-way': lazy(() => import('@/motion/computer/beyond/today/KeyLab')),
+  'machine-parts': lazy(() => import('@/motion/computer/beyond/today/MachineParts')),
+  'machine-race': lazy(() => import('@/motion/computer/beyond/today/MachinesLab')),
   'laptop-zoom': lazy(() => import('@/motion/computer/beyond/zoom/ZoomExplorer')),
 } as const
 

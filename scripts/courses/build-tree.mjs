@@ -269,7 +269,9 @@ function buildSubject(s, dsa) {
     const whole = Boolean(notes) && bookTeachesMap(s, notes.book)
     if (notes) {
       notes.book.chapters.forEach((ch, i) => {
-        const zone = (whole ? zoneTaughtBy(s, ch) : undefined) ?? zoneForChapter(s, notes.book, ch, i)
+        // A chapter past the syllabus, with no concept on the map, belongs to no zone: it follows the chapter before it.
+        const extra = whole && ch.lessons.every((l) => notes.book.lessons[l]?.scope === 'beyond') && zoneTaughtBy(s, ch) === undefined
+        const zone = extra ? 2000 + i : ((whole ? zoneTaughtBy(s, ch) : undefined) ?? zoneForChapter(s, notes.book, ch, i))
         items.push({
           zone,
           order: i,

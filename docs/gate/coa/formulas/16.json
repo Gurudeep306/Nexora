@@ -1,0 +1,22 @@
+[
+ {
+  "id": "memory-bandwidth",
+  "name": "What a memory delivers in a second",
+  "tex": "\\text{bytes a second} = \\frac{\\text{wires} \\times \\text{bits a second on each}}{8}",
+  "when": "All wires carry data all the time; opening rows takes some of it",
+  "wrong": "Leaving out the 8: that gives bits, not bytes",
+  "lesson": "dram-today",
+  "derive": "fig-wide",
+  "example": "ex-wide"
+ },
+ {
+  "id": "cell-levels",
+  "name": "Amounts of charge for b bits",
+  "tex": "\\text{amounts} = 2^b",
+  "when": "b bits in one flash cell",
+  "wrong": "2b: each further bit doubles the amounts",
+  "lesson": "flash-and-ssd",
+  "derive": "fig-cell",
+  "example": "ex-bits"
+ }
+]
