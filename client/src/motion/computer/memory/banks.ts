@@ -3,7 +3,7 @@ import { view, type Views } from '../../compiler/view.ts'
 import type { LaneBar, Panel } from '../../network/picture.ts'
 import { computer, type BoardPart, type BoardWire, type Drawing, type Tone } from '../picture.ts'
 import { bankOf, banksMet, readBlock, storeWords } from '../rules/memory.ts'
-import { formula, now, s, tidy } from './say.ts'
+import { amount, formula, now, s, tidy } from './say.ts'
 
 /** Four banks with four words each, and the bus under them. */
 function bankDrawing(total: number): Drawing {
@@ -59,7 +59,7 @@ export const banks: Views = {
       const board = (n: number, tone: (w: number) => Tone | undefined): Panel => ({ id: 'k', kind: 'board', wide: bankDrawing(62), narrow: bankDrawing(23.8), values: Object.fromEntries(Array.from({ length: n }, (_, w) => [put(w), String(w)])), tones: Object.fromEntries(Array.from({ length: n }, (_, w) => w).flatMap((w) => { const t = tone(w); return t ? [[put(w), t]] : [] })) })
       const b6 = (lit: 'bank' | 'row' | ''): Panel => ({ id: 'b', kind: 'bits', rows: [{ id: 'n', name: '6 =', cells: [...'0110'].map((v, i) => ({ v, tone: lit === 'bank' && (low ? i > 1 : i < 2) ? 'now' : undefined })) }], ranges: [{ id: 'x', row: 'n', from: 0, to: 1, label: low ? 'place in it' : 'bank', side: 'under' }, { id: 'y', row: 'n', from: 2, to: 3, label: low ? 'bank' : 'place in it', side: 'under' }] })
       const c = computer('Sixteen words in four banks')
-      c.step(low ? 'Deal them out like cards' : 'Fill one bank, then the next', low ? 'Word 0 goes to bank 0, word 1 to bank 1, and after bank 3 it starts again.' : 'Words 0 to 3 go to bank 0, words 4 to 7 to bank 1, and so on.', [board(4, () => 'now')])
+      c.step(low ? 'Deal them out like cards' : 'Fill one bank, then the next', low ? 'Word 0 goes to bank 0, word 1 to bank 1, and after bank 3 it starts again.' : 'Words 0 to 3 go to bank 0, words 4 to 7 to bank 1, and so on.', [board(4, () => 'seen')])
       c.step('All 16 words', low ? 'Neighbours always stand in different banks.' : 'Neighbours nearly always stand in the same bank.', [board(16, () => undefined)])
       const at = bankOf(6, 4, 4, low)
       c.step(`Word 6 stands in bank ${at.bank}`, `6 is 0110 in binary. The ${low ? 'last' : 'first'} two bits name the bank, the other two the place inside it.`, [board(16, (w) => now(w === 6)), b6('bank')], { result: low ? `6 mod 4 = ${at.bank}` : `6 div 4 = ${at.bank}` })
@@ -115,8 +115,8 @@ export const banks: Views = {
       const x = (v: number) => tidy(v, 3)
       if (d.store) {
         const free = ps.every((p, i) => !i || p.bus[0] === ps[i - 1].bus[1])
-        c.step(`The bus brings word 0: ${d.send} ${u}`, 'After that the bus is free again, but the bank is not.', [lanes(d.send, 'bus')])
-        c.step(`The bank works on for ${d.work} ${u}`, m > 1 ? 'Meanwhile the bus already brings the next word to the next bank.' : 'There is no other bank, so the next word has to wait.', [lanes(Math.min(end, d.send + d.work), 'work')])
+        c.step(`The bus brings word 0: ${amount(d.send, u)}`, 'After that the bus is free again, but the bank is not.', [lanes(d.send, 'bus')])
+        c.step(`The bank works on for ${amount(d.work, u)}`, m > 1 ? 'Meanwhile the bus already brings the next word to the next bank.' : 'There is no other bank, so the next word has to wait.', [lanes(Math.min(end, d.send + d.work), 'work')])
         c.step('Until the last word has left', free ? 'The bus never had to wait: a bank is ready again before its turn comes round.' : 'The bus has gaps: when a bank’s turn comes round, it is still busy.', [lanes(ps[n - 1].bus[1], 'bus')], { result: `Bus done at ${x(ps[n - 1].bus[1])} ${u}` })
         c.step('And until the last bank is ready', 'The last word is written only now. This tail is counted once, not for every word.', [lanes(end, 'work'), ...(free ? [formula(String.raw`${n} \times ${d.send} + ${d.work} = \now{${x(end)}}\ \text{${u}}`)] : [])], { result: `${x(end)} ${u}` })
         return c.done()
@@ -124,9 +124,9 @@ export const banks: Views = {
       const round = d.work + m * d.send
       const rounds = Math.ceil(n / m)
       const chain = ps.every((p, i) => !i || p.bus[0] === ps[i - 1].bus[1])
-      c.step(`The address goes out: ${d.ask} ${u}`, 'It is sent once, and every bank takes from it which word it has to bring.', [lanes(d.ask, 'ask')])
-      c.step(m > 1 ? `${m} banks work side by side: ${d.work} ${u}` : `The bank looks for word 0: ${d.work} ${u}`, m > 1 ? 'They all began together, so this time passes once, not once for each word.' : 'With one bank this time comes back for every word.', [lanes(d.ask + d.work, 'work')])
-      c.step(`The bus carries one word at a time: ${d.send} ${u}`, m > 1 ? `The words of all ${m} banks are ready, but they have to go one after another.` : 'Then the bank can look for the next one.', [lanes(ps[Math.min(m, n) - 1].bus[1], 'bus')], { result: `${Math.min(m, n)} word${Math.min(m, n) > 1 ? 's' : ''} after ${x(ps[Math.min(m, n) - 1].bus[1])} ${u}` })
+      c.step(`The address goes out: ${amount(d.ask, u)}`, 'It is sent once, and every bank takes from it which word it has to bring.', [lanes(d.ask, 'ask')])
+      c.step(m > 1 ? `${m} banks work side by side: ${amount(d.work, u)}` : `The bank looks for word 0: ${amount(d.work, u)}`, m > 1 ? 'They all began together, so this time passes once, not once for each word.' : 'With one bank this time comes back for every word.', [lanes(d.ask + d.work, 'work')])
+      c.step(`The bus carries one word at a time: ${amount(d.send, u)}`, m > 1 ? `The words of all ${m} banks are ready, but they have to go one after another.` : 'Then the bank can look for the next one.', [lanes(ps[Math.min(m, n) - 1].bus[1], 'bus')], { result: `${Math.min(m, n)} word${Math.min(m, n) > 1 ? 's' : ''} after ${x(ps[Math.min(m, n) - 1].bus[1])} ${u}` })
       if (n > m) c.step(chain ? 'The next words are already there' : `Again, ${rounds} rounds in all`, chain ? 'Each bank began its next word as soon as its last one had left. When its turn comes round, the word is ready, so the bus never stops.' : 'A bank looks for its next word while the others send. What is left of its time, the bus has to wait.', [lanes(end, 'bus')])
       const simple = d.ask + rounds * round
       c.step('Add it up', n <= m ? 'Address once, bank once, bus once for every word.' : chain ? 'Address and bank once, and then the bus without a gap.' : 'Read the time off where the last word leaves the bus.', [lanes(end), n <= m || chain ? formula(String.raw`${d.ask} + ${d.work} + ${n} \times ${d.send} = \now{${x(end)}}\ \text{${u}}`) : m === 1 ? formula(String.raw`${d.ask} + ${n} \times (${d.work} + ${d.send}) = \now{${x(simple)}}\ \text{${u}}`) : formula(String.raw`T = \now{${x(end)}}\ \text{${u}}`)], { result: `${x(end)} ${u}` })

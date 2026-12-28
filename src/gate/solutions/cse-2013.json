@@ -3773,7 +3773,8 @@
         "Decoding 32 chips individually — chips in the same row are selected together.",
         "Forgetting the top-level decoder that drives the enables."
       ],
-      "verification": "Level sizes of a 2×4 decoder tree for 16 outputs: 16/4 = 4 leaf decoders, 4/4 = 1 root decoder; 4 + 1 = 5."
+      "verification": "Level sizes of a 2×4 decoder tree for 16 outputs: 16/4 = 4 leaf decoders, 4/4 = 1 root decoder; 4 + 1 = 5.",
+      "shortcut": "Only rows count: $16\\text{K}/1\\text{K} = 16$. Divide by 4 outputs until 1 is left: $4 + 1 = 5$, option (B).\n\n- **Works when:** every decoder has an enable input.\n- **Fails when:** a decoder in front may be replaced by other gates. Then 4 could be enough."
     },
     "cse-2013-cs-47": {
       "approach": "Concept tested: **pushing ¬ through ∃ and rewriting implications**. Abbreviate P = ∀y α, Q = ∀z β; then ∃y¬α = ¬P and ∃z¬β = ¬Q.",

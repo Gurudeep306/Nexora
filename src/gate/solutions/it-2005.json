@@ -477,7 +477,8 @@
       "pitfalls": [
         "Using the 64 ns cycle time — it does not affect the refresh fraction."
       ],
-      "verification": "Units: $10^4$ ns / $10^6$ ns $=10^{-2}$."
+      "verification": "Units: $10^4$ ns / $10^6$ ns $=10^{-2}$.",
+      "shortcut": "Refreshes times time of one: $100 \\times 100$ ns $= 10\\ \\mu$s in every 1000 $\\mu$s, so 1%, option (C). The 64 ns are not needed.\n\n- **Works when:** the refreshes in a stretch of time are given.\n- **Fails when:** only rows and a period are given. Then the rows are the refreshes in one period."
     },
     "it-2005-cs-10": {
       "approach": "Concept tested: **switch networks (staircase circuit)**. Trace the loop: from pivot $a$ of S1, current must reach pivot $a$ of S2. The only paths are the b–b wire (both ON) or the c–c wire (both OFF), so the bulb lights iff S1 = S2.",

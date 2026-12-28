@@ -117,7 +117,7 @@ export const levels: Views = {
       const avg = average(ls, inTurn)
       const total = got.reduce((a, g, i) => a + g * spent[i], 0)
       const terms = got.map((g, i) => String.raw`${tidy(g)} \times ${tidy(spent[i])}`)
-      c.step('The average', 'Requests times time, added up, and divided by the number of requests.', [table(ls.length), formula(...(terms.length > 2 ? [`${terms.slice(0, 2).join(' + ')}`, String.raw`{} + ${terms.slice(2).join(' + ')} = ${tidy(total)}`] : [String.raw`${terms.join(' + ')} = ${tidy(total)}`]), String.raw`\frac{${tidy(total)}}{${d.n}} = \now{${tidy(avg, 3)}}\ \text{${d.unit}}`)], { result: `${tidy(avg, 3)} ${d.unit} on average` })
+      c.step('The average', 'Requests times time, added up, and divided by the number of requests.', [line(ls.length), table(ls.length), formula(...(terms.length > 2 ? [`${terms.slice(0, 2).join(' + ')}`, String.raw`{} + ${terms.slice(2).join(' + ')} = ${tidy(total)}`] : [String.raw`${terms.join(' + ')} = ${tidy(total)}`]), String.raw`\frac{${tidy(total)}}{${d.n}} = \now{${tidy(avg, 3)}}\ \text{${d.unit}}`)], { result: `${tidy(avg, 3)} ${d.unit} on average` })
       return c.done()
     },
   }),

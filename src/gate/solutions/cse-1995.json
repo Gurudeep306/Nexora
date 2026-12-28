@@ -345,7 +345,8 @@
           "reason": "Caches work because of temporal and spatial locality. Correct."
         }
       ],
-      "verification": "Virtual memory/paging is the other mechanism that relies on locality; none of the other options do."
+      "verification": "Virtual memory/paging is the other mechanism that relies on locality; none of the other options do.",
+      "shortcut": "Locality means: the same again, or its neighbour. This helps only something that **keeps** what was used: the cache, option (D).\n\n- **Works when:** one option stores what was used lately.\n- **Fails when:** the options are kinds of locality. Then ask “again or beside?”."
     },
     "cse-1995-a-7": {
       "approach": "In paged segmentation each segment is paged; if the segment table itself is larger than one page it too must be paged, which needs a page table for it.",
@@ -1488,7 +1489,8 @@
           "reason": "Data lines must equal the word width, 16, not 12."
         }
       ],
-      "verification": "$2^{12} \\times 16 = 65536$ bits $= 4\\text{K} \\times 16$."
+      "verification": "$2^{12} \\times 16 = 65536$ bits $= 4\\text{K} \\times 16$.",
+      "shortcut": "4K: $2 + 10 = 12$ address lines. The 16 behind the × are the data lines: option (C).\n\n- **Works when:** every word has an address.\n- **Fails when:** bytes are numbered. Then a word of 16 bits needs one line more."
     },
     "cse-1995-a-28": {
       "approach": "This is the subtraction form of Euclid's algorithm: replacing the larger number by (larger − smaller) keeps the GCD unchanged until both are equal.",

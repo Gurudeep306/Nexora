@@ -449,7 +449,8 @@
       "pitfalls": [
         "Treating 256 K-bytes as 256 K-bits."
       ],
-      "verification": "Organisation: 8 chips in parallel make a 32K × 8 bank (32 KB); 256/32 = 8 banks; 8 × 8 = 64."
+      "verification": "Organisation: 8 chips in parallel make a 32K × 8 bank (32 KB); 256/32 = 8 banks; 8 × 8 = 64.",
+      "shortcut": "Bits by bits: $256\\text{K} \\cdot 8 / (32\\text{K} \\cdot 1) = 8 \\cdot 8 = 64$, option (C).\n\n- **Works when:** the chips fit without a rest in width and depth.\n- **Fails when:** decoders are asked. For them you need the 8 rows, not the 64 chips."
     },
     "cse-2009-cs-8": {
       "approach": "Interrupts are sampled at instruction boundaries so that the interrupted program can resume from a clean, precisely defined state.",

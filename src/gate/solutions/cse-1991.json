@@ -125,7 +125,8 @@
       "pitfalls": [
         "Swapping the two: high-order interleaving does not spread consecutive words across modules."
       ],
-      "verification": "4 modules, 16 words: low-order puts word 5 in module $5 \\bmod 4 = 1$ and word 6 in module 2; high-order puts words 4–7 all in module 1. ✓"
+      "verification": "4 modules, 16 words: low-order puts word 5 in module $5 \\bmod 4 = 1$ and word 6 in module 2; high-order puts words 4–7 all in module 1. ✓",
+      "shortcut": "Write 0, 1, 2, 3 in binary. The last bits change every time: a new module each time, **low-order**. The first bits stay: **high-order**.\n\n- **Works when:** the question speaks of consecutive words.\n- **Fails when:** it speaks of every $k$-th word. Then the greatest common divisor decides."
     },
     "cse-1991-a-1-iii": {
       "approach": "Concept tested: counting 1s in binary. Evaluate the expression **exactly as printed**, then split the total into powers of two (or read it as hex).",

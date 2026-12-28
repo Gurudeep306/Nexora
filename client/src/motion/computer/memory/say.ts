@@ -16,3 +16,5 @@ export const marks = (max: number, n = 5) => {
   const by = [1, 2, 5, 10].map((k) => k * p).find((k) => k >= raw - 1e-9)!
   return Array.from({ length: Math.floor(max / by + 1e-9) + 1 }, (_, i) => ({ at: i * by, label: String(tidy(i * by, 4)) }))
 }
+/** "1 cycle", "6 cycles", "10 ns". */
+export const amount = (n: number, unit: string) => `${n} ${n === 1 && unit === 'cycles' ? 'cycle' : unit}`

@@ -754,7 +754,8 @@
           "reason": "A TLB is a specialised cache, hence memory."
         }
       ],
-      "verification": "Each of A, B, D can store and return bits; C cannot."
+      "verification": "Each of A, B, D can store and return bits; C cannot.",
+      "shortcut": "Could I write something into it and read it later? Into a cache, a register and a TLB: yes. An opcode is part of what is written in them: option (C).\n\n- **Works when:** places and contents are mixed in the options.\n- **Fails when:** all options are places. Then ask for power, speed or refreshing."
     },
     "cse-2002-a-14": {
       "approach": "Concept tested: converting a decimal fraction to binary, and knowing which fractions are exact. $0.25 = 1/4$ has a power-of-2 denominator, so it terminates; repeated doubling gives its bits.",

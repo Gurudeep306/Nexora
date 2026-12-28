@@ -1935,7 +1935,8 @@
         "Multiplying the refresh time by the 8 chips: they are refreshed in parallel.",
         "Answering 41 (the refresh share) instead of the available share."
       ],
-      "verification": "$59.04 + 40.96 = 100$."
+      "verification": "$59.04 + 40.96 = 100$.",
+      "shortcut": "Three numbers count: $2^{14} \\times 50$ ns $= 0.82$ ms in every 2 ms. That is 41% lost, so about 59% left. The 1 GB and the 32 bits only mislead.\n\n- **Works when:** rows of one chip, time and period are given.\n- **Fails when:** the question asks for the share that is **lost**. Then 41 is the answer."
     },
     "cse-2018-cs-24": {
       "approach": "Worst case: every process holds $K-1$ instances and waits for one more. Deadlock is impossible if one spare instance still remains, i.e. $n(K-1) + 1 \\le R$.",

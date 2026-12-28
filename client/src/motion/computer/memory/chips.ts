@@ -19,7 +19,7 @@ const rowOf = (r: number, tone?: Tone): PhotoMark => ({ id: 'row', shape: 'box',
 const colOf = (c: number, tone?: Tone): PhotoMark => ({ id: 'col', shape: 'box', at: [0.38 + c * 3, 0.4, 2.94, 7.9], tone })
 
 /** A grid of chips with the decoder that chooses a row. */
-export function gridDrawing(wide: number, deep: number, total: number): Drawing {
+export function gridDrawing(wide: number, deep: number, total: number, says: { high: string; low: string; bits: string }): Drawing {
   const small = total < 30
   const [dw, cw, gx] = small ? [5, 4.1, 0.45] : [9, 8.6, 1.5]
   const [ch, gy] = [3.2, 1.6]
@@ -34,9 +34,9 @@ export function gridDrawing(wide: number, deep: number, total: number): Drawing 
   if (deep > 1) {
     parts.push({ id: 'dec', shape: 'box', name: 'Decoder', short: 'Dec.', hue: 'control', at: [0, top, dw, end - top] })
     wires.push({ id: 'high', pts: [[dw / 2, 1.6], [dw / 2, top]], bus: true, arrow: 'end' })
-    parts.push({ id: 'high-n', shape: 'text', at: [0, 0, dw, 1.5] })
+    parts.push({ id: 'high-n', shape: 'text', name: says.high, at: [0, 0, dw, 1.5] })
   }
-  parts.push({ id: 'low-n', shape: 'text', at: [x0, 0, wide * cw + (wide - 1) * gx, 1.5] })
+  parts.push({ id: 'low-n', shape: 'text', name: says.low, at: [x0, 0, wide * cw + (wide - 1) * gx, 1.5] })
   wires.push({ id: 'low', pts: [[x(0) + cw / 2, 1.6], [x(0) + cw / 2, 3], ...(wide > 1 ? [[x(wide - 1) + cw / 2, 3] as [number, number]] : [])], bus: true })
   for (let k = 0; k < wide; k++) {
     wires.push({ id: `low${k}`, pts: [[x(k) + cw / 2, 3], [x(k) + cw / 2, top]], bus: true, arrow: 'end' })
@@ -46,7 +46,7 @@ export function gridDrawing(wide: number, deep: number, total: number): Drawing 
       if (r) wires.push({ id: `dat${r}${k}`, pts: [[x(k) + cw / 2, y(r - 1) + ch], [x(k) + cw / 2, y(r)]] })
     }
     wires.push({ id: `out${k}`, pts: [[x(k) + cw / 2, end], [x(k) + cw / 2, end + 1.6]], arrow: 'both' })
-    parts.push({ id: `bits${k}`, shape: 'text', at: [x(k), end + 1.8, cw, 1.5] })
+    parts.push({ id: `bits${k}`, shape: 'text', name: says.bits, at: [x(k), end + 1.8, cw, 1.5] })
   }
   return { cols: x0 + wide * cw + (wide - 1) * gx, rows: end + 3.4, parts, wires }
 }
@@ -63,12 +63,14 @@ function treeDrawing(small: boolean): Drawing {
   const wires: BoardWire[] = [
     { id: 'w3', pts: [[X.s + 3, 7.5], [X.a, 7.5]] }, { id: 'w2', pts: [[X.s + 3, 12.5], [X.a, 12.5]] },
   ]
-  const bus = X.b - (small ? 1.7 : 3)
-  wires.push({ id: 'w1', pts: [[X.s + 3, 31.1], [bus, 31.1]] }, { id: 'w0', pts: [[X.s + 3, 36.1], [bus, 36.1], [bus, 7.4]] })
+  // A11 and A10 climb past all four, on two lines of their own.
+  const [r1, r0] = small ? [11.9, 12.5] : [23.6, 25]
+  wires.push({ id: 'w1', pts: [[X.s + 3, 31.1], [r1, 31.1], [r1, 5]] }, { id: 'w0', pts: [[X.s + 3, 36.1], [r0, 36.1], [r0, 7]] })
   for (let g = 0; g < 4; g++) {
     const y = g * 9.4
     parts.push({ id: `d${g}`, shape: 'box', name: String(g), hue: 'control', at: [X.b, y, dw, 8.6] })
-    wires.push({ id: `low${g}`, pts: [[bus, y + 7.4], [X.b, y + 7.4]] })
+    wires.push({ id: `high${g}`, pts: [[r1, y + 5], [X.b, y + 5]] }, { id: `low${g}`, pts: [[r0, y + 7], [X.b, y + 7]] })
+    parts.push({ id: `j${g}`, shape: 'dot', at: [r1 - 0.4, y + 4.6, 0.8, 0.8] }, { id: `k${g}`, shape: 'dot', at: [r0 - 0.4, y + 6.6, 0.8, 0.8] })
     const via = X.a + dw + (small ? 0.5 : 1.4) + (small ? 0.25 : 0.7) * Math.abs(1.5 - g)
     wires.push({ id: `en${g}`, pts: [[X.a + dw, 6.4 + g * 2.4], [via, 6.4 + g * 2.4], [via, y + 1.6], [X.b, y + 1.6]] })
     for (let k = 0; k < 4; k++) {
@@ -111,6 +113,23 @@ export const chips: Views = {
       return c.done()
     },
   }),
+  /** A real memory module: eight chips side by side make a wide word. */
+  module: view<{ row: number }>({
+    controls: (d) => [{ kind: 'choice', key: 'bits', label: 'One chip gives', options: [['4', '4 bits'], ['8', '8 bits'], ['16', '16 bits']], value: '8' }, { kind: 'number', key: 'row', label: 'Address', min: 0, max: 15, value: d.row }],
+    make: (_, input) => {
+      const [bits, a] = [Number(input.bits), Number(input.row)]
+      const photo = (k: number, tone: Tone): Panel => ({
+        id: 'x', kind: 'photo', src: 'memory/module', size: [14.1, 3.9],
+        marks: Array.from({ length: 8 }, (_, i): PhotoMark => ({ id: `c${i}`, shape: 'box', at: [0.79 + i * 1.42 + (i > 3 ? 0.95 : 0), 1.05, 1.17, 1.38], tone: i < k ? tone : undefined, fill: i < k, label: i < k ? String(bits) : undefined, labelAt: [1.37 + i * 1.42 + (i > 3 ? 0.95 : 0), 2.9] })),
+      })
+      const line = (k: number): Panel => ({ id: 'l', kind: 'line', max: 8 * bits, rows: [{ id: 'w', name: 'the word', bars: Array.from({ length: k }, (_, i) => ({ id: `b${i}`, from: i * bits, to: (i + 1) * bits, label: `${i * bits}–${(i + 1) * bits - 1}`, tag: '', tone: now(i === k - 1, 'done') })) }], ticks: [0, 2, 4, 6, 8].map((i) => ({ at: i * bits, label: String(i * bits) })) })
+      const c = computer('One word from eight chips')
+      c.step(`Address ${a} goes to every chip`, 'All eight chips hang on the same address lines. So each of them opens the same place.', [photo(8, 'seen'), line(0)])
+      c.step(`The first chip gives ${bits} bits`, 'More does not come out of it. It has only as many data pins as this.', [photo(1, 'now'), line(1)])
+      c.step('The other seven do the same', 'Each chip has its own data wires, and nobody has to wait for anybody.', [photo(8, 'done'), line(8), formula(String.raw`8 \times ${bits} = \now{${8 * bits}}\ \text{bits}`)], { result: `One word of ${8 * bits} bits` })
+      return c.done()
+    },
+  }),
   /** How many address lines and data lines a memory needs. */
   lines: view<Lines>({
     controls: (d) => [
@@ -132,10 +151,10 @@ export const chips: Views = {
       const c = computer('Wires for a memory')
       c.step('Every word has a number', `${size(words)} words, numbered from 0. The first number is all zeros, the last one all ones. Each bit of the number needs a wire.`, [row(0)])
       c.step(tail === 10 ? 'K is ten wires' : `${words} is ${tail} wires`, tail === 10 ? 'In memories, K means 1024, and that is ten doublings.' : 'Double until you reach the number of words, and count.', [row(1), formula(String.raw`${tail === 10 ? '1\\text{K}' : words} = 2^{\now{${tail}}}`)])
-      if (n > 10) c.step(`${size(head)} is ${n - 10} more`, `${size(words)} is ${size(head)} times 1K, and in a product the exponents add up.`, [row(2), formula(String.raw`${size(head)}${head >= 1024 ? '' : '\\text{K}'} = 2^{${n - 10}} \times 2^{10} = 2^{\now{${n}}}`.replace(/^(\d+)K/, '$1\\text{K} \\times 1\\text{K}').replace(/^(\d+)M/, '$1\\text{M} \\times 1\\text{K}'))], { result: `${n} address lines` })
+      if (n > 10) c.step(`${size(head)} needs ${n - 10} more`, `${size(words)} is ${size(head)} times 1K, and in a product the exponents add up.`, [row(2), formula(String.raw`${size(head)}${head >= 1024 ? '' : '\\text{K}'} = 2^{${n - 10}} \times 2^{10} = 2^{\now{${n}}}`.replace(/^(\d+)K/, '$1\\text{K} \\times 1\\text{K}').replace(/^(\d+)M/, '$1\\text{M} \\times 1\\text{K}'))], { result: `${n} address lines` })
       if (d.byte) c.step('Now every byte has a number', more ? `A word of ${wide} bits holds ${wide / 8} bytes, and each of them gets a number of its own. ${s(more, 'line')} more at the low end.` : 'A word is one byte, so nothing changes.', [row(9), formula(String.raw`${size(words)} \times ${wide / 8}\ \text{bytes} = 2^{${n}} \times 2^{${more}} = 2^{\now{${all}}}`.replace(/^(\d+)([KMG])/, '$1\\text{$2}'))], { result: `${all} lines when bytes are numbered` })
       if (d.shared) c.step('Half of the pins are enough', 'A DRAM chip takes its address in two halves over the same pins: first the row, then the column.', [row(0), formula(String.raw`\left\lceil \frac{${n}}{2} \right\rceil = \now{${Math.ceil(n / 2)}}\ \text{address pins}`)], { result: `${Math.ceil(n / 2)} pins instead of ${n}` })
-      c.step('Data lines: as many as the bits of a word', `A word comes out in one piece. The number of words plays no part here, as the width of a word played none for the address.`, [row(d.byte ? 9 : 0), formula(String.raw`\text{capacity} = 2^{${n}} \times ${wide}\ \text{bits} = \now{${count(words * wide)}}\ \text{bits}`)], { result: `${all} address lines, ${wide} data lines` })
+      c.step('Data lines: as many as the bits of a word', `A word comes out in one piece. The number of words plays no part here, as the width of a word played none for the address.`, [row(d.byte ? 9 : 0), formula(String.raw`\text{capacity} = \text{words} \times \text{bits}`, String.raw`2^{${n}} \times ${wide} = 2^{${n + lines(wide)}} = \now{${wide * 2 ** (n % 10) < 8192 && (wide * 2 ** (n % 10)) % 8 === 0 ? `${(wide * 2 ** (n % 10)) / 8}\\text{ ${['', 'K', 'M', 'G'][Math.floor(n / 10)]}B}` : `${count(words * wide)}\\text{ bits}`}}`)], { result: `${all} address lines, ${wide} data lines` })
       return c.done()
     },
   }),
@@ -151,19 +170,20 @@ export const chips: Views = {
       const g = count_({ words: mw, bits: mb }, { words: cw, bits: cb })
       const row = Number(input.row) % g.deep
       const ids = Array.from({ length: g.deep }, (_, r) => Array.from({ length: g.wide }, (_, k) => [r, k])).flat()
+      const says = { high: s(g.choose, 'line'), low: `${g.inside} lines`, bits: `${cb} bits` }
       const board = (lit: (r: number, k: number) => Tone | undefined, on = false, dec = false): Panel => ({
-        id: 'g', kind: 'board', wide: gridDrawing(g.wide, g.deep, 62), narrow: gridDrawing(g.wide, g.deep, 23.8),
-        values: { ...Object.fromEntries(ids.map(([r, k]) => [`c${r}${k}`, `${size(cw)}×${cb}`])), ...Object.fromEntries(Array.from({ length: g.wide }, (_, k) => [`bits${k}`, `${cb} bits`])), 'low-n': `${g.inside} lines`, ...(g.deep > 1 ? { 'high-n': s(g.choose, 'line'), dec: on ? String(row) : '' } : {}) },
+        id: 'g', kind: 'board', wide: gridDrawing(g.wide, g.deep, 62, says), narrow: gridDrawing(g.wide, g.deep, 23.8, says),
+        values: { ...Object.fromEntries(ids.map(([r, k]) => [`c${r}${k}`, `${size(cw)}×${cb}`])), ...(g.deep > 1 ? { dec: on ? String(row) : '' } : {}) },
         tones: { ...Object.fromEntries(ids.flatMap(([r, k]) => { const t = lit(r, k); return t ? [[`c${r}${k}`, t]] : [] })), ...(dec ? { dec: 'now' as Tone } : {}) },
         bits: Object.fromEntries(g.deep > 1 ? ids.map(([r, k]) => [`sel${r}${k}`, on ? ((r === row ? 1 : 0) as 0 | 1) : ('x' as const)]) : []),
         taps: g.deep > 1 ? Object.fromEntries(ids.map(([r, k]) => [`c${r}${k}`, { set: { key: 'row', value: String(r) }, label: `Ask row ${r}` }])) : undefined,
       })
       const c = computer('A memory out of chips')
       c.step(`One chip: ${size(cw)} words of ${cb} bits`, `The memory shall have ${size(mw)} words of ${mb} bits. One chip has too little of ${g.wide > 1 && g.deep > 1 ? 'both' : g.wide > 1 ? 'the width' : 'the words'}.`, [board((r, k) => now(!r && !k))])
-      c.step(g.wide > 1 ? 'Side by side: the word gets wider' : 'One chip is wide enough', g.wide > 1 ? `Every chip gives ${cb} of the ${mb} bits. All of a row work at the same time, at the same address.` : `It gives all ${mb} bits of a word.`, [board((r) => now(!r)), formula(String.raw`${mb} \div ${cb} = \now{${g.wide}}\ \text{in a row}`)])
-      c.step(g.deep > 1 ? 'Below each other: more words' : 'One row is enough', g.deep > 1 ? `Each row holds other ${size(cw)} words. Only one row may answer.` : `It has all ${size(mw)} words.`, [board((_, k) => now(!k)), formula(String.raw`${size(mw)} \div ${size(cw)} = \now{${g.deep}}\ \text{row${g.deep > 1 ? 's' : ''}}`.replace(/(\d)([KM])/g, '$1\\text{$2}'))])
+      c.step(g.wide > 1 ? 'Side by side: the word gets wider' : 'One chip is wide enough', g.wide > 1 ? `Every chip gives ${cb} of the ${mb} bits. All of a row work at the same time, at the same address.` : `It gives all ${mb} bits of a word.`, [board((r) => (r ? undefined : 'seen')), formula(String.raw`${mb} \div ${cb} = \now{${g.wide}}\ \text{in a row}`)])
+      c.step(g.deep > 1 ? 'Below each other: more words' : 'One row is enough', g.deep > 1 ? `Each row holds other ${size(cw)} words. Only one row may answer.` : `It has all ${size(mw)} words.`, [board((_, k) => (k ? undefined : 'seen')), formula(String.raw`${size(mw)} \div ${size(cw)} = \now{${g.deep}}\ \text{row${g.deep > 1 ? 's' : ''}}`.replace(/(\d)([KM])/g, '$1\\text{$2}'))])
       c.step('Multiply', 'The number of chips is the width times the depth.', [board(() => 'done'), formula(String.raw`${g.wide} \times ${g.deep} = \now{${g.total}}\ \text{chips}`)], { result: `${g.total} chips` })
-      if (g.deep > 1) c.step(`The upper ${s(g.choose, 'line')}: row ${row}`, `${g.inside} lines go to every chip and find the word inside it. What is left of the address goes to the decoder, which wakes one row. Tap a chip to ask its row.`, [board((r) => (r === row ? 'now' : undefined), true, true), formula(String.raw`${lines(mw)} = \now{${g.choose}} + ${g.inside}`)], { result: `Row ${row} answers with ${mb} bits` })
+      if (g.deep > 1) c.step(`The upper ${s(g.choose, 'line')}: row ${row}`, `${g.inside} lines go to every chip and find the word inside it. What is left of the address goes to the decoder, which wakes one row. Tap a chip to ask its row.`, [board((r) => (r === row ? 'done' : undefined), true, true), formula(String.raw`${lines(mw)} = \now{${g.choose}} + ${g.inside}`)], { result: `Row ${row} answers with ${mb} bits` })
       return c.done()
     },
   }),
@@ -179,7 +199,7 @@ export const chips: Views = {
         values: { a3: String(v[0]), a2: String(v[1]), a1: String(v[2]), a0: String(v[3]), first: step ? String(g) : '', ...(step > 1 ? { [`d${g}`]: String(k) } : {}) },
         tones: { ...(step === 1 ? { first: 'now' } : {}), ...(step === 2 ? { [`d${g}`]: 'now' } : {}), ...(step > 2 ? { [`o${n}`]: 'now' } : {}) },
         bits: {
-          w3: v[0], w2: v[1], w1: v[2], w0: v[3], ...Object.fromEntries([0, 1, 2, 3].map((i) => [`low${i}`, v[3]])),
+          w3: v[0], w2: v[1], w1: v[2], w0: v[3], ...Object.fromEntries([0, 1, 2, 3].flatMap((i) => [[`low${i}`, v[3]], [`high${i}`, v[2]]])),
           ...Object.fromEntries([0, 1, 2, 3].map((i) => [`en${i}`, step ? ((i === g ? 1 : 0) as 0 | 1) : ('x' as const)])),
           ...Object.fromEntries(Array.from({ length: 16 }, (_, i) => [`out${i}`, step > 1 ? ((i === n ? 1 : 0) as 0 | 1) : ('x' as const)])),
         },
@@ -219,8 +239,8 @@ export const chips: Views = {
       const c = computer('Which addresses wake the chip?')
       if (fixed) c.step(`The select logic looks at ${s(fixed, 'line')}`, 'The chip is awake only when each of them has the value that is written here.', [rows(0)])
       else c.step('The select logic looks at nothing', 'Then the chip is always awake.', [rows(0)])
-      c.step(`${s(free, 'line')} go into the chip`, `Marked x: they may have any value, because they choose a place inside the chip. It has ${size(2 ** free)} of them.`, [rows(1), formula(String.raw`2^{${free}} = \now{${count(2 ** free)}}\ \text{places}`)])
-      if (open) c.step(`${s(open, 'line')} go nowhere`, 'Marked with a bar: neither the select logic nor the chip sees them. So for the chip two addresses that differ only there are the same.', [rows(9), formula(String.raw`2^{${open}} = \now{${2 ** open}}\ \text{addresses for every place}`)])
+      c.step(`${s(free, 'line')} go into the chip`, `Marked x: they may have any value, because they choose a place inside the chip. It has ${size(2 ** free)} of them.`, [rows(1), formula(String.raw`2^{${free}} = \now{${count(2 ** free).replace(/,/g, '{,}')}}\ \text{places}`)])
+      if (open) c.step(`${s(open, 'line')} go nowhere`, 'Marked with a bar: neither the select logic nor the chip sees them. So for the chip two addresses that differ only there are the same.', [rows(9), formula(String.raw`2^{${open}} = \now{${2 ** open}}\ \text{addresses for each place}`)])
       c.step('Lowest address: every free line 0', 'Read it off in groups of four bits, from the right.', [rows(2)], { result: hex(parseInt(low, 2), n) })
       c.step('Highest address: every free line 1', 'The fixed bits stay as they are.', [rows(3)], { result: hex(parseInt(high, 2), n) })
       const name = (r: [number, number]) => `${hex(r[0], n)} to ${hex(r[1], n)}`

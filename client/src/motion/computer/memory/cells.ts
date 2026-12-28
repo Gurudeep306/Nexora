@@ -77,7 +77,10 @@ export const cells: Views = {
       const every = Number(input.every)
       const end = 320
       const safe = charge(every, HALF) >= 0.5
-      const curve = (from: number, to: number, start: number): [number, number][] => Array.from({ length: Math.max(2, Math.ceil((to - from) / 4) + 1) }, (_, i, a) => { const t = from + ((to - from) * i) / (a.length - 1); return [t, tidy(start * charge(t - from, HALF) * 100, 3)] })
+      const curve = (from: number, to: number, start: number): [number, number][] => {
+        const n = Math.max(1, Math.ceil((to - from) / 4))
+        return Array.from({ length: n + 1 }, (_, i) => { const t = from + ((to - from) * i) / n; return [t, tidy(start * charge(t - from, HALF) * 100, 3)] })
+      }
       const at = Array.from({ length: Math.floor((end - 1) / every) }, (_, i) => (i + 1) * every)
       const saw: [number, number][] = safe ? [0, ...at].flatMap((t, i, a) => [...curve(t, a[i + 1] ?? end, 1)]) : curve(0, end, 1)
       const plot = (points: [number, number][], tone: Tone | undefined, dot?: [number, number], alone = false): Panel => ({
@@ -88,7 +91,7 @@ export const cells: Views = {
       c.step('A 1 is written', 'The capacitor is full. At once the charge begins to leak through a transistor that never closes completely.', [plot(curve(0, 8, 1), 'now', [0, 100])])
       c.step(`${every} ms later`, `${Math.round(charge(every, HALF) * 100)}% of the charge is left. The dashed line shows where a 1 can no longer be told from a 0.`, [plot(curve(0, every, 1), 'now', [every, tidy(charge(every, HALF) * 100, 3)])], { result: safe ? 'Still a 1' : 'Already read as 0' })
       if (safe) {
-        c.step('Read it, and write it back', 'Now the row is refreshed: the amplifier sees more than half, so it fills the cell up again.', [plot(saw.filter(([t], i) => t < every || (t === every && saw[i][1] >= 0)).slice(0, saw.findIndex(([t], i) => t === every && i > 0 && saw[i - 1][0] === every) + 1), 'now', [every, 100])])
+        c.step('Read it, and write it back', 'Now the row is refreshed: the amplifier sees more than half, so it fills the cell up again.', [plot([...curve(0, every, 1), [every, 100]], 'now', [every, 100])])
         c.step('Again and again', `Every ${every} ms the charge jumps back to the top. It never comes near the line, as long as nobody forgets it.`, [plot(saw, 'done')], { result: 'The bit lives as long as the power is on' })
       } else c.step('The refresh comes too late', 'The amplifier sees less than half, takes it for a 0 and writes a clean 0 back. The mistake is now fresh as well.', [plot(curve(0, end, 1), 'bad', [every, tidy(charge(every, HALF) * 100, 3)])], { result: 'The bit is lost. Refresh more often.' })
       return c.done()
@@ -195,7 +198,7 @@ export const cells: Views = {
       c.step('One row is brushed', `A whole row is read and written back in ${ns} ns. All its cells are refreshed together, a thousand or more.`, [few(1)])
       c.step('Then the next one', 'Meanwhile the memory cannot be used for anything else: its amplifiers are busy.', [few(6)])
       c.step(`All ${count(rows)} rows`, `This is the time that refreshing needs in every period.`, [few(6), formula(String.raw`${rows} \times ${ns}\ \text{ns} = \now{${busy}\ \text{ms}}`)], { result: `${busy} ms of work` })
-      c.step(`It must be done within ${ms} ms`, 'After that the first row would have lost its bits. So every period of this length holds one full round.', [all(1), formula(String.raw`\text{share} = \frac{\text{rows} \times t_{\text{row}}}{\text{period}} = \frac{${busy}}{${ms}} = \now{${tidy(r.share * 100)}\%}`)], { result: `${tidy(r.share * 100)}% of the time is lost` })
+      c.step(`It must be done within ${ms} ms`, 'After that the first row would have lost its bits. So every period of this length holds one full round.', [all(1), formula(String.raw`\frac{\text{time for all rows}}{\text{period}} = \frac{${busy}}{${ms}}`, String.raw`= \now{${tidy(r.share * 100)}\%}`)], { result: `${tidy(r.share * 100)}% of the time is lost` })
       if (r.share < 1) c.step('The rest is for you', 'In the rest of the time the memory reads and writes. Questions ask for one share or for the other, so read to the end.', [all(2), formula(String.raw`100\% - ${tidy(r.share * 100)}\% = \now{${tidy(100 - r.share * 100)}\%}`)], { result: `${tidy(100 - r.share * 100)}% for reading and writing` })
       else c.step('This does not work', 'Refreshing alone would need more time than there is. Such a memory cannot be built.', [all(1)], { result: 'Fewer rows, or a longer period' })
       return c.done()

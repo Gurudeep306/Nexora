@@ -1,0 +1,9 @@
+{
+ "kind": "computer",
+ "view": "memory/kinds",
+ "title": "After the power cut",
+ "hint": "Switch the power on again.",
+ "data": {
+  "power": "off"
+ }
+}

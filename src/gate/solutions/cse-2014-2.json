@@ -4589,7 +4589,8 @@
       "pitfalls": [
         "Using the 600 ns module cycle (≈1667 stores) ignores that modules overlap."
       ],
-      "verification": "Even 6 modules would suffice ($6\\times100=600$ ns); with 8, the 100 ns bus slot is the only limit."
+      "verification": "Even 6 modules would suffice ($6\\times100=600$ ns); with 8, the 100 ns bus slot is the only limit.",
+      "shortcut": "Who is the slowest? A module is ready after 600 ns, and its turn comes after 800 ns. So only the bus counts: $10^6 / 100 = 10000$.\n\n- **Works when:** modules × bus time is at least the time a module is busy.\n- **Fails when:** there are fewer than 6 modules. Then the modules decide."
     }
   }
 }

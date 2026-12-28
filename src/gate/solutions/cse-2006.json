@@ -2981,7 +2981,8 @@
       "pitfalls": [
         "Forgetting that each round needs its own decode time."
       ],
-      "verification": "$2 \\times (24/2 + 80) = 2 \\times 92 = 184$."
+      "verification": "$2 \\times (24/2 + 80) = 2 \\times 92 = 184$.",
+      "shortcut": "32 chunks from 24 banks: 2 rounds. Per round $k/2 = 12$ for decoding and 80 for the banks: $2 \\times 92 = 184$ ns, option (D).\n\n- **Works when:** every round pays decoding and bank time in full.\n- **Fails when:** the block fits into one round. Then 92 ns, option (A), would be right."
     },
     "cse-2006-cs-42": {
       "approach": "Each conditional branch blocks fetch until stage 3 resolves it, costing 2 stall cycles; add the stall cycles to the 1 cycle per instruction baseline.",

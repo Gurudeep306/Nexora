@@ -5017,7 +5017,8 @@
       "pitfalls": [
         "16M main memory gives exactly 100 ns, which is not less than 100 ns."
       ],
-      "verification": "$0.2\\times225=45$, and $50+45=95<100$."
+      "verification": "$0.2\\times225=45$, and $50+45=95<100$.",
+      "shortcut": "Bottom up: a miss in the 8M cache may cost less than $(100 - 50)/0.2 = 250$ ns. $200 + (1-h_2) \\cdot 5000 < 250$ needs $h_2 > 0.99$, so 64M. Average $50 + 0.2 \\cdot 225 = 95$ ns.\n\n- **Works when:** the levels are asked in turn.\n- **Fails when:** “smallest” means the sum of both sizes. Then 16M with 4M would win."
     },
     "cse-1996-b-76": {
       "approach": "Read each query inside out: joins link users to their issued books, the selection filters, and the projection says what is reported.",
