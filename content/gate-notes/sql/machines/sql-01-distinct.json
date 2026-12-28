@@ -1,0 +1,11 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Equal rows become one",
+  "hint": "Eight rows go in. NULL counts as one more value here.",
+  "wide": true,
+  "data": {
+    "db": "college",
+    "sql": "SELECT DISTINCT dept_id\nFROM student"
+  }
+}

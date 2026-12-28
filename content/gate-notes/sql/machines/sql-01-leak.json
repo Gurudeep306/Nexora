@@ -1,0 +1,72 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "A list for the canteen",
+  "hint": "The same five people. Only the columns are different.",
+  "data": {
+    "db": "company",
+    "asks": {
+      "emp": "SELECT emp_id, name, dept_id, salary, hired FROM emp WHERE emp_id <= 5 ORDER BY emp_id",
+      "out": "SELECT name, dept_id FROM emp WHERE emp_id <= 5 ORDER BY emp_id"
+    },
+    "steps": [
+      {
+        "title": "What the star hands out",
+        "text": "Every column of the table. The canteen now knows what Anita earns.",
+        "show": [
+          {
+            "of": "emp",
+            "soft": [
+              "hired",
+              "emp_id"
+            ],
+            "lit": {
+              "salary": "bad"
+            }
+          }
+        ],
+        "sql": "SELECT *\nFROM emp",
+        "lit": [
+          "*"
+        ]
+      },
+      {
+        "title": "What the canteen asked for",
+        "text": "Two columns. The others are not needed, and one of them is private.",
+        "show": [
+          {
+            "of": "emp",
+            "soft": [
+              "hired",
+              "emp_id"
+            ],
+            "lit": {
+              "name": "now",
+              "dept_id": "now"
+            }
+          }
+        ],
+        "sql": "SELECT name, dept_id\nFROM emp",
+        "lit": [
+          "name, dept_id"
+        ]
+      },
+      {
+        "title": "Only these leave the table",
+        "text": "The people are the same five. SELECT decides how wide the answer is, not how long.",
+        "show": [
+          {
+            "of": "out",
+            "as": "emp",
+            "name": "the answer"
+          }
+        ],
+        "sql": "SELECT name, dept_id\nFROM emp",
+        "lit": [
+          "name, dept_id"
+        ],
+        "result": "2 columns for each row"
+      }
+    ]
+  }
+}

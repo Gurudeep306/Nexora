@@ -215,5 +215,223 @@
       "ex-refuse"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-sql-01-02-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "`t(a, b, c)` has 50 rows; `a` is the key. How many **values** (rows × columns) does `SELECT b, c, b + c FROM t` print?",
+    "answer": 150,
+    "solution": [
+      "SELECT does not remove rows: 50 come out, also when some are equal.",
+      "Three columns are asked for: `b`, `c` and the sum. $50 \\times 3 = 150$."
+    ],
+    "concept": "SELECT sets the columns, FROM the rows.",
+    "common_wrong": [
+      {
+        "answer": 100,
+        "why": "The sum is a column too, although the table does not have it."
+      }
+    ],
+    "blocks": [
+      "fig-compute",
+      "trick-wide"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-01-02-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "What does `SELECT name city FROM customer` print?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Two columns, `name` and `city`"
+      },
+      {
+        "l": "B",
+        "t": "One column with the names, called `city`"
+      },
+      {
+        "l": "C",
+        "t": "One column with the cities, called `name`"
+      },
+      {
+        "l": "D",
+        "t": "An error, because the comma is missing"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Between two words without a comma stands an invisible `AS`.",
+      "So the column `name` is printed under the heading `city`."
+    ],
+    "concept": "A missing comma makes an alias.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "The query is correct SQL. That is why the mistake is so hard to see."
+      }
+    ],
+    "blocks": [
+      "ex-comma"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-01-02-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about `SELECT DISTINCT x, y FROM r` are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Two rows of the answer may have the same `x`"
+      },
+      {
+        "l": "B",
+        "t": "It has at least as many rows as `SELECT DISTINCT x FROM r`"
+      },
+      {
+        "l": "C",
+        "t": "It has fewer rows than `r`"
+      },
+      {
+        "l": "D",
+        "t": "If `x` is the key of `r`, `DISTINCT` changes nothing"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "DISTINCT compares the pairs. (1, 5) and (1, 6) both stay, so (A) is true.",
+      "Each `x` stands in at least one pair, so (B) is true.",
+      "If all pairs are different, no row goes: (C) is false. A key makes all pairs different: (D) is true."
+    ],
+    "concept": "DISTINCT compares whole rows of the answer.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "When nothing is repeated, the answer has exactly as many rows as `r`."
+      }
+    ],
+    "blocks": [
+      "ex-two",
+      "fig-distinct"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-01-02-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`r(x, y)` holds (1, 1), (1, 2), (1, 2), (NULL, 2), (NULL, 2), (2, NULL). How many rows has `SELECT DISTINCT x, y FROM r`?",
+    "answer": 4,
+    "solution": [
+      "Different pairs: (1, 1), (1, 2), (NULL, 2), (2, NULL).",
+      "For DISTINCT two NULLs are alike, so (NULL, 2) stays once."
+    ],
+    "concept": "DISTINCT treats NULLs as the same.",
+    "common_wrong": [
+      {
+        "answer": 5,
+        "why": "That keeps (NULL, 2) twice, as if the two NULLs were different. DISTINCT puts them together."
+      }
+    ],
+    "blocks": [
+      "fig-distinct",
+      "ex-count-distinct"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-01-02-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "`emp` has 6 rows. How many rows has `SELECT 'x' FROM emp`, and how many `SELECT DISTINCT 'x' FROM emp`?",
+    "options": [
+      {
+        "l": "A",
+        "t": "1 and 1"
+      },
+      {
+        "l": "B",
+        "t": "6 and 1"
+      },
+      {
+        "l": "C",
+        "t": "6 and 6"
+      },
+      {
+        "l": "D",
+        "t": "An error: no column is named"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "FROM hands over 6 rows. For each of them the text `x` is printed: 6 rows.",
+      "All six are equal, so DISTINCT leaves 1."
+    ],
+    "concept": "One output row for each input row, whatever SELECT prints.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Without DISTINCT, equal rows stay. Nothing puts the six together."
+      }
+    ],
+    "blocks": [
+      "ex-const",
+      "fig-distinct"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-01-02-q06",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of these run without an error?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`SELECT 3 + 4`"
+      },
+      {
+        "l": "B",
+        "t": "`SELECT name AS \"full name\" FROM student`"
+      },
+      {
+        "l": "C",
+        "t": "`SELECT name AS full name FROM student`"
+      },
+      {
+        "l": "D",
+        "t": "`SELECT name, name FROM student`"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "(A): without FROM there is one row. (B): a name with a space stands in double quotes.",
+      "(C): after `full` the word `name` makes no sense. (D): the same column may be printed twice."
+    ],
+    "concept": "A heading with a space needs double quotes.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Without quotes the heading ends at the space, and the next word is a syntax error."
+      }
+    ],
+    "blocks": [
+      "ex-quotes",
+      "ex-same"
+    ],
+    "source": "nexora"
   }
 ]
