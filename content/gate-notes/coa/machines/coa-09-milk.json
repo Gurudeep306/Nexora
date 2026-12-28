@@ -1,0 +1,18 @@
+{
+ "kind": "computer",
+ "view": "cache/average",
+ "title": "Milk from the corner shop",
+ "hint": "Some days the shop has none, and you go on to the market.",
+ "wide": true,
+ "data": {
+  "hit": 80,
+  "t": 5,
+  "miss": 30,
+  "unit": "min",
+  "names": {
+   "hit": "in the shop",
+   "miss": "on to the market",
+   "many": "days"
+  }
+ }
+}

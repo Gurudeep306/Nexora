@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "cache/wrap",
+ "title": "Where does block 13 go?",
+ "data": {
+  "tries": [
+   "13",
+   "5"
+  ],
+  "sets": 4
+ }
+}

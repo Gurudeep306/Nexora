@@ -369,6 +369,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Ask what the other words of the block are for. They are **neighbours** of the word that missed, and they help only if a neighbour is needed next: spatial locality, B.\n\n- **Works when:** one feature of a cache has to be matched with one habit of programs.\n- **Fails when:** the feature is keeping a block after its first use. That serves the same word again: temporal.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -3610,6 +3611,7 @@
         "value": "$4096$ sets ($2^{12}$)",
         "matchesKey": true
       },
+      "shortcut": "Divide in powers of two: $2^{18}/2^4/2^2 = 2^{12} = 4096$ sets. The 32 bits of the address play no part.\n\n- **Works when:** size, block and ways are given in powers of two.\n- **Fails when:** you stop at $2^{14}$: those are the lines.",
       "pitfalls": [
         "Dividing by the block size only gives the number of lines (16384), not sets."
       ],
@@ -3640,6 +3642,7 @@
         "value": "16 bits",
         "matchesKey": true
       },
+      "shortcut": "One way has $256/4 = 64$ KB = $2^{16}$ bytes. Tag $= 32 - 16 = 16$ bits. The block of 16 bytes is not needed.\n\n- **Works when:** you need only the tag.\n- **Fails when:** index or offset is asked as well. They need the size of a block.",
       "pitfalls": [
         "Using the line count ($2^{14}$, 14 bits) as the index gives the direct-mapped tag (14 bits) instead."
       ],
@@ -3670,6 +3673,7 @@
         "value": "4 comparators, each 16 bits wide",
         "matchesKey": true
       },
+      "shortcut": "As many comparators as ways: **4**. Each is as wide as the tag: one way has 64 KB, so $32 - 16 = 16$ bits.\n\n- **Works when:** all tags of a set are compared at once.\n- **Fails when:** the cache is fully associative: then every line has a comparator.",
       "pitfalls": [
         "Not 4096 × 4: comparators are shared across sets, only the selected set is compared."
       ],
@@ -3698,6 +3702,7 @@
         "value": "4 bits",
         "matchesKey": true
       },
+      "shortcut": "Only the block counts: 16 bytes $= 2^4$, so 4 bits. Size, ways and address length play no part.\n\n- **Works when:** addresses name bytes.\n- **Fails when:** addresses name words. Then count the words of a block.",
       "pitfalls": [
         "Associativity does not change the offset width."
       ],
@@ -3727,6 +3732,7 @@
         "value": "$2^{14} \\times 16$ bits $= 32768$ bytes ($32$ KB)",
         "matchesKey": true
       },
+      "shortcut": "16 K lines with 16 bits (2 bytes) each: $16\\text{ K} \\times 2 = $ **32 KB**.\n\n- **Works when:** the tag is a whole number of bytes, and no extra bits are counted.\n- **Fails when:** valid or dirty bits are stored too. Then multiply in bits, and divide by 8 last.",
       "pitfalls": [
         "Valid/dirty bits are not asked — only tag bits."
       ],
@@ -4139,7 +4145,8 @@
       "pitfalls": [
         "sw has no destination register; r2 is a source (the value stored) together with r1."
       ],
-      "verification": "Checked all 6 ordered pairs (I1,I2), (I1,I3), (I1,I4), (I2,I3), (I2,I4), (I3,I4); (I2,I3) and (I3,I4) share no written register."
+      "verification": "Checked all 6 ordered pairs (I1,I2), (I1,I3), (I1,I4), (I2,I3), (I2,I4), (I3,I4); (I2,I3) and (I3,I4) share no written register.",
+      "shortcut": "One register at a time. r2: W1 R2 R3 R4. r4: R1 W2 R4. r3: R1 R2 W4. Read off: 4 RAW, 3 WAR, no WAW.\n\n- **Works when:** a STORE counts as a **reader** of its register.\n- **Fails when:** you take `sw r2` for a write to r2."
     },
     "cse-2001-b-60-b": {
       "approach": "Only RAW dependencies can become hazards in an in-order 5-stage pipeline. With write in the first half and read in the second half of a cycle, a RAW is a hazard only if the consumer's ID comes before the producer's WB cycle.",
@@ -4258,7 +4265,8 @@
             ]
           }
         ]
-      }
+      },
+      "shortcut": "Hazard = RAW with distance 1 or 2. 1→2, 1→3 and 2→4 are close. 1→4 has distance 3: written and read in the same cycle, no hazard.\n\n- **Works when:** writes come in the first phase, reads in the second.\n- **Fails when:** the register can be read only one cycle later. Then distance 3 is a hazard too."
     },
     "cse-2001-b-60-c": {
       "approach": "Every producer is an ALU instruction (sub), so its result exists at the end of EX; forwarding from the EX/MEM and MEM/WB latches reaches each consumer in time. Only a load-use RAW would need a stall, and there is none.",
@@ -4402,7 +4410,8 @@
             ]
           }
         ]
-      }
+      },
+      "shortcut": "Look for a LOAD in front of its user. There is none: only sub and sw. So every value is ready after EX in time. Yes.\n\n- **Works when:** forwarding goes to EX, and for sw also to MEM.\n- **Fails when:** a LOAD is followed directly by its user. Then one stall stays."
     },
     "cse-2001-b-61-a": {
       "approach": "Let $f(s)$ be the string printed by `abc(s)`. Each call prints the output of the suffix call twice and then its own first character, so build the output from the shortest suffix upward.",

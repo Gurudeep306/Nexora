@@ -1,0 +1,21 @@
+{
+ "kind": "computer",
+ "view": "cpu/link",
+ "title": "Two files become one program",
+ "wide": true,
+ "hint": "Choose another free place. Follow the number in the call.",
+ "data": {
+  "main": [
+   "LI R1, 21",
+   "CALL R7, double",
+   "OUT R1",
+   "HALT"
+  ],
+  "lib": [
+   "ADD R1, R1, R1",
+   "JR R7"
+  ],
+  "name": "double",
+  "load": 40
+ }
+}

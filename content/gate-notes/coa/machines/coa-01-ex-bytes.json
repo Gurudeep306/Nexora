@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "logic/size",
+ "title": "4096 boxes of 16 bits",
+ "hint": "Which step gives bits, and which one bytes?",
+ "data": {
+  "n": 12,
+  "w": 16
+ }
+}

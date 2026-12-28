@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "cache/pieces",
+ "title": "From L2 to L1 only",
+ "data": {
+  "b1": 8,
+  "b2": 16,
+  "w1": 4,
+  "w2": 4,
+  "t1": 2,
+  "t2": 15,
+  "t3": 100,
+  "at": "L2"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "kind": "computer",
+ "view": "hazards/arrows",
+ "title": "Count all three kinds",
+ "data": {
+  "programs": [
+   {
+    "name": "Four lines",
+    "lines": [
+     "MUL R1, R2, R3",
+     "ADD R2, R1, R4",
+     "SUB R1, R2, R5",
+     "ADD R4, R1, R2"
+    ]
+   }
+  ]
+ }
+}

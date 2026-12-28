@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "cache/wrap",
+ "title": "Lines in a row, set after set",
+ "data": {
+  "tries": [
+   "27",
+   "10"
+  ],
+  "sets": 8,
+  "ways": 2
+ }
+}

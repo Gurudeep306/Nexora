@@ -1,0 +1,23 @@
+{
+ "kind": "computer",
+ "view": "speed/mix",
+ "title": "Half and half",
+ "hint": "Where must the average lie?",
+ "data": {
+  "kinds": [
+   {
+    "name": "calculate",
+    "short": "calc.",
+    "cpi": 1,
+    "count": 50
+   },
+   {
+    "name": "load",
+    "cpi": 5,
+    "count": 50
+   }
+  ],
+  "change": 1,
+  "most": 8
+ }
+}

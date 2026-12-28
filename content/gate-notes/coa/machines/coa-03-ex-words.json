@@ -1,0 +1,195 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "Long instructions are fetched longer",
+ "hint": "How many of the 17 are spent on fetching?",
+ "data": {
+  "steps": [
+   {
+    "title": "LOAD: 4 + 3 = 7",
+    "why": "It is two words long, and each word costs 2 cycles to fetch. Then comes one trip to memory: 3.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "",
+       "fetch",
+       "work",
+       "together"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "LOAD",
+         "2 · 2",
+         "3",
+         "7"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "ADD",
+         "",
+         "",
+         ""
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "STORE",
+         "",
+         "",
+         ""
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "ADD: 2 + 1 = 3",
+    "why": "One word, and one cycle in the ALU.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "",
+       "fetch",
+       "work",
+       "together"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "LOAD",
+         "2 · 2",
+         "3",
+         "7"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "ADD",
+         "1 · 2",
+         "1",
+         "3"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "STORE",
+         "",
+         "",
+         ""
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "STORE: 4 + 3 = 7",
+    "why": "Again two words, again one trip to memory.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "",
+       "fetch",
+       "work",
+       "together"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "LOAD",
+         "2 · 2",
+         "3",
+         "7"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "ADD",
+         "1 · 2",
+         "1",
+         "3"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "STORE",
+         "2 · 2",
+         "3",
+         "7"
+        ],
+        "tone": "now"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Add up the last column",
+    "why": "7 + 3 + 7 = 17.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "",
+       "fetch",
+       "work",
+       "together"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "LOAD",
+         "2 · 2",
+         "3",
+         "7"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "ADD",
+         "1 · 2",
+         "1",
+         "3"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "STORE",
+         "2 · 2",
+         "3",
+         "7"
+        ],
+        "tone": "now"
+       }
+      ]
+     }
+    ],
+    "result": "17 cycles for 3 instructions"
+   }
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "kind": "computer",
+ "view": "cache/split",
+ "title": "The next byte may be in another block",
+ "data": {
+  "tries": [
+   "0x5DF",
+   "0x5E0"
+  ],
+  "bits": 12,
+  "size": 512,
+  "block": 32
+ }
+}

@@ -1,0 +1,4 @@
+[
+ {"id": "loop-count", "name": "Instructions in a run with a loop", "tex": "\\text{before} + n \\cdot \\text{one pass} + \\text{last test} + \\text{behind}", "when": "the test stands at the top; at the bottom there is no extra last test", "wrong": "n tests for n passes at the top: the test that jumps out runs too", "lesson": "program-runs", "derive": "fig-loop", "example": "ex-count"},
+ {"id": "nth-place", "name": "The place of the n-th thing", "tex": "\\text{address} = \\text{beginning} + n \\cdot \\text{size}", "when": "all things take the same room and counting begins with 0", "wrong": "n counted from 1, or added without the size", "lesson": "whole-computer-at-work", "derive": "fig-glyph", "example": "ex-font"}
+]

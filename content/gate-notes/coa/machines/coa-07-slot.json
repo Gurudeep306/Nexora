@@ -1,0 +1,21 @@
+{
+ "kind": "computer",
+ "view": "hazards/slot",
+ "title": "Something useful behind the branch",
+ "wide": true,
+ "hint": "Try each instruction. Only some of them may move.",
+ "data": {
+  "move": 3,
+  "programs": [
+   {
+    "name": "A loop end",
+    "lines": [
+     "ADD R1, R2, R3",
+     "SUB R4, R5, R6",
+     "OR R7, R1, R2",
+     "BEQ R4, R0, 9"
+    ]
+   }
+  ]
+ }
+}

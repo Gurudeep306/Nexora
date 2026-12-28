@@ -1,0 +1,24 @@
+{
+ "kind": "computer",
+ "view": "cache/split",
+ "title": "One address is cut into three",
+ "hint": "Write another address, in hex (0x…) or decimal.",
+ "wide": true,
+ "data": {
+  "tries": [
+   "0xB6",
+   "0x36",
+   "0x5C",
+   "0x08"
+  ],
+  "bits": 8,
+  "size": 32,
+  "block": 4,
+  "holds": {
+   "5": 5,
+   "7": 2,
+   "1": 0,
+   "3": 6
+  }
+ }
+}

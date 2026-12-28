@@ -1,0 +1,14 @@
+{
+ "kind": "computer",
+ "view": "logic/edges",
+ "title": "Only the edge counts",
+ "hint": "Look at D exactly where the clock rises.",
+ "data": {
+  "tries": [
+   "01 10 11 01"
+  ],
+  "show": [
+   "flip"
+  ]
+ }
+}

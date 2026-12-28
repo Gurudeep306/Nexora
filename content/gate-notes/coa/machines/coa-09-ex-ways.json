@@ -1,0 +1,16 @@
+{
+ "kind": "computer",
+ "view": "cache/back",
+ "title": "How many lines in a set?",
+ "data": {
+  "find": "ways",
+  "bits": 32,
+  "size": 8192,
+  "ways": 4,
+  "tags": [
+   21,
+   20,
+   22
+  ]
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "pipeline/speedup",
+ "title": "Five even stages",
+ "data": {
+  "tries": [
+   "2 2 2 2 2"
+  ],
+  "latch": 0,
+  "n": 10
+ }
+}

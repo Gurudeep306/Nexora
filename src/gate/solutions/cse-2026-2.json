@@ -6698,7 +6698,7 @@
           "reason": "P's miss reloads tag 845 into line B3 before every S, so S misses all 10 times."
         }
       ],
-      "shortcut": "Hex digits map straight onto the split (12 + 8 + 4 bits = 3 + 2 + 1 hex digits). P, R, S share line B3; P and R share the block; S has another tag → P and S always miss, R always hits, Q misses once.",
+      "shortcut": "Take the last three hex digits, the last of them is the offset. P: line B3, Q: B2, R: B3, S: B3 with another tag. S throws out P and R. P misses, then brings R: A and B are true. Q is alone: C is false. S misses always: D is false.\n\n- **Works when:** cache and block are powers of 16, so the cut lies between digits.\n- **Fails when:** the order of the accesses changes. In S, R, P it would be R that misses.",
       "pitfalls": [
         "Calling R a miss because S just evicted the line — P's access in between reloads the block that also contains R.",
         "Using word addressing tricks: here 1 word = 1 byte, so the offset is simply the last hex digit."
@@ -7388,7 +7388,7 @@
         "number": 128,
         "matchesKey": true
       },
-      "shortcut": "Spot `1011 0000` in `0xA2C28` = `1010 0010 1100 0010 1000`: it sits right above the low 6 bits; leading zeros above it run up to bit 16 → $11 + 6 = 17$ bits → $2^{17}$ B $= 128$ KB.",
+      "shortcut": "`A2C28` = 101 **000 10110000** 101000. The line number 176 = 10110000 fits in one place only, with 6 bits behind it. The three zeros above it may belong to the index: 11 bits. Cache $= 2^{11+6} = 2^{17}$ bytes = 128 KB.\n\n- **Works when:** the pattern occurs once and the largest size is asked.\n- **Fails when:** the pattern occurs several times, or the smallest size is asked: then leave the zeros out.",
       "pitfalls": [
         "Assuming the index is exactly 8 bits (gives $2^{14}$ B = 16 KB) — leading zero bits can also belong to the index.",
         "Extending the index over bit 17 (a 1) — the block number would become $2048 + 176$.",
@@ -7448,7 +7448,7 @@
         "number": 2.34,
         "matchesKey": true
       },
-      "shortcut": "$S = \\dfrac{5 \\times 1.2}{1.6 \\times 1.6} = \\dfrac{6}{2.56} \\approx 2.34$.",
+      "shortcut": "Old: $5 / 1.6 = 3.125$ ns. New: CPI $1 + 0.3 \\cdot 2 = 1.6$, so $1.6 / 1.2 = 1.333$ ns. $S = 2.34$.\n\n- **Works when:** cycles by GHz on both sides.\n- **Fails when:** you divide 5 by 1.6 cycles: 3.13 forgets that the clock fell to 1.2 GHz.",
       "pitfalls": [
         "Ignoring the clock change: $5/1.6 = 3.125$ (CPI ratio only).",
         "Ignoring the stalls: $3.125/(1/1.2) = 3.75$."

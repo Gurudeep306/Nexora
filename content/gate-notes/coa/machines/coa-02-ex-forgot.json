@@ -1,0 +1,159 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "Nobody said stop",
+ "hint": "PC does not know where the program ends.",
+ "data": {
+  "steps": [
+   {
+    "title": "PC = 0: LI R1, 5",
+    "why": "The program begins as planned. R1 becomes 5.",
+    "panels": [
+     {
+      "id": "m",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "0",
+        "v": "LI R1, 5",
+        "tone": "now"
+       },
+       {
+        "addr": "1",
+        "v": "OUT R1"
+       },
+       {
+        "addr": "2",
+        "v": "4681"
+       },
+       {
+        "addr": "3",
+        "v": "0"
+       }
+      ],
+      "pointers": [
+       {
+        "id": "pc",
+        "name": "PC",
+        "at": "0",
+        "tone": "now"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "PC = 1: OUT R1",
+    "why": "The screen shows 5. The programmer thinks that this is the end. But no HALT stands here.",
+    "panels": [
+     {
+      "id": "m",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "0",
+        "v": "LI R1, 5"
+       },
+       {
+        "addr": "1",
+        "v": "OUT R1",
+        "tone": "now"
+       },
+       {
+        "addr": "2",
+        "v": "4681"
+       },
+       {
+        "addr": "3",
+        "v": "0"
+       }
+      ],
+      "pointers": [
+       {
+        "id": "pc",
+        "name": "PC",
+        "at": "1",
+        "tone": "now"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "PC = 2: the number 4681",
+    "why": "PC counts on, as always. The word is fetched into IR and read as an order: ADD R1, R1, R1. R1 becomes 10.",
+    "panels": [
+     {
+      "id": "m",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "0",
+        "v": "LI R1, 5"
+       },
+       {
+        "addr": "1",
+        "v": "OUT R1"
+       },
+       {
+        "addr": "2",
+        "v": "4681",
+        "tone": "bad"
+       },
+       {
+        "addr": "3",
+        "v": "0"
+       }
+      ],
+      "pointers": [
+       {
+        "id": "pc",
+        "name": "PC",
+        "at": "2",
+        "tone": "bad"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "PC = 3: the number 0",
+    "why": "A 0 is the operation code of HALT. So the machine stops here, by pure luck.",
+    "panels": [
+     {
+      "id": "m",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "0",
+        "v": "LI R1, 5"
+       },
+       {
+        "addr": "1",
+        "v": "OUT R1"
+       },
+       {
+        "addr": "2",
+        "v": "4681"
+       },
+       {
+        "addr": "3",
+        "v": "0",
+        "tone": "now"
+       }
+      ],
+      "pointers": [
+       {
+        "id": "pc",
+        "name": "PC",
+        "at": "3",
+        "tone": "now"
+       }
+      ]
+     }
+    ],
+    "result": "R1 = 10, though nobody wrote an ADD"
+   }
+  ]
+ }
+}

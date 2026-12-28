@@ -1,0 +1,20 @@
+{
+ "kind": "computer",
+ "view": "hazards/run",
+ "title": "Two waits in a row",
+ "data": {
+  "toggles": [
+   "split"
+  ],
+  "programs": [
+   {
+    "name": "A chain",
+    "lines": [
+     "ADD R1, R2, R3",
+     "SUB R4, R1, R5",
+     "AND R6, R4, R7"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "kind": "computer",
+ "view": "pipeline/clock",
+ "title": "Only ratios are known",
+ "data": {
+  "tries": [
+   "2 1 1.5"
+  ],
+  "latch": 0,
+  "unit": "units",
+  "names": [
+   "A",
+   "B",
+   "C"
+  ]
+ }
+}

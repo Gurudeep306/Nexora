@@ -1,0 +1,5 @@
+{
+  "title": "Cache memory",
+  "summary": "A small fast memory in front of a large slow one: what it keeps, where it puts it, what a miss costs, and how a program can help.",
+  "flow": true
+}

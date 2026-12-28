@@ -1,0 +1,18 @@
+{
+ "kind": "computer",
+ "view": "hazards/branch",
+ "title": "What a branch costs",
+ "wide": true,
+ "hint": "Move the decision to an earlier stage, and count the crosses.",
+ "data": {
+  "stages": [
+   "IF",
+   "ID",
+   "EX",
+   "ME",
+   "WB"
+  ],
+  "decide": "EX",
+  "share": 20
+ }
+}
