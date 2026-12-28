@@ -389,4 +389,4 @@ Here a counter goes up and down by one. Some books draw a machine that jumps fro
 - In a loop one bit errs twice in each pass, two bits once.
 :::
 
-Next: Stalls and the real speedup.
+Next: [Stalls and the real speedup](lesson:stalls-and-speedup).

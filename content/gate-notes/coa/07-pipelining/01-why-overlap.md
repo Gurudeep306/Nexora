@@ -297,4 +297,4 @@ One instruction per cycle is true only when the pipe is full. The first instruct
 - Structural hazard: one part, two users. Data hazard: a value not ready. Control hazard: the way not known.
 :::
 
-Next: The five stages.
+Next: [The five stages](lesson:five-stages).

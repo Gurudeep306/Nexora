@@ -388,4 +388,4 @@ If the question says nothing about the two halves, look at its options or its ex
 - A stall moves everybody behind it. Count it once.
 :::
 
-Next: Hand the value over.
+Next: [Hand the value over](lesson:forwarding).

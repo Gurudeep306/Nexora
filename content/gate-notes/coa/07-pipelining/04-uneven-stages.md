@@ -294,4 +294,4 @@ The second round starts long before the first one is finished.
 - A loop is written out as a longer list.
 :::
 
-Next: When two want the same part.
+Next: [When two want the same part](lesson:sharing-units).

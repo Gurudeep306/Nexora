@@ -375,4 +375,4 @@ Marks in different rows never meet. They are different parts.
 - A second part removes the hazard, if its price is lower than the waiting.
 :::
 
-Next: When a value is not ready yet.
+Next: [When a value is not ready yet](lesson:data-hazards).

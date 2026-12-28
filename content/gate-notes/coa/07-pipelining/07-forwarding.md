@@ -314,4 +314,4 @@ A STORE needs its value only in ME. With an extra path from ME to ME, LOAD and t
 - A latency table: start = max(line before + 1, producer + 1 + latency).
 :::
 
-Next: Which way does it go?.
+Next: [Which way does it go?](lesson:branch-hazards).
