@@ -7,7 +7,7 @@ order: 8
 prerequisites: []
 pyq_topics: [db/normalization]
 est_minutes: 30
-difficulty: support
+difficulty: advanced
 status: published
 needs_review: false
 sources:

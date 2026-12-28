@@ -75,7 +75,7 @@ Pune fits every other.
 
 ## Two parts
 
-**Picture it:** put a finger on the columns that both parts have. Close them under the dependencies. If the bag swallows one whole part, every row there is unique, and the cut is
+**Picture it:** put a finger on the columns that both parts have. Close them under the dependencies. If the bag swallows one whole part, each row of the other part finds exactly one partner there, and the cut is
 safe.
 
 :::machine{#fig-common spec="dbms-08-common" depth="quick"}
