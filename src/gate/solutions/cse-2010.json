@@ -1680,7 +1680,8 @@
       "pitfalls": [
         "Mixing up minimum children ($\\lceil p/2\\rceil$) and minimum keys ($\\lceil p/2\\rceil-1$)."
       ],
-      "verification": "Splitting an overfull internal node (6 keys) pushes one key up and leaves 2 and 3 keys — so 2 is the guaranteed minimum."
+      "verification": "Splitting an overfull internal node (6 keys) pushes one key up and leaves 2 and 3 keys — so 2 is the guaranteed minimum.",
+      "shortcut": "Turn keys into children: at most 6, at least 3, so at least $3 - 1 = 2$ keys, B.\n\n- **Works when:** the node is an inner node. **Any** non-root node includes these, so 2 is the smallest.\n- **Fails when:** only leaves are meant. A leaf with 5 places needs 3 pairs, which is option C, the trap."
     },
     "cse-2010-cs-19": {
       "approach": "The correlated EXISTS keeps a Reservation row when its pid belongs to a passenger older than 65. Filter rows with class = 'AC' and check each pid.",

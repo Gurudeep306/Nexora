@@ -909,7 +909,8 @@
           "reason": "Reliability is unrelated to index structure."
         }
       ],
-      "verification": "$\\log_{100} 10^6 = 3$ versus $\\log_2 10^6 \\approx 20$ block reads."
+      "verification": "$\\log_{100} 10^6 = 3$ versus $\\log_2 10^6 \\approx 20$ block reads.",
+      "shortcut": "Fewer levels save accesses, and that matters only because one access to a disk is **slow**: B.\n\n- **Works when:** disk and memory are compared for a tree index.\n- **Fails when:** you choose the transfer rate, C. A block is small, so nearly all the time goes into reaching it."
     },
     "cse-2000-a-1-23": {
       "approach": "Basic relational algebra can select, project, combine and join tuples, but it has no aggregate operator, so summing a column needs an extension.",

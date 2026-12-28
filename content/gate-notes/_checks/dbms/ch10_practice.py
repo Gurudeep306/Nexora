@@ -80,4 +80,23 @@ answer(P + "04-q04", most)
 old = {(30, 60), (10, 20), (40, 50), (70, 80)}
 answer(P + "04-q05", 3 + len({tuple(n) for level in merged for n in level} - old))
 
+# ── bplus-trees ─────────────────────────────────────────────────────────────
+answer(P + "05-q01", inner_order(2048, 14, 6))
+base = dict(block=2048, key=14, ptr=6, rec=10)
+order = lambda **new: (lambda s: inner_order(s["block"], s["key"], s["ptr"]))({**base, **new})
+same = [o for o, new in dict(A=dict(key=20), B=dict(block=4096), C=dict(rec=20), D=dict(ptr=4)).items() if order(**new) == order()]
+answer(P + "05-q02", same[0])
+assert len(same) == 1
+answer(P + "05-q03", leaf_order(1200, 14, 6, 10))
+t = build(range(10, 110, 10), 4, leaf=3)
+levels = drawn(t)
+assert len(levels) == 3
+in_leaves = {k for n in levels[-1] for k in n}
+answer(P + "05-q04", choices(A=in_leaves == set(range(10, 110, 10)), B=bool(in_leaves & {k for level in levels[:-1] for n in level for k in n}), C=False, D=True))
+assert inner_order(4096, 8, 8) > btree_order(4096, 8, 8, 8)
+answer(P + "05-q05", "A")
+answer(P + "05-q06", Tree(9, leaf=63).least([[]]))
+t = Tree(6, leaf=4)
+answer(P + "05-q07", choices(A=2 >= t.least([[], []]), B=1 >= t.least([[], []]), C=2 >= t.least([[]]), D=1 >= t.least([[]])))
+
 all_answered(P)

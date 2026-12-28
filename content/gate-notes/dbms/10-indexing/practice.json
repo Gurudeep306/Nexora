@@ -864,5 +864,286 @@
       "ex-melt"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-05-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "The inner nodes of a B⁺ tree fill blocks of 2048 bytes. A key has 14 bytes, a child pointer 6 bytes and a record pointer 10 bytes. What is the largest number of children of an inner node?",
+    "answer": 103,
+    "solution": [
+      "The record pointer is only in the leaves.",
+      "$(2048 + 14) / (6 + 14) = 103.1$.",
+      "103 children: $618 + 1428 = 2046$ bytes. One more needs 2066."
+    ],
+    "concept": "An inner node holds p pointers and p − 1 keys.",
+    "common_wrong": [
+      {
+        "answer": 102,
+        "why": "This is 2048 / 20. The last pointer has no key."
+      },
+      {
+        "answer": 69,
+        "why": "This puts a record pointer beside each key, as in a B-tree."
+      }
+    ],
+    "blocks": [
+      "rule-inner",
+      "trick-strike-record"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-05-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "One size is changed and all others stay. Which change does **not** change the order of the inner nodes of a B⁺ tree?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A longer key"
+      },
+      {
+        "l": "B",
+        "t": "A larger block"
+      },
+      {
+        "l": "C",
+        "t": "A longer record pointer"
+      },
+      {
+        "l": "D",
+        "t": "A shorter child pointer"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "An inner node holds keys and child pointers in one block. These are A, B and D.",
+      "Record pointers are only in the leaves."
+    ],
+    "concept": "Strike out what is not in the node.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Longer keys leave room for fewer children."
+      },
+      {
+        "answer": "D",
+        "why": "Shorter pointers leave room for more children."
+      }
+    ],
+    "blocks": [
+      "rule-inner"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-05-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A leaf of a B⁺ tree is a block of 1200 bytes. It holds pairs of a key (14 bytes) and a record pointer (10 bytes), and one pointer of 6 bytes to the next leaf. How many pairs fit?",
+    "answer": 49,
+    "solution": [
+      "Take the link away: 1194 bytes.",
+      "$1194 / 24 = 49.75$, rounded down 49."
+    ],
+    "concept": "First the link, then the pairs.",
+    "common_wrong": [
+      {
+        "answer": 50,
+        "why": "50 pairs fill the whole block. The link has no room."
+      },
+      {
+        "answer": 40,
+        "why": "This gives every pair a link of its own."
+      }
+    ],
+    "blocks": [
+      "rule-leaf",
+      "trick-add-or-take"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-05-q04",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which statements are true for every B⁺ tree with three levels?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Every key of the table stands in a leaf."
+      },
+      {
+        "l": "B",
+        "t": "The same key can stand in an inner node and in a leaf."
+      },
+      {
+        "l": "C",
+        "t": "An inner node holds pointers to records."
+      },
+      {
+        "l": "D",
+        "t": "All leaves are on the same level."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "All records hang on the leaves, so A is true and C is false.",
+      "Signposts are copies: B is true.",
+      "The tree is balanced: D is true."
+    ],
+    "concept": "Records only below, signposts above.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "Pointers to records above the leaves would make it a B-tree."
+      },
+      {
+        "answer": [
+          "A",
+          "D"
+        ],
+        "why": "A signpost is a copy of a key, and the key stays in its leaf."
+      }
+    ],
+    "blocks": [
+      "rule-why"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-05-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A B-tree and a B⁺ tree on the same key use blocks of the same size. Why is the B⁺ tree often lower?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Its inner nodes hold no record pointers, so more children fit."
+      },
+      {
+        "l": "B",
+        "t": "It stores fewer keys in all."
+      },
+      {
+        "l": "C",
+        "t": "Its inner nodes need not be half full."
+      },
+      {
+        "l": "D",
+        "t": "Its leaves are linked."
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Without record pointers, a key takes less room in an inner node.",
+      "More children on each level mean fewer levels."
+    ],
+    "concept": "More children, fewer levels.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "It stores even more keys, because signposts are copies."
+      },
+      {
+        "answer": "D",
+        "why": "The links help ranges, but not the height."
+      }
+    ],
+    "blocks": [
+      "rule-why",
+      "ex-why-room"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-05-q06",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A leaf of a B⁺ tree has room for 63 pairs. How many pairs must a leaf hold at least, if it is not the root?",
+    "answer": 32,
+    "solution": [
+      "Half of 63 is 31.5.",
+      "Rounded up: 32."
+    ],
+    "concept": "A leaf counts pairs, not children.",
+    "common_wrong": [
+      {
+        "answer": 31,
+        "why": "Rounding goes up, not down."
+      },
+      {
+        "answer": 33,
+        "why": "There is no child to add for a leaf."
+      }
+    ],
+    "blocks": [
+      "rule-full"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-05-q07",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "In a B⁺ tree an inner node has at most 6 children and a leaf at most 4 pairs. Which nodes are allowed, if they are not the root?",
+    "options": [
+      {
+        "l": "A",
+        "t": "An inner node with 2 keys"
+      },
+      {
+        "l": "B",
+        "t": "An inner node with 1 key"
+      },
+      {
+        "l": "C",
+        "t": "A leaf with 2 pairs"
+      },
+      {
+        "l": "D",
+        "t": "A leaf with 1 pair"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "Inner node: at least 3 children, so 2 keys. A is allowed, B is not.",
+      "Leaf: at least 2 pairs. C is allowed, D is not."
+    ],
+    "concept": "Half of the children above, half of the pairs below.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "One key means only two children. Only the root may have so few."
+      },
+      {
+        "answer": [
+          "C"
+        ],
+        "why": "An inner node with 2 keys has 3 children: that is half of 6."
+      }
+    ],
+    "blocks": [
+      "rule-full",
+      "trick-children-first"
+    ],
+    "source": "nexora"
   }
 ]

@@ -1665,7 +1665,8 @@
           "reason": "Correct: block-oriented transfer makes high fan-out nodes efficient."
         }
       ],
-      "verification": "Standard textbook reason (Silberschatz/Korth): B+-tree node size = disk block size minimises I/O."
+      "verification": "Standard textbook reason (Silberschatz/Korth): B+-tree node size = disk block size minimises I/O.",
+      "shortcut": "Look for the word **block**. One node with hundreds of keys pays off only because a whole block comes with one access: D.\n\n- **Works when:** the question asks for the reason to prefer wide nodes.\n- **Fails when:** you take a true sentence for the reason. A is true, but a binary tree can hold many records as well."
     },
     "cse-2005-cs-29": {
       "approach": "Recall the decomposition guarantees: 3NF always has a lossless, dependency-preserving decomposition (synthesis algorithm); BCNF always has a lossless one but dependency preservation may be impossible.",

@@ -304,4 +304,74 @@ def disk():
     assert 1000 * (4 - 2) == 2000
 
 
+# ──────────────────────────────────────────────────────────── 5  bplus-trees
+@proves("trick-strike-record", "ex-inner-small", "ex-inner-head", "ex-inner-d", "cse-2017-2-cs-49", "cse-2015-3-cs-46", "it-2006-cs-61", "cse-2004-cs-52", "cse-2002-a-48")
+def inner_nodes():
+    """Adding one key and dividing gives what filling a node gives."""
+    for _ in range(400):
+        block, k, p = rnd.randint(200, 5000), rnd.randint(2, 30), rnd.randint(2, 12)
+        assert inner_order(block, k, p) == (block + k) // (k + p)
+    assert inner_order(200, 12, 8) == 10 and inner_order(1000, 16, 8) - 1 == 41
+    assert max(d for d in range(1, 200) if 2 * d * 10 + (2 * d + 1) * 6 <= 1024) == 31
+    key("cse-2017-2-cs-49", inner_order(512, 8, 2)), key("cse-2015-3-cs-46", inner_order(1024, 12, 8) - 1)
+    key("it-2006-cs-61", {23: "A", 24: "B", 34: "C", 44: "D"}[inner_order(512, 9, 6)])
+    assert btree_order(512, 9, 6, 7) == 24
+    key("cse-2004-cs-52", {24: "A", 25: "B", 26: "C", 27: "D"}[inner_order(512, 14, 6)])
+    key("cse-2002-a-48", {16: "A", 42: "B", 43: "C", 44: "D"}[inner_order(512, 8, 4)])
+    assert (512 // 10, 512 // 20, 512 // 12) == (51, 25, 42)
+
+
+@proves("trick-add-or-take", "ex-leaf-small", "ex-leaf-long", "ex-leaf-rows", "cse-2007-cs-63")
+def leaves_fill():
+    """Taking the link away and dividing gives what filling a leaf gives; with two links the short way is wrong."""
+    differs = 0
+    for _ in range(400):
+        block, k, p, r = rnd.randint(200, 5000), rnd.randint(2, 30), rnd.randint(2, 12), rnd.randint(2, 12)
+        assert leaf_order(block, k, p, r) == (block - p) // (k + r)
+        differs += leaf_order(block - p, k, p, r) != (block - p) // (k + r)
+    assert differs
+    assert leaf_order(200, 12, 8, 8) == 9 and leaf_order(1024, 10, 6, 8) == 56 and leaf_order(1024, 26, 6, 8) == 29
+    assert (4096 - 8) // 200 == 20
+    key("cse-2007-cs-63", {63: "A", 64: "B", 67: "C", 68: "D"}[leaf_order(1024, 9, 6, 7)])
+    assert 1024 / 16 == 64
+
+
+@proves("trick-block-word", "ex-why-time", "ex-why-room", "ex-why-one", "cse-2019-cs-14", "cse-2016-2-cs-21", "cse-2005-cs-28", "cse-2000-a-1-22", "cse-1999-a-25")
+def why_wide():
+    """Levels of the two trees, the room in their nodes, and where a B-tree search stops."""
+    binary = math.ceil(math.log2(1_000_000 + 1))
+    wide = next(h for h in range(1, 9) if 255 * 256 ** (h - 1) >= 1_000_000)
+    assert (binary, wide) == (20, 3) and binary * 10 == 200 and wide * 10 == 30
+    a, b = btree_order(4096, 8, 8, 8), inner_order(4096, 8, 8)
+    assert (a, b) == (171, 256) and round((a**3 - 1) / 1e6) == 5 and round(255 * b**2 / 1e6, 1) == 16.7
+    f = FIGS["ex-why-one"]
+    t, u = build(f["keys"], 4, type="b"), build(f["keys"], 4, leaf=3)
+    assert len(drawn(t)) == len(drawn(u)) == 3 and any(f["find"] in n for level in drawn(t)[:2] for n in level)
+    assert (a - 1) * a**2 / (a**3 - 1) > 0.99  # nearly all keys of a full, wide B-tree stand in its leaves
+    for order in (3, 4, 5, 6):
+        sound(build(rnd.sample(range(500), 200), order))  # all leaves on one level
+    for q, option in (("cse-2019-cs-14", "B"), ("cse-2016-2-cs-21", "A"), ("cse-2005-cs-28", "D"), ("cse-2000-a-1-22", "B"), ("cse-1999-a-25", "B")):
+        key(q, option)
+
+
+@proves("trick-children-first", "ex-full-seven", "ex-full-root", "ex-full-find", "cse-2024-1-cs-11", "cse-2010-cs-18")
+def half_full():
+    """What a split leaves: the emptiest nodes that inserts can make, for many sizes."""
+    for most in range(2, 12):
+        inner = Tree(most + 1, leaf=most)
+        inner.root = [list(range(0, 10 * most, 10)), *[[[k]] for k in range(most + 1)]]
+        assert inner.least(inner.root) == -(-(most + 1) // 2) - 1 and inner.least([[]]) == -(-most // 2)
+    five = Tree(6, leaf=5)
+    assert (five.least([[], []]), five.least([[]])) == (2, 3) and Tree(8).least([[], []]) == 3
+    thin = Tree(4, leaf=3)
+    thin.root = FIGS["ex-full-root"]["start"]
+    assert sound(thin) and sum(map(len, drawn(thin)[-1])) == 8 and 4 * 4 * 3 == 48
+    odd = Tree(4, leaf=3)
+    odd.root = FIGS["ex-full-find"]["start"]
+    assert [n for n in drawn(odd)[-1] if len(n) < 2] == [[50]] and all(drawn(odd)[1])
+    born = build(range(1, 7), 6, leaf=5)
+    assert drawn(born)[0] == [[4]]
+    key("cse-2024-1-cs-11", "A"), key("cse-2010-cs-18", {1: "A", 2: "B", 3: "C", 4: "D"}[min(five.least([[], []]), five.least([[]]))])
+
+
 finish("10-indexing")

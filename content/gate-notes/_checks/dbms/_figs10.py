@@ -86,6 +86,16 @@ add("leaf", "index/node", "A leaf is filled", "The link to the next leaf comes f
 P43 = yn("b+", 4, leaf=3)
 FULL = [[45], [[15, 30], [[5, 10]], [[15, 20, 25]], [[30, 40]]], [[60], [[45, 50, 55]], [[60, 70]]]]
 add("full", "index/full", "How full is each node?", "The number under a node: keys it has, and places.", rules=P43, start=FULL)
+add("bp-find", "index/search", "45 stands twice", "Look for 45, then for 30.", rules=P43, start=FULL, find=45)
+add("bp-chain", "index/range", "Down once, then along the links", fixed=True, rules=P43, start=FULL, from_=15, to=40)
+add("ex-inner-small", "index/node", "An inner node in 200 bytes", fixed=True, form="inner", block=200, key=12, ptr=8, rec=8)
+add("ex-inner-head", "index/node", "1000 bytes after the header", fixed=True, form="inner", block=1000, key=16, ptr=8, rec=8)
+add("ex-leaf-small", "index/node", "A leaf in 200 bytes", fixed=True, form="leaf", block=200, key=12, ptr=8, rec=8)
+add("ex-leaf-long", "index/node", "A key of 26 bytes", "Make the key shorter and longer.", form="leaf", block=1024, key=26, ptr=6, rec=8)
+add("ex-why-room", "index/node", "A B-tree node in 4096 bytes", fixed=True, form="b", block=4096, key=8, ptr=8, rec=8)
+add("ex-why-one", "index/search", "Early in one tree, late in the other", "Change the tree. Where does the search stop?", rules=B4, keys=list(range(10, 160, 10)), find=60, types=True)
+add("ex-full-root", "index/full", "The thinnest tree of three levels", rules=P43, start=[[50], [[30], [[10, 20]], [[30, 40]]], [[70], [[50, 60]], [[70, 80]]]])
+add("ex-full-find", "index/full", "One node is too empty", rules=P43, start=[[50], [[20, 35], [[5, 10]], [[20, 25, 30]], [[35, 40]]], [[60], [[50]], [[60, 70]]]])
 
 # ── bplus-search ────────────────────────────────────────────────────────────
 add("grow", "index/grow", "How far do the levels reach?", "Set a hundred million keys.", records=STUDENTS, leaf=255, fan=256)

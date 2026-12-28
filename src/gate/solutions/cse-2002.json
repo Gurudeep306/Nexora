@@ -2845,7 +2845,8 @@
       "pitfalls": [
         "Using p keys instead of p − 1 (gives 512/12 = 42)."
       ],
-      "verification": "43 uses 508 B, 44 needs 520 B > 512."
+      "verification": "43 uses 508 B, 44 needs 520 B > 512.",
+      "shortcut": "Add one key, then divide: $(512 + 8)/(4 + 8) = 43.3$, so 43, C.\n\n- **Works when:** the degree is the number of pointers.\n- **Fails when:** you divide 512 by 12. That gives 42, option B."
     },
     "cse-2002-a-49": {
       "approach": "Every BCNF decomposition is also in 3NF, so only the stricter BCNF test can tell the two apart.",

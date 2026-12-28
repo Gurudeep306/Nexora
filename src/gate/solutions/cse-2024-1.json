@@ -2406,7 +2406,7 @@
           "reason": "Wrong: leaf position plays no role in the occupancy rule."
         }
       ],
-      "shortcut": "B-tree and B+ tree: \"at least half full, except the root\".",
+      "shortcut": "Think of the moment when a root is born: a split leaves it with **one key and two children**. No other node is ever allowed to be that empty: A.\n\n- **Works when:** the tree is a B-tree or a B⁺ tree.\n- **Fails when:** the question asks what is typical. Most roots hold more than one key.",
       "pitfalls": [
         "Thinking leaves are exempt because they hold data pointers instead of child pointers — the half-full rule applies to leaves too."
       ],

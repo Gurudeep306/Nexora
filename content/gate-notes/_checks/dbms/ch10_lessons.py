@@ -106,3 +106,15 @@ s = sum(t.splits.values())
 t.add(7)
 assert 2 * (sum(t.splits.values()) - s) + 1 == 5 and len(drawn(t)) == 3
 assert len(drawn(t.drop(7).drop(5))) == 2
+
+# ── bplus-trees ─────────────────────────────────────────────────────────────
+assert inner_order(BLOCK, 8, 8) == 256 and leaf_order(BLOCK, 8, 8, 8) == 255
+assert 2**20 > 1_000_000 > 2**19 and 256 * 255 == 65_280 < 1_000_000 < 256**2 * 255 == 16_711_680
+full = Tree(4, leaf=3)
+full.root = FIGS["full"]["start"]
+sound(full)
+assert drawn(full)[0] == [[45]] and 45 in drawn(full)[-1][3]
+keys = [k for n in drawn(full)[-1] for k in n]
+f = FIGS["bp-chain"]
+assert [k for k in keys if f["from"] <= k <= f["to"]] == [15, 20, 25, 30, 40] and keys == sorted(keys)
+assert -(-256 // 2) == 128 and -(-255 // 2) == 128

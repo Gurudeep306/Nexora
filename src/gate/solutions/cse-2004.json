@@ -3603,7 +3603,8 @@
       "pitfalls": [
         "Counting p keys instead of p − 1."
       ],
-      "verification": "Direct byte count for 26 and 27 shown above."
+      "verification": "Direct byte count for 26 and 27 shown above.",
+      "shortcut": "Add one key, then divide: $(512 + 14)/(6 + 14) = 26.3$, so 26, C.\n\n- **Works when:** a node has one pointer more than keys.\n- **Fails when:** you divide 512 by 20. That gives 25, option B."
     },
     "cse-2004-cs-53": {
       "approach": "Trace the query clauses in order: WHERE filters to male rows before grouping, so the HAVING average is over male employees per department, while the subquery has no filter.",
