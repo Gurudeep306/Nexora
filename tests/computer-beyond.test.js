@@ -206,7 +206,7 @@ test('the zoom: nine NAND gates add, and what the reader flips stays true', asyn
 });
 
 test('the zoom: every door has the shape of the next plate, nothing overlaps, and the wires follow the gates', async () => {
-  const { STOPS, doorOf, smaller, ROLES } = await load('../zoom/stops');
+  const { STOPS, smaller, ROLES } = await load('../zoom/stops');
   const { GATES, length } = await load('../zoom/logic');
   const { live } = await load('../zoom/live');
   STOPS.forEach((s, i) => {
@@ -230,7 +230,7 @@ test('the zoom: every door has the shape of the next plate, nothing overlaps, an
     }
     const state = live(s.id, { x: 25, y: 17 });
     if (state) for (const id of [...state.on, ...Object.keys(state.value)]) assert.ok(id === 'c' || s.parts.some((p) => p.id === id), `${s.id}: ${id}`);
-    if (i === STOPS.length - 1) return assert.equal(doorOf(i), null);
+    if (i === STOPS.length - 1) return assert.equal(s.door, undefined);
     const door = s.parts.find((p) => p.id === s.door);
     const next = STOPS[i + 1].plate;
     assert.ok(Math.abs(door.w / door.d / (next[0] / next[1]) - 1) < 0.01, `${s.id}: the door fits`);
@@ -240,4 +240,28 @@ test('the zoom: every door has the shape of the next plate, nothing overlaps, an
   assert.deepEqual(STOPS.find((s) => s.id === 'bit').wires.map((w) => w.id).sort(), want);
   assert.equal(length(0.3), '30 cm');
   assert.equal(length(4.2e-6), '4.2 µm');
+});
+
+test('the zoom: the camera lands where the next stop rests, and a point stays in place on the way', async () => {
+  const { STOPS } = await load('../zoom/stops');
+  const { REST, inner, onTheWay, outline, point, seen, area, holds } = await load('../zoom/camera');
+  assert.equal(REST.length, STOPS.length);
+  STOPS.slice(0, -1).forEach((s, i) => {
+    const { at, scale } = inner(i);
+    const [from, to] = [onTheWay(i, 0), onTheWay(i, 1)];
+    assert.deepEqual(from.at.map((v) => +v.toFixed(9)), REST[i].at.map((v) => +v.toFixed(9)));
+    REST[i + 1].at.forEach((v, k) => assert.ok(Math.abs(to.at[k] - (at[k] + scale * v)) < 1e-9, `${s.id}: target`));
+    assert.ok(Math.abs(to.far - scale * REST[i + 1].far) < 1e-9);
+    // The middle of the next plate: the same place in the last picture of the way and in the first of the stop.
+    const [a, b] = [seen(to, at), seen(REST[i + 1], [0, 0, 0])];
+    assert.ok(Math.hypot(a.x - b.x, a.y - b.y) < 1e-9, `${s.id}: no jump`);
+  });
+  // Every named part can be seen at its stop, and its outline holds its own middle.
+  STOPS.forEach((s, i) => s.parts.filter((p) => !p.quiet).forEach((p) => {
+    const open = i === 0 ? 1 : 0;
+    const c = seen(REST[i], point(i, p, p.x, p.y + p.h / 2, p.z, open));
+    assert.ok(Math.abs(c.x) < 1.34 && Math.abs(c.y) < 0.9, `${s.id}/${p.id} is in the picture (${c.x.toFixed(2)}, ${c.y.toFixed(2)})`);
+    const o = outline(i, p, REST[i], open);
+    assert.ok(area(o) > 0 && holds(o, c.x, c.y), `${s.id}/${p.id}`);
+  }));
 });

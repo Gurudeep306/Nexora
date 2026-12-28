@@ -1,7 +1,7 @@
 /*
-  From a laptop to one transistor in nine stops (docs/gate/coa/BEYOND.md, 18-01). The reader turns each stop, takes it
-  apart, taps its parts and travels on. The last four stops run the reader's own addition. Without 3D the stops are
-  still there, as lists of parts with the same words.
+  From a laptop to one transistor in nine stops (docs/gate/coa/BEYOND.md, 18-01). The reader opens the laptop,
+  walks round a stop, taps its parts and travels on. The last four stops run the reader's own addition. The pictures
+  are made beforehand (film.ts); every stop is there as a list of parts too, with the same words.
 */
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type PointerEvent } from 'react'
 import { ArrowLeft, ArrowRight, Pause, Play, RotateCcw } from 'lucide-react'
@@ -10,32 +10,13 @@ import { useInView } from '../../../inView.ts'
 import { usePrefersReduced } from '../../../MotionStage.tsx'
 import { live } from './live.ts'
 import { columns, DOOR_BIT, flip, length, MOST, type Sum } from './logic.ts'
-import type { Colours, Spot, ZoomScene } from './scene.ts'
-import { ROLES, smaller, STOPS, type Role } from './stops.ts'
+import { TURNABLE } from './camera.ts'
+import { ZoomFilm, type Spot } from './film.ts'
+import { ROLES, smaller, STOPS } from './stops.ts'
 import './zoom.css'
 
 /** How long the tour rests at a stop, in ms. */
 const REST = 5200
-
-/** A colour of the page as WebGL can read it. */
-function colours(el: HTMLElement): Colours {
-  const canvas = document.createElement('canvas')
-  canvas.width = canvas.height = 1
-  const ctx = canvas.getContext('2d', { willReadFrequently: true })!
-  const probe = document.createElement('span')
-  el.append(probe)
-  const read = (name: string) => {
-    probe.style.color = `var(--zm-${name})`
-    ctx.fillStyle = getComputedStyle(probe).color
-    ctx.fillRect(0, 0, 1, 1)
-    return `#${[...ctx.getImageData(0, 0, 1, 1).data.slice(0, 3)].map((n) => n.toString(16).padStart(2, '0')).join('')}`
-  }
-  const role = Object.fromEntries((Object.keys(ROLES) as Role[]).map((r) => [r, read(r)])) as Colours['role']
-  const out = { role, paper: read('paper'), ink: read('ink'), off: read('off'), on: read('on'), fitting: read('fitting'), dark: false }
-  probe.remove()
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(out.paper.slice(i, i + 2), 16))
-  return { ...out, dark: r + g + b < 384 }
-}
 
 /** The names that find room: the door first, then from front to back, none over another. */
 function roomy(spots: Spot[], text: (id: string) => string, door: string | undefined, width: number) {
@@ -57,11 +38,10 @@ export default function ZoomExplorer() {
   const [spots, setSpots] = useState<Spot[]>([])
   const [tour, setTour] = useState(false)
   const [touched, setTouched] = useState(false)
-  const [flat, setFlat] = useState(false)
   const [ready, setReady] = useState(false)
   const root = useRef<HTMLElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
-  const scene = useRef<ZoomScene | null>(null)
+  const scene = useRef<ZoomFilm | null>(null)
   const bar = useRef<HTMLOListElement>(null)
   const drag = useRef<{ x: number; y: number; moved: number } | null>(null)
   const [width, setWidth] = useState(640)
@@ -77,32 +57,19 @@ export default function ZoomExplorer() {
   useEffect(() => { if (on) setLoad(true) }, [on])
   useEffect(() => {
     if (!load) return
-    let gone = false
-    let made: ZoomScene | null = null
     const box = canvas.current!.parentElement!
+    const made = new ZoomFilm(canvas.current!)
+    made.onPlace = setSpots
+    scene.current = made
     const fit = new ResizeObserver(() => {
       setWidth(box.clientWidth)
-      made?.size(box.clientWidth, box.clientHeight)
+      made.size(box.clientWidth, box.clientHeight)
     })
-    const theme = new MutationObserver(() => made?.recolour(colours(root.current!)))
-    void import('./scene.ts')
-      .then(({ ZoomScene }) => {
-        if (gone) return
-        made = new ZoomScene(canvas.current!, colours(root.current!))
-        made.onPlace = setSpots
-        made.onPick = setPicked
-        made.size(box.clientWidth, box.clientHeight)
-        scene.current = made
-        setReady(true)
-        fit.observe(box)
-        theme.observe(document.documentElement, { attributes: true })
-      })
-      .catch(() => !gone && setFlat(true))
+    fit.observe(box)
+    setReady(true)
     return () => {
-      gone = true
       fit.disconnect()
-      theme.disconnect()
-      made?.dispose()
+      made.dispose()
       scene.current = null
     }
   }, [load])
@@ -124,7 +91,7 @@ export default function ZoomExplorer() {
     setPicked(null)
     setStop(to)
     // A stop that can be taken apart opens by itself, so that its door is free.
-    setOpen(STOPS[to].parts.some((p) => p.up) ? 1 : 0)
+    setOpen(STOPS[to].parts.some((p) => p.deck) ? 1 : 0)
   }, [])
   const own = () => { setTour(false); setTouched(true) }
 
@@ -157,10 +124,10 @@ export default function ZoomExplorer() {
     if ((flips as readonly string[]).includes(key)) setSum((s) => flip(s, key as 'a' | 'b' | 'c'))
     setPicked(p)
   }
-  const apart = now.parts.some((p) => p.up)
+  const apart = now.parts.some((p) => p.deck)
   const roles = [...new Set(now.parts.map((p) => p.role))]
 
-  const down = (e: PointerEvent) => { drag.current = { x: e.clientX, y: e.clientY, moved: 0 } }
+  const down = (e: PointerEvent) => { drag.current = { x: e.clientX, y: e.clientY, moved: 0 }; scene.current?.grab() }
   const move = (e: PointerEvent) => {
     const d = drag.current
     if (!d) return
@@ -170,7 +137,7 @@ export default function ZoomExplorer() {
     if (!e.currentTarget.hasPointerCapture(e.pointerId)) { e.currentTarget.setPointerCapture(e.pointerId); own() }
     ;[d.x, d.y] = [e.clientX, e.clientY]
     // On a touch screen up and down scrolls the page.
-    scene.current?.rotate(dx, e.pointerType === 'touch' ? 0 : dy)
+    scene.current?.rotate(dx)
   }
   const up = (e: PointerEvent) => {
     const d = drag.current
@@ -179,8 +146,9 @@ export default function ZoomExplorer() {
     const box = e.currentTarget.getBoundingClientRect()
     const s = scene.current
     if (!s) return
-    s.onPick = (p) => (p ? tap(p) : setPicked(null))
-    s.at(e.clientX - box.left, e.clientY - box.top)
+    const p = s.part(e.clientX - box.left, e.clientY - box.top)
+    if (p) tap(p)
+    else setPicked(null)
   }
 
   return (
@@ -192,18 +160,14 @@ export default function ZoomExplorer() {
         </p>
       </header>
 
-      {flat ? (
-        <p className="zm-flat">This browser cannot draw in 3D. Every stop and its parts are listed below.</p>
-      ) : (
         <div className="zm-stage" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => (drag.current = null)}>
           <canvas ref={canvas} className="zm-canvas" role="img" aria-label={`${now.title}. ${now.says}`} />
           {names.map((s) => (
-            <span key={s.id} className="zm-name" data-door={s.id === now.door || undefined} data-on={s.id === picked || undefined} style={{ transform: `translate(${s.x}px, ${s.y}px) translate(-50%, -50%)` }} aria-hidden="true">
+            <span key={s.id} className="zm-name" data-door={s.id === now.door || undefined} data-on={s.id === picked || undefined} data-role={now.parts.find((p) => p.id === s.id)!.role} style={{ transform: `translate(${s.x}px, ${s.y}px) translate(-50%, -50%)` }} aria-hidden="true">
               {name(s.id)}
             </span>
           ))}
         </div>
-      )}
 
       <div className="zm-bar">
         <button type="button" className="fig-btn" aria-label={tour ? 'Pause the tour' : 'Play the tour'} onClick={() => { setTouched(true); if (!tour && stop === STOPS.length - 1) go(0); setTour(!tour) }}>
@@ -215,11 +179,11 @@ export default function ZoomExplorer() {
         </button>
         {apart && (
           <label className="zm-apart">
-            Take apart
+            Open it
             <input type="range" min={0} max={1} step={0.01} value={open} onChange={(e) => { own(); setOpen(Number(e.target.value)) }} />
           </label>
         )}
-        {!flat && <button type="button" className="fig-btn zm-turn" aria-label="Back to the first view" onClick={() => { own(); scene.current?.straight() }}><RotateCcw size={18} strokeWidth={1.5} /></button>}
+        {stop < TURNABLE && <button type="button" className="fig-btn zm-turn" aria-label="Back to the first view" onClick={() => { own(); scene.current?.straight() }}><RotateCcw size={18} strokeWidth={1.5} /></button>}
       </div>
 
       <ol className="zm-stops" aria-label="Stops" ref={bar}>
@@ -267,7 +231,7 @@ export default function ZoomExplorer() {
         )}
       </ul>
 
-      <details className="zm-parts" open={flat || undefined}>
+      <details className="zm-parts">
         <summary>All parts of this stop</summary>
         <ul>
           {now.parts.filter((p) => !p.quiet).map((p) => (

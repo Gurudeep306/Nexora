@@ -1,17 +1,13 @@
-/* The zoom from a laptop to a transistor. Colours are the five parts of a computer; scene.ts reads the --zm-* names. */
+/* The zoom from a laptop to a transistor. Colours are the five parts of a computer; the pictures come from film.ts. */
 .zm {
-  --zm-mute: color-mix(in oklab, var(--text) 42%, var(--surface-2));
-  --zm-fitting: oklch(0.34 0.012 265);
-  --zm-input: color-mix(in oklab, var(--hue-amber-9) 58%, var(--zm-mute));
-  --zm-output: color-mix(in oklab, var(--hue-pink-9) 58%, var(--zm-mute));
-  --zm-memory: color-mix(in oklab, var(--hue-blue-9) 58%, var(--zm-mute));
-  --zm-control: color-mix(in oklab, var(--hue-violet-9) 58%, var(--zm-mute));
-  --zm-arithmetic: color-mix(in oklab, var(--hue-jade-9) 58%, var(--zm-mute));
-  --zm-other: color-mix(in oklab, var(--text) 26%, var(--surface-2));
-  --zm-paper: var(--surface-2);
-  --zm-ink: var(--text);
+  --zm-input: #e2b04a;
+  --zm-output: #e06aa8;
+  --zm-memory: #4aa3ff;
+  --zm-control: #9b8cf0;
+  --zm-arithmetic: #45c08a;
+  --zm-other: #8b9099;
   --zm-off: color-mix(in oklab, var(--text) 16%, var(--surface-2));
-  --zm-on: var(--hue-orange-9);
+  --zm-on: #3aa0ff;
   container-type: inline-size;
   margin: 2.25em auto 2em;
   color: var(--text);
@@ -22,17 +18,22 @@
 .zm-size { margin: 0; font-size: var(--t-sm); color: var(--text-2); }
 .zm-size strong { color: var(--text); font-variant-numeric: tabular-nums; }
 .zm-size span { margin-left: 6px; }
-.zm-stage { position: relative; height: clamp(300px, 56cqw, 580px); overflow: hidden; border-radius: var(--r-md); background: var(--surface-2); cursor: grab; touch-action: pan-y; user-select: none; }
+.zm-stage { position: relative; aspect-ratio: 3 / 2; max-height: 720px; overflow: hidden; border-radius: var(--r-md); background: #15171b; cursor: grab; touch-action: pan-y; user-select: none; }
 .zm-stage:active { cursor: grabbing; }
 .zm-canvas { display: block; width: 100%; height: 100%; }
 .zm-name {
   position: absolute; left: 0; top: 0; padding: 2px 8px; border-radius: var(--r-xs);
-  background: color-mix(in oklab, var(--surface-1) 88%, transparent); color: var(--text);
+  background: rgb(12 14 18 / 0.78); color: #f3f4f6;
   font: 500 12px/1.5 var(--font-ui); white-space: nowrap; pointer-events: none;
 }
-.zm-name[data-door] { background: var(--primary); color: var(--on-primary); }
+.zm-name[data-role]:not([data-door])::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--dot, #8b9099); }
+.zm-name[data-role='input'] { --dot: #e2b04a; }
+.zm-name[data-role='output'] { --dot: #e06aa8; }
+.zm-name[data-role='memory'] { --dot: #4aa3ff; }
+.zm-name[data-role='control'] { --dot: #9b8cf0; }
+.zm-name[data-role='arithmetic'] { --dot: #45c08a; }
+.zm-name[data-door] { background: #f6f7f8; color: #111317; }
 .zm-name[data-on] { box-shadow: 0 0 0 2px var(--zm-on); }
-.zm-flat { padding: 16px; border-radius: var(--r-md); background: var(--surface-2); }
 .zm-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
 .zm-btn {
   display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border: 0; border-radius: var(--r-sm);
@@ -79,7 +80,7 @@
 .zm-parts button { padding: 0; border: 0; background: transparent; color: var(--link); font: 600 1em var(--font-ui); cursor: pointer; }
 @media (pointer: coarse) { .zm-btn, .zm-bit, .zm-sum input { min-height: 44px; } }
 @container (max-width: 560px) {
-  .zm-stage { height: 340px; }
+  .zm-stage { aspect-ratio: 1.12; }
   .zm-name { font-size: 11px; padding: 1px 6px; }
   .zm .zm-says { min-height: 7.5em; }
   .zm-door { display: none; }

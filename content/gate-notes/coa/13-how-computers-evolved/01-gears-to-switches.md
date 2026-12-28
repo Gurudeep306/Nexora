@@ -82,6 +82,13 @@ A gear can do it, a relay can do it, a valve can do it. The whole history of com
 - On and off are only **two** states, so numbers are written in base 2. Two states are easy to tell apart.
 - The output of one switch can be the input of the next. That is all it takes to build an adder.
 
+First the thing itself. This is a relay of a telephone exchange, the kind of part the first automatic computers were made of:
+
+:::lab{lab="relay-parts"}
+:::
+
+And this is what it does in a circuit, beside a valve:
+
 :::machine{#fig-switch spec="coa-13-switch" depth="quick"}
 :::
 

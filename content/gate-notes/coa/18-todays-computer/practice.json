@@ -1,0 +1,174 @@
+[
+  {
+    "id": "nx-coa-18-01-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which order goes from the outside to the inside?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Package, board, chip, core"
+      },
+      {
+        "l": "B",
+        "t": "Board, package, chip, core"
+      },
+      {
+        "l": "C",
+        "t": "Board, chip, package, core"
+      },
+      {
+        "l": "D",
+        "t": "Package, chip, board, core"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The board carries the package.",
+      "The package houses the chip.",
+      "A chip holds several cores."
+    ],
+    "concept": "Each level is a part of the one above it.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The package is soldered on the board, not the other way round."
+      },
+      {
+        "answer": "C",
+        "why": "The package is the housing of the chip."
+      }
+    ],
+    "blocks": [
+      "build-up"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-18-01-q02",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of these are true for a laptop of today?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The battery takes more room than the main board."
+      },
+      {
+        "l": "B",
+        "t": "Most of the area of a CPU core is made of adders."
+      },
+      {
+        "l": "C",
+        "t": "Main memory can sit in the same package as the processor chip."
+      },
+      {
+        "l": "D",
+        "t": "Files are kept in the caches of the chip."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A: the battery is the largest part under the keyboard.",
+      "B is false: most of a core finds work, guesses and remembers.",
+      "C: short wires save energy.",
+      "D is false: files are in the flash storage; a cache is empty without power."
+    ],
+    "concept": "What takes room is not what calculates.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Look at the core once more: the adders are a small block."
+      },
+      {
+        "answer": "D",
+        "why": "Caches forget when the power is off."
+      }
+    ],
+    "blocks": [
+      "build-up"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-18-01-q03",
+    "type": "NAT",
+    "marks": 1,
+    "text": "The adder of the zoom gets 25 and 17. How many of its 64 columns give a 1 as their **sum** bit?",
+    "answer": 3,
+    "solution": [
+      "25 + 17 = 42.",
+      "42 = 32 + 8 + 2, which is 101010 in binary: three ones."
+    ],
+    "concept": "The columns show the sum in binary.",
+    "common_wrong": [
+      {
+        "answer": "5",
+        "why": "These are the ones of the two inputs: 11001 has three and 10001 has two."
+      },
+      {
+        "answer": "2",
+        "why": "There is a 1 at 32, at 8 and at 2."
+      }
+    ],
+    "blocks": [
+      "build-up"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-18-01-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "One bit of the adder is made of 9 NAND gates, and each gate of 4 transistors. How many transistors does the adder for 64 bits have?",
+    "answer": 2304,
+    "solution": [
+      "One bit: 9 × 4 = 36.",
+      "64 bits: 64 × 36 = 2304."
+    ],
+    "concept": "Each level multiplies the parts of the level below.",
+    "common_wrong": [
+      {
+        "answer": "576",
+        "why": "That is the number of gates: 64 × 9."
+      },
+      {
+        "answer": "36",
+        "why": "That is one bit only."
+      }
+    ],
+    "blocks": [
+      "build-up"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-18-01-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A chip has 16 billion transistors on 120 mm². How many **million** transistors are there on 3 mm² of it, if they are spread evenly?",
+    "answer": 400,
+    "solution": [
+      "On 1 mm²: 16,000 million / 120 = 133.3 million.",
+      "On 3 mm²: 3 × 133.3 = 400 million."
+    ],
+    "concept": "Density = number / area.",
+    "common_wrong": [
+      {
+        "answer": "133",
+        "why": "That is for 1 mm²."
+      },
+      {
+        "answer": "44",
+        "why": "The area was divided instead of multiplied by 3."
+      }
+    ],
+    "blocks": [
+      "ex-density"
+    ],
+    "source": "nexora"
+  }
+]

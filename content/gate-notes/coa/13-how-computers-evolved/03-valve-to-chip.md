@@ -59,6 +59,13 @@ Build the way out yourself:
 3. **Put thousands of them on boards.** *Fails:* each has three legs, and each leg must be joined by hand. Now the **joints** fail.
 4. **Make the transistors and their wires in one go, in one piece.** Jack Kilby showed it in 1958, and Robert Noyce found in 1959 how to do it so that it could be made in masses. That is the **chip**.
 
+Here they are side by side:
+
+:::lab{lab="three-switches"}
+:::
+
+And their sizes on one line, from the valve down to a transistor of today:
+
 :::machine{#fig-size spec="coa-13-size" depth="quick"}
 :::
 

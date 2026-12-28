@@ -22,6 +22,8 @@ export const LABS = {
   'carry-wheels': lazy(() => import('@/motion/computer/beyond/wheels/CarryWheels')),
   'core-plane': lazy(() => import('@/motion/computer/beyond/cores/CorePlane')),
   'first-program': lazy(() => import('@/motion/computer/beyond/baby/FirstProgram')),
+  'relay-parts': lazy(() => import('@/motion/computer/beyond/photo/PhotoParts').then((m) => ({ default: m.RelayParts }))),
+  'three-switches': lazy(() => import('@/motion/computer/beyond/photo/PhotoParts').then((m) => ({ default: m.ThreeSwitches }))),
   'laptop-zoom': lazy(() => import('@/motion/computer/beyond/zoom/ZoomExplorer')),
 } as const
 

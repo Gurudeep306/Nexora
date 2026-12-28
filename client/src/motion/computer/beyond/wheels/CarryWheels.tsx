@@ -10,11 +10,30 @@ import { usePrefersReduced } from '../../../MotionStage.tsx'
 import './wheels.css'
 
 const NAMES = ['ones', 'tens', 'hundreds']
-const DIGITS = Array.from({ length: 10 }, (_, d) => d)
 const places = (total: number) => NAMES.map((_, k) => Math.floor(total / 10 ** k))
-const point = (deg: number, r: number) => `${(50 + r * Math.sin((deg * Math.PI) / 180)).toFixed(2)} ${(50 - r * Math.cos((deg * Math.PI) / 180)).toFixed(2)}`
-/** Ten teeth, one between every two digits. */
-const RIM = `M${DIGITS.map((d) => [[8, 41], [13, 47], [23, 47], [28, 41]].map(([a, r]) => point(d * 36 + a, r)).join('L')).join('L')}Z`
+/** Pictures made beforehand (scripts/coa/parts/models_old.py): the machine, and one wheel in all its places, four for each digit. */
+const HOME = '/coa/old/'
+const STEP = 4
+
+/** One wheel. It shows the picture of where it is, and runs through those between when it is turned. */
+function Wheel({ place, wait }: { place: number; wait: number }) {
+  const el = useRef<HTMLSpanElement>(null)
+  const at = useRef(place * STEP)
+  useEffect(() => {
+    const show = (n: number) => {
+      const k = ((n % (10 * STEP)) + 10 * STEP) % (10 * STEP)
+      el.current!.style.backgroundPosition = `${(Math.floor(k / STEP) / 9) * 100}% ${((k % STEP) / (STEP - 1)) * 100}%`
+    }
+    const to = place * STEP
+    // Only a turn by one place is played; a new number is simply there.
+    if (to - at.current !== STEP || matchMedia('(prefers-reduced-motion: reduce)').matches) { at.current = to; show(to); return }
+    let id = 0
+    const next = () => { at.current += 1; show(at.current); if (at.current < to) id = window.setTimeout(next, 70) }
+    id = window.setTimeout(next, wait)
+    return () => clearTimeout(id)
+  }, [place, wait])
+  return <span ref={el} className="cw-face" style={{ backgroundImage: `url(${HOME}wheel-places.webp)` }} aria-hidden="true" />
+}
 
 export default function CarryWheels() {
   const [total, setTotal] = useState(25)
@@ -72,20 +91,12 @@ export default function CarryWheels() {
   const by = (f: () => void) => () => { played.current = true; setAdding(null); f() }
   return (
     <section className="cw" ref={root} aria-label="Three number wheels that carry">
-      <div className="cw-row">
+      <div className="cw-row" style={{ backgroundImage: `url(${HOME}wheels.webp)` }}>
         {[2, 1, 0].map((k) => {
           const place = places(total)[k]
           return (
             <button key={k} type="button" className="cw-wheel" data-carried={carried.includes(k) || undefined} onClick={by(() => turn(k, total))}>
-              <svg viewBox="0 0 100 100" aria-hidden="true">
-                <g style={{ transform: `rotate(${place * -36}deg)`, transitionDelay: carried.includes(k) ? '.22s' : undefined }}>
-                  <path className="cw-rim" d={RIM} />
-                  {DIGITS.map((d) => <text key={d} data-top={d === place % 10 || undefined} x="50" y="19.5" transform={`rotate(${d * 36} 50 50)`}>{d}</text>)}
-                  <path className="cw-pin" d={`M${point(342 - 5, 28)}L${point(342, 22)}L${point(342 + 5, 28)}Z`} />
-                </g>
-                <circle className="cw-hub" cx="50" cy="50" r="7" />
-                <rect className="cw-window" x="41" y="7.5" width="18" height="17" rx="3" />
-              </svg>
+              <Wheel place={place} wait={carried.includes(k) ? 220 : 0} />
               <span>{NAMES[k]}<span className="sr-only">: {place % 10}. Turn this wheel one place</span></span>
             </button>
           )

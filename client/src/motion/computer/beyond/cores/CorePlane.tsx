@@ -6,6 +6,9 @@ import { useEffect, useState } from 'react'
 import { readCore } from '../rules/memory.ts'
 import './cores.css'
 
+/** Pictures of one real-looking plane (scripts/coa/parts/models_old.py): all of it, and the light of each wire alone. */
+const PICTURE = '/coa/old/rings'
+
 type Bit = 0 | 1
 type Job = 'read' | '1' | '0'
 const START: Bit[][] = [[1, 0, 1, 1], [0, 1, 0, 0], [1, 1, 0, 1], [0, 0, 1, 0]]
@@ -55,20 +58,18 @@ export default function CorePlane() {
         <label><input type="checkbox" checked={back} onChange={(e) => setBack(e.target.checked)} /> Write back after a read</label>
       </div>
       <div className="cp-plane">
-        {plane.flatMap((r, i) => r.map((v, j) => {
-          const [onRow, onCol] = [live?.row === i, live?.col === j]
-          return (
-            <button key={`${i}${j}`} type="button" data-row={onRow || undefined} data-col={onCol || undefined} data-hit={(onRow && onCol) || undefined} data-v={v} onClick={() => pick(i, j)} aria-label={`Ring in row ${i + 1}, column ${j + 1}, holds ${v}`}>
-              <svg viewBox="0 0 80 80" aria-hidden="true">
-                <path className="cp-wire cp-r" d="M0 40H80" />
-                <path className="cp-wire cp-c" d="M40 0V80" />
-                <ellipse cx="40" cy="40" rx="21" ry="13" transform="rotate(-45 40 40)" />
-                <path className="cp-turn" d={v ? 'M24 23 L34 21 L30 30' : 'M56 57 L46 59 L50 50'} />
-                <text x="66" y="70">{v}</text>
-              </svg>
-            </button>
-          )
-        }))}
+        <img src={`${PICTURE}.webp`} width={1200} height={1110} alt="" />
+        {[0, 1, 2, 3].flatMap((i) => ['row', 'col'].map((way) => (
+          <img key={way + i} className="cp-light" src={`${PICTURE}-${way}-${i}.webp`} alt="" data-on={live?.[way as 'row' | 'col'] === i || undefined} />
+        )))}
+        {plane.flatMap((r, i) => r.map((v, j) => (
+          <button key={`${i}${j}`} type="button" style={{ left: `${24.77 + j * 16.82}%`, top: `${25.05 + i * 16.62}%` }} data-hit={(live?.row === i && live.col === j) || undefined} data-v={v} onClick={() => pick(i, j)} aria-label={`Ring in row ${i + 1}, column ${j + 1}, holds ${v}`}>
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <path className="cp-turn" d={v ? 'M17 47 A25 25 0 0 1 40 17 M33 12 L41 17 L35 24' : 'M40 17 A25 25 0 0 0 17 47 M11 40 L17 48 L24 42'} />
+            </svg>
+            <span>{v}</span>
+          </button>
+        )))}
       </div>
       <p className="cp-says" aria-live="polite">{said}</p>
       <p className="cp-word">
