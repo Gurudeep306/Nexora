@@ -1,0 +1,14 @@
+{
+ "kind": "computer",
+ "view": "cpu/keys",
+ "title": "A number pad",
+ "hint": "Nine keys. Count the wires.",
+ "data": {
+  "rows": [
+   "789",
+   "456",
+   "123"
+  ],
+  "key": "6"
+ }
+}

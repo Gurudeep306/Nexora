@@ -4,6 +4,7 @@
 */
 import { view, type Input, type Views } from '../../compiler/view.ts'
 import { grow, who, word } from '../cpu/meet.ts'
+import { glyph, keys, pixel, press } from '../cpu/press.ts'
 import { loop, trace } from '../cpu/runs.ts'
 import { gap, lengths, line, link, passes, walk } from '../cpu/tools.ts'
 import { NARROW, ROWS, SHOWN, WIDE } from '../boards/computer.ts'
@@ -303,6 +304,11 @@ export const views: Views = {
   /** A program with missing operands: it is run with what the reader puts in. A pointer over an array of 4-byte numbers. */
   gap,
   walk,
+  /** One key press: the wires under the keys, the whole way, a letter as eight bytes, the address of a dot. */
+  keys,
+  press,
+  glyph,
+  pixel,
   /** The run of a whole program, one instruction a step. */
   program: view<Data>({
     controls: (d) => [programs(d)],

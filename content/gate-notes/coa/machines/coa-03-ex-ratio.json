@@ -1,0 +1,137 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "Everything as a ratio",
+ "hint": "Would 1.2 · 0.75 make sense? The clock would be slower.",
+ "data": {
+  "steps": [
+   {
+    "title": "20 % more cycles",
+    "why": "Call the old value 1. Then the new one is 1.2.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "",
+       "old",
+       "new"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "cycles",
+         "1",
+         "1.2"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "time",
+         "",
+         ""
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "clock",
+         "",
+         ""
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "25 % less time",
+    "why": "What is left is 0.75, not 0.25.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "",
+       "old",
+       "new"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "cycles",
+         "1",
+         "1.2"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "time",
+         "1",
+         "0.75"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "clock",
+         "",
+         ""
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Clock = cycles ÷ time",
+    "why": "More cycles in less time need a faster clock: 1.2 ÷ 0.75 = 1.6.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "",
+       "old",
+       "new"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "cycles",
+         "1",
+         "1.2"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "time",
+         "1",
+         "0.75"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "clock",
+         "1",
+         "1.6"
+        ],
+        "tone": "now"
+       }
+      ]
+     }
+    ],
+    "result": "1.6 times the clock"
+   }
+  ]
+ }
+}
