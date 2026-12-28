@@ -111,7 +111,7 @@
   The circuit board. Every board figure lies on one, in light and in dark mode, like a photograph: what stands on it takes its
   colours from here, not from the page. `.cs`: over a rendered picture (panels/bench.ts), which has the parts and the copper already.
 */
-.nt .cb {
+.nt .cb, .cu-desk {
   --fig-paper: #141b20; --fig-ink: #f3f6f7; --fig-line: #c9d2d6; --fig-quiet: #a9714f; --fig-faint: #4b5960; --fig-wash: #1c262c;
   --fig-accent: #ffc53d; --fig-on-ink: #14181a; --text-2: #b4c0c5; --err: #ff6b6b;
   --cu-control: #26282b; --cu-control-edge: #e5963b; --cu-register: #26282b; --cu-register-edge: #6aa5ee; --cu-alu: #26282b; --cu-alu-edge: #a48bdc;
@@ -184,3 +184,54 @@
 .cu-photo-edge[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.5px; }
 .cu-photo-edge[data-tone='seen'], .cu-photo-edge[data-tone='done'] { stroke: var(--fig-line); stroke-width: 1.5px; }
 .cu-photo-edge[data-tone='bad'] { stroke: var(--err); stroke-width: 2.5px; }
+
+/*
+  The desk: the surface under every figure of the course. Bits, words and stages are small keys and displays set
+  into it, lit from above, so that a table of bits and a photographed board look like parts of one machine.
+*/
+.cu-desk {
+  --fig-index: #93a3aa;
+  --nt-app: #3a2230; --nt-app-edge: #dc6f9c; --nt-transport: #2b2740; --nt-transport-edge: #a48bdc; --nt-network: #1c2c40; --nt-network-edge: #6aa5ee;
+  --nt-link: #17332a; --nt-link-edge: #3fae7f; --nt-physical: #39290f; --nt-physical-edge: #e5963b;
+  position: relative; padding: 24px 26px; border-radius: 12px; color: #f3f6f7; color-scheme: dark;
+  background: radial-gradient(120% 90% at 50% -10%, #222d34, #141b20 72%); /* ink-allow gradient: light falling on a real desk, part of the picture */
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), inset 0 0 0 1px rgb(255 255 255 / 0.035), 0 1px 2px rgb(0 0 0 / 0.22), 0 10px 24px -14px rgb(0 0 0 / 0.5);
+}
+.nt-key-a { stop-color: #2f3b43; }
+.nt-key-b { stop-color: #202a30; }
+.nt-lit-a { stop-color: #ffd977; }
+.nt-lit-b { stop-color: #f3ae1f; }
+.cu-desk .nt-cell, .cu-desk .nt-cell:not([data-tone]) { fill: var(--nt-key); stroke: #42515a; stroke-width: 1px; }
+.cu-desk .nt-cell[data-tone='now'] { fill: var(--nt-lit); stroke: #ffe3a0; }
+.cu-desk .nt-cell[data-tone='seen'] { fill: #3d4c55; stroke: #64767f; }
+.cu-desk .nt-cell[data-tone='done'] { fill: #c9d2d6; stroke: #f3f6f7; }
+.cu-desk .nt-cell[data-tone='bad'] { fill: var(--err); stroke: #ffb3b3; }
+.cu-desk .nt-cell[data-tone='gone'] { fill: none; stroke: var(--fig-faint); }
+.cu-desk .cu-cell { fill: #0e1519; stroke: #35434b; }
+.cu-desk .cu-cell[data-tone='now'] { stroke: #ffc53d; }
+.cu-desk .cu-cell[data-tone='seen'] { stroke: #3fae7f; }
+.cu-desk .cu-cell[data-tone='done'] { stroke: #aebbc1; }
+.cu-desk .cu-cell[data-tone='bad'] { stroke: var(--err); }
+.cu-desk .cu-cell[data-tone='gone'] { fill: none; stroke: var(--fig-faint); }
+.cu-desk .nt-state-box, .cu-desk .cp.cu-part, .cu-desk .cp.cu-part[data-layer] { fill: var(--nt-key); stroke: #4d5d66; }
+.cu-desk .nt-state-box[data-tone='seen'], .cu-desk .cp.cu-part:is([data-tone='seen'], [data-tone='done']) { stroke: #c9d2d6; }
+.cu-desk .nt-state-box[data-tone='now'] { fill: #3a2f14; stroke: var(--fig-accent); }
+.cu-desk .cp.cu-part[data-tone='now'] { stroke: var(--fig-accent); }
+.cu-desk .cp.cu-part[data-tone='bad'] { stroke: var(--err); }
+.cu-desk .cp.cu-part[data-tone='gone'] { fill: none; stroke: var(--fig-faint); }
+.cu-desk .nt-bar { fill: var(--nt-key); stroke: #4d5d66; stroke-width: 1px; }
+.cu-desk .nt-bar[data-tone='now'] { fill: var(--nt-lit); stroke: #ffe3a0; }
+.cu-desk .nt-bar[data-tone='done'] { fill: #c9d2d6; stroke: #f3f6f7; }
+.cu-desk .nt-bar[data-tone='bad'] { fill: var(--err); }
+.cu-desk .nt-bar[data-tone='seen'] { fill: none; stroke: var(--fig-line); }
+.cu-desk .nt-bar[data-tone='gone'] { fill: none; stroke: var(--fig-quiet); }
+.cu-desk .cu-stage[data-layer='control'] { fill: #3b2a12; }
+.cu-desk .cu-stage[data-layer='register'] { fill: #1c2e45; }
+.cu-desk .cu-stage[data-layer='alu'] { fill: #2f2946; }
+.cu-desk .cu-stage[data-layer='memory'] { fill: #17362b; }
+.cu-desk .cu-stage[data-layer='io'] { fill: #3d2331; }
+.cu-desk .cu-stage:is([data-tone='bad'], [data-tone='gone']) { fill: none; }
+.cu-desk .cu-now { fill: rgb(255 255 255 / 0.05); }
+/* a picture of a board has its own ground: only a thin rim of the desk is left round it */
+.cu-desk:has(.cu-shot) { padding: 12px; }
+@media (max-width: 640px) { .cu-desk, .cu-desk:has(.cu-shot) { padding: 14px 10px; margin-inline: -8px; } }

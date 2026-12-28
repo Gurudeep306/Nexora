@@ -7,7 +7,7 @@
 */
 import katex from 'katex'
 import 'katex/dist/katex.min.css'
-import { useContext, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
+import { createContext, useContext, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
 import { useBox } from '../automata/MachineStage.tsx'
 import { SetInput } from '../compiler/setInput.ts'
 import type { FigureStage } from '../Figure.tsx'
@@ -15,7 +15,7 @@ import { usePrefersReduced } from '../MotionStage.tsx'
 import { change, still, type Change, type Pose } from './between.ts'
 import { Machine } from './Machine.tsx'
 import type { Item } from './panels/item.ts'
-import { layoutNet } from './panels/index.ts'
+import { layoutNet, spread } from './panels/index.ts'
 import type { Panel } from './picture.ts'
 import './network.css'
 
@@ -26,8 +26,14 @@ type Tex = Extract<Item, { k: 'tex' }>
 const about = (p: Pose) => (p.spin ? `rotate(${p.spin.map((v) => v.toFixed(2)).join(' ')}) ` : '')
 const at = (p: Pose, turn?: number) => `${about(p)}translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})${turn ? ` rotate(${turn})` : ''}`
 
+/** What a course adds to the stage: a class for its surface, and how much a small picture may grow where there is room. */
+export const Desk = createContext<{ cls: string; grow: number }>({ cls: '', grow: 1 })
+/** A picture is not made larger than this many px in height. */
+const TALL = 470
+
 export function NetStage({ panels, stage }: { panels: Panel[][]; stage: FigureStage }) {
   const [box, width] = useBox<HTMLDivElement>()
+  const { cls, grow } = useContext(Desk)
   // Several figures stand on one page: their clips and patterns must not share a name.
   const mine = useId().replace(/[^\w-]/g, '')
   const reduced = usePrefersReduced()
@@ -35,8 +41,13 @@ export function NetStage({ panels, stage }: { panels: Panel[][]; stage: FigureSt
     if (!width) return null
     // A picture that wants a little more than there is gets it, and is shown smaller.
     const first = layoutNet(panels, width)
-    return first.over > 1.005 ? layoutNet(panels, Math.ceil(width * first.over)) : first
-  }, [panels, width])
+    if (first.over > 1.005) return layoutNet(panels, Math.ceil(width * first.over))
+    // A small picture on a wide stage is laid out narrower and shown larger.
+    const by = Math.min(grow, width / (spread(first) + 24), TALL / first.h)
+    if (by < 1.08) return first
+    const larger = layoutNet(panels, Math.floor(width / by))
+    return larger.over > 1.005 || larger.cut.length > first.cut.length || larger.h * by > TALL ? first : larger
+  }, [panels, width, grow])
   const step = Math.max(0, Math.min(panels.length - 1, stage.step))
 
   const [was, setWas] = useState<{ step: number; lay: typeof lay; move: Change | null }>({ step, lay, move: null })
@@ -110,20 +121,27 @@ export function NetStage({ panels, stage }: { panels: Panel[][]; stage: FigureSt
     if (el) nodes.current.set(id, el)
     else nodes.current.delete(id)
   }
-  const k = lay && width ? Math.min(1, width / lay.w) : 1
+  const k = lay && width ? width / lay.w : 1
   // A picture with a handle to pull is a group: inside an image nothing could be reached.
   const handles = useMemo(() => lay?.steps.some((its) => its.some((it) => (it.k === 'point' && it.drag) || it.k === 'tap')), [lay])
   const tex = items.filter((it): it is Tex => it.k === 'tex')
   return (
-    <div className="nt" ref={box}>
+    <div className={cls ? `nt ${cls}` : 'nt'}>
+      <div ref={box}>
       {lay && (
         <div className="nt-in" style={{ height: lay.h * k }}>
-          <div style={{ width: lay.w, height: lay.h, transform: k < 1 ? `scale(${k})` : undefined, transformOrigin: '0 0' }}>
-            <svg className="nt-svg" width={lay.w} height={lay.h} viewBox={`0 0 ${lay.w} ${lay.h}`} role={handles ? 'group' : 'img'} aria-label={stage.label} style={{ '--nt-hatch': `url(#nt-hatch-${mine})` } as CSSProperties}>
+          <div style={{ width: lay.w, height: lay.h, transform: Math.abs(k - 1) > 0.002 ? `scale(${k})` : undefined, transformOrigin: '0 0' }}>
+            <svg className="nt-svg" width={lay.w} height={lay.h} viewBox={`0 0 ${lay.w} ${lay.h}`} role={handles ? 'group' : 'img'} aria-label={stage.label} style={{ '--nt-hatch': `url(#nt-hatch-${mine})`, '--nt-key': `url(#nt-key-${mine})`, '--nt-lit': `url(#nt-lit-${mine})` } as CSSProperties}>
               <defs>
                 <pattern id={`nt-hatch-${mine}`} width={6} height={6} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                   <path className="nt-hatch-line" d="M0 0V6" />
                 </pattern>
+                {cls && ['key', 'lit'].map((g) => (
+                  <linearGradient key={g} id={`nt-${g}-${mine}`} x1={0} y1={0} x2={0} y2={1}>
+                    <stop className={`nt-${g}-a`} offset={0} />
+                    <stop className={`nt-${g}-b`} offset={1} />
+                  </linearGradient>
+                ))}
                 {items.map((it) =>
                   it.k === 'window' ? (
                     <clipPath key={it.id} id={clipId(mine, it.id)}>
@@ -151,6 +169,7 @@ export function NetStage({ panels, stage }: { panels: Panel[][]; stage: FigureSt
           </div>
         </div>
       )}
+      </div>
     </div>
   )
 }
