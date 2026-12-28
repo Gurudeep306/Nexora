@@ -1,0 +1,37 @@
+{
+ "kind": "computer",
+ "view": "control/list",
+ "title": "Two lists that save PC",
+ "hint": "Only the last line differs. Where does the new address come from?",
+ "wide": true,
+ "data": {
+  "regs": {
+   "PC": "903",
+   "SP": "41",
+   "IR": "600",
+   "MAR": "",
+   "MDR": ""
+  },
+  "mem": {
+   "40": ""
+  },
+  "tries": [
+   {
+    "name": "List 1",
+    "lines": [
+     "SP<-SP-1; MDR<-PC",
+     "MAR<-SP",
+     "M[MAR]<-MDR; PC<-IR"
+    ]
+   },
+   {
+    "name": "List 2",
+    "lines": [
+     "SP<-SP-1; MDR<-PC",
+     "MAR<-SP",
+     "M[MAR]<-MDR; PC<-8"
+    ]
+   }
+  ]
+ }
+}

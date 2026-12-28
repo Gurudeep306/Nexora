@@ -1699,7 +1699,7 @@
           "reason": "Immediate cannot hold a pointer target (that is indirect), and a constant needs no address calculation, so S–4 is wrong."
         }
       ],
-      "shortcut": "Variable offset (index register) ⇒ array; constant offset (displacement) ⇒ record field; address stored in memory ⇒ pointer; value in the instruction ⇒ constant. Only (B) has P–4 and Q–2 together.",
+      "shortcut": "Sure pairs: immediate – constant (P–4), indirect – pointer (Q–2). Only **B** has both.\n\n- **Works when:** the first two pairs already decide, as here.\n- **Fails when:** two options share these pairs. Then ask for “base with index”: the element of an array.",
       "pitfalls": [
         "Confusing \"base with index\" and \"base with displacement\": the index is a run-time register (array subscript), the displacement is a compile-time constant (field offset).",
         "Matching indirect with a record because records are \"accessed through a base\"."
@@ -1797,7 +1797,7 @@
           "reason": "Two LOADs, a register–register ADD and a STORE: the only sequence that respects the load-store rule and computes Z = X + Y."
         }
       ],
-      "shortcut": "In a load-store ISA every ADD must look like `ADD Rd, Rs, Rt`. Only (D) has such an ADD.",
+      "shortcut": "Cross out every option whose `ADD` names X, Y or Z. That removes A, B and C at once. **D** is left: two LOADs, ADD on registers, one STORE.\n\n- **Works when:** the question names a load-store machine.\n- **Fails when:** arithmetic may read memory: then C would be legal too.",
       "pitfalls": [
         "Picking the shortest sequence (A) — that is a memory-memory architecture.",
         "Thinking one LOAD is enough (B): Y and Z are still memory operands of ADD."

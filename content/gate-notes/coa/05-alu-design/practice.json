@@ -1,0 +1,909 @@
+[
+ {
+  "id": "nx-coa-05-01-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A bit slice has $a = 1$, $b = 1$, carry in 1. The multiplexer takes AND for $S_1S_0 = 00$, OR for 01 and the sum bit of the adder for 10. What does the slice give out for 00, 01, 10, in this order?",
+  "options": [
+   {
+    "l": "A",
+    "t": "1, 1, 0"
+   },
+   {
+    "l": "B",
+    "t": "1, 1, 1"
+   },
+   {
+    "l": "C",
+    "t": "1, 0, 1"
+   },
+   {
+    "l": "D",
+    "t": "0, 1, 1"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "AND: $1 \\cdot 1 = 1$. OR: 1.",
+   "The adder gets three ones: $1 + 1 + 1 = 11$, so its sum bit is 1.",
+   "Out come 1, 1, 1."
+  ],
+  "concept": "Read the choosing wires, then follow one input back.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That forgets the carry in. $1 + 1$ alone would give the sum bit 0."
+   },
+   {
+    "answer": "D",
+    "why": "For AND both inputs are 1, so its answer is 1."
+   }
+  ],
+  "blocks": [
+   "fig-slice",
+   "trick-read"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-01-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A 64-bit ALU must offer 20 operations. All its slices get the same choosing wires. How many choosing wires does the ALU need at least?",
+  "answer": 5,
+  "solution": [
+   "4 wires make 16 patterns, too few. 5 wires make 32.",
+   "The same wires go to every slice, so the width does not count."
+  ],
+  "concept": "$\\lceil \\log_2 k \\rceil$ wires for $k$ operations.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "4 wires can only tell 16 operations apart."
+   },
+   {
+    "answer": 320,
+    "why": "The slices share their choosing wires."
+   }
+  ],
+  "blocks": [
+   "ex-wires",
+   "fig-slice"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-01-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "In an ALU the logic gates answer after 2 ns, the adder after 9 ns and the shifter after 6 ns. All start together. A multiplexer of 3 ns chooses one answer. The ALU stands between two registers that need 1 ns in all. What is the shortest clock cycle, in ns?",
+  "answer": 13,
+  "solution": [
+   "The slowest circuit is the adder: 9 ns.",
+   "Multiplexer and registers come one after the other: $9 + 3 + 1 = 13$ ns."
+  ],
+  "concept": "Side by side takes the largest time, one behind the other adds.",
+  "common_wrong": [
+   {
+    "answer": 21,
+    "why": "The three circuits work at the same time. Only the slowest counts."
+   },
+   {
+    "answer": 9,
+    "why": "The answer still has to pass the multiplexer and reach the register."
+   }
+  ],
+  "blocks": [
+   "ex-time",
+   "trap-all"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-01-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "An 8-bit adder gets A at its first input. Its second input bits are $y_i = b_i \\oplus K$. Its first carry is $K'$, the opposite of $K$. What does it calculate for $K = 0$ and for $K = 1$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$A + B$ and $A - B$"
+   },
+   {
+    "l": "B",
+    "t": "$A + B$ and $A - B - 1$"
+   },
+   {
+    "l": "C",
+    "t": "$A + B + 1$ and $A - B - 1$"
+   },
+   {
+    "l": "D",
+    "t": "$A + B + 1$ and $A - B$"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "$K = 0$: $Y = B$ and the first carry is 1. So $F = A + B + 1$.",
+   "$K = 1$: $Y = B' = -B - 1$ and the first carry is 0. So $F = A - B - 1$."
+  ],
+  "concept": "$F = A + Y + c$: find Y and c, then add.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That is the usual circuit, where the first carry is $K$ itself. Here it is its opposite."
+   }
+  ],
+  "blocks": [
+   "trick-try",
+   "ex-code"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-01-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "An adder calculates $F = A + Y + c$ and keeps 8 bits. Which choices make $F = A$ for every A?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$Y = 0000\\,0000$, $c = 0$"
+   },
+   {
+    "l": "B",
+    "t": "$Y = 0000\\,0000$, $c = 1$"
+   },
+   {
+    "l": "C",
+    "t": "$Y = 1111\\,1111$, $c = 1$"
+   },
+   {
+    "l": "D",
+    "t": "$Y = B'$, $c = 1$"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: nothing is added.",
+   "C: eight ones are $-1$, and the first carry adds 1 again.",
+   "B adds 1. D adds $B + B' + 1$ only if B stood at the first input, but here it gives $A - B$."
+  ],
+  "concept": "All ones and a carry cancel each other.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The first carry of 1 makes $A + 1$."
+   },
+   {
+    "answer": "D",
+    "why": "$A + B' + 1$ is $A - B$."
+   }
+  ],
+  "blocks": [
+   "ex-dec",
+   "fig-codes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-01-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In the unit with the code $S_1 S_0 c$ (00 takes B, 01 takes $B'$, 10 zeros, 11 ones) A = 0110 and B = 1011. The code is 010. Which number stands in the four result bits, read without a sign?",
+  "answer": 10,
+  "solution": [
+   "$S_1S_0 = 01$: $Y = B' = 0100$. The first carry is 0.",
+   "$0110 + 0100 + 0 = 1010$, and that is 10.",
+   "Check: $A - B - 1 = 6 - 11 - 1 = -6$, and $16 - 6 = 10$."
+  ],
+  "concept": "The code 010 is $A - B - 1$.",
+  "common_wrong": [
+   {
+    "answer": 11,
+    "why": "That is $A - B$. It would need the first carry 1."
+   },
+   {
+    "answer": 1,
+    "why": "That adds B itself: $6 + 11 = 17$, and 1 is kept. But 01 takes $B'$."
+   }
+  ],
+  "blocks": [
+   "fig-codes",
+   "trap-turn"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-02-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "An 8-bit ALU works out $\\text{A4} - \\text{37}$ as $A + B' + 1$. What is the result, and what is the last carry?",
+  "options": [
+   {
+    "l": "A",
+    "t": "6D, carry 1"
+   },
+   {
+    "l": "B",
+    "t": "6D, carry 0"
+   },
+   {
+    "l": "C",
+    "t": "6C, carry 1"
+   },
+   {
+    "l": "D",
+    "t": "DB, carry 0"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "$B' = \\text{C8}$, taking each digit from F.",
+   "$\\text{A4} + \\text{C8} + 1 = 1\\,\\text{6D}$.",
+   "6D is kept and the last carry is 1: nothing was borrowed, since $164 > 55$."
+  ],
+  "concept": "Take digits from F, add, add 1.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The last carry is 1 when A is large enough, so there was no borrow."
+   },
+   {
+    "answer": "C",
+    "why": "The 1 as first carry is missing."
+   }
+  ],
+  "blocks": [
+   "ex-hex",
+   "trick-hex"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-02-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A ripple adder with 16 full adders is turned into an adder and subtractor with one wire M. Each bit of B goes through one 2-input XOR gate with M. How many of these gates are needed, and how many wires of the adder are fed by M directly? Give the sum of the two numbers.",
+  "answer": 17,
+  "solution": [
+   "One XOR for each bit of B: 16.",
+   "M itself goes to the first carry: 1.",
+   "$16 + 1 = 17$."
+  ],
+  "concept": "M turns B round and is the first carry.",
+  "common_wrong": [
+   {
+    "answer": 16,
+    "why": "M is also the first carry. Without it the circuit would give $A - B - 1$."
+   },
+   {
+    "answer": 33,
+    "why": "A does not go through an XOR here. Only B is turned round."
+   }
+  ],
+  "blocks": [
+   "fig-row",
+   "ex-stuck"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-02-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "An 8-bit ALU adds 0101 1010 and 0100 0110. What are C and V?",
+  "options": [
+   {
+    "l": "A",
+    "t": "C = 0, V = 0"
+   },
+   {
+    "l": "B",
+    "t": "C = 0, V = 1"
+   },
+   {
+    "l": "C",
+    "t": "C = 1, V = 0"
+   },
+   {
+    "l": "D",
+    "t": "C = 1, V = 1"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "$0101\\,1010 + 0100\\,0110 = 1010\\,0000$. No carry leaves, so $C = 0$.",
+   "Both numbers have the sign 0, the result has 1. So $V = 1$.",
+   "In decimal: $90 + 70 = 160$, more than 127 but not more than 255."
+  ],
+  "concept": "C is about numbers without a sign, V about numbers with one.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "Nothing leaves the highest place: 160 fits into 8 bits."
+   },
+   {
+    "answer": "A",
+    "why": "$90 + 70 = 160$ is more than 127, so with a sign it does not fit."
+   }
+  ],
+  "blocks": [
+   "trick-signs",
+   "trap-v"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-02-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "All numbers have 8 bits and a sign. For which operations does the ALU set $V = 1$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$-60 - 60$"
+   },
+   {
+    "l": "B",
+    "t": "$70 + 60$"
+   },
+   {
+    "l": "C",
+    "t": "$-128 + 127$"
+   },
+   {
+    "l": "D",
+    "t": "$100 - (-28)$"
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "The range is $-128$ to 127.",
+   "A: $-60 - 60 = -120$ fits. B: $70 + 60 = 130$ does not.",
+   "C: $-128 + 127 = -1$ fits. D: $100 - (-28) = 128$ does not."
+  ],
+  "concept": "V is 1 exactly when the true result is out of range.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "$-120$ is still above $-128$."
+   },
+   {
+    "answer": "C",
+    "why": "Numbers with different signs can never overflow when they are added."
+   }
+  ],
+  "blocks": [
+   "fig-flags",
+   "trick-signs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-02-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "After $A - B$ the flags are Z = 0, C = 1, N = 0, V = 1. C is the last carry of $A + B' + 1$. Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Without a sign, $A > B$"
+   },
+   {
+    "l": "B",
+    "t": "Without a sign, $A < B$"
+   },
+   {
+    "l": "C",
+    "t": "With a sign, $A > B$"
+   },
+   {
+    "l": "D",
+    "t": "With a sign, $A < B$"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "Without a sign: $C = 1$ means nothing was borrowed, and $Z = 0$ means not equal. So $A > B$.",
+   "With a sign: $N \\oplus V = 1$, so $A < B$."
+  ],
+  "concept": "C without a sign, $N \\oplus V$ with one.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "N alone lies here, because $V = 1$ says that the difference did not fit."
+   },
+   {
+    "answer": "B",
+    "why": "$C = 1$ after a subtraction means that A was large enough."
+   }
+  ],
+  "blocks": [
+   "trick-compare",
+   "ex-flip"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-02-q06",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "An 8-bit ALU subtracts B = 0110 0100 from A = 1001 0000. Both are read with a sign. Which line is right?",
+  "options": [
+   {
+    "l": "A",
+    "t": "N = 0, V = 0, so A ≥ B"
+   },
+   {
+    "l": "B",
+    "t": "N = 1, V = 0, so A < B"
+   },
+   {
+    "l": "C",
+    "t": "N = 0, V = 1, so A < B"
+   },
+   {
+    "l": "D",
+    "t": "N = 1, V = 1, so A ≥ B"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "$A = -112$, $B = 100$. $B' + 1 = 1001\\,1100$.",
+   "$1001\\,0000 + 1001\\,1100 = 1\\,0010\\,1100$: $N = 0$, $C = 1$.",
+   "Two ones as signs give 0: $V = 1$. So $N \\oplus V = 1$, and $A < B$ is true."
+  ],
+  "concept": "When V is 1, the sign of the difference is wrong.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "N is 0, but the true difference $-212$ does not fit. V tells us so."
+   },
+   {
+    "answer": "D",
+    "why": "The highest bit of 0010 1100 is 0."
+   }
+  ],
+  "blocks": [
+   "fig-compare",
+   "ex-less"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-03-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In a 16-bit ripple carry adder every slice has $s = (a \\oplus b) \\oplus c$ and carry $= ab + (a \\oplus b)\\,c$. An XOR takes 4 ns, AND and OR take 2 ns each. After how many ns are all sum bits and the last carry right?",
+  "answer": 68,
+  "solution": [
+   "Last carry: $4 + 16 \\times 4 = 68$ ns.",
+   "Last sum bit: $4 + 15 \\times 4 + 4 = 68$ ns.",
+   "Both are ready after 68 ns."
+  ],
+  "concept": "The carry passes an AND and an OR in every slice.",
+  "common_wrong": [
+   {
+    "answer": 128,
+    "why": "That is 16 times the 8 ns of one full adder. But all the first XORs work at the same time."
+   },
+   {
+    "answer": 64,
+    "why": "The first XOR of the lowest slice is missing."
+   }
+  ],
+  "blocks": [
+   "fig-ripple",
+   "ex-ratio"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-03-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A full adder gives its carry after 12 ps and its sum after 20 ps, counted from its latest input. How long does a 32-bit ripple carry adder made of them take, in ps?",
+  "answer": 392,
+  "solution": [
+   "The carry walks through 31 full adders: $31 \\times 12 = 372$ ps.",
+   "The last one needs 20 ps for its sum: $372 + 20 = 392$ ps."
+  ],
+  "concept": "$(n-1)t_c + \\max(t_c, t_s)$",
+  "common_wrong": [
+   {
+    "answer": 384,
+    "why": "In the last full adder the sum is slower than the carry."
+   },
+   {
+    "answer": 640,
+    "why": "Only the last sum is waited for. The other slices only hand on their carry."
+   }
+  ],
+  "blocks": [
+   "trick-blocks",
+   "fig-ripple"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-03-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "With $g_i = a_i b_i$ and $p_i = a_i \\oplus b_i$, which one is the carry $c_3$ into place 3?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$g_3 + p_3 g_2 + p_3 p_2 g_1$"
+   },
+   {
+    "l": "B",
+    "t": "$g_2 + p_2 g_1 + p_1 g_0 + p_0 c_0$"
+   },
+   {
+    "l": "C",
+    "t": "$g_2 + g_1 + g_0 + p_2 p_1 p_0 c_0$"
+   },
+   {
+    "l": "D",
+    "t": "$g_2 + p_2 g_1 + p_2 p_1 g_0 + p_2 p_1 p_0 c_0$"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "$c_{i+1} = g_i + p_i c_i$, used three times.",
+   "$c_3 = g_2 + p_2 c_2 = g_2 + p_2 g_1 + p_2 p_1 g_0 + p_2 p_1 p_0 c_0$."
+  ],
+  "concept": "A carry is made somewhere below, and every place after it hands it on.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That is $c_4$'s pattern with place 3 in it. $c_3$ comes out of place 2."
+   },
+   {
+    "answer": "B",
+    "why": "A carry from place 0 must also pass places 1 and 2."
+   }
+  ],
+  "blocks": [
+   "fig-ahead",
+   "ex-carries"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A 24-bit adder is made of look-ahead groups of 4 bits. The carry goes from group to group. Every gate takes 0.1 ns. $g$ and $p$ take one gate, the carries of a group two more after its first carry, a sum bit one more. After how many ns is the last sum bit right?",
+  "answer": 1.4,
+  "solution": [
+   "$m = 24 / 4 = 6$ groups.",
+   "$2 \\times 6 + 2 = 14$ gates one after another.",
+   "$14 \\times 0.1 = 1.4$ ns."
+  ],
+  "concept": "Each group in the row costs two levels.",
+  "common_wrong": [
+   {
+    "answer": 2.4,
+    "why": "That is 4 levels for each of the 6 groups. But all $g$ and $p$ are made at the same time, and only the last group makes the last sum."
+   },
+   {
+    "answer": 0.4,
+    "why": "That is a single group. The carry still goes through six of them."
+   }
+  ],
+  "blocks": [
+   "trick-levels",
+   "fig-race"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-03-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A 16-bit barrel shifter has the rows “by 1”, “by 2”, “by 4”, “by 8”. Which rows shift for a distance of 11, and which way to the left is the same as turning round to the right by 11?",
+  "options": [
+   {
+    "l": "A",
+    "t": "1, 2 and 8; left by 5"
+   },
+   {
+    "l": "B",
+    "t": "4 and 8; left by 5"
+   },
+   {
+    "l": "C",
+    "t": "1, 2 and 8; left by 3"
+   },
+   {
+    "l": "D",
+    "t": "1, 2 and 8; left by 11"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "$11 = 8 + 2 + 1$, so all rows but “by 4” shift.",
+   "Right by 11 is left by $16 - 11 = 5$."
+  ],
+  "concept": "The distance in binary says which rows shift.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "$8 + 4 = 12$, not 11."
+   },
+   {
+    "answer": "C",
+    "why": "The word has 16 bits, so the rest of the turn is $16 - 11$."
+   }
+  ],
+  "blocks": [
+   "trick-turn",
+   "fig-shift"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-03-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many 2-to-1 multiplexers does a barrel shifter for 64 bits need, if it shifts in one direction by 0 to 63?",
+  "answer": 384,
+  "solution": [
+   "$64 = 2^6$: 6 rows.",
+   "Each row has one multiplexer for each bit: $6 \\times 64 = 384$."
+  ],
+  "concept": "$n \\log_2 n$ multiplexers.",
+  "common_wrong": [
+   {
+    "answer": 4096,
+    "why": "That is one input for every bit and every distance. Rows by powers of two need far fewer."
+   },
+   {
+    "answer": 6,
+    "why": "6 is the number of rows. Each has 64 multiplexers."
+   }
+  ],
+  "blocks": [
+   "ex-count",
+   "fig-shift"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-04-q01",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A sequential multiplier for 4 bits without a sign starts with C = 0, A = 0000, Q = 0111 and M = 1010. In each cycle it adds M to A if the last bit of Q is 1, then shifts C, A, Q to the right. What stands in A and Q after 3 cycles?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A = 0100, Q = 0110"
+   },
+   {
+    "l": "B",
+    "t": "A = 1000, Q = 1100"
+   },
+   {
+    "l": "C",
+    "t": "A = 0010, Q = 0011"
+   },
+   {
+    "l": "D",
+    "t": "A = 1000, Q = 0110"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Three bits of Q are used: 111 = 7. $10 \\times 7 = 70$.",
+   "In $4 + 3 = 7$ bits: 1000110. The one unused bit of Q, 0, stands behind it.",
+   "1000 1100."
+  ],
+  "concept": "After $k$ cycles: M times the lowest $k$ bits of Q, then the unused bits.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That is the final product 70, after the 4th cycle."
+   },
+   {
+    "answer": "C",
+    "why": "The unused bit of Q stands at the right end, not at the left."
+   }
+  ],
+  "blocks": [
+   "trick-state",
+   "fig-trace"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-04-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A sequential multiplier takes 5 ns for an addition and 1 ns for a shift. It leaves the addition out when the bit is 0. The multiplier is 0110 1011 0000 1110. How many ns does the product take?",
+  "answer": 56,
+  "solution": [
+   "16 bits: 16 shifts, 16 ns.",
+   "Ones: $2 + 3 + 0 + 3 = 8$, so 8 additions, 40 ns.",
+   "$16 + 40 = 56$ ns."
+  ],
+  "concept": "Shifts count bits, additions count ones.",
+  "common_wrong": [
+   {
+    "answer": 96,
+    "why": "That adds in every cycle, also for the zeros."
+   },
+   {
+    "answer": 48,
+    "why": "A cycle without an addition still shifts."
+   }
+  ],
+  "blocks": [
+   "ex-time",
+   "ex-swap"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-04-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Two 8-bit numbers without a sign are multiplied by shift and add. Which statements are always true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "There are exactly 8 shifts"
+   },
+   {
+    "l": "B",
+    "t": "There are exactly 8 additions"
+   },
+   {
+    "l": "C",
+    "t": "The product fits into 16 bits"
+   },
+   {
+    "l": "D",
+    "t": "M is shifted in every cycle"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: there are 8 bits, so 8 shifts.",
+   "B: the number of additions is the number of ones, which can be anything from 0 to 8.",
+   "C: $255 \\times 255 = 65025 < 2^{16}$.",
+   "D: M is only read."
+  ],
+  "concept": "The cycles are fixed, the additions depend on the ones.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "A bit 0 needs no addition."
+   },
+   {
+    "answer": "D",
+    "why": "M stays where it is. The sum moves instead."
+   }
+  ],
+  "blocks": [
+   "fig-multiply",
+   "trap-double"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-04-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Restoring division works out $200 \\div 9$ with 8 bits. Every failed subtraction is put right by an addition. How many additions and subtractions are made in all?",
+  "answer": 13,
+  "solution": [
+   "$200 = 9 \\times 22 + 2$, and $22 = 0001\\,0110$.",
+   "8 subtractions, one in each cycle.",
+   "The quotient has 5 zeros, so 5 additions: $8 + 5 = 13$."
+  ],
+  "concept": "$n$ + zeros of the quotient.",
+  "common_wrong": [
+   {
+    "answer": 11,
+    "why": "Count the zeros among all 8 bits: 0001 0110 has five, three of them in front."
+   },
+   {
+    "answer": 8,
+    "why": "That is a non-restoring divider, before its last repair."
+   }
+  ],
+  "blocks": [
+   "trick-zeros",
+   "ex-steps"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-04-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A restoring divider with 6 bits works out $45 \\div 7$. What number stands in A at the end of the 4th cycle?",
+  "answer": 4,
+  "solution": [
+   "$45 = 101101$. The first four bits are 1011 = 11.",
+   "$11 = 7 + 4$, so 4 is left."
+  ],
+  "concept": "A holds the remainder of the bits that have come in so far.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "That is the final remainder of $45 \\div 7$, after 6 cycles."
+   },
+   {
+    "answer": 11,
+    "why": "11 has come in, but 7 fits into it once and has been taken away."
+   }
+  ],
+  "blocks": [
+   "trick-prefix",
+   "ex-prefix"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-05-04-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about restoring and non-restoring division of $n$-bit numbers without a sign are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Restoring division always needs exactly $n$ additions and subtractions"
+   },
+   {
+    "l": "B",
+    "t": "Non-restoring division needs $n$ or $n + 1$ of them"
+   },
+   {
+    "l": "C",
+    "t": "Both give the same quotient and the same remainder"
+   },
+   {
+    "l": "D",
+    "t": "After a negative A, the non-restoring method shifts and then adds M"
+   }
+  ],
+  "answer": [
+   "B",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "A: restoring division needs up to $2n$ operations, if every try fails.",
+   "B: one operation in each cycle, and perhaps one repair at the end.",
+   "C: only the way to the result differs.",
+   "D: $2(A + M) - M = 2A + M$."
+  ],
+  "concept": "$2(A+M) - M = 2A + M$.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Each failed try costs an addition more."
+   }
+  ],
+  "blocks": [
+   "fig-divide",
+   "ex-not"
+  ],
+  "source": "nexora"
+ }
+]

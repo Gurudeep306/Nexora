@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "modes/endian",
+ "title": "Two bytes, little end first",
+ "data": {
+  "value": "1234",
+  "bytes": 2,
+  "order": "little",
+  "start": 40
+ }
+}

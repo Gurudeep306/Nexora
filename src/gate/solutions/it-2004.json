@@ -3074,7 +3074,8 @@
           "reason": "Wrongly asserts Ain in I2 at T1/T2 and misses T2·I3, T4·I3."
         }
       ],
-      "verification": "Checked each of the 15 (step, instruction) cells: Ain is listed in exactly 6, all produced by option A and no others."
+      "verification": "Checked each of the 15 (step, instruction) cells: Ain is listed in exactly 6, all produced by option A and no others.",
+      "shortcut": "Look at T3: all three rows have Ain, so $T_3$ stands alone. In T1 only I1 has it, in T2 and T4 only I3. That is A.\n\n- **Works when:** the options have the same form, so one place in the table rejects one of them.\n- **Fails when:** they are written differently but mean the same."
     },
     "it-2004-it-50": {
       "approach": "Use the speedup formula $\\text{old time}/\\text{new time}$ with operation counts weighted by their times. Only the reading floating : fixed = 2 : 3 gives an offered value (1.155).",

@@ -41,3 +41,4 @@ def finish(folder):
     assert not need - _proved, f"no proof yet: {sorted(need - _proved)}"
     assert not _proved - need, f"proved but not used: {sorted(_proved - need)}"
     print(f"{len(tricks)} tricks and the tricks of {len(asked)} past questions proved, {len(more)} examples worked out")
+    _proved.clear()  # one file may prove several lessons, one after the other

@@ -1,0 +1,55 @@
+{
+ "kind": "computer",
+ "view": "formats/compared",
+ "title": "One length, or opcodes that grow",
+ "hint": "Change how many there are of each kind.",
+ "wide": true,
+ "rest": "last",
+ "data": {
+  "kinds": [
+   {
+    "name": "3 registers",
+    "fields": [
+     {
+      "name": "reg",
+      "bits": 4
+     },
+     {
+      "name": "reg",
+      "bits": 4
+     },
+     {
+      "name": "reg",
+      "bits": 4
+     }
+    ],
+    "used": 12,
+    "min": 1,
+    "max": 30
+   },
+   {
+    "name": "2 registers",
+    "fields": [
+     {
+      "name": "reg",
+      "bits": 4
+     },
+     {
+      "name": "reg",
+      "bits": 4
+     }
+    ],
+    "used": 40,
+    "min": 1,
+    "max": 60
+   },
+   {
+    "name": "no operand",
+    "fields": [],
+    "used": 30,
+    "min": 1,
+    "max": 60
+   }
+  ]
+ }
+}

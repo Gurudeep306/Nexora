@@ -1,0 +1,32 @@
+{
+ "kind": "computer",
+ "view": "modes/bits",
+ "title": "A ring of nine bits",
+ "data": {
+  "programs": [
+   {
+    "name": "Rotate through carry",
+    "lines": [
+     "MOV B, #8",
+     "L: RRC A",
+     "JC ONE",
+     "JMP NEXT",
+     "ONE: INC C",
+     "NEXT: DEC B",
+     "BNZ L",
+     "HALT"
+    ]
+   }
+  ],
+  "regs": {
+   "A": 146,
+   "B": 0,
+   "C": 0
+  },
+  "bits": 8,
+  "show": "A",
+  "count": "C",
+  "carry": true,
+  "ring": true
+ }
+}

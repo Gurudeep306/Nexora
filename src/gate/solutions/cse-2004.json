@@ -1287,7 +1287,8 @@
           "reason": "Includes the non-relocatable absolute and indirect modes."
         }
       ],
-      "verification": "Shift the program by Δ: based EA becomes (base+Δ)+offset, relative EA becomes (PC+Δ)+offset — both track the move automatically."
+      "verification": "Shift the program by Δ: based EA becomes (base+Δ)+offset, relative EA becomes (PC+Δ)+offset — both track the move automatically.",
+      "shortcut": "Based and relative store a distance: (ii) and (iii), **C**. Absolute and indirect store an address.\n\n- **Works when:** the base register may be changed at run time.\n- **Fails when:** “without any change” is asked. Then base falls out too."
     },
     "cse-2004-cs-21": {
       "approach": "A process must be able to complete any single instruction; the worst-case number of distinct pages one instruction can touch is fixed by the instruction set architecture.",
@@ -4425,7 +4426,8 @@
       "pitfalls": [
         "Treating the memory as word addressable."
       ],
-      "verification": "Total program size 7 words = 28 bytes; 1000 + 28 = 1028."
+      "verification": "Total program size 7 words = 28 bytes; 1000 + 28 = 1028.",
+      "shortcut": "$2 + 1 + 1 + 2 + 1 = 7$ words of 4 bytes: $1000 + 28 = 1028$, option **D**. HALT has been fetched, so it counts.\n\n- **Works when:** memory is byte addressable and sizes are in words.\n- **Fails when:** memory is word addressable. Then it is 1007, option A."
     },
     "cse-2004-cs-64": {
       "approach": "Total = fetch/decode cycles (2 per word) + execution cycles (3 per memory transfer, 1 for a register ADD).",
@@ -4790,7 +4792,8 @@
       "pitfalls": [
         "Using 8 bits for Y (one per status bit) instead of an encoded select."
       ],
-      "verification": "13 + 10 + 3 = 26 ✓."
+      "verification": "13 + 10 + 3 = 26 ✓.",
+      "shortcut": "8 status bits need 3 select bits. $26 - 13 - 3 = 10$ bits are left for the address, and $2^{10} = 1024$ words.\n\n- **Works when:** a microinstruction names one next address.\n- **Fails when:** it holds two addresses, one for each result of the test. Then halve the rest."
     },
     "cse-2004-cs-68": {
       "approach": "Per block, the CPU spends 300 + 900 cycles; the block itself takes block size / transfer rate. Ratio = CPU time / transfer time.",

@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "modes/endian",
+ "title": "Read by the other machine",
+ "data": {
+  "value": "0301",
+  "bytes": 2,
+  "order": "big",
+  "start": 10
+ }
+}

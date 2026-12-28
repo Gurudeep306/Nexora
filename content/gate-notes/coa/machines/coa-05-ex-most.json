@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "alu/multiply",
+ "title": "15 × 15",
+ "wide": true,
+ "data": {
+  "m": 15,
+  "q": 15,
+  "board": false
+ }
+}

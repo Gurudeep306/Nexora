@@ -1,0 +1,9 @@
+{
+ "kind": "computer",
+ "view": "control/hardwired",
+ "title": "JUMP through the controller",
+ "wide": true,
+ "data": {
+  "start": "JUMP"
+ }
+}

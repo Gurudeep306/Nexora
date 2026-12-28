@@ -1,0 +1,33 @@
+{
+ "kind": "computer",
+ "view": "modes/trail",
+ "title": "Auto-increment on the program counter",
+ "data": {
+  "at": 300,
+  "regs": {},
+  "mem": [
+   {
+    "a": 300,
+    "v": 0,
+    "name": "instr"
+   },
+   {
+    "a": 301,
+    "v": 77
+   },
+   {
+    "a": 302,
+    "v": 0,
+    "name": "next"
+   }
+  ],
+  "cases": [
+   {
+    "name": "Auto-increment",
+    "text": "LOAD R1, (PC)+",
+    "mode": "auto-increment",
+    "reg": "PC"
+   }
+  ]
+ }
+}

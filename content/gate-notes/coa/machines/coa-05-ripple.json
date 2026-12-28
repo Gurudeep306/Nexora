@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "alu/ripple",
+ "title": "The carry walks through the slices",
+ "hint": "Change the width and the gates. The last slice always waits longest.",
+ "wide": true,
+ "data": {
+  "n": 4,
+  "x": 2,
+  "g": 1
+ }
+}

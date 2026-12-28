@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "alu/ahead",
+ "title": "Every carry straight from the inputs",
+ "hint": "Choose numbers where a carry has to travel far: 1 and 15.",
+ "wide": true,
+ "data": {
+  "a": 11,
+  "b": 5
+ }
+}

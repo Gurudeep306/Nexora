@@ -1,0 +1,366 @@
+{
+ "kind": "computer",
+ "view": "story/board",
+ "title": "Three players, one screen",
+ "hint": "The remote control starts and stops nothing.",
+ "wide": true,
+ "data": {
+  "keep": false,
+  "wide": {
+   "cols": 62,
+   "rows": 42.5,
+   "plain": true,
+   "parts": [
+    {
+     "id": "pfilm",
+     "shape": "photo",
+     "photo": "player-film",
+     "name": "Film",
+     "at": [
+      0.4,
+      0,
+      13,
+      9.75
+     ]
+    },
+    {
+     "id": "pnews",
+     "shape": "photo",
+     "photo": "player-news",
+     "name": "News",
+     "at": [
+      0.4,
+      14,
+      13,
+      9.75
+     ]
+    },
+    {
+     "id": "pgame",
+     "shape": "photo",
+     "photo": "player-game",
+     "name": "Game",
+     "at": [
+      0.4,
+      28,
+      13,
+      9.75
+     ]
+    },
+    {
+     "id": "tfilm",
+     "shape": "photo",
+     "photo": "tv-film",
+     "name": "Screen",
+     "at": [
+      38,
+      9.5,
+      23,
+      17.25
+     ]
+    },
+    {
+     "id": "tnews",
+     "shape": "photo",
+     "photo": "tv-news",
+     "name": "Screen",
+     "at": [
+      38,
+      9.5,
+      23,
+      17.25
+     ]
+    },
+    {
+     "id": "tgame",
+     "shape": "photo",
+     "photo": "tv-game",
+     "name": "Screen",
+     "at": [
+      38,
+      9.5,
+      23,
+      17.25
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "id": "wfilm",
+     "pts": [
+      [
+       13.7,
+       5
+      ],
+      [
+       26,
+       5
+      ],
+      [
+       26,
+       18
+      ],
+      [
+       37.7,
+       18
+      ]
+     ]
+    },
+    {
+     "id": "wnews",
+     "pts": [
+      [
+       13.7,
+       19
+      ],
+      [
+       37.7,
+       19
+      ]
+     ]
+    },
+    {
+     "id": "wgame",
+     "pts": [
+      [
+       13.7,
+       33
+      ],
+      [
+       26,
+       33
+      ],
+      [
+       26,
+       20
+      ],
+      [
+       37.7,
+       20
+      ]
+     ]
+    }
+   ]
+  },
+  "narrow": {
+   "cols": 32.6,
+   "rows": 34.5,
+   "plain": true,
+   "parts": [
+    {
+     "id": "pfilm",
+     "shape": "photo",
+     "photo": "player-film",
+     "name": "Film",
+     "at": [
+      0,
+      0,
+      10,
+      7.5
+     ]
+    },
+    {
+     "id": "pnews",
+     "shape": "photo",
+     "photo": "player-news",
+     "name": "News",
+     "at": [
+      0,
+      11.5,
+      10,
+      7.5
+     ]
+    },
+    {
+     "id": "pgame",
+     "shape": "photo",
+     "photo": "player-game",
+     "name": "Game",
+     "at": [
+      0,
+      23,
+      10,
+      7.5
+     ]
+    },
+    {
+     "id": "tfilm",
+     "shape": "photo",
+     "photo": "tv-film",
+     "name": "Screen",
+     "at": [
+      16,
+      9,
+      16.5,
+      12.375
+     ]
+    },
+    {
+     "id": "tnews",
+     "shape": "photo",
+     "photo": "tv-news",
+     "name": "Screen",
+     "at": [
+      16,
+      9,
+      16.5,
+      12.375
+     ]
+    },
+    {
+     "id": "tgame",
+     "shape": "photo",
+     "photo": "tv-game",
+     "name": "Screen",
+     "at": [
+      16,
+      9,
+      16.5,
+      12.375
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "id": "wfilm",
+     "pts": [
+      [
+       10.2,
+       4
+      ],
+      [
+       13,
+       4
+      ],
+      [
+       13,
+       14.5
+      ],
+      [
+       15.8,
+       14.5
+      ]
+     ]
+    },
+    {
+     "id": "wnews",
+     "pts": [
+      [
+       10.2,
+       15.5
+      ],
+      [
+       15.8,
+       15.5
+      ]
+     ]
+    },
+    {
+     "id": "wgame",
+     "pts": [
+      [
+       10.2,
+       27
+      ],
+      [
+       13,
+       27
+      ],
+      [
+       13,
+       16.5
+      ],
+      [
+       15.8,
+       16.5
+      ]
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "title": "The remote control says: film",
+    "why": "All three players run. Only the film gets through to the screen.",
+    "hide": [
+     "tnews",
+     "tgame"
+    ],
+    "tones": {
+     "wfilm": "now",
+     "tfilm": "seen"
+    },
+    "tokens": [
+     {
+      "id": "s",
+      "name": "film",
+      "via": [
+       "wfilm"
+      ],
+      "tone": "now"
+     }
+    ],
+    "values": {
+     "pfilm": "scene 1",
+     "pnews": "politics",
+     "pgame": "level 1"
+    }
+   },
+   {
+    "title": "Now: news",
+    "why": "Nothing was started. The news had been running all the time. Only the choice has changed.",
+    "hide": [
+     "tfilm",
+     "tgame"
+    ],
+    "tones": {
+     "wnews": "now",
+     "tnews": "seen"
+    },
+    "tokens": [
+     {
+      "id": "s",
+      "name": "news",
+      "via": [
+       "wnews"
+      ],
+      "tone": "now"
+     }
+    ],
+    "values": {
+     "pfilm": "scene 2",
+     "pnews": "weather",
+     "pgame": "level 2"
+    }
+   },
+   {
+    "title": "Now: game",
+    "why": "The film has gone on meanwhile, though nobody saw it.",
+    "hide": [
+     "tfilm",
+     "tnews"
+    ],
+    "tones": {
+     "wgame": "now",
+     "tgame": "seen"
+    },
+    "tokens": [
+     {
+      "id": "s",
+      "name": "game",
+      "via": [
+       "wgame"
+      ],
+      "tone": "now"
+     }
+    ],
+    "values": {
+     "pfilm": "scene 3",
+     "pnews": "sport",
+     "pgame": "level 3"
+    },
+    "result": "Three answers are always ready, and one is shown"
+   }
+  ]
+ }
+}

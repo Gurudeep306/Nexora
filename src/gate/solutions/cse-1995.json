@@ -122,7 +122,8 @@
       "pitfalls": [
         "Confusing \"PC = next instruction\" with \"PC = current/last instruction\"."
       ],
-      "verification": "In 8085, MOV A,B leaves all flags unchanged, so D is false; the other two are false by definition."
+      "verification": "In 8085, MOV A,B leaves all flags unchanged, so D is false; the other two are false by definition.",
+      "shortcut": "The word pushed last comes off first: LIFO, **C**. ROM is only read, PC points to the next instruction, and a MOV leaves the flags alone on many machines.\n\n- **Works when:** each statement is judged for machines in general.\n- **Fails when:** one machine is named: on some, a load does set flags."
     },
     "cse-1995-a-3": {
       "approach": "Vectored means the device itself supplies the vector (address or number) that tells the CPU where its service routine is.",

@@ -125,13 +125,14 @@ def part(p, H, deep=0):
         cyl(x + w / 2, y + d / 2, 0.09, 0.13, 0.02, "black", 0)
 
 
-def wire(w, H):
+def wire(w, H, lift=0):
+    """Wires may share a piece of their way: each lies a hair above the one before, or the shared piece turns black."""
     pts = [(a, H - b) for a, b in w["pts"]]
     if w.get("bus"):
         for o in (-0.36, -0.12, 0.12, 0.36):
-            track(shift(pts, o), 0.05, 0.13, 0.04, "copper")
+            track(shift(pts, o), 0.05 + lift, 0.13, 0.04, "copper")
     else:
-        track(pts, 0.05, 0.2, 0.045, "copper")
+        track(pts, 0.05 + lift, 0.2, 0.045, "copper")
 
 
 def shift(pts, o):
@@ -198,8 +199,8 @@ def render(d, out):
         if p["shape"] == "group":
             part(p, H, sum(inside(p["at"], q["at"]) for q in d["parts"] if q["shape"] == "group" and q is not p))
     decor(d, W, H)
-    for w in d["wires"]:
-        wire(w, H)
+    for i, w in enumerate(d["wires"]):
+        wire(w, H, i * 0.003)
     for p in d["parts"]:
         if p["shape"] != "group":
             part(p, H)

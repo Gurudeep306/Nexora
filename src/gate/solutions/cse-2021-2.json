@@ -3620,7 +3620,8 @@
       "pitfalls": [
         "Taking H − L = −1 by subtracting in the wrong direction."
       ],
-      "verification": "Direct decimal check for D: 256 − 1 = 255."
+      "verification": "Direct decimal check for D: 256 − 1 = 255.",
+      "shortcut": "$255\\,(H - L) = 255$ means $H = L + 1$. Compare the two bytes of each option: `66 65` yes, `00 01` no, `42 43` no, `01 00` yes. **A and D**.\n\n- **Works when:** the option is the value on the **little** endian computer.\n- **Fails when:** it is the value on the big endian one. Then B and C would be right."
     },
     "cse-2021-2-cs-45": {
       "approach": "Apply one Bellman–Ford update at R: for each destination, cost via each neighbour = link cost to the neighbour + that neighbour's advertised distance; keep the minimum and its neighbour as next hop.",

@@ -47,7 +47,7 @@ The owner wants everything "as real as possible", never "cartoonish" (2026-12-28
 - **Not hardware? `plain: true`** in the wide and the narrow drawing (lines of code, a kitchen, clerks): quiet boxes on the page.
 - **Everyday stories show real things.** A part with `"shape": "photo", "photo": "counter-1"` in a plain drawing is a picture from `public/coa/things/` (4 wide, 3 high;
   name and value stand under it, so leave 3.5 units below). There are `counter-1` to `counter-3`, `tray`, `notepad`, `pot`, `door`, `blackboard`, `desk-asha`, `desk-bilal`,
-  `desk-chitra`, `office`, `truck`, `handtruck`, `shelves`. People are shown by their things. A new one is a function in `scripts/coa/parts/models_things.py`.
+  `desk-chitra`, `office`, `truck`, `handtruck`, `shelves`, `books`, `phone`. People are shown by their things. A new one is a function in `scripts/coa/parts/models_things.py`.
   The model is `coa-11-story`.
 - **Short names stand on the key or lamp**, up to about three letters; longer ones beside it.
 - Colours come from the panels. Never write one into a figure.

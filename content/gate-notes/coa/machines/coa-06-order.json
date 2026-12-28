@@ -1,0 +1,30 @@
+{
+ "kind": "computer",
+ "view": "control/order",
+ "title": "Put the steps in order",
+ "hint": "Type the numbers of the steps. The machine runs them, and stops where it cannot go on.",
+ "wide": true,
+ "data": {
+  "line": "ADD R3, R1, R2",
+  "regs": {
+   "1": 5,
+   "2": 7,
+   "3": 0,
+   "4": 9
+  },
+  "steps": [
+   "RBout SelectY Add Zin",
+   "MDRout IRin",
+   "Zout RDin",
+   "PCout MARin Read",
+   "WMFC",
+   "RAout Yin"
+  ],
+  "tries": [
+   "1 2 3 4 5 6",
+   "4 5 2 1 6 3",
+   "4 5 2 6 1 3"
+  ],
+  "right": "R3 = 12: the order is right"
+ }
+}
