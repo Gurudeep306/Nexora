@@ -1,0 +1,31 @@
+{
+  "kind": "sql",
+  "view": "joins/kinds",
+  "title": "Four joins, the same two tables",
+  "hint": "Choose which rows are kept. The lines never change.",
+  "wide": true,
+  "data": {
+    "setup": "CREATE TABLE student (name text, dept text);\nCREATE TABLE dept (id text, building text);\nINSERT INTO student VALUES ('Asha', 'CS'), ('Ravi', 'CS'), ('Nisha', 'EE'), ('Zoya', NULL);\nINSERT INTO dept VALUES ('CS', 'Block A'), ('EE', 'Block B'), ('CH', 'Block D');",
+    "names": [
+      "student",
+      "dept"
+    ],
+    "on": [
+      "dept",
+      "id"
+    ],
+    "keys": [
+      "name",
+      "id"
+    ],
+    "kind": "left",
+    "asks": {
+      "a": "SELECT name, dept FROM student ORDER BY name",
+      "b": "SELECT id, building FROM dept ORDER BY building",
+      "inner": "SELECT s.name, d.id, d.building\nFROM student s\nJOIN dept d ON d.id = s.dept\nORDER BY s.name, d.id",
+      "left": "SELECT s.name, d.id, d.building\nFROM student s\nLEFT JOIN dept d ON d.id = s.dept\nORDER BY s.name, d.id",
+      "right": "SELECT s.name, d.id, d.building\nFROM student s\nRIGHT JOIN dept d ON d.id = s.dept\nORDER BY s.name, d.id",
+      "full": "SELECT s.name, d.id, d.building\nFROM student s\nFULL JOIN dept d ON d.id = s.dept\nORDER BY s.name, d.id"
+    }
+  }
+}

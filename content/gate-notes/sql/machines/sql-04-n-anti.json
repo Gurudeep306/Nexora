@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Which department has no students?",
+  "hint": "WHERE keeps exactly the rows that LEFT JOIN had to fill.",
+  "data": {
+    "db": "college",
+    "sql": "SELECT d.name\nFROM department d\nLEFT JOIN student s ON s.dept_id = d.dept_id\nWHERE s.roll IS NULL"
+  }
+}

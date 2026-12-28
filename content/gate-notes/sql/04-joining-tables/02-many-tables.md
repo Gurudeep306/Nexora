@@ -119,9 +119,9 @@ Student's name: `student`. Marks: `enrolled`. Leela: `teacher`.
 **Spot it:** the question speaks about two things that share no column with the right meaning: a student and a teacher, a customer and a product.
 
 :::trick{#trick-count title="Tables minus one" depth="quick"}
-In a query with commas, count the tables in `FROM`. Then count the conditions that name two **different** tables. You need at least one fewer than there are tables.
+Count the tables in `FROM`, then the conditions that name two **different** tables. One fewer is the least you need.
 
-- **Works when:** you want to find a forgotten join quickly, in an exam or in your own query.
+- **Works when:** you look for a forgotten join, in an exam or in your own query.
 - **Fails when:** there are enough conditions, but two of them connect the same pair and leave a third table alone. Check that every table is reached.
 - **Example:** 4 tables, 2 joining conditions and 3 filters: a join is missing.
 :::
@@ -341,7 +341,7 @@ Yes. Asha and Divya each have more than one such mark. The course is not printed
 **Spot it:** the question says “the students who …” or “at least one”, and the join went through a table with many rows for each of them.
 
 :::trick{#trick-need title="When you can leave DISTINCT out" depth="quick"}
-Look at each join. If it goes **to a key**, it adds no rows. If all do, and you print the key of the first table, no two rows are equal.
+A join **to a key** adds no rows. If all are like that, and you print the key of the first table, no two rows are equal.
 
 - **Works when:** you check every join of the path, and the starting key is printed.
 - **Fails when:** one join goes the other way, from `student` to `enrolled`: a student has many rows there.

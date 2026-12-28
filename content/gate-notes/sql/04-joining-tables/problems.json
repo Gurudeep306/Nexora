@@ -563,5 +563,366 @@
     "sql": "INSERT INTO orders VALUES (32, 5, '2026-03-21', 'returned'); INSERT INTO item VALUES (32, 2, 1);"
    }
   ]
+ },
+ {
+  "id": "nx-sql-04-03-s01",
+  "title": "Course list with gaps",
+  "level": "easy",
+  "db": "college",
+  "tags": [
+   "LEFT JOIN"
+  ],
+  "ask": "Print the `title` of **every** course and the name of its teacher as `teacher`. A course without a teacher gets `NULL`.",
+  "hints": [
+   "Which table must be complete? Put it first.",
+   "`FROM course c LEFT JOIN teacher t ON …`"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT c.title, t.name AS teacher\nFROM course c\nLEFT JOIN teacher t ON t.teacher_id = c.teacher_id;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT c.title, t.name AS teacher FROM course c JOIN teacher t ON t.teacher_id = c.teacher_id",
+    "why": "A course without a teacher is missing. An inner join writes only pairs."
+   },
+   {
+    "sql": "SELECT c.title, t.name AS teacher FROM course c RIGHT JOIN teacher t ON t.teacher_id = c.teacher_id",
+    "why": "You kept all teachers instead of all courses."
+   },
+   {
+    "sql": "SELECT c.title, t.name AS teacher FROM course c FULL JOIN teacher t ON t.teacher_id = c.teacher_id",
+    "why": "`FULL JOIN` also adds teachers without a course. The question asks for courses only."
+   }
+  ],
+  "cases": [
+   {
+    "name": "nobody teaches anything",
+    "sql": "UPDATE course SET teacher_id = NULL;"
+   },
+   {
+    "name": "every course has a teacher, one teacher has none",
+    "sql": "UPDATE course SET teacher_id = 'T4' WHERE course_id = 'C6';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-03-s02",
+  "title": "Departments and projects",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "FULL JOIN"
+  ],
+  "ask": "Print `dept` (name of the department) and `project` (name of the project). **Every** department and **every** project must be there, also those without a partner.",
+  "hints": [
+   "Two tables must be complete.",
+   "Both name columns are called `name`. Give them headings."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT d.name AS dept, p.name AS project\nFROM dept d\nFULL JOIN project p ON p.dept_id = d.dept_id;",
+    "name": "FULL JOIN"
+   },
+   {
+    "sql": "SELECT d.name AS dept, p.name AS project\nFROM dept d\nLEFT JOIN project p ON p.dept_id = d.dept_id\nUNION ALL\nSELECT NULL, p.name\nFROM project p\nLEFT JOIN dept d ON d.dept_id = p.dept_id\nWHERE d.dept_id IS NULL;",
+    "name": "LEFT JOIN and UNION ALL",
+    "note": "For MySQL, which has no `FULL JOIN`. The second half adds only the projects without a department, so no pair is written twice."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT d.name AS dept, p.name AS project FROM dept d LEFT JOIN project p ON p.dept_id = d.dept_id",
+    "why": "A project without a department is missing."
+   },
+   {
+    "sql": "SELECT d.name AS dept, p.name AS project FROM dept d RIGHT JOIN project p ON p.dept_id = d.dept_id",
+    "why": "Departments without a project are missing."
+   },
+   {
+    "sql": "SELECT d.name AS dept, p.name AS project FROM dept d LEFT JOIN project p ON p.dept_id = d.dept_id UNION SELECT d.name, p.name FROM dept d RIGHT JOIN project p ON p.dept_id = d.dept_id",
+    "why": "`UNION` merges equal rows. Two projects of a department with the same name become one."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two projects with the same name",
+    "sql": "INSERT INTO project VALUES (104, 'Search', 10);"
+   },
+   {
+    "name": "there are no projects",
+    "sql": "DELETE FROM works_on; DELETE FROM project;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-03-s03",
+  "title": "Customers who never ordered",
+  "level": "easy",
+  "db": "shop",
+  "tags": [
+   "Who has none"
+  ],
+  "ask": "Print the `name` of every customer who has **never** placed an order.",
+  "hints": [
+   "First make the list of all customers with their orders, if any.",
+   "Then keep the rows where nothing was found."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT c.name\nFROM customer c\nLEFT JOIN orders o ON o.customer_id = c.customer_id\nWHERE o.order_id IS NULL;",
+    "name": "LEFT JOIN"
+   },
+   {
+    "sql": "SELECT c.name\nFROM customer c\nWHERE NOT EXISTS (SELECT 1\n                  FROM orders o\n                  WHERE o.customer_id = c.customer_id);",
+    "name": "NOT EXISTS",
+    "note": "The same question in other words. More in the chapter on queries inside queries."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT c.name FROM customer c JOIN orders o ON o.customer_id = c.customer_id WHERE o.order_id IS NULL",
+    "why": "An inner join has no empty rows, so there is nothing to find."
+   },
+   {
+    "sql": "SELECT c.name FROM customer c LEFT JOIN orders o ON o.customer_id = c.customer_id AND o.status = 'delivered' WHERE o.order_id IS NULL",
+    "why": "A returned or pending order is an order too."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two customers without an order",
+    "sql": "INSERT INTO customer VALUES (6, 'Farah', 'Pune', '2026-03-20');"
+   },
+   {
+    "name": "everybody has ordered",
+    "sql": "INSERT INTO orders VALUES (30, 5, '2026-03-21', 'pending');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-03-s04",
+  "title": "No project, but a department",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "Who has none",
+   "Three tables"
+  ],
+  "ask": "Print `name` of the employee and `dept` (the name of the department) for all employees who work on **no** project. If the employee has no department, print `NULL`.",
+  "hints": [
+   "Two different things may be missing: the project, and the department.",
+   "Two `LEFT JOIN`s. Only one of them gets an `IS NULL`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT e.name, d.name AS dept\nFROM emp e\nLEFT JOIN dept d ON d.dept_id = e.dept_id\nLEFT JOIN works_on w ON w.emp_id = e.emp_id\nWHERE w.emp_id IS NULL;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT e.name, d.name AS dept FROM emp e JOIN dept d ON d.dept_id = e.dept_id LEFT JOIN works_on w ON w.emp_id = e.emp_id WHERE w.emp_id IS NULL",
+    "why": "An employee without a department is lost in the first join."
+   },
+   {
+    "sql": "SELECT e.name, d.name AS dept FROM emp e LEFT JOIN dept d ON d.dept_id = e.dept_id LEFT JOIN works_on w ON w.emp_id = e.emp_id",
+    "why": "This is the whole list, also with those who have a project."
+   },
+   {
+    "sql": "SELECT e.name, d.name AS dept FROM emp e LEFT JOIN dept d ON d.dept_id = e.dept_id LEFT JOIN project p ON p.dept_id = d.dept_id WHERE p.project_id IS NULL",
+    "why": "You looked for projects of the department. Who works on what stands in `works_on`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "nobody works",
+    "sql": "DELETE FROM works_on;"
+   },
+   {
+    "name": "the one without a department gets a project",
+    "sql": "INSERT INTO works_on VALUES (10, 103, 5);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-03-s05",
+  "title": "Everybody, with marks in Databases",
+  "level": "medium",
+  "db": "college",
+  "tags": [
+   "ON or WHERE"
+  ],
+  "ask": "Print `roll`, `name` and `marks` in course `C1` for **every** student. Whoever does not take `C1` gets `NULL`.",
+  "hints": [
+   "How many rows must the answer have?",
+   "Is “C1” about who is on the list, or about what stands beside the name?"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT s.roll, s.name, e.marks\nFROM student s\nLEFT JOIN enrolled e ON e.roll = s.roll\n                    AND e.course_id = 'C1';"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT s.roll, s.name, e.marks FROM student s LEFT JOIN enrolled e ON e.roll = s.roll WHERE e.course_id = 'C1'",
+    "why": "`WHERE` throws out the students who were kept with `NULL`."
+   },
+   {
+    "sql": "SELECT s.roll, s.name, e.marks FROM student s LEFT JOIN enrolled e ON e.roll = s.roll WHERE e.course_id = 'C1' OR e.course_id IS NULL",
+    "why": "A student who takes only other courses is neither `C1` nor `NULL`."
+   },
+   {
+    "sql": "SELECT s.roll, s.name, e.marks FROM student s LEFT JOIN enrolled e ON e.roll = s.roll",
+    "why": "Here everybody is listed with the marks in all courses."
+   }
+  ],
+  "cases": [
+   {
+    "name": "nobody takes C1",
+    "sql": "DELETE FROM enrolled WHERE course_id = 'C1';"
+   },
+   {
+    "name": "marks in C1 are not known yet",
+    "sql": "INSERT INTO enrolled VALUES (4, 'C1', NULL);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-03-s06",
+  "title": "Who does not take Databases?",
+  "level": "hard",
+  "db": "college",
+  "tags": [
+   "ON or WHERE",
+   "Who has none"
+  ],
+  "ask": "Print `roll` and `name` of the students who do **not** take the course with the title **Databases**. Do not write its code `C1` into the query.",
+  "hints": [
+   "`course_id <> 'C1'` is not the answer: a student can take Databases and something else.",
+   "Look for a partner who is exactly an enrolment in Databases. Then keep those who found none.",
+   "`LEFT JOIN (enrolled e JOIN course c ON …) ON …` joins the pair in brackets first."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT s.roll, s.name\nFROM student s\nLEFT JOIN (enrolled e\n           JOIN course c ON c.course_id = e.course_id\n                        AND c.title = 'Databases')\n       ON e.roll = s.roll\nWHERE e.roll IS NULL;",
+    "name": "A join in brackets"
+   },
+   {
+    "sql": "SELECT roll, name\nFROM student\nWHERE roll NOT IN (SELECT e.roll\n                   FROM enrolled e\n                   JOIN course c ON c.course_id = e.course_id\n                   WHERE c.title = 'Databases');",
+    "name": "NOT IN",
+    "note": "Safe here: `roll` is part of the key of `enrolled`, so the list holds no `NULL`."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT DISTINCT s.roll, s.name FROM student s JOIN enrolled e ON e.roll = s.roll JOIN course c ON c.course_id = e.course_id WHERE c.title <> 'Databases'",
+    "why": "This finds students who take **some other** course. They may take Databases as well, and those without any course are missing."
+   },
+   {
+    "sql": "SELECT s.roll, s.name FROM student s LEFT JOIN enrolled e ON e.roll = s.roll LEFT JOIN course c ON c.course_id = e.course_id AND c.title = 'Databases' WHERE c.course_id IS NULL",
+    "why": "Now every enrolment in another course is a row without Databases. Asha is printed for Networks, although Asha takes Databases too."
+   }
+  ],
+  "cases": [
+   {
+    "name": "everybody takes Databases",
+    "sql": "INSERT INTO enrolled VALUES (4, 'C1', 50), (6, 'C1', 50), (7, 'C1', 50), (8, 'C1', NULL);"
+   },
+   {
+    "name": "nobody takes a course",
+    "sql": "DELETE FROM enrolled;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-03-s07",
+  "title": "Students in each department",
+  "level": "medium",
+  "db": "college",
+  "tags": [
+   "Zero in a count"
+  ],
+  "ask": "Print the `name` of every department and the number of its students as `students`. A department without students gets `0`.",
+  "hints": [
+   "Keep the departments with `LEFT JOIN`.",
+   "What do you count: rows, or students?"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT d.name, count(s.roll) AS students\nFROM department d\nLEFT JOIN student s ON s.dept_id = d.dept_id\nGROUP BY d.dept_id, d.name;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT d.name, count(*) AS students FROM department d LEFT JOIN student s ON s.dept_id = d.dept_id GROUP BY d.name",
+    "why": "Chemistry gets 1. `count(*)` counts the empty row as well."
+   },
+   {
+    "sql": "SELECT d.name, count(s.roll) AS students FROM department d JOIN student s ON s.dept_id = d.dept_id GROUP BY d.name",
+    "why": "A department without students is missing. It should be there with 0."
+   }
+  ],
+  "cases": [
+   {
+    "name": "no students at all",
+    "sql": "DELETE FROM enrolled; DELETE FROM student;"
+   },
+   {
+    "name": "a new, empty department",
+    "sql": "INSERT INTO department VALUES ('CE', 'Civil', 'Block E');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-03-s08",
+  "title": "Pieces delivered",
+  "level": "hard",
+  "db": "shop",
+  "tags": [
+   "Zero in a count",
+   "ON or WHERE"
+  ],
+  "ask": "Print the `name` of every product and `pieces`, the number of pieces in orders with the status **delivered**. A product that was never delivered gets `0`.",
+  "hints": [
+   "The status is two joins away from the product.",
+   "Put `item` and `orders` in brackets, so that only delivered lines are partners at all.",
+   "The sum of nothing is `NULL`, not 0."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT p.name, coalesce(sum(i.qty), 0) AS pieces\nFROM product p\nLEFT JOIN (item i\n           JOIN orders o ON o.order_id = i.order_id\n                        AND o.status = 'delivered')\n       ON i.product_id = p.product_id\nGROUP BY p.product_id, p.name;",
+    "name": "A join in brackets"
+   },
+   {
+    "sql": "SELECT p.name,\n       coalesce(sum(CASE WHEN o.status = 'delivered' THEN i.qty END), 0) AS pieces\nFROM product p\nLEFT JOIN item i ON i.product_id = p.product_id\nLEFT JOIN orders o ON o.order_id = i.order_id\nGROUP BY p.product_id, p.name;",
+    "name": "CASE inside sum",
+    "note": "All lines are joined, and `CASE` hands only the delivered pieces to `sum`."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT p.name, coalesce(sum(i.qty), 0) AS pieces FROM product p LEFT JOIN item i ON i.product_id = p.product_id LEFT JOIN orders o ON o.order_id = i.order_id AND o.status = 'delivered' GROUP BY p.product_id, p.name",
+    "why": "The pieces stand in `item`, and `item` was joined without looking at the status. Returned pieces are in the sum."
+   },
+   {
+    "sql": "SELECT p.name, coalesce(sum(i.qty), 0) AS pieces FROM product p LEFT JOIN item i ON i.product_id = p.product_id LEFT JOIN orders o ON o.order_id = i.order_id WHERE o.status = 'delivered' GROUP BY p.product_id, p.name",
+    "why": "`WHERE` removes the products without a delivered order before they are counted. They should get 0."
+   },
+   {
+    "sql": "SELECT p.name, sum(i.qty) AS pieces FROM product p LEFT JOIN (item i JOIN orders o ON o.order_id = i.order_id AND o.status = 'delivered') ON i.product_id = p.product_id GROUP BY p.product_id, p.name",
+    "why": "For a product without a delivery the sum is `NULL`. The question asks for 0."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a product nobody bought",
+    "sql": "INSERT INTO product VALUES (6, 'Clock', 'Home', 400);"
+   },
+   {
+    "name": "everything was returned",
+    "sql": "UPDATE orders SET status = 'returned';"
+   }
+  ]
  }
 ]

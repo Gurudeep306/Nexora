@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "LEFT JOIN and NOT IN",
+  "hint": "One NULL in the list, and the second query finds nobody.",
+  "data": {
+    "db": "college",
+    "names": [
+      "LEFT JOIN",
+      "NOT IN"
+    ],
+    "asks": {
+      "a": "SELECT t.name\nFROM teacher t\nLEFT JOIN course c ON c.teacher_id = t.teacher_id\nWHERE c.course_id IS NULL",
+      "b": "SELECT t.name\nFROM teacher t\nWHERE t.teacher_id NOT IN\n  (SELECT teacher_id FROM course)"
+    },
+    "lit": [
+      [
+        "c.course_id IS NULL"
+      ],
+      [
+        "NOT IN"
+      ]
+    ],
+    "say": [
+      "Kabir has no line, and so is found.",
+      "The list holds NULL, from Robotics. Is T5 different from something unknown? Unknown, so WHERE drops the row.",
+      "The two look alike and differ as soon as the list holds one NULL."
+    ]
+  }
+}

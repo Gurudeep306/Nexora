@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "A teacher without a course",
+  "hint": "Five teachers, six courses, one row of NULLs.",
+  "data": {
+    "db": "college",
+    "sql": "SELECT t.name\nFROM teacher t\nLEFT JOIN course c ON c.teacher_id = t.teacher_id\nWHERE c.course_id IS NULL"
+  }
+}
