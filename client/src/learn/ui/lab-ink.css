@@ -16,6 +16,13 @@
 :root[data-ui='ink'] .lab-text { margin: 0; padding: var(--s3) 0; border-radius: var(--r-sm); background-color: var(--surface-2); color: var(--text); font-family: var(--font-code); font-size: var(--t-sm); line-height: var(--lh-sm); overflow-x: auto; }
 :root[data-ui='ink'] .lab-line,
 :root[data-ui='ink'] .lab-oline { display: grid; grid-template-columns: 40px minmax(0, 1fr); padding-inline-end: var(--s4); white-space: pre; }
+/* In a narrow lab a long line of the program goes on in the next row, set in two more than its first. */
+:root[data-ui='ink'] .lab { container-type: inline-size; }
+@container (max-width: 559.98px) {
+  :root[data-ui='ink'] .lab-line > .lab-src { white-space: pre-wrap; overflow-wrap: anywhere; padding-inline-start: calc((var(--in, 0) + 2) * 1ch); text-indent: calc((var(--in, 0) + 2) * -1ch); }
+  :root[data-ui='ink'] .lab-src .pl-soft[data-soft='keep']::before { content: '\2060' / ''; }
+  :root[data-ui='ink'] .lab-src .pl-soft[data-soft='cut']::before { content: '\200B' / ''; }
+}
 :root[data-ui='ink'] .lab-ln,
 :root[data-ui='ink'] .lab-sign { padding-inline-end: var(--s3); color: var(--text-3); text-align: end; user-select: none; font-variant-numeric: tabular-nums; }
 /* Numbers a step darker (lighter in dark mode) than the site's amber: on this ground the plain one reads 4.44 to 1. */
