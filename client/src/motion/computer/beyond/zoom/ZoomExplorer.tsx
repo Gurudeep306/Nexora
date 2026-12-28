@@ -142,6 +142,7 @@ export default function ZoomExplorer() {
   const up = (e: PointerEvent) => {
     const d = drag.current
     drag.current = null
+    scene.current?.letGo()
     if (!d || d.moved >= 5) return
     const box = e.currentTarget.getBoundingClientRect()
     const s = scene.current
@@ -160,7 +161,7 @@ export default function ZoomExplorer() {
         </p>
       </header>
 
-        <div className="lz-stage" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => (drag.current = null)}>
+        <div className="lz-stage" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => { drag.current = null; scene.current?.letGo() }}>
           <canvas ref={canvas} className="lz-canvas" role="img" aria-label={`${now.title}. ${now.says}`} />
           {names.map((s) => (
             <span key={s.id} className="lz-name" data-door={s.id === now.door || undefined} data-on={s.id === picked || undefined} data-role={now.parts.find((p) => p.id === s.id)!.role} style={{ transform: `translate(${s.x}px, ${s.y}px) translate(-50%, -50%)` }} aria-hidden="true">

@@ -47,7 +47,7 @@ export default function CupLab() {
     if (!steps.playing || reduced) return
     let id = 0
     let last = performance.now()
-    const go = (now: number) => { setAngle((a) => a + Math.min(50, now - last) * 0.00022); last = now; id = requestAnimationFrame(go) }
+    const go = (now: number) => { setAngle((a) => a + Math.max(0, Math.min(50, now - last)) * 0.00022); last = now; id = requestAnimationFrame(go) }
     id = requestAnimationFrame(go)
     return () => cancelAnimationFrame(id)
   }, [steps.playing, reduced])

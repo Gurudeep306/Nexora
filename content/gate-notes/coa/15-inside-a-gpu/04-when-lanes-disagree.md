@@ -16,9 +16,9 @@ sources:
 updated: "2026-12-28"
 ---
 
-“All those with blue eyes, turn left. All others, turn right.” One trainer, 32 people. He can only call out one thing at a time.
+“All those with blue eyes, turn left. All others, turn right.” One trainer, 32 people. Only one thing can be called out at a time.
 
-How does he do it?
+How does the trainer do it?
 
 Scope: **extra, not asked in GATE**.
 
