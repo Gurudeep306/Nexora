@@ -1,0 +1,132 @@
+[
+  {
+    "id": "share-and",
+    "name": "Rows kept by AND",
+    "tex": "n_r \\cdot p \\cdot q",
+    "when": "the two columns are independent and their values are spread evenly",
+    "wrong": "multiplying the shares of two conditions on the same column",
+    "lesson": "estimating-sizes",
+    "derive": "fig-share",
+    "example": "ex-and"
+  },
+  {
+    "id": "share-or",
+    "name": "Rows kept by OR",
+    "tex": "n_r \\cdot (p + q - p \\cdot q)",
+    "when": "the two columns are independent; the same as 1 minus the product of the shares that fail",
+    "wrong": "p + q, which counts the crossing twice",
+    "lesson": "estimating-sizes",
+    "derive": "fig-share",
+    "example": "ex-or"
+  },
+  {
+    "id": "share-range",
+    "name": "Share of a range",
+    "tex": "\\frac{v - \\min}{\\max - \\min}",
+    "when": "A ≤ v on an interval; whole numbers are counted with both ends instead",
+    "wrong": "v / max, when the values do not begin at 0",
+    "lesson": "estimating-sizes",
+    "derive": "fig-share",
+    "example": "ex-interval"
+  },
+  {
+    "id": "join-size",
+    "name": "Size of a join on one column",
+    "tex": "\\frac{n_r \\cdot n_s}{\\max(V(B, r), V(B, s))}",
+    "when": "evenly spread, and the smaller set of values lies inside the larger",
+    "wrong": "dividing by the smaller number of values, or by both",
+    "lesson": "estimating-sizes",
+    "derive": "fig-match",
+    "example": "ex-join"
+  },
+  {
+    "id": "sort-passes",
+    "name": "Passes of an external merge sort",
+    "tex": "1 + \\lceil \\log_{M-1} \\lceil b / M \\rceil \\rceil",
+    "when": "M frames, one of them for the output of each merge",
+    "wrong": "a logarithm to the base M: only pass 0 uses all frames",
+    "lesson": "external-sorting",
+    "derive": "fig-passes",
+    "example": "ex-passes"
+  },
+  {
+    "id": "sort-transfers",
+    "name": "Block transfers of an external merge sort",
+    "tex": "2 \\cdot b \\cdot P",
+    "when": "the result is written to the disk; without the last writing it is 2bP − b",
+    "wrong": "b · P: each pass reads and writes",
+    "lesson": "external-sorting",
+    "derive": "fig-passes",
+    "example": "ex-passes"
+  },
+  {
+    "id": "loop-rows",
+    "name": "Nested loop join, row by row",
+    "tex": "b_r + n_r \\cdot b_s",
+    "when": "r outside, one frame for each table, no index",
+    "wrong": "n_r · n_s, which counts pairs of rows and not blocks",
+    "lesson": "nested-loop-joins",
+    "derive": "fig-rows",
+    "example": "ex-loops"
+  },
+  {
+    "id": "loop-blocks",
+    "name": "Block nested loop join",
+    "tex": "b_r + \\lceil b_r / (M - 2) \\rceil \\cdot b_s",
+    "when": "r outside; one frame for s and one for the result; M = 3 is block by block",
+    "wrong": "M or M − 1 blocks of r at once",
+    "lesson": "nested-loop-joins",
+    "derive": "fig-loads",
+    "example": "ex-loops"
+  },
+  {
+    "id": "loop-index",
+    "name": "Index nested loop join",
+    "tex": "b_r + n_r \\cdot c",
+    "when": "an index on the join column of s; c is one dive with the blocks of its rows",
+    "wrong": "b_r · c: every row needs a dive, not every block",
+    "lesson": "nested-loop-joins",
+    "derive": "fig-probe",
+    "example": "ex-index"
+  },
+  {
+    "id": "merge-join",
+    "name": "Sort-merge join",
+    "tex": "2 b_r P_r + 2 b_s P_s + b_r + b_s",
+    "when": "P = 0 for a table that is sorted already; a group of equal values fits into memory",
+    "wrong": "forgetting that both tables are read once more after sorting",
+    "lesson": "sort-hash-joins",
+    "derive": "fig-fingers",
+    "example": "ex-three"
+  },
+  {
+    "id": "hash-join",
+    "name": "Hash join",
+    "tex": "3 (b_r + b_s)",
+    "when": "equality only, and a bucket of the smaller table fits: ⌈b / (M − 1)⌉ ≤ M − 2",
+    "wrong": "testing the bucket of the larger table, or using it for <",
+    "lesson": "sort-hash-joins",
+    "derive": "fig-parts",
+    "example": "ex-three"
+  },
+  {
+    "id": "push-selection",
+    "name": "A condition below a join",
+    "tex": "\\sigma_{a \\wedge b}(r \\bowtie s) = \\sigma_a(r) \\bowtie \\sigma_b(s)",
+    "when": "a reads only columns of r and b only columns of s",
+    "wrong": "the same with an outer join, or with a column that the table lacks",
+    "lesson": "optimisation",
+    "derive": "fig-rewrite",
+    "example": "ex-push"
+  },
+  {
+    "id": "join-trees",
+    "name": "Number of join trees",
+    "tex": "\\frac{(2(n-1))!}{(n-1)!}",
+    "when": "left and right are told apart; the left-deep ones among them are n!",
+    "wrong": "n! for trees of any shape",
+    "lesson": "optimisation",
+    "derive": "fig-trees",
+    "example": "ex-count"
+  }
+]

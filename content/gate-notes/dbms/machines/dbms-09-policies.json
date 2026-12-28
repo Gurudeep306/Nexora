@@ -1,0 +1,20 @@
+{
+  "kind": "database",
+  "view": "storage/policies",
+  "title": "From 2 to 5 frames",
+  "hint": "Where does the column of LRU fall?",
+  "data": {
+    "asks": [
+      "A B C D A B C D A B C D",
+      "A B A C A B A C A B",
+      "A B C D A B E A B C D E"
+    ],
+    "from": 2,
+    "to": 5,
+    "policies": [
+      "LRU",
+      "FIFO",
+      "MRU"
+    ]
+  }
+}

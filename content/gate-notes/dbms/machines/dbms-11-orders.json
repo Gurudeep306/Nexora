@@ -1,0 +1,23 @@
+{
+  "kind": "database",
+  "view": "processing/orders",
+  "title": "The best tree, from small to large",
+  "hint": "S: 100 students. E: 1000 enrolments. C: the 2 courses that are left of 20.",
+  "wide": true,
+  "data": {
+    "rows": {
+      "S": 100,
+      "E": 1000,
+      "C": 2
+    },
+    "share": {
+      "ES": 0.01,
+      "CE": 0.05
+    },
+    "names": {
+      "S": "student",
+      "E": "enrolled",
+      "C": "course"
+    }
+  }
+}

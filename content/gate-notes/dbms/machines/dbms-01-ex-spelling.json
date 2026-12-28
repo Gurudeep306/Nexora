@@ -1,0 +1,133 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "One student, two spellings",
+  "data": {
+    "steps": [
+      {
+        "title": "Two files, two typists",
+        "why": "The office wrote S. Kumar, the library wrote Suresh Kumar. It is one student.",
+        "tables": [
+          {
+            "name": "office",
+            "cols": [
+              "name",
+              "class"
+            ],
+            "rows": [
+              [
+                "S. Kumar",
+                "CS-2"
+              ]
+            ],
+            "ids": [
+              "S"
+            ]
+          },
+          {
+            "name": "library",
+            "cols": [
+              "name",
+              "books"
+            ],
+            "rows": [
+              [
+                "Suresh Kumar",
+                3
+              ]
+            ],
+            "ids": [
+              "S"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Who may graduate?",
+        "why": "The program looks for S. Kumar in the library file and finds nobody.",
+        "result": "0 books? wrong",
+        "tables": [
+          {
+            "name": "office",
+            "cols": [
+              "name",
+              "class"
+            ],
+            "rows": [
+              [
+                "S. Kumar",
+                "CS-2"
+              ]
+            ],
+            "ids": [
+              "S"
+            ],
+            "now": [
+              "S"
+            ]
+          },
+          {
+            "name": "library",
+            "cols": [
+              "name",
+              "books"
+            ],
+            "rows": [
+              [
+                "Suresh Kumar",
+                3
+              ]
+            ],
+            "ids": [
+              "S"
+            ],
+            "bad": [
+              "S.name"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "One name, and a number",
+        "why": "The name stands once. The library stores only the roll number, which nobody spells in two ways.",
+        "result": "3 books",
+        "tables": [
+          {
+            "name": "student",
+            "cols": [
+              "roll",
+              "name"
+            ],
+            "rows": [
+              [
+                7,
+                "Suresh Kumar"
+              ]
+            ],
+            "id": "office",
+            "now": [
+              "7.roll"
+            ]
+          },
+          {
+            "name": "loans",
+            "cols": [
+              "roll",
+              "books"
+            ],
+            "rows": [
+              [
+                7,
+                3
+              ]
+            ],
+            "id": "library",
+            "now": [
+              "7.roll"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

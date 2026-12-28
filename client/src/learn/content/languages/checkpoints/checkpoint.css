@@ -48,7 +48,7 @@
 /* ── Prove it ── */
 :root[data-ui='ink'] .ck-top { margin-block-end: var(--s6); scroll-margin-block-start: calc(var(--topbar) + var(--s8)); }
 :root[data-ui='ink'] .ck-top:focus { outline: none; }
-:root[data-ui='ink'] :is(.ck-rules, .ck-result-p) { max-inline-size: 68ch; margin: 0; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
+:root[data-ui='ink'] :is(.ck-rules, .ck-result-p) { margin: 0; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
 :root[data-ui='ink'] .ck-result { gap: var(--s3); }
 :root[data-ui='ink'] .ck-result-h { display: flex; align-items: center; gap: var(--s2); margin: 0; color: var(--text); font: var(--w-title) var(--t-h3) / var(--lh-h3) var(--font-ui); }
 :root[data-ui='ink'] :is(.ck-result-i, .ck-mark)[data-tone='ok'] { color: var(--ok); }
@@ -60,7 +60,7 @@
 :root[data-ui='ink'] .ck-q-h { display: flex; gap: var(--s3); margin: 0; color: var(--text); font: var(--w-label) var(--t-ui) / var(--lh-ui) var(--font-ui); }
 :root[data-ui='ink'] .ck-q-n { flex: none; min-inline-size: 1.5ch; color: var(--text-2); font-variant-numeric: tabular-nums; }
 :root[data-ui='ink'] .ck-mark { display: inline-flex; flex: none; align-items: center; gap: var(--s1); font: var(--w-label) var(--t-sm) / var(--lh-sm) var(--font-ui); }
-:root[data-ui='ink'] .ck-why { display: grid; gap: var(--s2); max-inline-size: 68ch; color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
+:root[data-ui='ink'] .ck-why { display: grid; gap: var(--s2); color: var(--text); font: var(--w-ui) var(--t-ui) / var(--lh-read) var(--font-ui); }
 :root[data-ui='ink'] .ck-why p { margin: 0; }
 :root[data-ui='ink'] :is(.ck-why, .ck-card) code { font-family: var(--font-code); }
 :root[data-ui='ink'] .ck-taught { margin: 0; color: var(--text-2); font: var(--w-ui) var(--t-sm) / var(--lh-read) var(--font-ui); }

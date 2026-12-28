@@ -2,9 +2,9 @@
   An ER diagram in Chen's notation. Places are columns and rows; the panel finds the distances. Where the stage is too narrow it uses
   the `small` places, or lets columns and rows change places.
 */
-import type { ErLink, ErNode, ErPanel } from '../picture.ts'
+import type { ErLink, ErNode, ErPanel, Foot } from '../picture.ts'
 import { line, type Item, type Layout, type Pt } from '../../network/panels/item.ts'
-import { missing, oval, sans } from './shape.ts'
+import { curve, head, missing, oval, sans } from './shape.ts'
 
 const box = (p: ErNode['part']) => p === 'entity' || p === 'weak'
 const diamond = (p: ErNode['part']) => p === 'rel' || p === 'idrel'
@@ -72,6 +72,35 @@ function plan(nodes: ErNode[], links: ErLink[], width: number, at: (n: ErNode) =
 const rect = (s: Spot, d: number) => `${line([s.x - s.hw + d, s.y - s.hh + d], [s.x + s.hw - d, s.y - s.hh + d], [s.x + s.hw - d, s.y + s.hh - d], [s.x - s.hw + d, s.y + s.hh - d])}Z`
 const rhomb = (s: Spot, d: number) => `${line([s.x - s.hw + d * 1.7, s.y], [s.x, s.y - s.hh + d * 1.2], [s.x + s.hw - d * 1.7, s.y], [s.x, s.y + s.hh - d * 1.2])}Z`
 
+/** A line that bends to one side, with its label where it leaves a. */
+function bent(l: ErLink, a: Spot, b: Spot, width: number): Item[] {
+  const len = Math.hypot(b.x - a.x, b.y - a.y) || 1
+  const [nx, ny] = [-(b.y - a.y) / len, (b.x - a.x) / len]
+  const c: Pt = [(a.x + b.x) / 2 + nx * l.bend!, (a.y + b.y) / 2 + ny * l.bend!]
+  const [p, q] = [edge(a, c), edge(b, c)]
+  const id = `l.${l.a}.${l.b}.${l.bend! > 0 ? 'down' : 'up'}`
+  const by = (d: number) => curve([p[0] + nx * d, p[1] + ny * d], [c[0] + nx * d, c[1] + ny * d], [c[0] + nx * d, c[1] + ny * d], [q[0] + nx * d, q[1] + ny * d])
+  const out: Item[] = l.total ? [{ k: 'path', id, cls: 'db-link', tone: l.tone, d: by(-2) }, { k: 'path', id: `${id}.2`, cls: 'db-link', tone: l.tone, d: by(2) }] : [{ k: 'path', id, cls: 'db-link', tone: l.tone, d: by(0) }]
+  if (l.label) {
+    // Outside the bow, over its middle.
+    const w = sans(l.label)
+    const side = Math.sign(l.bend!)
+    const far = l.bend! * 0.75 + side * (10 + Math.abs(nx) * (w / 2))
+    out.push({ k: 'text', id: `${id}.label`, cls: 'db-card', tone: l.tone, x: Math.max(w / 2, Math.min(width - w / 2, (a.x + b.x) / 2 + nx * far)), y: (a.y + b.y) / 2 + ny * far, t: l.label, anchor: 'middle' })
+  }
+  return out
+}
+
+/** Crow's foot marks where a line meets an entity at p, going on in the direction u: the most stands next to the entity, the fewest behind it. */
+function foot(p: Pt, [ux, uy]: Pt, f: Foot): string {
+  const at = (far: number, side: number): Pt => [p[0] + ux * far - uy * side, p[1] + uy * far + ux * side]
+  const bar = (far: number) => line(at(far, -6), at(far, 6))
+  const many = f.endsWith('N')
+  const most = many ? `${line(at(0, -7), at(11, 0))}${line(at(0, 7), at(11, 0))}` : bar(7)
+  const c = at(many ? 16 : 14, 0)
+  return most + (f.startsWith('0') ? oval(c[0], c[1], 4, 4) : bar(many ? 15 : 12))
+}
+
 export const layout: Layout<ErPanel> = (steps, width) => {
   // Every node of the run has its place from the first step on; a longer name later keeps the room it needs.
   const nodes = new Map<string, ErNode>()
@@ -79,14 +108,29 @@ export const layout: Layout<ErPanel> = (steps, width) => {
   const all = [...nodes.values()]
   const links = steps.flatMap((s) => s.links)
   const flat = plan(all, links, width, (n) => n.at)
-  const { need, spots, h } = flat.need <= width ? flat : plan(all, links, width, all.some((n) => n.small) ? (n) => n.small ?? n.at : (n) => [n.at[1], n.at[0]])
+  const bow = Math.max(0, ...links.map((l) => Math.abs(l.bend ?? 0) * 0.75 + (l.bend ? 18 : 0) - 23), steps.some((s) => s.frames?.length) ? 12 : 0)
+  const { need, spots, h: tall } = flat.need <= width ? flat : plan(all, links, width, all.some((n) => n.small) ? (n) => n.small ?? n.at : (n) => [n.at[1], n.at[0]])
+
+  const h = tall + bow * 2
+  for (const p of spots.values()) p.y += bow
 
   return {
     need: Math.ceil(need), h,
     steps: steps.map((s) => {
       const out: Item[] = []
+      for (const f of s.frames ?? []) {
+        const at = f.nodes.map((n) => spots.get(n)!)
+        const [x0, x1] = [Math.max(1, Math.min(...at.map((p) => p.x - p.hw)) - 9), Math.min(width - 1, Math.max(...at.map((p) => p.x + p.hw)) + 9)]
+        const [y0, y1] = [Math.max(1, Math.min(...at.map((p) => p.y - p.hh)) - 9), Math.min(h - 1, Math.max(...at.map((p) => p.y + p.hh)) + 9)]
+        out.push({ k: 'rect', id: `f.${f.id}`, cls: 'db-frame', x: x0, y: y0, w: x1 - x0, h: y1 - y0, r: 8, tone: f.tone })
+        if (f.name) out.push({ k: 'text', id: `f.${f.id}.name`, cls: 'db-note', x: x0 + 7, y: y1 - 9, t: f.name, tone: f.tone })
+      }
       for (const l of s.links) {
         const [a, b] = [spots.get(l.a)!, spots.get(l.b)!]
+        if (l.bend) {
+          out.push(...bent(l, a, b, width))
+          continue
+        }
         const [p, q] = [edge(a, [b.x, b.y]), edge(b, [a.x, a.y])]
         const len = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1
         const [ux, uy] = [(q[0] - p[0]) / len, (q[1] - p[1]) / len]
@@ -94,6 +138,8 @@ export const layout: Layout<ErPanel> = (steps, width) => {
         const by = (d: number): string => line([p[0] - uy * d, p[1] + ux * d], [q[0] - uy * d, q[1] + ux * d])
         if (l.total) out.push({ k: 'path', id, cls: 'db-link', tone: l.tone, d: by(-2) }, { k: 'path', id: `${id}.2`, cls: 'db-link', tone: l.tone, d: by(2) })
         else out.push({ k: 'path', id, cls: 'db-link', tone: l.tone, d: by(0) })
+        if (l.arrow) out.push({ k: 'path', id: `${id}.head`, cls: 'db-head', tone: l.tone, d: head(q, p, 9) })
+        l.feet?.forEach((f, i) => out.push({ k: 'path', id: `${id}.foot${i}`, cls: 'db-link', tone: l.tone, d: i ? foot(q, [-ux, -uy], f) : foot(p, [ux, uy], f) }))
         if (l.label) {
           const w = sans(l.label)
           const far = Math.min(len / 2, 9 + Math.abs(ux) * (w / 2))
@@ -123,7 +169,7 @@ export const layout: Layout<ErPanel> = (steps, width) => {
 }
 
 export function erProblems(p: ErPanel): string[] {
-  const out = missing(p.links.flatMap((l) => [l.a, l.b]), p.nodes.map((n) => n.id)).map((m) => `${p.id}: a line goes to “${m}”, which is not in the diagram`)
+  const out = missing([...p.links.flatMap((l) => [l.a, l.b]), ...(p.frames ?? []).flatMap((f) => f.nodes)], p.nodes.map((n) => n.id)).map((m) => `${p.id}: a line goes to “${m}”, which is not in the diagram`)
   const places = p.nodes.map((n) => n.at.join())
   if (new Set(places).size < places.length) out.push(`${p.id}: two symbols stand at one place`)
   return out

@@ -1,0 +1,23 @@
+{
+  "kind": "database",
+  "view": "storage/ask",
+  "title": "Your turn: how many blocks?",
+  "data": {
+    "ask": "Records of 150 bytes, blocks of 1024 bytes, 100 records, none is cut. How many blocks?",
+    "clue": "Two divisions, each with its own rounding.",
+    "label": "Blocks",
+    "options": [
+      "14",
+      "15",
+      "16",
+      "17"
+    ],
+    "what": "blocks",
+    "run": "fill",
+    "data": {
+      "block": 1024,
+      "record": 150,
+      "n": 100
+    }
+  }
+}

@@ -2493,6 +2493,7 @@
     },
     "cse-2014-2-cs-30": {
       "approach": "Block nested-loop join with 2 usable buffers costs $b_{outer} + b_{outer}\\cdot b_{inner}$. The product term is symmetric, so cost is smaller when the smaller relation is outer.",
+      "shortcut": "Two buffers for two tables: block by block. The product of the blocks is the same both ways, so only the first term differs, and the smaller table goes outside: option (A).\n\n- **Works when:** one block of each table is in memory.\n- **Fails when:** the inner table is read once for each **row**. Then fewer rows in a block decide.",
       "concepts": [
         "Nested-loop join",
         "I/O cost"

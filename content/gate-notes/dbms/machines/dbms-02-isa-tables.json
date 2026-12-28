@@ -1,0 +1,56 @@
+{
+  "kind": "database",
+  "view": "er/isaTables",
+  "title": "Three ways to store a triangle",
+  "hint": "The same four people. Which way loses somebody, and which has empty cells?",
+  "wide": true,
+  "data": {
+    "whole": "Person",
+    "key": "id",
+    "attr": "name",
+    "kinds": [
+      {
+        "name": "Student",
+        "attr": "cgpa"
+      },
+      {
+        "name": "Teacher",
+        "attr": "salary"
+      }
+    ],
+    "people": [
+      {
+        "key": "P1",
+        "attr": "Asha",
+        "own": [
+          9.1,
+          20000
+        ]
+      },
+      {
+        "key": "P2",
+        "attr": "Omar",
+        "own": [
+          6.9,
+          null
+        ]
+      },
+      {
+        "key": "P3",
+        "attr": "Meera",
+        "own": [
+          null,
+          90000
+        ]
+      },
+      {
+        "key": "P4",
+        "attr": "Kiran",
+        "own": [
+          null,
+          null
+        ]
+      }
+    ]
+  }
+}

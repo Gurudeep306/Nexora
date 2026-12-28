@@ -1,0 +1,131 @@
+{
+  "kind": "database",
+  "view": "processing/tree",
+  "title": "The tree gets lighter",
+  "hint": "Titles of CS courses with an enrolment above 85 marks.",
+  "wide": true,
+  "data": {
+    "steps": [
+      {
+        "title": "As it stands",
+        "why": "Join first: {rows} rows go up, and the condition above throws most of them away.",
+        "plan": [
+          "project",
+          "title",
+          [
+            "select",
+            "marks > 85 and dept_id = CS",
+            [
+              "join",
+              "course_id",
+              "course",
+              "enrolled"
+            ]
+          ]
+        ],
+        "now": "⋈ course_id"
+      },
+      {
+        "title": "Cut the condition in two",
+        "why": "marks > 85 reads only enrolled, so it goes down on that side. {rows} rows pass.",
+        "plan": [
+          "project",
+          "title",
+          [
+            "select",
+            "dept_id = CS",
+            [
+              "join",
+              "course_id",
+              "course",
+              [
+                "select",
+                "marks > 85",
+                "enrolled"
+              ]
+            ]
+          ]
+        ],
+        "now": "σ marks > 85"
+      },
+      {
+        "title": "The other half goes the other way",
+        "why": "dept_id is a column of course, so this half goes down there: {rows} courses are left.",
+        "plan": [
+          "project",
+          "title",
+          [
+            "join",
+            "course_id",
+            [
+              "select",
+              "dept_id = CS",
+              "course"
+            ],
+            [
+              "select",
+              "marks > 85",
+              "enrolled"
+            ]
+          ]
+        ],
+        "now": "σ dept_id = CS"
+      },
+      {
+        "title": "Now the join is small",
+        "why": "It makes {rows} rows, and no condition is left above it. Every row that it makes is needed.",
+        "plan": [
+          "project",
+          "title",
+          [
+            "join",
+            "course_id",
+            [
+              "select",
+              "dept_id = CS",
+              "course"
+            ],
+            [
+              "select",
+              "marks > 85",
+              "enrolled"
+            ]
+          ]
+        ],
+        "now": "⋈ course_id"
+      },
+      {
+        "title": "Carry only what is used",
+        "why": "Above, only title is wanted, and course_id for the join. Narrow rows mean more rows in a block. The number of rows stays the same.",
+        "plan": [
+          "project",
+          "title",
+          [
+            "join",
+            "course_id",
+            [
+              "project",
+              "course_id, title",
+              [
+                "select",
+                "dept_id = CS",
+                "course"
+              ]
+            ],
+            [
+              "project",
+              "course_id",
+              [
+                "select",
+                "marks > 85",
+                "enrolled"
+              ]
+            ]
+          ]
+        ],
+        "now": "π course_id, title",
+        "result": "as many rows, but narrower ones"
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "database",
+  "view": "processing/cross",
+  "title": "Where the index loses",
+  "data": {
+    "outer": {
+      "name": "r",
+      "n": 4000,
+      "b": 100
+    },
+    "inner": {
+      "name": "s",
+      "n": 9000,
+      "b": 300
+    },
+    "probe": 5,
+    "m": 32,
+    "max": 400,
+    "step": 20
+  }
+}

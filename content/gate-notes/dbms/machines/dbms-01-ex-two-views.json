@@ -1,0 +1,166 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "Two views of one table",
+  "data": {
+    "steps": [
+      {
+        "title": "One table is stored",
+        "why": "It stands on the conceptual level, once.",
+        "tables": [
+          {
+            "name": "student",
+            "cols": [
+              "roll",
+              "name",
+              "dept",
+              "cgpa"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha",
+                "CS",
+                9.1
+              ],
+              [
+                3,
+                "Nisha",
+                "EE",
+                8.2
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The library’s view",
+        "why": "Three columns and no marks. The rows are taken from the table when somebody asks.",
+        "tables": [
+          {
+            "name": "student",
+            "cols": [
+              "roll",
+              "name",
+              "dept",
+              "cgpa"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha",
+                "CS",
+                9.1
+              ],
+              [
+                3,
+                "Nisha",
+                "EE",
+                8.2
+              ]
+            ],
+            "seen": [
+              "1",
+              "3"
+            ]
+          },
+          {
+            "name": "library",
+            "cols": [
+              "roll",
+              "name",
+              "dept"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha",
+                "CS"
+              ],
+              [
+                3,
+                "Nisha",
+                "EE"
+              ]
+            ],
+            "now": [
+              "1",
+              "3"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The CS office’s view",
+        "why": "Another window on the same rows: only CS, but with marks.",
+        "result": "2 external schemas, 1 conceptual",
+        "tables": [
+          {
+            "name": "student",
+            "cols": [
+              "roll",
+              "name",
+              "dept",
+              "cgpa"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha",
+                "CS",
+                9.1
+              ],
+              [
+                3,
+                "Nisha",
+                "EE",
+                8.2
+              ]
+            ],
+            "seen": [
+              "1"
+            ]
+          },
+          {
+            "name": "library",
+            "cols": [
+              "roll",
+              "name",
+              "dept"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha",
+                "CS"
+              ],
+              [
+                3,
+                "Nisha",
+                "EE"
+              ]
+            ]
+          },
+          {
+            "name": "cs",
+            "cols": [
+              "roll",
+              "name",
+              "cgpa"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha",
+                9.1
+              ]
+            ],
+            "now": [
+              "1"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

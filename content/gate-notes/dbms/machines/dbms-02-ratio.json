@@ -1,0 +1,47 @@
+{
+  "kind": "database",
+  "view": "er/ratio",
+  "title": "Which line breaks the rule?",
+  "hint": "Try all four ratios. Then type lines of your own, such as Meera-CS.",
+  "wide": true,
+  "data": {
+    "ratio": "N:1",
+    "ask": "ratio",
+    "pairs": [
+      [
+        "Meera",
+        "CS"
+      ],
+      [
+        "Arun",
+        "CS"
+      ],
+      [
+        "Leela",
+        "EE"
+      ],
+      [
+        "Arun",
+        "EE"
+      ]
+    ],
+    "tries": [
+      "Meera-CS, Arun-EE, Leela-ME",
+      "Meera-CS, Meera-EE, Meera-ME"
+    ],
+    "left": [
+      "Meera",
+      "Arun",
+      "Leela"
+    ],
+    "right": [
+      "CS",
+      "EE",
+      "ME"
+    ],
+    "names": [
+      "teacher",
+      "department"
+    ]
+  }
+}

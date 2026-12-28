@@ -1,0 +1,130 @@
+{
+  "kind": "database",
+  "view": "er/story",
+  "title": "One rule, four ways to write it",
+  "hint": "A teacher works in exactly one department. A department may have many teachers, or none yet.",
+  "data": {
+    "nodes": [
+      {
+        "id": "t",
+        "part": "entity",
+        "name": "Teacher",
+        "at": [
+          0,
+          0
+        ],
+        "small": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "w",
+        "part": "rel",
+        "name": "works in",
+        "at": [
+          1.5,
+          0
+        ],
+        "small": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "d",
+        "part": "entity",
+        "name": "Department",
+        "at": [
+          3,
+          0
+        ],
+        "small": [
+          0,
+          2
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "t",
+        "b": "w"
+      },
+      {
+        "a": "d",
+        "b": "w"
+      },
+      {
+        "a": "t",
+        "b": "d",
+        "hidden": true,
+        "feet": [
+          "0..N",
+          "1..1"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "Chen: letters and double lines",
+        "why": "N teachers, 1 department. The double line at Teacher says: every teacher takes part.",
+        "add": [
+          "t",
+          "w",
+          "d"
+        ],
+        "links": {
+          "t>w": {
+            "label": "N",
+            "total": true
+          },
+          "d>w": {
+            "label": "1"
+          }
+        }
+      },
+      {
+        "title": "Arrows",
+        "why": "The arrowhead points at the “one” side. Exam papers often draw it like this.",
+        "links": {
+          "t>w": {
+            "label": "",
+            "total": true
+          },
+          "d>w": {
+            "label": "",
+            "arrow": true
+          }
+        }
+      },
+      {
+        "title": "(min, max)",
+        "why": "Now the pair stands next to the thing it counts: each teacher is in 1 to 1, each department in 0 to N.",
+        "result": "the numbers changed sides",
+        "links": {
+          "t>w": {
+            "label": "(1,1)",
+            "total": false
+          },
+          "d>w": {
+            "label": "(0,N)",
+            "arrow": false
+          }
+        }
+      },
+      {
+        "title": "Crow’s feet",
+        "why": "The diamond is gone. At each end the outer mark is the most, the inner one the least: many or none here, exactly one there.",
+        "result": "as in most design tools",
+        "drop": [
+          "w"
+        ],
+        "links": {
+          "t>d": {
+            "hidden": false
+          }
+        }
+      }
+    ]
+  }
+}

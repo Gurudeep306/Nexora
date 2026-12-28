@@ -1,0 +1,215 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "A hostel is pulled down",
+  "hint": "Try to name each room before and after.",
+  "wide": true,
+  "data": {
+    "steps": [
+      {
+        "title": "Rooms have borrowed names",
+        "why": "To name a room you say the hostel and the number.",
+        "tables": [
+          {
+            "name": "hostel",
+            "cols": [
+              "hname",
+              "warden"
+            ],
+            "rows": [
+              [
+                "Ganga",
+                "Leela"
+              ],
+              [
+                "Yamuna",
+                "John"
+              ]
+            ]
+          },
+          {
+            "name": "room",
+            "cols": [
+              "hname",
+              "number",
+              "beds"
+            ],
+            "rows": [
+              [
+                "Ganga",
+                101,
+                2
+              ],
+              [
+                "Yamuna",
+                101,
+                3
+              ],
+              [
+                "Yamuna",
+                102,
+                2
+              ]
+            ],
+            "ids": [
+              "a",
+              "b",
+              "c"
+            ],
+            "seen": [
+              "a.hname",
+              "b.hname",
+              "c.hname"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Yamuna is pulled down",
+        "why": "Its row goes. Two rooms have lost the first half of their name.",
+        "tables": [
+          {
+            "name": "hostel",
+            "cols": [
+              "hname",
+              "warden"
+            ],
+            "rows": [
+              [
+                "Ganga",
+                "Leela"
+              ],
+              [
+                "Yamuna",
+                "John"
+              ]
+            ],
+            "gone": [
+              "Yamuna"
+            ]
+          },
+          {
+            "name": "room",
+            "cols": [
+              "hname",
+              "number",
+              "beds"
+            ],
+            "rows": [
+              [
+                "Ganga",
+                101,
+                2
+              ],
+              [
+                "Yamuna",
+                101,
+                3
+              ],
+              [
+                "Yamuna",
+                102,
+                2
+              ]
+            ],
+            "ids": [
+              "a",
+              "b",
+              "c"
+            ],
+            "bad": [
+              "b.hname",
+              "c.hname"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The rooms go with it",
+        "why": "Without an owner nothing can say which 101 is meant. So a room must always have a hostel: total participation.",
+        "result": "the weak side is total",
+        "tables": [
+          {
+            "name": "hostel",
+            "cols": [
+              "hname",
+              "warden"
+            ],
+            "rows": [
+              [
+                "Ganga",
+                "Leela"
+              ]
+            ]
+          },
+          {
+            "name": "room",
+            "cols": [
+              "hname",
+              "number",
+              "beds"
+            ],
+            "rows": [
+              [
+                "Ganga",
+                101,
+                2
+              ]
+            ],
+            "ids": [
+              "a"
+            ],
+            "done": [
+              "a"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "A hostel without rooms",
+        "why": "Kaveri is new and has no room yet. It has its own name, so nothing is wrong: the owner may be partial.",
+        "result": "the owner side is free",
+        "tables": [
+          {
+            "name": "hostel",
+            "cols": [
+              "hname",
+              "warden"
+            ],
+            "rows": [
+              [
+                "Ganga",
+                "Leela"
+              ],
+              [
+                "Kaveri",
+                "Arun"
+              ]
+            ],
+            "now": [
+              "Kaveri"
+            ]
+          },
+          {
+            "name": "room",
+            "cols": [
+              "hname",
+              "number",
+              "beds"
+            ],
+            "rows": [
+              [
+                "Ganga",
+                101,
+                2
+              ]
+            ],
+            "ids": [
+              "a"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -18,7 +18,7 @@
 :root[data-ui='ink'] .cx-map { min-block-size: 520px; }
 
 /* ── Ranks (§C3) ── */
-:root[data-ui='ink'] .cr { display: flex; flex-direction: column; gap: var(--s4); max-inline-size: var(--table-max, 960px); }
+:root[data-ui='ink'] .cr { display: flex; flex-direction: column; gap: var(--s4); }
 :root[data-ui='ink'] .cr-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
 :root[data-ui='ink'] .cr-note { margin: 0; font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); color: var(--text-2); }
 :root[data-ui='ink'] .cr-table td { vertical-align: middle; font: var(--w-regular) var(--t-ui) / var(--lh-ui) var(--font-ui); }
@@ -35,7 +35,7 @@
 :root[data-ui='ink'] .cr-sk-row { block-size: 36px; }
 
 /* ── A guided path (§C5) ── */
-:root[data-ui='ink'] .cp { display: flex; flex-direction: column; gap: var(--s3); max-inline-size: var(--read-max, 720px); }
+:root[data-ui='ink'] .cp { display: flex; flex-direction: column; gap: var(--s3); }
 :root[data-ui='ink'] .cp-back { align-self: flex-start; font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); color: var(--link); }
 :root[data-ui='ink'] .cp-title { margin: 0; font: var(--w-title) var(--t-h2) / var(--lh-h2) var(--font-read); color: var(--text); }
 :root[data-ui='ink'] .cp-line { margin: 0; font: var(--w-regular) var(--t-ui) / var(--lh-ui) var(--font-ui); color: var(--text-2); }
@@ -186,4 +186,4 @@
 @media (max-width: 639.98px) { :root[data-ui='ink'] .cs-soon-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* The Continue cards share the shelf's width, so the page reads as one column. */
-:root[data-ui='ink'] .cx-index > .cx-group { max-inline-size: 880px; }
+

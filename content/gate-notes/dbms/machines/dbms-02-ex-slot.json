@@ -1,0 +1,34 @@
+{
+  "kind": "database",
+  "view": "er/ternary",
+  "title": "A free slot that is not free",
+  "data": {
+    "names": [
+      "teacher",
+      "room",
+      "hour"
+    ],
+    "cases": [
+      {
+        "name": "Timetable",
+        "facts": [
+          [
+            "Arun",
+            "R1",
+            9
+          ],
+          [
+            "Arun",
+            "R2",
+            10
+          ],
+          [
+            "Leela",
+            "R1",
+            10
+          ]
+        ]
+      }
+    ]
+  }
+}

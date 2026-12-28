@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "storage/sequential",
+  "title": "Scattered or in a row",
+  "hint": "Watch how little the second row grows when you add blocks.",
+  "data": {
+    "n": 5,
+    "seek": 9,
+    "rpm": 7200,
+    "rate": 100,
+    "block": 4096
+  }
+}

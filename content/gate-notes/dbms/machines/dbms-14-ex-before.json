@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "recovery/bars",
+  "title": "All of it before the line",
+  "data": {
+    "log": "start T1; T1 X 5 8; commit T1; start T2; T2 Y 6 9",
+    "at": 3,
+    "fixed": true
+  }
+}
