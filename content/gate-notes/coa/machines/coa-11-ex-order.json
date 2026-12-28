@@ -1,0 +1,129 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "Two handlers, one inside the other",
+ "data": {
+  "steps": [
+   {
+    "title": "The first request",
+    "why": "PC 40 and the status of the program go onto the stack.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "Stack, top first"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "status of the program"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "PC 40"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A more urgent one breaks in",
+    "why": "The first handler was about to run its instruction at 512.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "Stack, top first"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "status of handler 1"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "PC 512"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "status of the program"
+        ]
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "PC 40"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The first RETI",
+    "why": "It takes the two words on top. That is the way into handler 1, not into the program.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "Stack, top first"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "status of the program"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "PC 40"
+        ]
+       }
+      ]
+     }
+    ],
+    "result": "back to 512"
+   },
+   {
+    "title": "The second RETI",
+    "why": "Now the program itself goes on. The stack has turned the order round by itself.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "Stack, top first"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "(empty)"
+        ],
+        "tone": "now"
+       }
+      ]
+     }
+    ],
+    "result": "back to 40"
+   }
+  ]
+ }
+}

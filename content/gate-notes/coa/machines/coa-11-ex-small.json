@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "io/dma-share",
+ "title": "A very small block",
+ "wide": true,
+ "data": {
+  "mhz": 400,
+  "start": 500,
+  "end": 300,
+  "kbs": 2048,
+  "block": 2
+ }
+}

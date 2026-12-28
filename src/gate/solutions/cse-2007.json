@@ -5064,7 +5064,8 @@
         "Using word addresses (1 per word) when the memory is byte addressable.",
         "Pushing the address of the interrupted instruction instead of the next one."
       ],
-      "verification": "Total bytes before `DEC R1`: $(2+1+1+1+1)\\times4=24$, so it starts at $1000+24=1024$."
+      "verification": "Total bytes before `DEC R1`: $(2+1+1+1+1)\\times4=24$, so it starts at $1000+24=1024$.",
+      "shortcut": "Add the words up to **and including** INC R3, times 4: $1000 + (2+1+1+1+1) \\times 4 = 1024$, (C).\n\n- **Works when:** memory is byte addressable and no jump was taken by the interrupted instruction.\n- **Fails when:** the interrupted instruction is a jump that is taken. Then its target is saved."
     },
     "cse-2007-cs-74": {
       "approach": "Ignore the unreachable state $q_3$. The automaton stays in $q_0$ on b, moves to the accepting region $\\{q_1,q_2\\}$ on the first a, and never leaves that region. So it accepts exactly the strings containing at least one a.",

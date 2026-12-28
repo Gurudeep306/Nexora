@@ -4418,7 +4418,7 @@
         "number": 10.2,
         "matchesKey": true
       },
-      "shortcut": "Work in ms per second: polling $= 100 \\times 0.1 + 0.2 = 10.2$ ms, interrupts $= 1$ ms ⇒ ratio $10.2$.",
+      "shortcut": "Put both into microseconds for one second. Polling $100 \\times 100 + 200 = 10\\,200$, interrupt $1000$. The ratio is $10.2$.\n\n- **Works when:** one key comes in the second. The looks are paid 100 times, the key once.\n- **Fails when:** several keys come: the 200 µs and the interrupt are multiplied, the looks are not.",
       "pitfalls": [
         "Counting only the one successful poll — the system polls 100 times a second whether or not a key was pressed.",
         "Adding the 200 μs to every poll instead of once per keystroke (gives $100 \\times 300\\ \\mu$s $= 30$ ms and a ratio of 30).",

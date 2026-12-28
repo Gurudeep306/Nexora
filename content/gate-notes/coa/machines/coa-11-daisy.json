@@ -1,0 +1,18 @@
+{
+ "kind": "computer",
+ "view": "io/daisy",
+ "title": "One grant, handed from device to device",
+ "hint": "Tap the devices that ask.",
+ "wide": true,
+ "data": {
+  "devices": [
+   "Disk",
+   "Printer",
+   "Keyboard"
+  ],
+  "start": [
+   "Printer",
+   "Keyboard"
+  ]
+ }
+}

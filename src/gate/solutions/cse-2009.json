@@ -504,7 +504,8 @@
           "reason": "Checking at fixed time intervals describes polling with a timer, not interrupt handling."
         }
       ],
-      "verification": "Standard instruction-cycle flowchart: fetch → execute → check for interrupt."
+      "verification": "Standard instruction-cycle flowchart: fetch → execute → check for interrupt.",
+      "shortcut": "The instruction is never cut in half. So the only right moment is **after it is finished**: (C).\n\n- **Works when:** the question speaks of ordinary interrupts from devices.\n- **Fails when:** it is a page fault. That is raised in the middle of an instruction, which is then started again."
     },
     "cse-2009-cs-9": {
       "approach": "Belady's anomaly (more frames → more faults) can only happen for policies that are not stack algorithms; FIFO is the classic non-stack policy.",

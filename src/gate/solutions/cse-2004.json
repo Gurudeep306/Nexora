@@ -4842,7 +4842,8 @@
       "pitfalls": [
         "Mixing µs and ms."
       ],
-      "verification": "With binary K/M: 20·2¹⁰ / (10·2²⁰) = 1.95 ms → 0.102% ≈ 0.1%."
+      "verification": "With binary K/M: 20·2¹⁰ / (10·2²⁰) = 1.95 ms → 0.102% ≈ 0.1%.",
+      "shortcut": "One block: $1200$ cycles of $600$ MHz are 2 µs. 20 KB at 10 MB/s take 2000 µs. $2/2000 = 0.1\\%$, (D).\n\n- **Works when:** the controller moves the data on its own.\n- **Fails when:** cycle stealing is counted too. Then every stolen cycle is added."
     },
     "cse-2004-cs-69": {
       "approach": "Constant clock ⇒ cycle = slowest stage + register delay. Time for n items on k stages = (k + n − 1) cycles.",

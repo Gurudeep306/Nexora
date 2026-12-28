@@ -1659,7 +1659,7 @@
           "reason": "True: the vector identifies the ISR immediately, with no device polling."
         }
       ],
-      "shortcut": "\"Better CPU utilization\" and \"polling/busy-waiting\" never go together — programmed I/O is the least CPU-efficient of the three I/O methods (programmed < interrupt-driven < DMA).",
+      "shortcut": "Look for the sentence that praises **waiting**. Programmed I/O keeps the processor in a loop, so (C) is false.\n\n- **Works when:** the device is slower than the processor.\n- **Fails when:** the device is always ready. Then an interrupt for each word costs more than looking.",
       "pitfalls": [
         "Reading the question as \"which is TRUE\" — it asks for the FALSE statement.",
         "Mixing up throughput and CPU utilization in (B): burst mode stalls the CPU more, but its data throughput is higher."
