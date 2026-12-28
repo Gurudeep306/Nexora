@@ -4637,6 +4637,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Two sets, and all five blocks are even: only set 0 works. Two places: 8 and 12 miss, 0 pushes out 8, 12 hits, 8 misses again. **4 misses**, C.\n\n- **Works when:** all blocks fall into one set. Then it is one short list.\n- **Fails when:** you spread the blocks over all four lines: that would give 3.",
       "optionAnalysis": [
         {
           "option": "A",

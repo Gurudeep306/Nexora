@@ -3645,6 +3645,7 @@
         "number": 76,
         "matchesKey": true
       },
+      "shortcut": "128 sets: 0, 128, 256 share one, and the second half does the same in the next. In one set 128 stays, while 0 and 256 push each other out: 4 misses in a round, 5 in the first. $2 \\times (5 + 9 \\times 4) = 82$, minus 6 first misses: **76**.\n\n- **Works when:** all blocks would fit into the cache: 6 blocks, 256 lines.\n- **Fails when:** more blocks are used than there are lines. Then some misses are due to capacity.",
       "pitfalls": [
         "Counting the first-time misses of 0, 128, 256 (and 1, 129, 257) as conflict misses.",
         "Forgetting set 1 (doubling).",

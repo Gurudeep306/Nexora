@@ -238,6 +238,106 @@ _a, _b = fields(32, 64 * K, 32, 2), fields(32, 64 * K, 32, 4)
 answer("nx-coa-09-03-q04", choices(A=_b[0] == _a[0] + 1, B=_b[1] == _a[1] - 1, C=_b[2] == _a[2] - 1, D=True))
 answer("nx-coa-09-03-q05", set_lines(100, 64 // 4, 4)[0])
 
+# ================================================================ 4 replacement
+R7 = [7, 0, 1, 7, 2, 7, 0, 3]
+assert misses(R7, 1, 3) == 6 and misses(R7, 1, 3, "fifo") == 7
+assert misses([1, 2, 3, 2, 1, 4, 5, 2], 1, 3) == 6 and Cache(1, 3).run([1, 2, 3, 2, 1, 4, 5, 2])[-1] is False and Cache(1, 4).run([1, 2, 3, 2, 1, 4, 5, 2])[-1]
+assert kinds([0, 4, 8, 4] * 5, 4, 2).count("conflict") == 8 and misses([0, 4, 8, 4] * 5, 4, 2) == 11
+assert 1 * 2 * 3 * 4 * 5 * 6 * 7 * 8 == 40320
+
+
+def at_end(blocks_, sets, ways, policy="lru"):
+    c = Cache(sets, ways, policy)
+    c.run(blocks_)
+    return c.held()
+
+
+def from_back(blocks_, sets, ways):
+    """The trick: the last different blocks of every set."""
+    keep = {}
+    for b in reversed(blocks_):
+        here = keep.setdefault(b % sets, [])
+        if b not in here and len(here) < ways:
+            here.append(b)
+    return sorted(b for s in keep.values() for b in s)
+
+
+@proves("trick-from-back", "it-2004-it-48", "it-2005-cs-61", "it-2007-cs-37", "cse-2009-cs-29", "cse-2004-cs-65")
+def read_from_the_end():
+    """LRU and direct mapped: the last different blocks of each set are there. FIFO: not so."""
+    assert from_back(R7, 1, 3) == at_end(R7, 1, 3) == [0, 3, 7]
+    assert from_back(R7, 1, 3) != at_end([1, 2, 3, 1, 4], 1, 3, "fifo") and at_end([1, 2, 3, 1, 4], 1, 3, "fifo") == [2, 3, 4] != from_back([1, 2, 3, 1, 4], 1, 3)
+    seq = [4, 3, 25, 8, 19, 6, 25, 8, 16, 35, 45, 22, 8, 3, 16, 25, 7]
+    lines, cache = [], Cache(1, 8)
+    for b in seq:
+        if not cache.use(b):
+            if cache.gone:
+                lines[lines.index(cache.gone[0])] = b
+            else:
+                lines.append(b)
+    assert cache.gone[0] == 6 and 6 not in from_back(seq, 1, 8) and 6 in from_back(seq[:-1], 1, 8)
+    pick("it-2004-it-48", {k: int(v) == lines.index(7) for k, v in options("it-2004-it-48").items()})
+    seq = [0, 5, 3, 9, 7, 0, 16, 55]
+    assert at_end(seq, 4, 2) == from_back(seq, 4, 2)
+    pick("it-2005-cs-61", {k: list(map(int, v.split())) == at_end(seq, 4, 2) for k, v in options("it-2005-cs-61").items()})
+    seq = [3, 5, 2, 8, 0, 63, 9, 16, 20, 17, 25, 18, 30, 24, 2, 63, 5, 82, 17, 24]
+    assert at_end(seq, 8, 1) == from_back(seq, 8, 1)
+    pick("it-2007-cs-37", {k: int(v) not in at_end(seq, 8, 1) for k, v in options("it-2007-cs-37").items()})
+    seq = [0, 255, 1, 4, 3, 8, 133, 159, 216, 129, 63, 8, 48, 32, 73, 92, 155]
+    assert at_end(seq, 4, 4) == from_back(seq, 4, 4)
+    pick("cse-2009-cs-29", {k: int(v) not in at_end(seq, 4, 4) for k, v in options("cse-2009-cs-29").items()})
+    pick("cse-2004-cs-65", {k: int(v) == misses([8, 12, 0, 12, 8], 2, 2) for k, v in options("cse-2004-cs-65").items()})
+
+
+@proves("ex-lru", "ex-in-sets", "ex-more-lines")
+def lists_of_blocks():
+    """The folded examples of the first section."""
+    assert misses([4, 9, 4, 6, 9, 4], 1, 2) == 5
+    assert misses([0, 2, 4, 0, 1, 6, 0], 2, 2) == 6
+    belady = [1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5]
+    assert [misses(belady, 1, w, "fifo") for w in (3, 4)] == [9, 10] and misses(belady, 1, 4) <= misses(belady, 1, 3)
+
+
+@proves("trick-between", "ex-gap", "ex-round", "ex-ratio", "cse-2014-1-cs-44")
+def different_ones_in_between():
+    """LRU hits exactly when fewer than k different blocks came in between, on all lists of 7 out of 5 blocks; FIFO does not."""
+    fifo_differs = False
+    for seq in product(range(5), repeat=7):
+        last = seq[-1]
+        if last not in seq[:-1]:
+            continue
+        since = seq[len(seq) - 1 - seq[-2::-1].index(last):-1]
+        assert Cache(1, 3).run(seq)[-1] == (len(set(since)) < 3)
+        fifo_differs = fifo_differs or Cache(1, 3, "fifo").run(seq)[-1] != (len(set(since)) < 3)
+    assert fifo_differs
+    assert Cache(1, 3).run([9, 4, 4, 5, 4, 9])[-1]
+    assert misses([1, 2, 3, 4] * 5, 1, 3) == 20 and misses([1, 2, 3, 4] * 5, 1, 4) == 4
+    assert 40 / 5000 == 0.008
+    loop3 = [0, 1, 2] * 10  # n = 3, two others in between: k = 2 others and the block itself need 3 places
+    assert misses(loop3, 1, 3) == 3 and misses(loop3, 1, 2) == 30
+    key("cse-2014-1-cs-44", "A")
+
+
+@proves("trick-minus-first", "ex-only-conflict", "ex-only-capacity", "ex-cure", "cse-2017-1-cs-51")
+def misses_minus_first():
+    """If all blocks fit, conflict = misses - blocks; if not, the difference counts capacity misses too."""
+    seq = [0, 128, 256, 128, 0, 128, 256, 128, 1, 129, 257, 129, 1, 129, 257, 129] * 10
+    assert misses(seq, 128, 2) == 82 and kinds(seq, 128, 2).count("conflict") == 82 - len(set(seq))
+    key("cse-2017-1-cs-51", 76)
+    k = kinds([2, 10, 2, 10, 2], 8, 1)
+    assert (k.count("first"), k.count("conflict")) == (2, 3)
+    k = kinds([0, 1, 2, 3, 4] * 2, 1, 4)
+    assert (k.count("first"), k.count("capacity"), k.count("conflict")) == (5, 5, 0)
+    assert 100 + 20 + 400 == 520
+
+
+answer("nx-coa-09-04-q01", misses([5, 1, 5, 9, 1, 2, 6, 5, 2, 9], 4, 2))
+answer("nx-coa-09-04-q02", misses([3, 1, 4, 3, 5, 3, 1, 4], 1, 3, "fifo"))
+assert misses([3, 1, 4, 3, 5, 3, 1, 4], 1, 3) == 6 and misses([5, 1, 5, 9, 1, 2, 6, 5, 2, 9], 4, 2, "fifo") == 6
+answer("nx-coa-09-04-q03", min(w for w in range(1, 20) if misses(list(range(12)) * 100, 1, w) == 12))
+answer("nx-coa-09-04-q04", kinds([0, 16, 3] * 8, 16, 1).count("conflict"))
+answer("nx-coa-09-04-q05", choices(A=True, B=True, C=False, D=False))
+
 # ================================================================ the end
 all_answered("nx-coa-09-")
 finish("09-cache")

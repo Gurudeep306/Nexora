@@ -3361,6 +3361,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "All that is used between two uses of a block fits into the cache, so a second use never misses. Only first uses miss: $n$ of $N$, so $n/N$, A.\n\n- **Works when:** LRU, and the block and those in between fit into $A$ places. The key takes $A \\ge k$ to mean this.\n- **Fails when:** exactly $k = A$ others come in between. Read strictly, that block would be gone.",
       "optionAnalysis": [
         {
           "option": "A",

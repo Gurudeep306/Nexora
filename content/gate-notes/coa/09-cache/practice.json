@@ -524,5 +524,160 @@
    "fig-which"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-04-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A 2-way set associative cache has 8 lines, is empty at first and uses LRU. The blocks 5, 1, 5, 9, 1, 2, 6, 5, 2, 9 are read in this order. How many reads miss?",
+  "answer": 8,
+  "solution": [
+   "4 sets. Set 1 sees 5, 1, 5, 9, 1, 5, 9 and set 2 sees 2, 6, 2.",
+   "Set 1: 5 and 1 miss, 5 hits. 9 pushes out 1, 1 pushes out 5, 5 pushes out 9, 9 pushes out 1: 6 misses.",
+   "Set 2: 2 and 6 miss, 2 hits: 2 misses."
+  ],
+  "concept": "Split the list by sets, then run each set alone.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "That is FIFO: in set 1 block 5 would leave first, and 1 and 9 would hit later. The rule is LRU."
+   },
+   {
+    "answer": 5,
+    "why": "Only 5 different blocks are used, but some of them come back after they were pushed out."
+   }
+  ],
+  "blocks": [
+   "fig-leaves",
+   "ex-in-sets"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-04-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A fully associative cache has 3 lines and uses **FIFO**. How many of the reads 3, 1, 4, 3, 5, 3, 1, 4 miss?",
+  "answer": 7,
+  "solution": [
+   "3, 1, 4 miss, then 3 hits. The queue stays 3, 1, 4.",
+   "5 pushes out 3. Then 3 pushes out 1, 1 pushes out 4, and 4 pushes out 5.",
+   "$3 + 4 = 7$."
+  ],
+  "concept": "FIFO looks only at the arrival.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "That is LRU: there the hit on 3 saves it when 5 comes."
+   }
+  ],
+  "blocks": [
+   "fig-replace",
+   "trap-hit-moves"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-04-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A loop reads 12 different blocks in the same order and runs 100 times. The cache is fully associative and uses LRU. What is the smallest number of lines for a hit rate of 99%?",
+  "answer": 12,
+  "solution": [
+   "Between two uses of a block come the 11 others.",
+   "LRU hits if fewer different blocks came in between than there are lines: $11 < k$, so $k = 12$.",
+   "Then only the first round misses: $12/1200 = 1\\%$."
+  ],
+  "concept": "LRU needs room for the block itself and for all others in between.",
+  "common_wrong": [
+   {
+    "answer": 11,
+    "why": "With 11 lines each block has just been thrown out when it is needed: hit rate 0%."
+   }
+  ],
+  "blocks": [
+   "trick-between",
+   "ex-round"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-04-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A direct mapped cache has 16 lines and is empty at first. The reads 0, 16, 3 are repeated 8 times. How many **conflict** misses are there?",
+  "answer": 14,
+  "solution": [
+   "0 and 16 share line 0 and push each other out: both miss in all 8 rounds, 16 misses. Block 3 misses once.",
+   "17 misses in all. Three blocks fit into 16 lines, so there are no capacity misses.",
+   "$17 - 3 = 14$."
+  ],
+  "concept": "If everything would fit, conflict = misses − different blocks.",
+  "common_wrong": [
+   {
+    "answer": 16,
+    "why": "The first use of 0 and of 16 are first misses, not conflicts."
+   },
+   {
+    "answer": 17,
+    "why": "Those are all misses."
+   }
+  ],
+  "blocks": [
+   "trick-minus-first",
+   "ex-only-conflict"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-04-q05",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A direct mapped cache needs no replacement policy"
+   },
+   {
+    "l": "B",
+    "t": "A fully associative cache with LRU has no conflict misses"
+   },
+   {
+    "l": "C",
+    "t": "With LRU, a fully associative cache may miss more often after it gets more lines"
+   },
+   {
+    "l": "D",
+    "t": "A processor can use the optimal policy if it is fast enough"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "A: a block has one place, so there is nothing to choose.",
+   "B: conflict means that this very cache would hit.",
+   "C: that happens with FIFO. A larger LRU cache holds everything the smaller one holds.",
+   "D: the optimal policy needs the future reads, which nobody knows."
+  ],
+  "concept": "Know what each rule looks at.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Belady’s anomaly belongs to FIFO."
+   },
+   {
+    "answer": "D",
+    "why": "Speed does not help. The information is missing."
+   }
+  ],
+  "blocks": [
+   "ex-more-lines",
+   "fig-compare",
+   "ex-only-capacity"
+  ],
+  "source": "nexora"
  }
 ]

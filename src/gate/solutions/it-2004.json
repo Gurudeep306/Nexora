@@ -2970,6 +2970,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "7 takes the line of the block unused for longest. Go back from 7 until 8 different blocks are found: 25, 16, 3, 8, 22, 45, 35, **6**. So 6 leaves. It came in as the sixth block (4, 3, 25, 8, 19, 6), so it stands in line 5: B.\n\n- **Works when:** the victim has never been thrown out before, and empty lines are filled in order.\n- **Fails when:** the victim had come in twice. Then follow the lines forwards.",
       "optionAnalysis": [
         {
           "option": "A",
