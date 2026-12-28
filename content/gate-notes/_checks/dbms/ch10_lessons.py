@@ -82,3 +82,27 @@ def most(order, levels):
 
 
 assert (fewest(5, 3), most(5, 3)) == (17, 124)
+
+# ── b-tree-deletion ─────────────────────────────────────────────────────────
+def without(start, order, *keys, **how):
+    t = grown(start, order, [], type="b", **how)
+    for k in keys:
+        t.drop(k)
+        sound(t)
+    return drawn(t)
+
+
+f = FIGS["b-remove"]
+assert f["start"][1][0] == [20] and f["tries"] == ["10"]
+assert without(FIGS["b-lower"]["start"], 3, 70) == [[[20, 40]], [[10], [30], [50, 60]]]
+start = [[40], [[10, 20, 30]], [[50, 60, 70]]]
+assert without(start, 5, 40) == [[[50]], [[10, 20, 30], [60, 70]]] and without(start, 5, 40, heir="previous")[0] == [[30]]
+for name in ("b-delete",):
+    for tries in FIGS[name]["tries"]:
+        without(FIGS[name]["start"], 5, *map(int, tries.split()))
+# The task under the lab can be solved: an insert that writes 5 blocks, then deletes that make the tree lower.
+t = b(3, range(1, 7))
+s = sum(t.splits.values())
+t.add(7)
+assert 2 * (sum(t.splits.values()) - s) + 1 == 5 and len(drawn(t)) == 3
+assert len(drawn(t.drop(7).drop(5))) == 2

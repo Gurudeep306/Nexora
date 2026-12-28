@@ -77,9 +77,9 @@ A crowded table in a restaurant. When too many people sit down, the table is div
 :::
 
 :::note{#rule-splits title="Rule: a split runs up, until somebody has room" depth="quick"}
-$$\text{one insert: at most } L \text{ splits, and } L + 1 \text{ new nodes}$$
+$$\text{splits} \le L \qquad \text{new nodes} \le L + 1$$
 
-$L$ is the number of levels before the insert. Each split makes one new node, and the split of the root makes a new root as well.
+This is for **one** insert, and $L$ is the number of levels before it. Each split makes one new node, and the split of the root makes a new root as well.
 :::
 
 ::::example{#ex-splits level="medium" title="Seven keys, order 3" depth="quick"}

@@ -227,4 +227,81 @@ def bounds():
     assert "2m^{h-1}(m-1)" in answer and "(2m-1)^h(2m-2)" in answer
 
 
+# ──────────────────────────────────────────────────────── 4  b-tree-deletion
+def written(before, after):
+    """Blocks written: every node of the new tree that was not there before, key for key."""
+    old = [tuple(n) for level in before for n in level]
+    new = [tuple(n) for level in after for n in level]
+    for n in old:
+        if n in new:
+            new.remove(n)
+    return len(new)
+
+
+def shot(t):
+    """The nodes as they are now: a tree changes its own lists."""
+    return json.loads(json.dumps(drawn(t)))
+
+
+def dropped(name, key, order, **how):
+    t = grown(FIGS[name]["start"], order, [], type="b", **how)
+    before = shot(t)
+    t.drop(key)
+    sound(t)
+    return before, shot(t)
+
+
+@proves("trick-count-before-draw", "ex-lend", "ex-melt", "ex-lower", "it-2007-cs-85")
+def deletes():
+    """A leaf above its minimum changes alone, on many random trees; the exam's tree with both conventions."""
+    assert dropped("ex-lend", 10, 5)[1] == [[[40]], [[20, 30], [50, 60]]]
+    assert dropped("ex-melt", 50, 5)[1] == [[[60]], [[10, 20, 30, 40], [70, 80]]]
+    assert dropped("ex-lower", 10, 3)[1] == [[[40, 60]], [[20, 30], [50], [70]]]
+    alone = 0
+    for _ in range(600):
+        order = rnd.randint(3, 6)
+        t = build(rnd.sample(range(100), 30), order, type="b")
+        before = shot(t)
+        leaf = rnd.choice(before[-1])[:]
+        spare = len(before) == 1 or len(leaf) > -(-order // 2) - 1
+        t.drop(rnd.choice(leaf))
+        sound(t)
+        after = [tuple(n) for level in shot(t) for n in level]
+        others = [tuple(n) for level in before for n in level if n != leaf]
+        assert all(n in after for n in others) == spare
+        assert not spare or written(before, shot(t)) == 1
+        alone += spare
+    assert 100 < alone < 500
+    exam = [[50], [[30], [[10, 20]], [[40]]], [[70], [[60]], [[80]]]]
+    for heir, root, stays in (("next", [30], True), ("previous", None, False)):
+        t = grown(exam, 3, [15, 25], type="b", heir=heir)
+        t.drop(50)
+        nodes = shot(t)
+        assert len(nodes) == 3 and nodes[0] != [[50]] and ([20, 25] in nodes[2]) == stays
+        assert root is None or nodes[0] == [root]
+    key("it-2007-cs-85", "A")
+
+
+@proves("trick-two-per-split", "ex-cost-room", "ex-cost-borrow", "ex-cost-memory")
+def disk():
+    """2s + 1 nodes differ after s splits, on every insert of many random trees."""
+    seen = set()
+    for _ in range(150):
+        order = rnd.randint(3, 6)
+        t = Tree(order, type="b")
+        for k in rnd.sample(range(200), 60):
+            before, s = shot(t), total(t)
+            t.add(k)
+            s = total(t) - s
+            seen.add(s)
+            assert written(before, shot(t)) == 2 * s + 1
+    assert {0, 1, 2, 3} <= seen
+    a, b = (build(range(10, 10 * n + 1, 10), 4, type="b") for n in (5, 6))
+    assert shot(a) == [[[30]], [[10, 20], [40, 50]]] and written(shot(a), shot(b)) == 1
+    t = build(range(10, 70, 10), 5, type="b")
+    before = shot(t)
+    assert before == [[[30]], [[10, 20], [40, 50, 60]]] and written(before, shot(t.drop(10))) == 3
+    assert 1000 * (4 - 2) == 2000
+
+
 finish("10-indexing")

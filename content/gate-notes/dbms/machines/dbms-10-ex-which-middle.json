@@ -17,12 +17,12 @@
       "options": [
         [
           "left",
-          "left",
+          "longer half left",
           {}
         ],
         [
           "right",
-          "right",
+          "longer half right",
           {
             "more": "right"
           }

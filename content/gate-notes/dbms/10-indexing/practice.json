@@ -678,5 +678,191 @@
       "trick-leaves-first"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-04-q01",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A B-tree of order 5 has the root (50) and the leaves (20, 30, 40) and (60, 70). The key 60 is deleted. What is the root afterwards?",
+    "options": [
+      {
+        "l": "A",
+        "t": "(40)"
+      },
+      {
+        "l": "B",
+        "t": "(50)"
+      },
+      {
+        "l": "C",
+        "t": "(70)"
+      },
+      {
+        "l": "D",
+        "t": "(30)"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "The right leaf keeps only 70, but 2 keys are needed.",
+      "The left leaf has 3 keys and can lend: 40 goes up, 50 comes down.",
+      "Root (40), leaves (20, 30) and (50, 70)."
+    ],
+    "concept": "A borrow goes round through the parent.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "40 cannot jump over 50. The key in the parent changes."
+      },
+      {
+        "answer": "D",
+        "why": "The sibling lends its largest key, not the middle one."
+      }
+    ],
+    "blocks": [
+      "rule-delete",
+      "ex-lend"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-04-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A B-tree has order 12: a node has at most 12 children. How many keys must a node have at least, if it is not the root?",
+    "answer": 5,
+    "solution": [
+      "At least $\\lceil 12/2 \\rceil = 6$ children.",
+      "One key less than children: 5."
+    ],
+    "concept": "Half of the children, minus one.",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "This is the number of children."
+      },
+      {
+        "answer": 1,
+        "why": "Only the root may have a single key."
+      }
+    ],
+    "blocks": [
+      "rule-delete"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-04-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Two leaves of a B-tree are merged after a delete. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The key between them moves down from the parent."
+      },
+      {
+        "l": "B",
+        "t": "The parent has one key less."
+      },
+      {
+        "l": "C",
+        "t": "The tree always gets one level lower."
+      },
+      {
+        "l": "D",
+        "t": "The parent may have to borrow or merge as well."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "The new node holds both rests and the key between them. A and B are true.",
+      "The parent may fall below its minimum. D is true.",
+      "The tree gets lower only if the root loses its last key. C is false."
+    ],
+    "concept": "A merge passes the problem to the parent.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "The parent has lost a key, so it may be too empty now."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "Most merges end below the root."
+      }
+    ],
+    "blocks": [
+      "rule-delete",
+      "ex-melt",
+      "ex-lower"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-04-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A B-tree has 3 levels and every node on the path is full. A key is inserted. How many nodes are written, each of them once at the end?",
+    "answer": 7,
+    "solution": [
+      "3 splits: each writes two nodes, 6 in all.",
+      "The new root takes the last key: 1 more."
+    ],
+    "concept": "Two for each split, one for the last key.",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "This forgets the new root."
+      },
+      {
+        "answer": 4,
+        "why": "These are only the new nodes. The old halves have changed too."
+      }
+    ],
+    "blocks": [
+      "rule-cost",
+      "trick-two-per-split"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-04-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A B-tree of order 5 has the root (30, 60) and the leaves (10, 20), (40, 50) and (70, 80). Nothing is in memory. The key 10 is deleted, and the leaf merges with its only direct sibling. How many blocks are read and written **together**, if the empty block needs no write?",
+    "answer": 5,
+    "solution": [
+      "Read: the root, the leaf and the sibling. 3 blocks.",
+      "Write: the merged leaf and the root, which lost 30. 2 blocks.",
+      "$3 + 2 = 5$."
+    ],
+    "concept": "Count the nodes that were looked at, then those that changed.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "The sibling must be read to know that it cannot lend."
+      },
+      {
+        "answer": 6,
+        "why": "The third leaf is no direct sibling of the first one. It is not touched."
+      }
+    ],
+    "blocks": [
+      "rule-cost",
+      "ex-melt"
+    ],
+    "source": "nexora"
   }
 ]

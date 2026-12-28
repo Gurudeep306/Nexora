@@ -2,8 +2,9 @@
   "kind": "database",
   "view": "index/remove",
   "title": "Borrow or merge?",
-  "hint": "Delete other keys. Which one makes the tree lower?",
+  "hint": "Follow the key that comes down and the one that goes up.",
   "data": {
+    "fixed": true,
     "rules": {
       "type": "b",
       "order": 4
@@ -51,10 +52,7 @@
       ]
     ],
     "tries": [
-      "10",
-      "50 70",
-      "40",
-      "90 80"
+      "10"
     ]
   }
 }

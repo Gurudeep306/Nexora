@@ -52,7 +52,7 @@ add("b-insert", "index/insert", "Keys drop into a B-tree", "Type your own keys. 
 add("b-search", "index/search", "One key in a B-tree", "Look for 40, then for 45.", rules=B4, start=[[40], [[20], [[10]], [[30]]], [[60, 80], [[50]], [[70]], [[90]]]], find=70)
 add("b-node", "index/node", "A B-tree node is filled", "Make the key longer. What happens to the order?", form="b", block=128, key=10, ptr=6, rec=8)
 add("bounds", "index/bounds", "The thinnest and the fattest tree", "Set order 100. How many keys do 4 levels hold at least?", order=3, high=3)
-HALF = dict(key="half", label="The longer half", options=[["left", "left", {}], ["right", "right", dict(more="right")]])
+HALF = dict(key="half", label="The longer half", options=[["left", "longer half left", {}], ["right", "longer half right", dict(more="right")]])
 add("b-splits", "index/insert", "Ten keys, order 4", "Put the longer half on the right and count again.", rules=B4, brief=True, tries=["1 2 3 4 5 6 7 8 9 10", "5 2 8 1 3 6 9 4 7 10"], compare=HALF)
 add("b-after", "index/insert", "Two inserts into a tree", "Which nodes never change?", rules=B3, start=[[60], [[30], [[10, 20]], [[40, 50]]], [[80], [[70]], [[90]]]], tries=["45 25", "95 65", "5"])
 add("ex-seven", "index/insert", "Seven keys, order 3", fixed=True, rules=B3, tries=["1 2 3 4 5 6 7"])
@@ -67,7 +67,17 @@ add("ex-hundred", "index/bounds", "Order 100, four levels", fixed=True, order=10
 add("b-lab", "index/lab", "Your tree, your keys", "The last operation is shown in every detail. Each node is one block on the disk.", wide=True, type="b", order=4, tries=["50 20 80 10 30 60 90 70 40 -20", "1 2 3 4 5 6 7 8 9 10 11", "10 20 30 40 50 60 -10 -20", "5 15 25 35 45 55 ?45"])
 
 # ── b-tree-deletion ─────────────────────────────────────────────────────────
-add("b-remove", "index/remove", "Borrow or merge?", "Delete other keys. Which one makes the tree lower?", rules=B4, start=[[40], [[20], [[10]], [[30, 35]]], [[60, 80], [[50]], [[70]], [[90]]]], tries=["10", "50 70", "40", "90 80"])
+add("b-remove", "index/remove", "Borrow or merge?", "Follow the key that comes down and the one that goes up.", fixed=True, rules=B4, start=[[40], [[20], [[10]], [[30, 35]]], [[60, 80], [[50]], [[70]], [[90]]]], tries=["10"])
+B5 = yn("b", 5)
+LOW = [[40], [[20], [[10]], [[30]]], [[60], [[50]], [[70]]]]
+LEND, MELT = [[30], [[10, 20]], [[40, 50, 60]]], [[30, 60], [[10, 20]], [[40, 50]], [[70, 80]]]
+add("b-lower", "index/remove", "The merge runs up to the root", "How many nodes are left?", fixed=True, rules=B3, start=LOW, tries=["70"])
+add("b-delete", "index/remove", "A larger tree, your deletes", "Delete 45, then try 45 and 40 together.", rules=B5, start=[[50], [[20, 35], [[5, 10, 15]], [[25, 30]], [[40, 45]]], [[70, 85], [[55, 60, 65]], [[75, 80]], [[90, 95]]]], tries=["45", "30", "75 80", "50"])
+add("ex-lend", "index/remove", "The sibling lends", fixed=True, rules=B5, start=LEND, tries=["10"])
+add("ex-melt", "index/remove", "Nobody can lend", fixed=True, rules=B5, start=MELT, tries=["50"])
+add("ex-lower", "index/remove", "One key, one level less", fixed=True, rules=B3, start=LOW, tries=["10"])
+add("ex-cost-room", "index/lab", "An insert without a split", fixed=True, type="b", order=4, tries=["10 20 30 40 50 60"])
+add("ex-cost-borrow", "index/lab", "A delete that borrows", fixed=True, type="b", order=5, tries=["10 20 30 40 50 60 -10"])
 
 # ── bplus-trees ─────────────────────────────────────────────────────────────
 add("shapes", "index/shapes", "The same 15 keys in three trees", "Which tree reads the fewest blocks?", keys=[5 * i for i in range(1, 16)], order=5, leaf=4, find=55, wide=True)

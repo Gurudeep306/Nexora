@@ -58,4 +58,26 @@ answer(P + "03-q04", btree_order(2048, 16, 8, 8))
 answer(P + "03-q05", fewest(7, 4))
 answer(P + "03-q06", choices(**{o: fewest(5, h) <= 100 <= 5**h - 1 for o, h in zip("ABCD", (2, 3, 4, 5))}))
 
+# ── b-tree-deletion ─────────────────────────────────────────────────────────
+def shrunk(start, order, k):
+    t = Tree(order, type="b")
+    t.root = start
+    return drawn(t.drop(k))
+
+
+answer(P + "04-q01", {40: "A", 50: "B", 70: "C", 30: "D"}[shrunk([[50], [[20, 30, 40]], [[60, 70]]], 5, 60)[0][0][0]])
+answer(P + "04-q02", -(-12 // 2) - 1)
+merged = shrunk([[30, 60], [[10, 20]], [[40, 50]], [[70, 80]]], 5, 10)
+assert merged == [[[60]], [[20, 30, 40, 50], [70, 80]]]
+answer(P + "04-q03", choices(A=30 in merged[1][0], B=len(merged[0][0]) == 1, C=len(merged) < 2, D=True))
+t, most = Tree(3, type="b"), 0
+for k in range(1, 16):
+    before, s = {tuple(n) for level in drawn(t) for n in level}, sum(t.splits.values())
+    t.add(k)
+    if sum(t.splits.values()) - s == 3:
+        most = len({tuple(n) for level in drawn(t) for n in level} - before)
+answer(P + "04-q04", most)
+old = {(30, 60), (10, 20), (40, 50), (70, 80)}
+answer(P + "04-q05", 3 + len({tuple(n) for level in merged for n in level} - old))
+
 all_answered(P)

@@ -67,11 +67,11 @@ const NAME = { insert: 'Insert', delete: 'Delete', find: 'Find' }
 export const views: Views = {
   /** One step for each operation, and the last one in every detail. */
   lab: view<{ type: Kind['type']; order: number; tries: string[]; fixed?: boolean }>({
-    controls: (d) => [
-      { kind: 'text', key: 'ops', label: '30 inserts, -30 deletes, ?30 finds', tries: d.tries, max: 80 },
+    controls: (d) => (d.fixed ? [] : [
+      { kind: 'text', key: 'ops', label: '30, -30 or ?30', tries: d.tries, max: 80 },
       { kind: 'choice', key: 'type', label: 'Tree', options: [['b', 'B-tree'], ['b+', 'B+ tree']], value: d.type },
       { kind: 'number', key: 'order', label: 'Order', min: 3, max: 7, value: d.order },
-    ],
+    ]),
     make: (d, input) => {
       const k: Kind = { type: (input.type ?? d.type) as Kind['type'], order: Number(input.order ?? d.order) }
       const done = replay(parse(input.ops ?? d.tries[0]), k)

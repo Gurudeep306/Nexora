@@ -6532,7 +6532,8 @@
       "pitfalls": [
         "Using the predecessor K40: borrowing from (K20, K25) then destroys that node and no option fits."
       ],
-      "verification": "In-order listing after deletion: K10 K15 K20 K25 K30 K40 K60 K70 K80 — K50 gone, all nodes legal."
+      "verification": "In-order listing after deletion: K10 K15 K20 K25 K30 K40 K60 K70 K80 — K50 gone, all nodes legal.",
+      "shortcut": "K50 is an inner key: K60 takes its place, and its leaf is empty. K80 cannot lend: merge to (K70, K80). The node above is empty now, but (K15, K30) can lend: K30 goes up to the root. Three levels stay, (K20, K25) was never touched, the root is new: A.\n\n- **Works when:** the **next larger** key takes the place.\n- **Fails when:** the next smaller key K40 is used. Then (K20, K25) changes, and no option fits. The printed statement (ii) also lost its node: it means (K20, K25)."
     }
   }
 }
