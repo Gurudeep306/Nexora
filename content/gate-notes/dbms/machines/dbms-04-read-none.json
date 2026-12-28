@@ -1,0 +1,46 @@
+{
+  "kind": "database",
+  "view": "algebra/partners",
+  "title": "Who never loses?",
+  "hint": "There are two at the end. Why?",
+  "wide": true,
+  "data": {
+    "tables": {
+      "emp": {
+        "cols": "id* age",
+        "rows": [
+          [
+            "e1",
+            30
+          ],
+          [
+            "e2",
+            25
+          ],
+          [
+            "e3",
+            41
+          ],
+          [
+            "e4",
+            25
+          ]
+        ]
+      }
+    },
+    "outer": "emp",
+    "inner": "emp",
+    "test": "i.age < o.age",
+    "keep": "none",
+    "words": [
+      "younger",
+      "not younger"
+    ],
+    "called": "id",
+    "open": [
+      "One person younger, and you go",
+      "Each employee is held against all others. Whoever has somebody younger is taken away by the minus."
+    ],
+    "end": "Nobody is younger than e2 and e4. A tie at the bottom leaves both."
+  }
+}

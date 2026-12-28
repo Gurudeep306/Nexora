@@ -6,7 +6,7 @@ import { Icon } from '@/components/icon/Icon'
 import { Button } from '@/components/sc/button'
 import type { PackBreak } from '../../content/languages/pack'
 import type { PlLang } from '../../content/languages/langs'
-import { CodeMorph, Span, useTokens } from './Code'
+import { CodeMorph, setIn, Span, useTokens } from './Code'
 import { Inline } from '../../md'
 import type { Said } from '../../types'
 import { saidIn } from '../../ten'
@@ -125,7 +125,7 @@ export function Lines({ code: source, lang, label, tapped, wrong, missing, onTap
           const body = (
             <>
               <span className="plb-tap-n">{n}</span>
-              <span>
+              <span className="plb-tap-code" style={setIn(l)}>
                 <Span text={l} tokens={tokens?.[i]} lang={lang} />
               </span>
             </>

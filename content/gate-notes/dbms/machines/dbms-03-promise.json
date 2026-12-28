@@ -1,0 +1,41 @@
+{
+  "kind": "database",
+  "view": "relations/refute",
+  "title": "Four names, all different",
+  "hint": "Would you make name the key?",
+  "data": {
+    "college": {
+      "table": "student",
+      "cols": [
+        "roll",
+        "name",
+        "year"
+      ],
+      "rows": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    "claim": "name",
+    "more": [
+      {
+        "cells": [
+          5,
+          "Divya",
+          3
+        ],
+        "why": "Divya joins. The names still differ, and we feel safer, without a reason."
+      },
+      {
+        "cells": [
+          7,
+          "Ravi",
+          3
+        ],
+        "why": "A second Ravi joins. Nobody can forbid that: two people may share a name."
+      }
+    ]
+  }
+}

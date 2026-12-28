@@ -1,0 +1,44 @@
+{
+  "kind": "database",
+  "view": "relations/cascade",
+  "title": "Follow the wave",
+  "hint": "Type rows of your own. Write down the rows that go before you press play.",
+  "data": {
+    "cols": [
+      "K",
+      "F"
+    ],
+    "tries": [
+      {
+        "name": "A long chain",
+        "lines": [
+          "1 1",
+          "2 1",
+          "3 2",
+          "4 3",
+          "5 1"
+        ],
+        "del": 2
+      },
+      {
+        "name": "A ring",
+        "lines": [
+          "1 3",
+          "2 1",
+          "3 2",
+          "4 4"
+        ],
+        "del": 1
+      },
+      {
+        "name": "Nobody points",
+        "lines": [
+          "1 NULL",
+          "2 1",
+          "3 1"
+        ],
+        "del": 3
+      }
+    ]
+  }
+}

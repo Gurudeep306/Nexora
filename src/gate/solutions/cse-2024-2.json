@@ -1957,7 +1957,7 @@
           "reason": "Isolation is about concurrent transactions not seeing each other's intermediate states."
         }
       ],
-      "shortcut": "\"Persist after commit despite crash\" → D of ACID.",
+      "shortcut": "Was “done” said before the crash? Yes: the user has been informed. What was said to be done must stay, and that is durability.\n\n- **Works when:** a sentence has a crash and tells you whether the commit came first.\n- **Fails when:** the crash comes **before** the commit. The same words “system crashes” then ask for atomicity: the half must go.",
       "pitfalls": [
         "Confusing durability with atomicity — atomicity is about *partial* transactions, durability about *committed* ones."
       ],
@@ -2726,7 +2726,7 @@
           "reason": "Two transactions in their growing phases can each hold one item and request the other's, giving a circular wait; basic 2PL does not prevent deadlock."
         }
       ],
-      "shortcut": "Remember the pair of facts: 2PL ⇒ conflict serializable (yes), 2PL ⇒ deadlock-free (no). Statement (C) is the definition and (B) contradicts it.",
+      "shortcut": "Two phases: take locks, then only give back. C is the rule itself. The phases give serializability (A), and nothing in them stops a circle of waiting (D). B describes a lock around each access, which breaks the rule.\n\n- **Works when:** the question means basic 2PL.\n- **Fails when:** it says conservative 2PL. There all locks come first, and D would be false.",
       "pitfalls": [
         "Thinking 2PL prevents deadlocks — that is conservative (static) 2PL, not basic 2PL.",
         "Reading (A) as \"2PL permits all serializable schedules\" — it does not, but every schedule it permits is serializable, which is what (A) says."
@@ -5109,7 +5109,7 @@
           "reason": "Four products are never needed here; the minimum is 2."
         }
       ],
-      "shortcut": "\"At least $k$\" with only $\\sigma, \\pi, \\times, \\rho$ needs $k$ copies of the relation, i.e. $k - 1$ cross products; here $k = 3$.",
+      "shortcut": "Three persons need three fingers in $Person$, so three copies and **2** signs $\\times$. Answer **B**.\n\n- **Works when:** only $\\sigma$, $\\pi$, $\\rho$ and $\\times$ are allowed, and city stands in the same table.\n- **Fails when:** a counting operator is allowed: then no product is needed. If the city’s name stood in a second table, one more product would be.",
       "pitfalls": [
         "Forgetting the pairwise $pid$ inequalities — without them one person can be matched with himself and every city qualifies.",
         "Counting the copies (3) instead of the products (2)."

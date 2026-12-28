@@ -137,3 +137,11 @@ test('the figures and the checks in Python use one college', async () => {
   assert.deepEqual(Object.fromEntries(Object.entries(COLLEGE).map(([n, t]) => [n, t.rows])), py.rows);
   assert.deepEqual(table('student', { cols: ['name'], rows: (r) => r.dept_id === null }).rows.map((r) => [r.id, r.cells]), [['8', ['Zoya']]]);
 });
+
+test('the train bookings of the figures, the checks and the SQL editor are the same rows', async () => {
+  const said = execFileSync('node', [path.join(root, 'scripts/gate-notes/railway.mjs'), '--check'], { encoding: 'utf8' });
+  assert.match(said, /8 tables, 72 rows/);
+  const { rail } = await load('database/railway.ts');
+  assert.deepEqual(rail('booking', { cols: ['pnr', 'day', 'seat_no'], rows: (r) => r.status === 'WL' }).rows.map((r) => r.cells), [[4109, '16 Jan', null], [4111, '15 Jan', null]]);
+  assert.equal(rail('run').rows[0].id, '29101-15Jan');
+});

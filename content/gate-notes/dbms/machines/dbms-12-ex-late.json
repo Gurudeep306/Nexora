@@ -1,0 +1,8 @@
+{
+  "kind": "database",
+  "view": "schedules/states",
+  "title": "A crash after the last step",
+  "data": {
+    "first": "late"
+  }
+}

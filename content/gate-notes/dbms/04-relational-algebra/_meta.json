@@ -1,0 +1,5 @@
+{
+  "title": "Relational algebra",
+  "summary": "A few small operations that turn tables into tables: cut rows, close columns, join, divide, and chain them into any question.",
+  "flow": true
+}

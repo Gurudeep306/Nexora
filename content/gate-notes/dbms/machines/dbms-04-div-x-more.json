@@ -1,0 +1,55 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "More than asked is fine",
+  "data": {
+    "tables": {
+      "CR": {
+        "cols": "st* co*",
+        "rows": [
+          [
+            "P",
+            "A"
+          ],
+          [
+            "P",
+            "B"
+          ],
+          [
+            "Q",
+            "B"
+          ],
+          [
+            "R",
+            "A"
+          ],
+          [
+            "R",
+            "B"
+          ],
+          [
+            "R",
+            "D"
+          ]
+        ]
+      },
+      "t": {
+        "cols": "co",
+        "rows": [
+          [
+            "A"
+          ],
+          [
+            "B"
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "CR ÷ t",
+        "expr": "CR ÷ t"
+      }
+    ]
+  }
+}

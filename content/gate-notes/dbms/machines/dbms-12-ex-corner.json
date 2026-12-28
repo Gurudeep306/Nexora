@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "view": "schedules/ways",
+  "title": "Last against first",
+  "data": {
+    "programs": [
+      "r1(X) r1(Y) w1(Y)",
+      "r2(Y) w2(Y) r2(Z)"
+    ],
+    "count": "serializable"
+  }
+}

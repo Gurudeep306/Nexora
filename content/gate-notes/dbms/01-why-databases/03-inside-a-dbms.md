@@ -98,11 +98,11 @@ work arrives: as text, as a plan, as rows, as blocks, or as a promise.
 At 9:00 a query needs 2 seconds. At 9:01 the same query needs 20 milliseconds, with the same plan and the same rows. Which part made the difference?
 
 :::step{why="The text, the plan and the rows are the same."}
-not the parser, not the optimiser, not the executor
+Parser, optimiser and executor do the same work twice.
 :::
 
-:::step{why="What is different at 9:01?"}
-The blocks are in memory now.
+:::step{why="The first run has brought the blocks into memory."}
+At 9:01 the buffer manager has them already.
 :::
 
 :::answer
@@ -127,8 +127,8 @@ You ask for the column `rol` of `student`. How far does the question get, and ho
 The parser can cut it up.
 :::
 
-:::step{why="Is there a column `rol`?"}
-The catalog says no.
+:::step{why="The catalog lists all columns, and `rol` is not one of them."}
+The check of the names fails.
 :::
 
 :::answer
@@ -142,11 +142,11 @@ It ends **before the optimiser**. No block of `student` is read.
 ::::example{#ex-twice view="row" level="medium" title="The same question twice" adds="the buffer keeps whole blocks" depth="quick"}
 Block 0 holds the rows 1 and 2, and memory is empty. A program asks for row 1, then for row 1 again, then for row 2. How often is the disk read?
 
-:::step{why="Row 1 the first time: block 0 is missing."}
+:::step{why="Row 1 is asked for the first time, and block 0 is not in memory."}
 1 read
 :::
 
-:::step{why="Row 1 again: the block is there."}
+:::step{why="Row 1 is asked for again, and its block is there."}
 0 reads
 :::
 
@@ -165,12 +165,12 @@ Block 0 holds the rows 1 and 2, and memory is empty. A program asks for row 1, t
 ::::example{#ex-after-crash view="row" level="gate" title="Two changes and a crash" adds="what counts is the log, not the disk" depth="quick"}
 Change P was committed, but its block was not yet written to the disk. Change Q was not finished, but its block **was** written to the disk already. Then the power fails. What does recovery do with each?
 
-:::step{why="P: the user got the answer “done”. The disk does not have it."}
-Do it again from the log.
+:::step{why="The user got the answer “done”, but the disk does not have the change."}
+P is done again from the log.
 :::
 
-:::step{why="Q: the user never got an answer. The disk has half of it."}
-Take it back, with the old value in the log.
+:::step{why="The user never got an answer, and the disk has half of the change."}
+Q is taken back, with the old value from the log.
 :::
 
 :::answer
@@ -209,16 +209,16 @@ the database afterwards and ask: what is different now?
 ::::example{#ex-five-orders level="medium" title="Five orders on one morning" depth="quick"}
 Sort: (P) a new table `club`, (Q) the clerk may read `club`, (R) 12 clubs are entered, (S) `club` gets a column `fee`, (T) all fees are set to 100.
 
-:::step{why="P and S change the form."}
-DDL
+:::step{why="They change the form of a table."}
+P and S are **DDL**.
 :::
 
-:::step{why="Q changes a right."}
-DCL
+:::step{why="It changes a right."}
+Q is **DCL**.
 :::
 
-:::step{why="R and T change rows."}
-DML
+:::step{why="They change rows."}
+R and T are **DML**.
 :::
 
 :::answer
@@ -239,12 +239,12 @@ Imagine that the table has no rows. An order that still has an effect is DDL (or
 ::::example{#ex-empty view="row" level="easy" title="Three ways to lose the clubs" adds="deleting all rows leaves the table" depth="quick"}
 Three orders: delete one row of `club`, delete all rows of `club`, remove the table `club`. Which of them is DDL?
 
-:::step{why="After the first two there is still a table `club` with its columns."}
-DML
+:::step{why="After them there is still a table `club` with its columns."}
+The first two are **DML**.
 :::
 
-:::step{why="After the third the catalog has no `club` any more."}
-DDL
+:::step{why="After it the catalog has no `club` any more."}
+The third is **DDL**.
 :::
 
 :::answer
@@ -258,16 +258,16 @@ Only the **third**.
 ::::example{#ex-who view="row" level="medium" title="Who gives this order?" adds="users differ by what they know" depth="quick"}
 A traveller buys a ticket on a website. Somebody wrote the program for the button. Somebody else decided that the file gets an index. Name the three roles.
 
-:::step{why="Uses a finished program, never sees a table."}
-end user (naive user)
+:::step{why="This person uses a finished program and never sees a table."}
+The first is an end user (naive user).
 :::
 
-:::step{why="Puts queries into a program."}
-application programmer
+:::step{why="This person puts queries into a program."}
+The second is an application programmer.
 :::
 
-:::step{why="Decides about storage and rights."}
-database administrator (DBA)
+:::step{why="This person decides about storage and rights."}
+The third is the database administrator (DBA).
 :::
 
 :::answer
@@ -281,16 +281,16 @@ database administrator (DBA)
 ::::example{#ex-index-order view="row" level="gate" title="Is an index DDL?" adds="the internal level is described in the catalog too" depth="quick"}
 “Build an index on `name` of `student`.” Is this DDL or DML? Does the answer of any query change?
 
-:::step{why="Is a row different afterwards?"}
-No.
+:::step{why="An index only helps to find rows."}
+No row is different afterwards.
 :::
 
-:::step{why="Is something new to be described?"}
-Yes: the catalog lists the index.
+:::step{why="The catalog must describe the index."}
+The catalog has something new.
 :::
 
-:::step{why="Do the answers change?"}
-No, the tables are the same. Only the plans can change.
+:::step{why="The tables are the same."}
+No answer changes. Only the plans can change.
 :::
 
 :::answer

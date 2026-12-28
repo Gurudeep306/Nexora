@@ -1,0 +1,112 @@
+[
+  {
+    "id": "mod-moves",
+    "name": "Keys that move, rest of a division",
+    "tex": "\\frac{m}{m+1}",
+    "when": "one machine is added to m, and the keys are spread evenly",
+    "wrong": "taking 1/(m + 1), which is the share that stays",
+    "lesson": "distributed",
+    "derive": "fig-place",
+    "example": "ex-move"
+  },
+  {
+    "id": "ring-moves",
+    "name": "Keys that move on a circle",
+    "tex": "\\approx \\frac{1}{m+1}",
+    "when": "one machine is added to m; an average over many places on the circle",
+    "wrong": "thinking that every machine gives something: only one neighbour does",
+    "lesson": "distributed",
+    "derive": "fig-circle",
+    "example": "ex-ring"
+  },
+  {
+    "id": "2pc-messages",
+    "name": "Messages of a two-phase commit",
+    "tex": "4n",
+    "when": "n machines beside the coordinator, all vote yes, nothing is lost; question, vote, decision, done",
+    "wrong": "leaving out the last “done”, or counting the coordinator as one of the n",
+    "lesson": "distributed",
+    "derive": "fig-commit",
+    "example": "ex-logged"
+  },
+  {
+    "id": "quorum-read",
+    "name": "A read meets the last write",
+    "tex": "r + w > n",
+    "when": "n copies with version numbers, the reader takes the highest",
+    "wrong": "r + w = n, where the two groups can miss each other",
+    "lesson": "distributed",
+    "derive": "fig-quorum",
+    "example": "ex-quorum"
+  },
+  {
+    "id": "quorum-write",
+    "name": "Two writes meet each other",
+    "tex": "2w > n",
+    "when": "n copies, each write waits for w of them",
+    "wrong": "trusting r + w > n alone: two writes could still be made side by side",
+    "lesson": "distributed",
+    "derive": "fig-quorum",
+    "example": "ex-two-two"
+  },
+  {
+    "id": "write-amplification",
+    "name": "Write amplification",
+    "tex": "\\frac{\\text{entries written to the disk}}{\\text{changes}}",
+    "when": "flushes and all merges are counted, the log is left out",
+    "wrong": "counting only the flushes",
+    "lesson": "lsm-and-columns",
+    "derive": "fig-lsm",
+    "example": "ex-lsm"
+  },
+  {
+    "id": "row-scan",
+    "name": "Scan of a row store",
+    "tex": "\\left\\lceil \\frac{n}{\\lfloor B / R \\rfloor} \\right\\rceil",
+    "when": "rows of R bytes are not split between blocks of B bytes; the same for one column as for all",
+    "wrong": "dividing n times R by B, which splits rows",
+    "lesson": "lsm-and-columns",
+    "derive": "fig-scan",
+    "example": "ex-three-columns"
+  },
+  {
+    "id": "column-scan",
+    "name": "Scan of a column store",
+    "tex": "c \\cdot \\left\\lceil \\frac{n}{\\lfloor B / w \\rfloor} \\right\\rceil",
+    "when": "c columns are read, each with values of w bytes, without compression",
+    "wrong": "forgetting that every column has its own blocks",
+    "lesson": "lsm-and-columns",
+    "derive": "fig-scan",
+    "example": "ex-scan"
+  },
+  {
+    "id": "cube-groupings",
+    "name": "Groupings of a CUBE",
+    "tex": "2^n",
+    "when": "n columns; each one is kept or left out",
+    "wrong": "n + 1, which is ROLLUP",
+    "lesson": "warehouses",
+    "derive": "fig-groupings",
+    "example": "ex-cube"
+  },
+  {
+    "id": "rollup-groupings",
+    "name": "Groupings of a ROLLUP",
+    "tex": "n + 1",
+    "when": "columns are left out from the right, one after the other",
+    "wrong": "forgetting the total of everything",
+    "lesson": "warehouses",
+    "derive": "fig-groupings",
+    "example": "ex-cube"
+  },
+  {
+    "id": "cube-rows",
+    "name": "Rows of a full CUBE",
+    "tex": "(v_1 + 1)(v_2 + 1)\\cdots(v_n + 1)",
+    "when": "every combination of values occurs",
+    "wrong": "multiplying the numbers of values without the + 1 for “all”",
+    "lesson": "warehouses",
+    "derive": "fig-groupings",
+    "example": "ex-cube"
+  }
+]

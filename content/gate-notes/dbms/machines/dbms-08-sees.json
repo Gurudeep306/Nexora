@@ -1,0 +1,19 @@
+{
+  "kind": "database",
+  "view": "forms/preserved",
+  "title": "Each part sees its own arrows",
+  "hint": "R2 has no arrow of the list inside. Does it see one all the same?",
+  "data": {
+    "splits": [
+      {
+        "name": "R",
+        "schema": "ABC",
+        "fds": "A -> B; B -> C; C -> A",
+        "parts": [
+          "AB",
+          "BC"
+        ]
+      }
+    ]
+  }
+}

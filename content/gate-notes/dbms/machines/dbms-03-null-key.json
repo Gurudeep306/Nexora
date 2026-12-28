@@ -1,0 +1,103 @@
+{
+  "kind": "database",
+  "view": "relations/change",
+  "title": "NULL in a key and in a foreign key",
+  "hint": "One of the first two is refused.",
+  "data": {
+    "tables": [
+      {
+        "name": "student",
+        "cols": [
+          "roll",
+          "name",
+          "dept_id"
+        ],
+        "key": "roll",
+        "rows": [
+          [
+            1,
+            "Asha",
+            "CS"
+          ],
+          [
+            3,
+            "Nisha",
+            "EE"
+          ],
+          [
+            8,
+            "Zoya",
+            null
+          ]
+        ]
+      },
+      {
+        "name": "department",
+        "cols": [
+          "dept_id",
+          "name"
+        ],
+        "key": "dept_id",
+        "rows": [
+          [
+            "CS",
+            "Computer Science"
+          ],
+          [
+            "EE",
+            "Electrical"
+          ],
+          [
+            "ME",
+            "Mechanical"
+          ]
+        ]
+      }
+    ],
+    "refs": [
+      {
+        "from": "student",
+        "col": "dept_id",
+        "to": "department"
+      }
+    ],
+    "ops": [
+      {
+        "name": "Student 1 leaves the department",
+        "kind": "update",
+        "table": "student",
+        "key": 1,
+        "col": "dept_id",
+        "value": null
+      },
+      {
+        "name": "Department CS loses its key",
+        "kind": "update",
+        "table": "department",
+        "key": "CS",
+        "col": "dept_id",
+        "value": null
+      },
+      {
+        "name": "A student without a roll number",
+        "kind": "insert",
+        "table": "student",
+        "row": [
+          null,
+          "Vik",
+          "CS"
+        ]
+      },
+      {
+        "name": "A second student 3",
+        "kind": "insert",
+        "table": "student",
+        "row": [
+          3,
+          "Vik",
+          "CS"
+        ]
+      }
+    ]
+  }
+}

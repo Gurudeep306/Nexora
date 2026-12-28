@@ -110,7 +110,7 @@
     "example": "ex-three"
   },
   {
-    "id": "push-selection",
+    "id": "early-selection",
     "name": "A condition below a join",
     "tex": "\\sigma_{a \\wedge b}(r \\bowtie s) = \\sigma_a(r) \\bowtie \\sigma_b(s)",
     "when": "a reads only columns of r and b only columns of s",

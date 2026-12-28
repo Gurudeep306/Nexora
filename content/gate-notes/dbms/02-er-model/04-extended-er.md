@@ -84,16 +84,16 @@ The two answers do not depend on each other. Total is drawn with a double line f
 ::::example{#ex-vehicles level="medium" title="Vehicles at a gate" depth="quick"}
 Each vehicle at the gate is a car or a bike. Nothing is both, and nothing else may come in. Choose the setting. What changes when buses come too, without a box of their own?
 
-:::step{why="In both? Not possible."}
-disjoint
+:::step{why="No vehicle can be in both."}
+It is disjoint.
 :::
 
-:::step{why="In none? Not allowed."}
-total
+:::step{why="No vehicle may be in none."}
+It is total.
 :::
 
 :::step{why="A bus is a vehicle, and it stands in none of the two boxes."}
-total becomes partial
+With the bus, total becomes partial.
 :::
 
 :::answer
@@ -114,12 +114,12 @@ Try to find an example in **both** boxes: if it is allowed, overlapping. Then tr
 ::::example{#ex-accounts view="row" level="easy" title="Savings or current" adds="a rule of the bank, not of today’s data" depth="quick"}
 Each account is a savings account or a current account, never both. Which setting fits, and which accounts would be refused?
 
-:::step{why="Both at once?"}
-refused, so disjoint
+:::step{why="An account that is both is refused."}
+It is disjoint.
 :::
 
-:::step{why="Neither?"}
-refused, so total
+:::step{why="An account that is neither is refused."}
+It is total.
 :::
 
 :::answer
@@ -133,12 +133,12 @@ refused, so total
 ::::example{#ex-overlap view="row" level="medium" title="At least how many in both?" adds="total lets you count the overlap" depth="quick"}
 There are 10 persons, 7 students and 5 teachers. The specialisation is total. How many are both?
 
-:::step{why="Total: nobody is in none."}
-Student and Teacher together cover 10.
+:::step{why="It is total: nobody is in none."}
+Student and Teacher together cover all 10.
 :::
 
-:::step{why="Each person in both was counted twice."}
-$7 + 5 - 10 = 2$
+:::step{why="In $7 + 5$ each person in both was counted twice."}
+$7 + 5 - 10 = 2$ are in both.
 :::
 
 :::answer
@@ -152,16 +152,16 @@ Exactly **2**. So it cannot be disjoint.
 ::::example{#ex-bounds view="row" level="gate" title="The same numbers, but partial" adds="without “total” there is only a range" depth="quick"}
 Again 10 persons, 7 students, 5 teachers, but the specialisation may be partial. What is the smallest and the largest possible number in both?
 
-:::step{why="Fewest: spread them out over all 10 places."}
-$7 + 5 - 10 = 2$
+:::step{why="Spread them out over all 10 places."}
+At least $7 + 5 - 10 = 2$ are in both.
 :::
 
-:::step{why="Most: put all teachers among the students."}
-$\min(7, 5) = 5$
+:::step{why="Put all teachers among the students."}
+At most $\min(7, 5) = 5$ are in both.
 :::
 
-:::step{why="Then how many are in none?"}
-$10 - 7 = 3$
+:::step{why="Then the teachers add nobody new."}
+$10 - 7 = 3$ are in none.
 :::
 
 :::answer
@@ -193,16 +193,16 @@ a diamond is not allowed.
 ::::example{#ex-sponsor level="medium" title="A sponsor for a team at an event" depth="quick"}
 Teams play at events. Some of these appearances have a sponsor, others do not. Draw it.
 
-:::step{why="The first fact: Team plays at Event."}
-an M:N diamond
+:::step{why="The first fact is: a team plays at an event."}
+Draw an M:N diamond between Team and Event.
 :::
 
-:::step{why="A sponsor pays for what?"}
-for one appearance: the **pair** (team, event)
+:::step{why="A sponsor pays for one appearance."}
+Sponsor is joined to the **pair** (team, event).
 :::
 
-:::step{why="Does every pair have a sponsor?"}
-No, so not one diamond with three lines.
+:::step{why="Not every pair has a sponsor."}
+One diamond with three lines would not fit.
 :::
 
 :::answer
@@ -223,12 +223,12 @@ Can the pair stand alone, before the third thing comes? If yes, frame it (aggreg
 ::::example{#ex-no-guide view="row" level="easy" title="A pair without a guide" adds="one diamond with three lines needs all three" depth="quick"}
 Asha works on the app, but nobody guides her there yet. How do the two designs store this?
 
-:::step{why="One table (student, project, teacher)"}
+:::step{why="One table (student, project, teacher) has a cell for the teacher."}
 The row has an empty teacher.
 :::
 
-:::step{why="Two tables: works on, guides"}
-The row stands in the first. In the second there is none.
+:::step{why="With two tables, works on and guides, the pair stands in the first."}
+The second has no row for it, and no cell is empty.
 :::
 
 :::answer
@@ -242,11 +242,11 @@ With the frame **nothing is empty**, and nothing is lost.
 ::::example{#ex-frame-table view="row" level="medium" title="The frame has a key" adds="the framed relationship lends its key" depth="quick"}
 Student (`roll`), Project (`pno`), works on is M:N. Each such pair has at most one guide, a Teacher (`tid`). What is the key of *guides*?
 
-:::step{why="What finds the framed thing?"}
-{`roll`, `pno`}
+:::step{why="They find the framed pair."}
+{`roll`, `pno`} is the key of the frame.
 :::
 
-:::step{why="At most one teacher for each"}
+:::step{why="There is at most one teacher for each pair."}
 The teacher is not needed in the key.
 :::
 
@@ -261,16 +261,16 @@ The teacher is not needed in the key.
 ::::example{#ex-frame-many view="row" level="gate" title="Several guides for one pair" adds="a new ratio changes the key" depth="quick"}
 The rule changes: a pair may have several guides, and a teacher may guide many pairs. What is the key of *guides* now? Which rows must exist in *works on* before a row of *guides* can?
 
-:::step{why="Many on both sides of *guides*"}
-Both keys together.
+:::step{why="*guides* has many on both sides."}
+Its table needs both keys.
 :::
 
 :::step{why="The frame’s key is {`roll`, `pno`}."}
-{`roll`, `pno`, `tid`}
+The key is {`roll`, `pno`, `tid`}.
 :::
 
-:::step{why="A guide for a pair that does not work"}
-not possible: the pair must be there first.
+:::step{why="The pair must be there first."}
+Nobody can guide a pair that does not work.
 :::
 
 :::answer

@@ -1,0 +1,18 @@
+{
+  "kind": "database",
+  "view": "beyond/runs",
+  "title": "Marks as grades",
+  "data": {
+    "column": "grade",
+    "values": [
+      "A",
+      "A",
+      "A",
+      "B",
+      "B",
+      "A",
+      "A",
+      "C"
+    ]
+  }
+}

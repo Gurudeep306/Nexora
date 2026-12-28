@@ -1,0 +1,77 @@
+{
+  "kind": "database",
+  "view": "calculus/walk",
+  "title": "Looking for a witness",
+  "hint": "Then forget the tie: who comes in?",
+  "wide": true,
+  "data": {
+    "tables": {
+      "stud": {
+        "cols": "roll* name dept",
+        "rows": [
+          [
+            1,
+            "Asha",
+            "CS"
+          ],
+          [
+            2,
+            "Ravi",
+            "CS"
+          ],
+          [
+            3,
+            "Nisha",
+            "EE"
+          ],
+          [
+            4,
+            "Omar",
+            "ME"
+          ]
+        ]
+      },
+      "took": {
+        "cols": "roll* course* marks",
+        "rows": [
+          [
+            1,
+            "C1",
+            92
+          ],
+          [
+            1,
+            "C2",
+            75
+          ],
+          [
+            2,
+            "C1",
+            68
+          ],
+          [
+            3,
+            "C1",
+            95
+          ]
+        ]
+      }
+    },
+    "called": "name",
+    "ask": [
+      {
+        "name": "with C1",
+        "query": "{ s.name | s ∈ stud ∧ ∃e ∈ took (e.roll = s.roll ∧ e.course = 'C1') }"
+      },
+      {
+        "name": "without the tie",
+        "query": "{ s.name | s ∈ stud ∧ ∃e ∈ took (e.course = 'C1') }",
+        "end": "The formula says nothing about s any more, so everybody is in."
+      },
+      {
+        "name": "without any course",
+        "query": "{ s.name | s ∈ stud ∧ ¬∃e ∈ took (e.roll = s.roll) }"
+      }
+    ]
+  }
+}

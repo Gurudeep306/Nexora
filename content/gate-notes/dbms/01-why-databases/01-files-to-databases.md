@@ -101,16 +101,16 @@ Choose each of the four accidents, and stop at the step where the wrong value ap
 The exam office keeps two files: `seats(roll, hall)` and `papers(roll, hall, code)`. Roll 7 moves from hall 1 to hall 2. A program changes `seats`, then the machine is switched off. In
 `papers` roll 7 still sits in hall 1. Which troubles are here?
 
-:::step{why="Look for a fact that stands twice."}
-The hall of roll 7 is in both files: **redundancy**.
+:::step{why="The same fact is in both files."}
+The hall of roll 7 stands twice: **redundancy**.
 :::
 
-:::step{why="Do the copies agree now?"}
-Hall 2 here, hall 1 there: **inconsistency**.
+:::step{why="One file says hall 2, the other says hall 1."}
+The two copies disagree: **inconsistency**.
 :::
 
-:::step{why="Why was the second change not made?"}
-The work stopped in the middle, and nothing took it back: an **atomicity** problem.
+:::step{why="The work stopped in the middle, and nothing took it back."}
+Only half of the change was made: an **atomicity** problem.
 :::
 
 :::answer
@@ -131,12 +131,12 @@ Ask two questions in this order. Is the fact stored twice? Are two people writin
 ::::example{#ex-spelling view="row" level="easy" title="One student, two spellings" adds="the copies need not look equal to be copies of one fact" depth="quick"}
 The office file says `S. Kumar`, the library file says `Suresh Kumar`. The program finds no library books for `S. Kumar`. What is the trouble?
 
-:::step{why="Is a fact stored twice?"}
-Yes, the name of one student: redundancy.
+:::step{why="Two files hold the name of one student."}
+The name is stored twice: redundancy.
 :::
 
-:::step{why="Do the two agree?"}
-No: inconsistency. The program even believes that there are two people.
+:::step{why="The program compares letters, so it believes that there are two people."}
+The two names differ: inconsistency.
 :::
 
 :::answer
@@ -150,12 +150,12 @@ No: inconsistency. The program even believes that there are two people.
 ::::example{#ex-seat view="row" level="medium" title="The last seat" adds="two readers are harmless, two writers are not" depth="quick"}
 One seat is free in Robotics. Asha and Omar press “book” in the same second, and both get a confirmation. What went wrong?
 
-:::step{why="How many copies of the number are there?"}
-One. So it is not redundancy.
+:::step{why="There is only one copy of the number."}
+It is not redundancy.
 :::
 
-:::step{why="How many people use it at once?"}
-Two. Both **read** 1 before one of them **wrote** 0.
+:::step{why="Two people use the number at once."}
+Both **read** 1 before one of them **wrote** 0.
 :::
 
 :::answer
@@ -169,12 +169,12 @@ A **concurrent access anomaly**. A DBMS makes the second one wait and read again
 ::::example{#ex-layout view="row" level="gate" title="A new field in the file" adds="the program itself can depend on the file" depth="quick"}
 A program reads “the third field of each line” as the money due. Somebody adds a phone number as the second field. Which property was missing: atomicity, data independence or integrity?
 
-:::step{why="Is a value wrong in the file?"}
-No, every value is right.
+:::step{why="Nobody typed anything wrong."}
+Every value in the file is right.
 :::
 
-:::step{why="What is wrong then?"}
-The program knows **where** the field stands. The layout moved, the program did not.
+:::step{why="The program knows **where** the field stands, not what it is called."}
+The layout moved, and the program did not.
 :::
 
 :::answer
@@ -188,15 +188,15 @@ The program knows **where** the field stands. The layout moved, the program did 
 ::::example{#ex-not-cured view="row" level="gate" title="What a DBMS does not cure" adds="a DBMS keeps rules, it does not know the truth" depth="quick"}
 Which of these can happen in a correct DBMS too? (P) An address is stored in two tables and changed in one. (Q) Half of a transfer is stored. (R) A clerk types 46 where the paper says 64.
 
-:::step{why="The designer decides how often a fact is stored."}
-P can happen: the DBMS does not forbid two copies.
+:::step{why="The designer decides how often a fact is stored. The DBMS does not forbid two copies."}
+P can happen.
 :::
 
 :::step{why="The log takes unfinished work back."}
-Q cannot.
+Q cannot happen.
 :::
 
-:::step{why="46 is allowed, so no constraint is broken."}
+:::step{why="46 is an allowed value, so no constraint is broken."}
 R can happen.
 :::
 
@@ -238,12 +238,12 @@ Three answers were built, one after the other, and each repairs what hurt in the
 “Each part is stored once. The records of the suppliers point to the parts that they deliver, and a part may have many suppliers. A program starts at a supplier and
 follows the pointers.” Which data model is this?
 
-:::step{why="Pointers between records: it is not relational."}
-Hierarchical or network.
+:::step{why="The records are joined by pointers, so the model is not relational."}
+It is hierarchical or network.
 :::
 
-:::step{why="How many owners may a part have?"}
-Many suppliers. A tree allows one parent only.
+:::step{why="Many suppliers may deliver one part, but a tree allows one parent only."}
+It is not hierarchical.
 :::
 
 :::answer
@@ -265,11 +265,11 @@ Count the parents a record may have. One: hierarchical. Many: network. If record
 A report belongs into the folder of a project and into the folder of a course. The folders of a disk form a tree. What are your two choices, and what does each cost?
 
 :::step{why="A file has one parent folder."}
-You copy it. Then two versions can disagree.
+With a copy in each folder, two versions can disagree.
 :::
 
-:::step{why="Or the second folder holds only a pointer."}
-A shortcut: one real file.
+:::step{why="The second folder holds only a pointer to the file."}
+With a shortcut there is one real file.
 :::
 
 :::answer
@@ -283,16 +283,16 @@ A shortcut: one real file.
 ::::example{#ex-tree-count view="row" level="medium" title="Counting the records of a tree" adds="the price of a tree is a number" depth="quick"}
 Four students take courses: S1 takes C1 and C2, S2 takes C1, C2 and C3, S3 takes C1, S4 takes C3. The tree has the students on top. How many records does it hold, and how many of them are copies?
 
-:::step{why="Every student is a root."}
-4 records
+:::step{why="Every student is a root of the tree."}
+4 records for the students
 :::
 
-:::step{why="Each “takes” is one child."}
-$2 + 3 + 1 + 1 = 7$ records
+:::step{why="Each “takes” brings one child."}
+$2 + 3 + 1 + 1 = 7$ records for the courses
 :::
 
-:::step{why="Only 3 courses are different."}
-$7 - 3 = 4$ copies
+:::step{why="Only 3 of the courses are different."}
+$7 - 3 = 4$ of them are copies.
 :::
 
 :::answer
@@ -306,16 +306,16 @@ $7 - 3 = 4$ copies
 ::::example{#ex-turned view="row" level="gate" title="The same tree upside down" adds="turning a tree moves the copies, it does not remove them" depth="quick"}
 Take the same facts, now with the 3 courses on top and the students below. Does this tree hold fewer records, and are there fewer copies?
 
-:::step{why="The roots are the courses."}
-3 records
+:::step{why="Now the courses are the roots."}
+3 records for the courses
 :::
 
 :::step{why="The children are still the 7 “takes”."}
-$3 + 7 = 10$ records
+$3 + 7 = 10$ records in all
 :::
 
-:::step{why="Now the students are doubled."}
-$7 - 4 = 3$ copies
+:::step{why="Only 4 of the students are different."}
+$7 - 4 = 3$ copies of students
 :::
 
 :::answer

@@ -1,0 +1,29 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "A test on the row, a test on the pile",
+  "hint": "Which σ sees rows, and which sees piles?",
+  "wide": true,
+  "data": {
+    "tables": {
+      "teacher": {
+        "of": "teacher",
+        "cols": "teacher_id name dept_id salary"
+      }
+    },
+    "ask": [
+      {
+        "name": "at least 2 teachers",
+        "expr": "σ[n ≥ 2](γ[dept_id; count(*) → n](teacher))"
+      },
+      {
+        "name": "at least 2 over 65000",
+        "expr": "σ[n ≥ 2](γ[dept_id; count(*) → n](σ[salary > 65000](teacher)))"
+      },
+      {
+        "name": "average over 70000",
+        "expr": "σ[mean > 70000](γ[dept_id; avg(salary) → mean](teacher))"
+      }
+    ]
+  }
+}

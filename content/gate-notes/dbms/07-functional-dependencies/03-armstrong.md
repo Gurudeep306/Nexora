@@ -61,7 +61,7 @@ You want longer steps, because proofs in tiny steps are slow. Each longer rule h
 
 The three new rules are called **union**, **decomposition** and **pseudotransitivity**. They are useful, and they are not axioms.
 
-:::proof{#complete of="the three axioms are enough: whatever is true can be built" depth="deep"}
+:::proof{#complete of="completeness: the three axioms build whatever is true" depth="deep"}
 **What they build is true.** Each axiom was checked on two rows, so a chain of them is true as well.
 
 **What is true they build.** Let $X \to Y$ be true in every table that keeps $F$. The closure lesson shows that then every letter of $Y$ gets into the bag that starts with $X$. Follow

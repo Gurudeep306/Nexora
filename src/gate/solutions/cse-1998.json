@@ -1903,7 +1903,8 @@
       "pitfalls": [
         "Strictly the join has 4 columns (A, B, C, D) with A = C and B = D; the intended answer identifies it with the intersection."
       ],
-      "verification": "Example: $R_1=\\{(1,2),(3,4)\\}$, $R_2=\\{(3,4),(5,6)\\}$ → join gives only $(3,4,3,4)$ ≡ $(3,4)=R_1\\cap R_2$."
+      "verification": "Example: $R_1=\\{(1,2),(3,4)\\}$, $R_2=\\{(3,4),(5,6)\\}$ → join gives only $(3,4,3,4)$ ≡ $(3,4)=R_1\\cap R_2$.",
+      "shortcut": "The test compares **every** column of $R_1$ with a column of $R_2$. A row meets a partner only if the same row stands on the other side. That is $\\cap$, option **D**.\n\n- **Works when:** all columns are compared with $=$ and joined by $\\wedge$.\n- **Fails when:** one column is left out of the test, or somebody asks for the exact columns: the join has $A, B, C, D$, and needs $\\pi_{A, B}$ to be $R_1 \\cap R_2$ exactly."
     },
     "cse-1998-a-34": {
       "approach": "3NF is the standard target in practical relational design: it removes partial and transitive dependencies while always allowing a lossless, dependency-preserving decomposition.",
@@ -1959,7 +1960,8 @@
           "reason": "Correct: 3NF is considered adequate for normal design."
         }
       ],
-      "verification": "Standard textbook statement: \"3NF is generally considered adequate for most database designs.\""
+      "verification": "Standard textbook statement: \"3NF is generally considered adequate for most database designs.\"",
+      "shortcut": "Ask which form you can **always** reach without losing a row or a rule: 3NF. That is why it counts as enough for normal design.\n\n- **Works when:** the question asks for the usual aim of design.\n- **Fails when:** it asks for the form without any redundancy from dependencies. That is BCNF."
     },
     "cse-1998-a-35": {
       "approach": "An index file lists record numbers in the sorted order of the indexed field; sort the records by each field and see which order is 1, 3, 2, 5, 4.",
@@ -3251,7 +3253,8 @@
           "reason": "Incorrect: projecting to $A_2$ first may remove attributes used in $C_1$."
         }
       ],
-      "verification": "Counterexample for D: $R_1(A_1,A_2)$, $C_1: A_1=5$ — after $\\pi_{A_2}$ the attribute $A_1$ is gone."
+      "verification": "Counterexample for D: $R_1(A_1,A_2)$, $C_1: A_1=5$ — after $\\pi_{A_2}$ the attribute $A_1$ is gone.",
+      "shortcut": "Look only at the columns. In D the right side closes everything except $A_2$ before $C_1$ is tested, and $C_1$ may read $A_1$. In B the left side already tests after $\\pi$, so nothing can go wrong.\n\n- **Works when:** $\\sigma$ and $\\pi$ change places on one table.\n- **Fails when:** the test reads only the kept column. For $C_1$: $A_2 = 5$ even D would be right, so “incorrect” means “not always correct”."
     },
     "cse-1998-a-55": {
       "approach": "Compare bytes: character form needs one byte per digit plus one for the sign; the range $-9999..9999$ fits in a 2-byte integer.",
@@ -5260,7 +5263,8 @@
       "pitfalls": [
         "Calling it 3NF because the key is a single attribute — that only guarantees 2NF."
       ],
-      "verification": "Decomposing into (Book-id, Subject, Author) and (Author, Nationality) removes the transitive dependency, confirming 3NF was violated."
+      "verification": "Decomposing into (Book-id, Subject, Author) and (Author, Nationality) removes the transitive dependency, confirming 3NF was violated.",
+      "shortcut": "The key is **one** attribute, so it has no parts: 2NF for free. Then look for an arrow between non-key columns to exclude 3NF.\n\n- **Works when:** every candidate key has one attribute.\n- **Fails when:** there is a further key with two attributes."
     },
     "cse-1998-b-78-b": {
       "approach": "With the composite key (Name-of-Author, Book-title), attributes depending on Name-of-Author alone are partial dependencies.",
@@ -5294,7 +5298,8 @@
       "pitfalls": [
         "Overlooking that Name-of-Author is only part of the new key."
       ],
-      "verification": "Any non-prime attribute determined by a proper subset of a candidate key violates 2NF — Nationality is such an attribute."
+      "verification": "Any non-prime attribute determined by a proper subset of a candidate key violates 2NF — Nationality is such an attribute.",
+      "shortcut": "The key has grown to two columns. Look which old arrow now starts from only one of them and ends in a non-key column. It is partial: 1NF.\n\n- **Works when:** the old facts still hold after the change.\n- **Fails when:** the old arrow ends as well, because the new column can change its right side."
     },
     "cse-1998-b-79": {
       "approach": "Find courses having at least one prerequisite the student has NOT completed, and subtract them from all courses (division via set difference).",
@@ -5321,7 +5326,7 @@
         "value": "$T \\leftarrow \\rho_{\\text{pre-Cno}}(\\pi_{\\text{Cno}}(\\sigma_{\\text{student no}=2310}(\\text{COMPLETED})))$; result $= \\pi_{\\text{Cno}}(\\text{COURSES}) - \\pi_{\\text{Cno}}(\\text{PRE-REQ} - (\\pi_{\\text{Cno}}(\\text{PRE-REQ}) \\times T))$",
         "matchesKey": true
       },
-      "shortcut": "Equivalently π_Cno(COURSES) − π_Cno(PRE-REQ ▷ T) (anti-join on pre-Cno).",
+      "shortcut": "Every course has its own list, so no $\\times$ for the holes: they are the rows of PRE-REQ whose pre-Cno the student has not completed. $\\pi_{Cno}(COURSES) - \\pi_{Cno}(PRE\\text{-}REQ \\mathrel{▷} T)$, where $T$ holds the completed courses under the name pre-Cno.\n\n- **Works when:** the list is written row by row in a table. Start from COURSES, so that courses without prerequisites stay.\n- **Fails when:** you start from PRE-REQ. Courses without any prerequisite would be missing.",
       "pitfalls": [
         "Using PRE-REQ ÷ T — that returns courses whose prerequisites include ALL of the student's completed courses, the reverse condition."
       ],

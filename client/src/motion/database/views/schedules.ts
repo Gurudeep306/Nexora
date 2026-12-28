@@ -1,4 +1,9 @@
-/* Chapter 12, transactions: schedules, conflicts, precedence graphs, who read from whom. Guide: docs/ui/database-figures.md. */
+/* Chapter 12, transactions and schedules. Every schedule is worked out by ../rules/schedule.ts and ../rules/run.ts; the views are in ../schedules/. */
 import type { Views } from '../../compiler/view.ts'
+import { classViews } from '../schedules/classes.ts'
+import { conflictViews } from '../schedules/conflicts.ts'
+import { labViews } from '../schedules/lab.ts'
+import { money } from '../schedules/money.ts'
 
-export const views: Views = {}
+const { ask: which, lab: check, ...classes } = classViews
+export const views: Views = { ...money, ...conflictViews, ...classes, which, check, ...labViews }

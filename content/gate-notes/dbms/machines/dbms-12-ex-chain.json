@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "schedules/order",
+  "title": "A chain of three",
+  "data": {
+    "cases": [
+      {
+        "name": "A chain",
+        "schedule": "w3(X) r1(X) w1(Y) r2(Y)"
+      }
+    ]
+  }
+}

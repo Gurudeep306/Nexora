@@ -1,0 +1,15 @@
+{
+  "kind": "database",
+  "view": "locking/ask-waiting",
+  "title": "Your turn: who waits?",
+  "data": {
+    "run": "s1(A) s2(A) x3(B) x1(B) s4(A) x4(C)",
+    "ask": "Six requests arrive in this order, and nobody gives a lock back. Who is waiting at the end?",
+    "options": [
+      "T1",
+      "T3",
+      "T1, T4",
+      "nobody"
+    ]
+  }
+}

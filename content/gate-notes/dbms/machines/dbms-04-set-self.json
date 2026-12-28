@@ -1,0 +1,38 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "A table meets its own copy",
+  "hint": "Leave the second test out: who pairs with whom then?",
+  "wide": true,
+  "data": {
+    "tables": {
+      "student": {
+        "of": "student",
+        "cols": "roll name",
+        "keep": [
+          "1",
+          "2",
+          "3",
+          "7"
+        ]
+      }
+    },
+    "label": "Pairs with",
+    "ask": [
+      {
+        "name": "same name, other roll",
+        "expr": "ρ[s1](student) ⋈[s1.name = s2.name ∧ s1.roll ≠ s2.roll] ρ[s2](student)"
+      },
+      {
+        "name": "same name only",
+        "expr": "ρ[s1](student) ⋈[s1.name = s2.name] ρ[s2](student)",
+        "end": "Every row has met itself, so every name is here."
+      },
+      {
+        "name": "same name, smaller roll",
+        "expr": "ρ[s1](student) ⋈[s1.name = s2.name ∧ s1.roll < s2.roll] ρ[s2](student)",
+        "end": "Each pair stands here once."
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "kind": "database",
+  "view": "relations/keys",
+  "title": "Your rows, all their keys",
+  "hint": "Write rows of your own, one a line. NULL is not useful here.",
+  "data": {
+    "tries": [
+      {
+        "name": "Two keys",
+        "lines": [
+          "1 x 5",
+          "2 x 6",
+          "3 y 5"
+        ]
+      },
+      {
+        "name": "Only a pair",
+        "lines": [
+          "1 x p",
+          "1 y p",
+          "2 x p"
+        ]
+      },
+      {
+        "name": "Four columns",
+        "lines": [
+          "1 a 5 u",
+          "2 a 6 u",
+          "3 b 5 v",
+          "4 b 6 v"
+        ]
+      },
+      {
+        "name": "A double row",
+        "lines": [
+          "1 x 5",
+          "1 x 5"
+        ]
+      }
+    ]
+  }
+}

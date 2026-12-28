@@ -1,0 +1,53 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "No row in the other table",
+  "data": {
+    "tables": {
+      "stud": {
+        "cols": "roll*",
+        "rows": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ]
+        ]
+      },
+      "took": {
+        "cols": "roll* course*",
+        "rows": [
+          [
+            1,
+            "C1"
+          ],
+          [
+            1,
+            "C2"
+          ],
+          [
+            2,
+            "C1"
+          ],
+          [
+            3,
+            "C2"
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "stud ▷ took",
+        "expr": "stud ▷ took"
+      }
+    ]
+  }
+}

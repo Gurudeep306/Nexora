@@ -1,0 +1,23 @@
+{
+  "kind": "database",
+  "view": "beyond/groupings",
+  "title": "Which sums are made?",
+  "hint": "ROLLUP takes a path, CUBE takes everything.",
+  "wide": true,
+  "data": {
+    "dims": [
+      {
+        "name": "year",
+        "values": 3
+      },
+      {
+        "name": "city",
+        "values": 4
+      },
+      {
+        "name": "item",
+        "values": 5
+      }
+    ]
+  }
+}

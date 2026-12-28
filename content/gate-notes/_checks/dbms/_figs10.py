@@ -114,7 +114,7 @@ add("ex-same-miss", "index/search", "35 is not in the B-tree", fixed=True, rules
 add("ex-same-ghost", "index/search", "A signpost without a record", fixed=True, rules=P43, start=[[30], [[10, 20]], [[35, 40]]], find=30)
 
 # ── bplus-insertion, bplus-deletion ─────────────────────────────────────────
-add("insert", "index/insert", "Keys drop into a B+ tree", "Watch what is copied up and what is moved up.", rules=P43, tries=["5 10 15 20 25 30 35 40 45 50", "50 10 40 20 30 60 5 25", "8 5 1 7 3 12 9 6"])
+add("insert", "index/insert", "Keys drop into a B+ tree", "Watch what is copied up and what is moved up.", wide=True, rules=P43, tries=["5 10 15 20 25 30 35 40 45 50", "50 10 40 20 30 60 5 25", "8 5 1 7 3 12 9 6"])
 P32 = yn("b+", 3, leaf=2)
 CUTS = dict(key="cut", label="Rule", options=[["left", "longer half left", {}], ["right", "longer half right", dict(more="right")], ["last", "left, last key goes up", dict(post="last")]])
 add("orders", "index/insert", "The same keys, another order, another rule", "Count the leaf splits. Then take the next list, and the next rule.", rules=P32, brief=True, tries=["1 2 3 4 5 6 7 8", "8 7 6 5 4 3 2 1", "10 3 6 8 4 2 1"], compare=CUTS)

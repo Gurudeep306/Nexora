@@ -1,0 +1,77 @@
+{
+  "kind": "database",
+  "view": "dependencies/split",
+  "title": "The chain is cut",
+  "hint": "dept stays behind as the link.",
+  "wide": true,
+  "data": {
+    "table": {
+      "name": "student",
+      "cols": [
+        "roll",
+        "name",
+        "dept",
+        "building"
+      ],
+      "key": [
+        "roll"
+      ],
+      "rows": [
+        [
+          1,
+          "Asha",
+          "CS",
+          "Block A"
+        ],
+        [
+          2,
+          "Ravi",
+          "CS",
+          "Block A"
+        ],
+        [
+          3,
+          "Nisha",
+          "EE",
+          "Block B"
+        ],
+        [
+          4,
+          "Omar",
+          "ME",
+          "Block C"
+        ],
+        [
+          5,
+          "Divya",
+          "CS",
+          "Block A"
+        ]
+      ]
+    },
+    "parts": [
+      {
+        "name": "student",
+        "cols": [
+          "roll",
+          "name",
+          "dept"
+        ],
+        "key": [
+          "roll"
+        ]
+      },
+      {
+        "name": "department",
+        "cols": [
+          "dept",
+          "building"
+        ],
+        "key": [
+          "dept"
+        ]
+      }
+    ],
+    "end": "Each building stands once. In both tables only keys give something."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "locking/levels",
+  "title": "One more row",
+  "hint": "R(list) reads all bookings of coach S1, W(list) adds one.",
+  "wide": true,
+  "data": {
+    "start": "repeatable read",
+    "run": "r1(list) w2(list) c2 r1(list) c1"
+  }
+}

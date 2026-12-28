@@ -1,0 +1,71 @@
+{
+  "kind": "database",
+  "view": "dependencies/split",
+  "title": "The copy disappears",
+  "hint": "Two of the three rules are now easy to check. Which one is not?",
+  "data": {
+    "table": {
+      "name": "learns",
+      "cols": [
+        "roll",
+        "subject",
+        "teacher"
+      ],
+      "key": [
+        "roll",
+        "subject"
+      ],
+      "rows": [
+        [
+          1,
+          "DB",
+          "Meera"
+        ],
+        [
+          2,
+          "DB",
+          "Meera"
+        ],
+        [
+          3,
+          "DB",
+          "Kabir"
+        ],
+        [
+          1,
+          "CN",
+          "Arun"
+        ],
+        [
+          2,
+          "CN",
+          "Arun"
+        ]
+      ]
+    },
+    "parts": [
+      {
+        "name": "teaches",
+        "cols": [
+          "teacher",
+          "subject"
+        ],
+        "key": [
+          "teacher"
+        ]
+      },
+      {
+        "name": "has",
+        "cols": [
+          "roll",
+          "teacher"
+        ],
+        "key": [
+          "roll",
+          "teacher"
+        ]
+      }
+    ],
+    "end": "Each teacher's subject stands once. But “one teacher for a roll and a subject” now needs both tables."
+  }
+}

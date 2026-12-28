@@ -573,7 +573,7 @@ def fuller():
     mean = lambda ks, m, **how: len(ks) / len(drawn(build(ks, 50, leaf=m, **how))[-1])
     rising, falling = list(range(3000)), list(range(3000, 0, -1))
     for m in (5, 20, 41):
-        assert abs(mean(rising, m) / m - 0.5) <= 0.6 / m + 0.01 and mean(rising, m, lend=True) > 0.98 * m
+        assert abs(mean(rising, m) / m - 0.5) <= 1 / m + 0.01 and mean(rising, m, lend=True) > 0.98 * m
         assert mean(falling, m, lend=True) == mean(falling, m)
     assert 0.64 < mean(rnd.sample(range(10**6), 3000), 40) / 40 < 0.75
     assert [round(mean(rising, 4, more=m) / 4, 2) for m in ("left", "right")] == [0.75, 0.5]

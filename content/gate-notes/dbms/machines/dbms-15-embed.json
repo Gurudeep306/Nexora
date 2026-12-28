@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "beyond/embed",
+  "title": "Inside, or apart?",
+  "hint": "What does it cost to read, and what to change?",
+  "wide": true,
+  "data": {
+    "orders": 4
+  }
+}

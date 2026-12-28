@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "schedules/mixes",
+  "title": "Nothing in common",
+  "data": {
+    "programs": [
+      "r1(X) w1(X)",
+      "r2(Y) w2(Y)"
+    ]
+  }
+}

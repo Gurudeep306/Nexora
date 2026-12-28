@@ -1,0 +1,9 @@
+{
+  "kind": "database",
+  "view": "locking/manager",
+  "title": "A reader behind a writer",
+  "data": {
+    "run": "r1(A) w2(A) r3(A) c1 c2 c3",
+    "protocol": "rigorous"
+  }
+}

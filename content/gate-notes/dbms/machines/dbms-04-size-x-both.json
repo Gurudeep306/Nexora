@@ -1,0 +1,45 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "A key on both sides",
+  "data": {
+    "tables": {
+      "p": {
+        "cols": "K* A",
+        "rows": [
+          [
+            1,
+            "a"
+          ],
+          [
+            2,
+            "b"
+          ],
+          [
+            3,
+            "c"
+          ]
+        ]
+      },
+      "q": {
+        "cols": "K* B",
+        "rows": [
+          [
+            2,
+            "x"
+          ],
+          [
+            3,
+            "y"
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "p ⋈ q",
+        "expr": "p ⋈ q"
+      }
+    ]
+  }
+}

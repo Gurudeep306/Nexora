@@ -25,8 +25,10 @@ interface Base {
 export type Value = string | number | null
 export interface Column {
   name: string
-  /** key: underlined. foreign: dotted underline. */
-  mark?: 'key' | 'foreign'
+  /** key: underlined, with a key. foreign: dotted underline, with an arrow. both: a part of the key that points elsewhere. */
+  mark?: 'key' | 'foreign' | 'both'
+  /** The type PostgreSQL gives it, in small letters under the name when there is room. */
+  type?: string
   tone?: Tone
 }
 export interface Row {
@@ -53,8 +55,12 @@ export interface Relation {
 export interface RelationsPanel extends Base {
   kind: 'relations'
   tables: Relation[]
+  /** Ids of tables from left to right. Without it a table takes the place where it first comes up in the run. */
+  order?: string[]
   /** From a cell or row ("student.r1.dept_id" by column name, "student.r1") to a row ("department.r2"). The row "*" is the line of column names: a schema diagram. */
   arrows?: { id: string; from: string; to: string; tone?: Tone }[]
+  /** Where the tables do not fit side by side, each gets a line of its own, so that no arrow runs through a neighbour. */
+  stack?: boolean
 }
 
 /* ------------------------------------------------------------ ER diagram */

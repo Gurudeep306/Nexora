@@ -1,0 +1,785 @@
+[
+ {
+  "id": "nx-dbms-15-01-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The keys 1 to 20 stand on 4 machines. A key is on the machine with the number *key mod 4*. A fifth machine comes, and the rule becomes *key mod 5*. How many of the 20 keys must move?",
+  "answer": 16,
+  "solution": [
+   "A key stays when both rests are equal.",
+   "That is so for 1, 2 and 3, and for 20 with the rests 0 and 0.",
+   "$20 - 4 = 16$"
+  ],
+  "concept": "With the rest of a division, only one key in m + 1 stays.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "That is how many stay."
+   },
+   {
+    "answer": 5,
+    "why": "A quarter would move only if the old machines kept their keys apart from those for the new one."
+   }
+  ],
+  "blocks": [
+   "rule-move",
+   "trick-stay"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-15-01-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "On a circle with the places 0 to 99 there are three machines: M1 at 10, M2 at 40, M3 at 75. A key belongs to the next machine clockwise. The keys are at 3, 22, 35, 48, 60, 71 and 88. Now M3 breaks. How many keys does M1 have afterwards?",
+  "answer": 5,
+  "solution": [
+   "M1 has the stretch after 75 round to 10: the keys 88 and 3.",
+   "M3 had 48, 60 and 71.",
+   "The next machine clockwise after 75 is M1, so it takes all three: $2 + 3 = 5$."
+  ],
+  "concept": "Only the next machine takes over the keys of a broken one.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "These are the new ones only. M1 had two before."
+   },
+   {
+    "answer": 2,
+    "why": "M1 is the next machine clockwise, so the keys of M3 come to it, and not to M2."
+   }
+  ],
+  "blocks": [
+   "fig-circle",
+   "ex-ring"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-15-01-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In a two-phase commit, machine B has voted yes. Its log ends with “ready”. The coordinator does not answer any more, and nobody else is known to have heard a decision. What must B do?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Commit, because it voted yes"
+   },
+   {
+    "l": "B",
+    "t": "Abort after a certain time"
+   },
+   {
+    "l": "C",
+    "t": "Keep its locks and ask until it hears the decision"
+   },
+   {
+    "l": "D",
+    "t": "Give up its locks and vote again"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "B has promised that it can commit, so the others may count on it.",
+   "The decision may be commit, and it may be abort. B cannot know.",
+   "So it keeps its locks and goes on asking."
+  ],
+  "concept": "After a yes, a machine may no longer decide alone.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Another machine may have voted no."
+   },
+   {
+    "answer": "B",
+    "why": "The coordinator may have written “commit” before it died."
+   }
+  ],
+  "blocks": [
+   "rule-commit",
+   "trick-last-line"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-15-01-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A transaction has changed rows on 6 machines. A separate coordinator runs a two-phase commit. All vote yes, and nothing is lost. How many messages are sent, with the “done” at the end?",
+  "answer": 24,
+  "solution": [
+   "Question and vote: $2 \\cdot 6 = 12$ messages.",
+   "Decision and “done”: 12 more.",
+   "$12 + 12 = 24$"
+  ],
+  "concept": "Four messages for each machine beside the coordinator.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "That is the first phase only."
+   },
+   {
+    "answer": 18,
+    "why": "The “done” of each machine is counted as well."
+   }
+  ],
+  "blocks": [
+   "rule-commit",
+   "trick-four"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-15-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "There are 7 copies of each row. A write waits for 3 of them. The number of copies that a read asks is the **smallest** one with which it always meets the last write. How many machines may be down, whichever they are, so that both reading and writing still work?",
+  "answer": 2,
+  "solution": [
+   "$r + 3 > 7$, so $r = 5$.",
+   "Reading needs 5 of 7: 2 may be down.",
+   "Writing needs 3 of 7: 4 may be down.",
+   "Both must work, so the smaller number counts: 2."
+  ],
+  "concept": "First the overlap, then the copies that may be missing.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "Then only 3 copies are left, and a read needs 5."
+   },
+   {
+    "answer": 3,
+    "why": "With $r = 4$ a read could miss the write: $4 + 3 = 7$."
+   }
+  ],
+  "blocks": [
+   "rule-quorum",
+   "ex-cheapest"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-15-01-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about data on many machines are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "If rows are placed by a hash of the key, a question for a range of keys must go to all machines."
+   },
+   {
+    "l": "B",
+    "t": "With 4 copies, $w = 2$ and $r = 2$, a read always sees the last write."
+   },
+   {
+    "l": "C",
+    "t": "A system that never gives an old value must refuse some requests while the network is cut."
+   },
+   {
+    "l": "D",
+    "t": "In a two-phase commit, the machines that voted yes commit even if one other votes no."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A hash scatters neighbours, so a range can be anywhere.",
+   "$2 + 2 = 4$ is not more than 4: the two groups can miss each other.",
+   "Without the cable it cannot know what is new on the other side, so it must refuse.",
+   "One no is enough for an abort everywhere."
+  ],
+  "concept": "What each rule promises, and what it does not.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "The sum must be larger than n, not equal to it."
+   },
+   {
+    "answer": [
+     "C"
+    ],
+    "why": "With a hash, the keys 35 to 60 can stand on every machine."
+   }
+  ],
+  "blocks": [
+   "fig-place",
+   "fig-cut",
+   "rule-quorum"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-15-02-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "After signing in, a visitor gets a long random code. With each click the server looks up who belongs to this code. After an hour the entry is thrown away. Nobody ever searches in any other way. Which store fits best?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A graph store"
+   },
+   {
+    "l": "B",
+    "t": "A key-value store"
+   },
+   {
+    "l": "C",
+    "t": "A wide-column store"
+   },
+   {
+    "l": "D",
+    "t": "Tables with foreign keys"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The question is always the same: the value for **one** key.",
+   "The inside is never searched, and entries do not refer to each other.",
+   "So the simplest store is enough, and it is the easiest one to spread."
+  ],
+  "concept": "One key and a closed value: key-value.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "No path is followed here, only one step from a code to its entry."
+   },
+   {
+    "answer": "D",
+    "why": "It would work, but nothing of what tables can do is needed."
+   }
+  ],
+  "blocks": [
+   "rule-store",
+   "trick-main"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-15-02-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Each order is a document with the address of its customer **inside**. Three customers with 6, 10 and 4 orders move, and all their orders must show the new address. How many **more** writes is this than with the address in a document of its own for each customer?",
+  "answer": 17,
+  "solution": [
+   "Inside: each order is written, $6 + 10 + 4 = 20$.",
+   "Apart: one write for each customer, 3.",
+   "$20 - 3 = 17$"
+  ],
+  "concept": "Inside means one write for each copy.",
+  "common_wrong": [
+   {
+    "answer": 20,
+    "why": "The 3 writes of the other way must be taken away."
+   },
+   {
+    "answer": 3,
+    "why": "That is the number of writes with the address apart."
+   }
+  ],
+  "blocks": [
+   "fig-embed",
+   "ex-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-15-02-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Two documents of one collection may have different fields."
+   },
+   {
+    "l": "B",
+    "t": "A key-value store finds all orders above 500 without reading every value."
+   },
+   {
+    "l": "C",
+    "t": "If the store checks no schema, the program must be ready for missing fields."
+   },
+   {
+    "l": "D",
+    "t": "A graph store finds the neighbours of a point without searching through all lines."
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "Each document carries the names of its own fields.",
+   "The store does not look inside the values, so it would have to hand out all of them.",
+   "Old documents may lack a field that new ones have, and nobody else checks it.",
+   "Each point knows its lines. That is why paths are cheap."
+  ],
+  "concept": "What a store knows about its data, and what it leaves to the program.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "A key-value store knows only the key."
+   },
+   {
+    "answer": [
+     "A",
+     "D"
+    ],
+    "why": "The agreement about the fields has not gone away. It has moved into the program."
+   }
+  ],
+  "blocks": [
+   "fig-shapes",
+   "fig-embed"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-15-02-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A bank moves money between accounts. Both sides must change together or not at all, and every month somebody asks for a new kind of report. What is the best start?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Tables with transactions"
+   },
+   {
+    "l": "B",
+    "t": "One document for each customer, with all payments inside"
+   },
+   {
+    "l": "C",
+    "t": "Keys and values, with the account number as key"
+   },
+   {
+    "l": "D",
+    "t": "A graph of all payments"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Two rows change together: that is a transaction.",
+   "New questions every month: no shape is prepared for all of them.",
+   "Tables answer questions that were not planned."
+  ],
+  "concept": "Many kinds of questions and strict rules: tables.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "A document is good for one planned question. The next report would need a new shape."
+   },
+   {
+    "answer": "C",
+    "why": "Then the program must do every sum and every check by itself."
+   }
+  ],
+  "blocks": [
+   "rule-store",
+   "ex-choose"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-15-02-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "These pairs are friends: A–B, A–C, B–D, C–D, D–E, E–F, F–G. How many people besides A can be reached from A in **at most 3** steps?",
+  "answer": 4,
+  "solution": [
+   "Step 1: B and C.",
+   "Step 2: D, reached from both, but it is one person.",
+   "Step 3: E.",
+   "$2 + 1 + 1 = 4$"
+  ],
+  "concept": "Each step goes one ring further, and nobody is counted twice.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "D is reached on two ways and was counted twice."
+   },
+   {
+    "answer": 1,
+    "why": "That is only the ring of exactly 3 steps."
+   }
+  ],
+  "blocks": [
+   "fig-hops",
+   "rule-store"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-15-03-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The memory of an LSM tree holds 2 entries. Written are, in this order: 3, 7, 5, 3, 8, 1, 6. Files are never merged, and there are no filters. How many files are opened to find 7?",
+  "answer": 3,
+  "solution": [
+   "Files, the newest first: (1, 8), (3, 5), (3, 7). 6 is still in memory.",
+   "7 is not in memory, not in the first file and not in the second.",
+   "It stands in the third one."
+  ],
+  "concept": "Memory first, then the files from the newest to the oldest.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "That would be the way from the oldest file. A newer entry could then be missed."
+   },
+   {
+    "answer": 4,
+    "why": "Memory is not a file."
+   }
+  ],
+  "blocks": [
+   "fig-lookup",
+   "trick-newest"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-15-03-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The memory of an LSM tree holds 2 entries. As soon as there are 4 files, all are merged into one. Written are, in this order: 1, 2, 3, 1, 4, 5, 2, 6. How many entries are written to the disk in all, without the log?",
+  "answer": 14,
+  "solution": [
+   "Memory is full four times: $4 \\cdot 2 = 8$ entries.",
+   "The merge keeps one entry for each key: 1 to 6, so 6 entries.",
+   "$8 + 6 = 14$"
+  ],
+  "concept": "Each file counts, and the merged file counts again.",
+  "common_wrong": [
+   {
+    "answer": 16,
+    "why": "1 and 2 were written twice. The merge keeps only the newer entry."
+   },
+   {
+    "answer": 8,
+    "why": "The merge writes a new file as well."
+   }
+  ],
+  "blocks": [
+   "fig-lsm",
+   "trick-rewrites"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-15-03-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A table has 60,000 rows with 12 columns of 8 bytes each. A block has 4096 bytes, and no row or value is split between blocks. A sum over **2** columns reads all rows. How many blocks **fewer** does the column store read?",
+  "answer": 1193,
+  "solution": [
+   "A row has 96 bytes, and 42 fit into a block: $\\lceil 60{,}000 / 42 \\rceil = 1429$ blocks.",
+   "512 values fit into a block: $\\lceil 60{,}000 / 512 \\rceil = 118$ blocks for one column.",
+   "Two columns: 236 blocks.",
+   "$1429 - 236 = 1193$"
+  ],
+  "concept": "The row store reads whole rows, the column store only its columns.",
+  "common_wrong": [
+   {
+    "answer": 1311,
+    "why": "Two columns are needed: $2 \\cdot 118$ blocks."
+   },
+   {
+    "answer": 236,
+    "why": "That is what the column store reads, not the difference."
+   }
+  ],
+  "blocks": [
+   "rule-columns",
+   "ex-three-columns"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-15-03-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A column holds 5, 2, 2, 5, 9, 9, 2, 5, 5, 9. It is stored as pairs of a value and the length of its run. How many pairs fewer are needed after the column has been sorted?",
+  "answer": 4,
+  "solution": [
+   "As it is: 5 | 2 2 | 5 | 9 9 | 2 | 5 5 | 9. That makes 7 pairs.",
+   "Sorted there is one run for each of 2, 5 and 9: 3 pairs.",
+   "$7 - 3 = 4$"
+  ],
+  "concept": "A pair for each run, and after sorting a pair for each value.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "That is the number of pairs after sorting."
+   },
+   {
+    "answer": 7,
+    "why": "That is the number of pairs before."
+   }
+  ],
+  "blocks": [
+   "fig-runs",
+   "trick-sort"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-15-03-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "For the sum of one column of a wide table, a column store reads fewer blocks than a row store."
+   },
+   {
+    "l": "B",
+    "t": "To show one complete row of ten wide columns, a column store reads fewer blocks than a row store."
+   },
+   {
+    "l": "C",
+    "t": "In an LSM tree, deleting a key writes a new entry."
+   },
+   {
+    "l": "D",
+    "t": "A Bloom filter can say “surely not here” although the key is in the file."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "It reads the blocks of that column only.",
+   "The values of the row lie in ten places, one for each column.",
+   "The old entry cannot be changed, so a tombstone is written.",
+   "It can be wrong only in the other direction: “perhaps here”, and then the key is not there."
+  ],
+  "concept": "What each layout makes cheap, and who pays for it.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "A whole row is the strong side of the **row** store."
+   },
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "“Surely not here” is always right. Otherwise values would be lost."
+   }
+  ],
+  "blocks": [
+   "fig-layout",
+   "rule-lsm",
+   "ex-point"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-15-04-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A report shows the sales for each city and **month**. Now it is to show them for each city and **year**. What is this move called?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Slice"
+   },
+   {
+    "l": "B",
+    "t": "Roll up"
+   },
+   {
+    "l": "C",
+    "t": "Drill down"
+   },
+   {
+    "l": "D",
+    "t": "Pivot"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Both dimensions are still there: city and time.",
+   "The level of time gets coarser, and twelve sums are added up to one."
+  ],
+  "concept": "Coarser is rolled up, finer is drilled down.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "No single year is picked. All of them are shown."
+   },
+   {
+    "answer": "C",
+    "why": "That is the way back, from years to months."
+   }
+  ],
+  "blocks": [
+   "rule-moves",
+   "trick-dimension"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-15-04-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A table of sales has the columns shop (6 values), month (12 values) and item (9 values). Every combination occurs. How many rows does a CUBE over the three columns give?",
+  "answer": 910,
+  "solution": [
+   "Each column gets one more value, “all”.",
+   "$(6 + 1)(12 + 1)(9 + 1) = 7 \\cdot 13 \\cdot 10 = 910$"
+  ],
+  "concept": "One more value for each column, then multiply.",
+  "common_wrong": [
+   {
+    "answer": 648,
+    "why": "That is the finest grouping only."
+   },
+   {
+    "answer": 8,
+    "why": "There are 8 groupings, and each of them has many rows."
+   }
+  ],
+  "blocks": [
+   "rule-cube",
+   "trick-plus-one"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-15-04-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The columns region (3 values), item (4 values) and colour (2 values) occur in every combination. How many rows does ROLLUP(region, item, colour) give?",
+  "answer": 40,
+  "solution": [
+   "Region, item, colour: $3 \\cdot 4 \\cdot 2 = 24$.",
+   "Region, item: 12. Region: 3. Everything: 1.",
+   "$24 + 12 + 3 + 1 = 40$"
+  ],
+  "concept": "A ROLLUP leaves out the columns from the right, one after the other.",
+  "common_wrong": [
+   {
+    "answer": 60,
+    "why": "That is the full CUBE: $4 \\cdot 5 \\cdot 3$."
+   },
+   {
+    "answer": 39,
+    "why": "The line with the total of everything is a row too."
+   }
+  ],
+  "blocks": [
+   "rule-cube",
+   "fig-groupings"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-15-04-q04",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements about a star schema are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The table of facts usually has far more rows than any dimension."
+   },
+   {
+    "l": "B",
+    "t": "A dimension may repeat values on purpose."
+   },
+   {
+    "l": "C",
+    "t": "Each fact refers to one row in each dimension."
+   },
+   {
+    "l": "D",
+    "t": "A snowflake schema needs fewer joins than a star."
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "A row for each sale, against a row for each shop or day.",
+   "In `stores` the state is repeated for each shop, so that one join is saved.",
+   "Its codes point at one day, one shop and one item.",
+   "The dimensions are cut up further there, so there are **more** joins."
+  ],
+  "concept": "Facts in the middle, and a few wide tables around them.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "C"
+    ],
+    "why": "The repetition is wanted here. Dimensions are small and are loaded in one go."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "A snowflake saves a little room and pays with joins."
+   }
+  ],
+  "blocks": [
+   "fig-star",
+   "terms"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-15-04-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Shop A had 30 sales, 40 rupees each on average. Shop B had 10 sales, 80 rupees each on average. What is the average of all 40 sales, in rupees?",
+  "answer": 50,
+  "solution": [
+   "Sums can be added: $30 \\cdot 40 + 10 \\cdot 80 = 2000$.",
+   "Counts can be added: 40.",
+   "$2000 / 40 = 50$"
+  ],
+  "concept": "Roll up the sum and the count, and divide at the end.",
+  "common_wrong": [
+   {
+    "answer": 60,
+    "why": "This is the average of two averages, as if both shops had sold equally often."
+   },
+   {
+    "answer": 70,
+    "why": "Here the counts were exchanged."
+   }
+  ],
+  "blocks": [
+   "ex-average",
+   "rule-moves"
+  ],
+  "source": "nexora"
+ }
+]

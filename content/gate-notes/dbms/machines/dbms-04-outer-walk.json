@@ -1,0 +1,30 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "The course that got lost",
+  "hint": "Compare the last row of the two answers.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "course": {
+        "ask": "ρ[c(course, tid)](π[course_id, teacher_id](σ[course_id = 'C1' ∨ course_id = 'C2' ∨ course_id = 'C3' ∨ course_id = 'C6'](course)))"
+      },
+      "teacher": {
+        "ask": "ρ[t(tid, name)](π[teacher_id, name](σ[dept_id = 'CS'](teacher)))"
+      }
+    },
+    "label": "Operator",
+    "ask": [
+      {
+        "name": "⋈ join",
+        "expr": "course ⋈ teacher",
+        "end": "C6 is a course, and the answer does not know it."
+      },
+      {
+        "name": "⟕ left outer",
+        "expr": "course ⟕ teacher",
+        "end": "Now every course is there."
+      }
+    ]
+  }
+}

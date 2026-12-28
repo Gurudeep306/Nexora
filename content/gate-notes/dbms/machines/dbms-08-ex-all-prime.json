@@ -1,0 +1,24 @@
+{
+  "kind": "database",
+  "view": "forms/rings",
+  "title": "Only prime attributes",
+  "data": {
+    "items": [
+      {
+        "name": "AB→C, C→A",
+        "schema": "ABC",
+        "fds": "AB -> C; C -> A"
+      },
+      {
+        "name": "A→B, B→C, C→A",
+        "schema": "ABC",
+        "fds": "A -> B; B -> C; C -> A"
+      },
+      {
+        "name": "no arrow",
+        "schema": "ABC",
+        "fds": ""
+      }
+    ]
+  }
+}

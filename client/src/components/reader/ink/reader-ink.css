@@ -25,18 +25,20 @@
      growing when a panel folds. Every lesson of every course fills that room (owner, 2026-12-25:
      no empty bands beside the text; folding a side makes it wider), up to --lesson-max on very large screens; the type grows a
      little with it. Drawings stop at --lesson-fig, centred, so they never blow up. */
-  --rf-max: var(--lesson-max);
+  --rf-max: var(--lesson-max); --rf-toc: 224px; --rf-gap: var(--s7);
   display: grid; align-items: start;
-  column-gap: var(--s7);
-  grid-template-columns: 264px minmax(0, 1fr) 224px;
+  column-gap: var(--rf-gap);
+  grid-template-columns: 264px minmax(0, 1fr) var(--rf-toc);
   padding-block: var(--s6) var(--s8); padding-inline: var(--s5);
 }
-:root[data-ui='ink'] .rf-grid[data-rail='folded'] { grid-template-columns: 48px minmax(0, 1fr) 224px; --rf-max: var(--lesson-max-one); }
+:root[data-ui='ink'] .rf-grid[data-rail='folded'] { grid-template-columns: 48px minmax(0, 1fr) var(--rf-toc); --rf-max: var(--lesson-max-one); }
 :root[data-ui='ink'] .rf-grid[data-toc='folded'] { grid-template-columns: 264px minmax(0, 1fr) 48px; --rf-max: var(--lesson-max-one); }
 :root[data-ui='ink'] .rf-grid[data-rail='folded'][data-toc='folded'] { grid-template-columns: 48px minmax(0, 1fr) 48px; --rf-max: var(--lesson-max-folded); }
-:root[data-ui='ink'] .rf-grid[data-toc='none'][data-rail='open'] { grid-template-columns: 264px minmax(0, 1fr) 224px; }
+:root[data-ui='ink'] .rf-grid[data-toc='none'][data-rail='open'] { grid-template-columns: 264px minmax(0, 1fr) var(--rf-toc); }
 :root[data-ui='ink'] .rf-grid[data-toc='none'][data-rail='folded'] { grid-template-columns: 48px minmax(0, 1fr) 48px; --rf-max: var(--lesson-max-folded); }
 :root[data-ui='ink'] .rf-grid[data-rail='sheet'] { grid-template-columns: 48px minmax(0, 1fr) 48px; column-gap: var(--s5); }
+/* A laptop screen gives the lesson the room first: tighter gaps, a slimmer "On this page". */
+@media (min-width: 1280px) and (max-width: 1599px) { :root[data-ui='ink'] .rf-grid { --rf-toc: 192px; --rf-gap: 32px; padding-inline: 0; } }
 :root[data-ui='ink'] .rf[data-vp='phone'] .rf-grid { display: block; padding: var(--s4) var(--s4) var(--s8); }
 
 :root[data-ui='ink'] .rf-rail,
@@ -56,7 +58,7 @@
 :root[data-ui='ink'] .rf-col .fig[data-code] { max-width: 1120px; }
 :root[data-ui='ink'] .rf-col [data-slot='figure'][data-width='column'] { inline-size: min(var(--lesson-fig), 100%); margin-inline: auto; }
 /* Focus reading: one quiet button at the column's top corner folds both panels (\ does the same). */
-:root[data-ui='ink'] .rf-focus-btn { position: absolute; inset-block-start: 0; inset-inline-end: calc(-1 * var(--s7) + var(--s1)); color: var(--text-3); }
+:root[data-ui='ink'] .rf-focus-btn { position: absolute; inset-block-start: 0; inset-inline-end: calc(-1 * var(--rf-gap) + var(--s1)); color: var(--text-3); }
 :root[data-ui='ink'] .rf-focus-btn:hover { color: var(--text); }
 :root[data-ui='ink'] .rf-kbd { margin-inline-start: var(--s1); font: inherit; opacity: 0.7; }
 /* In the reader the column is the measure, so text, lists and headings fill it (the notes' own 70ch cap is for other pages). */
@@ -122,11 +124,21 @@
   content: ''; position: absolute; inset-block: var(--s1); inset-inline-start: 0;
   inline-size: var(--ink-line); background-color: var(--text);
 }
-:root[data-ui='ink'] .rf-rail-n { color: var(--text-3); min-inline-size: 1.25em; }
-:root[data-ui='ink'] .rf-rail-title { min-inline-size: 0; }
-:root[data-ui='ink'] .rf-rail-extra { margin-block-start: var(--s3); padding-block-start: var(--s3); box-shadow: inset 0 var(--hair-w) 0 var(--hair); }
-:root[data-ui='ink'] .rf-rail .lk-fold-h,
-:root[data-ui='ink'] .rf-sheet-body .lk-fold-h { font-size: var(--t-sm); }
+:root[data-ui='ink'] .rf-rail-n { flex: none; color: var(--text-3); min-inline-size: 1.5em; font-weight: var(--w-regular); }
+:root[data-ui='ink'] .rf-rail-title { min-inline-size: 0; overflow-wrap: break-word; }
+:root[data-ui='ink'] .rf-rail-row > :is(.lk-state, .rf-rail-icon, .rf-rail-gap) { flex: none; }
+:root[data-ui='ink'] .rf-rail-icon { color: var(--text-3); }
+:root[data-ui='ink'] .rf-rail-gap { inline-size: 16px; }
+:root[data-ui='ink'] .rf-rail-row[data-open] { color: var(--text); font-weight: var(--w-label); }
+:root[data-ui='ink'] .rf-rail-row[data-soon],
+:root[data-ui='ink'] .rf-rail-row[data-soon]:hover { color: var(--text-3); background-color: transparent; cursor: default; }
+/* The pages of the topic being read, on a guide line under its state glyph. */
+:root[data-ui='ink'] .rf-rail-list[data-sub] { margin: 2px 0 var(--s2) 15px; padding-inline-start: var(--s2); box-shadow: inset var(--hair-w) 0 0 var(--hair); }
+/* Chapter headings: one size with the rows, and lessons that use the panel's whole width. */
+:root[data-ui='ink'] .rf-rail-scroll .lk-fold-title { font: var(--w-title) var(--t-sm) / var(--lh-sm) var(--font-ui); }
+:root[data-ui='ink'] .rf-rail-scroll .lk-fold-count { flex: none; font-size: var(--t-cap); }
+:root[data-ui='ink'] .rf-rail-scroll .lk-fold-panel { padding-inline-start: 0; }
+:root[data-ui='ink'] .rf-rail-scroll .lk-fold-panel > .rf-rail-list { padding-block-end: var(--s2); }
 
 /* ── right rail: On this page ──────────────────────────────────────────── */
 :root[data-ui='ink'] .rf-toc-inner { overflow: auto; min-block-size: 0; }

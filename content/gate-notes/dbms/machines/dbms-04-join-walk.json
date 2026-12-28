@@ -1,0 +1,29 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "Who teaches which course?",
+  "hint": "Switch from all pairs to the pairs that fit.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "course": {
+        "ask": "ρ[c(course, tid)](π[course_id, teacher_id](σ[course_id = 'C1' ∨ course_id = 'C2' ∨ course_id = 'C3' ∨ course_id = 'C6'](course)))"
+      },
+      "teacher": {
+        "ask": "ρ[t(tid, name)](π[teacher_id, name](σ[dept_id = 'CS'](teacher)))"
+      }
+    },
+    "label": "Operator",
+    "ask": [
+      {
+        "name": "× all pairs",
+        "expr": "course × teacher"
+      },
+      {
+        "name": "⋈ only what fits",
+        "expr": "course ⋈ teacher",
+        "end": "C6 has no teacher yet and Kabir has no course: both are gone."
+      }
+    ]
+  }
+}

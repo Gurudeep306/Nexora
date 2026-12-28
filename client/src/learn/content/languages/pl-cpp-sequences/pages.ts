@@ -20,7 +20,7 @@ const vector: Page = {
         ['pages', 'All its pages', '`capacity()`'],
         ['copy', 'Copying into a thicker one', 'what a full `push_back` does'],
       ],
-      but: 'Copying a notebook takes an evening. Moving a million numbers takes about a thousandth of a second.',
+      but: 'Copying a notebook takes an evening. Copying a million numbers takes less than a thousandth of a second.',
       terms: [
         ['Block', 'A stretch of memory in which the items stand side by side.'],
         ['Size and capacity', 'How many items there are, and how many would fit without moving.'],

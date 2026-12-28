@@ -1,0 +1,36 @@
+{
+  "kind": "database",
+  "view": "beyond/place",
+  "title": "Twelve keys, three machines",
+  "hint": "Then switch the rule. What is good for one question is bad for the next.",
+  "wide": true,
+  "data": {
+    "keys": [
+      12,
+      25,
+      31,
+      44,
+      58,
+      63,
+      77,
+      86,
+      94,
+      7,
+      39,
+      71
+    ],
+    "ends": [
+      33,
+      66
+    ],
+    "more": [
+      33,
+      66,
+      80
+    ],
+    "range": [
+      35,
+      60
+    ]
+  }
+}

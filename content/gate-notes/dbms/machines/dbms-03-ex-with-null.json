@@ -1,0 +1,51 @@
+{
+  "kind": "database",
+  "view": "relations/inside",
+  "title": "An empty foreign key",
+  "data": {
+    "a": {
+      "name": "book",
+      "cols": [
+        "bno",
+        "sno"
+      ],
+      "col": "sno",
+      "rows": [
+        [
+          1,
+          "S1"
+        ],
+        [
+          2,
+          "S1"
+        ],
+        [
+          3,
+          null
+        ]
+      ]
+    },
+    "b": {
+      "name": "shelf",
+      "cols": [
+        "sno",
+        "room"
+      ],
+      "col": "sno",
+      "rows": [
+        [
+          "S1",
+          "A"
+        ],
+        [
+          "S2",
+          "B"
+        ]
+      ]
+    },
+    "more": [
+      4,
+      "S2"
+    ]
+  }
+}

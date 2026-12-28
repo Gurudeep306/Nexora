@@ -3,6 +3,7 @@
   "view": "index/insert",
   "title": "Keys drop into a B+ tree",
   "hint": "Watch what is copied up and what is moved up.",
+  "wide": true,
   "data": {
     "rules": {
       "type": "b+",
