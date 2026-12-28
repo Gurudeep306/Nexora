@@ -978,7 +978,8 @@
           }
         ],
         "reveal": 1
-      }
+      },
+      "shortcut": "$4 \\times 10^6 \\times 0.01 = 40\\,000$ stolen cycles. Each carries $8$ **bytes** $= 64$ bits: $25{,}60{,}000$, (C).\n\n- **Works when:** the options are in bits a second.\n- **Fails when:** bytes a second are wanted: $3{,}20{,}000$."
     },
     "cse-2024-2-cs-2": {
       "approach": "Concept tested: **'cannot B when A' is $A \\to \\neg B$**. Identify the condition (the 'when' clause) as the hypothesis and check by the forbidden situation.",

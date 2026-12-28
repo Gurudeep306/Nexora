@@ -1,0 +1,175 @@
+{
+ "kind": "computer",
+ "view": "story/tell",
+ "title": "Who carries the boxes?",
+ "hint": "What does the boss still have to do?",
+ "wide": true,
+ "data": {
+  "nodes": [
+   {
+    "id": "boss",
+    "part": "person",
+    "name": "The boss",
+    "at": [
+     1,
+     0
+    ]
+   },
+   {
+    "id": "truck",
+    "part": "shop",
+    "name": "Truck",
+    "at": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "help",
+    "part": "person",
+    "name": "A helper",
+    "at": [
+     1,
+     2
+    ]
+   },
+   {
+    "id": "store",
+    "part": "house",
+    "name": "Storeroom",
+    "at": [
+     2,
+     1
+    ]
+   }
+  ],
+  "links": [
+   {
+    "a": "truck",
+    "b": "boss"
+   },
+   {
+    "a": "boss",
+    "b": "store"
+   },
+   {
+    "a": "truck",
+    "b": "help"
+   },
+   {
+    "a": "help",
+    "b": "store"
+   },
+   {
+    "a": "boss",
+    "b": "help"
+   }
+  ],
+  "steps": [
+   {
+    "title": "The boss carries every box",
+    "why": "500 boxes, one by one, through the hands of the most expensive person in the shop. Meanwhile nobody runs the shop.",
+    "packets": [
+     {
+      "id": "b",
+      "at": [
+       "truck",
+       "boss",
+       0.5
+      ],
+      "name": "1",
+      "tone": "now"
+     }
+    ],
+    "notes": {
+     "boss": "carries"
+    },
+    "result": "the shop stands still"
+   },
+   {
+    "title": "A slip for the helper",
+    "why": "From where, to where, how many. The helper needs to know nothing else.",
+    "packets": [
+     {
+      "id": "s",
+      "at": [
+       "boss",
+       "help",
+       0.5
+      ],
+      "name": "500",
+      "tone": "now"
+     }
+    ],
+    "notes": {
+     "boss": "writes a slip",
+     "help": "truck, storeroom, 500"
+    }
+   },
+   {
+    "title": "The boss goes back to work",
+    "why": "The helper counts down with every box. No question is asked in between.",
+    "packets": [
+     {
+      "id": "x",
+      "at": [
+       "truck",
+       "help",
+       0.6
+      ],
+      "name": "1",
+      "tone": "now"
+     }
+    ],
+    "notes": {
+     "boss": "runs the shop",
+     "help": "499 left"
+    }
+   },
+   {
+    "title": "They meet in the door",
+    "why": "The door is narrow, only one can pass. The helper goes through with a box, the boss waits a moment. This is a stolen cycle.",
+    "packets": [
+     {
+      "id": "y",
+      "at": [
+       "help",
+       "store",
+       0.6
+      ],
+      "name": "2",
+      "tone": "now"
+     }
+    ],
+    "notes": {
+     "boss": "waits a moment",
+     "help": "498 left"
+    },
+    "tones": {
+     "boss": "bad"
+    }
+   },
+   {
+    "title": "“Finished!”",
+    "why": "One call for all 500 boxes, not one for each.",
+    "packets": [
+     {
+      "id": "z",
+      "at": [
+       "help",
+       "boss",
+       0.5
+      ],
+      "name": "done",
+      "tone": "done"
+     }
+    ],
+    "notes": {
+     "boss": "",
+     "help": "0 left"
+    },
+    "result": "1 slip, 1 call"
+   }
+  ]
+ }
+}

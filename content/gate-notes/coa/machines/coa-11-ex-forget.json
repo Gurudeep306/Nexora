@@ -1,0 +1,38 @@
+{
+ "kind": "computer",
+ "view": "io/interrupt",
+ "title": "A handler that forgets R1",
+ "wide": true,
+ "data": {
+  "program": [
+   "LI R1, 3",
+   "LI R2, 0",
+   "loop: ADD R2, R2, R1",
+   "ADDI R1, R1, -1",
+   "BNE R1, R0, loop",
+   "OUT R2",
+   "HALT"
+  ],
+  "handlers": [
+   {
+    "name": "forgets R1",
+    "lines": [
+     "LOAD R1, -1(R0)",
+     "OUT R1",
+     "RETI"
+    ]
+   },
+   {
+    "name": "saves R1 first",
+    "lines": [
+     "STORE R1, 30(R0)",
+     "LOAD R1, -1(R0)",
+     "OUT R1",
+     "LOAD R1, 30(R0)",
+     "RETI"
+    ]
+   }
+  ],
+  "during": 4
+ }
+}

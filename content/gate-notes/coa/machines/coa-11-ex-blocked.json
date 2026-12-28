@@ -1,0 +1,356 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "One word against one memory cycle",
+ "data": {
+  "steps": [
+   {
+    "title": "A word is ready every 200 ns",
+    "why": "The disk gives 20 MB a second, 4 bytes at a time.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 1000,
+      "ticks": [
+       {
+        "at": 0,
+        "label": "0"
+       },
+       {
+        "at": 200,
+        "label": "200"
+       },
+       {
+        "at": 400,
+        "label": "400"
+       },
+       {
+        "at": 600,
+        "label": "600"
+       },
+       {
+        "at": 800,
+        "label": "800"
+       },
+       {
+        "at": 1000,
+        "label": "1000"
+       }
+      ],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "Word ready",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 188,
+          "to": 200,
+          "label": "",
+          "tag": "",
+          "tone": "seen"
+         },
+         {
+          "id": "b01",
+          "from": 388,
+          "to": 400,
+          "label": "",
+          "tag": "",
+          "tone": "seen"
+         },
+         {
+          "id": "b02",
+          "from": 588,
+          "to": 600,
+          "label": "",
+          "tag": "",
+          "tone": "seen"
+         },
+         {
+          "id": "b03",
+          "from": 788,
+          "to": 800,
+          "label": "",
+          "tag": "",
+          "tone": "seen"
+         },
+         {
+          "id": "b04",
+          "from": 988,
+          "to": 1000,
+          "label": "",
+          "tag": "",
+          "tone": "seen"
+         }
+        ]
+       },
+       {
+        "id": "w1",
+        "name": "Memory",
+        "bars": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Each one needs the memory for 50 ns",
+    "why": "In this time the processor cannot reach memory.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 1000,
+      "ticks": [
+       {
+        "at": 0,
+        "label": "0"
+       },
+       {
+        "at": 200,
+        "label": "200"
+       },
+       {
+        "at": 400,
+        "label": "400"
+       },
+       {
+        "at": 600,
+        "label": "600"
+       },
+       {
+        "at": 800,
+        "label": "800"
+       },
+       {
+        "at": 1000,
+        "label": "1000"
+       }
+      ],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "Word ready",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 188,
+          "to": 200,
+          "label": "",
+          "tag": "",
+          "tone": "seen"
+         },
+         {
+          "id": "b01",
+          "from": 388,
+          "to": 400,
+          "label": "",
+          "tag": "",
+          "tone": "seen"
+         },
+         {
+          "id": "b02",
+          "from": 588,
+          "to": 600,
+          "label": "",
+          "tag": "",
+          "tone": "seen"
+         },
+         {
+          "id": "b03",
+          "from": 788,
+          "to": 800,
+          "label": "",
+          "tag": "",
+          "tone": "seen"
+         },
+         {
+          "id": "b04",
+          "from": 988,
+          "to": 1000,
+          "label": "",
+          "tag": "",
+          "tone": "seen"
+         }
+        ]
+       },
+       {
+        "id": "w1",
+        "name": "Memory",
+        "bars": [
+         {
+          "id": "b10",
+          "from": 200,
+          "to": 250,
+          "label": "",
+          "tag": "",
+          "tone": "now"
+         },
+         {
+          "id": "b11",
+          "from": 400,
+          "to": 450,
+          "label": "",
+          "tag": "",
+          "tone": "now"
+         },
+         {
+          "id": "b12",
+          "from": 600,
+          "to": 650,
+          "label": "",
+          "tag": "",
+          "tone": "now"
+         },
+         {
+          "id": "b13",
+          "from": 800,
+          "to": 850,
+          "label": "",
+          "tag": "",
+          "tone": "now"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The share",
+    "why": "It repeats with every word, so one word is enough.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 1000,
+      "ticks": [
+       {
+        "at": 0,
+        "label": "0"
+       },
+       {
+        "at": 200,
+        "label": "200"
+       },
+       {
+        "at": 400,
+        "label": "400"
+       },
+       {
+        "at": 600,
+        "label": "600"
+       },
+       {
+        "at": 800,
+        "label": "800"
+       },
+       {
+        "at": 1000,
+        "label": "1000"
+       }
+      ],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "Word ready",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 188,
+          "to": 200,
+          "label": "",
+          "tag": "",
+          "tone": "seen"
+         },
+         {
+          "id": "b01",
+          "from": 388,
+          "to": 400,
+          "label": "",
+          "tag": "",
+          "tone": "seen"
+         },
+         {
+          "id": "b02",
+          "from": 588,
+          "to": 600,
+          "label": "",
+          "tag": "",
+          "tone": "seen"
+         },
+         {
+          "id": "b03",
+          "from": 788,
+          "to": 800,
+          "label": "",
+          "tag": "",
+          "tone": "seen"
+         },
+         {
+          "id": "b04",
+          "from": 988,
+          "to": 1000,
+          "label": "",
+          "tag": "",
+          "tone": "seen"
+         }
+        ]
+       },
+       {
+        "id": "w1",
+        "name": "Memory",
+        "bars": [
+         {
+          "id": "b10",
+          "from": 200,
+          "to": 250,
+          "label": "",
+          "tag": "",
+          "tone": "now"
+         },
+         {
+          "id": "b11",
+          "from": 400,
+          "to": 450,
+          "label": "",
+          "tag": "",
+          "tone": "now"
+         },
+         {
+          "id": "b12",
+          "from": 600,
+          "to": 650,
+          "label": "",
+          "tag": "",
+          "tone": "now"
+         },
+         {
+          "id": "b13",
+          "from": 800,
+          "to": 850,
+          "label": "",
+          "tag": "",
+          "tone": "now"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "f",
+      "kind": "formula",
+      "lines": [
+       {
+        "id": "l0",
+        "tex": "\\frac{50}{200} = \\now{25\\%}"
+       }
+      ]
+     }
+    ],
+    "result": "25% at most"
+   }
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "kind": "computer",
+ "view": "io/identify",
+ "title": "The device says its number",
+ "data": {
+  "devices": [
+   "Disk",
+   "Clock",
+   "Sound",
+   "Mouse"
+  ],
+  "way": "vector"
+ }
+}

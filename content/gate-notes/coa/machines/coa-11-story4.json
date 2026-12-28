@@ -1,0 +1,330 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "Going out for one apple",
+ "hint": "The way is the overhead. How often is it paid?",
+ "wide": true,
+ "data": {
+  "steps": [
+   {
+    "title": "One apple",
+    "why": "Going to the shop takes 20 minutes, picking an apple 1 minute.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 130,
+      "ticks": [
+       {
+        "at": 0,
+        "label": "0"
+       },
+       {
+        "at": 60,
+        "label": "60"
+       },
+       {
+        "at": 120,
+        "label": "120"
+       }
+      ],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "One apple",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 0,
+          "to": 20,
+          "label": "way",
+          "tag": ""
+         },
+         {
+          "id": "b01",
+          "from": 20,
+          "to": 21,
+          "label": "",
+          "tag": "",
+          "tone": "now"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "result": "21 minutes for 1 apple"
+   },
+   {
+    "title": "Six apples, one by one",
+    "why": "You go again for each of them. Nearly all the time is spent on the way.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 130,
+      "ticks": [
+       {
+        "at": 0,
+        "label": "0"
+       },
+       {
+        "at": 60,
+        "label": "60"
+       },
+       {
+        "at": 120,
+        "label": "120"
+       }
+      ],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "One by one",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 0,
+          "to": 20,
+          "label": "way",
+          "tag": "",
+          "tone": "bad"
+         },
+         {
+          "id": "b01",
+          "from": 20,
+          "to": 21,
+          "label": "",
+          "tag": "",
+          "tone": "now"
+         },
+         {
+          "id": "b02",
+          "from": 21,
+          "to": 41,
+          "label": "way",
+          "tag": "",
+          "tone": "bad"
+         },
+         {
+          "id": "b03",
+          "from": 41,
+          "to": 42,
+          "label": "",
+          "tag": "",
+          "tone": "now"
+         },
+         {
+          "id": "b04",
+          "from": 42,
+          "to": 62,
+          "label": "way",
+          "tag": "",
+          "tone": "bad"
+         },
+         {
+          "id": "b05",
+          "from": 62,
+          "to": 63,
+          "label": "",
+          "tag": "",
+          "tone": "now"
+         },
+         {
+          "id": "b06",
+          "from": 63,
+          "to": 83,
+          "label": "way",
+          "tag": "",
+          "tone": "bad"
+         },
+         {
+          "id": "b07",
+          "from": 83,
+          "to": 84,
+          "label": "",
+          "tag": "",
+          "tone": "now"
+         },
+         {
+          "id": "b08",
+          "from": 84,
+          "to": 104,
+          "label": "way",
+          "tag": "",
+          "tone": "bad"
+         },
+         {
+          "id": "b09",
+          "from": 104,
+          "to": 105,
+          "label": "",
+          "tag": "",
+          "tone": "now"
+         },
+         {
+          "id": "b010",
+          "from": 105,
+          "to": 125,
+          "label": "way",
+          "tag": "",
+          "tone": "bad"
+         },
+         {
+          "id": "b011",
+          "from": 125,
+          "to": 126,
+          "label": "",
+          "tag": "",
+          "tone": "now"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "result": "126 minutes"
+   },
+   {
+    "title": "Six apples, one way",
+    "why": "The way is paid once. This is what a block transfer does.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 130,
+      "ticks": [
+       {
+        "at": 0,
+        "label": "0"
+       },
+       {
+        "at": 60,
+        "label": "60"
+       },
+       {
+        "at": 120,
+        "label": "120"
+       }
+      ],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "One by one",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 0,
+          "to": 20,
+          "label": "way",
+          "tag": ""
+         },
+         {
+          "id": "b01",
+          "from": 20,
+          "to": 21,
+          "label": "",
+          "tag": ""
+         },
+         {
+          "id": "b02",
+          "from": 21,
+          "to": 41,
+          "label": "way",
+          "tag": ""
+         },
+         {
+          "id": "b03",
+          "from": 41,
+          "to": 42,
+          "label": "",
+          "tag": ""
+         },
+         {
+          "id": "b04",
+          "from": 42,
+          "to": 62,
+          "label": "way",
+          "tag": ""
+         },
+         {
+          "id": "b05",
+          "from": 62,
+          "to": 63,
+          "label": "",
+          "tag": ""
+         },
+         {
+          "id": "b06",
+          "from": 63,
+          "to": 83,
+          "label": "way",
+          "tag": ""
+         },
+         {
+          "id": "b07",
+          "from": 83,
+          "to": 84,
+          "label": "",
+          "tag": ""
+         },
+         {
+          "id": "b08",
+          "from": 84,
+          "to": 104,
+          "label": "way",
+          "tag": ""
+         },
+         {
+          "id": "b09",
+          "from": 104,
+          "to": 105,
+          "label": "",
+          "tag": ""
+         },
+         {
+          "id": "b010",
+          "from": 105,
+          "to": 125,
+          "label": "way",
+          "tag": ""
+         },
+         {
+          "id": "b011",
+          "from": 125,
+          "to": 126,
+          "label": "",
+          "tag": ""
+         }
+        ]
+       },
+       {
+        "id": "w1",
+        "name": "All at once",
+        "bars": [
+         {
+          "id": "b10",
+          "from": 0,
+          "to": 20,
+          "label": "way",
+          "tag": "",
+          "tone": "now"
+         },
+         {
+          "id": "b11",
+          "from": 20,
+          "to": 26,
+          "label": "",
+          "tag": "",
+          "tone": "done"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "result": "26 minutes"
+   }
+  ]
+ }
+}

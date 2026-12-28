@@ -1,0 +1,251 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "From the request to the handler",
+ "data": {
+  "steps": [
+   {
+    "title": "The longest instruction has just begun",
+    "why": "The worst moment for a request: the whole instruction still has to run.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 24,
+      "ticks": [
+       {
+        "at": 0,
+        "label": "0"
+       },
+       {
+        "at": 6,
+        "label": "6"
+       },
+       {
+        "at": 12,
+        "label": "12"
+       },
+       {
+        "at": 18,
+        "label": "18"
+       },
+       {
+        "at": 24,
+        "label": "24"
+       }
+      ],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "After the request",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 0,
+          "to": 12,
+          "label": "ends",
+          "tag": "",
+          "tone": "now"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "result": "12 cycles so far"
+   },
+   {
+    "title": "Save PC",
+    "why": "PC goes to memory. One trip takes 3 cycles.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 24,
+      "ticks": [
+       {
+        "at": 0,
+        "label": "0"
+       },
+       {
+        "at": 6,
+        "label": "6"
+       },
+       {
+        "at": 12,
+        "label": "12"
+       },
+       {
+        "at": 18,
+        "label": "18"
+       },
+       {
+        "at": 24,
+        "label": "24"
+       }
+      ],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "After the request",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 0,
+          "to": 12,
+          "label": "ends",
+          "tag": ""
+         },
+         {
+          "id": "b01",
+          "from": 12,
+          "to": 15,
+          "label": "",
+          "tag": "",
+          "tone": "now"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "result": "15 cycles so far"
+   },
+   {
+    "title": "Save status",
+    "why": "The flags go to memory as well.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 24,
+      "ticks": [
+       {
+        "at": 0,
+        "label": "0"
+       },
+       {
+        "at": 6,
+        "label": "6"
+       },
+       {
+        "at": 12,
+        "label": "12"
+       },
+       {
+        "at": 18,
+        "label": "18"
+       },
+       {
+        "at": 24,
+        "label": "24"
+       }
+      ],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "After the request",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 0,
+          "to": 12,
+          "label": "ends",
+          "tag": ""
+         },
+         {
+          "id": "b01",
+          "from": 12,
+          "to": 15,
+          "label": "",
+          "tag": ""
+         },
+         {
+          "id": "b02",
+          "from": 15,
+          "to": 18,
+          "label": "",
+          "tag": "",
+          "tone": "now"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "result": "18 cycles so far"
+   },
+   {
+    "title": "Fetch the vector",
+    "why": "The address of the handler is read from memory. Now it can start.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 24,
+      "ticks": [
+       {
+        "at": 0,
+        "label": "0"
+       },
+       {
+        "at": 6,
+        "label": "6"
+       },
+       {
+        "at": 12,
+        "label": "12"
+       },
+       {
+        "at": 18,
+        "label": "18"
+       },
+       {
+        "at": 24,
+        "label": "24"
+       }
+      ],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "After the request",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 0,
+          "to": 12,
+          "label": "ends",
+          "tag": ""
+         },
+         {
+          "id": "b01",
+          "from": 12,
+          "to": 15,
+          "label": "",
+          "tag": ""
+         },
+         {
+          "id": "b02",
+          "from": 15,
+          "to": 18,
+          "label": "",
+          "tag": ""
+         },
+         {
+          "id": "b03",
+          "from": 18,
+          "to": 21,
+          "label": "",
+          "tag": "",
+          "tone": "now"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "result": "21 cycles at worst"
+   }
+  ]
+ }
+}

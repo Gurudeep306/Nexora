@@ -694,7 +694,8 @@
           "reason": "Leaves out I, which is true."
         }
       ],
-      "verification": "Each statement checked against its standard definition. Only I and III hold."
+      "verification": "Each statement checked against its standard definition. Only I and III hold.",
+      "shortcut": "II contradicts itself: a vector is there so that nobody has to poll. IV fails because a bus has one master at a time. I and III are left: (C).\n\n- **Works when:** statements combine a method with the work it should save.\n- **Fails when:** the processor works from its cache during DMA. Then both work at the same time, but there is still only one bus master."
     },
     "cse-2020-cs-4": {
       "approach": "On a single bus only one value can travel per step. First fetch the instruction (PC → MAR, memory → MDR → IR). Then put one operand in TEMP1, send the other over the bus into the ALU with TEMP2 catching the sum, and finally copy TEMP2 to R0.",

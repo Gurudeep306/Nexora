@@ -1,0 +1,902 @@
+[
+ {
+  "id": "nx-coa-11-01-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements hold for **memory-mapped** I/O?",
+  "options": [
+   {
+    "l": "A",
+    "t": "An `ADD` that can read an operand from memory can also read one from a device register."
+   },
+   {
+    "l": "B",
+    "t": "Special instructions are needed to reach a device."
+   },
+   {
+    "l": "C",
+    "t": "Some addresses can no longer be used for memory."
+   },
+   {
+    "l": "D",
+    "t": "User programs cannot be kept away from the devices."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A is true: a device register is reached like any word of memory.",
+   "B is false: separate instructions belong to isolated I/O.",
+   "C is true: an address that belongs to a device cannot open a memory word as well.",
+   "D is false: the page tables of the operating system keep user programs away."
+  ],
+  "concept": "A device behaves like a memory address, with all its good and bad sides.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`IN` and `OUT` exist where ports have numbers of their own."
+   },
+   {
+    "answer": "D",
+    "why": "What protects memory protects these addresses too."
+   }
+  ],
+  "blocks": [
+   "fig-address",
+   "trick-mapped"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-01-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A serial line carries 19200 bits a second. Every letter is sent with 8 data bits, an even parity bit and 2 stop bits. How many letters can be sent in one second?",
+  "answer": 1600,
+  "solution": [
+   "One letter fills $1 + 8 + 1 + 2 = 12$ bits.",
+   "$19200 / 12 = 1600$."
+  ],
+  "concept": "Divide by the whole frame.",
+  "common_wrong": [
+   {
+    "answer": 2400,
+    "why": "That divides by the 8 data bits only."
+   },
+   {
+    "answer": 1745,
+    "why": "That forgets the start bit and divides by 11."
+   }
+  ],
+  "blocks": [
+   "fig-serial",
+   "trick-frame"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-01-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A sender and a receiver use a full handshake with the wires Ready (from the sender) and Accepted (from the receiver). P: Accepted goes up. Q: Ready goes down. R: The data is put on the wires. S: Accepted goes down. T: Ready goes up. What is the right order?",
+  "options": [
+   {
+    "l": "A",
+    "t": "T, R, P, Q, S"
+   },
+   {
+    "l": "B",
+    "t": "R, T, P, Q, S"
+   },
+   {
+    "l": "C",
+    "t": "R, T, P, S, Q"
+   },
+   {
+    "l": "D",
+    "t": "R, P, T, Q, S"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Data must stand still before Ready says so: R, T.",
+   "The receiver takes it and answers: P.",
+   "The sender takes Ready back, then the receiver its answer: Q, S."
+  ],
+  "concept": "Every change is the answer to the one before it.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Ready before the data would let the receiver read wires that are still changing."
+   },
+   {
+    "answer": "C",
+    "why": "Accepted goes down only after it has seen Ready go down."
+   }
+  ],
+  "blocks": [
+   "fig-handshake"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-01-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A processor polls a device every 4 ms. Each poll takes 60 µs. The device has an event 50 times a second, and handling one takes 100 µs in addition to the poll. Which percentage of the processor time is used for the device?",
+  "answer": 2,
+  "solution": [
+   "In one second there are $1000 / 4 = 250$ polls: $250 \\times 60 = 15000$ µs.",
+   "The events take $50 \\times 100 = 5000$ µs.",
+   "$20000$ of $1\\,000\\,000$ µs are $2\\%$."
+  ],
+  "concept": "Looks and events are added over one second.",
+  "common_wrong": [
+   {
+    "answer": 1.5,
+    "why": "That is the polling alone, without the events."
+   },
+   {
+    "answer": 0.8,
+    "why": "That counts only the 50 polls that found something: $50 \\times 160$ µs."
+   }
+  ],
+  "blocks": [
+   "fig-polling",
+   "trick-second"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-01-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A key can be pressed at any time. The program looks at the keyboard at 0 ms, 8 ms, 16 ms and so on. A key is pressed at 41 ms. How many milliseconds pass until the program finds it?",
+  "answer": 7,
+  "solution": [
+   "The looks are at multiples of 8: 40 ms is over, the next one is at 48 ms.",
+   "$48 - 41 = 7$ ms."
+  ],
+  "concept": "A key waits for the next look, at most one interval.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "The look at 40 ms came before the key."
+   },
+   {
+    "answer": 4,
+    "why": "That is the average wait, not the wait of this key."
+   }
+  ],
+  "blocks": [
+   "fig-polling"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-02-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "A handler uses the registers R1 and R2. When the program goes on, it must find everything as before. Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The hardware saves all registers at every interrupt."
+   },
+   {
+    "l": "B",
+    "t": "The handler itself has to save R1 and R2."
+   },
+   {
+    "l": "C",
+    "t": "The program has to save R1 and R2 before the interrupt comes."
+   },
+   {
+    "l": "D",
+    "t": "The status must be saved too, because it holds the flags."
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A is false: the hardware saves only PC and status. Saving all registers each time would take too long.",
+   "B is true: only the handler knows which registers it uses.",
+   "C is false: the program does not know when it will be interrupted.",
+   "D is true: without the flags a branch right after the interrupted compare could go wrong."
+  ],
+  "concept": "Hardware saves PC and status, the handler saves what it uses.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Then every interrupt would cost many trips to memory."
+   },
+   {
+    "answer": "C",
+    "why": "An interrupt can come at any moment, so the program cannot prepare for it."
+   }
+  ],
+  "blocks": [
+   "fig-interrupt",
+   "ex-forget"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-02-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Instructions take 2 to 14 cycles. After the running instruction is finished, the processor writes PC and status to memory (4 cycles each), reads the vector (4 cycles) and fetches the first instruction of the handler (4 cycles). At 100 MHz, what is the longest time in nanoseconds from the request until this first instruction has been fetched? Interrupts are enabled.",
+  "answer": 300,
+  "solution": [
+   "In the worst case an instruction of 14 cycles has just begun.",
+   "$14 + 4 + 4 + 4 + 4 = 30$ cycles.",
+   "One cycle takes 10 ns, so 300 ns."
+  ],
+  "concept": "The longest instruction decides the longest wait.",
+  "common_wrong": [
+   {
+    "answer": 180,
+    "why": "That is the best case, with an instruction of 2 cycles."
+   },
+   {
+    "answer": 260,
+    "why": "That leaves out one of the four trips to memory."
+   }
+  ],
+  "blocks": [
+   "ex-latency",
+   "trick-anchors"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Memory is byte addressable and a word has 32 bits. A program starts at address 2000. Its instructions are 2, 1, 1, 2, 1 and 1 words long. None of them jumps. An interrupt comes during the 4th instruction. Which address is saved?",
+  "answer": 2024,
+  "solution": [
+   "Words up to and with the 4th instruction: $2 + 1 + 1 + 2 = 6$.",
+   "$2000 + 6 \\times 4 = 2024$."
+  ],
+  "concept": "The saved address is that of the next instruction.",
+  "common_wrong": [
+   {
+    "answer": 2016,
+    "why": "That is where the interrupted instruction itself begins. It would run twice."
+   },
+   {
+    "answer": 2006,
+    "why": "That counts words, but every byte has an address."
+   }
+  ],
+  "blocks": [
+   "fig-saved",
+   "trick-saved"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-02-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Now memory is **word addressable**, and everything else is as before: start 2000, sizes 2, 1, 1, 2, 1 and 1 words, no jumps, interrupt during the 5th instruction. Which address is saved?",
+  "answer": 2007,
+  "solution": [
+   "Words up to and with the 5th instruction: $2 + 1 + 1 + 2 + 1 = 7$.",
+   "An address names a word: $2000 + 7 = 2007$."
+  ],
+  "concept": "Count in the unit of an address.",
+  "common_wrong": [
+   {
+    "answer": 2028,
+    "why": "That would be right if every byte had an address."
+   },
+   {
+    "answer": 2006,
+    "why": "That is the 5th instruction itself."
+   }
+  ],
+  "blocks": [
+   "fig-saved"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-02-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A handler ends with the ordinary return of a function, which takes one address from the stack and jumps there. The status had been pushed first, then PC. What happens?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Everything is restored correctly."
+   },
+   {
+    "l": "B",
+    "t": "The program goes on at a wrong address."
+   },
+   {
+    "l": "C",
+    "t": "The program goes on at the right address, but interrupts stay disabled."
+   },
+   {
+    "l": "D",
+    "t": "The interrupted instruction runs a second time."
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "PC was pushed last, so it is on top: the return finds the right address.",
+   "The status is never taken from the stack and never restored.",
+   "So interrupts stay disabled and the mode stays “system”. The stack also keeps one word too many."
+  ],
+  "concept": "The way back needs PC **and** status.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Only PC is right again. The status is still that of the handler."
+   },
+   {
+    "answer": "B",
+    "why": "PC lies on top of the stack, so the address is right."
+   }
+  ],
+  "blocks": [
+   "fig-back",
+   "ex-ret"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-03-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Five devices share one request wire. The handler asks them in a fixed order, and each question takes 3 µs. The devices cause 40%, 30%, 10%, 10% and 10% of the interrupts, in the order in which they are asked. How many microseconds does the search take on average? (one decimal place)",
+  "answer": 6.6,
+  "solution": [
+   "Questions on average: $0.4 \\times 1 + 0.3 \\times 2 + 0.1 \\times 3 + 0.1 \\times 4 + 0.1 \\times 5 = 2.2$.",
+   "$2.2 \\times 3 = 6.6$ µs."
+  ],
+  "concept": "Weigh the number of questions with the share of each device.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "That is right only if all five call equally often: 3 questions on average."
+   },
+   {
+    "answer": 2.2,
+    "why": "That is the number of questions, not the time."
+   }
+  ],
+  "blocks": [
+   "fig-identify",
+   "ex-average"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-03-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Devices 1 to 6 hang on a daisy chain, and device 1 is nearest to the processor. Devices 4, 5 and 6 ask at the same time. No device asks again. The number of which device is sent as the **second** vector?",
+  "answer": 5,
+  "solution": [
+   "The first grant is kept by device 4, the nearest one that asks.",
+   "Its request is over. The next grant passes 1 to 4 and is kept by device 5."
+  ],
+  "concept": "Near wins, far waits.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "That is the first vector."
+   },
+   {
+    "answer": 6,
+    "why": "The farthest device comes last."
+   }
+  ],
+  "blocks": [
+   "fig-daisy",
+   "trick-near"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-03-q03",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements about a daisy chain are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The priority of a device depends on its place in the chain."
+   },
+   {
+    "l": "B",
+    "t": "The processor asks every device by program whether it has called."
+   },
+   {
+    "l": "C",
+    "t": "A device at the far end may never be served."
+   },
+   {
+    "l": "D",
+    "t": "Every device needs a request wire of its own."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A is true: the wiring gives every device its place.",
+   "B is false: the grant runs through the hardware of the devices, no program asks.",
+   "C is true: if a near device asks all the time, the grant never gets past it.",
+   "D is false: one request wire and one grant wire are enough."
+  ],
+  "concept": "Simple wiring, fixed and unfair priority.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Asking one after the other by program is polling."
+   },
+   {
+    "answer": "D",
+    "why": "Separate wires belong to parallel priority logic."
+   }
+  ],
+  "blocks": [
+   "fig-daisy",
+   "trap-chain"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-03-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Three request lines A, B and C have fixed priority, A strongest. A mask bit of 1 lets a request through. The mask for (A, B, C) is (1, 0, 1), and the requests are (0, 1, 1). Which grant is given?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A"
+   },
+   {
+    "l": "B",
+    "t": "B"
+   },
+   {
+    "l": "C",
+    "t": "C"
+   },
+   {
+    "l": "D",
+    "t": "None"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "B is masked, so its request does not reach the logic.",
+   "A does not ask.",
+   "C is left and gets the grant."
+  ],
+  "concept": "Mask first, priority second.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "B asks and is stronger than C, but its mask bit is 0."
+   },
+   {
+    "answer": "D",
+    "why": "C asks, is let through, and nobody stronger is left."
+   }
+  ],
+  "blocks": [
+   "fig-mask",
+   "ex-mask"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-03-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Source P is stronger than Q, and Q is stronger than R. A stronger request breaks into a running handler. Q asks at time 0 and needs 10 units, P asks at 4 and needs 5, R asks at 2 and needs 3. At which time is the handler of R finished?",
+  "answer": 18,
+  "solution": [
+   "Q runs from 0 to 4. Then P breaks in and runs from 4 to 9.",
+   "Q still needs 6 and runs from 9 to 15.",
+   "Only now nobody stronger is left: R runs from 15 to 18."
+  ],
+  "concept": "The weakest waits for all the others.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "That would be right if R could break into Q."
+   },
+   {
+    "answer": 13,
+    "why": "That leaves out the 5 units of P."
+   }
+  ],
+  "blocks": [
+   "fig-nested",
+   "ex-nested"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-03-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A table of handler addresses starts at address 1024. Each entry is 4 bytes long, and memory is byte addressable. A device sends the vector 33. At which address does the processor find the start address of the handler?",
+  "answer": 1156,
+  "solution": [
+   "The entries before it are 0 to 32, so 33 of them.",
+   "$1024 + 33 \\times 4 = 1156$."
+  ],
+  "concept": "The vector is an index into a table.",
+  "common_wrong": [
+   {
+    "answer": 1057,
+    "why": "That adds the vector without the 4 bytes of an entry."
+   },
+   {
+    "answer": 1152,
+    "why": "That is entry 32. The first entry has the number 0."
+   }
+  ],
+  "blocks": [
+   "fig-identify",
+   "ex-vector"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-04-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A device interrupts every 500 µs. Saving the state takes 8 µs, the handler 34 µs and restoring 8 µs. Which percentage of the time is left for the main program?",
+  "answer": 90,
+  "solution": [
+   "Lost in each period: $8 + 34 + 8 = 50$ µs.",
+   "$50/500 = 10\\%$, so $90\\%$ is left."
+  ],
+  "concept": "One period stands for all time.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "That is the share that is lost."
+   },
+   {
+    "answer": 93.2,
+    "why": "That counts only the handler, not the way there and back."
+   }
+  ],
+  "blocks": [
+   "fig-share",
+   "trick-period"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-04-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Each interrupt costs 800 cycles on a 40 MHz processor and brings 2 bytes. At most 5% of the processor may be used for this. What is the highest data rate in bytes per second?",
+  "answer": 5000,
+  "solution": [
+   "5% of $40 \\times 10^6$ cycles are $2 \\times 10^6$ cycles.",
+   "$2 \\times 10^6 / 800 = 2500$ interrupts a second.",
+   "Each brings 2 bytes: 5000 bytes a second."
+  ],
+  "concept": "From the share to the number of interrupts, then to bytes.",
+  "common_wrong": [
+   {
+    "answer": 2500,
+    "why": "That is the number of interrupts, and each brings 2 bytes."
+   },
+   {
+    "answer": 100000,
+    "why": "That would use the whole processor."
+   }
+  ],
+  "blocks": [
+   "ex-max",
+   "ex-cycles"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-04-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A device delivers 25 KB a second, byte by byte (1 K = 1000). An interrupt costs 8 µs in all. How many times less is the processor busy with interrupts than with a waiting loop?",
+  "answer": 5,
+  "solution": [
+   "One byte takes $1/25\\,000$ s $= 40$ µs. The loop is busy for all of it.",
+   "$40/8 = 5$."
+  ],
+  "concept": "Item time divided by overhead.",
+  "common_wrong": [
+   {
+    "answer": 40,
+    "why": "That is the time of one byte in microseconds."
+   },
+   {
+    "answer": 3.125,
+    "why": "That takes 25 µs for one byte, but 25 is the rate in KB."
+   }
+  ],
+  "blocks": [
+   "fig-gain",
+   "trick-one"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-04-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A loop moves one word in each turn. A turn has two instructions of 4 cycles and three of 1 cycle. Three instructions of 1 cycle stand before the loop. How many cycles does it take to move 100 words?",
+  "answer": 1103,
+  "solution": [
+   "One turn: $2 \\times 4 + 3 \\times 1 = 11$ cycles.",
+   "$3 + 100 \\times 11 = 1103$."
+  ],
+  "concept": "Before the loop once, one turn for each word.",
+  "common_wrong": [
+   {
+    "answer": 1100,
+    "why": "The three instructions before the loop are missing."
+   },
+   {
+    "answer": 1400,
+    "why": "That repeats the three instructions before the loop in every turn."
+   }
+  ],
+  "blocks": [
+   "fig-move",
+   "ex-turn"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-04-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A loop needs 10 cycles for each byte, and 4 cycles before it. A DMA controller needs 44 cycles to start and 2 cycles for each byte. From how many bytes on is DMA strictly faster?",
+  "answer": 6,
+  "solution": [
+   "The loop takes $4 + 10n$, DMA takes $44 + 2n$.",
+   "$44 + 2n < 4 + 10n$ gives $n > 5$.",
+   "At $n = 5$ both take 54 cycles, so 6 is the smallest."
+  ],
+  "concept": "The start of DMA must pay off.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "At 5 bytes both take exactly 54 cycles."
+   },
+   {
+    "answer": 4,
+    "why": "$44/10$ leaves out what DMA itself needs for each byte."
+   }
+  ],
+  "blocks": [
+   "fig-move",
+   "ex-few"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-05-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements about DMA are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Before the transfer the processor writes an address and a count into the controller."
+   },
+   {
+    "l": "B",
+    "t": "In cycle stealing mode processor and controller use the bus in the same cycle."
+   },
+   {
+    "l": "C",
+    "t": "The controller interrupts the processor after every word."
+   },
+   {
+    "l": "D",
+    "t": "Burst mode reaches a higher throughput than cycle stealing."
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "A is true: the controller must know where, how many and which way.",
+   "B is false: there is one bus and one master at a time.",
+   "C is false: one interrupt comes at the end of the block.",
+   "D is true: in burst mode the bus is not handed over between words."
+  ],
+  "concept": "The processor works at the start and at the end.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Two masters would mix up their addresses."
+   },
+   {
+    "answer": "C",
+    "why": "An interrupt for every word is interrupt-driven I/O."
+   }
+  ],
+  "blocks": [
+   "fig-bus",
+   "ex-registers"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-05-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "P: The controller interrupts the processor. Q: The processor writes address and count into the controller. R: The count reaches 0. S: The controller asks for the bus. T: Words move between device and memory. What is the right order?",
+  "options": [
+   {
+    "l": "A",
+    "t": "S, Q, T, R, P"
+   },
+   {
+    "l": "B",
+    "t": "Q, S, T, R, P"
+   },
+   {
+    "l": "C",
+    "t": "Q, T, S, P, R"
+   },
+   {
+    "l": "D",
+    "t": "Q, S, P, T, R"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The order comes first: Q.",
+   "To move words the controller needs the bus: S, then T.",
+   "At count 0 it stops and calls: R, P."
+  ],
+  "concept": "Order, bus, words, zero, call.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The controller cannot ask for the bus before it knows what to move."
+   },
+   {
+    "answer": "D",
+    "why": "The interrupt says that the block is there, so it comes last."
+   }
+  ],
+  "blocks": [
+   "fig-story",
+   "ex-registers"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-05-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A 400 MHz processor needs 1400 cycles to start a DMA transfer and 600 cycles when it is finished. The disk delivers 25 MB a second (1 M = $10^6$) in blocks of 10,000 bytes and is always busy. Which percentage of the processor time is used?",
+  "answer": 1.25,
+  "solution": [
+   "Price of one block: $2000 / 400$ MHz $= 5$ µs.",
+   "Time of one block: $10\\,000 / (25 \\times 10^6)$ s $= 400$ µs.",
+   "$5/400 = 1.25\\%$."
+  ],
+  "concept": "One block against one block.",
+  "common_wrong": [
+   {
+    "answer": 0.875,
+    "why": "That leaves out the 600 cycles at the end."
+   },
+   {
+    "answer": 80,
+    "why": "That is the fraction the wrong way round: $400/5$."
+   }
+  ],
+  "blocks": [
+   "fig-dma-share",
+   "trick-block"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-05-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A 10 MHz processor gives 2% of its cycles to a DMA controller. Each stolen cycle moves 2 bytes. What is the data rate in **bits** per second?",
+  "answer": 3200000,
+  "solution": [
+   "$10^7 \\times 0.02 = 200\\,000$ stolen cycles a second.",
+   "Each moves 16 bits: $200\\,000 \\times 16 = 3\\,200\\,000$."
+  ],
+  "concept": "Cycles, then bytes, then bits.",
+  "common_wrong": [
+   {
+    "answer": 400000,
+    "why": "That is in bytes a second."
+   },
+   {
+    "answer": 200000,
+    "why": "That is the number of stolen cycles."
+   }
+  ],
+  "blocks": [
+   "fig-steal",
+   "trap-bits"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-05-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The count register of a DMA controller has 12 bits, and it counts words of 4 bytes. How many times must it be loaded to move 64 KB (1 K = 1024)?",
+  "answer": 5,
+  "solution": [
+   "64 KB are $65536/4 = 16384$ words.",
+   "The largest count is $2^{12} - 1 = 4095$.",
+   "$16384/4095 = 4.001$, so 5 times."
+  ],
+  "concept": "At most $2^b - 1$ for each start, then round up.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "With 4096 it would be exactly 4, but 4096 does not fit into 12 bits."
+   },
+   {
+    "answer": 17,
+    "why": "That counts bytes, but each count moves a word."
+   }
+  ],
+  "blocks": [
+   "fig-count",
+   "trick-ceil"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-05-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A DMA controller counts bytes. A file of 1,000,000 bytes shall be moved with a single start. How many bits must the count register have at least?",
+  "answer": 20,
+  "solution": [
+   "The count 1,000,000 must fit into the register.",
+   "$2^{19} - 1 = 524287$ is too small, $2^{20} - 1 = 1048575$ is enough."
+  ],
+  "concept": "The largest count is all ones.",
+  "common_wrong": [
+   {
+    "answer": 19,
+    "why": "19 bits reach only 524,287."
+   },
+   {
+    "answer": 17,
+    "why": "17 bits reach only 131,071."
+   }
+  ],
+  "blocks": [
+   "fig-count"
+  ],
+  "source": "nexora"
+ }
+]

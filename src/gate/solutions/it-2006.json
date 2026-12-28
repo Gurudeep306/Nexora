@@ -530,7 +530,8 @@
           "reason": "Polling adds device-identification overhead."
         }
       ],
-      "verification": "Standard textbook ranking (Hamacher): burst > cycle stealing > transparent; vectored faster than polled."
+      "verification": "Standard textbook ranking (Hamacher): burst > cycle stealing > transparent; vectored faster than polled.",
+      "shortcut": "Choose the fastest of each kind: block transfer does not give the bus back, a vector needs no asking. (C).\n\n- **Works when:** only bandwidth is wanted.\n- **Fails when:** the processor should be disturbed as little as possible. Then transparent DMA wins."
     },
     "it-2006-cs-9": {
       "approach": "In any binary tree, leaves = (nodes of degree 2) + 1; degree-1 nodes do not matter.",
