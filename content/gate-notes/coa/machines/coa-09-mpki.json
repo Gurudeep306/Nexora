@@ -1,0 +1,17 @@
+{
+ "kind": "computer",
+ "view": "cache/levels",
+ "title": "Out of 1000 instructions",
+ "hint": "Accesses are more than instructions.",
+ "wide": true,
+ "data": {
+  "many": 1000,
+  "per": 1.5,
+  "m1": 10,
+  "m2": 20,
+  "t1": 1,
+  "t2": 10,
+  "t3": 100,
+  "time": false
+ }
+}

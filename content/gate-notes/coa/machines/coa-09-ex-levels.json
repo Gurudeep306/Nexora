@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "cache/levels",
+ "title": "Two levels and memory",
+ "data": {
+  "many": 1000,
+  "m1": 5,
+  "m2": 40,
+  "t1": 2,
+  "t2": 12,
+  "t3": 150
+ }
+}

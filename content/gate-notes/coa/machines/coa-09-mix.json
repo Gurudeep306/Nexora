@@ -1,0 +1,17 @@
+{
+ "kind": "computer",
+ "view": "cache/mix",
+ "title": "Four kinds of access",
+ "hint": "Change the share of reads, or the hit rate.",
+ "wide": true,
+ "data": {
+  "reads": 70,
+  "hit": 80,
+  "times": {
+   "rh": 2,
+   "rm": 20,
+   "wh": 3,
+   "wm": 30
+  }
+ }
+}

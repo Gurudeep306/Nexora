@@ -1,0 +1,14 @@
+{
+ "kind": "computer",
+ "view": "cache/run",
+ "title": "One word, again and again",
+ "hint": "The first use pays, the others do not.",
+ "data": {
+  "tries": [
+   "6, 6, 6, 6, 6"
+  ],
+  "lines": 2,
+  "ways": 2,
+  "per": 4
+ }
+}

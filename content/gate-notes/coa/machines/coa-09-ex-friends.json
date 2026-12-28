@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "cache/vars",
+ "title": "Two in one block",
+ "data": {
+  "tries": [
+   "X=2F08, Y=2F0C"
+  ],
+  "bits": 16,
+  "size": 1024,
+  "block": 16
+ }
+}

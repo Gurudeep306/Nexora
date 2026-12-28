@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "cache/array",
+ "title": "Sixteen words, four in a block",
+ "data": {
+  "rows": 1,
+  "cols": 16,
+  "per": 4,
+  "lines": 4
+ }
+}

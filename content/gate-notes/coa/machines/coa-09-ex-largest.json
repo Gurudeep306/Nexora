@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "cache/split",
+ "title": "The bits above the block",
+ "data": {
+  "tries": [
+   "0x1D680"
+  ],
+  "bits": 18,
+  "size": 32768,
+  "block": 64
+ }
+}

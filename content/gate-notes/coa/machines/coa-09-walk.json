@@ -1,0 +1,21 @@
+{
+ "kind": "computer",
+ "view": "cache/array",
+ "title": "A matrix, by rows and by columns",
+ "hint": "Turn the walk round. Then give the cache more lines.",
+ "wide": true,
+ "data": {
+  "rows": 8,
+  "cols": 8,
+  "per": 4,
+  "lines": 4,
+  "turn": true,
+  "by": "rows",
+  "linesOf": [
+   2,
+   4,
+   8,
+   16
+  ]
+ }
+}

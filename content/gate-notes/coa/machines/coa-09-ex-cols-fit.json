@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "cache/array",
+ "title": "Down the columns, with room",
+ "data": {
+  "rows": 4,
+  "cols": 8,
+  "per": 4,
+  "lines": 8,
+  "by": "cols"
+ }
+}
