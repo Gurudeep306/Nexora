@@ -1,13 +1,13 @@
 /*
   The Manchester Baby, 1948, to play with: its real store of 32 words on its screen, its real first program, at its
-  real speed (docs/gate/coa/BEYOND.md, 13-02). The reader chooses the number, steps, runs, and may flip any dot.
+  real speed (docs/gate/coa/BEYOND.md, 13-02). The reader chooses the number, steps, runs, and may open a line and flip any of its bits.
 */
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { Pause, Play, RotateCcw, StepForward } from 'lucide-react'
 import { useFiguresPaused } from '../../../figurePrefs.ts'
 import { useInView } from '../../../inView.ts'
 import { usePrefersReduced } from '../../../MotionStage.tsx'
-import { ANSWER, baby, INSTRUCTION_MS, step, WORDS, type Baby } from '../rules/baby.ts'
+import { ANSWER, baby, decode, INSTRUCTION_MS, step, WORDS, type Baby } from '../rules/baby.ts'
 import { human } from '../rules/eras.ts'
 import { bitOf, flipped, LINES, reads, startWords } from './tube.ts'
 import './baby.css'
@@ -23,6 +23,7 @@ export default function FirstProgram() {
   const [speed, setSpeed] = useState<Speed>('slow')
   const [running, setRunning] = useState(false)
   const [touched, setTouched] = useState(false)
+  const [open, setOpen] = useState<number | null>(null)
   const [, redraw] = useState(0)
   const start = useMemo(() => startWords(number), [number])
   const machine = useRef<Baby | null>(null)
@@ -74,6 +75,14 @@ export default function FirstProgram() {
     load(n)
   }
   const flip = (line: number, bit: number) => { own(); setRunning(false); m.store[line] = flipped(m.store[line], bit); redraw((v) => v + 1) }
+  const arrows = (e: KeyboardEvent<HTMLDivElement>) => {
+    const way = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0
+    const rows = [...e.currentTarget.children] as HTMLElement[]
+    const next = rows[rows.indexOf(document.activeElement as HTMLElement) + way]
+    if (!way || !next) return
+    e.preventDefault()
+    next.focus()
+  }
   const broken = LINES.some((l) => reads(l, m.store[l], start).broken)
   const now = m.count ? reads(m.ci, m.store[m.ci], start) : null
   const answer = m.store[ANSWER]
@@ -88,24 +97,32 @@ export default function FirstProgram() {
         {error && <p id="bb-error" role="alert" className="bb-error">{error}</p>}
       </form>
 
-      <div className="bb-body">
-        <div className="bb-tube" role="group" aria-label="The store: 32 lines of 32 bits. A bright dot is a 1, the lowest bit is at the left.">
-          {LINES.map((l) => {
-            const r = reads(l, m.store[l], start)
-            return (
-              <div key={l} className="bb-line" data-now={(m.count > 0 && l === m.ci) || undefined} data-broken={r.broken || undefined}>
-                <span className="bb-n">{l}</span>
-                <span className="bb-dots" onClick={(e) => {
-                  const box = e.currentTarget.getBoundingClientRect()
-                  flip(l, Math.min(31, Math.max(0, Math.floor(((e.clientX - box.left) / box.width) * 32))))
-                }} style={{ '--w': dots(m.store[l]) } as CSSProperties} role="img" aria-label={`Line ${l}: ${r.short || 'empty'}`} />
-                <code className="bb-short">{r.short}</code>
-                <span className="bb-long">{r.long}</span>
-              </div>
-            )
-          })}
-        </div>
+      <div className="bb-tube" role="group" aria-label="The store: 32 lines of 32 bits. A bright dot is a 1, the lowest bit is at the left." onKeyDown={arrows}>
+        {LINES.map((l) => {
+          const r = reads(l, m.store[l], start)
+          return (
+            <button
+              key={l}
+              type="button"
+              className="bb-line"
+              tabIndex={l === (open ?? 1) ? 0 : -1}
+              aria-expanded={open === l}
+              aria-label={`Line ${l}: ${[r.short, r.long].filter(Boolean).join(', ')}`}
+              data-now={(m.count > 0 && l === m.ci) || undefined}
+              data-open={open === l || undefined}
+              data-broken={r.broken || undefined}
+              onClick={() => { own(); setRunning(false); setOpen(open === l ? null : l) }}
+            >
+              <span className="bb-n">{l}</span>
+              <span className="bb-dots" style={{ '--w': dots(m.store[l]) } as CSSProperties} />
+              <span className="bb-short">{r.short}</span>
+              <span className="bb-long">{r.long}</span>
+            </button>
+          )
+        })}
       </div>
+
+      {open !== null && <LineBits line={open} word={m.store[open]} onFlip={(bit) => flip(open, bit)} />}
 
       <div className="bb-bar">
         <button type="button" className="fig-btn" aria-label={running ? 'Pause' : m.stopped ? 'Run again' : 'Run'} onClick={() => { own(); if (m.stopped) load(number); setRunning(!running) }}>{running ? <Pause size={18} strokeWidth={1.5} /> : <Play size={18} strokeWidth={1.5} />}</button>
@@ -124,10 +141,29 @@ export default function FirstProgram() {
       <p className="bb-says" aria-live={running ? 'off' : 'polite'}>
         {m.stopped ? (
           right ? <><b>It has stopped.</b> The highest factor of {number.toLocaleString('en')} is <b>{answer.toLocaleString('en')}</b>. It stands on line 27.{answer === 1 && ' So the number is prime.'}</> : <><b>It has stopped</b>, but this is not the program of 1948 any more. Line 27 says {answer.toLocaleString('en')}. Load it again to repair it.</>
-        ) : now ? <><b>Line {m.ci}: {now.short}.</b> {now.long}.</> : <>Every line is one word. Lines 1 to 19 are the program, 20 to 27 its numbers. Tap a dot to change a bit.</>}
+        ) : now ? <><b>Line {m.ci}: {now.short}.</b> {now.long}.</> : <>Every line is one word. Lines 1 to 19 are the program, 20 to 27 its numbers. Tap a line to see its bits, and to change them.</>}
         {broken && !m.stopped && ' You have changed the program. The machine does not mind: it does what stands there.'}
       </p>
     </section>
+  )
+}
+
+/** The bits of one line, large enough to tap, with the two fields an instruction is made of. */
+function LineBits({ line, word, onFlip }: { line: number; word: number; onFlip: (bit: number) => void }) {
+  const { op, line: s } = decode(word)
+  return (
+    <div className="bb-edit" role="group" aria-label={`The bits of line ${line}`}>
+      <div className="bb-bits">
+        {LINES.map((bit) => (
+          <button key={bit} type="button" aria-pressed={bitOf(word, bit) === 1} aria-label={`Bit ${bit}`} data-part={bit < 5 ? 'line' : bit > 12 && bit < 16 ? 'op' : undefined} onClick={() => onFlip(bit)}>
+            <small>{bit}</small>{bitOf(word, bit)}
+          </button>
+        ))}
+      </div>
+      <p>
+        <b>Line {line}</b> as a number: {word.toLocaleString('en').replace('-', '−')}. As an instruction: <span data-part="op">bits 13 to 15</span> say {op}, <span data-part="line">bits 0 to 4</span> say line {s}.
+      </p>
+    </div>
   )
 }
 

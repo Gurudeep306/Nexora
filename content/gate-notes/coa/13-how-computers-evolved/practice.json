@@ -1,0 +1,166 @@
+[
+  {
+    "id": "nx-coa-13-02-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "ENIAC added in 200 µs, and still a new kind of problem could keep it busy for days. Where did the time go?",
+    "options": [
+      {
+        "l": "A",
+        "t": "In the additions, because valves switch slowly"
+      },
+      {
+        "l": "B",
+        "t": "In reading the program from memory"
+      },
+      {
+        "l": "C",
+        "t": "In setting cables and switches for the new problem"
+      },
+      {
+        "l": "D",
+        "t": "In printing the results"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The calculation itself took seconds or minutes.",
+      "The paths of the numbers were cables and switches, and people had to set them again for a new problem."
+    ],
+    "concept": "When the program is wiring, changing the program is manual work.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Its additions were the fastest of their time: 5,000 a second."
+      },
+      {
+        "answer": "B",
+        "why": "A program was never read from memory. That is exactly what was missing."
+      }
+    ],
+    "blocks": [
+      "fig-cables"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-02-q02",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of these are possible **because** a program is kept in memory as numbers?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Starting another program without touching the hardware"
+      },
+      {
+        "l": "B",
+        "t": "A program that writes another program"
+      },
+      {
+        "l": "C",
+        "t": "Adding two numbers in less than a millisecond"
+      },
+      {
+        "l": "D",
+        "t": "A fault that overwrites an instruction by mistake"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "Loading an app, compiling and overwriting an instruction all treat a program as data.",
+      "Adding fast depends on the circuits. ENIAC did it without a stored program."
+    ],
+    "concept": "A stored program can be copied, made and changed like any other data.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "The speed of one addition comes from the switches, not from where the program stands."
+      }
+    ],
+    "blocks": [
+      "fig-words",
+      "world"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-02-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "In the Baby, word 20 holds 9 and word 21 holds 4. It runs `LDN 20`, `SUB 21`, `STO 22`, `LDN 22`. What does the accumulator hold at the end?",
+    "answer": 13,
+    "solution": [
+      "`LDN 20` gives −9, and `SUB 21` gives −13.",
+      "It is stored, then fetched with its sign changed: 13."
+    ],
+    "concept": "With a change of sign, subtracting is enough to add.",
+    "common_wrong": [
+      {
+        "answer": "5",
+        "why": "That is 9 − 4. LDN has changed the sign of the 9 before the 4 is taken away."
+      },
+      {
+        "answer": "-13",
+        "why": "The last LDN changes the sign once more."
+      }
+    ],
+    "blocks": [
+      "ex-add"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-02-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "In the Baby, a word is line + operation × 8192. `SUB` has the code 4. Which number does the word `SUB 26` hold?",
+    "answer": 32794,
+    "solution": [
+      "$4 \\times 8192 = 32{,}768$.",
+      "Add the line: $32{,}768 + 26 = 32{,}794$."
+    ],
+    "concept": "An instruction is a number made of an operation code and an address.",
+    "common_wrong": [
+      {
+        "answer": "30",
+        "why": "4 + 26 mixes the two fields. The code stands 13 bits higher."
+      }
+    ],
+    "blocks": [
+      "ex-word"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-02-q05",
+    "type": "NAT",
+    "marks": 1,
+    "text": "The first program of 1948 is given 15. Which number does it leave as its answer?",
+    "answer": 5,
+    "solution": [
+      "It tries 14, 13, 12 and so on, downwards.",
+      "None of 14 to 6 divides 15. The first that leaves nothing is 5."
+    ],
+    "concept": "Going down from the top, the first divisor that fits is the highest factor.",
+    "common_wrong": [
+      {
+        "answer": "3",
+        "why": "3 divides 15 too, but 5 is tried first."
+      },
+      {
+        "answer": "15",
+        "why": "The program begins just below the number, so the number itself is never tried."
+      }
+    ],
+    "blocks": [
+      "fig-divide",
+      "ex-prime"
+    ],
+    "source": "nexora"
+  }
+]

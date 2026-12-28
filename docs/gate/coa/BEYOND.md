@@ -109,7 +109,7 @@ A number is used in a lesson only if it stands here. Where sources differ, the l
 | `babbage` | Analytical Engine, conceived 1834: store and mill apart, punched cards, looping and conditional branching. Never finished | [Computer History Museum](https://www.computerhistory.org/babbage/engines/) |
 | `z3` | Z3, 12 May 1941: about 2,000 to 2,600 relays, 5 to 10 Hz, 64 words of 22 bits, addition 0.8 s, multiplication 3 s, no conditional branch | [zuse.zib.de](https://zuse.zib.de/z3), [Wikipedia](https://en.wikipedia.org/wiki/Z3_(computer)) |
 | `mark1` | Harvard Mark I, used from 1944: 3 additions a second, multiplication 6 s, 72 numbers, about 5 tons | [CMU 15-292](https://www.cs.cmu.edu/~15292/assets/slides/05-ComputersInWWII.pdf) |
-| `eniac` | ENIAC, completed 1945, shown February 1946: about 18,000 valves, 150 kW, 30 tons, 20 accumulators of ten digits, addition 200 µs. Set up with cables and switches, which could take days. Six women programmed it: Kathleen McNulty, Jean Jennings, Betty Snyder, Marlyn Wescoff, Frances Bilas, Ruth Lichterman | [Penn Engineering](https://www.engineering.upenn.edu/about/history-heritage/eniac/), [Wikipedia](https://en.wikipedia.org/wiki/ENIAC) |
+| `eniac` | ENIAC, completed 1945, shown February 1946: about 18,000 valves, 150 kW, 30 tons, 20 accumulators of ten digits, addition 200 µs. Set up with cables and switches, which could take days. Six women programmed it: Kathleen McNulty, Jean Jennings, Betty Snyder, Marlyn Wescoff, Frances Bilas, Ruth Lichterman | [Penn Engineering](https://www.engineering.upenn.edu/about/history-heritage/eniac/), [Wikipedia](https://en.wikipedia.org/wiki/ENIAC); the programmers worked from the wiring diagrams: [IEEE Spectrum](https://spectrum.ieee.org/eniac-woman-programmers) |
 | `baby` | Manchester Baby, 21 June 1948: 32 words of 32 bits, 7 instructions, about 1.2 ms each; the highest factor of 2^18 took 52 minutes, about 2.1 million instructions | [University of Manchester](https://curation.cs.manchester.ac.uk/computer50/www.computer50.org/mark1/new.baby.html); listing: [Edinburgh HASE](https://homepages.inf.ed.ac.uk/rni/hase/models/mu_baby/index.html) |
 | `silicon` | Transistor December 1947; integrated circuit 1958 (Kilby) and 1959 (Noyce); MOS transistor 1960; CMOS 1963; Moore 1965 | [CHM Silicon Engine](https://www.computerhistory.org/siliconengine/timeline) |
 | `core` | Magnetic cores on Whirlwind, summer 1953: 32 × 32 × 16; 9 µs against about 25 µs for its tubes; a read destroys the value | [Wikipedia](https://en.wikipedia.org/wiki/Magnetic-core_memory) |
@@ -156,5 +156,5 @@ input and display delay, System/360 microcode, the size of one CPU core.
 ## Order of work
 
 1. The rules, with tests (done: `baby`, `eras`, `scaling`, `schedule`, `gpu`, `memory`).
-2. Lesson 13-02 `stored-program` as the model of this part, once the figure kind `computer` is on the shared branch.
+2. Lesson 13-02 `stored-program` as the model of this part (done; its machine is `:::lab{lab="first-program"}`, code in `client/src/motion/computer/beyond/baby/`).
 3. The rest of chapter 13, then 18-01 (the zoom), then chapters 14 to 17, and 18 last.

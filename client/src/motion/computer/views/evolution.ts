@@ -25,18 +25,18 @@ const PLUGS: Drawing = {
   ],
 }
 const PLUGS_NARROW: Drawing = {
-  cols: 30, rows: 33,
+  cols: 23, rows: 33,
   parts: [
-    { id: 'in', shape: 'box', at: [9, 1, 12, 5], name: 'Card reader', short: 'Cards', hue: 'io' },
-    { id: 'mul', shape: 'box', at: [16, 10, 13, 5], name: 'Multiplier', hue: 'alu' },
-    { id: 'acc', shape: 'box', at: [2, 19, 13, 5], name: 'Accumulator', hue: 'register' },
-    { id: 'out', shape: 'box', at: [9, 28, 12, 5], name: 'Card punch', short: 'Punch', hue: 'io' },
+    { id: 'in', shape: 'box', at: [6, 0, 11, 5], name: 'Card reader', short: 'Cards', hue: 'io' },
+    { id: 'mul', shape: 'box', at: [11, 9, 12, 5], name: 'Multiplier', hue: 'alu' },
+    { id: 'acc', shape: 'box', at: [0, 18, 12, 5], name: 'Accumulator', hue: 'register' },
+    { id: 'out', shape: 'box', at: [6, 27, 11, 5], name: 'Card punch', short: 'Punch', hue: 'io' },
   ],
   wires: [
-    { id: 'in-acc', pts: [[9, 3.5], [5, 3.5], [5, 19]], arrow: 'end' },
-    { id: 'in-mul', pts: [[21, 3.5], [24, 3.5], [24, 10]], arrow: 'end' },
-    { id: 'mul-acc', pts: [[22, 15], [22, 21.5], [15, 21.5]], arrow: 'end' },
-    { id: 'acc-out', pts: [[5, 24], [5, 30.5], [9, 30.5]], arrow: 'end' },
+    { id: 'in-acc', pts: [[6, 2.5], [2.5, 2.5], [2.5, 18]], arrow: 'end' },
+    { id: 'in-mul', pts: [[17, 2.5], [20, 2.5], [20, 9]], arrow: 'end' },
+    { id: 'mul-acc', pts: [[17, 14], [17, 20.5], [12, 20.5]], arrow: 'end' },
+    { id: 'acc-out', pts: [[2.5, 23], [2.5, 29.5], [6, 29.5]], arrow: 'end' },
   ],
 }
 const CABLES = ['in-acc', 'in-mul', 'mul-acc', 'acc-out']
@@ -54,7 +54,7 @@ export const views: Views = {
       c.step('The sum comes out', 'So far this machine is wonderful: nothing in the world was faster.', show(add, { tones: { out: 'now', acc: 'seen' }, values: { acc: String(a + b), out: String(a + b) }, tokens: [{ id: 'r', name: String(a + b), via: ['acc-out'] }] }))
       c.step('Now a new problem: multiply', 'The way of the numbers must change. Somebody stops the machine and pulls the cables out.', show([], { tones: { acc: 'gone', mul: 'gone', in: 'gone', out: 'gone' } }))
       c.step('People plug, the machine waits', 'New cables are set and thousands of switches are turned, following a plan on paper. This could take days, and then the errors had to be found.', show(mul, { tones: { 'in-mul': 'now', 'mul-acc': 'now', 'acc-out': 'seen' } }), { result: 'Days of work for the next program' })
-      c.step('It runs again', `The answer is there in an instant. The machine was never the slow part: changing its program was.`, show(mul, { tones: { mul: 'seen', acc: 'seen', out: 'now' }, values: { mul: String(a * b), acc: String(a * b), out: String(a * b) }, tokens: [{ id: 'm', name: String(a * b), via: ['mul-acc', 'acc-out'] }] }))
+      c.step('It runs again', `The answer is there in an instant. The machine was never the slow part: changing its program was.`, show(mul, { tones: { mul: 'seen', acc: 'seen', out: 'now' }, values: { mul: String(a * b), acc: String(a * b), out: String(a * b) }, tokens: [{ id: 'm', name: String(a * b), via: ['acc-out'] }] }))
       return c.done()
     },
   }),
@@ -96,13 +96,13 @@ export const views: Views = {
       const plain: Record<number, string> = { 5: `fetch the number ${a}`, 6: `take ${by} away`, 7: 'below zero? skip a line', 8: 'go back to line 6', 9: `put ${by} back` }
       const show = (at: number, tone: Tone): Panel[] => [
         { id: 'mem', kind: 'memory', cells: lines.map(([l]) => ({ addr: String(l), v: plain[l], tone: l === at ? tone : undefined })), pointers: [{ id: 'ci', name: 'line', at: String(at) }] },
-        { id: 'acc', kind: 'table', beside: true, cols: ['Accumulator'], rows: [{ id: 'v', cells: [String(m.acc)], tone: tone === 'bad' ? 'seen' : m.acc < 0 ? 'bad' : 'now' }] },
+        { id: 'acc', kind: 'table', beside: true, cols: ['Accumulator'], rows: [{ id: 'v', cells: [String(m.acc).replace('-', '−')], tone: tone === 'bad' ? 'seen' : m.acc < 0 ? 'bad' : 'now' }] },
       ]
       for (;;) {
         const did = step(m)
         const { at, acc } = did
         if (at === 5) c.step(`The accumulator holds ${acc}`, 'This machine can only subtract, so it tests a divisor the way a child would: take it away again and again.', show(5, 'now'))
-        else if (at === 6) c.step(acc < 0 ? `One too many: ${acc}` : `${acc} is left`, acc < 0 ? 'Now the accumulator is negative. That is the sign that the divisor no longer fits.' : `${by} is taken away once more.`, show(6, 'now'))
+        else if (at === 6) c.step(acc < 0 ? `One too many: −${-acc}` : `${acc} is left`, acc < 0 ? 'Now the accumulator is negative. That is the sign that the divisor no longer fits.' : `The machine has taken ${by} away.`, show(6, 'now'))
         else if (at === 7 && did.jumped) c.step('Below zero, so skip', 'This is the only question the machine can ask. The answer is yes, so it leaves out line 8.', show(7, 'now'))
         else if (at === 8) c.step('Not below zero, so go back', 'Line 7 did not skip, so line 8 sends the machine back to line 6. This is a loop: the same words used again.', show(8, 'now'))
         else if (at === 9) {
