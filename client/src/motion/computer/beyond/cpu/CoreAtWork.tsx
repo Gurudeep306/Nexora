@@ -62,7 +62,7 @@ function Lab({ look }: { look: 'wide' | 'window' }) {
         {look === 'window' && <Pick label="The first load finds its number" value={wait} onPick={change(setWait)} options={[[4, 'in the cache'], [16, 'far away']]} />}
       </div>
       <div className="cw2-two">
-        <OnChip stop="core" names={NAMES} lit={lit} tokens={tokens} alt="One core of a processor from above: caches, decoder, waiting window, registers and calculating units as coloured fields of silicon." />
+        <OnChip scene="core" names={NAMES} lit={lit} tokens={tokens} alt="One core of a processor from above: caches, decoder, waiting window, registers and calculating units as coloured fields of silicon." />
         <ol className="cw2-code" aria-label="The program">
           {code.map((o, i) => <li key={i} data-place={places[i]} data-tone={TONE[places[i]]}><b>{i + 1}</b><code>{o.text}</code></li>)}
         </ol>

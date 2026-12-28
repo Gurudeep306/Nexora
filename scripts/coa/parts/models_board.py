@@ -17,8 +17,11 @@ PACK = (-0.6, 0, 2.4, 2.4)
 CAN = (-4.4, 0.7, 1.5, 1.3)
 
 
-def art(px=4320):
-    """Lacquer over copper: bundles of wires, vias, pads, the white print. Colour, height, metal."""
+def art(px=4320, W=W, D=D, chips=None, holes=None, roads=None, note='NEXORA  MB-26  REV C'):
+    """Lacquer over copper: bundles of wires, vias, pads, the white print. Colour, height, metal.
+    roads: draws the main bundles of another board; it gets `bundle`."""
+    chips, holes, own = CHIPS if chips is None else chips, HOLES if holes is None else holes, roads is None
+    much = W * D / 48
     k = px / W
     size = (px, int(px * D / W))
     P = lambda x, y: ((x + W / 2) * k, (D / 2 - y) * k)
@@ -27,8 +30,8 @@ def art(px=4320):
     r = np.random.default_rng(5)
     t = 0.013 * k
     # Copper areas that carry the ground.
-    for _ in range(26):
-        x, y, w, d = r.uniform(-6, 5), r.uniform(-2, 1.6), r.uniform(0.5, 2.4), r.uniform(0.3, 1.1)
+    for _ in range(int(26 * much)):
+        x, y, w, d = r.uniform(-W / 2, W / 2 - 1), r.uniform(-D / 2, D / 2 - 0.4), r.uniform(0.5, 2.4), r.uniform(0.3, 1.1)
         a, b = P(x, y + d), P(x + w, y)
         dp.rounded_rectangle((*a, *b), 0.05 * k, 255)
 
@@ -53,39 +56,42 @@ def art(px=4320):
                 dh.ellipse((e[0] - q, e[1] - q, e[0] + q, e[1] + q), 255)
                 dm.ellipse((e[0] - q * 0.5, e[1] - q * 0.5, e[0] + q * 0.5, e[1] + q * 0.5), 120)
     # The main roads: processor to storage, to the radio, to the ports, and short links between small chips.
-    for y in (0.85, 0.45, -0.45, -0.85):
+    if roads:
+        roads(bundle)
+    for y in (0.85, 0.45, -0.45, -0.85) if own else ():
         bundle(0.62, y, [(0.6, 0), (0.25, 0.2 if y > 0 else -0.2), (0.6, 0)], 11)
-    bundle(0.62, 0.05, [(1.0, 0), (0.1, 0), (2.7, 0)], 14)
-    bundle(-1.85, 0.75, [(-0.8, 0), (-0.25, 0.25), (-0.75, 0)], 12)
-    bundle(-1.85, -0.35, [(-0.35, 0), (-0.45, -0.45), (-0.1, 0)], 9)
-    bundle(-1.85, -0.75, [(-0.25, 0), (-0.8, -0.8), (-1.2, 0), (-0.2, 0.2), (-0.3, 0)], 7)
-    bundle(-0.2, -1.25, [(0, -0.2), (0.4, -0.4), (0.9, 0)], 8)
-    bundle(-3.2, 0.4, [(-0.35, 0), (-0.3, -0.3), (0, -0.6), (-0.2, -0.2), (-0.1, 0)], 7)
-    for _ in range(130):
-        x, y = r.uniform(-5.8, 5.4), r.uniform(-1.85, 1.85)
+    if own:
+        bundle(0.62, 0.05, [(1.0, 0), (0.1, 0), (2.7, 0)], 14)
+        bundle(-1.85, 0.75, [(-0.8, 0), (-0.25, 0.25), (-0.75, 0)], 12)
+        bundle(-1.85, -0.35, [(-0.35, 0), (-0.45, -0.45), (-0.1, 0)], 9)
+        bundle(-1.85, -0.75, [(-0.25, 0), (-0.8, -0.8), (-1.2, 0), (-0.2, 0.2), (-0.3, 0)], 7)
+        bundle(-0.2, -1.25, [(0, -0.2), (0.4, -0.4), (0.9, 0)], 8)
+        bundle(-3.2, 0.4, [(-0.35, 0), (-0.3, -0.3), (0, -0.6), (-0.2, -0.2), (-0.1, 0)], 7)
+    for _ in range(int(130 * much)):
+        x, y = r.uniform(-W / 2 + 0.2, W / 2 - 0.6), r.uniform(-D / 2 + 0.15, D / 2 - 0.15)
         s = r.choice((-1, 1), 2)
         l = r.uniform(0.08, 0.5, 3)
         bundle(x, y, [(s[0] * l[0], 0), (s[0] * l[1] * 0.6, s[1] * l[1] * 0.6), (s[0] * l[2], 0)] if r.random() < 0.5 else [(0, s[1] * l[0]), (s[0] * l[1] * 0.6, s[1] * l[1] * 0.6), (0, s[1] * l[2])], int(r.integers(1, 6)))
-    for _ in range(1500):
-        x, y = P(r.uniform(-5.9, 5.9), r.uniform(-1.92, 1.92))
+    for _ in range(int(1500 * much)):
+        x, y = P(r.uniform(-W / 2 + 0.1, W / 2 - 0.1), r.uniform(-D / 2 + 0.08, D / 2 - 0.08))
         q = r.choice((0.016, 0.02, 0.026)) * k
         dh.ellipse((x - q, y - q, x + q, y + q), 255)
         dm.ellipse((x - q * 0.45, y - q * 0.45, x + q * 0.45, y + q * 0.45), 90)
     # Print and pads.
     f = ImageFont.truetype(FONT, int(0.1 * k))
-    for i, (n, x, y, w, d, _, _) in enumerate(CHIPS):
+    for i, (n, x, y, w, d, _, _) in enumerate(chips):
         a, b = P(x - w / 2 - 0.06, y + d / 2 + 0.06), P(x + w / 2 + 0.06, y - d / 2 - 0.06)
         ds.rectangle((*a, *b), outline=230, width=max(2, int(0.011 * k)))
         ds.text(P(x - w / 2 - 0.05, y + d / 2 + 0.19), f'U{i * 7 + 3}', 230, f)
-    for i in range(90):
-        x, y = r.uniform(-5.8, 5.6), r.uniform(-1.85, 1.9)
+    for i in range(int(90 * much)):
+        x, y = r.uniform(-W / 2 + 0.2, W / 2 - 0.4), r.uniform(-D / 2 + 0.15, D / 2 - 0.1)
         ds.text(P(x, y), f"{r.choice(('C', 'R', 'L', 'D'))}{r.integers(10, 990)}", 210, ImageFont.truetype(FONT, int(0.062 * k)))
-    ds.text(P(-0.35, -1.78), 'NEXORA  MB-26  REV C', 235, f)
-    for x, y in HOLES:
+    ds.text(P(-0.35, -D / 2 + 0.22), note, 235, f)
+    for x, y in holes:
         for q, v in ((0.24, 255), (0.13, 0)):
             a, b = P(x - q, y + q), P(x + q, y - q)
             dm.ellipse((*a, *b), v)
-    for x in np.arange(-4.9, -3.7, 0.12):  # test points
+    for x in np.arange(-4.9, -3.7, 0.12) if own else ():  # test points
         a, b = P(x, -1.72), P(x + 0.07, -1.79)
         dm.ellipse((*a, *b), 255)
     h, met, silk, pour = (np.asarray(i, np.float32) / 255 for i in (h, met, silk, pour))
@@ -103,7 +109,7 @@ def art(px=4320):
 HOLES = [(-5.65, 1.65), (5.65, 1.65), (-5.65, -1.65), (5.65, -1.65), (1.72, 1.65), (-2.15, -1.7)]
 
 
-def passives(parent, taken, n=260, seed=9):
+def passives(parent, taken, n=260, seed=9, W=W, D=D):
     """Small parts strewn in rows near the chips, never on something else."""
     r = np.random.default_rng(seed)
     clay, black, tin = mat('ceramic', (0.20, 0.125, 0.08), 0.45, grain=0.001, scale=20), mat('resistor', (0.012, 0.012, 0.014), 0.3, coat=0.4), mat('tin', (0.72, 0.72, 0.7), 0.27, 1, grain=0.002, scale=16)
@@ -120,14 +126,14 @@ def passives(parent, taken, n=260, seed=9):
         bpy.ops.object.join()
         proto[kind] = (a, l, w)
     out = {k: [] for k in proto}
-    free = lambda x, y, w, d: abs(x) + w / 2 < 5.93 and abs(y) + d / 2 < 1.93 and not any(abs(x - a) < (w + c) / 2 + 0.035 and abs(y - b) < (d + e) / 2 + 0.035 for a, b, c, e in taken)
+    free = lambda x, y, w, d: abs(x) + w / 2 < W / 2 - 0.07 and abs(y) + d / 2 < D / 2 - 0.07 and not any(abs(x - a) < (w + c) / 2 + 0.035 and abs(y - b) < (d + e) / 2 + 0.035 for a, b, c, e in taken)
     made = tries = 0
-    while made < n and tries < 9000:
+    while made < n and tries < max(9000, 35 * n):
         tries += 1
         kind = r.choice(('c', 'c', 'c', 'r', 'r', 'C'))
         _, l, w = proto[kind]
         turn, count = r.random() < 0.5, int(r.integers(2, 8))
-        x, y = r.uniform(-5.8, 5.8), r.uniform(-1.85, 1.85)
+        x, y = r.uniform(-W / 2 + 0.2, W / 2 - 0.2), r.uniform(-D / 2 + 0.15, D / 2 - 0.15)
         for i in range(count):
             px, py = (x + i * (w + 0.06), y) if turn else (x, y + i * (w + 0.06))
             bw, bd = (w, l) if turn else (l, w)

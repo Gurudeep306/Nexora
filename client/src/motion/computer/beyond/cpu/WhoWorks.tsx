@@ -27,7 +27,7 @@ export default function WhoWorks() {
   return (
     <section className="lx ww" ref={root} aria-label="Five tasks on large and small cores">
       <div className="lx-asks"><Pick label="Who does the work" value={plan} onPick={(p) => { setPlan(p); steps.restart() }} options={(Object.keys(PLANS) as Plan[]).map((p) => [p, PLANS[p].name] as const)} /></div>
-      <OnChip stop="chip" names={{ core2: 'Large cores', small2: 'Small cores' }} lit={runs.filter((r) => t >= r.from && t < r.to).map((r) => partOf(r.kind, r.core))} tokens={tokens} alt="The floor of a processor chip with four large and four small cores." />
+      <OnChip scene="chip" names={{ core2: 'Large cores', small2: 'Small cores' }} lit={runs.filter((r) => t >= r.from && t < r.to).map((r) => partOf(r.kind, r.core))} tokens={tokens} alt="The floor of a processor chip with four large and four small cores." />
       <ol className="ww-tasks">
         {runs.map((r, i) => (
           <li key={r.task.id} data-waited={r.task.waited || undefined}>

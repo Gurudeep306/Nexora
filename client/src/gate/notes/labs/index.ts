@@ -30,6 +30,14 @@ export const LABS = {
   'photo-lanes': lazy(() => import('@/motion/computer/beyond/cpu/PhotoLanes')),
   'shared-line': lazy(() => import('@/motion/computer/beyond/cpu/SharedLine')),
   'who-works': lazy(() => import('@/motion/computer/beyond/cpu/WhoWorks')),
+  'one-triangle': lazy(() => import('@/motion/computer/beyond/gpu/OneTriangle')),
+  'cup-stages': lazy(() => import('@/motion/computer/beyond/gpu/CupLab')),
+  'gpu-pool': lazy(() => import('@/motion/computer/beyond/gpu/PoolLab')),
+  'warp-turns': lazy(() => import('@/motion/computer/beyond/gpu/WarpLab')),
+  'lanes-if': lazy(() => import('@/motion/computer/beyond/gpu/IfLab')),
+  'shape-grid': lazy(() => import('@/motion/computer/beyond/gpu/ShapeLab')),
+  'who-computes': lazy(() => import('@/motion/computer/beyond/gpu/ChooseLab')),
+  'card-parts': lazy(() => import('@/motion/computer/beyond/photo/PhotoParts').then((m) => ({ default: m.CardParts }))),
   'laptop-zoom': lazy(() => import('@/motion/computer/beyond/zoom/ZoomExplorer')),
 } as const
 

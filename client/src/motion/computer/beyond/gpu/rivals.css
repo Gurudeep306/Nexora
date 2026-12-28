@@ -1,0 +1,14 @@
+/* Bars under a lab that compare its ways, and the key of the colours on a chip. */
+.rv { display: grid; gap: 6px; margin-top: 10px; font-size: var(--t-sm); }
+.rv > div { display: grid; grid-template-columns: 11em minmax(0, 1fr) 8.5em; align-items: center; gap: 12px; color: var(--text-2); }
+.rv > div > i { display: flex; height: 8px; overflow: hidden; border-radius: 4px; background: var(--surface-2); }
+.rv i i { height: 100%; background: var(--text-3); transition: width .4s; }
+.rv i i[data-copy] { background: #d99a2b; }
+.rv [data-here] { color: var(--text); font-weight: 600; }
+.rv [data-here] i i:not([data-copy]) { background: var(--link); }
+.rv b { font-weight: inherit; font-variant-numeric: tabular-nums; text-align: right; }
+.lx .rv-key { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 4px 0 0; color: var(--text-2); font-size: var(--t-sm); }
+.rv-key span::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; background: var(--k); }
+.rv-key [data-k='warm'] { --k: #e7ac4c; } .rv-key [data-k='lit'] { --k: #74b9f2; } .rv-key [data-k='dark'] { --k: #2a2d34; }
+@container (max-width: 560px) { .rv > div { grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; } .rv > div > i { grid-column: 1 / -1; grid-row: 2; } }
+@media (prefers-reduced-motion: reduce) { .rv i i { transition: none; } }

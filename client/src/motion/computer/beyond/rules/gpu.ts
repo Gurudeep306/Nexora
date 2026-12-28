@@ -1,6 +1,7 @@
 /*
   Computer Organisation, beyond: what a graphics processor does. Which pixels a triangle covers, how one instruction
-  drives many lanes and what an `if` costs them, and how a grid of multipliers multiplies matrices. No drawing here.
+  drives many lanes and what an `if` costs them, how groups of lanes hide the wait for memory, how a grid of multipliers
+  multiplies matrices, and when the way to the other processor pays. No drawing here.
 */
 
 /* ------------------------------------------------------------ triangles */
@@ -69,6 +70,64 @@ export function lockstep(program: Stmt[], start: Lane[]): { beats: Beat[]; busy:
   return { beats, busy: beats.length ? work / (beats.length * lanes.length) : 0 }
 }
 
+/* ------------------------------------------------------ who takes which work */
+
+export type Work = 'corner' | 'pixel'
+export interface Frame { corner: number; pixel: number }
+/**
+ * One picture as portions of work on `units` equal places; a place does one portion a step. `split`: the first so many
+ * places can only do corners, the rest only pixels. Pixels come in as the corners before them are done.
+ */
+export function share(frame: Frame, units: number, split?: number): (Work | null)[][] {
+  const done = { corner: 0, pixel: 0 }
+  const steps: (Work | null)[][] = []
+  while (done.pixel < frame.pixel || done.corner < frame.corner) {
+    const left = { corner: frame.corner - done.corner, pixel: Math.floor((frame.pixel * done.corner) / frame.corner) - done.pixel }
+    const row = Array.from({ length: units }, (_, i): Work | null => {
+      // Pixels first where there is a choice: they are what the picture is waiting for.
+      const may: Work[] = split === undefined ? ['pixel', 'corner'] : i < split ? ['corner'] : ['pixel']
+      const take = may.find((w) => left[w] > 0) ?? null
+      if (take) { left[take]--; done[take]++ }
+      return take
+    })
+    steps.push(row)
+  }
+  return steps
+}
+
+/* --------------------------------------------------- many warps, one voice */
+
+export interface WarpBeat {
+  /** The warp that gets this cycle, and its instruction; null: all of them wait. */
+  warp: number | null
+  op: number | null
+  /** For each warp: the next instruction, and the cycle until which it waits for memory (0: it is ready). */
+  next: number[]
+  until: number[]
+}
+/** One instruction a cycle for all lanes of one warp. Whoever loads waits `wait` cycles; the turn goes round. */
+export function takeTurns(program: { text: string; load?: boolean }[], warps: number, wait: number): WarpBeat[] {
+  const next = Array<number>(warps).fill(0)
+  const until = Array<number>(warps).fill(0)
+  const beats: WarpBeat[] = []
+  let last = -1
+  for (let c = 1; next.some((n, i) => n < program.length || until[i] > c); c++) {
+    let pick: number | null = null
+    for (let k = 1; k <= warps && pick === null; k++) {
+      const w = (last + k + warps) % warps
+      if (next[w] < program.length && until[w] <= c) pick = w
+    }
+    const op = pick === null ? null : next[pick]
+    if (pick !== null) {
+      if (program[next[pick]].load) until[pick] = c + 1 + wait
+      next[pick]++
+      last = pick
+    }
+    beats.push({ warp: pick, op, next: [...next], until: until.map((u) => (u > c ? u : 0)) })
+  }
+  return beats
+}
+
 /* ------------------------------------------------- a grid of multipliers */
 
 export interface Tick {
@@ -104,3 +163,22 @@ export function systolic(X: number[][], W: number[][]): { ticks: Tick[]; result:
   }
   return { ticks, result }
 }
+
+/* --------------------------------------------------------- which processor */
+
+export interface Doer { /** Seconds before it starts at all. */ start: number; /** Sums a second. */ rate: number; /** Bytes a second out of its own memory. */ memory: number; /** Bytes a second on the way to it and back; none: it shares the memory. */ way?: number; /** While it is at it. */ watt: number }
+/** `n` numbers of 4 bytes, each used in `sums` sums. The slower of calculating and fetching counts, they run side by side. */
+export function timeOn(d: Doer, n: number, sums: number): { start: number; copy: number; work: number; total: number; joule: number } {
+  const bytes = 4 * n
+  const copy = d.way ? (2 * bytes) / d.way : 0
+  const work = Math.max((n * sums) / d.rate, bytes / d.memory)
+  return { start: d.start, copy, work, total: d.start + copy + work, joule: d.watt * (d.start + copy + work) }
+}
+/** Round numbers of 2026: a laptop chip, whose parts share one memory, and a card with a memory of its own. */
+export const DOERS = {
+  cpu: { start: 0, rate: 5e11, memory: 1e11, watt: 20 },
+  gpu: { start: 2e-5, rate: 4e12, memory: 1.5e11, watt: 15 },
+  npu: { start: 2e-4, rate: 2e13, memory: 1.5e11, watt: 6 },
+  card: { start: 2e-5, rate: 1e14, memory: 1.8e12, way: 6.3e10, watt: 400 },
+} satisfies Record<string, Doer>
+export type DoerId = keyof typeof DOERS

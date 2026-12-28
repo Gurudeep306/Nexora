@@ -15,15 +15,17 @@
 .lx :is(button, input):focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 /* A rendered chip with things that happen on it. */
 .lx-chip { position: relative; overflow: hidden; border-radius: var(--r-md); background: #15171b; }
-/* On the whole chip the camera goes near the CPU cores, at the upper left. */
 .lx-scene { position: relative; }
 .lx-chip:has(> [data-near]) { aspect-ratio: 4 / 3; }
-.lx-scene[data-near] { position: absolute; left: -4%; top: -14%; width: 152%; }
+.lx-scene[data-near] { position: absolute; }
 .lx-chip img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; }
 .lx-chip svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .lx-lit { fill: rgb(150 205 255 / .2); stroke: #d6ecff; stroke-width: 2; vector-effect: non-scaling-stroke; transition: opacity .25s; }
+.lx-lit[data-warm] { fill: rgb(255 196 92 / .24); stroke: #ffe2b0; }
+.lx-tap { fill: transparent; cursor: pointer; pointer-events: all; }
 .lx-dark { fill: rgb(5 7 12 / .46); }
 .lx-name { position: absolute; padding: 1px 7px; border-radius: var(--r-xs); background: rgb(12 14 18 / .74); color: #f3f4f6; font: 500 12px/1.5 var(--font-ui); white-space: nowrap; transform: translate(-50%, -50%); }
+.lx-mark { position: absolute; color: #fff; font: 600 clamp(10px, 1.9cqw, 15px)/1 var(--font-ui); font-variant-numeric: tabular-nums; text-shadow: 0 0 3px rgb(0 0 0 / .9), 0 1px 2px rgb(0 0 0 / .9); white-space: nowrap; pointer-events: none; transform: translate(-50%, -50%); }
 .lx-token { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #f6f7f8; box-shadow: 0 1px 2px rgb(0 0 0 / .5), 0 4px 10px rgb(0 0 0 / .45); color: #111317; font: 600 13px/1 var(--font-ui); font-variant-numeric: tabular-nums; transform: translate(-50%, -50%); transition: left .45s cubic-bezier(.4, 0, .2, 1), top .45s cubic-bezier(.4, 0, .2, 1), opacity .3s, background-color .3s; }
 @media (pointer: coarse) { .lx-pick button, .lx-btn { min-height: 44px; } }
 @container (max-width: 560px) {

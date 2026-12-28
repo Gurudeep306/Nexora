@@ -27,3 +27,4 @@ function PhotoParts({ photo }: { photo: Photo }) {
 
 export const RelayParts = () => <PhotoParts photo={PHOTOS.relay} />
 export const ThreeSwitches = () => <PhotoParts photo={PHOTOS.switches} />
+export const CardParts = () => <PhotoParts photo={PHOTOS.card} />

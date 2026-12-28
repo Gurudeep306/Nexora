@@ -55,7 +55,7 @@ export default function SharedLine() {
   ]
   return (
     <section className="lx sl" ref={root} aria-label="One number in the caches of three cores">
-      <OnChip stop="chip" names={{ core: 'Core 1', core2: 'Core 2', core3: 'Core 3', l2: 'Shared cache' }} lit={told && now ? [PARTS[now.core], ...(told.bus.length ? ['l2'] : []), ...(told.bus.some((b) => b !== 'read') ? PARTS.filter((_, i) => i !== now.core) : [])] : []} tokens={tokens} alt="The floor of a processor chip. Four large cores stand at the upper left, with the cache that they share below them." />
+      <OnChip scene="chip" names={{ core: 'Core 1', core2: 'Core 2', core3: 'Core 3', l2: 'Shared cache' }} lit={told && now ? [PARTS[now.core], ...(told.bus.length ? ['l2'] : []), ...(told.bus.some((b) => b !== 'read') ? PARTS.filter((_, i) => i !== now.core) : [])] : []} tokens={tokens} alt="The floor of a processor chip. Four large cores stand at the upper left, with the cache that they share below them." />
       <div className="sl-cores">
         {PARTS.map((p, i) => {
           const s = state.states[i]
