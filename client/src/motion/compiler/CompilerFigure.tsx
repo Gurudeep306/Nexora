@@ -75,7 +75,7 @@ function Shown({ spec, view, play = false, onEnd }: { spec: Shell; view: View; p
     const text = String(Math.round(v * 1e6) / 1e6)
     if (text !== input[key]) set(key, text)
   }
-  const handle: InputHandle = { to: (key, v) => number(key, () => v), by: (key, n) => number(key, (now, by) => now + n * by) }
+  const handle: InputHandle = { to: (key, v) => number(key, () => v), by: (key, n) => number(key, (now, by) => now + n * by), put: (key, v) => { if (v !== input[key]) set(key, v) } }
   const small = controls.filter((c) => c.kind === 'choice' || c.kind === 'number')
   return (
     <>
