@@ -1,0 +1,25 @@
+{
+  "kind": "database",
+  "view": "algebra/swap",
+  "title": "σ first or π first?",
+  "hint": "Let π keep only name, and ask about cgpa.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "student": {
+        "of": "student",
+        "cols": "roll name year cgpa"
+      }
+    },
+    "table": "student",
+    "cols": [
+      "name, year",
+      "name",
+      "name, cgpa"
+    ],
+    "conds": [
+      "year = 2",
+      "cgpa > 8"
+    ]
+  }
+}

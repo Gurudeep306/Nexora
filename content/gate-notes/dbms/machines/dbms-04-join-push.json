@@ -1,0 +1,26 @@
+{
+  "kind": "database",
+  "view": "algebra/push",
+  "title": "Ask before you join",
+  "hint": "Compare the numbers over the boxes.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "student": {
+        "of": "student",
+        "cols": "roll name year"
+      },
+      "enrolled": {
+        "of": "enrolled",
+        "cols": "roll course_id"
+      }
+    },
+    "before": "σ[year = 2](student ⋈ enrolled)",
+    "after": "σ[year = 2](student) ⋈ enrolled",
+    "move": [
+      "σ slides down to its column",
+      "The test reads only year, and year stands in student. So it can be asked there."
+    ],
+    "end": "The rows of the other years never enter the join."
+  }
+}

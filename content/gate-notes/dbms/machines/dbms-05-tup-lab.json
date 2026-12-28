@@ -1,0 +1,67 @@
+{
+  "kind": "database",
+  "view": "calculus/lab",
+  "title": "Your own query",
+  "hint": "Change one of these, or write your own.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "stud": {
+        "cols": "roll* name dept",
+        "rows": [
+          [
+            1,
+            "Asha",
+            "CS"
+          ],
+          [
+            2,
+            "Ravi",
+            "CS"
+          ],
+          [
+            3,
+            "Nisha",
+            "EE"
+          ],
+          [
+            4,
+            "Omar",
+            "ME"
+          ]
+        ]
+      },
+      "took": {
+        "cols": "roll* course* marks",
+        "rows": [
+          [
+            1,
+            "C1",
+            92
+          ],
+          [
+            1,
+            "C2",
+            75
+          ],
+          [
+            2,
+            "C1",
+            68
+          ],
+          [
+            3,
+            "C1",
+            95
+          ]
+        ]
+      }
+    },
+    "called": "name",
+    "tries": [
+      "{ s.name | s ∈ stud ∧ ∃e ∈ took (e.roll = s.roll ∧ e.marks > 90) }",
+      "{ s.name | s in stud and not exists e in took (e.roll = s.roll and e.course = 'C2') }",
+      "{ e.course | e ∈ took ∧ e.marks ≥ 70 }"
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "Three rows, two marks",
+  "data": {
+    "tables": {
+      "took": {
+        "cols": "roll* marks",
+        "rows": [
+          [
+            1,
+            80
+          ],
+          [
+            2,
+            null
+          ],
+          [
+            3,
+            60
+          ]
+        ]
+      }
+    },
+    "tree": false,
+    "ask": [
+      {
+        "name": "three counts",
+        "expr": "γ[; count(*) → rows, count(marks) → known, avg(marks) → mean](took)"
+      }
+    ]
+  }
+}

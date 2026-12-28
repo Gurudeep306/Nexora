@@ -32,6 +32,8 @@ function measure(steps: RelationsPanel[], width: number, icons: boolean, types: 
   const HEAD = HEAD_ + (types ? TYPES : 0)
   const mark = (c: Column) => (icons && c.mark ? ICON : 0)
   const ids = union(steps.map((s) => s.tables), (t) => t.id)
+  const order = steps.find((s) => s.order)?.order
+  if (order) ids.sort((a, b) => order.indexOf(a) - order.indexOf(b))
   const arrows = steps.some((s) => s.arrows?.length)
   const size = new Map(ids.map((id) => {
     const seen = steps.flatMap((s) => s.tables.filter((t) => t.id === id))

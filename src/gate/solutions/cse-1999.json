@@ -1216,7 +1216,8 @@
           "reason": "m+n is not a minimum; the join can be empty."
         }
       ],
-      "verification": "m = n = 2, all match → 4 = mn."
+      "verification": "m = n = 2, all match → 4 = mn.",
+      "shortcut": "Push the values to both ends. All rows with the same common value: every pair matches, $mn$. No value in common: 0. Option **B**.\n\n- **Works when:** no key and no foreign key is given, and there is a common column.\n- **Fails when:** there is no common column. Then maximum **and** minimum are $mn$."
     },
     "cse-1999-a-19": {
       "approach": "A conjunction of conditions on the same relation is the intersection of the two selections.",

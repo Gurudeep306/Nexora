@@ -964,7 +964,8 @@
           "reason": "A selection on deptno and a projection give it."
         }
       ],
-      "verification": "Aggregation ($\\mathcal{G}$) is an extended operator outside the listed set."
+      "verification": "Aggregation ($\\mathcal{G}$) is an extended operator outside the listed set.",
+      "shortcut": "Look for a number that stands in no row. An address, a name, a department can be copied out of a table. A sum must be calculated: C.\n\n- **Works when:** only the basic operators are allowed.\n- **Fails when:** the option is “the highest salary”. That is possible with a self-join and a minus."
     },
     "cse-2000-a-1-3": {
       "approach": "Expand along the first row, which has a single non-zero entry, then again along the first column of the $3\\times3$ minor.",

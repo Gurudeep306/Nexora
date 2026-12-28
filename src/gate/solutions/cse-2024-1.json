@@ -3992,7 +3992,8 @@
           ]
         ],
         "caption": "One row per R tuple"
-      }
+      },
+      "shortcut": "Write the common values with their heaps: $10: 1 \\cdot 1$, $30: 2 \\cdot 1$. The values 20, 50 and 40 stand on one side only. Now test $B < C$ on three rows: $20 < 90$ yes, $40 < 45$ yes, $50 < 45$ no. **2.**\n\n- **Works when:** the join asks for $=$, so rows meet only inside a heap.\n- **Fails when:** you test $B < C$ on rows that never met, for example $(20, 30)$ with $(10, 90)$."
     },
     "cse-2024-1-cs-26": {
       "approach": "Pipelined store-and-forward: chunks stream back-to-back, so the last chunk leaves P after $N$ transmission times and needs one more transmission time on Q–R. For $k$ equal links, $T = (N + k - 1)\\,t$.",

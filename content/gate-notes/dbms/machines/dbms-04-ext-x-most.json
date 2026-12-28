@@ -1,0 +1,34 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "The highest salary, without max",
+  "data": {
+    "tables": {
+      "t": {
+        "cols": "tid* pay",
+        "rows": [
+          [
+            "T1",
+            90
+          ],
+          [
+            "T2",
+            70
+          ],
+          [
+            "T3",
+            80
+          ]
+        ]
+      }
+    },
+    "tree": false,
+    "ask": [
+      {
+        "name": "max without γ",
+        "expr": "π[pay](t) − π[a.pay](ρ[a](t) ⋈[a.pay < b.pay] ρ[b](t))",
+        "end": "Comparing is enough for a maximum. A sum would need all rows at once."
+      }
+    ]
+  }
+}

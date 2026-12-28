@@ -1,0 +1,57 @@
+{
+  "kind": "database",
+  "view": "calculus/imply",
+  "title": "Rows outside the condition do not matter",
+  "hint": "Choose Ravi, Zoya and then Asha.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "emp": {
+        "cols": "name* sex boss",
+        "rows": [
+          [
+            "Asha",
+            "f",
+            "Ravi"
+          ],
+          [
+            "Ravi",
+            "m",
+            "Zoya"
+          ],
+          [
+            "Omar",
+            "m",
+            "Zoya"
+          ],
+          [
+            "Zoya",
+            "f",
+            null
+          ],
+          [
+            "Kiran",
+            "m",
+            "Ravi"
+          ]
+        ]
+      }
+    },
+    "outer": "emp",
+    "inner": "emp",
+    "who": [
+      "Ravi",
+      "Zoya",
+      "Asha"
+    ],
+    "if": "x.boss = e.name",
+    "then": "x.sex = 'm'",
+    "words": [
+      "boss is e?",
+      "male?"
+    ],
+    "called": "name",
+    "yes": "Nobody below them is a woman.",
+    "no": "Somebody below them is a woman."
+  }
+}

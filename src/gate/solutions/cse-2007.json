@@ -4197,7 +4197,8 @@
       "pitfalls": [
         "Mistaking this sub-expression of the division operator for division itself (option A)."
       ],
-      "verification": "Small example: females $\\{f_1,f_2\\}$, course $c_1$ taken by $f_1,f_2$, course $c_2$ by $f_1$ only. Product $-$ enroll $=\\{(f_2,c_2)\\}$ → result $\\{c_2\\}$, a proper-subset course."
+      "verification": "Small example: females $\\{f_1,f_2\\}$, course $c_1$ taken by $f_1,f_2$, course $c_2$ by $f_1$ only. Product $-$ enroll $=\\{(f_2,c_2)\\}$ → result $\\{c_2\\}$, a proper-subset course.",
+      "shortcut": "The product minus $enroll$ gives the pairs (girl, course) that are missing. $\\pi_{courseId}$: courses that at least one girl does not take. Each course has a girl, so some do and some do not: a proper subset. B.\n\n- **Works when:** you read the inner minus as “missing pairs”.\n- **Fails when:** you take it for a full division. That would need one more minus around it, and gives A."
     },
     "cse-2007-cs-60": {
       "approach": "Rewrite the disjunction as an implication: for every employee $x$, if $x$'s supervisor is $e$ then $x$ is male.",

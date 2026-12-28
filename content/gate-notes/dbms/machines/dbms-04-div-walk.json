@@ -1,0 +1,31 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "Who took every course on the list?",
+  "hint": "Then divide by the shorter list.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "took": {
+        "ask": "ρ[k(roll, course)](π[roll, course_id](enrolled))"
+      },
+      "cs": {
+        "ask": "ρ[k(course)](π[course_id](σ[dept_id = 'CS'](course)))"
+      },
+      "ee": {
+        "ask": "ρ[k(course)](π[course_id](σ[dept_id = 'EE'](course)))"
+      }
+    },
+    "label": "Course list of",
+    "ask": [
+      {
+        "name": "CS",
+        "expr": "took ÷ cs"
+      },
+      {
+        "name": "EE",
+        "expr": "took ÷ ee"
+      }
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "kind": "database",
+  "view": "calculus/letters",
+  "title": "One letter in two places",
+  "hint": "Which columns get the same letter?",
+  "wide": true,
+  "data": {
+    "tables": {
+      "stud": {
+        "cols": "roll* name dept",
+        "rows": [
+          [
+            1,
+            "Asha",
+            "CS"
+          ],
+          [
+            2,
+            "Ravi",
+            "CS"
+          ],
+          [
+            3,
+            "Nisha",
+            "EE"
+          ],
+          [
+            4,
+            "Omar",
+            "ME"
+          ]
+        ]
+      },
+      "took": {
+        "cols": "roll* course* marks",
+        "rows": [
+          [
+            1,
+            "C1",
+            92
+          ],
+          [
+            1,
+            "C2",
+            75
+          ],
+          [
+            2,
+            "C1",
+            68
+          ],
+          [
+            3,
+            "C1",
+            95
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "names in C1",
+        "query": "{ ⟨n⟩ | ∃r, d, m (⟨r, n, d⟩ ∈ stud ∧ ⟨r, 'C1', m⟩ ∈ took) }"
+      },
+      {
+        "name": "over 90",
+        "query": "{ ⟨n, m⟩ | ∃r, d, c (⟨r, n, d⟩ ∈ stud ∧ ⟨r, c, m⟩ ∈ took ∧ m > 90) }"
+      }
+    ]
+  }
+}
