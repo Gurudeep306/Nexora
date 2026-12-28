@@ -11,7 +11,7 @@
 | `docs/gate/cn/formulas/NN.json` | `docs/gate/dbms/formulas/NN.json` |
 | Figure files `cn-NN-…`, practice ids `nx-cn-NN-MM-…` | `dbms-NN-…`, `nx-dbms-NN-MM-…` |
 | Look at figures in `/viz-lab?machine=cn/…` | `/viz-lab?machine=dbms/…` |
-| One network, `world.ts` | One college, `college.ts` and `college.py` |
+| One network, `world.ts` | The train bookings, `railway.ts` and `railway.py` |
 
 ## 1. The shape, in one look
 
@@ -23,6 +23,7 @@ Then `:::summary` with at most 7 lines. The numbers are in the `toc` page; a cha
 
 ## 2. What this subject asks for
 
+- **The owner's brief comes first**: its ten points are in `notes-pipeline/dbms.md`. Data is the real thing here: tables as a database tool shows them, no icons, no cartoon.
 - **Rows, not only names.** An operator, a constraint or a normal form is shown on rows that move, meet, vanish or contradict each other. A definition without rows is not finished.
 - **Break it first.** Show the table, schedule or crash that goes wrong, then the rule that prevents it.
 - **One query, all ways.** Where algebra, both calculi and SQL say the same, show them side by side, with the same result.

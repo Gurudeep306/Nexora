@@ -94,7 +94,7 @@ add("range", "index/range", "Down once, then along", "Ask for 1 to 99.", rules=P
 add("early", "index/search", "Early in a B-tree, last in a B+ tree", "Look for 30 in both trees.", rules=B4, keys=[10, 20, 30, 40, 50, 60, 70], find=30, types=True)
 
 # ── bplus-insertion, bplus-deletion ─────────────────────────────────────────
-add("insert", "index/insert", "Keys drop into a B+ tree", "Watch what is copied up and what is moved up.", rules=P43, tries=["5 10 15 20 25 30 35 40 45 50", "50 10 40 20 30 60 5 25", "8 5 1 7 3 12 9 6"])
+add("insert", "index/insert", "Keys drop into a B+ tree", "Watch what is copied up and what is moved up.", wide=True, rules=P43, tries=["5 10 15 20 25 30 35 40 45 50", "50 10 40 20 30 60 5 25", "8 5 1 7 3 12 9 6"])
 add("orders", "index/insert", "The same keys in another order", "Which order splits least?", rules=P43, brief=True, tries=["1 2 3 4 5 6 7 8 9 10", "10 9 8 7 6 5 4 3 2 1", "5 6 1 2 9 10 3 4 7 8"])
 add("lend", "index/insert", "A full leaf asks its neighbour", "Switch the rule and compare how full the leaves are.", rules=P43, tries=["10 20 30 40 5 50 60 70"], fixed=True, compare=dict(key="rule", label="A full leaf", options=[["split", "splits at once", {}], ["lend", "asks its left neighbour", dict(lend=True)]]))
 add("bplus-lab", "index/lab", "Your B+ tree, your keys", "Each node is one block. Which operation writes the most blocks?", wide=True, type="b+", order=4, tries=["5 10 15 20 25 30 35 40 45 50", "10 20 30 40 50 60 -10 -20 -30", "8 5 1 7 3 12 9 6 ?7", "50 10 40 20 30 60 5 25 -40"])
