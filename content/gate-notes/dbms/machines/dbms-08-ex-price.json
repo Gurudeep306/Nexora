@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "forms/bcnf",
+  "title": "A cut with a price",
+  "data": {
+    "tables": [
+      {
+        "name": "R",
+        "schema": "ABCD",
+        "fds": "ABC -> D; D -> A"
+      }
+    ]
+  }
+}

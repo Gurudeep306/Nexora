@@ -1,0 +1,37 @@
+{
+  "kind": "database",
+  "view": "forms/own",
+  "title": "A copy, or not a copy?",
+  "data": {
+    "ask": "A bill stores the price of each item, though the item table has a price too. Which of these columns repeat a fact?",
+    "gaps": [
+      {
+        "label": "price paid, on the bill",
+        "options": [
+          "a copy",
+          "a fact of its own"
+        ],
+        "is": "a fact of its own"
+      },
+      {
+        "label": "item name, on the bill line",
+        "options": [
+          "a copy",
+          "a fact of its own"
+        ],
+        "is": "a copy"
+      },
+      {
+        "label": "total of the bill",
+        "options": [
+          "a copy",
+          "a fact of its own"
+        ],
+        "is": "a copy"
+      }
+    ],
+    "clue": "Change the item table tomorrow. Should the old bill change with it?",
+    "yes": "Yes. The price on the day of sale is history. The name and the total can be worked out.",
+    "no": "Ask what must happen to an old bill when the item table changes."
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "kind": "database",
+  "view": "forms/swap",
+  "title": "Two rows swap their halves",
+  "hint": "One row is missing in the second table.",
+  "data": {
+    "cases": [
+      {
+        "name": "All pairs",
+        "table": {
+          "name": "uses",
+          "cols": [
+            "course",
+            "teacher",
+            "book"
+          ],
+          "rows": [
+            [
+              "C1",
+              "Meera",
+              "Korth"
+            ],
+            [
+              "C1",
+              "Meera",
+              "Date"
+            ],
+            [
+              "C1",
+              "Kabir",
+              "Korth"
+            ],
+            [
+              "C1",
+              "Kabir",
+              "Date"
+            ]
+          ]
+        },
+        "x": "course",
+        "y": "teacher"
+      },
+      {
+        "name": "One missing",
+        "table": {
+          "name": "uses",
+          "cols": [
+            "course",
+            "teacher",
+            "book"
+          ],
+          "rows": [
+            [
+              "C1",
+              "Meera",
+              "Korth"
+            ],
+            [
+              "C1",
+              "Meera",
+              "Date"
+            ],
+            [
+              "C1",
+              "Kabir",
+              "Korth"
+            ]
+          ]
+        },
+        "x": "course",
+        "y": "teacher"
+      }
+    ]
+  }
+}

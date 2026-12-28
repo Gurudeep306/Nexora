@@ -1,0 +1,37 @@
+{
+  "kind": "database",
+  "view": "forms/describe",
+  "title": "A library counter",
+  "hint": "Which sentence gives no arrow?",
+  "wide": true,
+  "data": {
+    "attrs": [
+      "copy",
+      "isbn",
+      "title",
+      "member",
+      "due"
+    ],
+    "sentences": [
+      {
+        "text": "Each copy has a sticker with its number",
+        "why": "The number tells which book it is.",
+        "fd": "copy -> isbn"
+      },
+      {
+        "text": "The ISBN names the title",
+        "why": "All copies of a book share the title.",
+        "fd": "isbn -> title"
+      },
+      {
+        "text": "Two books may have one title",
+        "why": "So the title does not give the ISBN."
+      },
+      {
+        "text": "A copy is with one member at a time",
+        "why": "The number of the copy gives the member and the day it is due.",
+        "fd": "copy -> member, due"
+      }
+    ]
+  }
+}

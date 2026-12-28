@@ -4640,7 +4640,8 @@
       "pitfalls": [
         "Treating Publisher Title Year → Price as partial because Title is in the key — a partial dependency needs a proper subset of a key on the left."
       ],
-      "verification": "Closure of {Publisher, Title, Year} is {Publisher, Title, Year, Price}, which lacks Author, so it is not a superkey."
+      "verification": "Closure of {Publisher, Title, Year} is {Publisher, Title, Year, Price}, which lacks Author, so it is not a superkey.",
+      "shortcut": "Collection has only arrows between its two keys: BCNF. In Book, {Publisher, Title, Year} is no superkey, and Price is in no key: not 3NF. Only one option fits both.\n\n- **Works when:** the keys were found first: {Title, Author} and Catalog_no.\n- **Fails when:** an arrow starts from a proper part of a key. Then Book would be in 1NF only."
     },
     "cse-2008-cs-70": {
       "approach": "A secondary index on a key field is dense: one entry (key + block pointer) per record. Divide by the index blocking factor level by level.",

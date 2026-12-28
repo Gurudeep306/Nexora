@@ -4415,7 +4415,8 @@
       "pitfalls": [
         "Treating C as prime."
       ],
-      "verification": "Also B → H and F → G are partial dependencies — 2NF fails several ways."
+      "verification": "Also B → H and F → G are partial dependencies — 2NF fails several ways.",
+      "shortcut": "Start with the worst suspect: a short left side, and a right side in **no** key. $C$, $G$ and $H$ are in no key, and $A \\to C$ starts from a part of $AD$. 1NF only, stop.\n\n- **Works when:** all keys are known: $AD$, $BD$, $ED$, $FD$.\n- **Fails when:** a key was missed. A partial arrow then looks transitive, and you answer 2NF."
     }
   }
 }

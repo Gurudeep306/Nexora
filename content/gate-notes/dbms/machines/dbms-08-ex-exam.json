@@ -1,0 +1,35 @@
+{
+  "kind": "database",
+  "view": "forms/describe",
+  "title": "An exam timetable",
+  "wide": true,
+  "data": {
+    "attrs": [
+      "paper",
+      "slot",
+      "hall",
+      "seats"
+    ],
+    "sentences": [
+      {
+        "text": "A paper is written in one slot",
+        "why": "The paper gives the slot.",
+        "fd": "paper -> slot"
+      },
+      {
+        "text": "One paper may use several halls",
+        "why": "So the paper does not give the hall."
+      },
+      {
+        "text": "In one slot a hall has one paper",
+        "why": "Slot and hall together give the paper.",
+        "fd": "slot, hall -> paper"
+      },
+      {
+        "text": "Every hall has a number of seats",
+        "why": "That is a fact about the hall alone.",
+        "fd": "hall -> seats"
+      }
+    ]
+  }
+}

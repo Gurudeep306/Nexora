@@ -1,0 +1,92 @@
+[
+  {
+    "id": "second-form-test",
+    "name": "The test for 2NF",
+    "tex": "P \\subsetneq K,\\; P \\to a,\\; a \\text{ non-prime} \\;\\Rightarrow\\; \\text{not in 2NF}",
+    "when": "K is any candidate key; use the closure of each part with one letter left out",
+    "wrong": "testing the primary key only, or counting an arrow that ends in a prime attribute",
+    "lesson": "first-second-form",
+    "derive": "fig-half",
+    "example": "ex-partial"
+  },
+  {
+    "id": "third-form-test",
+    "name": "The test for 3NF",
+    "tex": "X \\to A \\text{ non-trivial} \\;\\Rightarrow\\; X \\text{ is a superkey, or } A \\text{ is prime}",
+    "when": "every given arrow is tested, with single right sides, after all candidate keys are known",
+    "wrong": "asking for both gates, or calling an attribute prime because it is in the primary key only",
+    "lesson": "third-form",
+    "derive": "fig-two-gates",
+    "example": "ex-three-nf"
+  },
+  {
+    "id": "bcnf-test",
+    "name": "The test for BCNF",
+    "tex": "X \\to Y \\text{ non-trivial} \\;\\Rightarrow\\; X^+ = R",
+    "when": "the arrows belong to this table; for a part take the arrows it inherits",
+    "wrong": "testing a part only with the given arrows that lie inside it",
+    "lesson": "bcnf",
+    "derive": "fig-one-gate",
+    "example": "ex-bcnf-or-3nf"
+  },
+  {
+    "id": "forms-nested",
+    "name": "The forms lie inside each other",
+    "tex": "\\text{BCNF} \\subset \\text{3NF} \\subset \\text{2NF} \\subset \\text{1NF}",
+    "when": "always; each inclusion is proper",
+    "wrong": "reading it the other way round: 3NF does not give BCNF",
+    "lesson": "highest-form",
+    "derive": "fig-rings",
+    "example": "ex-claim"
+  },
+  {
+    "id": "lossless-two-parts",
+    "name": "Lossless for two parts",
+    "tex": "(R_1 \\cap R_2)^+ \\supseteq R_1 \\;\\text{ or }\\; (R_1 \\cap R_2)^+ \\supseteq R_2",
+    "when": "exactly two parts that together hold all attributes",
+    "wrong": "asking only whether a column is shared, or asking for both parts",
+    "lesson": "lossless-join",
+    "derive": "fig-two-ways",
+    "example": "ex-two-parts"
+  },
+  {
+    "id": "preserved-walk",
+    "name": "Is an arrow preserved?",
+    "tex": "Z := Z \\cup \\big( (Z \\cap R_i)^+ \\cap R_i \\big)",
+    "when": "start with Z = X, go round all parts until Z stays the same, then ask Y ⊆ Z",
+    "wrong": "calling an arrow lost because no single part holds all its letters",
+    "lesson": "dependency-preservation",
+    "derive": "fig-sees",
+    "example": "ex-preserved"
+  },
+  {
+    "id": "bcnf-cut",
+    "name": "One cut of the BCNF method",
+    "tex": "R \\longrightarrow X^+ \\;\\text{ and }\\; X \\cup (R - X^+)",
+    "when": "X breaks BCNF: it gives something new, and it is no superkey of R",
+    "wrong": "leaving X out of the second part: then nothing links the two",
+    "lesson": "decomposition",
+    "derive": "fig-tree",
+    "example": "ex-splitting"
+  },
+  {
+    "id": "fourth-form-test",
+    "name": "The test for 4NF",
+    "tex": "X \\twoheadrightarrow Y \\text{ non-trivial} \\;\\Rightarrow\\; X \\text{ is a superkey}",
+    "when": "the lists beside X are independent of each other",
+    "wrong": "cutting a table whose pairs mean something",
+    "lesson": "multivalued",
+    "derive": "fig-product",
+    "example": "ex-fourth"
+  },
+  {
+    "id": "copy-crossing",
+    "name": "When a copy pays",
+    "tex": "s \\cdot (r_1 - r_2) = (1 - s) \\cdot (w_2 - w_1)",
+    "when": "r and w are average pages for one read and one write; above this share s of reads the copy pays",
+    "wrong": "taking s as the share of writes",
+    "lesson": "design-in-practice",
+    "derive": "fig-mix",
+    "example": "ex-crossing"
+  }
+]

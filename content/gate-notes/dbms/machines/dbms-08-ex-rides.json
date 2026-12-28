@@ -1,0 +1,30 @@
+{
+  "kind": "database",
+  "view": "forms/describe",
+  "title": "A taxi app",
+  "wide": true,
+  "data": {
+    "attrs": [
+      "ride",
+      "driver",
+      "car",
+      "fare"
+    ],
+    "sentences": [
+      {
+        "text": "Each ride has one driver and one fare",
+        "why": "The ride gives both.",
+        "fd": "ride -> driver, fare"
+      },
+      {
+        "text": "A driver uses one car",
+        "why": "The car is a fact about the driver.",
+        "fd": "driver -> car"
+      },
+      {
+        "text": "A car may be shared by drivers",
+        "why": "So the car does not give the driver."
+      }
+    ]
+  }
+}

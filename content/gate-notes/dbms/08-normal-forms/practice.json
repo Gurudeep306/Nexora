@@ -1,0 +1,1935 @@
+[
+  {
+    "id": "nx-dbms-08-01-q01",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of these tables are **not** in 1NF?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`person(id, name, phones)`, where `phones` holds texts such as `98, 70`, and single phones are searched"
+      },
+      {
+        "l": "B",
+        "t": "`takes(roll, course)`, where the key is both columns"
+      },
+      {
+        "l": "C",
+        "t": "`staff(id, address)`, where `address` is a group of street, city and pin"
+      },
+      {
+        "l": "D",
+        "t": "`room(no, floor)`, where two rooms have the same floor"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A: a cell holds a list, and the parts are used one by one. Not atomic.",
+      "B: a key of two columns is no matter for 1NF.",
+      "C: a group of fields inside a cell is not atomic.",
+      "D: equal values in two rows are allowed in every normal form."
+    ],
+    "concept": "1NF looks into the cells, never at the keys.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "A group of fields breaks 1NF just like a list."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "The length of the key plays no part."
+      }
+    ],
+    "blocks": [
+      "rule-atomic",
+      "trick-cell-or-key"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-01-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`student(roll, name, hobbies)` has 5 rows. The `hobbies` cells hold 3, 1, 2, 2 and 4 hobbies. The table is brought into 1NF by one row for each hobby. In how many cells is a name then written that another row already tells?",
+    "answer": 7,
+    "solution": [
+      "Rows after the change: $3 + 1 + 2 + 2 + 4 = 12$.",
+      "`roll → name` still holds, and there are 5 rolls.",
+      "$12 - 5 = 7$ names are copies."
+    ],
+    "concept": "Opening a list copies everything that belongs to the old key.",
+    "common_wrong": [
+      {
+        "answer": 12,
+        "why": "The first name of each roll is no copy."
+      },
+      {
+        "answer": 5,
+        "why": "That is the number of names that are needed."
+      }
+    ],
+    "blocks": [
+      "ex-one-nf",
+      "fig-list"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-01-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R(A, B, C, D, E, F)$ has the dependencies $AB \\to C$, $A \\to D$, $B \\to E$, $E \\to F$. How many non-prime attributes are given by a proper part of the key?",
+    "answer": 3,
+    "solution": [
+      "$A$ and $B$ are on no right side, and $AB$ reaches all: the key is $AB$.",
+      "$A^+ = AD$, so $D$ hangs on a part.",
+      "$B^+ = BEF$, so $E$ and $F$ do too.",
+      "$C$ needs both. The answer is 3."
+    ],
+    "concept": "Take the closure of each half, not only the arrows that start there.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "$F$ hangs on $B$ as well, by way of $E$."
+      },
+      {
+        "answer": 4,
+        "why": "$C$ needs the whole key."
+      }
+    ],
+    "blocks": [
+      "rule-partial",
+      "trick-left-in-key"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-01-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$R(A, B, C, D, E)$ has the only key $AB$ and the dependencies $AB \\to C$, $B \\to D$, $D \\to E$. Which split removes the partial dependencies and loses nothing?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$ABC$ and $BDE$"
+      },
+      {
+        "l": "B",
+        "t": "$ABCE$ and $BD$"
+      },
+      {
+        "l": "C",
+        "t": "$AC$ and $BDE$"
+      },
+      {
+        "l": "D",
+        "t": "$ABC$ and $DE$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$B^+ = BDE$: all of it hangs on half of the key.",
+      "It moves out together, and $B$ stays behind as the link: $BDE$ and $ABC$.",
+      "B leaves $E$ behind, where $B \\to E$ is still partial.",
+      "C and D share no column, so the parts cannot be joined back."
+    ],
+    "concept": "Move the part with its whole closure, and leave the part behind.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "$E$ still hangs on $B$ alone in $ABCE$."
+      },
+      {
+        "answer": "D",
+        "why": "Nobody knows any more which $B$ belongs to which $D$."
+      }
+    ],
+    "blocks": [
+      "ex-goes-on",
+      "fig-repair"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-01-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$R(A, B, C, D)$ has $A \\to BCD$ and $B \\to C$. Now the rule $CD \\to A$ is added. What happens to 2NF?",
+    "options": [
+      {
+        "l": "A",
+        "t": "In 2NF before and after"
+      },
+      {
+        "l": "B",
+        "t": "In 2NF before, not after"
+      },
+      {
+        "l": "C",
+        "t": "Not in 2NF before, but after"
+      },
+      {
+        "l": "D",
+        "t": "Not in 2NF at any time"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Before: the only key is $A$, a single attribute. No parts, so 2NF.",
+      "After: $CD$ gives $A$, and $BD$ gives $C$ and with it $A$. Keys: $A$, $CD$, $BD$.",
+      "Now all attributes are prime. 2NF asks only about non-prime ones.",
+      "So 2NF holds after the change as well."
+    ],
+    "concept": "More keys make more parts, but also more prime attributes.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "$B \\to C$ starts from a part of $BD$, but $C$ is prime now."
+      },
+      {
+        "answer": "D",
+        "why": "Before, the key has no parts at all."
+      }
+    ],
+    "blocks": [
+      "trick-new-parts",
+      "trick-single-key"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-02-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R(A, B, C, D, E, F)$ has the dependencies $A \\to B$, $B \\to C$, $AD \\to E$, $E \\to F$, $E \\to D$. How many of these five break 3NF?",
+    "answer": 3,
+    "solution": [
+      "$A$ is on no right side. $AD$ reaches all, and $E$ gives $D$: keys $AD$ and $AE$.",
+      "Prime are $A$, $D$, $E$.",
+      "$A \\to B$, $B \\to C$ and $E \\to F$: left side no superkey, right side non-prime. Stopped.",
+      "$AD \\to E$ starts from a key. $E \\to D$ ends in a prime attribute. Both pass."
+    ],
+    "concept": "Two gates for each arrow, after all keys are known.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "$E \\to D$ passes, since $D$ is prime."
+      },
+      {
+        "answer": 2,
+        "why": "$A \\to B$ breaks 3NF too: a partial dependency is stopped like any other."
+      }
+    ],
+    "blocks": [
+      "rule-two-gates",
+      "trick-one-stop"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-02-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which list puts $R(A, B, C, D)$ into 3NF?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$A \\to B$, $B \\to CD$"
+      },
+      {
+        "l": "B",
+        "t": "$AB \\to C$, $C \\to D$"
+      },
+      {
+        "l": "C",
+        "t": "$AB \\to CD$, $D \\to A$"
+      },
+      {
+        "l": "D",
+        "t": "$AB \\to C$, $B \\to D$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "A: key $A$. $B$ is no superkey and $C$ is non-prime.",
+      "B: key $AB$. $C \\to D$ is stopped in the same way.",
+      "C: keys $AB$ and $BD$. $D \\to A$ ends in a prime attribute. 3NF.",
+      "D: key $AB$, and $B$ alone gives $D$."
+    ],
+    "concept": "Look for an arrow that ends in no key and starts from no key.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The chain $A \\to B \\to C$ is what 3NF forbids."
+      },
+      {
+        "answer": "D",
+        "why": "This one is not even in 2NF."
+      }
+    ],
+    "blocks": [
+      "rule-two-gates",
+      "ex-prime-saves"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-02-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "`order(order_no, customer, city, day)` has `order_no → customer, day` and `customer → city`. Which split puts it into 3NF and can be joined back?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`(order_no, customer, day)` and `(customer, city)`"
+      },
+      {
+        "l": "B",
+        "t": "`(order_no, day)` and `(customer, city)`"
+      },
+      {
+        "l": "C",
+        "t": "`(order_no, city, day)` and `(customer, city)`"
+      },
+      {
+        "l": "D",
+        "t": "`(order_no, customer, city)` and `(order_no, day)`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "The key is `order_no`. `customer → city` is stopped: no superkey, and `city` is non-prime.",
+      "The left side moves out with what it gives, and stays behind as the link.",
+      "B shares no column. C shares `city`, which is a key of neither part. D still holds the chain."
+    ],
+    "concept": "The left side goes along **and** stays.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Two customers of one city could not be told apart any more."
+      },
+      {
+        "answer": "D",
+        "why": "`customer → city` is still inside the first table."
+      }
+    ],
+    "blocks": [
+      "fig-repair-chain",
+      "rule-two-gates"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-02-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$R(A, B, C, D)$ has $AB \\to CD$, $C \\to A$, $D \\to B$. Which statement is true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It is not in 3NF, because $C$ is no superkey."
+      },
+      {
+        "l": "B",
+        "t": "It is in 3NF, and two arrows still make copies possible."
+      },
+      {
+        "l": "C",
+        "t": "It is in 3NF, and no copies are possible."
+      },
+      {
+        "l": "D",
+        "t": "It is not in 2NF, because $C$ is a part of a key."
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "$C$ can replace $A$, and $D$ can replace $B$: keys $AB$, $BC$, $AD$, $CD$.",
+      "All attributes are prime, so 3NF holds, and 2NF with it.",
+      "$C$ and $D$ are no superkeys. They may stand in several rows, and then $A$ or $B$ is copied."
+    ],
+    "concept": "All prime means 3NF. It does not mean free of copies.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "3NF has a second gate: $A$ is prime."
+      },
+      {
+        "answer": "C",
+        "why": "A repeated $C$ repeats its $A$."
+      }
+    ],
+    "blocks": [
+      "rule-allowed",
+      "trick-all-prime"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-02-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`learns(roll, subject, teacher)` is in 3NF with `roll, subject → teacher` and `teacher → subject`. It has 40 rows and 6 teachers who appear in it. How many cells of `subject` can be worked out from other rows?",
+    "answer": 34,
+    "solution": [
+      "The subject follows from the teacher.",
+      "For each of the 6 teachers one row is needed to tell the subject.",
+      "The other $40 - 6 = 34$ rows repeat it."
+    ],
+    "concept": "In 3NF a prime attribute can still be copied.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "Zero would be true in BCNF. `teacher` is no superkey here."
+      },
+      {
+        "answer": 40,
+        "why": "The first row of each teacher is news."
+      }
+    ],
+    "blocks": [
+      "fig-still",
+      "ex-count-copies"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-03-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which table is in BCNF?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$R(A, B, C)$ with $A \\to B$, $B \\to C$"
+      },
+      {
+        "l": "B",
+        "t": "$R(A, B, C)$ with $A \\to B$, $B \\to C$, $C \\to A$"
+      },
+      {
+        "l": "C",
+        "t": "$R(A, B, C)$ with $AB \\to C$, $C \\to A$"
+      },
+      {
+        "l": "D",
+        "t": "$R(A, B, C)$ with $B \\to C$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "A: $B$ gives only $C$. No superkey.",
+      "B: a circle. Each attribute reaches all, so each left side is a key.",
+      "C: $C$ gives only $A$. No superkey.",
+      "D: the key is $AB$, and $B$ alone is no superkey."
+    ],
+    "concept": "Read only the left sides, and close each of them.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "This one is in 3NF, not in BCNF."
+      },
+      {
+        "answer": "A",
+        "why": "The chain is not even in 3NF."
+      }
+    ],
+    "blocks": [
+      "rule-bcnf",
+      "trick-left-only"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-03-q02",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$R(A, B, C, D)$ has $AB \\to C$, $C \\to D$, $D \\to A$. Which statement is true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It is in BCNF."
+      },
+      {
+        "l": "B",
+        "t": "It is in 3NF, and only $D \\to A$ breaks BCNF."
+      },
+      {
+        "l": "C",
+        "t": "It is in 3NF, and both $C \\to D$ and $D \\to A$ break BCNF."
+      },
+      {
+        "l": "D",
+        "t": "It is not in 3NF."
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "$B$ is on no right side. Keys: $AB$, $BC$, $BD$.",
+      "All attributes are prime, so 3NF holds.",
+      "$C^+ = ACD$ and $D^+ = AD$: both lack $B$. Two arrows break BCNF."
+    ],
+    "concept": "The core attribute $B$ must be in every superkey.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "$C$ lacks $B$ too, so it is no superkey."
+      },
+      {
+        "answer": "D",
+        "why": "$D$ and $A$ are prime."
+      }
+    ],
+    "blocks": [
+      "rule-bcnf",
+      "ex-bcnf-or-3nf"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-03-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R(A, B, C, D, E)$ has the dependencies $A \\to B$, $B \\to C$, $CD \\to E$, $E \\to A$, $BD \\to A$. How many of the five left sides are **no** superkeys?",
+    "answer": 3,
+    "solution": [
+      "$A^+ = ABC$, $B^+ = BC$: no superkeys.",
+      "$(CD)^+$: $E$, then $A$, then $B$. All.",
+      "$E^+ = EABC$: $D$ is missing. No superkey.",
+      "$(BD)^+$: $A$, $C$, then $E$. All.",
+      "So $A$, $B$ and $E$ fail: 3."
+    ],
+    "concept": "No arrow gives $D$, so a left side without $D$ is no superkey.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "$E$ reaches four letters, but not $D$."
+      },
+      {
+        "answer": 5,
+        "why": "$CD$ and $BD$ reach everything."
+      }
+    ],
+    "blocks": [
+      "rule-bcnf",
+      "trick-left-only"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-03-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements hold for **every** table in BCNF?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Every determinant of a non-trivial dependency is a superkey."
+      },
+      {
+        "l": "B",
+        "t": "It has only one candidate key."
+      },
+      {
+        "l": "C",
+        "t": "No functional dependency makes a redundant cell."
+      },
+      {
+        "l": "D",
+        "t": "No value stands twice in a column."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A is the definition.",
+      "B: $A \\to BC$, $B \\to AC$ has two keys and is in BCNF.",
+      "C: two rows never agree in a determinant, so nothing is told twice.",
+      "D: two books may cost the same."
+    ],
+    "concept": "BCNF limits the left sides, not the values.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "Several keys are no harm."
+      },
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "C follows from A."
+      }
+    ],
+    "blocks": [
+      "rule-zero",
+      "ex-two-ok"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-03-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In which table can a cell be worked out from another row by a functional dependency?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`book(isbn, title, price)` with `isbn → title, price`"
+      },
+      {
+        "l": "B",
+        "t": "`pair(a, b)` with no dependency"
+      },
+      {
+        "l": "C",
+        "t": "`post(street, city, pin)` with `street, city → pin` and `pin → city`"
+      },
+      {
+        "l": "D",
+        "t": "`emp(id, mail, name)` with `id → mail, name` and `mail → id`"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "A copy needs a determinant that may repeat, so one that is no superkey.",
+      "A, B and D are in BCNF: each determinant is a key.",
+      "In C `pin` is no superkey. Two streets with one pin repeat the city."
+    ],
+    "concept": "Search for the left side that may stand twice.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "`mail` gives `id`, and so everything: a second key."
+      },
+      {
+        "answer": "A",
+        "why": "Equal titles are not proved by another `isbn`."
+      }
+    ],
+    "blocks": [
+      "rule-zero",
+      "fig-nothing-left"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-04-q01",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$R(A, B, C, D, E)$ has $AB \\to C$, $C \\to D$, $D \\to A$, $B \\to E$. What is its highest normal form?",
+    "options": [
+      {
+        "l": "A",
+        "t": "1NF"
+      },
+      {
+        "l": "B",
+        "t": "2NF"
+      },
+      {
+        "l": "C",
+        "t": "3NF"
+      },
+      {
+        "l": "D",
+        "t": "BCNF"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$B$ is on no right side. $A$ completes it, and $D$ and $C$ lead to $A$: keys $AB$, $BC$, $BD$.",
+      "$C \\to D$ and $D \\to A$ end in prime attributes: they reach 3NF.",
+      "$B \\to E$: $E$ is in no key, and $B$ is a proper part of each key. It stops at 1NF.",
+      "The lowest rung decides: 1NF."
+    ],
+    "concept": "Start with the attribute that is in no key.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "That is the rung of two arrows. $B \\to E$ is worse."
+      },
+      {
+        "answer": "B",
+        "why": "$B$ is a part of a key, so the dependency is partial."
+      }
+    ],
+    "blocks": [
+      "trick-worst-first",
+      "rule-lowest"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-04-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Four tables: $R_1(A, B)$ with $A \\to B$; $R_2(A, B, C)$ with $AB \\to C$, $C \\to B$; $R_3(A, B, C)$ with $A \\to BC$, $B \\to A$; $R_4(A, B, C)$ with $A \\to B$, $A \\to C$, $B \\to C$. How many of them are in BCNF?",
+    "answer": 2,
+    "solution": [
+      "$R_1$: two attributes. BCNF.",
+      "$R_2$: $C$ is no superkey. 3NF only.",
+      "$R_3$: $B$ gives $A$, and so everything. BCNF.",
+      "$R_4$: $B$ gives only $C$. 2NF only.",
+      "Two tables."
+    ],
+    "concept": "Give each table its lowest rung.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "In $R_4$ the arrow $B \\to C$ starts from no key."
+      },
+      {
+        "answer": 1,
+        "why": "$B$ is a second key of $R_3$."
+      }
+    ],
+    "blocks": [
+      "rule-lowest",
+      "fig-rungs"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-04-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$R(A, B, C, D)$ with $A \\to BC$, $C \\to D$ is replaced by $ABC$ and $CD$. What is the weakest normal form that the new design satisfies and the old one does not?",
+    "options": [
+      {
+        "l": "A",
+        "t": "1NF"
+      },
+      {
+        "l": "B",
+        "t": "2NF"
+      },
+      {
+        "l": "C",
+        "t": "3NF"
+      },
+      {
+        "l": "D",
+        "t": "BCNF"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Old: the key is $A$, one attribute, so 2NF holds. $C \\to D$ breaks 3NF.",
+      "New: both tables are in BCNF.",
+      "New are 3NF and BCNF. The weaker of them is 3NF."
+    ],
+    "concept": "The rung directly above the old one.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "BCNF is new too, but 3NF is weaker."
+      },
+      {
+        "answer": "B",
+        "why": "The old table was in 2NF already."
+      }
+    ],
+    "blocks": [
+      "trick-above-old",
+      "ex-weakest"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-04-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$R(A, B, C, D)$ with $AB \\to C$, $B \\to D$ is in 1NF. Which split brings every part into BCNF without loss?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$ABC$ and $ABD$"
+      },
+      {
+        "l": "B",
+        "t": "$ABC$ and $BD$"
+      },
+      {
+        "l": "C",
+        "t": "$AC$ and $BD$"
+      },
+      {
+        "l": "D",
+        "t": "$ACD$ and $BD$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The bad arrow is $B \\to D$. It must be alone, with $B$ as its key.",
+      "B: $BD$ has the key $B$, $ABC$ has the key $AB$. They share $B$, a key of $BD$.",
+      "A keeps $B$ as a part of the key $AB$ in $ABD$. C shares nothing. D shares $D$, a key of neither part."
+    ],
+    "concept": "Take the bad arrow out with its left side, and nothing more.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "In $ABD$ the key is $AB$, and $B \\to D$ is still partial."
+      },
+      {
+        "answer": "D",
+        "why": "$D$ gives nothing."
+      }
+    ],
+    "blocks": [
+      "ex-no-gain",
+      "rule-weakest-new"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-04-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which claims hold for **every** table?",
+    "options": [
+      {
+        "l": "A",
+        "t": "In BCNF, so in 2NF."
+      },
+      {
+        "l": "B",
+        "t": "Every attribute prime, so in 3NF."
+      },
+      {
+        "l": "C",
+        "t": "In 3NF with exactly one candidate key, so in BCNF."
+      },
+      {
+        "l": "D",
+        "t": "In 2NF with only single-attribute keys, so in 3NF."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "A: BCNF lies inside 3NF, and 3NF inside 2NF.",
+      "B: the second gate is open for each arrow.",
+      "C: an arrow that needs the second gate leads to a second key.",
+      "D fails: $A \\to B$, $B \\to C$ has the key $A$ and is not in 3NF."
+    ],
+    "concept": "Try each claim on the four small tables.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "The chain $A \\to B \\to C$ breaks D."
+      },
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "With one key, no arrow can end in a prime attribute without starting from a superkey."
+      }
+    ],
+    "blocks": [
+      "trick-four-tables",
+      "rule-nested"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-05-q01",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$R(A, B, C, D)$ has $A \\to B$, $B \\to C$, $C \\to D$. Which splits are lossless?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$AB$ and $BCD$"
+      },
+      {
+        "l": "B",
+        "t": "$ABC$ and $AD$"
+      },
+      {
+        "l": "C",
+        "t": "$ABC$ and $CD$"
+      },
+      {
+        "l": "D",
+        "t": "$ABD$ and $CD$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "A: shared $B$, $B^+ = BCD$. The second part is inside.",
+      "B: shared $A$, a key of everything.",
+      "C: shared $C$, $C^+ = CD$. The second part is inside.",
+      "D: shared $D$, $D^+ = D$. Neither part is inside."
+    ],
+    "concept": "Intersect, close, look for a whole part.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "C"
+        ],
+        "why": "$A$ is shared in B, and it gives both parts."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "$D$ gives nothing."
+      }
+    ],
+    "blocks": [
+      "rule-two-parts",
+      "trick-intersect"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-05-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$r(A, B, C)$ has the rows $(1, 5, 7)$, $(2, 5, 8)$, $(3, 5, 7)$, $(4, 6, 9)$. It is cut into $AB$ and $BC$ and joined again. How many rows of the join are not in $r$?",
+    "answer": 3,
+    "solution": [
+      "$AB$: $(1,5), (2,5), (3,5), (4,6)$. $BC$: $(5,7), (5,8), (6,9)$. The pair $(5,7)$ stands once.",
+      "For $B = 5$: $3 \\cdot 2 = 6$ rows. For $B = 6$: 1 row.",
+      "$7 - 4 = 3$ false rows."
+    ],
+    "concept": "For each shared value multiply the partners. Equal rows of a part count once.",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "The projection $BC$ has only two rows with $B = 5$, not three."
+      },
+      {
+        "answer": 7,
+        "why": "Four of the seven rows are the old ones."
+      }
+    ],
+    "blocks": [
+      "fig-two-ways",
+      "ex-none"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-05-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$R(A, B, C, D, E)$ has $A \\to B$, $C \\to D$, $D \\to E$. It is cut into $AB$, $CD$, $DE$ and $AC$. Is it lossless?",
+    "options": [
+      {
+        "l": "A",
+        "t": "No, because $AB$ and $CD$ share nothing."
+      },
+      {
+        "l": "B",
+        "t": "No, because no part holds a key of $R$."
+      },
+      {
+        "l": "C",
+        "t": "Yes"
+      },
+      {
+        "l": "D",
+        "t": "Only if $A \\to C$ holds as well"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "$AC$ and $AB$ share $A$, the key of $AB$: together $ABC$.",
+      "$ABC$ and $CD$ share $C$, the key of $CD$: together $ABCD$.",
+      "With $DE$ over $D$: everything. Lossless."
+    ],
+    "concept": "Start from the part that holds the key, and add one part after another.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Two parts may share nothing as long as others link them."
+      },
+      {
+        "answer": "B",
+        "why": "The key is $AC$, and it is a part."
+      }
+    ],
+    "blocks": [
+      "trick-merge",
+      "rule-chase"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-05-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R(A, B, C, D)$ has $B \\to C$, $C \\to D$. It is cut into $AB$, $BC$, $CD$. In the chase, how many of the 12 cells hold an $a$ when nothing moves any more?",
+    "answer": 9,
+    "solution": [
+      "Start: $a\\,a\\,b_1 b_1$; $b_2\\,a\\,a\\,b_2$; $b_3 b_3\\,a\\,a$: 6 cells.",
+      "$B \\to C$: row 1 gets $a$ in $C$. That makes 7.",
+      "$C \\to D$: all three agree in $C$. Rows 1 and 2 get $a$ in $D$. That makes 9.",
+      "Row 1 is all $a$: lossless."
+    ],
+    "concept": "Rows that agree on the left get the $a$ on the right.",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "That is the count at the start."
+      },
+      {
+        "answer": 8,
+        "why": "Rows 1 **and** 2 get the $a$ in $D$."
+      }
+    ],
+    "blocks": [
+      "rule-chase",
+      "ex-three"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-05-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$R(A, B, C, D, E)$ has $A \\to B$, $C \\to D$, and it is cut into $AB$, $CD$, $DE$. This is lossy. Which single extra part makes it lossless?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$ACE$"
+      },
+      {
+        "l": "B",
+        "t": "$AC$"
+      },
+      {
+        "l": "C",
+        "t": "$BD$"
+      },
+      {
+        "l": "D",
+        "t": "$CDE$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "The key of $R$ is $ACE$: no arrow gives one of these.",
+      "A lossless split must have a part that holds a key. Only $ACE$ does.",
+      "Then $AB$ joins over $A$ and $CD$ over $C$. $DE$ adds nothing false, since the row is already complete."
+    ],
+    "concept": "Without a key in some part, no split is lossless.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Nothing then tells which $E$ belongs to which $A$."
+      },
+      {
+        "answer": "D",
+        "why": "$A$ is still alone with $B$."
+      }
+    ],
+    "blocks": [
+      "trick-no-key-part",
+      "trick-merge"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-06-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$R(A, B, C, D)$ has $A \\to B$, $BC \\to D$, $D \\to C$ and is cut into $AB$, $ACD$. Which dependency is lost?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$A \\to B$"
+      },
+      {
+        "l": "B",
+        "t": "$BC \\to D$"
+      },
+      {
+        "l": "C",
+        "t": "$D \\to C$"
+      },
+      {
+        "l": "D",
+        "t": "None"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "$A \\to B$ lies in $AB$, $D \\to C$ lies in $ACD$.",
+      "$BC \\to D$: start with $BC$. $AB$ sees $B$ and gives nothing new. $ACD$ sees $C$ and gives nothing new.",
+      "$D$ is not reached. It is lost."
+    ],
+    "concept": "Tick what lies inside, walk with the rest.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "$AC \\to D$ is still seen, but it says less than $BC \\to D$."
+      },
+      {
+        "answer": "C",
+        "why": "$D$ and $C$ are both in $ACD$."
+      }
+    ],
+    "blocks": [
+      "trick-inside-first",
+      "rule-kept"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-06-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R(A, B, C, D)$ has $A \\to B$, $B \\to C$, $C \\to D$, $D \\to A$ and is cut into $AB$, $BC$, $CD$. How many of the four dependencies are preserved?",
+    "answer": 4,
+    "solution": [
+      "Three lie inside a part.",
+      "$D \\to A$: in $CD$ we see $D \\to C$, because $D$ gives $A$, $B$, $C$ in the whole table.",
+      "$BC$ sees $C \\to B$, and $AB$ sees $B \\to A$. So $D$ reaches $A$.",
+      "All 4 are preserved."
+    ],
+    "concept": "An arrow may be kept although it lies in no part.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "Do not call $D \\to A$ lost before you have walked with it."
+      }
+    ],
+    "blocks": [
+      "rule-kept",
+      "fig-sees"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-06-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$R(A, B, C, D)$ has $AB \\to C$, $C \\to D$, $D \\to B$ and is cut into $BD$ and $ACD$. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The split is lossless."
+      },
+      {
+        "l": "B",
+        "t": "The split is dependency preserving."
+      },
+      {
+        "l": "C",
+        "t": "Both parts are in BCNF."
+      },
+      {
+        "l": "D",
+        "t": "$C \\to D$ is preserved."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "solution": [
+      "Shared: $D$, and $D \\to B$. Lossless.",
+      "$C \\to D$ lies in $ACD$, $D \\to B$ in $BD$.",
+      "$AB \\to C$: $BD$ sees $B$, $ACD$ sees $A$. Nothing new: lost.",
+      "$ACD$: $C \\to D$ holds, and $C$ does not give $A$. Not in BCNF."
+    ],
+    "concept": "Three separate questions, three separate answers.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "$C$ is no superkey of $ACD$."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "$AB$ lies in no part, and the walk adds nothing."
+      }
+    ],
+    "blocks": [
+      "rule-lamps",
+      "trick-cheap-first"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-06-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$R(A, B, C)$ with $A \\to B$, $B \\to C$ is cut into $AB$ and $AC$. Somebody moves $A$ out of the second part and puts $B$ in. What gets better?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The split becomes lossless."
+      },
+      {
+        "l": "B",
+        "t": "The split becomes dependency preserving."
+      },
+      {
+        "l": "C",
+        "t": "The parts come into BCNF."
+      },
+      {
+        "l": "D",
+        "t": "Nothing"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Before: $AB$, $AC$ share the key $A$. Lossless. $B \\to C$ is lost. BCNF: yes.",
+      "After: $AB$, $BC$ share $B$, the key of $BC$. Lossless, and both arrows lie inside. BCNF: yes.",
+      "New is the preservation."
+    ],
+    "concept": "Cut at the arrow, not beside it.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "It was lossless before: $A$ is a key."
+      },
+      {
+        "answer": "C",
+        "why": "Two columns are always in BCNF."
+      }
+    ],
+    "blocks": [
+      "fig-lamps",
+      "rule-lamps"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-06-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R(A, B, C, D, E)$ has $A \\to B$, $B \\to C$, $D \\to E$ and is cut into $ACD$, $AB$ and $DE$. How many of the parts are in BCNF?",
+    "answer": 2,
+    "solution": [
+      "$AB$ and $DE$ have two columns: BCNF.",
+      "$ACD$: it sees $A \\to C$, by way of $B$.",
+      "The key of $ACD$ is $AD$, so $A$ is no superkey. Not in BCNF.",
+      "Two parts."
+    ],
+    "concept": "A part inherits arrows whose middle has left.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "No given arrow lies in $ACD$, but $A \\to C$ is implied."
+      },
+      {
+        "answer": 1,
+        "why": "Every part with two columns is in BCNF."
+      }
+    ],
+    "blocks": [
+      "rule-lamps",
+      "trick-cheap-first"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-07-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R(A, B, C, D, E, F)$ has $A \\to BC$, $B \\to C$, $D \\to E$, $E \\to F$. How many tables does 3NF synthesis give?",
+    "answer": 5,
+    "solution": [
+      "$A \\to C$ follows from $A \\to B$, $B \\to C$. Cover: $A \\to B$, $B \\to C$, $D \\to E$, $E \\to F$.",
+      "Four left sides: $AB$, $BC$, $DE$, $EF$.",
+      "The key is $AD$, and no table holds it: add $AD$.",
+      "5 tables."
+    ],
+    "concept": "Left sides of the cover, plus one if no key is inside.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "No table holds both $A$ and $D$."
+      },
+      {
+        "answer": 3,
+        "why": "$B$ and $E$ are left sides too."
+      }
+    ],
+    "blocks": [
+      "rule-synthesis",
+      "trick-count-left"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-07-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$R(A, B, C, D)$ has the minimal cover $B \\to C$, $D \\to C$. Synthesis gives $BC$ and $CD$. Which table is added?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$ABD$"
+      },
+      {
+        "l": "B",
+        "t": "$BD$"
+      },
+      {
+        "l": "C",
+        "t": "$AB$"
+      },
+      {
+        "l": "D",
+        "t": "None"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$A$, $B$ and $D$ stand on no right side, so they are in every key.",
+      "$ABD$ gives $C$. It is the only key.",
+      "No table holds it, so $ABD$ is added. Otherwise $A$ would be in no table at all."
+    ],
+    "concept": "The added table is a **candidate key** of the whole.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "$A$ would be lost completely."
+      },
+      {
+        "answer": "D",
+        "why": "$C$ is shared, but it is no key of either part."
+      }
+    ],
+    "blocks": [
+      "ex-key-added",
+      "rule-synthesis"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-07-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$R(A, B, C, D, E)$ has $A \\to BC$, $C \\to D$, and it is decomposed into BCNF. The first cut is made at $C \\to D$. Which parts stand there at the end?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$CD$, $ABC$, $AE$"
+      },
+      {
+        "l": "B",
+        "t": "$CD$, $ABCE$"
+      },
+      {
+        "l": "C",
+        "t": "$CD$, $ABE$"
+      },
+      {
+        "l": "D",
+        "t": "$ABC$, $DE$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$C^+ = CD$: cut into $CD$ and $ABCE$.",
+      "In $ABCE$ the key is $AE$, and $A \\to BC$ breaks BCNF. $A^+ = ABC$ there.",
+      "Cut into $ABC$ and $AE$. Now all left sides are keys."
+    ],
+    "concept": "After each cut find the key of the new part.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "$A$ is no superkey of $ABCE$, since $E$ is missing."
+      },
+      {
+        "answer": "C",
+        "why": "$C$ stays behind as the link."
+      }
+    ],
+    "blocks": [
+      "rule-split",
+      "ex-splitting"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-07-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R(A, B, C, D, E, F)$ has $A \\to B$, $C \\to D$, $E \\to F$. How many tables does the BCNF decomposition end with?",
+    "answer": 4,
+    "solution": [
+      "The key is $ACE$.",
+      "Cut at $A$: $AB$. Cut at $C$: $CD$. Cut at $E$: $EF$.",
+      "Each cut leaves the left side behind. At the end $ACE$ is left, with no arrow.",
+      "4 tables."
+    ],
+    "concept": "One table for each cut, and one that remains.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "The rest $ACE$ is a table too, and it links the others."
+      }
+    ],
+    "blocks": [
+      "ex-two-cuts",
+      "fig-cuts"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-07-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which decompositions exist for **every** table?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Lossless into BCNF"
+      },
+      {
+        "l": "B",
+        "t": "Lossless and dependency preserving into 3NF"
+      },
+      {
+        "l": "C",
+        "t": "Lossless and dependency preserving into BCNF"
+      },
+      {
+        "l": "D",
+        "t": "Dependency preserving into 2NF"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: each cut at a violating dependency is lossless.",
+      "B: synthesis.",
+      "C fails for $AB \\to C$, $C \\to B$.",
+      "D: a 3NF decomposition is a 2NF decomposition as well."
+    ],
+    "concept": "Only BCNF together with preservation is not promised.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "What 3NF gives, 2NF gives too."
+      },
+      {
+        "answer": [
+          "B",
+          "D"
+        ],
+        "why": "BCNF can always be reached without loss."
+      }
+    ],
+    "blocks": [
+      "rule-guarantees",
+      "trick-one-table"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-07-q06",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "For which table is there **no** lossless and dependency preserving BCNF decomposition?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$R(A, B, C)$ with $A \\to B$, $A \\to C$, $B \\to C$"
+      },
+      {
+        "l": "B",
+        "t": "$R(A, B, C)$ with $A \\to B$, $C \\to B$"
+      },
+      {
+        "l": "C",
+        "t": "$R(A, B, C)$ with $BC \\to A$, $A \\to C$"
+      },
+      {
+        "l": "D",
+        "t": "$R(A, B, C)$ with $A \\to B$, $B \\to A$, $B \\to C$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "A: a chain. $AB$, $BC$ does it.",
+      "B: $AB$, $BC$ and the key table $AC$ do it.",
+      "C: $A \\to C$ leads back into the key $BC$. Each cut tears $BC \\to A$ apart.",
+      "D: $A$ and $B$ are both keys. It is in BCNF already."
+    ],
+    "concept": "Look for an arrow from a non-key back into the key.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "With three parts all rules are kept."
+      },
+      {
+        "answer": "D",
+        "why": "An arrow back that starts from a key is no harm."
+      }
+    ],
+    "blocks": [
+      "trick-way-back",
+      "trick-one-table"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-08-q01",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which claims hold for every table $R(A, B, C, D)$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$A \\to B$ gives $A \\twoheadrightarrow B$"
+      },
+      {
+        "l": "B",
+        "t": "$A \\twoheadrightarrow B$ gives $A \\twoheadrightarrow CD$"
+      },
+      {
+        "l": "C",
+        "t": "$A \\twoheadrightarrow B$ gives $A \\to B$"
+      },
+      {
+        "l": "D",
+        "t": "$A \\to BC$ gives $A \\twoheadrightarrow C$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: every FD is an MVD.",
+      "B: the complement of $B$ is $CD$.",
+      "C fails: a course has several teachers.",
+      "D: $A \\to BC$ gives $A \\to C$, and that is an MVD."
+    ],
+    "concept": "From one head to two, never back.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "D"
+        ],
+        "why": "The complement rule gives B."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "An MVD never gives an FD by itself."
+      }
+    ],
+    "blocks": [
+      "rule-fd-is-mvd",
+      "trick-down-not-up"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-08-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$r(A, B, C)$ has the rows $(1, 1, 1)$, $(1, 2, 2)$, $(1, 3, 1)$, $(2, 1, 1)$, $(2, 1, 2)$. How many rows must be added at least so that $A \\twoheadrightarrow B$ holds?",
+    "answer": 3,
+    "solution": [
+      "$A = 1$: $B$ is 1, 2 or 3, $C$ is 1 or 2. That needs $3 \\cdot 2 = 6$ rows, and 3 are there.",
+      "$A = 2$: $B$ is 1, $C$ is 1 or 2. That needs 2 rows, and both are there.",
+      "3 rows are missing."
+    ],
+    "concept": "For each value of $X$ all pairs must be there.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "Look at all six pairs of $A = 1$."
+      },
+      {
+        "answer": 4,
+        "why": "$A = 2$ is complete."
+      }
+    ],
+    "blocks": [
+      "ex-missing",
+      "fig-swap"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-08-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A shop sells 6 shirts. Every shirt comes in 5 colours and 4 sizes, and every colour in every size. How many rows fewer do the tables `(shirt, colour)` and `(shirt, size)` need together than one table `(shirt, colour, size)`?",
+    "answer": 66,
+    "solution": [
+      "One table: $6 \\cdot 5 \\cdot 4 = 120$ rows.",
+      "Two tables: $6 \\cdot 5 + 6 \\cdot 4 = 54$ rows.",
+      "$120 - 54 = 66$."
+    ],
+    "concept": "Multiply in one table, add in two.",
+    "common_wrong": [
+      {
+        "answer": 54,
+        "why": "That is what the two tables need."
+      },
+      {
+        "answer": 11,
+        "why": "$20 - 9$ is the saving for one shirt."
+      }
+    ],
+    "blocks": [
+      "trick-times-plus",
+      "ex-fourth"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-08-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "All rules are given. Which table is in 4NF?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$R(A, B, C)$ with $A \\twoheadrightarrow B$ only"
+      },
+      {
+        "l": "B",
+        "t": "$R(A, B, C)$ with $A \\to BC$ only"
+      },
+      {
+        "l": "C",
+        "t": "$R(A, B, C)$ with $A \\to B$ only"
+      },
+      {
+        "l": "D",
+        "t": "$R(A, B, C)$ with $AB \\to C$, $C \\to B$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "A: $A$ is no superkey, for the key is $ABC$.",
+      "B: the only left side is a key. 4NF.",
+      "C: the key is $AC$, so $A$ is no superkey. Not even BCNF.",
+      "D: $C$ is no superkey."
+    ],
+    "concept": "4NF needs BCNF, and no list of its own beside another.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "BCNF holds here, but the two lists are independent."
+      },
+      {
+        "answer": "D",
+        "why": "This table is only in 3NF."
+      }
+    ],
+    "blocks": [
+      "rule-fourth",
+      "fig-fifth"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-08-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "`emp(id, name, skill, child)` has `id → name`, and the skills and children of an employee are independent. Which tables are in 4NF?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`(id, name)`, `(id, skill)`, `(id, child)`"
+      },
+      {
+        "l": "B",
+        "t": "`(id, name, skill)`, `(id, child)`"
+      },
+      {
+        "l": "C",
+        "t": "`(id, name)`, `(id, skill, child)`"
+      },
+      {
+        "l": "D",
+        "t": "`(id, name)`, `(skill, child)`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "`id → name` gets a table of its own, since `id` is no key of the whole.",
+      "`id →→ skill` and `id →→ child` are independent lists: one table for each.",
+      "B still copies the name for each skill. C still multiplies. D loses the employee."
+    ],
+    "concept": "First the arrows, then the lists.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Skills and children still stand in all pairs."
+      },
+      {
+        "answer": "B",
+        "why": "The name is repeated for each skill."
+      }
+    ],
+    "blocks": [
+      "rule-fourth",
+      "fig-product"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-09-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "“Every parcel has one sender. A sender may send many parcels. Every parcel has one weight.” Which dependencies follow?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`parcel → sender, weight`"
+      },
+      {
+        "l": "B",
+        "t": "`sender → parcel`"
+      },
+      {
+        "l": "C",
+        "t": "`sender → weight`"
+      },
+      {
+        "l": "D",
+        "t": "`parcel → sender` and `sender → parcel`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "“One sender”, “one weight”: the parcel gives both.",
+      "“Many parcels” forbids `sender → parcel`.",
+      "Two parcels of one sender may differ in weight."
+    ],
+    "concept": "Ask both ways: one, or many?",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "The second sentence forbids the arrow back."
+      },
+      {
+        "answer": "C",
+        "why": "The weight belongs to the parcel."
+      }
+    ],
+    "blocks": [
+      "trick-one-or-many",
+      "fig-library"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-09-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "“A member has one name and one plan. A plan has one price. A member comes to many classes, and a class has one trainer and one hour. A trainer has one phone.” How many tables does 3NF synthesis give?",
+    "answer": 5,
+    "solution": [
+      "Arrows: `member → name, plan`; `plan → price`; `class → trainer, hour`; `trainer → phone`. Four left sides.",
+      "The key of the whole is `member, class`: which member comes to which class.",
+      "No table holds it: one more.",
+      "5 tables."
+    ],
+    "concept": "“Many” on both sides needs a table that holds only the two keys.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "Then nobody knows who comes to which class."
+      }
+    ],
+    "blocks": [
+      "rule-method",
+      "fig-build"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-09-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "“A court is booked by one player for each hour of a day. A player has at most one court in an hour of a day.” Which are candidate keys of `booking(court, day, hour, player)`?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`court, day, hour`"
+      },
+      {
+        "l": "B",
+        "t": "`player, day, hour`"
+      },
+      {
+        "l": "C",
+        "t": "`court, player`"
+      },
+      {
+        "l": "D",
+        "t": "`day, hour`"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "`court, day, hour → player` from the first sentence.",
+      "`player, day, hour → court` from the second.",
+      "The same player may book the same court on another day.",
+      "Several courts are booked in one hour."
+    ],
+    "concept": "Each “one … for each …” is a left side.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "The second sentence gives a key as well."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "Nothing limits a player to one booking for each court."
+      }
+    ],
+    "blocks": [
+      "trick-one-or-many",
+      "rule-method"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-09-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A read costs 8 pages, or 3 with a stored copy. A write costs 2 pages, or 17 with the copy. From which share of reads, in per cent, does the copy pay?",
+    "answer": 75,
+    "solution": [
+      "A read gains $8 - 3 = 5$, a write loses $17 - 2 = 15$.",
+      "$5s = 15(1 - s)$, so $20s = 15$.",
+      "$s = 0.75$, that is 75 %."
+    ],
+    "concept": "Loss over gain plus loss.",
+    "common_wrong": [
+      {
+        "answer": 25,
+        "why": "That is the share of writes at this point."
+      }
+    ],
+    "blocks": [
+      "trick-gain-loss",
+      "rule-crossing"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-08-09-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "A shop stores orders. Which columns are copies in the sense of this lesson, so that they must change when the original changes?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The price paid, in a line of an old order"
+      },
+      {
+        "l": "B",
+        "t": "The number of orders, in the customer table"
+      },
+      {
+        "l": "C",
+        "t": "The name of the product, in a line of an order, always shown as it is today"
+      },
+      {
+        "l": "D",
+        "t": "The day of the order"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "solution": [
+      "A: a snapshot. The old order keeps its price.",
+      "B: it can be counted from the orders. A copy.",
+      "C: it shall follow the product. A copy.",
+      "D: a fact about the order itself."
+    ],
+    "concept": "Should it change when the original changes?",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "The price paid is history. It must **not** follow."
+      },
+      {
+        "answer": [
+          "B"
+        ],
+        "why": "A name that is shown as it is today follows the product table."
+      }
+    ],
+    "blocks": [
+      "fig-own",
+      "ex-keep-right"
+    ],
+    "source": "nexora"
+  }
+]

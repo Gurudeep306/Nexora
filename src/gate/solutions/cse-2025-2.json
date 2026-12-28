@@ -4613,7 +4613,7 @@
           "reason": "R2 has the transitive dependency $C \\to A \\to D$."
         }
       ],
-      "shortcut": "Options (A)/(C) and (B)/(D) are complementary pairs, so exactly one of each pair is true. One violating FD per relation ($D\\to E$, $A\\to D$) decides both.",
+      "shortcut": "Search one arrow that is stopped at both gates: left side no superkey, right side in no key. It decides 3NF for its schema at once.\n\n- **Works when:** you know all keys, and the statement asks **whether** a form holds.\n- **Fails when:** no arrow is stopped. Then all of them must be looked at before you say yes.",
       "pitfalls": [
         "Missing that $A$ must be part of R1's key (it never appears on a RHS).",
         "Thinking $A$ is a key of R2 — $A^+$ lacks $C$."

@@ -4117,7 +4117,8 @@
       "pitfalls": [
         "Declaring C→D lost because no fragment contains both C and D — check implication, not just direct containment."
       ],
-      "verification": "Projected FD set {A→B, B→C, C→B, B→D, D→B} has closure containing C→D (C → B → D)."
+      "verification": "Projected FD set {A→B, B→C, C→B, B→D, D→B} has closure containing C→D (C → B → D).",
+      "shortcut": "$B$, $C$, $D$ run in a circle: each gives the others. $B$ is shared by all parts and is a key of $BC$ and $BD$: lossless. $C \\to D$ goes $C \\to B \\to D$ through the parts: preserved.\n\n- **Works when:** the shared column lies on a circle of dependencies.\n- **Fails when:** the circle leaves out one of the columns that the parts need."
     },
     "it-2008-it-62": {
       "approach": "Find the candidate key, then look for a non-prime attribute depending on part of the key (2NF violation).",
@@ -4165,7 +4166,8 @@
           "reason": "Key AB, and B→G is a partial dependency of non-prime G."
         }
       ],
-      "verification": "Only key is AB (A, B are in every key and AB already determines everything)."
+      "verification": "Only key is AB (A, B are in every key and AB already determines everything).",
+      "shortcut": "Hold each left side against the key. $AB$ is the key, and $B \\to G$ starts from a part of it, while $G$ is in no key: not even in 2NF.\n\n- **Works when:** all keys are known. One such arrow settles “1NF only”.\n- **Fails when:** the right side is prime. Then 2NF is not broken by this arrow."
     },
     "it-2008-it-63": {
       "approach": "Two schedules are conflict equivalent iff every pair of conflicting operations (same item, different transactions, at least one write) appears in the same order. Compare the order of conflicting pairs item by item.",

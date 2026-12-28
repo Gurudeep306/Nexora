@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "forms/partial",
+  "title": "The half goes further",
+  "data": {
+    "tables": [
+      {
+        "name": "R",
+        "schema": "ABCDE",
+        "fds": "AB -> C; B -> D; D -> E"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "title": "One table on its way to BCNF",
+  "hint": "Seven acts on the college table. Jump to any of them.",
+  "acts": [
+    "dbms-08-act-list",
+    "dbms-08-act-copies",
+    "dbms-08-act-keys",
+    "dbms-08-act-ladder",
+    "dbms-08-act-build",
+    "dbms-08-act-join",
+    "dbms-08-act-lamps"
+  ]
+}

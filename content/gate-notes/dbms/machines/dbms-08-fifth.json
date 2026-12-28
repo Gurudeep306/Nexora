@@ -1,0 +1,67 @@
+{
+  "kind": "database",
+  "view": "forms/rejoin",
+  "title": "Two parts lie, three do not",
+  "hint": "After the second join the false row is gone.",
+  "data": {
+    "cases": [
+      {
+        "name": "Three parts",
+        "table": {
+          "name": "supply",
+          "cols": [
+            "shop",
+            "part",
+            "job"
+          ],
+          "rows": [
+            [
+              "S1",
+              "P1",
+              "J2"
+            ],
+            [
+              "S1",
+              "P2",
+              "J1"
+            ],
+            [
+              "S2",
+              "P1",
+              "J1"
+            ],
+            [
+              "S1",
+              "P1",
+              "J1"
+            ]
+          ]
+        },
+        "parts": [
+          {
+            "name": "sp",
+            "cols": [
+              "shop",
+              "part"
+            ]
+          },
+          {
+            "name": "pj",
+            "cols": [
+              "part",
+              "job"
+            ]
+          },
+          {
+            "name": "js",
+            "cols": [
+              "job",
+              "shop"
+            ]
+          }
+        ],
+        "why": "The third part does not have the false pair, so the false row finds no partner."
+      }
+    ]
+  }
+}

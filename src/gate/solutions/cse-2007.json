@@ -4369,7 +4369,8 @@
           "reason": "False (the answer): BCNF requires every determinant to be a superkey, ruling out transitive dependencies."
         }
       ],
-      "verification": "$R(A,B,C)$, $\\{AB\\to C, C\\to B\\}$: in 3NF (B is prime) but not BCNF ($C$ not a superkey) — confirms (C) true and (D) false."
+      "verification": "$R(A,B,C)$, $\\{AB\\to C, C\\to B\\}$: in 3NF (B is prime) but not BCNF ($C$ not a superkey) — confirms (C) true and (D) false.",
+      "shortcut": "In BCNF **every** left side is a superkey, for prime attributes too. A statement that lets BCNF have an arrow from a non-key is the false one.\n\n- **Works when:** the statements are general claims about the forms.\n- **Fails when:** the statement speaks of 3NF. There prime attributes are the exception."
     },
     "cse-2007-cs-63": {
       "approach": "A leaf holds $n$ (value, record-pointer) pairs plus one block pointer to the next leaf; the total must fit in one block.",

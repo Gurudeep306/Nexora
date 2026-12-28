@@ -1,0 +1,17 @@
+{
+  "kind": "database",
+  "view": "forms/gates",
+  "title": "Two keys that share nothing",
+  "data": {
+    "tables": [
+      {
+        "name": "R",
+        "schema": "ABCD",
+        "fds": "A -> BCD; BC -> AD"
+      }
+    ],
+    "forms": [
+      "BCNF"
+    ]
+  }
+}

@@ -1090,7 +1090,8 @@
       "pitfalls": [
         "BCNF can still have redundancy due to multivalued dependencies, but the question restricts to redundancy arising from FDs."
       ],
-      "verification": "Textbook result (Silberschatz; Ramakrishnan–Gehrke): BCNF ensures no redundancy detectable using FDs alone."
+      "verification": "Textbook result (Silberschatz; Ramakrishnan–Gehrke): BCNF ensures no redundancy detectable using FDs alone.",
+      "shortcut": "In BCNF each left side is a key, and a key stands in one row. So no functional dependency can tell a value twice: zero.\n\n- **Works when:** the redundancy is said to come from **functional** dependencies.\n- **Fails when:** two independent lists are meant. BCNF does not remove those copies."
     },
     "cse-2002-a-20": {
       "approach": "Codd's theorem: relational algebra and safe (domain-independent) relational calculus are equally expressive; unrestricted calculus can also express unsafe, infinite queries.",
@@ -2901,7 +2902,8 @@
           "reason": "Both pass the 3NF test."
         }
       ],
-      "verification": "Hierarchy BCNF ⊂ 3NF: a test distinguishing them must be the stricter one."
+      "verification": "Hierarchy BCNF ⊂ 3NF: a test distinguishing them must be the stricter one.",
+      "shortcut": "Both designs pass the 3NF test, so it tells nothing apart. Only the BCNF test can fail: is **every** left side a superkey?\n\n- **Works when:** the stricter form lies inside the looser one, as BCNF inside 3NF.\n- **Fails when:** you want to know whether a design is lossless or preserving. A normal form does not say that."
     },
     "cse-2002-a-50": {
       "approach": "An instance can only refute an FD (two tuples agreeing on the left side but differing on the right); it can never prove an FD holds for the schema.",
@@ -4200,7 +4202,8 @@
       "pitfalls": [
         "Checking whether $M$ is a key of the whole $R$ — it only needs to be a superkey of one of the two parts."
       ],
-      "verification": "Chase/tableau: the row for $R_1$ has $M$ and gets $O$ from $M\\to O$, becoming all-distinguished."
+      "verification": "Chase/tableau: the row for $R_1$ has $M$ and gets $O$ from $M\\to O$, becoming all-distinguished.",
+      "shortcut": "Common: $M$. Its closure is $MO$, and that is all of $R_2$. Lossless.\n\n- **Works when:** there are exactly two parts.\n- **Fails when:** there are three or more parts. Then merge step by step, or use the chase."
     },
     "cse-2002-b-64-b": {
       "approach": "An FD is preserved if it follows from the FDs that hold inside $R_1$ and $R_2$. $NO\\to P$ is the only FD spanning both parts; check whether the projected FDs imply it.",
@@ -4235,7 +4238,8 @@
       "pitfalls": [
         "Declaring an FD lost just because its attributes are split, without computing the closure under projected FDs."
       ],
-      "verification": "Recomputed $(NO)^+$ under $G=\\{M\\to O, L\\to MNP, P\\to LMN, MN\\to LP\\}$: stays $\\{N,O\\}$."
+      "verification": "Recomputed $(NO)^+$ under $G=\\{M\\to O, L\\to MNP, P\\to LMN, MN\\to LP\\}$: stays $\\{N,O\\}$.",
+      "shortcut": "Tick what lies inside: $M \\to O$, $P \\to L$, $L \\to MN$. Only $NO \\to P$ is left. $R_1$ sees $N$, $R_2$ sees $O$, and neither gives anything new: lost.\n\n- **Works when:** after ticking, each remaining arrow is walked through the parts.\n- **Fails when:** you skip the walk. An arrow that lies in no part may still be preserved."
     },
     "cse-2002-b-64-c": {
       "approach": "Find the FDs and keys inside each component; if every non-trivial FD's left side is a superkey in its component, both are in BCNF.",
@@ -4267,7 +4271,8 @@
         "Confusing normal form with dependency preservation — losing $NO\\to P$ does not lower the normal form of the components.",
         "Testing $M\\to O$ against $R_1$: $O\\notin R_1$, so it does not apply there."
       ],
-      "verification": "No subset of $R_1$ other than supersets of $L$, $P$ or $MN$ determines a new attribute of $R_1$."
+      "verification": "No subset of $R_1$ other than supersets of $L$, $P$ or $MN$ determines a new attribute of $R_1$.",
+      "shortcut": "$R_2$ has two columns: BCNF. In $R_1$ take the inherited arrows: $L$, $P$ and $MN$ each give everything. All left sides are keys: BCNF.\n\n- **Works when:** you work out what $R_1$ inherits, here $MN \\to P$ by way of $O$.\n- **Fails when:** you test only the arrows that are written in the list. $MN \\to LP$ would be missed."
     },
     "cse-2002-b-65-a": {
       "approach": "In a B-tree keys live in internal nodes too, so a hit can stop at any level; a miss always reaches a leaf. In a B+-tree every search, hit or miss, goes root-to-leaf, and all leaves are at the same depth.",

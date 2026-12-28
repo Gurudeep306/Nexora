@@ -1,0 +1,48 @@
+{
+  "kind": "database",
+  "view": "forms/atomic",
+  "title": "Marks inside a cell",
+  "data": {
+    "table": {
+      "name": "result",
+      "cols": [
+        "roll",
+        "year",
+        "paper"
+      ],
+      "key": [
+        "roll"
+      ],
+      "rows": [
+        [
+          1,
+          2,
+          [
+            "DB",
+            "CN"
+          ]
+        ],
+        [
+          2,
+          2,
+          [
+            "DB",
+            "OS"
+          ]
+        ],
+        [
+          3,
+          3,
+          "OS"
+        ]
+      ]
+    },
+    "col": "paper",
+    "key": [
+      "roll",
+      "paper"
+    ],
+    "ask": "How many took DB?",
+    "depends": "roll -> year"
+  }
+}

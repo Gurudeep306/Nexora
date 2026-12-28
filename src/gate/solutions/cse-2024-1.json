@@ -2464,7 +2464,7 @@
           "reason": "False: any relation may have more than one candidate key."
         }
       ],
-      "shortcut": "1NF restricts **values** (atomicity), never **keys**: so the key statements B and D (\"cannot\") are false, A is true, and C is the atomicity rule itself.",
+      "shortcut": "Sort the statements: about **cells**, or about **keys**? 1NF only asks that each cell holds one value, so (A) and (C) follow and nothing about keys does.\n\n- **Works when:** the statements are general claims about what 1NF demands or allows.\n- **Fails when:** a statement is about 2NF or higher. There the keys decide.",
       "pitfalls": [
         "Confusing a composite **key** (several attributes forming a key — allowed) with a composite **attribute** (one attribute with sub-parts — not allowed)."
       ],

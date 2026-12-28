@@ -3408,7 +3408,8 @@
       "pitfalls": [
         "Declaring 3NF because every FD has a key on the left in *some* relation — tname lives in teach, whose key is (tno, cno)."
       ],
-      "verification": "Closure check: $\\{\\text{tno},\\text{cno}\\}^+$ covers teach, but $\\{\\text{tno}\\}^+\\ni\\text{tname}$ with tno a proper subset of the key."
+      "verification": "Closure check: $\\{\\text{tno},\\text{cno}\\}^+$ covers teach, but $\\{\\text{tno}\\}^+\\ni\\text{tname}$ with tno a proper subset of the key.",
+      "shortcut": "Take each table with its own arrows: is every left side a key, or every right side prime? The first table that fails is the answer.\n\n- **Works when:** the facts of the text have been turned into arrows for each table.\n- **Fails when:** an arrow links columns through another table. Then close it over the whole list."
     },
     "cse-1993-ii-c-25": {
       "approach": "One nonterminal S for statements with one production per statement form, and a left-recursive list L of statements separated by ';' for the begin–end block (no EBNF braces or *). Then derive the given statement top-down.",

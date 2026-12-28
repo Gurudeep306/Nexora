@@ -1,0 +1,43 @@
+{
+  "kind": "database",
+  "view": "forms/describe",
+  "title": "From a paper form to tables",
+  "hint": "Not every sentence becomes an arrow.",
+  "wide": true,
+  "data": {
+    "attrs": [
+      "roll",
+      "name",
+      "room",
+      "block",
+      "warden",
+      "rent"
+    ],
+    "sentences": [
+      {
+        "text": "One line for each student",
+        "why": "The roll number names the line. The student's name follows from it.",
+        "fd": "roll -> name"
+      },
+      {
+        "text": "A student has one room",
+        "why": "The room follows from the roll number too.",
+        "fd": "roll -> room"
+      },
+      {
+        "text": "Several students share a room",
+        "why": "So a room does not give a student. This sentence forbids an arrow, and that is just as useful."
+      },
+      {
+        "text": "The room decides block and rent",
+        "why": "Not the student. Two people in one room pay the same.",
+        "fd": "room -> block, rent"
+      },
+      {
+        "text": "Each block has one warden",
+        "why": "The warden belongs to the block, not to the room.",
+        "fd": "block -> warden"
+      }
+    ]
+  }
+}

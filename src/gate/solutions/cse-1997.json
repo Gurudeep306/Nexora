@@ -2820,7 +2820,8 @@
       "pitfalls": [
         "Treating $a$ alone as a key — $a^+=\\{a,c\\}$ only."
       ],
-      "verification": "$a^+=\\{a,c\\}$, $b^+=\\{b,d\\}$, $(ab)^+$ = all attributes — so $ab$ is the only key."
+      "verification": "$a^+=\\{a,c\\}$, $b^+=\\{b,d\\}$, $(ab)^+$ = all attributes — so $ab$ is the only key.",
+      "shortcut": "The key is $ab$, for nothing gives $a$ or $b$. Each of them alone gives a non-prime attribute: partial, so 1NF only.\n\n- **Works when:** the right sides of these arrows are in no key.\n- **Fails when:** a right side is prime. Such an arrow does not break 2NF."
     },
     "cse-1997-a-50": {
       "approach": "Referential integrity breaks only when a foreign-key value in S has no matching key in R. Ask which operation can create such a dangling reference.",

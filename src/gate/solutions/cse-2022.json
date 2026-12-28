@@ -793,7 +793,8 @@
           "reason": "BCNF decomposition is lossless but need not preserve dependencies ($AB\\to C$ is lost above)."
         }
       ],
-      "verification": "Verified keys of the counter-example by closure: $(AB)^+=ABC$, $(AC)^+=ABC$, $C^+=BC$."
+      "verification": "Verified keys of the counter-example by closure: $(AB)^+=ABC$, $(AC)^+=ABC$, $C^+=BC$.",
+      "shortcut": "Try $AB \\to C$, $C \\to B$: all prime, not BCNF, and a BCNF split loses $AB \\to C$. That strikes (B), (C) and (D).\n\n- **Works when:** an option claims something for all tables.\n- **Fails when:** all options survive this table. Then a proof is needed."
     },
     "cse-2022-cs-5": {
       "approach": "The standard three-pointer iterative reversal uses $O(1)$ extra space and visits each node once; every node's next pointer must change, so $\\Omega(n)$ is unavoidable.",
