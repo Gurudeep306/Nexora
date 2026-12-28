@@ -54,7 +54,7 @@ You want a rule that works for all rows, also for tomorrow's.
 2. **The shared columns have no repeated value today.** *Too weak:* a new student changes that.
 3. **The shared columns determine one whole part.** Then a row of the other part meets at most one row there. This is a promise for every day.
 
-:::proof{#two-parts of="the test for two parts is exact" depth="deep"}
+:::proof{#two-parts of="the test for two parts, in both directions" depth="deep"}
 **Enough:** Let the shared columns $S$ give all of $R_2$. A row of the join comes from a row $t$ through $R_1$ and a row $u$ through $R_2$, and $t$ and $u$ agree in $S$. Then they agree in all of $R_2$. So the joined row
 is $t$ itself.
 
@@ -84,7 +84,7 @@ safe.
 :::note{#rule-two-parts title="Rule: two parts" depth="quick"}
 $$(R_1 \cap R_2)^+ \supseteq R_1 \;\text{ or }\; (R_1 \cap R_2)^+ \supseteq R_2$$
 
-The shared columns must be a superkey of **one** part. No shared column at all: lossy, except when a part gives nothing to pair.
+The shared columns must be a superkey of **one** part. No shared column: every row meets every row, so lossy.
 :::
 
 ::::example{#ex-two-parts level="medium" title="Safe or not?" depth="quick"}
@@ -329,6 +329,8 @@ $a$ in $C$
 
 :::machine{#fig-split-lab spec="dbms-08-split-lab" depth="quick"}
 :::
+
+**Task:** for $A \to B$, $B \to C$ find a split that is lossless and still loses a rule. Then find one that loses nothing.
 
 :::summary{#summary title="On one screen" depth="quick"}
 - Lossless: the join gives exactly the old rows, for every legal table.

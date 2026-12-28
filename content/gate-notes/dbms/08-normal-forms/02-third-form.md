@@ -60,7 +60,7 @@ The repair is like before: the left side takes what it gives into its own table.
 :::machine{#fig-repair-chain spec="dbms-08-repair-chain" depth="quick"}
 :::
 
-:::proof{#implies-2nf of="a table in 3NF is always in 2NF" depth="deep"}
+:::proof{#implies-2nf of="the step from 3NF to 2NF" depth="deep"}
 Suppose a part $P$ of a key gives a non-prime $a$. Then $P \to a$ is non-trivial, for $a$ is not in $P$: all members of $P$ are prime. $P$ is no superkey, or the key could be shortened to $P$. And $a$ is
 non-prime. So $P \to a$ passes neither gate, and 3NF fails.
 

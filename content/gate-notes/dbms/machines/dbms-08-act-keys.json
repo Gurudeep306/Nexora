@@ -1,7 +1,7 @@
 {
   "kind": "database",
   "view": "forms/partial",
-  "title": "3. Halves of the key",
+  "title": "Halves of the key",
   "wide": true,
   "data": {
     "tables": [

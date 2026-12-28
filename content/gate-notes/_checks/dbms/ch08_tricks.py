@@ -2,7 +2,6 @@
 import itertools
 import random
 import re
-from fractions import Fraction
 
 from _figs08 import FIGS
 from _lib_fd import as_fds, follows, keys, plus, superkeys, word
@@ -595,44 +594,6 @@ def multiply_or_add():
     whole = supply | {("S1", "P1", "J1")}
     assert back("ABC", whole, ["AB", "BC", "AC"]) == whole and not any(back("ABC", whole, p) == whole for p in (["AB", "BC"], ["AB", "AC"], ["BC", "AC"]))
     assert level("SCG", "SC -> G") == 4
-
-
-# ─────────────────────────────────────────────────────────────── 9  practice
-@proves("trick-one-or-many", "ex-rides", "ex-exam", "ex-history")
-def ask_both_ways():
-    """The arrow stands exactly where the answer is at most one; one exception breaks it."""
-    copies = {("k1", "i1"), ("k2", "i1"), ("k3", "i2")}
-    assert says("KI", copies, "K", "I") and not says("KI", copies, "I", "K") and not says("KI", copies | {("k1", "i2")}, "K", "I")
-    # R ride, D driver, C car, F fare
-    assert words(synthesis("RDCF", "R -> DF; D -> C")) == ["CD", "DFR"]
-    # P paper, S slot, H hall, T seats
-    s, f = "PSHT", "P -> S; SH -> P; H -> T"
-    made = words(synthesis(s, f))
-    assert made == ["HPS", "HT"] and level_of_part("HPS", s, f) == 3 and [word(x) for x, _ in lost(["PS", "PH", "HT"], s, f)] == ["HS"]
-    # V visit, P patient, D doctor, Y day, N name, F phone, R room
-    assert words(synthesis("VPDYNFR", "V -> PDY; P -> NF; D -> R")) == ["DPVY", "DR", "FNP"]
-    lived = {(1, 2024, "A1"), (1, 2025, "B2")}
-    assert not says("RYM", lived, "R", "M") and says("RYM", lived, "RY", "M")
-
-
-@proves("trick-gain-loss", "ex-mix-read", "ex-mix-write", "ex-keep-right")
-def the_crossing_point():
-    """Loss over gain plus loss is where both designs cost the same; if a read gains nothing, the copy never pays."""
-    cost = lambda s, r, w: s * r + (1 - s) * w  # noqa: E731
-    for r1, r2, w1, w2 in itertools.product(range(1, 9), range(1, 9), range(1, 9), range(1, 15)):
-        if w2 > w1 and r1 > r2:
-            s = Fraction(w2 - w1, (r1 - r2) + (w2 - w1))
-            assert cost(s, r1, w1) == cost(s, r2, w2)
-            up, down = (s + 1) / 2, s / 2
-            assert cost(up, r2, w2) < cost(up, r1, w1) and cost(down, r2, w2) > cost(down, r1, w1)
-        elif w2 > w1:
-            assert all(cost(Fraction(i, 10), r2, w2) >= cost(Fraction(i, 10), r1, w1) for i in range(11))
-    def shown(name):
-        d = FIGS[name]
-        s = Fraction(d["share"], 100)
-        return float(cost(s, d["reads"][0], d["writes"][0])), float(cost(s, d["reads"][1], d["writes"][1]))
-    assert shown("ex-mix-read") == (4.4, 2.8) and shown("ex-mix-write") == (3.2, 5.0)
-    assert Fraction(12, 4 + 12) == Fraction(9, 3 + 9) == Fraction(3, 4) and (FIGS["mix"]["reads"], FIGS["mix"]["writes"]) == ([6, 2], [2, 14])
 
 
 finish("08-normal-forms")

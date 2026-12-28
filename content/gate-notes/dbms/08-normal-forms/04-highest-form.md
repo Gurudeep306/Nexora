@@ -55,7 +55,7 @@ A ladder with four rungs. Every arrow climbs until something stops it.
 :::machine{#fig-rungs spec="dbms-08-rungs" depth="quick"}
 :::
 
-:::proof{#given-enough of="the given arrows are enough" depth="deep"}
+:::proof{#given-enough of="the shortcut: test only the given arrows" depth="deep"}
 **BCNF:** Let an implied arrow $X \to a$ be non-trivial, and let all given left sides be superkeys. The closure of $X$ can grow only if a given arrow fires. Its left side is inside $X$, so $X$ is a superkey too.
 
 **3NF:** If every given arrow passes one of the gates, follow $X^+$ step by step. Either a superkey fires, and $X$ is a superkey, or only prime attributes come in. So $a$ is prime, or $X$ is a superkey.
@@ -85,6 +85,8 @@ Try your own table as well. Every step is worked out for it.
 
 :::machine{#fig-ladder-lab spec="dbms-08-ladder-lab" depth="quick"}
 :::
+
+**Task:** write a list on $A, B, C$ that reaches 3NF and not BCNF. Then change one arrow so that it falls to 2NF.
 
 :::note{#rule-lowest title="Rule: the weakest arrow decides" depth="quick"}
 Find **all** candidate keys. Give each non-trivial arrow its rung. The highest form of the table is the **lowest** rung that you used.

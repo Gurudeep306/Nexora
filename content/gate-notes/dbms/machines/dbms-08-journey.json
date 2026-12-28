@@ -1,8 +1,9 @@
 {
   "kind": "database",
-  "title": "One table on its way to BCNF",
-  "hint": "Seven acts on the college table. Jump to any of them.",
+  "title": "From spoken sentences to BCNF",
+  "hint": "Eight acts on the college table. Jump to any of them.",
   "acts": [
+    "dbms-08-act-words",
     "dbms-08-act-list",
     "dbms-08-act-copies",
     "dbms-08-act-keys",

@@ -54,7 +54,7 @@ Take two rows of one course. Let them exchange their teachers. Do the new rows s
 :::machine{#fig-product spec="dbms-08-product" depth="quick"}
 :::
 
-:::proof{#split-mvd of="an MVD is exactly a lossless cut" depth="deep"}
+:::proof{#split-mvd of="the link between an MVD and a lossless cut" depth="deep"}
 Cut $R(X, Y, Z)$ into $XY$ and $XZ$. The join pairs each $Y$ value of an $X$ with each $Z$ value of the same $X$.
 
 If $X \twoheadrightarrow Y$ holds, all these pairs are rows already, so the join adds nothing. If the join adds nothing, all pairs are in the table, and this is the MVD. So $X \twoheadrightarrow Y$ and “the cut $XY$, $XZ$ is
@@ -294,4 +294,4 @@ $\text{student} \twoheadrightarrow \text{sport}$, no superkey
 - 5NF: also no lossless cut into three or more parts is left, except those from keys.
 :::
 
-Next: from a paper form to a finished design.
+Next: how all these rows lie on a disk.

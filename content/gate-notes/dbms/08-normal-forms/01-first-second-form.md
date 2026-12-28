@@ -62,7 +62,7 @@ The repair follows from the test. The part takes what hangs on it into a table o
 :::machine{#fig-repair spec="dbms-08-repair" depth="quick"}
 :::
 
-:::proof{#enough-one-less of="it is enough to leave out one attribute of the key at a time" depth="deep"}
+:::proof{#enough-one-less of="the shortcut: leave out one attribute of the key at a time" depth="deep"}
 Suppose some part $P$ of a key $K$ gives a non-prime attribute $a$. Add letters to $P$ until only one letter of $K$ is missing. The larger part still gives $a$, since a larger left side never
 loses anything.
 

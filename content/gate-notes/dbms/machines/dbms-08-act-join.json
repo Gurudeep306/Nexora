@@ -1,7 +1,7 @@
 {
   "kind": "database",
   "view": "dependencies/split",
-  "title": "6. Cut and joined",
+  "title": "Cut and joined",
   "wide": true,
   "data": {
     "table": {

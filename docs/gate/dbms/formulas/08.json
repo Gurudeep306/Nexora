@@ -78,15 +78,5 @@
     "lesson": "multivalued",
     "derive": "fig-product",
     "example": "ex-fourth"
-  },
-  {
-    "id": "copy-crossing",
-    "name": "When a copy pays",
-    "tex": "s \\cdot (r_1 - r_2) = (1 - s) \\cdot (w_2 - w_1)",
-    "when": "r and w are average pages for one read and one write; above this share s of reads the copy pays",
-    "wrong": "taking s as the share of writes",
-    "lesson": "design-in-practice",
-    "derive": "fig-mix",
-    "example": "ex-crossing"
   }
 ]

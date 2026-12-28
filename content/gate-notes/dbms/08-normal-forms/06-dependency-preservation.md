@@ -53,7 +53,7 @@ A part has only its own columns. Yet it sees more than the arrows written in the
 
 The third way never writes a projection down. That makes it fit for the exam.
 
-:::proof{#round-trip of="the walk through the parts is right" depth="deep"}
+:::proof{#round-trip of="the walk through the parts" depth="deep"}
 Let $Z$ be the bag. A part $R_i$ sees only $Z \cap R_i$. Inside $R$ this gives $(Z \cap R_i)^+$, and the part can hold only its share of it, $(Z \cap R_i)^+ \cap R_i$.
 
 So $Z \cap R_i \to (Z \cap R_i)^+ \cap R_i$ is an arrow of $F_i$, and each step uses only arrows of the parts. In the other direction, every arrow of $F_i$ that could fire is covered by such a step. So the

@@ -58,7 +58,7 @@ You move `teacher, subject` into its own table. The copies are gone. Is anything
 
 BCNF removes every copy that a dependency can make. In some tables you pay for it with a rule that is hard to check. The lesson on decomposition shows when.
 
-:::proof{#two-attributes of="a table with two attributes is always in BCNF" depth="deep"}
+:::proof{#two-attributes of="BCNF for every table with two attributes" depth="deep"}
 Take $R(A, B)$. Only two non-trivial dependencies are possible: $A \to B$ and $B \to A$.
 
 - If $A \to B$ holds, then $A^+ = AB$, so $A$ is a superkey.
