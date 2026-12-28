@@ -3914,6 +3914,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "The block of L1 has 4 words, and the bus carries 4: one piece. Read in L2, write in L1: $20 + 2 = 22$ ns.\n\n- **Works when:** a level answers with as many words as the bus carries.\n- **Fails when:** someone moves the whole block of L2. L1 only takes its own 4 words, so 88 is wrong.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -3969,6 +3970,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Into L2 goes a block of L2: $16/4 = 4$ pieces, $4 \\times (200 + 20) = 880$. Then one piece into L1: 22. Together 902 ns.\n\n- **Works when:** each piece needs its own read in memory and its own write in L2.\n- **Fails when:** memory reads the whole block at once. Then 200 counts only once.",
       "optionAnalysis": [
         {
           "option": "A",

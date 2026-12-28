@@ -1944,6 +1944,7 @@
         "number": 0.05,
         "matchesKey": true
       },
+      "shortcut": "For 1000 instructions: 1400 accesses, 140 of them miss in L1 and reach L2. $7/140 = 0.05$.\n\n- **Works when:** the local miss rate is meant, as always without a hint.\n- **Fails when:** the global one is asked: $7/1400 = 0.005$.",
       "pitfalls": [
         "Dividing by instructions (7/1000 = 0.007) or by all memory accesses (7/1400 = 0.005) — those are not the L2 miss rate."
       ],

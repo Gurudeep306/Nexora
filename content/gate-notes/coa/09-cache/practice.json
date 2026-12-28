@@ -1301,5 +1301,197 @@
    "ex-max-penalty"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-09-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "An L1 cache takes 2 cycles and hits in 95% of the accesses. An L2 cache takes 8 cycles **more** and hits in 75% of the accesses that reach it. Memory takes 200 cycles more. What is the average access time in cycles?",
+  "answer": 4.9,
+  "solution": [
+   "A miss in L1 costs $8 + 0.25 \\times 200 = 58$ cycles on average.",
+   "$2 + 0.05 \\times 58 = 4.9$ cycles."
+  ],
+  "concept": "From the inside out: the average of L2 is the penalty of L1.",
+  "common_wrong": [
+   {
+    "answer": 52.4,
+    "why": "That takes the 25% of all accesses. Only 5% of them ever reach L2."
+   }
+  ],
+  "blocks": [
+   "trick-inside-out",
+   "ex-inside-out"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-09-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "75% of all memory accesses are instruction fetches, the rest are data accesses. The I-cache misses 2%, the D-cache 10%. Both take 1 ns. Both send their misses to one L2, which adds 10 ns and misses 20% of what it sees. Memory adds 100 ns. What is the average access time in ns?",
+  "answer": 2.2,
+  "solution": [
+   "Miss rate of the first level: $0.75 \\times 0.02 + 0.25 \\times 0.10 = 0.04$.",
+   "A miss there costs $10 + 0.2 \\times 100 = 30$ ns.",
+   "$1 + 0.04 \\times 30 = 2.2$ ns."
+  ],
+  "concept": "Mix the two miss rates first. The bracket is the same for both.",
+  "common_wrong": [
+   {
+    "answer": 2.8,
+    "why": "That takes the plain middle of 2% and 10%. Fetches are three times as many."
+   }
+  ],
+  "blocks": [
+   "trick-inside-out"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-09-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A program makes 1.6 memory accesses per instruction. L1 misses 5% of them. L2 has 6 misses per 1000 instructions. What is the local miss rate of L2 (up to 3 decimal places)?",
+  "answer": 0.075,
+  "solution": [
+   "For 1000 instructions: 1600 accesses.",
+   "$1600 \\times 0.05 = 80$ of them reach L2.",
+   "$6/80 = 0.075$."
+  ],
+  "concept": "Local miss rate: divide by what reaches the level.",
+  "common_wrong": [
+   {
+    "answer": 0.12,
+    "why": "That forgets the 1.6 accesses per instruction."
+   }
+  ],
+  "blocks": [
+   "trick-thousand",
+   "ex-local"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-09-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "For 1000 instructions, L1 has 30 misses. L2 misses 20% of the accesses that reach it. A look into L2 costs 12 cycles, and a trip to memory 150 cycles more. How many cycles does an instruction lose to misses on average?",
+  "answer": 1.26,
+  "solution": [
+   "All 30 misses ask L2: $30 \\times 12 = 360$ cycles.",
+   "$0.2 \\times 30 = 6$ go on to memory: $6 \\times 150 = 900$ cycles.",
+   "$(360 + 900)/1000 = 1.26$ cycles."
+  ],
+  "concept": "Every miss of L1 pays for L2. Only the misses of L2 pay for memory.",
+  "common_wrong": [
+   {
+    "answer": 1.188,
+    "why": "That charges the 12 cycles only to the 24 hits in L2. The 6 misses looked there as well."
+   }
+  ],
+  "blocks": [
+   "ex-stall"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-09-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Blocks have 8 words in L1 and 32 words in L2. The bus from memory to L2 carries 8 words, the bus from L2 to L1 carries 4. L1, L2 and memory take 2, 10 and 100 ns for one access. Each piece is read in one level and then written in the next, one piece after the other. An access misses in both caches. How many ns do the transfers take, first into L2 and then into L1?",
+  "answer": 464,
+  "solution": [
+   "Memory to L2: $32/8 = 4$ pieces, $4 \\times (100 + 10) = 440$ ns.",
+   "L2 to L1: $8/4 = 2$ pieces, $2 \\times (10 + 2) = 24$ ns.",
+   "$440 + 24 = 464$ ns."
+  ],
+  "concept": "Pieces × (read there + write here), once for each bus.",
+  "common_wrong": [
+   {
+    "answer": 134,
+    "why": "That brings only the 8 words that L1 needs. L2 takes its whole block."
+   },
+   {
+    "answer": 452,
+    "why": "The second move has two pieces, because its bus is only 4 words wide."
+   }
+  ],
+  "blocks": [
+   "trick-pieces",
+   "ex-both-ways"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-09-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "L2 is inclusive: it contains every block that is in L1. L1 is a write back cache, and L2 is larger than L1. Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A block that is not in L2 is not in L1 either."
+   },
+   {
+    "l": "B",
+    "t": "For every block in L1, L2 holds the same, newest contents."
+   },
+   {
+    "l": "C",
+    "t": "If L2 throws out a block that L1 holds, L1 must give it up too."
+   },
+   {
+    "l": "D",
+    "t": "Together, both can hold as many different blocks as L1 has lines plus L2 has lines."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A is the same rule read backwards: true.",
+   "B: after a write, only L1 has the new value. L2 is told later: false.",
+   "C: otherwise L1 would have a block that is not in L2: true.",
+   "D: the blocks of L1 are all in L2, so L2 alone sets the number: false."
+  ],
+  "concept": "Inclusion says which blocks are there, not whether their contents are new.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "This would need write through. With write back, the copy in L2 may be old."
+   }
+  ],
+  "blocks": [
+   "trick-there-or-new",
+   "ex-exclusive"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-09-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "L1 has 2 lines and L2 has 3 lines. In both, a block may stand in any line, and LRU chooses which block leaves. L2 only sees the accesses that miss in L1. L2 is inclusive: what it throws out, L1 drops as well. Both are empty. The program reads the blocks 1, 2, 1, 3, 1, 4, 1. How many of these reads go to memory?",
+  "answer": 5,
+  "solution": [
+   "1 and 2 come from memory. The next 1 hits in L1, and L2 does not see it.",
+   "3 comes from memory, and 1 hits in L1 again. In L2, block 1 is still the oldest.",
+   "4 comes from memory. L2 throws out 1, so L1 drops 1 too, although it was just used.",
+   "The last 1 comes from memory: 1, 2, 3, 4, 1 are 5 reads."
+  ],
+  "concept": "A block that is busy in L1 looks old to L2.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "That lets L1 keep block 1 after L2 has thrown it out."
+   }
+  ],
+  "blocks": [
+   "fig-two",
+   "ex-same-size"
+  ],
+  "source": "nexora"
  }
 ]

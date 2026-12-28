@@ -5642,7 +5642,7 @@
         "number": 4,
         "matchesKey": true
       },
-      "shortcut": "$\\text{AMAT} = 1 + 0.1\\,(10 + 0.2 \\times 100) = 4$ — write the penalties nested, innermost first.",
+      "shortcut": "Inside first: $10 + 0.2 \\times 100 = 30$. Then $1 + 0.1 \\times 30 = 4.0$ ns.\n\n- **Works when:** penalties are given, so each time comes on top.\n- **Fails when:** the numbers are whole times of an access. Then weigh them by their shares.",
       "pitfalls": [
         "Using the global L2 miss rate as $0.2$ without multiplying by the L1 miss rate $0.1$ (the memory penalty applies to only $0.1 \\times 0.2 = 2\\%$ of accesses).",
         "Weighting the L1 time by the hit rate only ($0.9 \\times 1$): the L1 lookup is paid on every access in the hierarchical model."

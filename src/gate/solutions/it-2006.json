@@ -2570,6 +2570,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "One way of each cache: 4 K, 2 K and 16 K words, so 12, 11 and 14 bits below the tag. Tags: 18, 19 and 16 bits. Only option A has these.\n\n- **Works when:** the address counts words, as the sizes do.\n- **Fails when:** the address counts bytes. Then the bits of the byte in a word come off as well.",
       "optionAnalysis": [
         {
           "option": "A",

@@ -175,14 +175,15 @@ fig("places", "levels", "Drawer, cellar, shop", "Nobody goes to the shop without
 fig("levels", "levels", "What falls through two levels", "Change a miss rate and watch the last bar.", True, many=1000, m1=10, m2=20, t1=1, t2=10, t3=100)
 fig("ex-levels", "levels", "Two levels and memory", None, many=1000, m1=5, m2=40, t1=2, t2=12, t3=150)
 fig("ex-one-gone", "levels", "Without the second level", None, many=1000, m1=5, m2=100, t1=2, t2=0, t3=150)
+fig("ex-served", "levels", "The same machine with added times", None, many=1000, m1=10, m2=20, t1=2, t2=10, t3=100)
 fig("mpki", "levels", "Out of 1000 instructions", "Accesses are more than instructions.", True, many=1000, per=1.5, m1=10, m2=20, t1=1, t2=10, t3=100, time=False)
-fig("ex-mpki", "levels", "From misses back to a rate", None, many=1000, per=1.25, m1=8, m2=15, t1=1, t2=10, t3=100, time=False)
+fig("ex-mpki", "levels", "How many trips to memory?", None, many=1000, per=1.25, m1=8, m2=15, t1=1, t2=10, t3=100, time=False)
 fig("ex-global", "levels", "Two rates for one cache", None, many=1000, per=1.2, m1=25, m2=10, t1=1, t2=10, t3=100, time=False)
 fig("pieces", "pieces", "A block moves in pieces", "Give the bus more words at once.", True, b1=4, b2=8, w1=4, w2=2, t1=1, t2=10, t3=80, widths=[1, 2, 4, 8])
 fig("ex-up", "pieces", "From L2 to L1 only", None, b1=8, b2=16, w1=4, w2=4, t1=2, t2=15, t3=100, at="L2")
 fig("ex-both-ways", "pieces", "From memory to L1", None, b1=4, b2=16, w1=4, w2=8, t1=1, t2=12, t3=120)
 fig("two", "two", "What must L1 do when a block leaves L2?", "Let L1 keep its block, and watch the red place.", True, tries=["1, 2, 1, 3, 1, 4, 1, 5, 1", "1, 2, 3, 4, 5, 6, 1"], l1={"sets": 1, "ways": 2}, l2={"sets": 1, "ways": 4})
-fig("ex-same-size", "two", "L2 as small as L1", None, tries=["1, 2, 3, 1", "1, 2, 1, 3, 1"], l1={"sets": 1, "ways": 2}, l2={"sets": 1, "ways": 2}, inclusive=False)
+fig("ex-same-size", "two", "L2 as small as L1", None, tries=["1, 2, 1, 3", "1, 2, 3, 1"], l1={"sets": 1, "ways": 2}, l2={"sets": 1, "ways": 2}, inclusive=False)
 fig("ex-fewer-ways", "two", "Large L2, but one place", None, tries=["0, 4, 0, 4"], l1={"sets": 1, "ways": 2}, l2={"sets": 4, "ways": 1}, inclusive=True)
 
 ID = "coa-09-"

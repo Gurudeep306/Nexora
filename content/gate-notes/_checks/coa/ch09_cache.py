@@ -590,6 +590,99 @@ answer("nx-coa-09-08-q04", round(needed(average(.92, 3, 50), 5, 50), 9))
 _now = average(.95, 2, 80)
 answer("nx-coa-09-08-q05", max({"A": _now - average(.95, 1, 80), "B": _now - average(.975, 2, 80), "C": _now - average(.95, 2, 60), "D": _now - average(.96, 2, 80)}.items(), key=lambda x: x[1])[0])
 
+# ================================================================ 9 two levels
+def levels(m1, m2, t1, t2, t3):
+    """Average time from local miss rates and times that are added on the way."""
+    return t1 + m1 * (t2 + m2 * t3)
+
+
+def served(h1, h2, t1, t2, t3):
+    """The same from whole times of accesses that end at each level."""
+    return h1 * t1 + (1 - h1) * h2 * t2 + (1 - h1) * (1 - h2) * t3
+
+
+def move(block, bus, there, here):
+    return -(-block // bus) * (there + here)
+
+
+assert isclose(levels(.2, .25, 1, 5, 40), 4) and .2 * .25 == .05
+assert isclose(10 + .2 * 100, 30) and isclose(levels(.1, .2, 1, 10, 100), 4)
+assert isclose(levels(.05, .4, 2, 12, 150), 5.6) and isclose(2 + .05 * 150, 9.5)
+assert isclose(served(.9, .8, 2, 12, 112), 5) and isclose(levels(.1, .2, 2, 10, 100), 5)
+
+
+@proves("trick-inside-out", "ex-levels", "ex-one-gone", "ex-served", "it-2004-it-12", "cse-2017-2-cs-29", "cse-2017-2-cs-45", "cse-2025-1-cs-43", "cse-2025-2-cs-45")
+def inside_out():
+    """The bracket is the penalty of L1; whole times weighed by their shares give the same average."""
+    for m1, m2, t1, t2, t3 in product((.05, .2), (.1, .5), (1, 2), (8, 12), (100, 150)):
+        assert isclose(levels(m1, m2, t1, t2, t3), served(1 - m1, 1 - m2, t1, t1 + t2, t1 + t2 + t3))
+    # "ignoring the search time": each access costs only the level where it ends
+    pick("it-2004-it-12", {k: v == f"{served(.8, .9, 1, 10, 500):.1f} ns" for k, v in options("it-2004-it-12").items()})
+    assert isclose(levels(.2, .1, 1, 10, 500), 13)
+    m2 = (-16 + (16 ** 2 + 4 * 36) ** .5) / 72
+    assert isclose(levels(2 * m2, m2, 1, 8, 18), 2)
+    pick("cse-2017-2-cs-29", {k: v == f"{2 * m2:.3f} and {m2:.3f}" for k, v in options("cse-2017-2-cs-29").items()})
+    assert isclose(levels(.111, .056, 1, 8, 18), 2, abs_tol=.002)
+    bracket = 8 + .1 * 90
+    assert isclose(bracket, 17) and isclose(.6 * .2 + .4 * .1, .16)
+    key("cse-2017-2-cs-45", round(2 + .16 * bracket, 2))
+    assert isclose(served(.95, .85, 10, 20, 200), 11.85) and BANK["cse-2025-1-cs-43"]["answer"] == "11.83 to 11.87"
+    assert isclose(levels(.1, .2, 1, 10, 100), 4) and BANK["cse-2025-2-cs-45"]["answer"] == "4.0 to 4.0"
+
+
+@proves("trick-thousand", "ex-mpki", "ex-global", "ex-stall", "cse-2017-1-cs-25")
+def per_thousand():
+    """Counts for 1000 instructions: accesses, misses of L1, misses of L2."""
+    key("cse-2017-1-cs-25", round(7 / (1000 * 1.4 * .1), 2))
+    assert isclose(30 / (1500 * .1), .2) and isclose(30 / 1500, .02)
+    assert isclose(1250 * .08, 100) and isclose(100 * .15, 15)
+    assert isclose(1200 * .25, 300) and isclose(30 / 1200, .025) and isclose(.25 * .1, .025)
+    assert (40 * 10 + 5 * 200) / 1000 == 1.4
+
+
+@proves("trick-pieces", "ex-up", "ex-both-ways", "ex-three-tags", "it-2006-cs-43", "cse-2010-cs-48", "cse-2010-cs-49")
+def pieces():
+    """The block of the level that receives, in pieces of the bus; tags are cut for each cache."""
+    up, down = move(4, 4, 20, 2), move(16, 4, 200, 20)
+    pick("cse-2010-cs-48", {k: v == f"{up} nanoseconds" for k, v in options("cse-2010-cs-48").items()})
+    pick("cse-2010-cs-49", {k: v == f"{down + up} nanoseconds" for k, v in options("cse-2010-cs-49").items()})
+    assert down == 880 and move(8, 2, 80, 10) == 360 and move(4, 4, 10, 1) == 11
+    assert move(8, 4, 15, 2) == 34 and move(16, 8, 120, 12) == 264 and move(4, 4, 12, 1) == 13
+
+    def tags(bits, words, block, k):  # lines, tag bits; addresses count words
+        return words // block, fields(bits, words, block, k)[0]
+    assert tags(26, 2 * K, 4, 1) == (512, 15) and tags(26, 32 * K, 8, 4) == (4 * K, 13)
+    got = [tags(30, 4 * K, 4, 1), tags(30, 4 * K, 4, 2), tags(30, 64 * K, 16, 4)]
+    want = ", ".join(f"{a // K}K x {b}-bit" for a, b in got)
+    pick("it-2006-cs-43", {k: v == want for k, v in options("it-2006-cs-43").items()})
+
+
+@proves("trick-there-or-new", "ex-same-size", "ex-fewer-ways", "ex-exclusive", "cse-2008-cs-35", "cse-2021-2-cs-27")
+def inclusion():
+    """Inclusion holds in every run if L1 drops what L2 drops, with fewer ways too; without that it breaks."""
+    def holds(seq, l1, l2, tell):
+        return all(set(a) <= set(b) for _, a, b, _ in two(seq, l1, l2, tell))
+    seqs = list(product(range(5), repeat=5))
+    assert all(holds(s, (1, 2), (4, 1), True) for s in seqs)
+    assert not holds([1, 2, 1, 3, 1, 4, 1, 5, 1], (1, 2), (1, 4), False)  # larger is not enough
+    assert not holds([1, 2, 1, 3], (1, 2), (1, 2), False)
+    assert [x[0] for x in two([0, 4, 0, 4], (1, 2), (4, 1), True)] == ["memory"] * 4
+    pick("cse-2008-cs-35", {k: v == "IV only" for k, v in options("cse-2008-cs-35").items()})
+    s1, s2 = True, False  # write through leaves no dirty line; "must" names a habit, and the pairs are swapped
+    pick("cse-2021-2-cs-27", {"A": s1 and not s2, "B": s2 and not s1, "C": s1 and s2, "D": not s1 and not s2})
+    assert 64 + 512 == 576
+
+
+answer("nx-coa-09-09-q01", round(levels(.05, .25, 2, 8, 200), 9))
+answer("nx-coa-09-09-q02", round(levels(.75 * .02 + .25 * .1, .2, 1, 10, 100), 9))
+answer("nx-coa-09-09-q03", round(6 / (1600 * .05), 9))
+answer("nx-coa-09-09-q04", round((30 * 12 + 30 * .2 * 150) / 1000, 9))
+answer("nx-coa-09-09-q05", move(32, 8, 100, 10) + move(8, 4, 10, 2))
+_run = [x[0] for x in two([1, 2, 1, 3, 1, 4, 1], (1, 2), (1, 3), True)]
+answer("nx-coa-09-09-q07", _run.count("memory"))
+assert [x[0] for x in two([1, 2, 1, 3, 1, 4, 1], (1, 2), (1, 3), False)].count("memory") == 4
+answer("nx-coa-09-09-q06", choices(A=True, B=False, C=True, D=False))
+
 # ================================================================ the end
 all_answered("nx-coa-09-")
 finish("09-cache")

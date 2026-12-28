@@ -6030,7 +6030,7 @@
         "number": 11.85,
         "matchesKey": true
       },
-      "shortcut": "Extra time per level: L2 adds $20-10 = 10$ ns, memory adds $200-20 = 180$ ns. AMAT $= 10 + 0.05(10) + 0.0075(180) = 10 + 0.5 + 1.35 = 11.85$ ns.",
+      "shortcut": "“Including the miss penalty” means whole times. L2 is 10 ns more than L1, memory 180 more than L2: $10 + 0.05 \\times 10 + 0.0075 \\times 180 = 11.85$ ns.\n\n- **Works when:** the times in the figure already contain the way there.\n- **Fails when:** they are times of one level alone. Then it is $10 + 0.05 \\times (20 + 0.15 \\times 200) = 12.5$.",
       "pitfalls": [
         "Treating 20 ns and 200 ns as the access time of that level alone and adding them on top: $10 + 0.05(20 + 0.15\\times 200) = 12.5$ ns, which double-counts the L1/L2 lookups.",
         "Using $0.15$ (instead of $0.05\\times 0.15 = 0.0075$) as the probability of going to main memory — the L2 hit rate is a *local* rate among L1 misses.",

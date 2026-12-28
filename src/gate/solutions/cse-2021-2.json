@@ -2452,6 +2452,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "A write through L1 has no dirty lines, so nothing is written back: $S_1$ is true. $S_2$ says “must” for a mere habit, and has the usual pairs the wrong way round: false.\n\n- **Works when:** a statement says “must” about write policies: look for one machine that does it differently.\n- **Fails when:** the statement only says “usually”.",
       "optionAnalysis": [
         {
           "option": "A",

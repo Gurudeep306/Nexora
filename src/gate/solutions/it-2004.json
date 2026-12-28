@@ -727,6 +727,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "“Ignoring the search time” means: count only the level where the access ends. $0.8 \\times 1 + 0.2 \\times 0.9 \\times 10 + 0.02 \\times 500 = 0.8 + 1.8 + 10 = 12.6$ ns.\n\n- **Works when:** the times of the levels above are left out, as said here.\n- **Fails when:** each level is searched first and its time adds up. Then it is $1 + 0.2 \\times (10 + 0.1 \\times 500) = 13$, option A.",
       "optionAnalysis": [
         {
           "option": "A",

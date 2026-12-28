@@ -2116,6 +2116,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Inclusion asks which blocks are **there**. I and II are about when copies become new, so both are out. That already leaves only A.\n\n- **Works when:** the options can be cut down with one statement.\n- **Fails when:** “sufficient” is asked. IV alone is not: L1 must also drop what L2 drops.",
       "optionAnalysis": [
         {
           "option": "A",
