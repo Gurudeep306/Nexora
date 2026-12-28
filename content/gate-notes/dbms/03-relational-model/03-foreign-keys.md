@@ -93,20 +93,20 @@ Do not learn the answer by heart. Ask one thing for each operation: does it make
 ::::example{#ex-library-ops level="medium" title="Four changes in a library" depth="quick"}
 loan.copy_no is a foreign key to copy. Say for each change whether it can break the constraint: a new copy, a new loan, deleting a loan, deleting a copy.
 
-:::step{why="New copy: nothing points at it yet."}
-safe
+:::step{why="Nothing points at it yet."}
+A new copy is safe.
 :::
 
-:::step{why="New loan: its copy_no may not exist."}
-can break
+:::step{why="Its copy_no may not exist."}
+A new loan can break the constraint.
 :::
 
-:::step{why="Deleting a loan takes a thread away."}
-safe
+:::step{why="It only takes a thread away."}
+Deleting a loan is safe.
 :::
 
-:::step{why="Deleting a copy: a loan may point at it."}
-can break
+:::step{why="A loan may still point at it."}
+Deleting a copy can break the constraint.
 :::
 
 :::answer
@@ -127,16 +127,16 @@ Only two things are dangerous: a **new thread** (insert or change in the referen
 ::::example{#ex-shelf view="row" level="easy" title="A book and its shelf" adds="NULL is a legal value" depth="quick"}
 book.sno points at shelf. S1 and S2 exist, and no book stands on S2. Which are allowed: book 4 on S7, book 4 on no shelf, removing S2?
 
-:::step{why="S7 is not there."}
-refused
+:::step{why="There is no shelf S7."}
+Book 4 on S7 is refused.
 :::
 
 :::step{why="NULL points nowhere."}
-allowed
+Book 4 on no shelf is allowed.
 :::
 
-:::step{why="Nobody points at S2."}
-allowed
+:::step{why="No book points at it."}
+Removing S2 is allowed.
 :::
 
 :::answer
@@ -150,16 +150,16 @@ allowed
 ::::example{#ex-rekey view="row" level="medium" title="Four updates" adds="an unused key may change" depth="quick"}
 Books 1 and 2 are on S1, book 3 is on no shelf. Which succeed: book 1 to S2, book 1 to S9, shelf S2 becomes S9, shelf S1 becomes S9?
 
-:::step{why="The new value S2 is there, S9 is not."}
-yes, no
+:::step{why="S2 is there, S9 is not."}
+Book 1 may go to S2, but not to S9.
 :::
 
-:::step{why="Nobody points at S2, so its key may change."}
-yes
+:::step{why="Nobody points at S2."}
+S2 may become S9.
 :::
 
-:::step{why="Two books point at S1."}
-no, if nothing else is declared
+:::step{why="Two books point at S1, and no action is declared."}
+S1 may not become S9.
 :::
 
 :::answer
@@ -173,20 +173,20 @@ no, if nothing else is declared
 ::::example{#ex-load-order view="row" level="gate" title="In which order?" adds="posts before threads" depth="quick"}
 enrolled points at student and at course. student points at department. course points at teacher, and teacher at department. In how many orders can the five empty tables be filled, one whole table after another?
 
-:::step{why="department has no foreign key."}
-first
+:::step{why="It has no foreign key."}
+department is filled first.
 :::
 
-:::step{why="student needs only department; teacher before course"}
-student is free among them
+:::step{why="course points at teacher."}
+teacher is filled before course.
 :::
 
-:::step{why="enrolled needs student and course."}
-last
+:::step{why="It needs student and course."}
+enrolled is filled last.
 :::
 
-:::step{why="Between them: teacher, course in this order, and student in any of 3 places"}
-3
+:::step{why="student needs only department: before teacher, between the two, or after course."}
+student has 3 places.
 :::
 
 :::answer
@@ -225,12 +225,12 @@ $$\Pi_B(r_1) \subseteq \Pi_C(r_2) \quad\Longleftrightarrow\quad \Pi_B(r_1) - \Pi
 ::::example{#ex-how-many-values level="medium" title="Count the possible values" depth="quick"}
 r1 has 8 tuples and a foreign key B to C of r2, which has 5 tuples. There is no NULL. How many different values can B have at least and at most?
 
-:::step{why="r1 is not empty and has no NULL."}
-at least 1
+:::step{why="r1 is not empty, and B has no NULL."}
+B has at least 1 value.
 :::
 
 :::step{why="All values lie among 5 keys."}
-at most 5
+B has at most 5 values.
 :::
 
 :::answer
@@ -251,12 +251,12 @@ Write the side that **points** first. Pointer minus target = nothing.
 ::::example{#ex-with-null view="row" level="easy" title="An empty foreign key" adds="NULL is not a value that dangles" depth="quick"}
 book.sno has S1, S1, NULL, and shelf has S1 and S2. Is the state legal? Which shelves are used by no book?
 
-:::step{why="Every value that is there meets a shelf."}
-legal
+:::step{why="Both values S1 meet a shelf, and NULL points nowhere."}
+The state is legal.
 :::
 
-:::step{why="{S1, S2} without {S1}"}
-{S2}
+:::step{why="Take the used shelves away from all shelves."}
+{S1, S2} − {S1} = {S2}
 :::
 
 :::answer
@@ -270,11 +270,11 @@ legal
 ::::example{#ex-chain view="row" level="medium" title="Two foreign keys in a row" adds="being a subset passes on" depth="quick"}
 A.x is a foreign key to B.x, and B.x is a foreign key to C.x. No NULLs. Is $\Pi_x(A) - \Pi_x(C)$ always empty?
 
-:::step{why="Values of A lie in B."}
+:::step{why="A.x is a foreign key to B.x."}
 $\Pi_x(A) \subseteq \Pi_x(B)$
 :::
 
-:::step{why="Values of B lie in C."}
+:::step{why="B.x is a foreign key to C.x."}
 $\Pi_x(B) \subseteq \Pi_x(C)$
 :::
 
@@ -289,12 +289,12 @@ $\Pi_x(B) \subseteq \Pi_x(C)$
 ::::example{#ex-join-size view="row" level="gate" title="How many rows after matching?" adds="each pointer meets exactly one row" depth="quick"}
 r1 has 100 tuples and the foreign key B, without NULL, to the primary key C of r2, which has 20 tuples. Each tuple of r1 is put beside every tuple of r2 with C = B. How many rows come out?
 
-:::step{why="A tuple of r1 finds at least one partner."}
-the foreign key
+:::step{why="B is a foreign key without NULL."}
+A tuple of r1 finds at least one partner.
 :::
 
-:::step{why="It finds at most one."}
-C is a key
+:::step{why="C is a key."}
+It finds at most one partner.
 :::
 
 :::answer
@@ -327,16 +327,16 @@ Exactly **100.** The 20 does not matter. This is the size of a join along a fore
 ::::example{#ex-count-keys level="medium" title="Count the foreign keys" depth="quick"}
 flight(fno, from_city, to_city, plane_id, next_fno). Cities, planes and flights have tables. How many foreign keys does flight have, and to how many relations?
 
-:::step{why="from_city and to_city"}
-2, to city
+:::step{why="from_city and to_city are cities."}
+2 foreign keys to city
 :::
 
-:::step{why="plane_id"}
-1, to plane
+:::step{why="plane_id names a plane."}
+1 foreign key to plane
 :::
 
-:::step{why="next_fno"}
-1, to flight itself
+:::step{why="next_fno names another flight."}
+1 foreign key to flight itself
 :::
 
 :::answer
@@ -357,12 +357,12 @@ Test each claim on `teacher(teacher_id, dept_id, head_id)`: it has two foreign k
 ::::example{#ex-match view="row" level="easy" title="Two arrows to one table" adds="names may differ" depth="quick"}
 match(mno, home, guest) stores two teams of the table team(tid, city). How many foreign keys are there?
 
-:::step{why="home points at tid."}
-1
+:::step{why="It must be a team that exists."}
+home points at tid: 1.
 :::
 
-:::step{why="guest points at tid."}
-1
+:::step{why="So must the guests."}
+guest points at tid: 2.
 :::
 
 :::answer
@@ -376,16 +376,16 @@ match(mno, home, guest) stores two teams of the table team(tid, city). How many 
 ::::example{#ex-first-boss view="row" level="medium" title="The very first employee" adds="a self reference needs a start" depth="quick"}
 emp(eno, boss) with boss a foreign key to eno. The table is empty. Which single row can be inserted first: (1, 2), (1, 1), (1, NULL)?
 
-:::step{why="2 is not there."}
-refused
+:::step{why="There is no employee 2."}
+(1, 2) is refused.
 :::
 
-:::step{why="1 is there once this row is in."}
-allowed
+:::step{why="Employee 1 is there once this row is in."}
+(1, 1) is allowed.
 :::
 
-:::step{why="NULL"}
-allowed
+:::step{why="NULL points nowhere."}
+(1, NULL) is allowed.
 :::
 
 :::answer
@@ -396,12 +396,12 @@ allowed
 ::::example{#ex-room-pair view="row" level="gate" title="A foreign key of two attributes" adds="both values must be in one row" depth="quick"}
 The key of room is (hostel, room). It holds (Ganga, 101) and (Yamuna, 101). May a student have (Yamuna, 101), and may one have (Ganga, 102)?
 
-:::step{why="(Yamuna, 101) is one row."}
-allowed
+:::step{why="Both values stand in one row of room."}
+(Yamuna, 101) is allowed.
 :::
 
-:::step{why="No single row holds (Ganga, 102)."}
-refused
+:::step{why="No single row holds both values."}
+(Ganga, 102) is refused.
 :::
 
 :::answer

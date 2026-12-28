@@ -91,16 +91,16 @@ No meaning is needed, only your eyes. You look for two rows that agree in the co
 ::::example{#ex-five-rows level="medium" title="All keys of a small instance" depth="quick"}
 R(A, B, C) has the rows (1, x, 5), (2, x, 6), (3, y, 5). Which sets are candidate keys of this instance?
 
-:::step{why="One attribute: A differs everywhere. B repeats x, C repeats 5."}
-**A**
+:::step{why="A differs everywhere. B repeats x, and C repeats 5."}
+Of the single attributes only **A** is a key.
 :::
 
-:::step{why="Two attributes without A: B, C gives (x, 5), (x, 6), (y, 5)."}
-**BC**
+:::step{why="The pairs are (x, 5), (x, 6), (y, 5): all different."}
+**BC** is a key.
 :::
 
-:::step{why="Sets with A and more have a spare part."}
-no more
+:::step{why="A is a key alone, so any set with A and more has a spare part."}
+There are no other candidate keys.
 :::
 
 :::answer
@@ -130,15 +130,15 @@ For attributes given in words, find a story in which two **different** rows shar
 A timetable says who teaches in which room at which hour. No room is used twice in one hour. Which set is a key: {room}, {room, hour}, {room, hour, teacher}?
 
 :::step{why="A room is used many times a day."}
-{room}: no
+{room} is no key.
 :::
 
-:::step{why="A room at one hour"}
-{room, hour}: yes, by the rule
+:::step{why="No room is used twice in one hour."}
+{room, hour} is a key.
 :::
 
-:::step{why="With the teacher"}
-a superkey with a spare part
+:::step{why="The teacher can be left out."}
+{room, hour, teacher} is only a superkey.
 :::
 
 :::answer
@@ -152,20 +152,20 @@ a superkey with a spare part
 ::::example{#ex-by-hand view="row" level="medium" title="Four attributes, five rows" adds="start with single columns, then pairs" depth="quick"}
 Rows of R(A, B, C, D): (1, a, p, 7), (2, a, q, 7), (3, b, p, 8), (4, b, q, 8), (5, a, r, 8). Find all candidate keys of this instance.
 
-:::step{why="Single: only A never repeats."}
-**A**
+:::step{why="B, C and D repeat values."}
+Of the single attributes only **A** is a key.
 :::
 
-:::step{why="BC: ap, aq, bp, bq, ar"}
-all differ: **BC**
+:::step{why="The pairs are ap, aq, bp, bq, ar: all different."}
+**BC** is a key.
 :::
 
-:::step{why="CD: p7, q7, p8, q8, r8"}
-all differ: **CD**
+:::step{why="The pairs are p7, q7, p8, q8, r8: all different."}
+**CD** is a key.
 :::
 
-:::step{why="BD: a7 stands twice."}
-no
+:::step{why="a7 stands twice."}
+BD is no key.
 :::
 
 :::answer
@@ -179,12 +179,12 @@ no
 ::::example{#ex-supersets view="row" level="gate" title="How many superkeys?" adds="each other attribute may join or not" depth="quick"}
 R(K, X, Y) has the only candidate key K. How many superkeys does R have?
 
-:::step{why="K must be in."}
-1 way
+:::step{why="Without K nothing tells the rows apart."}
+K must be in: 1 way.
 :::
 
-:::step{why="X in or out, Y in or out"}
-$2 \cdot 2$
+:::step{why="X may be in or out, and so may Y."}
+$2 \cdot 2 = 4$ ways
 :::
 
 :::answer
@@ -225,12 +225,12 @@ But you were asked about the table for the next ten years, not about ten rows. W
 ::::example{#ex-phone-story level="easy" title="What do the rows say?" depth="quick"}
 In 200 rows of customer(cid, name, phone) no phone repeats, but one name does. What is certain about phone and name?
 
-:::step{why="A name repeats in a legal state."}
-name is no key, certain
+:::step{why="It repeats in a legal state."}
+name is no key: this is certain.
 :::
 
-:::step{why="No phone repeats so far."}
-phone may be a key or not
+:::step{why="No phone repeats so far, but one may tomorrow."}
+phone may be a key or not.
 :::
 
 :::answer
@@ -252,11 +252,11 @@ phone may be a key or not
 Three customers have three different phones. A fourth one comes and gives the phone of the family, which is there already. Was phone a key before?
 
 :::step{why="The new row breaks no rule of the shop."}
-the state is legal
+The new state is legal.
 :::
 
-:::step{why="Two rows agree in phone."}
-refuted
+:::step{why="Two rows now have the same phone."}
+phone is refuted as a key.
 :::
 
 :::answer
@@ -271,11 +271,11 @@ refuted
 R(A, B, C) has the single row (1, x, 5). Which sets are superkeys of this instance?
 
 :::step{why="Two rows are needed for a clash."}
-none can clash
+With one row nothing can clash.
 :::
 
-:::step{why="Any set of attributes passes the test."}
-all of them
+:::step{why="The test only fails when two rows agree."}
+Any set of attributes passes it.
 :::
 
 :::answer
@@ -289,16 +289,16 @@ all of them
 ::::example{#ex-what-is-certain view="row" level="gate" title="Which claim is certain?" adds="refuting goes down to subsets" depth="quick"}
 In an instance two rows are (1, 4, 6, 2) and (1, 4, 7, 3) for (A, B, C, D). Which is certain for the schema: AB is no key, A is no key, ABC is a key?
 
-:::step{why="The two rows agree in A and B."}
-AB is no superkey
+:::step{why="The two rows agree in A and in B."}
+AB is no superkey.
 :::
 
 :::step{why="So they agree in A as well."}
-A is no superkey
+A is no superkey.
 :::
 
-:::step{why="They differ in C."}
-nothing is shown about ABC
+:::step{why="They differ in C, and that proves nothing."}
+About ABC nothing is known.
 :::
 
 :::answer
