@@ -1,0 +1,449 @@
+[
+ {
+  "id": "nx-coa-16-01-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Why does a memory chip copy a whole row into latches before it gives out one byte?",
+  "options": [
+   {
+    "l": "A",
+    "t": "To encrypt it"
+   },
+   {
+    "l": "B",
+    "t": "The cells are too weak to drive the long wires themselves"
+   },
+   {
+    "l": "C",
+    "t": "Because programs always want the whole row"
+   },
+   {
+    "l": "D",
+    "t": "So that the charge is no longer needed"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "A cell holds a tiny charge. Latches make a strong signal of it.",
+   "From the latches any part of the row can be read quickly."
+  ],
+  "concept": "Weak cells, strong latches.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Often only 64 bytes of the row are used."
+   }
+  ],
+  "blocks": [
+   "why"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-16-01-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "No row is open in a bank. Opening, reading and closing take 20 ns each. The reads want rows 1, 2, 2, 1. How many **nanoseconds** does it take?",
+  "answer": 180,
+  "solution": [
+   "Row 1: open, read = 40 ns.",
+   "Row 2: close, open, read, read = 80 ns.",
+   "Row 1: close, open, read = 60 ns. Together 40 + 80 + 60 = 180 ns."
+  ],
+  "concept": "Count: 4 reads, 3 openings, 2 closings.",
+  "common_wrong": [
+   {
+    "answer": "160",
+    "why": "That forgets one closing."
+   }
+  ],
+  "blocks": [
+   "ex-rows"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-16-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The same bank and times. Six reads want rows 4, 9, 4, 9, 4, 9. The controller may change the order. How many **nanoseconds** can it save?",
+  "answer": 160,
+  "solution": [
+   "As they come: 6 reads, 6 openings, 5 closings = 17 × 20 = 340 ns.",
+   "As 4, 4, 4, 9, 9, 9: 6 reads, 2 openings, 1 closing = 9 × 20 = 180 ns.",
+   "340 − 180 = 160 ns."
+  ],
+  "concept": "Reads of one row belong together.",
+  "common_wrong": [
+   {
+    "answer": "180",
+    "why": "That is the time that is left, not what is saved."
+   }
+  ],
+  "blocks": [
+   "ex-rows"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-16-01-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "What would happen to a memory chip without refresh?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It would get faster and keep its data"
+   },
+   {
+    "l": "B",
+    "t": "Its bits would fade within a short time"
+   },
+   {
+    "l": "C",
+    "t": "Only its row buffer would be lost"
+   },
+   {
+    "l": "D",
+    "t": "It would only forget when switched off"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The charge leaks through a transistor that never closes quite.",
+   "When less than half is left, a 1 is read as 0."
+  ],
+  "concept": "Dynamic means: it has to be done again and again.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "It forgets then too, but the leak does not wait for that."
+   }
+  ],
+  "blocks": [
+   "fig-refresh"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-16-01-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A stack of memory has 1,024 data wires with 6.4 billion bits a second on each. How many **GB/s** is that? (Round to a whole number.)",
+  "answer": 819,
+  "solution": [
+   "1,024 × 6.4 = 6,553.6 billion bits a second.",
+   "/ 8 = 819.2 GB/s."
+  ],
+  "concept": "Wires × speed / 8.",
+  "common_wrong": [
+   {
+    "answer": "6554",
+    "why": "Those are gigabits. Eight bits are a byte."
+   }
+  ],
+  "blocks": [
+   "ex-wide"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-16-02-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A program takes a number from the main memory and adds 1 to it. What needs most of the energy?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The addition"
+   },
+   {
+    "l": "B",
+    "t": "Fetching the number"
+   },
+   {
+    "l": "C",
+    "t": "Both the same"
+   },
+   {
+    "l": "D",
+    "t": "Writing down the result in a register"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Adding: about 0.1 pJ. Fetching: about 640 pJ."
+  ],
+  "concept": "Moving costs more than working.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "It is thousands of times less."
+   }
+  ],
+  "blocks": [
+   "why"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-16-02-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A read from the cache costs 5 pJ and an addition 0.1 pJ. How many additions cost as much as **three** reads from the cache?",
+  "answer": 150,
+  "solution": [
+   "3 × 5 = 15 pJ.",
+   "15 / 0.1 = 150."
+  ],
+  "concept": "Divide the energies.",
+  "common_wrong": [
+   {
+    "answer": "50",
+    "why": "That is one read."
+   }
+  ],
+  "blocks": [
+   "terms"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-16-02-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A matrix of 64 × 64 numbers lies in memory row by row. A line holds 8 numbers, the cache 8 lines. It is added up row by row. How many lines are fetched?",
+  "answer": 512,
+  "solution": [
+   "64 × 64 = 4,096 numbers.",
+   "Each line comes once and serves 8 of them: 4,096 / 8 = 512."
+  ],
+  "concept": "All neighbours of a line are used while it is there.",
+  "common_wrong": [
+   {
+    "answer": "4096",
+    "why": "That is the walk down the columns."
+   }
+  ],
+  "blocks": [
+   "ex-walk"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-16-02-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The same matrix is added up column by column. How many **times** as many lines are fetched as row by row?",
+  "answer": 8,
+  "solution": [
+   "Down a column, 64 different lines are needed, but only 8 fit.",
+   "So each of the 4,096 numbers brings its line again: 4,096 lines.",
+   "4,096 / 512 = 8."
+  ],
+  "concept": "One number used of eight that came.",
+  "common_wrong": [
+   {
+    "answer": "1",
+    "why": "That would be so if all 64 lines of a column fitted into the cache."
+   }
+  ],
+  "blocks": [
+   "ex-walk"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-16-02-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A program multiplies large matrices and is slow, because it waits for memory. What helps most?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Fewer additions"
+   },
+   {
+    "l": "B",
+    "t": "Working in tiles that fit into the cache"
+   },
+   {
+    "l": "C",
+    "t": "A larger hard disk"
+   },
+   {
+    "l": "D",
+    "t": "Numbering the rows from 1"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "In a tile, every line that was fetched is used many times before it is thrown out.",
+   "The number of products stays the same."
+  ],
+  "concept": "The same work, fewer journeys.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The additions are not what it waits for."
+   }
+  ],
+  "blocks": [
+   "picture"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-16-03-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A file is changed. Why does an SSD not write the new version over the old one?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The old one must be kept for ever"
+   },
+   {
+    "l": "B",
+    "t": "A written page can only be written again after its whole block was erased"
+   },
+   {
+    "l": "C",
+    "t": "The new version would be too large"
+   },
+   {
+    "l": "D",
+    "t": "The computer forbids it"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Erasing works only on a block with hundreds of pages, and it takes milliseconds.",
+   "A fresh page is ready at once."
+  ],
+  "concept": "Write elsewhere, clean up later.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "It is only useless, and goes when the block is cleaned."
+   }
+  ],
+  "blocks": [
+   "why"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-16-03-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many amounts of charge must be told apart for 5 bits in one cell?",
+  "answer": 32,
+  "solution": [
+   "Each bit doubles the number of amounts.",
+   "2⁵ = 32."
+  ],
+  "concept": "2 to the power of the bits.",
+  "common_wrong": [
+   {
+    "answer": "10",
+    "why": "It doubles with each bit, it does not grow by two."
+   }
+  ],
+  "blocks": [
+   "fig-cell"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-16-03-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A block has 64 pages, and 16 of them are still needed. To win its room, the controller moves these 16 and erases the block. How many pages are written in all for each page of **new** data that then fits? (Two decimals.)",
+  "answer": 1.33,
+  "solution": [
+   "After the move and the erasure, 64 − 16 = 48 pages are won.",
+   "48 new pages cost 48 + 16 = 64 written pages.",
+   "64 / 48 = 1.33."
+  ],
+  "concept": "Pages still in use are written once more for nothing.",
+  "common_wrong": [
+   {
+    "answer": "1.25",
+    "why": "The 16 moved pages also take up room: only 48 are won, not 64."
+   }
+  ],
+  "blocks": [
+   "ex-extra"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-16-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A drive of 500 GB can be erased 1,000 times. 200 GB are written to it each day, with a write amplification of 2.5. How many **days** does it last?",
+  "answer": 1000,
+  "solution": [
+   "It can take 500 × 1,000 = 500,000 GB.",
+   "Each day it gets 200 × 2.5 = 500 GB.",
+   "500,000 / 500 = 1,000 days."
+  ],
+  "concept": "Size × erasures / (written a day × amplification).",
+  "common_wrong": [
+   {
+    "answer": "2500",
+    "why": "That forgets what the controller writes by itself."
+   }
+  ],
+  "blocks": [
+   "ex-life"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-16-03-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Flash keeps its bits without power"
+   },
+   {
+    "l": "B",
+    "t": "With wear levelling fewer pages are written in all"
+   },
+   {
+    "l": "C",
+    "t": "A drive that is nearly full must move more pages"
+   },
+   {
+    "l": "D",
+    "t": "Erasing one single page is the quickest way to change it"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: the electrons are locked in.",
+   "B is false: spreading the wear costs some moves, but the worst block lives longer.",
+   "C: there are few old pages in each block to win.",
+   "D is false: only whole blocks can be erased."
+  ],
+  "concept": "Spreading costs a little and saves the worst block.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "In the lab 160 pages become 224."
+   }
+  ],
+  "blocks": [
+   "terms"
+  ],
+  "source": "nexora"
+ }
+]

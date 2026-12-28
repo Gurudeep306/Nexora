@@ -351,3 +351,37 @@ test('the choice of the processor: small jobs stay on the CPU, large ones pay th
     assert.ok(Math.abs(t.total - (t.start + t.copy + t.work)) < 1e-12 && t.total < timeOn(d, n * 10, 100).total);
   }
 });
+
+test('a memory bank: an open row is quick, and no two reads use the wires at once', async () => {
+  const { serve } = await import('../client/src/motion/computer/beyond/rules/storage.ts');
+  const one = (...rows) => serve(rows.map((row) => ({ row }))).total;
+  assert.deepEqual([one(2), one(2, 2), one(2, 3), one(2, 2, 2, 2, 2, 2, 2, 2), one(1, 5, 1, 5, 1, 5, 1, 5)], [40, 60, 100, 180, 460]);
+  for (const n of [1, 2, 4, 8]) {
+    const { commands } = serve(Array.from({ length: 24 }, (_, i) => ({ row: (i * 7) % 5, bank: i % n })));
+    const bursts = commands.filter((c) => c.act === 'read').map((c) => c.to).sort((a, b) => a - b);
+    bursts.slice(1).forEach((t, i) => assert.ok(t - bursts[i] >= 5, `${n} banks: two reads on the wires at ${t}`));
+    for (let b = 0; b < n; b++) commands.filter((c) => c.bank === b).reduce((end, c) => { assert.ok(c.from >= end); return c.to; }, 0);
+  }
+});
+
+test('a walk over a matrix visits each number once, and tiles save the lines that columns waste', async () => {
+  const { walk } = await import('../client/src/motion/computer/beyond/rules/storage.ts');
+  for (const n of [16, 32]) {
+    const [rows, columns, tiles] = ['rows', 'columns', 'tiles'].map((o) => walk(n, o));
+    for (const w of [rows, columns, tiles]) assert.equal(new Set(w.map((v) => v.row * n + v.col)).size, n * n);
+    assert.deepEqual([rows, columns, tiles].map((w) => w.at(-1).fetches), [n * n / 8, n * n, n * n / 8]);
+  }
+});
+
+test('an SSD loses no page, writes only on erased ones, and spreading saves the worst block', async () => {
+  const { ssd } = await import('../client/src/motion/computer/beyond/rules/storage.ts');
+  const ends = [false, true].map((spread) => {
+    const log = ssd(12, 8, 72, 8, 160, spread);
+    log.forEach((now, i) => {
+      if (now.what !== 'move') assert.equal(now.pages.flat().filter((s) => s === 'valid').length, 72, `step ${i}`);
+      if (i && now.page !== null) assert.equal(log[i - 1].pages[now.block][now.page], 'free', `step ${i} writes over a page`);
+    });
+    return log.at(-1);
+  });
+  assert.deepEqual(ends.map((e) => [e.asked, e.done, Math.max(...e.erased)]), [[160, 160, 7], [160, 224, 5]]);
+});

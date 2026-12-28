@@ -2,6 +2,7 @@
 import { ChevronLeft, ChevronRight, Pause, Play } from '@/components/icon/lucide'
 import type { ReactNode } from 'react'
 import type { Steps } from './useSteps.ts'
+import '../../../figure.css'
 import './kit.css'
 
 export function PlayBar({ steps, last, unit, first = 0, children }: { steps: Steps; last: number; /** The number of the first step. */ first?: number; /** What one step is called: "Cycle". */ unit: string; children?: ReactNode }) {

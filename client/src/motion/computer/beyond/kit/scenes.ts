@@ -1,7 +1,7 @@
 /*
   Flat pictures of silicon on which a lab puts names, lights and tokens: which picture, seen from where, and which part
   lies where. Two of them are stops of the zoom; the others are plates of their own, rendered by
-  scripts/coa/parts/models_gpu.py from exactly these numbers (through scripts/coa/stops.mjs). No React here.
+  scripts/coa/parts/models_gpu.py and models_mem.py from exactly these numbers (through scripts/coa/stops.mjs). No React here.
   x to the right, z towards the reader, in units of the plate.
 */
 import { REST, type Cam } from '../zoom/camera.ts'
@@ -15,12 +15,17 @@ const stop = (id: string, near?: Scene['near']): Scene => {
   const i = STOPS.findIndex((s) => s.id === id)
   return { src: `/coa/zoom/rest-${i}.webp`, plate: STOPS[i].plate as [number, number], cam: REST[i], parts: STOPS[i].parts.map((p) => ({ ...p, h: p.y + p.h })), near }
 }
-const flat = (name: string, plate: Scene['plate'], cam: Partial<Cam>, parts: Field[]): Scene => ({ src: `/coa/gpu/${name}.webp`, plate, cam: { at: [0, 0, 0], far: 16.5, turn: -10, tip: 64, power: 0.5, ...cam }, parts })
+const flat = (name: string, plate: Scene['plate'], cam: Partial<Cam>, parts: Field[], folder = 'gpu'): Scene => ({ src: `/coa/${folder}/${name}.webp`, plate, cam: { at: [0, 0, 0], far: 16.5, turn: -10, tip: 64, power: 0.5, ...cam }, parts })
 
 /** Sixteen groups of lanes on one chip, eight on each side of the shared cache. */
 export const GROUPS = 16
 /** The lanes of one group, in rows of eight. */
 export const LANES = 32
+
+/** The rows of a memory bank that are drawn, the blocks of a flash chip and the pages in each. */
+export const ROWS = 8
+export const BLOCKS = 12
+export const PAGES = 8
 
 export const SCENES = {
   core: stop('core'),
@@ -50,5 +55,26 @@ export const SCENES = {
     { id: 'weights', x: -0.52, z: 2.06, w: 8.38, d: 0.8, of: ['sram', 'small'] },
     ...times(3, (i): Field => ({ id: `s${i}`, x: 4.3, z: -0.98 + i * 0.98, w: 1, d: 0.9, of: ['sram', 'npu'] })),
   ]),
+  /** The processor in its package, with the main memory beside it. */
+  package: stop('package'),
+  /** One bank of a memory chip: rows of cells, and the row buffer below them. */
+  bank: flat('bank', [10, 8], {}, [
+    { id: 'pick', x: -4.52, z: -0.95, w: 0.6, d: 5.6, of: ['logic', 'big'] },
+    ...times(ROWS, (i): Field => ({ id: `r${i}`, x: 0.36, z: -3.4 + i * 0.7, w: 8.9, d: 0.62, of: ['sram', 'sram'] })),
+    { id: 'buffer', x: 0.36, z: 2.28, w: 8.9, d: 0.62, of: ['logic', 'npu'] },
+    { id: 'choose', x: 0.36, z: 2.92, w: 8.9, d: 0.42, of: ['logic', 'gpu'] },
+    { id: 'out', x: 0.36, z: 3.5, w: 8.9, d: 0.5, of: ['analog', 'media'] },
+    { id: 'pump', x: -4.52, z: 2.9, w: 0.6, d: 1.7, of: ['analog', 'io'] },
+  ], 'mem'),
+  /** A flash chip: blocks of pages, and the page buffer below them. */
+  flash: flat('flash', [10, 8], {}, [
+    ...times(BLOCKS, (b): Field => ({ id: `b${b}`, x: -3.63 + (b % 4) * 2.42, z: -2.72 + Math.floor(b / 4) * 2.14, w: 2.3, d: 2.02, of: ['logic', 'sea'] })),
+    ...times(BLOCKS * PAGES, (i): Field => {
+      const [b, k] = [Math.floor(i / PAGES), i % PAGES]
+      return { id: `p${b}-${k}`, x: -3.63 + (b % 4) * 2.42 + ((k % 4) - 1.5) * 0.55, z: -2.72 + Math.floor(b / 4) * 2.14 + (k < 4 ? -0.47 : 0.47), w: 0.5, d: 0.86, of: ['sram', 'gpu'] }
+    }),
+    { id: 'buffer', x: 0, z: 3.0, w: 9.6, d: 0.5, of: ['sram', 'npu'] },
+    { id: 'control', x: 0, z: 3.58, w: 9.6, d: 0.44, of: ['logic', 'big'] },
+  ], 'mem'),
 } satisfies Record<string, Scene>
 export type SceneId = keyof typeof SCENES
