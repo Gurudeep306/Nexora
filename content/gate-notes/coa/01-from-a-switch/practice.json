@@ -213,5 +213,221 @@
    "fig-names"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-02-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In a circuit of switches, the lower half (between the output Y and the ground) has two transistors **side by side**, with gates A and B. The upper half is its mirror. What is Y?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A AND B"
+   },
+   {
+    "l": "B",
+    "t": "A OR B"
+   },
+   {
+    "l": "C",
+    "t": "A NAND B"
+   },
+   {
+    "l": "D",
+    "t": "A NOR B"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "Side by side: Y is joined to the ground as soon as A or B is 1.",
+   "So Y = 0 for A OR B, and 1 otherwise: $Y = \\overline{A + B}$, a NOR."
+  ],
+  "concept": "Read the lower half, then turn the answer round.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The lower half pulls Y down to 0, so the answer has to be turned round."
+   },
+   {
+    "answer": "C",
+    "why": "NAND has its two lower transistors in a row."
+   }
+  ],
+  "blocks": [
+   "fig-nand",
+   "trick-lower"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-02-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A NAND gate with **three** inputs is built like the one with two. How many transistors does it have?",
+  "answer": 6,
+  "solution": [
+   "Every input works one transistor in the lower half and one in the upper half.",
+   "$3 \\times 2 = 6$."
+  ],
+  "concept": "Two transistors for each input.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "The upper half was forgotten. Without it, Y would never be joined to the power."
+   },
+   {
+    "answer": 8,
+    "why": "$2^3$ counts the settings of the inputs, not the switches."
+   }
+  ],
+  "blocks": [
+   "fig-nand",
+   "ex-read"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Three transistors with gates A, B and C stand **in a row** between Y and the ground; the upper half is the mirror of this. For how many of the 8 settings is Y = 1?",
+  "answer": 7,
+  "solution": [
+   "In a row all three must be closed, so Y is joined to the ground only for (1, 1, 1).",
+   "In the other $8 - 1 = 7$ settings a closed way leads to the power."
+  ],
+  "concept": "In a row: one single setting gives 0.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "That is the number of settings with Y = 0."
+   },
+   {
+    "answer": 3,
+    "why": "Three inputs do not mean three settings."
+   }
+  ],
+  "blocks": [
+   "fig-nand",
+   "trick-lower"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-02-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Only NAND gates with two inputs are in the box. How many are needed for $A \\cdot B$, and how many for $A + B$? Give the **sum** of the two numbers.",
+  "answer": 5,
+  "solution": [
+   "AND is NAND and then NOT: 2 gates.",
+   "OR turns both inputs round and takes NAND: 3 gates.",
+   "$2 + 3 = 5$."
+  ],
+  "concept": "AND takes 2, OR takes 3.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "OR with two gates is not possible: each input must be turned round by a gate of its own."
+   }
+  ],
+  "blocks": [
+   "fig-from-nand"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-02-q05",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "One input of a two-input NAND is X. What can its output be, depending on where the **other** input is connected?",
+  "options": [
+   {
+    "l": "A",
+    "t": "X"
+   },
+   {
+    "l": "B",
+    "t": "NOT X"
+   },
+   {
+    "l": "C",
+    "t": "always 1"
+   },
+   {
+    "l": "D",
+    "t": "always 0"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "Other input 1: the output is NOT X. Other input X: also NOT X.",
+   "Other input 0: the output is 1, whatever X is.",
+   "It can never be X itself, and never always 0."
+  ],
+  "concept": "Put 0, 1 and X in, one after the other.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "NAND turns round what comes in. For X itself a second gate is needed."
+   },
+   {
+    "answer": "D",
+    "why": "A NAND gives 0 only when both inputs are 1, so X = 0 always gives 1."
+   }
+  ],
+  "blocks": [
+   "ex-held"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-02-q06",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Two NAND gates take (A, B) and (C, D). A third NAND takes their outputs. All three are now exchanged for **NOR** gates. What does the new circuit give?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$AB + CD$"
+   },
+   {
+    "l": "B",
+    "t": "$A + B + C + D$"
+   },
+   {
+    "l": "C",
+    "t": "$(A+B)(C+D)$"
+   },
+   {
+    "l": "D",
+    "t": "$\\overline{AB + CD}$"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The first two give $\\overline{A+B}$ and $\\overline{C+D}$.",
+   "The last one is 1 only when both of these are 0, so when $A+B = 1$ and $C+D = 1$.",
+   "That is $(A+B)(C+D)$."
+  ],
+  "concept": "NAND, NAND makes a sum of products; NOR, NOR makes a product of sums.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That is what the NAND circuit gives."
+   },
+   {
+    "answer": "B",
+    "why": "The last gate would have to be an OR of the two sums."
+   }
+  ],
+  "blocks": [
+   "ex-two",
+   "trick-two-level"
+  ],
+  "source": "nexora"
  }
 ]
