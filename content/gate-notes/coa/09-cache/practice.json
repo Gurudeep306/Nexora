@@ -1000,5 +1000,163 @@
    "trick-delay"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-07-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`int a[1000]` (4 bytes for each element) begins at address `0x2020`. A block has 64 bytes. The array is read once from start to end, and the cache is empty at first. How many misses are there?",
+  "answer": 63,
+  "solution": [
+   "The array takes 4000 bytes. `0x2020` is 32 bytes behind the start of a block.",
+   "Counted from that block, the array fills the bytes 32 to 4031.",
+   "$4031/64 = 62.98$, so the last byte is in block 62. Blocks 0 to 62 are 63 blocks."
+  ],
+  "concept": "Count the blocks that are touched, from the first address to the last.",
+  "common_wrong": [
+   {
+    "answer": 1000,
+    "why": "That would be a miss for each element. A block holds 16 of them."
+   },
+   {
+    "answer": 62.5,
+    "why": "Size divided by block. A block is fetched as a whole, and the array begins in the middle of one."
+   }
+  ],
+  "blocks": [
+   "ex-pass",
+   "trap-start"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-07-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A direct mapped cache holds 2 KB in blocks of 64 bytes and is empty at first. An array of 2304 bytes begins at a block boundary. It is read **twice** from start to end, byte by byte. How many misses are there?",
+  "answer": 44,
+  "solution": [
+   "The array has $2304/64 = 36$ blocks, the cache 32 lines.",
+   "First pass: 36 misses. The last 4 blocks go round and take 4 lines.",
+   "Second pass: in these 4 lines both blocks come back, $2 \\times 4 = 8$ misses. Together 44."
+  ],
+  "concept": "Only the lines that are used twice miss again.",
+  "common_wrong": [
+   {
+    "answer": 72,
+    "why": "That is LRU with free choice. In a direct mapped cache 28 blocks are never disturbed."
+   },
+   {
+    "answer": 40,
+    "why": "In each of the 4 lines two blocks have to come back, not one."
+   }
+  ],
+  "blocks": [
+   "ex-overlap",
+   "fig-pass"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-07-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`int m[128][128]` has 4 bytes for each element and is stored row by row, aligned. The cache is direct mapped with 4 KB and blocks of 32 bytes. $M_1$ is the number of misses if it is read by rows, $M_2$ if it is read by columns, each time from an empty cache. What is $M_1/M_2$?",
+  "answer": 0.125,
+  "solution": [
+   "By rows: 8 elements in a block, so $16384/8 = 2048$ misses.",
+   "A row has 512 bytes, so $4096/512 = 8$ rows find a place. There are 128: by columns everything misses, 16384.",
+   "$2048/16384 = 1/8 = 0.125$."
+  ],
+  "concept": "If a column does not fit, the ratio is 1 ÷ elements in a block.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "That would need a line for one block of each of the 128 rows."
+   }
+  ],
+  "blocks": [
+   "trick-column-fits",
+   "ex-matrix"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-07-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A direct mapped cache holds 1 KB in blocks of 16 bytes and is empty at first. The bytes X = `0x1230`, Y = `0x1634` and Z = `0x123C` are read in the order X, Y, Z, and this is done 5 times. How many of the 15 reads miss?",
+  "answer": 11,
+  "solution": [
+   "Without the offset: X and Z are in block `123`, Y in block `163`.",
+   "64 lines: `123` and `163` differ by 64, so they share a line.",
+   "Round 1: three misses, because Y throws out the block before Z reads it.",
+   "From round 2 on, X hits (Z has just brought the block), Y and Z miss: $3 + 4 \\times 2 = 11$."
+  ],
+  "concept": "Find friends and rivals, then follow two rounds.",
+  "common_wrong": [
+   {
+    "answer": 15,
+    "why": "X profits from the round before: Z leaves the block in the cache."
+   },
+   {
+    "answer": 2,
+    "why": "Y and the block of X and Z share a line."
+   }
+  ],
+  "blocks": [
+   "ex-vars",
+   "trick-low-digits"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-07-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "`double A[64][64]` (8 bytes for each element) is stored row by row and begins at address 0. A direct mapped cache holds 4 KB in blocks of 32 bytes. Which elements go to the **same line** as `A[0][0]`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`A[0][3]`"
+   },
+   {
+    "l": "B",
+    "t": "`A[4][0]`"
+   },
+   {
+    "l": "C",
+    "t": "`A[8][0]`"
+   },
+   {
+    "l": "D",
+    "t": "`A[8][5]`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A block has 4 elements, so `A[0][3]` is in the same block as `A[0][0]`.",
+   "A row has 512 bytes. The cache is one way of 4096 bytes: 8 rows further the lines repeat, so `A[8][0]` is a rival.",
+   "`A[4][0]` is only 2048 bytes away, half way round. `A[8][5]` is one block behind `A[8][0]`: line 1."
+  ],
+  "concept": "Same line: the distance is a multiple of one way, give or take the offset.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "2048 bytes are half of the cache, so this is line 64."
+   },
+   {
+    "answer": "D",
+    "why": "Element 5 is in the second block of its row."
+   }
+  ],
+  "blocks": [
+   "fig-vars",
+   "ex-rivals"
+  ],
+  "source": "nexora"
  }
 ]

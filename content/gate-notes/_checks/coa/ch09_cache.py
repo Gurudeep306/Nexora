@@ -447,6 +447,98 @@ answer("nx-coa-09-06-q03", next(w for w in (1, 2, 4, 8, 16) if directory(32, 32 
 answer("nx-coa-09-06-q04", round(hit_time(32, 64 * K, 64, 8, 1 / 20, .75), 9))
 answer("nx-coa-09-06-q05", round(max(.6 + 1.4, 1.2) + .5, 9))
 
+# ================================================================ 7 arrays
+def walk(rows, cols, size, block, lines, by="rows", start=0, passes=1, ways=1):
+    """Misses of a loop over a[rows][cols], run address by address."""
+    return misses(blocks(loop(rows, cols, size, by, start) * passes, block), lines // ways, ways)
+
+
+def variables(names, rounds, size, block, ways=1):
+    """names: {name: address} in the order of the loop. For each round: {name: hit}."""
+    c = Cache(size // block // ways, ways)
+    return [{n: c.use(a // block) for n, a in names.items()} for _ in range(rounds)]
+
+
+def missed(run):
+    return sum(not hit for r in run for hit in r.values())
+
+
+assert walk(1, 2000, 4, 32, 64) == 250 == walk(1, 2000, 4, 32, 2)
+assert (walk(256, 256, 4, 64, 256), walk(256, 256, 4, 64, 256, "cols")) == (4096, 65536)
+_v = variables(dict(P=0x1A40, Q=0x3A44, R=0x1A48, S=0x2B80), 10, K, 16)
+assert missed(_v) == 22 and all(r == dict(P=True, Q=False, R=False, S=True) for r in _v[1:])
+_v = variables(dict(P=0x1A40, R=0x1A48, Q=0x3A44), 5, K, 16)
+assert all(r == dict(P=False, R=True, Q=False) for r in _v)
+
+
+@proves("trick-hit-rate", "ex-back", "ex-twice", "ex-overlap", "cse-2002-b-58-a", "cse-2002-b-58-b", "cse-2008-cs-73", "cse-2007-cs-80", "cse-2007-cs-81")
+def one_pass_or_two():
+    """1 / elements in a block for new data in order; not for jumps, not for a second pass."""
+    for size, block in ((8, 16), (4, 64), (1, 32)):
+        n = 4096
+        assert walk(1, n, size, block, 16) * block == n * size
+    assert walk(64, 64, 8, 16, 16, "cols") == 4096 != 2048 and walk(1, 16, 4, 16, 4, passes=2) == 4
+    back = [a // 16 for a in reversed(loop(1, 16, 4))]
+    assert misses(back, 4, 1) == 4 and 28 / 32 == .875
+    forty = list(range(4, 44))
+    assert misses(forty * 2, 32, 1) == 56 and misses(forty * 2, 1, 32) == 80
+    assert walk(1, 24, 4, 16, 4, passes=2) == 6 + 2 * 2
+    # 2002: 2048 floats in 8 KB, blocks of 16
+    assert [i for i in range(2048) if i * 4 // 16 % 512 == 0] == [0, 1, 2, 3] and BANK["cse-2002-b-58-a"]["answer"].startswith("None")
+    assert misses([a // 16 for a in reversed(loop(1, 2048, 4))], 512, 1) == 512 == int(BANK["cse-2002-b-58-b"]["answer"])
+    rate = 100 - 100 * walk(64, 1024, 8, 16, 4096, start=0xFF000000, ways=2) / (64 * 1024)
+    pick("cse-2008-cs-73", {k: v == f"{rate:.0f}%" for k, v in options("cse-2008-cs-73").items()})
+    twice = blocks(loop(50, 50, 1, start=0x1100) * 2, 64)
+    pick("cse-2007-cs-80", {k: int(v) == misses(twice, 32, 1) for k, v in options("cse-2007-cs-80").items()})
+    c, replaced = Cache(32, 1), set()
+    for i, b in enumerate(twice):
+        if not c.use(b) and i >= 2500:
+            replaced.add(b % 32)
+    assert sorted(replaced) == list(range(4, 12))
+    pick("cse-2007-cs-81", {k: v == "line 4 to line 11" for k, v in options("cse-2007-cs-81").items()})
+
+
+@proves("trick-column-fits", "ex-cols", "ex-cols-fit", "ex-swap", "cse-2006-cs-80", "cse-2006-cs-81")
+def does_a_column_fit():
+    """Fewer rows with a place than the matrix has: by columns all miss. Few rows: as good as by rows."""
+    assert 16 * K // K == 16 < 256
+    assert walk(16, 256, 4, 64, 256, "cols") == walk(16, 256, 4, 64, 256)
+    assert (walk(4, 8, 4, 16, 2, "cols"), walk(4, 8, 4, 16, 2), walk(4, 8, 4, 16, 8, "cols")) == (32, 8, 8)
+    assert walk(128, 128, 8, 64, 128 * 16, "cols") == walk(128, 128, 8, 64, 2 ** 20) and walk(128, 128, 8, 64, 64 * 16, "cols") == 128 * 128
+    assert 512 * 512 // 8 == 32768 and 512 * 4 * K == 2 * M and 2 * M // (32 * K) == 64
+    m1, m2 = walk(512, 512, 8, 128, 256), walk(512, 512, 8, 128, 256, "cols")
+    pick("cse-2006-cs-80", {k: int(v) == m1 for k, v in options("cse-2006-cs-80").items()})
+    assert m2 == 16 * m1 and options("cse-2006-cs-81")["B"] == "$1/16$"
+    key("cse-2006-cs-81", "B")
+
+
+@proves("trick-low-digits", "ex-friends", "ex-rivals", "ex-two-way", "cse-2008-cs-72", "cse-2022-cs-44", "cse-2026-2-cs-42")
+def friends_and_rivals():
+    """Same line and other tag: both always miss, unless the set has room for both."""
+    x, y, z = 0x2F08, 0x6F08, 0xAF08
+    assert missed(variables(dict(X=x, Y=0x2F0C), 5, K, 16)) == 1 and missed(variables(dict(X=x, Y=y), 5, K, 16)) == 10
+    assert missed(variables(dict(X=x, Y=y, Z=z), 3, 2 * K, 16, 2)) == 9 and missed(variables(dict(X=x, Y=y), 3, 2 * K, 16, 2)) == 2
+    at = lambda i, j: (0xFF000000 + (i * 1024 + j) * 8) // 16 % (64 * K // 16 // 2)
+    pick("cse-2008-cs-72", {k: at(*map(int, re.findall(r"\[(\d+)\]", v))) == at(0, 0) for k, v in options("cse-2008-cs-72").items()})
+    names = dict(P=0xA248, Q=0xC28A, R=0xCA8A, S=0xA262)
+    run = variables(names, 10, 2 * K, 64)
+    line = {n: a // 64 % 32 for n, a in names.items()}
+    tag = {n: a // 64 // 32 for n, a in names.items()}
+    rivals = lambda a: [b for b in names if line[a] == line[b] and tag[a] != tag[b]]
+    c = Cache(32, 1)
+    c.run(blocks(list(names.values()) * 10, 64))
+    in_cache = {n for n, a in names.items() if a // 64 in c.held()}
+    pick_all("cse-2022-cs-44", {"A": all(r["S"] for r in run), "B": not rivals("P"), "C": in_cache == {"R", "S"}, "D": rivals("R") == ["Q"] and not any(r["R"] for r in run)})
+    run = variables(dict(P=0x845B32, Q=0x845B26, R=0x845B36, S=0x846B32), 10, 4 * K, 16)
+    pick_all("cse-2026-2-cs-42", {"A": not any(r["P"] for r in run), "B": all(r["R"] for r in run), "C": not any(r["Q"] for r in run), "D": all(r["S"] for r in run[1:])})
+
+
+answer("nx-coa-09-07-q01", walk(1, 1000, 4, 64, 1024, start=0x2020))
+answer("nx-coa-09-07-q02", misses(list(range(36)) * 2, 32, 1))
+answer("nx-coa-09-07-q03", walk(128, 128, 4, 32, 128) / walk(128, 128, 4, 32, 128, "cols"))
+answer("nx-coa-09-07-q04", missed(variables(dict(X=0x1230, Y=0x1634, Z=0x123C), 5, K, 16)))
+answer("nx-coa-09-07-q05", choices(**{k: (i * 64 + j) * 8 // 32 % 128 == 0 for k, (i, j) in dict(A=(0, 3), B=(4, 0), C=(8, 0), D=(8, 5)).items()}))
+
 # ================================================================ the end
 all_answered("nx-coa-09-")
 finish("09-cache")

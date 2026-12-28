@@ -674,8 +674,8 @@ its own outline, [`BEYOND.md`](BEYOND.md), and starts at chapter 13.
 
 | Category | The animation | PYQs |
 |---|---|---|
-| One pass over an array | Every block misses once, then its neighbours hit | `cse-2002-b-58-a`, `cse-2002-b-58-b`, `cse-2008-cs-73` |
-| By rows, by columns | Two walks over the same grid | `cse-2006-cs-80`, `cse-2006-cs-81`, `cse-2007-cs-80`, `cse-2007-cs-81` |
+| One pass over an array | Every block misses once, then its neighbours hit | `cse-2002-b-58-a`, `cse-2002-b-58-b`, `cse-2007-cs-80`, `cse-2007-cs-81`, `cse-2008-cs-73` |
+| By rows, by columns | Two walks over the same grid | `cse-2006-cs-80`, `cse-2006-cs-81` |
 | Who throws out whom? | Four variables, their lines worked out first | `cse-2008-cs-72`, **`cse-2022-cs-44`**, **`cse-2026-2-cs-42`** |
 
 ### coa-09-08-average-access-time · The average access time

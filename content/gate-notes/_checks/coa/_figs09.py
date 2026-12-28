@@ -151,7 +151,7 @@ fig("walk", "array", "A matrix, by rows and by columns", "Turn the walk round. T
 fig("pass", "array", "One pass over an array", "The first word of each block pays for all of it.", True, rows=1, cols=24, per=4, lines=4, linesOf=[2, 4, 8])
 fig("ex-back", "array", "From the end to the start", None, rows=1, cols=16, per=4, lines=4, back=True)
 fig("ex-twice", "array", "Twice over the same array", None, rows=1, cols=16, per=4, lines=4, passes=2, linesOf=[4, 2])
-fig("ex-too-big", "array", "Twice, and one block too many", None, rows=1, cols=20, per=4, lines=4, ways=4, passes=2)
+fig("ex-too-big", "array", "Six blocks, four lines, twice", "Only the lines that were used twice miss again.", rows=1, cols=24, per=4, lines=4, passes=2)
 fig("matrix", "array", "Two walks over one matrix", "Which walk misses less, and with how many lines does it stop to matter?", True, rows=8, cols=8, per=8, lines=4, turn=True, by="cols", linesOf=[4, 8])
 fig("ex-cols", "array", "Down the columns", None, rows=4, cols=8, per=4, lines=2, by="cols", turn=True)
 fig("ex-cols-fit", "array", "Down the columns, with room", None, rows=4, cols=8, per=4, lines=8, by="cols")

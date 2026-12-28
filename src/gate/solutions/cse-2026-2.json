@@ -6698,7 +6698,7 @@
           "reason": "P's miss reloads tag 845 into line B3 before every S, so S misses all 10 times."
         }
       ],
-      "shortcut": "Hex digits map straight onto the split (12 + 8 + 4 bits = 3 + 2 + 1 hex digits). P, R, S share line B3; P and R share the block; S has another tag → P and S always miss, R always hits, Q misses once.",
+      "shortcut": "Take the last three hex digits, the last of them is the offset. P: line B3, Q: B2, R: B3, S: B3 with another tag. S throws out P and R. P misses, then brings R: A and B are true. Q is alone: C is false. S misses always: D is false.\n\n- **Works when:** cache and block are powers of 16, so the cut lies between digits.\n- **Fails when:** the order of the accesses changes. In S, R, P it would be R that misses.",
       "pitfalls": [
         "Calling R a miss because S just evicted the line — P's access in between reloads the block that also contains R.",
         "Using word addressing tricks: here 1 word = 1 byte, so the offset is simply the last hex digit."

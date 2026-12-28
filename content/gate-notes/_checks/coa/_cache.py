@@ -46,7 +46,7 @@ class Cache:
 
     def run(self, blocks):
         """Hit or miss for a list of reads."""
-        return [self.use(b, "R", blocks[i + 1:]) for i, b in enumerate(blocks)]
+        return [self.use(b, "R", blocks[i + 1:] if self.policy == "opt" else ()) for i, b in enumerate(blocks)]
 
     def held(self):
         return sorted(b for s in self.content for b in s)

@@ -1,13 +1,13 @@
 {
  "kind": "computer",
  "view": "cache/array",
- "title": "Twice, and one block too many",
+ "title": "Six blocks, four lines, twice",
+ "hint": "Only the lines that were used twice miss again.",
  "data": {
   "rows": 1,
-  "cols": 20,
+  "cols": 24,
   "per": 4,
   "lines": 4,
-  "ways": 4,
   "passes": 2
  }
 }

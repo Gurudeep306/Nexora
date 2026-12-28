@@ -5919,6 +5919,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "2500 bytes from a block boundary: 40 blocks (39.06 rounded up). 32 lines, so 8 blocks go round. First pass 40, second pass $2 \\times 8 = 16$: **56**, C.\n\n- **Works when:** direct mapped, and the array has between one and two times as many blocks as the cache has lines.\n- **Fails when:** the cache uses LRU with free choice. Then the second pass misses 40 times again.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -6021,6 +6022,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Only lines that got two blocks change again. The array begins at `1100H` $= 64 \\times 68$, and $68 \\bmod 32 = 4$. Eight blocks go round, so lines 4 to 11: A.\n\n- **Works when:** direct mapped, and the start address is known.\n- **Fails when:** the array is assumed to begin at line 0. That gives lines 0 to 7, option C.",
       "optionAnalysis": [
         {
           "option": "A",

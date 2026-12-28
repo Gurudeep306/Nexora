@@ -4786,6 +4786,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Same index: the distance is a multiple of one way, 32 KB. A row has $1024 \\times 8 = 8$ KB, so that is **4 rows** further: `ARR[4][0]`, B.\n\n- **Works when:** the options are whole rows or elements of row 0.\n- **Fails when:** you use the whole 64 KB instead of one way: that would be 8 rows.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -4841,6 +4842,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Row by row: 2 doubles in a block of 16 bytes. The first misses, the second hits: **50%**, C. Size, ways and page do not matter.\n\n- **Works when:** the loop walks through neighbours, as `ARR[i][j]` with `j` inside does.\n- **Fails when:** `i` and `j` are swapped: then the next access is 8 KB away and nothing hits.",
       "optionAnalysis": [
         {
           "option": "A",

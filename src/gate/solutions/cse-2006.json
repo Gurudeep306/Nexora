@@ -5743,6 +5743,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "P1 runs along the rows: $128/8 = 16$ elements in a block, one miss for 16. $262144/16 = 16384$, C. The size of the cache is not needed.\n\n- **Works when:** `j` is the inner loop and the second index.\n- **Fails when:** the inner loop runs over the first index, as in P2.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -5794,6 +5795,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "A row has 4 KB, so only 8 rows find a place in 32 KB, but a column needs 512. P2 misses always, P1 once in 16: ratio $1/16$, B.\n\n- **Works when:** one block of every row does not fit.\n- **Fails when:** the cache could hold a block of all 512 rows. Then the ratio would be 1.",
       "optionAnalysis": [
         {
           "option": "A",
