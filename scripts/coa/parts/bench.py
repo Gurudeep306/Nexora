@@ -14,7 +14,7 @@ import bpy
 import kit
 from kit import M, box, cyl, many, mat, poly, slab
 
-RIM = 0.6  # the board goes on this far round the drawing (RIM in panels/board.ts)
+RIM = 0.6  # the board goes on this far above and below the drawing; at the sides it is d["rims"] (panels/bench.ts)
 PX = 22  # pixels for one unit
 HUE = {"control": (0.75, 0.33, 0.02), "register": (0.04, 0.24, 0.8), "alu": (0.3, 0.13, 0.75), "memory": (0.02, 0.42, 0.24), "io": (0.72, 0.07, 0.3)}
 
@@ -48,6 +48,25 @@ def window(x, y, w, d, z):
     slab(x + 0.08, y + 0.08, z - 0.005, w - 0.16, d - 0.16, 0.035, mat("display", color=(0.006, 0.01, 0.012), rough=0.12, coat=0.6), min(0.14, d / 4), 0.01)
 
 
+def display(p, x, y, w, d, z):
+    """The glass where the figure writes the value: beside the name, under it, or alone (`How` in panels/bench.ts)."""
+    how = p.get("how")
+    if how == "beside":
+        name = p["nameW"]
+        window(x + name, y + 0.38, w - name - 0.3, d - 0.76, z)
+    elif how == "under":
+        low = max(y + 0.24, y + d / 2 - 0.85 * 0.9 - 0.8)
+        window(x + 0.55, low, w - 1.1, y + d / 2 - 0.02 - low, z)
+    elif how == "alone":
+        t = min(1.7, d - 0.7)
+        window(x + 0.55, y + (d - t) / 2, w - 1.1, t, z)
+
+
+def ring(pts):
+    """Anticlockwise, as the solid shapes need it."""
+    return pts[::-1] if sum(a * d - c * b for (a, b), (c, d) in zip(pts, pts[1:] + pts[:1])) < 0 else pts
+
+
 def stripe(x, y, d, z, hue):
     if hue in HUE:
         slab(x, y, z - 0.004, 0.16, d, 0.012, mat(f"hue-{hue}", color=HUE[hue], rough=0.5), 0.05, 0.002)
@@ -73,19 +92,23 @@ def part(p, H, deep=0):
         slab(x, y + 0.12, 0.03, w, d - 0.24, 0.42, "epoxy", 0.1, 0.05)
         legs(x + 0.3, y + 0.12, w - 0.6, d - 0.24)
         stripe(x + 0.16, y + 0.4, d - 0.8, 0.45, hue)
-        name = p.get("nameW", w * 0.4)
-        window(x + name, y + 0.38, w - name - 0.3, d - 0.76, 0.45)
+        display(p, x, y, w, d, 0.45)
     elif s == "box" or s == "clock":
         slab(x, y + 0.12, 0.03, w, d - 0.24, 0.46, "epoxy", 0.12, 0.06)
         legs(x + 0.35, y + 0.12, w - 0.7, d - 0.24)
         cyl(x + 0.42, y + d - 0.55, 0.485, 0.13, 0.01, "grey", 0)
         stripe(x + 0.16, y + 0.42, d - 1.2, 0.49, hue)
-        if p.get("value"):
-            window(x + 0.55, y + 0.35, w - 1.1, min(1.75, d * 0.44), 0.49)
-    elif s in ("alu", "mux") or p.get("shapePts"):
-        pts = [(a, H - b) for a, b in p["shapePts"]]
-        if sum(a * d2 - c * b for (a, b), (c, d2) in zip(pts, pts[1:] + pts[:1])) < 0:
-            pts.reverse()
+        display(p, x, y, w, d, 0.49)
+    elif p.get("outlines"):
+        # The body first, then the ring of an inverting gate and the second back of an XOR.
+        pts, *more = [ring([(a, H - b) for a, b in o["pts"]]) if o["closed"] else [(a, H - b) for a, b in o["pts"]] for o in p["outlines"]]
+        for o, q in zip(p["outlines"][1:], more):
+            if o["closed"]:
+                poly(q, 0.03, 0.46, "epoxy", 0.03)
+                outline(q, 0.491, 0.07, "silk")
+            else:
+                track(q, 0.05, 0.2, 0.2, "epoxy")
+                track(q, 0.25, 0.07, 0.01, "silk")
         poly(pts, 0.03, 0.46, "epoxy", 0.05)
         cx, cy = sum(a for a, _ in pts) / len(pts), sum(b for _, b in pts) / len(pts)
         f = 0.1 / max(0.5, min(w, d) / 2)
@@ -169,7 +192,8 @@ def decor(d, W, H):
 def render(d, out):
     kit.reset()
     W, H = d["cols"], d["rows"]
-    slab(-RIM, -RIM, -0.3, W + 2 * RIM, H + 2 * RIM, 0.3, mat("board", color=(0.007, 0.014, 0.019), rough=0.42, coat=0.25, grain=0.06, scale=4), 0.7, 0.03)
+    l, r = d["rims"]
+    slab(-l, -RIM, -0.3, W + l + r, H + 2 * RIM, 0.3, mat("board", color=(0.007, 0.014, 0.019), rough=0.42, coat=0.25, grain=0.06, scale=4), 0.7, 0.03)
     for p in d["parts"]:
         if p["shape"] == "group":
             part(p, H, sum(inside(p["at"], q["at"]) for q in d["parts"] if q["shape"] == "group" and q is not p))
@@ -181,9 +205,9 @@ def render(d, out):
             part(p, H)
     s = bpy.context.scene
     cam = bpy.data.cameras.new("c")
-    cam.type, cam.ortho_scale = "ORTHO", max(W, H) + 2 * RIM
+    cam.type, cam.ortho_scale = "ORTHO", max(W + l + r, H + 2 * RIM)
     o = bpy.data.objects.new("c", cam)
-    o.location = (W / 2, H / 2, 60)
+    o.location = ((W + r - l) / 2, H / 2, 60)
     bpy.context.collection.objects.link(o)
     s.camera = o
     k = max(W, H)
@@ -202,7 +226,7 @@ def render(d, out):
     s.view_settings.view_transform = "AgX"
     s.view_settings.look = "AgX - Medium High Contrast"
     s.view_settings.exposure = 0.25
-    s.render.resolution_x, s.render.resolution_y = round((W + 2 * RIM) * PX), round((H + 2 * RIM) * PX)
+    s.render.resolution_x, s.render.resolution_y = round((W + l + r) * PX), round((H + 2 * RIM) * PX)
     s.render.image_settings.file_format, s.render.image_settings.color_mode, s.render.image_settings.quality = "WEBP", "RGBA", 80
     s.render.filepath = os.path.join(out, d["key"] + ".webp")
     bpy.ops.render.render(write_still=True)
