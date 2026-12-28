@@ -1,0 +1,26 @@
+{
+ "kind": "computer",
+ "view": "cpu/trips",
+ "title": "Both operands in memory",
+ "wide": true,
+ "data": {
+  "names": {
+   "A": 500,
+   "B": 600
+  },
+  "mem": {
+   "503": 20,
+   "600": 700,
+   "700": 5,
+   "500": 8
+  },
+  "regs": [
+   3,
+   9
+  ],
+  "at": 100,
+  "tries": [
+   "ADD A, B"
+  ]
+ }
+}

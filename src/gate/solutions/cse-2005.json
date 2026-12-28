@@ -4506,7 +4506,8 @@
       "pitfalls": [
         "Counting the instruction fetch of words 2 and 3 (A and B) in the execute phase."
       ],
-      "verification": "Memory references: M[B], M[M[B]], M[A+R0] (read), M[A+R0] (write) — four."
+      "verification": "Memory references: M[B], M[M[B]], M[A+R0] (read), M[A+R0] (write) — four.",
+      "shortcut": "Write *words, reads, writes*: 3, then 2 for `@B` and 1 for `A[R0]`, then 1. Execution leaves out the 3: $2 + 1 + 1 = 4$.\n\n- **Works when:** one trip to memory moves one word.\n- **Fails when:** the question asks for the whole instruction. Then the 3 words of the fetch count too, and it is 7."
     },
     "cse-2005-cs-66": {
       "approach": "Map each statement to the hardware mode that implements it in a single operand: array subscripts → indexed, pointer walk with post-increment → autoincrement, plain dereference → indirect.",

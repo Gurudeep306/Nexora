@@ -29,7 +29,7 @@ test('both engines agree on every step of 300 random programs', async () => {
     const n = 8 + rnd(20);
     return Array.from({ length: n }, (_, i) => `L${i}: ${rnd(9) ? line(n) : rnd(65536) - 32768 + ''}`).join('\n');
   });
-  const py = spawnSync('python3', ['content/gate-notes/_checks/coa/n16.py'], { cwd: root, input: JSON.stringify(sources), encoding: 'utf8', maxBuffer: 1e9 });
+  const py = spawnSync('python3', ['content/gate-notes/_checks/coa/_n16.py'], { cwd: root, input: JSON.stringify(sources), encoding: 'utf8', maxBuffer: 1e9 });
   assert.equal(py.status, 0, py.stderr);
   JSON.parse(py.stdout).forEach((theirs, i) => {
     const ours = M.run(M.assemble(sources[i]), 60).map((d) => ({

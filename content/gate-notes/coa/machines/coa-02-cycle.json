@@ -2,7 +2,7 @@
  "kind": "computer",
  "view": "cpu/cycle",
  "title": "One instruction, move by move",
- "hint": "Choose another instruction, or change the program.",
+ "hint": "Choose another instruction with + and −, or write your own program.",
  "wide": true,
  "data": {
   "programs": [

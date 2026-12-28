@@ -1,0 +1,352 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "Ravi follows a list he cannot see as a whole",
+ "hint": "Watch the finger: it moves on before the work is done.",
+ "data": {
+  "steps": [
+   {
+    "title": "The finger is on line 1",
+    "why": "Ravi reads one line only, and does it: 30 goes onto the slate. Without the finger he would not know which line comes next.",
+    "panels": [
+     {
+      "id": "list",
+      "kind": "memory",
+      "title": "The list",
+      "cells": [
+       {
+        "addr": "1",
+        "v": "read box 8",
+        "tone": "now"
+       },
+       {
+        "addr": "2",
+        "v": "read box 9"
+       },
+       {
+        "addr": "3",
+        "v": "add them"
+       },
+       {
+        "addr": "4",
+        "v": "write to box 10"
+       },
+       {
+        "addr": "5",
+        "v": "stop"
+       }
+      ],
+      "pointers": [
+       {
+        "id": "f",
+        "name": "finger",
+        "at": "1",
+        "tone": "now"
+       }
+      ]
+     },
+     {
+      "id": "box",
+      "kind": "memory",
+      "title": "The boxes and the slate",
+      "cells": [
+       {
+        "addr": "8",
+        "v": "30",
+        "tone": "done"
+       },
+       {
+        "addr": "9",
+        "v": "12"
+       },
+       {
+        "addr": "10",
+        "v": ""
+       },
+       {
+        "addr": "slate",
+        "v": "30",
+        "tone": "done"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "One line further",
+    "why": "The finger moved on by one. The way is the same for every line: read it, understand it, do it.",
+    "panels": [
+     {
+      "id": "list",
+      "kind": "memory",
+      "title": "The list",
+      "cells": [
+       {
+        "addr": "1",
+        "v": "read box 8",
+        "tone": "seen"
+       },
+       {
+        "addr": "2",
+        "v": "read box 9",
+        "tone": "now"
+       },
+       {
+        "addr": "3",
+        "v": "add them"
+       },
+       {
+        "addr": "4",
+        "v": "write to box 10"
+       },
+       {
+        "addr": "5",
+        "v": "stop"
+       }
+      ],
+      "pointers": [
+       {
+        "id": "f",
+        "name": "finger",
+        "at": "2",
+        "tone": "now"
+       }
+      ]
+     },
+     {
+      "id": "box",
+      "kind": "memory",
+      "title": "The boxes and the slate",
+      "cells": [
+       {
+        "addr": "8",
+        "v": "30"
+       },
+       {
+        "addr": "9",
+        "v": "12",
+        "tone": "done"
+       },
+       {
+        "addr": "10",
+        "v": ""
+       },
+       {
+        "addr": "slate",
+        "v": "30, 12",
+        "tone": "done"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "This line needs no box",
+    "why": "Both numbers are on the slate already. So he does not walk to the boxes at all, and the line is done quickly.",
+    "panels": [
+     {
+      "id": "list",
+      "kind": "memory",
+      "title": "The list",
+      "cells": [
+       {
+        "addr": "1",
+        "v": "read box 8",
+        "tone": "seen"
+       },
+       {
+        "addr": "2",
+        "v": "read box 9",
+        "tone": "seen"
+       },
+       {
+        "addr": "3",
+        "v": "add them",
+        "tone": "now"
+       },
+       {
+        "addr": "4",
+        "v": "write to box 10"
+       },
+       {
+        "addr": "5",
+        "v": "stop"
+       }
+      ],
+      "pointers": [
+       {
+        "id": "f",
+        "name": "finger",
+        "at": "3",
+        "tone": "now"
+       }
+      ]
+     },
+     {
+      "id": "box",
+      "kind": "memory",
+      "title": "The boxes and the slate",
+      "cells": [
+       {
+        "addr": "8",
+        "v": "30"
+       },
+       {
+        "addr": "9",
+        "v": "12"
+       },
+       {
+        "addr": "10",
+        "v": ""
+       },
+       {
+        "addr": "slate",
+        "v": "42",
+        "tone": "done"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The result goes back",
+    "why": "The slate is small and will be wiped. What shall last has to go into a box.",
+    "panels": [
+     {
+      "id": "list",
+      "kind": "memory",
+      "title": "The list",
+      "cells": [
+       {
+        "addr": "1",
+        "v": "read box 8",
+        "tone": "seen"
+       },
+       {
+        "addr": "2",
+        "v": "read box 9",
+        "tone": "seen"
+       },
+       {
+        "addr": "3",
+        "v": "add them",
+        "tone": "seen"
+       },
+       {
+        "addr": "4",
+        "v": "write to box 10",
+        "tone": "now"
+       },
+       {
+        "addr": "5",
+        "v": "stop"
+       }
+      ],
+      "pointers": [
+       {
+        "id": "f",
+        "name": "finger",
+        "at": "4",
+        "tone": "now"
+       }
+      ]
+     },
+     {
+      "id": "box",
+      "kind": "memory",
+      "title": "The boxes and the slate",
+      "cells": [
+       {
+        "addr": "8",
+        "v": "30"
+       },
+       {
+        "addr": "9",
+        "v": "12"
+       },
+       {
+        "addr": "10",
+        "v": "42",
+        "tone": "now"
+       },
+       {
+        "addr": "slate",
+        "v": "42"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Stop",
+    "why": "This line says that there is no next one. Without it he would go on and read whatever stands below.",
+    "panels": [
+     {
+      "id": "list",
+      "kind": "memory",
+      "title": "The list",
+      "cells": [
+       {
+        "addr": "1",
+        "v": "read box 8",
+        "tone": "seen"
+       },
+       {
+        "addr": "2",
+        "v": "read box 9",
+        "tone": "seen"
+       },
+       {
+        "addr": "3",
+        "v": "add them",
+        "tone": "seen"
+       },
+       {
+        "addr": "4",
+        "v": "write to box 10",
+        "tone": "seen"
+       },
+       {
+        "addr": "5",
+        "v": "stop",
+        "tone": "now"
+       }
+      ],
+      "pointers": [
+       {
+        "id": "f",
+        "name": "finger",
+        "at": "5",
+        "tone": "now"
+       }
+      ]
+     },
+     {
+      "id": "box",
+      "kind": "memory",
+      "title": "The boxes and the slate",
+      "cells": [
+       {
+        "addr": "8",
+        "v": "30"
+       },
+       {
+        "addr": "9",
+        "v": "12"
+       },
+       {
+        "addr": "10",
+        "v": "42"
+       },
+       {
+        "addr": "slate",
+        "v": "42"
+       }
+      ]
+     }
+    ],
+    "result": "Box 10 holds 42"
+   }
+  ]
+ }
+}

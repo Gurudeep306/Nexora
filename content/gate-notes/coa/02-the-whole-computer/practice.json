@@ -1,0 +1,204 @@
+[
+ {
+  "id": "nx-coa-02-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Memory is byte addressable and every instruction is 16 bits long. A program without jumps starts at address 200. What is the value of PC **while the 7th instruction is being executed**?",
+  "answer": 214,
+  "solution": [
+   "16 bits are 2 bytes, so PC moves on by 2 in every fetch.",
+   "Seven fetches are over: $200 + 7 \\times 2 = 214$.",
+   "This is the address of the 8th instruction."
+  ],
+  "concept": "While an instruction runs, PC points to the next one.",
+  "common_wrong": [
+   {
+    "answer": 212,
+    "why": "That is where the 7th instruction itself stands. Its fetch has moved PC on already."
+   },
+   {
+    "answer": 207,
+    "why": "That counts instructions, but an address names a byte."
+   }
+  ],
+  "blocks": [
+   "fig-pc",
+   "ex-stride"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-02-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Instructions are 48 bits long, memory is byte addressable, and a program starts at address 90. Which of these can be the content of PC?",
+  "options": [
+   {
+    "l": "A",
+    "t": "150"
+   },
+   {
+    "l": "B",
+    "t": "180"
+   },
+   {
+    "l": "C",
+    "t": "200"
+   },
+   {
+    "l": "D",
+    "t": "246"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "48 bits are 6 bytes, so PC is $90 + 6k$.",
+   "$150 - 90 = 60$, $180 - 90 = 90$ and $246 - 90 = 156$ are multiples of 6.",
+   "$200 - 90 = 110 = 18 \\times 6 + 2$ is not."
+  ],
+  "concept": "Subtract the start, then divide by the length.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "200 lies 110 bytes after the start, and 110 leaves a remainder when it is divided by 6."
+   }
+  ],
+  "blocks": [
+   "trick-stride",
+   "fig-pc"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Memory is **word addressable** and a word has 32 bits. A program starts at 500. Its instructions are 1, 2, 3, 1 and 2 words long, in this order. An interrupt comes while the 4th instruction runs. Which address must be saved so that the program can go on later?",
+  "answer": 507,
+  "solution": [
+   "An address names a word, so lengths are counted in words.",
+   "Four instructions have been fetched: $1 + 2 + 3 + 1 = 7$ words.",
+   "PC holds $500 + 7 = 507$, where the 5th instruction begins. This address is saved."
+  ],
+  "concept": "The saved address is that of the next instruction.",
+  "common_wrong": [
+   {
+    "answer": 506,
+    "why": "That is the 4th instruction itself. It would run twice."
+   },
+   {
+    "answer": 528,
+    "why": "That counts bytes, but here every address names a whole word."
+   }
+  ],
+  "blocks": [
+   "ex-mixed",
+   "trap-pc"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-02-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`MOV @A, R2` copies R2 into the memory word whose address is kept in the memory word A. The instruction is 2 words long, and one trip to memory moves one word. How many trips to memory does it make in all, with its fetch?",
+  "answer": 4,
+  "solution": [
+   "Fetch: 2 words, 2 trips.",
+   "The address is kept in A: 1 trip to read it.",
+   "The result goes to memory: 1 trip to write it. R2 needs none.",
+   "$2 + 1 + 1 = 4$."
+  ],
+  "concept": "An indirect destination costs a read before the write.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "The word A holds an address, not the place itself. Reading it is a trip of its own."
+   },
+   {
+    "answer": 5,
+    "why": "MOV does not read the old content of its destination. ADD would."
+   }
+  ],
+  "blocks": [
+   "trick-trips",
+   "fig-trips"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-02-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which order of moves fetches an instruction correctly?\n\n1. IR ← MDR\n2. MAR ← PC\n3. MDR ← Memory[MAR]",
+  "options": [
+   {
+    "l": "A",
+    "t": "2, 3, 1"
+   },
+   {
+    "l": "B",
+    "t": "2, 1, 3"
+   },
+   {
+    "l": "C",
+    "t": "3, 2, 1"
+   },
+   {
+    "l": "D",
+    "t": "1, 2, 3"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Memory needs the address first: MAR ← PC.",
+   "Then the word comes: MDR ← Memory[MAR].",
+   "Only then is there something to copy into IR.",
+   "PC may count on at any time after move 2."
+  ],
+  "concept": "Address out, word back, word into IR.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Then IR would take what was left in MDR from the instruction before."
+   }
+  ],
+  "blocks": [
+   "fig-cycle"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-02-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "On N16 every instruction is one word long. How many trips to memory does this program make until it stops, with all fetches?\n\n```\n      LI    R1, 4\nloop: LOAD  R2, 20\n      ADD   R3, R3, R2\n      ADDI  R1, R1, -1\n      BNE   R1, R0, loop\n      STORE R3, 21\n      HALT\n```",
+  "answer": 24,
+  "solution": [
+   "The loop has 4 instructions and runs 4 times: 16 fetches.",
+   "`LI`, `STORE` and `HALT` are fetched once each: 3 more, so 19 fetches.",
+   "Data: `LOAD` runs 4 times, `STORE` once: 5 trips.",
+   "$19 + 5 = 24$."
+  ],
+  "concept": "Count every pass of a loop, and the fetches too.",
+  "common_wrong": [
+   {
+    "answer": 19,
+    "why": "Those are the fetches alone. The words that LOAD and STORE move cross the bus as well."
+   },
+   {
+    "answer": 9,
+    "why": "That counts each line once, but the loop runs four times."
+   }
+  ],
+  "blocks": [
+   "ex-loop",
+   "trick-trips"
+  ],
+  "source": "nexora"
+ }
+]
