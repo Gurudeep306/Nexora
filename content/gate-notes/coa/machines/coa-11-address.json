@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "io/address",
+ "title": "One address, one answer",
+ "hint": "Choose whom to talk to.",
+ "wide": true,
+ "data": {
+  "way": "one",
+  "to": "F000"
+ }
+}

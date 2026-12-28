@@ -1,0 +1,156 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "How many questions on average?",
+ "data": {
+  "steps": [
+   {
+    "title": "Device 1 calls",
+    "why": "The handler asks it first, so one question is enough.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "Caller",
+       "Questions"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "Device 1",
+         "1"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "Device 2",
+         "2"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "Device 3",
+         "3"
+        ]
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "Device 4",
+         "4"
+        ]
+       }
+      ]
+     }
+    ],
+    "result": "1 question"
+   },
+   {
+    "title": "Device 4 calls",
+    "why": "Three devices say no before the right one says yes.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "Caller",
+       "Questions"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "Device 1",
+         "1"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "Device 2",
+         "2"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "Device 3",
+         "3"
+        ]
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "Device 4",
+         "4"
+        ],
+        "tone": "now"
+       }
+      ]
+     }
+    ],
+    "result": "4 questions"
+   },
+   {
+    "title": "All four call equally often",
+    "why": "Then each row counts the same.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "Caller",
+       "Questions"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "Device 1",
+         "1"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "Device 2",
+         "2"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "Device 3",
+         "3"
+        ]
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "Device 4",
+         "4"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "f",
+      "kind": "formula",
+      "lines": [
+       {
+        "id": "l0",
+        "tex": "\\frac{1+2+3+4}{4} = \\now{2.5}"
+       }
+      ]
+     }
+    ],
+    "result": "2.5 questions on average"
+   }
+  ]
+ }
+}

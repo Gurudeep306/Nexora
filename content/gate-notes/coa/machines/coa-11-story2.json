@@ -1,0 +1,137 @@
+{
+ "kind": "computer",
+ "view": "story/tell",
+ "title": "A call while you cook",
+ "hint": "What has to be on the note?",
+ "wide": true,
+ "data": {
+  "nodes": [
+   {
+    "id": "you",
+    "part": "person",
+    "name": "You",
+    "at": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "pot",
+    "part": "house",
+    "name": "The recipe",
+    "at": [
+     2,
+     0
+    ]
+   },
+   {
+    "id": "door",
+    "part": "house",
+    "name": "The door",
+    "at": [
+     2,
+     2
+    ]
+   }
+  ],
+  "links": [
+   {
+    "a": "you",
+    "b": "pot"
+   },
+   {
+    "a": "you",
+    "b": "door"
+   }
+  ],
+  "steps": [
+   {
+    "title": "The bell rings at line 7",
+    "why": "You are pouring milk. If you ran off now, it would go on the floor. So you finish pouring first.",
+    "notes": {
+     "you": "line 7: pour milk"
+    },
+    "packets": [
+     {
+      "id": "b",
+      "at": [
+       "door",
+       "you",
+       0.5
+      ],
+      "name": "ring",
+      "tone": "now"
+     }
+    ],
+    "tones": {
+     "pot": "now"
+    }
+   },
+   {
+    "title": "You run at once, without a note",
+    "why": "You talk for ten minutes. When you come back, you do not know which line comes next. You add the milk twice.",
+    "notes": {
+     "you": "which line?"
+    },
+    "tones": {
+     "you": "bad"
+    },
+    "result": "the cake is spoiled"
+   },
+   {
+    "title": "Now with a note: “go on at line 8”",
+    "why": "Line 7 is done, so the note names the line after it. With line 7 on it, you would pour the milk again.",
+    "notes": {
+     "you": "note: line 8"
+    },
+    "tones": {
+     "you": "done"
+    }
+   },
+   {
+    "title": "You turn off the bell",
+    "why": "While you write the note a second ring would only confuse you. It may come later.",
+    "notes": {
+     "you": "note: line 8, bell off"
+    },
+    "tones": {
+     "door": "seen"
+    }
+   },
+   {
+    "title": "You deal with the door",
+    "why": "This is the real work. It is quite different from the cake, and has a list of its own.",
+    "notes": {
+     "door": "takes a parcel"
+    },
+    "tones": {
+     "door": "now"
+    },
+    "packets": [
+     {
+      "id": "p",
+      "at": [
+       "door",
+       "you",
+       0.5
+      ],
+      "name": "parcel",
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "Back to line 8, bell on",
+    "why": "The note tells you where to go on. The cake will never know that you were away.",
+    "notes": {
+     "you": "line 8",
+     "door": ""
+    },
+    "tones": {
+     "pot": "done"
+    },
+    "result": "nothing lost"
+   }
+  ]
+ }
+}

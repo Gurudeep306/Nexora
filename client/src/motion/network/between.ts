@@ -58,6 +58,7 @@ const same = (a: Item, b: Item): boolean => {
   if (a.k !== b.k) return false
   if (a.k === 'text' && b.k === 'text') return a.t === b.t && a.anchor === b.anchor
   if (a.k === 'tex' && b.k === 'tex') return a.tex === b.tex && a.w === b.w
+  if (a.k === 'img' && b.k === 'img') return a.href === b.href && a.w === b.w
   if (a.k === 'part' && b.k === 'part') return a.part === b.part
   if (a.k === 'path' && b.k === 'path') return shape(a.d) === shape(b.d) || b.d.startsWith(a.d)
   return true

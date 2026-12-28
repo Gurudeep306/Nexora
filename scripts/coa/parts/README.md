@@ -1,0 +1,17 @@
+# Real hardware for the Computer Organisation course
+
+Modelled in code, rendered with Blender's path tracer. All models are our own: no photo, no licence question. Marks on the chips are invented.
+
+```bash
+python3 -m venv /tmp/bl && /tmp/bl/bin/pip install bpy pillow       # Blender as a Python package
+/tmp/bl/bin/python scripts/coa/parts/render.py cpu dimm              # FAST=1 for a quick look; pictures land in /tmp/coa-parts
+```
+
+| File | Holds |
+|---|---|
+| `kit.py` | Surfaces (`M`), shapes (`box`, `slab`, `poly`, `cyl`, `text`, `many`), light, camera (`shoot`). 1 unit = 1 cm |
+| `models.py` | One function for each part: `cpu`, `dimm`, `ssd`, `dip`, `disk`, small `chip` and `cap` |
+| `render.py` | Which part is shown how. Three-quarter from above, light from the upper left, clear background with a soft shadow |
+| `bench.py` | A drawing of a figure as a circuit board, straight from above (made for all figures by `../boards.mjs`) |
+
+A new group of parts gets its own `models_<group>.py` and uses `kit.py` as it is.

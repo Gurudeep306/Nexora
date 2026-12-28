@@ -1025,7 +1025,7 @@
           "reason": "Overwriting the PC with the ISR address before saving it destroys the return address."
         }
       ],
-      "shortcut": "\"Finish – Save – Jump\": the current instruction must end first, and you can only save the PC before you overwrite it.",
+      "shortcut": "Finish, save, jump. The new address would overwrite the old PC, so (i) comes before (ii): (A).\n\n- **Works when:** the processor has no pipeline, so exactly one instruction is running.\n- **Fails when:** there is a pipeline. Then it must first be decided which of several instructions are finished.",
       "pitfalls": [
         "Thinking an asynchronous interrupt stops the CPU immediately — it is recognised only at an instruction boundary.",
         "Swapping (i) and (ii): once the PC is loaded with the ISR address, the return address is gone."

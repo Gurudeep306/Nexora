@@ -1,0 +1,132 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "Interrupted during a jump",
+ "data": {
+  "steps": [
+   {
+    "title": "BNZ is fetched",
+    "why": "PC has moved on to 108, as always.",
+    "panels": [
+     {
+      "id": "m",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "100",
+        "v": "LI R1, 3"
+       },
+       {
+        "addr": "102",
+        "v": "loop: OUT R1"
+       },
+       {
+        "addr": "104",
+        "v": "DEC R1"
+       },
+       {
+        "addr": "106",
+        "v": "BNZ loop",
+        "tone": "now"
+       },
+       {
+        "addr": "108",
+        "v": "HALT"
+       }
+      ],
+      "pointers": [
+       {
+        "id": "pc",
+        "name": "PC",
+        "at": "108",
+        "tone": "now"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "R1 is not 0, so it jumps",
+    "why": "The jump is this instruction’s work, and an instruction is always finished. PC becomes 102.",
+    "panels": [
+     {
+      "id": "m",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "100",
+        "v": "LI R1, 3"
+       },
+       {
+        "addr": "102",
+        "v": "loop: OUT R1"
+       },
+       {
+        "addr": "104",
+        "v": "DEC R1"
+       },
+       {
+        "addr": "106",
+        "v": "BNZ loop",
+        "tone": "now"
+       },
+       {
+        "addr": "108",
+        "v": "HALT"
+       }
+      ],
+      "pointers": [
+       {
+        "id": "pc",
+        "name": "PC",
+        "at": "102",
+        "tone": "now"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Now PC is saved",
+    "why": "What is saved is where the program would go next, and that is the loop.",
+    "panels": [
+     {
+      "id": "m",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "100",
+        "v": "LI R1, 3"
+       },
+       {
+        "addr": "102",
+        "v": "loop: OUT R1"
+       },
+       {
+        "addr": "104",
+        "v": "DEC R1"
+       },
+       {
+        "addr": "106",
+        "v": "BNZ loop"
+       },
+       {
+        "addr": "108",
+        "v": "HALT"
+       }
+      ],
+      "pointers": [
+       {
+        "id": "pc",
+        "name": "PC",
+        "at": "102",
+        "tone": "now"
+       }
+      ]
+     }
+    ],
+    "result": "102, not 108"
+   }
+  ]
+ }
+}

@@ -51,7 +51,9 @@ test('nothing leaves the stage, no two things share an id, and every move is smo
           assert.ok(items.length <= 320, `${at(i)}: ${items.length} shapes`);
           for (const it of items) {
             const b = box(it);
-            assert.ok(!b || (b.every(Number.isFinite) && b[0] >= -3 && b[1] >= -3 && b[2] <= w * 1.09 + 3 && b[3] <= lay.h + 4), `${at(i)}: ${it.id} is off the stage: ${b}`);
+            // Only the empty rim of a circuit board (RIM, 0.6 of a 10 px unit) may be cut off at the sides.
+            const side = it.id.endsWith('.bench') ? 6.1 : 3;
+            assert.ok(!b || (b.every(Number.isFinite) && b[0] >= -side && b[1] >= -3 && b[2] <= w * 1.09 + side && b[3] <= lay.h + 4), `${at(i)}: ${it.id} is off the stage: ${b}`);
           }
           if (!i) return;
           const move = B.change(lay.steps[i - 1], items);

@@ -28,6 +28,8 @@ export type Item = Common &
     | { k: 'window'; x: number; y: number; w: number; h: number }
     /** M, L, C and Z with absolute numbers, so that it can be moved. The class nt-hatch fills with hatching. */
     | { k: 'path'; cls: string; d: string }
+    /** A picture from public/: x, y is its top left corner. */
+    | { k: 'img'; cls: string; x: number; y: number; w: number; h: number; href: string }
     /** x, y is its centre. */
     | { k: 'part'; x: number; y: number; part: Part }
     /** x, y is its centre. `drag`: the control it sets, and the line it runs on. */

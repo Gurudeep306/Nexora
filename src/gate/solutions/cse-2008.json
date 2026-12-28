@@ -2086,7 +2086,8 @@
       "pitfalls": [
         "Thinking an unprivileged RFE is harmless — it would let user code switch to kernel mode."
       ],
-      "verification": "The two clearly-true statements (II and III) appear together only in option (D); no option lists \"II and III\" alone."
+      "verification": "The two clearly-true statements (II and III) appear together only in option (D); no option lists \"II and III\" alone.",
+      "shortcut": "RFE changes the mode, so it must be privileged (II), and nothing may come in between (III). Only (D) has both.\n\n- **Works when:** mode and PC are restored together.\n- **Fails when:** the options contain “II and III only”. Then “trap instruction” (I) has to be decided. The key counts RFE as one, because it changes the mode like a trap."
     },
     "cse-2008-cs-35": {
       "approach": "Inclusion means every block in L1 is also present in L2. The only unavoidable requirement is capacity; write policy concerns values, not presence, and associativity mismatches can be handled by back-invalidation.",

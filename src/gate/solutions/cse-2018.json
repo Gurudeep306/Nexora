@@ -1051,7 +1051,8 @@
           "reason": "Loading the new PC before pushing would lose the old PC/status of L."
         }
       ],
-      "verification": "S must be last (return to L) and Q first (instruction boundary); P must precede T so the old PC is saved — only QPTRS fits."
+      "verification": "S must be last (return to L) and Q first (instruction boundary); P must precede T so the old PC is saved — only QPTRS fits.",
+      "shortcut": "Two anchors: finish first (Q), restore last (S). That leaves (A) and (D). The new PC (T) would destroy the old one, so save (P) before it: (A).\n\n- **Works when:** saving and jumping are separate events.\n- **Fails when:** the old PC is kept in a register of its own by the hardware. Then both happen in one step."
     },
     "cse-2018-cs-10": {
       "approach": "Write the average access time as a weighted average over fault and no-fault accesses and solve for the fault rate p.",

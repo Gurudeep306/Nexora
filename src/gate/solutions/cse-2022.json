@@ -955,7 +955,8 @@
           "reason": "CPU executes I/O instructions for every word."
         }
       ],
-      "verification": "Standard COA fact: DMA (burst mode) is the preferred method for high-speed block devices like disks."
+      "verification": "Standard COA fact: DMA (burst mode) is the preferred method for high-speed block devices like disks.",
+      "shortcut": "**Bulk** and **disk** together mean DMA: (A). In all other ways an instruction has to touch every word.\n\n- **Works when:** a block is moved.\n- **Fails when:** single keys are moved. The start of a DMA transfer would cost more than the letter."
     },
     "cse-2022-cs-8": {
       "approach": "Concept tested: **overflow in 2's-complement addition**. Decode each pair; only two operands of the same sign can overflow, when their sum leaves $-8 \\dots 7$.",

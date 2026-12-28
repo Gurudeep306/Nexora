@@ -1,0 +1,157 @@
+{
+ "kind": "computer",
+ "view": "story/tell",
+ "title": "Ordering in a big canteen",
+ "hint": "Three different things go wrong here. Which?",
+ "wide": true,
+ "data": {
+  "nodes": [
+   {
+    "id": "you",
+    "part": "person",
+    "name": "You",
+    "at": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "c1",
+    "part": "shop",
+    "name": "Counter 1, tea",
+    "at": [
+     2,
+     0
+    ]
+   },
+   {
+    "id": "c2",
+    "part": "shop",
+    "name": "Counter 2, dosa",
+    "at": [
+     2,
+     1
+    ]
+   },
+   {
+    "id": "c3",
+    "part": "shop",
+    "name": "Counter 3, juice",
+    "at": [
+     2,
+     2
+    ]
+   }
+  ],
+  "links": [
+   {
+    "a": "you",
+    "b": "c1"
+   },
+   {
+    "a": "you",
+    "b": "c2"
+   },
+   {
+    "a": "you",
+    "b": "c3"
+   }
+  ],
+  "steps": [
+   {
+    "title": "You call “One dosa!” into the hall",
+    "why": "Three counters hear you, and each thinks that another one is meant. Nobody starts.",
+    "notes": {
+     "you": "one dosa!"
+    },
+    "tones": {
+     "c1": "seen",
+     "c2": "seen",
+     "c3": "seen"
+    },
+    "result": "no dosa"
+   },
+   {
+    "title": "A number says who is meant",
+    "why": "“Counter 2: one dosa.” Now everybody else can go on with their work. A device needs such a number too: its address.",
+    "packets": [
+     {
+      "id": "o",
+      "at": [
+       "you",
+       "c2",
+       0.5
+      ],
+      "name": "2",
+      "tone": "now"
+     }
+    ],
+    "notes": {
+     "you": "counter 2"
+    },
+    "tones": {
+     "c2": "now"
+    }
+   },
+   {
+    "title": "You order the next one too fast",
+    "why": "The cook is still writing. The second order is never heard. You are quicker than the counter, just as a processor is quicker than its devices.",
+    "packets": [
+     {
+      "id": "p",
+      "at": [
+       "you",
+       "c2",
+       0.8
+      ],
+      "name": "2",
+      "tone": "bad"
+     }
+    ],
+    "result": "an order is lost"
+   },
+   {
+    "title": "The cook nods",
+    "why": "You agree on a rule: no new order before the nod. Now it does not matter how slow the counter is.",
+    "packets": [
+     {
+      "id": "n",
+      "at": [
+       "c2",
+       "you",
+       0.5
+      ],
+      "name": "nod",
+      "tone": "done"
+     }
+    ],
+    "tones": {
+     "c2": "done"
+    },
+    "notes": {
+     "you": "waits for the nod"
+    }
+   },
+   {
+    "title": "Is it ready? Is it ready?",
+    "why": "Nobody calls you, so you walk over again and again. Most of the walks are for nothing. This is polling.",
+    "packets": [
+     {
+      "id": "q",
+      "at": [
+       "you",
+       "c2",
+       0.4
+      ],
+      "name": "ready?",
+      "tone": "now"
+     }
+    ],
+    "notes": {
+     "you": "asks again"
+    },
+    "result": "many walks, one dosa"
+   }
+  ]
+ }
+}
