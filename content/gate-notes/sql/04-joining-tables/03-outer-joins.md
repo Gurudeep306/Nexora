@@ -16,14 +16,14 @@ sources:
 updated: "2026-12-28"
 ---
 
-The college prints a notice: every department with its students. You join `department` and `student` and send the list. An hour later somebody from Chemistry stands at your door. **The department is not on the notice at all.** It has no students yet, so the join left it out without a word.
+The railway writes to every passenger: “These are your bookings.” You join `passenger` and `booking` and hand over the list. A day later Zoya Sheikh calls: no mail came. **The name is not on the list at all.** Zoya has an account but has not booked yet, so the join left it out without a word.
 
 Scope: **GATE 2027**, and a favourite of SQL interviews: “find those who have none”.
 
 :::why{#why}
 - **The problem:** A list must show everybody, also those who have nothing beside their name.
 - **The obvious way:** Join the two tables, as before.
-- **Where it hurts:** A join writes one row for each pair. Chemistry is in no pair, so it is in no row. No error tells you.
+- **Where it hurts:** A join writes one row for each pair. Zoya is in no pair, so in no row. No error tells you.
 - **The idea:** Say which table must be complete. Its rows without a partner are written too, with `NULL` in the empty places.
 :::
 
@@ -34,27 +34,27 @@ Scope: **GATE 2027**, and a favourite of SQL interviews: “find those who have 
 - **Kept table:** The table whose rows are all in the answer.
 :::
 
-## Fill in the notice by hand
+## Fill in the list by hand
 
 :::machine{#fig-hand spec="sql-04-o-hand" depth="quick"}
 :::
 
-1. Take the departments one after the other.
-2. For each student of the department, write a line.
-3. **No student? Write one line with the department, and leave the name empty.**
+1. Take the passengers one after the other.
+2. For each booking of the passenger, write a line.
+3. **No booking? Write one line with the name, and leave the rest empty.**
 
 The third step is the whole difference. In SQL it is one word:
 
-:::sql{#sql-first db="college" title="Every department with its students"}
+:::sql{#sql-first db="railway" title="Every passenger, with the bookings"}
 ```sql
-SELECT d.name AS department, s.name AS student
-FROM department d
-LEFT JOIN student s ON s.dept_id = d.dept_id
-ORDER BY d.name, s.roll;
+SELECT p.name, b.pnr, b.train_no, b.status
+FROM passenger p
+LEFT JOIN booking b ON b.pid = p.pid
+ORDER BY p.pid, b.pnr;
 ```
 :::
 
-Take the word `LEFT` away and run it again. Chemistry is gone.
+Open it, take the word `LEFT` away and run it again: 13 rows, and Zoya is gone. **How it runs** shows you at which step.
 
 :::intuition{#picture title="Keep this picture" depth="quick"}
 `ON` draws the lines between the two tables. The word before `JOIN` only decides what happens to the rows **without** a line.
@@ -62,7 +62,7 @@ Take the word `LEFT` away and run it again. Chemistry is gone.
 
 :::world{#world}
 - **Attendance:** All pupils of the class, with a mark if they were there. The empty places are the point of the list.
-- **A shop:** Customers who registered and never ordered. They get a letter.
+- **A shop:** Customers who registered and never ordered. They get a voucher.
 - **Two bank statements:** Match them line by line. What stands on one side only is a mistake to look into.
 - **When not to:** If a row without a partner means nothing to the question, use a plain `JOIN`. “Students with their marks” does not want students without any.
 :::
@@ -186,23 +186,23 @@ Lonely on the left: 2 and NULL. On the right: 3.
 
 **Rule:** `A LEFT JOIN B ON …  WHERE B.key IS NULL` gives the rows of `A` without a partner in `B`. Test a column of `B` that can never be `NULL` in a real row: its key.
 
-::::example{#ex-project level="medium" title="Who works on no project?" depth="quick"}
-`emp(emp_id, name)` and `works_on(emp_id, project_id, hours)`.
+::::example{#ex-unpaid level="medium" title="Which booking is not paid?" depth="quick"}
+`booking(pnr, pid, …)` and `payment(pay_id, pnr, amount, method)`.
 
-:::step{why="Employees are asked for, so they must all be there first."}
-`FROM emp e LEFT JOIN works_on w ON w.emp_id = e.emp_id`
+:::step{why="Bookings are asked for, so they must all be there first."}
+`FROM booking b LEFT JOIN payment p ON p.pnr = b.pnr`
 :::
 
 :::step{why="Now keep only the rows that had to be filled with NULL."}
-`WHERE w.emp_id IS NULL`
+`WHERE p.pay_id IS NULL`
 :::
 
-:::step{why="The employee's own columns are never empty by accident. Print those."}
-`SELECT e.name`. Every column of `w` would be `NULL` here.
+:::step{why="Every column of payment is NULL in these rows. Print the booking."}
+`SELECT b.pnr, b.status`
 :::
 
 :::answer
-In the company database: **Anita, Isha and Jai.** Write `w.emp_id`, not `e.emp_id`: the second is the key of `emp` and never `NULL`.
+**4109**, still on the waiting list. Write `p.pnr` or `p.pay_id`, not `b.pnr`: that is the key of `booking` and never `NULL`.
 :::
 ::::
 
@@ -250,19 +250,19 @@ This real row has `NULL` in `marks`.
 :::
 ::::
 
-::::example{#ex-notin view="row" level="gate" title="NOT IN finds nobody" adds="one NULL in the list empties the other way of asking" depth="quick"}
-`WHERE teacher_id NOT IN (SELECT teacher_id FROM course)` looks like the same question. Is it?
+::::example{#ex-notin view="row" level="gate" title="NOT IN finds nothing" adds="one NULL in the list empties the other way of asking" depth="quick"}
+Which seats of train 29311 are free? Somebody writes `seat_no NOT IN (SELECT seat_no FROM booking …)`.
 
 :::step{why="NOT IN means: different from every value of the list."}
-Robotics puts a `NULL` into the list.
+Booking 4113 was cancelled and has no seat. It puts a `NULL` into the list.
 :::
 
-:::step{why="T5 <> NULL is not known, so WHERE never sees true."}
-No teacher passes.
+:::step{why="'S3-42' <> NULL is not known, so WHERE never sees true."}
+No seat passes.
 :::
 
 :::answer
-**No: 0 rows instead of Kabir.** `LEFT JOIN … IS NULL` is not disturbed by it.
+**0 rows instead of S3-42.** `LEFT JOIN … IS NULL` is not disturbed by the `NULL`.
 :::
 
 :::machine{#fig-ex-notin spec="sql-04-n-ex-notin" depth="quick"}
@@ -274,6 +274,8 @@ No teacher passes.
 :::solve{id="nx-sql-04-03-s03" view="row" depth="quick"}
 :::
 :::solve{id="nx-sql-04-03-s04" view="row" depth="quick"}
+:::
+:::solve{id="nx-sql-04-03-s09" view="row" depth="quick"}
 :::
 
 ## ON or WHERE?
@@ -288,23 +290,23 @@ No teacher passes.
 
 **Rule:** a condition on the **other** table belongs in `ON`. In `WHERE` it throws out the rows with `NULL`, and your `LEFT JOIN` has become an inner join.
 
-::::example{#ex-place level="medium" title="All students, with marks in Networks" depth="quick"}
-“Print every student, with the marks in `C2` if there are any.” Where does `course_id = 'C2'` go?
+::::example{#ex-place level="medium" title="All trains, with the fare in 3A" depth="quick"}
+“Print every train, with its fare in class `3A` if it has one.” Where does `class = '3A'` go?
 
-:::step{why="Is it about who is on the list, or about what stands beside the name?"}
-About what stands beside. The list is “every student”.
+:::step{why="Is it about which trains are on the list, or about what stands beside them?"}
+About what stands beside. The list is “every train”.
 :::
 
 :::step{why="So it helps to choose the partner."}
-`ON e.roll = s.roll AND e.course_id = 'C2'`
+`ON f.train_no = t.train_no AND f.class = '3A'`
 :::
 
-:::step{why="Check with somebody who does not take the course."}
-Omar finds no partner, and is kept with `NULL`.
+:::step{why="Check with a train that has no 3A."}
+29311 has only sleeper class. It finds no partner, and is kept with `NULL`.
 :::
 
 :::answer
-**8 rows**, two of them with marks: Asha 75 and Divya 89. In `WHERE`, only these 2 rows are left.
+**6 rows**, three of them with a fare: 1180, 1180 and 1490. In `WHERE`, only these 3 are left.
 :::
 ::::
 
@@ -388,23 +390,23 @@ That row says C5: not C1, and not `NULL`.
 
 **Rule:** to count with zeros, keep the table of the groups with `LEFT JOIN`, and count the **key of the other table**.
 
-::::example{#ex-zero level="medium" title="Courses given by each teacher" depth="quick"}
-Print every teacher with the number of courses. Kabir has 0.
+::::example{#ex-zero level="medium" title="Bookings for each run" depth="quick"}
+A run is one train on one day. Print every run with the number of its bookings. The train 29417 has none on 21 January.
 
-:::step{why="Every teacher, so teacher is kept."}
-`teacher t LEFT JOIN course c ON c.teacher_id = t.teacher_id`
+:::step{why="Every run, so run is kept. Its key has two columns, so ON needs both."}
+`run r LEFT JOIN booking b ON b.train_no = r.train_no AND b.day = r.day`
 :::
 
-:::step{why="One row for each teacher. Two teachers may share a name, so group by the key too."}
-`GROUP BY t.teacher_id, t.name`
+:::step{why="One row for each run, so group by its whole key."}
+`GROUP BY r.train_no, r.day`
 :::
 
-:::step{why="Kabir's group has one row, and it is empty. Do not count the row, count the course."}
-`count(c.course_id)`
+:::step{why="The group of 21 January has one row, and it is empty. Do not count the row, count the booking."}
+`count(b.pnr)`
 :::
 
 :::answer
-**Meera 2, Arun 1, Leela 1, John 1, Kabir 0.** With `count(*)` Kabir has 1.
+**8 rows:** 3, 1, 1, 3, 1, 2, 2 and **0**. With `count(*)` the last one says 1, for a train that nobody has booked.
 :::
 ::::
 
@@ -415,7 +417,7 @@ See `LEFT JOIN` and `count(*)` with `GROUP BY` in one query, and look for a wron
 
 - **Works when:** the count is of things in the second table.
 - **Fails when:** the rows themselves are counted, as in “how many lines has the notice?”.
-- **Example:** replace `count(*)` by `count(s.roll)`.
+- **Example:** replace `count(*)` by `count(t.train_no)`.
 :::
 
 ::::example{#ex-sum view="row" level="easy" title="The sum of nothing" adds="sum gives NULL, not 0, for an empty group" depth="quick"}

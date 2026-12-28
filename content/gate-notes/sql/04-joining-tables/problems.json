@@ -924,5 +924,45 @@
     "sql": "UPDATE orders SET status = 'returned';"
    }
   ]
+ },
+ {
+  "id": "nx-sql-04-03-s09",
+  "title": "Trains that run empty",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Who has none",
+   "Two columns in ON"
+  ],
+  "ask": "A run is one train on one day. Print `train_no` and `day` of every run for which there is **no** booking at all.",
+  "hints": [
+   "The key of `run` has two columns. A booking names both.",
+   "`LEFT JOIN booking b ON … AND …`, then keep the rows without a partner."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT r.train_no, r.day\nFROM run r\nLEFT JOIN booking b ON b.train_no = r.train_no\n                   AND b.day = r.day\nWHERE b.pnr IS NULL;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT r.train_no, r.day FROM run r LEFT JOIN booking b ON b.train_no = r.train_no WHERE b.pnr IS NULL",
+    "why": "You compared only the train. A booking for the same train on another day is no partner."
+   },
+   {
+    "sql": "SELECT r.train_no, r.day FROM run r LEFT JOIN booking b ON b.train_no = r.train_no AND b.day = r.day WHERE b.seat_no IS NULL",
+    "why": "A waiting or cancelled booking has no seat, but it is a booking. Test the key, `pnr`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a second empty run",
+    "sql": "INSERT INTO run VALUES (29205, '2027-01-20', 2);"
+   },
+   {
+    "name": "nobody has booked anything",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
+   }
+  ]
  }
 ]

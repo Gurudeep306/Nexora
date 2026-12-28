@@ -1,31 +1,31 @@
 {
   "kind": "sql",
   "view": "joins/kinds",
-  "title": "Four joins, the same two tables",
-  "hint": "Choose which rows are kept. The lines never change.",
+  "title": "Bookings and seats: which rows are kept?",
+  "hint": "Seats of two trains. 4113 was cancelled and has no seat, and two seats are still free.",
   "wide": true,
   "data": {
-    "setup": "CREATE TABLE student (name text, dept text);\nCREATE TABLE dept (id text, building text);\nINSERT INTO student VALUES ('Asha', 'CS'), ('Ravi', 'CS'), ('Nisha', 'EE'), ('Zoya', NULL);\nINSERT INTO dept VALUES ('CS', 'Block A'), ('EE', 'Block B'), ('CH', 'Block D');",
+    "setup": "CREATE TABLE booking (pnr integer, seat_no text);\nCREATE TABLE seat (seat_no text, class text);\nINSERT INTO booking VALUES (4107, 'S3-41'), (4112, 'C1-12'), (4113, NULL);\nINSERT INTO seat VALUES ('C1-12', 'CC'), ('C1-13', 'CC'), ('S3-41', 'SL'), ('S3-42', 'SL');",
     "names": [
-      "student",
-      "dept"
+      "booking",
+      "seat"
     ],
     "on": [
-      "dept",
-      "id"
+      "seat_no",
+      "seat_no"
     ],
     "keys": [
-      "name",
-      "id"
+      "pnr",
+      "seat_no"
     ],
     "kind": "left",
     "asks": {
-      "a": "SELECT name, dept FROM student ORDER BY name",
-      "b": "SELECT id, building FROM dept ORDER BY building",
-      "inner": "SELECT s.name, d.id, d.building\nFROM student s\nJOIN dept d ON d.id = s.dept\nORDER BY s.name, d.id",
-      "left": "SELECT s.name, d.id, d.building\nFROM student s\nLEFT JOIN dept d ON d.id = s.dept\nORDER BY s.name, d.id",
-      "right": "SELECT s.name, d.id, d.building\nFROM student s\nRIGHT JOIN dept d ON d.id = s.dept\nORDER BY s.name, d.id",
-      "full": "SELECT s.name, d.id, d.building\nFROM student s\nFULL JOIN dept d ON d.id = s.dept\nORDER BY s.name, d.id"
+      "a": "SELECT pnr, seat_no FROM booking ORDER BY pnr",
+      "b": "SELECT seat_no, class FROM seat ORDER BY seat_no",
+      "inner": "SELECT b.pnr, s.seat_no, s.class\nFROM booking b\nJOIN seat s ON s.seat_no = b.seat_no\nORDER BY b.pnr, s.seat_no",
+      "left": "SELECT b.pnr, s.seat_no, s.class\nFROM booking b\nLEFT JOIN seat s ON s.seat_no = b.seat_no\nORDER BY b.pnr, s.seat_no",
+      "right": "SELECT b.pnr, s.seat_no, s.class\nFROM booking b\nRIGHT JOIN seat s ON s.seat_no = b.seat_no\nORDER BY b.pnr, s.seat_no",
+      "full": "SELECT b.pnr, s.seat_no, s.class\nFROM booking b\nFULL JOIN seat s ON s.seat_no = b.seat_no\nORDER BY b.pnr, s.seat_no"
     }
   }
 }

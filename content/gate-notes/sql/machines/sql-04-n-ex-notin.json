@@ -1,30 +1,30 @@
 {
   "kind": "sql",
   "view": "compare/two",
-  "title": "LEFT JOIN and NOT IN",
-  "hint": "One NULL in the list, and the second query finds nobody.",
+  "title": "Free seats, asked in two ways",
+  "hint": "The cancelled booking 4113 has no seat. Its NULL is in the list.",
   "data": {
-    "db": "college",
+    "db": "railway",
     "names": [
       "LEFT JOIN",
       "NOT IN"
     ],
     "asks": {
-      "a": "SELECT t.name\nFROM teacher t\nLEFT JOIN course c ON c.teacher_id = t.teacher_id\nWHERE c.course_id IS NULL",
-      "b": "SELECT t.name\nFROM teacher t\nWHERE t.teacher_id NOT IN\n  (SELECT teacher_id FROM course)"
+      "a": "SELECT s.seat_no\nFROM seat s\nLEFT JOIN booking b\n  ON b.train_no = s.train_no\n  AND b.seat_no = s.seat_no\nWHERE s.train_no = 29311\n  AND b.pnr IS NULL",
+      "b": "SELECT s.seat_no\nFROM seat s\nWHERE s.train_no = 29311\n  AND s.seat_no NOT IN\n    (SELECT seat_no FROM booking\n     WHERE train_no = 29311)"
     },
     "lit": [
       [
-        "c.course_id IS NULL"
+        "b.pnr IS NULL"
       ],
       [
-        "NOT IN"
+        "AND s.seat_no NOT IN"
       ]
     ],
     "say": [
-      "Kabir has no line, and so is found.",
-      "The list holds NULL, from Robotics. Is T5 different from something unknown? Unknown, so WHERE drops the row.",
-      "The two look alike and differ as soon as the list holds one NULL."
+      "Nobody has booked S3-42, so it finds no partner.",
+      "The list holds S3-41 and NULL. Is S3-42 different from something unknown? Unknown, so WHERE drops the row.",
+      "The two look alike, and differ as soon as the list holds one NULL."
     ]
   }
 }

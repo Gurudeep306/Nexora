@@ -2,124 +2,137 @@
   "kind": "sql",
   "view": "story/tell",
   "title": "Down the list, and nobody is left out",
-  "hint": "CH has no line. It is written all the same.",
+  "hint": "Zoya Sheikh has no line, and is written all the same.",
   "wide": true,
   "data": {
-    "setup": "CREATE TABLE student (name text, dept text);\nCREATE TABLE dept (id text, building text);\nINSERT INTO student VALUES ('Asha', 'CS'), ('Ravi', 'CS'), ('Nisha', 'EE'), ('Zoya', NULL);\nINSERT INTO dept VALUES ('CS', 'Block A'), ('EE', 'Block B'), ('CH', 'Block D');",
+    "db": "railway",
     "asks": {
-      "d": "SELECT id, building FROM dept ORDER BY building",
-      "s": "SELECT name, dept FROM student ORDER BY name",
-      "out": "SELECT coalesce(s.name, '-') AS k, d.id, d.building, s.name FROM dept d LEFT JOIN student s ON s.dept = d.id ORDER BY d.building, s.name"
+      "p": "SELECT pid, name FROM passenger WHERE pid IN (5, 7, 8) ORDER BY pid",
+      "b": "SELECT pnr, pid, train_no FROM booking WHERE pid IN (5, 7, 8) ORDER BY pnr",
+      "out": "SELECT coalesce(b.pnr::text, '-') AS k, p.name, b.pnr, b.train_no FROM passenger p LEFT JOIN booking b ON b.pid = p.pid WHERE p.pid IN (5, 7, 8) ORDER BY p.pid, b.pnr"
     },
     "steps": [
       {
         "title": "The list to be filled",
-        "text": "Every department has to be on the notice, with its students beside it. So go down the list of departments, not the list of students.",
+        "text": "Every passenger has to be in the mail, with the bookings beside the name. So go down the list of passengers, not the list of bookings.",
         "show": [
           {
-            "of": "d",
-            "name": "dept",
+            "of": "p",
+            "as": "p",
+            "name": "passenger",
             "lit": {
-              "id": "now"
+              "name": "now"
             }
           },
           {
-            "of": "s",
-            "name": "student"
+            "of": "b",
+            "name": "booking"
           }
         ]
       },
       {
-        "title": "CS and EE find their students",
-        "text": "CS is found twice, so it gets two lines. EE gets one.",
+        "title": "5 and 7 find their bookings",
+        "text": "Divya Rao is found three times and gets three lines. John Mathew gets one.",
         "show": [
           {
-            "of": "d",
-            "name": "dept",
+            "of": "p",
+            "as": "p",
+            "name": "passenger",
             "lit": {
-              "CS": "now",
-              "EE": "now"
+              "5": "now",
+              "7": "now"
             }
           },
           {
-            "of": "s",
-            "name": "student",
+            "of": "b",
+            "name": "booking",
             "lit": {
-              "Asha": "now",
-              "Ravi": "now",
-              "Nisha": "now"
+              "4108": "now",
+              "4109": "now",
+              "4110": "now",
+              "4112": "now"
             }
-          }
-        ],
-        "links": [
-          [
-            "d:CS",
-            "s:Asha"
-          ],
-          [
-            "d:CS",
-            "s:Ravi"
-          ],
-          [
-            "d:EE",
-            "s:Nisha"
-          ]
-        ]
-      },
-      {
-        "title": "CH finds nobody",
-        "text": "An inner join would now drop the department. But it belongs on the notice.",
-        "show": [
-          {
-            "of": "d",
-            "name": "dept",
-            "lit": {
-              "CS": "seen",
-              "EE": "seen",
-              "CH": "now"
-            }
-          },
-          {
-            "of": "s",
-            "name": "student"
           }
         ],
         "links": [
           [
-            "d:CS",
-            "s:Asha",
+            "p:5",
+            "b:4108"
+          ],
+          [
+            "p:5",
+            "b:4109"
+          ],
+          [
+            "p:5",
+            "b:4110"
+          ],
+          [
+            "p:7",
+            "b:4112"
+          ]
+        ]
+      },
+      {
+        "title": "8 finds nothing",
+        "text": "An inner join would now drop Zoya Sheikh. But the mail goes to every passenger.",
+        "show": [
+          {
+            "of": "p",
+            "as": "p",
+            "name": "passenger",
+            "lit": {
+              "5": "seen",
+              "7": "seen",
+              "8": "now"
+            }
+          },
+          {
+            "of": "b",
+            "name": "booking"
+          }
+        ],
+        "links": [
+          [
+            "p:5",
+            "b:4108",
             "seen"
           ],
           [
-            "d:CS",
-            "s:Ravi",
+            "p:5",
+            "b:4109",
             "seen"
           ],
           [
-            "d:EE",
-            "s:Nisha",
+            "p:5",
+            "b:4110",
+            "seen"
+          ],
+          [
+            "p:7",
+            "b:4112",
             "seen"
           ]
         ]
       },
       {
-        "title": "Write the line, and leave the name empty",
-        "text": "The department stands there, and NULL stands where a name would be. NULL here means: there is no partner.",
+        "title": "Write the line, and leave the rest empty",
+        "text": "The name stands there, and NULL stands where a booking would be. NULL here means: there is no partner.",
         "show": [
           {
             "of": "out",
-            "name": "the notice",
+            "name": "the list",
             "cols": [
-              "id",
-              "building",
-              "name"
+              "name",
+              "pnr",
+              "train_no"
             ],
             "lit": {
               "-": "now"
             }
           }
         ],
-        "result": "4 rows"
+        "result": "5 rows"
       }
     ]
   }

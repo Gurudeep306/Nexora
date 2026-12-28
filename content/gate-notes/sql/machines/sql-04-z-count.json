@@ -2,9 +2,10 @@
   "kind": "sql",
   "view": "lens/steps",
   "title": "count(*) and count of a column",
-  "hint": "Look at the group of Chemistry before it becomes one row.",
+  "hint": "Look at the group of Bhopal before it becomes one row.",
+  "wide": true,
   "data": {
-    "db": "college",
-    "sql": "SELECT d.name, count(*) AS stars, count(s.roll) AS students\nFROM department d\nLEFT JOIN student s ON s.dept_id = d.dept_id\nGROUP BY d.name"
+    "db": "railway",
+    "sql": "SELECT s.city, count(*) AS stars, count(t.train_no) AS trains\nFROM station s\nLEFT JOIN train t ON t.from_code = s.code\nGROUP BY s.city"
   }
 }

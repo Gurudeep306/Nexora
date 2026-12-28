@@ -1,10 +1,10 @@
 {
   "kind": "sql",
   "view": "lens/steps",
-  "title": "Which department has no students?",
+  "title": "From which station does no train start?",
   "hint": "WHERE keeps exactly the rows that LEFT JOIN had to fill.",
   "data": {
-    "db": "college",
-    "sql": "SELECT d.name\nFROM department d\nLEFT JOIN student s ON s.dept_id = d.dept_id\nWHERE s.roll IS NULL"
+    "db": "railway",
+    "sql": "SELECT s.city\nFROM station s\nLEFT JOIN train t ON t.from_code = s.code\nWHERE t.train_no IS NULL"
   }
 }

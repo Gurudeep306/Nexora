@@ -2,29 +2,29 @@
   "kind": "sql",
   "view": "compare/two",
   "title": "One condition, two places",
-  "hint": "Everybody on the list, or only those who take the course.",
+  "hint": "Every passenger, or only those on the waiting list.",
   "data": {
-    "db": "college",
+    "db": "railway",
     "names": [
       "in ON",
       "in WHERE"
     ],
     "asks": {
-      "a": "SELECT s.name, e.marks\nFROM student s\nLEFT JOIN enrolled e\n  ON e.roll = s.roll\n  AND e.course_id = 'C1'",
-      "b": "SELECT s.name, e.marks\nFROM student s\nLEFT JOIN enrolled e\n  ON e.roll = s.roll\nWHERE e.course_id = 'C1'"
+      "a": "SELECT p.pid, p.name, b.pnr\nFROM passenger p\nLEFT JOIN booking b\n  ON b.pid = p.pid\n  AND b.status = 'WL'\nORDER BY p.pid",
+      "b": "SELECT p.pid, p.name, b.pnr\nFROM passenger p\nLEFT JOIN booking b\n  ON b.pid = p.pid\nWHERE b.status = 'WL'\nORDER BY p.pid"
     },
     "lit": [
       [
-        "AND e.course_id = 'C1'"
+        "AND b.status = 'WL'"
       ],
       [
-        "WHERE e.course_id = 'C1'"
+        "WHERE b.status = 'WL'"
       ]
     ],
     "say": [
       "ON decides who is a partner. Whoever finds none is still kept, with NULL.",
-      "First everybody is kept. Then WHERE looks at the rows of NULLs: NULL = 'C1' is not true, so they go.",
-      "WHERE has thrown out exactly the rows that LEFT JOIN had saved."
+      "First everybody is kept. Then WHERE looks at each row, and only two have the status WL. For Zoya the status is NULL, and that is not true either.",
+      "WHERE has thrown out exactly the rows that LEFT JOIN was meant to save."
     ]
   }
 }
