@@ -1,0 +1,27 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "The second registration changes the first",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE reg (id integer GENERATED ALWAYS AS IDENTITY, email text, exam text, phone text, UNIQUE (email, exam)); INSERT INTO reg (email, exam, phone) VALUES ('asha@mail', 'DB', '111');",
+  "script": [
+   "INSERT INTO reg (email, exam, phone)\nVALUES ('asha@mail', 'DB', '119')",
+   "INSERT INTO reg (email, exam, phone)\nVALUES ('asha@mail', 'DB', '119')\nON CONFLICT (email, exam)\nDO UPDATE SET phone = EXCLUDED.phone"
+  ],
+  "watch": {
+   "reg": "SELECT email, exam, phone FROM reg ORDER BY id"
+  },
+  "start": "Asha is registered with the old phone number.",
+  "say": [
+   [
+    "Without ON CONFLICT it is refused",
+    "The rule UNIQUE does not let a second row in. The program gets an error and has to deal with it."
+   ],
+   [
+    "With ON CONFLICT the old row changes",
+    "EXCLUDED is the row that was not let in. Its phone number is taken over, and there is still one row."
+   ]
+  ]
+ }
+}

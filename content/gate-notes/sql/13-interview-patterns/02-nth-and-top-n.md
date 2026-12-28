@@ -287,7 +287,7 @@ One group has the values 9, 9, 8, 8, 7. The filter is `<= 2`. How many rows with
 
 **Rule:** bring each row's own bar into the row, then compare with a simple `WHERE`. A row without a bar (no manager) drops out, because a comparison with `NULL` is not true.
 
-::::example{#ex-manager level="easy" title="More than the own manager" depth="quick"}
+::::example{#ex-manager level="easy" title="More than their own manager" depth="quick"}
 Print the names of the people who earn more than their manager.
 
 :::step{why="The table is used in two roles, so it gets two names."}
@@ -333,7 +333,7 @@ It finds bosses who earn more than somebody under them, once for each such perso
 ::::
 
 ::::example{#ex-group-bar view="row" level="medium" title="A bar for each group, without losing rows" adds="a window puts the bar of the group beside each row at once" depth="quick"}
-“Who earns less than half of the highest salary in the own department?”
+“Who earns less than half of the highest salary in their own department?”
 
 :::step{why="max OVER keeps every row and writes the bar beside it."}
 `max(salary) OVER (PARTITION BY dept_id) AS top`

@@ -1,0 +1,77 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "Three registrations of one person",
+ "hint": "The database compares whole rows. The meaning comes from you.",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE reg (id integer PRIMARY KEY, email text, exam text, phone text, at timestamp); INSERT INTO reg VALUES (1, 'asha@mail', 'DB', '111', '2026-03-01 09:00'), (2, 'asha@mail', 'DB', '111', '2026-03-01 09:01'), (3, 'divya@mail', 'DB', '222', '2026-03-01 10:00'), (4, 'divya@mail', 'OS', '222', '2026-03-01 10:02'), (5, 'asha@mail', 'DB', '119', '2026-03-01 11:30'), (6, 'ravi@mail', 'OS', '333', '2026-03-02 08:00');",
+  "asks": {
+   "r": "SELECT id, email, exam, phone FROM reg ORDER BY id",
+   "p": "SELECT id, email, exam, phone FROM reg ORDER BY email, exam, id"
+  },
+  "steps": [
+   {
+    "title": "For the database all rows differ",
+    "text": "The id is different in every row. So DISTINCT * keeps all six, although Asha stands there three times.",
+    "show": [
+     {
+      "of": "r",
+      "name": "reg",
+      "lit": {
+       "id": "now"
+      }
+     }
+    ],
+    "result": "6 different rows"
+   },
+   {
+    "title": "Is the email alone enough?",
+    "text": "Then Divya's two rows would be the same, but they are for two different exams. One of the registrations would be lost.",
+    "show": [
+     {
+      "of": "r",
+      "name": "reg",
+      "lit": {
+       "email": "now",
+       "3": "bad",
+       "4": "bad"
+      }
+     }
+    ]
+   },
+   {
+    "title": "The same person for the same exam",
+    "text": "Email and exam together say it. The rows 1, 2 and 5 are one registration, pressed three times.",
+    "show": [
+     {
+      "of": "r",
+      "name": "reg",
+      "lit": {
+       "1": "now",
+       "2": "now",
+       "5": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Pile them up",
+    "text": "Now the rows with one meaning stand together. There are four piles, and only one is higher than one row.",
+    "show": [
+     {
+      "of": "p",
+      "as": "r",
+      "name": "reg",
+      "lit": {
+       "1": "now",
+       "2": "now",
+       "5": "now"
+      }
+     }
+    ],
+    "result": "4 piles"
+   }
+  ]
+ }
+}

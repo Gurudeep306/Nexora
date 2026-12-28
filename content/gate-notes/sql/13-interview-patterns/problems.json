@@ -184,13 +184,13 @@
  },
  {
   "id": "nx-sql-13-01-s05",
-  "title": "Above the average of the own department",
+  "title": "Above the average of their own department",
   "level": "medium",
   "db": "company",
   "tags": [
    "Checked steps"
   ],
-  "ask": "Print `name`, `salary` and `average` for everybody who earns **more than the average of the own department**. `average` is the average of that department, rounded to a whole number. Compare with the exact average, not with the rounded one.",
+  "ask": "Print `name`, `salary` and `average` for everybody who earns **more than the average of their own department**. `average` is the average of that department, rounded to a whole number. Compare with the exact average, not with the rounded one.",
   "hints": [
    "Which number stands in no table? Make it first, one row for each department.",
    "Join it back to `emp` with `dept_id`."
@@ -209,7 +209,7 @@
   "wrong": [
    {
     "sql": "SELECT name, salary, (SELECT round(avg(salary)) FROM emp) FROM emp WHERE salary > (SELECT avg(salary) FROM emp)",
-    "why": "This is the average of the whole company. Each person has to be compared with the own department."
+    "why": "This is the average of the whole company. Each person has to be compared with their own department."
    },
    {
     "sql": "SELECT e.name, e.salary, round(a.average) FROM emp e JOIN (SELECT dept_id, avg(salary) AS average FROM emp GROUP BY dept_id) a ON a.dept_id = e.dept_id WHERE e.salary >= a.average",
@@ -676,7 +676,7 @@
   "tags": [
    "Self join"
   ],
-  "ask": "Print `name`, `salary`, the name of the `manager` and the salary of the manager as `manager_salary`, for everybody who earns **more than the own manager**.",
+  "ask": "Print `name`, `salary`, the name of the `manager` and the salary of the manager as `manager_salary`, for everybody who earns **more than their own manager**.",
   "hints": [
    "Use `emp` twice: `emp e` for the person, `emp m` for the manager.",
    "`m.emp_id = e.manager_id`: the key of the manager equals the pointer in the person."
@@ -720,7 +720,7 @@
   "tags": [
    "Two bars"
   ],
-  "ask": "Print the `name` of everybody who earns **more than the average of the own department** and **less than half of the own manager's salary, or has no manager**. The average is taken over all people of the department.",
+  "ask": "Print the `name` of everybody who earns **more than the average of their own department** and **less than half of their own manager's salary, or has no manager**. The average is taken over all people of the department.",
   "hints": [
    "Two bars for each row: one from the group, one from another row.",
    "Somebody without a manager must stay: `LEFT JOIN`, and `m.emp_id IS NULL OR …`.",
@@ -754,6 +754,403 @@
    {
     "name": "a rich boss",
     "sql": "UPDATE emp SET salary = 900000 WHERE emp_id = 1;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-03-s01",
+  "title": "Who registered more than once?",
+  "level": "easy",
+  "db": "empty",
+  "setup": "CREATE TABLE reg (id integer PRIMARY KEY, email text, exam text, phone text, at timestamp); INSERT INTO reg VALUES (1, 'asha@mail', 'DB', '111', '2026-03-01 09:00'), (2, 'asha@mail', 'DB', '111', '2026-03-01 09:01'), (3, 'divya@mail', 'DB', '222', '2026-03-01 10:00'), (4, 'divya@mail', 'OS', '222', '2026-03-01 10:02'), (5, 'asha@mail', 'DB', '119', '2026-03-01 11:30'), (6, 'ravi@mail', 'OS', '333', '2026-03-02 08:00');",
+  "tags": [
+   "Find duplicates"
+  ],
+  "ask": "`reg(id, email, exam, phone, at)` holds registrations. Print `email`, `exam` and `times` for everybody who registered **more than once for the same exam**. `times` is the number of rows.",
+  "hints": [
+   "Two rows are the same when … Which columns?",
+   "One group for each pile, then keep the groups with more than one row."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT email, exam, count(*) AS times\nFROM reg\nGROUP BY email, exam\nHAVING count(*) > 1;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT email, min(exam), count(*) FROM reg GROUP BY email HAVING count(*) > 1",
+    "why": "One person may take two exams. That is no duplicate: the exam belongs to the key."
+   },
+   {
+    "sql": "SELECT email, exam, count(*) FROM reg GROUP BY email, exam",
+    "why": "These are all piles. Keep those with more than one row: `HAVING count(*) > 1`."
+   },
+   {
+    "sql": "SELECT email, exam, count(*) FROM reg GROUP BY email, exam, phone HAVING count(*) > 1",
+    "why": "Asha changed the phone number. It is still the same registration, so `phone` is not part of the key."
+   }
+  ],
+  "cases": [
+   {
+    "name": "no duplicates",
+    "sql": "DELETE FROM reg WHERE id IN (2, 5);"
+   },
+   {
+    "name": "two piles",
+    "sql": "INSERT INTO reg VALUES (7, 'ravi@mail', 'OS', '333', '2026-03-03 08:00');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-03-s02",
+  "title": "One person behind three spellings",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE member (id integer PRIMARY KEY, email text, name text); INSERT INTO member VALUES (1, 'Asha@Mail.in', 'Asha'), (2, 'ravi@mail.in', 'Ravi'), (3, ' asha@mail.in', 'Asha K'), (4, 'divya@mail.in', 'Divya'), (5, 'asha@mail.in', 'A. Kumar'), (6, NULL, 'Omar'), (7, NULL, 'Zoya');",
+  "tags": [
+   "Find duplicates",
+   "Clean values"
+  ],
+  "ask": "In `member(id, email, name)` the same address was typed in different ways: with capital letters, or with spaces before or after it. Print the cleaned address as `email` (small letters, no spaces around it) and the number of rows as `times`, for each address that is there **more than once**. A missing address is no duplicate.",
+  "hints": [
+   "`lower(trim(email))` brings all spellings into one form.",
+   "Group by the cleaned value. All `NULL`s would form one group, so leave them out."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT lower(trim(email)) AS email, count(*) AS times\nFROM member\nWHERE email IS NOT NULL\nGROUP BY lower(trim(email))\nHAVING count(*) > 1;"
+   },
+   {
+    "name": "Count the column",
+    "note": "`count(email)` counts no `NULL`, so the group of missing addresses has the number 0.",
+    "sql": "SELECT lower(trim(email)) AS email, count(email) AS times\nFROM member\nGROUP BY 1\nHAVING count(email) > 1;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT email, count(*) FROM member WHERE email IS NOT NULL GROUP BY email HAVING count(*) > 1",
+    "why": "The three spellings are three different texts. Clean them before you group."
+   },
+   {
+    "sql": "SELECT lower(trim(email)), count(*) FROM member GROUP BY 1 HAVING count(*) > 1",
+    "why": "`GROUP BY` puts all `NULL`s into one group, so two people without an address look like a duplicate."
+   },
+   {
+    "sql": "SELECT lower(email), count(*) FROM member WHERE email IS NOT NULL GROUP BY 1 HAVING count(*) > 1",
+    "why": "The space before the address is still there. Use `trim` as well."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a space at the end",
+    "sql": "INSERT INTO member VALUES (8, 'RAVI@mail.in ', 'Ravi S');"
+   },
+   {
+    "name": "every address once",
+    "sql": "DELETE FROM member WHERE id IN (3, 5);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-03-s03",
+  "title": "The full rows of every duplicate",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE reg (id integer PRIMARY KEY, email text, exam text, phone text, at timestamp); INSERT INTO reg VALUES (1, 'asha@mail', 'DB', '111', '2026-03-01 09:00'), (2, 'asha@mail', 'DB', '111', '2026-03-01 09:01'), (3, 'divya@mail', 'DB', '222', '2026-03-01 10:00'), (4, 'divya@mail', 'OS', '222', '2026-03-01 10:02'), (5, 'asha@mail', 'DB', '119', '2026-03-01 11:30'), (6, 'ravi@mail', 'OS', '333', '2026-03-02 08:00');",
+  "tags": [
+   "Find duplicates",
+   "Window"
+  ],
+  "ask": "Print `id`, `email`, `exam` and `phone` of **all rows** of `reg` whose `email` and `exam` appear more than once together. The first registration belongs to the list too.",
+  "hints": [
+   "`GROUP BY` melts the rows. A window does not.",
+   "`count(*) OVER (PARTITION BY email, exam)`, then filter outside."
+  ],
+  "solutions": [
+   {
+    "name": "Window",
+    "sql": "SELECT id, email, exam, phone\nFROM (\n  SELECT *, count(*) OVER (PARTITION BY email, exam) AS n\n  FROM reg\n) t\nWHERE n > 1;"
+   },
+   {
+    "name": "EXISTS",
+    "sql": "SELECT r.id, r.email, r.exam, r.phone\nFROM reg r\nWHERE EXISTS (\n  SELECT 1 FROM reg o\n  WHERE o.email = r.email AND o.exam = r.exam AND o.id <> r.id\n);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT id, email, exam, phone FROM (SELECT *, row_number() OVER (PARTITION BY email, exam ORDER BY id) AS n FROM reg) t WHERE n > 1",
+    "why": "This leaves out the first row of each pile. The question asks for all of them."
+   },
+   {
+    "sql": "SELECT a.id, a.email, a.exam, a.phone FROM reg a JOIN reg b ON a.email = b.email AND a.exam = b.exam AND a.id <> b.id",
+    "why": "A pile of three rows gives each row two partners, so each comes twice."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a pile of two",
+    "sql": "DELETE FROM reg WHERE id = 5;"
+   },
+   {
+    "name": "a pile of four",
+    "sql": "INSERT INTO reg VALUES (8, 'asha@mail', 'DB', '111', '2026-03-04 08:00');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-03-s04",
+  "title": "Keep the newest, delete the rest",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE reg (id integer PRIMARY KEY, email text, exam text, phone text, at timestamp); INSERT INTO reg VALUES (1, 'asha@mail', 'DB', '111', '2026-03-01 09:00'), (2, 'asha@mail', 'DB', '111', '2026-03-01 09:01'), (3, 'divya@mail', 'DB', '222', '2026-03-01 10:00'), (4, 'divya@mail', 'OS', '222', '2026-03-01 10:02'), (5, 'asha@mail', 'DB', '119', '2026-03-01 11:30'), (6, 'ravi@mail', 'OS', '333', '2026-03-02 08:00');",
+  "probe": "SELECT * FROM reg ORDER BY id",
+  "tags": [
+   "Delete duplicates"
+  ],
+  "ask": "Write a `DELETE` that leaves **one row** of `reg` for each `email` and `exam`: the **newest** one (`at`). If two have the same time, the larger `id` stays.",
+  "hints": [
+   "Number each pile so that the row to keep gets number 1.",
+   "`ORDER BY at DESC, id DESC`",
+   "Delete by `id`: `WHERE id IN (SELECT id FROM (…) t WHERE n > 1)`."
+  ],
+  "solutions": [
+   {
+    "name": "ROW_NUMBER",
+    "sql": "DELETE FROM reg\nWHERE id IN (\n  SELECT id\n  FROM (\n    SELECT id, row_number() OVER (PARTITION BY email, exam\n                                  ORDER BY at DESC, id DESC) AS n\n    FROM reg\n  ) t\n  WHERE n > 1\n);"
+   },
+   {
+    "name": "A newer twin exists",
+    "note": "The two values are compared as a pair: first `at`, then `id`.",
+    "sql": "DELETE FROM reg r\nWHERE EXISTS (\n  SELECT 1 FROM reg o\n  WHERE o.email = r.email AND o.exam = r.exam\n    AND (o.at, o.id) > (r.at, r.id)\n);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "DELETE FROM reg WHERE (email, exam) IN (SELECT email, exam FROM reg GROUP BY email, exam HAVING count(*) > 1)",
+    "why": "The condition is true for the whole pile, so **all** copies go. Nobody of them is registered any more."
+   },
+   {
+    "sql": "DELETE FROM reg WHERE id NOT IN (SELECT min(id) FROM reg GROUP BY email, exam)",
+    "why": "This keeps the **oldest** row. The corrected phone number is lost."
+   },
+   {
+    "sql": "DELETE FROM reg WHERE id NOT IN (SELECT max(id) FROM reg GROUP BY email, exam)",
+    "why": "The largest `id` need not have the latest time. The question goes by `at`."
+   },
+   {
+    "sql": "DELETE FROM reg WHERE id NOT IN (SELECT DISTINCT ON (email) id FROM reg ORDER BY email, at DESC, id DESC)",
+    "why": "The exam belongs to the key. Now everybody has only one exam left."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the same time twice",
+    "sql": "UPDATE reg SET at = '2026-03-01 11:30';"
+   },
+   {
+    "name": "a smaller id with a later time",
+    "sql": "UPDATE reg SET at = '2026-04-01 08:00' WHERE id = 1;"
+   },
+   {
+    "name": "an empty table",
+    "sql": "DELETE FROM reg;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-03-s05",
+  "title": "Register, or correct the phone",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE reg (email text, exam text, phone text, times integer NOT NULL DEFAULT 1, PRIMARY KEY (email, exam)); INSERT INTO reg VALUES ('asha@mail', 'DB', '111', 1), ('ravi@mail', 'OS', '333', 2);",
+  "probe": "SELECT email, exam, phone, times FROM reg ORDER BY email, exam",
+  "tags": [
+   "Upsert"
+  ],
+  "ask": "`reg(email, exam, phone, times)` has the key `(email, exam)`. Write **one** statement that registers `asha@mail` for `DB` with the phone `119`. If this registration is there already, do not add a row: write the new phone into it, and raise `times` by 1. A new row begins with `times` 1.",
+  "hints": [
+   "`INSERT … ON CONFLICT (email, exam) DO UPDATE SET …`",
+   "`EXCLUDED.phone` is the new phone, `reg.times` the old number."
+  ],
+  "solutions": [
+   {
+    "sql": "INSERT INTO reg (email, exam, phone)\nVALUES ('asha@mail', 'DB', '119')\nON CONFLICT (email, exam)\nDO UPDATE SET phone = EXCLUDED.phone,\n              times = reg.times + 1;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "UPDATE reg SET phone = '119', times = times + 1 WHERE email = 'asha@mail' AND exam = 'DB'",
+    "why": "If the registration is not there yet, an `UPDATE` changes nothing, and the student is not registered."
+   },
+   {
+    "sql": "INSERT INTO reg (email, exam, phone) VALUES ('asha@mail', 'DB', '119') ON CONFLICT (email, exam) DO NOTHING",
+    "why": "`DO NOTHING` keeps the old phone number."
+   },
+   {
+    "sql": "INSERT INTO reg (email, exam, phone) VALUES ('asha@mail', 'DB', '119') ON CONFLICT (email, exam) DO UPDATE SET phone = EXCLUDED.phone, times = EXCLUDED.times + 1",
+    "why": "`EXCLUDED.times` is the value of the new row, always 1. Count on from the old one: `reg.times + 1`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "not registered yet",
+    "sql": "DELETE FROM reg WHERE email = 'asha@mail';"
+   },
+   {
+    "name": "registered three times already",
+    "sql": "UPDATE reg SET times = 3;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-03-s06",
+  "title": "The last order of each customer",
+  "level": "easy",
+  "db": "shop",
+  "tags": [
+   "Latest row"
+  ],
+  "ask": "For each customer who has ordered, print `customer_id` and the `order_id`, `ordered` and `status` of the **last** order. If a customer has two orders on that day, take the one with the larger `order_id`.",
+  "hints": [
+   "The whole row is asked, not only the latest date.",
+   "`DISTINCT ON (customer_id)` with the right `ORDER BY`, or number 1 of each customer."
+  ],
+  "solutions": [
+   {
+    "name": "DISTINCT ON",
+    "sql": "SELECT DISTINCT ON (customer_id) customer_id, order_id, ordered, status\nFROM orders\nORDER BY customer_id, ordered DESC, order_id DESC;"
+   },
+   {
+    "name": "ROW_NUMBER",
+    "sql": "SELECT customer_id, order_id, ordered, status\nFROM (\n  SELECT *, row_number() OVER (PARTITION BY customer_id\n                               ORDER BY ordered DESC, order_id DESC) AS n\n  FROM orders\n) t\nWHERE n = 1;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT customer_id, max(order_id), max(ordered), max(status) FROM orders GROUP BY customer_id",
+    "why": "Each `max` looks for itself: the status may come from another order. Take one whole row."
+   },
+   {
+    "sql": "SELECT o.customer_id, o.order_id, o.ordered, o.status FROM orders o WHERE o.ordered = (SELECT max(x.ordered) FROM orders x WHERE x.customer_id = o.customer_id)",
+    "why": "Two orders on the last day both come. The question wants the one with the larger number."
+   },
+   {
+    "sql": "SELECT DISTINCT ON (customer_id) customer_id, order_id, ordered, status FROM orders ORDER BY customer_id, ordered, order_id",
+    "why": "This is the **first** order of each customer: sort the days downwards."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two orders on the last day",
+    "sql": "INSERT INTO orders VALUES (20, 1, '2026-02-20', 'pending');"
+   },
+   {
+    "name": "a later order with a smaller number",
+    "sql": "INSERT INTO orders VALUES (0, 2, '2026-04-01', 'pending');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-03-s07",
+  "title": "Every customer, with the last order or without",
+  "level": "medium",
+  "db": "shop",
+  "tags": [
+   "Latest row",
+   "Nobody is lost"
+  ],
+  "ask": "For **every** customer print `name`, the day of the last order as `last_order` and the number of days from that order to **2026-03-31** as `quiet_days`. A customer who never ordered has `NULL` in both.",
+  "hints": [
+   "One row is one customer, so begin at `customer`.",
+   "Only the date is asked, no other column of the order. Then `max` is enough."
+  ],
+  "solutions": [
+   {
+    "name": "max after a LEFT JOIN",
+    "sql": "SELECT c.name, max(o.ordered) AS last_order,\n       DATE '2026-03-31' - max(o.ordered) AS quiet_days\nFROM customer c\nLEFT JOIN orders o ON o.customer_id = c.customer_id\nGROUP BY c.customer_id, c.name;"
+   },
+   {
+    "name": "LATERAL",
+    "note": "This way also works when you need the whole order.",
+    "sql": "SELECT c.name, o.ordered AS last_order,\n       DATE '2026-03-31' - o.ordered AS quiet_days\nFROM customer c\nLEFT JOIN LATERAL (\n  SELECT ordered FROM orders\n  WHERE customer_id = c.customer_id\n  ORDER BY ordered DESC\n  LIMIT 1\n) o ON true;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT c.name, max(o.ordered), DATE '2026-03-31' - max(o.ordered) FROM customer c JOIN orders o ON o.customer_id = c.customer_id GROUP BY c.customer_id, c.name",
+    "why": "Customers without an order are lost. The question asks for every customer."
+   },
+   {
+    "sql": "SELECT c.name, max(o.ordered), DATE '2026-03-31' - max(o.ordered) FROM customer c LEFT JOIN orders o ON o.customer_id = c.customer_id GROUP BY c.name",
+    "why": "Two customers with one name fall into one group. Group by the key."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two customers with one name",
+    "sql": "INSERT INTO customer VALUES (6, 'Aman', 'Goa', '2026-01-01');"
+   },
+   {
+    "name": "nobody has ordered",
+    "sql": "DELETE FROM item; DELETE FROM orders;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-03-s08",
+  "title": "What did it cost on that day?",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE price (product text, day date, amount integer, PRIMARY KEY (product, day)); CREATE TABLE sale (sale_id integer PRIMARY KEY, product text, day date); INSERT INTO price VALUES ('Lamp', '2026-01-01', 750), ('Pen', '2026-01-01', 20), ('Mug', '2026-03-01', 250), ('Lamp', '2026-03-05', 700), ('Pen', '2026-03-10', 25); INSERT INTO sale VALUES (1, 'Lamp', '2026-02-10'), (2, 'Lamp', '2026-03-05'), (3, 'Pen', '2026-03-09'), (4, 'Mug', '2026-02-01'), (5, 'Pen', '2026-04-01'), (6, 'Mug', '2026-03-01');",
+  "tags": [
+   "Latest row",
+   "As of a day"
+  ],
+  "ask": "`price(product, day, amount)` holds each new price and the day from which it is valid. For each row of `sale(sale_id, product, day)` print `sale_id` and the `amount` that was valid **on the day of the sale**. A price is valid from its own day on. If there was no price yet, print `NULL`.",
+  "hints": [
+   "For one sale: which prices were already there? Which of them is the latest?",
+   "`LEFT JOIN LATERAL (… ORDER BY day DESC LIMIT 1)` asks this for each sale."
+  ],
+  "solutions": [
+   {
+    "name": "LATERAL",
+    "sql": "SELECT s.sale_id, p.amount\nFROM sale s\nLEFT JOIN LATERAL (\n  SELECT amount\n  FROM price\n  WHERE product = s.product AND day <= s.day\n  ORDER BY day DESC\n  LIMIT 1\n) p ON true;"
+   },
+   {
+    "name": "DISTINCT ON",
+    "sql": "SELECT DISTINCT ON (s.sale_id) s.sale_id, p.amount\nFROM sale s\nLEFT JOIN price p ON p.product = s.product AND p.day <= s.day\nORDER BY s.sale_id, p.day DESC;"
+   },
+   {
+    "name": "A subquery as a value",
+    "sql": "SELECT s.sale_id,\n       (SELECT amount FROM price p\n        WHERE p.product = s.product AND p.day <= s.day\n        ORDER BY p.day DESC LIMIT 1) AS amount\nFROM sale s;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT s.sale_id, p.amount FROM sale s LEFT JOIN price p ON p.product = s.product AND p.day = s.day",
+    "why": "A price holds from its day until the next one. With `=` you only find sales on the very day of a change."
+   },
+   {
+    "sql": "SELECT s.sale_id, (SELECT amount FROM price p WHERE p.product = s.product ORDER BY p.day DESC LIMIT 1) FROM sale s",
+    "why": "This is today's price. On the day of the sale later prices were not known yet."
+   },
+   {
+    "sql": "SELECT s.sale_id, (SELECT amount FROM price p WHERE p.product = s.product AND p.day < s.day ORDER BY p.day DESC LIMIT 1) FROM sale s",
+    "why": "A price is valid on its own day too: use `<=`."
+   },
+   {
+    "sql": "SELECT s.sale_id, max(p.amount) FROM sale s LEFT JOIN price p ON p.product = s.product AND p.day <= s.day GROUP BY s.sale_id",
+    "why": "The **highest** price so far is not the **latest** one. Prices can fall."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a price falls",
+    "sql": "INSERT INTO price VALUES ('Lamp', '2026-02-01', 500);"
+   },
+   {
+    "name": "no prices",
+    "sql": "DELETE FROM price;"
    }
   ]
  }

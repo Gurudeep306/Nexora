@@ -7,59 +7,57 @@
   "db": "empty",
   "setup": "CREATE TABLE score (name text, points integer); INSERT INTO score VALUES ('Mina', 90), ('Neel', 90), ('Omar', 70), ('Priya', 50);",
   "asks": {
-   "bars": "SELECT name AS lane, name AS id, 0 AS a, points AS b, points AS label FROM score ORDER BY points DESC, name",
-   "vals": "SELECT DISTINCT points FROM score ORDER BY points DESC",
-   "nums": "SELECT points, row_number() OVER (ORDER BY points DESC) AS step FROM (SELECT DISTINCT points FROM score) t ORDER BY points DESC",
-   "second": "SELECT DISTINCT points FROM score ORDER BY points DESC LIMIT 1 OFFSET 1"
+   "bars": "SELECT name AS lane, name AS id, 0 AS a, points AS b, points AS label FROM score ORDER BY points DESC, name"
   },
   "steps": [
    {
     "title": "The rows, highest first",
     "text": "The second row belongs to Neel. But 90 is still the highest value, so it cannot be the second highest one.",
+    "sql": "SELECT DISTINCT points\nFROM score\nORDER BY points DESC\nLIMIT 1 OFFSET 1",
+    "lit": [
+     "ORDER BY points DESC"
+    ],
     "bars": {
      "of": "bars",
      "span": 100,
      "lit": {
-      "Neel": "now"
+      "Neel": "bad"
      }
     },
     "result": "second row, 90"
    },
    {
     "title": "Equal values share one step",
-    "text": "DISTINCT makes one row out of Mina's 90 and Neel's 90. Now one row is one value.",
+    "text": "DISTINCT makes one row out of Mina's 90 and Neel's 90. Three steps are left, 90, 70 and 50.",
     "sql": "SELECT DISTINCT points\nFROM score\nORDER BY points DESC\nLIMIT 1 OFFSET 1",
     "lit": [
      "DISTINCT points"
     ],
-    "show": [
-     {
-      "of": "vals",
-      "name": "the values",
-      "lit": {
-       "90": "now"
-      }
+    "bars": {
+     "of": "bars",
+     "span": 100,
+     "lit": {
+      "Mina": "now",
+      "Neel": "now"
      }
-    ],
+    },
     "result": "3 values"
    },
    {
     "title": "Pass over N − 1 of them",
-    "text": "For the second value N is 2, so OFFSET 1. For the third it would be OFFSET 2.",
+    "text": "For the second value N is 2, so OFFSET 1. The whole first step goes, however many people stand on it. For the third value it would be OFFSET 2.",
     "sql": "SELECT DISTINCT points\nFROM score\nORDER BY points DESC\nLIMIT 1 OFFSET 1",
     "lit": [
      "OFFSET 1"
     ],
-    "show": [
-     {
-      "of": "vals",
-      "name": "the values",
-      "lit": {
-       "90": "gone",
-       "70": "now"
-      }
+    "bars": {
+     "of": "bars",
+     "span": 100,
+     "lit": {
+      "Mina": "gone",
+      "Neel": "gone"
      }
-    ]
+    }
    },
    {
     "title": "Take one",
@@ -68,15 +66,15 @@
     "lit": [
      "LIMIT 1"
     ],
-    "show": [
-     {
-      "of": "second",
-      "name": "the answer",
-      "lit": {
-       "70": "done"
-      }
+    "bars": {
+     "of": "bars",
+     "span": 100,
+     "lit": {
+      "Mina": "gone",
+      "Neel": "gone",
+      "Omar": "done"
      }
-    ],
+    },
     "result": "70"
    }
   ]

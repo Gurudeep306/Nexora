@@ -381,7 +381,7 @@
   "id": "nx-sql-13-02-q05",
   "type": "MCQ",
   "marks": 1,
-  "text": "`emp(id, name, boss_id, pay)`. Which condition joins each person `p` to the own boss `b`?",
+  "text": "`emp(id, name, boss_id, pay)`. Which condition joins each person `p` to their own boss `b`?",
   "options": [
    {
     "l": "A",
@@ -459,6 +459,212 @@
    {
     "answer": "A",
     "why": "The join keeps her, but `WHERE` comes after the join."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-03-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`visit(id, patient, doctor, day)`. A visit was entered twice when **patient, doctor and day** are equal. Which query finds these?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`GROUP BY id HAVING count(*) > 1`"
+   },
+   {
+    "l": "B",
+    "t": "`GROUP BY patient HAVING count(*) > 1`"
+   },
+   {
+    "l": "C",
+    "t": "`GROUP BY patient, doctor, day HAVING count(*) > 1`"
+   },
+   {
+    "l": "D",
+    "t": "`GROUP BY id, patient, doctor, day HAVING count(*) > 1`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The three columns are the business key, so they and nothing else stand in `GROUP BY`.",
+   "With `id` in it, (A) and (D), every group has one row. (B) finds patients who came more than once."
+  ],
+  "concept": "Group by the business key, never by the id.",
+  "blocks": [
+   "fig-find",
+   "trick-key"
+  ],
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "The `id` is different in each row, so no group has two rows."
+   },
+   {
+    "answer": "B",
+    "why": "Coming twice on two days is no mistake."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-03-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A table has 500 rows. `SELECT count(*) FROM (SELECT DISTINCT email FROM t) x` gives 430, and no email is missing. How many rows must be deleted to leave each email once?",
+  "answer": 70,
+  "solution": [
+   "Each of the 430 piles keeps one row.",
+   "$500 - 430 = 70$."
+  ],
+  "concept": "Rows too many = rows minus piles.",
+  "blocks": [
+   "ex-find"
+  ],
+  "common_wrong": [
+   {
+    "answer": 430,
+    "why": "That is the number of rows that **stay**."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-03-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "`t` has the rows (id, k, v): (1, a, 5), (2, a, 9), (3, a, 9), (4, b, 2).\n\n```sql\nSELECT id FROM (\n  SELECT id, row_number() OVER (PARTITION BY k ORDER BY v DESC, id) AS n\n  FROM t) x\nWHERE n = 1\n```\n\nWhat is printed?",
+  "options": [
+   {
+    "l": "A",
+    "t": "1 and 4"
+   },
+   {
+    "l": "B",
+    "t": "2 and 4"
+   },
+   {
+    "l": "C",
+    "t": "3 and 4"
+   },
+   {
+    "l": "D",
+    "t": "2, 3 and 4"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Pile a in the order `v DESC, id`: 2, 3, 1. So 2 gets number 1.",
+   "Pile b has only row 4."
+  ],
+  "concept": "ORDER BY in the window says who is kept.",
+  "blocks": [
+   "fig-delete",
+   "ex-delete"
+  ],
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "That would be `rank()` with `ORDER BY v DESC` alone: 2 and 3 are equal there."
+   },
+   {
+    "answer": "C",
+    "why": "At equal `v` the smaller `id` comes first here."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(id, k)` holds (1, x), (2, x), (3, x), (4, y), (5, NULL), (6, NULL). How many rows are left after this?\n\n```sql\nDELETE FROM t a\nWHERE EXISTS (SELECT 1 FROM t b WHERE b.k = a.k AND b.id < a.id)\n```",
+  "answer": 4,
+  "solution": [
+   "x: rows 2 and 3 have an older twin and go. Row 1 stays. y: row 4 stays.",
+   "`NULL = NULL` is not true, so 5 and 6 have no twin, and both stay. Left: 1, 4, 5, 6."
+  ],
+  "concept": "With = two NULLs are no duplicates, in PARTITION BY they are.",
+  "blocks": [
+   "trick-exists",
+   "fig-delete"
+  ],
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "This is what `ROW_NUMBER` with `PARTITION BY k` leaves: it puts both `NULL`s on one pile."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-03-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "`orders(id, cust, day)`, and no customer has two orders on one day. Which queries give the whole latest order of each customer?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`SELECT DISTINCT ON (cust) * FROM orders ORDER BY cust, day DESC`"
+   },
+   {
+    "l": "B",
+    "t": "`SELECT * FROM orders o WHERE day = (SELECT max(day) FROM orders)`"
+   },
+   {
+    "l": "C",
+    "t": "`SELECT * FROM orders o WHERE NOT EXISTS (SELECT 1 FROM orders x WHERE x.cust = o.cust AND x.day > o.day)`"
+   },
+   {
+    "l": "D",
+    "t": "`SELECT max(id), cust, max(day) FROM orders GROUP BY cust`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "(A) keeps the first row of each customer in the sorted list, (C) the rows without a later one.",
+   "(B) compares with the last day of the **whole** table. (D) may put the `id` of one order beside the day of another."
+  ],
+  "concept": "The latest row of each has no later one with the same key.",
+  "blocks": [
+   "fig-latest",
+   "ex-mixed",
+   "ex-anti"
+  ],
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The inner query must be tied to the customer: `WHERE x.cust = o.cust`."
+   },
+   {
+    "answer": "D",
+    "why": "The largest `id` need not belong to the latest day."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-03-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Customer A has orders on 1, 5 and 5 March, customer B on 2 March. How many rows does `rank() OVER (PARTITION BY cust ORDER BY day DESC) = 1` leave (in an outer query)?",
+  "answer": 3,
+  "solution": [
+   "The two orders of 5 March share rank 1, and B has one. $2 + 1 = 3$."
+  ],
+  "concept": "RANK keeps every row of a tie.",
+  "blocks": [
+   "trick-tie-latest",
+   "fig-latest"
+  ],
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "That is `ROW_NUMBER`: exactly one for each customer."
    }
   ],
   "source": "nexora"

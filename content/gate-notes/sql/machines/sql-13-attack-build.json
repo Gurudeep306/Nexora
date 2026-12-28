@@ -1,7 +1,7 @@
 {
  "kind": "sql",
  "view": "patterns/tell",
- "title": "Above the average of the own department",
+ "title": "Above the average of their own department",
  "hint": "After each step there is a small table that you can check by eye.",
  "data": {
   "db": "company",
@@ -39,7 +39,7 @@
     ]
    },
    {
-    "title": "Step 2: each person beside the own average",
+    "title": "Step 2: each person beside their own average",
     "text": "The bridge is dept_id, the key of the small table. So nobody can come twice, and seven rows must stay seven.",
     "sql": "WITH dept_avg AS (…)\nSELECT e.name, e.salary, a.average\nFROM emp e\nJOIN dept_avg a USING (dept_id)",
     "lit": [

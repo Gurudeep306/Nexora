@@ -99,8 +99,8 @@ export const views: Views = {
           if (!text) throw new Error(`"${s.doc.of}" gives no text`)
           panels.push(statement('doc', text, s.doc.lit))
         }
-        if (s.bars) panels.push(lanes(d, s.bars))
-        if (s.show?.length) panels.push({ id: 'rel', kind: 'rel', beside: !s.bars, tables: s.show.map((x) => shown(d, x)), links: s.links?.map(([a, b, tone]) => ({ a, b, tone: tone ?? 'now' })) })
+        if (s.bars) panels.push({ ...lanes(d, s.bars), beside: panels.length > 0 })
+        if (s.show?.length) panels.push({ id: 'rel', kind: 'rel', beside: true, tables: s.show.map((x) => shown(d, x)), links: s.links?.map(([a, b, tone]) => ({ a, b, tone: tone ?? 'now' })) })
         f.step(s.title, s.text, panels, { result: s.result })
       }
       return f.done()
