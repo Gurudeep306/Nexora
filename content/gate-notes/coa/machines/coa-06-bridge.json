@@ -1,0 +1,76 @@
+{
+ "kind": "computer",
+ "view": "control/cycles",
+ "title": "A bridge with one lane",
+ "hint": "Compare: what does a second bridge change?",
+ "data": {
+  "unit": "minute",
+  "does": {
+   "b1": "over",
+   "b2": "over"
+  },
+  "tries": [
+   {
+    "name": "one bridge",
+    "jobs": [
+     {
+      "id": "a",
+      "name": "Car 1",
+      "uses": [
+       "b1"
+      ]
+     },
+     {
+      "id": "b",
+      "name": "Car 2",
+      "uses": [
+       "b1"
+      ]
+     },
+     {
+      "id": "c",
+      "name": "Bus",
+      "uses": [
+       "b1"
+      ]
+     }
+    ],
+    "says": [
+     "One car is on the bridge. The others see it and wait.",
+     "Now the next one.",
+     "And the last."
+    ]
+   },
+   {
+    "name": "two bridges",
+    "jobs": [
+     {
+      "id": "a",
+      "name": "Car 1",
+      "uses": [
+       "b1"
+      ]
+     },
+     {
+      "id": "b",
+      "name": "Car 2",
+      "uses": [
+       "b2"
+      ]
+     },
+     {
+      "id": "c",
+      "name": "Bus",
+      "uses": [
+       "b1"
+      ]
+     }
+    ],
+    "says": [
+     "Two can cross at once.",
+     "The third still has to wait."
+    ]
+   }
+  ]
+ }
+}

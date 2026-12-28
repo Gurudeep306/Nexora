@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "control/decode",
+ "title": "A dial instead of four buttons",
+ "hint": "Tap the bits. Only one programme can run at a time.",
+ "data": {
+  "names": [
+   "Cotton",
+   "Wool",
+   "Silk",
+   "Spin"
+  ],
+  "what": "programmes"
+ }
+}

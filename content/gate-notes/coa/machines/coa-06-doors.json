@@ -1,0 +1,76 @@
+{
+ "kind": "computer",
+ "view": "control/cycles",
+ "title": "One door, two doors",
+ "hint": "A shop: three people want to fetch something and pay.",
+ "data": {
+  "unit": "minute",
+  "does": {
+   "d1": "in",
+   "d2": "in",
+   "p": "out"
+  },
+  "tries": [
+   {
+    "name": "one door",
+    "jobs": [
+     {
+      "id": "a",
+      "name": "Box 1 in",
+      "uses": [
+       "d1"
+      ]
+     },
+     {
+      "id": "b",
+      "name": "Box 2 in",
+      "uses": [
+       "d1"
+      ]
+     },
+     {
+      "id": "c",
+      "name": "Parcel out",
+      "uses": [
+       "d1"
+      ],
+      "after": [
+       "a",
+       "b"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "two in, one out",
+    "jobs": [
+     {
+      "id": "a",
+      "name": "Box 1 in",
+      "uses": [
+       "d1"
+      ]
+     },
+     {
+      "id": "b",
+      "name": "Box 2 in",
+      "uses": [
+       "d2"
+      ]
+     },
+     {
+      "id": "c",
+      "name": "Parcel out",
+      "uses": [
+       "p"
+      ],
+      "after": [
+       "a",
+       "b"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

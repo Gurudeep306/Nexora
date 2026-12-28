@@ -1,0 +1,37 @@
+{
+ "kind": "computer",
+ "view": "control/list",
+ "title": "Swap two drinks",
+ "hint": "One line is one step. Try it without the empty cup.",
+ "wide": true,
+ "data": {
+  "regs": {
+   "A": "tea",
+   "B": "milk",
+   "C": ""
+  },
+  "tries": [
+   {
+    "name": "With an empty cup",
+    "lines": [
+     "C <- A",
+     "A <- B",
+     "B <- C"
+    ]
+   },
+   {
+    "name": "Without it",
+    "lines": [
+     "A <- B",
+     "B <- A"
+    ]
+   }
+  ],
+  "says": [
+   "Pour the tea into the empty cup. A may now be overwritten.",
+   "The milk goes to A. The tea is safe in C.",
+   "And the tea goes to B."
+  ],
+  "ends": "Swapped, with one cup more"
+ }
+}

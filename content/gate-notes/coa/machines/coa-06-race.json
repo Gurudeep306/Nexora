@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "control/race",
+ "title": "How soon are the signals there?",
+ "hint": "Make the memory faster or the gates slower. When does the order turn round?",
+ "wide": true,
+ "data": {
+  "gate": 1,
+  "levels": 4,
+  "memory": 8,
+  "decoder": 3
+ }
+}

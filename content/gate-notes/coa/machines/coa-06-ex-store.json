@@ -1,0 +1,19 @@
+{
+ "kind": "computer",
+ "view": "control/bus",
+ "title": "STORE, step by step",
+ "wide": true,
+ "data": {
+  "tries": [
+   {
+    "name": "STORE",
+    "line": "STORE R2, 2(R1)",
+    "regs": {
+     "1": 5,
+     "2": 7,
+     "4": 9
+    }
+   }
+  ]
+ }
+}

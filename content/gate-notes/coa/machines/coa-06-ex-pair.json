@@ -1,0 +1,32 @@
+{
+ "kind": "computer",
+ "view": "control/price",
+ "title": "Two of one group",
+ "wide": true,
+ "data": {
+  "steps": [
+   [
+    "Zout",
+    "MARin",
+    "Yin"
+   ],
+   [
+    "WMFC"
+   ]
+  ],
+  "groups": [
+   [
+    "PCout",
+    "Zout"
+   ],
+   [
+    "MARin",
+    "Yin",
+    "IRin"
+   ],
+   [
+    "WMFC"
+   ]
+  ]
+ }
+}
