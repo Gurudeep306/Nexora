@@ -84,7 +84,7 @@ There is more to win. Each part can be made where it fits best: the cores in the
 
 ## Lift the lid
 
-:::lab{lab="stack-parts"}
+:::lab{lab="chiplet-parts"}
 :::
 
 ## The price: they must talk

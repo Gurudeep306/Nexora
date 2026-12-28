@@ -1467,11 +1467,11 @@
     1452,
     334
    ],
-   "lessons": 87,
+   "lessons": 95,
    "pyqs": 272,
-   "written": 17,
+   "written": 18,
    "size": {
-    "w": 2992,
+    "w": 3266,
     "h": 260
    },
    "links": [
@@ -1537,6 +1537,10 @@
     ],
     [
      "15-inside-a-gpu",
+     "16-memory-today"
+    ],
+    [
+     "16-memory-today",
      "17-how-a-chip-is-made"
     ],
     [
@@ -2456,6 +2460,35 @@
      ]
     },
     {
+     "id": "16-memory-today",
+     "title": "Extra: memory today",
+     "written": true,
+     "lessons": [
+      {
+       "id": "dram-today",
+       "title": "Inside a memory chip",
+       "href": "/courses/coa/dram-today",
+       "minutes": 25
+      },
+      {
+       "id": "the-cost-of-moving",
+       "title": "Adding is cheap, fetching is not",
+       "href": "/courses/coa/the-cost-of-moving",
+       "minutes": 20
+      },
+      {
+       "id": "flash-and-ssd",
+       "title": "The memory that stays, and wears out",
+       "href": "/courses/coa/flash-and-ssd",
+       "minutes": 25
+      }
+     ],
+     "at": [
+      2592,
+      75
+     ]
+    },
+    {
      "id": "17-how-a-chip-is-made",
      "title": "Extra: making chips",
      "written": true,
@@ -2480,7 +2513,7 @@
       }
      ],
      "at": [
-      2592,
+      2866,
       75
      ]
     },
@@ -2494,10 +2527,40 @@
        "title": "From a laptop to one transistor",
        "href": "/courses/coa/open-a-laptop",
        "minutes": 25
+      },
+      {
+       "id": "system-on-a-chip",
+       "title": "What an app wakes on the chip",
+       "href": "/courses/coa/system-on-a-chip",
+       "minutes": 25
+      },
+      {
+       "id": "power-button",
+       "title": "What happens after the power button",
+       "href": "/courses/coa/power-button",
+       "minutes": 25
+      },
+      {
+       "id": "key-to-pixel",
+       "title": "From a key to a letter on the screen",
+       "href": "/courses/coa/key-to-pixel",
+       "minutes": 25
+      },
+      {
+       "id": "phone-to-supercomputer",
+       "title": "From your wrist to a hall of computers",
+       "href": "/courses/coa/phone-to-supercomputer",
+       "minutes": 25
+      },
+      {
+       "id": "the-whole-story",
+       "title": "The whole story",
+       "href": "/courses/coa/the-whole-story",
+       "minutes": 25
       }
      ],
      "at": [
-      2866,
+      3140,
       75
      ]
     }

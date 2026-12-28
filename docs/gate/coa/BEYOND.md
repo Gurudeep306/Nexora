@@ -142,7 +142,7 @@ A number is used in a lesson only if it stands here. Where sources differ, the l
 | `rubin` | NVIDIA Rubin, 2026: 336 billion transistors on two large dies, 288 GB of HBM4 at up to 22 TB/s | [Digital Citizen](https://www.digitalcitizen.life/nvidia-rubin-gpu-packs-336-billion-transistors-and-targets-10-times-higher-agentic-ai-efficiency/) (to be checked against NVIDIA's own page before use) |
 | `7800` | GeForce 7800 GTX, June 2005: 24 pixel pipelines, 8 vertex units, over 302 million transistors | [HotHardware](https://hothardware.com/reviews/nvidia-geforce-7800-gtx?page=2) |
 | `8800` | GeForce 8800 Ultra: 128 processors in 16 groups of 8, 24 warps of 32 threads each, 12,288 threads | [Tesla paper](https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/Arch/gpu.pdf) |
-| `5090` | GeForce RTX 5090, 2025: 92.2 billion transistors, 750 mm², 170 × 128 = 21,760 lanes, 32 GB GDDR7, 1,792 GB/s, 575 W | [NVIDIA](https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf) |
+| `5090` | GeForce RTX 5090, 2025: boost clock 2,407 MHz, 92.2 billion transistors, 750 mm², 170 × 128 = 21,760 lanes, 32 GB GDDR7, 1,792 GB/s, 575 W | [NVIDIA](https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf) |
 | `rubin2` | Rubin on the maker's page: 336 billion transistors, two compute dies, up to 288 GB HBM4, up to 22 TB/s | [NVIDIA](https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai/) |
 | `alexnet` | AlexNet, 2012: 60 million parameters, two GTX 580, five to six days | [Wikipedia](https://en.wikipedia.org/wiki/AlexNet) |
 | `pcie` | PCIe x16 each way: 4.0 31.5 GB/s, 5.0 (2019) about 63 GB/s | [Wikipedia](https://en.wikipedia.org/wiki/PCIe) |
@@ -152,6 +152,8 @@ A number is used in a lesson only if it stands here. Where sources differ, the l
 | `nand` | Pages of 4 to 16 KiB, erased only as blocks; SLC 50,000 to 100,000 erasures, 3D TLC 1,500 to 5,000, 3D QLC 100 to 1,500; Masuoka at Toshiba from 1980, sold from 1987; 24 layers 2013, 232 in 2023 | [Wikipedia](https://en.wikipedia.org/wiki/VNAND) |
 | `nandtime` | 3D TLC: page 16 KiB, over 2,000 pages a block, read 40 µs, program 400 µs, erase 3.5 ms, about 5,000 cycles | [AERO, 2024](https://arxiv.org/html/2404.10355v1) |
 | `top500` | November 2026: LineShine (Shenzhen) first, 2.198 EF/s, 13,789,440 cores, 42.2 MW, processors of 304 cores; El Capitan 1.809 EF/s, 11,340,000 cores, 29.7 MW | [TOP500](https://top500.org/lists/top500/2026/11/highs/) |
+| `4004add` | Intel 4004: two numbers of eight digits in 850 µs; clock at most 740 kHz | [Data sheet](https://ieeemilestones.ethw.org/w/images/2/2d/Ref2-Intel_MCS-4_DataSheet.pdf), [Wikipedia](https://en.wikipedia.org/wiki/Intel_4004) |
+| `m1mem` | M1: 3.2 GHz, 68.3 GB/s; four vector units in a large core | [Wikipedia](https://en.wikipedia.org/wiki/M1_chip), [Dougall Johnson](https://dougallj.github.io/applecpu/firestorm.html) |
 | `keyboard` | From key to USB: 15 to 60 ms, 30 ms in the middle | [Dan Luu](https://danluu.com/keyboard-latency/) |
 | `keylag` | Key to screen: Apple IIe 30 ms, PC of 2014 80 ms at 60 Hz, 60 at 120 Hz, 50 at 165 Hz; MacBook Pro 2014 100 | [Dan Luu](https://danluu.com/input-lag/) |
 | `boot` | UEFI phases SEC, PEI (cache as stack, sets up the main memory), DXE (drivers), BDS (chooses the boot device), TSL, RT | [EDK2](https://github.com/lersek/edk2/wiki/PI-Boot-Flow) |
@@ -178,7 +180,7 @@ A number is used in a lesson only if it stands here. Where sources differ, the l
 | `mirrors` | All matter absorbs EUV: vacuum and mirrors, each gives back 70 to 75% at most; field 26 × 33 mm at an opening of 0.33 | [Wikipedia](https://en.wikipedia.org/wiki/EUVL) |
 | `pure` | Silicon of 9N to 11N | [SemiconductorX](https://semiconductorx.com/semiconductor-wafer-production.html) |
 | `yield` | Poisson and Murphy; faults come in clusters | [University of Rochester](https://fog.misty.com/perry/cod/references/yield_models.pdf) |
-| `epyc` | First EPYC, 2017: one die would have been 777 mm², four have 852 mm² together; 41% lower cost (AMD's claim) | [Tom's Hardware](https://www.tomshardware.com/news/amd-threadripper-epyc-mcm-cost,35306.html) |
+| `epyc17` | First EPYC, 2017: one die would have been 777 mm², four have 852 mm² together; 41% lower cost (AMD's claim) | [Tom's Hardware](https://www.tomshardware.com/news/amd-threadripper-epyc-mcm-cost,35306.html) |
 | `vcache` | 3D V-Cache: 64 MB, 36 mm²; contacts of a package about 100 per mm², copper on copper estimated above 6,000 | [WikiChip Fuse](https://fuse.wikichip.org/?p=5531) |
 
 The transistor lab is a **model**: natural length √(ε(Si)/(n·ε(ox))·t(Si)·t(ox)), swing 60/(1 − 2e^(−L/2λ)) mV, gate 350 mV below the opening point. It shows how
@@ -232,12 +234,13 @@ rendered with real light, and the reader works on the picture.
 | `nand-parts`, `wear-out` | 16-03 | `photo/`, `mem/WearLab.tsx` |
 | `gate-shapes` | 17-01 | `fab/GateLab.tsx` (WebGL 2: `fab/gatePicture.ts`) |
 | `sand-parts`, `print-layers`, `euv-parts` | 17-02 | `fab/` |
-| `wafer-yield`, `stack-parts` | 17-03 | `fab/` |
+| `wafer-yield`, `chiplet-parts` | 17-03 | `fab/` |
 | `laptop-zoom` | 18-01 | `zoom/` |
 | `app-blocks` | 18-02 | `today/BlocksLab.tsx` |
 | `power-on` | 18-03 | `today/PowerLab.tsx` |
 | `key-way` | 18-04 | `today/KeyLab.tsx` |
 | `machine-parts`, `machine-race` | 18-05 | `today/MachineParts.tsx`, `today/MachinesLab.tsx` |
+| `whole-story` | 18-06 | `story/StoryFilm.tsx`, its acts in `rules/story.ts` |
 
 Look at one with `npm run client:dev`, then `/viz-lab?lab=<id>`.
 

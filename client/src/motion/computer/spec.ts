@@ -28,8 +28,9 @@ import { views as revision } from './views/revision.ts'
 import { views as speed } from './views/speed.ts'
 import { views as story } from './views/story.ts'
 import { views as today } from './views/today.ts'
+import { views as whole } from './views/whole.ts'
 
 /** One file per topic; ComputerFigure.tsx loads only the one a figure needs. */
-export const MODULES: Record<string, Views> = { alu, cache, chipmaking, control, course, cpu, disk, evolution, example, formats, gpu, hazards, io, logic, memory, modern, modes, pipeline, revision, speed, story, today }
+export const MODULES: Record<string, Views> = { alu, cache, chipmaking, control, course, cpu, disk, evolution, example, formats, gpu, hazards, io, logic, memory, modern, modes, pipeline, revision, speed, story, today, whole }
 
 export const computerProblems = (v: unknown): string[] => figureFileProblems(v, MODULES)

@@ -114,6 +114,26 @@ export function layoutNet(steps: Panel[][], width: number): NetLayout {
   return { w: width, h: Math.max(1, Math.round(y - BELOW)), over, steps: out, cut: [...cut] }
 }
 
+/** From the first thing at the left to the last at the right, over the whole run. Formulas are left out: they fit themselves. */
+export function spread(lay: NetLayout): number {
+  let [l, r] = [Infinity, -Infinity]
+  const see = (a: number, b: number) => {
+    l = Math.min(l, a)
+    r = Math.max(r, b)
+  }
+  for (const it of lay.steps.flat()) {
+    if (it.k === 'tex' || it.k === 'tap') continue
+    if (it.k === 'text') {
+      const w = textWidth(it.t, 13, false, 600)
+      const x = it.x - (it.anchor === 'middle' ? w / 2 : it.anchor === 'end' ? w : 0)
+      see(x, x + w)
+    } else if (it.k === 'path') (it.d.match(/-?\d+(\.\d+)?/g) ?? []).forEach((n, i) => i % 2 || see(Number(n), Number(n)))
+    else if (it.k === 'point' || it.k === 'part') see(it.x - 40, it.x + 40)
+    else see(it.x, it.x + it.w)
+  }
+  return r > l ? r - l : lay.w
+}
+
 /** What is wrong with the panels of a run, before they are placed. */
 export function panelProblems(steps: Panel[][]): string[] {
   const out: string[] = []

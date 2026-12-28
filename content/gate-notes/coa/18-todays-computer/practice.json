@@ -801,5 +801,158 @@
    "why"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-06-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "What does the Baby of 1948 have that ENIAC of 1945 did not?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Faster addition"
+   },
+   {
+    "l": "B",
+    "t": "More memory in all its parts than any later machine"
+   },
+   {
+    "l": "C",
+    "t": "Its program in its memory, beside the numbers"
+   },
+   {
+    "l": "D",
+    "t": "Transistors in place of valves"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "ENIAC was set up with cables and switches for each job.",
+   "The Baby kept its program in the same memory as its numbers. A new job was only new numbers."
+  ],
+  "concept": "The stored program made one machine good for every job.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "It was slower: about 4.8 ms for a sum against 0.2 ms."
+   },
+   {
+    "answer": "D",
+    "why": "It worked with valves too."
+   }
+  ],
+  "blocks": [
+   "fig-factor"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-06-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A machine adds 5,000 times a second, one sum after the other. How many **seconds** does it need for 1,000,000 sums?",
+  "answer": 200,
+  "solution": [
+   "1,000,000 / 5,000 = 200 s."
+  ],
+  "concept": "Time = work / speed.",
+  "common_wrong": [
+   {
+    "answer": "0.005",
+    "why": "That divides the wrong way round."
+   }
+  ],
+  "blocks": [
+   "fig-factor"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-06-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A chip has 20,480 lanes. Each does one sum in a beat. How many **beats** do 1,000,000 sums take?",
+  "answer": 49,
+  "solution": [
+   "1,000,000 / 20,480 = 48.8.",
+   "The last beat is not full, but it is needed: 49."
+  ],
+  "concept": "Rows are rounded up.",
+  "common_wrong": [
+   {
+    "answer": "48",
+    "why": "That leaves some sums undone."
+   }
+  ],
+  "blocks": [
+   "ex-beats"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-06-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Two million numbers of 4 bytes come from a memory that brings 2 TB (2 × 10¹² bytes) a second. How many **microseconds** does that take?",
+  "answer": 4,
+  "solution": [
+   "2 × 10⁶ × 4 = 8 × 10⁶ bytes.",
+   "8 × 10⁶ / (2 × 10¹²) = 4 × 10⁻⁶ s = 4 µs."
+  ],
+  "concept": "Bringing the numbers has its own time, whatever the adders can do.",
+  "common_wrong": [
+   {
+    "answer": "1",
+    "why": "That forgets the 4 bytes of each number."
+   }
+  ],
+  "blocks": [
+   "ex-bring"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-06-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "The clock of processors has hardly risen since about 2005. Which of these made them faster since then?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Several cores on one chip"
+   },
+   {
+    "l": "B",
+    "t": "Rows of numbers in one instruction"
+   },
+   {
+    "l": "C",
+    "t": "A higher voltage"
+   },
+   {
+    "l": "D",
+    "t": "More memory close to the cores"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "More cores, wider rows of numbers and caches closer to the core all help without a quicker clock.",
+   "C is wrong: a higher voltage makes a chip hotter, and heat is what stopped the clock."
+  ],
+  "concept": "More at once, and closer together.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Heat was the wall. More voltage makes it worse."
+   }
+  ],
+  "blocks": [
+   "fig-factor"
+  ],
+  "source": "nexora"
  }
 ]
