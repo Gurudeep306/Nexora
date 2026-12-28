@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "alu/divide",
+ "title": "Divide with one adder",
+ "hint": "Compare the two ways: put it back, or go on and add next time.",
+ "wide": true,
+ "data": {
+  "x": 13,
+  "d": 3
+ }
+}

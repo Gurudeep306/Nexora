@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "alu/slice",
+ "title": "The adder with all three at 1",
+ "data": {
+  "a": "1",
+  "b": "1",
+  "c": "1",
+  "s": 2
+ }
+}

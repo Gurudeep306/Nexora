@@ -1,0 +1,14 @@
+{
+ "kind": "computer",
+ "view": "alu/flags",
+ "title": "A subtraction is a sum",
+ "hint": "Type your own: numbers from −8 to 15.",
+ "data": {
+  "n": 4,
+  "tries": [
+   "5 − 3",
+   "7 − 7",
+   "2 − 6"
+  ]
+ }
+}

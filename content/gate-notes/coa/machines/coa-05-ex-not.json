@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "alu/divide",
+ "title": "13 ÷ 5 without repairs",
+ "wide": true,
+ "data": {
+  "x": 13,
+  "d": 5,
+  "way": "not",
+  "board": false,
+  "ways": false
+ }
+}

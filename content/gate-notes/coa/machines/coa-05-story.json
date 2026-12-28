@@ -1,0 +1,25 @@
+{
+ "kind": "computer",
+ "view": "alu/select",
+ "title": "Three players, one screen",
+ "hint": "Choose another player. All three keep running.",
+ "data": {
+  "sources": [
+   {
+    "name": "Film",
+    "value": "scene 12"
+   },
+   {
+    "name": "News",
+    "value": "weather"
+   },
+   {
+    "name": "Game",
+    "value": "level 3"
+   }
+  ],
+  "out": "TV",
+  "ask": "Remote control",
+  "start": 1
+ }
+}

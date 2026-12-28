@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "alu/flags",
+ "title": "−100 − 50",
+ "wide": true,
+ "data": {
+  "n": 8,
+  "tries": [
+   "-100 − 50"
+  ]
+ }
+}
