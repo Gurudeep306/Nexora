@@ -4790,7 +4790,8 @@
       "pitfalls": [
         "Using 8 bits for Y (one per status bit) instead of an encoded select."
       ],
-      "verification": "13 + 10 + 3 = 26 ✓."
+      "verification": "13 + 10 + 3 = 26 ✓.",
+      "shortcut": "8 status bits need 3 select bits. $26 - 13 - 3 = 10$ bits are left for the address, and $2^{10} = 1024$ words.\n\n- **Works when:** a microinstruction names one next address.\n- **Fails when:** it holds two addresses, one for each result of the test. Then halve the rest."
     },
     "cse-2004-cs-68": {
       "approach": "Per block, the CPU spends 300 + 900 cycles; the block itself takes block size / transfer rate. Ratio = CPU time / transfer time.",

@@ -2805,7 +2805,8 @@
           "reason": "This is the reverse (increasing) order."
         }
       ],
-      "verification": "Standard trade-off: speed decreases as encoding increases."
+      "verification": "Standard trade-off: speed decreases as encoding increases.",
+      "shortcut": "Count what stands between the step and its signals. Gates: only gates. Horizontal: a memory. Vertical: a memory and a decoder.\n\n- **Works when:** reading the memory takes longer than the gates it replaces.\n- **Fails when:** exact times are given. Then add them up."
     },
     "cse-1999-a-45": {
       "approach": "This is the optimal merge pattern. Always merge the two smallest files first, as in Huffman coding. Every merge moves all records of both files once, so the total cost is the sum of the merged sizes.",

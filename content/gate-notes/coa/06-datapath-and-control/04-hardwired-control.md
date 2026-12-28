@@ -137,6 +137,9 @@ $T_4 \cdot JUMP$ and $T_8 \cdot BEQ$.
 :::answer
 $PCin = T_2 + T_4 \cdot JUMP + T_8 \cdot BEQ$. The condition has done its work already, in the step that ends the instruction early.
 :::
+
+:::machine{#fig-ex-n16 spec="coa-06-ex-n16" depth="quick"}
+:::
 ::::
 
 ::::example{#ex-short view="row" level="gate" title="Fewer factors" adds="steps that others never reach" depth="quick"}

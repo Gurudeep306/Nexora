@@ -2492,7 +2492,8 @@
           "reason": "Correct."
         }
       ],
-      "verification": "Worst case all bits 31..1 set: count 31 fits in 5 bits (11111)."
+      "verification": "Worst case all bits 31..1 set: count 31 fits in 5 bits (11111).",
+      "shortcut": "An even number ends in 0, so 31 bits are left: 31 words. Up to 31 ones need 5 bits. The repeated word only shifts: 010.\n\n- **Works when:** the number of rounds is the same for every input.\n- **Fails when:** the loop stops as soon as the register is 0."
     },
     "it-2006-cs-42": {
       "approach": "Fetch time = latency + transfer time, and transfer time = line size ÷ bandwidth.",

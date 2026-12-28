@@ -1966,7 +1966,8 @@
           "reason": "All three are properties of horizontal microprogramming."
         }
       ],
-      "verification": "Contrast: vertical microcode encodes signals in fields (needs decoders, shorter words)."
+      "verification": "Contrast: vertical microcode encodes signals in fields (needs decoders, shorter words).",
+      "shortcut": "Horizontal means one bit for each signal. From this follow both: a long word, and nothing to decode. So all three hold.\n\n- **Works when:** the pure form is meant.\n- **Fails when:** fields and single bits are mixed in one word."
     },
     "cse-2002-a-33": {
       "approach": "C stores arrays in row-major order: address = base + (i × columns + j) × element size.",

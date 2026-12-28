@@ -50,7 +50,7 @@
     "example": "ex-less"
   },
   {
-    "id": "ripple-time",
+    "id": "ripple-adder-time",
     "name": "Time of a ripple carry adder",
     "tex": "\\max(t_x + n \\cdot 2t_g,\\ 2t_x + (n-1) \\cdot 2t_g)",
     "when": "carry = ab + (a ⊕ b)c in every slice",

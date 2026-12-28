@@ -3802,7 +3802,8 @@
       "pitfalls": [
         "A single combined code over all $1+25+300=326$ combinations needs 9 bits, but that is not an option; the intended field-encoding answer is 10."
       ],
-      "verification": "$2^5=32\\ge 26$ and $2^4=16<26$, so 5 bits per field is minimal."
+      "verification": "$2^5=32\\ge 26$ and $2^4=16<26$, so 5 bits per field is minimal.",
+      "shortcut": "“At most two” means two fields. Each names one of 25 signals or none: 26 codes, 5 bits. Together 10.\n\n- **Works when:** any two of the signals may go together.\n- **Fails when:** the signals fall into two groups with one from each. Then every group is coded alone."
     },
     "cse-1996-a-51": {
       "approach": "Impose continuity and equal one-sided derivatives at the two joins x = 1 and x = 2; four equations give the four constants.",

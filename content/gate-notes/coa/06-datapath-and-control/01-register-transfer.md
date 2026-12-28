@@ -255,6 +255,9 @@ An interrupt.
 :::answer
 **Call, then interrupt.** An interrupt usually saves the status flags as well, because the program did not expect it.
 :::
+
+:::machine{#fig-ex-interrupt spec="coa-06-ex-interrupt" depth="quick"}
+:::
 ::::
 
 :::pyq{id="cse-2013-cs-28" view="row" title="Which operation saves PC?" tests="fig-which,trick-pc" depth="quick"}

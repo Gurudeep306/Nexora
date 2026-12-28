@@ -3230,7 +3230,7 @@
           "reason": "The word \"only\" is false: (A) and (C) are also possible. This trap catches readers who assume the usual MIPS-style datapath where only the second operand can be an immediate."
         }
       ],
-      "shortcut": "Two independent 2-way choices ⇒ all four pairs {reg, imm} × {reg, imm} are possible; any option with \"only\" is therefore false.",
+      "shortcut": "Write the sources of each ALU input and take every pair. Two registers, one of each and two immediates are all possible, so “only” in D is false.\n\n- **Works when:** each multiplexer is switched on its own.\n- **Fails when:** both hang on one wire, or one input has no multiplexer.",
       "pitfalls": [
         "Assuming, from the MIPS datapath, that only the second ALU input can take an immediate — this figure has an immediate input on both multiplexers.",
         "Rejecting (C) because adding two constants is \"useless\" — the question asks what the hardware can do, not what a compiler would emit."

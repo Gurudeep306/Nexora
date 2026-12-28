@@ -2280,7 +2280,8 @@
       "pitfalls": [
         "Using $\\log_2 140$ or $\\log_2 7$ instead of $\\log_2(140\\cdot7)$."
       ],
-      "verification": "$2^{10}=1024\\ge980$ and $2^9=512<980$ ✓."
+      "verification": "$2^{10}=1024\\ge980$ and $2^9=512<980$ ✓.",
+      "shortcut": "$140 \\times 7 = 980$ words, so 10 address bits. The word holds the signals and one address: $125 + 10 = 135$.\n\n- **Works when:** every cycle has a word of its own, and no field for a condition is mentioned.\n- **Fails when:** the instructions share the words of the fetch. Then there are fewer."
     },
     "it-2008-it-40": {
       "approach": "Speedup $=\\dfrac{\\text{non-pipelined time per instruction}}{\\text{pipeline cycle time}}$ for many instructions; cycle time $=$ slowest stage $+$ latch delay.",
