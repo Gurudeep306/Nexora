@@ -3183,7 +3183,8 @@
       "pitfalls": [
         "Using the outer diameter (20 cm) — the 1400 bits/cm limit applies at the innermost track, and every track holds the same bits."
       ],
-      "verification": "Bytes per second ≈ 385 KB/s; at 8 bytes per word that is ≈48K words/s, i.e. 48K of the 10^6 memory cycles per second ≈ 4.8%."
+      "verification": "Bytes per second ≈ 385 KB/s; at 8 bytes per word that is ≈48K words/s, i.e. 48K of the 10^6 memory cycles per second ≈ 4.8%.",
+      "shortcut": "Inner track: $\\pi \\cdot 10 \\cdot 1400 \\approx 44{,}000$ bits, 70 turns a second: about 3 million bits a second. A word of 64 bits every 21 µs, one cycle of 1 µs: about 5%, option (C).\n\n- **Works when:** one word is moved in each stolen cycle.\n- **Fails when:** the outer track is taken. Maximum density belongs to the inner one."
     },
     "it-2004-it-52": {
       "approach": "In a stack permutation, once an element is popped, every element pushed before it that is still on the stack must come out in reverse push order. Check each string against that.",

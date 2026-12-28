@@ -25,6 +25,8 @@ function arc(cx: number, cy: number, r: number, from: number, to: number, n = 8)
 }
 export function ringD(cx: number, cy: number, [r0, r1]: [number, number], [from, to]: [number, number]): string {
   const p = (r: number, t: number) => `${n1(cx + r * Math.sin(rad(t)))} ${n1(cy - r * Math.cos(rad(t)))}`
+  // A whole ring is two circles: one path would show a seam where it begins.
+  if (to - from >= 360) return `M${p(r1, from)}${arc(cx, cy, r1, from, to)}ZM${p(r0, to)}${arc(cx, cy, r0, to, from)}Z`
   return `M${p(r1, from)}${arc(cx, cy, r1, from, to)}L${p(r0, to)}${arc(cx, cy, r0, to, from)}Z`
 }
 

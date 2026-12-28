@@ -202,8 +202,8 @@ def washers(n=4):
         cyl(x + 3, 3.5, 1.42, 2.0, 0.1, dark, 0.02, v=128)
         for k in range(9):
             a = k * 2.4 + i
-            r = 0.35 + 0.13 * k
-            crumple(x + 3 + r * math.cos(a), 3.1 + r * math.sin(a) * 0.75, 1.45, 0.8 + 0.12 * (k % 3), cloth[(k + i) % 4], k + 9 * i)
+            r = 0.3 + 0.095 * k
+            crumple(x + 3 + r * math.cos(a), 3.1 + r * math.sin(a) * 0.75, 1.45, 0.72 + 0.1 * (k % 3), cloth[(k + i) % 4], k + 9 * i)
         cyl(x + 3, 3.5, 1.72, 2.0, 0.06, glass, 0.03, v=128)
         slab(x + 5.1, 3.1, 1.45, 0.3, 0.8, 0.2, "steel", 0.1, 0.05)
 
@@ -287,3 +287,37 @@ def record():
     poly([at(-2.1, -0.42), at(-1.2, -0.42), at(-1.2, 0.42), at(-2.1, 0.42)], 1.6, 0.6, "alu-dark", 0.1)
     for y in (1.2, 2.3):
         cyl(13.6, y, 1.06, 0.4, 0.25, "steel", 0.05)
+
+
+def carousel(turning):
+    """An airport baggage belt from above, about (0, 0): what stands still, or (turning) the belt with the bags, to be laid over it."""
+    rubber = mat("rubber", color=(0.022, 0.024, 0.027), rough=0.55, grain=0.1, scale=60)
+    edge = mat("belt-edge", color=(0.045, 0.048, 0.052), rough=0.5)
+    if not turning:
+        tile = [mat(f"tile{i}", color=c, rough=0.22, coat=0.3, grain=0.02, scale=20) for i, c in enumerate(((0.11, 0.115, 0.12), (0.125, 0.13, 0.135)))]
+        for i in range(-5, 5):
+            for j in range(-4, 4):
+                box(i * 1.6 + 0.01, j * 1.6 + 0.01, -0.1, 1.58, 1.58, 0.1, tile[(i + j) % 2], 0.01)
+        cyl(0, 0, 0, 4.72, 0.34, "steel", 0.05, v=256)
+        cyl(0, 0, 0.3, 2.35, 0.75, "alu", 0.12, v=192)
+        cyl(0, 0, 1.0, 1.2, 0.5, "alu-dark", 0.1, v=128)
+        return
+    for k in range(48):
+        a, b = 2 * math.pi * k / 48, 2 * math.pi * (k + 0.965) / 48
+        pts = [(q * math.cos(t), q * math.sin(t)) for q, t in ((2.4, a), (4.6, a), (4.6, (a + b) / 2), (4.6, b), (2.4, b))]
+        poly(pts, 0.36, 0.05, rubber if k % 2 else edge, 0.005)
+    shell = [mat(f"case{i}", color=c, rough=0.33, coat=0.3, grain=0.04, scale=50) for i, c in enumerate(((0.8, 0.22, 0.02), (0.05, 0.07, 0.1), (0.09, 0.1, 0.11), (0.03, 0.09, 0.075), (0.16, 0.13, 0.1), (0.11, 0.025, 0.035)))]
+    for k, (deg, w, d) in enumerate(((0, 1.0, 1.55), (46, 0.9, 1.3), (98, 1.05, 1.6), (150, 0.8, 1.2), (205, 1.0, 1.5), (262, 0.9, 1.35), (310, 0.85, 1.25))):
+        a = math.radians(90 - deg)
+        x, y = 3.5 * math.cos(a), 3.5 * math.sin(a)
+        u, v = (math.cos(a), math.sin(a)), (-math.sin(a), math.cos(a))
+        put = lambda p, q: (x + p * u[0] + q * v[0], y + p * u[1] + q * v[1])
+        rect = lambda p0, p1, q0, q1: [put(p0, q0), put(p1, q0), put(p1, q1), put(p0, q1)]
+        m = shell[k if k < 6 else 2]  # only one bag is orange
+        poly(rect(-w / 2, w / 2, -d / 2, d / 2), 0.42, 0.6, m, 0.12)
+        for r in range(5):
+            q = -d * 0.36 + r * d * 0.18
+            poly(rect(-w * 0.36, w * 0.36, q - 0.03, q + 0.03), 1.0, 0.045, m, 0.02)
+        poly(rect(-0.16, 0.16, d / 2, d / 2 + 0.09), 0.68, 0.09, "black", 0.03)
+        for s in (-1, 1):
+            poly(rect(s * w * 0.4 - 0.07, s * w * 0.4 + 0.07, -d / 2 - 0.07, -d / 2), 0.45, 0.14, "black", 0.02)

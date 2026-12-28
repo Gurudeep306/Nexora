@@ -785,7 +785,8 @@
       "pitfalls": [
         "Bit-serial storage does not change the byte count per sector."
       ],
-      "verification": "$4+7+8=19$ bits for surface, track and sector numbers. ✓"
+      "verification": "$4+7+8=19$ bits for surface, track and sector numbers. ✓",
+      "shortcut": "One line of exponents: $4 + 7 + 8 + 9 = 28$, so 256 MB. Without the bytes: $4 + 7 + 8 = 19$ bits. Option (A).\n\n- **Works when:** all four numbers are powers of two.\n- **Fails when:** the number of a **byte** is asked. Then all 28 bits are needed."
     },
     "cse-2007-cs-12": {
       "approach": "A full binary tree of height $h$ has $2^i$ nodes at depth $i$, $i=0..h$; sum the geometric series.",

@@ -5489,7 +5489,8 @@
       "pitfalls": [
         "Swapping the meanings: CAV keeps sectors per track constant, so outer tracks waste density."
       ],
-      "verification": "Outer/inner circumference ratio = 8, so the outer CLV track holds 80 MB; the sum 10 + 20 + … + 80 = 360."
+      "verification": "Outer/inner circumference ratio = 8, so the outer CLV track holds 80 MB; the sum 10 + 20 + … + 80 = 360.",
+      "shortcut": "8 tracks at 1, 2, …, 8 times the inner radius. Linear: $10 \\times 36 = 360$. Angular: $10 \\times 8 = 80$. Option (D).\n\n- **Works when:** the radii are whole multiples of the first one.\n- **Fails when:** the tracks begin further outside. Then add the real radii."
     },
     "it-2005-cs-81-2": {
       "approach": "Time = seek (inner → outer track) + rotational wait until sector 4 starts + transfer of the sectors holding 1 MB; the platter keeps rotating during the seek.",
@@ -5551,7 +5552,8 @@
         "Forgetting that the platter rotates during the seek.",
         "Using CLV capacities: the drive here is CAV, so every sector holds 0.5 MB."
       ],
-      "verification": "Elapsed 10 ms is exactly one revolution: the head ends at the end of sector 5 again, which is the end of the second sector read (4, 5). Consistent."
+      "verification": "Elapsed 10 ms is exactly one revolution: the head ends at the end of sector 5 again, which is the end of the second sector read (4, 5). Consistent.",
+      "shortcut": "One sector passes in 0.5 ms, so count in sectors. Seek 7, from the end of 12 to the start of 4: 11, read 2. Together $20 \\times 0.5 = 10$ ms, option (B).\n\n- **Works when:** it is said where the disk stands at the start.\n- **Fails when:** you take the average wait of half a turn: $3.5 + 5 + 1 = 9.5$ ms is option (C), and wrong."
     },
     "it-2005-cs-82-1": {
       "approach": "In (record-at-a-time) nested-loop join the inner table is scanned once per outer record: cost = b_outer + n_outer × b_inner. Try both orders.",

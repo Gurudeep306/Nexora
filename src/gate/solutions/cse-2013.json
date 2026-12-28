@@ -2269,7 +2269,8 @@
         "Treating KB as 1000 bytes.",
         "Ignoring that the file starts at surface 9, sector 40 instead of the cylinder boundary."
       ],
-      "verification": "Cylinder 1200 holds $1024-616=408$ sectors; $85594-408=85186=83\\times1024+194$, so 83 full cylinders (1201–1283) and 194 sectors in 1284."
+      "verification": "Cylinder 1200 holds $1024-616=408$ sectors; $85594-408=85186=83\\times1024+194$, so 83 full cylinders (1201–1283) and 194 sectors in 1284.",
+      "shortcut": "Count in cylinders of $16 \\times 64 = 1024$ sectors. The start is 616 into cylinder 1200. $616 + 85{,}594 - 1 = 86{,}209$, and $86{,}209/1024 = 84.2$: cylinder 1284, option (D).\n\n- **Works when:** the file stands in a row.\n- **Fails when:** you forget the 616. Then the file seems to end one cylinder too early."
     },
     "cse-2013-cs-30": {
       "approach": "Heap sort of $k$ elements costs $\\Theta(k\\log k)$; set $k\\log k=\\Theta(\\log n)$ and solve for $k$.",
@@ -4243,7 +4244,8 @@
       "pitfalls": [
         "Using PTE = 32 bytes instead of 32 bits."
       ],
-      "verification": "Plug back: offset 13 bits, three 11-bit indices (2048 entries × 4 B = 8 KB per table page). $13+33=46$ ✓."
+      "verification": "Plug back: offset 13 bits, three 11-bit indices (2048 entries × 4 B = 8 KB per table page). $13+33=46$ ✓.",
+      "shortcut": "Add levels times 2 for the 4-byte entries and divide by levels plus one: $(46 + 6)/4 = 13$, so 8 KB, option (C).\n\n- **Works when:** every table fills exactly one page.\n- **Fails when:** the entry has another size. For 8 bytes, add levels times 3."
     },
     "cse-2013-cs-53": {
       "approach": "In a VIPT cache, synonyms can land in different sets only through index bits that lie above the page offset. Page colours = 2^(number of such bits).",
@@ -4303,7 +4305,8 @@
         "Using total sets (1024) instead of comparing index span with page offset.",
         "Forgetting the associativity when computing sets."
       ],
-      "verification": "Way size = 1 MB / 16 = 64 KB; colours = way size / page size = 64 KB / 8 KB = 8."
+      "verification": "Way size = 1 MB / 16 = 64 KB; colours = way size / page size = 64 KB / 8 KB = 8.",
+      "shortcut": "One way: $1\\ \\text{MB}/16 = 64$ KB. In pages: $64/8 = 8$ colours, option (C). Block size and address length are not needed.\n\n- **Works when:** the cache is indexed with the virtual address.\n- **Fails when:** the result is below 1. Then one colour is enough."
     },
     "cse-2013-cs-54": {
       "approach": "D never appears on a right side, so it is in every key. Find which single attributes X give (XD)+ = all.",

@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "disk/file",
+ "title": "Scattered or in a row?",
+ "hint": "Put the sectors in a row.",
+ "wide": true,
+ "data": {
+  "n": 2000,
+  "rpm": 6000,
+  "seek": 6,
+  "sectors": 500
+ }
+}

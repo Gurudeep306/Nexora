@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "disk/density",
+ "title": "Tracks of different length",
+ "hint": "Change the way it turns.",
+ "data": {
+  "tracks": 5,
+  "inner": 20,
+  "unit": "MB",
+  "way": "clv"
+ }
+}

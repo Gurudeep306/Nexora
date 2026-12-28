@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "disk/record",
+ "title": "A song on a record",
+ "hint": "Choose another song.",
+ "wide": true,
+ "data": {
+  "song": 3
+ }
+}

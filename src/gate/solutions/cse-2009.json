@@ -4557,7 +4557,8 @@
       "pitfalls": [
         "Using 10 surfaces instead of 20 — each platter has 2 recording surfaces."
       ],
-      "verification": "Reverse: $505037 = 400 \\cdot 1260 + 1037$; $1037 = 16 \\cdot 63 + 29$ ⇒ ⟨400,16,29⟩ ✓."
+      "verification": "Reverse: $505037 = 400 \\cdot 1260 + 1037$; $1037 = 16 \\cdot 63 + 29$ ⇒ ⟨400,16,29⟩ ✓.",
+      "shortcut": "Clock reading: $(400 \\times 20 + 16) \\times 63 + 29$. Last digits are enough: $8016 \\times 63$ ends in 8, plus 29 ends in 7. Only option (C).\n\n- **Works when:** the options have different last digits.\n- **Fails when:** sectors are numbered from 1. Then subtract 1 first."
     },
     "cse-2009-cs-52": {
       "approach": "Invert the mixed-radix numbering: divide by 1260 for the cylinder, then the remainder by 63 for the surface; the last remainder is the sector.",
@@ -4619,7 +4620,8 @@
       "pitfalls": [
         "Counting from 1: the 0th sector is ⟨0,0,0⟩, so the 1039th sector has number 1039."
       ],
-      "verification": "$0\\cdot1260 + 16\\cdot63 + 31 = 1039$ ✓."
+      "verification": "$0\\cdot1260 + 16\\cdot63 + 31 = 1039$ ✓.",
+      "shortcut": "$1039 = 16 \\times 63 + 31$: 16 full tracks and 31 sectors. 16 is less than 20 surfaces, so cylinder 0: option (C).\n\n- **Works when:** the number is smaller than one cylinder.\n- **Fails when:** the tracks reach 20. Then divide by the surfaces as well."
     },
     "cse-2009-cs-53": {
       "approach": "Standard LCS recurrence: if the last characters match, extend the LCS of both prefixes by 1; otherwise drop the last character of one sequence or the other and take the better result.",

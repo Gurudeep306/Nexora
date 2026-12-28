@@ -83,6 +83,8 @@ SCENES = {
     "washers-tall": (lambda: (table(), mm.washers(2)), dict(w=13.6, d=8.8, px=900, look=(6.3, 4, 0))),
     "books": (lambda: (table(), mm.books()), dict(w=31.8, d=8.8, px=1600, look=(15.5, 4, 0))),
     "record": (lambda: (table(), mm.record()), dict(w=16, d=12.6, px=1100, look=(7.7, 6, 0))),
+    "belt": (lambda: mm.carousel(False), dict(w=13, d=10.2, px=1200, look=(0, 0, 0))),
+    "belt-bags": (lambda: mm.carousel(True), dict(w=13, d=10.2, px=1200, look=(0, 0, 0), clear=True)),
     "module": (lambda: (table(), models.dimm(0.4, 0.4)), dict(w=14.1, d=3.9, px=1400)),
     "levels": (lambda: family(dict(cpu=(0.6, 9.4), dimm=(5.4, 9.8), ssd=(9.4, 5.2), disk=(20.4, 0.4)), 31, 15.5), dict(w=31, d=15.5, px=1500)),
     "levels-tall": (lambda: family(dict(cpu=(0.6, 20.6), dimm=(0.6, 16), ssd=(5.8, 21.4), disk=(2.2, 0.5)), 14.6, 25), dict(w=14.6, d=25.2, px=900)),
