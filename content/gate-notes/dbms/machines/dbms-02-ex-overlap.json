@@ -1,0 +1,160 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "At least how many in both?",
+  "data": {
+    "steps": [
+      {
+        "title": "Fill in the students",
+        "why": "7 of the 10 places are taken.",
+        "tables": [
+          {
+            "name": "persons",
+            "cols": [
+              "place",
+              "student",
+              "teacher"
+            ],
+            "rows": [
+              [
+                1,
+                "x",
+                ""
+              ],
+              [
+                2,
+                "x",
+                ""
+              ],
+              [
+                3,
+                "x",
+                ""
+              ],
+              [
+                4,
+                "x",
+                ""
+              ],
+              [
+                5,
+                "x",
+                ""
+              ],
+              [
+                6,
+                "x",
+                ""
+              ],
+              [
+                7,
+                "x",
+                ""
+              ],
+              [
+                8,
+                "",
+                ""
+              ],
+              [
+                9,
+                "",
+                ""
+              ],
+              [
+                10,
+                "",
+                ""
+              ]
+            ],
+            "now": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Put the teachers as far away as possible",
+        "why": "5 teachers. Three find a place without a student, two do not.",
+        "result": "7 + 5 − 10 = 2 in both",
+        "tables": [
+          {
+            "name": "persons",
+            "cols": [
+              "place",
+              "student",
+              "teacher"
+            ],
+            "rows": [
+              [
+                1,
+                "x",
+                ""
+              ],
+              [
+                2,
+                "x",
+                ""
+              ],
+              [
+                3,
+                "x",
+                ""
+              ],
+              [
+                4,
+                "x",
+                ""
+              ],
+              [
+                5,
+                "x",
+                ""
+              ],
+              [
+                6,
+                "x",
+                "x"
+              ],
+              [
+                7,
+                "x",
+                "x"
+              ],
+              [
+                8,
+                "",
+                "x"
+              ],
+              [
+                9,
+                "",
+                "x"
+              ],
+              [
+                10,
+                "",
+                "x"
+              ]
+            ],
+            "now": [
+              "8",
+              "9",
+              "10"
+            ],
+            "bad": [
+              "6",
+              "7"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

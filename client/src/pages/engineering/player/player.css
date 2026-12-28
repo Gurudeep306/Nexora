@@ -47,13 +47,14 @@
 
 /* Markdown text. */
 .el-md {
+  font-family: var(--font-read);
   color: var(--color-text-primary);
-  font-size: 1.0625rem;
-  line-height: 1.7;
+  font-size: var(--t-read);
+  line-height: var(--lh-read);
   overflow-wrap: anywhere;
 }
 .el-md > * + * {
-  margin-top: 0.85em;
+  margin-top: var(--s5);
 }
 .el-md a {
   color: var(--color-accent-brand);

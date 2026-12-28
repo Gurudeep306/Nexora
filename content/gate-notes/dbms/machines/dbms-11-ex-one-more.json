@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "processing/passes",
+  "title": "A little more memory",
+  "data": {
+    "b": 240,
+    "m": 16,
+    "maxB": 480,
+    "maxM": 40
+  }
+}

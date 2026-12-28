@@ -1,0 +1,18 @@
+{
+  "kind": "database",
+  "view": "dependencies/cover",
+  "title": "Three passes to a minimal cover",
+  "hint": "The passes go in this order: right sides, left sides, whole lines.",
+  "data": {
+    "lists": [
+      {
+        "name": "First list",
+        "fds": "A -> BC; CD -> E; AC -> E; B -> C"
+      },
+      {
+        "name": "Left sides shrink",
+        "fds": "ABC -> D; A -> B; B -> C; D -> C"
+      }
+    ]
+  }
+}

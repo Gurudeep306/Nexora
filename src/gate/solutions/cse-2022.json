@@ -1775,7 +1775,8 @@
         "number": 8,
         "matchesKey": true
       },
-      "verification": "Listed: AB, ABC, ABD, ABE, ABCD, ABCE, ABDE, ABCDE — 8."
+      "verification": "Listed: AB, ABC, ABD, ABE, ABCD, ABCE, ABDE, ABCDE — 8.",
+      "shortcut": "No arrow gives $A$ or $B$, and $AB$ gives $C$, then $D$ and $E$. So $AB$ is the only key, and three attributes are free: $2^3 = 8$.\n\n- **Works when:** the core reaches everything. Then there is just one key.\n- **Fails when:** the core falls short. Then there are several keys, and shared supersets must be taken away."
     },
     "cse-2022-cs-22": {
       "approach": "Identical balls in identical bins = partitions of 6 into at most 3 parts (empty bins allowed).",

@@ -1,0 +1,43 @@
+{
+  "kind": "database",
+  "view": "processing/tree",
+  "title": "One condition for each side",
+  "data": {
+    "steps": [
+      {
+        "title": "Above the join",
+        "why": "{rows} rows are made first.",
+        "plan": [
+          "select",
+          "year = 2 and marks > 70",
+          [
+            "join",
+            "roll",
+            "student",
+            "enrolled"
+          ]
+        ],
+        "now": "⋈ roll"
+      },
+      {
+        "title": "One for each side",
+        "why": "year stands in student and marks in enrolled. The join now makes {rows} rows.",
+        "plan": [
+          "join",
+          "roll",
+          [
+            "select",
+            "year = 2",
+            "student"
+          ],
+          [
+            "select",
+            "marks > 70",
+            "enrolled"
+          ]
+        ],
+        "now": "⋈ roll"
+      }
+    ]
+  }
+}

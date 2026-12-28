@@ -1,0 +1,32 @@
+[
+  {
+    "id": "most-pairs",
+    "name": "The most pairs a relationship can hold",
+    "tex": "\\text{1:1} \\Rightarrow \\min(m, n) \\quad \\text{N:1} \\Rightarrow m \\quad \\text{M:N} \\Rightarrow m \\cdot n",
+    "when": "m entities on the first side, n on the second; N:1 is read from the first side to the second",
+    "wrong": "taking the smaller side for N:1, where the many side counts",
+    "lesson": "relationships",
+    "derive": "fig-ratio",
+    "example": "ex-hostel-pairs"
+  },
+  {
+    "id": "weak-key",
+    "name": "The full key of a weak entity set",
+    "tex": "\\text{key of } W = \\text{key of the owner} \\cup \\text{partial key of } W",
+    "when": "the owner's key is its full key, which is longer when the owner is weak too",
+    "wrong": "the partial key alone, or only the partial key of a weak owner",
+    "lesson": "weak-entities",
+    "derive": "fig-rooms",
+    "example": "ex-train"
+  },
+  {
+    "id": "fewest-tables",
+    "name": "The fewest tables of a diagram",
+    "tex": "\\text{boxes} + \\text{M:N diamonds} + \\text{double ovals} - \\text{1:1 pairs total on both sides}",
+    "when": "strong and weak boxes count alike, a diamond with three lines counts like M:N, and a foreign key may be NULL",
+    "wrong": "counting 1:N diamonds or the double diamond of a weak entity set",
+    "lesson": "fewest-tables",
+    "derive": "fig-fold",
+    "example": "ex-factory"
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "kind": "database",
+  "view": "er/attach",
+  "title": "Where do the marks belong?",
+  "hint": "Store the marks with the student, then with the course, then with the relationship.",
+  "wide": true,
+  "data": {
+    "sides": [
+      "student",
+      "course"
+    ],
+    "value": "marks",
+    "facts": [
+      [
+        "Asha",
+        "C1",
+        88
+      ],
+      [
+        "Asha",
+        "C2",
+        75
+      ],
+      [
+        "Ravi",
+        "C1",
+        64
+      ]
+    ]
+  }
+}

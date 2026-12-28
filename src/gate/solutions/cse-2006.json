@@ -4838,6 +4838,7 @@
     },
     "cse-2006-cs-69": {
       "approach": "The two plans differ only in where the selection amount > x is applied, so they produce the same rows. Neither plan removes duplicates in the final projection, which settles option B; the timing claims fail because they say 'for all databases'.",
+      "shortcut": "No step in either plan removes duplicates. Two students who paid enough and take the same course list it twice: option (B). “For all databases” in (C) and (D) needs only one database against it.\n\n- **Works when:** the plan ends with a projection that drops the key.\n- **Fails when:** the plan has a step that removes duplicates, or the key stays in the output.",
       "concepts": [
         "Selection pushdown",
         "Indexed nested loop join",

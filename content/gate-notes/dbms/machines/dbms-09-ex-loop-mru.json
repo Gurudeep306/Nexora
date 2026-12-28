@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "storage/buffer",
+  "title": "The last one leaves",
+  "data": {
+    "asks": "A B C D E A B C D E",
+    "frames": 4,
+    "policy": "MRU"
+  }
+}

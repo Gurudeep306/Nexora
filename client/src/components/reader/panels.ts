@@ -91,6 +91,6 @@ export function isReaderRoute(pathname: string): boolean {
   // An Engineering lesson (/engineering/<id>-<slug>) and its staff preview (BLUEPRINT.md §5).
   if (/^\/engineering\/[0-9]{2}-[0-9]{2}-[a-z0-9-]+\/?$/.test(pathname) || /^\/engineering-preview\/?$/.test(pathname)) return true
   // A lesson of the languages or AI courses (/learn/languages/<topic>[/<page>]).
-  if (/^\/learn\/(languages|ai-courses\/[^/]+)\/[^/]+(\/[^/]+)?\/?$/.test(pathname)) return true
+  if (/^\/learn\/(languages\/pl-[^/]+|ai-courses\/[^/]+\/[^/]+)(\/[^/]+)?\/?$/.test(pathname)) return true
   return /^\/courses\/[^/]+\/[^/_][^/]*\/?$/.test(pathname) || /^\/courses\/dsa\/[^/]+\/[^/]+\/?$/.test(pathname)
 }

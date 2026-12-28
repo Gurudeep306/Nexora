@@ -3304,7 +3304,8 @@
       "pitfalls": [
         "Forgetting the sign character (would give $4\\to2$, i.e. 50%)."
       ],
-      "verification": "$2/5=40\\%$ of the original remains, i.e. 60% saved."
+      "verification": "$2/5=40\\%$ of the original remains, i.e. 60% saved.",
+      "shortcut": "Count both forms: the sign and 4 digits are 5 characters, and 9999 lies below 32,767, so 2 bytes are enough. $3/5 = 60\\%$: C.\n\n- **Works when:** the values are whole numbers and a character takes one byte.\n- **Fails when:** the values have no sign. Then it is 4 bytes against 2, which is 50%."
     },
     "cse-1998-a-56-a": {
       "approach": "Model arrival times $X,Y$ as independent uniform on $[0,60]$ minutes. They meet iff $|X-Y|\\le10$ (the end-of-hour cap never cuts a wait short of the other's arrival, since both arrive by 60). Compute the complementary area.",

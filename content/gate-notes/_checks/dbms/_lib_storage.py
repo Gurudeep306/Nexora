@@ -1,0 +1,156 @@
+"""Files, blocks and the buffer by brute force, apart from client/src/motion/database/rules/storage.ts: records are laid down byte by byte, a
+buffer is a plain list in the order of use. tests/database-storage.test.js runs `python3 _lib_storage.py --json` and compares."""
+import json
+import sys
+
+
+def lay(n, record, block, spanned=False):
+    """Blocks used when n records are laid down one after another."""
+    used, free = 1, block
+    for _ in range(n):
+        if spanned:
+            left = record
+            while left > free:
+                left -= free
+                used, free = used + 1, block
+            free -= left
+        else:
+            if record > free:
+                used, free = used + 1, block
+            free -= record
+    return used
+
+
+def index_levels(entries, entry, block):
+    """Blocks of each level of an index over `entries` things, the lowest level first."""
+    out = [lay(entries, entry, block)]
+    while out[-1] > 1:
+        out.append(lay(out[-1], entry, block))
+    return out
+
+
+def worst_halvings(n):
+    """Looks at the middle of n blocks until at most one place is left, in the worst case (the exam's ⌈log₂ n⌉)."""
+    steps, reach = 0, 1
+    while reach < n:
+        reach, steps = reach * 2, steps + 1
+    return steps
+
+
+def faults(pages, frames, policy):
+    """Pages read from disk. LRU and MRU: a list in the order of the last use. FIFO: in the order of arrival."""
+    here, reads = [], 0
+    for p in pages:
+        if p in here:
+            if policy != "FIFO":
+                here.remove(p)
+                here.append(p)
+            continue
+        reads += 1
+        if len(here) == frames:
+            here.pop(-1 if policy == "MRU" else 0)
+        here.append(p)
+    return reads
+
+
+def clock(pages, frames):
+    slots, bit, hand, reads = [], [], 0, 0
+    for p in pages:
+        if p in slots:
+            bit[slots.index(p)] = 1
+            continue
+        reads += 1
+        if len(slots) < frames:
+            slots.append(p)
+            bit.append(1)
+            continue
+        while bit[hand]:
+            bit[hand] = 0
+            hand = (hand + 1) % frames
+        slots[hand], bit[hand] = p, 1
+        hand = (hand + 1) % frames
+    return reads
+
+
+def pool(requests, frames):
+    """LRU with pins and changes: requests are "read A", "change A", "pin A", "free A". Returns (reads, writes, requests that had to wait)."""
+    order, dirty, pins = [], set(), {}
+    reads = writes = waits = 0
+    for what, p in (r.split() for r in requests):
+        if what == "free":
+            pins[p] -= 1
+            continue
+        if p in order:
+            order.remove(p)
+        else:
+            if len(order) == frames:
+                free = [q for q in order if not pins.get(q)]
+                if not free:
+                    waits += 1
+                    continue
+                order.remove(free[0])
+                writes += free[0] in dirty
+                dirty.discard(free[0])
+            reads += 1
+        order.append(p)
+        if what == "change":
+            dirty.add(p)
+        if what == "pin":
+            pins[p] = pins.get(p, 0) + 1
+    return reads, writes, waits
+
+
+class Page:
+    """A slotted page kept as a real list of bytes: every byte says whose it is."""
+
+    def __init__(self, size, head, slot):
+        self.bytes, self.head, self.slot, self.slots = [None] * size, head, slot, []
+
+    def middle(self):
+        """Free bytes between the slots and the first record."""
+        n, i = 0, self.head + self.slot * len(self.slots)
+        while i < len(self.bytes) and self.bytes[i] is None:
+            n, i = n + 1, i + 1
+        return n
+
+    def add(self, name, size):
+        old = self.slots.index(None) if None in self.slots else len(self.slots)
+        if self.middle() < size + (self.slot if old == len(self.slots) else 0):
+            return None
+        end = self.head + self.slot * len(self.slots) + self.middle()
+        self.bytes[end - size:end] = [name] * size
+        self.slots[old:old + 1] = [name]
+        return old
+
+    def drop(self, slot):
+        self.bytes = [None if b == self.slots[slot] else b for b in self.bytes]
+        self.slots[slot] = None
+
+    def press(self):
+        used = [b for b in self.bytes if b is not None]
+        self.bytes = [None] * (len(self.bytes) - len(used)) + used
+
+    def begins(self, slot):
+        return self.bytes.index(self.slots[slot])
+
+
+def look(blocks, key):
+    """Halving a sorted list of blocks: the numbers of the blocks that are read, from 1, and whether the key is there."""
+    left, read = list(range(len(blocks))), []
+    while left:
+        m = left[(len(left) - 1) // 2]
+        read.append(m + 1)
+        if blocks[m][0] <= key <= blocks[m][-1]:
+            return read, key in blocks[m]
+        left = [b for b in left if (b < m if key < blocks[m][0] else b > m)]
+    return read, False
+
+
+if __name__ == "__main__" and "--json" in sys.argv:
+    out = []
+    for c in json.load(sys.stdin):
+        if "pages" in c:
+            out.append([faults(c["pages"], c["frames"], p) for p in ("LRU", "FIFO", "MRU")] + [clock(c["pages"], c["frames"])])
+        else:
+            out.append([lay(c["n"], c["record"], c["block"]), lay(c["n"], c["record"], c["block"], True), index_levels(c["n"], c["record"], c["block"]), worst_halvings(c["n"])])
+    print(json.dumps(out))

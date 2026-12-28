@@ -83,6 +83,7 @@ export const layout: Layout<RelationsPanel> = (steps, width) => {
           if (c.mark) out.push({ k: 'path', id: `${t.id}.head.${i}.mark`, cls: c.mark === 'key' ? 'db-under' : 'db-under db-dots', d: line([xs[i] + pad, top + HEAD - 4.5], [xs[i] + pad + colW(c.name), top + HEAD - 4.5]) })
         })
         out.push({ k: 'path', id: `${t.id}.rule`, cls: 'nt-rule', d: line([x, top + HEAD], [x + w, top + HEAD]) })
+        spot.set(`${t.id}.*`, { x0: x, x1: x + w, y: top + HEAD / 2, cells: xs.map((cx, c) => [cx, cx + ws[c]]), names: t.cols.map((c) => col(c).name) })
         t.rows.forEach((r, i) => {
           const ry = top + HEAD + i * ROW
           const id = `${t.id}.${r.id}`
@@ -140,6 +141,7 @@ export function relationsProblems(p: RelationsPanel): string[] {
   for (const t of p.tables) {
     if (t.id === 'a') out.push(`${p.id}: a table may not have the id “a”`)
     const names = t.cols.map((c) => col(c).name)
+    rows.push(`${t.id}.*`)
     if (new Set(names).size < names.length) out.push(`${p.id}: table ${t.id} has two columns with one name`)
     if (new Set(t.rows.map((r) => r.id)).size < t.rows.length) out.push(`${p.id}: table ${t.id} has two rows with one id`)
     for (const r of t.rows) {

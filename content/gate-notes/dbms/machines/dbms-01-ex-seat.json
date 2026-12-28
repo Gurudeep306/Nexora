@@ -1,0 +1,173 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "The last seat",
+  "data": {
+    "steps": [
+      {
+        "title": "One seat is left",
+        "why": "Two students open the page at the same moment.",
+        "tables": [
+          {
+            "name": "course",
+            "cols": [
+              "title",
+              "free"
+            ],
+            "rows": [
+              [
+                "Robotics",
+                1
+              ]
+            ]
+          },
+          {
+            "name": "screens",
+            "cols": [
+              "who",
+              "sees"
+            ],
+            "rows": [
+              [
+                "Asha",
+                "?"
+              ],
+              [
+                "Omar",
+                "?"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Both read",
+        "why": "Both programs read the same number: 1 is more than 0, so go on.",
+        "tables": [
+          {
+            "name": "course",
+            "cols": [
+              "title",
+              "free"
+            ],
+            "rows": [
+              [
+                "Robotics",
+                1
+              ]
+            ],
+            "seen": [
+              "Robotics.free"
+            ]
+          },
+          {
+            "name": "screens",
+            "cols": [
+              "who",
+              "sees"
+            ],
+            "rows": [
+              [
+                "Asha",
+                1
+              ],
+              [
+                "Omar",
+                1
+              ]
+            ],
+            "now": [
+              "Asha.sees",
+              "Omar.sees"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Asha books",
+        "why": "1 − 1 = 0 is written, and a mail confirms the seat.",
+        "tables": [
+          {
+            "name": "course",
+            "cols": [
+              "title",
+              "free"
+            ],
+            "rows": [
+              [
+                "Robotics",
+                0
+              ]
+            ],
+            "now": [
+              "Robotics.free"
+            ]
+          },
+          {
+            "name": "screens",
+            "cols": [
+              "who",
+              "sees"
+            ],
+            "rows": [
+              [
+                "Asha",
+                "booked"
+              ],
+              [
+                "Omar",
+                1
+              ]
+            ],
+            "done": [
+              "Asha"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Omar books too",
+        "why": "Omar’s program does not look again. It also writes 1 − 1 = 0.",
+        "result": "2 people on 1 seat",
+        "tables": [
+          {
+            "name": "course",
+            "cols": [
+              "title",
+              "free"
+            ],
+            "rows": [
+              [
+                "Robotics",
+                0
+              ]
+            ],
+            "bad": [
+              "Robotics.free"
+            ]
+          },
+          {
+            "name": "screens",
+            "cols": [
+              "who",
+              "sees"
+            ],
+            "rows": [
+              [
+                "Asha",
+                "booked"
+              ],
+              [
+                "Omar",
+                "booked"
+              ]
+            ],
+            "bad": [
+              "Omar"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "database",
+  "view": "dependencies/key",
+  "title": "Three keys for one timetable",
+  "hint": "Test all three. Then try course and teacher.",
+  "wide": true,
+  "data": {
+    "from": [
+      "room, slot",
+      "teacher, slot",
+      "course, slot",
+      "course, teacher"
+    ],
+    "schema": "room, slot, teacher, course",
+    "fds": "room, slot -> course; course -> teacher; teacher, slot -> room"
+  }
+}

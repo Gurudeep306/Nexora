@@ -1,0 +1,17 @@
+{
+  "kind": "database",
+  "view": "dependencies/proof",
+  "title": "Take one axiom away",
+  "hint": "Leave out each axiom in turn. Can the goal still be reached?",
+  "wide": true,
+  "data": {
+    "without": true,
+    "rules": [
+      {
+        "name": "Union",
+        "given": "A -> B; A -> C",
+        "goal": "A -> BC"
+      }
+    ]
+  }
+}

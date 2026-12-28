@@ -1,0 +1,46 @@
+{
+  "kind": "database",
+  "view": "er/tables",
+  "title": "One to one, both sides total",
+  "data": {
+    "model": {
+      "entities": [
+        {
+          "name": "Person",
+          "key": [
+            "pid"
+          ],
+          "attrs": [
+            "name"
+          ]
+        },
+        {
+          "name": "Passport",
+          "key": [
+            "pno"
+          ],
+          "attrs": [
+            "until"
+          ]
+        }
+      ],
+      "rels": [
+        {
+          "name": "holds",
+          "ends": [
+            {
+              "e": "Person",
+              "max": "1",
+              "total": true
+            },
+            {
+              "e": "Passport",
+              "max": "1",
+              "total": true
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

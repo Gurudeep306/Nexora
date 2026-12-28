@@ -80,7 +80,9 @@ export function lessonProblems(source, { practice = [], years = {}, shortcuts, f
   }
 
   if (wordsIn(prose(seen)) > max.lesson) out.push(`${wordsIn(prose(seen))} words; the limit is ${max.lesson}`)
-  for (const re of BANNED) if (re.test(source)) out.push(`the text uses ${re.source.replace(/\\b/g, '')}`)
+  // A “trivial dependency” is a term of the exam. A lesson that defines the word in bold may use it; “trivially” stays out.
+  const read = /\*\*(?:non-)?trivial:\*\*/i.test(source) ? source.replace(/\b(?:non-)?trivial\b/gi, '') : source
+  for (const re of BANNED) if (re.test(read)) out.push(`the text uses ${re.source.replace(/\\b/g, '')}`)
 
   const added = new Set()
   for (const [, , head, text] of all.matchAll(MORE)) {

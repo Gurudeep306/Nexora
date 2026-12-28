@@ -1,0 +1,43 @@
+{
+  "kind": "database",
+  "view": "processing/life",
+  "title": "From text to rows",
+  "hint": "Six steps. The person who asked sees only the first and the last.",
+  "wide": true,
+  "data": {
+    "sql": "SELECT title FROM enrolled JOIN course USING (course_id) WHERE roll = 1 AND marks > 80",
+    "written": [
+      "project",
+      "title",
+      [
+        "select",
+        "roll = 1 and marks > 80",
+        [
+          "join",
+          "course_id",
+          "enrolled",
+          "course"
+        ]
+      ]
+    ],
+    "better": [
+      "project",
+      "title",
+      [
+        "join",
+        "course_id",
+        [
+          "select",
+          "roll = 1 and marks > 80",
+          "enrolled"
+        ],
+        "course"
+      ]
+    ],
+    "ways": {
+      "σ roll = 1 ∧ marks > 80": "index scan: roll = 1, then marks > 80",
+      "⋈ course_id": "index nested loop on course_id",
+      "π title": "keep title"
+    }
+  }
+}

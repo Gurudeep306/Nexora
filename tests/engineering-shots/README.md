@@ -9,7 +9,8 @@ with the approved one here:
 
 `<source>` is `course` or `fixture` (the lesson broken on purpose is compared
 with the fixture's pictures). A picture differs when more than 0.1% of its
-pixels changed.
+pixels changed, or its size changed by more than one pixel (one pixel is
+rounding: text above the stage decides where on a pixel it starts).
 
 Pictures compare only when taken by the same browser and fonts, so they are
 taken in CI, in the pinned Playwright image (the job "Engineering lessons in

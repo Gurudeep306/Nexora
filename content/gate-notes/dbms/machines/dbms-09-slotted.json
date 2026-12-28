@@ -1,0 +1,20 @@
+{
+  "kind": "database",
+  "view": "storage/slotted",
+  "title": "Inside a page",
+  "hint": "Watch the slot numbers. Do they ever change?",
+  "data": {
+    "ops": [
+      "+Asha 70",
+      "+Ravi 60",
+      "+Nisha 80",
+      "-1",
+      "+Omar 90",
+      "press",
+      "+Omar 90"
+    ],
+    "size": 320,
+    "head": 24,
+    "slot": 8
+  }
+}

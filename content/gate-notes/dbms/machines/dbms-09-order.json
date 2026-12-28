@@ -1,0 +1,34 @@
+{
+  "kind": "database",
+  "view": "storage/files",
+  "title": "A sorted file: keep the order",
+  "hint": "Count the blocks that one new record changes.",
+  "data": {
+    "fixed": true,
+    "org": "sorted",
+    "op": "insert",
+    "keys": [
+      23,
+      8,
+      41,
+      14,
+      35,
+      2,
+      29,
+      17,
+      50,
+      11,
+      38,
+      5,
+      44,
+      32
+    ],
+    "per": 4,
+    "find": 35,
+    "range": [
+      14,
+      30
+    ],
+    "add": 20
+  }
+}

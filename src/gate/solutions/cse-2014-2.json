@@ -1759,7 +1759,8 @@
       "pitfalls": [
         "Forgetting that the key {E} itself is a superkey (answer 7)."
       ],
-      "verification": "Explicit list has 8 sets."
+      "verification": "Explicit list has 8 sets.",
+      "shortcut": "One key of one attribute: fix $E$. The other three are free, so $2^3 = 8$, half of all 16 sets.\n\n- **Works when:** the key is fixed and has one attribute.\n- **Fails when:** no key is fixed. If each attribute were a key, all 15 non-empty sets would be superkeys."
     },
     "cse-2014-2-cs-22": {
       "approach": "For (StudentName, StudentAge) to be a key in this instance, no two tuples may agree on both values. The only other Shankar has age 19, so X must not be 19.",
@@ -2492,6 +2493,7 @@
     },
     "cse-2014-2-cs-30": {
       "approach": "Block nested-loop join with 2 usable buffers costs $b_{outer} + b_{outer}\\cdot b_{inner}$. The product term is symmetric, so cost is smaller when the smaller relation is outer.",
+      "shortcut": "Two buffers for two tables: block by block. The product of the blocks is the same both ways, so only the first term differs, and the smaller table goes outside: option (A).\n\n- **Works when:** one block of each table is in memory.\n- **Fails when:** the inner table is read once for each **row**. Then fewer rows in a block decide.",
       "concepts": [
         "Nested-loop join",
         "I/O cost"

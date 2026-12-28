@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "dependencies/equal",
+  "title": "The same ring, other arrows",
+  "data": {
+    "pairs": [
+      {
+        "name": "t",
+        "f": "A -> B; B -> C; C -> A",
+        "g": "A -> C; C -> B; B -> A"
+      }
+    ]
+  }
+}

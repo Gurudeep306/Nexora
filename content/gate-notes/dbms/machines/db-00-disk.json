@@ -1,0 +1,5 @@
+{
+  "kind": "database",
+  "view": "example/disk",
+  "title": "One block of a disk"
+}

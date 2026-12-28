@@ -1,0 +1,41 @@
+{
+  "kind": "database",
+  "view": "dependencies/instance",
+  "title": "Two columns on the left",
+  "data": {
+    "table": {
+      "cols": [
+        "A",
+        "B",
+        "C"
+      ],
+      "rows": [
+        [
+          1,
+          1,
+          4
+        ],
+        [
+          1,
+          2,
+          5
+        ],
+        [
+          2,
+          1,
+          5
+        ],
+        [
+          1,
+          1,
+          4
+        ]
+      ]
+    },
+    "fds": [
+      "AB -> C",
+      "A -> C",
+      "B -> C"
+    ]
+  }
+}
