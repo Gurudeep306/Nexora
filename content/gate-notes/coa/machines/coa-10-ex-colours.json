@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "disk/colours",
+ "title": "Two pages of one colour?",
+ "hint": "Look for all the pages that go with 18.",
+ "data": {
+  "bits": 2,
+  "pages": [
+   18,
+   46
+  ]
+ }
+}

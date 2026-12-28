@@ -1,4 +1,7 @@
-/* Nexora Motion, computer: views of this topic (docs/gate/notes-pipeline/coa.md says who owns the file). */
+/* Chapter 10, disk and virtual memory (../disk/, ../rules/disk.ts). */
 import type { Views } from '../../compiler/view.ts'
+import { places } from '../disk/places.ts'
+import { time } from '../disk/time.ts'
+import { virtual } from '../disk/virtual.ts'
 
-export const views: Views = {}
+export const views: Views = { ...places, ...time, ...virtual }

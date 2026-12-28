@@ -1,0 +1,26 @@
+{
+ "kind": "computer",
+ "view": "memory/map",
+ "title": "ROM at the top",
+ "hint": "A processor that starts at FFF0.",
+ "data": {
+  "bits": 16,
+  "parts": [
+   {
+    "name": "RAM",
+    "size": 16384,
+    "at": 0
+   },
+   {
+    "name": "ROM",
+    "size": 4096,
+    "at": 61440
+   }
+  ],
+  "tries": [
+   "FFF0",
+   "3FFF",
+   "8000"
+  ]
+ }
+}

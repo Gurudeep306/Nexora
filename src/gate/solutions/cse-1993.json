@@ -2605,7 +2605,8 @@
         "Using only $\\sum p_it_i$ (≈ 1.1 µs) — this ignores the page-transfer times, which dominate.",
         "The transfer times are in seconds while access times are microseconds — keep the units consistent."
       ],
-      "verification": "Alternative model reading the word at the level where it lives, $p_1t_1+p_2(t_2+T_1)+p_3(t_3+T_2+T_1)$, gives $0.99+10.08+2.02\\approx13.09\\,\\mu s$ — also $\\approx1.3\\times10^{-5}$ s, so the result is robust; the exact 13.000 µs suggests the first model is the intended one."
+      "verification": "Alternative model reading the word at the level where it lives, $p_1t_1+p_2(t_2+T_1)+p_3(t_3+T_2+T_1)$, gives $0.99+10.08+2.02\\approx13.09\\,\\mu s$ — also $\\approx1.3\\times10^{-5}$ s, so the result is robust; the exact 13.000 µs suggests the first model is the intended one.",
+      "shortcut": "Look at the large times only: $0.00998 \\times 1$ ms is about 10 µs, $0.00002 \\times 101$ ms is about 2 µs, all others together 1 µs. Sum: about 13 µs.\n\n- **Works when:** the transfers are a thousand times slower than an access.\n- **Fails when:** an exact value is asked. Then add the access times too."
     },
     "cse-1993-ii-b-12": {
       "approach": "Treat the single loop as a row-major walk over the $n\\times n$ array: advance $j$ along a row, and at the last column reset $j$ and move to the next row; stop when $i$ runs past the last row.",

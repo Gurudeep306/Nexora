@@ -6646,7 +6646,7 @@
         "number": 4096,
         "matchesKey": true
       },
-      "shortcut": "Tracks per surface $= \\dfrac{2^{39}}{2^{5}\\cdot 2^{12}\\cdot 2^{10}} = 2^{12}$, and #cylinders = #tracks per surface.",
+      "shortcut": "Subtract exponents: 512 GB is $39$. $39 - 5 - 12 - 10 = 12$, so $2^{12} = 4096$ cylinders.\n\n- **Works when:** one of the four numbers is asked and the rest are powers of two.\n- **Fails when:** platters are given instead of surfaces. Then double them first.",
       "pitfalls": [
         "Forgetting the 32 surfaces and answering the total number of tracks $2^{17} = 131072$.",
         "Mixing decimal GB ($10^9$) with binary sizes — GATE disk questions use $1\\text{ GB} = 2^{30}$ B here, which gives an exact integer."

@@ -903,7 +903,8 @@
       "pitfalls": [
         "Refresh is row-wise (a row is read into the sense amplifiers and written back), not cell-wise."
       ],
-      "verification": "Matches the widely accepted answer; the row count, not the chip count, sets the time."
+      "verification": "Matches the widely accepted answer; the row count, not the chip count, sets the time.",
+      "shortcut": "Cross out everything but the rows: 1K rows of 100 ns each, so $100 \\times 2^{10}$ ns, option (B). The 32 chips refresh together.\n\n- **Works when:** one refresh renews a row in all chips.\n- **Fails when:** the chips are refreshed one after another. Then the number of chips counts as well."
     },
     "cse-2010-cs-8": {
       "approach": "Concept tested: multiplying a 2's-complement number by a power of 2 with an arithmetic left shift. $8 = 2^3$, so shift left by 3; it is exact because the top four bits of $F87B$ are equal (1111), i.e. no overflow.",

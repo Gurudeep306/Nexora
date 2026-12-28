@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "memory/washers",
+ "title": "Four loads of washing",
+ "hint": "Use fewer machines.",
+ "wide": true,
+ "data": {
+  "start": 4
+ }
+}

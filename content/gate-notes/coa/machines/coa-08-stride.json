@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "memory/stride",
+ "title": "Every third word",
+ "hint": "Try 4, then 8.",
+ "wide": true,
+ "data": {
+  "step": 3,
+  "banks": 8
+ }
+}

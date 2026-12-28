@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "disk/tlb",
+ "title": "Hits and misses of the TLB",
+ "hint": "What do three levels cost?",
+ "data": {
+  "tlb": 5,
+  "memory": 100,
+  "hit": 90,
+  "levels": 2
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "kind": "computer",
+ "view": "disk/exact",
+ "title": "When you know where it stands",
+ "hint": "Ask for sector 5, then for sector 6.",
+ "wide": true,
+ "data": {
+  "rpm": 7500,
+  "sectors": 16,
+  "over": 1,
+  "want": 12,
+  "seek": 2
+ }
+}

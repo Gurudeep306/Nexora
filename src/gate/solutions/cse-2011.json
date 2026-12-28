@@ -3485,7 +3485,8 @@
       "pitfalls": [
         "Using a full rotation (10 ms) instead of half for average latency (gives 2.0 s)."
       ],
-      "verification": "$100\\times(10+5)\\text{ ms}=1.5$ s."
+      "verification": "$100\\times(10+5)\\text{ ms}=1.5$ s.",
+      "shortcut": "6000 RPM: half a turn is 5 ms. $100 \\times (10 + 5) = 1500$ ms, option (B).\n\n- **Works when:** every library stands at a random place.\n- **Fails when:** they stand in a row. Then seek and wait are paid once."
     },
     "cse-2011-cs-45": {
       "approach": "Read off the language of $D$, then minimise it by partition refinement: merge equivalent states and keep the ones a suffix can tell apart. Compare the result with each option, rejecting wrong ones with a single counter-example string.",

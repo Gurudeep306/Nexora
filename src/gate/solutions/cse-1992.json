@@ -1995,7 +1995,8 @@
       "pitfalls": [
         "If a read miss is charged as cache look-up + memory ($550$ ns), $t_r = 45 + 55 = 100$ and $t_{avg} = 80 + 100 = 180$ ns — state the assumption."
       ],
-      "verification": "Bounds: all-cache would be 50 ns, all-memory 500 ns; $176$ lies between and is pulled up by the 20% writes ($100$ ns of it)."
+      "verification": "Bounds: all-cache would be 50 ns, all-memory 500 ns; $176$ lies between and is pulled up by the 20% writes ($100$ ns of it).",
+      "shortcut": "Send 1000 requests: 720 read hits of 50, 80 read misses of 500, 200 writes of 500. $36000 + 40000 + 100000 = 176000$, so 176 ns.\n\n- **Works when:** a write always takes the time of memory (write-through).\n- **Fails when:** a read miss pays for the cache as well. Then it costs 550, and the average is 180 ns."
     },
     "cse-1992-b-5-b": {
       "approach": "Connect the highest-priority device to the highest-priority line (A→INTR1, B→INTR2, C→INTR3). Gate each request with a bit of the interrupt mask register, then let a priority network pass only the highest unmasked request and raise INT to the CPU.",
@@ -2197,7 +2198,8 @@
         "Fully decoding the 1 KB EERAM and 16 I/O addresses on all 20 lines — legal but needs far more logic than the question wants.",
         "Taking the RAM chip literally as 6 K × 8."
       ],
-      "verification": "Sizes check: quadrant 01 holds $4\\times 2^{16} = 2^{18}$ bytes = 256 KB; EERAM $4\\times 2^{8} = 2^{10}$ = 1 KB; I/O $2^4 = 16$ ports; no two chip selects can be active at once because each is gated by a distinct decoder output."
+      "verification": "Sizes check: quadrant 01 holds $4\\times 2^{16} = 2^{18}$ bytes = 256 KB; EERAM $4\\times 2^{8} = 2^{10}$ = 1 KB; I/O $2^4 = 16$ ports; no two chip selects can be active at once because each is gated by a distinct decoder output.",
+      "shortcut": "Sizes in hex: 256K is 40000. So the first two bits cut 1 MB into four parts: EPROM, RAM, and the third part for the small things. Every chip begins at a multiple of its size.\n\n- **Works when:** all sizes are powers of two.\n- **Fails when:** a chip must stand at a given address. Then this one goes first."
     },
     "cse-1992-b-6-b": {
       "approach": "Compare the access time the CPU gives (two clock cycles) with the EERAM read and write times, then stretch only EERAM cycles by pulling the 8085-style READY line low for the required number of wait states, counted by a small counter.",

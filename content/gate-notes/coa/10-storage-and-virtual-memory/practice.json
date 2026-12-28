@@ -1,0 +1,523 @@
+[
+ {
+  "id": "nx-coa-10-01-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A disk pack has 8 platters, and both sides of each are used. A surface has 512 tracks, a track 128 sectors, a sector 4 KB. What is the capacity in GB?",
+  "answer": 4,
+  "solution": [
+   "$8 \\times 2 = 16 = 2^4$ surfaces.",
+   "$2^4 \\times 2^9 \\times 2^7 \\times 2^{12} = 2^{32}$ bytes.",
+   "$2^{32}$ bytes are 4 GB."
+  ],
+  "concept": "Surfaces × tracks × sectors × bytes, as exponents.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "This counts the platters, not their two sides."
+   }
+  ],
+  "blocks": [
+   "trick-powers",
+   "fig-capacity",
+   "trap-sides"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-10-01-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A disk has 5 platters with two recording surfaces each, 1000 tracks on a surface and 200 sectors on a track. A sector address has one field for the surface, one for the track and one for the sector, each as short as possible. How many bits does it have?",
+  "answer": 22,
+  "solution": [
+   "Surfaces: 10, so 4 bits.",
+   "Tracks: 1000, so 10 bits. Sectors: 200, so 8 bits.",
+   "$4 + 10 + 8 = 22$."
+  ],
+  "concept": "Each field is rounded up by itself.",
+  "common_wrong": [
+   {
+    "answer": 21,
+    "why": "This numbers all 2,000,000 sectors in one row. The question asks for three fields."
+   },
+   {
+    "answer": 18,
+    "why": "The surface needs a field too."
+   }
+  ],
+  "blocks": [
+   "ex-capacity",
+   "trick-powers",
+   "fig-capacity"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-10-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A surface has 6 tracks with radii of 2, 4, 6, 8, 10 and 12 cm. The innermost track holds 15 MB. The bits stand equally close on all tracks. What is the capacity of the surface in MB?",
+  "answer": 315,
+  "solution": [
+   "The radii are 1, 2, 3, 4, 5, 6 times the first one, and so are the tracks.",
+   "$15 \\times 21 = 315$ MB."
+  ],
+  "concept": "Equal density: a track grows with its radius.",
+  "common_wrong": [
+   {
+    "answer": 90,
+    "why": "This is constant angular velocity: six tracks with 15 MB each."
+   }
+  ],
+  "blocks": [
+   "ex-density",
+   "fig-ex-density",
+   "trick-inner"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-10-01-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A disk has 6 surfaces and 40 sectors on a track. The sector ⟨0, 0, 0⟩ (cylinder, surface, sector) has the number 0, the sector ⟨0, 0, 1⟩ the number 1, and so on, cylinder by cylinder. Which number has ⟨12, 3, 25⟩?",
+  "answer": 3025,
+  "solution": [
+   "$12 \\times 6 + 3 = 75$ full tracks.",
+   "$75 \\times 40 + 25 = 3025$."
+  ],
+  "concept": "Full cylinders, full tracks, single sectors.",
+  "common_wrong": [
+   {
+    "answer": 3026,
+    "why": "Counting begins at 0, so nothing is added."
+   }
+  ],
+  "blocks": [
+   "fig-number",
+   "ex-number",
+   "trick-clock"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-10-01-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A disk has 8 surfaces and 60 sectors on a track. Sectors are numbered from 0, cylinder by cylinder. Which ⟨cylinder, surface, sector⟩ has the number 5000?",
+  "options": [
+   {
+    "l": "A",
+    "t": "⟨3, 10, 20⟩"
+   },
+   {
+    "l": "B",
+    "t": "⟨10, 3, 19⟩"
+   },
+   {
+    "l": "C",
+    "t": "⟨10, 3, 20⟩"
+   },
+   {
+    "l": "D",
+    "t": "⟨83, 0, 20⟩"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "$5000 = 83 \\times 60 + 20$: sector 20, and 83 full tracks.",
+   "$83 = 10 \\times 8 + 3$: cylinder 10, surface 3."
+  ],
+  "concept": "Divide by the sectors, then by the surfaces.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Cylinder and surface are exchanged."
+   },
+   {
+    "answer": "B",
+    "why": "The sectors begin at 0, so nothing is subtracted."
+   }
+  ],
+  "blocks": [
+   "ex-back",
+   "fig-ex-back",
+   "trick-clock"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-10-01-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A disk has 16 surfaces, 32 sectors on a track and 1 KB in a sector. A file of 2 MB stands in a row and begins at cylinder 50, surface 0, sector 0. What is the cylinder number of its last sector?",
+  "answer": 53,
+  "solution": [
+   "2 MB are 2048 sectors. A cylinder has $16 \\times 32 = 512$.",
+   "$2048/512 = 4$ full cylinders: 50, 51, 52, 53."
+  ],
+  "concept": "The first cylinder counts too: start + length − 1.",
+  "common_wrong": [
+   {
+    "answer": 54,
+    "why": "This is the first cylinder after the file."
+   }
+  ],
+  "blocks": [
+   "ex-last",
+   "trap-one",
+   "fig-ex-last"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-10-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A disk turns at 10,000 RPM and has 300 sectors on a track. The average seek time is 4 ms. What is the average time to read one random sector, in ms (two decimals)?",
+  "answer": 7.02,
+  "solution": [
+   "One turn: $60{,}000/10{,}000 = 6$ ms.",
+   "Wait 3 ms, transfer $6/300 = 0.02$ ms.",
+   "$4 + 3 + 0.02 = 7.02$ ms."
+  ],
+  "concept": "Seek, half a turn, one sector.",
+  "common_wrong": [
+   {
+    "answer": 10.02,
+    "why": "This waits a whole turn. The average is half."
+   }
+  ],
+  "blocks": [
+   "ex-access",
+   "trick-half",
+   "fig-spin"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-10-02-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A random access takes 10 ms on average. The seek takes 6 ms of it, and the transfer is so short that it can be left out. How fast does the disk turn?",
+  "options": [
+   {
+    "l": "A",
+    "t": "6000 RPM"
+   },
+   {
+    "l": "B",
+    "t": "7500 RPM"
+   },
+   {
+    "l": "C",
+    "t": "10,000 RPM"
+   },
+   {
+    "l": "D",
+    "t": "15,000 RPM"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The wait is $10 - 6 = 4$ ms, and that is half a turn.",
+   "One turn is 8 ms: $60{,}000/8 = 7500$ RPM."
+  ],
+  "concept": "The wait is half a turn, so double it first.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "This takes 4 ms for a whole turn."
+   }
+  ],
+  "blocks": [
+   "trick-half",
+   "trap-half",
+   "ex-fast"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-10-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A disk turns at 6000 RPM and has 20 sectors on each track, numbered 1 to 20. The end of sector 10 is under the head when the arm begins to move. The seek takes 2 ms. Then sector 3 of the new track is read. How many ms does it take in all (one decimal)?",
+  "answer": 6.5,
+  "solution": [
+   "One turn is 10 ms, one sector 0.5 ms.",
+   "During the seek $2/0.5 = 4$ sectors pass: now the end of sector 14 is there.",
+   "Before sector 3 come 15 to 20 and 1, 2: 8 sectors, 4 ms.",
+   "$2 + 4 + 0.5 = 6.5$ ms."
+  ],
+  "concept": "Count the sectors that pass, also over the end of the circle.",
+  "common_wrong": [
+   {
+    "answer": 7.5,
+    "why": "This takes half a turn of waiting. But here the place is known."
+   },
+   {
+    "answer": 8.5,
+    "why": "The disk goes on turning while the arm moves. This begins to count at sector 10."
+   }
+  ],
+  "blocks": [
+   "ex-exact",
+   "fig-ex-exact"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-10-02-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A disk turns at 12,000 RPM and has 125 sectors on a track. The average seek time is 3 ms. A file has 500 sectors at random places. How many seconds does it take to read it (two decimals)?",
+  "answer": 2.77,
+  "solution": [
+   "One turn: 5 ms. Wait 2.5 ms, transfer $5/125 = 0.04$ ms.",
+   "One sector: $3 + 2.5 + 0.04 = 5.54$ ms.",
+   "$500 \\times 5.54 = 2770$ ms $= 2.77$ s."
+  ],
+  "concept": "Random sectors pay everything every time.",
+  "common_wrong": [
+   {
+    "answer": 1.27,
+    "why": "Every sector needs its own seek as well."
+   }
+  ],
+  "blocks": [
+   "fig-file",
+   "ex-file",
+   "trick-each"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-10-02-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A disk turns at 12,000 RPM, has 125 sectors on a track and an average seek time of 3 ms. How many ms does it take to read 500 sectors that stand in a row, if moving to the next track costs no time (one decimal)?",
+  "answer": 25.5,
+  "solution": [
+   "Seek 3 ms and wait 2.5 ms, once.",
+   "500 sectors are 4 turns: 20 ms.",
+   "$3 + 2.5 + 20 = 25.5$ ms."
+  ],
+  "concept": "In a row: seek and wait only once.",
+  "common_wrong": [
+   {
+    "answer": 42,
+    "why": "A new wait of half a turn is not needed on every track here."
+   }
+  ],
+  "blocks": [
+   "ex-row",
+   "fig-ex-row",
+   "trick-each"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-10-02-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A disk turns at 7500 RPM and has 200 sectors on a track. The arm needs 0.2 ms for each track it moves. It stands at track 50 and visits the tracks 80, 20 and 60 in this order. On each it reads 5 sectors at random places. How many ms does it take in all (one decimal)?",
+  "answer": 86.6,
+  "solution": [
+   "Tracks moved: $30 + 60 + 40 = 130$, that is $26$ ms.",
+   "One sector: half of 8 ms and $8/200$ ms, together $4.04$ ms.",
+   "$15 \\times 4.04 = 60.6$ ms.",
+   "$26 + 60.6 = 86.6$ ms."
+  ],
+  "concept": "Distances from stop to stop, and a wait for every random sector.",
+  "common_wrong": [
+   {
+    "answer": 38.6,
+    "why": "Each of the 5 sectors on a track waits for itself, not all together once."
+   }
+  ],
+  "blocks": [
+   "ex-tour",
+   "fig-ex-tour",
+   "trap-back"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-10-03-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A virtual address has 39 bits. There are three levels of page tables. Every table fills exactly one page, and an entry has 8 bytes. How large is a page, in KB?",
+  "answer": 4,
+  "solution": [
+   "An index has $p - 3$ bits, because an entry has $2^3$ bytes.",
+   "$3(p - 3) + p = 39$, so $4p = 48$ and $p = 12$.",
+   "$2^{12}$ bytes are 4 KB."
+  ],
+  "concept": "Indexes and offset together give the address.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "With $p = 13$ the address would have 43 bits."
+   }
+  ],
+  "blocks": [
+   "trick-page",
+   "fig-split",
+   "ex-page"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-10-03-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A virtual address has 36 bits, a page 8 KB, a page table entry 4 bytes. How large is a page table with a single level, in MB?",
+  "answer": 32,
+  "solution": [
+   "$36 - 13 = 23$ bits name the page.",
+   "$2^{23} \\times 4 = 2^{25}$ bytes, that is 32 MB."
+  ],
+  "concept": "Number of pages times size of an entry.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "This is the number of entries in millions. Each has 4 bytes."
+   }
+  ],
+  "blocks": [
+   "ex-flat",
+   "fig-ex-table"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-10-03-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A TLB takes 2 ns and has a hit ratio of 95%. A memory access takes 60 ns. The page table has three levels, and there is no cache. What is the average time of a memory access in ns?",
+  "answer": 71,
+  "solution": [
+   "Everyone pays $2 + 60 = 62$ ns.",
+   "A miss also reads three tables: $0.05 \\times 180 = 9$ ns.",
+   "$62 + 9 = 71$ ns."
+  ],
+  "concept": "Only the misses pay for the tables.",
+  "common_wrong": [
+   {
+    "answer": 65,
+    "why": "This counts one table. There are three levels."
+   },
+   {
+    "answer": 68,
+    "why": "After three tables, the word itself is still to be read."
+   }
+  ],
+  "blocks": [
+   "ex-tlb",
+   "fig-ex-tlb",
+   "trap-word"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-10-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A cache of 256 KB is 2-way set associative, virtually indexed and physically tagged, with blocks of 64 bytes. Pages have 16 KB. How many page colours are needed so that all names of a frame lead to the same sets?",
+  "answer": 8,
+  "solution": [
+   "One way has $256/2 = 128$ KB.",
+   "$128/16 = 8$ pages fit into it: 8 colours."
+  ],
+  "concept": "One way divided by one page.",
+  "common_wrong": [
+   {
+    "answer": 16,
+    "why": "Divide by the two ways first."
+   },
+   {
+    "answer": 3,
+    "why": "This is the number of bits. The colours are $2^3$."
+   }
+  ],
+  "blocks": [
+   "trick-way",
+   "fig-overlap",
+   "ex-colours"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-10-03-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A cache of 64 KB is indexed with the virtual address. Pages have 4 KB. How many ways does it need at least so that no index bit is translated?",
+  "answer": 16,
+  "solution": [
+   "One way may be at most one page: 4 KB.",
+   "$64/4 = 16$ ways."
+  ],
+  "concept": "One way must fit into one page.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "With 4 ways, one way has 16 KB, and two index bits stick out."
+   }
+  ],
+  "blocks": [
+   "ex-ways",
+   "fig-ex-overlap",
+   "trick-way"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-10-03-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The page offset is the same in the virtual and in the physical address."
+   },
+   {
+    "l": "B",
+    "t": "On a page fault the operating system brings the page from the disk."
+   },
+   {
+    "l": "C",
+    "t": "Every TLB miss is a page fault."
+   },
+   {
+    "l": "D",
+    "t": "For a virtually indexed cache that needs 8 colours, twice as many ways at the same size halve the number of colours."
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A: only the page number is translated.",
+   "B: the page has to come from the disk, and the operating system does that.",
+   "C is false: the page may be in memory. Then only the table is read.",
+   "D: one way becomes half as large, so half as many pages fit into it."
+  ],
+  "concept": "Offset, TLB miss, page fault and colours are four different things.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "A TLB miss says only that the TLB does not know the page."
+   }
+  ],
+  "blocks": [
+   "trap-miss",
+   "fig-translate",
+   "ex-ways"
+  ],
+  "source": "nexora"
+ }
+]

@@ -153,6 +153,26 @@
 .nt text.cu-digit.cb { stroke: #182329; }
 .nt .nt-packet.cb[data-tone='now'] { fill: var(--fig-accent); }
 
+/* a photograph of hardware with a drawing over it (panels/photo.ts) */
+.cu-photo { clip-path: inset(0 round 8px); }
+.cu-mark { fill: none; stroke: #f3f6f7; stroke-width: 1.75px; stroke-linejoin: round; }
+.cu-mark.is-full { fill: rgb(243 246 247 / 0.28); }
+.cu-mark[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.5px; }
+.cu-mark.is-full[data-tone='now'] { fill: color-mix(in srgb, var(--fig-accent) 55%, transparent); }
+.cu-mark[data-tone='seen'] { stroke: #9cc7ff; }
+.cu-mark.is-full[data-tone='seen'] { fill: rgb(106 165 238 / 0.42); }
+.cu-mark.is-full[data-tone='done'] { fill: rgb(126 240 192 / 0.4); stroke: #7ef0c0; }
+.cu-mark[data-tone='bad'] { stroke: var(--err); stroke-width: 2.5px; }
+.cu-mark.is-full[data-tone='bad'] { fill: rgb(255 107 107 / 0.35); }
+.cu-mark[data-tone='gone'] { fill: rgb(8 12 15 / 0.66); stroke: none; }
+.cu-stroke { fill: none; stroke: #f3f6f7; stroke-width: 1.75px; stroke-linecap: round; stroke-linejoin: round; }
+.cu-stroke[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.25px; }
+.cu-stroke[data-tone='bad'] { stroke: var(--err); stroke-dasharray: 5 4; }
+.cu-plate { fill: rgb(13 19 23 / 0.88); stroke: rgb(255 255 255 / 0.22); stroke-width: 1px; }
+.cu-plate[data-tone='now'] { stroke: var(--fig-accent); }
+.nt text.cu-plate-t.cb { font-size: 12px; font-weight: 600; fill: #f3f6f7; }
+.nt text.cu-plate-t.cb[data-tone='now'] { fill: #ffd76b; }
+.nt text.cu-plate-t.cb[data-tone='bad'] { fill: #ff9b9b; }
 /* A drawing that is not hardware (`plain`): quiet boxes on the page, colour only for what happens now. */
 .cp.cu-part, .cp.cu-part[data-layer] { fill: var(--fig-wash); stroke: var(--fig-quiet); stroke-width: 1.2px; }
 .cp.cu-part[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.5px; }

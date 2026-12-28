@@ -2543,7 +2543,8 @@
           "reason": "Counts the latency twice ($64 + 64$)."
         }
       ],
-      "verification": "Units: bytes ÷ (bytes/ns) = ns."
+      "verification": "Units: bytes ÷ (bytes/ns) = ns.",
+      "shortcut": "Once: 32 ns. Per byte: 1 ns, since 1 GB/s is one byte in a nanosecond. $32 + 64 = 96$ ns, option (C).\n\n- **Works when:** one line is fetched by itself.\n- **Fails when:** many lines follow each other without a pause. Then only the 64 ns count for each."
     },
     "it-2006-cs-43": {
       "approach": "For each cache: lines = capacity ÷ block, sets = lines ÷ ways, tag = 30 − index − offset. Tag memory has one entry per line.",

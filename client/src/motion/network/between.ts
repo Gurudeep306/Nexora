@@ -16,6 +16,8 @@ export interface Pose {
   o: number
   /** The share of a growing curve that is drawn. */
   drawn?: number
+  /** Turned about a point. */
+  spin?: [degrees: number, x: number, y: number]
 }
 export interface Change {
   ms: number
@@ -64,7 +66,8 @@ const same = (a: Item, b: Item): boolean => {
   return true
 }
 const place = (it: Item): Pt => (it.k === 'path' ? [0, 0] : [it.x, it.y])
-const pose = (it: Item, o = 1): Pose => (it.k === 'path' ? { x: 0, y: 0, d: it.d, o } : it.k === 'rect' || it.k === 'window' ? { x: it.x, y: it.y, w: it.w, h: it.h, o } : { x: it.x, y: it.y, o })
+const pose = (it: Item, o = 1): Pose => (it.spin ? { ...bare(it, o), spin: it.spin } : bare(it, o))
+const bare = (it: Item, o: number): Pose => (it.k === 'path' ? { x: 0, y: 0, d: it.d, o } : it.k === 'rect' || it.k === 'window' ? { x: it.x, y: it.y, w: it.w, h: it.h, o } : { x: it.x, y: it.y, o })
 
 function along(pts: Pt[]) {
   const ls = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]))
@@ -111,7 +114,9 @@ export function change(prev: Item[], next: Item[]): Change {
   const land = go ? start + go * 0.86 : 0
   // What glides a long way takes a little longer, all together.
   const hop = Math.max(0, ...next.map((it) => { const a = before.get(it.id); return a && !ways.has(it.id) && same(a, it) && it.k !== 'path' ? Math.hypot(pose(a).x - pose(it).x, pose(a).y - pose(it).y) : 0 }))
-  const glide = Math.min(GLIDE * 1.8, GLIDE + Math.max(0, hop - 250) * 1.1)
+  // Something that turns takes its time by the angle, at one speed, and everything else keeps step with it.
+  const turn = Math.max(0, ...next.map((it) => { const a = before.get(it.id); return a?.spin && it.spin ? Math.abs(it.spin[0] - a.spin[0]) : 0 }))
+  const glide = turn > 1 ? Math.min(1900, 620 + turn * 3.4) : Math.min(GLIDE * 1.8, GLIDE + Math.max(0, hop - 250) * 1.1)
   const glides = next.some((it) => { const a = before.get(it.id); return a && !ways.has(it.id) && same(a, it) && JSON.stringify(pose(a)) !== JSON.stringify(pose(it)) })
   const enter = go ? land : glides ? glide * 0.55 : gone.length ? 90 : 0
   const news = next.some((it) => { const a = before.get(it.id); return !a || !same(a, it) })
@@ -140,13 +145,14 @@ export function change(prev: Item[], next: Item[]): Change {
         }
         if (a && same(a, it)) {
           // The line of the clock goes with the window it uncovers.
-          const t = (it.k === 'window' || (it.k === 'path' && it.cls === 'nt-now')) && go ? clamp((now - start) / go) : ease(clamp(now / glide))
+          const t = (it.k === 'window' || (it.k === 'path' && it.cls === 'nt-now')) && go ? clamp((now - start) / go) : turn > 1 ? travel(clamp(now / glide)) : ease(clamp(now / glide))
+          const spin: Pose['spin'] = end.spin && [mix(a.spin?.[0] ?? end.spin[0], end.spin[0], t), end.spin[1], end.spin[2]]
           if (it.k === 'path' && a.k === 'path') {
-            if (shape(a.d) === shape(it.d)) out.set(it.id, { ...end, d: pathMix(a.d, it.d, t) })
+            if (shape(a.d) === shape(it.d)) out.set(it.id, { ...end, d: pathMix(a.d, it.d, t), spin })
             else out.set(it.id, { ...end, drawn: mix(lengthOf(a.d) / (lengthOf(it.d) || 1), 1, t) })
           } else {
             const s = pose(a)
-            out.set(it.id, { x: mix(s.x, end.x, t), y: mix(s.y, end.y, t), w: end.w === undefined ? undefined : mix(s.w!, end.w, t), h: end.h === undefined ? undefined : mix(s.h!, end.h, t), o: 1 })
+            out.set(it.id, { x: mix(s.x, end.x, t), y: mix(s.y, end.y, t), w: end.w === undefined ? undefined : mix(s.w!, end.w, t), h: end.h === undefined ? undefined : mix(s.h!, end.h, t), o: 1, spin })
           }
           continue
         }

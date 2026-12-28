@@ -1,0 +1,16 @@
+{
+ "kind": "computer",
+ "view": "disk/number",
+ "title": "Cylinder 2, surface 1, sector 7",
+ "hint": "Take the last sector of all.",
+ "data": {
+  "surfaces": 4,
+  "sectors": 10,
+  "cylinders": 5,
+  "at": [
+   2,
+   1,
+   7
+  ]
+ }
+}

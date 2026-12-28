@@ -848,7 +848,8 @@
       "pitfalls": [
         "Answering 32 by counting bytes in a word-addressable memory."
       ],
-      "verification": "$2^{31}$ words × 2 bytes $= 2^{32}$ bytes $= 4$ GB ✓."
+      "verification": "$2^{31}$ words × 2 bytes $= 2^{32}$ bytes $= 4$ GB ✓.",
+      "shortcut": "Add the exponents: 4 GB is $2 + 30 = 32$. One address names 2 bytes: $32 - 1 = 31$.\n\n- **Works when:** the size is in bytes and a power of two.\n- **Fails when:** you stop at 32. That would be right only if every byte had an address."
     },
     "cse-2016-1-cs-10": {
       "approach": "A circular array keeps front and rear indices that wrap around modulo the capacity, so neither operation moves elements.",

@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "disk/file",
+ "title": "One seek for the whole file",
+ "hint": "Scatter the sectors.",
+ "data": {
+  "n": 800,
+  "rpm": 7500,
+  "seek": 4,
+  "sectors": 400,
+  "way": "row"
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "disk/exact",
+ "title": "Count the sectors that pass",
+ "hint": "Ask for a sector that has just gone by.",
+ "data": {
+  "rpm": 3000,
+  "sectors": 10,
+  "over": 3,
+  "want": 9,
+  "seek": 6
+ }
+}
