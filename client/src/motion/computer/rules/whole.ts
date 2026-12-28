@@ -160,3 +160,42 @@ export function run(): Event[] {
   happen('end')
   return out
 }
+
+/* ------------------------------------------------ an average instruction */
+
+/** Shares from 0 to 1. `clock` in GHz, `ns` for one trip to memory. */
+export interface Machine {
+  clock: number
+  ns: number
+  /** Branches among all instructions, the share that goes wrong, and the cycles lost then. */
+  branches?: number
+  wrong?: number
+  lost?: number
+  /** Loads and stores among all instructions; loads whose value is needed by the very next line, among all instructions. */
+  data: number
+  used?: number
+  /** The share of accesses that miss in the cache. */
+  codeMiss: number
+  dataMiss: number
+}
+export type Fix = 'none' | 'branches' | 'clock' | 'misses'
+export const FIXES: Fix[] = ['none', 'branches', 'clock', 'misses']
+export const improve = (m: Machine, fix: Fix): Machine =>
+  fix === 'branches' ? { ...m, wrong: 0 } : fix === 'clock' ? { ...m, clock: m.clock * 2 } : fix === 'misses' ? { ...m, codeMiss: m.codeMiss / 2, dataMiss: m.dataMiss / 2 } : m
+
+const percent = (v: number) => `${+(v * 100).toFixed(3)}%`
+const whole = (v: number) => +v.toFixed(6)
+/** CPI put together, one cause after the other. */
+export function cost(m: Machine) {
+  const trip = whole(m.ns * m.clock)
+  const { branches = 0, wrong = 0, lost = 0, used = 0 } = m
+  const parts = [
+    { id: 'base' as const, cycles: 1, title: 'One cycle for the work itself', why: 'A full pipeline finishes one instruction in every cycle. Everything that follows is waiting.' },
+    { id: 'branches' as const, cycles: whole(branches * wrong * lost), title: 'Branches that went the wrong way', why: `${percent(branches)} of the instructions are branches, ${percent(wrong)} of these go wrong, and each costs ${lost} cycles: ${whole(branches)} × ${whole(wrong)} × ${lost}.` },
+    { id: 'loads' as const, cycles: whole(used), title: 'A load, and its value is needed at once', why: `This happens in ${percent(used)} of all instructions and costs one bubble, as in the run above.` },
+    { id: 'code' as const, cycles: whole(m.codeMiss * trip), title: 'Instructions that are not in the cache', why: `Every instruction is fetched once, and ${percent(m.codeMiss)} of the fetches miss. A trip takes ${m.ns} ns, which is ${trip} cycles.` },
+    { id: 'data' as const, cycles: whole(m.data * m.dataMiss * trip), title: 'Data that is not in the cache', why: `Only ${percent(m.data)} of the instructions touch data, and ${percent(m.dataMiss)} of these accesses miss: ${whole(m.data)} × ${whole(m.dataMiss)} × ${trip}.` },
+  ]
+  const cpi = whole(parts.reduce((s, p) => s + p.cycles, 0))
+  return { parts, cpi, ns: whole(cpi / m.clock) }
+}

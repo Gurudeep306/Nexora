@@ -11,14 +11,14 @@ type Look = Pick<BoardPanel, 'tones' | 'tokens'>
 const board = (values: Record<string, string>, look: Look = {}): BoardPanel => ({ id: 'whole', kind: 'board', wide: WIDE, narrow: NARROW, values: Object.fromEntries(Object.entries(values).filter(([, v]) => v)), ...look })
 
 const maps = (s: State) => [...s.tlb].map(([p, f]) => `${p}→${f}`).join(' ')
-function values(s: State): Record<string, string> {
+function values({ after: s, kind }: Event): Record<string, string> {
   return {
     ...Object.fromEntries(STAGES.map((k) => [k, s.stages[k] === undefined ? '' : PROGRAM[s.stages[k]].op])),
     pc: hex(s.pc), r1: s.r1 === undefined ? '' : String(s.r1), r2: s.r2 === undefined ? '' : String(s.r2),
     tlb: maps(s) || 'empty',
     cache: [...s.cache].map(([b, newer]) => `${hex(b * BLOCK).slice(0, 3)}x${newer ? ' new' : ''}`).join(', ') || 'empty',
     table: [...s.table].map(([p, f]) => `${p}→${f ?? 'disk'}`).join(' '),
-    f2: 'program', f5: s.table.get(3) === undefined ? 'free' : 'prices', f7: 'another',
+    f2: 'program', f5: s.table.get(3) === undefined && kind !== 'dma' && kind !== 'interrupt' ? 'free' : 'prices', f7: 'another',
     disk: 'page 3', screen: s.screen === undefined ? 'dark' : String(s.screen),
     dma: '', alu: '',
   }
@@ -87,20 +87,20 @@ export const views: Views = {
       const c = computer('One program through the whole machine')
       for (const e of told().slice(ACTS[d.act - 1], ACTS[d.act])) {
         const { title, why, ...look } = say(e)
-        c.step(title, why, [board(values(e.after), look)], { result: `clock: ${clock(e.at)}` })
+        c.step(title, why, [board(values(e), look)], { result: `clock: ${e.at.toLocaleString('en-US')} ns` })
       }
       return c.done()
     },
   }),
   /** One address, and the reader says what is already there. */
-  access: view<Record<string, never>>({
-    controls: () => [
+  access: view<{ /** Shown without a choice. */ fixed?: Record<'tlb' | 'page' | 'cache', 'yes' | 'no'> }>({
+    controls: (d) => d.fixed ? [] : [
       { kind: 'choice', key: 'tlb', label: 'Page in the TLB', options: [['yes', 'TLB hit'], ['no', 'TLB miss']], value: 'no' },
       { kind: 'choice', key: 'page', label: 'Page in memory', options: [['yes', 'in memory'], ['no', 'on the disk']] },
       { kind: 'choice', key: 'cache', label: 'Block in the cache', options: [['yes', 'cache hit'], ['no', 'cache miss']], value: 'no' },
     ],
-    make: (_, input) => {
-      const [tlb, page, cache] = ['tlb', 'page', 'cache'].map((k) => input[k] === 'yes')
+    make: (d, input) => {
+      const [tlb, page, cache] = (['tlb', 'page', 'cache'] as const).map((k) => (d.fixed ?? input)[k] === 'yes')
       const p = path(tlb, page, cache)
       const c = computer('One address on its way')
       const hold = (o: Partial<Record<string, string>> = {}): Record<string, string> => ({

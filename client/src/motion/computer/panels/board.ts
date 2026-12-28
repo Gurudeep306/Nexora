@@ -74,7 +74,7 @@ function look(p: BoardPart, values: string[], w: number, h: number, cut: Set<str
   let name = p.name ?? ''
   if (nameW(name) > room && p.short) name = p.short
   const n = name ? nameW(name) : 0
-  if (n > room + 1) cut.add(name)
+  if (name && n > room + 1) cut.add(name)
   if (!v) return { how: 'none', name }
   if (v > room + 1) cut.add(values.reduce((a, b) => (valueW(b) > valueW(a) ? b : a)))
   if (!n) return { how: 'alone', name }

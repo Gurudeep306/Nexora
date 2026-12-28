@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "revision/access",
+ "title": "Can the TLB know a page that is not there?",
+ "wide": true,
+ "data": {
+  "fixed": {
+   "tlb": "yes",
+   "page": "no",
+   "cache": "no"
+  }
+ }
+}
