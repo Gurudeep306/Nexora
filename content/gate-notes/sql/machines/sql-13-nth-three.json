@@ -1,0 +1,93 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "Three ways to number the same rows",
+ "hint": "Look at Omar. The three numbers disagree about this row.",
+ "wide": true,
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE score (name text, points integer); INSERT INTO score VALUES ('Mina', 90), ('Neel', 90), ('Omar', 70), ('Priya', 50);",
+  "asks": {
+   "a": "SELECT name, points, row_number() OVER (ORDER BY points DESC, name) AS row_no, rank() OVER (ORDER BY points DESC) AS rank, dense_rank() OVER (ORDER BY points DESC) AS dense FROM score ORDER BY points DESC, name"
+  },
+  "steps": [
+   {
+    "title": "The list of the clerk",
+    "text": "Sorted by points. Mina and Neel have the same, so nothing decides which of the two comes first.",
+    "show": [
+     {
+      "of": "a",
+      "name": "score",
+      "cols": [
+       "name",
+       "points"
+      ],
+      "lit": {
+       "Mina.points": "seen",
+       "Neel.points": "seen"
+      }
+     }
+    ]
+   },
+   {
+    "title": "ROW_NUMBER counts rows",
+    "text": "1, 2, 3, 4, also in a tie. Number 2 is Neel, with the highest points of all.",
+    "show": [
+     {
+      "of": "a",
+      "name": "score",
+      "cols": [
+       "name",
+       "points",
+       "row_no"
+      ],
+      "lit": {
+       "row_no": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "RANK counts people ahead",
+    "text": "Nobody is ahead of Neel, so 1 again. Two people are ahead of Omar, so 3. The number 2 does not exist here.",
+    "show": [
+     {
+      "of": "a",
+      "name": "score",
+      "cols": [
+       "name",
+       "points",
+       "row_no",
+       "rank"
+      ],
+      "lit": {
+       "rank": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "DENSE_RANK counts values",
+    "text": "90 is the first value, 70 the second. This is what “second highest” asks for.",
+    "show": [
+     {
+      "of": "a",
+      "name": "score",
+      "cols": [
+       "name",
+       "points",
+       "row_no",
+       "rank",
+       "dense"
+      ],
+      "lit": {
+       "dense": "now",
+       "Omar": "done"
+      }
+     }
+    ],
+    "result": "Omar, 70"
+   }
+  ]
+ }
+}

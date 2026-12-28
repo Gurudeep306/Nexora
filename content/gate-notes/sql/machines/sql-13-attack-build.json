@@ -1,0 +1,81 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "Above the average of the own department",
+ "hint": "After each step there is a small table that you can check by eye.",
+ "data": {
+  "db": "company",
+  "asks": {
+   "emp": "SELECT name, dept_id, salary FROM emp WHERE dept_id IN (10, 20) ORDER BY dept_id, emp_id",
+   "avgs": "SELECT dept_id, round(avg(salary)) AS average FROM emp WHERE dept_id IN (10, 20) GROUP BY dept_id ORDER BY dept_id",
+   "both": "SELECT e.name, e.dept_id, e.salary, a.average FROM emp e JOIN (SELECT dept_id, round(avg(salary)) AS average FROM emp GROUP BY dept_id) a USING (dept_id) WHERE e.dept_id IN (10, 20) ORDER BY e.dept_id, e.emp_id",
+   "out": "SELECT e.name, e.salary, a.average FROM emp e JOIN (SELECT dept_id, round(avg(salary)) AS average FROM emp GROUP BY dept_id) a USING (dept_id) WHERE e.dept_id IN (10, 20) AND e.salary > a.average ORDER BY e.dept_id, e.emp_id"
+  },
+  "steps": [
+   {
+    "title": "Look at the rows first",
+    "text": "One row is one person. The number we must compare with, the average, stands in no table. So it is made first.",
+    "sql": "SELECT name, dept_id, salary\nFROM emp",
+    "show": [
+     "emp"
+    ],
+    "result": "7 of the 10 people shown"
+   },
+   {
+    "title": "Step 1: the average of each department",
+    "text": "Check by hand: Sales has 160000, 90000 and 170000. That is 420000 for three people, so 140000. Right.",
+    "sql": "WITH dept_avg AS (\n  SELECT dept_id, round(avg(salary)) AS average\n  FROM emp\n  GROUP BY dept_id\n)\nSELECT * FROM dept_avg",
+    "lit": [
+     "SELECT * FROM dept_avg"
+    ],
+    "show": [
+     {
+      "of": "avgs",
+      "name": "dept_avg",
+      "lit": {
+       "20.average": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Step 2: each person beside the own average",
+    "text": "The bridge is dept_id, the key of the small table. So nobody can come twice, and seven rows must stay seven.",
+    "sql": "WITH dept_avg AS (…)\nSELECT e.name, e.salary, a.average\nFROM emp e\nJOIN dept_avg a USING (dept_id)",
+    "lit": [
+     "JOIN dept_avg a USING (dept_id)"
+    ],
+    "show": [
+     {
+      "of": "both",
+      "name": "emp + dept_avg",
+      "as": "emp",
+      "lit": {
+       "average": "now"
+      },
+      "soft": [
+       "dept_id"
+      ]
+     }
+    ],
+    "result": "still 7"
+   },
+   {
+    "title": "Step 3: now the question is easy",
+    "text": "Both numbers stand in one row, so a simple WHERE is enough.",
+    "sql": "WITH dept_avg AS (…)\nSELECT e.name, e.salary, a.average\nFROM emp e\nJOIN dept_avg a USING (dept_id)\nWHERE e.salary > a.average",
+    "lit": [
+     "WHERE e.salary > a.average"
+    ],
+    "show": [
+     {
+      "of": "out",
+      "name": "the answer",
+      "as": "emp"
+     }
+    ],
+    "result": "4 people"
+   }
+  ]
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "kind": "sql",
+ "view": "compare/two",
+ "title": "The same names, another meaning",
+ "data": {
+  "db": "company",
+  "names": [
+   "m is the manager",
+   "e is the manager"
+  ],
+  "asks": {
+   "a": "SELECT e.name, m.name AS other FROM emp e JOIN emp m ON m.emp_id = e.manager_id WHERE e.salary > m.salary ORDER BY e.emp_id",
+   "b": "SELECT e.name, m.name AS other FROM emp e JOIN emp m ON e.emp_id = m.manager_id WHERE e.salary > m.salary ORDER BY e.emp_id, m.emp_id"
+  },
+  "lit": [
+   [
+    "m.emp_id = e.manager_id"
+   ],
+   [
+    "e.emp_id = m.manager_id"
+   ]
+  ],
+  "say": [
+   "The pointer in the row of e names m. So m is the manager, and Gita earns more than Chitra.",
+   "Now the pointer stands in m, so e is the manager. Most managers earn more than their people.",
+   "No error and no strange value. Only reading the bridge aloud shows which question was answered."
+  ]
+ }
+}

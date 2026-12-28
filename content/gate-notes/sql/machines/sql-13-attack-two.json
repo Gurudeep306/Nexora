@@ -1,0 +1,81 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "People and projects, counted together and apart",
+ "hint": "4 people and 2 projects make 8 rows. Neither count is right there.",
+ "data": {
+  "db": "company",
+  "asks": {
+   "joined": "SELECT e.name AS person, p.name AS project FROM dept d JOIN emp e USING (dept_id) JOIN project p USING (dept_id) WHERE d.dept_id = 10 ORDER BY p.project_id, e.emp_id",
+   "wrong": "SELECT d.name, count(e.emp_id) AS people, count(p.project_id) AS projects FROM dept d LEFT JOIN emp e USING (dept_id) LEFT JOIN project p USING (dept_id) GROUP BY d.dept_id, d.name ORDER BY d.dept_id",
+   "people": "SELECT dept_id, count(*) AS people FROM emp WHERE dept_id IS NOT NULL GROUP BY dept_id ORDER BY dept_id",
+   "projects": "SELECT dept_id, count(*) AS projects FROM project WHERE dept_id IS NOT NULL GROUP BY dept_id ORDER BY dept_id",
+   "right": "SELECT d.name, (SELECT count(*) FROM emp e WHERE e.dept_id = d.dept_id) AS people, (SELECT count(*) FROM project p WHERE p.dept_id = d.dept_id) AS projects FROM dept d ORDER BY d.dept_id"
+  },
+  "keys": {
+   "joined": [
+    "person",
+    "project"
+   ]
+  },
+  "steps": [
+   {
+    "title": "Engineering after both joins",
+    "text": "Each of the 4 people meets each of the 2 projects. One row is a pair now, no longer a person.",
+    "show": [
+     {
+      "of": "joined",
+      "name": "Engineering"
+     }
+    ],
+    "result": "8 rows"
+   },
+   {
+    "title": "Both counts are wrong",
+    "text": "Counting this table gives 8 people and 8 projects for Engineering. Sales looks right, only because it has one project.",
+    "show": [
+     {
+      "of": "wrong",
+      "name": "counted together",
+      "lit": {
+       "Engineering.people": "bad",
+       "Engineering.projects": "bad"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Count each list alone",
+    "text": "Now each small table has one row for each department. Joining two such tables repeats nothing.",
+    "show": [
+     {
+      "of": "people",
+      "lit": {
+       "people": "now"
+      }
+     },
+     {
+      "of": "projects",
+      "lit": {
+       "projects": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Then put them beside each other",
+    "text": "Start from dept, so that Legal stays, with 0 and 0.",
+    "show": [
+     {
+      "of": "right",
+      "name": "the answer",
+      "lit": {
+       "Engineering": "done"
+      }
+     }
+    ],
+    "result": "4 and 2"
+   }
+  ]
+ }
+}
