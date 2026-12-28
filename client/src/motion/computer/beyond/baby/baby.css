@@ -6,7 +6,7 @@
 .bb-link { min-height: 36px; padding: 0; border: 0; background: transparent; color: var(--link); font: 500 var(--t-sm) var(--font-ui); cursor: pointer; }
 .bb-error { flex-basis: 100%; margin: 0; color: var(--err); font-size: var(--t-sm); }
 /* The steel panel round the display is a rendered picture (scripts/coa/parts/models_old.py), cut in nine. */
-.bb-tube { padding: 4px 2px 4px 0; border: 48px solid transparent; border-image: url('/coa/old/tube-panel.webp') 220 stretch; background: radial-gradient(130% 110% at 42% 30%, #15291f, #0a1511 72%) border-box; color: #cfeadd; }
+.bb-tube { padding: 4px 2px 4px 0; border: 48px solid transparent; border-image: url('/coa/old/tube-panel.webp') 220 stretch; background: radial-gradient(130% 110% at 42% 30%, #15291f, #0a1511 72%) border-box; color: #cfeadd; } /* ink-allow gradient: the curved glass of a real tube, part of the picture */
 .bb-line { display: grid; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; font-family: inherit; text-align: left; cursor: pointer; grid-template-columns: 24px minmax(0, 1fr) 76px minmax(0, 0.95fr); align-items: center; column-gap: 10px; height: 17px; border-radius: 4px; font-size: 12px; line-height: 17px; }
 .bb-n { text-align: right; color: #a3c6b6; font-variant-numeric: tabular-nums; }
 .bb-dots { height: 15px; background-color: #7df0b6; -webkit-mask: var(--w) 0 0 / 100% 100% no-repeat; mask: var(--w) 0 0 / 100% 100% no-repeat; }

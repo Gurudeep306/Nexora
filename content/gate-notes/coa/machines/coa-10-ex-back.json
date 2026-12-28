@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "disk/back",
+ "title": "Divide twice",
+ "hint": "One sector further.",
+ "data": {
+  "surfaces": 10,
+  "sectors": 50,
+  "n": 2613,
+  "max": 9999
+ }
+}

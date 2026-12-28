@@ -3,7 +3,7 @@
   One number says everything: wheel k has moved on floor(total / 10^k) places, so a carry can never be wrong.
 */
 import { useEffect, useRef, useState } from 'react'
-import { RotateCcw } from 'lucide-react'
+import { RotateCcw } from '@/components/icon/lucide'
 import { useFiguresPaused } from '../../../figurePrefs.ts'
 import { useInView } from '../../../inView.ts'
 import { usePrefersReduced } from '../../../MotionStage.tsx'

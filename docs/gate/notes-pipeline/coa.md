@@ -65,7 +65,7 @@ A part may split or join lessons inside its own chapters when its plan is better
 - **The shared branch is `claude/project-thread-36pc8g`** until its pull request is merged, `main` after that. Start yours from it, and merge it again now and then.
 - Push after every finished lesson. Unpushed work is lost when a session stops.
 - **Parts do not merge to `main`** and open no pull request there: report the branch and what is finished. The base merges it in, builds the shared files and
-  releases. The subject is `hidden` (staff only) until the GATE part is complete.
+  releases. The GATE part is complete and the subject is open (2026-12-28).
 - Links to lessons of another part (`lesson:slug`) fail the build until that lesson exists. Write its name in plain words; the base makes the links at the end.
 
 ## A lesson

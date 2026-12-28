@@ -3231,7 +3231,8 @@
         "Using a full rotation (100 ms) as the average latency.",
         "Forgetting the transfer time of half a sector."
       ],
-      "verification": "Transfer: 250 bytes / (50000 bytes per 100 ms) = 0.5 ms."
+      "verification": "Transfer: 250 bytes / (50000 bytes per 100 ms) = 0.5 ms.",
+      "shortcut": "Half the tracks: 250 ms. Half a turn: 50 ms. Half a sector: 0.5 ms. Together 300.5 ms, option (A).\n\n- **Works when:** the average way is taken as half of all tracks, as here.\n- **Fails when:** the average seek time is given. Then the tracks are not needed."
     },
     "it-2007-cs-45": {
       "approach": "Concept tested: **an undetectable stuck-at fault**. A test for $T$ s-a-0 must make $T = 1$ (activation) and make the NOR output depend on $T$ (propagation: the NOR's other input at 0). Here the inputs that activate the fault also block it, so no input detects it.",

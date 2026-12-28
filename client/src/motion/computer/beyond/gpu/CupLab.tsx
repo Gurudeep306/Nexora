@@ -59,7 +59,7 @@ export default function CupLab() {
         <Pick label="Model" value={round} onPick={(v) => { steps.own(); setRound(v) }} options={[[8, 'rough'], [24, 'fine'], [96, 'very fine']]} />
         <Pick label="Pixels in one row" value={across} onPick={(v) => { steps.own(); setAcross(v) }} options={[[48, '48'], [160, '160'], [0, 'as your screen']]} />
       </div>
-      <div className="cup-stage" data-coarse={across > 0 || undefined}>
+      <div className="cup-stage" data-zoom-skip data-coarse={across > 0 || undefined}>
         {none ? <img src="/coa/gpu/cup.webp" width={1440} height={1080} alt="A blue cup with coffee on a white saucer on a wooden table." />
           : <canvas ref={canvas} role="img" aria-label="A blue cup with coffee on a white saucer. Drag to turn it."
               onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); drag.current = { x: e.clientX, from: angle }; steps.own() }}

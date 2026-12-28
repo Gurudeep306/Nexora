@@ -3,7 +3,7 @@
   real speed (docs/gate/coa/BEYOND.md, 13-02). The reader chooses the number, steps, runs, and may open a line and flip any of its bits.
 */
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
-import { Pause, Play, RotateCcw, StepForward } from 'lucide-react'
+import { Pause, Play, RotateCcw, StepForward } from '@/components/icon/lucide'
 import { useFiguresPaused } from '../../../figurePrefs.ts'
 import { useInView } from '../../../inView.ts'
 import { usePrefersReduced } from '../../../MotionStage.tsx'

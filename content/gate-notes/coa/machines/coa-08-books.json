@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "memory/books",
+ "title": "Desk, shelf, library",
+ "hint": "Look for a book that is not on the desk.",
+ "wide": true,
+ "data": {
+  "start": "1"
+ }
+}

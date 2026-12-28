@@ -13,7 +13,7 @@ function PhotoParts({ photo }: { photo: Photo }) {
     <section className="ph" aria-label={photo.title}>
       <div className="ph-stage" onClick={(e) => e.target === e.currentTarget && setPicked(null)}>
         <img src={photo.src} width={photo.size[0]} height={photo.size[1]} alt={photo.alt} />
-        {p && <span className="ph-dim" style={{ background: `radial-gradient(circle ${p.r ?? 13}cqw at ${p.x}% ${p.y}%, transparent 60%, rgb(5 7 11 / .62))` }} />}
+        {/* ink-allow gradient: darkens a photo around the part that is named */ p && <span className="ph-dim" style={{ background: `radial-gradient(circle ${p.r ?? 13}cqw at ${p.x}% ${p.y}%, transparent 60%, rgb(5 7 11 / .62))` }} />}
         {photo.parts.map((q, i) => (
           <button key={q.name} type="button" className="ph-point" style={{ left: `${q.x}%`, top: `${q.y}%` }} aria-pressed={picked === i} onClick={() => setPicked(picked === i ? null : i)}>
             <i aria-hidden="true" /><span data-side={q.side ?? 'right'}>{q.name}</span>

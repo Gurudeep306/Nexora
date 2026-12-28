@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "memory/spread",
+ "title": "One row, then a pause",
+ "hint": "Twice the rows, half the distance.",
+ "data": {
+  "rows": 8192,
+  "ns": 50,
+  "ms": 64
+ }
+}

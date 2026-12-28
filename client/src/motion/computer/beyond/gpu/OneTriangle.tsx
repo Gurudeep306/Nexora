@@ -68,7 +68,7 @@ export default function OneTriangle() {
 
   return (
     <section className="lx ot" aria-label="A triangle on a screen of 30 by 20 pixels">
-      <div className="ot-stage" ref={box}
+      <div className="ot-stage" data-zoom-skip ref={box}
         onPointerMove={(e) => { if (held.current !== null) put(held.current, spot(e)) }}
         onPointerUp={() => { held.current = null }} onPointerCancel={() => { held.current = null }}
         onClick={(e) => { if (e.target instanceof HTMLButtonElement) return; const p = spot(e); setAsked([Math.floor(p[0]), Math.floor(p[1])]) }}>

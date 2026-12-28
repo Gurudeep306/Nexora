@@ -7682,7 +7682,7 @@
         "number": 77.3,
         "matchesKey": true
       },
-      "shortcut": "$T = \\text{(total tracks moved)} \\times 1 + N\\left(\\frac{T_{rot}}{2} + \\frac{T_{rot}}{400}\\right) = 17 + 30(2.01) = 77.3$ ms.",
+      "shortcut": "Two lines: tracks moved $5 + 7 + 5 = 17$ ms. Sectors $30 \\times (2 + 0.01) = 60.3$ ms. Together 77.3 ms.\n\n- **Works when:** every sector on a track has a random place.\n- **Fails when:** the sectors of a track stand in a row. Then only 3 waits are paid.",
       "pitfalls": [
         "Paying the rotational latency once per track instead of once per sector — the sectors are randomly located, so each needs its own average wait.",
         "Using the full rotation (4 ms) instead of the average half-rotation as latency.",

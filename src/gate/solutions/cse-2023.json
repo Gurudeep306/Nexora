@@ -5951,7 +5951,7 @@
           "reason": "Exactly one CS is high for each address, so two blocks can never start at the same address."
         }
       ],
-      "shortcut": "Block $k$ ($k = 0..3$) starts at $k \\times 2^3 = 8k$ because IA3 is the decoder's LSB.",
+      "shortcut": "The decoder gets IA4 and IA3, with the weights 16 and 8. With all other lines 0, the blocks start at 0, 8, 16, 24: option (C).\n\n- **Works when:** you read the weights of the address lines, not the labels of the decoder.\n- **Fails when:** the two highest lines choose the block. Then (0, 1024, 2048, 3072) is right.",
       "pitfalls": [
         "Assuming the 1 KB blocks are contiguous (high-order decoding) without reading which lines feed the decoder.",
         "Swapping A1 and A0: IA4 is the MSB input, so X3 (Q2) starts at 16, not 8."

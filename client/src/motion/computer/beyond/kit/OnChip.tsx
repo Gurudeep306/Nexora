@@ -57,7 +57,7 @@ export function OnChip({ scene: name, names, pins = {}, lit = [], warm = [], dar
   for (const t of tokens) if (t.on) count.set(t.on, (count.get(t.on) ?? 0) + 1)
   const near = scene.near
   return (
-    <div className="lx-chip">
+    <div className="lx-chip" data-zoom-skip>
       <div className="lx-scene" data-near={near && ''} style={near && { left: `${near[0]}%`, top: `${near[1]}%`, width: `${near[2]}%` }}>
       <img src={scene.src} width={1440} height={1080} alt={alt} />
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">

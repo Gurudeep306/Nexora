@@ -16,6 +16,8 @@ interface Common {
   route?: Pt[]
   /** New on this step: the id of the item whose place it starts from. */
   from?: string
+  /** Turned by so many degrees about a point of the stage: a disk, an arm. It turns the whole way to the next step's angle. */
+  spin?: [degrees: number, x: number, y: number]
   /** Only the part inside this `window` item of the same step is seen. */
   clip?: string
 }

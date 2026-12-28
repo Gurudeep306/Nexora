@@ -1,0 +1,14 @@
+{
+ "kind": "computer",
+ "view": "disk/colours",
+ "title": "Two names for one word",
+ "hint": "Find a second page of the same colour.",
+ "wide": true,
+ "data": {
+  "bits": 3,
+  "pages": [
+   21,
+   38
+  ]
+ }
+}

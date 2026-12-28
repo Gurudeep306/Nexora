@@ -304,3 +304,50 @@ test('large and small cores: time, energy and nobody in two places', async () =>
     runs.forEach((a, i) => runs.slice(i + 1).forEach((b) => assert.ok(a.kind !== b.kind || a.core !== b.core || a.to <= b.from || b.to <= a.from)));
   }
 });
+
+test('equal places finish every picture no later than places of two kinds, and no job is lost', async () => {
+  const { share } = await load('gpu');
+  const roll = dice(15);
+  const count = (run, kind) => run.flat().filter((w) => w === kind).length;
+  for (let i = 0; i < 300; i++) {
+    const frame = { corner: 1 + Math.floor(roll() * 120), pixel: Math.floor(roll() * 160) };
+    const equal = share(frame, 16);
+    const split = share(frame, 16, 4);
+    for (const run of [equal, split]) assert.deepEqual([count(run, 'corner'), count(run, 'pixel')], [frame.corner, frame.pixel]);
+    assert.ok(equal.length <= split.length, JSON.stringify(frame));
+    // No place of the wrong kind ever takes a job, and nobody beats the plain count.
+    for (const step of split) step.forEach((w, k) => assert.ok(w === null || (w === 'corner') === k < 4));
+    assert.ok(equal.length >= Math.ceil((frame.corner + frame.pixel) / 16));
+  }
+  assert.deepEqual([share({ corner: 72, pixel: 40 }, 16, 4).length, share({ corner: 72, pixel: 40 }, 16).length], [19, 8]);
+});
+
+test('warps take turns: each runs its program in order, waits for its loads, and more warps never idle the lanes more', async () => {
+  const { takeTurns } = await load('gpu');
+  const program = [true, false, false, true, false, false].map((load, i) => ({ text: String(i), load }));
+  let before = 0;
+  for (let warps = 1; warps <= 12; warps++) {
+    const beats = takeTurns(program, warps, 12);
+    const seen = Array.from({ length: warps }, () => []);
+    beats.forEach((b, c) => b.warp !== null && seen[b.warp].push([b.op, c]));
+    for (const run of seen) {
+      assert.deepEqual(run.map(([op]) => op), program.map((_, i) => i));
+      run.forEach(([op, c], i) => assert.ok(!i || c - run[i - 1][1] >= (program[op - 1].load ? 13 : 1)));
+    }
+    const busy = beats.filter((b) => b.warp !== null).length / beats.length;
+    assert.ok(busy >= before, `${warps} warps`);
+    before = busy;
+  }
+});
+
+test('the choice of the processor: small jobs stay on the CPU, large ones pay the way to the card', async () => {
+  const { DOERS, timeOn } = await load('gpu');
+  const first = (n, sums, by = 'total') => Object.keys(DOERS).reduce((a, b) => (timeOn(DOERS[b], n, sums)[by] < timeOn(DOERS[a], n, sums)[by] ? b : a));
+  assert.equal(first(1e3, 1), 'cpu');
+  assert.equal(first(1e8, 1e4), 'card');
+  assert.equal(first(1e8, 1e4, 'joule'), 'npu');
+  for (const d of Object.values(DOERS)) for (const n of [1e2, 1e5, 1e8]) {
+    const t = timeOn(d, n, 100);
+    assert.ok(Math.abs(t.total - (t.start + t.copy + t.work)) < 1e-12 && t.total < timeOn(d, n * 10, 100).total);
+  }
+});

@@ -57,7 +57,7 @@ const shift = (it: Item, id: string, dx: number, dy: number): Item => {
   const full = (n: string) => (n.startsWith(`${id}.`) ? n : `${id}.${n}`)
   const name = full(it.id)
   // `from` may name a thing of its own panel, or "panel.thing".
-  const base = { ...it, id: name, from: it.from && (it.from.startsWith('p.') ? `${id}.${it.from}` : it.from), route: it.route?.map(([x, y]): Pt => [x + dx, y + dy]), clip: it.clip && full(it.clip) }
+  const base = { ...it, id: name, from: it.from && (it.from.startsWith('p.') ? `${id}.${it.from}` : it.from), route: it.route?.map(([x, y]): Pt => [x + dx, y + dy]), spin: it.spin && ([it.spin[0], it.spin[1] + dx, it.spin[2] + dy] as Item['spin']), clip: it.clip && full(it.clip) }
   if (base.k === 'path') return { ...base, d: moveD(base.d, dx, dy) }
   if (base.k === 'point') return { ...base, x: base.x + dx, y: base.y + dy, drag: base.drag && { ...base.drag, x0: base.drag.x0 + dx, x1: base.drag.x1 + dx } }
   return { ...base, x: base.x + dx, y: base.y + dy }

@@ -25,7 +25,7 @@
 .lx-tap { fill: transparent; cursor: pointer; pointer-events: all; }
 .lx-dark { fill: rgb(5 7 12 / .46); }
 .lx-name { position: absolute; padding: 1px 7px; border-radius: var(--r-xs); background: rgb(12 14 18 / .74); color: #f3f4f6; font: 500 12px/1.5 var(--font-ui); white-space: nowrap; transform: translate(-50%, -50%); }
-.lx-mark { position: absolute; color: #fff; font: 600 clamp(10px, 1.9cqw, 15px)/1 var(--font-ui); font-variant-numeric: tabular-nums; text-shadow: 0 0 3px rgb(0 0 0 / .9), 0 1px 2px rgb(0 0 0 / .9); white-space: nowrap; pointer-events: none; transform: translate(-50%, -50%); }
+.lx-mark { position: absolute; color: #fff; font: 600 clamp(10px, 1.9cqw, 15px)/1 var(--font-ui); font-variant-numeric: tabular-nums; text-shadow: 0 1px 3px rgb(0 0 0 / .9), 0 1px 2px rgb(0 0 0 / .9); white-space: nowrap; pointer-events: none; transform: translate(-50%, -50%); } /* ink-allow glow: a dark edge, so that white text can be read on a photo */
 .lx-token { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #f6f7f8; box-shadow: 0 1px 2px rgb(0 0 0 / .5), 0 4px 10px rgb(0 0 0 / .45); color: #111317; font: 600 13px/1 var(--font-ui); font-variant-numeric: tabular-nums; transform: translate(-50%, -50%); transition: left .45s cubic-bezier(.4, 0, .2, 1), top .45s cubic-bezier(.4, 0, .2, 1), opacity .3s, background-color .3s; }
 @media (pointer: coarse) { .lx-pick button, .lx-btn { min-height: 44px; } }
 @container (max-width: 560px) {

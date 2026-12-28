@@ -4181,7 +4181,8 @@
       "pitfalls": [
         "Using the full rotation (4 ms) as the rotational delay."
       ],
-      "verification": "The four components sum to 6.11 ms, inside the accepted range 6.1–6.2."
+      "verification": "The four components sum to 6.11 ms, inside the accepted range 6.1–6.2.",
+      "shortcut": "15,000 RPM: wait 2 ms, seek 4 ms. Transfer and controller are 11 times $0.01024$ ms, about 0.11. Together 6.11 ms.\n\n- **Works when:** the controller is given as a multiple of the transfer.\n- **Fails when:** the seek is twice a whole turn. Here it is twice the **wait**."
     },
     "cse-2015-2-cs-50": {
       "approach": "An edge on a cycle has an alternative path between its endpoints, so removing it cannot disconnect the graph — a bridge is never on a cycle.",

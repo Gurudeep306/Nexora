@@ -155,7 +155,48 @@ export interface PipePanel extends Base {
   now?: number
 }
 
-export type ComputerPanel = BoardPanel | MemoryPanel | WavePanel | PipePanel
+/* ----------------------------------------------------------------- photo */
+
+/** Degrees run clockwise from the top, about a point of the picture. */
+export interface Turn { by: number; about: [x: number, y: number] }
+export interface PhotoMark {
+  id: string
+  tone?: Tone
+  /** 'box': a frame, at = x, y, w, h; tone 'gone' darkens it. 'ring': a piece of a ring round `c`, between two radii and two angles. 'line': a stroke through points. 'name': words alone. */
+  shape: 'box' | 'ring' | 'line' | 'name'
+  at?: At
+  c?: [x: number, y: number]
+  r?: [inner: number, outer: number]
+  /** Angles of a ring; 0 to 360 when left out. */
+  arc?: [from: number, to: number]
+  pts?: [x: number, y: number][]
+  /** Filled, not only framed. */
+  fill?: boolean
+  spin?: Turn
+  /** Words on a dark plate; They stand with their middle at `labelAt`, or at the middle of the mark. */
+  label?: string
+  labelAt?: [x: number, y: number]
+}
+export interface Shot {
+  /** A file of public/coa, without its ending: "memory/disk". */
+  src: string
+  /** The size of the picture in its own units; every place is given in them. */
+  size: [w: number, h: number]
+}
+/** A rendered picture of real hardware (scripts/coa/parts), with what the step computes drawn over it. */
+export interface PhotoPanel extends Base, Shot {
+  kind: 'photo'
+  /** Another picture for a stage under 480 px; `marks` then gives way to `narrowMarks`. */
+  narrow?: Shot
+  /** At most this many px high. */
+  max?: number
+  /** Pictures of the same size laid over it: a part that turns. */
+  over?: { id: string; src: string; spin?: Turn }[]
+  marks?: PhotoMark[]
+  narrowMarks?: PhotoMark[]
+}
+
+export type ComputerPanel = BoardPanel | MemoryPanel | WavePanel | PipePanel | PhotoPanel
 
 /** Writes a run: `const c = computer('…'); c.step(title, why, [panels]); return c.done()`. */
 export const computer = (title: string) => net(title, 'Computer Organisation')

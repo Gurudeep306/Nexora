@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "memory/doors",
+ "title": "Find the door by its number",
+ "hint": "Choose another number.",
+ "wide": true,
+ "data": {
+  "start": 9
+ }
+}

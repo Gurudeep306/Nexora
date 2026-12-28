@@ -3,7 +3,7 @@
   messages come from the rules in ../rules/memory.ts; the reader sends the reads and writes.
 */
 import { useEffect, useRef, useState } from 'react'
-import { RotateCcw } from 'lucide-react'
+import { RotateCcw } from '@/components/icon/lucide'
 import { useFiguresPaused } from '../../../figurePrefs.ts'
 import { useInView } from '../../../inView.ts'
 import { usePrefersReduced } from '../../../MotionStage.tsx'

@@ -12,7 +12,8 @@
   "rankTitle": "Datapath Engineer",
   "gate": {
     "pyqSubject": "coa",
-    "notesSubject": null
+    "notesSubject": "coa",
+    "syllabus": "gate-cs"
   },
   "zones": [
     {
@@ -58,7 +59,15 @@
       "pyqTopics": [
         "coa/isa"
       ],
-      "xpReward": 50
+      "xpReward": 50,
+      "lessons": [
+        "first-machine",
+        "instruction-cycle",
+        "what-an-isa-is"
+      ],
+      "syllabus": [
+        "gate-cs:coa.machine-instructions-and-addressing-mode"
+      ]
     },
     {
       "id": "instruction-formats",
@@ -86,7 +95,14 @@
         "opcode",
         "expanding"
       ],
-      "xpReward": 50
+      "xpReward": 50,
+      "lessons": [
+        "instruction-formats",
+        "expanding-opcodes"
+      ],
+      "syllabus": [
+        "gate-cs:coa.machine-instructions-and-addressing-mode"
+      ]
     },
     {
       "id": "addressing-modes",
@@ -116,7 +132,15 @@
         "relative",
         "autoincrement"
       ],
-      "xpReward": 50
+      "xpReward": 50,
+      "lessons": [
+        "addressing-modes",
+        "branches-and-offsets",
+        "bytes-and-words"
+      ],
+      "syllabus": [
+        "gate-cs:coa.machine-instructions-and-addressing-mode"
+      ]
     },
     {
       "id": "assembly-programs",
@@ -146,7 +170,16 @@
         "stack",
         "bit-counting"
       ],
-      "xpReward": 50
+      "xpReward": 50,
+      "lessons": [
+        "program-runs",
+        "from-c-to-machine-code",
+        "stack-and-calls",
+        "trace-a-program"
+      ],
+      "syllabus": [
+        "gate-cs:coa.machine-instructions-and-addressing-mode"
+      ]
     },
     {
       "id": "performance",
@@ -169,7 +202,46 @@
       "pyqTopics": [
         "coa/perf"
       ],
-      "xpReward": 50
+      "xpReward": 50,
+      "lessons": [
+        "clock-and-cpi",
+        "amdahls-law"
+      ]
+    },
+    {
+      "id": "alu-design",
+      "zone": 2,
+      "name": "ALU design",
+      "icon": "calculator",
+      "desc": "An adder that also subtracts, compares and does logic; faster carries; multiplying and dividing with one adder.",
+      "summary": "You will be able to build an ALU from one-bit slices, read its flags, compute carry delays and trace shift-and-add multiplication.",
+      "topics": [
+        "One-bit ALU slice",
+        "Subtraction and flags",
+        "Ripple and look-ahead carry",
+        "Multiplying and dividing with shifts"
+      ],
+      "kind": "concept",
+      "requires": [
+        "isa",
+        "dl:adders-ripple-carry"
+      ],
+      "pyqTopics": [
+        "coa/datapath"
+      ],
+      "pyqTags": [
+        "alu"
+      ],
+      "xpReward": 50,
+      "lessons": [
+        "one-bit-alu",
+        "whole-alu",
+        "faster-carry",
+        "multiply-and-divide"
+      ],
+      "syllabus": [
+        "gate-cs:coa.alu-data-path-and-control-unit"
+      ]
     },
     {
       "id": "datapath",
@@ -194,7 +266,14 @@
       "pyqTopics": [
         "coa/datapath"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "lessons": [
+        "one-bus",
+        "more-buses"
+      ],
+      "syllabus": [
+        "gate-cs:coa.alu-data-path-and-control-unit"
+      ]
     },
     {
       "id": "register-transfer",
@@ -225,7 +304,13 @@
         "data-path",
         "clock-cycles"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "lessons": [
+        "register-transfer"
+      ],
+      "syllabus": [
+        "gate-cs:coa.alu-data-path-and-control-unit"
+      ]
     },
     {
       "id": "hardwired-control",
@@ -255,7 +340,13 @@
         "control-word",
         "control word"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "lessons": [
+        "hardwired-control"
+      ],
+      "syllabus": [
+        "gate-cs:coa.alu-data-path-and-control-unit"
+      ]
     },
     {
       "id": "microprogramming",
@@ -282,7 +373,14 @@
         "micro",
         "control memory"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "lessons": [
+        "microprogrammed-control",
+        "horizontal-and-vertical"
+      ],
+      "syllabus": [
+        "gate-cs:coa.alu-data-path-and-control-unit"
+      ]
     },
     {
       "id": "pipelining",
@@ -306,7 +404,14 @@
       "pyqTopics": [
         "coa/pipeline"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "lessons": [
+        "why-overlap",
+        "five-stages"
+      ],
+      "syllabus": [
+        "gate-cs:coa.instruction-pipelining-pipeline-hazards"
+      ]
     },
     {
       "id": "pipeline-speedup",
@@ -336,7 +441,15 @@
         "clock-frequency",
         "space-time"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "lessons": [
+        "pipeline-clock",
+        "uneven-stages",
+        "stalls-and-speedup"
+      ],
+      "syllabus": [
+        "gate-cs:coa.instruction-pipelining-pipeline-hazards"
+      ]
     },
     {
       "id": "data-hazards",
@@ -366,7 +479,15 @@
         "raw",
         "war"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "lessons": [
+        "sharing-units",
+        "data-hazards",
+        "forwarding"
+      ],
+      "syllabus": [
+        "gate-cs:coa.instruction-pipelining-pipeline-hazards"
+      ]
     },
     {
       "id": "control-hazards",
@@ -392,7 +513,13 @@
       "pyqTags": [
         "branch"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "lessons": [
+        "branch-hazards"
+      ],
+      "syllabus": [
+        "gate-cs:coa.instruction-pipelining-pipeline-hazards"
+      ]
     },
     {
       "id": "memory-hierarchy",
@@ -420,7 +547,13 @@
         "average",
         "hit"
       ],
-      "xpReward": 140
+      "xpReward": 140,
+      "lessons": [
+        "memory-hierarchy"
+      ],
+      "syllabus": [
+        "gate-cs:coa.memory-hierarchy-cache-main-memory-and-s"
+      ]
     },
     {
       "id": "cache",
@@ -443,7 +576,15 @@
       "pyqTopics": [
         "coa/cache"
       ],
-      "xpReward": 140
+      "xpReward": 140,
+      "lessons": [
+        "why-a-cache",
+        "cache-hardware",
+        "arrays-and-the-cache"
+      ],
+      "syllabus": [
+        "gate-cs:coa.memory-hierarchy-cache-main-memory-and-s"
+      ]
     },
     {
       "id": "cache-mapping",
@@ -474,7 +615,14 @@
         "tag",
         "address"
       ],
-      "xpReward": 140
+      "xpReward": 140,
+      "lessons": [
+        "direct-mapped",
+        "set-associative"
+      ],
+      "syllabus": [
+        "gate-cs:coa.memory-hierarchy-cache-main-memory-and-s"
+      ]
     },
     {
       "id": "cache-performance",
@@ -505,7 +653,14 @@
         "average",
         "conflict"
       ],
-      "xpReward": 140
+      "xpReward": 140,
+      "lessons": [
+        "average-access-time",
+        "two-level-caches"
+      ],
+      "syllabus": [
+        "gate-cs:coa.memory-hierarchy-cache-main-memory-and-s"
+      ]
     },
     {
       "id": "cache-policies",
@@ -532,7 +687,14 @@
         "lru",
         "write"
       ],
-      "xpReward": 140
+      "xpReward": 140,
+      "lessons": [
+        "replacement",
+        "cache-writes"
+      ],
+      "syllabus": [
+        "gate-cs:coa.memory-hierarchy-cache-main-memory-and-s"
+      ]
     },
     {
       "id": "main-memory",
@@ -556,7 +718,56 @@
       "pyqTopics": [
         "coa/memory"
       ],
-      "xpReward": 140
+      "xpReward": 140,
+      "lessons": [
+        "memory-cells",
+        "memory-from-chips",
+        "address-decoding",
+        "interleaving"
+      ],
+      "syllabus": [
+        "gate-cs:coa.memory-hierarchy-cache-main-memory-and-s"
+      ]
+    },
+    {
+      "id": "disk-and-paging",
+      "zone": 4,
+      "name": "Disk and virtual memory",
+      "icon": "hard-drive",
+      "desc": "Tracks, sectors and turns; how long a disk takes; the TLB, the page table and the cache on the way of one address.",
+      "summary": "You will be able to compute disk capacity and access time and follow an address through TLB, page table and cache.",
+      "topics": [
+        "Tracks, sectors and cylinders",
+        "Seek, turn and transfer time",
+        "TLB and page table",
+        "TLB with a cache"
+      ],
+      "kind": "concept",
+      "requires": [
+        "main-memory",
+        "cache-performance"
+      ],
+      "pyqTopics": [
+        "coa/memory",
+        "coa/io"
+      ],
+      "pyqTags": [
+        "disk",
+        "disk-addressing",
+        "disk-access-time",
+        "secondary-storage",
+        "seek-time",
+        "rotational-latency"
+      ],
+      "xpReward": 50,
+      "lessons": [
+        "disk-geometry",
+        "disk-time",
+        "virtual-memory-in-hardware"
+      ],
+      "syllabus": [
+        "gate-cs:coa.memory-hierarchy-cache-main-memory-and-s"
+      ]
     },
     {
       "id": "io-interrupts",
@@ -583,7 +794,15 @@
         "interrupt",
         "daisy"
       ],
-      "xpReward": 170
+      "xpReward": 170,
+      "lessons": [
+        "whole-computer-at-work",
+        "interrupts",
+        "interrupt-priority"
+      ],
+      "syllabus": [
+        "gate-cs:coa.i-o-interface-interrupt-and-dma-mode"
+      ]
     },
     {
       "id": "programmed-io",
@@ -614,7 +833,13 @@
         "memory-mapped",
         "baud"
       ],
-      "xpReward": 170
+      "xpReward": 170,
+      "lessons": [
+        "talking-to-devices"
+      ],
+      "syllabus": [
+        "gate-cs:coa.i-o-interface-interrupt-and-dma-mode"
+      ]
     },
     {
       "id": "dma",
@@ -644,7 +869,14 @@
         "cycle-stealing",
         "disk"
       ],
-      "xpReward": 170
+      "xpReward": 170,
+      "lessons": [
+        "cost-of-io",
+        "dma"
+      ],
+      "syllabus": [
+        "gate-cs:coa.i-o-interface-interrupt-and-dma-mode"
+      ]
     }
   ]
 }
