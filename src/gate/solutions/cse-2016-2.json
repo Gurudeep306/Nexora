@@ -2120,7 +2120,8 @@
         ],
         "upto": 0,
         "cursor": 0
-      }
+      },
+      "shortcut": "G: 3 / 2 per job, F: 5 / 2 per job. F is narrow: 10 jobs on 2 units are 5 rounds. One G before it: $3 + 5 \\times 5 = 28$.\n\n- **Works when:** two units of G feed both units of F at the same moment.\n- **Fails when:** there is only one G. Then the second F starts 3 ns later."
     },
     "cse-2016-2-cs-31": {
       "approach": "Add the bit widths of all fields, round up to whole bytes, multiply by 100.",

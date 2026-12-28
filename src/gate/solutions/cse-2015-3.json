@@ -4211,7 +4211,8 @@
           ]
         ],
         "mono": true
-      }
+      },
+      "shortcut": "Distances inside the rows: $5 - 1 = 4$ and $4 - 2 = 2$. Test constant gaps: 1 meets 2, 2 is forbidden, 3 gives 3, 6, 9: allowed. MAL = 3.\n\n- **Works when:** no mix of 1 and larger gaps is better. Here after 1 the next free gap is 5, which also averages 3.\n- **Fails when:** another table has a changing rhythm with a smaller average. So test 1 followed by the next allowed gap."
     },
     "cse-2015-3-cs-52": {
       "approach": "Each policy breaks one Coffman condition: I breaks hold-and-wait; II, III and IV impose a total order on requests, which breaks circular wait.",

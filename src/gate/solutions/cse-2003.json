@@ -538,7 +538,8 @@
           "reason": "Data, control and structural hazards respectively."
         }
       ],
-      "verification": "These are exactly the three textbook hazard classes (Hennessy–Patterson)."
+      "verification": "These are exactly the three textbook hazard classes (Hennessy–Patterson).",
+      "shortcut": "Ask for value, way and part. I is a value (data hazard), II is the way (control hazard), III is a part (structural hazard). All three: option (D).\n\n- **Works when:** every situation is about neighbours in the pipe.\n- **Fails when:** the two instructions are so far apart that they never overlap."
     },
     "cse-2003-cs-11": {
       "approach": "Concept tested: **the order of an array multiplier's delay with unit gate delays**: the critical path crosses $\\Theta(n)$ cells, each a constant number of gates.",

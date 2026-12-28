@@ -770,5 +770,170 @@
    "fig-long"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-05-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A 5-stage pipeline (IF, ID, EX, ME, WB) has **one** memory with one door for code and data. A data access goes first. A program has 12 instructions: the 2nd and the 5th are LOAD, the 11th is a STORE, all others work on registers. There are no data hazards. How many cycles does it take?",
+  "answer": 18,
+  "solution": [
+   "Without a hazard: $5 + 11 = 16$ cycles.",
+   "The 2nd is in ME in cycle 5: the fetch of the 5th waits one cycle.",
+   "The 5th blocks one more fetch.",
+   "When the 11th is in ME, everything has been fetched already.",
+   "$16 + 2 = 18$."
+  ],
+  "concept": "Each trip to memory costs a fetch, if there is still one to do.",
+  "common_wrong": [
+   {
+    "answer": 19,
+    "why": "The STORE at the end blocks nobody. Nothing is left to fetch."
+   },
+   {
+    "answer": 16,
+    "why": "That needs two memories."
+   }
+  ],
+  "blocks": [
+   "fig-onememory",
+   "trick-door"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-05-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "12 jobs need unit P for 4 ns and then unit Q for 3 ns. There are two units P and one unit Q. After how many ns are all finished at the earliest?",
+  "answer": 40,
+  "solution": [
+   "P: one job per 2 ns. Q: one job per 3 ns. Q is the narrow kind.",
+   "Q starts after 4 ns.",
+   "$4 + 12 \\times 3 = 40$ ns."
+  ],
+  "concept": "Rounds of the narrow kind, plus one step of the other.",
+  "common_wrong": [
+   {
+    "answer": 27,
+    "why": "6 rounds of P and one of Q: that takes P for the narrow kind."
+   },
+   {
+    "answer": 84,
+    "why": "That is all jobs one after another."
+   }
+  ],
+  "blocks": [
+   "trick-narrow",
+   "fig-units"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-05-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "7 jobs need unit G for 2 ns and then unit F for 6 ns. There is **one** unit G and there are **three** units F. After how many ns are all finished at the earliest?",
+  "answer": 20,
+  "solution": [
+   "G gives results after 2, 4, 6, 8, 10, 12, 14 ns.",
+   "The units F start at 2, 4 and 6, and again at 8, 10 and 12.",
+   "Job 7 comes out of G at 14, just when the first F is free.",
+   "$14 + 6 = 20$ ns."
+  ],
+  "concept": "Results that come one by one: draw the bars.",
+  "common_wrong": [
+   {
+    "answer": 16,
+    "why": "Only 5 jobs are done after 16 ns."
+   },
+   {
+    "answer": 44,
+    "why": "That is 2 + 7 · 6, with only one unit F."
+   }
+  ],
+  "blocks": [
+   "ex-late",
+   "fig-units"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-05-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Reservation table of a pipeline: stage S1 is used at the times 1, 3 and 6, stage S2 at time 2. After which gaps may a second job start?",
+  "options": [
+   {
+    "l": "A",
+    "t": "1"
+   },
+   {
+    "l": "B",
+    "t": "3"
+   },
+   {
+    "l": "C",
+    "t": "4"
+   },
+   {
+    "l": "D",
+    "t": "5"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "Distances in S1: $3 - 1 = 2$, $6 - 3 = 3$, $6 - 1 = 5$.",
+   "S2 has only one mark.",
+   "Forbidden: 2, 3, 5. So 1 and 4 are allowed."
+  ],
+  "concept": "Subtract inside each row.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "5 is the distance between the first and the last mark in S1. Pairs that are not neighbours count too."
+   }
+  ],
+  "blocks": [
+   "fig-table",
+   "ex-mixed"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-05-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Reservation table of a pipeline: S1 is used at 1 and 6, S2 at 2 and 4, S3 at 3. What is the minimum average latency (MAL)? Give two decimals.",
+  "answer": [
+   2.32,
+   2.34
+  ],
+  "solution": [
+   "Distances: 5 in S1, 2 in S2. Forbidden: 2 and 5.",
+   "Constant 1 meets 2. Constant 3 is allowed: 3, 6, 9.",
+   "Better: gaps 1, 3, 3 in turn. Starts at 0, 1, 4, 7, 8, 11, 14.",
+   "Distances 1, 3, 4, 6, 7, 8, 10, … never 2 or 5.",
+   "Average $7 / 3 = 2.33$."
+  ],
+  "concept": "A rhythm with changing gaps can beat the best constant one.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "3 is the best constant gap. The gaps 1, 3, 3 in turn are better."
+   },
+   {
+    "answer": 2,
+    "why": "2 is only the lower limit from the busiest row."
+   }
+  ],
+  "blocks": [
+   "trick-distance",
+   "ex-mixed"
+  ],
+  "source": "nexora"
  }
 ]
