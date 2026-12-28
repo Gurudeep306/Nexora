@@ -5082,7 +5082,8 @@
       "pitfalls": [
         "Confusing the delay slot with branch prediction (which speculates on one path)."
       ],
-      "verification": "Consistent with Q77: the slot must hold an instruction safe to run on both paths."
+      "verification": "Consistent with Q77: the slot must hold an instruction safe to run on both paths.",
+      "shortcut": "Delay slot = the line right behind the branch **in memory** runs in any case: option (A).\n\n- **Works when:** the machine has delayed branching.\n- **Fails when:** you read “fall through path” as the same thing. With a filled slot the first line of that path stands behind the slot."
     },
     "cse-2008-cs-77": {
       "approach": "An instruction can move into the delay slot (after the branch) only if neither the instructions it jumps over nor the branch itself depend on it.",
@@ -5136,7 +5137,8 @@
       "pitfalls": [
         "Forgetting that the branch itself reads R1 produced by I3."
       ],
-      "verification": "The reordered sequence I1, I2, I3, BRANCH, I4 produces identical register and memory state on both paths."
+      "verification": "The reordered sequence I1, I2, I3, BRANCH, I4 produces identical register and memory state on both paths.",
+      "shortcut": "From the bottom: the branch tests R1, so I3 stays. I3 needs R2, so I1 stays. I4 needs R4, so I2 stays. I4 only stores: nobody below reads it. **I4**, option (D).\n\n- **Works when:** one slot, filled from before the branch.\n- **Fails when:** the branch or a later line reads that memory place before the slot."
     },
     "cse-2008-cs-78": {
       "approach": "Classify valid strings by their last bit: ending in 1 extends any valid string of length $n-1$; ending in 0 must end in '10', extending any valid string of length $n-2$.",

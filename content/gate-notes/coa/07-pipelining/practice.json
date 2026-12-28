@@ -1285,5 +1285,166 @@
    "fig-forward"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-08-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A pipeline with 7 stages runs at 2 GHz. A branch is decided at the end of the 5th stage, and until then nothing is fetched. 15 % of the instructions are branches. There are no other stalls. How many seconds does a program with $10^9$ instructions take?",
+  "answer": 0.8,
+  "solution": [
+   "Penalty: $5 - 1 = 4$ cycles.",
+   "CPI: $1 + 0.15 \\times 4 = 1.6$.",
+   "$1.6 \\times 10^9$ cycles at $2 \\times 10^9$ per second: 0.8 s."
+  ],
+  "concept": "Stage of the decision − 1.",
+  "common_wrong": [
+   {
+    "answer": 0.95,
+    "why": "That is a penalty of 6, the number of stages − 1."
+   },
+   {
+    "answer": 0.875,
+    "why": "That is a penalty of 5. The branch itself is already counted with 1 cycle."
+   }
+  ],
+  "blocks": [
+   "trick-stage",
+   "ex-cost"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-08-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Five stages, clock cycle 2 ns with latches. A program has 14 instructions I1 to I14. I3 is the only branch, it is taken, and its target is I9. It is decided at the end of the third stage, and nothing is guessed. How many ns does the program take?",
+  "answer": 30,
+  "solution": [
+   "I4 to I8 are jumped over: $14 - 5 = 9$ instructions run.",
+   "$5 + 8 = 13$ cycles without a hazard.",
+   "Penalty $3 - 1 = 2$: 15 cycles.",
+   "$15 \\times 2 = 30$ ns."
+  ],
+  "concept": "Count the lines that run, then add the penalty.",
+  "common_wrong": [
+   {
+    "answer": 40,
+    "why": "All 14 lines were counted. Five of them never run."
+   },
+   {
+    "answer": 26,
+    "why": "The two lost cycles are missing."
+   }
+  ],
+  "blocks": [
+   "ex-program",
+   "fig-branch"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-08-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A pipeline has one branch delay slot.\n\n```\nI1: ADD  R1, R2, R3\nI2: SUB  R4, R1, R5\nI3: OR   R6, R2, R7\nI4: LOAD R8, 0(R5)\n    BEQ  R4, R0, Label\n```\n\nWhich instruction may move into the slot without any other change?",
+  "options": [
+   {
+    "l": "A",
+    "t": "I1"
+   },
+   {
+    "l": "B",
+    "t": "I2"
+   },
+   {
+    "l": "C",
+    "t": "I3"
+   },
+   {
+    "l": "D",
+    "t": "I4"
+   }
+  ],
+  "answer": [
+   "C",
+   "D"
+  ],
+  "solution": [
+   "I1 makes R1, which I2 reads.",
+   "I2 makes R4, which the branch reads.",
+   "I3 makes R6. Nobody below reads or writes it, and nobody changes R2 or R7.",
+   "I4 makes R8. Nobody below needs it, and there is no STORE."
+  ],
+  "concept": "Go upwards from the branch.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "I2 would read the old R1."
+   },
+   {
+    "answer": "B",
+    "why": "The branch would test the old R4."
+   }
+  ],
+  "blocks": [
+   "trick-slot",
+   "fig-slot"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-08-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A two-bit counter (0 surely no, 1 maybe no, 2 maybe yes, 3 surely yes) starts at 0. It goes up by one when the branch jumps, and down by one when it does not. The branch does T T N T T T N T. How many guesses are wrong?",
+  "answer": 5,
+  "solution": [
+   "State 0: no, really T: wrong, → 1.",
+   "State 1: no, really T: wrong, → 2.",
+   "State 2: yes, really N: wrong, → 1.",
+   "State 1: no, really T: wrong, → 2.",
+   "State 2, 3: yes, yes: right, right, → 3.",
+   "State 3: yes, really N: wrong, → 2.",
+   "State 2: yes, really T: right."
+  ],
+  "concept": "States 0 and 1 say no, 2 and 3 say yes.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "Only the two N were counted. The cold start costs more."
+   }
+  ],
+  "blocks": [
+   "fig-predictor",
+   "ex-twobit"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-08-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "20 % of the instructions are branches. Without a predictor each costs 3 cycles. A predictor is right in 90 % of the cases, and then nothing is lost; a wrong guess still costs 3 cycles. The clock stays the same. How many times as fast is the program? Give two decimals.",
+  "answer": [
+   1.5,
+   1.52
+  ],
+  "solution": [
+   "Before: $1 + 0.2 \\times 3 = 1.6$.",
+   "After: $1 + 0.2 \\times 0.1 \\times 3 = 1.06$.",
+   "$1.6 / 1.06 = 1.51$."
+  ],
+  "concept": "Only the wrong guesses pay.",
+  "common_wrong": [
+   {
+    "answer": 1.04,
+    "why": "1 + 0.2 · 0.9 · 3 = 1.54 lets the right guesses pay."
+   }
+  ],
+  "blocks": [
+   "ex-guess"
+  ],
+  "source": "nexora"
  }
 ]

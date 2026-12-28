@@ -4252,7 +4252,8 @@
       "pitfalls": [
         "Adding 4 stall cycles on top of the full 5-cycle branch time — a branch costs 1 + 4 = 5 cycles, not 9."
       ],
-      "verification": "Equivalently CPI = 1 + 0.2 × 4 = 1.8 cycles × 2 ns = 3.6 ns."
+      "verification": "Equivalently CPI = 1 + 0.2 × 4 = 1.8 cycles × 2 ns = 3.6 ns.",
+      "shortcut": "Fetching waits until the branch is **completed**: $5 - 1 = 4$ lost cycles. $(1 + 0.2 \\cdot 4) \\cdot 2$ ns $= 3.6$ ns.\n\n- **Works when:** all branches wait.\n- **Fails when:** the decision comes in an earlier stage. Then it is that stage − 1."
     },
     "cse-2000-b-12-b": {
       "approach": "Only branches that are actually taken stall: all unconditional branches plus taken conditional branches. Not-taken conditionals overlap like ordinary instructions.",
@@ -4282,7 +4283,8 @@
       "pitfalls": [
         "Applying the 50% to all branches — unconditional branches (20% of branches) are always taken."
       ],
-      "verification": "CPI = 1 + 0.12 × 4 = 1.48 cycles × 2 ns = 2.96 ns."
+      "verification": "CPI = 1 + 0.12 × 4 = 1.48 cycles × 2 ns = 2.96 ns.",
+      "shortcut": "Who pays? The unconditional ones, $0.2 \\cdot 0.2 = 0.04$, and the taken conditional ones, $0.2 \\cdot 0.8 \\cdot 0.5 = 0.08$. $(1 + 0.12 \\cdot 4) \\cdot 2 = 2.96$ ns.\n\n- **Works when:** a branch that is not taken costs nothing.\n- **Fails when:** you forget the unconditional ones: they always jump."
     },
     "cse-2000-b-13-a": {
       "approach": "Keep the queue rear on the stack top so ENQUEUE is a single PUSH. The front is then at the bottom; REVERSE brings it to the top, POP removes it, and a second REVERSE restores the order.",

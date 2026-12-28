@@ -3063,7 +3063,8 @@
           }
         ],
         "upto": 8
-      }
+      },
+      "shortcut": "Third stage: $3 - 1 = 2$ lost cycles. CPI $1 + 0.2 \\cdot 2 = 1.4$ at 1 GHz: 1.4 s, option (C).\n\n- **Works when:** the fetch goes on right after the third stage.\n- **Fails when:** you take 3 lost cycles: that gives 1.6, option (D)."
     },
     "cse-2006-cs-43": {
       "approach": "To test a single bit with AND, the mask must have a 1 exactly at position `pos` and 0 elsewhere — that is `1 << pos`.",

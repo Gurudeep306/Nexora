@@ -3746,7 +3746,8 @@
             ]
           }
         ]
-      }
+      },
+      "shortcut": "Old: $T = 2.2$, EX is stage 3: $(1 + 0.2 \\cdot 2) \\cdot 2.2 = 3.08$. New: $T = 1$, EX2 is stage 6: $(1 + 0.2 \\cdot 5) \\cdot 1 = 2$. $3.08 / 2 = 1.54$.\n\n- **Works when:** latches cost nothing, as here.\n- **Fails when:** you count EX2 as stage 5: the three stages ID, RF1 and RF2 all lie before it."
     },
     "cse-2014-3-cs-44": {
       "approach": "Instruction fetches are reads. Compute the average read time and average write time with hit ratio 0.9, then take the weighted average over all 200 accesses.",
