@@ -2649,7 +2649,7 @@
           "reason": "Subtracts $M + W$ again, though N already includes the offset bits."
         }
       ],
-      "shortcut": "Tag = address bits − bits needed to index one way of the cache. One way holds $2^N/K$ bytes, so tag $= P - (N - \\log_2 K)$.",
+      "shortcut": "One way has $2^N/K$ bytes, so the tag is $P - (N - \\log_2 K) = P - N + \\log_2 K$: B. $M$ and $W$ only say where to cut inside a way.\n\n- **Works when:** memory and cache are both counted in bytes.\n- **Fails when:** the sign of $\\log_2 K$ is guessed. More ways mean a longer tag, so it must be plus.",
       "pitfalls": [
         "Forgetting that block size is given in words, not bytes (that only matters if you do not cancel M + W)."
       ],

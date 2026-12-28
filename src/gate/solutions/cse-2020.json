@@ -2616,6 +2616,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "One way has 16 KB, 14 bits: offset 8, index 6. Take the two middle digits and keep 6 bits. `C8`: 001000, `68`: 101000, `28`: 101000, `48`: 001000. A2 and A3 agree: B.\n\n- **Works when:** only the index bits are compared.\n- **Fails when:** all 8 bits of the two digits are compared. The top two belong to the tag.",
       "optionAnalysis": [
         {
           "option": "A",

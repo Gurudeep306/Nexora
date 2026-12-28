@@ -4268,7 +4268,7 @@
           "reason": "$2^{14} = 16 \\times 2^{10}$: a 16-bit tag (the whole block number), which is the fully associative case, or a confusion with the 16 KB data size."
         }
       ],
-      "shortcut": "Direct-mapped tag bits $= \\log_2(\\text{memory}/\\text{cache}) = \\log_2(2^{20}/2^{14}) = 6$; lines $= 2^{14}/2^4 = 2^{10}$ ⇒ $6 \\times 2^{10}$.",
+      "shortcut": "One tag: memory ÷ cache $= 2^{20}/2^{14}$, so 6 bits. Number of tags: one for each line, $2^{14}/2^4 = 2^{10}$. Together $6 \\times 2^{10}$: A.\n\n- **Works when:** direct mapping, and only the tags are counted.\n- **Fails when:** valid or dirty bits are stored too. Add them to the 6 before multiplying.",
       "pitfalls": [
         "Counting cache lines as $2^{14}$ (bytes) instead of $2^{14}/16 = 2^{10}$ blocks.",
         "Using the fully associative tag (16 bits) for a direct-mapped cache."

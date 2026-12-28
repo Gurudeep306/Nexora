@@ -3916,6 +3916,7 @@
         "number": 14,
         "matchesKey": true
       },
+      "shortcut": "Same cache, 16 ways instead of 1: the tag grows by $\\log_2 16 = 4$ bits. $10 + 4 = 14$.\n\n- **Works when:** capacity and block stay the same.\n- **Fails when:** ways are added to a cache that keeps its sets. Then the tag does not change.",
       "pitfalls": [
         "Subtracting 4 instead of adding — fewer sets means fewer index bits and more tag bits.",
         "Using 16 instead of $\\log_2 16 = 4$."

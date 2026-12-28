@@ -353,5 +353,176 @@
    "ex-largest"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-03-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "An 8-way set associative cache holds 1 MB in blocks of 64 bytes. Addresses have 34 bits and name bytes. How many bits does the **index** have?",
+  "answer": 11,
+  "solution": [
+   "$2^{20}/2^6 = 2^{14}$ lines.",
+   "$2^{14}/8 = 2^{11}$ sets.",
+   "To name a set takes 11 bits."
+  ],
+  "concept": "The index names a set, so divide the lines by the ways.",
+  "common_wrong": [
+   {
+    "answer": 14,
+    "why": "That would name a line. The address names only the set."
+   },
+   {
+    "answer": 17,
+    "why": "That is the length of the tag, or of index and offset together."
+   }
+  ],
+  "blocks": [
+   "fig-sets",
+   "ex-sets"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-03-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A 4-way cache of 16 KB has blocks of 64 bytes and byte addresses. Which of these addresses go to the same set as `0x12C40`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`0x22C7F`"
+   },
+   {
+    "l": "B",
+    "t": "`0x12C80`"
+   },
+   {
+    "l": "C",
+    "t": "`0x00C5A`"
+   },
+   {
+    "l": "D",
+    "t": "`0x13C40`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "One way has 4 KB: the last 12 bits are index and offset, that is three hex digits.",
+   "`C40` = 110001 000000: set 49.",
+   "`C7F` and `C5A` also begin with 110001. `C80` begins with 110010: set 50. The digits in front are the tag."
+  ],
+  "concept": "Only the index bits decide the set.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`C80` is 64 bytes further: the next block, so the next set."
+   }
+  ],
+  "blocks": [
+   "trick-same-set",
+   "ex-set-split"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-03-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Addresses have 34 bits, a set associative cache holds 128 KB, and each tag has 20 bits. How many lines are in a set?",
+  "answer": 8,
+  "solution": [
+   "Index and offset together: $34 - 20 = 14$ bits, so one way has 16 KB.",
+   "$128 / 16 = 8$ ways."
+  ],
+  "concept": "The cache is as many times one way as it has ways.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "That is $\\log_2 8$, the number of extra tag bits."
+   }
+  ],
+  "blocks": [
+   "ex-back",
+   "trick-one-way"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-03-q04",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "A cache changes from 2 to 4 ways. Its capacity and its blocks stay the same. What is true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The tag is one bit longer"
+   },
+   {
+    "l": "B",
+    "t": "The index is one bit shorter"
+   },
+   {
+    "l": "C",
+    "t": "The offset is one bit shorter"
+   },
+   {
+    "l": "D",
+    "t": "Twice as many tags are compared for each access"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "Half as many sets: the index loses one bit, the tag gets it.",
+   "The offset depends on the block only.",
+   "All 4 tags of the set are compared instead of 2."
+  ],
+  "concept": "Doubling the ways moves one bit from the index to the tag.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "The block has not changed, so its bytes are named by as many bits as before."
+   }
+  ],
+  "blocks": [
+   "fig-fold",
+   "ex-unchanged"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-03-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A 4-way cache has 64 lines, numbered 0 to 63, set after set. What is the **smallest** number of a line that may hold block 100 of memory?",
+  "answer": 16,
+  "solution": [
+   "$64/4 = 16$ sets.",
+   "$100 \\bmod 16 = 4$, so set 4.",
+   "Its lines are $4 \\times 4 = 16$ to 19."
+  ],
+  "concept": "Set = block mod sets, and set s begins at line s · k.",
+  "common_wrong": [
+   {
+    "answer": 36,
+    "why": "That is $100 \\bmod 64$, as if the cache were direct mapped."
+   },
+   {
+    "answer": 4,
+    "why": "That is the set. Four sets with 4 lines each come before it."
+   }
+  ],
+  "blocks": [
+   "ex-which",
+   "fig-which"
+  ],
+  "source": "nexora"
  }
 ]

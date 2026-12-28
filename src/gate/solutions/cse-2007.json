@@ -701,6 +701,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "WORD: 64 words, 6 bits. That leaves B and D. LINE means the set here: $128/4 = 32$ sets, 5 bits. So D: 9, 5, 6.\n\n- **Works when:** the options can be crossed out field by field.\n- **Fails when:** “LINE” is read as one of 128 lines. With 4 ways the address names only the set.",
       "optionAnalysis": [
         {
           "option": "A",

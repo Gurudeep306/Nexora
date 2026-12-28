@@ -3641,6 +3641,7 @@
         "value": "16 bits",
         "matchesKey": true
       },
+      "shortcut": "One way has $256/4 = 64$ KB = $2^{16}$ bytes. Tag $= 32 - 16 = 16$ bits. The block of 16 bytes is not needed.\n\n- **Works when:** you need only the tag.\n- **Fails when:** index or offset is asked as well. They need the size of a block.",
       "pitfalls": [
         "Using the line count ($2^{14}$, 14 bits) as the index gives the direct-mapped tag (14 bits) instead."
       ],
@@ -3699,6 +3700,7 @@
         "value": "4 bits",
         "matchesKey": true
       },
+      "shortcut": "Only the block counts: 16 bytes $= 2^4$, so 4 bits. Size, ways and address length play no part.\n\n- **Works when:** addresses name bytes.\n- **Fails when:** addresses name words. Then count the words of a block.",
       "pitfalls": [
         "Associativity does not change the offset width."
       ],

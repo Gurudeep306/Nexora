@@ -5197,6 +5197,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "One way has $256/4 = 64$ KB, 16 bits. Tag $= 32 - 16 = 16$: C. Valid, modified and replacement bits are kept beside the tag, they are not part of the address.\n\n- **Works when:** the tag **field of the address** is asked.\n- **Fails when:** the size of a directory entry is asked. Then add the 4 extra bits.",
       "optionAnalysis": [
         {
           "option": "A",

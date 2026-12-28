@@ -57,7 +57,7 @@ fig("ex-largest", "split", "Cut so that the line is 26", None, tries=["0x1D680"]
 fig("cut", "cut", "Cut this address yourself", None, True, addr="0x2F4C", bits=16, size=2 * K, block=16)
 
 # ---------------------------------------------------------------- 03 set associative
-fig("keys", "run", "Two hooks in every row", "The last digit names the row. In the row any free hook will do.", True,
+fig("keys", "run", "Two hooks in every row", "The remainder after dividing by 4 names the row. In the row any free hook will do.", True,
     tries=["11, 21, 11, 42, 21, 31, 11"], lines=8, ways=2, names={"who": "Guard", "cache": "Board", "memory": "Office", "block": "key", "set": "row", "ask": "asked"})
 fig("clash", "run", "Two blocks, one place", "Give each set two lines. What happens to the misses?", True, tries=["0, 4, 0, 4, 0, 4", "0, 4, 8, 0, 4, 8", "1, 5, 2, 1, 5, 2"], lines=4, ways=1, waysOf=[1, 2, 4], memory=12)
 fig("fold", "fold", "The lines fold into sets", "The marked lines are the ones where the block may stand.", True, lines=8, tries=["13", "6", "40"], bits=12, block=16)
@@ -73,6 +73,7 @@ fig("ex-more-ways", "back", "From direct mapped to eight ways", None, find="tag"
 fig("which", "wrap", "A block has one set and two lines", "Choose a block; the picture shows its rivals.", True, tries=["11", "4", "14"], sets=4, setsOf=[2, 4, 8], ways=2)
 fig("ex-lines", "wrap", "Lines in a row, set after set", None, tries=["27", "10"], sets=8, ways=2)
 fig("ex-three", "run", "Three rivals, two lines", None, tries=["1, 5, 9, 1, 5, 9", "1, 5, 1, 5, 9, 9"], lines=8, ways=2)
+fig("ex-unchanged", "fields", "Double the ways, watch the offset", "Press through 1, 2, 4 and 8 ways.", bits=20, size=4 * K, block=32, ways=2, waysOf=[1, 2, 4, 8])
 fig("cut-set", "cut", "Cut it for sets", None, True, addr="0x9E64", bits=16, size=4 * K, block=32, ways=4)
 
 # ---------------------------------------------------------------- 04 replacement

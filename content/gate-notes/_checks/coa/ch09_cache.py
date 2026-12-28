@@ -128,6 +128,116 @@ answer("nx-coa-09-02-q03", choices(A=_b[2] == _a[2] + 2, B=_b[1] == _a[1] - 2, C
 answer("nx-coa-09-02-q04", choices(**{k: b % 16 == 37 % 16 for k, b in dict(A=5, B=21, C=42, D=101).items()}))
 answer("nx-coa-09-02-q05", largest(0x90598, 44, 20, [32]) // K)
 
+# ================================================================ 3 set associative
+assert fields(32, 32 * K, 64, 4) == (19, 7, 6)
+assert [fields(12, 8 * 16, 16, w)[1] for w in (1, 2, 4, 8)] == [3, 2, 1, 0]
+assert 48 * K // 64 // 12 == 64
+assert misses([0, 4, 0, 4, 0, 4], 4, 1) == 6 and misses([0, 4, 0, 4, 0, 4], 2, 2) == 2
+assert 32 - 21 == 11 and 8 * K // 2 ** 11 == 4 and fields(32, 8 * K, 32, 4)[0] == 21
+
+
+def ways_from_tag(bits, size, tag):
+    return size // 2 ** (bits - tag)
+
+
+def set_lines(block, sets, ways):
+    """The lines where a block may stand, numbered set after set."""
+    first = block % sets * ways
+    return list(range(first, first + ways))
+
+
+assert set_lines(27, 8, 2) == [6, 7]
+
+
+@proves("trick-one-way", "cse-2001-b-57-b", "cse-2001-b-57-d", "cse-2012-cs-54", "cse-2014-2-cs-9", "cse-2016-2-cs-32", "it-2008-it-80",
+        "cse-1995-a-50", "cse-2007-cs-10", "cse-2019-cs-1", "cse-2025-1-cs-26")
+def one_way():
+    """The tag is the address less the bytes of one way, whatever the block; index and offset need the block."""
+    for ways, block in product((1, 2, 4, 8), (16, 32, 64)):
+        tag, index, offset = fields(32, 32 * K, block, ways)
+        assert 2 ** (32 - tag) == 32 * K // ways and index + offset == 32 - tag
+    assert fields(32, 32 * K, 16, 4)[1] != fields(32, 32 * K, 64, 4)[1]
+    tag, _, offset = fields(32, 256 * K, 16, 4)
+    assert BANK["cse-2001-b-57-b"]["answer"].startswith(f"{tag} bits") and BANK["cse-2001-b-57-d"]["answer"].startswith(f"{offset} bits")
+    for qid, bits, size, block, ways in (("cse-2012-cs-54", 32, 256 * K, 32, 4),):
+        pick(qid, {k: int(v) == fields(bits, size, block, ways)[0] for k, v in options(qid).items()})
+    key("cse-2014-2-cs-9", fields(32, 16 * K, 8 * 4, 4)[0])
+    assert 40 - (19 - 3) == 24 == fields(40, 512 * K, 64, 8)[0]
+    key("cse-2016-2-cs-32", 24)
+    pick("it-2008-it-80", {k: tuple(map(int, v.split(", "))) == fields(20, 8 * K, 128, 4) for k, v in options("it-2008-it-80").items()})
+    pick("cse-1995-a-50", {k: tuple(map(int, v.split(", "))) == fields(32, 4 * K, 64, 4)[1:] for k, v in options("cse-1995-a-50").items()})
+    pick("cse-2007-cs-10", {k: tuple(map(int, v.split(", "))) == fields(20, 128 * 64, 64, 4) for k, v in options("cse-2007-cs-10").items()})
+    tag, index, _ = fields(32, 16 * K, 16, K)
+    pick("cse-2019-cs-1", {k: v == f"{tag} bits and {index} bits" for k, v in options("cse-2019-cs-1").items()})
+    assert fields(20, 16 * K, 16)[0] * (16 * K // 16) == 6 * 2 ** 10
+    key("cse-2025-1-cs-26", "A")
+
+
+@proves("trick-same-set", "ex-set-split", "cse-2020-cs-30", "it-2008-it-81")
+def compare_the_middle():
+    """Only the index bits decide; cutting the index at a digit instead gives another set."""
+    assert split(0x4D2A6, 128, 32) == (0x4D, 21, 6) and split(0x5D2A6, 128, 32) == (0x5D, 21, 6)
+    sets = 64 * K // 4 // 256
+    a1, a2, a3, a4 = (split(a, sets, 256)[1] for a in (0x42C8A4, 0x546888, 0x6A289C, 0x5E4880))
+    assert a1 == 0b001000 != 0xC8
+    pick("cse-2020-cs-30", {"A": a1 != a4, "B": a2 == a3, "C": a3 == a4, "D": a1 == a3})
+    tag, index, offset = fields(20, 8 * K, 128, 4)
+    assert options("it-2008-it-81")["A"] == format(split(0x0C795, 2 ** index, 2 ** offset)[0], f"0{tag}b")
+    key("it-2008-it-81", "A")
+
+
+@proves("trick-log-ways", "ex-more-ways", "ex-add-ways", "ex-size", "cse-2017-1-cs-54", "cse-2018-cs-34", "cse-2021-2-cs-19", "cse-2026-1-cs-28")
+def add_the_logarithm():
+    """Same capacity: K ways add log2 K bits. Ways that make the cache larger leave the tag alone."""
+    for L in range(5):
+        assert fields(32, 2 ** 20, 64, 2 ** L)[0] == fields(32, 2 ** 20, 64)[0] + L
+    assert [fields(28, 128 * K, 32, w)[0] for w in (1, 8)] == [11, 14]
+    assert fields(32, 16 * K, 32)[0] == 18 == fields(32, 32 * K, 32, 2)[0] and fields(32, 16 * K, 32, 2)[0] == 19
+    assert 8 * 2 ** (30 - 17) == 64 * K
+    key("cse-2017-1-cs-54", 10 + 4)
+    P, W, N, M_ = 32, 2, 15, 4
+    tag = fields(P, 2 ** N, 2 ** (M_ + W), 8)[0]
+    pick("cse-2018-cs-34", {"A": tag == P - N - 3, "B": tag == P - N + 3, "C": tag == P - N - M_ - W - 3, "D": tag == P - N - M_ - W + 3})
+    assert ways_from_tag(32, 2 * K, 22) == 2
+    key("cse-2021-2-cs-19", 2)
+    m, n = fields(32, 2 ** 23, 128)[0], fields(32, 2 ** 23, 128, 8)[0]
+    pick("cse-2026-1-cs-28", {"A": n == m + 3, "B": n == m - 3, "C": n == m + 8, "D": n == m - 8})
+
+
+@proves("trick-small-numbers", "cse-1999-a-22", "cse-2013-cs-20")
+def small_numbers():
+    """4 sets of 2 lines and block 6 leave one option; block 0 leaves all of them."""
+    def runs(j, v, k):
+        return {"A": (j % v * k, j % v * k + k - 1), "B": (j % v, j % v + k - 1), "C": (j % k, j % k + v - 1), "D": (j % k * v, j % k * v + v - 1)}
+    true = set_lines(6, 4, 2)
+    assert true == [4, 5]
+    pick("cse-2013-cs-20", {o: r == (true[0], true[-1]) for o, r in runs(6, 4, 2).items()})
+    assert [o for o, r in runs(0, 2, 2).items() if r == (0, 1)] == ["A", "B", "C", "D"]
+    c, m, k = 4, 8, 21  # 2c = 8 lines, 2 in a set
+    s = set_lines(k, 2 * c // 2, 2)[0] // 2
+    pick("cse-1999-a-22", {"A": k % m == s, "B": k % c == s, "C": k % (2 * c) == s, "D": k % (2 * c * m) == s})
+
+
+@proves("ex-set-words", "ex-all", "ex-count-rivals", "ex-three", "ex-unchanged", "cse-2014-2-cs-44")
+def sets_in_numbers():
+    """The other folded examples; doubling the ways changes tag and index, never the offset or the bus."""
+    assert fields(18, 2 * K, 32, 4) == (9, 4, 5)
+    assert fields(24, 2 * K, 32, 64) == (19, 0, 5)
+    assert len([b for b in range(4096) if b % 32 == 5]) == 128
+    assert misses([1, 5, 9, 1, 5, 9], 4, 2) == 6 and misses([1, 5, 1, 5, 9, 9], 4, 2) == 3
+    a, b = fields(20, 4 * K, 32, 2), fields(20, 4 * K, 32, 4)
+    assert a[0] != b[0] and a[1] != b[1] and a[2] == b[2]
+    pick("cse-2014-2-cs-44", {"A": a[0] == b[0], "B": a[1] == b[1], "C": 2 == 4, "D": a[2] == b[2]})
+
+
+answer("nx-coa-09-03-q01", fields(34, 1 * M, 64, 8)[1])
+_s = split(0x12C40, 64, 64)[1]
+answer("nx-coa-09-03-q02", choices(**{k: split(a, 64, 64)[1] == _s for k, a in dict(A=0x22C7F, B=0x12C80, C=0x00C5A, D=0x13C40).items()}))
+answer("nx-coa-09-03-q03", ways_from_tag(34, 128 * K, 20))
+_a, _b = fields(32, 64 * K, 32, 2), fields(32, 64 * K, 32, 4)
+answer("nx-coa-09-03-q04", choices(A=_b[0] == _a[0] + 1, B=_b[1] == _a[1] - 1, C=_b[2] == _a[2] - 1, D=True))
+answer("nx-coa-09-03-q05", set_lines(100, 64 // 4, 4)[0])
+
 # ================================================================ the end
 all_answered("nx-coa-09-")
 finish("09-cache")

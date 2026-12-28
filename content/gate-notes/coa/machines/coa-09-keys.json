@@ -2,7 +2,7 @@
  "kind": "computer",
  "view": "cache/run",
  "title": "Two hooks in every row",
- "hint": "The last digit names the row. In the row any free hook will do.",
+ "hint": "The remainder after dividing by 4 names the row. In the row any free hook will do.",
  "wide": true,
  "data": {
   "tries": [

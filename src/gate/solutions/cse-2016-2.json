@@ -2189,7 +2189,7 @@
         "number": 24,
         "matchesKey": true
       },
-      "shortcut": "$\\log_2(512\\text{K}/8)=\\log_2 64\\text{K}=16$; $40-16=24$.",
+      "shortcut": "One way has $512/8 = 64$ KB $= 2^{16}$ bytes. Tag $= 40 - 16 = 24$. The block size is missing because nobody needs it.\n\n- **Works when:** capacity, ways and address length are given.\n- **Fails when:** the number of sets is asked. That needs the block.",
       "verification": "With 64 B blocks: offset 6, sets $2^{19}/(8\\cdot64)=1024$ ⇒ index 10; $40-10-6=24$ ✓."
     },
     "cse-2016-2-cs-33": {

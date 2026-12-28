@@ -1469,6 +1469,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Blocks per set are 2, so $2c$ lines make $c$ sets. A block goes to block mod **sets**: $k \\bmod c$, B.\n\n- **Works when:** the mapping is the usual one, block mod sets.\n- **Fails when:** the number of lines $2c$ is used. That is direct mapping.",
       "optionAnalysis": [
         {
           "option": "A",
