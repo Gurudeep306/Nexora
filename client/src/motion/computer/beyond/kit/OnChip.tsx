@@ -39,7 +39,7 @@ export function OnChip({ stop: name, names, lit = [], dark = [], tokens, alt, ch
   for (const t of tokens) if (t.on) count.set(t.on, (count.get(t.on) ?? 0) + 1)
   const poly = (id: string) => outline(stop, partOf(stop, id), REST[stop], 0).map((q) => pct(q).join()).join(' ')
   return (
-    <div className="lx-chip">
+    <div className="lx-chip" data-zoom-skip>
       <div className="lx-scene" data-near={name === 'chip' || undefined}>
       <img src={`/coa/zoom/rest-${stop}.webp`} width={1440} height={1080} alt={alt} />
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">

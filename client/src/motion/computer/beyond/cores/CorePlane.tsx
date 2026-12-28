@@ -57,7 +57,7 @@ export default function CorePlane() {
         </div>
         <label><input type="checkbox" checked={back} onChange={(e) => setBack(e.target.checked)} /> Write back after a read</label>
       </div>
-      <div className="cp-plane">
+      <div className="cp-plane" data-zoom-skip>
         <img src={`${PICTURE}.webp`} width={1200} height={1110} alt="" />
         {[0, 1, 2, 3].flatMap((i) => ['row', 'col'].map((way) => (
           <img key={way + i} className="cp-light" src={`${PICTURE}-${way}-${i}.webp`} alt="" data-on={live?.[way as 'row' | 'col'] === i || undefined} />
