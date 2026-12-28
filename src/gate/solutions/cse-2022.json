@@ -1452,6 +1452,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Look for what is **false**. “Dirty” belongs to write back only, so A is false. A write hit in WB stays in the cache: B is false. WT has nothing to copy home: C is true. A read miss can push out a dirty block: D is false. Answer A, B, D.\n\n- **Works when:** each statement is tested with “can a line be newer than memory?”\n- **Fails when:** you mark the true ones. The question asks for the false ones.",
       "optionAnalysis": [
         {
           "option": "A",

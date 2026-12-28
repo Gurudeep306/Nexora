@@ -679,5 +679,177 @@
    "ex-only-capacity"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-05-q01",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "In a write through cache a block can be thrown out without writing it to memory"
+   },
+   {
+    "l": "B",
+    "t": "In a write back cache a write miss can cause a write to memory"
+   },
+   {
+    "l": "C",
+    "t": "In a write back cache every block that leaves is written to memory"
+   },
+   {
+    "l": "D",
+    "t": "Write back must be used with write allocate"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "A: with write through memory has every write already.",
+   "B: the block that leaves may be dirty, and then it goes home first.",
+   "C: only dirty blocks do. A clean one is overwritten.",
+   "D: it is the usual pair, but other pairs work too."
+  ],
+  "concept": "Only a dirty block has to go home.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "The word “every” is wrong. A block that was only read is the same as in memory."
+   },
+   {
+    "answer": "D",
+    "why": "Usual is not the same as necessary."
+   }
+  ],
+  "blocks": [
+   "trick-dirty",
+   "fig-evict"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-05-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A direct mapped write back cache with write allocate has 4 lines and is empty. The program does W 1, R 5, W 5, W 2, R 1, R 6, R 5 (the numbers are blocks). How many blocks are written back to memory during these seven steps?",
+  "answer": 3,
+  "solution": [
+   "Line 1: W 1 makes block 1 dirty. R 5 pushes it out: written back (1). W 5 makes 5 dirty. R 1 pushes it out: written back (2). R 5 pushes out block 1, which is clean this time.",
+   "Line 2: W 2 makes 2 dirty. R 6 pushes it out: written back (3)."
+  ],
+  "concept": "Follow each line, and note whether its block was written.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "When R 5 pushes out block 1 at the end, block 1 was only read since it came back. It is clean."
+   },
+   {
+    "answer": 1,
+    "why": "Read misses push out dirty blocks too."
+   }
+  ],
+  "blocks": [
+   "fig-evict",
+   "ex-statement"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-05-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Beside data and tag, what does a line of a **direct mapped write through** cache need?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A valid bit"
+   },
+   {
+    "l": "B",
+    "t": "A valid bit and a dirty bit"
+   },
+   {
+    "l": "C",
+    "t": "A dirty bit and an LRU bit"
+   },
+   {
+    "l": "D",
+    "t": "A valid bit and an LRU bit"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "The valid bit is always needed: after switching on, the lines hold rubbish.",
+   "No dirty bit: with write through the line is never newer than memory.",
+   "No LRU bit: with one place there is nothing to choose."
+  ],
+  "concept": "Each extra bit belongs to one feature.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The dirty bit belongs to write back."
+   },
+   {
+    "answer": "D",
+    "why": "An order of use matters only if a set has several lines."
+   }
+  ],
+  "blocks": [
+   "trick-dirty"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-05-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A program makes 300 instruction fetches, 100 operand reads and 100 operand writes. A read takes 1 ns on a hit and 11 ns on a miss, a write 2 ns on a hit and 22 ns on a miss. The hit rate is 0.9 for everything. What is the average time of an access in ns?",
+  "answer": 2.4,
+  "solution": [
+   "Reads: $300 + 100 = 400$ of 500, that is 0.8. Their average is $0.9 \\times 1 + 0.1 \\times 11 = 2$ ns.",
+   "Writes: 0.2 of all, average $0.9 \\times 2 + 0.1 \\times 22 = 4$ ns.",
+   "$0.8 \\times 2 + 0.2 \\times 4 = 2.4$ ns."
+  ],
+  "concept": "Fetches are reads. One average for each kind, then weigh them.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "That weighs reads and writes equally. There are four times as many reads."
+   }
+  ],
+  "blocks": [
+   "trick-two-averages",
+   "ex-average"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-05-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A write back cache hits in 3 ns. A miss takes 80 ns more to fetch the block, and 80 ns more again if the block that leaves is dirty. 5% of all accesses miss, and a quarter of the blocks that leave are dirty. What is the average access time in ns?",
+  "answer": 8,
+  "solution": [
+   "A miss costs $80 + 0.25 \\times 80 = 100$ ns on average.",
+   "$3 + 0.05 \\times 100 = 8$ ns."
+  ],
+  "concept": "Put the dirty share into the penalty first.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "That leaves out the time to write dirty blocks back."
+   },
+   {
+    "answer": 11,
+    "why": "That writes back on every miss. Only a quarter of the blocks are dirty."
+   }
+  ],
+  "blocks": [
+   "ex-dirty-share"
+  ],
+  "source": "nexora"
  }
 ]

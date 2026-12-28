@@ -1,4 +1,5 @@
 """Chapter 9, cache: every number of the lessons, every trick, practice question and past question, worked out with _cache.py."""
+import re
 from itertools import product
 from math import ceil, isclose
 
@@ -10,6 +11,12 @@ from coalib import BANK, key, options, pick
 
 K, M = 1024, 1024 * 1024
 _figs09.check()
+
+
+def pick_all(qid, holds):
+    """pick() for questions with several right options: the bank separates the letters in more than one way."""
+    assert set(holds) == set(options(qid)), qid
+    assert [k for k, ok in holds.items() if ok] == re.findall("[A-D]", str(BANK[qid]["answer"])), qid
 
 
 def blocks(addresses, size):
@@ -337,6 +344,57 @@ assert misses([3, 1, 4, 3, 5, 3, 1, 4], 1, 3) == 6 and misses([5, 1, 5, 9, 1, 2,
 answer("nx-coa-09-04-q03", min(w for w in range(1, 20) if misses(list(range(12)) * 100, 1, w) == 12))
 answer("nx-coa-09-04-q04", kinds([0, 16, 3] * 8, 16, 1).count("conflict"))
 answer("nx-coa-09-04-q05", choices(A=True, B=True, C=False, D=False))
+
+# ================================================================ 5 writes
+def bus(ops, sets, ways=1, write="back", allocate=None):
+    """(blocks fetched, blocks written back, words written) for "R 3, W 7"."""
+    c = Cache(sets, ways, "lru", write, allocate)
+    for o in ops.split(", "):
+        c.use(int(o[2:]), o[0])
+    return c.fetched, c.back, c.words, sum(d for s in c.content for d in s.values())
+
+
+def mixed(reads, hit, rh, rm, wh, wm):
+    return reads * (hit * rh + (1 - hit) * rm) + (1 - reads) * (hit * wh + (1 - hit) * wm)
+
+
+assert isclose(mixed(.7, .8, 2, 20, 3, 30), 6.44) and isclose(.7 * 5.6 + .3 * 8.4, 6.44)
+assert bus("W 3, R 7", 4)[1] == 1
+
+
+@proves("trick-dirty", "cse-2022-cs-14", "cse-2024-1-cs-43", "ex-clean", "ex-write-miss", "ex-count-bus")
+def dirty_means_write_back():
+    """Write through never writes back; write back does so on read and write misses, but not on every one."""
+    lists = [", ".join(f"{k} {b}" for k, b in zip(ks, bs)) for ks in product("RW", repeat=4) for bs in product((0, 4, 1), repeat=4)]
+    assert all(bus(l, 4, write="through")[1] == 0 for l in lists) and any(bus(l, 4)[1] for l in lists)
+    read_evicts_dirty = bus("W 0, R 4", 4)[1] == 1
+    write_hit_sends = bus("R 0, W 0", 4)[2] > 0
+    sets_dirty = bus("R 0", 4)[3] == 0 and bus("R 0, W 0", 4)[3] == 1
+    through_evicts = bus("W 0, W 4, R 0, R 4", 4, write="through")[1] > 0
+    pick_all("cse-2022-cs-14", {"A": True, "B": not write_hit_sends, "C": through_evicts, "D": read_evicts_dirty})
+    pick_all("cse-2024-1-cs-43", {"A": not read_evicts_dirty, "B": not through_evicts, "C": sets_dirty, "D": through_evicts})
+    assert bus("R 0, R 4, R 0", 4)[:2] == (3, 0)
+    assert bus("W 6", 4)[0] == 1 == bus("W 6, R 6", 4)[0] and bus("W 6", 4, write="through")[0] == 0 and bus("W 6, R 6", 4, write="through")[0] == 1
+    ten = "W 1, W 1, W 1, W 2, W 2, W 1, W 2, W 1, W 2, W 2"
+    f, b, w, d = bus(ten, 4)
+    assert (f + b + d) * 8 == 32 and bus(ten, 4, write="through")[2] == 10
+    assert min(n for n in range(100) if 2 * 8 < n) == 17
+
+
+@proves("trick-two-averages", "cse-2014-3-cs-44", "ex-mix", "ex-through", "ex-dirty-share")
+def reads_then_writes():
+    """Two averages, weighed; the same as the sum over four kinds. Extra traffic has to be added before."""
+    assert isclose(mixed(160 / 200, .9, 1, 5, 2, 10), 1.68) and isclose((160 * 1.4 + 40 * 2.8) / 200, 1.68)
+    key("cse-2014-3-cs-44", 1.68)
+    assert isclose(mixed(.5, .9, 1, 11, 1, 21), 2.5) and isclose(mixed(.8, .95, 1, 21, 20, 20), 5.6)
+    assert isclose(2 + .04 * (50 + .3 * 50), 4.6)
+
+
+answer("nx-coa-09-05-q01", choices(A=True, B=bus("W 0, W 4", 4)[1] == 1, C=bus("R 0, R 4", 4)[1] == 1, D=False))
+answer("nx-coa-09-05-q02", bus("W 1, R 5, W 5, W 2, R 1, R 6, R 5", 4)[1])
+answer("nx-coa-09-05-q03", "A")
+answer("nx-coa-09-05-q04", round(mixed(.8, .9, 1, 11, 2, 22), 9))
+answer("nx-coa-09-05-q05", round(3 + .05 * (80 + .25 * 80), 9))
 
 # ================================================================ the end
 all_answered("nx-coa-09-")

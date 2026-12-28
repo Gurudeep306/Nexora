@@ -3773,6 +3773,7 @@
         "number": 1.68,
         "matchesKey": true
       },
+      "shortcut": "Reads: $100 + 60 = 160$, writes: 40. Average read $0.9 \\times 1 + 0.1 \\times 5 = 1.4$, average write $0.9 \\times 2 + 0.1 \\times 10 = 2.8$. Weighed 4 to 1: $(4 \\times 1.4 + 2.8)/5 = 1.68$ ns.\n\n- **Works when:** the hit rate is the same for all kinds, and the times are whole times.\n- **Fails when:** the 100 fetches are left out. They are reads as well.",
       "pitfalls": [
         "Leaving out the 100 instruction fetches (they are read operations)."
       ],
