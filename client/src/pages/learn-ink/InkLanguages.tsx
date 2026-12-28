@@ -55,7 +55,7 @@ export default function InkLanguages() {
   const atlas = ATLAS_IDS.filter((id) => ATLAS_LANGS[id])
 
   return (
-    <IndexTemplate variant="narrow" header={<PageHeader title="Programming languages" fact="One course. The ideas are shared; you see them in your language." />}>
+    <IndexTemplate variant="course" header={<PageHeader title="Programming languages" fact="One course. The ideas are shared; you see them in your language." />}>
       <div className="lh">
         <div className="lh-lang">
           {vp === 'phone' ? (

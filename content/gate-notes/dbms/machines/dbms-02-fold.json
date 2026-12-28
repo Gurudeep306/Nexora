@@ -1,0 +1,73 @@
+{
+  "kind": "database",
+  "view": "er/tables",
+  "title": "A library, symbol by symbol",
+  "hint": "Guess the number of tables before you start.",
+  "wide": true,
+  "data": {
+    "model": {
+      "entities": [
+        {
+          "name": "Author",
+          "key": [
+            "aid"
+          ],
+          "attrs": [
+            "aname"
+          ]
+        },
+        {
+          "name": "Book",
+          "key": [
+            "isbn"
+          ],
+          "attrs": [
+            "title"
+          ],
+          "multi": [
+            "topic"
+          ]
+        },
+        {
+          "name": "Copy",
+          "key": [
+            "no"
+          ],
+          "attrs": [
+            "shelf"
+          ]
+        }
+      ],
+      "rels": [
+        {
+          "name": "writes",
+          "ends": [
+            {
+              "e": "Author",
+              "max": "N"
+            },
+            {
+              "e": "Book",
+              "max": "N"
+            }
+          ]
+        },
+        {
+          "name": "has",
+          "ends": [
+            {
+              "e": "Book",
+              "max": "1"
+            },
+            {
+              "e": "Copy",
+              "max": "N",
+              "total": true
+            }
+          ],
+          "weak": "Copy"
+        }
+      ]
+    }
+  }
+}

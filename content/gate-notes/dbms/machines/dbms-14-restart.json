@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "recovery/restart",
+  "title": "The restart, step by step",
+  "hint": "Change what had reached the disk. Do the last values change?",
+  "wide": true,
+  "data": {
+    "log": "start T1; T1 A 1000 500; start T2; T2 R 700 500; T1 C 200 700; commit T1; T2 C 700 900",
+    "any": true
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "kind": "database",
+  "view": "er/tables",
+  "title": "Symbols with a border of their own",
+  "hint": "Three diagrams. In each of them a key is carried along.",
+  "wide": true,
+  "data": {
+    "cases": [
+      {
+        "name": "Weak entity set",
+        "model": {
+          "entities": [
+            {
+              "name": "Hostel",
+              "key": [
+                "hname"
+              ],
+              "attrs": [
+                "warden"
+              ]
+            },
+            {
+              "name": "Room",
+              "key": [
+                "number"
+              ],
+              "attrs": [
+                "beds"
+              ]
+            }
+          ],
+          "rels": [
+            {
+              "name": "has",
+              "ends": [
+                {
+                  "e": "Hostel",
+                  "max": "1"
+                },
+                {
+                  "e": "Room",
+                  "max": "N",
+                  "total": true
+                }
+              ],
+              "weak": "Room"
+            }
+          ]
+        }
+      },
+      {
+        "name": "Several values",
+        "model": {
+          "entities": [
+            {
+              "name": "Student",
+              "key": [
+                "roll"
+              ],
+              "attrs": [
+                "name"
+              ],
+              "multi": [
+                "phone"
+              ]
+            }
+          ],
+          "rels": []
+        }
+      },
+      {
+        "name": "Composite",
+        "model": {
+          "entities": [
+            {
+              "name": "Student",
+              "key": [
+                "roll"
+              ],
+              "attrs": [
+                "name",
+                "address"
+              ],
+              "parts": {
+                "address": [
+                  "street",
+                  "city"
+                ]
+              },
+              "derived": [
+                "age"
+              ]
+            }
+          ],
+          "rels": []
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "database",
+  "view": "processing/race",
+  "title": "Three joins and their memory",
+  "hint": "Move the frames. Which join is the lowest?",
+  "wide": true,
+  "data": {
+    "r": {
+      "name": "student",
+      "n": 6000,
+      "b": 200
+    },
+    "s": {
+      "name": "enrolled",
+      "n": 24000,
+      "b": 400
+    },
+    "m": 22,
+    "max": 180
+  }
+}

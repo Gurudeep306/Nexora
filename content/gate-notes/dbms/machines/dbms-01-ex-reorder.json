@@ -1,0 +1,130 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "The rows are stored in another order",
+  "data": {
+    "steps": [
+      {
+        "title": "Sorted by roll",
+        "why": "This is how the file lies on the disk.",
+        "tables": [
+          {
+            "name": "file",
+            "cols": [
+              "roll",
+              "name",
+              "dept"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha",
+                "CS"
+              ],
+              [
+                2,
+                "Ravi",
+                "CS"
+              ],
+              [
+                3,
+                "Nisha",
+                "EE"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Grouped by department",
+        "why": "The administrator changes the file, because most questions ask for one department.",
+        "tables": [
+          {
+            "name": "file",
+            "cols": [
+              "roll",
+              "name",
+              "dept"
+            ],
+            "rows": [
+              [
+                3,
+                "Nisha",
+                "EE"
+              ],
+              [
+                2,
+                "Ravi",
+                "CS"
+              ],
+              [
+                1,
+                "Asha",
+                "CS"
+              ]
+            ],
+            "now": [
+              "3"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The same table",
+        "why": "A table has no order. The question “which students are in CS?” has the same answer as before.",
+        "result": "only the internal schema changed",
+        "tables": [
+          {
+            "name": "file",
+            "cols": [
+              "roll",
+              "name",
+              "dept"
+            ],
+            "rows": [
+              [
+                3,
+                "Nisha",
+                "EE"
+              ],
+              [
+                2,
+                "Ravi",
+                "CS"
+              ],
+              [
+                1,
+                "Asha",
+                "CS"
+              ]
+            ]
+          },
+          {
+            "name": "answer",
+            "cols": [
+              "roll",
+              "name",
+              "dept"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha",
+                "CS"
+              ],
+              [
+                2,
+                "Ravi",
+                "CS"
+              ]
+            ],
+            "done": [
+              "1",
+              "2"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

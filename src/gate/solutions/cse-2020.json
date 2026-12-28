@@ -1700,7 +1700,8 @@
       "pitfalls": [
         "Confusing the weak entity set (double rectangle) with its identifying relationship (double diamond)."
       ],
-      "verification": "Matches the official IIT Delhi key (A) and standard Chen/Silberschatz notation."
+      "verification": "Matches the official IIT Delhi key (A) and standard Chen/Silberschatz notation.",
+      "shortcut": "Read the shape first. A relationship is a **diamond**, so B, C and D are out. The double border says that it lends the key.\n\n- **Works when:** the question asks for the symbol of one thing.\n- **Fails when:** it asks for the weak entity **set**. That is the rectangle with a double border, option B."
     },
     "cse-2020-cs-15": {
       "approach": "Check each claim against what a router does to every forwarded IPv4 packet: TTL and checksum always change, routes may be static, and reassembly happens only at the destination.",

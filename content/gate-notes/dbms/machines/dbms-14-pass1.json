@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "recovery/pass1",
+  "title": "First pass: analysis",
+  "hint": "Follow the two small tables.",
+  "wide": true,
+  "data": {
+    "run": "start T1; T1 P1 5 8; start T2; T2 P2 6 9; flush P1; checkpoint; T1 P3 1 4; commit T1; flush P2; T2 P1 8 2; T2 P2 9 7"
+  }
+}

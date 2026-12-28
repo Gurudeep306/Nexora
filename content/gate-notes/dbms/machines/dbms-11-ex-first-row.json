@@ -1,0 +1,21 @@
+{
+  "kind": "database",
+  "view": "processing/pull",
+  "title": "How much is read for the first row?",
+  "data": {
+    "plans": [
+      {
+        "name": "scan",
+        "plan": [
+          "project",
+          "roll",
+          [
+            "select",
+            "course_id = C3",
+            "enrolled"
+          ]
+        ]
+      }
+    ]
+  }
+}

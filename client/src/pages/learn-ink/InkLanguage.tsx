@@ -59,7 +59,7 @@ function FullLanguage({ lang }: { lang: PlLang }) {
     : undefined
 
   return (
-    <IndexTemplate variant="narrow" header={<PageHeader title={info.label} fact={info.blurb} tabs={tabs} printable={sheet} />}>
+    <IndexTemplate variant="course" header={<PageHeader title={info.label} fact={info.blurb} tabs={tabs} printable={sheet} />}>
       <div className="lh">
         {from && comparable ? (
           <Changes lang={lang} from={from} path={path} />

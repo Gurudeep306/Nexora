@@ -1,0 +1,5 @@
+{
+  "title": "Recovery",
+  "summary": "What a crash leaves on the disk, and how the log brings every finished transaction back: undo, redo, checkpoints, ARIES and backups.",
+  "flow": true
+}

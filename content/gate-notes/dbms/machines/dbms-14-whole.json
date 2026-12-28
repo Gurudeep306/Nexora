@@ -1,0 +1,17 @@
+{
+  "kind": "database",
+  "title": "A crash, from the first write to the restore",
+  "hint": "Each act is a figure of this chapter. Open the one you want to see again.",
+  "acts": [
+    "dbms-14-half",
+    "dbms-14-rule",
+    "dbms-14-crash",
+    "dbms-14-restart",
+    "dbms-14-again",
+    "dbms-14-bars",
+    "dbms-14-pass1",
+    "dbms-14-pass2",
+    "dbms-14-pass3",
+    "dbms-14-moment"
+  ]
+}

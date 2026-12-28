@@ -1,0 +1,20 @@
+{
+  "kind": "database",
+  "view": "dependencies/all",
+  "title": "From one key to all",
+  "hint": "Follow the lit arrow: its left side comes into the key.",
+  "data": {
+    "tables": [
+      {
+        "name": "Four keys",
+        "schema": "ABCDE",
+        "fds": "A -> BC; CD -> E; B -> D; E -> A"
+      },
+      {
+        "name": "Two keys",
+        "schema": "ABCD",
+        "fds": "AB -> CD; D -> A"
+      }
+    ]
+  }
+}

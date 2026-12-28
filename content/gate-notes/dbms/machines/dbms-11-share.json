@@ -1,0 +1,25 @@
+{
+  "kind": "database",
+  "view": "processing/share",
+  "title": "Two conditions paint a field",
+  "hint": "Switch between OR and AND, and move the border.",
+  "wide": true,
+  "data": {
+    "n": 1000,
+    "a": {
+      "name": "A",
+      "min": 1,
+      "max": 10,
+      "op": ">",
+      "v": 6
+    },
+    "b": {
+      "name": "B",
+      "min": 1,
+      "max": 5,
+      "op": "=",
+      "v": 2
+    },
+    "how": "or"
+  }
+}

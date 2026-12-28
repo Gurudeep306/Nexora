@@ -1,0 +1,16 @@
+{
+  "kind": "database",
+  "view": "dependencies/equal",
+  "title": "Two lists for one table",
+  "hint": "Each line is tested with the arrows of the other list.",
+  "wide": true,
+  "data": {
+    "pairs": [
+      {
+        "name": "college",
+        "f": "roll -> name, dept; dept -> building; roll -> building",
+        "g": "roll -> name; roll -> dept; dept -> building"
+      }
+    ]
+  }
+}

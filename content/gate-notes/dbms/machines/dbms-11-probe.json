@@ -1,0 +1,22 @@
+{
+  "kind": "database",
+  "view": "processing/probe",
+  "title": "One dive for each row",
+  "hint": "Zoya takes no course. Is her row free of charge?",
+  "wide": true,
+  "data": {
+    "outer": "student",
+    "cols": [
+      "roll",
+      "name"
+    ],
+    "rows": [
+      "1",
+      "3",
+      "5",
+      "8"
+    ],
+    "inner": "enrolled",
+    "on": "roll"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "recovery/bars",
+  "title": "Undo, redo or nothing?",
+  "hint": "Move the checkpoint. Which bars change their list?",
+  "wide": true,
+  "data": {
+    "log": "start T1; T1 A 1 2; start T2; commit T1; T2 B 3 4; start T3; T3 C 5 6; commit T2; T3 D 7 8; start T4; T4 A 2 9; commit T4",
+    "at": 6
+  }
+}
