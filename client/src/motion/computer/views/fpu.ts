@@ -18,6 +18,9 @@ const cells = (digits: string, whole: number, tone?: (i: number) => Tone | undef
   return [...all.slice(0, whole), { v: '.' }, ...all.slice(whole)]
 }
 
+/** Places without a digit stay empty; `all`: so does the point. */
+const blank = (row: Cell[], all: boolean): Cell[] => row.map((c) => (c.v === ' ' || (all && c.v === '.') ? { ...c, v: '' } : c))
+
 /* ------------------------------------------------ eight switches */
 
 const eight = (wide: boolean): Drawing => {
@@ -104,7 +107,7 @@ const pick = (tries: string[]) => (tries.length > 1 ? [choice('t', 'Numbers', tr
 /** x with seven places: one before the point, three behind it, then G, R, S. */
 const seven = (id: string, name: string, x: number | null, o: { tone?: (i: number) => Tone | undefined; rule?: boolean } = {}): BitRow => {
   const digits = x === null ? '        ' : (x >= 128 ? '1' : ' ') + bin(x, 7)
-  return { id, name, rule: o.rule, cells: cells(digits, 2, o.tone).map((c) => (c.v === ' ' ? { ...c, v: '' } : c)) }
+  return { id, name, rule: o.rule, cells: blank(cells(digits, 2, x === null ? undefined : o.tone), x === null) }
 }
 
 export const views: Views = {
@@ -146,7 +149,7 @@ export const views: Views = {
       const metres = (v: number, e: number) => (v * 10 ** e) / 100
       const ten = (e: number) => `× 10${'⁰¹²³⁴⁵⁶⁷⁸⁹'[e]} m`
       const c = computer('Add in the same unit')
-      const line = (id: string, name: string, s: string, o: { tone?: (i: number) => Tone | undefined; rule?: boolean } = {}): BitRow => ({ id, name, rule: o.rule, cells: cells(s.padEnd(len), 1, o.tone).map((x) => (x.v === ' ' ? { ...x, v: '' } : x)) })
+      const line = (id: string, name: string, s: string, o: { tone?: (i: number) => Tone | undefined; rule?: boolean } = {}): BitRow => ({ id, name, rule: o.rule, cells: blank(cells(s.padEnd(len), 1, s ? o.tone : undefined), !s) })
       const p = (k: number): Panel[] => [{ id: 'b', kind: 'bits', rows: [
         line('a', ten(d.top), a),
         line('b', ten(k ? d.top : d.top - d.shift), k ? '0'.repeat(d.shift) + b : b, { tone: (i) => (k === 1 ? (i < d.shift ? 'seen' : 'now') : undefined) }),
@@ -234,7 +237,7 @@ export const views: Views = {
       const p = (k: number, ...tex: string[]): Panel[] => [{ id: 'b', kind: 'bits', rows: [
         { id: 'x', name: say(a), cells: [{ v: '' }, ...cells(bin(a.m, 4), 1)] },
         { id: 'y', name: say(b), cells: [{ v: '' }, ...cells(bin(b.m, 4), 1)] },
-        { id: 'p', name: 'Product', rule: true, cells: cells(k > 1 ? eight : ' '.repeat(8), 2, (i) => (k === 2 ? 'now' : k > 2 ? (i >= 8 - low ? 'gone' : i === 0 && !r.move ? undefined : 'done') : undefined)).map((q) => (q.v === ' ' ? { ...q, v: '' } : q)) },
+        { id: 'p', name: 'Product', rule: true, cells: blank(cells(k > 1 ? eight : ' '.repeat(8), 2, (i) => (k === 2 ? 'now' : k > 2 ? (i >= 8 - low ? 'gone' : i === 0 && !r.move ? undefined : 'done') : undefined)), k < 2) },
       ] }, formula(...tex)]
       c.step('No aligning is needed', 'Powers are multiplied by adding their exponents. So the two halves of the work do not wait for each other.', p(0, String.raw`(${point(a.m)} \times ${point(b.m)}) \times 2^{${a.e} + ${pw(b.e)}}`))
       c.step(`Exponents: ${minus(a.e)} + ${b.e < 0 ? `(${minus(b.e)})` : b.e} = ${minus(r.e)}`, `In the stored form both carry the bias. One of the two has to be taken away again: ${a.e + BIAS} + ${b.e + BIAS} − ${BIAS} = ${r.e + BIAS}.`, p(1, String.raw`E = ${a.e + BIAS} + ${b.e + BIAS} - ${BIAS} = \now{${r.e + BIAS}}`))

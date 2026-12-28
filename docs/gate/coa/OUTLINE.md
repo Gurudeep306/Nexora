@@ -22,15 +22,15 @@ its own outline, [`BEYOND.md`](BEYOND.md), and starts at chapter 13.
 | 2 | The whole computer | `02-the-whole-computer` | A | 5 | 9 | 4 | 1 |
 | 3 | How fast is it? | `03-performance` | A | 2 | 5 | 7 | 3 |
 | 4 | Instructions | `04-instructions` | B | 8 | 21 | 49 | 16 |
-| 5 | Building the ALU | `05-alu-design` | C | 4 | 10 | 0 | 0 |
+| 5 | Building the ALU | `05-alu-design` | C | 5 | 13 | 0 | 0 |
 | 6 | Data path and control | `06-datapath-and-control` | C | 6 | 12 | 18 | 2 |
 | 7 | Pipelining | `07-pipelining` | D | 9 | 23 | 56 | 17 |
 | 8 | Main memory | `08-main-memory` | E | 5 | 10 | 20 | 5 |
 | 9 | Cache | `09-cache` | F | 9 | 23 | 71 | 26 |
 | 10 | Disk and virtual memory | `10-storage-and-virtual-memory` | E | 3 | 6 | 15 | 3 |
-| 11 | Input and output | `11-input-output` | Base | 5 | 14 | 32 | 10 |
+| 11 | Input and output | `11-input-output` | Base | 6 | 16 | 32 | 10 |
 | 12 | The whole machine | `12-revision` | Base | 4 | 4 | 0 | 0 |
-| | **Total** | | | **65** | **148** | **272** | **83** |
+| | **Total** | | | **67** | **153** | **272** | **83** |
 
 ## Chapter 1: From a switch to a memory
 
@@ -337,6 +337,19 @@ its own outline, [`BEYOND.md`](BEYOND.md), and starts at chapter 13.
 |---|---|---|
 | Shift and add | Paper and circuit side by side: one partial product each cycle | — |
 | Shift and subtract | The remainder grows, the divisor is tried, a bit of the quotient falls | — |
+
+### coa-05-05-floating-point-unit · Numbers with a point, and products at once
+
+- Goal: Follow two floats through the adder and the multiplier, and count the levels of a tree of carry-save adders. Not in the GATE list for this subject; written so that nothing of a university course is missing.
+- Live: Tap the eight bits of a small float; choose two numbers and send them through the adder.
+- Traps: The bias counts once. A carry-save adder turns three numbers into two, not into one.
+- PYQs: 0
+
+| Category | The animation | PYQs |
+|---|---|---|
+| Align, add, normalise, round | The digits move, and G, R, S catch what falls out | — |
+| Many rows at once | Six rows melt into two on three levels | — |
+| Divide by guessing | The number of right bits doubles | — |
 
 ## Chapter 6: Data path and control
 
@@ -807,6 +820,18 @@ its own outline, [`BEYOND.md`](BEYOND.md), and starts at chapter 13.
 | Which way for which device? | Bulk data and single key strokes choose their way | `cse-1997-a-14`, `it-2006-cs-8`, **`cse-2022-cs-7`**, **`cse-2024-1-cs-5`** |
 | Share of processor time | Start, long silence, end; or a stolen cycle now and then | `cse-1996-b-74`, `cse-2004-cs-68`, `cse-2005-cs-70`, **`cse-2021-2-cs-20`**, **`cse-2024-2-cs-1`** |
 | How many transfers? | The count register runs down to nothing and is filled again | **`cse-2016-1-cs-31`** |
+
+### coa-11-06-who-gets-the-bus · Who may use the bus?
+
+- Goal: Say who gets the bus next under each kind of arbitration, and work out what a block over a synchronous bus costs. Not named in the GATE list.
+- Live: Tap the masters that ask, and change the rule.
+- Traps: A chain is not fair. A wait lasts whole cycles.
+- PYQs: 0
+
+| Category | The animation | PYQs |
+|---|---|---|
+| Who is next? | The grant runs along a chain, a counter calls numbers, an arbiter sees all requests, the largest number stays on the wires | — |
+| Words for one address | Address, wait, and then a word in each cycle | — |
 
 ## Chapter 12: The whole machine
 

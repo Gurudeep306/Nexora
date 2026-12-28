@@ -224,8 +224,8 @@ export const views: Views = {
         ...(n > 0 ? [{ id: 'w', from: 1, to: 1 + w, label: 'wait', tag: '', tone: 'gone' as Tone }] : []),
         ...(n > 1 ? [{ id: 'd', from: 1 + w, to: all, label: plural(k, 'word'), tag: String(k), tone: 'now' as Tone }] : []),
       ] }]), formula(tex)]
-      c.step('One cycle for the address', 'It has to be sent whether one word is wanted or a thousand.', p(0, '1'))
-      c.step(`${plural(w, 'cycle')} until memory answers`, 'The bus is taken, but nothing moves.', p(1, `1 + ${w}`))
+      c.step('One cycle for the address', 'It has to be sent whether one word is wanted or a thousand.', p(0, String.raw`\now{1}\ \text{cycle}`))
+      c.step(`${plural(w, 'cycle')} until memory answers`, 'The bus is taken, but nothing moves.', p(1, String.raw`1 + ${w} = \now{${1 + w}}\ \text{cycles}`))
       c.step(`${plural(k, 'word')}, one in each cycle`, k === 1 ? 'One word, and the bus was busy for much longer. Take more words.' : 'Memory counts the following addresses by itself.', p(2, String.raw`1 + ${w} + ${k} = \now{${all}}\ \text{cycles}`))
       c.step('Bytes by time', `At ${d.mhz} MHz a cycle takes ${ns} ns. At best ${d.bytes * d.mhz} MB each second would be possible.`, p(2, String.raw`\frac{${k} \times ${d.bytes}\ \text{B}}{${all} \times ${ns}\ \text{ns}} = \now{${+rate.toFixed(1)}}\ \text{MB/s}`), { result: `${Math.round((100 * k) / all)}% of the best` })
       return c.done()

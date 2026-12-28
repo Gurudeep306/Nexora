@@ -5,8 +5,8 @@
  "hint": "No carry goes further than one place.",
  "wide": true,
  "data": {
-  "a": 22,
-  "b": 13,
-  "c": 27
+  "a": 21,
+  "b": 14,
+  "c": 9
  }
 }

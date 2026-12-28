@@ -29,6 +29,9 @@ show its result first. `"wide": true` allows 328 px on a phone instead of 238, f
 | `cpu/parts` | The parts of the computer; a tap on a part goes to it | `lines` |
 | `cpu/counter` | PC over instructions of 2, 3 or 4 bytes | `start`, `size` |
 | `cpu/trips` | Every trip to memory of `ADD` or `MOV` with operands `#5`, `R1`, `B`, `@B`, `A[R0]` | `tries`, `names`, `mem`, `regs`, `at` |
+| `fpu/number`, `fpu/adder`, `fpu/add`, `fpu/multiply` | An 8-bit float: its bits, its way through the adder, the digits with G R S, a product | `bits`; `tries` such as `"10 + 1.75"`, `"3.5 * 2.5"` |
+| `fpu/save`, `fpu/tree`, `fpu/levels`, `fpu/race` | Carry-save adders, a Wallace tree, its levels and its time | `a` `b` `c`; `m` `q` `n`; `n` `sizes` |
+| `arbiter/chain`, `/poll`, `/own`, `/contest`, `/fair` | Who gets the bus: chain, counter, own wires, self-selection, and the waiting over time | `masters`, `ask`, `last`, `order`; `tries` |
 | `story/tell` | Not in this course: its person and house icons look drawn. Tell a story with `story/board` and photos, see [The look](#the-look) | |
 | `story/board` | A block diagram told from the file: `wide`, `narrow`, and `steps` with `values`, `tones`, `bits`, `tokens`. Values stay until a step changes them | |
 | `story/panels` | Any panels, written out in full on every step | `steps` with `panels` |
@@ -43,6 +46,8 @@ The owner wants everything "as real as possible", never "cartoonish" (2026-12-28
   `public/coa/boards/`, and the layout finds the picture by the drawing itself (`panels/bench.ts`). Names, values and what is lit are written over it, so they stay sharp,
   live and tappable. A drawing without a picture, or a changed one, is shown as a drawn dark board until the script runs again:
   `node --experimental-strip-types scripts/coa/boards.mjs --python <blender's python>` (`--check` says what is missing). The joining thread runs it; a chapter thread need not.
+- **Every figure lies on one dark desk**, in light mode too (class `cu-desk`, end of `computer.css`; `Desk` in `network/NetStage.tsx`). Small pictures are drawn up to 1.4
+  times larger to fill it. So text in a figure is always light on dark: take colours from the tokens, never from the page.
 - **Hidden parts** (`hide`) get a picture for each stage, so a part really appears on the board. Few stages, few pictures.
 - **Not hardware? `plain: true`** in the wide and the narrow drawing (lines of code, a kitchen, clerks): quiet boxes on the page.
 - **Everyday stories show real things.** A part with `"shape": "photo", "photo": "counter-1"` in a plain drawing is a picture from `public/coa/things/` (4 wide, 3 high;
