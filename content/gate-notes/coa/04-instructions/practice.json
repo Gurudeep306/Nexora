@@ -1,0 +1,248 @@
+[
+ {
+  "id": "nx-coa-04-01-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "A company brings out a new version of its processor. Which of these changes can force users to compile their old programs again?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The data cache grows from 32 KB to 64 KB."
+   },
+   {
+    "l": "B",
+    "t": "The number of general registers falls from 32 to 16."
+   },
+   {
+    "l": "C",
+    "t": "The pipeline gets 12 stages instead of 5."
+   },
+   {
+    "l": "D",
+    "t": "The opcodes of `AND` and `OR` are exchanged."
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A program holds opcodes and register numbers. It holds nothing about caches or clocks.",
+   "B takes away registers that old programs may name. D gives old bits a new meaning.",
+   "A and C change the time only."
+  ],
+  "concept": "Only what a compiled program names or relies on belongs to the promise.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "A larger cache brings the same words, only sooner. No instruction names it."
+   },
+   {
+    "answer": "C",
+    "why": "More pipeline stages change how instructions are carried out, not what they do."
+   }
+  ],
+  "blocks": [
+   "fig-promise",
+   "trick-twin"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-01-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Machines P and Q have the **same** instruction set architecture. P has one level of cache, Q has three. A program was compiled on P. Which statement is right?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It must be compiled again for Q."
+   },
+   {
+    "l": "B",
+    "t": "It runs on Q but may give another result."
+   },
+   {
+    "l": "C",
+    "t": "It runs on Q with the same result, and may need another time."
+   },
+   {
+    "l": "D",
+    "t": "It runs on Q with the same result in exactly the same time."
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Same ISA: every bit of the program means the same on Q.",
+   "Different organisation: the time can differ.",
+   "So it gives the same result without compiling, and may need another time."
+  ],
+  "concept": "The same ISA promises the same results, not the same time.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Compiling again is only needed when the ISA changes. Cache levels are not in it."
+   },
+   {
+    "answer": "D",
+    "why": "The ISA promises nothing about time."
+   }
+  ],
+  "blocks": [
+   "fig-promise",
+   "ex-clock"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-01-q03",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these are typical of a RISC processor?",
+  "options": [
+   {
+    "l": "A",
+    "t": "All instructions have the same length."
+   },
+   {
+    "l": "B",
+    "t": "One instruction copies a string of any length."
+   },
+   {
+    "l": "C",
+    "t": "Only load and store instructions access memory."
+   },
+   {
+    "l": "D",
+    "t": "`ADD` may have one operand in memory."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "Simple to decode: one length (A). Simple to carry out: only LOAD and STORE use memory (C).",
+   "A string copy in one instruction does a lot at once: CISC (B).",
+   "Operands in memory for ADD: CISC (D)."
+  ],
+  "concept": "RISC keeps every single instruction simple.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "One instruction that copies a whole string is many steps in one. That is what CISC does."
+   },
+   {
+    "answer": "D",
+    "why": "If ADD may read memory, the machine is not a load-store machine."
+   }
+  ],
+  "blocks": [
+   "fig-risc",
+   "trick-simple"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-01-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "X and Y stand in memory. A program computes **five** different results from X and Y and stores each of them in memory. Machine C uses instructions that read both operands from memory and write the result to memory. Machine R is a load-store machine with enough registers. How many **data** trips to memory does R save?",
+  "answer": 8,
+  "solution": [
+   "C: every result needs 2 reads and 1 write, $5 \\times 3 = 15$.",
+   "R: X and Y are loaded once, five results are stored, $2 + 5 = 7$.",
+   "$15 - 7 = 8$."
+  ],
+  "concept": "Values that are used again stay in registers.",
+  "common_wrong": [
+   {
+    "answer": 0,
+    "why": "That would hold if R loaded X and Y again for every result."
+   },
+   {
+    "answer": 10,
+    "why": "That forgets that R has to load X and Y once: 2 trips."
+   }
+  ],
+  "blocks": [
+   "fig-risc",
+   "ex-cups"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-01-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A load-store machine writes the **destination first**. X, Y and Z are in memory. Which sequence computes `Z = X − Y`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`SUB R0, X, Y` ; `STORE Z, R0`"
+   },
+   {
+    "l": "B",
+    "t": "`LOAD R0, X` ; `LOAD R1, Y` ; `SUB R2, R0, R1` ; `STORE Z, R2`"
+   },
+   {
+    "l": "C",
+    "t": "`LOAD R0, X` ; `SUB R1, R0, Y` ; `STORE Z, R1`"
+   },
+   {
+    "l": "D",
+    "t": "`LOAD R0, Y` ; `LOAD R1, X` ; `SUB R2, R0, R1` ; `STORE Z, R2`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "A names X and Y in SUB: not allowed. C names Y in SUB: not allowed.",
+   "D is legal, but it computes R0 − R1 with Y in R0, so Y − X.",
+   "B loads both, subtracts Y from X and stores."
+  ],
+  "concept": "First look for memory in the arithmetic, then check the order.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "Every line is legal, but the order of the operands is wrong. It computes Y − X."
+   },
+   {
+    "answer": "C",
+    "why": "`SUB R1, R0, Y` reads Y from memory."
+   }
+  ],
+  "blocks": [
+   "fig-loadstore",
+   "trick-letters"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-01-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A, B, C, D and Z are in memory. A load-store machine has enough registers and instructions for `+`, `−` and `*` on registers. No value is loaded twice. How many instructions does `Z = (A + B) * (A − C) + D * B` need?",
+  "answer": 10,
+  "solution": [
+   "Different variables that are read: A, B, C, D, so 4 LOADs.",
+   "Operators: `+`, `−`, `*`, `*`, `+`, so 5.",
+   "One STORE: $4 + 5 + 1 = 10$."
+  ],
+  "concept": "One LOAD for each different variable, one instruction for each operator, one STORE.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "That loads A and B twice, once for each time they appear."
+   },
+   {
+    "answer": 9,
+    "why": "That forgets the STORE at the end."
+   }
+  ],
+  "blocks": [
+   "fig-loadstore",
+   "ex-general"
+  ],
+  "source": "nexora"
+ }
+]

@@ -3094,7 +3094,8 @@
           "reason": "Simple uniform instructions suit hard-wired control units."
         }
       ],
-      "verification": "Checked against standard RISC features such as MIPS and SPARC: about 100 instructions, 1–3 modes, 32 or more registers, and hard-wired control."
+      "verification": "Checked against standard RISC features such as MIPS and SPARC: about 100 instructions, 1–3 modes, 32 or more registers, and hard-wired control.",
+      "shortcut": "Ask of each option: does it keep one instruction simple? Fewer instructions, fewer modes, more registers so that memory is left alone, and wires that are enough for control. All four: **A, B, C, D**.\n\n- **Works when:** the word “typically” stands in the question.\n- **Fails when:** a real machine is named: some RISC machines have hundreds of instructions."
     },
     "cse-1999-a-48": {
       "approach": "With only immediate and direct modes, every memory address must be fixed in the instruction at assembly time. Any feature that needs an address computed at run time cannot be implemented.",

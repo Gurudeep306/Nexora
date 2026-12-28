@@ -298,9 +298,8 @@ fig("ex-one-left", "formats/statement", "From left to right", {"tries": ["Z = X 
 fig("ex-one-wait", "formats/statement", "A value has to wait", {"tries": ["Z = X - Y * W"], "machines": ["1"], "values": {"X": 20, "Y": 4, "W": 3}})
 
 
-if __name__ == "__main__":
+def check(write=False):
     have = {os.path.basename(f)[:-5] for f in glob.glob(os.path.join(DIR, "coa-04-*.json"))}
-    write = "--write" in sys.argv
     for name, spec in FIGS.items():
         path, text = os.path.join(DIR, f"{name}.json"), json.dumps(spec, ensure_ascii=False, indent=1) + "\n"
         if write:
@@ -310,3 +309,7 @@ if __name__ == "__main__":
             assert name in have and open(path, encoding="utf-8").read() == text, f"{name}.json is not up to date: run this file with --write"
     assert write or not have - set(FIGS), f"no longer written here: {sorted(have - set(FIGS))}"
     print(f"{len(FIGS)} figure files of chapter 4")
+
+
+if __name__ == "__main__":
+    check("--write" in sys.argv)

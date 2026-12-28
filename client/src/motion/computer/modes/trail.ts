@@ -46,7 +46,8 @@ type Wire = (typeof WIRES)[number]
 
 function drawing(regs: string[], mem: { a: number; name?: string }[], narrow: boolean): Drawing {
   const row = 3.05
-  const rh = regs.length * row + 2.9
+  // Tall enough for every wire that leaves the registers.
+  const rh = Math.max(regs.length * row + 2.9, narrow ? 12.5 : 18.2)
   const mh = mem.length * row + 2.9
   const my = narrow ? 30.5 : 0.2
   const box = (id: string, name: string, at: BoardPart['at'], hue?: BoardPart['hue']): BoardPart => ({ id, shape: 'box', name, at, hue })
@@ -57,7 +58,7 @@ function drawing(regs: string[], mem: { a: number; name?: string }[], narrow: bo
     box('f2', 'number', narrow ? [15.4, 2.5, 7.4, 4] : [17.8, 2.5, 8.6, 4]),
     { id: 'regs', shape: 'group', name: 'Registers', hue: HUE.regs, at: [0.2, 9, narrow ? 10.8 : 14, rh] },
     ...regs.map((r, i): BoardPart => ({ id: `r${r}`, shape: 'reg', name: r, hue: 'register', at: [narrow ? 0.7 : 1, 11.4 + i * row, narrow ? 9.8 : 12.4, 2.75] })),
-    { id: 'inc', shape: 'reg', name: 'step', hue: 'alu', at: narrow ? [1, 27, 8, 2.8] : [2.6, 27, 9, 2.8] },
+    { id: 'inc', shape: 'reg', name: 'step', hue: 'alu', at: narrow ? [1, 27, 8, 2.8] : [2.6, 29.7, 9, 2.8] },
     { id: 'add', shape: 'alu', name: '+', hue: 'alu', dir: narrow ? 'down' : 'right', at: narrow ? [13, 12.5, 9.4, 5] : [22, 11.5, 6, 9] },
     box('ea', 'address', narrow ? [12.6, 21.6, 10.4, 4] : [33, 14, 11, 4], 'register'),
     { id: 'memory', shape: 'group', name: 'Memory', hue: HUE.memory, at: narrow ? [8.6, my, 14.8, mh] : [49, my, 14.8, Math.max(mh, 27)] },
@@ -76,8 +77,8 @@ function drawing(regs: string[], mem: { a: number; name?: string }[], narrow: bo
     'mem-ea': [[49, 20], [38.5, 20], [38.5, 18]],
     'f-op': [[26.4, 4.5], [46.6, 4.5], [46.6, 24], [44, 24]],
     'r-op': [[14.2, 25], [33, 25]],
-    'r-inc': [[4.6, 9 + rh], [4.6, 27]],
-    'inc-r': [[9.6, 27], [9.6, 9 + rh]],
+    'r-inc': [[4.6, 9 + rh], [4.6, 29.7]],
+    'inc-r': [[9.6, 29.7], [9.6, 9 + rh]],
     'f-r': [[12, 6.5], [12, 9]],
   }
   const tall: Record<Wire, [number, number][]> = {
@@ -98,7 +99,7 @@ function drawing(regs: string[], mem: { a: number; name?: string }[], narrow: bo
   }
   const pts = narrow ? tall : wide
   const wires = WIRES.map((id) => ({ id, pts: pts[id], arrow: 'end' as const, bus: ['ea-mem', 'mem-op', 'mem-ea'].includes(id) }))
-  return narrow ? { cols: 23.6, rows: my + Math.max(mh, 10.4) + 0.2, parts, wires } : { cols: 64, rows: Math.max(mh, 30) + 0.4, parts, wires }
+  return narrow ? { cols: 23.6, rows: my + Math.max(mh, 10.4) + 0.2, parts, wires } : { cols: 64, rows: Math.max(mh, 32.6) + 0.2, parts, wires }
 }
 
 export function trail(d: Data, k: Case): NetLesson {

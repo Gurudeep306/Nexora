@@ -1797,7 +1797,7 @@
           "reason": "Two LOADs, a register–register ADD and a STORE: the only sequence that respects the load-store rule and computes Z = X + Y."
         }
       ],
-      "shortcut": "In a load-store ISA every ADD must look like `ADD Rd, Rs, Rt`. Only (D) has such an ADD.",
+      "shortcut": "Cross out every option whose `ADD` names X, Y or Z. That removes A, B and C at once. **D** is left: two LOADs, ADD on registers, one STORE.\n\n- **Works when:** the question names a load-store machine.\n- **Fails when:** arithmetic may read memory: then C would be legal too.",
       "pitfalls": [
         "Picking the shortest sequence (A) — that is a memory-memory architecture.",
         "Thinking one LOAD is enough (B): Y and Z are still memory operands of ADD."
