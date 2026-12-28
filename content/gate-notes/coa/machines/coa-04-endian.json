@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "modes/endian",
+ "title": "One word, two orders",
+ "hint": "Change the order, then type a number that reads the same from both ends.",
+ "wide": true,
+ "data": {
+  "value": "12AB34CD",
+  "bytes": 4,
+  "order": "big",
+  "start": 100
+ }
+}

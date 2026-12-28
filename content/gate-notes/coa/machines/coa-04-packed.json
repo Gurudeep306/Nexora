@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "formats/packed",
+ "title": "34 bits do not end at an address",
+ "hint": "Try 32 and 33 bits, then let each one begin at a word.",
+ "wide": true,
+ "data": {
+  "bits": 34,
+  "count": 100,
+  "unit": 8
+ }
+}

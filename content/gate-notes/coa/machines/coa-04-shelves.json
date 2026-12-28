@@ -1,0 +1,240 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "Five ways to say where the book is",
+ "hint": "The same number 500 means something else each time.",
+ "data": {
+  "steps": [
+   {
+    "title": "“Here, take this one”",
+    "why": "The librarian has the book in the hand and gives it to you with the slip. You do not walk at all.",
+    "panels": [
+     {
+      "id": "s",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "500",
+        "v": "note: go to 503"
+       },
+       {
+        "addr": "501",
+        "v": "a map"
+       },
+       {
+        "addr": "502",
+        "v": "a novel"
+       },
+       {
+        "addr": "503",
+        "v": "an atlas"
+       }
+      ],
+      "title": "The shelves"
+     },
+     {
+      "id": "w",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "slip",
+        "v": "the book itself",
+        "tone": "now"
+       }
+      ],
+      "title": "What the slip says",
+      "beside": true
+     }
+    ],
+    "result": "No walk"
+   },
+   {
+    "title": "“Shelf 500”",
+    "why": "The slip carries the number of a shelf. You walk there once and take what stands on it.",
+    "panels": [
+     {
+      "id": "s",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "500",
+        "v": "note: go to 503",
+        "tone": "now"
+       },
+       {
+        "addr": "501",
+        "v": "a map"
+       },
+       {
+        "addr": "502",
+        "v": "a novel"
+       },
+       {
+        "addr": "503",
+        "v": "an atlas"
+       }
+      ],
+      "title": "The shelves"
+     },
+     {
+      "id": "w",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "slip",
+        "v": "shelf 500",
+        "tone": "seen"
+       }
+      ],
+      "title": "What the slip says",
+      "beside": true
+     }
+    ],
+    "result": "One walk"
+   },
+   {
+    "title": "“Look at the note on shelf 500”",
+    "why": "On 500 there is no book, only a note with another number. You walk on to 503. The note can be changed every day; your slip stays the same.",
+    "panels": [
+     {
+      "id": "s",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "500",
+        "v": "note: go to 503",
+        "tone": "seen"
+       },
+       {
+        "addr": "501",
+        "v": "a map"
+       },
+       {
+        "addr": "502",
+        "v": "a novel"
+       },
+       {
+        "addr": "503",
+        "v": "an atlas",
+        "tone": "now"
+       }
+      ],
+      "title": "The shelves"
+     },
+     {
+      "id": "w",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "slip",
+        "v": "note on shelf 500",
+        "tone": "seen"
+       }
+      ],
+      "title": "What the slip says",
+      "beside": true
+     }
+    ],
+    "result": "Two walks"
+   },
+   {
+    "title": "“Ask Ravi, he knows the shelf”",
+    "why": "Ravi stands beside you and remembers a shelf number, 501 today. You ask him first, which costs no walk, and then go once.",
+    "panels": [
+     {
+      "id": "s",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "500",
+        "v": "note: go to 503"
+       },
+       {
+        "addr": "501",
+        "v": "a map",
+        "tone": "now"
+       },
+       {
+        "addr": "502",
+        "v": "a novel"
+       },
+       {
+        "addr": "503",
+        "v": "an atlas"
+       }
+      ],
+      "title": "The shelves"
+     },
+     {
+      "id": "w",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "slip",
+        "v": "ask Ravi",
+        "tone": "seen"
+       },
+       {
+        "addr": "Ravi",
+        "v": "501",
+        "tone": "seen"
+       }
+      ],
+      "title": "What the slip says",
+      "beside": true
+     }
+    ],
+    "result": "One walk"
+   },
+   {
+    "title": "“Two shelves after Ravi’s”",
+    "why": "Ravi knows where the row begins, the slip says how far to go on. 500 and 2 are added in your head. That is no walk either.",
+    "panels": [
+     {
+      "id": "s",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "500",
+        "v": "note: go to 503"
+       },
+       {
+        "addr": "501",
+        "v": "a map"
+       },
+       {
+        "addr": "502",
+        "v": "a novel",
+        "tone": "now"
+       },
+       {
+        "addr": "503",
+        "v": "an atlas"
+       }
+      ],
+      "title": "The shelves"
+     },
+     {
+      "id": "w",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "slip",
+        "v": "2 after Ravi’s",
+        "tone": "seen"
+       },
+       {
+        "addr": "Ravi",
+        "v": "500",
+        "tone": "seen"
+       }
+      ],
+      "title": "What the slip says",
+      "beside": true
+     }
+    ],
+    "result": "One walk"
+   }
+  ]
+ }
+}

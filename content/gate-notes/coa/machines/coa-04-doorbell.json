@@ -1,0 +1,204 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "Cooking, a phone call, the doorbell",
+ "hint": "The last note written is the first one needed.",
+ "data": {
+  "steps": [
+   {
+    "title": "You cook from a recipe",
+    "why": "You are at line 7. As long as nobody disturbs you, your finger on the line is all you need to remember.",
+    "panels": [
+     {
+      "id": "n",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "3",
+        "v": ""
+       },
+       {
+        "addr": "2",
+        "v": ""
+       },
+       {
+        "addr": "1",
+        "v": ""
+       }
+      ],
+      "title": "Notes, the newest on top"
+     },
+     {
+      "id": "d",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "now",
+        "v": "recipe, line 7",
+        "tone": "now"
+       }
+      ],
+      "title": "What you are doing",
+      "beside": true
+     }
+    ]
+   },
+   {
+    "title": "The phone rings",
+    "why": "Before you go you write “recipe, line 8” on a note: the line where you will go on, not the one you have just done.",
+    "panels": [
+     {
+      "id": "n",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "3",
+        "v": ""
+       },
+       {
+        "addr": "2",
+        "v": ""
+       },
+       {
+        "addr": "1",
+        "v": "recipe, line 8",
+        "tone": "now"
+       }
+      ],
+      "title": "Notes, the newest on top"
+     },
+     {
+      "id": "d",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "now",
+        "v": "on the phone",
+        "tone": "now"
+       }
+      ],
+      "title": "What you are doing",
+      "beside": true
+     }
+    ]
+   },
+   {
+    "title": "In the middle of the call, the doorbell",
+    "why": "One more note, on top of the first: “phone, Asha waits”. The first note is still there, under it.",
+    "panels": [
+     {
+      "id": "n",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "3",
+        "v": ""
+       },
+       {
+        "addr": "2",
+        "v": "phone, Asha waits",
+        "tone": "now"
+       },
+       {
+        "addr": "1",
+        "v": "recipe, line 8"
+       }
+      ],
+      "title": "Notes, the newest on top"
+     },
+     {
+      "id": "d",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "now",
+        "v": "at the door",
+        "tone": "now"
+       }
+      ],
+      "title": "What you are doing",
+      "beside": true
+     }
+    ]
+   },
+   {
+    "title": "Back again: take the top note",
+    "why": "The door is done. The note on top says where to go: to the phone. You throw the note away, and the other one is on top now.",
+    "panels": [
+     {
+      "id": "n",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "3",
+        "v": ""
+       },
+       {
+        "addr": "2",
+        "v": ""
+       },
+       {
+        "addr": "1",
+        "v": "recipe, line 8",
+        "tone": "now"
+       }
+      ],
+      "title": "Notes, the newest on top"
+     },
+     {
+      "id": "d",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "now",
+        "v": "on the phone",
+        "tone": "now"
+       }
+      ],
+      "title": "What you are doing",
+      "beside": true
+     }
+    ]
+   },
+   {
+    "title": "And once more",
+    "why": "The call is over. The last note leads back to line 8. The notes came off in the opposite order, and nothing was mixed up.",
+    "panels": [
+     {
+      "id": "n",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "3",
+        "v": ""
+       },
+       {
+        "addr": "2",
+        "v": ""
+       },
+       {
+        "addr": "1",
+        "v": ""
+       }
+      ],
+      "title": "Notes, the newest on top"
+     },
+     {
+      "id": "d",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "now",
+        "v": "recipe, line 8",
+        "tone": "now"
+       }
+      ],
+      "title": "What you are doing",
+      "beside": true
+     }
+    ],
+    "result": "Last in, first out"
+   }
+  ]
+ }
+}

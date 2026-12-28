@@ -1,0 +1,24 @@
+{
+ "kind": "computer",
+ "view": "modes/stack",
+ "title": "Four operations",
+ "data": {
+  "sp": 100,
+  "order": {
+   "grows": "down",
+   "sp": "top"
+  },
+  "orders": false,
+  "tries": [
+   {
+    "name": "The question",
+    "lines": [
+     "PUSH 5",
+     "PUSH 8",
+     "POP",
+     "PUSH 2"
+    ]
+   }
+  ]
+ }
+}

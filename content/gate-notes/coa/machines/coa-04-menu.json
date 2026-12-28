@@ -1,0 +1,235 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "Order number 2",
+ "hint": "The numbers are the promise. The kitchen is not.",
+ "data": {
+  "steps": [
+   {
+    "title": "The canteen has a list with numbers",
+    "why": "You have a note in your pocket: “2, 4”. At the counter you say “two” and get a dosa. You have never seen the kitchen.",
+    "panels": [
+     {
+      "id": "m",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "1",
+        "v": "tea"
+       },
+       {
+        "addr": "2",
+        "v": "dosa",
+        "tone": "now"
+       },
+       {
+        "addr": "3",
+        "v": "idli"
+       },
+       {
+        "addr": "4",
+        "v": "coffee"
+       }
+      ],
+      "title": "The list on the wall"
+     },
+     {
+      "id": "k",
+      "kind": "table",
+      "cols": [
+       "Behind the counter",
+       ""
+      ],
+      "rows": [
+       {
+        "id": "h",
+        "cells": [
+         "the kitchen",
+         "one cook, one stove"
+        ]
+       },
+       {
+        "id": "t",
+        "cells": [
+         "time for a dosa",
+         "6 minutes"
+        ]
+       }
+      ],
+      "beside": true
+     }
+    ]
+   },
+   {
+    "title": "The kitchen is rebuilt",
+    "why": "Three cooks now, and a bigger stove. The list on the wall is the same. Your old note still works, and the dosa comes sooner.",
+    "panels": [
+     {
+      "id": "m",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "1",
+        "v": "tea"
+       },
+       {
+        "addr": "2",
+        "v": "dosa",
+        "tone": "now"
+       },
+       {
+        "addr": "3",
+        "v": "idli"
+       },
+       {
+        "addr": "4",
+        "v": "coffee"
+       }
+      ],
+      "title": "The list on the wall"
+     },
+     {
+      "id": "k",
+      "kind": "table",
+      "cols": [
+       "Behind the counter",
+       ""
+      ],
+      "rows": [
+       {
+        "id": "h",
+        "cells": [
+         "the kitchen",
+         "three cooks, big stove"
+        ]
+       },
+       {
+        "id": "t",
+        "cells": [
+         "time for a dosa",
+         "2 minutes"
+        ]
+       }
+      ],
+      "beside": true
+     }
+    ],
+    "result": "The same note, only faster"
+   },
+   {
+    "title": "Another canteen has another list",
+    "why": "The same note “2, 4” brings you a vada and a tea here. Nothing is broken: the numbers simply mean something else.",
+    "panels": [
+     {
+      "id": "m",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "1",
+        "v": "coffee"
+       },
+       {
+        "addr": "2",
+        "v": "vada",
+        "tone": "now"
+       },
+       {
+        "addr": "3",
+        "v": "poori"
+       },
+       {
+        "addr": "4",
+        "v": "tea"
+       }
+      ],
+      "title": "The list on the wall"
+     },
+     {
+      "id": "k",
+      "kind": "table",
+      "cols": [
+       "Behind the counter",
+       ""
+      ],
+      "rows": [
+       {
+        "id": "h",
+        "cells": [
+         "the kitchen",
+         "three cooks, big stove"
+        ]
+       },
+       {
+        "id": "t",
+        "cells": [
+         "time for a dosa",
+         "2 minutes"
+        ]
+       }
+      ],
+      "beside": true
+     }
+    ],
+    "result": "The note no longer fits"
+   },
+   {
+    "title": "So there are two kinds of change",
+    "why": "Change the kitchen, and nobody outside has to know. Change the list, and every note in every pocket is wrong. A program is such a note.",
+    "panels": [
+     {
+      "id": "m",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "1",
+        "v": "tea",
+        "tone": "seen"
+       },
+       {
+        "addr": "2",
+        "v": "dosa",
+        "tone": "seen"
+       },
+       {
+        "addr": "3",
+        "v": "idli",
+        "tone": "seen"
+       },
+       {
+        "addr": "4",
+        "v": "coffee",
+        "tone": "seen"
+       }
+      ],
+      "title": "The list: a promise"
+     },
+     {
+      "id": "k",
+      "kind": "table",
+      "cols": [
+       "Behind the counter",
+       ""
+      ],
+      "rows": [
+       {
+        "id": "h",
+        "cells": [
+         "the kitchen",
+         "may change any day"
+        ]
+       },
+       {
+        "id": "t",
+        "cells": [
+         "time for a dosa",
+         "may change"
+        ]
+       }
+      ],
+      "beside": true
+     }
+    ]
+   }
+  ]
+ }
+}

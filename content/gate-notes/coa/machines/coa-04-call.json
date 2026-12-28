@@ -1,0 +1,47 @@
+{
+ "kind": "computer",
+ "view": "modes/call",
+ "title": "The way back lies on the stack",
+ "hint": "Let one routine call another, and watch which address comes off first.",
+ "wide": true,
+ "data": {
+  "start": {
+   "pc": 2000,
+   "sp": 4000
+  },
+  "order": {
+   "grows": "down",
+   "sp": "top"
+  },
+  "call": 4,
+  "pc": 4,
+  "psw": 4,
+  "body": 8,
+  "choose": true,
+  "tries": [
+   {
+    "name": "one call and back",
+    "todo": [
+     "2600",
+     "ret"
+    ]
+   },
+   {
+    "name": "a call in a call",
+    "todo": [
+     "2600",
+     "3000"
+    ]
+   },
+   {
+    "name": "and both returns",
+    "todo": [
+     "2600",
+     "3000",
+     "ret",
+     "ret"
+    ]
+   }
+  ]
+ }
+}

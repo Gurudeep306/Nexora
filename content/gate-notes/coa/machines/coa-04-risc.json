@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "formats/risc",
+ "title": "One big instruction, or four small ones",
+ "hint": "Press + and compare the two rows of trips.",
+ "wide": true,
+ "data": {
+  "uses": 3,
+  "most": 5
+ }
+}

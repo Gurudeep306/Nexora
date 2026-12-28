@@ -1,0 +1,149 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "House telephones with short and long numbers",
+ "hint": "A short number that is given away can never begin a longer one.",
+ "data": {
+  "steps": [
+   {
+    "title": "One digit for the offices",
+    "why": "A hostel has ten one-digit numbers. The seven offices are called most, so they get 1 to 7. The number 0 is the way out of the house.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "Number",
+       "who",
+       "how many"
+      ],
+      "rows": [
+       {
+        "id": "a",
+        "cells": [
+         "1 to 7",
+         "offices",
+         "7"
+        ],
+        "tone": "now"
+       }
+      ]
+     }
+    ],
+    "result": "8 and 9 are still free"
+   },
+   {
+    "title": "20 rooms, but only two numbers are left",
+    "why": "8 and 9 are not enough for 20 rooms. Two digits for everybody would do it, but then each call to an office takes a digit more.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "Number",
+       "who",
+       "how many"
+      ],
+      "rows": [
+       {
+        "id": "a",
+        "cells": [
+         "1 to 7",
+         "offices",
+         "7"
+        ]
+       },
+       {
+        "id": "b",
+        "cells": [
+         "?",
+         "rooms",
+         "20"
+        ],
+        "tone": "bad"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "8 and 9 open",
+    "why": "After an 8 the telephone waits for one more digit: 80, 81, … 89. The same with 9. Each free number became ten longer ones.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "Number",
+       "who",
+       "how many"
+      ],
+      "rows": [
+       {
+        "id": "a",
+        "cells": [
+         "1 to 7",
+         "offices",
+         "7"
+        ]
+       },
+       {
+        "id": "b",
+        "cells": [
+         "80 to 99",
+         "rooms",
+         "20"
+        ],
+        "tone": "now"
+       }
+      ]
+     }
+    ],
+    "result": "2 × 10 = 20 numbers"
+   },
+   {
+    "title": "Why 70 to 79 cannot be used",
+    "why": "7 is an office. It rings as soon as the 7 is dialled, and the telephone never waits for a second digit. A number that is taken stays closed.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "Number",
+       "who",
+       "how many"
+      ],
+      "rows": [
+       {
+        "id": "a",
+        "cells": [
+         "1 to 7",
+         "offices",
+         "7"
+        ]
+       },
+       {
+        "id": "b",
+        "cells": [
+         "80 to 99",
+         "rooms",
+         "20"
+        ]
+       },
+       {
+        "id": "c",
+        "cells": [
+         "70 to 79",
+         "nobody",
+         "0"
+        ],
+        "tone": "bad"
+       }
+      ]
+     }
+    ],
+    "result": "Taken numbers do not open"
+   }
+  ]
+ }
+}

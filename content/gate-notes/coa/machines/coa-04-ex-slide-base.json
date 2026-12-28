@@ -1,0 +1,14 @@
+{
+ "kind": "computer",
+ "view": "modes/slide",
+ "title": "One register is corrected",
+ "data": {
+  "start": 100,
+  "length": 60,
+  "at": 8,
+  "target": 40,
+  "by": 80,
+  "most": 80,
+  "how": "base"
+ }
+}
