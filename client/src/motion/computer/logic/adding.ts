@@ -20,7 +20,7 @@ export function columns(a: string, b: string, base = 2): Column[] {
 const WORD = ['no 1', 'one 1', 'two 1s', 'three 1s']
 
 export const paper = view<{ base: 2 | 10; tries: string[] }>({
-  controls: (d) => [{ kind: 'text', key: 'sum', label: d.base === 2 ? 'Add two binary numbers' : 'Add two numbers', tries: d.tries, max: 19 }],
+  controls: (d) => [{ kind: 'text', key: 'sum', label: 'Your own sum', tries: d.tries, max: 19 }],
   make: (d, input) => {
     const m = /^\s*(\d{1,8})\s*\+\s*(\d{1,8})\s*$/.exec(input.sum)
     if (!m) throw new Error('Write two numbers with a plus between them, up to 8 digits each.')
@@ -118,7 +118,7 @@ export function settling(a: string, b: string): number[][] {
 }
 
 export const settle = view<{ tries: string[]; ns: number }>({
-  controls: (d) => [{ kind: 'text', key: 'sum', label: 'Add two binary numbers', tries: d.tries, max: 15 }],
+  controls: (d) => [{ kind: 'text', key: 'sum', label: 'Your own sum', tries: d.tries, max: 15 }],
   problems: (d) => (d.ns > 0 ? [] : ['ns is the time of one adder']),
   make: (d, input) => {
     const m = /^\s*([01]{2,6})\s*\+\s*([01]{2,6})\s*$/.exec(input.sum)

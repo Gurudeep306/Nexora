@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "logic/latch",
+ "title": "Both wires at once",
+ "wide": true,
+ "rest": "last",
+ "hint": "Let go of one wire. Which one decides?",
+ "data": {
+  "start": "1:11"
+ }
+}

@@ -6,6 +6,7 @@
 import { view, type View, type Views } from '../../compiler/view.ts'
 import { computer, type BoardPanel, type BoardPart, type Drawing, type Tone } from '../picture.ts'
 import { paper, ripple, settle } from '../logic/adding.ts'
+import { doors, edges, latch, loop, register, swap, words } from '../logic/keeping.ts'
 import { names, switches } from '../logic/numbers.ts'
 import { ways } from '../logic/ways.ts'
 
@@ -185,4 +186,18 @@ export const views: Views = {
   ripple,
   /** The same row, looked at while the carry is still on its way. */
   settle,
+  /** Two NOTs in a ring: a bit that holds itself. */
+  loop,
+  /** Set and reset: two NORs that feed each other, or the same as a closed box. */
+  latch,
+  /** Two latches one behind the other: a flip-flop from the inside. */
+  doors,
+  /** D, a latch and a flip-flop under the clock. */
+  edges,
+  /** Four cells with one load wire and one clock. */
+  register,
+  /** The same register over several cycles. */
+  words,
+  /** Two registers that exchange their words at one edge. */
+  swap,
 }

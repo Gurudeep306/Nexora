@@ -633,5 +633,184 @@
    "ex-long"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-04-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A latch from two NOR gates gets these pairs (set, reset), one after the other: (1, 0), (0, 0), (0, 1), (0, 0), (0, 0), (1, 0), (0, 0). After how many of the 7 pairs is Q = 1?",
+  "answer": 4,
+  "solution": [
+   "(1, 0) sets: 1. (0, 0) keeps: 1.",
+   "(0, 1) resets: 0. Twice (0, 0) keeps: 0, 0.",
+   "(1, 0) sets: 1, and (0, 0) keeps: 1. Together 4 times."
+  ],
+  "concept": "At (0, 0) copy the value before.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "Only the pairs with set = 1 were counted. The bit also stays when set is 0 again."
+   },
+   {
+    "answer": 5,
+    "why": "After the reset the two pairs (0, 0) keep the 0."
+   }
+  ],
+  "blocks": [
+   "fig-latch",
+   "trick-last"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-04-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Two **NAND** gates are crossed: one takes X and the output of the other, the other takes Y and the output of the first. For which pair (X, Y) does the circuit simply **keep** its bit?",
+  "options": [
+   {
+    "l": "A",
+    "t": "(0, 0)"
+   },
+   {
+    "l": "B",
+    "t": "(0, 1)"
+   },
+   {
+    "l": "C",
+    "t": "(1, 0)"
+   },
+   {
+    "l": "D",
+    "t": "(1, 1)"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "A NAND with one input at 1 is a NOT for the other input.",
+   "So with X = Y = 1 the circuit is a ring of two NOT gates, and it keeps its bit.",
+   "A 0 forces its gate to 1. With NAND the push is a 0."
+  ],
+  "concept": "Which input value makes the gate a simple NOT? For NOR it is 0, for NAND it is 1.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That is the answer for NOR. For NAND (0, 0) forces both outputs to 1: the forbidden case."
+   }
+  ],
+  "blocks": [
+   "fig-latch",
+   "ex-both"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-04-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A flip-flop takes D at the rising edges, which come at 10, 20, 30, 40 and 50 ns. D is 1 from 4 to 12 ns, from 14 to 19 ns and from 27 to 43 ns, and 0 otherwise. For how many ns between 10 and 60 ns is Q = 1?",
+  "answer": 30,
+  "solution": [
+   "D at the edges: at 10 it is 1, at 20 it is 0, at 30 and at 40 it is 1, at 50 it is 0.",
+   "So Q is 1 from 10 to 20 and from 30 to 50 ns.",
+   "$10 + 20 = 30$ ns."
+  ],
+  "concept": "Read D only at the five edges.",
+  "common_wrong": [
+   {
+    "answer": 23,
+    "why": "That is roughly how long D itself is 1. Q keeps each value for a whole cycle."
+   },
+   {
+    "answer": 40,
+    "why": "The time from 14 to 19 ns lies between two edges and is never seen."
+   }
+  ],
+  "blocks": [
+   "trick-edges",
+   "ex-edges"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-04-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In two flip-flops “not Q” is led back to D. The first gets a clock of 800 MHz. The second gets the Q of the first as its clock. With how many MHz does the Q of the second go up and down?",
+  "answer": 200,
+  "solution": [
+   "The first Q changes at each rising edge, so it needs two cycles for one of its own: 400 MHz.",
+   "The second does the same with 400 MHz: 200 MHz."
+  ],
+  "concept": "Each of them halves the frequency.",
+  "common_wrong": [
+   {
+    "answer": 400,
+    "why": "That is the first flip-flop. The second halves once more."
+   },
+   {
+    "answer": 1600,
+    "why": "Q cannot be faster than the clock that moves it."
+   }
+  ],
+  "blocks": [
+   "ex-toggle"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-04-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A register holds 12. At the next four edges 7, 20, 33 and 4 stand on D, and load is 0, 1, 0, 0. What does the register hold after the fourth edge?",
+  "answer": 20,
+  "solution": [
+   "The last edge with load = 1 is the second one.",
+   "There 20 stands on D. After that the register does not listen any more."
+  ],
+  "concept": "Go back to the last load = 1.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "4 stands on D at the last edge, but load is 0 there."
+   },
+   {
+    "answer": 12,
+    "why": "At the second edge the register does listen."
+   }
+  ],
+  "blocks": [
+   "trick-load",
+   "ex-words"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-04-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A register of 4 bits holds 14. Its output goes into an adder that adds 1, and the four sum bits go back to its input D. load is always 1. What does the register hold after 5 edges, in decimal?",
+  "answer": 3,
+  "solution": [
+   "At each edge the word becomes one larger: 15 after the first edge.",
+   "15 + 1 = 16 does not fit in 4 bits. The carry is lost, and 0 is left.",
+   "After 5 edges: 15, 0, 1, 2, 3."
+  ],
+  "concept": "Count on from 14, and from 15 go to 0.",
+  "common_wrong": [
+   {
+    "answer": 19,
+    "why": "19 needs five bits. The register has only four."
+   },
+   {
+    "answer": 4,
+    "why": "After 15 comes 0, not 1."
+   }
+  ],
+  "blocks": [
+   "trick-load",
+   "fig-register"
+  ],
+  "source": "nexora"
  }
 ]
