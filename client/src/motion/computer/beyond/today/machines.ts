@@ -6,12 +6,12 @@ export const MACHINE_PHOTOS: Record<MachineId, Photo> = {
   watch: {
     title: 'A watch, opened', src: '/coa/today/watch.webp', size: [1440, 1080],
     alt: 'A smart watch with its screen lifted off. In the metal case lie a battery and a small sealed module.',
-    says: 'The smallest computer in this lesson. Tap a part. Nearly all of the room goes to the battery.',
+    says: 'The smallest computer in this lesson. Tap a part. Most of the room goes to the battery.',
     parts: [
-      { name: 'Whole computer', x: 73, y: 40, r: 11, side: 'right', says: 'Processor, main memory, storage and radio, cast together into one block. There is no room for a main board.' },
+      { name: 'Whole computer', x: 73, y: 40, r: 11, side: 'top', says: 'Processor, main memory, storage and radio, cast together into one block. There is no room for a main board.' },
       { name: 'Battery', x: 60, y: 47, r: 13, side: 'bottom', says: 'It holds about 1.2 watt-hours. That must last a day, so the watch may use less than a tenth of a watt on average.' },
       { name: 'Screen', x: 24, y: 58, r: 21, side: 'bottom', says: 'Every pixel is a lamp of its own. Black pixels are off, and that is why watch faces are black.' },
-      { name: 'Crown', x: 79.5, y: 29, r: 6, side: 'right', says: 'A small sensor sees it turn. For the computer it is just one more input.' },
+      { name: 'Crown', x: 79.5, y: 29, r: 6, side: 'top', says: 'A small sensor sees it turn. For the computer it is just one more input.' },
     ],
   },
   phone: {

@@ -15,7 +15,7 @@ const PAGES: Record<Shows, ReactNode> = {
   desktop: null,
 }
 const NAMES: Record<Stage['scene'], { names: Record<string, string>; pins?: Record<string, [number, number]> }> = {
-  board: { names: { power: 'Voltages', firmware: 'Firmware', package: 'Processor', ssd: 'Flash storage' }, pins: { power: [0.2, -1.8], firmware: [0, 1.6], package: [0, 0.75], ssd: [0.3, -0.9] } },
+  board: { names: { power: 'Voltages', firmware: 'Firmware', package: 'Processor', ssd: 'Flash storage' }, pins: { power: [-0.7, -1.8], firmware: [0, 1.6], package: [0, 0.75], ssd: [0.3, -0.9] } },
   package: { names: { chip: 'Processor', ram1: 'Main memory' }, pins: { chip: [0, 1.25], ram1: [0, -0.7] } },
   whole: { names: { core: 'Core 1', l2: 'Cache', gpu: 'GPU', small: 'Small cores' }, pins: { core: [0, -0.6], l2: [0, 0], gpu: [1, 0], small: [1.6, 0.85] } },
 }

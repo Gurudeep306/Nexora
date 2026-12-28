@@ -37,7 +37,7 @@ export default function KeyLab() {
         <Laptop alt="An open laptop. Its keys can be tapped." pressed={steps.at === 1 ? letter : null} onKey={press}>
           <div className="td-doc"><header>letter.txt</header>{WORDS}{there && <mark>{letter.toLowerCase()}</mark>}<i /></div>
         </Laptop>
-        <OnChip scene="whole" lit={leg?.lit} names={{ io: 'Input', small: 'Small core', core: 'Large core', slc: 'Cache for all', gpu: 'GPU', media: 'Display' }} pins={{ io: [0.5, 1.6], small: [1.6, 0.85], core: [0.9, 0.9], slc: [0, -0.3], gpu: [1, 0] }}
+        <OnChip scene="whole" lit={leg?.lit} names={{ io: 'Input', small: 'Small core', core: 'Large core', slc: 'Cache for all', gpu: 'GPU', media: 'Display' }} pins={{ io: [0.5, 1.6], small: [1.6, 0.85], core: [0.9, 0.9], slc: [0, 0.1], gpu: [1, 0] }}
           alt="The floor of the processor chip. The part that works on the letter shines." />
       </div>
       <div className="td-strip" role="group" aria-label="Time from the key to the light">

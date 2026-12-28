@@ -24,7 +24,7 @@ export default function BlocksLab() {
       <div className="lx-asks"><Pick label="You" value={app} onPick={(v) => { setApp(v); steps.restart() }} options={(Object.keys(APPS) as AppId[]).map((k) => [k, APPS[k].name] as const)} /></div>
       <OnChip scene="whole" onTap={tap} lit={now?.cores ? [] : now?.at} warm={now?.cores ? now.at : []} dark={gone}
         names={{ core: 'Large cores', small: 'Small cores', npu: 'Neural engine', slc: 'Cache for all', gpu: 'GPU', media: 'Video, display', io: 'Input', ram: 'Memory control' }}
-        pins={{ core: [0.9, 0.9], small: [1.6, 0.85], npu: [0, 0.5], slc: [0, -0.55], gpu: [1, 0], io: [0.5, 1.6], ram: [0, -0.9] }}
+        pins={{ core: [0.9, 0.9], small: [1.6, 0.85], npu: [0, 0.5], slc: [0, 0.1], gpu: [1, 1], io: [0.5, 1.6], ram: [0, -0.9], media: [-0.3, -0.3] }}
         alt="The floor of a chip from above: four large and four small cores on the left, a cache in the middle, eight GPU cores on the right, a neural engine, a video block and the inputs below." />
       <PlayBar steps={steps} last={hops.length} unit="Step" />
       <p className="lx-says" aria-live={steps.playing ? 'off' : 'polite'}>
