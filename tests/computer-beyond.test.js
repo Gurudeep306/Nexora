@@ -414,7 +414,7 @@ test("today's computer: the way of a letter fits what was measured, and the mach
 });
 
 test("today's computer: the page lies on the screen of the rendered laptop, and every key has its own place", async () => {
-  const { CORNERS, GLASS, LETTERS, PAGE, PIC, keyFace } = await import('../client/src/motion/computer/beyond/today/laptop.ts');
+  const { CORNERS, GLASS, LETTERS, PAGE, PIC, keyFace } = await import('../client/src/motion/computer/beyond/today/laptopGlass.ts');
   const m = GLASS.slice(9, -1).split(',').map(Number);
   [[0, 0], [PAGE.w, 0], [PAGE.w, PAGE.h], [0, PAGE.h]].forEach(([x, y], i) => {
     const w = m[3] * x + m[7] * y + m[15];

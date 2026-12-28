@@ -9,8 +9,8 @@
 .tl-down { fill: rgb(124 196 255 / .62); stroke: #d3ecff; stroke-width: 2; }
 .td-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: start; }
 .td-strip { display: flex; gap: 2px; height: 34px; margin-top: 12px; }
-.td-strip button { position: relative; min-width: 3px; padding: 0; overflow: hidden; border: 0; border-radius: 4px; background: var(--surface-2); color: var(--text-2); font: 500 12px/1 var(--font-ui); white-space: nowrap; cursor: pointer; }
-.td-strip button[data-done] { background: color-mix(in srgb, var(--link) 34%, var(--surface-2)); color: var(--text); }
+.td-strip button { position: relative; min-width: 3px; padding: 0; overflow: hidden; border: 0; border-radius: 4px; background: color-mix(in srgb, var(--text) 13%, transparent); color: var(--text); font: 500 12px/1 var(--font-ui); white-space: nowrap; cursor: pointer; }
+.td-strip button[data-done] { background: color-mix(in srgb, var(--link) 34%, transparent); color: var(--text); }
 .td-strip button[aria-pressed='true'] { background: var(--link); color: var(--bg); }
 .td-strip button[data-broken] { background: #d9483b; color: var(--bg); }
 .td-screen { display: flex; flex-direction: column; height: 100%; padding: 44px 56px; box-sizing: border-box; }
