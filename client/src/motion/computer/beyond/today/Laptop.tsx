@@ -1,6 +1,6 @@
 /* The rendered laptop with a live page on its screen and keys that can be pressed. */
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { GLASS, keyFace, LETTERS, NEAR, PAGE, PIC } from './laptop.ts'
+import { GLASS, keyFace, LETTERS, NEAR, PAGE, PIC } from './laptopGlass.ts'
 import './today.css'
 
 export function Laptop({ children, pressed = null, onKey, alt }: { /** What is on the screen; nothing: the desktop of the picture. */ children?: ReactNode; pressed?: string | null; onKey?: (letter: string) => void; alt: string }) {

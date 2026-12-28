@@ -5,7 +5,7 @@ import { OnChip } from '../kit/OnChip.tsx'
 import { useSteps } from '../kit/useSteps.ts'
 import { keyWay, total } from '../rules/today.ts'
 import { Laptop } from './Laptop.tsx'
-import { LETTERS } from './laptop.ts'
+import { LETTERS } from './laptopGlass.ts'
 
 const WORDS = 'the letter goes a long wa'
 
