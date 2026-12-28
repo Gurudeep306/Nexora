@@ -1,0 +1,310 @@
+{
+  "kind": "computer",
+  "view": "story/panels",
+  "title": "The rows of a music box",
+  "hint": "Each row says which tones sound at this moment.",
+  "data": {
+    "steps": [
+      {
+        "title": "The cylinder at rest",
+        "why": "Four rows of pins. A pin at a tone means: this tooth of the comb is lifted.",
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Row",
+              "C",
+              "E",
+              "G",
+              "A"
+            ],
+            "rows": [
+              {
+                "id": "r0",
+                "cells": [
+                  "1",
+                  "●",
+                  "",
+                  "●",
+                  ""
+                ]
+              },
+              {
+                "id": "r1",
+                "cells": [
+                  "2",
+                  "",
+                  "●",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "3",
+                  "●",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "id": "r3",
+                "cells": [
+                  "4",
+                  "",
+                  "●",
+                  "",
+                  "●"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Row 1: C and G",
+        "why": "Two pins stand in this row, so two tones sound together.",
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Row",
+              "C",
+              "E",
+              "G",
+              "A"
+            ],
+            "rows": [
+              {
+                "id": "r0",
+                "cells": [
+                  "1",
+                  "●",
+                  "",
+                  "●",
+                  ""
+                ],
+                "tone": "now"
+              },
+              {
+                "id": "r1",
+                "cells": [
+                  "2",
+                  "",
+                  "●",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "3",
+                  "●",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "id": "r3",
+                "cells": [
+                  "4",
+                  "",
+                  "●",
+                  "",
+                  "●"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Row 2: E",
+        "why": "The cylinder has turned a little. Only one pin here.",
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Row",
+              "C",
+              "E",
+              "G",
+              "A"
+            ],
+            "rows": [
+              {
+                "id": "r0",
+                "cells": [
+                  "1",
+                  "●",
+                  "",
+                  "●",
+                  ""
+                ]
+              },
+              {
+                "id": "r1",
+                "cells": [
+                  "2",
+                  "",
+                  "●",
+                  "",
+                  ""
+                ],
+                "tone": "now"
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "3",
+                  "●",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "id": "r3",
+                "cells": [
+                  "4",
+                  "",
+                  "●",
+                  "",
+                  "●"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Row 3: C",
+        "why": "The music box knows nothing of music. It lifts what the row says.",
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Row",
+              "C",
+              "E",
+              "G",
+              "A"
+            ],
+            "rows": [
+              {
+                "id": "r0",
+                "cells": [
+                  "1",
+                  "●",
+                  "",
+                  "●",
+                  ""
+                ]
+              },
+              {
+                "id": "r1",
+                "cells": [
+                  "2",
+                  "",
+                  "●",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "3",
+                  "●",
+                  "",
+                  "",
+                  ""
+                ],
+                "tone": "now"
+              },
+              {
+                "id": "r3",
+                "cells": [
+                  "4",
+                  "",
+                  "●",
+                  "",
+                  "●"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Row 4: E and A",
+        "why": "After the last row the first one comes again.",
+        "panels": [
+          {
+            "id": "t",
+            "kind": "table",
+            "cols": [
+              "Row",
+              "C",
+              "E",
+              "G",
+              "A"
+            ],
+            "rows": [
+              {
+                "id": "r0",
+                "cells": [
+                  "1",
+                  "●",
+                  "",
+                  "●",
+                  ""
+                ]
+              },
+              {
+                "id": "r1",
+                "cells": [
+                  "2",
+                  "",
+                  "●",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "id": "r2",
+                "cells": [
+                  "3",
+                  "●",
+                  "",
+                  "",
+                  ""
+                ]
+              },
+              {
+                "id": "r3",
+                "cells": [
+                  "4",
+                  "",
+                  "●",
+                  "",
+                  "●"
+                ],
+                "tone": "now"
+              }
+            ]
+          }
+        ],
+        "result": "A change of pins is a change of the song"
+      }
+    ]
+  }
+}
