@@ -3969,7 +3969,8 @@
           "reason": "S3 is false: an anti-dependence does not always stall."
         }
       ],
-      "verification": "Rechecked all later writes for registers read by $I_2$ (R1, R3): only $I_4$ writes R3."
+      "verification": "Rechecked all later writes for registers read by $I_2$ (R1, R3): only $I_4$ writes R3.",
+      "shortcut": "Anti-dependence is WAR. I2 reads R3, I4 writes R3: S2 is true. I2 and I5 both write R7: WAW, so S1 is false. “Always stalls” is false. Option (B).\n\n- **Works when:** you look only at the registers named in the statement.\n- **Fails when:** the machine lets instructions overtake. Then WAR needs care, but still not always a stall."
     },
     "cse-2015-3-cs-48": {
       "approach": "Evaluate the mixed int/double expression carefully, then trace the switch with fall-through for each $i$.",

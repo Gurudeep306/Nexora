@@ -4967,7 +4967,8 @@
       "pitfalls": [
         "STORE R6, X reads R6 (it writes memory, not a register)."
       ],
-      "verification": "Writes: R5 by I1, I3; R6 by I2, I4. Reads: R5 by I2, I4; R6 by I3, I5 — each read pairs with the nearest earlier write."
+      "verification": "Writes: R5 by I1, I3; R6 by I2, I4. Reads: R5 by I2, I4; R6 by I3, I5 — each read pairs with the nearest earlier write.",
+      "shortcut": "Follow R5: W1 R2 W3 R4. Follow R6: W2 R3 W4 R5. Each gives RAW 2, WAR 1, WAW 1. Together 4, 2, 2: option (C).\n\n- **Works when:** each register is treated alone.\n- **Fails when:** a register is written once only. Then it has no WAR and no WAW with itself, but perhaps a WAR with an earlier read."
     },
     "it-2006-cs-79": {
       "approach": "Draw the space–time diagram. With EX→ID forwarding a dependent instruction can enter EX in the cycle right after its producer finishes EX; MUL and DIV occupy EX for 3 cycles, and stalls in ID/IF block the instructions behind.",

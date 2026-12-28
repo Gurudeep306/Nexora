@@ -2191,7 +2191,8 @@
           "reason": "II is true."
         }
       ],
-      "verification": "Classic 5-stage MIPS: `lw r1,0(r2); add r3,r1,r4` needs a 1-cycle stall even with full forwarding, confirming I is false."
+      "verification": "Classic 5-stage MIPS: `lw r1,0(r2); add r3,r1,r4` needs a 1-cycle stall even with full forwarding, confirming I is false.",
+      "shortcut": "Look for the word “all”. I: a LOAD right before its user still stalls, so not true. III: a wrong guess still costs, so not true. II is true. NOT true are I and III: option (B).\n\n- **Works when:** the question asks for the statements that are **not** true.\n- **Fails when:** you read past the NOT."
     },
     "cse-2008-cs-37": {
       "approach": "Overlapping register windows let the caller's output registers become the callee's input registers, so parameters and locals live in registers instead of a memory stack frame.",

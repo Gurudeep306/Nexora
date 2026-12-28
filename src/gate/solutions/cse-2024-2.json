@@ -3045,7 +3045,7 @@
           "reason": "I3 writes R3 and I4 reads R3 — RAW. I4 writes R7, so there is no WAW."
         }
       ],
-      "shortcut": "Name the hazard by the *second* instruction's action followed by the first's: read-after-write (RAW), write-after-read (WAR), write-after-write (WAW). Check each option's pair in two seconds.",
+      "shortcut": "R3: W1, R2, W3, R4. So RAW 1→2 (A true), WAW 1→3 (B is wrong), WAR 2→3 (C is wrong), RAW 3→4 (D is wrong). Only (A).\n\n- **Works when:** the destination stands first in the format.\n- **Fails when:** a format puts the destination last. Then all letters turn round.",
       "pitfalls": [
         "Reversing the order of the acronym (e.g. calling I2-reads/I3-writes a RAW).",
         "Accepting (C) because a RAW exists between I2 and I3 — it is on R5, not R3."

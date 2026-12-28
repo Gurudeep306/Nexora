@@ -22,7 +22,7 @@ export function schedule(d: Work, input: Input): NetLesson {
   const c = computer('Share out the work')
   const rows = steps.flatMap((s) => Array.from({ length: s.units }, (_, i) => ({ id: `${s.kind}${s.units > 1 ? i + 1 : ''}`, name: `${s.kind}${s.units > 1 ? i + 1 : ''}` })))
   const show = (now: number, lit?: string): LanesPanel => ({
-    id: 'l', kind: 'lanes', span: end, unit: u, now: Math.max(now, end / 200), rows: rows.map((r) => ({ ...r, tone: r.id.startsWith(lit ?? '?') ? 'now' : undefined })),
+    id: 'l', kind: 'lanes', span: end, unit: u, now, rows: rows.map((r) => ({ ...r, tone: r.id.startsWith(lit ?? '?') ? 'now' : undefined })),
     bars: jobs.map((j, i) => ({ id: `j${i}`, row: j.unit, from: j.from, to: j.to, name: `X${j.id}`, short: j.id, tone: j.to <= now ? 'seen' : undefined })),
   })
   const of = (k: string) => jobs.filter((j) => j.unit.startsWith(k))

@@ -1,0 +1,17 @@
+{
+ "kind": "computer",
+ "view": "hazards/run",
+ "title": "One line in between",
+ "data": {
+  "programs": [
+   {
+    "name": "Distance 2",
+    "lines": [
+     "ADD R1, R2, R3",
+     "SUB R4, R2, R5",
+     "AND R6, R1, R7"
+    ]
+   }
+  ]
+ }
+}

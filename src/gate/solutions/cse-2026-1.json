@@ -1867,7 +1867,7 @@
           "reason": "An output dependence; writes complete in program order in the in-order pipeline, so the final value is always correct."
         }
       ],
-      "shortcut": "Only a value flowing from producer to consumer (RAW) is a hazard in the basic pipeline; RAR is never a hazard.",
+      "shortcut": "A hazard needs a **value** that is not there yet: read after write, option (B). WAR and WAW share only a name, two reads share nothing dangerous.\n\n- **Works when:** a plain in-order pipeline is meant, as the single key shows.\n- **Fails when:** the text says that instructions finish out of order. Then WAR and WAW can be hazards too.",
       "pitfalls": [
         "Choosing WAR/WAW because they are called \"hazards\" in out-of-order (Tomasulo/scoreboard) designs — the question is about a pipelined processor in general, where RAW is the data hazard.",
         "Thinking RAR needs ordering."

@@ -486,9 +486,9 @@ its own outline, [`BEYOND.md`](BEYOND.md), and starts at chapter 13.
 
 | Category | The animation | PYQs |
 |---|---|---|
-| Which dependences are there? | Arrows from the writer to the reader, one colour for each kind | `cse-2015-3-cs-47`, **`cse-2024-2-cs-21`**, **`cse-2026-1-cs-6`** |
+| Which dependences are there? | Arrows from the writer to the reader, one colour for each kind | `it-2006-cs-78`, `cse-2015-3-cs-47`, **`cse-2024-2-cs-21`**, **`cse-2026-1-cs-6`** |
 | Rename the registers | A second register with the same name: two of the three arrows vanish | `cse-2008-cs-36`, `cse-2012-cs-20` |
-| Count the stalls | Bubbles slip in until the value is written | `cse-2001-b-60-a`, `cse-2001-b-60-b`, `cse-2001-b-60-c`, `it-2006-cs-78` |
+| Count the stalls | Bubbles slip in until the value is written | `cse-2001-b-60-a`, `cse-2001-b-60-b`, `cse-2001-b-60-c` |
 
 ### coa-07-07-forwarding · Hand the value over
 
