@@ -68,8 +68,8 @@ export const coded: Views = {
     },
   }),
   /** The same work with wide and with coded words. */
-  price: view<{ steps: string[][]; groups: string[][] }>({
-    controls: () => [choice('w', 'Word', [['wide', 'a bit for each'], ['mid', 'groups'], ['one', 'one code only']], 'wide')],
+  price: view<{ steps: string[][]; groups: string[][]; /** The form it opens with. */ open?: 'mid' }>({
+    controls: (d) => [choice('w', 'Word', [['wide', 'a bit for each'], ['mid', 'groups'], ['one', 'one code only']], d.open ?? 'wide')],
     make: (d, input) => {
       const all = d.groups.flat()
       const groups = input.w === 'wide' ? all.map((x) => [x]) : input.w === 'mid' ? d.groups : [all]

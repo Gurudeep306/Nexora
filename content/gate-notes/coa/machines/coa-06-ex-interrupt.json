@@ -5,7 +5,6 @@
  "hint": "Only the last line differs. Where does the new address come from?",
  "wide": true,
  "data": {
-  "own": false,
   "regs": {
    "PC": "903",
    "SP": "41",

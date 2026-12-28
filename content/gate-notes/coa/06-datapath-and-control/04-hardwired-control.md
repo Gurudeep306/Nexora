@@ -93,10 +93,10 @@ $T_2 \cdot (I_2 + I_3)$ and $T_3 \cdot I_1$.
 :::answer
 $In = T_1 + T_2 \cdot (I_2 + I_3) + T_3 \cdot I_1$.
 :::
+::::
 
 :::machine{#fig-ex-in spec="coa-06-ex-in" depth="quick"}
 :::
-::::
 
 **Spot it:** a table with T1, T2, … and “which expression generates the control signal …”.
 

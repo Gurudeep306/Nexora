@@ -142,7 +142,7 @@ export const moves: Views = {
         const go = t.jobs.filter((_, i) => at[i].at <= k && at[i].end >= k)
         const wait = t.jobs.filter((_, i) => at[i].at === k + 1)
         const held = wait[0] && (wait[0].after ?? []).some((a) => at[t.jobs.findIndex((j) => j.id === a)].end === k)
-        c.step(`${unit[0].toUpperCase()}${unit.slice(1)} ${k}: ${go.map((j) => j.name).join(' and ')}`, t.says?.[k - 1] ?? (wait[0] ? (held ? `${wait[0].name} needs what is made here, so it comes next.` : `${wait[0].name} has to wait: the way is taken.`) : 'Nothing is left to do.'), [p(k)], k === last ? { result: `${plural(last, unit)} in all` } : {})
+        c.step(`${unit[0].toUpperCase()}${unit.slice(1)} ${k}: ${go.map((j) => j.name).join(' and ')}`, t.says?.[k - 1] ?? (wait[0] ? (held ? `${wait[0].name} can only start after this.` : `${wait[0].name} has to wait: the way is taken.`) : 'Nothing is left to do.'), [p(k)], k === last ? { result: `${plural(last, unit)} in all` } : {})
       }
       return c.done()
     },
