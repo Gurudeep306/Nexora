@@ -240,5 +240,265 @@
    }
   ],
   "probe": "SELECT id, balance FROM account ORDER BY id"
+ },
+ {
+  "id": "nx-sql-10-02-s01",
+  "title": "Both balances from one moment",
+  "level": "easy",
+  "db": "empty",
+  "tags": [
+   "One statement, one picture"
+  ],
+  "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer);\nINSERT INTO account VALUES (1, 'Asha', 500), (2, 'Ravi', 300), (3, 'Meera', 900);",
+  "ask": "A report reads account 1 and account 2 with two statements and sometimes prints a wrong sum. Write **one** statement that returns one row: the sum of the two balances as `together`.",
+  "hints": [
+   "One statement has one picture. Which `WHERE` takes both rows?",
+   "`sum(balance)` over the rows with `id IN (1, 2)`"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT sum(balance) AS together\nFROM account\nWHERE id IN (1, 2);"
+   },
+   {
+    "sql": "SELECT a.balance + b.balance AS together\nFROM account a, account b\nWHERE a.id = 1 AND b.id = 2;",
+    "name": "Two copies of the table",
+    "note": "Also one statement, so also one picture."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT sum(balance) AS together FROM account",
+    "why": "Meera's account is in the sum as well. Keep only the accounts 1 and 2."
+   },
+   {
+    "sql": "SELECT balance AS together FROM account WHERE id IN (1, 2)",
+    "why": "These are two rows. Add them up with `sum`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "other balances",
+    "sql": "UPDATE account SET balance = balance + id * 7;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-10-02-s02",
+  "title": "A clerk who works in pencil",
+  "level": "easy",
+  "db": "empty",
+  "tags": [
+   "Who sees what"
+  ],
+  "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer);\nINSERT INTO account VALUES (1, 'Asha', 500), (2, 'Ravi', 300), (3, 'Meera', 900);",
+  "ask": "The transaction in the editor has raised every balance by 100, but only Ravi (account 2) was meant. Nobody has seen it yet. Make sure that nobody ever does, and that afterwards only Ravi has 100 more, for everybody to see.",
+  "start": "BEGIN;\nUPDATE account SET balance = balance + 100;\n-- your work starts here\n",
+  "hints": [
+   "The changes are still in pencil. Which word rubs them out?",
+   "After `ROLLBACK`, one `UPDATE` with a `WHERE` commits itself."
+  ],
+  "solutions": [
+   {
+    "sql": "BEGIN;\nUPDATE account SET balance = balance + 100;\nROLLBACK;\nUPDATE account SET balance = balance + 100 WHERE id = 2;"
+   },
+   {
+    "sql": "BEGIN;\nUPDATE account SET balance = balance + 100;\nUPDATE account SET balance = balance - 100 WHERE id <> 2;\nCOMMIT;",
+    "name": "Corrected before COMMIT",
+    "note": "Others see only the state at `COMMIT`, so the wrong state in between stays hidden."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "BEGIN; UPDATE account SET balance = balance + 100; COMMIT; UPDATE account SET balance = balance - 100 WHERE id = 1;",
+    "why": "`COMMIT` showed the mistake to everybody, and Meera still has 100 too much."
+   },
+   {
+    "sql": "BEGIN; UPDATE account SET balance = balance + 100; UPDATE account SET balance = balance + 100 WHERE id = 2; COMMIT;",
+    "why": "The first change is still there: everybody got 100, and Ravi 200."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one more account",
+    "sql": "INSERT INTO account VALUES (4, 'Omar', 10);"
+   }
+  ],
+  "probe": "SELECT id, balance FROM account ORDER BY id"
+ },
+ {
+  "id": "nx-sql-10-02-s03",
+  "title": "Sell two tickets safely",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "Lost update"
+  ],
+  "setup": "CREATE TABLE ticket (show_id integer PRIMARY KEY, left_over integer NOT NULL CHECK (left_over >= 0));\nINSERT INTO ticket VALUES (1, 10), (2, 40);",
+  "ask": "The program in the editor read “10 left” a minute ago and now writes 8. Meanwhile others may have sold tickets too. Rewrite the statement so that show 1 loses exactly **2** tickets, whatever the number is now. If fewer than 2 are left, change nothing and raise no error.",
+  "start": "UPDATE ticket SET left_over = 8 WHERE show_id = 1;\n",
+  "hints": [
+   "The number on the right of `SET` must come from the row, not from the program.",
+   "`left_over = left_over - 2`, and a second condition in `WHERE`"
+  ],
+  "solutions": [
+   {
+    "sql": "UPDATE ticket\nSET left_over = left_over - 2\nWHERE show_id = 1 AND left_over >= 2;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "UPDATE ticket SET left_over = 8 WHERE show_id = 1",
+    "why": "8 was right for the 10 that you read. Somebody has sold tickets since then, and their sale is lost."
+   },
+   {
+    "sql": "UPDATE ticket SET left_over = 8 WHERE show_id = 1 AND left_over = 10",
+    "why": "This notices the change, and then sells nothing at all, although enough tickets are left."
+   },
+   {
+    "sql": "UPDATE ticket SET left_over = left_over - 2 WHERE left_over >= 2",
+    "why": "Show 2 lost two tickets as well. Say which show."
+   }
+  ],
+  "cases": [
+   {
+    "name": "somebody sold three in between",
+    "sql": "UPDATE ticket SET left_over = 7 WHERE show_id = 1;"
+   },
+   {
+    "name": "only one is left",
+    "sql": "UPDATE ticket SET left_over = 1 WHERE show_id = 1;"
+   }
+  ],
+  "probe": "SELECT * FROM ticket ORDER BY show_id"
+ },
+ {
+  "id": "nx-sql-10-02-s04",
+  "title": "Save only if nobody was faster",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "Lost update",
+   "Version number"
+  ],
+  "setup": "CREATE TABLE page (id integer PRIMARY KEY, body text, version integer);\nINSERT INTO page VALUES (1, 'Old text', 4), (2, 'Another page', 4);",
+  "ask": "You opened page 1 when its `version` was **4** and edited it for ten minutes. Save the text `'My new text'` and raise `version` by 1, but only if nobody has saved the page since you opened it.",
+  "hints": [
+   "No transaction can stay open for ten minutes. The row itself has to tell you whether it has changed.",
+   "Two conditions in `WHERE`: the page, and the version you know."
+  ],
+  "solutions": [
+   {
+    "sql": "UPDATE page\nSET body = 'My new text', version = version + 1\nWHERE id = 1 AND version = 4;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "UPDATE page SET body = 'My new text', version = version + 1 WHERE id = 1",
+    "why": "If somebody saved in between, their text is gone. Compare the version."
+   },
+   {
+    "sql": "UPDATE page SET body = 'My new text' WHERE id = 1 AND version = 4",
+    "why": "The version stays 4, so the next person cannot notice your change."
+   },
+   {
+    "sql": "UPDATE page SET body = 'My new text', version = version + 1 WHERE version = 4",
+    "why": "Other pages can have version 4 too."
+   }
+  ],
+  "cases": [
+   {
+    "name": "somebody was faster",
+    "sql": "UPDATE page SET body = 'Their text', version = 5 WHERE id = 1;"
+   }
+  ],
+  "probe": "SELECT * FROM page ORDER BY id"
+ },
+ {
+  "id": "nx-sql-10-02-s05",
+  "title": "A report with one photo",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "Repeatable Read"
+  ],
+  "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer);\nINSERT INTO account VALUES (1, 'Asha', 500), (2, 'Ravi', 300), (3, 'Meera', 900);\nCREATE TABLE report (line integer PRIMARY KEY, total integer,\n  level text DEFAULT current_setting('transaction_isolation'));",
+  "ask": "Write two lines into `report`, in **one** transaction in which both queries see the same picture: line 1 with the sum of all balances, line 2 with the number of accounts. The column `level` fills itself with the level you work at.",
+  "hints": [
+   "The level stands behind `BEGIN`.",
+   "`BEGIN ISOLATION LEVEL …;` then two `INSERT INTO report (line, total) SELECT …`"
+  ],
+  "solutions": [
+   {
+    "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ;\nINSERT INTO report (line, total) SELECT 1, sum(balance) FROM account;\nINSERT INTO report (line, total) SELECT 2, count(*) FROM account;\nCOMMIT;"
+   },
+   {
+    "sql": "BEGIN;\nSET TRANSACTION ISOLATION LEVEL REPEATABLE READ;\nINSERT INTO report (line, total) SELECT 1, sum(balance) FROM account;\nINSERT INTO report (line, total) SELECT 2, count(*) FROM account;\nCOMMIT;",
+    "name": "With SET TRANSACTION",
+    "note": "It must come before the first query, because that query takes the picture."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "BEGIN; INSERT INTO report (line, total) SELECT 1, sum(balance) FROM account; INSERT INTO report (line, total) SELECT 2, count(*) FROM account; COMMIT;",
+    "why": "A plain `BEGIN` is Read Committed: each statement takes its own picture."
+   },
+   {
+    "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ; INSERT INTO report (line, total) SELECT 1, sum(balance) FROM account; COMMIT; INSERT INTO report (line, total) SELECT 2, count(*) FROM account;",
+    "why": "`COMMIT` came too early. The second line has a picture of its own."
+   }
+  ],
+  "cases": [
+   {
+    "name": "other accounts",
+    "sql": "DELETE FROM account WHERE id = 1; UPDATE account SET balance = balance * 2;"
+   }
+  ],
+  "probe": "SELECT * FROM report ORDER BY line"
+ },
+ {
+  "id": "nx-sql-10-02-s06",
+  "title": "Off duty, if somebody stays",
+  "level": "hard",
+  "db": "empty",
+  "tags": [
+   "Write skew"
+  ],
+  "setup": "CREATE TABLE doctor (id integer PRIMARY KEY, name text, on_call boolean);\nINSERT INTO doctor VALUES (1, 'Asha', true), (2, 'Ravi', true), (3, 'Meera', false);\nCREATE TABLE duty_log (who text,\n  level text DEFAULT current_setting('transaction_isolation'));",
+  "ask": "Asha (doctor 1) wants to go off duty. Set her `on_call` to false only if at least one **other** doctor is on call, and do it in a transaction at the level that also protects the rule when Ravi tries the same at the same time. Afterwards write the row `('Asha')` into `duty_log (who)`, in the same transaction.",
+  "hints": [
+   "Repeatable Read lets both doctors go. Which level is left?",
+   "`EXISTS` asks whether another doctor is on call.",
+   "`BEGIN ISOLATION LEVEL SERIALIZABLE; UPDATE … WHERE id = 1 AND EXISTS (…); INSERT …; COMMIT;`"
+  ],
+  "solutions": [
+   {
+    "sql": "BEGIN ISOLATION LEVEL SERIALIZABLE;\nUPDATE doctor SET on_call = false\nWHERE id = 1\n  AND EXISTS (SELECT * FROM doctor WHERE on_call AND id <> 1);\nINSERT INTO duty_log (who) VALUES ('Asha');\nCOMMIT;"
+   },
+   {
+    "sql": "BEGIN ISOLATION LEVEL SERIALIZABLE;\nUPDATE doctor SET on_call = false\nWHERE id = 1\n  AND (SELECT count(*) FROM doctor WHERE on_call AND id <> 1) >= 1;\nINSERT INTO duty_log (who) VALUES ('Asha');\nCOMMIT;",
+    "name": "Counting the others"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "BEGIN ISOLATION LEVEL SERIALIZABLE; UPDATE doctor SET on_call = false WHERE id = 1; INSERT INTO duty_log (who) VALUES ('Asha'); COMMIT;",
+    "why": "The level does not know the rule of the hospital. You still have to check it."
+   },
+   {
+    "sql": "BEGIN ISOLATION LEVEL REPEATABLE READ; UPDATE doctor SET on_call = false WHERE id = 1 AND EXISTS (SELECT * FROM doctor WHERE on_call AND id <> 1); INSERT INTO duty_log (who) VALUES ('Asha'); COMMIT;",
+    "why": "The check is right, but at this level Ravi can do the same with his own row, and nobody is left."
+   },
+   {
+    "sql": "BEGIN ISOLATION LEVEL SERIALIZABLE; UPDATE doctor SET on_call = false WHERE EXISTS (SELECT * FROM doctor WHERE on_call AND id <> 1); INSERT INTO duty_log (who) VALUES ('Asha'); COMMIT;",
+    "why": "The condition does not say whose row changes: every doctor went home. Add `id = 1`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "Asha is the last one",
+    "sql": "UPDATE doctor SET on_call = false WHERE id = 2;"
+   }
+  ],
+  "probe": "SELECT name, on_call, (SELECT string_agg(who || ' ' || level, ', ') FROM duty_log) AS log FROM doctor ORDER BY id"
  }
 ]

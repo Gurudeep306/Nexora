@@ -236,5 +236,233 @@
    "ex-release"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`t` holds one row with `x = 5`. Both sessions run at Read Committed. The lines run from top to bottom:\n\n```sql\nA: BEGIN;\nA: UPDATE t SET x = x + 10;\nB: SELECT x FROM t;\nA: SELECT x FROM t;\nA: COMMIT;\nB: SELECT x FROM t;\n```\n\nWhat is the sum of the three numbers that are printed?",
+  "answer": 35,
+  "solution": [
+   "B reads before A's `COMMIT`: 5.",
+   "A sees the own change: 15.",
+   "B's second query starts after `COMMIT`: 15.",
+   "$5 + 15 + 15 = 35$."
+  ],
+  "concept": "Others see a change from COMMIT on; the session itself sees it at once.",
+  "common_wrong": [
+   {
+    "answer": 45,
+    "why": "B's first read comes before `COMMIT`, so it still gets 5."
+   },
+   {
+    "answer": 25,
+    "why": "A reads after its own `UPDATE`. A session always sees its own changes."
+   }
+  ],
+  "blocks": [
+   "trick-commits",
+   "fig-see"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-02-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Accounts X and Y hold 100 each. At Read Committed, session A reads X, then reads Y in a second statement. Session B moves 50 from X to Y in one committed transaction, at some moment. Which sum can A **not** get?",
+  "options": [
+   {
+    "l": "A",
+    "t": "150"
+   },
+   {
+    "l": "B",
+    "t": "250"
+   },
+   {
+    "l": "C",
+    "t": "200"
+   },
+   {
+    "l": "D",
+    "t": "Each of the three is possible"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "B before both reads: $50 + 150 = 200$. B after both: $100 + 100 = 200$.",
+   "B between the reads: X is old (100), Y is new (150): 250.",
+   "For 150, A would need the new X (50) and the old Y (100). But Y is read later than X, so if X is new, Y is new as well."
+  ],
+  "concept": "Two statements have two pictures, and the later picture is never the older one.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "250 happens when B commits between the two reads: old X, new Y."
+   },
+   {
+    "answer": "C",
+    "why": "That is the normal case, when B does not come in between."
+   }
+  ],
+  "blocks": [
+   "ex-between"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t` holds one row with `x = 5`. Session A works at **Repeatable Read**, B sends single statements without `BEGIN`.\n\n```sql\nA: BEGIN ISOLATION LEVEL REPEATABLE READ;\nB: UPDATE t SET x = x + 1;\nA: SELECT x FROM t;\nB: UPDATE t SET x = x + 1;\nA: SELECT x FROM t;\nA: COMMIT;\nA: SELECT x FROM t;\n```\n\nWhat is the sum of the three numbers that A prints?",
+  "answer": 19,
+  "solution": [
+   "A's picture is taken by its first query, after B's first change: 6.",
+   "The second query uses the same picture: 6.",
+   "After `COMMIT` a new picture is taken: 7.",
+   "$6 + 6 + 7 = 19$."
+  ],
+  "concept": "The first query takes the picture, and COMMIT ends it.",
+  "common_wrong": [
+   {
+    "answer": 17,
+    "why": "You let `BEGIN` take the picture (5, 5, 7). It is taken by the first query."
+   },
+   {
+    "answer": 20,
+    "why": "That is Read Committed: 6, 7, 7. At Repeatable Read the second query still sees 6."
+   }
+  ],
+  "blocks": [
+   "ex-photo-time",
+   "fig-levels"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-02-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A stock holds 20. Three programs run at Read Committed. Each one reads the stock, then writes the result of its own subtraction as a number. They take 1, 4 and 6. All three read before any of them writes. What is the **largest** stock that the table can show at the end?",
+  "answer": 19,
+  "solution": [
+   "All three have read 20.",
+   "They write 19, 16 and 14, in some order. Each write replaces the one before.",
+   "The last one wins. If the program that takes 1 is last, the table shows 19, although it should show 9."
+  ],
+  "concept": "With an old number in memory the last writer wins.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "That is the right stock. It would need `SET stock = stock - …`. Here every program writes a number from its memory."
+   },
+   {
+    "answer": 14,
+    "why": "This is the smallest possible result, when the program that takes 6 writes last."
+   }
+  ],
+  "blocks": [
+   "fig-lost",
+   "trick-old-number"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-02-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A course has 30 places and 29 students. Two sessions run this at the same time: count the rows of the course, and if the count is below 30, `INSERT` one more student. In PostgreSQL, what is the lowest level that prevents 31 students?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Read Committed"
+   },
+   {
+    "l": "B",
+    "t": "Repeatable Read"
+   },
+   {
+    "l": "C",
+    "t": "Serializable"
+   },
+   {
+    "l": "D",
+    "t": "No level is enough"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "At Read Committed and at Repeatable Read both can count 29, because neither sees the new row of the other.",
+   "They insert **different** rows, so no change is overwritten, and Repeatable Read finds no conflict.",
+   "This is write skew. Only Serializable notices that no order of the two gives 31."
+  ],
+  "concept": "A check over many rows, then an insert: this needs Serializable.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Repeatable Read refuses only a change of a row that somebody else has changed. Two new rows are not that."
+   },
+   {
+    "answer": "D",
+    "why": "Serializable is enough: one of the two gets error 40001 and counts 30 the next time."
+   }
+  ],
+  "blocks": [
+   "fig-doctors",
+   "ex-choose"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-02-q06",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements are true in PostgreSQL?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`READ UNCOMMITTED` shows changes before their `COMMIT`"
+   },
+   {
+    "l": "B",
+    "t": "At Repeatable Read a phantom row does not appear"
+   },
+   {
+    "l": "C",
+    "t": "After error 40001 the whole transaction must be repeated, with its first `SELECT`"
+   },
+   {
+    "l": "D",
+    "t": "At Serializable every reader waits until the writers have finished"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "(A) False: it behaves like Read Committed, so there are no dirty reads.",
+   "(B) True: the picture leaves out every row that was committed later.",
+   "(C) True: the decision may depend on what was read at the beginning.",
+   "(D) False: readers and writers do not block each other. When something does not fit, one transaction is refused."
+  ],
+  "concept": "Know what PostgreSQL does beyond the standard.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The name exists, the behaviour does not. It is Read Committed."
+   },
+   {
+    "answer": "D",
+    "why": "Serializable in PostgreSQL watches and refuses. It does not make readers wait."
+   }
+  ],
+  "blocks": [
+   "ex-uncommitted",
+   "ex-phantom",
+   "ex-retry"
+  ],
+  "source": "nexora"
  }
 ]

@@ -1,0 +1,76 @@
+{
+ "kind": "sql",
+ "view": "sessions/run",
+ "title": "The same report at two levels",
+ "hint": "Read Committed: a new picture for each statement. Repeatable Read: one picture for the transaction.",
+ "wide": true,
+ "data": {
+  "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer); INSERT INTO account VALUES (1, 'Asha', 500), (2, 'Ravi', 300);",
+  "who": [
+   "Report",
+   "Clerk"
+  ],
+  "watch": "SELECT id, balance FROM account ORDER BY id",
+  "start": "The report asks the same question twice. The clerk changes a row in between. Choose the level under the figure and compare step 5.",
+  "levels": [
+   "read committed",
+   "repeatable read"
+  ],
+  "steps": [
+   {
+    "by": 0,
+    "sql": "BEGIN",
+    "title": "The report begins",
+    "why": "At this level every statement will take a new picture of the database.",
+    "at": {
+     "repeatable read": {
+      "title": "The report begins",
+      "why": "At this level the first statement takes a picture, and the whole transaction keeps it."
+     }
+    }
+   },
+   {
+    "by": 0,
+    "sql": "SELECT sum(balance) FROM account",
+    "title": "It adds up the balances",
+    "why": "₹800."
+   },
+   {
+    "by": 1,
+    "sql": "UPDATE account SET balance = 900 WHERE id = 1",
+    "title": "The clerk changes Asha",
+    "why": "This is committed at once. Look at the two tables.",
+    "at": {
+     "repeatable read": {
+      "title": "The clerk changes Asha",
+      "why": "The change is committed, and everybody sees 900. Only the report keeps its picture with 500."
+     }
+    }
+   },
+   {
+    "by": 0,
+    "sql": "SELECT sum(balance) FROM account",
+    "title": "It adds up once more",
+    "why": "₹1200. The same question in the same transaction, and another answer.",
+    "at": {
+     "repeatable read": {
+      "title": "It adds up once more",
+      "why": "₹800 again. The old row version is kept as long as somebody may need it."
+     }
+    }
+   },
+   {
+    "by": 0,
+    "sql": "COMMIT",
+    "title": "The report ends",
+    "why": "A report with two totals. The next one may print a third.",
+    "at": {
+     "repeatable read": {
+      "title": "The report ends",
+      "why": "Both totals agree. A new transaction would take a new picture and see 900."
+     }
+    }
+   }
+  ]
+ }
+}

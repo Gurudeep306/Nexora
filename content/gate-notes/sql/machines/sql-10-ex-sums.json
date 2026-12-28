@@ -1,0 +1,62 @@
+{
+ "kind": "sql",
+ "view": "sessions/run",
+ "title": "Each writes the sum of the other",
+ "data": {
+  "setup": "CREATE TABLE part (id integer PRIMARY KEY, class integer, value integer); INSERT INTO part VALUES (1, 1, 10), (2, 1, 20), (3, 2, 100), (4, 2, 200);",
+  "who": [
+   "Asha",
+   "Ravi"
+  ],
+  "watch": "SELECT * FROM part ORDER BY id",
+  "start": "Asha adds up class 1 and writes the sum into class 2. Ravi adds up class 2 and writes the sum into class 1.",
+  "levels": [
+   "repeatable read",
+   "serializable"
+  ],
+  "steps": [
+   {
+    "by": 0,
+    "sql": "BEGIN",
+    "title": "Asha begins",
+    "why": "Choose the level under the figure."
+   },
+   {
+    "by": 1,
+    "sql": "BEGIN",
+    "title": "Ravi begins",
+    "why": "At the same time."
+   },
+   {
+    "by": 0,
+    "sql": "INSERT INTO part SELECT 5, 2, sum(value) FROM part WHERE class = 1",
+    "title": "Asha writes 30 into class 2",
+    "why": "10 + 20."
+   },
+   {
+    "by": 1,
+    "sql": "INSERT INTO part SELECT 6, 1, sum(value) FROM part WHERE class = 2",
+    "title": "Ravi writes 300 into class 1",
+    "why": "100 + 200. He does not see the 30, which is only in pencil."
+   },
+   {
+    "by": 0,
+    "sql": "COMMIT",
+    "title": "Asha commits",
+    "why": "30 counts."
+   },
+   {
+    "by": 1,
+    "sql": "COMMIT",
+    "title": "Ravi commits",
+    "why": "30 and 300. If one had gone after the other, the second sum would be 330. This result belongs to no order.",
+    "at": {
+     "serializable": {
+      "title": "Ravi is refused",
+      "why": "If he had gone after Asha, his sum would be 330. If she had gone after him, hers would be 330. 30 with 300 fits neither, so one of them has to repeat."
+     }
+    }
+   }
+  ]
+ }
+}
