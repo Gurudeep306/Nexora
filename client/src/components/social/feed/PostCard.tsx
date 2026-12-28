@@ -221,6 +221,7 @@ function PostCardImpl({ post, repostedBy, onChange, onRemove, onCreated, onHideA
       aria-label={`Post by ${displayName(post.author)}`}
       tabIndex={ink && !expanded ? 0 : undefined}
       data-post={post.id}
+      data-hl-href={postPath(post.id)}
       className={cn(
         'so-post card group/post relative px-4 pt-3.5 pb-2 transition-colors sm:px-5',
         !expanded && 'cursor-pointer hover:border-border-strong',
