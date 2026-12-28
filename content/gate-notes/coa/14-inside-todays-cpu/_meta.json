@@ -1,5 +1,5 @@
 {
-  "title": "Extra: inside today's CPU",
+  "title": "Extra: today's CPU",
   "summary": "Not asked in GATE. The clock stands still, and a core still gets faster: it does several things at once, overtakes, guesses, and shares the work.",
   "flow": true
 }

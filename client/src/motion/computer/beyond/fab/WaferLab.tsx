@@ -45,7 +45,7 @@ export default function WaferLab() {
       <div className="rv">
         {all.ways.map((w, i) => <div key={w.id} data-here={i === steps.at || undefined}><span>{w.need === 1 ? '1 large chip' : `${w.need} of ${w.w * w.h} mm²`}</span><i><i style={{ width: `${(100 * w.made) / most}%` }} /></i><b>{w.made} processors</b></div>)}
       </div>
-      <p className="fb-note">Processors of about 800 mm² of silicon that one wafer gives. A little is lost on the way: chips must also talk to each other, and that costs area too.</p>
+      <div className="fb-note">Processors of about 800 mm² of silicon that one wafer gives. A little is lost on the way: chips must also talk to each other, and that costs area too.</div>
     </section>
   )
 }

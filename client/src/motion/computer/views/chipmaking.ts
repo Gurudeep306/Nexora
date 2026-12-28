@@ -61,7 +61,7 @@ export const views: Views = {
 
   /** A pen against a stamp. */
   print: view<{ field: [number, number]; point: number; perSecond: number; fields: number }>({
-    controls: () => [{ kind: 'choice', key: 'layers', label: 'Layers', options: [['1', '1'], ['10', '10'], ['80', '80']] }],
+    controls: () => [{ kind: 'choice', key: 'layers', label: 'Layers', options: [['1', '1 layer'], ['10', '10 layers'], ['80', '80 layers']] }],
     make: ({ field: [w, h], point, perSecond, fields }, input) => {
       const layers = Number(input.layers)
       const n = (w * 1e6 * h * 1e6) / point ** 2
@@ -80,7 +80,7 @@ export const views: Views = {
 
   /** Hundreds of steps must all go well. */
   chain: view<{ steps: number[] }>({
-    controls: () => [{ kind: 'choice', key: 'ok', label: 'Each step goes well', options: [['0.99', '99%'], ['0.999', '99.9%'], ['0.9999', '99.99%']] }],
+    controls: () => [{ kind: 'choice', key: 'ok', label: 'Each step goes well', options: [['0.99', 'each 99%'], ['0.999', 'each 99.9%'], ['0.9999', 'each 99.99%']] }],
     make: ({ steps }, input) => {
       const ok = Number(input.ok)
       const c = computer('One after the other')
@@ -92,7 +92,7 @@ export const views: Views = {
 
   /** The larger the chip, the fewer are whole. */
   yield: view<{ areas: number[] }>({
-    controls: () => [{ kind: 'number', key: 'mm', label: 'Chip in mm²', min: 50, max: 850, value: 200, step: 50 }, { kind: 'choice', key: 'd', label: 'Faults per cm²', options: [['0.1', '0.1'], ['0.2', '0.2'], ['0.5', '0.5']] }],
+    controls: () => [{ kind: 'number', key: 'mm', label: 'Chip in mm²', min: 50, max: 850, value: 200, step: 50 }, { kind: 'choice', key: 'd', label: 'Faults per cm²', options: [['0.1', '0.1 per cm²'], ['0.2', '0.2 per cm²'], ['0.5', '0.5 per cm²']] }],
     make: ({ areas }, input) => {
       const [a, d] = [Number(input.mm), Number(input.d)]
       const c = computer('Large chips are seldom whole')
@@ -108,7 +108,7 @@ export const views: Views = {
 
   /** One large chip against four small ones: the silicon for one good processor. */
   split: view<{ one: number; four: number }>({
-    controls: () => [{ kind: 'choice', key: 'd', label: 'Faults per cm²', options: [['0.1', '0.1'], ['0.05', '0.05'], ['0.2', '0.2']] }],
+    controls: () => [{ kind: 'choice', key: 'd', label: 'Faults per cm²', options: [['0.1', '0.1 faults per cm²'], ['0.05', '0.05'], ['0.2', '0.2']] }],
     make: ({ one, four }, input) => {
       const d = Number(input.d)
       const [y1, y4] = [good(one, d), good(four, d)]

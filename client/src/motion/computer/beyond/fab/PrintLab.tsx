@@ -47,9 +47,9 @@ export default function PrintLab() {
         <img src={below} width={1200} height={900} alt="" />
         <img key={now} className="fb-in" src={now} width={1200} height={900} alt={`A corner of a wafer, cut open. Layer ${turn + 1}, step ${k + 1}: ${WHAT[k]}.`} />
       </div>
-      <ol className="fb-row" aria-label="Steps of this layer">
-        {WHAT.map((w, i) => <li key={w}><button type="button" aria-pressed={i === k} onClick={() => steps.go(turn * 8 + i)}>{w}</button></li>)}
-      </ol>
+      <div className="fb-row" role="group" aria-label="Steps of this layer">
+        {WHAT.map((w, i) => <button key={w} type="button" aria-pressed={i === k} onClick={() => steps.go(turn * 8 + i)}>{w}</button>)}
+      </div>
       <PlayBar steps={steps} last={15} unit="Step" first={1} />
       <p className="lx-says" aria-live={steps.playing ? 'off' : 'polite'}><b>Layer {turn + 1}, {WHAT[k].toLowerCase()}.</b> {turn ? second(SHIFTS[shift])[k] : FIRST[k]}</p>
     </section>

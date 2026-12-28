@@ -87,13 +87,14 @@ export default function GateLab() {
               onPointerDown={(e) => { e.currentTarget.setPointerCapture(e.pointerId); drag.current = { x: e.clientX, from: angle }; steps.own() }}
               onPointerMove={(e) => drag.current && setAngle(drag.current.from + (e.clientX - drag.current.x) * 0.008)}
               onPointerUp={() => { drag.current = null }} onPointerCancel={() => { drag.current = null }} />}
-        <ul className="fb-key"><li data-k="metal">gate</li><li data-k="skin">insulator</li><li data-k="channel">channel</li><li data-k="grown">source, drain</li></ul>
+        <div className="fb-key"><span data-k="metal">gate</span><span data-k="skin">insulator</span><span data-k="channel">channel</span><span data-k="grown">source, drain</span></div>
       </div>
       <PlayBar steps={{ ...steps, go: (to) => { setMine(null); steps.go(to) }, toggle: () => { setMine(null); steps.toggle() } }} last={STORY.length - 1} unit="Step" first={1} />
       <p className="lx-says" aria-live={steps.playing ? 'off' : 'polite'}>{none ? 'This device does not show the moving model. Here is a picture of the three shapes. ' : ''}{mine ? verdict : STORY[steps.at].says}</p>
       <table className="fb-table">
         <caption>Gate closed, {length} nm long: what still flows (a simple model)</caption>
-        <tbody>{(Object.keys(SHAPES) as Shape[]).map((k) => <tr key={k} data-here={k === shape || undefined}><th scope="row">{SHAPES[k].name}</th><td>1 in {one(leak(k, length))}</td><td>{Math.round(swing(k, length))} mV for ten times less</td></tr>)}</tbody>
+        <thead><tr><th scope="col">Shape</th><th scope="col">Gets through</th><th scope="col">Ten times less costs</th></tr></thead>
+        <tbody>{(Object.keys(SHAPES) as Shape[]).map((k) => <tr key={k} data-here={k === shape || undefined}><th scope="row">{SHAPES[k].name}</th><td>1 in {one(leak(k, length))}</td><td>{Math.round(swing(k, length))} mV</td></tr>)}</tbody>
       </table>
       <label className="fb-turn">Turn<input type="range" min={-3.14} max={3.14} step={0.02} value={((angle + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI} onChange={(e) => { steps.own(); setAngle(Number(e.target.value)) }} /></label>
     </section>

@@ -1,5 +1,5 @@
 {
-  "title": "Extra: inside a GPU",
+  "title": "Extra: the GPU",
   "summary": "Not asked in GATE. A screen wants billions of small sums that have nothing to do with each other. A processor built for that also draws, simulates and runs neural networks.",
   "flow": true
 }
