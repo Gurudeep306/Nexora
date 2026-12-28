@@ -168,7 +168,9 @@ $0.5 / 2 = 0.25$.
 
 **Rule:** work out the time of **one instruction** on each machine, then divide.
 
-$$t = \text{CPI} \times T = \frac{\text{CPI}}{f}, \qquad S = \frac{t_{old}}{t_{new}} = \frac{\text{CPI}_{old}}{\text{CPI}_{new}} \times \frac{f_{new}}{f_{old}}$$
+$$t = \text{CPI} \times T = \frac{\text{CPI}}{f}$$
+
+$$S = \frac{t_{old}}{t_{new}} = \frac{\text{CPI}_{old}}{\text{CPI}_{new}} \times \frac{f_{new}}{f_{old}}$$
 
 ::::example{#ex-compare level="easy" title="Two machines" depth="quick"}
 Old: 3 GHz, 6 cycles for each instruction. New: a pipeline at 2.5 GHz, 25 % of the instructions stall for 1 cycle. What is the speedup?

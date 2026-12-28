@@ -93,7 +93,7 @@ export function renamed(_: Listed, input: Input): NetLesson {
     const gone = names.filter((d) => d.to === i)
     c.step(x.writes ? `I${i + 1} writes ${done[i].writes} in place of ${x.writes}` : `I${i + 1} writes no register`, `${x.writes ? `A fresh register for a fresh result. Later lines that want this ${x.writes} are sent to ${done[i].writes}.` : 'It only reads, so it gets no new one.'} ${gone.length ? `With that ${plural(gone.length, 'red arrow')} ${gone.length === 1 ? 'is' : 'are'} gone: the old ${x.writes} stays untouched.` : x.reads.some((r, k) => done[i].reads[k] !== r) ? 'It reads its values under their new names.' : 'No red arrow ended here.'}`, [show(i + 1)], { result: `${names.filter((d) => d.to > i).length} for names left` })
   })
-  c.step('Only the real needs are left', 'The black arrows are all RAW. There a value truly goes from one instruction to another, and no new name can bring it earlier. That needs waiting, or forwarding.', [show(code.length + 0)], { result: `${count(deps, 'RAW')} RAW, 0 for names` })
+  c.step('Only the real needs are left', 'The arrows that are left are all RAW. There a value truly goes from one instruction to another, and no new name can bring it earlier. That needs waiting, or forwarding.', [show(code.length + 0)], { result: `${count(deps, 'RAW')} RAW, 0 for names` })
   return c.done()
 }
 

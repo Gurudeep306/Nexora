@@ -3,7 +3,7 @@
  "view": "hazards/rename",
  "title": "A new name for every result",
  "wide": true,
- "hint": "Red arrows are about names, black ones about values.",
+ "hint": "Red arrows are about names, the others about values.",
  "data": {
   "programs": [
    {

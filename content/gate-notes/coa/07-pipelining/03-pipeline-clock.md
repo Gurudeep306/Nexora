@@ -53,7 +53,9 @@ Scope: **GATE 2027**. The most frequent calculation of this chapter. Thirteen pa
 
 **Rule:** take the slowest stage and add one latch.
 
-$$T = \max(t_1, t_2, \dots, t_k) + t_{latch}, \qquad f = \frac{1}{T}$$
+$$T = \max(t_1, t_2, \dots, t_k) + t_{latch}$$
+
+$$f = \frac{1}{T}$$
 
 If the clock is **given** and a stage needs longer than one cycle, that instruction stays there for $\lceil t / T \rceil$ cycles. All cycles after the first are stalls.
 
