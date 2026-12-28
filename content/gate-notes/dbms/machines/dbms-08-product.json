@@ -1,0 +1,30 @@
+{
+  "kind": "database",
+  "view": "forms/product",
+  "title": "Two lists that multiply",
+  "hint": "Make both lists longer.",
+  "data": {
+    "x": [
+      "course",
+      "C1"
+    ],
+    "left": [
+      "teacher",
+      [
+        "Meera",
+        "Kabir",
+        "Arun"
+      ]
+    ],
+    "right": [
+      "book",
+      [
+        "Korth",
+        "Date",
+        "Navathe"
+      ]
+    ],
+    "m": 2,
+    "n": 3
+  }
+}

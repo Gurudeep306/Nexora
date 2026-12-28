@@ -1,0 +1,26 @@
+{
+  "kind": "database",
+  "view": "schedules/run",
+  "title": "Three troubles",
+  "hint": "Choose one, and stop at the red step.",
+  "data": {
+    "start": {
+      "A": 5000
+    },
+    "about": "T1 and T2 both work on account A.",
+    "runs": [
+      {
+        "name": "Lost update",
+        "script": "r1(A); r2(A); w1(A) = A - 1000; w2(A) = A * 1.1; c1; c2"
+      },
+      {
+        "name": "Dirty read",
+        "script": "r1(A); w1(A) = A - 1000; r2(A); a1; c2"
+      },
+      {
+        "name": "Unrepeatable read",
+        "script": "r1(A); r2(A); w2(A) = A * 1.1; c2; r1(A); c1"
+      }
+    ]
+  }
+}

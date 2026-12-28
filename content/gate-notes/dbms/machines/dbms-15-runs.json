@@ -1,0 +1,24 @@
+{
+  "kind": "database",
+  "view": "beyond/runs",
+  "title": "Write it once, with a number",
+  "hint": "Then sort the column.",
+  "wide": true,
+  "data": {
+    "column": "city",
+    "values": [
+      "Pune",
+      "Agra",
+      "Pune",
+      "Pune",
+      "Agra",
+      "Agra",
+      "Agra",
+      "Pune",
+      "Agra",
+      "Pune",
+      "Pune",
+      "Pune"
+    ]
+  }
+}

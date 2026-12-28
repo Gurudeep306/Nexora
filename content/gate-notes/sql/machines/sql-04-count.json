@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Two on the left, three on the right",
+  "hint": "Count the lines: 2 × 3 = 6. No line starts at 2, 3 or NULL.",
+  "data": {
+    "setup": "CREATE TABLE a (x integer);\nCREATE TABLE b (x integer);\nINSERT INTO a VALUES (1), (1), (2), (NULL);\nINSERT INTO b VALUES (1), (1), (1), (3), (NULL);",
+    "sql": "SELECT a.x, b.x\nFROM a JOIN b ON a.x = b.x"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "kind": "database",
+  "view": "beyond/lookup",
+  "title": "Where is this key?",
+  "hint": "Try 4, then 9, then 6, which never existed.",
+  "wide": true,
+  "data": {
+    "key": 3,
+    "from": 1,
+    "to": 9,
+    "writes": [
+      [
+        7,
+        "a"
+      ],
+      [
+        3,
+        "b"
+      ],
+      [
+        9,
+        "c"
+      ],
+      [
+        3,
+        "d"
+      ],
+      [
+        5,
+        "e"
+      ],
+      [
+        8,
+        "f"
+      ],
+      [
+        9,
+        "×"
+      ],
+      [
+        1,
+        "g"
+      ],
+      [
+        5,
+        "h"
+      ],
+      [
+        4,
+        "i"
+      ],
+      [
+        7,
+        "j"
+      ]
+    ],
+    "size": 3,
+    "files": 2
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "view": "schedules/ways",
+  "title": "Two shared items",
+  "data": {
+    "programs": [
+      "r1(X) w1(X) r1(Y) w1(Y)",
+      "r2(X) w2(X) r2(Y) w2(Y)"
+    ],
+    "count": "serializable"
+  }
+}

@@ -37,8 +37,10 @@ Each chapter has one file in `compiler/views/`, which only its own part edits:
 When a file passes about 400 lines, move the work to `compiler/<chapter>/` and keep the table of views in it. `views.ll.run`
 and `views.ll.cell` are the examples to copy. A view has:
 
-- `controls(data)`: what the reader can change. `text` (one line), `lines` (a grammar or a program), `choice`, `number`,
-  `order` (steps of several lanes that the reader moves, `Order.tsx`; `say` judges the order at once, see `database/locking/lab.ts`).
+- `controls(data)`: what the reader can change. `text` (one line), `lines` (a grammar or a program), `choice`, `number`. `order`: steps that the reader moves by dragging, with buttons
+  or arrow keys; steps of one `group` never pass each other, and after a move the figure rests on its last step.
+- `goals(data)`: up to 4 small tasks for a lab. Each is ticked, and its `why` shown, when the reader's own input has `met` it for a moment. Its `solution` is run by the check,
+  and none may be reached when the figure opens. Example: `schedules/reorder` of the Databases course.
 - `make(data, input)`: the steps, written with the recorder (`motion/record.ts`, `docs/ui/motion-library.md`):
   `m.table`, `m.grid`, `m.stack`, `m.array`, `m.tree`, `m.graph`, `m.scope`, `m.timeline`, `m.list`, … then
   `m.step(title, reason)`. Pass `code` to `motion()` and `line` to `step` for a program with its current line lit.

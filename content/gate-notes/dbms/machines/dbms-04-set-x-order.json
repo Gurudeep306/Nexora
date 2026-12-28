@@ -1,0 +1,50 @@
+{
+  "kind": "database",
+  "view": "algebra/same",
+  "title": "Does the order matter?",
+  "data": {
+    "a": "r − (s − t)",
+    "b": "(r − s) − t",
+    "names": [
+      "right first",
+      "left first"
+    ],
+    "cases": [
+      {
+        "name": "1 in all three",
+        "tables": {
+          "r": {
+            "cols": "A",
+            "rows": [
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ]
+          },
+          "s": {
+            "cols": "A",
+            "rows": [
+              [
+                1
+              ]
+            ]
+          },
+          "t": {
+            "cols": "A",
+            "rows": [
+              [
+                1
+              ],
+              [
+                2
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

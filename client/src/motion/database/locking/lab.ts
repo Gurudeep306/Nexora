@@ -1,55 +1,70 @@
-/* The schedule lab: the reader puts the steps of two bookings in an order, and sees the values, the conflicts and the locks that come of it. */
-import { view, type Input } from '../../compiler/view.ts'
-import { manage } from '../rules/locks.ts'
-import { cycle, inColumn, items, orders, parse, transactions, type Schedule } from '../rules/schedule.ts'
+/* The lock lab: the reader moves the steps of two bookings and sees who holds what, who waits for whom, and which values are left. */
+import { view, type Goal, type Input } from '../../compiler/view.ts'
+import { manage, type Run } from '../rules/locks.ts'
+import { items, name, parse, transactions, type Schedule } from '../rules/schedule.ts'
 import { and, data, graph, play, values, verdict, type Values } from './parts.ts'
 
-type Want = 'lost' | 'fine' | 'stuck'
+type Want = 'waits' | 'stuck' | 'lost'
 interface Lab {
-  /** The order at the beginning; the reader changes it. */
-  run: string
+  /** Named orders of the same steps; the first one stands there at the start. */
+  tries: { name: string; run: string }[]
   start: Values
-  /** What each transaction adds to what it has read: { T1: { A: 2 } }. */
+  /** What each transaction adds to what it has read: { T1: { A: 1 } }. */
   adds: Record<string, Values>
-  tasks: { want: Want; name: string }[]
+  /** What an item is: { A: "20 Jan" }. */
+  names?: Record<string, string>
+  goals: { ask: string; want: Want; run: string; why: string }[]
 }
 
-const run = (s: Schedule, want: Want) => manage(s, { protocol: want === 'stuck' ? 'strict' : 'none', upgrade: true, circle: 'stop' })
+const ids = (run: string) => parse(run).map((o) => o.id).join(' ')
+const orderOf = (d: Lab, input: Input): Schedule => {
+  const all = new Map(parse(d.tries[0].run).map((o) => [o.id, o]))
+  return (input.order ?? ids(d.tries[0].run)).split(' ').map((id) => {
+    const o = all.get(id)
+    if (!o) throw new Error(`There is no step ${id} in the two programs.`)
+    return o
+  })
+}
+const locked = (input: Input) => (input.rule ?? 'strict') === 'strict'
+const runOf = (s: Schedule, locks: boolean): Run => manage(s, { protocol: locks ? 'strict' : 'none', circle: 'stop' })
 const money = (d: Lab, s: Schedule) => ({ start: d.start, add: Object.fromEntries(s.filter((o) => o.act === 'w').map((o) => [o.id, d.adds[o.t][o.item!]])) })
 const right = (d: Lab, x: string) => d.start[x] + Object.values(d.adds).reduce((a, m) => a + (m[x] ?? 0), 0)
+/** The items that end with a wrong number. */
+const wrong = (d: Lab, s: Schedule, r: Run) => { const end = values(data(r.ran), money(d, s)).base; return items(s).filter((x) => end[x] !== right(d, x)) }
 
-/** Is the task done by this order? And the sentence that says so. */
-export function judgeLab(d: Lab, order: string, want: Want): { ok: boolean; say: string } {
-  const s = parse(order)
-  const [ts, xs] = [transactions(s), items(s)]
-  const done = run(s, want)
-  if (want === 'stuck') return done.stuck ? { ok: true, say: `Done. ${and([...done.stuck].sort())} wait for each other: a deadlock.` } : { ok: false, say: 'Everybody gets through, one after the other. How can both get hold of the same item?' }
-  const end = values(data(done.ran), money(d, s)).base
-  const wrong = xs.filter((x) => end[x] !== right(d, x))
-  const is = xs.map((x) => `${x} = ${end[x]}`).join(', ')
-  const should = xs.map((x) => `${x} = ${right(d, x)}`).join(', ')
-  if (want === 'lost') return wrong.length ? { ok: true, say: `Done. It ends with ${is} and should be ${should}: an update of ${and(wrong)} is lost.` } : { ok: false, say: `It ends with ${is}, and that is right. No update is lost yet.` }
-  // Side by side: the first step of the later one comes before the last access of the other.
-  const work = s.filter((o) => o.item)
-  const side = ts.some((t) => work.findIndex((o) => o.t === t) > 0 && work.findIndex((o) => o.t === t) < work.findLastIndex((o) => o.t !== t))
-  if (cycle(s)) return { ok: false, say: wrong.length ? `It ends with ${is} and should be ${should}.` : `The numbers are right by luck. The conflicts run in a circle.` }
-  return side ? { ok: true, say: `Done. Both work at the same time, and the result is that of ${orders(s)[0].join(', ')}.` } : { ok: false, say: 'Right, but one waits for the end of the other. Let them overlap.' }
+/** Has the reader's order what the task asks for? */
+export function hasLab(d: Lab, input: Input, want: Want): boolean {
+  const s = orderOf(d, input)
+  const locks = locked(input)
+  const r = runOf(s, locks)
+  if (want === 'lost') return !locks && wrong(d, s, r).length > 0
+  return locks && (want === 'stuck' ? !!r.stuck : !r.stuck && r.moments.some((m) => m.what === 'wait'))
 }
 
 export const lab = view<Lab>({
-  problems: (d) => Object.keys(d.adds).flatMap((t) => items(parse(d.run)).filter((x) => d.adds[t][x] === undefined).map((x) => `${t} has no change for ${x}`)),
+  problems: (d) => {
+    const steps = ids(d.tries[0].run).split(' ').sort().join(' ')
+    return [
+      ...[...d.tries, ...d.goals].filter((x) => ids(x.run).split(' ').sort().join(' ') !== steps).map((x) => `“${x.run}” holds other steps than the first order`),
+      ...Object.keys(d.adds).flatMap((t) => items(parse(d.tries[0].run)).filter((x) => d.adds[t][x] === undefined).map((x) => `${t} has no change for ${x}`)),
+    ]
+  },
   controls: (d) => [
-    { kind: 'choice', key: 'task', label: 'Task', options: d.tasks.map((t) => [t.want, t.name]) },
-    { kind: 'order', key: 'order', label: 'The order of the steps', tries: [d.run], lane: (n) => `T${n}`, text: (step) => inColumn(parse(step)[0]).replace('commit', 'C').replace('abort', 'A'), say: (input: Input) => judgeLab(d, input.order, input.task as Want) },
+    { kind: 'choice', key: 'rule', label: 'Rule', options: [['strict', 'Strict 2PL'], ['none', 'No locks']] },
+    { kind: 'order', key: 'order', label: 'The order in which the steps arrive', items: parse(d.tries[0].run).map((o) => ({ id: o.id, group: o.t, text: name(o) })), tries: d.tries.map((t) => ({ name: t.name, order: ids(t.run) })) },
   ],
+  goals: (d) => d.goals.map((g): Goal => ({ ask: g.ask, why: g.why, solution: { rule: g.want === 'lost' ? 'none' : 'strict', order: ids(g.run) }, met: (input) => hasLab(d, input, g.want) })),
   make: (d, input) => {
-    const want = (input.task ?? d.tasks[0].want) as Want
-    const s = parse(input.order ?? d.run)
-    const [ts, done, locks] = [transactions(s), run(s, want), want === 'stuck']
-    return play(locks ? 'Your order, with strict 2PL' : 'Your order, without locks', s, done, { show: locks ? ['values', 'locks'] : ['values', 'order'], money: money(d, s), free: !locks }, (n, panels) => {
-      const said = judgeLab(d, input.order ?? d.run, want)
-      if (locks && done.stuck) n.step('Nobody can go on', said.say, panels(graph('Who waits for whom', ts, done.moments.at(-1)!.waits, done.stuck)), { result: 'deadlock' })
-      else verdict(n, done, panels)
+    const s = orderOf(d, input)
+    const locks = locked(input)
+    const [ts, done, m] = [transactions(s), runOf(s, locks), money(d, s)]
+    return play(locks ? 'Your order, with strict 2PL' : 'Your order, without locks', s, done, { show: locks ? ['values', 'locks'] : ['values', 'order'], money: m, free: !locks, names: d.names }, (n, panels) => {
+      const end = values(data(done.ran), m).base
+      const list = items(s).map((x) => `${x} = ${end[x]}`).join(', ')
+      if (done.stuck) return void n.step('Nobody can go on', `${and([...done.stuck].sort())} wait for each other, and strict 2PL lets nobody give a lock back before the commit.`, panels(graph('Who waits for whom', ts, done.moments.at(-1)!.waits, done.stuck)), { result: 'deadlock' })
+      const bad = wrong(d, s, done)
+      if (bad.length) return void n.step(`${and(bad)} is wrong: an update is lost`, `It should be ${items(s).map((x) => `${x} = ${right(d, x)}`).join(', ')}. Somebody wrote a number that was worked out from an old one.`, panels(), { result: list })
+      verdict(n, done, panels)
     })
   },
 })

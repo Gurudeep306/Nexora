@@ -81,15 +81,15 @@ $$\text{key of } W = \text{key of the owner} \;\cup\; \text{partial key of } W$$
 ::::example{#ex-train level="medium" title="A seat in a train" depth="quick"}
 `Train(tno, name)` has coaches, and `Coach(cno, class)` is weak: S1 exists in many trains. Give the key of Coach, and say what a double line and a single line mean here.
 
-:::step{why="Partial key of Coach"}
-`cno`
+:::step{why="It tells the coaches of one train apart."}
+`cno` is the partial key of Coach.
 :::
 
-:::step{why="Add the key of the owner."}
-{`tno`, `cno`}
+:::step{why="A weak set adds the key of its owner."}
+The full key is {`tno`, `cno`}.
 :::
 
-:::step{why="Double line at Coach, single line at Train"}
+:::step{why="The line is double at Coach and single at Train."}
 Every coach belongs to a train. A train may have no coach yet.
 :::
 
@@ -111,12 +111,12 @@ Delete the owner: does the other lose its name? Then the other one is weak, and 
 ::::example{#ex-lines view="row" level="easy" title="The lines of a bill" adds="the partial key starts again for every owner" depth="quick"}
 A bill has a number and a day. Its lines are numbered 1, 2, 3 and hold an item and a price. What is the key of Line?
 
-:::step{why="Is `lno` enough?"}
-No, every bill has a line 1.
+:::step{why="Every bill has a line 1."}
+`lno` alone is not enough.
 :::
 
 :::step{why="Borrow the owner’s key."}
-{`bno`, `lno`}
+The key is {`bno`, `lno`}.
 :::
 
 :::answer
@@ -130,12 +130,12 @@ No, every bill has a line 1.
 ::::example{#ex-childless view="row" level="medium" title="Employees and their children" adds="the owner may stand alone" depth="quick"}
 A company stores the children of its employees for the health insurance. A child is found by the employee and the first name. John has no children. Is this state allowed?
 
-:::step{why="Weak side: Child. Has every child an employee?"}
-Yes, all three do.
+:::step{why="All three children have a line."}
+The weak side is total: each child has an employee.
 :::
 
-:::step{why="Owner side: John has no line."}
-The owner side is not forced.
+:::step{why="John has no line, and that is allowed."}
+The owner side is partial.
 :::
 
 :::answer
@@ -149,12 +149,12 @@ The owner side is not forced.
 ::::example{#ex-chain view="row" level="gate" title="A bed in a room in a hostel" adds="an owner can be weak itself, and keys grow" depth="quick"}
 Hostel has the key `hname`. Room is weak with `rno`, and Bed is weak with `bno` and belongs to a room. What is the key of Bed, and how many attributes has it?
 
-:::step{why="Key of Room"}
-{`hname`, `rno`}
+:::step{why="Room is weak, and Hostel is its owner."}
+The key of Room is {`hname`, `rno`}.
 :::
 
 :::step{why="The owner of Bed is Room. Borrow its **full** key."}
-{`hname`, `rno`, `bno`}
+The key of Bed is {`hname`, `rno`, `bno`}.
 :::
 
 :::answer
@@ -200,15 +200,15 @@ Now you: say what each symbol stands for.
 ::::example{#ex-read-figure level="medium" title="Read a diagram" depth="quick"}
 A figure shows Bank (rectangle), Branch (double rectangle), a double diamond `has` between them, `code` underlined at Bank and `bno` with a dashed underline at Branch. Write down what you know.
 
-:::step{why="Double rectangle"}
+:::step{why="It is drawn as a double rectangle."}
 Branch is weak.
 :::
 
-:::step{why="Double diamond"}
+:::step{why="The double diamond leads to it."}
 Bank is the owner.
 :::
 
-:::step{why="Dashed underline"}
+:::step{why="It has a dashed underline."}
 `bno` is only a partial key.
 :::
 
@@ -230,12 +230,12 @@ The shape says **what** it is: rectangle entity set, diamond relationship, oval 
 ::::example{#ex-two-diamonds view="row" level="easy" title="Two diamonds at one weak box" adds="only the diamond that lends the key is double" depth="quick"}
 Line is weak and belongs to Bill through `contains`. It is also joined to Item through `of`. Which diamonds have a double border?
 
-:::step{why="Which one leads to the owner whose key is borrowed?"}
-`contains`
+:::step{why="It leads to Bill, whose key is borrowed."}
+`contains` is the double diamond.
 :::
 
-:::step{why="What does `of` do?"}
-It only says which item is meant.
+:::step{why="It only says which item is meant."}
+`of` stays a normal diamond.
 :::
 
 :::answer
@@ -246,16 +246,16 @@ Only **contains**.
 ::::example{#ex-symbol-sort view="row" level="medium" title="A hostel, drawn step by step" adds="all four marks come together" depth="quick"}
 Someone draws Room with a double rectangle, but leaves `has` single and the line single. What is missing, and why?
 
-:::step{why="Room is weak, so it borrows a key."}
-The diamond must show through which relationship: double.
+:::step{why="Room borrows a key, and the diamond must show from where."}
+The diamond becomes double.
 :::
 
 :::step{why="A room without a hostel has no name."}
-The line must be double.
+The line at Room becomes double.
 :::
 
 :::step{why="`number` is only half a key."}
-dashed underline
+It gets a dashed underline.
 :::
 
 :::answer
@@ -266,16 +266,16 @@ Three marks are missing. **The four always come together.** Play the figure once
 ::::example{#ex-make-strong view="row" level="gate" title="Give it a number, and it is strong" adds="weakness is a choice of the designer" depth="quick"}
 A copy of a book was found by ISBN and copy number. Now each copy gets a barcode that is unique in the whole library. What changes in the diagram?
 
-:::step{why="Is there a key of its own now?"}
-Yes: `barcode`. A normal rectangle, underlined key.
+:::step{why="`barcode` is a key of its own now."}
+Copy becomes a normal rectangle with an underlined key.
 :::
 
-:::step{why="Does Copy still belong to a book?"}
-Yes, but no key is borrowed: a normal diamond.
+:::step{why="A copy still belongs to a book, but no key is borrowed."}
+The diamond becomes a normal one.
 :::
 
-:::step{why="May the double line stay?"}
-Yes, if every copy must have a book. That is a rule of the library now.
+:::step{why="It is now a rule of the library that every copy has a book."}
+The double line may stay.
 :::
 
 :::answer
@@ -289,12 +289,12 @@ Copy is **strong**, and only the double **line** may stay.
 ::::example{#ex-total-not-weak view="row" level="gate" title="Total, but not weak" adds="a double line alone proves nothing" depth="quick"}
 Every order must have a customer, and orders are numbered through the whole shop. Is Order weak?
 
-:::step{why="Total participation at Order"}
-double line
+:::step{why="A double line means total participation."}
+Every order has a customer.
 :::
 
-:::step{why="Has Order a key of its own?"}
-Yes, the order number.
+:::step{why="Order has a key of its own: the order number."}
+Order is a strong entity set.
 :::
 
 :::answer

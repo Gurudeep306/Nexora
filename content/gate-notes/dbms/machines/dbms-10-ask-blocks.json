@@ -1,0 +1,26 @@
+{
+  "kind": "database",
+  "view": "index/ask",
+  "title": "Your turn: blocks of an index",
+  "data": {
+    "ask": "12,000 records, 8 in a file block. The index is sparse, 40 entries fit in an index block. How many blocks do all levels have together?",
+    "clue": "Who gets an entry: each record or each block?",
+    "label": "Blocks",
+    "options": [
+      "38",
+      "39",
+      "308",
+      "309"
+    ],
+    "what": "index blocks",
+    "run": "pour",
+    "data": {
+      "records": 12000,
+      "record": 100,
+      "block": 800,
+      "entry": 20,
+      "kind": "sparse",
+      "fixed": true
+    }
+  }
+}

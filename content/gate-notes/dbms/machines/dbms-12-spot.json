@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "view": "schedules/spot",
+  "title": "Your turn: what went wrong?",
+  "data": {
+    "start": {
+      "A": 5000
+    },
+    "script": "r2(A); r1(A); w1(A) = A - 1000; c1; w2(A) = A * 1.1; c2",
+    "ask": "T1 takes 1000 from A, T2 adds 10%. What is this?"
+  }
+}

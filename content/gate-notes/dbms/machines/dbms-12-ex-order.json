@@ -1,0 +1,18 @@
+{
+  "kind": "database",
+  "view": "schedules/run",
+  "title": "An order is cancelled",
+  "data": {
+    "start": {
+      "Stock": 8,
+      "Orders": 40
+    },
+    "about": "T1 sells one book: one less in stock, one more order. Then the payment is refused.",
+    "runs": [
+      {
+        "name": "The refused order",
+        "script": "r1(Stock); w1(Stock) = Stock - 1; r1(Orders); w1(Orders) = Orders + 1; a1"
+      }
+    ]
+  }
+}

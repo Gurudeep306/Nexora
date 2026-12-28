@@ -1,0 +1,33 @@
+{
+  "kind": "database",
+  "view": "schedules/run",
+  "title": "Which results are right?",
+  "hint": "Even the two runs that go one after the other do not agree. Both are right.",
+  "data": {
+    "start": {
+      "A": 5000,
+      "B": 1000
+    },
+    "sum": true,
+    "quiet": true,
+    "about": "T1 moves 1000 from A to B. T2 adds 10% interest to both accounts.",
+    "runs": [
+      {
+        "name": "T1, then T2",
+        "script": "r1(A); w1(A) = A - 1000; r1(B); w1(B) = B + 1000; r2(A); w2(A) = A * 1.1; r2(B); w2(B) = B * 1.1"
+      },
+      {
+        "name": "T2, then T1",
+        "script": "r2(A); w2(A) = A * 1.1; r2(B); w2(B) = B * 1.1; r1(A); w1(A) = A - 1000; r1(B); w1(B) = B + 1000"
+      },
+      {
+        "name": "Mixed",
+        "script": "r1(A); w1(A) = A - 1000; r2(A); w2(A) = A * 1.1; r1(B); w1(B) = B + 1000; r2(B); w2(B) = B * 1.1"
+      },
+      {
+        "name": "Mixed badly",
+        "script": "r1(A); w1(A) = A - 1000; r2(A); w2(A) = A * 1.1; r2(B); w2(B) = B * 1.1; r1(B); w1(B) = B + 1000"
+      }
+    ]
+  }
+}

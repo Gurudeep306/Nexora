@@ -1,0 +1,141 @@
+{
+  "kind": "database",
+  "view": "forms/rejoin",
+  "title": "What do the parts share?",
+  "hint": "Is the shared column a key of one part?",
+  "data": {
+    "cases": [
+      {
+        "name": "AB, BC",
+        "table": {
+          "name": "r",
+          "cols": [
+            "A",
+            "B",
+            "C"
+          ],
+          "rows": [
+            [
+              1,
+              5,
+              7
+            ],
+            [
+              2,
+              5,
+              8
+            ],
+            [
+              3,
+              6,
+              8
+            ]
+          ]
+        },
+        "parts": [
+          {
+            "name": "AB",
+            "cols": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "name": "BC",
+            "cols": [
+              "B",
+              "C"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "AB, AC",
+        "table": {
+          "name": "r",
+          "cols": [
+            "A",
+            "B",
+            "C"
+          ],
+          "rows": [
+            [
+              1,
+              5,
+              7
+            ],
+            [
+              2,
+              5,
+              8
+            ],
+            [
+              3,
+              6,
+              8
+            ]
+          ]
+        },
+        "parts": [
+          {
+            "name": "AB",
+            "cols": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "name": "AC",
+            "cols": [
+              "A",
+              "C"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "A, BC",
+        "table": {
+          "name": "r",
+          "cols": [
+            "A",
+            "B",
+            "C"
+          ],
+          "rows": [
+            [
+              1,
+              5,
+              7
+            ],
+            [
+              2,
+              5,
+              8
+            ],
+            [
+              3,
+              6,
+              8
+            ]
+          ]
+        },
+        "parts": [
+          {
+            "name": "A",
+            "cols": [
+              "A"
+            ]
+          },
+          {
+            "name": "BC",
+            "cols": [
+              "B",
+              "C"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

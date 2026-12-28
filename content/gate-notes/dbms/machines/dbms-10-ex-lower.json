@@ -1,0 +1,50 @@
+{
+  "kind": "database",
+  "view": "index/remove",
+  "title": "One key, one level less",
+  "data": {
+    "fixed": true,
+    "rules": {
+      "type": "b",
+      "order": 3
+    },
+    "start": [
+      [
+        40
+      ],
+      [
+        [
+          20
+        ],
+        [
+          [
+            10
+          ]
+        ],
+        [
+          [
+            30
+          ]
+        ]
+      ],
+      [
+        [
+          60
+        ],
+        [
+          [
+            50
+          ]
+        ],
+        [
+          [
+            70
+          ]
+        ]
+      ]
+    ],
+    "tries": [
+      "10"
+    ]
+  }
+}

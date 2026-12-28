@@ -2114,7 +2114,8 @@
           "reason": "Minimum-age employees are precisely the ones that never join."
         }
       ],
-      "verification": "Ages {20, 20, 30, 40}: output = employees aged 30 and 40 — all but the minimum-age ones."
+      "verification": "Ages {20, 20, 30, 40}: output = employees aged 30 and 40 — all but the minimum-age ones.",
+      "shortcut": "Ask who can never satisfy $age > age1$: the youngest. They alone are missing, so the result is everybody whose age is not the minimum. Check with 20, 30, 40: $\\{30, 40\\}$, which rules out A, B and D.\n\n- **Works when:** the table is compared with its own copy.\n- **Fails when:** you see $>$ and think “maximum”. The oldest are only some of those who are in."
     },
     "cse-2021-1-cs-28": {
       "approach": "Concept tested: **tracing a synchronous T counter**. Each T input says which bit flips; compute all three from the present state, then flip them together.",
@@ -2573,7 +2574,8 @@
           "reason": "S2 is conflict serializable (≡ T2 T1)."
         }
       ],
-      "verification": "Serial T2 T1 keeps every conflicting pair of S2 in the same order: w2(y) < r1(y) and r2(x) < w1(x) ✓."
+      "verification": "Serial T2 T1 keeps every conflicting pair of S2 in the same order: w2(y) < r1(y) and r2(x) < w1(x) ✓.",
+      "shortcut": "Two transactions: who is first on each item? $S_1$: on $y$ it is $T_1$, on $x$ it is $T_2$. Circle. $S_2$: on both it is $T_2$. Right.\n\n- **Works when:** only two transactions take part.\n- **Fails when:** there are three. Each two can agree, and the circle still runs through all of them."
     },
     "cse-2021-1-cs-33": {
       "approach": "Join the fragments step by step; each join is lossless when the common attributes are a key (via the FDs) of one side. A fragment sharing no attributes with the rest makes the decomposition lossy.",
@@ -2629,7 +2631,8 @@
           "reason": "D1 is lossless."
         }
       ],
-      "verification": "Chase test for D1: the row of (P,Q,S,T) becomes all-distinguished after applying Q → Y, Y → ZW and P → X ✓."
+      "verification": "Chase test for D1: the row of (P,Q,S,T) becomes all-distinguished after applying Q → Y, Y → ZW and P → X ✓.",
+      "shortcut": "The key is $PQST$. $D_1$ has it as a part. In $D_2$ no part holds it: lossy at once. For $D_1$ merge over $PT$, $Q$ and $Y$, each a key of the part that comes in.\n\n- **Works when:** no part holds a candidate key. That alone proves “lossy”.\n- **Fails when:** a part does hold a key. Then lossless still has to be shown."
     },
     "cse-2021-1-cs-34": {
       "approach": "By Lagrange, a proper non-trivial subgroup of a group of order 6 has order 2 or 3 — prime, hence cyclic; G itself can be the non-abelian S3.",

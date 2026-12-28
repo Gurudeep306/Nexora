@@ -917,7 +917,8 @@
       "pitfalls": [
         "Confusing with 3NF, which always has a lossless and dependency-preserving decomposition."
       ],
-      "verification": "Classic example: Street–City–Zip with $\\{Street, City\\}\\to Zip$, $Zip \\to City$."
+      "verification": "Classic example: Street–City–Zip with $\\{Street, City\\}\\to Zip$, $Zip \\to City$.",
+      "shortcut": "One table is enough: $AB \\to C$, $C \\to B$. It must be cut at $C \\to B$, and then no part holds $A$, $B$ and $C$. So: false.\n\n- **Works when:** the statement promises both properties for every table.\n- **Fails when:** the statement is about 3NF. For 3NF it is true."
     },
     "cse-1994-a-3-7": {
       "approach": "Keys are properties of the schema (all legal instances), not of one instance; one instance can only refute a key, never prove it.",
@@ -950,7 +951,8 @@
       "pitfalls": [
         "Inferring constraints from sample data."
       ],
-      "verification": "The converse does hold: a repeated $A$ value in an instance proves $A$ is *not* a key."
+      "verification": "The converse does hold: a repeated $A$ value in an instance proves $A$ is *not* a key.",
+      "shortcut": "Rows can only say no. Distinct values in one instance do not bind the next one: **No**.\n\n- **Works when:** the claim is about the schema R.\n- **Fails when:** the question asks for a key of **this instance**. Then distinct values are enough."
     },
     "cse-1994-a-3-8": {
       "approach": "Remove from $R$ everything that is not in $S$; what remains is exactly $R\\cap S$.",
@@ -979,7 +981,8 @@
       "pitfalls": [
         "Writing $(R\\cup S) - (R - S) - (S - R)$ — correct but uses more operators."
       ],
-      "verification": "$R=\\{1,2,3\\}$, $S=\\{2,3,4\\}$: $R-S=\\{1\\}$, $R-\\{1\\}=\\{2,3\\}=R\\cap S$ ✔"
+      "verification": "$R=\\{1,2,3\\}$, $S=\\{2,3,4\\}$: $R-S=\\{1\\}$, $R-\\{1\\}=\\{2,3\\}=R\\cap S$ ✔",
+      "shortcut": "In both means: in $R$, and not only in $R$. Only in $R$ is $R - S$, so $R \\cap S = R - (R - S)$, two operators. One operator gives $R \\cup S$, $R - S$ or $S - R$, and none of them is $\\cap$.\n\n- **Works when:** $R$ and $S$ have the same shape.\n- **Fails when:** you start with $R \\cup S$ and take $R - S$ away. That leaves all of $S$."
     },
     "cse-1994-a-3-9": {
       "approach": "Restrict the injection that witnesses countability of the set to the subset.",
@@ -3089,7 +3092,8 @@
       "pitfalls": [
         "Using $\\sigma_{cno\\ne322}$ instead of set difference."
       ],
-      "verification": "Small instance: S1 in {322, 101}, S2 in {101}, S3 in none → result {S2, S3}, as required."
+      "verification": "Small instance: S1 in {322, 101}, S2 in {101}, S3 in none → result {S2, S3}, as required.",
+      "shortcut": "Cross out the “not”: $\\pi_{rollno}(\\sigma_{cno = 322}(REGISTERED\\_FOR))$. Take it from everybody: $\\pi_{rollno}(STUDENTS) - \\dots$\n\n- **Works when:** the candidates come from $STUDENTS$, so that those without any course are in.\n- **Fails when:** you write $\\sigma_{cno \\ne 322}$. It keeps students who have 322 and another course."
     },
     "cse-1994-b-36-b": {
       "approach": "Group STUDENTS by year and take MIN(age) in each group.",

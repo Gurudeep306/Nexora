@@ -1,0 +1,8 @@
+{
+  "kind": "database",
+  "view": "schedules/states",
+  "title": "The balance is too small",
+  "data": {
+    "first": "stop"
+  }
+}

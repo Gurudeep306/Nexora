@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "What DISTINCT takes away",
+  "hint": "r had the 1 twice. The answer has it once.",
+  "data": {
+    "setup": "CREATE TABLE r (w integer);\nCREATE TABLE s (y integer);\nINSERT INTO r VALUES (1), (1), (2);\nINSERT INTO s VALUES (7), (8);",
+    "sql": "SELECT DISTINCT w\nFROM r, s"
+  }
+}

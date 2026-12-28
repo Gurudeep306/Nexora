@@ -190,9 +190,12 @@ int main() {
 
 int main() {
     std::vector<int> v = {72, 35, 90, 58};
-    std::cout << std::count_if(v.begin(), v.end(), [](int m) { return m >= 40; })
-              << " passed, best " << *std::max_element(v.begin(), v.end())
-              << ", sum " << std::accumulate(v.begin(), v.end(), 0) << "\n";
+    auto passed = [](int m) { return m >= 40; };
+    std::cout << std::count_if(v.begin(), v.end(), passed)
+              << " passed, best "
+              << *std::max_element(v.begin(), v.end())
+              << ", sum "
+              << std::accumulate(v.begin(), v.end(), 0) << "\n";
 }
 `,
       out: '3 passed, best 90, sum 255\n',

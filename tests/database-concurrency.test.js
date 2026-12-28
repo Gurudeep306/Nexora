@@ -140,22 +140,23 @@ test('validation, snapshots and the four levels', async () => {
   assert.deepEqual(table, { 'read uncommitted': V.TROUBLES, 'read committed': V.TROUBLES.slice(1), 'repeatable read': ['phantom'], serializable: [] });
 });
 
-test('the schedule lab judges every order of its steps', async () => {
+test('the lock lab judges every order of its steps', async () => {
   const S = await load('schedule.ts');
-  const { judgeLab } = await import(pathToFileURL(path.join(root, 'client/src/motion/database/locking/lab.ts')).href);
+  const { hasLab } = await import(pathToFileURL(path.join(root, 'client/src/motion/database/locking/lab.ts')).href);
   const { data } = JSON.parse(fs.readFileSync(path.join(root, 'content/gate-notes/dbms/machines/dbms-13-lab.json'), 'utf8'));
-  const one = S.parse(data.run);
+  const one = S.parse(data.tries[0].run);
   const all = S.mixes(['T1', 'T2'].map((t) => one.filter((o) => o.t === t)));
-  const count = { lost: 0, fine: 0, stuck: 0 };
+  const count = { waits: 0, stuck: 0, lost: 0 };
   for (const s of all) {
-    const at = (t, act, x) => s.findIndex((o) => o.t === t && o.act === act && o.item === x);
-    // Two visits of one item overlap when each has read before the other has written.
-    const over = (x) => at('T1', 'r', x) < at('T2', 'w', x) && at('T2', 'r', x) < at('T1', 'w', x);
-    const first = at('T1', 'r', 'A') < at('T2', 'r', 'A') ? ['T1', 'T2'] : ['T2', 'T1'];
-    const same = ['A', 'B'].every((x) => at(first[0], 'w', x) < at(first[1], 'r', x));
-    const want = { lost: over('A') || over('B'), fine: same && at(first[1], 'r', 'A') < at(first[0], 'w', 'B'), stuck: over('A') };
-    for (const [k, v] of Object.entries(want)) {
-      assert.equal(judgeLab(data, S.write(s), k).ok, v, `${k}: ${S.write(s)}`);
+    const at = (id) => s.findIndex((o) => o.id === id);
+    const over = (x) => at(`r1${x}`) < at(`w2${x}`) && at(`r2${x}`) < at(`w1${x}`);
+    // T1 goes A, B and T2 goes B, A: they stand still when each has its first item before it asks for its second.
+    const stuck = at('r1A') < at('r2A') && at('r2B') < at('r1B');
+    // Without that, whoever has both first is the first; the other waits if it asks before that commit.
+    const waits = !stuck && (at('r1B') < at('r2B') ? at('r2B') < at('c1') : at('r1A') < at('c2'));
+    for (const [k, v] of Object.entries({ waits, stuck, lost: over('A') || over('B') })) {
+      const order = s.map((o) => o.id).join(' ');
+      assert.equal(hasLab(data, { order, rule: k === 'lost' ? 'none' : 'strict' }, k), v, `${k}: ${S.write(s)}`);
       count[k] += v;
     }
   }

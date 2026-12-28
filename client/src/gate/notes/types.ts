@@ -8,6 +8,8 @@ import type { FigureSpec } from '@/motion/figures'
 import type { StringsSpec } from '@/motion/strings/spec'
 import type { PatternSpec } from '@/motion/regular/spec'
 import type { RegexSpec } from '@/motion/regex/spec'
+import type { Ran } from '@/sql/lab'
+import type { SolveProblem } from '@/sql/ui/SolveCard'
 
 export type NotesColor =
   | 'accent'
@@ -59,6 +61,8 @@ export type BlockName =
   | 'tricks'
   | 'pattern'
   | 'regex'
+  | 'sql'
+  | 'solve'
   | 'lab'
   | 'table'
   | 'summary'
@@ -76,6 +80,10 @@ export interface DirectiveNode {
   why?: Inline[]
   c: Node[]
   line: number
+  /** :::sql only: the statements, what is run before them, and what PostgreSQL answered. */
+  sql?: string
+  setup?: string
+  ran?: Omit<Ran, 'ms'>
   /** :::formulas only: the subject's formulas by chapter. */
   sheet?: SheetChapter<FormulaEntry>[]
   /** :::tricks only: the subject's tricks by chapter. */
@@ -215,6 +223,8 @@ export interface Lesson {
   pyqLinks: PyqLink[]
   pyqs: string[]
   practice: string[]
+  /** Problems answered by writing SQL (:::solve). */
+  solves?: string[]
   viz: string[]
   /** Automata figures (:::machine). */
   machines?: string[]
@@ -232,6 +242,7 @@ export interface LessonPayload {
   lesson: Lesson
   chapter: { id: string; n: number; title: string }
   practice: Record<string, PracticeQuestion>
+  solves?: Record<string, SolveProblem<Node[]>>
   viz: Record<string, VizSpec>
   machines?: Record<string, FigureSpec>
   strings?: Record<string, StringsSpec>

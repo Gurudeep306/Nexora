@@ -1,0 +1,56 @@
+{
+  "kind": "database",
+  "view": "index/entries",
+  "title": "The students of year 1",
+  "data": {
+    "fixed": true,
+    "rows": [
+      [
+        1,
+        "Asha",
+        2
+      ],
+      [
+        2,
+        "Ravi",
+        2
+      ],
+      [
+        3,
+        "Nisha",
+        3
+      ],
+      [
+        4,
+        "Omar",
+        1
+      ],
+      [
+        5,
+        "Divya",
+        3
+      ],
+      [
+        6,
+        "Kiran",
+        2
+      ],
+      [
+        7,
+        "Ravi",
+        3
+      ],
+      [
+        8,
+        "Zoya",
+        1
+      ]
+    ],
+    "id": 0,
+    "by": 2,
+    "field": "year",
+    "per": 2,
+    "want": 1,
+    "sorted": true
+  }
+}

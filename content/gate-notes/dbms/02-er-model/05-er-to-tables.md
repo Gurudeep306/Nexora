@@ -89,16 +89,16 @@ Attributes of the diamond go where the diamond goes. If the side with the column
 ::::example{#ex-college level="medium" title="A small college" depth="quick"}
 `Student(roll, name)`, `Hostel(hid, warden)`, `Club(cid, title)`. A student lives in at most one hostel. Students join clubs, M:N, since a certain date. Write all tables.
 
-:::step{why="Three boxes"}
-three tables
+:::step{why="Each box gets a table."}
+Three tables: Student, Hostel, Club
 :::
 
 :::step{why="*lives in* is N:1 from Student."}
-column `hid` in Student
+Student gets the column `hid`.
 :::
 
 :::step{why="*joins* is M:N with an attribute."}
-own table with both keys and `since`
+It gets its own table with both keys and `since`.
 :::
 
 :::answer
@@ -127,12 +127,12 @@ The table of an M:N relationship has the keys of both sides. Together they are i
 ::::example{#ex-ticket view="row" level="easy" title="A diamond with a date" adds="the attribute goes where the diamond goes" depth="quick"}
 Members borrow books, M:N, and each loan has a due date. Which columns has the table of *borrows*, and what is its key?
 
-:::step{why="Both keys come in."}
-`mid`, `isbn`
+:::step{why="An M:N table holds the keys of both boxes."}
+`mid` and `isbn` come in.
 :::
 
 :::step{why="The date hangs on the diamond."}
-`due` comes too
+`due` comes in too.
 :::
 
 :::answer
@@ -147,11 +147,11 @@ Members borrow books, M:N, and each loan has a due date. Which columns has the t
 Each employee reports to at most one other employee. How is this N:1 relationship from Employee to Employee stored?
 
 :::step{why="The many side is Employee."}
-One more column in Employee.
+Employee gets one more column.
 :::
 
-:::step{why="It holds the key of the other side."}
-Again an `eid`, under a new name.
+:::step{why="It holds the key of the other side, which is Employee again."}
+The column is an `eid` under a new name.
 :::
 
 :::answer
@@ -165,11 +165,11 @@ Again an `eid`, under a new name.
 ::::example{#ex-heads view="row" level="gate" title="Which side takes the key?" adds="in a 1:1 the total side is the better place" depth="quick"}
 Every department has one head, a teacher. Most teachers are no head. 90 teachers, 6 departments. Compare the two places for the foreign key.
 
-:::step{why="In Teacher: a column for the department."}
+:::step{why="In Teacher, only the 6 heads fill the column."}
 $90 - 6 = 84$ cells are NULL.
 :::
 
-:::step{why="In Dept: a column for the teacher."}
+:::step{why="In Dept, every department has a head."}
 0 cells are NULL.
 :::
 
@@ -216,15 +216,15 @@ A triangle can be stored in three ways. Play all three with the same four people
 ::::example{#ex-hotel level="medium" title="A hotel with everything" depth="quick"}
 `Hotel(hno, name)` has several phones. `Room` is weak, with number `rno` and `beds`. A room has an address label made of floor and wing. Write the tables.
 
-:::step{why="Strong box"}
+:::step{why="It is a strong box."}
 `Hotel(`**`hno`**`, name)`
 :::
 
-:::step{why="Multivalued attribute"}
+:::step{why="`phone` is multivalued."}
 `Hotel_phone(`**`hno, phone`**`)`
 :::
 
-:::step{why="Weak box, with the parts of the composite attribute"}
+:::step{why="It is a weak box, and a composite attribute leaves only its parts."}
 `Room(`**`hno, rno`**`, beds, floor, wing)`
 :::
 
@@ -246,12 +246,12 @@ A double **oval** and a double **rectangle** each become a table whose key begin
 ::::example{#ex-phones view="row" level="easy" title="Phones and an address" adds="parts are columns, several values are rows" depth="quick"}
 A clinic has the key `cno`, an address made of street and city, and several phones. How many tables, and which columns?
 
-:::step{why="Composite: only the parts"}
-`street`, `city` are columns of Clinic.
+:::step{why="Of a composite attribute only the parts are stored."}
+`street` and `city` are columns of Clinic.
 :::
 
-:::step{why="Multivalued: one row for each phone"}
-table with `cno` and `phone`
+:::step{why="A multivalued attribute has one row for each value."}
+A second table has `cno` and `phone`.
 :::
 
 :::answer
@@ -265,12 +265,12 @@ table with `cno` and `phone`
 ::::example{#ex-weak-loan view="row" level="medium" title="A weak box with two relationships" adds="only the identifying diamond vanishes for free" depth="quick"}
 Line is weak with owner Bill, and each line is of one Item. Write the table of Line.
 
-:::step{why="Borrow the key of Bill."}
-`bno`, `lno` form the key.
+:::step{why="Line is weak and borrows the key of Bill."}
+`bno` and `lno` form the key.
 :::
 
 :::step{why="*of* is N:1 from Line to Item."}
-one column `ino`
+Line gets the column `ino`.
 :::
 
 :::answer
@@ -284,16 +284,16 @@ one column `ino`
 ::::example{#ex-isa-choose view="row" level="gate" title="Which way for a triangle?" adds="the setting decides which way is possible" depth="quick"}
 Employees are drivers or cooks. Some are both, and some are neither. Which of the three ways loses or doubles data?
 
-:::step{why="Only Driver and Cook tables"}
-An employee who is neither has no table. One who is both has the name twice.
+:::step{why="Only Driver and Cook have tables."}
+Who is neither has no table. Who is both has the name twice.
 :::
 
-:::step{why="A table for each box"}
-everybody has a row in Employee
+:::step{why="Each box has a table."}
+Everybody has a row in Employee.
 :::
 
-:::step{why="One table for all"}
-nobody is lost, and there are NULLs
+:::step{why="One table holds all."}
+Nobody is lost, but there are NULLs.
 :::
 
 :::answer

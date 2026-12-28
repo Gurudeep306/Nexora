@@ -12,6 +12,7 @@ import type { Ask } from '../content/languages/pack'
 import { Inline } from '../md'
 import { PL_LANGS, plInfo, usePlLang, type PlLang } from '../content/languages/langs'
 import './lab-ink.css'
+import { setIn, Soft, softBreaks } from './pl/Code'
 
 /*
   A lab of the programming languages course under Nexora Ink
@@ -27,6 +28,24 @@ const DryRunPanel = lazy(() => import('@/components/solve/dryrun/DryRunPanel').t
 const RETRY_S = 5
 const UNDO_MS = 6000
 
+function Source({ line, lang }: { line: string; lang: PlLang }) {
+  const breaks = softBreaks(line)
+  let at = 0
+  return (
+    <>
+      {tokenize(line, lang).map((t, k) => {
+        const start = at
+        at += t.t.length
+        return (
+          <span key={k} className={t.k ? `tok-${t.k}` : undefined}>
+            <Soft text={t.t} from={start} breaks={breaks} />
+          </span>
+        )
+      })}
+    </>
+  )
+}
+
 function Highlighted({ code, lang, marks }: { code: string; lang: PlLang; marks?: Set<number> }) {
   return (
     <pre className="lab-code" tabIndex={0} aria-label={`${plInfo(lang).label} code`}>
@@ -35,12 +54,8 @@ function Highlighted({ code, lang, marks }: { code: string; lang: PlLang; marks?
           <span className="lab-ln" aria-hidden="true">
             {i + 1}
           </span>
-          <span>
-            {tokenize(l, lang).map((t, k) => (
-              <span key={k} className={t.k ? `tok-${t.k}` : undefined}>
-                {t.t}
-              </span>
-            ))}
+          <span className="lab-src" style={setIn(l)}>
+            <Source line={l} lang={lang} />
             {!l && ' '}
           </span>
         </div>

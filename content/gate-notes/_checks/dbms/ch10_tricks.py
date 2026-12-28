@@ -1,0 +1,307 @@
+"""Chapter 10: every trick where it works and where it is said to fail, every folded example, and each past question with its trick."""
+import itertools
+import json
+import math
+import random
+
+from _figs10 import COURSES, FIGS, KEYS12, MIXED, ROWS, TEACHERS
+from _lib_btree import Tree, btree_order, build, drawn, inner_order, leaf_order, sound
+from _lib_storage import lay, worst_halvings
+from _tricks import finish, proves
+from dbmslib import BANK, key
+
+rnd = random.Random(10)
+
+
+def cut(rows, per):
+    return [rows[i:i + per] for i in range(0, len(rows), per)]
+
+
+def rises(xs):
+    return all(a <= b for a, b in zip(xs, xs[1:]))
+
+
+# ──────────────────────────────────────────────────────────── 1  index-kinds
+@proves("trick-order-of-file", "ex-grade", "ex-first-year", "ex-worth", "cse-2015-1-cs-24", "cse-2013-cs-15")
+def the_order_of_the_file():
+    """Rows with equal values share blocks when the file is in the order of the index, and need not when it is not."""
+    def blocks(rows, col, want, per=2):
+        return [i for i, b in enumerate(cut(rows, per)) for r in b if r[col] == want]
+    assert blocks(ROWS, 4, 8.2) == [0, 1]
+    assert set(blocks(sorted(ROWS, key=lambda r: r[3]), 3, 1)) == {0}
+    for _ in range(200):
+        rows = [rnd.randint(1, 9) for _ in range(60)]
+        k = rows.count(5)
+        near = {i for i, b in enumerate(cut(sorted(rows), 4)) if 5 in b}
+        far = {i for i, b in enumerate(cut(rows, 4)) if 5 in b}
+        assert math.ceil(k / 4) <= len(near) <= math.ceil(k / 4) + 1 and len(far) <= k
+    assert 0.15 * 500 * 10 == 750 > 500
+    key("cse-2015-1-cs-24", "C"), key("cse-2013-cs-15", "C")
+
+
+@proves("trick-key-ordering", "cse-2008-cs-16")
+def three_names():
+    """The two questions give three names."""
+    name = {(True, True): "primary", (True, False): "clustering"}
+    options = {"A": (True, False), "B": (False, False), "C": (True, True), "D": (False, True)}  # (ordering, key)
+    key("cse-2008-cs-16", next(o for o, x in options.items() if name.get(x) == "clustering"))
+
+
+def sparse_find(blocks, k):
+    """The block that a sparse index leads to, or None."""
+    entry = max((b[0] for b in blocks if b[0] <= k), default=None)
+    return next((b for b in blocks if b[0] == entry), None)
+
+
+@proves("trick-can-be-sparse", "ex-not-there", "ex-lost", "ex-values", "cse-2026-2-cs-36")
+def sparse():
+    """A sparse index finds every key of a sorted file, and loses keys of other files. Buckets are not sorted either."""
+    good, bad = cut(KEYS12, 3), cut(MIXED, 3)
+    assert all(k in sparse_find(good, k) for k in KEYS12) and [b[0] for b in good] == [4, 18, 36]
+    assert sparse_find(good, 30) == [18, 25, 31]
+    assert bad == [[31, 4, 18], [50, 9, 36], [13, 42, 25]] and sparse_find(bad, 42) == [31, 4, 18]
+    buckets = [[k for k in KEYS12 if k % 3 == r] for r in range(3)]
+    assert any(k not in (sparse_find([b for b in buckets if b], k) or []) for k in KEYS12)
+    assert len(set(range(8))) == 8
+    key("cse-2026-2-cs-36", "A")
+
+
+@proves("trick-first-pair", "ex-teachers", "ex-courses", "ex-two-fit", "cse-1998-a-35")
+def which_column():
+    """Exactly the columns that run sorted can be the search key."""
+    def fit(rows, order):
+        by = {r[0]: r for r in rows}
+        return [c for c in range(1, len(rows[0])) if rises([by[i][c] for i in order])]
+    for name, rows, want in (("ex-teachers", TEACHERS, 3), ("ex-courses", COURSES, 1)):
+        assert fit(rows, FIGS[name]["list"]) == [want], name
+    assert [TEACHERS[i - 1][3] for i in (4, 2, 5, 3, 1)] == [60000, 70000, 70000, 80000, 90000]
+    assert [FIGS["ex-courses"]["cols"][c] for c in (2, 3)] == ["credits", "dept"] and [COURSES[i - 1][2] for i in (3, 4)] == [4, 3]
+    f = FIGS["listed"]
+    assert fit(f["rows"], f["list"]) == [3]
+    assert fit([[1, 1, 6.5], [2, 1, 7.5], [3, 2, 8.0]], [1, 2, 3]) == [1, 2]
+    people = [[1, 27, "Rama", "CON", "A"], [2, 22, "Abdul", "ENG", "A"], [3, 28, "Jeniffer", "DOC", "B"], [4, 32, "Maya", "SER", "D"], [5, 24, "Dev", "MUS", "C"]]
+    assert all(str(r[1]) in BANK["cse-1998-a-35"]["text"] and r[3] in BANK["cse-1998-a-35"]["text"] for r in people)
+    assert fit(people, [1, 3, 2, 5, 4]) == [3]
+    key("cse-1998-a-35", "C")
+
+# ──────────────────────────────────────────────────────────── 2  index-sizes
+def stack(entries, fan):
+    out = [math.ceil(entries / fan)]
+    while out[-1] > 1:
+        out.append(math.ceil(out[-1] / fan))
+    return out
+
+
+def of(name):
+    """The levels of a `pour` figure."""
+    f = FIGS[name]
+    first = f["records"] if f["kind"] == "dense" else lay(f["records"], f["record"], f["block"])
+    return stack(first, f["block"] // f["entry"])
+
+
+@proves("trick-who-gets-entry", "trick-no-record-size", "ex-dense", "ex-million", "ex-backwards", "cse-2021-2-cs-21", "cse-2008-cs-70", "cse-1993-ii-b-14")
+def entries_and_levels():
+    """Dense counts records, sparse counts blocks; the three questions follow."""
+    assert of("ex-dense") == [157, 5, 1] and of("ex-million") == [1000, 10, 1] and sum(of("ex-million")) == 1011
+    assert max(n for n in range(16000, 17000) if len(stack(n, 128)) == 2) == 128**2 == 16384 and 16384 * 10 == 163_840
+    assert 4096 // 19 == 215 and stack(150_000, 215)[0] == 698
+    key("cse-2021-2-cs-21", 698)
+    assert 16384 == 2**14 and 1024 // 16 == 64 and stack(16384, 64)[:2] == [256, 4] and lay(16384, 32, 1024) == 512
+    key("cse-2008-cs-70", "C")
+    data = lay(16 * 1024, 64, 512)
+    assert data == 2048 and stack(data, 512 // 16) == [64, 2, 1]
+    assert "67 blocks" in str(BANK["cse-1993-ii-b-14"]["answer"]) and "3 levels" in str(BANK["cse-1993-ii-b-14"]["answer"])
+
+
+@proves("trick-last-access", "ex-one-search", "ex-same", "ex-top-in-memory", "cse-2023-cs-52")
+def the_way():
+    """Halving a level, or one block on each level."""
+    assert worst_halvings(50) == 6
+    f = FIGS["ex-one-search"]
+    assert 27 in f["keys"] and 28 not in f["keys"] and len(stack(9, f["fan"])) + 1 == 3
+    dense, sparse = stack(1_000_000, 100), stack(100_000, 100)
+    assert (dense, sparse) == ([10_000, 100, 1], [1000, 10, 1]) and worst_halvings(10_000) == 14 and worst_halvings(1000) == 10
+    blocks = lay(25_000, 100, 1024)
+    index = stack(blocks, 1024 // 20)[0]
+    assert (blocks, index) == (2500, 50)
+    key("cse-2023-cs-52", worst_halvings(index))
+
+# ──────────────────────────────────────────────────────────────── 3  b-trees
+def total(t):
+    return sum(t.splits.values())
+
+
+def grown(start, order, keys, **how):
+    t = Tree(order, **how)
+    t.root = json.loads(json.dumps(start))
+    sound(t)
+    for k in keys:
+        t.add(k)
+    return t
+
+
+def fewest(order, levels):
+    least = -(-order // 2)
+    keys, nodes = 1, 2
+    for _ in range(levels - 1):
+        keys, nodes = keys + nodes * (least - 1), nodes * least
+    return keys
+
+
+@proves("trick-two-new-keys", "ex-seven", "ex-other-way", "ex-count-nodes", "cse-2008-cs-41", "it-2005-cs-23")
+def splits():
+    """The most splits of ten keys, tried on many orders of insertion and both halves; and nodes minus levels."""
+    rising = build(range(1, 11), 4, type="b", more="right")
+    assert rising.splits == {"leaf": 4, "inner": 1}
+    when, before = [], 0
+    for n in range(1, 11):
+        now = build(range(1, n + 1), 4, type="b", more="right").splits["leaf"]
+        when += [n] * (now - before)
+        before = now
+    assert when == [4, 6, 8, 10]
+    assert total(build(range(1, 11), 4, type="b")) == 3
+    best = 0
+    for _ in range(4000):
+        keys = rnd.sample(range(1, 11), 10)
+        for more in ("left", "right"):
+            t = build(keys, 4, type="b", more=more)
+            best = max(best, total(t))
+            assert sum(map(len, drawn(t))) == total(t) + len(drawn(t))
+    assert best <= 5
+    key("cse-2008-cs-41", "C")
+    assert total(build([1, 2, 3, 4, 5, 6, 7], 3, type="b")) == 4
+    t = build([3, 6, 1, 2, 4, 5, 7], 3, type="b")
+    assert total(t) == 2 and drawn(t) == [[[3, 5]], [[1, 2], [4], [6, 7]]]
+    assert 23 - 3 == 20
+    # Four full levels: one more key splits a node on each, and a new root comes on top.
+    n = next(n for n in range(4, 200) if len(drawn(build(range(n + 1), 3, type="b"))) == 5)
+    old, new = (sum(map(len, drawn(build(range(m), 3, type="b")))) for m in (n, n + 1))
+    assert new - old == 5
+    key("it-2005-cs-23", "A")
+
+
+@proves("trick-one-path", "ex-room", "ex-which-middle", "ex-sorted-test", "it-2007-cs-84")
+def after():
+    """Only the path changes; the exam's tree is built and its four candidates are looked up."""
+    f = FIGS["ex-room"]
+    assert drawn(grown(f["start"], 4, [45], type="b"))[1] == [[10, 20], [40, 45, 50], [70, 80]]
+    assert drawn(build([10, 20, 30, 40], 4, type="b")) == [[[30]], [[10, 20], [40]]]
+    assert drawn(build([10, 20, 30, 40], 4, type="b", more="right")) == [[[20]], [[10], [30, 40]]]
+    start = [[60], [[30], [[10, 20]], [[40, 50]]], [[80], [[70]], [[90]]]]
+    assert drawn(grown(start, 3, [45, 25], type="b"))[2][:3] == [[10], [25], [40]]
+    assert 30 < 40 < 50 < 70
+    exam = [[50], [[30], [[10, 20]], [[40]]], [[70], [[60]], [[80]]]]
+    nodes = [n for level in drawn(grown(exam, 3, [15, 25], type="b")) for n in level]
+    assert nodes == [[50], [15, 30], [70], [10], [20, 25], [40], [60], [80]]
+    key("it-2007-cs-84", {1: "A", 2: "B", 3: "C", 4: "D"}[sum(c in nodes for c in ([30, 50], [25, 30], [20, 25], [15, 20]))])
+
+
+@proves("trick-lend-one-key", "ex-tiny", "ex-other-order", "ex-head", "it-2004-it-79")
+def order_of_a_node():
+    """Lending one key and one record pointer gives what filling the node gives."""
+    for _ in range(400):
+        block, k, p, r = rnd.randint(200, 5000), rnd.randint(2, 30), rnd.randint(2, 12), rnd.randint(2, 12)
+        assert btree_order(block, k, p, r) == (block + k + r) // (k + r + p)
+    assert btree_order(64, 4, 4, 4) == 6 and 6 * 4 + 5 * 8 == 64
+    assert max(d for d in range(1, 100) if 2 * d * 20 + (2 * d + 1) * 6 <= 1024) == 19
+    assert btree_order(512 - 32, 8, 4, 8) == 24
+    p = btree_order(512, 10, 5, 8)
+    assert p == 23 and inner_order(512, 10, 5) == 34
+    key("it-2004-it-79", "C")
+
+
+@proves("trick-leaves-first", "ex-two-levels", "ex-hundred", "ex-highest", "cse-1999-b-69")
+def bounds():
+    """The formulas against trees whose nodes are counted, and against every size of a small tree that can be built."""
+    for order in range(3, 12):
+        for h in range(1, 5):
+            assert fewest(order, h) == 2 * math.ceil(order / 2) ** (h - 1) - 1
+            assert sum(order**i * (order - 1) for i in range(h)) == order**h - 1
+    assert (fewest(3, 3), 3**3 - 1) == (7, 26) and (fewest(4, 2), 4**2 - 1) == (3, 15) and fewest(100, 4) == 249_999 and 100**3 - 1 >= 249_998
+    assert max(h for h in range(1, 9) if fewest(100, h) <= 10**6) == 4 and math.ceil(math.log2(10**6 + 1)) == 20
+    for m in (2, 3, 5):
+        for h in (1, 2, 3):
+            leaves = 2 * m ** (h - 1)
+            assert leaves * (m - 1) == fewest(2 * m - 1, h + 1) - (fewest(2 * m - 1, h) if h else 0)
+    answer = str(BANK["cse-1999-b-69"]["answer"])
+    assert "2m^{h-1}(m-1)" in answer and "(2m-1)^h(2m-2)" in answer
+
+
+# ──────────────────────────────────────────────────────── 4  b-tree-deletion
+def written(before, after):
+    """Blocks written: every node of the new tree that was not there before, key for key."""
+    old = [tuple(n) for level in before for n in level]
+    new = [tuple(n) for level in after for n in level]
+    for n in old:
+        if n in new:
+            new.remove(n)
+    return len(new)
+
+
+def shot(t):
+    """The nodes as they are now: a tree changes its own lists."""
+    return json.loads(json.dumps(drawn(t)))
+
+
+def dropped(name, key, order, **how):
+    t = grown(FIGS[name]["start"], order, [], type="b", **how)
+    before = shot(t)
+    t.drop(key)
+    sound(t)
+    return before, shot(t)
+
+
+@proves("trick-count-before-draw", "ex-lend", "ex-melt", "ex-lower", "it-2007-cs-85")
+def deletes():
+    """A leaf above its minimum changes alone, on many random trees; the exam's tree with both conventions."""
+    assert dropped("ex-lend", 10, 5)[1] == [[[40]], [[20, 30], [50, 60]]]
+    assert dropped("ex-melt", 50, 5)[1] == [[[60]], [[10, 20, 30, 40], [70, 80]]]
+    assert dropped("ex-lower", 10, 3)[1] == [[[40, 60]], [[20, 30], [50], [70]]]
+    alone = 0
+    for _ in range(600):
+        order = rnd.randint(3, 6)
+        t = build(rnd.sample(range(100), 30), order, type="b")
+        before = shot(t)
+        leaf = rnd.choice(before[-1])[:]
+        spare = len(before) == 1 or len(leaf) > -(-order // 2) - 1
+        t.drop(rnd.choice(leaf))
+        sound(t)
+        after = [tuple(n) for level in shot(t) for n in level]
+        others = [tuple(n) for level in before for n in level if n != leaf]
+        assert all(n in after for n in others) == spare
+        assert not spare or written(before, shot(t)) == 1
+        alone += spare
+    assert 100 < alone < 500
+    exam = [[50], [[30], [[10, 20]], [[40]]], [[70], [[60]], [[80]]]]
+    for heir, root, stays in (("next", [30], True), ("previous", None, False)):
+        t = grown(exam, 3, [15, 25], type="b", heir=heir)
+        t.drop(50)
+        nodes = shot(t)
+        assert len(nodes) == 3 and nodes[0] != [[50]] and ([20, 25] in nodes[2]) == stays
+        assert root is None or nodes[0] == [root]
+    key("it-2007-cs-85", "A")
+
+
+@proves("trick-two-per-split", "ex-cost-room", "ex-cost-borrow", "ex-cost-memory")
+def disk():
+    """2s + 1 nodes differ after s splits, on every insert of many random trees."""
+    seen = set()
+    for _ in range(150):
+        order = rnd.randint(3, 6)
+        t = Tree(order, type="b")
+        for k in rnd.sample(range(200), 60):
+            before, s = shot(t), total(t)
+            t.add(k)
+            s = total(t) - s
+            seen.add(s)
+            assert written(before, shot(t)) == 2 * s + 1
+    assert {0, 1, 2, 3} <= seen
+    a, b = (build(range(10, 10 * n + 1, 10), 4, type="b") for n in (5, 6))
+    assert shot(a) == [[[30]], [[10, 20], [40, 50]]] and written(shot(a), shot(b)) == 1
+    t = build(range(10, 70, 10), 5, type="b")
+    before = shot(t)
+    assert before == [[[30]], [[10, 20], [40, 50, 60]]] and written(before, shot(t.drop(10))) == 3
+    assert 1000 * (4 - 2) == 2000
+
+
+finish("10-indexing")

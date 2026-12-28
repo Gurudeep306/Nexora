@@ -43,6 +43,8 @@ export interface Placed {
   steps: Item[][]
   /** Words that did not fit their box. */
   cut?: string[]
+  /** It fits, but only by leaving something out: beside another panel it would rather stand below. */
+  tight?: boolean
 }
 export type Layout<P> = (steps: P[], width: number) => Placed
 

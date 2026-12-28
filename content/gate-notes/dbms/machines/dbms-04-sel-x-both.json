@@ -1,0 +1,45 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "One row, one table",
+  "data": {
+    "tables": {
+      "r": {
+        "cols": "A* B C",
+        "rows": [
+          [
+            1,
+            5,
+            "x"
+          ],
+          [
+            2,
+            5,
+            "y"
+          ],
+          [
+            3,
+            7,
+            "x"
+          ],
+          [
+            4,
+            5,
+            "x"
+          ],
+          [
+            5,
+            9,
+            "y"
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "the chain",
+        "expr": "π[B, C](σ[A > 1 ∧ B < 9](r))"
+      }
+    ]
+  }
+}

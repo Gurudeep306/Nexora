@@ -1,0 +1,9 @@
+{
+  "kind": "database",
+  "view": "beyond/commit",
+  "title": "Asleep when the decision came",
+  "data": {
+    "crash": "after",
+    "fixed": true
+  }
+}

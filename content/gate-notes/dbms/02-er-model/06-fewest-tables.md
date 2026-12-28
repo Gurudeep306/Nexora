@@ -87,20 +87,20 @@ Now build your own diagram, and guess the number before you look.
 ::::example{#ex-factory level="medium" title="Three boxes, three diamonds" depth="quick"}
 Factory, Machine, Worker. Factory *has* Machine 1:N. Worker *operates* Machine M:N, with hours. Worker *leads* Factory 1:1, where every factory has a leader and few workers are leaders. Workers have several skills (multivalued). How many tables at least?
 
-:::step{why="Boxes"}
-3
+:::step{why="Each box needs a table."}
+Factory, Machine, Worker: 3
 :::
 
-:::step{why="*has* 1:N folds into Machine. *operates* M:N does not fold."}
-+ 1
+:::step{why="*has* is 1:N and folds into Machine. *operates* is M:N and does not fold."}
+$3 + 1 = 4$
 :::
 
-:::step{why="*leads* 1:1 is total only at Factory: it folds into Factory, but the boxes stay two."}
-+ 0
+:::step{why="*leads* is 1:1 but total only at Factory. It folds into Factory, and the boxes stay two."}
+Still 4
 :::
 
-:::step{why="Skills, a double oval"}
-+ 1
+:::step{why="The skills are a double oval."}
+$4 + 1 = 5$
 :::
 
 :::answer
@@ -121,16 +121,16 @@ Boxes + M:N + double ovals. Do not write columns. Check only one more thing: is 
 ::::example{#ex-two-between view="row" level="easy" title="Two diamonds between two boxes" adds="each diamond is judged alone" depth="quick"}
 Teacher and Course are joined by *teaches* (1:N) and by *likes* (M:N). How many tables at least?
 
-:::step{why="2 boxes"}
-2
+:::step{why="Teacher and Course need a table each."}
+2 tables
 :::
 
-:::step{why="*teaches* folds into Course."}
-+ 0
+:::step{why="*teaches* is 1:N and folds into Course."}
+Still 2
 :::
 
-:::step{why="*likes* does not fold."}
-+ 1
+:::step{why="*likes* is M:N and does not fold."}
+$2 + 1 = 3$
 :::
 
 :::answer
@@ -145,11 +145,11 @@ Teacher and Course are joined by *teaches* (1:N) and by *likes* (M:N). How many 
 Each person has exactly one passport, and each passport exactly one person. How many tables?
 
 :::step{why="Every row of one has exactly one row of the other."}
-They fold into one row.
+The two rows fold into one.
 :::
 
-:::step{why="Which key?"}
-`pid` or `pno`: both are keys.
+:::step{why="Neither number ever repeats or is empty."}
+`pid` or `pno` can be the key.
 :::
 
 :::answer
@@ -163,12 +163,12 @@ They fold into one row.
 ::::example{#ex-half view="row" level="medium" title="One to one, one side total" adds="whether NULLs are allowed changes the answer" depth="quick"}
 Every department has a head. Few teachers are heads. How many tables, and how many if half-empty rows are allowed?
 
-:::step{why="Put the head into Dept: no empty cell."}
-2 tables
+:::step{why="Every department has a head, so no cell is empty."}
+With the head in Dept there are 2 tables.
 :::
 
-:::step{why="One table for all, one row for each teacher: most have no department."}
-1 table with NULLs, key `tid`
+:::step{why="There is one row for each teacher, and most have no department."}
+With NULLs, 1 table with the key `tid` is enough.
 :::
 
 :::answer
@@ -182,20 +182,20 @@ Every department has a head. Few teachers are heads. How many tables, and how ma
 ::::example{#ex-clinic view="row" level="gate" title="A clinic with everything" adds="weak and strong boxes count alike" depth="quick"}
 Doctor has several degrees. Doctor treats Patient, M:N. Patient makes Visit, a weak entity set. How many tables at least?
 
-:::step{why="Boxes: Doctor, Patient, Visit"}
-3
+:::step{why="Each box needs a table."}
+Doctor, Patient, Visit: 3
 :::
 
-:::step{why="*treats*"}
-+ 1
+:::step{why="*treats* is M:N."}
+$3 + 1 = 4$
 :::
 
-:::step{why="*makes* is the double diamond."}
-+ 0
+:::step{why="*makes* is the double diamond and folds."}
+Still 4
 :::
 
-:::step{why="degrees"}
-+ 1
+:::step{why="The degrees are a double oval."}
+$4 + 1 = 5$
 :::
 
 :::answer
@@ -244,16 +244,16 @@ tables, and to strike it at the first letter that does not fit.
 ::::example{#ex-options-by-hand level="medium" title="Hold the options against the tables" depth="quick"}
 A(a1, a2) is N:1 to B(b1, b2). B owns the weak set C with partial key c1 and attribute c2. Which is a table of the smallest design: {a1, b1}, {a1, a2, b1}, {b1, b2, c1}, {c1, c2}?
 
-:::step{why="Table of A with the folded diamond"}
-{a1, a2, **b1**}
+:::step{why="A is on the many side, so the diamond folds in with the key of B."}
+Table of A: {a1, a2, **b1**}
 :::
 
-:::step{why="Table of B"}
-{b1, b2}
+:::step{why="B is on the one side."}
+Table of B: {b1, b2}
 :::
 
-:::step{why="Table of C"}
-{**b1**, c1, c2}
+:::step{why="C is weak and borrows the key of B."}
+Table of C: {**b1**, c1, c2}
 :::
 
 :::answer
@@ -274,12 +274,12 @@ Whose non-key attributes are in the option? That box is the table. Its own attri
 ::::example{#ex-option view="row" level="easy" title="Which set is a table?" adds="a stranger must be a key" depth="quick"}
 X(x1, x2) is N:1 to Y(y1, y2). Which of {x1, x2, y1} and {x1, y1, y2} is a table?
 
-:::step{why="The first: all of X, and the key of Y."}
-fits
+:::step{why="It has all of X, and the key of Y."}
+{x1, x2, y1} fits.
 :::
 
-:::step{why="The second: all of Y, and `x1`. It would be the column at the wrong side."}
-One Y has many X.
+:::step{why="It has all of Y, and `x1`. But one Y has many X."}
+{x1, y1, y2} does not fit.
 :::
 
 :::answer
@@ -294,11 +294,11 @@ One Y has many X.
 Bank(bcode, city) owns Branch with partial key brno and attribute address. Is {bcode, city, brno, address} the table of Branch?
 
 :::step{why="The key of the owner comes along."}
-`bcode`
+`bcode` belongs in the table.
 :::
 
-:::step{why="Is `city` part of this key?"}
-No. It would stand again for every branch.
+:::step{why="It is not part of the key, and it would stand again for every branch."}
+`city` does not belong in it.
 :::
 
 :::answer
@@ -312,12 +312,12 @@ No. It would stand again for every branch.
 ::::example{#ex-two-foreign view="row" level="gate" title="Two foreign keys" adds="each folded diamond adds one key" depth="quick"}
 Order is N:1 to Customer (`cid`) and N:1 to Shop (`sid`). Order has `ono` and `day`. M:N *contains* joins Order and Item (`ino`), with `count`. Write the columns of Order and of *contains*.
 
-:::step{why="Order: own attributes and two “one” partners"}
-{ono, day, cid, sid}
+:::step{why="It has its own attributes and two “one” partners."}
+Order: {ono, day, cid, sid}
 :::
 
-:::step{why="*contains*: two keys and its attribute"}
-{ono, ino, count}
+:::step{why="It is M:N: two keys and its attribute."}
+*contains*: {ono, ino, count}
 :::
 
 :::answer

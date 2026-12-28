@@ -1,38 +1,52 @@
 {
   "kind": "database",
   "view": "locking/lab",
-  "title": "Your own order",
-  "hint": "A and B are the free seats of the coaches S1 and S2. Pick a step above and move it.",
+  "title": "Your order, and the locks",
+  "hint": "A: seats left on 20 Jan. B: seats left on 21 Jan. Move a step, then watch who holds a lock and who waits.",
   "wide": true,
-  "rest": "last",
   "data": {
-    "run": "r1(A) w1(A) r1(B) w1(B) c1 r2(A) w2(A) r2(B) w2(B) c2",
+    "tries": [
+      {
+        "name": "One after the other",
+        "run": "r1(A) w1(A) r1(B) w1(B) c1 r2(B) w2(B) r2(A) w2(A) c2"
+      }
+    ],
     "start": {
-      "A": 12,
-      "B": 5
+      "A": 0,
+      "B": 2
     },
     "adds": {
       "T1": {
-        "A": -2,
-        "B": 2
+        "A": 1,
+        "B": -1
       },
       "T2": {
-        "A": -3,
-        "B": 3
+        "A": 1,
+        "B": -1
       }
     },
-    "tasks": [
+    "names": {
+      "A": "20 Jan",
+      "B": "21 Jan"
+    },
+    "goals": [
       {
-        "want": "lost",
-        "name": "1. Lose an update"
+        "ask": "Strict 2PL: let one of them wait, and both get through.",
+        "want": "waits",
+        "run": "r1(A) w1(A) r1(B) w1(B) r2(B) c1 w2(B) r2(A) w2(A) c2",
+        "why": "T2 asks for B while T1 holds it. T1 needs nothing more, so it commits, and T2 goes on."
       },
       {
-        "want": "fine",
-        "name": "2. Overlap, and stay right"
-      },
-      {
+        "ask": "Strict 2PL: bring both to a standstill.",
         "want": "stuck",
-        "name": "3. With locks: a deadlock"
+        "run": "r1(A) w1(A) r2(B) r1(B) w1(B) c1 w2(B) r2(A) w2(A) c2",
+        "why": "Each holds what the other one needs: T1 has A, T2 has B. This is a deadlock, the topic of the next lesson."
+      },
+      {
+        "ask": "No locks: lose the update of a seat.",
+        "want": "lost",
+        "run": "r1(A) w1(A) r1(B) r2(B) w1(B) c1 w2(B) r2(A) w2(A) c2",
+        "why": "Both read the same number of free seats before one of them wrote it. One seat is counted as free although it is taken."
       }
     ]
   }

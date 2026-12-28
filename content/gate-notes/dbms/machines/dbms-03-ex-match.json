@@ -1,0 +1,44 @@
+{
+  "kind": "database",
+  "view": "relations/schema",
+  "title": "Two arrows to one table",
+  "data": {
+    "tables": [
+      {
+        "name": "match",
+        "cols": [
+          "mno",
+          "home",
+          "guest"
+        ],
+        "key": [
+          "mno"
+        ]
+      },
+      {
+        "name": "team",
+        "cols": [
+          "tid",
+          "city"
+        ],
+        "key": [
+          "tid"
+        ]
+      }
+    ],
+    "refs": [
+      {
+        "from": "match",
+        "col": "home",
+        "to": "team",
+        "why": "The home team must exist."
+      },
+      {
+        "from": "match",
+        "col": "guest",
+        "to": "team",
+        "why": "So must the guests. Two foreign keys, one table, and different names for the columns."
+      }
+    ]
+  }
+}

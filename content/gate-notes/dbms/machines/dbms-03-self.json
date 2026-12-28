@@ -1,0 +1,81 @@
+{
+  "kind": "database",
+  "view": "relations/change",
+  "title": "A table that points at itself",
+  "hint": "May somebody be their own head? May the head be missing?",
+  "data": {
+    "tables": [
+      {
+        "name": "teacher",
+        "cols": [
+          "teacher_id",
+          "name",
+          "head_id"
+        ],
+        "key": "teacher_id",
+        "rows": [
+          [
+            "T1",
+            "Meera",
+            null
+          ],
+          [
+            "T2",
+            "Arun",
+            "T1"
+          ],
+          [
+            "T5",
+            "Kabir",
+            "T1"
+          ]
+        ]
+      }
+    ],
+    "refs": [
+      {
+        "from": "teacher",
+        "col": "head_id",
+        "to": "teacher"
+      }
+    ],
+    "ops": [
+      {
+        "name": "A new teacher under T2",
+        "kind": "insert",
+        "table": "teacher",
+        "row": [
+          "T6",
+          "Leela",
+          "T2"
+        ]
+      },
+      {
+        "name": "A teacher who is their own head",
+        "kind": "insert",
+        "table": "teacher",
+        "row": [
+          "T6",
+          "Leela",
+          "T6"
+        ]
+      },
+      {
+        "name": "A head who is not there",
+        "kind": "insert",
+        "table": "teacher",
+        "row": [
+          "T6",
+          "Leela",
+          "T9"
+        ]
+      },
+      {
+        "name": "Delete T1",
+        "kind": "delete",
+        "table": "teacher",
+        "key": "T1"
+      }
+    ]
+  }
+}

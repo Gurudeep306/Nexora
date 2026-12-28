@@ -1,0 +1,17 @@
+{
+  "kind": "database",
+  "view": "schedules/run",
+  "title": "A mark that is taken back",
+  "data": {
+    "start": {
+      "Mark": 64
+    },
+    "about": "T1 corrects a mark and then cancels the correction. T2 reads the mark for a certificate.",
+    "runs": [
+      {
+        "name": "The certificate",
+        "script": "r1(Mark); w1(Mark) = Mark + 20; r2(Mark); a1; c2"
+      }
+    ]
+  }
+}

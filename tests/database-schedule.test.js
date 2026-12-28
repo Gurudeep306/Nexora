@@ -86,3 +86,83 @@ test('mixes are counted right, and a circle is a shortest one', async () => {
   assert.equal(S.circle(g('AB BC CD')), null);
   assert.deepEqual(S.circle(g('AB BC CA CB')).toSorted(), ['B', 'C']);
 });
+
+test('values, aborts and serial ends are those of the second program', async () => {
+  const R = await import(pathToFileURL(path.join(root, 'client/src/motion/database/rules/run.ts')).href);
+  const { parse, transactions } = await load();
+  const start = { X: 100, Y: 7, Z: 40 };
+  const cases = Array.from({ length: 300 }, (_, i) => {
+    const known = {};
+    return parse(some(i % 2 === 0)).map((s) => {
+      const mine = (known[s.t] ??= new Set());
+      const id = `${s.act}${s.t.slice(1)}${s.item ? `(${s.item})` : ''}`;
+      if (s.act === 'r') mine.add(s.item);
+      if (s.act !== 'w') return id;
+      const from = [...mine];
+      mine.add(s.item);
+      return `${id} = ${from.length ? `${from[rnd(from.length)]} ${['+', '-', '*'][rnd(3)]} ${[2, 5, 1.1][rnd(3)]}` : rnd(90)}`;
+    }).join('; ');
+  });
+  const lib = path.join(root, 'content/gate-notes/_checks/dbms/_lib_run.py');
+  const said = JSON.parse(execFileSync('python3', ['-B', lib, '--json'], { input: JSON.stringify(cases.map((text) => ({ text, start }))), encoding: 'utf8' }));
+  const near = (a, b, c) => { for (const x of Object.keys(b)) assert.ok(Math.abs(a[x] - b[x]) < 1e-3, `${c}: ${x} is ${a[x]}, not ${b[x]}`); };
+  cases.forEach((c, i) => {
+    const m = R.script(c);
+    R.run(m, start).forEach((s, k) => near(s.store, said[i].trace[k], c));
+    const live = transactions(m).filter((t) => !m.some((s) => s.t === t && s.act === 'a'));
+    if (live.length) for (const e of R.serialEnds(m, start)) near(e.store, said[i].ends[digits(e.order)], c);
+  });
+  assert.throws(() => R.run(R.script('w1(X) = Y + 1'), start), /not read before/);
+  assert.throws(() => R.script('r1(X) = 5'), /Only a write/);
+});
+
+test('ways through the grid count the mixes, all and serializable', async () => {
+  const S = await load();
+  const { ways } = await import(pathToFileURL(path.join(root, 'client/src/motion/database/rules/ways.ts')).href);
+  const program = (t) => S.parse(Array.from({ length: 1 + rnd(4) }, () => `${'rw'[rnd(2)]}${t}(${'XYZ'[rnd(3)]})`).join(' '));
+  for (let i = 0; i < 150; i++) {
+    const [a, b] = [program(1), program(2)];
+    const w = ways(a, b);
+    const all = S.mixes([a, b]);
+    const good = all.map((m) => S.orders(m).map(digits));
+    const end = (g) => g[a.length][b.length];
+    const name = `${S.write(a)} | ${S.write(b)}`;
+    assert.equal(end(w.all), all.length, name);
+    assert.equal(end(w.first), good.filter((o) => o.includes('12')).length, name);
+    assert.equal(end(w.second), good.filter((o) => o.includes('21')).length, name);
+    assert.equal(!!w.split, good.some((o) => !o.length), name);
+  }
+});
+
+test('the schedule labs say what the second program says, for every order the reader can make', async () => {
+  const [S, R, L, N] = await Promise.all(['database/rules/schedule.ts', 'database/rules/run.ts', 'database/schedules/lab.ts', 'network/spec.ts', 'database/panels/register.ts'].map((f) => import(pathToFileURL(path.join(root, 'client/src/motion', f)).href)));
+  const python = (lib, input) => JSON.parse(execFileSync('python3', ['-B', path.join(root, 'content/gate-notes/_checks/dbms', lib), '--json'], { input: JSON.stringify(input), encoding: 'utf8', maxBuffer: 1 << 26 }));
+  const near = (a, b) => Object.keys(b).every((x) => Math.abs(a[x] - b[x]) < 1e-3);
+  for (const name of ['move', 'move-graph', 'move-commit']) {
+    const { data } = require(path.join(root, `content/gate-notes/dbms/machines/dbms-12-${name}.json`));
+    const programs = data.programs.map(R.script);
+    const text = new Map(data.programs.flatMap((p) => p.split(';').map((s) => s.trim())).map((s, i) => [programs.flat()[i].id, s]));
+    const all = S.mixes(programs);
+    const values = python('_lib_run.py', all.map((m) => ({ text: m.map((s) => text.get(s.id)).join('; '), start: data.start })));
+    const kinds = python('_lib_schedule.py', all.map(S.write));
+    const reached = new Set();
+    all.forEach((m, i) => {
+      const input = { order: m.map((s) => s.id).join(' ') };
+      const run = L.labViews.reorder.make(data, input);
+      const at = `${name}: ${S.write(m)}`;
+      assert.deepEqual(N.runProblems(run, N.PHONE_WIDE), [], at);
+      const end = values[i].trace.at(-1);
+      const good = Object.values(values[i].ends).some((e) => near(end, e));
+      const { note } = run.frames.at(-1);
+      const k = kinds[i];
+      const circle = !k.orders.length;
+      const word = !k.recoverable ? 'not recoverable' : !k.cascadeless ? 'recoverable, not cascadeless' : !k.strict ? 'cascadeless, not strict' : 'strict';
+      if (data.classes) assert.equal(note.result, word, at);
+      else assert.equal(/wrong$/.test(note.result), !good, at);
+      if (data.graph) assert.equal(/^A circle/.test(note.title), circle, at);
+      assert.equal(/No serial order leaves/.test(note.text), !good && !data.classes, at);
+      L.labViews.reorder.goals(data).forEach((g, j) => g.met(input) && reached.add(j));
+    });
+    assert.equal(reached.size, data.goals.length, name);
+  }
+});

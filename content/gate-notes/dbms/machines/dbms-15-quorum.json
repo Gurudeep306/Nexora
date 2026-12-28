@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "view": "beyond/quorum",
+  "title": "Enough copies to be sure",
+  "hint": "Set both to 1. Then find the smallest numbers that are safe.",
+  "wide": true,
+  "data": {
+    "n": 5,
+    "r": 3,
+    "w": 3
+  }
+}

@@ -106,9 +106,12 @@ int main() {
     std::list<int> l = {7, 3, 9};
     std::set<int> s = {7, 3, 9};
 
-    if (std::find(v.begin(), v.end(), 9) != v.end()) std::cout << "vector\n";
-    if (std::find(l.begin(), l.end(), 9) != l.end()) std::cout << "list\n";
-    if (std::find(s.begin(), s.end(), 9) != s.end()) std::cout << "set\n";
+    if (std::find(v.begin(), v.end(), 9) != v.end())
+        std::cout << "vector\n";
+    if (std::find(l.begin(), l.end(), 9) != l.end())
+        std::cout << "list\n";
+    if (std::find(s.begin(), s.end(), 9) != s.end())
+        std::cout << "set\n";
 }
 `,
       out: 'vector\nlist\nset\n',
@@ -200,7 +203,8 @@ int main() {
 
 int main() {
     std::vector<int> v = {7, 3, 9, 4};
-    if (std::find(v.begin(), v.end(), 9) != v.end()) std::cout << "found\n";
+    if (std::find(v.begin(), v.end(), 9) != v.end())
+        std::cout << "found\n";
 }
 `,
       out: 'found\n',

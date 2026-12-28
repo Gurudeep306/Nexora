@@ -1,0 +1,20 @@
+{
+  "kind": "database",
+  "view": "forms/chase",
+  "title": "Letters for what nobody knows",
+  "hint": "An a is a value from the old table.",
+  "data": {
+    "splits": [
+      {
+        "name": "R",
+        "schema": "ABCD",
+        "fds": "A -> B; B -> C; C -> D",
+        "parts": [
+          "AB",
+          "BC",
+          "CD"
+        ]
+      }
+    ]
+  }
+}

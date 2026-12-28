@@ -1,0 +1,88 @@
+{
+  "kind": "database",
+  "view": "algebra/way",
+  "title": "From the wanted column to the condition",
+  "hint": "Try each question. Which tables are not on the way?",
+  "wide": true,
+  "data": {
+    "tables": {
+      "student": "student",
+      "enrolled": "enrolled",
+      "course": "course",
+      "teacher": "teacher",
+      "department": "department"
+    },
+    "at": {
+      "student": [
+        0,
+        0
+      ],
+      "enrolled": [
+        0,
+        1.7
+      ],
+      "course": [
+        0,
+        3.4
+      ],
+      "teacher": [
+        1.5,
+        3.4
+      ],
+      "department": [
+        1.5,
+        0
+      ]
+    },
+    "edges": [
+      [
+        "student",
+        "enrolled",
+        "roll"
+      ],
+      [
+        "enrolled",
+        "course",
+        "course_id"
+      ],
+      [
+        "course",
+        "teacher",
+        "teacher_id"
+      ],
+      [
+        "student",
+        "department",
+        "dept_id"
+      ],
+      [
+        "teacher",
+        "department",
+        "dept_id"
+      ]
+    ],
+    "ask": [
+      {
+        "want": "student.name",
+        "where": "course",
+        "test": "title = Databases",
+        "name": "Who takes Databases?",
+        "expr": "π[name](student ⋈ π[roll](enrolled ⋈ σ[title = 'Databases'](course)))"
+      },
+      {
+        "want": "teacher.name",
+        "where": "enrolled",
+        "test": "roll = 2",
+        "name": "Who teaches roll 2?",
+        "expr": "π[name](teacher ⋈ π[teacher_id](course ⋈ σ[roll = 2](enrolled)))"
+      },
+      {
+        "want": "student.name",
+        "where": "department",
+        "test": "building = Block A",
+        "name": "Who studies in Block A?",
+        "expr": "π[name](student ⋈ π[dept_id](σ[building = 'Block A'](department)))"
+      }
+    ]
+  }
+}

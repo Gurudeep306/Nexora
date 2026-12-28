@@ -1,0 +1,30 @@
+{
+  "kind": "database",
+  "view": "relations/unique",
+  "title": "Cover columns, compare rows",
+  "hint": "Choose what stays open. Can you still tell every row?",
+  "data": {
+    "college": {
+      "table": "student",
+      "cols": [
+        "roll",
+        "name",
+        "dept_id",
+        "year"
+      ],
+      "rows": [
+        "1",
+        "2",
+        "3",
+        "5",
+        "7"
+      ]
+    },
+    "from": [
+      "name",
+      "name, year",
+      "roll",
+      "roll, name"
+    ]
+  }
+}

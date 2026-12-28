@@ -1,0 +1,21 @@
+{
+  "kind": "database",
+  "view": "forms/partial",
+  "title": "The same columns, another key",
+  "hint": "Choose the second key. What does title hang on now?",
+  "wide": true,
+  "data": {
+    "tables": [
+      {
+        "name": "One shop",
+        "schema": "isbn, title, shop, price",
+        "fds": "isbn -> title, shop, price"
+      },
+      {
+        "name": "Many shops",
+        "schema": "isbn, title, shop, price",
+        "fds": "isbn -> title; isbn, shop -> price"
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "index/lab",
+  "title": "An insert without a split",
+  "data": {
+    "fixed": true,
+    "type": "b",
+    "order": 4,
+    "tries": [
+      "10 20 30 40 50 60"
+    ]
+  }
+}

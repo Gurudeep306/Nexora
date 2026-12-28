@@ -1,0 +1,29 @@
+{
+  "kind": "database",
+  "view": "forms/product",
+  "title": "Copies that no arrow makes",
+  "data": {
+    "x": [
+      "course",
+      "C1"
+    ],
+    "left": [
+      "teacher",
+      [
+        "Meera",
+        "Kabir",
+        "Arun"
+      ]
+    ],
+    "right": [
+      "book",
+      [
+        "Korth",
+        "Navathe",
+        "Date"
+      ]
+    ],
+    "m": 2,
+    "n": 2
+  }
+}

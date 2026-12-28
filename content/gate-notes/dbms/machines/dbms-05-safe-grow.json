@@ -1,0 +1,56 @@
+{
+  "kind": "database",
+  "view": "calculus/grows",
+  "title": "The world gets larger",
+  "hint": "Which answers do not notice the new values?",
+  "wide": true,
+  "data": {
+    "tables": {
+      "r": {
+        "cols": "A",
+        "rows": [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "s": {
+        "cols": "A",
+        "rows": [
+          [
+            2
+          ],
+          [
+            5
+          ]
+        ]
+      }
+    },
+    "more": [
+      7,
+      8,
+      9
+    ],
+    "label": "Query",
+    "ask": [
+      {
+        "name": "not in r",
+        "query": "{ t | ¬(t ∈ r) }",
+        "safe": "Each new value is one more answer. With all numbers the answer would never end."
+      },
+      {
+        "name": "in s, not in r",
+        "query": "{ t | t ∈ s ∧ ¬(t ∈ r) }",
+        "safe": "t has to be a row of s first. The ¬ only takes away from a finite list."
+      },
+      {
+        "name": "A ≠ 1",
+        "query": "{ t | ∃u ∈ r (t.A ≠ u.A) }",
+        "safe": "t is tied to r only by ≠. Every new value is different from 1, so it comes in."
+      }
+    ]
+  }
+}

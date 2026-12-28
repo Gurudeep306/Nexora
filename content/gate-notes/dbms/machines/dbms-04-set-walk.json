@@ -1,0 +1,36 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "Two class lists",
+  "hint": "Then turn the difference round.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "databases": {
+        "ask": "π[roll, name](σ[course_id = 'C1'](student ⋈ enrolled))"
+      },
+      "circuits": {
+        "ask": "π[roll, name](σ[course_id = 'C4'](student ⋈ enrolled))"
+      }
+    },
+    "label": "Operator",
+    "ask": [
+      {
+        "name": "∪",
+        "expr": "databases ∪ circuits"
+      },
+      {
+        "name": "∩",
+        "expr": "databases ∩ circuits"
+      },
+      {
+        "name": "−",
+        "expr": "databases − circuits"
+      },
+      {
+        "name": "− turned round",
+        "expr": "circuits − databases"
+      }
+    ]
+  }
+}

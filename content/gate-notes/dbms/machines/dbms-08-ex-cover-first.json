@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "forms/synthesis",
+  "title": "Why the cover comes first",
+  "data": {
+    "tables": [
+      {
+        "name": "R",
+        "schema": "ABC",
+        "fds": "A -> B; B -> C; A -> C"
+      }
+    ]
+  }
+}

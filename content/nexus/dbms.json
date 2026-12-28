@@ -61,6 +61,15 @@
       "xpReward": 50,
       "syllabus": [
         "gate-cs:db.er-model"
+      ],
+      "lessons": [
+        "files-to-databases",
+        "three-levels",
+        "inside-a-dbms",
+        "entities-attributes",
+        "relationships",
+        "weak-entities",
+        "extended-er"
       ]
     },
     {
@@ -96,6 +105,10 @@
       "xpReward": 50,
       "syllabus": [
         "gate-cs:db.er-model"
+      ],
+      "lessons": [
+        "er-to-tables",
+        "fewest-tables"
       ]
     },
     {
@@ -372,7 +385,11 @@
       ],
       "xpReward": 110,
       "lessons": [
-        "closure"
+        "why-redundancy-hurts",
+        "dependencies",
+        "armstrong",
+        "closure",
+        "minimal-cover"
       ],
       "syllabus": [
         "gate-cs:db.normal-forms"
@@ -407,6 +424,10 @@
       "xpReward": 110,
       "syllabus": [
         "gate-cs:db.normal-forms"
+      ],
+      "lessons": [
+        "candidate-keys",
+        "counting-superkeys"
       ]
     },
     {
@@ -524,6 +545,10 @@
       "xpReward": 140,
       "syllabus": [
         "gate-cs:db.transactions-and-concurrency-control"
+      ],
+      "lessons": [
+        "acid",
+        "anomalies"
       ]
     },
     {
@@ -555,6 +580,12 @@
       "xpReward": 140,
       "syllabus": [
         "gate-cs:db.transactions-and-concurrency-control"
+      ],
+      "lessons": [
+        "conflicts",
+        "conflict-serializability",
+        "counting-schedules",
+        "view-serializability"
       ]
     },
     {
@@ -587,6 +618,9 @@
       "xpReward": 140,
       "syllabus": [
         "gate-cs:db.transactions-and-concurrency-control"
+      ],
+      "lessons": [
+        "recoverability"
       ]
     },
     {
@@ -656,6 +690,13 @@
       "xpReward": 140,
       "syllabus": [
         "gate-cs:db.transactions-and-concurrency-control"
+      ],
+      "lessons": [
+        "write-ahead-log",
+        "undo-redo",
+        "checkpoints",
+        "aries",
+        "backups"
       ]
     },
     {
@@ -691,6 +732,12 @@
       "xpReward": 170,
       "syllabus": [
         "gate-cs:db.file-organization-indexing-e-g-b-and-b-t"
+      ],
+      "lessons": [
+        "disks-and-pages",
+        "records-in-blocks",
+        "file-organisations",
+        "buffer-manager"
       ]
     },
     {

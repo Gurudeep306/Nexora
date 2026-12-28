@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "index/bounds",
+  "title": "The thinnest and the fattest tree",
+  "hint": "Set order 100. How many keys do 4 levels hold at least?",
+  "data": {
+    "order": 3,
+    "high": 3
+  }
+}

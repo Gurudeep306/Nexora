@@ -3113,7 +3113,8 @@
         "Natural-joining SUPPLIER-SPPR with PROJECTS without renaming CITY (forces equal cities).",
         "Using a single selection PRCODE='PR1' AND PRCODE='PR2' on SPPR, which is always empty."
       ],
-      "verification": "After renaming, the only common attributes are SCODE (SUPPLIER–SPPR) and PRCODE (SPPR–PROJECTS), so the join keeps every supply triple with both cities available."
+      "verification": "After renaming, the only common attributes are SCODE (SUPPLIER–SPPR) and PRCODE (SPPR–PROJECTS), so the join keeps every supply triple with both cities available.",
+      "shortcut": "(i) PR1 and PR2 stand in two rows, so two answers and $\\cap$. (ii) “At least one supplier not in the same city” is a join with $\\ne$, but only after the two $CITY$ columns have different names.\n\n- **Works when:** in (ii) one supplier in another city is enough.\n- **Fails when:** the sentence were “no supplier in the same city”. Then a minus is needed."
     },
     "cse-1991-b-13": {
       "approach": "Insert the numbers into a balanced BST (AVL/red–black) of distinct keys with counters: the tree never exceeds k nodes, so each of the n operations costs $O(\\log k)$; an in-order walk then prints each key count times. This matches the $\\Omega(n \\log k)$ comparison lower bound.",

@@ -1,0 +1,18 @@
+{
+  "kind": "database",
+  "view": "forms/lamps",
+  "title": "Three times yes",
+  "data": {
+    "splits": [
+      {
+        "name": "R",
+        "schema": "ABCD",
+        "fds": "A -> BC; C -> D",
+        "parts": [
+          "ABC",
+          "CD"
+        ]
+      }
+    ]
+  }
+}

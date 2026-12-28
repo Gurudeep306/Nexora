@@ -1,0 +1,26 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "Does π change the sum?",
+  "hint": "Two teachers earn 70000. Watch them.",
+  "data": {
+    "tables": {
+      "teacher": {
+        "of": "teacher",
+        "cols": "teacher_id salary"
+      }
+    },
+    "tree": false,
+    "ask": [
+      {
+        "name": "sum of all salaries",
+        "expr": "γ[; sum(salary) → total](teacher)"
+      },
+      {
+        "name": "π first",
+        "expr": "γ[; sum(salary) → total](π[salary](teacher))",
+        "end": "One 70000 was lost in the π, so the sum is too small."
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "kind": "database",
+  "view": "algebra/atleast",
+  "title": "Courses with at least two students",
+  "data": {
+    "tables": {
+      "enrolled": {
+        "of": "enrolled",
+        "cols": "roll course_id"
+      }
+    },
+    "table": "enrolled",
+    "key": "roll",
+    "by": "course_id",
+    "one": "course",
+    "many": "students",
+    "k": 2,
+    "most": 5
+  }
+}

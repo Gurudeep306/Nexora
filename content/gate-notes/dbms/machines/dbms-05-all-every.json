@@ -1,0 +1,72 @@
+{
+  "kind": "database",
+  "view": "calculus/walk",
+  "title": "Every CS course",
+  "hint": "Whom does one missing course throw out?",
+  "wide": true,
+  "data": {
+    "called": "name",
+    "tables": {
+      "stud": {
+        "cols": "roll* name",
+        "rows": [
+          [
+            1,
+            "Asha"
+          ],
+          [
+            2,
+            "Ravi"
+          ],
+          [
+            3,
+            "Nisha"
+          ]
+        ]
+      },
+      "cs": {
+        "cols": "course*",
+        "rows": [
+          [
+            "C1"
+          ],
+          [
+            "C2"
+          ]
+        ]
+      },
+      "took": {
+        "cols": "roll* course*",
+        "rows": [
+          [
+            1,
+            "C1"
+          ],
+          [
+            1,
+            "C2"
+          ],
+          [
+            2,
+            "C1"
+          ],
+          [
+            3,
+            "C2"
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "every course",
+        "query": "{ s.name | s ∈ stud ∧ ∀c ∈ cs (∃e ∈ took (e.roll = s.roll ∧ e.course = c.course)) }"
+      },
+      {
+        "name": "one row for all",
+        "query": "{ s.name | s ∈ stud ∧ ∃e ∈ took (∀c ∈ cs (e.roll = s.roll ∧ e.course = c.course)) }",
+        "end": "Nobody. The order was changed: now a single row would have to hold both courses."
+      }
+    ]
+  }
+}

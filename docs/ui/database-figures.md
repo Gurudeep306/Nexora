@@ -10,18 +10,19 @@ The figures of the Databases course: `"kind": "database"`. They stand on the sta
 
 ```ts
 import { view, type Views } from '../../compiler/view.ts'
-import { table } from '../college.ts'
+import { rail } from '../railway.ts'
 import { db } from '../picture.ts'
 
 export const views: Views = {
-  select: view<{ year: number }>({
-    controls: (d) => [{ kind: 'number', key: 'year', label: 'Year', min: 1, max: 3, value: d.year }],
+  waiting: view<{ day: string }>({
+    controls: (d) => [{ kind: 'choice', key: 'day', label: 'Day', options: [['15 Jan', '15 January'], ['16 Jan', '16 January']], value: d.day }],
     make: (_, input) => {
-      const d = db('Select rows')
-      const keep = table('student', { cols: ['roll', 'name', 'year'], rows: (r) => r.year === Number(input.year) })
-      const all = table('student', { cols: ['roll', 'name', 'year'] })
+      const d = db('Who is on that day?')
+      const cols = ['pnr', 'pid', 'day', 'status']
+      const all = rail('booking', { cols })
+      const keep = rail('booking', { cols, rows: (r) => r.day === input.day })
       d.step('The whole table', 'A selection looks at one row after another.', [{ id: 'x', kind: 'relations', tables: [all] }])
-      d.step(`Only year ${input.year}`, 'The rows that pass are copied as they are.', [{ id: 'x', kind: 'relations', tables: [all, { ...keep, id: 'result', name: 'result', rows: keep.rows.map((r) => ({ ...r, from: `student.${r.id}` })) }] }])
+      d.step(`Only ${input.day}`, 'The rows that pass are copied as they are.', [{ id: 'x', kind: 'relations', tables: [all, { ...keep, id: 'result', name: 'result', rows: keep.rows.map((r) => ({ ...r, from: `booking.${r.id}` })) }] }])
       return d.done()
     },
   }),
@@ -34,7 +35,7 @@ Steps, titles and reasons have the limits of the network figures: at most 14 ste
 
 | Kind | Shows | Notes |
 |---|---|---|
-| `relations` | Tables side by side, below each other on a phone | A column's `mark`: `key`, `foreign`. `null` is drawn as a quiet NULL. A new row's `from: 'student.1'` (or two rows, for a join): each cell flies from the column of the same name. `arrows` from a cell (`student.1.dept_id`) to a row. Row tone `gone` strikes it out. `tones` marks single cells. `student.*.dept_id` is the heading of a column and `student.*` the heading line, for schema diagrams |
+| `relations` | Tables as a database client shows them: frame, keys, types, grid, numbers at the right edge. Side by side, below each other on a phone | A column's `mark`: `key`, `foreign`. `null` is drawn as a quiet NULL. A new row's `from: 'student.1'` (or two rows, for a join): each cell flies from the column of the same name. `arrows` from a cell (`student.1.dept_id`) to a row. Row tone `gone` strikes it out. `tones` marks single cells. `student.*.dept_id` is the heading of a column and `student.*` the heading line. `stack: true` gives every table a line of its own where they do not fit side by side, so that no arrow runs through a neighbour. Give tables so that the pointing one stands left with its foreign key last |
 | `er` | ER diagrams in Chen's notation | `part`: `entity`, `weak`, `rel`, `idrel`, `attr`, `key`, `partial`, `multi`, `derived`, `isa`. `at` is a column and a row, halves allowed; `small` is the place on a phone. A link's `label` stands at its `a` end, `total` draws a double line, `arrow` an arrowhead at `a` (at most one), `feet` crow's feet at both ends (`'0..N'`), `bend` a curve (an entity related to itself). `frames` draw a dashed box round nodes (aggregation) |
 | `keys` | B-trees and B+ trees | `slots`: most keys in a node. Keys glide when nodes split; a key **copied** up needs its own `id` and `from`. `next` links leaves, `path` lights arrows (`"r>b"`). One key too many stands outside the node. Lies on its side on a phone |
 | `plan` | Operator trees | `note` over a node: rows or blocks that come out; `flow` 1 to 4 makes the line above it thicker. A node keeps its id when it moves |
@@ -47,12 +48,12 @@ Steps, titles and reasons have the limits of the network figures: at most 14 ste
 | `fds` | Attributes and dependency arrows under them | At most 7 dependencies. `groups` are brackets over some attributes: a key, a part of a decomposition |
 | `grid` | A field of all pairs of two lists, with rectangles painted on it | Shares of rows, blocks against blocks, bars. An area's `tag` stands in where its `label` has no room |
 | `ring` | Machines and keys at places on a circle | Consistent hashing. `arcs` run clockwise |
-| `cube` | A cube of numbers as slabs, the first one in front | `out` draws the first slab forward. Only slabs that nothing covers show numbers |
+| `cube` | A cube of numbers as slabs, the first one in front | `out` brings a slab to the front, and the others close up behind it. Only slabs that nothing covers show numbers |
 
 All network panels work as well: `table` (a matrix, a log), `formula`, `plot`, `line`, `lanes`, `bits`, `map` for stories (parts `database` and `file` are new). Combine at most three.
 
 - A table on a phone has about 40 letters across a row. Choose the columns that the step needs with `table(name, { cols })`.
-- **Rows come from `college.ts`**, results are worked out from them. Never type a result.
+- **Rows come from `railway.ts`** (`rail(…)`; older figures: `college.ts`), results are worked out from them. Never type a result.
 - Ids with a dot are refused; `p` and `a` are not ids for a table.
 - A story on the map without code: `"view": "story/tell"`, as in `cn/TEACHING.md` §3.
 

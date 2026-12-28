@@ -1,0 +1,75 @@
+{
+  "kind": "database",
+  "view": "index/listed",
+  "title": "Which column is the index built on?",
+  "hint": "Only one column runs sorted.",
+  "data": {
+    "cols": [
+      "No.",
+      "name",
+      "year",
+      "cgpa"
+    ],
+    "rows": [
+      [
+        1,
+        "Asha",
+        2,
+        9.1
+      ],
+      [
+        2,
+        "Ravi",
+        2,
+        8.2
+      ],
+      [
+        3,
+        "Nisha",
+        3,
+        8.2
+      ],
+      [
+        4,
+        "Omar",
+        1,
+        6.9
+      ],
+      [
+        5,
+        "Divya",
+        3,
+        9.4
+      ],
+      [
+        6,
+        "Kiran",
+        2,
+        7.5
+      ],
+      [
+        7,
+        "Ravi",
+        3,
+        7.1
+      ],
+      [
+        8,
+        "Zoya",
+        1,
+        8.8
+      ]
+    ],
+    "list": [
+      4,
+      7,
+      6,
+      2,
+      3,
+      8,
+      1,
+      5
+    ],
+    "start": "name"
+  }
+}

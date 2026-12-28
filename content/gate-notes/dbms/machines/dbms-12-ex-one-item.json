@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "schedules/graph",
+  "title": "One item, two writers",
+  "data": {
+    "cases": [
+      {
+        "name": "One item",
+        "schedule": "r1(X) r2(X) w1(X) w2(X)"
+      }
+    ]
+  }
+}

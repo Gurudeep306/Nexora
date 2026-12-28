@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "view": "beyond/scan",
+  "title": "Eight of ten",
+  "data": {
+    "rows": 40000,
+    "cols": 10,
+    "width": 16,
+    "block": 4096,
+    "want": 8
+  }
+}

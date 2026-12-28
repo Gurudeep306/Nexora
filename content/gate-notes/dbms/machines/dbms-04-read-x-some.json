@@ -1,0 +1,66 @@
+{
+  "kind": "database",
+  "view": "algebra/partners",
+  "title": "Without the minus: some",
+  "data": {
+    "tables": {
+      "emp": {
+        "cols": "id* age",
+        "rows": [
+          [
+            "e1",
+            50
+          ],
+          [
+            "e2",
+            40
+          ],
+          [
+            "e3",
+            45
+          ]
+        ]
+      },
+      "dep": {
+        "cols": "of age",
+        "rows": [
+          [
+            "e1",
+            20
+          ],
+          [
+            "e1",
+            14
+          ],
+          [
+            "e2",
+            12
+          ],
+          [
+            "e2",
+            63
+          ],
+          [
+            "e3",
+            47
+          ]
+        ]
+      }
+    },
+    "outer": "emp",
+    "inner": "dep",
+    "link": "o.id = i.of",
+    "test": "i.age ≥ o.age",
+    "keep": "some",
+    "words": [
+      "as old or older",
+      "younger"
+    ],
+    "called": "id",
+    "open": [
+      "Now one is enough to stay",
+      "The same join, but no minus around it."
+    ],
+    "end": "e2 and e3 have a dependent who is as old or older."
+  }
+}

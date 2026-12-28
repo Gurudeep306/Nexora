@@ -1,0 +1,56 @@
+{
+  "kind": "database",
+  "view": "index/entries",
+  "title": "Two students with 8.2",
+  "data": {
+    "fixed": true,
+    "rows": [
+      [
+        1,
+        "Asha",
+        9.1
+      ],
+      [
+        2,
+        "Ravi",
+        8.2
+      ],
+      [
+        3,
+        "Nisha",
+        8.2
+      ],
+      [
+        4,
+        "Omar",
+        6.9
+      ],
+      [
+        5,
+        "Divya",
+        9.4
+      ],
+      [
+        6,
+        "Kiran",
+        7.5
+      ],
+      [
+        7,
+        "Ravi",
+        7.1
+      ],
+      [
+        8,
+        "Zoya",
+        8.8
+      ]
+    ],
+    "id": 0,
+    "by": 2,
+    "field": "cgpa",
+    "per": 2,
+    "want": 8.2,
+    "sorted": false
+  }
+}

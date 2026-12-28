@@ -1,0 +1,20 @@
+{
+  "kind": "database",
+  "view": "algebra/atleast",
+  "title": "Departments with at least three students",
+  "hint": "Change the number of copies.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "student": {
+        "of": "student",
+        "cols": "roll name dept_id"
+      }
+    },
+    "table": "student",
+    "key": "roll",
+    "by": "dept_id",
+    "one": "department",
+    "many": "students"
+  }
+}

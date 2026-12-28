@@ -2464,7 +2464,7 @@
           "reason": "False: any relation may have more than one candidate key."
         }
       ],
-      "shortcut": "1NF restricts **values** (atomicity), never **keys**: so the key statements B and D (\"cannot\") are false, A is true, and C is the atomicity rule itself.",
+      "shortcut": "Sort the statements: about **cells**, or about **keys**? 1NF only asks that each cell holds one value, so (A) and (C) follow and nothing about keys does.\n\n- **Works when:** the statements are general claims about what 1NF demands or allows.\n- **Fails when:** a statement is about 2NF or higher. There the keys decide.",
       "pitfalls": [
         "Confusing a composite **key** (several attributes forming a key — allowed) with a composite **attribute** (one attribute with sub-parts — not allowed)."
       ],
@@ -3992,7 +3992,8 @@
           ]
         ],
         "caption": "One row per R tuple"
-      }
+      },
+      "shortcut": "Write the common values with their heaps: $10: 1 \\cdot 1$, $30: 2 \\cdot 1$. The values 20, 50 and 40 stand on one side only. Now test $B < C$ on three rows: $20 < 90$ yes, $40 < 45$ yes, $50 < 45$ no. **2.**\n\n- **Works when:** the join asks for $=$, so rows meet only inside a heap.\n- **Fails when:** you test $B < C$ on rows that never met, for example $(20, 30)$ with $(10, 90)$."
     },
     "cse-2024-1-cs-26": {
       "approach": "Pipelined store-and-forward: chunks stream back-to-back, so the last chunk leaves P after $N$ transmission times and needs one more transmission time on Q–R. For $k$ equal links, $T = (N + k - 1)\\,t$.",
@@ -5648,7 +5649,7 @@
           "reason": "$T_3$ before $T_2$, with $T_1$ in between."
         }
       ],
-      "shortcut": "$T_1$ only touches $z$, which nobody else uses, so it floats freely. On $y$, $T_3$ finishes all its operations before $T_2$ touches $y$, so any order with $T_3$ before $T_2$ works.",
+      "shortcut": "Only $y$ is used by two transactions, and one writes it: $T_3$ stands before $T_2$. Strike the option with $T_2$ before $T_3$. $T_1$ meets nobody, so it may stand anywhere: B, C and D.\n\n- **Works when:** few items are shared, and the options are serial orders.\n- **Fails when:** you stop at the first conflict that fits. Another item may ask for the opposite order, and then no option fits.",
       "pitfalls": [
         "Treating $r_2(x)$ and $r_3(y)$ (different items) as a conflict.",
         "Assuming the serial order must follow the order in which transactions **start** ($T_1, T_2, T_3$)."

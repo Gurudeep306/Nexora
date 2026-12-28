@@ -1,8 +1,10 @@
 """The figures of chapter 13. Run `python3 content/gate-notes/_checks/dbms/_figs13.py` after a change."""
 from _figs import Figures
+from railway import rows
 
 FIGS = Figures("13")
 add = FIGS.add
+LEFT = {r["day"]: r["seats_left"] for r in rows("run") if r["train_no"] == 29417}
 
 # Two payments reach the railway's account C at the same moment: 500 from Asha (T1) and 300 from Ravi (T2).
 PAY = dict(run="r1(C) r2(C) w1(C) w2(C) c1 c2", money=dict(start=dict(C=200), add=dict(w1C=500, w2C=300)))
@@ -39,6 +41,16 @@ add("family", "locking/family", "One schedule under five rules", "The schedule c
 add("dirty", "locking/manager", "Given back too early", "Switch to strict 2PL and play it again.", wide=True, run="w1(A) r2(A) c2 a1", protocol=["basic", "strict"])
 add("ex-standstill", "locking/manager", "Two phases, and nobody moves", run=CROSS, protocol="rigorous")
 add("ex-both-upgrade", "locking/manager", "Both want to write what both have read", run="r1(A) r2(A) w1(A) w2(A) c1 c2", protocol="rigorous", upgrade=True)
+
+# Asha (booking 4103) and Divya (4110) both move from 20 Jan to 21 Jan on train 29417. A and B are seats_left of the two days.
+# Asha's program gives the old seat back first, Divya's takes the new one first.
+add("lab", "locking/lab", "Your order, and the locks", "A: seats left on 20 Jan. B: seats left on 21 Jan. Move a step, then watch who holds a lock and who waits.", wide=True,
+    tries=[dict(name="One after the other", run="r1(A) w1(A) r1(B) w1(B) c1 r2(B) w2(B) r2(A) w2(A) c2")],
+    start=dict(A=LEFT["2027-01-20"], B=LEFT["2027-01-21"]), adds=dict(T1=dict(A=1, B=-1), T2=dict(A=1, B=-1)), names=dict(A="20 Jan", B="21 Jan"), goals=[
+        dict(ask="Strict 2PL: let one of them wait, and both get through.", want="waits", run="r1(A) w1(A) r1(B) w1(B) r2(B) c1 w2(B) r2(A) w2(A) c2", why="T2 asks for B while T1 holds it. T1 needs nothing more, so it commits, and T2 goes on."),
+        dict(ask="Strict 2PL: bring both to a standstill.", want="stuck", run="r1(A) w1(A) r2(B) r1(B) w1(B) c1 w2(B) r2(A) w2(A) c2", why="Each holds what the other one needs: T1 has A, T2 has B. This is a deadlock, the topic of the next lesson."),
+        dict(ask="No locks: lose the update of a seat.", want="lost", run="r1(A) w1(A) r1(B) r2(B) w1(B) c1 w2(B) r2(A) w2(A) c2", why="Both read the same number of free seats before one of them wrote it. One seat is counted as free although it is taken."),
+    ])
 
 # ── deadlocks ───────────────────────────────────────────────────────────────
 add("circle", "locking/manager", "Two payments, two directions", "Choose “Find it, roll one back”.", wide=True, run=CROSS, protocol="rigorous", cure=["none", "youngest"], show=["locks", "waits"])
@@ -107,11 +119,6 @@ KEYS = dict(keys=[10, 14, 18, 26], max=32, what="Booked berths in the index")
 add("gap", "locking/gaps", "A lock on what is not there", "Lock the gaps too, then move the new row.", wide=True, **{"from": 12, "to": 20}, insert=16, **KEYS)
 add("ex-outside", "locking/gaps", "Outside the range, and still blocked", wide=True, **{"from": 12, "to": 20}, insert=23, all=True, **KEYS)
 add("ex-empty", "locking/gaps", "Nothing found, a gap locked", wide=True, **{"from": 19, "to": 24}, insert=22, all=True, **KEYS)
-
-# ── the lab ─────────────────────────────────────────────────────────────────
-add("lab", "locking/lab", "Your own order", "A and B are the free seats of the coaches S1 and S2. Pick a step above and move it.", wide=True, rest="last", run="r1(A) w1(A) r1(B) w1(B) c1 r2(A) w2(A) r2(B) w2(B) c2",
-    start=dict(A=12, B=5), adds=dict(T1=dict(A=-2, B=2), T2=dict(A=-3, B=3)),
-    tasks=[dict(want="lost", name="1. Lose an update"), dict(want="fine", name="2. Overlap, and stay right"), dict(want="stuck", name="3. With locks: a deadlock")])
 
 FIGS.scene("whole", "Many at once, from the lost payment to the phantom", ["lost", "early", "keep", "circle", "cures", "ladder", "signs", "thomas", "check", "versions", "skew", "gap"], "Each act is a figure of this chapter. Open the one you want to see again.")
 

@@ -1,0 +1,137 @@
+{
+  "kind": "database",
+  "view": "story/tell",
+  "title": "The fee that stopped half-way",
+  "hint": "The old way first: two separate changes, with nothing that ties them together.",
+  "data": {
+    "nodes": [
+      {
+        "id": "asha",
+        "part": "phone",
+        "name": "Asha",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "bank",
+        "part": "server",
+        "name": "Bank",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "a",
+        "part": "database",
+        "name": "Account A",
+        "at": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "b",
+        "part": "database",
+        "name": "Account B",
+        "at": [
+          2,
+          1
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "asha",
+        "b": "bank"
+      },
+      {
+        "a": "bank",
+        "b": "a"
+      },
+      {
+        "a": "bank",
+        "b": "b"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Asha pays 1000 rupees",
+        "why": "Her money is in account A, and the college has account B. One payment, she thinks.",
+        "notes": {
+          "a": "5000",
+          "b": "1000"
+        },
+        "packets": [
+          {
+            "id": "p",
+            "at": [
+              "asha",
+              "bank",
+              0.6
+            ],
+            "name": "1000",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "The bank takes 1000 from A",
+        "why": "For the bank it is two changes, and it can only make one after the other.",
+        "notes": {
+          "a": "4000"
+        },
+        "tones": {
+          "a": "now"
+        },
+        "packets": [
+          {
+            "id": "p",
+            "at": "a",
+            "via": [
+              "bank"
+            ],
+            "name": "− 1000",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "The power fails",
+        "why": "It happens between the two changes. The second one was only an intention, and nobody has written it down.",
+        "tones": {
+          "bank": "bad"
+        },
+        "notes": {
+          "bank": "off"
+        }
+      },
+      {
+        "title": "The lights come back",
+        "why": "The disks have kept what was written: A has lost 1000, and B has received nothing. Asha has paid, and the college says she has not.",
+        "tones": {
+          "a": "bad",
+          "b": "bad"
+        },
+        "notes": {
+          "bank": "on again"
+        },
+        "result": "1000 rupees are nowhere"
+      },
+      {
+        "title": "What the bank needs",
+        "why": "A way to say: these two changes belong together. Make both, or neither, and once you have said yes, never forget it.",
+        "tones": {
+          "a": "done",
+          "b": "done"
+        },
+        "notes": {
+          "a": "4000 or 5000",
+          "b": "2000 or 1000"
+        }
+      }
+    ]
+  }
+}

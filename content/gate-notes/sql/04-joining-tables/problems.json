@@ -1,0 +1,265 @@
+[
+ {
+  "id": "nx-sql-04-01-s01",
+  "title": "The exam notice",
+  "level": "easy",
+  "db": "college",
+  "tags": [
+   "Two tables"
+  ],
+  "ask": "Print the `name` of each student and the `building` of the student's department. A student without a department is left out.",
+  "hints": [
+   "Which table holds the building? Which column of `student` leads there?",
+   "The bridge is `dept_id`: it stands in both tables."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT s.name, d.building\nFROM student s\nJOIN department d ON d.dept_id = s.dept_id;",
+    "name": "JOIN … ON"
+   },
+   {
+    "sql": "SELECT s.name, d.building\nFROM student s, department d\nWHERE d.dept_id = s.dept_id;",
+    "name": "Comma and WHERE",
+    "note": "The older way. It gives the same rows."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT s.name, d.building FROM student s, department d",
+    "why": "Nothing connects the two tables, so every student stands beside every building. Write the condition with `dept_id`."
+   },
+   {
+    "sql": "SELECT s.name, building FROM student s NATURAL JOIN department",
+    "why": "`NATURAL JOIN` compares **every** column name that both tables have. Here that is `dept_id`, but also `name`: no student is called like a department."
+   },
+   {
+    "sql": "SELECT DISTINCT s.name, d.building FROM student s JOIN department d ON d.dept_id = s.dept_id",
+    "why": "Two students of one department may have the same name. `DISTINCT` makes one line of them."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two students called Asha in one department",
+    "sql": "INSERT INTO student VALUES (20, 'Asha', 'CS', 1, 7.0);"
+   },
+   {
+    "name": "nobody has a department",
+    "sql": "UPDATE student SET dept_id = NULL;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-01-s02",
+  "title": "Who teaches what?",
+  "level": "easy",
+  "db": "college",
+  "tags": [
+   "Two tables"
+  ],
+  "ask": "Print the `title` of each course and the `name` of the teacher who gives it. Courses without a teacher are left out.",
+  "hints": [
+   "A course says who gives it. In which column?",
+   "`course.dept_id` is the department that owns the course. That is not the teacher."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT c.title, t.name\nFROM course c\nJOIN teacher t ON t.teacher_id = c.teacher_id;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT c.title, t.name FROM course c JOIN teacher t ON t.dept_id = c.dept_id",
+    "why": "You joined on `dept_id`. That finds every teacher of the department, not the one who gives the course."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two teachers with one name",
+    "sql": "INSERT INTO teacher VALUES ('T9', 'Meera', 'EE', 50000, NULL); UPDATE course SET teacher_id = 'T9' WHERE course_id = 'C6';"
+   },
+   {
+    "name": "a teacher gives a course of another department",
+    "sql": "UPDATE course SET teacher_id = 'T3' WHERE course_id = 'C1';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-01-s03",
+  "title": "Results of one course",
+  "level": "medium",
+  "db": "college",
+  "tags": [
+   "Two tables"
+  ],
+  "ask": "Print `roll`, `name` and `marks` of the students who have **at least 70** marks in course `C1`. The best comes first. At equal marks, the smaller roll number comes first.",
+  "ordered": true,
+  "hints": [
+   "The marks stand in `enrolled`, one row for each student and course.",
+   "Two filters: the course and the marks. “At least 70” includes 70.",
+   "Order by two keys: `marks DESC, roll`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT s.roll, s.name, e.marks\nFROM student s\nJOIN enrolled e ON e.roll = s.roll\nWHERE e.course_id = 'C1'\n  AND e.marks >= 70\nORDER BY e.marks DESC, s.roll;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT s.roll, s.name, e.marks FROM student s JOIN enrolled e ON e.roll = s.roll WHERE e.course_id = 'C1' AND e.marks > 70 ORDER BY e.marks DESC, s.roll",
+    "why": "“At least 70” includes 70 itself: use `>=`."
+   },
+   {
+    "sql": "SELECT s.roll, s.name, e.marks FROM student s JOIN enrolled e ON e.roll = s.roll WHERE e.marks >= 70 ORDER BY e.marks DESC, s.roll",
+    "why": "The filter on the course is missing, so marks of all courses are listed."
+   },
+   {
+    "sql": "SELECT s.roll, s.name, e.marks FROM student s JOIN enrolled e ON e.roll = s.roll WHERE e.course_id = 'C1' AND e.marks >= 70 ORDER BY e.marks, s.roll",
+    "why": "The rows are right, but the best must come first: `DESC` after `marks`."
+   },
+   {
+    "sql": "SELECT s.roll, s.name, e.marks FROM student s JOIN enrolled e ON e.roll = s.roll WHERE e.course_id = 'C1' AND e.marks >= 70 ORDER BY e.marks DESC, s.roll DESC",
+    "why": "`DESC` belongs to one key only. The roll numbers go upwards."
+   }
+  ],
+  "cases": [
+   {
+    "name": "somebody with exactly 70",
+    "sql": "UPDATE enrolled SET marks = 70 WHERE roll = 2 AND course_id = 'C1';"
+   },
+   {
+    "name": "equal marks",
+    "sql": "UPDATE enrolled SET marks = 88 WHERE course_id = 'C1';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-01-s04",
+  "title": "Well paid in Pune",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "Join and filter"
+  ],
+  "ask": "Print `name` and `salary` of the employees who work in a department in **Pune** and earn more than **100000**.",
+  "hints": [
+   "The city is not in `emp`. Where is it?",
+   "Write the bridge first, then the two filters."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT e.name, e.salary\nFROM emp e\nJOIN dept d ON d.dept_id = e.dept_id\nWHERE d.city = 'Pune'\n  AND e.salary > 100000;",
+    "name": "With a join"
+   },
+   {
+    "sql": "SELECT name, salary\nFROM emp\nWHERE salary > 100000\n  AND dept_id IN (SELECT dept_id FROM dept WHERE city = 'Pune');",
+    "name": "With IN",
+    "note": "No column of `dept` is printed, so a list of its keys is enough."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT e.name, e.salary FROM emp e, dept d WHERE d.city = 'Pune' AND e.salary > 100000",
+    "why": "The bridge between `emp` and `dept` is missing. Every well paid employee meets every department in Pune."
+   },
+   {
+    "sql": "SELECT e.name, e.salary FROM emp e JOIN dept d ON d.dept_id = e.dept_id WHERE d.city = 'Pune' AND e.salary >= 100000",
+    "why": "“More than 100000” leaves 100000 itself out."
+   }
+  ],
+  "cases": [
+   {
+    "name": "somebody earns exactly 100000",
+    "sql": "UPDATE emp SET salary = 100000 WHERE emp_id = 8;"
+   },
+   {
+    "name": "no department in Pune",
+    "sql": "UPDATE dept SET city = 'Goa' WHERE city = 'Pune';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-01-s05",
+  "title": "Choose a guide",
+  "level": "medium",
+  "db": "college",
+  "tags": [
+   "Many to many"
+  ],
+  "ask": "Each student may choose a guide among the teachers of the own department who earn **less than 90000**. Print all choices: `student` and `guide`, both as names.",
+  "hints": [
+   "Which column do `student` and `teacher` share? It is the key of neither.",
+   "Both names are called `name`. Give them other headings with `AS`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT s.name AS student, t.name AS guide\nFROM student s\nJOIN teacher t ON t.dept_id = s.dept_id\nWHERE t.salary < 90000;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT s.name AS student, t.name AS guide FROM student s, teacher t WHERE t.salary < 90000",
+    "why": "The two departments are never compared, so students get guides from everywhere."
+   },
+   {
+    "sql": "SELECT s.name AS student, t.name AS guide FROM student s JOIN teacher t ON t.dept_id = s.dept_id",
+    "why": "The filter on the salary is missing."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a department whose only teacher earns too much",
+    "sql": "UPDATE teacher SET salary = 95000 WHERE teacher_id = 'T3';"
+   },
+   {
+    "name": "nobody earns less",
+    "sql": "UPDATE teacher SET salary = 90000;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-01-s06",
+  "title": "Bought in the first week",
+  "level": "hard",
+  "db": "shop",
+  "tags": [
+   "Dates in a join"
+  ],
+  "ask": "Which orders were placed **within 7 days** after the customer joined? The day of joining counts, and so does the seventh day after it. Print `name`, `order_id` and `days`, the number of days between joining and ordering.",
+  "hints": [
+   "Bridge: `customer_id`. The second test compares a date of `orders` with a date of `customer`.",
+   "In PostgreSQL the difference of two dates is a whole number of days.",
+   "`days` may be used in `SELECT`, but `WHERE` runs before that name exists."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT c.name, o.order_id, o.ordered - c.joined AS days\nFROM customer c\nJOIN orders o ON o.customer_id = c.customer_id\nWHERE o.ordered - c.joined <= 7;",
+    "name": "Difference in WHERE"
+   },
+   {
+    "sql": "SELECT c.name, o.order_id, o.ordered - c.joined AS days\nFROM customer c\nJOIN orders o ON o.customer_id = c.customer_id\n             AND o.ordered <= c.joined + 7;",
+    "name": "Both tests in ON",
+    "note": "In an inner join a test gives the same rows in `ON` and in `WHERE`. An index on `ordered` can help only with this form."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT c.name, o.order_id, o.ordered - c.joined AS days FROM customer c JOIN orders o ON o.customer_id = c.customer_id WHERE o.ordered - c.joined < 7",
+    "why": "The seventh day counts too: use `<=`."
+   },
+   {
+    "sql": "SELECT c.name, o.order_id, o.ordered - c.joined AS days FROM customer c JOIN orders o ON o.ordered - c.joined <= 7",
+    "why": "The order is not tied to its own customer. You need `customer_id` in the condition as well."
+   }
+  ],
+  "cases": [
+   {
+    "name": "an order exactly on the seventh day",
+    "sql": "INSERT INTO orders VALUES (20, 5, '2026-03-12', 'delivered');"
+   },
+   {
+    "name": "an order on the day of joining",
+    "sql": "INSERT INTO orders VALUES (21, 5, '2026-03-05', 'pending');"
+   }
+  ]
+ }
+]

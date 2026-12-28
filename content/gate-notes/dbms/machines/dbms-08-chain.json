@@ -1,0 +1,59 @@
+{
+  "kind": "database",
+  "view": "forms/hidden",
+  "title": "The building is written again",
+  "hint": "No half of a key is to blame: the key has no halves.",
+  "wide": true,
+  "data": {
+    "tables": [
+      {
+        "name": "student",
+        "table": {
+          "name": "student",
+          "cols": [
+            "roll",
+            "name",
+            "dept",
+            "building"
+          ],
+          "key": [
+            "roll"
+          ],
+          "rows": [
+            [
+              1,
+              "Asha",
+              "CS",
+              "Block A"
+            ],
+            [
+              2,
+              "Ravi",
+              "CS",
+              "Block A"
+            ],
+            [
+              3,
+              "Nisha",
+              "EE",
+              "Block B"
+            ],
+            [
+              4,
+              "Omar",
+              "ME",
+              "Block C"
+            ],
+            [
+              5,
+              "Divya",
+              "CS",
+              "Block A"
+            ]
+          ]
+        },
+        "fds": "roll -> name, dept; dept -> building"
+      }
+    ]
+  }
+}

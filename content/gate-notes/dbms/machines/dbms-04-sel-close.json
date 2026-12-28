@@ -1,0 +1,35 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "Close the columns nobody asked for",
+  "hint": "Try roll: why does no row melt there?",
+  "wide": true,
+  "data": {
+    "tables": {
+      "student": {
+        "of": "student",
+        "cols": "roll name year cgpa"
+      }
+    },
+    "label": "π keeps",
+    "ask": [
+      {
+        "name": "name",
+        "expr": "π[name](student)"
+      },
+      {
+        "name": "year",
+        "expr": "π[year](student)"
+      },
+      {
+        "name": "year, cgpa",
+        "expr": "π[year, cgpa](student)"
+      },
+      {
+        "name": "roll",
+        "expr": "π[roll](student)",
+        "end": "The roll number is a key, so no two rows can become equal."
+      }
+    ]
+  }
+}

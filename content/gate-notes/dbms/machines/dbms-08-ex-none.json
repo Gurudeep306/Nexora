@@ -1,0 +1,51 @@
+{
+  "kind": "database",
+  "view": "forms/rejoin",
+  "title": "Nothing shared",
+  "data": {
+    "cases": [
+      {
+        "name": "R",
+        "table": {
+          "name": "r",
+          "cols": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "rows": [
+            [
+              1,
+              2,
+              5,
+              6
+            ],
+            [
+              3,
+              4,
+              7,
+              8
+            ]
+          ]
+        },
+        "parts": [
+          {
+            "name": "AB",
+            "cols": [
+              "A",
+              "B"
+            ]
+          },
+          {
+            "name": "CD",
+            "cols": [
+              "C",
+              "D"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

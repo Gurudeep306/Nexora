@@ -66,21 +66,6 @@ A circle needs somebody who closes it. If all arrows point from old to young, th
 - **A crossing with four cars,** each waiting for the one on its right: one of them has to back up.
 :::
 
-## Now you set the order
-
-Two bookings move passengers from coach S1 to coach S2. $A$ and $B$ are the free seats there. $T_1$ moves 2 people, $T_2$ moves 3, so $A$ must end 5 lower and $B$ 5 higher.
-
-Pick a step, move it, and solve the three tasks:
-
-1. Without locks: lose an update.
-2. Without locks: let both overlap, and keep the result right.
-3. With strict 2PL: make a deadlock.
-
-:::machine{#fig-lab spec="dbms-13-lab" depth="quick"}
-:::
-
-**What to take with you:** let both read $A$ before either writes it. Without locks an update is lost, with locks there is a deadlock. The locks turn a wrong number into a wait, and a wait can be repaired.
-
 ## Is there a deadlock?
 
 **Picture it:** you see a list of who waits for whom. Draw a dot for each transaction and an arrow for each wait. Then forget the items and the locks. Can you walk along the arrows and

@@ -1,0 +1,30 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "Who is in the second year?",
+  "hint": "Then ask the second question, about two columns at once.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "student": {
+        "of": "student",
+        "cols": "roll name year cgpa"
+      }
+    },
+    "label": "σ asks",
+    "ask": [
+      {
+        "name": "year = 2",
+        "expr": "σ[year = 2](student)"
+      },
+      {
+        "name": "cgpa > 8 ∧ year = 2",
+        "expr": "σ[cgpa > 8 ∧ year = 2](student)"
+      },
+      {
+        "name": "cgpa > 9 ∨ year = 1",
+        "expr": "σ[cgpa > 9 ∨ year = 1](student)"
+      }
+    ]
+  }
+}

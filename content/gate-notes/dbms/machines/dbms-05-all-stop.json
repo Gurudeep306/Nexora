@@ -1,0 +1,75 @@
+{
+  "kind": "database",
+  "view": "calculus/all",
+  "title": "All pass, or nobody fails",
+  "hint": "What is true when the table is empty?",
+  "wide": true,
+  "data": {
+    "label": "Table",
+    "ask": [
+      {
+        "name": "one fails",
+        "tables": {
+          "r": {
+            "cols": "id* marks",
+            "rows": [
+              [
+                1,
+                70
+              ],
+              [
+                2,
+                55
+              ],
+              [
+                3,
+                30
+              ],
+              [
+                4,
+                80
+              ]
+            ]
+          }
+        },
+        "table": "r",
+        "test": "t.marks ≥ 40"
+      },
+      {
+        "name": "all pass",
+        "tables": {
+          "r": {
+            "cols": "id* marks",
+            "rows": [
+              [
+                1,
+                70
+              ],
+              [
+                2,
+                55
+              ],
+              [
+                3,
+                80
+              ]
+            ]
+          }
+        },
+        "table": "r",
+        "test": "t.marks ≥ 40"
+      },
+      {
+        "name": "no row",
+        "tables": {
+          "r": {
+            "cols": "id* marks",
+            "rows": []
+          }
+        },
+        "table": "r",
+        "test": "t.marks ≥ 40"
+      }
+    ]
+  }
+}

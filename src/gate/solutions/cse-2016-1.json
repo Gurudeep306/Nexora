@@ -1609,7 +1609,8 @@
           "reason": "Correct: the \"D\" is Durability, not deadlock-freedom."
         }
       ],
-      "verification": "Direct from the definition of ACID."
+      "verification": "Direct from the definition of ACID.",
+      "shortcut": "Say the four words behind the letters: atomicity, consistency, isolation, durability. The option that is none of them is the answer: deadlock-freedom.\n\n- **Works when:** the question asks what ACID stands for.\n- **Fails when:** it asks what a **method** gives. Two-phase locking gives isolation and still allows deadlocks, so there deadlock-freedom would be a fair question."
     },
     "cse-2016-1-cs-23": {
       "approach": "Find the weakest normal form the old schema violates: the partial dependency (VOLUME, NUMBER) → YEAR on a proper subset of the key breaks 2NF; the decomposition removes it.",
@@ -1664,7 +1665,8 @@
       "pitfalls": [
         "Picking BCNF because the new design is in BCNF; the question asks for the weakest separating form."
       ],
-      "verification": "Old schema: (VOLUME, NUMBER) → YEAR is a partial dependency, so it is not 2NF."
+      "verification": "Old schema: (VOLUME, NUMBER) → YEAR is a partial dependency, so it is not 2NF.",
+      "shortcut": "Only the old table needs a full test. (VOLUME, NUMBER) is a part of the key and gives YEAR: old is 1NF. The rung above is the answer: 2NF.\n\n- **Works when:** the question asks for the **weakest** form that is new.\n- **Fails when:** it asks for the highest form of the new design. That is BCNF here."
     },
     "cse-2016-1-cs-24": {
       "approach": "DNS, ARP and RARP translate one address form into another; DHCP assigns (leases) IP configuration to a host.",
