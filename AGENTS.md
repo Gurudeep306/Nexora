@@ -403,6 +403,11 @@ from a range, since test files run in parallel and a clash fails the run.
   GATE bar's after Home, `tests/shell-nav.test.js`), the rail shows them in a flyout, the
   marker glides (`SidebarGlide.tsx`), and Customize sidebar keeps `hiddenAreas`, `badges` and
   `showToday` in `ui_shell` (client `shellStore.ts` and server `src/ui-shell.js` must agree).
+  The subjects under Courses are every subject with written lessons, in `courses.gen.ts`, written by `npm run courses:tree`: never typed by hand.
+- **The lesson sidebar shows the whole course** (`components/reader/ink/LessonRail.tsx`; 2026-12-26): chapters, their lessons
+  numbered as on the course page, and in DSA, languages and AI the open topic unfolded into its pages (`learn/ui/courseRail.ts`).
+  The chapter you are in is always open. A topic's read pages are counted with `pagesRead` against `learn/content/pages.gen.ts`;
+  after adding, renaming or removing a page run `node scripts/learn/build-pages.mjs` (`tests/course-rail.test.js`).
 - **Box size (owner, 2026-12-20: boxes read "bigger than normal").** A card's
   inside space is `--card-pad` (20px, 16px on phones; `styles/ink-premium.css`),
   corners are `--r-md` 12px, and big numbers use `--t-num` (at most 30px). New
@@ -426,8 +431,12 @@ from a range, since test files run in parallel and a clash fails the run.
   sidebar. Reading pages use the whole window (`isReaderRoute`), with
   no GATE frame and no Dock. GATE notes and DSA lessons both use it, and a
   skill with written notes opens them here (the skill card is `?card=1`).
-  Members can highlight and annotate notes lessons (`components/reader/LessonHighlights.tsx`,
-  table `gate_notes_highlights`): painted with the CSS Custom Highlight API, so
+  Members can highlight and annotate **any text on the site** (owner, 2026-12-26; table
+  `gate_notes_highlights`): each course's reader mounts `components/reader/LessonHighlights.tsx`
+  with a ref to the element that holds the lesson's text, and `PageHighlights.tsx` covers every other
+  page (not admin, live rooms, messages or a running test). A new course's reader mounts it too; a
+  part shown on several pages names its address in `data-hl-href`. Check with
+  `node scripts/site/highlights.cjs` (also `--phone`, `--dark`). They are painted with the CSS Custom Highlight API, so
   the lesson's markup is never touched, and found again by quote plus context
   (`components/reader/anchor.ts`). They are listed in GATE → Notebook → Highlights.
   A lesson is **done only when earned** (owner's choice, 2026-12): read to
