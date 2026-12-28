@@ -5,6 +5,7 @@ from _figs13 import FIGS
 from _lib_locks import MODES, circle, compatible, judge, meet, parse, queue, rigorous, stuck
 from _lib_schedule import orders
 from _lib_schedule import parse as plain
+from _lib_stamps import fates
 
 FIGS.check()
 
@@ -46,3 +47,12 @@ assert not stuck(one, two) and stuck(one, three) and not stuck(two, three) and s
 together = {a: [b for b in MODES if compatible(a, b)] for a in MODES}
 assert together == {"IS": ["IS", "IX", "S", "SIX"], "IX": ["IS", "IX"], "S": ["IS", "S"], "SIX": ["IS"], "X": []}
 assert "IS" in FIGS["pairs"]["options"] and FIGS["pairs"]["held"] == "SIX"
+
+# ── timestamp-ordering ──────────────────────────────────────────────────────
+f = FIGS["stamps"]
+assert fates(plain(f["run"])) == ["ok", "ok", "ok", "ok", "late", "ok", "ok"] and f["start"] == dict(A=40, B=3)
+assert fates(plain(FIGS["thomas"]["run"]))[2] == "late" and fates(plain(FIGS["thomas"]["run"]), thomas=True)[2] == "skip"
+assert fates(plain("r1(A) r3(A) w2(A) w4(A)")) == fates(plain("r1(A) r3(A) w2(A) w4(A)"), thomas=True) == ["ok", "ok", "late", "ok"]
+assert fates(plain("r9(A) r4(A) w7(A)"))[2] == "late"
+s = plain(FIGS["late"]["run"])
+assert [o[0] for o, how in zip(s, fates(s)) if how == "late"] == ["1", "2"] and "T1, T2" in FIGS["late"]["options"]

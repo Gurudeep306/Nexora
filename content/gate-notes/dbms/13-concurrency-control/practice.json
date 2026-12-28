@@ -950,5 +950,215 @@
       "ex-six"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-05-q01",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Basic timestamp ordering, TS($T_i$) = $i$. The schedule is $r_1(X)$, $w_2(X)$, $r_3(Y)$, $r_1(Y)$, $w_2(Y)$, $w_3(X)$. Which transactions are rolled back?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$T_1$ only"
+      },
+      {
+        "l": "B",
+        "t": "$T_2$ only"
+      },
+      {
+        "l": "C",
+        "t": "$T_1$ and $T_2$"
+      },
+      {
+        "l": "D",
+        "t": "none"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "$r_1(X)$, $w_2(X)$ and $r_3(Y)$ are in time. Now R($Y$) = 3.",
+      "$r_1(Y)$: nobody has written $Y$. In time.",
+      "$w_2(Y)$: $2 < 3$, a younger one has read $Y$. $T_2$ is rolled back.",
+      "$w_3(X)$: $3$ is not smaller than 2. In time."
+    ],
+    "concept": "A write is late after a younger read.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "$r_1(Y)$ comes after $r_3(Y)$, but two reads never disturb each other."
+      },
+      {
+        "answer": "D",
+        "why": "$T_3$ has read $Y$ before $T_2$ could write it."
+      }
+    ],
+    "blocks": [
+      "rule-stamps",
+      "fig-stamps"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-05-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "At the start R($A$) = W($A$) = 0. The transactions have the timestamps $T_1$: 10, $T_2$: 20, $T_3$: 30. Basic timestamp ordering runs $r_2(A)$, $w_2(A)$, $r_3(A)$, $r_1(A)$, $w_3(A)$. What is R($A$) + W($A$) at the end?",
+    "answer": 60,
+    "solution": [
+      "$r_2$: R = 20. $w_2$: W = 20. $r_3$: R = 30.",
+      "$r_1$: $10 < 20$, refused. It changes nothing.",
+      "$w_3$: 30 is not smaller than 30 or 20. W = 30.",
+      "$30 + 30 = 60$."
+    ],
+    "concept": "The numbers hold the largest timestamp, and a refused step leaves no trace.",
+    "common_wrong": [
+      {
+        "answer": 40,
+        "why": "Reading later does not lower R: it keeps the largest value, and $r_1$ was refused anyway."
+      },
+      {
+        "answer": 50,
+        "why": "$w_3$ is allowed: a transaction does not come too late for its own read."
+      }
+    ],
+    "blocks": [
+      "rule-stamps",
+      "why-to"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-05-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Timestamp ordering **with Thomas’ rule**, TS($T_i$) = $i$: $w_2(A)$, $w_1(A)$, $r_3(B)$, $w_1(B)$, $w_4(A)$, $w_3(A)$. How many of these six steps are left out without a rollback?",
+    "answer": 2,
+    "solution": [
+      "$w_1(A)$: late only because of the write of $T_2$. Left out.",
+      "$w_1(B)$: $T_3$ has read $B$. This is a rollback of $T_1$, not a case for Thomas.",
+      "$w_3(A)$: late only because of the write of $T_4$. Left out.",
+      "Two steps."
+    ],
+    "concept": "Thomas’ rule is only for a write that comes after a younger write.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "$w_1(B)$ is late because of a **read**. $T_3$ should have seen it, so it cannot simply be left out."
+      },
+      {
+        "answer": 1,
+        "why": "Both $w_1(A)$ and $w_3(A)$ are late only because of a write."
+      }
+    ],
+    "blocks": [
+      "rule-stamps",
+      "fig-thomas"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-05-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A system must never have a deadlock, and every schedule must be recoverable. Which protocol gives both without anything added?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Strict 2PL"
+      },
+      {
+        "l": "B",
+        "t": "Basic timestamp ordering"
+      },
+      {
+        "l": "C",
+        "t": "Timestamp ordering with Thomas’ rule"
+      },
+      {
+        "l": "D",
+        "t": "2PL with all locks taken before the first step and kept to the commit"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "Strict 2PL can end in a deadlock.",
+      "Both forms of timestamp ordering let somebody read a value and commit too early.",
+      "All locks first: nobody holds one while waiting. Kept to the commit: nobody reads what is not final."
+    ],
+    "concept": "No deadlock comes from the start of the locks, recoverable from their end.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "It is recoverable, but two transactions can wait for each other."
+      },
+      {
+        "answer": "B",
+        "why": "It never waits, but it does not look at commits."
+      }
+    ],
+    "blocks": [
+      "rule-compare",
+      "fig-compare"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-05-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about timestamp ordering are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "No transaction ever waits for another one."
+      },
+      {
+        "l": "B",
+        "t": "A transaction can be rolled back again and again."
+      },
+      {
+        "l": "C",
+        "t": "A transaction that was rolled back starts again with its old timestamp."
+      },
+      {
+        "l": "D",
+        "t": "Every schedule under basic timestamp ordering is conflict serializable in the order of the timestamps."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: a step is done or refused at once.",
+      "B: a long transaction can come too late each time. This is starvation.",
+      "C: with the old timestamp it would be too late again. It gets a new one.",
+      "D: all conflicts go from the smaller to the larger timestamp."
+    ],
+    "concept": "New timestamp here, old timestamp in wait-die and wound-wait.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "Keeping the old number is right for wait-die and wound-wait, where it brings priority."
+      },
+      {
+        "answer": [
+          "A",
+          "D"
+        ],
+        "why": "No deadlock does not mean that everybody gets through."
+      }
+    ],
+    "blocks": [
+      "rule-stamps",
+      "ex-starve"
+    ],
+    "source": "nexora"
   }
 ]

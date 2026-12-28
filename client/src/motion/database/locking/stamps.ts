@@ -7,8 +7,23 @@ import { classOf, items, mixes, parse, serializable, transactions, type Schedule
 import { ages, stamped, type Stamped, type Stamps } from '../rules/stamps.ts'
 import { and, track } from './parts.ts'
 
-interface Order { run: string; ts?: Stamps; thomas?: boolean | 'choose' }
+interface Order {
+  run: string
+  ts?: Stamps
+  thomas?: boolean | 'choose'
+  /** The value of each item at the start, and what each write leaves ("w1A": 39): shown beside the stamps. */
+  start?: Record<string, number>
+  writes?: Record<string, number>
+}
+/** The values in the database after these steps, without the writes of those that were rolled back. */
+export function valuesAt(d: Order, m: Stamped[]): Record<string, number> {
+  const dead = m.filter((q) => q.fate === 'late').map((q) => q.step.t)
+  const out = { ...d.start }
+  for (const q of m) if (q.step.act === 'w' && q.fate === 'ok' && !dead.includes(q.step.t)) out[q.step.item!] = d.writes?.[q.step.id] ?? out[q.step.item!]
+  return out
+}
 export const stamps = view<Order>({
+  problems: (d) => (d.start && parse(d.run).some((o) => (o.act === 'w' && d.writes?.[o.id] === undefined) || (o.item && d.start![o.item] === undefined)) ? ['start needs a value for every item, writes one for every write'] : []),
   controls: (d) => (d.thomas === 'choose' ? [{ kind: 'choice', key: 'thomas', label: 'A write that comes too late', options: [['no', 'Roll back (basic)'], ['yes', 'Leave it out (Thomas)']] }] : []),
   make: (d, input) => {
     const s = parse(d.run)
@@ -25,8 +40,8 @@ export const stamps = view<Order>({
       const dead = shown.filter((q) => q.fate === 'late').map((q) => q.step.t)
       const lit = now?.lost ? { read: 1, write: 2 }[now.lost.to] : now?.step.act === 'r' ? 1 : now?.step.act === 'w' ? 2 : 0
       return [track(ts, shown.map((q) => q.step), (o, i) => (shown[i].fate === 'late' ? 'bad' : shown[i].fate === 'skip' || dead.includes(o.t) ? 'gone' : o === now?.step ? 'now' : undefined), names), {
-        id: 'w', kind: 'table', beside: true, title: 'Largest stamp so far', cols: ['Item', 'Has read it', 'Has written it'],
-        rows: xs.map((x) => ({ id: x, cells: [x, String(m?.read[x] ?? 0), String(m?.write[x] ?? 0)], tones: [0, 1, 2].map((c) => (now?.step.item === x && c === lit ? (now.lost ? 'bad' : 'now') as Tone : undefined)) })),
+        id: 'w', kind: 'table', beside: true, title: 'Largest stamp so far', cols: ['Item', 'Has read it', 'Has written it', ...(d.start ? ['Value'] : [])],
+        rows: xs.map((x) => ({ id: x, cells: [x, String(m?.read[x] ?? 0), String(m?.write[x] ?? 0), ...(d.start ? [String(valuesAt(d, all.slice(0, upTo + 1))[x])] : [])], tones: [0, 1, 2].map((c) => (now?.step.item === x && c === lit ? (now.lost ? 'bad' : 'now') as Tone : undefined)) })),
       }]
     }
     n.step('Every transaction has a stamp', `${own ? 'The number is the stamp' : 'The stamp stands in brackets'}: smaller means older. The wanted result is that of ${[...ts].sort((a, b) => age[a] - age[b]).join(', then ')}.`, at(-1))

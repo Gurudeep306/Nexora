@@ -65,14 +65,14 @@ add("ex-page-row", "locking/tree", "A page against a row", wide=True, tree=TREE,
 add("ex-six", "locking/tree", "Read all, change some", wide=True, tree=TREE, names=NAMES, asks=[dict(t="T1", node="st", mode="SIX"), dict(t="T2", node="r6", mode="S")])
 
 # ── timestamp-ordering ──────────────────────────────────────────────────────
-add("stamps", "locking/stamps", "Who comes too late?", "Look at the two stamps of the item before each step.", wide=True, run="r1(A) r2(B) w2(A) r3(A) w1(B) c2 c3")
-add("thomas", "locking/stamps", "A write nobody would see", "Switch between the two rules.", wide=True, run="r1(A) w2(A) w1(A) c1 c2", thomas="choose")
+add("stamps", "locking/stamps", "Who comes too late?", "Look at the two stamps of the item before each step.", wide=True, run="r1(A) r2(B) w2(A) r3(A) w1(B) c2 c3", start=dict(A=40, B=3), writes=dict(w2A=38, w1B=4))
+add("thomas", "locking/stamps", "A write nobody would see", "Switch between the two rules.", wide=True, run="r1(A) w2(A) w1(A) c1 c2", thomas="choose", start=dict(A=500), writes=dict(w2A=550, w1A=520))
 add("late", "locking/ask-late", "Your turn: who is rolled back?", run="r2(A) w3(B) w1(A) r2(B) w3(A)", ask="Basic timestamp ordering, the number is the stamp. Who is rolled back?", options=["T1", "T2", "T1, T2", "nobody"])
-add("ex-read-late", "locking/stamps", "A read that comes too late", run="w2(A) r1(A) c2")
+add("ex-read-late", "locking/stamps", "A read that comes too late", run="w2(A) r1(A) c2", start=dict(A=40), writes=dict(w2A=39))
 add("ex-other-stamps", "locking/stamps", "The number is not the stamp", run="r1(A) w2(A) r3(A)", ts=dict(T1=30, T2=20, T3=10))
-add("ex-left-out", "locking/stamps", "Two late writes", run="w3(A) w1(A) w2(A) c1 c2 c3", thomas=True)
+add("ex-left-out", "locking/stamps", "Two late writes", run="w3(A) w1(A) w2(A) c1 c2 c3", thomas=True, start=dict(A=500), writes=dict(w3A=530, w1A=510, w2A=520))
 add("compare", "locking/compare", "Five rules, three promises", "The schedule shows how a “no” comes about.", wide=True)
-add("ex-too-soon", "locking/stamps", "Committed too soon", run="r2(B) w1(A) r2(A) c2 w1(B)")
+add("ex-too-soon", "locking/stamps", "Committed too soon", run="r2(B) w1(A) r2(A) c2 w1(B)", start=dict(A=40, B=3), writes=dict(w1A=39, w1B=4))
 add("ex-no-order", "locking/stamps", "Right, but not conflict serializable", run="r1(A) w2(A) w1(A) r3(A) c1 c2 c3", thomas=True)
 
 # ── optimistic ──────────────────────────────────────────────────────────────

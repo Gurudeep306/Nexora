@@ -4,6 +4,7 @@ import itertools
 from _lib_locks import circle, compatible, judge, legal, meet, parse, queue, rigorous, stuck, two_phase
 from _lib_schedule import mixes, orders, recoverable
 from _lib_schedule import parse as plain
+from _lib_stamps import fates
 from _practice import BANK, all_answered, answer, choices
 
 
@@ -70,3 +71,20 @@ answer("nx-dbms-13-04-q02", choices(A=compatible("IX", "IX"), B=compatible("S", 
 answer("nx-dbms-13-04-q03", 1 + 1 + 3 + 30)
 one("nx-dbms-13-04-q04", dict(A=not compatible("IS", "IX"), B=not compatible("IS", "IX"), C=not compatible("S", "IX"), D=False))
 answer("nx-dbms-13-04-q05", "C")
+
+# ── timestamp-ordering ──────────────────────────────────────────────────────
+s = plain("r1(X) w2(X) r3(Y) r1(Y) w2(Y) w3(X)")
+assert {o[0] for o, f in zip(s, fates(s)) if f == "late"} == {"2"}
+answer("nx-dbms-13-05-q01", "B")
+s, ts = plain("r2(A) w2(A) r3(A) r1(A) w3(A)"), {"1": 10, "2": 20, "3": 30}
+kept = [o for o, f in zip(s, fates(s, ts)) if f == "ok"]
+answer("nx-dbms-13-05-q02", sum(max(ts[o[0]] for o in kept if o[1] == act) for act in "rw"))
+answer("nx-dbms-13-05-q03", fates(plain("w2(A) w1(A) r3(B) w1(B) w4(A) w3(A)"), thomas=True).count("skip"))
+all_first = [("1", "x", "A"), ("1", "x", "B"), *plain("w1(A) w1(B) c1"), ("1", "u", "A"), ("1", "u", "B")]
+other = [("2", "x", "A"), ("2", "x", "B"), *plain("r2(B) w2(A) c2"), ("2", "u", "A"), ("2", "u", "B")]
+runs = [data(m) for m in mixes(tuple(all_first), tuple(other)) if legal(m)]
+early = plain("w1(A) r2(A) c2 c1")
+assert set(fates(early)) == {"ok"} and not recoverable(early)
+one("nx-dbms-13-05-q04", dict(A=not dead, B=recoverable(early), C=recoverable(early), D=not stuck(all_first, other) and all(map(recoverable, runs))))
+again = plain("w2(A) r1(A)")
+answer("nx-dbms-13-05-q05", choices(A=True, B=True, C=fates(again) == ["ok", "ok"], D=all(orders(tuple(o for o, f in zip(m, fates(m)) if f == "ok")) for m in mixes(plain("r1(A) w1(B)"), plain("w2(A) r2(B)")))))

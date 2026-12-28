@@ -5,8 +5,9 @@ import re
 
 from _figs13 import FIGS
 from _lib_locks import MODES, can_finish, circle, compatible, judge, legal, meet, parse, queue, rigorous, stuck, two_phase
-from _lib_schedule import mixes, orders, recoverable, strict
+from _lib_schedule import mixes, orders, recoverable, strict, view_orders
 from _lib_schedule import parse as plain
+from _lib_stamps import fates, same_as_serial
 from _tricks import finish, proves
 from dbmslib import BANK, options, pick
 
@@ -276,5 +277,84 @@ def trees():
     assert stops(("X", "r1"), ("X", "r2")) is None and stops(("S", "p1"), ("X", "r2")) == "p1"
     assert stops(("SIX", "st"), ("S", "r6")) is None and stops(("X", "st"), ("S", "r6")) == "st"
     assert 1 + 1 + 200 + 200 * 40 == 8202
+
+
+# ─────────────────────────────────────────────────── 5  timestamp-ordering
+def of(name, thomas=None):
+    f = FIGS[name]
+    ts = {k[1:]: v for k, v in f.get("ts", {}).items()}
+    s = plain(f["run"])
+    return s, fates(s, ts, f.get("thomas") is True if thomas is None else thomas)
+
+
+@proves("trick-two-largest", "ex-read-late", "ex-other-stamps", "ex-left-out")
+def too_late():
+    """Two numbers for each item decide the same as a look at every earlier step that was let through."""
+    for _ in range(600):
+        s = tuple((str(rnd.randint(1, 4)), rnd.choice("rw"), rnd.choice("AB")) for _ in range(rnd.randint(2, 9)))
+        read, wrote, dead, out = {}, {}, set(), []
+        for t, act, x in s:
+            me = int(t)
+            if t in dead:
+                out.append("gone")
+            elif me < wrote.get(x, 0) or (act == "w" and me < read.get(x, 0)):
+                dead.add(t)
+                out.append("late")
+            else:
+                (read if act == "r" else wrote)[x] = max(me, (read if act == "r" else wrote).get(x, 0))
+                out.append("ok")
+        assert out == fates(s)
+    assert fates(plain("r2(A) w1(A)")) == ["ok", "late"] and fates(plain("r2(A) r1(A)")) == ["ok", "ok"]
+    # Where the short look fails: the write of 2 was refused because of 3, so it is no reason to refuse 1.
+    assert fates(plain("r3(A) w2(A) r1(A)")) == ["ok", "late", "ok"]
+    assert of("ex-read-late", False)[1][1] == of("ex-read-late", True)[1][1] == "late"
+    assert of("ex-other-stamps")[1] == ["ok", "late", "ok"]
+    assert of("ex-left-out")[1][:3] == ["ok", "skip", "skip"] and of("ex-left-out", False)[1][:3] == ["ok", "late", "late"]
+    f = FIGS["ex-left-out"]
+    assert f["writes"]["w3A"] == 530
+
+
+@proves("trick-wait-or-restart", "ex-too-soon", "ex-no-order", "ex-starve")
+def promises():
+    """What gets through is conflict serializable, with Thomas equal to the serial order of the stamps; neither looks at commits."""
+    pairs = [("r1(A) w1(B) c1", "r2(B) w2(A) c2"), ("w1(A) w1(B) c1", "r2(A) w2(B) c2"), ("r1(A) w1(A) c1", "w2(A) c2")]
+    circles = 0
+    for a, b in pairs:
+        for s in mixes(plain(a), plain(b)):
+            f = fates(s)
+            assert orders(tuple(o for o, how in zip(s, f) if how == "ok"))
+            g = fates(s, thomas=True)
+            if "late" not in g:
+                assert same_as_serial(s, thomas=True)
+                circles += not orders(s)
+    assert circles
+    s, f = of("ex-too-soon")
+    assert f == ["ok", "ok", "ok", "ok", "late"] and not recoverable(tuple(o for o, how in zip(s, f) if how == "ok") + (("1", "a", ""),))
+    s, f = of("ex-no-order")
+    assert f[2] == "skip" and not orders(s) and same_as_serial(s, thomas=True)
+    # The report has number k and ends 60 steps later; by then a younger one has written.
+    assert all(fates(((str(k), "r", "B"), (str(k + 30), "w", "A"), (str(k), "r", "A"))) == ["ok", "ok", "late"] for k in (1, 61, 121))
+    assert stuck(rigorous("w1(A) w1(B) c1"), rigorous("w2(B) w2(A) c2")) and not stuck(rigorous("w1(A) w1(B) c1"), rigorous("w2(A) w2(B) c2"))
+
+
+@proves("cse-2019-cs-11")
+def strict_and_thomas():
+    """I: strict 2PL, all orders that its locks allow. II: a run under Thomas' rule that is view but not conflict serializable."""
+    p, q = rigorous("w1(A) r1(B) c1"), rigorous("r2(A) w2(B) c2")
+    one = all(orders(d) and recoverable(d) for m in mixes(tuple(p), tuple(q)) if legal(m) for d in [tuple(o for o in m if o[1] in "rwc")])
+    # The classic one: blind writes, and a last writer that covers them.
+    s = plain("r1(A) w2(A) w1(A) w3(A)")
+    two = fates(s, thomas=True) == ["ok", "ok", "skip", "ok"] and not orders(s) and bool(view_orders(s))
+    pick("cse-2019-cs-11", dict(A=one and not two, B=two and not one, C=one and two, D=not one and not two))
+
+
+@proves("cse-2010-cs-20")
+def both_wanted():
+    """2PL can stand still. Timestamp ordering has no waiting at all."""
+    lock = not stuck(rigorous("w1(A) w1(B) c1"), rigorous("w2(B) w2(A) c2"))
+    stamp = set(fates(plain("w1(A) w2(B) w1(B) w2(A)"))) <= {"ok", "late", "gone"}  # done or refused, never waiting
+    pick("cse-2010-cs-20", dict(A=lock and not stamp, B=stamp and not lock, C=lock and stamp, D=not lock and not stamp))
+
+
 if __name__ == "__main__":
     finish("13-concurrency-control")

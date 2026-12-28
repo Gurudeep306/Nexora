@@ -3,6 +3,14 @@
   "view": "locking/stamps",
   "title": "Committed too soon",
   "data": {
-    "run": "r2(B) w1(A) r2(A) c2 w1(B)"
+    "run": "r2(B) w1(A) r2(A) c2 w1(B)",
+    "start": {
+      "A": 40,
+      "B": 3
+    },
+    "writes": {
+      "w1A": 39,
+      "w1B": 4
+    }
   }
 }
