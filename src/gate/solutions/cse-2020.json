@@ -834,7 +834,8 @@
       "pitfalls": [
         "Step 1 *reads* TEMP1, so step 2 (which writes TEMP1) must come before it."
       ],
-      "verification": "Checked each read against the write before it: IR is written (5) before use, TEMP1 (2) before 1, TEMP2 (1) before 4."
+      "verification": "Checked each read against the write before it: IR is written (5) before use, TEMP1 (2) before 1, TEMP2 (1) before 4.",
+      "shortcut": "The fetch (3, 5) is in front. Step 2 writes TEMP1, step 1 reads it and writes TEMP2, step 4 reads that. Only C has 2 before 1 after the fetch.\n\n- **Works when:** each register is written by exactly one step.\n- **Fails when:** a register is written twice. Then ask which value is meant."
     },
     "cse-2020-cs-5": {
       "approach": "Rebuild the BST from the preorder: the first element is the root, the smaller values form the left subtree and the larger ones the right. Then read off the postorder (left, right, root).",

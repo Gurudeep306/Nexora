@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "control/groups",
+ "title": "With one code for “none”",
+ "wide": true,
+ "data": {
+  "tries": [
+   "8 7 3"
+  ],
+  "none": true
+ }
+}

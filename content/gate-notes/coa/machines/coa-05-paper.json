@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "alu/paper",
+ "title": "Multiply on paper, in binary",
+ "hint": "Every line is M or nothing.",
+ "wide": true,
+ "data": {
+  "m": 13,
+  "q": 11
+ }
+}

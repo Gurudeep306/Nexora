@@ -1,0 +1,848 @@
+{
+ "kind": "computer",
+ "view": "story/board",
+ "title": "One door, three doors",
+ "hint": "Two loads go in, one parcel comes out.",
+ "wide": true,
+ "data": {
+  "keep": false,
+  "wide": {
+   "cols": 62,
+   "rows": 42,
+   "plain": true,
+   "parts": [
+    {
+     "id": "in1",
+     "shape": "photo",
+     "photo": "handtruck",
+     "name": "Goods 1",
+     "at": [
+      0.4,
+      0,
+      13,
+      9.75
+     ]
+    },
+    {
+     "id": "in2",
+     "shape": "photo",
+     "photo": "handtruck",
+     "name": "Goods 2",
+     "at": [
+      0.4,
+      14,
+      13,
+      9.75
+     ]
+    },
+    {
+     "id": "out",
+     "shape": "photo",
+     "photo": "truck",
+     "name": "Parcel",
+     "at": [
+      0.4,
+      28,
+      13,
+      9.75
+     ]
+    },
+    {
+     "id": "d0",
+     "shape": "photo",
+     "photo": "door",
+     "name": "Door",
+     "at": [
+      22,
+      0,
+      13,
+      9.75
+     ]
+    },
+    {
+     "id": "d1",
+     "shape": "photo",
+     "photo": "door",
+     "name": "Door",
+     "at": [
+      22,
+      14,
+      13,
+      9.75
+     ]
+    },
+    {
+     "id": "d2",
+     "shape": "photo",
+     "photo": "door",
+     "name": "Door",
+     "at": [
+      22,
+      28,
+      13,
+      9.75
+     ]
+    },
+    {
+     "id": "shop",
+     "shape": "photo",
+     "photo": "shelves",
+     "name": "The shop",
+     "at": [
+      47,
+      12.5,
+      15,
+      11.25
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "id": "in1-0",
+     "pts": [
+      [
+       13.7,
+       5
+      ],
+      [
+       18,
+       5
+      ],
+      [
+       41,
+       5
+      ],
+      [
+       41,
+       16.4
+      ],
+      [
+       46.7,
+       16.4
+      ]
+     ]
+    },
+    {
+     "id": "in1-1",
+     "pts": [
+      [
+       13.7,
+       5
+      ],
+      [
+       18,
+       5
+      ],
+      [
+       18,
+       19
+      ],
+      [
+       41,
+       19
+      ],
+      [
+       41,
+       16.4
+      ],
+      [
+       46.7,
+       16.4
+      ]
+     ]
+    },
+    {
+     "id": "in1-2",
+     "pts": [
+      [
+       13.7,
+       5
+      ],
+      [
+       18,
+       5
+      ],
+      [
+       18,
+       33
+      ],
+      [
+       41,
+       33
+      ],
+      [
+       41,
+       16.4
+      ],
+      [
+       46.7,
+       16.4
+      ]
+     ]
+    },
+    {
+     "id": "in2-0",
+     "pts": [
+      [
+       13.7,
+       19
+      ],
+      [
+       18,
+       19
+      ],
+      [
+       18,
+       5
+      ],
+      [
+       41,
+       5
+      ],
+      [
+       41,
+       19.0
+      ],
+      [
+       46.7,
+       19.0
+      ]
+     ]
+    },
+    {
+     "id": "in2-1",
+     "pts": [
+      [
+       13.7,
+       19
+      ],
+      [
+       18,
+       19
+      ],
+      [
+       41,
+       19
+      ],
+      [
+       46.7,
+       19.0
+      ]
+     ]
+    },
+    {
+     "id": "in2-2",
+     "pts": [
+      [
+       13.7,
+       19
+      ],
+      [
+       18,
+       19
+      ],
+      [
+       18,
+       33
+      ],
+      [
+       41,
+       33
+      ],
+      [
+       41,
+       19.0
+      ],
+      [
+       46.7,
+       19.0
+      ]
+     ]
+    },
+    {
+     "id": "out-0",
+     "pts": [
+      [
+       13.7,
+       33
+      ],
+      [
+       18,
+       33
+      ],
+      [
+       18,
+       5
+      ],
+      [
+       41,
+       5
+      ],
+      [
+       41,
+       21.6
+      ],
+      [
+       46.7,
+       21.6
+      ]
+     ]
+    },
+    {
+     "id": "out-1",
+     "pts": [
+      [
+       13.7,
+       33
+      ],
+      [
+       18,
+       33
+      ],
+      [
+       18,
+       19
+      ],
+      [
+       41,
+       19
+      ],
+      [
+       41,
+       21.6
+      ],
+      [
+       46.7,
+       21.6
+      ]
+     ]
+    },
+    {
+     "id": "out-2",
+     "pts": [
+      [
+       13.7,
+       33
+      ],
+      [
+       18,
+       33
+      ],
+      [
+       41,
+       33
+      ],
+      [
+       41,
+       21.6
+      ],
+      [
+       46.7,
+       21.6
+      ]
+     ]
+    }
+   ]
+  },
+  "narrow": {
+   "cols": 32.6,
+   "rows": 32,
+   "plain": true,
+   "parts": [
+    {
+     "id": "in1",
+     "shape": "photo",
+     "photo": "handtruck",
+     "name": "Goods 1",
+     "at": [
+      0,
+      0,
+      9,
+      6.75
+     ]
+    },
+    {
+     "id": "in2",
+     "shape": "photo",
+     "photo": "handtruck",
+     "name": "Goods 2",
+     "at": [
+      0,
+      11,
+      9,
+      6.75
+     ]
+    },
+    {
+     "id": "out",
+     "shape": "photo",
+     "photo": "truck",
+     "name": "Parcel",
+     "at": [
+      0,
+      22,
+      9,
+      6.75
+     ]
+    },
+    {
+     "id": "d0",
+     "shape": "photo",
+     "photo": "door",
+     "name": "Door",
+     "at": [
+      11.4,
+      0,
+      9,
+      6.75
+     ]
+    },
+    {
+     "id": "d1",
+     "shape": "photo",
+     "photo": "door",
+     "name": "Door",
+     "at": [
+      11.4,
+      11,
+      9,
+      6.75
+     ]
+    },
+    {
+     "id": "d2",
+     "shape": "photo",
+     "photo": "door",
+     "name": "Door",
+     "at": [
+      11.4,
+      22,
+      9,
+      6.75
+     ]
+    },
+    {
+     "id": "shop",
+     "shape": "photo",
+     "photo": "shelves",
+     "name": "The shop",
+     "at": [
+      22.6,
+      9.5,
+      10,
+      7.5
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "id": "in1-0",
+     "pts": [
+      [
+       9.1,
+       3.4
+      ],
+      [
+       10.2,
+       3.4
+      ],
+      [
+       21.4,
+       3.4
+      ],
+      [
+       21.4,
+       10.9
+      ],
+      [
+       22.5,
+       10.9
+      ]
+     ]
+    },
+    {
+     "id": "in1-1",
+     "pts": [
+      [
+       9.1,
+       3.4
+      ],
+      [
+       10.2,
+       3.4
+      ],
+      [
+       10.2,
+       14.4
+      ],
+      [
+       21.4,
+       14.4
+      ],
+      [
+       21.4,
+       10.9
+      ],
+      [
+       22.5,
+       10.9
+      ]
+     ]
+    },
+    {
+     "id": "in1-2",
+     "pts": [
+      [
+       9.1,
+       3.4
+      ],
+      [
+       10.2,
+       3.4
+      ],
+      [
+       10.2,
+       25.4
+      ],
+      [
+       21.4,
+       25.4
+      ],
+      [
+       21.4,
+       10.9
+      ],
+      [
+       22.5,
+       10.9
+      ]
+     ]
+    },
+    {
+     "id": "in2-0",
+     "pts": [
+      [
+       9.1,
+       14.4
+      ],
+      [
+       10.2,
+       14.4
+      ],
+      [
+       10.2,
+       3.4
+      ],
+      [
+       21.4,
+       3.4
+      ],
+      [
+       21.4,
+       13.5
+      ],
+      [
+       22.5,
+       13.5
+      ]
+     ]
+    },
+    {
+     "id": "in2-1",
+     "pts": [
+      [
+       9.1,
+       14.4
+      ],
+      [
+       10.2,
+       14.4
+      ],
+      [
+       21.4,
+       14.4
+      ],
+      [
+       21.4,
+       13.5
+      ],
+      [
+       22.5,
+       13.5
+      ]
+     ]
+    },
+    {
+     "id": "in2-2",
+     "pts": [
+      [
+       9.1,
+       14.4
+      ],
+      [
+       10.2,
+       14.4
+      ],
+      [
+       10.2,
+       25.4
+      ],
+      [
+       21.4,
+       25.4
+      ],
+      [
+       21.4,
+       13.5
+      ],
+      [
+       22.5,
+       13.5
+      ]
+     ]
+    },
+    {
+     "id": "out-0",
+     "pts": [
+      [
+       9.1,
+       25.4
+      ],
+      [
+       10.2,
+       25.4
+      ],
+      [
+       10.2,
+       3.4
+      ],
+      [
+       21.4,
+       3.4
+      ],
+      [
+       21.4,
+       16.1
+      ],
+      [
+       22.5,
+       16.1
+      ]
+     ]
+    },
+    {
+     "id": "out-1",
+     "pts": [
+      [
+       9.1,
+       25.4
+      ],
+      [
+       10.2,
+       25.4
+      ],
+      [
+       10.2,
+       14.4
+      ],
+      [
+       21.4,
+       14.4
+      ],
+      [
+       21.4,
+       16.1
+      ],
+      [
+       22.5,
+       16.1
+      ]
+     ]
+    },
+    {
+     "id": "out-2",
+     "pts": [
+      [
+       9.1,
+       25.4
+      ],
+      [
+       10.2,
+       25.4
+      ],
+      [
+       21.4,
+       25.4
+      ],
+      [
+       21.4,
+       16.1
+      ],
+      [
+       22.5,
+       16.1
+      ]
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "title": "A shop with one door",
+    "why": "Two loads of goods shall go in. Out of them a parcel is made, and it leaves.",
+    "hide": [
+     "in1-0",
+     "in1-1",
+     "in1-2",
+     "in2-0",
+     "in2-1",
+     "in2-2",
+     "out-0",
+     "out-1",
+     "out-2",
+     "d0",
+     "d2"
+    ],
+    "tones": {},
+    "tokens": []
+   },
+   {
+    "title": "Trip 1: the first load goes in",
+    "why": "The second one waits in front of the door.",
+    "hide": [
+     "in1-0",
+     "in1-2",
+     "in2-0",
+     "in2-1",
+     "in2-2",
+     "out-0",
+     "out-1",
+     "out-2",
+     "d0",
+     "d2"
+    ],
+    "tones": {
+     "d1": "seen",
+     "in1": "now"
+    },
+    "tokens": [
+     {
+      "id": "in1",
+      "name": "1",
+      "via": [
+       "in1-1"
+      ],
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "Trip 2: the second load goes in",
+    "why": "The first one is put down inside meanwhile. That is what Y is for.",
+    "hide": [
+     "in1-0",
+     "in1-1",
+     "in1-2",
+     "in2-0",
+     "in2-2",
+     "out-0",
+     "out-1",
+     "out-2",
+     "d0",
+     "d2"
+    ],
+    "tones": {
+     "d1": "seen",
+     "in2": "now"
+    },
+    "tokens": [
+     {
+      "id": "in2",
+      "name": "2",
+      "via": [
+       "in2-1"
+      ],
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "Trip 3: the parcel comes out",
+    "why": "It had to wait until the door was free. That is what Z is for.",
+    "hide": [
+     "in1-0",
+     "in1-1",
+     "in1-2",
+     "in2-0",
+     "in2-1",
+     "in2-2",
+     "out-0",
+     "out-2",
+     "d0",
+     "d2"
+    ],
+    "tones": {
+     "d1": "seen",
+     "out": "now"
+    },
+    "tokens": [
+     {
+      "id": "out",
+      "name": "P",
+      "via": [
+       "-out-1"
+      ],
+      "tone": "now"
+     }
+    ],
+    "result": "3 trips through one door"
+   },
+   {
+    "title": "Two doors in, one door out",
+    "why": "Both loads go in side by side, and the parcel leaves at the other door. Nobody waits, nothing is put down.",
+    "hide": [
+     "in1-1",
+     "in1-2",
+     "in2-0",
+     "in2-2",
+     "out-0",
+     "out-1"
+    ],
+    "tones": {
+     "d0": "seen",
+     "d1": "seen",
+     "d2": "seen",
+     "in1": "now",
+     "in2": "now"
+    },
+    "tokens": [
+     {
+      "id": "in1",
+      "name": "1",
+      "via": [
+       "in1-0"
+      ],
+      "tone": "now"
+     },
+     {
+      "id": "in2",
+      "name": "2",
+      "via": [
+       "in2-1"
+      ],
+      "tone": "now"
+     },
+     {
+      "id": "out",
+      "name": "P",
+      "via": [
+       "-out-2"
+      ],
+      "tone": "now"
+     }
+    ],
+    "result": "1 trip"
+   }
+  ]
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "kind": "computer",
+ "view": "control/equation",
+ "title": "From the table to the gates",
+ "hint": "Choose another signal. The circuit builds itself.",
+ "wide": true,
+ "data": {
+  "start": "Zout",
+  "table": {
+   "ADD": [
+    [
+     "PCout",
+     "MARin"
+    ],
+    [
+     "Zout",
+     "PCin"
+    ],
+    [
+     "MDRout",
+     "IRin"
+    ],
+    [
+     "RAout",
+     "Yin"
+    ],
+    [
+     "RBout",
+     "Zin"
+    ],
+    [
+     "Zout",
+     "RDin"
+    ]
+   ],
+   "LOAD": [
+    [
+     "PCout",
+     "MARin"
+    ],
+    [
+     "Zout",
+     "PCin"
+    ],
+    [
+     "MDRout",
+     "IRin"
+    ],
+    [
+     "RAout",
+     "Yin"
+    ],
+    [
+     "IMMout",
+     "Zin"
+    ],
+    [
+     "Zout",
+     "MARin"
+    ],
+    [],
+    [
+     "MDRout",
+     "RDin"
+    ]
+   ],
+   "JUMP": [
+    [
+     "PCout",
+     "MARin"
+    ],
+    [
+     "Zout",
+     "PCin"
+    ],
+    [
+     "MDRout",
+     "IRin"
+    ],
+    [
+     "IMMout",
+     "PCin"
+    ]
+   ]
+  },
+  "signals": [
+   "Zout",
+   "MARin",
+   "PCin",
+   "RDin",
+   "MDRout",
+   "IMMout"
+  ]
+ }
+}

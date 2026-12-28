@@ -1,0 +1,28 @@
+{
+ "kind": "computer",
+ "view": "control/micro",
+ "title": "A new instruction by microprogram",
+ "wide": true,
+ "data": {
+  "op": "ADD",
+  "line": "ADD R3, R1, R2",
+  "regs": {
+   "1": 9,
+   "2": 4,
+   "3": 0,
+   "4": 0
+  },
+  "tries": [
+   {
+    "name": "2·A + B",
+    "lines": [
+     "RAout Yin",
+     "RAout SelectY Add Zin",
+     "Zout Yin",
+     "RBout SelectY Add Zin",
+     "Zout RDin"
+    ]
+   }
+  ]
+ }
+}

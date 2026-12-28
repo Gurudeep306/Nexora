@@ -2325,7 +2325,8 @@
         "Ignoring that SP is 16-bit while the bus is 8-bit.",
         "Charging an extra cycle for SP ← SP − 1 — it is local."
       ],
-      "verification": "Lower bound: 3 bus transfers must precede the write, and the write is 2 cycles, so no schedule beats 5."
+      "verification": "Lower bound: 3 bus transfers must precede the write, and the write is 2 cycles, so no schedule beats 5.",
+      "shortcut": "Count crossings. The address has 16 bits and the bus 8: 2 cycles. The data: 1. The bus then waits for memory: 2. Together 5.\n\n- **Works when:** SP is changed locally, without the bus.\n- **Fails when:** SP has to go through the ALU. Then its halves cross again."
     },
     "cse-2001-a-39": {
       "approach": "BFS dequeues vertices in non-decreasing order of distance from r, but ties are possible.",

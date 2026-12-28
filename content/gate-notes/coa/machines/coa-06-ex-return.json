@@ -1,0 +1,28 @@
+{
+ "kind": "computer",
+ "view": "control/list",
+ "title": "Back again",
+ "wide": true,
+ "data": {
+  "own": false,
+  "regs": {
+   "PC": "903",
+   "SP": "40",
+   "MAR": "",
+   "MDR": ""
+  },
+  "mem": {
+   "40": "501"
+  },
+  "tries": [
+   {
+    "name": "x",
+    "lines": [
+     "MAR <- SP",
+     "MDR <- M[MAR]; SP <- SP + 1",
+     "PC <- MDR"
+    ]
+   }
+  ]
+ }
+}

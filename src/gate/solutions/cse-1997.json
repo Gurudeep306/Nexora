@@ -2186,7 +2186,8 @@
       "pitfalls": [
         "Reading \"up to six\" as \"one of six\" (gives 5)."
       ],
-      "verification": "Count states: $4\\times2^6=256=2^8$, so 8 bits is the minimum under the simultaneous reading."
+      "verification": "Count states: $4\\times2^6=256=2^8$, so 8 bits is the minimum under the simultaneous reading.",
+      "shortcut": "“None or one of three”: 4 codes, 2 bits. “None or up to six” means any number of them together: one bit each, 6. Together 8.\n\n- **Works when:** “up to six” is read as several at the same time.\n- **Fails when:** only one of the six may be on. Then 7 codes need 3 bits, together 5."
     },
     "cse-1997-a-39": {
       "approach": "Concept tested: solving for an unknown radix. Square the right side, expand both numerals as polynomials in $r$, solve the quadratic, and keep the root that is a legal base.",

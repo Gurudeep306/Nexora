@@ -5483,7 +5483,8 @@
       "pitfalls": [
         "The execution cycle excludes instruction fetch."
       ],
-      "verification": "Bus usage: R0, R1, ALU-out — three distinct values, one per cycle, so 3 is a lower bound and achievable."
+      "verification": "Bus usage: R0, R1, ALU-out — three distinct values, one per cycle, so 3 is a lower bound and achievable.",
+      "shortcut": "Three values cross the bus: R0, R1 and the sum. That is 3 cycles.\n\n- **Works when:** the ALU puts its result straight on the bus, and all registers are as wide as the bus.\n- **Fails when:** there is a register behind the ALU that holds the result first, or the fetch is counted as well."
     },
     "cse-2005-cs-80": {
       "approach": "PC already points to the second word (the address `sub`). One bus cycle can copy PC into both MAR and S; the memory read and the ALU increment then overlap, and PC is loaded from MDR last.",
@@ -5539,7 +5540,8 @@
         "The question asks for the **minimum**, so allowed overlaps must be used.",
         "The answer is debated (3 vs 4/5) because it depends on whether the internal bus can carry the ALU result while MDR is filled from the memory bus."
       ],
-      "verification": "Dependencies: PC ← MDR needs the read (2 cycles) to finish first, so 3 is a lower bound; the schedule above achieves it."
+      "verification": "Dependencies: PC ← MDR needs the read (2 cycles) to finish first, so 3 is a lower bound; the schedule above achieves it.",
+      "shortcut": "Three values cross: PC (to MAR and to the ALU at once), PC + 1 and the word from memory. PC + 1 crosses while memory reads. So 3 cycles.\n\n- **Works when:** one value may go to two registers in the same cycle, and the bus is free during the reading.\n- **Fails when:** the steps may not overlap. Then the count is larger."
     },
     "cse-2005-cs-81a": {
       "approach": "Space of a recursive function = maximum depth of the call stack × space per frame. Time is exponential, but only one chain of calls is live at any moment.",
