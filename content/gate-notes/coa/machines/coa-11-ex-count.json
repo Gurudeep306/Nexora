@@ -1,0 +1,9 @@
+{
+ "kind": "computer",
+ "view": "io/count",
+ "title": "A file and 15 bits",
+ "data": {
+  "kb": 100,
+  "bits": 15
+ }
+}

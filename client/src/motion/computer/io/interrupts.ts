@@ -7,19 +7,19 @@ import { assemble } from '../rules/n16.ts'
 interface Chain { devices: string[]; start: string[] }
 const CHAIN = (names: string[], wide: boolean): Drawing => {
   const n = names.length
-  const parts: BoardPart[] = [{ id: 'cpu', shape: 'box', name: 'Processor', hue: 'register', at: wide ? [0, 5, 12, 6] : [3, 0, 26, 4.4] }]
+  const parts: BoardPart[] = [{ id: 'cpu', shape: 'box', name: 'Processor', hue: 'register', at: wide ? [0, 5, 12, 6] : [1, 0, 21.8, 4.4] }]
   const wires: BoardWire[] = []
-  const at = (i: number): [number, number] => (wide ? [19 + i * 15.4, 5] : [9, 9 + i * 8])
+  const at = (i: number): [number, number] => (wide ? [19 + i * 15.4, 5] : [6, 9 + i * 8])
   names.forEach((name, i) => {
     const [x, y] = at(i)
-    parts.push({ id: `d${i}`, shape: 'box', name, hue: 'io', at: [x, y, wide ? 10.5 : 14, wide ? 6 : 4.4] })
+    parts.push({ id: `d${i}`, shape: 'box', name, hue: 'io', at: [x, y, wide ? 10.5 : 11.8, wide ? 6 : 4.4] })
     if (wide) {
       wires.push({ id: `g${i}`, pts: [[i ? x - 4.9 : 12, 8], [x, 8]], arrow: 'end' }, { id: `r${i}`, pts: [[x + 5, 5], [x + 5, 1.6], [6, 1.6], [6, 5]], arrow: 'end' }, { id: `v${i}`, pts: [[x + 5, 11], [x + 5, 14.6], [6, 14.6], [6, 11]], arrow: 'end' })
     } else {
-      wires.push({ id: `g${i}`, pts: [[16, i ? y - 3.6 : 4.4], [16, y]], arrow: 'end' }, { id: `r${i}`, pts: [[23, y + 2.2], [27.5, y + 2.2], [27.5, 4.4]], arrow: 'end' }, { id: `v${i}`, pts: [[9, y + 2.2], [4.5, y + 2.2], [4.5, 4.4]], arrow: 'end' })
+      wires.push({ id: `g${i}`, pts: [[11.9, i ? y - 3.6 : 4.4], [11.9, y]], arrow: 'end' }, { id: `r${i}`, pts: [[17.8, y + 2.2], [21, y + 2.2], [21, 4.4]], arrow: 'end' }, { id: `v${i}`, pts: [[6, y + 2.2], [2.8, y + 2.2], [2.8, 4.4]], arrow: 'end' })
     }
   })
-  return { cols: wide ? 60.4 : 32, rows: wide ? 16 : 6 + n * 8, parts, wires }
+  return { cols: wide ? 60.4 : 23.8, rows: wide ? 16 : 6 + n * 8, parts, wires }
 }
 
 const REASON: Record<Moment['kind'], (m: Moment, all: Moment[]) => [string, string]> = {

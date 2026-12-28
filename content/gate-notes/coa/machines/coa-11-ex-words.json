@@ -1,0 +1,103 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "The register counts words",
+ "data": {
+  "steps": [
+   {
+    "title": "One start",
+    "why": "The count goes to 65,535, and each count now stands for a word of 2 bytes.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 300,
+      "ticks": [],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "File",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 0,
+          "to": 128,
+          "label": "1",
+          "tag": "",
+          "tone": "now"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "f",
+      "kind": "formula",
+      "lines": [
+       {
+        "id": "l0",
+        "tex": "65535 \\times 2 = \\now{131070}"
+       }
+      ]
+     }
+    ],
+    "result": "almost 128 KB"
+   },
+   {
+    "title": "The whole file",
+    "why": "300 KB are 307,200 bytes. Two starts leave 45,060 bytes, so a third one is needed.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 300,
+      "ticks": [],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "File",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 0,
+          "to": 128,
+          "label": "1",
+          "tag": "",
+          "tone": "done"
+         },
+         {
+          "id": "b01",
+          "from": 128,
+          "to": 256,
+          "label": "2",
+          "tag": "",
+          "tone": "done"
+         },
+         {
+          "id": "b02",
+          "from": 256,
+          "to": 300,
+          "label": "3",
+          "tag": "",
+          "tone": "now"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "f",
+      "kind": "formula",
+      "lines": [
+       {
+        "id": "l0",
+        "tex": "\\left\\lceil \\frac{307200}{131070} \\right\\rceil = \\now{3}"
+       }
+      ]
+     }
+    ],
+    "result": "3 times"
+   }
+  ]
+ }
+}

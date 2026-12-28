@@ -1,0 +1,8 @@
+{
+ "kind": "computer",
+ "view": "io/back",
+ "title": "One instruction for the way back",
+ "hint": "Try to do it in two steps.",
+ "wide": true,
+ "data": {}
+}

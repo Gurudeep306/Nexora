@@ -1,6 +1,6 @@
 /*
   Input and output: what polling, interrupts and DMA do and cost, without any drawing.
-  The second engine is content/gate-notes/_checks/coa/_io.py; tests/computer-io.test.js compares both.
+  The second engine is content/gate-notes/_checks/coa/_devices.py; tests/computer-io.test.js compares both.
 */
 import { assemble, boot, fetchStep, text, type State } from './n16.ts'
 

@@ -1,0 +1,164 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "What the controller writes down",
+ "data": {
+  "steps": [
+   {
+    "title": "The processor fills three registers",
+    "why": "Where in memory, how many words, which way. After that it is free.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "Register",
+       "Holds"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "address",
+         "4000"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "count",
+         "3"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "direction",
+         "device to memory"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Word 1 goes to 4000",
+    "why": "After each word the address goes up and the count goes down. A loop would need instructions for this.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "Register",
+       "Holds"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "address",
+         "4001"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "count",
+         "2"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "direction",
+         "device to memory"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Word 2 goes to 4001",
+    "why": "No instruction is fetched for any of this.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "Register",
+       "Holds"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "address",
+         "4002"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "count",
+         "1"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "direction",
+         "device to memory"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Word 3, and the count is 0",
+    "why": "Zero is the sign to stop and to send the interrupt.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "Register",
+       "Holds"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "address",
+         "4003"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "count",
+         "0"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "direction",
+         "device to memory"
+        ]
+       }
+      ]
+     }
+    ],
+    "result": "the block is done"
+   }
+  ]
+ }
+}

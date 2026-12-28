@@ -1,0 +1,29 @@
+{
+ "kind": "computer",
+ "view": "io/nested",
+ "title": "When is the slow one done?",
+ "wide": true,
+ "data": {
+  "requests": [
+   {
+    "id": "Alarm",
+    "at": 6,
+    "needs": 3,
+    "level": 1
+   },
+   {
+    "id": "Disk",
+    "at": 3,
+    "needs": 6,
+    "level": 2
+   },
+   {
+    "id": "Mouse",
+    "at": 4,
+    "needs": 2,
+    "level": 3
+   }
+  ],
+  "until": 20
+ }
+}
