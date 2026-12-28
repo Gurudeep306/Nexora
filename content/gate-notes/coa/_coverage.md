@@ -289,7 +289,7 @@ _None._
 
 _None._
 
-## Lessons with no PYQs (48)
+## Lessons with no PYQs (50)
 
 - bit-from-a-switch
 - gates-from-switches
@@ -321,6 +321,7 @@ _None._
 - vectors
 - many-cores
 - big-and-small-cores
+- many-kinds-of-parallel
 - triangle-to-pixels
 - fixed-to-programmable
 - lanes-and-warps
@@ -330,6 +331,7 @@ _None._
 - dram-today
 - the-cost-of-moving
 - flash-and-ssd
+- when-memory-fails
 - transistor-today
 - sand-to-chip
 - chiplets

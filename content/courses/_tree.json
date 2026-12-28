@@ -1467,7 +1467,7 @@
     1452,
     334
    ],
-   "lessons": 97,
+   "lessons": 99,
    "pyqs": 272,
    "written": 18,
    "size": {
@@ -2423,6 +2423,12 @@
        "title": "Large cores and small ones",
        "href": "/courses/coa/big-and-small-cores",
        "minutes": 20
+      },
+      {
+       "id": "many-kinds-of-parallel",
+       "title": "The many kinds of parallel",
+       "href": "/courses/coa/many-kinds-of-parallel",
+       "minutes": 25
       }
      ],
      "at": [
@@ -2499,6 +2505,12 @@
        "title": "The memory that stays, and wears out",
        "href": "/courses/coa/flash-and-ssd",
        "minutes": 25
+      },
+      {
+       "id": "when-memory-fails",
+       "title": "When memory fails",
+       "href": "/courses/coa/when-memory-fails",
+       "minutes": 30
       }
      ],
      "at": [
