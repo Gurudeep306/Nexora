@@ -580,5 +580,228 @@
    "trick-values"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-04-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "All variables stand in memory. The ALU of a machine works on registers only, one operation per instruction, and there is no instruction with a constant. How many instructions, LOAD and STORE included, does `x = (a + b) - (c + d);` need at least?",
+  "answer": 8,
+  "solution": [
+   "Four LOAD for a, b, c and d.",
+   "Two ADD and one SUB.",
+   "One STORE for x: $4 + 3 + 1 = 8$."
+  ],
+  "concept": "Count the variables that are read, the operation signs and the variables that are written.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "These are the calculations only. The values must reach the registers first."
+   },
+   {
+    "answer": 7,
+    "why": "The STORE for x is missing."
+   }
+  ],
+  "blocks": [
+   "ex-count-words",
+   "fig-line"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-04-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "An assembler begins with the location counter at 200. The program:\n\n```text\n       LOAD  X      ; 3 bytes\nloop:  SUB   ONE    ; 3 bytes\n       JZ    end    ; 2 bytes\n       JMP   loop   ; 2 bytes\nend:   HALT         ; 1 byte\n```\n\nWhat is the sum of the addresses of `loop` and `end` in the symbol table?",
+  "answer": 413,
+  "solution": [
+   "loop: $200 + 3 = 203$.",
+   "end: $203 + 3 + 2 + 2 = 210$.",
+   "$203 + 210 = 413$."
+  ],
+  "concept": "Pass 1 only adds up lengths.",
+  "common_wrong": [
+   {
+    "answer": 405,
+    "why": "Each line was counted as one address: 201 and 204."
+   },
+   {
+    "answer": 414,
+    "why": "end is the address where HALT begins, not where it ends."
+   }
+  ],
+  "blocks": [
+   "ex-lengths",
+   "fig-two-pass"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-04-q03",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A two-pass assembler fills its symbol table in pass 2."
+   },
+   {
+    "l": "B",
+    "t": "The linker fills in addresses that the assembler had to leave open."
+   },
+   {
+    "l": "C",
+    "t": "The assembler decides which variables stand in registers."
+   },
+   {
+    "l": "D",
+    "t": "The loader puts the program into memory."
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A: the symbol table is filled in pass 1 and read in pass 2: false.",
+   "B: a call to another file stays open until the linker knows where that file goes: true.",
+   "C: that is the compiler: false.",
+   "D: the loader copies the program into memory and sets PC: true."
+  ],
+  "concept": "Ask each time which file goes in and which comes out.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "It is only read in pass 2."
+   },
+   {
+    "answer": "C",
+    "why": "The assembler turns one line of assembly language into one instruction."
+   }
+  ],
+  "blocks": [
+   "trick-first-pass",
+   "fig-link"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-04-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`short` is a 16-bit number, and the memory is byte-addressable. A loop does `a[i] = b[i] * 16;` with `short a[8], b[8];`. By how many places must the value be shifted to the left, and how much is added to each pointer after a pass?",
+  "options": [
+   {
+    "l": "A",
+    "t": "16 and 2"
+   },
+   {
+    "l": "B",
+    "t": "4 and 2"
+   },
+   {
+    "l": "C",
+    "t": "4 and 4"
+   },
+   {
+    "l": "D",
+    "t": "16 and 1"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "$16 = 2^4$: a shift by 4.",
+   "16 bits are 2 bytes: the pointers move by 2."
+  ],
+  "concept": "Settle the shift first: only two options are left.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "16 is the factor. The shift is 4."
+   },
+   {
+    "answer": "C",
+    "why": "A step of 4 would fit a 32-bit int."
+   }
+  ],
+  "blocks": [
+   "trick-one-gap",
+   "fig-walk"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-04-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "The program should show 5, 4, 3, 2, 1 and stop. Which instruction belongs in the gap?\n\n```text\n      LI   R1, 5\nloop: BEQ  R1, R0, end\nbody: OUT  R1\n      ADDI R1, R1, -1\n      ________\nend:  HALT\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "JUMP loop"
+   },
+   {
+    "l": "B",
+    "t": "JUMP body"
+   },
+   {
+    "l": "C",
+    "t": "BEQ R1, R0, loop"
+   },
+   {
+    "l": "D",
+    "t": "JUMP end"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "After each pass the test must be made again. It stands at `loop`.",
+   "From `body` on nobody asks any more: the program would show 0, −1, −2 and so on."
+  ],
+  "concept": "The jump goes to the test.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "It passes over the test, so the loop never ends."
+   },
+   {
+    "answer": "C",
+    "why": "This jumps when R1 is 0, so after the first pass the program stops."
+   }
+  ],
+  "blocks": [
+   "fig-gap",
+   "ex-sum"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-04-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`int m[10][6];` stands row by row in a byte-addressable memory, and an `int` has 4 bytes. A loop adds up column 2, that is m[0][2], m[1][2] and so on. How much is added to the pointer after each pass?",
+  "answer": 24,
+  "solution": [
+   "From one element of the column to the next lies one whole row.",
+   "A row has 6 elements of 4 bytes: $6 \\cdot 4 = 24$."
+  ],
+  "concept": "The step is the size of what lies in between, here a row.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "4 leads to the next element of the same row."
+   },
+   {
+    "answer": 40,
+    "why": "10 is the number of rows. A row has 6 elements."
+   }
+  ],
+  "blocks": [
+   "ex-records",
+   "fig-walk"
+  ],
+  "source": "nexora"
  }
 ]

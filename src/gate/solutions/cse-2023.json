@@ -5789,7 +5789,7 @@
           "reason": "Shift and jump are right, but stepping by 1 byte treats `int` as 1 byte; addresses are byte addresses and `int` is 4 bytes."
         }
       ],
-      "shortcut": "$U1 = \\log_2 8 = 3$ removes A and C; $U2 = \\texttt{sizeof(int)} = 4$ removes D.",
+      "shortcut": "$8 = 2^3$, so U1 = 3: only (B) and (D) are left. An `int` has 4 bytes, so U2 = 4: only (B).\n\n- **Works when:** the options are whole sets of values and memory is byte-addressable.\n- **Fails when:** the memory is word-addressable. Then the pointers move by 1.",
       "pitfalls": [
         "Writing the multiplier (8) instead of the shift count (3).",
         "Incrementing a pointer by 1 element instead of by its size in bytes on a byte-addressable machine.",

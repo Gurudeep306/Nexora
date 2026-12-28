@@ -5,6 +5,7 @@
 import { view, type Input, type Views } from '../../compiler/view.ts'
 import { grow, who, word } from '../cpu/meet.ts'
 import { loop, trace } from '../cpu/runs.ts'
+import { gap, lengths, line, link, passes, walk } from '../cpu/tools.ts'
 import { NARROW, ROWS, SHOWN, WIDE } from '../boards/computer.ts'
 import { computer, type BoardPanel, type Drawing, type MemoryPanel, type NetLesson, type Token, type Tone } from '../picture.ts'
 import type { Panel } from '../../network/picture.ts'
@@ -293,6 +294,15 @@ export const views: Views = {
       return moves(p, ds, Math.min(ds.length, Number(input.n)) - 1, d.part)
     },
   }),
+  /** One line of C, the instructions it becomes and their words. */
+  line,
+  /** The two passes of an assembler; with lines of different length; two files, linker and loader. */
+  passes,
+  lengths,
+  link,
+  /** A program with missing operands: it is run with what the reader puts in. A pointer over an array of 4-byte numbers. */
+  gap,
+  walk,
   /** The run of a whole program, one instruction a step. */
   program: view<Data>({
     controls: (d) => [programs(d)],
