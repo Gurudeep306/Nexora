@@ -1,0 +1,365 @@
+[
+ {
+  "id": "nx-coa-03-01-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A program carries out $2 \\cdot 10^8$ instructions: 50 % calculate (1 cycle), 30 % load (4 cycles), 20 % jump (2 cycles). The clock runs at 2.5 GHz. How long does the program take, in milliseconds?",
+  "answer": 168,
+  "solution": [
+   "CPI: $0.5 \\cdot 1 + 0.3 \\cdot 4 + 0.2 \\cdot 2 = 2.1$.",
+   "Cycles: $2 \\cdot 10^8 \\cdot 2.1 = 4.2 \\cdot 10^8$.",
+   "Time: $4.2 \\cdot 10^8 \\div (2.5 \\cdot 10^9) = 0.168$ s."
+  ],
+  "concept": "The average is weighted by how many there are of each kind.",
+  "common_wrong": [
+   {
+    "answer": 186.67,
+    "why": "The plain mean of 1, 4 and 2 was used, without weights."
+   },
+   {
+    "answer": 0.168,
+    "why": "That is the time in seconds."
+   }
+  ],
+  "blocks": [
+   "fig-mix",
+   "ex-plain"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-03-01-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A processor with a clock of 4 GHz carries out 1600 million instructions per second (1600 MIPS). What is its average CPI?",
+  "answer": 2.5,
+  "solution": [
+   "Cycles in one second: $4000 \\cdot 10^6$.",
+   "Instructions in one second: $1600 \\cdot 10^6$.",
+   "$4000 \\div 1600 = 2.5$."
+  ],
+  "concept": "Cycles divided by instructions, both for the same second.",
+  "common_wrong": [
+   {
+    "answer": 0.4,
+    "why": "This is instructions per cycle, the other way round."
+   }
+  ],
+  "blocks": [
+   "trick-cycles",
+   "fig-bar"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-03-01-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "For one program, machine M1 (2 GHz) carries out $5 \\cdot 10^9$ instructions with CPI 1.2, and machine M2 (3 GHz) carries out $4 \\cdot 10^9$ with CPI 2. Which statement is true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "M1 is about 1.11 times as fast."
+   },
+   {
+    "l": "B",
+    "t": "M2 is 1.5 times as fast."
+   },
+   {
+    "l": "C",
+    "t": "M2 is 1.125 times as fast."
+   },
+   {
+    "l": "D",
+    "t": "Both are equally fast."
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "M1: $5 \\cdot 1.2 \\div 2 = 3$ s.",
+   "M2: $4 \\cdot 2 \\div 3 = 2.67$ s.",
+   "$3 \\div 2.67 = 1.125$."
+  ],
+  "concept": "All three numbers belong in the comparison.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Only the clocks were compared: 3 ÷ 2."
+   },
+   {
+    "answer": "A",
+    "why": "Only CPI ÷ clock was compared. The numbers of instructions differ too."
+   }
+  ],
+  "blocks": [
+   "fig-race",
+   "ex-fewer"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-03-01-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A new version of a processor raises the clock from 2 GHz to 2.6 GHz, but the CPI gets worse. It was 1.5. Up to which CPI is the new version not slower than the old one, for the same program?",
+  "answer": 1.95,
+  "solution": [
+   "Equally fast means the same CPI ÷ clock.",
+   "$1.5 \\div 2 = x \\div 2.6$, so $x = 1.5 \\cdot 1.3 = 1.95$."
+  ],
+  "concept": "The clock is 1.3 times as fast, so the CPI may be 1.3 times as large.",
+  "common_wrong": [
+   {
+    "answer": 1.15,
+    "why": "The CPI was divided by 1.3 instead of multiplied."
+   }
+  ],
+  "blocks": [
+   "trick-ratio",
+   "ex-clock"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-03-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The ideal CPI is 1.2. At the fetch 2 % miss, at data accesses 6 %. 35 % of the instructions load or store. A miss costs 80 cycles. What is the CPI, to two decimals?",
+  "answer": 4.48,
+  "solution": [
+   "Fetch: $0.02 \\cdot 80 = 1.6$.",
+   "Data: $0.35 \\cdot 0.06 \\cdot 80 = 1.68$.",
+   "$1.2 + 1.6 + 1.68 = 4.48$."
+  ],
+  "concept": "Every instruction is fetched, only 35 % touch data.",
+  "common_wrong": [
+   {
+    "answer": 7.6,
+    "why": "The 6 % were applied to all instructions."
+   },
+   {
+    "answer": 3.28,
+    "why": "This is the waiting alone, without the work."
+   }
+  ],
+  "blocks": [
+   "fig-stall",
+   "trick-hundred"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-03-01-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A program has a CPI of 3.0. Of these, 1.2 cycles are waiting for memory, with a miss penalty of 60 cycles. The penalty rises to 100 cycles, and nothing else changes. What is the new CPI?",
+  "answer": 3.8,
+  "solution": [
+   "Work without waiting: $3.0 - 1.2 = 1.8$.",
+   "The wait grows with the penalty: $1.2 \\cdot 100 \\div 60 = 2.0$.",
+   "$1.8 + 2.0 = 3.8$."
+  ],
+  "concept": "Only the waiting part grows.",
+  "common_wrong": [
+   {
+    "answer": 5.0,
+    "why": "The whole CPI was multiplied by 100 ÷ 60."
+   },
+   {
+    "answer": 3.4,
+    "why": "The wait grows by a factor, not by the 40 cycles for each instruction."
+   }
+  ],
+  "blocks": [
+   "ex-faster-clock",
+   "ex-data"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-03-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A program spends 75 % of its time multiplying matrices. A new unit does this 5 times as fast. How many times as fast is the whole program?",
+  "answer": 2.5,
+  "solution": [
+   "Old time 100: 25 stay.",
+   "75 become $75 \\div 5 = 15$.",
+   "$100 \\div 40 = 2.5$."
+  ],
+  "concept": "What stays, plus what is left of the improved piece.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "That is the wall, for an endlessly fast unit."
+   },
+   {
+    "answer": 3.75,
+    "why": "75 % of 5: speedups are not weighted like that."
+   }
+  ],
+  "blocks": [
+   "fig-part",
+   "trick-hundred-old"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-03-02-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "95 % of a program can be shared among cores, without any overhead. Which speedup can no number of cores pass?",
+  "answer": 20,
+  "solution": [
+   "5 of 100 stay on a single core.",
+   "$100 \\div 5 = 20$."
+  ],
+  "concept": "The parallel piece can shrink to nothing at best.",
+  "common_wrong": [
+   {
+    "answer": 95,
+    "why": "The share itself is not a speedup."
+   },
+   {
+    "answer": 1.05,
+    "why": "$100 \\div 95$ would be right if the serial piece vanished."
+   }
+  ],
+  "blocks": [
+   "fig-limit",
+   "ex-disk"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-03-02-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Two improvements are offered. X makes a part that takes 20 % of the time 10 times as fast. Y makes another part that takes 50 % of the time 1.6 times as fast. Only one of them can be paid for. Which statement is true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "X is slightly better."
+   },
+   {
+    "l": "B",
+    "t": "Y is slightly better."
+   },
+   {
+    "l": "C",
+    "t": "Both bring exactly the same."
+   },
+   {
+    "l": "D",
+    "t": "The program becomes at least 1.5 times as fast in both cases."
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "X: $80 + 2 = 82$, speedup 1.220.",
+   "Y: $50 + 31.25 = 81.25$, speedup 1.231."
+  ],
+  "concept": "The large share wins, although it is improved much less.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "10 times sounds better, but only 20 % of the time gains from it."
+   },
+   {
+    "answer": "D",
+    "why": "Both together would give $30 + 2 + 31.25 = 63.25$. Only one can be paid for."
+   }
+  ],
+  "blocks": [
+   "fig-part",
+   "ex-designs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-03-02-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A program carries out 70 additions of 1 cycle for every 30 divisions of 10 cycles. The division is made 5 times as fast. How many times as fast is the program, to two decimals?",
+  "answer": 2.85,
+  "solution": [
+   "Before: $70 \\cdot 1 + 30 \\cdot 10 = 370$ cycles.",
+   "After: $70 + 30 \\cdot 2 = 130$ cycles.",
+   "$370 \\div 130 = 2.85$."
+  ],
+  "concept": "30 % is the share of the operations, not of the time.",
+  "common_wrong": [
+   {
+    "answer": 1.32,
+    "why": "30 % was put into the formula as a share of the time."
+   },
+   {
+    "answer": 5,
+    "why": "Only the division is 5 times as fast."
+   }
+  ],
+  "blocks": [
+   "trick-hundred-old",
+   "ex-designs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-03-02-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "90 % of a program can be shared among cores without overhead. What is the smallest number of cores with which it is at least 5 times as fast as on one core?",
+  "answer": 9,
+  "solution": [
+   "Old time 100. The new time may be at most 20.",
+   "$10 + 90 \\div n \\le 20$, so $90 \\div n \\le 10$ and $n \\ge 9$."
+  ],
+  "concept": "Take away the serial piece first, then divide.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "5 cores give $10 + 18 = 28$, only 3.57 times as fast."
+   },
+   {
+    "answer": 6,
+    "why": "$5 \\div 0.9$ leaves out that the serial piece stays."
+   }
+  ],
+  "blocks": [
+   "ex-share-back",
+   "fig-cores"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-03-02-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A program needs 312 ns on one core. 300 ns of it can be shared equally among cores. Each additional core costs 3 ns of overhead. What is the shortest possible time, in ns?",
+  "answer": 69,
+  "solution": [
+   "Best number: $\\sqrt{300 \\div 3} = 10$ cores.",
+   "$12 + 300 \\div 10 + 9 \\cdot 3 = 12 + 30 + 27 = 69$ ns."
+  ],
+  "concept": "The changing pieces are equal at the best number.",
+  "common_wrong": [
+   {
+    "answer": 72,
+    "why": "10 additional cores were counted. There are 9."
+   },
+   {
+    "answer": 57,
+    "why": "The 12 ns that cannot be shared are missing."
+   },
+   {
+    "answer": 10,
+    "why": "That is the number of cores, not the time."
+   }
+  ],
+  "blocks": [
+   "trick-root",
+   "ex-best"
+  ],
+  "source": "nexora"
+ }
+]

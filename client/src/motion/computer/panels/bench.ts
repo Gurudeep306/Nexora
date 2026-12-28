@@ -41,14 +41,17 @@ function hash(s: string): string {
   return (h >>> 0).toString(36)
 }
 
+/** What stands on the board while some parts are hidden. */
+export const without = (d: Drawing, hide: string[] = []): Drawing => (hide.length ? { ...d, parts: d.parts.filter((p) => !hide.includes(p.id)), wires: d.wires.filter((w) => !hide.includes(w.id)) } : d)
+
 /** The places and shapes, and then how the values stand: two drawings that differ only in the second share a board. */
-export function benchKey(d: Drawing, how: Map<string, How>): [string, string] {
-  const shape = JSON.stringify([d.cols, d.rows, rims(d), d.parts.map((p) => [p.shape, p.at, p.hue ?? 0, p.dir ?? 0]), d.wires.map((w) => [w.pts, w.bus ? 1 : 0])])
+export function benchKey(d: Drawing, how: Map<string, How>, rim = rims(d)): [string, string] {
+  const shape = JSON.stringify([d.cols, d.rows, rim, d.parts.map((p) => [p.shape, p.at, p.hue ?? 0, p.dir ?? 0]), d.wires.map((w) => [w.pts, w.bus ? 1 : 0])])
   return [hash(shape) + hash(`${shape}#`), hash(d.parts.map((p) => how.get(p.id)?.[0] ?? '-').join(''))]
 }
 
-export function shotOf(d: Drawing, how: Map<string, How>): string | undefined {
-  const [shape, values] = benchKey(d, how)
+export function shotOf(d: Drawing, how: Map<string, How>, rim = rims(d)): string | undefined {
+  const [shape, values] = benchKey(d, how, rim)
   const has = Object.hasOwn(SHOTS, shape) ? SHOTS[shape] : []
   // A run nobody has rendered, such as a reader's own program: the board with other displays still fits.
   const v = has.includes(values) ? values : has[0]

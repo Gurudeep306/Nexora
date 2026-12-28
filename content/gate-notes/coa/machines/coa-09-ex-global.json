@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "cache/levels",
+ "title": "Two rates for one cache",
+ "data": {
+  "many": 1000,
+  "per": 1.2,
+  "m1": 25,
+  "m2": 10,
+  "t1": 1,
+  "t2": 10,
+  "t3": 100,
+  "time": false
+ }
+}

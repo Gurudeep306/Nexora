@@ -1469,6 +1469,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Blocks per set are 2, so $2c$ lines make $c$ sets. A block goes to block mod **sets**: $k \\bmod c$, B.\n\n- **Works when:** the mapping is the usual one, block mod sets.\n- **Fails when:** the number of lines $2c$ is used. That is direct mapping.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -4401,7 +4402,8 @@
         "Using (k + n − 1) × max stage time = 8 × 3 = 24 assumes a synchronous pipeline clocked by the slowest stage; here each instruction's per-stage cycle counts are given.",
         "Adding all cycle counts (sequential execution) gives 36, not the pipelined time."
       ],
-      "verification": "Re-ran the schedule with no inter-stage buffers (an instruction holds its stage until the next one is free): I4 waits in D until 10, I5 decodes 10–12, executes 13 and writes 14–15 — still 15 cycles. The '-' cells in the diagram are waiting cycles."
+      "verification": "Re-ran the schedule with no inter-stage buffers (an instruction holds its stage until the next one is free): I4 waits in D until 10, I5 decodes 10–12, executes 13 and writes 14–15 — still 15 cycles. The '-' cells in the diagram are waiting cycles.",
+      "shortcut": "Fill the table with “left, up, larger, plus own”. Rows end at 1 3 4 5, then 2 5 7 8, then 4 6 10 12, then 5 9 12 13, then 6 11 13 **15**.\n\n- **Works when:** the instructions stay in order.\n- **Fails when:** a finished instruction blocks its stage. Then check every waiting row again."
     },
     "cse-1999-b-62-a": {
       "approach": "Concept tested: **showing a formula is not a tautology by exhibiting one falsifying row**. Make the conclusion false, then check the hypothesis can still be true.",

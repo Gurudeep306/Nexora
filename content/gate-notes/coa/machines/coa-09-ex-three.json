@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "cache/run",
+ "title": "Three rivals, two lines",
+ "data": {
+  "tries": [
+   "1, 5, 9, 1, 5, 9",
+   "1, 5, 1, 5, 9, 9"
+  ],
+  "lines": 8,
+  "ways": 2
+ }
+}

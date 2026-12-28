@@ -1,0 +1,17 @@
+{
+ "kind": "computer",
+ "view": "cache/vars",
+ "title": "Who throws out whom?",
+ "hint": "Write your own addresses. When do two variables fight?",
+ "wide": true,
+ "data": {
+  "tries": [
+   "P=1A40, Q=3A44, R=1A48, S=2B80",
+   "P=1000, Q=1010, R=1020",
+   "A=0040, B=0440, C=0840"
+  ],
+  "bits": 16,
+  "size": 1024,
+  "block": 16
+ }
+}

@@ -3328,7 +3328,8 @@
       "pitfalls": [
         "Using 2 stalls for every instruction (CPI 3, speedup 2)."
       ],
-      "verification": "Ideal speedup with zero stalls would be 6; stalls raise CPI by 50 %, so 6/1.5 = 4."
+      "verification": "Ideal speedup with zero stalls would be 6; stalls raise CPI by 50 %, so 6/1.5 = 4.",
+      "shortcut": "CPI: $1 + 0.25 \\cdot 2 = 1.5$. $6 / 1.5 = 4$.\n\n- **Works when:** the stages are balanced and there is no overhead, so both clocks are the same.\n- **Fails when:** the clock changes. Then compare times."
     },
     "cse-2014-1-cs-44": {
       "approach": "Between two uses of a block at most k other distinct blocks are touched, and an LRU cache with A ≥ k ways keeps the k most recently used blocks, so every repeat access hits. Only the first access to each of the n distinct blocks misses.",
@@ -3362,6 +3363,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "All that is used between two uses of a block fits into the cache, so a second use never misses. Only first uses miss: $n$ of $N$, so $n/N$, A.\n\n- **Works when:** LRU, and the block and those in between fit into $A$ places. The key takes $A \\ge k$ to mean this.\n- **Fails when:** exactly $k = A$ others come in between. Read strictly, that block would be gone.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -4022,7 +4024,8 @@
       "pitfalls": [
         "Inverting the ratio and getting 0.625 GHz."
       ],
-      "verification": "With IC = $10^9$, CPI$_1$ = 1: $T_1 = 1$ s; CPI$_2 = 1.2$ at 1.6 GHz gives $T_2 = 1.2/1.6 = 0.75$ s ✓."
+      "verification": "With IC = $10^9$, CPI$_1$ = 1: $T_1 = 1$ s; CPI$_2 = 1.2$ at 1.6 GHz gives $T_2 = 1.2/1.6 = 0.75$ s ✓.",
+      "shortcut": "Call everything of $P_1$ 1. Clock = cycles ÷ time $= 1.2 \\div 0.75 = 1.6$.\n\n- **Works when:** both run the same instructions, so their number falls away.\n- **Fails when:** the instruction sets differ. Then the ratio of the numbers of instructions is a third factor."
     }
   }
 }

@@ -1,0 +1,20 @@
+{
+ "kind": "computer",
+ "view": "hazards/moves",
+ "title": "The second trip is not needed",
+ "data": {
+  "tries": [
+   {
+    "name": "Load twice",
+    "before": [
+     "M > R1",
+     "M > R2"
+    ],
+    "after": [
+     "M > R1",
+     "R1 > R2"
+    ]
+   }
+  ]
+ }
+}

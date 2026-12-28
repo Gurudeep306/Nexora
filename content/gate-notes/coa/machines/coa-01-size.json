@@ -1,0 +1,17 @@
+{
+ "kind": "computer",
+ "view": "logic/size",
+ "title": "How much fits in?",
+ "wide": true,
+ "hint": "Add one address wire. What happens to the number of boxes?",
+ "data": {
+  "n": 10,
+  "w": 8,
+  "widths": [
+   4,
+   8,
+   16,
+   32
+  ]
+ }
+}

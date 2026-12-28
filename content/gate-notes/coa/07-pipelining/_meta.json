@@ -1,0 +1,5 @@
+{
+  "title": "Pipelining",
+  "summary": "Many instructions on the way at once: what it wins, what stops the line, and how to count every lost cycle.",
+  "flow": true
+}

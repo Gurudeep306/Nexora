@@ -1,0 +1,17 @@
+{
+ "kind": "computer",
+ "view": "hazards/table",
+ "title": "One stage used twice",
+ "data": {
+  "gap": 1,
+  "tables": [
+   {
+    "name": "The table",
+    "lines": [
+     "S1: 1 3",
+     "S2: 2"
+    ]
+   }
+  ]
+ }
+}

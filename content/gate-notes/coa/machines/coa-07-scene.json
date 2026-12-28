@@ -1,0 +1,14 @@
+{
+ "kind": "computer",
+ "title": "The whole chapter in one run",
+ "acts": [
+  "coa-07-life-1",
+  "coa-07-life-2",
+  "coa-07-life-3",
+  "coa-07-life-4",
+  "coa-07-life-5",
+  "coa-07-life-6",
+  "coa-07-life-7",
+  "coa-07-life-8"
+ ]
+}

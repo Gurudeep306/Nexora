@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "speed/part",
+ "title": "A faster disk",
+ "hint": "What would an endlessly fast disk bring?",
+ "data": {
+  "share": 40,
+  "by": 4,
+  "most": 10,
+  "names": [
+   "disk",
+   "the rest"
+  ]
+ }
+}

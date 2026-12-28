@@ -1,0 +1,16 @@
+{
+ "kind": "computer",
+ "view": "cache/array",
+ "title": "Twice over the same array",
+ "data": {
+  "rows": 1,
+  "cols": 16,
+  "per": 4,
+  "lines": 4,
+  "passes": 2,
+  "linesOf": [
+   4,
+   2
+  ]
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "kind": "computer",
+ "view": "cache/average",
+ "title": "50 ns more, or 50 ns in all?",
+ "hint": "Switch the meaning of the number and compare the two averages.",
+ "wide": true,
+ "data": {
+  "hit": 80,
+  "t": 5,
+  "miss": 50,
+  "both": true,
+  "reading": "whole"
+ }
+}

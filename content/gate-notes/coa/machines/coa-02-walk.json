@@ -1,0 +1,28 @@
+{
+ "kind": "computer",
+ "view": "cpu/walk",
+ "title": "How far must the pointer move?",
+ "wide": true,
+ "hint": "Add 1 instead of 4, and look at what is read.",
+ "data": {
+  "b": [
+   5,
+   1,
+   7,
+   2
+  ],
+  "step": 4,
+  "shift": 3,
+  "steps": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "shifts": [
+   1,
+   3,
+   8
+  ]
+ }
+}

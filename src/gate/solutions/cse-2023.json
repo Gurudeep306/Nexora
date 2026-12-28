@@ -4336,7 +4336,7 @@
         "number": 2040,
         "matchesKey": true
       },
-      "shortcut": "$T = (k + n - 1)\\cdot\\max(\\text{stage delays}) = 102 \\times 20 = 2040$ ns.",
+      "shortcut": "$(100 + 3 - 1) \\times 20 = 2040$ ns. The delays 10 and 14 are not needed.\n\n- **Works when:** “no other delay” means no latch.\n- **Fails when:** a latch is given: add it to the 20 first.",
       "pitfalls": [
         "Using the sum of stage delays (44 ns) per instruction — that is the non-pipelined time, $100 \\times 44 = 4400$ ns.",
         "Using the average stage delay ($44/3$ ns) as the clock period.",
@@ -5789,7 +5789,7 @@
           "reason": "Shift and jump are right, but stepping by 1 byte treats `int` as 1 byte; addresses are byte addresses and `int` is 4 bytes."
         }
       ],
-      "shortcut": "$U1 = \\log_2 8 = 3$ removes A and C; $U2 = \\texttt{sizeof(int)} = 4$ removes D.",
+      "shortcut": "$8 = 2^3$, so U1 = 3: only (B) and (D) are left. An `int` has 4 bytes, so U2 = 4: only (B).\n\n- **Works when:** the options are whole sets of values and memory is byte-addressable.\n- **Fails when:** the memory is word-addressable. Then the pointers move by 1.",
       "pitfalls": [
         "Writing the multiplier (8) instead of the shift count (3).",
         "Incrementing a pointer by 1 element instead of by its size in bytes on a byte-addressable machine.",
@@ -9978,7 +9978,7 @@
         "number": 19,
         "matchesKey": true
       },
-      "shortcut": "TAG $=$ address bits $-\\log_2(\\text{cache size}/\\text{ways})=32-\\log_2(2^{16}/2^3)=32-13=19$.",
+      "shortcut": "One way has $64/8 = 8$ KB, 13 bits. Tag $= 32 - 13 = 19$. The block size is missing, and you do not need it.\n\n- **Works when:** capacity, ways and address length are given.\n- **Fails when:** INDEX or OFFSET alone is asked: then the block must be known.",
       "pitfalls": [
         "Thinking the block size is needed — it only shifts bits between INDEX and OFFSET.",
         "Using $\\log_2(64\\text{ KB})=16$ (direct-mapped thinking) → tag 16. Associativity 8 removes 3 index bits and adds them to the tag."

@@ -154,15 +154,15 @@ def inside(a, b):
 
 def decor(d, W, H):
     """Quiet tracks and small parts where nothing of the drawing stands."""
-    r = random.Random(d["key"])
-    busy = [(p["at"][0], H - p["at"][1] - p["at"][3], p["at"][2], p["at"][3]) for p in d["parts"] if p["shape"] != "group"]
-    for w in d["wires"]:
+    r = random.Random(d["seed"])
+    busy = [(p["at"][0], H - p["at"][1] - p["at"][3], p["at"][2], p["at"][3]) for p in d["all"]["parts"] if p["shape"] != "group"]
+    for w in d["all"]["wires"]:
         pts = [(a, H - b) for a, b in w["pts"]]
         busy += [(min(a, c), min(b, e), abs(a - c), abs(b - e)) for (a, b), (c, e) in zip(pts, pts[1:])]
     busy += [(x, H - y - 1, w, 1.6) for x, y, w in d.get("words", [])]
 
     # The edges of the groups, and the corner where the name of one stands.
-    for p in d["parts"]:
+    for p in d["all"]["parts"]:
         if p["shape"] == "group":
             x, y, w, h = p["at"][0], H - p["at"][1] - p["at"][3], p["at"][2], p["at"][3]
             busy += [(x, y, w, 0), (x, y + h, w, 0), (x, y, 0, h), (x + w, y, 0, h), (x, y + h - 2.2, min(w, 11), 2.2)]

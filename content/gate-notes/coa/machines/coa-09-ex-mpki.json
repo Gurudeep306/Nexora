@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "cache/levels",
+ "title": "How many trips to memory?",
+ "data": {
+  "many": 1000,
+  "per": 1.25,
+  "m1": 8,
+  "m2": 15,
+  "t1": 1,
+  "t2": 10,
+  "t3": 100,
+  "time": false
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "kind": "computer",
+ "view": "cpu/program",
+ "title": "A program that changes itself",
+ "wide": true,
+ "hint": "Look at box 3 before and after the STORE.",
+ "data": {
+  "programs": [
+   {
+    "name": "Changes itself",
+    "lines": [
+     "LOAD R1, 3",
+     "ADDI R1, R1, 1",
+     "STORE R1, 3",
+     "LI R2, 5",
+     "OUT R2",
+     "HALT"
+    ]
+   },
+   {
+    "name": "Leaves it alone",
+    "lines": [
+     "LOAD R1, 3",
+     "ADDI R1, R1, 1",
+     "STORE R1, 6",
+     "LI R2, 5",
+     "OUT R2",
+     "HALT"
+    ]
+   }
+  ]
+ }
+}

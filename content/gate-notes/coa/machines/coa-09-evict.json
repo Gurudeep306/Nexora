@@ -1,0 +1,14 @@
+{
+ "kind": "computer",
+ "view": "cache/writes",
+ "title": "A read that causes a write",
+ "hint": "Watch the second read under both rules.",
+ "wide": true,
+ "data": {
+  "tries": [
+   "W 3, R 7, R 3, W 3",
+   "R 3, R 7, R 3"
+  ],
+  "lines": 4
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "kind": "computer",
+ "view": "cpu/trace",
+ "title": "An address in a register",
+ "hint": "R1 never holds a number of the list, only a place.",
+ "data": {
+  "programs": [
+   {
+    "name": "Two numbers",
+    "lines": [
+     "LI R1, 6",
+     "LOAD R2, 0(R1)",
+     "LOAD R3, 1(R1)",
+     "SUB R2, R3, R2",
+     "OUT R2",
+     "HALT",
+     "15",
+     "40"
+    ]
+   }
+  ]
+ }
+}

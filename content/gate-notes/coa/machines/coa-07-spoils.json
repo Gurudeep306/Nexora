@@ -1,0 +1,57 @@
+{
+ "kind": "computer",
+ "view": "hazards/run",
+ "title": "Three things that stop the line",
+ "wide": true,
+ "hint": "Choose a cause. Dashed cells are cycles in which an instruction stands still.",
+ "data": {
+  "programs": [
+   {
+    "name": "A slow stage",
+    "lines": [
+     "ADD R1, R2, R3",
+     "MUL R4, R5, R6",
+     "SUB R7, R2, R3",
+     "ADD R5, R2, R6"
+    ],
+    "set": {}
+   },
+   {
+    "name": "A value not ready",
+    "lines": [
+     "ADD R1, R2, R3",
+     "SUB R4, R1, R5",
+     "ADD R6, R2, R3",
+     "ADD R7, R2, R5"
+    ],
+    "set": {}
+   },
+   {
+    "name": "One part for two",
+    "lines": [
+     "LOAD R1, 8(R2)",
+     "ADD R3, R4, R5",
+     "SUB R6, R4, R5",
+     "ADD R7, R4, R5"
+    ],
+    "set": {
+     "oneMemory": true
+    }
+   },
+   {
+    "name": "A jump",
+    "lines": [
+     "ADD R1, R2, R3",
+     "BEQ R4, R5, 6",
+     "ADD R6, R2, R3"
+    ],
+    "set": {
+     "decide": "EX"
+    }
+   }
+  ],
+  "cycles": {
+   "MUL": 3
+  }
+ }
+}

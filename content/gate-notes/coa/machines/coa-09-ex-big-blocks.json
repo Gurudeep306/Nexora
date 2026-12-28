@@ -1,0 +1,14 @@
+{
+ "kind": "computer",
+ "view": "cache/run",
+ "title": "Only two lines are left",
+ "hint": "Three places are in use, but there are two lines.",
+ "data": {
+  "tries": [
+   "0, 40, 80, 1, 41, 81, 2, 42"
+  ],
+  "lines": 2,
+  "ways": 2,
+  "per": 16
+ }
+}

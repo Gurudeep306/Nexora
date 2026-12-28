@@ -443,26 +443,26 @@ its own outline, [`BEYOND.md`](BEYOND.md), and starts at chapter 13.
 - Goal: Work out the cycle time, the speedup and the throughput from the delays of the stages.
 - Live: Pull the delay of each stage; the slowest sets the clock.
 - Traps: Add the latch delay to the slowest stage. Without a pipeline there is no latch.
-- PYQs: 12
+- PYQs: 13
 
 | Category | The animation | PYQs |
 |---|---|---|
-| The slowest stage sets the clock | Stages as bars; the tallest draws the line for all | `cse-2014-3-cs-9`, **`cse-2016-2-cs-33`**, **`cse-2023-cs-23`**, **`cse-2025-2-cs-46`**, **`cse-2026-1-cs-50`** |
-| Time for n instructions | k cycles for the first, then one more for each | `cse-2004-cs-69`, `it-2005-cs-44`, **`cse-2021-1-cs-53`** |
+| The slowest stage sets the clock | Stages as bars; the tallest draws the line for all | `cse-2014-3-cs-9`, **`cse-2016-2-cs-33`**, **`cse-2026-1-cs-50`** |
+| Time for n instructions | k cycles for the first, then one more for each | `cse-2004-cs-69`, `it-2005-cs-44`, **`cse-2021-1-cs-53`**, **`cse-2023-cs-23`**, **`cse-2025-2-cs-46`** |
 | Speedup against the old machine | Two rulers of time under each other | `it-2007-cs-6`, `it-2008-it-40`, `cse-2011-cs-41` |
-| Split the slowest stage | The tall bar is cut and the clock line falls | **`cse-2016-1-cs-32`** |
+| Split the slowest stage | The tall bar is cut and the clock line falls | **`cse-2016-1-cs-32`**, **`cse-2017-1-cs-50`** |
 
 ### coa-07-04-uneven-stages · When a stage takes several cycles
 
 - Goal: Draw the space-time diagram when instructions need different numbers of cycles in a stage.
 - Live: Set the cycles of each instruction; the diagram is worked out.
-- Traps: A stage serves one instruction at a time. An instruction leaves only when the next stage is free.
-- PYQs: 8
+- Traps: A stage serves one instruction at a time. In these questions a finished instruction waits beside the stage, so the stage is free again (`cse-2009-cs-28` has no matching option otherwise).
+- PYQs: 7
 
 | Category | The animation | PYQs |
 |---|---|---|
-| Count the cycles | The diagram grows; a waiting instruction holds up all behind it | `cse-1999-b-61`, `it-2004-it-47`, `cse-2007-cs-37`, `cse-2009-cs-28`, `cse-2010-cs-33`, **`cse-2018-cs-50`** |
-| Cycles and dependence together | The value is waited for in a long stage | `cse-2015-2-cs-44`, **`cse-2017-1-cs-50`** |
+| Count the cycles | The diagram grows; a waiting instruction holds up all behind it | `cse-1999-b-61`, `it-2004-it-47`, `cse-2009-cs-28`, **`cse-2018-cs-50`** |
+| Cycles and dependence together | The value is waited for in a long stage | `cse-2007-cs-37`, `cse-2010-cs-33`, `cse-2015-2-cs-44` |
 
 ### coa-07-05-sharing-units · When two want the same part
 
@@ -486,9 +486,9 @@ its own outline, [`BEYOND.md`](BEYOND.md), and starts at chapter 13.
 
 | Category | The animation | PYQs |
 |---|---|---|
-| Which dependences are there? | Arrows from the writer to the reader, one colour for each kind | `cse-2015-3-cs-47`, **`cse-2024-2-cs-21`**, **`cse-2026-1-cs-6`** |
+| Which dependences are there? | Arrows from the writer to the reader, one colour for each kind | `it-2006-cs-78`, `cse-2015-3-cs-47`, **`cse-2024-2-cs-21`**, **`cse-2026-1-cs-6`** |
 | Rename the registers | A second register with the same name: two of the three arrows vanish | `cse-2008-cs-36`, `cse-2012-cs-20` |
-| Count the stalls | Bubbles slip in until the value is written | `cse-2001-b-60-a`, `cse-2001-b-60-b`, `cse-2001-b-60-c`, `it-2006-cs-78` |
+| Count the stalls | Bubbles slip in until the value is written | `cse-2001-b-60-a`, `cse-2001-b-60-b`, `cse-2001-b-60-c` |
 
 ### coa-07-07-forwarding · Hand the value over
 
@@ -674,8 +674,8 @@ its own outline, [`BEYOND.md`](BEYOND.md), and starts at chapter 13.
 
 | Category | The animation | PYQs |
 |---|---|---|
-| One pass over an array | Every block misses once, then its neighbours hit | `cse-2002-b-58-a`, `cse-2002-b-58-b`, `cse-2008-cs-73` |
-| By rows, by columns | Two walks over the same grid | `cse-2006-cs-80`, `cse-2006-cs-81`, `cse-2007-cs-80`, `cse-2007-cs-81` |
+| One pass over an array | Every block misses once, then its neighbours hit | `cse-2002-b-58-a`, `cse-2002-b-58-b`, `cse-2007-cs-80`, `cse-2007-cs-81`, `cse-2008-cs-73` |
+| By rows, by columns | Two walks over the same grid | `cse-2006-cs-80`, `cse-2006-cs-81` |
 | Who throws out whom? | Four variables, their lines worked out first | `cse-2008-cs-72`, **`cse-2022-cs-44`**, **`cse-2026-2-cs-42`** |
 
 ### coa-09-08-average-access-time · The average access time

@@ -1,0 +1,26 @@
+{
+ "kind": "computer",
+ "view": "speed/race",
+ "title": "Which one is faster?",
+ "wide": true,
+ "hint": "B has the faster clock. How far must its CPI fall to win?",
+ "data": {
+  "a": {
+   "name": "A",
+   "n": 10,
+   "cpi": 2,
+   "ghz": 2
+  },
+  "b": {
+   "name": "B",
+   "n": 10,
+   "cpi": 4,
+   "ghz": 3
+  },
+  "most": {
+   "cpi": 5,
+   "ghz": 5
+  },
+  "least": 2
+ }
+}

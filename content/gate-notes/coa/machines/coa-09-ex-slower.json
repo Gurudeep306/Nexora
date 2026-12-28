@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "cache/target",
+ "title": "Larger, but slower",
+ "data": {
+  "t0": 4,
+  "h0": 0.75,
+  "t1": 9,
+  "penalty": 60
+ }
+}

@@ -2011,6 +2011,7 @@
         "number": 2,
         "matchesKey": true
       },
+      "shortcut": "The tag leaves $32 - 22 = 10$ bits: one way has 1 KB. The cache has 2 KB, so there are **2** ways.\n\n- **Works when:** tag, address and capacity are known. The 64 bytes are not needed.\n- **Fails when:** the tag entry is given with valid or dirty bits in it. Take those off first.",
       "animation": {
         "kind": "bits",
         "rows": [
@@ -2452,6 +2453,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "A write through L1 has no dirty lines, so nothing is written back: $S_1$ is true. $S_2$ says “must” for a mere habit, and has the usual pairs the wrong way round: false.\n\n- **Works when:** a statement says “must” about write policies: look for one machine that does it differently.\n- **Fails when:** the statement only says “usually”.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -4769,7 +4771,8 @@
         ],
         "upto": 0,
         "caption": "ADD, MUL, ADD, MUL, ADD, MUL, ADD, MUL"
-      }
+      },
+      "shortcut": "With: EX works without a pause, $4 \\cdot 1 + 4 \\cdot 2 = 12$, plus 4 other stages: 16. Without: the user enters EX one cycle after WB of the producer, so each of the 7 pairs adds 2: $16 + 14 = 30$. $30 / 16 = 1.875$.\n\n- **Works when:** registers are read in EX, and only after the cycle of WB.\n- **Fails when:** registers are read in ID in the same cycle as WB. Test your count on one pair first."
     },
     "cse-2021-2-cs-54": {
       "shortcut": "A frame lasts 1 ms, and 1000 starts a second make $G = 1$. Each start survives with $e^{-2}$. So $1000 \\cdot 0.1353 = 135$.\n\n- **Works when:** the given rate counts all transmissions, as it does here.\n- **Fails when:** the channel is slotted. Then a start survives with $e^{-G}$, and 368 frames arrive.",

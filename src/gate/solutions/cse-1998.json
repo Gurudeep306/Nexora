@@ -4612,6 +4612,7 @@
         "value": "The loop (n = km blocks ≤ kl blocks) fits in the cache: only the first pass misses, so h = (100n − n)/(100n) = 0.99 per block reference (1 − 1/(100b) per word). For l = 1 the cache holds only k blocks but the loop has mk > k blocks, so with LRU/FIFO every block reference misses: h = 0 (1 − 1/b per word, from spatial locality only).",
         "matchesKey": true
       },
+      "shortcut": "Ask only whether the loop fits. It has $km$ blocks, the cache $kl$, and $m \\le l$: it fits. So only the first of 100 rounds misses: $h = 0.99$. With $l = 1$ there is room for $k$ blocks, but the loop needs more. With LRU each block has just left: $h = 0$.\n\n- **Works when:** you count block accesses, and the blocks of the loop follow each other.\n- **Fails when:** words are counted. Then the neighbours in a block add hits.",
       "pitfalls": [
         "Assuming a set-associative cache can conflict even though each set receives at most k loop blocks.",
         "Applying the 1 < m ≤ l formula to l = 1, where that range is empty and the loop no longer fits."

@@ -1,0 +1,19 @@
+{
+ "kind": "computer",
+ "view": "logic/words",
+ "title": "Four edges, one register",
+ "hint": "At which edges does the register listen?",
+ "data": {
+  "d": [
+   "5",
+   "9",
+   "3",
+   "7"
+  ],
+  "first": "2",
+  "tries": [
+   "1001",
+   "0110"
+  ]
+ }
+}
