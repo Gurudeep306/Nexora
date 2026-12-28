@@ -1,7 +1,9 @@
-/* The steps of several transactions in one order, a row for each and a column for each moment. The reader picks a step and moves it; steps of one row never pass each other. */
-import { useState, type KeyboardEvent } from 'react'
+/* The steps of several transactions in one order, a row for each and a column for each moment (on a phone the other way round). The reader picks a step and moves it; steps of one row never pass each other. */
+import { useState, type CSSProperties, type KeyboardEvent } from 'react'
 import type { Control, Input } from './view.ts'
 
+/** Where a step stands: its row of transaction and its moment. compiler.css lays them out, upright on a phone. */
+const place = (lane: number, at: number) => ({ '--lane': lane, '--at': at }) as CSSProperties
 const laneOf = (step: string) => /\d/.exec(step)![0]
 
 export function Order({ c, input, onSet }: { c: Extract<Control, { kind: 'order' }>; input: Input; onSet: (v: string) => string }) {
@@ -17,22 +19,23 @@ export function Order({ c, input, onSet }: { c: Extract<Control, { kind: 'order'
     onSet(next.join(' '))
   }
   const keys = (e: KeyboardEvent) => {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+    const by = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key]
+    if (!by) return
     e.preventDefault()
-    move(e.key === 'ArrowLeft' ? -1 : 1)
+    move(by)
   }
   const said = c.say?.(input)
   const name = (s: string) => `${c.lane(laneOf(s))} ${c.text(s)}`
   return (
     <div className="cp-order" role="group" aria-label={c.label}>
-      <div className="cp-order-rows" style={{ gridTemplateColumns: `auto repeat(${steps.length}, minmax(0, 1fr))` }}>
+      <div className="cp-order-rows" style={{ '--steps': steps.length, '--lanes': lanes.length } as CSSProperties}>
         {lanes.map((l, row) => (
-          <span key={l} className="cp-order-lane" style={{ gridRow: row + 1 }}>
+          <span key={l} className="cp-order-lane" style={place(row + 1, 1)}>
             {c.lane(l)}
           </span>
         ))}
         {steps.map((s, i) => (
-          <button key={s} type="button" className="cp-order-step" style={{ gridRow: lanes.indexOf(laneOf(s)) + 1, gridColumn: i + 2 }} aria-pressed={s === picked} aria-label={`${name(s)}, step ${i + 1}`} onClick={() => setPicked(s)} onFocus={() => setPicked(s)} onKeyDown={keys}>
+          <button key={s} type="button" className="cp-order-step" style={place(lanes.indexOf(laneOf(s)) + 1, i + 2)} aria-pressed={s === picked} aria-label={`${name(s)}, step ${i + 1}`} onClick={() => setPicked(s)} onFocus={() => setPicked(s)} onKeyDown={keys}>
             {c.text(s)}
           </button>
         ))}

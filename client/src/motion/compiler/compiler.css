@@ -18,16 +18,18 @@
 .cp-say[data-ok='false'] { color: var(--err); }
 /* an order of steps that the reader changes (Order.tsx) */
 .cp-order { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-bottom: 14px; container-type: inline-size; }
-.cp-order-rows { display: grid; gap: 4px 3px; align-items: center; }
-.cp-order-lane { grid-column: 1; padding-right: 8px; font: 600 13px var(--fig-mono); color: var(--text-2); }
-.cp-order-step { min-width: 0; min-height: 40px; padding: 0; border: 0; border-radius: 6px; background: var(--surface-2); color: var(--text); font: 500 13px var(--fig-mono); letter-spacing: -0.02em; white-space: nowrap; cursor: pointer; transition: background 0.15s; }
-.cp-order-step:hover { background: var(--surface-3); }
+.cp-order-rows { display: grid; grid-template-columns: auto repeat(var(--steps), minmax(0, 1fr)); gap: 4px 3px; align-items: center; }
+.cp-order-rows > * { grid-row: var(--lane); grid-column: var(--at); }
+.cp-order-lane { padding-right: 8px; font: 600 13px var(--fig-mono); color: var(--text-2); }
+.cp-order-step { min-width: 0; min-height: 40px; padding: 0; border: 0; border-radius: 6px; background: color-mix(in srgb, var(--text) 9%, transparent); color: var(--text); font: 500 13px var(--fig-mono); letter-spacing: -0.02em; white-space: nowrap; cursor: pointer; transition: background 0.15s; }
+.cp-order-step:hover { background: color-mix(in srgb, var(--text) 16%, transparent); }
 .cp-order-step[aria-pressed='true'] { background: var(--text); color: var(--surface-1); }
 .cp-order-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .cp-order-foot .cp-say { flex: 1 1 260px; min-height: 3em; display: flex; align-items: center; }
+/* narrow: time goes down, a column for each transaction, and a step is wide enough for a thumb */
 @container (max-width: 480px) {
-  .cp-order-step { font-size: 11px; min-height: 44px; border-radius: 4px; }
-  .cp-order-rows { gap: 4px 2px; }
-  .cp-order-lane { padding-right: 4px; font-size: 12px; }
+  .cp-order-rows { grid-template-columns: repeat(var(--lanes), minmax(0, 1fr)); gap: 3px 6px; }
+  .cp-order-rows > * { grid-row: var(--at); grid-column: var(--lane); }
+  .cp-order-lane { padding: 0; text-align: center; }
 }
 @media (prefers-reduced-motion: reduce) { .cp-order-step { transition: none; } }
