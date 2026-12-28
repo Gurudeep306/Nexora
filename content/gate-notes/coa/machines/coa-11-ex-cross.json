@@ -1,0 +1,237 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "Up to how many keys is an interrupt cheaper?",
+ "wide": true,
+ "data": {
+  "steps": [
+   {
+    "title": "No key at all",
+    "why": "The loop costs 100 × 20 = 2000 µs in every second, even now. An interrupt that does not come costs nothing.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "Keys a second",
+       "Polling, µs",
+       "Interrupts, µs"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "0",
+         "2000",
+         "0"
+        ],
+        "tone": "now"
+       }
+      ]
+     }
+    ],
+    "result": "Interrupts win"
+   },
+   {
+    "title": "Each key adds something",
+    "why": "A key adds 100 µs to polling, but 500 µs to interrupts. So interrupts grow faster.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "Keys a second",
+       "Polling, µs",
+       "Interrupts, µs"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "0",
+         "2000",
+         "0"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "1",
+         "2100",
+         "500"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "2",
+         "2200",
+         "1000"
+        ]
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "3",
+         "2300",
+         "1500"
+        ],
+        "tone": "now"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "At 5 keys both are equal",
+    "why": "The start of 2000 is used up after 2000 / (500 − 100) keys.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "Keys a second",
+       "Polling, µs",
+       "Interrupts, µs"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "0",
+         "2000",
+         "0"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "1",
+         "2100",
+         "500"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "2",
+         "2200",
+         "1000"
+        ]
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "3",
+         "2300",
+         "1500"
+        ]
+       },
+       {
+        "id": "r4",
+        "cells": [
+         "4",
+         "2400",
+         "2000"
+        ]
+       },
+       {
+        "id": "r5",
+        "cells": [
+         "5",
+         "2500",
+         "2500"
+        ],
+        "tone": "now"
+       }
+      ]
+     }
+    ],
+    "result": "5 keys a second"
+   },
+   {
+    "title": "Beyond that polling is cheaper",
+    "why": "A busy device keeps the loop from looking in vain. This is why fast network cards are sometimes polled.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "Keys a second",
+       "Polling, µs",
+       "Interrupts, µs"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "0",
+         "2000",
+         "0"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "1",
+         "2100",
+         "500"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "2",
+         "2200",
+         "1000"
+        ]
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "3",
+         "2300",
+         "1500"
+        ]
+       },
+       {
+        "id": "r4",
+        "cells": [
+         "4",
+         "2400",
+         "2000"
+        ]
+       },
+       {
+        "id": "r5",
+        "cells": [
+         "5",
+         "2500",
+         "2500"
+        ],
+        "tone": "done"
+       },
+       {
+        "id": "r6",
+        "cells": [
+         "6",
+         "2600",
+         "3000"
+        ]
+       },
+       {
+        "id": "r7",
+        "cells": [
+         "7",
+         "2700",
+         "3500"
+        ],
+        "tone": "now"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

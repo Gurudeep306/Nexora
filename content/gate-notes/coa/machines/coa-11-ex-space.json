@@ -1,0 +1,192 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "How much is left for memory?",
+ "data": {
+  "steps": [
+   {
+    "title": "16 address bits",
+    "why": "They give 65,536 different numbers, so at most 64 KB can be reached.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 64,
+      "ticks": [
+       {
+        "at": 0,
+        "label": "0"
+       },
+       {
+        "at": 16,
+        "label": "16"
+       },
+       {
+        "at": 32,
+        "label": "32"
+       },
+       {
+        "at": 48,
+        "label": "48"
+       },
+       {
+        "at": 64,
+        "label": "64"
+       }
+      ],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "Memory",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 0,
+          "to": 64,
+          "label": "64 KB",
+          "tag": "",
+          "tone": "now"
+         }
+        ]
+       },
+       {
+        "id": "w1",
+        "name": "Devices",
+        "bars": []
+       }
+      ]
+     }
+    ],
+    "result": "64 KB in all"
+   },
+   {
+    "title": "Devices take the top 4 KB",
+    "why": "An address can belong to one part only. What the devices answer to is gone for memory.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 64,
+      "ticks": [
+       {
+        "at": 0,
+        "label": "0"
+       },
+       {
+        "at": 16,
+        "label": "16"
+       },
+       {
+        "at": 32,
+        "label": "32"
+       },
+       {
+        "at": 48,
+        "label": "48"
+       },
+       {
+        "at": 64,
+        "label": "64"
+       }
+      ],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "Memory",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 0,
+          "to": 60,
+          "label": "60 KB",
+          "tag": "",
+          "tone": "now"
+         }
+        ]
+       },
+       {
+        "id": "w1",
+        "name": "Devices",
+        "bars": [
+         {
+          "id": "b10",
+          "from": 60,
+          "to": 64,
+          "label": "",
+          "tag": "",
+          "tone": "done"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "result": "60 KB for memory"
+   },
+   {
+    "title": "With numbers of their own",
+    "why": "Now memory keeps everything. The price is an extra wire and special instructions.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 64,
+      "ticks": [
+       {
+        "at": 0,
+        "label": "0"
+       },
+       {
+        "at": 16,
+        "label": "16"
+       },
+       {
+        "at": 32,
+        "label": "32"
+       },
+       {
+        "at": 48,
+        "label": "48"
+       },
+       {
+        "at": 64,
+        "label": "64"
+       }
+      ],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "Memory",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 0,
+          "to": 64,
+          "label": "64 KB",
+          "tag": "",
+          "tone": "now"
+         }
+        ]
+       },
+       {
+        "id": "w1",
+        "name": "Devices",
+        "bars": [
+         {
+          "id": "b10",
+          "from": 0,
+          "to": 1,
+          "label": "",
+          "tag": "",
+          "tone": "done"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "result": "64 KB for memory, and the devices beside it"
+   }
+  ]
+ }
+}

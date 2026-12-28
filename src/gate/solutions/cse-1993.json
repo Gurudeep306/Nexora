@@ -1329,7 +1329,8 @@
       "pitfalls": [
         "Counting the 10 µs before the state is saved as overhead gives 89%, but the figure shows the main program still running then."
       ],
-      "verification": "Overhead $100/1000 = 10\\%$; $100\\% - 10\\% = 90\\%$."
+      "verification": "Overhead $100/1000 = 10\\%$; $100\\% - 10\\% = 90\\%$.",
+      "shortcut": "Add only what is **taken away** from the program: $10 + 80 + 10 = 100$ µs of 1000. So 90% is left.\n\n- **Works when:** the first 10 µs in the figure still belong to the main program.\n- **Fails when:** the figure counts them as part of the interrupt. Then 89% is left."
     },
     "cse-1993-ii-a-7-1": {
       "approach": "Both formals of P are var parameters bound to the same global m, so x := y+1 writes 0+1 into global m; P's local m is a different variable.",

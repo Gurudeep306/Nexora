@@ -1,0 +1,118 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "How many interrupts are allowed?",
+ "data": {
+  "steps": [
+   {
+    "title": "One second",
+    "why": "The program must keep 80%, so 20% may go to interrupts.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 1000,
+      "ticks": [
+       {
+        "at": 0,
+        "label": "0"
+       },
+       {
+        "at": 200,
+        "label": "200"
+       },
+       {
+        "at": 1000,
+        "label": "1000"
+       }
+      ],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "One second, ms",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 0,
+          "to": 200,
+          "label": "",
+          "tag": "",
+          "tone": "now"
+         },
+         {
+          "id": "b01",
+          "from": 200,
+          "to": 1000,
+          "label": "program",
+          "tag": "",
+          "tone": "done"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "result": "200 ms for interrupts"
+   },
+   {
+    "title": "Each takes 25 µs",
+    "why": "How often do 25 µs fit into 200 ms?",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 1000,
+      "ticks": [
+       {
+        "at": 0,
+        "label": "0"
+       },
+       {
+        "at": 200,
+        "label": "200"
+       },
+       {
+        "at": 1000,
+        "label": "1000"
+       }
+      ],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "One second, ms",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 0,
+          "to": 200,
+          "label": "",
+          "tag": ""
+         },
+         {
+          "id": "b01",
+          "from": 200,
+          "to": 1000,
+          "label": "program",
+          "tag": "",
+          "tone": "done"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "f",
+      "kind": "formula",
+      "lines": [
+       {
+        "id": "l0",
+        "tex": "\\frac{200\\,000}{25} = \\now{8000}"
+       }
+      ]
+     }
+    ],
+    "result": "8000 a second"
+   }
+  ]
+ }
+}

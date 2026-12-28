@@ -774,7 +774,8 @@
           "reason": "Cache is not a printer; interrupt I/O is not the ALU."
         }
       ],
-      "verification": "Each List II item is used once; all pairings are textbook associations."
+      "verification": "Each List II item is used once; all pairings are textbook associations.",
+      "shortcut": "Match the pair you are sure of: cache is high speed RAM, B-1. Only (B) has a 1 in the second place.\n\n- **Works when:** one pair is certain and decides between the options.\n- **Fails when:** several options share this pair. Then take DMA with the disk next: bulk data."
     },
     "cse-1997-a-15": {
       "approach": "Concept tested: **the delay of a hierarchical carry look-ahead adder**. 74181 slices output group generate/propagate; 74182 units combine four groups and can themselves be grouped, so the best architecture is a tree whose depth grows like $\\log N$.",

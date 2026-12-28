@@ -1156,7 +1156,8 @@
       "pitfalls": [
         "Ranking purely by device speed (disk) and ignoring that the temperature alarm protects the machine."
       ],
-      "verification": "Real systems route thermal alerts through high-priority machine-check/NMI-class mechanisms."
+      "verification": "Real systems route thermal alerts through high-priority machine-check/NMI-class mechanisms.",
+      "shortcut": "Ask what waiting destroys. Mouse, key, disk: a short delay. Too hot: the processor itself. (D).\n\n- **Works when:** a source stands for danger.\n- **Fails when:** only ordinary devices are listed. Then the fastest one goes first, here the disk."
     },
     "cse-2011-cs-12": {
       "approach": "A candidate key must uniquely identify each row. Check each attribute against the given semantics; joint accounts mean two students can share the same primary account number.",
@@ -2261,7 +2262,8 @@
       "pitfalls": [
         "Treating load/store as 1 cycle (gives 2502/1020 ≈ 2.45)."
       ],
-      "verification": "$1020\\times3.4=3468\\approx3502$."
+      "verification": "$1020\\times3.4=3468\\approx3502$.",
+      "shortcut": "One turn: $2 + 2 + 1 + 1 + 1 = 7$. $(2 + 500 \\times 7) / (20 + 500 \\times 2) = 3502/1020 = 3.4$, (A). For a quick check: just under $7/2$.\n\n- **Works when:** many bytes are moved, so that the start hardly counts.\n- **Fails when:** only a few bytes are moved. Then the 20 cycles of the start decide."
     },
     "cse-2011-cs-29": {
       "approach": "An in-order traversal of a BST lists keys in sorted order; the tree shape fixes the in-order position of every node, so the assignment is unique.",

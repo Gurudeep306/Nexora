@@ -1,0 +1,183 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "One interrupt for four bytes",
+ "wide": false,
+ "data": {
+  "steps": [
+   {
+    "title": "Four bytes in a row",
+    "why": "At 40 KB a second one byte takes 25 µs. The interface now collects four of them.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 110,
+      "ticks": [
+       {
+        "at": 0,
+        "label": "0"
+       },
+       {
+        "at": 25,
+        "label": "25"
+       },
+       {
+        "at": 50,
+        "label": "50"
+       },
+       {
+        "at": 75,
+        "label": "75"
+       },
+       {
+        "at": 100,
+        "label": "100"
+       }
+      ],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "Device",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 0,
+          "to": 25,
+          "label": "1",
+          "tag": "",
+          "tone": "now"
+         },
+         {
+          "id": "b01",
+          "from": 25,
+          "to": 50,
+          "label": "2",
+          "tag": "",
+          "tone": "now"
+         },
+         {
+          "id": "b02",
+          "from": 50,
+          "to": 75,
+          "label": "3",
+          "tag": "",
+          "tone": "now"
+         },
+         {
+          "id": "b03",
+          "from": 75,
+          "to": 100,
+          "label": "4",
+          "tag": "",
+          "tone": "now"
+         }
+        ]
+       },
+       {
+        "id": "w1",
+        "name": "Interrupt",
+        "bars": []
+       }
+      ]
+     }
+    ],
+    "result": "100 µs for one word"
+   },
+   {
+    "title": "Then one call",
+    "why": "The overhead of 5 µs is paid once for the word, not once for each byte.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 110,
+      "ticks": [
+       {
+        "at": 0,
+        "label": "0"
+       },
+       {
+        "at": 25,
+        "label": "25"
+       },
+       {
+        "at": 50,
+        "label": "50"
+       },
+       {
+        "at": 75,
+        "label": "75"
+       },
+       {
+        "at": 100,
+        "label": "100"
+       }
+      ],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "Device",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 0,
+          "to": 25,
+          "label": "1",
+          "tag": ""
+         },
+         {
+          "id": "b01",
+          "from": 25,
+          "to": 50,
+          "label": "2",
+          "tag": ""
+         },
+         {
+          "id": "b02",
+          "from": 50,
+          "to": 75,
+          "label": "3",
+          "tag": ""
+         },
+         {
+          "id": "b03",
+          "from": 75,
+          "to": 100,
+          "label": "4",
+          "tag": ""
+         }
+        ]
+       },
+       {
+        "id": "w1",
+        "name": "Interrupt",
+        "bars": [
+         {
+          "id": "b10",
+          "from": 100,
+          "to": 105,
+          "label": "",
+          "tag": "",
+          "tone": "now"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "f",
+      "kind": "formula",
+      "lines": [
+       {
+        "id": "l0",
+        "tex": "\\frac{100}{5} = \\now{20}"
+       }
+      ]
+     }
+    ],
+    "result": "20 instead of 5"
+   }
+  ]
+ }
+}

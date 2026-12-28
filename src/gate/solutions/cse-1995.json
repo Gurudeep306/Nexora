@@ -181,7 +181,8 @@
       "pitfalls": [
         "8085 RST 5.5/6.5/7.5 branch to fixed addresses but each line has its own address — still not option A's \"single fixed location for all\"."
       ],
-      "verification": "8086 INTR: the device puts a type number on the bus during INTA, and the CPU reads the vector table at type × 4 — the source supplies the branch information."
+      "verification": "8086 INTR: the device puts a type number on the bus during INTA, and the CPU reads the vector table at type × 4 — the source supplies the branch information.",
+      "shortcut": "**Vector** means: the device brings the information along. Only (B) says so.\n\n- **Works when:** the source is a device that names itself.\n- **Fails when:** one fixed address belongs to all interrupts. That is the non-vectored way, option (A)."
     },
     "cse-1995-a-4": {
       "approach": "Resolve the dangling else: the else belongs to the nearest unmatched if (the inner one). Then the outer test is false, so nothing runs.",

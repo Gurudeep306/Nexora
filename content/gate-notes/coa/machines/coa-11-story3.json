@@ -1,0 +1,163 @@
+{
+ "kind": "computer",
+ "view": "story/tell",
+ "title": "Three pupils, one teacher",
+ "hint": "Who called is one question. Who is first is another.",
+ "wide": true,
+ "data": {
+  "nodes": [
+   {
+    "id": "t",
+    "part": "person",
+    "name": "Teacher",
+    "at": [
+     0,
+     1
+    ]
+   },
+   {
+    "id": "a",
+    "part": "person",
+    "name": "Asha",
+    "at": [
+     2,
+     0
+    ]
+   },
+   {
+    "id": "b",
+    "part": "person",
+    "name": "Bilal",
+    "at": [
+     2,
+     1
+    ]
+   },
+   {
+    "id": "c",
+    "part": "person",
+    "name": "Chitra",
+    "at": [
+     2,
+     2
+    ]
+   }
+  ],
+  "links": [
+   {
+    "a": "t",
+    "b": "a"
+   },
+   {
+    "a": "t",
+    "b": "b"
+   },
+   {
+    "a": "t",
+    "b": "c"
+   }
+  ],
+  "steps": [
+   {
+    "title": "Somebody calls “Miss!”",
+    "why": "The teacher faces the board. She hears a voice, but not whose.",
+    "notes": {
+     "t": "who?"
+    },
+    "packets": [
+     {
+      "id": "m",
+      "at": [
+       "c",
+       "t",
+       0.5
+      ],
+      "name": "Miss!",
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "“Asha, was it you? Bilal?”",
+    "why": "She asks one after the other. It works, but the last one in the row waits longest.",
+    "packets": [
+     {
+      "id": "q",
+      "at": [
+       "t",
+       "b",
+       0.5
+      ],
+      "name": "you?",
+      "tone": "now"
+     }
+    ],
+    "tones": {
+     "a": "seen"
+    },
+    "result": "3 questions for Chitra"
+   },
+   {
+    "title": "“Miss, it is Chitra!”",
+    "why": "If the caller says a name, nobody has to be asked. This is the idea of the vector.",
+    "packets": [
+     {
+      "id": "n",
+      "at": [
+       "c",
+       "t",
+       0.5
+      ],
+      "name": "Chitra",
+      "tone": "done"
+     }
+    ],
+    "notes": {
+     "t": "Chitra"
+    },
+    "result": "no question at all"
+   },
+   {
+    "title": "Asha and Chitra call together",
+    "why": "Names do not help here: both have one. Now a rule is needed who goes first.",
+    "packets": [
+     {
+      "id": "x",
+      "at": [
+       "a",
+       "t",
+       0.5
+      ],
+      "name": "Asha",
+      "tone": "now"
+     },
+     {
+      "id": "y",
+      "at": [
+       "c",
+       "t",
+       0.5
+      ],
+      "name": "Chitra",
+      "tone": "now"
+     }
+    ],
+    "notes": {
+     "t": "both?"
+    }
+   },
+   {
+    "title": "Chitra has cut her finger",
+    "why": "So she goes first, and Asha can wait. Whoever loses most by waiting should be served first.",
+    "tones": {
+     "c": "now",
+     "a": "seen"
+    },
+    "notes": {
+     "t": "Chitra first"
+    },
+    "result": "priority"
+   }
+  ]
+ }
+}
