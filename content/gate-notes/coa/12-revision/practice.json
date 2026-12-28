@@ -1,0 +1,228 @@
+[
+ {
+  "id": "nx-coa-12-01-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A page table has **two** levels and lies in main memory. A trip to memory takes 60 ns, everything else together 2 ns. An access misses in the TLB and in the cache, and its page is in memory. How long does it take, in ns?",
+  "answer": 182,
+  "solution": [
+   "The two levels are two trips, the block is the third.",
+   "$2 + 3 \\times 60 = 182$ ns."
+  ],
+  "concept": "Count the trips first.",
+  "common_wrong": [
+   {
+    "answer": 122,
+    "why": "That is a table with one level."
+   },
+   {
+    "answer": 62,
+    "why": "That forgets the page table."
+   }
+  ],
+  "blocks": [
+   "fig-access",
+   "trick-trips"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-01-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "The operating system has moved a page to the disk, and nothing has used it since. Which statements can be true for the next access to this page?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The TLB has a hit for it."
+   },
+   {
+    "l": "B",
+    "t": "The page table is read twice before the data arrives."
+   },
+   {
+    "l": "C",
+    "t": "The instruction that makes this access is started a second time."
+   },
+   {
+    "l": "D",
+    "t": "The cache has a hit for it."
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "When a page leaves memory, its entry in the TLB is made invalid. A is impossible.",
+   "Its blocks in the cache are cleared as well, so D is impossible.",
+   "B is true: the table is read before the fault and again when the instruction is repeated.",
+   "C is true: the access causes a page fault, and the instruction starts again."
+  ],
+  "concept": "On the disk means: in neither TLB nor cache.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A"
+    ],
+    "why": "The TLB must never point to a frame that holds something else now."
+   },
+   {
+    "answer": [
+     "D"
+    ],
+    "why": "The block would belong to a page that is not in memory."
+   }
+  ],
+  "blocks": [
+   "fig-access",
+   "trap-again"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The CPI is 1 when every access hits. 40% of the instructions touch data. 1% of the fetches and 5% of the data accesses miss, and a miss costs 50 cycles. What is the CPI, with one decimal place?",
+  "answer": 2.5,
+  "solution": [
+   "Fetches: $0.01 \\times 50 = 0.5$.",
+   "Data: $0.4 \\times 0.05 \\times 50 = 1$.",
+   "$1 + 0.5 + 1 = 2.5$."
+  ],
+  "concept": "How often times how long, for every reason.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "That counts data misses for every instruction."
+   },
+   {
+    "answer": 2,
+    "why": "That forgets the misses of the fetches."
+   }
+  ],
+  "blocks": [
+   "fig-cost"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-01-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A program needs 10 s: 4 s of work in the processor and 6 s of waiting for memory. A new processor has twice the clock rate, the memory stays as it is. How long does the program run now?",
+  "options": [
+   {
+    "l": "A",
+    "t": "5 s"
+   },
+   {
+    "l": "B",
+    "t": "7 s"
+   },
+   {
+    "l": "C",
+    "t": "8 s"
+   },
+   {
+    "l": "D",
+    "t": "10 s"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The work halves: 2 s.",
+   "The waiting is time in memory and stays: 6 s.",
+   "$2 + 6 = 8$ s."
+  ],
+  "concept": "Memory keeps its nanoseconds.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That halves the waiting too, as if memory were faster as well."
+   },
+   {
+    "answer": "B",
+    "why": "That halves the waiting instead of the work."
+   }
+  ],
+  "blocks": [
+   "fig-cost",
+   "trick-clock"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-01-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "“A device delivers 4 bytes every 2 µs. Each time the bus is busy for 100 ns. What share of its cycles does the processor lose at most?” Which part of the machine is this question about?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The TLB"
+   },
+   {
+    "l": "B",
+    "t": "The DMA controller"
+   },
+   {
+    "l": "C",
+    "t": "The pipeline registers"
+   },
+   {
+    "l": "D",
+    "t": "The ALU"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Words that arrive one by one and a bus that is taken for each of them: cycle stealing.",
+   "That is the DMA controller. The share is $100/2000 = 5\\%$."
+  ],
+  "concept": "Name the part before you calculate.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "No page is asked for; the bus is lost, not an address translated."
+   },
+   {
+    "answer": "C",
+    "why": "No instruction waits for another one here."
+   }
+  ],
+  "blocks": [
+   "fig-signs",
+   "trick-unit"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-01-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Virtual addresses have 36 bits, real addresses 30, and pages have 8 KB. A cache of 32 KB with 2 blocks in a set and blocks of 64 bytes is asked with the real address. How many bits has its tag?",
+  "answer": 16,
+  "solution": [
+   "The cache is asked with the real address: 30 bits.",
+   "A block has 64 bytes: 6 bits. Sets: $32\\text{ K}/(2 \\times 64) = 256$, so 8 bits.",
+   "$30 - 8 - 6 = 16$."
+  ],
+  "concept": "Cut the address that the cache is asked with.",
+  "common_wrong": [
+   {
+    "answer": 22,
+    "why": "That cuts the virtual address of 36 bits."
+   },
+   {
+    "answer": 15,
+    "why": "That forgets that a set holds 2 blocks."
+   }
+  ],
+  "blocks": [
+   "fig-signs"
+  ],
+  "source": "nexora"
+ }
+]
