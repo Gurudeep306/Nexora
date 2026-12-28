@@ -1,4 +1,5 @@
-/* Nexora Motion, computer: views of this topic (docs/gate/notes-pipeline/coa.md says who owns the file). */
+/* Nexora Motion, computer: the pictures of chapter 12 (the whole machine). The work is in ../whole/. */
 import type { Views } from '../../compiler/view.ts'
+import { views as run } from '../whole/run.ts'
 
-export const views: Views = {}
+export const views: Views = { ...run }
