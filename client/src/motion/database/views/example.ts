@@ -4,10 +4,26 @@
 */
 import { view, type Views } from '../../compiler/view.ts'
 import { table } from '../college.ts'
+import { rail } from '../railway.ts'
 import { db, type AnyPanel, type ErPanel, type FdsPanel, type KeysPanel, type LatticePanel, type Op, type PagesPanel, type PlanPanel, type Relation } from '../picture.ts'
 import { closure, fds, show } from '../rules/fd.ts'
 
 export const views: Views = {
+  /** Panel `relations` with the train bookings: who sits in train 29101 on 15 January? */
+  bookings: view({
+    make: () => {
+      const d = db('Who is on train 29101?')
+      const today = (r: Record<string, unknown>) => r.train_no === 29101 && r.day === '15 Jan'
+      const all = rail('booking', { cols: ['pnr', 'pid', 'train_no', 'day', 'status'], rows: (r) => Number(r.pnr) < 4106 })
+      const kept = rail('booking', { cols: ['pnr', 'pid', 'train_no', 'day', 'status'], rows: (r) => Number(r.pnr) < 4106 && today(r) })
+      const who = rail('passenger', { cols: ['pid', 'name', 'city'], rows: ['1', '2', '3'] })
+      const tones = Object.fromEntries(all.rows.map((r) => [r.id, kept.rows.some((k) => k.id === r.id) ? ('now' as const) : undefined]))
+      d.step('Two tables', 'A booking knows its passenger only by number.', [{ id: 'x', kind: 'relations', tables: [all, who] }])
+      d.step('Keep the train and the day', 'Two bookings pass both tests.', [{ id: 'x', kind: 'relations', tables: [{ ...all, rows: all.rows.map((r) => ({ ...r, tone: tones[r.id] })) }, who] }])
+      d.step('Follow the number', 'Each booking finds the one row with its pid.', [{ id: 'x', kind: 'relations', tables: [kept, who], arrows: kept.rows.map((r) => ({ id: r.id, from: `booking.${r.id}.pid`, to: `passenger.${r.cells[1]}`, tone: 'now' as const })) }])
+      return d.done()
+    },
+  }),
   /** Panel `relations`: a row meets its partner, and the pair becomes a new row. */
   join: view({
     make: () => {

@@ -25,8 +25,10 @@ interface Base {
 export type Value = string | number | null
 export interface Column {
   name: string
-  /** key: underlined. foreign: dotted underline. */
-  mark?: 'key' | 'foreign'
+  /** key: underlined, with a key. foreign: dotted underline, with an arrow. both: a part of the key that points elsewhere. */
+  mark?: 'key' | 'foreign' | 'both'
+  /** The type PostgreSQL gives it, in small letters under the name when there is room. */
+  type?: string
   tone?: Tone
 }
 export interface Row {
