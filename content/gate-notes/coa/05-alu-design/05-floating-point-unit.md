@@ -109,6 +109,8 @@ $138 - 129 = 9$.
 
 The smaller number is pushed out at the right. How much of it must the machine keep to round rightly?
 
+**Picture it:** you pour water from a jug into a cup that is full to the brim. You need not measure what runs over. You only look: a drop, half a cup, or more?
+
 :::machine{#fig-add spec="coa-05-fp-add" depth="quick"}
 :::
 
@@ -226,6 +228,8 @@ Where does the time of an addition go? Into the **carry**. So do not let it walk
 **Picture it:** cashiers add up a long list. Nobody carries. Each one writes “sum” and “to carry” on two slips. Only the last person makes one number out of two.
 
 ## A tree instead of rounds
+
+**Picture it:** a cup match with three players at each table, and two of them go on. All tables play at the same time. So even with sixty players only a few rounds are needed.
 
 :::machine{#fig-tree spec="coa-05-tree" depth="quick"}
 :::
