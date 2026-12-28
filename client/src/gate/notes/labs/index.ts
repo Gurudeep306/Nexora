@@ -56,6 +56,9 @@ export const LABS = {
   'key-way': lazy(() => import('@/motion/computer/beyond/today/KeyLab')),
   'machine-parts': lazy(() => import('@/motion/computer/beyond/today/MachineParts')),
   'machine-race': lazy(() => import('@/motion/computer/beyond/today/MachinesLab')),
+  'module-parts': lazy(() => import('@/motion/computer/beyond/photo/PhotoParts').then((m) => ({ default: m.ModuleParts }))),
+  'pull-a-drive': lazy(() => import('@/motion/computer/beyond/safe/DrivesLab')),
+  'whose-memory': lazy(() => import('@/motion/computer/beyond/cpu/WhoseMemory')),
   'laptop-zoom': lazy(() => import('@/motion/computer/beyond/zoom/ZoomExplorer')),
 } as const
 

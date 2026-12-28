@@ -30,3 +30,4 @@ export const ThreeSwitches = () => <PhotoParts photo={PHOTOS.switches} />
 export const CardParts = () => <PhotoParts photo={PHOTOS.card} />
 export const StackParts = () => <PhotoParts photo={PHOTOS.stack} />
 export const NandParts = () => <PhotoParts photo={PHOTOS.nand} />
+export const ModuleParts = () => <PhotoParts photo={PHOTOS.module} />

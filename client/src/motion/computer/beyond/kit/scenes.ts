@@ -77,5 +77,18 @@ export const SCENES = {
     { id: 'buffer', x: 0, z: 3.0, w: 9.6, d: 0.5, of: ['sram', 'npu'] },
     { id: 'control', x: 0, z: 3.58, w: 9.6, d: 0.44, of: ['logic', 'big'] },
   ], 'mem'),
+  /** Four drives in a case, each with four chips; their pictures pulled out are in bay-out.webp. */
+  bay: flat('bay', [10, 9], { at: [0.05, -0.7, 0], far: 16.2, turn: -6, tip: 57 }, times(4, (d): Field[] => [
+    { id: `d${d}`, x: (d - 1.5) * 2.34, z: -0.5, w: 2.1, d: 5.1, h: 0.62 },
+    ...times(4, (r): Field => ({ id: `d${d}r${r}`, x: (d - 1.5) * 2.34, z: -2.3 + r * 1.06, w: 1.42, d: 0.84, h: 0.6 })),
+  ]).flat(), 'safe'),
+  /** Two processors on one board, each with its own memory. */
+  sockets: flat('sockets', [10, 7.5], { at: [0, 0, 0], far: 15.8, turn: -8, tip: 56 }, [
+    { id: 'mem1', x: -3.95, z: 0, w: 1.75, d: 4.4, h: 0.95 },
+    { id: 'cpu1', x: -1.5, z: 0, w: 1.9, d: 2.3, h: 0.32 },
+    { id: 'link', x: 0, z: 0, w: 1.0, d: 0.9, h: 0.06 },
+    { id: 'cpu2', x: 1.5, z: 0, w: 1.9, d: 2.3, h: 0.32 },
+    { id: 'mem2', x: 3.95, z: 0, w: 1.75, d: 4.4, h: 0.95 },
+  ], 'safe'),
 } satisfies Record<string, Scene>
 export type SceneId = keyof typeof SCENES

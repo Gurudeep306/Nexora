@@ -1,0 +1,30 @@
+{
+  "kind": "computer",
+  "view": "modern/ports",
+  "title": "Instructions and data at the same door",
+  "wide": true,
+  "data": {
+    "code": [
+      {
+        "text": "load",
+        "data": true
+      },
+      {
+        "text": "add",
+        "data": false
+      },
+      {
+        "text": "store",
+        "data": true
+      },
+      {
+        "text": "load",
+        "data": true
+      },
+      {
+        "text": "add",
+        "data": false
+      }
+    ]
+  }
+}

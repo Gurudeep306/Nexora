@@ -131,7 +131,7 @@ Writing on flash is like writing in ink in a notebook: strike out, write it agai
 
 ## The next wall
 
-Hundreds of layers, and straight holes through all of them: who can build this, and how? The next chapter goes into the factory.
+The controller sees worn cells coming. But some faults come without warning: a bit in the main memory falls over, or a whole drive is dead one morning. How can numbers survive that?
 
 :::practice{id="nx-coa-16-03-q01" view="row" title="Why not write in place?" depth="quick"}
 :::

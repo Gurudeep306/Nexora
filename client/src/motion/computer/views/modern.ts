@@ -4,6 +4,7 @@ import type { Cell, Panel, Tone } from '../../network/picture.ts'
 import { access, fresh } from '../beyond/rules/memory.ts'
 import { PROGRAMS, slowFirst, type Op } from '../beyond/rules/programs.ts'
 import { chain, guesses, schedule } from '../beyond/rules/schedule.ts'
+import { classWork, ports, type Class } from '../beyond/rules/together.ts'
 import { computer } from '../picture.ts'
 
 type ProgramId = keyof typeof PROGRAMS
@@ -227,6 +228,40 @@ export const views: Views = {
       c.step('The first cycles', 'Each column is a cycle, each row a place where an instruction can start. An empty field is a chance that nobody used.', show(8))
       c.step('To the end', input.who === 'both' ? 'While one program waits for memory, the other one fills the gaps. To the outside this looks like two cores.' : 'The program waits for its loads again and again, and four places stand empty.', show(most), { result: `${code.length} instructions in ${cycles} cycles, ${share}% of the places used` })
       if (input.who === 'both') { const [x, y] = [run(a).cycles, run(b).cycles]; c.step('Was it worth it?', `One after the other: ${x} + ${y} = ${x + y} cycles. Together: ${cycles}. But A alone would have been done after ${x}, so each program by itself may be a little slower.`, show(most), { result: `${x + y} cycles become ${cycles}` }) }
+      return c.done()
+    },
+  }),
+
+  /** Flynn's four classes: how many instructions, on how many data. */
+  classes: view<Record<string, never>>({
+    controls: () => [{ kind: 'choice', key: 'kind', label: 'Class', options: [['SISD', 'SISD'], ['SIMD', 'SIMD'], ['MISD', 'MISD'], ['MIMD', 'MIMD']], value: 'SIMD' }],
+    make: (_, input) => {
+      const kind = input.kind as Class
+      const work = classWork(kind)
+      const units = Math.max(...work.map((w) => w.unit)) + 1
+      const beats = Math.max(...work.map((w) => w.beat)) + 1
+      const c = computer('Who works on what?')
+      const show = (upto: number): Panel[] => [{ id: 'l', kind: 'lanes', span: 8, unit: 'beat', ticks: [0, 2, 4, 6, 8], rows: Array.from({ length: units }, (_, u) => ({ id: `u${u}`, name: `Unit ${u + 1}` })), bars: work.filter((w) => w.beat < upto).map((w) => ({ id: `${w.unit}-${w.beat}`, row: `u${w.unit}`, from: w.beat, to: w.beat + 1, name: `${w.does} ${w.on}`, short: w.on, tone: w.beat === upto - 1 ? ('now' as const) : ('done' as const) })) }]
+      const first = { SISD: 'One unit, one instruction at a time, on one number at a time.', SIMD: 'One instruction for all units: add. But each unit adds to a number of its own.', MISD: 'Three programs, written by different people, get the same number a1. Then they compare what they found.', MIMD: 'Each unit has its own program and its own data. None waits for the others.' }[kind]
+      const then = { SISD: 'This is the processor of chapters 4 to 6.', SIMD: 'The rows of adders in a core work like this, and so does a warp of a graphics chip.', MISD: 'No faster, but safer: one wrong result is outvoted. Hardly any machine is built this way.', MIMD: 'Every chip with several cores, every server hall and every supercomputer.' }[kind]
+      c.step(kind === 'SISD' ? 'One after the other' : 'In the first beat', first, show(1))
+      c.step({ SISD: 'Single instruction, single data', SIMD: 'Single instruction, multiple data', MISD: 'Multiple instruction, single data', MIMD: 'Multiple instruction, multiple data' }[kind], then, show(beats), { result: kind === 'SISD' ? '8 numbers in 8 beats' : kind === 'SIMD' ? '8 numbers in 2 beats' : kind === 'MISD' ? 'The same 2 numbers, three times' : '4 different jobs at once' })
+      return c.done()
+    },
+  }),
+
+  /** One way into memory for instructions and data, or one for each. */
+  ports: view<{ code: { text: string; data: boolean }[] }>({
+    controls: () => [{ kind: 'choice', key: 'way', label: 'Ways to memory', options: [['one', 'one for all'], ['two', 'one for each']] }],
+    make: ({ code }, input) => {
+      const split = input.way === 'two'
+      const { jobs, cycles } = ports(code.map((q) => q.data), split)
+      const other = ports(code.map((q) => q.data), !split).cycles
+      const span = Math.max(cycles, other)
+      const c = computer(code.map((q, i) => `${i + 1} ${q.text}`).join('   '))
+      const show = (upto: number): Panel[] => [{ id: 'l', kind: 'lanes', span, unit: 'cycle', ticks: Array.from({ length: span + 1 }, (_, i) => i), rows: [{ id: 'code', name: 'Instructions' }, { id: 'data', name: 'Data' }], bars: jobs.filter((j) => j.from < upto).map((j) => ({ id: `${j.row}${j.what}`, row: j.row, from: j.from, to: j.from + 1, name: j.what, tone: j.from === upto - 1 ? ('now' as const) : ('done' as const) })) }]
+      c.step('The first two cycles', split ? 'Instruction 1 is fetched. In the next cycle its number is read, and instruction 2 is fetched at the same time.' : 'Instruction 1 is fetched. In the next cycle its number is read, so instruction 2 cannot be fetched.', show(2))
+      c.step('All of them', split ? 'Both ways are used in the same cycle, and nobody waits.' : 'Whenever a number is read or written, no instruction can come in.', show(cycles), { result: `${cycles} cycles, ${split ? `not ${other}` : `with two ways only ${other}`}` })
       return c.done()
     },
   }),

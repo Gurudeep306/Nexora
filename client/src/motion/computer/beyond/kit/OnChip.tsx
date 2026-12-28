@@ -20,6 +20,8 @@ function place(scene: Scene, p: Field, u = 0, v = 0): [number, number] {
   const s = seen(scene.cam, at)
   return [50 + (s.x / RATIO) * 50, 50 + s.y * 50]
 }
+/** A place of the scene in percent of its picture: x to the right, z towards the reader, h up. */
+export const spot = (scene: SceneId, x: number, z: number, h = 0) => place(SCENES[scene], { id: '', x, z, h, w: 0, d: 0 })
 const corners = (scene: Scene, id: string) => ([[-1, -1], [1, -1], [1, 1], [-1, 1]] as const).map(([u, v]) => place(scene, partOf(scene, id), u, v).join()).join(' ')
 /** Tokens on one part stand in rows that fit its shape. */
 function seats(scene: Scene, id: string, n: number): [number, number][] {

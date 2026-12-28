@@ -62,7 +62,7 @@ const LAB_TABS = { "gate-bench": ["bench", "challenge", "sets"], "kmap-solver": 
   "carry-wheels": [], "core-plane": [], "first-program": [], "laptop-zoom": [], "relay-parts": [], "three-switches": [],
   "core-wide": [], "core-window": [], "beat-the-predictor": [], "photo-lanes": [], "shared-line": [], "who-works": [],
   "one-triangle": [], "cup-stages": [], "gpu-pool": [], "warp-turns": [], "lanes-if": [], "shape-grid": [], "who-computes": [], "card-parts": [],
-  "open-rows": [], "line-walk": [], "one-read": [], "wear-out": [], "tower-parts": [], "nand-parts": [],
+  "open-rows": [], "line-walk": [], "one-read": [], "wear-out": [], "tower-parts": [], "nand-parts": [], "module-parts": [], "pull-a-drive": [], "whose-memory": [],
   "gate-shapes": [], "print-layers": [], "wafer-yield": [], "sand-parts": [], "euv-parts": [], "chiplet-parts": [],
   "app-blocks": [], "power-on": [], "key-way": [], "machine-parts": [], "machine-race": [], "whole-story": [] };
 const LABS = Object.keys(LAB_TABS);

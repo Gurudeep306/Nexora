@@ -29,12 +29,12 @@ It uses what chapters 1 and 2 teach (switch, gate, adder, latch, memory, clock, 
 | # | Folder | Views file | Lessons | The question it answers |
 |---|---|---|---|---|
 | 13 | `13-how-computers-evolved` | `evolution.ts` | 6 | How did we get from gears to a chip? |
-| 14 | `14-inside-todays-cpu` | `modern.ts` | 6 | Clocks stopped rising in 2005. Why are CPUs still getting faster? |
+| 14 | `14-inside-todays-cpu` | `modern.ts` | 7 | Clocks stopped rising in 2005. Why are CPUs still getting faster? |
 | 15 | `15-inside-a-gpu` | `gpu.ts` | 6 | Why does a computer need a second kind of processor? |
-| 16 | `16-memory-today` | `today.ts` | 3 | Why does a fast processor still wait? |
+| 16 | `16-memory-today` | `today.ts` | 4 | Why does a fast processor still wait? |
 | 17 | `17-how-a-chip-is-made` | `chipmaking.ts` | 3 | How do you build billions of switches? |
 | 18 | `18-todays-computer` | `today.ts` | 6 | What happens in my laptop, from the power button to the picture? |
-| | **Total** | | **30** | |
+| | **Total** | | **32** | |
 
 ## Lessons
 
@@ -61,6 +61,7 @@ It uses what chapters 1 and 2 teach (switch, gate, adder, latch, memory, clock, 
 | 4 | `vectors` | The same sum for millions of pixels, each with its own instruction. One instruction, many numbers | A photo made brighter pixel by pixel, then eight at a time | Width of the vector; data that does not fit |
 | 5 | `many-cores` | One core cannot be made faster cheaply. Two cores, and then they must agree about memory | One line in three caches, with its state (MESI) and the messages; two counters that share a line and slow each other down | Read and write from any core |
 | 6 | `big-and-small-cores` | A phone sleeps most of the day. Fast cores for work, small ones for waiting, two threads on one core | Tasks land on big and small cores while time and energy are counted | Give the tasks; compare all-big, all-small and mixed |
+| 7 | `many-kinds-of-parallel` | “Parallel” means very different machines. Three questions sort them: how many instructions, how many ways to memory, whose memory | Flynn's four classes; one way to memory or two; four pieces of data in the memories of two processors | Choose the class; move the pieces and see the time |
 
 ### Chapter 15: Inside a GPU
 
@@ -80,6 +81,7 @@ It uses what chapters 1 and 2 teach (switch, gate, adder, latch, memory, clock, 
 | 1 | `dram-today` | A capacitor leaks and a row opens slowly. Rows, banks, bursts, refresh; DDR, LPDDR, HBM | A read in a chip: row to the buffer, column out, row back | Two address patterns: the same row, or a new one each time |
 | 2 | `the-cost-of-moving` | Reading a number from DRAM costs 6,400 times the energy of adding it. So keep it near | Energy as areas, to scale: an addition beside a read of DRAM | Order two loops over a matrix and see the energy |
 | 3 | `flash-and-ssd` | Memory forgets without power. Charge in a trap, and blocks that must be erased whole | Pages written, moved and erased while the SSD keeps the same numbers outside | Overwrite one file again and again; wear with and without spreading |
+| 4 | `when-memory-fails` | Bits fall over and drives die without a warning. A few bits that depend on all others find the fault, and repair it | A letter with five check bits whose red checks spell the wrong place; what one small change costs in a RAID | Let bits fall over; pull drives out of a case and read the word that is worked out again by XOR |
 
 ### Chapter 17: How a chip is made
 
@@ -195,6 +197,15 @@ the shapes compare, not the numbers of one product; the lab says so.
 - A GPU "core" of a maker's data sheet is a lane, not a core in the sense of a CPU.
 - NVIDIA coined "GPU" for the consumer market in 1999; graphics processors existed before.
 
+### Kinds of parallel (14-07) and memory that fails (16-04)
+
+- Flynn's classes: 1966, extended 1972. MISD is rare; the usual example is the flight computers of the Space Shuttle, which vote. [Wikipedia](https://en.wikipedia.org/wiki/Flynn%27s_taxonomy)
+- Harvard: the Mark I read 24-bit instructions from punched tape and kept data in counters. The name “Harvard architecture” came decades later, with microcontrollers. AVR and PIC are Harvard, most large CPUs only in their split caches. [Wikipedia](https://en.wikipedia.org/wiki/Harvard_architecture)
+- Near and far memory, two sockets of Intel Cascade Lake: 80 ns and 138 ns. AMD EPYC Rome: about 110 ns near, 203 to 218 ns far. [Memory performance of Rome and Cascade Lake, 2022](https://arxiv.org/abs/2204.03290). The lab uses 80 and 140 and lets a memory hand out one piece after the other: a model.
+- Memory errors: more than 8% of modules had errors in a year, mostly from damaged parts, not from particles; 2.5 years of Google's servers. [DRAM Errors in the Wild, 2009](https://research.google/pubs/dram-errors-in-the-wild-a-large-scale-field-study/)
+- Drives: 341,263 hard drives, 1.24% fail in a year (first quarter of 2026), 1.39% over their whole life. [Backblaze, by Help Net Security](https://www.helpnetsecurity.com/2026/07/17/hard-drive-reliability-2026-4tb-20tb/)
+- RAID: Patterson, Gibson and Katz, 1988, levels 1 to 5; RAID 0 and 6 were named later. Hamming's code: 1950.
+
 ## The look: real things
 
 The owner (2026-12-28): "I want everything to look as real as possible", "it should not look cartoonish". So hardware is never drawn as boxes. It is modelled and
@@ -206,7 +217,7 @@ rendered with real light, and the reader works on the picture.
 - **Pictures:** `public/coa/` `zoom/`, `old/`, `gpu/` and `mem/`, `fab/` and `today/`. After a change of a model, delete its pictures and run
   `node --experimental-strip-types scripts/coa/stops.mjs /tmp/coa-stops.json`, then `python scripts/coa/parts/zoom.py public/coa/zoom rest light lift go turn`
   (only missing pictures are made; all of them take about two hours on four cores) or `python scripts/coa/parts/models_old.py public/coa/old relay`
-  (`models_gpu.py` and `models_mem.py` the same way, with `STOPS=/tmp/coa-stops.json` in front; `models_fab.py public/coa/fab` for chapter 17 and `models_machines.py public/coa/today` for chapter 18 without it).
+  (`models_gpu.py` and `models_mem.py` the same way, with `STOPS=/tmp/coa-stops.json` in front; `models_fab.py public/coa/fab` for chapter 17, `models_safe.py public/coa/safe` for 14-07 and 16-04, and `models_machines.py public/coa/today` for chapter 18 without it).
 - **On top of a picture:** `beyond/kit/OnChip.tsx` puts names, lights and moving tokens on the chip or on one core; their places come from the same camera as the picture.
   `beyond/kit/` also has the clock (`useSteps`) and the buttons (`Controls`) of every lab here. `beyond/photo/` shows one picture with points to tap.
 - `beyond/today/Laptop.tsx` is the rendered laptop with a live page on its screen and keys that can be pressed; `today/laptopGlass.ts` works out where they lie in the picture.
@@ -225,6 +236,7 @@ rendered with real light, and the reader works on the picture.
 | `photo-lanes` | 14-04 | `cpu/PhotoLanes.tsx` |
 | `shared-line` | 14-05 | `cpu/SharedLine.tsx` |
 | `who-works` | 14-06 | `cpu/WhoWorks.tsx` |
+| `whose-memory` | 14-07 | `cpu/WhoseMemory.tsx` |
 | `one-triangle`, `cup-stages` | 15-01 | `gpu/OneTriangle.tsx`, `gpu/CupLab.tsx` (WebGL, live) |
 | `gpu-pool`, `card-parts` | 15-02 | `gpu/PoolLab.tsx`, `photo/` |
 | `warp-turns`, `lanes-if` | 15-03, 15-04 | `gpu/WarpLab.tsx`, `gpu/IfLab.tsx` |
@@ -232,6 +244,7 @@ rendered with real light, and the reader works on the picture.
 | `open-rows`, `tower-parts` | 16-01 | `mem/RowsLab.tsx`, `photo/` |
 | `one-read`, `line-walk` | 16-02 | `mem/OneReadLab.tsx`, `mem/WalkLab.tsx` |
 | `nand-parts`, `wear-out` | 16-03 | `photo/`, `mem/WearLab.tsx` |
+| `module-parts`, `pull-a-drive` | 16-04 | `photo/`, `safe/DrivesLab.tsx` |
 | `gate-shapes` | 17-01 | `fab/GateLab.tsx` (WebGL 2: `fab/gatePicture.ts`) |
 | `sand-parts`, `print-layers`, `euv-parts` | 17-02 | `fab/` |
 | `wafer-yield`, `chiplet-parts` | 17-03 | `fab/` |

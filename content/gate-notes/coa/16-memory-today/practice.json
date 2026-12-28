@@ -445,5 +445,165 @@
    "terms"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-coa-16-04-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A byte is stored with one parity bit. Two of its bits fall over. What does the memory notice when it reads the byte?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Nothing, the number of 1s is even again"
+   },
+   {
+    "l": "B",
+    "t": "That two bits are wrong, but not which"
+   },
+   {
+    "l": "C",
+    "t": "Which two bits are wrong"
+   },
+   {
+    "l": "D",
+    "t": "That one bit is wrong, and it repairs the wrong one"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Each flip changes the count of 1s by one, up or down.",
+   "Two flips together change it by 2, 0 or −2, so it stays even."
+  ],
+  "concept": "One parity bit sees only odd numbers of faults.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "That needs overlapping checks and a count over all, as in SECDED."
+   }
+  ],
+  "blocks": [
+   "picture"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-16-04-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A byte is stored as in the figure, with check bits at 0, 1, 2, 4 and 8. When it is read, checks 1 and 8 and the count over all are red, checks 2 and 4 are not. At which **place** is the wrong bit?",
+  "answer": 9,
+  "solution": [
+   "The count over all is odd, so one bit is wrong.",
+   "The red checks add up: 1 + 8 = 9."
+  ],
+  "concept": "The red checks spell the place.",
+  "common_wrong": [
+   {
+    "answer": "2",
+    "why": "That is how many of the four checks are red."
+   }
+  ],
+  "blocks": [
+   "fig-checks"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-16-04-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "RAID 5 with four drives. In one row, drive 1 holds 1011, drive 2 holds P = 1100 and drive 4 holds 0110. Drive 3 is dead. What was on it, written as a **decimal** number?",
+  "answer": 1,
+  "solution": [
+   "1011 ⊕ 0110 = 1101.",
+   "1101 ⊕ 1100 = 0001, that is 1.",
+   "It makes no difference on which drive P lies."
+  ],
+  "concept": "The missing piece is the XOR of all the others.",
+  "common_wrong": [
+   {
+    "answer": "13",
+    "why": "That leaves P out."
+   }
+  ],
+  "blocks": [
+   "ex-xor"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-16-04-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Six drives of 4 TB each run as RAID 6. How many **TB** of data fit?",
+  "answer": 16,
+  "solution": [
+   "Two drives' worth of room goes to P and Q.",
+   "(6 − 2) × 4 = 16 TB."
+  ],
+  "concept": "RAID 6 gives up two drives.",
+  "common_wrong": [
+   {
+    "answer": "20",
+    "why": "That is RAID 5."
+   },
+   {
+    "answer": "24",
+    "why": "That is RAID 0."
+   }
+  ],
+  "blocks": [
+   "ex-room"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-16-04-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "RAID 0 with four drives is safer than one single drive"
+   },
+   {
+    "l": "B",
+    "t": "With RAID 5, changing one small piece takes four accesses to the drives"
+   },
+   {
+    "l": "C",
+    "t": "RAID 6 survives the loss of any two drives"
+   },
+   {
+    "l": "D",
+    "t": "With RAID 1 you no longer need a backup"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "A is false: if any of the four fails, everything is gone. That is about four times as likely.",
+   "B: read the old piece and the old P, write both new.",
+   "C: two different sums give two missing pieces.",
+   "D is false: a deleted file is deleted on both drives at once."
+  ],
+  "concept": "A RAID protects from dead drives, from nothing else.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "More drives, more that can fail."
+   },
+   {
+    "answer": "D",
+    "why": "It does not protect from mistakes, fire or thieves."
+   }
+  ],
+  "blocks": [
+   "world"
+  ],
+  "source": "nexora"
  }
 ]
