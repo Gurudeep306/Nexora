@@ -1,7 +1,8 @@
 /* Memory and the computer of today (docs/gate/coa/BEYOND.md, chapters 16 and 18). What the hardware does is in ../beyond/rules/storage.ts. */
 import { view, type Views } from '../../compiler/view.ts'
-import type { Panel } from '../../network/picture.ts'
+import type { Cell, Panel } from '../../network/picture.ts'
 import { left, serve } from '../beyond/rules/storage.ts'
+import { guard, inspect, isCheck, PLACES } from '../beyond/rules/safe.ts'
 import { computer } from '../picture.ts'
 
 export const views: Views = {
@@ -172,6 +173,57 @@ export const views: Views = {
       const end = Math.max(...hours)
       const show = (n: number): Panel[] => [{ id: 'p', kind: 'plot', x: { label: 'hours', min: 0, max: Math.ceil(end), ticks: [0, 5, 10, 15, 20, 25, 30] }, y: { label: 'Wh left', min: 0, max: 15, ticks: [0, 5, 10, 15] }, lines: uses.slice(0, n).map((u, i) => ({ id: `u${i}`, name: u.name, tone: i === n - 1 ? ('now' as const) : ('done' as const), points: [[0, wh], [hours[i], 0]] as [number, number][] })) }]
       uses.forEach((u, i) => c.step(`${u.name}: ${u.watt} W`, `${wh} / ${u.watt} = ${hours[i].toFixed(1)} hours. ${i ? 'More power, less time.' : 'Little is used each second, so the line falls slowly.'}`, show(i + 1), i === uses.length - 1 ? { result: 'Hours = energy / power' } : undefined))
+      return c.done()
+    },
+  }),
+
+  /** A byte with five check bits, and none, one or two of its bits wrong. */
+  checks: view<{ letter: string }>({
+    controls: () => [{ kind: 'choice', key: 'wrong', label: 'Bits that fall over', options: [['0', 'no fault'], ['1', 'one wrong bit'], ['2', 'two wrong bits']], value: '1' }, { kind: 'number', key: 'place', label: 'Place', min: 0, max: PLACES - 1, value: 6 }],
+    make: ({ letter }, input) => {
+      const wrong = Number(input.wrong)
+      const first = Number(input.place)
+      const flips = [first, (first + 5) % PLACES].slice(0, wrong)
+      const stored = guard(letter.charCodeAt(0))
+      const read = stored.map((b, p) => (flips.includes(p) ? 1 - b : b))
+      const found = inspect(read)
+      const row = (id: string, w: number[], tone: (p: number) => Cell['tone']): Cell[] => w.map((b, p) => ({ id: `${id}${p}`, v: String(b), tone: tone(p) }))
+      const c = computer(`The letter ${letter}, with five bits more`)
+      const show = (n: number): Panel[] => [{ id: 'w', kind: 'bits', heads: stored.map((_, p) => String(p)), rows: [
+        { id: 'out', name: 'Written', cells: row('out', stored, (p) => (isCheck(p) ? 'seen' : undefined)) },
+        ...(n > 1 ? [{ id: 'in', name: 'Read', cells: row('in', read, (p) => (flips.includes(p) ? 'bad' : undefined)) }] : []),
+        ...(n > 2 ? [0, 1, 2, 4, 8].map((k) => {
+          const mine = (p: number) => (k ? (p & k) > 0 : true)
+          const odd = read.reduce((s, b, p) => (mine(p) ? s ^ b : s), 0) === 1
+          return { id: `k${k}`, name: k ? `Check ${k}` : 'All', cells: read.map((b, p): Cell => ({ id: `k${k}-${p}`, v: mine(p) ? String(b) : '', tone: !mine(p) ? 'gone' : odd ? 'bad' : 'done' })) }
+        }) : []),
+      ] }]
+      c.step('Written with care', 'The eight bits of the letter stand at the plain places. At 0, 1, 2, 4 and 8 stand check bits, chosen so that each check below counts an even number of 1s.', show(1))
+      c.step('Read again later', wrong === 0 ? 'Nothing happened in between. But the memory does not know that yet.' : `${wrong === 1 ? 'One bit has' : 'Two bits have'} fallen over. The memory does not know that yet.`, show(2))
+      const odds = [1, 2, 4, 8].filter((k) => found.spelled & k)
+      c.step('Every check counts again', 'Pale: an even number of 1s, as it was written. Red: odd, so something is wrong in this row.', show(3))
+      c.step(found.verdict === 'good' ? 'All is even' : found.verdict === 'repaired' ? 'The red checks spell the place' : 'Something is wrong, but where?',
+        found.verdict === 'good' ? 'The number is handed on. This takes hardly any time.' : found.verdict === 'repaired' ? `${odds.length > 1 ? `${odds.join(' + ')} = ${found.spelled}` : found.spelled ? `Only check ${found.spelled}` : 'Only the count over all'}: the bit at place ${found.spelled} is wrong. A bit can only be 0 or 1, so it is turned round.` : 'Some checks are red, but the count over all is even. So it was not one bit, it was two. The computer stops rather than going on with a wrong number.',
+        show(3), { result: found.verdict === 'good' ? 'Good' : found.verdict === 'repaired' ? `Repaired: ${String.fromCharCode(found.byte!)} again` : 'Noticed, not repaired' })
+      return c.done()
+    },
+  }),
+
+  /** What it costs to change one small piece. */
+  change: view<Record<string, never>>({
+    controls: () => [{ kind: 'choice', key: 'level', label: 'RAID', options: [['0', 'RAID 0'], ['1', 'RAID 1'], ['5', 'RAID 5'], ['6', 'RAID 6']], value: '5' }],
+    make: (_, input) => {
+      const level = input.level as '0' | '1' | '5' | '6'
+      const holds = { 0: ['this piece'], 1: ['this piece', 'its copy'], 5: ['this piece', 'P'], 6: ['this piece', 'P', 'Q'] }[level]
+      const reads = level === '5' || level === '6'
+      const c = computer('One letter is changed')
+      const show = (n: number): Panel[] => [{ id: 'l', kind: 'lanes', span: 2, unit: '', ticks: [], rows: Array.from({ length: 4 }, (_, d) => ({ id: `d${d}`, name: `Drive ${d + 1}` })), bars: holds.flatMap((what, d) => [
+        ...(reads ? [{ id: `r${d}`, row: `d${d}`, from: 0, to: 0.96, name: `read old ${what.replace('this ', '')}`, short: 'read', tone: n === 1 ? ('now' as const) : ('seen' as const) }] : []),
+        ...(n > 1 || !reads ? [{ id: `w${d}`, row: `d${d}`, from: reads ? 1 : 0, to: reads ? 1.96 : 0.96, name: `write new ${what.replace('this ', '').replace('its ', '')}`, short: 'write', tone: 'done' as const }] : []),
+      ]) }]
+      const count = holds.length * (reads ? 2 : 1)
+      if (reads) c.step('First the old ones are read', `The other data need not be touched. Old and new piece together tell which bits of ${level === '5' ? 'the sum' : 'the two sums'} must turn round.`, show(1))
+      c.step(reads ? 'Then the new ones are written' : level === '0' ? 'It is written, once' : 'It is written, twice', reads ? `The piece and ${level === '5' ? 'P' : 'P and Q'} are written at the same time. A power cut in this moment is the danger: then the sum no longer fits.` : level === '0' ? 'Nothing else has to know about it.' : 'Both twins write at the same time, so it takes no longer.', show(2), { result: `${count} ${count === 1 ? 'access' : 'accesses'} to the drives for one small change` })
       return c.done()
     },
   }),

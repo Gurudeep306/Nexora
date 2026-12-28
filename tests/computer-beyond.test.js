@@ -427,3 +427,51 @@ test("today's computer: the page lies on the screen of the rendered laptop, and 
     middles.slice(i + 1).forEach(([u, v]) => assert.ok(Math.hypot(x - u, y - v) > 20, LETTERS[i]));
   });
 });
+
+test('memory that fails: every single flip of every byte is repaired, and every pair of flips is noticed', async () => {
+  const { PLACES, guard, inspect } = await load('safe');
+  for (let byte = 0; byte < 256; byte++) {
+    const word = guard(byte);
+    assert.deepEqual([inspect(word).verdict, inspect(word).byte], ['good', byte]);
+    for (let a = 0; a < PLACES; a++) {
+      const one = word.map((b, p) => (p === a ? 1 - b : b));
+      const found = inspect(one);
+      assert.deepEqual([found.verdict, found.byte, found.spelled], ['repaired', byte, a]);
+      for (let c = a + 1; c < PLACES; c++) assert.equal(inspect(one.map((b, p) => (p === c ? 1 - b : b))).verdict, 'noticed');
+    }
+  }
+});
+
+test('four drives as one: whatever is pulled out, the word is read right or not at all, exactly as each level promises', async () => {
+  const { WORD, fullBay, insert, pull, readWord, room } = await load('safe');
+  assert.deepEqual([0, 1, 5, 6].map(room), [16, 8, 12, 8]);
+  for (const level of [0, 1, 5, 6]) for (let set = 0; set < 16; set++) {
+    const out = [0, 1, 2, 3].filter((d) => (set >> d) & 1);
+    let bay = fullBay();
+    for (const d of out) bay = pull(level, bay, d);
+    const word = readWord(level, bay);
+    word.forEach((w, i) => assert.ok(w.byte === null || w.byte === WORD.charCodeAt(i), `RAID ${level}, ${out}`));
+    const safe = level === 0 ? !out.length : level === 1 ? !(out.includes(0) && out.includes(1)) && !(out.includes(2) && out.includes(3)) : out.length <= level - 4;
+    assert.equal(word.every((w) => w.byte !== null), safe, `RAID ${level} without ${out}`);
+    for (const d of out) bay = insert(level, bay, d);
+    // Filled again from the others, the drives are as good as new; what was lost stays lost.
+    if (safe) assert.deepEqual(bay, fullBay());
+    else assert.ok(readWord(level, bay).some((w) => w.byte === null));
+  }
+});
+
+test('kinds of parallel: the best places for four pieces, and one way to memory against two', async () => {
+  const { FAR, NEAR, classWork, needs, ports, ready } = await load('together');
+  const all = Array.from({ length: 16 }, (_, k) => [0, 1, 2, 3].map((i) => (k >> i) & 1));
+  const home = [0, 1, 2, 3].map(needs);
+  assert.ok(all.every((h) => ready(h) >= ready(home)));
+  assert.equal(ready([0, 0, 0, 0]), 2 * NEAR + 2 * FAR);
+  for (const uses of all.map((h) => h.map(Boolean))) {
+    // With one way in, no two uses share a cycle; with two, no two uses of the same way do.
+    const [one, two] = [ports(uses, false), ports(uses, true)];
+    assert.equal(new Set(one.jobs.map((j) => j.from)).size, one.jobs.length);
+    assert.equal(one.cycles, uses.length + uses.filter(Boolean).length);
+    assert.equal(two.cycles, uses.length + (uses.at(-1) ? 1 : 0));
+  }
+  assert.deepEqual(['SISD', 'SIMD', 'MIMD', 'MISD'].map((k) => new Set(classWork(k).filter((w) => w.beat === 0).map((w) => w.on)).size), [1, 4, 4, 1]);
+});

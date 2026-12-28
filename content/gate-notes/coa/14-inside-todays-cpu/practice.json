@@ -1002,5 +1002,175 @@
    "fig-threads"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-07-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "One instruction multiplies 16 pairs of numbers at the same time. Which class of Flynn is this?",
+  "options": [
+   {
+    "l": "A",
+    "t": "SISD"
+   },
+   {
+    "l": "B",
+    "t": "SIMD"
+   },
+   {
+    "l": "C",
+    "t": "MISD"
+   },
+   {
+    "l": "D",
+    "t": "MIMD"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "There is one instruction for all: single instruction.",
+   "It works on 16 pairs: multiple data."
+  ],
+  "concept": "Count the instructions first, then the data.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "That would need 16 units with an instruction each."
+   }
+  ],
+  "blocks": [
+   "fig-classes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-07-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A machine has **one** way to memory. An instruction is fetched in one cycle, and if it needs data, they are read in the next cycle. Nothing can be fetched in that cycle. The program is: load, load, add, add. After how many cycles have all instructions been fetched and all data been read?",
+  "answer": 6,
+  "solution": [
+   "Four fetches and two reads of data: six uses of the one way.",
+   "Cycles: fetch 1, data 1, fetch 2, data 2, fetch 3, fetch 4."
+  ],
+  "concept": "With one way in, all uses add up.",
+  "common_wrong": [
+   {
+    "answer": "4",
+    "why": "That is with separate ways for instructions and data."
+   }
+  ],
+  "blocks": [
+   "fig-ports"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-07-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A server has two processors with a memory each. A near piece takes 90 ns, a far one 150 ns. Each processor needs three pieces, and each memory hands out one after the other. How many **ns** sooner is all done if every piece lies at its own processor, compared with all six in memory 1?",
+  "answer": 450,
+  "solution": [
+   "All in memory 1: 3 × 90 + 3 × 150 = 720 ns.",
+   "Each at home: both memories work at once, 3 × 90 = 270 ns.",
+   "720 − 270 = 450 ns."
+  ],
+  "concept": "Near is faster, and two memories do more than one.",
+  "common_wrong": [
+   {
+    "answer": "180",
+    "why": "That counts only the shorter way, 3 × 60 ns, and forgets that both memories work at once."
+   }
+  ],
+  "blocks": [
+   "picture"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-07-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A program runs on 100 computers that are joined by a network and have no common memory. Computer 5 needs a number that computer 8 has worked out. What must happen?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Computer 5 reads the address of the variable"
+   },
+   {
+    "l": "B",
+    "t": "Computer 8 sends it in a message, and computer 5 receives it"
+   },
+   {
+    "l": "C",
+    "t": "The caches agree by themselves"
+   },
+   {
+    "l": "D",
+    "t": "The number is in the memory of both anyway"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "An address of computer 5 means a place in its own memory only.",
+   "So the program must say it: send here, receive there."
+  ],
+  "concept": "Without shared memory, everything that is needed must travel as a message.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Caches agree only among the cores of one computer."
+   }
+  ],
+  "blocks": [
+   "terms"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-14-07-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A laptop can be MIMD and SIMD at the same time"
+   },
+   {
+    "l": "B",
+    "t": "A split level 1 cache lets a core fetch an instruction and read a number in the same cycle"
+   },
+   {
+    "l": "C",
+    "t": "In a NUMA machine a processor cannot read the memory of the other one"
+   },
+   {
+    "l": "D",
+    "t": "MISD machines are the most common kind of parallel computer"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "A: several cores, and rows of adders in each.",
+   "B: that is the Harvard idea, just behind one common memory.",
+   "C is false: it can, but it takes longer.",
+   "D is false: hardly any exist."
+  ],
+  "concept": "Three questions, and each machine has an answer to all.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Non-uniform means other times, not no access."
+   }
+  ],
+  "blocks": [
+   "why"
+  ],
+  "source": "nexora"
  }
 ]

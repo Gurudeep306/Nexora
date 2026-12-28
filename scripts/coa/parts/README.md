@@ -15,6 +15,7 @@ python3 -m venv /tmp/bl && /tmp/bl/bin/pip install bpy pillow       # Blender as
 | `models_memory.py` | Pictures that carry marks and moving layers for chapters 8 and 10: opened disk, platters, washing machines, letterboxes, bookshelves, record player, baggage belt |
 | `memory.py` | Renders those into `public/coa/memory/`, seen straight from above, so that a photo panel can draw on them |
 | `models_machines.py` | Chapter 18: an opened watch, phone and server, and the aisle of a supercomputer |
+| `models_safe.py` | 14-07 and 16-04: a case with four drives (all in, all out), a board with two processors, a memory module with nine chips |
 | `models_gpu.py`, `models_mem.py` | Chapters 15 and 16: graphics card, its chip and one group of lanes; memory bank, stacked memory, flash chip and its cells |
 | `render.py` | Which part is shown how. Three-quarter from above, light from the upper left, clear background with a soft shadow |
 | `bench.py` | A drawing of a figure as a circuit board, straight from above (made for all figures by `../boards.mjs`) |

@@ -116,11 +116,9 @@ At most 2 cycles more.
 - **Shared rooms are not private:** Two threads in one core share its caches, so one can learn something about the other from the time. Some systems switch the second thread off.
 :::
 
-## Where we stand now
+## The next wall
 
-One chip now has wide cores that overtake and guess, rows of adders, several of each kind, and small ones for the night. A CPU is built to finish **one line of work** as soon as possible.
-
-But a screen has two million pixels, and they want to be drawn 60 times a second. None of them is in a hurry. They only want to be done **all together**. For this you would build something quite different.
+Overtaking, rows of adders, several cores, two kinds of them, two threads in one: that is a lot of ways to do things at the same time. They were found one by one. Is there an order in them, and what comes when one chip is not enough?
 
 :::practice{id="nx-coa-14-06-q01" view="row" title="Why two kinds?" depth="quick"}
 :::
@@ -137,5 +135,5 @@ But a screen has two million pixels, and they want to be drawn 60 times a second
 - Large cores finish soon, small ones finish cheaply. Energy = power × time.
 - Work that somebody waits for goes to the large cores, the rest to the small ones.
 - With hyper-threading two threads share one core and fill each other's gaps. That gives more, but not twice as much.
-- A CPU hurries through a few lines of work. The next chapter is about a processor that does the opposite.
+- All of these are ways to work in parallel. The next lesson puts them in order.
 :::

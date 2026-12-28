@@ -2,7 +2,7 @@
 export interface PhotoPart { name: string; says: string; x: number; y: number; /** On which side of the point the name stands. */ side?: 'left' | 'right' | 'top' | 'bottom'; /** How far the light reaches, in percent of the width. */ r?: number }
 export interface Photo { title: string; src: string; size: [number, number]; alt: string; says: string; parts: PhotoPart[] }
 
-export const PHOTOS: Record<'relay' | 'switches' | 'card' | 'stack' | 'nand', Photo> = {
+export const PHOTOS: Record<'relay' | 'switches' | 'card' | 'stack' | 'nand' | 'module', Photo> = {
   relay: {
     title: 'A relay with its cover off', src: '/coa/old/relay.webp', size: [1440, 1080],
     alt: 'A telephone relay: a copper coil on an iron core, a small iron plate at its end, and brass springs with silver points above it.',
@@ -60,6 +60,16 @@ export const PHOTOS: Record<'relay' | 'switches' | 'card' | 'stack' | 'nand', Ph
       { name: 'Trap', x: 47.3, y: 66, r: 7, side: 'right', says: 'Yellow: a thin skin in which electrons get stuck. Each place where it passes a plate is one cell. The thin blue skin beside it is the wall they are pushed through.' },
       { name: 'Bit line', x: 52, y: 10, r: 9, side: 'right', says: 'Carries the answer of a pillar away. In a real chip there is a dense field of such lines.' },
       { name: 'Stairs', x: 93, y: 47, r: 12, side: 'left', says: 'Each plate sticks out a little farther than the one above, so that a wire can stand on it. That is the only way to reach every level from the top.' },
+    ],
+  },
+  module: {
+    title: 'A memory module of a server', src: '/coa/safe/module.webp', size: [1440, 1080],
+    alt: 'A narrow green board with nine black chips in a row and a line of gold contacts along its lower edge.',
+    says: 'Count the chips. A module for a normal PC has eight in this row.',
+    parts: [
+      { name: 'Eight chips', x: 40, y: 50, r: 22, side: 'top', says: 'Each gives 8 bits at a time, together the 64 bits of a word.' },
+      { name: 'The ninth', x: 84, y: 42, r: 9, side: 'bottom', says: 'Eight more bits for each word: the check bits. It looks like the others, and costs as much as they do. That is why ECC memory is dearer.' },
+      { name: 'Contacts', x: 45, y: 64, r: 14, side: 'bottom', says: 'Seventy-two of them carry data instead of 64. The check itself is done by the processor when the word arrives.' },
     ],
   },
 }
