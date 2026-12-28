@@ -4256,7 +4256,8 @@
       "pitfalls": [
         "Forgetting the final access to the record's own block gives 3."
       ],
-      "verification": "Two index levels cover only $205 \\times 204 = 41820 < 10^6$ records, so 3 index levels are necessary, and $205^2 \\times 204 \\approx 8.6\\times10^6 \\ge 10^6$ shows 3 suffice."
+      "verification": "Two index levels cover only $205 \\times 204 = 41820 < 10^6$ records, so 3 index levels are necessary, and $205^2 \\times 204 \\approx 8.6\\times10^6 \\ge 10^6$ shows 3 suffice.",
+      "shortcut": "Capacities: $(4096 + 12)/20 = 205$ children, $(4096 - 8)/20 = 204$ pairs. Multiply: 204, then 41 820, then more than 8 million. The third value reaches a million: 3 levels. One more for the record: **4**.\n\n- **Works when:** “minimum”, so all nodes are full.\n- **Fails when:** you stop at the index. The record has its own block. The question does not say that nodes are full: “minimum” is the hint."
     },
     "cse-2020-cs-55": {
       "approach": "Start with cwnd = 1 MSS = 2 KB. Slow start doubles cwnd every RTT (6 ms) until it reaches ssthresh = 32 KB; after that congestion avoidance adds 1 MSS per RTT. Count RTTs up to 60 ms.",

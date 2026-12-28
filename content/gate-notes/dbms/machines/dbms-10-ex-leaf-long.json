@@ -2,7 +2,7 @@
   "kind": "database",
   "view": "index/node",
   "title": "A key of 26 bytes",
-  "hint": "Make the key shorter and longer.",
+  "hint": "Make the key shorter.",
   "data": {
     "form": "leaf",
     "block": 1024,

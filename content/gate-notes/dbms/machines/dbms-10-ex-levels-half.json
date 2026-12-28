@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "view": "index/pack",
+  "title": "A million keys, half full",
+  "data": {
+    "fixed": true,
+    "how": "half",
+    "records": 1000000,
+    "leaf": 255,
+    "fan": 256
+  }
+}

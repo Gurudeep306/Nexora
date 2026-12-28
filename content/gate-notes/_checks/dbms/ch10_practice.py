@@ -1,7 +1,7 @@
 """The answers of chapter 10's own practice questions, worked out from the words of each question."""
 import math
 
-from _lib_btree import Tree, btree_order, build, drawn, inner_order, leaf_order
+from _lib_btree import Tree, btree_order, build, drawn, inner_order, leaf_order, tower
 from _lib_storage import lay, worst_halvings
 from _practice import all_answered, answer, choices, near
 
@@ -98,5 +98,20 @@ answer(P + "05-q05", "A")
 answer(P + "05-q06", Tree(9, leaf=63).least([[]]))
 t = Tree(6, leaf=4)
 answer(P + "05-q07", choices(A=2 >= t.least([[], []]), B=1 >= t.least([[], []]), C=2 >= t.least([[]]), D=1 >= t.least([[]])))
+
+# ── bplus-search ────────────────────────────────────────────────────────────
+answer(P + "06-q01", len(tower(2_000_000, 100, 100)) + 1)
+answer(P + "06-q02", {200: "C", 2: "B", 200**3: "D"}[(200**3 * 50) // (200**2 * 50)])
+t = build(range(400), 5, leaf=4)
+i = drawn(t)
+assert len(i[-1]) - sum(len(n) for level in i[:-1] for n in level) == 1
+answer(P + "06-q03", 149 + 1)
+row, seen = [list(range(s, s + 20)) for s in range(0, 400, 20)], 0
+for leaf in row[3:]:
+    seen += 1
+    if leaf[-1] > 60 + 89:
+        break
+answer(P + "06-q04", 4 + seen - 1)
+answer(P + "06-q05", choices(A=False, B=True, C=True, D=True))
 
 all_answered(P)

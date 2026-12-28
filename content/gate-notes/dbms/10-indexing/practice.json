@@ -1145,5 +1145,190 @@
       "trick-children-first"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-06-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A B⁺ tree indexes 2 000 000 records. An inner node has at most 100 children and a leaf at most 100 pairs. Nothing is in memory. What is the smallest number of block accesses to fetch one record by its key?",
+    "answer": 5,
+    "solution": [
+      "Three levels reach $100^3 = 1\\,000\\,000$ keys: too few.",
+      "Four levels reach $100^4$: enough.",
+      "4 nodes and the block of the record: 5."
+    ],
+    "concept": "Multiply until it is enough, then add the record.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "This counts the nodes only. The record itself is in the table."
+      },
+      {
+        "answer": 3,
+        "why": "Three levels reach only one million keys."
+      }
+    ],
+    "blocks": [
+      "rule-levels",
+      "trick-multiply-up"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-06-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A full B⁺ tree with 3 levels has 200 children in each inner node. Each inner node stays the same, but the tree gets one level more, again full. How does the number of keys change?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It grows by 200."
+      },
+      {
+        "l": "B",
+        "t": "It doubles."
+      },
+      {
+        "l": "C",
+        "t": "It grows to 200 times as many."
+      },
+      {
+        "l": "D",
+        "t": "It grows to $200^3$ times as many."
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Each leaf becomes a node with 200 leaves below it.",
+      "So there are 200 times as many leaves, and 200 times as many keys."
+    ],
+    "concept": "One level more multiplies by the fan-out.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The levels multiply. They do not add."
+      },
+      {
+        "answer": "D",
+        "why": "This is the number of leaves of a tree with four levels, not the change."
+      }
+    ],
+    "blocks": [
+      "rule-levels"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-06-q03",
+    "type": "NAT",
+    "marks": 1,
+    "text": "The inner nodes of a B⁺ tree hold 149 keys in all. How many leaves has the tree?",
+    "answer": 150,
+    "solution": [
+      "Signposts are one less than the leaves.",
+      "$149 + 1 = 150$."
+    ],
+    "concept": "One signpost stands between two neighbours.",
+    "common_wrong": [
+      {
+        "answer": 148,
+        "why": "The leaves are one more, not one less."
+      },
+      {
+        "answer": 149,
+        "why": "The first leaf has no signpost of its own."
+      }
+    ],
+    "blocks": [
+      "rule-signs",
+      "trick-fences"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-06-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A B⁺ tree has 4 levels. A range query finds 90 keys. They begin with the first key of a leaf, and every leaf holds exactly 20 keys. How many nodes of the tree are read?",
+    "answer": 8,
+    "solution": [
+      "$90 / 20 = 4.5$: the hits stand in 5 leaves.",
+      "The fifth leaf also holds larger keys, so the scan stops there.",
+      "$4 + 4 = 8$."
+    ],
+    "concept": "Levels plus links.",
+    "common_wrong": [
+      {
+        "answer": 9,
+        "why": "This counts the first leaf twice."
+      },
+      {
+        "answer": 5,
+        "why": "The way down to the first leaf is missing."
+      }
+    ],
+    "blocks": [
+      "rule-range",
+      "trick-levels-plus-links"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-06-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Nothing is in memory. Which searches read the same number of nodes for **every** key they may be asked for?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Keys that are in a B-tree"
+      },
+      {
+        "l": "B",
+        "t": "Keys that are not in a B-tree"
+      },
+      {
+        "l": "C",
+        "t": "Keys that are in a B⁺ tree"
+      },
+      {
+        "l": "D",
+        "t": "Keys that are not in a B⁺ tree"
+      }
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "In a B-tree a key may stand on any level, so A varies.",
+      "A missing key is only certain in a leaf: B and D are constant.",
+      "In a B⁺ tree every record pointer is in a leaf: C is constant."
+    ],
+    "concept": "Only a hit in a B-tree can come early.",
+    "common_wrong": [
+      {
+        "answer": [
+          "C",
+          "D"
+        ],
+        "why": "A missing key in a B-tree also needs all levels, and all its leaves are on one level."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "A key in the root of a B-tree is found with one node."
+      }
+    ],
+    "blocks": [
+      "rule-same",
+      "trick-where-records"
+    ],
+    "source": "nexora"
   }
 ]

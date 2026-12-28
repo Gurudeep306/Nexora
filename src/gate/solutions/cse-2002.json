@@ -4302,7 +4302,8 @@
       "pitfalls": [
         "Treating a match against a B+-tree routing key in an internal node as a successful search — the data is only at the leaf."
       ],
-      "verification": "B-tree of height 3 with key k at root: 1 node read; key in a leaf: 3 reads. Missing key: always 3. B+-tree: always 3."
+      "verification": "B-tree of height 3 with key k at root: 1 node read; key in a leaf: 3 reads. Missing key: always 3. B+-tree: always 3.",
+      "shortcut": "Ask where the record pointers are. B-tree: on all levels, so a hit varies. All other searches end in a leaf, and all leaves are on one level. X1 is Variable, X2, X3 and X4 are Constant.\n\n- **Works when:** time means nodes that are read.\n- **Fails when:** you take a signpost in a B⁺ tree for a hit. The search still goes down to the leaf."
     },
     "cse-2002-b-65-b-i": {
       "approach": "$V$ is the composition $R\\circ R$: for each tuple $(a,b)$, pair it with every tuple whose $A$ equals $b$ and output $(a, \\text{that tuple's } B)$.",

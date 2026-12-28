@@ -3,7 +3,7 @@ import json
 import math
 
 from _figs10 import BLOCK, ENTRY, FIGS, KEYS12, MIXED, RECORD, ROWS, STUDENTS
-from _lib_btree import Tree, btree_order, build, drawn, inner_order, leaf_order, sound
+from _lib_btree import Tree, btree_order, build, drawn, inner_order, leaf_order, sound, tower
 from _lib_storage import lay, worst_halvings
 
 FIGS.check()
@@ -118,3 +118,9 @@ keys = [k for n in drawn(full)[-1] for k in n]
 f = FIGS["bp-chain"]
 assert [k for k in keys if f["from"] <= k <= f["to"]] == [15, 20, 25, 30, 40] and keys == sorted(keys)
 assert -(-256 // 2) == 128 and -(-255 // 2) == 128
+
+# ── bplus-search ────────────────────────────────────────────────────────────
+assert tower(10**6, 255, 256) == [3922, 16, 1] and 256 * 255 == 65_280 and 256**3 * 255 > 4 * 10**9
+assert tower(20_000, 255, 256) == [79, 1]
+assert all(35 not in n for n in drawn(full)[-1]) and FIGS["bp-miss"]["find"] == 35
+assert -(-1000 // 255) == 4 and 1000 % 255 != 0

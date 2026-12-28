@@ -3179,7 +3179,8 @@
         "value": "$O(\\log_d n)$",
         "matchesKey": true
       },
-      "verification": "Bases $d$ and $d+1$ differ only by a constant factor for $d\\ge2$."
+      "verification": "Bases $d$ and $d+1$ differ only by a constant factor for $d\\ge2$.",
+      "shortcut": "One node on each level, and each level has at least about $d$ times as many nodes as the one above. So $n$ leaves need about $\\log_d n$ levels: $O(\\log_d n)$.\n\n- **Works when:** the order of growth is asked. $d$, $d + 1$ or $2d$ as the base changes only a constant factor.\n- **Fails when:** an exact number of nodes is asked. Then count the levels."
     },
     "cse-1994-b-37-c": {
       "approach": "Proof without words: going from a $k\\times k$ square to a $(k+1)\\times(k+1)$ square adds an L-shaped border of $2k+1$ dots, so stacking borders $k=0,\\dots,n-1$ builds an $n\\times n$ square.",

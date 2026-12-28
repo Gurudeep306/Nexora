@@ -5,7 +5,7 @@ import math
 import random
 
 from _figs10 import COURSES, FIGS, KEYS12, MIXED, ROWS, TEACHERS
-from _lib_btree import Tree, btree_order, build, drawn, inner_order, leaf_order, sound
+from _lib_btree import Tree, btree_order, build, drawn, inner_order, leaf_order, sound, tower
 from _lib_storage import lay, worst_halvings
 from _tricks import finish, proves
 from dbmslib import BANK, key
@@ -372,6 +372,122 @@ def half_full():
     born = build(range(1, 7), 6, leaf=5)
     assert drawn(born)[0] == [[4]]
     key("cse-2024-1-cs-11", "A"), key("cse-2010-cs-18", {1: "A", 2: "B", 3: "C", 4: "D"}[min(five.least([[], []]), five.least([[]]))])
+
+
+# ─────────────────────────────────────────────────────────── 6  bplus-search
+def deepest(keys, leaf, kids):
+    """Levels of the thinnest tree with so many keys: 2 children at the root, `kids` below, `leaf` pairs in a leaf."""
+    h, least = 1, 1
+    while True:
+        least = 2 * kids ** (h - 1) * leaf
+        if least > keys:
+            return h
+        h += 1
+
+
+def groups(leaves, kids):
+    """The most inner nodes over some leaves, found by trying every number of nodes on every level (at least `kids` below each, 2 below the root)."""
+    best, row = 0, {leaves: 0}
+    while row:
+        new = {}
+        for n, sofar in row.items():
+            if n <= 2 * kids - 2:  # the root's most children are 2·kids − 1 or more in every case used here
+                best = max(best, sofar + 1)
+            for m in range(2, n // kids + 1):
+                new[m] = max(new.get(m, 0), sofar + m)
+        row = new
+    return best
+
+
+@proves("trick-multiply-up", "ex-levels-two", "ex-levels-half", "ex-levels-inner", "cse-2020-cs-54", "cse-1997-b-64-b", "cse-1997-b-64-c", "cse-1994-b-37-b")
+def heights():
+    """Multiplying up gives as many levels as dealing out the keys; the thinnest trees; the exam's sizes."""
+    for _ in range(300):
+        q, p, n = rnd.randint(2, 60), rnd.randint(3, 60), rnd.randint(1, 10**6)
+        assert next(h for h in range(1, 40) if q * p ** (h - 1) >= n) == len(tower(n, q, p))
+    assert len(tower(50_000, 255, 256)) == 2 and tower(50_000, 255, 256)[0] == 197 and len(tower(10**6, 255, 256)) == 3
+    assert 2 * 128 * 128 == 32_768 and 2 * 128**3 == 4_194_304 and deepest(10**6, 128, 128) == 3
+    assert groups(30, 3) == 14
+    p, q = inner_order(4096, 12, 8), leaf_order(4096, 12, 8, 8)
+    assert (p, q, p * q) == (205, 204, 41_820) and p * p * q > 8 * 10**6
+    key("cse-2020-cs-54", len(tower(10**6, q, p)) + 1)
+    assert groups(52, 5) == 13
+    key("cse-1997-b-64-b", 13)
+    for d in (1, 2, 4):
+        leaves = 2
+        for h in range(1, 5):
+            assert leaves == 2 * (d + 1) ** (h - 1)
+            leaves *= d + 1
+    assert "2(d+1)^{h-1}" in str(BANK["cse-1997-b-64-c"]["answer"]) and "log_d n" in str(BANK["cse-1994-b-37-b"]["answer"])
+
+
+@proves("trick-fences", "ex-signs-six", "ex-signs-split", "ex-signs-pointers", "cse-1997-b-64-a")
+def fences():
+    """Signposts and leaves, counted in random trees of many orders, after inserts and after deletes."""
+    for _ in range(200):
+        order, leaf = rnd.randint(3, 7), rnd.randint(2, 6)
+        keys = rnd.sample(range(300), 70)
+        t = build(keys, order, leaf=leaf)
+        for k in keys[:rnd.randint(0, 50)]:
+            t.drop(k)
+        d = drawn(t)
+        above, inner = sum(len(n) for level in d[:-1] for n in level), sum(map(len, d[:-1]))
+        assert above == len(d[-1]) - 1 and sum(len(n) + 1 for level in d[:-1] for n in level) == inner + len(d[-1]) - (1 if inner else 1)
+    assert drawn(build(range(1, 8), 4, leaf=3)) == [[[3, 5]], [[1, 2], [3, 4], [5, 6, 7]]]
+    d = drawn(build(range(1, 9), 3, leaf=2))
+    assert len(d[-1]) == 4 and [len(level) for level in d] == [1, 2, 4] and sum(len(n) for level in d[:-1] for n in level) == 3
+    assert 40 + 13 - 1 == 39 + 13 == 52
+    assert "l-1" in str(BANK["cse-1997-b-64-a"]["answer"])
+
+
+def scan(levels, lo, hi, open_end=False):
+    """Nodes of a range query on a drawn tree: the levels above, and every leaf that is looked at."""
+    leaves, n = levels[-1], len(levels) - 1
+    first = max((i for i, x in enumerate(leaves) if x[0] <= lo), default=0)
+    hits = []
+    for x in leaves[first:]:
+        n += 1
+        hits += [k for k in x if lo <= k and (k < hi if open_end else k <= hi)]
+        if x[-1] >= hi:
+            break
+    return n, hits
+
+
+@proves("trick-levels-plus-links", "ex-range-one", "ex-range-low", "ex-range-rows", "cse-2015-2-cs-6")
+def ranges():
+    """The scan is walked leaf by leaf."""
+    t = Tree(4, leaf=3)
+    t.root = FIGS["ex-range-low"]["start"]
+    assert scan(drawn(t), 46, 52) == (3, [50]) and scan(drawn(t), 5, 28) == (5, [5, 10, 15, 20, 25])
+    assert 500 // 20 + 1 == 26 and max(len({(s + i) // 20 for i in range(500)}) for s in range(20)) == 26
+    exam = [[[9]], [[5], [13, 17]], [[1, 3], [5, 7], [9, 11], [13, 15], [17]]]
+    key("cse-2015-2-cs-6", scan(exam, 7, 15, True)[0])
+    assert scan([*exam[:2], [[1, 3], [5, 7], [9, 11], [13], [17]]], 7, 15, True)[0] == 6
+
+
+@proves("trick-where-records", "ex-same-miss", "ex-same-mean", "ex-same-ghost", "cse-2002-b-65-a")
+def constant():
+    """Nodes read for every key and for every gap, in both trees."""
+    def reads(t, k):
+        node, n = t.root, 1
+        while len(node) > 1 and not (t.type == "b" and k in node[0]):
+            node, n = node[t.child(node[0], k) + 1], n + 1
+        return n, k in node[0]
+    keys = range(10, 410, 10)
+    costs = {}
+    for kind in ("b", "b+"):
+        t = build(keys, 4, type=kind)
+        costs[kind, "hit"] = {reads(t, k)[0] for k in keys}
+        costs[kind, "miss"] = {reads(t, k + 5)[0] for k in keys}
+        assert all(reads(t, k) [1] and not reads(t, k + 5)[1] for k in keys)
+    assert [len(c) > 1 for c in costs.values()] == [True, False, False, False]
+    small = build(range(10, 80, 10), 4, type="b")
+    assert reads(small, 35) == (len(drawn(small)), False)
+    assert round((1 * 1 + 2 * 2 + 4 * 3) / 7, 2) == 2.43
+    ghost = Tree(4, leaf=3)
+    ghost.root = FIGS["ex-same-ghost"]["start"]
+    assert sound(ghost) and reads(ghost, 30) == (2, False)
+    assert all(f"X{i} = {w}" in str(BANK["cse-2002-b-65-a"]["answer"]) for i, w in ((1, "Variable"), (2, "Constant"), (3, "Constant"), (4, "Constant")))
 
 
 finish("10-indexing")
