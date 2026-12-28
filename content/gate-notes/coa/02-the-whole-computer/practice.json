@@ -1,5 +1,208 @@
 [
  {
+  "id": "nx-coa-02-01-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "One instruction has ended and the next one has not begun. Which of these parts hold something that is still needed?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The registers"
+   },
+   {
+    "l": "B",
+    "t": "The ALU"
+   },
+   {
+    "l": "C",
+    "t": "PC"
+   },
+   {
+    "l": "D",
+    "t": "The memory"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "Registers hold the results so far, memory holds program and data, and PC holds the address of the next instruction.",
+   "The ALU is made of gates. Its last result has already gone into a register, and it keeps nothing."
+  ],
+  "concept": "Who keeps, and who only calculates?",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The ALU forgets as soon as its inputs change."
+   }
+  ],
+  "blocks": [
+   "fig-grow",
+   "trick-four"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-01-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A processor has 20 address wires. Each address means a box of 16 bits. How many **KB** of memory can it use at most?",
+  "answer": 2048,
+  "solution": [
+   "$2^{20}$ boxes of 2 bytes are $2^{21}$ bytes.",
+   "$2^{21} \\div 2^{10} = 2^{11} = 2048$ KB."
+  ],
+  "concept": "Boxes times bytes in a box.",
+  "common_wrong": [
+   {
+    "answer": 1024,
+    "why": "That would be right for boxes of one byte."
+   },
+   {
+    "answer": 16384,
+    "why": "That is the number in Kbit. Divide by 8."
+   }
+  ],
+  "blocks": [
+   "ex-bus"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In an N16 the wire “read/write” is stuck at “read”, so a STORE changes nothing in memory. Box 6 holds 3. What does this program show?\n\n```text\nLI    R1, 8\nSTORE R1, 6\nLOAD  R2, 6\nADD   R3, R1, R2\nOUT   R3\nHALT\n```",
+  "answer": 11,
+  "solution": [
+   "LI puts 8 into R1. The STORE is not heard, so box 6 still holds 3.",
+   "LOAD brings 3 into R2.",
+   "$8 + 3 = 11$."
+  ],
+  "concept": "Only the STORE is lost. Everything else works.",
+  "common_wrong": [
+   {
+    "answer": 16,
+    "why": "That is the answer of a machine that works: 8 + 8."
+   },
+   {
+    "answer": 6,
+    "why": "R1 is not in memory. It keeps its 8."
+   }
+  ],
+  "blocks": [
+   "ex-stuck"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-01-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "An N16 instruction is cut like this: 4 bits operation code, 3 bits for the register, 9 bits for the number. LI has the operation code 7. Which decimal number is the word of LI R1, 10?",
+  "answer": 29194,
+  "solution": [
+   "0111 001 000001010",
+   "$7 \\cdot 4096 = 28672$, $1 \\cdot 512 = 512$, and 10.",
+   "$28672 + 512 + 10 = 29194$."
+  ],
+  "concept": "Every field counts with the worth of its last bit: 4096, 512 and 1.",
+  "common_wrong": [
+   {
+    "answer": 7110,
+    "why": "The digits were written one after the other. But the fields are cut in binary."
+   },
+   {
+    "answer": 28682,
+    "why": "The register field was forgotten: R1 adds 512."
+   }
+  ],
+  "blocks": [
+   "fig-word",
+   "ex-order"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In N16 the word 4681 means ADD R1, R1, R1. What does this program show? The number in front of each line is its address.\n\n```text\n0  LOAD  R1, 6\n1  STORE R1, 3\n2  LI    R1, 5\n3  HALT\n4  OUT   R1\n5  HALT\n6  4681\n```",
+  "answer": 10,
+  "solution": [
+   "LOAD brings 4681 into R1, and STORE writes it into box 3. The HALT there is gone.",
+   "LI makes R1 = 5. Then PC reaches box 3 and finds ADD R1, R1, R1: R1 = 10.",
+   "OUT shows 10."
+  ],
+  "concept": "Write down what stands in box 3 when PC gets there.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "Box 3 no longer holds HALT, but ADD. It runs before the OUT."
+   },
+   {
+    "answer": 9362,
+    "why": "LI has replaced the 4681 in R1 by 5."
+   }
+  ],
+  "blocks": [
+   "fig-change",
+   "trick-who"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-01-q06",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these are true of a computer with one memory for program and data?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A compiler can write a program into memory as data"
+   },
+   {
+    "l": "B",
+    "t": "Each word has a bit that marks it as an instruction"
+   },
+   {
+    "l": "C",
+    "t": "Words that were meant as data can never be carried out"
+   },
+   {
+    "l": "D",
+    "t": "Instruction and data cannot both be fetched over the same bus at the same moment"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "The same bus brings instructions and data, one after the other.",
+   "Nothing in a word says what it is; only the fetch decides.",
+   "So PC can also run into data, and a program can write another program as data."
+  ],
+  "concept": "Is there anything in the word itself that would tell?",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "No bit of the word is a mark. If one were, numbers would have one bit less."
+   },
+   {
+    "answer": "C",
+    "why": "If PC gets there, they are fetched and obeyed like any other word."
+   }
+  ],
+  "blocks": [
+   "trick-who",
+   "ex-forgot"
+  ],
+  "source": "nexora"
+ },
+ {
   "id": "nx-coa-02-02-q01",
   "type": "NAT",
   "marks": 1,

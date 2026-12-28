@@ -3,6 +3,7 @@
   one instruction a step. What happens is worked out by ../rules/n16.ts.
 */
 import { view, type Input, type Views } from '../../compiler/view.ts'
+import { grow, who, word } from '../cpu/meet.ts'
 import { NARROW, ROWS, SHOWN, WIDE } from '../boards/computer.ts'
 import { computer, type BoardPanel, type Drawing, type MemoryPanel, type NetLesson, type Token, type Tone } from '../picture.ts'
 import type { Panel } from '../../network/picture.ts'
@@ -272,6 +273,12 @@ function countTrips(d: Trips, src: string): NetLesson {
 }
 
 export const views: Views = {
+  /** The computer grows part by part, each because something was missing. */
+  grow,
+  /** A task: which part does each job? */
+  who,
+  /** One word as a number, with a sign, and as an instruction. */
+  word,
   /** One instruction of a program, move by move; the reader chooses which, or writes a program. */
   cycle: view<Data>({
     controls: (d) => [programs(d), { kind: 'number', key: 'n', label: 'Watch instruction', min: 1, max: 12, value: d.watch ?? 1 }],

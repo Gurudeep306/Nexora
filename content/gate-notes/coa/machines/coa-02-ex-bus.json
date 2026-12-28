@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "logic/size",
+ "title": "16 address wires, 8 data wires",
+ "hint": "Which of the two buses decides about the number of boxes?",
+ "data": {
+  "n": 16,
+  "w": 8
+ }
+}
