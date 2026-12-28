@@ -2165,11 +2165,11 @@
     1756,
     344
    ],
-   "lessons": 38,
-   "pyqs": 79,
-   "written": 7,
+   "lessons": 56,
+   "pyqs": 131,
+   "written": 9,
    "size": {
-    "w": 1348,
+    "w": 2170,
     "h": 350
    },
    "links": [
@@ -2179,15 +2179,27 @@
     ],
     [
      "02-er-model",
+     "03-relational-model"
+    ],
+    [
+     "03-relational-model",
      "07-functional-dependencies"
     ],
     [
-     "02-er-model",
+     "07-functional-dependencies",
+     "08-normal-forms"
+    ],
+    [
+     "08-normal-forms",
      "09-storage"
     ],
     [
-     "02-er-model",
+     "08-normal-forms",
      "11-query-processing"
+    ],
+    [
+     "08-normal-forms",
+     "z3"
     ],
     [
      "11-query-processing",
@@ -2306,64 +2318,58 @@
      ]
     },
     {
-     "id": "11-query-processing",
-     "title": "Query processing",
+     "id": "03-relational-model",
+     "title": "The relational model",
      "written": true,
      "lessons": [
       {
-       "id": "life-of-a-query",
-       "title": "The life of a query",
-       "href": "/courses/dbms/life-of-a-query",
-       "minutes": 26
-      },
-      {
-       "id": "estimating-sizes",
-       "title": "Estimating sizes",
-       "href": "/courses/dbms/estimating-sizes",
-       "minutes": 34,
-       "pyq": [
-        "db/ra"
-       ],
-       "pyqs": 2
-      },
-      {
-       "id": "external-sorting",
-       "title": "External merge sort",
-       "href": "/courses/dbms/external-sorting",
-       "minutes": 28
-      },
-      {
-       "id": "nested-loop-joins",
-       "title": "Nested loop joins",
-       "href": "/courses/dbms/nested-loop-joins",
-       "minutes": 40,
-       "pyq": [
-        "db/ra",
-        "db/indexing"
-       ],
-       "pyqs": 4
-      },
-      {
-       "id": "sort-hash-joins",
-       "title": "Sort-merge and hash join",
-       "href": "/courses/dbms/sort-hash-joins",
-       "minutes": 35
-      },
-      {
-       "id": "optimisation",
-       "title": "Better plans: rewriting the tree",
-       "href": "/courses/dbms/optimisation",
-       "minutes": 40,
+       "id": "relations",
+       "title": "Relations, rows and NULL",
+       "href": "/courses/dbms/relations",
+       "minutes": 28,
        "pyq": [
         "db/ra"
        ],
        "pyqs": 1
+      },
+      {
+       "id": "keys",
+       "title": "Keys: how to name a row",
+       "href": "/courses/dbms/keys",
+       "minutes": 28,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 3
+      },
+      {
+       "id": "foreign-keys",
+       "title": "Foreign keys and integrity",
+       "href": "/courses/dbms/foreign-keys",
+       "minutes": 34,
+       "pyq": [
+        "db/er",
+        "db/ra",
+        "db/sql"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "referential-actions",
+       "title": "Referential actions: cascade and set null",
+       "href": "/courses/dbms/referential-actions",
+       "minutes": 26,
+       "pyq": [
+        "db/ra",
+        "db/sql"
+       ],
+       "pyqs": 3
       }
      ],
-     "zone": 2,
+     "zone": 1,
      "at": [
       674,
-      65
+      175
      ]
     },
     {
@@ -2438,10 +2444,209 @@
        "pyqs": 1
       }
      ],
+     "zone": 1,
+     "at": [
+      948,
+      175
+     ]
+    },
+    {
+     "id": "08-normal-forms",
+     "title": "Normal forms",
+     "written": true,
+     "lessons": [
+      {
+       "id": "first-second-form",
+       "title": "First and second normal form",
+       "href": "/courses/dbms/first-second-form",
+       "minutes": 32,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 7
+      },
+      {
+       "id": "third-form",
+       "title": "Third normal form",
+       "href": "/courses/dbms/third-form",
+       "minutes": 30,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "bcnf",
+       "title": "Boyce-Codd normal form",
+       "href": "/courses/dbms/bcnf",
+       "minutes": 28,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "highest-form",
+       "title": "The highest normal form of a table",
+       "href": "/courses/dbms/highest-form",
+       "minutes": 30,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 7
+      },
+      {
+       "id": "lossless-join",
+       "title": "Lossless decomposition",
+       "href": "/courses/dbms/lossless-join",
+       "minutes": 32,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "dependency-preservation",
+       "title": "Dependency preservation",
+       "href": "/courses/dbms/dependency-preservation",
+       "minutes": 28,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "decomposition",
+       "title": "Decomposing into 3NF and BCNF",
+       "href": "/courses/dbms/decomposition",
+       "minutes": 32,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 6
+      },
+      {
+       "id": "multivalued",
+       "title": "Multivalued dependencies, 4NF and 5NF",
+       "href": "/courses/dbms/multivalued",
+       "minutes": 30,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "design-in-practice",
+       "title": "Design in practice, and when to stop",
+       "href": "/courses/dbms/design-in-practice",
+       "minutes": 28,
+       "pyq": [
+        "db/normalization"
+       ]
+      }
+     ],
+     "zone": 1,
+     "at": [
+      1222,
+      175
+     ]
+    },
+    {
+     "id": "11-query-processing",
+     "title": "Query processing",
+     "written": true,
+     "lessons": [
+      {
+       "id": "life-of-a-query",
+       "title": "The life of a query",
+       "href": "/courses/dbms/life-of-a-query",
+       "minutes": 26
+      },
+      {
+       "id": "estimating-sizes",
+       "title": "Estimating sizes",
+       "href": "/courses/dbms/estimating-sizes",
+       "minutes": 34,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "external-sorting",
+       "title": "External merge sort",
+       "href": "/courses/dbms/external-sorting",
+       "minutes": 28
+      },
+      {
+       "id": "nested-loop-joins",
+       "title": "Nested loop joins",
+       "href": "/courses/dbms/nested-loop-joins",
+       "minutes": 40,
+       "pyq": [
+        "db/ra",
+        "db/indexing"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "sort-hash-joins",
+       "title": "Sort-merge and hash join",
+       "href": "/courses/dbms/sort-hash-joins",
+       "minutes": 35
+      },
+      {
+       "id": "optimisation",
+       "title": "Better plans: rewriting the tree",
+       "href": "/courses/dbms/optimisation",
+       "minutes": 40,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 1
+      }
+     ],
+     "zone": 2,
+     "at": [
+      1496,
+      175
+     ]
+    },
+    {
+     "id": "z3",
+     "title": "Design theory",
+     "written": false,
+     "lessons": [
+      {
+       "id": "functional-dependencies",
+       "title": "Functional deps",
+       "href": "/courses/dbms/skill/functional-dependencies"
+      },
+      {
+       "id": "candidate-keys",
+       "title": "Finding keys",
+       "href": "/courses/dbms/skill/candidate-keys"
+      },
+      {
+       "id": "normalization",
+       "title": "Normalisation",
+       "href": "/courses/dbms/skill/normalization"
+      },
+      {
+       "id": "normal-forms",
+       "title": "Normal forms",
+       "href": "/courses/dbms/skill/normal-forms"
+      },
+      {
+       "id": "decomposition",
+       "title": "Decomposition",
+       "href": "/courses/dbms/skill/decomposition"
+      }
+     ],
      "zone": 3,
      "at": [
-      674,
-      285
+      1496,
+      65
      ]
     },
     {
@@ -2518,8 +2723,8 @@
      ],
      "zone": 4,
      "at": [
-      948,
-      65
+      1770,
+      175
      ]
     },
     {
@@ -2568,8 +2773,8 @@
      ],
      "zone": 4,
      "at": [
-      1222,
-      65
+      2044,
+      175
      ]
     },
     {
@@ -2612,8 +2817,8 @@
      ],
      "zone": 5,
      "at": [
-      674,
-      175
+      1496,
+      285
      ]
     }
    ]
