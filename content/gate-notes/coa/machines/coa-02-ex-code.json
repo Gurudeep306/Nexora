@@ -1,0 +1,167 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "From key 16 to a letter",
+ "hint": "Would the same steps lead to a small m if you start at 97?",
+ "data": {
+  "steps": [
+   {
+    "title": "Key 16 is pressed",
+    "why": "Which letter is that? The list of keys begins with 4 for A and goes on through the alphabet.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "what",
+       "number"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "key",
+         "16"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "A is key",
+         "4"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "",
+         ""
+        ]
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "",
+         ""
+        ]
+       },
+       {
+        "id": "r4",
+        "cells": [
+         "",
+         ""
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "12 steps after A",
+    "why": "16 − 4 = 12. Count on from A: B is 1 step, C is 2, and M is 12.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "what",
+       "number"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "key",
+         "16"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "A is key",
+         "4"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "steps after A",
+         "12"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "",
+         ""
+        ]
+       },
+       {
+        "id": "r4",
+        "cells": [
+         "",
+         ""
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The same 12 steps in the list of letters",
+    "why": "A large A is 65 there, and the letters follow in the same order.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "what",
+       "number"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "key",
+         "16"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "A is key",
+         "4"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "steps after A",
+         "12"
+        ]
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "A as a letter",
+         "65"
+        ]
+       },
+       {
+        "id": "r4",
+        "cells": [
+         "the letter",
+         "77"
+        ],
+        "tone": "now"
+       }
+      ]
+     }
+    ],
+    "result": "65 + 12 = 77, that is M"
+   }
+  ]
+ }
+}

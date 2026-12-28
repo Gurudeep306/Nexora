@@ -2368,7 +2368,8 @@
       "pitfalls": [
         "Applying the 30%/10% changes to t instead of to the floating-point time 2t."
       ],
-      "verification": "D1 trades +0.3t on 80% of ops for −0.6t on 20%: net +0.24t − 0.12t = +0.12t; D2: −0.4t·0.8 + 0.2t·0.2 = −0.32t + 0.04t = −0.28t. Matches 1.32t and 0.92t."
+      "verification": "D1 trades +0.3t on 80% of ops for −0.6t on 20%: net +0.24t − 0.12t = +0.12t; D2: −0.4t·0.8 + 0.2t·0.2 = −0.32t + 0.04t = −0.28t. Matches 1.32t and 0.92t.",
+      "shortcut": "Set $t = 1$ and take 100 operations. D: $80 + 40 = 120$. D1: $104 + 28 = 132$. D2: $48 + 44 = 92$. The smallest is the fastest: D2, D, D1.\n\n- **Works when:** percentages of operations are given: weight them by the cycles.\n- **Fails when:** percentages of the **time** are given. Then the 20 % must not be multiplied by 2 again."
     },
     "it-2007-cs-37": {
       "approach": "Block b goes to cache slot b mod 8. Only the last block mapped to each slot remains, so find, for each slot, the last request that maps to it.",

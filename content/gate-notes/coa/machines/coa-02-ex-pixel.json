@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "cpu/pixel",
+ "title": "The place of a dot",
+ "hint": "Move the dot to the next row. By how much does the address grow?",
+ "data": {
+  "w": 8,
+  "h": 5,
+  "x": 3,
+  "y": 2
+ }
+}

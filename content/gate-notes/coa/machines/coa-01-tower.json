@@ -1,0 +1,385 @@
+{
+ "kind": "computer",
+ "view": "story/board",
+ "title": "From a switch to a computer",
+ "wide": true,
+ "rest": "last",
+ "hint": "Each box is built from the one before it, and from nothing else.",
+ "data": {
+  "wide": {
+   "cols": 60.4,
+   "rows": 11.8,
+   "parts": [
+    {
+     "id": "s",
+     "shape": "box",
+     "name": "A switch",
+     "at": [
+      0.0,
+      0,
+      18,
+      4.6
+     ],
+     "hue": "io"
+    },
+    {
+     "id": "g",
+     "shape": "box",
+     "name": "A gate",
+     "at": [
+      21.2,
+      0,
+      18,
+      4.6
+     ],
+     "hue": "io"
+    },
+    {
+     "id": "d",
+     "shape": "box",
+     "name": "An adder",
+     "at": [
+      42.4,
+      0,
+      18,
+      4.6
+     ],
+     "hue": "alu"
+    },
+    {
+     "id": "r",
+     "shape": "box",
+     "name": "A register",
+     "at": [
+      0.0,
+      7,
+      18,
+      4.6
+     ],
+     "hue": "register"
+    },
+    {
+     "id": "m",
+     "shape": "box",
+     "name": "A memory",
+     "at": [
+      21.2,
+      7,
+      18,
+      4.6
+     ],
+     "hue": "memory"
+    },
+    {
+     "id": "c",
+     "shape": "box",
+     "name": "A computer",
+     "at": [
+      42.4,
+      7,
+      18,
+      4.6
+     ],
+     "hue": "control"
+    }
+   ],
+   "wires": [
+    {
+     "id": "w0",
+     "pts": [
+      [
+       18.0,
+       2.3
+      ],
+      [
+       21.2,
+       2.3
+      ]
+     ],
+     "arrow": "end"
+    },
+    {
+     "id": "w1",
+     "pts": [
+      [
+       39.2,
+       2.3
+      ],
+      [
+       42.4,
+       2.3
+      ]
+     ],
+     "arrow": "end"
+    },
+    {
+     "id": "w2",
+     "pts": [
+      [
+       51.4,
+       4.6
+      ],
+      [
+       51.4,
+       5.8
+      ],
+      [
+       9,
+       5.8
+      ],
+      [
+       9,
+       7
+      ]
+     ],
+     "arrow": "end"
+    },
+    {
+     "id": "w3",
+     "pts": [
+      [
+       18.0,
+       9.3
+      ],
+      [
+       21.2,
+       9.3
+      ]
+     ],
+     "arrow": "end"
+    },
+    {
+     "id": "w4",
+     "pts": [
+      [
+       39.2,
+       9.3
+      ],
+      [
+       42.4,
+       9.3
+      ]
+     ],
+     "arrow": "end"
+    }
+   ]
+  },
+  "narrow": {
+   "cols": 32,
+   "rows": 37,
+   "parts": [
+    {
+     "id": "s",
+     "shape": "box",
+     "name": "A switch",
+     "at": [
+      5,
+      0.0,
+      22,
+      4.6
+     ],
+     "hue": "io"
+    },
+    {
+     "id": "g",
+     "shape": "box",
+     "name": "A gate",
+     "at": [
+      5,
+      6.4,
+      22,
+      4.6
+     ],
+     "hue": "io"
+    },
+    {
+     "id": "d",
+     "shape": "box",
+     "name": "An adder",
+     "at": [
+      5,
+      12.8,
+      22,
+      4.6
+     ],
+     "hue": "alu"
+    },
+    {
+     "id": "r",
+     "shape": "box",
+     "name": "A register",
+     "at": [
+      5,
+      19.200000000000003,
+      22,
+      4.6
+     ],
+     "hue": "register"
+    },
+    {
+     "id": "m",
+     "shape": "box",
+     "name": "A memory",
+     "at": [
+      5,
+      25.6,
+      22,
+      4.6
+     ],
+     "hue": "memory"
+    },
+    {
+     "id": "c",
+     "shape": "box",
+     "name": "A computer",
+     "at": [
+      5,
+      32.0,
+      22,
+      4.6
+     ],
+     "hue": "control"
+    }
+   ],
+   "wires": [
+    {
+     "id": "w0",
+     "pts": [
+      [
+       16,
+       4.6
+      ],
+      [
+       16,
+       6.4
+      ]
+     ],
+     "arrow": "end"
+    },
+    {
+     "id": "w1",
+     "pts": [
+      [
+       16,
+       11.0
+      ],
+      [
+       16,
+       12.8
+      ]
+     ],
+     "arrow": "end"
+    },
+    {
+     "id": "w2",
+     "pts": [
+      [
+       16,
+       17.4
+      ],
+      [
+       16,
+       19.200000000000003
+      ]
+     ],
+     "arrow": "end"
+    },
+    {
+     "id": "w3",
+     "pts": [
+      [
+       16,
+       23.800000000000004
+      ],
+      [
+       16,
+       25.6
+      ]
+     ],
+     "arrow": "end"
+    },
+    {
+     "id": "w4",
+     "pts": [
+      [
+       16,
+       30.200000000000003
+      ],
+      [
+       16,
+       32.0
+      ]
+     ],
+     "arrow": "end"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "title": "One part, used again and again",
+    "why": "Everything in a computer is made of one part: a switch that another wire works. This lesson is about that part.",
+    "values": {
+     "s": "transistor"
+    },
+    "tones": {
+     "s": "now"
+    }
+   },
+   {
+    "title": "Switches make gates",
+    "why": "A few switches together answer a small question: are both inputs 1? Such a group is a gate.",
+    "values": {
+     "g": "4 of them"
+    },
+    "tones": {
+     "g": "now",
+     "w0": "seen"
+    }
+   },
+   {
+    "title": "Gates make an adder",
+    "why": "A few gates add two bits as you do on paper, with a carry. A row of them adds whole numbers.",
+    "values": {
+     "d": "gates that add"
+    },
+    "tones": {
+     "d": "now",
+     "w1": "seen"
+    }
+   },
+   {
+    "title": "Gates can also remember",
+    "why": "Lead the output of a gate back to its input, and a bit stays there. A row of such cells is a register.",
+    "values": {
+     "r": "gates that remember"
+    },
+    "tones": {
+     "r": "now",
+     "w2": "seen"
+    }
+   },
+   {
+    "title": "Many registers make a memory",
+    "why": "Give every register a number, and a circuit that opens the one you ask for. That is memory.",
+    "values": {
+     "m": "numbered registers"
+    },
+    "tones": {
+     "m": "now",
+     "w3": "seen"
+    }
+   },
+   {
+    "title": "Put together, they compute",
+    "why": "A memory with a program, an adder, a few registers and a clock: chapter 2 is about this machine, and every later chapter improves one part of it.",
+    "values": {
+     "c": "all of it, on a clock"
+    },
+    "tones": {
+     "c": "now",
+     "w4": "seen"
+    }
+   }
+  ]
+ }
+}

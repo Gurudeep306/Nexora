@@ -6516,7 +6516,7 @@
         "number": 3,
         "matchesKey": true
       },
-      "shortcut": "Average CPI $= 21/6.4 = 3.28125$; $t_{clk} = 6.3 / (6.4 \\times 10^8 \\times 3.28125) = 3$ ns.",
+      "shortcut": "Total cycles in units of $10^8$: $4.5 + 6 + 6.6 + 3.9 = 21$. Then $6.3 \\div 2.1 = 3$, and $10^{-9}$ s is a nanosecond: 3.0 ns.\n\n- **Works when:** counts and CPI are given for every kind. The total of $6.4 \\times 10^8$ is not even needed.\n- **Fails when:** percentages are given in place of counts. Then multiply them by the total first.",
       "pitfalls": [
         "Using the plain mean of the CPIs $(2+5+4+3)/4 = 3.5$ instead of the count-weighted CPI (gives 2.8 ns).",
         "Dropping the $10^8$ when converting to nanoseconds."

@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "logic/latch",
+ "title": "Nobody pulls",
+ "wide": true,
+ "rest": "last",
+ "hint": "Which wire must you pull to change Q?",
+ "data": {
+  "start": "1:00"
+ }
+}

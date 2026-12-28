@@ -1,0 +1,8 @@
+{
+ "kind": "computer",
+ "view": "logic/loop",
+ "title": "A bit that holds itself",
+ "wide": true,
+ "hint": "Try the other bit too. Does it hold?",
+ "data": {}
+}

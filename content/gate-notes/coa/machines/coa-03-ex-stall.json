@@ -1,0 +1,14 @@
+{
+ "kind": "computer",
+ "view": "speed/stall",
+ "title": "Only data misses",
+ "hint": "Halve the misses. Does the CPI halve too?",
+ "data": {
+  "cpi": 1,
+  "share": 40,
+  "missI": 0,
+  "missD": 4,
+  "penalty": 50,
+  "most": 60
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "The wait does not shrink",
+ "hint": "How fast could it get with an endlessly fast clock?",
+ "data": {
+  "steps": [
+   {
+    "title": "Before: 1 ns of work, 1 ns of waiting",
+    "why": "At 1 GHz a cycle is 1 ns. One instruction needs 2 cycles on average.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "lanes",
+      "rows": [
+       {
+        "id": "r0",
+        "name": "before"
+       },
+       {
+        "id": "r1",
+        "name": "after"
+       }
+      ],
+      "bars": [
+       {
+        "id": "b0",
+        "row": "r0",
+        "from": 0,
+        "to": 1,
+        "name": "work 1",
+        "tone": "done",
+        "short": "1"
+       },
+       {
+        "id": "b1",
+        "row": "r0",
+        "from": 1,
+        "to": 2,
+        "name": "wait 1",
+        "tone": "bad",
+        "short": "1"
+       }
+      ],
+      "span": 2.5,
+      "unit": "ns"
+     }
+    ]
+   },
+   {
+    "title": "Twice the clock: work takes half",
+    "why": "A cycle is 0.5 ns now, and the work still needs one of them.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "lanes",
+      "rows": [
+       {
+        "id": "r0",
+        "name": "before"
+       },
+       {
+        "id": "r1",
+        "name": "after"
+       }
+      ],
+      "bars": [
+       {
+        "id": "b0",
+        "row": "r0",
+        "from": 0,
+        "to": 1,
+        "name": "work 1",
+        "tone": "done",
+        "short": "1"
+       },
+       {
+        "id": "b1",
+        "row": "r0",
+        "from": 1,
+        "to": 2,
+        "name": "wait 1",
+        "tone": "bad",
+        "short": "1"
+       },
+       {
+        "id": "b2",
+        "row": "r1",
+        "from": 0,
+        "to": 0.5,
+        "name": "0.5",
+        "tone": "now",
+        "short": ""
+       }
+      ],
+      "span": 2.5,
+      "unit": "ns"
+     }
+    ]
+   },
+   {
+    "title": "The wait takes as long as before",
+    "why": "The memory has not changed. Its 1 ns is 2 of the new cycles.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "lanes",
+      "rows": [
+       {
+        "id": "r0",
+        "name": "before"
+       },
+       {
+        "id": "r1",
+        "name": "after"
+       }
+      ],
+      "bars": [
+       {
+        "id": "b0",
+        "row": "r0",
+        "from": 0,
+        "to": 1,
+        "name": "work 1",
+        "tone": "done",
+        "short": "1"
+       },
+       {
+        "id": "b1",
+        "row": "r0",
+        "from": 1,
+        "to": 2,
+        "name": "wait 1",
+        "tone": "bad",
+        "short": "1"
+       },
+       {
+        "id": "b2",
+        "row": "r1",
+        "from": 0,
+        "to": 0.5,
+        "name": "0.5",
+        "tone": "done",
+        "short": ""
+       },
+       {
+        "id": "b3",
+        "row": "r1",
+        "from": 0.5,
+        "to": 1.5,
+        "name": "wait 1",
+        "tone": "now",
+        "short": "1"
+       }
+      ],
+      "span": 2.5,
+      "unit": "ns"
+     }
+    ],
+    "result": "2 ÷ 1.5 = 1.33 times as fast"
+   }
+  ]
+ }
+}

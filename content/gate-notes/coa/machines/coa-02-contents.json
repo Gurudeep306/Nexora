@@ -1,0 +1,352 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "Page numbers for a cookbook",
+ "wide": true,
+ "hint": "Which number could not be written in the first round?",
+ "data": {
+  "steps": [
+   {
+    "title": "“For cakes see page …”",
+    "why": "This stands in the chapter on bread. But the chapter on cakes comes later, and nobody knows yet where it will begin.",
+    "panels": [
+     {
+      "id": "c",
+      "kind": "table",
+      "title": "chapters",
+      "cols": [
+       "chapter",
+       "length",
+       "begins at"
+      ],
+      "rows": [
+       {
+        "id": "c0",
+        "cells": [
+         "First steps",
+         "20 pages",
+         ""
+        ]
+       },
+       {
+        "id": "c1",
+        "cells": [
+         "Bread",
+         "30 pages",
+         ""
+        ]
+       },
+       {
+        "id": "c2",
+        "cells": [
+         "Cakes",
+         "15 pages",
+         ""
+        ]
+       }
+      ]
+     },
+     {
+      "id": "r",
+      "kind": "table",
+      "title": "references",
+      "cols": [
+       "place",
+       "page"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "in Bread: “cakes, page …”",
+         ""
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "in Cakes: “dough, page …”",
+         ""
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "First round: only count",
+    "why": "The first chapter begins on page 1 and has 20 pages. So the next one begins on 21.",
+    "panels": [
+     {
+      "id": "c",
+      "kind": "table",
+      "title": "chapters",
+      "cols": [
+       "chapter",
+       "length",
+       "begins at"
+      ],
+      "rows": [
+       {
+        "id": "c0",
+        "cells": [
+         "First steps",
+         "20 pages",
+         "1"
+        ]
+       },
+       {
+        "id": "c1",
+        "cells": [
+         "Bread",
+         "30 pages",
+         "21"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "c2",
+        "cells": [
+         "Cakes",
+         "15 pages",
+         ""
+        ]
+       }
+      ]
+     },
+     {
+      "id": "r",
+      "kind": "table",
+      "title": "references",
+      "cols": [
+       "place",
+       "page"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "in Bread: “cakes, page …”",
+         ""
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "in Cakes: “dough, page …”",
+         ""
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The list is complete",
+    "why": "21 + 30 = 51. Now the start of every chapter is known. Not one reference has been filled in yet.",
+    "panels": [
+     {
+      "id": "c",
+      "kind": "table",
+      "title": "chapters",
+      "cols": [
+       "chapter",
+       "length",
+       "begins at"
+      ],
+      "rows": [
+       {
+        "id": "c0",
+        "cells": [
+         "First steps",
+         "20 pages",
+         "1"
+        ]
+       },
+       {
+        "id": "c1",
+        "cells": [
+         "Bread",
+         "30 pages",
+         "21"
+        ]
+       },
+       {
+        "id": "c2",
+        "cells": [
+         "Cakes",
+         "15 pages",
+         "51"
+        ],
+        "tone": "now"
+       }
+      ]
+     },
+     {
+      "id": "r",
+      "kind": "table",
+      "title": "references",
+      "cols": [
+       "place",
+       "page"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "in Bread: “cakes, page …”",
+         ""
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "in Cakes: “dough, page …”",
+         ""
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Second round: fill in",
+    "why": "The printer goes through the book once more and looks up every name in the list.",
+    "panels": [
+     {
+      "id": "c",
+      "kind": "table",
+      "title": "chapters",
+      "cols": [
+       "chapter",
+       "length",
+       "begins at"
+      ],
+      "rows": [
+       {
+        "id": "c0",
+        "cells": [
+         "First steps",
+         "20 pages",
+         "1"
+        ]
+       },
+       {
+        "id": "c1",
+        "cells": [
+         "Bread",
+         "30 pages",
+         "21"
+        ]
+       },
+       {
+        "id": "c2",
+        "cells": [
+         "Cakes",
+         "15 pages",
+         "51"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "r",
+      "kind": "table",
+      "title": "references",
+      "cols": [
+       "place",
+       "page"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "in Bread: “cakes, page …”",
+         "51"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "in Cakes: “dough, page …”",
+         ""
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "A reference back is easy too",
+    "why": "Bread stands before cakes. This number could have been written in the first round, but the second round does all of them in the same way.",
+    "panels": [
+     {
+      "id": "c",
+      "kind": "table",
+      "title": "chapters",
+      "cols": [
+       "chapter",
+       "length",
+       "begins at"
+      ],
+      "rows": [
+       {
+        "id": "c0",
+        "cells": [
+         "First steps",
+         "20 pages",
+         "1"
+        ]
+       },
+       {
+        "id": "c1",
+        "cells": [
+         "Bread",
+         "30 pages",
+         "21"
+        ]
+       },
+       {
+        "id": "c2",
+        "cells": [
+         "Cakes",
+         "15 pages",
+         "51"
+        ]
+       }
+      ]
+     },
+     {
+      "id": "r",
+      "kind": "table",
+      "title": "references",
+      "cols": [
+       "place",
+       "page"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "in Bread: “cakes, page …”",
+         "51"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "in Cakes: “dough, page …”",
+         "21"
+        ],
+        "tone": "now"
+       }
+      ]
+     }
+    ],
+    "result": "Count first, fill in later"
+   }
+  ]
+ }
+}

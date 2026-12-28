@@ -1,0 +1,369 @@
+{
+ "kind": "computer",
+ "view": "story/board",
+ "title": "From your file to a running program",
+ "wide": true,
+ "hint": "Four programs work on your program before it runs for the first time.",
+ "data": {
+  "wide": {
+   "cols": 62,
+   "rows": 9,
+   "parts": [
+    {
+     "id": "a",
+     "shape": "box",
+     "at": [
+      0.0,
+      3,
+      9.6,
+      5
+     ],
+     "name": "you write"
+    },
+    {
+     "id": "b",
+     "shape": "box",
+     "at": [
+      13.1,
+      3,
+      9.6,
+      5
+     ],
+     "name": "assembly"
+    },
+    {
+     "id": "c",
+     "shape": "box",
+     "at": [
+      26.2,
+      3,
+      9.6,
+      5
+     ],
+     "name": "object file"
+    },
+    {
+     "id": "d",
+     "shape": "box",
+     "at": [
+      39.3,
+      3,
+      9.6,
+      5
+     ],
+     "name": "program"
+    },
+    {
+     "id": "e",
+     "shape": "box",
+     "at": [
+      52.4,
+      3,
+      9.6,
+      5
+     ],
+     "name": "in memory"
+    }
+   ],
+   "wires": [
+    {
+     "id": "wa",
+     "pts": [
+      [
+       9.6,
+       5.5
+      ],
+      [
+       13.1,
+       5.5
+      ]
+     ],
+     "arrow": "end",
+     "name": "compiler",
+     "nameAt": [
+      11.35,
+      1.6
+     ]
+    },
+    {
+     "id": "wb",
+     "pts": [
+      [
+       22.7,
+       5.5
+      ],
+      [
+       26.2,
+       5.5
+      ]
+     ],
+     "arrow": "end",
+     "name": "assembler",
+     "nameAt": [
+      24.45,
+      1.6
+     ]
+    },
+    {
+     "id": "wc",
+     "pts": [
+      [
+       35.8,
+       5.5
+      ],
+      [
+       39.3,
+       5.5
+      ]
+     ],
+     "arrow": "end",
+     "name": "linker",
+     "nameAt": [
+      37.55,
+      1.6
+     ]
+    },
+    {
+     "id": "wd",
+     "pts": [
+      [
+       48.9,
+       5.5
+      ],
+      [
+       52.4,
+       5.5
+      ]
+     ],
+     "arrow": "end",
+     "name": "loader",
+     "nameAt": [
+      50.65,
+      1.6
+     ]
+    }
+   ]
+  },
+  "narrow": {
+   "cols": 32,
+   "rows": 35,
+   "parts": [
+    {
+     "id": "a",
+     "shape": "box",
+     "at": [
+      5,
+      1,
+      17,
+      4.2
+     ],
+     "name": "you write"
+    },
+    {
+     "id": "b",
+     "shape": "box",
+     "at": [
+      5,
+      8,
+      17,
+      4.2
+     ],
+     "name": "assembly"
+    },
+    {
+     "id": "c",
+     "shape": "box",
+     "at": [
+      5,
+      15,
+      17,
+      4.2
+     ],
+     "name": "object file"
+    },
+    {
+     "id": "d",
+     "shape": "box",
+     "at": [
+      5,
+      22,
+      17,
+      4.2
+     ],
+     "name": "program"
+    },
+    {
+     "id": "e",
+     "shape": "box",
+     "at": [
+      5,
+      29,
+      17,
+      4.2
+     ],
+     "name": "in memory"
+    }
+   ],
+   "wires": [
+    {
+     "id": "wa",
+     "pts": [
+      [
+       13.5,
+       5.2
+      ],
+      [
+       13.5,
+       8
+      ]
+     ],
+     "arrow": "end",
+     "name": "compiler",
+     "nameAt": [
+      19,
+      6.6
+     ]
+    },
+    {
+     "id": "wb",
+     "pts": [
+      [
+       13.5,
+       12.2
+      ],
+      [
+       13.5,
+       15
+      ]
+     ],
+     "arrow": "end",
+     "name": "assembler",
+     "nameAt": [
+      19,
+      13.6
+     ]
+    },
+    {
+     "id": "wc",
+     "pts": [
+      [
+       13.5,
+       19.2
+      ],
+      [
+       13.5,
+       22
+      ]
+     ],
+     "arrow": "end",
+     "name": "linker",
+     "nameAt": [
+      19,
+      20.6
+     ]
+    },
+    {
+     "id": "wd",
+     "pts": [
+      [
+       13.5,
+       26.2
+      ],
+      [
+       13.5,
+       29
+      ]
+     ],
+     "arrow": "end",
+     "name": "loader",
+     "nameAt": [
+      19,
+      27.6
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "title": "One line of C",
+    "why": "People can read this. The machine cannot: it knows no x and no brackets.",
+    "values": {
+     "a": "x = a + b"
+    },
+    "tones": {
+     "a": "now"
+    },
+    "hide": [
+     "b",
+     "c",
+     "d",
+     "e",
+     "wa",
+     "wb",
+     "wc",
+     "wd"
+    ]
+   },
+   {
+    "title": "The compiler writes instructions",
+    "why": "It decides which register holds what, and in which order things are done. The result can still be read by people.",
+    "values": {
+     "b": "ADD R1, …"
+    },
+    "tones": {
+     "b": "now"
+    },
+    "hide": [
+     "c",
+     "d",
+     "e",
+     "wb",
+     "wc",
+     "wd"
+    ]
+   },
+   {
+    "title": "The assembler writes bits",
+    "why": "Line by line, names of instructions become numbers. Names from other files stay open, with a note about each.",
+    "values": {
+     "c": "0001 0010 …"
+    },
+    "tones": {
+     "c": "now"
+    },
+    "hide": [
+     "d",
+     "e",
+     "wc",
+     "wd"
+    ]
+   },
+   {
+    "title": "The linker joins the files",
+    "why": "Your file and the ready-made ones, for example for printing, become one program. Now every name has an address.",
+    "values": {
+     "d": "0001 0010 …"
+    },
+    "tones": {
+     "d": "now"
+    },
+    "hide": [
+     "e",
+     "wd"
+    ]
+   },
+   {
+    "title": "The loader puts it into memory",
+    "why": "The operating system looks for free room, copies the words there and sets PC to the first one.",
+    "values": {
+     "e": "at box 40"
+    },
+    "tones": {
+     "e": "now"
+    },
+    "hide": [],
+    "result": "From now on the machine works alone"
+   }
+  ]
+ }
+}

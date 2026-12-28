@@ -1,0 +1,33 @@
+{
+ "kind": "computer",
+ "view": "cpu/lengths",
+ "title": "Counting with different lengths",
+ "hint": "Move the start. What changes in the list, and what does not?",
+ "data": {
+  "start": 100,
+  "lines": [
+   {
+    "label": "again",
+    "text": "LOAD A",
+    "bytes": 3
+   },
+   {
+    "text": "ADD ONE",
+    "bytes": 3
+   },
+   {
+    "text": "JZ done",
+    "bytes": 2
+   },
+   {
+    "text": "JMP again",
+    "bytes": 2
+   },
+   {
+    "label": "done",
+    "text": "HALT",
+    "bytes": 1
+   }
+  ]
+ }
+}

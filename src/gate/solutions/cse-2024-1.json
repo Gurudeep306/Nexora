@@ -6749,7 +6749,7 @@
         "number": 3,
         "matchesKey": true
       },
-      "shortcut": "Minimise $\\dfrac{90}{n} + 10n$: by AM–GM it is smallest when $\\dfrac{90}{n} = 10n$, i.e. $n = 3$.",
+      "shortcut": "Parallel piece 90 ns, overhead 10 ns: $\\sqrt{90 \\div 10} = 3$ cores.\n\n- **Works when:** each additional core costs the same.\n- **Fails when:** the root is no whole number. Then compare the two whole numbers beside it.",
       "pitfalls": [
         "Charging the overhead for all $n$ cores instead of the $n-1$ additional ones (the minimiser is still 3 here, but the times are off by 10 ns).",
         "Applying plain Amdahl without overhead — time keeps falling as $n$ grows and there is no finite optimum.",
@@ -6808,7 +6808,7 @@
         "number": 3,
         "matchesKey": true
       },
-      "shortcut": "Stalls/instr $= 100(0.02 + 0.25 \\times 0.08) = 100 \\times 0.04 = 4$; CPI $= 6$; speedup $= 3$.",
+      "shortcut": "Take 100 instructions: 2 misses at the fetch and $25 \\cdot 0.08 = 2$ for data. That is $4 \\cdot 100 = 400$ cycles of waiting beside $200$ of work: $600 \\div 200 = 3$.\n\n- **Works when:** miss rates are given for each access.\n- **Fails when:** misses are given per instruction. Then the 25 % are already inside.",
       "pitfalls": [
         "Applying the 8% data miss rate to every instruction ($0.08 \\times 100 = 8$) instead of only the 25% loads/stores — gives CPI 12 and speedup 6.",
         "Forgetting the instruction-cache misses — gives CPI 4 and speedup 2.",
