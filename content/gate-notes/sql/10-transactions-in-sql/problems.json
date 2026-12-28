@@ -1,0 +1,244 @@
+[
+ {
+  "id": "nx-sql-10-01-s01",
+  "title": "Send the money",
+  "level": "easy",
+  "db": "empty",
+  "tags": [
+   "BEGIN and COMMIT"
+  ],
+  "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer CHECK (balance >= 0));\nINSERT INTO account VALUES (1, 'Asha', 500), (2, 'Ravi', 300), (3, 'Meera', 900);",
+  "ask": "Move 200 from account 1 to account 2, **in one transaction** that counts at the end.",
+  "hints": [
+   "Two `UPDATE` statements. What stands before the first, what after the second?",
+   "`BEGIN; … ; … ; COMMIT;`, and each `UPDATE` needs its own `WHERE id = …`."
+  ],
+  "solutions": [
+   {
+    "sql": "BEGIN;\nUPDATE account SET balance = balance - 200 WHERE id = 1;\nUPDATE account SET balance = balance + 200 WHERE id = 2;\nCOMMIT;"
+   },
+   {
+    "sql": "BEGIN;\nUPDATE account\nSET balance = balance + CASE id WHEN 1 THEN -200 ELSE 200 END\nWHERE id IN (1, 2);\nCOMMIT;",
+    "name": "One UPDATE",
+    "note": "A single statement is all or nothing by itself, even without `BEGIN`."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "BEGIN; UPDATE account SET balance = balance - 200 WHERE id = 1; UPDATE account SET balance = balance + 200 WHERE id = 2; ROLLBACK;",
+    "why": "`ROLLBACK` tears the form up. To make the changes count, the transaction must end with `COMMIT`."
+   },
+   {
+    "sql": "BEGIN; UPDATE account SET balance = balance - 200 WHERE id = 1; UPDATE account SET balance = balance + 200; COMMIT;",
+    "why": "The second `UPDATE` has no `WHERE`: everybody got 200."
+   },
+   {
+    "sql": "BEGIN; UPDATE account SET balance = 300 WHERE id = 1; UPDATE account SET balance = 500 WHERE id = 2; COMMIT;",
+    "why": "You wrote the new balances yourself. With other balances they are wrong: let the database count, `balance - 200`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "other balances",
+    "sql": "UPDATE account SET balance = balance + 1000;"
+   }
+  ],
+  "probe": "SELECT id, balance FROM account ORDER BY id",
+  "uses": [
+   "begin"
+  ]
+ },
+ {
+  "id": "nx-sql-10-01-s02",
+  "title": "Too much was deleted",
+  "level": "easy",
+  "db": "empty",
+  "tags": [
+   "ROLLBACK"
+  ],
+  "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer, closed boolean);\nINSERT INTO account VALUES (1, 'Asha', 500, false), (2, 'Ravi', 0, true), (3, 'Meera', 0, false), (4, 'Omar', 0, true);",
+  "ask": "The transaction in the editor is still open, and it has deleted **every** account. Take that back, then delete only the accounts with `closed = true`, so that this counts.",
+  "start": "BEGIN;\nDELETE FROM account;\n-- your work starts here\n",
+  "hints": [
+   "Nothing is committed yet. Which word goes back to `BEGIN`?",
+   "After `ROLLBACK` the transaction has ended. A `DELETE` with the right `WHERE` follows."
+  ],
+  "solutions": [
+   {
+    "sql": "BEGIN;\nDELETE FROM account;\nROLLBACK;\nDELETE FROM account WHERE closed;"
+   },
+   {
+    "sql": "BEGIN;\nDELETE FROM account;\nROLLBACK;\nBEGIN;\nDELETE FROM account WHERE closed;\nCOMMIT;",
+    "name": "With a second transaction",
+    "note": "The habit of careful people: look at the number of rows before you type `COMMIT`."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "BEGIN; DELETE FROM account; COMMIT; DELETE FROM account WHERE closed;",
+    "why": "`COMMIT` made the mistake final. `ROLLBACK` takes it back."
+   },
+   {
+    "sql": "BEGIN; DELETE FROM account; ROLLBACK;",
+    "why": "The rows are back. Now the closed accounts still have to go."
+   },
+   {
+    "sql": "BEGIN; DELETE FROM account; ROLLBACK; DELETE FROM account WHERE balance = 0;",
+    "why": "An empty account is not a closed one: Meera has 0 and is still a customer. Ask for `closed`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a closed account with money in it",
+    "sql": "INSERT INTO account VALUES (5, 'Zoya', 70, true);"
+   },
+   {
+    "name": "no closed account",
+    "sql": "UPDATE account SET closed = false;"
+   }
+  ],
+  "probe": "SELECT id, owner FROM account ORDER BY id"
+ },
+ {
+  "id": "nx-sql-10-01-s03",
+  "title": "Sell three lamps, if they are there",
+  "level": "hard",
+  "db": "empty",
+  "tags": [
+   "All or nothing"
+  ],
+  "setup": "CREATE TABLE stock (product text PRIMARY KEY, pieces integer NOT NULL CHECK (pieces >= 0));\nCREATE TABLE sale (id integer PRIMARY KEY, product text REFERENCES stock, pieces integer NOT NULL);\nINSERT INTO stock VALUES ('Lamp', 4), ('Mug', 9);\nINSERT INTO sale VALUES (1, 'Mug', 2);",
+  "ask": "Write a sale with `id` 2 of **3** pieces of `'Lamp'`, and take them out of `stock`. If fewer than 3 lamps are left, **neither** table changes, and there is no error.",
+  "hints": [
+   "An `UPDATE` with the condition `pieces >= 3` changes one row or none.",
+   "The sale must be written only when that `UPDATE` has changed a row. `RETURNING` hands the row on.",
+   "`WITH taken AS (UPDATE … RETURNING product) INSERT INTO sale SELECT … FROM taken`"
+  ],
+  "solutions": [
+   {
+    "sql": "WITH taken AS (\n  UPDATE stock SET pieces = pieces - 3\n  WHERE product = 'Lamp' AND pieces >= 3\n  RETURNING product\n)\nINSERT INTO sale\nSELECT 2, product, 3 FROM taken;",
+    "name": "One statement",
+    "note": "The `INSERT` lives on the rows of the `UPDATE`. No row, no sale."
+   },
+   {
+    "sql": "BEGIN;\nINSERT INTO sale\nSELECT 2, product, 3 FROM stock\nWHERE product = 'Lamp' AND pieces >= 3;\nUPDATE stock SET pieces = pieces - 3\nWHERE product = 'Lamp' AND EXISTS (SELECT * FROM sale WHERE id = 2);\nCOMMIT;",
+    "name": "Two statements",
+    "note": "First the sale, if the lamps are there. Then the stock, if there is a sale."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "BEGIN; UPDATE stock SET pieces = pieces - 3 WHERE product = 'Lamp' AND pieces >= 3; INSERT INTO sale VALUES (2, 'Lamp', 3); COMMIT;",
+    "why": "The stock is protected, the sale is not: with too few lamps you sell what you do not have. A transaction keeps statements together, but it does not connect their conditions."
+   },
+   {
+    "sql": "WITH taken AS (UPDATE stock SET pieces = pieces - 3 WHERE product = 'Lamp' AND pieces > 3 RETURNING product) INSERT INTO sale SELECT 2, product, 3 FROM taken",
+    "why": "With exactly 3 lamps the sale is still possible: `>=`."
+   },
+   {
+    "sql": "WITH taken AS (UPDATE stock SET pieces = pieces - 3 WHERE pieces >= 3 RETURNING product) INSERT INTO sale SELECT 2, 'Lamp', 3 FROM taken WHERE product = 'Lamp'",
+    "why": "The `UPDATE` does not say which product: the mugs went down too."
+   }
+  ],
+  "cases": [
+   {
+    "name": "only two lamps are left",
+    "sql": "UPDATE stock SET pieces = 2 WHERE product = 'Lamp';"
+   },
+   {
+    "name": "exactly three lamps",
+    "sql": "UPDATE stock SET pieces = 3 WHERE product = 'Lamp';"
+   }
+  ],
+  "probe": "SELECT product, pieces, (SELECT count(*) FROM sale) AS sales, (SELECT sum(s.pieces) FROM sale s WHERE s.product = stock.product) AS sold FROM stock ORDER BY product"
+ },
+ {
+  "id": "nx-sql-10-01-s04",
+  "title": "Keep the order, drop the voucher",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "SAVEPOINT"
+  ],
+  "setup": "CREATE TABLE line (n integer PRIMARY KEY, what text, price integer);",
+  "ask": "In the open transaction the order (line 1) is good. Line 2 used a voucher that is not valid. Go back to the state **before** line 2 without losing line 1, write line 2 again with the price **900**, and let everything count.",
+  "start": "BEGIN;\nINSERT INTO line VALUES (1, 'Lamp', 750);\nSAVEPOINT before_voucher;\nINSERT INTO line VALUES (2, 'Backpack', 0);\n-- your work starts here\n",
+  "hints": [
+   "Which statement goes back to a name instead of to `BEGIN`?",
+   "`ROLLBACK TO before_voucher;`, then the `INSERT`, then `COMMIT;`"
+  ],
+  "solutions": [
+   {
+    "sql": "BEGIN;\nINSERT INTO line VALUES (1, 'Lamp', 750);\nSAVEPOINT before_voucher;\nINSERT INTO line VALUES (2, 'Backpack', 0);\nROLLBACK TO before_voucher;\nINSERT INTO line VALUES (2, 'Backpack', 900);\nCOMMIT;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "BEGIN; INSERT INTO line VALUES (1, 'Lamp', 750); SAVEPOINT before_voucher; INSERT INTO line VALUES (2, 'Backpack', 0); ROLLBACK; INSERT INTO line VALUES (2, 'Backpack', 900);",
+    "why": "A plain `ROLLBACK` goes back to `BEGIN`: the lamp is lost. Add `TO before_voucher`."
+   },
+   {
+    "sql": "BEGIN; INSERT INTO line VALUES (1, 'Lamp', 750); SAVEPOINT before_voucher; INSERT INTO line VALUES (2, 'Backpack', 0); COMMIT;",
+    "why": "The free backpack was committed. Go back to the savepoint first."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the table holds an older line",
+    "sql": "INSERT INTO line VALUES (0, 'Pen', 20);"
+   }
+  ],
+  "probe": "SELECT * FROM line ORDER BY n",
+  "uses": [
+   "savepoint",
+   "to"
+  ]
+ },
+ {
+  "id": "nx-sql-10-01-s05",
+  "title": "A closing that must add up",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "All or nothing"
+  ],
+  "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer CHECK (balance >= 0));\nINSERT INTO account VALUES (1, 'Asha', 500), (2, 'Ravi', 300), (3, 'Meera', 900);",
+  "ask": "Meera (account 3) closes her account. In one transaction: her **whole** balance goes to account 1, whatever it is, and then her row is deleted.",
+  "hints": [
+   "You do not know the balance. A subquery can read it.",
+   "The order matters: read the balance before the row is gone."
+  ],
+  "solutions": [
+   {
+    "sql": "BEGIN;\nUPDATE account\nSET balance = balance + (SELECT balance FROM account WHERE id = 3)\nWHERE id = 1;\nDELETE FROM account WHERE id = 3;\nCOMMIT;",
+    "name": "Two statements"
+   },
+   {
+    "sql": "WITH gone AS (DELETE FROM account WHERE id = 3 RETURNING balance)\nUPDATE account SET balance = account.balance + gone.balance\nFROM gone\nWHERE account.id = 1;",
+    "name": "One statement",
+    "note": "`RETURNING` hands the deleted row on."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "BEGIN; UPDATE account SET balance = balance + 900 WHERE id = 1; DELETE FROM account WHERE id = 3; COMMIT;",
+    "why": "900 was only her balance in the example. Read it from her row."
+   },
+   {
+    "sql": "BEGIN; UPDATE account SET balance = (SELECT balance FROM account WHERE id = 3) WHERE id = 1; DELETE FROM account WHERE id = 3; COMMIT;",
+    "why": "Asha's own money is overwritten. Add to it: `balance = balance + (…)`."
+   },
+   {
+    "sql": "BEGIN; DELETE FROM account WHERE id = 3; UPDATE account SET balance = balance + coalesce((SELECT balance FROM account WHERE id = 3), 0) WHERE id = 1; COMMIT;",
+    "why": "The row was deleted first, so there was no balance left to read. The money is gone, although everything was in one transaction."
+   }
+  ],
+  "cases": [
+   {
+    "name": "another balance",
+    "sql": "UPDATE account SET balance = 35 WHERE id = 3;"
+   }
+  ],
+  "probe": "SELECT id, balance FROM account ORDER BY id"
+ }
+]
