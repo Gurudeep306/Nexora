@@ -140,6 +140,24 @@ A number is used in a lesson only if it stands here. Where sources differ, the l
 | `panther` | Intel Panther Lake, January 2026: up to 4 large, 8 small and 4 low-power cores, up to 12 GPU cores, an NPU of up to 50 trillion operations a second, several tiles in one package | [Wikipedia](https://en.wikipedia.org/wiki/Panther_Lake_(microprocessor)) |
 | `m5` | Apple M5, October 2025: up to 4 large and 6 small cores, 10 GPU cores, 16-core Neural Engine, 153 GB/s, up to 32 GB shared by all | [Apple](https://www.apple.com/newsroom/2025/10/apple-unleashes-m5-the-next-big-leap-in-ai-performance-for-apple-silicon/) |
 | `rubin` | NVIDIA Rubin, 2026: 336 billion transistors on two large dies, 288 GB of HBM4 at up to 22 TB/s | [Digital Citizen](https://www.digitalcitizen.life/nvidia-rubin-gpu-packs-336-billion-transistors-and-targets-10-times-higher-agentic-ai-efficiency/) (to be checked against NVIDIA's own page before use) |
+| `7800` | GeForce 7800 GTX, June 2005: 24 pixel pipelines, 8 vertex units, over 302 million transistors | [HotHardware](https://hothardware.com/reviews/nvidia-geforce-7800-gtx?page=2) |
+| `8800` | GeForce 8800 Ultra: 128 processors in 16 groups of 8, 24 warps of 32 threads each, 12,288 threads | [Tesla paper](https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/Arch/gpu.pdf) |
+| `5090` | GeForce RTX 5090, 2025: 92.2 billion transistors, 750 mm², 170 × 128 = 21,760 lanes, 32 GB GDDR7, 1,792 GB/s, 575 W | [NVIDIA](https://images.nvidia.com/aem-dam/Solutions/geforce/blackwell/nvidia-rtx-blackwell-gpu-architecture.pdf) |
+| `rubin2` | Rubin on the maker's page: 336 billion transistors, two compute dies, up to 288 GB HBM4, up to 22 TB/s | [NVIDIA](https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai/) |
+| `alexnet` | AlexNet, 2012: 60 million parameters, two GTX 580, five to six days | [Wikipedia](https://en.wikipedia.org/wiki/AlexNet) |
+| `pcie` | PCIe x16 each way: 4.0 31.5 GB/s, 5.0 (2019) about 63 GB/s | [Wikipedia](https://en.wikipedia.org/wiki/PCIe) |
+| `ddr5` | July 2020: up to 8 bank groups of 4 banks, burst of 16, two 32-bit subchannels, 1.1 V, refresh within 32 ms up to 85 °C, 16 ms above, 32.0 to 70.4 GB/s | [Wikipedia](https://en.wikipedia.org/wiki/DDR5) |
+| `row` | Row buffer about 8 KB a bank; row open about 20 ns, closed 40, another one open 60 | [University of Utah](https://my.eng.utah.edu/~cs6810/pres/12-6810-15.pdf) |
+| `hbm` | 1,024 wires; HBM1 2013 128 GB/s, HBM3 2022 819 GB/s, HBM4 2025 2,048 wires and up to 2 TB/s; 4 to 16 layers, TSVs, interposer | [Wikipedia](https://en.wikipedia.org/wiki/HBM3) |
+| `nand` | Pages of 4 to 16 KiB, erased only as blocks; SLC 50,000 to 100,000 erasures, 3D TLC 1,500 to 5,000, 3D QLC 100 to 1,500; Masuoka at Toshiba from 1980, sold from 1987; 24 layers 2013, 232 in 2023 | [Wikipedia](https://en.wikipedia.org/wiki/VNAND) |
+| `nandtime` | 3D TLC: page 16 KiB, over 2,000 pages a block, read 40 µs, program 400 µs, erase 3.5 ms, about 5,000 cycles | [AERO, 2024](https://arxiv.org/html/2404.10355v1) |
+| `top500` | November 2026: LineShine (Shenzhen) first, 2.198 EF/s, 13,789,440 cores, 42.2 MW, processors of 304 cores; El Capitan 1.809 EF/s, 11,340,000 cores, 29.7 MW | [TOP500](https://top500.org/lists/top500/2026/11/highs/) |
+| `keyboard` | From key to USB: 15 to 60 ms, 30 ms in the middle | [Dan Luu](https://danluu.com/keyboard-latency/) |
+| `keylag` | Key to screen: Apple IIe 30 ms, PC of 2014 80 ms at 60 Hz, 60 at 120 Hz, 50 at 165 Hz; MacBook Pro 2014 100 | [Dan Luu](https://danluu.com/input-lag/) |
+| `boot` | UEFI phases SEC, PEI (cache as stack, sets up the main memory), DXE (drivers), BDS (chooses the boot device), TSL, RT | [EDK2](https://github.com/lersek/edk2/wiki/PI-Boot-Flow) |
+| `epyc` | AMD EPYC 9965, October 2024: 192 cores, 384 threads, 384 MB L3, 500 W, 12 channels, 614 GB/s | [AMD](https://www.amd.com/en/products/processors/server/epyc/9005-series/amd-epyc-9965.html) |
+| `a19` | Apple A19: 2 large and 4 small cores, 5 GPU cores, 16-core Neural Engine over 35 trillion a second, 8 GB, 68.3 GB/s | [Low End Mac](https://lowendmac.com/2025/apple-a19-specs/) |
+| `watch` | Apple Watch S9 and S10: 2 cores | [Low End Mac](https://lowendmac.com/2026/s-series-apple-soc-tech-specs/) |
 
 **Chapter 17, how a chip is made**
 
@@ -152,14 +170,12 @@ A number is used in a lesson only if it stands here. Where sources differ, the l
 | `mirrors` | All matter absorbs EUV: vacuum and mirrors, each gives back 70 to 75% at most; field 26 × 33 mm at an opening of 0.33 | [Wikipedia](https://en.wikipedia.org/wiki/EUVL) |
 | `pure` | Silicon of 9N to 11N | [SemiconductorX](https://semiconductorx.com/semiconductor-wafer-production.html) |
 | `yield` | Poisson and Murphy; faults come in clusters | [University of Rochester](https://fog.misty.com/perry/cod/references/yield_models.pdf) |
-| `epyc` | First EPYC, 2017: one die would have been 777 mm², four have 852 mm² together; 41% lower cost (AMD's claim) | [Tom's Hardware](https://www.tomshardware.com/news/amd-threadripper-epyc-mcm-cost,35306.html) |
+| `epyc17` | First EPYC, 2017: one die would have been 777 mm², four have 852 mm² together; 41% lower cost (AMD's claim) | [Tom's Hardware](https://www.tomshardware.com/news/amd-threadripper-epyc-mcm-cost,35306.html) |
 | `vcache` | 3D V-Cache: 64 MB, 36 mm²; contacts of a package about 100 per mm², copper on copper estimated above 6,000 | [WikiChip Fuse](https://fuse.wikichip.org/?p=5531) |
 
 The transistor lab is a **model**: natural length √(ε(Si)/(n·ε(ox))·t(Si)·t(ox)), swing 60/(1 − 2e^(−L/2λ)) mV, gate 350 mV below the opening point. It shows how
 the shapes compare, not the numbers of one product; the lab says so.
 
-**Still to be sourced before their lessons are written:** DRAM timings and refresh, HBM, NAND pages and blocks, boot stages,
-input and display delay, System/360 microcode, the size of one CPU core.
 
 **Claims to be careful with**
 
@@ -176,10 +192,12 @@ The owner (2026-12-28): "I want everything to look as real as possible", "it sho
 rendered with real light, and the reader works on the picture.
 
 - **Models:** `scripts/coa/parts/`, run with Blender as a Python package (`pip install bpy pillow scipy`). `models_laptop.py`, `models_board.py`, `models_package.py`,
-  `models_silicon.py` are the plates of the zoom, `models_old.py` the old machines, `plates.py` the shared shapes, materials and light, `faces.py` the pattern of the chips.
-- **Pictures:** `public/coa/zoom/` and `public/coa/old/`. After a change of a model, delete its pictures and run
+  `models_silicon.py` are the plates of the zoom, `models_old.py` the old machines, `models_gpu.py` and `models_mem.py` the
+  graphics card, its chip, a memory bank, stacked memory and flash, `plates.py` the shared shapes, materials and light, `faces.py` the pattern of the chips.
+- **Pictures:** `public/coa/` `zoom/`, `old/`, `gpu/` and `mem/`. After a change of a model, delete its pictures and run
   `node --experimental-strip-types scripts/coa/stops.mjs /tmp/coa-stops.json`, then `python scripts/coa/parts/zoom.py public/coa/zoom rest light lift go turn`
-  (only missing pictures are made; all of them take about two hours on four cores), `python scripts/coa/parts/models_fab.py public/coa/fab` for chapter 17, or `python scripts/coa/parts/models_old.py public/coa/old relay`.
+  (only missing pictures are made; all of them take about two hours on four cores), `python scripts/coa/parts/models_fab.py public/coa/fab` for chapter 17, or
+  `python scripts/coa/parts/models_old.py public/coa/old relay` (`models_gpu.py` and `models_mem.py` the same way, with `STOPS=/tmp/coa-stops.json` in front).
 - **On top of a picture:** `beyond/kit/OnChip.tsx` puts names, lights and moving tokens on the chip or on one core; their places come from the same camera as the picture.
   `beyond/kit/` also has the clock (`useSteps`) and the buttons (`Controls`) of every lab here. `beyond/photo/` shows one picture with points to tap.
 - Graphs, tables and time lines are not hardware. They stay in the look of the course.
@@ -197,9 +215,16 @@ rendered with real light, and the reader works on the picture.
 | `photo-lanes` | 14-04 | `cpu/PhotoLanes.tsx` |
 | `shared-line` | 14-05 | `cpu/SharedLine.tsx` |
 | `who-works` | 14-06 | `cpu/WhoWorks.tsx` |
+| `one-triangle`, `cup-stages` | 15-01 | `gpu/OneTriangle.tsx`, `gpu/CupLab.tsx` (WebGL, live) |
+| `gpu-pool`, `card-parts` | 15-02 | `gpu/PoolLab.tsx`, `photo/` |
+| `warp-turns`, `lanes-if` | 15-03, 15-04 | `gpu/WarpLab.tsx`, `gpu/IfLab.tsx` |
+| `shape-grid`, `who-computes` | 15-05, 15-06 | `gpu/ShapeLab.tsx`, `gpu/ChooseLab.tsx` |
+| `open-rows`, `stack-parts` | 16-01 | `mem/RowsLab.tsx`, `photo/` |
+| `one-read`, `line-walk` | 16-02 | `mem/OneReadLab.tsx`, `mem/WalkLab.tsx` |
+| `nand-parts`, `wear-out` | 16-03 | `photo/`, `mem/WearLab.tsx` |
 | `gate-shapes` | 17-01 | `fab/GateLab.tsx` (WebGL 2: `fab/gatePicture.ts`) |
 | `sand-parts`, `print-layers`, `euv-parts` | 17-02 | `fab/` |
-| `wafer-yield`, `stack-parts` | 17-03 | `fab/` |
+| `wafer-yield`, `chiplet-parts` | 17-03 | `fab/` |
 | `laptop-zoom` | 18-01 | `zoom/` |
 
 Look at one with `npm run client:dev`, then `/viz-lab?lab=<id>`.
@@ -219,4 +244,5 @@ Look at one with `npm run client:dev`, then `/viz-lab?lab=<id>`.
 
 1. The rules, with tests (done).
 2. Chapter 13, lesson 18-01 and chapter 14 (done, 2026-12-28).
-3. Chapters 15 to 17, then the rest of 18.
+3. Chapters 15 and 16 (done, 2026-12-28).
+4. Chapter 17 (written with the GATE part), and the rest of 18.

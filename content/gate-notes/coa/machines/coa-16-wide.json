@@ -1,0 +1,25 @@
+{
+  "kind": "computer",
+  "view": "today/wide",
+  "title": "Three ways to be fast",
+  "wide": true,
+  "data": {
+    "ways": [
+      {
+        "name": "DDR5 stick",
+        "wires": 64,
+        "speed": 5.6
+      },
+      {
+        "name": "Laptop, LPDDR5X",
+        "wires": 128,
+        "speed": 9.6
+      },
+      {
+        "name": "One HBM4 stack",
+        "wires": 2048,
+        "speed": 8
+      }
+    ]
+  }
+}

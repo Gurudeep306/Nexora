@@ -2,7 +2,7 @@
 export interface PhotoPart { name: string; says: string; x: number; y: number; /** On which side of the point the name stands. */ side?: 'left' | 'right' | 'top' | 'bottom'; /** How far the light reaches, in percent of the width. */ r?: number }
 export interface Photo { title: string; src: string; size: [number, number]; alt: string; says: string; parts: PhotoPart[] }
 
-export const PHOTOS: Record<'relay' | 'switches' | 'card', Photo> = {
+export const PHOTOS: Record<'relay' | 'switches' | 'card' | 'stack' | 'nand', Photo> = {
   relay: {
     title: 'A relay with its cover off', src: '/coa/old/relay.webp', size: [1440, 1080],
     alt: 'A telephone relay: a copper coil on an iron core, a small iron plate at its end, and brass springs with silver points above it.',
@@ -36,6 +36,30 @@ export const PHOTOS: Record<'relay' | 'switches' | 'card', Photo> = {
       { name: 'Screens', x: 7.5, y: 62, r: 12, side: 'bottom', says: 'The sockets for the screens. The finished picture leaves the card here, without going back to the CPU.' },
       { name: 'To the CPU', x: 48, y: 74, r: 22, side: 'bottom', says: 'Gold contacts for the main board. All work comes in through here, and it is the narrowest place of all: the memory on the card is many times faster.' },
       { name: 'Power plug', x: 60, y: 27, r: 9, side: 'top', says: 'The contacts below cannot carry enough power, so a cable brings the rest.' },
+    ],
+  },
+  stack: {
+    title: 'A processor with stacked memory', src: '/coa/mem/stack.webp', size: [1440, 1080],
+    alt: 'A large processor chip on a dark slab of silicon. Two towers of thin memory chips stand on each side of it. The front tower is cut open in steps, so that rows of copper wires through its layers can be seen.',
+    says: 'Four towers of memory stand right beside the processor. The front one is cut open in steps. Heights are drawn far too large: a real tower is less than a millimetre high.',
+    parts: [
+      { name: 'Layer', x: 72, y: 43, r: 11, side: 'top', says: 'One memory chip with its banks, ground thinner than a sheet of paper. Today 4 to 16 of them stand on each other.' },
+      { name: 'Wires through the chip', x: 69, y: 62, r: 10, side: 'left', says: 'Copper in holes that go straight through the silicon. They join each layer with the next one, by thousands. The short name is TSV, through-silicon via.' },
+      { name: 'Base chip', x: 62, y: 78, r: 11, side: 'bottom', says: 'The lowest chip holds no data. It tests the tower, repairs faulty places and talks to the processor.' },
+      { name: 'Processor', x: 43, y: 41, r: 17, side: 'top', says: 'It lies a few millimetres away from the memory, not centimetres. Short wires cost little energy.' },
+      { name: 'Silicon below', x: 38, y: 69, r: 13, side: 'bottom', says: 'A slab of silicon that carries only wires. Wires on silicon can be far finer than on a board, so there is room for 1,024 or 2,048 data wires for each tower. Its name is interposer.' },
+    ],
+  },
+  nand: {
+    title: 'Flash cells, cut open', src: '/coa/mem/cells.webp', size: [1440, 1080],
+    alt: 'A block of many thin layers with round pillars standing in holes through all of them. The front is cut through the middle of a row of pillars. On the right the layers end in a staircase, and a wire stands on each step.',
+    says: 'The cells do not lie side by side. They stand on top of each other round tall pillars. Ten layers are drawn; chips of 2023 have over 200.',
+    parts: [
+      { name: 'Word plate', x: 80, y: 62, r: 11, side: 'bottom', says: 'A sheet of metal that surrounds all pillars. It is the gate of all cells on its level: the voltage on it opens or closes them, or pushes electrons in.' },
+      { name: 'Channel', x: 40.8, y: 55, r: 7, side: 'top', says: 'Green: a tube of silicon in which the current runs, from the top through all cells down to the bottom.' },
+      { name: 'Trap', x: 47.3, y: 66, r: 7, side: 'right', says: 'Yellow: a thin skin in which electrons get stuck. Each place where it passes a plate is one cell. The thin blue skin beside it is the wall they are pushed through.' },
+      { name: 'Bit line', x: 52, y: 10, r: 9, side: 'right', says: 'Carries the answer of a pillar away. In a real chip there is a dense field of such lines.' },
+      { name: 'Stairs', x: 93, y: 47, r: 12, side: 'left', says: 'Each plate sticks out a little farther than the one above, so that a wire can stand on it. That is the only way to reach every level from the top.' },
     ],
   },
 }

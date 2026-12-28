@@ -13,6 +13,7 @@ import { columns, DOOR_BIT, flip, length, MOST, type Sum } from './logic.ts'
 import { TURNABLE } from './camera.ts'
 import { ZoomFilm, type Spot } from './film.ts'
 import { ROLES, smaller, STOPS } from './stops.ts'
+import '../../../figure.css'
 import './zoom.css'
 
 /** How long the tour rests at a stop, in ms. */
