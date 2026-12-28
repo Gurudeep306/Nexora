@@ -971,7 +971,8 @@
         "number": 16,
         "matchesKey": true
       },
-      "verification": "$6 + 5 + 5 + 16 = 32$. ✓"
+      "verification": "$6 + 5 + 5 + 16 = 32$. ✓",
+      "shortcut": "40 → 64 → 6. 24 → 32 → 5, twice. $32 - 6 - 10 = 16$.\n\n- **Works when:** each field is rounded up on its own.\n- **Fails when:** somebody packs both registers into one number: $24^2 = 576$ would need 10 bits as well, but for other sizes it differs."
     },
     "cse-2016-2-cs-11": {
       "approach": "BFS visits a binary tree level by level; $t$ at depth 4 is visited latest when levels 0–3 are full and level 4 is full with $t$ last.",
@@ -2158,7 +2159,8 @@
       "pitfalls": [
         "Using $34/8=4.25$ bytes ⇒ 425 — byte alignment forces 5 bytes."
       ],
-      "verification": "4 bytes = 32 bits < 34 ≤ 40 bits = 5 bytes."
+      "verification": "4 bytes = 32 bits < 34 ≤ 40 bits = 5 bytes.",
+      "shortcut": "12 instructions → 4 bits, three registers of 6 bits, 12 bits constant: 34 bits. Round to 40 bits = 5 bytes, then $100 \\times 5 = 500$.\n\n- **Works when:** every instruction is byte-aligned.\n- **Fails when:** you multiply first: 425 bytes, too few."
     },
     "cse-2016-2-cs-32": {
       "approach": "Index + offset bits always equal $\\log_2(\\text{cache size}/\\text{associativity})$, so the block size cancels and tag = address bits minus that.",

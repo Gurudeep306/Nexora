@@ -175,11 +175,11 @@ Cache, clock and pipeline: the same result, sooner or later.
 
 | | RISC | CISC |
 |---|---|---|
-| Instructions, addressing modes | few, simple | many |
-| Length | one length | several lengths |
-| Arithmetic | registers only | also in memory |
+| Instructions, modes | few | many |
+| Length | fixed | varies |
+| ALU works on | registers | memory too |
 | Registers | many | few |
-| Control unit | wired | often microprogrammed |
+| Control | wired | microcode |
 
 One thing leads to the next. If only LOAD and STORE touch memory, values must stay in registers, so there are many. If instructions are few and equally long, simple wires can decode them.
 

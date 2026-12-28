@@ -244,5 +244,299 @@
    "ex-general"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A processor has 32-bit instructions, 70 distinct instructions and 48 registers. One instruction format holds an opcode, a destination register, a source register and an unsigned constant. What is the **largest value** of the constant?",
+  "answer": 8191,
+  "solution": [
+   "Opcode: $2^6 = 64 < 70 \\le 128$, so 7 bits.",
+   "Registers: $2^5 = 32 < 48 \\le 64$, so 6 bits each.",
+   "$32 - 7 - 12 = 13$ bits, and $2^{13} - 1 = 8191$."
+  ],
+  "concept": "Round up each field, subtract, then take the range of the rest.",
+  "common_wrong": [
+   {
+    "answer": 8192,
+    "why": "That is the number of values. The largest one is one less, because they start at 0."
+   },
+   {
+    "answer": 16383,
+    "why": "That takes 6 bits for 70 instructions, but 6 bits give only 64 codes."
+   }
+  ],
+  "blocks": [
+   "fig-split",
+   "ex-fields"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-02-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "An instruction of 32 bits has an 8-bit opcode, **three** register fields, and a constant. The processor has 32 registers. The next version shall have 128 registers, with the same opcode and the same length. By how many bits does the constant shrink?",
+  "answer": 6,
+  "solution": [
+   "32 registers need 5 bits, 128 need 7.",
+   "Each of the three register fields grows by 2 bits.",
+   "The constant loses $3 \\times 2 = 6$ bits, from 9 to 3."
+  ],
+  "concept": "A wider register field is paid once for every register that is named.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "That counts one register field. The instruction names three."
+   },
+   {
+    "answer": 4,
+    "why": "Four times as many registers means 2 more bits, not 4, and that three times."
+   }
+  ],
+  "blocks": [
+   "fig-split",
+   "trick-share"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A processor has 20 distinct instructions and 32 registers. Each instruction holds an opcode, three register numbers and a constant of 10 bits, and is stored **byte-aligned**. How many **bytes** do 240 instructions take?",
+  "answer": 960,
+  "solution": [
+   "Opcode 5 bits, registers $3 \\times 5 = 15$, constant 10: 30 bits.",
+   "30 bits are rounded up to 32 bits, 4 bytes.",
+   "$240 \\times 4 = 960$."
+  ],
+  "concept": "Round up one instruction, then multiply.",
+  "common_wrong": [
+   {
+    "answer": 900,
+    "why": "That is $240 \\times 30 / 8$: rounding was forgotten."
+   },
+   {
+    "answer": 720,
+    "why": "3 bytes hold only 24 bits."
+   }
+  ],
+  "blocks": [
+   "fig-packed",
+   "trick-round"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-02-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Instructions are 40 bits long. Each must begin at an address that is a multiple of 4 bytes. How many bytes do 60 instructions take, if the last one is filled up too?",
+  "answer": 480,
+  "solution": [
+   "40 bits are 5 bytes.",
+   "The next multiple of 4 is 8, so each instruction takes 8 bytes.",
+   "$60 \\times 8 = 480$."
+  ],
+  "concept": "Round up to the unit at which instructions begin.",
+  "common_wrong": [
+   {
+    "answer": 300,
+    "why": "That is byte alignment: $60 \\times 5$."
+   }
+  ],
+  "blocks": [
+   "ex-packed-word",
+   "fig-packed"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-02-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`Z = (X + Y) * W` with X, Y, W and Z in memory. Opcodes take 1 byte, memory addresses 2 bytes. Machine S is a stack machine: only `PUSH` and `POP` have an address. Machine A has one address and an accumulator. By how many bytes is the program of S **longer** than that of A?",
+  "answer": 2,
+  "solution": [
+   "A: `LOAD X`, `ADD Y`, `MUL W`, `STORE Z`: $4 \\times 3 = 12$ bytes.",
+   "S: 3 PUSH and 1 POP with addresses, $4 \\times 3 = 12$ bytes, and ADD, MUL with 1 byte each: 14 bytes.",
+   "$14 - 12 = 2$."
+  ],
+  "concept": "Count each instruction with its own length.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "That gives ADD and MUL an address on the stack machine. They have none."
+   }
+  ],
+  "blocks": [
+   "fig-addresses",
+   "ex-codesize"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-03-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A processor has 16-bit instructions and 32 registers. There are 60 instructions that name **two** registers. What is the largest number of instructions that name **one** register?",
+  "answer": 128,
+  "solution": [
+   "Two registers take 10 bits: $2^6 = 64$ codes, 60 taken, 4 free.",
+   "One register gives 5 bits back: $4 \\times 2^5 = 128$.",
+   "Check in words: $60 \\cdot 2^{10} + 128 \\cdot 2^5 = 2^{16}$."
+  ],
+  "concept": "Free codes times two to the power of the bits given back.",
+  "common_wrong": [
+   {
+    "answer": 64,
+    "why": "Each free code opens by $2^5 = 32$, not by 16: a register has 5 bits here."
+   },
+   {
+    "answer": 1988,
+    "why": "That is $2^{11} - 60$. But each two-register instruction closes 32 codes of the longer length."
+   }
+  ],
+  "blocks": [
+   "fig-grow",
+   "trick-words"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-03-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Instructions are 14 bits long, an address has 5 bits. There are 12 two-address instructions and 100 one-address instructions. What is the largest number of zero-address instructions?",
+  "answer": 896,
+  "solution": [
+   "Two addresses: $2^4 = 16$ codes, 12 taken, 4 free.",
+   "One address: $4 \\times 32 = 128$ codes, 100 taken, 28 free.",
+   "No address: $28 \\times 32 = 896$."
+  ],
+  "concept": "Row by row, from the most operand bits to none.",
+  "common_wrong": [
+   {
+    "answer": 28,
+    "why": "The last step is missing: each free code opens once more, into 32."
+   },
+   {
+    "answer": 272,
+    "why": "That subtracts the 12 and the 100 as if each took one code of the full length."
+   }
+  ],
+  "blocks": [
+   "fig-grow",
+   "ex-back"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-03-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Instructions have 16 bits, registers are named with 4 bits. There are 30 instructions that name **two** registers. What is the largest number of instructions that name **three** registers?",
+  "answer": 14,
+  "solution": [
+   "30 two-register instructions need 30 codes of 8 bits.",
+   "One 4-bit code opens into 16 of them, so 2 short codes must stay free.",
+   "$16 - 2 = 14$. Two of the 32 longer codes remain unused."
+  ],
+  "concept": "When the larger kind is asked for, round down.",
+  "common_wrong": [
+   {
+    "answer": 15,
+    "why": "With one free short code there is room for only 16 two-register instructions."
+   },
+   {
+    "answer": 16,
+    "why": "Then no code would be free for the other kind."
+   }
+  ],
+  "blocks": [
+   "trick-words",
+   "fig-grow"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A machine has 7 instructions with two memory addresses and 100 with one. An address has 8 bits. All instructions have the same length. How many bits **shorter** is an instruction with an expanding opcode than with a fixed one?",
+  "answer": 4,
+  "solution": [
+   "Fixed: 107 instructions need 7 bits, two addresses 16: 23 bits.",
+   "Expanding: with 3 opcode bits there are 8 codes, 7 taken, 1 free.",
+   "The free one opens into $2^8 = 256 \\ge 100$. So $3 + 16 = 19$ bits, and $23 - 19 = 4$."
+  ],
+  "concept": "The kind with many operands gets the short codes.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "4 opcode bits are more than needed: 3 bits leave one code free, and that is enough."
+   },
+   {
+    "answer": 0,
+    "why": "The one-address kind has 8 bits to give back, so there is something to gain."
+   }
+  ],
+  "blocks": [
+   "fig-compared",
+   "ex-save"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-03-q05",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements about expanding opcodes are right?",
+  "options": [
+   {
+    "l": "A",
+    "t": "They use operand bits that a kind of instruction does not need."
+   },
+   {
+    "l": "B",
+    "t": "The opcode of one instruction may be the beginning of the opcode of another."
+   },
+   {
+    "l": "C",
+    "t": "They only work if instructions have different lengths."
+   },
+   {
+    "l": "D",
+    "t": "The decoder has to look at the opcode in steps."
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "A free short code opens into longer ones: A is right.",
+   "A taken code can begin no other, or the decoder could not tell them apart: B is wrong.",
+   "The instruction length can stay the same: C is wrong.",
+   "The decoder must first read the short part: D is right."
+  ],
+  "concept": "Free codes open, taken ones do not.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "If a taken code could go on, the decoder would not know where the opcode ends."
+   },
+   {
+    "answer": "C",
+    "why": "All examples of this lesson have one instruction length. Only the opcode grows."
+   }
+  ],
+  "blocks": [
+   "fig-grow",
+   "trick-look"
+  ],
+  "source": "nexora"
  }
 ]

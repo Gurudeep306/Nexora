@@ -275,7 +275,8 @@
       "pitfalls": [
         "The paper prints \"32 two-address\" twice; 32 two-address instructions are impossible with 8 patterns, so it must be 32 one-address instructions."
       ],
-      "verification": "Total check: $5\\cdot2^8+32\\cdot2^4+256=1280+512+256=2048=2^{11}$."
+      "verification": "Total check: $5\\cdot2^8+32\\cdot2^4+256=1280+512+256=2048=2^{11}$.",
+      "shortcut": "Read it as 5 two-address and 32 **one**-address instructions, the usual reading of the misprint. $2^{11} - 5 \\cdot 2^8 - 32 \\cdot 2^4 = 256$.\n\n- **Works when:** the second kind has one address of 4 bits.\n- **Fails when:** both kinds really had two addresses: 37 would not fit into 8 codes."
     },
     "cse-1992-a-1-vii": {
       "approach": "Pass one must know the size of every statement to assign addresses; macro calls only reveal their size once expanded.",

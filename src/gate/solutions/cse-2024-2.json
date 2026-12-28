@@ -6600,7 +6600,7 @@
         "number": 32,
         "matchesKey": true
       },
-      "shortcut": "$32-16-2\\log_2 16-\\log_2 8=5$ → $2^5=32$.",
+      "shortcut": "Go down from 32: scalar 16, two registers of 4 bits, mode 3. $32 - 16 - 8 - 3 = 5$ bits are left for the opcode, $2^5 = 32$.\n\n- **Works when:** the mode has a field of its own, so each mode can go with each opcode.\n- **Fails when:** mode and opcode share one field. Then the 8 bits would be divided.",
       "pitfalls": [
         "Multiplying by the modes ($32\\times8=256$): that counts opcode–mode combinations, not opcodes per mode.",
         "Using 16 registers as 16 bits, or forgetting one of the two register fields."
@@ -7280,7 +7280,7 @@
         "number": 34,
         "matchesKey": true
       },
-      "shortcut": "From the two formats, $X=32-Y-18$ and $Z=32-Y-12$, so $X+2Y+Z=64-30=34$ — independent of $Y$.",
+      "shortcut": "One type bit, then 75 instructions of each type → 7 bits: $Y = 8$. 50 registers → 6 bits. $X = 32 - 8 - 18 = 6$, $Z = 32 - 8 - 12 = 12$. So $6 + 16 + 12 = 34$.\n\n- **Works when:** one bit is reserved for the type, as the question says.\n- **Fails when:** the 150 instructions are coded together. That is 8 bits here too, but only by chance.",
       "pitfalls": [
         "Using $\\lceil\\log_2150\\rceil=8$ bits for the operation part plus the type bit ($Y=9$): $Y$ changes, but $X$ and $Z$ shrink with it, and the sum is still 34 (the expression is designed to be robust).",
         "Taking register width as $\\log_2 50\\approx5.6\\to5$ bits: 5 bits address only 32 registers.",

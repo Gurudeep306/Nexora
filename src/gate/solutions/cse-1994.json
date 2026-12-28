@@ -775,7 +775,8 @@
       "pitfalls": [
         "Assuming 'fewer instructions' (reduced set) implies opcode tricks."
       ],
-      "verification": "MIPS/SPARC: 32-bit fixed instructions with a fixed 6-bit primary opcode field."
+      "verification": "MIPS/SPARC: 32-bit fixed instructions with a fixed 6-bit primary opcode field.",
+      "shortcut": "The decoder of a RISC machine shall look once, at a fixed place. An opcode that grows makes it look in steps. So **false**.\n\n- **Works when:** “commonly” is asked, the usual style.\n- **Fails when:** a single machine is meant: RISC-V has short forms with other opcode bits."
     },
     "cse-1994-a-3-3": {
       "approach": "Feed the two numbers serially, least-significant digit pair first; the only thing to remember between steps is the carry (0 or 1) — a finite amount of state.",

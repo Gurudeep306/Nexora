@@ -982,7 +982,8 @@
       "pitfalls": [
         "Treating \"implied accumulator\" as one more register you can name. The word *implied* means the opcode already fixes it, as in one-address machines."
       ],
-      "verification": "Compare formats: zero-address (stack, all operands implied), one-address (accumulator implied), two- and three-address (every operand named by a field, in memory or a register)."
+      "verification": "Compare formats: zero-address (stack, all operands implied), one-address (accumulator implied), two- and three-address (every operand named by a field, in memory or a register).",
+      "shortcut": "A field that is written names a memory place or a register. An implied accumulator needs no field, so S3 drops out: **A**.\n\n- **Works when:** the accumulator is implied, as the question says.\n- **Fails when:** the accumulator has a register number. Then it is simply one more register."
     },
     "cse-2015-1-cs-9": {
       "approach": "Enumerate the interleavings of the two read–write pairs; only the order of the reads and writes of B matters.",

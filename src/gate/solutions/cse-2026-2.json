@@ -5380,7 +5380,7 @@
           "reason": "16 would follow from treating the leftover as 2 free 4-bit prefixes or from $2^4$; with 7 R-opcodes only one 4-bit prefix remains."
         }
       ],
-      "shortcut": "Encoding space: $2^{16} - 2\\cdot2^{14} - 7\\cdot2^{12} = 2^{12}$, and $2^{12}/2^{10} = 4$.",
+      "shortcut": "Operand bits: M has $8 + 6 = 14$, R has 12, C has $4 + 6 = 10$. In words: $2^{16} - 2 \\cdot 2^{14} - 7 \\cdot 2^{12} = 4096$, and $4096 / 2^{10} = 4$: **B**.\n\n- **Works when:** C has the fewest operand bits of all.\n- **Fails when:** the kind with the most operand bits is asked for. Then round down.",
       "pitfalls": [
         "Using 16 bits per register (the register *count*) instead of $\\log_2 16 = 4$ bits.",
         "Forgetting that every leftover opcode pattern multiplies by $2^{\\Delta}$ when the opcode grows by $\\Delta$ bits."
