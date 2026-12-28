@@ -79,13 +79,11 @@ Some questions are a **path**. Here every step goes one ring further:
 :::
 
 :::note{#rule-store title="Rule: the main question chooses" depth="quick"}
-| The main question | Shape | What gets harder |
-|---|---|---|
-| The value for this key | key-value | any question about the inside |
-| This whole thing | document | lists across many things |
-| A stretch of columns for this key, with very many writes | wide-column | a question that was not planned |
-| Who is linked to whom, over several steps | graph | sums over everything |
-| Many kinds, and new ones tomorrow | tables | very large size on many machines |
+- **Key-value:** the value for this key. *Harder:* any question about the inside.
+- **Document:** this whole thing. *Harder:* lists across many things.
+- **Wide-column:** a stretch of columns for this key, with very many writes. *Harder:* a question that was not planned.
+- **Graph:** who is linked to whom, over several steps. *Harder:* sums over everything.
+- **Tables:** many kinds of questions, and new ones tomorrow. *Harder:* very large size on many machines.
 :::
 
 ::::example{#ex-choose level="medium" title="A shop with three needs" depth="quick"}

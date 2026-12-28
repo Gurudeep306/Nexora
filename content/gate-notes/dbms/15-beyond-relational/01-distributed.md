@@ -78,11 +78,11 @@ Watchmen stand around a round city wall. Each guards the wall from the last watc
 :::
 
 :::note{#rule-move title="Rule: how many keys move when machine m + 1 comes" depth="quick"}
-$$\text{rest of a division: } \frac{m}{m+1} \text{ of all keys}$$
+$$\text{key mod } m\text{: } \frac{m}{m+1}$$
 
-$$\text{circle: about } \frac{1}{m+1} \text{ of all keys}$$
+$$\text{circle: about } \frac{1}{m+1}$$
 
-The second number is an average over many places on the circle.
+These are shares of all keys. The second one is an average over many places on the circle.
 :::
 
 ::::example{#ex-move level="medium" title="From three to four" depth="quick"}

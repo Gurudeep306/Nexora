@@ -94,13 +94,13 @@ Which sums could one ask for at all? With three columns there are eight grouping
 :::
 
 :::note{#rule-cube title="Rule: groupings and rows" depth="quick"}
-$$\text{CUBE over } n \text{ columns: } 2^n \text{ groupings}$$
+$$\text{CUBE: } 2^n \text{ groupings}$$
 
 $$\text{ROLLUP: } n + 1 \text{ groupings}$$
 
-$$\text{rows of a full CUBE: } (v_1 + 1)(v_2 + 1)\cdots(v_n + 1)$$
+$$\text{rows: } (v_1 + 1)\cdots(v_n + 1)$$
 
-$v$ is the number of values of a column. The $+1$ stands for “all”. It holds when every combination occurs.
+There are $n$ columns, and $v$ is the number of values of a column. The $+1$ stands for “all”. The rows are those of a full CUBE in which every combination occurs.
 :::
 
 ::::example{#ex-name level="medium" title="Name the move" depth="quick"}

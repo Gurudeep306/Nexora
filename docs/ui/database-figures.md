@@ -44,7 +44,7 @@ Steps, titles and reasons have the limits of the network figures: at most 14 ste
 | `fds` | Attributes and dependency arrows under them | At most 7 dependencies. `groups` are brackets over some attributes: a key, a part of a decomposition |
 | `grid` | A field of all pairs of two lists, with rectangles painted on it | Shares of rows, blocks against blocks, bars. An area's `tag` stands in where its `label` has no room |
 | `ring` | Machines and keys at places on a circle | Consistent hashing. `arcs` run clockwise |
-| `cube` | A cube of numbers as slabs, the first one in front | `out` draws the first slab forward. Only slabs that nothing covers show numbers |
+| `cube` | A cube of numbers as slabs, the first one in front | `out` brings a slab to the front, and the others close up behind it. Only slabs that nothing covers show numbers |
 
 All network panels work as well: `table` (a matrix, a log), `formula`, `plot`, `line`, `lanes`, `bits`, `map` for stories (parts `database` and `file` are new). Combine at most three.
 
