@@ -3605,7 +3605,8 @@
         "Keeping 5 stages for EP — splitting OF makes it 6 stages, adding one fill cycle.",
         "Taking the clock of EP as 10 ns (EX) — OF1 at 12 ns is now the slowest."
       ],
-      "verification": "Steady-state check: ratio of clocks $22/14 = 1.571$; the extra fill cycle of EP lowers it to $1.51$, consistent."
+      "verification": "Steady-state check: ratio of clocks $22/14 = 1.571$; the extra fill cycle of EP lowers it to $1.51$, consistent.",
+      "shortcut": "NP: $T = 20 + 2 = 22$, time $(5 + 19) \\times 22 = 528$. EP: the slowest is now OF1, $T = 12 + 2 = 14$, time $(6 + 19) \\times 14 = 350$. $528 / 350 = 1.51$.\n\n- **Works when:** both run the same instructions without hazards.\n- **Fails when:** you use only $22 / 14 = 1.57$. With 20 instructions the extra stage still counts."
     },
     "cse-2017-1-cs-51": {
       "approach": "256 blocks / 2 ways = 128 sets, so blocks 0, 128, 256 share set 0 and 1, 129, 257 share set 1. Simulate LRU on one set for the first pass and a later pass; the other set behaves identically.",

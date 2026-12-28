@@ -105,7 +105,7 @@ def the_long_run():
     key("cse-2011-cs-41", "B")
 
 
-@proves("trick-gain", "ex-wrong", "ex-twins", "ex-target", "cse-2016-1-cs-32")
+@proves("trick-gain", "ex-wrong", "ex-twins", "ex-target", "cse-2016-1-cs-32", "cse-2017-1-cs-50")
 def cut_the_slowest():
     """A cut helps only if every slowest stage is cut."""
     d = [8, 5, 4, 3]
@@ -116,6 +116,9 @@ def cut_the_slowest():
     g = gain([800, 500, 400, 300], [600, 350, 500, 400, 300])
     assert g == F(1, 3) and 1 - F(600, 800) == F(1, 4)
     key("cse-2016-1-cs-32", float(g) * 100)
+    naive, efficient = time_for(20, [5, 4, 20, 10, 3], 2), time_for(20, [5, 4, 12, 8, 10, 3], 2)
+    assert (naive, efficient) == (528, 350)
+    key("cse-2017-1-cs-50", naive / efficient)
 
 
 answer("nx-coa-07-03-q01", 1000 / clock([260, 310, 290, 340], 60))

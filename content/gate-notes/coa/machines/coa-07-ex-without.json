@@ -1,0 +1,31 @@
+{
+ "kind": "computer",
+ "view": "hazards/run",
+ "title": "The same without forwarding",
+ "data": {
+  "machine": {
+   "stages": [
+    "IF",
+    "ID",
+    "EX",
+    "WB"
+   ],
+   "mem": ""
+  },
+  "cycles": {
+   "MUL": 3
+  },
+  "toggles": [
+   "forward"
+  ],
+  "programs": [
+   {
+    "name": "MUL, then ADD",
+    "lines": [
+     "MUL R1, R2, R3",
+     "ADD R4, R1, R5"
+    ]
+   }
+  ]
+ }
+}

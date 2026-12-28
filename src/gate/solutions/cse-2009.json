@@ -2012,7 +2012,8 @@
         "The second-iteration I1 must wait for S4 to be free at 15 even though it finishes S3 at 12.",
         "The standard solution assumes buffers between stages, so an instance that finishes a stage early may wait without blocking that stage."
       ],
-      "verification": "S4 timeline is gap-free from cycle 8: 8 + (2+3+2) + (1+2+3+2) = 8 + 7 + 8 = 23."
+      "verification": "S4 timeline is gap-free from cycle 8: 8 + (2+3+2) + (1+2+3+2) = 8 + 7 + 8 = 23.",
+      "shortcut": "Eight rows, “left, up, larger, plus own”. The corner gives **23**, option (B). Twice the 15 of one round is 30, which is the trap (D).\n\n- **Works when:** a finished instruction waits beside its stage.\n- **Fails when:** it blocks the stage: that gives 25, which is no option."
     },
     "cse-2009-cs-29": {
       "approach": "With 16 blocks and 4 ways there are 4 sets; block b maps to set b mod 4. Simulate LRU per set; only sets that overflow matter.",

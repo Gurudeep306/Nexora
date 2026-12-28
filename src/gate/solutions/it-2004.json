@@ -2932,7 +2932,8 @@
         "upto": 6,
         "cursor": 6,
         "caption": "I1' = I1 of iteration i = 2"
-      }
+      },
+      "shortcut": "You need only five rows: I1 to I4 and I1 once more. They end in S4 at 6, 7, 9, 11 and **13**. Option (C).\n\n- **Works when:** the loop goes on without a break.\n- **Fails when:** the question asks for the end of all rounds. Then go on with all rows."
     },
     "it-2004-it-48": {
       "approach": "Simulate LRU on the 8 blocks, filling empty blocks 0–7 in order, and track the last-use time of each resident memory block. When 7 arrives, the least-recently used resident is 6, which sits in cache block 5.",

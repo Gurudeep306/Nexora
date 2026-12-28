@@ -20,7 +20,7 @@ Five friends walk through a narrow gorge, one behind the other. They all keep th
 
 The stages of a pipeline are such friends. This lesson turns that into four short calculations: the clock, the time, the speedup, and what it helps to cut a stage in two.
 
-Scope: **GATE 2027**. The most frequent calculation of this chapter. Twelve past questions use nothing else.
+Scope: **GATE 2027**. The most frequent calculation of this chapter. Thirteen past questions use nothing else.
 
 :::why{#why}
 - **The problem:** The circuits of the stages do not all need the same time. One needs 5 ns, another 11 ns.
@@ -460,6 +460,8 @@ $2 + 2 + 1 + 1 = 6$.
 ::::
 
 :::pyq{id="cse-2016-1-cs-32" view="row" title="800 ps become 600 and 350" tests="fig-split,trick-gain" depth="quick"}
+:::
+:::pyq{id="cse-2017-1-cs-50" view="row" title="A naive and an efficient pipeline" tests="fig-split,trick-bign" depth="quick"}
 :::
 :::practice{id="nx-coa-07-03-q07" view="row" title="900 ps become 500 and 450" depth="quick"}
 :::
