@@ -1,0 +1,18 @@
+{
+ "kind": "computer",
+ "view": "hazards/slot",
+ "title": "May the LOAD move?",
+ "data": {
+  "move": 1,
+  "programs": [
+   {
+    "name": "LOAD and STORE",
+    "lines": [
+     "LOAD R1, 0(R2)",
+     "STORE R3, 0(R4)",
+     "BEQ R3, R0, 9"
+    ]
+   }
+  ]
+ }
+}

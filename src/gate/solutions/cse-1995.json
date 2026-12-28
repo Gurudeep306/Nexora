@@ -2930,6 +2930,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "WORD first: 64 words in a block need 6 bits. Only option D has 6 there. Check SET: $4096/64 = 64$ blocks, $64/4 = 16$ sets, 4 bits.\n\n- **Works when:** the options differ in the field that is quickest to find.\n- **Fails when:** two options share this field. Then count the sets.",
       "optionAnalysis": [
         {
           "option": "A",

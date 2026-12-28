@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "logic/ways",
+ "title": "A switch worked by a wire",
+ "wide": true,
+ "hint": "Tap A. Guess first: will the lamp light?",
+ "data": {
+  "placed": "one",
+  "start": {
+   "A": "0"
+  }
+ }
+}

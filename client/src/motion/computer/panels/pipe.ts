@@ -37,7 +37,10 @@ export const layout: Layout<PipePanel> = (steps, width) => {
         }
       }
       for (const a of s.arrows ?? []) {
-        const [p, q]: [number, number][] = [[X(a.from[1]) + w - 3, Y(a.from[0]) + H / 2 + 6], [X(a.to[1]) + 3, Y(a.to[0]) + H / 2 - 6]]
+        // Within one cycle (written in the first half, read in the second) it goes straight down.
+        const [p, q]: [number, number][] = a.from[1] === a.to[1]
+          ? [[X(a.from[1]) + w / 2, Y(a.from[0]) + H + 1], [X(a.to[1]) + w / 2, Y(a.to[0]) - 1]]
+          : [[X(a.from[1]) + w - 3, Y(a.from[0]) + H / 2 + 6], [X(a.to[1]) + 3, Y(a.to[0]) + H / 2 - 6]]
         const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1
         const [ux, uy] = [(q[0] - p[0]) / l, (q[1] - p[1]) / l]
         out.push({ k: 'path', id: `f.${a.id}`, cls: 'cu-forward', d: line(p, [q[0] - ux * 6, q[1] - uy * 6]), tone: a.tone ?? 'now' })

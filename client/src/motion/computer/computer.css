@@ -67,13 +67,19 @@
 .nt text.cu-digit-in { font: 700 13px var(--fig-mono); }
 .nt text.cu-digit-in.cu-bit-1 { fill: var(--fig-paper); }
 
+/* bits: an empty cell must show too */
+.nt .nt-cell:not([data-tone]) { stroke: var(--fig-faint); stroke-width: 1px; }
+
 /* memory */
-.cu-cell { fill: var(--cu-memory); stroke: transparent; }
-.cu-cell[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.5px; }
-.cu-cell[data-tone='seen'] { stroke: var(--cu-memory-edge); stroke-width: 1.5px; }
-.cu-cell[data-tone='done'] { stroke: var(--fig-ink); stroke-width: 2px; }
+.cu-cell { fill: #1d2429; stroke: #38454c; stroke-width: 1px; }
+.cu-cell[data-tone='now'] { stroke: #ffc53d; stroke-width: 2.5px; }
+.cu-cell[data-tone='seen'] { stroke: #3fae7f; stroke-width: 1.5px; }
+.cu-cell[data-tone='done'] { stroke: #aebbc1; stroke-width: 2px; }
 .cu-cell[data-tone='bad'] { stroke: var(--err); stroke-width: 2.5px; }
 .cu-cell[data-tone='gone'] { fill: none; stroke: var(--fig-faint); stroke-dasharray: 3 3; }
+.nt text.cu-word { fill: #d5f5e6; }
+.nt text.cu-word[data-tone='now'] { fill: #ffd76b; }
+.nt text.cu-word[data-tone='gone'] { fill: var(--text-2); }
 .cu-pointer { fill: none; stroke: var(--fig-line); stroke-width: 1.75px; stroke-linecap: round; stroke-linejoin: round; }
 .nt text.cu-pointer-t { font: 600 12px var(--fig-mono); }
 .cu-pointer[data-tone='now'] { stroke: var(--fig-accent); }
@@ -167,3 +173,14 @@
 .nt text.cu-plate-t.cb { font-size: 12px; font-weight: 600; fill: #f3f6f7; }
 .nt text.cu-plate-t.cb[data-tone='now'] { fill: #ffd76b; }
 .nt text.cu-plate-t.cb[data-tone='bad'] { fill: #ff9b9b; }
+/* A drawing that is not hardware (`plain`): quiet boxes on the page, colour only for what happens now. */
+.cp.cu-part, .cp.cu-part[data-layer] { fill: var(--fig-wash); stroke: var(--fig-quiet); stroke-width: 1.2px; }
+.cp.cu-part[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.5px; }
+.cp.cu-part[data-tone='seen'], .cp.cu-part[data-tone='done'] { stroke: var(--fig-ink); stroke-width: 1.8px; }
+.cp.cu-part[data-tone='bad'] { stroke: var(--err); stroke-width: 2.5px; }
+.cp.cu-part[data-tone='gone'] { fill: none; stroke: var(--fig-faint); }
+.cp.cu-group[data-layer] { stroke: var(--fig-quiet); }
+.cu-photo-edge { fill: none; stroke: none; }
+.cu-photo-edge[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.5px; }
+.cu-photo-edge[data-tone='seen'], .cu-photo-edge[data-tone='done'] { stroke: var(--fig-line); stroke-width: 1.5px; }
+.cu-photo-edge[data-tone='bad'] { stroke: var(--err); stroke-width: 2.5px; }

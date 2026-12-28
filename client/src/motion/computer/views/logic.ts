@@ -3,8 +3,13 @@
   file holds the drawing and which wire belongs to which net; the values are
   worked out here, never typed. Gates and transistors may stand side by side.
 */
-import { view, type Views } from '../../compiler/view.ts'
+import { view, type View, type Views } from '../../compiler/view.ts'
 import { computer, type BoardPanel, type BoardPart, type Drawing, type Tone } from '../picture.ts'
+import { paper, ripple, settle } from '../logic/adding.ts'
+import { ram, size } from '../logic/boxes.ts'
+import { doors, edges, latch, loop, register, swap, words } from '../logic/keeping.ts'
+import { names, switches } from '../logic/numbers.ts'
+import { ways } from '../logic/ways.ts'
 
 export type Bit = 0 | 1 | 'x'
 export interface Circuit {
@@ -91,72 +96,113 @@ const RULE: Record<string, string> = {
   mux: 'The choosing bit decides which of the two inputs goes through.',
 }
 
-export const views: Views = {
-  circuit: view<Data>({
-    controls: (d) => Object.keys(d.start).map((key) => ({ kind: 'tap' as const, key, label: d.wide.parts.find((p) => p.id === key)?.name ?? key, options: ['0', '1'], value: d.start[key] })),
-    problems: (d) => {
-      const out: string[] = []
-      const parts = new Map(d.wide.parts.map((p) => [p.id, p]))
-      for (const w of d.wide.wires) if (!d.nets[w.id]) out.push(`the wire “${w.id}” belongs to no net`)
-      for (const p of d.wide.parts) {
-        if (p.shape in GATE || p.shape === 'lamp' || p.shape === 'mux') if (!d.in?.[p.id]) out.push(`nothing goes into “${p.id}”`)
-        if ((p.shape === 'nfet' || p.shape === 'pfet') && !d.joins?.[p.id]) out.push(`the transistor “${p.id}” joins nothing`)
-        if (p.shape === 'switch' && !d.start[p.id]) out.push(`the switch “${p.id}” has no start`)
+const circuit: View<Data> = {
+  controls: (d) => Object.keys(d.start).map((key) => ({ kind: 'tap' as const, key, label: d.wide.parts.find((p) => p.id === key)?.name ?? key, options: ['0', '1'], value: d.start[key] })),
+  problems: (d) => {
+    const out: string[] = []
+    const parts = new Map(d.wide.parts.map((p) => [p.id, p]))
+    for (const w of d.wide.wires) if (!d.nets[w.id]) out.push(`the wire “${w.id}” belongs to no net`)
+    for (const p of d.wide.parts) {
+      if (p.shape in GATE || p.shape === 'lamp' || p.shape === 'mux') if (!d.in?.[p.id]) out.push(`nothing goes into “${p.id}”`)
+      if ((p.shape === 'nfet' || p.shape === 'pfet') && !d.joins?.[p.id]) out.push(`the transistor “${p.id}” joins nothing`)
+      if (p.shape === 'switch' && !d.start[p.id]) out.push(`the switch “${p.id}” has no start`)
+    }
+    for (const id of [...Object.keys(d.in ?? {}), ...Object.keys(d.joins ?? {}), ...Object.keys(d.start)]) if (!parts.has(id)) out.push(`there is no part “${id}”`)
+    return out
+  },
+  make: (d, input) => {
+    const set = Object.fromEntries(Object.keys(d.start).map((k) => [k, input[k] ?? d.start[k]]))
+    const { value, level, on } = solve(d, set)
+    const parts = new Map(d.wide.parts.map((p) => [p.id, p]))
+    const label = (id: string) => parts.get(id)?.name ?? id
+    const c = computer('A live circuit')
+    const taps = Object.fromEntries(Object.keys(set).map((k) => [k, { set: { key: k, value: set[k] === '1' ? '0' : '1' }, label: `${label(k)} is ${set[k]}. Tap to change it.` }]))
+    const fets = Object.keys(d.joins ?? {})
+    const last = Math.max(0, ...[...level.values()])
+    const board = (seen: (net: string) => boolean, now: string[]): BoardPanel => {
+      const tones: Record<string, Tone> = Object.fromEntries(now.slice(0, 2).map((id) => [id, 'now']))
+      const show = (p: BoardPart): [string, string][] => {
+        if (p.shape === 'switch') return [[p.id, set[p.id]]]
+        if (p.shape === 'lamp') return seen(p.id) ? [[p.id, String(value.get(p.id) ?? '')]] : []
+        if (p.shape === 'nfet' || p.shape === 'pfet') return [[p.id, on.has(p.id) && seen(d.joins![p.id][0]) ? '1' : '0']]
+        return []
       }
-      for (const id of [...Object.keys(d.in ?? {}), ...Object.keys(d.joins ?? {}), ...Object.keys(d.start)]) if (!parts.has(id)) out.push(`there is no part “${id}”`)
-      return out
-    },
-    make: (d, input) => {
-      const set = Object.fromEntries(Object.keys(d.start).map((k) => [k, input[k] ?? d.start[k]]))
-      const { value, level, on } = solve(d, set)
-      const parts = new Map(d.wide.parts.map((p) => [p.id, p]))
-      const label = (id: string) => parts.get(id)?.name ?? id
-      const c = computer('A live circuit')
-      const taps = Object.fromEntries(Object.keys(set).map((k) => [k, { set: { key: k, value: set[k] === '1' ? '0' : '1' }, label: `${label(k)} is ${set[k]}. Tap to change it.` }]))
-      const fets = Object.keys(d.joins ?? {})
-      const last = Math.max(0, ...[...level.values()])
-      const board = (seen: (net: string) => boolean, now: string[]): BoardPanel => {
-        const tones: Record<string, Tone> = Object.fromEntries(now.slice(0, 2).map((id) => [id, 'now']))
-        const show = (p: BoardPart): [string, string][] => {
-          if (p.shape === 'switch') return [[p.id, set[p.id]]]
-          if (p.shape === 'lamp') return seen(p.id) ? [[p.id, String(value.get(p.id) ?? '')]] : []
-          if (p.shape === 'nfet' || p.shape === 'pfet') return [[p.id, on.has(p.id) && seen(d.joins![p.id][0]) ? '1' : '0']]
-          return []
-        }
-        return {
-          id: 'circuit', kind: 'board', wide: d.wide, narrow: d.narrow, taps, tones,
-          values: Object.fromEntries(d.wide.parts.flatMap(show)),
-          bits: Object.fromEntries(Object.entries(d.nets).map(([w, n]) => [w, seen(n) ? (value.get(n) ?? 'x') : 'x'])),
-        }
+      return {
+        id: 'circuit', kind: 'board', wide: d.wide, narrow: d.narrow, taps, tones,
+        values: Object.fromEntries(d.wide.parts.flatMap(show)),
+        bits: Object.fromEntries(Object.entries(d.nets).map(([w, n]) => [w, seen(n) ? (value.get(n) ?? 'x') : 'x'])),
       }
-      const said = Object.keys(set).map((k) => `${label(k)} = ${set[k]}`).join(', ')
-      const upTo = (n: number) => (net: string) => (level.get(net) ?? 99) <= n
-      const answer = d.answer?.replace(/\{(\w+)\}/g, (_, n: string) => String(value.get(n) ?? '?'))
-      c.step(said, 'Tap a switch in the drawing to change it. A dark wire carries a 1, a pale one a 0; a dashed one has not been worked out yet.', [board(upTo(0), [])])
-      if (d.groups) {
-        const done = new Set(['0', '1', ...Object.keys(set)])
-        d.groups.forEach((g, i) => {
-          g.parts.forEach((p) => done.add(p))
-          // The nets that transistors decide have no part of their own.
-          if (i === d.groups!.length - 1) for (const n of value.keys()) done.add(n)
-          const fill = (t: string) => t.replace(/\{(\w+)\}/g, (_, n: string) => String(value.get(n) ?? '?'))
-          c.step(fill(g.title), fill(g.why), [board((n) => done.has(n), g.parts)], i === d.groups!.length - 1 && answer ? { result: answer } : {})
-        })
-        return c.done()
-      }
-      for (let n = 1; n <= last; n++) {
-        const now = [...level].filter(([id, l]) => l === n && parts.has(id) && parts.get(id)!.shape !== 'lamp').map(([id]) => id)
-        const lamps = [...level].filter(([id, l]) => l === n && parts.get(id)?.shape === 'lamp').map(([id]) => id)
-        const end = n === last && answer ? { result: answer } : {}
-        if (now.length) {
-          const p = parts.get(now[0])!
-          const title = now.length === 1 ? `The ${NAME[p.shape]} gate gives ${value.get(now[0])}` : `${now.length} gates answer at the same time`
-          const why = now.length === 1 ? `${d.in![now[0]].map((x) => value.get(x) ?? '?').join(' and ')} go in. ${RULE[p.shape]}${d.does?.[now[0]] ? ` This gate ${d.does[now[0]]}.` : ''}` : now.slice(0, 3).map((id) => `The ${NAME[parts.get(id)!.shape]} gate${d.does?.[id] ? ` that ${d.does[id]}` : ''} gives ${value.get(id)}.`).join(' ')
-          c.step(title, why, [board(upTo(n), now)], end)
-        } else if (lamps.length) c.step(lamps.map((l) => `${label(l)} = ${value.get(l)}`).join(', '), 'The result has arrived. Change a switch and watch which wires change with it.', [board(upTo(n), lamps)], end)
-        else if (fets.length) c.step(`${on.size === 1 ? 'One transistor is' : `${on.size} transistors are`} closed`, `Each closed transistor joins what is above it to what is below it. ${on.size ? '' : 'All ways are open now.'}`.trim(), [board(upTo(n), [...on])], end)
-      }
+    }
+    const said = Object.keys(set).map((k) => `${label(k)} = ${set[k]}`).join(', ')
+    const upTo = (n: number) => (net: string) => (level.get(net) ?? 99) <= n
+    const answer = d.answer?.replace(/\{(\w+)\}/g, (_, n: string) => String(value.get(n) ?? '?'))
+    c.step(said, 'Tap a switch in the drawing to change it. A dark wire carries a 1, a pale one a 0; a dashed one has not been worked out yet.', [board(upTo(0), [])])
+    if (d.groups) {
+      const done = new Set(['0', '1', ...Object.keys(set)])
+      d.groups.forEach((g, i) => {
+        g.parts.forEach((p) => done.add(p))
+        // The nets that transistors decide have no part of their own.
+        if (i === d.groups!.length - 1) for (const n of value.keys()) done.add(n)
+        const fill = (t: string) => t.replace(/\{(\w+)\}/g, (_, n: string) => String(value.get(n) ?? '?'))
+        c.step(fill(g.title), fill(g.why), [board((n) => done.has(n), g.parts)], i === d.groups!.length - 1 && answer ? { result: answer } : {})
+      })
       return c.done()
-    },
-  }),
+    }
+    for (let n = 1; n <= last; n++) {
+      const now = [...level].filter(([id, l]) => l === n && parts.has(id) && parts.get(id)!.shape !== 'lamp').map(([id]) => id)
+      const lamps = [...level].filter(([id, l]) => l === n && parts.get(id)?.shape === 'lamp').map(([id]) => id)
+      const end = n === last && answer ? { result: answer } : {}
+      if (now.length) {
+        const p = parts.get(now[0])!
+        const title = now.length === 1 ? `The ${NAME[p.shape]} gate gives ${value.get(now[0])}` : `${now.length} gates answer at the same time`
+        const why = now.length === 1 ? `${d.in![now[0]].map((x) => value.get(x) ?? '?').join(' and ')} go in. ${RULE[p.shape]}${d.does?.[now[0]] ? ` This gate ${d.does[now[0]]}.` : ''}` : now.slice(0, 3).map((id) => `The ${NAME[parts.get(id)!.shape]} gate${d.does?.[id] ? ` that ${d.does[id]}` : ''} gives ${value.get(id)}.`).join(' ')
+        c.step(title, why, [board(upTo(n), now)], end)
+      } else if (lamps.length) c.step(lamps.map((l) => `${label(l)} = ${value.get(l)}`).join(', '), fets.length && lamps.length === 1 ? `Follow the closed way from ${label(lamps[0])}. It leads ${value.get(lamps[0]) ? 'up to the power, and no closed way leads down to the ground' : 'down to the ground, and no closed way leads up to the power'}. So ${label(lamps[0])} takes that voltage.` : 'The result has arrived. Change a switch and watch which wires change with it.', [board(upTo(n), lamps)], end)
+      else if (fets.length) c.step(`${on.size === 1 ? 'One transistor is' : `${on.size} transistors are`} closed`, `Each closed transistor joins what is above it to what is below it. ${on.size ? '' : 'All ways are open now.'}`.trim(), [board(upTo(n), [...on])], end)
+    }
+    return c.done()
+  },
+}
+
+/** Several circuits with the same switches: the reader picks one. */
+interface Choice { label: string; circuits: (Data & { name: string })[] }
+const choose: View<Choice> = {
+  controls: (d) => [{ kind: 'choice', key: 'which', label: d.label, options: d.circuits.map((x): [string, string] => [x.name, x.name]) }, ...circuit.controls!(d.circuits[0])],
+  problems: (d) => d.circuits.flatMap((x) => circuit.problems!(x).map((p) => `${x.name}: ${p}`)),
+  make: (d, { which, ...input }) => circuit.make!(d.circuits.find((x) => x.name === which) ?? d.circuits[0], input),
+}
+
+export const views: Views = {
+  circuit: view(circuit),
+  choose: view(choose),
+  /** One or two switches worked by wires, and a lamp. */
+  ways,
+  /** A row of switches read as a number. */
+  switches,
+  /** Every new bit doubles the list of codes. */
+  names,
+  /** Adding as on paper, one column a step. */
+  paper,
+  /** A row of full adders; the carry runs through them. */
+  ripple,
+  /** The same row, looked at while the carry is still on its way. */
+  settle,
+  /** Two NOTs in a ring: a bit that holds itself. */
+  loop,
+  /** Set and reset: two NORs that feed each other, or the same as a closed box. */
+  latch,
+  /** Two latches one behind the other: a flip-flop from the inside. */
+  doors,
+  /** D, a latch and a flip-flop under the clock. */
+  edges,
+  /** Four cells with one load wire and one clock. */
+  register,
+  /** The same register over several cycles. */
+  words,
+  /** Two registers that exchange their words at one edge. */
+  swap,
+  /** Four boxes, an address, read or write. */
+  ram,
+  /** How much n address wires can hold. */
+  size,
 }

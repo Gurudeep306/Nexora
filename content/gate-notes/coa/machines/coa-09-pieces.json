@@ -1,0 +1,22 @@
+{
+ "kind": "computer",
+ "view": "cache/pieces",
+ "title": "A block moves in pieces",
+ "hint": "Give the bus more words at once.",
+ "wide": true,
+ "data": {
+  "b1": 4,
+  "b2": 8,
+  "w1": 4,
+  "w2": 2,
+  "t1": 1,
+  "t2": 10,
+  "t3": 80,
+  "widths": [
+   1,
+   2,
+   4,
+   8
+  ]
+ }
+}

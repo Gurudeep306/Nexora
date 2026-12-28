@@ -1,0 +1,14 @@
+{
+ "kind": "computer",
+ "view": "speed/cores",
+ "title": "More cores, more to organise",
+ "wide": true,
+ "hint": "Go to 8 cores. Is it the fastest?",
+ "data": {
+  "alone": 20,
+  "shared": 160,
+  "extra": 10,
+  "n": 4,
+  "most": 8
+ }
+}

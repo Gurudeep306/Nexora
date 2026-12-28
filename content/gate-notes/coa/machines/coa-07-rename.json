@@ -1,0 +1,28 @@
+{
+ "kind": "computer",
+ "view": "hazards/rename",
+ "title": "A new name for every result",
+ "wide": true,
+ "hint": "Red arrows are about names, the others about values.",
+ "data": {
+  "programs": [
+   {
+    "name": "One register, two uses",
+    "lines": [
+     "DIV R1, R2, R3",
+     "ADD R4, R1, R5",
+     "SUB R1, R6, R7",
+     "MUL R8, R1, R5"
+    ]
+   },
+   {
+    "name": "More names",
+    "lines": [
+     "ADD R1, R2, R3",
+     "SUB R2, R4, R5",
+     "ADD R1, R2, R4"
+    ]
+   }
+  ]
+ }
+}

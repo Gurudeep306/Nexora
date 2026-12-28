@@ -31,7 +31,7 @@ export const layout: Layout<MemoryPanel> = (steps, width) => {
         const bx = x + point + addr
         out.push({ k: 'text', id: `a.${c.addr}`, cls: 'nt-tick', x: bx - 8, y: y + H / 2, t: c.addr, anchor: 'end', tone: c.tone })
         out.push({ k: 'rect', id: `c.${c.addr}`, cls: 'cu-cell', x: bx, y, w: box, h: H, r: 5, tone: c.tone })
-        if (c.v) out.push({ k: 'text', id: `c.${c.addr}.v`, cls: 'cu-value', x: bx + 9, y: y + H / 2, t: c.v, tone: c.tone })
+        if (c.v) out.push({ k: 'text', id: `c.${c.addr}.v`, cls: 'cu-value cu-word', x: bx + 9, y: y + H / 2, t: c.v, tone: c.tone })
         if (c.note) out.push({ k: 'text', id: `c.${c.addr}.note`, cls: 'nt-row-n', x: bx + box + 9, y: y + H / 2, t: c.note, tone: c.tone })
       })
       const taken: Record<string, number> = {}

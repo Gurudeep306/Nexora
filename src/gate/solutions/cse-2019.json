@@ -565,6 +565,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Fully associative: one set, so the index has 0 bits. That leaves A and D. The offset has 4 bits, so the tag has $32 - 4 = 28$: D.\n\n- **Works when:** the question says fully associative.\n- **Fails when:** the cache has several sets. Then the index takes its bits from the tag.",
       "optionAnalysis": [
         {
           "option": "A",

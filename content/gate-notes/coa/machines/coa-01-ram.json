@@ -1,0 +1,19 @@
+{
+ "kind": "computer",
+ "view": "logic/ram",
+ "title": "Four boxes: read and write",
+ "wide": true,
+ "rest": "last",
+ "hint": "Read all four boxes first. Then set write to 1, choose a word and tap “tick”.",
+ "data": {
+  "mem": [
+   5,
+   9,
+   12,
+   3
+  ],
+  "addr": "10",
+  "word": "0111",
+  "write": "0"
+ }
+}

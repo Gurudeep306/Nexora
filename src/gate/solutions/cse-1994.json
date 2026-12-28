@@ -3321,7 +3321,8 @@
       "pitfalls": [
         "Thinking the MOT is used only in pass 2 for code generation — pass 1 needs instruction lengths from it."
       ],
-      "verification": "Standard (Donovan/IBM 360) two-pass design: pass 1 tables = MOT (lengths), POT, ST, LT; pass 2 = MOT (opcodes), POT, ST, BT."
+      "verification": "Standard (Donovan/IBM 360) two-pass design: pass 1 tables = MOT (lengths), POT, ST, LT; pass 2 = MOT (opcodes), POT, ST, BT.",
+      "shortcut": "To give a label its address, pass 1 must know how long every line before it is. Lengths stand in the opcode table, so it is used in pass 1: **True**.\n\n- **Works when:** instructions have different lengths, as in the classical two-pass design.\n- **Fails when:** the question asks for the bits of the operation code. Those are written in pass 2."
     },
     "cse-1994-b-40-a": {
       "approach": "A macro is expanded at assembly time and can generate different code for different arguments; a subroutine is one fixed piece of code executed at run time. Find a macro use that a run-time call cannot reproduce.",

@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "logic/switches",
+ "title": "Five switches",
+ "rest": "last",
+ "hint": "Switch the bits off one by one.",
+ "data": {
+  "start": "11111"
+ }
+}

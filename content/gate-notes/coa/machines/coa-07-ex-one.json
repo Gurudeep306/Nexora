@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "pipeline/speedup",
+ "title": "One instruction, both machines",
+ "data": {
+  "tries": [
+   "4 3 5 4"
+  ],
+  "latch": 1,
+  "n": 1
+ }
+}

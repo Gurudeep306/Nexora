@@ -1,0 +1,21 @@
+{
+ "kind": "computer",
+ "view": "pipeline/compare",
+ "title": "The same clock",
+ "data": {
+  "old": {
+   "ghz": 2,
+   "cycles": 4
+  },
+  "now": {
+   "ghz": 2
+  },
+  "parts": [
+   {
+    "name": "Stalls",
+    "share": 25,
+    "lost": 1
+   }
+  ]
+ }
+}

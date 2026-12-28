@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "logic/size",
+ "title": "Enough for 600 boxes?",
+ "hint": "Go up by one wire until 600 boxes fit.",
+ "data": {
+  "n": 9,
+  "w": 8
+ }
+}

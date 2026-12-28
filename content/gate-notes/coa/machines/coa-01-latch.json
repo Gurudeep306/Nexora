@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "logic/latch",
+ "title": "Two gates that hold each other",
+ "wide": true,
+ "rest": "last",
+ "hint": "Tap set, then tap it back to 0. Look at Q each time.",
+ "data": {
+  "start": "0:10"
+ }
+}

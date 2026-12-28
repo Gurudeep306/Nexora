@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "logic/switches",
+ "title": "Eight switches, one number",
+ "wide": true,
+ "hint": "Tap the switches. Can you make 100?",
+ "data": {
+  "start": "01000001"
+ }
+}

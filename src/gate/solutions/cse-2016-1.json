@@ -2110,7 +2110,8 @@
       "pitfalls": [
         "Computing the drop in cycle time relative to the new value (200/800 = 25%) — that is the latency reduction, not throughput increase."
       ],
-      "verification": "Ratio of throughputs 800/600 = 1.333, i.e. +33.33%."
+      "verification": "Ratio of throughputs 800/600 = 1.333, i.e. +33.33%.",
+      "shortcut": "Two largest numbers: before 800, after 600. $800 / 600 - 1 = 33.3\\%$. The 350 and all others do not matter.\n\n- **Works when:** latches cost nothing.\n- **Fails when:** you take $1 - 600/800 = 25\\%$: that is the time saved, not the gain in throughput."
     },
     "cse-2016-1-cs-33": {
       "approach": "Concept tested: **CLA delay with bounded fan-in**. The two-level carry formula needs gates of fan-in up to $n + 1$; with fan-in at most two those become trees (or the adder becomes a multi-level CLA), giving $\\Theta(\\log n)$, which is also a lower bound for any adder.",
