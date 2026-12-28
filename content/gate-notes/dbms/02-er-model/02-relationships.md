@@ -96,16 +96,16 @@ The ratio alone never says “at least”. A relationship without any pair satis
 ::::example{#ex-hostel-pairs level="medium" title="How full can it get?" depth="quick"}
 `lives_in` is many-to-one from 30 students to 4 hostels. How many pairs can it have at most? How many if it were M:N, and how many if it were 1:1?
 
-:::step{why="N:1: each **student** has at most one line."}
-$30 \cdot 1 = 30$
+:::step{why="In N:1 each **student** has at most one line."}
+N:1 allows $30 \cdot 1 = 30$ pairs.
 :::
 
-:::step{why="M:N: every student with every hostel."}
-$30 \cdot 4 = 120$
+:::step{why="In M:N every student may be joined to every hostel."}
+M:N allows $30 \cdot 4 = 120$ pairs.
 :::
 
-:::step{why="1:1: each hostel has at most one line too."}
-$\min(30, 4) = 4$
+:::step{why="In 1:1 each hostel has at most one line too."}
+1:1 allows $\min(30, 4) = 4$ pairs.
 :::
 
 :::answer
@@ -126,12 +126,12 @@ In “many-to-one from E1 to E2” the first word belongs to E1. An entity on th
 ::::example{#ex-read-diagram view="row" level="easy" title="Letters at the ends" adds="the letter counts the box it stands at" depth="quick"}
 Customer has a 1 at its end, Order has an N. Which sentence is right: “one customer has many orders” or “one order has many customers”?
 
-:::step{why="Start at Customer and read the letter on the **other** side."}
-One customer: N orders.
+:::step{why="Start at Customer and read the letter on the **other** side: N."}
+One customer can have many orders.
 :::
 
-:::step{why="Start at Order."}
-One order: 1 customer.
+:::step{why="Start at Order. The letter on the other side is 1."}
+One order has at most one customer.
 :::
 
 :::answer
@@ -143,11 +143,11 @@ One order: 1 customer.
 4 students and 2 hostels, N:1. Draw as many lines as you can. What happens if you change the ratio to 1:1?
 
 :::step{why="Each student may hold one line."}
-4 lines
+N:1 allows 4 lines.
 :::
 
 :::step{why="With 1:1 each hostel holds one line only."}
-s2 to h1 is refused.
+Then s2 to h1 is refused.
 :::
 
 :::answer
@@ -161,12 +161,12 @@ s2 to h1 is refused.
 ::::example{#ex-crowd view="row" level="gate" title="More teachers than rooms" adds="counting forces a shared partner" depth="quick"}
 4 teachers, 3 rooms. Every teacher has exactly one room, and every room is used. What must be true about the rooms?
 
-:::step{why="4 teachers give 4 lines."}
-These 4 lines end at 3 rooms.
+:::step{why="Each of the 4 teachers has a line, and there are 3 rooms."}
+4 lines end at 3 rooms.
 :::
 
-:::step{why="Can every room have just one line?"}
-Then there would be only 3 lines.
+:::step{why="One line for each room would make only 3 lines."}
+Some room has two teachers.
 :::
 
 :::answer
@@ -209,16 +209,16 @@ Next to each box stands (min, max): how many lines **one** entity of this box ha
 ::::example{#ex-write-pairs level="medium" title="From sentences to pairs" depth="quick"}
 “Each account belongs to one or more customers. A customer may have several accounts, or none yet.” Write the pairs and the ratio.
 
-:::step{why="One account: at least 1 customer, no upper limit."}
-Account (1, N)
+:::step{why="One account has at least 1 customer and no upper limit."}
+Account has (1, N).
 :::
 
-:::step{why="One customer: 0 or more accounts."}
-Customer (0, N)
+:::step{why="One customer has 0 or more accounts."}
+Customer has (0, N).
 :::
 
-:::step{why="The two maxima are N and N."}
-M:N
+:::step{why="Both upper limits are N."}
+The ratio is M:N.
 :::
 
 :::answer
@@ -239,12 +239,12 @@ M:N
 ::::example{#ex-heads view="row" level="easy" title="Heads of departments" adds="one of the sides can be free in a 1:1" depth="quick"}
 Every department has exactly one head, a teacher. A teacher heads at most one department. Write both pairs.
 
-:::step{why="One department: at least 1 head, at most 1."}
-Department (1, 1)
+:::step{why="One department has at least 1 head and at most 1."}
+Department has (1, 1).
 :::
 
-:::step{why="One teacher: perhaps none, at most 1."}
-Teacher (0, 1)
+:::step{why="One teacher may head none, and at most 1."}
+Teacher has (0, 1).
 :::
 
 :::answer
@@ -258,12 +258,12 @@ Teacher (0, 1)
 ::::example{#ex-day-one view="row" level="medium" title="A new department" adds="total participation can make a normal day illegal" depth="quick"}
 Every department must have a teacher. Chemistry is founded before its first teacher is hired. What does the diagram say?
 
-:::step{why="Department has a double line."}
-(1, N)
+:::step{why="The line at Department is double."}
+Every department needs at least one teacher: (1, N).
 :::
 
 :::step{why="Chemistry has 0 lines."}
-This state is not allowed.
+The state of today is not allowed.
 :::
 
 :::answer
@@ -277,16 +277,16 @@ The rule is too strict for real life. If the day between is normal, the pair mus
 ::::example{#ex-two-notations view="row" level="gate" title="Two diagrams, one meaning?" adds="(min, max) stands on the opposite side of the letter" depth="quick"}
 Diagram 1 has the letters 1 at Dept and N at Emp, with a double line at Emp. Diagram 2 has (1, 1) at Emp and (0, N) at Dept. Do they say the same?
 
-:::step{why="Diagram 1, one employee: the letter at Dept is 1, and the line at Emp is double."}
-exactly one department
+:::step{why="The letter at Dept is 1, and the line at Emp is double."}
+Diagram 1: each employee has exactly one department.
 :::
 
-:::step{why="Diagram 2, one employee: read at Emp."}
-(1, 1): exactly one
+:::step{why="The pair at Emp is (1, 1)."}
+Diagram 2: each employee has exactly one department.
 :::
 
-:::step{why="One department: N employees, single line."}
-(0, N) in both
+:::step{why="Diagram 1 has N and a single line, diagram 2 has (0, N)."}
+In both, a department has any number of employees.
 :::
 
 :::answer
@@ -316,12 +316,12 @@ Try all three places.
 ::::example{#ex-two-dates level="medium" title="Two dates in a library" depth="quick"}
 “Members borrow books” is M:N. Where do `date of joining` (when somebody became a member) and `due date` (when a book must be back) belong?
 
-:::step{why="Date of joining: one value for each member, whatever is borrowed."}
-an oval at **Member**
+:::step{why="There is one date for each member, whatever is borrowed."}
+The date of joining is an oval at **Member**.
 :::
 
-:::step{why="Due date: ask “whose, and for which book?”."}
-It needs the pair.
+:::step{why="Ask “whose, and for which book?”: it needs both."}
+The due date hangs on the diamond.
 :::
 
 :::answer
@@ -343,11 +343,11 @@ Say the value to a friend. If one name makes it clear, it belongs to that box. I
 Each teacher works in one department, since a certain year. Is `since` lost if you store it with the teacher? With the department?
 
 :::step{why="One teacher has one department, so one year."}
-Nothing is lost at Teacher.
+At Teacher nothing is lost.
 :::
 
-:::step{why="CS has two teachers and one place."}
-2019 overwrites 2015.
+:::step{why="CS has two teachers and only one place."}
+At Department 2019 overwrites 2015.
 :::
 
 :::answer
@@ -361,12 +361,12 @@ Nothing is lost at Teacher.
 ::::example{#ex-move view="row" level="medium" title="The ratio changes" adds="a new ratio can push an attribute off its box" depth="quick"}
 `since` was stored with the teacher. Next year teachers may work in several departments. What must change?
 
-:::step{why="The ratio becomes M:N."}
-A teacher can have two pairs, with two years.
+:::step{why="A teacher can now have two departments, with two years."}
+The ratio becomes M:N.
 :::
 
-:::step{why="One place at Teacher is not enough."}
-One year would overwrite the other.
+:::step{why="One year would overwrite the other."}
+One place at Teacher is not enough.
 :::
 
 :::answer
@@ -381,7 +381,7 @@ Zoya stays in room 12 in May and again in June, with a different rent. Does an a
 (Zoya, 12) is in it once.
 :::
 
-:::step{why="So there is one place for the rent."}
+:::step{why="A pair has one place for the rent."}
 The second stay finds it taken.
 :::
 
@@ -418,16 +418,16 @@ same? Cut the facts into pairs, and put them together again.
 ::::example{#ex-prescriptions level="medium" title="A doctor, a patient, a medicine" depth="quick"}
 Facts: Dr. Rao gives Asha pills. Dr. Rao gives Omar drops. Dr. Sen gives Asha drops. If only the three lists of pairs are kept, which false fact appears?
 
-:::step{why="Which doctor treats whom?"}
-Rao–Asha, Rao–Omar, Sen–Asha
+:::step{why="Leave the medicine out of each fact."}
+Doctor and patient: Rao–Asha, Rao–Omar, Sen–Asha
 :::
 
-:::step{why="Who takes what, and who prescribes what?"}
-Asha–pills, Omar–drops, Asha–drops, and Rao–pills, Rao–drops, Sen–drops
+:::step{why="Do the same for the other two pairs."}
+Patient and medicine: Asha–pills, Omar–drops, Asha–drops. Doctor and medicine: Rao–pills, Rao–drops, Sen–drops
 :::
 
-:::step{why="Look for a triple with all three pairs that is not a fact."}
-Rao–Asha, Asha–drops, Rao–drops
+:::step{why="Rao–Asha, Asha–drops and Rao–drops are all there."}
+(Rao, Asha, drops) seems true, but it is not a fact.
 :::
 
 :::answer
@@ -448,8 +448,8 @@ Take two facts that share one thing. Mix them into a new triple, and look for it
 ::::example{#ex-slot view="row" level="easy" title="A free slot that is not free" adds="false facts appear in timetables too" depth="quick"}
 Arun is in R1 at 9 and in R2 at 10. Leela is in R1 at 10. What do the three lists of pairs say about Arun, R1 and 10?
 
-:::step{why="Arun–R1 is there (at 9). Arun–10 is there (in R2). R1–10 is there (Leela)."}
-all three pairs
+:::step{why="Arun–R1 comes from 9, Arun–10 from R2, and R1–10 from Leela."}
+All three pairs of (Arun, R1, 10) are there.
 :::
 
 :::answer
@@ -463,12 +463,12 @@ They say that **Arun is in R1 at 10**, which is false.
 ::::example{#ex-shops view="row" level="medium" title="Four deliveries" adds="sometimes the ghost is a real fact" depth="quick"}
 S1 brings nuts to X, bolts to Y and nuts to Y. S2 brings nuts to Y. Are any false facts made by the pairs?
 
-:::step{why="Candidate: S1, nut, Y"}
-It is one of the facts.
+:::step{why="It stands in the list."}
+S1, nut, Y is one of the facts, so no ghost.
 :::
 
-:::step{why="Candidate: S2, nut, X"}
-The pair S2–X is missing.
+:::step{why="The pair S2–X is missing."}
+S2, nut, X does not come out either.
 :::
 
 :::answer
@@ -482,12 +482,12 @@ The pair S2–X is missing.
 ::::example{#ex-degree-and-ratio view="row" level="gate" title="One book for each class" adds="a ternary relationship has ratios too" depth="quick"}
 In (teacher, course, book) the rule is: a teacher uses **one** book for a course, but another teacher may use another book. Where does the 1 stand, and how many triples are possible with 3 teachers, 4 courses, 5 books?
 
-:::step{why="Fix the other two: teacher and course."}
-At most one book: the **1** stands at Book.
+:::step{why="Fix the other two, teacher and course: there is at most one book."}
+The **1** stands at Book.
 :::
 
 :::step{why="Each pair (teacher, course) has at most one triple."}
-$3 \cdot 4 = 12$
+At most $3 \cdot 4 = 12$ triples
 :::
 
 :::answer

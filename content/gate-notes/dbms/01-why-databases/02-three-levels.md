@@ -104,20 +104,20 @@ it were gone?
 ::::example{#ex-sort-four level="medium" title="Four objects of a library" depth="quick"}
 A library database has: (P) the table `book(isbn, title, year)`, (Q) a hash index on `isbn`, (R) the list “new books this month” for the entrance screen, (S) the rule that `year` is not after today. Sort them.
 
-:::step{why="P: gone means that facts are missing for everybody."}
-conceptual
+:::step{why="Without it, facts are missing for everybody."}
+P is **conceptual**.
 :::
 
-:::step{why="Q: gone means slower, with the same answers."}
-internal
+:::step{why="Without it, everything is slower, but the answers stay the same."}
+Q is **internal**.
 :::
 
-:::step{why="R: made from `book` for one screen."}
-external
+:::step{why="It is made from `book` for one screen."}
+R is **external**.
 :::
 
-:::step{why="S: a rule about the data itself."}
-conceptual
+:::step{why="It is a rule about the data itself."}
+S is **conceptual**.
 :::
 
 :::answer
@@ -138,7 +138,7 @@ In a matching question first place the two ends. Files, blocks and indexes are i
 ::::example{#ex-two-views view="row" level="easy" title="Two views of one table" adds="there are many external schemas and one conceptual one" depth="quick"}
 The library sees roll, name and department of all students. The CS office sees roll, name and CGPA of its own students. How many external and how many conceptual schemas are there?
 
-:::step{why="Each group has its own picture."}
+:::step{why="Each group of users has its own picture."}
 2 external schemas
 :::
 
@@ -157,12 +157,12 @@ The library sees roll, name and department of all students. The CS office sees r
 ::::example{#ex-reorder view="row" level="medium" title="The rows are stored in another order" adds="order belongs to the file, not to the table" depth="quick"}
 The rows of `student` were sorted by roll number. Now they are grouped by department. Which schema changed?
 
-:::step{why="Are there new columns or new facts?"}
-No, so not the conceptual schema.
+:::step{why="There are no new columns and no new facts."}
+The conceptual schema stays.
 :::
 
-:::step{why="Does a view show something else?"}
-No. The rows of a table have no order that you may rely on.
+:::step{why="The rows of a table have no order that you may rely on, so no view shows anything new."}
+The external schemas stay.
 :::
 
 :::answer
@@ -176,16 +176,16 @@ Only the **internal** schema.
 ::::example{#ex-schema-or-state view="row" level="gate" title="Is it the schema or the state?" adds="a new row changes no schema at all" depth="quick"}
 On Monday three things happen. (P) 40 new students are entered. (Q) The table `student` gets a column `email`. (R) The file of `student` grows by 2 blocks because of P. Which of them changes a schema?
 
-:::step{why="P adds rows. The description is the same."}
-only the **instance**
+:::step{why="New rows come, but the description of the table is the same."}
+P changes only the **instance**.
 :::
 
-:::step{why="Q adds a column."}
-the conceptual **schema**
+:::step{why="A new column changes the description."}
+Q changes the conceptual **schema**.
 :::
 
-:::step{why="R: the file is longer, but its format and its order rules are the same."}
-no schema
+:::step{why="The file is longer, but its format and its order rules are the same."}
+R changes no schema.
 :::
 
 :::answer
@@ -222,16 +222,16 @@ Look at what was rewritten each time. It is always the mapping **directly above*
 ::::example{#ex-split-table level="medium" title="Splitting a table" depth="quick"}
 `student(roll, name, street, city)` becomes `student(roll, name)` and `address(roll, street, city)`. The mark sheet program reads a view `letter(name, street, city)`. What has to be rewritten, and which kind of independence is this?
 
-:::step{why="Which level changed?"}
-Two tables in place of one: conceptual.
+:::step{why="There are two tables in place of one."}
+The **conceptual** level changed.
 :::
 
-:::step{why="Can the old picture be rebuilt?"}
-Yes: join the two tables on `roll`.
+:::step{why="Nothing is lost: joining the two tables on `roll` gives the old rows."}
+The old picture can be rebuilt.
 :::
 
-:::step{why="So where is the work?"}
-Only in the rule of the view `letter`.
+:::step{why="This rule says how the view is made from the tables."}
+Only the rule of the view `letter` is rewritten.
 :::
 
 :::answer
@@ -252,12 +252,12 @@ Physical independence survives a change of the **physical** schema. Logical inde
 ::::example{#ex-new-disk view="row" level="easy" title="The files move to a faster disk" adds="moving data is a physical change" depth="quick"}
 All files are moved to a new disk. No program is changed. Which kind of independence do you see?
 
-:::step{why="Which level was touched?"}
-Where files lie: the internal level.
+:::step{why="Only the place of the files is new."}
+The **internal** level changed.
 :::
 
-:::step{why="Who has to know the new place?"}
-Only the mapping from tables to files.
+:::step{why="Nothing else ever knew the place."}
+Only the mapping from tables to files is rewritten.
 :::
 
 :::answer
@@ -271,12 +271,12 @@ Only the mapping from tables to files.
 ::::example{#ex-rename view="row" level="medium" title="A column gets a new name" adds="a view can keep an old name alive" depth="quick"}
 The column `cgpa` of `student` is renamed to `grade`. Programs read the view `report(roll, cgpa)`. Must they change?
 
-:::step{why="Which level was touched?"}
-The table itself: conceptual.
+:::step{why="The table itself has another column name."}
+The **conceptual** level changed.
 :::
 
-:::step{why="Can the view still show `cgpa`?"}
-Yes. Its rule says: take `grade` and call it `cgpa`.
+:::step{why="Its rule says: take `grade` and call it `cgpa`."}
+The view can still show `cgpa`.
 :::
 
 :::answer
@@ -290,20 +290,20 @@ Yes. Its rule says: take `grade` and call it `cgpa`.
 ::::example{#ex-which-break view="row" level="gate" title="Four changes on one evening" adds="what a view cannot rebuild breaks programs" depth="quick"}
 All programs use views. Which change must reach some program that shows phone and marks? (P) A hash index is replaced by a B+ tree. (Q) `student` gets one more column. (R) The column `phone` is dropped. (S) `student` is split in two tables with the same key.
 
-:::step{why="P is internal."}
-The programs do not notice.
+:::step{why="The change is on the internal level."}
+P: the programs do not notice.
 :::
 
-:::step{why="Q: the old views do not mention the new column."}
-They do not notice.
+:::step{why="The old views do not mention the new column."}
+Q: the programs do not notice.
 :::
 
-:::step{why="S: a join gives the old table back."}
-Only the views are rewritten.
+:::step{why="A join gives the old table back."}
+S: only the views are rewritten.
 :::
 
-:::step{why="R: the values are gone."}
-No rule can bring them back.
+:::step{why="The values are gone, and no rule can bring them back."}
+R: programs that use the column must change.
 :::
 
 :::answer

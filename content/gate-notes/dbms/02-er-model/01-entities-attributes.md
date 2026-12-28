@@ -100,20 +100,20 @@ In a **table** of the relational model each cell holds exactly one value or NULL
 ::::example{#ex-doctor level="medium" title="The card of a doctor" depth="quick"}
 A clinic writes down for each doctor: registration number, name (first, last), degrees such as MBBS and MD, date of joining, years of service. Draw the ovals.
 
-:::step{why="Which one tells all doctors apart?"}
-`registration number`: the key, underlined
+:::step{why="No two doctors share it."}
+`registration number` is the key: underlined.
 :::
 
-:::step{why="Which has parts?"}
-`name`: composite, with `first` and `last`
+:::step{why="It has the parts `first` and `last`."}
+`name` is composite.
 :::
 
-:::step{why="Which can have several values of one sort?"}
-`degrees`: multivalued, double oval
+:::step{why="One doctor can have several of one sort."}
+`degrees` is multivalued: a double oval.
 :::
 
-:::step{why="Which follows from another one?"}
-`years of service` follows from the date of joining: derived, dashed
+:::step{why="It follows from the date of joining."}
+`years of service` is derived: a dashed oval.
 :::
 
 :::answer
@@ -142,12 +142,12 @@ An oval may hold several values. A cell of a table may not. Read which of the tw
 ::::example{#ex-two-homes view="row" level="easy" title="Two addresses" adds="an attribute can be composite and multivalued at once" depth="quick"}
 A person has a home address and a college address. Each has a street, a city and a pin code. How is `address` drawn?
 
-:::step{why="Has it parts that differ in meaning?"}
-Yes: composite, so three small ovals hang on it.
+:::step{why="Its parts differ in meaning."}
+It is composite: three small ovals hang on it.
 :::
 
-:::step{why="Can one person have several?"}
-Yes: multivalued, so it gets a double border.
+:::step{why="One person can have several."}
+It is multivalued too: it gets a double border.
 :::
 
 :::answer
@@ -161,12 +161,12 @@ A **double oval with three ovals**.
 ::::example{#ex-birthday view="row" level="medium" title="The age that was stored" adds="a derived value goes wrong by itself" depth="quick"}
 A table stores `born` and `age`. Nobody changes anything, and after some months a row is wrong. Why, and what is the repair?
 
-:::step{why="Which value depends on today’s date?"}
-`age`
+:::step{why="It depends on today’s date."}
+`age` is the value that can become wrong.
 :::
 
-:::step{why="Does the store know that a birthday has passed?"}
-No. Nobody wrote anything.
+:::step{why="Nobody wrote anything on the birthday."}
+The stored number stays as it was.
 :::
 
 :::answer
@@ -181,11 +181,11 @@ Do not store the **derived** attribute. Work it out from `born` when it is asked
 Someone stores the text “94, 98” in the cell `phone` of Asha. A program looks for the owner of phone 98. What does it find?
 
 :::step{why="The cell holds **one** value: the whole text."}
-“94, 98” is not equal to 98.
+“94, 98” is not equal to 98, so Asha is not found.
 :::
 
-:::step{why="What does the model ask for?"}
-One value in each cell, so one row for each phone.
+:::step{why="The model asks for one value in each cell."}
+Write one row for each phone.
 :::
 
 :::answer
@@ -199,12 +199,12 @@ It finds **nobody**. A multivalued attribute needs a table of its own.
 ::::example{#ex-flight-key view="row" level="gate" title="A key of two attributes" adds="a composite key is not a composite attribute" depth="quick"}
 A flight number such as 6E-204 flies every day. An entity of `Flight` is one departure. Which key does it have, and is this key a composite attribute?
 
-:::step{why="Is the number enough?"}
-No, it is there on every day.
+:::step{why="The same number flies every day."}
+The number alone is no key.
 :::
 
-:::step{why="Number and day together?"}
-No two departures share both.
+:::step{why="No two departures share both."}
+Number and day together are the key.
 :::
 
 :::answer
@@ -240,16 +240,16 @@ one at a time, and give every word its symbol yourself.
 ::::example{#ex-clinic level="medium" title="Two sentences of a clinic" depth="quick"}
 “Doctors treat patients. Patients are admitted to wards, and each ward has a floor.” Draw it.
 
-:::step{why="Nouns with facts of their own"}
-Doctor, Patient, Ward: three rectangles
+:::step{why="These nouns have facts of their own."}
+Doctor, Patient and Ward are rectangles.
 :::
 
-:::step{why="Verbs, each with its two nouns"}
-treats (Doctor, Patient), admitted to (Patient, Ward): two diamonds
+:::step{why="Each verb joins two of the nouns."}
+Two diamonds: *treats* (Doctor, Patient) and *admitted to* (Patient, Ward).
 :::
 
-:::step{why="What is a floor here?"}
-It only describes a ward: an oval at Ward
+:::step{why="It only describes a ward."}
+Floor is an oval at Ward.
 :::
 
 :::answer
@@ -270,12 +270,12 @@ Take one sentence, and find its diamond in each option. Its lines must end at th
 ::::example{#ex-check view="row" level="easy" title="A diagram against its text" adds="a diamond can be tied to the wrong box" depth="quick"}
 The text says: doctors treat patients, patients lie in wards. In the diagram “lies in” joins Doctor and Ward. Is it right?
 
-:::step{why="First sentence: “treats” joins Doctor and Patient."}
-correct
+:::step{why="“treats” must join Doctor and Patient, and it does."}
+The first sentence is drawn right.
 :::
 
-:::step{why="Second sentence: “lies in” should join Patient and Ward."}
-It joins Doctor and Ward.
+:::step{why="“lies in” must join Patient and Ward."}
+The diagram joins Doctor and Ward: wrong.
 :::
 
 :::answer
@@ -289,12 +289,12 @@ It joins Doctor and Ward.
 ::::example{#ex-city view="row" level="medium" title="The city gets facts of its own" adds="an oval turns into a box when it gets properties" depth="quick"}
 A student has a city. Later the college also wants the state of each city. What changes in the diagram?
 
-:::step{why="What is a state a fact about?"}
-About the city, not about the student.
+:::step{why="A state is a fact about the city, not about the student."}
+`state` does not belong to Student.
 :::
 
-:::step{why="May an oval have a property of another thing?"}
-No. Parts of a composite attribute still describe the student.
+:::step{why="Even the parts of a composite attribute must describe the student."}
+An oval cannot carry a property of another thing.
 :::
 
 :::answer
@@ -308,12 +308,12 @@ No. Parts of a composite attribute still describe the student.
 ::::example{#ex-loan-thing view="row" level="gate" title="Is a loan a box or a diamond?" adds="what is counted and referred to needs a box" depth="quick"}
 “Members borrow books” gave a diamond. Now the library sends a reminder for each loan and charges a fine for it. Payments refer to one loan. What should Loan be?
 
-:::step{why="Does somebody refer to a loan itself?"}
-Yes, a payment does.
+:::step{why="A payment refers to one certain loan."}
+The loan is a thing of its own.
 :::
 
-:::step{why="Can a diamond be an end of another diamond?"}
-Not in the plain ER model.
+:::step{why="In the plain ER model a diamond joins only boxes."}
+A diamond cannot be joined to a payment.
 :::
 
 :::answer

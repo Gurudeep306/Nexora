@@ -91,16 +91,16 @@ The danger is to follow the arrows the wrong way: from the deleted row to the ro
 ::::example{#ex-comments level="medium" title="Replies under a comment" depth="quick"}
 comment(cno, reply_to): (1, NULL), (2, 1), (3, 1), (4, 2), (5, 4), (6, 3). reply_to points at cno, on delete cascade. Comment 2 is deleted. Which rows go too?
 
-:::step{why="List: 2. Who has reply_to = 2?"}
-4
+:::step{why="Look for reply_to = 2."}
+Comment 4 goes. List: 2, 4
 :::
 
-:::step{why="List: 2, 4. Who has reply_to = 4?"}
-5
+:::step{why="Look for reply_to = 4."}
+Comment 5 goes. List: 2, 4, 5
 :::
 
-:::step{why="Who has reply_to = 5?"}
-nobody
+:::step{why="Nobody has reply_to = 5."}
+The wave ends.
 :::
 
 :::answer
@@ -129,16 +129,16 @@ Ask first: who points at the **deleted row**, and what does **that** arrow say? 
 ::::example{#ex-manager view="row" level="easy" title="Who goes with the manager?" adds="the row itself is not counted as additional" depth="quick"}
 emp(emp, boss): (1, NULL), (2, 1), (3, 1), (4, 2), (5, 4), (6, 3), on delete cascade. How many **additional** rows go when 2 is deleted?
 
-:::step{why="boss = 2"}
-4
+:::step{why="Look for boss = 2."}
+Employee 4 goes.
 :::
 
-:::step{why="boss = 4"}
-5
+:::step{why="Look for boss = 4."}
+Employee 5 goes.
 :::
 
-:::step{why="boss = 5"}
-none
+:::step{why="Nobody has boss = 5."}
+The wave ends.
 :::
 
 :::answer
@@ -152,16 +152,16 @@ none
 ::::example{#ex-ring view="row" level="medium" title="A ring of rows" adds="the wave can come back to its start" depth="quick"}
 R(K, F): (1, 2), (2, 3), (3, 1), (4, 2), (5, 5), on delete cascade. Delete (3, 1). What is left?
 
-:::step{why="F = 3"}
-row 2
+:::step{why="Look for F = 3."}
+Row 2 goes.
 :::
 
-:::step{why="F = 2"}
-rows 1 and 4
+:::step{why="Look for F = 2."}
+Rows 1 and 4 go.
 :::
 
-:::step{why="F = 1"}
-row 3, which is gone already. F = 4: none.
+:::step{why="F = 1 is only in row 3, which is gone already. F = 4 is nowhere."}
+The wave ends.
 :::
 
 :::answer
@@ -175,12 +175,12 @@ Only **(5, 5).** Three additional rows went. A row on the list is never added tw
 ::::example{#ex-new-key view="row" level="medium" title="The key itself changes" adds="update cascade passes on only the changed key" depth="quick"}
 student.dept_id points at department, on update cascade. club.roll points at student. CS becomes CSE. Which rows change?
 
-:::step{why="Students 1 and 2 have CS."}
-they become CSE
+:::step{why="They hold the old value CS."}
+Students 1 and 2 become CSE.
 :::
 
-:::step{why="Did a key of student change?"}
-No: roll is the same.
+:::step{why="roll, the key of student, is the same."}
+Nothing goes on to `club`.
 :::
 
 :::answer
@@ -194,12 +194,12 @@ No: roll is the same.
 ::::example{#ex-stopped view="row" level="gate" title="A restrict behind a cascade" adds="one refusal undoes all" depth="quick"}
 orders points at customer with cascade. invoice points at orders with restrict. Customer c1 has the orders 1 and 2, and an invoice exists for order 2. Delete c1. What happens?
 
-:::step{why="The cascade reaches orders 1 and 2."}
-both would go
+:::step{why="They point at customer c1 with cascade."}
+Orders 1 and 2 would go.
 :::
 
-:::step{why="invoice points at order 2 and restricts."}
-refused
+:::step{why="An invoice points at order 2 with restrict."}
+The delete is refused.
 :::
 
 :::answer
@@ -213,12 +213,12 @@ refused
 ::::example{#ex-chain-of-numbers view="row" level="gate" title="Which rows can go?" adds="an inequality passes along the chain" depth="quick"}
 step(low, high) with low < high in each row. low is the key, high points at low of the same table, on delete cascade. (x, y) is deleted. Can a row (z, w) with z > x go too?
 
-:::step{why="Rows with high = x go."}
-their low is below x
+:::step{why="Rows that point at x go, and in each row low < high."}
+The first rows have high = x and low < x.
 :::
 
-:::step{why="The next ones have an even smaller high."}
-$w < x$
+:::step{why="The next rows point at these smaller numbers."}
+For them $w < x$ and $z < x$.
 :::
 
 :::answer

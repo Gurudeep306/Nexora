@@ -93,16 +93,16 @@ $$\text{cardinality} \le d_1 \cdot d_2 \cdots d_n, \qquad \text{number of instan
 ::::example{#ex-small-world level="medium" title="How many rows are possible?" depth="quick"}
 seat(row, side) with row from 1 to 5 and side left or right. What is the degree, how many tuples can an instance have at most, and how many different instances exist?
 
-:::step{why="Attributes: row, side."}
-degree 2
+:::step{why="The attributes are row and side."}
+The degree is 2.
 :::
 
-:::step{why="Each row with each side."}
-at most $5 \cdot 2 = 10$ tuples
+:::step{why="Each row can stand with each side."}
+There are at most $5 \cdot 2 = 10$ tuples.
 :::
 
 :::step{why="Every one of the 10 tuples is in or out."}
-$2^{10}$ instances
+There are $2^{10}$ instances.
 :::
 
 :::answer
@@ -123,12 +123,12 @@ Cover all rows with your hand. What you can still count belongs to the schema: t
 ::::example{#ex-count view="row" level="easy" title="Read both sizes" adds="cells are not a size with a name" depth="quick"}
 enrolled(roll, course_id, marks) has four rows, and one mark is missing. Give degree and cardinality.
 
-:::step{why="Names in the heading"}
-3
+:::step{why="Count the names in the heading."}
+The degree is 3.
 :::
 
-:::step{why="Rows, with the one that has an empty cell"}
-4
+:::step{why="Count the rows. The one with an empty cell is a row too."}
+The cardinality is 4.
 :::
 
 :::answer
@@ -143,15 +143,15 @@ enrolled(roll, course_id, marks) has four rows, and one mark is missing. Give de
 R has columns (A, B) and rows (1, x), (2, y). S has columns (B, A) and rows (y, 2), (x, 1), (y, 2). Do both show the same relation?
 
 :::step{why="Put the columns of S into the order A, B."}
-(2, y), (1, x), (2, y)
+S has (2, y), (1, x), (2, y).
 :::
 
 :::step{why="A set holds (2, y) once."}
-{(2, y), (1, x)}
+S is {(2, y), (1, x)}.
 :::
 
-:::step{why="Order of rows does not count."}
-the same set as R
+:::step{why="The order of rows does not count."}
+This is the same set as R.
 :::
 
 :::answer
@@ -162,12 +162,12 @@ the same set as R
 ::::example{#ex-largest view="row" level="gate" title="How many instances?" adds="a relation is a subset of all possible rows" depth="quick"}
 A has 2 possible values, B has 3. How many tuples can R(A, B) have at most? How many instances of R exist?
 
-:::step{why="Each value of A with each value of B"}
-$2 \cdot 3 = 6$ tuples
+:::step{why="Each value of A stands with each value of B."}
+$2 \cdot 3 = 6$ tuples are possible.
 :::
 
 :::step{why="An instance takes any subset of these 6."}
-$2^6$
+There are $2^6$ instances.
 :::
 
 :::answer
@@ -209,16 +209,16 @@ Perhaps the field does not fit at all, like “maiden name” for a company. The
 ::::example{#ex-zoya level="medium" title="One row, three questions" depth="quick"}
 Zoya has year 1 and no department. Is the row found by (a) dept_id = CS, (b) dept_id ≠ CS, (c) dept_id = CS or dept_id ≠ CS?
 
-:::step{why="(a) An empty place is compared."}
-unknown
+:::step{why="An empty place is compared."}
+(a) is unknown.
 :::
 
-:::step{why="(b) The same again"}
-unknown
+:::step{why="The same empty place is compared."}
+(b) is unknown.
 :::
 
-:::step{why="(c) unknown or unknown"}
-unknown
+:::step{why="Neither side is true."}
+(c) unknown or unknown is unknown.
 :::
 
 :::answer
@@ -239,12 +239,12 @@ Imagine first one value in the empty place, then another. If the whole condition
 ::::example{#ex-both-halves view="row" level="easy" title="A question and its opposite" adds="unknown rows are in neither list" depth="quick"}
 Four students have the departments CS, EE, CS and NULL. How many are found by “= CS”, how many by “≠ CS”?
 
-:::step{why="“= CS” is true for two."}
-2
+:::step{why="Two students have CS."}
+“= CS” finds 2.
 :::
 
-:::step{why="“≠ CS” is true for EE only."}
-1
+:::step{why="Only EE is a value that is not CS."}
+“≠ CS” finds 1.
 :::
 
 :::answer
@@ -258,12 +258,12 @@ Four students have the departments CS, EE, CS and NULL. How many are found by �
 ::::example{#ex-two-nulls view="row" level="medium" title="Two empty places" adds="NULL is not equal to NULL" depth="quick"}
 Vik and Zoya both have no department. Does the question “which pairs of students have the same dept_id?” find this pair?
 
-:::step{why="Compare the two places."}
-NULL = NULL
+:::step{why="Both places are empty."}
+The test is NULL = NULL.
 :::
 
-:::step{why="A comparison with NULL"}
-unknown
+:::step{why="Every comparison with NULL is unknown."}
+The pair does not pass.
 :::
 
 :::answer
@@ -274,16 +274,16 @@ unknown
 ::::example{#ex-and-or view="row" level="gate" title="Unknown meets true and false" adds="one side can decide alone" depth="quick"}
 Ravi (CS, year 2), Omar (ME, year 1), Zoya (NULL, year 1), Vik (NULL, year 4). Who is found by “CS or year 1”, and who by “CS and year 1”?
 
-:::step{why="Zoya with “or”: unknown or true"}
-true
+:::step{why="One true decides “or”."}
+Zoya: unknown or true is true.
 :::
 
-:::step{why="Vik with “or”: unknown or false"}
-unknown
+:::step{why="Neither side is true."}
+Vik: unknown or false is unknown.
 :::
 
-:::step{why="“and”: no row has both answers true."}
-nobody
+:::step{why="“and” needs two true answers, and no row has them."}
+“and” finds nobody.
 :::
 
 :::answer
