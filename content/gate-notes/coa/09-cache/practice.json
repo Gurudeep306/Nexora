@@ -1158,5 +1158,148 @@
    "ex-rivals"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-08-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A read takes 4 ns if it hits in the cache and 64 ns **in all** if it misses. The hit rate is 90%. What is the average read time in ns?",
+  "answer": 10,
+  "solution": [
+   "64 ns are the whole time, so a miss takes 60 ns more than a hit.",
+   "$4 + 0.1 \\times 60 = 10$ ns.",
+   "The other way: $0.9 \\times 4 + 0.1 \\times 64 = 3.6 + 6.4 = 10$."
+  ],
+  "concept": "Whole miss time: weigh the two times.",
+  "common_wrong": [
+   {
+    "answer": 10.4,
+    "why": "That adds the 4 ns to a time that contains them already."
+   }
+  ],
+  "blocks": [
+   "trick-look-first",
+   "ex-whole"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-08-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A cache with blocks of 128 bytes hits in 2 ns, with a hit rate of 95%. On a miss, the first word of the block arrives after 40 ns more, and each further word after 4 ns. A word has 64 bits. What is the average access time in ns, if the processor waits for the whole block?",
+  "answer": 7,
+  "solution": [
+   "$128/8 = 16$ words in a block.",
+   "Penalty: $40 + 15 \\times 4 = 100$ ns.",
+   "$2 + 0.05 \\times 100 = 7$ ns."
+  ],
+  "concept": "Build the penalty first: one first word, the rest follow.",
+  "common_wrong": [
+   {
+    "answer": 7.2,
+    "why": "That counts 16 further words. The first one is in the 40 ns."
+   },
+   {
+    "answer": 4,
+    "why": "That stops after the first word. The question says the whole block."
+   }
+  ],
+  "blocks": [
+   "ex-first-word",
+   "trap-first"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-08-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A processor has a CPI of 1.2 if nothing misses. 40% of the instructions load or store. 2% of the instruction fetches and 4% of the data accesses miss. Each miss costs 50 cycles. What is the CPI with misses?",
+  "answer": 3,
+  "solution": [
+   "Fetches: $1 \\times 0.02 \\times 50 = 1$ cycle for each instruction.",
+   "Data: $0.4 \\times 0.04 \\times 50 = 0.8$ cycles.",
+   "$1.2 + 1 + 0.8 = 3$."
+  ],
+  "concept": "Accesses per instruction × miss rate × penalty, for fetches and for data.",
+  "common_wrong": [
+   {
+    "answer": 4.2,
+    "why": "That lets every instruction go for data. Only 40% do."
+   },
+   {
+    "answer": 2,
+    "why": "The misses of the fetches are missing."
+   }
+  ],
+  "blocks": [
+   "ex-cpi"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-08-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A cache hits in 3 ns with a hit rate of 0.92, and a miss costs 50 ns more. A larger cache would hit in 5 ns, with the same penalty. What is the smallest hit rate for which the larger cache is **not slower** on average?",
+  "answer": 0.96,
+  "solution": [
+   "A hit takes 2 ns more. That must be saved by misses: $2/50 = 0.04$.",
+   "$0.92 + 0.04 = 0.96$. Check: $3 + 0.08 \\times 50 = 7$ and $5 + 0.04 \\times 50 = 7$."
+  ],
+  "concept": "Extra hit time ÷ penalty = how far the miss rate must fall.",
+  "common_wrong": [
+   {
+    "answer": 0.04,
+    "why": "That is the miss rate. The hit rate is asked."
+   }
+  ],
+  "blocks": [
+   "trick-budget",
+   "ex-target"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-08-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A cache hits in 2 ns, the miss rate is 5% and the miss penalty 80 ns. Which single change makes the average access time shortest?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Hit time 1 ns instead of 2 ns"
+   },
+   {
+    "l": "B",
+    "t": "Miss rate 2.5% instead of 5%"
+   },
+   {
+    "l": "C",
+    "t": "Miss penalty 60 ns instead of 80 ns"
+   },
+   {
+    "l": "D",
+    "t": "Hit rate 96% instead of 95%"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Now: $2 + 0.05 \\times 80 = 6$ ns.",
+   "A: 5 ns. B: $2 + 0.025 \\times 80 = 4$ ns. C: $2 + 0.05 \\times 60 = 5$ ns. D: $2 + 0.04 \\times 80 = 5.2$ ns."
+  ],
+  "concept": "Look which part of the sum is largest, and what the change does to it.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Halving the hit time saves 1 ns, but misses cost 4 ns on average."
+   }
+  ],
+  "blocks": [
+   "fig-average",
+   "ex-max-penalty"
+  ],
+  "source": "nexora"
  }
 ]

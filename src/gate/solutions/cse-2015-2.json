@@ -2254,6 +2254,7 @@
         "number": 14,
         "matchesKey": true
       },
+      "shortcut": "“Takes 50 ns on a cache miss” is the whole time, so 45 ns more than a hit: $5 + 0.2 \\times 45 = 14$ ns.\n\n- **Works when:** the time of the whole access is given.\n- **Fails when:** 50 ns were the penalty. Then it would be $5 + 0.2 \\times 50 = 15$.",
       "pitfalls": [
         "Adding the hit time to the miss time ($0.2 \\times 55$) gives 15 — the question already states the total time of a missing read."
       ],

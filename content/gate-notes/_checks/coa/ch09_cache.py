@@ -539,6 +539,57 @@ answer("nx-coa-09-07-q03", walk(128, 128, 4, 32, 128) / walk(128, 128, 4, 32, 12
 answer("nx-coa-09-07-q04", missed(variables(dict(X=0x1230, Y=0x1634, Z=0x123C), 5, K, 16)))
 answer("nx-coa-09-07-q05", choices(**{k: (i * 64 + j) * 8 // 32 % 128 == 0 for k, (i, j) in dict(A=(0, 3), B=(4, 0), C=(8, 0), D=(8, 5)).items()}))
 
+# ================================================================ 8 average time
+def average(hit, t, extra):
+    return t + (1 - hit) * extra
+
+
+def needed(wish, t, penalty):
+    """The smallest hit rate for an average of at most `wish`."""
+    return 1 - (wish - t) / penalty
+
+
+assert isclose(average(.98, 1, 100), 3) and isclose(average(.8, 5, 30), 11)
+assert isclose(average(.9, 2, 60), 8) and (20 * 2 + 2 * 60) / 20 == 8
+assert isclose(needed(average(.9, 5, 100), 8, 100), .93)
+
+
+@proves("trick-look-first", "ex-extra", "ex-whole", "ex-first-word", "ex-cpi", "cse-2015-2-cs-24", "cse-2020-cs-21", "cse-1998-b-70")
+def look_first():
+    """Hit time + miss rate x extra time equals the weighed whole times; asking both at once gives less."""
+    for h, t, whole in product((.5, .8, .99), (1, 5), (20, 50)):
+        assert isclose(average(h, t, whole - t), h * t + (1 - h) * whole)
+    assert .8 * 5 + .2 * (50 - 5) < average(.8, 5, 45)
+    key("cse-2015-2-cs-24", round(average(.8, 5, 45)))
+    key("cse-2020-cs-21", round(average(.94, 3, 20 + (256 // 8 - 1) * 5), 1))
+    assert isclose(average(.95, 4, 80), 8) and isclose(average(.75, 10, 80), 30) and isclose(average(.9, 2, 30 + 7 * 4), 7.8)
+    assert isclose(1 + 1 * .01 * 100 + .3 * .05 * 100, 3.5) and 2.5 / 3.5 > 2 / 3
+    k, m = 4, 3
+    for l in (3, 4, 8):  # the loop of k * m blocks fits
+        assert misses(list(range(k * m)) * 100, l, k) == k * m
+    assert misses(list(range(k * m)) * 100, 1, k) == 100 * k * m
+    assert "0.99" in BANK["cse-1998-b-70"]["answer"] and "h = 0 " in BANK["cse-1998-b-70"]["answer"]
+
+
+@proves("trick-budget", "ex-wish", "ex-slower", "ex-max-penalty", "cse-2022-cs-23")
+def pay_with_misses():
+    """d more for a hit costs d / penalty of the miss rate; with a fixed whole miss time it is another number."""
+    assert isclose(needed(average(.8, 10, 100), 15, 100), .8 + 5 / 100)
+    key("cse-2022-cs-23", round(needed(average(.8, 10, 100), 15, 100), 2))
+    whole = 110
+    assert not isclose(needed(average(.8, 10, whole - 10), 15, whole - 15), .85)
+    assert isclose(needed(6, 2, 40), .9)
+    assert .83 < needed(average(.75, 4, 60), 9, 60) < .84 and average(.83, 9, 60) > 19 >= average(.84, 9, 60)
+    assert isclose((5 - 1) / .04, 100) and isclose((5 - 1) / .02, 200)
+
+
+answer("nx-coa-09-08-q01", round(average(.9, 4, 64 - 4), 9))
+answer("nx-coa-09-08-q02", round(average(.95, 2, 40 + 15 * 4), 9))
+answer("nx-coa-09-08-q03", round(1.2 + .02 * 50 + .4 * .04 * 50, 9))
+answer("nx-coa-09-08-q04", round(needed(average(.92, 3, 50), 5, 50), 9))
+_now = average(.95, 2, 80)
+answer("nx-coa-09-08-q05", max({"A": _now - average(.95, 1, 80), "B": _now - average(.975, 2, 80), "C": _now - average(.95, 2, 60), "D": _now - average(.96, 2, 80)}.items(), key=lambda x: x[1])[0])
+
 # ================================================================ the end
 all_answered("nx-coa-09-")
 finish("09-cache")

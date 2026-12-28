@@ -163,6 +163,7 @@ fig("ex-two-way", "vars", "Rivals with two lines", None, tries=["X=2F08, Y=6F08,
 # ---------------------------------------------------------------- 08 average time
 fig("milk", "average", "Milk from the corner shop", "Some days the shop has none, and you go on to the market.", True, hit=80, t=5, miss=30, unit="min", names={"hit": "in the shop", "miss": "on to the market", "many": "days"})
 fig("average", "average", "Twenty accesses on one clock", "Change the hit rate, then read the number the other way.", True, hit=90, t=2, miss=60, both=True)
+fig("both", "average", "50 ns more, or 50 ns in all?", "Switch the meaning of the number and compare the two averages.", True, hit=80, t=5, miss=50, both=True, reading="whole")
 fig("ex-extra", "average", "The penalty comes on top", None, hit=95, t=4, miss=80)
 fig("ex-whole", "average", "The whole miss is given", None, hit=75, t=10, miss=90, reading="whole")
 fig("target", "target", "Which hit rate is enough?", "Pull the point along the line.", True, t0=5, h0=0.9, t1=8, penalty=100)

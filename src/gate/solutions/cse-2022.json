@@ -1836,6 +1836,7 @@
         "number": 0.85,
         "matchesKey": true
       },
+      "shortcut": "A hit takes 5 ns more. The misses have to save that: $5/100 = 0.05$. So $0.80 + 0.05 = 0.85$.\n\n- **Works when:** the penalty stays the same and is extra time.\n- **Fails when:** the hit time is inside the 100 ns. Then set up both averages.",
       "pitfalls": [
         "The other convention $h\\,t_c + (1-h)\\,t_m$ gives $28 \\ge 15h + 100(1-h)$, i.e. $h \\ge 72/85 = 0.847 \\approx 0.85$ — same answer here."
       ],
