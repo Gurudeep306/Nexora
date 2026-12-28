@@ -5133,6 +5133,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "One way has 16 KB, 14 bits, so the tag has 18 bits: 1.8 ns. Then the multiplexer: $1.8 + 0.6 = 2.4$ ns, A. The two comparators work at the same time.\n\n- **Works when:** comparing comes first and choosing after it.\n- **Fails when:** you use the direct mapped tag of 17 bits: 2.3 ns is offered as B.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -5186,6 +5187,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Direct mapped: tag $= 32 - 15 = 17$ bits, so 1.7 ns: D. There is only one line to look at, so no multiplexer.\n\n- **Works when:** direct mapped, and only comparing is counted.\n- **Fails when:** you add the multiplexer out of habit: 2.3 ns is offered as B.",
       "optionAnalysis": [
         {
           "option": "A",

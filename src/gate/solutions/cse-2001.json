@@ -3611,6 +3611,7 @@
         "value": "$4096$ sets ($2^{12}$)",
         "matchesKey": true
       },
+      "shortcut": "Divide in powers of two: $2^{18}/2^4/2^2 = 2^{12} = 4096$ sets. The 32 bits of the address play no part.\n\n- **Works when:** size, block and ways are given in powers of two.\n- **Fails when:** you stop at $2^{14}$: those are the lines.",
       "pitfalls": [
         "Dividing by the block size only gives the number of lines (16384), not sets."
       ],
@@ -3672,6 +3673,7 @@
         "value": "4 comparators, each 16 bits wide",
         "matchesKey": true
       },
+      "shortcut": "As many comparators as ways: **4**. Each is as wide as the tag: one way has 64 KB, so $32 - 16 = 16$ bits.\n\n- **Works when:** all tags of a set are compared at once.\n- **Fails when:** the cache is fully associative: then every line has a comparator.",
       "pitfalls": [
         "Not 4096 × 4: comparators are shared across sets, only the selected set is compared."
       ],
@@ -3730,6 +3732,7 @@
         "value": "$2^{14} \\times 16$ bits $= 32768$ bytes ($32$ KB)",
         "matchesKey": true
       },
+      "shortcut": "16 K lines with 16 bits (2 bytes) each: $16\\text{ K} \\times 2 = $ **32 KB**.\n\n- **Works when:** the tag is a whole number of bytes, and no extra bits are counted.\n- **Fails when:** valid or dirty bits are stored too. Then multiply in bits, and divide by 8 last.",
       "pitfalls": [
         "Valid/dirty bits are not asked — only tag bits."
       ],

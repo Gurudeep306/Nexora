@@ -396,6 +396,57 @@ answer("nx-coa-09-05-q03", "A")
 answer("nx-coa-09-05-q04", round(mixed(.8, .9, 1, 11, 2, 22), 9))
 answer("nx-coa-09-05-q05", round(3 + .05 * (80 + .25 * 80), 9))
 
+# ================================================================ 6 hardware
+def directory(bits, size, block, ways, extra=0):
+    """Bits beside the data."""
+    return size // block * (fields(bits, size, block, ways)[0] + extra)
+
+
+def hit_time(bits, size, block, ways, per_bit, choose, read=0.0):
+    """Read, compare one tag, choose the way (choose: time of the whole choice)."""
+    return read + fields(bits, size, block, ways)[0] * per_bit + (choose if ways > 1 else 0)
+
+
+assert directory(32, 64 * K, 32, 4, 4) == 45056 == 44 * K and 45056 / 8 / K == 5.5 and round(45056 / 8 / (64 * K), 2) == .09
+assert isclose(hit_time(32, 16 * K, 32, 2, .1, .5, .8), 3.2) and isclose(hit_time(32, 16 * K, 32, 1, .1, .5, .8), 2.6)
+
+
+@proves("trick-lines-entry", "ex-only-tags", "ex-valid-dirty", "ex-directory", "cse-2001-b-57-a", "cse-2001-b-57-c", "cse-2001-b-57-e",
+        "cse-2008-cs-71", "cse-2011-cs-43", "cse-2012-cs-55", "cse-2023-cs-54")
+def lines_times_entry():
+    """K lines times bits is Kbits; bytes need a division by 8."""
+    assert directory(24, 8 * K, 16, 1) == 5632
+    assert directory(32, 16 * K, 64, 2, 2) == 5376
+    assert directory(36, 128 * K, 32, 8, 5) == 108 * K and fields(36, 128 * K, 32, 8)[0] == 22
+    tag, index, _ = fields(32, 256 * K, 16, 4)
+    key("cse-2001-b-57-a", 2 ** index)
+    assert BANK["cse-2001-b-57-c"]["answer"].startswith(f"4 comparators of {tag} bits")
+    assert BANK["cse-2001-b-57-e"]["answer"].startswith(f"{directory(32, 256 * K, 16, 4) // 8 // K} KB")
+    for qid, bits in (("cse-2008-cs-71", directory(32, 64 * K, 16, 2)), ("cse-2012-cs-55", directory(32, 256 * K, 32, 4, 4))):
+        pick(qid, {k: v == f"{bits // K} Kbits" for k, v in options(qid).items()})
+    bits = directory(32, 8 * K, 32, 1, 2)
+    assert bits % 21 == 0 and [int(v.split()[0]) % 21 == 0 for v in options("cse-2011-cs-43").values()].count(True) == 1
+    pick("cse-2011-cs-43", {k: v == f"{bits} bits" for k, v in options("cse-2011-cs-43").items()})
+    key("cse-2023-cs-54", fields(32, 64 * K, 64, 8)[0])
+
+
+@proves("trick-delay", "ex-direct-delay", "ex-four-delay", "ex-worth-it", "cse-2006-cs-74", "cse-2006-cs-75")
+def compare_then_choose():
+    """One more tag bit and the multiplexer; if the two overlapped, the longer one would count."""
+    h1, h2 = hit_time(32, 32 * K, 32, 2, .1, .6), hit_time(32, 32 * K, 32, 1, .1, .6)
+    for qid, h in (("cse-2006-cs-74", h1), ("cse-2006-cs-75", h2)):
+        pick(qid, {k: isclose(float(v.split()[0]), h) for k, v in options(qid).items()})
+    assert max(1.8, .6) != h1
+    assert isclose(hit_time(32, 64 * K, 64, 1, .05, 0, 1), 1.8) and isclose(hit_time(32, 64 * K, 64, 4, .05, 2 * .4, 1), 2.7)
+    assert isclose(2.6 + .05 * 40, 4.6) and isclose(3.2 + .03 * 40, 4.4) and 2.6 + .05 * 20 < 3.2 + .03 * 20
+
+
+answer("nx-coa-09-06-q01", directory(30, 64 * K, 32, 4, 4) // K)
+answer("nx-coa-09-06-q02", {(1, 26): "A", (64, 20): "B", (64, 26): "C", (26, 64): "D"}[(64, fields(32, 4 * K, 64, 64)[0])])
+answer("nx-coa-09-06-q03", next(w for w in (1, 2, 4, 8, 16) if directory(32, 32 * K, 64, w, 1) == 10 * K))
+answer("nx-coa-09-06-q04", round(hit_time(32, 64 * K, 64, 8, 1 / 20, .75), 9))
+answer("nx-coa-09-06-q05", round(max(.6 + 1.4, 1.2) + .5, 9))
+
 # ================================================================ the end
 all_answered("nx-coa-09-")
 finish("09-cache")

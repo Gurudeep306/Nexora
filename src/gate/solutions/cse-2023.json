@@ -9978,7 +9978,7 @@
         "number": 19,
         "matchesKey": true
       },
-      "shortcut": "TAG $=$ address bits $-\\log_2(\\text{cache size}/\\text{ways})=32-\\log_2(2^{16}/2^3)=32-13=19$.",
+      "shortcut": "One way has $64/8 = 8$ KB, 13 bits. Tag $= 32 - 13 = 19$. The block size is missing, and you do not need it.\n\n- **Works when:** capacity, ways and address length are given.\n- **Fails when:** INDEX or OFFSET alone is asked: then the block must be known.",
       "pitfalls": [
         "Thinking the block size is needed — it only shifts bits between INDEX and OFFSET.",
         "Using $\\log_2(64\\text{ KB})=16$ (direct-mapped thinking) → tag 16. Associativity 8 removes 3 index bits and adds them to the tag."

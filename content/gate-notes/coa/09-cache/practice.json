@@ -851,5 +851,154 @@
    "ex-dirty-share"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-06-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A 4-way set associative write back cache holds 64 KB in blocks of 32 bytes. Addresses have 30 bits. Each line stores its tag, a valid bit, a dirty bit and 2 replacement bits. How large is the tag memory in **Kbits** (1 K = 1024)?",
+  "answer": 40,
+  "solution": [
+   "One way has 16 KB, 14 bits: the tag has $30 - 14 = 16$ bits.",
+   "One entry: $16 + 1 + 1 + 2 = 20$ bits.",
+   "$2^{16}/2^5 = 2$ K lines, so $2 \\times 20 = 40$ Kbits."
+  ],
+  "concept": "Lines times the bits of one entry.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "That is lines divided by 4: only one entry for each set."
+   },
+   {
+    "answer": 32,
+    "why": "The 4 extra bits are missing."
+   }
+  ],
+  "blocks": [
+   "trick-lines-entry",
+   "ex-entry"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-06-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A fully associative cache holds 4 KB in blocks of 64 bytes. Addresses have 32 bits. Which comparators does it need?",
+  "options": [
+   {
+    "l": "A",
+    "t": "1 comparator of 26 bits"
+   },
+   {
+    "l": "B",
+    "t": "64 comparators of 20 bits"
+   },
+   {
+    "l": "C",
+    "t": "64 comparators of 26 bits"
+   },
+   {
+    "l": "D",
+    "t": "26 comparators of 64 bits"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Every line may hold the block: $4096/64 = 64$ lines, 64 comparators.",
+   "No index, offset 6 bits: the tag has $32 - 6 = 26$ bits."
+  ],
+  "concept": "As many comparators as ways, each as wide as the tag.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "One comparator is enough only for a direct mapped cache."
+   },
+   {
+    "answer": "B",
+    "why": "20 bits would be the tag if the cache were direct mapped."
+   }
+  ],
+  "blocks": [
+   "fig-circuit",
+   "ex-directory"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-06-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A cache holds 32 KB in blocks of 64 bytes. Addresses have 32 bits. Each line stores the tag and a valid bit, and all of these together take 10 Kbits (1 K = 1024). How many ways does the cache have?",
+  "answer": 4,
+  "solution": [
+   "$2^{15}/2^6 = 512$ lines.",
+   "$10 \\times 1024 / 512 = 20$ bits for one line, so the tag has 19 bits.",
+   "One way has $2^{32-19} = 8$ KB. $32/8 = 4$ ways."
+  ],
+  "concept": "Divide the tag memory by the lines, then go back from the tag to one way.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "That takes 20 bits for the tag. One of them is the valid bit."
+   }
+  ],
+  "blocks": [
+   "fig-entry",
+   "ex-only-tags"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-06-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "An 8-way cache of 64 KB is used with 32 bit addresses. Comparing $k$ bits takes $k/20$ ns, and an 8-to-1 multiplexer takes 0.75 ns. Nothing else is counted, and the way is chosen after the tags were compared. What is the hit time in ns?",
+  "answer": 1.7,
+  "solution": [
+   "One way has 8 KB, 13 bits: the tag has 19 bits.",
+   "Comparing takes $19/20 = 0.95$ ns.",
+   "$0.95 + 0.75 = 1.7$ ns."
+  ],
+  "concept": "Eight comparators work side by side, so one counts.",
+  "common_wrong": [
+   {
+    "answer": 8.35,
+    "why": "That adds up eight comparisons. They happen at the same time."
+   },
+   {
+    "answer": 1.55,
+    "why": "16 tag bits would be right for a direct mapped cache."
+   }
+  ],
+  "blocks": [
+   "trick-delay",
+   "ex-four-delay"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-06-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In a 2-way cache, reading a tag takes 0.6 ns and comparing it 1.4 ns more. **At the same time** the data of both ways is read, which takes 1.2 ns. When both are finished, a multiplexer takes 0.5 ns. What is the hit time in ns?",
+  "answer": 2.5,
+  "solution": [
+   "The tag side needs $0.6 + 1.4 = 2.0$ ns, the data side 1.2 ns.",
+   "Both run side by side: the longer one counts, 2.0 ns.",
+   "Then the multiplexer: $2.0 + 0.5 = 2.5$ ns."
+  ],
+  "concept": "Side by side: take the longer one. One after the other: add.",
+  "common_wrong": [
+   {
+    "answer": 3.7,
+    "why": "That adds the reading of the data, but it runs beside the tags."
+   }
+  ],
+  "blocks": [
+   "fig-delay",
+   "trick-delay"
+  ],
+  "source": "nexora"
  }
 ]
