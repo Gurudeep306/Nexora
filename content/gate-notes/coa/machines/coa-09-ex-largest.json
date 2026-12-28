@@ -1,13 +1,13 @@
 {
  "kind": "computer",
  "view": "cache/split",
- "title": "The bits above the block",
+ "title": "Cut so that the line is 26",
  "data": {
   "tries": [
    "0x1D680"
   ],
   "bits": 18,
-  "size": 32768,
+  "size": 4096,
   "block": 64
  }
 }

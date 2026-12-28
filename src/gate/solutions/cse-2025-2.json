@@ -3848,7 +3848,7 @@
           "reason": "6 KB $= 4096 \\times (8 + 4)$ bits counts the tag storage too, which the question excludes; and 128 KB would need a 17-bit address."
         }
       ],
-      "shortcut": "Memory $= 2^{\\text{tag}+\\text{index}+\\text{offset}}$, cache $= 2^{\\text{index}+\\text{offset}}$: $2^{16}$ and $2^{12}$ bytes.",
+      "shortcut": "A block is one byte, so there is no offset. The address has $4 + 12 = 16$ bits: 64 KB of memory. The 12 bits name $2^{12}$ blocks of one byte: 4 KB. Answer A.\n\n- **Works when:** tag and index are given and the block is known.\n- **Fails when:** a block has $2^b$ bytes. Then add $b$ to both powers.",
       "pitfalls": [
         "Adding tag bits into the cache size (4096 × (8 + 4) bits = 6 KB, option D's trap).",
         "Assuming some offset bits even though the block is 1 byte."

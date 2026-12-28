@@ -178,5 +178,180 @@
    "ex-walk"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A byte addressable machine has 16 GB of main memory and a direct mapped cache of 256 KB with blocks of 128 bytes. How many bits does the tag have?",
+  "answer": 16,
+  "solution": [
+   "16 GB are $2^{34}$ bytes, so an address has 34 bits.",
+   "Offset 7 bits, $2^{18}/2^7 = 2^{11}$ lines: index 11 bits.",
+   "$34 - 11 - 7 = 16$. Shorter: $\\log_2(2^{34}/2^{18}) = 16$."
+  ],
+  "concept": "The tag is the address without index and offset.",
+  "common_wrong": [
+   {
+    "answer": 11,
+    "why": "That is the index."
+   },
+   {
+    "answer": 27,
+    "why": "The offset was taken away, but not the index."
+   }
+  ],
+  "blocks": [
+   "trick-tag",
+   "ex-fields"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-02-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A direct mapped cache of 2 KB has blocks of 32 bytes. Addresses have 16 bits and name bytes. To which line (in decimal) does the address `0x4B6D` go?",
+  "answer": 27,
+  "solution": [
+   "Offset 5 bits, $2^{11}/2^5 = 64$ lines: index 6 bits, tag 5 bits.",
+   "`0x4B6D` = 01001 011011 01101.",
+   "The middle is 011011 = 27."
+  ],
+  "concept": "Write the address in binary when a cut falls inside a hex digit.",
+  "common_wrong": [
+   {
+    "answer": 182,
+    "why": "That is `B6`, cut between the digits. The offset has 5 bits, not 4."
+   },
+   {
+    "answer": 603,
+    "why": "That is the number of the block. Take it mod 64."
+   }
+  ],
+  "blocks": [
+   "fig-split",
+   "ex-next"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-02-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A direct mapped cache keeps its size, but its blocks become four times as large. The memory stays the same. What happens?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The offset gets 2 bits longer"
+   },
+   {
+    "l": "B",
+    "t": "The index gets 2 bits shorter"
+   },
+   {
+    "l": "C",
+    "t": "The tag gets 2 bits shorter"
+   },
+   {
+    "l": "D",
+    "t": "The tag memory of the whole cache shrinks"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "Four times the bytes in a block: 2 more offset bits.",
+   "A quarter of the lines: 2 fewer index bits.",
+   "The tag is $\\log_2$(memory ÷ cache) and stays. There are four times fewer of them, so all tags together shrink."
+  ],
+  "concept": "Offset and index share the bits of the cache size; the tag does not move.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Offset and index change by the same 2 bits in opposite directions. Nothing is left for the tag."
+   }
+  ],
+  "blocks": [
+   "fig-fields",
+   "trick-tag"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-02-q04",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "A direct mapped cache has 16 lines. Which of these blocks go to the same line as block 37?",
+  "options": [
+   {
+    "l": "A",
+    "t": "5"
+   },
+   {
+    "l": "B",
+    "t": "21"
+   },
+   {
+    "l": "C",
+    "t": "42"
+   },
+   {
+    "l": "D",
+    "t": "101"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "$37 \\bmod 16 = 5$.",
+   "$5 \\bmod 16 = 5$, $21 \\bmod 16 = 5$, $42 \\bmod 16 = 10$, $101 \\bmod 16 = 5$."
+  ],
+  "concept": "Same remainder, same line.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "42 − 37 = 5 is not a multiple of 16."
+   }
+  ],
+  "blocks": [
+   "fig-wrap",
+   "ex-rivals"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-02-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A machine has 1 MB of byte addressable memory and a direct mapped cache with blocks of 32 bytes. The byte at `0x90598` goes to line 44. What is the largest possible size of the cache in KB?",
+  "answer": 64,
+  "solution": [
+   "`0x90598` = 1001 0000 0101 1001 1000. Cut off 5 bits for the offset: 1001 0000 0101 100.",
+   "44 is 101100. Above it stand five zeros, then a 1: 1001 **00000** 101100.",
+   "So the index has at most $6 + 5 = 11$ bits, and the cache $2^{11} \\times 2^5 = 2^{16}$ bytes."
+  ],
+  "concept": "An index may begin with zeros.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "That takes only the 6 bits of 44. Five zeros above it can belong to the index too."
+   },
+   {
+    "answer": 128,
+    "why": "With 12 index bits the line would be 2092, not 44."
+   }
+  ],
+  "blocks": [
+   "trick-zeros",
+   "ex-largest"
+  ],
+  "source": "nexora"
  }
 ]

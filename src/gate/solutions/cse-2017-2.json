@@ -4092,6 +4092,7 @@
         "number": 18,
         "matchesKey": true
       },
+      "shortcut": "The cache holds $512 \\times 32 = 2^9 \\times 2^5 = 2^{14}$ bytes. Tag $= 32 - 14 = 18$.\n\n- **Works when:** direct mapped: add the powers of two of lines and block, and take them from the address.\n- **Fails when:** 512 is the number of sets or ways of another mapping. Then find the number of sets first.",
       "pitfalls": [
         "Using cache size instead of line count for the index."
       ],

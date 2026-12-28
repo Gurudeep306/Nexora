@@ -7388,7 +7388,7 @@
         "number": 128,
         "matchesKey": true
       },
-      "shortcut": "Spot `1011 0000` in `0xA2C28` = `1010 0010 1100 0010 1000`: it sits right above the low 6 bits; leading zeros above it run up to bit 16 → $11 + 6 = 17$ bits → $2^{17}$ B $= 128$ KB.",
+      "shortcut": "`A2C28` = 101 **000 10110000** 101000. The line number 176 = 10110000 fits in one place only, with 6 bits behind it. The three zeros above it may belong to the index: 11 bits. Cache $= 2^{11+6} = 2^{17}$ bytes = 128 KB.\n\n- **Works when:** the pattern occurs once and the largest size is asked.\n- **Fails when:** the pattern occurs several times, or the smallest size is asked: then leave the zeros out.",
       "pitfalls": [
         "Assuming the index is exactly 8 bits (gives $2^{14}$ B = 16 KB) — leading zero bits can also belong to the index.",
         "Extending the index over bit 17 (a 1) — the block number would become $2048 + 176$.",

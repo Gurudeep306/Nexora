@@ -53,7 +53,7 @@ fig("ex-next", "split", "The next byte may be in another block", None, tries=["0
 fig("wrap", "wrap", "Memory laid round and round over the lines", "Choose a block, or another number of lines.", True, tries=["22", "6", "9", "15"], sets=8, setsOf=[4, 8])
 fig("ex-place", "wrap", "Where does block 13 go?", None, tries=["13", "5"], sets=4)
 fig("ex-memory", "back", "The size of memory from the tag", None, find="bits", bits=22, size=64 * K, ways=1, tags=[6, 4, 8])
-fig("ex-largest", "split", "The bits above the block", None, tries=["0x1D680"], bits=18, size=32 * K, block=64)
+fig("ex-largest", "split", "Cut so that the line is 26", None, tries=["0x1D680"], bits=18, size=4 * K, block=64)
 fig("cut", "cut", "Cut this address yourself", None, True, addr="0x2F4C", bits=16, size=2 * K, block=16)
 
 # ---------------------------------------------------------------- 03 set associative

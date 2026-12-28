@@ -1504,6 +1504,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Offset 4 bits, line 12 bits, tag 4 bits: whole hex digits. Cut `E201F` as `E | 201 | F`: tag E, line 201. Answer A. The second address only shows that the next byte starts a new block.\n\n- **Works when:** all fields are multiples of 4 bits long.\n- **Fails when:** a cut falls inside a digit. Then write the address in binary first.",
       "optionAnalysis": [
         {
           "option": "A",
