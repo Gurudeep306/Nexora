@@ -1,0 +1,14 @@
+{
+ "kind": "computer",
+ "view": "io/dma-share",
+ "title": "Start, silence, end",
+ "hint": "Make the block smaller.",
+ "wide": true,
+ "data": {
+  "mhz": 500,
+  "start": 1000,
+  "end": 500,
+  "kbs": 4096,
+  "block": 8
+ }
+}

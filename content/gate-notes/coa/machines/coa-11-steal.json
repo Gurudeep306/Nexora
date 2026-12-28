@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "io/steal",
+ "title": "Stolen cycles carry bits",
+ "hint": "Change what one cycle carries.",
+ "wide": true,
+ "data": {
+  "mhz": 4,
+  "percent": 1,
+  "bytes": 1
+ }
+}

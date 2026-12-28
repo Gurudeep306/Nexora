@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "io/count",
+ "title": "A small count for a big file",
+ "hint": "Make the register one bit longer.",
+ "wide": true,
+ "data": {
+  "kb": 200,
+  "bits": 16
+ }
+}
