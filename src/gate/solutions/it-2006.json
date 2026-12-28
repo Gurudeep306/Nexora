@@ -2314,7 +2314,8 @@
           "reason": "FALSE (the answer): it needs an extra addition."
         }
       ],
-      "verification": "Absolute addressing has zero address arithmetic; any computed mode is at best equal."
+      "verification": "Absolute addressing has zero address arithmetic; any computed mode is at best equal.",
+      "shortcut": "Relative means one more addition than absolute, so it cannot be faster: **D** is false. Short offsets, moving code and an index in the register are all possible.\n\n- **Works when:** the machine has to add before it can go to memory.\n- **Fails when:** an address is long and must be fetched in an extra word. Then relative may win in total."
     },
     "it-2006-cs-40": {
       "approach": "Trace the four instructions, carefully separating register values from memory contents.",

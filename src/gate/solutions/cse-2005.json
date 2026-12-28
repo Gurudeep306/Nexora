@@ -4564,7 +4564,8 @@
           "reason": "`A[I]` is indexed (not indirect) and `*x` is indirect (not autoincrement)."
         }
       ],
-      "verification": "Each mode used exactly once, consistent with the one-to-one matching."
+      "verification": "Each mode used exactly once, consistent with the one-to-one matching.",
+      "shortcut": "`*A++` takes the item and moves on: auto-increment, (2, c). `*x` is a pointer: indirect, (3, a). Only **C** has both.\n\n- **Works when:** the C code shows the step or the star.\n- **Fails when:** `x` is already in a register. Then the mode is register indirect."
     },
     "cse-2005-cs-67": {
       "approach": "Split the 32-bit address into tag | index | offset: offset from block size, index from number of cache lines, tag is the rest.",

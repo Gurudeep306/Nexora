@@ -2571,7 +2571,8 @@
         "Taking the operand address as 2000 — the PC was already incremented by the instruction fetch.",
         "Answering 2001 for (b) and forgetting the mode-2 post-increment."
       ],
-      "verification": "Memory layout: 2000 = instruction, 2001 = operand (consumed via PC), 2002 = next instruction — consistent with a 2-word immediate instruction."
+      "verification": "Memory layout: 2000 = instruction, 2001 = operand (consumed via PC), 2002 = next instruction — consistent with a 2-word immediate instruction.",
+      "shortcut": "One word long, so the fetch leaves PC = 2001. That is the address of the operand. Then the mode adds 1: PC = 2002.\n\n- **Works when:** PC moves on in the fetch, before the operand is taken.\n- **Fails when:** an instruction has two words. Then PC would be 2002 before the mode begins."
     },
     "cse-1993-ii-b-11": {
       "approach": "A word is always read from $M_1$. A request that refers to $M_2$ first costs a page transfer $T_1$ into $M_1$; a request that refers to $M_3$ costs $T_2$ (into $M_2$) and $T_1$ (into $M_1$). Weight each case by its probability.",

@@ -538,5 +538,367 @@
    "trick-look"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-04-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Memory is byte addressable, and numbers have 4 bytes. R1 holds 500. Memory holds 520 at address 500, 7 at 504, 11 at 508 and 13 at 520. These instructions run in order: `LOAD R2, (R1)+`, `LOAD R3, 4(R1)`, `ADD R2, R3`. What is in R2 at the end?",
+  "answer": 531,
+  "solution": [
+   "`(R1)+` reads at 500, so R2 = 520. Then R1 = 504.",
+   "`4(R1)` reads at $504 + 4 = 508$, so R3 = 11.",
+   "$520 + 11 = 531$."
+  ],
+  "concept": "The register is used first, and stepped by the size of the item.",
+  "common_wrong": [
+   {
+    "answer": 527,
+    "why": "That takes R1 as still 500 for the second load, and reads 7 at 504."
+   },
+   {
+    "answer": 24,
+    "why": "520 is the number that was loaded. Nothing says that it is used as an address."
+   }
+  ],
+  "blocks": [
+   "fig-trail",
+   "ex-auto"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-04-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`double` has 8 bytes. An array `double a[50]` begins at address 2048. What is the effective address of `a[17]`?",
+  "answer": 2184,
+  "solution": [
+   "17 items lie in front of `a[17]`, because counting starts at 0.",
+   "$17 \\times 8 = 136$.",
+   "$2048 + 136 = 2184$."
+  ],
+  "concept": "Start plus index times the size of an item.",
+  "common_wrong": [
+   {
+    "answer": 2065,
+    "why": "That adds the index without the size of an item."
+   },
+   {
+    "answer": 2176,
+    "why": "That counts 16 items. The index starts at 0, so 17 items lie in front."
+   }
+  ],
+  "blocks": [
+   "fig-data",
+   "ex-array"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-04-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "R1 holds the address of a linked-list node `struct { int key; struct node *next; }`, with 4-byte `int` and 4-byte pointers. Which single instruction does `R1 = R1->next`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`LOAD R1, (R1)`"
+   },
+   {
+    "l": "B",
+    "t": "`LOAD R1, 4(R1)`"
+   },
+   {
+    "l": "C",
+    "t": "`LOAD R1, (R1)+`"
+   },
+   {
+    "l": "D",
+    "t": "`LOAD R1, #4`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "`next` lies 4 bytes behind the start of the node.",
+   "The start is in R1, the distance is a constant: displacement.",
+   "`LOAD R1, 4(R1)` reads the pointer and writes it into R1."
+  ],
+  "concept": "A field of a struct is register plus constant.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "`(R1)` is the first field, `key`."
+   },
+   {
+    "answer": "C",
+    "why": "This reads the key and moves R1 to the next bytes. The next node lies anywhere."
+   }
+  ],
+  "blocks": [
+   "fig-data",
+   "ex-field"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-04-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A program with its data is copied from address 4000 to 7000 and started there. Nothing in the copied words is changed, but the operating system loads the **base register** with 7000. Which operands are found?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A number at 4100 by its absolute address"
+   },
+   {
+    "l": "B",
+    "t": "A number 96 bytes behind the next instruction, PC-relative"
+   },
+   {
+    "l": "C",
+    "t": "A number at distance 100 from the start, base register"
+   },
+   {
+    "l": "D",
+    "t": "A number whose address 4100 stands in a word of the program, indirect"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "A holds the absolute address 4100: the old place.",
+   "B: PC has moved by 3000, the distance is the same.",
+   "C: the base register was set to the new start.",
+   "D: the word at the new place was copied with the old address in it."
+  ],
+  "concept": "Distances survive a move, addresses do not.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "The pointer itself is found, but it still holds 4100."
+   },
+   {
+    "answer": "A",
+    "why": "The bits in the instruction are the old ones."
+   }
+  ],
+  "blocks": [
+   "fig-slide",
+   "trick-distance"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-04-q05",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "R1 holds 300, R2 holds 4. Every instruction has been fetched already. Which of these need **exactly one** more trip to memory to get the operand into R5?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`LOAD R5, (R1+R2)`"
+   },
+   {
+    "l": "B",
+    "t": "`LOAD R5, #300`"
+   },
+   {
+    "l": "C",
+    "t": "`LOAD R5, (R1)+`"
+   },
+   {
+    "l": "D",
+    "t": "`LOAD R5, @300`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: the address 304 is worked out inside the processor, then one trip.",
+   "B: `#300` is the operand itself, no trip.",
+   "C: R1 holds the address, one trip. Adding 1 to R1 is no trip.",
+   "D: one trip for the address at 300, one for the operand."
+  ],
+  "concept": "Only looking into memory is a trip. Adding is not.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "Memory at 300 holds an address, so memory is asked twice."
+   },
+   {
+    "answer": "B",
+    "why": "The constant came with the fetch."
+   }
+  ],
+  "blocks": [
+   "fig-trail",
+   "ex-same"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-05-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Every instruction is 4 bytes long. A PC-relative branch stands at address 3020, and its target at 3064. The offset is in bytes, relative to the **next** instruction. What is the offset?",
+  "answer": 40,
+  "solution": [
+   "The next instruction is at $3020 + 4 = 3024$.",
+   "$3064 - 3024 = 40$."
+  ],
+  "concept": "Target minus next address.",
+  "common_wrong": [
+   {
+    "answer": 44,
+    "why": "That measures from the branch itself."
+   },
+   {
+    "answer": 10,
+    "why": "That counts instructions. The question asks for bytes."
+   }
+  ],
+  "blocks": [
+   "fig-branch",
+   "ex-forward"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-05-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Memory is byte addressable and each instruction has 2 bytes. The branch at address 740 holds the offset −9, counted in **instructions** from the next one. What is the address of the target?",
+  "answer": 724,
+  "solution": [
+   "PC holds $740 + 2 = 742$.",
+   "$-9$ instructions are $-18$ bytes.",
+   "$742 - 18 = 724$."
+  ],
+  "concept": "PC is one instruction ahead, and the offset is scaled by the length.",
+  "common_wrong": [
+   {
+    "answer": 733,
+    "why": "That adds −9 bytes. The offset counts instructions of 2 bytes."
+   },
+   {
+    "answer": 722,
+    "why": "That starts from the branch at 740."
+   }
+  ],
+  "blocks": [
+   "fig-branch",
+   "ex-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-05-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "All instructions have 4 bytes, the offset counts **instructions** from the next one, in two's complement. A program needs branches up to 600 instructions back and up to 500 forward. How many bits must the offset have at least?",
+  "answer": 11,
+  "solution": [
+   "10 bits reach from −512 to 511: 600 back is too far.",
+   "11 bits reach from −1024 to 1023."
+  ],
+  "concept": "In two's complement $k$ bits reach from $-2^{k-1}$ to $2^{k-1} - 1$.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "The 1024 values are shared by both directions, so the lowest one is −512."
+   },
+   {
+    "answer": 13,
+    "why": "The factor 4 is not stored, because the offset counts instructions."
+   }
+  ],
+  "blocks": [
+   "ex-reach",
+   "fig-branch"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-05-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A program shall branch if **at least one** of the bits 1 and 4 of an 8-bit register is 1. It uses `temp = reg AND mask`, then “branch if temp is not zero”. Which mask is right?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`0x05`"
+   },
+   {
+    "l": "B",
+    "t": "`0x14`"
+   },
+   {
+    "l": "C",
+    "t": "`0x12`"
+   },
+   {
+    "l": "D",
+    "t": "`0xED`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Bit 1 is $2^1 = 2$, bit 4 is $2^4 = 16$.",
+   "The mask has a 1 at both places: `0001 0010` = `0x12`.",
+   "temp is not zero as soon as one of the two bits is 1."
+  ],
+  "concept": "A mask has a 1 wherever you want to look.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "`0x05` has ones at places 0 and 2."
+   },
+   {
+    "answer": "D",
+    "why": "`0xED` is the inverted mask. It shows all bits except the two."
+   },
+   {
+    "answer": "B",
+    "why": "`0x14` has ones at places 2 and 4: counting began at 1."
+   }
+  ],
+  "blocks": [
+   "fig-mask",
+   "trick-bad-reg"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-05-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "reg = `0xB6` (8 bits), pos = 5, mask = `1 << pos`. What is the **decimal** value of `temp = reg AND mask`?",
+  "answer": 32,
+  "solution": [
+   "`0xB6` = `1011 0110`.",
+   "Bits 7, 5, 4, 2, 1 are 1, so bit 5 is set.",
+   "temp = $2^5 = 32$."
+  ],
+  "concept": "temp is 0 or $2^p$, and not 0 or 1.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "The bit is not moved to the right. It stays at its place and is worth 32."
+   },
+   {
+    "answer": 0,
+    "why": "Bits are counted from 0 at the right end. Bit 5 of `1011 0110` is 1."
+   }
+  ],
+  "blocks": [
+   "fig-mask",
+   "ex-bit3"
+  ],
+  "source": "nexora"
  }
 ]

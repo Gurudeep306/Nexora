@@ -1986,7 +1986,8 @@
       "pitfalls": [
         "Swapping base-register and indexed addressing."
       ],
-      "verification": "Consistent with standard COA texts."
+      "verification": "Consistent with standard COA texts.",
+      "shortcut": "Indexed – array (Y, I) and base register – code that can be moved (Z, II) are sure. **A** has both. An array parameter arrives as an address: indirect.\n\n- **Works when:** the list has only these three uses.\n- **Fails when:** “displacement” is meant by base register. Then a record would fit as well."
     },
     "cse-2001-a-35": {
       "approach": "Concept tested: radix complement in hex. Three hex digits are 12 bits, and the 16's complement in 3 digits is the 2's complement in 12 bits: $16^3 - 539$. Compute it as the F's complement plus 1.",

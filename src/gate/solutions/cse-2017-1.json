@@ -1133,7 +1133,8 @@
           "reason": "One instruction: EA = R1 + 400 reaches `student.grade` directly."
         }
       ],
-      "verification": "Range check: a 16-bit signed offset covers $-32768\\ldots32767$, which contains 400."
+      "verification": "Range check: a 16-bit signed offset covers $-32768\\ldots32767$, which contains 400.",
+      "shortcut": "The start is in R1, the distance $100 \\times 4 = 400$ is a constant. Register plus constant: **D**.\n\n- **Works when:** the field lies at a distance other than 0.\n- **Fails when:** it is the first field. Then plain (R1) is enough."
     },
     "cse-2017-1-cs-12": {
       "approach": "In SSA every variable is assigned exactly once and every use refers to the most recent definition by its new name. Check both rules for each option.",
@@ -3572,7 +3573,8 @@
         "Measuring from the branch itself (gives $-12$).",
         "Giving the offset in instructions ($-4$) instead of bytes."
       ],
-      "verification": "Going back 16 bytes from $A+16$ skips exactly 4 instructions ($i+3, i+2, i+1, i$) and lands on $i$. ✓"
+      "verification": "Going back 16 bytes from $A+16$ skips exactly 4 instructions ($i+3, i+2, i+1, i$) and lands on $i$. ✓",
+      "shortcut": "Count the lines from the target $i$ up to and including the branch $i+3$: four. Backwards, 4 bytes each: $-16$.\n\n- **Works when:** the offset starts from the next instruction, as the question says.\n- **Fails when:** it starts from the branch itself. Then it would be $-12$."
     },
     "cse-2017-1-cs-50": {
       "approach": "Pipeline clock = slowest stage + buffer delay. Time for $n$ instructions on a $k$-stage pipeline is $(k + n - 1) \\times$ clock. Compute for both pipelines and divide.",

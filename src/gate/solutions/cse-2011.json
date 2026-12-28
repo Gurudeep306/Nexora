@@ -1775,7 +1775,8 @@
       "pitfalls": [
         "Calling it immediate because a constant appears in the instruction."
       ],
-      "verification": "This is the MIPS `lw` base + offset format, generally classed as base/displacement addressing."
+      "verification": "This is the MIPS `lw` base + offset format, generally classed as base/displacement addressing.",
+      "shortcut": "Two things are added, a register and a constant. Immediate, register and register-indirect use only one. So **D**, whatever the name says.\n\n- **Works when:** exactly one option means “register plus constant”.\n- **Fails when:** the list holds both “displacement” and “base indexed”. Then displacement is the better name."
     },
     "cse-2011-cs-22": {
       "approach": "Evaluate the pointer arithmetic using character codes: `p[3]` is `'E'` and `p[1]` is `'A'`, which differ by 4, so the string is printed from index 4.",

@@ -1223,7 +1223,8 @@
           "B"
         ],
         "matchesKey": true
-      }
+      },
+      "shortcut": "Relative stores a distance, so the position does not matter: position-independent code, **B**.\n\n- **Works when:** code jumps or reads inside itself.\n- **Fails when:** the target lies outside the program at a fixed address."
     },
     "cse-1996-a-17": {
       "approach": "Pass 1 defines symbols and collects literals (assigning addresses); pass 2 generates object code and prints the listing using the completed tables.",

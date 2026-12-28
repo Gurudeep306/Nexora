@@ -1287,7 +1287,8 @@
           "reason": "Includes the non-relocatable absolute and indirect modes."
         }
       ],
-      "verification": "Shift the program by Δ: based EA becomes (base+Δ)+offset, relative EA becomes (PC+Δ)+offset — both track the move automatically."
+      "verification": "Shift the program by Δ: based EA becomes (base+Δ)+offset, relative EA becomes (PC+Δ)+offset — both track the move automatically.",
+      "shortcut": "Based and relative store a distance: (ii) and (iii), **C**. Absolute and indirect store an address.\n\n- **Works when:** the base register may be changed at run time.\n- **Fails when:** “without any change” is asked. Then base falls out too."
     },
     "cse-2004-cs-21": {
       "approach": "A process must be able to complete any single instruction; the worst-case number of distinct pages one instruction can touch is fixed by the instruction set architecture.",

@@ -3154,7 +3154,8 @@
       "pitfalls": [
         "Static arrays indexed only by constants, and static records, can be handled by direct addressing. This is why some sources accept only A and D."
       ],
-      "verification": "For each feature I asked whether the operand address is known at assembly time. It is not for the general case of any of the four."
+      "verification": "For each feature I asked whether the operand address is known at assembly time. It is not for the general case of any of the four.",
+      "shortcut": "Both modes have everything fixed in the instruction. Ask for each feature: does an address change at run time? Pointers, `a[i]`, records reached by an address, locals of recursion: yes, all four. **A, B, C, D**.\n\n- **Works when:** programs do not rewrite their own instructions.\n- **Fails when:** self-changing code is allowed. Then even arrays can be done, as in early machines."
     },
     "cse-1999-a-49": {
       "approach": "Trace the function on distinct values and then on equal values. For distinct inputs it returns the median. With equal values the recursion never ends, so it does not \"find\" anything for all inputs.",
