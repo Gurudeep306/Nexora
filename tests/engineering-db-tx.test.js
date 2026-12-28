@@ -330,3 +330,54 @@ test('the engine: two sessions, a wait that ends inside a later action, a crash;
   const b = nexoraDB();
   assert.equal(canonical(await b.replay(record)), canonical(ev));
 });
+
+// ---------------------------------------------------------------- SELECT … FOR UPDATE ("Explicit Locking", 13.3.2, and the SELECT page's locking clause)
+
+const JOBS = "CREATE TABLE job (id integer PRIMARY KEY, state text); INSERT INTO job VALUES (1, 'new'), (2, 'new'), (3, 'new')";
+
+test('FOR UPDATE: a writer waits, a reader does not, and the newest version is given back after the wait', async () => {
+  const { db, run, rows } = await world('CREATE TABLE a (id integer PRIMARY KEY, v integer); INSERT INTO a VALUES (1, 10)');
+  rows(1, 'BEGIN; SELECT v FROM a WHERE id = 1 FOR UPDATE');
+  assert.deepEqual(rows(3, 'SELECT v FROM a'), [[10]]);
+  assert.equal(run(2, 'BEGIN; SELECT v FROM a WHERE id = 1 FOR UPDATE').status, 'waiting');
+  rows(1, 'UPDATE a SET v = v + 1 WHERE id = 1; COMMIT');
+  assert.deepEqual(db.outcome(2).results.at(-1).rows, [[11]]);
+  rows(2, 'UPDATE a SET v = v + 1 WHERE id = 1; COMMIT');
+  assert.deepEqual(rows(1, 'SELECT v FROM a'), [[12]]);
+});
+
+test('FOR UPDATE: a lock taken and released without a change does not disturb the other transaction', async () => {
+  const { db, run, rows } = await world('CREATE TABLE a (id integer PRIMARY KEY, v integer); INSERT INTO a VALUES (1, 10)');
+  rows(1, 'BEGIN; SELECT v FROM a FOR UPDATE');
+  rows(2, 'BEGIN ISOLATION LEVEL REPEATABLE READ; SELECT v FROM a');
+  assert.equal(run(2, 'UPDATE a SET v = 0').status, 'waiting');
+  rows(1, 'ROLLBACK');
+  assert.equal(db.outcome(2).error, null);
+});
+
+test('FOR UPDATE NOWAIT is refused with 55P03, SKIP LOCKED takes the next row', async () => {
+  const { rows, fails } = await world(JOBS);
+  assert.deepEqual(rows(1, 'BEGIN; SELECT id FROM job ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED'), [[1]]);
+  assert.deepEqual(rows(2, 'BEGIN; SELECT id FROM job ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED'), [[2]], 'only the rows given back are locked');
+  assert.deepEqual(rows(3, 'BEGIN; SELECT id FROM job ORDER BY id FOR UPDATE SKIP LOCKED'), [[3]]);
+  fails(4, 'SELECT id FROM job WHERE id = 1 FOR UPDATE NOWAIT', '55P03', 'could not obtain lock on row in relation "job"');
+});
+
+test('FOR UPDATE: locks taken in opposite orders are a deadlock', async () => {
+  const { db, run, rows, fails } = await world(JOBS);
+  rows(1, 'BEGIN; SELECT id FROM job WHERE id = 1 FOR UPDATE');
+  rows(2, 'BEGIN; SELECT id FROM job WHERE id = 2 FOR UPDATE');
+  assert.equal(run(1, 'SELECT id FROM job WHERE id = 2 FOR UPDATE').status, 'waiting');
+  assert.deepEqual(db.locks().map((l) => [l.values[0], l.session]), [[1, 1], [2, 2]]);
+  assert.deepEqual(db.waits(), [{ session: 1, on: 2, row: { rel: 'job', values: [2, 'new'] } }]);
+  fails(2, 'SELECT id FROM job WHERE id = 1 FOR UPDATE', '40P01', 'deadlock detected');
+  rows(2, 'ROLLBACK');
+  assert.deepEqual(db.outcome(1).results.at(-1).rows, [[2]]);
+});
+
+test('FOR UPDATE in Repeatable Read fails on a row changed since the snapshot', async () => {
+  const { rows, fails } = await world('CREATE TABLE a (id integer PRIMARY KEY, v integer); INSERT INTO a VALUES (1, 10)');
+  rows(2, 'BEGIN ISOLATION LEVEL REPEATABLE READ; SELECT v FROM a');
+  rows(1, 'UPDATE a SET v = 11');
+  fails(2, 'SELECT v FROM a FOR UPDATE', '40001', 'could not serialize access due to concurrent update');
+});
