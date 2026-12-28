@@ -53,7 +53,7 @@ export interface Relation {
 export interface RelationsPanel extends Base {
   kind: 'relations'
   tables: Relation[]
-  /** From a cell or row ("student.r1.dept_id" by column name, "student.r1") to a row ("department.r2"). */
+  /** From a cell or row ("student.r1.dept_id" by column name, "student.r1") to a row ("department.r2"). The row "*" is the line of column names: a schema diagram. */
   arrows?: { id: string; from: string; to: string; tone?: Tone }[]
 }
 
@@ -84,12 +84,22 @@ export interface ErLink {
   label?: string
   /** Total participation of a: a double line. */
   total?: boolean
+  /** An arrowhead at a's end: at most one of a, as some books and exam papers draw it. */
+  arrow?: boolean
+  /** Crow's foot marks at a's end and at b's end, for a line straight between two entities. */
+  feet?: [Foot, Foot]
+  /** Bends the line to one side by this many px: the two lines of a relationship from an entity to itself. */
+  bend?: number
   tone?: Tone
 }
+/** Fewest and most, as the crow's foot notation draws them: ring or bar, then bar or foot. */
+export type Foot = '0..1' | '1..1' | '0..N' | '1..N'
 export interface ErPanel extends Base {
   kind: 'er'
   nodes: ErNode[]
   links: ErLink[]
+  /** A dashed box round some symbols: an aggregation. */
+  frames?: { id: string; name?: string; nodes: string[]; tone?: Tone }[]
 }
 
 /* --------------------------------------------- B-trees and B+ trees */
@@ -133,6 +143,8 @@ export interface PlanNode {
   note?: string
   children?: string[]
   tone?: Tone
+  /** How much flows out of it, 1 to 4: the line to the operator above it gets thicker. */
+  flow?: 1 | 2 | 3 | 4
 }
 /** An expression or a plan, rows flowing upwards. */
 export interface PlanPanel extends Base {
@@ -224,7 +236,99 @@ export interface FdsPanel extends Base {
   groups?: { id: string; name: string; attrs: string[]; tone?: Tone }[]
 }
 
-export type DbPanel = RelationsPanel | ErPanel | KeysPanel | PlanPanel | GraphPanel | SchedulePanel | LatticePanel | PagesPanel | FdsPanel
+/* ------------------------------------------ blocks that point at blocks */
+
+export interface BlockRow {
+  id: string
+  cells: Value[]
+  tone?: Tone
+  /** New on this step: the row it comes out of, "column.block.row". */
+  from?: string
+}
+export interface Block {
+  id: string
+  /** Over it: "Block 3", "00". */
+  name?: string
+  /** Under it: "local depth 2", "full". */
+  note?: string
+  rows: BlockRow[]
+  /** Rows that fit: the free ones are drawn. */
+  size?: number
+  tone?: Tone
+}
+/**
+ * Columns of blocks from the front to the back, and arrows from an entry to what it points at: an index and its file, the levels of an
+ * index, a directory and its buckets, a bucket and its overflow blocks.
+ */
+export interface BlocksPanel extends Base {
+  kind: 'blocks'
+  cols: { id: string; name?: string; blocks: Block[] }[]
+  /** From a row ("index.b0.CS") or a block ("bucket.b0") to a block or a row of a later column, or to the next block of the same column. */
+  arrows?: { from: string; to: string; tone?: Tone }[]
+}
+
+/* -------------------------------------------------------------- the disk */
+
+/** A platter from above. The arm stands over a track; the wanted block comes round to it. */
+export interface DiskPanel extends Base {
+  kind: 'disk'
+  tracks: number
+  /** The track under the head; 0 is the outermost. */
+  head: number
+  block: { track: number; /** Turns until its beginning is under the head: 0.4, then 0; a little below 0 when it has passed. */ away: number; name?: string; tone?: Tone }
+}
+
+/* ------------------------------------------------- fields of pairs */
+
+export interface GridAxis {
+  name: string
+  /** How many columns or rows. */
+  n: number
+  /** Numbers at the lines between them: 0 is the first line, n the last. Halves stand in the middle of a cell. */
+  ticks?: { at: number; label: string }[]
+}
+/** All pairs of two lists as a field, with rectangles painted on it: shares of rows, blocks against blocks, bars. */
+export interface GridPanel extends Base {
+  kind: 'grid'
+  cols: GridAxis
+  rows: GridAxis
+  /** `to` is not included. Drawn in this order. `tag` stands in where the label has no room; '' for nothing. `from`: the area it grows out of. */
+  areas: { id: string; c: [from: number, to: number]; r: [from: number, to: number]; tone?: Tone; label?: string; tag?: string; from?: string }[]
+}
+
+/** Machines and keys at positions on a circle, clockwise: consistent hashing. */
+export interface RingPanel extends Base {
+  kind: 'ring'
+  max: number
+  machines: { id: string; name: string; at: number; tone?: Tone }[]
+  keys: { id: string; name: string; at: number; tone?: Tone }[]
+  /** The stretch from one position clockwise to another. */
+  arcs?: { id: string; from: number; to: number; tone?: Tone }[]
+}
+
+/** A cube of numbers: columns, rows, and a slab for each value of the third dimension, the first one in front. */
+export interface CubePanel extends Base {
+  kind: 'cube'
+  cols: { name: string; values: string[] }
+  rows: { name: string; values: string[] }
+  slabs: { id: string; name: string; cells: (string | number)[][]; tones?: (Tone | undefined)[][]; tone?: Tone; /** Drawn out to the front. */ out?: boolean }[]
+}
+
+export type DbPanel =
+  | RelationsPanel
+  | ErPanel
+  | KeysPanel
+  | PlanPanel
+  | GraphPanel
+  | SchedulePanel
+  | LatticePanel
+  | PagesPanel
+  | FdsPanel
+  | BlocksPanel
+  | DiskPanel
+  | GridPanel
+  | RingPanel
+  | CubePanel
 export type AnyPanel = DbPanel | Panel
 
 /**

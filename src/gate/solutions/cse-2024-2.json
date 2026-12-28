@@ -2013,7 +2013,7 @@
           "reason": "The weak side must be total, so \"neither\" is false."
         }
       ],
-      "shortcut": "Weak = dependent: the dependent side is always total (double line); the owner side is whatever the business rule says.",
+      "shortcut": "Take the owner away: the weak entity has lost half of its key. So the weak side must be total. Take the weak ones away: the owner still has its key, so it need not take part. Only A says this.\n\n- **Works when:** nothing else is known about the two sets.\n- **Fails when:** the story adds a rule, such as “each employee has a dependent”. That makes the owner total too, but not in general.",
       "pitfalls": [
         "Mixing up which side the identifying relationship forces to be total."
       ],
@@ -2622,7 +2622,7 @@
           "reason": "Same problem as (C), and hash buckets are typically only ~80% full, adding more pages."
         }
       ],
-      "shortcut": "Scan efficiency = \"are the records stored densely and read in page order?\" Yes for heap/sorted; no for anything accessed via unclustered pointers.",
+      "shortcut": "Ask if the records stand densely in blocks that are read one after another. For a heap and a sorted file: yes. An unclustered index jumps to another block for each record. So A and B.\n\n- **Works when:** **all** records are wanted.\n- **Fails when:** few records are wanted. Then the unclustered index is far better than reading the whole file.",
       "pitfalls": [
         "Assuming any index helps every operation — indexes help selections, not full scans."
       ],
@@ -6448,7 +6448,7 @@
         "number": 50,
         "matchesKey": true
       },
-      "shortcut": "For $n$ attributes: $3^n-2^{n+1}+1$; with $n=4$: $81-32+1=50$.",
+      "shortcut": "Give each attribute three places: $X$, $Y$ or neither. That is $3^4 = 81$. Remove the empty sides, $16$ each, and put back the one way counted twice: $81 - 32 + 1 = 50$.\n\n- **Works when:** the sides may not overlap and may not be empty.\n- **Fails when:** overlapping sides are allowed. Then each attribute has four places, and the count is $15 \\cdot 15 = 225$.",
       "pitfalls": [
         "Counting all pairs of non-empty subsets $(2^4-1)^2=225$ — ignores the disjointness condition.",
         "Forgetting to add back the case where both are empty (gives 49).",

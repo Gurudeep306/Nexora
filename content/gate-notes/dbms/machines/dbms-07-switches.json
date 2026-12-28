@@ -1,0 +1,31 @@
+{
+  "kind": "database",
+  "view": "dependencies/switches",
+  "title": "Every other attribute is a switch",
+  "hint": "A longer key leaves fewer switches.",
+  "data": {
+    "tables": [
+      {
+        "name": "Key A",
+        "schema": "ABCD",
+        "keys": [
+          "A"
+        ]
+      },
+      {
+        "name": "Key AB",
+        "schema": "ABCD",
+        "keys": [
+          "AB"
+        ]
+      },
+      {
+        "name": "Key ABC",
+        "schema": "ABCD",
+        "keys": [
+          "ABC"
+        ]
+      }
+    ]
+  }
+}

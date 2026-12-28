@@ -1,0 +1,64 @@
+{
+  "kind": "database",
+  "view": "er/tables",
+  "title": "A key that grows",
+  "data": {
+    "model": {
+      "entities": [
+        {
+          "name": "Hostel",
+          "key": [
+            "hname"
+          ]
+        },
+        {
+          "name": "Room",
+          "key": [
+            "rno"
+          ]
+        },
+        {
+          "name": "Bed",
+          "key": [
+            "bno"
+          ],
+          "attrs": [
+            "side"
+          ]
+        }
+      ],
+      "rels": [
+        {
+          "name": "has",
+          "ends": [
+            {
+              "e": "Hostel",
+              "max": "1"
+            },
+            {
+              "e": "Room",
+              "max": "N",
+              "total": true
+            }
+          ],
+          "weak": "Room"
+        },
+        {
+          "name": "holds",
+          "ends": [
+            {
+              "e": "Room",
+              "max": "1"
+            },
+            {
+              "e": "Bed",
+              "max": "N",
+              "total": true
+            }
+          ],
+          "weak": "Bed"
+        }
+      ]
+    }
+  }
+}

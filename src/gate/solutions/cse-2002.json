@@ -2959,7 +2959,8 @@
       "pitfalls": [
         "Concluding an FD holds just because the instance does not violate it."
       ],
-      "verification": "Only violated FDs can be inferred from an instance."
+      "verification": "Only violated FDs can be inferred from an instance.",
+      "shortcut": "“We can conclude” lets you say only what is broken. $B = 1$ stands with $C = 1$ and $C = 0$, so $B \\to C$ is false. Every option that claims more than that is out: C.\n\n- **Works when:** the options mix “determines” and “does not determine”.\n- **Fails when:** the question asks what the rows **satisfy**. Then $A \\to B$ would count, because no pair breaks it."
     },
     "cse-2002-b-51-a": {
       "approach": "A binary relation on $A$ is any subset of $A\\times A$, so count the subsets of a set of $n^2$ ordered pairs.",

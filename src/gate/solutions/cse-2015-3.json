@@ -2217,7 +2217,8 @@
       "pitfalls": [
         "Confusing \"in $F^+$\" with \"trivial\" — A, B, D are in $F^+$ too."
       ],
-      "verification": "Only option C has RHS ⊆ LHS."
+      "verification": "Only option C has RHS ⊆ LHS.",
+      "shortcut": "Trivial has nothing to do with $F$. Look for the option whose right side stands completely on its left side: $S$ in $\\{P, S\\}$. That is C.\n\n- **Works when:** the word trivial is asked.\n- **Fails when:** only a part of the right side stands on the left, as in B: $R$ does, $T$ does not."
     },
     "cse-2015-3-cs-21": {
       "approach": "FP = UFP × CAF, where UFP = Σ count × weight and CAF = 0.65 + 0.01 ΣFᵢ.",

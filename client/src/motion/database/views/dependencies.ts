@@ -1,6 +1,13 @@
 /* Chapter 7, functional dependencies: closures that grow, keys, covers. Every step is worked out by ../rules/fd.ts. Guide: docs/ui/database-figures.md. */
 import { view, type Views } from '../../compiler/view.ts'
 import { db, type AnyPanel, type FdsPanel, type Value } from '../picture.ts'
+import { views as anomalies } from '../design/anomalies.ts'
+import { views as counting } from '../design/counting.ts'
+import { views as cover } from '../design/cover.ts'
+import { views as instance } from '../design/instance.ts'
+import { views as allKeys } from '../design/keys.ts'
+import { views as proofs } from '../design/proofs.ts'
+import { list, setOf } from '../design/words.ts'
 import { attrs, closure, fds, keys, show, showFd, type Fd } from '../rules/fd.ts'
 
 interface Grow {
@@ -16,10 +23,6 @@ interface Grow {
 
 const tones = (all: string[], set: string[], gives: string[], want: string[]) => all.map((a) => ({ id: a, tone: gives.includes(a) ? ('now' as const) : set.includes(a) ? ('done' as const) : want.includes(a) ? ('seen' as const) : undefined }))
 const rules = (fs: Fd[], used: number[], now: number): FdsPanel['fds'] => fs.map((f, i) => ({ id: `f${i}`, left: f.left, right: f.right, tone: i === now ? 'now' : used.includes(i) ? 'seen' : undefined }))
-/** A set as it is written before ⁺ and after =: AB, or {roll, name}. */
-const setOf = (a: string[]) => (/^[^,]*$/.test(show(a)) ? show(a) : `{${show(a)}}`)
-const list = (a: string[]) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0])
-
 /** The words after the last move: what the closure says about the question. */
 function verdict(x: string[], set: string[], all: string[], fs: Fd[], want: string[]): [string, string] {
   if (want.length) {
@@ -34,6 +37,7 @@ function verdict(x: string[], set: string[], all: string[], fs: Fd[], want: stri
 }
 
 export const views: Views = {
+  ...anomalies, ...counting, ...cover, ...instance, ...allKeys, ...proofs,
   /** The closure of a set, one dependency after another. */
   closure: view<Grow>({
     problems: (d) => {

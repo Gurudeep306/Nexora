@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "view": "dependencies/trivial",
+  "title": "Two attributes",
+  "data": {
+    "schema": "AB",
+    "fds": [
+      "AB -> A",
+      "A -> AB"
+    ]
+  }
+}

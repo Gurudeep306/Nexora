@@ -1,0 +1,15 @@
+{
+  "kind": "database",
+  "view": "recovery/run",
+  "title": "May page X go out?",
+  "hint": "Follow the column “Where” before page X moves.",
+  "wide": true,
+  "data": {
+    "start": {
+      "X": 5,
+      "Y": 6
+    },
+    "do": "start T1; T1 X 5 8; log; T1 Y 6 9; page X; T1 X 8 2; page X",
+    "calm": true
+  }
+}

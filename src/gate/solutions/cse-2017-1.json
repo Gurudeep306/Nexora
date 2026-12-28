@@ -1405,7 +1405,8 @@
           "reason": "Contains $W\\to X$, which is not implied, and the redundant $Y\\to X$."
         }
       ],
-      "verification": "Closures match the original set: $V^+=\\{V,W,X\\}$, $Y^+=\\{Y,V,W,X,Z\\}$ in both."
+      "verification": "Closures match the original set: $V^+=\\{V,W,X\\}$, $Y^+=\\{Y,V,W,X,Z\\}$ in both.",
+      "shortcut": "$W \\to X$ is not implied, since $W^+ = W$: B and D are out. C has $Y \\to V$, $V \\to X$ and also the shortcut $Y \\to X$. So A.\n\n- **Works when:** the options are finished covers and differ in single arrows.\n- **Fails when:** two options survive both tests. Then compare whether each still gives all of the list."
     },
     "cse-2017-1-cs-17": {
       "approach": "FOLLOW($Q$) = FIRST of what follows $Q$ in $P\\to xQRS$; since $R$ is nullable, include FIRST($S$) too.",

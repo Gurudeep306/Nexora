@@ -60,6 +60,21 @@ export const views: Views = {
       return d.done()
     },
   }),
+  /** Panel `er`: one rule drawn with arrows, with crow's feet, and a frame that makes one thing of a relationship. */
+  notations: view({
+    make: () => {
+      const d = db('One rule, two ways to draw it')
+      const [teacher, works, dept]: ErPanel['nodes'] = [
+        { id: 'teacher', part: 'entity', name: 'Teacher', at: [0, 0] }, { id: 'works', part: 'rel', name: 'works in', at: [1.5, 0] }, { id: 'dept', part: 'entity', name: 'Department', at: [3, 0] },
+      ]
+      const at = (nodes: ErPanel['nodes'], links: ErPanel['links'], frames?: ErPanel['frames']): AnyPanel[] => [{ id: 'er', kind: 'er', frames, links, nodes }]
+      const chen: ErPanel['links'] = [{ a: 'teacher', b: 'works' }, { a: 'dept', b: 'works', arrow: true }]
+      d.step('An arrow means one', 'The arrow points at the side of which there is at most one.', at([teacher, works, dept], chen))
+      d.step('Crow’s feet say min and max', 'The mark next to the box is the largest number, the inner one the smallest.', at([teacher, dept], [{ a: 'teacher', b: 'dept', feet: ['0..N', '1..1'] }]))
+      d.step('A frame makes one thing', 'What is inside the frame can take part in a relationship as a whole.', at([teacher, works, dept], chen, [{ id: 'f', name: 'one thing', nodes: ['teacher', 'works', 'dept'], tone: 'now' }]))
+      return d.done()
+    },
+  }),
   /** Panel `keys`: a leaf splits, and a copy of a key goes up. */
   split: view({
     make: () => {
@@ -130,6 +145,37 @@ export const views: Views = {
       return d.done()
     },
   }),
+  /** Panel `disk`: the arm moves, then the platter turns the block under it. */
+  disk: view({
+    make: () => {
+      const d = db('One block of a disk')
+      const at = (head: number, away: number, tone?: 'now'): AnyPanel[] => [{ id: 'disk', kind: 'disk', tracks: 5, head, block: { track: 3, away, tone } }]
+      d.step('The arm is elsewhere', 'The head stands over one track, the wanted block lies on another.', at(1, 0.75))
+      d.step('The arm moves', 'It swings to the right track: the seek.', at(3, 0.5))
+      d.step('The platter turns', 'The head waits until the block comes round.', at(3, 0, 'now'), { result: 'the block can be read' })
+      return d.done()
+    },
+  }),
+  /** Panel `blocks`: an entry of an index points at a block of the file. */
+  blocks: view({
+    make: () => {
+      const d = db('A signpost for each block')
+      const row = (id: number, tone?: 'now' | 'seen') => ({ id: `r${id}`, cells: [id, `S${id}`], tone })
+      const file = (lit?: number) => [0, 1].map((b) => ({ id: `b${b}`, name: `Block ${b}`, rows: [1, 2].map((i) => row(b * 2 + i, b === lit ? (i === 1 ? 'now' : 'seen') : undefined)) }))
+      const at = (n: number, lit?: number): AnyPanel[] => [{
+        id: 'x', kind: 'blocks',
+        cols: [
+          { id: 'index', name: 'Index', blocks: [{ id: 'i', size: 2, rows: [1, 3].slice(0, n).map((k, i) => ({ id: `k${k}`, cells: [k], tone: i === lit ? 'now' as const : undefined, from: `file.b${i}.r${k}` })) }] },
+          { id: 'file', name: 'File', blocks: file(lit) },
+        ],
+        arrows: [1, 3].slice(0, n).map((k, i) => ({ from: `index.i.k${k}`, to: `file.b${i}`, tone: i === lit ? 'now' as const : undefined })),
+      }]
+      d.step('Two blocks of a file', 'Two records fit in a block. The index is still empty.', at(0))
+      d.step('One entry for each block', 'The first key of a block is copied out, with a pointer to the block.', at(2))
+      d.step('Look for 3', 'The entry 3 points straight at block 1.', at(2, 1), { result: 'one block of the file read' })
+      return d.done()
+    },
+  }),
   /** Panel `fds`: the closure of a set grows. */
   closure: view({
     make: () => {
@@ -142,6 +188,37 @@ export const views: Views = {
       }
       d.step('Start with A', 'Every attribute gives itself.', at(['A'], -1, []))
       for (const m of closure(['A'], rules).moves) d.step(`${show(rules[m.fd].left)} is inside, so ${show(m.gives)} comes in`, 'The whole left side of the arrow is in the set, so its right side joins.', at(m.set, m.fd, m.gives), { result: `{${m.set.join(', ')}}` })
+      return d.done()
+    },
+  }),
+  /** Panel `grid`: a field of all pairs, and the part that a condition paints. */
+  field: view({
+    make: () => {
+      const d = db('A field of pairs')
+      const at = (areas: { id: string; c: [number, number]; r: [number, number]; tone: 'now' | 'seen' }[]): AnyPanel[] => [{ id: 'g', kind: 'grid', cols: { name: 'A', n: 5 }, rows: { name: 'B', n: 4 }, areas }]
+      d.step('All pairs', 'Each cell is one value of A with one value of B.', at([]))
+      d.step('A condition on A', 'Two of five columns pass, whatever B is.', at([{ id: 'a', c: [3, 5], r: [0, 4], tone: 'now' }]), { result: '2/5' })
+      return d.done()
+    },
+  }),
+  /** Panel `ring`: a key belongs to the next machine clockwise. */
+  ring: view({
+    make: () => {
+      const d = db('A ring of machines')
+      const at = (tone?: 'now'): AnyPanel[] => [{ id: 'r', kind: 'ring', max: 100, machines: [{ id: 'a', name: 'M1', at: 10, tone }, { id: 'b', name: 'M2', at: 60 }], keys: [{ id: 'k', name: 'k', at: 85, tone: 'now' }], arcs: tone && [{ id: 'k', from: 85, to: 10, tone }] }]
+      d.step('A key has a place', 'Its place is worked out from the key itself.', at())
+      d.step('Walk clockwise', 'The first machine on the way keeps the key.', at('now'), { result: 'M1' })
+      return d.done()
+    },
+  }),
+  /** Panel `cube`: a cube of numbers, and one slab drawn out of it. */
+  cube: view({
+    make: () => {
+      const d = db('A cube of numbers')
+      const cells = [[3, 1], [2, 4]]
+      const at = (out: boolean): AnyPanel[] => [{ id: 'c', kind: 'cube', cols: { name: 'month', values: ['Jan', 'Feb'] }, rows: { name: 'book', values: ['A', 'B'] }, slabs: [{ id: 'p', name: 'Pune', cells, out, tone: out ? 'now' : undefined }, { id: 'd', name: 'Delhi', cells }] }]
+      d.step('Three dimensions', 'Months across, books down, and one slab for each city.', at(false))
+      d.step('One slab', 'The city is fixed, so a table is left.', at(true))
       return d.done()
     },
   }),

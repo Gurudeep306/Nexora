@@ -1,0 +1,27 @@
+{
+  "kind": "database",
+  "view": "intro/kinds",
+  "title": "Three ways to lose the clubs",
+  "data": {
+    "orders": [
+      {
+        "text": "delete the chess club",
+        "kind": "DML",
+        "where": "data",
+        "why": "One row goes."
+      },
+      {
+        "text": "delete all rows",
+        "kind": "DML",
+        "where": "data",
+        "why": "The table is empty, but it is still there, with its columns."
+      },
+      {
+        "text": "remove the table",
+        "kind": "DDL",
+        "where": "catalog",
+        "why": "Now the entry in the catalog is gone too, and with it all rows."
+      }
+    ]
+  }
+}

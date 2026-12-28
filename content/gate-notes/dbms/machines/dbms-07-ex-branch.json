@@ -1,0 +1,47 @@
+{
+  "kind": "database",
+  "view": "dependencies/anomaly",
+  "title": "A branch moves",
+  "data": {
+    "table": {
+      "name": "account",
+      "cols": [
+        "acc",
+        "branch",
+        "city"
+      ],
+      "key": [
+        "acc"
+      ],
+      "rows": [
+        [
+          101,
+          "B1",
+          "Pune"
+        ],
+        [
+          102,
+          "B1",
+          "Pune"
+        ],
+        [
+          103,
+          "B2",
+          "Surat"
+        ],
+        [
+          104,
+          "B1",
+          "Pune"
+        ]
+      ]
+    },
+    "fd": "branch -> city",
+    "update": {
+      "value": "B1",
+      "col": "city",
+      "to": "Delhi",
+      "why": "Branch B1 moves to Delhi"
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "kind": "database",
+  "view": "dependencies/repeats",
+  "title": "Count the copies",
+  "data": {
+    "table": {
+      "name": "booking",
+      "cols": [
+        "seat",
+        "flight",
+        "from",
+        "to"
+      ],
+      "key": [
+        "seat",
+        "flight"
+      ],
+      "rows": [
+        [
+          "1A",
+          "F7",
+          "Goa",
+          "Leh"
+        ],
+        [
+          "1B",
+          "F7",
+          "Goa",
+          "Leh"
+        ],
+        [
+          "2A",
+          "F7",
+          "Goa",
+          "Leh"
+        ],
+        [
+          "1A",
+          "F9",
+          "Agra",
+          "Goa"
+        ],
+        [
+          "2C",
+          "F9",
+          "Agra",
+          "Goa"
+        ]
+      ]
+    },
+    "fds": [
+      "flight -> from, to"
+    ]
+  }
+}

@@ -5049,7 +5049,8 @@
       "pitfalls": [
         "Listing only AB and missing BC."
       ],
-      "verification": "ABC is the only other superkey and it is not minimal."
+      "verification": "ABC is the only other superkey and it is not minimal.",
+      "shortcut": "No arrow gives $B$, so $B$ is in every key. $B$ alone gives nothing. Add one letter: $AB$ gives $C$, and $BC$ gives $A$. So the keys are $AB$ and $BC$.\n\n- **Works when:** the core and one more letter reach everything.\n- **Fails when:** no single letter completes the core. Then pairs must be tried as well."
     },
     "cse-1995-b-75-a": {
       "approach": "All publishers are stored in PUBLISHER, so just project its PNAME column.",

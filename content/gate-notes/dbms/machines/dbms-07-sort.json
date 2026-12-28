@@ -1,0 +1,20 @@
+{
+  "kind": "database",
+  "view": "dependencies/sort",
+  "title": "Four places for an attribute",
+  "hint": "Then try the second table: there the certain ones are not enough.",
+  "data": {
+    "tables": [
+      {
+        "name": "Enough",
+        "schema": "ABCDE",
+        "fds": "AB -> C; C -> D"
+      },
+      {
+        "name": "Not enough",
+        "schema": "ABCDE",
+        "fds": "AB -> C; C -> D; D -> B"
+      }
+    ]
+  }
+}

@@ -1599,7 +1599,8 @@
       "pitfalls": [
         "Reading “one-to-many” from B’s side; the relation is read from A to B as written."
       ],
-      "verification": "This matches the textbook rule: for a 1:N relationship, put the key of the “1” side into the table of the “N” side, preferring the side with total participation."
+      "verification": "This matches the textbook rule: for a 1:N relationship, put the key of the “1” side into the table of the “N” side, preferring the side with total participation.",
+      "shortcut": "Put one free cell at the end of a row of A. It is enough only if an A has at most one B: many-to-one. That leaves C and D. With total participation the cell is always filled, so C is the clean case.\n\n- **Works when:** the ratio is read from A to B.\n- **Fails when:** NULLs are allowed. Then a partial many-to-one (D) can be merged too. The question wants the case without NULLs."
     },
     "cse-2017-2-cs-18": {
       "approach": "A connected UDP socket fixes one default peer address; calling connect again just replaces (or clears) that address.",

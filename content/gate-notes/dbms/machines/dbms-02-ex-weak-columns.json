@@ -1,0 +1,46 @@
+{
+  "kind": "database",
+  "view": "er/tables",
+  "title": "The table of a weak entity set",
+  "data": {
+    "model": {
+      "entities": [
+        {
+          "name": "Bank",
+          "key": [
+            "bcode"
+          ],
+          "attrs": [
+            "city"
+          ]
+        },
+        {
+          "name": "Branch",
+          "key": [
+            "brno"
+          ],
+          "attrs": [
+            "address"
+          ]
+        }
+      ],
+      "rels": [
+        {
+          "name": "has",
+          "ends": [
+            {
+              "e": "Bank",
+              "max": "1"
+            },
+            {
+              "e": "Branch",
+              "max": "N",
+              "total": true
+            }
+          ],
+          "weak": "Branch"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "recovery/pass2",
+  "title": "The stamp tells",
+  "hint": "Look at the stamp of the page before each step.",
+  "wide": true,
+  "data": {
+    "run": "start T1; T1 P1 5 8; flush P1; T1 P1 8 3; T1 P2 6 7; commit T1"
+  }
+}

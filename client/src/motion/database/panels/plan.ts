@@ -68,7 +68,7 @@ export const layout: Layout<PlanPanel> = (steps, width) => {
           const up = s.nodes.find((m) => m.id === c)!
           const [x0, y0, x1, y1] = [left + q.x + q.w / 2, q.y - (up.note ? 15 : 0), left + at.x + at.w / 2, at.y + at.h]
           const m = (y0 - y1) / 2
-          out.push({ k: 'path', id: `e.${c}`, cls: 'db-arrow', tone: up.tone === 'now' ? 'now' : undefined, d: curve([x0, y0], [x0, y0 - m], [x1, y1 + m], [x1, y1]) })
+          out.push({ k: 'path', id: `e.${c}`, cls: up.flow ? `db-arrow db-flow${up.flow}` : 'db-arrow', tone: up.tone === 'now' ? 'now' : undefined, d: curve([x0, y0], [x0, y0 - m], [x1, y1 + m], [x1, y1]) })
         }
         out.push({ k: 'rect', id: `n.${n.id}`, cls: n.children?.length ? 'db-op' : 'db-op db-base', x: left + at.x, y: at.y, w: at.w, h: at.h, r: 6, tone: n.tone })
         at.ls.forEach((t, k) => out.push({ k: 'text', id: `n.${n.id}.${k}`, cls: 'db-op-t', x: left + at.x + at.w / 2, y: at.y + 5 + LINE * (k + 0.5), t, anchor: 'middle', tone: n.tone }))

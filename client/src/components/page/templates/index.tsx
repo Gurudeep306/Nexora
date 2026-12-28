@@ -45,7 +45,7 @@ function Loading({ children, label = 'Loading' }: { children: ReactNode; label?:
 
 /* ── Index ────────────────────────────────────────────────────────────────── */
 
-export function IndexTemplate({ header, toolbar, children, variant = 'default', className }: { header?: ReactNode; toolbar?: ReactNode; children: ReactNode; variant?: 'default' | 'narrow' | 'column'; className?: string }) {
+export function IndexTemplate({ header, toolbar, children, variant = 'default', className }: { header?: ReactNode; toolbar?: ReactNode; children: ReactNode; variant?: 'default' | 'narrow' | 'column' | 'course'; className?: string }) {
   return (
     <div className={cn('tpl tpl-index', className)} data-variant={variant}>
       {header}
@@ -54,7 +54,7 @@ export function IndexTemplate({ header, toolbar, children, variant = 'default', 
     </div>
   )
 }
-IndexTemplate.Skeleton = function IndexSkeleton({ variant = 'default' }: { variant?: 'default' | 'narrow' | 'column' }) {
+IndexTemplate.Skeleton = function IndexSkeleton({ variant = 'default' }: { variant?: 'default' | 'narrow' | 'column' | 'course' }) {
   return (
     <Loading>
       <div className="tpl tpl-index" data-variant={variant}>

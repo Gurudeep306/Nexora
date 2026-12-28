@@ -1557,7 +1557,8 @@
           "reason": "All attributes — trivially a superkey."
         }
       ],
-      "verification": "Only option B lacks an attribute of VY."
+      "verification": "Only option B lacks an attribute of VY.",
+      "shortcut": "The key is $VY$. Strike nothing but look for the option that lacks $V$ or $Y$: $VWXZ$ has no $Y$. That is B.\n\n- **Works when:** the given key is the only one.\n- **Fails when:** dependencies are listed too: with $X \\to Y$ the set $VWXZ$ would be a superkey."
     },
     "cse-2016-1-cs-22": {
       "approach": "ACID stands for Atomicity, Consistency, Isolation, Durability; deadlock-freedom is not one of them.",

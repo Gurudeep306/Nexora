@@ -1,0 +1,8 @@
+{
+  "kind": "database",
+  "view": "intro/sink",
+  "title": "One question on three levels",
+  "hint": "The guard at the gate wants to know where Nisha’s building is.",
+  "wide": true,
+  "data": {}
+}

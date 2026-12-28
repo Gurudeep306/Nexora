@@ -1608,7 +1608,8 @@
           "reason": "Correct statement — one value or NULL."
         }
       ],
-      "verification": "Codd's relational model defines a relation as a set of tuples over atomic domains."
+      "verification": "Codd's relational model defines a relation as a set of tuples over atomic domains.",
+      "shortcut": "Look for the option that puts several values into a **row**. A and B speak about the ER model, where ovals may be multivalued or composite. C and D speak about a row of a table, and they contradict each other: one value or NULL is right, so C is incorrect.\n\n- **Works when:** the options mix the ER model and the relational model.\n- **Fails when:** “more than one value” is said of an entity. In the ER model that is allowed."
     },
     "cse-2012-cs-15": {
       "approach": "HAVING without GROUP BY treats the whole result as one group, so P is true; GROUP BY columns need not be selected, so S is true.",

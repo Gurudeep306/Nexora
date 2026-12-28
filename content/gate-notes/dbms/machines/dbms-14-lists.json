@@ -1,0 +1,21 @@
+{
+  "kind": "database",
+  "view": "recovery/pick",
+  "title": "Your turn: undo or redo?",
+  "data": {
+    "log": "start T1; T1 X 5 8; start T2; T2 Y 6 9; commit T2; start T3; T3 Z 1 2; T1 X 8 3; commit T1",
+    "ask": "The crash comes after record 9. Which transactions are in which list?",
+    "undo": [
+      "T1",
+      "T3",
+      "T1, T3",
+      "none"
+    ],
+    "redo": [
+      "T2",
+      "T1, T2",
+      "T1, T2, T3",
+      "none"
+    ]
+  }
+}

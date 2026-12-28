@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "processing/match",
+  "title": "The other side is a key",
+  "data": {
+    "r": "enrolled",
+    "s": "course",
+    "on": "course_id",
+    "nr": 60,
+    "ns": 6,
+    "vr": 6,
+    "vs": 6
+  }
+}

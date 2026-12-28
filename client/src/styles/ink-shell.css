@@ -370,17 +370,18 @@
 :root[data-ui='ink'] .tpl-skel-row { inline-size: 100%; }
 :root[data-ui='ink'] .tpl-skel-bar { inline-size: min(100%, 420px); block-size: 32px; }
 
-/* Index: 1120 · narrow 720 · column 640. */
+/* Index: 1120 · narrow 720 · column 640 · course: the page's whole width (courses, languages, AI courses; owner, 2026-12-25). */
 :root[data-ui='ink'] .tpl-index { max-inline-size: 1120px; }
 :root[data-ui='ink'] .tpl-index[data-variant='narrow'] { max-inline-size: 720px; }
 :root[data-ui='ink'] .tpl-index[data-variant='column'] { max-inline-size: 640px; }
+:root[data-ui='ink'] .tpl-index[data-variant='course'] { max-inline-size: none; }
 
-/* Book: main 760 + rail 280, gap 48; on phones the rail comes first, as the "Next" row. */
-:root[data-ui='ink'] .tpl-book { max-inline-size: 1088px; }
+/* Book: main takes the room + rail 280, gap 48; on phones the rail comes first, as the "Next" row. */
+:root[data-ui='ink'] .tpl-book { max-inline-size: none; }
 :root[data-ui='ink'] .tpl-book-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
 :root[data-ui='ink'] .tpl-book-rail { order: -1; }
 @media (min-width: 1024px) {
-  :root[data-ui='ink'] .tpl-book-grid { grid-template-columns: minmax(0, 760px) minmax(0, 280px); gap: var(--s7); justify-content: space-between; }
+  :root[data-ui='ink'] .tpl-book-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 280px); gap: var(--s7); }
   :root[data-ui='ink'] .tpl-book-rail { order: 0; position: sticky; inset-block-start: calc(var(--topbar) + var(--s5)); align-self: start; }
 }
 

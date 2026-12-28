@@ -5404,7 +5404,8 @@
       "pitfalls": [
         "Making a separate table for the identifying relationship R2 — it is always absorbed into the weak entity's table."
       ],
-      "verification": "Every attribute and relationship is represented: M1–M3, P1–P2, N1–N2, R1 via M.P1, R2 via N.P1."
+      "verification": "Every attribute and relationship is represented: M1–M3, P1–P2, N1–N2, R1 via M.P1, R2 via N.P1.",
+      "shortcut": "Three boxes: M, P and the weak N. R1 has an arrow, so it folds into M. R2 is the double diamond, so it folds into N. No M:N, no double oval: 3.\n\n- **Works when:** every diamond has a “one” side.\n- **Fails when:** you count R1 as M:N because no letters are written. The **arrowhead** is the 1."
     },
     "cse-2008-cs-83": {
       "approach": "Use the three tables from Q82 and match the options against them.",
@@ -5462,7 +5463,8 @@
       "pitfalls": [
         "Picking the R1 relationship table {M1, P1}, which belongs to a non-minimal design."
       ],
-      "verification": "Consistent with the count of 3 tables in Q82."
+      "verification": "Consistent with the count of 3 tables in Q82.",
+      "shortcut": "Look for the box whose own attributes are complete, plus the key of a “one” partner. M1, M2, M3 are all of M, and P1 is the key behind the arrow: A. In B, M1 is a stranger at N.\n\n- **Works when:** the options are attribute sets of the smallest design.\n- **Fails when:** more tables are allowed. {M1, P1} would be a separate table for R1."
     },
     "cse-2008-cs-84": {
       "approach": "Trace the loop on each case. The bug is $i=k$: once $j=i+1$, $k=i$ and if $Y[k]<x$ nothing changes, so the loop never terminates.",
