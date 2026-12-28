@@ -150,11 +150,11 @@ def stack(track, n=4, gap=1.7):
             poly([rot(L * 0.95, -0.14), rot(L * 1.02, -0.14), rot(L * 1.02, 0.14), rot(L * 0.95, 0.14)], z + 0.06 + s * 0.17 - 0.05, 0.12, "black", 0.01)
 
 
-def hoop(r, w, z, h, m):
+def hoop(r, w, z, h, m, x=0.0, y=0.0):
     n = 180
     for i in range(0, n, 3):
         a, b = 2 * math.pi * i / n, 2 * math.pi * (i + 3.02) / n
-        poly([((r - w / 2) * math.cos(a), (r - w / 2) * math.sin(a)), ((r + w / 2) * math.cos(a), (r + w / 2) * math.sin(a)), ((r + w / 2) * math.cos(b), (r + w / 2) * math.sin(b)), ((r - w / 2) * math.cos(b), (r - w / 2) * math.sin(b))], z, h, m)
+        poly([(x + q * math.cos(t), y + q * math.sin(t)) for q, t in ((r - w / 2, a), (r + w / 2, a), (r + w / 2, b), (r - w / 2, b))], z, h, m)
 
 
 def rom(x=0.0, y=0.0):
@@ -166,3 +166,124 @@ def rom(x=0.0, y=0.0):
     box(x + w / 2 - 0.13, y + 0.29, 0.515, 0.26, 0.22, 0.012, mat("die", color=(0.42, 0.33, 0.5), rough=0.2, metal=0.8), 0.003)
     for i in range(4):
         box(x + w / 2 - 0.12, y + 0.31 + i * 0.048, 0.527, 0.24, 0.022, 0.003, "gold", 0)
+
+
+def crumple(x, y, z, r, m, seed):
+    """A piece of washing: a flat ball pushed in and out by noise."""
+    import bpy
+    from kit import put
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=6, radius=r, location=(x, y, z))
+    o = bpy.context.object
+    o.scale, o.rotation_euler = (1.1, 0.85, 0.22), (0, 0, seed * 1.3)
+    for size, much in ((0.9, 0.9), (0.3, 0.32)):
+        t = bpy.data.textures.new("folds", "CLOUDS")
+        t.noise_scale = size
+        d = o.modifiers.new("folds", "DISPLACE")
+        d.texture, d.strength, d.texture_coords = t, much, "GLOBAL"
+    for p in o.data.polygons:
+        p.use_smooth = True
+    return put(o, m)
+
+
+def washers(n=4):
+    """Front-loading washing machines side by side, each 6 wide and 8 high, seen from the front (their fronts lie on the table)."""
+    white = mat("enamel", color=(0.62, 0.64, 0.66), rough=0.32, coat=0.4, grain=0.02, scale=40)
+    dark = mat("drum", color=(0.03, 0.035, 0.04), rough=0.4)
+    glass = mat("door-glass", color=(0.1, 0.16, 0.22), rough=0.06, coat=1, alpha=0.45)
+    cloth = [mat(f"cloth{i}", color=c, rough=0.9, grain=0.5, scale=60) for i, c in enumerate(((0.55, 0.12, 0.1), (0.08, 0.2, 0.5), (0.7, 0.62, 0.42), (0.75, 0.76, 0.78)))]
+    for i in range(n):
+        x = i * 6.6
+        slab(x, 0, 0, 6, 8, 1.2, white, 0.25, 0.1)
+        slab(x + 0.25, 6.75, 1.2, 1.9, 0.95, 0.08, white, 0.08, 0.04)
+        cyl(x + 3.1, 7.22, 1.2, 0.42, 0.28, "steel", 0.06)
+        box(x + 3.07, 7.3, 1.48, 0.06, 0.3, 0.02, "black", 0)
+        slab(x + 4.0, 6.95, 1.2, 1.6, 0.6, 0.05, "black", 0.08, 0.01)
+        cyl(x + 3, 3.5, 1.2, 2.45, 0.3, "steel", 0.1, v=128)
+        cyl(x + 3, 3.5, 1.42, 2.0, 0.1, dark, 0.02, v=128)
+        for k in range(9):
+            a = k * 2.4 + i
+            r = 0.35 + 0.13 * k
+            crumple(x + 3 + r * math.cos(a), 3.1 + r * math.sin(a) * 0.75, 1.45, 0.8 + 0.12 * (k % 3), cloth[(k + i) % 4], k + 9 * i)
+        cyl(x + 3, 3.5, 1.72, 2.0, 0.06, glass, 0.03, v=128)
+        slab(x + 5.1, 3.1, 1.45, 0.3, 0.8, 0.2, "steel", 0.1, 0.05)
+
+
+def books():
+    """Three books on a desk, a shelf of thirty, and the end of a library wall: the same thing three times, ten times more each."""
+    import random
+    rnd = random.Random(4)
+    paint = [mat(f"cover{i}", color=c, rough=0.55, grain=0.06, scale=30) for i, c in enumerate(((0.13, 0.025, 0.02), (0.02, 0.04, 0.09), (0.025, 0.065, 0.045), (0.17, 0.115, 0.05), (0.05, 0.05, 0.055), (0.26, 0.24, 0.19), (0.075, 0.035, 0.05), (0.09, 0.055, 0.03)))]
+    wood = mat("wood", color=(0.085, 0.04, 0.017), rough=0.45, coat=0.2, grain=0.14, scale=9)
+    paper = mat("paper", color=(0.72, 0.68, 0.58), rough=0.8)
+
+    def row(x, y, w, h, thin):
+        u = x
+        while u < x + w - thin * 0.6:
+            t = thin * rnd.uniform(0.75, 1.35)
+            t = min(t, x + w - u)
+            k = h * rnd.uniform(0.78, 0.98)
+            m = rnd.choice(paint)
+            slab(u, y, 0.2, t * 0.94, k, 1.0 + rnd.uniform(0, 0.2), m, t * 0.09, t * 0.05)
+            if rnd.random() < 0.6:
+                box(u + t * 0.12, y + k * 0.74, 1.1, t * 0.7, k * 0.025, 0.12, "gold", 0)
+                box(u + t * 0.12, y + k * 0.2, 1.1, t * 0.7, k * 0.025, 0.12, "gold", 0)
+            u += t
+    # the desk: three books lying on a mat, one of them open
+    slab(0, 0, 0, 7.4, 8, 0.2, wood, 0.15, 0.05)
+    slab(0.8, 3.6, 0.2, 2.8, 3.6, 0.35, paper, 0.06, 0.12)
+    slab(3.62, 3.6, 0.2, 2.8, 3.6, 0.35, paper, 0.06, 0.12)
+    for s in (1.05, 3.9):
+        for k in range(11):
+            box(s, 4.0 + k * 0.27, 0.556, 2.2 * rnd.uniform(0.75, 1), 0.05, 0.004, "black", 0)
+    slab(0.9, 0.6, 0.2, 2.5, 2.4, 0.45, paint[0], 0.08, 0.06)
+    slab(4.0, 0.6, 0.2, 2.5, 2.4, 0.4, paint[1], 0.08, 0.06)
+    # the shelf
+    X = 8.6
+    slab(X, 0, -0.1, 8.6, 8, 0.2, wood, 0.1, 0.05)
+    for y in (0, 2.55, 5.1, 7.7):
+        box(X, y, 0, 8.6, 0.3, 1.6, wood, 0.03)
+    for x in (X, X + 8.3):
+        box(x, 0, 0, 0.3, 8, 1.6, wood, 0.03)
+    for y in (0.3, 2.85, 5.4):
+        row(X + 0.35, y, 7.9, 2.1, 0.78)
+    # the library
+    X = 18.4
+    slab(X, 0, -0.1, 12.6, 8, 0.2, wood, 0.05, 0.02)
+    for k in range(9):
+        box(X, k * 0.965, 0, 12.6, 0.12, 1.5, wood, 0.01)
+    for x in (0, 3.1, 6.2, 9.3, 12.45):
+        box(X + x, 0, 0, 0.15, 7.84, 1.5, wood, 0.01)
+    for k in range(8):
+        for x in (0, 3.1, 6.2, 9.3):
+            row(X + x + 0.17, k * 0.965 + 0.13, 2.85, 0.8, 0.2)
+
+
+def record():
+    """A record player from above: one long groove for every song, and the arm that finds it."""
+    wood = mat("plinth", color=(0.085, 0.036, 0.015), rough=0.35, coat=0.35, grain=0.13, scale=7)
+    vinyl = mat("vinyl", color=(0.012, 0.013, 0.015), rough=0.2, metal=0.2, aniso=0.8, coat=0.5)
+    gap = mat("gap", color=(0.03, 0.032, 0.036), rough=0.12, coat=1)
+    paper = mat("label", color=(0.62, 0.16, 0.07), rough=0.6)
+    slab(0, 0, 0, 15.4, 12, 1, wood, 0.35, 0.12)
+    slab(0.25, 0.25, 1, 14.9, 11.5, 0.06, "alu-dark", 0.25, 0.03)
+    cx, cy = 5.9, 6
+    cyl(cx, cy, 1.06, 5.45, 0.25, "alu", 0.05, v=256)
+    cyl(cx, cy, 1.31, 5.2, 0.09, vinyl, 0.03, v=256)
+    for r in (5.02, 4.35, 3.7, 3.05, 2.4, 1.95):
+        hoop(r, 0.07, 1.4005, 0.004, gap, cx, cy)
+    cyl(cx, cy, 1.4, 1.75, 0.012, paper, 0.004, v=128)
+    cyl(cx, cy, 1.4, 0.12, 0.3, "steel", 0.05)
+    text("SIDE A", cx, cy + 0.85, 1.413, 0.42, "white", "CENTER")
+    # the arm: its needle on the third gap
+    px, py = 13.1, 9.6
+    cyl(px, py, 1.06, 1.05, 0.35, "steel", 0.06, v=96)
+    cyl(px, py, 1.4, 0.5, 0.7, "alu-dark", 0.06, v=64)
+    tx, ty = cx + 3.7 * math.cos(-0.35), cy + 3.7 * math.sin(-0.35)
+    a = math.atan2(ty - py, tx - px)
+    L = math.hypot(tx - px, ty - py)
+    at = lambda u, v: (px + u * math.cos(a) - v * math.sin(a), py + u * math.sin(a) + v * math.cos(a))
+    poly([at(-1.5, -0.09), at(L - 0.7, -0.09), at(L - 0.7, 0.09), at(-1.5, 0.09)], 1.85, 0.16, "steel", 0.04)
+    poly([at(L - 0.95, -0.24), at(L + 0.1, -0.2), at(L + 0.1, 0.2), at(L - 0.95, 0.24)], 1.6, 0.32, "black", 0.04)
+    poly([at(-2.1, -0.42), at(-1.2, -0.42), at(-1.2, 0.42), at(-2.1, 0.42)], 1.6, 0.6, "alu-dark", 0.1)
+    for y in (1.2, 2.3):
+        cyl(13.6, y, 1.06, 0.4, 0.25, "steel", 0.05)
