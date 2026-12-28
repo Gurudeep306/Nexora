@@ -13,9 +13,9 @@
   "t3": 40,
   "names": {
    "who": "wishes",
-   "l1": "Drawer",
-   "l2": "Cellar",
-   "mem": "Shop",
+   "l1": "the drawer",
+   "l2": "the cellar",
+   "mem": "the shop",
    "unit": "min"
   }
  }

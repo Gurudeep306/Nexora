@@ -86,7 +86,11 @@ Change a size and watch which of the three fields answers.
 
 **Rule:** cut from the right.
 
-$$\text{offset} = \log_2(\text{block}) \qquad \text{index} = \log_2(\text{lines}) \qquad \text{tag} = \text{address} - \text{index} - \text{offset}$$
+$$\text{offset} = \log_2(\text{block})$$
+
+$$\text{index} = \log_2(\text{lines})$$
+
+$$\text{tag} = \text{address} - \text{index} - \text{offset}$$
 
 with $\text{lines} = \text{size of the cache} / \text{size of a block}$. All sizes are in units of one address: bytes, or words if every address names a word.
 
@@ -215,7 +219,9 @@ Some questions leave out the bits and give the number of a block. Others give th
 
 **Rule:**
 
-$$\text{line} = \text{block} \bmod \text{lines} \qquad \text{tag} = \left\lfloor \frac{\text{block}}{\text{lines}} \right\rfloor$$
+$$\text{line} = \text{block} \bmod \text{lines}$$
+
+$$\text{tag} = \left\lfloor \frac{\text{block}}{\text{lines}} \right\rfloor$$
 
 - Two blocks share a line exactly when their numbers differ by a multiple of the number of lines.
 - Two addresses share a line and are not the same block: they throw each other out.

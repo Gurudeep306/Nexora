@@ -87,7 +87,9 @@ Give the cache more ways and watch one bit move with each doubling.
 
 **Rule:** first count the **sets**, then cut the address as before.
 
-$$\text{sets} = \frac{\text{size of the cache}}{\text{size of a block} \times \text{ways}} \qquad \text{index} = \log_2(\text{sets})$$
+$$\text{sets} = \frac{\text{size of the cache}}{\text{size of a block} \times \text{ways}}$$
+
+$$\text{index} = \log_2(\text{sets})$$
 
 The offset still comes from the block, and the tag is the rest. In a fully associative cache there is one set, so the index has 0 bits.
 

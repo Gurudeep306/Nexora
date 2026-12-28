@@ -171,7 +171,7 @@ fig("ex-wish", "target", "A wished average", None, t0=2, h0=0.9, t1=2, penalty=4
 fig("ex-slower", "target", "Larger, but slower", None, t0=4, h0=0.75, t1=9, penalty=60)
 
 # ---------------------------------------------------------------- 09 two levels
-fig("places", "levels", "Drawer, cellar, shop", "Nobody goes to the shop without looking in the drawer and the cellar.", True, many=1000, m1=20, m2=25, t1=1, t2=5, t3=40, names={"who": "wishes", "l1": "Drawer", "l2": "Cellar", "mem": "Shop", "unit": "min"})
+fig("places", "levels", "Drawer, cellar, shop", "Nobody goes to the shop without looking in the drawer and the cellar.", True, many=1000, m1=20, m2=25, t1=1, t2=5, t3=40, names={"who": "wishes", "l1": "the drawer", "l2": "the cellar", "mem": "the shop", "unit": "min"})
 fig("levels", "levels", "What falls through two levels", "Change a miss rate and watch the last bar.", True, many=1000, m1=10, m2=20, t1=1, t2=10, t3=100)
 fig("ex-levels", "levels", "Two levels and memory", None, many=1000, m1=5, m2=40, t1=2, t2=12, t3=150)
 fig("ex-one-gone", "levels", "Without the second level", None, many=1000, m1=5, m2=100, t1=2, t2=0, t3=150)

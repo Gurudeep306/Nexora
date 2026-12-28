@@ -190,9 +190,9 @@ Reads and writes may take different times. Then there are four kinds of access a
 
 **Rule:** four kinds, each with its share and its time.
 
-$$T = \sum \text{share} \times \text{time}, \qquad \text{share of read hits} = r \cdot h, \ \text{of read misses} = r\,(1-h), \ \dots$$
+$$T = \sum \text{share} \times \text{time}$$
 
-with $r$ the share of reads and $h$ the hit rate. **An instruction fetch is a read.** The four shares add up to 1.
+With $r$ the share of reads and $h$ the hit rate, read hits have the share $r \cdot h$ and read misses $r\,(1-h)$. **An instruction fetch is a read.** The four shares add up to 1.
 
 ::::example{#ex-average level="easy" title="70% reads, 80% hits" depth="quick"}
 A read takes 2 ns on a hit and 20 ns on a miss. A write takes 3 ns and 30 ns. What is the average?

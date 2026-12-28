@@ -74,7 +74,9 @@ A sheet is a **block**. Turn the walk round and watch the red fields. Then give 
 
 **Rule:** the first pass misses once for each block that the array touches.
 
-$$\text{misses} = \frac{\text{size of the array}}{\text{size of a block}} \qquad \text{miss rate} = \frac{1}{\text{elements in a block}}$$
+$$\text{misses} = \frac{\text{size of the array}}{\text{size of a block}}$$
+
+$$\text{miss rate} = \frac{1}{\text{elements in a block}}$$
 
 - The **direction** does not matter.
 - For a **second** pass: if the array fits into the cache, nothing misses.
@@ -190,7 +192,9 @@ $2 \times 8 = 16$ misses.
 - **By rows:** misses = elements ÷ elements in a block.
 - **By columns:** one column needs one block of **each row**. If they all stay until the next column, the misses are as few as by rows. If they do not, **every access misses**.
 
-$$\frac{M_{\text{rows}}}{M_{\text{columns}}} = \frac{1}{\text{elements in a block}} \quad \text{if a column does not fit}$$
+$$\frac{M_{\text{rows}}}{M_{\text{columns}}} = \frac{1}{\text{elements in a block}}$$
+
+This ratio needs a column that does **not** fit.
 
 Rows may also throw each other out before the cache is full. Look at how many lines the step from one row to the next covers.
 
