@@ -20,7 +20,7 @@ function keyboard(rows: string[]): Drawing {
   const DX = n > 3 ? 6 : 5
   for (let c = 0; c < n; c++) {
     wires.push({ id: `c${c}`, pts: [[KX + c * DX - 0.8, 3.8], [KX + c * DX - 0.8, KY + rows.length * DY - 1]] })
-    parts.push({ id: `C${c}`, shape: 'lamp', name: String(c + 1), at: [KX + c * DX - 2.2, 1, 2.8, 2.8] })
+    parts.push({ id: `C${c}`, shape: 'lamp', at: [KX + c * DX - 2.2, 1, 2.8, 2.8] }, { id: `M${c}`, shape: 'text', name: String(c + 1), at: [KX + c * DX + 0.8, 1.4, 1.4, 2] })
   }
   rows.forEach((row, r) => {
     const y = KY + r * DY + 3.7

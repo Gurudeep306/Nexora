@@ -162,7 +162,8 @@
      ],
      "arrow": "end"
     }
-   ]
+   ],
+   "plain": true
   },
   "narrow": {
    "cols": 32,
@@ -312,7 +313,8 @@
      ],
      "arrow": "end"
     }
-   ]
+   ],
+   "plain": true
   },
   "steps": [
    {
