@@ -420,7 +420,7 @@ R1 = **9**, R2 = **15**: no swap, and 6 stands nowhere now. It can be won back: 
 DEC, then BNZ: with R1 = 10 the body runs **10** times, and the pointer ends one beyond the last place used.
 :::
 
-:::trap{#trap-hash title="`5` or `#5`" depth="quick"}
+:::trap{#trap-hash title="5 or #5" depth="quick"}
 One is a place, the other a number. Read the comment column before the first row of your table.
 :::
 
