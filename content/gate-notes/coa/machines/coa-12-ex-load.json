@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "revision/doubt",
+ "title": "Forwarding, and a LOAD before it",
+ "wide": true,
+ "data": {
+  "about": [
+   "load"
+  ]
+ }
+}

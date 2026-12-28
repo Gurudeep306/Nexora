@@ -110,6 +110,8 @@ export const SHOTS: Record<string, string[]> = {
   '772uso8shslt': ['k3f3m9'],
   '7lxaziba13yf': ['hrvytq'],
   '7wv7gj10xhbds': ['1qmb3qv'],
+  '83uthc1qq9mxl': ['176i1hb', '19axar1', '1crh119', '1crir5r', '1pj9zzo', '1sm2xfp', 'kc4m88', 'n39wym', 'w9vzir'],
+  '96ai6b1c7xw4g': ['176i1hb', '19axar1', '1crh119', '1crir5r', '1pj9zzo', '1sm2xfp', 'kc4m88', 'n39wym', 'w9vzir'],
   '9ydxcc1b92ebh': ['4uaeor'],
   'b1vhkjizrgkw': ['xe33sa'],
   'b6er0t1obsnxm': ['xapmcd'],

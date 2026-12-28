@@ -224,5 +224,1214 @@
    "fig-signs"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-02-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A page table with one entry for each page, pages of $2^{12}$ bytes, virtual addresses of $a$ bits. How many entries has it? Test the versions with $a = 13$.",
+  "options": [
+   {
+    "l": "A",
+    "t": "$2^{a}$"
+   },
+   {
+    "l": "B",
+    "t": "$2^{a-12}$"
+   },
+   {
+    "l": "C",
+    "t": "$a - 12$"
+   },
+   {
+    "l": "D",
+    "t": "$2^{12}$"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "13 bits reach $2^{13}$ bytes, which are 2 pages. So the count must be 2.",
+   "$2^{a-12} = 2$ fits. $2^a$ counts bytes, $a - 12$ gives 1, and $2^{12}$ is the size of a page."
+  ],
+  "concept": "The smallest case decides.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That counts the bytes, not the pages."
+   },
+   {
+    "answer": "C",
+    "why": "That is the number of bits of the page number."
+   }
+  ],
+  "blocks": [
+   "fig-doubt",
+   "trick-differ"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-02-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "$N$ is a number of instructions, $f$ the clock rate in cycles a second. Which of these can be a **time**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\dfrac{N \\cdot \\text{CPI}}{f}$"
+   },
+   {
+    "l": "B",
+    "t": "$N \\cdot \\text{CPI} \\cdot f$"
+   },
+   {
+    "l": "C",
+    "t": "$\\dfrac{f}{\\text{CPI}}$"
+   },
+   {
+    "l": "D",
+    "t": "$(k + N - 1) \\cdot \\dfrac{1}{f}$"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "CPI is cycles for one instruction, so $N \\cdot \\text{CPI}$ is a number of cycles.",
+   "Cycles divided by cycles a second leave seconds: A.",
+   "D: a cycle takes $1/f$ seconds, and a number of cycles times it is a time.",
+   "B gives cycles times cycles a second. C gives instructions a second."
+  ],
+  "concept": "Units decide.",
+  "common_wrong": [
+   {
+    "answer": [
+     "C"
+    ],
+    "why": "$f/\\text{CPI}$ is a rate: instructions a second."
+   },
+   {
+    "answer": [
+     "B"
+    ],
+    "why": "Multiplying by $f$ turns seconds into cycles, not back."
+   }
+  ],
+  "blocks": [
+   "trick-differ"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In a pipeline of 6 stages, all of one cycle, a program without any waiting took 105 cycles. How many instructions did it have?",
+  "answer": 100,
+  "solution": [
+   "$k + n - 1 = 105$ with $k = 6$.",
+   "$n = 105 - 5 = 100$."
+  ],
+  "concept": "The formula read backwards.",
+  "common_wrong": [
+   {
+    "answer": 99,
+    "why": "That takes $k + n$ for the time."
+   },
+   {
+    "answer": 105,
+    "why": "That forgets the time until the first one is through."
+   }
+  ],
+  "blocks": [
+   "fig-doubt"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-03-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Memory is **word addressable**, with words of 8 bytes and addresses of 20 bits. A direct-mapped cache holds 32 KB in blocks of 64 bytes. How many bits has the tag?",
+  "answer": 8,
+  "solution": [
+   "Count in words: the cache holds $32\\text{ K}/8 = 4096 = 2^{12}$ words.",
+   "Index and offset together: 12 bits.",
+   "$20 - 12 = 8$."
+  ],
+  "concept": "Count in the unit of an address.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "That counts in bytes: 15 bits for 32 KB."
+   }
+  ],
+  "blocks": [
+   "fig-fails",
+   "trick-condition"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-03-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "“A **3 GHz** processor has a cache of 16 KB with **2 ways**, blocks of 32 bytes and byte addresses of 32 bits. How many bits has the tag?” Your last question of this kind was about a direct-mapped cache. Which new word changes the answer?",
+  "options": [
+   {
+    "l": "A",
+    "t": "3 GHz"
+   },
+   {
+    "l": "B",
+    "t": "2 ways"
+   },
+   {
+    "l": "C",
+    "t": "Both"
+   },
+   {
+    "l": "D",
+    "t": "Neither"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "With 2 ways there are half as many sets, so the index loses a bit and the tag gains one: $32 - 13 = 19$ instead of 18.",
+   "The clock rate has nothing to do with the cutting of an address."
+  ],
+  "concept": "Ask whether the trick allows the new word.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "A clock rate is decoration here."
+   },
+   {
+    "answer": "C",
+    "why": "The clock rate changes no address."
+   }
+  ],
+  "blocks": [
+   "trick-condition"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-02-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A two-level system asks L2 only after a miss in L1, and memory only after a miss in L2. L1 takes 1 ns, L2 4 ns more, memory 50 ns more. **Nothing is ever found** in L1 or L2. How long does an access take, in ns?",
+  "answer": 55,
+  "solution": [
+   "Every place is asked in turn: $1 + 4 + 50 = 55$.",
+   "A version of the formula that gives 50 here belongs to places that are asked at the same time."
+  ],
+  "concept": "The end of the scale shows what is added.",
+  "common_wrong": [
+   {
+    "answer": 50,
+    "why": "The two vain questions cost time as well."
+   }
+  ],
+  "blocks": [
+   "fig-ex-average",
+   "trick-differ"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-02-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A loop runs $n$ times: 2 instructions before it, 3 in its body, and a test in front of **every** pass that also runs once more at the end. How many instructions run?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$3n + 3$"
+   },
+   {
+    "l": "B",
+    "t": "$4n + 2$"
+   },
+   {
+    "l": "C",
+    "t": "$4n + 3$"
+   },
+   {
+    "l": "D",
+    "t": "$4(n + 1)$"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Take $n = 0$: 2 before the loop and one test, so 3.",
+   "Only $4n + 3$ gives 3 there.",
+   "Each pass adds the test and the body: 4."
+  ],
+  "concept": "The empty loop shows what stands outside.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "For $n = 0$ that forgets the last test."
+   },
+   {
+    "answer": "A",
+    "why": "That counts the test only once."
+   }
+  ],
+  "blocks": [
+   "trick-differ"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-03-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "“Forwarding is used, and the line `SUB R4, R1, R2` follows `ADD R1, R2, R3`.” Does the trick “with forwarding nobody waits” hold here, in a pipeline with F D X M W?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Yes, no cycle is lost"
+   },
+   {
+    "l": "B",
+    "t": "No, 1 cycle is lost"
+   },
+   {
+    "l": "C",
+    "t": "No, 2 cycles are lost"
+   },
+   {
+    "l": "D",
+    "t": "It depends on the clock rate"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "ADD has its result at the end of X. SUB needs it at the start of its own X, one cycle later.",
+   "The trick fails only after a LOAD, whose value comes after M."
+  ],
+  "concept": "When is the value there, and when is it needed?",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "One cycle is lost after a LOAD, not after an ALU instruction."
+   },
+   {
+    "answer": "C",
+    "why": "Two cycles are lost only without forwarding."
+   }
+  ],
+  "blocks": [
+   "fig-ex-load"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A processor spends 40% of its time in one part. This part is made 4 times as fast, but its new hardware lets **the clock rate fall by 10%** for everything. How many times as fast is the processor, with two decimal places?",
+  "answer": [
+   1.28,
+   1.29
+  ],
+  "solution": [
+   "Amdahl alone: $0.6 + 0.4/4 = 0.7$ of the old time.",
+   "Every cycle now takes $1/0.9$ as long: $0.7/0.9 = 0.778$.",
+   "$1/0.778 = 1.286$, which is 1.29."
+  ],
+  "concept": "First the trick, then what the new word adds.",
+  "common_wrong": [
+   {
+    "answer": 1.43,
+    "why": "That is Amdahl's law without the slower clock."
+   }
+  ],
+  "blocks": [
+   "trick-condition"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-03-q05",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which changes of a question make “$k + n - 1$ cycles” wrong?",
+  "options": [
+   {
+    "l": "A",
+    "t": "One stage takes 2 cycles."
+   },
+   {
+    "l": "B",
+    "t": "All instructions are independent."
+   },
+   {
+    "l": "C",
+    "t": "A LOAD is followed by a line that uses its value."
+   },
+   {
+    "l": "D",
+    "t": "The clock is half as fast."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: a stage of 2 cycles holds up everybody behind it.",
+   "B changes nothing, for values that nobody needs cause no waiting.",
+   "C: a loaded value comes one cycle too late for the next line.",
+   "D changes the length of a cycle, not their number."
+  ],
+  "concept": "The condition: every stage one cycle, nobody waits.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "A slower clock makes cycles longer, not more."
+   },
+   {
+    "answer": [
+     "C"
+    ],
+    "why": "A slow stage breaks the condition as well."
+   }
+  ],
+  "blocks": [
+   "fig-fails",
+   "trick-condition"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A program runs $4.5 \\times 10^9$ instructions with an average CPI of 1.2 on a 3 GHz processor. How many seconds does it take, with one decimal place?",
+  "answer": 1.8,
+  "solution": [
+   "$4.5 \\times 10^9 \\times 1.2 = 5.4 \\times 10^9$ cycles.",
+   "Divided by $3 \\times 10^9$ cycles a second: 1.8 s."
+  ],
+  "concept": "Cycles divided by cycles a second.",
+  "common_wrong": [
+   {
+    "answer": 1.5,
+    "why": "That forgets the CPI."
+   },
+   {
+    "answer": 1.25,
+    "why": "That divides by the CPI."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Instructions have 12 bits, addresses 4 bits. There are 13 instructions with two addresses and 32 with no address, all with an opcode that grows into unused address fields. How many instructions with **one** address are possible at most?",
+  "answer": 46,
+  "solution": [
+   "Two addresses leave 4 bits of opcode: 16 codes, 3 are free.",
+   "With one address each of them gives 16 codes: 48.",
+   "32 instructions without an address need $32/16 = 2$ of these codes.",
+   "$48 - 2 = 46$."
+  ],
+  "concept": "Free codes times $2^{\\text{bits given back}}$.",
+  "common_wrong": [
+   {
+    "answer": 48,
+    "why": "That leaves no code for the instructions without an address."
+   },
+   {
+    "answer": 16,
+    "why": "That subtracts 32 codes, but each code gives 16 instructions."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Memory is byte addressable, instructions have 4 bytes. A PC-relative branch at address 2000 jumps to 1960. PC already points to the next instruction when the offset is added. What is the offset in bytes?",
+  "answer": -44,
+  "solution": [
+   "PC is $2000 + 4 = 2004$.",
+   "$1960 - 2004 = -44$."
+  ],
+  "concept": "Target minus the address behind the branch.",
+  "common_wrong": [
+   {
+    "answer": -40,
+    "why": "That starts at the branch itself."
+   },
+   {
+    "answer": 44,
+    "why": "The jump goes back, so the offset is negative."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q04",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "The instruction has been fetched. In which addressing modes does getting the operand take **exactly one** read of memory?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Immediate"
+   },
+   {
+    "l": "B",
+    "t": "Direct"
+   },
+   {
+    "l": "C",
+    "t": "Register indirect"
+   },
+   {
+    "l": "D",
+    "t": "Memory indirect"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "Immediate: the operand stands in the instruction, no read.",
+   "Direct: the address stands in the instruction, one read.",
+   "Register indirect: the address stands in a register, one read.",
+   "Memory indirect: one read for the address, one for the operand."
+  ],
+  "concept": "Count the reads after the fetch.",
+  "common_wrong": [
+   {
+    "answer": [
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "Memory indirect reads twice."
+   },
+   {
+    "answer": [
+     "B"
+    ],
+    "why": "A register that holds the address costs no memory read."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "In each full adder of a 16-bit ripple-carry adder the carry comes 2 ns after its inputs, the sum 3 ns after them. After how many ns is the last sum bit sure to be right?",
+  "answer": 33,
+  "solution": [
+   "The carry runs through 15 adders: $15 \\times 2 = 30$ ns.",
+   "The last adder makes its sum: $30 + 3 = 33$ ns."
+  ],
+  "concept": "Carries through all but the last, then one sum.",
+  "common_wrong": [
+   {
+    "answer": 48,
+    "why": "That takes the sum time in each adder."
+   },
+   {
+    "answer": 35,
+    "why": "That lets the carry run through the last adder too."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A horizontal microinstruction has one bit for each of 25 control signals, 3 bits that choose a condition, and the address of the next microinstruction. The control memory holds 256 microinstructions. How many **bits** has it altogether?",
+  "answer": 9216,
+  "solution": [
+   "The next address needs $\\log_2 256 = 8$ bits.",
+   "A word has $25 + 3 + 8 = 36$ bits.",
+   "$256 \\times 36 = 9216$."
+  ],
+  "concept": "Words times the width of a word.",
+  "common_wrong": [
+   {
+    "answer": 7168,
+    "why": "That forgets the address of the next microinstruction."
+   },
+   {
+    "answer": 1152,
+    "why": "That is the size in bytes."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The control signals of a processor form four groups with 5, 12, 7 and 3 signals. In each group at most one signal is on, and it may be that none is. How many bits do the four fields of a **vertical** microinstruction need?",
+  "answer": 12,
+  "solution": [
+   "“None” is one more case in every group: 6, 13, 8 and 4 cases.",
+   "$3 + 4 + 3 + 2 = 12$ bits."
+  ],
+  "concept": "One code more for “none”.",
+  "common_wrong": [
+   {
+    "answer": 27,
+    "why": "That is the horizontal form, one bit for each signal."
+   },
+   {
+    "answer": 5,
+    "why": "That codes all 27 signals together, so two groups could never act at once."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A processor needs 650 ns for an instruction. It is cut into stages of 150, 120, 200 and 180 ns, with a latch of 10 ns behind each stage. How many times as fast is it for a very long program, with two decimal places?",
+  "answer": [
+   3.09,
+   3.1
+  ],
+  "solution": [
+   "The slowest stage and its latch: $200 + 10 = 210$ ns.",
+   "One instruction every 210 ns: $650/210 = 3.095$."
+  ],
+  "concept": "The slowest stage sets the clock.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "Four stages, but they are uneven and have latches."
+   },
+   {
+    "answer": 3.25,
+    "why": "That forgets the latch."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q09",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Five stages (F D X M W), all values are forwarded as early as possible. How many cycles does this program take?\n\n`LOAD R1, 0(R9)`  \n`ADD R2, R1, R3`  \n`SUB R4, R2, R1`  \n`LOAD R6, 0(R4)`  \n`ADD R7, R6, R2`",
+  "answer": 11,
+  "solution": [
+   "Without waiting: $5 + 5 - 1 = 9$ cycles.",
+   "Two loads are followed by a line that needs their value: 2 bubbles.",
+   "$9 + 2 = 11$."
+  ],
+  "concept": "With forwarding only load-use waits.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "A loaded value comes one cycle too late for the next line."
+   },
+   {
+    "answer": 12,
+    "why": "SUB uses an ALU result, which is forwarded without waiting."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q10",
+  "type": "NAT",
+  "marks": 2,
+  "text": "20% of the instructions are branches. A branch loses 3 cycles, and everything else runs at CPI 1. Now a predictor is right for 90% of the branches, and only a wrong guess loses the 3 cycles. How many times as fast is the processor, with two decimal places?",
+  "answer": [
+   1.5,
+   1.51
+  ],
+  "solution": [
+   "Before: $1 + 0.2 \\times 3 = 1.6$.",
+   "After: $1 + 0.2 \\times 0.1 \\times 3 = 1.06$.",
+   "$1.6/1.06 = 1.509$."
+  ],
+  "concept": "Compare the two CPIs.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "Only the branches improve, not the whole program."
+   },
+   {
+    "answer": 1.6,
+    "why": "Wrong guesses are still left."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q11",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many chips of 64K × 8 bits are needed for a memory of 256K × 16 bits?",
+  "answer": 8,
+  "solution": [
+   "Four times as many words: 4 rows.",
+   "Twice as wide: 2 chips in each row.",
+   "$4 \\times 2 = 8$."
+  ],
+  "concept": "Rows for words, columns for width.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "That forgets the width."
+   },
+   {
+    "answer": 16,
+    "why": "The width is only doubled."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q12",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A processor has 16 address lines, $A_{15}$ to $A_0$. A memory chip is chosen when $A_{15} = 1$, $A_{14} = 0$ and $A_{13} = 1$. Which addresses belong to it?",
+  "options": [
+   {
+    "l": "A",
+    "t": "8000 to 9FFF"
+   },
+   {
+    "l": "B",
+    "t": "8000 to BFFF"
+   },
+   {
+    "l": "C",
+    "t": "A000 to BFFF"
+   },
+   {
+    "l": "D",
+    "t": "A000 to AFFF"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The first three bits are 101, all others are free.",
+   "From 1010 0000 0000 0000 to 1011 1111 1111 1111."
+  ],
+  "concept": "Write 0s, then 1s, into the free places.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That is the block that begins with 100."
+   },
+   {
+    "answer": "B",
+    "why": "That leaves $A_{13}$ free."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q13",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Four memory banks are low-order interleaved. All four get the address in the same cycle. A bank needs 10 cycles for its word, and the bus carries one word in a cycle. After how many cycles have 4 neighbouring words arrived?",
+  "answer": 15,
+  "solution": [
+   "1 cycle for the address, 10 cycles in which all banks work side by side.",
+   "Then 4 words, one after the other.",
+   "$1 + 10 + 4 = 15$."
+  ],
+  "concept": "Banks at the same time, the bus one by one.",
+  "common_wrong": [
+   {
+    "answer": 48,
+    "why": "That is a single bank."
+   },
+   {
+    "answer": 12,
+    "why": "The four words cannot use the bus at once."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q14",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A cache holds 64 KB in blocks of 32 bytes and has 4 ways. Addresses have 32 bits, one for each byte. Each line keeps its tag, a valid bit and a dirty bit. How many **Kbit** (1024 bits) do these take together?",
+  "answer": 40,
+  "solution": [
+   "$64\\text{ K}/32 = 2048$ lines, $2048/4 = 512$ sets.",
+   "Tag: $32 - 9 - 5 = 18$ bits.",
+   "$2048 \\times (18 + 2) = 40960$ bits, which are 40 Kbit."
+  ],
+  "concept": "Lines times (tag and extra bits).",
+  "common_wrong": [
+   {
+    "answer": 36,
+    "why": "That forgets valid and dirty."
+   },
+   {
+    "answer": 10,
+    "why": "That counts sets instead of lines."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q15",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A cache with 4 sets and 2 ways is empty at first and uses LRU. The blocks 0, 4, 0, 8, 4, 0, 5, 8 are asked for in this order. How many of these accesses miss?",
+  "answer": 7,
+  "solution": [
+   "0, 4 and 8 all belong to set 0, block 5 to set 1.",
+   "0 miss, 4 miss, 0 hit, 8 miss (4 goes), 4 miss (0 goes), 0 miss (8 goes), 5 miss, 8 miss (4 goes)."
+  ],
+  "concept": "Play each set alone.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "That counts only the first use of each block."
+   },
+   {
+    "answer": 6,
+    "why": "8 left when 0 came back."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q16",
+  "type": "NAT",
+  "marks": 1,
+  "text": "L1 answers after 2 ns and misses in 10% of its accesses. L2 needs 10 ns more, and 20% of what it is asked misses. Memory needs another 100 ns. What is the average access time in ns?",
+  "answer": 5,
+  "solution": [
+   "L2 on average: $10 + 0.2 \\times 100 = 30$ ns.",
+   "$2 + 0.1 \\times 30 = 5$ ns."
+  ],
+  "concept": "From the outside in.",
+  "common_wrong": [
+   {
+    "answer": 23,
+    "why": "That uses 20% as the share of all accesses."
+   },
+   {
+    "answer": 3,
+    "why": "That forgets memory."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q17",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements hold for a **write-back** cache with write allocate?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A write that hits does not use the bus."
+   },
+   {
+    "l": "B",
+    "t": "Memory always holds the newest value."
+   },
+   {
+    "l": "C",
+    "t": "A write that misses goes to memory only."
+   },
+   {
+    "l": "D",
+    "t": "Each line needs a dirty bit."
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "A holds: only the cache is written.",
+   "B is false: memory is written when a dirty block leaves.",
+   "C is false: allocate means that the block is fetched first.",
+   "D holds: without the bit nobody would know whether the block must be written to memory."
+  ],
+  "concept": "Memory gets the block when it leaves.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "D"
+    ],
+    "why": "B describes write-through."
+   },
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "C describes no-allocate."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q18",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A disk makes 10,000 turns a minute and has 500 sectors in a track. The arm needs 4 ms on average. A file fills 250 neighbouring sectors of one track. How many ms does it take on average to read it?",
+  "answer": 10,
+  "solution": [
+   "One turn: $60{,}000/10{,}000 = 6$ ms.",
+   "Arm 4 ms, half a turn 3 ms, and 250 of 500 sectors: another 3 ms.",
+   "$4 + 3 + 3 = 10$."
+  ],
+  "concept": "Arm, half a turn, then the sectors.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "That forgets the time in which the sectors pass."
+   },
+   {
+    "answer": 13,
+    "why": "That waits for a whole turn."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q19",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The TLB takes 1 ns and hits in 95% of all cases. The page table has one level and lies in main memory, which takes 80 ns. There is no cache and no page fault. What is the average access time in ns?",
+  "answer": 85,
+  "solution": [
+   "With a hit: $1 + 80 = 81$ ns.",
+   "With a miss: $1 + 80 + 80 = 161$ ns.",
+   "$0.95 \\times 81 + 0.05 \\times 161 = 85$."
+  ],
+  "concept": "A TLB miss is one more trip.",
+  "common_wrong": [
+   {
+    "answer": 81,
+    "why": "That is the time of a hit."
+   },
+   {
+    "answer": 5,
+    "why": "That forgets the access to the data itself."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q20",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A device delivers $4 \\times 10^6$ bytes a second. For every block of 8000 bytes the processor (1 GHz) spends 2000 cycles to start the DMA controller and 1000 cycles on the interrupt at the end. What **percentage** of its time is that, with two decimal places?",
+  "answer": 0.15,
+  "solution": [
+   "A block takes $8000/(4 \\times 10^6)$ s, which is 2000 µs.",
+   "3000 cycles at 1 GHz are 3 µs.",
+   "$3/2000 = 0.15\\%$."
+  ],
+  "concept": "Work for a block over the time of a block.",
+  "common_wrong": [
+   {
+    "answer": 0.1,
+    "why": "That forgets the interrupt at the end."
+   },
+   {
+    "answer": 0.05,
+    "why": "That forgets the start."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q21",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Memory is **word addressable**: a word has 4 bytes, an address 24 bits. A direct-mapped cache holds 64 KB in blocks of 64 bytes. How many bits has the tag?",
+  "answer": 10,
+  "solution": [
+   "In words: the cache holds $64\\text{ K}/4 = 2^{14}$ words.",
+   "$24 - 14 = 10$."
+  ],
+  "concept": "Count in the unit of an address.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "That counts in bytes: 16 bits for 64 KB."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q22",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Memory is **word addressable** and a word has 32 bits. A program begins at address 100 with instructions of 1, 2, 1 and 2 words. An interrupt comes during the third one, which is no jump. Which address is saved?",
+  "answer": 104,
+  "solution": [
+   "The next instruction would be the fourth.",
+   "$100 + 1 + 2 + 1 = 104$. One word is one address."
+  ],
+  "concept": "Count addresses, not bytes.",
+  "common_wrong": [
+   {
+    "answer": 116,
+    "why": "That takes 4 addresses for a word."
+   },
+   {
+    "answer": 103,
+    "why": "That is the interrupted instruction itself."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q23",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A pipeline has four stages that take 1, 1, **3** and 1 cycles for each instruction. No two instructions can be in a stage together. How many cycles do 10 independent instructions take?",
+  "answer": 33,
+  "solution": [
+   "The first one: $1 + 1 + 3 + 1 = 6$ cycles.",
+   "Each further one comes out 3 cycles later: $9 \\times 3 = 27$.",
+   "$6 + 27 = 33$."
+  ],
+  "concept": "The slowest stage sets the pace.",
+  "common_wrong": [
+   {
+    "answer": 13,
+    "why": "$k + n - 1$ holds only when each stage takes one cycle."
+   },
+   {
+    "answer": 60,
+    "why": "That runs them one after another."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q24",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Cache and main memory are asked **at the same time**; when the cache hits, memory is stopped. The cache takes 2 ns, memory 40 ns, and 90% of the accesses hit. What is the average access time in ns, with one decimal place?",
+  "answer": 5.8,
+  "solution": [
+   "A hit takes 2 ns, a miss 40 ns, for memory has already started.",
+   "$0.9 \\times 2 + 0.1 \\times 40 = 5.8$."
+  ],
+  "concept": "Asked together, the cache time is not added.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "That asks memory only after the cache."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q25",
+  "type": "NAT",
+  "marks": 2,
+  "text": "**After** a change, the improved part of a program takes 25% of the running time. This part has become 5 times as fast. How many times as fast is the whole program?",
+  "answer": 2,
+  "solution": [
+   "Take the new time as 1: 0.25 improved, 0.75 as before.",
+   "Before: $0.25 \\times 5 + 0.75 = 2$."
+  ],
+  "concept": "Is the share measured before or after?",
+  "common_wrong": [
+   {
+    "answer": 1.25,
+    "why": "That puts 0.25 into Amdahl's formula, whose share is measured before the change."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q26",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A disk makes 6000 turns a minute, and its arm needs 8 ms on average. The arm **stands on the right track already**, but nobody knows at which sector. A file fills 100 of the 200 sectors in this track, side by side. How many ms does it take on average to read it?",
+  "answer": 10,
+  "solution": [
+   "One turn takes 10 ms.",
+   "Half a turn until the file begins, half a turn to read it: $5 + 5 = 10$."
+  ],
+  "concept": "Each part of the sum has its condition.",
+  "common_wrong": [
+   {
+    "answer": 18,
+    "why": "The arm does not have to move."
+   },
+   {
+    "answer": 5,
+    "why": "The first sector still has to come round."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q27",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The count register of a DMA controller has 16 bits and counts **words** of 4 bytes. How many times must the controller be started to move a file of 1 MB ($2^{20}$ bytes)?",
+  "answer": 5,
+  "solution": [
+   "The file has $2^{18} = 262144$ words.",
+   "One start moves at most $2^{16} - 1 = 65535$ words.",
+   "$262144/65535$ is a little more than 4, so 5 starts."
+  ],
+  "concept": "The largest count is all ones.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "That takes $2^{16}$ words for one start."
+   },
+   {
+    "answer": 17,
+    "why": "That counts bytes."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q28",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Memory is byte addressable, instructions have 4 bytes. The offset of a branch is counted in **instructions**, from the one behind the branch. The branch stands at 1000 and jumps to 1040. What is the offset?",
+  "answer": 9,
+  "solution": [
+   "From $1000 + 4 = 1004$ to 1040 are 36 bytes.",
+   "$36/4 = 9$ instructions."
+  ],
+  "concept": "First from where, then in which unit.",
+  "common_wrong": [
+   {
+    "answer": 36,
+    "why": "That is the distance in bytes."
+   },
+   {
+    "answer": 10,
+    "why": "That counts from the branch itself."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q29",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Five stages (F D X M W), **no forwarding**. Registers are written in the first half of a cycle and read in the second half. How many cycles do these three lines take?\n\n`ADD R1, R4, R5`  \n`SUB R2, R1, R4`  \n`OR R3, R2, R5`",
+  "answer": 11,
+  "solution": [
+   "D of the next line can fall into the same cycle as W of the one before: 2 cycles are lost.",
+   "This happens twice: $5 + 2 + 2 \\times 2 = 11$."
+  ],
+  "concept": "Without forwarding wait for W; half cycles save one.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "That is with forwarding."
+   },
+   {
+    "answer": 13,
+    "why": "That loses 3 cycles each time, as if a register could not be read in the cycle in which it is written."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-12-04-q30",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "An 8-bit ALU adds 0xF0 and 0x20. What are the carry flag C and the overflow flag V afterwards?",
+  "options": [
+   {
+    "l": "A",
+    "t": "C = 1, V = 1"
+   },
+   {
+    "l": "B",
+    "t": "C = 1, V = 0"
+   },
+   {
+    "l": "C",
+    "t": "C = 0, V = 1"
+   },
+   {
+    "l": "D",
+    "t": "C = 0, V = 0"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "$240 + 32 = 272$: more than 255, so C = 1.",
+   "As signed numbers: $-16 + 32 = 16$, which 8 bits can hold, so V = 0."
+  ],
+  "concept": "Carry is about unsigned numbers, overflow about signed ones.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "A carry out is not yet an overflow."
+   },
+   {
+    "answer": "D",
+    "why": "The result does not fit into 8 bits as an unsigned number."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora"
  }
 ]
