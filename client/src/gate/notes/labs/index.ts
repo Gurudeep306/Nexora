@@ -50,6 +50,7 @@ export const LABS = {
   'sand-parts': lazy(() => import('@/motion/computer/beyond/fab/Pictures').then((m) => ({ default: m.SandParts }))),
   'euv-parts': lazy(() => import('@/motion/computer/beyond/fab/Pictures').then((m) => ({ default: m.EuvParts }))),
   'chiplet-parts': lazy(() => import('@/motion/computer/beyond/fab/Pictures').then((m) => ({ default: m.StackParts }))),
+  'whole-story': lazy(() => import('@/motion/computer/beyond/story/StoryFilm')),
   'laptop-zoom': lazy(() => import('@/motion/computer/beyond/zoom/ZoomExplorer')),
 } as const
 
