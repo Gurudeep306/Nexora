@@ -14,7 +14,7 @@ import { useToast } from '@/components/ui'
 import { EndBlock, PageStepper, TimeLeft, minutesLeft, readingPace, type LearnState } from '@/components/learn-kit'
 import { ReaderFrame } from '@/components/reader/ink/ReaderFrame'
 import { useMeasureRead, useReadShare, type ReadStore } from '@/components/reader/ink/readStore'
-import { LessonRail } from '@/components/reader/ink/LessonRail'
+import { LessonRail, type RailRow } from '@/components/reader/ink/LessonRail'
 import { LessonHead } from '@/components/reader/ink/LessonHead'
 import { InkOutline } from '@/components/reader/ink/InkOutline'
 import { useFocusMode } from '@/components/reader/ink/focus'
@@ -33,6 +33,7 @@ import { PackProvider } from './pl/packs'
 import { PageSeen } from './pl/PageSeen'
 import { CourseWords } from './pl/Words'
 import { PlLangMenu } from './PlLangPicker'
+import { courseRail } from './courseRail'
 import { Stuck, WhatYouNeed, WhereNext } from './AiWeb'
 import { pageMinutes } from '../minutes'
 import type { Block, Topic } from '../types'
@@ -83,7 +84,6 @@ export default function InkTopicReader({ topic, pageIndex }: { topic: Topic; pag
   const next = topic.pages[pageIndex + 1]
   // After a stop of the languages course comes the next stop, with no menu in between.
   const nextStop = !next && pl ? nextPlTopic(topic.id, lang) : undefined
-  const read_ = topic.pages.filter((p) => isDone(items[pageKey(topic.id, p.id)])).length
   const vizCount = page.blocks.filter((b) => b.t === 'viz').length
   const checkCount = page.blocks.reduce((n, b) => n + (b.t === 'check' ? b.ids.length : 0), 0)
   const practiceCount = page.blocks.reduce((n, b) => n + (b.t === 'practice' ? b.ids.length : 0), 0)
@@ -96,27 +96,27 @@ export default function InkTopicReader({ topic, pageIndex }: { topic: Topic; pag
     void navigator.clipboard?.writeText(url).then(() => toast.done('Link copied'), () => toast.error("Couldn't copy the link"))
   }
 
-  const rows = topic.pages.map((p, i) => {
-    const d = isDone(items[pageKey(topic.id, p.id)])
-    return { to: `${base}/${p.id}`, title: p.title, n: String(i + 1), state: (d ? 'done' : 'none') as LearnState, current: i === pageIndex }
-  })
+  // The whole course on the left, with this topic open into its pages.
+  const doneKeys = useMemo(() => Object.keys(items).filter((k) => isDone(items[k])), [items])
+  const pages: RailRow[] = [
+    ...topic.pages.map((p, i) => ({ to: `${base}/${p.id}`, title: p.title, state: (isDone(items[pageKey(topic.id, p.id)]) ? 'done' : 'none') as LearnState, current: i === pageIndex })),
+    ...(practice ? [{ to: `${base}/${topic.pages[topic.pages.length - 1].id}#${PRACTICE_ANCHOR}`, title: 'Practice set (4 programs)' }] : []),
+    { to: `${base}/practice`, title: `Question bank (${topic.questions.length})` },
+  ]
+  const rail = courseRail(topic.id, lang, doneKeys, pages)
 
   return (
     <ReaderFrame
-      railLabel={`Pages in ${topic.title}`}
+      railLabel={`Lessons in ${course.label}`}
       rail={
         <LessonRail
-          head={{ title: topic.title, to: course.home }}
-          progress={`${read_} of ${topic.pages.length} pages read`}
-          foldKey={topic.id}
-          rows={rows}
-          extra={[
-            ...(practice ? [{ to: `${base}/${topic.pages[topic.pages.length - 1].id}#${PRACTICE_ANCHOR}`, title: 'Practice set (4 programs)', state: 'none' as const }] : []),
-            { to: `${base}/practice`, title: `Question bank (${topic.questions.length})`, state: 'none' },
-          ]}
+          head={{ title: course.label, to: course.home }}
+          progress={`${rail.done} of ${rail.total} lessons done${rail.lang ? ` in ${rail.lang}` : ''}`}
+          foldKey={rail.id}
+          groups={rail.groups}
         />
       }
-      railPlace={topic.pages.length > 1 ? pageIndex / (topic.pages.length - 1) : 0}
+      railPlace={rail.total ? (rail.at + pageIndex / topic.pages.length) / rail.total : 0}
       toc={hasOutline(outline) ? <InkOutline items={outline} active={active} after={<Link to={`${base}/practice`}>Questions on this lesson ({topic.questions.length}) →</Link>} /> : null}
       read={read}
       focus={focus.on}
