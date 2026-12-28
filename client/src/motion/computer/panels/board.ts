@@ -7,10 +7,13 @@
 import { textWidth } from '../../layout.ts'
 import { line, type Item, type Layout, type Pt } from '../../network/panels/item.ts'
 import type { BoardPanel, BoardPart, BoardWire, Drawing, Tone } from '../picture.ts'
+import { shotOf } from './bench.ts'
 
 /** A unit is this many px where a drawing just fits, and at most MAX where there is room. */
 const UNIT = 10
 const MAX = 12.5
+/** The board goes on this many units round the drawing (RIM in scripts/coa/parts/bench.py); a narrow stage cuts it off at the sides. */
+const RIM = 0.6
 const PKT = 21
 const GATES = new Set(['and', 'or', 'not', 'buf', 'xor', 'nand', 'nor', 'xnor'])
 const BIT = new Set(['switch', 'lamp'])
@@ -23,7 +26,7 @@ const pick = (p: BoardPanel, width: number): Drawing => (p.narrow && p.wide.cols
 const n1 = (v: number) => Math.round(v * 10) / 10
 
 /** The outline of a gate in a box, its result at the right. Curves are cubic, so that they can be moved. */
-function gateD(shape: string, x: number, y: number, w: number, h: number): string {
+export function gateD(shape: string, x: number, y: number, w: number, h: number): string {
   const ring = ['nand', 'nor', 'xnor', 'not'].includes(shape)
   const r = ring ? Math.min(3.4, h * 0.13) : 0
   const e = x + w - r * 2
@@ -43,7 +46,7 @@ function gateD(shape: string, x: number, y: number, w: number, h: number): strin
 }
 
 /** The trapezoid of a multiplexer, or the notched one of an ALU, giving its result towards `dir`. */
-function slantD(p: BoardPart, x: number, y: number, w: number, h: number): string {
+export function slantD(p: BoardPart, x: number, y: number, w: number, h: number): string {
   const dir = p.dir ?? 'right'
   const side = dir === 'right' || dir === 'left'
   // Drawn as if it looked right in a box a × b, then turned.
@@ -92,19 +95,23 @@ function look(p: BoardPart, values: string[], w: number, h: number, cut: Set<str
 
 export const layout: Layout<BoardPanel> = (steps, width) => {
   const d = pick(steps[0], width)
-  const k = Math.max(UNIT, Math.min(MAX, width / d.cols))
+  const k = Math.max(UNIT, Math.min(MAX, width / (d.cols + 2 * RIM)))
   const left = Math.max(0, (width - d.cols * k) / 2)
   const cut = new Set<string>()
-  const P = ([x, y]: [number, number]): Pt => [left + x * k, y * k]
+  const h = (d.rows + 2 * RIM) * k
+  const bench = { id: 'bench', x: left - RIM * k, y: 0, w: (d.cols + 2 * RIM) * k, h }
+  const P = ([x, y]: [number, number]): Pt => [left + x * k, (y + RIM) * k]
   const looks = new Map(d.parts.map((p) => [p.id, look(p, steps.map((s) => s.values?.[p.id] ?? '').filter(Boolean), p.at[2] * k, p.at[3] * k, cut)]))
   const wires = new Map(d.wires.map((w) => [w.id, w]))
+  // The rendered board shows every part, so a drawing that grows is drawn.
+  const shot = steps.some((s) => s.hide?.length) ? undefined : shotOf(d, filled(steps, d))
 
   return {
     need: d.cols * UNIT,
-    h: d.rows * k,
+    h,
     cut: [...cut],
     steps: steps.map((s) => {
-      const out: Item[] = []
+      const out: Item[] = [shot ? { k: 'img', cls: 'cu-shot', href: shot, ...bench } : { k: 'rect', cls: 'cu-bench', r: 8, ...bench }]
       const hidden = new Set(s.hide)
       const shown = d.parts.filter((p) => !hidden.has(p.id))
       for (const p of shown) if (p.shape === 'group') out.push(...groupItems(p, P, k, s.tones?.[p.id]))
@@ -123,7 +130,7 @@ export const layout: Layout<BoardPanel> = (steps, width) => {
         const flat = Math.abs(z[0] - a[0]) > Math.abs(z[1] - a[1])
         const end = back(a, z, (flat ? w : PKT) / 2)
         const x = Math.max(w / 2, Math.min(width - w / 2, end[0]))
-        const y = Math.max(PKT / 2, Math.min(d.rows * k - PKT / 2, end[1]))
+        const y = Math.max(PKT / 2, Math.min(h - PKT / 2, end[1]))
         const route = [...pts.slice(0, -1)]
         const by = (dx: number, dy: number) => route.map(([u, v]): Pt => [Math.max(w / 2, Math.min(width - w / 2, u)) + dx, v + dy])
         out.push({ k: 'rect', id: `p.${t.id}.body`, cls: 'nt-packet', x: x - w / 2, y: y - PKT / 2, w, h: PKT, r: 6, tone: t.tone ?? 'now', route: by(-w / 2, -PKT / 2) })
@@ -136,12 +143,15 @@ export const layout: Layout<BoardPanel> = (steps, width) => {
         const [w, h] = [p.at[2] * k, p.at[3] * k]
         // A finger needs more room than a small switch has.
         const [gx, gy] = [Math.max(0, (30 - w) / 2), Math.max(0, (30 - h) / 2)]
-        out.push({ k: 'tap', id: `tap.${p.id}`, x: Math.max(0, x - gx), y: Math.max(0, y - gy), w: Math.min(w + gx * 2, width), h: Math.min(h + gy * 2, d.rows * k), label: tap.label, set: tap.set, step: tap.step })
+        out.push({ k: 'tap', id: `tap.${p.id}`, x: Math.max(0, x - gx), y: Math.max(0, y - gy), w: Math.min(w + gx * 2, width), h: Math.min(h + gy * 2, bench.h), label: tap.label, set: tap.set, step: tap.step })
       }
-      return out
+      return out.map((it) => ('cls' in it ? { ...it, cls: `${it.cls} ${shot ? 'cb cs' : 'cb'}` } : it))
     }),
   }
 }
+
+/** The parts that show a value on some step. */
+export const filled = (steps: BoardPanel[], d: Drawing) => new Set(d.parts.filter((p) => steps.some((s) => s.values?.[p.id])).map((p) => p.id))
 
 function groupItems(p: BoardPart, P: (q: [number, number]) => Pt, k: number, tone?: Tone): Item[] {
   const [x, y] = P([p.at[0], p.at[1]])

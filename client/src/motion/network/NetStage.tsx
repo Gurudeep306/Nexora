@@ -189,6 +189,7 @@ function Shape({ it, keep }: { it: Exclude<Item, Point | Tap | Tex | { k: 'windo
   const look = { 'data-tone': it.tone, 'data-layer': it.layer, ref: keep as (el: SVGElement | null) => void }
   if (it.k === 'path') return <path className={it.cls} {...look} d={it.d} />
   if (it.k === 'rect') return <rect className={it.cls} {...look} width={it.w} height={it.h} rx={it.r} />
+  if (it.k === 'img') return <image className={it.cls} {...look} href={it.href} width={it.w} height={it.h} preserveAspectRatio="none" />
   if (it.k === 'part')
     return (
       <g className="nt-part" {...look}>

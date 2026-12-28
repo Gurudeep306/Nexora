@@ -14,6 +14,7 @@ import bpy
 import kit
 from kit import M, box, cyl, many, mat, poly, slab
 
+RIM = 0.6  # the board goes on this far round the drawing (RIM in panels/board.ts)
 PX = 22  # pixels for one unit
 HUE = {"control": (0.75, 0.33, 0.02), "register": (0.04, 0.24, 0.8), "alu": (0.3, 0.13, 0.75), "memory": (0.02, 0.42, 0.24), "io": (0.72, 0.07, 0.3)}
 
@@ -21,17 +22,14 @@ HUE = {"control": (0.75, 0.33, 0.02), "register": (0.04, 0.24, 0.8), "alu": (0.3
 def outline(pts, z, t, m):
     """A thin line of paint along a closed shape."""
     for (a, b), (c, d) in zip(pts, pts[1:] + pts[:1]):
-        track([(a, b), (c, d)], z, t, 0.004, m, False)
+        L = math.hypot(c - a, d - b) or 1
+        ux, uy = (c - a) / L * t / 2, (d - b) / L * t / 2
+        poly([(a - ux + uy, b - uy - ux), (c + ux + uy, d + uy - ux), (c + ux - uy, d + uy + ux), (a - ux - uy, b - uy + ux)], z, 0.004, m)
 
 
-def track(pts, z, w, h, m, pads=True):
-    """Copper along a way with corners."""
-    for (a, b), (c, d) in zip(pts, pts[1:]):
-        L = math.hypot(c - a, d - b)
-        if L < 1e-6:
-            continue
-        ux, uy = (c - a) / L * w / 2, (d - b) / L * w / 2
-        poly([(a - ux + uy, b - uy - ux), (c + ux + uy, d + uy - ux), (c + ux - uy, d + uy + ux), (a - ux - uy, b - uy + ux)], z, h, m, 0.02 if h > 0.03 else 0)
+def track(pts, z, w, h, m):
+    """Copper along a way with corners, in one piece."""
+    poly(shift(pts, -w / 2) + shift(pts, w / 2)[::-1], z, h, m, 0.018 if h > 0.03 else 0)
 
 
 def legs(x, y, w, d, sides="tb"):
@@ -55,16 +53,16 @@ def stripe(x, y, d, z, hue):
         slab(x, y, z - 0.004, 0.16, d, 0.012, mat(f"hue-{hue}", color=HUE[hue], rough=0.5), 0.05, 0.002)
 
 
-def part(p, H):
+def part(p, H, deep=0):
     x, top, w, d = p["at"]
     y = H - top - d
     s, hue = p["shape"], p.get("hue")
     r = random.Random(p["id"])
     if s == "group":
-        slab(x, y, 0.0, w, d, 0.035, mat(f"zone-{hue}", color=(0.011, 0.02, 0.026), rough=0.4, coat=0.3, grain=0.05, scale=5), 0.5, 0.015)
-        n = 10
+        up = 0.012 * deep
+        slab(x, y, 0.0, w, d, 0.03 + up, mat(f"zone-{deep}", color=(0.011 + 0.006 * deep, 0.02 + 0.008 * deep, 0.026 + 0.009 * deep), rough=0.4, coat=0.3, grain=0.05, scale=5), 0.5, 0.015)
         pts = [(x + 0.18, y + 0.18), (x + w - 0.18, y + 0.18), (x + w - 0.18, y + d - 0.18), (x + 0.18, y + d - 0.18)]
-        outline(pts, 0.035, 0.07, "silk")
+        outline(pts, 0.03 + up, 0.07, "silk")
         if min(w, d) > 12:
             for u, v in ((0.75, 0.75), (w - 0.75, 0.75), (w - 0.75, d - 0.75)):
                 cyl(x + u, y + v, 0.03, 0.36, 0.03, "gold", 0.01)
@@ -108,9 +106,9 @@ def wire(w, H):
     pts = [(a, H - b) for a, b in w["pts"]]
     if w.get("bus"):
         for o in (-0.36, -0.12, 0.12, 0.36):
-            track(shift(pts, o), 0.034, 0.13, 0.045, "copper")
+            track(shift(pts, o), 0.05, 0.13, 0.04, "copper")
     else:
-        track(pts, 0.034, 0.2, 0.05, "copper")
+        track(pts, 0.05, 0.2, 0.045, "copper")
 
 
 def shift(pts, o):
@@ -126,6 +124,10 @@ def shift(pts, o):
     return out
 
 
+def inside(a, b):
+    return b[0] <= a[0] and b[1] <= a[1] and b[0] + b[2] >= a[0] + a[2] and b[1] + b[3] >= a[1] + a[3]
+
+
 def decor(d, W, H):
     """Quiet tracks and small parts where nothing of the drawing stands."""
     r = random.Random(d["key"])
@@ -135,19 +137,25 @@ def decor(d, W, H):
         busy += [(min(a, c), min(b, e), abs(a - c), abs(b - e)) for (a, b), (c, e) in zip(pts, pts[1:])]
     busy += [(x, H - y - 1, w, 1.6) for x, y, w in d.get("words", [])]
 
+    # The edges of the groups, and the corner where the name of one stands.
+    for p in d["parts"]:
+        if p["shape"] == "group":
+            x, y, w, h = p["at"][0], H - p["at"][1] - p["at"][3], p["at"][2], p["at"][3]
+            busy += [(x, y, w, 0), (x, y + h, w, 0), (x, y, 0, h), (x + w, y, 0, h), (x, y + h - 2.2, min(w, 11), 2.2)]
+
     def free(x, y, w, h, m=0.7):
         return x > 0.5 and y > 0.5 and x + w < W - 0.5 and y + h < H - 0.5 and all(x + w + m < a or a + c + m < x or y + h + m < b or b + e + m < y for a, b, c, e in busy)
 
     vias = cyl(0, 0, -5, 0.09, 0.012, "gold", 0, v=20)
-    for _ in range(int(W * H / 14)):
+    for _ in range(int(W * H / 26)):
         x, y = r.uniform(1, W - 4), r.uniform(1, H - 3)
         k, l = r.randint(2, 5), r.uniform(1.2, 4)
-        if free(x, y, l + 1, k * 0.22, 0.4):
+        if free(x, y, l + 1, k * 0.22 + 0.4):
             for i in range(k):
-                track([(x, y + i * 0.22), (x + l, y + i * 0.22), (x + l + 0.4, y + i * 0.22 + 0.4)], 0.034, 0.07, 0.006, mat("dim", color=(0.03, 0.055, 0.062), rough=0.35, coat=0.3))
-                many(vias, [(x, y + i * 0.22, 5.036)])
+                track([(x, y + i * 0.22), (x + l, y + i * 0.22), (x + l + 0.4, y + i * 0.22 + 0.4)], 0.05, 0.07, 0.006, mat("dim", color=(0.03, 0.055, 0.062), rough=0.35, coat=0.3))
+                many(vias, [(x, y + i * 0.22, 5.052)])
             busy.append((x, y, l + 1, k * 0.22 + 0.4))
-    for _ in range(int(W * H / 30)):
+    for _ in range(int(W * H / 45)):
         x, y = r.uniform(1, W - 2), r.uniform(1, H - 2)
         t = r.random() < 0.5
         w, h = (0.8, 0.42) if t else (0.42, 0.8)
@@ -161,10 +169,10 @@ def decor(d, W, H):
 def render(d, out):
     kit.reset()
     W, H = d["cols"], d["rows"]
-    slab(-0.0, -0.0, -0.3, W, H, 0.3, mat("board", color=(0.007, 0.014, 0.019), rough=0.42, coat=0.25, grain=0.06, scale=4), 0.7, 0.03)
+    slab(-RIM, -RIM, -0.3, W + 2 * RIM, H + 2 * RIM, 0.3, mat("board", color=(0.007, 0.014, 0.019), rough=0.42, coat=0.25, grain=0.06, scale=4), 0.7, 0.03)
     for p in d["parts"]:
         if p["shape"] == "group":
-            part(p, H)
+            part(p, H, sum(inside(p["at"], q["at"]) for q in d["parts"] if q["shape"] == "group" and q is not p))
     decor(d, W, H)
     for w in d["wires"]:
         wire(w, H)
@@ -173,7 +181,7 @@ def render(d, out):
             part(p, H)
     s = bpy.context.scene
     cam = bpy.data.cameras.new("c")
-    cam.type, cam.ortho_scale = "ORTHO", max(W, H)
+    cam.type, cam.ortho_scale = "ORTHO", max(W, H) + 2 * RIM
     o = bpy.data.objects.new("c", cam)
     o.location = (W / 2, H / 2, 60)
     bpy.context.collection.objects.link(o)
@@ -188,12 +196,13 @@ def render(d, out):
     w.node_tree.nodes["Background"].inputs[1].default_value = 0.5
     s.world = w
     s.render.engine = "CYCLES"
-    s.cycles.samples, s.cycles.use_denoising, s.cycles.max_bounces, s.cycles.use_adaptive_sampling = int(os.environ.get("SAMPLES", 40)), True, 4, True
+    s.cycles.samples, s.cycles.use_denoising, s.cycles.max_bounces, s.cycles.use_adaptive_sampling = int(os.environ.get("SAMPLES", 32)), True, 4, True
+    s.cycles.adaptive_threshold, s.cycles.caustics_reflective, s.cycles.caustics_refractive = 0.04, False, False
     s.render.film_transparent = True
     s.view_settings.view_transform = "AgX"
     s.view_settings.look = "AgX - Medium High Contrast"
     s.view_settings.exposure = 0.25
-    s.render.resolution_x, s.render.resolution_y = round(W * PX), round(H * PX)
+    s.render.resolution_x, s.render.resolution_y = round((W + 2 * RIM) * PX), round((H + 2 * RIM) * PX)
     s.render.image_settings.file_format, s.render.image_settings.color_mode, s.render.image_settings.quality = "WEBP", "RGBA", 80
     s.render.filepath = os.path.join(out, d["key"] + ".webp")
     bpy.ops.render.render(write_still=True)
