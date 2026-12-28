@@ -5,7 +5,7 @@ The engine is client/src/motion/computer/rules/n16.ts; tests/computer-n16.test.j
 gives both the same random programs and compares every step. Lessons import this
 file to check their programs:
 
-    from n16 import assemble, run
+    from _n16 import assemble, run
     steps = run(assemble('LI R1, 3\\nOUT R1\\nHALT'))
 
 As a program it reads a JSON list of sources and prints a JSON list of traces.

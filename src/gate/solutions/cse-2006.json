@@ -560,7 +560,8 @@
           "reason": "$400$ is not a multiple of 3."
         }
       ],
-      "verification": "$600=300+3\\times100$."
+      "verification": "$600=300+3\\times100$.",
+      "shortcut": "24 bits are 3 bytes. $600 - 300 = 300$ divides by 3; $100$, $200$ and $400$ do not.\n\n- **Works when:** every instruction has the same length and the length is in the units of an address.\n- **Fails when:** lengths differ. Then add up the instructions one by one."
     },
     "cse-2006-cs-10": {
       "approach": "In a max-heap the minimum must be a leaf, but heap order says nothing about which leaf, so all $\\lceil n/2\\rceil$ leaves must be scanned.",

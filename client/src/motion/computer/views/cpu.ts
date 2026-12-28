@@ -4,7 +4,8 @@
 */
 import { view, type Input, type Views } from '../../compiler/view.ts'
 import { NARROW, ROWS, SHOWN, WIDE } from '../boards/computer.ts'
-import { computer, type BoardPanel, type NetLesson, type Token, type Tone } from '../picture.ts'
+import { computer, type BoardPanel, type Drawing, type MemoryPanel, type NetLesson, type Token, type Tone } from '../picture.ts'
+import type { Panel } from '../../network/picture.ts'
 import { assemble, run, signed, text, type Done, type Program, type State } from '../rules/n16.ts'
 
 interface Named { name: string; lines: string[] }
@@ -115,7 +116,7 @@ function story(p: Program, ds: Done[]): NetLesson {
   const start: State = { pc: 0, regs: Array(8).fill(0), mem: Object.fromEntries(p.words.map((w, a) => [a, w])), out: [], halted: false }
   const board = (s: State, d: Done | null, tones: Record<string, Tone>): BoardPanel => ({
     id: 'cpu', kind: 'board', wide: WIDE, narrow: NARROW, tones,
-    values: { ...memoryRows(p, s), ...registers(s), pc: String(s.pc), mar: '', mdr: '', ir: d ? p.source[d.at] ?? text(d.instr) : '', ctl: d ? d.instr.op : '', alu: d?.alu ? num(d.alu.out) : '', screen: s.out.length ? num(s.out.at(-1)!) : '' },
+    values: { ...memoryRows(p, s), ...registers(s), pc: String(s.pc), mar: '', mdr: '', ir: d ? p.source[d.at] ?? text(d.instr) : '', ctl: d ? d.instr.op : '', alu: d?.alu && !(d.data && !d.instr.ra) ? num(d.alu.out) : '', screen: s.out.length ? num(s.out.at(-1)!) : '' },
   })
   c.step('The program stands in memory', 'Instructions and numbers stand in the same memory, one word after another. PC holds 0, so the machine begins at address 0.', [board(start, null, { pc: 'now', m0: 'seen' })])
   for (const d of ds.slice(0, MOST)) {
@@ -137,6 +138,139 @@ function story(p: Program, ds: Done[]): NetLesson {
   return c.done()
 }
 
+/* ------------------------------------------------- the parts, one by one */
+
+const PARTS: [id: string, title: string, why: string][] = [
+  ['memory', 'Memory keeps everything', 'A long row of numbered places. The number of a place is its address, and each place keeps one word. Instructions and data stand in it side by side.'],
+  ['pc', 'PC knows where to read next', 'The program counter holds one address: that of the next instruction. Nothing else in the processor knows how far the program has come.'],
+  ['mar', 'MAR asks', 'The memory address register holds the address that memory shall open. Whoever wants something from memory writes the address here first.'],
+  ['mdr', 'MDR receives and sends', 'The memory data register holds the word that has just come from memory, or that is about to go there. Every word passes through it.'],
+  ['ir', 'IR keeps the instruction', 'The instruction register holds the instruction that is running now. MDR is needed again soon, so the instruction needs a place of its own.'],
+  ['ctl', 'The control unit gives the orders', 'It reads the operation code in IR and switches the right parts on, one step after another. It calculates nothing itself.'],
+  ['regs', 'Registers hold the numbers in work', 'A handful of places inside the processor. They are reached much faster than memory, but there are only a few of them.'],
+  ['alu', 'The ALU calculates', 'Two numbers go in, one comes out: a sum, a difference, a comparison. It keeps nothing, so the result must go into a register at once.'],
+  ['screen', 'Devices hang on the same wires', 'Screen, keyboard and disk are reached over the buses too. To the processor they look much like memory.'],
+]
+/** What the reader taps to get to a part; the wires and the small parts belong to nobody. */
+const TAPS: Record<string, string[]> = { memory: Array.from({ length: ROWS }, (_, i) => `m${i}`), regs: SHOWN.map((r) => `r${r}`) }
+
+function tour(p: Program): NetLesson {
+  const c = computer('The parts of the computer')
+  const taps = Object.fromEntries(PARTS.flatMap(([id, title], step) => (TAPS[id] ?? [id]).map((x) => [x, { step, label: title }])))
+  const d = run(p, 1)[0]
+  const s = d.after
+  for (const [id, title, why] of PARTS) {
+    c.step(title, why, [{
+      id: 'cpu', kind: 'board', wide: WIDE, narrow: NARROW, taps, tones: { [id]: 'now' },
+      values: { ...memoryRows(p, s), ...registers(s), pc: String(s.pc), mar: String(d.at), mdr: p.source[d.at], ir: p.source[d.at], ctl: d.instr.op, screen: '' },
+    }])
+  }
+  return c.done()
+}
+
+/* --------------------------------------------- PC and the length of code */
+
+interface Counted { start: number; /** Bytes of one instruction. */ size: number }
+
+function counter({ start, size }: { start: number; size: number }): NetLesson {
+  const c = computer('PC counts on')
+  const n = Math.floor(12 / size)
+  const cells = (at: number): MemoryPanel['cells'] => Array.from({ length: 12 }, (_, i) => {
+    const k = Math.floor(i / size)
+    return { addr: String(start + i), v: k < n ? `${i % size ? '…' : `instruction ${k + 1}`}` : '', tone: k === at ? 'now' : k < at ? 'seen' : undefined }
+  })
+  const panel = (at: number, pc: number, tone: Tone): Panel => ({ id: 'm', kind: 'memory', cells: cells(at), pointers: [{ id: 'pc', name: 'PC', at: String(pc), tone }] })
+  c.step(`PC starts at ${start}`, `Every address names one byte. An instruction of ${size * 8} bits is ${size} bytes long, so it lies over ${size} addresses. PC points to the first of them.`, [panel(-1, start, 'now')])
+  for (let k = 0; k < Math.min(n, 4) - 1; k++) c.step(`Instruction ${k + 1} is fetched`, `All ${size} bytes are read, from ${start + k * size} to ${start + k * size + size - 1}. PC must not stop in the middle of an instruction, so it counts on by ${size}.`, [panel(k, start + (k + 1) * size, 'done')], { result: `${start + k * size} + ${size} = ${start + (k + 1) * size}` })
+  c.step('Which values can PC have?', `Without a jump PC only visits the first byte of an instruction. After k instructions it holds ${start} + ${size}k. An address between two of them is never in PC.`, [panel(Math.min(n, 4) - 1, start + (Math.min(n, 4) - 1) * size, 'now')], { result: `PC = ${start} + ${size}·k` })
+  return c.done()
+}
+
+/* ------------------------------------------------ counting memory trips */
+
+/** An operand: `#5` a number in the instruction, `R1` a register, `B` a word in memory, `@B` a word whose address is in memory, `A[R0]` an address plus a register. */
+export interface Trip { what: string; addr: number; value: string; phase: 'fetch' | 'execute'; kind: 'read' | 'write' }
+interface Trips {
+  /** `ADD to, from`: both are read, `to` is written. `MOV to, from`: only `from` is read. */
+  tries: string[]
+  /** The address of each name. */
+  names: Record<string, number>
+  /** What stands in memory and in R0, R1, … */
+  mem: Record<string, number>
+  regs: number[]
+  /** Where the instruction stands. */
+  at: number
+}
+
+/** Every crossing of the bus that one instruction needs, in order. */
+export function trips(d: Trips, src: string): Trip[] {
+  const m = /^(ADD|MOV) (\S+), (\S+)$/.exec(src)
+  if (!m) throw new Error('Write ADD or MOV with two operands, such as: ADD A[R0], @B')
+  const out: Trip[] = []
+  const at = (n: string) => d.names[n] ?? d.names[Object.keys(d.names)[0]]
+  const names = [m[2], m[3]].map((o) => /^@?([A-Z])(\[R\d\])?$/.exec(o)?.[1])
+  const values = [src, ...[m[2], m[3]].flatMap((o, i) => (names[i] ? [String(at(names[i]!))] : o.startsWith('#') ? [o.slice(1)] : []))]
+  values.forEach((value, i) => out.push({ what: i ? `word ${i + 1} of the instruction` : 'the instruction', addr: d.at + i, value, phase: 'fetch', kind: 'read' }))
+  const read = (addr: number, what: string) => {
+    out.push({ what, addr, value: String(d.mem[addr] ?? 0), phase: 'execute', kind: 'read' })
+    return d.mem[addr] ?? 0
+  }
+  /** The address of an operand in memory, fetching it when it is indirect; undefined for a register or a number. */
+  const where = (o: string, name?: string): number | undefined => {
+    if (!name) return undefined
+    if (o.startsWith('@')) return read(at(name), `the address kept in ${name}`)
+    const r = /\[R(\d)\]/.exec(o)
+    return at(name) + (r ? d.regs[Number(r[1])] : 0)
+  }
+  const value = (o: string, addr?: number, what = `the operand ${o}`) => (addr !== undefined ? read(addr, what) : o.startsWith('#') ? Number(o.slice(1)) : (d.regs[Number(o[1])] ?? 0))
+  const from = value(m[3], where(m[3], names[1]))
+  const to = where(m[2], names[0])
+  const old = m[1] === 'ADD' ? value(m[2], to) : 0
+  if (to !== undefined) out.push({ what: 'the result', addr: to, value: String(old + from), phase: 'execute', kind: 'write' })
+  return out
+}
+
+const LINK = (cols: number, w: number, h: number): Drawing => ({
+  cols, rows: h,
+  parts: [
+    { id: 'cpu', shape: 'box', name: 'Processor', hue: 'register', at: [0, 0, w, h] },
+    { id: 'mem', shape: 'box', name: 'Memory', hue: 'memory', at: [cols - w, 0, w, h] },
+  ],
+  wires: [
+    { id: 'ask', pts: [[w, h * 0.28], [cols - w, h * 0.28]], arrow: 'end', bus: true },
+    { id: 'word', pts: [[cols - w, h * 0.74], [w, h * 0.74]], arrow: 'end', bus: true },
+    { id: 'back', pts: [[w, h * 0.74], [cols - w, h * 0.74]], arrow: 'end', bus: true },
+  ],
+})
+
+function countTrips(d: Trips, src: string): NetLesson {
+  const all = trips(d, src)
+  const c = computer(src)
+  const addrs = [...new Set([...all.map((t) => t.addr), ...Object.values(d.names)])].sort((a, b) => a - b)
+  const now: Record<number, string> = Object.fromEntries(Object.entries(d.mem).map(([a, v]) => [a, String(v)]))
+  for (const t of all) if (t.phase === 'fetch') now[t.addr] = t.value
+  const nameAt = new Map(Object.entries(d.names).map(([n, a]) => [a, n]))
+  const panels = (n: number): Panel[] => {
+    const t = all[n - 1]
+    return [
+      { id: 'link', kind: 'board', wide: LINK(56, 15, 7), narrow: LINK(23.6, 8, 7), values: { cpu: n ? `trip ${n}` : '', mem: '' }, hide: [t?.kind === 'write' ? 'word' : 'back'], tones: t ? { [t.kind === 'read' ? 'word' : 'back']: 'now', ask: 'seen' } : {}, tokens: t ? [{ id: 'v', name: t.value, via: [t.kind === 'read' ? 'word' : 'back'] }] : [] },
+      { id: 'm', kind: 'memory', cells: addrs.map((a) => ({ addr: nameAt.has(a) ? `${nameAt.get(a)} ${a}` : String(a), v: now[a] ?? '0', tone: t?.addr === a ? 'now' : all.slice(0, n).some((x) => x.addr === a) ? 'seen' : undefined })) },
+    ]
+  }
+  const words = all.filter((t) => t.phase === 'fetch').length
+  const regs = [...new Set(src.match(/R\d/g) ?? [])].map((r) => `${r} holds ${d.regs[Number(r[1])]}`).join(', ')
+  c.step(src, `The instruction is ${words} word${words > 1 ? 's' : ''} long. ${regs ? `${regs}. ` : ''}Every crossing between processor and memory is one trip, and we count them.`, panels(0))
+  all.forEach((t, i) => {
+    now[t.addr] = t.value
+    const rest = all.filter((x) => x.phase === 'execute').indexOf(t)
+    const why = t.phase === 'fetch' ? (i ? 'The instruction does not fit into one word. This one carries what stands behind the operation: an address or a number.' : 'The first word says what to do, and how to find both operands.')
+      : t.kind === 'write' ? 'The destination is in memory, so the result has to travel back. This trip is easy to forget.'
+      : t.what.startsWith('the address') ? 'Indirect means: the name leads to an address, not yet to the operand. So one more trip is needed.' : 'Now the address is known, and the operand itself can be read. Adding a register to an address needs no trip.'
+    c.step(`${t.kind === 'read' ? 'Read' : 'Write'} ${t.what}`, why, panels(i + 1), { result: `${i + 1} trip${i ? 's' : ''}: ${Math.min(i + 1, words)} to fetch${rest >= 0 ? `, ${rest + 1} to execute` : ''}` })
+  })
+  return c.done()
+}
+
 export const views: Views = {
   /** One instruction of a program, move by move; the reader chooses which, or writes a program. */
   cycle: view<Data>({
@@ -155,5 +289,20 @@ export const views: Views = {
       fits(ds)
       return story(p, ds)
     },
+  }),
+  /** Every part of the computer in turn; a tap on a part goes to it. */
+  parts: view<{ lines: string[] }>({ make: (d) => tour(assemble(d.lines.join('\n'))) }),
+  /** PC over instructions of several bytes. */
+  counter: view<Counted>({
+    controls: (d) => [
+      { kind: 'number', key: 'start', label: 'Start address', min: 0, max: 996, value: d.start, step: 4 },
+      { kind: 'choice', key: 'size', label: 'One instruction', options: [['2', '16 bits'], ['3', '24 bits'], ['4', '32 bits']], value: String(d.size) },
+    ],
+    make: (_, input) => counter({ start: Number(input.start), size: Number(input.size) }),
+  }),
+  /** One instruction with any operands; each step is one trip to memory. */
+  trips: view<Trips>({
+    controls: (d) => [{ kind: 'choice', key: 'line', label: 'Instruction', options: d.tries.map((t): [string, string] => [t, t]) }],
+    make: (d, input) => countTrips(d, input.line),
   }),
 }

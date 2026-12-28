@@ -1,6 +1,6 @@
 /*
   N16, the machine of the whole course: what it does, without any drawing.
-  Its proof is content/gate-notes/_checks/coa/n16.py, written apart from this
+  Its proof is content/gate-notes/_checks/coa/_n16.py, written apart from this
   file; tests/computer-n16.test.js runs both on random programs.
 
   Exports: OPS, assemble, encode, decode, text, boot, fetchStep, run, reach, word, signed.

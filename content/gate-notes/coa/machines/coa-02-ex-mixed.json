@@ -1,0 +1,196 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "Instructions of 4 and 8 bytes",
+ "data": {
+  "steps": [
+   {
+    "title": "PC starts at 1000",
+    "why": "Memory is numbered in bytes. Here each row stands for 4 bytes, so the addresses go up in fours.",
+    "panels": [
+     {
+      "id": "m",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "1000",
+        "v": "I1"
+       },
+       {
+        "addr": "1004",
+        "v": "I2"
+       },
+       {
+        "addr": "1008",
+        "v": "I2, second half"
+       },
+       {
+        "addr": "1012",
+        "v": "I3"
+       },
+       {
+        "addr": "1016",
+        "v": "I4"
+       },
+       {
+        "addr": "1020",
+        "v": "I4, second half"
+       }
+      ],
+      "pointers": [
+       {
+        "id": "pc",
+        "name": "PC",
+        "at": "1000",
+        "tone": "now"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "I1 is fetched",
+    "why": "It is 4 bytes long, so PC counts on by 4.",
+    "panels": [
+     {
+      "id": "m",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "1000",
+        "v": "I1",
+        "tone": "now"
+       },
+       {
+        "addr": "1004",
+        "v": "I2"
+       },
+       {
+        "addr": "1008",
+        "v": "I2, second half"
+       },
+       {
+        "addr": "1012",
+        "v": "I3"
+       },
+       {
+        "addr": "1016",
+        "v": "I4"
+       },
+       {
+        "addr": "1020",
+        "v": "I4, second half"
+       }
+      ],
+      "pointers": [
+       {
+        "id": "pc",
+        "name": "PC",
+        "at": "1004",
+        "tone": "now"
+       }
+      ]
+     }
+    ],
+    "result": "1000 + 4 = 1004"
+   },
+   {
+    "title": "I2 is fetched",
+    "why": "It is 8 bytes long. PC counts on by 8, although it is only one instruction.",
+    "panels": [
+     {
+      "id": "m",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "1000",
+        "v": "I1",
+        "tone": "seen"
+       },
+       {
+        "addr": "1004",
+        "v": "I2",
+        "tone": "now"
+       },
+       {
+        "addr": "1008",
+        "v": "I2, second half",
+        "tone": "now"
+       },
+       {
+        "addr": "1012",
+        "v": "I3"
+       },
+       {
+        "addr": "1016",
+        "v": "I4"
+       },
+       {
+        "addr": "1020",
+        "v": "I4, second half"
+       }
+      ],
+      "pointers": [
+       {
+        "id": "pc",
+        "name": "PC",
+        "at": "1012",
+        "tone": "now"
+       }
+      ]
+     }
+    ],
+    "result": "1004 + 8 = 1012"
+   },
+   {
+    "title": "I3 is fetched, and now it runs",
+    "why": "PC has moved on already. While I3 is at work, PC holds the address of I4.",
+    "panels": [
+     {
+      "id": "m",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "1000",
+        "v": "I1",
+        "tone": "seen"
+       },
+       {
+        "addr": "1004",
+        "v": "I2",
+        "tone": "seen"
+       },
+       {
+        "addr": "1008",
+        "v": "I2, second half",
+        "tone": "seen"
+       },
+       {
+        "addr": "1012",
+        "v": "I3",
+        "tone": "now"
+       },
+       {
+        "addr": "1016",
+        "v": "I4"
+       },
+       {
+        "addr": "1020",
+        "v": "I4, second half"
+       }
+      ],
+      "pointers": [
+       {
+        "id": "pc",
+        "name": "PC",
+        "at": "1016",
+        "tone": "now"
+       }
+      ]
+     }
+    ],
+    "result": "1012 + 4 = 1016"
+   }
+  ]
+ }
+}

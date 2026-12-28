@@ -1,0 +1,31 @@
+{
+ "kind": "computer",
+ "view": "cpu/trips",
+ "title": "Each trip to memory, counted",
+ "hint": "Choose another instruction and guess the number of trips first.",
+ "wide": true,
+ "data": {
+  "names": {
+   "A": 500,
+   "B": 600
+  },
+  "mem": {
+   "503": 20,
+   "600": 700,
+   "700": 5,
+   "500": 8
+  },
+  "regs": [
+   3,
+   9
+  ],
+  "at": 100,
+  "tries": [
+   "ADD A[R0], @B",
+   "ADD R1, A",
+   "ADD R1, @B",
+   "MOV A, B",
+   "ADD R1, #5"
+  ]
+ }
+}

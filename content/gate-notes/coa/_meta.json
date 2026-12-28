@@ -1,0 +1,12 @@
+{
+  "title": "Computer Organisation and Architecture",
+  "order": 10,
+  "icon": "cpu",
+  "color": "syntax-keyword",
+  "description": "From one switch to a whole computer, and then all of GATE on the same machine: instructions, ALU, control, pipeline, cache, memory and I/O, each shown at work.",
+  "hidden": true,
+  "status": "draft",
+  "pyq_scope": [
+    "coa"
+  ]
+}
