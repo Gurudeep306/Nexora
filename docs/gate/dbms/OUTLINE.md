@@ -33,12 +33,12 @@ or used twice.
 | 10 | Indexes | `10-indexing` | D | 10 | 27 | 47 | 10 |
 | 11 | Query processing | `11-query-processing` | E | 6 | 9 | 7 | 1 |
 | 12 | Transactions and schedules | `12-transactions` | F | 7 | 17 | 30 | 14 |
-| 13 | Concurrency control | `13-concurrency-control` | G | 8 | 15 | 7 | 4 |
+| 13 | Concurrency control | `13-concurrency-control` | G | 7 | 15 | 7 | 4 |
 | 14 | Recovery | `14-recovery` | G | 5 | 11 | 3 | 1 |
 | 15 | Beyond one relational server | `15-beyond-relational` | E | 4 | 7 | 0 | 0 |
 | 16 | The whole database at work | `16-whole-database` | Base | 1 | 1 | 0 | 0 |
 | 17 | Revision | `17-revision` | Base | 3 | 0 | 0 | 0 |
-| | **Total here** | | | **91** | **189** | **236** | **69** |
+| | **Total here** | | | **90** | **189** | **236** | **69** |
 
 ## Chapter 1: What a database is for
 
@@ -1133,24 +1133,11 @@ The chapters of the SQL course stand here in the list of lessons and open the sa
 | Accepted, ignored or rolled back? | Each item carries a read and a write stamp; an operation that comes too late is refused | — |
 | Which protocol gives what? | A table of protocols against serializable, deadlock-free, recoverable; each empty field gets its counterexample | **`cse-2019-cs-11`** `cse-2010-cs-20` |
 
-### dbms-13-06-optimistic · Optimistic concurrency control
+### dbms-13-06-mvcc · Many versions: MVCC and snapshot isolation
 
 - Scope: GATE support
-- Goal: Run the read, validate and write phases.
+- Goal: Say which version a transaction sees, find write skew, and run a validation at the end.
 - Needs first: timestamp-ordering
-- `pyq_topics`: none
-- Traps: Good when conflicts are rare, bad when they are not.
-- PYQs: 0
-
-| Category | The animation | PYQs |
-|---|---|---|
-| Does it pass validation? | Read and write sets are laid over each other for overlapping transactions | — |
-
-### dbms-13-07-mvcc · Many versions: MVCC and snapshot isolation
-
-- Scope: GATE support
-- Goal: Say which version a transaction sees, and find write skew.
-- Needs first: optimistic
 - `pyq_topics`: none
 - Traps: Snapshot isolation is not serializable.
 - PYQs: 0
@@ -1158,9 +1145,10 @@ The chapters of the SQL course stand here in the list of lessons and open the sa
 | Category | The animation | PYQs |
 |---|---|---|
 | Which version is read? | Each write adds a version with its birth and death; a reader's snapshot picks one | — |
-| Write skew | Two doctors leave the night shift at once, each seeing the other on duty | — |
+| Write skew | Two ticket counters close at once, each clerk seeing the other one open | — |
+| Work first, check at the end | Read and write sets are laid over each other for overlapping transactions | — |
 
-### dbms-13-08-isolation-levels · Isolation levels, phantoms and index locks
+### dbms-13-07-isolation-levels · Isolation levels, phantoms and index locks
 
 - Scope: GATE support
 - Goal: Say which anomaly each level allows and how it is stopped.

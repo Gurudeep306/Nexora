@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "locking/manager",
+  "title": "Three transactions and a lock table",
+  "hint": "Follow the column “Waiting”.",
+  "wide": true,
+  "data": {
+    "run": "r1(A) r2(A) w3(A) r1(B) c1 c2 c3",
+    "protocol": "rigorous"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "database",
+  "view": "locking/matrix",
+  "title": "Five modes",
+  "hint": "Change what T1 holds.",
+  "wide": true,
+  "data": {
+    "modes": [
+      "IS",
+      "IX",
+      "S",
+      "SIX",
+      "X"
+    ],
+    "first": "IX"
+  }
+}

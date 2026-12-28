@@ -1180,7 +1180,8 @@
           "reason": "The granularities differ, so the concurrency differs."
         }
       ],
-      "verification": "Two transactions updating different rows of the same page can both proceed only with row locks."
+      "verification": "Two transactions updating different rows of the same page can both proceed only with row locks.",
+      "shortcut": "The more concurrency, the smaller the object under one lock. Order the list by size: row, page, table. Take the smallest: **row**, option C.\n\n- **Works when:** the question asks for concurrency in general.\n- **Fails when:** it asks for the least locking overhead. Then the largest object wins."
     },
     "it-2004-it-22": {
       "approach": "In packet switching, packets queue at routers, so delay varies (jitter). A circuit has fixed reserved capacity and roughly constant delay. So B is false.",
