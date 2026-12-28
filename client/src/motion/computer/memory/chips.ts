@@ -3,7 +3,7 @@ import { view, type Views } from '../../compiler/view.ts'
 import type { Panel } from '../../network/picture.ts'
 import { computer, type BoardPart, type BoardWire, type Drawing, type PhotoMark, type Tone } from '../picture.ts'
 import { chips as count_, decoders, hex, layMap, lines, matches, patternOf, ranges } from '../rules/memory.ts'
-import { count, formula, now, s, size } from './say.ts'
+import { bytes, count, formula, now, s, size } from './say.ts'
 
 const bin = (n: number, bits: number) => n.toString(2).padStart(bits, '0')
 const cells = (row: string, tone: (i: number) => Tone | undefined) => [...row].map((v, i) => ({ v, tone: tone(i) }))
@@ -265,7 +265,7 @@ export const chips: Views = {
       laid.forEach((p, i) => {
         const free = lines(p.size)
         const gap = i ? p.from - laid[i - 1].to - 1 : 0
-        c.step(`${p.name}: ${size(p.size)}${unit === 'B' ? 'B' : ' words'}`, `${s(free, 'line')} go into it, the other ${d.bits - free} choose it. ${i === 0 ? 'It begins at 0.' : gap > 0 ? `It begins at the next multiple of its own size, so a gap stays in front of it.` : 'It begins right behind the one before, and that is a multiple of its size.'}`, [line(i), table(i), formula(String.raw`${hex(p.from, d.bits)} + ${hex(p.size - 1, d.bits)} = \now{${hex(p.to, d.bits)}}`.replace(/[0-9A-F]{2,}/g, (h) => `\\text{${h}}`).replace('\\text{ow}', '\\now'))])
+        c.step(`${p.name}: ${unit === 'B' ? bytes(p.size) : `${size(p.size)} words`}`, `${s(free, 'line')} go into it, the other ${d.bits - free} choose it. ${i === 0 ? 'It begins at 0.' : gap > 0 ? `It begins at the next multiple of its own size, so a gap stays in front of it.` : 'It begins right behind the one before, and that is a multiple of its size.'}`, [line(i), table(i), formula(String.raw`${hex(p.from, d.bits)} + ${hex(p.size - 1, d.bits)} = \now{${hex(p.to, d.bits)}}`.replace(/[0-9A-F]{2,}/g, (h) => `\\text{${h}}`).replace('\\text{ow}', '\\now'))])
       })
       const hit = laid.findIndex((_, i) => matches(pat[i], address))
       c.step(`Who answers at ${hex(address, d.bits)}?`, hit >= 0 ? `Its first bits are ${bin(address, d.bits).slice(0, d.bits - lines(laid[hit].size))}, and that is the pattern of ${laid[hit].name}. The rest is the place inside.` : 'Its first bits fit none of the patterns. No chip is awake, and what comes back means nothing.', [line(laid.length - 1, true, hit), table(laid.length - 1, hit)], { result: hit >= 0 ? `${laid[hit].name}, place ${hex(address - laid[hit].from, lines(laid[hit].size))}` : 'Nobody' })

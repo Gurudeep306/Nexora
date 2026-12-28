@@ -1,7 +1,7 @@
 /* Virtual memory as the hardware sees it: TLB, page tables, and a cache that is asked at the same time. */
 import { view, type Views } from '../../compiler/view.ts'
 import type { Panel } from '../../network/picture.ts'
-import { count, formula, now, s, size, tidy } from '../memory/say.ts'
+import { bytes, count, formula, now, s, size, tidy } from '../memory/say.ts'
 import { computer, type BoardPanel, type Drawing, type PhotoMark, type Tone, type Token } from '../picture.ts'
 import { levelsFor, overlap, translate, withTlb, type Machine } from '../rules/disk.ts'
 import { lines } from '../rules/memory.ts'
@@ -107,10 +107,10 @@ export const virtual: Views = {
         { id: 'w', name: 'wanted', bars: [{ id: 'w', from: 0, to: d.bits, label: `${d.bits} bits of address`, tag: '', tone: 'seen' }] },
         { id: 'h', name: 'we have', bars: [...(k > 1 ? Array.from({ length: d.levels }, (_, i) => ({ id: `t${i}`, from: i * each, to: (i + 1) * each, label: `T${i + 1}: ${each}`, tag: String(each), tone: now(k === 2, 'done') })) : []), ...(k > 0 ? [{ id: 'o', from: d.levels * each, to: sum, label: `offset: ${p}`, tag: String(p), tone: now(k === 1, 'done') }] : [])] },
       ] })
-      c.step(`Try a page of ${size(2 ** p)}B`, `Then the offset has ${p} bits, because it must be able to name every byte of the page.`, [line(1), formula(String.raw`2^{${p}}\ \text{bytes}`)])
+      c.step(`Try a page of ${bytes(2 ** p)}`, `Then the offset has ${p} bits, because it must be able to name every byte of the page.`, [line(1), formula(String.raw`2^{${p}}\ \text{bytes}`)])
       c.step(`A table fills one page: ${size(2 ** each)} entries`, `An entry has ${d.entry} bytes. So one index has ${e} bits less than the offset.`, [line(2), formula(String.raw`\frac{2^{${p}}}{2^{${e}}} = 2^{\now{${each}}}\ \text{entries}`)])
       const fits = sum === d.bits
-      c.step(fits ? 'It fits exactly' : sum < d.bits ? 'Too short' : 'Too long', fits ? `${d.levels} indexes and the offset give all ${d.bits} bits.` : sum < d.bits ? `${d.bits - sum} bits of the address have no table. The pages must be larger.` : `There are ${sum - d.bits} bits too many. The first table would not fill its page.`, [line(3), formula(String.raw`${d.levels} \times (${p} - ${e}) + ${p} = \now{${sum}}`)], { result: fits ? `A page has ${size(2 ** p)}B` : 'Try another page size' })
+      c.step(fits ? 'It fits exactly' : sum < d.bits ? 'Too short' : 'Too long', fits ? `${d.levels} indexes and the offset give all ${d.bits} bits.` : sum < d.bits ? `${d.bits - sum} bits of the address have no table. The pages must be larger.` : `There are ${sum - d.bits} bits too many. The first table would not fill its page.`, [line(3), formula(String.raw`${d.levels} \times (${p} - ${e}) + ${p} = \now{${sum}}`)], { result: fits ? `A page has ${bytes(2 ** p)}` : 'Try another page size' })
       return c.done()
     },
   }),
@@ -163,14 +163,14 @@ export const virtual: Views = {
       const [kb, ways] = [Number(input.kb), Number(input.ways)]
       const o = overlap(kb * 1024, ways, d.block, d.page)
       const n = 20
-      const line = (k: number): Panel => ({ id: 'l', kind: 'line', max: n, ticks: [0, 4, 8, 12, 16, 20].map((at) => ({ at: n - at, label: String(at) })), rows: [
+      const line = (k: number): Panel => ({ id: 'l', kind: 'line', max: n, ticks: [20, 16, 12, 8, 4, 0].map((at) => ({ at: n - at, label: String(at) })), rows: [
         { id: 'p', name: 'Page', bars: [{ id: 'pg', from: 0, to: n - o.page, label: 'page number', tag: '', tone: 'seen' }, { id: 'off', from: n - o.page, to: n, label: `offset: ${o.page}`, tag: String(o.page), tone: now(k === 0, 'done') }] },
         { id: 'c', name: 'Cache', bars: k > 0 ? [{ id: 'in', from: n - o.offset - o.index, to: n - o.offset, label: `index: ${o.index}`, tag: String(o.index), tone: now(k === 1, 'done') }, { id: 'bl', from: n - o.offset, to: n, label: `block: ${o.offset}`, tag: String(o.offset), tone: 'seen' }] : [] },
         { id: 'x', name: 'Too high', bars: k > 1 && o.above ? [{ id: 'ab', from: n - o.offset - o.index, to: n - o.page, label: s(o.above, 'bit'), tag: String(o.above), tone: 'bad' }] : [] },
       ] })
       const c = computer('May the cache start before the TLB is ready?')
-      c.step(`The lowest ${o.page} bits are never translated`, `A page has ${size(d.page)}B. Inside a page, the virtual and the real address are the same.`, [line(0)])
-      c.step(`The cache needs ${o.index} index bits`, `${kb >= 1024 ? `${kb / 1024} MB` : `${kb} KB`}, ${ways} ways, blocks of ${d.block} bytes: ${size(2 ** o.index)} sets. The index stands above the ${o.offset} bits for the byte in a block.`, [line(1), formula(String.raw`\frac{2^{${lines(kb * 1024)}}}{2^{${lines(ways)}} \times 2^{${o.offset}}} = 2^{\now{${o.index}}}\ \text{sets}`)])
+      c.step(`The lowest ${o.page} bits are never translated`, `A page has ${bytes(d.page)}. Inside a page, the virtual and the real address are the same.`, [line(0)])
+      c.step(`The cache needs ${o.index} index bits`, `${bytes(kb * 1024)}, ${ways} ways, blocks of ${d.block} bytes: ${size(2 ** o.index)} sets. The index stands above the ${o.offset} bits for the byte in a block.`, [line(1), formula(String.raw`\frac{2^{${lines(kb * 1024)}}}{2^{${lines(ways)}} \times 2^{${o.offset}}} = 2^{\now{${o.index}}}\ \text{sets}`)])
       if (!o.above) c.step('It fits under the offset', 'All index bits are known before the translation. The cache can look for the set while the TLB works.', [line(2), formula(String.raw`${o.index} + ${o.offset} = ${o.index + o.offset} \le ${o.page}`)], { result: 'No problem with two names' })
       else c.step(`${s(o.above, 'bit')} of the index ${o.above === 1 ? 'is' : 'are'} not safe`, 'They belong to the page number and may change in the translation. Two names of the same word can then look into different sets.', [line(2), formula(String.raw`${o.index} + ${o.offset} - ${o.page} = \now{${o.above}}`, String.raw`2^{${o.above}} = \now{${o.colours}}\ \text{colours}`)], { result: `${o.colours} colours, or ${o.waysToFix} ways` })
       return c.done()

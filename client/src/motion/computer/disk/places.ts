@@ -1,7 +1,7 @@
 /* Where data stands on a disk: surfaces, cylinders, tracks, sectors, and the number of a sector. */
 import { view, type Views } from '../../compiler/view.ts'
 import type { Panel } from '../../network/picture.ts'
-import { count, formula, now, s, size, tidy } from '../memory/say.ts'
+import { bytes, count, formula, now, s, size, tidy } from '../memory/say.ts'
 import { computer, type PhotoMark, type Tone } from '../picture.ts'
 import { capacity, numberOf, perTrack, placeOf } from '../rules/disk.ts'
 import { lines } from '../rules/memory.ts'
@@ -10,7 +10,6 @@ import { drive, IN, OUT, radius, track, under } from './drive.ts'
 /** The gaps between the songs of the record in the picture, and its middle. */
 const [GAPS, MIDDLE] = [[5.02, 4.35, 3.7, 3.05, 2.4, 1.95], [6.2, 6.3] as [number, number]]
 const ring = (id: string, a: number, b: number, tone?: Tone, fill = false): PhotoMark => ({ id, shape: 'ring', c: MIDDLE, r: [b, a], tone, fill })
-const bytes = (n: number) => { const u = Math.min(4, Math.floor(Math.log2(n) / 10)); return `${tidy(n / 2 ** (10 * u), 2)} ${['B', 'KB', 'MB', 'GB', 'TB'][u]}` }
 const tex = (t: string) => t.replace(/(\d+(?:\.\d+)?) ([KMGT]?B)\b/g, '$1\\text{ $2}')
 
 export const places: Views = {
