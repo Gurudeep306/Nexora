@@ -118,6 +118,7 @@ A number is used in a lesson only if it stands here. Where sources differ, the l
 | `4004` | Intel 4004, November 1971: 2,300 transistors, lines of 10 µm, made for a Busicom calculator | [Intel](https://www.intel.com/content/www/us/en/history/museum-story-of-intel-4004.html) |
 | `chips` | Transistor counts of the other chips | [Wikipedia](https://en.wikipedia.org/wiki/Transistor_count) |
 | `dennard` | A step of 0.7: size, voltage and delay × 0.7, clock × 1.4, power of the area unchanged. Broke down around 2005 to 2007 | [Wikipedia](https://en.wikipedia.org/wiki/Dennard_scaling) |
+| `m1` | Apple M1, 2020: 16 billion transistors on about 120 mm², 4 large and 4 small cores, 8 GPU cores, 16-core Neural Engine, memory in the same package | [Wikipedia](https://en.wikipedia.org/wiki/M1_chip), [Tom's Hardware](https://www.tomshardware.com/news/apple-m1-vs-apple-m14-floorplans) |
 | `firestorm` | Apple M1 large core: 8 instructions a cycle, 14 execution units, over 600 operations under way (measured, not published by Apple) | [Dougall Johnson](https://dougallj.github.io/applecpu/firestorm.html) |
 | `gpu` | GeForce 256, 1999: 17 million transistors, four pixel pipelines. GeForce 3, 2001: programmable. GeForce 8800, November 2006: 128 equal processors | [Wikipedia](https://en.wikipedia.org/wiki/GeForce_256), [NVIDIA Research](https://research.nvidia.com/sites/default/files/pubs/2007-02_How-GPUs-Work/04085637.pdf) |
 | `warp` | A warp is 32 threads in lockstep; GeForce 8800 Ultra: 16 groups of 8, 12,288 threads | [CMU 18-742](https://www.cs.cmu.edu/~18742/lectures/21-gpu.pdf) |
@@ -129,7 +130,7 @@ A number is used in a lesson only if it stands here. Where sources differ, the l
 | `rubin` | NVIDIA Rubin, 2026: 336 billion transistors on two large dies, 288 GB of HBM4 at up to 22 TB/s | [Digital Citizen](https://www.digitalcitizen.life/nvidia-rubin-gpu-packs-336-billion-transistors-and-targets-10-times-higher-agentic-ai-efficiency/) (to be checked against NVIDIA's own page before use) |
 
 **Still to be sourced before their lessons are written:** DRAM timings and refresh, HBM, NAND pages and blocks, lithography steps and EUV, yield, boot stages,
-input and display delay, System/360 microcode, the transistor counts of a gate and an adder at each stop of the zoom.
+input and display delay, System/360 microcode, the size of one CPU core.
 
 **Claims to be careful with**
 
@@ -139,6 +140,18 @@ input and display delay, System/360 microcode, the transistor counts of a gate a
 - The Baby's counter moves on before the fetch, so a jump names the line before the one it wants.
 - A GPU "core" of a maker's data sheet is a lane, not a core in the sense of a CPU.
 - NVIDIA coined "GPU" for the consumer market in 1999; graphics processors existed before.
+
+## The zoom (18-01), built
+
+`:::lab{lab="laptop-zoom"}`; code in `client/src/motion/computer/beyond/zoom/`. Look at it with `npm run client:dev`, then `/viz-lab?lab=laptop-zoom`.
+
+- Nine stops: laptop, board, package, chip, core, adder, one bit, gate, transistor. Each stop has a door with the shape of the next plate, so the
+  way in has no jump. The reader turns it, takes it apart, taps parts, travels in and out. It plays by itself on screen, until touched.
+- The last four stops run the reader's own addition: 25 + 17 in the adder, its bits in nine NAND gates, one of those in four switches, one of
+  those closing. Flipping an input anywhere keeps the numbers true.
+- Sizes from the adder down are worked out from the average density of the M1 (16 billion transistors on 120 mm²). The size of a core and the
+  places of the blocks are a drawing, not a map of Apple's chip: the lesson says so.
+- Without 3D, all stops and parts are still there as lists.
 
 ## Order of work
 

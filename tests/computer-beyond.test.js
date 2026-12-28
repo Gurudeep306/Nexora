@@ -184,3 +184,60 @@ test('caches always agree: a read gives the last value written', async () => {
     }
   }
 });
+
+test('the zoom: nine NAND gates add, and what the reader flips stays true', async () => {
+  const { columns, wires, flip, GATES, DOOR_BIT, COUNT, MOST } = await load('../zoom/logic');
+  for (const a of [0, 1]) for (const b of [0, 1]) for (const c of [0, 1]) {
+    const w = wires(a, b, c);
+    assert.equal(w.g8 + 2 * w.g9, a + b + c);
+  }
+  assert.equal(COUNT.adder, 2304);
+  const roll = dice(9);
+  for (let i = 0; i < 200; i++) {
+    const s = { x: Math.floor(roll() * (MOST + 1)), y: Math.floor(roll() * (MOST + 1)) };
+    assert.equal(columns(s).reduce((n, k, p) => n + k.sum * 2 ** p, 0), s.x + s.y);
+    const old = columns(s)[DOOR_BIT];
+    for (const [key, field] of [['a', 'a'], ['b', 'b'], ['c', 'carry']]) {
+      const now = columns(flip(s, key))[DOOR_BIT];
+      for (const f of ['a', 'b', 'carry']) assert.equal(now[f], f === field ? 1 - old[f] : old[f], `${key} changes only ${field}`);
+    }
+  }
+  assert.equal(GATES.length, 9);
+});
+
+test('the zoom: every door has the shape of the next plate, nothing overlaps, and the wires follow the gates', async () => {
+  const { STOPS, doorOf, smaller, ROLES } = await load('../zoom/stops');
+  const { GATES, length } = await load('../zoom/logic');
+  const { live } = await load('../zoom/live');
+  STOPS.forEach((s, i) => {
+    assert.equal(new Set(s.parts.map((p) => p.id)).size, s.parts.length);
+    const [W, D] = s.plate;
+    for (const p of s.parts) {
+      assert.ok(p.name && p.says && ROLES[p.role], `${s.id}/${p.id}`);
+      assert.ok(Math.abs(p.x) + p.w / 2 <= W / 2 + 0.01 && Math.abs(p.z) + p.d / 2 <= D / 2 + 0.09, `${s.id}/${p.id} stands on its plate`);
+      if (s.id === 'transistor') continue; // The gate lies round the fins.
+      for (const q of s.parts) {
+        const apart = Math.abs(p.x - q.x) >= (p.w + q.w) / 2 - 0.001 || Math.abs(p.z - q.z) >= (p.d + q.d) / 2 - 0.001 || p.y >= q.y + q.h - 0.001 || q.y >= p.y + p.h - 0.001;
+        assert.ok(p === q || apart, `${s.id}: ${p.id} and ${q.id}`);
+      }
+    }
+    for (const w of s.wires ?? []) {
+      for (const [id, at] of [[w.sig, w.points[0]], [w.to, w.points.at(-1)]]) {
+        const p = s.parts.find((q) => q.id === id);
+        assert.ok(p && Math.abs(at[0] - p.x) <= p.w / 2 + 0.11 && Math.abs(at[1] - p.z) <= p.d / 2 + 0.21, `${s.id}: ${w.id} touches ${id}`);
+      }
+      w.points.slice(1).forEach((p, j) => assert.ok(p[0] === w.points[j][0] || p[1] === w.points[j][1], 'straight pieces'));
+    }
+    const state = live(s.id, { x: 25, y: 17 });
+    if (state) for (const id of [...state.on, ...Object.keys(state.value)]) assert.ok(id === 'c' || s.parts.some((p) => p.id === id), `${s.id}: ${id}`);
+    if (i === STOPS.length - 1) return assert.equal(doorOf(i), null);
+    const door = s.parts.find((p) => p.id === s.door);
+    const next = STOPS[i + 1].plate;
+    assert.ok(Math.abs(door.w / door.d / (next[0] / next[1]) - 1) < 0.01, `${s.id}: the door fits`);
+    assert.ok(smaller(i) > 1);
+  });
+  const want = GATES.flatMap(([id, p, q]) => [`${p}-${id}`, `${q}-${id}`]).sort();
+  assert.deepEqual(STOPS.find((s) => s.id === 'bit').wires.map((w) => w.id).sort(), want);
+  assert.equal(length(0.3), '30 cm');
+  assert.equal(length(4.2e-6), '4.2 µm');
+});

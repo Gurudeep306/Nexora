@@ -18,6 +18,8 @@ export const LABS = {
   'quantifier-lab': lazy(() => import('./QuantifierLab')),
   // Operating Systems
   'scheduler-lab': lazy(() => import('./SchedulerLab')),
+  // Computer Organisation, how computers evolved
+  'laptop-zoom': lazy(() => import('@/motion/computer/beyond/zoom/ZoomExplorer')),
 } as const
 
 export type LabName = keyof typeof LABS
