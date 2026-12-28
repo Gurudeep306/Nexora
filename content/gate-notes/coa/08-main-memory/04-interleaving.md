@@ -60,12 +60,12 @@ Here is a memory of 16 words in four banks. First deal the words out by the **la
 :::machine{#fig-deal spec="coa-08-deal" depth="quick"}
 :::
 
-| | Last bits choose the bank | First bits choose the bank |
+| | Last bits choose | First bits choose |
 |---|---|---|
-| Name | low-order interleaving | high-order interleaving |
+| Name | low-order | high-order |
 | Neighbours stand | in different banks | in the same bank |
 | A block of neighbours | all banks help | one bank does it all |
-| Good for | moving blocks | adding or removing a bank |
+| Good for | moving blocks | adding a bank |
 
 :::world{#world}
 - **Two modules in a laptop:** “Dual channel” means that two of them work side by side. One large module alone is slower.
