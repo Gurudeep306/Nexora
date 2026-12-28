@@ -199,7 +199,8 @@ export function assign(jobs: number, steps: { kind: string; time: number; units:
 /** Gaps between two starts at which some row would be asked twice. Times from 1. */
 export const forbidden = (table: number[][]): number[] => [...new Set(table.flatMap((row) => row.flatMap((a) => row.filter((b) => b > a).map((b) => b - a))))].sort((a, b) => a - b)
 
-export interface Greedy { gaps: number[]; mean: number }
+/** `path`: "state.gap" for every step of the rhythm. */
+export interface Greedy { gaps: number[]; mean: number; path: string[] }
 /** The state diagram: a state is the set of gaps that are forbidden now, written as a collision vector. */
 export function states(table: number[][]) {
   const f = forbidden(table)
@@ -218,7 +219,7 @@ export function states(table: number[][]) {
     }
   }
   visit(f)
-  let best: Greedy = { gaps: [m + 1], mean: m + 1 }
+  let best: Greedy = { gaps: [m + 1], mean: m + 1, path: [`${all[0].name}.${m + 1}`] }
   const walk = (path: string[], gaps: number[]) => {
     for (const e of all.find((x) => x.name === path.at(-1))!.to) {
       const k = path.indexOf(e.name)
@@ -226,7 +227,7 @@ export function states(table: number[][]) {
       else {
         const c = [...gaps.slice(k), e.gap]
         const mean = c.reduce((a, b) => a + b, 0) / c.length
-        if (mean < best.mean - 1e-9 || (Math.abs(mean - best.mean) < 1e-9 && c.length < best.gaps.length)) best = { gaps: c, mean }
+        if (mean < best.mean - 1e-9 || (Math.abs(mean - best.mean) < 1e-9 && c.length < best.gaps.length)) best = { gaps: c, mean, path: c.map((g, i) => `${path[k + i]}.${g}`) }
       }
     }
   }
