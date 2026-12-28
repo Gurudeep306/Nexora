@@ -66,7 +66,7 @@ function Arrange({ id, a, lang, item, title, goal, stdin }: { id: string; a: Pac
 
   return (
     <Beat title={title} say={<Inline text={goal} />} kind="arrange" aside={isDone(items[item]) ? <Done /> : undefined}>
-      <div className="plb-card">
+      <div className="plb-card plb-arrange">
         {a.before && <CodeText code={a.before} lang={lang} numbers={false} />}
         <Reorder.Group axis="y" values={order} onReorder={(v) => !right && change(v as number[])} as="ol" className="plb-lines" aria-label={`${plInfo(lang).label} lines to put in order`}>
           {order.map((line, place) => (

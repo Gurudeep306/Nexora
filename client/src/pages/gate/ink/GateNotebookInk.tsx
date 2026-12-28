@@ -35,7 +35,7 @@ const EMPTY: Record<Kind | 'all', string> = {
   all: 'Nothing here yet. Save a question, write a note, or highlight a lesson, and it shows up here.',
   saved: 'Tap the bookmark on any question to save it here.',
   note: 'Notes you write under a question collect here.',
-  highlight: 'Select text in a GATE lesson to highlight it.',
+  highlight: 'Select text in a lesson, a question or any other page to highlight it.',
   hand: "Under any question, 'Write by hand' adds your working from a tablet or phone.",
   video: '',
   mistake: 'Questions you get wrong collect here.',

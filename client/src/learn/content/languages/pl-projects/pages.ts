@@ -986,6 +986,7 @@ const lampPage: Page = {
   id: 'lamp',
   title: 'The key, the door, the lamp',
   summary: 'Now it can be won, and lost.',
+  plainWords: ['key'],
   blocks: [
     {
       t: 'start',

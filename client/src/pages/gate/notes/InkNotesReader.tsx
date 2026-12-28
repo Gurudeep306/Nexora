@@ -128,10 +128,10 @@ export default function InkNotesReader({ data, chapters }: { data: LessonPayload
       total: ch.lessons.length,
       current: ch.id === chapter.id,
       writing: ch.lessons.length === 0,
-      rows: ch.lessons.map((l) => {
+      rows: ch.lessons.map((l, i) => {
         const lp = progressOf(progressMap, subject.id, l.id)
         const state: LearnState = lp.completed ? 'done' : lp.scrollPct > 3 ? 'part' : 'none'
-        return { to: NOTES_ROUTES.lesson(subject.id, l.id), title: l.title, state, current: l.id === lesson.id }
+        return { to: NOTES_ROUTES.lesson(subject.id, l.id), n: `${ch.n}.${i + 1}`, title: l.title, state, current: l.id === lesson.id }
       }),
     }
   })

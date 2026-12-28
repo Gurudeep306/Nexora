@@ -171,6 +171,7 @@ const edges: Page = {
   id: 'edges',
   title: 'Where mistakes hide',
   summary: 'Three good numbers beat a thousand others.',
+  plainWords: ['exception'],
   blocks: [
     {
       t: 'start',
