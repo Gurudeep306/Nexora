@@ -2070,7 +2070,8 @@
       "pitfalls": [
         "Answering in bytes/s (10000) instead of bits/s."
       ],
-      "verification": "80000 b/s ÷ 8 = 10000 characters/s = 0.5% of 2 M cycles/s."
+      "verification": "80000 b/s ÷ 8 = 10000 characters/s = 0.5% of 2 M cycles/s.",
+      "shortcut": "Cycles, then bits: $2 \\times 10^6 \\times 0.005 = 10\\,000$ stolen cycles, each with 8 bits: $80\\,000$.\n\n- **Works when:** one stolen cycle moves one item.\n- **Fails when:** one item needs several cycles. Then divide by them."
     },
     "cse-2021-2-cs-21": {
       "approach": "The file is not sorted on ANum, so the index on ANum is a dense (secondary) index: one entry per record. Use an unspanned blocking factor.",

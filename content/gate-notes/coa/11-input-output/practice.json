@@ -1,0 +1,178 @@
+[
+ {
+  "id": "nx-coa-11-01-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements hold for **memory-mapped** I/O?",
+  "options": [
+   {
+    "l": "A",
+    "t": "An `ADD` that can read an operand from memory can also read one from a device register."
+   },
+   {
+    "l": "B",
+    "t": "Special instructions are needed to reach a device."
+   },
+   {
+    "l": "C",
+    "t": "Some addresses can no longer be used for memory."
+   },
+   {
+    "l": "D",
+    "t": "User programs cannot be kept away from the devices."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A is true: a device register is reached like any word of memory.",
+   "B is false: separate instructions belong to isolated I/O.",
+   "C is true: an address that belongs to a device cannot open a memory word as well.",
+   "D is false: the page tables of the operating system keep user programs away."
+  ],
+  "concept": "A device behaves like a memory address, with all its good and bad sides.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`IN` and `OUT` exist where ports have numbers of their own."
+   },
+   {
+    "answer": "D",
+    "why": "What protects memory protects these addresses too."
+   }
+  ],
+  "blocks": [
+   "fig-address",
+   "trick-mapped"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-01-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A serial line carries 19200 bits a second. Every letter is sent with 8 data bits, an even parity bit and 2 stop bits. How many letters can be sent in one second?",
+  "answer": 1600,
+  "solution": [
+   "One letter fills $1 + 8 + 1 + 2 = 12$ bits.",
+   "$19200 / 12 = 1600$."
+  ],
+  "concept": "Divide by the whole frame.",
+  "common_wrong": [
+   {
+    "answer": 2400,
+    "why": "That divides by the 8 data bits only."
+   },
+   {
+    "answer": 1745,
+    "why": "That forgets the start bit and divides by 11."
+   }
+  ],
+  "blocks": [
+   "fig-serial",
+   "trick-frame"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-01-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A sender and a receiver use a full handshake with the wires Ready (from the sender) and Accepted (from the receiver). P: Accepted goes up. Q: Ready goes down. R: The data is put on the wires. S: Accepted goes down. T: Ready goes up. What is the right order?",
+  "options": [
+   {
+    "l": "A",
+    "t": "T, R, P, Q, S"
+   },
+   {
+    "l": "B",
+    "t": "R, T, P, Q, S"
+   },
+   {
+    "l": "C",
+    "t": "R, T, P, S, Q"
+   },
+   {
+    "l": "D",
+    "t": "R, P, T, Q, S"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Data must stand still before Ready says so: R, T.",
+   "The receiver takes it and answers: P.",
+   "The sender takes Ready back, then the receiver its answer: Q, S."
+  ],
+  "concept": "Every change is the answer to the one before it.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Ready before the data would let the receiver read wires that are still changing."
+   },
+   {
+    "answer": "C",
+    "why": "Accepted goes down only after it has seen Ready go down."
+   }
+  ],
+  "blocks": [
+   "fig-handshake"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-01-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A processor polls a device every 4 ms. Each poll takes 60 µs. The device has an event 50 times a second, and handling one takes 100 µs in addition to the poll. Which percentage of the processor time is used for the device?",
+  "answer": 2,
+  "solution": [
+   "In one second there are $1000 / 4 = 250$ polls: $250 \\times 60 = 15000$ µs.",
+   "The events take $50 \\times 100 = 5000$ µs.",
+   "$20000$ of $1\\,000\\,000$ µs are $2\\%$."
+  ],
+  "concept": "Looks and events are added over one second.",
+  "common_wrong": [
+   {
+    "answer": 1.5,
+    "why": "That is the polling alone, without the events."
+   },
+   {
+    "answer": 0.8,
+    "why": "That counts only the 50 polls that found something: $50 \\times 160$ µs."
+   }
+  ],
+  "blocks": [
+   "fig-polling",
+   "trick-second"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-11-01-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A key can be pressed at any time. The program looks at the keyboard at 0 ms, 8 ms, 16 ms and so on. A key is pressed at 41 ms. How many milliseconds pass until the program finds it?",
+  "answer": 7,
+  "solution": [
+   "The looks are at multiples of 8: 40 ms is over, the next one is at 48 ms.",
+   "$48 - 41 = 7$ ms."
+  ],
+  "concept": "A key waits for the next look, at most one interval.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "The look at 40 ms came before the key."
+   },
+   {
+    "answer": 4,
+    "why": "That is the average wait, not the wait of this key."
+   }
+  ],
+  "blocks": [
+   "fig-polling"
+  ],
+  "source": "nexora"
+ }
+]

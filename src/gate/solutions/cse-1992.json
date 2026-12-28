@@ -245,7 +245,8 @@
       "pitfalls": [
         "Strobe-only (one-way) control gives no confirmation, which is the problem handshaking solves."
       ],
-      "verification": "Standard two-wire (request/acknowledge) handshake as in parallel I/O interfaces."
+      "verification": "Standard two-wire (request/acknowledge) handshake as in parallel I/O interfaces.",
+      "shortcut": "Two signals, two directions: whoever sends waits for an **answer** before the next item. “Acknowledgement” is the word to write.\n\n- **Works when:** there are wires or messages in both directions.\n- **Fails when:** there is only one wire one way, as with start and stop bits. There nobody can answer."
     },
     "cse-1992-a-1-vi": {
       "approach": "Expanding opcodes: unused opcode patterns at each level are extended with the next address field. Count leftover patterns level by level.",
@@ -2152,7 +2153,8 @@
       "pitfalls": [
         "A daisy chain uses one shared request line and no mask register — not what the question describes."
       ],
-      "verification": "Checked all three single-request cases: each sets only its own grant; with two requests the higher-priority grant wins."
+      "verification": "Checked all three single-request cases: each sets only its own grant; with two requests the higher-priority grant wins.",
+      "shortcut": "Three layers: mask each request, block it by every stronger one that is left, OR all for INT. $G_C = \\overline{I_1}\\,\\overline{I_2}\\,I_3$.\n\n- **Works when:** the priorities are fixed.\n- **Fails when:** priorities rotate. Then the blocking terms must change with the last device served."
     },
     "cse-1992-b-6-a": {
       "approach": "Split the 1 MB space into four 256 KB quadrants with $A_{19}A_{18}$ — each big device (256 KB EPROM, 256 KB RAM) then needs exactly one decoder output, and the small EERAM and I/O share one quadrant with partial decoding. This minimises decoding logic.",

@@ -1848,7 +1848,7 @@
           "reason": "Swaps both truth values."
         }
       ],
-      "shortcut": "Three ways to identify the source: software polling (CPU asks each device), daisy chain (hardware, INTA passes along the chain), vectored (device supplies the address). S2 attributes the first to the second.",
+      "shortcut": "Ask who does the searching. Non-vectored: the program, so it is slower (S1 true). Daisy chain: the grant wire, not the processor (S2 false). (C).\n\n- **Works when:** the chain is made of hardware.\n- **Fails when:** the text says “software poll”. There the program does ask one device after the other.",
       "pitfalls": [
         "Calling a daisy chain \"hardware polling\" and then accepting S2 — the statement explicitly says the **CPU polls all devices individually**, which is software polling."
       ],

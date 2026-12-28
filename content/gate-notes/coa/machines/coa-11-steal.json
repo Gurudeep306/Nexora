@@ -5,8 +5,8 @@
  "hint": "Change what one cycle carries.",
  "wide": true,
  "data": {
-  "mhz": 4,
+  "mhz": 5,
   "percent": 1,
-  "bytes": 1
+  "bytes": 4
  }
 }

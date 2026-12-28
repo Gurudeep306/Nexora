@@ -5,7 +5,7 @@
  "hint": "Make the device faster.",
  "wide": true,
  "data": {
-  "rate": 10,
-  "overhead": 4
+  "rate": 20,
+  "overhead": 5
  }
 }

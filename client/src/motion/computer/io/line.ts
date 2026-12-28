@@ -3,21 +3,20 @@ import { view, type Views } from '../../compiler/view.ts'
 import { computer, type Drawing, type Signal, type Tone } from '../picture.ts'
 import { foundAt, frame, frameBits } from '../rules/io.ts'
 
+const DEVICES = ['memory', 'keyboard', 'screen']
 const MAP = (wide: boolean): Drawing => {
-  const [cols, w, h, gap] = wide ? [60, 13, 4.4, 6] : [32, 10.5, 4.4, 6]
-  const x = cols - w
-  const ids = ['memory', 'keyboard', 'screen']
-  const mid = wide ? 24 : 13
+  // On a phone the decoder stands under the processor.
+  const [x, w, out] = wide ? [47, 13, 35] : [13, 10.6, 9.4]
   return {
-    cols, rows: 17,
+    cols: x + w, rows: 17,
     parts: [
-      { id: 'cpu', shape: 'box', name: 'Processor', hue: 'register', at: [0, 5.5, w, 5] },
-      { id: 'dec', shape: 'box', name: 'Decoder', short: 'Dec', hue: 'control', at: [mid, 5.5, wide ? 11 : 6.6, 5] },
-      ...ids.map((id, i) => ({ id, shape: 'box' as const, name: id[0].toUpperCase() + id.slice(1), hue: id === 'memory' ? ('memory' as const) : ('io' as const), at: [x, i * gap, w, h] as [number, number, number, number] })),
+      { id: 'cpu', shape: 'box', name: 'Processor', hue: 'register', at: wide ? [0, 5.5, 13, 5] : [0, 0.6, 9.4, 4.8] },
+      { id: 'dec', shape: 'box', name: 'Decoder', hue: 'control', at: wide ? [24, 5.5, 11, 5] : [0, 10, 9.4, 4.8] },
+      ...DEVICES.map((id, i) => ({ id, shape: 'box' as const, name: id[0].toUpperCase() + id.slice(1), hue: id === 'memory' ? ('memory' as const) : ('io' as const), at: [x, i * 6, w, 4.4] as [number, number, number, number] })),
     ],
     wires: [
-      { id: 'ask', pts: [[w, 8], [mid, 8]], arrow: 'end', bus: true },
-      ...ids.map((id, i) => ({ id: `to-${id}`, pts: [[mid + (wide ? 11 : 6.6), 8], [x - 1, 8], [x - 1, i * gap + 2.2], [x, i * gap + 2.2]] as [number, number][], arrow: 'end' as const })),
+      { id: 'ask', pts: wide ? [[13, 8], [24, 8]] : [[4.7, 5.4], [4.7, 10]], arrow: 'end', bus: true },
+      ...DEVICES.map((id, i) => ({ id: `to-${id}`, pts: [[out, wide ? 8 : 12], [x - 1.8, wide ? 8 : 12], [x - 1.8, i * 6 + 2.2], [x, i * 6 + 2.2]] as [number, number][], arrow: 'end' as const })),
     ],
   }
 }
@@ -26,10 +25,10 @@ const WHO = { '0040': 'memory', F000: 'keyboard', F001: 'screen' } as const
 
 export const line: Views = {
   /** One address goes out; exactly one of the parts answers. */
-  address: view({
-    controls: () => [
-      { kind: 'choice', key: 'way', label: 'Devices', options: [['one', 'share the addresses of memory'], ['two', 'have their own numbers']] },
-      { kind: 'choice', key: 'to', label: 'Talk to', options: Object.entries(WHO).map(([a, n]): [string, string] => [a, n]) },
+  address: view<{ way?: 'one' | 'two'; to?: keyof typeof WHO }>({
+    controls: (d) => [
+      { kind: 'choice', key: 'way', label: 'Devices', options: [['one', 'share the addresses of memory'], ['two', 'have their own numbers']], value: d.way ?? 'one' },
+      { kind: 'choice', key: 'to', label: 'Talk to', options: ['0040', 'F000', 'F001'].map((a): [string, string] => [a, WHO[a as keyof typeof WHO]]), value: d.to ?? 'F000' },
     ],
     make: (_, input) => {
       const who = WHO[input.to as keyof typeof WHO]
@@ -44,7 +43,7 @@ export const line: Views = {
       const b = (values: Record<string, string>, tones: Record<string, Tone>, via?: string) => [{ id: 'map', kind: 'board' as const, wide, narrow, values: { cpu: op, ...values }, tones, tokens: via ? [{ id: 'a', name: addr, via: [via] }] : [] }]
       c.step(`The program says ${op}`, mapped || !device ? 'To the program this is an ordinary memory instruction with an ordinary address. It does not see who stands behind the address.' : 'Here a device is reached by a special instruction. It carries a port number, and an extra wire says: this number is not a memory address.', b({}, tone('cpu')))
       c.step(`${addr} goes out on the bus`, 'Every part on the bus could hear it. A decoder looks at the number and decides whom it concerns.', b({ dec: addr }, tone('ask', { dec: 'seen' }), 'ask'))
-      c.step(`The ${who} answers`, device ? (mapped ? `The address begins with F, and such addresses belong to devices. Memory stays silent, although the number looks like one of its own.` : `The extra wire has switched memory off. So port ${port} and memory word ${port} do not disturb each other.`) : 'The address lies in the range of memory, so memory is switched on and the devices stay silent.', b({ dec: addr, [who]: addr }, tone(`to-${who}`, { [who]: 'done' }), `to-${who}`), { result: `${addr} is the ${who}` })
+      c.step(`${who[0].toUpperCase()}${who.slice(1)} answers`, device ? (mapped ? `The address begins with F, and such addresses belong to devices. Memory stays silent, although the number looks like one of its own.` : `The extra wire has switched memory off. So port ${port} and memory word ${port} do not disturb each other.`) : 'The address lies in the range of memory, so memory is switched on and the devices stay silent.', b({ dec: addr, [who]: addr }, tone(`to-${who}`, { [who]: 'done' }), `to-${who}`), { result: `${addr} is the ${who}` })
       return c.done()
     },
   }),
@@ -71,30 +70,31 @@ export const line: Views = {
     },
   }),
   /** One character on a serial line, and how many bits a second that takes. */
-  serial: view<{ rate: number }>({
+  serial: view<{ rate: number; bits?: 7 | 8; parity?: '0' | '1'; stop?: number }>({
     controls: (d) => [
       { kind: 'text', key: 'char', label: 'Letter', tries: ['A', 'z', '7'], max: 1 },
-      { kind: 'choice', key: 'parity', label: 'Parity', options: [['1', 'with parity'], ['0', 'without']] },
-      { kind: 'number', key: 'stop', label: 'Stop bits', min: 1, max: 2, value: 2 },
+      { kind: 'choice', key: 'parity', label: 'Parity', options: [['1', 'with parity'], ['0', 'without']], value: d.parity ?? '1' },
+      { kind: 'number', key: 'stop', label: 'Stop bits', min: 1, max: 2, value: d.stop ?? 2 },
       { kind: 'number', key: 'rate', label: 'Letters a second', min: 50, max: 960, step: 10, value: d.rate },
     ],
-    make: (_, input) => {
+    make: (d, input) => {
+      const data = d.bits ?? 8
       const code = input.char.codePointAt(0) ?? 65
       if (code > 127) throw new Error('Take a letter, a digit or a sign from a plain keyboard.')
       const [parity, stop, rate] = [input.parity === '1', Number(input.stop), Number(input.rate)]
-      const f = frame(code, 8, parity, stop)
-      const n = frameBits(8, parity, stop)
+      const f = frame(code, data, parity, stop)
+      const n = frameBits(data, parity, stop)
       const c = computer('One letter on one wire')
       const points: [number, string][] = [[0, '1'], ...f.map((b, i): [number, string] => [i + 1, String(b.bit)]), [n + 1, '1']]
-      const names: [number, string][] = [[0, ''], [1, 'S'], [2, 'data'], ...(parity ? [[10, 'P'] as [number, string]] : []), [parity ? 11 : 10, stop === 2 ? 'E E' : 'E'], [n + 1, '']]
+      const names: [number, string][] = [[0, ''], [1, 'S'], [2, 'data'], ...(parity ? [[data + 2, 'P'] as [number, string]] : []), [data + 2 + Number(parity), stop === 2 ? 'E E' : 'E'], [n + 1, '']]
       const w = (now: number, tex?: string[]) => [{ id: 'w', kind: 'wave' as const, span: 14, now, signals: [{ id: 'l', name: 'Line', kind: 'bit' as const, points, tone: 'now' as Tone }, { id: 'n', name: 'Part', kind: 'bus' as const, points: names }] }, ...(tex ? [{ id: 'f', kind: 'formula' as const, lines: tex.map((t, i) => ({ id: `l${i}`, tex: t })) }] : [])]
-      const bits = f.slice(1, 9).map((b) => b.bit).join('')
+      const bits = f.slice(1, data + 1).map((b) => b.bit).join('')
       c.step('The line rests at 1', 'There is only one wire and no clock beside it. As long as nothing is sent, it stays at 1.', w(1))
       c.step('It falls to 0: a letter begins', 'This is the start bit, S. It carries no data. It tells the receiver to start counting time.', w(2))
-      c.step(`Eight bits of “${input.char}”`, `The code of “${input.char}” is ${code}. The lowest bit goes first, so the line shows ${bits}.`, w(10))
-      if (parity) c.step('The parity bit P', `The data has ${bits.split('1').length - 1} ones. The parity bit makes their number even, so one wrong bit is noticed.`, w(11))
+      c.step(`${data === 8 ? 'Eight' : 'Seven'} bits of “${input.char}”`, `The code of “${input.char}” is ${code}. The lowest bit goes first, so the line shows ${bits}.`, w(data + 2))
+      if (parity) c.step('The parity bit P', `The data has ${bits.split('1').length - 1} ones. The parity bit makes their number even, so one wrong bit is noticed.`, w(data + 3))
       c.step(`${stop === 2 ? 'Two stop bits' : 'One stop bit'}, E`, 'The line goes back to 1, so that the next start bit can be seen as a fall.', w(14))
-      c.step('Count what was on the wire', 'Only 8 of these bits are data, but the line has to carry all of them.', w(14, [String.raw`\text{bits per letter} = 1 + 8 + ${Number(parity)} + ${stop} = \now{${n}}`, String.raw`${rate} \times ${n} = \now{${rate * n}}\ \text{bits/s}`]), { result: `${rate * n} bits a second for ${rate} letters` })
+      c.step('Count what was on the wire', `Only ${data} of these bits are data, but the line has to carry all of them.`, w(14, [String.raw`\text{bits per letter} = 1 + ${data} + ${Number(parity)} + ${stop} = \now{${n}}`, String.raw`${rate} \times ${n} = \now{${rate * n}}\ \text{bits/s}`]), { result: `${rate * n} bits a second for ${rate} letters` })
       return c.done()
     },
   }),

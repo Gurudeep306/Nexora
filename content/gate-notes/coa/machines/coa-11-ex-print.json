@@ -1,0 +1,9 @@
+{
+ "kind": "computer",
+ "view": "io/address",
+ "title": "Which instruction prints?",
+ "data": {
+  "way": "one",
+  "to": "F001"
+ }
+}

@@ -5,9 +5,9 @@
  "hint": "Make the block smaller.",
  "wide": true,
  "data": {
-  "mhz": 500,
-  "start": 1000,
-  "end": 500,
+  "mhz": 800,
+  "start": 600,
+  "end": 200,
   "kbs": 4096,
   "block": 8
  }

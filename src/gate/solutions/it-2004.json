@@ -701,7 +701,8 @@
         "No data is sent during retrace, so exclude it.",
         "The reprint's \"50 characters/line\" gives 5 Mbps (not an option); the original paper has 80."
       ],
-      "verification": "1 bit every 80 µs / 640 = 0.125 µs, i.e. 8 MHz."
+      "verification": "1 bit every 80 µs / 640 = 0.125 µs, i.e. 8 MHz.",
+      "shortcut": "Bits per line over the time in which they are **shown**: $80 \\times 8 = 640$ bits in $100 - 20 = 80$ µs, which is 8 Mbps.\n\n- **Works when:** the retrace is included in the time that is given.\n- **Fails when:** the average over the whole time is wanted: $640/100 = 6.4$ Mbps, which is the trap (B)."
     },
     "it-2004-it-12": {
       "approach": "Hierarchical access: an L1 miss goes to L2, and an L2 miss goes to memory. Weight each path's time by its probability.",

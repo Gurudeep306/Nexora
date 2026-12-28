@@ -44,7 +44,7 @@ export function busCycles(mode: Mode, words: number, gap: number, cycles: number
   let moved = 0
   return Array.from({ length: cycles }, (_, t) => {
     const wants = t % 4 !== 3
-    const ready = Math.min(words, Math.floor((t + 1) / gap))
+    const ready = Math.min(words, Math.floor(t / gap))
     // A burst waits until the whole block is in the controller's buffer.
     const go = moved < words && (mode === 'burst' ? ready === words : ready > moved && (mode === 'steal' || !wants))
     if (go) moved++

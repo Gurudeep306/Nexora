@@ -35,9 +35,9 @@ const REASON: Record<Moment['kind'], (m: Moment, all: Moment[]) => [string, stri
 
 export const interrupts: Views = {
   /** A running program, a key, the handler, and the way back. */
-  interrupt: view<{ program: string[]; handlers: { name: string; lines: string[] }[] }>({
+  interrupt: view<{ program: string[]; handlers: { name: string; lines: string[] }[]; during?: number }>({
     controls: (d) => [
-      { kind: 'number', key: 'during', label: 'Key pressed during instruction', min: 1, max: 10, value: 3 },
+      { kind: 'number', key: 'during', label: 'Key pressed during instruction', min: 1, max: 10, value: d.during ?? 3 },
       { kind: 'choice', key: 'h', label: 'Handler', options: d.handlers.map((h, i): [string, string] => [String(i), h.name]) },
     ],
     make: (d, input) => {
@@ -64,6 +64,48 @@ export const interrupts: Views = {
       return c.done()
     },
   }),
+  /** Which address is saved: the program in memory, one instruction interrupted, addresses of bytes or words. */
+  saved: view<{ start: number; bytes: number; lines: { text: string; words: number }[]; during: number; unit?: 'byte' | 'word' }>({
+    controls: (d) => [
+      { kind: 'number', key: 'during', label: 'Interrupted: instruction', min: 1, max: d.lines.length - 1, value: d.during },
+      { kind: 'choice', key: 'unit', label: 'An address names', options: [['byte', 'a byte'], ['word', 'a word']], value: d.unit ?? 'byte' },
+    ],
+    make: (d, input) => {
+      const k = Number(input.during)
+      const each = input.unit === 'byte' ? d.bytes : 1
+      const at = d.lines.reduce((a, l) => [...a, a.at(-1)! + l.words * each], [d.start])
+      const before = d.lines.slice(0, k)
+      const c = computer('Which address is saved?')
+      const p = (done: number, now: number, tex?: string) => [
+        { id: 'm', kind: 'memory' as const, cells: d.lines.map((l, i) => ({ addr: String(at[i]), v: l.text, note: l.words === 1 ? '1 word' : `${l.words} words`, tone: i === now ? ('now' as Tone) : i < done ? ('seen' as Tone) : undefined })), pointers: [{ id: 'pc', name: 'PC', at: String(at[now + 1]), tone: 'now' as Tone }] },
+        ...(tex ? [{ id: 'f', kind: 'formula' as const, lines: [{ id: 'l', tex }] }] : []),
+      ]
+      c.step('Lay the program out', input.unit === 'byte' ? `A word has ${d.bytes} bytes, and every byte has an address. So an instruction of one word fills ${d.bytes} addresses.` : 'Every address names a whole word. So an instruction of one word fills one address.', p(0, 0))
+      c.step(`${before.at(-1)!.text} is running`, `It stands at ${at[k - 1]}. Its fetch has moved PC on already. Now the request arrives.`, p(k - 1, k - 1))
+      const words = before.reduce((a, l) => a + l.words, 0)
+      c.step('It is finished, then PC is saved', `PC holds ${at[k]}, where ${d.lines[k].text} begins. With this address the program goes on as if nothing had happened.`, p(k - 1, k - 1, String.raw`${d.start} + ${words} \times ${each} = \now{${at[k]}}`), { result: `${at[k]} is saved` })
+      return c.done()
+    },
+  }),
+  /** From the system back into the program: PC and mode in one instruction, or one after the other. */
+  back: view({
+    controls: () => [{ kind: 'choice', key: 'way', label: 'Go back with', options: [['one', 'one instruction'], ['mode', 'mode first, then PC'], ['jump', 'PC first, then mode']] }],
+    make: (_, input) => {
+      const c = computer('The way back')
+      const p = (pc: string, mode: string, tones: Record<string, Tone>) => [{ id: 'r', kind: 'memory' as const, cells: [['PC', pc], ['mode', mode], ['saved PC', '1024'], ['saved mode', 'user']].map(([addr, v]) => ({ addr, v, tone: tones[addr] })) }]
+      c.step('The handler is done', 'The processor is in system mode, and PC stands inside the handler. The program that was interrupted ran in user mode, and its next instruction is at 1024.', p('8060', 'system', {}))
+      if (input.way === 'one') {
+        c.step('Both come back together', 'One instruction copies the saved mode and the saved PC. No other instruction runs in between, so nothing can go wrong in between.', p('1024', 'user', { PC: 'done', mode: 'done' }), { result: 'The program goes on in user mode' })
+      } else if (input.way === 'mode') {
+        c.step('Mode is user again', 'But PC still stands inside the handler. The next instruction, the jump back, belongs to the system.', p('8064', 'user', { mode: 'now' }))
+        c.step('The jump is refused', 'In user mode nobody may read instructions of the system. So the way back itself raises an exception.', p('8064', 'user', { PC: 'bad' }), { result: 'It never gets back' })
+      } else {
+        c.step('PC is 1024 again', 'The program runs. But nobody is left to change the mode: that instruction stood in the handler.', p('1024', 'system', { PC: 'now' }))
+        c.step('An ordinary program in system mode', 'Now it may do everything: talk to devices, read the memory of other programs. This is the hole that modes should close.', p('1024', 'system', { mode: 'bad' }), { result: 'All protection is gone' })
+      }
+      return c.done()
+    },
+  }),
   /** Requests on one wire, one grant that is handed on. */
   daisy: view<Chain>({
     controls: (d) => d.devices.map((name, i) => ({ kind: 'tap' as const, key: `d${i}`, label: name, options: ['0', '1'], value: d.start.includes(name) ? '1' : '0' })),
@@ -86,9 +128,9 @@ export const interrupts: Views = {
     },
   }),
   /** How many questions until the caller is known? */
-  identify: view<{ devices: string[] }>({
+  identify: view<{ devices: string[]; way?: 'ask' | 'vector' }>({
     controls: (d) => [
-      { kind: 'choice', key: 'way', label: 'Way', options: [['ask', 'the handler asks round'], ['vector', 'the device sends a vector']] },
+      { kind: 'choice', key: 'way', label: 'Way', options: [['ask', 'the handler asks round'], ['vector', 'the device sends a vector']], value: d.way ?? 'ask' },
       { kind: 'choice', key: 'who', label: 'Caller', options: d.devices.map((n): [string, string] => [n, n]), value: d.devices.at(-1) },
     ],
     make: (d, input) => {

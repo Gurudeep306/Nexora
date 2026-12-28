@@ -14,8 +14,8 @@ const SAY: Record<Mode, [string, string]> = {
 
 export const dma: Views = {
   /** The bus, cycle by cycle, in the three modes. */
-  bus: view({
-    controls: () => [{ kind: 'choice', key: 'mode', label: 'Mode', options: [['burst', 'burst'], ['steal', 'cycle stealing'], ['hidden', 'transparent']] }],
+  bus: view<{ mode?: Mode }>({
+    controls: (d) => [{ kind: 'choice', key: 'mode', label: 'Mode', options: [['burst', 'burst'], ['steal', 'cycle stealing'], ['hidden', 'transparent']], value: d?.mode ?? 'burst' }],
     make: (_, input) => {
       const mode = input.mode as Mode
       const cs = busCycles(mode, WORDS, GAP, CYCLES)

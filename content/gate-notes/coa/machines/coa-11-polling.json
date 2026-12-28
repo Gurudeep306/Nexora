@@ -5,7 +5,7 @@
  "hint": "Press the key at another moment.",
  "wide": true,
  "data": {
-  "look": 1000,
-  "work": 200
+  "look": 40,
+  "work": 100
  }
 }
