@@ -29,6 +29,8 @@ export default function FirstProgram() {
   const machine = useRef<Baby | null>(null)
   machine.current ??= baby(start)
   const m = machine.current
+  // The line that ran last. The counter itself may have jumped already.
+  const ran = useRef<number | null>(null)
   const root = useRef<HTMLElement>(null)
   const { seen, on } = useInView(root)
   const quiet = useFiguresPaused()
@@ -36,6 +38,7 @@ export default function FirstProgram() {
 
   const load = useCallback((n: number) => {
     machine.current = baby(startWords(n))
+    ran.current = null
     setNumber(n)
     setDraft(String(n))
     setError('')
@@ -58,7 +61,7 @@ export default function FirstProgram() {
       last = now
       const b = machine.current!
       let did = false
-      for (; owed >= 1 && !b.stopped; owed--) { step(b); did = true }
+      for (; owed >= 1 && !b.stopped; owed--) { ran.current = step(b).at; did = true }
       if (did) redraw((v) => v + 1)
       if (b.stopped) return setRunning(false)
       frame = requestAnimationFrame(tick)
@@ -67,7 +70,7 @@ export default function FirstProgram() {
     return () => cancelAnimationFrame(frame)
   }, [going, speed])
 
-  const one = () => { own(); setRunning(false); if (!m.stopped) step(m); redraw((v) => v + 1) }
+  const one = () => { own(); setRunning(false); if (!m.stopped) ran.current = step(m).at; redraw((v) => v + 1) }
   const choose = (n: number) => {
     own()
     if (!Number.isInteger(n) || n < 2 || n > BIG) return setError(`Give a whole number from 2 to ${BIG.toLocaleString('en')}.`)
@@ -84,7 +87,8 @@ export default function FirstProgram() {
     next.focus()
   }
   const broken = LINES.some((l) => reads(l, m.store[l], start).broken)
-  const now = m.count ? reads(m.ci, m.store[m.ci], start) : null
+  const at = ran.current
+  const now = at === null ? null : reads(at, m.store[at], start)
   const answer = m.store[ANSWER]
   const right = m.stopped && answer > 0 && number % answer === 0 && !broken
 
@@ -108,7 +112,7 @@ export default function FirstProgram() {
               tabIndex={l === (open ?? 1) ? 0 : -1}
               aria-expanded={open === l}
               aria-label={`Line ${l}: ${[r.short, r.long].filter(Boolean).join(', ')}`}
-              data-now={(m.count > 0 && l === m.ci) || undefined}
+              data-now={l === at || undefined}
               data-open={open === l || undefined}
               data-broken={r.broken || undefined}
               onClick={() => { own(); setRunning(false); setOpen(open === l ? null : l) }}
@@ -141,7 +145,7 @@ export default function FirstProgram() {
       <p className="bb-says" aria-live={running ? 'off' : 'polite'}>
         {m.stopped ? (
           right ? <><b>It has stopped.</b> The highest factor of {number.toLocaleString('en')} is <b>{answer.toLocaleString('en')}</b>. It stands on line 27.{answer === 1 && ' So the number is prime.'}</> : <><b>It has stopped</b>, but this is not the program of 1948 any more. Line 27 says {answer.toLocaleString('en')}. Load it again to repair it.</>
-        ) : now ? <><b>Line {m.ci}: {now.short}.</b> {now.long}.</> : <>Every line is one word. Lines 1 to 19 are the program, 20 to 27 its numbers. Tap a line to see its bits, and to change them.</>}
+        ) : now ? <><b>Line {at}: {now.short}.</b> {now.long}.</> : <>Every line is one word. Lines 1 to 19 are the program, 20 to 27 its numbers. Tap a line to see its bits, and to change them.</>}
         {broken && !m.stopped && ' You have changed the program. The machine does not mind: it does what stands there.'}
       </p>
     </section>
