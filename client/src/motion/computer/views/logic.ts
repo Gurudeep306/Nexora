@@ -6,6 +6,7 @@
 import { view, type View, type Views } from '../../compiler/view.ts'
 import { computer, type BoardPanel, type BoardPart, type Drawing, type Tone } from '../picture.ts'
 import { paper, ripple, settle } from '../logic/adding.ts'
+import { ram, size } from '../logic/boxes.ts'
 import { doors, edges, latch, loop, register, swap, words } from '../logic/keeping.ts'
 import { names, switches } from '../logic/numbers.ts'
 import { ways } from '../logic/ways.ts'
@@ -200,4 +201,8 @@ export const views: Views = {
   words,
   /** Two registers that exchange their words at one edge. */
   swap,
+  /** Four boxes, an address, read or write. */
+  ram,
+  /** How much n address wires can hold. */
+  size,
 }

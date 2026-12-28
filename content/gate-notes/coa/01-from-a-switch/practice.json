@@ -812,5 +812,209 @@
    "fig-register"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-05-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A decoder has 5 address inputs. How many of its outputs are **0** at any moment?",
+  "answer": 31,
+  "solution": [
+   "$2^5 = 32$ outputs.",
+   "Exactly one of them is 1, so $32 - 1 = 31$ are 0."
+  ],
+  "concept": "All outputs but one.",
+  "common_wrong": [
+   {
+    "answer": 32,
+    "why": "That is the number of outputs. One of them is always 1."
+   },
+   {
+    "answer": 4,
+    "why": "The number of outputs doubles with every input. It is not the number of inputs less one."
+   }
+  ],
+  "blocks": [
+   "fig-decoder"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-05-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A memory holds 64 KB. Each address means one box of 32 bits. How many address wires does the memory have?",
+  "answer": 14,
+  "solution": [
+   "32 bits are 4 bytes: $64\\,\\text{KB} \\div 4 = 16\\,\\text{K}$ boxes.",
+   "$16\\,\\text{K} = 2^4 \\cdot 2^{10} = 2^{14}$, so 14 wires."
+  ],
+  "concept": "First bytes to boxes, then count the doublings.",
+  "common_wrong": [
+   {
+    "answer": 16,
+    "why": "$2^{16}$ is the number of bytes. Here an address means 4 bytes."
+   },
+   {
+    "answer": 11,
+    "why": "Divided by 32 in place of 4: a box has 32 bits, and that is 4 bytes."
+   }
+  ],
+  "blocks": [
+   "trick-halve",
+   "ex-bytes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-05-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "In a decoder for two address wires the NOT at A0 is broken: its output is always 1. What happens at the address $A_1 A_0 = 01$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "No box opens"
+   },
+   {
+    "l": "B",
+    "t": "Boxes 0 and 1 open together"
+   },
+   {
+    "l": "C",
+    "t": "Only box 1 opens, as it should"
+   },
+   {
+    "l": "D",
+    "t": "Boxes 1 and 3 open together"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The gate of box 1 asks $\\overline{A_1} \\cdot A_0$. It works as before and gives 1.",
+   "The gate of box 0 asks $\\overline{A_1}$ and the broken wire. Both are 1, so it gives 1 as well.",
+   "So boxes 0 and 1 are open at the same time."
+  ],
+  "concept": "Go through the four gates with the broken wire at 1.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The gate of box 1 does not use the broken NOT, so it works."
+   },
+   {
+    "answer": "C",
+    "why": "Box 1 does open. But box 0 opens with it."
+   }
+  ],
+  "blocks": [
+   "fig-decoder",
+   "ex-gate"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-05-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "These orders are given one after the other: write 7 at 2; write 9 at 3; read 2 into R; write R + 1 at 3; read 3. Which number does the last read give?",
+  "answer": 8,
+  "solution": [
+   "Box 2 holds 7, so R = 7.",
+   "R + 1 = 8 is written at 3 and replaces the 9.",
+   "The last read gives 8."
+  ],
+  "concept": "The last write to address 3 decides.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "The 9 was replaced by the second write to the same box."
+   },
+   {
+    "answer": 10,
+    "why": "R was read from box 2, not from box 3."
+   }
+  ],
+  "blocks": [
+   "trick-last-write",
+   "ex-three-orders"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-05-q05",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these are true of the memory of this lesson?",
+  "options": [
+   {
+    "l": "A",
+    "t": "After a read the box is empty"
+   },
+   {
+    "l": "B",
+    "t": "After a write the old word is lost"
+   },
+   {
+    "l": "C",
+    "t": "Each box keeps its own address beside the word"
+   },
+   {
+    "l": "D",
+    "t": "Every box can be reached equally fast"
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A read lets out a copy; the box keeps its word.",
+   "A write replaces the word, and nothing brings the old one back.",
+   "The address is given by the wires of the decoder and is not kept anywhere.",
+   "The way through the decoder is equally long for every address."
+  ],
+  "concept": "Address outside, word inside.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "A read is a copy, not a taking away."
+   },
+   {
+    "answer": "C",
+    "why": "The box does not know its number."
+   }
+  ],
+  "blocks": [
+   "fig-ram",
+   "trap-address"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-05-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The boxes 0 to 5 hold 4, 2, 5, 1, 3, 0. R begins with 0. Four times the same order is given: read the box whose address is in R, and put the word into R. What does R hold at the end?",
+  "answer": 2,
+  "solution": [
+   "R = 0: box 0 holds 4, so R = 4.",
+   "Box 4 holds 3: R = 3. Box 3 holds 1: R = 1.",
+   "Box 1 holds 2: R = 2. That was the fourth read."
+  ],
+  "concept": "Every word is the next address.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "That is R after three reads."
+   },
+   {
+    "answer": 5,
+    "why": "A fifth read, of box 2, would give 5."
+   }
+  ],
+  "blocks": [
+   "ex-pointer"
+  ],
+  "source": "nexora"
  }
 ]

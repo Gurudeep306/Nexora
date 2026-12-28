@@ -1,4 +1,5 @@
 [
  {"id": "patterns-of-n-bits", "name": "Things that n bits can name", "tex": "2^n", "when": "all patterns may be used", "wrong": "2n: every new bit doubles the list, it does not add two", "lesson": "bit-from-a-switch", "derive": "fig-names", "example": "ex-codes"},
- {"id": "ripple-time", "name": "Time of a row of adders", "tex": "T = n \\cdot t_{\\text{adder}}", "when": "the carry walks from adder to adder, and the worst case is asked", "wrong": "only one adder time: all start at once, but each needs the carry of its neighbour", "lesson": "adding-with-gates", "derive": "fig-settle", "example": "ex-early"}
+ {"id": "ripple-time", "name": "Time of a row of adders", "tex": "T = n \\cdot t_{\\text{adder}}", "when": "the carry walks from adder to adder, and the worst case is asked", "wrong": "only one adder time: all start at once, but each needs the carry of its neighbour", "lesson": "adding-with-gates", "derive": "fig-settle", "example": "ex-early"},
+ {"id": "memory-size", "name": "Bits in a memory", "tex": "2^n \\cdot w", "when": "n address bits, and w bits in the box that one address means", "wrong": "bytes in place of boxes: divide by the size of a box before you count address bits", "lesson": "memory-from-boxes", "derive": "fig-size", "example": "ex-bytes"}
 ]
