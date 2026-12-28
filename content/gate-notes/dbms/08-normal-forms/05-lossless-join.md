@@ -330,6 +330,8 @@ $a$ in $C$
 :::machine{#fig-split-lab spec="dbms-08-split-lab" depth="quick"}
 :::
 
+**Task:** for $A \to B$, $B \to C$ find a split that is lossless and still loses a rule. Then find one that loses nothing.
+
 :::summary{#summary title="On one screen" depth="quick"}
 - Lossless: the join gives exactly the old rows, for every legal table.
 - A join never loses rows. Lossy means **more** rows.

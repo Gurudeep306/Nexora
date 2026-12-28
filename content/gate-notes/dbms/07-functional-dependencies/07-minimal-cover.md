@@ -300,6 +300,8 @@ $B \to C$ does not follow.
 :::machine{#fig-cover-lab spec="dbms-07-cover-lab" depth="quick"}
 :::
 
+**Task:** write a list of two dependencies in which one **letter** is spare, and one of three in which a whole **arrow** is spare.
+
 :::summary{#summary title="On one screen" depth="quick"}
 - Three passes in this order: split right sides, shorten left sides, strike whole arrows.
 - Spare attribute: test with **all** arrows. Redundant arrow: test **without** it.

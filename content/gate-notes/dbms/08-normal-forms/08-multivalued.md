@@ -294,4 +294,4 @@ $\text{student} \twoheadrightarrow \text{sport}$, no superkey
 - 5NF: also no lossless cut into three or more parts is left, except those from keys.
 :::
 
-Next: from a paper form to a finished design.
+Next: how all these rows lie on a disk.

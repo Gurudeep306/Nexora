@@ -1,11 +1,10 @@
 /* Multivalued dependencies, 4NF and 5NF, from a form to a schema, and what a copy costs. */
 import { view, type Control, type Views } from '../../compiler/view.ts'
 import { db, type AnyPanel, type Tone, type Value } from '../picture.ts'
-import type { PlotPanel } from '../../network/picture.ts'
 import { attrs, fd, keys, show, showFd } from '../rules/fd.ts'
 import { swaps } from '../rules/rows.ts'
 import { synthesis } from '../rules/nf.ts'
-import { cases, chosen, fdsPanel, isAre, list, many, relation, setOf, tablePanel, type Given } from './words.ts'
+import { cases, chosen, fdsPanel, list, many, relation, setOf, tablePanel, type Given } from './words.ts'
 
 export const views: Views = {
   /** Two rows that agree in X swap their halves; both swapped rows must be there. */
@@ -67,36 +66,5 @@ export const views: Views = {
       n.step(`${tables.length} tables`, 'One table for each left side, and one for the key if no table holds it.', [tablePanel('t', ['table', 'key'], tables.map((t, i) => { const g = groups.find((x) => x.left.every((a) => t.includes(a)) && t.length === new Set([...x.left, ...x.right]).size); const key = show(g?.left ?? t); return { id: `t${i}`, cells: [show(t), key], tone: 'done' as const } }))], { result: many(tables.length, 'table') })
       return n.done()
     },
-  }),
-  /** Reads are cheaper with a copy, writes dearer: where do the lines cross? */
-  mix: view<{ reads: [clean: number, copied: number]; writes: [clean: number, copied: number]; share: number }>({
-    controls: (d) => [{ kind: 'number', key: 'share', label: 'Reads in 100', min: 0, max: 100, step: 5, value: d.share }],
-    make: (d, input) => {
-      const s = Number(input.share)
-      const cost = (k: 0 | 1, x: number) => (x * d.reads[k] + (100 - x) * d.writes[k]) / 100
-      const cross = (100 * (d.writes[1] - d.writes[0])) / (d.writes[1] - d.writes[0] + d.reads[0] - d.reads[1])
-      const top = Math.max(...[0, 1].flatMap((k) => [cost(k as 0 | 1, 0), cost(k as 0 | 1, 100)]))
-      const n = db('Is the copy worth it?')
-      const round = (x: number) => String(Math.round(x * 100) / 100)
-      const at = (lines: number, o: { point?: boolean; mark?: boolean } = {}): AnyPanel[] => [{
-        id: 'c', kind: 'plot', x: { label: 'reads in 100 queries', min: 0, max: 100, ticks: [0, 25, 50, 75, 100] }, y: { label: 'blocks per query', min: 0, max: Math.ceil(top / 5) * 5, ticks: [0, Math.ceil(top / 5) * 5] },
-        lines: [{ id: 'a', name: 'no copy', points: [[0, cost(0, 0)], [100, cost(0, 100)]] as [number, number][], tone: lines === 1 ? ('now' as const) : ('done' as const) }, { id: 'b', name: 'with a copy', points: [[0, cost(1, 0)], [100, cost(1, 100)]] as [number, number][], dash: true, tone: lines === 2 ? ('now' as const) : undefined }].slice(0, lines),
-        points: o.point ? [{ id: 'pa', x: s, y: cost(0, s), drag: 'share', tone: 'now' as const }, { id: 'pb', x: s, y: cost(1, s), tone: 'now' as const }] : undefined,
-        marks: o.mark ? [{ id: 'm', axis: 'x', at: cross, label: `${Math.round(cross)}` }] : undefined,
-      } satisfies PlotPanel]
-      n.step('Without a copy', `A read joins two tables: ${d.reads[0]} blocks. A write changes one row: ${d.writes[0]} blocks.`, at(1))
-      n.step('With a copy', `A read finds all in one place: ${many(d.reads[1], 'block')}. A write has to change every copy: ${d.writes[1]} blocks.`, at(2))
-      n.step(`They cross at ${Math.round(cross)} reads in 100`, 'To the left writes decide, and the clean design is cheaper. To the right reads decide.', at(2, { mark: true }), { result: `equal at ${Math.round(cross)}%` })
-      const win = Math.abs(cost(0, s) - cost(1, s)) < 0.005 ? 'Both cost the same here.' : cost(0, s) < cost(1, s) ? 'Here the copy is not worth it.' : 'Here the copy pays, if you can keep it right.'
-      n.step(`Your mix: ${s} reads, ${100 - s} writes`, win, at(2, { mark: true, point: true }), { result: `${round(cost(0, s))} against ${many(Number(round(cost(1, s))), 'block')}` })
-      return n.done()
-    },
-  }),
-  /** Which of these must be a table of its own? */
-  own: view<{ ask: string; lines?: string[]; gaps: { label: string; options: string[]; is: string }[]; clue: string; yes: string; no: string }>({
-    task: (d) => ({
-      ask: d.ask, lines: d.lines, clue: d.clue, gaps: d.gaps.map((g, i) => ({ key: `g${i}`, label: g.label, options: g.options })), answer: Object.fromEntries(d.gaps.map((g, i) => [`g${i}`, g.is])),
-      check: (v) => { const wrong = d.gaps.filter((g, i) => v[`g${i}`] !== g.is); return wrong.length ? { ok: false, say: `${list(wrong.map((g) => g.label))} ${isAre(wrong)} not right yet. ${d.no}` } : { ok: true, say: d.yes } },
-    }),
   }),
 }

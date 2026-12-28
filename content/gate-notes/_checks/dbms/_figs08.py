@@ -153,30 +153,13 @@ add("ex-missing", "swap", "Which row is missing?", cases=[dict(name="r", table=d
 add("ex-count", "product", "Three and three", x=["emp", "E1"], left=["skill", ["C", "Java", "SQL"]], right=["language", ["Hindi", "Tamil", "Urdu"]], m=3, n=3)
 add("ex-5nf", "rejoin", "Three parts are still too few", cases=[dict(name="r", table={**SPJ, "rows": SPJ["rows"][:3]}, parts=SHOP3)])
 
-# ── design-in-practice ──────────────────────────────────────────────────────
-HOSTEL = ["roll", "name", "room", "block", "warden", "rent"]
-HOSTEL_S = [dict(text="One line for each student", why="The roll number names the line. The student's name follows from it.", fd="roll -> name"), dict(text="A student has one room", why="The room follows from the roll number too.", fd="roll -> room"),
-            dict(text="Several students share a room", why="So a room does not give a student. This sentence forbids an arrow, and that is just as useful."),
-            dict(text="The room decides block and rent", why="Not the student. Two people in one room pay the same.", fd="room -> block, rent"), dict(text="Each block has one warden", why="The warden belongs to the block, not to the room.", fd="block -> warden")]
-add("form", "describe", "From a paper form to tables", "Not every sentence becomes an arrow.", wide=True, attrs=HOSTEL, sentences=HOSTEL_S)
-add("build", "synthesis", "The same list, by the method", "Three left sides make three tables.", wide=True, tables=one("hostel", ", ".join(HOSTEL), "; ".join(s["fd"] for s in HOSTEL_S if "fd" in s)))
-add("mix", "mix", "When does a copy pay?", "Pull the point. Where does the cheaper line change?", reads=[6, 2], writes=[2, 14], share=90)
-LIB = ["copy", "isbn", "title", "member", "due"]
-add("library", "describe", "A library counter", "Which sentence gives no arrow?", wide=True, attrs=LIB, sentences=[dict(text="Each copy has a sticker with its number", why="The number tells which book it is.", fd="copy -> isbn"), dict(text="The ISBN names the title", why="All copies of a book share the title.", fd="isbn -> title"),
-    dict(text="Two books may have one title", why="So the title does not give the ISBN."), dict(text="A copy is with one member at a time", why="The number of the copy gives the member and the day it is due.", fd="copy -> member, due")])
-add("own", "own", "A copy, or not a copy?", ask="A bill stores the price of each item, though the item table has a price too. Which of these columns repeat a fact?", gaps=[
-    dict(label="price paid, on the bill", options=["a copy", "a fact of its own"], is_="a fact of its own"), dict(label="item name, on the bill line", options=["a copy", "a fact of its own"], is_="a copy"), dict(label="total of the bill", options=["a copy", "a fact of its own"], is_="a copy")],
-    clue="Change the item table tomorrow. Should the old bill change with it?", yes="Yes. The price on the day of sale is history. The name and the total can be worked out.", no="Ask what must happen to an old bill when the item table changes.")
-for g in FIGS["own"]["gaps"]:
-    g["is"] = g.pop("is_")
-add("ex-exam", "describe", "An exam timetable", wide=True, attrs=["paper", "slot", "hall", "seats"], sentences=[dict(text="A paper is written in one slot", why="The paper gives the slot.", fd="paper -> slot"), dict(text="One paper may use several halls", why="So the paper does not give the hall."), dict(text="In one slot a hall has one paper", why="Slot and hall together give the paper.", fd="slot, hall -> paper"), dict(text="Every hall has a number of seats", why="That is a fact about the hall alone.", fd="hall -> seats")])
-add("ex-rides", "describe", "A taxi app", wide=True, attrs=["ride", "driver", "car", "fare"], sentences=[dict(text="Each ride has one driver and one fare", why="The ride gives both.", fd="ride -> driver, fare"), dict(text="A driver uses one car", why="The car is a fact about the driver.", fd="driver -> car"), dict(text="A car may be shared by drivers", why="So the car does not give the driver.")])
-add("ex-mix-read", "mix", "Mostly reading", reads=[5, 1], writes=[2, 10], share=80)
-add("ex-mix-write", "mix", "Mostly writing", reads=[4, 1], writes=[2, 11], share=60)
-
 # ── the big scene: one table from anomalies to its final form ───────────────
 STORY = "roll, name, course_id, title, teacher, marks"
 STORY_F = "roll -> name; course_id -> title, teacher; roll, course_id -> marks"
+SAID = [dict(text="Each student has a roll number and a name", why="The roll number gives the name.", fd="roll -> name"), dict(text="Two students may share a name", why="So the name does not give the roll number. A sentence can forbid an arrow."),
+        dict(text="A course has one title and one teacher", why="The course gives both.", fd="course_id -> title, teacher"), dict(text="A teacher may have several courses", why="So the teacher does not give the course."),
+        dict(text="A student gets one mark in each course", why="Neither the student alone nor the course alone gives the mark. Both together do.", fd="roll, course_id -> marks")]
+add("act-words", "describe", "Sentences become arrows", wide=True, attrs=STORY.split(", "), sentences=SAID)
 add("act-list", "atomic", "A list in a cell", table=dict(name="college", cols=["roll", "name", "course_id"], key=["roll"], rows=[[1, "Asha", ["C1", "C2"]], [2, "Ravi", "C1"], [5, "Divya", ["C1", "C2"]]]), col="course_id", key=["roll", "course_id"], ask="Who takes C2?", depends="roll -> name")
 add("act-copies", "dependencies/repeats", "The copies", wide=True, table=WIDE, fds=["course_id -> title, teacher"])
 add("act-keys", "partial", "Halves of the key", wide=True, tables=one("college", STORY, STORY_F))
@@ -184,7 +167,7 @@ add("act-ladder", "ladder", "The lowest rung", wide=True, tables=one("college", 
 add("act-build", "synthesis", "Three tables", wide=True, tables=one("college", STORY, STORY_F))
 add("act-join", "dependencies/split", "Cut and joined", wide=True, table=WIDE, parts=[dict(name="enrolled", cols=["roll", "course_id", "marks"], key=["roll", "course_id"]), dict(name="course", cols=["course_id", "title", "teacher"], key=["course_id"])])
 add("act-lamps", "lamps", "Three questions", wide=True, splits=[T("college", "roll, name, course_id, title, marks", "roll -> name; course_id -> title; roll, course_id -> marks", "roll, name", "course_id, title", "roll, course_id, marks")])
-FIGS.scene("journey", "One table on its way to BCNF", ["act-list", "act-copies", "act-keys", "act-ladder", "act-build", "act-join", "act-lamps"], "Seven acts on the college table. Jump to any of them.")
+FIGS.scene("journey", "From spoken sentences to BCNF", ["act-words", "act-list", "act-copies", "act-keys", "act-ladder", "act-build", "act-join", "act-lamps"], "Eight acts on the college table. Jump to any of them.")
 
 if __name__ == "__main__":
     FIGS.write()

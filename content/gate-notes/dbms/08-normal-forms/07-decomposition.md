@@ -427,6 +427,15 @@ lossless, BCNF
 :::machine{#fig-build-lab spec="dbms-08-build-lab" depth="quick"}
 :::
 
+**Task:** find a list for which the two methods end in **different** tables. Three letters are enough. Which rule did the second method lose?
+
+## One table, all the way
+
+You have every tool now. Here they work one after the other, from spoken sentences to the finished tables.
+
+:::machine{#fig-journey spec="dbms-08-journey" depth="quick"}
+:::
+
 :::summary{#summary title="On one screen" depth="quick"}
 - 3NF by synthesis: minimal cover, one table for each left side, drop what lies inside, add a key if none is there.
 - Synthesis: lossless and preserving, always.

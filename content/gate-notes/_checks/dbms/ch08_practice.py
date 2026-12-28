@@ -1,6 +1,5 @@
 """The answers of chapter 8's own practice questions, worked out from the words of each question."""
 import itertools
-from fractions import Fraction
 
 from _lib_fd import as_fds, follows, keys, plus, superkeys, word
 from _lib_nf import back, legal, level, level_of_part, lossless, lost, mvd, prime, says, tables
@@ -178,15 +177,4 @@ cols = "INSC"
 assert says(cols, emp, "I", "N") and mvd(cols, emp, "I", "S")
 in4 = {o: back(cols, emp, p) == emp and all(len(p_) < 3 for p_ in p) for o, p in dict(A=["IN", "IS", "IC"], B=["INS", "IC"], C=["IN", "ISC"], D=["IN", "SC"]).items()}
 answer("nx-dbms-08-08-q05", choices(**in4)[0])
-
-# ── design-in-practice ──────────────────────────────────────────────────────
-parcels = {("p1", "s1", 2), ("p2", "s1", 5), ("p3", "s2", 2)}
-assert [says("PSW", parcels, x, y) for x, y in (("P", "SW"), ("S", "P"), ("S", "W"))] == [True, False, False]
-answer("nx-dbms-08-09-q01", "A")
-# M member, N name, L plan, P price, C class, T trainer, H hour, F phone
-answer("nx-dbms-08-09-q02", len(synthesis("MNLPCTHF", "M -> N; M -> L; L -> P; C -> T; C -> H; T -> F")))
-found = ks("CDHP", "CDH -> P; PDH -> C")
-answer("nx-dbms-08-09-q03", choices(A="CDH" in found, B="DHP" in found, C="CP" in found, D="DH" in found))
-answer("nx-dbms-08-09-q04", int(100 * Fraction(17 - 2, (8 - 3) + (17 - 2))))
-answer("nx-dbms-08-09-q05", ["B", "C"])  # should it change when the original changes?
 all_answered("nx-dbms-08-")

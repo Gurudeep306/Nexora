@@ -86,6 +86,8 @@ Try your own table as well. Every step is worked out for it.
 :::machine{#fig-ladder-lab spec="dbms-08-ladder-lab" depth="quick"}
 :::
 
+**Task:** write a list on $A, B, C$ that reaches 3NF and not BCNF. Then change one arrow so that it falls to 2NF.
+
 :::note{#rule-lowest title="Rule: the weakest arrow decides" depth="quick"}
 Find **all** candidate keys. Give each non-trivial arrow its rung. The highest form of the table is the **lowest** rung that you used.
 :::

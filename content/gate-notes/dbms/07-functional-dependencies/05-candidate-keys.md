@@ -422,6 +422,8 @@ Keys: $AB$, $BC$
 :::machine{#fig-keys-lab spec="dbms-07-keys-lab" depth="quick"}
 :::
 
+**Task:** write three dependencies on $A, B, C$ that make every single letter a key..
+
 :::summary{#summary title="On one screen" depth="quick"}
 - Core: what no arrow gives. It is in every key. If it reaches everything, it is the only key.
 - One key found: for each arrow that ends in it, take the right side out, put the left side in, shrink.

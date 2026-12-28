@@ -49,10 +49,10 @@ for name, want in (("swap", [True, False]), ("claims", [True, True, False])):
     assert got == want, name
 assert 3 * 4 == 12 and 3 + 4 == 7
 
-# ── design-in-practice ──────────────────────────────────────────────────────
-# L roll, N name, R room, B block, W warden, P rent
-f = "L -> N; L -> R; R -> BP; B -> W"
-assert three(["LNR", "RBP", "BW"], "LNRBWP", f) == (True, True, True)
-# C copy, I isbn, T title, M member, D due
-assert three(["CIMD", "IT"], "CITMD", "C -> I; I -> T; C -> MD") == (True, True, True)
+# ── the tasks under the boxes: each has an answer ──────────────────────────
+assert plus("A", "ABCD", "A -> BC; C -> D") == set("ABCD") and plus("B", "ABCD", "A -> BC; C -> D") == {"B"}
+assert ks("ABC", "A -> B; B -> C; C -> A") == ["A", "B", "C"]
+assert level("ABC", "AB -> C; C -> B") == 3 and level("ABC", "A -> C; C -> B") == 2
+assert three(["AB", "AC"], "ABC", "A -> B; B -> C")[:2] == (True, False) and three(["AB", "BC"], "ABC", "A -> B; B -> C")[:2] == (True, True)
+assert three(["ABC"], "ABC", "AB -> C; C -> B") == (True, True, False) and three(["AC", "BC"], "ABC", "AB -> C; C -> B") == (True, False, True)
 print("chapter 8: figures and open examples agree with the definitions")
