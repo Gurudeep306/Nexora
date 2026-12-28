@@ -5,6 +5,7 @@
  "wide": true,
  "data": {
   "wide": {
+   "plain": true,
    "cols": 62,
    "rows": 20,
    "parts": [
@@ -185,6 +186,7 @@
    ]
   },
   "narrow": {
+   "plain": true,
    "cols": 34,
    "rows": 34,
    "parts": [

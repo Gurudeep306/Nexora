@@ -32,6 +32,8 @@ const MOST = 12
 export function drawing(sets: number, ways: number, mem: number, names: Names, wide: boolean): Drawing {
   const parts: BoardPart[] = []
   const wires: BoardWire[] = []
+  // A desk or a cupboard is no hardware, so it does not lie on a circuit board.
+  const plain = names.who !== MACHINE.who
   const row = 3.1
   if (wide) {
     const [cw, mw] = [Math.max(5.2, Math.min(9, 20 / ways)), 6.6]
@@ -53,7 +55,7 @@ export function drawing(sets: number, ways: number, mem: number, names: Names, w
     const mid = cy + 1.5 + (sets * row) / 2
     wires.push({ id: 'ask', pts: [[10.5, mid - 1], [cx, mid - 1]], arrow: 'end' }, { id: 'give', pts: [[cx, mid + 1], [10.5, mid + 1]], arrow: 'end' })
     wires.push({ id: 'fetch', pts: [[mx, mid - 1], [cx + cacheW, mid - 1]], arrow: 'end', bus: true }, { id: 'back', pts: [[cx + cacheW, mid + 1.2], [mx, mid + 1.2]], arrow: 'end', bus: true })
-    return { cols: 64, rows: h, parts, wires }
+    return { plain, cols: 64, rows: h, parts, wires }
   }
   const W = 23.6
   const inner = sets > 1 ? 5.4 : 0.6
@@ -74,7 +76,7 @@ export function drawing(sets: number, ways: number, mem: number, names: Names, w
   const b = cy + sets * row + 2.9
   wires.push({ id: 'ask', pts: [[8, 3.2], [8, cy]], arrow: 'end' }, { id: 'give', pts: [[15.6, cy], [15.6, 3.2]], arrow: 'end' })
   wires.push({ id: 'fetch', pts: [[8, my], [8, b]], arrow: 'end', bus: true }, { id: 'back', pts: [[15.6, b], [15.6, my]], arrow: 'end', bus: true })
-  return { cols: W, rows: my + mrows * row + 2.9, parts, wires }
+  return { plain, cols: W, rows: my + mrows * row + 2.9, parts, wires }
 }
 
 /** The blocks of memory in the picture, in order. */
@@ -138,7 +140,7 @@ export function runLesson(d: Run, input: Input): NetLesson {
     const sum = `${plural(i + 1 - misses(es.slice(0, i + 1)), 'hit')}, ${plural(misses(es.slice(0, i + 1)), 'miss')}`
     if (e.hit) {
       const order = ways > 1 && d.queue ? (policy === 'lru' ? ' It was just used, so it moves to the end of the queue.' : policy === 'fifo' ? ' FIFO looks only at the arrival, so the queue does not change.' : '') : ''
-      c.step(`${per > 1 ? `Word ${asked[i]}` : cap(said(b))}: a hit`, `${word}${calc}It is there already, so nobody goes to ${names.memory.toLowerCase()}.${order}`, [board(e, { [line]: 'now', give: 'now' }, [{ id: 'v', name: ask[i], via: ['give'] }]), ...under(i)], { result: sum })
+      c.step(`${per > 1 ? `Word ${asked[i]}` : cap(said(b))}: a hit`, `${word}${calc}It is there already, so nobody goes to ${names.who === MACHINE.who ? '' : 'the '}${names.memory.toLowerCase()}.${order}`, [board(e, { [line]: 'now', give: 'now' }, [{ id: 'v', name: ask[i], via: ['give'] }]), ...under(i)], { result: sum })
     } else {
       const why = !e.out ? `A place is free, and the ${names.block} is brought.`
         : ways === 1 ? `${cap(said(e.out.block))} stands in its only place and has to leave, even if other lines are free.`
