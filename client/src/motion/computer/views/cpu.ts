@@ -4,6 +4,7 @@
 */
 import { view, type Input, type Views } from '../../compiler/view.ts'
 import { grow, who, word } from '../cpu/meet.ts'
+import { loop, trace } from '../cpu/runs.ts'
 import { NARROW, ROWS, SHOWN, WIDE } from '../boards/computer.ts'
 import { computer, type BoardPanel, type Drawing, type MemoryPanel, type NetLesson, type Token, type Tone } from '../picture.ts'
 import type { Panel } from '../../network/picture.ts'
@@ -279,6 +280,10 @@ export const views: Views = {
   who,
   /** One word as a number, with a sign, and as an instruction. */
   word,
+  /** A run written down: one line of a table for each instruction. */
+  trace,
+  /** A loop with its test at the top or at the bottom, one line for each test. */
+  loop,
   /** One instruction of a program, move by move; the reader chooses which, or writes a program. */
   cycle: view<Data>({
     controls: (d) => [programs(d), { kind: 'number', key: 'n', label: 'Watch instruction', min: 1, max: 12, value: d.watch ?? 1 }],
