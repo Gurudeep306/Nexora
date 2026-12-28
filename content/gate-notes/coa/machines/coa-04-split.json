@@ -4,6 +4,7 @@
  "title": "32 bits, shared out",
  "hint": "Go from 64 registers to 65, and watch the constant.",
  "wide": true,
+ "rest": "last",
  "data": {
   "width": 32,
   "sets": {

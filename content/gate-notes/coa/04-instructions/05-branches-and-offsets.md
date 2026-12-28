@@ -267,7 +267,7 @@ Same mask, the opposite test. With the inverted mask `~(1 << p)` you would see a
 ## Mistakes that cost marks
 
 :::trap{#trap-self title="Counting from the branch itself" depth="quick"}
-−12 for the 2017 question is the most frequent wrong answer. PC had moved on. Read what the offset is relative to, then draw the ruler.
+Whoever measures from the branch gets −12 in the 2017 question, and not −16. PC had moved on. Read what the offset is relative to, then draw the ruler.
 :::
 
 :::trap{#trap-unit title="Bytes or instructions" depth="quick"}

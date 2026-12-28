@@ -4,6 +4,7 @@
  "title": "One length, or opcodes that grow",
  "hint": "Change how many there are of each kind.",
  "wide": true,
+ "rest": "last",
  "data": {
   "kinds": [
    {

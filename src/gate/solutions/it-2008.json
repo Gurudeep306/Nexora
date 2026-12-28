@@ -2230,7 +2230,8 @@
       "pitfalls": [
         "Forgetting that the side effect of the source operand happens before the destination address is formed."
       ],
-      "verification": "Stack (bottom→top) 5, 7 with X at 7: source 7, X→5's slot, $M\\leftarrow7+5=12$; stack now 12 with X on it ✓."
+      "verification": "Stack (bottom→top) 5, 7 with X at 7: source 7, X→5's slot, $M\\leftarrow7+5=12$; stack now 12 with X on it ✓.",
+      "shortcut": "Try it on 5, 7 with X at the 7. A reads 7, moves X back, adds to the 5 and stores 12 there, with X on it. B and D take the same number twice, C adds the 5 to itself: **A**.\n\n- **Works when:** the stack grows upward and X points to the top word.\n- **Fails when:** it grows downward. Then the pop would be `(X)+`."
     },
     "it-2008-it-39": {
       "approach": "Horizontal microcode: one bit per control signal, plus a next-address field wide enough to address every micro-instruction in the control memory.",

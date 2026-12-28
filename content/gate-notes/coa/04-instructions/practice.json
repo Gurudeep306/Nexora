@@ -900,5 +900,471 @@
    "ex-bit3"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-06-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A little-endian machine with byte-addressable memory stores the 4-byte integer `0x7E40B391` at address 1000. Which byte is at address 1003?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`0x7E`"
+   },
+   {
+    "l": "B",
+    "t": "`0xE7`"
+   },
+   {
+    "l": "C",
+    "t": "`0x40`"
+   },
+   {
+    "l": "D",
+    "t": "`0x91`"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Low byte first: 1000 holds 91, 1001 holds B3, 1002 holds 40, 1003 holds 7E."
+  ],
+  "concept": "In little endian the high byte has the highest address.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "`91` is the low byte and stands at 1000. That would be big endian."
+   },
+   {
+    "answer": "B",
+    "why": "`E7` turns the digits inside a byte. They keep their order."
+   }
+  ],
+  "blocks": [
+   "fig-endian",
+   "ex-end-four"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-06-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Two bytes stand in memory: `0x2C` at the lower address, `0x31` at the higher one. By how much is the unsigned number that a little-endian machine reads **larger** than the one a big-endian machine reads?",
+  "answer": 1275,
+  "solution": [
+   "Little endian: H = `0x31` = 49, L = `0x2C` = 44.",
+   "$255 \\times (49 - 44) = 255 \\times 5 = 1275$.",
+   "Check: `0x312C` = 12588, `0x2C31` = 11313."
+  ],
+  "concept": "Little minus big is 255 times the difference of the bytes.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "That is the difference of the bytes. Their places count 256 and 1."
+   },
+   {
+    "answer": 1280,
+    "why": "That multiplies by 256. The low bytes change as well, so it is 255."
+   }
+  ],
+  "blocks": [
+   "fig-endian",
+   "trick-255"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-06-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Memory is byte addressable, a word has 2 bytes. A program is loaded at 600. Its instructions have 2, 1, 3, 1 and 2 words. At which address does the **5th** instruction begin?",
+  "answer": 614,
+  "solution": [
+   "Words in front of it: $2 + 1 + 3 + 1 = 7$.",
+   "$7 \\times 2 = 14$ bytes, so $600 + 14 = 614$."
+  ],
+  "concept": "Add the words in front, multiply once.",
+  "common_wrong": [
+   {
+    "answer": 618,
+    "why": "That adds the 5th instruction as well: it is where the program ends."
+   },
+   {
+    "answer": 607,
+    "why": "That treats a word as one address."
+   }
+  ],
+  "blocks": [
+   "fig-layout",
+   "ex-shelf"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-06-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Memory is byte addressable, a word has 4 bytes, start address 2048. The instructions have 1, 2, 2, 1 words. An interrupt comes **during** the 3rd instruction and is served when it has ended. Which return address is saved?",
+  "answer": 2068,
+  "solution": [
+   "Three instructions have been fetched: $1 + 2 + 2 = 5$ words.",
+   "$5 \\times 4 = 20$ bytes, so $2048 + 20 = 2068$."
+  ],
+  "concept": "The saved address is where the next instruction begins.",
+  "common_wrong": [
+   {
+    "answer": 2060,
+    "why": "That is where the 3rd instruction itself begins. It would run a second time."
+   },
+   {
+    "answer": 2053,
+    "why": "Five words are 20 bytes in a byte-addressable memory."
+   }
+  ],
+  "blocks": [
+   "fig-layout",
+   "ex-lay-int"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-06-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "R3 = 400 at the start, and the places 400 to 412 all hold 20. A loop runs 12 times: `MOV R2, (R3)` · `ADD R2, #5` · `MOV (R3), R2` · `INC R3`. What is the **sum** of the contents of places 411 and 412 afterwards?",
+  "answer": 45,
+  "solution": [
+   "Round 1 writes 400, round 12 writes 411.",
+   "Place 411 holds 25, place 412 still 20: 45."
+  ],
+  "concept": "Twelve rounds from 400 end at 411.",
+  "common_wrong": [
+   {
+    "answer": 50,
+    "why": "Place 412 is not reached: the 12th round works on 411."
+   },
+   {
+    "answer": 40,
+    "why": "The 12th round does write place 411."
+   }
+  ],
+  "blocks": [
+   "trick-touched",
+   "fig-layout"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-07-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A stack in byte-addressable memory grows toward **lower** addresses. SP points to the top word, words have 4 bytes, SP = 8000. These run: PUSH, PUSH, PUSH, POP, PUSH, POP, PUSH. What is SP?",
+  "answer": 7988,
+  "solution": [
+   "5 pushes and 2 pops: 3 words more.",
+   "$3 \\times 4 = 12$ bytes, downward: $8000 - 12 = 7988$."
+  ],
+  "concept": "SP moves by size times pushes minus pops.",
+  "common_wrong": [
+   {
+    "answer": 8012,
+    "why": "The stack grows toward lower addresses, so SP becomes smaller."
+   },
+   {
+    "answer": 7997,
+    "why": "Each word has 4 bytes."
+   }
+  ],
+  "blocks": [
+   "fig-stack",
+   "ex-pushes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-07-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "On a machine, PUSH X means: `M[SP] ← X`, then `SP ← SP − 1`. Which pair of moves is the matching **POP to R**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`R ← M[SP]`, then `SP ← SP + 1`"
+   },
+   {
+    "l": "B",
+    "t": "`R ← M[SP]`, then `SP ← SP − 1`"
+   },
+   {
+    "l": "C",
+    "t": "`SP ← SP + 1`, then `R ← M[SP]`"
+   },
+   {
+    "l": "D",
+    "t": "`SP ← SP − 1`, then `R ← M[SP]`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Push writes first and then moves down, so SP points to the first **free** place.",
+   "Pop must first move back up, then read: `SP ← SP + 1`, then `R ← M[SP]`."
+  ],
+  "concept": "Pop is push backwards, each move turned round.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "It reads the free place, where there is no word of the stack."
+   },
+   {
+    "answer": "B",
+    "why": "It reads the free place and moves on, away from the stack."
+   }
+  ],
+  "blocks": [
+   "trick-pair",
+   "ex-free"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-07-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Memory is byte addressable. CALL has 3 bytes. A CALL pushes only PC. The main program calls routine A with a CALL at address 1500. A begins at 2000 and calls B with a CALL at 2040. B begins at 2600 and calls C with a CALL at 2610. **While C runs**, which address is the **second** one from the top of the stack?",
+  "answer": 2043,
+  "solution": [
+   "Pushed in this order: 1503, 2043, 2613.",
+   "On top lies 2613, the way back into B. Below it 2043, the way back into A."
+  ],
+  "concept": "Each return address is the one behind its CALL.",
+  "common_wrong": [
+   {
+    "answer": 2040,
+    "why": "That is the CALL itself. It would be carried out again."
+   },
+   {
+    "answer": 2613,
+    "why": "That is the top one, the way back from C to B."
+   }
+  ],
+  "blocks": [
+   "fig-call",
+   "ex-two-calls"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-07-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "PC has 4 bytes, PSW has 2 bytes, both are pushed by every CALL and popped by every RET. The stack grows toward **higher** addresses, SP = 3000 in the main program. After four CALLs and one RET, what is SP?",
+  "answer": 3018,
+  "solution": [
+   "Each CALL moves SP by $4 + 2 = 6$.",
+   "Three calls are still open: $3 \\times 6 = 18$.",
+   "$3000 + 18 = 3018$."
+  ],
+  "concept": "Open calls times the size of what each one pushes.",
+  "common_wrong": [
+   {
+    "answer": 2982,
+    "why": "The stack grows toward higher addresses."
+   },
+   {
+    "answer": 3012,
+    "why": "PSW is pushed as well."
+   }
+  ],
+  "blocks": [
+   "fig-call",
+   "trick-pushed"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-07-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A processor has 6 register windows in a ring. An instruction can name 32 registers: 8 global, 8 in, 8 local and 8 out. The out registers of one window are the in registers of the next. How many registers does the processor have?",
+  "answer": 104,
+  "solution": [
+   "Each window adds 8 local and 8 in registers: $6 \\times 16 = 96$.",
+   "With 8 global ones: 104."
+  ],
+  "concept": "Count every overlap once.",
+  "common_wrong": [
+   {
+    "answer": 152,
+    "why": "That counts the overlap twice: $8 + 6 \\times 24$."
+   },
+   {
+    "answer": 192,
+    "why": "That gives every window global registers of its own."
+   }
+  ],
+  "blocks": [
+   "fig-windows",
+   "ex-win-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-08-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The first name is the destination. `MOV R1, #5` · `MOV R2, #1` · `L: ADD R2, R2` · `DEC R1` · `BNZ L` · `SUB R2, #3`. What is in R2 at the end?",
+  "answer": 29,
+  "solution": [
+   "`ADD R2, R2` doubles R2.",
+   "R1 counts 5 rounds: 2, 4, 8, 16, 32.",
+   "$32 - 3 = 29$."
+  ],
+  "concept": "Write one row for each round.",
+  "common_wrong": [
+   {
+    "answer": 13,
+    "why": "That counts four rounds. DEC and BNZ stand after the ADD, so R1 = 1 still gives a fifth."
+   },
+   {
+    "answer": 61,
+    "why": "That counts six rounds."
+   }
+  ],
+  "blocks": [
+   "fig-trace",
+   "ex-round"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-08-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "All data are in memory, one word each. M[700] = 8. `MOV R1, (700)` · `MOV R2, #100` · `MOV R3, #200` · `L: MOV R4, (R2)` · `MOV (R3), R4` · `INC R2` · `INC R3` · `DEC R1` · `BNZ L` · `MOV (701), R3`. How many memory references for **data** are made?",
+  "answer": 18,
+  "solution": [
+   "Before the loop: 1 read of 700. The `#` lines have no data trip.",
+   "Each of 8 rounds: 1 read, 1 write, so 16.",
+   "After the loop: 1 write of 701.",
+   "$1 + 16 + 1 = 18$."
+  ],
+  "concept": "Outside plus rounds times (reads plus writes).",
+  "common_wrong": [
+   {
+    "answer": 20,
+    "why": "`#100` and `#200` stand in the instructions. They cost no data trip."
+   },
+   {
+    "answer": 16,
+    "why": "The two trips outside the loop are missing."
+   }
+  ],
+  "blocks": [
+   "fig-trace",
+   "trick-three"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-08-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`MOV C, #0` · `L: CMP A, #0` · `JZ END` · `INC C` · `SHR A` · `JMP L` · `END: HALT`. A holds 200 at the start. What is in C at the end?",
+  "answer": 8,
+  "solution": [
+   "C grows in **every** round, whatever falls out.",
+   "200 = `1100 1000`, so A becomes 0 after 8 shifts.",
+   "C = 8, the number of binary digits of A."
+  ],
+  "concept": "Look at where the counter stands: inside a condition or not.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "That is the number of ones. Here INC is not skipped for a 0."
+   },
+   {
+    "answer": 7,
+    "why": "$200 \\ge 128 = 2^7$, so 200 has 8 binary digits."
+   }
+  ],
+  "blocks": [
+   "fig-bits",
+   "trick-small"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-08-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "All numbers are unsigned, and the first name is the destination. `MOV R3, #0` · `L: CMP R1, R2` · `JC END` · `SUB R1, R2` · `INC R3` · `JMP L` · `END: HALT`. `CMP x, y` sets the carry if x < y. R1 = n and R2 = d with d > 0. What do R3 and R1 hold at the end?",
+  "options": [
+   {
+    "l": "A",
+    "t": "R3 = n × d, R1 = 0"
+   },
+   {
+    "l": "B",
+    "t": "R3 = the remainder of n / d, R1 = the quotient"
+   },
+   {
+    "l": "C",
+    "t": "R3 = the quotient of n / d, R1 = 0"
+   },
+   {
+    "l": "D",
+    "t": "R3 = the quotient of n / d, R1 = the remainder"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "As long as R1 is not smaller than d, d is taken away and R3 counts it.",
+   "Try n = 7, d = 3: R1 goes 7, 4, 1, and R3 = 2.",
+   "7 / 3 = 2, remainder 1: quotient in R3, remainder in R1."
+  ],
+  "concept": "Taking away and counting is division.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Nothing is added up here. For 7 and 3, R3 is 2 and not 21."
+   },
+   {
+    "answer": "C",
+    "why": "The loop ends as soon as R1 < d. For 7 and 3 it ends with R1 = 1."
+   }
+  ],
+  "blocks": [
+   "trick-small",
+   "ex-times"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-08-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "R1 = 25 and R2 = 14. The first name is the destination. After `XOR R1, R2` and `XOR R2, R1`, what is in **R1**, as a decimal number?",
+  "answer": 23,
+  "solution": [
+   "25 = `11001`, 14 = `01110`.",
+   "R1 = `10111` = 23.",
+   "The second line changes only R2, which becomes 25."
+  ],
+  "concept": "Between the steps, one register holds the mixture.",
+  "common_wrong": [
+   {
+    "answer": 14,
+    "why": "R1 becomes 14 only after the third XOR."
+   },
+   {
+    "answer": 39,
+    "why": "XOR is not a sum: there is no carry."
+   }
+  ],
+  "blocks": [
+   "fig-swap",
+   "ex-mix"
+  ],
+  "source": "nexora"
  }
 ]

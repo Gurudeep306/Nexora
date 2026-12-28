@@ -3049,7 +3049,8 @@
       "pitfalls": [
         "Confusing the loop counter C (always 8 iterations) with the result in B."
       ],
-      "verification": "Example: $A_0=00000101_2$ — carries in order are 1,0,1,0,0,0,0,0, so $B=2$, the number of ones."
+      "verification": "Example: $A_0=00000101_2$ — carries in order are 1,0,1,0,0,0,0,0, so $B=2$, the number of ones.",
+      "shortcut": "Each RRC lets one bit of A into the carry, and `JC` counts it if it is 1. Eight rounds, eight bits: the number of ones in $A_0$, **B**. Test: $A_0 = 3$ gives 2.\n\n- **Works when:** the loop runs exactly 8 times for 8 bits.\n- **Fails when:** it ran 9 times. Then the carry from the start would be counted too."
     },
     "cse-2003-cs-49": {
       "approach": "A and the carry flag form a 9-bit ring. Eight `RRC`s rotate the ring by 8 positions; a ninth `RRC` completes the full cycle and restores A (and the carry).",
@@ -3107,7 +3108,8 @@
       "pitfalls": [
         "Thinking 8 rotations of an 8-bit register restore it — the carry makes the ring 9 bits long."
       ],
-      "verification": "Check with $A_0=10000000_2$, $c_0=0$: after 8 RRCs $A=00000000$, $CY=1$; one more RRC gives $A=10000000=A_0$."
+      "verification": "Check with $A_0=10000000_2$, $c_0=0$: after 8 RRCs $A=00000000$, $CY=1$; one more RRC gives $A=10000000=A_0$.",
+      "shortcut": "A and carry form a ring of 9 bits, and it was turned 8 times. One more `RRC` completes it: **A**. A turn to the left would leave 7.\n\n- **Works when:** CMP and SUB do not change the carry, as the question has it.\n- **Fails when:** A alone were the ring, without the carry. Then 8 turns would be enough, and NOP right."
     },
     "cse-2003-cs-50": {
       "approach": "The DFA accepts exactly the strings containing $001$. With $b_1=b_4=b_7=1$, find where $001$ can occur and count by inclusion–exclusion.",

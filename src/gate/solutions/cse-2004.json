@@ -4426,7 +4426,8 @@
       "pitfalls": [
         "Treating the memory as word addressable."
       ],
-      "verification": "Total program size 7 words = 28 bytes; 1000 + 28 = 1028."
+      "verification": "Total program size 7 words = 28 bytes; 1000 + 28 = 1028.",
+      "shortcut": "$2 + 1 + 1 + 2 + 1 = 7$ words of 4 bytes: $1000 + 28 = 1028$, option **D**. HALT has been fetched, so it counts.\n\n- **Works when:** memory is byte addressable and sizes are in words.\n- **Fails when:** memory is word addressable. Then it is 1007, option A."
     },
     "cse-2004-cs-64": {
       "approach": "Total = fetch/decode cycles (2 per word) + execution cycles (3 per memory transfer, 1 for a register ADD).",

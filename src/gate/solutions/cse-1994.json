@@ -2965,7 +2965,8 @@
       "pitfalls": [
         "Mixing up source and destination: here the second operand $R_j$ is the destination."
       ],
-      "verification": "Checked with $a=1010_2, b=0110_2$: after the three steps $R_1=0110$, $R_2=1010$."
+      "verification": "Checked with $a=1010_2, b=0110_2$: after the three steps $R_1=0110$, $R_2=1010$.",
+      "shortcut": "Here the **second** register is written. Three XORs, the target alternating: `XOR R1, R2`, `XOR R2, R1`, `XOR R1, R2`.\n\n- **Works when:** the two registers are different.\n- **Fails when:** both operands are the same register: it becomes 0."
     },
     "cse-1994-b-35-b": {
       "approach": "Concept tested: **finding a test vector for a stuck-at fault**. A test must **activate** the fault (drive line $p$ to the opposite of its stuck value in the good circuit) and **propagate** it (set the side input of every gate between $p$ and the output to its non-controlling value), so that the good and faulty outputs differ.",

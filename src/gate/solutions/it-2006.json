@@ -2440,7 +2440,8 @@
       "pitfalls": [
         "Using $M[1000] = 18$ in LOAD and forgetting the index register."
       ],
-      "verification": "Final state: $R_s=1$, $R_d=1001$, $M[1001]=20$; $M[1000]=18$, $M[1020]=16$ unchanged."
+      "verification": "Final state: $R_s=1$, $R_d=1001$, $M[1001]=20$; $M[1000]=18$, $M[1020]=16$ unchanged.",
+      "shortcut": "Follow only the address: Rs = 1, so Rd = M[1001] = 1. Then Rd = 1001, and `0(Rd)` is place 1001. It gets 20: **C**.\n\n- **Works when:** each line feeds the next one.\n- **Fails when:** the values in memory differ. With M[1001] = 20 the target would be 1020."
     },
     "it-2006-cs-41": {
       "approach": "The counter must hold the largest possible count of 1s, and the shifts must bring every bit that can be 1 into the MSB position. An even number has LSB 0, so at most 31 ones and only 31 bits need checking.",

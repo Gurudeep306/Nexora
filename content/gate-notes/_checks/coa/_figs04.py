@@ -77,7 +77,7 @@ fig("sort", "formats/sort", "Promise or construction?", {"program": PROGRAM, "ca
     {"name": "Which bits mean ADD", "built": {"swap": ["ADD", "SUB"]}}, {"name": "Stages of the pipeline", "built": {"ns": 0.4}}]}, "A wrong card is tried on the two machines.", wide=True)
 fig("ex-clock", "formats/promise", "The same program on a faster clock", {"program": PROGRAM, "changes": [CHANGES["clock"]]})
 fig("ex-new", "formats/promise", "A new program on an older machine", {"program": PROGRAM, "changes": [CHANGES["less"]]})
-fig("risc", "formats/risc", "One big instruction, or four small ones", {"uses": 3, "most": 5}, "Press + and compare the two rows of trips.", wide=True)
+fig("risc", "formats/risc", "One big instruction, or four small ones", {"uses": 3, "most": 5}, "Press + and compare the two rows of trips.", wide=True, rest="last")
 fig("ex-risc-1", "formats/risc", "One result", {"uses": 1, "most": 2})
 fig("ex-risc-4", "formats/risc", "Four results from the same two numbers", {"uses": 4, "most": 4})
 VALUES = {"X": 6, "Y": 4, "W": 3, "V": 2, "Z": 0}
@@ -112,14 +112,14 @@ def number(label, what, value, lo, hi, step=1):
 
 
 fig("split", "formats/split", "32 bits, shared out", {"width": 32, "sets": {"ops": number("Instructions", "instructions", 45, 1, 300), "regs": number("Registers", "registers", 64, 2, 128)},
-    "fields": [field("op", "opcode", of="ops"), field("rd", "register", of="regs"), field("rs", "register", of="regs"), field("imm", "constant", rest="unsigned")]}, "Go from 64 registers to 65, and watch the constant.", wide=True)
+    "fields": [field("op", "opcode", of="ops"), field("rd", "register", of="regs"), field("rs", "register", of="regs"), field("imm", "constant", rest="unsigned")]}, "Go from 64 registers to 65, and watch the constant.", wide=True, rest="last")
 fig("ex-ops", "formats/split", "What is left for the opcode", {"width": 24, "sets": {"regs": number("Registers", "registers", 32, 8, 64)},
     "fields": [field("rd", "reg", of="regs"), field("rs", "reg", of="regs"), field("rt", "reg", of="regs"), field("op", "opcode", rest="codes")]}, rest="last")
 fig("ex-signed", "formats/split", "A signed constant", {"width": 16, "sets": {"ops": number("Instructions", "instructions", 20, 2, 32), "regs": number("Registers", "registers", 8, 2, 16)},
     "fields": [field("op", "opcode", of="ops"), field("rd", "reg", of="regs"), field("imm", "constant", rest="signed")]}, rest="last")
 fig("ex-spare", "formats/split", "A format with unused bits", {"width": 32, "sets": {"ops": number("Operations of this type", "operations", 60, 2, 128), "regs": number("Registers", "registers", 40, 2, 64)},
     "fields": [field("t", "type", bits=1), field("op", "op", of="ops"), field("rd", "reg", of="regs"), field("rs", "reg", of="regs"), field("rt", "reg", of="regs"), field("no", "unused", rest="spare")]}, rest="last")
-fig("packed", "formats/packed", "34 bits do not end at an address", {"bits": 34, "count": 100, "unit": 8}, "Try 32 and 33 bits, then let each one begin at a word.", wide=True)
+fig("packed", "formats/packed", "34 bits do not end at an address", {"bits": 34, "count": 100, "unit": 8}, "Try 32 and 33 bits, then let each one begin at a word.", wide=True, rest="last")
 fig("ex-packed-20", "formats/packed", "20 bits in whole bytes", {"bits": 20, "count": 50, "unit": 8})
 fig("ex-packed-word", "formats/packed", "36 bits in whole words", {"bits": 36, "count": 200, "unit": 32})
 fig("addresses", "formats/statement", "One sum on four machines", {"tries": ["Z = (X + Y) * W", "Z = X - Y", "Z = (X + Y) * (W - V)"], "machines": ["3", "2", "1", "0"], "values": VALUES}, "Change the machine and watch where the operands wait.", wide=True)
@@ -146,11 +146,11 @@ def kind(name, *fields, used=None, lo=0, hi=None):
 
 
 REG = ("reg", 4)
-fig("grow", "formats/grow", "Free codes open for the next kind", {"width": 16, "kinds": [kind("3 registers", REG, REG, REG, used=14, lo=1, hi=15), kind("2 registers", REG, REG, used=12, lo=1, hi=16), kind("1 register", REG)]}, "Take one code away from the first kind. How many does the last kind win?", wide=True)
+fig("grow", "formats/grow", "Free codes open for the next kind", {"width": 16, "kinds": [kind("3 registers", REG, REG, REG, used=14, lo=1, hi=15), kind("2 registers", REG, REG, used=12, lo=1, hi=16), kind("1 register", REG)]}, "Take one code away from the first kind. How many does the last kind win?", wide=True, rest="last")
 fig("ex-grow-two", "formats/grow", "Two kinds in 12 bits", {"width": 12, "kinds": [kind("2 regs", ("reg", 4), ("reg", 4), used=10, lo=1, hi=15), kind("1 reg", ("reg", 4))]})
 fig("ex-grow-mixed", "formats/grow", "Two kinds with the same operand bits", {"width": 16, "kinds": [kind("3 int", REG, REG, REG, used=5, hi=8), kind("2 float", ("float", 6), ("float", 6), used=6, hi=11), kind("1 float", ("float", 6))]})
 fig("ex-grow-imm", "formats/grow", "A register with a constant", {"width": 16, "kinds": [kind("2 regs", ("reg", 5), ("reg", 5), used=50, hi=60), kind("reg + 3 bits", ("reg", 5), ("num", 3))]})
-fig("compared", "formats/compared", "One length, or opcodes that grow", {"kinds": [kind("3 registers", REG, REG, REG, used=12, lo=1, hi=30), kind("2 registers", REG, REG, used=40, lo=1, hi=60), kind("no operand", used=30, lo=1, hi=60)]}, "Change how many there are of each kind.", wide=True)
+fig("compared", "formats/compared", "One length, or opcodes that grow", {"kinds": [kind("3 registers", REG, REG, REG, used=12, lo=1, hi=30), kind("2 registers", REG, REG, used=40, lo=1, hi=60), kind("no operand", used=30, lo=1, hi=60)]}, "Change how many there are of each kind.", wide=True, rest="last")
 fig("ex-compared-small", "formats/compared", "Few big ones, many small ones", {"kinds": [kind("2 addresses", ("a", 6), ("a", 6), used=3, lo=1, hi=8), kind("1 address", ("a", 6), used=60, lo=1, hi=64)]})
 fig("ex-compared-even", "formats/compared", "All kinds take the same room", {"kinds": [kind("3 registers", ("r", 5), ("r", 5), ("r", 5), used=40, lo=1, hi=64), kind("reg + 10 bits", ("r", 5), ("n", 10), used=24, lo=1, hi=64)]})
 # ================================================================ 4 where is the operand?

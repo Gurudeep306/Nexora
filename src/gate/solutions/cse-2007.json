@@ -4950,7 +4950,8 @@
         "Including instruction fetches — the question asks only about accessing data.",
         "Running the loop 11 times: `BNZ` falls through when $R1$ becomes 0."
       ],
-      "verification": "The loop updates $M[2000]$ to $M[2009]$ (10 locations), each read once and written once: $20$, plus the load of $M[3000]$."
+      "verification": "The loop updates $M[2000]$ to $M[2009]$ (10 locations), each read once and written once: $20$, plus the load of $M[3000]$.",
+      "shortcut": "One read before the loop. In each of 10 rounds `MOV R2, (R3)` reads and `MOV (R3), R2` writes: $1 + 10 \\times 2 = 21$, option **D**.\n\n- **Works when:** only data are counted.\n- **Fails when:** fetches count as well. Then add the words of every instruction that runs."
     },
     "cse-2007-cs-72": {
       "approach": "Trace which locations the loop touches: $R3$ starts at 2000 and increases by 1 per iteration for exactly 10 iterations, so it modifies 2000 to 2009 only.",
@@ -5004,7 +5005,8 @@
       "pitfalls": [
         "Assuming 11 iterations because 11 locations (2000–2010) are initialised."
       ],
-      "verification": "Table of updates: $M[2000+k]=100+(10-k)$ for $k=0..9$; $2010$ would need $k=10$, which never runs."
+      "verification": "Table of updates: $M[2000+k]=100+(10-k)$ for $k=0..9$; $2010$ would need $k=10$, which never runs.",
+      "shortcut": "The loop runs 10 times and writes 2000 to 2009. The place 2010 is not touched: **100**, option A.\n\n- **Works when:** R3 is used first and then increased, as here.\n- **Fails when:** INC stands before the store. Then 2001 to 2010 would be written."
     },
     "cse-2007-cs-73": {
       "approach": "With byte addressing and 4-byte words, each word of instruction occupies 4 addresses. Lay out the program from 1000; an interrupt is serviced after the current instruction completes, so the saved PC is the address of the instruction after `INC R3`.",

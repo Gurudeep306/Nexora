@@ -73,18 +73,18 @@ Each mode is a trail with arrows. It ends at the operand. The last place **in me
 :::machine{#fig-trail spec="coa-04-trail" depth="quick"}
 :::
 
-| Mode | Written | Effective address | Trips |
-|---|---|---|---|
-| Immediate | `#500` | none | 0 |
-| Register | `R3` | none | 0 |
-| Direct (absolute) | `500` | 500 | 1 |
-| Indirect | `@500` | content of 500 | 2 |
-| Register indirect | `(R2)` | R2 | 1 |
-| Displacement | `20(R2)` | R2 + 20 | 1 |
-| Base + index | `(R1+R2)` | R1 + R2 | 1 |
-| PC-relative | `20(PC)` | PC + 20 | 1 |
-| Auto-increment | `(R2)+` | R2, then R2 grows | 1 |
-| Auto-decrement | `-(R2)` | R2 shrinks, then R2 | 1 |
+| Mode | Effective address | Trips |
+|---|---|---|
+| Immediate `#500` | none | 0 |
+| Register `R3` | none | 0 |
+| Direct (absolute) `500` | 500 | 1 |
+| Indirect `@500` | content of 500 | 2 |
+| Register indirect `(R2)` | R2 | 1 |
+| Displacement `20(R2)` | R2 + 20 | 1 |
+| Base + index `(R1+R2)` | R1 + R2 | 1 |
+| PC-relative `20(PC)` | PC + 20 | 1 |
+| Auto-increment `(R2)+` | R2, then it grows | 1 |
+| Auto-decrement `-(R2)` | R2 after it shrinks | 1 |
 
 **Rule:** with a constant $c$ and a register $R$
 
@@ -203,14 +203,14 @@ Operand at **301**, PC = **302**. A constant behind the instruction is read and 
 :::machine{#fig-data spec="coa-04-data" depth="quick"}
 :::
 
-| In C | Fixed | Changes | Mode |
-|---|---|---|---|
-| `5` | the value | nothing | immediate |
-| `x` (global) | the address | nothing | direct |
-| `*p` | where p stands | the address in p | indirect |
-| `a[i]` | start, size | `i` | base + index |
-| `s.grade` | distance in the struct | where s begins | displacement |
-| `*q++` | the step | the pointer | auto-increment |
+| In C | What changes | Mode |
+|---|---|---|
+| `5` | nothing, it is the value | immediate |
+| `x` (global) | nothing, one place | direct |
+| `*p` | the address in p | indirect |
+| `a[i]` | `i` | base + index |
+| `s.grade` | where s begins | displacement |
+| `*q++` | the pointer, by one item | auto-increment |
 
 **Rule:** the array begins at $B$, each item has $s$ bytes. Then `a[i]` stands at
 

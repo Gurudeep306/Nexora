@@ -3993,7 +3993,8 @@
       "pitfalls": [
         "Assuming the loop runs 11 times or that R3 is used before being incremented on the last pass."
       ],
-      "verification": "Stores happen at R3 = 3000 + k for k = 0..9 only; 3010 is untouched."
+      "verification": "Stores happen at R3 = 3000 + k for k = 0..9 only; 3010 is untouched.",
+      "shortcut": "10 rounds, first address 3000, last address 3009. Place 3010 is not written: **50**.\n\n- **Works when:** INC comes after the store and moves by 1, as here.\n- **Fails when:** R3 grows before it is used. Then 3010 would be the last place written."
     }
   }
 }

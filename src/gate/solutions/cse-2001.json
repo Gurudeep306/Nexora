@@ -557,7 +557,8 @@
       "pitfalls": [
         "A \"stack pointer register\" is a convenience, not a requirement; a stack is just memory plus any pointer."
       ],
-      "verification": "MIPS uses `jal` (return address in register `ra`) and a GPR by convention as stack pointer, supporting nested calls and interrupts."
+      "verification": "MIPS uses `jal` (return address in register `ra`) and a GPR by convention as stack pointer, supporting nested calls and interrupts.",
+      "shortcut": "A stack needs an area of memory and an address. Any register or a place in memory can hold it. So nothing is lost: **D**.\n\n- **Works when:** the machine can load, store and jump to an address in a register.\n- **Fails when:** it could not jump to an address that was calculated. Then a return would be hard."
     },
     "cse-2001-a-11": {
       "approach": "Concept tested: **minimal SOP with many don't-cares**, on a map whose rows are $yz$ and columns $wx$. There is no essential PI, so compare covers by cost.",

@@ -1,0 +1,192 @@
+[
+  {
+    "id": "result-trips",
+    "name": "Data trips on a load-store machine",
+    "tex": "\\text{data trips} = 2 + n",
+    "when": "n results from the same two numbers in memory, enough registers",
+    "wrong": "3n: that is the machine that works on memory directly",
+    "lesson": "what-an-isa-is",
+    "derive": "fig-risc",
+    "example": "ex-cups"
+  },
+  {
+    "id": "field-width",
+    "name": "Width of a field",
+    "tex": "b = \\lceil \\log_2 n \\rceil",
+    "when": "n different things must be told apart; round up each field on its own",
+    "wrong": "rounding only the sum of all fields",
+    "lesson": "instruction-formats",
+    "derive": "fig-split",
+    "example": "ex-fields"
+  },
+  {
+    "id": "constant-range",
+    "name": "Range of a constant",
+    "tex": "0 \\ldots 2^k - 1 \\quad\\text{or}\\quad -2^{k-1} \\ldots 2^{k-1} - 1",
+    "when": "k bits, unsigned or in two's complement",
+    "wrong": "2^k as the largest value",
+    "lesson": "instruction-formats",
+    "derive": "fig-split",
+    "example": "ex-fields"
+  },
+  {
+    "id": "program-size",
+    "name": "Memory for a program",
+    "tex": "N \\cdot \\lceil b / 8 \\rceil \\text{ bytes}",
+    "when": "N instructions of b bits, each begins at a byte",
+    "wrong": "N b / 8: multiplied before rounding",
+    "lesson": "instruction-formats",
+    "derive": "fig-packed",
+    "example": "ex-text"
+  },
+  {
+    "id": "stack-code",
+    "name": "Instructions on a no-address machine",
+    "tex": "v + p + 1",
+    "when": "v variables, p operators, one result",
+    "wrong": "giving the operators an address",
+    "lesson": "instruction-formats",
+    "derive": "fig-addresses",
+    "example": "ex-stackcount"
+  },
+  {
+    "id": "expanding-opcode",
+    "name": "Codes that open",
+    "tex": "\\text{open} = \\text{free above} \\times 2^{\\text{bits given back}}",
+    "when": "kinds sorted by operand bits, the most first",
+    "wrong": "multiplying before the used codes are taken away",
+    "lesson": "expanding-opcodes",
+    "derive": "fig-grow",
+    "example": "ex-tree"
+  },
+  {
+    "id": "effective-address",
+    "name": "Effective address with a constant",
+    "tex": "\\text{EA} = R + c",
+    "when": "R is a register, or PC, which already points to the next instruction",
+    "wrong": "counting the addition as a trip to memory",
+    "lesson": "addressing-modes",
+    "derive": "fig-trail",
+    "example": "ex-same"
+  },
+  {
+    "id": "array-item",
+    "name": "Address of an array item",
+    "tex": "\\text{EA} = B + i \\cdot s",
+    "when": "the array begins at B, items of s bytes, the first one is a[0]",
+    "wrong": "B + i: the size of an item is missing",
+    "lesson": "addressing-modes",
+    "derive": "fig-data",
+    "example": "ex-field"
+  },
+  {
+    "id": "moved-program",
+    "name": "PC-relative after a move",
+    "tex": "(\\text{PC} + d) + \\text{offset} = \\text{EA} + d",
+    "when": "instruction and data move together by d",
+    "wrong": "using it for a target that stays where it is",
+    "lesson": "addressing-modes",
+    "derive": "fig-slide",
+    "example": "ex-shift"
+  },
+  {
+    "id": "branch-offset",
+    "name": "Offset of a branch",
+    "tex": "\\text{offset} = \\text{target} - (\\text{branch} + \\text{length})",
+    "when": "relative to the next instruction; divide by the length if it counts instructions",
+    "wrong": "target minus branch: one instruction off",
+    "lesson": "branches-and-offsets",
+    "derive": "fig-branch",
+    "example": "ex-loop5"
+  },
+  {
+    "id": "bit-mask",
+    "name": "Test one bit",
+    "tex": "\\text{temp} = \\text{reg AND } 2^p",
+    "when": "bits are counted from 0 at the right; ask whether temp is zero",
+    "wrong": "expecting temp to be 1",
+    "lesson": "branches-and-offsets",
+    "derive": "fig-mask",
+    "example": "ex-bit3"
+  },
+  {
+    "id": "byte-order",
+    "name": "Two bytes in both orders",
+    "tex": "\\text{little} - \\text{big} = 255\\,(H - L)",
+    "when": "a number of exactly two bytes; H and L as the little-endian machine reads them",
+    "wrong": "256 (H - L): the low bytes change as well",
+    "lesson": "bytes-and-words",
+    "derive": "fig-endian",
+    "example": "ex-end-swap"
+  },
+  {
+    "id": "instruction-address",
+    "name": "Address of an instruction",
+    "tex": "A_k = \\text{start} + s \\cdot (w_1 + \\dots + w_{k-1})",
+    "when": "sizes in words of s addresses; s = 1 if memory is word addressable",
+    "wrong": "adding the words of instruction k as well",
+    "lesson": "bytes-and-words",
+    "derive": "fig-layout",
+    "example": "ex-shelf"
+  },
+  {
+    "id": "stack-pointer",
+    "name": "Where SP moves",
+    "tex": "s \\cdot (a - b)",
+    "when": "a pushes, b pops of words of s addresses, in the direction of growth",
+    "wrong": "forgetting the size of a word",
+    "lesson": "stack-and-calls",
+    "derive": "fig-stack",
+    "example": "ex-pushes"
+  },
+  {
+    "id": "call-stack",
+    "name": "SP after a CALL",
+    "tex": "\\text{size of PC} + \\text{size of PSW}",
+    "when": "PSW counts only if the CALL pushes it",
+    "wrong": "adding the length of the CALL",
+    "lesson": "stack-and-calls",
+    "derive": "fig-call",
+    "example": "ex-call-one"
+  },
+  {
+    "id": "register-windows",
+    "name": "Registers with windows",
+    "tex": "G + W\\,(L + I)",
+    "when": "W windows in a ring, the out registers of one are the in registers of the next",
+    "wrong": "counting in and out for each window",
+    "lesson": "stack-and-calls",
+    "derive": "fig-windows",
+    "example": "ex-seen"
+  },
+  {
+    "id": "loop-trips",
+    "name": "Data trips of a loop",
+    "tex": "k + n\\,(r + w)",
+    "when": "n rounds with r reads and w writes of data, k trips outside",
+    "wrong": "counting constants marked # as trips",
+    "lesson": "trace-a-program",
+    "derive": "fig-trace",
+    "example": "ex-loop-mem"
+  },
+  {
+    "id": "rotate-ring",
+    "name": "Rotate through carry",
+    "tex": "b + 1 \\text{ turns} = \\text{as before}",
+    "when": "a register of b bits, the carry is part of the ring",
+    "wrong": "b turns: that is a rotation without the carry",
+    "lesson": "trace-a-program",
+    "derive": "fig-bits",
+    "example": "ex-ring"
+  },
+  {
+    "id": "xor-swap",
+    "name": "XOR undoes itself",
+    "tex": "(a \\oplus b) \\oplus b = a",
+    "when": "swap: three XORs, the target changing each time, two different registers",
+    "wrong": "both names mean the same register: it becomes 0",
+    "lesson": "trace-a-program",
+    "derive": "fig-swap",
+    "example": "ex-mix"
+  }
+]

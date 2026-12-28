@@ -3668,7 +3668,8 @@
       "pitfalls": [
         "The PC value 5FA0 is a distractor — it changes what is stored, not where SP ends."
       ],
-      "verification": "Two registers × 2 bytes = 4 bytes; $016E_{16} + 4 = 0172_{16}$."
+      "verification": "Two registers × 2 bytes = 4 bytes; $016E_{16} + 4 = 0172_{16}$.",
+      "shortcut": "PC and PSW are pushed, 2 bytes each, and the stack grows upward: $016E + 4 = 0172$, option **D**.\n\n- **Works when:** SP points to the top element, so it moves by exactly what is pushed.\n- **Fails when:** the stack grows downward. Then 016A, option A."
     },
     "cse-2015-2-cs-43": {
       "approach": "Recall the definitions: inspection is a formal review that checks the code against a checklist (including coding standards) before testing; a walkthrough is an informal peer review led by the author.",

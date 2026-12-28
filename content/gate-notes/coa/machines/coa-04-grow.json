@@ -4,6 +4,7 @@
  "title": "Free codes open for the next kind",
  "hint": "Take one code away from the first kind. How many does the last kind win?",
  "wide": true,
+ "rest": "last",
  "data": {
   "width": 16,
   "kinds": [
