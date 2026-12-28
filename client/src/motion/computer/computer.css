@@ -231,6 +231,9 @@
 .cu-desk .cu-stage[data-layer='memory'] { fill: #17362b; }
 .cu-desk .cu-stage[data-layer='io'] { fill: #3d2331; }
 .cu-desk .cu-stage:is([data-tone='bad'], [data-tone='gone']) { fill: none; }
+/* the reader's own ink for formulas is that of the page, dark in light mode */
+.cu-desk { --text: #f3f6f7; }
+:root[data-ui='ink'] .cu-desk .nt-tex .katex { color: inherit; }
 .cu-desk .cu-now { fill: rgb(255 255 255 / 0.05); }
 /* a picture of a board has its own ground: only a thin rim of the desk is left round it */
 .cu-desk:has(.cu-shot) { padding: 12px; }

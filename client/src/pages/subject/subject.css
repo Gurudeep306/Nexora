@@ -85,6 +85,25 @@
    Two solid cards (the kit's pm-card); one column on phones and tablets. */
 :root[data-ui='ink'] .sj-hero { margin-block-end: var(--s6); }
 :root[data-ui='ink'] .sj-figure { margin-block-end: var(--s6); padding: var(--card-pad); }
+/* A figure measures its own container, so in the grid of its shell it needs a width of its own. */
+:root[data-ui='ink'] .sj-figure .fig { inline-size: 100%; max-inline-size: none; margin: 0; }
+/* The extra part of a course (BeyondGallery.tsx): pictures of real hardware, each a way into its chapter. */
+:root[data-ui='ink'] .sj-beyond { margin-block: var(--s6); container-type: inline-size; }
+:root[data-ui='ink'] .sj-beyond-h { margin: 0; font: var(--w-title) var(--t-h3) / var(--lh-h3) var(--font-read); color: var(--text); text-wrap: balance; }
+:root[data-ui='ink'] .sj-beyond-line { margin: var(--s1) 0 var(--s4); max-inline-size: 72ch; font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); color: var(--text-2); }
+:root[data-ui='ink'] .sj-beyond-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+@container (min-width: 460px) { :root[data-ui='ink'] .sj-beyond-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } :root[data-ui='ink'] .sj-shot-film { grid-column: 1 / -1; } }
+@container (min-width: 760px) { :root[data-ui='ink'] .sj-beyond-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+:root[data-ui='ink'] .sj-shot { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--r-md); background: var(--surface-1); box-shadow: var(--shadow-1); color: var(--text); text-decoration: none; transition: box-shadow 160ms; }
+:root[data-ui='ink'] .sj-shot:hover { box-shadow: var(--shadow-2); }
+:root[data-ui='ink'] .sj-shot:focus-visible { outline: var(--focus-w, 2px) solid var(--link); outline-offset: 2px; }
+:root[data-ui='ink'] .sj-shot img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+:root[data-ui='ink'] .sj-shot-film img { aspect-ratio: 16 / 9; }
+@container (min-width: 460px) { :root[data-ui='ink'] .sj-shot-film img { aspect-ratio: 3 / 1; } }
+:root[data-ui='ink'] .sj-shot-words { display: grid; gap: 2px; padding: 14px 16px 16px; }
+:root[data-ui='ink'] .sj-shot-title { font: var(--w-title) var(--t-h4) / var(--lh-h4) var(--font-ui); }
+:root[data-ui='ink'] .sj-shot-line { font: var(--w-regular) var(--t-sm) / var(--lh-sm) var(--font-ui); color: var(--text-2); }
+:root[data-ui='ink'] .sj-shot-n { margin-block-start: 6px; font: var(--w-regular) var(--t-cap) / 1.4 var(--font-ui); color: var(--text-3); }
 :root[data-ui='ink'] .sj-rail { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
 /* The rail sits beside the chapters only from 1360px (beside the sidebar the chapters need their 760px). Narrower,
    the template would put it above everything: there it is drawn again under the progress card (.sj-rail-inline). */
