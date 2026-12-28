@@ -259,7 +259,7 @@ At most $4 + 5 + 2 = 11$, if all these signals are different.
 ## Mistakes that cost marks
 
 :::trap{#trap-all title="On for all needs no instruction" depth="quick"}
-If a signal is on in step 3 of **every** instruction, the term is $T_3$. $T_3 \cdot (I_1 + I_2 + I_3)$ is not wrong, but no option will show it.
+If a signal is on in step 3 of **every** instruction, the term is just $T_3$. Adding $(I_1 + I_2 + I_3)$ behind it is not wrong, but no option will show it.
 :::
 
 :::trap{#trap-column title="Go down the column" depth="quick"}

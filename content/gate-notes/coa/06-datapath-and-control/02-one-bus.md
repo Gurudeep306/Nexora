@@ -183,7 +183,7 @@ Cycle 3 brings `R1 ← MDR`: **3 cycles.** Whoever does one thing after the othe
 
 The fetch is always first. On N16 a whole instruction then takes this many steps:
 
-| Instruction | Fetch | Execution | Together |
+| Instruction | Fetch | Rest | All |
 |---|---|---|---|
 | `ADD` | 3 | 3 | 6 |
 | `LOAD`, `STORE` | 3 | 5 | 8 |

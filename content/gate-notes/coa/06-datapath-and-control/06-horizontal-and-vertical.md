@@ -244,7 +244,7 @@ Which group is safe in every step: (a) `PCout, MDRout, Zout`, (b) `Add, Sub, And
 :::
 
 :::answer
-**(a) and (b).** In the figure above, compare the words: groups cost no cycle, one single code costs many.
+**(a) and (b).** The figure uses (c) as a group: the first step alone then takes three words.
 :::
 
 :::machine{#fig-ex-clash spec="coa-06-ex-clash" depth="quick"}
