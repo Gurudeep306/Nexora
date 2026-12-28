@@ -1,0 +1,15 @@
+{
+  "kind": "database",
+  "view": "index/insert",
+  "title": "The same keys, another order",
+  "data": {
+    "fixed": true,
+    "rules": {
+      "type": "b",
+      "order": 3
+    },
+    "tries": [
+      "4 2 6 1 3 5 7"
+    ]
+  }
+}

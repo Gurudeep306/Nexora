@@ -263,5 +263,191 @@
       "fig-listed"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-02-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A file with 80,000 records is sorted by `roll`. A secondary index on `email` has keys of 24 bytes and record pointers of 8 bytes. Blocks have 2048 bytes. How many blocks has the first level of the index?",
+    "answer": 1250,
+    "solution": [
+      "The file is not in the order of email, so the index is dense: 80,000 entries.",
+      "$2048/32 = 64$ entries in a block.",
+      "$80{,}000/64 = 1250$."
+    ],
+    "concept": "Another order: an entry for each record.",
+    "common_wrong": [
+      {
+        "answer": 1251,
+        "why": "The division works out exactly, so nothing is added."
+      },
+      {
+        "answer": 942,
+        "why": "This leaves the pointers out: an entry has 32 bytes, not 24."
+      }
+    ],
+    "blocks": [
+      "trick-who-gets-entry",
+      "rule-index-blocks"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-02-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A sorted file has 9000 blocks. A sparse multilevel index is built on its ordering key. An index block holds 50 entries. How many blocks do all levels of the index have together?",
+    "answer": 185,
+    "solution": [
+      "Level 1: $9000/50 = 180$.",
+      "Level 2: $\\lceil 180/50 \\rceil = 4$.",
+      "Level 3: $\\lceil 4/50 \\rceil = 1$.",
+      "$180 + 4 + 1 = 185$."
+    ],
+    "concept": "Divide until one block is left, then add.",
+    "common_wrong": [
+      {
+        "answer": 184,
+        "why": "The top block belongs to the index too."
+      },
+      {
+        "answer": 180,
+        "why": "This is the first level alone."
+      }
+    ],
+    "blocks": [
+      "rule-index-blocks",
+      "ex-index-blocks"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-02-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "A sparse index on a sorted file has 12 records in each file block. Which changes make the first level of the index smaller?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Shorter keys"
+      },
+      {
+        "l": "B",
+        "t": "Larger blocks for the file and the index"
+      },
+      {
+        "l": "C",
+        "t": "Shorter records"
+      },
+      {
+        "l": "D",
+        "t": "A dense index in place of the sparse one"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "Shorter keys: more entries fit in a block.",
+      "Larger blocks: fewer file blocks, so fewer entries, and more of them in a block.",
+      "Shorter records: fewer file blocks, so fewer entries.",
+      "Dense: 12 times as many entries."
+    ],
+    "concept": "Fewer entries, or more of them in a block.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "In a sparse index the record size counts: it decides how many blocks the file has."
+      },
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "Larger blocks and shorter records help as well."
+      }
+    ],
+    "blocks": [
+      "trick-no-record-size",
+      "rule-index-blocks"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-02-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A sorted file has 40,000 records of 250 bytes, blocks of 1000 bytes, unspanned. A sparse index has entries of 20 bytes. Binary search is used on the first level of the index. How many block accesses are needed in the worst case to **retrieve** a record?",
+    "answer": 9,
+    "solution": [
+      "4 records in a block: 10,000 file blocks and 10,000 entries.",
+      "50 entries in a block: 200 index blocks.",
+      "$\\lceil \\log_2 200 \\rceil = 8$, and one access for the record."
+    ],
+    "concept": "Halve the index blocks, then fetch the record.",
+    "common_wrong": [
+      {
+        "answer": 8,
+        "why": "This only finds out in which block the record is."
+      },
+      {
+        "answer": 14,
+        "why": "This is binary search on the file, without the index."
+      }
+    ],
+    "blocks": [
+      "rule-accesses",
+      "trick-last-access"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-02-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A file has $10^6$ records. A dense multilevel index has a fan-out of 100. How many block accesses does it take to retrieve a record by its key?",
+    "options": [
+      {
+        "l": "A",
+        "t": "3"
+      },
+      {
+        "l": "B",
+        "t": "4"
+      },
+      {
+        "l": "C",
+        "t": "7"
+      },
+      {
+        "l": "D",
+        "t": "21"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Level 1: $10^6/100 = 10{,}000$ blocks. Level 2: 100. Level 3: 1.",
+      "3 levels, one block on each, and one block of the file."
+    ],
+    "concept": "One block on each level, one for the record.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The record itself still has to be read."
+      },
+      {
+        "answer": "D",
+        "why": "This is $\\lceil \\log_2 10^6 \\rceil + 1$: halving single records."
+      }
+    ],
+    "blocks": [
+      "rule-accesses",
+      "ex-same"
+    ],
+    "source": "nexora"
   }
 ]

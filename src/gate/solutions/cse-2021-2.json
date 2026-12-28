@@ -2102,7 +2102,8 @@
         "Treating it as a sparse index (one entry per data block) — that only works on the ordering key RollNo.",
         "Dividing total bytes without flooring the blocking factor."
       ],
-      "verification": "697 × 215 = 149855 < 150000 ≤ 698 × 215 = 150070."
+      "verification": "697 × 215 = 149855 < 150000 ≤ 698 × 215 = 150070.",
+      "shortcut": "The file is sorted on `RollNo`, the index is on `ANum`: every record needs an entry. $\\lfloor 4096/19 \\rfloor = 215$ entries in a block, and $1{,}50{,}000/215 = 697.7$, so **698**.\n\n- **Works when:** the index field is not the field that sorts the file.\n- **Fails when:** the index is on `RollNo`. Then one entry for each block would do, and the record size would be needed."
     },
     "cse-2021-2-cs-22": {
       "approach": "$X \\sim \\text{Binomial}(n=1000, p=0.4)$, so $\\sigma = \\sqrt{np(1-p)}$.",

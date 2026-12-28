@@ -3,7 +3,7 @@ import math
 import random
 
 from _figs10 import COURSES, FIGS, KEYS12, MIXED, ROWS, TEACHERS
-from _lib_storage import lay
+from _lib_storage import lay, worst_halvings
 from _tricks import finish, proves
 from dbmslib import BANK, key
 
@@ -80,6 +80,48 @@ def which_column():
     assert all(str(r[1]) in BANK["cse-1998-a-35"]["text"] and r[3] in BANK["cse-1998-a-35"]["text"] for r in people)
     assert fit(people, [1, 3, 2, 5, 4]) == [3]
     key("cse-1998-a-35", "C")
+
+# ──────────────────────────────────────────────────────────── 2  index-sizes
+def stack(entries, fan):
+    out = [math.ceil(entries / fan)]
+    while out[-1] > 1:
+        out.append(math.ceil(out[-1] / fan))
+    return out
+
+
+def of(name):
+    """The levels of a `pour` figure."""
+    f = FIGS[name]
+    first = f["records"] if f["kind"] == "dense" else lay(f["records"], f["record"], f["block"])
+    return stack(first, f["block"] // f["entry"])
+
+
+@proves("trick-who-gets-entry", "trick-no-record-size", "ex-dense", "ex-million", "ex-backwards", "cse-2021-2-cs-21", "cse-2008-cs-70", "cse-1993-ii-b-14")
+def entries_and_levels():
+    """Dense counts records, sparse counts blocks; the three questions follow."""
+    assert of("ex-dense") == [157, 5, 1] and of("ex-million") == [1000, 10, 1] and sum(of("ex-million")) == 1011
+    assert max(n for n in range(16000, 17000) if len(stack(n, 128)) == 2) == 128**2 == 16384 and 16384 * 10 == 163_840
+    assert 4096 // 19 == 215 and stack(150_000, 215)[0] == 698
+    key("cse-2021-2-cs-21", 698)
+    assert 16384 == 2**14 and 1024 // 16 == 64 and stack(16384, 64)[:2] == [256, 4] and lay(16384, 32, 1024) == 512
+    key("cse-2008-cs-70", "C")
+    data = lay(16 * 1024, 64, 512)
+    assert data == 2048 and stack(data, 512 // 16) == [64, 2, 1]
+    assert "67 blocks" in str(BANK["cse-1993-ii-b-14"]["answer"]) and "3 levels" in str(BANK["cse-1993-ii-b-14"]["answer"])
+
+
+@proves("trick-last-access", "ex-one-search", "ex-same", "ex-top-in-memory", "cse-2023-cs-52")
+def the_way():
+    """Halving a level, or one block on each level."""
+    assert worst_halvings(50) == 6
+    f = FIGS["ex-one-search"]
+    assert 27 in f["keys"] and 28 not in f["keys"] and len(stack(9, f["fan"])) + 1 == 3
+    dense, sparse = stack(1_000_000, 100), stack(100_000, 100)
+    assert (dense, sparse) == ([10_000, 100, 1], [1000, 10, 1]) and worst_halvings(10_000) == 14 and worst_halvings(1000) == 10
+    blocks = lay(25_000, 100, 1024)
+    index = stack(blocks, 1024 // 20)[0]
+    assert (blocks, index) == (2500, 50)
+    key("cse-2023-cs-52", worst_halvings(index))
 
 
 finish("10-indexing")

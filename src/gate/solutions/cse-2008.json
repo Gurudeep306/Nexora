@@ -4700,7 +4700,8 @@
       "pitfalls": [
         "Using the data file's block count (sparse index) for a secondary index — the file is ordered on a different field, so every record needs an entry."
       ],
-      "verification": "Data file has $1024/32=32$ records per block, i.e. 512 data blocks — irrelevant for a dense secondary index."
+      "verification": "Data file has $1024/32=32$ records per block, i.e. 512 data blocks — irrelevant for a dense secondary index.",
+      "shortcut": "Another order than the file, so 16,384 entries of 16 bytes. $1024/16 = 64 = 2^6$. In powers of two: $2^{14}/2^6 = 2^8 = 256$, then $2^8/2^6 = 4$. So C.\n\n- **Works when:** entries and fan-out are powers of two: subtract the exponents.\n- **Fails when:** the index is on the ordering field. Then the 512 file blocks would be the entries."
     },
     "cse-2008-cs-71": {
       "approach": "Split the 32-bit address into tag, set index and offset, then multiply the tag width by the number of cache lines.",

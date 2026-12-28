@@ -39,6 +39,12 @@ add("levels", "index/levels", "An index of the index", "Type a key that is not t
 SIZES = dict(records=STUDENTS, record=RECORD, block=BLOCK, entry=ENTRY)
 add("pour", "index/pour", "Pour the entries into blocks", "Change the first level to dense.", kind="sparse", **SIZES)
 add("ways", "index/ways", "Six ways to one record", "Set five million records. Which rows hardly change?", **SIZES)
+add("ask-blocks", "index/ask", "Your turn: blocks of an index", ask="12,000 records, 8 in a file block. The index is sparse, 40 entries fit in an index block. How many blocks do all levels have together?", clue="Who gets an entry: each record or each block?",
+    label="Blocks", options=["38", "39", "308", "309"], what="index blocks", run="pour", data=dict(records=12000, record=100, block=800, entry=20, kind="sparse", fixed=True))
+add("ex-dense", "index/pour", "A dense index", fixed=True, records=5000, record=64, block=512, entry=16, kind="dense")
+add("ex-million", "index/pour", "A million records", fixed=True, records=1_000_000, record=100, block=1000, entry=10, kind="sparse")
+add("ex-one-search", "index/levels", "One search, block by block", keys=[3 * i for i in range(1, 19)], per=2, fan=3, find=27)
+add("ex-same", "index/ways", "Dense or sparse, the same way", fixed=True, records=1_000_000, record=100, block=1000, entry=10)
 
 # ── b-trees ─────────────────────────────────────────────────────────────────
 B4, B3 = yn("b", 4), yn("b", 3)
@@ -46,6 +52,17 @@ add("b-insert", "index/insert", "Keys drop into a B-tree", "Type your own keys. 
 add("b-search", "index/search", "One key in a B-tree", "Look for 40, then for 45.", rules=B4, start=[[40], [[20], [[10]], [[30]]], [[60, 80], [[50]], [[70]], [[90]]]], find=70)
 add("b-node", "index/node", "A B-tree node is filled", "Make the key longer. What happens to the order?", form="b", block=128, key=10, ptr=6, rec=8)
 add("bounds", "index/bounds", "The thinnest and the fattest tree", "Set order 100. How many keys do 4 levels hold at least?", order=3, high=3)
+HALF = dict(key="half", label="The longer half", options=[["left", "left", {}], ["right", "right", dict(more="right")]])
+add("b-splits", "index/insert", "Ten keys, order 4", "Put the longer half on the right and count again.", rules=B4, brief=True, tries=["1 2 3 4 5 6 7 8 9 10", "5 2 8 1 3 6 9 4 7 10"], compare=HALF)
+add("b-after", "index/insert", "Two inserts into a tree", "Which nodes never change?", rules=B3, start=[[60], [[30], [[10, 20]], [[40, 50]]], [[80], [[70]], [[90]]]], tries=["45 25", "95 65", "5"])
+add("ex-seven", "index/insert", "Seven keys, order 3", fixed=True, rules=B3, tries=["1 2 3 4 5 6 7"])
+add("ex-order", "index/insert", "The same keys, another order", fixed=True, rules=B3, tries=["4 2 6 1 3 5 7"])
+add("ex-room", "index/insert", "There is room", fixed=True, rules=B4, start=[[30, 60], [[10, 20]], [[40, 50]], [[70, 80]]], tries=["45"])
+add("ex-which-middle", "index/insert", "Two middles", fixed=True, rules=B4, tries=["10 20 30 40"], compare=HALF)
+add("ex-tiny", "index/node", "A tiny block", fixed=True, form="b", block=64, key=4, ptr=4, rec=4)
+add("ex-head", "index/node", "480 bytes for keys and pointers", fixed=True, form="b", block=480, key=8, ptr=4, rec=8)
+add("ex-two-levels", "index/bounds", "Order 4, two levels", fixed=True, order=4, high=2)
+add("ex-hundred", "index/bounds", "Order 100, four levels", fixed=True, order=100, high=4)
 
 # ── b-tree-deletion ─────────────────────────────────────────────────────────
 add("b-remove", "index/remove", "Borrow or merge?", "Delete other keys. Which one makes the tree lower?", rules=B4, start=[[40], [[20], [[10]], [[30, 35]]], [[60, 80], [[50]], [[70]], [[90]]]], tries=["10", "50 70", "40", "90 80"])

@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "index/pour",
+  "title": "A dense index",
+  "data": {
+    "fixed": true,
+    "records": 5000,
+    "record": 64,
+    "block": 512,
+    "entry": 16,
+    "kind": "dense"
+  }
+}

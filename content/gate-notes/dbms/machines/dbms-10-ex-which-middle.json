@@ -1,0 +1,33 @@
+{
+  "kind": "database",
+  "view": "index/insert",
+  "title": "Two middles",
+  "data": {
+    "fixed": true,
+    "rules": {
+      "type": "b",
+      "order": 4
+    },
+    "tries": [
+      "10 20 30 40"
+    ],
+    "compare": {
+      "key": "half",
+      "label": "The longer half",
+      "options": [
+        [
+          "left",
+          "left",
+          {}
+        ],
+        [
+          "right",
+          "right",
+          {
+            "more": "right"
+          }
+        ]
+      ]
+    }
+  }
+}
