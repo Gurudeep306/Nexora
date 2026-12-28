@@ -7,21 +7,21 @@ import { both, choice, minus, number, part, switches, tap, wire, word } from './
 
 /* ---------------------------------------------- one of several sources */
 
-interface Sources { sources: { name: string; value: string }[]; out: string; ask: string; start?: number; codes?: boolean }
+interface Sources { inputs: { name: string; value: string }[]; out: string; ask: string; start?: number; codes?: boolean }
 const selectBoard = (d: Sources, wide: boolean): Drawing => {
-  const n = d.sources.length
+  const n = d.inputs.length
   const [a, m, o, w] = wide ? [16, 24, 38, 14] : [10.2, 12.4, 16, 7.8]
   const h = n * 5
   return {
     cols: o + w, rows: h,
     parts: [
-      ...d.sources.map((s, i) => part(`s${i}`, 'box', [0, i * 5 + 0.5, a, 4], { name: s.name, hue: 'register' })),
+      ...d.inputs.map((s, i) => part(`s${i}`, 'box', [0, i * 5 + 0.5, a, 4], { name: s.name, hue: 'register' })),
       part('mux', 'mux', [m, 0, 2.8, h], { hue: 'control' }),
       part('out', 'box', [o, h / 2 - 2.2, w, 4.4], { name: d.out, hue: 'io' }),
     ],
     wires: [
-      ...d.sources.map((_, i) => wire(`w${i}`, [[a, i * 5 + 2.5], [m, i * 5 + 2.5]])),
-      ...d.sources.map((_, i) => wire(`in${i}`, i * 5 + 2.5 === h / 2 ? [[m, h / 2], [m + 2.8, h / 2]] : [[m, i * 5 + 2.5], [m + 1.4, i * 5 + 2.5], [m + 1.4, h / 2], [m + 2.8, h / 2]])),
+      ...d.inputs.map((_, i) => wire(`w${i}`, [[a, i * 5 + 2.5], [m, i * 5 + 2.5]])),
+      ...d.inputs.map((_, i) => wire(`in${i}`, i * 5 + 2.5 === h / 2 ? [[m, h / 2], [m + 2.8, h / 2]] : [[m, i * 5 + 2.5], [m + 1.4, i * 5 + 2.5], [m + 1.4, h / 2], [m + 2.8, h / 2]])),
       wire('go', [[m + 2.8, h / 2], [o, h / 2]], { arrow: 'end' }),
     ],
   }
@@ -81,18 +81,18 @@ const CODES: Drawing = {
 export const slices: Views = {
   /** Things that all work at once, and one that is let through. */
   select: view<Sources>({
-    controls: (d) => [choice('pick', d.ask, d.sources.map((s, i): [string, string] => [String(i), s.name]), String(d.start ?? 0))],
+    controls: (d) => [choice('pick', d.ask, d.inputs.map((s, i): [string, string] => [String(i), s.name]), String(d.start ?? 0))],
     make: (d, input) => {
       const k = Number(input.pick)
       const [wide, narrow] = [selectBoard(d, true), selectBoard(d, false)]
-      const all = Object.fromEntries(d.sources.map((s, i) => [`s${i}`, s.value]))
-      const taps = Object.fromEntries(d.sources.map((s, i) => [`s${i}`, { set: { key: 'pick', value: String(i) }, label: `Let ${s.name} through` }]))
+      const all = Object.fromEntries(d.inputs.map((s, i) => [`s${i}`, s.value]))
+      const taps = Object.fromEntries(d.inputs.map((s, i) => [`s${i}`, { set: { key: 'pick', value: String(i) }, label: `Let ${s.name} through` }]))
       const b = (o: Partial<BoardPanel>): BoardPanel[] => [{ id: 'b', kind: 'board', wide, narrow, taps, values: all, ...o }]
-      const waits = Object.fromEntries(d.sources.map((_, i) => [`w${i}`, 'seen' as Tone]))
+      const waits = Object.fromEntries(d.inputs.map((_, i) => [`w${i}`, 'seen' as Tone]))
       const c = computer('One is let through')
-      c.step(`All ${d.sources.length} are ready`, 'Each of them does its work all the time and offers its answer. Nobody waits to be asked.', b({ tones: waits }))
-      c.step(`${d.sources[k].name} is chosen`, 'The choosing wires open one way through and close all the others. They change nothing in what the sources do.', b({ tones: { mux: 'now', [`w${k}`]: 'now', [`in${k}`]: 'now' } }))
-      c.step(`${d.out} gets ${d.sources[k].value}`, 'Only the chosen answer arrives. The others are still there, but nobody uses them.', b({ values: { ...all, out: d.sources[k].value }, tones: { [`w${k}`]: 'seen', [`in${k}`]: 'seen', go: 'now', out: 'now' }, tokens: [{ id: 'v', name: d.sources[k].value, via: [`w${k}`, `in${k}`, 'go'] }] }), { result: `${d.out} = ${d.sources[k].value}` })
+      c.step(`All ${d.inputs.length} are ready`, 'Each of them does its work all the time and offers its answer. Nobody waits to be asked.', b({ tones: waits }))
+      c.step(`${d.inputs[k].name} is chosen`, 'The choosing wires open one way through and close all the others. They change nothing in what the sources do.', b({ tones: { mux: 'now', [`w${k}`]: 'now', [`in${k}`]: 'now' } }))
+      c.step(`${d.out} gets ${d.inputs[k].value}`, 'Only the chosen answer arrives. The others are still there, but nobody uses them.', b({ values: { ...all, out: d.inputs[k].value }, tones: { [`w${k}`]: 'seen', [`in${k}`]: 'seen', go: 'now', out: 'now' }, tokens: [{ id: 'v', name: d.inputs[k].value, via: [`w${k}`, `in${k}`, 'go'] }] }), { result: `${d.out} = ${d.inputs[k].value}` })
       return c.done()
     },
   }),

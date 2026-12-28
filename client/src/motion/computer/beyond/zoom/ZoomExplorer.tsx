@@ -4,7 +4,7 @@
   are made beforehand (film.ts); every stop is there as a list of parts too, with the same words.
 */
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type PointerEvent } from 'react'
-import { ArrowLeft, ArrowRight, Pause, Play, RotateCcw } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Pause, Play, RotateCcw } from '@/components/icon/lucide'
 import { useFiguresPaused } from '../../../figurePrefs.ts'
 import { useInView } from '../../../inView.ts'
 import { usePrefersReduced } from '../../../MotionStage.tsx'

@@ -4,7 +4,7 @@
  "title": "Three circuits, one result",
  "hint": "Choose another operation. The answers on the left do not change.",
  "data": {
-  "sources": [
+  "inputs": [
    {
     "name": "AND",
     "value": "0001"

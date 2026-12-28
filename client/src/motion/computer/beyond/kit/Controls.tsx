@@ -1,5 +1,5 @@
 /* Buttons that every lab of this part shares: play and step, and one choice out of a few. */
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Pause, Play } from '@/components/icon/lucide'
 import type { ReactNode } from 'react'
 import type { Steps } from './useSteps.ts'
 import './kit.css'
