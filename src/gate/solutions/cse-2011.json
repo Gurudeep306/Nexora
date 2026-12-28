@@ -3312,7 +3312,8 @@
       "pitfalls": [
         "Adding register delays to the non-pipelined time (it has no pipeline registers)."
       ],
-      "verification": "Even including 1 ns in the non-pipelined path gives $31/12\\approx2.6$, still closest to 2.5."
+      "verification": "Even including 1 ns in the non-pipelined path gives $31/12\\approx2.6$, still closest to 2.5.",
+      "shortcut": "Old: $5 + 6 + 11 + 8 = 30$ ns, without registers. New: $11 + 1 = 12$ ns. $30 / 12 = 2.5$, option (B).\n\n- **Works when:** steady state, and the old machine is pure combinational circuit.\n- **Fails when:** you add the registers to the old time: 34 / 12 = 2.8 leads to option (D)."
     },
     "cse-2011-cs-42": {
       "approach": "L is the set of non-empty strings whose length is a multiple of n: track length mod n, plus a separate start state because ε is not accepted.",

@@ -2221,7 +2221,8 @@
         "Splitting $\\tau_1$ (looks first in the equation) instead of the largest stage $\\tau_2$.",
         "Doubling the frequency to 6 GHz — the new bottleneck is $\\tau_1$, not half of $\\tau_2$."
       ],
-      "verification": "$f_{new}/f_{old}=8/6=4/3$, and $3\\times\\tfrac43=4$."
+      "verification": "$f_{new}/f_{old}=8/6=4/3$, and $3\\times\\tfrac43=4$.",
+      "shortcut": "Take τ3 = 3: then τ1 = 6 and τ2 = 8. The longest, 8, becomes 4 and 4, so the new longest is 6. $3 \\times 8 / 6 = 4$ GHz.\n\n- **Works when:** only ratios are given and latches cost nothing.\n- **Fails when:** you look only at the two pieces: 3 × 8 / 4 = 6 GHz forgets that τ1 = 6 is now the longest."
     },
     "cse-2016-2-cs-34": {
       "approach": "In a min-heap every ancestor of 9 is smaller than 9, so at most 8 ancestors fit: depth ≤ 8; and a chain $1\\to2\\to\\dots\\to9$ achieves it since the heap has depths 0–9.",

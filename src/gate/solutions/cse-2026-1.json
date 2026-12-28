@@ -7792,7 +7792,7 @@
         "number": 95,
         "matchesKey": true
       },
-      "shortcut": "Group by stalls per instruction: 1 stall — LOAD, IMUL, FADD, FSUB (15+10+10+5 = 40 instr); 2 stalls — IDIV, FMUL (5+15 = 20); 3 stalls — FDIV (5). Total 40×1 + 20×2 + 5×3 = 40 + 40 + 15 = 95.",
+      "shortcut": "Clock 1 ns: stalls of one instruction are $\\lceil t \\rceil - 1$. So 1.x costs 1, 2.x costs 2, 3.x costs 3. $(15 + 10 + 10 + 5) \\cdot 1 + (5 + 15) \\cdot 2 + 5 \\cdot 3 = 40 + 40 + 15 = 95$.\n\n- **Works when:** the clock is given and the latch time is ignored.\n- **Fails when:** a time is a whole number of cycles. Then do not round further up.",
       "pitfalls": [
         "Rounding 2.5 or 1.5 to the nearest integer instead of up — a 2.5 ns operation needs 3 full cycles.",
         "Counting ⌈t⌉ instead of ⌈t⌉ − 1 cycles for each multi-cycle instruction (gives 95 + 65 = 160).",

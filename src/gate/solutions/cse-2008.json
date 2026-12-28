@@ -2302,7 +2302,8 @@
           "reason": "Too late: a physically-tagged cache lookup itself needs the TLB result (or runs in parallel with it)."
         }
       ],
-      "verification": "Classic MIPS pipeline: the EA is computed in EX and the D-TLB is accessed in MEM, immediately after."
+      "verification": "Classic MIPS pipeline: the EA is computed in EX and the D-TLB is accessed in MEM, immediately after.",
+      "shortcut": "The data TLB translates an **address**. That address comes out of the ALU in EX. So not before, not during, but after its calculation: option (C). And the TLB comes before the cache is finished, so not (D).\n\n- **Works when:** the address is worked out as register plus number.\n- **Fails when:** the question is about the **instruction** TLB. It uses PC and works already in the fetch stage."
     },
     "cse-2008-cs-39": {
       "approach": "Rewrite each function as a power of 2: $h(n) = 2^{(\\log n)^2}$, $f(n)=2^n$, and $n! = 2^{\\Theta(n\\log n)}$. Comparing exponents gives $h \\ll f \\ll g$.",

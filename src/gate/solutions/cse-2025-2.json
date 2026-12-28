@@ -5701,7 +5701,7 @@
         "number": 261.04,
         "matchesKey": true
       },
-      "shortcut": "$(k + n - 1)(\\max + \\text{latch}) = 1004 \\times 260 = 261.04\\ \\mu$s.",
+      "shortcut": "$(1000 + 4) \\times (250 + 10) = 1004 \\times 260 = 261040$ ns = 261.04 µs. That 250 stands there twice changes nothing.\n\n- **Works when:** no stalls.\n- **Fails when:** the answer is wanted in ns. Watch the unit in the last line.",
       "pitfalls": [
         "Summing the stage delays ($1000$ ns) as the cycle time — that is the non-pipelined time per instruction.",
         "Forgetting the latch: $1004 \\times 250 = 251$ µs.",

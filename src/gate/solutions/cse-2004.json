@@ -4896,7 +4896,8 @@
       "pitfalls": [
         "Forgetting the latch delay or the k − 1 fill cycles."
       ],
-      "verification": "1000 × 165 = 165 µs plus 3 × 165 ns = 0.495 µs → 165.495 µs."
+      "verification": "1000 × 165 = 165 µs plus 3 × 165 ns = 0.495 µs → 165.495 µs.",
+      "shortcut": "$T = 160 + 5 = 165$ ns. The answer is a little above $1000 \\times 165$ ns = 165 µs: 165.5 µs, option (C).\n\n- **Works when:** n is much larger than k and the options lie far apart.\n- **Fails when:** n is small. Then the k − 1 cycles at the start weigh a lot."
     },
     "cse-2004-cs-70": {
       "approach": "Concept tested: **satisfiable but not valid (contingency)**. Find one row that falsifies the formula and one that satisfies it.",

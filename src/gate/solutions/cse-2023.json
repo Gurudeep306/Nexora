@@ -4336,7 +4336,7 @@
         "number": 2040,
         "matchesKey": true
       },
-      "shortcut": "$T = (k + n - 1)\\cdot\\max(\\text{stage delays}) = 102 \\times 20 = 2040$ ns.",
+      "shortcut": "$(100 + 3 - 1) \\times 20 = 2040$ ns. The delays 10 and 14 are not needed.\n\n- **Works when:** “no other delay” means no latch.\n- **Fails when:** a latch is given: add it to the 20 first.",
       "pitfalls": [
         "Using the sum of stage delays (44 ns) per instruction — that is the non-pipelined time, $100 \\times 44 = 4400$ ns.",
         "Using the average stage delay ($44/3$ ns) as the clock period.",

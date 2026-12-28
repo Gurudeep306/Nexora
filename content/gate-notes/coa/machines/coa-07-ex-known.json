@@ -1,0 +1,16 @@
+{
+ "kind": "computer",
+ "view": "hazards/run",
+ "title": "When is the value there?",
+ "data": {
+  "programs": [
+   {
+    "name": "ADD and LOAD",
+    "lines": [
+     "ADD R1, R2, R3",
+     "LOAD R4, 4(R2)"
+    ]
+   }
+  ]
+ }
+}

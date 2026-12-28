@@ -193,5 +193,446 @@
    "fig-spoils"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-02-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A 5-stage pipeline has the latches IF/ID, ID/EX, EX/ME and ME/WB. In which latch is the value that a LOAD brings from memory caught for the first time?",
+  "options": [
+   {
+    "l": "A",
+    "t": "IF/ID"
+   },
+   {
+    "l": "B",
+    "t": "ID/EX"
+   },
+   {
+    "l": "C",
+    "t": "EX/ME"
+   },
+   {
+    "l": "D",
+    "t": "ME/WB"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "EX of a LOAD makes only the address, which goes into EX/ME.",
+   "ME reads the value.",
+   "The latch behind ME is ME/WB."
+  ],
+  "concept": "The value of a LOAD exists only after ME.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "EX/ME holds the address of the LOAD. The value has not been read yet."
+   }
+  ],
+  "blocks": [
+   "fig-stages",
+   "ex-known"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-02-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Stages: IF, ID, EX, ME, WB. For which of these instructions is there nothing to do in ME?",
+  "options": [
+   {
+    "l": "A",
+    "t": "ADD R1, R2, R3"
+   },
+   {
+    "l": "B",
+    "t": "LOAD R1, 4(R2)"
+   },
+   {
+    "l": "C",
+    "t": "BEQ R1, R2, 8"
+   },
+   {
+    "l": "D",
+    "t": "STORE R1, 4(R2)"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "ADD has its result after EX.",
+   "LOAD reads data in ME.",
+   "BEQ only compares, in EX.",
+   "STORE writes data in ME."
+  ],
+  "concept": "Only LOAD and STORE use the data memory.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "A STORE does its main work in ME. It has nothing to do in WB."
+   }
+  ],
+  "blocks": [
+   "fig-stages",
+   "ex-idle"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-02-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A pipeline has 7 stages of one cycle each. Nobody waits. The first instruction is fetched in cycle 1. In which cycle is the 9th instruction in stage 5?",
+  "answer": 13,
+  "solution": [
+   "The 9th instruction enters stage 1 in cycle 9.",
+   "Stage 5 is four stages further.",
+   "$9 + 5 - 1 = 13$."
+  ],
+  "concept": "t = i + s − 1.",
+  "common_wrong": [
+   {
+    "answer": 14,
+    "why": "9 + 5 counts the first stage twice."
+   },
+   {
+    "answer": 15,
+    "why": "That is the cycle in which it leaves stage 7. The question asks about stage 5."
+   }
+  ],
+  "blocks": [
+   "trick-diagonal",
+   "ex-place"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-02-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "8 instructions run through 5 stages without any stall. In how many cycles are **all five** stages busy at the same time?",
+  "answer": 4,
+  "solution": [
+   "The pipe is full for the first time when I1 is in stage 5: cycle 5.",
+   "The last time is when I8 is still in stage 1: cycle 8.",
+   "$8 - 5 + 1 = 4$ cycles."
+  ],
+  "concept": "Full from cycle k to cycle n.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "In the cycles 1 to 4 the last stages are still empty."
+   },
+   {
+    "answer": 3,
+    "why": "From 5 to 8 there are 4 cycles. Both ends count."
+   }
+  ],
+  "blocks": [
+   "fig-board",
+   "ex-busy"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-02-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A 5-stage pipeline (IF, ID, EX, ME, WB) runs ten ADD instructions without stalls. Registers are read in ID and written in WB. Which statements hold for cycle 6?",
+  "options": [
+   {
+    "l": "A",
+    "t": "I2 writes its register"
+   },
+   {
+    "l": "B",
+    "t": "I6 reads its registers"
+   },
+   {
+    "l": "C",
+    "t": "The ALU works for I3"
+   },
+   {
+    "l": "D",
+    "t": "I5 reads its registers"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "WB is stage 5: $i = 6 - 5 + 1 = 2$. I2 writes.",
+   "ID is stage 2: $i = 6 - 2 + 1 = 5$. I5 reads.",
+   "EX is stage 3: I4 calculates.",
+   "IF: I6 is fetched."
+  ],
+  "concept": "Look down the column of the cycle: i = t − s + 1.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "I6 is fetched in cycle 6. It reads its registers one cycle later."
+   },
+   {
+    "answer": "C",
+    "why": "I3 is in ME in cycle 6. The ALU works for I4."
+   }
+  ],
+  "blocks": [
+   "ex-who",
+   "ex-half"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-03-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The stages of a pipeline need 260, 310, 290 and 340 ps, and each latch 60 ps. What is the highest clock rate in GHz?",
+  "answer": 2.5,
+  "solution": [
+   "Slowest stage: 340 ps.",
+   "With its latch: $340 + 60 = 400$ ps.",
+   "$1 / 400\\text{ ps} = 2.5$ GHz."
+  ],
+  "concept": "The slowest stage plus one latch.",
+  "common_wrong": [
+   {
+    "answer": 2.94,
+    "why": "340 ps alone gives 2.94 GHz. The latch needs its time too."
+   },
+   {
+    "answer": 2.78,
+    "why": "That is the average of 300 ps plus the latch. The slowest stage counts."
+   }
+  ],
+  "blocks": [
+   "fig-clock",
+   "ex-clock"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-03-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A pipeline runs with a fixed clock cycle of 2 ns. In EX, 40 instructions of a program need 1.6 ns, 30 need 3.5 ns, 20 need 5.1 ns and 10 need 8 ns. Latches take no time. How many cycles is the pipeline stalled because EX is busy?",
+  "answer": 100,
+  "solution": [
+   "1.6 ns: 1 cycle, no stall.",
+   "3.5 ns: 2 cycles, 1 stall: $30 \\times 1 = 30$.",
+   "5.1 ns: 3 cycles, 2 stalls: $20 \\times 2 = 40$.",
+   "8 ns: exactly 4 cycles, 3 stalls: $10 \\times 3 = 30$.",
+   "$30 + 40 + 30 = 100$."
+  ],
+  "concept": "Round up, then take one cycle off.",
+  "common_wrong": [
+   {
+    "answer": 110,
+    "why": "8 ns is exactly 4 cycles of 2 ns, not 5."
+   },
+   {
+    "answer": 200,
+    "why": "That is the sum of all cycles in EX. One cycle for each instruction is normal."
+   }
+  ],
+  "blocks": [
+   "ex-fixed"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-03-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A pipeline has 6 stages with delays of 12, 15, 10, 14, 11 and 15 ns, and latches of 5 ns. How many ns do 200 independent instructions take without stalls?",
+  "answer": 4100,
+  "solution": [
+   "$T = 15 + 5 = 20$ ns.",
+   "$6 + 199 = 205$ cycles.",
+   "$205 \\times 20 = 4100$ ns."
+  ],
+  "concept": "(n + k − 1) × (max + latch).",
+  "common_wrong": [
+   {
+    "answer": 4000,
+    "why": "200 cycles forget the 5 cycles in which the pipe fills."
+   },
+   {
+    "answer": 3075,
+    "why": "The latch is missing: 205 × 15."
+   }
+  ],
+  "blocks": [
+   "trick-bign",
+   "ex-time"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Pipeline P has 4 stages and a clock of 6 ns, pipeline Q has 8 stages and a clock of 4 ns. No stalls. What is the smallest number of instructions for which Q is **faster** than P?",
+  "answer": 6,
+  "solution": [
+   "P: $(n + 3) \\cdot 6$, Q: $(n + 7) \\cdot 4$.",
+   "Q faster: $4n + 28 < 6n + 18$.",
+   "$2n > 10$, so $n > 5$.",
+   "For n = 5 both need 48 ns."
+  ],
+  "concept": "Many stages need many instructions.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "For 5 instructions both need 48 ns."
+   },
+   {
+    "answer": 1,
+    "why": "For one instruction Q needs 32 ns and P only 24 ns."
+   }
+  ],
+  "blocks": [
+   "ex-designs",
+   "fig-time"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-03-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A processor without a pipeline does every instruction in one cycle at 125 MHz. It becomes a pipeline with stages of 1.5, 2, 1, 1.8 and 1.7 ns and latches of 0.5 ns. What is the speedup for a very long program without stalls?",
+  "answer": 3.2,
+  "solution": [
+   "Old: $1 / 125\\text{ MHz} = 8$ ns for each instruction.",
+   "New: $2 + 0.5 = 2.5$ ns.",
+   "$8 / 2.5 = 3.2$."
+  ],
+  "concept": "One old instruction by one new cycle.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "8 / 2 forgets the latch."
+   },
+   {
+    "answer": 5,
+    "why": "5 stages give 5 only if they are even and the latches are free."
+   }
+  ],
+  "blocks": [
+   "trick-longrun",
+   "ex-own"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-03-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Four stages need 30, 50, 40 and 40 ns, latches take no time. The old machine does the same steps one after another. What is the speedup for 20 instructions, to two decimals?",
+  "answer": [
+   2.77,
+   2.79
+  ],
+  "solution": [
+   "Old: $20 \\times 160 = 3200$ ns.",
+   "New: $(4 + 19) \\times 50 = 1150$ ns.",
+   "$3200 / 1150 = 2.78$."
+  ],
+  "concept": "With a small n the filling of the pipe counts.",
+  "common_wrong": [
+   {
+    "answer": 3.2,
+    "why": "160 / 50 holds only for very many instructions."
+   },
+   {
+    "answer": 4,
+    "why": "That needs four even stages and very many instructions."
+   }
+  ],
+  "blocks": [
+   "fig-speedup",
+   "ex-ideal"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-03-q07",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The stages of a pipeline need 900, 600 and 500 ps. The first is replaced by two stages of 500 and 450 ps. Latches take no time. By how many percent does throughput rise?",
+  "answer": 50,
+  "solution": [
+   "Before: 900 ps.",
+   "After: 500, 450, 600, 500. The slowest is 600 ps.",
+   "$900 / 600 - 1 = 0.5$."
+  ],
+  "concept": "The clock goes to the next slowest stage.",
+  "common_wrong": [
+   {
+    "answer": 80,
+    "why": "900 / 500 looks only at the pieces. The old second stage has 600 ps."
+   },
+   {
+    "answer": 33.3,
+    "why": "1 − 600 / 900 is the time saved, not the gain in throughput."
+   }
+  ],
+  "blocks": [
+   "trick-gain",
+   "ex-split"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-03-q08",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A pipeline has stages of 10, 10 and 5 ns, and latches without delay. Which statements hold?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Halving only the first stage raises throughput"
+   },
+   {
+    "l": "B",
+    "t": "Halving the first and the second stage doubles throughput"
+   },
+   {
+    "l": "C",
+    "t": "Halving the third stage raises throughput"
+   },
+   {
+    "l": "D",
+    "t": "After halving the first and the second stage, one instruction takes 25 ns"
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "Only the first is halved: 5, 5, 10, 5. The clock stays at 10 ns.",
+   "Both are halved: five stages of 5 ns. The clock is 5 ns, throughput doubles.",
+   "A cut in the third stage leaves 10 ns.",
+   "One instruction then needs $5 \\times 5 = 25$ ns. Before it needed 30 ns, because the third stage waited."
+  ],
+  "concept": "Every slowest stage must be cut.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The second stage still needs 10 ns."
+   }
+  ],
+  "blocks": [
+   "ex-twins",
+   "ex-wrong"
+  ],
+  "source": "nexora"
  }
 ]

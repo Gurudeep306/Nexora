@@ -293,7 +293,8 @@
         "Using the sum of stage times (22) as the non-pipelined time — the question gives 12 cycles explicitly.",
         "Taking the number of stages as the speedup."
       ],
-      "verification": "For n instructions: 12n vs (6+n−1)·6 ≈ 6n, ratio → 2."
+      "verification": "For n instructions: 12n vs (6+n−1)·6 ≈ 6n, ratio → 2.",
+      "shortcut": "Old instruction by new cycle: 12 cycles by the slowest stage of 6 cycles = 2, option (B).\n\n- **Works when:** “asymptotic”, so n is very large.\n- **Fails when:** you add up the stages: 22 / 12 = 1.83 is option (A). The old time is given as 12."
     },
     "it-2007-cs-7": {
       "approach": "Concept tested: **the release race of a NAND latch**. Oscillation needs the symmetric forbidden state ($Q = \\overline{Q} = 1$ for inputs 00) followed by **both** inputs releasing together (to 11), so the two gates switch in step.",

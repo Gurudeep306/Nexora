@@ -447,8 +447,8 @@ its own outline, [`BEYOND.md`](BEYOND.md), and starts at chapter 13.
 
 | Category | The animation | PYQs |
 |---|---|---|
-| The slowest stage sets the clock | Stages as bars; the tallest draws the line for all | `cse-2014-3-cs-9`, **`cse-2016-2-cs-33`**, **`cse-2023-cs-23`**, **`cse-2025-2-cs-46`**, **`cse-2026-1-cs-50`** |
-| Time for n instructions | k cycles for the first, then one more for each | `cse-2004-cs-69`, `it-2005-cs-44`, **`cse-2021-1-cs-53`** |
+| The slowest stage sets the clock | Stages as bars; the tallest draws the line for all | `cse-2014-3-cs-9`, **`cse-2016-2-cs-33`**, **`cse-2026-1-cs-50`** |
+| Time for n instructions | k cycles for the first, then one more for each | `cse-2004-cs-69`, `it-2005-cs-44`, **`cse-2021-1-cs-53`**, **`cse-2023-cs-23`**, **`cse-2025-2-cs-46`** |
 | Speedup against the old machine | Two rulers of time under each other | `it-2007-cs-6`, `it-2008-it-40`, `cse-2011-cs-41` |
 | Split the slowest stage | The tall bar is cut and the clock line falls | **`cse-2016-1-cs-32`** |
 
@@ -456,7 +456,7 @@ its own outline, [`BEYOND.md`](BEYOND.md), and starts at chapter 13.
 
 - Goal: Draw the space-time diagram when instructions need different numbers of cycles in a stage.
 - Live: Set the cycles of each instruction; the diagram is worked out.
-- Traps: A stage serves one instruction at a time. An instruction leaves only when the next stage is free.
+- Traps: A stage serves one instruction at a time. In these questions a finished instruction waits beside the stage, so the stage is free again (`cse-2009-cs-28` has no matching option otherwise).
 - PYQs: 8
 
 | Category | The animation | PYQs |

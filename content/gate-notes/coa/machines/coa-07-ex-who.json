@@ -1,0 +1,18 @@
+{
+ "kind": "computer",
+ "view": "hazards/run",
+ "title": "Who is where?",
+ "data": {
+  "programs": [
+   {
+    "name": "Four in a row",
+    "lines": [
+     "ADD R1, R2, R3",
+     "LOAD R4, 4(R2)",
+     "SUB R5, R2, R3",
+     "OR R6, R2, R3"
+    ]
+   }
+  ]
+ }
+}
