@@ -583,8 +583,13 @@ class Compiler {
     // A step's reason is written in an attribute; its maths, code and bold are compiled like any other line.
     if (name === "step" && attrs.why && this.parse && /[$`*_\\]/.test(attrs.why)) {
       // A reason such as "* is the strongest" starts with an operator, not with a list.
-      const [p, ...more] = this.parse(attrs.why.replace(/^[-+*#>](?=\s)/, "\\$&")).children;
+      const why = attrs.why.replace(/^[-+*#>](?=\s)/, "\\$&");
+      const [p, ...more] = this.parse(why).children;
+      // The places in this tree count from the start of the reason, not of the file ("M:N" is read back from its text).
+      const file = this.src;
+      this.src = why;
       if (p?.type === "paragraph" && !more.length) node.why = this.inlineOf(p.children);
+      this.src = file;
     }
     const blockTitle = label ? this.plain(label) : attrs.term || attrs.name || attrs.title || attrs.of || "";
     this.blocks.push({ id, name, depth, line, title: String(blockTitle).trim() });
