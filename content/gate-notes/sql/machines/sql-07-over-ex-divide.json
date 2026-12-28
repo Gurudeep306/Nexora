@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "A share with 100, and with 100.0",
+  "hint": "Two whole numbers give a whole number. The rest is thrown away.",
+  "data": {
+    "db": "company",
+    "names": [
+      "100 * salary",
+      "100.0 * salary"
+    ],
+    "asks": {
+      "a": "SELECT name, 100 * salary\n  / (sum(salary) OVER ()) AS percent\nFROM emp\nWHERE dept_id = 10",
+      "b": "SELECT name, round(100.0 * salary\n  / (sum(salary) OVER ()), 1) AS percent\nFROM emp\nWHERE dept_id = 10"
+    },
+    "lit": [
+      [
+        "100 *"
+      ],
+      [
+        "100.0 *"
+      ]
+    ],
+    "say": [
+      "The sum of an integer column is a whole number, so this division throws the rest away.",
+      "With 100.0 the numbers are decimals, and round() keeps one place.",
+      "The first list adds up to 97, not to 100. No error warns you."
+    ]
+  }
+}
