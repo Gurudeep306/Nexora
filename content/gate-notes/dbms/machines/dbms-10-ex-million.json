@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "index/pour",
+  "title": "A million records",
+  "data": {
+    "fixed": true,
+    "records": 1000000,
+    "record": 100,
+    "block": 1000,
+    "entry": 10,
+    "kind": "sparse"
+  }
+}

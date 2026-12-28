@@ -6332,7 +6332,8 @@
       "pitfalls": [
         "Splitting with K20 as the middle key instead of K15."
       ],
-      "verification": "All nodes after both insertions hold 1–2 keys and the in-order listing is K10 K15 K20 K25 K30 K40 K50 K60 K70 K80."
+      "verification": "All nodes after both insertions hold 1–2 keys and the in-order listing is K10 K15 K20 K25 K30 K40 K50 K60 K70 K80.",
+      "shortcut": "Draw only the path. K15 goes to (K10, K20): K15 is the middle and moves up beside K30. K25 now belongs behind K20: (K20, K25). The changed nodes are (K15, K30), (K10) and (K20, K25). One candidate matches: A.\n\n- **Works when:** few keys are inserted.\n- **Fails when:** you place K25 in the old tree. The first split has already moved the border."
     },
     "it-2007-cs-85": {
       "approach": "Delete an internal key by replacing it with its in-order successor, then repair underflow by merging with a 1-key sibling or borrowing from a 2-key sibling through the parent.",
@@ -6533,7 +6534,8 @@
       "pitfalls": [
         "Using the predecessor K40: borrowing from (K20, K25) then destroys that node and no option fits."
       ],
-      "verification": "In-order listing after deletion: K10 K15 K20 K25 K30 K40 K60 K70 K80 — K50 gone, all nodes legal."
+      "verification": "In-order listing after deletion: K10 K15 K20 K25 K30 K40 K60 K70 K80 — K50 gone, all nodes legal.",
+      "shortcut": "K50 is an inner key: K60 takes its place, and its leaf is empty. K80 cannot lend: merge to (K70, K80). The node above is empty now, but (K15, K30) can lend: K30 goes up to the root. Three levels stay, (K20, K25) was never touched, the root is new: A.\n\n- **Works when:** the **next larger** key takes the place.\n- **Fails when:** the next smaller key K40 is used. Then (K20, K25) changes, and no option fits. The printed statement (ii) also lost its node: it means (K20, K25)."
     }
   }
 }

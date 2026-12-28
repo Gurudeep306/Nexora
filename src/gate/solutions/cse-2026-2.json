@@ -5710,7 +5710,7 @@
           "reason": "S1 is true: a hash index cannot locate a key that has no entry, so it cannot be sparse."
         }
       ],
-      "shortcut": "Sparse needs order. B$^+$ tree = ordered → *can* be sparse; hash = unordered → *must* be dense.",
+      "shortcut": "S1: neighbours in value lie in different buckets, so a key without an entry can never be found: a hash index is dense. S2: the leaves of a B⁺ tree are sorted. If the file has the same order, one entry for each block is enough. Both true: A.\n\n- **Works when:** the statement says **can** be sparse.\n- **Fails when:** the B⁺ tree is a secondary index. Then it must be dense.",
       "pitfalls": [
         "Reading S2 as \"a B$^+$ tree index must be sparse\" — the word is *can*.",
         "Thinking a hash index could be sparse because buckets hold several keys — a bucket still needs an entry for each key it holds."

@@ -1,0 +1,58 @@
+{
+  "kind": "database",
+  "view": "index/remove",
+  "title": "Borrow or merge?",
+  "hint": "Follow the key that comes down and the one that goes up.",
+  "data": {
+    "fixed": true,
+    "rules": {
+      "type": "b",
+      "order": 4
+    },
+    "start": [
+      [
+        40
+      ],
+      [
+        [
+          20
+        ],
+        [
+          [
+            10
+          ]
+        ],
+        [
+          [
+            30,
+            35
+          ]
+        ]
+      ],
+      [
+        [
+          60,
+          80
+        ],
+        [
+          [
+            50
+          ]
+        ],
+        [
+          [
+            70
+          ]
+        ],
+        [
+          [
+            90
+          ]
+        ]
+      ]
+    ],
+    "tries": [
+      "10"
+    ]
+  }
+}

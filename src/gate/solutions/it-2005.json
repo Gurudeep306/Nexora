@@ -1396,7 +1396,8 @@
       "pitfalls": [
         "Forgetting the new root node."
       ],
-      "verification": "Each split adds exactly one node; the root split adds two (sibling + new root)."
+      "verification": "Each split adds exactly one node; the root split adds two (sibling + new root).",
+      "shortcut": "Each split makes one new node, and it can run through all levels: 4. The root had to split, so a new root comes on top: $4 + 1 = 5$, A.\n\n- **Works when:** nodes on the whole path are full.\n- **Fails when:** the question asks for splits, not for new nodes. Then it is 4."
     },
     "it-2005-cs-24": {
       "approach": "Recall the definition of durability: once a transaction commits, its effects must survive every later failure; logging and stable storage exist precisely for this.",

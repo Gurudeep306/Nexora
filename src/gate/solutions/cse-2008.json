@@ -941,7 +941,8 @@
           "reason": "Non-ordering key → secondary (key) index."
         }
       ],
-      "verification": "Elmasri–Navathe, single-level ordered indexes."
+      "verification": "Elmasri–Navathe, single-level ordered indexes.",
+      "shortcut": "Two questions: is the file in this order (ordering), and is each value unique (key)? Ordering and key: primary. Ordering and non-key: clustering. So A.\n\n- **Works when:** the strict names of the textbook are used.\n- **Fails when:** “clustered” only means that file and index have the same order. Then C would also be clustered."
     },
     "cse-2008-cs-17": {
       "approach": "The active open — the client's `connect()` — starts the three-way handshake by sending SYN.",
@@ -2615,7 +2616,8 @@
           ],
           "tone": "error"
         }
-      }
+      },
+      "shortcut": "Insert rising keys and keep the longer half on the right. The leaf splits with keys 4, 6, 8 and 10. Four keys went up, but a node holds 3, so the root splits as well: $4 + 1 = 5$, C.\n\n- **Works when:** you may choose keys and halves, and want the **most** splits.\n- **Fails when:** the question gives the keys or says which half is longer. Then trace it: with the longer half on the left, rising keys split only 3 times."
     },
     "cse-2008-cs-42": {
       "approach": "Use the two spanning trees: each tree crosses every cut and is a forest on any vertex subset. That gives (A), (B) and, via Menger, (C). For (D), glue two such graphs at a single vertex to create a cut vertex.",
@@ -4701,7 +4703,8 @@
       "pitfalls": [
         "Using the data file's block count (sparse index) for a secondary index — the file is ordered on a different field, so every record needs an entry."
       ],
-      "verification": "Data file has $1024/32=32$ records per block, i.e. 512 data blocks — irrelevant for a dense secondary index."
+      "verification": "Data file has $1024/32=32$ records per block, i.e. 512 data blocks — irrelevant for a dense secondary index.",
+      "shortcut": "Another order than the file, so 16,384 entries of 16 bytes. $1024/16 = 64 = 2^6$. In powers of two: $2^{14}/2^6 = 2^8 = 256$, then $2^8/2^6 = 4$. So C.\n\n- **Works when:** entries and fan-out are powers of two: subtract the exponents.\n- **Fails when:** the index is on the ordering field. Then the 512 file blocks would be the entries."
     },
     "cse-2008-cs-71": {
       "approach": "Split the 32-bit address into tag, set index and offset, then multiply the tag width by the number of cache lines.",

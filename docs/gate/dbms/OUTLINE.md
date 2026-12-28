@@ -30,7 +30,7 @@ or used twice.
 | 7 | Functional dependencies | `07-functional-dependencies` | C | 7 | 14 | 22 | 9 |
 | 8 | Normal forms | `08-normal-forms` | C | 9 | 21 | 40 | 10 |
 | 9 | Storage and files | `09-storage` | D | 4 | 8 | 2 | 1 |
-| 10 | Indexes | `10-indexing` | D | 10 | 27 | 47 | 10 |
+| 10 | Indexes | `10-indexing` | D | 10 | 28 | 47 | 10 |
 | 11 | Query processing | `11-query-processing` | E | 6 | 9 | 7 | 1 |
 | 12 | Transactions and schedules | `12-transactions` | F | 7 | 17 | 30 | 14 |
 | 13 | Concurrency control | `13-concurrency-control` | G | 7 | 15 | 7 | 4 |
@@ -38,7 +38,7 @@ or used twice.
 | 15 | Beyond one relational server | `15-beyond-relational` | E | 4 | 7 | 0 | 0 |
 | 16 | The whole database at work | `16-whole-database` | Base | 1 | 1 | 0 | 0 |
 | 17 | Revision | `17-revision` | Base | 3 | 0 | 0 | 0 |
-| | **Total here** | | | **90** | **189** | **236** | **69** |
+| | **Total here** | | | **90** | **190** | **236** | **69** |
 
 ## Chapter 1: What a database is for
 
@@ -785,6 +785,7 @@ The chapters of the SQL course stand here in the list of lessons and open the sa
 | Category | The animation | PYQs |
 |---|---|---|
 | Borrow or merge? | A node falls below its minimum; the sibling lends through the parent, or both melt together | `it-2007-cs-85` |
+| What does one operation cost on the disk? | The reader's own tree: keys go in and out, and every block that is read or written is counted | — |
 
 ### dbms-10-05-bplus-trees · B+ trees: structure and order
 

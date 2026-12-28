@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "index/grow",
+  "title": "How far do the levels reach?",
+  "hint": "Set a hundred million keys.",
+  "data": {
+    "records": 20000,
+    "leaf": 255,
+    "fan": 256
+  }
+}
