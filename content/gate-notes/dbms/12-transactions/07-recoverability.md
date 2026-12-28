@@ -394,6 +394,15 @@ $c_1\, c_3\, c_2$ or $c_3\, c_1\, c_2$
 :::practice{id="nx-dbms-12-07-q05" view="row" title="Four commits" depth="quick"}
 :::
 
+## When may they commit?
+
+Now the commits can be moved as well. Go through the classes from the weakest to the strictest.
+
+:::machine{#fig-move spec="dbms-12-move-commit" depth="quick"}
+:::
+
+Look at the values in the last task. **Strict** makes the undo easy. It does not make the values right, for that you need the graph as well.
+
 ## The whole chapter in one scene
 
 Type your own schedule first. Then watch one transfer and one day of interest go through everything that you have learned: the crash, the bad mix, the graph, the good mix, the failure, and the gates.

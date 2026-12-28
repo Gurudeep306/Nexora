@@ -18,12 +18,12 @@ interface Told {
   about: string
 }
 
-const same = (a: Store, b: Store) => Object.keys(a).every((x) => a[x] === b[x])
-const list = (s: Store) => Object.entries(s).map(([x, v]) => `${x} = ${v}`).join(', ')
+export const same = (a: Store, b: Store) => Object.keys(a).every((x) => a[x] === b[x])
+export const list = (s: Store) => Object.entries(s).map(([x, v]) => `${x} = ${v}`).join(', ')
 const total = (s: Store) => Object.values(s).reduce((a, b) => a + b, 0)
 
 /** The words of one step: what happened, and why it matters. */
-function tell(moves: Move[], i: number, now: After, was: Store): [string, string] {
+export function tell(moves: Move[], i: number, now: After, was: Store): [string, string] {
   const m = moves[i]
   if (m.act === 'c') return [`${m.t} commits`, `${m.t} is finished. From now on its changes count, whatever happens next.`]
   if (m.act === 'a') return [`${m.t} aborts`, `Everything ${m.t} wrote is taken back: each item gets the value it had before ${m.t} wrote it.`]

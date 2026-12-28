@@ -133,3 +133,36 @@ test('ways through the grid count the mixes, all and serializable', async () => 
     assert.equal(!!w.split, good.some((o) => !o.length), name);
   }
 });
+
+test('the schedule labs say what the second program says, for every order the reader can make', async () => {
+  const [S, R, L, N] = await Promise.all(['database/rules/schedule.ts', 'database/rules/run.ts', 'database/schedules/lab.ts', 'network/spec.ts', 'database/panels/register.ts'].map((f) => import(pathToFileURL(path.join(root, 'client/src/motion', f)).href)));
+  const python = (lib, input) => JSON.parse(execFileSync('python3', ['-B', path.join(root, 'content/gate-notes/_checks/dbms', lib), '--json'], { input: JSON.stringify(input), encoding: 'utf8', maxBuffer: 1 << 26 }));
+  const near = (a, b) => Object.keys(b).every((x) => Math.abs(a[x] - b[x]) < 1e-3);
+  for (const name of ['move', 'move-graph', 'move-commit']) {
+    const { data } = require(path.join(root, `content/gate-notes/dbms/machines/dbms-12-${name}.json`));
+    const programs = data.programs.map(R.script);
+    const text = new Map(data.programs.flatMap((p) => p.split(';').map((s) => s.trim())).map((s, i) => [programs.flat()[i].id, s]));
+    const all = S.mixes(programs);
+    const values = python('_lib_run.py', all.map((m) => ({ text: m.map((s) => text.get(s.id)).join('; '), start: data.start })));
+    const kinds = python('_lib_schedule.py', all.map(S.write));
+    const reached = new Set();
+    all.forEach((m, i) => {
+      const input = { order: m.map((s) => s.id).join(' ') };
+      const run = L.labViews.reorder.make(data, input);
+      const at = `${name}: ${S.write(m)}`;
+      assert.deepEqual(N.runProblems(run, N.PHONE_WIDE), [], at);
+      const end = values[i].trace.at(-1);
+      const good = Object.values(values[i].ends).some((e) => near(end, e));
+      const { note } = run.frames.at(-1);
+      const k = kinds[i];
+      const circle = !k.orders.length;
+      const word = !k.recoverable ? 'not recoverable' : !k.cascadeless ? 'recoverable, not cascadeless' : !k.strict ? 'cascadeless, not strict' : 'strict';
+      if (data.classes) assert.equal(note.result, word, at);
+      else assert.equal(/wrong$/.test(note.result), !good, at);
+      if (data.graph) assert.equal(/^A circle/.test(note.title), circle, at);
+      assert.equal(/No serial order leaves/.test(note.text), !good && !data.classes, at);
+      L.labViews.reorder.goals(data).forEach((g, j) => g.met(input) && reached.add(j));
+    });
+    assert.equal(reached.size, data.goals.length, name);
+  }
+});

@@ -154,5 +154,31 @@ add("act-fall", "schedules/fall", "T1 fails", schedule=plain(GOOD), fails=["T1"]
 add("act-gates", "schedules/gates", "When to commit", cases=one("When to commit", "r1(A) w1(A) r2(A) w2(A) r1(B) w1(B) c1 r2(B) w2(B) c2"))
 FIGS.scene("whole", "One transfer, one day of interest", ["act-half", "act-bad", "act-circle", "act-good", "act-order", "act-fall", "act-gates"], "Play it once from the start. Then open single acts and change them in their lessons.")
 
+# The schedule lab: two bookings on one train. S: free seats, B: booked seats.
+BOOK = ["r1(S); w1(S) = S - 2; r1(B); w1(B) = B + 2", "r2(S); w2(S) = S - 3; r2(B); w2(B) = B + 3"]
+IN_TURN = "r1(S) w1(S) r1(B) w1(B) r2(S) w2(S) r2(B) w2(B)"
+OTHER_TURN = "r2(S) w2(S) r2(B) w2(B) r1(S) w1(S) r1(B) w1(B)"
+BEHIND = "r1(S) w1(S) r2(S) w2(S) r1(B) w1(B) r2(B) w2(B)"
+CROSSED = "r1(S) w1(S) r2(S) w2(S) r2(B) w2(B) r1(B) w1(B)"
+TURNS = [dict(name="T1, then T2", schedule=IN_TURN), dict(name="T2, then T1", schedule=OTHER_TURN)]
+BOOKING = "A train has 10 free seats. T1 books 2 of them, T2 books 3. S counts the free seats, B the booked ones."
+add("move", "schedules/reorder", "Lab: mix two bookings", "Move the steps, and watch the values in the last table.", wide=True, start={"S": 10, "B": 0}, about=BOOKING, programs=BOOK, tries=TURNS, goals=[
+    dict(ask="Lose an update: one booking must vanish from a counter.", want="lost update", schedule="r1(S) r2(S) w1(S) w2(S) r1(B) w1(B) r2(B) w2(B)", why="Both read the same number, so the second write knows nothing of the first one. That booking is gone from the counter."),
+    dict(ask="Make a dirty read: read a value whose writer is still running.", want="dirty read", schedule=BEHIND, why="The writer still had work to do. If it fails now, the reader has worked with a number that never counted."),
+    dict(ask="Mix the two so that both counters end right.", want="mixed, right values", schedule=BEHIND, why="On each counter, one booking has read and written before the other one reads. So the end is that of a serial run."),
+])
+add("move-graph", "schedules/reorder", "Lab: move a step, move an arrow", "Every move draws the graph again.", wide=True, graph=True, start={"S": 10, "B": 0}, about=BOOKING, programs=BOOK, tries=TURNS, goals=[
+    dict(ask="Mix the steps without making a circle.", want="mixed, no circle", schedule=BEHIND, why="The same transaction is first on S and on B. All arrows point one way, so there is a serial order."),
+    dict(ask="Now close a circle.", want="circle", schedule="r1(S) r2(S) w1(S) w2(S) r1(B) w1(B) r2(B) w2(B)", why="One conflict says T1 before T2, another one says T2 before T1. No serial order can keep both."),
+    dict(ask="Make a circle whose values are right all the same.", want="circle, right values", schedule=CROSSED, why="T1 is first on one counter and T2 on the other. Adding works in any order, so the numbers are right. The graph does not know what is computed, so it refuses this mix to be safe."),
+])
+add("move-commit", "schedules/reorder", "Lab: when may they commit?", "Now the commits are steps too. The last step names the class.", wide=True, classes=True, start={"S": 10}, about="A train has 10 free seats. T1 books 2 of them, T2 books 3. S counts the free seats.",
+    programs=["r1(S); w1(S) = S - 2; c1", "r2(S); w2(S) = S - 3; c2"], tries=[dict(name="T1, then T2", schedule="r1(S) w1(S) c1 r2(S) w2(S) c2"), dict(name="T2, then T1", schedule="r2(S) w2(S) c2 r1(S) w1(S) c1")], goals=[
+    dict(ask="Make a schedule that is not recoverable.", want="not recoverable", schedule="r1(S) w1(S) r2(S) w2(S) c2 c1", why="The reader committed before the writer. If the writer fails now, the reader cannot be taken back any more."),
+    dict(ask="Repair it with one move: recoverable, but not cascadeless.", want="recoverable, not cascadeless", schedule="r1(S) w1(S) r2(S) w2(S) c1 c2", why="The writer commits first now. The reader still used the value too early, so an abort would have taken it along."),
+    dict(ask="Now cascadeless, but not strict.", want="cascadeless, not strict", schedule="r1(S) r2(S) w1(S) w2(S) c1 c2", why="Nobody reads a value that is not committed, but one writes over it. An undo would now destroy the newer value."),
+    dict(ask="Mix the two so that the schedule is strict.", want="strict, mixed", schedule="r1(S) r2(S) w1(S) c1 w2(S) c2", why="Undo is easy now. Yet look at the table: one booking is lost. Strict protects the undo. It does not promise right values."),
+])
+
 if __name__ == "__main__":
     FIGS.write()

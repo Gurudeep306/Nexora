@@ -2,7 +2,8 @@
 import type { Views } from '../../compiler/view.ts'
 import { classViews } from '../schedules/classes.ts'
 import { conflictViews } from '../schedules/conflicts.ts'
+import { labViews } from '../schedules/lab.ts'
 import { money } from '../schedules/money.ts'
 
 const { ask: which, lab: check, ...classes } = classViews
-export const views: Views = { ...money, ...conflictViews, ...classes, which, check }
+export const views: Views = { ...money, ...conflictViews, ...classes, which, check, ...labViews }
