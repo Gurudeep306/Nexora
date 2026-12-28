@@ -157,7 +157,7 @@ function perform(src: string, style: Style, values: Record<string, number>): Net
   let old: Record<string, number> = {}
   rs.forEach((r, i) => {
     const tokens: Token[] = []
-    const tones: Record<string, Tone> = {}
+    const tones: Record<string, Tone> = Object.fromEntries(ways(r).map((w) => [w, 'now']))
     for (const n of new Set(r.reads)) tones[`m${n}`] = 'seen'
     const changed = Object.keys(r.inside).filter((k) => r.inside[k] !== old[k])
     const dest = r.write ? `m${r.write}` : `i${r.op === 'PUSH' || r.alu || /LOAD|MOV/.test(r.op) ? (style === '0' ? Object.keys(r.inside).at(-1)! : style === '1' ? 'AC' : r.args[0]) : (changed[0] ?? held[0])}`
