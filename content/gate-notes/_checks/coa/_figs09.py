@@ -37,8 +37,7 @@ fig("ex-same", "run", "One word, again and again", "The first use pays, the othe
 fig("ex-stride", "run", "Every fourth word", "Each step lands in a new block.", tries=["0, 4, 8, 12, 16, 20", "0, 2, 4, 6, 8, 10"], lines=4, ways=4, per=4)
 fig("ex-two-runs", "run", "Two tables read in turn", "A word from here, a word from there.", tries=["0, 32, 1, 33, 2, 34, 3, 35, 4, 36"], lines=4, ways=4, per=4)
 fig("blocks", "blocks", "One program, seven sizes of a block", "The cache stays as large as it is. Only the size of its blocks changes.", True, size=512, sizes=[256, 512, 1024, 4096])
-fig("ex-walk-four", "array", "Sixteen words, four in a block", None, rows=1, cols=16, per=4, lines=4)
-fig("ex-walk-eight", "array", "Sixteen words, eight in a block", None, rows=1, cols=16, per=8, lines=2)
+fig("ex-walk", "array", "Sixteen words, two sizes of a block", "Choose 4 or 8 words in a block. The cache keeps its size.", rows=1, cols=16, per=4, perOf=[4, 8], lines=4)
 fig("ex-big-blocks", "run", "Only two lines are left", "Three places are in use, but there are two lines.", tries=["0, 40, 80, 1, 41, 81, 2, 42"], lines=2, ways=2, per=16)
 
 # ---------------------------------------------------------------- 02 direct mapped

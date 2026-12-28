@@ -3822,6 +3822,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Follow one single miss. A smaller block means fewer bytes to carry, so the miss penalty is lower: D. The others fall quickly. Fewer neighbours come along (A), and with the same cache the tag of a line keeps its length while the number of lines grows (B, C).\n\n- **Works when:** the capacity stays the same and one option is about the penalty.\n- **Fails when:** an option is about the miss rate. It can rise or fall, as the program decides.",
       "optionAnalysis": [
         {
           "option": "A",

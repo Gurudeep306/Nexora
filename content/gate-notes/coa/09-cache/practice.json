@@ -1,0 +1,182 @@
+[
+ {
+  "id": "nx-coa-09-01-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Memory is byte addressable. A block holds 32 bytes, and the cache is empty at first and large enough for everything. A program reads the bytes at 60, 64, 70, 90, 100, 63, 127. How many of these reads miss?",
+  "answer": 3,
+  "solution": [
+   "Divide by 32 and drop the remainder: blocks 1, 2, 2, 2, 3, 1, 3.",
+   "Block 1, block 2 and block 3 miss once each. Every other read hits."
+  ],
+  "concept": "Turn addresses into blocks, then count the new ones.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "The addresses are all different, but several share a block."
+   },
+   {
+    "answer": 4,
+    "why": "63 is in the same block as 60: both are between 32 and 63."
+   }
+  ],
+  "blocks": [
+   "fig-guess",
+   "ex-blocks"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-01-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "`for (i = 0; i < 1000; i++) sum = sum + a[i];` runs from memory, with a cache for instructions and data. Which of these are examples of **temporal** locality?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`sum` is read and written in every round"
+   },
+   {
+    "l": "B",
+    "t": "`a[i+1]` is read after `a[i]`"
+   },
+   {
+    "l": "C",
+    "t": "The instructions of the loop are fetched again in every round"
+   },
+   {
+    "l": "D",
+    "t": "The second instruction of the loop is fetched after the first one"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "Temporal means the same address again. `sum` and the instructions of the loop come back in every round.",
+   "`a[i+1]` stands beside `a[i]`, and one instruction beside the other: that is spatial."
+  ],
+  "concept": "The same address again is temporal, the one beside it is spatial.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Each element is read only once. What helps here is that the next one stands beside it."
+   },
+   {
+    "answer": "D",
+    "why": "The next instruction is a neighbour, not the same one again."
+   }
+  ],
+  "blocks": [
+   "trick-locality"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Three tables start at the words 0, 100 and 200. A program reads the first word of each, then the second word of each, and so on: 0, 100, 200, 1, 101, 201, …, up to the 20th word of each table. A block holds 4 words, a block may stand in any line, and the cache has 8 lines. How many of the 60 reads miss?",
+  "answer": 15,
+  "solution": [
+   "All three starts are multiples of 4, so each table fills whole blocks: $20/4 = 5$ blocks.",
+   "Three blocks are in use at a time, and there are 8 lines. Nothing is thrown out while it is in use.",
+   "$3 \\times 5 = 15$ misses."
+  ],
+  "concept": "Several runs can share a cache if each has a line for its block.",
+  "common_wrong": [
+   {
+    "answer": 60,
+    "why": "That would be right if the tables threw each other out. With 8 lines they do not."
+   },
+   {
+    "answer": 5,
+    "why": "That is one table. There are three."
+   }
+  ],
+  "blocks": [
+   "ex-two-runs",
+   "ex-blocks"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-01-q04",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "The size of a cache stays the same, but its blocks become twice as large. Which statements hold for **every** program?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The number of lines is halved"
+   },
+   {
+    "l": "B",
+    "t": "A miss brings more bytes from memory"
+   },
+   {
+    "l": "C",
+    "t": "The miss rate falls"
+   },
+   {
+    "l": "D",
+    "t": "The hit rate falls"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "Lines are the size of the cache divided by the size of a block, so half as many are left.",
+   "One miss fetches one block, and that is now twice as large.",
+   "The miss rate falls for a run of neighbours and rises when many places are in use. It depends on the program."
+  ],
+  "concept": "Lines and penalty follow from the sizes; the miss rate depends on the program.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "True for one pass over an array. A program that uses many places at once loses lines and may miss more."
+   },
+   {
+    "answer": "D",
+    "why": "It may fall or rise, depending on the program."
+   }
+  ],
+  "blocks": [
+   "fig-blocks",
+   "trick-block-size",
+   "ex-big-blocks"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A program reads 256 words in a row. The cache is empty at first. A trip to memory takes 60 ns to start and then 3 ns for every word of the block. How many **nanoseconds** do all the trips take together if a block has 16 words?",
+  "answer": 1728,
+  "solution": [
+   "$256/16 = 16$ blocks, so 16 misses.",
+   "One trip takes $60 + 16 \\times 3 = 108$ ns.",
+   "$16 \\times 108 = 1728$ ns."
+  ],
+  "concept": "Misses times penalty, and the penalty grows with the block.",
+  "common_wrong": [
+   {
+    "answer": 1008,
+    "why": "That is $16 \\times 63$: only one word is carried per trip. The whole block has to come."
+   },
+   {
+    "answer": 16128,
+    "why": "That is a trip of 63 ns for each of the 256 words, as if there were no cache."
+   }
+  ],
+  "blocks": [
+   "ex-penalty",
+   "ex-walk"
+  ],
+  "source": "nexora"
+ }
+]

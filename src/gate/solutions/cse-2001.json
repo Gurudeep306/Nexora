@@ -369,6 +369,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Ask what the other words of the block are for. They are **neighbours** of the word that missed, and they help only if a neighbour is needed next: spatial locality, B.\n\n- **Works when:** one feature of a cache has to be matched with one habit of programs.\n- **Fails when:** the feature is keeping a block after its first use. That serves the same word again: temporal.",
       "optionAnalysis": [
         {
           "option": "A",

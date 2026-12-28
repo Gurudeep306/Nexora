@@ -17,15 +17,19 @@ export interface ArrayData extends Walk {
   passes?: number
   /** Cache sizes to choose from, in lines. */
   linesOf?: number[]
+  /** Sizes of a block to choose from; the cache keeps its size, so its lines change with them. */
+  perOf?: number[]
   back?: boolean
   names?: { element: string; block: string }
 }
 export const arrayControls = (d: ArrayData): Control[] => [
   ...(d.turn ? [pickOne('by', 'Walk', [['rows', 'row by row'], ['cols', 'column by column']], d.by ?? 'rows')] : []),
+  ...(d.perOf ? [pickOne('per', 'Words in a block', d.perOf.map((n): [string, string] => [String(n), String(n)]), String(d.per))] : []),
   ...(d.linesOf ? [pickOne('lines', 'Lines in the cache', d.linesOf.map((n): [string, string] => [String(n), String(n)]), String(d.lines))] : []),
 ]
 export function arrayLesson(d: ArrayData, input: Input): NetLesson {
   const by = (input.by ?? d.by ?? 'rows') as 'rows' | 'cols'
+  if (input.per) d = { ...d, per: Number(input.per), lines: (d.lines * d.per) / Number(input.per) }
   const lines = Number(input.lines ?? d.lines)
   const ways = Math.min(d.ways ?? 1, lines)
   const passes = d.passes ?? 1
@@ -60,7 +64,7 @@ export function arrayLesson(d: ArrayData, input: Input): NetLesson {
     c.step(cap(`${pass}${which}: ${plural(m, 'miss')}`), why, [grid(b), held(b)], { result: `${misses(es.slice(0, b))} of ${b} missed` })
   }
   const all = misses(es)
-  c.step(`${plural(all, 'miss')} in ${seq.length} steps`, all * d.per === seq.length ? `One in ${d.per}: as many as there are ${name.block}s. This is the best an array can do that was not here before.` : all === seq.length ? `Not one hit. The same ${name.element}s were asked for as in the other order: only the order is to blame.` : `${new Set(es.map((e) => e.op.block)).size} ${name.block}s had to come in once. The other misses are ${name.block}s that came back after they were pushed out.`, [grid(seq.length), held(seq.length)], { result: `miss rate ${Math.round((all / seq.length) * 1000) / 10}%` })
+  c.step(`${plural(all, 'miss')} in ${seq.length} steps`, all * d.per === seq.length ? `One in ${d.per}: as many as there are ${name.block}s. Data that was never here before cannot do better.` : all === seq.length ? `Not one hit. The same ${name.element}s were asked for as in the other order: only the order is to blame.` : `${new Set(es.map((e) => e.op.block)).size} ${name.block}s had to come in once. The other misses are ${name.block}s that came back after they were pushed out.`, [grid(seq.length), held(seq.length)], { result: `miss rate ${Math.round((all / seq.length) * 1000) / 10}%` })
   return c.done()
 }
 
