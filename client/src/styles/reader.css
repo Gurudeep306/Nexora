@@ -37,6 +37,16 @@
     transition: none;
   }
 }
+/* A laptop screen gives the lesson the room first (the Ink reader does the same).
+   From 1300px: the Engineering lessons' approved pictures are taken at 1280px. */
+@media (min-width: 1300px) and (max-width: 1599px) {
+  .nr-layout {
+    gap: 2rem;
+  }
+  .nr-layout:not(.is-toc-hidden) {
+    --nr-right: 12rem;
+  }
+}
 /* A reading page uses the whole window (AppLayout drops the page width cap). */
 .nr-page {
   --nr-top: 4.75rem;
