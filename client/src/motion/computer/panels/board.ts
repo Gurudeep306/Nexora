@@ -7,16 +7,10 @@
 import { textWidth } from '../../layout.ts'
 import { line, type Item, type Layout, type Pt } from '../../network/panels/item.ts'
 import type { BoardPanel, BoardPart, BoardWire, Drawing, Tone } from '../picture.ts'
-import { shotOf } from './bench.ts'
+import { BIT, type How, onKey, RIM, rims, scale, shotOf, SMALLEST, UNIT } from './bench.ts'
 
-/** A unit is this many px where a drawing just fits, and at most MAX where there is room. */
-const UNIT = 10
-const MAX = 12.5
-/** The board goes on this many units round the drawing (RIM in scripts/coa/parts/bench.py); a narrow stage cuts it off at the sides. */
-const RIM = 0.6
 const PKT = 21
 const GATES = new Set(['and', 'or', 'not', 'buf', 'xor', 'nand', 'nor', 'xnor'])
-const BIT = new Set(['switch', 'lamp'])
 const nameW = (t: string) => textWidth(t, 12, false, 600)
 const valueW = (t: string) => textWidth(t, 12, true, 600)
 
@@ -70,8 +64,6 @@ const back = (a: Pt, z: Pt, by: number): Pt => {
   return [z[0] - ((z[0] - a[0]) / l) * Math.min(by, l * 0.9), z[1] - ((z[1] - a[1]) / l) * Math.min(by, l * 0.9)]
 }
 
-/** Which way a value stands in a part, the same through the whole run: beside its name, under it, or alone. */
-type How = 'beside' | 'under' | 'alone' | 'none'
 interface Look { how: How; name: string }
 
 function look(p: BoardPart, values: string[], w: number, h: number, cut: Set<string>): Look {
@@ -95,19 +87,27 @@ function look(p: BoardPart, values: string[], w: number, h: number, cut: Set<str
 
 export const layout: Layout<BoardPanel> = (steps, width) => {
   const d = pick(steps[0], width)
-  const k = Math.max(UNIT, Math.min(MAX, width / (d.cols + 2 * RIM)))
-  const left = Math.max(0, (width - d.cols * k) / 2)
+  const [l, r] = rims(d)
+  const cols = d.cols + l + r
+  const k = scale(cols, width)
+  const left = l * k + Math.max(-RIM * k, (width - cols * k) / 2)
   const cut = new Set<string>()
   const h = (d.rows + 2 * RIM) * k
-  const bench = { id: 'bench', x: left - RIM * k, y: 0, w: (d.cols + 2 * RIM) * k, h }
+  const bench = { id: 'bench', x: left - l * k, y: 0, w: cols * k, h }
   const P = ([x, y]: [number, number]): Pt => [left + x * k, (y + RIM) * k]
-  const looks = new Map(d.parts.map((p) => [p.id, look(p, steps.map((s) => s.values?.[p.id] ?? '').filter(Boolean), p.at[2] * k, p.at[3] * k, cut)]))
+  const how = hows(steps, d)
+  const looks = new Map(d.parts.map((p) => {
+    const at = (u: number) => look(p, valuesOf(steps, p), p.at[2] * u, p.at[3] * u, cut)
+    // With more room a longer name may fit, but the value stays where the picture has its display.
+    const now = at(k)
+    return [p.id, now.how === how.get(p.id) ? now : at(least(d))]
+  }))
   const wires = new Map(d.wires.map((w) => [w.id, w]))
   // The rendered board shows every part, so a drawing that grows is drawn.
-  const shot = steps.some((s) => s.hide?.length) ? undefined : shotOf(d, filled(steps, d))
+  const shot = steps.some((s) => s.hide?.length) ? undefined : shotOf(d, how)
 
   return {
-    need: d.cols * UNIT,
+    need: (cols - 2 * RIM) * UNIT,
     h,
     cut: [...cut],
     steps: steps.map((s) => {
@@ -150,8 +150,11 @@ export const layout: Layout<BoardPanel> = (steps, width) => {
   }
 }
 
-/** The parts that show a value on some step. */
-export const filled = (steps: BoardPanel[], d: Drawing) => new Set(d.parts.filter((p) => steps.some((s) => s.values?.[p.id])).map((p) => p.id))
+/** The smallest scale this drawing is ever shown at. */
+const least = (d: Drawing) => scale(rims(d).reduce((a, b) => a + b, d.cols), SMALLEST)
+/** How every part shows its value, worked out at that scale. */
+export const hows = (steps: BoardPanel[], d: Drawing) => new Map(d.parts.map((p) => [p.id, look(p, valuesOf(steps, p), p.at[2] * least(d), p.at[3] * least(d), new Set()).how]))
+const valuesOf = (steps: BoardPanel[], p: BoardPart) => steps.map((s) => s.values?.[p.id] ?? '').filter(Boolean)
 
 function groupItems(p: BoardPart, P: (q: [number, number]) => Pt, k: number, tone?: Tone): Item[] {
   const [x, y] = P([p.at[0], p.at[1]])
@@ -224,8 +227,10 @@ function partItems(p: BoardPart, P: (q: [number, number]) => Pt, k: number, { ho
     return out
   }
   if (BIT.has(p.shape)) {
-    if (v) out.push({ ...text('v', `cu-digit-in cu-bit-${v}`, mx, my, v, 'middle') })
-    if (name) out.push(text('name', 'cu-name', p.shape === 'switch' ? x - 7 : x + w + 7, my, name, p.shape === 'switch' ? 'end' : undefined))
+    const inside = name && onKey(p)
+    if (v) out.push(text('v', `cu-digit-in cu-bit-${v}`, mx, inside ? my + 6.5 : my, v, 'middle'))
+    if (inside) out.push(text('name', `cu-legend cu-bit-${v}`, mx, v ? my - 7.5 : my, name, 'middle'))
+    else if (name) out.push(text('name', 'cu-name', p.shape === 'switch' ? x - 7 : x + w + 7, my, name, p.shape === 'switch' ? 'end' : undefined))
     return out
   }
   // The text of a slanted part stands a little towards its wide side.
