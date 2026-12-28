@@ -142,5 +142,7 @@
 .cs.cu-lamp.cu-bit-1 { fill: #ffc53d; stroke: rgb(255 197 61 / 0.35); stroke-width: 7px; }
 .nt text.cu-digit-in.cb { fill: #dfe5e7; }
 .nt text.cu-digit-in.cb.cu-bit-1 { fill: #1b1405; }
+.nt text.cu-legend { font-size: 10.5px; font-weight: 600; fill: #cfd8db; }
+.nt text.cu-legend.cu-bit-1 { fill: #3b2c05; }
 .nt text.cu-digit.cb { stroke: #182329; }
 .nt .nt-packet.cb[data-tone='now'] { fill: var(--fig-accent); }

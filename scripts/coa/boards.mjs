@@ -13,8 +13,8 @@ import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { firstInput, offered } from '../../client/src/motion/compiler/view.ts'
-import { benchKey } from '../../client/src/motion/computer/panels/bench.ts'
-import { filled, gateD, slantD } from '../../client/src/motion/computer/panels/board.ts'
+import { benchKey, rims } from '../../client/src/motion/computer/panels/bench.ts'
+import { gateD, hows, slantD } from '../../client/src/motion/computer/panels/board.ts'
 import { MODULES } from '../../client/src/motion/computer/spec.ts'
 import { viewIn } from '../../client/src/motion/network/spec.ts'
 
@@ -24,7 +24,9 @@ const FIGURES = path.join(ROOT, 'content/gate-notes/coa/machines')
 const arg = (n) => (process.argv.includes(n) ? process.argv[process.argv.indexOf(n) + 1] : undefined)
 const GATES = new Set(['and', 'or', 'not', 'buf', 'xor', 'nand', 'nor', 'xnor'])
 
-/** The corners of the first closed shape of a path, curves cut into short pieces. */
+/** The outlines of a path drawn in px (10 to a unit), each as its corners; curves are cut into short pieces. */
+const outlines = (d) => d.split(/(?=M)/).filter(Boolean).map((s) => ({ closed: s.includes('Z'), pts: corners(s).map(([x, y]) => [x / 10, y / 10]) }))
+const px = (at) => at.map((v) => v * 10)
 function corners(d) {
   const pts = []
   let at = [0, 0]
@@ -41,7 +43,7 @@ function corners(d) {
       at = p3
     }
   }
-  return pts.filter((p, i) => !i || Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) > 0.01).filter((p, i, all) => i < all.length - 1 || Math.hypot(p[0] - all[0][0], p[1] - all[0][1]) > 0.01)
+  return pts.filter((p, i) => !i || Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]) > 0.1).filter((p, i, all) => i < all.length - 1 || Math.hypot(p[0] - all[0][0], p[1] - all[0][1]) > 0.1)
 }
 
 const drawings = new Map()
@@ -64,16 +66,16 @@ for (const file of fs.readdirSync(FIGURES).filter((f) => f.endsWith('.json') && 
       if (steps.some((p) => p.hide?.length)) continue
       for (const d of [steps[0].wide, steps[0].narrow]) {
         if (!d) continue
-        const has = filled(steps, d)
-        const key = benchKey(d, has)
+        const how = hows(steps, d)
+        const key = benchKey(d, how).join('-')
         used.set(key, file)
         if (drawings.has(key)) continue
         drawings.set(key, {
-          key, cols: d.cols, rows: d.rows, wires: d.wires,
+          key, cols: d.cols, rows: d.rows, rims: rims(d), wires: d.wires,
           words: d.wires.filter((w) => w.nameAt).map((w) => [w.nameAt[0] - 4, w.nameAt[1] - 0.8, 8]),
           parts: d.parts.map((p) => ({
-            ...p, value: has.has(p.id), nameW: Math.min(p.at[2] * 0.6, (p.name ?? '').length * 0.72 + 1.2),
-            shapePts: GATES.has(p.shape) ? corners(gateD(p.shape, ...p.at)) : p.shape === 'alu' || p.shape === 'mux' ? corners(slantD(p, ...p.at)) : undefined,
+            ...p, how: how.get(p.id), nameW: Math.min(p.at[2] * 0.6, (p.name ?? '').length * 0.72 + 1.2),
+            outlines: GATES.has(p.shape) ? outlines(gateD(p.shape, ...px(p.at))) : p.shape === 'alu' || p.shape === 'mux' ? outlines(slantD(p, ...px(p.at))) : undefined,
           })),
         })
       }
@@ -93,5 +95,9 @@ if (missing.length) {
   const code = await new Promise((done) => p.on('exit', done))
   if (code) process.exit(code)
 }
-const all = fs.readdirSync(OUT).filter((f) => f.endsWith('.webp')).map((f) => f.slice(0, -5)).sort()
-fs.writeFileSync(path.join(ROOT, 'client/src/motion/computer/panels/shots.gen.ts'), `/* Written by scripts/coa/boards.mjs: the drawings that have a rendered picture in public/coa/boards. */\nexport const SHOTS: string[] = [\n${all.map((k) => `  '${k}',\n`).join('')}]\n`)
+const all = {}
+for (const f of fs.readdirSync(OUT).filter((f) => f.endsWith('.webp')).sort()) {
+  const [shape, how] = f.slice(0, -5).split('-')
+  ;(all[shape] ??= []).push(how)
+}
+fs.writeFileSync(path.join(ROOT, 'client/src/motion/computer/panels/shots.gen.ts'), `/* Written by scripts/coa/boards.mjs: the drawings that have a rendered picture in public/coa/boards. */\nexport const SHOTS: Record<string, string[]> = {\n${Object.entries(all).map(([k, v]) => `  '${k}': [${v.map((h) => `'${h}'`).join(', ')}],\n`).join('')}}\n`)
