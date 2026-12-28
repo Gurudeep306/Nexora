@@ -107,7 +107,7 @@ Y is 0 only for A = B = 1.
 :::trick{#trick-lower title="Read only the lower half" depth="quick"}
 Write the lower half as a formula: in a row a dot, side by side a plus. Put one bar over all of it. That is Y.
 
-- **Works when:** the upper half is the mirror: where the lower one is in a row, it is side by side.
+- **Works when:** the upper half is the mirror of the lower one.
 - **Fails when:** another gate follows. A NOT behind Y takes the bar away again, and the whole is an AND.
 - **Example:** A and B in a row, C beside them: $Y = \overline{A \cdot B + C}$.
 :::

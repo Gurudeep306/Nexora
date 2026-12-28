@@ -5,6 +5,7 @@
 */
 import { view, type View, type Views } from '../../compiler/view.ts'
 import { computer, type BoardPanel, type BoardPart, type Drawing, type Tone } from '../picture.ts'
+import { paper, ripple, settle } from '../logic/adding.ts'
 import { names, switches } from '../logic/numbers.ts'
 import { ways } from '../logic/ways.ts'
 
@@ -178,4 +179,10 @@ export const views: Views = {
   switches,
   /** Every new bit doubles the list of codes. */
   names,
+  /** Adding as on paper, one column a step. */
+  paper,
+  /** A row of full adders; the carry runs through them. */
+  ripple,
+  /** The same row, looked at while the carry is still on its way. */
+  settle,
 }

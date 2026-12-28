@@ -429,5 +429,209 @@
    "trick-two-level"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-03-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A full adder has the inputs A, B and C. For how many of the 8 settings is the **carry** out 1?",
+  "answer": 4,
+  "solution": [
+   "A carry needs at least two 1s.",
+   "Two 1s: 3 settings (110, 101, 011). Three 1s: 1 setting.",
+   "$3 + 1 = 4$."
+  ],
+  "concept": "Half of all settings have two or more 1s.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "The setting 111 was forgotten. It gives a carry, too."
+   },
+   {
+    "answer": 2,
+    "why": "That counts the settings with A = B = 1 only. A carry can also come from C and one other 1."
+   }
+  ],
+  "blocks": [
+   "fig-full",
+   "trick-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-03-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A full adder is built from two half adders and an OR gate. The first half adder takes A and B, the second takes the first sum and C. Now A = 0, B = 1 and C = 1. Which gates give 1?",
+  "options": [
+   {
+    "l": "A",
+    "t": "the XOR of the first half adder"
+   },
+   {
+    "l": "B",
+    "t": "the AND of the first half adder"
+   },
+   {
+    "l": "C",
+    "t": "the AND of the second half adder"
+   },
+   {
+    "l": "D",
+    "t": "the OR"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "First half adder: 0 and 1 differ, so XOR gives 1. They are not both 1, so AND gives 0.",
+   "Second half adder: it gets 1 and 1. XOR gives 0, AND gives 1.",
+   "OR gets 0 and 1 and gives 1."
+  ],
+  "concept": "Follow the bits once from left to right.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "A and B are not both 1. The carry is made in the second half adder."
+   }
+  ],
+  "blocks": [
+   "fig-full",
+   "ex-one-column"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-03-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these are the carry out of a full adder with the inputs A, B and C?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$AB + BC + AC$"
+   },
+   {
+    "l": "B",
+    "t": "$AB + C(A \\oplus B)$"
+   },
+   {
+    "l": "C",
+    "t": "$A \\oplus B \\oplus C$"
+   },
+   {
+    "l": "D",
+    "t": "$AB + C(A + B)$"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "The carry is 1 when at least two inputs are 1. That is $AB + BC + AC$.",
+   "$AB + C(A \\oplus B)$ is what the two half adders give.",
+   "With $A + B$ in place of $A \\oplus B$ only A = B = 1 changes, and there $AB$ is already 1."
+  ],
+  "concept": "Test each formula with 110, 101, 011 and 111.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "That is the sum bit. For 110 it gives 0, but the carry is 1."
+   }
+  ],
+  "blocks": [
+   "fig-full",
+   "trick-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-03-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Eight full adders stand in a row. Each needs 3 ns for its two outputs after its last input has arrived. After how many ns is the result right for **every** pair of numbers?",
+  "answer": 24,
+  "solution": [
+   "In the worst case the carry is born at place 1 and passes all eight adders.",
+   "$8 \\times 3 = 24$ ns."
+  ],
+  "concept": "Number of adders times the time of one.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "All adders start at once, but each needs the carry of its right neighbour."
+   },
+   {
+    "answer": 21,
+    "why": "The first adder needs its 3 ns too: 8 adders, not 7."
+   }
+  ],
+  "blocks": [
+   "fig-settle",
+   "fig-ripple"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-03-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Four full adders add A = 1011 and B = 0110. The last carry is not joined to anything. Which decimal number do the four sum lamps show?",
+  "answer": 1,
+  "solution": [
+   "A = 11 and B = 6, so the sum is 17.",
+   "Four lamps show at most 15. The missing carry is worth 16: $17 - 16 = 1$.",
+   "Column by column: 0001 with a carry of 1."
+  ],
+  "concept": "17 is too large by one 16.",
+  "common_wrong": [
+   {
+    "answer": 17,
+    "why": "17 needs five bits. The fifth is the carry that goes nowhere."
+   },
+   {
+    "answer": 15,
+    "why": "The lamps do not stop at the largest number. The carry falls away and the rest stays."
+   }
+  ],
+  "blocks": [
+   "trick-wrap",
+   "ex-two-bits"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-03-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Four full adders add A = 0101 and a number B. Every one of the four adders gives a **carry out of 1**. What is the smallest such B, in decimal?",
+  "answer": 11,
+  "solution": [
+   "Place 1: nothing comes in, so both bits must be 1: B has a 1 here.",
+   "Place 2: A has 0, a carry comes in, so B needs a 1.",
+   "Place 4: A has 1 and a carry comes in. That is enough: B has 0.",
+   "Place 8: A has 0, so B needs a 1. B = 1011 = 11."
+  ],
+  "concept": "Where A has a 1 and a carry comes in, B can be 0.",
+  "common_wrong": [
+   {
+    "answer": 15,
+    "why": "That works too, but at place 4 the 1 of A and the carry are already enough."
+   },
+   {
+    "answer": 10,
+    "why": "At place 1 no carry comes in, so B needs a 1 there."
+   }
+  ],
+  "blocks": [
+   "fig-ripple",
+   "ex-long"
+  ],
+  "source": "nexora"
  }
 ]
