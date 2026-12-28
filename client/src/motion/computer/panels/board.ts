@@ -7,7 +7,7 @@
 import { textWidth } from '../../layout.ts'
 import { line, type Item, type Layout, type Pt } from '../../network/panels/item.ts'
 import type { BoardPanel, BoardPart, BoardWire, Drawing, Tone } from '../picture.ts'
-import { BIT, type How, onKey, RIM, rims, scale, shotOf, SMALLEST, UNIT } from './bench.ts'
+import { BIT, type How, onKey, RIM, rims, scale, shotOf, SMALLEST, UNIT, without } from './bench.ts'
 
 const PKT = 21
 const GATES = new Set(['and', 'or', 'not', 'buf', 'xor', 'nand', 'nor', 'xnor'])
@@ -103,14 +103,16 @@ export const layout: Layout<BoardPanel> = (steps, width) => {
     return [p.id, now.how === how.get(p.id) ? now : at(least(d))]
   }))
   const wires = new Map(d.wires.map((w) => [w.id, w]))
-  // The rendered board shows every part, so a drawing that grows is drawn.
-  const shot = steps.some((s) => s.hide?.length) ? undefined : shotOf(d, how)
+  // A drawing that grows has a picture for each stage; where one is missing, the whole run is drawn.
+  const shots = steps.map((s) => shotOf(without(d, s.hide), how, [l, r]))
+  const photo = shots.every(Boolean)
 
   return {
     need: (cols - 2 * RIM) * UNIT,
     h,
     cut: [...cut],
-    steps: steps.map((s) => {
+    steps: steps.map((s, i) => {
+      const shot = photo ? shots[i] : undefined
       const out: Item[] = [shot ? { k: 'img', cls: 'cu-shot', href: shot, ...bench } : { k: 'rect', cls: 'cu-bench', r: 8, ...bench }]
       const hidden = new Set(s.hide)
       const shown = d.parts.filter((p) => !hidden.has(p.id))

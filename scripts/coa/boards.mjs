@@ -5,7 +5,7 @@
 
     node --experimental-strip-types scripts/coa/boards.mjs --python /tmp/bl/bin/python            # all that are missing
     node --experimental-strip-types scripts/coa/boards.mjs --python … --only coa-02-cycle         # of one figure
-    node --experimental-strip-types scripts/coa/boards.mjs --check                                # what is missing or left over
+    node --experimental-strip-types scripts/coa/boards.mjs --check --list                         # what is missing or left over, and how many each figure needs
 */
 import { spawn } from 'node:child_process'
 import fs from 'node:fs'
@@ -13,7 +13,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { firstInput, offered } from '../../client/src/motion/compiler/view.ts'
-import { benchKey, rims } from '../../client/src/motion/computer/panels/bench.ts'
+import { benchKey, rims, without } from '../../client/src/motion/computer/panels/bench.ts'
 import { gateD, hows, slantD } from '../../client/src/motion/computer/panels/board.ts'
 import { MODULES } from '../../client/src/motion/computer/spec.ts'
 import { viewIn } from '../../client/src/motion/network/spec.ts'
@@ -63,15 +63,16 @@ for (const file of fs.readdirSync(FIGURES).filter((f) => f.endsWith('.json') && 
     const boards = new Map()
     for (const p of (run.panels ?? []).flat()) if (p.kind === 'board') boards.set(p.id, [...(boards.get(p.id) ?? []), p])
     for (const steps of boards.values()) {
-      if (steps.some((p) => p.hide?.length)) continue
-      for (const d of [steps[0].wide, steps[0].narrow]) {
-        if (!d) continue
-        const how = hows(steps, d)
-        const key = benchKey(d, how).join('-')
-        used.set(key, file)
+      const stages = [...new Map(steps.map((s) => [JSON.stringify(s.hide ?? []), s.hide])).values()]
+      for (const [all, hide] of [steps[0].wide, steps[0].narrow].flatMap((d) => (d ? stages.map((h) => [d, h]) : []))) {
+        const [how, rim, d] = [hows(steps, all), rims(all), without(all, hide)]
+        const key = benchKey(d, how, rim).join('-')
+        if (!used.has(key)) used.set(key, file)
         if (drawings.has(key)) continue
         drawings.set(key, {
-          key, cols: d.cols, rows: d.rows, rims: rims(d), wires: d.wires,
+          key, cols: d.cols, rows: d.rows, rims: rim, wires: d.wires,
+          // Loose parts stay clear of what comes later, and are the same at every stage.
+          seed: benchKey(all, how, rim)[0], all: { parts: all.parts, wires: all.wires },
           words: d.wires.filter((w) => w.nameAt).map((w) => [w.nameAt[0] - 4, w.nameAt[1] - 0.8, 8]),
           parts: d.parts.map((p) => ({
             ...p, how: how.get(p.id), nameW: Math.min(p.at[2] * 0.6, (p.name ?? '').length * 0.72 + 1.2),
@@ -86,6 +87,7 @@ fs.mkdirSync(OUT, { recursive: true })
 const have = new Set(fs.readdirSync(OUT).filter((f) => f.endsWith('.webp')).map((f) => f.slice(0, -5)))
 const missing = [...drawings.values()].filter((d) => !have.has(d.key))
 if (!arg('--only')) for (const k of have) if (!used.has(k)) console.log(`no figure uses ${k}.webp any more`)
+if (process.argv.includes('--list')) console.log(Object.entries([...drawings.keys()].reduce((n, k) => ({ ...n, [used.get(k)]: (n[used.get(k)] ?? 0) + 1 }), {})).map((x) => x.join(' ')).join('\n'))
 console.log(`${drawings.size} drawings, ${missing.length} without a picture`)
 if (process.argv.includes('--check')) process.exit(missing.length ? 1 : 0)
 if (missing.length) {
