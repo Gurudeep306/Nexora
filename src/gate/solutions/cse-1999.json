@@ -5046,7 +5046,8 @@
         "HAVING Salary > 100000 is invalid (Salary is not grouped).",
         "Departments with no such employee are omitted; listing them with 0 needs an outer join with DEPT."
       ],
-      "verification": "Each group's COUNT(*) counts only rows that passed the salary filter."
+      "verification": "Each group's COUNT(*) counts only rows that passed the salary filter.",
+      "shortcut": "Two words decide. “For each department number” is `GROUP BY`. “With a salary greater than” speaks about one employee, so it is a `WHERE` in front of the groups.\n\n- **Works when:** the condition can be answered by looking at a single row.\n- **Fails when:** departments with 0 such employees must be listed as well. The WHERE has removed them, and a count with a condition is needed."
     }
   }
 }

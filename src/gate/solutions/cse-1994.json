@@ -3121,7 +3121,8 @@
       "pitfalls": [
         "Selecting a non-grouped column such as sname without aggregation is invalid SQL."
       ],
-      "verification": "Only grouped or aggregated columns appear in the SELECT list."
+      "verification": "Only grouped or aggregated columns appear in the SELECT list.",
+      "shortcut": "Read “in each year” as `GROUP BY year` and “youngest” as `MIN(age)`. Everything after “each” is grouped, everything measured is an aggregate.\n\n- **Works when:** the answer needs only the key of the group and numbers about the group.\n- **Fails when:** the name of the youngest student is asked too. `sname` is neither grouped nor aggregated, so a subquery is needed."
     },
     "cse-1994-b-37-a": {
       "approach": "Read the occupancy from Fig. 7: leaves hold 2–4 keys, so $d=2$; the root already has $2d=4$ keys and the last leaf is full. An insertion into a full leaf splits it, the separator overflows the root, and the root splits, adding a level.",

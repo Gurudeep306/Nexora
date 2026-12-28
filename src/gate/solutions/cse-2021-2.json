@@ -2741,7 +2741,8 @@
           "reason": "Would need `where gender = \"female\"` inside the subquery."
         }
       ],
-      "verification": "The WHERE clause of the outer query does not affect the inner query’s rows."
+      "verification": "The WHERE clause of the outer query does not affect the inner query’s rows.",
+      "shortcut": "Read only the brackets: `select avg(salary) from emp`. No WHERE and no word about the outer query, so it is the average of all employees in the company.\n\n- **Works when:** the inner query mentions nothing from outside.\n- **Fails when:** it has its own `where gender = …` or compares `deptId` with the outer row. Then the average is of that part only."
     },
     "cse-2021-2-cs-32": {
       "approach": "Draw the precedence graph from conflicting pairs (P), then check whether any transaction reads a value written by an uncommitted transaction and commits first (Q).",

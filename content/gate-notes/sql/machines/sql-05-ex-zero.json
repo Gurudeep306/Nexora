@@ -1,0 +1,34 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Pass over the NULL, or make it a zero",
+  "hint": "91, not known, 90: is the average 90.5 or 60.33?",
+  "data": {
+    "db": "college",
+    "names": [
+      "The NULL stays out",
+      "The NULL counts as 0"
+    ],
+    "asks": {
+      "r": "SELECT marks FROM enrolled WHERE course_id = 'C3' ORDER BY roll",
+      "a": "SELECT round(avg(marks), 2) AS average\nFROM enrolled\nWHERE course_id = 'C3'",
+      "b": "SELECT round(avg(coalesce(marks, 0)), 2)\n         AS average\nFROM enrolled\nWHERE course_id = 'C3'"
+    },
+    "first": [
+      "r"
+    ],
+    "lit": [
+      [
+        "avg(marks)"
+      ],
+      [
+        "coalesce(marks, 0)"
+      ]
+    ],
+    "say": [
+      "Two marks are known: 181 ÷ 2.",
+      "coalesce writes 0 in place of NULL, so there are three values: 181 ÷ 3.",
+      "Neither is wrong SQL. “Not marked yet” wants the first, “did not come, so 0” wants the second. Ask what the NULL stands for."
+    ]
+  }
+}

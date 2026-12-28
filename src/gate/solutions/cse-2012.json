@@ -1667,7 +1667,8 @@
       "verification": "Both example queries are accepted by standard SQL engines (PostgreSQL, Oracle).",
       "pitfalls": [
         "Reversing the rule: selected plain columns must be grouped; grouped columns need not be selected."
-      ]
+      ],
+      "shortcut": "Test each sentence with one short query. `SELECT count(*) FROM emp HAVING count(*) > 5` runs, so P. `SELECT count(*) FROM emp GROUP BY dept` runs, so S.\n\n- **Works when:** you go by the SQL standard and by real databases: P and S.\n- **Fails when:** you need the marks of this paper. Its official key is C, against the standard."
     },
     "cse-2012-cs-16": {
       "approach": "To move $n$ discs: move $n-1$ to the spare peg, move the largest disc once, move the $n-1$ back on top — two subproblems of size $n-1$ plus one move.",

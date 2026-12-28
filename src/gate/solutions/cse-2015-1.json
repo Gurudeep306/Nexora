@@ -1947,7 +1947,8 @@
       "pitfalls": [
         "Answering 3 by grouping on students (roll numbers) instead of on names."
       ],
-      "verification": "Distinct Student_Name values in Student = {Raj, Rohit}, and each has at least one Performance row, so there are 2 groups."
+      "verification": "Distinct Student_Name values in Student = {Raj, Rohit}, and each has at least one Performance row, so there are 2 groups.",
+      "shortcut": "Do not add any marks. Underline the column after GROUP BY and count its different values in the joined rows: Raj, Rohit. That is 2.\n\n- **Works when:** only the number of rows is asked and there is no HAVING.\n- **Fails when:** two different people share a name and you count people. The group looks at the name only."
     },
     "cse-2015-1-cs-28": {
       "approach": "Concept tested: **identifying an operator from its table** and testing its properties. The table 0, 1, 1, 0 is XOR.",

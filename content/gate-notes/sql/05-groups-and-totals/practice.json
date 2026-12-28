@@ -1,0 +1,201 @@
+[
+ {
+  "id": "nx-sql-05-01-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The average of 9 marks is 60. A tenth mark is entered, and `avg(marks)` becomes 62. What is the tenth mark?",
+  "answer": 80,
+  "solution": [
+   "Sum before: $9 \\times 60 = 540$. Sum after: $10 \\times 62 = 620$.",
+   "The difference is the new mark: $620 - 540 = 80$."
+  ],
+  "concept": "An average can be turned back into its sum.",
+  "common_wrong": [
+   {
+    "answer": 64,
+    "why": "That is the mean of 60 and 68, or 60 + 2 × 2. The new mark must lift all ten marks by 2, not only itself."
+   }
+  ],
+  "blocks": [
+   "trick-sum",
+   "fig-run"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-01-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Column `x` of table `t` holds 4, NULL, 6, NULL, 5. What is `count(*) + count(x) + avg(x)`?",
+  "answer": 13,
+  "solution": [
+   "`count(*)` counts rows: 5. `count(x)` counts known values: 3.",
+   "`avg(x)` is $15 / 3 = 5$. Together $5 + 3 + 5 = 13$."
+  ],
+  "concept": "Only count(*) sees the rows with NULL.",
+  "common_wrong": [
+   {
+    "answer": 11,
+    "why": "This divides 15 by 5 rows and gets 3. The average divides by the 3 known values."
+   }
+  ],
+  "blocks": [
+   "fig-nulls",
+   "trick-nks"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-01-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "`t(x)` has some rows, and at least one of them holds a number and at least one holds `NULL`. Which expressions **always** equal `avg(x)`? Take all divisions as exact.",
+  "options": [
+   {
+    "l": "A",
+    "t": "`sum(x) / count(*)`"
+   },
+   {
+    "l": "B",
+    "t": "`sum(x) / count(x)`"
+   },
+   {
+    "l": "C",
+    "t": "`avg(coalesce(x, 0))`"
+   },
+   {
+    "l": "D",
+    "t": "`sum(coalesce(x, 0)) / count(x)`"
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "The average is the sum of the known values divided by their number: (B).",
+   "In (D) the zeros change nothing in a sum, and `count(x)` still counts the known values only.",
+   "(A) and (C) both divide by the number of rows, which is larger here."
+  ],
+  "concept": "A zero does not change a sum, but it changes a count.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "`coalesce` turns each NULL into a value, so it is counted. The average becomes smaller, unless the sum is 0."
+   }
+  ],
+  "blocks": [
+   "ex-zero",
+   "trick-nks"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-01-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Column `x` holds 3, 3, NULL, 7, 7, 7. What is `count(x) - count(DISTINCT x)`?",
+  "answer": 3,
+  "solution": [
+   "`count(x)`: the 5 known values.",
+   "`count(DISTINCT x)`: 3 and 7, so 2. The difference is 3."
+  ],
+  "concept": "DISTINCT counts each known value once.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "This counts NULL as a third different value. `count(DISTINCT x)` passes over NULL as well."
+   }
+  ],
+  "blocks": [
+   "fig-distinct"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-01-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Table `t` has no rows. What does `SELECT count(x), sum(x), max(x) FROM t` print?",
+  "options": [
+   {
+    "l": "A",
+    "t": "No row at all"
+   },
+   {
+    "l": "B",
+    "t": "One row: 0, 0, 0"
+   },
+   {
+    "l": "C",
+    "t": "One row: 0, NULL, NULL"
+   },
+   {
+    "l": "D",
+    "t": "One row: NULL, NULL, NULL"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "An aggregate without `GROUP BY` always gives one row, also for an empty table.",
+   "Counting nothing gives 0. A sum or a largest value of nothing is not known: `NULL`."
+  ],
+  "concept": "Empty table: count is 0, all others are NULL.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "People expect a sum of nothing to be 0. SQL gives `NULL`, so write `coalesce(sum(x), 0)`."
+   },
+   {
+    "answer": "A",
+    "why": "That happens with `GROUP BY`: no row, no group. Without it there is always one row."
+   }
+  ],
+  "blocks": [
+   "ex-empty",
+   "trick-coalesce"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-01-q06",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "`emp(eid, bonus)` has 10 rows. In 4 of them `bonus` is `NULL`, in the others it is 500. What does this print?\n\n```sql\nSELECT count(*) - count(bonus), avg(bonus)\nFROM emp\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "4, 300"
+   },
+   {
+    "l": "B",
+    "t": "4, 500"
+   },
+   {
+    "l": "C",
+    "t": "0, 500"
+   },
+   {
+    "l": "D",
+    "t": "6, 300"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "10 rows minus 6 known values: 4 are missing.",
+   "The average uses the 6 known values, all 500."
+  ],
+  "concept": "count(*) - count(col) counts the NULLs.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "300 is $3000 / 10$. The four unknown values are not zeros, and they are not in the count."
+   }
+  ],
+  "blocks": [
+   "trick-nks",
+   "fig-nulls"
+  ],
+  "source": "nexora"
+ }
+]

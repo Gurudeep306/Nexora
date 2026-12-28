@@ -1,0 +1,27 @@
+{
+  "kind": "sql",
+  "view": "groups/run",
+  "title": "Four marks, five counters",
+  "hint": "Write your own marks. The average is always sum divided by count.",
+  "wide": true,
+  "data": {
+    "db": "college",
+    "asks": {
+      "rows": "SELECT marks FROM enrolled WHERE course_id = 'C1' ORDER BY roll",
+      "check": "SELECT count(marks), sum(marks), avg(marks), min(marks), max(marks) FROM enrolled WHERE course_id = 'C1'"
+    },
+    "col": "marks",
+    "show": [
+      "count(marks)",
+      "sum(marks)",
+      "avg(marks)",
+      "min(marks)",
+      "max(marks)"
+    ],
+    "tries": [
+      "50, 50, 50",
+      "10, 100",
+      "40"
+    ]
+  }
+}
