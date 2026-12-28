@@ -1,0 +1,147 @@
+# How computers evolved: outline of the extra part of COA
+
+Chapters 13 to 18 of `coa`, after the GATE syllabus. Nothing here is asked in GATE: every lesson has `scope: beyond`, and the
+course says so. Chapters 1 to 12, the figure kind `computer` and the shared parts belong to the base of the course.
+
+**What the owner asked for (2026-12-28)**
+
+- "Starting from basic architecture of computer, how it evolved slowly. I want to show each part."
+- "How computers evolved and what is the current state … how advanced we went from that small part to the very huge part."
+- "To know how today's computer works, what CPU is, what GPU is, etc., using visual representation."
+- Very visual, from scratch to the top, with animations and pictures the reader can work with.
+
+## The thread through all lessons
+
+1. **Every step is an answer.** A machine is shown because the one before it hit a wall. Each lesson opens with that wall, in numbers, and
+   ends with the next one. No list of dates and names.
+2. **One job, every machine.** "Add a million numbers" is given to each generation, and the reader sees the time fall: 9 days 6 h on the
+   relays of the Z3, 3 min 20 s on ENIAC, and so on. The times are worked out from published speeds, never typed.
+3. **The same five parts.** Input, memory, control, arithmetic, output. They are found again in every machine, in one place and one colour,
+   from Babbage's mill and store to a laptop chip.
+4. **Real machines run.** The first program of 1948 runs instruction by instruction, a triangle becomes pixels, a grid of multipliers
+   multiplies. The rules are in `client/src/motion/computer/beyond/rules/`, tested by `tests/computer-beyond.test.js`.
+
+It uses what chapters 1 and 2 teach (switch, gate, adder, latch, memory, clock, fetch and execute) and what the GATE chapters teach
+(pipeline, cache, I/O) with a link, and does not teach it again.
+
+## Chapters
+
+| # | Folder | Views file | Lessons | The question it answers |
+|---|---|---|---|---|
+| 13 | `13-how-computers-evolved` | `evolution.ts` | 6 | How did we get from gears to a chip? |
+| 14 | `14-inside-todays-cpu` | `modern.ts` | 6 | Clocks stopped rising in 2005. Why are CPUs still getting faster? |
+| 15 | `15-inside-a-gpu` | `gpu.ts` | 6 | Why does a computer need a second kind of processor? |
+| 16 | `16-memory-today` | `today.ts` | 3 | Why does a fast processor still wait? |
+| 17 | `17-how-a-chip-is-made` | `today.ts` | 3 | How do you build billions of switches? |
+| 18 | `18-todays-computer` | `today.ts` | 6 | What happens in my laptop, from the power button to the picture? |
+| | **Total** | | **30** | |
+
+## Lessons
+
+**Figure** is the main picture or animation, **Hands** is what the reader does with it. Every lesson has more, smaller figures beside these.
+
+### Chapter 13: How computers evolved
+
+| Lesson | Slug | The wall, and the answer | Figure | Hands |
+|---|---|---|---|---|
+| 1 | `gears-to-switches` | A person adds slowly and makes mistakes. A machine needs something that can stand in two or ten states: a gear, a relay, a valve | One addition in a gear wheel with its carry, in relays and in valves; then the race of a million additions, on a scale that shows days beside seconds | Turn the wheels past 9; choose the size of the job |
+| 2 | `stored-program` | ENIAC adds in 200 µs, but a new problem means days of cables and switches. Put the program in the memory | Cables pulled and set again, then the same change made by writing words; the Baby runs the first program of 1948 on its real 32 words | Choose the number whose highest factor it finds; step; change a word and see what breaks |
+| 3 | `valve-to-chip` | 18,000 valves get hot, use 150 kW and fail. The transistor, then the integrated circuit, then doubling | The same switch as valve, transistor and pattern on a chip, to scale; the number of transistors from 1971 to today on a scale of powers of ten | Pull the year; pick two chips and read the time for one doubling |
+| 4 | `memory-evolves` | The processor is fast, the memory forgets or crawls. Tubes, magnetic rings, then one capacitor for each bit | A plane of rings: half a current on two wires, one ring flips, and reading destroys what it reads | Click any ring to read or write it; leave out the write-back |
+| 5 | `cpu-on-a-chip` | Every computer needs its own software and a cabinet of parts. One architecture for a family (System/360), then a whole CPU on one chip (4004) | The five parts of a room-sized machine move together until they fit on one chip; one program runs on a small and a large model | Swap the machine under the program |
+| 6 | `the-power-wall` | Smaller was faster and no hotter, for thirty years. Then the voltage could not fall any more | Each step of shrinking: size, voltage, clock, heat; then the voltage sticks and the heat doubles | Choose the step at which the voltage sticks; hold the clock or let it run |
+
+### Chapter 14: Inside today's CPU
+
+| Lesson | Slug | The wall, and the answer | Figure | Hands |
+|---|---|---|---|---|
+| 1 | `many-at-once` | A pipeline finishes at most one instruction a cycle. Make it wide | The same ten instructions one by one, in a pipeline, and two or four wide, above each other on one clock | Width; order of the program |
+| 2 | `out-of-order` | One slow load stops everything behind it. Run what is ready, finish in order | Instructions wait in a window, overtake, and leave in the order of the program | Window size; make the load slow; edit the needs |
+| 3 | `guessing-ahead` | At each branch the core does not know what comes next. It guesses, and is usually right | A counter and a history learn a pattern of a loop; wrong work is thrown away | Type a pattern and beat the predictor; what Spectre does with thrown-away work |
+| 4 | `vectors` | The same sum for millions of pixels, each with its own instruction. One instruction, many numbers | A photo made brighter pixel by pixel, then eight at a time | Width of the vector; data that does not fit |
+| 5 | `many-cores` | One core cannot be made faster cheaply. Two cores, and then they must agree about memory | One line in three caches, with its state (MESI) and the messages; two counters that share a line and slow each other down | Read and write from any core |
+| 6 | `big-and-small-cores` | A phone sleeps most of the day. Fast cores for work, small ones for waiting, two threads on one core | Tasks land on big and small cores while time and energy are counted | Give the tasks; compare all-big, all-small and mixed |
+
+### Chapter 15: Inside a GPU
+
+| Lesson | Slug | The wall, and the answer | Figure | Hands |
+|---|---|---|---|---|
+| 1 | `triangle-to-pixels` | A full-HD screen has 2,073,600 pixels, 60 times a second. All need the same small sum | A triangle is placed, cut into pixels, coloured and hidden behind another | Pull the corners; the same rule colours the pixels |
+| 2 | `fixed-to-programmable` | Hard-wired stages can only do what they were built for. Small programs, then one kind of core for all of it | The stages of 1999 with idle units, then one pool of cores that takes any work | Change the scene and see units idle, then not |
+| 3 | `lanes-and-warps` | Thousands of cores each with its own control would be mostly control. One instruction for 32 lanes | A CPU and a GPU on the same area: where the area goes; then a warp steps through a program | Number of lanes and warps; long memory waits hidden by other warps |
+| 4 | `when-lanes-disagree` | An `if` sends lanes two ways. Both ways are walked | Lanes go dark and light; the share of useful work is counted | Write which lanes say yes; sort the data first |
+| 5 | `ai-and-matrices` | A neural network is mostly multiply and add. A grid of multipliers | A small network recognises a shape; its sum runs through a grid of cells | Change inputs and weights; count the ticks against one multiplier |
+| 6 | `cpu-gpu-or-npu` | Three processors in one laptop. Who gets which work, and what the way there costs | One job on each, with the copying drawn to scale | Choose the job and its size; find where the GPU starts to win |
+
+### Chapter 16: Memory today
+
+| Lesson | Slug | The wall, and the answer | Figure | Hands |
+|---|---|---|---|---|
+| 1 | `dram-today` | A capacitor leaks and a row opens slowly. Rows, banks, bursts, refresh; DDR, LPDDR, HBM | A read in a chip: row to the buffer, column out, row back | Two address patterns: the same row, or a new one each time |
+| 2 | `the-cost-of-moving` | Reading a number from DRAM costs 6,400 times the energy of adding it. So keep it near | Energy as areas, to scale: an addition beside a read of DRAM | Order two loops over a matrix and see the energy |
+| 3 | `flash-and-ssd` | Memory forgets without power. Charge in a trap, and blocks that must be erased whole | Pages written, moved and erased while the SSD keeps the same numbers outside | Overwrite one file again and again; wear with and without spreading |
+
+### Chapter 17: How a chip is made
+
+| Lesson | Slug | The wall, and the answer | Figure | Hands |
+|---|---|---|---|---|
+| 1 | `transistor-today` | Below some length a flat gate no longer closes. Hold the channel on three sides, then on all four | Planar, fin and nanosheet in 3D, with the current through them | Turn it; close the gate; shorten the channel |
+| 2 | `sand-to-chip` | No tool can place billions of parts. Print them all at once with light | Resist, light through a mask, develop, etch, fill, polish, again for each layer | Step the layers; a shifted mask and what it breaks; defects and yield |
+| 3 | `chiplets` | A large chip is likely to have a fault. Several small ones in one package, side by side and on top of each other | The same defects on a wafer of large and of small chips | Size of the chip and defects; the share that works |
+
+### Chapter 18: Today's computer
+
+| Lesson | Slug | What it shows | Figure | Hands |
+|---|---|---|---|---|
+| 1 | `open-a-laptop` | Every part of a laptop and its job | **The big one: from the laptop to one transistor in one zoom**, 3D: laptop, board, package, chip, core, adder, gate, transistor, with the size at each stop | Turn it, take parts out, tap a part, travel in and out |
+| 2 | `system-on-a-chip` | Why CPU, GPU, NPU, media and memory control share one chip | The floor of a chip; an app lights the blocks it uses | Choose an app |
+| 3 | `power-button` | From no power to the desktop | Each stage wakes the next: firmware, memory, loader, kernel | Break one stage and see where it stops |
+| 4 | `key-to-pixel` | One key press through every part of the machine | The way of the letter with the time at each part | Refresh rate and load; where the delay is |
+| 5 | `phone-to-supercomputer` | The same five parts in a watch, phone, laptop, server and supercomputer | The parts side by side with their numbers | Choose two machines to compare |
+| 6 | `the-whole-story` | From gears to today in one scene, and what comes next | 14 acts, one from each step above, with the job of a million numbers running through | Open any act |
+
+## Facts and their sources
+
+A number is used in a lesson only if it stands here. Where sources differ, the lesson says "about". "Today" is dated in the text ("in 2026").
+
+| Key | Fact | Source |
+|---|---|---|
+| `babbage` | Analytical Engine, conceived 1834: store and mill apart, punched cards, looping and conditional branching. Never finished | [Computer History Museum](https://www.computerhistory.org/babbage/engines/) |
+| `z3` | Z3, 12 May 1941: about 2,000 to 2,600 relays, 5 to 10 Hz, 64 words of 22 bits, addition 0.8 s, multiplication 3 s, no conditional branch | [zuse.zib.de](https://zuse.zib.de/z3), [Wikipedia](https://en.wikipedia.org/wiki/Z3_(computer)) |
+| `mark1` | Harvard Mark I, used from 1944: 3 additions a second, multiplication 6 s, 72 numbers, about 5 tons | [CMU 15-292](https://www.cs.cmu.edu/~15292/assets/slides/05-ComputersInWWII.pdf) |
+| `eniac` | ENIAC, completed 1945, shown February 1946: about 18,000 valves, 150 kW, 30 tons, 20 accumulators of ten digits, addition 200 µs. Set up with cables and switches, which could take days. Six women programmed it: Kathleen McNulty, Jean Jennings, Betty Snyder, Marlyn Wescoff, Frances Bilas, Ruth Lichterman | [Penn Engineering](https://www.engineering.upenn.edu/about/history-heritage/eniac/), [Wikipedia](https://en.wikipedia.org/wiki/ENIAC) |
+| `baby` | Manchester Baby, 21 June 1948: 32 words of 32 bits, 7 instructions, about 1.2 ms each; the highest factor of 2^18 took 52 minutes, about 2.1 million instructions | [University of Manchester](https://curation.cs.manchester.ac.uk/computer50/www.computer50.org/mark1/new.baby.html); listing: [Edinburgh HASE](https://homepages.inf.ed.ac.uk/rni/hase/models/mu_baby/index.html) |
+| `silicon` | Transistor December 1947; integrated circuit 1958 (Kilby) and 1959 (Noyce); MOS transistor 1960; CMOS 1963; Moore 1965 | [CHM Silicon Engine](https://www.computerhistory.org/siliconengine/timeline) |
+| `core` | Magnetic cores on Whirlwind, summer 1953: 32 × 32 × 16; 9 µs against about 25 µs for its tubes; a read destroys the value | [Wikipedia](https://en.wikipedia.org/wiki/Magnetic-core_memory) |
+| `dram` | Intel 1103, 1970: 1,024 bits, 1 cent a bit | [CHM Storage Engine](https://www.computerhistory.org/storageengine/semiconductors-compete-with-magnetic-cores/) |
+| `s360` | System/360, 7 April 1964: one compatible family, six models, a fiftyfold range, the 8-bit byte | [IBM](https://www.ibm.com/history/system-360) |
+| `4004` | Intel 4004, November 1971: 2,300 transistors, lines of 10 µm, made for a Busicom calculator | [Intel](https://www.intel.com/content/www/us/en/history/museum-story-of-intel-4004.html) |
+| `chips` | Transistor counts of the other chips | [Wikipedia](https://en.wikipedia.org/wiki/Transistor_count) |
+| `dennard` | A step of 0.7: size, voltage and delay × 0.7, clock × 1.4, power of the area unchanged. Broke down around 2005 to 2007 | [Wikipedia](https://en.wikipedia.org/wiki/Dennard_scaling) |
+| `firestorm` | Apple M1 large core: 8 instructions a cycle, 14 execution units, over 600 operations under way (measured, not published by Apple) | [Dougall Johnson](https://dougallj.github.io/applecpu/firestorm.html) |
+| `gpu` | GeForce 256, 1999: 17 million transistors, four pixel pipelines. GeForce 3, 2001: programmable. GeForce 8800, November 2006: 128 equal processors | [Wikipedia](https://en.wikipedia.org/wiki/GeForce_256), [NVIDIA Research](https://research.nvidia.com/sites/default/files/pubs/2007-02_How-GPUs-Work/04085637.pdf) |
+| `warp` | A warp is 32 threads in lockstep; GeForce 8800 Ultra: 16 groups of 8, 12,288 threads | [CMU 18-742](https://www.cs.cmu.edu/~18742/lectures/21-gpu.pdf) |
+| `tpu` | First TPU: 65,536 multipliers of 8 bits, 92 trillion operations a second | [Jouppi and others, 2017](https://arxiv.org/abs/1704.04760v1) |
+| `energy` | At 45 nm: 32-bit add 0.1 pJ, 32-bit read of 8 KB SRAM 5 pJ, of DRAM 640 pJ | Horowitz, ISSCC 2014, as given by [MIT 6.5930](https://csg.csail.mit.edu/6.5930/lectures/L11-Advanced_Tech.pdf) |
+| `n2` | TSMC N2, first with nanosheets, in volume production since the end of 2025 | [Tom's Hardware](https://www.tomshardware.com/tech-industry/semiconductors/tsmc-begins-quietly-volume-production-of-2nm-class-chips-first-gaa-transistor-for-tsmc-claims-up-to-15-percent-improvement-at-iso-power) |
+| `panther` | Intel Panther Lake, January 2026: up to 4 large, 8 small and 4 low-power cores, up to 12 GPU cores, an NPU of up to 50 trillion operations a second, several tiles in one package | [Wikipedia](https://en.wikipedia.org/wiki/Panther_Lake_(microprocessor)) |
+| `m5` | Apple M5, October 2025: up to 4 large and 6 small cores, 10 GPU cores, 16-core Neural Engine, 153 GB/s, up to 32 GB shared by all | [Apple](https://www.apple.com/newsroom/2025/10/apple-unleashes-m5-the-next-big-leap-in-ai-performance-for-apple-silicon/) |
+| `rubin` | NVIDIA Rubin, 2026: 336 billion transistors on two large dies, 288 GB of HBM4 at up to 22 TB/s | [Digital Citizen](https://www.digitalcitizen.life/nvidia-rubin-gpu-packs-336-billion-transistors-and-targets-10-times-higher-agentic-ai-efficiency/) (to be checked against NVIDIA's own page before use) |
+
+**Still to be sourced before their lessons are written:** DRAM timings and refresh, HBM, NAND pages and blocks, lithography steps and EUV, yield, boot stages,
+input and display delay, System/360 microcode, the transistor counts of a gate and an adder at each stop of the zoom.
+
+**Claims to be careful with**
+
+- "First computer" depends on the definition. Say what was first at what: programmable (Z3), electronic and general (ENIAC), running a program from its own memory (Baby).
+- The stored program is not von Neumann's alone: the report of 1945 carries his name and describes the work of the ENIAC group.
+- "2 nm" is the name of a process, not a length on the chip.
+- The Baby's counter moves on before the fetch, so a jump names the line before the one it wants.
+- A GPU "core" of a maker's data sheet is a lane, not a core in the sense of a CPU.
+- NVIDIA coined "GPU" for the consumer market in 1999; graphics processors existed before.
+
+## Order of work
+
+1. The rules, with tests (done: `baby`, `eras`, `scaling`, `schedule`, `gpu`, `memory`).
+2. Lesson 13-02 `stored-program` as the model of this part, once the figure kind `computer` is on the shared branch.
+3. The rest of chapter 13, then 18-01 (the zoom), then chapters 14 to 17, and 18 last.

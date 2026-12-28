@@ -1,0 +1,186 @@
+'use strict';
+// "How computers evolved" (docs/gate/coa/BEYOND.md): the machines behind its figures are exact. Each is compared with
+// an independent way of working, or with a published fact.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+const load = (f) => import(pathToFileURL(path.join(__dirname, '../client/src/motion/computer/beyond/rules', `${f}.ts`)).href);
+
+/** The same numbers on every run. */
+const dice = (seed) => () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
+
+test('the Baby runs its real first program and finds the highest factor', async () => {
+  const { baby, run, highestFactor, encode, decode, ANSWER, INSTRUCTION_MS } = await load('baby');
+  for (const a of [2, 6, 7, 12, 35, 97, 360, 1001]) {
+    let best = a - 1;
+    while (a % best) best--;
+    const m = run(baby(highestFactor(a)));
+    assert.ok(m.stopped, `${a} stops`);
+    assert.equal(m.store[ANSWER], best, `highest factor of ${a}`);
+  }
+  // The long run of 1948: 2^18, which took 52 minutes and about 3.5 million accesses of the store.
+  const m = run(baby(highestFactor(2 ** 18)));
+  assert.equal(m.store[ANSWER], 2 ** 17);
+  assert.ok(m.count > 1.8e6 && m.count < 2.6e6, `${m.count} instructions`);
+  const minutes = (m.count * INSTRUCTION_MS) / 60000;
+  assert.ok(minutes > 35 && minutes < 60, `${minutes} minutes`);
+  assert.deepEqual(decode(encode('SUB', 26)), { op: 'SUB', line: 26 });
+  assert.throws(() => highestFactor(1));
+});
+
+test('one million additions through the generations', async () => {
+  const { ERAS, timeFor, timesFaster, human, doubling, CHIPS } = await load('eras');
+  const [z3, , eniac] = ERAS;
+  assert.equal(human(timeFor(1e6, z3)), '9 days 6 h');
+  assert.equal(human(timeFor(1e6, eniac)), '3 min 20 s');
+  assert.equal(Math.round(timesFaster(z3, eniac)), 4000);
+  assert.equal(human(200e-6), '200 µs');
+  assert.equal(human(2.5e-10), '250 ps');
+  assert.equal(human(3600), '1 h');
+  const span = doubling(CHIPS[0], CHIPS.at(-1));
+  assert.ok(span > 2 && span < 2.5, `a doubling every ${span} years`);
+});
+
+test('shrinking keeps the power of a chip until the voltage is stuck', async () => {
+  const { shrink } = await load('scaling');
+  for (const g of shrink(5)) assert.ok(Math.abs(g.power - 1) < 1e-9);
+  const stuck = shrink(5, { stuck: 2 });
+  assert.ok(stuck[5].power > 7 && stuck[5].power < 9, 'about double each step');
+  const held = shrink(5, { stuck: 2, hold: true });
+  assert.equal(held[5].clock, held[2].clock);
+  assert.ok(held[5].power < stuck[5].power);
+  assert.ok(Math.abs(held[1].count - 2.04) < 0.01);
+});
+
+test('schedules respect needs, width, window and program order', async () => {
+  const { schedule, chain, needs } = await load('schedule');
+  const roll = dice(7);
+  for (let round = 0; round < 300; round++) {
+    const code = Array.from({ length: 1 + Math.floor(roll() * 14) }, (_, i) => ({
+      text: `i${i}`, to: `r${Math.floor(roll() * 5)}`, from: [`r${Math.floor(roll() * 5)}`, `r${Math.floor(roll() * 5)}`], lat: 1 + Math.floor(roll() * 4),
+    }));
+    const need = needs(code);
+    const cycles = {};
+    for (const order of ['one by one', 'in order', 'out of order']) for (const width of [1, 2, 4]) {
+      const window = 8;
+      const { slots, cycles: n } = schedule(code, { width, order, window });
+      cycles[order + width] = n;
+      slots.forEach((s, i) => {
+        assert.ok(s.fetch >= 1 && s.issue >= s.fetch + 2 && s.done === s.issue + code[i].lat && s.retire >= s.done);
+        for (const j of need[i]) assert.ok(s.issue >= slots[j].done, 'its inputs are there');
+        if (i) assert.ok(s.retire >= slots[i - 1].retire, 'retires in program order');
+        if (i && order !== 'out of order') assert.ok(s.issue >= slots[i - 1].issue);
+      });
+      if (order === 'one by one') continue;
+      for (const part of ['fetch', 'issue', 'retire']) for (const s of slots) assert.ok(slots.filter((t) => t[part] === s[part]).length <= width, `${part} width`);
+      if (order === 'out of order') for (let c = 1; c <= n; c++) assert.ok(slots.filter((s) => s.fetch <= c && s.retire > c).length <= window, 'window');
+      assert.ok(n >= chain(code), 'never faster than its longest chain');
+    }
+    assert.ok(cycles['in order1'] <= cycles['one by one1']);
+  }
+});
+
+test('out of order passes a slow load, and a longer memory guesses a pattern', async () => {
+  const { schedule, guesses } = await load('schedule');
+  const code = [
+    { text: 'r1 = load A', to: 'r1', from: [], lat: 10 },
+    { text: 'r2 = r1 + 1', to: 'r2', from: ['r1'], lat: 1 },
+    ...Array.from({ length: 6 }, (_, i) => ({ text: `r${i + 3} = …`, to: `r${i + 3}`, from: [], lat: 3 })),
+  ];
+  const inOrder = schedule(code, { width: 2, order: 'in order' });
+  const ooo = schedule(code, { width: 2, order: 'out of order', window: 16 });
+  assert.ok(ooo.cycles < inOrder.cycles);
+  assert.ok(ooo.slots[7].issue < ooo.slots[1].issue);
+  const wrong = (kind, s, bits) => guesses(s, kind, bits).filter((g) => !g.right).length;
+  const loop = '1110'.repeat(20);
+  assert.equal(wrong('always', loop), 20);
+  assert.equal(wrong('last time', loop), 39);
+  assert.equal(wrong('two bits', loop), 20);
+  assert.ok(wrong('history', loop, 3) <= 3);
+});
+
+test('two triangles that share an edge cover every pixel exactly once', async () => {
+  const { cover } = await load('gpu');
+  const roll = dice(11);
+  for (let round = 0; round < 200; round++) {
+    const at = () => [Math.floor(roll() * 17), Math.floor(roll() * 17)];
+    const mid = [Math.floor(1 + roll() * 15), Math.floor(1 + roll() * 15)];
+    const square = [[0, 0], [16, 0], [16, 16], [0, 16]];
+    const seen = new Map();
+    square.forEach((p, i) => {
+      const tri = [p, square[(i + 1) % 4], mid];
+      if (round % 2) tri.reverse();
+      for (const px of cover(tri, 16, 16)) {
+        const k = `${px.x},${px.y}`;
+        seen.set(k, (seen.get(k) ?? 0) + 1);
+        assert.ok(Math.abs(px.share[0] + px.share[1] + px.share[2] - 1) < 1e-9);
+        const x = px.share.reduce((s, v, n) => s + v * tri[n][0], 0);
+        assert.ok(Math.abs(x - px.x - 0.5) < 1e-9, 'the shares lead back to the pixel');
+      }
+    });
+    assert.equal(seen.size, 256);
+    assert.ok([...seen.values()].every((n) => n === 1));
+    cover([at(), at(), at()], 16, 16);
+  }
+});
+
+test('lanes in lockstep give the same results as one after another', async () => {
+  const { lockstep } = await load('gpu');
+  const program = [
+    { text: 'y = x × 2', run: (l) => { l.y = l.x * 2; } },
+    { text: 'if x is odd', when: (l) => l.x % 2 === 1, then: [{ text: 'y = y + 1', run: (l) => { l.y += 1; } }, { text: 'y = y × 3', run: (l) => { l.y *= 3; } }], other: [{ text: 'y = 0', run: (l) => { l.y = 0; } }] },
+  ];
+  const lanes = [1, 2, 3, 4, 5, 6, 7, 8].map((x) => ({ x }));
+  const all = lockstep(program, lanes);
+  const alone = lanes.map((l) => lockstep(program, [l]).beats.at(-1).lanes[0].y);
+  assert.deepEqual(all.beats.at(-1).lanes.map((l) => l.y), alone);
+  assert.equal(all.beats.length, 5);
+  assert.equal(all.busy, (8 + 8 + 4 + 4 + 4) / 40);
+  const agree = lockstep(program, [2, 4, 6].map((x) => ({ x })));
+  assert.equal(agree.busy, 1);
+});
+
+test('the grid of multipliers gives the matrix product', async () => {
+  const { systolic } = await load('gpu');
+  const roll = dice(3);
+  const make = (r, c) => Array.from({ length: r }, () => Array.from({ length: c }, () => Math.floor(roll() * 10)));
+  for (let round = 0; round < 100; round++) {
+    const [k, n, m] = [1, 2, 3].map(() => 1 + Math.floor(roll() * 4));
+    const [X, W] = [make(k, n), make(n, m)];
+    const { ticks, result } = systolic(X, W);
+    assert.deepEqual(result, X.map((row) => W[0].map((_, j) => row.reduce((s, v, i) => s + v * W[i][j], 0))));
+    assert.equal(ticks.length, k + n + m - 2);
+  }
+});
+
+test('a read of core memory destroys a 1 and disturbs nothing else', async () => {
+  const { readCore } = await load('memory');
+  const plane = [[0, 1, 0], [1, 1, 0], [0, 0, 1]];
+  const one = readCore(plane, 1, 1);
+  assert.deepEqual([one.value, one.flipped, one.half.length], [1, true, 4]);
+  assert.deepEqual(one.after, [[0, 1, 0], [1, 0, 0], [0, 0, 1]]);
+  assert.equal(readCore(plane, 0, 0).flipped, false);
+  assert.throws(() => readCore(plane, 3, 0));
+});
+
+test('caches always agree: a read gives the last value written', async () => {
+  const { access, fresh } = await load('memory');
+  const roll = dice(5);
+  for (let round = 0; round < 200; round++) {
+    let s = fresh(3, 9);
+    let last = 9;
+    for (let i = 0; i < 40; i++) {
+      const core = Math.floor(roll() * 3);
+      const write = roll() < 0.4 ? i : undefined;
+      if (write !== undefined) last = write;
+      const told = access(s, { core, write });
+      assert.equal(told.value, last);
+      s = told.after;
+      const held = s.states.filter((x) => x !== 'I');
+      if (held.some((x) => x === 'M' || x === 'E')) assert.equal(held.length, 1, s.states.join(''));
+      s.states.forEach((x, n) => x !== 'I' && assert.equal(s.values[n], last));
+      if (!s.states.includes('M')) assert.equal(s.memory, last);
+    }
+  }
+});
