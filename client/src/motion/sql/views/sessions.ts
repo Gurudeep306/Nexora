@@ -103,7 +103,8 @@ export function play(d: Sessions, level: Level): Now[] {
   })
 }
 
-const short = (sql: string) => /^\s*(\w+)/.exec(sql)![1].toUpperCase()
+/** The word on a statement's bar: what it does, not the BEGIN before it. */
+const short = (sql: string) => /^\s*(?:BEGIN\s*;\s*)?(\w+)/i.exec(sql)![1].toUpperCase()
 /** One statement's end in a few words. */
 export function told(name: string, o: Outcome): string {
   if (o.status === 'waiting') return `${name} waits`
