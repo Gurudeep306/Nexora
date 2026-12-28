@@ -68,7 +68,8 @@
         "v": "30",
         "tone": "done"
        }
-      ]
+      ],
+      "beside": true
      }
     ]
    },
@@ -136,7 +137,8 @@
         "v": "30, 12",
         "tone": "done"
        }
-      ]
+      ],
+      "beside": true
      }
     ]
    },
@@ -204,7 +206,8 @@
         "v": "42",
         "tone": "done"
        }
-      ]
+      ],
+      "beside": true
      }
     ]
    },
@@ -273,7 +276,8 @@
         "addr": "slate",
         "v": "42"
        }
-      ]
+      ],
+      "beside": true
      }
     ]
    },
@@ -342,7 +346,8 @@
         "addr": "slate",
         "v": "42"
        }
-      ]
+      ],
+      "beside": true
      }
     ],
     "result": "Box 10 holds 42"
