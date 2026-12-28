@@ -1,0 +1,163 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "Where did the money go?",
+ "hint": "An empty box means: as before.",
+ "data": {
+  "steps": [
+   {
+    "title": "Two numbers in the morning",
+    "why": "You want to know in the evening how much money you have. Keeping both numbers in your head all day will go wrong. So you draw two columns.",
+    "panels": [
+     {
+      "id": "b",
+      "kind": "table",
+      "cols": [
+       "what happened",
+       "purse",
+       "bank"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "morning",
+         "200",
+         "1000"
+        ],
+        "tone": "now"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "One row for each thing that happens",
+    "why": "The bus costs 20. The purse changes, the bank does not. So only one box gets a number.",
+    "panels": [
+     {
+      "id": "b",
+      "kind": "table",
+      "cols": [
+       "what happened",
+       "purse",
+       "bank"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "morning",
+         "200",
+         "1000"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "bus: 20",
+         "180",
+         ""
+        ],
+        "tone": "now"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Some things change both",
+    "why": "500 move from the bank to the purse. One row, two new numbers.",
+    "panels": [
+     {
+      "id": "b",
+      "kind": "table",
+      "cols": [
+       "what happened",
+       "purse",
+       "bank"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "morning",
+         "200",
+         "1000"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "bus: 20",
+         "180",
+         ""
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "from the bank: 500",
+         "680",
+         "500"
+        ],
+        "tone": "now"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The answer stands at the bottom",
+    "why": "For each column take the last number in it: 600 in the purse, 500 in the bank. You never had to remember anything.",
+    "panels": [
+     {
+      "id": "b",
+      "kind": "table",
+      "cols": [
+       "what happened",
+       "purse",
+       "bank"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "morning",
+         "200",
+         "1000"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "bus: 20",
+         "180",
+         ""
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "from the bank: 500",
+         "680",
+         "500"
+        ]
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "lunch: 80",
+         "600",
+         ""
+        ],
+        "tone": "now"
+       }
+      ]
+     }
+    ],
+    "result": "Purse 600, bank 500"
+   }
+  ]
+ }
+}

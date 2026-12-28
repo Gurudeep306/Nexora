@@ -1,0 +1,30 @@
+{
+ "kind": "computer",
+ "view": "modes/layout",
+ "title": "Every instruction gets its address",
+ "hint": "Change what an address names, and compare the last row.",
+ "wide": true,
+ "data": {
+  "code": [
+   {
+    "t": "LOAD R1, X",
+    "words": 2
+   },
+   {
+    "t": "ADD R1, R2",
+    "words": 1
+   },
+   {
+    "t": "STORE R1, Y",
+    "words": 2
+   },
+   {
+    "t": "HALT",
+    "words": 1
+   }
+  ],
+  "start": 1000,
+  "bytes": 4,
+  "by": "byte"
+ }
+}

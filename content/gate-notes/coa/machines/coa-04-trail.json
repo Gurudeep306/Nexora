@@ -1,0 +1,96 @@
+{
+ "kind": "computer",
+ "view": "modes/trail",
+ "title": "Ten ways to an operand",
+ "hint": "Four of these carry the number 500. Compare what they do with it.",
+ "wide": true,
+ "data": {
+  "at": 490,
+  "regs": {
+   "R2": 501,
+   "R3": 2
+  },
+  "mem": [
+   {
+    "a": 500,
+    "v": 503
+   },
+   {
+    "a": 501,
+    "v": 7
+   },
+   {
+    "a": 502,
+    "v": 12
+   },
+   {
+    "a": 503,
+    "v": 9
+   }
+  ],
+  "cases": [
+   {
+    "name": "Immediate",
+    "text": "LOAD R1, #500",
+    "mode": "immediate",
+    "a": 500
+   },
+   {
+    "name": "Direct",
+    "text": "LOAD R1, 500",
+    "mode": "direct",
+    "a": 500
+   },
+   {
+    "name": "Indirect",
+    "text": "LOAD R1, @500",
+    "mode": "indirect",
+    "a": 500
+   },
+   {
+    "name": "Register",
+    "text": "MOVE R1, R3",
+    "mode": "register",
+    "reg": "R3"
+   },
+   {
+    "name": "Register indirect",
+    "text": "LOAD R1, (R2)",
+    "mode": "register-indirect",
+    "reg": "R2"
+   },
+   {
+    "name": "Displacement",
+    "text": "LOAD R1, 500(R3)",
+    "mode": "displacement",
+    "a": 500,
+    "reg": "R3"
+   },
+   {
+    "name": "Base + index",
+    "text": "LOAD R1, (R2+R3)",
+    "mode": "base-index",
+    "reg": "R2",
+    "index": "R3"
+   },
+   {
+    "name": "PC-relative",
+    "text": "LOAD R1, 11(PC)",
+    "mode": "relative",
+    "a": 11
+   },
+   {
+    "name": "Auto-increment",
+    "text": "LOAD R1, (R2)+",
+    "mode": "auto-increment",
+    "reg": "R2"
+   },
+   {
+    "name": "Auto-decrement",
+    "text": "LOAD R1, -(R2)",
+    "mode": "auto-decrement",
+    "reg": "R2"
+   }
+  ]
+ }
+}

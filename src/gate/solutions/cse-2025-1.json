@@ -4405,7 +4405,7 @@
           "reason": "24 leaves only 8 bits, which cannot hold a 6-bit opcode and a 6-bit register number."
         }
       ],
-      "shortcut": "$32 - \\lceil \\log_2 50 \\rceil - \\log_2 64 = 32 - 6 - 6 = 20$.",
+      "shortcut": "50 → 64 → 6 bits for the opcode, 64 registers → 6 bits. The instruction names **one** register, so $32 - 6 - 6 = 20$: option **B**.\n\n- **Works when:** the named register is both source and destination, as in the comment.\n- **Fails when:** the format has a second register field. Then 14 bits would be left.",
       "pitfalls": [
         "Taking $\\lfloor \\log_2 50 \\rfloor = 5$ opcode bits (only 32 opcodes).",
         "Reserving two or three register fields as in a generic three-address format; this instruction uses only R1."

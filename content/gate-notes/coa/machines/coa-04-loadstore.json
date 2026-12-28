@@ -1,0 +1,24 @@
+{
+ "kind": "computer",
+ "view": "formats/statement",
+ "title": "Nothing is added in memory",
+ "hint": "Write a statement of your own, with capital letters.",
+ "wide": true,
+ "data": {
+  "tries": [
+   "Z = X + Y",
+   "Z = X - Y - W",
+   "Z = (X + Y) * W"
+  ],
+  "machines": [
+   "ls"
+  ],
+  "values": {
+   "X": 6,
+   "Y": 4,
+   "W": 3,
+   "V": 2,
+   "Z": 0
+  }
+ }
+}

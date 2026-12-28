@@ -112,7 +112,8 @@
           "reason": "Immediate addressing holds constants, not loops."
         }
       ],
-      "verification": "Only (C) gives immediate → constants and indirect → pointers together."
+      "verification": "Only (C) gives immediate → constants and indirect → pointers together.",
+      "shortcut": "Indirect – pointers (X–2), immediate – constants (Y–3). Only **C** has both; auto-decrement is left for loops.\n\n- **Works when:** each mode has one use in the list.\n- **Fails when:** two modes compete for “loops”. Then compare the step."
     },
     "cse-2000-a-1-11": {
       "approach": "Read the declarator: `[]` binds tighter than `*`, so `*s[10]` is an array of 10 pointers.",

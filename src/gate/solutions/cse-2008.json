@@ -2031,7 +2031,8 @@
           "reason": "Includes the false statement II."
         }
       ],
-      "verification": "Example: the MC68000 mode `(A0)+` adds 1, 2 or 4 to A0 for byte, word or long operands — confirming III."
+      "verification": "Example: the MC68000 mode `(A0)+` adds 1, 2 or 4 to A0 for byte, word or long operands — confirming III.",
+      "shortcut": "The step is the size of the item: III is true. The register alone is the address, so nothing must be calculated before: II is false. It names a fixed place, so it does not help to move code: I is false. **C**.\n\n- **Works when:** the ALU can add the step while memory works.\n- **Fails when:** a design wants to do both in one cycle. That is speed, not a need."
     },
     "cse-2008-cs-34": {
       "approach": "RFE restores the saved PC and processor status (including the mode bit), so it must be privileged and must execute atomically. The accepted key (D) additionally treats RFE as a trap-type instruction.",
@@ -2249,7 +2250,8 @@
       "pitfalls": [
         "Thinking register windows reduce instruction fetches."
       ],
-      "verification": "SPARC: the caller's `%o0–%o7` become the callee's `%i0–%i7` — parameter passing with no memory traffic."
+      "verification": "SPARC: the caller's `%o0–%o7` become the callee's `%i0–%i7` — parameter passing with no memory traffic.",
+      "shortcut": "The overlap carries parameters, the window holds locals: I. Fetches stay as they are: III is out, and D with it. Windows are still saved and restored when they run out, so the key leaves II aside: **A**.\n\n- **Works when:** the question asks what the **overlap** saves.\n- **Fails when:** any saving counts. Windows also make most saves at a call unnecessary, so II can be argued."
     },
     "cse-2008-cs-38": {
       "approach": "The data TLB translates the virtual address of the data operand into a physical address, so it needs the complete effective (virtual) address — available only after effective-address calculation finishes.",

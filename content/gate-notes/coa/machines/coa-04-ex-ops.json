@@ -1,0 +1,41 @@
+{
+ "kind": "computer",
+ "view": "formats/split",
+ "title": "What is left for the opcode",
+ "rest": "last",
+ "data": {
+  "width": 24,
+  "sets": {
+   "regs": {
+    "label": "Registers",
+    "what": "registers",
+    "value": 32,
+    "min": 8,
+    "max": 64,
+    "step": 1
+   }
+  },
+  "fields": [
+   {
+    "id": "rd",
+    "name": "reg",
+    "of": "regs"
+   },
+   {
+    "id": "rs",
+    "name": "reg",
+    "of": "regs"
+   },
+   {
+    "id": "rt",
+    "name": "reg",
+    "of": "regs"
+   },
+   {
+    "id": "op",
+    "name": "opcode",
+    "rest": "codes"
+   }
+  ]
+ }
+}

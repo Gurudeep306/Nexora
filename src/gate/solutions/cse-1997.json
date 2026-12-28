@@ -1904,7 +1904,8 @@
       "pitfalls": [
         "Ignoring that exponentiation has higher precedence (and is right-associative), changing the evaluation order."
       ],
-      "verification": "Code for op=+ : LOAD a, MUL b, MUL c, ADD d — no temporary; for ↑ one needs LOAD c, POW d first, so a*b must be stored."
+      "verification": "Code for op=+ : LOAD a, MUL b, MUL c, ADD d — no temporary; for ↑ one needs LOAD c, POW d first, so a*b must be stored.",
+      "shortcut": "After $(a * b) * c$ the next operator must not bind tighter. + and * do not, ↑ does: it would first need $c \\uparrow d$ in the only register. **A**.\n\n- **Works when:** the right operand can be taken straight from memory.\n- **Fails when:** only registers may be operands. Then even a sum needs a second one."
     },
     "cse-1997-a-35": {
       "approach": "Write $\\ln 7=\\int_1^7\\frac{dx}{x}$, bound $|f''|$ on $[1,7]$ and solve the error inequality for $h$, then $n=(b-a)/h$.",

@@ -1,0 +1,105 @@
+{
+ "kind": "computer",
+ "view": "modes/trail",
+ "title": "The mode follows from the C code",
+ "hint": "Choose a piece of C. What is fixed there, and what can change?",
+ "wide": true,
+ "data": {
+  "regs": {
+   "R1": 700,
+   "R2": 2,
+   "R3": 800
+  },
+  "mem": [
+   {
+    "a": 600,
+    "v": 3,
+    "name": "x"
+   },
+   {
+    "a": 604,
+    "v": 704,
+    "name": "p"
+   },
+   {
+    "a": 700,
+    "v": 11,
+    "name": "a[0]"
+   },
+   {
+    "a": 704,
+    "v": 12,
+    "name": "a[1]"
+   },
+   {
+    "a": 708,
+    "v": 13,
+    "name": "a[2]"
+   },
+   {
+    "a": 800,
+    "v": 90,
+    "name": "s.marks"
+   },
+   {
+    "a": 804,
+    "v": 65,
+    "name": "s.grade"
+   }
+  ],
+  "cases": [
+   {
+    "name": "Immediate",
+    "text": "ADD R4, #5",
+    "mode": "immediate",
+    "a": 5,
+    "c": "x + 5",
+    "why": "5 is a constant. It is known when the program is written."
+   },
+   {
+    "name": "Direct",
+    "text": "LOAD R4, 600",
+    "mode": "direct",
+    "a": 600,
+    "c": "x",
+    "why": "x is one variable at a fixed place."
+   },
+   {
+    "name": "Indirect",
+    "text": "LOAD R4, @604",
+    "mode": "indirect",
+    "a": 604,
+    "c": "*p",
+    "why": "p holds an address, and we want what stands there."
+   },
+   {
+    "name": "Base + index",
+    "text": "LOAD R4, (R1+R2)",
+    "mode": "base-index",
+    "reg": "R1",
+    "index": "R2",
+    "size": 4,
+    "c": "a[i]",
+    "why": "The array begins at a fixed place, and i changes. An int has 4 bytes."
+   },
+   {
+    "name": "Displacement",
+    "text": "LOAD R4, 4(R3)",
+    "mode": "displacement",
+    "a": 4,
+    "reg": "R3",
+    "c": "s.grade",
+    "why": "grade always lies 4 bytes behind the start of the struct."
+   },
+   {
+    "name": "Auto-increment",
+    "text": "LOAD R4, (R1)+",
+    "mode": "auto-increment",
+    "reg": "R1",
+    "size": 4,
+    "c": "*q++",
+    "why": "Take the item, then let the pointer go to the next one. Here q is kept in R1."
+   }
+  ]
+ }
+}

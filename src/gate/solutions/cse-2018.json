@@ -823,7 +823,8 @@
       "pitfalls": [
         "Associating microprogrammed control with RISC — that is a CISC trait."
       ],
-      "verification": "Matches the standard RISC feature list (e.g. MIPS: 32-bit instructions, load/store, hardwired control)."
+      "verification": "Matches the standard RISC feature list (e.g. MIPS: 32-bit instructions, load/store, hardwired control).",
+      "shortcut": "Ask of each one: does it make one instruction simpler? Register-only arithmetic, one length, a wired control unit: three times yes. So **D**, all three.\n\n- **Works when:** the question asks for what is typical.\n- **Fails when:** it asks about one real chip, which can mix both styles."
     },
     "cse-2018-cs-6": {
       "approach": "The subset construction turns an $n$-state NFA into a DFA whose states are subsets of the NFA states — at most $2^n$. Minimisation can only reduce that count.",
@@ -3781,7 +3782,8 @@
       "pitfalls": [
         "Giving each type a fixed-width opcode field instead of sharing the encoding space."
       ],
-      "verification": "In opcode-bit terms: 4 bits for Type-1 leave 12 patterns; Type-2 uses 8 ⇒ 4 left; extending by 2 bits gives 16, Type-3 uses 14 ⇒ 2 left; extending by 4 bits gives $2\\times16=32$."
+      "verification": "In opcode-bit terms: 4 bits for Type-1 leave 12 patterns; Type-2 uses 8 ⇒ 4 left; extending by 2 bits gives 16, Type-3 uses 14 ⇒ 2 left; extending by 4 bits gives $2\\times16=32$.",
+      "shortcut": "Operand bits 12, 12, 10, 6. In words: $2^{16} - (4 + 8) \\cdot 2^{12} - 14 \\cdot 2^{10} = 2048$, and $2048 / 2^6 = 32$.\n\n- **Works when:** Type-4 has the fewest operand bits.\n- **Fails when:** another type had fewer operand bits than the one asked for. Then round down."
     },
     "cse-2018-cs-52": {
       "approach": "Read L1 off the automaton (ε plus odd-length strings of 0), then compute successive powers until they stop changing.",

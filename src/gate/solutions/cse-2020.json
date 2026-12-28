@@ -3610,7 +3610,8 @@
       "pitfalls": [
         "Answering 16 − 8 = 8 forgets that one 4-bit R-slot, extended by 2 more bits, holds 4 I-type opcodes."
       ],
-      "verification": "$14 \\times 2^{12} + 8 \\times 2^{10} = 57344 + 8192 = 65536 = 2^{16}$."
+      "verification": "$14 \\times 2^{12} + 8 \\times 2^{10} = 57344 + 8192 = 65536 = 2^{16}$.",
+      "shortcut": "I has $6 + 4 = 10$ operand bits, R has 12. In words: $2^{16} - 8 \\cdot 2^{10} = 57344$, and $57344 / 2^{12} = 14$.\n\n- **Works when:** the free words come in whole blocks of $2^{12}$, as here: 8 I-types fill exactly two.\n- **Fails when:** the number of I-types is no multiple of 4. Then round down."
     },
     "cse-2020-cs-45": {
       "approach": "Since a ≠ 0, pick an index j with a_j = 1. Fixing all other bits of x, flipping x_j flips the parity of the sum, so exactly half of all x give an odd sum.",

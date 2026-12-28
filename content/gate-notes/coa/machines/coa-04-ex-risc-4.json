@@ -1,0 +1,9 @@
+{
+ "kind": "computer",
+ "view": "formats/risc",
+ "title": "Four results from the same two numbers",
+ "data": {
+  "uses": 4,
+  "most": 4
+ }
+}

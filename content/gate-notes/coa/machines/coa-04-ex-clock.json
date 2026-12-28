@@ -1,0 +1,26 @@
+{
+ "kind": "computer",
+ "view": "formats/promise",
+ "title": "The same program on a faster clock",
+ "data": {
+  "program": [
+   "LI R6, 5",
+   "LI R2, 7",
+   "SLT R3, R6, R2",
+   "ADD R1, R6, R2",
+   "STORE R1, 7",
+   "HALT"
+  ],
+  "changes": [
+   {
+    "name": "a faster clock",
+    "of": "clock",
+    "was": "1 GHz",
+    "now": "2 GHz",
+    "built": {
+     "ns": 0.5
+    }
+   }
+  ]
+ }
+}

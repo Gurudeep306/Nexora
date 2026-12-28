@@ -1,0 +1,20 @@
+{
+ "kind": "computer",
+ "view": "formats/statement",
+ "title": "Only an accumulator",
+ "data": {
+  "tries": [
+   "Z = X * Y - W"
+  ],
+  "machines": [
+   "1"
+  ],
+  "values": {
+   "X": 6,
+   "Y": 4,
+   "W": 3,
+   "V": 2,
+   "Z": 0
+  }
+ }
+}

@@ -3119,7 +3119,8 @@
           "reason": "Wrong: `0xf` always tests bits 0–3, independent of `pos`."
         }
       ],
-      "verification": "For `pos = 3`, `reg = 0b0001`: (A) gives 0 (correct, bit 3 clear); (B) and (D) give non-zero (wrong)."
+      "verification": "For `pos = 3`, `reg = 0b0001`: (A) gives 0 (correct, bit 3 clear); (B) and (D) give non-zero (wrong).",
+      "shortcut": "Take a register with bit pos = 0 and ones elsewhere. Only a mask with a **single** 1 at pos gives temp = 0: `0x1 << pos`, **A**.\n\n- **Works when:** pos may be any value from 0 to 31.\n- **Fails when:** pos is fixed. For one special pos another option can look right by chance."
     },
     "cse-2006-cs-44": {
       "shortcut": "Rate × round trip ÷ packet: $128$ kbps are 16 bytes in a ms, $16 \\times 80 = 1280$ bytes, $1280/32 = 40$.\n\n- **Works when:** the **round trip** is given. It is not doubled.\n- **Fails when:** the one-way propagation delay is given. Then double it and add one packet.",

@@ -1,0 +1,14 @@
+{
+ "kind": "computer",
+ "view": "modes/windows",
+ "title": "The window slides",
+ "hint": "Go one call deeper, until the windows run out.",
+ "wide": true,
+ "data": {
+  "windows": 4,
+  "ins": 8,
+  "locals": 8,
+  "globals": 8,
+  "depth": 3
+ }
+}
