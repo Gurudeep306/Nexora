@@ -261,5 +261,307 @@
     "sql": "INSERT INTO orders VALUES (21, 5, '2026-03-05', 'pending');"
    }
   ]
+ },
+ {
+  "id": "nx-sql-04-02-s01",
+  "title": "The result sheet",
+  "level": "easy",
+  "db": "college",
+  "tags": [
+   "Three tables"
+  ],
+  "ask": "Print `name`, `title` and `marks` for every student in every course the student takes. Marks that are not known yet are printed as `NULL`.",
+  "hints": [
+   "Which table says who takes what?",
+   "Begin at `enrolled`. It has one arrow to `student` and one to `course`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT s.name, c.title, e.marks\nFROM enrolled e\nJOIN student s ON s.roll = e.roll\nJOIN course c ON c.course_id = e.course_id;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT s.name, c.title, e.marks FROM student s JOIN course c ON c.dept_id = s.dept_id JOIN enrolled e ON e.roll = s.roll",
+    "why": "You joined `student` and `course` on `dept_id`. That gives all courses of the department, not those the student takes."
+   },
+   {
+    "sql": "SELECT s.name, c.title, e.marks FROM student s JOIN enrolled e ON e.roll = s.roll JOIN course c ON c.course_id = e.course_id WHERE e.marks IS NOT NULL",
+    "why": "A row without marks belongs in the list too: the student takes the course."
+   },
+   {
+    "sql": "SELECT s.name, c.title, e.marks FROM student s JOIN enrolled e ON e.roll = s.roll, course c",
+    "why": "`course` is connected to nothing, so every line stands beside every title."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a student takes a course of another department",
+    "sql": "INSERT INTO enrolled VALUES (6, 'C1', 50);"
+   },
+   {
+    "name": "nobody is enrolled",
+    "sql": "DELETE FROM enrolled;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-02-s02",
+  "title": "What was in the parcel?",
+  "level": "medium",
+  "db": "shop",
+  "tags": [
+   "Four tables"
+  ],
+  "ask": "Print `name` of the customer, `product` (the name of the product) and `qty` for every line of every order that was **delivered**.",
+  "hints": [
+   "The status stands in `orders`, the pieces in `item`.",
+   "Path: `customer`, `orders`, `item`, `product`. That makes three conditions.",
+   "Two columns are called `name`. Give one another heading."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT c.name, p.name AS product, i.qty\nFROM customer c\nJOIN orders o ON o.customer_id = c.customer_id\nJOIN item i ON i.order_id = o.order_id\nJOIN product p ON p.product_id = i.product_id\nWHERE o.status = 'delivered';"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT c.name, p.name AS product, i.qty FROM customer c JOIN orders o ON o.customer_id = c.customer_id JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id",
+    "why": "Returned and pending orders are in your list as well. Filter on `status`."
+   },
+   {
+    "sql": "SELECT DISTINCT c.name, p.name AS product, i.qty FROM customer c JOIN orders o ON o.customer_id = c.customer_id JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id WHERE o.status = 'delivered'",
+    "why": "A customer may order the same thing twice in the same number. Each line of an order is asked for, so nothing may be merged."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the same line in two orders",
+    "sql": "INSERT INTO orders VALUES (30, 1, '2026-03-20', 'delivered'); INSERT INTO item VALUES (30, 1, 10);"
+   },
+   {
+    "name": "everything was returned",
+    "sql": "UPDATE orders SET status = 'returned';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-02-s03",
+  "title": "Taught in Block A",
+  "level": "medium",
+  "db": "college",
+  "tags": [
+   "Four tables",
+   "DISTINCT"
+  ],
+  "ask": "Print the `title` of each course whose **teacher** belongs to a department in **Block A**, together with the teacher's `name`.",
+  "hints": [
+   "The building belongs to a department. To whose department: that of the course, or that of the teacher?",
+   "Path: `course`, `teacher`, `department`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT c.title, t.name\nFROM course c\nJOIN teacher t ON t.teacher_id = c.teacher_id\nJOIN department d ON d.dept_id = t.dept_id\nWHERE d.building = 'Block A';"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT c.title, t.name FROM course c JOIN teacher t ON t.teacher_id = c.teacher_id JOIN department d ON d.dept_id = c.dept_id WHERE d.building = 'Block A'",
+    "why": "You took the department that owns the course. The question asks for the department of the teacher."
+   },
+   {
+    "sql": "SELECT c.title, t.name FROM course c JOIN teacher t ON t.dept_id = c.dept_id JOIN department d ON d.dept_id = t.dept_id WHERE d.building = 'Block A'",
+    "why": "`dept_id` finds all teachers of the department. The one who gives the course is named by `teacher_id`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a teacher gives a course of another department",
+    "sql": "UPDATE course SET teacher_id = 'T2' WHERE course_id = 'C4';"
+   },
+   {
+    "name": "the building is empty",
+    "sql": "UPDATE department SET building = 'Block E' WHERE dept_id = 'CS';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-02-s04",
+  "title": "Helping another department",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "Two roads"
+  ],
+  "ask": "Print `name` of the employee and `project` (the name of the project) for all work on a project that belongs to **another** department than the employee's own. Leave out employees and projects without a department.",
+  "hints": [
+   "The department stands at both ends of the path: in `emp` and in `project`.",
+   "Is a table `dept` needed at all? Compare the two numbers directly."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT e.name, p.name AS project\nFROM works_on w\nJOIN emp e ON e.emp_id = w.emp_id\nJOIN project p ON p.project_id = w.project_id\nWHERE p.dept_id <> e.dept_id;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT e.name, p.name AS project FROM works_on w JOIN emp e ON e.emp_id = w.emp_id JOIN project p ON p.dept_id <> e.dept_id",
+    "why": "The project is not tied to `works_on`. You pair each employee with every project of other departments, whether they work on it or not."
+   },
+   {
+    "sql": "SELECT e.name, p.name AS project FROM works_on w JOIN emp e ON e.emp_id = w.emp_id JOIN project p ON p.project_id = w.project_id WHERE p.dept_id = e.dept_id",
+    "why": "These are the projects of the own department. Turn the comparison round."
+   },
+   {
+    "sql": "SELECT e.name, p.name AS project FROM works_on w JOIN emp e ON e.emp_id = w.emp_id JOIN project p ON p.project_id = w.project_id WHERE p.dept_id IS DISTINCT FROM e.dept_id",
+    "why": "`IS DISTINCT FROM` also takes a missing department for another one. The question leaves those out."
+   }
+  ],
+  "cases": [
+   {
+    "name": "somebody without a department, and a project without one",
+    "sql": "INSERT INTO works_on VALUES (10, 100, 5), (2, 103, 5);"
+   },
+   {
+    "name": "everybody stays at home",
+    "sql": "DELETE FROM works_on WHERE emp_id = 8;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-02-s05",
+  "title": "Home and class",
+  "level": "hard",
+  "db": "college",
+  "tags": [
+   "One table twice"
+  ],
+  "ask": "For every student and course: print `name`, `home` (the building of the student's department) and `class` (the building of the department that owns the course), but only where the two buildings **differ**. One row for each enrolment.",
+  "hints": [
+   "Two buildings in one row: how often do you need `department`?",
+   "Write `department ds` and `department dc`, and tie each to its own owner."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT s.name, ds.building AS home, dc.building AS class\nFROM enrolled e\nJOIN student s ON s.roll = e.roll\nJOIN course c ON c.course_id = e.course_id\nJOIN department ds ON ds.dept_id = s.dept_id\nJOIN department dc ON dc.dept_id = c.dept_id\nWHERE ds.building <> dc.building;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT s.name, ds.building AS home, dc.building AS class FROM enrolled e JOIN student s ON s.roll = e.roll JOIN course c ON c.course_id = e.course_id JOIN department ds ON ds.dept_id = s.dept_id JOIN department dc ON dc.dept_id = c.dept_id WHERE s.dept_id <> c.dept_id",
+    "why": "Two departments can share a building. Compare the buildings, as the question says."
+   },
+   {
+    "sql": "SELECT DISTINCT s.name, ds.building AS home, dc.building AS class FROM enrolled e JOIN student s ON s.roll = e.roll JOIN course c ON c.course_id = e.course_id JOIN department ds ON ds.dept_id = s.dept_id JOIN department dc ON dc.dept_id = c.dept_id WHERE ds.building <> dc.building",
+    "why": "Two courses in the same building are two rows. `DISTINCT` makes one of them."
+   },
+   {
+    "sql": "SELECT s.name, d.building AS home, d.building AS class FROM enrolled e JOIN student s ON s.roll = e.roll JOIN course c ON c.course_id = e.course_id JOIN department d ON d.dept_id = s.dept_id OR d.dept_id = c.dept_id WHERE s.dept_id <> c.dept_id",
+    "why": "With one copy of `department` a row can hold one building only."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two departments in one building",
+    "sql": "UPDATE department SET building = 'Block A' WHERE dept_id = 'EE'; INSERT INTO enrolled VALUES (4, 'C1', 60);"
+   },
+   {
+    "name": "two courses in the same other building",
+    "sql": "INSERT INTO enrolled VALUES (3, 'C2', 66);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-02-s06",
+  "title": "Students of Meera",
+  "level": "medium",
+  "db": "college",
+  "tags": [
+   "DISTINCT"
+  ],
+  "ask": "Print `roll` and `name` of the students who take **at least one** course given by the teacher called **Meera**. Each student comes once.",
+  "hints": [
+   "Path: `student`, `enrolled`, `course`, `teacher`.",
+   "A student with two of these courses is in the join twice."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT DISTINCT s.roll, s.name\nFROM student s\nJOIN enrolled e ON e.roll = s.roll\nJOIN course c ON c.course_id = e.course_id\nJOIN teacher t ON t.teacher_id = c.teacher_id\nWHERE t.name = 'Meera';",
+    "name": "Join and DISTINCT"
+   },
+   {
+    "sql": "SELECT roll, name\nFROM student\nWHERE roll IN (SELECT e.roll\n               FROM enrolled e\n               JOIN course c ON c.course_id = e.course_id\n               JOIN teacher t ON t.teacher_id = c.teacher_id\n               WHERE t.name = 'Meera');",
+    "name": "With IN",
+    "note": "The outer query reads each student once, so nothing has to be tidied up. More on this in the chapter on queries inside queries."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT s.roll, s.name FROM student s JOIN enrolled e ON e.roll = s.roll JOIN course c ON c.course_id = e.course_id JOIN teacher t ON t.teacher_id = c.teacher_id WHERE t.name = 'Meera'",
+    "why": "A student with two courses of Meera is printed twice."
+   },
+   {
+    "sql": "SELECT DISTINCT s.roll, s.name FROM student s JOIN enrolled e ON e.roll = s.roll JOIN course c ON c.course_id = e.course_id JOIN teacher t ON t.dept_id = c.dept_id WHERE t.name = 'Meera'",
+    "why": "`dept_id` finds every course of Meera's department. The courses Meera gives are named by `teacher_id`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two students with one name",
+    "sql": "INSERT INTO enrolled VALUES (7, 'C1', 40);"
+   },
+   {
+    "name": "Meera gives no course",
+    "sql": "UPDATE course SET teacher_id = 'T2' WHERE teacher_id = 'T1';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-02-s07",
+  "title": "Cities that buy stationery",
+  "level": "hard",
+  "db": "shop",
+  "tags": [
+   "DISTINCT",
+   "NULL"
+  ],
+  "ask": "Print each `city` from which a product of the category **Stationery** was ordered and the order was **not returned**. Each city once. A customer without a city is left out.",
+  "hints": [
+   "Four tables: the city stands at one end of the path, the category at the other.",
+   "`DISTINCT` keeps one `NULL`. How do you remove it?"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT DISTINCT c.city\nFROM customer c\nJOIN orders o ON o.customer_id = c.customer_id\nJOIN item i ON i.order_id = o.order_id\nJOIN product p ON p.product_id = i.product_id\nWHERE p.category = 'Stationery'\n  AND o.status <> 'returned'\n  AND c.city IS NOT NULL;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT DISTINCT c.city FROM customer c JOIN orders o ON o.customer_id = c.customer_id JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id WHERE p.category = 'Stationery' AND o.status <> 'returned'",
+    "why": "For `DISTINCT` all `NULL`s are one value, and it stays in the list. Ask for `city IS NOT NULL`."
+   },
+   {
+    "sql": "SELECT c.city FROM customer c JOIN orders o ON o.customer_id = c.customer_id JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id WHERE p.category = 'Stationery' AND o.status <> 'returned' AND c.city IS NOT NULL",
+    "why": "A city comes once for each line of an order. Each city is asked for once."
+   },
+   {
+    "sql": "SELECT DISTINCT c.city FROM customer c JOIN orders o ON o.customer_id = c.customer_id JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id WHERE p.category = 'Stationery' AND o.status = 'delivered' AND c.city IS NOT NULL",
+    "why": "“Not returned” also holds for a pending order."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a customer without a city buys a pen",
+    "sql": "INSERT INTO item VALUES (7, 1, 1);"
+   },
+   {
+    "name": "a pending order from Chennai",
+    "sql": "INSERT INTO orders VALUES (31, 5, '2026-03-21', 'pending'); INSERT INTO item VALUES (31, 2, 1);"
+   },
+   {
+    "name": "a returned order from Chennai",
+    "sql": "INSERT INTO orders VALUES (32, 5, '2026-03-21', 'returned'); INSERT INTO item VALUES (32, 2, 1);"
+   }
+  ]
  }
 ]

@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "People and projects of their own department",
+  "hint": "Hari is in Support, but his project belongs to Sales.",
+  "data": {
+    "setup": "CREATE TABLE person (who text, dept text);\nCREATE TABLE project (title text, dept text);\nCREATE TABLE works (who text, title text);\nINSERT INTO person VALUES ('Bala', 'Tech'), ('Gita', 'Sales'), ('Hari', 'Support');\nINSERT INTO project VALUES ('Search', 'Tech'), ('Launch', 'Sales');\nINSERT INTO works VALUES ('Bala', 'Search'), ('Gita', 'Launch'), ('Hari', 'Launch');",
+    "sql": "SELECT w.who, w.title\nFROM works w\nJOIN person e ON e.who = w.who\nJOIN project p ON p.title = w.title\n              AND p.dept = e.dept"
+  }
+}

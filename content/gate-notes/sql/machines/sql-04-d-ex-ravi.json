@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Two students called Ravi",
+  "hint": "What DISTINCT compares is the printed row, nothing else.",
+  "data": {
+    "db": "college",
+    "names": [
+      "name only",
+      "roll and name"
+    ],
+    "asks": {
+      "a": "SELECT DISTINCT name\nFROM student\nWHERE cgpa < 8.5",
+      "b": "SELECT DISTINCT roll, name\nFROM student\nWHERE cgpa < 8.5"
+    },
+    "lit": [
+      [
+        "DISTINCT name"
+      ],
+      [
+        "DISTINCT roll, name"
+      ]
+    ],
+    "say": [
+      "Two rows say Ravi. They look the same, so one of them goes.",
+      "With the roll number the two rows differ, and both stay.",
+      "The key keeps two people apart. Print it, or you lose somebody."
+    ]
+  }
+}

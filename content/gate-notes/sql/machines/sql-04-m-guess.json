@@ -1,0 +1,31 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "The course list of Omar, by two roads",
+  "hint": "Nobody asked which courses the department owns. The second query answers exactly that.",
+  "data": {
+    "db": "college",
+    "names": [
+      "Through enrolled",
+      "Through dept_id"
+    ],
+    "asks": {
+      "a": "SELECT s.name, c.title\nFROM student s\nJOIN enrolled e ON e.roll = s.roll\nJOIN course c ON c.course_id = e.course_id\nWHERE s.name = 'Omar'",
+      "b": "SELECT s.name, c.title\nFROM student s\nJOIN course c ON c.dept_id = s.dept_id\nWHERE s.name = 'Omar'"
+    },
+    "lit": [
+      [
+        "e.roll = s.roll",
+        "c.course_id = e.course_id"
+      ],
+      [
+        "c.dept_id = s.dept_id"
+      ]
+    ],
+    "say": [
+      "The table enrolled says who takes what. Omar has one row in it.",
+      "student and course both have a dept_id, so they can be joined directly. It runs without an error.",
+      "The second list holds every course of his department. He never chose Robotics."
+    ]
+  }
+}

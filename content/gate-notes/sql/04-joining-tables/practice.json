@@ -216,5 +216,190 @@
    "ex-key"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-04-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A query reads the tables `a`, `b`, `c`, `d` and `e`, separated by commas. What is the smallest number of joining conditions with which every table is connected to the others?",
+  "answer": 4,
+  "solution": [
+   "The first table needs none. Each further table must be tied to one that is already there.",
+   "$5 - 1 = 4$."
+  ],
+  "concept": "n tables need at least n − 1 joining conditions.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "One for each table is one too many: the first table has nothing to be tied to yet."
+   },
+   {
+    "answer": 10,
+    "why": "That is the number of pairs of tables. Not every pair must be compared."
+   }
+  ],
+  "blocks": [
+   "fig-path",
+   "trick-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-04-02-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Tables: `customer(cid, name, city)`, `orders(oid, cid, day)`, `item(oid, pid, qty)`, `product(pid, title)`. `cid` in `orders` is `NOT NULL`, and every foreign key points at the key of its table. The question is: which product numbers (`pid`) were ordered on 5 March? Which tables does the shortest query need?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`orders`, `item` and `product`"
+   },
+   {
+    "l": "B",
+    "t": "`orders` and `item`"
+   },
+   {
+    "l": "C",
+    "t": "`item` and `product`"
+   },
+   {
+    "l": "D",
+    "t": "All four"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "`pid` stands in `item`, the day in `orders`. They touch at `oid`.",
+   "`product` would only add the title, and `customer` only the name. Neither is asked for."
+  ],
+  "concept": "Join only the tables that hold a fact of the question or lie on the path.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The number `pid` itself stands in `item` already."
+   },
+   {
+    "answer": "D",
+    "why": "A table that gives neither a column nor a filter, and does not lie on the path, is not needed."
+   }
+  ],
+  "blocks": [
+   "fig-path",
+   "ex-lost"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-04-02-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "`flight(no, from_id, to_id)` and `airport(id, city)`. What does this query print?\n\n```sql\nSELECT f.no, a.city\nFROM flight f, airport a\nWHERE f.from_id = a.id AND f.to_id = a.id\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "Each flight with its two cities, in two rows"
+   },
+   {
+    "l": "B",
+    "t": "Each flight once, with one of its two cities"
+   },
+   {
+    "l": "C",
+    "t": "Only flights that end at the airport where they began"
+   },
+   {
+    "l": "D",
+    "t": "An error, because `airport` is compared twice"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "One row of `airport` must fulfil both conditions. So `from_id` and `to_id` are both equal to the same `id`.",
+   "That is a flight which ends where it began. For two cities the table is needed twice, under two names."
+  ],
+  "concept": "Two conditions on one copy of a table speak about the same row.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "For the two cities you need two copies: `airport a1` and `airport a2`."
+   },
+   {
+    "answer": "B",
+    "why": "`AND` asks for both at once. “Either of them” would be `OR`."
+   }
+  ],
+  "blocks": [
+   "ex-twice",
+   "trick-sentence"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-04-02-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`student` has 3 rows with the keys 1, 2, 3. `enrolled(roll, course_id)` holds (1, A), (1, B), (2, A), (3, A), (3, B), (3, C). By how many rows is the answer of `SELECT s.roll …` longer than that of `SELECT DISTINCT s.roll …`, for `student s JOIN enrolled e ON e.roll = s.roll`?",
+  "answer": 3,
+  "solution": [
+   "The join gives one row for each row of `enrolled`: 6.",
+   "`DISTINCT` leaves the 3 different roll numbers. $6 - 3 = 3$."
+  ],
+  "concept": "One row for each combination, and DISTINCT keeps the different printed rows.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "That is the number of rows without `DISTINCT`, not the difference."
+   }
+  ],
+  "blocks": [
+   "fig-names",
+   "trick-need"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-04-02-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "`emp(eid, name, did)` with key `eid`, `dept(did, city)` with key `did`, `works(eid, pid)` with key (`eid`, `pid`). Which queries can **never** print the same row twice?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`SELECT e.eid, d.city FROM emp e JOIN dept d ON d.did = e.did`"
+   },
+   {
+    "l": "B",
+    "t": "`SELECT e.eid FROM emp e JOIN works w ON w.eid = e.eid`"
+   },
+   {
+    "l": "C",
+    "t": "`SELECT w.eid, w.pid, e.name FROM works w JOIN emp e ON e.eid = w.eid`"
+   },
+   {
+    "l": "D",
+    "t": "`SELECT d.city FROM emp e JOIN dept d ON d.did = e.did`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "(A) goes to the key of `dept`, and prints the key of `emp`.",
+   "(C) prints the whole key of `works`, and joins only to keys.",
+   "(B) prints one row for each project of the employee. (D) prints a city once for each employee there."
+  ],
+  "concept": "No copies: all joins go to a key, and the key of the first table is printed.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "An employee with two projects has two rows in `works`, and `eid` is the same in both."
+   }
+  ],
+  "blocks": [
+   "trick-need",
+   "ex-late"
+  ],
+  "source": "nexora"
  }
 ]

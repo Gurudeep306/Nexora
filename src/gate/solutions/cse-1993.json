@@ -3371,6 +3371,7 @@
           "body": "A student with grade A in two of Ramesh's courses (or a course with two teachers both named Ramesh) would otherwise appear twice; 'at least one' asks for each student once."
         }
       ],
+      "shortcut": "Mark the facts: name in `Students`, grade in `enroll`, Ramesh in `teach`. Three tables, two bridges: `rollno` and `cno`. The table `courses` holds nothing you need, so leave it out.\n\n- **Works when:** two tables of the path share the key directly, as `enroll` and `teach` share `cno`.\n- **Fails when:** the course **name** is asked too. Then `courses` must be joined as well.",
       "answer": {
         "value": "SELECT DISTINCT s.rollno, s.sname FROM Students s, enroll e, teach t WHERE s.rollno = e.rollno AND e.cno = t.cno AND t.tname = 'Ramesh' AND e.grade = 'A'",
         "matchesKey": true
