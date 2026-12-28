@@ -55,7 +55,7 @@ A ladder with four rungs. Every arrow climbs until something stops it.
 :::machine{#fig-rungs spec="dbms-08-rungs" depth="quick"}
 :::
 
-:::proof{#given-enough of="the given arrows are enough" depth="deep"}
+:::proof{#given-enough of="the shortcut: test only the given arrows" depth="deep"}
 **BCNF:** Let an implied arrow $X \to a$ be non-trivial, and let all given left sides be superkeys. The closure of $X$ can grow only if a given arrow fires. Its left side is inside $X$, so $X$ is a superkey too.
 
 **3NF:** If every given arrow passes one of the gates, follow $X^+$ step by step. Either a superkey fires, and $X$ is a superkey, or only prime attributes come in. So $a$ is prime, or $X$ is a superkey.

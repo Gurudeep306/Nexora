@@ -1,7 +1,7 @@
 {
   "kind": "database",
   "view": "dependencies/repeats",
-  "title": "2. The copies",
+  "title": "The copies",
   "wide": true,
   "data": {
     "table": {

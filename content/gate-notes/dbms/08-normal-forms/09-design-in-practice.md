@@ -57,7 +57,7 @@ The whole chapter in one piece, with one table that goes all the way:
 :::machine{#fig-journey spec="dbms-08-journey" depth="quick"}
 :::
 
-:::proof{#copy-or-fact of="a test that tells a copy from a fact" depth="deep"}
+:::proof{#copy-or-fact of="the difference between a copy and a fact" depth="deep"}
 Ask: “If the original changes tomorrow, **should** this value change too?”
 
 **Yes:** then it is a copy. An arrow leads from the original to it, and if both are stored, they can drift apart.
@@ -85,7 +85,12 @@ about it.
 :::
 
 :::note{#rule-method title="Rule: from words to tables" depth="quick"}
-1. List the columns. 2. Turn each sentence into an arrow or a ban. 3. Find the keys. 4. Synthesise 3NF. 5. Test BCNF. 6. Ask for independent lists.
+1. List the columns.
+2. Turn each sentence into an arrow or a ban.
+3. Find the keys.
+4. Synthesise 3NF.
+5. Test BCNF.
+6. Ask for independent lists.
 
 Show the arrows to the people who know the work. They find the wrong one in a minute.
 :::
@@ -223,7 +228,7 @@ $16s = 12$, $s = 0.75$
 **Spot it:** “denormalise”, “read-heavy”, costs for a read and a write in two designs.
 
 :::trick{#trick-gain-loss title="Loss over gain plus loss" depth="quick"}
-Crossing point $s = \dfrac{\text{loss of a write}}{\text{gain of a read} + \text{loss of a write}}$.
+A read gains $g$ pages, a write loses $l$. The crossing point is $s = \dfrac{l}{g + l}$.
 
 - **Works when:** costs are averages of one read and one write, in the same unit.
 - **Fails when:** reads are not dearer without the copy. Then the copy never pays.

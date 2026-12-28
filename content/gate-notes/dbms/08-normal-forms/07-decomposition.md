@@ -52,7 +52,7 @@ without luck and without a sharp eye?
 2. **Move only the right side out.** *Fails:* nothing is left that links the two parts.
 3. **Move $X$ with all it gives, and leave $X$ behind.** The parts share $X$, a key of the new one. So **every** such cut is lossless.
 
-:::proof{#cut-lossless of="every cut of the BCNF method is lossless" depth="deep"}
+:::proof{#cut-lossless of="the lossless cut" depth="deep"}
 The parts are $R_1 = X^+$ and $R_2 = X \cup (R - X^+)$. They share exactly $X$, and $X$ gives all of $R_1$. By the test for two parts, the cut is lossless.
 
 A lossless cut of a part leaves the whole split lossless. The method ends, since each cut makes smaller parts, and a part with two columns is always in BCNF.
@@ -338,8 +338,8 @@ not always
 
 **Spot it:** “it is always possible to …”, “which statement about normal forms is false?”
 
-:::trick{#trick-one-table title="One table answers all: $AB \to C$, $C \to B$" depth="quick"}
-Keep this table in mind. It is in 3NF, not in BCNF, all attributes are prime, and no BCNF split keeps $AB \to C$.
+:::trick{#trick-one-table title="One small table answers all" depth="quick"}
+Keep $AB \to C$, $C \to B$ in mind. It is in 3NF, not in BCNF, all attributes are prime, and no BCNF split keeps $AB \to C$.
 
 - **Works when:** a statement promises something for **every** table and BCNF is involved.
 - **Fails when:** the statement says “sometimes” or “may”. One bad table does not refute that.

@@ -177,13 +177,13 @@ add("ex-mix-write", "mix", "Mostly writing", reads=[4, 1], writes=[2, 11], share
 # ── the big scene: one table from anomalies to its final form ───────────────
 STORY = "roll, name, course_id, title, teacher, marks"
 STORY_F = "roll -> name; course_id -> title, teacher; roll, course_id -> marks"
-add("act-list", "atomic", "1. A list in a cell", table=dict(name="college", cols=["roll", "name", "course_id"], key=["roll"], rows=[[1, "Asha", ["C1", "C2"]], [2, "Ravi", "C1"], [5, "Divya", ["C1", "C2"]]]), col="course_id", key=["roll", "course_id"], ask="Who takes C2?", depends="roll -> name")
-add("act-copies", "dependencies/repeats", "2. The copies", wide=True, table=WIDE, fds=["course_id -> title, teacher"])
-add("act-keys", "partial", "3. Halves of the key", wide=True, tables=one("college", STORY, STORY_F))
-add("act-ladder", "ladder", "4. The lowest rung", wide=True, tables=one("college", STORY, STORY_F))
-add("act-build", "synthesis", "5. Three tables", wide=True, tables=one("college", STORY, STORY_F))
-add("act-join", "dependencies/split", "6. Cut and joined", wide=True, table=WIDE, parts=[dict(name="enrolled", cols=["roll", "course_id", "marks"], key=["roll", "course_id"]), dict(name="course", cols=["course_id", "title", "teacher"], key=["course_id"])])
-add("act-lamps", "lamps", "7. Three questions", wide=True, splits=[T("college", "roll, name, course_id, title, marks", "roll -> name; course_id -> title; roll, course_id -> marks", "roll, name", "course_id, title", "roll, course_id, marks")])
+add("act-list", "atomic", "A list in a cell", table=dict(name="college", cols=["roll", "name", "course_id"], key=["roll"], rows=[[1, "Asha", ["C1", "C2"]], [2, "Ravi", "C1"], [5, "Divya", ["C1", "C2"]]]), col="course_id", key=["roll", "course_id"], ask="Who takes C2?", depends="roll -> name")
+add("act-copies", "dependencies/repeats", "The copies", wide=True, table=WIDE, fds=["course_id -> title, teacher"])
+add("act-keys", "partial", "Halves of the key", wide=True, tables=one("college", STORY, STORY_F))
+add("act-ladder", "ladder", "The lowest rung", wide=True, tables=one("college", STORY, STORY_F))
+add("act-build", "synthesis", "Three tables", wide=True, tables=one("college", STORY, STORY_F))
+add("act-join", "dependencies/split", "Cut and joined", wide=True, table=WIDE, parts=[dict(name="enrolled", cols=["roll", "course_id", "marks"], key=["roll", "course_id"]), dict(name="course", cols=["course_id", "title", "teacher"], key=["course_id"])])
+add("act-lamps", "lamps", "Three questions", wide=True, splits=[T("college", "roll, name, course_id, title, marks", "roll -> name; course_id -> title; roll, course_id -> marks", "roll, name", "course_id, title", "roll, course_id, marks")])
 FIGS.scene("journey", "One table on its way to BCNF", ["act-list", "act-copies", "act-keys", "act-ladder", "act-build", "act-join", "act-lamps"], "Seven acts on the college table. Jump to any of them.")
 
 if __name__ == "__main__":

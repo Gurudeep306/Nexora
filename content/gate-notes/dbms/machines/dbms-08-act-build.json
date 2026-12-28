@@ -1,7 +1,7 @@
 {
   "kind": "database",
   "view": "forms/synthesis",
-  "title": "5. Three tables",
+  "title": "Three tables",
   "wide": true,
   "data": {
     "tables": [

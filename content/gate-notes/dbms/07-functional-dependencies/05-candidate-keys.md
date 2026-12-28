@@ -60,7 +60,7 @@ In letters: $R$ room, $S$ slot, $T$ teacher, $C$ course.
 :::machine{#fig-exchange spec="dbms-07-exchange" depth="quick"}
 :::
 
-:::proof{#exchange-complete of="no key can hide from the exchange" depth="deep"}
+:::proof{#exchange-complete of="the exchange: it finds every key" depth="deep"}
 Suppose all exchanges of the keys found so far give nothing new, and there is one more key $K$. Walk from $K$: $K^+$ is everything, one arrow after another. Take the **largest** set $S$ that contains $K$
 and none of the found keys. It is not the whole table, for that contains them. Since $S^+$ is everything, some arrow $L \to R$ has $L \subseteq S$ and gives a letter outside $S$.
 

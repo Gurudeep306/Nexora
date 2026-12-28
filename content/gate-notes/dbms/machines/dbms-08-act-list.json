@@ -1,7 +1,7 @@
 {
   "kind": "database",
   "view": "forms/atomic",
-  "title": "1. A list in a cell",
+  "title": "A list in a cell",
   "data": {
     "table": {
       "name": "college",
