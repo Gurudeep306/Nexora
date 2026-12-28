@@ -90,11 +90,11 @@ Only ratios are given? Give one stage a handy number, so that all become whole n
 ::::example{#ex-mhz view="row" level="easy" title="From delays to a frequency" adds="1 / ns gives GHz" depth="quick"}
 Stages of 4, 2, 5 and 3 ns, latches without delay. What is the highest clock rate?
 
-:::step{why="The slowest stage."}
+:::step{why="Everybody waits for the slowest stage."}
 $T = 5$ ns.
 :::
 
-:::step{why="One tick in 5 ns."}
+:::step{why="One tick in 5 ns, and 1 per ns is 1 GHz."}
 $1 / 5 = 0.2$ GHz.
 :::
 
@@ -166,7 +166,7 @@ $$t = \big(k + (n - 1)\big) \cdot T$$
 ::::example{#ex-time level="easy" title="500 instructions" depth="quick"}
 Stages of 70, 90, 60 and 80 ns, latch 10 ns. How long do 500 instructions take?
 
-:::step{why="The clock."}
+:::step{why="The clock waits for the slowest stage and its latch."}
 $T = 90 + 10 = 100$ ns.
 :::
 
@@ -174,7 +174,7 @@ $T = 90 + 10 = 100$ ns.
 $4 + 499 = 503$ cycles.
 :::
 
-:::step{why="Cycles times clock."}
+:::step{why="Every cycle is as long as the clock says."}
 $503 \times 100 = 50\,300$ ns.
 :::
 
@@ -196,12 +196,12 @@ Write $(n + k - 1) \times (\max + latch)$ at once. For a quick check: $n \times 
 ::::example{#ex-fifty view="row" level="easy" title="Fifty instructions" adds="the plain rule" depth="quick"}
 Stages of 2, 1, 2 and 1.5 ns, no latch delay. How long do 50 instructions take?
 
-:::step{why="Clock."}
-2 ns.
+:::step{why="The slowest stage needs 2 ns."}
+$T = 2$ ns.
 :::
 
-:::step{why="Cycles."}
-$4 + 49 = 53$.
+:::step{why="4 cycles for the first, 1 for each of the other 49."}
+$4 + 49 = 53$ cycles.
 :::
 
 :::answer
@@ -215,12 +215,12 @@ $53 \times 2 = $ **106 ns.**
 ::::example{#ex-designs view="row" level="medium" title="Two designs" adds="more stages lose for few instructions and win for many" depth="quick"}
 A has 4 stages of 5 ns, B has 6 stages of 4 ns. Which is faster for 1 instruction, and which for 20?
 
-:::step{why="One instruction: k cycles."}
-A: 20 ns. B: 24 ns.
+:::step{why="A single instruction needs k cycles."}
+For 1: A: 20 ns. B: 24 ns.
 :::
 
-:::step{why="Twenty instructions."}
-A: $23 \times 5 = 115$ ns. B: $25 \times 4 = 100$ ns.
+:::step{why="Every further instruction adds one cycle."}
+For 20: A: $23 \times 5 = 115$ ns. B: $25 \times 4 = 100$ ns.
 :::
 
 :::answer
@@ -234,11 +234,11 @@ A: $23 \times 5 = 115$ ns. B: $25 \times 4 = 100$ ns.
 ::::example{#ex-back view="row" level="gate" title="Backwards" adds="from the time to the number of instructions" depth="quick"}
 A pipeline with 5 stages and a clock of 3 ns worked for 342 ns without a stall. How many instructions were there?
 
-:::step{why="Time to cycles."}
+:::step{why="Each cycle takes 3 ns."}
 $342 / 3 = 114$ cycles.
 :::
 
-:::step{why="Take the first 4 cycles off."}
+:::step{why="The time is k + n − 1 cycles, and k − 1 is 4."}
 $n = 114 - 4 = 110$.
 :::
 
@@ -304,12 +304,12 @@ For a long run: time of **one instruction** on the old machine, divided by **one
 ::::example{#ex-ideal view="row" level="easy" title="Five even stages" adds="the number of stages is the limit" depth="quick"}
 Five stages of 2 ns, no latches. What is the speedup for 10 instructions, and for very many?
 
-:::step{why="Ten: old against new."}
-$10 \times 10 = 100$ ns against $14 \times 2 = 28$ ns.
+:::step{why="The first cycles, in which the pipe fills, still count."}
+For 10: $10 \times 10 = 100$ ns against $14 \times 2 = 28$ ns.
 :::
 
-:::step{why="Very many."}
-$10 / 2 = 5$.
+:::step{why="In a long run they do not count any more."}
+For very many: $10 / 2 = 5$.
 :::
 
 :::answer
@@ -323,12 +323,12 @@ $10 / 2 = 5$.
 ::::example{#ex-own view="row" level="medium" title="The old machine has its own clock" adds="the old time is given, not the sum" depth="quick"}
 The old processor needs 8 cycles of 1 ns for each instruction. The pipeline runs with a cycle of 1.25 ns. What is the speedup in the long run?
 
-:::step{why="One old instruction."}
-$8 \times 1 = 8$ ns.
+:::step{why="An old instruction needs 8 cycles, each 1 ns long."}
+Old: $8 \times 1 = 8$ ns.
 :::
 
-:::step{why="One new cycle."}
-$1.25$ ns.
+:::step{why="In the new machine one instruction leaves in every cycle."}
+New: $1.25$ ns.
 :::
 
 :::answer
@@ -339,11 +339,11 @@ $8 / 1.25 = $ **6.4**. Compare times, never cycles.
 ::::example{#ex-lost view="row" level="gate" title="One fat stage" adds="uneven stages eat the speedup" depth="quick"}
 Stages of 2, 2, 9 and 2 ns, latch 1 ns. What is left of a possible speedup of 4?
 
-:::step{why="Old."}
+:::step{why="Without a pipeline the delays follow each other."}
 $2 + 2 + 9 + 2 = 15$ ns.
 :::
 
-:::step{why="New."}
+:::step{why="The fat stage sets the clock for all four."}
 $9 + 1 = 10$ ns.
 :::
 
@@ -382,12 +382,12 @@ $T_{new}$ follows the **next** slowest stage. That can be one of the two pieces,
 ::::example{#ex-split level="easy" title="Two equal pieces" depth="quick"}
 Stages of 10, 6 and 4 ns, no latches. The first is cut into two halves. By how much does throughput rise?
 
-:::step{why="Before."}
-$T = 10$ ns.
+:::step{why="The first stage is the slowest."}
+Before: $T = 10$ ns.
 :::
 
-:::step{why="After: 5, 5, 6, 4."}
-$T = 6$ ns, now from the old second stage.
+:::step{why="Now the old second stage is the slowest."}
+After: 5, 5, 6, 4, so $T = 6$ ns.
 :::
 
 :::step{why="One instruction per cycle, both times."}
@@ -427,12 +427,12 @@ $T = 8$ ns, as before.
 ::::example{#ex-twins view="row" level="medium" title="Two slowest stages" adds="with twins you must cut both" depth="quick"}
 Stages of 9, 9 and 4 ns. What happens if only the first is halved, and what if both are?
 
-:::step{why="Only the first."}
-4.5, 4.5, 9, 4: $T = 9$ ns.
+:::step{why="The second stage still needs 9 ns."}
+Only the first cut: 4.5, 4.5, 9, 4: $T = 9$ ns.
 :::
 
-:::step{why="Both."}
-4.5 four times, and 4: $T = 4.5$ ns.
+:::step{why="Now nobody needs more than half of it."}
+Both cut: 4.5 four times, and 4: $T = 4.5$ ns.
 :::
 
 :::answer
@@ -450,7 +450,7 @@ Stages of 8, 5, 4 and 3 ns, no latches. Each can be cut into equal pieces. How m
 $\lceil 8/4 \rceil + \lceil 5/4 \rceil + \lceil 4/4 \rceil + \lceil 3/4 \rceil$
 :::
 
-:::step{why="Add up."}
+:::step{why="Round up: a piece cannot be shared between two stages."}
 $2 + 2 + 1 + 1 = 6$.
 :::
 
@@ -486,4 +486,4 @@ Without a pipeline there are no latches between the steps. Add none to the old t
 - With a given clock a stage takes $\lceil t/T \rceil$ cycles, and all but one of them are stalls.
 :::
 
-Next: When a stage takes several cycles.
+Next: [When a stage takes several cycles](lesson:uneven-stages).

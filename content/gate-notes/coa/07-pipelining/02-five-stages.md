@@ -191,7 +191,7 @@ Because instruction $i$ enters stage 1 in cycle $i$, and after that takes one st
 ::::example{#ex-place level="easy" title="Look down a column" depth="quick"}
 Six instructions run without stalls. Who is in which stage in cycle 6?
 
-:::step{why="Turn the rule round to find the instruction."}
+:::step{why="We know the cycle and look for the instruction, so turn the rule round."}
 $i = t - s + 1 = 7 - s$.
 :::
 
@@ -252,7 +252,7 @@ $i = 5 - 2 + 1 = 4$.
 ::::example{#ex-busy view="row" level="gate" title="How full is the pipe?" adds="the empty corners at the start and at the end" depth="quick"}
 Four instructions run through three stages. Which part of all places in the diagram is used?
 
-:::step{why="Count the cycles."}
+:::step{why="Three for the first, one for each other."}
 $3 + 4 - 1 = 6$ cycles.
 :::
 
@@ -298,4 +298,4 @@ For its address. And the value it writes was read already in ID, together with t
 - Efficiency: used places by all places, $n / (k + n - 1)$.
 :::
 
-Next: The clock of a pipeline.
+Next: [The clock of a pipeline](lesson:pipeline-clock).

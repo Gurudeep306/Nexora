@@ -26,14 +26,16 @@ export function schedule(d: Work, input: Input): NetLesson {
     bars: jobs.map((j, i) => ({ id: `j${i}`, row: j.unit, from: j.from, to: j.to, name: `X${j.id}`, short: j.id, tone: j.to <= now ? 'seen' : undefined })),
   })
   const of = (k: string) => jobs.filter((j) => j.unit.startsWith(k))
-  const load = (s: typeof a) => Math.ceil(n / s.units) * s.time
   c.step(`${plural(n, 'job')}, two steps each`, `Each job needs ${a.kind} for ${a.time} ${u}, and then ${b.kind} for ${b.time} ${u}. A unit does one job at a time, and ${b.kind} cannot begin before ${a.kind} has finished for the same job.`, [show(0)], { result: `${a.units} × ${a.kind}, ${b.units} × ${b.kind}` })
   c.step(`${a.kind} starts at once`, `At the beginning only ${a.kind} has work. Every unit of ${b.kind} stands idle until the first result arrives after ${a.time} ${u}. That idle time cannot be avoided.`, [show(a.time, a.kind)], { result: `${a.time} ${u} before ${b.kind} can begin` })
-  c.step('A free unit takes the next job', `${load(a) / n < load(b) / n ? `${a.kind} is quicker, so results pile up in front of ${b.kind}.` : `${b.kind} is quicker, so it often waits for ${a.kind}.`} Nobody stands idle while there is work for him.`, [show(a.time + b.time, b.kind)], { result: `First job ready at ${a.time + b.time} ${u}` })
+  c.step('A free unit takes the next job', `${a.time / a.units < b.time / b.units ? `${a.kind} is quicker, so results pile up in front of ${b.kind}.` : `${b.kind} is quicker, so it often waits for ${a.kind}.`} No unit stands idle while a job waits for it.`, [show(a.time + b.time, b.kind)], { result: `First job ready at ${a.time + b.time} ${u}` })
   const lastA = Math.max(...of(a.kind).map((j) => j.to))
   if (lastA > a.time + b.time && lastA < end) c.step(`${a.kind} has finished everything`, `All ${n} jobs have passed ${a.kind} after ${lastA} ${u}. From here on only ${b.kind} decides when the end comes.`, [show(lastA, a.kind)], { result: `${lastA} ${u}` })
-  const [busy, ahead] = load(b) + a.time >= load(a) + b.time ? [b, a] : [a, b]
-  c.step(`The end: ${end} ${u}`, `${busy.kind} is the narrow place: ${plural(Math.ceil(n / busy.units), 'round')} of ${busy.time} ${u}. ${busy === b ? `Before its first round it waits ${ahead.time} ${u} for ${ahead.kind}` : `After its last round one ${ahead.kind} of ${ahead.time} ${u} follows`}. No order of the jobs can do better.`, [show(end)], { result: `${busy.time * Math.ceil(n / busy.units)} + ${ahead.time} = ${end} ${u}` })
+  // The end is held up by one job: when it comes out of the first unit, it and all behind it still need the second.
+  const out = of(a.kind).map((j) => j.to).sort((x, y) => x - y)
+  const ways = out.map((r, i) => ({ r, left: n - i, rounds: Math.ceil((n - i) / b.units), end: r + Math.ceil((n - i) / b.units) * b.time }))
+  const why = ways.find((w) => w.end === end) ?? ways[n - 1]
+  c.step(`The end: ${end} ${u}`, why.left === 1 ? `${a.kind} is the narrow place. Its last job is ready at ${why.r} ${u}, and then ${b.kind} follows once more, for ${b.time} ${u}. No order of the jobs can do better.` : `${b.kind} is the narrow place. Look at job ${n - why.left + 1}: it comes out of ${a.kind} at ${why.r} ${u}. From then on ${why.left} jobs need ${b.kind}, ${b.units > 1 ? `${b.units} at a time` : 'one at a time'}: ${plural(why.rounds, 'round')} of ${b.time} ${u}. No order of the jobs can do better.`, [show(end)], { result: `${why.r} + ${why.rounds} × ${b.time} = ${end} ${u}` })
   return c.done()
 }
 

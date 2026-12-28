@@ -65,12 +65,12 @@ Cycles in F, D, E, W. I1: 1 2 1 1. I2: 2 1 3 1. I3: 1 1 1 2. When is everything 
 I1 ends at 1, 3, 4, 5.
 :::
 
-:::step{why="I2: F after I1, $1 + 2 = 3$. D: $\max(3, 3) + 1 = 4$. E: $\max(4, 4) + 3 = 7$. W: $\max(7, 5) + 1 = 8$."}
-I2 ends at 3, 4, 7, 8.
+:::step{why="E is long for I2: it holds up everything behind it."}
+I2: $1 + 2 = 3$, then $\max(3, 3) + 1 = 4$, then $\max(4, 4) + 3 = 7$, then $\max(7, 5) + 1 = 8$.
 :::
 
-:::step{why="I3: F $3 + 1 = 4$. D: $\max(4, 4) + 1 = 5$. E: $\max(5, 7) + 1 = 8$. W: $\max(8, 8) + 2 = 10$."}
-I3 ends at 4, 5, 8, 10.
+:::step{why="I3 is ready at 5, but E is free only at 7. The larger one counts."}
+I3: $3 + 1 = 4$, then $\max(4, 4) + 1 = 5$, then $\max(5, 7) + 1 = 8$, then $\max(8, 8) + 2 = 10$.
 :::
 
 :::answer
@@ -110,12 +110,12 @@ $2 + 1 = 3$ cycles.
 ::::example{#ex-loop view="row" level="medium" title="A loop of two rounds" adds="a loop is only a longer list" depth="quick"}
 Cycles in S1, S2, S3. I1: 2 1 1. I2: 1 2 1. The loop runs twice. When is it finished?
 
-:::step{why="Write the rows I1, I2, I1, I2."}
-Ends: 2 3 4, then 3 5 6.
+:::step{why="The first round starts in an empty pipe."}
+Rows I1, I2: they end at 2 3 4 and 3 5 6.
 :::
 
-:::step{why="The second round goes on from there."}
-5 6 7, then 6 8 9.
+:::step{why="The second round goes on right behind it."}
+I1, I2 again: 5 6 7 and 6 8 9.
 :::
 
 :::answer
@@ -129,12 +129,12 @@ After **9** cycles. Not $2 \times 6 = 12$: the second round starts while the fir
 ::::example{#ex-buffer view="row" level="gate" title="Beside the stage, or in it" adds="what a buffer between the stages is worth" depth="quick"}
 Cycles in S1, S2, S3. I1: 1 2 1. I2: 1 1 1. I3: 2 1 1. How long does it take with a waiting place beside each stage, and how long without?
 
-:::step{why="With: I2 leaves S1 after cycle 2 and waits beside it."}
-I3 is in S1 in cycles 3 and 4, and ends at 6.
+:::step{why="I2 leaves S1 after cycle 2 and waits beside it."}
+With: I3 is in S1 in cycles 3 and 4, and ends at 6.
 :::
 
-:::step{why="Without: I2 still blocks S1 in cycle 3."}
-I3 enters S1 only in cycle 4, and ends at 7.
+:::step{why="S2 is still busy with I1, so I2 blocks S1 in cycle 3."}
+Without: I3 enters S1 only in cycle 4, and ends at 7.
 :::
 
 :::answer
@@ -210,11 +210,11 @@ If the result is made in the slow stage, and forwarding is on, do not look at th
 ::::example{#ex-chain view="row" level="easy" title="A chain" adds="three that wait for each other" depth="quick"}
 Stages IF, ID, EX, WB, with forwarding. ADD R1, then MUL (3 cycles) that reads R1, then SUB that reads the product. How many cycles?
 
-:::step{why="Add up the slow stage."}
+:::step{why="EX makes every result and hands it on at once."}
 $1 + 3 + 1 = 5$.
 :::
 
-:::step{why="The other three stages."}
+:::step{why="IF, ID and WB add one cycle each."}
 $5 + 3 = 8$.
 :::
 
@@ -229,12 +229,12 @@ $5 + 3 = 8$.
 ::::example{#ex-without view="row" level="medium" title="The same without forwarding" adds="the way through the register costs cycles" depth="quick"}
 MUL (3 cycles in EX) writes R1, ADD reads R1. Stages IF, ID, EX, WB. The register is written in the first half of WB and read in the second half of ID. How long with, how long without forwarding?
 
-:::step{why="With: ADD is in EX in cycle 6."}
-It ends in cycle 7.
+:::step{why="The product goes straight from EX to EX."}
+With: ADD is in EX in cycle 6. It ends in cycle 7.
 :::
 
-:::step{why="Without: ADD may read in ID only when MUL is in WB, cycle 6."}
-EX in cycle 7, WB in cycle 8.
+:::step{why="ADD may read in ID only when MUL is in WB, cycle 6."}
+Without: EX in cycle 7, WB in cycle 8.
 :::
 
 :::answer
