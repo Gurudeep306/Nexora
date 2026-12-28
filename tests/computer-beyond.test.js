@@ -265,3 +265,42 @@ test('the zoom: the camera lands where the next stop rests, and a point stays in
     assert.ok(area(o) > 0 && holds(o, c.x, c.y), `${s.id}/${p.id}`);
   }));
 });
+
+test("the programs of today's core take the cycles that the lessons name", async () => {
+  const { schedule, chain } = await load('schedule');
+  const { PROGRAMS, slowFirst, placeOf } = await load('programs');
+  const run = (code, core) => schedule(code, core).cycles;
+  const { free, mixed, chain: total } = PROGRAMS;
+  assert.deepEqual([1, 2, 4].map((width) => run(free.code, { width, order: 'in order' })), [17, 12, 11]);
+  assert.equal(run(free.code, { width: 1, order: 'one by one' }), 54);
+  assert.equal(chain(free.code), 8);
+  assert.deepEqual([1, 2, 4].map((width) => run(total.code, { width, order: 'in order' })), [16, 16, 16]);
+  const slow = slowFirst(mixed.code, 16);
+  assert.equal(run(slow, { width: 2, order: 'in order' }), 33);
+  assert.equal(run(slow, { width: 2, order: 'out of order', window: 16 }), 24);
+  // Every instruction goes through the core one way, and none is in two places.
+  const way = ['ahead', 'icache', 'decode', 'window', 'unit', 'ready', 'left'];
+  const { slots, cycles } = schedule(slow, { width: 2, order: 'out of order', window: 16 });
+  slots.forEach((s, i) => {
+    let at = 0;
+    for (let c = 0; c <= cycles + 1; c++) {
+      const p = placeOf(s, slow[i].unit, c);
+      const now = way.indexOf(p === slow[i].unit ? 'unit' : p);
+      assert.ok(now >= at, `${i} goes back from ${way[at]} to ${p}`);
+      at = now;
+    }
+    assert.equal(at, way.length - 1);
+  });
+});
+
+test('large and small cores: time, energy and nobody in two places', async () => {
+  const { assign, PLANS, sums, spent, TASKS } = await load('cores');
+  const of = (p) => sums(assign(TASKS, PLANS[p].kindOf));
+  const round = (s) => [s.wait, Math.round(s.joule * 10) / 10];
+  assert.deepEqual([round(of('large')), round(of('small')), round(of('mixed'))], [[4, 17], [8, 3.4], [4, 8.2]]);
+  for (const p of Object.keys(PLANS)) {
+    const runs = assign(TASKS, PLANS[p].kindOf);
+    assert.ok(Math.abs(spent(runs, 1e6) - sums(runs).joule) < 1e-9);
+    runs.forEach((a, i) => runs.slice(i + 1).forEach((b) => assert.ok(a.kind !== b.kind || a.core !== b.core || a.to <= b.from || b.to <= a.from)));
+  }
+});

@@ -125,6 +125,13 @@ A number is used in a lesson only if it stands here. Where sources differ, the l
 | `dennard` | A step of 0.7: size, voltage and delay × 0.7, clock × 1.4, power of the area unchanged. Broke down around 2005 to 2007 | [Wikipedia](https://en.wikipedia.org/wiki/Dennard_scaling) |
 | `m1` | Apple M1, 2020: 16 billion transistors on about 120 mm², 4 large and 4 small cores, 8 GPU cores, 16-core Neural Engine, memory in the same package | [Wikipedia](https://en.wikipedia.org/wiki/M1_chip), [Tom's Hardware](https://www.tomshardware.com/news/apple-m1-vs-apple-m14-floorplans) |
 | `firestorm` | Apple M1 large core: 8 instructions a cycle, 14 execution units, over 600 operations under way (measured, not published by Apple) | [Dougall Johnson](https://dougallj.github.io/applecpu/firestorm.html) |
+| `golden` | Intel Golden Cove, November 2021: decodes 6 instructions a cycle, reorder buffer of 512, 12 execution ports | [Wikipedia](https://en.wikipedia.org/wiki/Golden_Cove) |
+| `wide` | CDC 6600, 1964: several units at once, one instruction started at a time. First superscalar microprocessors: i960CA 1989, Am29050 1990. IBM 360/91, 1966: Tomasulo's algorithm | [Wikipedia](https://en.wikipedia.org/wiki/Superscalar_processor), [Patterson and Hennessy](https://course.ccs.neu.edu/cs3650/ssl/TEXT-CD/Content/COD3e/CDSections/CD6.13.pdf) |
+| `spectre` | Spectre, January 2018: almost every system affected, shown on Intel, AMD and ARM | [spectreattack.com](https://spectreattack.com/) |
+| `simd` | MMX 64 bits (announced October 1996), SSE 128 bits 1999, AVX 256 bits 2011, AVX-512 | [TechSpot](https://www.techspot.com/article/2166-mmx-sse-avx-explained/) |
+| `dual` | POWER4, 2001: first mainstream processor with two cores on one die. Pentium D and dual-core Opteron, 2005 | [IEEE Spectrum](https://spectrum.ieee.org/multicore-cpu-processor-proliferation) |
+| `ecore` | M1 family: two small cores can do more than one large one for about a fifth of the power; about 4 W for four large cores (measured, approximate) | [Eclectic Light](https://eclecticlight.co/2022/01/03/power-frequency-management-how-m1-e-cores-win/) |
+| `smt` | Hyper-threading, 2002: about 5% more area, 15 to 30% more speed, as Intel said | [Wikipedia](https://en.wikipedia.org/wiki/Hyper-threading) |
 | `gpu` | GeForce 256, 1999: 17 million transistors, four pixel pipelines. GeForce 3, 2001: programmable. GeForce 8800, November 2006: 128 equal processors | [Wikipedia](https://en.wikipedia.org/wiki/GeForce_256), [NVIDIA Research](https://research.nvidia.com/sites/default/files/pubs/2007-02_How-GPUs-Work/04085637.pdf) |
 | `warp` | A warp is 32 threads in lockstep; GeForce 8800 Ultra: 16 groups of 8, 12,288 threads | [CMU 18-742](https://www.cs.cmu.edu/~18742/lectures/21-gpu.pdf) |
 | `tpu` | First TPU: 65,536 multipliers of 8 bits, 92 trillion operations a second | [Jouppi and others, 2017](https://arxiv.org/abs/1704.04760v1) |
@@ -146,20 +153,50 @@ input and display delay, System/360 microcode, the size of one CPU core.
 - A GPU "core" of a maker's data sheet is a lane, not a core in the sense of a CPU.
 - NVIDIA coined "GPU" for the consumer market in 1999; graphics processors existed before.
 
+## The look: real things
+
+The owner (2026-12-28): "I want everything to look as real as possible", "it should not look cartoonish". So hardware is never drawn as boxes. It is modelled and
+rendered with real light, and the reader works on the picture.
+
+- **Models:** `scripts/coa/parts/`, run with Blender as a Python package (`pip install bpy pillow scipy`). `models_laptop.py`, `models_board.py`, `models_package.py`,
+  `models_silicon.py` are the plates of the zoom, `models_old.py` the old machines, `plates.py` the shared shapes, materials and light, `faces.py` the pattern of the chips.
+- **Pictures:** `public/coa/zoom/` and `public/coa/old/`. After a change of a model, delete its pictures and run
+  `node --experimental-strip-types scripts/coa/stops.mjs /tmp/coa-stops.json`, then `python scripts/coa/parts/zoom.py public/coa/zoom rest light lift go turn`
+  (only missing pictures are made; all of them take about two hours on four cores) or `python scripts/coa/parts/models_old.py public/coa/old relay`.
+- **On top of a picture:** `beyond/kit/OnChip.tsx` puts names, lights and moving tokens on the chip or on one core; their places come from the same camera as the picture.
+  `beyond/kit/` also has the clock (`useSteps`) and the buttons (`Controls`) of every lab here. `beyond/photo/` shows one picture with points to tap.
+- Graphs, tables and time lines are not hardware. They stay in the look of the course.
+
+## The labs
+
+| Lab | Lesson | Code in `client/src/motion/computer/beyond/` |
+|---|---|---|
+| `relay-parts`, `carry-wheels` | 13-01 | `photo/`, `wheels/` |
+| `first-program` | 13-02 | `baby/` |
+| `three-switches` | 13-03 | `photo/` |
+| `core-plane` | 13-04 | `cores/` |
+| `core-wide`, `core-window` | 14-01, 14-02 | `cpu/CoreAtWork.tsx` |
+| `beat-the-predictor` | 14-03 | `cpu/BeatPredictor.tsx` |
+| `photo-lanes` | 14-04 | `cpu/PhotoLanes.tsx` |
+| `shared-line` | 14-05 | `cpu/SharedLine.tsx` |
+| `who-works` | 14-06 | `cpu/WhoWorks.tsx` |
+| `laptop-zoom` | 18-01 | `zoom/` |
+
+Look at one with `npm run client:dev`, then `/viz-lab?lab=<id>`.
+
 ## The zoom (18-01), built
 
-`:::lab{lab="laptop-zoom"}`; code in `client/src/motion/computer/beyond/zoom/`. Look at it with `npm run client:dev`, then `/viz-lab?lab=laptop-zoom`.
-
-- Nine stops: laptop, board, package, chip, core, adder, one bit, gate, transistor. Each stop has a door with the shape of the next plate, so the
-  way in has no jump. The reader turns it, takes it apart, taps parts, travels in and out. It plays by itself on screen, until touched.
+- Nine stops: laptop, board, package, chip, core, adder, one bit, gate, transistor. Each stop has a door with the shape of the next plate, so the way in has no jump.
+  The reader opens the laptop, turns the first four stops, taps parts, travels in and out. It plays by itself on screen, until touched.
+- It is a film of pictures made beforehand (`film.ts`): the way between two stops, the laptop as it opens, each stop from fifteen sides, and the light of each wire alone,
+  added on top when it carries a 1. `camera.ts` is shared with the renderer, so names, outlines and taps fit the pictures.
 - The last four stops run the reader's own addition: 25 + 17 in the adder, its bits in nine NAND gates, one of those in four switches, one of
   those closing. Flipping an input anywhere keeps the numbers true.
 - Sizes from the adder down are worked out from the average density of the M1 (16 billion transistors on 120 mm²). The size of a core and the
   places of the blocks are a drawing, not a map of Apple's chip: the lesson says so.
-- Without 3D, all stops and parts are still there as lists.
 
 ## Order of work
 
-1. The rules, with tests (done: `baby`, `eras`, `scaling`, `schedule`, `gpu`, `memory`).
-2. Lesson 13-02 `stored-program` as the model of this part (done; its machine is `:::lab{lab="first-program"}`, code in `client/src/motion/computer/beyond/baby/`).
-3. The rest of chapter 13 (written; labs `carry-wheels` and `core-plane`), then 18-01 (the zoom), then chapters 14 to 17, and 18 last.
+1. The rules, with tests (done).
+2. Chapter 13, lesson 18-01 and chapter 14 (done, 2026-12-28).
+3. Chapters 15 to 17, then the rest of 18.

@@ -24,6 +24,12 @@ export const LABS = {
   'first-program': lazy(() => import('@/motion/computer/beyond/baby/FirstProgram')),
   'relay-parts': lazy(() => import('@/motion/computer/beyond/photo/PhotoParts').then((m) => ({ default: m.RelayParts }))),
   'three-switches': lazy(() => import('@/motion/computer/beyond/photo/PhotoParts').then((m) => ({ default: m.ThreeSwitches }))),
+  'core-wide': lazy(() => import('@/motion/computer/beyond/cpu/CoreAtWork').then((m) => ({ default: m.CoreWide }))),
+  'core-window': lazy(() => import('@/motion/computer/beyond/cpu/CoreAtWork').then((m) => ({ default: m.CoreWindow }))),
+  'beat-the-predictor': lazy(() => import('@/motion/computer/beyond/cpu/BeatPredictor')),
+  'photo-lanes': lazy(() => import('@/motion/computer/beyond/cpu/PhotoLanes')),
+  'shared-line': lazy(() => import('@/motion/computer/beyond/cpu/SharedLine')),
+  'who-works': lazy(() => import('@/motion/computer/beyond/cpu/WhoWorks')),
   'laptop-zoom': lazy(() => import('@/motion/computer/beyond/zoom/ZoomExplorer')),
 } as const
 
