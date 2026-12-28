@@ -111,8 +111,10 @@ export function runLesson(d: Run, input: Input): NetLesson {
   const said = (b: number) => things?.[b] ?? (per > 1 ? `${names.block} ${b} (${label(b)})` : `${names.block} ${b}`)
   const es = run(blocks.map((block): Op => ({ kind: 'R', block })), { sets, ways, policy })
   const mem = shownBlocks(blocks, d.memory)
-  const wide = drawing(sets, ways, mem.length, names, true)
-  const narrow = drawing(sets, ways, mem.length, names, false)
+  // Reads bring nothing back to memory, so that wire is not on the board.
+  const oneWay = (g: Drawing): Drawing => ({ ...g, wires: g.wires.filter((w) => w.id !== 'back') })
+  const wide = oneWay(drawing(sets, ways, mem.length, names, true))
+  const narrow = oneWay(drawing(sets, ways, mem.length, names, false))
   const c = computer(`${names.cache} at work`)
   const ask = asked.map((a) => things?.[a] ?? String(a))
   const marks = es.map((e) => (e.hit ? 'H' : 'M'))
@@ -122,7 +124,7 @@ export function runLesson(d: Run, input: Input): NetLesson {
     e?.lines.forEach((s, i) => s.forEach((l, w) => { values[`l${i}.${w}`] = l ? label(l.block) : '' }))
     // A tap on a block asks for it: it joins the list.
     const taps = asked.length < MOST ? Object.fromEntries(mem.map((b, i) => [`m${i}`, { set: { key: 'list', value: `${input.list.trim().replace(/,$/, '')}, ${things?.[b] ?? b * per}` }, label: `Ask for ${said(b)} next` }])) : undefined
-    return { id: 'c', kind: 'board', wide, narrow, values, tones, tokens, taps, hide: ['back'] }
+    return { id: 'c', kind: 'board', wide, narrow, values, tones, tokens, taps }
   }
   const under = (i: number): Panel[] => [strip(ask, marks, i, { asks: names.ask === MACHINE.ask ? 'asked' : names.ask }), ...(d.queue && sets === 1 ? [queuePanel(es[Math.max(0, i)], ways, label, policy)] : [])]
   const empty = d.queue && sets === 1 ? [{ ...queuePanel({ ...es[0], queue: [] }, ways, label, policy) }] : []

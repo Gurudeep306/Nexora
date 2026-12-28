@@ -1,4 +1,7 @@
 """Chapter 9, cache: every number of the lessons, every trick, practice question and past question, worked out with _cache.py."""
+import glob
+import json
+import os
 import re
 from itertools import product
 from math import ceil, isclose
@@ -7,7 +10,7 @@ import _figs09
 from _cache import Cache, fields, kinds, loop, misses, split, two
 from _practice import all_answered, answer, choices, near
 from _tricks import finish, proves
-from coalib import BANK, key, options, pick
+from coalib import BANK, ROOT, key, options, pick
 
 K, M = 1024, 1024 * 1024
 _figs09.check()
@@ -682,6 +685,14 @@ _run = [x[0] for x in two([1, 2, 1, 3, 1, 4, 1], (1, 2), (1, 3), True)]
 answer("nx-coa-09-09-q07", _run.count("memory"))
 assert [x[0] for x in two([1, 2, 1, 3, 1, 4, 1], (1, 2), (1, 3), False)].count("memory") == 4
 answer("nx-coa-09-09-q06", choices(A=True, B=False, C=True, D=False))
+
+# ================================================================ the ledger of formulas
+_texts = {os.path.basename(f)[3:-3]: open(f, encoding="utf-8").read() for f in glob.glob(os.path.join(ROOT, "content/gate-notes/coa/09-cache/*.md"))}
+_ledger = json.load(open(os.path.join(ROOT, "docs/gate/coa/formulas/09.json"), encoding="utf-8"))
+assert len({f["id"] for f in _ledger}) == len(_ledger)
+for f in _ledger:
+    assert re.search(r"^:+machine\{#%s " % f["derive"], _texts[f["lesson"]], re.M), f["id"]
+    assert re.search(r"^:+example\{#%s " % f["example"], _texts[f["lesson"]], re.M), f["id"]
 
 # ================================================================ the end
 all_answered("nx-coa-09-")

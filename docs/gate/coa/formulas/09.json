@@ -1,0 +1,212 @@
+[
+  {
+    "id": "block-number",
+    "name": "Block of an address",
+    "tex": "\\text{block} = \\left\\lfloor \\frac{\\text{address}}{\\text{size of a block}} \\right\\rfloor",
+    "when": "address and block size are counted in the same unit",
+    "wrong": "dividing a byte address by a number of words",
+    "lesson": "why-a-cache",
+    "derive": "fig-neighbours",
+    "example": "ex-blocks"
+  },
+  {
+    "id": "miss-time",
+    "name": "Time for all misses",
+    "tex": "T = \\text{misses} \\times (\\text{start} + \\text{words in a block} \\times \\text{time per word})",
+    "when": "each miss waits for the whole block",
+    "wrong": "counting only the misses: a larger block also costs more per miss",
+    "lesson": "why-a-cache",
+    "derive": "fig-blocks",
+    "example": "ex-penalty"
+  },
+  {
+    "id": "direct-fields",
+    "name": "Offset, index and tag, direct mapped",
+    "tex": "\\text{offset} = \\log_2(\\text{block}), \\quad \\text{index} = \\log_2(\\text{lines}), \\quad \\text{tag} = \\text{address} - \\text{index} - \\text{offset}",
+    "when": "one line for each index",
+    "wrong": "an offset in bytes for an address that counts words",
+    "lesson": "direct-mapped",
+    "derive": "fig-fields",
+    "example": "ex-fields"
+  },
+  {
+    "id": "direct-line",
+    "name": "Line and tag of a block",
+    "tex": "\\text{line} = \\text{block} \\bmod \\text{lines}, \\quad \\text{tag} = \\left\\lfloor \\frac{\\text{block}}{\\text{lines}} \\right\\rfloor",
+    "when": "direct mapped",
+    "wrong": "taking the address in place of the number of the block",
+    "lesson": "direct-mapped",
+    "derive": "fig-wrap",
+    "example": "ex-rivals"
+  },
+  {
+    "id": "direct-tag",
+    "name": "Tag from two sizes",
+    "tex": "\\text{tag} = \\log_2 \\frac{\\text{memory}}{\\text{cache}}",
+    "when": "direct mapped; the size of a block does not matter",
+    "wrong": "using it for a cache with several ways without adding log2(ways)",
+    "lesson": "direct-mapped",
+    "derive": "fig-cut",
+    "example": "ex-memory"
+  },
+  {
+    "id": "sets",
+    "name": "Number of sets",
+    "tex": "\\text{sets} = \\frac{\\text{cache}}{\\text{block} \\times \\text{ways}}, \\quad \\text{index} = \\log_2(\\text{sets})",
+    "when": "every set has the same number of lines",
+    "wrong": "index = log2(lines): that is direct mapping",
+    "lesson": "set-associative",
+    "derive": "fig-sets",
+    "example": "ex-sets"
+  },
+  {
+    "id": "way-size",
+    "name": "Size of one way",
+    "tex": "\\frac{\\text{cache}}{\\text{ways}} = 2^{\\,\\text{address} - \\text{tag}}",
+    "when": "index and offset together count the units in one way",
+    "wrong": "forgetting that the tag grows with the ways",
+    "lesson": "set-associative",
+    "derive": "fig-back",
+    "example": "ex-back"
+  },
+  {
+    "id": "set-of-block",
+    "name": "Set of a block",
+    "tex": "\\text{set} = \\text{block} \\bmod \\text{sets}",
+    "when": "lines are numbered set after set: set s has the lines sk to sk + k - 1",
+    "wrong": "block mod lines",
+    "lesson": "set-associative",
+    "derive": "fig-which",
+    "example": "ex-which"
+  },
+  {
+    "id": "lru-distance",
+    "name": "When LRU misses",
+    "tex": "\\text{miss} \\iff \\text{other blocks of the set since the last use} \\ge k",
+    "when": "LRU with k ways; repeats count once, blocks of other sets do not count",
+    "wrong": "counting accesses in place of different blocks",
+    "lesson": "replacement",
+    "derive": "fig-distance",
+    "example": "ex-distance"
+  },
+  {
+    "id": "write-mix",
+    "name": "Average time with reads and writes",
+    "tex": "T = \\sum \\text{share} \\times \\text{time}, \\quad \\text{share of read hits} = r \\cdot h",
+    "when": "shares add up to 1",
+    "wrong": "one time for all misses, although dirty blocks cost more",
+    "lesson": "cache-writes",
+    "derive": "fig-mix",
+    "example": "ex-average"
+  },
+  {
+    "id": "tag-memory",
+    "name": "Size of the tag memory",
+    "tex": "\\text{tag memory} = \\text{lines} \\times (\\text{tag} + \\text{extra bits})",
+    "when": "extra bits are valid, dirty and LRU bits of one line",
+    "wrong": "counting sets in place of lines",
+    "lesson": "cache-hardware",
+    "derive": "fig-entry",
+    "example": "ex-entry"
+  },
+  {
+    "id": "hit-delay",
+    "name": "Delay of a hit",
+    "tex": "\\text{hit time} = \\text{tags} + \\text{compare} + \\text{choose the way}",
+    "when": "all ways are compared side by side; direct mapped has nothing to choose",
+    "wrong": "adding the comparators of all ways",
+    "lesson": "cache-hardware",
+    "derive": "fig-delay",
+    "example": "ex-delay"
+  },
+  {
+    "id": "one-pass",
+    "name": "Misses of one pass over an array",
+    "tex": "\\text{misses} = \\frac{\\text{size of the array}}{\\text{size of a block}}, \\quad \\text{miss rate} = \\frac{1}{\\text{elements in a block}}",
+    "when": "the array begins at a block, is read in order, and nothing of it is in the cache",
+    "wrong": "using the size of the cache",
+    "lesson": "arrays-and-the-cache",
+    "derive": "fig-pass",
+    "example": "ex-pass"
+  },
+  {
+    "id": "rows-columns",
+    "name": "Rows against columns",
+    "tex": "\\frac{M_{\\text{rows}}}{M_{\\text{columns}}} = \\frac{1}{\\text{elements in a block}}",
+    "when": "stored by rows, and the blocks of one column do not stay until the next column",
+    "wrong": "using it when a column fits in the cache: then both miss equally often",
+    "lesson": "arrays-and-the-cache",
+    "derive": "fig-matrix",
+    "example": "ex-matrix"
+  },
+  {
+    "id": "average-extra",
+    "name": "Average time, extra time given",
+    "tex": "T = t_{\\text{hit}} + (1-h) \\cdot \\text{penalty}",
+    "when": "the penalty comes on top of the look into the cache",
+    "wrong": "weighing the hit time with h as well",
+    "lesson": "average-access-time",
+    "derive": "fig-average",
+    "example": "ex-average"
+  },
+  {
+    "id": "average-whole",
+    "name": "Average time, whole miss given",
+    "tex": "T = h \\cdot t_{\\text{hit}} + (1-h) \\cdot t_{\\text{miss}}",
+    "when": "the time of a miss already contains the look into the cache",
+    "wrong": "adding the hit time to the time of a miss",
+    "lesson": "average-access-time",
+    "derive": "fig-both",
+    "example": "ex-whole"
+  },
+  {
+    "id": "block-penalty",
+    "name": "Time to bring a block",
+    "tex": "\\text{penalty} = \\text{first word} + (\\text{words} - 1) \\times \\text{each further word}",
+    "when": "the processor waits for the whole block",
+    "wrong": "words in place of words - 1",
+    "lesson": "average-access-time",
+    "derive": "fig-average",
+    "example": "ex-first-word"
+  },
+  {
+    "id": "needed-rate",
+    "name": "Miss rate that may be spent",
+    "tex": "1 - h \\le \\frac{T_{\\text{wish}} - t_{\\text{hit}}}{\\text{penalty}}",
+    "when": "the penalty stays the same",
+    "wrong": "giving the miss rate when the hit rate is asked",
+    "lesson": "average-access-time",
+    "derive": "fig-target",
+    "example": "ex-target"
+  },
+  {
+    "id": "two-levels",
+    "name": "Average time with two levels",
+    "tex": "T = t_1 + m_1 (t_2 + m_2 t_3)",
+    "when": "m2 is the local miss rate; each time is added when the level is asked",
+    "wrong": "the global rate for m2",
+    "lesson": "two-level-caches",
+    "derive": "fig-levels",
+    "example": "ex-inside-out"
+  },
+  {
+    "id": "global-rate",
+    "name": "Local and global miss rate",
+    "tex": "m_{2,\\text{global}} = m_1 \\cdot m_2",
+    "when": "m2 is counted on what reaches L2",
+    "wrong": "dividing the misses of L2 by all accesses when the local rate is asked",
+    "lesson": "two-level-caches",
+    "derive": "fig-mpki",
+    "example": "ex-global"
+  },
+  {
+    "id": "block-move",
+    "name": "Moving a block between levels",
+    "tex": "T = \\frac{\\text{words of the block}}{\\text{words on the bus}} \\times (t_{\\text{there}} + t_{\\text{here}})",
+    "when": "the block of the level that receives; every piece is read and then written",
+    "wrong": "taking the block of the other level",
+    "lesson": "two-level-caches",
+    "derive": "fig-pieces",
+    "example": "ex-pieces"
+  }
+]
