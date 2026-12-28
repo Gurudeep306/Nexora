@@ -1,8 +1,8 @@
 {
   "kind": "database",
   "view": "locking/snap",
-  "title": "Two go home at once",
-  "hint": "Each one sees the other on duty.",
+  "title": "Two counters close at once",
+  "hint": "Each clerk sees the other counter open.",
   "wide": true,
   "data": {
     "run": "r1(A) r2(M) w1(M) w2(A) c1 c2",
@@ -15,11 +15,11 @@
       "A": 1
     },
     "names": {
-      "M": "Meera",
-      "A": "Arun"
+      "M": "Counter 1",
+      "A": "Counter 2"
     },
     "rule": {
-      "text": "1 means on duty. At least one of the two has to stay.",
+      "text": "1 means open. At least one of the two ticket counters has to stay open.",
       "min": 1
     }
   }

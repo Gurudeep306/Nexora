@@ -15,11 +15,11 @@
       "A": 1
     },
     "names": {
-      "M": "Meera",
-      "A": "Arun"
+      "M": "Counter 1",
+      "A": "Counter 2"
     },
     "rule": {
-      "text": "1 means on duty. At least one of the two has to stay.",
+      "text": "1 means open. At least one of the two ticket counters has to stay open.",
       "min": 1
     }
   }

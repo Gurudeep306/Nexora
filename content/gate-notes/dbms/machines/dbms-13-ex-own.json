@@ -5,10 +5,10 @@
   "data": {
     "run": "w1(A) r1(A) r2(A) c1 c2",
     "start": {
-      "A": 5
+      "A": 12
     },
     "writes": {
-      "w1A": 9
+      "w1A": 10
     }
   }
 }

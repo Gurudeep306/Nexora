@@ -8,6 +8,7 @@ from _lib_locks import MODES, can_finish, circle, compatible, judge, legal, meet
 from _lib_schedule import mixes, orders, recoverable, strict, view_orders
 from _lib_schedule import parse as plain
 from _lib_stamps import fates, same_as_serial
+from _lib_versions import passes, serial_like, snapshot_run, troubles
 from _tricks import finish, proves
 from dbmslib import BANK, options, pick
 
@@ -354,6 +355,145 @@ def both_wanted():
     lock = not stuck(rigorous("w1(A) w1(B) c1"), rigorous("w2(B) w2(A) c2"))
     stamp = set(fates(plain("w1(A) w2(B) w1(B) w2(A)"))) <= {"ok", "late", "gone"}  # done or refused, never waiting
     pick("cse-2010-cs-20", dict(A=lock and not stamp, B=stamp and not lock, C=lock and stamp, D=not lock and not stamp))
+
+
+# ────────────────────────────────────────────────────────────────── 6  mvcc
+def snap(name):
+    """What each read of a figure sees, as numbers, the committed state at the end, and who was refused."""
+    f = FIGS[name]
+    s = plain(f["run"])
+    got = snapshot_run(s, f["start"])
+    value = lambda t, x: f["start"][x] if t == "0" else f["writes"][f"w{t}{x}"]  # noqa: E731
+    return [(t, x, value(u, x)) for t, x, u in got["seen"]], {x: value(u, x) for x, u in got["last"].items()}, got["lost"]
+
+
+def some_run(k=3, items="AB"):
+    """A random schedule in which everybody commits."""
+    todo = [[(str(t), rnd.choice("rw"), rnd.choice(items)) for _ in range(rnd.randint(1, 3))] + [(str(t), "c", "")] for t in range(1, k + 1)]
+    out = []
+    while any(todo):
+        out.append(rnd.choice([p for p in todo if p]).pop(0))
+    return tuple(out)
+
+
+@proves("trick-start-line", "ex-between", "ex-own", "ex-no-loss")
+def line_at_the_start():
+    """The last commit above the start, against snapshot_run, over random schedules; an own write comes before it."""
+    for _ in range(500):
+        s = some_run()
+        got = snapshot_run(s, dict(A=0, B=0))
+        said = []
+        for i, (t, act, x) in enumerate(s):
+            if act == "r":
+                begin = next(j for j, o in enumerate(s) if o[0] == t)
+                above = [o[0] for o in s[:begin] if o[1] == "c" and o[0] not in got["lost"] and (o[0], "w", x) in s]
+                said.append((t, x, t if (t, "w", x) in s[:i] else above[-1] if above else "0"))
+        assert said == got["seen"]
+    # Where it fails: the own write comes first.
+    assert snapshot_run(plain("w1(A) r1(A) c1"), dict(A=0))["seen"] == [("1", "A", "1")]
+    assert snap("ex-between")[0] == [("2", "A", 12), ("3", "A", 10)] and snap("ex-own")[0] == [("1", "A", 10), ("2", "A", 12)]
+    seen, now, lost = snap("wins")
+    assert [v for *_, v in seen] == [12, 12] and lost == ["2"] and now["A"] - 3 == 7
+
+
+@proves("trick-crossed", "ex-one-by-one", "ex-touch", "ex-which-pair")
+def skew():
+    """Two that overlap, over all read and write sets of three items: not serial exactly when reads cross and writes are apart."""
+    sets = [c for n in range(3) for c in itertools.combinations("ABC", n)]
+    n = 0
+    for r1, w1, r2, w2 in itertools.product(sets, repeat=4):
+        if not (r1 or w1) or not (r2 or w2):
+            continue
+        ops = [("1", "r", x) for x in r1] + [("2", "r", x) for x in r2] + [("1", "w", x) for x in w1] + [("2", "w", x) for x in w2] + [("1", "c", ""), ("2", "c", "")]
+        # Both begin before either commits, so every such mix sees the same; one is enough.
+        trick = bool(set(r1) & set(w2)) and bool(set(r2) & set(w1)) and not set(w1) & set(w2)
+        assert trick == (not serial_like(tuple(ops), dict(A=0, B=0, C=0))), ops
+        n += trick
+    assert n
+    assert snap("skew")[1] == dict(M=0, A=0) and not snap("skew")[2]
+    assert snap("ex-one-by-one")[0][1] == ("2", "M", 0)
+    assert snap("ex-touch")[1:] == (dict(M=0, A=1), ["2"])
+    T = {"1": ("AB", "A"), "2": ("AB", "B"), "3": ("C", "B")}
+    hit = [a + b for a, b in itertools.combinations(T, 2) if set(T[a][0]) & set(T[b][1]) and set(T[b][0]) & set(T[a][1]) and not set(T[a][1]) & set(T[b][1])]
+    assert hit == ["12"]
+
+
+@proves("trick-writes-reads", "ex-before", "ex-writes-only", "ex-failed-one")
+def reads_against_writes():
+    """What passes gives the serial order of the checks: play it on copies and compare. The own write set alone never refuses."""
+    for _ in range(1500):
+        all_ = []
+        for t in "123":
+            a = rnd.randint(0, 6)
+            c = a + rnd.randint(1, 5) + int(t) / 10
+            all_.append(dict(t=t, start=a, check=c, end=c + rnd.randint(1, 2) - 0.05, reads=[x for x in "ABC" if rnd.random() < 0.4], writes=[x for x in "ABC" if rnd.random() < 0.4]))
+        all_.sort(key=lambda o: o["check"])
+        good = [o for o in all_ if passes(all_, o)]
+        for i, me in enumerate(good):
+            for x in me["reads"]:  # the last write before me in the order of the checks was there when I began to read
+                assert all(o["end"] <= me["start"] for o in good[:i] if x in o["writes"])
+            assert all(o["end"] <= me["check"] for o in good[:i])
+        bare = [dict(o, writes=[]) if o is all_[-1] else o for o in all_]
+        assert passes(all_, all_[-1]) == passes(bare, bare[-1])
+    who = lambda name: [o["t"] for o in FIGS[name]["all"] if passes(FIGS[name]["all"], o)]  # noqa: E731
+    assert who("ex-before") == who("ex-writes-only") == ["T1", "T2"] and who("ex-failed-one") == ["T1", "T3"]
+    # Where it fails: nothing in common, but the earlier one is still writing.
+    late = [dict(t="1", start=0, check=2, end=6, reads=[], writes=["A"]), dict(t="2", start=1, check=4, end=7, reads=["B"], writes=["A"])]
+    assert not passes(late, late[1])
+
+
+# ────────────────────────────────────────────────────── 7  isolation-levels
+@proves("trick-three-questions", "ex-short-lock", "ex-update-lost", "ex-in-one-step", "ex-snapshot-phantom")
+def which_trouble():
+    """The three questions against the definition, over all mixes of two short programs. A row that goes counts like one that comes."""
+    for a, b, end in (("r1(A) r1(A) c1", "w2(A)", "c"), ("r1(A) r1(A) c1", "w2(A)", "a"), ("r1(cs) r1(cs) c1", "w2(cs)", "c")):
+        for s in mixes(plain(a), plain(f"{b} {end}2")):
+            at = [i for i, o in enumerate(s) if o[1] == "r"]
+            w, done = s.index(("2", "w", s[at[0]][2])), s.index(("2", end, ""))
+            rows = a.startswith("r1(cs")
+            said = set()
+            if not rows and any(w < i < done for i in at):
+                said.add("dirty read")
+            if at[0] < w < at[1] and not (end == "a" and done < at[1]) or (end == "a" and w < at[0] < done < at[1]):
+                said.add("phantom" if rows else "non-repeatable read")
+            assert set(troubles(s)) == said, s
+    assert troubles(plain("w1(A) c1 r2(A) c2")) == []
+    # Read, then write: with short locks 9 is left, with long ones they stand still and one runs again.
+    m = FIGS["ex-update-lost"]["money"]
+    know, a = {}, m["start"]["A"]
+    for t, act, _ in plain(FIGS["ex-update-lost"]["run"]):
+        if act == "r":
+            know[t] = a
+        elif act == "w":
+            a = know[t] + m["add"][f"w{t}A"]
+    assert a == 9 and stuck(locked("s1(A) r1(A) x1(A) w1(A) c1 u1(A)"), locked("s2(A) r2(A) x2(A) w2(A) c2 u2(A)")) and 12 - 2 - 3 == 7
+    # The statement in one step and the second count are run on PostgreSQL by _pg13.py; here: a snapshot sees no new row, and skew stays.
+    assert snapshot_run(plain("r1(cs) w2(cs) c2 r1(cs) c1"), dict(cs=0))["seen"] == [("1", "cs", "0")] * 2
+    assert not serial_like(plain("r1(A) r2(B) w1(B) w2(A) c1 c2"), dict(A=0, B=0))
+
+
+def blocked(keys, low, high, top):
+    """Which new whole numbers have to wait: those whose next key at the right belongs to the scan of the range."""
+    keys = sorted(keys)
+    scan = [k for k in keys if low <= k <= high]
+    scan.append(next((k for k in keys if k > high), top))  # the scan ends at the first key after the range
+    return [n for n in range(1, top) if n not in keys and next((k for k in keys if k > n), top) in scan]
+
+
+@proves("trick-neighbours", "ex-outside", "ex-empty")
+def neighbours():
+    """From neighbour to neighbour, against a scan that locks each key it meets with the gap in front, over random indexes."""
+    for _ in range(400):
+        keys = sorted(rnd.sample(range(2, 39), rnd.randint(1, 7)))
+        low = rnd.randint(1, 38)
+        high = rnd.randint(low, 39)
+        a, b = max([k for k in keys if k < low], default=0), min([k for k in keys if k > high], default=40)
+        assert blocked(keys, low, high, 40) == [n for n in range(a + 1, b) if n not in keys]
+        assert {n for n in range(low, high + 1) if n not in keys} <= set(blocked(keys, low, high, 40))  # no phantom gets in
+    for name in ("ex-outside", "ex-empty"):
+        f = FIGS[name]
+        assert f["insert"] in blocked(f["keys"], f["from"], f["to"], f["max"])
+    assert not 12 <= FIGS["ex-outside"]["insert"] <= 20 and not [k for k in FIGS["ex-empty"]["keys"] if 19 <= k <= 24]
 
 
 if __name__ == "__main__":

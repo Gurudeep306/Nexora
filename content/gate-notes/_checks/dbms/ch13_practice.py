@@ -5,6 +5,7 @@ from _lib_locks import circle, compatible, judge, legal, meet, parse, queue, rig
 from _lib_schedule import mixes, orders, recoverable
 from _lib_schedule import parse as plain
 from _lib_stamps import fates
+from _lib_versions import passes, serial_like, snapshot_run, troubles
 from _practice import BANK, all_answered, answer, choices
 
 
@@ -88,3 +89,46 @@ assert set(fates(early)) == {"ok"} and not recoverable(early)
 one("nx-dbms-13-05-q04", dict(A=not dead, B=recoverable(early), C=recoverable(early), D=not stuck(all_first, other) and all(map(recoverable, runs))))
 again = plain("w2(A) r1(A)")
 answer("nx-dbms-13-05-q05", choices(A=True, B=True, C=fates(again) == ["ok", "ok"], D=all(orders(tuple(o for o, f in zip(m, fates(m)) if f == "ok")) for m in mixes(plain("r1(A) w1(B)"), plain("w2(A) r2(B)")))))
+
+# ── mvcc ────────────────────────────────────────────────────────────────────
+s = plain("r1(B) w2(A) c2 r1(A) w3(A) r3(A) c3 r1(A)")
+answer("nx-dbms-13-06-q01", sum({"0": 12, "2": 10, "3": 7}[u] for _, x, u in snapshot_run(s, dict(A=12, B=3))["seen"] if x == "A"))
+together = plain("r1(Z) r2(Z) r3(Z) r4(Z) w1(A) w2(A) w2(B) w3(B) w4(C) c1 c2 c3 c4")
+answer("nx-dbms-13-06-q02", 4 - len(snapshot_run(together, dict(A=0, B=0, C=0, Z=0))["lost"]))
+sets = {"1": ("XY", "X"), "2": ("YZ", "Z"), "3": ("X", "Y"), "4": ("Z", "Z")}
+
+
+def skewed(a, b):
+    ops = [(t, "r", x) for t in (a, b) for x in sets[t][0]] + [(t, "w", x) for t in (a, b) for x in sets[t][1]] + [(a, "c", ""), (b, "c", "")]
+    return not serial_like(tuple(ops), dict(X=0, Y=0, Z=0))
+
+
+one("nx-dbms-13-06-q03", dict(A=skewed("1", "2"), B=skewed("1", "3"), C=skewed("2", "3"), D=skewed("2", "4")))
+both = snapshot_run(plain("r1(A) r2(A) w1(A) w2(A) c1 c2"), dict(A=0))
+answer("nx-dbms-13-06-q04", choices(A=True, B=not both["lost"], C=not skewed("1", "3"), D=snapshot_run(plain("w1(A) r2(A) c1 c2"), dict(A=0))["seen"] == [("2", "A", "0")]))
+all_ = [dict(t=t, start=a, check=b, end=c, reads=r, writes=w) for t, a, b, c, r, w in (("A", 0, 5, 6, "A", "B"), ("B", 2, 8, 9, "BC", "C"), ("C", 3, 10, 11, "C", "A"), ("D", 7, 12, 13, "B", "D"))]
+answer("nx-dbms-13-06-q05", [o["t"] for o in all_ if passes(all_, o)])
+left, runs = 10, 0
+while left:
+    tries = [dict(t=i, start=0, check=1 + i, end=1.5 + i, reads="A", writes="A") for i in range(left)]
+    runs += left
+    left -= sum(passes(tries, o) for o in tries)
+answer("nx-dbms-13-06-q06", runs)
+
+# ── isolation-levels ────────────────────────────────────────────────────────
+LADDER = ["dirty read", "non-repeatable read", "phantom"]  # each level stops one more
+found = troubles(plain("r1(A) w2(B) c2 r1(B) w3(A) c3 r1(A) c1"))
+answer("nx-dbms-13-07-q01", "ABCD"[max(LADDER.index(t) for t in found) + 1])
+answer("nx-dbms-13-07-q02", len(troubles(plain("w1(A) r2(A) a1 r2(s1) w3(s1) c3 r2(s1) c2"))))
+short = each("s1(A) r1(A) u1(A) x1(A) w1(A) c1 u1(A)", "s2(A) r2(A) u2(A) x2(A) w2(A) c2 u2(A)")
+ranged = each("s1(A) r1(A) c1 u1(A)", "x2(B) w2(B) c2 u2(B)")
+answer("nx-dbms-13-07-q03", choices(A=any(not orders(data(m)) for m in short), B="phantom" in troubles(plain("r1(s1) w2(s1) c2 r1(s1) c1")), C=all(m[0][0] == m[1][0] for m in ranged), D="dirty read" not in troubles(plain("w1(A) r2(A) c1 c2"))))
+keys = [5, 9, 20, 31, 40]
+answer("nx-dbms-13-07-q04", sum(1 for n in range(max(k for k in keys if k < 10) + 1, min(k for k in keys if k > 25)) if n not in keys))
+rows = {i: "WAITING" if i < 5 else "CONFIRMED" for i in range(8)}
+was = {i for i, v in rows.items() if v == "WAITING"}
+rows[6] = "WAITING"
+now = {i for i, v in rows.items() if v == "WAITING"}
+one("nx-dbms-13-07-q05", dict(A=False, B=not was <= now, C=was != now and was <= now, D=False))
+
+all_answered("nx-dbms-13-")

@@ -2,10 +2,10 @@
   "kind": "database",
   "view": "locking/levels",
   "title": "One more row",
-  "hint": "R(cs) reads all students of CS, W(cs) adds one.",
+  "hint": "R(list) reads all bookings of coach S1, W(list) adds one.",
   "wide": true,
   "data": {
     "start": "repeatable read",
-    "run": "r1(cs) w2(cs) c2 r1(cs) c1"
+    "run": "r1(list) w2(list) c2 r1(list) c1"
   }
 }

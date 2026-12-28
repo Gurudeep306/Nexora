@@ -4,7 +4,7 @@ import type { TablePanel } from '../../network/picture.ts'
 import { db } from '../picture.ts'
 import { manage, type Prevent, type Protocol, type Run } from '../rules/locks.ts'
 import { classOf, items, parse, program, serializable, transactions, write, type Schedule } from '../rules/schedule.ts'
-import { LEVELS, runAt, troubles, TROUBLES, type Level } from '../rules/versions.ts'
+import { LEVELS, runAt, lostUpdate, troubles, TROUBLES, type Level } from '../rules/versions.ts'
 import { and, data, play, track, values, verdict, type Money, type Shown } from './parts.ts'
 
 const NAMES: Record<Protocol, string> = { none: 'No locks', each: 'A lock around each access', basic: 'Basic 2PL', strict: 'Strict 2PL', rigorous: 'Rigorous 2PL' }
@@ -85,7 +85,9 @@ export const levels = view<{ run: string; start?: Level; money?: Money; names?: 
     return play(level, s, run, { show: d.money ? ['values', 'locks'] : ['locks'], money: d.money }, (n, panels) => {
       const found = troubles(run.ran)
       const table: TablePanel = { id: 'l', kind: 'table', title: 'Seen in this run', beside: true, cols: ['Trouble', 'Here'], rows: TROUBLES.map((t) => ({ id: t, cells: [t, found.includes(t) ? 'yes' : 'no'], tone: found.includes(t) ? 'bad' : undefined })) }
-      n.step(found.length ? `This level lets a ${found[0]} happen` : 'Nothing went wrong', found.length ? 'The locks of this level are not enough to stop it.' : 'The reader was kept away from the change, or read only what was committed.', panels(table), { result: found.length ? found.join(', ') : 'no trouble' })
+const gone = lostUpdate(run.ran)
+      if (gone && !found.length) n.step(`The update of ${gone.lost} is lost`, `None of the three troubles is here. But ${gone.by} read ${gone.item} before ${gone.lost} wrote it, and then covered it with its own value.`, panels(table), { result: 'lost update' })
+      else n.step(found.length ? `This level lets a ${found[0]} happen` : 'Nothing went wrong', found.length ? 'The locks of this level are not enough to stop it.' : 'The reader was kept away from the change, or read only what was committed.', panels(table), { result: found.length ? found.join(', ') : 'no trouble' })
     })
   },
 })

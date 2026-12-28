@@ -76,7 +76,6 @@ add("ex-too-soon", "locking/stamps", "Committed too soon", run="r2(B) w1(A) r2(A
 add("ex-no-order", "locking/stamps", "Right, but not conflict serializable", run="r1(A) w2(A) w1(A) r3(A) c1 c2 c3", thomas=True)
 
 # ── optimistic ──────────────────────────────────────────────────────────────
-add("alone", "locking/validation", "Two that do not meet", "Nobody waits, and both pass.", wide=True, all=[dict(t="T1", start=0, check=5, end=6, reads=["A"], writes=["A"]), dict(t="T2", start=2, check=8, end=9, reads=["B"], writes=["B"])])
 add("check", "locking/validation", "Three at work", "Let T3 begin later. When does it pass?", wide=True, all=[
     dict(t="T1", start=0, check=4, end=5, reads=["A"], writes=["B"]), dict(t="T2", start=2, check=7, end=8, reads=["A", "C"], writes=["C"]), dict(t="T3", start=3, check=10, end=11, reads=["B", "C"], writes=["A"])], move=dict(t="T3", by=5))
 add("passes", "locking/ask-passes", "Your turn: who passes?", all=[
@@ -87,24 +86,24 @@ add("ex-failed-one", "locking/validation", "A failed one does not count", wide=T
     dict(t="T1", start=0, check=3, end=4, reads=["A"], writes=["A"]), dict(t="T2", start=1, check=5, end=6, reads=["A"], writes=["B"]), dict(t="T3", start=2, check=8, end=9, reads=["B"], writes=["C"])])
 
 # ── mvcc ────────────────────────────────────────────────────────────────────
-add("versions", "locking/snap", "Reader beside writer", "The upright line is the moment at which the transaction began.", wide=True, run="r1(A) w2(A) c2 r3(A) r1(A) c3 c1", start=dict(A=5), writes=dict(w2A=8))
-add("wins", "locking/snap", "Two writers of one item", "Who commits first?", wide=True, run="r1(A) r2(A) w1(A) w2(A) c1 c2", start=dict(A=5), writes=dict(w1A=6, w2A=7))
-add("seen", "locking/ask-seen", "Your turn: which version?", run="r2(B) w1(A) c1 w3(A) r2(A)", start=dict(A=10, B=1), writes=dict(w1A=20, w3A=30), ask="Snapshot isolation. A was 10 at the beginning. What does T2 read in the last line?", options=["10", "20", "30"])
-add("ex-between", "locking/snap", "Written, but not committed", run="w1(A) r2(A) c1 r3(A) c2 c3", start=dict(A=5), writes=dict(w1A=9))
-add("ex-own", "locking/snap", "Its own write", run="w1(A) r1(A) r2(A) c1 c2", start=dict(A=5), writes=dict(w1A=9))
-DUTY = dict(start=dict(M=1, A=1), names=dict(M="Meera", A="Arun"), rule=dict(text="1 means on duty. At least one of the two has to stay.", min=1))
-add("skew", "locking/snap", "Two go home at once", "Each one sees the other on duty.", wide=True, run="r1(A) r2(M) w1(M) w2(A) c1 c2", writes=dict(w1M=0, w2A=0), **DUTY)
+add("versions", "locking/snap", "Reader beside writer", "The upright line is the moment at which the transaction began.", wide=True, run="r1(A) w2(A) c2 r3(A) r1(A) c3 c1", start=dict(A=12), writes=dict(w2A=10))
+add("wins", "locking/snap", "Two writers of one item", "Who commits first?", wide=True, run="r1(A) r2(A) w1(A) w2(A) c1 c2", start=dict(A=12), writes=dict(w1A=10, w2A=9))
+add("seen", "locking/ask-seen", "Your turn: which version?", run="r2(B) w1(A) c1 w3(A) r2(A)", start=dict(A=12, B=3), writes=dict(w1A=10, w3A=7), ask="Snapshot isolation. A was 12 at the beginning. What does T2 read in the last line?", options=["12", "10", "7"])
+add("ex-between", "locking/snap", "Written, but not committed", run="w1(A) r2(A) c1 r3(A) c2 c3", start=dict(A=12), writes=dict(w1A=10))
+add("ex-own", "locking/snap", "Its own write", run="w1(A) r1(A) r2(A) c1 c2", start=dict(A=12), writes=dict(w1A=10))
+DUTY = dict(start=dict(M=1, A=1), names=dict(M="Counter 1", A="Counter 2"), rule=dict(text="1 means open. At least one of the two ticket counters has to stay open.", min=1))
+add("skew", "locking/snap", "Two counters close at once", "Each clerk sees the other counter open.", wide=True, run="r1(A) r2(M) w1(M) w2(A) c1 c2", writes=dict(w1M=0, w2A=0), **DUTY)
 add("ex-one-by-one", "locking/snap", "The second one begins later", wide=True, run="r1(A) w1(M) c1 r2(M) c2", writes=dict(w1M=0), **DUTY)
 add("ex-touch", "locking/snap", "Both write the same row", wide=True, run="r1(A) r2(M) w1(M) w1(A) w2(A) c1 c2", writes=dict(w1M=0, w1A=1, w2A=0), **DUTY)
 
 # ── isolation-levels ────────────────────────────────────────────────────────
-add("read-dirty", "locking/levels", "A value that never was", "Raise the level by one.", wide=True, run="w1(A) r2(A) a1 c2", money=dict(start=dict(A=700), add=dict(w1A=-500)))
-add("read-twice", "locking/levels", "Two reads, two answers", "Which level is the first to stop it?", wide=True, start="read committed", run="r1(A) w2(A) c2 r1(A) c1", money=dict(start=dict(A=700), add=dict(w2A=200)))
-add("read-range", "locking/levels", "One more row", "R(cs) reads all students of CS, W(cs) adds one.", wide=True, start="repeatable read", run="r1(cs) w2(cs) c2 r1(cs) c1")
+add("read-dirty", "locking/levels", "A value that never was", "Raise the level by one.", wide=True, run="w1(A) r2(A) a1 c2", money=dict(start=dict(A=12), add=dict(w1A=-2)))
+add("read-twice", "locking/levels", "Two reads, two answers", "Which level is the first to stop it?", wide=True, start="read committed", run="r1(A) w2(A) c2 r1(A) c1", money=dict(start=dict(A=12), add=dict(w2A=-2)))
+add("read-range", "locking/levels", "One more row", "R(list) reads all bookings of coach S1, W(list) adds one.", wide=True, start="repeatable read", run="r1(list) w2(list) c2 r1(list) c1")
 add("level", "locking/ask-level", "Your turn: which level is enough?", run="r1(A) w2(A) c2 r1(B) r1(A) c1", ask="What is the lowest level at which nothing goes wrong here?")
 add("ex-short-lock", "locking/levels", "The reader waits a moment", start="read committed", run="w1(A) r2(A) c1 c2")
-add("ex-update-lost", "locking/levels", "Read, then write", start="repeatable read", run="r1(A) r2(A) w1(A) w2(A) c1 c2", money=dict(start=dict(A=200), add=dict(w1A=500, w2A=300)))
-KEYS = dict(keys=[10, 14, 18, 26], max=32, what="Keys in the index")
+add("ex-update-lost", "locking/levels", "Read, then write", wide=True, start="read committed", run="r1(A) r2(A) w1(A) w2(A) c1 c2", money=dict(start=dict(A=12), add=dict(w1A=-2, w2A=-3)))
+KEYS = dict(keys=[10, 14, 18, 26], max=32, what="Booked berths in the index")
 add("gap", "locking/gaps", "A lock on what is not there", "Lock the gaps too, then move the new row.", wide=True, **{"from": 12, "to": 20}, insert=16, **KEYS)
 add("ex-outside", "locking/gaps", "Outside the range, and still blocked", wide=True, **{"from": 12, "to": 20}, insert=23, all=True, **KEYS)
 add("ex-empty", "locking/gaps", "Nothing found, a gap locked", wide=True, **{"from": 19, "to": 24}, insert=22, all=True, **KEYS)

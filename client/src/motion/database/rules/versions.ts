@@ -133,6 +133,18 @@ export function troubles(ran: Step[]): Trouble[] {
   return TROUBLES.filter((x) => out.has(x))
 }
 
+/** An item that one transaction read, another wrote and committed, and the first then covered: the update in between is lost. None of the three troubles names it. */
+export function lostUpdate(ran: Step[]): { item: string; lost: string; by: string } | undefined {
+  const s = ran.filter((o) => 'rwca'.includes(o.act))
+  const done = (t: string) => s.some((o) => o.t === t && o.act === 'c')
+  for (const [k, w] of s.entries()) {
+    if (w.act !== 'w' || !done(w.t)) continue
+    const read = s.findIndex((o, i) => i < k && o.t === w.t && o.act === 'r' && o.item === w.item)
+    const other = s.find((o, i) => read >= 0 && i > read && i < k && o.act === 'w' && o.item === w.item && o.t !== w.t && done(o.t))
+    if (other) return { item: w.item!, lost: other.t, by: w.t }
+  }
+}
+
 /* ------------------------------------------------------------- gaps */
 
 /** What a next-key lock on a range holds: from the key before the first one found up to the next key after the range. */

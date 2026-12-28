@@ -133,5 +133,8 @@ test('validation, snapshots and the four levels', async () => {
     ran.forEach((r, i) => assert.deepEqual([...V.troubles(r)].sort(), said[i]));
     table[level] = V.TROUBLES.filter((t) => said.flat().includes(t));
   }
+  // A lost update is none of the three. Two that read and then write one item: the short read locks lose it in some runs, long ones never.
+  const lost = (level) => S.mixes(['r1(A) w1(A) c1', 'r2(A) w2(A) c2'].map((x) => S.parse(x))).filter((s) => V.lostUpdate(V.runAt(s, level).ran)).length;
+  assert.deepEqual(V.LEVELS.map((l) => lost(l) > 0), [true, true, false, false]);
   assert.deepEqual(table, { 'read uncommitted': V.TROUBLES, 'read committed': V.TROUBLES.slice(1), 'repeatable read': ['phantom'], serializable: [] });
 });

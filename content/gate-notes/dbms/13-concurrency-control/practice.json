@@ -1160,5 +1160,439 @@
       "ex-starve"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-06-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Snapshot isolation. At the start $A = 12$ and $B = 3$. The schedule is $r_1(B)$, $w_2(A)$: 10, $c_2$, $r_1(A)$, $w_3(A)$: 7, $r_3(A)$, $c_3$, $r_1(A)$. What is the sum of the three values read from $A$?",
+    "answer": 31,
+    "solution": [
+      "$T_1$ began at its first read, before $c_2$: it sees 12.",
+      "$T_3$ reads its own write: 7.",
+      "$T_1$ keeps its snapshot: 12 again.",
+      "$12 + 7 + 12 = 31$."
+    ],
+    "concept": "The snapshot belongs to the start of the transaction, own writes come first.",
+    "common_wrong": [
+      {
+        "answer": 24,
+        "why": "This takes the newest committed value each time: 10, 7, 7. That is read committed."
+      },
+      {
+        "answer": 29,
+        "why": "The first read of $A$ does not take a new snapshot. $T_1$ began at $r_1(B)$."
+      }
+    ],
+    "blocks": [
+      "rule-snapshot",
+      "fig-versions"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-06-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Four transactions begin at the same moment under snapshot isolation. They write $T_1$: $\\{A\\}$, $T_2$: $\\{A, B\\}$, $T_3$: $\\{B\\}$, $T_4$: $\\{C\\}$, and want to commit in this order. How many of them commit?",
+    "answer": 3,
+    "solution": [
+      "$T_1$ commits. $A$ has a new version.",
+      "$T_2$ also wrote $A$: rolled back. Its $B$ is thrown away.",
+      "$T_3$: nobody has **committed** a new $B$. It commits.",
+      "$T_4$ commits. Together 3."
+    ],
+    "concept": "Only committed versions count against a writer.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "$T_3$ is not stopped by $T_2$: that one was rolled back."
+      },
+      {
+        "answer": 4,
+        "why": "$T_1$ and $T_2$ both wrote $A$, and only the first may commit."
+      }
+    ],
+    "blocks": [
+      "rule-snapshot",
+      "fig-wins"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-06-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "All run at the same time under snapshot isolation. $T_1$ reads $X, Y$ and writes $X$. $T_2$ reads $Y, Z$ and writes $Z$. $T_3$ reads $X$ and writes $Y$. $T_4$ reads $Z$ and writes $Z$. Which pair can show write skew?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$T_1, T_2$"
+      },
+      {
+        "l": "B",
+        "t": "$T_1, T_3$"
+      },
+      {
+        "l": "C",
+        "t": "$T_2, T_3$"
+      },
+      {
+        "l": "D",
+        "t": "$T_2, T_4$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "$T_1$ reads $Y$, which $T_3$ writes. $T_3$ reads $X$, which $T_1$ writes. They write different items: write skew.",
+      "$T_1, T_2$: neither reads what the other writes.",
+      "$T_2, T_3$: only $T_2$ reads what the other writes.",
+      "$T_2, T_4$: both write $Z$, so one is stopped."
+    ],
+    "concept": "Reads crossed both ways, writes apart.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "One arrow is not a circle. $T_3$ does not read $Z$."
+      },
+      {
+        "answer": "D",
+        "why": "The common write of $Z$ stops the second one."
+      }
+    ],
+    "blocks": [
+      "rule-skew",
+      "fig-skew"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-06-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about snapshot isolation are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A transaction that only reads never waits for a writer."
+      },
+      {
+        "l": "B",
+        "t": "Two overlapping transactions that write the same item can both commit."
+      },
+      {
+        "l": "C",
+        "t": "Every schedule that it allows is conflict serializable."
+      },
+      {
+        "l": "D",
+        "t": "A transaction never reads a value that is not committed, except its own."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "solution": [
+      "A: the old version is there to read.",
+      "B: the first to commit wins, the other is rolled back.",
+      "C: write skew has a circle in the precedence graph.",
+      "D: a snapshot holds committed versions only."
+    ],
+    "concept": "Snapshot isolation is strong, but not serializable.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "Write skew is the counterexample to C."
+      }
+    ],
+    "blocks": [
+      "rule-snapshot",
+      "rule-skew"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-06-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Validation at the end. $T_1$ works from 0, is checked at 5, has written at 6, reads $A$, writes $B$. $T_2$: 2, 8, 9, reads $B, C$, writes $C$. $T_3$: 3, 10, 11, reads $C$, writes $A$. $T_4$: 7, 12, 13, reads $B$, writes $D$. Which ones pass?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$T_1$"
+      },
+      {
+        "l": "B",
+        "t": "$T_2$"
+      },
+      {
+        "l": "C",
+        "t": "$T_3$"
+      },
+      {
+        "l": "D",
+        "t": "$T_4$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "$T_1$ is the first: passes.",
+      "$T_2$ overlaps $T_1$ and has read $B$, which $T_1$ wrote: fails.",
+      "$T_3$ is compared with $T_1$ only: $B$ against $C$. Passes.",
+      "$T_4$ began at 7, after $T_1$ had finished. $T_3$ wrote $A$, and $T_4$ read $B$. Passes."
+    ],
+    "concept": "Compare what the passed ones wrote with what I read.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "D"
+        ],
+        "why": "$T_3$ read $C$, but the $C$ of $T_2$ was never written, because $T_2$ failed."
+      },
+      {
+        "answer": [
+          "A",
+          "C"
+        ],
+        "why": "$T_1$ wrote $B$ before $T_4$ began, so $T_4$ saw it."
+      }
+    ],
+    "blocks": [
+      "rule-validate",
+      "fig-check"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-06-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Ten transactions begin together. Each one reads and writes the **same** row and is checked at its end. Those that fail begin again together, until all are done. How many runs are there in all?",
+    "answer": 55,
+    "solution": [
+      "In each round all have read the old value. The first one checked passes, and it wrote what all others read.",
+      "So one gets through per round.",
+      "$10 + 9 + \\dots + 1 = 55$ runs for ten results."
+    ],
+    "concept": "Being optimistic is expensive when all want the same row. With locks it would be 10 runs, one after the other.",
+    "common_wrong": [
+      {
+        "answer": 10,
+        "why": "That would be locks: each one waits and then runs once."
+      },
+      {
+        "answer": 100,
+        "why": "Those that are done do not run again."
+      }
+    ],
+    "blocks": [
+      "rule-validate",
+      "fig-check"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-07-q01",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "What is the **lowest** level of the SQL standard at which this cannot go wrong for $T_1$? $r_1(A)$, $w_2(B)$, $c_2$, $r_1(B)$, $w_3(A)$, $c_3$, $r_1(A)$, $c_1$",
+    "options": [
+      {
+        "l": "A",
+        "t": "Read uncommitted"
+      },
+      {
+        "l": "B",
+        "t": "Read committed"
+      },
+      {
+        "l": "C",
+        "t": "Repeatable read"
+      },
+      {
+        "l": "D",
+        "t": "Serializable"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "$B$ is read once, after the commit of $T_2$. No trouble.",
+      "$A$ is read twice, and $T_3$ commits a change in between: a non-repeatable read.",
+      "Repeatable read is the first level without it."
+    ],
+    "concept": "Name the trouble, then climb to the level that stops it.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Read committed only keeps out values that are not committed. The new $A$ was committed."
+      },
+      {
+        "answer": "D",
+        "why": "No row comes or goes, so no lock on a range is needed."
+      }
+    ],
+    "blocks": [
+      "rule-levels",
+      "fig-read-twice"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-07-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Nobody takes read locks. $T_1$ changes the fare. $T_2$ reads this fare. $T_1$ is rolled back. $T_2$ lists the bookings of coach S1. $T_3$ adds a booking to S1 and commits. $T_2$ lists them again and commits. How many of the three troubles (dirty read, non-repeatable read, phantom) does $T_2$ meet?",
+    "answer": 2,
+    "solution": [
+      "The fare was not committed, and it was taken back: a dirty read.",
+      "The list has one more row: a phantom.",
+      "No single row was read twice with two values. Together 2."
+    ],
+    "concept": "Count kinds of trouble by asking: committed? same row? new row?",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "The fare was read once only, so there is no non-repeatable read."
+      },
+      {
+        "answer": 1,
+        "why": "The second list has a new row."
+      }
+    ],
+    "blocks": [
+      "rule-levels",
+      "terms"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-07-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "The levels are kept with locks, as in the lesson. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "At read committed an update can get lost."
+      },
+      {
+        "l": "B",
+        "t": "At repeatable read, a row inserted by another transaction can appear in the second answer."
+      },
+      {
+        "l": "C",
+        "t": "At serializable, all transactions run one after the other."
+      },
+      {
+        "l": "D",
+        "t": "If $T_1$ runs at serializable, $T_2$ at read uncommitted has no dirty reads."
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "A: the short read lock is gone before the write.",
+      "B: rows are locked, but not the gaps. This is a phantom.",
+      "C: they still overlap. Only the **result** is the one of some serial order.",
+      "D: each transaction chooses for itself. $T_2$ takes no read locks and may read what $T_1$ has not committed."
+    ],
+    "concept": "A level protects the transaction that chose it.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "Serializable is about the result, not about the way it is done."
+      }
+    ],
+    "blocks": [
+      "rule-levels",
+      "ex-update-lost"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-07-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "An index holds the berths 5, 9, 20, 31, 40. $T_1$ reads all berths from 10 to 25 with next-key locks. How many whole numbers, not yet in the index, cannot be inserted until $T_1$ commits?",
+    "answer": 20,
+    "solution": [
+      "Found: 20. The gap in front of it is (9, 20).",
+      "The next key after the range is 31, with the gap (20, 31).",
+      "New keys that wait: 10 to 19 and 21 to 30, $10 + 10 = 20$."
+    ],
+    "concept": "Go from the ends of the range to the next keys that exist.",
+    "common_wrong": [
+      {
+        "answer": 15,
+        "why": "This counts only the free numbers of the range itself, 10 to 25. The gap up to 31 is locked as a whole."
+      },
+      {
+        "answer": 10,
+        "why": "The gap in front of 20 is locked, and also the one after it."
+      }
+    ],
+    "blocks": [
+      "rule-gaps",
+      "fig-gap"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-13-07-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$T_1$ counts all bookings with status `WAITING`: 5. $T_2$ changes **one** booking from `CONFIRMED` to `WAITING` and commits. $T_1$ counts again: 6. What is this?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A dirty read"
+      },
+      {
+        "l": "B",
+        "t": "A non-repeatable read of a row that $T_1$ had read"
+      },
+      {
+        "l": "C",
+        "t": "A phantom"
+      },
+      {
+        "l": "D",
+        "t": "A lost update"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The change was committed, so it is not dirty.",
+      "$T_1$ had not read this row before: it did not fit the condition.",
+      "Another set of rows fits now. This is a phantom, although nothing was inserted."
+    ],
+    "concept": "A phantom is a change of the set of rows, whichever way it comes.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The five rows that $T_1$ had read are unchanged. The sixth one is new in the answer."
+      }
+    ],
+    "blocks": [
+      "terms",
+      "rule-gaps"
+    ],
+    "source": "nexora"
   }
 ]

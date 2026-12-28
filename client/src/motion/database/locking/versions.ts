@@ -90,8 +90,10 @@ export const snap = view<Snap>({
     if (d.rule) {
       const now = Object.fromEntries(last.versions.filter((v) => v.to === undefined).map((v) => [v.item, v.value]))
       const sum = xs.reduce((a, x) => a + now[x], 0)
-      const ring = cycle(s)
-      n.step(sum < d.rule.min ? 'The rule is broken' : 'The rule holds', sum < d.rule.min ? 'Both saw the old state, and each changed another item. No item was written twice, so nobody was stopped. One after the other this could not happen.' : 'One of them saw what the other had done.', [track(ts, s), graph('Order of the conflicts', ts, precedence(s), ring ?? [])], { result: `${xs.map((x) => `${name(x)} ${now[x]}`).join(', ')}` })
+      const out = all.filter((m) => m.beaten).map((m) => m.step.t)
+      const kept = s.filter((o) => !out.includes(o.t))
+      const ring = cycle(kept)
+      n.step(sum < d.rule.min ? 'The rule is broken' : 'The rule holds', sum < d.rule.min ? 'Both saw the old state, and each changed another item. No item was written twice, so nobody was stopped. One after the other this could not happen.' : out.length ? `Both wrote the same row, so ${and(out)} was stopped. It begins again and sees the new state.` : 'One of them saw what the other had done.', [track(ts, s, (o) => (out.includes(o.t) ? 'bad' : undefined)), graph('Order of the conflicts', ts, precedence(kept), ring ?? [])], { result: `${xs.map((x) => `${name(x)} ${now[x]}`).join(', ')}` })
     }
     return n.done()
   },

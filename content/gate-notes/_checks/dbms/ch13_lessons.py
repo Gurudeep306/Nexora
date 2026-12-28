@@ -6,6 +6,7 @@ from _lib_locks import MODES, circle, compatible, judge, meet, parse, queue, rig
 from _lib_schedule import orders
 from _lib_schedule import parse as plain
 from _lib_stamps import fates
+from _lib_versions import passes, snapshot_run, troubles
 
 FIGS.check()
 
@@ -56,3 +57,15 @@ assert fates(plain("r1(A) r3(A) w2(A) w4(A)")) == fates(plain("r1(A) r3(A) w2(A)
 assert fates(plain("r9(A) r4(A) w7(A)"))[2] == "late"
 s = plain(FIGS["late"]["run"])
 assert [o[0] for o, how in zip(s, fates(s)) if how == "late"] == ["1", "2"] and "T1, T2" in FIGS["late"]["options"]
+
+# ── mvcc ────────────────────────────────────────────────────────────────────
+seen = lambda run: [u for _, _, u in snapshot_run(plain(run), dict(A=0, B=0, M=0))["seen"]]  # noqa: E731
+assert seen(FIGS["versions"]["run"]) == ["0", "2", "0"] and seen("w1(A) r2(A) c1 r2(A) r3(A)") == ["0", "0", "1"]
+f = FIGS["seen"]
+assert snapshot_run(plain(f["run"]), f["start"])["seen"][-1] == ("2", "A", "0") and f["options"][0] == str(f["start"]["A"])
+who = lambda name: [o["t"] for o in FIGS[name]["all"] if passes(FIGS[name]["all"], o)]  # noqa: E731
+assert who("check") == ["T1", "T2"] and set("AC") & set("BC") == {"C"} and ", ".join(who("passes")) in FIGS["passes"]["options"]
+
+# ── isolation-levels ────────────────────────────────────────────────────────
+for name, trouble in (("read-dirty", "dirty read"), ("read-twice", "non-repeatable read"), ("read-range", "phantom"), ("level", "non-repeatable read")):
+    assert troubles(plain(FIGS[name]["run"])) == [trouble], name

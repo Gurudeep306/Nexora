@@ -1,0 +1,112 @@
+[
+  {
+    "id": "grant",
+    "name": "When a lock is granted",
+    "tex": "S \\text{ beside } S;\\quad X \\text{ beside nothing}",
+    "when": "the locks belong to different transactions",
+    "wrong": "letting a reader overtake a writer that has been waiting longer",
+    "lesson": "locks",
+    "derive": "fig-requests",
+    "example": "ex-grant"
+  },
+  {
+    "id": "two-phase",
+    "name": "Two-phase locking",
+    "tex": "\\text{last lock of } T < \\text{first unlock of } T \\;\\Rightarrow\\; \\text{conflict serializable}",
+    "when": "every transaction keeps to it; the serial order is that of the last locks",
+    "wrong": "2PL is free from deadlock, or recoverable without strict locks",
+    "lesson": "two-phase-locking",
+    "derive": "fig-phases",
+    "example": "ex-check"
+  },
+  {
+    "id": "wait-cycle",
+    "name": "Deadlock",
+    "tex": "\\text{deadlock} \\iff \\text{the wait-for graph has a cycle}",
+    "when": "each item has one copy, and nobody gives a lock back while waiting",
+    "wrong": "an arrow for a wait between two readers, or a victim that is not on the cycle",
+    "lesson": "deadlocks",
+    "derive": "fig-graph",
+    "example": "ex-draw"
+  },
+  {
+    "id": "ages",
+    "name": "Wait-die and wound-wait",
+    "tex": "\\text{wait-die: older waits} \\qquad \\text{wound-wait: younger waits}",
+    "when": "in the other case the younger one is rolled back, under both rules",
+    "wrong": "a new timestamp after the rollback: it keeps the old one",
+    "lesson": "deadlocks",
+    "derive": "fig-old",
+    "example": "ex-decide"
+  },
+  {
+    "id": "intention",
+    "name": "Signs on the way down",
+    "tex": "S, IS \\Rightarrow \\text{at least } IS \\text{ above} \\qquad X, IX, SIX \\Rightarrow \\text{at least } IX \\text{ above}",
+    "when": "locks are taken from the root down and released from the leaf up",
+    "wrong": "IX beside S on one node: one of them wants to change what the other reads",
+    "lesson": "granularity",
+    "derive": "fig-signs",
+    "example": "ex-walk"
+  },
+  {
+    "id": "late-steps",
+    "name": "Timestamp ordering: too late",
+    "tex": "\\text{read: } TS < W(X) \\qquad \\text{write: } TS < R(X) \\text{ or } TS < W(X)",
+    "when": "basic timestamp ordering; the transaction starts again with a new timestamp",
+    "wrong": "comparing a read with R(X): two reads never disturb each other",
+    "lesson": "timestamp-ordering",
+    "derive": "fig-stamps",
+    "example": "ex-by-hand"
+  },
+  {
+    "id": "thomas",
+    "name": "Thomas’ write rule",
+    "tex": "R(X) \\le TS(T) < W(X) \\;\\Rightarrow\\; \\text{leave the write out}",
+    "when": "only for a write that is late because of a younger write",
+    "wrong": "using it when a younger one has read the item: that is a rollback",
+    "lesson": "timestamp-ordering",
+    "derive": "fig-thomas",
+    "example": "ex-left-out"
+  },
+  {
+    "id": "snapshot-read",
+    "name": "What a snapshot shows",
+    "tex": "\\text{the last version with } commit < start(T)",
+    "when": "snapshot isolation, and T has not written the item itself",
+    "wrong": "taking the newest version at the time of the read: that is read committed",
+    "lesson": "mvcc",
+    "derive": "fig-versions",
+    "example": "ex-by-hand"
+  },
+  {
+    "id": "write-skew",
+    "name": "Write skew",
+    "tex": "R_1 \\cap W_2 \\ne \\varnothing,\\; R_2 \\cap W_1 \\ne \\varnothing,\\; W_1 \\cap W_2 = \\varnothing",
+    "when": "two transactions that overlap under snapshot isolation",
+    "wrong": "one crossed read is enough: it has to be both",
+    "lesson": "mvcc",
+    "derive": "fig-skew",
+    "example": "ex-why-circle"
+  },
+  {
+    "id": "validation",
+    "name": "Validation",
+    "tex": "U \\text{ ended before } T \\text{ began, or } W(U) \\cap R(T) = \\varnothing",
+    "when": "U passed before T and has finished writing when T is checked",
+    "wrong": "comparing the two write sets, or comparing with one that failed",
+    "lesson": "mvcc",
+    "derive": "fig-check",
+    "example": "ex-sets"
+  },
+  {
+    "id": "next-key",
+    "name": "What next-key locks close",
+    "tex": "(\\text{last key below the range},\\ \\text{first key above the range})",
+    "when": "the range is read through an index",
+    "wrong": "locking the rows that were found and nothing between them",
+    "lesson": "isolation-levels",
+    "derive": "fig-gap",
+    "example": "ex-which-gaps"
+  }
+]

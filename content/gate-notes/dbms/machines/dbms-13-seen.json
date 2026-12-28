@@ -5,18 +5,18 @@
   "data": {
     "run": "r2(B) w1(A) c1 w3(A) r2(A)",
     "start": {
-      "A": 10,
-      "B": 1
+      "A": 12,
+      "B": 3
     },
     "writes": {
-      "w1A": 20,
-      "w3A": 30
+      "w1A": 10,
+      "w3A": 7
     },
-    "ask": "Snapshot isolation. A was 10 at the beginning. What does T2 read in the last line?",
+    "ask": "Snapshot isolation. A was 12 at the beginning. What does T2 read in the last line?",
     "options": [
+      "12",
       "10",
-      "20",
-      "30"
+      "7"
     ]
   }
 }
