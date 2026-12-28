@@ -148,7 +148,7 @@ SP = **202**, the top word 6 stands at **201**.
 PUSH 9, PUSH 2, PUSH 3, MUL, SUB. What is on top at the end, and how many words did the stack hold at most?
 
 :::step{why="MUL takes 2 and 3."}
-6.
+$6$.
 :::
 
 :::step{why="SUB takes the upper one away from the lower one."}
@@ -363,11 +363,11 @@ Room for $3 - 1 = 2$.
 A call saves and restores 8 registers and passes 3 parameters through the stack (written once, read once). How many data trips do 1000 calls make, if no window overflows, with and without windows?
 
 :::step{why="Without: $2 \times 8 + 2 \times 3 = 22$ for each call."}
-22,000.
+$22{,}000$.
 :::
 
 :::step{why="With windows: nothing goes through memory."}
-0.
+$0$.
 :::
 
 :::answer

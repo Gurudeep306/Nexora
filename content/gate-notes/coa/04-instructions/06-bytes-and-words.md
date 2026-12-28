@@ -262,7 +262,7 @@ LOAD (2 words), CALL (2), ADD (1), HALT (1), words of 2 bytes, start 200, byte a
 Sizes in bytes: `MOV` 4, `L: LOAD` 4, `ADD` 2, `DEC` 2, `BNZ L` 4, from address 3000. L is given as an **absolute** address and as an offset from the next instruction. Which numbers stand in BNZ?
 
 :::step{why="L is the second instruction."}
-3004.
+$3004$.
 :::
 
 :::step{why="BNZ begins at $3000 + 4 + 4 + 2 + 2 = 3012$, the next one at 3016."}

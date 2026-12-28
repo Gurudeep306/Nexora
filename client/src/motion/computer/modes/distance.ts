@@ -24,7 +24,7 @@ export const slide = view<Moving>({
       ticks: [d.start, d.start + by, d.start + by + d.length].filter((x, i, a) => a.indexOf(x) === i).map((x) => ({ at: x, label: String(x) })),
       rows: [
         { id: 'where', name: 'the program', bars: [{ id: 'p', from: at, to: at + d.length, label: 'program', tone: 'seen' }] },
-        { id: 'in', name: 'its instruction and its data', bars: [
+        { id: 'in', name: 'inside it', bars: [
           { id: 'i', from: at + d.at, to: at + d.at + word, label: 'instruction', tag: 'I', tone: 'now' },
           { id: 't', from: at + d.target, to: at + d.target + word, label: 'data', tag: 'D', tone },
         ] },
@@ -68,8 +68,8 @@ export const branch = view<Branch>({
       id: 'code', kind: 'line', max: n * d.size, ticks: Array.from({ length: n + 1 }, (_, i) => ({ at: i * d.size, label: String(addr(i)) })),
       pointer: o.pc === undefined ? undefined : { at: o.pc * d.size, label: `PC = ${addr(o.pc)}` },
       rows: [
-        { id: 'code', name: 'the program in memory', bars: d.names.map((name, i) => ({ id: `i${i}`, from: i * d.size, to: (i + 1) * d.size, label: name, tag: String(i), tone: i === b ? 'now' : i === t && o.hit ? 'done' : i === t ? 'seen' : undefined })) },
-        { id: 'far', name: 'the distance', bars: o.bar && far ? [{ id: 'd', from: Math.min(b + 1, t) * d.size, to: Math.max(b + 1, t) * d.size, label: `${minus(say)} ${input.unit}`, tag: minus(say), tone: 'now' }] : [] },
+        { id: 'code', name: 'program', bars: d.names.map((name, i) => ({ id: `i${i}`, from: i * d.size, to: (i + 1) * d.size, label: name, tag: String(i), tone: i === b ? 'now' : i === t && o.hit ? 'done' : i === t ? 'seen' : undefined })) },
+        { id: 'far', name: 'distance', bars: o.bar && far ? [{ id: 'd', from: Math.min(b + 1, t) * d.size, to: Math.max(b + 1, t) * d.size, label: `${minus(say)} ${input.unit}`, tag: minus(say), tone: 'now' }] : [] },
       ],
     })
     c.step(`${d.names[b]} at ${addr(b)} shall jump to ${d.names[t]}`, `Each instruction is ${d.size} addresses long. The branch carries no address, only how far to go.`, [line({ pc: b })])

@@ -4,7 +4,7 @@ import type { LinePanel, TablePanel, Tone } from '../../network/picture.ts'
 import { computer, type BoardPanel, type Drawing, type NetLesson, type Token } from '../picture.ts'
 import { compile, dataTrips, execute, namesIn, parse, type Ran, type Style } from '../rules/addresses.ts'
 import { assemble, run, text } from '../rules/n16.ts'
-import { plural, table } from './common.ts'
+import { plural, table, withWires } from './common.ts'
 
 /* ------------------------------------------------ promise or construction */
 
@@ -137,17 +137,20 @@ function perform(src: string, style: Style, values: Record<string, number>): Net
   if (rs.length > 12) throw new Error('This needs more than 12 instructions. Try a shorter statement.')
   // Three-address code that works on memory alone keeps nothing inside.
   const held = slots.length ? slots : ['R1']
-  const [wide, narrow] = [drawing(names, held, style, false), drawing(names, held, style, true)]
+  const direct = (r: Ran, which: 'a' | 'b') => style !== '0' && !(style === '1' && which === 'a') && r.reads.includes(style === '1' ? r.args[0] : r.args.at(which === 'a' ? -2 : -1)!)
+  /** The wires that an instruction uses: two operands and a result, or one copy. */
+  const ways = (r: Ran) => (r.alu ? [direct(r, 'a') ? 'direct' : 'a', direct(r, 'b') ? 'direct2' : 'b', r.write ? 'store' : 'out'] : [r.write ? 'save' : 'load'])
+  // The board has the copper that this program needs, from the first step on.
+  const copper = new Set(rs.flatMap(ways))
+  const [wide, narrow] = [false, true].map((small) => withWires(drawing(names, held, style, small), copper))
   const c = computer(src)
   const code = (n: number): TablePanel => table(['Program', 'data trips'], rs.map((r, i) => ({ id: `c${i}`, cells: [r.text, i < n ? String(r.reads.length + (r.write ? 1 : 0)) : ''], tone: i === n - 1 ? 'now' : i < n ? 'seen' : undefined })), 'code')
   const board = (r: Ran | undefined, tones: Record<string, Tone>, tokens: Token[]): BoardPanel => {
     const mem = r?.mem ?? start
     const inside = r?.inside ?? {}
-    const live = new Set(tokens.flatMap((t) => t.via))
     return {
       id: 'machine', kind: 'board', wide, narrow, tones, tokens,
       values: { ...Object.fromEntries(names.map((n) => [`m${n}`, mem[n] === undefined ? '' : String(mem[n])])), ...Object.fromEntries(held.map((n) => [`i${n}`, inside[n] === undefined ? '' : String(inside[n])])), alu: r?.alu ? String(r.alu.out) : '' },
-      hide: ['a', 'b', 'direct', 'direct2', 'out', 'store', 'load', 'save'].filter((w) => !live.has(w)),
     }
   }
   c.step(`${src}, with ${STYLES[style]}`, { 3: 'An instruction names both numbers and the place for the result. So one instruction can do a whole step of the sum.', 2: 'An instruction names two places. The first one is also where the result goes, so its old value is lost.', 1: 'An instruction names one place. The other number and the result are always in one register, the accumulator.', 0: 'ADD names nothing. It takes the two numbers on top of a stack and leaves the result there. Only PUSH and POP carry an address.', ls: 'Only LOAD and STORE may touch memory. The ALU gets its numbers from registers and puts the result into a register.' }[style], [board(undefined, {}, []), code(0)])
@@ -159,17 +162,12 @@ function perform(src: string, style: Style, values: Record<string, number>): Net
     const changed = Object.keys(r.inside).filter((k) => r.inside[k] !== old[k])
     const dest = r.write ? `m${r.write}` : `i${r.op === 'PUSH' || r.alu || /LOAD|MOV/.test(r.op) ? (style === '0' ? Object.keys(r.inside).at(-1)! : style === '1' ? 'AC' : r.args[0]) : (changed[0] ?? held[0])}`
     if (r.alu) {
-      const direct = (which: 'a' | 'b') => {
-        const n = style === '1' ? (which === 'a' ? '' : r.args[0]) : style === '0' ? '' : r.args.at(which === 'a' ? -2 : -1)!
-        return r.reads.includes(n)
-      }
-      tokens.push({ id: 'a', name: String(r.alu.a), via: [direct('a') ? 'direct' : 'a'] }, { id: 'b', name: String(r.alu.b), via: [direct('b') ? 'direct2' : 'b'] })
+      const [a, b, out] = ways(r)
+      tokens.push({ id: 'a', name: String(r.alu.a), via: [a] }, { id: 'b', name: String(r.alu.b), via: [b] }, { id: 'r', name: String(r.alu.out), via: [out], tone: 'done' })
       tones.alu = 'seen'
-      if (r.write) tokens.push({ id: 'r', name: String(r.alu.out), via: ['store'], tone: 'done' })
-      else tokens.push({ id: 'r', name: String(r.alu.out), via: ['out'], tone: 'done' })
     } else {
       const v = r.write ? r.mem[r.write] : r.inside[dest.slice(1)]
-      tokens.push({ id: 'v', name: String(v), via: [r.write ? 'save' : 'load'] })
+      tokens.push({ id: 'v', name: String(v), via: ways(r) })
     }
     tones[dest] = 'now'
     const trips = r.reads.length + (r.write ? 1 : 0)

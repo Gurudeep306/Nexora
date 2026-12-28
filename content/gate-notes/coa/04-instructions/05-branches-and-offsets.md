@@ -83,7 +83,7 @@ Branch at 1016.
 :::
 
 :::step{why="The next one is one length further."}
-1020.
+$1020$.
 :::
 
 :::step{why="Target minus next."}
@@ -143,7 +143,7 @@ $-8 / 2 = -4$.
 The offset has 8 bits, in two's complement, and counts 4-byte instructions from the next one. The branch stands at 5000. Which is the highest address it can reach?
 
 :::step{why="Largest number in 8 bits."}
-127.
+$127$.
 :::
 
 :::step{why="Next is 5004."}

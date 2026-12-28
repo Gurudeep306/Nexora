@@ -1,5 +1,6 @@
 /* Small helpers of the figures about the bits of an instruction. */
 import type { BitsPanel, FormulaPanel, TablePanel, Tone } from '../../network/picture.ts'
+import type { Drawing } from '../picture.ts'
 
 export const plural = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? one : many}`
 export const commas = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',')
@@ -18,3 +19,5 @@ export function word(id: string, pieces: Piece[], o: { title?: string; wrap?: nu
 }
 export const formula = (...lines: (string | [id: string, tex: string])[]): FormulaPanel => ({ id: 'sum', kind: 'formula', lines: lines.map((l, i) => (typeof l === 'string' ? { id: `l${i}`, tex: l } : { id: l[0], tex: l[1] })) })
 export const table = (cols: string[], rows: TablePanel['rows'], id = 'table'): TablePanel => ({ id, kind: 'table', cols, rows })
+/** A drawing with only the wires that are used, so that no copper lies there without a purpose. */
+export const withWires = (d: Drawing, used: Set<string>): Drawing => ({ ...d, wires: d.wires.filter((w) => used.has(w.id)) })

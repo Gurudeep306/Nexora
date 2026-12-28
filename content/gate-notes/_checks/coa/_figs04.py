@@ -118,7 +118,7 @@ fig("ex-ops", "formats/split", "What is left for the opcode", {"width": 24, "set
 fig("ex-signed", "formats/split", "A signed constant", {"width": 16, "sets": {"ops": number("Instructions", "instructions", 20, 2, 32), "regs": number("Registers", "registers", 8, 2, 16)},
     "fields": [field("op", "opcode", of="ops"), field("rd", "reg", of="regs"), field("imm", "constant", rest="signed")]}, rest="last")
 fig("ex-spare", "formats/split", "A format with unused bits", {"width": 32, "sets": {"ops": number("Operations of this type", "operations", 60, 2, 128), "regs": number("Registers", "registers", 40, 2, 64)},
-    "fields": [field("t", "type", bits=1), field("op", "op", of="ops"), field("rd", "reg", of="regs"), field("rs", "reg", of="regs"), field("rt", "reg", of="regs"), field("no", "unused", rest="spare")]}, rest="last")
+    "fields": [field("t", "t", bits=1), field("op", "op", of="ops"), field("rd", "reg", of="regs"), field("rs", "reg", of="regs"), field("rt", "reg", of="regs"), field("no", "unused", rest="spare")]}, rest="last")
 fig("packed", "formats/packed", "34 bits do not end at an address", {"bits": 34, "count": 100, "unit": 8}, "Try 32 and 33 bits, then let each one begin at a word.", wide=True, rest="last")
 fig("ex-packed-20", "formats/packed", "20 bits in whole bytes", {"bits": 20, "count": 50, "unit": 8})
 fig("ex-packed-word", "formats/packed", "36 bits in whole words", {"bits": 36, "count": 200, "unit": 32})

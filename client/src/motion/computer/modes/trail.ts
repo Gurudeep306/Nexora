@@ -4,6 +4,7 @@
 */
 import { view } from '../../compiler/view.ts'
 import type { Tone } from '../../network/picture.ts'
+import { withWires } from '../formats/common.ts'
 import { computer, type BoardPanel, type BoardPart, type Drawing, type NetLesson, type Token } from '../picture.ts'
 import { find, type Mode, type Move, type Operand } from '../rules/modes.ts'
 
@@ -109,7 +110,6 @@ export function trail(d: Data, k: Case): NetLesson {
   const f = find(k, { regs, mem: Object.fromEntries(d.mem.map((m) => [m.a, m.v])), pc })
   const names = [...new Set([...Object.keys(regs), ...d.cases.flatMap((x) => (x.mode === 'relative' || x.reg === 'PC' ? ['PC'] : []))])].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }))
   if (names.length > 5 || d.mem.length > 7) throw new Error('This picture has room for five registers and seven places of memory.')
-  const [wide, narrow] = [drawing(names, d.mem, false), drawing(names, d.mem, true)]
   const reg = k.mode === 'relative' ? 'PC' : k.reg
   let values: Record<string, string> = {
     op: k.text.split(' ')[0], f1: [reg, k.index].filter(Boolean).join(' '), f2: k.a === undefined ? '' : String(k.a), ea: '', operand: '', add: '',
@@ -148,8 +148,11 @@ export function trail(d: Data, k: Case): NetLesson {
   }
   f.moves.forEach(step)
   // The address of a read is seen on its way from the step before.
-  const hide = [...WIRES.filter((w) => !uses.has(w)), ...(uses.has('r-inc') ? [] : ['inc'])]
-  const panel = (tones: Record<string, Tone>, tokens: Token[]): BoardPanel => ({ id: 'trail', kind: 'board', wide, narrow, values, tones, tokens, hide })
+  const [wide, narrow] = [false, true].map((small) => {
+    const all = withWires(drawing(names, d.mem, small), uses)
+    return uses.has('r-inc') ? all : { ...all, parts: all.parts.filter((p) => p.id !== 'inc') }
+  })
+  const panel = (tones: Record<string, Tone>, tokens: Token[]): BoardPanel => ({ id: 'trail', kind: 'board', wide, narrow, values, tones, tokens })
   c.step(k.c ? `${k.c}: ${k.name.toLowerCase()}` : k.text, `${k.why ? `${k.why} ` : ''}${SAYS[k.mode]}`, [panel({ op: 'seen', ...(reg ? { f1: 'now' } : { f2: 'now' }) }, [])])
   plan.forEach((p, i) => {
     values = { ...values, ...p.set }

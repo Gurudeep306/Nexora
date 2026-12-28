@@ -356,7 +356,7 @@ A statement reads 5 **different** variables, has 7 operators, and stores one res
 :::
 
 :::step{why="Each operator is one instruction."}
-7.
+$7$.
 :::
 
 :::step{why="One result."}

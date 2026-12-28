@@ -296,12 +296,12 @@ Fewer places make each instruction shorter, and the program longer.
 :::machine{#fig-addresses spec="coa-04-addresses" depth="quick"}
 :::
 
-| Addresses | An ADD | Result |
+| Names | An ADD | Result in |
 |---|---|---|
-| three | `ADD Z, X, Y` | first place |
-| two | `ADD R1, X` | over the first |
-| one | `ADD X` | accumulator |
-| none | `ADD` | top of stack |
+| three | `ADD Z, X, Y` | `Z` |
+| two | `ADD R1, X` | `R1` |
+| one | `ADD X` | AC |
+| none | `ADD` | the stack |
 
 An address field that is **written** can name a memory place or a register. An operand that is **implied**, such as the accumulator, needs no field.
 
