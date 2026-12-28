@@ -58,8 +58,8 @@ const LAB_TABS = { "gate-bench": ["bench", "challenge", "sets"], "kmap-solver": 
   "group-lab": ["table", "subgroups"], "counting-lab": ["twelvefold", "pie"], "recurrence-lab": ["iterate", "series"], "graph-lab": ["explore", "colour", "tours"],
   // Operating Systems labs.
   "scheduler-lab": ["gantt", "compare"],
-  // Computer Organisation: from a laptop to one transistor (no tabs).
-  "laptop-zoom": [] };
+  // Computer Organisation, how computers evolved (no tabs).
+  "first-program": [], "laptop-zoom": [] };
 const LABS = Object.keys(LAB_TABS);
 // Attribute kinds: 'text' (any short string), 'ref' (an id resolved later), or a list of allowed values.
 const BLOCKS = {

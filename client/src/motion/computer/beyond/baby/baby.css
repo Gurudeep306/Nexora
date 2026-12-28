@@ -1,0 +1,34 @@
+/* The Baby of 1948: its store as rows of dots on a dark tube, with each line in words beside it. */
+.bb { container-type: inline-size; margin: 2.25em auto 2em; color: var(--text); font-family: var(--font-ui); }
+.bb-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; font-size: var(--t-ui); }
+.bb-ask input { width: 6.5em; height: 36px; margin-left: 6px; padding: 0 8px; border: 0; border-radius: var(--r-sm); background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--edge); color: var(--text); font: 400 16px var(--font-code); }
+.bb-btn { min-height: 36px; padding: 0 14px; border: 0; border-radius: var(--r-sm); background: var(--surface-2); color: var(--text); font: 500 var(--t-sm) var(--font-ui); cursor: pointer; }
+.bb-link { min-height: 36px; padding: 0; border: 0; background: transparent; color: var(--link); font: 500 var(--t-sm) var(--font-ui); cursor: pointer; }
+.bb-error { flex-basis: 100%; margin: 0; color: var(--err); font-size: var(--t-sm); }
+.bb-tube { padding: 12px 12px 12px 8px; border-radius: var(--r-md); background: #10211b; color: #cfeadd; }
+.bb-line { display: grid; grid-template-columns: 24px minmax(0, 1fr) 76px minmax(0, 0.95fr); align-items: center; column-gap: 10px; height: 17px; border-radius: 4px; font-size: 12px; line-height: 17px; }
+.bb-n { text-align: right; color: #a3c6b6; font-variant-numeric: tabular-nums; }
+.bb-dots { height: 15px; cursor: pointer; background-color: #7df0b6; -webkit-mask: var(--w) 0 0 / 100% 100% no-repeat; mask: var(--w) 0 0 / 100% 100% no-repeat; }
+.bb-short { font: 500 12px/17px var(--font-code); color: inherit; white-space: nowrap; background: none; padding: 0; }
+.bb-long { overflow: hidden; color: #a3c6b6; text-overflow: ellipsis; white-space: nowrap; }
+.bb-line[data-now] { background: #2b5244; }
+.bb-line[data-now] :is(.bb-n, .bb-long) { color: #fff; }
+.bb-line[data-broken] .bb-dots { background-color: #ffb35c; }
+.bb-line[data-broken] .bb-short { color: #ffcf96; }
+.bb-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 10px; }
+.bb-speeds { display: inline-flex; flex-wrap: wrap; margin-left: 8px; }
+.bb-speeds button { min-height: 36px; padding: 0 10px; border: 0; border-radius: var(--r-xs); background: transparent; color: var(--text-2); font: 400 var(--t-sm) var(--font-ui); cursor: pointer; }
+.bb-speeds button[aria-pressed='true'] { background: var(--surface-2); color: var(--text); font-weight: 600; }
+.bb :is(button, input):focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.bb-facts { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 12px 0 0; }
+.bb-facts div { min-width: 7.5em; }
+.bb-facts dt { font-size: var(--t-sm); color: var(--text-2); }
+.bb-facts dd { margin: 0; font: 600 18px/1.4 var(--font-code); font-variant-numeric: tabular-nums; }
+.bb .bb-says { min-height: 3em; margin: 12px 0 0; font-size: var(--t-ui); line-height: 1.5; text-align: left; }
+@media (pointer: coarse) { .bb-ask input, .bb-btn, .bb-link, .bb-speeds button { min-height: 44px; } }
+@container (max-width: 700px) {
+  .bb-line { grid-template-columns: 20px minmax(0, 1fr) 62px; column-gap: 8px; }
+  .bb-long { display: none; }
+  .bb-tube { padding: 10px 6px 10px 4px; }
+  .bb .bb-says { min-height: 4.5em; }
+}

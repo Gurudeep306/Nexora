@@ -1,0 +1,10 @@
+{
+  "kind": "computer",
+  "view": "evolution/cables",
+  "title": "A program made of cables",
+  "hint": "Watch what must change when the problem changes.",
+  "data": {
+    "a": 25,
+    "b": 17
+  }
+}

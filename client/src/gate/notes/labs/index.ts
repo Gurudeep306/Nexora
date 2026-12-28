@@ -19,6 +19,7 @@ export const LABS = {
   // Operating Systems
   'scheduler-lab': lazy(() => import('./SchedulerLab')),
   // Computer Organisation, how computers evolved
+  'first-program': lazy(() => import('@/motion/computer/beyond/baby/FirstProgram')),
   'laptop-zoom': lazy(() => import('@/motion/computer/beyond/zoom/ZoomExplorer')),
 } as const
 
