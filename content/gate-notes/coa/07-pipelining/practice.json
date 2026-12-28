@@ -1,0 +1,197 @@
+[
+ {
+  "id": "nx-coa-07-01-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The stages of a pipeline need 7, 5, 9 and 6 ns, and each latch adds 1 ns. The machine without a pipeline uses the same circuits, one after the other. By how many ns is **one** instruction slower in the pipeline?",
+  "answer": 13,
+  "solution": [
+   "Without a pipeline: $7 + 5 + 9 + 6 = 27$ ns.",
+   "The clock is $9 + 1 = 10$ ns.",
+   "Four stages take $4 \\times 10 = 40$ ns.",
+   "$40 - 27 = 13$ ns."
+  ],
+  "concept": "One instruction pays the slowest stage k times.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "Four latches of 1 ns are only a part of it. The quicker stages also wait for the slowest one."
+   },
+   {
+    "answer": -13,
+    "why": "For a single instruction the pipeline is the slower machine."
+   }
+  ],
+  "blocks": [
+   "fig-one",
+   "ex-one"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-01-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "A processor gets a pipeline with more stages than before, built from the same circuits. A long program runs without any hazard. Which statements hold?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Throughput stays the same or rises"
+   },
+   {
+    "l": "B",
+    "t": "One instruction takes less time"
+   },
+   {
+    "l": "C",
+    "t": "The first result comes after at least as much time as before"
+   },
+   {
+    "l": "D",
+    "t": "Two steps of the same instruction are done at the same time"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "More cuts make the slowest stage shorter or leave it as it is: the clock does not get slower.",
+   "So throughput does not fall.",
+   "The time of one instruction does not fall: it still passes all circuits, and now more latches.",
+   "A pipeline never does two steps of one instruction at once."
+  ],
+  "concept": "More stages help the crowd, not the single one.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "One instruction passes the same circuits and more latches. It does not get faster."
+   },
+   {
+    "answer": "D",
+    "why": "The steps of one instruction still follow each other."
+   }
+  ],
+  "blocks": [
+   "trick-one",
+   "trap-latency"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-01-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A pipeline has 6 stages of one cycle each. No instruction ever waits. At the end of which cycle is the 10th instruction finished?",
+  "answer": 15,
+  "solution": [
+   "The first is finished after 6 cycles.",
+   "Each one after it comes one cycle later.",
+   "$6 + 9 = 15$."
+  ],
+  "concept": "k cycles, then one each.",
+  "common_wrong": [
+   {
+    "answer": 16,
+    "why": "That is 6 + 10. The first instruction is already inside the 6."
+   },
+   {
+    "answer": 60,
+    "why": "That is 6 × 10, the machine without overlap."
+   }
+  ],
+  "blocks": [
+   "fig-overlap",
+   "ex-five"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-01-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Match what happens with its name.\n\n1. The instruction after a conditional jump cannot be fetched yet\n2. A register is read before the line above has written it\n3. Two instructions need the only multiplier in the same cycle",
+  "options": [
+   {
+    "l": "A",
+    "t": "1 data, 2 structural, 3 control"
+   },
+   {
+    "l": "B",
+    "t": "1 control, 2 data, 3 structural"
+   },
+   {
+    "l": "C",
+    "t": "1 control, 2 structural, 3 data"
+   },
+   {
+    "l": "D",
+    "t": "1 structural, 2 data, 3 control"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "1: the way is not known: control hazard.",
+   "2: a value is not ready: data hazard.",
+   "3: one part, two users: structural hazard."
+  ],
+  "concept": "Way, value, part.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "A multiplier is a part of the machine, not a value. Two users of one part are a structural hazard."
+   }
+  ],
+  "blocks": [
+   "trick-three",
+   "fig-spoils"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-01-q05",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "In a 5-stage pipeline (IF, ID, EX, ME, WB) registers are read in ID and written in WB, in an earlier half of the same cycle. There is no forwarding. I1 writes R1. Which later instructions that read R1 must wait, if nothing else ever waits?",
+  "options": [
+   {
+    "l": "A",
+    "t": "I2"
+   },
+   {
+    "l": "B",
+    "t": "I3"
+   },
+   {
+    "l": "C",
+    "t": "I4"
+   },
+   {
+    "l": "D",
+    "t": "I5"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "I1 writes R1 in cycle 5.",
+   "I2 would read in cycle 3, I3 in cycle 4: both too early.",
+   "I4 reads in cycle 5, after the write in the same cycle.",
+   "I5 reads in cycle 6."
+  ],
+  "concept": "A dependence is a hazard only when the two are close.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "I4 reads in cycle 5, in the second half. The value was written in the first half."
+   }
+  ],
+  "blocks": [
+   "ex-dependence",
+   "fig-spoils"
+  ],
+  "source": "nexora"
+ }
+]

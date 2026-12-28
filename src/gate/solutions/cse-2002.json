@@ -1910,7 +1910,8 @@
           "reason": "All three are valid reasons."
         }
       ],
-      "verification": "Matches the three standard sources of pipeline inefficiency (imbalance, data hazards, structural hazards)."
+      "verification": "Matches the three standard sources of pipeline inefficiency (imbalance, data hazards, structural hazards).",
+      "shortcut": "Test each option as a hazard: uneven stages slow the clock, a dependence is a value, a shared part is a structure. All three are real, so “all of the above”, option (D).\n\n- **Works when:** every option names something that can make an instruction wait or the clock longer.\n- **Fails when:** an option names something harmless, such as two instructions that only read the same register."
     },
     "cse-2002-a-32": {
       "approach": "Horizontal microcode dedicates one bit per control signal, so it needs no decoding but makes microinstructions wide.",

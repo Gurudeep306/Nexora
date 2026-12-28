@@ -178,7 +178,8 @@
       "pitfalls": [
         "A taken branch flushes the buffer, so the gain is not perfect."
       ],
-      "verification": "Matches the BIU/EU split of the 8086, the classic example of instruction prefetch."
+      "verification": "Matches the BIU/EU split of the 8086, the classic example of instruction prefetch.",
+      "shortcut": "A buffer filled ahead means: fetch and execute at the same time, as two stages. Write “fetching overlaps with execution”.\n\n- **Works when:** the question asks why it is faster at all.\n- **Fails when:** a jump comes. Then the prefetched instructions are thrown away and nothing is saved."
     },
     "cse-1992-a-1-ix": {
       "approach": "With edges already sorted, Kruskal is just $m$ union-find operations; with union by rank and path compression this is near-linear.",

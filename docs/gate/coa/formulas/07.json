@@ -1,0 +1,3 @@
+[
+ {"id": "pipeline-cycles", "name": "Cycles for n instructions in k stages", "tex": "\\text{cycles} = k + (n - 1)", "when": "nobody waits", "wrong": "n × k: that is the machine without a pipeline", "lesson": "why-overlap", "derive": "fig-overlap", "example": "ex-five"}
+]
