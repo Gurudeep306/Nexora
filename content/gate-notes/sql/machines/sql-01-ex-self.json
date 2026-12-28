@@ -1,0 +1,93 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "A table that points at itself",
+  "hint": "head_id holds the key of another row of the same table. Meera has no head.",
+  "data": {
+    "db": "college",
+    "asks": {
+      "teacher": "SELECT teacher_id, name, head_id FROM teacher ORDER BY teacher_id"
+    },
+    "steps": [
+      {
+        "title": "head_id holds a teacher_id",
+        "text": "T2 says head_id T1. There is no other table with T1 in it: the row is here.",
+        "show": [
+          {
+            "of": "teacher",
+            "lit": {
+              "T2.head_id": "now",
+              "T1.teacher_id": "seen"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Draw the table twice",
+        "text": "To follow the value it helps to put a second copy beside the first. It is one table, looked at twice.",
+        "show": [
+          {
+            "of": "teacher",
+            "name": "teacher"
+          },
+          {
+            "of": "teacher",
+            "as": "head",
+            "name": "the same table",
+            "cols": [
+              "teacher_id",
+              "name"
+            ]
+          }
+        ],
+        "links": [
+          [
+            "teacher:T2",
+            "head:T1"
+          ],
+          [
+            "teacher:T5",
+            "head:T1"
+          ]
+        ]
+      },
+      {
+        "title": "Read the answers",
+        "text": "Arun and Kabir work under Meera. Three rows hold NULL: nobody stands above them.",
+        "show": [
+          {
+            "of": "teacher",
+            "lit": {
+              "T1.head_id": "seen",
+              "T3.head_id": "seen",
+              "T4.head_id": "seen"
+            }
+          },
+          {
+            "of": "teacher",
+            "as": "head",
+            "name": "the same table",
+            "cols": [
+              "teacher_id",
+              "name"
+            ],
+            "lit": {
+              "T1": "now"
+            }
+          }
+        ],
+        "links": [
+          [
+            "teacher:T2",
+            "head:T1"
+          ],
+          [
+            "teacher:T5",
+            "head:T1"
+          ]
+        ],
+        "result": "Meera leads two teachers"
+      }
+    ]
+  }
+}

@@ -1,0 +1,219 @@
+[
+  {
+    "id": "nx-sql-01-01-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "`result(roll, subject, exam, marks)` keeps the marks of each student in each subject, for the mid-term and for the final exam. What is one row?",
+    "options": [
+      {
+        "l": "A",
+        "t": "One student"
+      },
+      {
+        "l": "B",
+        "t": "One student in one subject"
+      },
+      {
+        "l": "C",
+        "t": "One student in one subject in one exam"
+      },
+      {
+        "l": "D",
+        "t": "One exam"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Read a row aloud: “roll 5, in Maths, in the mid-term, has 71 marks.” Take one part away and the marks could mean two things.",
+      "Student 5 has a row for each subject and each exam, so (A) and (B) would have several rows for one thing."
+    ],
+    "concept": "One row is the smallest thing its facts are about.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "A student in one subject has two rows: the mid-term and the final exam."
+      }
+    ],
+    "blocks": [
+      "fig-grain",
+      "trick-aloud"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-01-01-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "40 students each take 5 subjects. `result(roll, subject, exam, marks)` has one row for each student, subject and exam. There are 2 exams and nobody was absent. How many rows are there?",
+    "answer": 400,
+    "solution": [
+      "One row stands for one student in one subject in one exam.",
+      "$40 \\times 5 \\times 2 = 400$."
+    ],
+    "concept": "Rows = the number of things one row stands for.",
+    "common_wrong": [
+      {
+        "answer": 200,
+        "why": "That forgets the second exam. Each student and subject has two rows."
+      }
+    ],
+    "blocks": [
+      "ex-grain",
+      "ex-count-rows"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-01-01-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "In the rows of a table `t` you see that all values of the column `x` are different. What follows **for certain**?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`x` is the key of `t`"
+      },
+      {
+        "l": "B",
+        "t": "`x` has not been ruled out as a key"
+      },
+      {
+        "l": "C",
+        "t": "No later row can repeat a value of `x`"
+      },
+      {
+        "l": "D",
+        "t": "The rows seen today do not break the rule “`x` is a key”"
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A key is a rule about all rows, also those that come tomorrow. The rows of today can break the rule, but they cannot prove it.",
+      "So (B) and (D) are right. (A) and (C) would need the rule to be declared, as with `PRIMARY KEY`."
+    ],
+    "concept": "Rows can disprove a key, never prove it.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Two people with one name may arrive tomorrow. Then `x` was never a key."
+      }
+    ],
+    "blocks": [
+      "fig-key",
+      "ex-cand"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-01-01-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`r(a, b, c)` holds the rows (1, 1, 4), (1, 2, 4), (2, 1, 5), (2, 2, 5). How many of the sets {a}, {b}, {c}, {a, b}, {a, c}, {b, c} can still be a key?",
+    "answer": 2,
+    "solution": [
+      "One column: a, b and c each repeat a value.",
+      "(a, b): 1·1, 1·2, 2·1, 2·2, all different. (b, c): 1·4, 2·4, 1·5, 2·5, all different.",
+      "(a, c): 1·4 comes twice. So 2 sets are left."
+    ],
+    "concept": "Test each set: do two rows agree in all its columns?",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "(a, c) fails: the first two rows both hold 1 and 4."
+      }
+    ],
+    "blocks": [
+      "ex-cand",
+      "trick-different"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-01-01-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "`student.dept_id` is a foreign key to `department.dept_id`. Which row can **not** be in `student`?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Two students with `dept_id` CS"
+      },
+      {
+        "l": "B",
+        "t": "A student with `dept_id` NULL"
+      },
+      {
+        "l": "C",
+        "t": "A student with `dept_id` XX, when `department` has no XX"
+      },
+      {
+        "l": "D",
+        "t": "The only student of ME"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "A foreign key value must exist as a key in the other table, or be `NULL`.",
+      "XX exists nowhere, so (C) is refused. Many rows may hold the same value, so (A) is fine."
+    ],
+    "concept": "A foreign key holds an existing key, or NULL.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "`NULL` is allowed unless the column is also declared `NOT NULL`."
+      }
+    ],
+    "blocks": [
+      "fig-point",
+      "ex-refuse"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-01-01-q06",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "`emp(eid PRIMARY KEY, name, boss REFERENCES emp)`. `emp` holds (1, Anu, NULL), (2, Ben, 1), (3, Cho, 2). Which statements are refused?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`DELETE FROM emp WHERE eid = 3`"
+      },
+      {
+        "l": "B",
+        "t": "`DELETE FROM emp WHERE eid = 2`"
+      },
+      {
+        "l": "C",
+        "t": "`INSERT INTO emp VALUES (4, 'Dia', 3)`"
+      },
+      {
+        "l": "D",
+        "t": "`INSERT INTO emp VALUES (3, 'Dia', 1)`"
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "solution": [
+      "(A): nobody has boss 3, so Cho may go. (B): Cho points at 2, so this is refused.",
+      "(C): 4 is new and 3 exists. (D): the key 3 is taken."
+    ],
+    "concept": "A row may go only when nothing points at it; a key may be used only once.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "3 is a key of the same table, and that is all a foreign key asks for."
+      }
+    ],
+    "blocks": [
+      "ex-self",
+      "ex-refuse"
+    ],
+    "source": "nexora"
+  }
+]

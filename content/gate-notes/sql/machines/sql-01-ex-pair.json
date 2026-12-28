@@ -1,0 +1,33 @@
+{
+  "kind": "sql",
+  "view": "change/script",
+  "title": "Two columns make the key",
+  "hint": "Each number may come again. The pair may not.",
+  "data": {
+    "setup": "CREATE TABLE enrolled (roll integer, course_id text, marks integer,\n  PRIMARY KEY (roll, course_id));\nINSERT INTO enrolled VALUES (1, 'C1', 88), (1, 'C2', 75), (2, 'C1', 64);",
+    "keys": {
+      "enrolled": [
+        "roll",
+        "course_id"
+      ]
+    },
+    "script": [
+      "INSERT INTO enrolled\nVALUES (2, 'C2', 70);",
+      "INSERT INTO enrolled\nVALUES (1, 'C1', 95);"
+    ],
+    "watch": {
+      "enrolled": "SELECT * FROM enrolled ORDER BY roll, course_id"
+    },
+    "start": "PRIMARY KEY (roll, course_id): the two values together name a row.",
+    "say": [
+      [
+        "Student 2 takes C2",
+        "2 was there and C2 was there, but never in one row. The pair is new, so the row goes in."
+      ],
+      [
+        "Student 1 takes C1 again",
+        "This pair exists. Without the rule there would be two marks for one course, and nobody could say which one counts."
+      ]
+    ]
+  }
+}
