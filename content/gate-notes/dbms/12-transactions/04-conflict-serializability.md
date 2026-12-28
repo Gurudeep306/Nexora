@@ -429,6 +429,16 @@ Only the serial runs: **2**.
 :::practice{id="nx-dbms-12-04-q05" view="row" title="Two readers of X" depth="quick"}
 :::
 
+## Move a step, move an arrow
+
+The two bookings again, now with their graph. Solve the three tasks. The last one is the surprise.
+
+:::machine{#fig-move spec="dbms-12-move-graph" depth="quick"}
+:::
+
+- An arrow turns round only when two **conflicting** steps change places.
+- The graph never lets a wrong mix pass. The price: it also refuses some mixes that happen to end right.
+
 ## Try your own schedule
 
 Type any schedule that you meet, and compare the graph with yours.

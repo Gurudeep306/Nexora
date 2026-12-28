@@ -95,7 +95,11 @@ The fourth trouble has no wrong value in any row. Here $T_1$ counts the students
 :::
 
 ::::example{#ex-name level="medium" title="Three short schedules" depth="quick"}
-Name the trouble: (a) $w_1(X)\; r_2(X)\; a_1\; c_2$, (b) $r_1(X)\; w_2(X)\; c_2\; r_1(X)$, (c) $r_1(X)\; r_2(X)\; w_2(X)\; w_1(X)$.
+Name the trouble in each:
+
+- (a) $w_1(X)\; r_2(X)\; a_1\; c_2$
+- (b) $r_1(X)\; w_2(X)\; c_2\; r_1(X)$
+- (c) $r_1(X)\; r_2(X)\; w_2(X)\; w_1(X)$
 
 :::step{why="$T_1$ writes, and $T_2$ reads before $T_1$ has ended. $a_1$ means that $T_1$ aborts."}
 (a) is a dirty read.
@@ -304,6 +308,18 @@ $T_1$ first. What it cuts stays low, and $T_2$ never sees it.
 :::
 :::practice{id="nx-dbms-12-02-q05" view="row" title="Three cuts" depth="quick"}
 :::
+
+## Make the trouble yourself
+
+Two people book seats on one train. $S$ counts the free seats, $B$ the booked ones, so $S + B$ must stay 10.
+
+- Move the steps, and solve the three tasks. Each program keeps its own order.
+- After every move, the last table compares your end with the two serial runs. Press play to see each step.
+
+:::machine{#fig-move spec="dbms-12-move" depth="quick"}
+:::
+
+You moved nothing but the **time** of the steps. The programs are the same in the right runs and in the wrong ones.
 
 :::summary{#summary title="On one screen" depth="quick"}
 - Databases mix transactions because the waiting for the disk overlaps.

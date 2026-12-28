@@ -14,6 +14,11 @@ export type Control =
   /** Several lines (a grammar, a program): named examples, and an editor for the reader's own. */
   | { kind: 'lines'; key: string; label: string; tries: { name: string; lines: string[] }[]; max: number }
   | { kind: 'choice'; key: string; label: string; options: [value: string, name: string][]; value?: string }
+  /**
+   * Steps that the reader moves earlier or later. Steps of one group never pass each other. The value is the ids in
+   * their order, with a space between them; `tries` are named orders, the first one stands there when the figure opens.
+   */
+  | { kind: 'order'; key: string; label: string; items: { id: string; group: string; text: string }[]; tries: { name: string; order: string }[] }
   | { kind: 'number'; key: string; label: string; min: number; max: number; value: number; /** One press; 1 when left out. */ step?: number }
 
 export type Input = Record<string, string>
@@ -31,12 +36,24 @@ export interface Task {
   check: (given: Input) => { ok: boolean; say: string; show?: Lesson }
 }
 
+/** A small task inside a figure with controls: it is ticked when the reader's own input reaches it. */
+export interface Goal {
+  ask: string
+  /** Said once it is reached: what the reader has just seen, and why it is so. */
+  why: string
+  met: (input: Input) => boolean
+  /** An input that reaches it, for the tests. */
+  solution: Input
+}
+
 export interface View<D = Record<string, unknown>> {
   /** What is wrong with a file's data, before anything is run ([] when it is good). */
   problems?: (data: D) => string[]
   controls?: (data: D) => Control[]
   /** The steps for one input; a RecordLesson (records/picture.ts) is drawn as activation records. Throws an Error with a plain sentence for input it cannot take. */
   make?: (data: D, input: Input) => Lesson
+  /** What to try, under the controls: at most 4. None may be reached when the figure opens. */
+  goals?: (data: D) => Goal[]
   /** In place of `make`: a task. */
   task?: (data: D) => Task
 }
@@ -58,11 +75,11 @@ export interface CompilerSpec {
 
 /** What the reader finds when the figure opens. */
 export const firstInput = (controls: Control[]): Input =>
-  Object.fromEntries(controls.map((c) => [c.key, c.kind === 'text' ? c.tries[0] : c.kind === 'lines' ? c.tries[0].lines.join('\n') : c.kind === 'choice' ? (c.value ?? c.options[0][0]) : String(c.value)]))
+  Object.fromEntries(controls.map((c) => [c.key, c.kind === 'text' ? c.tries[0] : c.kind === 'lines' ? c.tries[0].lines.join('\n') : c.kind === 'choice' ? (c.value ?? c.options[0][0]) : c.kind === 'order' ? c.tries[0].order : String(c.value)]))
 
 /** Every input the figure offers without typing: each try, option and end of a range, one at a time from the first. */
 export function offered(controls: Control[]): Input[] {
   const first = firstInput(controls)
-  const each = (c: Control) => (c.kind === 'text' ? c.tries : c.kind === 'lines' ? c.tries.map((t) => t.lines.join('\n')) : c.kind === 'choice' ? c.options.map((o) => o[0]) : [String(c.min), String(c.max)])
+  const each = (c: Control) => (c.kind === 'text' ? c.tries : c.kind === 'lines' ? c.tries.map((t) => t.lines.join('\n')) : c.kind === 'choice' ? c.options.map((o) => o[0]) : c.kind === 'order' ? c.tries.map((t) => t.order) : [String(c.min), String(c.max)])
   return [first, ...controls.flatMap((c) => each(c).filter((v) => v !== first[c.key]).map((v) => ({ ...first, [c.key]: v })))]
 }
