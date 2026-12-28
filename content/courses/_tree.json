@@ -2316,7 +2316,7 @@
     },
     {
      "id": "13-how-computers-evolved",
-     "title": "Extra: how computers evolved",
+     "title": "Extra: the evolution",
      "written": true,
      "lessons": [
       {
@@ -2363,7 +2363,7 @@
     },
     {
      "id": "14-inside-todays-cpu",
-     "title": "Extra: inside today's CPU",
+     "title": "Extra: today's CPU",
      "written": true,
      "lessons": [
       {
@@ -2410,7 +2410,7 @@
     },
     {
      "id": "15-inside-a-gpu",
-     "title": "Extra: inside a GPU",
+     "title": "Extra: the GPU",
      "written": true,
      "lessons": [
       {
@@ -2457,7 +2457,7 @@
     },
     {
      "id": "17-how-a-chip-is-made",
-     "title": "Extra: how a chip is made",
+     "title": "Extra: making chips",
      "written": true,
      "lessons": [
       {
