@@ -1,0 +1,17 @@
+{
+ "kind": "computer",
+ "view": "alu/flags",
+ "title": "Four flags, read off one result",
+ "hint": "Type your own: numbers from −128 to 255.",
+ "wide": true,
+ "data": {
+  "n": 8,
+  "tries": [
+   "100 + 50",
+   "200 + 100",
+   "5 − 5",
+   "-100 − 50",
+   "30 − 40"
+  ]
+ }
+}

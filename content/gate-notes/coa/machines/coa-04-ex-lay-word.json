@@ -1,0 +1,28 @@
+{
+ "kind": "computer",
+ "view": "modes/layout",
+ "title": "Word addressable",
+ "data": {
+  "code": [
+   {
+    "t": "MOVE",
+    "words": 1
+   },
+   {
+    "t": "LOAD",
+    "words": 2
+   },
+   {
+    "t": "ADD",
+    "words": 1
+   },
+   {
+    "t": "STORE",
+    "words": 2
+   }
+  ],
+  "start": 500,
+  "bytes": 4,
+  "by": "word"
+ }
+}

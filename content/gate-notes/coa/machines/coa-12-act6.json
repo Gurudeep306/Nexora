@@ -1,0 +1,9 @@
+{
+ "kind": "computer",
+ "view": "revision/run",
+ "title": "The price is added",
+ "wide": true,
+ "data": {
+  "act": 6
+ }
+}

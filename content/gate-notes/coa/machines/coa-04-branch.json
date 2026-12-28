@@ -1,0 +1,24 @@
+{
+ "kind": "computer",
+ "view": "modes/branch",
+ "title": "The ruler between PC and the target",
+ "hint": "Move the target. For which target is the distance 0?",
+ "wide": true,
+ "data": {
+  "names": [
+   "I0",
+   "I1",
+   "I2",
+   "I3",
+   "I4",
+   "I5",
+   "I6",
+   "I7"
+  ],
+  "branch": 5,
+  "target": 1,
+  "size": 4,
+  "unit": "bytes",
+  "start": 1000
+ }
+}

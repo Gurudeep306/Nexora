@@ -1359,7 +1359,8 @@
           "reason": "That is implied (implicit) addressing."
         }
       ],
-      "verification": "8085 `LDA 2050H` is the textbook direct (absolute) example: the 16-bit address is part of the instruction."
+      "verification": "8085 `LDA 2050H` is the textbook direct (absolute) example: the 16-bit address is part of the instruction.",
+      "shortcut": "“Inside the instruction stands the **address** of the operand”: direct, or absolute. That is **B**.\n\n- **Works when:** the option names one thing inside the instruction.\n- **Fails when:** a register is added. That would be displacement."
     },
     "cse-2002-a-25": {
       "approach": "Without self loops (and parallel edges), each unordered pair of distinct vertices gives at most one edge.",
@@ -1966,7 +1967,8 @@
           "reason": "All three are properties of horizontal microprogramming."
         }
       ],
-      "verification": "Contrast: vertical microcode encodes signals in fields (needs decoders, shorter words)."
+      "verification": "Contrast: vertical microcode encodes signals in fields (needs decoders, shorter words).",
+      "shortcut": "Horizontal means one bit for each signal. From this follow both: a long word, and nothing to decode. So all three hold.\n\n- **Works when:** the pure form is meant.\n- **Fails when:** fields and single bits are mixed in one word."
     },
     "cse-2002-a-33": {
       "approach": "C stores arrays in row-major order: address = base + (i × columns + j) × element size.",

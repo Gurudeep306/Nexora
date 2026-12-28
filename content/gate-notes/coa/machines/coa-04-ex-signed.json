@@ -1,0 +1,44 @@
+{
+ "kind": "computer",
+ "view": "formats/split",
+ "title": "A signed constant",
+ "rest": "last",
+ "data": {
+  "width": 16,
+  "sets": {
+   "ops": {
+    "label": "Instructions",
+    "what": "instructions",
+    "value": 20,
+    "min": 2,
+    "max": 32,
+    "step": 1
+   },
+   "regs": {
+    "label": "Registers",
+    "what": "registers",
+    "value": 8,
+    "min": 2,
+    "max": 16,
+    "step": 1
+   }
+  },
+  "fields": [
+   {
+    "id": "op",
+    "name": "opcode",
+    "of": "ops"
+   },
+   {
+    "id": "rd",
+    "name": "reg",
+    "of": "regs"
+   },
+   {
+    "id": "imm",
+    "name": "constant",
+    "rest": "signed"
+   }
+  ]
+ }
+}

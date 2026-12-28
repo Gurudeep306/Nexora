@@ -2840,7 +2840,7 @@
           "reason": "Registers are programmer-visible state; instructions encode register numbers, so their count is fixed by the ISA (e.g. 32 integer registers in MIPS/RISC-V)."
         }
       ],
-      "shortcut": "Ask: \"would a compiled program have to change if this changed?\" Only the register count passes.",
+      "shortcut": "Run the same bits on a twin machine for each option. Another cache size, another clock, another number of cache levels: same result, other time. Fewer registers: the program names one that is missing. So only **D**.\n\n- **Works when:** the program computes and does not measure time.\n- **Fails when:** the program reads a clock or asks for the cache size.",
       "pitfalls": [
         "Thinking cache parameters are architectural because they affect performance — performance is not part of the ISA contract."
       ],

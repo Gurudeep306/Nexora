@@ -29,11 +29,28 @@ show its result first. `"wide": true` allows 328 px on a phone instead of 238, f
 | `cpu/parts` | The parts of the computer; a tap on a part goes to it | `lines` |
 | `cpu/counter` | PC over instructions of 2, 3 or 4 bytes | `start`, `size` |
 | `cpu/trips` | Every trip to memory of `ADD` or `MOV` with operands `#5`, `R1`, `B`, `@B`, `A[R0]` | `tries`, `names`, `mem`, `regs`, `at` |
-| `story/tell` | People and machines on the map ([how](../gate/cn/TEACHING.md)) | see there |
+| `story/tell` | Not in this course: its person and house icons look drawn. Tell a story with `story/board` and photos, see [The look](#the-look) | |
 | `story/board` | A block diagram told from the file: `wide`, `narrow`, and `steps` with `values`, `tones`, `bits`, `tokens`. Values stay until a step changes them | |
 | `story/panels` | Any panels, written out in full on every step | `steps` with `panels` |
 
 The first two and the stories need **no code**. Start there; write a view when a figure must compute, or answer to the reader.
+
+## The look
+
+The owner wants everything "as real as possible", never "cartoonish" (2026-12-28). So nothing here is an icon or a pastel box:
+
+- **A board is a real circuit board.** Write the drawing as before. `scripts/coa/boards.mjs` renders every distinct drawing with Blender, straight from above, into
+  `public/coa/boards/`, and the layout finds the picture by the drawing itself (`panels/bench.ts`). Names, values and what is lit are written over it, so they stay sharp,
+  live and tappable. A drawing without a picture, or a changed one, is shown as a drawn dark board until the script runs again:
+  `node --experimental-strip-types scripts/coa/boards.mjs --python <blender's python>` (`--check` says what is missing). The joining thread runs it; a chapter thread need not.
+- **Hidden parts** (`hide`) get a picture for each stage, so a part really appears on the board. Few stages, few pictures.
+- **Not hardware? `plain: true`** in the wide and the narrow drawing (lines of code, a kitchen, clerks): quiet boxes on the page.
+- **Everyday stories show real things.** A part with `"shape": "photo", "photo": "counter-1"` in a plain drawing is a picture from `public/coa/things/` (4 wide, 3 high;
+  name and value stand under it, so leave 3.5 units below). There are `counter-1` to `counter-3`, `tray`, `notepad`, `pot`, `door`, `blackboard`, `desk-asha`, `desk-bilal`,
+  `desk-chitra`, `office`, `truck`, `handtruck`, `shelves`, `books`, `phone`. People are shown by their things. A new one is a function in `scripts/coa/parts/models_things.py`.
+  The model is `coa-11-story`.
+- **Short names stand on the key or lamp**, up to about three letters; longer ones beside it.
+- Colours come from the panels. Never write one into a figure.
 
 ## New panels
 

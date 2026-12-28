@@ -1,0 +1,62 @@
+{
+ "kind": "computer",
+ "view": "control/cycles",
+ "title": "An address of 16 bits on 8 wires",
+ "wide": true,
+ "data": {
+  "does": {
+   "bus": "bus",
+   "mem": "mem"
+  },
+  "tries": [
+   {
+    "name": "x",
+    "jobs": [
+     {
+      "id": "a",
+      "name": "MAR low ← X low",
+      "uses": [
+       "bus"
+      ]
+     },
+     {
+      "id": "b",
+      "name": "MAR high ← X high",
+      "uses": [
+       "bus"
+      ]
+     },
+     {
+      "id": "c",
+      "name": "MDR ← M",
+      "uses": [
+       "mem"
+      ],
+      "after": [
+       "a",
+       "b"
+      ],
+      "len": 2
+     },
+     {
+      "id": "d",
+      "name": "A ← MDR",
+      "uses": [
+       "bus"
+      ],
+      "after": [
+       "c"
+      ]
+     }
+    ],
+    "says": [
+     "8 wires carry one half.",
+     "And the other half.",
+     "Memory needs two cycles. It has the whole address now.",
+     "It is still at work.",
+     "The byte goes to A."
+    ]
+   }
+  ]
+ }
+}

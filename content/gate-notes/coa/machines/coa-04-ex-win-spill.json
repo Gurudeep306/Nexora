@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "modes/windows",
+ "title": "More calls than windows",
+ "data": {
+  "windows": 3,
+  "ins": 6,
+  "locals": 10,
+  "globals": 8,
+  "depth": 5
+ }
+}

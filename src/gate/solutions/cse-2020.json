@@ -834,7 +834,8 @@
       "pitfalls": [
         "Step 1 *reads* TEMP1, so step 2 (which writes TEMP1) must come before it."
       ],
-      "verification": "Checked each read against the write before it: IR is written (5) before use, TEMP1 (2) before 1, TEMP2 (1) before 4."
+      "verification": "Checked each read against the write before it: IR is written (5) before use, TEMP1 (2) before 1, TEMP2 (1) before 4.",
+      "shortcut": "The fetch (3, 5) is in front. Step 2 writes TEMP1, step 1 reads it and writes TEMP2, step 4 reads that. Only C has 2 before 1 after the fetch.\n\n- **Works when:** each register is written by exactly one step.\n- **Fails when:** a register is written twice. Then ask which value is meant."
     },
     "cse-2020-cs-5": {
       "approach": "Rebuild the BST from the preorder: the first element is the root, the smaller values form the left subtree and the larger ones the right. Then read off the postorder (left, right, root).",
@@ -3610,7 +3611,8 @@
       "pitfalls": [
         "Answering 16 − 8 = 8 forgets that one 4-bit R-slot, extended by 2 more bits, holds 4 I-type opcodes."
       ],
-      "verification": "$14 \\times 2^{12} + 8 \\times 2^{10} = 57344 + 8192 = 65536 = 2^{16}$."
+      "verification": "$14 \\times 2^{12} + 8 \\times 2^{10} = 57344 + 8192 = 65536 = 2^{16}$.",
+      "shortcut": "I has $6 + 4 = 10$ operand bits, R has 12. In words: $2^{16} - 8 \\cdot 2^{10} = 57344$, and $57344 / 2^{12} = 14$.\n\n- **Works when:** the free words come in whole blocks of $2^{12}$, as here: 8 I-types fill exactly two.\n- **Fails when:** the number of I-types is no multiple of 4. Then round down."
     },
     "cse-2020-cs-45": {
       "approach": "Since a ≠ 0, pick an index j with a_j = 1. Fixing all other bits of x, flipping x_j flips the parity of the sum, so exactly half of all x give an odd sum.",

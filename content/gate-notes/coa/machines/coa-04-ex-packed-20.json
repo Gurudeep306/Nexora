@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "formats/packed",
+ "title": "20 bits in whole bytes",
+ "data": {
+  "bits": 20,
+  "count": 50,
+  "unit": 8
+ }
+}

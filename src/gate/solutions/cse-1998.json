@@ -1120,7 +1120,8 @@
       "pitfalls": [
         "Choosing base-register addressing: it relocates, but not 'without any change whatsoever'."
       ],
-      "verification": "Position-independent code (e.g. shared libraries) is built with PC-relative addressing."
+      "verification": "Position-independent code (e.g. shared libraries) is built with PC-relative addressing.",
+      "shortcut": "“No change whatsoever” leaves only the distance from PC, because PC moves by itself: **D**.\n\n- **Works when:** code and data move together.\n- **Fails when:** the base register may be changed. Then base would be right as well."
     },
     "cse-1998-a-20": {
       "approach": "Test each statement against how real processors (8085/8086) actually handle interrupts; only the one about interrupts needing to be enabled holds in general.",

@@ -1,0 +1,31 @@
+{
+ "kind": "computer",
+ "view": "control/list",
+ "title": "LOAD R1, @6",
+ "wide": true,
+ "data": {
+  "own": false,
+  "regs": {
+   "ADDR": "6",
+   "MAR": "",
+   "MDR": "",
+   "R1": "0"
+  },
+  "mem": {
+   "6": "7",
+   "7": "42"
+  },
+  "tries": [
+   {
+    "name": "x",
+    "lines": [
+     "MAR <- ADDR",
+     "MDR <- M[MAR]",
+     "MAR <- MDR",
+     "MDR <- M[MAR]",
+     "R1 <- MDR"
+    ]
+   }
+  ]
+ }
+}

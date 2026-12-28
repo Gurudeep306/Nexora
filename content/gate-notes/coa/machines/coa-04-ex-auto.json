@@ -1,0 +1,33 @@
+{
+ "kind": "computer",
+ "view": "modes/trail",
+ "title": "The register moves on by one item",
+ "data": {
+  "regs": {
+   "R2": 2000
+  },
+  "mem": [
+   {
+    "a": 2000,
+    "v": 31
+   },
+   {
+    "a": 2004,
+    "v": 8
+   },
+   {
+    "a": 2008,
+    "v": 5
+   }
+  ],
+  "cases": [
+   {
+    "name": "Auto-increment",
+    "text": "LOAD R1, (R2)+",
+    "mode": "auto-increment",
+    "reg": "R2",
+    "size": 4
+   }
+  ]
+ }
+}

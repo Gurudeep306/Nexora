@@ -1,0 +1,25 @@
+{
+ "kind": "computer",
+ "view": "modes/stack",
+ "title": "A sum without brackets",
+ "data": {
+  "sp": 300,
+  "order": {
+   "grows": "down",
+   "sp": "top"
+  },
+  "orders": false,
+  "tries": [
+   {
+    "name": "The question",
+    "lines": [
+     "PUSH 9",
+     "PUSH 2",
+     "PUSH 3",
+     "MUL",
+     "SUB"
+    ]
+   }
+  ]
+ }
+}

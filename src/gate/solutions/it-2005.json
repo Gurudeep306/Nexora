@@ -2611,7 +2611,8 @@
           "reason": "Correct."
         }
       ],
-      "verification": "Counted S10 occurrences in the table: 7 (I1T4, I2T2, I2T5, I3T2, I3T4, I4T3, I4T5) — all covered by D’s terms."
+      "verification": "Counted S10 occurrences in the table: 7 (I1T4, I2T2, I2T5, I3T2, I3T4, I4T3, I4T5) — all covered by D’s terms.",
+      "shortcut": "All options agree on T4 and T5, so look only at S10 in T2 and T3. T2: I2 and I3, not I4. T3: I4. Only D has both.\n\n- **Works when:** the options differ in few terms.\n- **Fails when:** two options are equal after some algebra. Then compare them term by term."
     },
     "it-2005-cs-46": {
       "approach": "Concept tested: **counting multiple stuck-at faults**. In a multiple fault every line is in one of **three** states (fault-free, s-a-0, s-a-1), and at least one line must be faulty. Count all assignments of states and remove the all-fault-free one.",
@@ -2948,7 +2949,8 @@
         "Giving the vertical width (22) as the answer.",
         "Adding an extra \"no-op\" code per group: that gives 23 bits and a saving of 102, which is not an option."
       ],
-      "verification": "$2^5 = 32 \\ge 20$, $2^7 = 128 \\ge 70$, $2^1 = 2$, $2^4 = 16 \\ge 10$, $2^5 = 32 \\ge 23$, and each width is the smallest that fits."
+      "verification": "$2^5 = 32 \\ge 20$, $2^7 = 128 \\ge 70$, $2^1 = 2$, $2^4 = 16 \\ge 10$, $2^5 = 32 \\ge 23$, and each width is the smallest that fits.",
+      "shortcut": "Next power of two for each group: 32, 128, 2, 16, 32, so $5 + 7 + 1 + 4 + 5 = 22$. Saved: $125 - 22 = 103$.\n\n- **Works when:** exactly one signal of each group is on.\n- **Fails when:** a group may have none on. Then add one code to each group first."
     },
     "it-2005-cs-50": {
       "approach": "Build the sparsest tree of height h. Put a minimum tree of height h−1 on one side and as few nodes as the balance rule allows on the other, then solve the recurrence.",

@@ -1,0 +1,28 @@
+{
+ "kind": "computer",
+ "view": "modes/call",
+ "title": "Two calls, one inside the other",
+ "data": {
+  "start": {
+   "pc": 100,
+   "sp": 900
+  },
+  "order": {
+   "grows": "down",
+   "sp": "top"
+  },
+  "call": 2,
+  "pc": 2,
+  "body": 6,
+  "tries": [
+   {
+    "name": "two calls, one return",
+    "todo": [
+     "300",
+     "500",
+     "ret"
+    ]
+   }
+  ]
+ }
+}

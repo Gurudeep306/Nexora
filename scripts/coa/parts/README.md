@@ -11,6 +11,7 @@ python3 -m venv /tmp/bl && /tmp/bl/bin/pip install bpy pillow       # Blender as
 |---|---|
 | `kit.py` | Surfaces (`M`), shapes (`box`, `slab`, `poly`, `cyl`, `text`, `many`), light, camera (`shoot`). 1 unit = 1 cm |
 | `models.py` | One function for each part: `cpu`, `dimm`, `ssd`, `dip`, `disk`, small `chip` and `cap` |
+| `models_things.py` | Everyday things for the stories, all equally large in the picture (`WEB=public/coa/things render.py counter-1`) |
 | `render.py` | Which part is shown how. Three-quarter from above, light from the upper left, clear background with a soft shadow |
 | `bench.py` | A drawing of a figure as a circuit board, straight from above (made for all figures by `../boards.mjs`) |
 

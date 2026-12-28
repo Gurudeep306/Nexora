@@ -113,7 +113,7 @@ def clerks():
         return {"id": i, "shape": "box", "name": name, "at": [x, y, w, h], "hue": hue}
     names = [("you", "Visitor", "register"), ("a", "Clerk A", "alu"), ("b", "Clerk B", "alu"), ("sa", "Cupboard A, shelf 2", "memory"), ("sb", "Cupboard B, shelf 2", "memory"), ("desk", "Counter", "register")]
     def draw(cols, rows, at, wires):
-        return {"cols": cols, "rows": rows, "parts": [box(i, n, *at[i], hue=h) for i, n, h in names], "wires": [{"id": i, "pts": p, "arrow": "end"} for i, p in wires.items()]}
+        return {"plain": True, "cols": cols, "rows": rows, "parts": [box(i, n, *at[i], hue=h) for i, n, h in names], "wires": [{"id": i, "pts": p, "arrow": "end"} for i, p in wires.items()]}
     wide = draw(62, 20, {"you": (0, 7.8), "a": (19, 1), "b": (19, 14.6), "sa": (38, 1, 23), "sb": (38, 14.6, 23), "desk": (43, 7.8)}, {
         "aska": [[13, 9.2], [16, 9.2], [16, 3.2], [19, 3.2]], "askb": [[13, 10.8], [16, 10.8], [16, 16.8], [19, 16.8]],
         "looka": [[32, 3.2], [38, 3.2]], "lookb": [[32, 16.8], [38, 16.8]], "givea": [[49.5, 5.4], [49.5, 7.8]], "giveb": [[49.5, 14.6], [49.5, 12.2]]})

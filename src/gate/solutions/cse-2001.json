@@ -558,7 +558,8 @@
       "pitfalls": [
         "A \"stack pointer register\" is a convenience, not a requirement; a stack is just memory plus any pointer."
       ],
-      "verification": "MIPS uses `jal` (return address in register `ra`) and a GPR by convention as stack pointer, supporting nested calls and interrupts."
+      "verification": "MIPS uses `jal` (return address in register `ra`) and a GPR by convention as stack pointer, supporting nested calls and interrupts.",
+      "shortcut": "A stack needs an area of memory and an address. Any register or a place in memory can hold it. So nothing is lost: **D**.\n\n- **Works when:** the machine can load, store and jump to an address in a register.\n- **Fails when:** it could not jump to an address that was calculated. Then a return would be hard."
     },
     "cse-2001-a-11": {
       "approach": "Concept tested: **minimal SOP with many don't-cares**, on a map whose rows are $yz$ and columns $wx$. There is no essential PI, so compare covers by cost.",
@@ -1987,7 +1988,8 @@
       "pitfalls": [
         "Swapping base-register and indexed addressing."
       ],
-      "verification": "Consistent with standard COA texts."
+      "verification": "Consistent with standard COA texts.",
+      "shortcut": "Indexed – array (Y, I) and base register – code that can be moved (Z, II) are sure. **A** has both. An array parameter arrives as an address: indirect.\n\n- **Works when:** the list has only these three uses.\n- **Fails when:** “displacement” is meant by base register. Then a record would fit as well."
     },
     "cse-2001-a-35": {
       "approach": "Concept tested: radix complement in hex. Three hex digits are 12 bits, and the 16's complement in 3 digits is the 2's complement in 12 bits: $16^3 - 539$. Compute it as the F's complement plus 1.",
@@ -2323,7 +2325,8 @@
         "Ignoring that SP is 16-bit while the bus is 8-bit.",
         "Charging an extra cycle for SP ← SP − 1 — it is local."
       ],
-      "verification": "Lower bound: 3 bus transfers must precede the write, and the write is 2 cycles, so no schedule beats 5."
+      "verification": "Lower bound: 3 bus transfers must precede the write, and the write is 2 cycles, so no schedule beats 5.",
+      "shortcut": "Count crossings. The address has 16 bits and the bus 8: 2 cycles. The data: 1. The bus then waits for memory: 2. Together 5.\n\n- **Works when:** SP is changed locally, without the bus.\n- **Fails when:** SP has to go through the ALU. Then its halves cross again."
     },
     "cse-2001-a-39": {
       "approach": "BFS dequeues vertices in non-decreasing order of distance from r, but ties are possible.",

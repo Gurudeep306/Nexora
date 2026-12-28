@@ -1,0 +1,9 @@
+{
+ "kind": "computer",
+ "view": "alu/race",
+ "title": "64 bits",
+ "wide": true,
+ "data": {
+  "n": 64
+ }
+}

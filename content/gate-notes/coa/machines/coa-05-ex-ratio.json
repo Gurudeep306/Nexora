@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "alu/ripple",
+ "title": "In units of 1.5 ns",
+ "wide": true,
+ "data": {
+  "n": 4,
+  "x": 2,
+  "g": 1,
+  "unit": "units"
+ }
+}

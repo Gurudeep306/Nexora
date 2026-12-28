@@ -905,7 +905,8 @@
         "Giving $2^{14} = 16384$ (the count of values, not the maximum).",
         "Using the 32-bit register width instead of $\\log_2 64$ for register fields."
       ],
-      "verification": "$6 + 6 + 6 + 14 = 32$ bits ✔."
+      "verification": "$6 + 6 + 6 + 14 = 32$ bits ✔.",
+      "shortcut": "45 → 6 bits, 64 → 6 bits, twice. $32 - 18 = 14$ bits, so the largest number is $2^{14} - 1 = 16383$.\n\n- **Works when:** the constant is unsigned.\n- **Fails when:** it is signed. Then the largest value is $2^{13} - 1 = 8191$."
     },
     "cse-2014-1-cs-10": {
       "approach": "`pi` points to `i`, so `scanf(\"%d\", pi)` stores the input into `i`; then `i+5` is printed. Missing `int` before `main` is accepted (implicit int in C89).",
