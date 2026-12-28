@@ -30,9 +30,10 @@ import { views as revision } from './views/revision.ts'
 
 /** One file per chapter; NetworkFigure.tsx loads only the one a figure needs. */
 export const MODULES: Record<string, Views> = { example, story, layers, framing, window, access, ethernet, addressing, packets, routing, tcp, congestion, apps, security, journey, revision, physical, course }
-export const viewOf = (name: string): View | undefined => {
+export const viewOf = (name: string): View | undefined => viewIn(MODULES, name)
+export function viewIn(modules: Record<string, Views>, name: string): View | undefined {
   const [file, v] = String(name).split('/')
-  return Object.hasOwn(MODULES, file) && Object.hasOwn(MODULES[file], v ?? '') ? MODULES[file][v] : undefined
+  return Object.hasOwn(modules, file) && Object.hasOwn(modules[file], v ?? '') ? modules[file][v] : undefined
 }
 
 /** The narrowest stage: inside a folded example on a 360 px phone, and in the lesson itself. */
@@ -56,7 +57,10 @@ export function runProblems(l: Lesson, phone: number): string[] {
   return out
 }
 
-export function networkProblems(v: unknown): string[] {
+export const networkProblems = (v: unknown): string[] => figureFileProblems(v, MODULES)
+
+/** The check of a figure file, for the views of one course. */
+export function figureFileProblems(v: unknown, modules: Record<string, Views>): string[] {
   const s = v as NetworkSpec
   const out: string[] = []
   const known = isScene(s) ? ['kind', 'title', 'hint', 'acts'] : ['kind', 'view', 'title', 'hint', 'rest', 'wide', 'data']
@@ -70,8 +74,8 @@ export function networkProblems(v: unknown): string[] {
   const f = s as NetworkFigure
   if (f.rest !== undefined && f.rest !== 'last') out.push('rest is "last", or left out')
   if (f.wide !== undefined && typeof f.wide !== 'boolean') out.push('wide is true, or left out')
-  const view = viewOf(f.view)
-  if (!view) return [...out, `view "${f.view}" does not exist; there are ${Object.entries(MODULES).flatMap(([file, x]) => Object.keys(x).map((n) => `${file}/${n}`)).join(', ') || 'none yet'}`]
+  const view = viewIn(modules, f.view)
+  if (!view) return [...out, `view "${f.view}" does not exist; there are ${Object.entries(modules).flatMap(([file, x]) => Object.keys(x).map((n) => `${file}/${n}`)).join(', ') || 'none yet'}`]
   return [...out, ...viewProblems(view, f.data ?? {}, (l) => runProblems(l, f.wide ? PHONE_WIDE : PHONE))].slice(0, 12)
 }
 
@@ -81,7 +85,7 @@ export function withScenes(s: NetworkSpec, find: (name: string) => unknown): { s
   const problems: string[] = []
   const scenes = s.acts.flatMap((name) => {
     const f = find(name) as NetworkFigure | undefined
-    if (!f || f.kind !== 'network' || !f.view) problems.push(`act "${name}" is not a network figure of this subject`)
+    if (!f || f.kind !== s.kind || !f.view) problems.push(`act "${name}" is not a ${s.kind} figure of this subject`)
     else if (f.title.length > ACT_NAME) problems.push(`act "${name}": its title is a name in the bar of acts; at most ${ACT_NAME} characters`)
     else return [f]
     return []

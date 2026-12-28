@@ -22,6 +22,11 @@ import { layout as time } from './time.ts'
 import { layout as unit } from './unit.ts'
 
 const KINDS = { map, time, ruler, line: numbers, header, bits, unit, table, formula, plot, states, lanes, sql, rel } as unknown as Partial<Record<PanelKind, Layout<Panel>>>
+/** Another course's own panels (../../computer/panels/): they are only loaded with its figures. */
+export function addPanels(kinds: Record<string, unknown>, checks: Record<string, (p: never) => string[]> = {}) {
+  Object.assign(KINDS, kinds)
+  Object.assign(CHECKS, checks)
+}
 /** What is wrong with one step of a panel, by kind. */
 const CHECKS: Partial<Record<PanelKind, (p: never) => string[]>> = { map: mapProblems, ruler: rulerProblems, states: stateProblems, sql: sqlProblems, rel: relProblems }
 

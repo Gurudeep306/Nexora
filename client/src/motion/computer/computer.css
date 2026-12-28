@@ -1,0 +1,102 @@
+/*
+  Nexora Motion, computer: what the panels of this course add to network.css.
+  One colour for each kind of part in the whole course, always beside its name.
+*/
+.nt {
+  --cu-control: var(--hue-amber-3); --cu-control-edge: var(--hue-amber-9);
+  --cu-register: var(--hue-blue-3); --cu-register-edge: var(--hue-blue-9);
+  --cu-alu: var(--hue-violet-3); --cu-alu-edge: var(--hue-violet-9);
+  --cu-memory: var(--hue-jade-3); --cu-memory-edge: var(--hue-jade-9);
+  --cu-io: var(--hue-pink-3); --cu-io-edge: var(--hue-pink-9);
+}
+/* parts */
+.cu-group { fill: none; stroke: var(--fig-quiet); stroke-width: 1.25px; stroke-dasharray: 5 4; }
+.cu-group[data-layer] { stroke: var(--e); }
+.nt text.cu-group-n { font-size: 11.5px; font-weight: 600; fill: var(--text-2); }
+.nt [data-layer='control'] { --f: var(--cu-control); --e: var(--cu-control-edge); }
+.nt [data-layer='register'] { --f: var(--cu-register); --e: var(--cu-register-edge); }
+.nt [data-layer='alu'] { --f: var(--cu-alu); --e: var(--cu-alu-edge); }
+.nt [data-layer='memory'] { --f: var(--cu-memory); --e: var(--cu-memory-edge); }
+.nt [data-layer='io'] { --f: var(--cu-io); --e: var(--cu-io-edge); }
+.cu-part { fill: var(--fig-paper); stroke: var(--fig-line); stroke-width: 1.4px; stroke-linejoin: round; }
+.cu-part[data-layer] { fill: var(--f); stroke: var(--e); }
+.cu-part[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 3px; }
+.cu-part[data-tone='seen'] { stroke-width: 2.25px; }
+.cu-part[data-tone='done'] { stroke: var(--fig-ink); stroke-width: 2.5px; }
+.cu-part[data-tone='bad'] { stroke: var(--err); stroke-width: 3px; }
+.cu-part[data-tone='gone'] { fill: none; stroke: var(--fig-faint); stroke-dasharray: 4 3; }
+.nt text.cu-name { font-size: 12px; font-weight: 600; }
+.nt text.cu-value { font: 600 12px var(--fig-mono); }
+.nt text.cu-token { font: 600 12px var(--fig-mono); }
+.cu-sign { fill: none; stroke: var(--fig-line); stroke-width: 1.75px; stroke-linecap: round; stroke-linejoin: round; }
+.cu-sign[data-tone='now'] { stroke: var(--fig-accent); }
+.cu-channel { fill: none; stroke: var(--fig-quiet); stroke-width: 3px; stroke-linecap: round; }
+.cu-channel.is-on { stroke: var(--fig-ink); stroke-width: 4px; }
+.cu-channel[data-tone='now'] { stroke: var(--fig-accent); }
+.cu-ring { fill: var(--fig-paper); stroke: var(--fig-line); stroke-width: 1.5px; }
+.nt text.cu-state { font: 600 11px var(--fig-mono); fill: var(--text-2); }
+
+/* wires; a bit is dark for 1 and pale for 0, and its digit stands beside it */
+.cu-wire { fill: none; stroke: var(--fig-quiet); stroke-width: 1.6px; stroke-linejoin: round; stroke-linecap: round; }
+.cu-wire.cu-bus { stroke-width: 4px; stroke: color-mix(in oklab, var(--fig-quiet) 70%, var(--fig-paper)); }
+.cu-head { fill: var(--fig-quiet); stroke: none; }
+.cu-wire.cu-bit-1 { stroke: var(--fig-ink); stroke-width: 3px; }
+.cu-wire.cu-bit-0 { stroke: var(--fig-quiet); stroke-width: 1.4px; }
+.cu-wire.cu-bit-x { stroke: var(--fig-faint); stroke-dasharray: 4 4; }
+.cu-head.cu-bit-1 { fill: var(--fig-ink); }
+.cu-wire[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 3px; }
+.cu-wire.cu-bus[data-tone='now'] { stroke-width: 5px; }
+.cu-head[data-tone='now'] { fill: var(--fig-accent); }
+.cu-wire[data-tone='seen'] { stroke: var(--fig-line); }
+.cu-head[data-tone='seen'] { fill: var(--fig-line); }
+.cu-wire[data-tone='done'] { stroke: var(--fig-ink); stroke-width: 2.75px; }
+.cu-head[data-tone='done'] { fill: var(--fig-ink); }
+.cu-wire[data-tone='bad'] { stroke: var(--err); stroke-width: 3px; }
+.cu-head[data-tone='bad'] { fill: var(--err); }
+.cu-wire[data-tone='gone'] { stroke: var(--fig-faint); }
+.cu-head[data-tone='gone'] { fill: var(--fig-faint); }
+.cu-dot { fill: var(--fig-quiet); }
+.cu-dot.cu-bit-1 { fill: var(--fig-ink); }
+.nt text.cu-digit { font: 700 12px var(--fig-mono); paint-order: stroke; stroke: var(--fig-paper); stroke-width: 5px; stroke-linejoin: round; fill: var(--fig-ink); }
+.nt text.cu-digit.cu-bit-0 { fill: var(--text-2); }
+.nt text.cu-digit[data-tone='now'] { fill: var(--fig-accent); }
+.cu-switch, .cu-lamp { fill: var(--fig-paper); stroke: var(--fig-line); stroke-width: 1.75px; }
+:is(.cu-switch, .cu-lamp).cu-bit-1 { fill: var(--fig-ink); stroke: var(--fig-ink); }
+:is(.cu-switch, .cu-lamp)[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 3px; }
+:is(.cu-switch, .cu-lamp)[data-tone='bad'] { stroke: var(--err); stroke-width: 3px; }
+.nt text.cu-digit-in { font: 700 13px var(--fig-mono); }
+.nt text.cu-digit-in.cu-bit-1 { fill: var(--fig-paper); }
+
+/* memory */
+.cu-cell { fill: var(--cu-memory); stroke: transparent; }
+.cu-cell[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.5px; }
+.cu-cell[data-tone='seen'] { stroke: var(--cu-memory-edge); stroke-width: 1.5px; }
+.cu-cell[data-tone='done'] { stroke: var(--fig-ink); stroke-width: 2px; }
+.cu-cell[data-tone='bad'] { stroke: var(--err); stroke-width: 2.5px; }
+.cu-cell[data-tone='gone'] { fill: none; stroke: var(--fig-faint); stroke-dasharray: 3 3; }
+.cu-pointer { fill: none; stroke: var(--fig-line); stroke-width: 1.75px; stroke-linecap: round; stroke-linejoin: round; }
+.nt text.cu-pointer-t { font: 600 12px var(--fig-mono); }
+.cu-pointer[data-tone='now'] { stroke: var(--fig-accent); }
+.nt text.cu-pointer-t[data-tone='now'] { fill: var(--fig-accent); }
+
+/* signals */
+.cu-wave { fill: none; stroke: var(--fig-line); stroke-width: 2px; stroke-linejoin: round; }
+.cu-wave-bus { fill: var(--fig-wash); stroke-width: 1.5px; }
+.cu-wave[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.5px; }
+.cu-wave[data-tone='bad'] { stroke: var(--err); }
+.cu-wave[data-tone='gone'] { stroke: var(--fig-faint); }
+
+/* the space-time diagram */
+.cu-now { fill: var(--fig-wash); }
+.cu-stage { fill: var(--fig-wash); stroke: var(--fig-quiet); stroke-width: 1px; }
+.cu-stage[data-layer] { fill: var(--f); stroke: var(--e); }
+.cu-stage[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.5px; }
+.cu-stage[data-tone='bad'] { fill: none; stroke: var(--err); stroke-width: 1.75px; stroke-dasharray: 3 3; }
+.cu-stage[data-tone='gone'] { fill: none; stroke: var(--fig-faint); stroke-dasharray: 3 3; }
+.nt text.cu-stage-t { font: 600 11px var(--fig-mono); }
+.nt text.cu-stage-t[data-tone='bad'] { fill: var(--err); }
+.nt text.cu-stage-t[data-tone='gone'] { fill: var(--text-2); }
+.nt text.cu-row-n { font: 600 11.5px var(--fig-mono); fill: var(--text-2); }
+.nt text.cu-row-n[data-tone='now'] { fill: var(--fig-accent); }
+.cu-forward { fill: none; stroke: var(--fig-accent); stroke-width: 2.25px; }
+.cu-forward[data-tone='bad'] { stroke: var(--err); }

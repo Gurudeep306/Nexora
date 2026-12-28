@@ -1,0 +1,44 @@
+{
+ "kind": "computer",
+ "view": "cpu/cycle",
+ "title": "One instruction, move by move",
+ "hint": "Choose another instruction, or change the program.",
+ "wide": true,
+ "data": {
+  "programs": [
+   {
+    "name": "Add two numbers",
+    "lines": [
+     "LOAD R1, 5",
+     "LOAD R2, 6",
+     "ADD R3, R1, R2",
+     "STORE R3, 7",
+     "HALT",
+     "30",
+     "12",
+     "0"
+    ]
+   },
+   {
+    "name": "Count down",
+    "lines": [
+     "LI R1, 3",
+     "loop: OUT R1",
+     "ADDI R1, R1, -1",
+     "BNE R1, R0, loop",
+     "HALT"
+    ]
+   },
+   {
+    "name": "Double a number",
+    "lines": [
+     "LOAD R1, x",
+     "ADD R1, R1, R1",
+     "OUT R1",
+     "HALT",
+     "x: 21"
+    ]
+   }
+  ]
+ }
+}

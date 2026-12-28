@@ -20,6 +20,7 @@ import type { Panel } from './picture.ts'
 import './network.css'
 
 type Point = Extract<Item, { k: 'point' }>
+type Tap = Extract<Item, { k: 'tap' }>
 type Tex = Extract<Item, { k: 'tex' }>
 
 const at = (p: Pose, turn?: number) => `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})${turn ? ` rotate(${turn})` : ''}`
@@ -62,6 +63,13 @@ export function NetStage({ panels, stage }: { panels: Panel[][]; stage: FigureSt
         if (el && it) write(el, it, p)
       }
     }
+    const tone = (it: Item, t: string | undefined) => {
+      const el = nodes.current.get(it.id)
+      if (t) el?.setAttribute('data-tone', t)
+      else el?.removeAttribute('data-tone')
+    }
+    // A step that was left before its packet landed still wears older tones, and React does not know.
+    items.forEach((it) => it.k !== 'window' && it.k !== 'tap' && tone(it, it.tone))
     if (!move || over === move) {
       put(still(lay.steps[step]))
       if (!move) now.current.stage.onSettled()
@@ -70,11 +78,6 @@ export function NetStage({ panels, stage }: { panels: Panel[][]; stage: FigureSt
     // What a packet brings about waits for the packet: the new tones come when it lands.
     const old = new Map(lay.steps[Math.max(0, step - 1)].map((it) => [it.id, it.tone]))
     const late = move.land ? items.filter((it) => !it.route && !it.id.includes('.p.') && old.has(it.id) && old.get(it.id) !== it.tone) : []
-    const tone = (it: Item, t: string | undefined) => {
-      const el = nodes.current.get(it.id)
-      if (t) el?.setAttribute('data-tone', t)
-      else el?.removeAttribute('data-tone')
-    }
     late.forEach((it) => tone(it, old.get(it.id)))
     let landed = !late.length
     let ms = 0
@@ -99,10 +102,7 @@ export function NetStage({ panels, stage }: { panels: Panel[][]; stage: FigureSt
       now.current.stage.onSettled()
     }
     raf = requestAnimationFrame(tick)
-    return () => {
-      cancelAnimationFrame(raf)
-      late.forEach((it) => tone(it, it.tone))
-    }
+    return () => cancelAnimationFrame(raf)
   }, [lay, step, move, over]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const keep = (id: string) => (el: SVGElement | HTMLElement | null) => {
@@ -111,7 +111,7 @@ export function NetStage({ panels, stage }: { panels: Panel[][]; stage: FigureSt
   }
   const k = lay && width ? Math.min(1, width / lay.w) : 1
   // A picture with a handle to pull is a group: inside an image nothing could be reached.
-  const handles = useMemo(() => lay?.steps.some((its) => its.some((it) => it.k === 'point' && it.drag)), [lay])
+  const handles = useMemo(() => lay?.steps.some((its) => its.some((it) => (it.k === 'point' && it.drag) || it.k === 'tap')), [lay])
   const tex = items.filter((it): it is Tex => it.k === 'tex')
   return (
     <div className="nt" ref={box}>
@@ -133,6 +133,7 @@ export function NetStage({ panels, stage }: { panels: Panel[][]; stage: FigureSt
               </defs>
               {items.map((it) => {
                 if (it.k === 'tex' || it.k === 'window') return null
+                if (it.k === 'tap') return <Tapped key={it.id} it={it} keep={keep(it.id)} go={stage.go} />
                 const shape = it.k === 'point' ? <Handle key={it.id} it={it} keep={keep(it.id)} /> : <Shape key={it.id} it={it} keep={keep(it.id)} />
                 return it.clip ? (
                   <g key={it.id} clipPath={`url(#${clipId(mine, it.clip)})`}>
@@ -184,7 +185,7 @@ function write(el: SVGElement | HTMLElement, it: Item, p: Pose) {
 
 type Keep = (el: SVGElement | HTMLElement | null) => void
 
-function Shape({ it, keep }: { it: Exclude<Item, Point | Tex | { k: 'window' }>; keep: Keep }) {
+function Shape({ it, keep }: { it: Exclude<Item, Point | Tap | Tex | { k: 'window' }>; keep: Keep }) {
   const look = { 'data-tone': it.tone, 'data-layer': it.layer, ref: keep as (el: SVGElement | null) => void }
   if (it.k === 'path') return <path className={it.cls} {...look} d={it.d} />
   if (it.k === 'rect') return <rect className={it.cls} {...look} width={it.w} height={it.h} rx={it.r} />
@@ -225,6 +226,24 @@ function Handle({ it, keep }: { it: Point; keep: Keep }) {
       <circle className="nt-grab" r={22} />
       <circle className="nt-point" r={7.5} />
     </g>
+  )
+}
+
+/** A place in the drawing that is a button: a switch to flip, a part to read about. */
+function Tapped({ it, keep, go }: { it: Tap; keep: Keep; go: (step: number) => void }) {
+  const set = useContext(SetInput)
+  const press = () => (it.set ? set.put(it.set.key, it.set.value) : it.step !== undefined && go(it.step))
+  return (
+    <rect
+      className="nt-tap" width={it.w} height={it.h} rx={6} ref={keep as (el: SVGRectElement | null) => void} role="button" tabIndex={0} aria-label={it.label} aria-pressed={it.pressed}
+      onClick={press}
+      onKeyDown={(e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return
+        e.preventDefault()
+        e.stopPropagation()
+        press()
+      }}
+    />
   )
 }
 
