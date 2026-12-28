@@ -152,41 +152,41 @@ export default function ZoomExplorer() {
   }
 
   return (
-    <section className="zm" ref={root} aria-label="From a laptop to one transistor">
-      <header className="zm-head">
-        <h4 className="zm-title" id={id}>{now.title}</h4>
-        <p className="zm-size">
+    <section className="lz" ref={root} aria-label="From a laptop to one transistor">
+      <header className="lz-head">
+        <p className="lz-title" id={id}>{now.title}</p>
+        <p className="lz-size">
           <strong>{length(now.size)}</strong> <span>{now.about}{stop > 0 && smaller(stop - 1) >= 2 ? `, ${Math.round(smaller(stop - 1))} times narrower than the stop before` : ''}</span>
         </p>
       </header>
 
-        <div className="zm-stage" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => (drag.current = null)}>
-          <canvas ref={canvas} className="zm-canvas" role="img" aria-label={`${now.title}. ${now.says}`} />
+        <div className="lz-stage" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={() => (drag.current = null)}>
+          <canvas ref={canvas} className="lz-canvas" role="img" aria-label={`${now.title}. ${now.says}`} />
           {names.map((s) => (
-            <span key={s.id} className="zm-name" data-door={s.id === now.door || undefined} data-on={s.id === picked || undefined} data-role={now.parts.find((p) => p.id === s.id)!.role} style={{ transform: `translate(${s.x}px, ${s.y}px) translate(-50%, -50%)` }} aria-hidden="true">
+            <span key={s.id} className="lz-name" data-door={s.id === now.door || undefined} data-on={s.id === picked || undefined} data-role={now.parts.find((p) => p.id === s.id)!.role} style={{ transform: `translate(${s.x}px, ${s.y}px) translate(-50%, -50%)` }} aria-hidden="true">
               {name(s.id)}
             </span>
           ))}
         </div>
 
-      <div className="zm-bar">
+      <div className="lz-bar">
         <button type="button" className="fig-btn" aria-label={tour ? 'Pause the tour' : 'Play the tour'} onClick={() => { setTouched(true); if (!tour && stop === STOPS.length - 1) go(0); setTour(!tour) }}>
           {tour ? <Pause size={18} strokeWidth={1.5} /> : <Play size={18} strokeWidth={1.5} />}
         </button>
-        <button type="button" className="zm-btn" disabled={stop === 0} onClick={() => { own(); go(stop - 1) }}><ArrowLeft size={16} strokeWidth={1.75} aria-hidden="true" />Out</button>
-        <button type="button" className="zm-btn" data-main="" disabled={stop === STOPS.length - 1} onClick={() => { own(); go(stop + 1) }}>
-          {stop < STOPS.length - 1 ? <span>Go inside<span className="zm-door">: {now.parts.find((p) => p.id === now.door)!.name}</span></span> : 'This is the end'}<ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+        <button type="button" className="lz-btn" disabled={stop === 0} onClick={() => { own(); go(stop - 1) }}><ArrowLeft size={16} strokeWidth={1.75} aria-hidden="true" />Out</button>
+        <button type="button" className="lz-btn" data-main="" disabled={stop === STOPS.length - 1} onClick={() => { own(); go(stop + 1) }}>
+          {stop < STOPS.length - 1 ? <span>Go inside<span className="lz-door">: {now.parts.find((p) => p.id === now.door)!.name}</span></span> : 'This is the end'}<ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
         </button>
         {apart && (
-          <label className="zm-apart">
+          <label className="lz-apart">
             Open it
             <input type="range" min={0} max={1} step={0.01} value={open} onChange={(e) => { own(); setOpen(Number(e.target.value)) }} />
           </label>
         )}
-        {stop < TURNABLE && <button type="button" className="fig-btn zm-turn" aria-label="Back to the first view" onClick={() => { own(); scene.current?.straight() }}><RotateCcw size={18} strokeWidth={1.5} /></button>}
+        {stop < TURNABLE && <button type="button" className="fig-btn lz-turn" aria-label="Back to the first view" onClick={() => { own(); scene.current?.straight() }}><RotateCcw size={18} strokeWidth={1.5} /></button>}
       </div>
 
-      <ol className="zm-stops" aria-label="Stops" ref={bar}>
+      <ol className="lz-stops" aria-label="Stops" ref={bar}>
         {STOPS.map((s, i) => (
           <li key={s.id}>
             <button type="button" aria-current={i === stop ? 'step' : undefined} data-past={i < stop || undefined} onClick={() => { own(); go(i) }}>
@@ -197,7 +197,7 @@ export default function ZoomExplorer() {
       </ol>
 
       {stop >= 5 && (
-        <div className="zm-sum">
+        <div className="lz-sum">
           {now.id === 'adder' && (
             <>
               {(['x', 'y'] as const).map((k, i) => (
@@ -210,17 +210,17 @@ export default function ZoomExplorer() {
             </>
           )}
           {flips.map((k) => (
-            <button key={k} type="button" className="zm-bit" aria-pressed={bits[k] === 1} onClick={() => tap(now.id === 'transistor' ? 'gate' : k)}>
+            <button key={k} type="button" className="lz-bit" aria-pressed={bits[k] === 1} onClick={() => tap(now.id === 'transistor' ? 'gate' : k)}>
               {k === 'c' ? 'Carry in' : k} = <b>{bits[k]}</b>
             </button>
           ))}
-          {flips.length > 0 && <span className="zm-from">from {sum.x} + {sum.y}, the place worth 16</span>}
+          {flips.length > 0 && <span className="lz-from">from {sum.x} + {sum.y}, the place worth 16</span>}
         </div>
       )}
 
-      <p className="zm-says" aria-live="polite">{part ? <><b>{name(part.id)}.</b> {part.says}</> : now.says}</p>
+      <p className="lz-says" aria-live="polite">{part ? <><b>{name(part.id)}.</b> {part.says}</> : now.says}</p>
 
-      <ul className="zm-key" aria-label="Colours">
+      <ul className="lz-key" aria-label="Colours">
         {state ? (
           <>
             <li><i data-role="on" />{now.id === 'gate' || now.id === 'transistor' ? '1, or closed' : '1'}</li>
@@ -231,7 +231,7 @@ export default function ZoomExplorer() {
         )}
       </ul>
 
-      <details className="zm-parts">
+      <details className="lz-parts">
         <summary>All parts of this stop</summary>
         <ul>
           {now.parts.filter((p) => !p.quiet).map((p) => (

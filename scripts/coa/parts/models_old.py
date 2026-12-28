@@ -5,7 +5,7 @@
 import os
 import sys
 sys.path.insert(0, os.path.dirname(__file__))
-from PIL import Image
+from PIL import Image, ImageDraw
 import plates
 from plates import *
 
@@ -344,7 +344,16 @@ def tube_panel(folder):
             box('cut', x, y, 0.42, 0.44, 0.06, 0.05, black, 0).rotation_euler = (0, 0, 0.6 * x + y)
     studio(1.1, front=500)
     flat_camera((0, 0, 0), 16.0, 90)
-    save(out(f'{folder}/tube-panel', (1100, 1100), 64, True), f'{folder}/tube-panel')
+    im = out(f'{folder}/tube-panel', (1100, 1100), 64, True)
+    save(glass_out(im), f'{folder}/tube-panel')
+
+
+def glass_out(im):
+    """Clears the glass inside the rim, with a soft edge."""
+    big = Image.new('L', (im.width * 2, im.height * 2), 255)
+    ImageDraw.Draw(big).rounded_rectangle((258, 258, 1938, 1938), 172, fill=0)
+    im.putalpha(big.resize(im.size, Image.LANCZOS))
+    return im
 
 
 if __name__ == '__main__':
