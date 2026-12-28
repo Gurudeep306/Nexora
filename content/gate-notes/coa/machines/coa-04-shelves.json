@@ -10,6 +10,77 @@
     "why": "The librarian has the book in the hand and gives it to you with the slip. You do not walk at all.",
     "panels": [
      {
+      "id": "things",
+      "kind": "board",
+      "wide": {
+       "cols": 62,
+       "rows": 11.6,
+       "plain": true,
+       "wires": [],
+       "parts": [
+        {
+         "id": "slip",
+         "shape": "photo",
+         "photo": "notepad",
+         "name": "Your slip",
+         "at": [
+          16.5,
+          0,
+          12,
+          9.0
+         ]
+        },
+        {
+         "id": "shelves",
+         "shape": "photo",
+         "photo": "books",
+         "name": "The shelves",
+         "at": [
+          33.5,
+          0,
+          12,
+          9.0
+         ]
+        }
+       ]
+      },
+      "narrow": {
+       "cols": 23.6,
+       "rows": 8.3,
+       "plain": true,
+       "wires": [],
+       "parts": [
+        {
+         "id": "slip",
+         "shape": "photo",
+         "photo": "notepad",
+         "name": "Your slip",
+         "at": [
+          4.0,
+          0,
+          7.6,
+          5.699999999999999
+         ]
+        },
+        {
+         "id": "shelves",
+         "shape": "photo",
+         "photo": "books",
+         "name": "The shelves",
+         "at": [
+          12.0,
+          0,
+          7.6,
+          5.699999999999999
+         ]
+        }
+       ]
+      },
+      "tones": {
+       "slip": "now"
+      }
+     },
+     {
       "id": "s",
       "kind": "memory",
       "cells": [
@@ -52,6 +123,77 @@
     "title": "“Shelf 500”",
     "why": "The slip carries the number of a shelf. You walk there once and take what stands on it.",
     "panels": [
+     {
+      "id": "things",
+      "kind": "board",
+      "wide": {
+       "cols": 62,
+       "rows": 11.6,
+       "plain": true,
+       "wires": [],
+       "parts": [
+        {
+         "id": "slip",
+         "shape": "photo",
+         "photo": "notepad",
+         "name": "Your slip",
+         "at": [
+          16.5,
+          0,
+          12,
+          9.0
+         ]
+        },
+        {
+         "id": "shelves",
+         "shape": "photo",
+         "photo": "books",
+         "name": "The shelves",
+         "at": [
+          33.5,
+          0,
+          12,
+          9.0
+         ]
+        }
+       ]
+      },
+      "narrow": {
+       "cols": 23.6,
+       "rows": 8.3,
+       "plain": true,
+       "wires": [],
+       "parts": [
+        {
+         "id": "slip",
+         "shape": "photo",
+         "photo": "notepad",
+         "name": "Your slip",
+         "at": [
+          4.0,
+          0,
+          7.6,
+          5.699999999999999
+         ]
+        },
+        {
+         "id": "shelves",
+         "shape": "photo",
+         "photo": "books",
+         "name": "The shelves",
+         "at": [
+          12.0,
+          0,
+          7.6,
+          5.699999999999999
+         ]
+        }
+       ]
+      },
+      "tones": {
+       "shelves": "now"
+      }
+     },
      {
       "id": "s",
       "kind": "memory",
@@ -97,6 +239,77 @@
     "why": "On 500 there is no book, only a note with another number. You walk on to 503. The note can be changed every day; your slip stays the same.",
     "panels": [
      {
+      "id": "things",
+      "kind": "board",
+      "wide": {
+       "cols": 62,
+       "rows": 11.6,
+       "plain": true,
+       "wires": [],
+       "parts": [
+        {
+         "id": "slip",
+         "shape": "photo",
+         "photo": "notepad",
+         "name": "Your slip",
+         "at": [
+          16.5,
+          0,
+          12,
+          9.0
+         ]
+        },
+        {
+         "id": "shelves",
+         "shape": "photo",
+         "photo": "books",
+         "name": "The shelves",
+         "at": [
+          33.5,
+          0,
+          12,
+          9.0
+         ]
+        }
+       ]
+      },
+      "narrow": {
+       "cols": 23.6,
+       "rows": 8.3,
+       "plain": true,
+       "wires": [],
+       "parts": [
+        {
+         "id": "slip",
+         "shape": "photo",
+         "photo": "notepad",
+         "name": "Your slip",
+         "at": [
+          4.0,
+          0,
+          7.6,
+          5.699999999999999
+         ]
+        },
+        {
+         "id": "shelves",
+         "shape": "photo",
+         "photo": "books",
+         "name": "The shelves",
+         "at": [
+          12.0,
+          0,
+          7.6,
+          5.699999999999999
+         ]
+        }
+       ]
+      },
+      "tones": {
+       "shelves": "now"
+      }
+     },
+     {
       "id": "s",
       "kind": "memory",
       "cells": [
@@ -141,6 +354,77 @@
     "title": "“Ask Ravi, he knows the shelf”",
     "why": "Ravi stands beside you and remembers a shelf number, 501 today. You ask him first, which costs no walk, and then go once.",
     "panels": [
+     {
+      "id": "things",
+      "kind": "board",
+      "wide": {
+       "cols": 62,
+       "rows": 11.6,
+       "plain": true,
+       "wires": [],
+       "parts": [
+        {
+         "id": "slip",
+         "shape": "photo",
+         "photo": "notepad",
+         "name": "Your slip",
+         "at": [
+          16.5,
+          0,
+          12,
+          9.0
+         ]
+        },
+        {
+         "id": "shelves",
+         "shape": "photo",
+         "photo": "books",
+         "name": "The shelves",
+         "at": [
+          33.5,
+          0,
+          12,
+          9.0
+         ]
+        }
+       ]
+      },
+      "narrow": {
+       "cols": 23.6,
+       "rows": 8.3,
+       "plain": true,
+       "wires": [],
+       "parts": [
+        {
+         "id": "slip",
+         "shape": "photo",
+         "photo": "notepad",
+         "name": "Your slip",
+         "at": [
+          4.0,
+          0,
+          7.6,
+          5.699999999999999
+         ]
+        },
+        {
+         "id": "shelves",
+         "shape": "photo",
+         "photo": "books",
+         "name": "The shelves",
+         "at": [
+          12.0,
+          0,
+          7.6,
+          5.699999999999999
+         ]
+        }
+       ]
+      },
+      "tones": {
+       "shelves": "now"
+      }
+     },
      {
       "id": "s",
       "kind": "memory",
@@ -190,6 +474,77 @@
     "title": "“Two shelves after Ravi’s”",
     "why": "Ravi knows where the row begins, the slip says how far to go on. 500 and 2 are added in your head. That is no walk either.",
     "panels": [
+     {
+      "id": "things",
+      "kind": "board",
+      "wide": {
+       "cols": 62,
+       "rows": 11.6,
+       "plain": true,
+       "wires": [],
+       "parts": [
+        {
+         "id": "slip",
+         "shape": "photo",
+         "photo": "notepad",
+         "name": "Your slip",
+         "at": [
+          16.5,
+          0,
+          12,
+          9.0
+         ]
+        },
+        {
+         "id": "shelves",
+         "shape": "photo",
+         "photo": "books",
+         "name": "The shelves",
+         "at": [
+          33.5,
+          0,
+          12,
+          9.0
+         ]
+        }
+       ]
+      },
+      "narrow": {
+       "cols": 23.6,
+       "rows": 8.3,
+       "plain": true,
+       "wires": [],
+       "parts": [
+        {
+         "id": "slip",
+         "shape": "photo",
+         "photo": "notepad",
+         "name": "Your slip",
+         "at": [
+          4.0,
+          0,
+          7.6,
+          5.699999999999999
+         ]
+        },
+        {
+         "id": "shelves",
+         "shape": "photo",
+         "photo": "books",
+         "name": "The shelves",
+         "at": [
+          12.0,
+          0,
+          7.6,
+          5.699999999999999
+         ]
+        }
+       ]
+      },
+      "tones": {
+       "shelves": "now"
+      }
+     },
      {
       "id": "s",
       "kind": "memory",

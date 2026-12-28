@@ -50,6 +50,15 @@ def boxes(id, *rows, title=None, now=None, seen=(), at=None, pointer=None, besid
     return p
 
 
+def things(*parts, now=None):
+    """Up to three real things side by side, each as (id, picture, name). The one that the step is about is marked."""
+    def drawing(cols, w, gap):
+        left = (cols - len(parts) * w - (len(parts) - 1) * gap) / 2
+        return {"cols": cols, "rows": round(w * 0.75 + 2.6, 2), "plain": True, "wires": [],
+                "parts": [{"id": i, "shape": "photo", "photo": photo, "name": n, "at": [round(left + k * (w + gap), 2), 0, w, w * 0.75]} for k, (i, photo, n) in enumerate(parts)]}
+    return {"id": "things", "kind": "board", "wide": drawing(62, 12, 5), "narrow": drawing(23.6, 7.6, 0.4), "tones": {now: "now"} if now else {}}
+
+
 def story(name, title, hint, *steps):
     fig(name, "story/panels", title, {"steps": [{"title": t, "why": w, "panels": p, **({"result": r[0]} if r else {})} for t, w, p, *r in steps]}, hint)
 
@@ -57,12 +66,13 @@ def story(name, title, hint, *steps):
 # ================================================================ 1 what a processor promises
 MENU = [("1", "tea"), ("2", "dosa"), ("3", "idli"), ("4", "coffee")]
 OTHER = [("1", "coffee"), ("2", "vada"), ("3", "poori"), ("4", "tea")]
+CANTEEN = lambda now: things(("you", "tray", "You"), ("list", "counter-2", "The counter"), ("cook", "pot", "The kitchen"), now=now)  # noqa: E731
 KITCHEN = lambda how, time: {"id": "k", "kind": "table", "cols": ["Behind the counter", ""], "rows": [{"id": "h", "cells": ["the kitchen", how]}, {"id": "t", "cells": ["time for a dosa", time]}], "beside": True}  # noqa: E731
 story("menu", "Order number 2", "The numbers are the promise. The kitchen is not.",
-      ("The canteen has a list with numbers", "You have a note in your pocket: “2, 4”. At the counter you say “two” and get a dosa. You have never seen the kitchen.", [boxes("m", *MENU, title="The list on the wall", now="2"), KITCHEN("one cook, one stove", "6 minutes")]),
-      ("The kitchen is rebuilt", "Three cooks now, and a bigger stove. The list on the wall is the same. Your old note still works, and the dosa comes sooner.", [boxes("m", *MENU, title="The list on the wall", now="2"), KITCHEN("three cooks, big stove", "2 minutes")], "The same note, only faster"),
-      ("Another canteen has another list", "The same note “2, 4” brings you a vada and a tea here. Nothing is broken: the numbers simply mean something else.", [boxes("m", *OTHER, title="The list on the wall", now="2"), KITCHEN("three cooks, big stove", "2 minutes")], "The note no longer fits"),
-      ("So there are two kinds of change", "Change the kitchen, and nobody outside has to know. Change the list, and every note in every pocket is wrong. A program is such a note.", [boxes("m", *MENU, title="The list: a promise", seen=("1", "2", "3", "4")), KITCHEN("may change any day", "may change")]))
+      ("The canteen has a list with numbers", "You have a note in your pocket: “2, 4”. At the counter you say “two” and get a dosa. You have never seen the kitchen.", [CANTEEN("list"), boxes("m", *MENU, title="The list on the wall", now="2"), KITCHEN("one cook, one stove", "6 minutes")]),
+      ("The kitchen is rebuilt", "Three cooks now, and a bigger stove. The list on the wall is the same. Your old note still works, and the dosa comes sooner.", [CANTEEN("cook"), boxes("m", *MENU, title="The list on the wall", now="2"), KITCHEN("three cooks, big stove", "2 minutes")], "The same note, only faster"),
+      ("Another canteen has another list", "The same note “2, 4” brings you a vada and a tea here. Nothing is broken: the numbers simply mean something else.", [CANTEEN("list"), boxes("m", *OTHER, title="The list on the wall", now="2"), KITCHEN("three cooks, big stove", "2 minutes")], "The note no longer fits"),
+      ("So there are two kinds of change", "Change the kitchen, and nobody outside has to know. Change the list, and every note in every pocket is wrong. A program is such a note.", [CANTEEN("cook"), boxes("m", *MENU, title="The list: a promise", seen=("1", "2", "3", "4")), KITCHEN("may change any day", "may change")]))
 PROGRAM = ["LI R6, 5", "LI R2, 7", "SLT R3, R6, R2", "ADD R1, R6, R2", "STORE R1, 7", "HALT"]
 CHANGES = {
     "cache": {"name": "a bigger cache", "of": "cache", "was": "32 KB", "now": "256 KB", "built": {"trip": 3}},
@@ -131,11 +141,12 @@ fig("ex-two", "formats/statement", "The first operand is lost", {"tries": ["Z = 
 PHONES = lambda rows: {"id": "t", "kind": "table", "cols": ["Number", "who", "how many"], "rows": rows}  # noqa: E731
 R1 = {"id": "a", "cells": ["1 to 7", "offices", "7"]}
 R2 = {"id": "b", "cells": ["80 to 99", "rooms", "20"]}
+HOUSE = things(("office", "office", "An office"), ("phone", "phone", "A telephone"), ("room", "door", "A room"))
 story("phones", "House telephones with short and long numbers", "A short number that is given away can never begin a longer one.",
-      ("One digit for the offices", "A hostel has ten one-digit numbers. The seven offices are called most, so they get 1 to 7. The number 0 is the way out of the house.", [PHONES([{**R1, "tone": "now"}])], "8 and 9 are still free"),
-      ("20 rooms, but only two numbers are left", "8 and 9 are not enough for 20 rooms. Two digits for everybody would do it, but then each call to an office takes a digit more.", [PHONES([R1, {"id": "b", "cells": ["?", "rooms", "20"], "tone": "bad"}])]),
-      ("8 and 9 open", "After an 8 the telephone waits for one more digit: 80, 81, … 89. The same with 9. Each free number became ten longer ones.", [PHONES([R1, {**R2, "tone": "now"}])], "2 × 10 = 20 numbers"),
-      ("Why 70 to 79 cannot be used", "7 is an office. It rings as soon as the 7 is dialled, and the telephone never waits for a second digit. A number that is taken stays closed.", [PHONES([R1, R2, {"id": "c", "cells": ["70 to 79", "nobody", "0"], "tone": "bad"}])], "Taken numbers do not open"))
+      ("One digit for the offices", "A hostel has ten one-digit numbers. The seven offices are called most, so they get 1 to 7. The number 0 is the way out of the house.", [HOUSE, PHONES([{**R1, "tone": "now"}])], "8 and 9 are still free"),
+      ("20 rooms, but only two numbers are left", "8 and 9 are not enough for 20 rooms. Two digits for everybody would do it, but then each call to an office takes a digit more.", [HOUSE, PHONES([R1, {"id": "b", "cells": ["?", "rooms", "20"], "tone": "bad"}])]),
+      ("8 and 9 open", "After an 8 the telephone waits for one more digit: 80, 81, … 89. The same with 9. Each free number became ten longer ones.", [HOUSE, PHONES([R1, {**R2, "tone": "now"}])], "2 × 10 = 20 numbers"),
+      ("Why 70 to 79 cannot be used", "7 is an office. It rings as soon as the 7 is dialled, and the telephone never waits for a second digit. A number that is taken stays closed.", [HOUSE, PHONES([R1, R2, {"id": "c", "cells": ["70 to 79", "nobody", "0"], "tone": "bad"}])], "Taken numbers do not open"))
 
 
 def kind(name, *fields, used=None, lo=0, hi=None):
@@ -155,12 +166,13 @@ fig("ex-compared-small", "formats/compared", "Few big ones, many small ones", {"
 fig("ex-compared-even", "formats/compared", "All kinds take the same room", {"kinds": [kind("3 registers", ("r", 5), ("r", 5), ("r", 5), used=40, lo=1, hi=64), kind("reg + 10 bits", ("r", 5), ("n", 10), used=24, lo=1, hi=64)]})
 # ================================================================ 4 where is the operand?
 SHELVES = [("500", "note: go to 503"), ("501", "a map"), ("502", "a novel"), ("503", "an atlas")]
+LIBRARY = lambda now: things(("slip", "notepad", "Your slip"), ("shelves", "books", "The shelves"), now=now)  # noqa: E731
 story("shelves", "Five ways to say where the book is", "The same number 500 means something else each time.",
-      ("“Here, take this one”", "The librarian has the book in the hand and gives it to you with the slip. You do not walk at all.", [boxes("s", *SHELVES, title="The shelves"), boxes("w", ("slip", "the book itself"), title="What the slip says", now="slip", beside=True)], "No walk"),
-      ("“Shelf 500”", "The slip carries the number of a shelf. You walk there once and take what stands on it.", [boxes("s", *SHELVES, title="The shelves", now="500"), boxes("w", ("slip", "shelf 500"), title="What the slip says", seen=("slip",), beside=True)], "One walk"),
-      ("“Look at the note on shelf 500”", "On 500 there is no book, only a note with another number. You walk on to 503. The note can be changed every day; your slip stays the same.", [boxes("s", *SHELVES, title="The shelves", now="503", seen=("500",)), boxes("w", ("slip", "note on shelf 500"), title="What the slip says", seen=("slip",), beside=True)], "Two walks"),
-      ("“Ask Ravi, he knows the shelf”", "Ravi stands beside you and remembers a shelf number, 501 today. You ask him first, which costs no walk, and then go once.", [boxes("s", *SHELVES, title="The shelves", now="501"), boxes("w", ("slip", "ask Ravi"), ("Ravi", "501"), title="What the slip says", seen=("slip", "Ravi"), beside=True)], "One walk"),
-      ("“Two shelves after Ravi’s”", "Ravi knows where the row begins, the slip says how far to go on. 500 and 2 are added in your head. That is no walk either.", [boxes("s", *SHELVES, title="The shelves", now="502"), boxes("w", ("slip", "2 after Ravi’s"), ("Ravi", "500"), title="What the slip says", seen=("slip", "Ravi"), beside=True)], "One walk"))
+      ("“Here, take this one”", "The librarian has the book in the hand and gives it to you with the slip. You do not walk at all.", [LIBRARY("slip"), boxes("s", *SHELVES, title="The shelves"), boxes("w", ("slip", "the book itself"), title="What the slip says", now="slip", beside=True)], "No walk"),
+      ("“Shelf 500”", "The slip carries the number of a shelf. You walk there once and take what stands on it.", [LIBRARY("shelves"), boxes("s", *SHELVES, title="The shelves", now="500"), boxes("w", ("slip", "shelf 500"), title="What the slip says", seen=("slip",), beside=True)], "One walk"),
+      ("“Look at the note on shelf 500”", "On 500 there is no book, only a note with another number. You walk on to 503. The note can be changed every day; your slip stays the same.", [LIBRARY("shelves"), boxes("s", *SHELVES, title="The shelves", now="503", seen=("500",)), boxes("w", ("slip", "note on shelf 500"), title="What the slip says", seen=("slip",), beside=True)], "Two walks"),
+      ("“Ask Ravi, he knows the shelf”", "Ravi stands beside you and remembers a shelf number, 501 today. You ask him first, which costs no walk, and then go once.", [LIBRARY("shelves"), boxes("s", *SHELVES, title="The shelves", now="501"), boxes("w", ("slip", "ask Ravi"), ("Ravi", "501"), title="What the slip says", seen=("slip", "Ravi"), beside=True)], "One walk"),
+      ("“Two shelves after Ravi’s”", "Ravi knows where the row begins, the slip says how far to go on. 500 and 2 are added in your head. That is no walk either.", [LIBRARY("shelves"), boxes("s", *SHELVES, title="The shelves", now="502"), boxes("w", ("slip", "2 after Ravi’s"), ("Ravi", "500"), title="What the slip says", seen=("slip", "Ravi"), beside=True)], "One walk"))
 
 
 def mode(name, text, mode, **o):
@@ -239,7 +251,8 @@ fig("ex-lay-int", "modes/layout", "An interrupt in the middle", {"code": [{"t": 
 
 # ================================================================ 7 the stack and calls
 def notes(*rows, now=None, say):
-    return [boxes("n", *rows, title="Notes, the newest on top", now=now), boxes("d", ("now", say), title="What you are doing", now="now", beside=True)]
+    at = "phone" if "phone" in say else "door" if "door" in say else "pot"
+    return [things(("pot", "pot", "The kitchen"), ("phone", "phone", "The phone"), ("door", "door", "The door"), now=at), boxes("n", *rows, title="Notes, the newest on top", now=now), boxes("d", ("now", say), title="What you are doing", now="now", beside=True)]
 
 
 story("doorbell", "Cooking, a phone call, the doorbell", "The last note written is the first one needed.",

@@ -3,6 +3,7 @@
 Each is about 6 to 8 units wide, whatever its real size, so that all come out equally large.
 """
 import math
+import random
 
 import bpy
 from kit import M, box, cyl, mat, poly, put, slab, text
@@ -134,6 +135,24 @@ def pot():
     for s in (-1, 1):
         x = 3.3 + s * 1.9
         tube([(x, 2.3, 2.3), (x + s * 0.55, 2.3, 2.32), (x + s * 0.55, 3.1, 2.32), (x, 3.1, 2.3)], 0.11, "black")
+
+
+def phone():
+    """A desk telephone: the handset lies at the left, the keys and a small display at the right."""
+    shell = mat("shell", color=(0.022, 0.024, 0.028), rough=0.36, coat=0.25, grain=0.05, scale=90)
+    slab(0, 0, 0, 7, 6, 0.75, shell, 0.55, 0.1)
+    slab(0.12, 0.12, 0.75, 6.76, 5.76, 0.12, shell, 0.5, 0.05)
+    for y in (0.35, 4.2):  # the two cradles
+        slab(0.35, y, 0.85, 1.75, 1.45, 0.1, "black", 0.5, 0.04)
+    box(0.72, 0.9, 1.22, 1.0, 4.2, 0.5, shell, 0.2, 6)
+    for y in (0.4, 4.25):
+        slab(0.4, y, 0.95, 1.65, 1.35, 0.72, shell, 0.55, 0.14)
+    slab(2.75, 4.35, 0.86, 3.7, 1.15, 0.06, "glass", 0.15, 0.02)
+    text("12:40", 4.6, 4.72, 0.925, 0.62, mat("glow", color=(0.35, 0.75, 0.65), rough=0.5, emit=0.8), "CENTER")
+    for i, k in enumerate("123456789*0#"):
+        x, y = 2.85 + i % 3 * 1.22, 3.25 - i // 3 * 0.9
+        slab(x, y, 0.85, 1.02, 0.68, 0.16, "grey", 0.16, 0.05)
+        text(k, x + 0.51, y + 0.19, 1.012, 0.42, "white", "CENTER")
 
 
 def door():
@@ -268,6 +287,26 @@ def shelves():
             carton(x, 0.25, z, w, 1.9, h)
 
 
+def books():
+    """A bookcase of oak with four shelves of cloth-bound books."""
+    r = random.Random(4)
+    oak = wood()
+    box(0, 1.9, 0, 6.6, 0.12, 7.6, oak, 0.02)
+    for x in (0, 6.4):
+        box(x, 0, 0, 0.2, 2, 7.6, oak, 0.03)
+    for i in range(5):
+        box(0.2, 0.02, 0.15 + i * 1.8, 6.2, 1.9, 0.16, oak, 0.03)
+    cloth = [(0.16, 0.03, 0.03), (0.03, 0.07, 0.13), (0.04, 0.1, 0.07), (0.32, 0.25, 0.16), (0.09, 0.09, 0.1), (0.24, 0.12, 0.04)]
+    for i in range(4):
+        x, end = 0.26, 6.3 - r.choice((0, 0.9, 1.6))
+        while x < end - 0.45:
+            w, h, c = r.uniform(0.2, 0.44), r.uniform(1.12, 1.5), r.randrange(len(cloth))
+            y, z = r.uniform(0.22, 0.36), 0.31 + i * 1.8
+            box(x, y, z, w, 1.3, h, mat(f"cloth-{c}", color=cloth[c], rough=0.75, grain=0.2, scale=120), 0.04)
+            box(x + 0.03, y - 0.006, z + h * 0.68, w - 0.06, 0.02, 0.09, "gold", 0)
+            x += w + 0.015
+
+
 SHOTS = {
     "counter-1": (lambda: counter("1"), dict(look=(3.5, 1.4, 2.2), span=9.4)),
     "counter-2": (lambda: counter("2"), dict(look=(3.5, 1.4, 2.2), span=9.4)),
@@ -275,6 +314,7 @@ SHOTS = {
     "tray": (tray, dict(look=(3.5, 2.3, 0.4), span=9)),
     "notepad": (notepad, dict(look=(2.3, 2.9, 0.2), span=9.4, up=52)),
     "pot": (pot, dict(look=(3.3, 2.4, 1.3), span=10.6)),
+    "phone": (phone, dict(look=(3.5, 2.9, 0.6), span=10.6, up=44)),
     "door": (door, dict(look=(3.1, 0.2, 3.5), span=12.4, up=14, turn=-24)),
     "blackboard": (blackboard, dict(look=(4, 0.4, 3.1), span=11, up=14, turn=-22)),
     "desk-asha": (lambda: desk("Asha"), dict(look=(3.2, 2.6, 2.3), span=11, up=30)),
@@ -283,5 +323,6 @@ SHOTS = {
     "office": (office, dict(look=(3.8, 1.8, 2.9), span=11, up=26)),
     "truck": (truck, dict(look=(4.5, 1.6, 2.5), span=12.4, up=20, turn=-26)),
     "handtruck": (handtruck, dict(look=(2.4, 2.3, 3.2), span=11.6, up=22, turn=-30)),
+    "books": (books, dict(look=(3.3, 1, 3.7), span=12.4, up=14, turn=-24)),
     "shelves": (shelves, dict(look=(3.6, 1.2, 3.5), span=12.4, up=18, turn=-26)),
 }
