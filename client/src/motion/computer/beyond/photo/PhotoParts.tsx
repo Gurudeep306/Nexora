@@ -6,7 +6,7 @@ import { useState } from 'react'
 import { PHOTOS, type Photo } from './photos.ts'
 import './photo.css'
 
-function PhotoParts({ photo }: { photo: Photo }) {
+export function PhotoParts({ photo }: { photo: Photo }) {
   const [picked, setPicked] = useState<number | null>(null)
   const p = picked === null ? null : photo.parts[picked]
   return (

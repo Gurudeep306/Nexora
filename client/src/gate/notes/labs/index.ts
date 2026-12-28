@@ -38,6 +38,12 @@ export const LABS = {
   'shape-grid': lazy(() => import('@/motion/computer/beyond/gpu/ShapeLab')),
   'who-computes': lazy(() => import('@/motion/computer/beyond/gpu/ChooseLab')),
   'card-parts': lazy(() => import('@/motion/computer/beyond/photo/PhotoParts').then((m) => ({ default: m.CardParts }))),
+  'gate-shapes': lazy(() => import('@/motion/computer/beyond/fab/GateLab')),
+  'print-layers': lazy(() => import('@/motion/computer/beyond/fab/PrintLab')),
+  'wafer-yield': lazy(() => import('@/motion/computer/beyond/fab/WaferLab')),
+  'sand-parts': lazy(() => import('@/motion/computer/beyond/fab/Pictures').then((m) => ({ default: m.SandParts }))),
+  'euv-parts': lazy(() => import('@/motion/computer/beyond/fab/Pictures').then((m) => ({ default: m.EuvParts }))),
+  'stack-parts': lazy(() => import('@/motion/computer/beyond/fab/Pictures').then((m) => ({ default: m.StackParts }))),
   'laptop-zoom': lazy(() => import('@/motion/computer/beyond/zoom/ZoomExplorer')),
 } as const
 

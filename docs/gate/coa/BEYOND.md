@@ -32,7 +32,7 @@ It uses what chapters 1 and 2 teach (switch, gate, adder, latch, memory, clock, 
 | 14 | `14-inside-todays-cpu` | `modern.ts` | 6 | Clocks stopped rising in 2005. Why are CPUs still getting faster? |
 | 15 | `15-inside-a-gpu` | `gpu.ts` | 6 | Why does a computer need a second kind of processor? |
 | 16 | `16-memory-today` | `today.ts` | 3 | Why does a fast processor still wait? |
-| 17 | `17-how-a-chip-is-made` | `today.ts` | 3 | How do you build billions of switches? |
+| 17 | `17-how-a-chip-is-made` | `chipmaking.ts` | 3 | How do you build billions of switches? |
 | 18 | `18-todays-computer` | `today.ts` | 6 | What happens in my laptop, from the power button to the picture? |
 | | **Total** | | **30** | |
 
@@ -141,7 +141,24 @@ A number is used in a lesson only if it stands here. Where sources differ, the l
 | `m5` | Apple M5, October 2025: up to 4 large and 6 small cores, 10 GPU cores, 16-core Neural Engine, 153 GB/s, up to 32 GB shared by all | [Apple](https://www.apple.com/newsroom/2025/10/apple-unleashes-m5-the-next-big-leap-in-ai-performance-for-apple-silicon/) |
 | `rubin` | NVIDIA Rubin, 2026: 336 billion transistors on two large dies, 288 GB of HBM4 at up to 22 TB/s | [Digital Citizen](https://www.digitalcitizen.life/nvidia-rubin-gpu-packs-336-billion-transistors-and-targets-10-times-higher-agentic-ai-efficiency/) (to be checked against NVIDIA's own page before use) |
 
-**Still to be sourced before their lessons are written:** DRAM timings and refresh, HBM, NAND pages and blocks, lithography steps and EUV, yield, boot stages,
+**Chapter 17, how a chip is made**
+
+| Key | Fact | Source |
+|---|---|---|
+| `fin` | DELTA, Hitachi, 1989; FinFET, Berkeley, 1998 to 1999. Intel 22 nm Tri-Gate: announced 2011, sold 2012, over 50% less power at the same speed (Intel's claim) | [Wikipedia](https://en.wikipedia.org/wiki/FinFET), [Intel](https://www.intel.com/content/dam/www/public/us/en/documents/presentation/revolutionary-22nm-transistor-technology-presentation.pdf) |
+| `gaa` | Gate all around: the gate on all sides, width and number of the sheets can be chosen | [Wikipedia](https://en.wikipedia.org/wiki/GAAFET) |
+| `steps` | Deposition, resist, lithography, etch, ion implantation, packaging; 300 mm wafers; up to 100 layers, up to four months | [ASML, six steps](https://www.asml.com/en/news/stories/2021/semiconductor-manufacturing-process-steps), [ASML](https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made) |
+| `euv` | 13.5 nm; tin drops of about 25 µm at 70 m/s, 50,000 a second, hit twice; deep ultraviolet has 248 and 193 nm | [ASML](https://www.asml.com/en/technology/lithography-principles/light-and-lasers) |
+| `mirrors` | All matter absorbs EUV: vacuum and mirrors, each gives back 70 to 75% at most; field 26 × 33 mm at an opening of 0.33 | [Wikipedia](https://en.wikipedia.org/wiki/EUVL) |
+| `pure` | Silicon of 9N to 11N | [SemiconductorX](https://semiconductorx.com/semiconductor-wafer-production.html) |
+| `yield` | Poisson and Murphy; faults come in clusters | [University of Rochester](https://fog.misty.com/perry/cod/references/yield_models.pdf) |
+| `epyc` | First EPYC, 2017: one die would have been 777 mm², four have 852 mm² together; 41% lower cost (AMD's claim) | [Tom's Hardware](https://www.tomshardware.com/news/amd-threadripper-epyc-mcm-cost,35306.html) |
+| `vcache` | 3D V-Cache: 64 MB, 36 mm²; contacts of a package about 100 per mm², copper on copper estimated above 6,000 | [WikiChip Fuse](https://fuse.wikichip.org/?p=5531) |
+
+The transistor lab is a **model**: natural length √(ε(Si)/(n·ε(ox))·t(Si)·t(ox)), swing 60/(1 − 2e^(−L/2λ)) mV, gate 350 mV below the opening point. It shows how
+the shapes compare, not the numbers of one product; the lab says so.
+
+**Still to be sourced before their lessons are written:** DRAM timings and refresh, HBM, NAND pages and blocks, boot stages,
 input and display delay, System/360 microcode, the size of one CPU core.
 
 **Claims to be careful with**
@@ -162,7 +179,7 @@ rendered with real light, and the reader works on the picture.
   `models_silicon.py` are the plates of the zoom, `models_old.py` the old machines, `plates.py` the shared shapes, materials and light, `faces.py` the pattern of the chips.
 - **Pictures:** `public/coa/zoom/` and `public/coa/old/`. After a change of a model, delete its pictures and run
   `node --experimental-strip-types scripts/coa/stops.mjs /tmp/coa-stops.json`, then `python scripts/coa/parts/zoom.py public/coa/zoom rest light lift go turn`
-  (only missing pictures are made; all of them take about two hours on four cores) or `python scripts/coa/parts/models_old.py public/coa/old relay`.
+  (only missing pictures are made; all of them take about two hours on four cores), `python scripts/coa/parts/models_fab.py public/coa/fab` for chapter 17, or `python scripts/coa/parts/models_old.py public/coa/old relay`.
 - **On top of a picture:** `beyond/kit/OnChip.tsx` puts names, lights and moving tokens on the chip or on one core; their places come from the same camera as the picture.
   `beyond/kit/` also has the clock (`useSteps`) and the buttons (`Controls`) of every lab here. `beyond/photo/` shows one picture with points to tap.
 - Graphs, tables and time lines are not hardware. They stay in the look of the course.
@@ -180,6 +197,9 @@ rendered with real light, and the reader works on the picture.
 | `photo-lanes` | 14-04 | `cpu/PhotoLanes.tsx` |
 | `shared-line` | 14-05 | `cpu/SharedLine.tsx` |
 | `who-works` | 14-06 | `cpu/WhoWorks.tsx` |
+| `gate-shapes` | 17-01 | `fab/GateLab.tsx` (WebGL 2: `fab/gatePicture.ts`) |
+| `sand-parts`, `print-layers`, `euv-parts` | 17-02 | `fab/` |
+| `wafer-yield`, `stack-parts` | 17-03 | `fab/` |
 | `laptop-zoom` | 18-01 | `zoom/` |
 
 Look at one with `npm run client:dev`, then `/viz-lab?lab=<id>`.

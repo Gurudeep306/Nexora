@@ -1467,11 +1467,11 @@
     1452,
     334
    ],
-   "lessons": 78,
+   "lessons": 87,
    "pyqs": 272,
-   "written": 15,
+   "written": 17,
    "size": {
-    "w": 2444,
+    "w": 2992,
     "h": 260
    },
    "links": [
@@ -1533,6 +1533,14 @@
     ],
     [
      "14-inside-todays-cpu",
+     "15-inside-a-gpu"
+    ],
+    [
+     "15-inside-a-gpu",
+     "17-how-a-chip-is-made"
+    ],
+    [
+     "17-how-a-chip-is-made",
      "18-todays-computer"
     ]
    ],
@@ -2401,6 +2409,82 @@
      ]
     },
     {
+     "id": "15-inside-a-gpu",
+     "title": "Extra: inside a GPU",
+     "written": true,
+     "lessons": [
+      {
+       "id": "triangle-to-pixels",
+       "title": "From a triangle to a picture",
+       "href": "/courses/coa/triangle-to-pixels",
+       "minutes": 25
+      },
+      {
+       "id": "fixed-to-programmable",
+       "title": "From fixed circuits to small programs",
+       "href": "/courses/coa/fixed-to-programmable",
+       "minutes": 20
+      },
+      {
+       "id": "lanes-and-warps",
+       "title": "Thousands of lanes, one voice",
+       "href": "/courses/coa/lanes-and-warps",
+       "minutes": 25
+      },
+      {
+       "id": "when-lanes-disagree",
+       "title": "When the lanes disagree",
+       "href": "/courses/coa/when-lanes-disagree",
+       "minutes": 20
+      },
+      {
+       "id": "ai-and-matrices",
+       "title": "Matrices, and a grid that eats them",
+       "href": "/courses/coa/ai-and-matrices",
+       "minutes": 25
+      },
+      {
+       "id": "cpu-gpu-or-npu",
+       "title": "CPU, GPU or NPU?",
+       "href": "/courses/coa/cpu-gpu-or-npu",
+       "minutes": 20
+      }
+     ],
+     "at": [
+      2318,
+      75
+     ]
+    },
+    {
+     "id": "17-how-a-chip-is-made",
+     "title": "Extra: how a chip is made",
+     "written": true,
+     "lessons": [
+      {
+       "id": "transistor-today",
+       "title": "The transistor today",
+       "href": "/courses/coa/transistor-today",
+       "minutes": 20
+      },
+      {
+       "id": "sand-to-chip",
+       "title": "From sand to chip",
+       "href": "/courses/coa/sand-to-chip",
+       "minutes": 25
+      },
+      {
+       "id": "chiplets",
+       "title": "One processor, several chips",
+       "href": "/courses/coa/chiplets",
+       "minutes": 20
+      }
+     ],
+     "at": [
+      2592,
+      75
+     ]
+    },
+    {
      "id": "18-todays-computer",
      "title": "Extra: today's computer",
      "written": true,
@@ -2413,7 +2497,7 @@
       }
      ],
      "at": [
-      2318,
+      2866,
       75
      ]
     }

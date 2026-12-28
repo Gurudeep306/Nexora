@@ -8,6 +8,7 @@ import type { Views } from '../compiler/view.ts'
 import { figureFileProblems } from '../network/spec.ts'
 import { views as alu } from './views/alu.ts'
 import { views as cache } from './views/cache.ts'
+import { views as chipmaking } from './views/chipmaking.ts'
 import { views as control } from './views/control.ts'
 import { views as course } from './views/course.ts'
 import { views as cpu } from './views/cpu.ts'
@@ -29,6 +30,6 @@ import { views as story } from './views/story.ts'
 import { views as today } from './views/today.ts'
 
 /** One file per topic; ComputerFigure.tsx loads only the one a figure needs. */
-export const MODULES: Record<string, Views> = { alu, cache, control, course, cpu, disk, evolution, example, formats, gpu, hazards, io, logic, memory, modern, modes, pipeline, revision, speed, story, today }
+export const MODULES: Record<string, Views> = { alu, cache, chipmaking, control, course, cpu, disk, evolution, example, formats, gpu, hazards, io, logic, memory, modern, modes, pipeline, revision, speed, story, today }
 
 export const computerProblems = (v: unknown): string[] => figureFileProblems(v, MODULES)
