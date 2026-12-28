@@ -289,7 +289,7 @@ _None._
 
 _None._
 
-## Lessons with no PYQs (38)
+## Lessons with no PYQs (41)
 
 - bit-from-a-switch
 - gates-from-switches
@@ -325,6 +325,9 @@ _None._
 - when-lanes-disagree
 - ai-and-matrices
 - cpu-gpu-or-npu
+- dram-today
+- the-cost-of-moving
+- flash-and-ssd
 - transistor-today
 - sand-to-chip
 - chiplets

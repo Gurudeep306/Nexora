@@ -1467,12 +1467,12 @@
     1452,
     334
    ],
-   "lessons": 87,
+   "lessons": 90,
    "pyqs": 272,
-   "written": 17,
+   "written": 18,
    "size": {
     "w": 2992,
-    "h": 260
+    "h": 350
    },
    "links": [
     [
@@ -1517,7 +1517,7 @@
     ],
     [
      "10-storage-and-virtual-memory",
-     "11-input-output"
+     "16-memory-today"
     ],
     [
      "11-input-output",
@@ -1599,7 +1599,7 @@
      "zone": 4,
      "at": [
       126,
-      130
+      175
      ]
     },
     {
@@ -1658,7 +1658,7 @@
      "zone": 1,
      "at": [
       400,
-      185
+      230
      ]
     },
     {
@@ -1690,7 +1690,7 @@
      "zone": 1,
      "at": [
       674,
-      185
+      230
      ]
     },
     {
@@ -1782,7 +1782,7 @@
      "zone": 1,
      "at": [
       948,
-      185
+      230
      ]
     },
     {
@@ -1830,7 +1830,7 @@
      "zone": 2,
      "at": [
       1222,
-      195
+      285
      ]
     },
     {
@@ -1902,7 +1902,7 @@
      "zone": 2,
      "at": [
       1496,
-      195
+      285
      ]
     },
     {
@@ -2004,7 +2004,7 @@
      "zone": 3,
      "at": [
       1770,
-      195
+      285
      ]
     },
     {
@@ -2276,7 +2276,7 @@
      "zone": 5,
      "at": [
       1222,
-      75
+      175
      ]
     },
     {
@@ -2311,7 +2311,7 @@
      ],
      "at": [
       1496,
-      75
+      175
      ]
     },
     {
@@ -2358,7 +2358,7 @@
      ],
      "at": [
       1770,
-      75
+      175
      ]
     },
     {
@@ -2405,7 +2405,7 @@
      ],
      "at": [
       2044,
-      75
+      175
      ]
     },
     {
@@ -2452,7 +2452,37 @@
      ],
      "at": [
       2318,
-      75
+      175
+     ]
+    },
+    {
+     "id": "16-memory-today",
+     "title": "Extra: memory today",
+     "written": true,
+     "lessons": [
+      {
+       "id": "dram-today",
+       "title": "Inside a memory chip",
+       "href": "/courses/coa/dram-today",
+       "minutes": 25
+      },
+      {
+       "id": "the-cost-of-moving",
+       "title": "Adding is cheap, fetching is not",
+       "href": "/courses/coa/the-cost-of-moving",
+       "minutes": 20
+      },
+      {
+       "id": "flash-and-ssd",
+       "title": "The memory that stays, and wears out",
+       "href": "/courses/coa/flash-and-ssd",
+       "minutes": 25
+      }
+     ],
+     "zone": 4,
+     "at": [
+      1222,
+      65
      ]
     },
     {
@@ -2481,7 +2511,7 @@
      ],
      "at": [
       2592,
-      75
+      175
      ]
     },
     {
@@ -2498,7 +2528,7 @@
      ],
      "at": [
       2866,
-      75
+      175
      ]
     }
    ]
