@@ -1,173 +1,380 @@
 {
  "kind": "computer",
- "view": "story/tell",
+ "view": "story/board",
  "title": "Who carries the boxes?",
  "hint": "What does the boss still have to do?",
  "wide": true,
  "data": {
-  "nodes": [
-   {
-    "id": "boss",
-    "part": "person",
-    "name": "The boss",
-    "at": [
-     1,
-     0
-    ]
-   },
-   {
-    "id": "truck",
-    "part": "shop",
-    "name": "Truck",
-    "at": [
-     0,
-     1
-    ]
-   },
-   {
-    "id": "help",
-    "part": "person",
-    "name": "A helper",
-    "at": [
-     1,
-     2
-    ]
-   },
-   {
-    "id": "store",
-    "part": "house",
-    "name": "Storeroom",
-    "at": [
-     2,
-     1
-    ]
-   }
-  ],
-  "links": [
-   {
-    "a": "truck",
-    "b": "boss"
-   },
-   {
-    "a": "boss",
-    "b": "store"
-   },
-   {
-    "a": "truck",
-    "b": "help"
-   },
-   {
-    "a": "help",
-    "b": "store"
-   },
-   {
-    "a": "boss",
-    "b": "help"
-   }
-  ],
+  "keep": false,
+  "wide": {
+   "cols": 62,
+   "rows": 44.1,
+   "plain": true,
+   "parts": [
+    {
+     "id": "boss",
+     "shape": "photo",
+     "photo": "office",
+     "name": "The boss",
+     "at": [
+      24,
+      0,
+      14,
+      10.5
+     ]
+    },
+    {
+     "id": "truck",
+     "shape": "photo",
+     "photo": "truck",
+     "name": "Truck",
+     "at": [
+      0.4,
+      14.7,
+      14,
+      10.5
+     ]
+    },
+    {
+     "id": "store",
+     "shape": "photo",
+     "photo": "shelves",
+     "name": "Storeroom",
+     "at": [
+      47.6,
+      14.7,
+      14,
+      10.5
+     ]
+    },
+    {
+     "id": "help",
+     "shape": "photo",
+     "photo": "handtruck",
+     "name": "A helper",
+     "at": [
+      24,
+      29.4,
+      14,
+      10.5
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "id": "truck-boss",
+     "pts": [
+      [
+       7.4,
+       14.4
+      ],
+      [
+       7.4,
+       5.25
+      ],
+      [
+       23.7,
+       5.25
+      ]
+     ]
+    },
+    {
+     "id": "boss-store",
+     "pts": [
+      [
+       38.3,
+       5.25
+      ],
+      [
+       54.6,
+       5.25
+      ],
+      [
+       54.6,
+       14.4
+      ]
+     ]
+    },
+    {
+     "id": "truck-help",
+     "pts": [
+      [
+       7.4,
+       29
+      ],
+      [
+       7.4,
+       34.65
+      ],
+      [
+       23.7,
+       34.65
+      ]
+     ]
+    },
+    {
+     "id": "help-store",
+     "pts": [
+      [
+       38.3,
+       34.65
+      ],
+      [
+       54.6,
+       34.65
+      ],
+      [
+       54.6,
+       29
+      ]
+     ]
+    },
+    {
+     "id": "boss-help",
+     "pts": [
+      [
+       31,
+       14.5
+      ],
+      [
+       31,
+       29.1
+      ]
+     ]
+    }
+   ]
+  },
+  "narrow": {
+   "cols": 32.6,
+   "rows": 35.1,
+   "plain": true,
+   "parts": [
+    {
+     "id": "boss",
+     "shape": "photo",
+     "photo": "office",
+     "name": "The boss",
+     "at": [
+      11.3,
+      0,
+      10,
+      7.5
+     ]
+    },
+    {
+     "id": "truck",
+     "shape": "photo",
+     "photo": "truck",
+     "name": "Truck",
+     "at": [
+      0.4,
+      11.7,
+      10,
+      7.5
+     ]
+    },
+    {
+     "id": "store",
+     "shape": "photo",
+     "photo": "shelves",
+     "name": "Storeroom",
+     "at": [
+      22.2,
+      11.7,
+      10,
+      7.5
+     ]
+    },
+    {
+     "id": "help",
+     "shape": "photo",
+     "photo": "handtruck",
+     "name": "A helper",
+     "at": [
+      11.3,
+      23.4,
+      10,
+      7.5
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "id": "truck-boss",
+     "pts": [
+      [
+       5.4,
+       11.4
+      ],
+      [
+       5.4,
+       3.75
+      ],
+      [
+       11,
+       3.75
+      ]
+     ]
+    },
+    {
+     "id": "boss-store",
+     "pts": [
+      [
+       21.6,
+       3.75
+      ],
+      [
+       27.2,
+       3.75
+      ],
+      [
+       27.2,
+       11.4
+      ]
+     ]
+    },
+    {
+     "id": "truck-help",
+     "pts": [
+      [
+       5.4,
+       23
+      ],
+      [
+       5.4,
+       27.15
+      ],
+      [
+       11,
+       27.15
+      ]
+     ]
+    },
+    {
+     "id": "help-store",
+     "pts": [
+      [
+       21.6,
+       27.15
+      ],
+      [
+       27.2,
+       27.15
+      ],
+      [
+       27.2,
+       23
+      ]
+     ]
+    },
+    {
+     "id": "boss-help",
+     "pts": [
+      [
+       16.3,
+       11.5
+      ],
+      [
+       16.3,
+       23.1
+      ]
+     ]
+    }
+   ]
+  },
   "steps": [
    {
     "title": "The boss carries every box",
     "why": "500 boxes, one by one, through the hands of the most expensive person in the shop. Meanwhile nobody runs the shop.",
-    "packets": [
+    "values": {
+     "boss": "carries"
+    },
+    "tokens": [
      {
       "id": "b",
-      "at": [
-       "truck",
-       "boss",
-       0.5
-      ],
       "name": "1",
+      "via": [
+       "truck-boss"
+      ],
       "tone": "now"
      }
     ],
-    "notes": {
-     "boss": "carries"
-    },
     "result": "the shop stands still"
    },
    {
     "title": "A slip for the helper",
     "why": "From where, to where, how many. The helper needs to know nothing else.",
-    "packets": [
-     {
-      "id": "s",
-      "at": [
-       "boss",
-       "help",
-       0.5
-      ],
-      "name": "500",
-      "tone": "now"
-     }
-    ],
-    "notes": {
+    "values": {
      "boss": "writes a slip",
      "help": "truck, storeroom, 500"
-    }
+    },
+    "tokens": [
+     {
+      "id": "s",
+      "name": "500",
+      "via": [
+       "boss-help"
+      ],
+      "tone": "now"
+     }
+    ]
    },
    {
     "title": "The boss goes back to work",
     "why": "The helper counts down with every box. No question is asked in between.",
-    "packets": [
-     {
-      "id": "x",
-      "at": [
-       "truck",
-       "help",
-       0.6
-      ],
-      "name": "1",
-      "tone": "now"
-     }
-    ],
-    "notes": {
+    "values": {
      "boss": "runs the shop",
      "help": "499 left"
-    }
+    },
+    "tokens": [
+     {
+      "id": "x",
+      "name": "1",
+      "via": [
+       "truck-help"
+      ],
+      "tone": "now"
+     }
+    ]
    },
    {
     "title": "They meet in the door",
     "why": "The door is narrow, only one can pass. The helper goes through with a box, the boss waits a moment. This is a stolen cycle.",
-    "packets": [
-     {
-      "id": "y",
-      "at": [
-       "help",
-       "store",
-       0.6
-      ],
-      "name": "2",
-      "tone": "now"
-     }
-    ],
-    "notes": {
+    "values": {
      "boss": "waits a moment",
      "help": "498 left"
     },
     "tones": {
      "boss": "bad"
-    }
+    },
+    "tokens": [
+     {
+      "id": "y",
+      "name": "2",
+      "via": [
+       "help-store"
+      ],
+      "tone": "now"
+     }
+    ]
    },
    {
     "title": "“Finished!”",
     "why": "One call for all 500 boxes, not one for each.",
-    "packets": [
-     {
-      "id": "z",
-      "at": [
-       "help",
-       "boss",
-       0.5
-      ],
-      "name": "done",
-      "tone": "done"
-     }
-    ],
-    "notes": {
+    "values": {
      "boss": "",
      "help": "0 left"
     },
+    "tokens": [
+     {
+      "id": "z",
+      "name": "done",
+      "via": [
+       "-boss-help"
+      ],
+      "tone": "done"
+     }
+    ],
     "result": "1 slip, 1 call"
    }
   ]

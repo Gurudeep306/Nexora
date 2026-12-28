@@ -25,6 +25,7 @@ function drawing(rows: number, ways: { id: string; from: number; to: number }[],
   const leave = Array<number>(rows).fill(0)
   const come = Array<number>(rows).fill(0)
   return {
+    plain: true,
     // As wide as it has to be: the drawing then stands in the middle of the page.
     cols: Math.min(cols, text + 1.8 + lanes.length * step), rows: rows * 3.7,
     parts: Array.from({ length: rows }, (_, r) => ({ id: `r${r}`, shape: 'reg' as const, at: [0, y(r), text, 3], name: `I${r + 1}` })),

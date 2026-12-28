@@ -67,7 +67,7 @@ const back = (a: Pt, z: Pt, by: number): Pt => {
 interface Look { how: How; name: string }
 
 function look(p: BoardPart, values: string[], w: number, h: number, cut: Set<string>): Look {
-  if (['group', 'text', 'dot', 'power', 'ground'].includes(p.shape) || GATES.has(p.shape)) return { how: 'none', name: p.name ?? '' }
+  if (['group', 'photo', 'text', 'dot', 'power', 'ground'].includes(p.shape) || GATES.has(p.shape)) return { how: 'none', name: p.name ?? '' }
   if (BIT.has(p.shape)) return { how: 'alone', name: p.name ?? '' }
   const room = w - (p.shape === 'alu' || p.shape === 'mux' ? Math.min(w, 26) * 0.5 : 8)
   const v = Math.max(0, ...values.map(valueW))
@@ -104,7 +104,7 @@ export const layout: Layout<BoardPanel> = (steps, width) => {
   }))
   const wires = new Map(d.wires.map((w) => [w.id, w]))
   // A drawing that grows has a picture for each stage; where one is missing, the whole run is drawn.
-  const shots = steps.map((s) => shotOf(without(d, s.hide), how, [l, r]))
+  const shots = steps.map((s) => (d.plain ? undefined : shotOf(without(d, s.hide), how, [l, r])))
   const photo = shots.every(Boolean)
 
   return {
@@ -113,7 +113,7 @@ export const layout: Layout<BoardPanel> = (steps, width) => {
     cut: [...cut],
     steps: steps.map((s, i) => {
       const shot = photo ? shots[i] : undefined
-      const out: Item[] = [shot ? { k: 'img', cls: 'cu-shot', href: shot, ...bench } : { k: 'rect', cls: 'cu-bench', r: 8, ...bench }]
+      const out: Item[] = d.plain ? [] : [shot ? { k: 'img', cls: 'cu-shot', href: shot, ...bench } : { k: 'rect', cls: 'cu-bench', r: 8, ...bench }]
       const hidden = new Set(s.hide)
       const shown = d.parts.filter((p) => !hidden.has(p.id))
       for (const p of shown) if (p.shape === 'group') out.push(...groupItems(p, P, k, s.tones?.[p.id]))
@@ -147,7 +147,7 @@ export const layout: Layout<BoardPanel> = (steps, width) => {
         const [gx, gy] = [Math.max(0, (30 - w) / 2), Math.max(0, (30 - h) / 2)]
         out.push({ k: 'tap', id: `tap.${p.id}`, x: Math.max(0, x - gx), y: Math.max(0, y - gy), w: Math.min(w + gx * 2, width), h: Math.min(h + gy * 2, bench.h), label: tap.label, set: tap.set, step: tap.step })
       }
-      return out.map((it) => ('cls' in it ? { ...it, cls: `${it.cls} ${shot ? 'cb cs' : 'cb'}` } : it))
+      return out.map((it) => ('cls' in it ? { ...it, cls: `${it.cls} ${d.plain ? 'cp' : shot ? 'cb cs' : 'cb'}` } : it))
     }),
   }
 }
@@ -193,6 +193,12 @@ function partItems(p: BoardPart, P: (q: [number, number]) => Pt, k: number, { ho
   const id = `n.${p.id}`
   const layer = p.hue as never
   const text = (part: string, cls: string, tx: number, ty: number, t: string, anchor?: 'middle' | 'end'): Item => ({ k: 'text', id: `${id}.${part}`, cls, x: tx, y: ty, t, anchor, tone })
+  if (p.shape === 'photo') return [
+    { k: 'img', id, cls: 'cu-photo', x, y, w, h, href: `/coa/things/${p.photo}.webp` },
+    { k: 'rect', id: `${id}.edge`, cls: 'cu-photo-edge', x, y, w, h, r: 10, tone },
+    ...(name ? [text('name', 'cu-name', mx, y + h + 10, name, 'middle')] : []),
+    ...(v ? [text('v', 'cu-value', mx, y + h + 26, v, 'middle')] : []),
+  ]
   if (p.shape === 'text') return [text('name', 'nt-label', mx, my, name, 'middle')]
   if (p.shape === 'dot') return [{ k: 'rect', id, cls: `cu-dot${v ? ` cu-bit-${v}` : ''}`, x: mx - 3.5, y: my - 3.5, w: 7, h: 7, r: 3.5, tone }]
   if (p.shape === 'power' || p.shape === 'ground') {
@@ -253,6 +259,7 @@ export function problems(s: BoardPanel): string[] {
     const has = new Set(ids)
     if (has.size < ids.length) out.push(`the ${size} drawing uses the id “${ids.find((x, i) => ids.indexOf(x) !== i)}” twice`)
     for (const id of [...Object.keys(s.values ?? {}), ...Object.keys(s.tones ?? {}), ...Object.keys(s.bits ?? {}), ...Object.keys(s.taps ?? {}), ...(s.hide ?? []), ...(s.tokens ?? []).flatMap((t) => t.via.map((v) => v.replace(/^-/, '')))]) if (!has.has(id)) out.push(`the ${size} drawing has no “${id}”`)
+    for (const p of d.parts) if (p.shape === 'photo' && (!d.plain || !/^[a-z0-9-]+$/.test(p.photo ?? '') || Math.abs(p.at[2] * 0.75 - p.at[3]) > 0.1)) out.push(`“${p.id}” in the ${size} drawing: a photo needs the name of its picture, 4 : 3, in a plain drawing`)
     for (const p of d.parts) if (p.at[0] < 0 || p.at[1] < 0 || p.at[0] + p.at[2] > d.cols + 0.01 || p.at[1] + p.at[3] > d.rows + 0.01) out.push(`“${p.id}” stands outside the ${size} drawing`)
     for (const w of d.wires) {
       if (w.pts.length < 2) out.push(`the wire “${w.id}” needs two points`)

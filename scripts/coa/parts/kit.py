@@ -143,7 +143,7 @@ def text(s, x, y, z, size, m="ink", align="LEFT", turn=0.0, font=FONT):
     o = bpy.data.objects.new("t", c)
     o.location, o.rotation_euler = (x, y, z), (0, 0, math.radians(turn))
     bpy.context.collection.objects.link(o)
-    o.data.materials.append(M(m))
+    o.data.materials.append(M(m) if isinstance(m, str) else m)
     return o
 
 
