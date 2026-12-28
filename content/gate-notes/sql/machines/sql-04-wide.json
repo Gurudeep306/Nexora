@@ -1,0 +1,27 @@
+{
+  "kind": "sql",
+  "view": "change/script",
+  "title": "One wide table: the building stands in every row",
+  "hint": "Three rows say CS. After the first change they do not agree about its building.",
+  "data": {
+    "setup": "CREATE TABLE wide (name text, dept_id text, building text);\nINSERT INTO wide VALUES ('Asha', 'CS', 'Block A'), ('Ravi', 'CS', 'Block A'), ('Nisha', 'EE', 'Block B'), ('Divya', 'CS', 'Block A');",
+    "script": [
+      "UPDATE wide SET building = 'Block E'\nWHERE name = 'Asha';",
+      "UPDATE wide SET building = 'Block E'\nWHERE dept_id = 'CS';"
+    ],
+    "watch": {
+      "wide": "SELECT * FROM wide ORDER BY CASE name WHEN 'Asha' THEN 1 WHEN 'Ravi' THEN 2 WHEN 'Nisha' THEN 3 ELSE 4 END"
+    },
+    "start": "The building of CS is written three times, once for each of its students.",
+    "say": [
+      [
+        "Only one row is changed",
+        "Now CS is in Block E and in Block A. The database keeps both, and no query can tell which is true."
+      ],
+      [
+        "The repair must reach every copy",
+        "It works, but each later change must find all copies again. With 600 students that is 600 rows for one fact."
+      ]
+    ]
+  }
+}

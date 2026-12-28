@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Lines that end at a key",
+  "hint": "From each student goes one line at most.",
+  "data": {
+    "db": "college",
+    "sql": "SELECT s.name, d.name\nFROM student s\nJOIN department d ON d.dept_id = s.dept_id"
+  }
+}

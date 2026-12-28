@@ -636,7 +636,9 @@ const list: Builder = (s, f, m, width) => {
   if (!any) return { blocks: [], trays: [], w: 0, h: 0 }
   const { w, h } = size(f, m, s, any)
   // Arrows need room for a visible line and head; a phone gets the shortest gap that still reads.
-  const gap = m.snug ? 24 : width < 520 ? 40 : 56
+  // With arrows both ways a little more, or a third node would squeeze into the row and shrink the text.
+  const both = f.blocks[any].fields.some((x) => x.left)
+  const gap = m.snug ? (both ? 28 : 24) : width < 520 ? 40 : 56
   const perRow = Math.max(1, Math.floor((width + gap) / (w + gap)))
   const nSlots = Math.max(-1, ...chain.map((id) => slots[id])) + 1
   const rows = Math.max(1, Math.ceil(nSlots / perRow))

@@ -553,6 +553,8 @@ const layout: Page = {
   id: 'layout',
   title: 'Folders and circles',
   summary: 'Keep every import going one way.',
+  // The page explains it itself: in Go it is a folder of files, not only code from others.
+  plainWords: ['package'],
   blocks: [
     {
       t: 'start',
@@ -568,7 +570,7 @@ const layout: Page = {
       ],
       terms: [
         ['Circle', 'Two or more files that need each other, so that none of them can come first.'],
-        ['Package', 'Code from other people that you download and use.'],
+        ['Package', { any: 'Code from other people that you download and use.', go: 'A folder of Go files that belong together. You can also download packages that others wrote.' }],
         ['Lock file', 'A list of the exact version of every package a project uses.'],
       ],
     },

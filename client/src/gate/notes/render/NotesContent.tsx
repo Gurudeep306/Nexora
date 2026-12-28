@@ -23,6 +23,7 @@ import type { FigureSpec } from '@/motion/figures'
 import type { StringsSpec } from '@/motion/strings/spec'
 import type { PatternSpec } from '@/motion/regular/spec'
 import type { RegexSpec } from '@/motion/regex/spec'
+import type { SolveProblem } from '@/sql/ui/SolveCard'
 import { mathLabelled } from '@/learn/mathLabelled'
 import type { BlockName, DirectiveNode, Inline, Node, NotesSubject, PracticeQuestion, PyqLink } from '../types'
 import { PracticeEmbed } from './PracticeEmbed'
@@ -40,6 +41,9 @@ const FormulaSheet = lazy(() => import('./FormulaSheet').then((m) => ({ default:
 const TrickSheet = lazy(() => import('./TrickSheet').then((m) => ({ default: m.TrickSheet })))
 const StringsFigure = lazy(() => import('@/motion/strings/StringsFigure').then((m) => ({ default: m.StringsFigure })))
 const PatternFigure = lazy(() => import('@/motion/regular/PatternFigure').then((m) => ({ default: m.PatternFigure })))
+const SqlBlock = lazy(() => import('./SqlBlocks').then((m) => ({ default: m.SqlBlock })))
+const SolveSlot = lazy(() => import('./SqlBlocks').then((m) => ({ default: m.SolveSlot })))
+const SqlText = lazy(() => import('@/sql/ui/SqlText').then((m) => ({ default: m.SqlText })))
 const RegexFigure = lazy(() => import('@/motion/regex/RegexFigure').then((m) => ({ default: m.RegexFigure })))
 
 export interface NotesContext {
@@ -47,6 +51,8 @@ export interface NotesContext {
   lessonId: string
   practice: Record<string, PracticeQuestion>
   viz: Record<string, VizSpec>
+  /** Problems answered by writing SQL, by id (:::solve). */
+  solves?: Record<string, SolveProblem<Node[]>>
   /** Automata figures by name (:::machine). */
   machines?: Record<string, FigureSpec>
   /** Strings and languages by name (:::strings). */
@@ -71,7 +77,7 @@ const useNotes = () => useContext(Ctx)
 /** The lesson being read (subject, lesson id, its check questions), or null outside one. */
 export const useNotesContext = useNotes
 
-const useDomId = () => {
+export const useDomId = () => {
   const prefix = useNotes()?.idPrefix ?? ''
   return (id: string) => `${prefix}${domId(id)}`
 }
@@ -208,12 +214,20 @@ function NodeView({ n }: { n: Node }) {
       )
     case 'hr':
       return <hr />
-    case 'pre':
-      return (
+    case 'pre': {
+      const plain = (
         <pre className="notes-pre" tabIndex={0}>
           <code>{n.v}</code>
         </pre>
       )
+      return n.lang === 'sql' ? (
+        <Suspense fallback={plain}>
+          <SqlText sql={n.v} className="notes-pre" />
+        </Suspense>
+      ) : (
+        plain
+      )
+    }
     case 'math':
       return <div className="nm-display" tabIndex={0} dangerouslySetInnerHTML={{ __html: tex(n.v, true) }} />
     case 'table': {
@@ -487,6 +501,16 @@ const BLOCK_RENDERERS: Record<BlockName, (p: BlockProps) => ReactNode> = {
   ),
   pattern: ({ node }) => <PatternSlot node={node} />,
   regex: ({ node }) => <RegexSlot node={node} />,
+  sql: ({ node }) => (
+    <Suspense fallback={<div className="nb-loading" aria-busy="true" />}>
+      <SqlBlock node={node} />
+    </Suspense>
+  ),
+  solve: ({ node }) => (
+    <Suspense fallback={<div className="nb-loading" aria-busy="true" />}>
+      <SolveSlot node={node} />
+    </Suspense>
+  ),
   lab: ({ node }) => <LabSlot node={node} />,
   table: ({ node, children }) => (
     <Frame node={node} as="figure" icon="grid" kicker="Table" title={label(node, 'title')}>
@@ -704,7 +728,7 @@ function PyqEmbedSlot({ id }: { id: string }) {
 }
 
 /** A question folded to one line; the full card (answer checking and solution) opens in place. */
-function QuestionRow({ node, tag, facts, children }: { node: DirectiveNode; tag: string; facts: string; children: ReactNode }) {
+export function QuestionRow({ node, tag, facts, children }: { node: DirectiveNode; tag: string; facts: string; children: ReactNode }) {
   const did = useDomId()
   const [open, setOpen] = useState(false)
   const panel = `${did(node.id)}-q`

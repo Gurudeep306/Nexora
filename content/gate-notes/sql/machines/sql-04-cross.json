@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Every colour in every size",
+  "hint": "3 rows meet 2 rows: 6 pairs.",
+  "data": {
+    "setup": "CREATE TABLE colour (name text);\nCREATE TABLE size (size text);\nINSERT INTO colour VALUES ('white'), ('blue'), ('black');\nINSERT INTO size VALUES ('M'), ('L');",
+    "sql": "SELECT colour.name, size.size\nFROM colour CROSS JOIN size"
+  }
+}

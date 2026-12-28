@@ -10,6 +10,7 @@
 */
 import type { Lesson } from '../model.ts'
 import { motion } from '../record.ts'
+import type { RelPanel, SqlPanel } from '../sql/panels.ts'
 
 /** now: the one thing this step is about. seen: used on the way. done: settled. bad: wrong or lost. gone: no longer there. */
 export type Tone = 'now' | 'seen' | 'done' | 'bad' | 'gone'
@@ -338,7 +339,7 @@ export interface LanesPanel extends Base {
   now?: number
 }
 
-export type Panel = MapPanel | TimePanel | HeaderPanel | BitsPanel | LinePanel | UnitPanel | RulerPanel | TablePanel | FormulaPanel | PlotPanel | StatesPanel | LanesPanel
+export type Panel = MapPanel | TimePanel | HeaderPanel | BitsPanel | LinePanel | UnitPanel | RulerPanel | TablePanel | FormulaPanel | PlotPanel | StatesPanel | LanesPanel | SqlPanel | RelPanel
 export type PanelKind = Panel['kind']
 
 /** A lesson of the library whose steps are drawn as panels: one list for each frame. */
@@ -354,8 +355,8 @@ export const isNet = (l: Lesson): l is NetLesson => 'panels' in l
  *   n.step('Append three zeros', 'The generator has degree 3.', [bits, formula])
  *   return n.done()
  */
-export function net(title: string) {
-  const m = motion({ id: 'network', eyebrow: 'Computer Networks', title })
+export function net(title: string, eyebrow = 'Computer Networks') {
+  const m = motion({ id: 'network', eyebrow, title })
   const panels: Panel[][] = []
   return {
     /** The title names the move, `why` gives the reason; `result` is what the step has found. */

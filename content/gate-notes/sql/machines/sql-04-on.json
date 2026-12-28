@@ -1,0 +1,11 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Each student finds one department",
+  "hint": "Zoya has no department, and Chemistry has no students. Neither is in the answer.",
+  "wide": true,
+  "data": {
+    "db": "college",
+    "sql": "SELECT s.name, d.building\nFROM student s\nJOIN department d ON d.dept_id = s.dept_id"
+  }
+}
