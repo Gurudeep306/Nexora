@@ -2616,7 +2616,8 @@
           ],
           "tone": "error"
         }
-      }
+      },
+      "shortcut": "Insert rising keys and keep the longer half on the right. The leaf splits with keys 4, 6, 8 and 10. Four keys went up, but a node holds 3, so the root splits as well: $4 + 1 = 5$, C.\n\n- **Works when:** you may choose keys and halves, and want the **most** splits.\n- **Fails when:** the question gives the keys or says which half is longer. Then trace it: with the longer half on the left, rising keys split only 3 times."
     },
     "cse-2008-cs-42": {
       "approach": "Use the two spanning trees: each tree crosses every cut and is a forest on any vertex subset. That gives (A), (B) and, via Menger, (C). For (D), glue two such graphs at a single vertex to create a cut vertex.",

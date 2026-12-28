@@ -4874,7 +4874,8 @@
       "pitfalls": [
         "In a B-tree (unlike a B$^+$-tree) every key in a node carries a data pointer."
       ],
-      "verification": "$p=23$: 511 bytes; $p=24$: $120+414=534>512$."
+      "verification": "$p=23$: 511 bytes; $p=24$: $120+414=534>512$.",
+      "shortcut": "Lend one key and one data pointer to the block: $512 + 18 = 530$. One group has $10 + 8 + 5 = 23$ bytes. $530/23 = 23.04$, so **23**, C.\n\n- **Works when:** $p$ is the most tree pointers and every key has a data pointer.\n- **Fails when:** it is an inner node of a B⁺ tree. Then there is no data pointer: $522/15 = 34$."
     },
     "it-2004-it-80": {
       "shortcut": "The flag has three 1s, so a 0 goes in after every two. Put it in even when the next bit is a 0: `011 0 1 011 0 0`.\n\n- **Works when:** the flag is a 0 with a run of 1s. The limit is one fewer than the run.\n- **Fails when:** you use the five of `01111110` here. No run in the data is that long, and nothing would be stuffed.",

@@ -449,5 +449,234 @@
       "ex-same"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-03-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "The keys 10, 20, 30, 40, 50, 60, 70, 80, 90 are inserted in this order into an empty B-tree of order 3. How many node splits happen?",
+    "answer": 5,
+    "solution": [
+      "A leaf holds 2 keys. It splits with 30, 50, 70 and 90: 4 leaf splits.",
+      "The keys 20, 40, 60, 80 go up. With 60 the root has three keys and splits: 1 more.",
+      "After that, 80 finds room beside 60. In all $4 + 1 = 5$."
+    ],
+    "concept": "Leaf splits, and then those above.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "The root splits too when 60 arrives."
+      },
+      {
+        "answer": 6,
+        "why": "80 finds room beside 60, so nothing splits a second time above."
+      }
+    ],
+    "blocks": [
+      "rule-splits",
+      "ex-splits"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-03-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A B-tree has 3 levels. One key is inserted. How many nodes are **changed or newly made** at most, the new root included?",
+    "options": [
+      {
+        "l": "A",
+        "t": "4"
+      },
+      {
+        "l": "B",
+        "t": "5"
+      },
+      {
+        "l": "C",
+        "t": "6"
+      },
+      {
+        "l": "D",
+        "t": "7"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "On each level one node is split: 3 old nodes change and 3 new ones are made.",
+      "The split of the root makes a new root: 1 more.",
+      "$3 + 3 + 1 = 7$."
+    ],
+    "concept": "Two nodes for each split, one new root.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "These are the new nodes only: $3 + 1$."
+      },
+      {
+        "answer": "C",
+        "why": "This forgets the new root."
+      }
+    ],
+    "blocks": [
+      "rule-splits"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-03-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A B-tree of order 3 has the root (40) and the leaves (10, 30) and (50, 70). First 60, then 20 is inserted. What is in the root afterwards?",
+    "options": [
+      {
+        "l": "A",
+        "t": "(40)"
+      },
+      {
+        "l": "B",
+        "t": "(20, 40, 60)"
+      },
+      {
+        "l": "C",
+        "t": "(40), with one level more"
+      },
+      {
+        "l": "D",
+        "t": "(30, 60)"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "60: the leaf 50, 60, 70 splits, 60 goes up: root (40, 60).",
+      "20: the leaf 10, 20, 30 splits, 20 goes up: 20, 40, 60 is too full.",
+      "The root splits, and 40 becomes the new root."
+    ],
+    "concept": "A root with one key too many splits at once.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "A node of order 3 holds at most 2 keys."
+      },
+      {
+        "answer": "A",
+        "why": "The root holds 40 again, but it is a new node, and the tree has three levels."
+      }
+    ],
+    "blocks": [
+      "trick-one-path",
+      "rule-after"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-03-q04",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A B-tree node must fit in a block of 2048 bytes. A key has 16 bytes, a record pointer 8 and a block pointer 8. What is the largest order (most children)?",
+    "answer": 64,
+    "solution": [
+      "$8p + 24(p - 1) \\le 2048$, so $32p \\le 2072$.",
+      "$p \\le 64.75$, so $p = 64$."
+    ],
+    "concept": "One pointer more than keys.",
+    "common_wrong": [
+      {
+        "answer": 63,
+        "why": "This is the number of keys."
+      },
+      {
+        "answer": 85,
+        "why": "This leaves out the record pointers: $2064/24 = 86$ minus one."
+      }
+    ],
+    "blocks": [
+      "rule-order",
+      "trick-lend-one-key"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-03-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "What is the smallest number of keys in a B-tree of order 7 with 4 levels?",
+    "answer": 127,
+    "solution": [
+      "$\\lceil 7/2 \\rceil = 4$ children at least.",
+      "$2 \\cdot 4^3 - 1 = 127$."
+    ],
+    "concept": "Two children at the root, half everywhere else.",
+    "common_wrong": [
+      {
+        "answer": 255,
+        "why": "This gives the root 4 children. It may have only 2."
+      },
+      {
+        "answer": 2400,
+        "why": "This is the largest number: $7^4 - 1$."
+      }
+    ],
+    "blocks": [
+      "rule-bounds",
+      "ex-bounds"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-03-q06",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "A B-tree of order 5 holds 100 keys. Which numbers of levels are possible?",
+    "options": [
+      {
+        "l": "A",
+        "t": "2"
+      },
+      {
+        "l": "B",
+        "t": "3"
+      },
+      {
+        "l": "C",
+        "t": "4"
+      },
+      {
+        "l": "D",
+        "t": "5"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "solution": [
+      "2 levels hold at most $5^2 - 1 = 24$ keys: too few.",
+      "3 levels: 17 to 124. Possible.",
+      "4 levels: at least $2 \\cdot 3^3 - 1 = 53$. Possible.",
+      "5 levels: at least $2 \\cdot 3^4 - 1 = 161$. Not possible."
+    ],
+    "concept": "The number of keys must lie between both bounds.",
+    "common_wrong": [
+      {
+        "answer": [
+          "B"
+        ],
+        "why": "The thinnest tree with 4 levels has only 53 keys."
+      },
+      {
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "Five levels need at least 161 keys."
+      }
+    ],
+    "blocks": [
+      "rule-bounds",
+      "trick-leaves-first"
+    ],
+    "source": "nexora"
   }
 ]

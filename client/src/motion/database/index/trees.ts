@@ -5,7 +5,7 @@ import { build, drawn, empty, height, innerMax, insert, isLeaf, leafMax, levels,
 import { more } from '../storage/say.ts'
 
 const MOST = 14
-const list = (v: number[]) => (v.length > 1 ? `${v.slice(0, -1).join(', ')} and ${v.at(-1)}` : `${v[0]}`)
+export const list = (v: number[]) => (v.length > 1 ? `${v.slice(0, -1).join(', ')} and ${v.at(-1)}` : `${v[0]}`)
 const ordinal = (n: number) => ['first', 'second', 'third'][n - 1] ?? `${n}th`
 
 export interface Look { nodes?: Record<string, Tone>; keys?: Record<string, Tone>; notes?: Record<string, string>; path?: string[]; from?: Record<string, string> }
@@ -17,7 +17,7 @@ export function treePanel(t: Tree, k: Kind, o: Look = {}, id = 't', title?: stri
   })) : []
   return { id, kind: 'keys', title, root: t.root, slots: Math.max(leafMax(k), innerMax(k)), nodes }
 }
-const pathOf = (ids: string[]) => ids.slice(1).map((n, i) => `${ids[i]}>${n}`)
+export const pathOf = (ids: string[]) => ids.slice(1).map((n, i) => `${ids[i]}>${n}`)
 /** The keys a reader typed, or a plain sentence why not. */
 export function numbers(text: string, most: number): number[] {
   const out = text.split(/[\s,]+/).filter(Boolean).map(Number)
@@ -34,9 +34,9 @@ interface Find { rules: Kind; start?: Drawn; keys?: number[]; find: number; trie
 
 const startOf = (d: { rules: Kind; start?: Drawn; keys?: number[] }, k: Kind = d.rules) => (d.start ? drawn(d.start, k) : d.keys ? build(d.keys, k).tree : empty())
 
-interface Said { title: string; why: string; look: Look; tree: Tree; result?: string; /** Worth a step of its own even when room is short. */ big: boolean; keys?: number[] }
+export interface Said { title: string; why: string; look: Look; tree: Tree; result?: string; /** Worth a step of its own even when room is short. */ big: boolean; keys?: number[] }
 /** The steps of one insert. */
-function tellInsert(es: Event[], k: Kind, v: number, splits: { n: number }): Said[] {
+export function tellInsert(es: Event[], k: Kind, v: number, splits: { n: number }): Said[] {
   const out: Said[] = []
   const plus = k.type === 'b+'
   const path = pathOf(es[0].path ?? [])
@@ -70,7 +70,7 @@ function tellInsert(es: Event[], k: Kind, v: number, splits: { n: number }): Sai
 }
 const parentIn = (t: Tree, id: string) => Object.values(t.nodes).find((n) => n.kids.includes(id))!.id
 /** The steps of one delete. */
-function tellRemove(es: Event[], k: Kind, v: number): Said[] {
+export function tellRemove(es: Event[], k: Kind, v: number): Said[] {
   const plus = k.type === 'b+'
   const min = (e: Event) => minOf(k, isLeaf(e.tree.nodes[e.at]))
   return es.flatMap((e, i): Said[] => {

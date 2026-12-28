@@ -4976,7 +4976,8 @@
         "Giving the root m children in the minimum case — the root only needs 2.",
         "Counting keys in internal nodes when the question asks about leaves."
       ],
-      "verification": "m = 2 (a 2-3 tree), h = 1: leaves between 2 and 3, records between 2·1 = 2 and 3·2 = 6 — consistent with a 2-3 tree of height 1."
+      "verification": "m = 2 (a 2-3 tree), h = 1: leaves between 2 and 3, records between 2·1 = 2 and 3·2 = 6 — consistent with a 2-3 tree of height 1.",
+      "shortcut": "Leaves first. At most $2m - 1$ children on each of $h$ steps: $(2m-1)^h$ leaves. At least 2 at the root, then $m$: $2m^{h-1}$. A leaf holds $m - 1$ to $2m - 2$ records. Multiply.\n\n- **Works when:** the root is at height 0, as here.\n- **Fails when:** $h$ counts levels. Then use $h - 1$ steps. The question leaves open if it wants leaves or records: write both."
     },
     "cse-1999-b-70-a": {
       "approach": "Join EMP and DEPT on Dept-no, then filter on Location and Salary and project the name.",

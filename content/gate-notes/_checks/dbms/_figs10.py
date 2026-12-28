@@ -56,13 +56,15 @@ HALF = dict(key="half", label="The longer half", options=[["left", "left", {}], 
 add("b-splits", "index/insert", "Ten keys, order 4", "Put the longer half on the right and count again.", rules=B4, brief=True, tries=["1 2 3 4 5 6 7 8 9 10", "5 2 8 1 3 6 9 4 7 10"], compare=HALF)
 add("b-after", "index/insert", "Two inserts into a tree", "Which nodes never change?", rules=B3, start=[[60], [[30], [[10, 20]], [[40, 50]]], [[80], [[70]], [[90]]]], tries=["45 25", "95 65", "5"])
 add("ex-seven", "index/insert", "Seven keys, order 3", fixed=True, rules=B3, tries=["1 2 3 4 5 6 7"])
-add("ex-order", "index/insert", "The same keys, another order", fixed=True, rules=B3, tries=["4 2 6 1 3 5 7"])
+add("ex-order", "index/insert", "The same keys, another order", fixed=True, rules=B3, tries=["3 6 1 2 4 5 7"])
 add("ex-room", "index/insert", "There is room", fixed=True, rules=B4, start=[[30, 60], [[10, 20]], [[40, 50]], [[70, 80]]], tries=["45"])
 add("ex-which-middle", "index/insert", "Two middles", fixed=True, rules=B4, tries=["10 20 30 40"], compare=HALF)
 add("ex-tiny", "index/node", "A tiny block", fixed=True, form="b", block=64, key=4, ptr=4, rec=4)
 add("ex-head", "index/node", "480 bytes for keys and pointers", fixed=True, form="b", block=480, key=8, ptr=4, rec=8)
 add("ex-two-levels", "index/bounds", "Order 4, two levels", fixed=True, order=4, high=2)
 add("ex-hundred", "index/bounds", "Order 100, four levels", fixed=True, order=100, high=4)
+
+add("b-lab", "index/lab", "Your tree, your keys", "The last operation is shown in every detail. Each node is one block on the disk.", wide=True, type="b", order=4, tries=["50 20 80 10 30 60 90 70 40 -20", "1 2 3 4 5 6 7 8 9 10 11", "10 20 30 40 50 60 -10 -20", "5 15 25 35 45 55 ?45"])
 
 # ── b-tree-deletion ─────────────────────────────────────────────────────────
 add("b-remove", "index/remove", "Borrow or merge?", "Delete other keys. Which one makes the tree lower?", rules=B4, start=[[40], [[20], [[10]], [[30, 35]]], [[60, 80], [[50]], [[70]], [[90]]]], tries=["10", "50 70", "40", "90 80"])
@@ -85,6 +87,7 @@ add("early", "index/search", "Early in a B-tree, last in a B+ tree", "Look for 3
 add("insert", "index/insert", "Keys drop into a B+ tree", "Watch what is copied up and what is moved up.", rules=P43, tries=["5 10 15 20 25 30 35 40 45 50", "50 10 40 20 30 60 5 25", "8 5 1 7 3 12 9 6"])
 add("orders", "index/insert", "The same keys in another order", "Which order splits least?", rules=P43, brief=True, tries=["1 2 3 4 5 6 7 8 9 10", "10 9 8 7 6 5 4 3 2 1", "5 6 1 2 9 10 3 4 7 8"])
 add("lend", "index/insert", "A full leaf asks its neighbour", "Switch the rule and compare how full the leaves are.", rules=P43, tries=["10 20 30 40 5 50 60 70"], fixed=True, compare=dict(key="rule", label="A full leaf", options=[["split", "splits at once", {}], ["lend", "asks its left neighbour", dict(lend=True)]]))
+add("bplus-lab", "index/lab", "Your B+ tree, your keys", "Each node is one block. Which operation writes the most blocks?", wide=True, type="b+", order=4, tries=["5 10 15 20 25 30 35 40 45 50", "10 20 30 40 50 60 -10 -20 -30", "8 5 1 7 3 12 9 6 ?7", "50 10 40 20 30 60 5 25 -40"])
 add("remove", "index/remove", "Borrow or merge?", "Delete 45. What happens to the signpost 45?", rules=P43, start=FULL, tries=["10 5", "45", "70 60", "30 40"])
 
 # ── hash-indexes ────────────────────────────────────────────────────────────

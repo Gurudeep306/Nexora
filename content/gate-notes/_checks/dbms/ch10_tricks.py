@@ -1,8 +1,11 @@
 """Chapter 10: every trick where it works and where it is said to fail, every folded example, and each past question with its trick."""
+import itertools
+import json
 import math
 import random
 
 from _figs10 import COURSES, FIGS, KEYS12, MIXED, ROWS, TEACHERS
+from _lib_btree import Tree, btree_order, build, drawn, inner_order, leaf_order, sound
 from _lib_storage import lay, worst_halvings
 from _tricks import finish, proves
 from dbmslib import BANK, key
@@ -122,6 +125,106 @@ def the_way():
     index = stack(blocks, 1024 // 20)[0]
     assert (blocks, index) == (2500, 50)
     key("cse-2023-cs-52", worst_halvings(index))
+
+# ──────────────────────────────────────────────────────────────── 3  b-trees
+def total(t):
+    return sum(t.splits.values())
+
+
+def grown(start, order, keys, **how):
+    t = Tree(order, **how)
+    t.root = json.loads(json.dumps(start))
+    sound(t)
+    for k in keys:
+        t.add(k)
+    return t
+
+
+def fewest(order, levels):
+    least = -(-order // 2)
+    keys, nodes = 1, 2
+    for _ in range(levels - 1):
+        keys, nodes = keys + nodes * (least - 1), nodes * least
+    return keys
+
+
+@proves("trick-two-new-keys", "ex-seven", "ex-other-way", "ex-count-nodes", "cse-2008-cs-41", "it-2005-cs-23")
+def splits():
+    """The most splits of ten keys, tried on many orders of insertion and both halves; and nodes minus levels."""
+    rising = build(range(1, 11), 4, type="b", more="right")
+    assert rising.splits == {"leaf": 4, "inner": 1}
+    when, before = [], 0
+    for n in range(1, 11):
+        now = build(range(1, n + 1), 4, type="b", more="right").splits["leaf"]
+        when += [n] * (now - before)
+        before = now
+    assert when == [4, 6, 8, 10]
+    assert total(build(range(1, 11), 4, type="b")) == 3
+    best = 0
+    for _ in range(4000):
+        keys = rnd.sample(range(1, 11), 10)
+        for more in ("left", "right"):
+            t = build(keys, 4, type="b", more=more)
+            best = max(best, total(t))
+            assert sum(map(len, drawn(t))) == total(t) + len(drawn(t))
+    assert best <= 5
+    key("cse-2008-cs-41", "C")
+    assert total(build([1, 2, 3, 4, 5, 6, 7], 3, type="b")) == 4
+    t = build([3, 6, 1, 2, 4, 5, 7], 3, type="b")
+    assert total(t) == 2 and drawn(t) == [[[3, 5]], [[1, 2], [4], [6, 7]]]
+    assert 23 - 3 == 20
+    # Four full levels: one more key splits a node on each, and a new root comes on top.
+    n = next(n for n in range(4, 200) if len(drawn(build(range(n + 1), 3, type="b"))) == 5)
+    old, new = (sum(map(len, drawn(build(range(m), 3, type="b")))) for m in (n, n + 1))
+    assert new - old == 5
+    key("it-2005-cs-23", "A")
+
+
+@proves("trick-one-path", "ex-room", "ex-which-middle", "ex-sorted-test", "it-2007-cs-84")
+def after():
+    """Only the path changes; the exam's tree is built and its four candidates are looked up."""
+    f = FIGS["ex-room"]
+    assert drawn(grown(f["start"], 4, [45], type="b"))[1] == [[10, 20], [40, 45, 50], [70, 80]]
+    assert drawn(build([10, 20, 30, 40], 4, type="b")) == [[[30]], [[10, 20], [40]]]
+    assert drawn(build([10, 20, 30, 40], 4, type="b", more="right")) == [[[20]], [[10], [30, 40]]]
+    start = [[60], [[30], [[10, 20]], [[40, 50]]], [[80], [[70]], [[90]]]]
+    assert drawn(grown(start, 3, [45, 25], type="b"))[2][:3] == [[10], [25], [40]]
+    assert 30 < 40 < 50 < 70
+    exam = [[50], [[30], [[10, 20]], [[40]]], [[70], [[60]], [[80]]]]
+    nodes = [n for level in drawn(grown(exam, 3, [15, 25], type="b")) for n in level]
+    assert nodes == [[50], [15, 30], [70], [10], [20, 25], [40], [60], [80]]
+    key("it-2007-cs-84", {1: "A", 2: "B", 3: "C", 4: "D"}[sum(c in nodes for c in ([30, 50], [25, 30], [20, 25], [15, 20]))])
+
+
+@proves("trick-lend-one-key", "ex-tiny", "ex-other-order", "ex-head", "it-2004-it-79")
+def order_of_a_node():
+    """Lending one key and one record pointer gives what filling the node gives."""
+    for _ in range(400):
+        block, k, p, r = rnd.randint(200, 5000), rnd.randint(2, 30), rnd.randint(2, 12), rnd.randint(2, 12)
+        assert btree_order(block, k, p, r) == (block + k + r) // (k + r + p)
+    assert btree_order(64, 4, 4, 4) == 6 and 6 * 4 + 5 * 8 == 64
+    assert max(d for d in range(1, 100) if 2 * d * 20 + (2 * d + 1) * 6 <= 1024) == 19
+    assert btree_order(512 - 32, 8, 4, 8) == 24
+    p = btree_order(512, 10, 5, 8)
+    assert p == 23 and inner_order(512, 10, 5) == 34
+    key("it-2004-it-79", "C")
+
+
+@proves("trick-leaves-first", "ex-two-levels", "ex-hundred", "ex-highest", "cse-1999-b-69")
+def bounds():
+    """The formulas against trees whose nodes are counted, and against every size of a small tree that can be built."""
+    for order in range(3, 12):
+        for h in range(1, 5):
+            assert fewest(order, h) == 2 * math.ceil(order / 2) ** (h - 1) - 1
+            assert sum(order**i * (order - 1) for i in range(h)) == order**h - 1
+    assert (fewest(3, 3), 3**3 - 1) == (7, 26) and (fewest(4, 2), 4**2 - 1) == (3, 15) and fewest(100, 4) == 249_999 and 100**3 - 1 >= 249_998
+    assert max(h for h in range(1, 9) if fewest(100, h) <= 10**6) == 4 and math.ceil(math.log2(10**6 + 1)) == 20
+    for m in (2, 3, 5):
+        for h in (1, 2, 3):
+            leaves = 2 * m ** (h - 1)
+            assert leaves * (m - 1) == fewest(2 * m - 1, h + 1) - (fewest(2 * m - 1, h) if h else 0)
+    answer = str(BANK["cse-1999-b-69"]["answer"])
+    assert "2m^{h-1}(m-1)" in answer and "(2m-1)^h(2m-2)" in answer
 
 
 finish("10-indexing")

@@ -40,7 +40,7 @@ export const views: Views = {
       const span = small ? s.block : Math.min(s.block, s.ptr + one * 8)
       const at = (g: number, end?: 'left' | 'over', tex: [string, string][] = []): AnyPanel[] => {
         let pos = 0
-        const bars = pieces(form, s, small ? g : Math.min(g, 7)).map((x) => ({ id: x.id, from: pos, to: (pos += x.size), label: x.name, tag: x.size / span > 0.028 ? x.tag : '', tone: (x.group === g && !end ? 'now' : x.tag === 'K' ? 'done' : 'seen') as Tone }))
+        const bars = pieces(form, s, small ? g : Math.min(g, 7)).map((x) => ({ id: x.id, from: pos, to: (pos += x.size), label: x.name, tag: x.size / span > 0.055 ? x.tag : '', tone: (x.group === g && !end ? 'now' : x.tag === 'K' ? 'done' : 'seen') as Tone }))
         const rest = small ? s.block - pos : span - pos
         const tail = !small && g >= 7 ? [{ id: 'more', from: pos, to: span, label: 'and so on', tag: '…', tone: 'gone' as const }] : end && rest > 0 ? [{ id: 'left', from: pos, to: s.block, label: `${rest} B left`, tag: rest / span > 0.12 ? `${rest}` : '', tone: end === 'over' ? 'bad' as const : 'gone' as const }] : []
         return [

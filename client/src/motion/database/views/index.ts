@@ -2,6 +2,7 @@
 import { view, type Views } from '../../compiler/view.ts'
 import { views as files } from '../index/files.ts'
 import { views as hashing } from '../index/hashing.ts'
+import { views as lab } from '../index/lab.ts'
 import { views as nodes, type Form } from '../index/nodes.ts'
 import { views as trees } from '../index/trees.ts'
 import { btreeOrder, build, drawn, height, innerOrder, leafOrder, levelsFor, range, remove, search, type Drawn, type Kind, type Sizes } from '../rules/btree.ts'
@@ -31,6 +32,7 @@ export const views: Views = {
   ...trees,
   ...nodes,
   ...hashing,
+  ...lab,
   /** A task on one of the figures above: the number is worked out, and a wrong answer is shown the way. */
   ask: view<{ ask: string; lines?: string[]; clue?: string; label: string; options: string[]; what: What; run: string; data: Record<string, never> }>({
     problems: (d) => (views[d.run]?.make ? [] : [`there is no view ${d.run}`]),

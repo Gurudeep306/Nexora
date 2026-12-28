@@ -1,7 +1,9 @@
 """Chapter 10: what the lessons and figures say, worked out again (_lib_btree.py, _lib_hash.py, _lib_storage.py)."""
+import json
 import math
 
 from _figs10 import BLOCK, ENTRY, FIGS, KEYS12, MIXED, RECORD, ROWS, STUDENTS
+from _lib_btree import Tree, btree_order, build, drawn, inner_order, leaf_order, sound
 from _lib_storage import lay, worst_halvings
 
 FIGS.check()
@@ -39,3 +41,44 @@ a = FIGS["ask-blocks"]
 d = a["data"]
 right = sum(stack(lay(d["records"], d["record"], d["block"]), d["block"] // d["entry"]))
 assert d["block"] // d["record"] == 8 and d["block"] // d["entry"] == 40 and right == 39 and "39" in a["options"]
+
+
+# ── b-trees ─────────────────────────────────────────────────────────────────
+def b(order, keys, **how):
+    return build(keys, order, type="b", **how)
+
+
+def grown(start, order, keys, **how):
+    """A tree that is written down, and keys that go in."""
+    t = Tree(order, **how)
+    t.root = json.loads(json.dumps(start))
+    sound(t)
+    for k in keys:
+        t.add(k)
+    return t
+
+
+t = b(3, range(1, 8))
+assert t.splits == {"leaf": 3, "inner": 1} and len(drawn(t)) == 3
+f = FIGS["b-after"]
+t = grown(f["start"], 3, [45, 25], type="b")
+assert drawn(t)[:2] == [[[30, 60]], [[20], [45], [80]]]
+assert btree_order(1024, 12, 6, 8) == 40 and 40 * 6 + 39 * 20 == 1020
+for name in ("b-search", "b-remove"):
+    grown(FIGS[name]["start"], 4, [], type="b")
+
+
+def fewest(order, levels):
+    """Keys of the thinnest B-tree: its nodes counted level by level."""
+    least = -(-order // 2)
+    keys, nodes = 1, 2
+    for _ in range(levels - 1):
+        keys, nodes = keys + nodes * (least - 1), nodes * least
+    return keys
+
+
+def most(order, levels):
+    return sum(order**i * (order - 1) for i in range(levels))
+
+
+assert (fewest(5, 3), most(5, 3)) == (17, 124)

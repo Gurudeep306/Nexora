@@ -6330,7 +6330,8 @@
       "pitfalls": [
         "Splitting with K20 as the middle key instead of K15."
       ],
-      "verification": "All nodes after both insertions hold 1–2 keys and the in-order listing is K10 K15 K20 K25 K30 K40 K50 K60 K70 K80."
+      "verification": "All nodes after both insertions hold 1–2 keys and the in-order listing is K10 K15 K20 K25 K30 K40 K50 K60 K70 K80.",
+      "shortcut": "Draw only the path. K15 goes to (K10, K20): K15 is the middle and moves up beside K30. K25 now belongs behind K20: (K20, K25). The changed nodes are (K15, K30), (K10) and (K20, K25). One candidate matches: A.\n\n- **Works when:** few keys are inserted.\n- **Fails when:** you place K25 in the old tree. The first split has already moved the border."
     },
     "it-2007-cs-85": {
       "approach": "Delete an internal key by replacing it with its in-order successor, then repair underflow by merging with a 1-key sibling or borrowing from a 2-key sibling through the parent.",
