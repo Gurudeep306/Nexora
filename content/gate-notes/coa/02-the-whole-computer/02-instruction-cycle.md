@@ -103,8 +103,10 @@ An instruction and a number look exactly the same in memory: 16 bits. Only **whe
 :::machine{#fig-pc spec="coa-02-pc" depth="quick"}
 :::
 
-**Rule:** while an instruction runs, PC already holds the address of the **next** one:
+**Rule:** while an instruction runs, PC already holds the address of the **next** one.
+
 $$\text{PC} = \text{address of this instruction} + \text{its length}$$
+
 If all instructions are $s$ long and none jumps, then after $k$ of them $\text{PC} = \text{start} + k \cdot s$.
 
 The length is counted in the units of an address. If memory is numbered in bytes, it is counted in bytes. If every address names a word, it is counted in words.
@@ -194,7 +196,7 @@ The one at **address 1**. Whoever starts from 3 gets 0, one instruction too earl
 
 An instruction seems to be one piece of work. But memory is far slower than the processor, so its time depends mostly on the **number of trips**.
 
-**Picture it:** you ask in an office for a file. The clerk says: “The number of the shelf is written in the book over there.” You walk to the book, read the number, then walk to the shelf. That was two walks for one file. If the clerk had told you the shelf at once, it would have been one.
+**Picture it:** you need a file from an office. “The number of its shelf is in that book”, says the clerk. You walk to the book, then to the shelf: two walks for one file. Told the shelf at once, you walk only once.
 
 - A **trip** is one word over the data bus, there or back.
 - Work inside the processor is no trip: registers, the ALU, adding to an address.
@@ -233,7 +235,7 @@ The instruction is 2 words long. The second word is the address B. How many trip
 **Spot it:** “memory cycles”, “memory references” or “memory accesses”, together with `@`, `A[R0]` or an instruction of several words.
 
 :::trick{#trick-trips title="Words, reads, writes" depth="quick"}
-Write three numbers in a row: words of the instruction, reads, writes. Then see which part is asked. “During the **execution** cycle” leaves the first number out.
+Write three numbers: words of the instruction, reads, writes. “During the **execution** cycle” leaves the first one out.
 
 - **Works when:** one trip brings one word, and there is no cache in the question.
 - **Fails when:** a trip brings more than a word, or an operand is longer than a word. Then divide by what one trip brings, and round up.

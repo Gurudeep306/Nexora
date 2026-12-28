@@ -1,106 +1,129 @@
-# Computer Organisation & Architecture (`coa`): build plan
+# Computer Organisation and Architecture (`coa`): the job book
 
-**State today:** nothing written. Start at N0. PYQs: **272** (`coa/cache` 75,
-`coa/pipeline` 56, `coa/isa` 53, `coa/io` 37, `coa/memory` 27,
-`coa/datapath` 17, `coa/perf` 7; 29 flagged `needsReview`, 16 with figures).
-Also check the 167 `legacy` PYQs (topic `microprocessor` etc.): list any that
-belong to COA in the outline as "legacy, optional" — do not re-tag the bank.
+How separate sessions write this course at the same time. Read this first, then:
 
-**Official GATE CSE syllabus (verify against the current PDF):** machine
-instructions and addressing modes; ALU, data-path and control unit; instruction
-pipelining, pipeline hazards; memory hierarchy: cache, main memory and
-secondary storage; I/O interface (interrupt and DMA mode).
+| File | What it holds |
+|---|---|
+| [`docs/gate/coa/OUTLINE.md`](../coa/OUTLINE.md) | Every lesson with its fixed slug, every kind of question with its animation, all 272 past questions |
+| [`docs/teaching/FLOW.md`](../../teaching/FLOW.md) | How a lesson opens and explains |
+| [`docs/gate/toc/BENCHMARK.md`](../toc/BENCHMARK.md), [`docs/gate/cn/BENCHMARK.md`](../cn/BENCHMARK.md) §1 and §2 | The bar for lessons, for formulas and for animations |
+| [`docs/ui/computer-figures.md`](../../ui/computer-figures.md) (and [`network-figures.md`](../../ui/network-figures.md) under it) | How every figure is made |
+| [`README.md`](README.md) | The pipeline: folders, frontmatter, checks |
 
-**Already taught in Digital Logic — link, never re-teach:** number systems,
-2's complement, IEEE-754 floating point and its arithmetic, Booth's
-multiplication, adders (ripple, carry look-ahead), array multipliers,
-flip-flops, registers, counters, ROM/PLA. Use `[…](/gate/notes/dl/<id>)` links
-and a one-paragraph reminder at most.
+**Where they differ:** the owner's words, then `FLOW.md`, this file, the benchmarks, `README.md`.
+**The model:** `content/gate-notes/coa/02-the-whole-computer/02-instruction-cycle.md`, read at `/courses/coa/instruction-cycle`, with its figures
+`machines/coa-02-*.json` and its check `_checks/coa/ch02_instruction_cycle.py`. Every lesson is held to it.
 
-## Suggested chapter structure (confirm or improve in N1)
+## What the owner asked for (2026-12-28)
 
-| # | Chapter | Main topics |
-|---|---|---|
-| 1 | Basic computer organisation | Von Neumann model, the instruction cycle (fetch–decode–execute), registers (PC, IR, MAR, MDR, AC), bus organisation, performance: CPI, MIPS, execution time, Amdahl's law |
-| 2 | Instruction set architecture | Instruction formats (0/1/2/3-address), opcode design and expanding opcodes (counting instructions from bit budgets — a GATE favourite), addressing modes with effective-address computation, RISC vs CISC, stack machines, subroutine call and return |
-| 3 | Data path and control unit | Single-bus and multi-bus data paths, register transfer and micro-operations, control signals per step; hardwired vs microprogrammed control, control word formats (horizontal/vertical), control memory size calculations |
-| 4 | Pipelining | Pipeline stages and timing, speedup and efficiency, structural/data/control hazards, stalls and forwarding (bypassing), load-use hazards, branch penalty and prediction, delayed branch, non-uniform stage delays and latch overhead, the pipeline timing (space–time) diagram |
-| 5 | Memory hierarchy and main memory | Locality, hierarchy levels, average memory access time (hierarchical vs simultaneous access), memory organisation (chips, banks, interleaving), address decoding, RAM/ROM types |
-| 6 | Cache memory | Direct-mapped, fully associative, k-way set-associative; tag/index/offset split; replacement (LRU, FIFO, optimal); write-through vs write-back, write-allocate; hit/miss counting on address traces; multi-level caches; cache size and tag-memory calculations; 3 Cs of misses |
-| 7 | Secondary storage and virtual memory (COA view) | Disk geometry, seek/rotation/transfer time, capacity and formatting; TLB and page tables as GATE asks them in COA (link `os` for the OS side) |
-| 8 | I/O organisation | I/O interfaces, programmed I/O, interrupt-driven I/O (vectored, priority, daisy chain), DMA (burst, cycle stealing, transparent), data transfer rates and CPU-time-percentage calculations |
+- The best place in the world to learn this subject, and very visual: it is a subject you understand by seeing it.
+- From scratch to the top, in order. At one point the whole computer is explained, with everything in it.
+- Proper diagrams, animations from start to end, pictures the reader can **work with**, in the GATE part too.
+- Explained as a very good teacher would.
+- The GATE syllabus first, complete. After it an extra part: how computers became what they are today.
 
-## Live Labs (build in N3; register in `index.ts` and `LAB_TABS`)
+## The syllabus (GATE 2027, official)
 
-| Lab id | Chapter | Tabs | What the reader does |
-|---|---|---|---|
-| `cpu-cycle-lab` | 1, 3 | `cycle`, `datapath` | Step a tiny accumulator machine through fetch–decode–execute: registers and buses lighting, RTL per step, control signals listed |
-| `isa-lab` | 2 | `encode`, `modes` | Design an instruction format from a bit budget (expanding opcodes, count of instructions); compute effective addresses for each addressing mode on a memory snapshot |
-| `pipeline-lab` | 4 | `timing`, `hazards`, `branches` | Enter an instruction sequence (or pick a PYQ-style one); see the space–time diagram, hazards detected, stalls inserted, forwarding paths drawn; toggle forwarding/prediction and watch cycles change |
-| `cache-lab` | 6 | `map`, `trace`, `size` | Choose cache size, block size, associativity, replacement and write policy; split an address into tag/index/offset; run an address trace with hits/misses, evictions and LRU order animating; compute tag-memory and total cache bits |
-| `memory-lab` | 5, 7 | `amat`, `disk`, `interleave` | AMAT calculator for 1–3 levels (hierarchical vs simultaneous); disk access time; memory interleaving and chip-array building |
-| `io-lab` | 8 | `interrupt`, `dma` | Timeline of programmed vs interrupt-driven vs DMA transfer, with CPU busy percentage computed; interrupt priority and daisy chain |
+“Instruction set and addressing modes. Design of arithmetic and logic unit (ALU). Design of control unit – hardwired and microprogrammed. Memory interfacing and
+hierarchy: performance, cache memory mapping. I/O interface (interrupt and DMA). Instruction pipelining, pipeline hazards.” New against 2026: the design of the ALU
+and of both control units, and memory interfacing, are named.
 
-Viz engine upgrades needed first (see `animations.md` §3): **`wave`** (timing
-and space–time diagrams), **`code`** (instruction sequences), **`stack`**
-(subroutine calls), `state` (control FSM).
+**Taught in Digital Logic, link and never teach twice:** number systems, two's complement, floating point, Booth, gates and minimising, flip-flops in depth, counters,
+PLA. **Taught in Operating Systems:** page replacement, disk scheduling. One line of reminder and a link.
 
-## Animations every lesson set must include (≥ 6 per lesson; this list is the floor)
-- The instruction cycle: PC → MAR → memory → MDR → IR → decode → execute, with
-  the bus and registers lighting in order.
-- Effective-address computation for each addressing mode on the same memory.
-- Expanding opcodes: the bit budget splitting into instruction groups.
-- Stack machine evaluating an expression with push/pop.
-- Single-bus data path executing one instruction micro-operation by micro-operation.
-- Hardwired control as an FSM; microprogrammed control stepping through
-  control memory with the micro-PC.
-- The pipeline space–time diagram filling cycle by cycle; ideal vs with stalls.
-- Data hazard detected → stall bubbles inserted → the same with forwarding
-  arrows (EX→EX, MEM→EX); load-use stall that forwarding cannot remove.
-- Branch penalty and flushed instructions; delayed branch slot.
-- Non-uniform stages: the clock set by the slowest stage plus latch delay.
-- Locality: an access pattern lighting memory cells over time.
-- AMAT computed level by level (both access models).
-- Address split into tag/index/offset for each mapping.
-- A cache trace for direct-mapped, 2-way and fully associative caches on the
-  same trace (hits/misses, evictions, LRU order).
-- Write-through vs write-back: memory traffic counted.
-- Multi-level cache miss path.
-- Memory interleaving: consecutive words across banks.
-- Disk: platter, track, sector; seek + rotational latency + transfer.
-- TLB hit/miss path into the page table.
-- Interrupt handling sequence (save PC, vector, ISR, return); daisy-chain priority.
-- DMA cycle stealing vs burst on a bus timeline, CPU percentage computed.
+## Who owns what
 
-## Verification (`_checks/coa/`)
-Write `coalib.py`: CPI/MIPS/speedup calculators, an instruction-format counter,
-an EA evaluator, a pipeline simulator (stages, hazards, stall rules with and
-without forwarding, branch handling) that outputs the space–time table, a cache
-simulator (mapping, replacement, write policies, multi-level) that outputs
-per-access hit/miss and the final contents, AMAT, disk and DMA calculators.
-Every number, trace and diagram in lessons and PYQs is recomputed; pipeline and
-cache scenes are generated from these simulators.
+| Part | Chapters | Lessons | Past questions | Views files |
+|---|---|---|---|---|
+| **A** From a switch to the whole computer, performance | `01`, `02` (without lesson 02), `03` | 11 | 9 | `logic.ts`, `cpu.ts`, `speed.ts` |
+| **B** Instructions | `04` | 8 | 49 | `formats.ts`, `modes.ts` |
+| **C** ALU, data path, control | `05`, `06` | 10 | 18 | `alu.ts`, `control.ts` |
+| **D** Pipelining | `07` | 9 | 56 | `pipeline.ts`, `hazards.ts` |
+| **E** Main memory, disk, virtual memory | `08`, `10` | 8 | 35 | `memory.ts`, `disk.ts` |
+| **F** Cache | `09` | 9 | 71 | `cache.ts` |
+| **Base** Input and output, the whole machine, the course home, joining all parts | the model lesson, `11`, `12` | 10 | 34 | `io.ts`, `revision.ts`, `course.ts`, `story.ts`, `example.ts` |
+| **Beyond** How computers became what they are | from `13`, outline `docs/gate/coa/BEYOND.md` | | 0 | `evolution.ts`, `modern.ts`, `gpu.ts`, `today.ts` |
 
-**Pipeline PYQs are ambiguous by nature** (whether writes and reads share a
-cycle, whether forwarding exists, where branches resolve). For each one, state
-the assumptions the official key uses before solving, and verify the key under
-those assumptions.
+**Yours alone:** your chapter folders (`_meta.json`, lessons, `practice.json`); figures `coa/machines/coa-NN-….json` with your chapter numbers; your views files in
+`client/src/motion/computer/views/` (they exist, are registered, and are empty except `logic.ts` and `cpu.ts`); new files `computer/rules/<topic>.ts`,
+`computer/boards/<name>.ts` and folders `computer/<views file>/`; checks `_checks/coa/chNN_*.py` and `_checks/coa/_<topic>.py`; tests `tests/computer-<topic>.test.js`;
+errata `_errata/coa-NN.md`.
 
-## Textbooks and free sources (fact-checking only)
-Hamacher–Vranesic–Zaky, *Computer Organization*; Patterson–Hennessy,
-*Computer Organization and Design*; Hennessy–Patterson, *Computer Architecture:
-A Quantitative Approach*; Mano, *Computer System Architecture*; Stallings,
-*Computer Organization and Architecture*; NPTEL Computer Architecture
-(IIT Madras/Kharagpur); MIT 6.004 notes (free); Berkeley CS61C notes (free).
+| Shared file | Rule |
+|---|---|
+| `computer/panels/`, `picture.ts`, `spec.ts`, `computer.css`, `rules/n16.ts`, `boards/computer.ts`, `client/src/motion/network/`, `motion/compiler/` | The base. Found a bug, or need a shape? A small addition in a commit of its own, reported, so the others get it. Never change what is there |
+| `_checks/coa/coalib.py`, `_practice.py`, `_tricks.py`, `_n16.py` | Add, never change |
+| `src/gate/solutions/<paper>.json` | Only your own question ids. Never reformat the file |
+| `docs/gate/coa/OUTLINE.md` | Only your own chapters and their rows in the table |
+| `coa/_meta.json`, `content/nexus/coa.json`, `content/syllabus/`, `AGENTS.md`, this file | The base |
+| `src/gate/notes/*.json`, `coa/_coverage.md`, `content/courses/_tree.json`, `client/src/lib/site-counts.json` | Built by scripts. **Do not commit them on your branch** (`git checkout -- <file>` before each commit); the shared branch builds them |
 
-## Traps the PYQs keep testing (make each a `:::trap`)
-Byte vs word addressing changes every address split; cache "size" usually
-excludes tag and valid bits — read the question; LRU vs FIFO differ only on a
-hit; direct-mapped conflict misses on alternating blocks; k-way: index bits =
-log2(sets), not log2(lines); speedup of a k-stage pipeline approaches k only for
-n ≫ k, and never with stalls; the slowest stage plus latch delay sets the
-clock; load-use needs a stall even with forwarding; hierarchical vs
-simultaneous AMAT formulas; disk rotational latency is half a rotation on
-average; DMA cycle stealing vs burst changes the CPU percentage; interrupt
-latency includes saving state; expanding-opcode counting must leave room for
-every group.
+A part may split or join lessons inside its own chapters when its plan is better: change the outline (rows, slugs, totals), keep the slugs that stay, say it in the report.
+
+## Branches
+
+- **The shared branch is `claude/project-thread-36pc8g`** until its pull request is merged, `main` after that. Start yours from it, and merge it again now and then.
+- Push after every finished lesson. Unpushed work is lost when a session stops.
+- **Parts do not merge to `main`** and open no pull request there: report the branch and what is finished. The base merges it in, builds the shared files and
+  releases. The subject is `hidden` (staff only) until the GATE part is complete.
+- Links to lessons of another part (`lesson:slug`) fail the build until that lesson exists. Write its name in plain words; the base makes the links at the end.
+
+## A lesson
+
+1. **Opening** as in `FLOW.md`: a real problem, `:::why`, `:::terms`, then **the idea on something from daily life as a figure**, then the same thing in hardware.
+   Set `"flow": true` in the chapter's `_meta.json`.
+2. **One main figure the reader works with** (the *Live* line of the outline): tap a switch, write a program, pull a number. Not one lesson without it. The reader changes
+   something, and what follows is computed. A control that only changes a colour does not count.
+3. **From known to new:** a new machine is drawn out of the last one. The whole computer of chapter 2 keeps its places and colours; the bus, the control unit, the
+   pipeline and the cache are the same parts looked at more closely.
+4. **One `##` section for each kind of question** of the outline: Picture it, the figure, the **Rule**, a worked example with `why` on every step, **Spot it:**, one or two
+   `:::trick`, three or more folded examples (easy, medium, gate; at least two with a figure), the past questions, our own questions.
+5. **Every formula is derived in a figure first** (`cn/BENCHMARK.md` §1) and has a worked example of its own. List it in `docs/gate/coa/formulas/NN.json` in the shape
+   given there: the formula sheet of chapter 12 is made from these files.
+6. **`:::world`**: a real chip, phone or program where it is seen, with a source, and when it is **not** so.
+7. **`practice.json`**: at least five questions with `common_wrong`, ids `nx-coa-NN-MM-qKK`.
+8. **Past questions:** work the key out in the check, then give its solution a `shortcut` (`Works when`, `Fails when`). Say which assumption the key uses, above all in
+   pipelines: may a register be written and read in one cycle, is there forwarding, where is a branch decided. A wrong key: `_errata/coa-NN.md`, and report it.
+9. **`:::summary`**, at most seven lines.
+
+## Words
+
+| Say | Not |
+|---|---|
+| processor (once: CPU) | microprocessor, engine |
+| trip to memory; memory cycle only where a question says so | memory reference, memory access as three different things |
+| the clock ticks, a cycle | T-state, except in old questions |
+| MDR (once: MBR) | both in turn |
+| line (of a cache), block (of memory) | block and line mixed |
+| KB, MB with 1 K = 1024 for memory; 10⁶ for rates, unless the question says otherwise | |
+
+Short plain sentences, points before paragraphs, no long dashes. Every word is explained before it is used.
+
+## Tools each part leaves behind
+
+A part whose questions are worked out by the same steps writes a rules file once, and every figure, answer and check uses it: **D** a pipeline simulator (stages, cycles per
+stage, forwarding, where a branch is decided, delay slots), **F** a cache simulator (size, block, ways, FIFO, LRU, optimal, write rules, two levels) and an address
+splitter, **B** an effective-address evaluator and a counter of opcodes, **C** register transfers on one, two and three buses, **E** chips and decoders, disk time.
+Each has its second engine in Python.
+
+## Facts
+
+Check against Hamacher, Vranesic and Zaky, *Computer Organization*; Patterson and Hennessy, *Computer Organization and Design*; Hennessy and Patterson, *Computer
+Architecture: A Quantitative Approach*; Mano, *Computer System Architecture*; manuals of the maker for a real chip. All text, examples and drawings are our own.
+
+## Order of work, and the checks
+
+1. Read the files above and the model lesson **in the browser**. Read every past question of yours in full.
+2. The rules file and its proof, then one lesson completely, looked at on a wide screen and at 360 px, light and dark. Push. Then the next.
+3. A second pass over all of them: missing kinds of question, figures that only decorate, sentences a beginner cannot follow.
+
+```bash
+npm run notes:build                                   # about a minute; refuses a figure that does not fit
+node scripts/gate-notes/toc-benchmark.mjs coa 04      # the measured part of the bar, for chapter 04
+node scripts/gate-notes/flow-check.mjs coa 04         # the opening
+python3 scripts/gate-notes/run_checks.py coa          # every number again
+node --test tests/computer-*.test.js                  # figures, N16, your rules
+cd client && npx tsc -b && npx oxlint src/motion/computer
+```
+
+A report names: the branch, the lessons that are finished, what was looked at, wrong keys, changes to shared files, what is open.
