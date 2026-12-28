@@ -8,6 +8,7 @@
         assert ...
 
     finish("02-the-whole-computer")   # fails while a trick, a folded example or a past question has no proof
+    finish("02-the-whole-computer/02-instruction-cycle")   # the same for one lesson, when each lesson has a check of its own
 """
 import glob
 import os
@@ -30,7 +31,9 @@ def proves(*ids):
 
 def finish(folder):
     """Every :::trick, every folded :::example and every embedded past question of the chapter has a proof, and no proof is left over."""
-    text = "".join(open(f, encoding="utf-8").read() for f in sorted(glob.glob(os.path.join(ROOT, "content/gate-notes/coa", folder, "*.md"))))
+    files = sorted(glob.glob(os.path.join(ROOT, "content/gate-notes/coa", folder + ".md" if "/" in folder else os.path.join(folder, "*.md"))))
+    assert files, f"there is no lesson {folder}"
+    text = "".join(open(f, encoding="utf-8").read() for f in files)
     tricks = set(re.findall(r'^:{3,}trick\{[^}\n]*#([a-z0-9-]+)', text, re.M))
     asked = set(re.findall(r'^:{3,}pyq\{[^}\n]*\bid="([^"]+)"', text, re.M))
     more = {m for line in re.findall(r'^:{3,}example\{([^\n]*view="row"[^\n]*)\}', text, re.M) for m in re.findall(r"#([a-z0-9-]+)", line)[:1]}

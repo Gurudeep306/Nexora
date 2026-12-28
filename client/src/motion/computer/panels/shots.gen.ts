@@ -1,2 +1,27 @@
 /* Written by scripts/coa/boards.mjs: the drawings that have a rendered picture in public/coa/boards. */
-export const SHOTS: string[] = []
+export const SHOTS: Record<string, string[]> = {
+  '108n6ep1cf5wt2': ['k3f3m9'],
+  '128fg3rmed0mk': ['owt5vo', 'rxrzt2', 'zg96t6'],
+  '16ty11x1wysuv6': ['ykzqkl'],
+  '17g7qss1mu36fx': ['ykzqkl'],
+  '19kgehw1lpr1s5': ['n74b6p'],
+  '1pcp9do1ejs3f1': ['1li6ijf'],
+  '1qxrmp919dhm6i': ['1tvlyzd'],
+  '1xmfqns17yyl8h': ['1nolrpu', '1q039ek', '1vg8md1', '2jyjso', 'o944xa'],
+  '4ykutb8pq38': ['ykzqkl'],
+  '5i2pt9j9rax6': ['13yakxy'],
+  '8hsikvpwbqkk': ['ykzqkl'],
+  'c223zw2125al': ['ykzqkl'],
+  'cvefow1oszq5l': ['n74b6p'],
+  'jqvuw959wdz2': ['1tvlyzd'],
+  'k3i2sp13yyr7i': ['si3cz0'],
+  'mdgmc4b151n9': ['16z3ews'],
+  'pm9o0jkd2mds': ['mlwfeu'],
+  'seg5wr1t9jt94': ['1nolrpu', '1q039ek', '1vg8md1', '2jyjso', 'o944xa'],
+  'spk2je1p5in0b': ['k3f3m9'],
+  'uw3aay3kosiz': ['ykzqkl'],
+  'w76cvnhmxcxc': ['owt5vo', 'rxrzt2', 'zg96t6'],
+  'x0aj0a1py240r': ['19x14gc'],
+  'ycgk3hyaluii': ['9nx4rd'],
+  'ylvfoytimqbn': ['1li6ijf'],
+}

@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "cpu/word",
+ "title": "A number that is an order",
+ "hint": "Compare the first four bits with the list of operation codes.",
+ "data": {
+  "tries": [
+   "4681"
+  ],
+  "narrow": true
+ }
+}

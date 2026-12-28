@@ -1,0 +1,14 @@
+{
+ "kind": "computer",
+ "view": "cache/pieces",
+ "title": "From memory to L1",
+ "data": {
+  "b1": 4,
+  "b2": 16,
+  "w1": 4,
+  "w2": 8,
+  "t1": 1,
+  "t2": 12,
+  "t3": 120
+ }
+}

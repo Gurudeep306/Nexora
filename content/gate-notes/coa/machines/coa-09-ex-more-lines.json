@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "cache/compare",
+ "title": "More lines, more misses?",
+ "data": {
+  "tries": [
+   "1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5"
+  ],
+  "ways": 3,
+  "waysOf": [
+   3,
+   4
+  ]
+ }
+}

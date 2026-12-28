@@ -40,6 +40,8 @@ export type Shape =
   | 'dot'
   /** Words alone. */
   | 'text'
+  /** A real object, for a story: `photo` names a picture of public/coa/things (4 wide, 3 high). Name and value stand under it. */
+  | 'photo'
 
 /** x, y, width, height in units of about 10 px, from the top left. */
 export type At = [x: number, y: number, w: number, h: number]
@@ -51,6 +53,7 @@ export interface BoardPart {
   /** Used where the name has no room. */
   short?: string
   hue?: Hue
+  photo?: string
   /** Where an 'alu' or a 'mux' gives its result; right when left out. */
   dir?: 'right' | 'down' | 'left' | 'up'
 }
@@ -74,6 +77,8 @@ export interface Drawing {
   rows: number
   parts: BoardPart[]
   wires: BoardWire[]
+  /** Not hardware (a desk, two clerks, lines of code): drawn quietly on the page instead of on a circuit board. */
+  plain?: boolean
 }
 /** Something that travels: an address, an instruction, a bit. It stops at the end of its last wire. */
 export interface Token {

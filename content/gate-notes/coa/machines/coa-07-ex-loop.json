@@ -1,0 +1,30 @@
+{
+ "kind": "computer",
+ "view": "pipeline/uneven",
+ "title": "The loop, written out",
+ "data": {
+  "machine": {
+   "stages": [
+    "S1",
+    "S2",
+    "S3"
+   ],
+   "read": "S1",
+   "work": "S3",
+   "mem": "",
+   "write": "S3",
+   "buffers": true
+  },
+  "programs": [
+   {
+    "name": "The table",
+    "lines": [
+     "I1: 2 1 1",
+     "I2: 1 2 1",
+     "I1: 2 1 1",
+     "I2: 1 2 1"
+    ]
+   }
+  ]
+ }
+}

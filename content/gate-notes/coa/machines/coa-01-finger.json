@@ -1,0 +1,246 @@
+{
+ "kind": "computer",
+ "view": "story/board",
+ "title": "The finger becomes a wire",
+ "wide": true,
+ "hint": "Watch what presses the switch before and after.",
+ "data": {
+  "wide": {
+   "cols": 30,
+   "rows": 19.4,
+   "parts": [
+    {
+     "id": "vdd",
+     "shape": "power",
+     "at": [
+      21.5,
+      0.3,
+      3,
+      2.7
+     ],
+     "name": "power"
+    },
+    {
+     "id": "lamp",
+     "shape": "lamp",
+     "at": [
+      21.5,
+      4,
+      3,
+      3
+     ],
+     "name": "lamp"
+    },
+    {
+     "id": "t",
+     "shape": "nfet",
+     "at": [
+      19.5,
+      9,
+      7,
+      6
+     ]
+    },
+    {
+     "id": "gnd",
+     "shape": "ground",
+     "at": [
+      21.5,
+      16,
+      3,
+      3
+     ],
+     "name": "ground"
+    },
+    {
+     "id": "hand",
+     "shape": "box",
+     "name": "A finger",
+     "at": [
+      1,
+      9.8,
+      11,
+      4.2
+     ]
+    },
+    {
+     "id": "other",
+     "shape": "box",
+     "name": "Another wire",
+     "at": [
+      1,
+      9.8,
+      11,
+      4.2
+     ],
+     "hue": "register"
+    }
+   ],
+   "wires": [
+    {
+     "id": "a",
+     "pts": [
+      [
+       23,
+       3
+      ],
+      [
+       23,
+       4
+      ]
+     ]
+    },
+    {
+     "id": "b",
+     "pts": [
+      [
+       23,
+       7
+      ],
+      [
+       23,
+       9
+      ]
+     ]
+    },
+    {
+     "id": "c",
+     "pts": [
+      [
+       23,
+       15
+      ],
+      [
+       23,
+       16
+      ]
+     ]
+    },
+    {
+     "id": "g",
+     "pts": [
+      [
+       12,
+       12
+      ],
+      [
+       19.5,
+       12
+      ]
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "title": "A lamp, a supply and a switch",
+    "why": "Current runs only in an unbroken ring: from the power, through the lamp, to the ground. The switch breaks the ring, so the lamp is dark.",
+    "values": {
+     "hand": "lets go",
+     "t": "0",
+     "lamp": "0"
+    },
+    "bits": {
+     "a": 0,
+     "b": 0,
+     "c": 0,
+     "g": 0
+    },
+    "tones": {
+     "t": "now"
+    },
+    "hide": [
+     "other"
+    ]
+   },
+   {
+    "title": "Press it",
+    "why": "The two ends touch, the ring is closed, and the lamp lights. A switch does nothing else: it closes a way, or opens it.",
+    "values": {
+     "hand": "presses",
+     "t": "1",
+     "lamp": "1"
+    },
+    "bits": {
+     "a": 1,
+     "b": 1,
+     "c": 1,
+     "g": 1
+    },
+    "tones": {
+     "lamp": "now"
+    },
+    "hide": [
+     "other"
+    ],
+    "result": "pressed: lamp on"
+   },
+   {
+    "title": "A finger is too slow",
+    "why": "You can press perhaps five times a second. A computer has billions of switches, and wants to work them billions of times a second. No hand can do that.",
+    "values": {
+     "hand": "5 a second"
+    },
+    "tones": {
+     "hand": "now"
+    },
+    "hide": [
+     "other"
+    ]
+   },
+   {
+    "title": "Let a wire press",
+    "why": "In a transistor no finger is needed. A voltage on the wire at the side, called the gate, closes the way. No voltage: the way is open.",
+    "values": {
+     "other": "0",
+     "t": "0",
+     "lamp": "0"
+    },
+    "bits": {
+     "a": 0,
+     "b": 0,
+     "c": 0,
+     "g": 0
+    },
+    "tones": {
+     "t": "now"
+    },
+    "hide": [
+     "hand"
+    ]
+   },
+   {
+    "title": "A voltage arrives",
+    "why": "The way closes and the lamp lights, just as before. But what pressed is now a wire, and a wire can come from anywhere.",
+    "values": {
+     "other": "1",
+     "t": "1",
+     "lamp": "1"
+    },
+    "bits": {
+     "a": 1,
+     "b": 1,
+     "c": 1,
+     "g": 1
+    },
+    "tones": {
+     "lamp": "now"
+    },
+    "hide": [
+     "hand"
+    ],
+    "result": "gate at 1: lamp on"
+   },
+   {
+    "title": "A switch can work a switch",
+    "why": "The wire at the gate may be the output of another switch. So switches can work each other, with nobody pressing anything. That is the whole secret of a computer.",
+    "tones": {
+     "other": "now"
+    },
+    "hide": [
+     "hand"
+    ]
+   }
+  ]
+ }
+}

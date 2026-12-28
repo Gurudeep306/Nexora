@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "pipeline/time",
+ "title": "Two designs",
+ "data": {
+  "tries": [
+   "5 5 5 5",
+   "4 4 4 4 4 4"
+  ],
+  "latch": 0,
+  "n": 20
+ }
+}

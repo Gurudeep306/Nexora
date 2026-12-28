@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "pipeline/clock",
+ "title": "From delays to a frequency",
+ "data": {
+  "tries": [
+   "4 2 5 3"
+  ],
+  "latch": 0
+ }
+}

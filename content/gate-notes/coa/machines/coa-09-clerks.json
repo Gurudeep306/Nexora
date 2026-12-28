@@ -1,0 +1,461 @@
+{
+ "kind": "computer",
+ "view": "story/board",
+ "title": "Two clerks, two cupboards",
+ "wide": true,
+ "data": {
+  "wide": {
+   "cols": 62,
+   "rows": 20,
+   "parts": [
+    {
+     "id": "you",
+     "shape": "box",
+     "name": "Visitor",
+     "at": [
+      0,
+      7.8,
+      13,
+      4.4
+     ],
+     "hue": "register"
+    },
+    {
+     "id": "a",
+     "shape": "box",
+     "name": "Clerk A",
+     "at": [
+      19,
+      1,
+      13,
+      4.4
+     ],
+     "hue": "alu"
+    },
+    {
+     "id": "b",
+     "shape": "box",
+     "name": "Clerk B",
+     "at": [
+      19,
+      14.6,
+      13,
+      4.4
+     ],
+     "hue": "alu"
+    },
+    {
+     "id": "sa",
+     "shape": "box",
+     "name": "Cupboard A, shelf 2",
+     "at": [
+      38,
+      1,
+      23,
+      4.4
+     ],
+     "hue": "memory"
+    },
+    {
+     "id": "sb",
+     "shape": "box",
+     "name": "Cupboard B, shelf 2",
+     "at": [
+      38,
+      14.6,
+      23,
+      4.4
+     ],
+     "hue": "memory"
+    },
+    {
+     "id": "desk",
+     "shape": "box",
+     "name": "Counter",
+     "at": [
+      43,
+      7.8,
+      13,
+      4.4
+     ],
+     "hue": "register"
+    }
+   ],
+   "wires": [
+    {
+     "id": "aska",
+     "pts": [
+      [
+       13,
+       9.2
+      ],
+      [
+       16,
+       9.2
+      ],
+      [
+       16,
+       3.2
+      ],
+      [
+       19,
+       3.2
+      ]
+     ],
+     "arrow": "end"
+    },
+    {
+     "id": "askb",
+     "pts": [
+      [
+       13,
+       10.8
+      ],
+      [
+       16,
+       10.8
+      ],
+      [
+       16,
+       16.8
+      ],
+      [
+       19,
+       16.8
+      ]
+     ],
+     "arrow": "end"
+    },
+    {
+     "id": "looka",
+     "pts": [
+      [
+       32,
+       3.2
+      ],
+      [
+       38,
+       3.2
+      ]
+     ],
+     "arrow": "end"
+    },
+    {
+     "id": "lookb",
+     "pts": [
+      [
+       32,
+       16.8
+      ],
+      [
+       38,
+       16.8
+      ]
+     ],
+     "arrow": "end"
+    },
+    {
+     "id": "givea",
+     "pts": [
+      [
+       49.5,
+       5.4
+      ],
+      [
+       49.5,
+       7.8
+      ]
+     ],
+     "arrow": "end"
+    },
+    {
+     "id": "giveb",
+     "pts": [
+      [
+       49.5,
+       14.6
+      ],
+      [
+       49.5,
+       12.2
+      ]
+     ],
+     "arrow": "end"
+    }
+   ]
+  },
+  "narrow": {
+   "cols": 34,
+   "rows": 34,
+   "parts": [
+    {
+     "id": "you",
+     "shape": "box",
+     "name": "Visitor",
+     "at": [
+      10.5,
+      0,
+      13,
+      4.4
+     ],
+     "hue": "register"
+    },
+    {
+     "id": "a",
+     "shape": "box",
+     "name": "Clerk A",
+     "at": [
+      0,
+      9,
+      13,
+      4.4
+     ],
+     "hue": "alu"
+    },
+    {
+     "id": "b",
+     "shape": "box",
+     "name": "Clerk B",
+     "at": [
+      18,
+      9,
+      13,
+      4.4
+     ],
+     "hue": "alu"
+    },
+    {
+     "id": "sa",
+     "shape": "box",
+     "name": "Cupboard A, shelf 2",
+     "at": [
+      0,
+      18,
+      16,
+      4.4
+     ],
+     "hue": "memory"
+    },
+    {
+     "id": "sb",
+     "shape": "box",
+     "name": "Cupboard B, shelf 2",
+     "at": [
+      18,
+      18,
+      16,
+      4.4
+     ],
+     "hue": "memory"
+    },
+    {
+     "id": "desk",
+     "shape": "box",
+     "name": "Counter",
+     "at": [
+      10.5,
+      28,
+      13,
+      4.4
+     ],
+     "hue": "register"
+    }
+   ],
+   "wires": [
+    {
+     "id": "aska",
+     "pts": [
+      [
+       14,
+       4.4
+      ],
+      [
+       14,
+       6.6
+      ],
+      [
+       6.5,
+       6.6
+      ],
+      [
+       6.5,
+       9
+      ]
+     ],
+     "arrow": "end"
+    },
+    {
+     "id": "askb",
+     "pts": [
+      [
+       20,
+       4.4
+      ],
+      [
+       20,
+       6.6
+      ],
+      [
+       24.5,
+       6.6
+      ],
+      [
+       24.5,
+       9
+      ]
+     ],
+     "arrow": "end"
+    },
+    {
+     "id": "looka",
+     "pts": [
+      [
+       6.5,
+       13.4
+      ],
+      [
+       6.5,
+       18
+      ]
+     ],
+     "arrow": "end"
+    },
+    {
+     "id": "lookb",
+     "pts": [
+      [
+       24.5,
+       13.4
+      ],
+      [
+       24.5,
+       18
+      ]
+     ],
+     "arrow": "end"
+    },
+    {
+     "id": "givea",
+     "pts": [
+      [
+       8,
+       22.4
+      ],
+      [
+       8,
+       30.2
+      ],
+      [
+       10.5,
+       30.2
+      ]
+     ],
+     "arrow": "end"
+    },
+    {
+     "id": "giveb",
+     "pts": [
+      [
+       26,
+       22.4
+      ],
+      [
+       26,
+       30.2
+      ],
+      [
+       23.5,
+       30.2
+      ]
+     ],
+     "arrow": "end"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "title": "A visitor wants a parcel",
+    "why": "The note says: Rao, shelf 2. Every shelf 2 holds one parcel, and there are two cupboards.",
+    "values": {
+     "you": "Rao, shelf 2"
+    },
+    "tones": {
+     "you": "now"
+    }
+   },
+   {
+    "title": "Both clerks go at once",
+    "why": "Each has their own cupboard. Nobody waits until the other has looked, so two clerks need no more time than one.",
+    "tones": {
+     "aska": "now",
+     "askb": "now",
+     "a": "seen",
+     "b": "seen"
+    },
+    "tokens": [
+     {
+      "id": "n1",
+      "name": "shelf 2",
+      "via": [
+       "aska"
+      ]
+     },
+     {
+      "id": "n2",
+      "name": "shelf 2",
+      "via": [
+       "askb"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Each reads the name on a parcel",
+    "why": "The shelf alone proves nothing: many people have shelf 2. Only the name on the parcel tells whose it is.",
+    "values": {
+     "sa": "Das",
+     "sb": "Rao"
+    },
+    "tones": {
+     "looka": "now",
+     "lookb": "now",
+     "sa": "seen",
+     "sb": "seen"
+    }
+   },
+   {
+    "title": "One says no, one says yes",
+    "why": "Das is not Rao. Rao is Rao. At most one clerk can say yes, because no parcel lies in both cupboards.",
+    "values": {
+     "a": "no",
+     "b": "yes"
+    },
+    "tones": {
+     "a": "gone",
+     "b": "done"
+    }
+   },
+   {
+    "title": "Only that parcel goes over the counter",
+    "why": "Somebody has to look at the two answers and let the right parcel pass. This small choice is the price of having two cupboards.",
+    "values": {
+     "desk": "parcel of Rao"
+    },
+    "tones": {
+     "giveb": "now",
+     "desk": "done"
+    },
+    "tokens": [
+     {
+      "id": "p",
+      "name": "Rao",
+      "via": [
+       "giveb"
+      ]
+     }
+    ],
+    "result": "two looks at once, then one choice"
+   }
+  ]
+ }
+}

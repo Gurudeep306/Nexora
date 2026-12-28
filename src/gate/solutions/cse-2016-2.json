@@ -2120,7 +2120,8 @@
         ],
         "upto": 0,
         "cursor": 0
-      }
+      },
+      "shortcut": "G: 3 / 2 per job, F: 5 / 2 per job. F is narrow: 10 jobs on 2 units are 5 rounds. One G before it: $3 + 5 \\times 5 = 28$.\n\n- **Works when:** two units of G feed both units of F at the same moment.\n- **Fails when:** there is only one G. Then the second F starts 3 ns later."
     },
     "cse-2016-2-cs-31": {
       "approach": "Add the bit widths of all fields, round up to whole bytes, multiply by 100.",
@@ -2189,7 +2190,7 @@
         "number": 24,
         "matchesKey": true
       },
-      "shortcut": "$\\log_2(512\\text{K}/8)=\\log_2 64\\text{K}=16$; $40-16=24$.",
+      "shortcut": "One way has $512/8 = 64$ KB $= 2^{16}$ bytes. Tag $= 40 - 16 = 24$. The block size is missing because nobody needs it.\n\n- **Works when:** capacity, ways and address length are given.\n- **Fails when:** the number of sets is asked. That needs the block.",
       "verification": "With 64 B blocks: offset 6, sets $2^{19}/(8\\cdot64)=1024$ ⇒ index 10; $40-10-6=24$ ✓."
     },
     "cse-2016-2-cs-33": {
@@ -2221,7 +2222,8 @@
         "Splitting $\\tau_1$ (looks first in the equation) instead of the largest stage $\\tau_2$.",
         "Doubling the frequency to 6 GHz — the new bottleneck is $\\tau_1$, not half of $\\tau_2$."
       ],
-      "verification": "$f_{new}/f_{old}=8/6=4/3$, and $3\\times\\tfrac43=4$."
+      "verification": "$f_{new}/f_{old}=8/6=4/3$, and $3\\times\\tfrac43=4$.",
+      "shortcut": "Take τ3 = 3: then τ1 = 6 and τ2 = 8. The longest, 8, becomes 4 and 4, so the new longest is 6. $3 \\times 8 / 6 = 4$ GHz.\n\n- **Works when:** only ratios are given and latches cost nothing.\n- **Fails when:** you look only at the two pieces: 3 × 8 / 4 = 6 GHz forgets that τ1 = 6 is now the longest."
     },
     "cse-2016-2-cs-34": {
       "approach": "In a min-heap every ancestor of 9 is smaller than 9, so at most 8 ancestors fit: depth ≤ 8; and a chain $1\\to2\\to\\dots\\to9$ achieves it since the heap has depths 0–9.",

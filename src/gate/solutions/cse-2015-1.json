@@ -2976,7 +2976,8 @@
         "Answering 5 (number of stages) — the old CPI was 4, not 5, and the clock got slower.",
         "Forgetting the clock-rate change (would give 4)."
       ],
-      "verification": "Equivalently $S = \\dfrac{\\text{CPI}_{np}}{\\text{CPI}_{p}} \\times \\dfrac{f_{p}}{f_{np}} = 4 \\times \\dfrac{2}{2.5} = 3.2$."
+      "verification": "Equivalently $S = \\dfrac{\\text{CPI}_{np}}{\\text{CPI}_{p}} \\times \\dfrac{f_{p}}{f_{np}} = 4 \\times \\dfrac{2}{2.5} = 3.2$.",
+      "shortcut": "Cycles by GHz: old $4 / 2.5 = 1.6$ ns, new $1 / 2 = 0.5$ ns. $S = 3.2$. The five stages are not needed.\n\n- **Works when:** no stalls, so the new CPI is 1.\n- **Fails when:** you take $4 / 1 = 4$ or 5: the clock became slower."
     },
     "cse-2015-1-cs-39": {
       "approach": "Concept tested: **completeness of a single function (no constants)**. Simplify each function; a single function is complete iff $f(0,\\ldots,0) = 1$, $f(1,\\ldots,1) = 0$ and it is not self-dual. Or construct NAND from it directly.",

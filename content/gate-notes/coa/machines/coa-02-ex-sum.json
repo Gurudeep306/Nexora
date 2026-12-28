@@ -1,0 +1,52 @@
+{
+ "kind": "computer",
+ "view": "cpu/gap",
+ "title": "Add up three numbers",
+ "data": {
+  "ask": "sum = b[0] + b[1] + b[2]. Which operands are missing?",
+  "clue": "R2 collects, R1 points.",
+  "lines": [
+   "LI R1, b",
+   "LI R2, 0",
+   "LI R3, 3",
+   "loop: LOAD R4, 0(R1)",
+   "ADD R2, R2, {U1}",
+   "ADDI {U2}, 1",
+   "ADDI R3, R3, -1",
+   "BNE R3, R0, loop",
+   "STORE R2, sum",
+   "HALT",
+   "b: 5",
+   "7",
+   "9",
+   "sum: 0"
+  ],
+  "gaps": [
+   {
+    "key": "U1",
+    "options": [
+     "R1",
+     "R3",
+     "R4"
+    ]
+   },
+   {
+    "key": "U2",
+    "options": [
+     "R1, R1",
+     "R2, R2",
+     "R4, R4"
+    ]
+   }
+  ],
+  "answer": {
+   "U1": "R4",
+   "U2": "R1, R1"
+  },
+  "name": "sum",
+  "at": "sum",
+  "want": [
+   21
+  ]
+ }
+}

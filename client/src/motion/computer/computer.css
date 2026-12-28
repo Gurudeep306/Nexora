@@ -67,13 +67,19 @@
 .nt text.cu-digit-in { font: 700 13px var(--fig-mono); }
 .nt text.cu-digit-in.cu-bit-1 { fill: var(--fig-paper); }
 
+/* bits: an empty cell must show too */
+.nt .nt-cell:not([data-tone]) { stroke: var(--fig-faint); stroke-width: 1px; }
+
 /* memory */
-.cu-cell { fill: var(--cu-memory); stroke: transparent; }
-.cu-cell[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.5px; }
-.cu-cell[data-tone='seen'] { stroke: var(--cu-memory-edge); stroke-width: 1.5px; }
-.cu-cell[data-tone='done'] { stroke: var(--fig-ink); stroke-width: 2px; }
+.cu-cell { fill: #1d2429; stroke: #38454c; stroke-width: 1px; }
+.cu-cell[data-tone='now'] { stroke: #ffc53d; stroke-width: 2.5px; }
+.cu-cell[data-tone='seen'] { stroke: #3fae7f; stroke-width: 1.5px; }
+.cu-cell[data-tone='done'] { stroke: #aebbc1; stroke-width: 2px; }
 .cu-cell[data-tone='bad'] { stroke: var(--err); stroke-width: 2.5px; }
 .cu-cell[data-tone='gone'] { fill: none; stroke: var(--fig-faint); stroke-dasharray: 3 3; }
+.nt text.cu-word { fill: #d5f5e6; }
+.nt text.cu-word[data-tone='now'] { fill: #ffd76b; }
+.nt text.cu-word[data-tone='gone'] { fill: var(--text-2); }
 .cu-pointer { fill: none; stroke: var(--fig-line); stroke-width: 1.75px; stroke-linecap: round; stroke-linejoin: round; }
 .nt text.cu-pointer-t { font: 600 12px var(--fig-mono); }
 .cu-pointer[data-tone='now'] { stroke: var(--fig-accent); }
@@ -100,3 +106,61 @@
 .nt text.cu-row-n[data-tone='now'] { fill: var(--fig-accent); }
 .cu-forward { fill: none; stroke: var(--fig-accent); stroke-width: 2.25px; }
 .cu-forward[data-tone='bad'] { stroke: var(--err); }
+
+/*
+  The circuit board. Every board figure lies on one, in light and in dark mode, like a photograph: what stands on it takes its
+  colours from here, not from the page. `.cs`: over a rendered picture (panels/bench.ts), which has the parts and the copper already.
+*/
+.nt .cb {
+  --fig-paper: #141b20; --fig-ink: #f3f6f7; --fig-line: #c9d2d6; --fig-quiet: #a9714f; --fig-faint: #4b5960; --fig-wash: #1c262c;
+  --fig-accent: #ffc53d; --fig-on-ink: #14181a; --text-2: #b4c0c5; --err: #ff6b6b;
+  --cu-control: #26282b; --cu-control-edge: #e5963b; --cu-register: #26282b; --cu-register-edge: #6aa5ee; --cu-alu: #26282b; --cu-alu-edge: #a48bdc;
+  --cu-memory: #26282b; --cu-memory-edge: #3fae7f; --cu-io: #26282b; --cu-io-edge: #dc6f9c;
+}
+.cu-bench { fill: #141d22; stroke: #2c3a41; stroke-width: 1px; }
+.cu-shot { clip-path: inset(0 round 7px); }
+.nt text.cu-name.cb { fill: #dfe5e7; }
+.nt text.cu-value.cb { fill: #7ef0c0; }
+.nt text.cu-value.cb[data-tone='now'] { fill: #ffd76b; }
+.nt text.cu-group-n.cb { fill: #cfd8db; letter-spacing: 0.01em; }
+.nt text.nt-label.cb { stroke: #182329; }
+.cs.cu-group { stroke: none; }
+.cs.cu-part, .cs.cu-part[data-layer] { fill: none; stroke: none; }
+.cs.cu-part[data-tone] { stroke-width: 2px; }
+.cs.cu-part[data-tone='now'] { stroke: var(--fig-accent); }
+.cs.cu-part[data-tone='seen'] { stroke: color-mix(in oklab, var(--e, #c9d2d6) 70%, transparent); }
+.cs.cu-part[data-tone='done'] { stroke: #f3f6f7; }
+.cs.cu-part[data-tone='bad'] { stroke: var(--err); }
+.cs.cu-part[data-tone='gone'] { fill: rgb(20 29 34 / 0.7); }
+.cs.cu-wire, .cs.cu-wire.cu-bus { stroke: none; }
+.cs.cu-head { fill: #d9a27c; }
+.cs.cu-wire[data-tone='now'], .cs.cu-wire.cu-bus[data-tone='now'] { stroke: var(--fig-accent); }
+.cs.cu-head[data-tone='now'] { fill: var(--fig-accent); }
+.cs.cu-wire[data-tone='seen'], .cs.cu-wire.cu-bus[data-tone='seen'] { stroke: rgb(255 214 150 / 0.55); }
+.cs.cu-wire[data-tone='done'], .cs.cu-wire.cu-bus[data-tone='done'] { stroke: #f3f6f7; }
+.cs.cu-wire[data-tone='bad'], .cs.cu-wire.cu-bus[data-tone='bad'] { stroke: var(--err); }
+.cs.cu-wire.cu-bit-1 { stroke: #ffc53d; stroke-width: 2.5px; }
+.cs.cu-head.cu-bit-1 { fill: #ffc53d; }
+.cs.cu-wire.cu-bit-x { stroke: rgb(255 255 255 / 0.35); }
+.cs.cu-dot { fill: none; }
+.cs:is(.cu-switch, .cu-lamp) { fill: none; stroke: none; }
+.cs.cu-switch.cu-bit-1 { fill: rgb(255 197 61 / 0.9); }
+.cs.cu-lamp.cu-bit-1 { fill: #ffc53d; stroke: rgb(255 197 61 / 0.35); stroke-width: 7px; }
+.nt text.cu-digit-in.cb { fill: #dfe5e7; }
+.nt text.cu-digit-in.cb.cu-bit-1 { fill: #1b1405; }
+.nt text.cu-legend { font-size: 10.5px; font-weight: 600; fill: #cfd8db; }
+.nt text.cu-legend.cu-bit-1 { fill: #3b2c05; }
+.nt text.cu-digit.cb { stroke: #182329; }
+.nt .nt-packet.cb[data-tone='now'] { fill: var(--fig-accent); }
+
+/* A drawing that is not hardware (`plain`): quiet boxes on the page, colour only for what happens now. */
+.cp.cu-part, .cp.cu-part[data-layer] { fill: var(--fig-wash); stroke: var(--fig-quiet); stroke-width: 1.2px; }
+.cp.cu-part[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.5px; }
+.cp.cu-part[data-tone='seen'], .cp.cu-part[data-tone='done'] { stroke: var(--fig-ink); stroke-width: 1.8px; }
+.cp.cu-part[data-tone='bad'] { stroke: var(--err); stroke-width: 2.5px; }
+.cp.cu-part[data-tone='gone'] { fill: none; stroke: var(--fig-faint); }
+.cp.cu-group[data-layer] { stroke: var(--fig-quiet); }
+.cu-photo-edge { fill: none; stroke: none; }
+.cu-photo-edge[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.5px; }
+.cu-photo-edge[data-tone='seen'], .cu-photo-edge[data-tone='done'] { stroke: var(--fig-line); stroke-width: 1.5px; }
+.cu-photo-edge[data-tone='bad'] { stroke: var(--err); stroke-width: 2.5px; }

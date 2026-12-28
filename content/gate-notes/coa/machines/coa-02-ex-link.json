@@ -1,0 +1,20 @@
+{
+ "kind": "computer",
+ "view": "cpu/link",
+ "title": "Where does the function stand?",
+ "hint": "First the linker adds, then the loader.",
+ "data": {
+  "main": [
+   "LI R1, 5",
+   "CALL R7, plus2",
+   "OUT R1",
+   "HALT"
+  ],
+  "lib": [
+   "ADDI R1, R1, 2",
+   "JR R7"
+  ],
+  "name": "plus2",
+  "load": 100
+ }
+}

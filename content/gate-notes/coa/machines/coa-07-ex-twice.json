@@ -1,0 +1,20 @@
+{
+ "kind": "computer",
+ "view": "hazards/run",
+ "title": "Two causes in one program",
+ "data": {
+  "machine": {
+   "decide": "EX"
+  },
+  "programs": [
+   {
+    "name": "Value and jump",
+    "lines": [
+     "ADD R1, R2, R3",
+     "BEQ R1, R0, 5",
+     "ADD R4, R2, R3"
+    ]
+   }
+  ]
+ }
+}

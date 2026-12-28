@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "cache/cut",
+ "title": "Cut this address yourself",
+ "wide": true,
+ "data": {
+  "addr": "0x2F4C",
+  "bits": 16,
+  "size": 2048,
+  "block": 16
+ }
+}

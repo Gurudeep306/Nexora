@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "logic/settle",
+ "title": "Right early, but is it safe?",
+ "hint": "After how many ns is the answer right?",
+ "data": {
+  "ns": 2,
+  "tries": [
+   "0011 + 0001"
+  ]
+ }
+}

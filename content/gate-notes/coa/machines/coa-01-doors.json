@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "logic/doors",
+ "title": "Two doors, one behind the other",
+ "wide": true,
+ "rest": "last",
+ "hint": "Raise the clock, then change D. Does Q notice?",
+ "data": {
+  "start": "0001"
+ }
+}

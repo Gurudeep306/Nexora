@@ -3,6 +3,10 @@
   one instruction a step. What happens is worked out by ../rules/n16.ts.
 */
 import { view, type Input, type Views } from '../../compiler/view.ts'
+import { grow, who, word } from '../cpu/meet.ts'
+import { glyph, keys, pixel, press } from '../cpu/press.ts'
+import { loop, trace } from '../cpu/runs.ts'
+import { gap, lengths, line, link, passes, walk } from '../cpu/tools.ts'
 import { NARROW, ROWS, SHOWN, WIDE } from '../boards/computer.ts'
 import { computer, type BoardPanel, type Drawing, type MemoryPanel, type NetLesson, type Token, type Tone } from '../picture.ts'
 import type { Panel } from '../../network/picture.ts'
@@ -272,6 +276,16 @@ function countTrips(d: Trips, src: string): NetLesson {
 }
 
 export const views: Views = {
+  /** The computer grows part by part, each because something was missing. */
+  grow,
+  /** A task: which part does each job? */
+  who,
+  /** One word as a number, with a sign, and as an instruction. */
+  word,
+  /** A run written down: one line of a table for each instruction. */
+  trace,
+  /** A loop with its test at the top or at the bottom, one line for each test. */
+  loop,
   /** One instruction of a program, move by move; the reader chooses which, or writes a program. */
   cycle: view<Data>({
     controls: (d) => [programs(d), { kind: 'number', key: 'n', label: 'Watch instruction', min: 1, max: 12, value: d.watch ?? 1 }],
@@ -281,6 +295,20 @@ export const views: Views = {
       return moves(p, ds, Math.min(ds.length, Number(input.n)) - 1, d.part)
     },
   }),
+  /** One line of C, the instructions it becomes and their words. */
+  line,
+  /** The two passes of an assembler; with lines of different length; two files, linker and loader. */
+  passes,
+  lengths,
+  link,
+  /** A program with missing operands: it is run with what the reader puts in. A pointer over an array of 4-byte numbers. */
+  gap,
+  walk,
+  /** One key press: the wires under the keys, the whole way, a letter as eight bytes, the address of a dot. */
+  keys,
+  press,
+  glyph,
+  pixel,
   /** The run of a whole program, one instruction a step. */
   program: view<Data>({
     controls: (d) => [programs(d)],

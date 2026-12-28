@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "cache/cut",
+ "title": "Cut it for sets",
+ "wide": true,
+ "data": {
+  "addr": "0x9E64",
+  "bits": 16,
+  "size": 4096,
+  "block": 32,
+  "ways": 4
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "kind": "computer",
+ "view": "pipeline/board",
+ "title": "Five instructions on the pipeline",
+ "wide": true,
+ "hint": "The bar in the diagram marks the cycle the board shows. Write your own program.",
+ "data": {
+  "programs": [
+   {
+    "name": "Five in a row",
+    "lines": [
+     "ADD R3, R1, R2",
+     "LOAD R4, 4(R2)",
+     "SUB R5, R2, R1",
+     "STORE R6, 8(R1)",
+     "OR R7, R1, R2"
+    ]
+   },
+   {
+    "name": "One needs another",
+    "lines": [
+     "ADD R3, R1, R2",
+     "LOAD R4, 4(R2)",
+     "SUB R5, R4, R1",
+     "ADD R6, R1, R2"
+    ]
+   }
+  ]
+ }
+}
