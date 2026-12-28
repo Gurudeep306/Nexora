@@ -1,75 +1,754 @@
 {
  "kind": "computer",
- "view": "control/cycles",
+ "view": "story/board",
  "title": "A bridge with one lane",
- "hint": "Compare: what does a second bridge change?",
+ "hint": "Three want to cross. How many minutes do they need?",
+ "wide": true,
  "data": {
-  "unit": "minute",
-  "does": {
-   "b1": "over",
-   "b2": "over"
+  "keep": false,
+  "wide": {
+   "cols": 62,
+   "rows": 42,
+   "plain": true,
+   "parts": [
+    {
+     "id": "r-l",
+     "shape": "photo",
+     "photo": "car-red",
+     "name": "Car 1",
+     "at": [
+      0.4,
+      0,
+      13,
+      9.75
+     ]
+    },
+    {
+     "id": "r-r",
+     "shape": "photo",
+     "photo": "car-red",
+     "name": "Car 1",
+     "at": [
+      48.6,
+      0,
+      13,
+      9.75
+     ]
+    },
+    {
+     "id": "g-l",
+     "shape": "photo",
+     "photo": "car-grey",
+     "name": "Car 2",
+     "at": [
+      0.4,
+      14,
+      13,
+      9.75
+     ]
+    },
+    {
+     "id": "g-r",
+     "shape": "photo",
+     "photo": "car-grey",
+     "name": "Car 2",
+     "at": [
+      48.6,
+      14,
+      13,
+      9.75
+     ]
+    },
+    {
+     "id": "b-l",
+     "shape": "photo",
+     "photo": "bus",
+     "name": "Bus",
+     "at": [
+      0.4,
+      28,
+      13,
+      9.75
+     ]
+    },
+    {
+     "id": "b-r",
+     "shape": "photo",
+     "photo": "bus",
+     "name": "Bus",
+     "at": [
+      48.6,
+      28,
+      13,
+      9.75
+     ]
+    },
+    {
+     "id": "br1",
+     "shape": "photo",
+     "photo": "bridge",
+     "name": "Bridge",
+     "at": [
+      22.5,
+      6.5,
+      17,
+      12.75
+     ]
+    },
+    {
+     "id": "br2",
+     "shape": "photo",
+     "photo": "bridge",
+     "name": "Bridge 2",
+     "at": [
+      22.5,
+      24,
+      17,
+      12.75
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "id": "r1",
+     "pts": [
+      [
+       13.7,
+       5
+      ],
+      [
+       18,
+       5
+      ],
+      [
+       18,
+       13
+      ],
+      [
+       44,
+       13
+      ],
+      [
+       44,
+       5
+      ],
+      [
+       48.3,
+       5
+      ]
+     ]
+    },
+    {
+     "id": "r2",
+     "pts": [
+      [
+       13.7,
+       5
+      ],
+      [
+       18,
+       5
+      ],
+      [
+       18,
+       30.5
+      ],
+      [
+       44,
+       30.5
+      ],
+      [
+       44,
+       5
+      ],
+      [
+       48.3,
+       5
+      ]
+     ]
+    },
+    {
+     "id": "g1",
+     "pts": [
+      [
+       13.7,
+       19
+      ],
+      [
+       18,
+       19
+      ],
+      [
+       18,
+       13
+      ],
+      [
+       44,
+       13
+      ],
+      [
+       44,
+       19
+      ],
+      [
+       48.3,
+       19
+      ]
+     ]
+    },
+    {
+     "id": "g2",
+     "pts": [
+      [
+       13.7,
+       19
+      ],
+      [
+       18,
+       19
+      ],
+      [
+       18,
+       30.5
+      ],
+      [
+       44,
+       30.5
+      ],
+      [
+       44,
+       19
+      ],
+      [
+       48.3,
+       19
+      ]
+     ]
+    },
+    {
+     "id": "b1",
+     "pts": [
+      [
+       13.7,
+       33
+      ],
+      [
+       18,
+       33
+      ],
+      [
+       18,
+       13
+      ],
+      [
+       44,
+       13
+      ],
+      [
+       44,
+       33
+      ],
+      [
+       48.3,
+       33
+      ]
+     ]
+    },
+    {
+     "id": "b2",
+     "pts": [
+      [
+       13.7,
+       33
+      ],
+      [
+       18,
+       33
+      ],
+      [
+       18,
+       30.5
+      ],
+      [
+       44,
+       30.5
+      ],
+      [
+       44,
+       33
+      ],
+      [
+       48.3,
+       33
+      ]
+     ]
+    }
+   ]
   },
-  "tries": [
+  "narrow": {
+   "cols": 32.6,
+   "rows": 32,
+   "plain": true,
+   "parts": [
+    {
+     "id": "r-l",
+     "shape": "photo",
+     "photo": "car-red",
+     "name": "Car 1",
+     "at": [
+      0,
+      0,
+      9,
+      6.75
+     ]
+    },
+    {
+     "id": "r-r",
+     "shape": "photo",
+     "photo": "car-red",
+     "name": "Car 1",
+     "at": [
+      23.6,
+      0,
+      9,
+      6.75
+     ]
+    },
+    {
+     "id": "g-l",
+     "shape": "photo",
+     "photo": "car-grey",
+     "name": "Car 2",
+     "at": [
+      0,
+      11,
+      9,
+      6.75
+     ]
+    },
+    {
+     "id": "g-r",
+     "shape": "photo",
+     "photo": "car-grey",
+     "name": "Car 2",
+     "at": [
+      23.6,
+      11,
+      9,
+      6.75
+     ]
+    },
+    {
+     "id": "b-l",
+     "shape": "photo",
+     "photo": "bus",
+     "name": "Bus",
+     "at": [
+      0,
+      22,
+      9,
+      6.75
+     ]
+    },
+    {
+     "id": "b-r",
+     "shape": "photo",
+     "photo": "bus",
+     "name": "Bus",
+     "at": [
+      23.6,
+      22,
+      9,
+      6.75
+     ]
+    },
+    {
+     "id": "br1",
+     "shape": "photo",
+     "photo": "bridge",
+     "name": "Bridge",
+     "at": [
+      10.8,
+      5.5,
+      11,
+      8.25
+     ]
+    },
+    {
+     "id": "br2",
+     "shape": "photo",
+     "photo": "bridge",
+     "name": "Bridge 2",
+     "at": [
+      10.8,
+      18.5,
+      11,
+      8.25
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "id": "r1",
+     "pts": [
+      [
+       9.1,
+       3.5
+      ],
+      [
+       10,
+       3.5
+      ],
+      [
+       10,
+       9.8
+      ],
+      [
+       22.6,
+       9.8
+      ],
+      [
+       22.6,
+       3.5
+      ],
+      [
+       23.5,
+       3.5
+      ]
+     ]
+    },
+    {
+     "id": "r2",
+     "pts": [
+      [
+       9.1,
+       3.5
+      ],
+      [
+       10,
+       3.5
+      ],
+      [
+       10,
+       22.8
+      ],
+      [
+       22.6,
+       22.8
+      ],
+      [
+       22.6,
+       3.5
+      ],
+      [
+       23.5,
+       3.5
+      ]
+     ]
+    },
+    {
+     "id": "g1",
+     "pts": [
+      [
+       9.1,
+       14.5
+      ],
+      [
+       10,
+       14.5
+      ],
+      [
+       10,
+       9.8
+      ],
+      [
+       22.6,
+       9.8
+      ],
+      [
+       22.6,
+       14.5
+      ],
+      [
+       23.5,
+       14.5
+      ]
+     ]
+    },
+    {
+     "id": "g2",
+     "pts": [
+      [
+       9.1,
+       14.5
+      ],
+      [
+       10,
+       14.5
+      ],
+      [
+       10,
+       22.8
+      ],
+      [
+       22.6,
+       22.8
+      ],
+      [
+       22.6,
+       14.5
+      ],
+      [
+       23.5,
+       14.5
+      ]
+     ]
+    },
+    {
+     "id": "b1",
+     "pts": [
+      [
+       9.1,
+       25.5
+      ],
+      [
+       10,
+       25.5
+      ],
+      [
+       10,
+       9.8
+      ],
+      [
+       22.6,
+       9.8
+      ],
+      [
+       22.6,
+       25.5
+      ],
+      [
+       23.5,
+       25.5
+      ]
+     ]
+    },
+    {
+     "id": "b2",
+     "pts": [
+      [
+       9.1,
+       25.5
+      ],
+      [
+       10,
+       25.5
+      ],
+      [
+       10,
+       22.8
+      ],
+      [
+       22.6,
+       22.8
+      ],
+      [
+       22.6,
+       25.5
+      ],
+      [
+       23.5,
+       25.5
+      ]
+     ]
+    }
+   ]
+  },
+  "steps": [
    {
-    "name": "one bridge",
-    "jobs": [
-     {
-      "id": "a",
-      "name": "Car 1",
-      "uses": [
-       "b1"
-      ]
-     },
-     {
-      "id": "b",
-      "name": "Car 2",
-      "uses": [
-       "b1"
-      ]
-     },
-     {
-      "id": "c",
-      "name": "Bus",
-      "uses": [
-       "b1"
-      ]
-     }
-    ],
-    "says": [
-     "One car is on the bridge. The others see it and wait.",
-     "Now the next one.",
-     "And the last."
+    "title": "Three wait, one lane",
+    "why": "A crossing takes one minute. While somebody is on the bridge, the others wait.",
+    "hide": [
+     "r-r",
+     "g-r",
+     "b-r",
+     "br2",
+     "r1",
+     "r2",
+     "g1",
+     "g2",
+     "b1",
+     "b2"
     ]
    },
    {
-    "name": "two bridges",
-    "jobs": [
+    "title": "Minute 1: the red car",
+    "why": "It has the whole bridge for itself.",
+    "hide": [
+     "r-l",
+     "g-r",
+     "b-r",
+     "br2",
+     "r2",
+     "g1",
+     "g2",
+     "b1",
+     "b2"
+    ],
+    "tones": {
+     "r-r": "seen",
+     "br1": "now"
+    },
+    "tokens": [
      {
-      "id": "a",
-      "name": "Car 1",
-      "uses": [
-       "b1"
-      ]
-     },
+      "id": "r",
+      "name": "1",
+      "via": [
+       "r1"
+      ],
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "Minute 2: the grey car",
+    "why": "It could not start earlier, though it was ready.",
+    "hide": [
+     "r-l",
+     "g-l",
+     "b-r",
+     "br2",
+     "r1",
+     "r2",
+     "g2",
+     "b1",
+     "b2"
+    ],
+    "tones": {
+     "g-r": "seen",
+     "br1": "now"
+    },
+    "tokens": [
+     {
+      "id": "g",
+      "name": "2",
+      "via": [
+       "g1"
+      ],
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "Minute 3: the bus",
+    "why": "The number of crossings is the number of minutes.",
+    "hide": [
+     "r-l",
+     "g-l",
+     "b-l",
+     "br2",
+     "r1",
+     "r2",
+     "g1",
+     "g2",
+     "b2"
+    ],
+    "tones": {
+     "b-r": "seen",
+     "br1": "now"
+    },
+    "tokens": [
      {
       "id": "b",
-      "name": "Car 2",
-      "uses": [
-       "b2"
-      ]
-     },
-     {
-      "id": "c",
-      "name": "Bus",
-      "uses": [
+      "name": "bus",
+      "via": [
        "b1"
-      ]
+      ],
+      "tone": "now"
      }
     ],
-    "says": [
-     "Two can cross at once.",
-     "The third still has to wait."
+    "result": "3 crossings, 3 minutes"
+   },
+   {
+    "title": "A second bridge",
+    "why": "Everybody goes back. Now two can cross at the same time.",
+    "hide": [
+     "r-r",
+     "g-r",
+     "b-r",
+     "r1",
+     "r2",
+     "g1",
+     "g2",
+     "b1",
+     "b2"
     ]
+   },
+   {
+    "title": "Minute 1: both cars",
+    "why": "Each has a bridge of its own.",
+    "hide": [
+     "r-l",
+     "g-l",
+     "b-r",
+     "r2",
+     "g1",
+     "b1",
+     "b2"
+    ],
+    "tones": {
+     "r-r": "seen",
+     "g-r": "seen",
+     "br1": "now",
+     "br2": "now"
+    },
+    "tokens": [
+     {
+      "id": "r",
+      "name": "1",
+      "via": [
+       "r1"
+      ],
+      "tone": "now"
+     },
+     {
+      "id": "g",
+      "name": "2",
+      "via": [
+       "g2"
+      ],
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "Minute 2: the bus",
+    "why": "Nothing else is left, so one bridge stays empty.",
+    "hide": [
+     "r-l",
+     "g-l",
+     "b-l",
+     "r1",
+     "r2",
+     "g1",
+     "g2",
+     "b2"
+    ],
+    "tones": {
+     "b-r": "seen",
+     "br1": "now"
+    },
+    "tokens": [
+     {
+      "id": "b",
+      "name": "bus",
+      "via": [
+       "b1"
+      ],
+      "tone": "now"
+     }
+    ],
+    "result": "2 minutes, not 1.5: three do not divide by two"
    }
   ]
  }

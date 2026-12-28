@@ -1,15 +1,203 @@
 {
  "kind": "computer",
- "view": "control/decode",
- "title": "A dial instead of four buttons",
- "hint": "Tap the bits. Only one programme can run at a time.",
+ "view": "story/board",
+ "title": "Four buttons or a dial",
+ "hint": "What can go wrong with buttons?",
+ "wide": true,
  "data": {
-  "names": [
-   "Cotton",
-   "Wool",
-   "Silk",
-   "Spin"
-  ],
-  "what": "programmes"
+  "keep": false,
+  "wide": {
+   "cols": 40,
+   "rows": 22.5,
+   "plain": true,
+   "parts": [
+    {
+     "id": "k",
+     "shape": "photo",
+     "photo": "wash-keys",
+     "name": "",
+     "at": [
+      6,
+      0,
+      28,
+      21.0
+     ]
+    },
+    {
+     "id": "cotton",
+     "shape": "photo",
+     "photo": "wash-cotton",
+     "name": "",
+     "at": [
+      6,
+      0,
+      28,
+      21.0
+     ]
+    },
+    {
+     "id": "wool",
+     "shape": "photo",
+     "photo": "wash-wool",
+     "name": "",
+     "at": [
+      6,
+      0,
+      28,
+      21.0
+     ]
+    },
+    {
+     "id": "silk",
+     "shape": "photo",
+     "photo": "wash-silk",
+     "name": "",
+     "at": [
+      6,
+      0,
+      28,
+      21.0
+     ]
+    },
+    {
+     "id": "spin",
+     "shape": "photo",
+     "photo": "wash-spin",
+     "name": "",
+     "at": [
+      6,
+      0,
+      28,
+      21.0
+     ]
+    }
+   ],
+   "wires": []
+  },
+  "narrow": {
+   "cols": 32.6,
+   "rows": 19.5,
+   "plain": true,
+   "parts": [
+    {
+     "id": "k",
+     "shape": "photo",
+     "photo": "wash-keys",
+     "name": "",
+     "at": [
+      4.3,
+      0,
+      24,
+      18.0
+     ]
+    },
+    {
+     "id": "cotton",
+     "shape": "photo",
+     "photo": "wash-cotton",
+     "name": "",
+     "at": [
+      4.3,
+      0,
+      24,
+      18.0
+     ]
+    },
+    {
+     "id": "wool",
+     "shape": "photo",
+     "photo": "wash-wool",
+     "name": "",
+     "at": [
+      4.3,
+      0,
+      24,
+      18.0
+     ]
+    },
+    {
+     "id": "silk",
+     "shape": "photo",
+     "photo": "wash-silk",
+     "name": "",
+     "at": [
+      4.3,
+      0,
+      24,
+      18.0
+     ]
+    },
+    {
+     "id": "spin",
+     "shape": "photo",
+     "photo": "wash-spin",
+     "name": "",
+     "at": [
+      4.3,
+      0,
+      24,
+      18.0
+     ]
+    }
+   ],
+   "wires": []
+  },
+  "steps": [
+   {
+    "title": "Four buttons",
+    "why": "Somebody has pressed Cotton and Silk. Hot or cold? The machine cannot do both. Four buttons allow 16 patterns, and most of them are nonsense.",
+    "hide": [
+     "cotton",
+     "wool",
+     "silk",
+     "spin"
+    ],
+    "tones": {
+     "k": "bad"
+    },
+    "result": "4 wires, and two programmes at once"
+   },
+   {
+    "title": "The dial at Cotton: code 00",
+    "why": "One programme is always chosen, never two.",
+    "hide": [
+     "k",
+     "wool",
+     "silk",
+     "spin"
+    ]
+   },
+   {
+    "title": "The dial at Wool: code 01",
+    "why": "Turning to Wool leaves Cotton. It cannot be forgotten.",
+    "hide": [
+     "k",
+     "cotton",
+     "silk",
+     "spin"
+    ]
+   },
+   {
+    "title": "The dial at Silk: code 10",
+    "why": "Each place of the dial has a number, and two bits can name four numbers.",
+    "hide": [
+     "k",
+     "cotton",
+     "wool",
+     "spin"
+    ]
+   },
+   {
+    "title": "The dial at Spin: code 11",
+    "why": "A small decoder in the machine makes one of four lines out of the two bits.",
+    "hide": [
+     "k",
+     "cotton",
+     "wool",
+     "silk"
+    ],
+    "result": "2 wires for 4 programmes"
+   }
+  ]
  }
 }
