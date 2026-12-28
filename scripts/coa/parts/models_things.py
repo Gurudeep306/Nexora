@@ -274,7 +274,7 @@ SHOTS = {
     "counter-3": (lambda: counter("3"), dict(look=(3.5, 1.4, 2.2), span=9.4)),
     "tray": (tray, dict(look=(3.5, 2.3, 0.4), span=9)),
     "notepad": (notepad, dict(look=(2.3, 2.9, 0.2), span=9.4, up=52)),
-    "pot": (pot, dict(look=(3.3, 2.5, 1.6), span=9)),
+    "pot": (pot, dict(look=(3.3, 2.4, 1.3), span=10.6)),
     "door": (door, dict(look=(3.1, 0.2, 3.5), span=12.4, up=14, turn=-24)),
     "blackboard": (blackboard, dict(look=(4, 0.4, 3.1), span=11, up=14, turn=-22)),
     "desk-asha": (lambda: desk("Asha"), dict(look=(3.2, 2.6, 2.3), span=11, up=30)),

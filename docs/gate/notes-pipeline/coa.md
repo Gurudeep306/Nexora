@@ -7,7 +7,7 @@ How separate sessions write this course at the same time. Read this first, then:
 | [`docs/gate/coa/OUTLINE.md`](../coa/OUTLINE.md) | Every lesson with its fixed slug, every kind of question with its animation, all 272 past questions |
 | [`docs/teaching/FLOW.md`](../../teaching/FLOW.md) | How a lesson opens and explains |
 | [`docs/gate/toc/BENCHMARK.md`](../toc/BENCHMARK.md), [`docs/gate/cn/BENCHMARK.md`](../cn/BENCHMARK.md) §1 and §2 | The bar for lessons, for formulas and for animations |
-| [`docs/ui/computer-figures.md`](../../ui/computer-figures.md) (and [`network-figures.md`](../../ui/network-figures.md) under it) | How every figure is made |
+| [`docs/ui/computer-figures.md`](../../ui/computer-figures.md) (and [`network-figures.md`](../../ui/network-figures.md) under it) | How every figure is made, and [the look](../../ui/computer-figures.md#the-look): real boards and real objects, never icons |
 | [`README.md`](README.md) | The pipeline: folders, frontmatter, checks |
 
 **Where they differ:** the owner's words, then `FLOW.md`, this file, the benchmarks, `README.md`.
