@@ -168,7 +168,9 @@ Both outputs **0**, and then **Q = 1**: the wire that stays up longer wins. Only
 
 **Picture it:** an adder needs some time, and until then its lamps show nonsense. We want to keep the answer only when it is finished. So we need a signal that says **now**: a clock, and a circuit that looks only at its tick.
 
-One latch is not enough. It listens as long as its door is open, and the wrong values would run straight through. So take **two**, one behind the other, like the two doors at the entrance of a bank. They are never open at the same time.
+One latch is not enough: while its door is open, wrong values run straight through.
+
+So take **two**, one behind the other, like the two doors at the entrance of a bank. They are never open at the same time.
 
 :::machine{#fig-doors spec="coa-01-doors" depth="quick"}
 :::
