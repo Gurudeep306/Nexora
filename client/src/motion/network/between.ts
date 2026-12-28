@@ -44,6 +44,7 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t
 const NUM = /-?\d+(?:\.\d+)?/g
 const shape = (d: string) => d.replace(NUM, '#')
 const pathMix = (a: string, b: string, t: number) => {
+  if (a === b) return b
   const from = a.match(NUM)!.map(Number)
   let i = 0
   return b.replace(NUM, (n) => String(Math.round(mix(from[i++], Number(n), t) * 10) / 10))
@@ -62,7 +63,7 @@ const same = (a: Item, b: Item): boolean => {
   if (a.k === 'tex' && b.k === 'tex') return a.tex === b.tex && a.w === b.w
   if (a.k === 'img' && b.k === 'img') return a.href === b.href && a.w === b.w
   if (a.k === 'part' && b.k === 'part') return a.part === b.part
-  if (a.k === 'path' && b.k === 'path') return shape(a.d) === shape(b.d) || b.d.startsWith(a.d)
+  if (a.k === 'path' && b.k === 'path') return a.d === b.d || shape(a.d) === shape(b.d) || b.d.startsWith(a.d)
   return true
 }
 const place = (it: Item): Pt => (it.k === 'path' ? [0, 0] : [it.x, it.y])
@@ -122,6 +123,9 @@ export function change(prev: Item[], next: Item[]): Change {
   const news = next.some((it) => { const a = before.get(it.id); return !a || !same(a, it) })
   const ms = Math.max(news ? enter + ENTER : 0, go ? start + go : 0, glides ? glide : 0, gone.length ? LEAVE : 0, go ? land + 160 : 0)
 
+  // Worked out once, not in every frame.
+  const stays = new Set(next.filter((it) => { const a = before.get(it.id); return a && same(a, it) }).map((it) => it.id))
+
   return {
     ms, land,
     items: [...gone.map((it) => ({ ...it, id: `${it.id}~` })), ...next],
@@ -143,12 +147,12 @@ export function change(prev: Item[], next: Item[]): Change {
           out.set(it.id, { ...end, x, y, w, o: a ? 1 : clamp(now / 140) })
           continue
         }
-        if (a && same(a, it)) {
+        if (a && stays.has(it.id)) {
           // The line of the clock goes with the window it uncovers.
           const t = (it.k === 'window' || (it.k === 'path' && it.cls === 'nt-now')) && go ? clamp((now - start) / go) : turn > 1 ? travel(clamp(now / glide)) : ease(clamp(now / glide))
           const spin: Pose['spin'] = end.spin && [mix(a.spin?.[0] ?? end.spin[0], end.spin[0], t), end.spin[1], end.spin[2]]
           if (it.k === 'path' && a.k === 'path') {
-            if (shape(a.d) === shape(it.d)) out.set(it.id, { ...end, d: pathMix(a.d, it.d, t), spin })
+            if (a.d === it.d || shape(a.d) === shape(it.d)) out.set(it.id, { ...end, d: pathMix(a.d, it.d, t), spin })
             else out.set(it.id, { ...end, drawn: mix(lengthOf(a.d) / (lengthOf(it.d) || 1), 1, t) })
           } else {
             const s = pose(a)
