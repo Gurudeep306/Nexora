@@ -2730,7 +2730,8 @@
       "pitfalls": [
         "Choosing C because it keeps the store — it still fails to give R2 the value of R1."
       ],
-      "verification": "Tracked the final values of R2, R3 and M[100] for every option; only D (corrected) gives all three equal to R1."
+      "verification": "Tracked the final values of R2, R3 and M[100] for every option; only D (corrected) gives all three equal to R1.",
+      "shortcut": "At the end R2, R3 and M must hold the value of R1, with one trip to memory. (A) and (B) never bring R1 into M, (C) gives R3 the old R2. Left: (D), whose first move must read R1 → R2.\n\n- **Works when:** you compare all places at the end.\n- **Fails when:** you take the misprint in (D) word for word. Then no option would be right."
     },
     "it-2004-it-47": {
       "approach": "Simulate the pipeline: an instruction enters stage $S_k$ only when it has left $S_{k-1}$ and the previous instruction has left $S_k$. So start$(I,S_k)=\\max(\\text{end}(I,S_{k-1}),\\ \\text{end}(I_{prev},S_k))$. The 5th instruction (I1 of i = 2) finishes $S_4$ at 13 ns.",

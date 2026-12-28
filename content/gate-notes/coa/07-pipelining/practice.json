@@ -1111,5 +1111,179 @@
    "trap-half"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-07-q01",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "R1 → M, M → R2, M → R3\n\nWhich of these sequences leave all registers and the memory place M the same as the sequence above, whatever the values were at the start?",
+  "options": [
+   {
+    "l": "A",
+    "t": "R1 → R2, R1 → R3, R1 → M"
+   },
+   {
+    "l": "B",
+    "t": "R1 → R2, R2 → R3, R2 → M"
+   },
+   {
+    "l": "C",
+    "t": "R1 → R2, R1 → R3"
+   },
+   {
+    "l": "D",
+    "t": "R2 → R3, R1 → R2, R1 → M"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "The original leaves the value of R1 in R1, R2, R3 and M.",
+   "A: all four get it.",
+   "B: R2 holds it after the first move, so R3 and M get it too.",
+   "C: M keeps its old value.",
+   "D: R3 gets the old value of R2."
+  ],
+  "concept": "Compare every register and the memory at the end.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Nothing is stored. A later LOAD from M would find the old value."
+   }
+  ],
+  "blocks": [
+   "trick-final",
+   "fig-moves"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-07-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "5-stage pipeline (IF, ID, EX, ME, WB) with full forwarding to EX. LOAD has its value at the end of ME.\n\n```\nLOAD  R1, 0(R2)\nADD   R4, R1, R3\nLOAD  R5, 4(R4)\nSUB   R6, R5, R1\nSTORE R6, 8(R4)\n```\n\nHow many cycles does the program take?",
+  "answer": 11,
+  "solution": [
+   "Without stalls: $5 + 4 = 9$.",
+   "LOAD R1 is directly followed by ADD, which uses R1: +1.",
+   "LOAD R5 is directly followed by SUB, which uses R5: +1.",
+   "ADD → LOAD and SUB → STORE are values of the ALU: +0.",
+   "$9 + 2 = 11$."
+  ],
+  "concept": "Only a LOAD with its user right behind costs a cycle.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "Forwarding cannot remove the stall after a LOAD."
+   },
+   {
+    "answer": 17,
+    "why": "That is the count without forwarding."
+   }
+  ],
+  "blocks": [
+   "trick-loaduse",
+   "ex-loaduse"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-07-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "4-stage pipeline (IF, ID, EX, WB). LOAD and STORE also do their work in EX. MUL takes 3 cycles in EX, every other instruction 1. Results are forwarded from the end of EX to the start of EX.\n\n```\nLOAD  R1, 0(R9)\nMUL   R2, R1, R1\nADD   R3, R2, R1\nMUL   R4, R3, R2\nSTORE R4, 4(R9)\n```\n\nHow many cycles does the program take?",
+  "answer": 12,
+  "solution": [
+   "LOAD gets its value in EX, so it costs nothing extra.",
+   "EX: $1 + 3 + 1 + 3 + 1 = 9$ cycles.",
+   "Three other stages: $9 + 3 = 12$."
+  ],
+  "concept": "When LOAD ends in EX there is no load-use stall.",
+  "common_wrong": [
+   {
+    "answer": 13,
+    "why": "The extra stall after a LOAD exists only when its value comes from a later stage than EX."
+   }
+  ],
+  "blocks": [
+   "trick-loaduse"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-07-q04",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements about a 5-stage pipeline (IF, ID, EX, ME, WB) with full forwarding hold?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It removes every stall caused by a RAW dependence"
+   },
+   {
+    "l": "B",
+    "t": "The result of an ADD can be used by the very next instruction without a stall"
+   },
+   {
+    "l": "C",
+    "t": "It needs multiplexers in front of the ALU"
+   },
+   {
+    "l": "D",
+    "t": "A forwarded value is no longer written into its register"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "A LOAD directly before its user still costs one cycle.",
+   "The ALU result lies in the latch EX/ME and can go straight to the ALU.",
+   "Multiplexers in front of the ALU choose the source.",
+   "The value is still written into the register in WB, for all later readers."
+  ],
+  "concept": "Forwarding shortens the way, but not the time in which a value is made.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The LOAD-use stall stays."
+   },
+   {
+    "answer": "D",
+    "why": "Later instructions read the register, so it must be written as always."
+   }
+  ],
+  "blocks": [
+   "fig-forward",
+   "trap-back"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-07-07-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "5-stage pipeline (IF, ID, EX, ME, WB), one cycle for each stage. Registers are written in the first half of WB and read in the second half of ID.\n\n```\nADD R1, R2, R3\nSUB R4, R1, R5\nAND R6, R4, R1\nOR  R8, R6, R4\n```\n\nDivide the number of cycles without forwarding by the number of cycles with forwarding. Give two decimals.",
+  "answer": 1.75,
+  "solution": [
+   "With forwarding: $5 + 3 = 8$, no LOAD anywhere.",
+   "Without: three pairs with distance 1, 2 stalls each: $8 + 6 = 14$.",
+   "$14 / 8 = 1.75$."
+  ],
+  "concept": "ALU values cost 2 stalls without forwarding, 0 with it.",
+  "common_wrong": [
+   {
+    "answer": 2.13,
+    "why": "17 / 8 holds when a value can be read only in the cycle after it was written."
+   }
+  ],
+  "blocks": [
+   "ex-alu",
+   "fig-forward"
+  ],
+  "source": "nexora"
  }
 ]
