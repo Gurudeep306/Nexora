@@ -7448,7 +7448,7 @@
         "number": 2.34,
         "matchesKey": true
       },
-      "shortcut": "$S = \\dfrac{5 \\times 1.2}{1.6 \\times 1.6} = \\dfrac{6}{2.56} \\approx 2.34$.",
+      "shortcut": "Old: $5 / 1.6 = 3.125$ ns. New: CPI $1 + 0.3 \\cdot 2 = 1.6$, so $1.6 / 1.2 = 1.333$ ns. $S = 2.34$.\n\n- **Works when:** cycles by GHz on both sides.\n- **Fails when:** you divide 5 by 1.6 cycles: 3.13 forgets that the clock fell to 1.2 GHz.",
       "pitfalls": [
         "Ignoring the clock change: $5/1.6 = 3.125$ (CPI ratio only).",
         "Ignoring the stalls: $3.125/(1/1.2) = 3.75$."

@@ -3327,7 +3327,8 @@
       "pitfalls": [
         "Using 2 stalls for every instruction (CPI 3, speedup 2)."
       ],
-      "verification": "Ideal speedup with zero stalls would be 6; stalls raise CPI by 50 %, so 6/1.5 = 4."
+      "verification": "Ideal speedup with zero stalls would be 6; stalls raise CPI by 50 %, so 6/1.5 = 4.",
+      "shortcut": "CPI: $1 + 0.25 \\cdot 2 = 1.5$. $6 / 1.5 = 4$.\n\n- **Works when:** the stages are balanced and there is no overhead, so both clocks are the same.\n- **Fails when:** the clock changes. Then compare times."
     },
     "cse-2014-1-cs-44": {
       "approach": "Between two uses of a block at most k other distinct blocks are touched, and an LRU cache with A ≥ k ways keeps the k most recently used blocks, so every repeat access hits. Only the first access to each of the n distinct blocks misses.",

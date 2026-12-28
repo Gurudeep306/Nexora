@@ -6676,7 +6676,7 @@
         "number": 3,
         "matchesKey": true
       },
-      "shortcut": "Speedup $=\\dfrac{\\text{CPI}_{\\text{non-pipe}}}{1+\\text{stalls}}=\\dfrac{6}{2}=3$.",
+      "shortcut": "Same clock, so only cycles count. CPI: $1 + 0.2 \\cdot 2 + 0.2 \\cdot 3 = 2$. $6 / 2 = 3$.\n\n- **Works when:** both run at 2 GHz.\n- **Fails when:** you forget the 1 in the CPI: $6 / 1 = 6$.",
       "pitfalls": [
         "Using the number of stages (5) as the non-pipelined CPI gives 2.5 — the question says the unit takes 6 cycles per instruction.",
         "Applying each stall to all instructions ($1+2+3=6$) gives speedup 1 — only 20% of instructions incur each stall.",
