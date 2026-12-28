@@ -59,7 +59,7 @@ const LAB_TABS = { "gate-bench": ["bench", "challenge", "sets"], "kmap-solver": 
   // Operating Systems labs.
   "scheduler-lab": ["gantt", "compare"],
   // Computer Organisation, how computers evolved (no tabs).
-  "first-program": [], "laptop-zoom": [] };
+  "carry-wheels": [], "core-plane": [], "first-program": [], "laptop-zoom": [] };
 const LABS = Object.keys(LAB_TABS);
 // Attribute kinds: 'text' (any short string), 'ref' (an id resolved later), or a list of allowed values.
 const BLOCKS = {

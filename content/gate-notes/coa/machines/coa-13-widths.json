@@ -1,0 +1,11 @@
+{
+  "kind": "computer",
+  "view": "evolution/widths",
+  "title": "The same addition on a small and a large model",
+  "wide": true,
+  "hint": "Change the width of the adder. Does the answer change?",
+  "data": {
+    "a": 22222220,
+    "b": 11111110
+  }
+}

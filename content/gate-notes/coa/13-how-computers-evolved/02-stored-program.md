@@ -4,7 +4,7 @@ subject: coa
 chapter: how-computers-evolved
 title: The program moves into memory
 order: 2
-prerequisites: [instruction-cycle]
+prerequisites: [gears-to-switches]
 pyq_topics: []
 scope: beyond
 est_minutes: 30

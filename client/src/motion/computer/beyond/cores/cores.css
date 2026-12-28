@@ -1,0 +1,24 @@
+/* Rings on crossing wires: a wire with half the current is blue, the ring that turns over is filled. */
+.cp { color: var(--text); font-family: var(--font-ui); }
+.cp-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-bottom: 12px; font-size: var(--t-sm); }
+.cp-ask label { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; }
+.cp-ask input { width: 18px; height: 18px; accent-color: var(--link); }
+.cp-jobs { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.cp-jobs button { min-height: 40px; padding: 0 14px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--text-2); font: 500 var(--t-sm) var(--font-ui); cursor: pointer; }
+.cp-jobs button[aria-pressed='true'] { background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--edge); color: var(--text); }
+.cp-plane { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 420px; margin: 0 auto; }
+.cp-plane button { display: block; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.cp-plane svg { display: block; width: 100%; }
+.cp-wire { stroke: var(--text-3); stroke-width: 2; }
+.cp-plane [data-row] .cp-r, .cp-plane [data-col] .cp-c { stroke: var(--link); stroke-width: 5; }
+.cp-plane ellipse { fill: none; stroke: var(--text-2); stroke-width: 7; transition: stroke .25s; }
+.cp-plane [data-v='1'] ellipse { stroke: var(--text); }
+.cp-plane button:hover ellipse { stroke: var(--link); }
+.cp-plane [data-hit] ellipse { stroke: var(--link); stroke-width: 10; }
+.cp-turn { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.cp-plane text { fill: var(--text); font: 600 15px var(--font-code); text-anchor: middle; }
+.cp :is(button, input):focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+.cp .cp-says { min-height: 4.5em; margin: 0; padding-top: 14px; font-size: var(--t-ui); line-height: 1.5; text-align: left; }
+.cp .cp-word { margin: 0; font-size: var(--t-sm); text-align: left; color: var(--text-2); }
+.cp-word b { color: var(--text); }
+@media (max-width: 480px) { .cp .cp-says { min-height: 9em; } }

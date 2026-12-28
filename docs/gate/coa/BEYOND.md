@@ -106,6 +106,11 @@ A number is used in a lesson only if it stands here. Where sources differ, the l
 
 | Key | Fact | Source |
 |---|---|---|
+| `pascal` | Pascal's adding machine, begun 1642, for his father's tax work: wheels that carry | [Computer History Museum](https://www.computerhistory.org/revolution/calculators/1/47), [Wikipedia](https://en.wikipedia.org/wiki/Pascaline) |
+| `faults` | ENIAC lost about one valve every day or two; finding one came down to about 15 minutes | [Computer History Museum](https://www.computerhistory.org/revolution/birth-of-the-computer/4/78/325) |
+| `refresh` | DDR and DDR2: every cell within 64 ms | [Wikipedia](https://en.wikipedia.org/wiki/RAM_refresh) |
+| `m30` | System/360 Model 30: 8 bits at a time inside, 32-bit instructions made by microcode | [Wikipedia](https://en.wikipedia.org/wiki/IBM_System/360_Model_30) |
+| `4ghz` | November 2004: Intel gives up the 4 GHz Pentium 4 after the 3.8 GHz one, which was hot already | [Computerworld](https://www.computerworld.com/article/1711338/intel-reaches-pentium-4-speed-limit-at-3-8-ghz.html) |
 | `babbage` | Analytical Engine, conceived 1834: store and mill apart, punched cards, looping and conditional branching. Never finished | [Computer History Museum](https://www.computerhistory.org/babbage/engines/) |
 | `z3` | Z3, 12 May 1941: about 2,000 to 2,600 relays, 5 to 10 Hz, 64 words of 22 bits, addition 0.8 s, multiplication 3 s, no conditional branch | [zuse.zib.de](https://zuse.zib.de/z3), [Wikipedia](https://en.wikipedia.org/wiki/Z3_(computer)) |
 | `mark1` | Harvard Mark I, used from 1944: 3 additions a second, multiplication 6 s, 72 numbers, about 5 tons | [CMU 15-292](https://www.cs.cmu.edu/~15292/assets/slides/05-ComputersInWWII.pdf) |
@@ -157,4 +162,4 @@ input and display delay, System/360 microcode, the size of one CPU core.
 
 1. The rules, with tests (done: `baby`, `eras`, `scaling`, `schedule`, `gpu`, `memory`).
 2. Lesson 13-02 `stored-program` as the model of this part (done; its machine is `:::lab{lab="first-program"}`, code in `client/src/motion/computer/beyond/baby/`).
-3. The rest of chapter 13, then 18-01 (the zoom), then chapters 14 to 17, and 18 last.
+3. The rest of chapter 13 (written; labs `carry-wheels` and `core-plane`), then 18-01 (the zoom), then chapters 14 to 17, and 18 last.
