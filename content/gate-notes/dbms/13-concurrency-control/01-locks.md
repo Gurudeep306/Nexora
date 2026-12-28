@@ -17,7 +17,7 @@ sources:
 updated: "2026-12-26"
 ---
 
-The college’s account holds 200. Asha pays 500 and Ravi pays 300, at the same second. A minute later the account holds 500. Nobody made a wrong step, and no machine broke. Where are the
+The railway’s account holds 200. Asha pays 500 for a ticket and Ravi pays 300, at the same second. A minute later the account holds 500. Nobody made a wrong step, and no machine broke. Where are the
 other 500?
 
 :::why{#why}
@@ -203,7 +203,7 @@ It turns **S into X** at once. Had $T_2$ still held its S lock, $T_1$ would wait
 
 ## How large should a lock be?
 
-**Picture it:** the table of students lies in two pages of four rows. One clerk corrects Asha’s row, another one corrects Kiran’s. Whether they have to wait for each other depends on one
+**Picture it:** the table of bookings lies in two pages of four rows. One clerk corrects Asha’s booking, another one corrects Kiran’s. Whether they have to wait for each other depends on one
 decision: how much does a single lock cover?
 
 :::machine{#fig-grain spec="dbms-13-grain" depth="quick"}

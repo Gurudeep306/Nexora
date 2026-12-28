@@ -4,7 +4,7 @@ from _figs import Figures
 FIGS = Figures("13")
 add = FIGS.add
 
-# Two payments reach the college's account C at the same moment: 500 from Asha (T1) and 300 from Ravi (T2).
+# Two payments reach the railway's account C at the same moment: 500 from Asha (T1) and 300 from Ravi (T2).
 PAY = dict(run="r1(C) r2(C) w1(C) w2(C) c1 c2", money=dict(start=dict(C=200), add=dict(w1C=500, w2C=300)))
 # T1 moves money from A to B, T2 adds both up between the two writes.
 SUM = "w1(A) r2(A) r2(B) w1(B) c2 c1"
@@ -55,7 +55,7 @@ add("ex-off-order", "locking/manager", "One of them does not keep the order", ru
 
 # ── granularity ─────────────────────────────────────────────────────────────
 TREE = dict(db=["st", "co"], st=["p1", "p2"], co=[], p1=["r1", "r2"], p2=["r6"], r1=[], r2=[], r6=[])
-NAMES = dict(db="college", st="student", co="course", p1="page 1", p2="page 2", r1="row 1", r2="row 2", r6="row 6")
+NAMES = dict(db="railway", st="booking", co="train", p1="page 1", p2="page 2", r1="row 1", r2="row 2", r6="row 6")
 add("signs", "locking/tree", "A sign at every door", "Choose what T2 wants, and see where it is stopped.", wide=True, tree=TREE, names=NAMES, asks=[dict(t="T1", node="r1", mode="X"), dict(t="T2", node="st", mode="S")], choose=["S st", "X r6", "S co", "X p1"])
 add("leave", "locking/tree", "Down for the locks, up to give them back", "Watch in which order the signs go.", wide=True, tree=TREE, names=NAMES, asks=[dict(t="T1", node="r6", mode="X")], leave=True)
 add("matrix5", "locking/matrix", "Five modes", "Change what T1 holds.", wide=True, modes=["IS", "IX", "S", "SIX", "X"], first="IX")
@@ -107,6 +107,11 @@ KEYS = dict(keys=[10, 14, 18, 26], max=32, what="Booked berths in the index")
 add("gap", "locking/gaps", "A lock on what is not there", "Lock the gaps too, then move the new row.", wide=True, **{"from": 12, "to": 20}, insert=16, **KEYS)
 add("ex-outside", "locking/gaps", "Outside the range, and still blocked", wide=True, **{"from": 12, "to": 20}, insert=23, all=True, **KEYS)
 add("ex-empty", "locking/gaps", "Nothing found, a gap locked", wide=True, **{"from": 19, "to": 24}, insert=22, all=True, **KEYS)
+
+# ── the lab ─────────────────────────────────────────────────────────────────
+add("lab", "locking/lab", "Your own order", "A and B are the free seats of the coaches S1 and S2. Pick a step above and move it.", wide=True, rest="last", run="r1(A) w1(A) r1(B) w1(B) c1 r2(A) w2(A) r2(B) w2(B) c2",
+    start=dict(A=12, B=5), adds=dict(T1=dict(A=-2, B=2), T2=dict(A=-3, B=3)),
+    tasks=[dict(want="lost", name="1. Lose an update"), dict(want="fine", name="2. Overlap, and stay right"), dict(want="stuck", name="3. With locks: a deadlock")])
 
 FIGS.scene("whole", "Many at once, from the lost payment to the phantom", ["lost", "early", "keep", "circle", "cures", "ladder", "signs", "thomas", "check", "versions", "skew", "gap"], "Each act is a figure of this chapter. Open the one you want to see again.")
 

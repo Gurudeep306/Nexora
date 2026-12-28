@@ -10,6 +10,7 @@ import type { Lesson } from '../model.ts'
 import { isNet } from '../network/picture.ts'
 import { SetInput, type InputHandle } from './setInput.ts'
 import { isRecords } from './records/picture.ts'
+import { Order } from './Order.tsx'
 import { firstInput, type CompilerSpec, type Control, type Input, type Task, type View, type Views } from './view.ts'
 import '../automata/automata.css'
 import './compiler.css'
@@ -87,6 +88,7 @@ function Shown({ spec, view, play = false, onEnd }: { spec: Shell; view: View; p
           ))}
         </div>
       )}
+      {controls.map((c) => (c.kind === 'order' ? <Order key={c.key} c={c} input={input} onSet={(v) => set(c.key, v)} /> : null))}
       <SetInput value={handle}>
         <Played lesson={lesson} caption={spec.hint ?? ''} width="wide" start={spec.rest === 'last' ? lesson.frames.length - 1 : 0} autoplay={asked} onEnd={onEnd} />
       </SetInput>

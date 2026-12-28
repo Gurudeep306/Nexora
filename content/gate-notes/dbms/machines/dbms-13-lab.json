@@ -1,0 +1,39 @@
+{
+  "kind": "database",
+  "view": "locking/lab",
+  "title": "Your own order",
+  "hint": "A and B are the free seats of the coaches S1 and S2. Pick a step above and move it.",
+  "wide": true,
+  "rest": "last",
+  "data": {
+    "run": "r1(A) w1(A) r1(B) w1(B) c1 r2(A) w2(A) r2(B) w2(B) c2",
+    "start": {
+      "A": 12,
+      "B": 5
+    },
+    "adds": {
+      "T1": {
+        "A": -2,
+        "B": 2
+      },
+      "T2": {
+        "A": -3,
+        "B": 3
+      }
+    },
+    "tasks": [
+      {
+        "want": "lost",
+        "name": "1. Lose an update"
+      },
+      {
+        "want": "fine",
+        "name": "2. Overlap, and stay right"
+      },
+      {
+        "want": "stuck",
+        "name": "3. With locks: a deadlock"
+      }
+    ]
+  }
+}

@@ -16,7 +16,7 @@ sources:
 updated: "2026-12-26"
 ---
 
-A clerk wants to delete one student who has left. The condition is forgotten, and all 8 rows of `student` are gone. The change is committed, correctly logged, and copied to the second
+A clerk wants to delete one cancelled booking. The condition is forgotten, and all rows of `booking` are gone. The change is committed, correctly logged, and copied to the second
 server within a second. No crash has happened. Which part of the database can help now?
 
 :::why{#why}

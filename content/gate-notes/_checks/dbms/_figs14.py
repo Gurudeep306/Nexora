@@ -4,20 +4,22 @@ from _figs import Figures
 FIGS = Figures("14")
 add = FIGS.add
 
-# The payment that runs through the chapter: Asha pays a fee of 500 (A her account, C the college), Ravi pays 200 (R) and is caught by the crash.
+# The payment that runs through the chapter: Asha pays 500 for a ticket (A her account, C the railway), Ravi pays 200 (R) and is caught by the crash.
 MONEY = dict(A=1000, C=200, R=700)
 PAY = "start T1; T1 A 1000 500; T1 C 200 700; commit T1"
 STORY = "start T1; T1 A 1000 500; start T2; T2 R 700 500; T1 C 200 700; commit T1; T2 C 700 900"
 
 # ── write-ahead-log ─────────────────────────────────────────────────────────
-add("half", "story/tell", "Half a payment", "Which of the two pages was written?", nodes=[
-    dict(id="you", part="person", name="Asha", at=[0, 0]), dict(id="mem", part="server", name="Memory", at=[1, 0]), dict(id="disk", part="database", name="Disk", at=[2, 0])],
-    links=[dict(a="you", b="mem"), dict(a="mem", b="disk")], steps=[
-    dict(title="Asha pays a fee of 500", why="Two numbers must change: her account A and the college’s account C. They stand in two pages.", notes=dict(mem="A 1000, C 200", disk="A 1000, C 200"), packets=[dict(id="p", at=["you", "mem", 0.5], name="pay", tone="now")]),
-    dict(title="Memory changes both", why="Work happens in memory, because it is about a thousand times faster than the disk.", notes=dict(mem="A 500, C 700"), tones=dict(mem="now")),
-    dict(title="The first page is written", why="A disk writes one page after the other. A is on its way, C comes next.", notes=dict(disk="A 500, C 200"), packets=[dict(id="a", at="disk", name="A", tone="now")]),
-    dict(title="The power fails", why="Memory is empty. On the disk A has been paid from, and C never got the money: 500 have vanished.", notes=dict(mem="empty", disk="A 500, C 200"), tones=dict(mem="gone", disk="bad"), links={"mem>disk": dict(state="cut")}, result="500 are gone"),
-    dict(title="Nobody can repair it", why="The two numbers on the disk do not say what was going on. Was it a payment? How much? That knowledge stood only in memory.", tones=dict(disk="now")),
+def purse(a, c):
+    return [["A", "Asha", str(a)], ["C", "Railway", str(c)]]
+
+
+add("half", "recovery/places", "Half a payment", "Which of the two pages was written?", places=[dict(id="mem", title="In memory"), dict(id="disk", title="On the disk")], cols=["Item", "Account of", "Balance"], steps=[
+    dict(title="Asha pays 500 for a ticket", why="Two numbers must change: her account A and the railway’s account C. They stand in two pages.", rows=dict(mem=purse(1000, 200), disk=purse(1000, 200))),
+    dict(title="Memory changes both", why="Work happens in memory, because it is about a thousand times faster than the disk.", rows=dict(mem=purse(500, 700)), lit=dict(mem=dict(A="now", C="now"))),
+    dict(title="The first page is written", why="A disk writes one page after the other. A has arrived, C comes next.", rows=dict(disk=purse(500, 200)), lit=dict(disk=dict(A="now"))),
+    dict(title="The power fails", why="Memory is empty. On the disk A has paid, and C never got the money: 1200 before, 700 now.", rows=dict(mem=[]), lit=dict(disk=dict(C="bad")), result="500 are gone"),
+    dict(title="Nobody can repair it", why="The two numbers on the disk do not say what was going on. Was it a payment? How much? That knowledge stood only in memory."),
 ])
 add("rule", "recovery/run", "Page first or log first?", "Choose “Log first” and play it again.", wide=True, start=dict(A=1000, C=200), do="start T1; T1 A 1000 500; page A", crash=3, rule=True)
 add("crash", "recovery/run", "One payment, any crash", "Move the crash to every step. Is it ever half a payment?", wide=True, start=dict(A=1000, C=200), do="start T1; T1 A 1000 500; page A; T1 C 200 700; commit T1; page C", crash=4)
@@ -75,13 +77,12 @@ add("losers", "recovery/lost", "Your turn: the first pass", run="start T1; T1 P1
 # ── backups ─────────────────────────────────────────────────────────────────
 WEEK = [[0, "Sun"], [24, "Mon"], [48, "Tue"], [72, "Wed"], [96, "Thu"], [120, "Fri"]]
 add("moment", "recovery/copies", "Back to the minute before", "Move the wanted hour. Which copies change, which stay?", wide=True, max=120, copies=[dict(at=0, kind="full"), dict(at=24, kind="inc"), dict(at=48, kind="inc"), dict(at=72, kind="inc")], log=102, want=90, days=WEEK, free=True)
-add("replica", "story/tell", "A replica copies the mistake too", "What would a backup from last night hold?", nodes=[
-    dict(id="you", part="person", name="Clerk", at=[0, 0]), dict(id="main", part="database", name="Main server", at=[1, 0]), dict(id="copy", part="database", name="Replica", at=[2, 0])],
-    links=[dict(a="you", b="main"), dict(a="main", b="copy")], steps=[
-    dict(title="Two servers hold the same rows", why="Every change goes to the replica within a moment. If one machine burns, the other goes on.", notes=dict(main="8 students", copy="8 students")),
-    dict(title="A clerk deletes the wrong rows", why="The WHERE was forgotten. For the database it is a correct, committed change.", notes=dict(main="0 students"), tones=dict(main="bad"), packets=[dict(id="d", at="main", name="delete", tone="now")]),
-    dict(title="The replica does its duty", why="It copies this change as fast as any other.", notes=dict(copy="0 students"), tones=dict(copy="bad"), packets=[dict(id="d", at=["main", "copy", 0.6], name="delete", tone="now")]),
-    dict(title="Both are empty", why="A replica protects against a broken machine. Against a wrong command only an older copy helps: a backup, and the log up to the minute before.", result="8 rows are gone twice"),
+ROWS = [["4101", "Asha", "S1-14"], ["4102", "Ravi", "S1-18"], ["4103", "Meera", "S2-3"], ["4104", "Arun", "S2-7"]]
+add("replica", "recovery/places", "A replica copies the mistake too", "What would a backup from last night hold?", wide=True, places=[dict(id="main", title="booking, main server"), dict(id="copy", title="booking, replica")], cols=["PNR", "Passenger", "Berth"], steps=[
+    dict(title="Two servers hold the same rows", why="Every change goes to the replica within a moment. If one machine burns, the other goes on.", rows=dict(main=ROWS, copy=ROWS)),
+    dict(title="A clerk wants to delete PNR 4103", why="The WHERE is forgotten, so DELETE FROM booking takes every row. For the database it is a correct, committed change.", rows=dict(main=[]), lit=dict(copy={"4103": "now"})),
+    dict(title="The replica does its duty", why="It copies this change as fast as any other.", rows=dict(copy=[])),
+    dict(title="Both are empty", why="A replica protects against a broken machine. Against a wrong command only an older copy helps: a backup, and the log up to the minute before.", result="4 rows are gone twice"),
 ])
 add("ex-inc", "recovery/copies", "A copy every night", max=120, copies=[dict(at=0, kind="full"), dict(at=24, kind="inc"), dict(at=48, kind="inc"), dict(at=72, kind="inc")], want=80, days=WEEK)
 add("ex-diff", "recovery/copies", "Differential copies", max=120, copies=[dict(at=0, kind="full"), dict(at=24, kind="diff"), dict(at=48, kind="diff"), dict(at=72, kind="diff")], want=80, days=WEEK)

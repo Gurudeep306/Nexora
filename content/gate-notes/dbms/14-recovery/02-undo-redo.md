@@ -38,7 +38,7 @@ work that nobody finished. What do you write first, and what do you leave alone?
 
 ## Two payments, one crash
 
-Asha has paid 500 from $A$ to the college $C$ and was told “done”. Ravi’s payment of 200 from $R$ was still running when the power failed.
+Asha has paid 500 from $A$ to the railway $C$ and was told “done”. Ravi’s payment of 200 from $R$ was still running when the power failed.
 
 - $T_1$ is Asha’s payment. Its commit record is on the disk.
 - $T_2$ is Ravi’s. It has changed both numbers and has no commit record.

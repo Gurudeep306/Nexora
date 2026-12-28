@@ -16,7 +16,7 @@ sources:
 updated: "2026-12-26"
 ---
 
-You pay the exam fee one minute before the deadline. The screen says **Paid**. One second later the power in the server room fails. The new
+You pay for the last seat of a train. The screen says **Paid**. One second later the power in the server room fails. The new
 numbers stood only in the memory of the server, and memory forgets everything without power. Have you paid?
 
 :::why{#why}
@@ -37,7 +37,7 @@ numbers stood only in the memory of the server, and memory forgets everything wi
 
 ## The power fails between two pages
 
-Asha pays a fee of 500. Her account is $A$, the account of the college is $C$. Watch what is left on the disk.
+Asha pays 500 for a ticket. Her account is $A$, the account of the railway is $C$. Watch what is left on the disk.
 
 :::machine{#fig-half spec="dbms-14-half" depth="quick"}
 :::

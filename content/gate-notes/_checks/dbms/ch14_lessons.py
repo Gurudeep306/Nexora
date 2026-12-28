@@ -73,6 +73,9 @@ loaded, reached = restore(week, 92, 90)
 assert loaded == [0, 24, 48, 72] and reached == 90 and 90 - 72 == 18 and 92 - reached == 2
 f = FIGS["moment"]
 assert restore(f["copies"], f["want"], f["log"]) == ([0, 24, 48, 72], 90)
-from college import ROWS  # noqa: E402
-assert len(ROWS["student"]) == 8
+f = FIGS["half"]["steps"]
+total = lambda rows: sum(int(r[2]) for r in rows)  # noqa: E731
+assert total(f[0]["rows"]["disk"]) == total(f[1]["rows"]["mem"]) == total(f[2]["rows"]["disk"]) + 500 == 1200
+f = FIGS["replica"]["steps"]
+assert len(f[0]["rows"]["main"]) == 4 and f[1]["rows"]["main"] == f[2]["rows"]["copy"] == []
 print("chapter 14: figures and open examples agree with the definition")

@@ -35,7 +35,7 @@ A clerk holds a lock on one row out of ten million. Now somebody wants to lock t
 
 ## A sign at every door
 
-$T_1$ changes row 1. On its way down it leaves IX at the college, at the table and at the page. Then it takes X on the row.
+$T_1$ changes row 1. On its way down it leaves IX at the database, at the table and at the page. Then it takes X on the row.
 
 - $T_2$ comes and wants to read the whole table. It asks for S at the table and finds the sign there.
 - Choose other wishes for $T_2$ and see how far each one gets.

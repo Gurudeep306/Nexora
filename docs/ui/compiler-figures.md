@@ -37,7 +37,8 @@ Each chapter has one file in `compiler/views/`, which only its own part edits:
 When a file passes about 400 lines, move the work to `compiler/<chapter>/` and keep the table of views in it. `views.ll.run`
 and `views.ll.cell` are the examples to copy. A view has:
 
-- `controls(data)`: what the reader can change. `text` (one line), `lines` (a grammar or a program), `choice`, `number`.
+- `controls(data)`: what the reader can change. `text` (one line), `lines` (a grammar or a program), `choice`, `number`,
+  `order` (steps of several lanes that the reader moves, `Order.tsx`; `say` judges the order at once, see `database/locking/lab.ts`).
 - `make(data, input)`: the steps, written with the recorder (`motion/record.ts`, `docs/ui/motion-library.md`):
   `m.table`, `m.grid`, `m.stack`, `m.array`, `m.tree`, `m.graph`, `m.scope`, `m.timeline`, `m.list`, … then
   `m.step(title, reason)`. Pass `code` to `motion()` and `line` to `step` for a program with its current line lit.

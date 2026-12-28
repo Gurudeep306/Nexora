@@ -1,101 +1,99 @@
 {
   "kind": "database",
-  "view": "story/tell",
+  "view": "recovery/places",
   "title": "A replica copies the mistake too",
   "hint": "What would a backup from last night hold?",
+  "wide": true,
   "data": {
-    "nodes": [
-      {
-        "id": "you",
-        "part": "person",
-        "name": "Clerk",
-        "at": [
-          0,
-          0
-        ]
-      },
+    "places": [
       {
         "id": "main",
-        "part": "database",
-        "name": "Main server",
-        "at": [
-          1,
-          0
-        ]
+        "title": "booking, main server"
       },
       {
         "id": "copy",
-        "part": "database",
-        "name": "Replica",
-        "at": [
-          2,
-          0
-        ]
+        "title": "booking, replica"
       }
     ],
-    "links": [
-      {
-        "a": "you",
-        "b": "main"
-      },
-      {
-        "a": "main",
-        "b": "copy"
-      }
+    "cols": [
+      "PNR",
+      "Passenger",
+      "Berth"
     ],
     "steps": [
       {
         "title": "Two servers hold the same rows",
         "why": "Every change goes to the replica within a moment. If one machine burns, the other goes on.",
-        "notes": {
-          "main": "8 students",
-          "copy": "8 students"
+        "rows": {
+          "main": [
+            [
+              "4101",
+              "Asha",
+              "S1-14"
+            ],
+            [
+              "4102",
+              "Ravi",
+              "S1-18"
+            ],
+            [
+              "4103",
+              "Meera",
+              "S2-3"
+            ],
+            [
+              "4104",
+              "Arun",
+              "S2-7"
+            ]
+          ],
+          "copy": [
+            [
+              "4101",
+              "Asha",
+              "S1-14"
+            ],
+            [
+              "4102",
+              "Ravi",
+              "S1-18"
+            ],
+            [
+              "4103",
+              "Meera",
+              "S2-3"
+            ],
+            [
+              "4104",
+              "Arun",
+              "S2-7"
+            ]
+          ]
         }
       },
       {
-        "title": "A clerk deletes the wrong rows",
-        "why": "The WHERE was forgotten. For the database it is a correct, committed change.",
-        "notes": {
-          "main": "0 students"
+        "title": "A clerk wants to delete PNR 4103",
+        "why": "The WHERE is forgotten, so DELETE FROM booking takes every row. For the database it is a correct, committed change.",
+        "rows": {
+          "main": []
         },
-        "tones": {
-          "main": "bad"
-        },
-        "packets": [
-          {
-            "id": "d",
-            "at": "main",
-            "name": "delete",
-            "tone": "now"
+        "lit": {
+          "copy": {
+            "4103": "now"
           }
-        ]
+        }
       },
       {
         "title": "The replica does its duty",
         "why": "It copies this change as fast as any other.",
-        "notes": {
-          "copy": "0 students"
-        },
-        "tones": {
-          "copy": "bad"
-        },
-        "packets": [
-          {
-            "id": "d",
-            "at": [
-              "main",
-              "copy",
-              0.6
-            ],
-            "name": "delete",
-            "tone": "now"
-          }
-        ]
+        "rows": {
+          "copy": []
+        }
       },
       {
         "title": "Both are empty",
         "why": "A replica protects against a broken machine. Against a wrong command only an older copy helps: a backup, and the log up to the minute before.",
-        "result": "8 rows are gone twice"
+        "result": "4 rows are gone twice"
       }
     ]
   }

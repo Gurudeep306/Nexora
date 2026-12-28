@@ -3,6 +3,7 @@
 // the figures against programs that work from the definitions (_checks/dbms/_lib_locks.py, _lib_stamps.py, _lib_versions.py), on random schedules.
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
@@ -137,4 +138,26 @@ test('validation, snapshots and the four levels', async () => {
   const lost = (level) => S.mixes(['r1(A) w1(A) c1', 'r2(A) w2(A) c2'].map((x) => S.parse(x))).filter((s) => V.lostUpdate(V.runAt(s, level).ran)).length;
   assert.deepEqual(V.LEVELS.map((l) => lost(l) > 0), [true, true, false, false]);
   assert.deepEqual(table, { 'read uncommitted': V.TROUBLES, 'read committed': V.TROUBLES.slice(1), 'repeatable read': ['phantom'], serializable: [] });
+});
+
+test('the schedule lab judges every order of its steps', async () => {
+  const S = await load('schedule.ts');
+  const { judgeLab } = await import(pathToFileURL(path.join(root, 'client/src/motion/database/locking/lab.ts')).href);
+  const { data } = JSON.parse(fs.readFileSync(path.join(root, 'content/gate-notes/dbms/machines/dbms-13-lab.json'), 'utf8'));
+  const one = S.parse(data.run);
+  const all = S.mixes(['T1', 'T2'].map((t) => one.filter((o) => o.t === t)));
+  const count = { lost: 0, fine: 0, stuck: 0 };
+  for (const s of all) {
+    const at = (t, act, x) => s.findIndex((o) => o.t === t && o.act === act && o.item === x);
+    // Two visits of one item overlap when each has read before the other has written.
+    const over = (x) => at('T1', 'r', x) < at('T2', 'w', x) && at('T2', 'r', x) < at('T1', 'w', x);
+    const first = at('T1', 'r', 'A') < at('T2', 'r', 'A') ? ['T1', 'T2'] : ['T2', 'T1'];
+    const same = ['A', 'B'].every((x) => at(first[0], 'w', x) < at(first[1], 'r', x));
+    const want = { lost: over('A') || over('B'), fine: same && at(first[1], 'r', 'A') < at(first[0], 'w', 'B'), stuck: over('A') };
+    for (const [k, v] of Object.entries(want)) {
+      assert.equal(judgeLab(data, S.write(s), k).ok, v, `${k}: ${S.write(s)}`);
+      count[k] += v;
+    }
+  }
+  assert.ok(all.length === 252 && Object.values(count).every((n) => n > 0 && n < all.length), JSON.stringify(count));
 });
