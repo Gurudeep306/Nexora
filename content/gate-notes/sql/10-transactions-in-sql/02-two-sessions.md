@@ -90,10 +90,10 @@ Put your finger on the `SELECT`. Go up in the timeline. Every `COMMIT` above you
 :::
 
 ::::example{#ex-own view="row" level="easy" title="Your own pencil marks" adds="you see your own changes before COMMIT, the others never do" depth="quick"}
-The clerk sets a balance to 0, reads it, and then rolls back. Did the manager ever see 0?
+The clerk sets a balance to 0, reads it, and then rolls back. Did the boss ever see 0?
 
 :::step{why="Only committed rows are in the picture of another session."}
-The clerk reads 0, the manager 500.
+The clerk reads 0, the boss 500.
 :::
 
 :::answer
@@ -150,7 +150,8 @@ A report has twenty queries. All of them should speak about the same moment.
 :::
 
 ```sql
-BEGIN ISOLATION LEVEL REPEATABLE READ;
+BEGIN
+  ISOLATION LEVEL REPEATABLE READ;
 ```
 
 **Rule:** at Repeatable Read the **first query** takes the picture, and every later query uses the same one. If you change a row that somebody else has changed and committed since your picture, PostgreSQL stops you with error 40001.

@@ -222,8 +222,8 @@ test('a deadlock: the wait that would close the circle fails with "deadlock dete
   assert.equal(o.error.code, '40P01');
   assert.equal(o.error.message, 'deadlock detected');
   assert.ok(events.some((e) => e.kind === 'db.deadlock'));
+  assert.equal(db.outcome(1).error, null, 'session 1 got the row as soon as session 2 failed, before its ROLLBACK');
   rows(2, 'ROLLBACK');
-  assert.equal(db.outcome(1).error, null, 'session 1 got the row once session 2 rolled back');
   rows(1, 'COMMIT');
   assert.deepEqual(rows(1, 'SELECT id, v FROM a ORDER BY id'), [[1, 1], [2, 1]]);
 });
@@ -371,8 +371,9 @@ test('FOR UPDATE: locks taken in opposite orders are a deadlock', async () => {
   assert.deepEqual(db.locks().map((l) => [l.values[0], l.session]), [[1, 1], [2, 2]]);
   assert.deepEqual(db.waits(), [{ session: 1, on: 2, row: { rel: 'job', values: [2, 'new'] } }]);
   fails(2, 'SELECT id FROM job WHERE id = 1 FOR UPDATE', '40P01', 'deadlock detected');
-  rows(2, 'ROLLBACK');
   assert.deepEqual(db.outcome(1).results.at(-1).rows, [[2]]);
+  fails(2, 'SELECT 1', '25P02');
+  rows(2, 'ROLLBACK');
 });
 
 test('FOR UPDATE in Repeatable Read fails on a row changed since the snapshot', async () => {

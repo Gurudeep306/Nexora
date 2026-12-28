@@ -1,0 +1,53 @@
+{
+ "kind": "sql",
+ "view": "sessions/run",
+ "title": "What is left of the loser?",
+ "data": {
+  "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer); INSERT INTO account VALUES (1, 'Asha', 500), (2, 'Ravi', 300);",
+  "who": [
+   "Asha",
+   "Ravi"
+  ],
+  "watch": "SELECT * FROM account ORDER BY id",
+  "start": "Asha gives 100 to Ravi, Ravi gives 50 to Asha. They meet in a deadlock. Which changes count at the end?",
+  "locks": true,
+  "steps": [
+   {
+    "by": 0,
+    "sql": "BEGIN; UPDATE account SET balance = balance - 100 WHERE id = 1",
+    "title": "Asha takes from row 1",
+    "why": "She sends 100 from account 1 to account 2. She now holds row 1."
+   },
+   {
+    "by": 1,
+    "sql": "BEGIN; UPDATE account SET balance = balance - 50 WHERE id = 2",
+    "title": "Ravi takes from row 2",
+    "why": "He sends 50 the other way. He now holds row 2."
+   },
+   {
+    "by": 0,
+    "sql": "UPDATE account SET balance = balance + 100 WHERE id = 2",
+    "title": "Asha wants row 2",
+    "why": "Ravi holds it. She waits for him. That alone is harmless."
+   },
+   {
+    "by": 1,
+    "sql": "UPDATE account SET balance = balance + 50 WHERE id = 1",
+    "title": "Ravi wants row 1: the circle closes",
+    "why": "Asha holds it, and she waits for Ravi. Nobody could ever go on. PostgreSQL notices this and stops one of them. Asha's UPDATE goes through at once."
+   },
+   {
+    "by": 0,
+    "sql": "COMMIT",
+    "title": "Asha commits",
+    "why": "Her transfer counts. Ravi's program has to start its own again."
+   },
+   {
+    "by": 1,
+    "sql": "COMMIT",
+    "title": "Ravi's program sends COMMIT",
+    "why": "The error has broken the whole transaction. COMMIT answers ROLLBACK, and also his first UPDATE is gone: 400 and 400."
+   }
+  ]
+ }
+}

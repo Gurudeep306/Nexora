@@ -6,10 +6,10 @@
   "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer); INSERT INTO account VALUES (1, 'Asha', 500), (2, 'Ravi', 300);",
   "who": [
    "Clerk",
-   "Manager"
+   "Boss"
   ],
   "watch": "SELECT id, balance FROM account ORDER BY id",
-  "start": "The clerk changes Asha's row and reads it before COMMIT. The manager reads at the same time. Then the clerk gives up.",
+  "start": "The clerk changes Asha's row and reads it before COMMIT. The boss reads at the same time. Then the clerk gives up.",
   "steps": [
    {
     "by": 0,
@@ -32,14 +32,14 @@
    {
     "by": 1,
     "sql": "SELECT balance FROM account WHERE id = 1",
-    "title": "The manager reads",
+    "title": "The boss reads",
     "why": "500: the last committed value."
    },
    {
     "by": 0,
     "sql": "ROLLBACK",
     "title": "The clerk takes it back",
-    "why": "The manager never saw a balance of 0. That is good, because it never was one."
+    "why": "The boss never saw a balance of 0. That is good, because it never was one."
    }
   ]
  }

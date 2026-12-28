@@ -284,14 +284,30 @@ export function database(options: DatabaseOptions = {}) {
       txm.end(t, 'committed')
       if (s.inBlock || t.xid) emit({ kind: 'db.commit', data: { session: s.id, xid: t.xid } })
     } else {
-      if (t.xid) log({ kind: 'abort', xid: t.xid })
-      txm.end(t, 'aborted')
+      if (!t.failed) abort(t)
       emit({ kind: 'db.rollback', data: { session: s.id, xid: t.xid } })
     }
     s.txn = null
     s.inBlock = false
+    if (!t.failed) release(t)
+  }
+
+  function abort(t: Txn) {
+    if (t.xid) log({ kind: 'abort', xid: t.xid })
+    txm.end(t, 'aborted')
+  }
+
+  /** a transaction is over: its row locks go, and whoever waited for it goes on */
+  function release(t: Txn) {
     for (const [k, x] of rowLocks) if (x === t.xid) rowLocks.delete(k)
     if (t.xid) wake(t.xid)
+  }
+
+  /** an error inside a block: the transaction is over at once, as in PostgreSQL; only the block stays open until its ROLLBACK */
+  function fail(t: Txn) {
+    abort(t)
+    t.failed = true
+    release(t)
   }
 
   /** the snapshot a statement uses: a new one each statement in Read Committed, the transaction's first one otherwise */
@@ -843,7 +859,7 @@ export function database(options: DatabaseOptions = {}) {
       s.ctx = { snap: null, txn: s.txn }
       if (s.txn === t) {
         if (auto) finish(s, 'rollback')
-        else t.failed = true
+        else fail(t)
       }
       throw e
     }

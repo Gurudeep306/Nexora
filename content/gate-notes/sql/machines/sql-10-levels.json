@@ -11,7 +11,7 @@
    "Clerk"
   ],
   "watch": "SELECT id, balance FROM account ORDER BY id",
-  "start": "The report asks the same question twice. The clerk changes a row in between. Choose the level under the figure and compare step 5.",
+  "start": "The report asks the same question twice. The clerk changes a row in between. Choose the level above the picture and compare step 5.",
   "levels": [
    "read committed",
    "repeatable read"

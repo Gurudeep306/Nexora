@@ -117,6 +117,8 @@ try:
                 for s, w in zip(woke, t['woke']):
                     same(f'{where} (after the wait)', s.said(), {'error': w['error'], 'lines': w['lines']})
             same(f'{where} (committed)', out.ask(r['watch']), t['committed'])
+        for s in two:  # a figure may end with an open transaction, and its locks would block the next one
+            s.ask('ROLLBACK')
         for s in [out, *two]:
             s.p.kill()
             s.p.wait()

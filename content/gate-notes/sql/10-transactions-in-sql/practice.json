@@ -315,7 +315,7 @@
   "id": "nx-sql-10-02-q03",
   "type": "NAT",
   "marks": 2,
-  "text": "`t` holds one row with `x = 5`. Session A works at **Repeatable Read**, B sends single statements without `BEGIN`.\n\n```sql\nA: BEGIN ISOLATION LEVEL REPEATABLE READ;\nB: UPDATE t SET x = x + 1;\nA: SELECT x FROM t;\nB: UPDATE t SET x = x + 1;\nA: SELECT x FROM t;\nA: COMMIT;\nA: SELECT x FROM t;\n```\n\nWhat is the sum of the three numbers that A prints?",
+  "text": "`t` holds one row with `x = 5`. Session A works at **Repeatable Read**, B sends single statements without `BEGIN`.\n\n```sql\nA: BEGIN;  -- Repeatable Read\nB: UPDATE t SET x = x + 1;\nA: SELECT x FROM t;\nB: UPDATE t SET x = x + 1;\nA: SELECT x FROM t;\nA: COMMIT;\nA: SELECT x FROM t;\n```\n\nWhat is the sum of the three numbers that A prints?",
   "answer": 19,
   "solution": [
    "A's picture is taken by its first query, after B's first change: 6.",
@@ -462,6 +462,240 @@
    "ex-uncommitted",
    "ex-phantom",
    "ex-retry"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-03-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Session A has sent `BEGIN; DELETE FROM t WHERE id = 3;` and nothing more. The table has the rows 1 to 5. Which statements of session B **wait**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`SELECT * FROM t`"
+   },
+   {
+    "l": "B",
+    "t": "`SELECT * FROM t WHERE id = 3 FOR UPDATE`"
+   },
+   {
+    "l": "C",
+    "t": "`UPDATE t SET x = 0 WHERE id = 4`"
+   },
+   {
+    "l": "D",
+    "t": "`UPDATE t SET x = 0 WHERE id > 2`"
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "(A) A plain `SELECT` never waits for a row. It still sees row 3.",
+   "(B) `FOR UPDATE` wants the lock of row 3: it waits.",
+   "(C) Row 4 is free.",
+   "(D) `id > 2` holds for row 3 too: it waits."
+  ],
+  "concept": "Writers of the same row wait, readers never.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Reading needs no lock. B sees row 3 as long as A has not committed."
+   },
+   {
+    "answer": "C",
+    "why": "Another row, another lock."
+   }
+  ],
+  "blocks": [
+   "fig-wait",
+   "trick-key"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-03-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`t` holds one row with `x = 10`. Both sessions run at Read Committed. The lines are sent in this order:\n\n```sql\nA: BEGIN;\nA: UPDATE t SET x = x * 2;\nB: UPDATE t SET x = x + 5;\nA: UPDATE t SET x = x + 1;\nA: COMMIT;\n```\n\nB works without `BEGIN`. What is `x` at the end?",
+  "answer": 26,
+  "solution": [
+   "A doubles: 20. B has to wait, because A holds the row.",
+   "A holds the row already, so its second `UPDATE` goes through: 21.",
+   "A commits. B reads the row again and adds 5: $21 + 5 = 26$."
+  ],
+  "concept": "After the wait an UPDATE reads the new row.",
+  "common_wrong": [
+   {
+    "answer": 15,
+    "why": "B does not use the old 10. At Read Committed it reads the row again after the wait."
+   },
+   {
+    "answer": 31,
+    "why": "This would be $(10 + 5) \\times 2 + 1$. But A was first, and B had to wait for its `COMMIT`."
+   }
+  ],
+  "blocks": [
+   "fig-wait"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-03-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Four sessions hold one row each: P holds 1, Q holds 2, R holds 3, S holds 4. Now P asks for 2, Q asks for 3, and S asks for 1. Which next request closes a circle?",
+  "options": [
+   {
+    "l": "A",
+    "t": "R asks for 3"
+   },
+   {
+    "l": "B",
+    "t": "R asks for 5, which nobody holds"
+   },
+   {
+    "l": "C",
+    "t": "R asks for 4"
+   },
+   {
+    "l": "D",
+    "t": "P asks for 4"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The arrows so far: P → Q, Q → R, S → P. In one line: S → P → Q → R.",
+   "A circle needs an arrow from R, the only one who does not wait yet, back into the line.",
+   "R asks for 4, which S holds: R → S. The circle is R → S → P → Q → R."
+  ],
+  "concept": "Draw waits as arrows; a deadlock is a circle.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "R holds row 3 itself. A transaction never waits for its own lock."
+   },
+   {
+    "answer": "B",
+    "why": "Nobody holds row 5, so R does not wait."
+   },
+   {
+    "answer": "D",
+    "why": "P is waiting already. A session that waits cannot send another request."
+   }
+  ],
+  "blocks": [
+   "ex-draw",
+   "fig-deadlock"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-03-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Rows 1 and 2 hold 100 each. A moves 10 from row 1 to row 2. B moves 20 from row 2 to row 1. Each changes first the row that it takes from. They meet in a deadlock, and B is ended. B's program notices error 40P01 and runs its **whole** transaction again. What does row 1 hold at the end?",
+  "answer": 110,
+  "solution": [
+   "B's first attempt is undone completely.",
+   "A commits: row 1 has 90, row 2 has 110.",
+   "B's second attempt: row 2 has 90, row 1 has $90 + 20 = 110$."
+  ],
+  "concept": "The ended transaction leaves nothing behind, so repeating it is safe.",
+  "common_wrong": [
+   {
+    "answer": 90,
+    "why": "That is the state before B tries again. The program repeats its transaction."
+   },
+   {
+    "answer": 130,
+    "why": "The first attempt left nothing behind. The 20 is added once."
+   }
+  ],
+  "blocks": [
+   "ex-victim",
+   "trick-same-order"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-03-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`job` has the open jobs 1 to 5. Every worker asks with `… WHERE state = 'open' ORDER BY id LIMIT 2 FOR UPDATE SKIP LOCKED` inside a transaction.\n\n1. Anu asks.\n2. Bala asks.\n3. Anu's connection breaks.\n4. Chitra asks.\n\nWhat is the sum of the job numbers that Chitra gets?",
+  "answer": 3,
+  "solution": [
+   "Anu locks 1 and 2. Bala skips them and locks 3 and 4.",
+   "The broken connection is a `ROLLBACK`: 1 and 2 are free, and still open.",
+   "Chitra gets the first two that are open and not locked: 1 and 2. The sum is 3."
+  ],
+  "concept": "A lock vanishes with its transaction.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "This is the answer if Anu still held 1 and 2. Then only job 5 would be left."
+   },
+   {
+    "answer": 11,
+    "why": "Nobody marks a job as lost. 1 and 2 come first again."
+   }
+  ],
+  "blocks": [
+   "fig-queue",
+   "ex-queue-lost"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-03-q06",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements are true in PostgreSQL?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A row lock is kept until `COMMIT` or `ROLLBACK`"
+   },
+   {
+    "l": "B",
+    "t": "`SELECT … FOR UPDATE` that finds no row prevents others from inserting it"
+   },
+   {
+    "l": "C",
+    "t": "Whenever two transactions want the same row, one of them gets error 40P01"
+   },
+   {
+    "l": "D",
+    "t": "`SELECT count(*)` over a subquery with `FOR UPDATE SKIP LOCKED` can be smaller than the real number of rows"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "(A) True. That is why transactions should be short.",
+   "(B) False: no row, no lock.",
+   "(C) False: a wait ends when the other one commits. Only a circle is a deadlock.",
+   "(D) True: locked rows are missing from the answer."
+  ],
+  "concept": "A lock lives as long as its transaction and only on rows that exist.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Two sessions can both find nothing and both insert. A `UNIQUE` constraint or a lock on a parent row helps."
+   },
+   {
+    "answer": "C",
+    "why": "Waiting is normal. PostgreSQL ends a transaction only when the waits form a circle."
+   }
+  ],
+  "blocks": [
+   "ex-held",
+   "ex-no-row",
+   "trick-words"
   ],
   "source": "nexora"
  }

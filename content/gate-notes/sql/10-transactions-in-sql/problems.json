@@ -247,7 +247,7 @@
   "level": "easy",
   "db": "empty",
   "tags": [
-   "One statement, one picture"
+   "One picture"
   ],
   "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer);\nINSERT INTO account VALUES (1, 'Asha', 500), (2, 'Ravi', 300), (3, 'Meera', 900);",
   "ask": "A report reads account 1 and account 2 with two statements and sometimes prints a wrong sum. Write **one** statement that returns one row: the sum of the two balances as `together`.",
@@ -500,5 +500,292 @@
    }
   ],
   "probe": "SELECT name, on_call, (SELECT string_agg(who || ' ' || level, ', ') FROM duty_log) AS log FROM doctor ORDER BY id"
+ },
+ {
+  "id": "nx-sql-10-03-s01",
+  "title": "Sell seat 7 under a lock",
+  "level": "easy",
+  "db": "empty",
+  "tags": [
+   "FOR UPDATE"
+  ],
+  "setup": "CREATE TABLE seat (id integer PRIMARY KEY, taken_by text);\nINSERT INTO seat VALUES (6, 'Meera'), (7, NULL), (8, NULL);",
+  "ask": "In one transaction: read seat 7 so that nobody else can change it, then sell it to `'Zoya'`, but only if it is still free. Let it count.",
+  "hints": [
+   "Two words behind the `SELECT` hold the row.",
+   "`BEGIN; SELECT … FOR UPDATE; UPDATE … AND taken_by IS NULL; COMMIT;`"
+  ],
+  "solutions": [
+   {
+    "sql": "BEGIN;\nSELECT taken_by FROM seat WHERE id = 7 FOR UPDATE;\nUPDATE seat SET taken_by = 'Zoya'\nWHERE id = 7 AND taken_by IS NULL;\nCOMMIT;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "BEGIN; SELECT taken_by FROM seat WHERE id = 7 FOR UPDATE; UPDATE seat SET taken_by = 'Zoya' WHERE id = 7; COMMIT;",
+    "why": "The lock keeps others away, but the seat may have been sold **before** you got the lock. Check that it is free."
+   },
+   {
+    "sql": "BEGIN; SELECT taken_by FROM seat WHERE id = 7 FOR UPDATE; UPDATE seat SET taken_by = 'Zoya' WHERE id = 7 AND taken_by = NULL; COMMIT;",
+    "why": "`= NULL` is never true, so nothing is sold. Write `IS NULL`."
+   },
+   {
+    "sql": "BEGIN; SELECT taken_by FROM seat WHERE id = 7 FOR UPDATE; UPDATE seat SET taken_by = 'Zoya' WHERE taken_by IS NULL; COMMIT;",
+    "why": "Zoya got every free seat. Say which one."
+   }
+  ],
+  "cases": [
+   {
+    "name": "somebody was faster",
+    "sql": "UPDATE seat SET taken_by = 'Omar' WHERE id = 7;"
+   }
+  ],
+  "probe": "SELECT * FROM seat ORDER BY id",
+  "uses": [
+   "for"
+  ]
+ },
+ {
+  "id": "nx-sql-10-03-s02",
+  "title": "A room without two bookings",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "FOR UPDATE"
+  ],
+  "setup": "CREATE TABLE room (id integer PRIMARY KEY, name text);\nCREATE TABLE booking (room_id integer REFERENCES room, day date, guest text);\nINSERT INTO room VALUES (4, 'Lotus'), (5, 'Neem');\nINSERT INTO booking VALUES (4, '2027-01-10', 'Omar'), (5, '2027-01-09', 'Zoya');",
+  "ask": "Book room 5 for `'Asha'` on `'2027-01-10'`, but only if that room has no booking on that day. A free day has no row that could be locked, so lock the row of the **room** first. One transaction, no error.",
+  "hints": [
+   "Which row always exists? The one in `room`.",
+   "`INSERT INTO booking SELECT 5, '2027-01-10', 'Asha' WHERE NOT EXISTS (…)`"
+  ],
+  "solutions": [
+   {
+    "sql": "BEGIN;\nSELECT id FROM room WHERE id = 5 FOR UPDATE;\nINSERT INTO booking\nSELECT 5, DATE '2027-01-10', 'Asha'\nWHERE NOT EXISTS (\n  SELECT * FROM booking\n  WHERE room_id = 5 AND day = '2027-01-10');\nCOMMIT;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "BEGIN; SELECT id FROM room WHERE id = 5 FOR UPDATE; INSERT INTO booking VALUES (5, '2027-01-10', 'Asha'); COMMIT;",
+    "why": "The room is locked, but nobody has checked the day. It may be booked already."
+   },
+   {
+    "sql": "BEGIN; SELECT id FROM room WHERE id = 5 FOR UPDATE; INSERT INTO booking SELECT 5, DATE '2027-01-10', 'Asha' WHERE NOT EXISTS (SELECT * FROM booking WHERE day = '2027-01-10'); COMMIT;",
+    "why": "Another room is booked on that day, and it stopped you. Ask for room 5 as well."
+   },
+   {
+    "sql": "BEGIN; SELECT id FROM room WHERE id = 5 FOR UPDATE; INSERT INTO booking SELECT 5, DATE '2027-01-10', 'Asha' FROM booking WHERE NOT (room_id = 5 AND day = '2027-01-10'); COMMIT;",
+    "why": "One row appears for every other booking. `NOT EXISTS` asks the question once."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the day is taken",
+    "sql": "INSERT INTO booking VALUES (5, '2027-01-10', 'Ravi');"
+   },
+   {
+    "name": "no booking at all",
+    "sql": "DELETE FROM booking;"
+   }
+  ],
+  "probe": "SELECT * FROM booking ORDER BY room_id, day, guest",
+  "uses": [
+   "for"
+  ]
+ },
+ {
+  "id": "nx-sql-10-03-s03",
+  "title": "Lock in the agreed order",
+  "level": "easy",
+  "db": "empty",
+  "tags": [
+   "Deadlock"
+  ],
+  "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer);\nINSERT INTO account VALUES (9, 'Meera', 900), (4, 'Asha', 950), (1, 'Ravi', 300);",
+  "ask": "A transfer from account 9 to account 4 begins. Lock exactly these two rows with **one** query that returns `id` and `balance`, the smaller `id` first, so that no circle can close.",
+  "hints": [
+   "`WHERE id IN (…)` takes both rows. What decides the order?",
+   "`ORDER BY id` stands before `FOR UPDATE`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT id, balance\nFROM account\nWHERE id IN (9, 4)\nORDER BY id\nFOR UPDATE;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT id, balance FROM account ORDER BY id FOR UPDATE",
+    "why": "You locked every account of the bank. Only 9 and 4 are needed."
+   },
+   {
+    "sql": "SELECT id, balance FROM account WHERE id IN (9, 4) ORDER BY balance FOR UPDATE",
+    "why": "Balances change, so two programs could choose different orders. The `id` never changes."
+   }
+  ],
+  "cases": [
+   {
+    "name": "balances the other way round",
+    "sql": "UPDATE account SET balance = 10 WHERE id = 4;"
+   }
+  ],
+  "ordered": true,
+  "uses": [
+   "for"
+  ]
+ },
+ {
+  "id": "nx-sql-10-03-s04",
+  "title": "Who stands in the circle?",
+  "level": "hard",
+  "db": "empty",
+  "tags": [
+   "Deadlock",
+   "Recursion"
+  ],
+  "setup": "CREATE TABLE waits (session integer PRIMARY KEY, waits_for integer);\nINSERT INTO waits VALUES (1, 2), (2, 1), (3, 1), (4, 5);",
+  "ask": "`waits` says which session waits for which. A session waits for at most one other. Return the sessions that are part of a **circle**, of any length. A session that only waits for somebody in a circle is not part of it.",
+  "hints": [
+   "Follow the arrows from each session. When do you come back to the start?",
+   "A recursive query carries two columns: where it began, and where it is now.",
+   "`UNION` instead of `UNION ALL` ends the walk when it repeats itself."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH RECURSIVE walk AS (\n  SELECT session AS start, waits_for AS here FROM waits\n  UNION\n  SELECT walk.start, w.waits_for\n  FROM walk JOIN waits w ON w.session = walk.here\n)\nSELECT start AS session\nFROM walk\nWHERE start = here;",
+    "name": "Follow the arrows",
+    "note": "`UNION` drops a pair that is already there, so the walk round the circle ends by itself."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT a.session FROM waits a JOIN waits b ON b.session = a.waits_for AND b.waits_for = a.session",
+    "why": "This finds circles of two. With three or more nobody waits for the one who waits for them."
+   },
+   {
+    "sql": "SELECT session FROM waits",
+    "why": "Waiting alone is no deadlock. Session 3 only waits for somebody in a circle."
+   },
+   {
+    "sql": "SELECT session FROM waits WHERE session IN (SELECT waits_for FROM waits)",
+    "why": "In a line 7 → 8 → 9, session 8 waits and is waited for, and there is no circle."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a circle of three",
+    "sql": "INSERT INTO waits VALUES (10, 11), (11, 12), (12, 10);"
+   },
+   {
+    "name": "a line without a circle",
+    "sql": "DELETE FROM waits; INSERT INTO waits VALUES (7, 8), (8, 9);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-10-03-s05",
+  "title": "Take the next job",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "SKIP LOCKED"
+  ],
+  "setup": "CREATE TABLE job (id integer PRIMARY KEY, what text, priority integer, state text, worker text);\nINSERT INTO job VALUES\n  (1, 'invoice', 1, 'done', 'Anu'), (2, 'email', 1, 'open', NULL), (3, 'picture', 5, 'open', NULL),\n  (4, 'email', 5, 'open', NULL), (5, 'report', 3, 'open', NULL);",
+  "ask": "The worker `'Bala'` takes the open job with the smallest `id`: set its `state` to `'running'` and `worker` to `'Bala'`. Write it so that many workers can run it at once without waiting and without taking the same job. If there is no open job, nothing happens.",
+  "hints": [
+   "Choose and lock the row in a subquery, change it outside.",
+   "The subquery ends with `ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED`."
+  ],
+  "solutions": [
+   {
+    "sql": "UPDATE job\nSET state = 'running', worker = 'Bala'\nWHERE id = (\n  SELECT id FROM job\n  WHERE state = 'open'\n  ORDER BY id\n  LIMIT 1\n  FOR UPDATE SKIP LOCKED\n)\nRETURNING id, what;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "UPDATE job SET state = 'running', worker = 'Bala' WHERE id = (SELECT id FROM job ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED)",
+    "why": "Job 1 is done already. Look only at open jobs."
+   },
+   {
+    "sql": "UPDATE job SET state = 'running', worker = 'Bala' WHERE id IN (SELECT id FROM job WHERE state = 'open' FOR UPDATE SKIP LOCKED)",
+    "why": "Bala took all open jobs, and the others have nothing to do. `LIMIT 1`."
+   },
+   {
+    "sql": "UPDATE job SET state = 'running', worker = 'Bala' WHERE id = (SELECT id FROM job WHERE state = 'open' ORDER BY id DESC LIMIT 1 FOR UPDATE SKIP LOCKED)",
+    "why": "This takes the newest job. The oldest ones would wait for ever."
+   }
+  ],
+  "cases": [
+   {
+    "name": "nothing is open",
+    "sql": "UPDATE job SET state = 'done';"
+   },
+   {
+    "name": "an older job is open again",
+    "sql": "UPDATE job SET state = 'open' WHERE id = 1;"
+   }
+  ],
+  "probe": "SELECT id, state, worker FROM job ORDER BY id",
+  "uses": [
+   "skip",
+   "locked"
+  ]
+ },
+ {
+  "id": "nx-sql-10-03-s06",
+  "title": "Two urgent jobs at once",
+  "level": "hard",
+  "db": "empty",
+  "tags": [
+   "SKIP LOCKED"
+  ],
+  "setup": "CREATE TABLE job (id integer PRIMARY KEY, what text, priority integer, state text, worker text);\nINSERT INTO job VALUES\n  (1, 'invoice', 1, 'done', 'Anu'), (2, 'email', 1, 'open', NULL), (3, 'picture', 5, 'open', NULL),\n  (4, 'email', 5, 'open', NULL), (5, 'report', 3, 'open', NULL);",
+  "ask": "Bala now takes up to **two** open jobs in one statement: the highest `priority` first, and among equal ones the smallest `id`. Set `state` to `'running'` and `worker` to `'Bala'`. Other workers must not wait.",
+  "hints": [
+   "`LIMIT 2` gives two rows, so `=` becomes `IN`.",
+   "Two columns in `ORDER BY`, the first one downwards."
+  ],
+  "solutions": [
+   {
+    "sql": "UPDATE job\nSET state = 'running', worker = 'Bala'\nWHERE id IN (\n  SELECT id FROM job\n  WHERE state = 'open'\n  ORDER BY priority DESC, id\n  LIMIT 2\n  FOR UPDATE SKIP LOCKED\n);"
+   },
+   {
+    "sql": "WITH mine AS (\n  SELECT id FROM job\n  WHERE state = 'open'\n  ORDER BY priority DESC, id\n  LIMIT 2\n  FOR UPDATE SKIP LOCKED\n)\nUPDATE job\nSET state = 'running', worker = 'Bala'\nFROM mine\nWHERE job.id = mine.id;",
+    "name": "With WITH",
+    "note": "The jobs are chosen exactly once, whatever plan the database picks. With many workers this form is the safer one."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "UPDATE job SET state = 'running', worker = 'Bala' WHERE id IN (SELECT id FROM job WHERE state = 'open' ORDER BY priority, id LIMIT 2 FOR UPDATE SKIP LOCKED)",
+    "why": "The least urgent jobs came first. `priority DESC`."
+   },
+   {
+    "sql": "UPDATE job SET state = 'running', worker = 'Bala' WHERE id IN (SELECT id FROM job WHERE state = 'open' ORDER BY priority DESC, id DESC LIMIT 2 FOR UPDATE SKIP LOCKED)",
+    "why": "Among equal priorities the older job, with the smaller `id`, comes first."
+   },
+   {
+    "sql": "UPDATE job SET state = 'running', worker = 'Bala' WHERE id IN (SELECT id FROM job ORDER BY priority DESC, id LIMIT 2 FOR UPDATE SKIP LOCKED)",
+    "why": "Jobs that are done were taken again. Keep `state = 'open'`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "three with the same priority",
+    "sql": "UPDATE job SET priority = 5 WHERE id = 2;"
+   },
+   {
+    "name": "the most urgent one is done",
+    "sql": "UPDATE job SET state = 'done' WHERE id = 3;"
+   },
+   {
+    "name": "only one is open",
+    "sql": "UPDATE job SET state = 'done' WHERE id <> 5;"
+   }
+  ],
+  "probe": "SELECT id, state, worker FROM job ORDER BY id",
+  "uses": [
+   "skip",
+   "locked"
+  ]
  }
 ]

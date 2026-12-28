@@ -166,7 +166,7 @@ export const views: Views = {
           for (const r of all.rows) {
             const by = x?.locks.find((l) => String(l.values[0]) === r.id)
             const was = k > 1 && ran[k - 2].locks.find((l) => String(l.values[0]) === r.id)
-            r.cells.push(by ? { v: d.who[by.session - 1], tone: was && was.session === by.session ? 'seen' : 'now' } : '')
+            r.cells.push(by ? { v: d.who[by.session - 1], tone: was && was.session === by.session ? 'seen' : 'now' } : '-')
           }
         }
         const own = d.locks ? [] : [...(x?.open ?? [])].sort((a, b) => a[0] - b[0]).flatMap(([i, seen]) => (seen ? [make(`own${i}`, `${d.who[i]} sees`, seen, (k > 1 && ran[k - 2].open.get(i)) || undefined, base(k))] : []))

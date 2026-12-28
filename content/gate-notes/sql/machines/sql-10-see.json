@@ -8,7 +8,7 @@
   "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer); INSERT INTO account VALUES (1, 'Asha', 500), (2, 'Ravi', 300);",
   "who": [
    "Clerk",
-   "Manager"
+   "Boss"
   ],
   "watch": "SELECT id, balance FROM account ORDER BY id",
   "start": "Two people look at the same table, each on a screen of their own. The clerk is about to raise Asha's balance.",
@@ -28,8 +28,8 @@
    {
     "by": 1,
     "sql": "SELECT balance FROM account WHERE id = 1",
-    "title": "The manager looks",
-    "why": "500. The manager does not wait, and does not see a number that may still be taken back."
+    "title": "The boss looks",
+    "why": "500. The boss does not wait, and does not see a number that may still be taken back."
    },
    {
     "by": 0,
@@ -40,7 +40,7 @@
    {
     "by": 1,
     "sql": "SELECT balance FROM account WHERE id = 1",
-    "title": "The manager looks again",
+    "title": "The boss looks again",
     "why": "The same question, another answer. In between, a transaction was committed."
    }
   ]

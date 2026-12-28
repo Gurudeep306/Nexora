@@ -1,0 +1,41 @@
+{
+ "kind": "sql",
+ "view": "sessions/run",
+ "title": "A worker disappears",
+ "data": {
+  "setup": "CREATE TABLE job (id integer PRIMARY KEY, state text); INSERT INTO job VALUES (1, 'open'), (2, 'open'), (3, 'open');",
+  "who": [
+   "Anu",
+   "Bala"
+  ],
+  "watch": "SELECT * FROM job ORDER BY id",
+  "start": "Anu's computer loses the network in the middle of job 1. Who finishes the job?",
+  "locks": true,
+  "steps": [
+   {
+    "by": 0,
+    "sql": "BEGIN; SELECT id FROM job WHERE state = 'open' ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED",
+    "title": "Anu takes job 1",
+    "why": "Locked."
+   },
+   {
+    "by": 0,
+    "sql": "ROLLBACK",
+    "title": "The connection breaks",
+    "why": "The server ends the transaction with a ROLLBACK by itself. The lock is gone, and the job was never marked as done."
+   },
+   {
+    "by": 1,
+    "sql": "BEGIN; SELECT id FROM job WHERE state = 'open' ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED",
+    "title": "Bala asks for a job",
+    "why": "Job 1 is open and free again."
+   },
+   {
+    "by": 1,
+    "sql": "UPDATE job SET state = 'done' WHERE id = 1; COMMIT",
+    "title": "Bala finishes it",
+    "why": "No cleaning up, no job lost."
+   }
+  ]
+ }
+}
