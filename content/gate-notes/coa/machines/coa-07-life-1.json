@@ -1,0 +1,33 @@
+{
+ "kind": "computer",
+ "view": "pipeline/overlap",
+ "title": "Let them overlap",
+ "wide": true,
+ "data": {
+  "item": "I",
+  "n": 4,
+  "k": true,
+  "stages": [
+   {
+    "v": "IF",
+    "name": "IF"
+   },
+   {
+    "v": "ID",
+    "name": "ID"
+   },
+   {
+    "v": "EX",
+    "name": "EX"
+   },
+   {
+    "v": "ME",
+    "name": "ME"
+   },
+   {
+    "v": "WB",
+    "name": "WB"
+   }
+  ]
+ }
+}

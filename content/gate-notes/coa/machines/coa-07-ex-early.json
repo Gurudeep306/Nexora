@@ -1,0 +1,16 @@
+{
+ "kind": "computer",
+ "view": "hazards/branch",
+ "title": "Decided one stage earlier",
+ "data": {
+  "stages": [
+   "IF",
+   "ID",
+   "EX",
+   "ME",
+   "WB"
+  ],
+  "decide": "ID",
+  "share": 25
+ }
+}

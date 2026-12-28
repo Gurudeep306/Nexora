@@ -2559,7 +2559,8 @@
           "reason": "Negative saving would mean D2 is slower; it is faster."
         }
       ],
-      "verification": "$416 - 214 = 202$."
+      "verification": "$416 - 214 = 202$.",
+      "shortcut": "D1: $(5 + 99) \\times 4 = 416$. D2: $(8 + 99) \\times 2 = 214$. Difference 202 ns, option (B). Option (A) is only the time of D2.\n\n- **Works when:** no latch delay is given and nobody waits.\n- **Fails when:** the question asks for a ratio. Then divide."
     },
     "it-2005-cs-45": {
       "approach": "Read the column of the table for each signal: list every (instruction, step) where it appears, then group by step.",

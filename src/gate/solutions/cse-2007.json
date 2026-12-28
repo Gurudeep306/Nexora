@@ -2443,7 +2443,8 @@
       "pitfalls": [
         "Waiting for MUL's WB instead of forwarding from its last EX cycle."
       ],
-      "verification": "$4+3-1$ ideal cycles $=6$, plus 2 extra MUL EX cycles $=8$."
+      "verification": "$4+3-1$ ideal cycles $=6$, plus 2 extra MUL EX cycles $=8$.",
+      "shortcut": "Forwarding: forget the registers. EX: $1 + 3 + 1 = 5$, other stages 3. **8**, option (B).\n\n- **Works when:** EX makes every result, and it is forwarded.\n- **Fails when:** there is no forwarding: then 10, option (C)."
     },
     "cse-2007-cs-38": {
       "approach": "Scan left to right: push operands; on an operator pop two, apply (second-popped op first-popped), push the result. Stop after the first `*`.",

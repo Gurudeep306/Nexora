@@ -3841,7 +3841,8 @@
       "pitfalls": [
         "Adding stage delays (720 ns) per instruction, or forgetting the 5 ns latch delay."
       ],
-      "verification": "$104 \\times 165 = 104 \\times 160 + 104 \\times 5 = 16640 + 520 = 17160$."
+      "verification": "$104 \\times 165 = 104 \\times 160 + 104 \\times 5 = 16640 + 520 = 17160$.",
+      "shortcut": "One line: $(100 + 5 - 1) \\times (160 + 5) = 104 \\times 165 = 17160$ ns.\n\n- **Works when:** the instructions are independent.\n- **Fails when:** there are stalls: add them inside the first bracket."
     },
     "cse-2021-1-cs-54": {
       "approach": "Bayes' theorem: $P(H_s \\mid H_r) = \\dfrac{P(H_s)P(H_r\\mid H_s)}{P(H_r)}$, with $P(H_r)$ from total probability.",

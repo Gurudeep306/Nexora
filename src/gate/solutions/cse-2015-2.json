@@ -3896,7 +3896,8 @@
         "Letting DIV's PO overlap MUL's PO (assumes multiple execution units).",
         "Waiting for WB before reading the operand — forwarding avoids that."
       ],
-      "verification": "Last instruction finishes at cycle $10\\ (\\text{DIV PO ends}) + 1\\ (\\text{ADD PO}) + 1\\ (\\text{SUB PO}) + 1\\ (\\text{SUB WB}) = 13$."
+      "verification": "Last instruction finishes at cycle $10\\ (\\text{DIV PO ends}) + 1\\ (\\text{ADD PO}) + 1\\ (\\text{SUB PO}) + 1\\ (\\text{SUB WB}) = 13$.",
+      "shortcut": "PO: $3 + 5 + 1 + 1 = 10$, other stages 3. **13**.\n\n- **Works when:** the value arrives just in time for the start of PO.\n- **Fails when:** the reader must already have the value **during** OF in an earlier cycle. Then each dependence costs one more."
     },
     "cse-2015-2-cs-45": {
       "approach": "After partitioning, the pivot is at index `left_end` with rank `left_end+1`. If $k$ is smaller, search the left part `a[0..left_end-1]`; otherwise search the right part, which starts at `a+left_end+1`, has `n-left_end-1` elements, and $k$ drops by `left_end+1`.",

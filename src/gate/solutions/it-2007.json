@@ -293,7 +293,8 @@
         "Using the sum of stage times (22) as the non-pipelined time — the question gives 12 cycles explicitly.",
         "Taking the number of stages as the speedup."
       ],
-      "verification": "For n instructions: 12n vs (6+n−1)·6 ≈ 6n, ratio → 2."
+      "verification": "For n instructions: 12n vs (6+n−1)·6 ≈ 6n, ratio → 2.",
+      "shortcut": "Old instruction by new cycle: 12 cycles by the slowest stage of 6 cycles = 2, option (B).\n\n- **Works when:** “asymptotic”, so n is very large.\n- **Fails when:** you add up the stages: 22 / 12 = 1.83 is option (A). The old time is given as 12."
     },
     "it-2007-cs-7": {
       "approach": "Concept tested: **the release race of a NAND latch**. Oscillation needs the symmetric forbidden state ($Q = \\overline{Q} = 1$ for inputs 00) followed by **both** inputs releasing together (to 11), so the two gates switch in step.",
@@ -2773,7 +2774,8 @@
       "pitfalls": [
         "Removing the store in (ii) — it is only safe if no later instruction reads Loc, which is not guaranteed."
       ],
-      "verification": "Checked final values of R2 and Loc for all four rewrites."
+      "verification": "Checked final values of R2 and Loc for all four rewrites.",
+      "shortcut": "Run both sides and compare M too. (ii) leaves M old, (iii) keeps the wrong store. (i) and (iv) end the same: option (B).\n\n- **Works when:** “irrespective of the instructions that follow”: M counts as well.\n- **Fails when:** you look at the registers only. Then (ii) seems right."
     },
     "it-2007-cs-40": {
       "approach": "Concept tested: **an LFSR with a serial input**. At each clock the leftmost cell takes input ⊕ rightmost cell and the register shifts right; compute the XOR from the old contents, then slide.",
@@ -3054,7 +3056,8 @@
       "pitfalls": [
         "Forgetting that the independent Dec R2 hides one of the two latency cycles after Add."
       ],
-      "verification": "Stall count: 1 (Load→Add) + 1 (Add→Dec R1) + 2 (Dec R1→Mpy) + 2 (Mpy→Store) = 6; 7 + 6 = 13."
+      "verification": "Stall count: 1 (Load→Add) + 1 (Add→Dec R1) + 2 (Dec R1→Mpy) + 2 (Mpy→Store) = 6; 7 + 6 = 13.",
+      "shortcut": "Starts: Load 1, Load 2, Add $2+1+1 = 4$, Dec R2 5, Dec R1 $4+1+2 = 7$, Mpy $7+1+2 = 10$, Store $10+1+2 = 13$. Option (C).\n\n- **Works when:** “latency” is the number of cycles in between, and Load to Store may be 0.\n- **Fails when:** you forget the own cycle of the producer. Then you get 10, option (B)."
     },
     "it-2007-cs-42": {
       "approach": "Concept tested: arithmetic across bases with fraction digits, answer in octal. Convert both operands to exact values (the hex fraction $.25$ is $2/16 + 5/256$), subtract, then write the integer part by repeated division by 8 and the fraction by repeated multiplication by 8.",

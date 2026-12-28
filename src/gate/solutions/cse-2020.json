@@ -3569,7 +3569,8 @@
         "Using the same clock for both processors (would give 5/1.85 = 2.70).",
         "Branches are 100 − 30 − 60 = 10% of instructions."
       ],
-      "verification": "Equivalently $(5/2.5)/(1.85/2) = 2/0.925 = 2.162$."
+      "verification": "Equivalently $(5/2.5)/(1.85/2) = 2/0.925 = 2.162$.",
+      "shortcut": "100 instructions: 30 memory, 5 % of them are 1.5 misses · 50 = 75 cycles. 10 branches, half of them · 2 = 10. CPI 1.85. New: $1.85 / 2 = 0.925$ ns, old: $5 / 2.5 = 2$ ns. $S = 2.16$.\n\n- **Works when:** branches are the rest: 100 − 30 − 60 = 10 %.\n- **Fails when:** you compare only cycles: 5 / 1.85 = 2.70 is wrong, the clocks differ."
     },
     "cse-2020-cs-44": {
       "approach": "Count the 16-bit encoding space. Each I-type opcode uses up all patterns of its 10 operand bits; each R-type opcode uses all patterns of its 12 operand bits. Whatever space the I-types leave is shared by R-types.",

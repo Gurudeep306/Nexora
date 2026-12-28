@@ -1,0 +1,17 @@
+{
+ "kind": "computer",
+ "view": "hazards/run",
+ "title": "Who has nothing to do?",
+ "data": {
+  "programs": [
+   {
+    "name": "ADD, STORE, BEQ",
+    "lines": [
+     "ADD R1, R2, R3",
+     "STORE R4, 4(R2)",
+     "BEQ R5, R6, 8"
+    ]
+   }
+  ]
+ }
+}

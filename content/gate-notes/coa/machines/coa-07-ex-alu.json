@@ -1,0 +1,23 @@
+{
+ "kind": "computer",
+ "view": "hazards/run",
+ "title": "ADD after ADD",
+ "data": {
+  "machine": {
+   "forward": true
+  },
+  "toggles": [
+   "forward"
+  ],
+  "programs": [
+   {
+    "name": "A chain",
+    "lines": [
+     "ADD R1, R2, R3",
+     "SUB R4, R1, R5",
+     "AND R6, R4, R1"
+    ]
+   }
+  ]
+ }
+}

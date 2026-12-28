@@ -4752,7 +4752,8 @@
       "pitfalls": [
         "Forgetting the unavoidable one-cycle load-use stall even with forwarding (gives 7, not an option)."
       ],
-      "verification": "Formula: $k + (n-1) + \\text{stalls} = 5 + 2 + 1 = 8$."
+      "verification": "Formula: $k + (n-1) + \\text{stalls} = 5 + 2 + 1 = 8$.",
+      "shortcut": "One LOAD, and its user right behind it: $5 + 2 + 1 = 8$, option (A). The second pair is ALU to ALU: free.\n\n- **Works when:** forwarding is used. Without it the count is 11, which is no option.\n- **Fails when:** LOAD gets its value in EX."
     },
     "cse-2005-cs-69": {
       "approach": "In program-controlled (busy-wait) mode the CPU is tied up for the whole inter-byte gap; in interrupt mode it spends only the interrupt overhead per byte. Gain = gap / overhead.",

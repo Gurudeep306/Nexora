@@ -4768,7 +4768,8 @@
         ],
         "upto": 0,
         "caption": "ADD, MUL, ADD, MUL, ADD, MUL, ADD, MUL"
-      }
+      },
+      "shortcut": "With: EX works without a pause, $4 \\cdot 1 + 4 \\cdot 2 = 12$, plus 4 other stages: 16. Without: the user enters EX one cycle after WB of the producer, so each of the 7 pairs adds 2: $16 + 14 = 30$. $30 / 16 = 1.875$.\n\n- **Works when:** registers are read in EX, and only after the cycle of WB.\n- **Fails when:** registers are read in ID in the same cycle as WB. Test your count on one pair first."
     },
     "cse-2021-2-cs-54": {
       "shortcut": "A frame lasts 1 ms, and 1000 starts a second make $G = 1$. Each start survives with $e^{-2}$. So $1000 \\cdot 0.1353 = 135$.\n\n- **Works when:** the given rate counts all transmissions, as it does here.\n- **Fails when:** the channel is slotted. Then a start survives with $e^{-G}$, and 368 frames arrive.",

@@ -3315,7 +3315,8 @@
           }
         ],
         "caption": "sub needs r1 from add; and needs r6 from lw"
-      }
+      },
+      "shortcut": "(D) says “without extra hardware”: forwarding needs wires, multiplexers and comparators, so it is false. (C) is true because of LOAD and its user. Answer A, B, C.\n\n- **Works when:** an ordinary five-stage pipeline.\n- **Fails when:** you read (B) as “back in time”. MEM to EX works, one cycle later, after a stall."
     },
     "cse-2024-1-cs-21": {
       "approach": "Outgoing NAT replaces the private source address with the router's public address. Then ask which other header fields depend on that change: the header checksum does; the destination and the length do not.",

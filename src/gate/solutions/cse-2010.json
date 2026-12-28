@@ -2844,7 +2844,7 @@
           "reason": "19 is the no-forwarding count when operands can be fetched only in the cycle **after** write-back."
         }
       ],
-      "shortcut": "With forwarding and in-order issue, the single PO unit is the bottleneck: first PO starts in cycle 4 (after IF, ID, OF), then PO runs $3+6+1+1 = 11$ cycles back to back, then one WO: $3 + 11 + 1 = 15$.",
+      "shortcut": "PO: $3 + 6 + 1 + 1 = 11$, other stages 4. **15**, option (B).\n\n- **Works when:** PO makes every result, and it is forwarded.\n- **Fails when:** there is no forwarding. Then the readers wait for WO.",
       "pitfalls": [
         "Letting DIV start PO in cycle 5 — the PO unit is still busy with MUL until cycle 6.",
         "Waiting for WO before using a result: forwarding feeds it directly into the next PO cycle."

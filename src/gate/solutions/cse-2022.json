@@ -3703,7 +3703,8 @@
       "pitfalls": [
         "Applying the stall to all branches on X2, or reducing every branch stall by 80%."
       ],
-      "verification": "Stall cycles per instruction fall from 0.6 to 0.12 (80% fewer), giving $1.6/1.12 = 10/7$."
+      "verification": "Stall cycles per instruction fall from 0.6 to 0.12 (80% fewer), giving $1.6/1.12 = 10/7$.",
+      "shortcut": "Before $1 + 0.3 \\cdot 2 = 1.6$. After $1 + 0.3 \\cdot 0.2 \\cdot 2 = 1.12$. $1.6 / 1.12 = 1.43$. Same clock, so the CPIs are enough.\n\n- **Works when:** a right guess costs nothing and a wrong one the full penalty.\n- **Fails when:** you use 0.8 in place of 0.2: 80 % are right and do **not** pay."
     },
     "cse-2022-cs-52": {
       "approach": "Only Q2 needs to be rotated: after moving each new element from Q1 into Q2, cycle the older elements of Q2 behind it by dequeuing from Q2 and enqueuing back into Q2. No Enqueue on Q1 is ever needed.",

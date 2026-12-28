@@ -1,0 +1,27 @@
+{
+ "kind": "computer",
+ "view": "pipeline/compare",
+ "title": "Was it worth it?",
+ "wide": true,
+ "data": {
+  "old": {
+   "ghz": 2,
+   "cycles": 5
+  },
+  "now": {
+   "ghz": 1.6
+  },
+  "parts": [
+   {
+    "name": "LOAD, then use",
+    "share": 25,
+    "lost": 1
+   },
+   {
+    "name": "Wrong guesses",
+    "share": 5,
+    "lost": 2
+   }
+  ]
+ }
+}

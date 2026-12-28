@@ -2331,7 +2331,8 @@
         "Using the sum of stage delays (10 ns) as the pipeline cycle.",
         "Forgetting the latch delay."
       ],
-      "verification": "For $N$ instructions: $\\frac{10N}{3(N+4)}\\to\\frac{10}{3}$ as $N\\to\\infty$ ✓."
+      "verification": "For $N$ instructions: $\\frac{10N}{3(N+4)}\\to\\frac{10}{3}$ as $N\\to\\infty$ ✓.",
+      "shortcut": "100 MHz and single cycle: one instruction takes 10 ns. New cycle: $2.5 + 0.5 = 3$ ns. $10 / 3 = 3.33$, option (C).\n\n- **Works when:** the number of instructions is large.\n- **Fails when:** the old processor needs several cycles for an instruction. Multiply by them first."
     },
     "it-2008-it-41": {
       "approach": "Convert each address to a page number ($\\lfloor a/16\\rfloor$), then simulate LRU with 4 frames.",

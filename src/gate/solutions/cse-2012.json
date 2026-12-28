@@ -1992,7 +1992,8 @@
           "reason": "Address translation is done by the MMU/TLB."
         }
       ],
-      "verification": "Tomasulo's algorithm uses reservation-station tags exactly for this renaming."
+      "verification": "Tomasulo's algorithm uses reservation-station tags exactly for this renaming.",
+      "shortcut": "Renaming removes WAR and WAW: “certain kinds of hazards”, option (C). RAW stays.\n\n- **Works when:** the options talk about the purpose of renaming.\n- **Fails when:** an option says **all** hazards."
     },
     "cse-2012-cs-21": {
       "approach": "$F(x) = P(X \\le x)$ includes the point itself, so the jump at each value is already counted.",

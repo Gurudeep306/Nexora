@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "pipeline/speedup",
+ "title": "One fat stage",
+ "data": {
+  "tries": [
+   "2 2 9 2"
+  ],
+  "latch": 1,
+  "n": 1000
+ }
+}
