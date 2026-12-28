@@ -4479,7 +4479,8 @@
       "pitfalls": [
         "Charging fetch per instruction instead of per word."
       ],
-      "verification": "Recount per instruction: 7, 5, 3, 7, 2 → 24."
+      "verification": "Recount per instruction: 7, 5, 3, 7, 2 → 24.",
+      "shortcut": "Add up the words first: $2 + 1 + 1 + 2 + 1 = 7$, so 14 cycles for fetching. Then the work: three trips to memory and one ADD, $3 \\cdot 3 + 1 = 10$. Together 24.\n\n- **Works when:** fetch and decode cost the same for every word.\n- **Fails when:** the instructions overlap, or the fetch is counted for each instruction and not for each word."
     },
     "cse-2004-cs-65": {
       "approach": "4 blocks, 2-way ⇒ 2 sets; set = block mod 2. All of 8, 12, 0 are even, so they compete for the 2 ways of set 0 under LRU.",

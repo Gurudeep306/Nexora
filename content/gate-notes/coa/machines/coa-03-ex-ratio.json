@@ -2,12 +2,12 @@
  "kind": "computer",
  "view": "story/panels",
  "title": "Everything as a ratio",
- "hint": "Would 1.2 · 0.75 make sense? The clock would be slower.",
+ "hint": "Would 1.5 · 0.75 make sense? Think of more cycles in the same time.",
  "data": {
   "steps": [
    {
-    "title": "20 % more cycles",
-    "why": "Call the old value 1. Then the new one is 1.2.",
+    "title": "50 % more cycles",
+    "why": "Call the old value 1. Then the new one is 1.5.",
     "panels": [
      {
       "id": "t",
@@ -23,7 +23,7 @@
         "cells": [
          "cycles",
          "1",
-         "1.2"
+         "1.5"
         ],
         "tone": "now"
        },
@@ -65,7 +65,7 @@
         "cells": [
          "cycles",
          "1",
-         "1.2"
+         "1.5"
         ]
        },
        {
@@ -91,7 +91,7 @@
    },
    {
     "title": "Clock = cycles ÷ time",
-    "why": "More cycles in less time need a faster clock: 1.2 ÷ 0.75 = 1.6.",
+    "why": "More cycles in less time need a faster clock: 1.5 ÷ 0.75 = 2.",
     "panels": [
      {
       "id": "t",
@@ -107,7 +107,7 @@
         "cells": [
          "cycles",
          "1",
-         "1.2"
+         "1.5"
         ]
        },
        {
@@ -123,14 +123,14 @@
         "cells": [
          "clock",
          "1",
-         "1.6"
+         "2"
         ],
         "tone": "now"
        }
       ]
      }
     ],
-    "result": "1.6 times the clock"
+    "result": "Twice the clock"
    }
   ]
  }

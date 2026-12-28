@@ -185,7 +185,7 @@ A: $2 \div 2 = 1$ ns. B: $4 \div 3 = 1.33$ ns
 :::
 ::::
 
-**Spot it:** “25 % less time”, “20 % more CPI”, “the same instruction set”.
+**Spot it:** “takes … % less time”, “… % more CPI”, “the same instruction set”.
 
 :::trick{#trick-ratio title="Call the old machine 1" depth="quick"}
 Write each quantity of the new machine as a multiple of the old one. Then the formula works with these numbers alone.
@@ -211,18 +211,18 @@ A: $12 \cdot 1 = 12$. B: $6 \cdot 3 = 18$
 ::::
 
 ::::example{#ex-ratio view="row" level="medium" title="More cycles in less time" adds="only percentages" depth="quick"}
-A new machine needs 20 % more cycles for a program, but 25 % less time. How much faster is its clock?
+A new machine needs 50 % more cycles for a program, but 25 % less time. How much faster is its clock?
 
 :::step{why="Old = 1."}
-cycles 1.2, time 0.75
+cycles 1.5, time 0.75
 :::
 
 :::step{why="Clock = cycles ÷ time."}
-$1.2 \div 0.75 = 1.6$
+$1.5 \div 0.75 = 2$
 :::
 
 :::answer
-**1.6 times.** Check: 1.2 cycles at 1.6 times the clock take 0.75.
+**Twice.** Check: 1.5 times the cycles at twice the clock take 0.75 of the time.
 :::
 
 :::machine{#fig-ex-ratio spec="coa-03-ex-ratio" depth="quick"}
@@ -334,6 +334,9 @@ $2 \div (3 \div 2) = 1.33$
 
 :::answer
 Only **1.33 times**. Memory time is measured in nanoseconds, not in cycles.
+:::
+
+:::machine{#fig-ex-double spec="coa-03-ex-double" depth="quick"}
 :::
 ::::
 

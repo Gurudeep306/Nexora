@@ -4021,7 +4021,8 @@
       "pitfalls": [
         "Inverting the ratio and getting 0.625 GHz."
       ],
-      "verification": "With IC = $10^9$, CPI$_1$ = 1: $T_1 = 1$ s; CPI$_2 = 1.2$ at 1.6 GHz gives $T_2 = 1.2/1.6 = 0.75$ s ✓."
+      "verification": "With IC = $10^9$, CPI$_1$ = 1: $T_1 = 1$ s; CPI$_2 = 1.2$ at 1.6 GHz gives $T_2 = 1.2/1.6 = 0.75$ s ✓.",
+      "shortcut": "Call everything of $P_1$ 1. Clock = cycles ÷ time $= 1.2 \\div 0.75 = 1.6$.\n\n- **Works when:** both run the same instructions, so their number falls away.\n- **Fails when:** the instruction sets differ. Then the ratio of the numbers of instructions is a third factor."
     }
   }
 }

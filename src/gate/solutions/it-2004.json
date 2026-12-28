@@ -3124,7 +3124,8 @@
       "pitfalls": [
         "The overall speedup can never exceed the larger unit speedup (1.2), which rules out C and D immediately."
       ],
-      "verification": "Speedup lies between 1.1 and 1.2 as it must; 1.155 is closer to 1.2 because floating ops dominate the time (4t of 7t)."
+      "verification": "Speedup lies between 1.1 and 1.2 as it must; 1.155 is closer to 1.2 because floating ops dominate the time (4t of 7t).",
+      "shortcut": "Old time 7: two floating operations of 2 and three fixed ones of 1. New time: $4 \\div 1.2 + 3 \\div 1.1 = 6.06$. So $7 \\div 6.06 = 1.155$. It must lie between 1.1 and 1.2, which leaves only (A) and (B).\n\n- **Works when:** each count is multiplied by its time first.\n- **Fails when:** you take the ratio as fixed to floating. That gives 1.173, which is no option."
     },
     "it-2004-it-51": {
       "approach": "Maximum density is reached on the innermost track, which fixes bits per track; times rotation rate gives the transfer rate. One memory cycle is stolen per 64-bit word.",
