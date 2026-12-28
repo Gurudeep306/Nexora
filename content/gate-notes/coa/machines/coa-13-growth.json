@@ -1,0 +1,8 @@
+{
+  "kind": "computer",
+  "view": "evolution/growth",
+  "title": "Transistors on one chip",
+  "wide": true,
+  "hint": "Choose two chips. The figure works out the time for one doubling.",
+  "data": {}
+}

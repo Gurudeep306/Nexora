@@ -1,0 +1,1044 @@
+[
+  {
+    "id": "nx-coa-13-01-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Three wheels show 0, 9 and 9. The ones wheel is turned one place. What happens?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It shows 0, 9, 0"
+      },
+      {
+        "l": "B",
+        "t": "It shows 0, 0, 0"
+      },
+      {
+        "l": "C",
+        "t": "It shows 1, 0, 0"
+      },
+      {
+        "l": "D",
+        "t": "Nothing, because the wheels are full"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The ones go from 9 to 0 and push the tens.",
+      "The tens go from 9 to 0 as well and push the hundreds: 1, 0, 0."
+    ],
+    "concept": "A carry can cause the next carry.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That would lose the ten that the ones wheel has completed."
+      },
+      {
+        "answer": "B",
+        "why": "The tens were at 9 too, so they are full as well."
+      }
+    ],
+    "blocks": [
+      "picture"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-01-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Why do machines with relays and valves use base 2 and not base 10?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Numbers become shorter"
+      },
+      {
+        "l": "B",
+        "t": "A switch has two states that are easy to tell apart"
+      },
+      {
+        "l": "C",
+        "t": "Valves count to two before they stop"
+      },
+      {
+        "l": "D",
+        "t": "Base 10 cannot be calculated by a machine"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "A switch is on or off. Two states are easy to tell apart, even when parts age.",
+      "Ten levels of current would need much more exact parts."
+    ],
+    "concept": "The base follows from what the part can hold safely.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Numbers in base 2 are longer: more digits, not fewer."
+      },
+      {
+        "answer": "D",
+        "why": "Base 10 can be calculated too. ENIAC itself worked with ten positions for each digit."
+      }
+    ],
+    "blocks": [
+      "fig-switch"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-01-q03",
+    "type": "NAT",
+    "marks": 1,
+    "text": "The Mark I did 3 additions a second. How many **minutes** do 1,800 additions take?",
+    "answer": 10,
+    "solution": [
+      "1,800 / 3 = 600 seconds.",
+      "600 / 60 = 10 minutes."
+    ],
+    "concept": "Time = number of steps divided by steps in a second.",
+    "common_wrong": [
+      {
+        "answer": "600",
+        "why": "That is the time in seconds."
+      }
+    ],
+    "blocks": [
+      "fig-race"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-01-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Machine A adds in 0.8 s, machine B in 200 µs. A job takes A 100 minutes. How many **seconds** does B need?",
+    "answer": 1.5,
+    "solution": [
+      "A / B = 0.8 / 0.0002 = 4,000.",
+      "100 minutes are 6,000 s. 6,000 / 4,000 = 1.5 s."
+    ],
+    "concept": "A speed ratio works on the whole job if every step gets faster alike.",
+    "common_wrong": [
+      {
+        "answer": "0.025",
+        "why": "That is the time in minutes."
+      }
+    ],
+    "blocks": [
+      "ex-eniac"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-01-q05",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of these did Babbage plan for his Analytical Engine?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A store apart from the part that calculates"
+      },
+      {
+        "l": "B",
+        "t": "Steps given on punched cards"
+      },
+      {
+        "l": "C",
+        "t": "Electric switches for the digits"
+      },
+      {
+        "l": "D",
+        "t": "A choice between two ways by a result"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "Store and mill, punched cards, and a choice that depends on a result were all in the plan.",
+      "Everything was mechanical. Electric switches came a hundred years later."
+    ],
+    "concept": "The parts of a computer were clear long before the right switch was there.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "The machine was made of gears and was to be driven by steam."
+      }
+    ],
+    "blocks": [
+      "picture"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-02-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "ENIAC added in 200 µs, and still a new kind of problem could keep it busy for days. Where did the time go?",
+    "options": [
+      {
+        "l": "A",
+        "t": "In the additions, because valves switch slowly"
+      },
+      {
+        "l": "B",
+        "t": "In reading the program from memory"
+      },
+      {
+        "l": "C",
+        "t": "In setting cables and switches for the new problem"
+      },
+      {
+        "l": "D",
+        "t": "In printing the results"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The calculation itself took seconds or minutes.",
+      "The paths of the numbers were cables and switches, and people had to set them again for a new problem."
+    ],
+    "concept": "When the program is wiring, changing the program is manual work.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Its additions were the fastest of their time: 5,000 a second."
+      },
+      {
+        "answer": "B",
+        "why": "A program was never read from memory. That is exactly what was missing."
+      }
+    ],
+    "blocks": [
+      "fig-cables"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-02-q02",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of these are possible **because** a program is kept in memory as numbers?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Starting another program without touching the hardware"
+      },
+      {
+        "l": "B",
+        "t": "A program that writes another program"
+      },
+      {
+        "l": "C",
+        "t": "Adding two numbers in less than a millisecond"
+      },
+      {
+        "l": "D",
+        "t": "A fault that overwrites an instruction by mistake"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "Loading an app, compiling and overwriting an instruction all treat a program as data.",
+      "Adding fast depends on the circuits. ENIAC did it without a stored program."
+    ],
+    "concept": "A stored program can be copied, made and changed like any other data.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "The speed of one addition comes from the switches, not from where the program stands."
+      }
+    ],
+    "blocks": [
+      "fig-words",
+      "world"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-02-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "In the Baby, word 20 holds 9 and word 21 holds 4. It runs `LDN 20`, `SUB 21`, `STO 22`, `LDN 22`. What does the accumulator hold at the end?",
+    "answer": 13,
+    "solution": [
+      "`LDN 20` gives −9, and `SUB 21` gives −13.",
+      "It is stored, then fetched with its sign changed: 13."
+    ],
+    "concept": "With a change of sign, subtracting is enough to add.",
+    "common_wrong": [
+      {
+        "answer": "5",
+        "why": "That is 9 − 4. LDN has changed the sign of the 9 before the 4 is taken away."
+      },
+      {
+        "answer": "-13",
+        "why": "The last LDN changes the sign once more."
+      }
+    ],
+    "blocks": [
+      "ex-add"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-02-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "In the Baby, a word is line + operation × 8192. `SUB` has the code 4. Which number does the word `SUB 26` hold?",
+    "answer": 32794,
+    "solution": [
+      "$4 \\times 8192 = 32{,}768$.",
+      "Add the line: $32{,}768 + 26 = 32{,}794$."
+    ],
+    "concept": "An instruction is a number made of an operation code and an address.",
+    "common_wrong": [
+      {
+        "answer": "30",
+        "why": "4 + 26 mixes the two fields. The code stands 13 bits higher."
+      }
+    ],
+    "blocks": [
+      "ex-word"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-02-q05",
+    "type": "NAT",
+    "marks": 1,
+    "text": "The first program of 1948 is given 15. Which number does it leave as its answer?",
+    "answer": 5,
+    "solution": [
+      "It tries 14, 13, 12 and so on, downwards.",
+      "None of 14 to 6 divides 15. The first that leaves nothing is 5."
+    ],
+    "concept": "Going down from the top, the first divisor that fits is the highest factor.",
+    "common_wrong": [
+      {
+        "answer": "3",
+        "why": "3 divides 15 too, but 5 is tried first."
+      },
+      {
+        "answer": "15",
+        "why": "The program begins just below the number, so the number itself is never tried."
+      }
+    ],
+    "blocks": [
+      "fig-divide",
+      "ex-prime"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-03-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Each valve was reliable. Why did a machine with 18,000 of them fail so often?",
+    "options": [
+      {
+        "l": "A",
+        "t": "With so many parts, one of them fails often"
+      },
+      {
+        "l": "B",
+        "t": "Valves live shorter when there are many"
+      },
+      {
+        "l": "C",
+        "t": "The programs were wrong"
+      },
+      {
+        "l": "D",
+        "t": "The cables were too long"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Any one of them can stop the machine.",
+      "The time between faults is the life of one part divided by their number."
+    ],
+    "concept": "More parts, more chances to fail.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Their life does not depend on how many there are. The chance that one of them fails does."
+      }
+    ],
+    "blocks": [
+      "fig-faults"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-03-q02",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "What did the integrated circuit bring that single transistors did not have?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Switching without a glass bulb"
+      },
+      {
+        "l": "B",
+        "t": "Transistors and their wires made in one go"
+      },
+      {
+        "l": "C",
+        "t": "Many transistors for almost the price of a few"
+      },
+      {
+        "l": "D",
+        "t": "Switching without a heater"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "solution": [
+      "The wires are made together with the transistors, so there are no joints made by hand.",
+      "Making many costs hardly more than making a few."
+    ],
+    "concept": "The chip solved the problem of the joints.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "A single transistor switches in a solid too."
+      },
+      {
+        "answer": "D",
+        "why": "That came with the first transistor."
+      }
+    ],
+    "blocks": [
+      "fig-size",
+      "picture"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-03-q03",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A part lasts 50,000 hours on average. A machine has 2,000 of them and stops when one fails. How many hours lie between two faults, on average?",
+    "answer": 25,
+    "solution": [
+      "50,000 / 2,000 = 25."
+    ],
+    "concept": "Time between faults = life of one part ÷ number of parts.",
+    "common_wrong": [
+      {
+        "answer": "50000",
+        "why": "That is the life of one part, not of the machine."
+      }
+    ],
+    "blocks": [
+      "fig-faults"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-03-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A chip of 1990 has 1 million transistors, one of 2000 has 32 million. How many years did one doubling take?",
+    "answer": 2,
+    "solution": [
+      "32 = 2⁵, so there were 5 doublings.",
+      "10 years / 5 = 2 years."
+    ],
+    "concept": "Count the doublings, then share the years.",
+    "common_wrong": [
+      {
+        "answer": "0.31",
+        "why": "10 / 32 shares the years among the factor, not among the doublings."
+      }
+    ],
+    "blocks": [
+      "ex-doubling"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-03-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "If a number doubles every 2 years, how many times as large is it after 20 years?",
+    "options": [
+      {
+        "l": "A",
+        "t": "About 2 times"
+      },
+      {
+        "l": "B",
+        "t": "10 times"
+      },
+      {
+        "l": "C",
+        "t": "20 times"
+      },
+      {
+        "l": "D",
+        "t": "About 1,000 times"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "20 / 2 = 10 doublings.",
+      "2¹⁰ = 1,024."
+    ],
+    "concept": "Doublings multiply, they do not add.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "10 doublings are not a factor of 10."
+      },
+      {
+        "answer": "C",
+        "why": "20 would be 2 for each of 10 steps, added."
+      }
+    ],
+    "blocks": [
+      "ex-doubling",
+      "fig-growth"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-04-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Why does a machine with magnetic cores write a value back after reading it?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Rings lose their value after some time"
+      },
+      {
+        "l": "B",
+        "t": "Reading has set the ring to 0"
+      },
+      {
+        "l": "C",
+        "t": "The other rings in the row have changed"
+      },
+      {
+        "l": "D",
+        "t": "To make the next read faster"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Reading pushes the ring to 0 and watches whether it turns over.",
+      "If it held 1, it holds 0 now. The 1 must be written again."
+    ],
+    "concept": "A read of a core destroys its value.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "A ring keeps its direction for years without power."
+      },
+      {
+        "answer": "C",
+        "why": "The other rings feel only half the current."
+      }
+    ],
+    "blocks": [
+      "picture"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-04-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Half the current goes along row 2 and half down column 3. What happens to the ring in row 2, column 1?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It becomes 0"
+      },
+      {
+        "l": "B",
+        "t": "It becomes 1"
+      },
+      {
+        "l": "C",
+        "t": "It keeps its value"
+      },
+      {
+        "l": "D",
+        "t": "It is read as well"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "It feels only the half of the row.",
+      "Half is not enough to turn a ring over, so it stays."
+    ],
+    "concept": "Only the crossing feels the full current.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That happens only in row 2, column 3."
+      }
+    ],
+    "blocks": [
+      "ex-wires"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-04-q03",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A plane holds 4,096 rings in a square. How many wires choose a ring (rows and columns together)?",
+    "answer": 128,
+    "solution": [
+      "√4,096 = 64 rows and 64 columns.",
+      "64 + 64 = 128."
+    ],
+    "concept": "Rows plus columns, not rows times columns.",
+    "common_wrong": [
+      {
+        "answer": "4096",
+        "why": "That is a wire for each ring, which rows and columns avoid."
+      }
+    ],
+    "blocks": [
+      "ex-wires"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-04-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "What does “dynamic” in DRAM mean?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Its cells must be refreshed"
+      },
+      {
+        "l": "B",
+        "t": "It grows when more memory is needed"
+      },
+      {
+        "l": "C",
+        "t": "It works with moving parts"
+      },
+      {
+        "l": "D",
+        "t": "It loses its data at every read of another cell"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "The charge leaks away, so each value must be written again in time."
+    ],
+    "concept": "Dynamic memory needs refresh.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Its size is fixed."
+      },
+      {
+        "answer": "D",
+        "why": "Only power that goes away, or a missed refresh, loses the data."
+      }
+    ],
+    "blocks": [
+      "fig-cell"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-04-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A chip has 4,096 rows, and each must be refreshed once in 64 ms. After how many **µs** is the next row due, on average?",
+    "answer": 15.625,
+    "solution": [
+      "64 ms = 64,000 µs.",
+      "64,000 / 4,096 = 15.625 µs."
+    ],
+    "concept": "Share the time among the rows.",
+    "common_wrong": [
+      {
+        "answer": "0.0156",
+        "why": "That is the answer in ms."
+      }
+    ],
+    "blocks": [
+      "ex-refresh"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-05-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "What was new about the System/360 of 1964?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It had its processor on one chip"
+      },
+      {
+        "l": "B",
+        "t": "It was the first with a stored program"
+      },
+      {
+        "l": "C",
+        "t": "Small and large models ran the same programs"
+      },
+      {
+        "l": "D",
+        "t": "It used no transistors"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "All models promised the same instructions.",
+      "A program could move to a larger machine without a change."
+    ],
+    "concept": "One architecture for a whole family.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That came with the 4004 in 1971."
+      },
+      {
+        "answer": "B",
+        "why": "Stored programs were 16 years old by then."
+      }
+    ],
+    "blocks": [
+      "fig-widths"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-05-q02",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of these belong to the **architecture** that a program relies on?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The number of registers a program may name"
+      },
+      {
+        "l": "B",
+        "t": "The size of the cache"
+      },
+      {
+        "l": "C",
+        "t": "What the instruction ADD does"
+      },
+      {
+        "l": "D",
+        "t": "The clock rate"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A program names registers and uses instructions.",
+      "Cache size and clock change only the time."
+    ],
+    "concept": "Architecture is what a program can see in its results.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "A program gives the same result with any cache."
+      },
+      {
+        "answer": "D",
+        "why": "A faster clock changes the time, not the result."
+      }
+    ],
+    "blocks": [
+      "ex-which"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-05-q03",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A processor has a data path of 16 bits. How many passes does it need to add two numbers of 64 bits?",
+    "answer": 4,
+    "solution": [
+      "64 / 16 = 4."
+    ],
+    "concept": "Passes = bits of the number ÷ width of the data path.",
+    "common_wrong": [
+      {
+        "answer": "8",
+        "why": "That would be a path of 8 bits."
+      }
+    ],
+    "blocks": [
+      "ex-passes",
+      "fig-widths"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-05-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Why could the 4004 become more than a part of a calculator?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It was the fastest computer of its time"
+      },
+      {
+        "l": "B",
+        "t": "It had the most transistors of all chips"
+      },
+      {
+        "l": "C",
+        "t": "It contained the memory and the display"
+      },
+      {
+        "l": "D",
+        "t": "Its job was decided by a program"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "It read its steps from memory. Another program made it another device."
+    ],
+    "concept": "A general chip and a program replace many special chips.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "It was slow beside the large computers of its time."
+      },
+      {
+        "answer": "B",
+        "why": "2,300 transistors were not many, even then."
+      }
+    ],
+    "blocks": [
+      "fig-room"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-05-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A program gives the same result on processors of two makers, but takes twice as long on one. What do the two share?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The architecture, but not the implementation"
+      },
+      {
+        "l": "B",
+        "t": "The implementation, but not the architecture"
+      },
+      {
+        "l": "C",
+        "t": "Both"
+      },
+      {
+        "l": "D",
+        "t": "Neither"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "The results agree, so the instructions mean the same.",
+      "The time differs, so the insides differ."
+    ],
+    "concept": "Same promise, kept in different ways.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Then the time would agree too, at the same clock."
+      }
+    ],
+    "blocks": [
+      "ex-which"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-06-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Why did clock rates stop rising quickly around 2004?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Transistors could not be made smaller any more"
+      },
+      {
+        "l": "B",
+        "t": "The chips would have become too hot"
+      },
+      {
+        "l": "C",
+        "t": "Memory had become too expensive"
+      },
+      {
+        "l": "D",
+        "t": "Programs could not use a faster clock"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The voltage could not fall further because of leakage.",
+      "So a higher clock meant more heat than could be led away."
+    ],
+    "concept": "The limit was heat.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The number of transistors went on doubling."
+      },
+      {
+        "answer": "D",
+        "why": "Programs ran on faster clocks without a change."
+      }
+    ],
+    "blocks": [
+      "fig-wall"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-06-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which change lowers the dynamic power $C V^2 f$ most?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Half the clock rate"
+      },
+      {
+        "l": "B",
+        "t": "Half the capacitance"
+      },
+      {
+        "l": "C",
+        "t": "Half the voltage"
+      },
+      {
+        "l": "D",
+        "t": "All three are the same"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Half the voltage: (1/2)² = 1/4.",
+      "The others give 1/2."
+    ],
+    "concept": "The voltage is squared.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That gives one half, because f is not squared."
+      }
+    ],
+    "blocks": [
+      "ex-step"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-06-q03",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Clock and voltage of a core both fall to 50%. To how many **percent** does its dynamic power fall?",
+    "answer": 12.5,
+    "solution": [
+      "0.5² × 0.5 = 0.125."
+    ],
+    "concept": "Together they give the cube.",
+    "common_wrong": [
+      {
+        "answer": "25",
+        "why": "That counts only the voltage. The clock has halved too."
+      },
+      {
+        "answer": "50",
+        "why": "That counts only the clock."
+      }
+    ],
+    "blocks": [
+      "fig-pair",
+      "ex-pair"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-06-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "All sides of a chip's transistors shrink to a half. Voltage and clock stay as they are. The area is filled with transistors again. By which factor does the dynamic power of the chip grow?",
+    "answer": 2,
+    "solution": [
+      "One transistor: C halves, so its power halves.",
+      "Four times as many fit: 4 × 1/2 = 2."
+    ],
+    "concept": "Count of transistors times the power of each.",
+    "common_wrong": [
+      {
+        "answer": "4",
+        "why": "Each transistor has only half the capacitance now."
+      }
+    ],
+    "blocks": [
+      "ex-step"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-coa-13-06-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Four cores run at 50% of clock and voltage instead of one core at 100%. The job can be shared fully. How many **percent** of the old heat do they make together?",
+    "answer": 50,
+    "solution": [
+      "Each: 0.5³ = 0.125.",
+      "4 × 0.125 = 0.5. They do 4 × 0.5 = 2 times the work."
+    ],
+    "concept": "More, slower cores do more work for less heat.",
+    "common_wrong": [
+      {
+        "answer": "200",
+        "why": "That is the work, not the heat."
+      },
+      {
+        "answer": "12.5",
+        "why": "That is one core. There are four."
+      }
+    ],
+    "blocks": [
+      "fig-pair",
+      "ex-pair"
+    ],
+    "source": "nexora"
+  }
+]

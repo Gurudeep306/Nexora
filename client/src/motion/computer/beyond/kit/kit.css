@@ -1,0 +1,34 @@
+/* Shared by the labs on today's machines. */
+.lx { container-type: inline-size; color: var(--text); font-family: var(--font-ui); }
+.lx-asks { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-bottom: 12px; }
+.lx-pick > span { display: block; margin-bottom: 4px; color: var(--text-2); font-size: var(--t-sm); }
+.lx-pick > div { display: inline-flex; flex-wrap: wrap; padding: 3px; border-radius: var(--r-sm); background: var(--surface-2); }
+.lx-pick button { min-height: 32px; padding: 0 12px; border: 0; border-radius: var(--r-xs); background: transparent; color: var(--text-2); font: 500 var(--t-sm) var(--font-ui); cursor: pointer; }
+.lx-pick button[aria-pressed='true'] { background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--edge); color: var(--text); }
+.lx-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 10px; }
+.lx-scrub { flex: 1 1 120px; min-width: 90px; accent-color: var(--text); }
+.lx-count { min-width: 8.5em; color: var(--text-2); font-size: var(--t-sm); font-variant-numeric: tabular-nums; text-align: right; }
+.lx-count b { color: var(--text); }
+.lx .lx-says { min-height: 3em; margin: 0; padding-top: 12px; font-size: var(--t-ui); line-height: 1.5; text-align: left; }
+.lx-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border: 0; border-radius: var(--r-sm); background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--edge); color: var(--text); font: 500 var(--t-sm) var(--font-ui); cursor: pointer; }
+.lx-btn:disabled { opacity: .55; cursor: default; }
+.lx :is(button, input):focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+/* A rendered chip with things that happen on it. */
+.lx-chip { position: relative; overflow: hidden; border-radius: var(--r-md); background: #15171b; }
+/* On the whole chip the camera goes near the CPU cores, at the upper left. */
+.lx-scene { position: relative; }
+.lx-chip:has(> [data-near]) { aspect-ratio: 4 / 3; }
+.lx-scene[data-near] { position: absolute; left: -4%; top: -14%; width: 152%; }
+.lx-chip img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; }
+.lx-chip svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lx-lit { fill: rgb(150 205 255 / .2); stroke: #d6ecff; stroke-width: 2; vector-effect: non-scaling-stroke; transition: opacity .25s; }
+.lx-dark { fill: rgb(5 7 12 / .46); }
+.lx-name { position: absolute; padding: 1px 7px; border-radius: var(--r-xs); background: rgb(12 14 18 / .74); color: #f3f4f6; font: 500 12px/1.5 var(--font-ui); white-space: nowrap; transform: translate(-50%, -50%); }
+.lx-token { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #f6f7f8; box-shadow: 0 1px 2px rgb(0 0 0 / .5), 0 4px 10px rgb(0 0 0 / .45); color: #111317; font: 600 13px/1 var(--font-ui); font-variant-numeric: tabular-nums; transform: translate(-50%, -50%); transition: left .45s cubic-bezier(.4, 0, .2, 1), top .45s cubic-bezier(.4, 0, .2, 1), opacity .3s, background-color .3s; }
+@media (pointer: coarse) { .lx-pick button, .lx-btn { min-height: 44px; } }
+@container (max-width: 560px) {
+  .lx-name { padding: 0 5px; font-size: 11px; }
+  .lx-token { width: 20px; height: 20px; font-size: 11px; }
+  .lx .lx-says { min-height: 6em; }
+}
+@media (prefers-reduced-motion: reduce) { .lx-token, .lx-lit { transition: none; } }
