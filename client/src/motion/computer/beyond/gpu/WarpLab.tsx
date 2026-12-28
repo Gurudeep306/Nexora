@@ -28,7 +28,7 @@ export default function WarpLab() {
   return (
     <section className="lx" ref={root} aria-label={`${warps} warps on 32 lanes`}>
       <div className="lx-asks"><Pick label="Warps that take turns" value={warps} onPick={(v) => { setWarps(v); steps.restart() }} options={[[1, '1'], [2, '2'], [4, '4'], [8, '8']]} /></div>
-      <OnChip scene="lanes" names={{ warps: 'Ready', regs: 'Registers', near: 'Waiting for memory', order: 'One instruction' }} pins={{ warps: [0, -1], regs: [-0.72, -0.9], near: [0, 1.25] }} lit={busy ? [...ALL, 'order'] : []} dark={beat && !busy ? ALL : []} tokens={tokens} alt="One group of a graphics chip from above: 32 equal lanes in four rows, one control above them, registers and a cache." />
+      <OnChip scene="lanes" names={{ warps: 'Ready', regs: 'Registers', near: 'Waiting for memory', order: 'One instruction' }} pins={{ warps: [-0.8, -0.9], regs: [-0.72, -0.9], near: [0, 1.25] }} lit={busy ? [...ALL, 'order'] : []} dark={beat && !busy ? ALL : []} tokens={tokens} alt="One group of a graphics chip from above: 32 equal lanes in four rows, one control above them, registers and a cache." />
       <PlayBar steps={steps} last={run.length} unit="Cycle" />
       <p className="lx-says" aria-live={steps.playing ? 'off' : 'polite'}>
         {!beat ? `Each warp is 32 threads that run the same six instructions: ${PROGRAM.map((o) => o.text).join(', ')}. A load takes ${WAIT} cycles more.`

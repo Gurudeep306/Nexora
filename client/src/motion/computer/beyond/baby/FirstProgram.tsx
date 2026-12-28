@@ -57,7 +57,7 @@ export default function FirstProgram() {
     let last = performance.now()
     let owed = 0
     const tick = (now: number) => {
-      owed += (Math.min(100, now - last) / 1000) * rate
+      owed += (Math.max(0, Math.min(100, now - last)) / 1000) * rate
       last = now
       const b = machine.current!
       let did = false

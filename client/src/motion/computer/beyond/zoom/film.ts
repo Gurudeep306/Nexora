@@ -61,6 +61,7 @@ export class ZoomFilm {
   /** Degrees from the rest view, and where the reader has pulled it. */
   private turn = 0
   private turnTo = 0
+  private held = false
   private live = new Map<number, Live | null>()
   private picked: string | null = null
   private frame = 0
@@ -129,7 +130,8 @@ export class ZoomFilm {
   private tick = (now: number) => {
     this.frame = 0
     if (this.gone) return
-    const dt = Math.min(60, now - this.last)
+    // The time of a frame can lie a little before the moment at which it was asked for.
+    const dt = clamp(now - this.last, 0, 60)
     this.last = now
     let more = false
     if (this.still) {
@@ -144,7 +146,9 @@ export class ZoomFilm {
       this.open += clamp(this.openTo - this.open, -dt / 700, dt / 700)
       more = true
     } else this.open = this.openTo
-    if (Math.abs(this.turn - this.turnTo) > 0.2) {
+    // Let go, it comes to rest on a picture, never between two.
+    if (!this.held && !leaving) this.turnTo = TURNS.reduce((a, b) => (Math.abs(b - this.turnTo) < Math.abs(a - this.turnTo) ? b : a))
+    if (Math.abs(this.turn - this.turnTo) > 0.02) {
       this.turn += (this.turnTo - this.turn) * Math.min(1, dt / 120)
       more = true
     } else this.turn = this.turnTo
@@ -247,7 +251,9 @@ export class ZoomFilm {
     if (i < STOPS.length - 1) { this.pics.get(`rest-${i + 1}`); this.pics.has(this.way(i)) }
   }
   /** The pictures for walking round, once the reader takes hold. */
-  grab() { const i = this.stop; if (i < TURNABLE) TURNS.forEach((d, k) => d && this.pics.get(`turn-${i}-${k}`)) }
+  grab() { this.held = true; const i = this.stop; if (i < TURNABLE) TURNS.forEach((d, k) => d && this.pics.get(`turn-${i}-${k}`)) }
+
+  letGo() { this.held = false; this.wake() }
 
   private px(p: { x: number; y: number }): [number, number] { return [this.w / 2 + p.x * this.unit, this.h / 2 + p.y * this.unit] }
   private trace(poly: [number, number][]) {

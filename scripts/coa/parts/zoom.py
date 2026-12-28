@@ -130,10 +130,15 @@ def shot(path, cam, size, samples, dark=False):
     s.cycles.adaptive_threshold = 0.03 if size[0] > 1200 else 0.08
     s.render.resolution_x, s.render.resolution_y = size
     render(path + '.tmp.png')
-    Image.open(path + '.tmp.png').convert('RGB').save(path, quality=86 if size[0] > 1200 else 76, method=6)
+    img = Image.open(path + '.tmp.png').convert('RGB')
+    if dark:
+        # Light that is added to a picture: blue, and never so strong that the metal under it is lost.
+        img = Image.merge('RGB', [c.point(lambda v, k=k: round(v * k)) for c, k in zip(img.split(), GLOW)])
+    img.save(path, quality=86 if size[0] > 1200 else 76, method=6)
     os.remove(path + '.tmp.png')
 
 
+GLOW = (0.12, 0.42, 0.85)
 BIG, SMALL = (1440, 1080), (960, 720)
 SIGNALS = {6: ['a', 'b', 'c'] + [f'g{i}' for i in range(1, 10)], 7: ['a', 'b', 'out', 'mid', 'vdd', 'gnd'], 8: ['gate', 'fin']}
 
@@ -158,10 +163,13 @@ def main(out, jobs):
         if 'go' in kinds and i < len(STOPS) - 1:
             frames += [(name('go', i, k), between(i, k / STEPS['go']), SMALL, 14, None) for k in range(1, STEPS['go'])]
         frames = [f for f in frames if not os.path.exists(f[0])]
+        if i == len(STOPS) - 1:
+            # The last stop is seen where it stands, with its neighbours and the floor under it.
+            frames = [(f[0], between(i - 1, 1), *f[2:]) for f in frames]
         if frames:
             reset()
             _rig.clear()
-            deck = build(i)
+            deck = build(i - 1 if i == len(STOPS) - 1 else i)
             for path, cam, size, samples, lift in frames:
                 t0 = time.time()
                 if deck:

@@ -11,7 +11,7 @@ export interface Cam { at: P3; far: number; /** Degrees round the upright axis, 
 export const FOV = 32
 export const REST: Cam[] = [
   { at: [0, 0.75, 2.1], far: 24, turn: -26, tip: 34, power: 1.2 }, { at: [0, 0, 0], far: 15.5, turn: -22, tip: 46, power: 1.7 }, { at: [0, 0, 0.2], far: 17.5, turn: -22, tip: 48, power: 1 },
-  { at: [0, 0, 0], far: 18, turn: -14, tip: 60, power: 0.5 }, { at: [0, 0, 0], far: 16.5, turn: -14, tip: 58, power: 0.45 }, { at: [0.3, 0, 0.8], far: 18.6, turn: -20, tip: 52, power: 0.8 },
+  { at: [0, 0, 0], far: 18, turn: -14, tip: 60, power: 0.5 }, { at: [0, 0, 0], far: 16.5, turn: -14, tip: 58, power: 0.45 }, { at: [0, -0.5, 0], far: 20.5, turn: -20, tip: 52, power: 0.8 },
   { at: [0, 0, 0.3], far: 17, turn: -22, tip: 50, power: 1 }, { at: [0, 0, 0.4], far: 17, turn: -22, tip: 46, power: 1 }, { at: [0, 0, 1.1], far: 14.5, turn: -28, tip: 34, power: 1 },
 ]
 /** How high the plate of a stop lies in the stop before it, in units of that one. */
