@@ -1,0 +1,61 @@
+{
+  "kind": "database",
+  "view": "beyond/choose",
+  "title": "Your turn: which store?",
+  "wide": true,
+  "data": {
+    "ask": "Three programs look for a store. Which shape fits each of them best?",
+    "yes": "Yes. Each time, the main question chose the shape.",
+    "clue": "Look at the question that is asked most often. Is there one key? One whole thing? Or a path?",
+    "gaps": [
+      {
+        "key": "g0",
+        "label": "Who is logged in? One long code is given, a million times a minute",
+        "options": [
+          "tables",
+          "documents",
+          "keys and values",
+          "graph"
+        ],
+        "answer": "keys and values",
+        "no": {
+          "tables": "It would work. But no join and no condition is ever needed here, only one key.",
+          "documents": "Nobody asks for a part of the value. The simpler store is faster.",
+          "graph": "There is no path to follow."
+        }
+      },
+      {
+        "key": "g1",
+        "label": "Which accounts are linked to this one by up to six payments?",
+        "options": [
+          "tables",
+          "documents",
+          "keys and values",
+          "graph"
+        ],
+        "answer": "graph",
+        "no": {
+          "tables": "Six joins of a huge table with itself.",
+          "documents": "A chain of payments does not end inside one document.",
+          "keys and values": "The program would have to fetch and follow every link itself."
+        }
+      },
+      {
+        "key": "g2",
+        "label": "Marks, fees and exams, and next year questions that nobody knows today",
+        "options": [
+          "tables",
+          "documents",
+          "keys and values",
+          "graph"
+        ],
+        "answer": "tables",
+        "no": {
+          "documents": "Good for the questions that are planned. For the others you join by hand.",
+          "keys and values": "Then only questions by key are possible.",
+          "graph": "Sums and lists over all rows are not its strength."
+        }
+      }
+    ]
+  }
+}
