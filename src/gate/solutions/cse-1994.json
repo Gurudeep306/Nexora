@@ -3153,7 +3153,8 @@
       "pitfalls": [
         "Copying vs moving: leaf splits copy the separator, internal splits move it."
       ],
-      "verification": "The exact key values cannot be read from the scan; the structural result follows from the occupancies alone."
+      "verification": "The exact key values cannot be read from the scan; the structural result follows from the occupancies alone.",
+      "shortcut": "The key values cannot be read in the print, but the full nodes can be counted. The last leaf has 4 keys and so has the root: both are full with $d = 2$. Two splits, a new root, 3 levels.\n\n- **Works when:** 100 is larger than all keys, so it goes to the last leaf.\n- **Fails when:** 100 belongs to a leaf with room. Then nothing splits."
     },
     "cse-1994-b-37-b": {
       "approach": "A search visits one node per level; every non-root node has at least $d+1$ children, so the height is logarithmic base $d$ in the number of leaves.",

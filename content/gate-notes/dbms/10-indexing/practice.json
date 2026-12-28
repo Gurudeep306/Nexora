@@ -1330,5 +1330,210 @@
       "trick-where-records"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-07-q01",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "In a B⁺ tree every node holds at most 3 keys. The root is (20, 40, 60), and the leaves are (5, 10, 15), (20, 30), (40, 50) and (60, 70, 80). The key 90 is inserted. When a node splits, the longer half stays on the left, or both halves are equal. What is the root afterwards?",
+    "options": [
+      {
+        "l": "A",
+        "t": "(60)"
+      },
+      {
+        "l": "B",
+        "t": "(80)"
+      },
+      {
+        "l": "C",
+        "t": "(40)"
+      },
+      {
+        "l": "D",
+        "t": "(20, 40, 60, 80)"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "The last leaf splits: (60, 70) and (80, 90). 80 is copied up.",
+      "The root has 20, 40, 60, 80 now: too many. It splits without its middle key: (20, 40), 60, (80).",
+      "60 moves into a new root."
+    ],
+    "concept": "Copy in the leaf, move above.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "80 is copied into the old root. The key that rises from there is its middle one."
+      },
+      {
+        "answer": "C",
+        "why": "40 would rise if the longer half went to the right."
+      },
+      {
+        "answer": "D",
+        "why": "Four keys are one too many."
+      }
+    ],
+    "blocks": [
+      "rule-copy-move",
+      "trick-full-run"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-07-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "In a B⁺ tree with three levels, a leaf splits and the key 35 goes up. The parent is full and splits too, and 35 is its middle key. The root has room. Where does 35 stand afterwards?",
+    "options": [
+      {
+        "l": "A",
+        "t": "In a leaf"
+      },
+      {
+        "l": "B",
+        "t": "In one of the two halves of the parent"
+      },
+      {
+        "l": "C",
+        "t": "In the root"
+      },
+      {
+        "l": "D",
+        "t": "In no node except the root"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "The leaf keeps 35, because only a copy went up.",
+      "The parent moves 35 on, so none of its halves keeps it.",
+      "The root receives 35."
+    ],
+    "concept": "Copied by the leaf, moved by the parent.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "An inner split does not leave a copy behind."
+      },
+      {
+        "answer": [
+          "C"
+        ],
+        "why": "The record pointer of 35 is in a leaf, and the key stays with it."
+      }
+    ],
+    "blocks": [
+      "rule-copy-move"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-07-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "The keys 1, 2, …, 20 are inserted in this order into an empty B⁺ tree. A leaf holds at most 4 keys. When a leaf splits, the longer half stays on the left. How many leaf splits happen?",
+    "answer": 6,
+    "solution": [
+      "A leaf splits with 5 keys into 3 and 2. Finished leaves hold 3 keys.",
+      "Leaves: six with 3 keys, 1 to 18, and the last one with 19, 20.",
+      "7 leaves, so 6 splits."
+    ],
+    "concept": "Leaves at the end minus one.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "This assumes that finished leaves are full."
+      },
+      {
+        "answer": 7,
+        "why": "These are the leaves. The first one was there from the beginning."
+      }
+    ],
+    "blocks": [
+      "rule-leaf-splits",
+      "trick-finished-leaves"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-07-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A leaf of a B⁺ tree holds at most 4 keys. The root is (50), and the leaves are (10, 20, 30) and (50, 60, 70, 80). A full leaf first moves its smallest key to the left neighbour, if there is room. The key 90 is inserted. What is the root afterwards?",
+    "options": [
+      {
+        "l": "A",
+        "t": "(50)"
+      },
+      {
+        "l": "B",
+        "t": "(60)"
+      },
+      {
+        "l": "C",
+        "t": "(70)"
+      },
+      {
+        "l": "D",
+        "t": "(50, 70)"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The right leaf is full, and the left one has a free place. 50 moves over.",
+      "The right leaf is (60, 70, 80, 90) now.",
+      "The signpost must be the first key of the right leaf: 60."
+    ],
+    "concept": "When a key moves over, the signpost moves too.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "A search for 50 would go to the right leaf and not find it."
+      },
+      {
+        "answer": "D",
+        "why": "This is the tree with a split. The neighbour had room."
+      }
+    ],
+    "blocks": [
+      "rule-fill",
+      "ex-fill-small"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-07-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "The keys 1, 2, …, 900 are inserted in rising order into a B⁺ tree whose leaves hold at most 9 keys. A full leaf always asks its left neighbour for room before it splits. How many leaves does the tree have in the end?",
+    "answer": 100,
+    "solution": [
+      "Finished leaves are filled up to 9 keys.",
+      "$900 / 9 = 100$."
+    ],
+    "concept": "With the neighbour's help every finished leaf is full.",
+    "common_wrong": [
+      {
+        "answer": 180,
+        "why": "This is the number when leaves split at once into 5 and 5."
+      },
+      {
+        "answer": 99,
+        "why": "This is the number of leaf splits."
+      }
+    ],
+    "blocks": [
+      "rule-fill",
+      "trick-finished-leaves"
+    ],
+    "source": "nexora"
   }
 ]

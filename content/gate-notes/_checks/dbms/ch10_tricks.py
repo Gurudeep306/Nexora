@@ -7,6 +7,7 @@ import random
 from _figs10 import COURSES, FIGS, KEYS12, MIXED, ROWS, TEACHERS
 from _lib_btree import Tree, btree_order, build, drawn, inner_order, leaf_order, sound, tower
 from _lib_storage import lay, worst_halvings
+from _practice import choices
 from _tricks import finish, proves
 from dbmslib import BANK, key
 
@@ -488,6 +489,98 @@ def constant():
     ghost.root = FIGS["ex-same-ghost"]["start"]
     assert sound(ghost) and reads(ghost, 30) == (2, False)
     assert all(f"X{i} = {w}" in str(BANK["cse-2002-b-65-a"]["answer"]) for i, w in ((1, "Variable"), (2, "Constant"), (3, "Constant"), (4, "Constant")))
+
+
+# ──────────────────────────────────────────────────────── 7  bplus-insertion
+CUTS = [dict(more=m, post=p) for m in ("left", "right") for p in ("first", "last")]
+
+
+def after_keys(name, *keys, order=4, leaf=3, **how):
+    return drawn(grown(FIGS[name]["start"], order, keys, leaf=leaf, **how))
+
+
+@proves("trick-full-run", "ex-ins-room", "ex-ins-stop", "ex-ins-path", "cse-2025-2-cs-47", "cse-2025-1-cs-11", "cse-2001-b-70-a", "cse-2000-b-21-a-i", "cse-2000-b-21-a-ii", "cse-1994-b-37-a")
+def after_inserts():
+    """Splits are the unbroken run of full nodes from the leaf up; the exam's trees with every split rule."""
+    for _ in range(300):
+        order, leaf = rnd.randint(3, 6), rnd.randint(2, 5)
+        keys = rnd.sample(range(200), 41)
+        t = build(keys[:-1], order, leaf=leaf)
+        k, path = keys[-1], [t.root]
+        while len(path[-1]) > 1:
+            path.append(path[-1][t.child(path[-1][0], k) + 1])
+        run = 0
+        for n in reversed(path):
+            if len(n[0]) < t.most(n):
+                break
+            run += 1
+        s, nodes, h = total(t), sum(map(len, drawn(t))), len(path)
+        t.add(k)
+        assert total(t) - s == run and sum(map(len, drawn(t))) - nodes == run + (run == h) and len(drawn(t)) == h + (run == h)
+    assert after_keys("ex-ins-room", 65)[-1][-1] == [60, 65, 70]
+    assert after_keys("ex-ins-stop", 22)[1][0] == [15, 22, 30] and after_keys("ex-ins-stop", 22)[2][1:3] == [[15, 20], [22, 25]]
+
+    def parent(t, k):
+        node = t.root
+        while len(node[1]) > 1:
+            node = node[t.child(node[0], k) + 1]
+        assert k in node[t.child(node[0], k) + 1][0]
+        return node[0][0]
+    fill = lambda a, b, step: [[x] for x in ([a, a + step], [b, b + step])]
+    path = [[100, 200], [[20, 40, 60, 80], *fill(1, 20, 5), [[40, 45, 50, 55]], *fill(60, 80, 5)], [[120, 140], *fill(100, 120, 5), [[140, 145]]], [[220, 240], *fill(200, 220, 5), [[240, 245]]]]
+    exam = [[49, 77, 83], [[7, 19, 33, 44], *fill(1, 7, 2), [[20, 22, 25, 26]], *fill(33, 44, 1)], [[60, 70], *fill(49, 60, 1), [[70, 71]]], [[79, 81], *fill(77, 79, 1), [[81, 82]]], [[90, 95], *fill(83, 90, 1), [[95, 96]]]]
+    for more in ("left", "right"):
+        assert parent(grown(path, 5, [42], leaf=4, more=more), 55) == 60
+        assert parent(grown(exam, 5, [23], leaf=4, more=more), 25) == 33
+    key("cse-2025-2-cs-47", 33)
+    small = [[6, 12, 19], [[1, 3, 4]], [[7, 9, 10]], [[13, 15, 17]], [[20, 21, 22]]]
+    for how in CUTS:
+        t = grown(small, 4, [23], leaf=3, **how)
+        assert total(t) == 2 and len(drawn(t)) == 3 and sum(map(len, drawn(t))) == 8
+    key("cse-2025-1-cs-11", ";".join(choices(A=False, B=True, C=False, D=True)))
+    seven = [80, 50, 10, 70, 30, 100, 90]
+    assert [drawn(build(seven[:n], 3, leaf=2)) for n in (3, 5, 7)] == [[[[80]], [[10, 50], [80]]], [[[70]], [[50], [80]], [[10, 30], [50], [70], [80]]], [[[70]], [[50], [80, 100]], [[10, 30], [50], [70], [80, 90], [100]]]]
+    assert drawn(build(seven[:3], 3, leaf=2, more="right"))[0] == [[50]]
+    for more in ("left", "right"):
+        assert drawn(build(range(1, 7), 6, leaf=5, more=more)) == [[[4]], [[1, 2, 3], [4, 5, 6]]]
+        assert drawn(build(range(1, 11), 6, leaf=5, more=more)) == [[[4, 7]], [[1, 2, 3], [4, 5, 6], [7, 8, 9, 10]]]
+    old = [[19, 39, 59, 79], [[1, 2]], [[20, 21]], [[40, 41, 42]], [[60, 61, 62, 63]], [[80, 81, 82, 83]]]
+    for how in CUTS:
+        d = drawn(grown(old, 5, [100], leaf=4, **how))
+        assert [len(level) for level in d] == [1, 2, 6] and [len(n) for n in d[1]] == [2, 2]
+
+
+@proves("trick-rule-matters", "ex-split-up", "ex-split-down", "ex-split-bounds", "cse-2009-cs-44")
+def leaf_splits():
+    """Leaf splits are leaves minus one; the exam's seven keys under every rule."""
+    for _ in range(300):
+        leaf = rnd.randint(2, 6)
+        t = build(rnd.sample(range(300), 100), rnd.randint(3, 6), leaf=leaf, **rnd.choice(CUTS))
+        n = len(drawn(t)[-1])
+        assert t.splits["leaf"] == n - 1 and (leaf != 4 or 24 <= n - 1 <= 49)
+    up, down = range(1, 9), range(8, 0, -1)
+    counts = {(m, name): build(ks, 3, leaf=2, more=m).splits["leaf"] for m in ("left", "right") for name, ks in (("up", up), ("down", down))}
+    assert counts == {("left", "up"): 3, ("left", "down"): 6, ("right", "up"): 6, ("right", "down"): 3}
+    seven = [10, 3, 6, 8, 4, 2, 1]
+    got = {(h["more"], h["post"]): build(seven, 3, leaf=2, **h).splits["leaf"] for h in CUTS}
+    assert got == {("left", "first"): 5, ("left", "last"): 4, ("right", "first"): 3, ("right", "last"): 3}
+    key("cse-2009-cs-44", {2: "A", 3: "B", 4: "C", 5: "D"}[got["left", "last"]])
+
+
+@proves("trick-finished-leaves", "ex-fill-small", "ex-fill-share", "ex-fill-down", "cse-2000-b-21-b", "cse-2000-b-21-c", "cse-2000-b-21-d")
+def fuller():
+    """Average fill of long rising, falling and random sequences, with and without the neighbour."""
+    mean = lambda ks, m, **how: len(ks) / len(drawn(build(ks, 50, leaf=m, **how))[-1])
+    rising, falling = list(range(3000)), list(range(3000, 0, -1))
+    for m in (5, 20, 41):
+        assert abs(mean(rising, m) / m - 0.5) <= 0.6 / m + 0.01 and mean(rising, m, lend=True) > 0.98 * m
+        assert mean(falling, m, lend=True) == mean(falling, m)
+    assert 0.64 < mean(rnd.sample(range(10**6), 3000), 40) / 40 < 0.75
+    assert [round(mean(rising, 4, more=m) / 4, 2) for m in ("left", "right")] == [0.75, 0.5]
+    assert after_keys("ex-fill-small", 60, lend=True) == [[[40]], [[10, 20, 30], [40, 50, 60]]]
+    down = range(80, 0, -10)
+    assert drawn(build(down, 4, leaf=3, lend=True)) == drawn(build(down, 4, leaf=3))
+    assert drawn(build(range(1, 10), 6, leaf=5, lend=True)) == [[[5]], [[1, 2, 3, 4], [5, 6, 7, 8, 9]]]
 
 
 finish("10-indexing")

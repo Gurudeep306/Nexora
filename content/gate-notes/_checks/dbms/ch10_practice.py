@@ -114,4 +114,20 @@ for leaf in row[3:]:
 answer(P + "06-q04", 4 + seen - 1)
 answer(P + "06-q05", choices(A=False, B=True, C=True, D=True))
 
+# ── bplus-insertion ─────────────────────────────────────────────────────────
+def grown(start, order, leaf, k, **how):
+    t = Tree(order, leaf=leaf, **how)
+    t.root = start
+    return drawn(t.add(k))
+
+
+d = grown([[20, 40, 60], [[5, 10, 15]], [[20, 30]], [[40, 50]], [[60, 70, 80]]], 4, 3, 90)
+answer(P + "07-q01", {60: "A", 80: "B", 40: "C"}[d[0][0][0]])
+d = grown([[80], [[20, 40], [[10, 15]], [[30, 35]], [[40, 45]]], [[90], [[80, 85]], [[90, 95]]]], 3, 2, 32)
+assert d == [[[35, 80]], [[20], [40], [90]], [[10, 15], [30, 32], [35], [40, 45], [80, 85], [90, 95]]]
+answer(P + "07-q02", choices(A=any(35 in n for n in d[2]), B=any(35 in n for n in d[1]), C=35 in d[0][0], D=False))
+answer(P + "07-q03", build(range(1, 21), 5, leaf=4).splits["leaf"])
+answer(P + "07-q04", {(50,): "A", (60,): "B", (70,): "C", (50, 70): "D"}[tuple(grown([[50], [[10, 20, 30]], [[50, 60, 70, 80]]], 5, 4, 90, lend=True)[0][0])])
+answer(P + "07-q05", len(drawn(build(range(1, 901), 10, leaf=9, lend=True))[-1]))
+
 all_answered(P)

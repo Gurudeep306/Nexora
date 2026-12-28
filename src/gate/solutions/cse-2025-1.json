@@ -2463,7 +2463,7 @@
           "reason": "True: a split of the root always adds a new root, so the height increases by one (2 → 3)."
         }
       ],
-      "shortcut": "Every node on the root-to-leaf path for 23 is full ($[6,12,19]$ and $[20,21,22]$), so the split propagates all the way up and the height must increase.",
+      "shortcut": "Count the full nodes from the bottom: the leaf is full, the root is full. Two splits, a new root, one level more. So B and D are true, A and C are false. No drawing is needed.\n\n- **Works when:** a full node splits at once.\n- **Fails when:** a full leaf may first give a key to a neighbour. Here that does not help: all leaves are full. The first leaf is printed as 1, 4, 3, but it is meant to be sorted.",
       "pitfalls": [
         "Assuming 23 can be redistributed to a sibling leaf: every leaf is full, and standard B+ tree insertion splits.",
         "Being distracted by the unsorted first leaf (printed as 1, 4, 3): it is not on the insertion path and does not affect the result."

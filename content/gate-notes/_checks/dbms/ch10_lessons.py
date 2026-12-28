@@ -124,3 +124,11 @@ assert tower(10**6, 255, 256) == [3922, 16, 1] and 256 * 255 == 65_280 and 256**
 assert tower(20_000, 255, 256) == [79, 1]
 assert all(35 not in n for n in drawn(full)[-1]) and FIGS["bp-miss"]["find"] == 35
 assert -(-1000 // 255) == 4 and 1000 % 255 != 0
+
+# ── bplus-insertion ─────────────────────────────────────────────────────────
+assert drawn(build([10, 20, 30, 40], 4, leaf=3)) == [[[30]], [[10, 20], [30, 40]]]
+t = grown(FIGS["bp-move"]["start"], 4, [100], leaf=3)
+assert drawn(t)[:2] == [[[70]], [[30, 50], [90]]]
+assert drawn(build([5, 10, 15, 20, 25], 4, leaf=3)) == [[[15]], [[5, 10], [15, 20, 25]]]
+assert build(range(1, 11), 4, leaf=3).splits["leaf"] == 4 and drawn(build(range(1, 11), 4, leaf=3))[-1][0] == [1, 2]
+assert [len(drawn(build(range(1000), 50, leaf=10, lend=x))[-1]) for x in (False, True)] == [166, 100]

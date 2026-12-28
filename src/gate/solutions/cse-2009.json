@@ -4150,7 +4150,8 @@
         "Counting the internal (root) split as a leaf split — the question asks only about leaves.",
         "The count depends on the split/separator convention (3, 4 or 5 are all obtainable); the accepted key is 4."
       ],
-      "verification": "Final tree: root $[4]$; $[2,3] \\to [1,2],[3],[4]$; $[6] \\to [6],[8,10]$ — all 7 keys present in sorted leaf order, every leaf ≤ 2 keys, every internal node ≤ 3 pointers."
+      "verification": "Final tree: root $[4]$; $[2,3] \\to [1,2],[3],[4]$; $[6] \\to [6],[8,10]$ — all 7 keys present in sorted leaf order, every leaf ≤ 2 keys, every internal node ≤ 3 pointers.",
+      "shortcut": "Count the leaves at the end and subtract 1. The key is **C, 4**: the longer half stays on the left, and the last key of the left leaf goes up.\n\n- **Works when:** you use that rule. With the longer half on the right you get 3.\n- **Fails when:** the first key of the new leaf goes up, and the longer half stays left. Then there are 5 splits, which is option D. The question should have named the rule."
     },
     "cse-2009-cs-45": {
       "approach": "Recognise relational division $r \\div s$: tuples $t$ over $R-S=\\{a,b\\}$ that appear with **every** $c$ in $s$. Check which queries express \"for all $u$ in $s$, $(t,u) \\in r$\".",
