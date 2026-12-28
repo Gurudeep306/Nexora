@@ -1,0 +1,217 @@
+[
+ {
+  "id": "nx-coa-01-01-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A lamp hangs between the power and two transistors **in a row**, and these end at the ground. The upper one has no ring, the lower one has a ring. For which inputs (upper, lower) is the lamp lit?",
+  "options": [
+   {
+    "l": "A",
+    "t": "(0, 0)"
+   },
+   {
+    "l": "B",
+    "t": "(1, 0)"
+   },
+   {
+    "l": "C",
+    "t": "(0, 1)"
+   },
+   {
+    "l": "D",
+    "t": "(1, 1)"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "No ring: closed at 1. With a ring: closed at 0.",
+   "In a row both must be closed: upper = 1 and lower = 0."
+  ],
+  "concept": "In a row, every switch must be closed.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "That would need the ring on the upper transistor."
+   },
+   {
+    "answer": "D",
+    "why": "At 1 the transistor with the ring is open."
+   }
+  ],
+  "blocks": [
+   "fig-transistor",
+   "ex-row"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-01-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these statements about a transistor used as a switch are correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The voltage at the gate decides whether the way is closed."
+   },
+   {
+    "l": "B",
+    "t": "The current of the lamp runs through the gate."
+   },
+   {
+    "l": "C",
+    "t": "A transistor with a ring is closed when its gate is 0."
+   },
+   {
+    "l": "D",
+    "t": "The transistor itself knows that a high voltage means 1."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "The gate only closes or opens the way beside it: A holds, and B does not.",
+   "A ring means that 0 closes the way: C holds.",
+   "That 1 is the high voltage is an agreement between people, not a property of the part: D does not hold."
+  ],
+  "concept": "The gate decides, the current runs beside it.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The current runs from one end of the way to the other, not into the gate."
+   },
+   {
+    "answer": "D",
+    "why": "We could call the low voltage 1. The transistor would work the same."
+   }
+  ],
+  "blocks": [
+   "fig-transistor",
+   "ex-levels"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-01-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A shop wants to give each of its 1000 products its own code of equal length. How many bits does a code need at least?",
+  "answer": 10,
+  "solution": [
+   "$2^9 = 512$ codes are too few.",
+   "$2^{10} = 1024$ codes are enough."
+  ],
+  "concept": "The smallest n with $2^n$ at least as large as the number of things.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "9 bits give only 512 codes."
+   },
+   {
+    "answer": 1000,
+    "why": "One bit for each product is not needed: a code is a pattern of all bits together."
+   }
+  ],
+  "blocks": [
+   "fig-names",
+   "trick-doubling"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-01-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the largest number that 12 switches can show, when all of them are read together as one number that starts at 0?",
+  "answer": 4095,
+  "solution": [
+   "12 bits have $2^{12} = 4096$ patterns.",
+   "The first of them is 0, so the last one is $4096 - 1 = 4095$."
+  ],
+  "concept": "The largest number is one less than the number of patterns.",
+  "common_wrong": [
+   {
+    "answer": 4096,
+    "why": "That is how many patterns there are. Zero is one of them."
+   }
+  ],
+  "blocks": [
+   "fig-switches",
+   "fig-names"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A ticket has three fields: one of 12 months, one of 31 days and one of 24 hours. Each field gets its own bits, as few as possible. How many bits does a ticket have?",
+  "answer": 14,
+  "solution": [
+   "Month: $2^4 = 16 \\ge 12$, so 4 bits.",
+   "Day: $2^5 = 32 \\ge 31$, so 5 bits. Hour: $2^5 = 32 \\ge 24$, so 5 bits.",
+   "$4 + 5 + 5 = 14$."
+  ],
+  "concept": "Round up every field on its own, then add.",
+  "common_wrong": [
+   {
+    "answer": 13.12,
+    "why": "Logarithms were added without rounding. A field cannot have a part of a bit."
+   },
+   {
+    "answer": 67,
+    "why": "$12 + 31 + 24$ counts things, not bits."
+   }
+  ],
+  "blocks": [
+   "ex-fields"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-01-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "One more bit is added to a code. What happens to the number of things it can name?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It grows by 1."
+   },
+   {
+    "l": "B",
+    "t": "It grows by 2."
+   },
+   {
+    "l": "C",
+    "t": "It doubles."
+   },
+   {
+    "l": "D",
+    "t": "It is squared."
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Each old code can be continued with 0 or with 1.",
+   "So each of them becomes two: the number doubles."
+  ],
+  "concept": "One more bit: twice as many codes.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The number of **bits** goes up by one, not the number of codes."
+   },
+   {
+    "answer": "D",
+    "why": "Squaring needs twice as many bits: $2^{2n} = (2^n)^2$."
+   }
+  ],
+  "blocks": [
+   "fig-names"
+  ],
+  "source": "nexora"
+ }
+]

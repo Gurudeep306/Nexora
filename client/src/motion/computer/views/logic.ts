@@ -5,6 +5,8 @@
 */
 import { view, type Views } from '../../compiler/view.ts'
 import { computer, type BoardPanel, type BoardPart, type Drawing, type Tone } from '../picture.ts'
+import { names, switches } from '../logic/numbers.ts'
+import { ways } from '../logic/ways.ts'
 
 export type Bit = 0 | 1 | 'x'
 export interface Circuit {
@@ -159,4 +161,10 @@ export const views: Views = {
       return c.done()
     },
   }),
+  /** One or two switches worked by wires, and a lamp. */
+  ways,
+  /** A row of switches read as a number. */
+  switches,
+  /** Every new bit doubles the list of codes. */
+  names,
 }
