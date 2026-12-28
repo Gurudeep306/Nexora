@@ -289,7 +289,7 @@ _None._
 
 _None._
 
-## Lessons with no PYQs (29)
+## Lessons with no PYQs (38)
 
 - bit-from-a-switch
 - gates-from-switches
@@ -319,4 +319,13 @@ _None._
 - vectors
 - many-cores
 - big-and-small-cores
+- triangle-to-pixels
+- fixed-to-programmable
+- lanes-and-warps
+- when-lanes-disagree
+- ai-and-matrices
+- cpu-gpu-or-npu
+- transistor-today
+- sand-to-chip
+- chiplets
 - open-a-laptop

@@ -1,0 +1,12 @@
+[
+ {
+  "id": "chip-yield",
+  "name": "The share of good chips",
+  "tex": "\\text{yield} \\approx e^{-A \\cdot D}",
+  "when": "A in cm², D faults for each cm², spread like rain; in clusters it is a little better",
+  "wrong": "1 - A · D: that would be below zero for a large chip",
+  "lesson": "chiplets",
+  "derive": "fig-yield",
+  "example": "ex-yield"
+ }
+]

@@ -32,7 +32,7 @@ It uses what chapters 1 and 2 teach (switch, gate, adder, latch, memory, clock, 
 | 14 | `14-inside-todays-cpu` | `modern.ts` | 6 | Clocks stopped rising in 2005. Why are CPUs still getting faster? |
 | 15 | `15-inside-a-gpu` | `gpu.ts` | 6 | Why does a computer need a second kind of processor? |
 | 16 | `16-memory-today` | `today.ts` | 3 | Why does a fast processor still wait? |
-| 17 | `17-how-a-chip-is-made` | `today.ts` | 3 | How do you build billions of switches? |
+| 17 | `17-how-a-chip-is-made` | `chipmaking.ts` | 3 | How do you build billions of switches? |
 | 18 | `18-todays-computer` | `today.ts` | 6 | What happens in my laptop, from the power button to the picture? |
 | | **Total** | | **30** | |
 
@@ -155,11 +155,34 @@ A number is used in a lesson only if it stands here. Where sources differ, the l
 | `keyboard` | From key to USB: 15 to 60 ms, 30 ms in the middle | [Dan Luu](https://danluu.com/keyboard-latency/) |
 | `keylag` | Key to screen: Apple IIe 30 ms, PC of 2014 80 ms at 60 Hz, 60 at 120 Hz, 50 at 165 Hz; MacBook Pro 2014 100 | [Dan Luu](https://danluu.com/input-lag/) |
 | `boot` | UEFI phases SEC, PEI (cache as stack, sets up the main memory), DXE (drivers), BDS (chooses the boot device), TSL, RT | [EDK2](https://github.com/lersek/edk2/wiki/PI-Boot-Flow) |
-| `epyc` | AMD EPYC 9965, October 2024: 192 cores, 384 threads, 384 MB L3, 500 W, 12 channels, 614 GB/s | [AMD](https://www.amd.com/en/products/processors/server/epyc/9005-series/amd-epyc-9965.html) |
+| `epyc9965` | AMD EPYC 9965, October 2024: 192 cores, 384 threads, 384 MB L3, 500 W, 12 channels, 614 GB/s | [AMD](https://www.amd.com/en/products/processors/server/epyc/9005-series/amd-epyc-9965.html) |
 | `a19` | Apple A19: 2 large and 4 small cores, 5 GPU cores, 16-core Neural Engine over 35 trillion a second, 8 GB, 68.3 GB/s | [Low End Mac](https://lowendmac.com/2025/apple-a19-specs/) |
 | `watch` | Apple Watch S9 and S10: 2 cores | [Low End Mac](https://lowendmac.com/2026/s-series-apple-soc-tech-specs/) |
+| `watch10` | Apple Watch Series 10: 64 GB of storage, up to 18 h; 2 GB of memory, 327 mAh (about 1.27 Wh). Series 11 also 2 GB, Series 12 (2026) 4 GB | [Apple](https://support.apple.com/121202), [EveryMac](https://everymac.com/systems/apple/apple-watch/specs/apple-watch-series-10-gps-cellular-46mm.html), [MacRumors](https://macrumors.com/2026/09/10/apple-watch-series-12-ultra-4-increased-ram) |
+| `iphone17` | iPhone 17: 3,692 mAh (about 14.3 Wh), up to 30 h of video, so about 0.5 W | [BGR](https://bgr.com/2007883/how-does-iphone-17-battery-compare-other-major-phones) |
+| `mbp14` | MacBook Pro 14 with M5: 72.4 Wh, up to 24 h of video, 10 CPU cores, up to 32 GB, 153 GB/s, screen up to 120 Hz | [Apple](https://support.apple.com/125405) |
+| `r7725` | A server with two EPYC 9005 and 24 modules of 64 GB: 1,536 GB | [Phoronix](https://www.phoronix.com/review/dell-epyc-9005-memory-scaling) |
+| `lineshine` | LineShine: two processors of 304 cores a node, each with 32 GB HBM at up to 4 TB/s and up to 256 GB DDR5; cooled with water | [ServeTheHome](https://www.servethehome.com/?p=101404), [Tom's Hardware](https://www.tomshardware.com/tech-industry/supercomputers/china-tops-the-top500-with-a-cpu-only-supercomputer-ending-el-capitans-reign) |
+| `h264` | A circuit for packing H.264 films needs about 500 times less energy than a chip with four processors | [Hameed and others, ISCA 2010](https://mast.stanford.edu/pubs/understanding_sources_of_inefficiency_in_general_purpose_chips) |
+| `boottime` | Dell Latitude 7420 with Fedora 43: firmware 6.898 s, loader 6.791, kernel 1.012, initrd 2.708, userspace 8.208 | [Fedora discussion](https://discussion.fedoraproject.org/t/whats-your-systemd-analyze-boot-time/178779) |
+| `agc` | Apollo Guidance Computer: 2,048 words of 16 bits that could be written, 4 KB | [Wikipedia](https://en.wikipedia.org/wiki/Apollo_Guidance_Computer) |
 
-**Still to be sourced before their lessons are written:** lithography steps and EUV, yield.
+**Chapter 17, how a chip is made**
+
+| Key | Fact | Source |
+|---|---|---|
+| `fin` | DELTA, Hitachi, 1989; FinFET, Berkeley, 1998 to 1999. Intel 22 nm Tri-Gate: announced 2011, sold 2012, over 50% less power at the same speed (Intel's claim) | [Wikipedia](https://en.wikipedia.org/wiki/FinFET), [Intel](https://www.intel.com/content/dam/www/public/us/en/documents/presentation/revolutionary-22nm-transistor-technology-presentation.pdf) |
+| `gaa` | Gate all around: the gate on all sides, width and number of the sheets can be chosen | [Wikipedia](https://en.wikipedia.org/wiki/GAAFET) |
+| `steps` | Deposition, resist, lithography, etch, ion implantation, packaging; 300 mm wafers; up to 100 layers, up to four months | [ASML, six steps](https://www.asml.com/en/news/stories/2021/semiconductor-manufacturing-process-steps), [ASML](https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made) |
+| `euv` | 13.5 nm; tin drops of about 25 µm at 70 m/s, 50,000 a second, hit twice; deep ultraviolet has 248 and 193 nm | [ASML](https://www.asml.com/en/technology/lithography-principles/light-and-lasers) |
+| `mirrors` | All matter absorbs EUV: vacuum and mirrors, each gives back 70 to 75% at most; field 26 × 33 mm at an opening of 0.33 | [Wikipedia](https://en.wikipedia.org/wiki/EUVL) |
+| `pure` | Silicon of 9N to 11N | [SemiconductorX](https://semiconductorx.com/semiconductor-wafer-production.html) |
+| `yield` | Poisson and Murphy; faults come in clusters | [University of Rochester](https://fog.misty.com/perry/cod/references/yield_models.pdf) |
+| `epyc` | First EPYC, 2017: one die would have been 777 mm², four have 852 mm² together; 41% lower cost (AMD's claim) | [Tom's Hardware](https://www.tomshardware.com/news/amd-threadripper-epyc-mcm-cost,35306.html) |
+| `vcache` | 3D V-Cache: 64 MB, 36 mm²; contacts of a package about 100 per mm², copper on copper estimated above 6,000 | [WikiChip Fuse](https://fuse.wikichip.org/?p=5531) |
+
+The transistor lab is a **model**: natural length √(ε(Si)/(n·ε(ox))·t(Si)·t(ox)), swing 60/(1 − 2e^(−L/2λ)) mV, gate 350 mV below the opening point. It shows how
+the shapes compare, not the numbers of one product; the lab says so.
 
 **Claims to be careful with**
 
@@ -178,12 +201,13 @@ rendered with real light, and the reader works on the picture.
 - **Models:** `scripts/coa/parts/`, run with Blender as a Python package (`pip install bpy pillow scipy`). `models_laptop.py`, `models_board.py`, `models_package.py`,
   `models_silicon.py` are the plates of the zoom, `models_old.py` the old machines, `models_gpu.py` and `models_mem.py` the
   graphics card, its chip, a memory bank, stacked memory and flash, `plates.py` the shared shapes, materials and light, `faces.py` the pattern of the chips.
-- **Pictures:** `public/coa/` `zoom/`, `old/`, `gpu/` and `mem/`. After a change of a model, delete its pictures and run
+- **Pictures:** `public/coa/` `zoom/`, `old/`, `gpu/` and `mem/`, `fab/` and `today/`. After a change of a model, delete its pictures and run
   `node --experimental-strip-types scripts/coa/stops.mjs /tmp/coa-stops.json`, then `python scripts/coa/parts/zoom.py public/coa/zoom rest light lift go turn`
   (only missing pictures are made; all of them take about two hours on four cores) or `python scripts/coa/parts/models_old.py public/coa/old relay`
-  (`models_gpu.py` and `models_mem.py` the same way, with `STOPS=/tmp/coa-stops.json` in front).
+  (`models_gpu.py` and `models_mem.py` the same way, with `STOPS=/tmp/coa-stops.json` in front; `models_fab.py public/coa/fab` for chapter 17 and `models_machines.py public/coa/today` for chapter 18 without it).
 - **On top of a picture:** `beyond/kit/OnChip.tsx` puts names, lights and moving tokens on the chip or on one core; their places come from the same camera as the picture.
   `beyond/kit/` also has the clock (`useSteps`) and the buttons (`Controls`) of every lab here. `beyond/photo/` shows one picture with points to tap.
+- `beyond/today/Laptop.tsx` is the rendered laptop with a live page on its screen and keys that can be pressed; `today/laptop.ts` works out where they lie in the picture.
 - Graphs, tables and time lines are not hardware. They stay in the look of the course.
 
 ## The labs
@@ -203,10 +227,17 @@ rendered with real light, and the reader works on the picture.
 | `gpu-pool`, `card-parts` | 15-02 | `gpu/PoolLab.tsx`, `photo/` |
 | `warp-turns`, `lanes-if` | 15-03, 15-04 | `gpu/WarpLab.tsx`, `gpu/IfLab.tsx` |
 | `shape-grid`, `who-computes` | 15-05, 15-06 | `gpu/ShapeLab.tsx`, `gpu/ChooseLab.tsx` |
-| `open-rows`, `stack-parts` | 16-01 | `mem/RowsLab.tsx`, `photo/` |
+| `open-rows`, `tower-parts` | 16-01 | `mem/RowsLab.tsx`, `photo/` |
 | `one-read`, `line-walk` | 16-02 | `mem/OneReadLab.tsx`, `mem/WalkLab.tsx` |
 | `nand-parts`, `wear-out` | 16-03 | `photo/`, `mem/WearLab.tsx` |
+| `gate-shapes` | 17-01 | `fab/GateLab.tsx` (WebGL 2: `fab/gatePicture.ts`) |
+| `sand-parts`, `print-layers`, `euv-parts` | 17-02 | `fab/` |
+| `wafer-yield`, `stack-parts` | 17-03 | `fab/` |
 | `laptop-zoom` | 18-01 | `zoom/` |
+| `app-blocks` | 18-02 | `today/BlocksLab.tsx` |
+| `power-on` | 18-03 | `today/PowerLab.tsx` |
+| `key-way` | 18-04 | `today/KeyLab.tsx` |
+| `machine-parts`, `machine-race` | 18-05 | `today/MachineParts.tsx`, `today/MachinesLab.tsx` |
 
 Look at one with `npm run client:dev`, then `/viz-lab?lab=<id>`.
 
@@ -226,4 +257,4 @@ Look at one with `npm run client:dev`, then `/viz-lab?lab=<id>`.
 1. The rules, with tests (done).
 2. Chapter 13, lesson 18-01 and chapter 14 (done, 2026-12-28).
 3. Chapters 15 and 16 (done, 2026-12-28).
-4. Chapter 17 (written with the GATE part), and the rest of 18.
+4. Chapter 17 (done, 2026-12-28), and the rest of 18.

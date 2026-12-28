@@ -385,3 +385,45 @@ test('an SSD loses no page, writes only on erased ones, and spreading saves the 
   });
   assert.deepEqual(ends.map((e) => [e.asked, e.done, Math.max(...e.erased)]), [[160, 160, 7], [160, 224, 5]]);
 });
+
+test("today's computer: blocks exist, a missing one is replaced, and the chain breaks where a link is missing", async () => {
+  const { APPS, BLOCKS, BOOT, CORES, FAULTS, SPECIAL, boot, worker } = await import('../client/src/motion/computer/beyond/rules/today.ts');
+  const { SCENES } = await import('../client/src/motion/computer/beyond/kit/scenes.ts');
+  const has = (scene) => new Set(SCENES[scene].parts.map((p) => p.id));
+  for (const id of BLOCKS) assert.ok(has('whole').has(id), id);
+  const none = new Set();
+  const all = new Set(Object.keys(SPECIAL));
+  for (const { hops } of Object.values(APPS)) for (const hop of hops) {
+    for (const id of hop.at) assert.ok(has('whole').has(id), id);
+    assert.deepEqual(worker(hop, none).at, hop.at);
+    const { at, cores } = worker(hop, all);
+    assert.equal(cores, Boolean(hop.by));
+    if (cores) assert.ok(CORES.every((c) => at.includes(c)) && !at.some((b) => all.has(b) || b.startsWith('gpu')));
+  }
+  assert.equal(new Set(APPS.film.hops.flatMap((h) => worker(h, none).at).filter((b) => CORES.includes(b))).size, 1);
+  for (const s of BOOT) for (const id of s.lit) assert.ok(has(s.scene).has(id), `${s.id}: ${id}`);
+  const ends = Object.keys(FAULTS).map((f) => boot(f)).map((run) => [run.length, run.filter((r) => r.broken).length]);
+  assert.deepEqual(ends, [[9, 0], [2, 1], [4, 1], [6, 1], [7, 1]]);
+});
+
+test("today's computer: the way of a letter fits what was measured, and the machines have the published numbers", async () => {
+  const { keyWay, total, LINE_SHINE, MACHINES } = await import('../client/src/motion/computer/beyond/rules/today.ts');
+  for (const [hertz, measured] of [[60, 80], [120, 60], [165, 50]]) assert.ok(Math.abs(total(keyWay(30, hertz, 7)) - measured) <= 4, `${hertz} Hz`);
+  assert.equal(LINE_SHINE, 45_360);
+  for (const m of Object.values(MACHINES)) assert.ok(m.memory / m.cores > 0.9 && m.memory / m.cores <= 4, m.name);
+});
+
+test("today's computer: the page lies on the screen of the rendered laptop, and every key has its own place", async () => {
+  const { CORNERS, GLASS, LETTERS, PAGE, PIC, keyFace } = await import('../client/src/motion/computer/beyond/today/laptop.ts');
+  const m = GLASS.slice(9, -1).split(',').map(Number);
+  [[0, 0], [PAGE.w, 0], [PAGE.w, PAGE.h], [0, PAGE.h]].forEach(([x, y], i) => {
+    const w = m[3] * x + m[7] * y + m[15];
+    const at = [(m[0] * x + m[4] * y + m[12]) / w, (m[1] * x + m[5] * y + m[13]) / w];
+    at.forEach((v, k) => assert.ok(Math.abs(v - CORNERS[i][k]) < 0.5, `corner ${i}: ${at}`));
+  });
+  const middles = [...LETTERS].map((l) => keyFace(l).reduce(([a, b], [x, y]) => [a + x / 4, b + y / 4], [0, 0]));
+  middles.forEach(([x, y], i) => {
+    assert.ok(x > 0 && x < PIC.w && y > 0 && y < PIC.h);
+    middles.slice(i + 1).forEach(([u, v]) => assert.ok(Math.hypot(x - u, y - v) > 20, LETTERS[i]));
+  });
+});

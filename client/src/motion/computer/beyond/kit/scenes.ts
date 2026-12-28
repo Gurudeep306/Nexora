@@ -56,6 +56,7 @@ export const SCENES = {
     ...times(3, (i): Field => ({ id: `s${i}`, x: 4.3, z: -0.98 + i * 0.98, w: 1, d: 0.9, of: ['sram', 'npu'] })),
   ]),
   /** The processor in its package, with the main memory beside it. */
+  board: stop('board'),
   package: stop('package'),
   /** One bank of a memory chip: rows of cells, and the row buffer below them. */
   bank: flat('bank', [10, 8], {}, [

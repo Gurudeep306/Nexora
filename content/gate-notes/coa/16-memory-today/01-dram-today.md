@@ -97,7 +97,7 @@ A graphics chip wants thousands of gigabytes a second. More speed on each wire c
 
 So the memory chips are stacked and put **right beside** the processor. This is called HBM, high bandwidth memory. Tap the parts:
 
-:::lab{lab="stack-parts"}
+:::lab{lab="tower-parts"}
 :::
 
 :::machine{#fig-wide spec="coa-16-wide" depth="quick"}

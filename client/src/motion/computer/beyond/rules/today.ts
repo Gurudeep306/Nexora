@@ -104,9 +104,9 @@ export interface Machine { name: string; like: string; cores: number; /** GB. */
 /** LineShine: its processors are its cores divided by 304. */
 export const LINE_SHINE = 13_789_440 / 304
 export const MACHINES: Record<MachineId, Machine> = {
-  watch: { name: 'Watch', like: 'Apple Watch Series 10 and 11', cores: 2, memory: 2, speed: null, watt: 1.2 / 18, when: 'over a whole day' },
+  watch: { name: 'Watch', like: 'Apple Watch Series 10 and 11', cores: 2, memory: 2, speed: null, watt: 1.27 / 18, when: 'over a whole day' },
   phone: { name: 'Phone', like: 'iPhone 17', cores: 6, memory: 8, speed: 68.3, watt: 14.3 / 30, when: 'while a film runs' },
   laptop: { name: 'Laptop', like: 'MacBook Pro 14 with M5', cores: 10, memory: 32, speed: 153, watt: 72.4 / 24, when: 'while a film runs' },
-  server: { name: 'Server', like: 'two AMD EPYC 9965', cores: 384, memory: 3072, speed: 2 * 614, watt: 1000, when: 'its two processors alone' },
+  server: { name: 'Server', like: 'two AMD EPYC 9965', cores: 384, memory: 1536, speed: 2 * 614, watt: 1000, when: 'its two processors alone' },
   super: { name: 'Supercomputer', like: 'LineShine, first of the TOP500 in November 2026', cores: 13_789_440, memory: LINE_SHINE * 288, speed: LINE_SHINE * 4000, watt: 42.2e6, when: 'while it is measured' },
 }

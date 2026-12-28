@@ -1,174 +1,805 @@
 [
-  {
-    "id": "nx-coa-18-01-q01",
-    "type": "MCQ",
-    "marks": 1,
-    "text": "Which order goes from the outside to the inside?",
-    "options": [
-      {
-        "l": "A",
-        "t": "Package, board, chip, core"
-      },
-      {
-        "l": "B",
-        "t": "Board, package, chip, core"
-      },
-      {
-        "l": "C",
-        "t": "Board, chip, package, core"
-      },
-      {
-        "l": "D",
-        "t": "Package, chip, board, core"
-      }
-    ],
+ {
+  "id": "nx-coa-18-01-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which order goes from the outside to the inside?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Package, board, chip, core"
+   },
+   {
+    "l": "B",
+    "t": "Board, package, chip, core"
+   },
+   {
+    "l": "C",
+    "t": "Board, chip, package, core"
+   },
+   {
+    "l": "D",
+    "t": "Package, chip, board, core"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The board carries the package.",
+   "The package houses the chip.",
+   "A chip holds several cores."
+  ],
+  "concept": "Each level is a part of the one above it.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The package is soldered on the board, not the other way round."
+   },
+   {
+    "answer": "C",
+    "why": "The package is the housing of the chip."
+   }
+  ],
+  "blocks": [
+   "build-up"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-01-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these are true for a laptop of today?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The battery takes more room than the main board."
+   },
+   {
+    "l": "B",
+    "t": "Most of the area of a CPU core is made of adders."
+   },
+   {
+    "l": "C",
+    "t": "Main memory can sit in the same package as the processor chip."
+   },
+   {
+    "l": "D",
+    "t": "Files are kept in the caches of the chip."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: the battery is the largest part under the keyboard.",
+   "B is false: most of a core finds work, guesses and remembers.",
+   "C: short wires save energy.",
+   "D is false: files are in the flash storage; a cache is empty without power."
+  ],
+  "concept": "What takes room is not what calculates.",
+  "common_wrong": [
+   {
     "answer": "B",
-    "solution": [
-      "The board carries the package.",
-      "The package houses the chip.",
-      "A chip holds several cores."
-    ],
-    "concept": "Each level is a part of the one above it.",
-    "common_wrong": [
-      {
-        "answer": "A",
-        "why": "The package is soldered on the board, not the other way round."
-      },
-      {
-        "answer": "C",
-        "why": "The package is the housing of the chip."
-      }
-    ],
-    "blocks": [
-      "build-up"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-coa-18-01-q02",
-    "type": "MSQ",
-    "marks": 1,
-    "text": "Which of these are true for a laptop of today?",
-    "options": [
-      {
-        "l": "A",
-        "t": "The battery takes more room than the main board."
-      },
-      {
-        "l": "B",
-        "t": "Most of the area of a CPU core is made of adders."
-      },
-      {
-        "l": "C",
-        "t": "Main memory can sit in the same package as the processor chip."
-      },
-      {
-        "l": "D",
-        "t": "Files are kept in the caches of the chip."
-      }
-    ],
-    "answer": [
-      "A",
-      "C"
-    ],
-    "solution": [
-      "A: the battery is the largest part under the keyboard.",
-      "B is false: most of a core finds work, guesses and remembers.",
-      "C: short wires save energy.",
-      "D is false: files are in the flash storage; a cache is empty without power."
-    ],
-    "concept": "What takes room is not what calculates.",
-    "common_wrong": [
-      {
-        "answer": "B",
-        "why": "Look at the core once more: the adders are a small block."
-      },
-      {
-        "answer": "D",
-        "why": "Caches forget when the power is off."
-      }
-    ],
-    "blocks": [
-      "build-up"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-coa-18-01-q03",
-    "type": "NAT",
-    "marks": 1,
-    "text": "The adder of the zoom gets 25 and 17. How many of its 64 columns give a 1 as their **sum** bit?",
-    "answer": 3,
-    "solution": [
-      "25 + 17 = 42.",
-      "42 = 32 + 8 + 2, which is 101010 in binary: three ones."
-    ],
-    "concept": "The columns show the sum in binary.",
-    "common_wrong": [
-      {
-        "answer": "5",
-        "why": "These are the ones of the two inputs: 11001 has three and 10001 has two."
-      },
-      {
-        "answer": "2",
-        "why": "There is a 1 at 32, at 8 and at 2."
-      }
-    ],
-    "blocks": [
-      "build-up"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-coa-18-01-q04",
-    "type": "NAT",
-    "marks": 2,
-    "text": "One bit of the adder is made of 9 NAND gates, and each gate of 4 transistors. How many transistors does the adder for 64 bits have?",
-    "answer": 2304,
-    "solution": [
-      "One bit: 9 × 4 = 36.",
-      "64 bits: 64 × 36 = 2304."
-    ],
-    "concept": "Each level multiplies the parts of the level below.",
-    "common_wrong": [
-      {
-        "answer": "576",
-        "why": "That is the number of gates: 64 × 9."
-      },
-      {
-        "answer": "36",
-        "why": "That is one bit only."
-      }
-    ],
-    "blocks": [
-      "build-up"
-    ],
-    "source": "nexora"
-  },
-  {
-    "id": "nx-coa-18-01-q05",
-    "type": "NAT",
-    "marks": 2,
-    "text": "A chip has 16 billion transistors on 120 mm². How many **million** transistors are there on 3 mm² of it, if they are spread evenly?",
-    "answer": 400,
-    "solution": [
-      "On 1 mm²: 16,000 million / 120 = 133.3 million.",
-      "On 3 mm²: 3 × 133.3 = 400 million."
-    ],
-    "concept": "Density = number / area.",
-    "common_wrong": [
-      {
-        "answer": "133",
-        "why": "That is for 1 mm²."
-      },
-      {
-        "answer": "44",
-        "why": "The area was divided instead of multiplied by 3."
-      }
-    ],
-    "blocks": [
-      "ex-density"
-    ],
-    "source": "nexora"
-  }
+    "why": "Look at the core once more: the adders are a small block."
+   },
+   {
+    "answer": "D",
+    "why": "Caches forget when the power is off."
+   }
+  ],
+  "blocks": [
+   "build-up"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-01-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The adder of the zoom gets 25 and 17. How many of its 64 columns give a 1 as their **sum** bit?",
+  "answer": 3,
+  "solution": [
+   "25 + 17 = 42.",
+   "42 = 32 + 8 + 2, which is 101010 in binary: three ones."
+  ],
+  "concept": "The columns show the sum in binary.",
+  "common_wrong": [
+   {
+    "answer": "5",
+    "why": "These are the ones of the two inputs: 11001 has three and 10001 has two."
+   },
+   {
+    "answer": "2",
+    "why": "There is a 1 at 32, at 8 and at 2."
+   }
+  ],
+  "blocks": [
+   "build-up"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-01-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "One bit of the adder is made of 9 NAND gates, and each gate of 4 transistors. How many transistors does the adder for 64 bits have?",
+  "answer": 2304,
+  "solution": [
+   "One bit: 9 × 4 = 36.",
+   "64 bits: 64 × 36 = 2304."
+  ],
+  "concept": "Each level multiplies the parts of the level below.",
+  "common_wrong": [
+   {
+    "answer": "576",
+    "why": "That is the number of gates: 64 × 9."
+   },
+   {
+    "answer": "36",
+    "why": "That is one bit only."
+   }
+  ],
+  "blocks": [
+   "build-up"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A chip has 16 billion transistors on 120 mm². How many **million** transistors are there on 3 mm² of it, if they are spread evenly?",
+  "answer": 400,
+  "solution": [
+   "On 1 mm²: 16,000 million / 120 = 133.3 million.",
+   "On 3 mm²: 3 × 133.3 = 400 million."
+  ],
+  "concept": "Density = number / area.",
+  "common_wrong": [
+   {
+    "answer": "133",
+    "why": "That is for 1 mm²."
+   },
+   {
+    "answer": "44",
+    "why": "The area was divided instead of multiplied by 3."
+   }
+  ],
+  "blocks": [
+   "ex-density"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-02-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Why does a video block unpack a film with far less energy than a core?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It runs with a higher clock"
+   },
+   {
+    "l": "B",
+    "t": "It fetches and decodes no instructions, the work is laid down in its wires"
+   },
+   {
+    "l": "C",
+    "t": "It leaves out every second picture"
+   },
+   {
+    "l": "D",
+    "t": "It has more transistors than all cores together"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "A core spends most of its energy on fetching, decoding and moving, for each small sum.",
+   "A fixed circuit has none of that."
+  ],
+  "concept": "Fixed work needs no instructions.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "A higher clock would cost more energy."
+   }
+  ],
+  "blocks": [
+   "why"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-02-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In the lab you blur a background, but the neural engine is switched off. Who does its work first?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Nobody, the photo stays as it is"
+   },
+   {
+    "l": "B",
+    "t": "The GPU, and only without it the cores"
+   },
+   {
+    "l": "C",
+    "t": "The display part"
+   },
+   {
+    "l": "D",
+    "t": "The video block"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The GPU also does many products side by side, with somewhat more energy.",
+   "Only when it is missing too must the cores do it."
+  ],
+  "concept": "The same result, from the next best worker.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The cores can do everything, so nothing is lost but time and energy."
+   }
+  ],
+  "blocks": [
+   "picture"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A battery holds 54 Wh. The screen and the rest need 2.5 W. Unpacking a film needs 0.2 W in the video block or 8.3 W in the cores. How many **hours** longer does the film run with the video block?",
+  "answer": 15,
+  "solution": [
+   "With the block: 54 / 2.7 = 20 hours.",
+   "With the cores: 54 / 10.8 = 5 hours.",
+   "20 − 5 = 15 hours."
+  ],
+  "concept": "Energy over power, both ways.",
+  "common_wrong": [
+   {
+    "answer": "20",
+    "why": "That is the time with the block, not the difference."
+   }
+  ],
+  "blocks": [
+   "ex-energy"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-02-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A block saves 25 J each time it is used, compared with the cores. But as long as the device is on, it leaks 0.01 W. The device is on for 10 hours a day. How many times a day must the block be used, at least, to be worth it?",
+  "answer": 15,
+  "solution": [
+   "Leaked in a day: 0.01 W × 36,000 s = 360 J.",
+   "360 / 25 = 14.4, so at least 15 times."
+  ],
+  "concept": "A block that is seldom used only costs.",
+  "common_wrong": [
+   {
+    "answer": "14",
+    "why": "14 × 25 = 350 J is still less than 360 J."
+   }
+  ],
+  "blocks": [
+   "ex-dark"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-02-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these jobs are good reasons for a block of their own on a phone chip?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Encrypting everything that goes to flash"
+   },
+   {
+    "l": "B",
+    "t": "A game's rules, which change with each update"
+   },
+   {
+    "l": "C",
+    "t": "Packing the pictures of the camera"
+   },
+   {
+    "l": "D",
+    "t": "A sum that is needed once a year"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A and C: heavy, needed all the time, and the method is laid down in a standard.",
+   "B changes, so it must stay a program.",
+   "D is not worth the room."
+  ],
+  "concept": "Common, heavy, and unlikely to change.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "A fixed circuit cannot be updated."
+   }
+  ],
+  "blocks": [
+   "picture"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-03-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Where does a core find its very first instruction after power-on?",
+  "options": [
+   {
+    "l": "A",
+    "t": "In the main memory"
+   },
+   {
+    "l": "B",
+    "t": "At a fixed address that leads to the firmware"
+   },
+   {
+    "l": "C",
+    "t": "In the first file on the disk"
+   },
+   {
+    "l": "D",
+    "t": "In the keyboard's controller"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The main memory is empty and not even set up.",
+   "The program counter gets a fixed value, and the firmware chip answers there."
+  ],
+  "concept": "The first program must be there without anybody bringing it.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "To read a disk the core would already need a program."
+   }
+  ],
+  "blocks": [
+   "terms"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-03-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A PC is switched on. The fan runs, the screen stays dark, and it beeps in a pattern. Which part is most likely missing?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The operating system on the disk"
+   },
+   {
+    "l": "B",
+    "t": "The main memory"
+   },
+   {
+    "l": "C",
+    "t": "A driver for the disk"
+   },
+   {
+    "l": "D",
+    "t": "The network"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The firmware runs, since something beeps.",
+   "But it has not come far enough for a picture. So it is an early link: the main memory."
+  ],
+  "concept": "The earlier the fault, the less it can tell you.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Then there would be a text on the screen: no bootable device."
+   }
+  ],
+  "blocks": [
+   "picture"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-03-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Why does the firmware first use the cache as its memory?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The cache is larger than the main memory"
+   },
+   {
+    "l": "B",
+    "t": "The main memory works only after a program has set it up, and this program needs memory itself"
+   },
+   {
+    "l": "C",
+    "t": "The cache keeps its data without power"
+   },
+   {
+    "l": "D",
+    "t": "So that nobody can read along"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The settings of the memory chips must be tried out by the firmware.",
+   "Its own variables must lie somewhere in the meantime."
+  ],
+  "concept": "A way out of a circle.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "A cache forgets everything without power."
+   }
+  ],
+  "blocks": [
+   "terms"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "P takes 3 s. Q needs P and takes 2 s. R needs P and takes 5 s. S needs Q and R and takes 1 s. T needs nothing and takes 4 s. All start as early as possible, side by side. After how many **seconds** is everything ready?",
+  "answer": 9,
+  "solution": [
+   "P, R, S: 3 + 5 + 1 = 9 s.",
+   "P, Q, S: 3 + 2 + 1 = 6 s. T: 4 s.",
+   "The longest chain decides: 9 s."
+  ],
+  "concept": "Look for the longest chain, do not add everything.",
+  "common_wrong": [
+   {
+    "answer": "15",
+    "why": "That is one after the other."
+   }
+  ],
+  "blocks": [
+   "ex-chain"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-03-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In the measured start of 25.6 s, the kernel needs 1.0 s and the loader 6.8 s. The kernel is made twice as fast, and the loader no longer waits for a choice, which saves 5 s. After how many **seconds** is the login there? (One decimal.)",
+  "answer": 20.1,
+  "solution": [
+   "The kernel saves 0.5 s, the loader 5 s.",
+   "25.6 − 0.5 − 5 = 20.1 s."
+  ],
+  "concept": "The large gain is in the waiting.",
+  "common_wrong": [
+   {
+    "answer": "25.1",
+    "why": "That is with the faster kernel alone."
+   }
+  ],
+  "blocks": [
+   "fig-start"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-04-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A letter takes 80 ms from the key to a screen of 60 Hz. Where does most of this time go?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Into the instructions of the editor"
+   },
+   {
+    "l": "B",
+    "t": "Into the keyboard and the beat of the screen"
+   },
+   {
+    "l": "C",
+    "t": "Into the wires of the chip"
+   },
+   {
+    "l": "D",
+    "t": "Into the disk"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Keyboard 30 ms, two and a half frames about 42 ms.",
+   "That leaves some 8 ms for all programs."
+  ],
+  "concept": "Mostly waiting, hardly working.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "A light editor needs only a few of the 80 ms."
+   }
+  ],
+  "blocks": [
+   "picture"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-04-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many **milliseconds** does one frame last on a screen of 200 Hz?",
+  "answer": 5,
+  "solution": [
+   "1000 / 200 = 5 ms."
+  ],
+  "concept": "1000 / f.",
+  "common_wrong": [
+   {
+    "answer": "200",
+    "why": "That is the number of frames in a second."
+   }
+  ],
+  "blocks": [
+   "fig-tick"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-04-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Keyboard 15 ms, interrupt 1 ms, program 4 ms, screen 250 Hz. The letter waits half a frame, one frame is needed to draw it and one to show it. How many **milliseconds** from key to screen?",
+  "answer": 30,
+  "solution": [
+   "One frame: 1000 / 250 = 4 ms. Two and a half: 10 ms.",
+   "15 + 1 + 4 + 10 = 30 ms."
+  ],
+  "concept": "Fixed parts plus 2.5 frames.",
+  "common_wrong": [
+   {
+    "answer": "24",
+    "why": "That forgets the drawing and half the wait."
+   }
+  ],
+  "blocks": [
+   "ex-way"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-04-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A screen has 100 Hz and its beats fall at 0, 10, 20, 30 ms and so on. A letter is ready at 21 ms. It is drawn in the first frame that begins afterwards and shown in the one after that. At how many **ms** has the whole new picture been shown?",
+  "answer": 50,
+  "solution": [
+   "The next beat is at 30 ms.",
+   "Drawn from 30 to 40 ms, shown from 40 to 50 ms."
+  ],
+  "concept": "Round up to the next beat, then two frames.",
+  "common_wrong": [
+   {
+    "answer": "41",
+    "why": "It cannot start at 21 ms, only at a beat."
+   }
+  ],
+  "blocks": [
+   "fig-tick"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-04-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Keyboard 60 ms, interrupt 1 ms, program 5 ms, 60 Hz. Which **one** change makes the letter come soonest?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A processor that is twice as fast"
+   },
+   {
+    "l": "B",
+    "t": "A screen of 120 Hz"
+   },
+   {
+    "l": "C",
+    "t": "A keyboard with 15 ms"
+   },
+   {
+    "l": "D",
+    "t": "A disk that is twice as fast"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Processor: saves 3 ms.",
+   "Screen: 2.5 frames of 16.7 become 8.3 ms, that saves about 21 ms.",
+   "Keyboard: saves 45 ms."
+  ],
+  "concept": "Change the longest part.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Often the right answer, but not with such a slow keyboard."
+   }
+  ],
+  "blocks": [
+   "ex-cpu"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-05-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "From the phone to the largest supercomputer the number of cores grows about two million times. What stays nearly the same?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The power"
+   },
+   {
+    "l": "B",
+    "t": "The memory for each core"
+   },
+   {
+    "l": "C",
+    "t": "The price"
+   },
+   {
+    "l": "D",
+    "t": "The number of chips"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The phone has about 1.3 GB for each core, the supercomputer about 1 GB.",
+   "A core without its share of memory would have nothing to work on."
+  ],
+  "concept": "Cores and memory grow together.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "It grows from half a watt to millions of watts."
+   }
+  ],
+  "blocks": [
+   "picture"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-05-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A watch has a battery of 1.2 Wh and must last 24 hours. How many **milliwatts** may it use on average?",
+  "answer": 50,
+  "solution": [
+   "1.2 / 24 = 0.05 W.",
+   "That is 50 mW."
+  ],
+  "concept": "Power is energy over time.",
+  "common_wrong": [
+   {
+    "answer": "0.05",
+    "why": "That is in watts."
+   }
+  ],
+  "blocks": [
+   "ex-battery"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-05-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Light needs 5 ns for each metre of glass fibre. Two computers are 40 m apart. A question goes there and the answer comes back. How many clock cycles does a core at 2 GHz wait, at least?",
+  "answer": 800,
+  "solution": [
+   "There and back: 80 m × 5 ns = 400 ns.",
+   "At 2 GHz a cycle lasts 0.5 ns: 400 / 0.5 = 800."
+  ],
+  "concept": "Distance is time, and time is cycles.",
+  "common_wrong": [
+   {
+    "answer": "400",
+    "why": "Either the way back is missing, or nanoseconds were taken for cycles."
+   }
+  ],
+  "blocks": [
+   "fig-reach"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-05-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A job has 400 s of work. On n computers it takes 400/n + n seconds, because all of them must talk. With how many computers is it finished soonest?",
+  "answer": 20,
+  "solution": [
+   "n = 10: 40 + 10 = 50 s. n = 20: 20 + 20 = 40 s. n = 40: 10 + 40 = 50 s.",
+   "The least is where both parts are equal: 400/n = n, so n = 20."
+  ],
+  "concept": "More computers help only until talking costs as much as working.",
+  "common_wrong": [
+   {
+    "answer": "400",
+    "why": "Then each works for 1 s and talks for 400."
+   }
+  ],
+  "blocks": [
+   "ex-share"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-18-05-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A server needs a screen to work"
+   },
+   {
+    "l": "B",
+    "t": "A watch and a supercomputer both fetch, decode and execute instructions"
+   },
+   {
+    "l": "C",
+    "t": "In a phone the battery takes more room than the computer"
+   },
+   {
+    "l": "D",
+    "t": "Longer cables make no difference if the processors are fast enough"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "A is false: it answers over the network.",
+   "B: the plan is the same in all five.",
+   "C: the computer is only the narrow strip.",
+   "D is false: the faster the processor, the more cycles it waits for the same way."
+  ],
+  "concept": "One plan, different limits.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "Light does not get faster with the processor."
+   }
+  ],
+  "blocks": [
+   "why"
+  ],
+  "source": "nexora"
+ }
 ]
