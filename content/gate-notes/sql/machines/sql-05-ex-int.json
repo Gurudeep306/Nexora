@@ -10,12 +10,12 @@
       "sum divided by count"
     ],
     "asks": {
-      "r": "SELECT x FROM t ORDER BY x",
+      "t": "SELECT x FROM t ORDER BY x",
       "a": "SELECT round(avg(x), 2) AS answer\nFROM t",
       "b": "SELECT sum(x) / count(x) AS answer\nFROM t"
     },
     "first": [
-      "r"
+      "t"
     ],
     "lit": [
       [

@@ -240,9 +240,9 @@ const queryProblems = (d: Query) => {
 }
 /** A clause and its choices, for the buttons and for the gaps of a task. */
 const clauses = (d: Query) => [
-  { key: 'where', label: 'WHERE', of: d.where?.map((w) => (w ? condition(w) : 'none')) },
+  { key: 'where', label: 'WHERE', of: d.where?.map((w) => (w ? condition(w) : 'no WHERE')) },
   { key: 'key', label: 'GROUP BY', of: d.keys },
-  { key: 'having', label: 'HAVING', of: d.having?.map((w) => (w ? condition(w) : 'none')) },
+  { key: 'having', label: 'HAVING', of: d.having?.map((w) => (w ? condition(w) : 'no HAVING')) },
 ].flatMap((c, i) => (c.of && c.of.length > 1 ? [{ key: c.key, label: c.label, of: c.of, open: d.open?.[i] ?? 0 }] : []))
 
 /* -------------------------------------------------------- fan: a fan trap */
@@ -365,7 +365,7 @@ export const views: Views = {
         before = p.length
         const what = names.map((c) => show(row[colOf(r, c)])).join(', ')
         const why = !fresh ? 'The pile is there already. Its counters go on; no new row of the answer is made.' : what.includes('NULL') ? 'NULL is equal to nothing, but for GROUP BY all NULLs belong together. They get a pile of their own.' : 'No pile has this value yet, so a new one is opened. This is one more row in the answer.'
-        f.step(clip(`${show(row[1])}: ${fresh ? 'a new pile' : 'to the pile'} ${what}`), why, [q, rel([source(k), piles(k + 1, mine, fresh)], [{ a: `s:${k}`, b: `p:${mine}`, tone: 'now' }])], { result: count(p.length, 'pile') })
+        f.step(clip(`${show(row[0])}: ${fresh ? 'a new pile' : 'to the pile'} ${what}`), why, [q, rel([source(k), piles(k + 1, mine, fresh)], [{ a: `s:${k}`, b: `p:${mine}`, tone: 'now' }])], { result: count(p.length, 'pile') })
       })
       f.step('Each pile is one row of the answer', `${count(r.rows.length, 'row')} went in, ${count(before, 'different value')} came by, ${count(before, 'row')} come${before === 1 ? 's' : ''} out. The single rows can no longer be seen.`, [q, rel([source(r.rows.length), { ...piles(r.rows.length), tone: 'now' }])], { result: count(before, 'row') })
       return f.done()

@@ -2,7 +2,7 @@
   "kind": "sql",
   "view": "groups/query",
   "title": "Thirteen bookings, and a query you can change",
-  "hint": "Task: find the choice that gives exactly two rows.",
+  "hint": "Task: find a choice that gives exactly two rows. There are two of them.",
   "wide": true,
   "data": {
     "db": "railway",

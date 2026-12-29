@@ -197,5 +197,242 @@
    "fig-nulls"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-02-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`train(train_no, name, from_code, departs)` has the key `train_no`. Which query does PostgreSQL **refuse**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`SELECT from_code, count(*) FROM train GROUP BY from_code`"
+   },
+   {
+    "l": "B",
+    "t": "`SELECT count(*) FROM train GROUP BY from_code`"
+   },
+   {
+    "l": "C",
+    "t": "`SELECT from_code, name, count(*) FROM train GROUP BY from_code`"
+   },
+   {
+    "l": "D",
+    "t": "`SELECT from_code, min(departs) FROM train GROUP BY from_code`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Several trains leave one station, so a group has several names and only one place for them.",
+   "In (B) the key is not shown. That is allowed: only the other direction is a rule."
+  ],
+  "concept": "A selected column must be in the key or inside an aggregate.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The key need not be selected. The answer is then hard to read, but it is legal."
+   }
+  ],
+  "blocks": [
+   "sql-refused",
+   "fig-bench"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-02-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(k, v)` holds (a, 5), (b, 2), (a, 1), (c, 7), (b, 4), (d, 6), (d, 1). How many rows of this answer have the sum 6?\n\n```sql\nSELECT k, sum(v)\nFROM t\nWHERE v > 1\nGROUP BY k\n```",
+  "answer": 2,
+  "solution": [
+   "`WHERE` removes (a, 1) and (d, 1) first.",
+   "The sums are a: 5, b: 6, c: 7, d: 6. Two of them are 6."
+  ],
+  "concept": "WHERE runs before the sums are made.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "Without the `WHERE` you get a: 6, b: 6, c: 7, d: 7, or you missed that d loses its 1."
+   }
+  ],
+  "blocks": [
+   "fig-bench",
+   "ex-income"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`emp(id, name)` holds (1, Ana), (2, Bo), (3, Ana), (4, Cy). `sale(id, amt)` holds (1, 10), (3, 20), (3, 30), (2, 5). How many rows come out?\n\n```sql\nSELECT e.name, sum(s.amt)\nFROM emp e, sale s\nWHERE e.id = s.id\nGROUP BY e.name\n```",
+  "answer": 2,
+  "solution": [
+   "The bridge is there. The sales belong to 1, 3, 3 and 2.",
+   "Their names are Ana, Ana, Ana and Bo. Two different names."
+  ],
+  "concept": "The group sees the name, not the person.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "You counted people with a sale: 1, 2 and 3. But 1 and 3 have the same name, and the name is the key."
+   },
+   {
+    "answer": 4,
+    "why": "You counted the joined rows, or all people. Cy has no sale."
+   }
+  ],
+  "blocks": [
+   "fig-names",
+   "trick-rows"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-02-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`emp(id, name)` holds (1, Ana), (2, Bo), (3, Ana), (4, Cy). `sale(id, amt)` holds (1, 10), (3, 20), (3, 30), (2, 5). How many rows come out now?\n\n```sql\nSELECT e.name, sum(s.amt)\nFROM emp e, sale s\nWHERE s.amt > 15\nGROUP BY e.name\n```",
+  "answer": 3,
+  "solution": [
+   "No condition ties the tables. Each of the 4 people meets the sales of 20 and 30.",
+   "All names are there: Ana, Bo, Cy. Three different keys."
+  ],
+  "concept": "Without a bridge every key of the first table comes out.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "That is the answer with `e.id = s.id`: only Ana has such sales. The query does not say it."
+   },
+   {
+    "answer": 4,
+    "why": "Four people, but Ana stands there twice."
+   }
+  ],
+  "blocks": [
+   "ex-comma",
+   "trick-rows"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-02-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Table `t(a, b)` has 12 rows and no `NULL`. Column `a` has 3 different values, column `b` has 5. Which of these can be the number of rows of `SELECT a, b, count(*) FROM t GROUP BY a, b`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "3"
+   },
+   {
+    "l": "B",
+    "t": "5"
+   },
+   {
+    "l": "C",
+    "t": "12"
+   },
+   {
+    "l": "D",
+    "t": "15"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "Each of the 5 values of `b` is in at least one group, so there are 5 or more.",
+   "A group needs a row, so there are at most 12, although 15 pairs exist."
+  ],
+  "concept": "Between the larger column and the smaller of product and rows.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "15 is the number of possible pairs. A pair that no row has gets no group, and there are only 12 rows."
+   },
+   {
+    "answer": "A",
+    "why": "With 3 groups only 3 values of `b` could be seen, but there are 5."
+   }
+  ],
+  "blocks": [
+   "ex-bounds",
+   "fig-pairs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-02-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`t(a, b)` holds (1, x), (1, y), (2, x), (1, x), (2, NULL), (2, NULL). How many rows does `SELECT a, b, count(*) FROM t GROUP BY a, b` give?",
+  "answer": 4,
+  "solution": [
+   "The keys are (1, x), (1, y), (2, x) and (2, NULL).",
+   "(1, x) and (2, NULL) both stand there twice."
+  ],
+  "concept": "Two NULLs in the same column agree for GROUP BY.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "You gave each `NULL` a group of its own. For `GROUP BY` they belong together."
+   },
+   {
+    "answer": 3,
+    "why": "You left the `NULL` rows out. They are rows, and they get a group."
+   }
+  ],
+  "blocks": [
+   "trick-null-key",
+   "ex-two-nulls"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-02-q07",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Column `x` of `t` holds 5, NULL, 5, NULL, 8. What does `SELECT x, count(*), count(x) FROM t GROUP BY x` print for the `NULL`s?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Nothing"
+   },
+   {
+    "l": "B",
+    "t": "One row: NULL, 2, 0"
+   },
+   {
+    "l": "C",
+    "t": "One row: NULL, 2, 2"
+   },
+   {
+    "l": "D",
+    "t": "Two rows: NULL, 1, 0"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The two `NULL`s form one group with 2 rows.",
+   "`count(x)` counts known values, and there is none in this group."
+  ],
+  "concept": "One group; count(*) sees rows, count(x) sees values.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "`NULL = NULL` is not true, but `GROUP BY` does not use `=`. It puts them together."
+   },
+   {
+    "answer": "C",
+    "why": "`count(x)` passes over `NULL`, here too."
+   }
+  ],
+  "blocks": [
+   "fig-no-seat"
+  ],
+  "source": "nexora"
  }
 ]
