@@ -9591,7 +9591,7 @@
         "number": 2,
         "matchesKey": true
       },
-      "shortcut": "Scan for F rows with marks strictly above 65: 70 and 80 → 2.",
+      "shortcut": "Start with the test that is quickest to see. Three rows have F: marks 70, 80 and 65. Then look at the limit: 65 is **not** more than 65, so this row goes. 2 rows stay. The name Aliya comes twice, and both rows count.\n\n- **Works when:** the tests are joined with `AND`. Each one only has to look at the rows that are left.\n- **Fails when:** they are joined with `OR`. A row that fails the first test may pass the second.",
       "pitfalls": [
         "Reading $>$ as $\\ge$ and including Swati (65): gives 3.",
         "Treating the two \"Aliya\" rows as duplicates: SELECT * returns both (and they differ in rollNum and marks)."

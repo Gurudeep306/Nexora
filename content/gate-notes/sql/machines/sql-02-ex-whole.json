@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "LIKE wants the whole text",
+  "hint": "Two passengers are called Ravi Kumar.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "LIKE 'Ravi'",
+      "LIKE 'Ravi%'"
+    ],
+    "asks": {
+      "a": "SELECT pid, name\nFROM passenger\nWHERE name LIKE 'Ravi'\nORDER BY pid",
+      "b": "SELECT pid, name\nFROM passenger\nWHERE name LIKE 'Ravi%'\nORDER BY pid"
+    },
+    "lit": [
+      [
+        "WHERE name LIKE 'Ravi'"
+      ],
+      [
+        "WHERE name LIKE 'Ravi%'"
+      ]
+    ],
+    "say": [
+      "Without % or _ this is the same as =. No name is only “Ravi”.",
+      "% covers the rest: a blank and Kumar.",
+      "Say what may stand before and after, or nothing may."
+    ]
+  }
+}

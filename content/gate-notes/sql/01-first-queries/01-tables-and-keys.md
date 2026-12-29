@@ -56,7 +56,7 @@ Do it once by hand for the slip *“Omar, first year, mechanical”*:
 1. Name: `Omar`.
 2. Year: the question wants a number, so `1`, not “first”.
 3. Department: the list of departments calls it `ME`.
-4. He needs a roll number that nobody has. The office gives him `4`.
+4. The new student needs a roll number that nobody has. The office gives `4`.
 
 The finished row is `4, Omar, ME, 1`. And this is your first query. It means: show all columns (`*`) of the table `student`.
 

@@ -1,0 +1,27 @@
+{
+  "kind": "sql",
+  "view": "rows/like",
+  "title": "The pattern, piece by piece",
+  "hint": "Type a pattern of your own. A · stands for a blank.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "column": "name",
+    "look": "Zoya Sheikh",
+    "tries": [
+      "_o%",
+      "%ra%",
+      "R%",
+      "%an",
+      "A%a"
+    ],
+    "asks": {
+      "names": "SELECT DISTINCT name FROM passenger ORDER BY name",
+      "0": "SELECT DISTINCT name FROM passenger WHERE name LIKE '_o%' ORDER BY name",
+      "1": "SELECT DISTINCT name FROM passenger WHERE name LIKE '%ra%' ORDER BY name",
+      "2": "SELECT DISTINCT name FROM passenger WHERE name LIKE 'R%' ORDER BY name",
+      "3": "SELECT DISTINCT name FROM passenger WHERE name LIKE '%an' ORDER BY name",
+      "4": "SELECT DISTINCT name FROM passenger WHERE name LIKE 'A%a' ORDER BY name"
+    }
+  }
+}

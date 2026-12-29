@@ -19,7 +19,7 @@ updated: "2026-12-28"
 A new phone company gives everybody a new number, except the owner of 90000 11003. The office prints the list “all others”: `phone <> '90000 11003'`.
 **Eight passengers, one exception, and only six names on the list.** One person has vanished without any error.
 
-It is Imran. His phone number is not known. Today you learn what a database answers when it cannot know.
+It is Imran, whose phone number is not known. Today you learn what a database answers when it cannot know.
 
 Scope: **GATE 2027**. This small word is behind many past questions and even more bugs.
 
@@ -44,8 +44,8 @@ Scope: **GATE 2027**. This small word is behind many past questions and even mor
 
 Somebody asks you: “Is Imran’s number different from 90000 11003?”
 
-1. If his number is 90000 11008, the answer is yes.
-2. If his number is 90000 11003, the answer is no.
+1. If the number is 90000 11008, the answer is yes.
+2. If the number is 90000 11003, the answer is no.
 3. You do not know the number. So the honest answer is: **I do not know.**
 
 `WHERE` lets only those rows through for which the answer is a clear yes. “I do not know” is not a yes.
@@ -192,7 +192,7 @@ Write true as 1, unknown as ½, false as 0. `AND` takes the smaller number, `OR`
 - **Example:** (½ `AND` 0) `OR` 1 = 0 `OR` 1 = 1, so true.
 :::
 
-::::example{#ex-not view="row" level="easy" title="Does NOT save him?" adds="NOT in front of an unknown" depth="quick"}
+::::example{#ex-not view="row" level="easy" title="Does NOT bring Imran back?" adds="NOT in front of an unknown" depth="quick"}
 Is Imran in the answer of `WHERE NOT (phone = '90000 11003')`?
 
 :::step{why="Inside the brackets: unknown."}

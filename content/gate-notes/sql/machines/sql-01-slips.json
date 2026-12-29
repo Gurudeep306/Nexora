@@ -36,7 +36,7 @@
       },
       {
         "title": "Each slip becomes one row",
-        "text": "Asha’s answers go into one line, each under its question. The order in which she wrote them does not matter any more.",
+        "text": "Asha’s answers go into one line, each under its question. The order in which they were written does not matter any more.",
         "show": [
           {
             "of": "slip",
