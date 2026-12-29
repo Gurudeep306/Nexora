@@ -1,6 +1,7 @@
-/* Number wheels of brass: the digit in the window is the one that counts. */
+/* Number wheels of brass. The pictures of .cw-row stand in where there is no 3D; the digit in the window is the one that counts. */
 .cw { container-type: inline-size; color: var(--text); font-family: var(--font-ui); }
 .cw-row { position: relative; aspect-ratio: 1560 / 600; max-width: 860px; margin: 0 auto 30px; border-radius: var(--r-md); background: #2b2016 center / 100% 100%; }
+.cw .wk { aspect-ratio: 1.9; }
 .cw-wheel { position: absolute; top: 50%; width: 28.205%; padding: 0; border: 0; background: transparent; color: var(--text-2); font: 400 var(--t-sm) / 1.4 var(--font-ui); transform: translate(-50%, -50%); cursor: pointer; }
 .cw-wheel:nth-child(1) { left: 19.23%; }
 .cw-wheel:nth-child(2) { left: 50%; }
@@ -14,4 +15,4 @@
 .cw-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: var(--r-sm); background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--edge); color: var(--text); font: 500 var(--t-sm) var(--font-ui); cursor: pointer; }
 .cw button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 @media (pointer: coarse) { .cw-btn { min-height: 44px; } }
-@container (max-width: 420px) { .cw .cw-says { min-height: 6em; } }
+@container (max-width: 520px) { .cw .wk { aspect-ratio: 1.12; } .cw .cw-says { min-height: 6em; } }

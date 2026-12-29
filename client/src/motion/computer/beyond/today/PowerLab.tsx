@@ -1,9 +1,13 @@
 /* From the power button to the desktop, and what happens when one link is missing (docs/gate/coa/BEYOND.md, 18-03). The rule is `boot` in ../rules/today.ts. */
-import { useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { usePrefersReduced } from '../../../MotionStage.tsx'
 import { Pick, PlayBar } from '../kit/Controls.tsx'
 import { OnChip } from '../kit/OnChip.tsx'
 import { useSteps } from '../kit/useSteps.ts'
 import { boot, FAULTS, type Fault, type Shows, type Stage } from '../rules/today.ts'
+import { paintBoot } from '../../live/pages.ts'
+import { LiveWorks } from '../../live/works/LiveWorks.tsx'
+import { Notebook, POWER } from '../../live/works/Notebook.ts'
 import { Laptop } from './Laptop.tsx'
 
 const PAGES: Record<Shows, ReactNode> = {
@@ -28,13 +32,25 @@ export default function PowerLab() {
   const now = steps.at ? run[steps.at - 1] : null
   const scene = now?.stage.scene ?? 'board'
   const shows: Shows = !now ? 'dark' : now.broken ? now.stage.breaks!.shows : now.stage.shows
+  const [works, setWorks] = useState<Notebook | null>(null)
+  useEffect(() => { works?.show(shows === 'desktop' || shows === 'dark' ? shows : (g) => paintBoot(g, shows)) }, [works, shows])
+  const reduced = usePrefersReduced()
+  // Where nothing plays by itself, the first stage is shown at once.
+  const start = () => { if (reduced) steps.go(1); else steps.restart() }
+  const off = !steps.at && !steps.playing
+  useEffect(() => { works?.press(steps.at === 1 ? POWER : null) }, [works, steps.at])
   return (
     <section className="lx" ref={root} aria-label="What happens after the power button">
       <div className="lx-asks"><Pick label="Missing" value={fault} onPick={(v) => { setFault(v); steps.restart() }} options={(Object.keys(FAULTS) as Fault[]).map((k) => [k, FAULTS[k]] as const)} /></div>
       <div className="td-two">
         <OnChip scene={scene} {...NAMES[scene]} lit={now && !now.broken ? now.stage.lit : []} warm={now?.broken ? now.stage.lit : []}
           alt={{ board: 'The main board of a laptop with its processor, firmware chip, storage and voltage converters.', package: 'The processor with two memory chips beside it.', whole: 'The floor of the processor chip with its cores, caches and GPU.' }[scene]} />
-        <Laptop alt="An open laptop.">{PAGES[shows]}</Laptop>
+        <LiveWorks<Notebook>
+          file="live/laptop" alt="An open laptop. The key in its upper right corner switches it on." at={[0, 4, -1.6]} eye={[-3.3, 16.4, 22.6]}
+          make={(world, file, small) => new Notebook(world, file, small, POWER)} onReady={setWorks} onTap={start}
+          words={off ? [{ key: POWER, text: 'Switch on', tap: { label: 'Switch the laptop on', run: start } }] : []}
+          flat={<Laptop alt="An open laptop.">{PAGES[shows]}</Laptop>}
+        />
       </div>
       <PlayBar steps={steps} last={run.length} unit="Stage" />
       <p className="lx-says" aria-live={steps.playing ? 'off' : 'polite'}>

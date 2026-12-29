@@ -22,6 +22,7 @@ python3 -m venv /tmp/bl && /tmp/bl/bin/pip install bpy pillow       # Blender as
 | `live.py` | The nine stops from laptop to transistor as real-time 3D models for the browser (docs/ui/live-3d.md); needs `scipy` too |
 | `things.py` | Relay, graphics card, memory tower, phone, server and the others, cut into their parts, as real-time 3D models (`public/coa/parts/`) |
 | `chips.py` | The plates of silicon, the case with four drives and the board with two processors for the labs that show work on a chip, as real-time 3D models (`public/coa/parts/`) |
+| `works.py` | The number wheels with the works that carry, and the plane of magnetic rings, as real-time 3D models (`public/coa/parts/`) |
 | `bench.py` | A drawing of a figure as a circuit board, straight from above (made for all figures by `../boards.mjs`) |
 
 A new group of parts gets its own `models_<group>.py` and uses `kit.py` as it is.
