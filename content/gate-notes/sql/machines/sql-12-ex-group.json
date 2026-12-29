@@ -1,0 +1,34 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "A count for each status",
+ "data": {
+  "db": "busy",
+  "asks": {
+   "r0": "SELECT * FROM look($q$SELECT status, count(*)\nFROM booking\nGROUP BY status$q$)"
+  },
+  "start": "GROUP BY has two ways: a hash table with one entry for each group, or sorted rows.",
+  "show": "rows",
+  "plans": [
+   {
+    "name": "GROUP BY status",
+    "ask": "r0",
+    "sql": "SELECT status, count(*)\nFROM booking\nGROUP BY status",
+    "end": [
+     "24,000 rows went in, 3 came out",
+     "A Hash Aggregate needs memory for the groups, not for the rows. Three groups are nothing."
+    ],
+    "say": {
+     "p0": [
+      "Seq Scan on booking",
+      "No filter. Every row goes up."
+     ],
+     "p": [
+      "Hash Aggregate",
+      "Each row adds one to the entry of its status."
+     ]
+    }
+   }
+  ]
+ }
+}

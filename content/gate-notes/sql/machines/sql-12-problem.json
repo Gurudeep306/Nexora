@@ -1,0 +1,58 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "My journeys, in January and in December",
+ "hint": "Compare the pages.",
+ "wide": true,
+ "data": {
+  "db": "busy",
+  "setup": "CREATE SCHEMA january;\nCREATE TABLE january.booking AS SELECT * FROM booking WHERE pnr <= 1500;",
+  "asks": {
+   "r0": "SELECT * FROM look($q$SELECT day, train_no\nFROM january.booking\nWHERE pid = 3001\nORDER BY day$q$)",
+   "r1": "SELECT * FROM look($q$SELECT day, train_no\nFROM booking\nWHERE pid = 3001\nORDER BY day$q$)"
+  },
+  "start": "The same SQL on the same tables. Only the number of bookings has grown.",
+  "show": "pages",
+  "plans": [
+   {
+    "name": "January",
+    "ask": "r0",
+    "sql": "SELECT day, train_no\nFROM booking\nWHERE pid = 3001\nORDER BY day",
+    "end": [
+     "Nobody notices",
+     "Every booking is read to find one passenger. With so few pages it does not matter."
+    ],
+    "say": {
+     "p": [
+      "Sort by day",
+      "It has hardly anything to do."
+     ],
+     "p0": [
+      "Seq Scan on booking",
+      "1500 bookings. All of them are read."
+     ]
+    }
+   },
+   {
+    "name": "December",
+    "ask": "r1",
+    "sql": "SELECT day, train_no\nFROM booking\nWHERE pid = 3001\nORDER BY day",
+    "end": [
+     "The reading has grown eleven times",
+     "The plan is the same. It was always bad, but now it can be seen. EXPLAIN shows which step it is."
+    ],
+    "say": {
+     "p": [
+      "Sort by day",
+      "Still hardly anything to do."
+     ],
+     "p0": [
+      "Seq Scan on booking",
+      "24,000 bookings now. All of them are read."
+     ]
+    }
+   }
+  ],
+  "label": "The month"
+ }
+}

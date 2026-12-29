@@ -1,0 +1,59 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "LIMIT stops the scan early",
+ "data": {
+  "db": "busy",
+  "asks": {
+   "r0": "SELECT * FROM look($q$SELECT * FROM booking\nWHERE status = 'WL'\nLIMIT 5$q$)",
+   "r1": "SELECT * FROM look($q$SELECT * FROM booking\nWHERE status = 'WL'\nORDER BY amount DESC\nLIMIT 5$q$)"
+  },
+  "start": "The same LIMIT 5, once with ORDER BY and once without.",
+  "show": "pages",
+  "plans": [
+   {
+    "name": "without ORDER BY",
+    "ask": "r0",
+    "sql": "SELECT * FROM booking\nWHERE status = 'WL'\nLIMIT 5",
+    "end": [
+     "The scan was stopped",
+     "A Limit pulls rows one by one. After the fifth it asks for no more, and the rest of the table is never read."
+    ],
+    "say": {
+     "p0": [
+      "Seq Scan on booking",
+      "It had to look at 250 rows to find five on the waiting list. Then it was told to stop."
+     ],
+     "p": [
+      "Limit",
+      "Five rows. Enough."
+     ]
+    }
+   },
+   {
+    "name": "with ORDER BY",
+    "ask": "r1",
+    "sql": "SELECT * FROM booking\nWHERE status = 'WL'\nORDER BY amount DESC\nLIMIT 5",
+    "end": [
+     "Sort needs all rows first",
+     "The dearest could be the very last row. So the scan must go to the end, whatever the LIMIT says."
+    ],
+    "say": {
+     "p00": [
+      "Seq Scan on booking",
+      "The whole table: 480 rows are on the waiting list."
+     ],
+     "p0": [
+      "Sort by amount",
+      "It cannot give the first row before it has seen the last."
+     ],
+     "p": [
+      "Limit",
+      "Five of 480."
+     ]
+    }
+   }
+  ],
+  "label": "The query"
+ }
+}

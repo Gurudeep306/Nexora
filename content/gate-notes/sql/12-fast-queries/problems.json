@@ -1,0 +1,346 @@
+[
+ {
+  "id": "nx-sql-12-01-s01",
+  "title": "Read for nothing",
+  "level": "easy",
+  "db": "empty",
+  "tags": [
+   "Plan"
+  ],
+  "setup": "CREATE TABLE step (id text PRIMARY KEY, parent text, node text, guess integer, came integer, loops integer, ms integer, removed integer);\nINSERT INTO step VALUES\n  ('p',    NULL,  'Sort',                    2, 40,  1, 912, 0),\n  ('p0',   'p',   'Nested Loop',             2, 40,  1, 910, 0),\n  ('p00',  'p0',  'Index Scan on passenger', 2, 40,  1,  10, 0),\n  ('p01',  'p0',  'Aggregate',               1,  1, 40,  22, 0),\n  ('p010', 'p01', 'Seq Scan on booking',     6,  6, 40,  20, 23994);",
+  "ask": "A plan is stored in `step`, one row for each step. `parent` is the step above. `guess`, `came`, `removed` and `ms` are for **one round**, `ms` contains the steps below. Show `id`, `node` and `removed` of the steps that threw away at least ten times as many rows as they gave (`came`). Most removed first.",
+  "hints": [
+   "Compare the two columns of the same row: `removed >= 10 * came`.",
+   "A step that removed nothing must not appear, even if `came` is 0."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT id, node, removed\nFROM step\nWHERE removed >= 10 * came\n  AND removed > 0\nORDER BY removed DESC;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT id, node, removed FROM step WHERE removed > 0 ORDER BY removed DESC",
+    "why": "Each filter throws something away. The question is how much more than it keeps."
+   },
+   {
+    "sql": "SELECT id, node, removed FROM step WHERE removed >= 10 * came ORDER BY removed DESC",
+    "why": "A step with 0 rows and nothing removed also passes: 0 >= 0."
+   },
+   {
+    "sql": "SELECT id, node, removed FROM step WHERE came > 0 AND removed >= 10 * came ORDER BY removed DESC",
+    "why": "A step that read a lot and kept nothing is the worst of all. It must appear."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a small filter",
+    "sql": "UPDATE step SET removed = 50 WHERE id = 'p00';"
+   },
+   {
+    "name": "no row at all",
+    "sql": "UPDATE step SET came = 0, removed = 24000 WHERE id = 'p010'; UPDATE step SET came = 0 WHERE id = 'p01';"
+   }
+  ],
+  "ordered": true
+ },
+ {
+  "id": "nx-sql-12-01-s02",
+  "title": "Which tables are big?",
+  "level": "easy",
+  "db": "busy",
+  "tags": [
+   "pg_class"
+  ],
+  "setup": "ANALYZE;",
+  "ask": "Before you look at plans, find the big tables. PostgreSQL lists everything that has pages in `pg_class`. Show `relname` and `relpages` of all **tables** in the schema `public` with more than 10 pages, the biggest first.",
+  "hints": [
+   "Indexes stand in `pg_class` too. For a table `relkind` is `'r'`.",
+   "The schema: `relnamespace = 'public'::regnamespace`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT relname, relpages\nFROM pg_class\nWHERE relkind = 'r'\n  AND relnamespace = 'public'::regnamespace\n  AND relpages > 10\nORDER BY relpages DESC;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT relname, relpages FROM pg_class WHERE relnamespace = 'public'::regnamespace AND relpages > 10 ORDER BY relpages DESC",
+    "why": "`booking_pkey` is an index, not a table."
+   },
+   {
+    "sql": "SELECT relname, relpages FROM pg_class WHERE relkind = 'r' AND relpages > 10 ORDER BY relpages DESC",
+    "why": "PostgreSQL’s own tables, such as `pg_proc`, are in the list. Look only at `public`."
+   },
+   {
+    "sql": "SELECT relname, relpages FROM pg_class WHERE relkind = 'r' AND relnamespace = 'public'::regnamespace ORDER BY relpages DESC",
+    "why": "`train` has one page. More than 10 were asked for."
+   }
+  ],
+  "cases": [
+   {
+    "name": "without the bookings",
+    "sql": "DROP TABLE booking;"
+   }
+  ],
+  "ordered": true
+ },
+ {
+  "id": "nx-sql-12-01-s03",
+  "title": "Be the planner",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "CASE"
+  ],
+  "setup": "CREATE TABLE wish (id integer PRIMARY KEY, few integer, many integer, has_index boolean);\nINSERT INTO wish VALUES (1, 5, 4000, true), (2, 24000, 4000, true), (3, 100, 1000, false), (4, 1, 900, false), (5, 500, 1000, true);",
+  "ask": "`wish (id, few, many, has_index)` holds joins: `few` rows on the outside, `many` inside, and whether an index leads to the inside. A nested loop with an index costs `3 * few`. A hash join costs `few + many`. Without an index the loop costs `few * many`. Show `id`, `way` (`'loop'` or `'hash'`) and the smaller `cost`, by `id`. If both cost the same, take `'loop'`.",
+  "hints": [
+   "First work out both costs, in a subquery or a CTE.",
+   "`least(a, b)` gives the smaller one."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH c AS (\n  SELECT id,\n         CASE WHEN has_index THEN 3 * few\n              ELSE few * many END AS loop,\n         few + many AS hash\n  FROM wish\n)\nSELECT id,\n       CASE WHEN loop <= hash THEN 'loop' ELSE 'hash' END AS way,\n       least(loop, hash) AS cost\nFROM c\nORDER BY id;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT id, CASE WHEN has_index THEN 'loop' ELSE 'hash' END AS way, CASE WHEN has_index THEN 3 * few ELSE few + many END AS cost FROM wish ORDER BY id",
+    "why": "An index alone does not decide. With 24,000 rows outside, the many searches cost more than a hash table."
+   },
+   {
+    "sql": "SELECT id, CASE WHEN 3 * few <= few + many THEN 'loop' ELSE 'hash' END AS way, least(3 * few, few + many) AS cost FROM wish ORDER BY id",
+    "why": "Where there is no index, the loop goes through all rows: `few * many`."
+   },
+   {
+    "sql": "WITH c AS (SELECT id, CASE WHEN has_index THEN 3 * few ELSE few * many END AS loop, few + many AS hash FROM wish) SELECT id, CASE WHEN loop < hash THEN 'loop' ELSE 'hash' END AS way, least(loop, hash) AS cost FROM c ORDER BY id",
+    "why": "If both cost the same, the loop was asked for."
+   }
+  ],
+  "cases": [
+   {
+    "name": "other wishes",
+    "sql": "DELETE FROM wish; INSERT INTO wish VALUES (1, 1, 50, false), (2, 2, 2, false), (3, 2, 3, false), (4, 1000, 100, true);"
+   }
+  ],
+  "ordered": true
+ },
+ {
+  "id": "nx-sql-12-01-s04",
+  "title": "How many rows will the join give?",
+  "level": "hard",
+  "db": "empty",
+  "tags": [
+   "Join",
+   "GROUP BY"
+  ],
+  "setup": "CREATE TABLE a (k integer);\nCREATE TABLE b (k integer);\nINSERT INTO a VALUES (1), (1), (2), (3), (NULL);\nINSERT INTO b VALUES (1), (1), (1), (2), (4), (NULL);",
+  "ask": "Tables `a(k)` and `b(k)` hold the same key several times. Work out how many rows `a JOIN b USING (k)` gives, **without** joining row by row: count each key in both tables first, then multiply. One number, called `n`. If nothing fits, it is 0.",
+  "hints": [
+   "Key 1 stands twice in `a` and three times in `b`: 2 × 3 rows.",
+   "Group each table, join the groups, and add up the products.",
+   "`sum` over no rows is `NULL`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT coalesce(sum(x.n * y.n), 0) AS n\nFROM (SELECT k, count(*) AS n FROM a GROUP BY k) x\nJOIN (SELECT k, count(*) AS n FROM b GROUP BY k) y\n  USING (k);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT (SELECT count(*) FROM a) * (SELECT count(*) FROM b) AS n",
+    "why": "That is the cross join: each row with each row."
+   },
+   {
+    "sql": "SELECT count(*) AS n FROM (SELECT DISTINCT k FROM a) x JOIN (SELECT DISTINCT k FROM b) y USING (k)",
+    "why": "This counts the keys that fit. A key that stands 2 and 3 times gives 6 rows."
+   },
+   {
+    "sql": "SELECT sum(x.n * y.n) AS n FROM (SELECT k, count(*) AS n FROM a GROUP BY k) x JOIN (SELECT k, count(*) AS n FROM b GROUP BY k) y USING (k)",
+    "why": "If no key fits, this gives `NULL`, not 0."
+   }
+  ],
+  "cases": [
+   {
+    "name": "nothing fits",
+    "sql": "DELETE FROM b WHERE k < 4;"
+   },
+   {
+    "name": "more of the same",
+    "sql": "INSERT INTO a VALUES (4), (4); INSERT INTO b VALUES (4);"
+   }
+  ],
+  "uses": [
+   "group"
+  ]
+ },
+ {
+  "id": "nx-sql-12-01-s05",
+  "title": "Guess like PostgreSQL",
+  "level": "medium",
+  "db": "busy",
+  "tags": [
+   "Statistics"
+  ],
+  "ask": "If PostgreSQL only knew how many different values `status` has, it would expect the same number of bookings for each of them. Show `status`, this `expected` number (all rows divided by the number of different values, as `integer`) and the real number `came`. Most first.",
+  "hints": [
+   "Two numbers for the whole table: `count(*)` and `count(DISTINCT status)`.",
+   "They can come from a subquery without an outer column. It runs once."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT status,\n       (SELECT count(*) / count(DISTINCT status)\n        FROM booking)::integer AS expected,\n       count(*) AS came\nFROM booking\nGROUP BY status\nORDER BY came DESC;"
+   },
+   {
+    "sql": "WITH g AS (\n  SELECT status, count(*) AS came\n  FROM booking\n  GROUP BY status\n)\nSELECT status,\n       (sum(came) OVER () / count(*) OVER ())::integer AS expected,\n       came\nFROM g\nORDER BY came DESC;",
+    "name": "The table is read once",
+    "note": "The window works on the three groups only."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT status, (count(*) / count(DISTINCT status))::integer AS expected, count(*) AS came FROM booking GROUP BY status ORDER BY came DESC",
+    "why": "Inside `GROUP BY` both counts see only their own group. So `expected` is the same as `came`."
+   },
+   {
+    "sql": "SELECT status, (SELECT count(*) FROM booking)::integer AS expected, count(*) AS came FROM booking GROUP BY status ORDER BY came DESC",
+    "why": "Divide by the number of different values."
+   }
+  ],
+  "cases": [
+   {
+    "name": "only two values",
+    "sql": "DELETE FROM booking WHERE status = 'WL';"
+   }
+  ],
+  "ordered": true
+ },
+ {
+  "id": "nx-sql-12-01-s06",
+  "title": "Find the first wrong guess",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "Plan"
+  ],
+  "setup": "CREATE TABLE step (id text PRIMARY KEY, parent text, node text, guess integer, came integer, loops integer, ms integer, removed integer);\nINSERT INTO step VALUES\n  ('p',    NULL,  'Sort',                    2, 40,  1, 912, 0),\n  ('p0',   'p',   'Nested Loop',             2, 40,  1, 910, 0),\n  ('p00',  'p0',  'Index Scan on passenger', 2, 40,  1,  10, 0),\n  ('p01',  'p0',  'Aggregate',               1,  1, 40,  22, 0),\n  ('p010', 'p01', 'Seq Scan on booking',     6,  6, 40,  20, 23994);",
+  "ask": "A plan is stored in `step`, one row for each step. `parent` is the step above. `guess`, `came`, `removed` and `ms` are for **one round**, `ms` contains the steps below. Find the **deepest** step (the longest `id`) whose guess is off by ten times or more, too high or too low. Count a 0 as 1. Show `id`, `node`, `guess` and `came` of this one step. If two are equally deep, take the smaller `id`.",
+  "hints": [
+   "`greatest(guess, came)` against `least(guess, came)`.",
+   "`ORDER BY length(id) DESC, id LIMIT 1`"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT id, node, guess, came\nFROM step\nWHERE greatest(guess, came, 1)\n      >= 10 * greatest(least(guess, came), 1)\nORDER BY length(id) DESC, id\nLIMIT 1;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT id, node, guess, came FROM step WHERE greatest(guess, came, 1) >= 10 * greatest(least(guess, came), 1) ORDER BY id LIMIT 1",
+    "why": "This is the top step. Its guess is wrong because one below was wrong."
+   },
+   {
+    "sql": "SELECT id, node, guess, came FROM step WHERE came >= 10 * guess ORDER BY length(id) DESC, id LIMIT 1",
+    "why": "A guess can also be ten times too **high**."
+   },
+   {
+    "sql": "SELECT id, node, guess, came FROM step ORDER BY length(id) DESC, id LIMIT 1",
+    "why": "The deepest step need not be wrong."
+   }
+  ],
+  "cases": [
+   {
+    "name": "too high",
+    "sql": "UPDATE step SET guess = 600, came = 5 WHERE id = 'p010';"
+   },
+   {
+    "name": "nothing came",
+    "sql": "UPDATE step SET guess = 12, came = 0 WHERE id = 'p01';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-12-01-s07",
+  "title": "All rounds together",
+  "level": "easy",
+  "db": "empty",
+  "tags": [
+   "Plan"
+  ],
+  "setup": "CREATE TABLE step (id text PRIMARY KEY, parent text, node text, guess integer, came integer, loops integer, ms integer, removed integer);\nINSERT INTO step VALUES\n  ('p',    NULL,  'Sort',                    2, 40,  1, 912, 0),\n  ('p0',   'p',   'Nested Loop',             2, 40,  1, 910, 0),\n  ('p00',  'p0',  'Index Scan on passenger', 2, 40,  1,  10, 0),\n  ('p01',  'p0',  'Aggregate',               1,  1, 40,  22, 0),\n  ('p010', 'p01', 'Seq Scan on booking',     6,  6, 40,  20, 23994);",
+  "ask": "A plan is stored in `step`, one row for each step. `parent` is the step above. `guess`, `came`, `removed` and `ms` are for **one round**, `ms` contains the steps below. Show for each step `id`, `node`, `rows_in_all` and `ms_in_all`: the numbers for all its rounds. The step with the most milliseconds first, equal ones by `id`.",
+  "hints": [
+   "Multiply by `loops`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT id, node,\n       came * loops AS rows_in_all,\n       ms * loops AS ms_in_all\nFROM step\nORDER BY ms_in_all DESC, id;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT id, node, came AS rows_in_all, ms AS ms_in_all FROM step ORDER BY ms_in_all DESC, id",
+    "why": "These are the numbers of one round."
+   },
+   {
+    "sql": "SELECT id, node, came AS rows_in_all, ms * loops AS ms_in_all FROM step ORDER BY ms_in_all DESC, id",
+    "why": "The rows are for one round as well."
+   }
+  ],
+  "cases": [
+   {
+    "name": "more rounds",
+    "sql": "UPDATE step SET loops = 41 WHERE id IN ('p01', 'p010');"
+   },
+   {
+    "name": "two are equal",
+    "sql": "UPDATE step SET ms = 910 WHERE id = 'p';"
+   }
+  ],
+  "ordered": true
+ },
+ {
+  "id": "nx-sql-12-01-s08",
+  "title": "Who really needs the time?",
+  "level": "hard",
+  "db": "empty",
+  "tags": [
+   "Plan",
+   "LEFT JOIN"
+  ],
+  "setup": "CREATE TABLE step (id text PRIMARY KEY, parent text, node text, guess integer, came integer, loops integer, ms integer, removed integer);\nINSERT INTO step VALUES\n  ('p',    NULL,  'Sort',                    2, 40,  1, 912, 0),\n  ('p0',   'p',   'Nested Loop',             2, 40,  1, 910, 0),\n  ('p00',  'p0',  'Index Scan on passenger', 2, 40,  1,  10, 0),\n  ('p01',  'p0',  'Aggregate',               1,  1, 40,  22, 0),\n  ('p010', 'p01', 'Seq Scan on booking',     6,  6, 40,  20, 23994);",
+  "ask": "A plan is stored in `step`, one row for each step. `parent` is the step above. `guess`, `came`, `removed` and `ms` are for **one round**, `ms` contains the steps below. The time of a step holds that of the steps **directly** below it. Show `id`, `node` and `own_ms`: all rounds of the step, minus all rounds of its children. The biggest first, equal ones by `id`.",
+  "hints": [
+   "Join `step` with itself: the child’s `parent` is the `id` of the step.",
+   "A step without children must stay: `LEFT JOIN`, and `coalesce` for the missing sum.",
+   "A step with two children gives two rows, so `GROUP BY`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT s.id, s.node,\n       s.ms * s.loops\n         - coalesce(sum(c.ms * c.loops), 0) AS own_ms\nFROM step s\nLEFT JOIN step c ON c.parent = s.id\nGROUP BY s.id\nORDER BY own_ms DESC, s.id;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT s.id, s.node, s.ms * s.loops - sum(c.ms * c.loops) AS own_ms FROM step s JOIN step c ON c.parent = s.id GROUP BY s.id ORDER BY own_ms DESC, s.id",
+    "why": "The steps without children are gone, and one of them is the slow one."
+   },
+   {
+    "sql": "SELECT s.id, s.node, s.ms * s.loops - coalesce(sum(c.ms), 0) AS own_ms FROM step s LEFT JOIN step c ON c.parent = s.id GROUP BY s.id ORDER BY own_ms DESC, s.id",
+    "why": "The children have rounds of their own."
+   },
+   {
+    "sql": "SELECT s.id, s.node, s.ms * s.loops - coalesce(sum(c.ms * c.loops), 0) AS own_ms FROM step s LEFT JOIN step c ON c.id LIKE s.id || '_%' GROUP BY s.id ORDER BY own_ms DESC, s.id",
+    "why": "Grandchildren are taken away twice: their time is in the children already."
+   }
+  ],
+  "cases": [
+   {
+    "name": "three children",
+    "sql": "INSERT INTO step VALUES ('p02', 'p0', 'Index Scan on train', 1, 1, 40, 1, 0); UPDATE step SET ms = 960 WHERE id = 'p0'; UPDATE step SET ms = 970 WHERE id = 'p';"
+   }
+  ],
+  "ordered": true
+ }
+]

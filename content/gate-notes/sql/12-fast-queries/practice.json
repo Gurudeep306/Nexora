@@ -1,0 +1,298 @@
+[
+ {
+  "id": "nx-sql-12-01-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A plan:\n\n```text\nLimit\n-> Sort\n   Sort Key: day\n   -> Seq Scan on booking\n      Filter: (pid = 7)\n```\n\nWhich order do the rows take?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Limit, Sort, Seq Scan"
+   },
+   {
+    "l": "B",
+    "t": "Seq Scan, Sort, Limit"
+   },
+   {
+    "l": "C",
+    "t": "Seq Scan, Limit, Sort"
+   },
+   {
+    "l": "D",
+    "t": "All three at once"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The deepest line runs first: the scan, with its filter.",
+   "Its rows go up to the sort, and from there to the limit."
+  ],
+  "concept": "A plan runs from the inside out.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That is the order in which the lines are printed. The indentation says who feeds whom."
+   },
+   {
+    "answer": "C",
+    "why": "Limit sits on top. It gets sorted rows and keeps the first ones."
+   }
+  ],
+  "blocks": [
+   "sql-plan",
+   "fig-tree"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-01-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "```text\nLimit\n  rows=10 loops=1\n-> Seq Scan on booking\n   rows=10 loops=1\n   Filter: (status = 'WL')\n   Removed by Filter: 490\n```\n\n`booking` has 24,000 rows. How many of them did the scan look at?",
+  "answer": 500,
+  "solution": [
+   "10 rows were kept and 490 thrown away.",
+   "Then Limit stopped the scan: $10 + 490 = 500$."
+  ],
+  "concept": "Rows looked at are the kept ones and the removed ones.",
+  "common_wrong": [
+   {
+    "answer": 24000,
+    "why": "The scan was stopped after the tenth row. The rest of the table was not read."
+   },
+   {
+    "answer": 490,
+    "why": "The ten rows that were kept were looked at as well."
+   }
+  ],
+  "blocks": [
+   "ex-limit"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-01-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`FROM booking a JOIN booking b ON b.amount > a.amount`\n\nWhich ways of joining can PostgreSQL use here?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Hash join"
+   },
+   {
+    "l": "B",
+    "t": "Merge join"
+   },
+   {
+    "l": "C",
+    "t": "Nested loop only"
+   },
+   {
+    "l": "D",
+    "t": "All three"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "A hash table finds equal values only. A drawer for “greater than” does not exist.",
+   "A merge join in PostgreSQL needs an `=` as well.",
+   "The nested loop compares each pair and can test anything."
+  ],
+  "concept": "Without = only the nested loop is left.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The hash of 500 says nothing about the hash of 510."
+   },
+   {
+    "answer": "B",
+    "why": "PostgreSQL makes merge joins only for `=`."
+   }
+  ],
+  "blocks": [
+   "ex-many",
+   "fig-joins"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-01-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "30 bookings are joined with 200 trains by train number. There is no index. A nested loop goes through all trains for each booking. A hash join looks at each row of both tables once. How many looks does the hash join save?",
+  "answer": 5770,
+  "solution": [
+   "Nested loop: $30 \\times 200 = 6000$.",
+   "Hash join: $30 + 200 = 230$.",
+   "$6000 - 230 = 5770$."
+  ],
+  "concept": "n times m against n plus m.",
+  "common_wrong": [
+   {
+    "answer": 5800,
+    "why": "Did you leave out the 30 looks of the bookings into the hash table?"
+   },
+   {
+    "answer": 6000,
+    "why": "The hash join is not free. It reads both tables once."
+   }
+  ],
+  "blocks": [
+   "ex-looks"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-01-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Expected and real rows of a plan:\n\n```text\nHash Join       40 / 9000\n Seq Scan b  24000 /24000\n Hash            7 / 1500\n  Seq Scan p     7 / 1500\n```\n\nWhere do you begin?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Hash Join"
+   },
+   {
+    "l": "B",
+    "t": "Seq Scan b"
+   },
+   {
+    "l": "C",
+    "t": "Hash"
+   },
+   {
+    "l": "D",
+    "t": "Seq Scan p"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "Go up from the deepest line.",
+   "The scan of `p` is the first line that is off. Hash and Hash Join only pass the mistake on."
+  ],
+  "concept": "Repair the first wrong guess, not the biggest number.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Its guess is wrong because the one below was wrong."
+   },
+   {
+    "answer": "B",
+    "why": "24,000 is a big number, but it was expected exactly."
+   },
+   {
+    "answer": "C",
+    "why": "Hash only takes over the 1500 rows of the scan below."
+   }
+  ],
+  "blocks": [
+   "trick-first",
+   "fig-guess"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-01-q06",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "`EXPLAIN SELECT …` (without `ANALYZE`) prints `cost=0.00..537.00 rows=120`. What is true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The query needs 537 ms"
+   },
+   {
+    "l": "B",
+    "t": "The planner compares such numbers to choose a plan"
+   },
+   {
+    "l": "C",
+    "t": "120 rows really came"
+   },
+   {
+    "l": "D",
+    "t": "120 is a guess"
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "(A) Cost is a price in points, not a time.",
+   "(B) It is good for comparing plans of one query.",
+   "(C) and (D) Without `ANALYZE` nothing was run, so 120 is only a guess."
+  ],
+  "concept": "Plain EXPLAIN does not run the query.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "One point is about one page read in order, not one millisecond."
+   },
+   {
+    "answer": "C",
+    "why": "Real rows appear only with `ANALYZE`."
+   }
+  ],
+  "blocks": [
+   "ex-cost",
+   "sql-guess"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-01-q07",
+  "type": "NAT",
+  "marks": 1,
+  "text": "```text\nNested Loop\n-> Seq Scan on train\n   rows=12 loops=1\n-> Index Scan on booking\n   rows=25 loops=12\n```\n\nHow many rows did the index scan give in all?",
+  "answer": 300,
+  "solution": [
+   "`rows` is the number for one round.",
+   "$25 \\times 12 = 300$."
+  ],
+  "concept": "Rows times loops.",
+  "common_wrong": [
+   {
+    "answer": 25,
+    "why": "That is one round. It ran 12 times."
+   },
+   {
+    "answer": 37,
+    "why": "Multiply, do not add."
+   }
+  ],
+  "blocks": [
+   "ex-multiply",
+   "trick-loops"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-01-q08",
+  "type": "NAT",
+  "marks": 1,
+  "text": "```text\nNested Loop\n   time=900 loops=1\n-> Seq Scan on a\n   time=20 loops=1\n-> Index Scan on b\n   time=0.8 loops=1000\n```\n\nTimes are the real ones, in milliseconds, and contain the steps below. How many ms did the Nested Loop itself need?",
+  "answer": 80,
+  "solution": [
+   "Index scan: $0.8 \\times 1000 = 800$ ms.",
+   "$900 - 20 - 800 = 80$ ms."
+  ],
+  "concept": "Own time = time of the step minus its children, each times its loops.",
+  "common_wrong": [
+   {
+    "answer": 879.2,
+    "why": "The time of the index scan is for one round. It ran 1000 times."
+   },
+   {
+    "answer": 900,
+    "why": "That contains both steps below."
+   }
+  ],
+  "blocks": [
+   "ex-own",
+   "ex-multiply"
+  ],
+  "source": "nexora"
+ }
+]

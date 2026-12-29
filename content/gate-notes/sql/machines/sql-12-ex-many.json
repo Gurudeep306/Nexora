@@ -1,0 +1,30 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "24,000 rounds that cost nothing",
+ "data": {
+  "db": "busy",
+  "asks": {
+   "r0": "SELECT * FROM look($q$SELECT a.pnr, b.pnr AS dearer\nFROM booking a\nJOIN booking b ON b.amount > a.amount\nWHERE a.pnr <= 3$q$)"
+  },
+  "start": "For three bookings: which others were dearer? This join has no =, so no hash table can help.",
+  "show": "pages",
+  "plans": [
+   {
+    "name": "dearer",
+    "ask": "r0",
+    "sql": "SELECT a.pnr, b.pnr AS dearer\nFROM booking a\nJOIN booking b ON b.amount > a.amount\nWHERE a.pnr <= 3",
+    "end": [
+     "Many loops, few pages",
+     "Loops alone say nothing. Look at what one round costs: here three rows from memory."
+    ],
+    "say": {
+     "p1": [
+      "Materialize",
+      "It keeps the three rows in memory and hands them out again and again: 24,000 rounds without a page."
+     ]
+    }
+   }
+  ]
+ }
+}

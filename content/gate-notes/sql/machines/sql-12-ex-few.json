@@ -1,0 +1,38 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "The same join for five bookings",
+ "data": {
+  "db": "busy",
+  "asks": {
+   "r0": "SELECT * FROM look($q$SELECT p.name, b.day\nFROM booking b\nJOIN passenger p ON p.pid = b.pid\nWHERE b.pnr <= 5$q$)"
+  },
+  "start": "Only five bookings are wanted now. PostgreSQL changes its mind.",
+  "show": "pages",
+  "plans": [
+   {
+    "name": "pnr <= 5",
+    "ask": "r0",
+    "sql": "SELECT p.name, b.day\nFROM booking b\nJOIN passenger p ON p.pid = b.pid\nWHERE b.pnr <= 5",
+    "end": [
+     "17 pages",
+     "Five short searches are cheaper than reading 4000 passengers. The best way to join depends on how many rows arrive."
+    ],
+    "say": {
+     "p0": [
+      "Index Scan on booking",
+      "The index on pnr gives the five rows."
+     ],
+     "p1": [
+      "Index Scan on passenger",
+      "It ran once for each of the five bookings."
+     ],
+     "p": [
+      "Nested Loop",
+      "Five rows, five searches."
+     ]
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "All 24,000 bookings with their names",
+ "data": {
+  "db": "busy",
+  "asks": {
+   "r0": "SELECT * FROM look($q$SELECT p.name, b.day\nFROM booking b\nJOIN passenger p ON p.pid = b.pid$q$)",
+   "r1": "SELECT * FROM look($q$SELECT p.name, b.day\nFROM booking b\nJOIN passenger p ON p.pid = b.pid$q$, 'hashjoin nestloop')",
+   "r2": "SELECT * FROM look($q$SELECT p.name, b.day\nFROM booking b\nJOIN passenger p ON p.pid = b.pid$q$, 'hashjoin mergejoin')"
+  },
+  "start": "We forbid PostgreSQL its first choice and see what the others would have cost.",
+  "show": "pages",
+  "plans": [
+   {
+    "name": "hash join",
+    "ask": "r0",
+    "sql": "SELECT p.name, b.day\nFROM booking b\nJOIN passenger p ON p.pid = b.pid",
+    "end": [
+     "PostgreSQL chose this",
+     "Both tables were read once. Nothing beats that when all rows are wanted."
+    ],
+    "say": {
+     "p0": [
+      "Seq Scan on booking",
+      "The bigger table. It will ask the questions."
+     ],
+     "p10": [
+      "Seq Scan on passenger",
+      "The smaller table. It fits into memory."
+     ]
+    }
+   },
+   {
+    "name": "merge join",
+    "ask": "r1",
+    "sql": "SELECT p.name, b.day\nFROM booking b\nJOIN passenger p ON p.pid = b.pid",
+    "end": [
+     "The sorting is the price",
+     "Joining is easy when both sides are sorted. passenger comes sorted from its index, booking has to be sorted first."
+    ]
+   },
+   {
+    "name": "nested loop",
+    "ask": "r2",
+    "sql": "SELECT p.name, b.day\nFROM booking b\nJOIN passenger p ON p.pid = b.pid",
+    "end": [
+     "Thousands of small searches",
+     "Each search is short. But there are so many that they cost far more than reading both tables once."
+    ]
+   }
+  ],
+  "label": "The way"
+ }
+}

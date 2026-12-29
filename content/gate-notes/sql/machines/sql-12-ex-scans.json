@@ -1,0 +1,49 @@
+{
+ "kind": "sql",
+ "view": "plans/pages",
+ "title": "Two ways to find rows",
+ "data": {
+  "db": "busy",
+  "asks": {
+   "size": "SELECT pg_relation_size('booking') / 8192 AS pages",
+   "p0": "SELECT * FROM look($q$SELECT * FROM booking\nWHERE pnr = 12345$q$)",
+   "r0": "SELECT DISTINCT (ctid::text::point)[0]::int AS page FROM booking WHERE pnr = 12345 ORDER BY 1",
+   "p1": "SELECT * FROM look($q$SELECT * FROM booking\nWHERE pid = 1234$q$)",
+   "r1": "SELECT DISTINCT (ctid::text::point)[0]::int AS page FROM booking ORDER BY 1",
+   "u1": "SELECT DISTINCT (ctid::text::point)[0]::int AS page FROM booking WHERE pid = 1234 ORDER BY 1"
+  },
+  "start": "The table booking fills 177 pages. PostgreSQL always reads whole pages, never single rows.",
+  "table": "booking",
+  "plans": [
+   {
+    "name": "by booking number",
+    "sql": "SELECT * FROM booking\nWHERE pnr = 12345",
+    "plan": "p0",
+    "read": "r0",
+    "say": [
+     "Index Scan",
+     "pnr is the primary key, so it has an index. The index names the page and the place in it."
+    ],
+    "end": [
+     "Three pages",
+     "Two of the index, one of the table."
+    ]
+   },
+   {
+    "name": "by passenger",
+    "sql": "SELECT * FROM booking\nWHERE pid = 1234",
+    "plan": "p1",
+    "read": "r1",
+    "use": "u1",
+    "say": [
+     "Seq Scan",
+     "There is no index on pid. Each page is opened to look for the passenger."
+    ],
+    "end": [
+     "177 pages for six rows",
+     "The six rows lie in six pages. The other 171 were read for nothing."
+    ]
+   }
+  ]
+ }
+}
