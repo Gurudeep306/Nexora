@@ -1,0 +1,97 @@
+{
+  "kind": "sql",
+  "view": "joins/path",
+  "title": "From the question to the path",
+  "hint": "Choose another question. The tables stay where they are, the path changes.",
+  "wide": true,
+  "data": {
+    "db": "college",
+    "places": {
+      "student": [
+        0,
+        0
+      ],
+      "enrolled": [
+        1,
+        0
+      ],
+      "course": [
+        2,
+        0
+      ],
+      "department": [
+        1,
+        1
+      ],
+      "teacher": [
+        2,
+        1
+      ]
+    },
+    "short": {
+      "department": "dept"
+    },
+    "asks": {
+      "keys": "SELECT r.relname, a.attname, f.relname, b.attname\nFROM pg_constraint c\nJOIN pg_class r ON r.oid = c.conrelid\nJOIN pg_class f ON f.oid = c.confrelid\nJOIN pg_attribute a ON a.attrelid = r.oid AND a.attnum = c.conkey[1]\nJOIN pg_attribute b ON b.attrelid = f.oid AND b.attnum = c.confkey[1]\nWHERE c.contype = 'f'\nORDER BY 1, 2",
+      "a": "SELECT s.name\nFROM student s\nJOIN enrolled e ON e.roll = s.roll\nJOIN course c ON c.course_id = e.course_id\nWHERE c.title = 'Databases'",
+      "b": "SELECT s.name, c.title\nFROM student s\nJOIN enrolled e ON e.roll = s.roll\nJOIN course c ON c.course_id = e.course_id\nJOIN teacher t ON t.teacher_id = c.teacher_id\nWHERE t.name = 'Meera'",
+      "c": "SELECT DISTINCT d.building\nFROM course c\nJOIN enrolled e ON e.course_id = c.course_id\nJOIN student s ON s.roll = e.roll\nJOIN department d ON d.dept_id = s.dept_id\nWHERE c.title = 'Databases'",
+      "d": "SELECT t.name, d.building\nFROM teacher t\nJOIN department d ON d.dept_id = t.dept_id"
+    },
+    "questions": [
+      {
+        "name": "Who takes Databases?",
+        "of": "a",
+        "path": [
+          "student",
+          "enrolled",
+          "course"
+        ],
+        "say": [
+          "The name is in student, the title in course. No arrow joins the two directly, so another table must lie between them.",
+          "Three tables, two joins. Only now come the filter on the title and the column to print."
+        ]
+      },
+      {
+        "name": "Who learns from Meera?",
+        "of": "b",
+        "path": [
+          "student",
+          "enrolled",
+          "course",
+          "teacher"
+        ],
+        "say": [
+          "The student is in student, the name Meera in teacher. The path between them is long.",
+          "A student with two courses of Meera is written twice, once with each title."
+        ]
+      },
+      {
+        "name": "Where do Databases students sit?",
+        "of": "c",
+        "path": [
+          "course",
+          "enrolled",
+          "student",
+          "department"
+        ],
+        "say": [
+          "The title is in course, the building in department. There is a direct arrow from course, but it leads to the department that owns the course.",
+          "The path goes through the students, because the question is about their building. DISTINCT writes each building once."
+        ]
+      },
+      {
+        "name": "In which building is each teacher?",
+        "of": "d",
+        "path": [
+          "teacher",
+          "department"
+        ],
+        "say": [
+          "The name is in teacher, the building in department. An arrow joins them directly.",
+          "One arrow, one join. No other table is needed."
+        ]
+      }
+    ]
+  }
+}

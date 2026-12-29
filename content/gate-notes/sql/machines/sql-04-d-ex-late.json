@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "DISTINCT works on what SELECT has left",
+  "hint": "Asha, Nisha and Divya all have marks above 80, in two blocks.",
+  "data": {
+    "db": "college",
+    "sql": "SELECT DISTINCT d.building\nFROM enrolled e\nJOIN student s ON s.roll = e.roll\nJOIN department d ON d.dept_id = s.dept_id\nWHERE e.marks > 80"
+  }
+}

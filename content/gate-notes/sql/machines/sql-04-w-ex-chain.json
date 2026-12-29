@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "The second join decides too",
+  "hint": "Chemistry was saved by the first join, and lost by the second.",
+  "data": {
+    "db": "college",
+    "names": [
+      "LEFT, then LEFT",
+      "LEFT, then JOIN"
+    ],
+    "asks": {
+      "a": "SELECT DISTINCT d.name\nFROM department d\nLEFT JOIN course c ON c.dept_id = d.dept_id\nLEFT JOIN teacher t ON t.teacher_id = c.teacher_id",
+      "b": "SELECT DISTINCT d.name\nFROM department d\nLEFT JOIN course c ON c.dept_id = d.dept_id\nJOIN teacher t ON t.teacher_id = c.teacher_id"
+    },
+    "lit": [
+      [
+        "LEFT JOIN teacher t"
+      ],
+      [
+        "JOIN teacher t"
+      ]
+    ],
+    "say": [
+      "Both joins keep the rows without a partner. All four departments are there.",
+      "The row of Chemistry has NULL as teacher_id. An inner join wants a partner for it.",
+      "Once you have kept rows with LEFT JOIN, go on with LEFT JOIN."
+    ]
+  }
+}

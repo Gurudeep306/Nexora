@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "One more table, one row fewer",
+  "hint": "Robotics is a course without a teacher.",
+  "data": {
+    "db": "college",
+    "names": [
+      "course and department",
+      "teacher added"
+    ],
+    "asks": {
+      "a": "SELECT c.title, d.building\nFROM course c\nJOIN department d ON d.dept_id = c.dept_id",
+      "b": "SELECT c.title, d.building\nFROM course c\nJOIN department d ON d.dept_id = c.dept_id\nJOIN teacher t ON t.teacher_id = c.teacher_id"
+    },
+    "lit": [
+      [
+        "d.dept_id = c.dept_id"
+      ],
+      [
+        "JOIN teacher t ON t.teacher_id = c.teacher_id"
+      ]
+    ],
+    "say": [
+      "Every course has a department, so all six are here.",
+      "No column of teacher is printed. Still the join asks each course for a partner in teacher.",
+      "A table that is not needed is not harmless. It can remove rows, or repeat them."
+    ]
+  }
+}

@@ -5618,6 +5618,7 @@
           "body": "For each day it lists all amounts up to that day. Their sum is the balance on this day, which part (b) needs."
         }
       ],
+      "shortcut": "“For every pair of transactions” means the table twice. Then translate each phrase: same account is `=`, “date of T2 ≤ date of T1” is `<=`. The columns are given.\n\n- **Works when:** the question names both copies, as T1 and T2 here.\n- **Fails when:** a row must not meet itself, as in “pairs of **different** accounts”. Then add a condition on the key.",
       "answer": {
         "value": "CREATE VIEW TP AS SELECT T1.acctno, T1.date, T2.amount FROM transaction T1, transaction T2 WHERE T1.acctno = T2.acctno AND T2.date <= T1.date;",
         "matchesKey": true

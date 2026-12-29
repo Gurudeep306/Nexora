@@ -1187,6 +1187,7 @@
           "body": "Query 4 always contains the results of the other three: option (D)."
         }
       ],
+      "shortcut": "Take the smallest tables: one book without stock, one stock row without a book. The four queries give 0, 1, 1 and 2 rows, so only Query 4 can contain the others.\n\n- **Works when:** you want the kind that keeps the most rows for the **same** condition.\n- **Fails when:** a foreign key forbids stock without a book. Then LEFT and FULL give the same rows, though FULL is still certain.",
       "answer": {
         "value": "Query 4",
         "choice": [

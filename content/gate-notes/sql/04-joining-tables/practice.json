@@ -216,5 +216,419 @@
    "ex-key"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-04-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A query reads the tables `a`, `b`, `c`, `d` and `e`, separated by commas. What is the smallest number of joining conditions with which every table is connected to the others?",
+  "answer": 4,
+  "solution": [
+   "The first table needs none. Each further table must be tied to one that is already there.",
+   "$5 - 1 = 4$."
+  ],
+  "concept": "n tables need at least n − 1 joining conditions.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "One for each table is one too many: the first table has nothing to be tied to yet."
+   },
+   {
+    "answer": 10,
+    "why": "That is the number of pairs of tables. Not every pair must be compared."
+   }
+  ],
+  "blocks": [
+   "fig-path",
+   "trick-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-04-02-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Tables: `customer(cid, name, city)`, `orders(oid, cid, day)`, `item(oid, pid, qty)`, `product(pid, title)`. `cid` in `orders` is `NOT NULL`, and every foreign key points at the key of its table. The question is: which product numbers (`pid`) were ordered on 5 March? Which tables does the shortest query need?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`orders`, `item` and `product`"
+   },
+   {
+    "l": "B",
+    "t": "`orders` and `item`"
+   },
+   {
+    "l": "C",
+    "t": "`item` and `product`"
+   },
+   {
+    "l": "D",
+    "t": "All four"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "`pid` stands in `item`, the day in `orders`. They touch at `oid`.",
+   "`product` would only add the title, and `customer` only the name. Neither is asked for."
+  ],
+  "concept": "Join only the tables that hold a fact of the question or lie on the path.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The number `pid` itself stands in `item` already."
+   },
+   {
+    "answer": "D",
+    "why": "A table that gives neither a column nor a filter, and does not lie on the path, is not needed."
+   }
+  ],
+  "blocks": [
+   "fig-path",
+   "ex-lost"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-04-02-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "`flight(no, from_id, to_id)` and `airport(id, city)`. What does this query print?\n\n```sql\nSELECT f.no, a.city\nFROM flight f, airport a\nWHERE f.from_id = a.id AND f.to_id = a.id\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "Each flight with its two cities, in two rows"
+   },
+   {
+    "l": "B",
+    "t": "Each flight once, with one of its two cities"
+   },
+   {
+    "l": "C",
+    "t": "Only flights that end at the airport where they began"
+   },
+   {
+    "l": "D",
+    "t": "An error, because `airport` is compared twice"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "One row of `airport` must fulfil both conditions. So `from_id` and `to_id` are both equal to the same `id`.",
+   "That is a flight which ends where it began. For two cities the table is needed twice, under two names."
+  ],
+  "concept": "Two conditions on one copy of a table speak about the same row.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "For the two cities you need two copies: `airport a1` and `airport a2`."
+   },
+   {
+    "answer": "B",
+    "why": "`AND` asks for both at once. “Either of them” would be `OR`."
+   }
+  ],
+  "blocks": [
+   "ex-twice",
+   "trick-sentence"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-04-02-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`student` has 3 rows with the keys 1, 2, 3. `enrolled(roll, course_id)` holds (1, A), (1, B), (2, A), (3, A), (3, B), (3, C). By how many rows is the answer of `SELECT s.roll …` longer than that of `SELECT DISTINCT s.roll …`, for `student s JOIN enrolled e ON e.roll = s.roll`?",
+  "answer": 3,
+  "solution": [
+   "The join gives one row for each row of `enrolled`: 6.",
+   "`DISTINCT` leaves the 3 different roll numbers. $6 - 3 = 3$."
+  ],
+  "concept": "One row for each combination, and DISTINCT keeps the different printed rows.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "That is the number of rows without `DISTINCT`, not the difference."
+   }
+  ],
+  "blocks": [
+   "fig-names",
+   "trick-need"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-04-02-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "`emp(eid, name, did)` with key `eid`, `dept(did, city)` with key `did`, `works(eid, pid)` with key (`eid`, `pid`). Which queries can **never** print the same row twice?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`SELECT e.eid, d.city FROM emp e JOIN dept d ON d.did = e.did`"
+   },
+   {
+    "l": "B",
+    "t": "`SELECT e.eid FROM emp e JOIN works w ON w.eid = e.eid`"
+   },
+   {
+    "l": "C",
+    "t": "`SELECT w.eid, w.pid, e.name FROM works w JOIN emp e ON e.eid = w.eid`"
+   },
+   {
+    "l": "D",
+    "t": "`SELECT d.city FROM emp e JOIN dept d ON d.did = e.did`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "(A) goes to the key of `dept`, and prints the key of `emp`.",
+   "(C) prints the whole key of `works`, and joins only to keys.",
+   "(B) prints one row for each project of the employee. (D) prints a city once for each employee there."
+  ],
+  "concept": "No copies: all joins go to a key, and the key of the first table is printed.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "An employee with two projects has two rows in `works`, and `eid` is the same in both."
+   }
+  ],
+  "blocks": [
+   "trick-need",
+   "ex-late"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-04-03-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Column `x` of `r` holds 1, 2, 2, 3, NULL. Column `x` of `s` holds 2, 2, 3, 5, NULL. How many rows does `r FULL JOIN s ON r.x = s.x` have?",
+  "answer": 9,
+  "solution": [
+   "Pairs: 2 gives $2 \\times 2 = 4$, 3 gives 1. Together 5.",
+   "Without a partner on the left: 1 and NULL. On the right: 5 and NULL.",
+   "$5 + 2 + 2 = 9$."
+  ],
+  "concept": "FULL JOIN = pairs + lonely rows on both sides.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "These are only the pairs. `FULL JOIN` also keeps everybody without a partner."
+   },
+   {
+    "answer": 8,
+    "why": "The two `NULL`s are no pair: `NULL = NULL` is not true. Each of them is a row of its own."
+   }
+  ],
+  "blocks": [
+   "ex-count",
+   "ex-full"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-04-03-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "`r` has $m$ rows and `s` has $n$ rows. The condition is `r.k = s.k`, and `k` is the **key** of `s`. Which statements are always true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`r LEFT JOIN s` has exactly $m$ rows."
+   },
+   {
+    "l": "B",
+    "t": "`r RIGHT JOIN s` has exactly $n$ rows."
+   },
+   {
+    "l": "C",
+    "t": "`r JOIN s` has at most $m$ rows."
+   },
+   {
+    "l": "D",
+    "t": "`r FULL JOIN s` has at least as many rows as the larger of the two tables."
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "Each row of `r` finds at most one partner, because `k` is a key of `s`.",
+   "(A) So each row of `r` comes exactly once. (C) In the inner join it comes at most once. (D) `FULL JOIN` holds every row of `r` once and every row of `s` at least once.",
+   "(B) fails when two rows of `r` point at the same row of `s`: that one comes twice."
+  ],
+  "concept": "A join to a key never repeats rows of the first table.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "A row of `s` can have several partners in `r`. Then it is written several times, and `RIGHT JOIN` has more than $n$ rows."
+   }
+  ],
+  "blocks": [
+   "fig-kinds",
+   "ex-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-04-03-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "`member(mid, name)` and `loan(lid, mid, returned)`. `lid` is the key of `loan`, and `returned` is `NULL` while the book is still out. Which condition after `member m LEFT JOIN loan l ON l.mid = m.mid` finds the members who **never** borrowed a book?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`WHERE l.returned IS NULL`"
+   },
+   {
+    "l": "B",
+    "t": "`WHERE m.mid IS NULL`"
+   },
+   {
+    "l": "C",
+    "t": "`WHERE l.lid IS NULL`"
+   },
+   {
+    "l": "D",
+    "t": "`WHERE l.lid = NULL`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "A member without a loan gets `NULL` in all columns of `loan`. The test must be true for these rows, and for no real loan.",
+   "`lid` is a key, so it is `NULL` only if there was no partner."
+  ],
+  "concept": "Test a column that is never NULL in a real row.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "This also finds members who have a book at home now: their real row has `NULL` there."
+   },
+   {
+    "answer": "B",
+    "why": "`m.mid` is the key of the kept table. It is never `NULL`, so nobody is found."
+   },
+   {
+    "answer": "D",
+    "why": "`= NULL` is never true. Use `IS NULL`."
+   }
+  ],
+  "blocks": [
+   "fig-anti",
+   "trick-key",
+   "ex-marks"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-04-03-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "`emp e LEFT JOIN dept d ON d.did = e.did` is followed by a `WHERE`. With which of them is the answer always the same as with a plain `JOIN`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`WHERE d.city = 'Pune'`"
+   },
+   {
+    "l": "B",
+    "t": "`WHERE d.city <> 'Pune'`"
+   },
+   {
+    "l": "C",
+    "t": "`WHERE e.age > 30`"
+   },
+   {
+    "l": "D",
+    "t": "`WHERE d.did IS NULL`"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "Send an empty row through: all columns of `d` are `NULL`.",
+   "(A) and (B) are not true for it, so all empty rows go. That is what `JOIN` does.",
+   "(C) says nothing about `d`, so an employee without a department can stay. (D) keeps **only** the empty rows, and a plain `JOIN` has none."
+  ],
+  "concept": "A WHERE that is not true for NULL turns LEFT JOIN into an inner join.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "An employee of 40 without a department passes this test. `JOIN` would drop that row."
+   },
+   {
+    "answer": "D",
+    "why": "This finds the employees without a partner. After a plain `JOIN` there are none."
+   }
+  ],
+  "blocks": [
+   "fig-two",
+   "trick-null"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-04-03-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`s(id, year, did)` holds (1, 1, A), (2, 3, A), (3, 3, B), (4, 2, B), (5, 3, NULL). `d(did, city)` holds (A, Pune), (B, Delhi), (C, Agra). In how many rows is `d.city` `NULL`?\n\n```sql\nSELECT s.id, d.city\nFROM s LEFT JOIN d\n  ON d.did = s.did\n  AND s.year = 3\n```",
+  "answer": 3,
+  "solution": [
+   "All 5 rows of `s` are kept. A partner needs the right `did` **and** year 3.",
+   "2 and 3 find one. 1 and 4 have the wrong year, and 5 has no `did`.",
+   "So 3 rows have `NULL`."
+  ],
+  "concept": "A condition on the kept table in ON refuses partners, it removes no rows.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "You let 1 and 4 find a city, but the year is part of the condition."
+   },
+   {
+    "answer": 4,
+    "why": "`C` has no partner, but `d` is not the kept table. It gives no row."
+   }
+  ],
+  "blocks": [
+   "ex-left",
+   "ex-place"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-04-03-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`dept(did)` holds 10, 20, 30, 40. `emp(eid, did)` holds (1, 10), (2, 10), (3, 10), (4, 20), (5, 20), (6, NULL). What is $a - b$ for this query?\n\n```sql\nSELECT count(*) AS a,\n       count(e.eid) AS b\nFROM dept d LEFT JOIN emp e\n  ON e.did = d.did\n```",
+  "answer": 2,
+  "solution": [
+   "Pairs: 3 for 10, 2 for 20. So 5 rows with an employee.",
+   "30 and 40 are kept as empty rows. $a = 7$, $b = 5$.",
+   "Employee 6 is not in the join: `emp` is not kept."
+  ],
+  "concept": "count(*) counts the empty rows too, count(column) does not.",
+  "common_wrong": [
+   {
+    "answer": 0,
+    "why": "The star also counts the rows of 30 and 40, where `eid` is `NULL`."
+   },
+   {
+    "answer": 1,
+    "why": "You counted employee 6, but not the two departments without employees. It is the other way round."
+   }
+  ],
+  "blocks": [
+   "fig-count",
+   "trick-star"
+  ],
+  "source": "nexora"
  }
 ]

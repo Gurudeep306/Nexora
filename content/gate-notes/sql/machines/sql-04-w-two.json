@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "One condition, two places",
+  "hint": "Every passenger, or only those on the waiting list.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "in ON",
+      "in WHERE"
+    ],
+    "asks": {
+      "a": "SELECT p.pid, p.name, b.pnr\nFROM passenger p\nLEFT JOIN booking b\n  ON b.pid = p.pid\n  AND b.status = 'WL'\nORDER BY p.pid",
+      "b": "SELECT p.pid, p.name, b.pnr\nFROM passenger p\nLEFT JOIN booking b\n  ON b.pid = p.pid\nWHERE b.status = 'WL'\nORDER BY p.pid"
+    },
+    "lit": [
+      [
+        "AND b.status = 'WL'"
+      ],
+      [
+        "WHERE b.status = 'WL'"
+      ]
+    ],
+    "say": [
+      "ON decides who is a partner. Whoever finds none is still kept, with NULL.",
+      "First everybody is kept. Then WHERE looks at each row, and only two have the status WL. For Zoya the status is NULL, and that is not true either.",
+      "WHERE has thrown out exactly the rows that LEFT JOIN was meant to save."
+    ]
+  }
+}

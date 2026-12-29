@@ -1,0 +1,151 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "Who takes Databases? Found by hand",
+  "hint": "Read the lines backwards: from the title to the number, from the number to the name.",
+  "wide": true,
+  "data": {
+    "db": "college",
+    "keys": {
+      "enrolled": [
+        "roll",
+        "course_id"
+      ]
+    },
+    "asks": {
+      "student": "SELECT roll, name FROM student WHERE roll IN (1, 3, 4) ORDER BY roll",
+      "enrolled": "SELECT roll, course_id, marks FROM enrolled WHERE roll IN (1, 3, 4) ORDER BY roll, course_id",
+      "course": "SELECT course_id, title FROM course WHERE course_id IN ('C1', 'C2', 'C3', 'C4', 'C5') ORDER BY course_id",
+      "answer": "SELECT s.name, c.title, e.marks FROM enrolled e JOIN student s USING (roll) JOIN course c USING (course_id) WHERE c.title = 'Databases' AND s.roll IN (1, 3, 4) ORDER BY s.roll"
+    },
+    "steps": [
+      {
+        "title": "Two facts, far apart",
+        "text": "The question names a course title and wants names of students. Student and course share no value that says who takes what.",
+        "show": [
+          {
+            "of": "student",
+            "lit": {
+              "name": "now"
+            }
+          },
+          {
+            "of": "enrolled",
+            "lit": {}
+          },
+          {
+            "of": "course",
+            "lit": {
+              "title": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "The table between them",
+        "text": "Look at the middle. Each row of enrolled holds one number of a student and one code of a course. It has no names, only values that point both ways.",
+        "show": [
+          "student",
+          {
+            "of": "enrolled",
+            "lit": {
+              "roll": "now",
+              "course_id": "now"
+            }
+          },
+          "course"
+        ]
+      },
+      {
+        "title": "From the title to its code",
+        "text": "Databases has the code C1. Two of these rows of enrolled carry it.",
+        "show": [
+          "student",
+          {
+            "of": "enrolled",
+            "lit": {
+              "1/C1": "now",
+              "3/C1": "now"
+            }
+          },
+          {
+            "of": "course",
+            "lit": {
+              "C1": "now"
+            }
+          }
+        ],
+        "links": [
+          [
+            "enrolled:1/C1",
+            "course:C1"
+          ],
+          [
+            "enrolled:3/C1",
+            "course:C1"
+          ]
+        ]
+      },
+      {
+        "title": "From the roll number to the name",
+        "text": "The same two rows carry the numbers 1 and 3. They name Asha and Nisha.",
+        "show": [
+          {
+            "of": "student",
+            "lit": {
+              "1": "now",
+              "3": "now"
+            }
+          },
+          {
+            "of": "enrolled",
+            "lit": {
+              "1/C1": "seen",
+              "3/C1": "seen"
+            }
+          },
+          {
+            "of": "course",
+            "lit": {
+              "C1": "seen"
+            }
+          }
+        ],
+        "links": [
+          [
+            "student:1",
+            "enrolled:1/C1"
+          ],
+          [
+            "student:3",
+            "enrolled:3/C1"
+          ],
+          [
+            "enrolled:1/C1",
+            "course:C1",
+            "seen"
+          ],
+          [
+            "enrolled:3/C1",
+            "course:C1",
+            "seen"
+          ]
+        ]
+      },
+      {
+        "title": "One long row for each",
+        "text": "Three short rows, one from each table, stand beside each other. Now name and title are in one line.",
+        "result": "2 students",
+        "show": [
+          {
+            "of": "answer",
+            "lit": {
+              "Asha": "seen",
+              "Nisha": "seen"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "Down the list, and nobody is left out",
+  "hint": "Zoya Sheikh has no line, and is written all the same.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "asks": {
+      "p": "SELECT pid, name FROM passenger WHERE pid IN (5, 7, 8) ORDER BY pid",
+      "b": "SELECT pnr, pid, train_no FROM booking WHERE pid IN (5, 7, 8) ORDER BY pnr",
+      "out": "SELECT coalesce(b.pnr::text, '-') AS k, p.name, b.pnr, b.train_no FROM passenger p LEFT JOIN booking b ON b.pid = p.pid WHERE p.pid IN (5, 7, 8) ORDER BY p.pid, b.pnr"
+    },
+    "steps": [
+      {
+        "title": "The list to be filled",
+        "text": "Every passenger has to be in the mail, with the bookings beside the name. So go down the list of passengers, not the list of bookings.",
+        "show": [
+          {
+            "of": "p",
+            "as": "p",
+            "name": "passenger",
+            "lit": {
+              "name": "now"
+            }
+          },
+          {
+            "of": "b",
+            "name": "booking"
+          }
+        ]
+      },
+      {
+        "title": "5 and 7 find their bookings",
+        "text": "Divya Rao is found three times and gets three lines. John Mathew gets one.",
+        "show": [
+          {
+            "of": "p",
+            "as": "p",
+            "name": "passenger",
+            "lit": {
+              "5": "now",
+              "7": "now"
+            }
+          },
+          {
+            "of": "b",
+            "name": "booking",
+            "lit": {
+              "4108": "now",
+              "4109": "now",
+              "4110": "now",
+              "4112": "now"
+            }
+          }
+        ],
+        "links": [
+          [
+            "p:5",
+            "b:4108"
+          ],
+          [
+            "p:5",
+            "b:4109"
+          ],
+          [
+            "p:5",
+            "b:4110"
+          ],
+          [
+            "p:7",
+            "b:4112"
+          ]
+        ]
+      },
+      {
+        "title": "8 finds nothing",
+        "text": "An inner join would now drop Zoya Sheikh. But the mail goes to every passenger.",
+        "show": [
+          {
+            "of": "p",
+            "as": "p",
+            "name": "passenger",
+            "lit": {
+              "5": "seen",
+              "7": "seen",
+              "8": "now"
+            }
+          },
+          {
+            "of": "b",
+            "name": "booking"
+          }
+        ],
+        "links": [
+          [
+            "p:5",
+            "b:4108",
+            "seen"
+          ],
+          [
+            "p:5",
+            "b:4109",
+            "seen"
+          ],
+          [
+            "p:5",
+            "b:4110",
+            "seen"
+          ],
+          [
+            "p:7",
+            "b:4112",
+            "seen"
+          ]
+        ]
+      },
+      {
+        "title": "Write the line, and leave the rest empty",
+        "text": "The name stands there, and NULL stands where a booking would be. NULL here means: there is no partner.",
+        "show": [
+          {
+            "of": "out",
+            "name": "the list",
+            "cols": [
+              "name",
+              "pnr",
+              "train_no"
+            ],
+            "lit": {
+              "-": "now"
+            }
+          }
+        ],
+        "result": "5 rows"
+      }
+    ]
+  }
+}

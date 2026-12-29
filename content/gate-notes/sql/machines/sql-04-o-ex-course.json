@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Every course, with a teacher or without",
+  "hint": "Robotics has NULL in teacher_id. The row stays.",
+  "data": {
+    "db": "college",
+    "sql": "SELECT c.title, t.name\nFROM course c\nLEFT JOIN teacher t ON t.teacher_id = c.teacher_id"
+  }
+}
