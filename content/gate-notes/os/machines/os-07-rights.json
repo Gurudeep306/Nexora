@@ -1,0 +1,31 @@
+{
+  "kind": "system",
+  "view": "files/rights",
+  "title": "Who may do what?",
+  "wide": true,
+  "hint": "Tap a field to ask about it, and tap how the rights are kept.",
+  "data": {
+    "rights": {
+      "root": {
+        "plan": "rw"
+      },
+      "ann": {
+        "report": "rw",
+        "code": "rwx"
+      },
+      "bob": {
+        "report": "r",
+        "code": "r"
+      },
+      "web": {
+        "report": "r"
+      }
+    },
+    "objects": [
+      "report",
+      "code",
+      "plan"
+    ],
+    "ask": "web:report"
+  }
+}

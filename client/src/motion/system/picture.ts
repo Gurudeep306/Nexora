@@ -183,7 +183,36 @@ export interface FamilyPanel {
   /** Those who are there by now, in the order of birth. `cut`: the parent has ended, or this one. */
   members: { id: string; name: string; parent?: string; sub?: string; cut?: boolean; tone?: Tone; tap?: Piece['tap'] }[]
 }
-export type SystemPanel = FamilyPanel | GrantsPanel | StripsPanel | FramesPanel | PlacesPanel | ThreadsPanel | SharedPanel | PicksPanel | RoundPanel | GraphPanel
+type Tap = Piece['tap']
+/** Blocks of a disk in a grid, or, with `heads`, one column for each disk of an array or each object of a table. */
+export interface BlocksPanel {
+  id: string
+  title?: string
+  beside?: boolean
+  kind: 'blocks'
+  /** Blocks in a row: on the page, and on a phone. Left out with `heads`. */
+  per?: [wide: number, narrow: number]
+  /** A case with a light over each column: a drive. `look: 'plain'` is a name alone. */
+  heads?: { id: string; name: string; sub?: string; tone?: Tone; tap?: Tap }[]
+  look?: 'plain'
+  /** Names at the left of the rows. */
+  rows?: string[]
+  /** `no`: its number, small. `name`: what is in it; nothing: free. The same number of cells through a run. */
+  cells: { id: string; no?: string; name?: string; tone?: Tone; tap?: Tap }[]
+  /** Arrows from cell to cell. */
+  ways?: { a: string; b: string; tone?: Tone }[]
+}
+/** Cards in columns, with arrows from a card to the one it leads to: descriptors, open files, inodes. */
+export interface ChainPanel {
+  id: string
+  title?: string
+  beside?: boolean
+  kind: 'chain'
+  /** `slots`: how many cards a column has room for; the same through a run. A card keeps its slot. */
+  cols: { id: string; name: string; slots: number; cards: { id: string; slot: number; name: string; lines?: string[]; tone?: Tone; tap?: Tap }[] }[]
+  links: { a: string; b: string; tone?: Tone }[]
+}
+export type SystemPanel = BlocksPanel | ChainPanel | FamilyPanel | GrantsPanel | StripsPanel | FramesPanel | PlacesPanel | ThreadsPanel | SharedPanel | PicksPanel | RoundPanel | GraphPanel
 
 /** Writes a run: `const s = system('…'); s.step(title, why, [panels]); return s.done()`. */
 export const system = (title: string) => net(title, 'Operating Systems')

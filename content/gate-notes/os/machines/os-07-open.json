@@ -1,0 +1,10 @@
+{
+  "kind": "system",
+  "view": "files/open",
+  "title": "Everything that leads to one file",
+  "wide": true,
+  "hint": "Tap a descriptor to read through it. Open, fork, link, remove: watch the counts.",
+  "data": {
+    "first": "o0f3o1lu"
+  }
+}

@@ -446,6 +446,17 @@ When a disk dies, nothing stops. The array works on in **degraded mode**: whenev
 :::viz{#rebuild-viz spec="os-raid-and-journaling-rebuild" mode="animate" depth="standard"}
 :::
 
+**Try it: let a drive die.** Tap the name of a drive, and look at the bits of the first row. Then change the level, and the same drives die again.
+
+:::machine{#fig-raid spec="os-07-raid" depth="quick"}
+:::
+
+- **RAID 5, one drive:** nothing is lost. Each missing byte is the XOR of the other three in its row.
+- **RAID 5, two drives:** 6 of the 12 bytes are lost. There is one equation for two unknown bytes.
+- **RAID 6, any two drives:** nothing is lost. But only 8 of 16 bytes are left for data.
+- **RAID 10:** drives 1 and 3 may die together, drives 1 and 2 may not. They are a pair.
+- **Tap a data byte to write it:** 4 trips with RAID 5, 6 with RAID 6, 2 with RAID 10.
+
 :::definition{#rebuild-def term="Rebuild and the degraded window" depth="standard"}
 The **rebuild time** is the time to rewrite the failed disk's whole contents onto the replacement at
 the array's sustained rebuild rate: $t_{rebuild} = \text{disk size} / \text{rebuild rate}$. During the
@@ -696,6 +707,16 @@ There are two common strengths:
 
 :::viz{#journal2-viz spec="os-raid-and-journaling-journal2" mode="animate" depth="standard"}
 :::
+
+**Try it: when does the power fail?** Tap the write after which the lights go out. First without a journal, then with one.
+
+:::machine{#fig-crash spec="os-07-crash" depth="quick"}
+:::
+
+- **No journal, after write 1:** inode and bitmap contradict each other. fsck repairs the bitmap, but the file holds old bytes.
+- **No journal, after write 2:** worse, because the lists agree. fsck finds nothing wrong, and the file still holds old bytes.
+- **With a journal, before "commit":** as if the change had never begun.
+- **With a journal, after "commit":** the change is there, whole, wherever the power fails.
 
 ::::example{#ex-journal-count level="easy" title="Count the writes" depth="quick"}
 Appending one block to a file touches the inode, the data bitmap and the data block. How many disk
