@@ -476,5 +476,293 @@
    "trick-partners"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-03-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(x)` holds 20, 20, 15, 15, 10. How many rows does this query print?\n\n```sql\nSELECT a.x FROM t a\nWHERE (SELECT count(*) FROM t b\n       WHERE b.x > a.x) < 3;\n```",
+  "answer": 4,
+  "solution": [
+   "For 20: nobody is larger, 0.",
+   "For 15: two rows are larger, 2. That is less than 3, for both rows with 15.",
+   "For 10: four rows are larger. So **4 rows** stay."
+  ],
+  "concept": "Count the strictly larger rows; equal rows share a place.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "“The first three” is right only without ties. Both rows with 15 have the same count."
+   },
+   {
+    "answer": 2,
+    "why": "The comparison is strict. A row does not count its own equal."
+   }
+  ],
+  "blocks": [
+   "fig-top"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-03-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`emp(name, dept, sal)` has no `NULL`. Which employees does this query print?\n\n```sql\nSELECT name FROM emp e\nWHERE sal > (SELECT avg(sal)\n             FROM emp\n             WHERE dept = dept);\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "Those above the average of the own department"
+   },
+   {
+    "l": "B",
+    "t": "Those above the average of the whole table"
+   },
+   {
+    "l": "C",
+    "t": "Nobody"
+   },
+   {
+    "l": "D",
+    "t": "None: the query stops with an error"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Inside the brackets a bare `dept` means the inner `emp`, on both sides of `=`.",
+   "The condition is true for every row, so the average is taken over the whole table.",
+   "It should be `WHERE x.dept = e.dept` with an alias `x`."
+  ],
+  "concept": "A name without an alias belongs to the nearest table that has it.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That needs the outer row: `e.dept`. Here nothing refers to it."
+   },
+   {
+    "answer": "D",
+    "why": "`dept = dept` is no error. It is simply true."
+   }
+  ],
+  "blocks": [
+   "ex-names"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-03-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "`student(roll)` and `enrolled(roll, course, marks)`: `roll` is not `NULL`, `marks` may be. Which conditions keep exactly the students `s` with at least one row in `enrolled`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`EXISTS (SELECT * FROM enrolled e WHERE e.roll = s.roll)`"
+   },
+   {
+    "l": "B",
+    "t": "`EXISTS (SELECT NULL FROM enrolled e WHERE e.roll = s.roll)`"
+   },
+   {
+    "l": "C",
+    "t": "`(SELECT count(e.marks) FROM enrolled e WHERE e.roll = s.roll) > 0`"
+   },
+   {
+    "l": "D",
+    "t": "`(SELECT count(*) FROM enrolled e WHERE e.roll = s.roll) > 0`"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A and B: `EXISTS` does not look at what is selected.",
+   "C: `count(marks)` leaves out the `NULL`s. Somebody whose marks are all missing gets 0.",
+   "D: `count(*)` counts rows."
+  ],
+  "concept": "EXISTS is the same as count(*) > 0, not as count(column) > 0.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "D"
+    ],
+    "why": "`SELECT NULL` still gives a row, and a row is all that counts."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "`count(marks)` counts known marks, not rows."
+   }
+  ],
+  "blocks": [
+   "fig-exists",
+   "ex-any"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`R(a)` holds 1, 2, 3, 4, 5 and `S(a)` holds 2, 4, 4. How many rows does this query print?\n\n```sql\nSELECT a FROM R\nWHERE EXISTS\n  (SELECT max(S.a) FROM S\n   WHERE S.a = R.a);\n```",
+  "answer": 5,
+  "solution": [
+   "`max` without `GROUP BY` gives one row for every value of `R.a`, also when nothing in `S` fits: the row holds `NULL`.",
+   "`EXISTS` asks whether there is a row, and there always is one.",
+   "All **5** rows are printed."
+  ],
+  "concept": "An aggregate without GROUP BY always gives one row.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "That would be `SELECT *` in place of `max`."
+   },
+   {
+    "answer": 3,
+    "why": "`EXISTS` does not print a row for each hit, and here every row of `R` passes."
+   }
+  ],
+  "blocks": [
+   "ex-aggregate"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-03-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Which customers `c` does this query print?\n\n```sql\nSELECT c.name FROM customer c\nWHERE NOT EXISTS (\n  SELECT * FROM bill b\n  WHERE b.cid = c.cid\n    AND b.status <> 'paid');\n```\n\n`status` is not `NULL`.",
+  "options": [
+   {
+    "l": "A",
+    "t": "Those with at least one paid bill"
+   },
+   {
+    "l": "B",
+    "t": "Those with at least one bill, and all bills paid"
+   },
+   {
+    "l": "C",
+    "t": "Those with all bills paid, or with no bill"
+   },
+   {
+    "l": "D",
+    "t": "Those with no paid bill"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "A bad row is a bill of this customer that is not paid.",
+   "`NOT EXISTS`: there is none. So all bills are paid.",
+   "A customer without any bill has no bad row either."
+  ],
+  "concept": "No bad row: all are good, or there are none.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The query does not ask for a bill. Without bills there is nothing that is not paid."
+   },
+   {
+    "answer": "A",
+    "why": "One paid bill beside an open one: the open one is found, and the customer goes."
+   }
+  ],
+  "blocks": [
+   "fig-none"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-03-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Department 5 has at least one employee, and no salary is `NULL`. Which conditions mean “`e` earns more than **every** employee of department 5”?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`NOT EXISTS (SELECT * FROM emp s WHERE s.dept = 5 AND s.sal >= e.sal)`"
+   },
+   {
+    "l": "B",
+    "t": "`e.sal > ALL (SELECT sal FROM emp WHERE dept = 5)`"
+   },
+   {
+    "l": "C",
+    "t": "`e.sal > (SELECT max(sal) FROM emp WHERE dept = 5)`"
+   },
+   {
+    "l": "D",
+    "t": "`e.sal > ANY (SELECT sal FROM emp WHERE dept = 5)`"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "A: nobody in department 5 has as much or more. That is it.",
+   "B says it directly.",
+   "C: above the largest means above all.",
+   "D: above the smallest one is enough for `ANY`."
+  ],
+  "concept": "NOT EXISTS with >= , > ALL and > max say the same while the list has values and no NULL.",
+  "common_wrong": [
+   {
+    "answer": [
+     "B",
+     "C"
+    ],
+    "why": "“There is no one with as much or more” is the same sentence turned round."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "`> ANY` lets a middle salary pass."
+   }
+  ],
+  "blocks": [
+   "ex-anyone"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-03-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`supply(s, item)` holds (S1, a), (S1, b), (S2, a), (S3, b), (S3, c), (S3, d), (S4, c), (S4, d). Only the items a, b and c are `cheap(item)`. How many suppliers does this query print?\n\n```sql\nSELECT DISTINCT x.s FROM supply x\nWHERE NOT UNIQUE (\n  SELECT p.s\n  FROM supply p JOIN cheap c\n    ON c.item = p.item\n  WHERE p.s = x.s);\n```",
+  "answer": 2,
+  "solution": [
+   "For each supplier the inner query prints its name once for each **cheap** item.",
+   "S1: a, b: twice. S2: once. S3: b, c: twice. S4: only c: once.",
+   "`NOT UNIQUE` keeps S1 and S3: **2**."
+  ],
+  "concept": "NOT UNIQUE means two or more rows in the inner answer.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "S4 supplies two items, but only c is cheap."
+   },
+   {
+    "answer": 4,
+    "why": "That is `EXISTS`. `NOT UNIQUE` wants at least two rows."
+   }
+  ],
+  "blocks": [
+   "fig-unique",
+   "ex-supply"
+  ],
+  "source": "nexora"
  }
 ]

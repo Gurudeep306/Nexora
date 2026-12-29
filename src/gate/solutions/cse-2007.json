@@ -4305,6 +4305,7 @@
           "reason": "Q1 is correct."
         }
       ],
+      "shortcut": "Try department 5 with 10 and 20, and somebody with 15. This person must not be found. Q1 sees the 20 and says no. Q2 sees the 10 and says yes. So only **Q1** is right, option A.\n\n- **Works when:** you pick a salary **between** two salaries of the department.\n- **Fails when:** department 5 has one employee. Then both queries agree, and the test shows nothing.",
       "pitfalls": [
         "Reading \"> ANY\" as \"greater than any one you pick\", i.e. as > ALL."
       ],

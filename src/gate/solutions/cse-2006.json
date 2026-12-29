@@ -4773,6 +4773,7 @@
           "reason": "Both 3 and 5 are false."
         }
       ],
+      "shortcut": "Test with two customers who both have 900. Query1 gives both rank 2: wrong. Query2 gives them no row: wrong. So statement 4 holds. On an empty table both give nothing: statement 1. Option **C**.\n\n- **Works when:** you try a tie on top, and the first customer alone.\n- **Fails when:** you test only different balances. Then Query1 looks right.",
       "pitfalls": [
         "Thinking Query2 is correct because $1+$(number strictly richer) is the right formula — the inner join loses the richest customers.",
         "Forgetting that $A$ pairs with itself in Query1 ($A.balance \\le A.balance$)."

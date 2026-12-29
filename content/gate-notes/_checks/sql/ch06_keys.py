@@ -196,6 +196,101 @@ key(own("02-q07"), [o for o, m in says.items() if m == got])
 q = db(R=one("a", 1, 1, 2, 3), S=one("a", 1, 1, 1, 2, 2, 4))
 key(own("02-q08"), len(q("SELECT R.a FROM R JOIN S ON R.a = S.a")) - len(q("SELECT a FROM R WHERE a IN (SELECT a FROM S)")))
 
+# ------------------------------------------------------------ lesson 3
+for prices in itertools.permutations(range(1, 8)):
+    if prices[0] > 3:
+        continue
+    q = db(book=(["title", "price"], [[i, p] for i, p in enumerate(prices)]))
+    assert {prices[r[0]] for r in q("SELECT title FROM book AS b WHERE (SELECT count(*) FROM book AS t WHERE t.price > b.price) < 5")} == {3, 4, 5, 6, 7}
+key("cse-2005-cs-77", "D")
+
+equal, right1, right2 = set(), True, True
+for n in range(4):
+    for bal in itertools.product((1, 2, 3), repeat=n):
+        q = db(account=(["customer", "balance"], [[i, b] for i, b in enumerate(bal)]))
+        q1 = sorted(q("SELECT a.customer, count(b.customer) FROM account a, account b WHERE a.balance <= b.balance GROUP BY a.customer"))
+        q2 = sorted(q("SELECT a.customer, 1 + count(b.customer) FROM account a, account b WHERE a.balance < b.balance GROUP BY a.customer"))
+        rank = [(i, 1 + sum(x > b for x in bal)) for i, b in enumerate(bal)]
+        equal.add(q1 == q2)
+        right1 &= q1 == rank
+        right2 &= q2 == rank
+true = {k for k, v in {1: equal == {True, False}, 2: right1 and right2, 3: right1 and not right2, 4: not right1 and not right2}.items() if v}
+key("cse-2006-cs-67", {(1, 3): "B", (1, 4): "C"}[tuple(sorted(true))])
+
+t = printed("cse-2010-cs-19")
+q = db(passenger=t[0], reservation=t[1])
+key("cse-2010-cs-19", {(0, 1): "A", (1, 2): "B", (1, 3): "C", (1, 5): "D"}[tuple(sorted(r[0] for r in q("SELECT pid FROM reservation WHERE class = 'AC' AND EXISTS (SELECT * FROM passenger WHERE age > 65 AND passenger.pid = reservation.pid)")))])
+
+options = dict(re.findall(r"^([A-D])\)\s*(SELECT.*);?$", "\n".join(f"{o.get('label', o.get('l'))}) {o.get('text', o.get('t'))}" for o in BANK["cse-2025-2-cs-44"]["options"]), re.M))
+assert len(options) == 4, options
+good = []
+for o, sql in options.items():
+    ok = True
+    for k in range(4):
+        for en in itertools.combinations([(1, 1470), (1, 9), (2, 1470), (3, 9)], k):
+            q = db(Students=(["rollno", "name", "age", "cgpa"], [[1, "x", 1, 1], [2, "y", 1, 1], [3, "z", 1, 1]]), Courses=one("courseno", 1470, 9), Enrolled=(["rollno", "courseno", "grade"], [[*e, "A"] for e in en]))
+            try:
+                ok &= sorted(r[0] for r in q(sql.strip("`").rstrip(";"))) == sorted({1: "x", 2: "y", 3: "z"}[r] for r, c in en if c == 1470)
+            except sqlite3.OperationalError:
+                ok = False
+    if ok:
+        good.append(o)
+key("cse-2025-2-cs-44", good)
+
+means = {"A": lambda r: "GOOD" in r, "B": lambda r: r.count("GOOD") <= 1, "C": lambda r: "GOOD" not in r, "D": lambda r: set(r) == {"GOOD"}}
+fits = set(means)
+for k in (1, 2, 3):
+    for r in itertools.product(("GOOD", "BAD"), repeat=k):
+        q = db(employee=one("empId", 1), customer=(["custId", "salesRepId", "rating"], [[i, 1, x] for i, x in enumerate(r)]))
+        hit = bool(q("SELECT empId FROM employee e WHERE NOT EXISTS (SELECT custId FROM customer c WHERE c.salesRepId = e.empId AND c.rating <> 'GOOD')"))
+        fits = {o for o in fits if means[o](r) == hit}
+key("cse-2014-3-cs-54", sorted(fits))
+
+q1ok = q2ok = True
+for d5 in itertools.product((1, 2, 3), repeat=2):
+    for mine in (1, 2, 3, 4):
+        q = db(employee=(["empId", "department", "salary"], [[1, "5", d5[0]], [2, "5", d5[1]], [3, "4", mine]]))
+        want = {i for i, s in ((1, d5[0]), (2, d5[1]), (3, mine)) if s > max(d5)}
+        q1ok &= {r[0] for r in q("SELECT e.empId FROM employee e WHERE NOT EXISTS (SELECT * FROM employee s WHERE s.department = '5' AND s.salary >= e.salary)")} == want
+        q2ok &= {i for i, s in ((1, d5[0]), (2, d5[1]), (3, mine)) if any_(s, ">", d5)} == want
+key("cse-2007-cs-61", {(True, False): "A", (False, True): "B", (True, True): "C", (False, False): "D"}[(q1ok, q2ok)])
+
+
+def repeated(rows):
+    return len(set(rows)) < len(rows)
+
+
+means = {"A": lambda n: n == 0, "B": lambda n: n == 1, "C": lambda n: n >= 1, "D": lambda n: n >= 2}
+fits = set(means)
+for n in range(5):
+    q = db(supply=(["supplierid", "itemcode"], [["s", i] for i in range(n)] + [["s", 99]]), inventory=(["itemcode", "warehouse"], [[i, "Nagpur"] for i in range(5)] + [[99, "Pune"]]))
+    hit = repeated(q("SELECT p.supplierid FROM inventory, supply AS p WHERE p.supplierid = 's' AND p.itemcode = inventory.itemcode AND inventory.warehouse = 'Nagpur'"))
+    fits = {o for o in fits if means[o](n) == hit}
+key("it-2005-cs-69", sorted(fits))
+
+q = db(t=one("x", 20, 20, 15, 15, 10))
+key(own("03-q01"), len(q("SELECT a.x FROM t a WHERE (SELECT count(*) FROM t b WHERE b.x > a.x) < 3")))
+q = db(emp=(["name", "dept", "sal"], [["a", 1, 1], ["b", 1, 3], ["c", 2, 10], ["d", 2, 20]]))
+got = {r[0] for r in q("SELECT name FROM emp e WHERE sal > (SELECT avg(sal) FROM emp WHERE dept = dept)")}
+key(own("03-q02"), [o for o, m in {"A": {"b", "d"}, "B": {"c", "d"}, "C": set()}.items() if m == got])
+q = db(student=one("roll", 1, 2, 3), enrolled=(["roll", "course", "marks"], [[1, "x", 50], [2, "x", None]]))
+conds = {"A": "EXISTS (SELECT * FROM enrolled e WHERE e.roll = s.roll)", "B": "EXISTS (SELECT NULL FROM enrolled e WHERE e.roll = s.roll)", "C": "(SELECT count(e.marks) FROM enrolled e WHERE e.roll = s.roll) > 0", "D": "(SELECT count(*) FROM enrolled e WHERE e.roll = s.roll) > 0"}
+key(own("03-q03"), [o for o, c in conds.items() if q(f"SELECT roll FROM student s WHERE {c} ORDER BY 1") == [(1,), (2,)]])
+q = db(R=one("a", 1, 2, 3, 4, 5), S=one("a", 2, 4, 4))
+key(own("03-q04"), len(q("SELECT a FROM R WHERE EXISTS (SELECT max(S.a) FROM S WHERE S.a = R.a)")))
+q = db(customer=one("cid", 1, 2, 3, 4), bill=(["cid", "status"], [[1, "paid"], [1, "open"], [2, "paid"], [2, "paid"], [3, "open"]]))
+got = {r[0] for r in q("SELECT cid FROM customer c WHERE NOT EXISTS (SELECT * FROM bill b WHERE b.cid = c.cid AND b.status <> 'paid')")}
+key(own("03-q05"), [o for o, m in {"A": {1, 2}, "B": {2}, "C": {2, 4}, "D": {3, 4}}.items() if m == got])
+fits = {"A", "B", "C", "D"}
+for d5 in itertools.product((1, 2, 3), repeat=2):
+    for x in (1, 2, 3, 4):
+        for o, v in {"A": not any(y >= x for y in d5), "B": all_(x, ">", d5), "C": x > max(d5), "D": any_(x, ">", d5)}.items():
+            if v != all(x > y for y in d5):
+                fits.discard(o)
+key(own("03-q06"), sorted(fits))
+q = db(supply=(["s", "item"], [r.split() for r in "S1 a,S1 b,S2 a,S3 b,S3 c,S3 d,S4 c,S4 d".split(",")]), cheap=one("item", "a", "b", "c"))
+key(own("03-q07"), sum(repeated(q(f"SELECT p.s FROM supply p JOIN cheap c ON c.item = p.item WHERE p.s = '{s}'")) for s in ("S1", "S2", "S3", "S4")))
+
 # ------------------------------------------------------------ nothing forgotten
 CHECKED_BY_HAND = {"cse-2001-b-69-b"}  # a query to write; PostgreSQL runs it in the lesson
 missing = set(MINE) - done

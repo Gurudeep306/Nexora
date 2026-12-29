@@ -1810,6 +1810,7 @@
           "reason": "pid 5 has no Passenger row, so EXISTS is false."
         }
       ],
+      "shortcut": "First cross out what is not AC. Left are the pids 0, 1, 5, 3. Passenger 0 is 65, not above 65. Passenger 5 is not in the table. **1 and 3**, option C.\n\n- **Works when:** `EXISTS` is tied to the row by `pid`: one yes or no for each reservation.\n- **Fails when:** you read `>` as `>=`. Then 0 would stay.",
       "verification": "Equivalent join: Reservation ⋈ Passenger on pid with class = 'AC' and age > 65 → pids 1, 3.",
       "animation": {
         "kind": "table",

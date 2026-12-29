@@ -568,5 +568,281 @@
     "sql": "DELETE FROM enrolled;"
    }
   ]
+ },
+ {
+  "id": "nx-sql-06-03-s01",
+  "title": "Dearer than usual for the class",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "Correlated",
+   "Own group"
+  ],
+  "ask": "Print `train_no`, `class` and `amount` of every fare above the **average fare of its class**.",
+  "hints": [
+   "For one row, say 3A: what is the average of 3A?",
+   "Replace the typed class by the class of the outer row: `x.class = f.class`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT f.train_no, f.class, f.amount\nFROM fare f\nWHERE f.amount > (SELECT avg(x.amount)\n                  FROM fare x\n                  WHERE x.class = f.class);",
+    "name": "A question for each row"
+   },
+   {
+    "sql": "SELECT f.train_no, f.class, f.amount\nFROM fare f\nJOIN (SELECT class, avg(amount) AS mean\n      FROM fare\n      GROUP BY class) t ON t.class = f.class\nWHERE f.amount > t.mean;",
+    "name": "A table of averages",
+    "note": "Each average is worked out once."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT train_no, class, amount FROM fare WHERE amount > (SELECT avg(amount) FROM fare)",
+    "why": "This is the average of all fares. The question asks for the own class."
+   },
+   {
+    "sql": "SELECT f.train_no, f.class, f.amount FROM fare f WHERE f.amount >= (SELECT avg(x.amount) FROM fare x WHERE x.class = f.class)",
+    "why": "A fare that is exactly the average is not above it."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the chair car differs",
+    "sql": "UPDATE fare SET amount = 900 WHERE train_no = 29102;"
+   },
+   {
+    "name": "all fares are equal",
+    "sql": "UPDATE fare SET amount = 700;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-06-03-s02",
+  "title": "The last booking of each passenger",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Correlated",
+   "Latest row"
+  ],
+  "ask": "Print `pid`, `pnr` and `day` of the booking with the **latest day** of each passenger. If somebody has two bookings on this day, print both.",
+  "hints": [
+   "What is the latest day of passenger 1? Of passenger 2?",
+   "`b.day = (SELECT max(x.day) … WHERE x.pid = b.pid)`",
+   "Or say it the other way: there is no later booking of the same passenger."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT b.pid, b.pnr, b.day\nFROM booking b\nWHERE b.day = (SELECT max(x.day)\n               FROM booking x\n               WHERE x.pid = b.pid);",
+    "name": "Equal to the own maximum"
+   },
+   {
+    "sql": "SELECT b.pid, b.pnr, b.day\nFROM booking b\nWHERE NOT EXISTS (SELECT *\n                  FROM booking x\n                  WHERE x.pid = b.pid AND x.day > b.day);",
+    "name": "No later one",
+    "note": "The same sentence, turned round."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT pid, pnr, day FROM booking WHERE day = (SELECT max(day) FROM booking)",
+    "why": "This is the latest day of all bookings, not of each passenger."
+   },
+   {
+    "sql": "SELECT pid, max(pnr) AS pnr, max(day) AS day FROM booking GROUP BY pid",
+    "why": "The largest `pnr` need not belong to the latest day. The two maxima may come from different rows."
+   }
+  ],
+  "cases": [
+   {
+    "name": "an older number with a later day",
+    "sql": "UPDATE booking SET status = 'CAN', seat_no = NULL WHERE pnr = 4101; UPDATE booking SET day = '2027-01-21' WHERE pnr = 4103; INSERT INTO booking VALUES (4301, 1, 29101, '2027-01-15', NULL, 'WL');"
+   },
+   {
+    "name": "two on the last day",
+    "sql": "INSERT INTO booking VALUES (4302, 7, 29102, '2027-01-17', NULL, 'WL');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-06-03-s03",
+  "title": "The two best salaries of each department",
+  "level": "hard",
+  "db": "company",
+  "tags": [
+   "Correlated count",
+   "Top n of a group"
+  ],
+  "ask": "Print `dept_id`, `name` and `salary` of everybody whose salary is among the **two highest different salaries** of the own department. People without a department are left out.",
+  "hints": [
+   "For one employee: how many **different** higher salaries are there in the department?",
+   "0 or 1 higher ones: among the two highest.",
+   "`count(DISTINCT x.salary)`, because two people with one salary are one step on the ladder."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT e.dept_id, e.name, e.salary\nFROM emp e\nWHERE e.dept_id IS NOT NULL\n  AND (SELECT count(DISTINCT x.salary)\n       FROM emp x\n       WHERE x.dept_id = e.dept_id\n         AND x.salary > e.salary) < 2;",
+    "name": "Count the higher ones"
+   },
+   {
+    "sql": "SELECT dept_id, name, salary\nFROM (SELECT dept_id, name, salary,\n             dense_rank() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS place\n      FROM emp\n      WHERE dept_id IS NOT NULL) t\nWHERE place <= 2;",
+    "name": "With dense_rank",
+    "note": "Window functions come in the next chapter. They read the table once."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT e.dept_id, e.name, e.salary FROM emp e WHERE e.dept_id IS NOT NULL AND (SELECT count(*) FROM emp x WHERE x.dept_id = e.dept_id AND x.salary > e.salary) < 2",
+    "why": "`count(*)` counts people. If two share the top, the second salary already has two people above it. Count different salaries."
+   },
+   {
+    "sql": "SELECT e.dept_id, e.name, e.salary FROM emp e WHERE (SELECT count(DISTINCT x.salary) FROM emp x WHERE x.dept_id = e.dept_id AND x.salary > e.salary) < 2",
+    "why": "Jai has no department, finds nobody above, and is printed. The question leaves such people out."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two share the top of Engineering",
+    "sql": "UPDATE emp SET salary = 250000 WHERE emp_id = 2;"
+   },
+   {
+    "name": "one salary for all",
+    "sql": "UPDATE emp SET salary = 50000;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-06-03-s04",
+  "title": "Trains with a waiting list",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "EXISTS"
+  ],
+  "ask": "Print `train_no` and `name` of the trains for which **at least one** booking is waiting (`status = 'WL'`). Each train once.",
+  "hints": [
+   "For one train: is there a booking with this `train_no` and `'WL'`?",
+   "Do not forget the bridge between the two tables."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT t.train_no, t.name\nFROM train t\nWHERE EXISTS (SELECT *\n              FROM booking b\n              WHERE b.train_no = t.train_no AND b.status = 'WL');",
+    "name": "EXISTS"
+   },
+   {
+    "sql": "SELECT train_no, name\nFROM train\nWHERE train_no IN (SELECT train_no FROM booking WHERE status = 'WL');",
+    "name": "IN",
+    "note": "One column ties the tables, so `IN` says the same."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT t.train_no, t.name FROM train t WHERE EXISTS (SELECT * FROM booking b WHERE b.status = 'WL')",
+    "why": "Nothing ties the booking to the train. One waiting booking anywhere, and every train is printed."
+   },
+   {
+    "sql": "SELECT t.train_no, t.name FROM train t JOIN booking b ON b.train_no = t.train_no WHERE b.status = 'WL'",
+    "why": "A train with two waiting bookings comes twice."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two are waiting for one train",
+    "sql": "INSERT INTO booking VALUES (4401, 3, 29205, '2027-01-16', NULL, 'WL');"
+   },
+   {
+    "name": "nobody is waiting",
+    "sql": "UPDATE booking SET status = 'CAN' WHERE status = 'WL';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-06-03-s05",
+  "title": "Everything was delivered",
+  "level": "medium",
+  "db": "shop",
+  "tags": [
+   "NOT EXISTS",
+   "All"
+  ],
+  "ask": "Print `name` of the customers who have **at least one** order and whose orders are **all** `'delivered'`.",
+  "hints": [
+   "What is a bad row? An order of this customer with another status.",
+   "No bad row: `NOT EXISTS`. Who passes although nothing was ordered?"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT c.name\nFROM customer c\nWHERE EXISTS (SELECT * FROM orders o\n              WHERE o.customer_id = c.customer_id)\n  AND NOT EXISTS (SELECT * FROM orders o\n                  WHERE o.customer_id = c.customer_id\n                    AND o.status <> 'delivered');",
+    "name": "One, and no bad one"
+   },
+   {
+    "sql": "SELECT c.name\nFROM customer c\nJOIN orders o ON o.customer_id = c.customer_id\nGROUP BY c.customer_id, c.name\nHAVING count(*) = count(*) FILTER (WHERE o.status = 'delivered');",
+    "name": "Compare two counts",
+    "note": "All rows of the group are good ones."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT c.name FROM customer c WHERE NOT EXISTS (SELECT * FROM orders o WHERE o.customer_id = c.customer_id AND o.status <> 'delivered')",
+    "why": "Elsa has no order, so no bad one either. Ask for at least one order too."
+   },
+   {
+    "sql": "SELECT c.name FROM customer c WHERE EXISTS (SELECT * FROM orders o WHERE o.customer_id = c.customer_id AND o.status = 'delivered')",
+    "why": "One delivered order is enough here. The question says all."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one of three comes back",
+    "sql": "UPDATE orders SET status = 'returned' WHERE order_id = 3;"
+   },
+   {
+    "name": "a second customer called Bina with an open order",
+    "sql": "INSERT INTO customer VALUES (6, 'Bina', 'Delhi', '2026-03-09'); INSERT INTO orders VALUES (30, 6, '2026-03-20', 'pending');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-06-03-s06",
+  "title": "At most one confirmed booking",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "At most one"
+  ],
+  "ask": "Print `pid` and `name` of the passengers with **at most one** confirmed booking (`'CNF'`), also those with none.",
+  "hints": [
+   "Count for each passenger. What is the count for Zoya?",
+   "A group exists only for somebody who has a row. Start from `passenger`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT p.pid, p.name\nFROM passenger p\nWHERE (SELECT count(*)\n       FROM booking b\n       WHERE b.pid = p.pid AND b.status = 'CNF') <= 1;",
+    "name": "Count for each"
+   },
+   {
+    "sql": "SELECT p.pid, p.name\nFROM passenger p\nLEFT JOIN booking b ON b.pid = p.pid AND b.status = 'CNF'\nGROUP BY p.pid, p.name\nHAVING count(b.pnr) <= 1;",
+    "name": "LEFT JOIN and a group",
+    "note": "The status belongs in `ON`, or the passengers without a hit are lost."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT p.pid, p.name FROM passenger p JOIN booking b ON b.pid = p.pid WHERE b.status = 'CNF' GROUP BY p.pid, p.name HAVING count(*) <= 1",
+    "why": "Who has no confirmed booking forms no group and is missing."
+   },
+   {
+    "sql": "SELECT p.pid, p.name FROM passenger p WHERE (SELECT count(*) FROM booking b WHERE b.pid = p.pid) <= 1",
+    "why": "This counts waiting and cancelled bookings too."
+   }
+  ],
+  "cases": [
+   {
+    "name": "nobody has booked",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
+   },
+   {
+    "name": "two waiting bookings",
+    "sql": "INSERT INTO booking VALUES (4501, 8, 29205, '2027-01-16', NULL, 'WL'), (4502, 8, 29101, '2027-01-15', NULL, 'WL');"
+   }
+  ]
  }
 ]
