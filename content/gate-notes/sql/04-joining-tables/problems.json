@@ -1,85 +1,85 @@
 [
  {
   "id": "nx-sql-04-01-s01",
-  "title": "The exam notice",
+  "title": "Who travels when?",
   "level": "easy",
-  "db": "college",
+  "db": "railway",
   "tags": [
    "Two tables"
   ],
-  "ask": "Print the `name` of each student and the `building` of the student's department. A student without a department is left out.",
+  "ask": "Print the `name` of the passenger and the `day` for **every booking**, whatever its status.",
   "hints": [
-   "Which table holds the building? Which column of `student` leads there?",
-   "The bridge is `dept_id`: it stands in both tables."
+   "Which table holds the day? Which column of `booking` leads to the name?",
+   "The bridge is `pid`: it stands in both tables."
   ],
   "solutions": [
    {
-    "sql": "SELECT s.name, d.building\nFROM student s\nJOIN department d ON d.dept_id = s.dept_id;",
+    "sql": "SELECT p.name, b.day\nFROM booking b\nJOIN passenger p ON p.pid = b.pid;",
     "name": "JOIN … ON"
    },
    {
-    "sql": "SELECT s.name, d.building\nFROM student s, department d\nWHERE d.dept_id = s.dept_id;",
+    "sql": "SELECT p.name, b.day\nFROM booking b, passenger p\nWHERE p.pid = b.pid;",
     "name": "Comma and WHERE",
     "note": "The older way. It gives the same rows."
    }
   ],
   "wrong": [
    {
-    "sql": "SELECT s.name, d.building FROM student s, department d",
-    "why": "Nothing connects the two tables, so every student stands beside every building. Write the condition with `dept_id`."
+    "sql": "SELECT p.name, b.day FROM booking b, passenger p",
+    "why": "Nothing connects the two tables, so every booking stands beside every passenger. Write the condition with `pid`."
    },
    {
-    "sql": "SELECT s.name, building FROM student s NATURAL JOIN department",
-    "why": "`NATURAL JOIN` compares **every** column name that both tables have. Here that is `dept_id`, but also `name`: no student is called like a department."
+    "sql": "SELECT DISTINCT p.name, b.day FROM booking b JOIN passenger p ON p.pid = b.pid",
+    "why": "Two passengers are called Ravi Kumar, and both travel on 15 January. `DISTINCT` makes one line of them."
    },
    {
-    "sql": "SELECT DISTINCT s.name, d.building FROM student s JOIN department d ON d.dept_id = s.dept_id",
-    "why": "Two students of one department may have the same name. `DISTINCT` makes one line of them."
+    "sql": "SELECT p.name, b.day FROM booking b JOIN passenger p ON p.pid = b.pid WHERE b.status = 'CNF'",
+    "why": "The question asks for every booking. Yours leaves out the waiting and the cancelled ones."
    }
   ],
   "cases": [
    {
-    "name": "two students called Asha in one department",
-    "sql": "INSERT INTO student VALUES (20, 'Asha', 'CS', 1, 7.0);"
+    "name": "a passenger with two bookings on one day",
+    "sql": "INSERT INTO booking VALUES (4120, 3, 29311, '2027-01-16', NULL, 'WL');"
    },
    {
-    "name": "nobody has a department",
-    "sql": "UPDATE student SET dept_id = NULL;"
+    "name": "nobody has booked anything",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
    }
   ]
  },
  {
   "id": "nx-sql-04-01-s02",
-  "title": "Who teaches what?",
+  "title": "Where does the train go?",
   "level": "easy",
-  "db": "college",
+  "db": "railway",
   "tags": [
    "Two tables"
   ],
-  "ask": "Print the `title` of each course and the `name` of the teacher who gives it. Courses without a teacher are left out.",
+  "ask": "Print `train_no`, the `name` of the train and the `city` where it **arrives**.",
   "hints": [
-   "A course says who gives it. In which column?",
-   "`course.dept_id` is the department that owns the course. That is not the teacher."
+   "A train names two stations. Which column is the end of the journey?",
+   "`station.code` is the key. Compare it with `to_code`."
   ],
   "solutions": [
    {
-    "sql": "SELECT c.title, t.name\nFROM course c\nJOIN teacher t ON t.teacher_id = c.teacher_id;"
+    "sql": "SELECT t.train_no, t.name, s.city\nFROM train t\nJOIN station s ON s.code = t.to_code;"
    }
   ],
   "wrong": [
    {
-    "sql": "SELECT c.title, t.name FROM course c JOIN teacher t ON t.dept_id = c.dept_id",
-    "why": "You joined on `dept_id`. That finds every teacher of the department, not the one who gives the course."
+    "sql": "SELECT t.train_no, t.name, s.city FROM train t JOIN station s ON s.code = t.from_code",
+    "why": "You joined on `from_code`. That is the city where the train starts."
+   },
+   {
+    "sql": "SELECT t.train_no, s.name, s.city FROM train t JOIN station s ON s.code = t.to_code",
+    "why": "Both tables have a column `name`. You printed the name of the station."
    }
   ],
   "cases": [
    {
-    "name": "two teachers with one name",
-    "sql": "INSERT INTO teacher VALUES ('T9', 'Meera', 'EE', 50000, NULL); UPDATE course SET teacher_id = 'T9' WHERE course_id = 'C6';"
-   },
-   {
-    "name": "a teacher gives a course of another department",
-    "sql": "UPDATE course SET teacher_id = 'T3' WHERE course_id = 'C1';"
+    "name": "a train to Bhopal",
+    "sql": "INSERT INTO train VALUES (29500, 'Narmada Link', 'JP', 'BPL', '09:15', NULL);"
    }
   ]
  },

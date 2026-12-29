@@ -2,28 +2,28 @@
   "kind": "sql",
   "view": "compare/two",
   "title": "With the bridge, and without it",
-  "hint": "Zoya belongs to no department, and still stands in the second answer.",
+  "hint": "Meera has no booking on this train, and still stands in the second answer.",
   "data": {
-    "db": "college",
+    "db": "railway",
     "names": [
       "With the bridge",
       "Without it"
     ],
     "asks": {
-      "a": "SELECT s.name\nFROM student s, department d\nWHERE s.dept_id = d.dept_id\n  AND d.building = 'Block A'\n  AND s.cgpa > 8.5",
-      "b": "SELECT s.name\nFROM student s, department d\nWHERE d.building = 'Block A'\n  AND s.cgpa > 8.5"
+      "a": "SELECT p.name\nFROM booking b, passenger p\nWHERE b.pid = p.pid\n  AND b.train_no = 29311\n  AND b.status = 'CNF'\n  AND p.city = 'Mumbai'",
+      "b": "SELECT p.name\nFROM booking b, passenger p\nWHERE b.train_no = 29311\n  AND b.status = 'CNF'\n  AND p.city = 'Mumbai'"
     },
     "lit": [
       [
-        "s.dept_id = d.dept_id"
+        "b.pid = p.pid"
       ],
       [
-        "d.building = 'Block A'"
+        "b.train_no = 29311"
       ]
     ],
     "say": [
-      "The bridge first keeps each student beside the own department. Then the filters choose.",
-      "Every good student is paired with the one department in Block A, whether they belong to it or not.",
+      "The bridge first keeps each booking beside its own passenger. Then the filters choose.",
+      "Every passenger from Mumbai is paired with the one confirmed booking, whether it is theirs or not.",
       "One name too many, and no error. A wrong join often looks like a right answer."
     ]
   }
