@@ -1,0 +1,27 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Eight rows or four?",
+  "data": {
+    "db": "railway",
+    "asks": {
+      "a": "SELECT city\nFROM passenger",
+      "b": "SELECT DISTINCT city\nFROM passenger"
+    },
+    "names": [
+      "SELECT city",
+      "the answer of algebra"
+    ],
+    "say": [
+      "SQL takes the city out of each row. Eight passengers, eight rows.",
+      "π[city](passenger) is a set, and a set holds nothing twice. DISTINCT makes SQL do the same.",
+      "The marked rows are repeats. No new city is among them."
+    ],
+    "lit": [
+      [],
+      [
+        "DISTINCT"
+      ]
+    ]
+  }
+}

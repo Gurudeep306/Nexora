@@ -1478,5 +1478,229 @@
    "fig-lateral"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-07-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which query is $\\pi_{a}(\\sigma_{b = 5}(r))$ for every table $r(a, b)$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`SELECT a FROM r WHERE b = 5`"
+   },
+   {
+    "l": "B",
+    "t": "`SELECT DISTINCT a FROM r WHERE b = 5`"
+   },
+   {
+    "l": "C",
+    "t": "`SELECT DISTINCT * FROM r WHERE b = 5`"
+   },
+   {
+    "l": "D",
+    "t": "`SELECT a FROM r GROUP BY a HAVING b = 5`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "σ is `WHERE`, π is `SELECT`.",
+   "The result of π is a set, so `DISTINCT` is needed: a may stand in several rows with b = 5."
+  ],
+  "concept": "π is SELECT DISTINCT.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "For the rows (1, 5) twice, or with a third column, it gives 1 twice."
+   },
+   {
+    "answer": "D",
+    "why": "`b` is neither grouped nor inside a function, so this does not even run."
+   }
+  ],
+  "blocks": [
+   "fig-cities"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-07-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$r(a)$ holds 1, 2, 3, 4 and $s(b)$ holds 5, 6, 7. How many rows more does `SELECT r.a FROM r, s` have than $\\pi_{a}(r \\times s)$?",
+  "answer": 8,
+  "solution": [
+   "SQL: $4 \\cdot 3 = 12$ rows.",
+   "As a set: 4 values.",
+   "$12 - 4 = 8$."
+  ],
+  "concept": "Repeats stay in SQL.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "That is the number of rows, not the difference."
+   },
+   {
+    "answer": 0,
+    "why": "They hold the same values, but SQL keeps each one three times."
+   }
+  ],
+  "blocks": [
+   "ex-product"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-07-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "$t(a)$ holds 1, 2 and NULL. Which statements are true?\n\n1. `SELECT a FROM t WHERE a = 1 OR a <> 1` has 3 rows.\n2. `SELECT a FROM t EXCEPT SELECT a FROM t` is empty.\n3. `SELECT a FROM t WHERE a NOT IN (SELECT a FROM t)` is empty.",
+  "options": [
+   {
+    "l": "A",
+    "t": "1 and 2"
+   },
+   {
+    "l": "B",
+    "t": "2 and 3"
+   },
+   {
+    "l": "C",
+    "t": "only 2"
+   },
+   {
+    "l": "D",
+    "t": "all three"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "1: the row with NULL is dropped, 2 rows are left. False.",
+   "2: `EXCEPT` treats NULL as equal to NULL, so all rows go. True.",
+   "3: 1 and 2 are found. NULL gives unknown. Nothing is left. True."
+  ],
+  "concept": "WHERE loses NULL, EXCEPT does not.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "For NULL, both `a = 1` and `a <> 1` are unknown."
+   },
+   {
+    "answer": "C",
+    "why": "The third one is empty too, though for two different reasons."
+   }
+  ],
+  "blocks": [
+   "fig-null",
+   "ex-return"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-07-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Which SQL condition stands for $\\forall b \\in booking\\,(b.pid = p.pid \\Rightarrow b.status = \\text{'CNF'})$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`EXISTS (… WHERE b.pid = p.pid AND b.status = 'CNF')`"
+   },
+   {
+    "l": "B",
+    "t": "`NOT EXISTS (… WHERE b.pid = p.pid AND b.status <> 'CNF')`"
+   },
+   {
+    "l": "C",
+    "t": "`NOT EXISTS (… WHERE b.pid <> p.pid AND b.status = 'CNF')`"
+   },
+   {
+    "l": "D",
+    "t": "`NOT EXISTS (… WHERE b.pid = p.pid AND b.status = 'CNF')`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "∀ becomes ¬∃¬.",
+   "The opposite of “own ⇒ confirmed” is “own **and not** confirmed”."
+  ],
+  "concept": "Turn round only what stands behind the arrow.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "One confirmed booking would be enough. All are asked for."
+   },
+   {
+    "answer": "D",
+    "why": "That says: no confirmed booking at all."
+   }
+  ],
+  "blocks": [
+   "ex-arrow"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-07-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$r(a, b)$ holds (1, 1), (1, 2), (2, 2), (2, 3), (3, 3). What is the difference between `SELECT sum(a) FROM r` and `SELECT sum(a) FROM (SELECT DISTINCT a FROM r) x`?",
+  "answer": 3,
+  "solution": [
+   "All rows: $1 + 1 + 2 + 2 + 3 = 9$.",
+   "The set $\\pi_a(r)$ is {1, 2, 3}, sum 6.",
+   "$9 - 6 = 3$."
+  ],
+  "concept": "First ask whether the sum runs over rows or over a set.",
+  "common_wrong": [
+   {
+    "answer": 0,
+    "why": "The sum over all rows counts 1 and 2 twice."
+   }
+  ],
+  "blocks": [
+   "fig-join"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-07-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`emp(id PRIMARY KEY, name, dept)` and `dept(d PRIMARY KEY, dname)`. Which query can give the same row twice?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`SELECT id, name FROM emp`"
+   },
+   {
+    "l": "B",
+    "t": "`SELECT id, dname FROM emp JOIN dept ON dept = d`"
+   },
+   {
+    "l": "C",
+    "t": "`SELECT d, dname FROM emp JOIN dept ON dept = d`"
+   },
+   {
+    "l": "D",
+    "t": "`SELECT id FROM emp WHERE dept IN (SELECT d FROM dept)`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "A, B and D show `id`. Each row of the result stands for one employee, and `id` names it.",
+   "C shows only the department. With two employees it comes twice."
+  ],
+  "concept": "The key of the many side is missing.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`d` is a key of dept, so each employee has at most one partner."
+   }
+  ],
+  "blocks": [
+   "ex-key"
+  ],
+  "source": "nexora"
  }
 ]

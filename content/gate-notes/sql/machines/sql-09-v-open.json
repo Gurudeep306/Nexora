@@ -1,0 +1,86 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "The name opens into its query",
+  "hint": "The answer is the same on the last three steps. Only the text changes.",
+  "data": {
+    "db": "railway",
+    "setup": "CREATE OR REPLACE VIEW waiting AS SELECT pnr, pid, train_no, status FROM booking WHERE status = 'WL';",
+    "asks": {
+      "waiting": "SELECT pnr, pid, train_no FROM waiting ORDER BY pnr",
+      "q": "SELECT pnr, pid FROM waiting WHERE train_no = 29205",
+      "booking": "SELECT pnr, pid, train_no, status FROM booking WHERE train_no = 29205 ORDER BY pnr"
+    },
+    "steps": [
+      {
+        "title": "What is stored",
+        "text": "Only this text, under the name waiting. Not a single row is stored with it.",
+        "sql": "CREATE VIEW waiting AS\nSELECT pnr, pid, train_no, status\nFROM booking\nWHERE status = 'WL'",
+        "lit": [
+          "VIEW waiting"
+        ],
+        "show": []
+      },
+      {
+        "title": "A query uses the name",
+        "text": "It reads like a table with four columns.",
+        "sql": "SELECT pnr, pid\nFROM waiting\nWHERE train_no = 29205",
+        "lit": [
+          "waiting"
+        ],
+        "show": [
+          {
+            "of": "q",
+            "name": "the answer"
+          }
+        ]
+      },
+      {
+        "title": "The name is replaced by its query",
+        "text": "PostgreSQL puts the stored text in brackets where the name stood.",
+        "sql": "SELECT pnr, pid\nFROM (SELECT pnr, pid, train_no, status\n      FROM booking\n      WHERE status = 'WL') waiting\nWHERE train_no = 29205",
+        "lit": [
+          "(SELECT pnr, pid, train_no, status\n      FROM booking\n      WHERE status = 'WL')"
+        ],
+        "show": [
+          {
+            "of": "q",
+            "name": "the answer"
+          }
+        ]
+      },
+      {
+        "title": "Two conditions on one table",
+        "text": "The brackets melt away. An index on train_no helps, as if you had asked the table yourself.",
+        "sql": "SELECT pnr, pid\nFROM booking\nWHERE status = 'WL'\n  AND train_no = 29205",
+        "lit": [
+          "status = 'WL'",
+          "train_no = 29205"
+        ],
+        "show": [
+          {
+            "of": "booking",
+            "soft": [
+              "pid"
+            ],
+            "marks": {
+              "4102": "no",
+              "4105": "no",
+              "4109": "yes"
+            }
+          },
+          {
+            "of": "q",
+            "name": "the answer"
+          }
+        ],
+        "links": [
+          [
+            "booking:4109",
+            "q:4109"
+          ]
+        ]
+      }
+    ]
+  }
+}

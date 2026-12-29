@@ -20,7 +20,7 @@ are in [`docs/ui/sql-figures.md`](../../ui/sql-figures.md).
 | 3 | Working with values | `03-working-with-values` | A | 4 | 12 | 0 | 0 |
 | 4 | Joining tables | `04-joining-tables` | B | 5 | 17 | 13 | 1 |
 | 5 | Groups and totals | `05-groups-and-totals` | C | 6 | 18 | 10 | 3 |
-| 6 | Queries inside queries | `06-queries-inside-queries` | D | 6 | 21 | 24 | 6 |
+| 6 | Queries inside queries | `06-queries-inside-queries` | D, Base | 7 | 24 | 24 | 6 |
 | 7 | Window functions | `07-window-functions` | E | 4 | 12 | 0 | 0 |
 | 8 | Recursive queries | `08-recursive-queries` | E | 2 | 6 | 0 | 0 |
 | 9 | Making and changing tables | `09-making-and-changing-tables` | F, Base | 5 | 16 | 2 | 0 |
@@ -30,7 +30,7 @@ are in [`docs/ui/sql-figures.md`](../../ui/sql-figures.md).
 | 13 | Interview patterns | `13-interview-patterns` | H | 6 | 20 | 0 | 0 |
 | 14 | Other databases, JSON and arrays | `14-other-databases` | H | 3 | 6 | 0 | 0 |
 | 15 | Mastery | `15-mastery` | Base | 3 | 3 | 0 | 0 |
-| | **Total** | | | **60** | **179** | **53** | **11** |
+| | **Total** | | | **61** | **182** | **53** | **11** |
 
 ## Chapter 1: First queries
 
@@ -386,6 +386,18 @@ are in [`docs/ui/sql-figures.md`](../../ui/sql-figures.md).
 | Name each step | Each part runs and leaves a table, the next reads it | **`cse-2016-2-cs-52`** |
 | Views as saved steps | The view opens into its query | `cse-2000-b-22-b` |
 | LATERAL: a subquery that may look left | For each customer the last two orders | — |
+
+### sql-06-07-algebra-to-sql · One question in algebra, calculus and SQL
+
+- Goal: Say the same question in three languages, and name the tables on which SQL answers differently.
+- Traps: σ is WHERE, not SELECT; algebra gives a set; the laws of algebra break on NULL.
+- PYQs: 0
+
+| Category | The animation | PYQs |
+|---|---|---|
+| Translate part by part | One part is lit in all three texts, with its rows beside it | — |
+| Can a row come twice? | JOIN against EXISTS: each booking makes a row, or each passenger is asked once | — |
+| Can a value be unknown? | Equal or not equal, and still one row is missing | — |
 
 ## Chapter 7: Window functions
 

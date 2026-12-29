@@ -1,0 +1,29 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "The same passenger again and again",
+  "data": {
+    "db": "railway",
+    "asks": {
+      "a": "SELECT p.pid\nFROM passenger p\nJOIN booking b ON b.pid = p.pid\nWHERE p.pid <= 2",
+      "b": "SELECT p.pid\nFROM passenger p\nWHERE EXISTS (\n  SELECT * FROM booking b\n  WHERE b.pid = p.pid)\nAND p.pid <= 2"
+    },
+    "names": [
+      "JOIN",
+      "EXISTS"
+    ],
+    "say": [
+      "Each booking makes a row: three for passenger 1, two for passenger 2.",
+      "Each passenger is asked once: is there a booking? So nobody comes twice.",
+      "Algebra writes π[pid](passenger ⋈ booking) and means the second answer. DISTINCT behind the first SELECT gives it too."
+    ],
+    "lit": [
+      [
+        "JOIN booking b"
+      ],
+      [
+        "EXISTS#2"
+      ]
+    ]
+  }
+}

@@ -2607,9 +2607,9 @@
     1756,
     210
    ],
-   "lessons": 38,
+   "lessons": 36,
    "pyqs": 376,
-   "written": 8,
+   "written": 7,
    "size": {
     "w": 800,
     "h": 460
@@ -2638,10 +2638,6 @@
     [
      "05-memory-management",
      "06-virtual-memory"
-    ],
-    [
-     "07-files-disks-io",
-     "08-whole-system"
     ]
    ],
    "chapters": [
@@ -3088,29 +3084,6 @@
       400,
       65
      ]
-    },
-    {
-     "id": "08-whole-system",
-     "title": "The whole system",
-     "written": true,
-     "lessons": [
-      {
-       "id": "whole-system",
-       "title": "One tap, and the whole system works",
-       "href": "/courses/os/whole-system",
-       "minutes": 60
-      },
-      {
-       "id": "trick-sheet",
-       "title": "Every trick, and when it fails",
-       "href": "/courses/os/trick-sheet",
-       "minutes": 45
-      }
-     ],
-     "at": [
-      674,
-      65
-     ]
     }
    ]
   },
@@ -3155,7 +3128,7 @@
     ],
     [
      "06-sql",
-     "15-revision"
+     "15-beyond-relational"
     ],
     [
      "07-functional-dependencies",
@@ -3194,6 +3167,10 @@
      "14-recovery"
     ],
     [
+     "15-beyond-relational",
+     "15-revision"
+    ],
+    [
      "15-revision",
      "16-inside-postgresql"
     ],
@@ -3204,10 +3181,6 @@
     [
      "17-slow-queries",
      "18-crashes-many-users"
-    ],
-    [
-     "18-crashes-many-users",
-     "19-many-machines"
     ]
    ],
    "chapters": [
@@ -4194,6 +4167,15 @@
        "pyqs": 2
       },
       {
+       "id": "algebra-to-sql",
+       "title": "One question in algebra, calculus and SQL",
+       "href": "/courses/sql/algebra-to-sql?in=dbms",
+       "minutes": 45,
+       "pyq": [
+        "db/sql"
+       ]
+      },
+      {
        "id": "constraints",
        "title": "Constraints: rules the table keeps",
        "href": "/courses/sql/constraints?in=dbms",
@@ -4229,22 +4211,45 @@
      ]
     },
     {
+     "id": "15-beyond-relational",
+     "title": "Beyond one relational server",
+     "written": true,
+     "lessons": [
+      {
+       "id": "distributed",
+       "title": "Many machines: partitions, copies, commit",
+       "href": "/courses/dbms/distributed",
+       "minutes": 45
+      },
+      {
+       "id": "nosql",
+       "title": "Key-value, document, wide-column, graph",
+       "href": "/courses/dbms/nosql",
+       "minutes": 30
+      },
+      {
+       "id": "lsm-and-columns",
+       "title": "LSM trees and column stores",
+       "href": "/courses/dbms/lsm-and-columns",
+       "minutes": 40
+      },
+      {
+       "id": "warehouses",
+       "title": "Data warehouses and cubes",
+       "href": "/courses/dbms/warehouses",
+       "minutes": 35
+      }
+     ],
+     "at": [
+      2866,
+      285
+     ]
+    },
+    {
      "id": "15-revision",
      "title": "Revision",
      "written": true,
      "lessons": [
-      {
-       "id": "formula-sheet",
-       "title": "Every formula, and where it comes from",
-       "href": "/courses/dbms/formula-sheet",
-       "minutes": 50
-      },
-      {
-       "id": "trick-sheet",
-       "title": "Every trick, and when it fails",
-       "href": "/courses/dbms/trick-sheet",
-       "minutes": 45
-      },
       {
        "id": "timed-tests",
        "title": "Timed tests with new questions",
@@ -4253,7 +4258,7 @@
       }
      ],
      "at": [
-      2866,
+      3140,
       285
      ]
     },
@@ -4276,7 +4281,7 @@
       }
      ],
      "at": [
-      3140,
+      3414,
       285
      ]
     },
@@ -4311,7 +4316,7 @@
       }
      ],
      "at": [
-      3414,
+      3688,
       285
      ]
     },
@@ -4349,35 +4354,6 @@
        "title": "Shadow paging, backups and disk loss",
        "href": "/courses/dbms/backups",
        "minutes": 30
-      }
-     ],
-     "at": [
-      3688,
-      285
-     ]
-    },
-    {
-     "id": "19-many-machines",
-     "title": "Extra: more than one machine",
-     "written": true,
-     "lessons": [
-      {
-       "id": "replication",
-       "title": "Copies on other machines",
-       "href": "/courses/dbms/replication",
-       "minutes": 30
-      },
-      {
-       "id": "sharding",
-       "title": "Rows spread over machines",
-       "href": "/courses/dbms/sharding",
-       "minutes": 32
-      },
-      {
-       "id": "consistency",
-       "title": "One answer from many machines",
-       "href": "/courses/dbms/consistency",
-       "minutes": 34
       }
      ],
      "at": [

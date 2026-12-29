@@ -1,0 +1,57 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "What the database fills in",
+  "hint": "Look at the columns that the INSERT does not name.",
+  "data": {
+    "db": "railway",
+    "setup": "CREATE TABLE meal (\n  meal_no integer GENERATED ALWAYS AS IDENTITY,\n  dish text NOT NULL, plates integer DEFAULT 1, price integer,\n  total integer GENERATED ALWAYS AS (plates * price)\n);",
+    "script": [
+      "INSERT INTO meal (dish, price)\nVALUES ('Thali', 120)",
+      "INSERT INTO meal (dish, plates, price)\nVALUES ('Dosa', 3, 60)",
+      "INSERT INTO meal (dish, plates, price)\nVALUES ('Tea', NULL, 15)",
+      "UPDATE meal SET plates = 2\nWHERE dish = 'Thali'"
+    ],
+    "watch": {
+      "meal": "SELECT * FROM meal ORDER BY meal_no"
+    },
+    "start": "Meals ordered on the train. meal_no is counted, plates begins with 1, and total is worked out from two other columns.",
+    "say": [
+      {
+        "title": "Three values nobody wrote",
+        "why": "The next number, the default 1, and 1 × 120. Only the dish and the price came from us.",
+        "lit": [
+          "dish, price"
+        ],
+        "from": {
+          "meal:1:total": "meal:1:price"
+        }
+      },
+      {
+        "title": "A value that is given wins",
+        "why": "plates is named, so the default is not used. The total follows: 3 × 60.",
+        "lit": [
+          "plates",
+          "3"
+        ],
+        "from": {
+          "meal:2:total": "meal:2:plates"
+        }
+      },
+      {
+        "title": "NULL is also a value that is given",
+        "why": "The default is for a column that is left out. Here NULL was written on purpose, and then the total is not known either.",
+        "lit": [
+          "NULL"
+        ]
+      },
+      {
+        "title": "The total follows by itself",
+        "why": "We changed only plates. A generated column is always worked out again, so it can never be old.",
+        "from": {
+          "meal:1:total": "meal:1:plates"
+        }
+      }
+    ]
+  }
+}

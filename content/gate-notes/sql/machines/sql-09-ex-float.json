@@ -1,0 +1,41 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "Ten paise, added up",
+  "hint": "Both columns got the same ten payments.",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE coin (exact numeric(8,2), about double precision); INSERT INTO coin SELECT 0.10, 0.10 FROM generate_series(1, 10);",
+    "asks": {
+      "sum": "SELECT 'sum' AS row, sum(exact)::text AS numeric, sum(about)::text AS double FROM coin",
+      "same": "SELECT 'sum = 1' AS row, (sum(exact) = 1)::text AS numeric, (sum(about) = 1)::text AS double FROM coin"
+    },
+    "steps": [
+      {
+        "title": "The two sums",
+        "text": "numeric counts in tens, as we do on paper. double precision counts in halves, quarters and eighths, and has no exact 0.10.",
+        "show": [
+          {
+            "of": "sum",
+            "lit": {
+              "sum.double": "bad"
+            }
+          }
+        ]
+      },
+      {
+        "title": "And the test fails",
+        "text": "The difference is tiny, but “is the bill paid?” now says no.",
+        "show": [
+          {
+            "of": "same",
+            "lit": {
+              "sum = 1.double": "bad",
+              "sum = 1.numeric": "now"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
