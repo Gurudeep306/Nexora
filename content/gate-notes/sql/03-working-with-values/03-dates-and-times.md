@@ -22,7 +22,7 @@ The report for March says 48 sales. The cash desk says 53.
 
 The query says `BETWEEN '2027-03-01' AND '2027-03-31'`. It looks right. This lesson shows what it really says.
 
-Scope: **beyond GATE**. “Per month” and “within 7 days” are in nearly every interview.
+Scope: **beyond GATE**. “Per month” and “within 7 days” are common tasks in interviews.
 
 :::why{#why}
 - **The problem:** Questions speak of March, of last week, of an age.

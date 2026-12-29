@@ -22,7 +22,7 @@ A report counts passengers by city. Jaipur is there five times, with one passeng
 
 A blank, a capital letter, a comma at the end: each one makes a new text. This lesson cuts texts apart, joins them and cleans them.
 
-Scope: **beyond GATE**. In real work, half of the time goes into such texts.
+Scope: **beyond GATE**. In real work, cleaning such texts takes a lot of time.
 
 :::why{#why}
 - **The problem:** Texts come from people and from files. They hold several facts at once, and they are not tidy.
