@@ -12,6 +12,7 @@ Reads cases as JSON from stdin and answers with what mlfqlib, rtlib and mplib ma
   "segment", "page" and "emat": addresses (_address.py)
   {"kind": "grants", "n": 3, "kinds": [1, 2], "claims": [[0, 1], ...], "rule": "wait", "moves": [[0, 1], [0, None]]}, "bank" and "enough": deadlock (_deadlock.py)
   "fork", "modes", "moves", "image", "degree", "lwp" and "pipe": processes and threads (_processes.py)
+  "open", "alloc", "inode", "arm", "device", "raid", "crash" and "rights": files, disks and devices (_files.py)
 Run by itself with nothing to read, it does nothing."""
 import json
 import pathlib
@@ -20,6 +21,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import _address  # noqa: E402
 import _deadlock  # noqa: E402
+import _files  # noqa: E402
 import _memory  # noqa: E402
 import _processes  # noqa: E402
 import _threads  # noqa: E402
@@ -38,6 +40,8 @@ def answer(c):
         return _memory.answer(c)
     if c["kind"] in ("fork", "modes", "moves", "image", "degree", "lwp", "pipe"):
         return _processes.answer(c)
+    if c["kind"] in ("open", "alloc", "inode", "arm", "device", "raid", "crash", "rights"):
+        return _files.answer(c)
     if c["kind"] in ("grants", "bank", "enough"):
         return _deadlock.answer(c)
     if c["kind"] in ("holes", "tlb", "tables", "search", "segment", "page", "emat"):

@@ -251,23 +251,12 @@ def look(head, queue, up=True):
 
 def clook(head, queue, up=True):
     """C-LOOK: like C-SCAN but the return jump goes to the lowest request, not
-    to cylinder 0."""
+    to cylinder 0. The jump is counted; without a request on the other side
+    there is none."""
     low, high = _split(queue, head)
     if up:
-        order = high + sorted(low)
-        hi_end = max(high) if high else head
-        lo_end = min(low) if low else head
-        total = (hi_end - head) + (hi_end - lo_end) + ((max(low) - lo_end) if low else 0)
-        path = [head] + high + sorted(low)
-    else:
-        order = sorted(low, reverse=True) + sorted(high, reverse=True)
-        lo_end = min(low) if low else head
-        hi_end = max(high) if high else head
-        total = (head - lo_end) + (hi_end - lo_end) + ((hi_end - min(high)) if high else 0)
-        path = [head] + sorted(low, reverse=True) + sorted(high, reverse=True)
-    r = _res(order, head, path)
-    r["total"] = total
-    return r
+        return _res(high + sorted(low), head)
+    return _res(sorted(low, reverse=True) + sorted(high, reverse=True), head)
 
 
 def direction_changes(prev, head, order):
