@@ -657,5 +657,232 @@
    "ex-tree"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-09-05-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(a)` holds 3, 8, 12. Then `CREATE VIEW v AS SELECT a FROM t WHERE a > 5` and `CREATE VIEW w AS SELECT a FROM v WHERE a < 10`. After that 6 and 7 are inserted into `t`, and 12 is changed to 9. How many rows does `SELECT * FROM w` print?",
+  "answer": 4,
+  "solution": [
+   "Open both names: `a > 5 AND a < 10`, asked of `t` as it is now.",
+   "`t` holds 3, 8, 9, 6, 7.",
+   "8, 9, 6 and 7 fit: 4 rows."
+  ],
+  "concept": "A view on a view opens twice, and always reads the table of now.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "That was true when the views were made: only 8. A view stores no rows."
+   },
+   {
+    "answer": 3,
+    "why": "The changed row counts as well: 12 has become 9."
+   }
+  ],
+  "blocks": [
+   "fig-v-open",
+   "trick-brackets"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-09-05-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "`r(k, a, b)` has the key `k`, `s(k, c)` too. Through which views does PostgreSQL let you run `UPDATE`, without a trigger?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`SELECT k, a FROM r WHERE b > 0`"
+   },
+   {
+    "l": "B",
+    "t": "`SELECT DISTINCT a FROM r`"
+   },
+   {
+    "l": "C",
+    "t": "`SELECT r.k, r.a, s.c FROM r JOIN s ON s.k = r.k`"
+   },
+   {
+    "l": "D",
+    "t": "`SELECT k, a FROM r ORDER BY a`"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "(A) One table, each row is one row of `r`.",
+   "(B) One row may stand for many rows of `r`.",
+   "(C) Two tables in `FROM`. PostgreSQL refuses this even if each row belongs to one row of `r`.",
+   "(D) An order changes no row. Only `LIMIT` would be a problem."
+  ],
+  "concept": "One table, and one row behind each row.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A"
+    ],
+    "why": "`ORDER BY` alone does not matter: still one row for one row."
+   },
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "With a join PostgreSQL does not try. MySQL allows it in some cases."
+   }
+  ],
+  "blocks": [
+   "trick-one-behind",
+   "fig-v-groups"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-09-05-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(x)` holds 1, 2, 3, 4, 5. `CREATE VIEW big AS SELECT x FROM t WHERE x > 2`. Now `UPDATE big SET x = x - 2` runs. How many rows does `big` have afterwards?",
+  "answer": 1,
+  "solution": [
+   "The view shows 3, 4 and 5, so these three rows are changed to 1, 2 and 3.",
+   "`t` holds 1, 2, 1, 2, 3.",
+   "Only 3 is above 2."
+  ],
+  "concept": "Without a check option rows may leave the view.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "Three rows were changed, but two of them no longer fit the condition."
+   },
+   {
+    "answer": 0,
+    "why": "5 becomes 3, and 3 is above 2."
+   }
+  ],
+  "blocks": [
+   "fig-v-write"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-09-05-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`sale` holds the amounts 10 and 20. `CREATE MATERIALIZED VIEW m AS SELECT sum(amount) AS total FROM sale`. Then: insert 30, `REFRESH MATERIALIZED VIEW m`, insert 40. What does `SELECT total FROM m` print?",
+  "answer": 60,
+  "solution": [
+   "Made with 10 + 20 = 30.",
+   "The refresh works it out again: 10 + 20 + 30 = 60.",
+   "40 came after the refresh."
+  ],
+  "concept": "A materialized view shows the tables as they were at the last REFRESH.",
+  "common_wrong": [
+   {
+    "answer": 100,
+    "why": "This is what an ordinary view would print."
+   },
+   {
+    "answer": 30,
+    "why": "There was a refresh after the 30 came in."
+   }
+  ],
+  "blocks": [
+   "fig-v-stored",
+   "trick-last-refresh"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-09-05-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`CREATE VIEW v AS SELECT * FROM r`. Later `ALTER TABLE r ADD COLUMN z integer`. What does `SELECT * FROM v` show in PostgreSQL?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The old columns and `z`"
+   },
+   {
+    "l": "B",
+    "t": "Only the columns `r` had when `v` was made"
+   },
+   {
+    "l": "C",
+    "t": "An error until `v` is made again"
+   },
+   {
+    "l": "D",
+    "t": "`z`, with NULL in every row"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The star is written out as a list of columns when the view is made.",
+   "`z` is not in this list. Nothing is wrong either, so there is no error."
+  ],
+  "concept": "The star of a view is worked out once.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The rows are always new, the list of columns is not."
+   }
+  ],
+  "blocks": [
+   "ex-v-star"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-09-05-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "`low` is `SELECT * FROM fare WHERE amount < 600`. `mid` is `SELECT * FROM low WHERE amount > 200 WITH CHECK OPTION`. A row with 400 is changed through `mid`. Which new amounts are accepted?",
+  "options": [
+   {
+    "l": "A",
+    "t": "250"
+   },
+   {
+    "l": "B",
+    "t": "150"
+   },
+   {
+    "l": "C",
+    "t": "700"
+   },
+   {
+    "l": "D",
+    "t": "599"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "`WITH CHECK OPTION` alone means CASCADED: the conditions of all views below count too.",
+   "So the new amount must be above 200 **and** below 600.",
+   "250 and 599 fit."
+  ],
+  "concept": "The check option looks through every view below.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "700 breaks the condition of `low`. Only with `LOCAL` would it go through here."
+   }
+  ],
+  "blocks": [
+   "ex-v-cascade"
+  ],
+  "source": "nexora"
  }
 ]

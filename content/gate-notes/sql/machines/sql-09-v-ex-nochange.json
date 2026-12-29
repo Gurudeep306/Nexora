@@ -1,0 +1,33 @@
+{
+  "kind": "sql",
+  "view": "change/script",
+  "title": "Writing to a stored view",
+  "hint": "Its rows can only come from its query.",
+  "data": {
+    "db": "railway",
+    "setup": "CREATE MATERIALIZED VIEW stored AS SELECT train_no, sum(amount) AS total FROM fare GROUP BY train_no HAVING sum(amount) > 1000;",
+    "script": [
+      "UPDATE stored SET total = 0",
+      "UPDATE fare SET amount = 1200 WHERE train_no = 29205",
+      "REFRESH MATERIALIZED VIEW stored"
+    ],
+    "watch": {
+      "stored": "SELECT * FROM stored ORDER BY train_no"
+    },
+    "start": "The fares of three trains, added up and stored.",
+    "say": [
+      [
+        "Refused",
+        "A materialized view cannot be changed by hand."
+      ],
+      [
+        "Change the table",
+        "The stored rows do not move yet."
+      ],
+      [
+        "Then refresh",
+        "Now the new fare is there."
+      ]
+    ]
+  }
+}

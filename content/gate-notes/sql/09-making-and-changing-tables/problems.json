@@ -741,5 +741,236 @@
     "sql": "INSERT INTO train VALUES (29600, 'Night Mail', 'BPL', 'JP', '23:00', NULL);"
    }
   ]
+ },
+ {
+  "id": "nx-sql-09-05-s01",
+  "title": "The waiting list",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "CREATE VIEW"
+  ],
+  "ask": "Make a view `waiting_list` with `pnr`, the `name` of the passenger, `train_no` and `day` of every booking with status `WL`.\n\nAfter your statement booking 4109 is cancelled, and then the list is printed.",
+  "hints": [
+   "Write the query first and look at its rows. Then put `CREATE VIEW waiting_list AS` before it.",
+   "The name stands in `passenger`, the rest in `booking`. The bridge is `pid`."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE VIEW waiting_list AS\nSELECT b.pnr, p.name, b.train_no, b.day\nFROM booking b\nJOIN passenger p ON p.pid = b.pid\nWHERE b.status = 'WL';"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE TABLE waiting_list AS\nSELECT b.pnr, p.name, b.train_no, b.day\nFROM booking b\nJOIN passenger p ON p.pid = b.pid\nWHERE b.status = 'WL';",
+    "why": "This is a table with a copy of the rows. Booking 4109 was cancelled afterwards, and the copy does not know it."
+   },
+   {
+    "sql": "CREATE VIEW waiting_list AS\nSELECT b.pnr, p.name, b.train_no, b.day\nFROM booking b\nJOIN passenger p ON p.pid = b.pid\nWHERE b.status <> 'CNF';",
+    "why": "Cancelled bookings are not `CNF` either, so they are on your list."
+   },
+   {
+    "sql": "CREATE VIEW waiting_list AS\nSELECT b.pnr, p.name, b.train_no, b.day\nFROM booking b\nJOIN passenger p ON p.pid = b.pid;",
+    "why": "The condition is missing: everybody is on the list."
+   }
+  ],
+  "cases": [
+   {
+    "name": "somebody new waits",
+    "sql": "INSERT INTO booking VALUES (4130, 8, 29417, '2027-01-20', NULL, 'WL');"
+   }
+  ],
+  "probe": "UPDATE booking SET status = 'CAN' WHERE pnr = 4109; SELECT * FROM waiting_list ORDER BY pnr",
+  "uses": [
+   "create"
+  ]
+ },
+ {
+  "id": "nx-sql-09-05-s02",
+  "title": "A list without telephone numbers",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "CREATE VIEW",
+   "rights"
+  ],
+  "setup": "CREATE TABLE tries (n integer, what text, statement text);\nINSERT INTO tries VALUES\n  (1, 'read the phone', $q$SELECT phone FROM passenger_public WHERE pid = 1$q$),\n  (2, 'correct a city', $q$UPDATE passenger_public SET city = 'Pune' WHERE pid = 1$q$),\n  (3, 'the city in passenger', $q$SELECT city FROM passenger WHERE pid = 1$q$),\n  (4, 'how many people', $q$SELECT count(*) FROM passenger_public$q$);\nCREATE FUNCTION attempt(q text) RETURNS text LANGUAGE plpgsql AS $$\nDECLARE r text;\nBEGIN\n  IF q ~* '^select|returning' THEN EXECUTE q INTO r; ELSE EXECUTE q; END IF;\n  RETURN coalesce(r, 'goes in');\nEXCEPTION\n  WHEN undefined_table OR undefined_column THEN RETURN SQLERRM;\n  WHEN OTHERS THEN RETURN 'refused';\nEND $$;",
+  "ask": "The people at the platform may see and correct `pid`, `name` and `city` of every passenger, but **never the phone number**. Make the view `passenger_public` for them. A correction must reach the table `passenger`.",
+  "hints": [
+   "A view shows only the columns that you name.",
+   "`CREATE VIEW passenger_public AS SELECT … FROM passenger`, and no star."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE VIEW passenger_public AS\nSELECT pid, name, city\nFROM passenger;",
+    "note": "Then give them rights on the view only: `GRANT SELECT, UPDATE ON passenger_public TO platform`."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE VIEW passenger_public AS SELECT * FROM passenger;",
+    "why": "The star brings the phone number along."
+   },
+   {
+    "sql": "CREATE TABLE passenger_public AS SELECT pid, name, city FROM passenger;",
+    "why": "The correction went into a copy. In `passenger` the city is still the old one."
+   },
+   {
+    "sql": "CREATE VIEW passenger_public AS SELECT pid, name, city FROM passenger WHERE phone IS NOT NULL;",
+    "why": "Imran has no phone number and is missing. Asked is every passenger."
+   },
+   {
+    "sql": "CREATE VIEW passenger_public AS SELECT DISTINCT pid, name, city FROM passenger;",
+    "why": "With `DISTINCT` nobody can write through the view, so the correction was refused."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one passenger more",
+    "sql": "INSERT INTO passenger VALUES (9, 'Neha Joshi', NULL, 'Bhopal');"
+   }
+  ],
+  "probe": "SELECT what, attempt(statement) AS answer FROM tries ORDER BY n",
+  "uses": [
+   "create"
+  ]
+ },
+ {
+  "id": "nx-sql-09-05-s03",
+  "title": "A desk that may only write waiting rows",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "check option"
+  ],
+  "setup": "CREATE TABLE tries (n integer, what text, statement text);\nINSERT INTO tries VALUES\n  (1, 'a new waiting row', $q$INSERT INTO desk VALUES (4120, 8, 29101, '2027-01-15', 'WL')$q$),\n  (2, 'a cancelled one', $q$INSERT INTO desk VALUES (4121, 7, 29101, '2027-01-15', 'CAN')$q$),\n  (3, 'cancel 4109', $q$UPDATE desk SET status = 'CAN' WHERE pnr = 4109$q$),\n  (4, 'another passenger for 4111', $q$UPDATE desk SET pid = 3 WHERE pnr = 4111$q$),\n  (5, 'rows at the desk', $q$SELECT count(*) FROM desk$q$);\nCREATE FUNCTION attempt(q text) RETURNS text LANGUAGE plpgsql AS $$\nDECLARE r text;\nBEGIN\n  IF q ~* '^select|returning' THEN EXECUTE q INTO r; ELSE EXECUTE q; END IF;\n  RETURN coalesce(r, 'goes in');\nEXCEPTION\n  WHEN undefined_table OR undefined_column THEN RETURN SQLERRM;\n  WHEN OTHERS THEN RETURN 'refused';\nEND $$;",
+  "ask": "Make a view `desk` with `pnr`, `pid`, `train_no`, `day` and `status` of the waiting bookings (`WL`). Through it people may add and change waiting bookings, but **no row may be written that the view would not show**.",
+  "hints": [
+   "One table, one condition: such a view can be written to.",
+   "Three words at the end of the view do the rest."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE VIEW desk AS\nSELECT pnr, pid, train_no, day, status\nFROM booking\nWHERE status = 'WL'\nWITH CHECK OPTION;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE VIEW desk AS\nSELECT pnr, pid, train_no, day, status\nFROM booking\nWHERE status = 'WL';",
+    "why": "A cancelled booking went in through your view, and nobody at the desk can see it. `WITH CHECK OPTION` is missing."
+   },
+   {
+    "sql": "CREATE VIEW desk AS\nSELECT pnr, pid, train_no, day, status\nFROM booking\nWHERE status IN ('WL', 'CAN')\nWITH CHECK OPTION;",
+    "why": "The check works, but your condition also allows `CAN`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "nobody waits",
+    "sql": "UPDATE booking SET status = 'CAN' WHERE status = 'WL';"
+   }
+  ],
+  "probe": "SELECT what, attempt(statement) AS answer FROM tries ORDER BY n",
+  "uses": [
+   "create"
+  ]
+ },
+ {
+  "id": "nx-sql-09-05-s04",
+  "title": "A report for every train",
+  "level": "hard",
+  "db": "railway",
+  "tags": [
+   "CREATE VIEW",
+   "GROUP BY"
+  ],
+  "ask": "Make a view `train_report` with one row for **each** train: `train_no`, `name`, `sold` (its bookings with status `CNF`) and `income` (all its payments added up, refunds are negative). A train without bookings shows 0 and 0.",
+  "hints": [
+   "Two different things are added up: bookings and payments. Work each out by itself.",
+   "If you join bookings and payments first, a booking with two payments is counted twice.",
+   "A subquery in `SELECT` for each of the two numbers, with `coalesce(…, 0)` for the sum."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE VIEW train_report AS\nSELECT t.train_no, t.name,\n       (SELECT count(*) FROM booking b\n        WHERE b.train_no = t.train_no AND b.status = 'CNF') AS sold,\n       (SELECT coalesce(sum(y.amount), 0)\n        FROM booking b JOIN payment y ON y.pnr = b.pnr\n        WHERE b.train_no = t.train_no) AS income\nFROM train t;"
+   },
+   {
+    "sql": "CREATE VIEW train_report AS\nSELECT t.train_no, t.name,\n       count(DISTINCT b.pnr) FILTER (WHERE b.status = 'CNF') AS sold,\n       coalesce(sum(y.amount), 0) AS income\nFROM train t\nLEFT JOIN booking b ON b.train_no = t.train_no\nLEFT JOIN payment y ON y.pnr = b.pnr\nGROUP BY t.train_no, t.name;",
+    "name": "One join, DISTINCT in the count",
+    "note": "Works because a payment belongs to one booking, so no payment is repeated."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE VIEW train_report AS SELECT t.train_no, t.name, count(*) FILTER (WHERE b.status = 'CNF') AS sold, coalesce(sum(y.amount), 0) AS income FROM train t LEFT JOIN booking b ON b.train_no = t.train_no LEFT JOIN payment y ON y.pnr = b.pnr GROUP BY t.train_no, t.name;",
+    "why": "A booking that was paid in two parts stands there twice after the join, and is counted twice."
+   },
+   {
+    "sql": "CREATE VIEW train_report AS SELECT t.train_no, t.name, count(DISTINCT b.pnr) FILTER (WHERE b.status = 'CNF') AS sold, sum(y.amount) AS income FROM train t JOIN booking b ON b.train_no = t.train_no JOIN payment y ON y.pnr = b.pnr GROUP BY t.train_no, t.name;",
+    "why": "Inner joins drop a train without bookings, and a booking without a payment."
+   },
+   {
+    "sql": "CREATE VIEW train_report AS SELECT t.train_no, t.name, (SELECT count(*) FROM booking b WHERE b.train_no = t.train_no) AS sold, (SELECT coalesce(sum(y.amount), 0) FROM booking b JOIN payment y ON y.pnr = b.pnr WHERE b.train_no = t.train_no) AS income FROM train t;",
+    "why": "Waiting and cancelled bookings are not sold. Count only `CNF`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a train nobody has booked",
+    "sql": "INSERT INTO train VALUES (29500, 'New Mail', 'NDLS', 'BPL', '08:00', NULL);"
+   },
+   {
+    "name": "a fare paid in two parts",
+    "sql": "UPDATE payment SET amount = 500 WHERE pay_id = 2; INSERT INTO payment VALUES (20, 4102, 680, 'Cash');"
+   }
+  ],
+  "probe": "SELECT * FROM train_report ORDER BY train_no",
+  "uses": [
+   "create"
+  ]
+ },
+ {
+  "id": "nx-sql-09-05-s05",
+  "title": "A stored report that readers never wait for",
+  "level": "hard",
+  "db": "railway",
+  "tags": [
+   "materialized view"
+  ],
+  "setup": "CREATE TABLE tries (n integer, what text, statement text);\nINSERT INTO tries VALUES\n  (1, 'a payment comes in', $q$INSERT INTO payment VALUES (30, 4109, 1180, 'UPI')$q$),\n  (2, 'the old number is still shown', $q$SELECT total FROM income_by_train WHERE train_no = 29205$q$),\n  (3, 'refresh without blocking', $q$REFRESH MATERIALIZED VIEW CONCURRENTLY income_by_train$q$),\n  (4, 'the new number', $q$SELECT total FROM income_by_train WHERE train_no = 29205$q$);\nCREATE FUNCTION attempt(q text) RETURNS text LANGUAGE plpgsql AS $$\nDECLARE r text;\nBEGIN\n  IF q ~* '^select|returning' THEN EXECUTE q INTO r; ELSE EXECUTE q; END IF;\n  RETURN coalesce(r, 'goes in');\nEXCEPTION\n  WHEN undefined_table OR undefined_column THEN RETURN SQLERRM;\n  WHEN OTHERS THEN RETURN 'refused';\nEND $$;",
+  "ask": "The income of each train is asked for all day. Store it as `income_by_train` with `train_no` and `total` (the sum of its payments), **with its rows**, and make sure that `REFRESH MATERIALIZED VIEW CONCURRENTLY` works on it.",
+  "hints": [
+   "Rows are stored by a `MATERIALIZED` view.",
+   "To compare old and new rows, `CONCURRENTLY` must be able to tell them apart. Which index does this?"
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE MATERIALIZED VIEW income_by_train AS\nSELECT b.train_no, sum(y.amount) AS total\nFROM booking b\nJOIN payment y ON y.pnr = b.pnr\nGROUP BY b.train_no;\nCREATE UNIQUE INDEX ON income_by_train (train_no);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE MATERIALIZED VIEW income_by_train AS\nSELECT b.train_no, sum(y.amount) AS total\nFROM booking b\nJOIN payment y ON y.pnr = b.pnr\nGROUP BY b.train_no;",
+    "why": "`CONCURRENTLY` was refused. It needs a unique index, here on `train_no`."
+   },
+   {
+    "sql": "CREATE VIEW income_by_train AS\nSELECT b.train_no, sum(y.amount) AS total\nFROM booking b\nJOIN payment y ON y.pnr = b.pnr\nGROUP BY b.train_no;",
+    "why": "An ordinary view stores nothing: it adds everything up on each call, and there is nothing to refresh."
+   },
+   {
+    "sql": "CREATE MATERIALIZED VIEW income_by_train AS\nSELECT b.train_no, max(y.amount) AS total\nFROM booking b\nJOIN payment y ON y.pnr = b.pnr\nGROUP BY b.train_no;\nCREATE UNIQUE INDEX ON income_by_train (train_no);",
+    "why": "`max` gives the largest payment. Asked is the sum."
+   }
+  ],
+  "cases": [
+   {
+    "name": "other amounts",
+    "sql": "UPDATE payment SET amount = amount + 10 WHERE amount > 0;"
+   }
+  ],
+  "probe": "SELECT what, attempt(statement) AS answer FROM tries ORDER BY n",
+  "uses": [
+   "materialized"
+  ]
  }
 ]

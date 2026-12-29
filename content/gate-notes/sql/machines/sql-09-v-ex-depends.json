@@ -1,0 +1,34 @@
+{
+  "kind": "sql",
+  "view": "change/script",
+  "title": "The table under the view changes",
+  "hint": "Which changes does the view allow?",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE passenger (pid integer, name text, phone text, city text); INSERT INTO passenger VALUES (1, 'Asha', '90000 11001', 'Delhi'); CREATE VIEW contact AS SELECT pid, name, phone FROM passenger;",
+    "script": [
+      "ALTER TABLE passenger RENAME COLUMN name TO full_name",
+      "ALTER TABLE passenger DROP COLUMN phone",
+      "ALTER TABLE passenger DROP COLUMN city"
+    ],
+    "watch": {
+      "passenger": "SELECT * FROM passenger",
+      "contact": "SELECT * FROM contact"
+    },
+    "start": "The view shows three of the four columns.",
+    "say": [
+      [
+        "A new name",
+        "The view goes on, with the old name. It knows the column, not its letters."
+      ],
+      [
+        "A column that the view needs",
+        "Refused, so that the view does not break."
+      ],
+      [
+        "A column that it does not need",
+        "No view asks for city, so it may go."
+      ]
+    ]
+  }
+}
