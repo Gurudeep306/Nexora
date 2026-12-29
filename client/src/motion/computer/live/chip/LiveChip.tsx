@@ -149,7 +149,7 @@ export default function LiveChip({ flat, ...props }: ChipProps & { /** The pictu
         <div className="lx-3d" ref={box} data-tap={onTap && ''}>
           <Stage3D label={alt} active={on} ground={GROUND} glow={0.55} fallback={<Gone onShow={() => setBroken(true)} />}>
             {file?.id === id && <Inner key={id} scene={scene} file={file.g} guest={file.guest} onDie={setDie} onFrame={onFrame} onTap={onTap} />}
-            <Look key={id} {...view} act={act} still={still} onTurned={setTurned} />
+            <Look key={`look ${id}`} {...view} act={act} still={still} onTurned={setTurned} />
           </Stage3D>
           {ready && <>
             {Object.entries(marks).map(([q, text]) => <span key={`m ${q}`} ref={keep(`m ${q}`)} className="lx-mark" aria-hidden="true">{text}</span>)}
