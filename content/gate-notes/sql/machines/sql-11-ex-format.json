@@ -1,0 +1,69 @@
+{
+ "kind": "sql",
+ "view": "story/tell",
+ "title": "format puts the quotes",
+ "data": {
+  "db": "empty",
+  "keys": {
+   "a": [
+    "how"
+   ]
+  },
+  "asks": {
+   "a": "SELECT how, typed, format(how, typed) AS written FROM (VALUES ('%s', 'a; DROP b'), ('%I', 'a; DROP b'), ('%L', 'O''Neil')) v(how, typed) ORDER BY how"
+  },
+  "steps": [
+   {
+    "title": "%s puts the text in as it is",
+    "text": "This was meant as the name of a table. Now a second statement hangs on it.",
+    "sql": "format('SELECT * FROM %s', name)",
+    "lit": [
+     "%s"
+    ],
+    "show": [
+     {
+      "of": "a",
+      "name": "what comes out",
+      "lit": {
+       "%s": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "%I makes a name",
+    "text": "Double quotes stand around it. It is one strange name now, and the worst that happens is: no such table.",
+    "sql": "format('SELECT * FROM %I', name)",
+    "lit": [
+     "%I"
+    ],
+    "show": [
+     {
+      "of": "a",
+      "name": "what comes out",
+      "lit": {
+       "%I": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "%L makes a value",
+    "text": "Single quotes, and the one inside is doubled. Still, a parameter with USING is the better way for a value.",
+    "sql": "format('… WHERE name = %L', typed)",
+    "lit": [
+     "%L"
+    ],
+    "show": [
+     {
+      "of": "a",
+      "name": "what comes out",
+      "lit": {
+       "%L": "now"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

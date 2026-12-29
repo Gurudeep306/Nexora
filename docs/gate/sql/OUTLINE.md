@@ -7,8 +7,7 @@ are in [`docs/ui/sql-figures.md`](../../ui/sql-figures.md).
 - **Lesson heading:** `### sql-NN-MM-slug`. The file is `NN-chapter/MM-slug.md` with `id: slug`. Slugs are fixed: links and progress are stored by them.
 - **Category table:** one row per kind of question. The **animation** column is the idea to show. A better one is welcome, a weaker one is not. The part that
   owns a chapter may split, join or rename its categories here, on its own branch.
-- **PYQs:** 53 of the 56 `db/sql` questions of `src/gate/questions.json`, each under exactly one category. The other three (`cse-2001-a-50`, `cse-2005-cs-76`,
-  `it-2004-it-78`, all about references) are taught in the DBMS course. `content/gate-notes/_checks/sql/outline_pyq_assignment.py` checks this. **Bold** ids are from 2016 or later.
+- **PYQs:** all 56 `db/sql` questions of `src/gate/questions.json`, each under exactly one category. `content/gate-notes/_checks/sql/outline_pyq_assignment.py` checks this. **Bold** ids are from 2016 or later.
 - **—** means no past GATE question: the category is there for interviews and work, or because later ones need it.
 - **Scope:** chapters 1 to 6 and 9 hold what GATE asks. The rest is `scope: beyond` in the frontmatter.
 
@@ -23,14 +22,14 @@ are in [`docs/ui/sql-figures.md`](../../ui/sql-figures.md).
 | 6 | Queries inside queries | `06-queries-inside-queries` | D, Base | 7 | 24 | 24 | 6 |
 | 7 | Window functions | `07-window-functions` | E | 4 | 12 | 0 | 0 |
 | 8 | Recursive queries | `08-recursive-queries` | E | 2 | 6 | 0 | 0 |
-| 9 | Making and changing tables | `09-making-and-changing-tables` | F, Base | 5 | 16 | 2 | 0 |
+| 9 | Making and changing tables | `09-making-and-changing-tables` | F, Base | 5 | 16 | 5 | 0 |
 | 10 | Transactions | `10-transactions-in-sql` | G | 3 | 8 | 0 | 0 |
 | 11 | Programs inside the database | `11-programs-in-the-database` | G | 3 | 8 | 0 | 0 |
 | 12 | Fast queries | `12-fast-queries` | G | 3 | 9 | 0 | 0 |
 | 13 | Interview patterns | `13-interview-patterns` | H | 6 | 20 | 0 | 0 |
-| 14 | Other databases, JSON and arrays | `14-other-databases` | H | 3 | 6 | 0 | 0 |
+| 14 | Other databases, JSON and arrays | `14-other-databases` | H | 3 | 7 | 0 | 0 |
 | 15 | Mastery | `15-mastery` | Base | 3 | 3 | 0 | 0 |
-| | **Total** | | | **61** | **182** | **53** | **11** |
+| | **Total** | | | **61** | **183** | **56** | **11** |
 
 ## Chapter 1: First queries
 
@@ -505,13 +504,13 @@ are in [`docs/ui/sql-figures.md`](../../ui/sql-figures.md).
 
 - Goal: Follow an insert, update or delete through references.
 - Traps: The referenced columns must be unique together; a NULL reference is allowed.
-- PYQs: 1
+- PYQs: 4
 
 | Category | The animation | PYQs |
 |---|---|---|
-| Which insert or delete is refused? | The arrow must end at a row | `cse-2014-1-cs-22` |
+| Which insert or delete is refused? | The arrow must end at a row | `cse-2014-1-cs-22` `it-2004-it-78` |
 | CASCADE, SET NULL, RESTRICT | One delete runs along the arrows, three times with three rules | — |
-| Tables that point at each other | Deferred checks wait for COMMIT | — |
+| Tables that point at each other | Deferred checks wait for COMMIT | `cse-2005-cs-76` `cse-2001-a-50` |
 
 ### sql-09-04-insert-update-delete · INSERT, UPDATE, DELETE, MERGE
 
@@ -760,6 +759,7 @@ are in [`docs/ui/sql-figures.md`](../../ui/sql-figures.md).
 | Category | The animation | PYQs |
 |---|---|---|
 | Words, stems and ranks | A sentence becomes a list of stems | — |
+| Search without reading everything | From the word to the rows: the index of stems | — |
 
 ## Chapter 15: Mastery
 

@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "NULL makes one group",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE t (a integer, b integer);\nINSERT INTO t VALUES (1, 5), (1, NULL), (NULL, 6), (NULL, NULL), (2, 8);",
+    "sql": "SELECT a, count(b) AS n\nFROM t\nGROUP BY a"
+  }
+}

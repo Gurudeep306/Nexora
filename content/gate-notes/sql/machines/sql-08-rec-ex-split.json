@@ -1,0 +1,21 @@
+{
+  "kind": "sql",
+  "view": "windows/rounds",
+  "title": "One text, three rows",
+  "hint": "Each round bites off one word.",
+  "data": {
+    "db": "empty",
+    "sql": "WITH RECURSIVE s AS (\n  SELECT '' AS word,\n    'UPI,Card,Cash,' AS rest\n  UNION ALL\n  SELECT split_part(rest, ',', 1),\n    substr(rest, strpos(rest, ',') + 1)\n  FROM s\n  WHERE rest <> ''\n)\nSELECT word FROM s WHERE word <> ''",
+    "parts": [
+      "SELECT '' AS word,\n    'UPI,Card,Cash,' AS rest",
+      "SELECT split_part(rest, ',', 1),\n    substr(rest, strpos(rest, ',') + 1)\n  FROM s\n  WHERE rest <> ''",
+      "SELECT word FROM s WHERE word <> ''"
+    ],
+    "answer": true,
+    "say": {
+      "0": "No word yet, and the whole text as rest. The comma at the end makes every word look alike.",
+      "stop": "The rest is empty, so WHERE lets nothing through.",
+      "answer": "The first row had no word. The outer query leaves it out."
+    }
+  }
+}

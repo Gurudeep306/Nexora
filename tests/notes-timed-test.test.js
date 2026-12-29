@@ -45,3 +45,22 @@ test('each mixed test of the revision chapter is a GATE part: 10 questions, 15 m
   assert.ok(list.every((q) => q.revise), 'every question names the lesson to open');
   assert.ok(payload.includes('toc-revision'));
 });
+
+test('a problem solved by writing SQL counts as right only when it was solved', async () => {
+  const { score, isCorrect, SOLVED, TRIED } = await rules;
+  const sql = [{ id: 's1', type: 'SQL', revise: r('x') }, { id: 's2', type: 'SQL', revise: r('y') }, { id: 's3', type: 'SQL', revise: r('y') }];
+  assert.deepEqual([SOLVED, TRIED, ''].map((p) => isCorrect(sql[0], p)), [true, false, false]);
+  const s = score(sql, { s1: SOLVED, s2: TRIED });
+  assert.deepEqual([s.right, s.wrong, s.skipped], [1, 1, 1]);
+  assert.deepEqual(s.revise.map((x) => [x.id, x.questions]), [['y', [2, 3]]]);
+});
+
+test('the SQL course: two GATE parts of 10 questions and 15 marks, and two company sets', () => {
+  const bank = require('../content/gate-notes/sql/15-mastery/practice.json');
+  const list = (Array.isArray(bank) ? bank : bank.questions).filter((q) => q.id.startsWith('nx-sql-15-03-'));
+  assert.equal(list.length, 20);
+  for (const from of [0, 10]) assert.equal(list.slice(from, from + 10).reduce((s, q) => s + q.marks, 0), 15);
+  const problems = require('../content/gate-notes/sql/15-mastery/problems.json').filter((q) => q.id.startsWith('nx-sql-15-03-'));
+  assert.equal(problems.length, 8);
+  assert.ok([...list, ...problems].every((q) => q.revise), 'every question names the lesson to open');
+});

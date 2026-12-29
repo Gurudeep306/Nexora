@@ -1,0 +1,37 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "Dearer than usual on this train",
+ "hint": "Look at how often booking is read.",
+ "wide": true,
+ "data": {
+  "db": "busy",
+  "asks": {
+   "r0": "SELECT * FROM look($q$SELECT pnr FROM booking b\nWHERE pnr <= 100\n  AND amount > (\n    SELECT avg(amount)\n    FROM booking x\n    WHERE x.train_no = b.train_no)$q$)",
+   "r1": "SELECT * FROM look($q$SELECT pnr FROM booking\nJOIN (\n  SELECT train_no,\n         avg(amount) AS usual\n  FROM booking\n  GROUP BY train_no) t\n  USING (train_no)\nWHERE pnr <= 100\n  AND amount > usual$q$)"
+  },
+  "start": "For the first 100 bookings: which cost more than the average of their train?",
+  "show": "pages",
+  "plans": [
+   {
+    "name": "a subquery per row",
+    "ask": "r0",
+    "sql": "SELECT pnr FROM booking b\nWHERE pnr <= 100\n  AND amount > (\n    SELECT avg(amount)\n    FROM booking x\n    WHERE x.train_no = b.train_no)",
+    "end": [
+     "The table was read a hundred times",
+     "There are only twelve trains. The same twelve averages were worked out over and over."
+    ]
+   },
+   {
+    "name": "averages first, then join",
+    "ask": "r1",
+    "sql": "SELECT pnr FROM booking\nJOIN (\n  SELECT train_no,\n         avg(amount) AS usual\n  FROM booking\n  GROUP BY train_no) t\n  USING (train_no)\nWHERE pnr <= 100\n  AND amount > usual",
+    "end": [
+     "The table was read once",
+     "Twelve averages, kept in a hash table. Each booking looks up its own."
+    ]
+   }
+  ],
+  "label": "Written as"
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "kind": "sql",
+  "view": "windows/slide",
+  "title": "A total for each kind of payment",
+  "hint": "In a new part the total begins at 0 again.",
+  "data": {
+    "db": "railway",
+    "windows": [
+      "total"
+    ],
+    "key": "pay_id",
+    "lit": [
+      "PARTITION BY method"
+    ],
+    "sql": "SELECT method, pay_id, amount,\n  sum(amount) OVER\n    (PARTITION BY method\n     ORDER BY pay_id\n     ROWS UNBOUNDED PRECEDING) AS total\nFROM payment\nWHERE pay_id <= 7"
+  }
+}

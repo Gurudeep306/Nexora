@@ -1,0 +1,40 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "The plan of a small query, from the inside out",
+ "hint": "A thicker line carries more rows.",
+ "wide": true,
+ "data": {
+  "db": "busy",
+  "asks": {
+   "r0": "SELECT * FROM look($q$SELECT pnr, amount FROM booking\nWHERE day = '2026-03-01'\nORDER BY amount DESC\nLIMIT 5$q$)"
+  },
+  "start": "Read it from the bottom. The innermost step runs first, and its rows go up to the step above it.",
+  "show": "rows",
+  "plans": [
+   {
+    "name": "dearest five",
+    "ask": "r0",
+    "sql": "SELECT pnr, amount FROM booking\nWHERE day = '2026-03-01'\nORDER BY amount DESC\nLIMIT 5",
+    "end": [
+     "All the reading was at the bottom",
+     "The table was read from end to end to find 34 rows. Sort and Limit had almost nothing to do. A faster query must begin at the scan."
+    ],
+    "say": {
+     "p00": [
+      "Seq Scan on booking",
+      "It reads all 24,000 rows. The filter keeps those of the day and drops 23,966."
+     ],
+     "p0": [
+      "Sort by amount",
+      "34 rows arrive. Limit wants only five, so Sort keeps just the best five in memory."
+     ],
+     "p": [
+      "Limit",
+      "Five rows are enough. These are the answer."
+     ]
+    }
+   }
+  ]
+ }
+}

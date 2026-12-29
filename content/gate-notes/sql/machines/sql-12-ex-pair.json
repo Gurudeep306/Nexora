@@ -1,0 +1,37 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "After this day and this number",
+ "data": {
+  "db": "busy",
+  "asks": {
+   "x00": "CREATE INDEX ON booking (day, pnr)",
+   "x01": "VACUUM ANALYZE",
+   "r0": "SELECT * FROM look($q$SELECT pnr, day FROM booking\nWHERE day > '2026-08-30'\n   OR (day = '2026-08-30'\n       AND pnr > 20100)\nORDER BY day, pnr\nLIMIT 10$q$)",
+   "r1": "SELECT * FROM look($q$SELECT pnr, day FROM booking\nWHERE (day, pnr)\n    > ('2026-08-30', 20100)\nORDER BY day, pnr\nLIMIT 10$q$)"
+  },
+  "start": "Sorted by day, and within a day by pnr. The index is on (day, pnr).",
+  "show": "pages",
+  "plans": [
+   {
+    "name": "with OR",
+    "ask": "r0",
+    "sql": "SELECT pnr, day FROM booking\nWHERE day > '2026-08-30'\n   OR (day = '2026-08-30'\n       AND pnr > 20100)\nORDER BY day, pnr\nLIMIT 10",
+    "end": [
+     "Read from the beginning",
+     "PostgreSQL does not see one block in this OR. It tests entry after entry."
+    ]
+   },
+   {
+    "name": "as a pair",
+    "ask": "r1",
+    "sql": "SELECT pnr, day FROM booking\nWHERE (day, pnr)\n    > ('2026-08-30', 20100)\nORDER BY day, pnr\nLIMIT 10",
+    "end": [
+     "Straight to the place",
+     "Two pairs are compared like two words: first the first part, then the second. That is the order of the index."
+    ]
+   }
+  ],
+  "label": "Written as"
+ }
+}

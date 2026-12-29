@@ -152,7 +152,7 @@ PostgreSQL stops with an error as soon as the second row arrives.
 :::
 
 :::answer
-**The text is the same kind of text, the data differ.** When a list is meant, write `IN`: that is the next lesson.
+**The text is the same kind of text, the data differ.** When a list is meant, write [`IN`](lesson:in-any-all).
 :::
 
 :::machine{#fig-ex-many spec="sql-06-ex-many" depth="quick"}
@@ -318,7 +318,7 @@ Bhopal was not counted as 0. It was not there at all.
 
 **Rule:** a subquery in `SELECT` must give **at most one row and one column** for each outer row. It fills a column. The number of rows stays what `FROM` and `WHERE` have made it.
 
-This subquery **borrows** `s.city`, so it is asked again for every row. The lesson after the next is about nothing else.
+This subquery **borrows** `s.city`, so it is asked again for every row. [Correlated subqueries](lesson:correlated-and-exists) are about nothing else.
 
 ::::example{#ex-count-or-join level="medium" title="The same answer with a join" depth="quick"}
 Print each station with the number of passengers of its city. Write it without a subquery.

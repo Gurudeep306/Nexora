@@ -1,0 +1,12 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Four bookings, and a count of four",
+  "hint": "Write down the number of rows after each clause.",
+  "wide": true,
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE b (pnr integer, train integer);\nCREATE TABLE f (train integer, class text);\nINSERT INTO b VALUES (1, 29101), (2, 29417), (3, 29417), (4, 29205);\nINSERT INTO f VALUES (29101, 'CC'), (29205, '3A'), (29417, '2A'), (29417, '3A');",
+    "sql": "SELECT b.train, count(*) AS n\nFROM b\nJOIN f ON f.train = b.train\nGROUP BY b.train\nHAVING count(*) > 1"
+  }
+}

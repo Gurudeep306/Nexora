@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "The department without people",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE dept (id text);\nCREATE TABLE emp (name text, dept text);\nINSERT INTO dept VALUES ('CS'), ('ME'), ('PH');\nINSERT INTO emp VALUES ('Asha', 'CS'), ('Ravi', 'CS'), ('Omar', 'ME');",
+    "sql": "SELECT d.id, count(*) AS n\nFROM dept d\nLEFT JOIN emp e ON e.dept = d.id\nGROUP BY d.id"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Where did the percent go?",
+  "hint": "80 to 100 is a quarter more.",
+  "data": {
+    "db": "empty",
+    "names": [
+      "Whole numbers",
+      "With a decimal point"
+    ],
+    "asks": {
+      "a": "SELECT price, was,\n  (price - was) / was * 100 AS pct\nFROM (VALUES (100, 80), (270, 100),\n  (90, 100)) t(price, was)",
+      "b": "SELECT price, was,\n  round(100.0 * (price - was) / was, 1)\n    AS pct\nFROM (VALUES (100, 80), (270, 100),\n  (90, 100)) t(price, was)"
+    },
+    "lit": [
+      [
+        "(price - was) / was"
+      ],
+      [
+        "100.0 *"
+      ]
+    ],
+    "say": [
+      "20 / 80 with whole numbers is 0. The rest is thrown away before the 100 comes.",
+      "100.0 makes the whole expression decimal, and it is multiplied first.",
+      "A growth of 0, 100 or 200 in every row is the sign of this mistake."
+    ]
+  }
+}

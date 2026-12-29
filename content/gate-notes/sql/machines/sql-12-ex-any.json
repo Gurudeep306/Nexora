@@ -1,0 +1,32 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "Four passengers in one question",
+ "data": {
+  "db": "busy",
+  "asks": {
+   "x00": "CREATE INDEX ON booking (pid)",
+   "x01": "VACUUM ANALYZE",
+   "r0": "SELECT * FROM look($q$SELECT * FROM booking WHERE pid = ANY ('{3,17,99,1234}')$q$)"
+  },
+  "start": "The program already has a list of numbers. It sends the whole list as one parameter.",
+  "show": "pages",
+  "plans": [
+   {
+    "name": "= ANY (list)",
+    "ask": "r0",
+    "sql": "SELECT * FROM booking\nWHERE pid = ANY ($1)\n-- $1 = {3, 17, 99, 1234}",
+    "end": [
+     "One trip, four short searches",
+     "24 rows for four passengers. The program puts them in order by pid."
+    ],
+    "say": {
+     "p0": [
+      "Bitmap Index Scan",
+      "The index is entered once for each number of the list."
+     ]
+    }
+   }
+  ]
+ }
+}

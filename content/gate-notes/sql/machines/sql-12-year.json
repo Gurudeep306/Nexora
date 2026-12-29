@@ -1,0 +1,39 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "The journeys of 2026",
+ "hint": "The answer is the same. Compare the pages.",
+ "wide": true,
+ "data": {
+  "db": "busy",
+  "asks": {
+   "x00": "CREATE INDEX ON booking (day)",
+   "x01": "VACUUM ANALYZE",
+   "r0": "SELECT * FROM look($q$SELECT count(*) FROM booking\nWHERE EXTRACT(year FROM day)\n      = 2026$q$)",
+   "r1": "SELECT * FROM look($q$SELECT count(*) FROM booking\nWHERE day >= '2026-01-01'\n  AND day <  '2027-01-01'$q$)"
+  },
+  "start": "There is an index on day. Both queries count the same 12,135 rows.",
+  "show": "pages",
+  "plans": [
+   {
+    "name": "year from day",
+    "ask": "r0",
+    "sql": "SELECT count(*) FROM booking\nWHERE EXTRACT(year FROM day)\n      = 2026",
+    "end": [
+     "Everything was read",
+     "The function hides the column. To know the year, each row must be opened."
+    ]
+   },
+   {
+    "name": "from … to …",
+    "ask": "r1",
+    "sql": "SELECT count(*) FROM booking\nWHERE day >= '2026-01-01'\n  AND day <  '2027-01-01'",
+    "end": [
+     "Half the index, and no table",
+     "The year is a range of days. In the index it is one block."
+    ]
+   }
+  ],
+  "label": "Written as"
+ }
+}

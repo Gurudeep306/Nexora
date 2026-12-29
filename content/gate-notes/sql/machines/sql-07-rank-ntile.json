@@ -1,0 +1,17 @@
+{
+  "kind": "sql",
+  "view": "windows/slide",
+  "title": "Ten people, four buckets",
+  "hint": "The first buckets get the rows that are left over.",
+  "data": {
+    "db": "company",
+    "windows": [
+      "bucket"
+    ],
+    "key": "name",
+    "lit": [
+      "ntile(4)"
+    ],
+    "sql": "SELECT name, salary,\n  ntile(4) OVER\n    (ORDER BY salary DESC, emp_id)\n    AS bucket\nFROM emp"
+  }
+}

@@ -1,0 +1,96 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "Rows fold into a document",
+ "data": {
+  "db": "shop",
+  "asks": {
+   "d0": "SELECT 'nothing yet'",
+   "d1": "SELECT string_agg(x, E'\\n') FROM (SELECT jsonb_build_object('name', p.name, 'qty', i.qty)::text AS x FROM item i JOIN product p USING (product_id) WHERE order_id = 1 ORDER BY p.name) t",
+   "d2": "SELECT E'[\\n  ' || string_agg(x, E',\\n  ') || E'\\n]' FROM (SELECT jsonb_build_object('name', p.name, 'qty', i.qty)::text AS x FROM item i JOIN product p USING (product_id) WHERE order_id = 1 ORDER BY p.name) t",
+   "d3": "SELECT E'{\\n  \"order\": 1,\\n  \"items\": [\\n    ' || string_agg(x, E',\\n    ') || E'\\n  ]\\n}' FROM (SELECT jsonb_build_object('name', p.name, 'qty', i.qty)::text AS x FROM item i JOIN product p USING (product_id) WHERE order_id = 1 ORDER BY p.name) t",
+   "r": "SELECT p.name, i.qty FROM item i JOIN product p USING (product_id) WHERE order_id = 1 ORDER BY p.name"
+  },
+  "steps": [
+   {
+    "title": "Two rows of one order",
+    "text": "An ordinary join of the shop: order 1 with its two products.",
+    "doc": {
+     "of": "d0"
+    },
+    "show": [
+     {
+      "of": "r",
+      "as": "r",
+      "name": "order 1"
+     }
+    ]
+   },
+   {
+    "title": "One object from each row",
+    "text": "jsonb_build_object('name', p.name, 'qty', i.qty): the key first, then the value.",
+    "doc": {
+     "of": "d1",
+     "lit": [
+      "\"name\"",
+      "\"qty\""
+     ]
+    },
+    "show": [
+     {
+      "of": "r",
+      "as": "r",
+      "name": "order 1",
+      "lit": {
+       "Notebook": "now",
+       "Pen": "now"
+      }
+     }
+    ],
+    "result": "2 objects"
+   },
+   {
+    "title": "One list from all rows",
+    "text": "jsonb_agg puts the objects of a group into one list. Many rows became one value.",
+    "doc": {
+     "of": "d2",
+     "lit": [
+      "[",
+      "]"
+     ]
+    },
+    "show": [
+     {
+      "of": "r",
+      "as": "r",
+      "name": "order 1",
+      "lit": {
+       "Notebook": "seen",
+       "Pen": "seen"
+      }
+     }
+    ],
+    "result": "1 list"
+   },
+   {
+    "title": "The list goes into the outer object",
+    "text": "A second jsonb_build_object holds the number of the order and the list. One order, one document.",
+    "doc": {
+     "of": "d3",
+     "lit": [
+      "\"order\": 1",
+      "\"items\""
+     ]
+    },
+    "show": [
+     {
+      "of": "r",
+      "as": "r",
+      "name": "order 1"
+     }
+    ],
+    "result": "1 document"
+   }
+  ]
+ }
+}

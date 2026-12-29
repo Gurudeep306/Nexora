@@ -1,0 +1,30 @@
+{
+ "kind": "sql",
+ "view": "compare/two",
+ "title": "Quantities above 9",
+ "data": {
+  "db": "empty",
+  "names": [
+   "As text",
+   "As numbers"
+  ],
+  "setup": "CREATE TABLE message (id integer PRIMARY KEY, doc jsonb); INSERT INTO message VALUES (1, '{\"customer\": {\"name\": \"Asha\", \"city\": \"Pune\"}, \"items\": [{\"name\": \"Pen\", \"qty\": 10}, {\"name\": \"Lamp\", \"qty\": 1}]}'), (2, '{\"customer\": {\"name\": \"Ravi\"}, \"items\": [{\"name\": \"Mug\", \"qty\": 2}]}'), (3, '{\"customer\": {\"name\": \"Zoya\", \"city\": null}, \"items\": []}');",
+  "asks": {
+   "a": "SELECT x ->> 'name' AS name\nFROM message, jsonb_array_elements(\n  doc -> 'items') AS i(x)\nWHERE x ->> 'qty' > '9'",
+   "b": "SELECT x ->> 'name' AS name\nFROM message, jsonb_array_elements(\n  doc -> 'items') AS i(x)\nWHERE (x ->> 'qty')::integer > 9"
+  },
+  "lit": [
+   [
+    "x ->> 'qty' > '9'"
+   ],
+   [
+    "(x ->> 'qty')::integer > 9"
+   ]
+  ],
+  "say": [
+   "The texts 10, 1 and 2 all begin with a letter that comes before 9. Nothing is found.",
+   "After the cast 10 is a number, and 10 is more than 9.",
+   "No error in either query. Only the cast makes the comparison one of numbers."
+  ]
+ }
+}

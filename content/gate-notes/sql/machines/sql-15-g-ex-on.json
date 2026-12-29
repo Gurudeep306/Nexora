@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "The same test in ON or in WHERE",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE r (a integer);\nCREATE TABLE s (a integer, c integer);\nINSERT INTO r VALUES (1), (2), (3);\nINSERT INTO s VALUES (1, 9), (2, 4);",
+    "asks": {
+      "a": "SELECT r.a, s.c\nFROM r\nLEFT JOIN s ON s.a = r.a\n  AND s.c > 5",
+      "b": "SELECT r.a, s.c\nFROM r\nLEFT JOIN s ON s.a = r.a\nWHERE s.c > 5"
+    },
+    "names": [
+      "in ON",
+      "in WHERE"
+    ],
+    "say": [
+      "ON decides who is a partner. Whoever has none stays, with NULL.",
+      "WHERE comes later and throws the NULLs out.",
+      "The LEFT JOIN has become an ordinary join."
+    ],
+    "lit": [
+      [
+        "AND s.c > 5"
+      ],
+      [
+        "WHERE s.c > 5"
+      ]
+    ]
+  }
+}

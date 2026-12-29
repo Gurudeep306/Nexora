@@ -321,7 +321,7 @@ The pairs (dept_id, name) are compared, and all 8 are different.
 :::
 
 :::answer
-**No, 8 rows come out.** One line for each department needs a decision: which name? That is chapter 5, or `DISTINCT ON` in PostgreSQL.
+**No, 8 rows come out.** One line for each department needs a decision: which name? That is [GROUP BY](lesson:group-by), or `DISTINCT ON` in PostgreSQL.
 :::
 
 :::machine{#fig-ex-bracket spec="sql-01-ex-bracket" depth="quick"}

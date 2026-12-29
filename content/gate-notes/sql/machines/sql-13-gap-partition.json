@@ -1,0 +1,30 @@
+{
+ "kind": "sql",
+ "view": "compare/two",
+ "title": "Whose click was before?",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE click (who text, at timestamp, PRIMARY KEY (who, at)); INSERT INTO click VALUES ('Asha', '2026-03-01 10:00'), ('Asha', '2026-03-01 10:10'), ('Asha', '2026-03-01 10:25'), ('Asha', '2026-03-01 11:30'), ('Asha', '2026-03-01 11:40'), ('Ravi', '2026-03-01 10:05'), ('Ravi', '2026-03-01 10:35'), ('Ravi', '2026-03-01 11:20');",
+  "names": [
+   "All clicks mixed",
+   "Each person alone"
+  ],
+  "asks": {
+   "a": "SELECT who, at::time(0) AS at,\n  at - lag(at) OVER (ORDER BY at) AS pause\nFROM click\nORDER BY who, click.at",
+   "b": "SELECT who, at::time(0) AS at,\n  at - lag(at) OVER (\n    PARTITION BY who ORDER BY at) AS pause\nFROM click\nORDER BY who, click.at"
+  },
+  "lit": [
+   [
+    "OVER (ORDER BY at)"
+   ],
+   [
+    "PARTITION BY who"
+   ]
+  ],
+  "say": [
+   "The click before 11:30 was made by Ravi at 11:20. A pause of 10 minutes, so no new visit for Asha.",
+   "Only Asha's own clicks count. The pause is 65 minutes, and a new visit begins.",
+   "Many pauses are too short in the first query, because clicks of other people stand between."
+  ]
+ }
+}

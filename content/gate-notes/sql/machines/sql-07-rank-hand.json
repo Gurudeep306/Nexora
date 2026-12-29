@@ -1,0 +1,86 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "Writing the places by hand",
+  "hint": "The two fares of 1180 are the whole problem.",
+  "data": {
+    "db": "railway",
+    "keys": {
+      "a": [
+        "train",
+        "class"
+      ],
+      "b": [
+        "train",
+        "class"
+      ],
+      "c": [
+        "train",
+        "class"
+      ]
+    },
+    "asks": {
+      "a": "SELECT train_no AS train, class, amount FROM fare ORDER BY train_no, class",
+      "b": "SELECT train_no AS train, class, amount FROM fare ORDER BY amount DESC, train_no",
+      "c": "SELECT train_no AS train, class, amount, 1 + (SELECT count(*) FROM fare g WHERE g.amount > f.amount) AS place FROM fare f ORDER BY amount DESC, train_no"
+    },
+    "steps": [
+      {
+        "title": "Seven fares, in no useful order",
+        "text": "How dear is each fare, compared with the others? One list, and a place beside every line.",
+        "show": [
+          {
+            "of": "a",
+            "as": "t",
+            "name": "fare"
+          }
+        ]
+      },
+      {
+        "title": "Sort, the dearest first",
+        "text": "Now the first two places are plain: 2150 is first, 1490 is second.",
+        "show": [
+          {
+            "of": "b",
+            "as": "t",
+            "name": "fare",
+            "lit": {
+              "29417/2A": "now",
+              "29417/3A": "seen"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Then two lines are equal",
+        "text": "Both cost 1180. Are they third and fourth, or both third? And is 540 then the fifth or the fourth? The list does not say.",
+        "show": [
+          {
+            "of": "b",
+            "as": "t",
+            "name": "fare",
+            "lit": {
+              "29205/3A": "now",
+              "29206/3A": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "A place can be counted",
+        "text": "Ask every row: how many fares are dearer than yours? Add 1. Equal rows count the same number. But seven rows now read the table seven times.",
+        "show": [
+          {
+            "of": "c",
+            "as": "t",
+            "name": "fare",
+            "lit": {
+              "place": "now"
+            }
+          }
+        ],
+        "result": "1, 2, 3, 3, 5, 5, 7"
+      }
+    ]
+  }
+}

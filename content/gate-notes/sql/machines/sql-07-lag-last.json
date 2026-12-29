@@ -1,0 +1,23 @@
+{
+  "kind": "sql",
+  "view": "windows/slide",
+  "title": "Who earns least? LAST_VALUE and its frame",
+  "hint": "Switch the frame and watch the last column.",
+  "data": {
+    "db": "company",
+    "windows": [
+      "cut",
+      "whole"
+    ],
+    "key": "name",
+    "choose": [
+      "Default",
+      "Whole part"
+    ],
+    "lit": [
+      "last_value(name) OVER\n    (ORDER BY salary DESC)",
+      "ROWS BETWEEN UNBOUNDED PRECEDING\n     AND UNBOUNDED FOLLOWING"
+    ],
+    "sql": "SELECT name, salary,\n  last_value(name) OVER\n    (ORDER BY salary DESC) AS cut,\n  last_value(name) OVER\n    (ORDER BY salary DESC\n     ROWS BETWEEN UNBOUNDED PRECEDING\n     AND UNBOUNDED FOLLOWING) AS whole\nFROM emp\nWHERE dept_id <> 10"
+  }
+}

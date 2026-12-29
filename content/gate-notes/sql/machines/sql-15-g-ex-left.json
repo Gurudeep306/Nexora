@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "LEFT JOIN, and a WHERE that undoes it",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE r (a integer);\nCREATE TABLE s (a integer, c integer);\nINSERT INTO r VALUES (1), (2), (3);\nINSERT INTO s VALUES (1, 4), (1, 9), (2, 7);",
+    "sql": "SELECT r.a, s.c\nFROM r\nLEFT JOIN s ON s.a = r.a\nWHERE s.c > 5"
+  }
+}

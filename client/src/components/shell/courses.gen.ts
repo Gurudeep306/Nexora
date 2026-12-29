@@ -9,4 +9,5 @@ export const WRITTEN_COURSES: readonly { id: string; label: string }[] = [
   { id: 'toc', label: "Theory of Computation" },
   { id: 'cd', label: "Compiler Design" },
   { id: 'dm', label: "Discrete Mathematics" },
+  { id: 'sql', label: "SQL" },
 ]

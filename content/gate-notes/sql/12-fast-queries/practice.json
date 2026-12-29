@@ -1,0 +1,942 @@
+[
+ {
+  "id": "nx-sql-12-01-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A plan:\n\n```text\nLimit\n-> Sort\n   Sort Key: day\n   -> Seq Scan on booking\n      Filter: (pid = 7)\n```\n\nWhich order do the rows take?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Limit, Sort, Seq Scan"
+   },
+   {
+    "l": "B",
+    "t": "Seq Scan, Sort, Limit"
+   },
+   {
+    "l": "C",
+    "t": "Seq Scan, Limit, Sort"
+   },
+   {
+    "l": "D",
+    "t": "All three at once"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The deepest line runs first: the scan, with its filter.",
+   "Its rows go up to the sort, and from there to the limit."
+  ],
+  "concept": "A plan runs from the inside out.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That is the order in which the lines are printed. The indentation says who feeds whom."
+   },
+   {
+    "answer": "C",
+    "why": "Limit sits on top. It gets sorted rows and keeps the first ones."
+   }
+  ],
+  "blocks": [
+   "sql-plan",
+   "fig-tree"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-01-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "```text\nLimit\n  rows=10 loops=1\n-> Seq Scan on booking\n   rows=10 loops=1\n   Filter: (status = 'WL')\n   Removed by Filter: 490\n```\n\n`booking` has 24,000 rows. How many of them did the scan look at?",
+  "answer": 500,
+  "solution": [
+   "10 rows were kept and 490 thrown away.",
+   "Then Limit stopped the scan: $10 + 490 = 500$."
+  ],
+  "concept": "Rows looked at are the kept ones and the removed ones.",
+  "common_wrong": [
+   {
+    "answer": 24000,
+    "why": "The scan was stopped after the tenth row. The rest of the table was not read."
+   },
+   {
+    "answer": 490,
+    "why": "The ten rows that were kept were looked at as well."
+   }
+  ],
+  "blocks": [
+   "ex-limit"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-01-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`FROM booking a JOIN booking b ON b.amount > a.amount`\n\nWhich ways of joining can PostgreSQL use here?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Hash join"
+   },
+   {
+    "l": "B",
+    "t": "Merge join"
+   },
+   {
+    "l": "C",
+    "t": "Nested loop only"
+   },
+   {
+    "l": "D",
+    "t": "All three"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "A hash table finds equal values only. A drawer for “greater than” does not exist.",
+   "A merge join in PostgreSQL needs an `=` as well.",
+   "The nested loop compares each pair and can test anything."
+  ],
+  "concept": "Without = only the nested loop is left.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The hash of 500 says nothing about the hash of 510."
+   },
+   {
+    "answer": "B",
+    "why": "PostgreSQL makes merge joins only for `=`."
+   }
+  ],
+  "blocks": [
+   "ex-many",
+   "fig-joins"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-01-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "30 bookings are joined with 200 trains by train number. There is no index. A nested loop goes through all trains for each booking. A hash join looks at each row of both tables once. How many looks does the hash join save?",
+  "answer": 5770,
+  "solution": [
+   "Nested loop: $30 \\times 200 = 6000$.",
+   "Hash join: $30 + 200 = 230$.",
+   "$6000 - 230 = 5770$."
+  ],
+  "concept": "n times m against n plus m.",
+  "common_wrong": [
+   {
+    "answer": 5800,
+    "why": "Did you leave out the 30 looks of the bookings into the hash table?"
+   },
+   {
+    "answer": 6000,
+    "why": "The hash join is not free. It reads both tables once."
+   }
+  ],
+  "blocks": [
+   "ex-looks"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-01-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Expected and real rows of a plan:\n\n```text\nHash Join       40 / 9000\n Seq Scan b  24000 /24000\n Hash            7 / 1500\n  Seq Scan p     7 / 1500\n```\n\nWhere do you begin?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Hash Join"
+   },
+   {
+    "l": "B",
+    "t": "Seq Scan b"
+   },
+   {
+    "l": "C",
+    "t": "Hash"
+   },
+   {
+    "l": "D",
+    "t": "Seq Scan p"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "Go up from the deepest line.",
+   "The scan of `p` is the first line that is off. Hash and Hash Join only pass the mistake on."
+  ],
+  "concept": "Repair the first wrong guess, not the biggest number.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Its guess is wrong because the one below was wrong."
+   },
+   {
+    "answer": "B",
+    "why": "24,000 is a big number, but it was expected exactly."
+   },
+   {
+    "answer": "C",
+    "why": "Hash only takes over the 1500 rows of the scan below."
+   }
+  ],
+  "blocks": [
+   "trick-first",
+   "fig-guess"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-01-q06",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "`EXPLAIN SELECT …` (without `ANALYZE`) prints `cost=0.00..537.00 rows=120`. What is true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The query needs 537 ms"
+   },
+   {
+    "l": "B",
+    "t": "The planner compares such numbers to choose a plan"
+   },
+   {
+    "l": "C",
+    "t": "120 rows really came"
+   },
+   {
+    "l": "D",
+    "t": "120 is a guess"
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "(A) Cost is a price in points, not a time.",
+   "(B) It is good for comparing plans of one query.",
+   "(C) and (D) Without `ANALYZE` nothing was run, so 120 is only a guess."
+  ],
+  "concept": "Plain EXPLAIN does not run the query.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "One point is about one page read in order, not one millisecond."
+   },
+   {
+    "answer": "C",
+    "why": "Real rows appear only with `ANALYZE`."
+   }
+  ],
+  "blocks": [
+   "ex-cost",
+   "sql-guess"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-01-q07",
+  "type": "NAT",
+  "marks": 1,
+  "text": "```text\nNested Loop\n-> Seq Scan on train\n   rows=12 loops=1\n-> Index Scan on booking\n   rows=25 loops=12\n```\n\nHow many rows did the index scan give in all?",
+  "answer": 300,
+  "solution": [
+   "`rows` is the number for one round.",
+   "$25 \\times 12 = 300$."
+  ],
+  "concept": "Rows times loops.",
+  "common_wrong": [
+   {
+    "answer": 25,
+    "why": "That is one round. It ran 12 times."
+   },
+   {
+    "answer": 37,
+    "why": "Multiply, do not add."
+   }
+  ],
+  "blocks": [
+   "ex-multiply",
+   "trick-loops"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-01-q08",
+  "type": "NAT",
+  "marks": 1,
+  "text": "```text\nNested Loop\n   time=900 loops=1\n-> Seq Scan on a\n   time=20 loops=1\n-> Index Scan on b\n   time=0.8 loops=1000\n```\n\nTimes are the real ones, in milliseconds, and contain the steps below. How many ms did the Nested Loop itself need?",
+  "answer": 80,
+  "solution": [
+   "Index scan: $0.8 \\times 1000 = 800$ ms.",
+   "$900 - 20 - 800 = 80$ ms."
+  ],
+  "concept": "Own time = time of the step minus its children, each times its loops.",
+  "common_wrong": [
+   {
+    "answer": 879.2,
+    "why": "The time of the index scan is for one round. It ran 1000 times."
+   },
+   {
+    "answer": 900,
+    "why": "That contains both steps below."
+   }
+  ],
+  "blocks": [
+   "ex-own",
+   "ex-multiply"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "An index is 3 pages deep. A query finds 20 rows with it. They lie in 15 different pages of the table. How many pages are read in all, if no page is read twice and all entries stand in one leaf?",
+  "answer": 18,
+  "solution": [
+   "Down the index: 3 pages.",
+   "Table: 15 pages, because rows in the same page cost only one.",
+   "$3 + 15 = 18$."
+  ],
+  "concept": "Index depth plus the different pages of the table.",
+  "common_wrong": [
+   {
+    "answer": 23,
+    "why": "Count pages, not rows. The 20 rows lie in only 15 pages."
+   },
+   {
+    "answer": 15,
+    "why": "The way down the index also costs pages."
+   }
+  ],
+  "blocks": [
+   "ex-count",
+   "ex-day"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-02-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these make an index in PostgreSQL by themselves?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`PRIMARY KEY`"
+   },
+   {
+    "l": "B",
+    "t": "`UNIQUE`"
+   },
+   {
+    "l": "C",
+    "t": "`REFERENCES passenger`"
+   },
+   {
+    "l": "D",
+    "t": "`NOT NULL`"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "A primary key and `UNIQUE` need an index, so that a second equal value is found at once.",
+   "`REFERENCES` uses the index of the **other** table. The column itself gets none.",
+   "`NOT NULL` and `CHECK` look only at the row itself."
+  ],
+  "concept": "PRIMARY KEY and UNIQUE bring an index, REFERENCES does not.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "MySQL does it, PostgreSQL does not."
+   }
+  ],
+  "blocks": [
+   "ex-fk"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-02-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "There is one index, on `(a, b, c)`.\n\n```sql\nWHERE a = 1\n  AND b > 5\n  AND c = 3\n```\n\nWhich conditions limit the block of the index that is read?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Only `a`"
+   },
+   {
+    "l": "B",
+    "t": "`a` and `b`"
+   },
+   {
+    "l": "C",
+    "t": "`a`, `b` and `c`"
+   },
+   {
+    "l": "D",
+    "t": "None"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Sorted by a, then b, then c: `a = 1 AND b > 5` is one block.",
+   "Inside this block the values of `c` are mixed. `c = 3` is tested entry by entry."
+  ],
+  "concept": "The block ends at the first range.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "After a range the next column is not in order any more."
+   },
+   {
+    "answer": "A",
+    "why": "The range on `b` still belongs to one block: from (1, 5) to the end of a = 1."
+   }
+  ],
+  "blocks": [
+   "fig-phone",
+   "trick-block"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-02-q04",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "The index is on `(city, age)`. Which queries find their rows as **one block** or already sorted?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`WHERE city = 'Agra'`"
+   },
+   {
+    "l": "B",
+    "t": "`WHERE city = 'Agra' AND age > 30`"
+   },
+   {
+    "l": "C",
+    "t": "`WHERE age = 30`"
+   },
+   {
+    "l": "D",
+    "t": "`WHERE city = 'Agra' ORDER BY age`"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "(A) All of one city stand together.",
+   "(B) Within the city the ages are sorted, so the range is one block.",
+   "(C) The age 30 is scattered over all cities.",
+   "(D) That is the order of the index."
+  ],
+  "concept": "First column alone, or = on the first and a range on the second.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Without the city there is no place to begin. It is the first name in the phone book."
+   }
+  ],
+  "blocks": [
+   "fig-phone",
+   "ex-sorted"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-02-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "This query runs a thousand times a second:\n\n```sql\nSELECT name\nFROM passenger\nWHERE email = $1\n```\n\nWhich index answers it without opening the table?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`(email)`"
+   },
+   {
+    "l": "B",
+    "t": "`(name, email)`"
+   },
+   {
+    "l": "C",
+    "t": "`(email) INCLUDE (name)`"
+   },
+   {
+    "l": "D",
+    "t": "`(name) INCLUDE (email)`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The search needs `email` at the front.",
+   "`name` only has to be there: `INCLUDE` puts it into the leaves."
+  ],
+  "concept": "Search column first, the rest included.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "This finds the row, but the name is in the table."
+   },
+   {
+    "answer": "B",
+    "why": "It holds both columns, but it is sorted by name. The email would have to be looked for everywhere."
+   }
+  ],
+  "blocks": [
+   "fig-cover",
+   "trick-star"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-02-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`orders` has 1,000,000 rows, 2% of them are open. A page of an index holds 200 entries. How many leaf pages does a partial index on the open orders save against a full index?",
+  "answer": 4900,
+  "solution": [
+   "Full: $1000000 / 200 = 5000$ pages.",
+   "Partial: $20000 / 200 = 100$ pages.",
+   "$5000 - 100 = 4900$."
+  ],
+  "concept": "Only the rows that fit the WHERE of the index are in it.",
+  "common_wrong": [
+   {
+    "answer": 100,
+    "why": "That is the size of the partial index. The question is what it saves."
+   },
+   {
+    "answer": 5000,
+    "why": "The partial index has pages too: 100."
+   }
+  ],
+  "blocks": [
+   "ex-partial"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-02-q07",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "`booked_at` has an index. Which conditions can use it?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`booked_at > now() - interval '1 day'`"
+   },
+   {
+    "l": "B",
+    "t": "`booked_at + interval '1 day' > now()`"
+   },
+   {
+    "l": "C",
+    "t": "`booked_at BETWEEN $1 AND $2`"
+   },
+   {
+    "l": "D",
+    "t": "`EXTRACT(year FROM booked_at) = 2026`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "(A) and (C): the bare column stands alone on one side.",
+   "(B) and (D): the index knows nothing of the sum or of the function."
+  ],
+  "concept": "The bare column alone on one side.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "It means the same as (A). But PostgreSQL does not solve it for `booked_at`; you have to."
+   },
+   {
+    "answer": "D",
+    "why": "Write a range from the first of January to the first of January of the next year."
+   }
+  ],
+  "blocks": [
+   "trick-alone",
+   "ex-func"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-02-q08",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "90% of the members are active. There is an index on `active`, and still `SELECT * FROM member WHERE active` shows a Seq Scan. What is the best reaction?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Forbid it with `enable_seqscan = off`"
+   },
+   {
+    "l": "B",
+    "t": "Run `ANALYZE`"
+   },
+   {
+    "l": "C",
+    "t": "Make the index again"
+   },
+   {
+    "l": "D",
+    "t": "Leave it, and drop the index if nobody needs it"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "Nine of ten rows are wanted, so nearly every page is needed.",
+   "By way of the index each page would be opened many times. The full read is cheaper."
+  ],
+  "concept": "For most of the table, a Seq Scan is right.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The query would become slower."
+   },
+   {
+    "answer": "B",
+    "why": "The numbers are right: the planner knows that 90% are active."
+   },
+   {
+    "answer": "C",
+    "why": "The same two values, the same problem."
+   }
+  ],
+  "blocks": [
+   "fig-unused",
+   "trick-where"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-03-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`paid_at` is a `timestamp` with an index. Which condition finds **all** payments of May 2027 and can use the index?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`date_trunc('month', paid_at) = '2027-05-01'`"
+   },
+   {
+    "l": "B",
+    "t": "`paid_at BETWEEN '2027-05-01' AND '2027-05-31'`"
+   },
+   {
+    "l": "C",
+    "t": "`paid_at >= '2027-05-01' AND paid_at <= '2027-06-01'`"
+   },
+   {
+    "l": "D",
+    "t": "`paid_at >= '2027-05-01' AND paid_at < '2027-06-01'`"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "(A) hides the column in a function.",
+   "(B) `'2027-05-31'` is midnight at the beginning of the 31st: that day is missing.",
+   "(C) takes in a payment at midnight of the first of June.",
+   "(D) is exactly May."
+  ],
+  "concept": "From the first moment, up to but without the first moment after.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "A date without a time means 00:00. Only one instant of the 31st is in."
+   },
+   {
+    "answer": "C",
+    "why": "`<=` lets the first instant of June in. Write `<`."
+   }
+  ],
+  "blocks": [
+   "ex-month",
+   "fig-year"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-03-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`seat` is an integer with an index. `WHERE seat / 8 = 3` finds the seats of compartment 3 (whole numbers are divided, the rest is dropped). Which condition gives the same rows and uses the index?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`seat = 24`"
+   },
+   {
+    "l": "B",
+    "t": "`seat BETWEEN 24 AND 32`"
+   },
+   {
+    "l": "C",
+    "t": "`seat BETWEEN 24 AND 31`"
+   },
+   {
+    "l": "D",
+    "t": "`seat > 24 AND seat < 32`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "24 / 8 = 3 and 31 / 8 = 3, but 32 / 8 = 4.",
+   "So it is the range from 24 to 31."
+  ],
+  "concept": "Integer division turned round is a range.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "25 / 8 is 3 as well, because the rest is dropped."
+   },
+   {
+    "answer": "B",
+    "why": "32 / 8 is 4."
+   }
+  ],
+  "blocks": [
+   "trick-turn"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-03-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A page shows 50 orders. The program loads the list with one query. Then, for each order, it asks for the customer and, in a second query, for the driver. Each trip takes 3 ms. How many ms are spent on trips?",
+  "answer": 303,
+  "solution": [
+   "One for the list, two for each order: $1 + 2 \\times 50 = 101$ trips.",
+   "$101 \\times 3 = 303$ ms."
+  ],
+  "concept": "1 + k·N trips.",
+  "common_wrong": [
+   {
+    "answer": 153,
+    "why": "Two questions are asked for each order, not one."
+   },
+   {
+    "answer": 300,
+    "why": "The query for the list is a trip too."
+   }
+  ],
+  "blocks": [
+   "ex-trips",
+   "fig-nplus"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-03-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A program has 200 customer numbers from a file. In a loop it sends `SELECT name FROM customer WHERE id = $1`. What repairs it best?",
+  "options": [
+   {
+    "l": "A",
+    "t": "An index on `id`"
+   },
+   {
+    "l": "B",
+    "t": "`WHERE id = ANY ($1)` with the list"
+   },
+   {
+    "l": "C",
+    "t": "Load all customers and look in the program"
+   },
+   {
+    "l": "D",
+    "t": "Prepare the statement once"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The time goes into 200 trips.",
+   "One statement with the whole list makes one trip, and still uses the index on `id`."
+  ],
+  "concept": "Send the list, not the loop.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "`id` surely has an index. Each query is fast already; there are too many of them."
+   },
+   {
+    "answer": "C",
+    "why": "Then the whole table goes over the network, for 200 names."
+   }
+  ],
+  "blocks": [
+   "ex-any",
+   "trick-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-03-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "```sql\nSELECT * FROM post\nORDER BY id\nLIMIT 20 OFFSET 9980\n```\n\nThe rows come out of an index on `id`. How many rows does the index scan hand to the Limit?",
+  "answer": 10000,
+  "solution": [
+   "The 9980 rows to be skipped have to be produced as well.",
+   "$9980 + 20 = 10000$."
+  ],
+  "concept": "OFFSET reads what it skips.",
+  "common_wrong": [
+   {
+    "answer": 20,
+    "why": "That is what you get. The 9980 before were read and dropped."
+   }
+  ],
+  "blocks": [
+   "fig-offset"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-03-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A table of scores is shown with\n\n```sql\nORDER BY score DESC, id DESC\n```\n\nThe last row on the page has `score = 90` and `id = 17`. What gets the next page?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`(score, id) < (90, 17)`"
+   },
+   {
+    "l": "B",
+    "t": "`score < 90 AND id < 17`"
+   },
+   {
+    "l": "C",
+    "t": "`score < 90`"
+   },
+   {
+    "l": "D",
+    "t": "`(score, id) > (90, 17)`"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Both columns go down, so what follows is **smaller** as a pair.",
+   "(90, 12) comes after (90, 17), and (85, 99) as well."
+  ],
+  "concept": "DESC, DESC goes on with <.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "(85, 99) belongs on the next page. This condition drops it, because 99 is not below 17."
+   },
+   {
+    "answer": "C",
+    "why": "The other rows with 90 points would be skipped."
+   },
+   {
+    "answer": "D",
+    "why": "This goes back to the pages before."
+   }
+  ],
+  "blocks": [
+   "ex-pair",
+   "trick-last"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-03-q07",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which two always give the same rows as this query?\n\n```sql\nSELECT p.pid,\n  (SELECT count(*)\n   FROM booking b\n   WHERE b.pid = p.pid) AS n\nFROM passenger p\n```\n\nAll of them end with `GROUP BY p.pid` where needed.",
+  "options": [
+   {
+    "l": "A",
+    "t": "`JOIN booking b`, `count(*)`"
+   },
+   {
+    "l": "B",
+    "t": "`LEFT JOIN booking b`, `count(b.pnr)`"
+   },
+   {
+    "l": "C",
+    "t": "`LEFT JOIN booking b`, `count(*)`"
+   },
+   {
+    "l": "D",
+    "t": "`LEFT JOIN` a subquery with `pid, count(*) AS n`, then `coalesce(n, 0)`"
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "Passengers without bookings must stay, with 0.",
+   "(A) drops them. (C) counts the empty partner as 1.",
+   "(D) works out the numbers first and turns the missing one into 0."
+  ],
+  "concept": "LEFT JOIN and count(column), or coalesce.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The inner join drops passengers without a booking."
+   },
+   {
+    "answer": "C",
+    "why": "`count(*)` counts the row that `LEFT JOIN` made up: 1 in place of 0."
+   }
+  ],
+  "blocks": [
+   "ex-zero",
+   "ex-same"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-03-q08",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A query reads 10 pages for its 500 rows. For each row, a subquery reads 40 pages. Written again, it reads the 10 pages, and once the 40 pages. How many pages does that save?",
+  "answer": 19960,
+  "solution": [
+   "Before: $10 + 500 \\times 40 = 20010$.",
+   "After: $10 + 40 = 50$.",
+   "$20010 - 50 = 19960$."
+  ],
+  "concept": "Loops times pages, against once.",
+  "common_wrong": [
+   {
+    "answer": 20010,
+    "why": "That is the old number. The new query reads pages too."
+   },
+   {
+    "answer": 19500,
+    "why": "The new query reads the 40 pages once, not once for each row."
+   }
+  ],
+  "blocks": [
+   "fig-corr",
+   "trick-few"
+  ],
+  "source": "nexora"
+ }
+]

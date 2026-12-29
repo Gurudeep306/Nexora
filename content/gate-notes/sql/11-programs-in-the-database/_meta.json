@@ -1,0 +1,5 @@
+{
+  "title": "Programs inside the database",
+  "summary": "Give a query a name, let the database react by itself, and decide who may do what.",
+  "flow": true
+}

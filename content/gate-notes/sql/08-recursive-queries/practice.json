@@ -1,0 +1,436 @@
+[
+ {
+  "id": "nx-sql-08-01-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many rows does this give?\n\n`WITH RECURSIVE r AS (SELECT 2 AS x UNION ALL SELECT x * 3 FROM r WHERE x < 50) SELECT * FROM r`",
+  "answer": 4,
+  "solution": [
+   "2, 6, 18, 54.",
+   "54 is made from 18, and 18 < 50. From 54 nothing is made, because 54 < 50 is not true."
+  ],
+  "concept": "WHERE tests the old row, so one value may pass the limit.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "`WHERE` tests the row that is read, not the row that is made. So 54 still comes in."
+   },
+   {
+    "answer": 5,
+    "why": "162 would need 54 < 50."
+   }
+  ],
+  "blocks": [
+   "fig-count",
+   "trick-table"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-08-01-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Each query begins with `SELECT 1 AS i`. Which one **never** ends?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`UNION ALL SELECT i + 1 FROM r WHERE i < 10`"
+   },
+   {
+    "l": "B",
+    "t": "`UNION ALL SELECT (i + 1) % 5 FROM r`"
+   },
+   {
+    "l": "C",
+    "t": "`UNION SELECT (i + 1) % 5 FROM r`"
+   },
+   {
+    "l": "D",
+    "t": "`UNION ALL SELECT i * 2 FROM r WHERE i < 100`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "`(i + 1) % 5` runs through 1, 2, 3, 4, 0, 1, …",
+   "`UNION ALL` keeps repeated rows, so there is always a row to read."
+  ],
+  "concept": "Without a limit only UNION can stop a circle of equal rows.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "`UNION` throws the second 1 away, and the working table is empty."
+   },
+   {
+    "answer": "D",
+    "why": "64, then 128. 128 < 100 is not true."
+   }
+  ],
+  "blocks": [
+   "ex-clock"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-08-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`WITH RECURSIVE r AS (SELECT 1 AS a, 5 AS b UNION ALL SELECT a + 1, b - 1 FROM r WHERE a < b) SELECT sum(a * b) FROM r` prints which number?",
+  "answer": 22,
+  "solution": [
+   "The rows are (1, 5), (2, 4), (3, 3). From (3, 3) nothing comes, because 3 < 3 is not true.",
+   "$5 + 8 + 9 = 22$."
+  ],
+  "concept": "Write one row for each round, and test the old row.",
+  "common_wrong": [
+   {
+    "answer": 13,
+    "why": "The row (3, 3) belongs to it: it is made from (2, 4), and 2 < 4."
+   },
+   {
+    "answer": 30,
+    "why": "You added (4, 2). It would need 3 < 3."
+   }
+  ],
+  "blocks": [
+   "ex-fib",
+   "trick-table"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-08-01-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "What does the name of the recursion stand for inside the part after `UNION ALL`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "All rows found so far"
+   },
+   {
+    "l": "B",
+    "t": "The rows of the first query"
+   },
+   {
+    "l": "C",
+    "t": "The rows that were new in the last round"
+   },
+   {
+    "l": "D",
+    "t": "The rows of the finished result"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The working table is replaced in each round.",
+   "It holds only what the last round has found."
+  ],
+  "concept": "The recursive part reads the working table, not the whole result.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Then every row would be made again in every round."
+   },
+   {
+    "answer": "B",
+    "why": "The first rows are read only in round 1."
+   }
+  ],
+  "blocks": [
+   "fig-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-08-01-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A calendar `c` is joined with `LEFT JOIN booking b ON b.day = c.day` and grouped by `c.day`. Which count prints 0 on a day without bookings?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`count(*)`"
+   },
+   {
+    "l": "B",
+    "t": "`count(c.day)`"
+   },
+   {
+    "l": "C",
+    "t": "`count(1)`"
+   },
+   {
+    "l": "D",
+    "t": "`count(b.pnr)`"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "On such a day there is one row: the day, and `NULL` in all columns of `b`.",
+   "`count(b.pnr)` counts values that are known: none."
+  ],
+  "concept": "count(*) counts the empty partner too.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "There is one row for the day, so it prints 1."
+   },
+   {
+    "answer": "B",
+    "why": "The day itself is known: 1."
+   }
+  ],
+  "blocks": [
+   "fig-days",
+   "trick-calendar"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-08-01-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A calendar has 7 days. There are 5 bookings, and they lie on 3 different days of it. How many rows does `calendar LEFT JOIN booking` have before grouping?",
+  "answer": 9,
+  "solution": [
+   "The 3 days with bookings give 5 rows.",
+   "The other 4 days give one row each, filled with `NULL`.",
+   "$5 + 4 = 9$."
+  ],
+  "concept": "A LEFT JOIN gives all pairs, plus one row for every left row without a partner.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "That is the number after `GROUP BY`."
+   },
+   {
+    "answer": 5,
+    "why": "That is the plain join. The empty days are missing."
+   }
+  ],
+  "blocks": [
+   "fig-days"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-08-02-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A company has one head. Under the head work 3 people, under each of them 4, and under each of those 2. A recursion starts with the head and goes down one level in each round. How many rows does it give?",
+  "answer": 40,
+  "solution": [
+   "Level 0: 1. Level 1: 3. Level 2: $3 \\cdot 4 = 12$. Level 3: $12 \\cdot 2 = 24$.",
+   "$1 + 3 + 12 + 24 = 40$."
+  ],
+  "concept": "The result holds all levels, one round each.",
+  "common_wrong": [
+   {
+    "answer": 24,
+    "why": "That is only the last level."
+   },
+   {
+    "answer": 10,
+    "why": "You added the numbers. Each person has their own people below."
+   }
+  ],
+  "blocks": [
+   "fig-down",
+   "trick-direction"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-08-02-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`t` holds the last found people, `e` is `emp`. Which join goes from a person **up** to the manager?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`e.manager_id = t.emp_id`"
+   },
+   {
+    "l": "B",
+    "t": "`e.emp_id = t.manager_id`"
+   },
+   {
+    "l": "C",
+    "t": "`e.emp_id = t.emp_id`"
+   },
+   {
+    "l": "D",
+    "t": "`e.manager_id = t.manager_id`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "You have the person, so you know `t.manager_id`.",
+   "You look for the row that has this number as `emp_id`."
+  ],
+  "concept": "Down: e.manager_id = t.emp_id. Up: e.emp_id = t.manager_id.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That finds the people whose manager is `t`: down."
+   },
+   {
+    "answer": "C",
+    "why": "That finds the same person again, in every round."
+   }
+  ],
+  "blocks": [
+   "ex-up",
+   "trick-direction"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-08-02-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Paths are texts such as `A/B/D`. What does `ORDER BY path` give?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Each parent, followed by everything below it"
+   },
+   {
+    "l": "B",
+    "t": "All of level 1, then all of level 2"
+   },
+   {
+    "l": "C",
+    "t": "The names of the last level in the alphabet"
+   },
+   {
+    "l": "D",
+    "t": "The deepest rows first"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "The path of a child begins with the path of its parent, so it is sorted behind it.",
+   "Thus each branch is printed completely before the next one begins."
+  ],
+  "concept": "Sorting by path is a walk in depth.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "That is `ORDER BY level`."
+   },
+   {
+    "answer": "C",
+    "why": "The names are compared only from the front: `A/B/Z` stands before `A/C`."
+   }
+  ],
+  "blocks": [
+   "ex-sort",
+   "fig-path"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-08-02-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Roads lead A→B, B→C, C→A, A→C and C→D. A recursion starts at A, keeps the way, and never enters a place that is already in it. How many rows does it give, the start included?",
+  "answer": 6,
+  "solution": [
+   "Round 0: A.",
+   "Round 1: AB, AC.",
+   "Round 2: ABC, ACD. (C→A is refused.)",
+   "Round 3: ABCD.",
+   "$1 + 2 + 2 + 1 = 6$."
+  ],
+  "concept": "Each row is a way, so one place can stand in several rows.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "That is the number of places, as with `UNION` and without the way."
+   },
+   {
+    "answer": 5,
+    "why": "One way is missing. Follow ABC one step further."
+   }
+  ],
+  "blocks": [
+   "fig-route",
+   "trick-memory"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-08-02-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A graph has circles. A recursion with `UNION` carries the place **and** `level + 1`, without any limit. What happens?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It stops when all places are found"
+   },
+   {
+    "l": "B",
+    "t": "The database refuses the query"
+   },
+   {
+    "l": "C",
+    "t": "It gives each place once"
+   },
+   {
+    "l": "D",
+    "t": "It never ends"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "The second time around the level is larger.",
+   "So the row (place, level) is new, and `UNION` does not drop it."
+  ],
+  "concept": "UNION compares the whole row, not only the place.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "It would stop if the row held only the place."
+   },
+   {
+    "answer": "B",
+    "why": "SQL has no rule against circles, unless you write `CYCLE`."
+   }
+  ],
+  "blocks": [
+   "ex-reach",
+   "trick-memory"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-08-02-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A box holds 3 trays, a tray holds 4 cups and 2 lids, and the box also holds 5 lids directly. How many lids are in one box?",
+  "answer": 11,
+  "solution": [
+   "Over the trays: $3 \\cdot 2 = 6$.",
+   "Directly: 5.",
+   "$6 + 5 = 11$."
+  ],
+  "concept": "Multiply along a way, add over the ways.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "The 2 lids are in each of the 3 trays."
+   },
+   {
+    "answer": 30,
+    "why": "The two ways are added, not multiplied."
+   }
+  ],
+  "blocks": [
+   "fig-parts",
+   "trick-multiply"
+  ],
+  "source": "nexora"
+ }
+]

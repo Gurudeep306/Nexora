@@ -1,0 +1,482 @@
+[
+ {
+  "id": "nx-sql-08-01-s01",
+  "title": "Squares",
+  "level": "easy",
+  "db": "empty",
+  "tags": [
+   "Counting up"
+  ],
+  "ask": "Print the numbers from 1 to 12 as `n` and their squares as `square`. Do not type the numbers one by one.",
+  "hints": [
+   "Start with 1.",
+   "The next row is `n + 1`, as long as `n < 12`."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH RECURSIVE r AS (\n  SELECT 1 AS n\n  UNION ALL\n  SELECT n + 1 FROM r WHERE n < 12\n)\nSELECT n, n * n AS square FROM r;",
+    "name": "With recursion"
+   },
+   {
+    "sql": "SELECT n, n * n AS square FROM generate_series(1, 12) AS g(n);",
+    "name": "With generate_series",
+    "note": "PostgreSQL has this function ready."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "WITH RECURSIVE r AS (SELECT 1 AS n UNION ALL SELECT n + 1 FROM r WHERE n <= 12) SELECT n, n * n AS square FROM r",
+    "why": "From 12 the row 13 is still made: `WHERE` tests the old row."
+   },
+   {
+    "sql": "WITH RECURSIVE r AS (SELECT 1 AS n, 1 AS square UNION ALL SELECT n + 1, square * 2 FROM r WHERE n < 12) SELECT n, square FROM r",
+    "why": "That doubles. The square of 3 is 9."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the same again",
+    "sql": "SELECT 1;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-08-01-s02",
+  "title": "Every day has a line",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Missing days"
+  ],
+  "ask": "From the **first** to the **last** day of travel in `booking`, print every calendar day as `day` and the number of its bookings with status `CNF` as `sure`. Days without one show 0.",
+  "hints": [
+   "Begin the recursion with `SELECT min(day)`.",
+   "The end is `(SELECT max(day) FROM booking)`.",
+   "The status belongs into `ON`."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH RECURSIVE c AS (\n  SELECT min(day) AS day FROM booking\n  UNION ALL\n  SELECT day + 1 FROM c\n  WHERE day < (SELECT max(day) FROM booking)\n)\nSELECT c.day, count(b.pnr) AS sure\nFROM c\nLEFT JOIN booking b ON b.day = c.day AND b.status = 'CNF'\nGROUP BY c.day;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT day, count(*) FILTER (WHERE status = 'CNF') AS sure FROM booking GROUP BY day",
+    "why": "Days without any booking have no group. You need a calendar."
+   },
+   {
+    "sql": "WITH RECURSIVE c AS (SELECT min(day) AS day FROM booking UNION ALL SELECT day + 1 FROM c WHERE day < (SELECT max(day) FROM booking)) SELECT c.day, count(*) AS sure FROM c LEFT JOIN booking b ON b.day = c.day AND b.status = 'CNF' GROUP BY c.day",
+    "why": "`count(*)` counts the empty partner as 1."
+   },
+   {
+    "sql": "WITH RECURSIVE c AS (SELECT min(day) AS day FROM booking UNION ALL SELECT day + 1 FROM c WHERE day < (SELECT max(day) FROM booking)) SELECT c.day, count(b.pnr) AS sure FROM c LEFT JOIN booking b ON b.day = c.day GROUP BY c.day",
+    "why": "Waiting and cancelled bookings are counted too."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a day with only waiting bookings",
+    "sql": "UPDATE booking SET status = 'WL', seat_no = NULL WHERE day = '2027-01-17';"
+   },
+   {
+    "name": "one day",
+    "sql": "DELETE FROM payment; DELETE FROM booking WHERE day <> '2027-01-16';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-08-01-s03",
+  "title": "The missing numbers",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "Gaps"
+  ],
+  "setup": "CREATE TABLE ticket (no integer PRIMARY KEY);\nINSERT INTO ticket VALUES (101), (102), (104), (107), (108), (110);",
+  "ask": "`ticket(no)` should count up without holes from its smallest to its largest number. Print every **missing** number as `no`.",
+  "hints": [
+   "Make all numbers from the smallest to the largest.",
+   "Keep those that have no partner in `ticket`."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH RECURSIVE r AS (\n  SELECT min(no) AS no FROM ticket\n  UNION ALL\n  SELECT no + 1 FROM r WHERE no < (SELECT max(no) FROM ticket)\n)\nSELECT no FROM r\nWHERE NOT EXISTS (SELECT 1 FROM ticket t WHERE t.no = r.no);",
+    "name": "With NOT EXISTS"
+   },
+   {
+    "sql": "WITH RECURSIVE r AS (\n  SELECT min(no) AS no FROM ticket\n  UNION ALL\n  SELECT no + 1 FROM r WHERE no < (SELECT max(no) FROM ticket)\n)\nSELECT no FROM r\nEXCEPT\nSELECT no FROM ticket;",
+    "name": "With EXCEPT"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT no + 1 AS no FROM ticket t WHERE NOT EXISTS (SELECT 1 FROM ticket x WHERE x.no = t.no + 1) AND no < (SELECT max(no) FROM ticket)",
+    "why": "That finds only the first number of each hole."
+   },
+   {
+    "sql": "WITH RECURSIVE r AS (SELECT 1 AS no UNION ALL SELECT no + 1 FROM r WHERE no < (SELECT max(no) FROM ticket)) SELECT no FROM r EXCEPT SELECT no FROM ticket",
+    "why": "Begin with the smallest number that is there, not with 1."
+   }
+  ],
+  "cases": [
+   {
+    "name": "no holes",
+    "sql": "DELETE FROM ticket WHERE no > 102;"
+   },
+   {
+    "name": "one large hole",
+    "sql": "DELETE FROM ticket WHERE no NOT IN (101, 110);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-08-01-s04",
+  "title": "Paying back a loan",
+  "level": "hard",
+  "db": "empty",
+  "tags": [
+   "Row by row"
+  ],
+  "setup": "CREATE TABLE loan (amount numeric NOT NULL, rate numeric NOT NULL, pay numeric NOT NULL);\nINSERT INTO loan VALUES (10000, 1.00, 2000);",
+  "ask": "`loan` has one row: `amount`, `rate` (percent a month) and `pay` (paid each month). In every month the rest grows by the interest, then `pay` is taken off. Round the new rest to **two** digits, and never let it fall below 0. Print `month` and `rest`, from month 0 (the full amount) to the month in which the rest is 0.",
+  "hints": [
+   "The first row is month 0 with the amount.",
+   "New rest: `rest * (1 + rate / 100) - pay`.",
+   "`greatest(…, 0)` keeps it from falling below 0. Go on while `rest > 0`."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH RECURSIVE r AS (\n  SELECT 0 AS month, amount AS rest FROM loan\n  UNION ALL\n  SELECT r.month + 1,\n    greatest(round(r.rest * (1 + l.rate / 100) - l.pay, 2), 0)\n  FROM r CROSS JOIN loan l\n  WHERE r.rest > 0\n)\nSELECT month, rest FROM r;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "WITH RECURSIVE r AS (SELECT 0 AS month, amount AS rest FROM loan UNION ALL SELECT r.month + 1, greatest(r.rest - l.pay, 0) FROM r CROSS JOIN loan l WHERE r.rest > 0) SELECT month, rest FROM r",
+    "why": "The interest is missing."
+   },
+   {
+    "sql": "WITH RECURSIVE r AS (SELECT 0 AS month, amount AS rest FROM loan UNION ALL SELECT r.month + 1, greatest(round((r.rest - l.pay) * (1 + l.rate / 100), 2), 0) FROM r CROSS JOIN loan l WHERE r.rest > 0) SELECT month, rest FROM r",
+    "why": "First the interest, then the payment."
+   },
+   {
+    "sql": "WITH RECURSIVE r AS (SELECT 0 AS month, amount AS rest FROM loan UNION ALL SELECT r.month + 1, round(r.rest * (1 + l.rate / 100) - l.pay, 2) FROM r CROSS JOIN loan l WHERE r.rest > 0) SELECT month, rest FROM r",
+    "why": "The last rest is below 0. Use `greatest(…, 0)`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a small loan",
+    "sql": "UPDATE loan SET amount = 1000, pay = 3000;"
+   },
+   {
+    "name": "a high rate",
+    "sql": "UPDATE loan SET rate = 5.00;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-08-01-s05",
+  "title": "Words out of a list",
+  "level": "hard",
+  "db": "empty",
+  "tags": [
+   "Splitting text"
+  ],
+  "setup": "CREATE TABLE film (id integer PRIMARY KEY, tags text NOT NULL);\nINSERT INTO film VALUES (1, 'space,robots,comedy'), (2, 'drama'), (3, ''), (4, 'comedy,music');",
+  "ask": "`film(id, tags)` keeps several words in one text, separated by commas. Print one row for each word: `id` and `tag`. A film whose text is empty gives no row.",
+  "hints": [
+   "Keep two things in each row: the word just found, and the rest.",
+   "A comma added at the end makes every word look alike."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH RECURSIVE s AS (\n  SELECT id, '' AS tag, tags || ',' AS rest FROM film WHERE tags <> ''\n  UNION ALL\n  SELECT id, split_part(rest, ',', 1), substr(rest, strpos(rest, ',') + 1)\n  FROM s\n  WHERE rest <> ''\n)\nSELECT id, tag FROM s WHERE tag <> '';",
+    "name": "With recursion"
+   },
+   {
+    "sql": "SELECT id, tag FROM film CROSS JOIN LATERAL string_to_table(tags, ',') AS t(tag);",
+    "name": "With string_to_table",
+    "note": "PostgreSQL has a function for it."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT id, split_part(tags, ',', 1) AS tag FROM film WHERE tags <> ''",
+    "why": "That is only the first word of each film."
+   },
+   {
+    "sql": "WITH RECURSIVE s AS (SELECT id, split_part(tags, ',', 1) AS tag, substr(tags, strpos(tags, ',') + 1) AS rest FROM film WHERE tags <> '' UNION ALL SELECT id, split_part(rest, ',', 1), substr(rest, strpos(rest, ',') + 1) FROM s WHERE strpos(rest, ',') > 0) SELECT id, tag FROM s",
+    "why": "The last word has no comma behind it, and it is lost."
+   }
+  ],
+  "cases": [
+   {
+    "name": "only single words",
+    "sql": "UPDATE film SET tags = 'drama';"
+   },
+   {
+    "name": "a long list",
+    "sql": "UPDATE film SET tags = 'a,b,c,d,e' WHERE id = 1;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-08-02-s01",
+  "title": "Everybody under Chitra",
+  "level": "easy",
+  "db": "company",
+  "tags": [
+   "Down a tree"
+  ],
+  "ask": "Print the `name` of everybody who works under **Chitra**, directly or over several levels. Chitra does not belong to the answer.",
+  "hints": [
+   "Start with the people whose manager is Chitra.",
+   "The rule: whose manager is somebody that was just found?"
+  ],
+  "solutions": [
+   {
+    "sql": "WITH RECURSIVE t AS (\n  SELECT emp_id, name FROM emp\n  WHERE manager_id = (SELECT emp_id FROM emp WHERE name = 'Chitra')\n  UNION ALL\n  SELECT e.emp_id, e.name\n  FROM t JOIN emp e ON e.manager_id = t.emp_id\n)\nSELECT name FROM t;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT e.name FROM emp e JOIN emp m ON m.emp_id = e.manager_id WHERE m.name = 'Chitra'",
+    "why": "That is one level only. Somebody may work under Gita."
+   },
+   {
+    "sql": "WITH RECURSIVE t AS (SELECT emp_id, name FROM emp WHERE name = 'Chitra' UNION ALL SELECT e.emp_id, e.name FROM t JOIN emp e ON e.manager_id = t.emp_id) SELECT name FROM t",
+    "why": "Chitra is in the answer. Start one level lower."
+   }
+  ],
+  "cases": [
+   {
+    "name": "three levels",
+    "sql": "UPDATE emp SET manager_id = 7 WHERE emp_id = 8;"
+   },
+   {
+    "name": "nobody",
+    "sql": "UPDATE emp SET manager_id = 1 WHERE manager_id = 3;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-08-02-s02",
+  "title": "How deep is each one?",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "Level"
+  ],
+  "ask": "Print `name` and `level` for every employee. Whoever has no manager has level 1, the people right below have 2, and so on.",
+  "hints": [
+   "Start: `manager_id IS NULL`, level 1.",
+   "The rule: `level + 1`."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH RECURSIVE t AS (\n  SELECT emp_id, name, 1 AS level FROM emp WHERE manager_id IS NULL\n  UNION ALL\n  SELECT e.emp_id, e.name, t.level + 1\n  FROM t JOIN emp e ON e.manager_id = t.emp_id\n)\nSELECT name, level FROM t;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "WITH RECURSIVE t AS (SELECT emp_id, name, 0 AS level FROM emp WHERE manager_id IS NULL UNION ALL SELECT e.emp_id, e.name, t.level + 1 FROM t JOIN emp e ON e.manager_id = t.emp_id) SELECT name, level FROM t",
+    "why": "The top has level 1 here, not 0."
+   },
+   {
+    "sql": "SELECT name, CASE WHEN manager_id IS NULL THEN 1 WHEN manager_id = 1 THEN 2 ELSE 3 END AS level FROM emp",
+    "why": "That fits only this one company. With a fourth level it is wrong."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a long chain",
+    "sql": "UPDATE emp SET manager_id = emp_id - 1 WHERE emp_id > 1;"
+   },
+   {
+    "name": "two heads",
+    "sql": "UPDATE emp SET manager_id = NULL WHERE emp_id = 3;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-08-02-s03",
+  "title": "Paths through the shop",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "Path"
+  ],
+  "setup": "CREATE TABLE kind (id integer PRIMARY KEY, name text NOT NULL, parent integer REFERENCES kind);\nINSERT INTO kind VALUES (1, 'Home', NULL), (2, 'Travel', NULL), (3, 'Kitchen', 1), (4, 'Knives', 3), (5, 'Garden', 1), (6, 'Bags', 2);",
+  "ask": "`kind(id, name, parent)` is a tree of product groups. Print `id` and `path` for each group: the names from the top to the group, joined with ` > `, such as `Home > Kitchen > Knives`.",
+  "hints": [
+   "The top groups have no parent. Their path is their name.",
+   "The rule: `path || ' > ' || name`."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH RECURSIVE t AS (\n  SELECT id, name AS path FROM kind WHERE parent IS NULL\n  UNION ALL\n  SELECT k.id, t.path || ' > ' || k.name\n  FROM t JOIN kind k ON k.parent = t.id\n)\nSELECT id, path FROM t;",
+    "name": "From the top down"
+   },
+   {
+    "sql": "WITH RECURSIVE t AS (\n  SELECT id, parent, name AS path FROM kind\n  UNION ALL\n  SELECT t.id, k.parent, k.name || ' > ' || t.path\n  FROM t JOIN kind k ON k.id = t.parent\n)\nSELECT id, path FROM t WHERE parent IS NULL;",
+    "name": "From each group up",
+    "note": "The half finished paths are thrown away at the end."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "WITH RECURSIVE t AS (SELECT id, name AS path FROM kind WHERE parent IS NULL UNION ALL SELECT k.id, k.name || ' > ' || t.path FROM t JOIN kind k ON k.parent = t.id) SELECT id, path FROM t",
+    "why": "The paths are turned round. The top must stand first."
+   },
+   {
+    "sql": "SELECT k.id, coalesce(p.name || ' > ', '') || k.name AS path FROM kind k LEFT JOIN kind p ON p.id = k.parent",
+    "why": "That shows only one parent. A path may be longer."
+   }
+  ],
+  "cases": [
+   {
+    "name": "four levels",
+    "sql": "INSERT INTO kind VALUES (7, 'Bread knives', 4);"
+   },
+   {
+    "name": "only top groups",
+    "sql": "UPDATE kind SET parent = NULL;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-08-02-s04",
+  "title": "How large is each team?",
+  "level": "hard",
+  "db": "company",
+  "tags": [
+   "Count a subtree"
+  ],
+  "ask": "For every employee who has somebody below, print `name` and `people`: how many work under this person, directly or over several levels.",
+  "hints": [
+   "Carry the boss along: a row (boss, employee).",
+   "Start with all pairs of manager and employee.",
+   "At the end, count the rows of each boss."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH RECURSIVE t AS (\n  SELECT manager_id AS boss, emp_id FROM emp WHERE manager_id IS NOT NULL\n  UNION ALL\n  SELECT t.boss, e.emp_id\n  FROM t JOIN emp e ON e.manager_id = t.emp_id\n)\nSELECT b.name, count(*) AS people\nFROM t JOIN emp b ON b.emp_id = t.boss\nGROUP BY b.emp_id, b.name;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT b.name, count(*) AS people FROM emp e JOIN emp b ON b.emp_id = e.manager_id GROUP BY b.emp_id, b.name",
+    "why": "These are only the people right below."
+   },
+   {
+    "sql": "WITH RECURSIVE t AS (SELECT emp_id AS boss, emp_id FROM emp UNION ALL SELECT t.boss, e.emp_id FROM t JOIN emp e ON e.manager_id = t.emp_id) SELECT b.name, count(*) AS people FROM t JOIN emp b ON b.emp_id = t.boss GROUP BY b.emp_id, b.name HAVING count(*) > 1",
+    "why": "Everybody is counted in their own team. Take one away."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a long chain",
+    "sql": "UPDATE emp SET manager_id = emp_id - 1 WHERE emp_id > 1;"
+   },
+   {
+    "name": "one manager",
+    "sql": "UPDATE emp SET manager_id = 1 WHERE emp_id > 1;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-08-02-s05",
+  "title": "The fewest trains",
+  "level": "hard",
+  "db": "railway",
+  "tags": [
+   "Graph with circles"
+  ],
+  "ask": "From New Delhi (`NDLS`): print for every station that can be reached, except `NDLS`, its code as `stop` and the **smallest number of trains** needed as `trains`.",
+  "hints": [
+   "Keep the way, and never enter a station twice.",
+   "Count the trains on the way.",
+   "Several ways may lead to one station: take the smallest number."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH RECURSIVE r AS (\n  SELECT 'NDLS' AS stop, 0 AS trains, ARRAY['NDLS'] AS way\n  UNION ALL\n  SELECT t.to_code, r.trains + 1, r.way || t.to_code\n  FROM r JOIN train t ON t.from_code = r.stop\n  WHERE t.to_code <> ALL (r.way)\n)\nSELECT stop, min(trains) AS trains\nFROM r\nWHERE stop <> 'NDLS'\nGROUP BY stop;",
+    "name": "With the way"
+   },
+   {
+    "sql": "WITH RECURSIVE r AS (\n  SELECT 'NDLS' AS stop, 0 AS trains\n  UNION\n  SELECT t.to_code, r.trains + 1\n  FROM r JOIN train t ON t.from_code = r.stop\n  WHERE r.trains < (SELECT count(*) FROM station)\n)\nSELECT stop, min(trains) AS trains\nFROM r\nWHERE stop <> 'NDLS'\nGROUP BY stop;",
+    "name": "With a limit",
+    "note": "The shortest way never needs more trains than there are stations."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "WITH RECURSIVE r AS (SELECT 'NDLS' AS stop, 0 AS trains, ARRAY['NDLS'] AS way UNION ALL SELECT t.to_code, r.trains + 1, r.way || t.to_code FROM r JOIN train t ON t.from_code = r.stop WHERE t.to_code <> ALL (r.way)) SELECT stop, trains FROM r WHERE stop <> 'NDLS'",
+    "why": "Every way gives a row. A station with two ways is printed twice."
+   },
+   {
+    "sql": "SELECT DISTINCT to_code AS stop, 1 AS trains FROM train WHERE from_code = 'NDLS'",
+    "why": "These are only the stations with a direct train."
+   },
+   {
+    "sql": "WITH RECURSIVE r AS (SELECT 'NDLS' AS stop, 0 AS trains, ARRAY['NDLS'] AS way UNION ALL SELECT t.to_code, r.trains + 1, r.way || t.to_code FROM r JOIN train t ON t.from_code = r.stop WHERE t.to_code <> ALL (r.way)) SELECT stop, max(trains) AS trains FROM r WHERE stop <> 'NDLS' GROUP BY stop",
+    "why": "`max` takes the longest way."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a train to Bhopal",
+    "sql": "INSERT INTO train VALUES (29500, 'Test Mail', 'ADI', 'BPL', '10:00', NULL), (29501, 'Test Mail', 'BPL', 'MMCT', '10:00', NULL);"
+   },
+   {
+    "name": "nothing leaves New Delhi",
+    "sql": "UPDATE train SET from_code = 'BPL' WHERE from_code = 'NDLS';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-08-02-s06",
+  "title": "What must be bought?",
+  "level": "hard",
+  "db": "empty",
+  "tags": [
+   "Parts of parts"
+  ],
+  "setup": "CREATE TABLE part (whole text, piece text, qty integer);\nINSERT INTO part VALUES ('bike', 'wheel', 2), ('bike', 'brake', 2), ('wheel', 'spoke', 32), ('wheel', 'screw', 2), ('brake', 'screw', 2);",
+  "ask": "`part(whole, piece, qty)` says how many of a piece are in one whole. Print for **one `bike`** every piece that has **no parts of its own**, as `piece`, and the number needed in all as `qty`.",
+  "hints": [
+   "Multiply on the way down: `r.qty * p.qty`.",
+   "The same piece can come by several ways: add them.",
+   "A piece without parts never stands in `whole`."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH RECURSIVE r AS (\n  SELECT piece, qty FROM part WHERE whole = 'bike'\n  UNION ALL\n  SELECT p.piece, r.qty * p.qty\n  FROM r JOIN part p ON p.whole = r.piece\n)\nSELECT piece, sum(qty) AS qty\nFROM r\nWHERE NOT EXISTS (SELECT 1 FROM part p WHERE p.whole = r.piece)\nGROUP BY piece;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "WITH RECURSIVE r AS (SELECT piece, qty FROM part WHERE whole = 'bike' UNION SELECT p.piece, r.qty * p.qty FROM r JOIN part p ON p.whole = r.piece) SELECT piece, sum(qty) AS qty FROM r WHERE NOT EXISTS (SELECT 1 FROM part p WHERE p.whole = r.piece) GROUP BY piece",
+    "why": "`UNION` drops a row when two ways need the same number of one piece."
+   },
+   {
+    "sql": "WITH RECURSIVE r AS (SELECT piece, qty FROM part WHERE whole = 'bike' UNION ALL SELECT p.piece, r.qty * p.qty FROM r JOIN part p ON p.whole = r.piece) SELECT piece, sum(qty) AS qty FROM r GROUP BY piece",
+    "why": "Wheels and brakes are built from parts. They are not bought."
+   },
+   {
+    "sql": "WITH RECURSIVE r AS (SELECT piece, qty FROM part WHERE whole = 'bike' UNION ALL SELECT p.piece, p.qty FROM r JOIN part p ON p.whole = r.piece) SELECT piece, sum(qty) AS qty FROM r WHERE NOT EXISTS (SELECT 1 FROM part p WHERE p.whole = r.piece) GROUP BY piece",
+    "why": "Two wheels need twice as many spokes. Multiply."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one level more",
+    "sql": "INSERT INTO part VALUES ('spoke', 'wire', 3), ('bike', 'bell', 1);"
+   },
+   {
+    "name": "only one way",
+    "sql": "DELETE FROM part WHERE whole = 'brake';"
+   }
+  ]
+ }
+]

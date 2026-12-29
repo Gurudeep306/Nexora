@@ -1,0 +1,30 @@
+{
+ "kind": "sql",
+ "view": "compare/two",
+ "title": "Three rows or three days",
+ "data": {
+  "db": "empty",
+  "names": [
+   "ROWS",
+   "RANGE"
+  ],
+  "setup": "CREATE TABLE sales (day date, v integer); INSERT INTO sales VALUES ('2026-03-01', 40), ('2026-03-02', 20), ('2026-03-03', 60), ('2026-03-05', 30), ('2026-03-06', 50);",
+  "asks": {
+   "a": "SELECT day, v, round(avg(v) OVER (\n  ORDER BY day\n  ROWS 2 PRECEDING), 1) AS avg\nFROM sales\nORDER BY day",
+   "b": "SELECT day, v, round(avg(v) OVER (\n  ORDER BY day\n  RANGE INTERVAL '2 days' PRECEDING),\n  1) AS avg\nFROM sales\nORDER BY day"
+  },
+  "lit": [
+   [
+    "ROWS 2 PRECEDING"
+   ],
+   [
+    "RANGE INTERVAL '2 days' PRECEDING"
+   ]
+  ],
+  "say": [
+   "This row and the two rows before it, however old they are. For 5 March that reaches back to the 2nd.",
+   "This day and the two days before it. The 4th has no row, so for 5 March two rows are averaged.",
+   "Up to the hole both are equal. After it ROWS mixes in days that are too old."
+  ]
+ }
+}

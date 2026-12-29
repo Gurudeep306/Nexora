@@ -24,6 +24,7 @@ The lesson to copy from: `content/gate-notes/sql/04-joining-tables/` and its fig
 | `college` | department, teacher, student, course, enrolled, prereq | lessons of chapters 1 to 6, and the DBMS course |
 | `company` | dept, emp, project, works_on | managers, equal salaries, interview questions |
 | `shop` | customer, product, orders, item | dates, money, running totals |
+| `busy` | train (12), passenger (4000), booking (24,000), no index but the primary keys; `look('SELECT …')` gives the plan of a query as rows | plans, indexes, slow queries (chapter 12) |
 | `empty` | nothing | tables of your own, made in `setup` |
 
 - Some facts are missing on purpose: Zoya has no department, Chemistry has no student, Robotics has no teacher.
@@ -80,6 +81,13 @@ The lesson to copy from: `content/gate-notes/sql/04-joining-tables/` and its fig
 ```
 
 Rows that only one of them has are coloured by the build. `"first": ["r", "s"]` shows other queries of `asks` before.
+
+**`compare/hunt`** (`sql-15-g-hunt`, `sql-15-t-fails`): are two queries always the same? The reader picks a pair and what the table `s` holds (ordinary, a repeat, a `NULL`,
+empty). `pairs` have `name`, `names`, `a`, `b`, `lit` and one sentence `say` for each of the `worlds`. `setup` makes `s0`, `s1` …, one for each world, and `r` if a query reads it.
+`asks` holds `r`, `s0` … and, for pair i, world k: `"i-k-a"`, `"i-k-b"`, the query with `FROM s` written as `FROM sk s`. The build says what is missing.
+
+**The figure on the course's page** is view `course/map`: one question for each chapter in `client/src/motion/sql/course.ts`. PostgreSQL's answers are written to
+`course.gen.ts` by `node --experimental-strip-types scripts/gate-notes/sql-course-map.mjs`; a test fails while they are old.
 
 ## 5. Statements that change tables: `change/script`
 
@@ -164,6 +172,26 @@ PostgreSQL gives for that part. `questions`: `[{ name, say, algebra, calculus, s
 | `schema/arrows` | tables with foreign keys as lines, and what a delete does under each rule the reader picks (`stories`) | `sql-09-f-rules` |
 | `schema/flow` | a script, statement by statement: `read` lights the cells that are read, `from` lets a value travel from cell to cell, `links` draws the pairs | `sql-09-d-update` |
 | `schema/refused` | a task: which statements go through? | `sql-09-c-ex-task` |
+
+**Views for windows and recursion** (`views/windows.ts`, where every field is described; `sql` is the statement that PostgreSQL runs):
+
+| View | Shows | Example |
+|---|---|---|
+| `windows/beside` | `GROUP BY` folds the rows, `OVER` keeps them and writes the total beside each. `asks.rows`, `asks.groups` | `sql-07-over-beside` |
+| `windows/slide` | any window function, row by row: the part as a frame, the rows of the window in grey, the current row in blue, and a sentence that says where the value comes from. It is worked out for aggregates, the ranking functions, `lag`, `lead`, `first_value`, `last_value` and `nth_value`. `choose` lets the reader switch between several windows | `sql-07-lag-last` |
+| `windows/curve` | the values and the smooth line of a moving average, with one frame drawn. `asks.rows` has three columns | `sql-07-frame-curve` |
+| `windows/rounds` | `WITH RECURSIVE` round by round: the working table that is read, and the result that grows. `parts` names the pieces of the statement to light, `say` replaces the sentence of a round, `answer` adds the query after it | `sql-08-tree-ex-reach` |
+| `windows/tree` | the same rounds on a drawing: a tree places itself, a map with circles gets its places in `at`. `parts` adds the statement | `sql-08-tree-route` |
+
+Programs, users and injection (chapter 11):
+
+| View | Draws | Example |
+|---|---|---|
+| `engine/program` | a PL/pgSQL program line by line, with its variables, a cursor's finger and the rows it hands out. Written by `_checks/sql/ch11_programs.py --write`, which lets PostgreSQL note every line; never by hand | `sql-11-refund` |
+| `inject/login` | the reader types into a form; the text becomes part of a statement or a parameter, and NexoraDB runs it. Red letters are read as SQL. `tries` are answered by PostgreSQL as well (`asks.t0`, `t1` …), and both must agree | `sql-11-login` |
+| `plans/tree` | a plan from the inside out, rows flowing up. `plans` lists one or more to choose from: `name`, `ask` (a name in `asks`, always `SELECT * FROM look($q$…$q$)`), `sql` (what stands on the stage), `end`, and in `say` your own words for a step by its id (`p` the top, `p0`, `p00` …). `show`: `rows`, `guess` (expected against real) or `pages` | `sql-12-loops` |
+| `plans/pages` | the pages of a table as squares and those a query touches: `read` and `use` name asks that give page numbers | `sql-12-ex-scans` |
+| `plans/looks` | nested loop, hash and merge join on two small tables, looks counted | `sql-12-joins` |
 
 **Limits, checked by the build:** 14 steps, 3 panels a step, title 60 letters, reason 260, hint 160. It must fit a stage of **238 px** (a folded example
 on a phone), or 328 px with `"wide": true` for a figure that is never folded. No text under 11 px.

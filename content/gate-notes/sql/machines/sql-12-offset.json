@@ -1,0 +1,53 @@
+{
+ "kind": "sql",
+ "view": "plans/pages",
+ "title": "Page 2001 of the list",
+ "hint": "Compare how much is read.",
+ "wide": true,
+ "data": {
+  "db": "busy",
+  "asks": {
+   "v": "VACUUM ANALYZE",
+   "size": "SELECT pg_relation_size('booking') / 8192 AS pages",
+   "p0": "SELECT * FROM look($q$SELECT pnr, day FROM booking\nORDER BY pnr\nLIMIT 10 OFFSET 20000$q$)",
+   "r0": "SELECT DISTINCT (ctid::text::point)[0]::int AS page FROM booking WHERE pnr <= 20010 ORDER BY 1",
+   "u0": "SELECT DISTINCT (ctid::text::point)[0]::int AS page FROM booking WHERE pnr BETWEEN 20001 AND 20010 ORDER BY 1",
+   "p1": "SELECT * FROM look($q$SELECT pnr, day FROM booking\nWHERE pnr > 20000\nORDER BY pnr\nLIMIT 10$q$)",
+   "r1": "SELECT DISTINCT (ctid::text::point)[0]::int AS page FROM booking WHERE pnr BETWEEN 20001 AND 20010 ORDER BY 1"
+  },
+  "start": "Ten bookings a page, sorted by pnr. The reader wants the ten after number 20,000.",
+  "table": "booking",
+  "plans": [
+   {
+    "name": "OFFSET 20000",
+    "sql": "SELECT pnr, day FROM booking\nORDER BY pnr\nLIMIT 10 OFFSET 20000",
+    "plan": "p0",
+    "read": "r0",
+    "use": "u0",
+    "say": [
+     "Read 20,000 rows and drop them",
+     "OFFSET counts. It cannot jump, because nobody knows where row number 20,001 lies."
+    ],
+    "end": [
+     "Only the last square was needed",
+     "The further the reader goes, the slower it gets."
+    ]
+   },
+   {
+    "name": "after the last one",
+    "sql": "SELECT pnr, day FROM booking\nWHERE pnr > 20000\nORDER BY pnr\nLIMIT 10",
+    "plan": "p1",
+    "read": "r1",
+    "say": [
+     "Go straight to the place",
+     "The program remembers the last pnr of the page before. The index leads there at once."
+    ],
+    "end": [
+     "Three pages, for each page of the list",
+     "This is called keyset pagination."
+    ]
+   }
+  ],
+  "label": "Next page"
+ }
+}

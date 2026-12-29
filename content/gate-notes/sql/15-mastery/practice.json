@@ -1,0 +1,997 @@
+[
+ {
+  "id": "nx-sql-15-01-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$r(a)$ holds 1, 1, 2, 3 and $s(a)$ holds 1, 1, 1, 3, 4. How many rows does `SELECT * FROM r JOIN s ON r.a = s.a` give?",
+  "answer": 7,
+  "solution": [
+   "For each value: how often in r, times how often in s.",
+   "1: $2 \\cdot 3 = 6$. 2: $1 \\cdot 0 = 0$. 3: $1 \\cdot 1 = 1$.",
+   "$6 + 1 = 7$."
+  ],
+  "concept": "Multiply per value, then add.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "That counts the rows of r that have a partner. Each partner makes a row of its own."
+   },
+   {
+    "answer": 2,
+    "why": "Those are the common values, not the rows."
+   }
+  ],
+  "blocks": [
+   "ex-groups"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-15-01-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$r(a)$ holds 1, 1, 2, 3 and $s(a)$ holds 1, 1, 1, 3, 4. How many rows does `SELECT * FROM r FULL JOIN s ON r.a = s.a` give?",
+  "answer": 9,
+  "solution": [
+   "The join itself: $2 \\cdot 3 + 1 = 7$ rows.",
+   "Rows of r without a partner: the 2. Rows of s without a partner: the 4.",
+   "$7 + 1 + 1 = 9$."
+  ],
+  "concept": "Join rows plus the lonely rows of both sides.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "A LEFT JOIN gives 8. FULL also keeps the 4 of s."
+   },
+   {
+    "answer": 7,
+    "why": "These are the rows of the ordinary join."
+   }
+  ],
+  "blocks": [
+   "fig-rows"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-15-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$t(a, b)$ holds (1, 5), (1, NULL), (2, NULL), (2, NULL), (NULL, 7). How many rows does `SELECT a FROM t GROUP BY a HAVING count(b) >= 1` give?",
+  "answer": 2,
+  "solution": [
+   "Groups: 1, 2 and NULL.",
+   "`count(b)` leaves NULL out: 1, 0 and 1.",
+   "Two groups pass, 1 and NULL."
+  ],
+  "concept": "NULL is a group of its own, and count(b) does not see NULL.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "The group NULL counts too: all rows with NULL in `a` form one group."
+   },
+   {
+    "answer": 3,
+    "why": "Group 2 has two rows, but no value in `b`."
+   }
+  ],
+  "blocks": [
+   "ex-null"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-15-01-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "`emp(id, dept, pay)`. What does this query find?\n\n```sql\nSELECT e.id FROM emp e\nWHERE e.pay > ANY (\n  SELECT x.pay FROM emp x WHERE x.dept = e.dept);\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "Everybody who earns most in the own department"
+   },
+   {
+    "l": "B",
+    "t": "Everybody who does not earn least in the own department"
+   },
+   {
+    "l": "C",
+    "t": "Everybody who earns more than everybody in some department"
+   },
+   {
+    "l": "D",
+    "t": "Everybody who earns more than the average of the own department"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The inside lists the pays of e's own department, e's own pay too.",
+   "`> ANY`: above at least one of them.",
+   "So somebody in the department earns less: e is not at the bottom."
+  ],
+  "concept": "> ANY means: not the least.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "For that it would be `>= ALL`."
+   },
+   {
+    "answer": "D",
+    "why": "No average is taken. One lower pay is enough."
+   }
+  ],
+  "blocks": [
+   "ex-all",
+   "fig-words"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-15-01-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Which pairs give the same rows for **every** table $r(a)$ and $s(a)$?\n\nP. `a IN (SELECT a FROM s)` and `a = ANY (SELECT a FROM s)`\n\nQ. `a NOT IN (SELECT a FROM s)` and `a <> ANY (SELECT a FROM s)`\n\nR. `a NOT IN (SELECT a FROM s)` and `a <> ALL (SELECT a FROM s)`",
+  "options": [
+   {
+    "l": "A",
+    "t": "only P"
+   },
+   {
+    "l": "B",
+    "t": "P and Q"
+   },
+   {
+    "l": "C",
+    "t": "P and R"
+   },
+   {
+    "l": "D",
+    "t": "P, Q and R"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "`IN` is `= ANY`, and `NOT IN` is `<> ALL`. Both by definition, with NULL and with an empty table too.",
+   "Q: with s = {1, 2} and a = 1, `NOT IN` is false, but `1 <> ANY` is true because of the 2."
+  ],
+  "concept": "NOT IN is <> ALL.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`<> ANY` says: some value of s is different. That is nearly always true."
+   },
+   {
+    "answer": "A",
+    "why": "R is right as well: different from all of them."
+   }
+  ],
+  "blocks": [
+   "fig-hunt"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-15-01-q06",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "$r(a, b)$ has the primary key a. Which of the queries always equals `SELECT b FROM r WHERE b > 3`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`SELECT DISTINCT b FROM r WHERE b > 3`"
+   },
+   {
+    "l": "B",
+    "t": "`SELECT b FROM r GROUP BY b HAVING b > 3`"
+   },
+   {
+    "l": "C",
+    "t": "`SELECT b FROM r GROUP BY a, b HAVING b > 3`"
+   },
+   {
+    "l": "D",
+    "t": "`SELECT b FROM r EXCEPT SELECT b FROM r WHERE b <= 3`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The first query keeps repeats of `b`. A, B and D remove them.",
+   "In C each group is one row, because `a` is a key. So nothing is lost."
+  ],
+  "concept": "Look for a repeat first.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Grouping by b alone makes one row of all equal ones."
+   },
+   {
+    "answer": "D",
+    "why": "`EXCEPT` removes repeats, and it would also keep a row with NULL."
+   }
+  ],
+  "blocks": [
+   "fig-hunt",
+   "ex-having"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-15-02-q01",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "`enrolled(roll, course)` may hold the **same row twice**. What does this query find?\n\n```sql\nSELECT roll FROM enrolled\nGROUP BY roll\nHAVING count(*) = (SELECT count(*) FROM course);\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "Always exactly the students enrolled in every course"
+   },
+   {
+    "l": "B",
+    "t": "Sometimes a student who has not taken every course"
+   },
+   {
+    "l": "C",
+    "t": "Nobody"
+   },
+   {
+    "l": "D",
+    "t": "A syntax error is reported"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The count trick needs each (roll, course) once.",
+   "With 2 courses and the row (1, C1) twice, student 1 has a count of 2 and never took C2.",
+   "`count(DISTINCT course)` repairs it."
+  ],
+  "concept": "Counting for “every” needs a key, or DISTINCT.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That is true only if (roll, course) is a key."
+   }
+  ],
+  "blocks": [
+   "trick-condition"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-15-02-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The scores are 90, 90, 80, 70, 60. Asked are all rows with one of the **three highest different** scores. How many rows is that?",
+  "answer": 4,
+  "solution": [
+   "The three highest different scores: 90, 80, 70.",
+   "Rows with them: 90, 90, 80, 70."
+  ],
+  "concept": "Different values first, then all rows that hold them.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "`LIMIT 3` gives 90, 90, 80 and forgets the 70."
+   }
+  ],
+  "blocks": [
+   "fig-fails"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-15-02-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "When does `SELECT * FROM r WHERE a = 1 OR a <> 1` **not** return all rows of $r$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "When a repeats"
+   },
+   {
+    "l": "B",
+    "t": "When r is empty"
+   },
+   {
+    "l": "C",
+    "t": "When some a is NULL"
+   },
+   {
+    "l": "D",
+    "t": "Never: the condition is always true"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "For NULL both comparisons are unknown.",
+   "Unknown or unknown is unknown, and `WHERE` keeps only true."
+  ],
+  "concept": "“Always true” forgets NULL.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "In arithmetic yes. In SQL there is a third answer."
+   }
+  ],
+  "blocks": [
+   "ex-outer"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-15-02-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "$r$ has 100 rows. $s(a, b, c)$ has the key **(a, b)**. What is certain about `r JOIN s ON s.a = r.a`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "At most 100 rows"
+   },
+   {
+    "l": "B",
+    "t": "Exactly 100 rows"
+   },
+   {
+    "l": "C",
+    "t": "At least 100 rows"
+   },
+   {
+    "l": "D",
+    "t": "None of these"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "“A join on a key does not multiply” holds for the **whole** key.",
+   "`a` alone may repeat in s, so there can be more than 100 rows.",
+   "And a row of r without a partner is lost, so there can be fewer."
+  ],
+  "concept": "Half a key is no key.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Only if the join uses both columns of the key."
+   }
+  ],
+  "blocks": [
+   "trick-condition"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-15-02-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`ordered` is a `timestamp` and holds: 1 Jan 00:00, 31 Jan 00:00, 31 Jan 18:30, 1 Feb 00:00 (all 2026). How many rows does `WHERE ordered BETWEEN '2026-01-01' AND '2026-01-31'` keep?",
+  "answer": 2,
+  "solution": [
+   "The date `'2026-01-31'` means the first moment of that day.",
+   "1 Jan 00:00 and 31 Jan 00:00 are inside. 18:30 is later."
+  ],
+  "concept": "BETWEEN ends at midnight of the last day.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "The order at 18:30 is lost. Use `< '2026-02-01'`."
+   }
+  ],
+  "blocks": [
+   "ex-condition"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-15-03-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which part of a query runs directly **after** `GROUP BY` has made the groups?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`WHERE`"
+   },
+   {
+    "l": "B",
+    "t": "`HAVING`"
+   },
+   {
+    "l": "C",
+    "t": "`SELECT`"
+   },
+   {
+    "l": "D",
+    "t": "`ORDER BY`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The order: FROM, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY."
+  ],
+  "concept": "HAVING is the WHERE of groups.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "`SELECT` stands first on paper and runs after `HAVING`."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora",
+  "revise": "how-a-query-runs"
+ },
+ {
+  "id": "nx-sql-15-03-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The column x of t holds 4, NULL, 4, 7, NULL. What is `count(*) + count(x) + count(DISTINCT x)`?",
+  "answer": 10,
+  "solution": [
+   "`count(*)` = 5 rows.",
+   "`count(x)` = 3 values.",
+   "`count(DISTINCT x)` = 2 values, 4 and 7.",
+   "$5 + 3 + 2 = 10$."
+  ],
+  "concept": "Rows, values, different values.",
+  "common_wrong": [
+   {
+    "answer": 11,
+    "why": "NULL is not one of the different values."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora",
+  "revise": "null-logic"
+ },
+ {
+  "id": "nx-sql-15-03-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "$r(a, b)$ holds (1, 3), (2, 2), (NULL, 3), (2, NULL), (3, 3). How many rows does `WHERE NOT (a = 1 OR b = 2)` keep?",
+  "answer": 1,
+  "solution": [
+   "(1, 3) and (2, 2): the bracket is true, so they go.",
+   "(NULL, 3): unknown or false is unknown. (2, NULL): false or unknown is unknown. Both go.",
+   "(3, 3): false, so NOT makes it true."
+  ],
+  "concept": "NOT of unknown stays unknown.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "The two rows with NULL give unknown, not true."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora",
+  "revise": "null-logic"
+ },
+ {
+  "id": "nx-sql-15-03-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "$s$ has 4 rows with the primary key a. $r$ has 5 rows; `r.a` is `NOT NULL` and a foreign key to s. How many rows has `r JOIN s ON r.a = s.a`?",
+  "answer": 5,
+  "solution": [
+   "Each row of r has a partner: the foreign key says so.",
+   "It has only one: `s.a` is a key.",
+   "So each row of r comes once."
+  ],
+  "concept": "Along a foreign key a join keeps the number of rows.",
+  "common_wrong": [
+   {
+    "answer": 20,
+    "why": "That is the cross product, without the condition."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora",
+  "revise": "inner-join"
+ },
+ {
+  "id": "nx-sql-15-03-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`emp(id, name, dept, pay)` with the key id. Which query does PostgreSQL refuse?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`SELECT dept, max(pay) FROM emp GROUP BY dept`"
+   },
+   {
+    "l": "B",
+    "t": "`SELECT name, max(pay) FROM emp GROUP BY dept`"
+   },
+   {
+    "l": "C",
+    "t": "`SELECT max(pay) FROM emp GROUP BY dept`"
+   },
+   {
+    "l": "D",
+    "t": "`SELECT dept FROM emp GROUP BY dept HAVING max(pay) > 10`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "A group is one row. It has one dept, and one maximum.",
+   "It has many names. Which one should be shown?"
+  ],
+  "concept": "Next to a group only its key and aggregates may stand.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "A key need not be shown."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora",
+  "revise": "group-by"
+ },
+ {
+  "id": "nx-sql-15-03-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$r(a, b)$: (1, 10), (1, 20), (2, 30), (3, 40). $s(a, c)$: (1, 5), (1, 6), (2, 5), (4, 7). What is `SELECT sum(r.b) FROM r LEFT JOIN s ON r.a = s.a`?",
+  "answer": 130,
+  "solution": [
+   "a = 1: two partners, so 10 and 20 come twice: 60.",
+   "a = 2: one partner: 30.",
+   "a = 3: no partner, `LEFT` keeps it: 40.",
+   "$60 + 30 + 40 = 130$."
+  ],
+  "concept": "Each b counts once per partner, at least once.",
+  "common_wrong": [
+   {
+    "answer": 100,
+    "why": "That is the sum over r alone. The join has doubled two rows."
+   },
+   {
+    "answer": 90,
+    "why": "`LEFT JOIN` keeps the 40 too."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora",
+  "revise": "groups-after-joins"
+ },
+ {
+  "id": "nx-sql-15-03-q07",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements hold for **all** tables r and s? $|x|$ is the number of rows.",
+  "options": [
+   {
+    "l": "A",
+    "t": "$|r \\text{ LEFT JOIN } s| \\ge |r|$"
+   },
+   {
+    "l": "B",
+    "t": "$|r \\text{ JOIN } s| \\le |r|$"
+   },
+   {
+    "l": "C",
+    "t": "$|r \\text{ FULL JOIN } s| \\ge \\max(|r|, |s|)$"
+   },
+   {
+    "l": "D",
+    "t": "$|r \\text{ JOIN } s| \\le |r| \\cdot |s|$"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "A: `LEFT` keeps each row of r at least once.",
+   "B: false as soon as one row has two partners.",
+   "C: `FULL` keeps each row of both sides at least once.",
+   "D: a join is a part of all pairs."
+  ],
+  "source": "nexora",
+  "concept": "A join may grow up to all pairs. Outer joins never lose their kept side.",
+  "blocks": [],
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "True only if the join column is a key of s."
+   }
+  ],
+  "revise": "outer-joins"
+ },
+ {
+  "id": "nx-sql-15-03-q08",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`emp(dept, pay)`: (A, 10), (A, 30), (B, 20), (B, NULL), (C, 50), (C, 50). How many rows does `SELECT dept FROM emp GROUP BY dept HAVING avg(pay) >= 20` give?",
+  "answer": 3,
+  "solution": [
+   "A: $40 / 2 = 20$.",
+   "B: `avg` leaves NULL out: $20 / 1 = 20$.",
+   "C: 50. All three pass."
+  ],
+  "concept": "avg divides by the values, not by the rows.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "B is 20 and not 10. The NULL is not counted."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora",
+  "revise": "aggregates"
+ },
+ {
+  "id": "nx-sql-15-03-q09",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The column a of t holds 1, 2, 2, 3. What is `SELECT count(*) FROM t x JOIN t y ON x.a < y.a`?",
+  "answer": 5,
+  "solution": [
+   "The 1 is below 2, 2 and 3: 3 pairs.",
+   "Each 2 is below 3: 2 pairs.",
+   "$3 + 2 = 5$."
+  ],
+  "concept": "For each row, count the larger ones.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "The two 2s are equal, so they make no pair."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora",
+  "revise": "self-joins"
+ },
+ {
+  "id": "nx-sql-15-03-q10",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "`dept(id)`, `emp(id, dept)`; `emp.id` is the key and `emp.dept` may be `NULL`. Which query always finds the departments without people?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`SELECT d.id FROM dept d LEFT JOIN emp e ON e.dept = d.id WHERE e.id IS NULL`"
+   },
+   {
+    "l": "B",
+    "t": "`SELECT d.id FROM dept d JOIN emp e ON e.dept = d.id WHERE e.id IS NULL`"
+   },
+   {
+    "l": "C",
+    "t": "`SELECT id FROM dept WHERE id NOT IN (SELECT dept FROM emp)`"
+   },
+   {
+    "l": "D",
+    "t": "`SELECT d.id FROM dept d LEFT JOIN emp e ON e.dept = d.id AND e.id IS NULL`"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "A: a department without a partner gets NULLs, and `WHERE` keeps just these.",
+   "B: an ordinary join never makes NULLs, so nothing is left.",
+   "C: one `NULL` in `emp.dept`, and nothing passes.",
+   "D: nobody has `e.id IS NULL`, so no partner is found and **all** departments stay."
+  ],
+  "concept": "Join first, then ask who stayed alone.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "It works until one person has no department."
+   },
+   {
+    "answer": "D",
+    "why": "In `ON` the test decides who is a partner. It throws nobody out."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora",
+  "revise": "outer-joins"
+ },
+ {
+  "id": "nx-sql-15-03-q11",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "The inner query gives **no** rows. What is `5 > ALL (…)`, and what is `5 > ANY (…)`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "true, true"
+   },
+   {
+    "l": "B",
+    "t": "true, false"
+   },
+   {
+    "l": "C",
+    "t": "false, true"
+   },
+   {
+    "l": "D",
+    "t": "unknown, unknown"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "ALL: nobody speaks against it, so it is true.",
+   "ANY: nobody speaks for it, so it is false."
+  ],
+  "concept": "Over nothing, ALL is true and ANY is false.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "Unknown needs a `NULL` to compare with. Here is nothing."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora",
+  "revise": "in-any-all"
+ },
+ {
+  "id": "nx-sql-15-03-q12",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`emp.dept` is `NOT NULL` and references `dept` with `ON DELETE SET NULL`. A department with two people is deleted. What happens?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The two people are deleted too"
+   },
+   {
+    "l": "B",
+    "t": "Their dept becomes NULL"
+   },
+   {
+    "l": "C",
+    "t": "The statement fails, and nothing changes"
+   },
+   {
+    "l": "D",
+    "t": "The department goes, the people keep the old value"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The rule wants to write NULL into `dept`.",
+   "`NOT NULL` forbids that, so the whole statement is refused."
+  ],
+  "concept": "An action must obey the other constraints too.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "It would, if the column allowed `NULL`."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora",
+  "revise": "foreign-keys"
+ },
+ {
+  "id": "nx-sql-15-03-q13",
+  "type": "NAT",
+  "marks": 1,
+  "text": "$r(a)$: 1, 1, 2, 3. $s(a)$: 2, 2, 4. How many rows does `SELECT a FROM r EXCEPT ALL SELECT a FROM s` give?",
+  "answer": 3,
+  "solution": [
+   "`EXCEPT ALL` takes away one copy for each copy in s.",
+   "1: 2 copies stay. 2: $1 - 2$, none. 3: one.",
+   "Together 3."
+  ],
+  "concept": "Copies left minus copies right, never below 0.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "That is `EXCEPT`, which also removes the repeated 1."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora",
+  "revise": "set-operations"
+ },
+ {
+  "id": "nx-sql-15-03-q14",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`age integer CHECK (age >= 18)`. Four separate `INSERT`s bring the ages 20, 17, NULL and 18. How many rows are in the table then?",
+  "answer": 3,
+  "solution": [
+   "20 and 18 pass. 17 is refused.",
+   "NULL: the check is unknown, and only **false** is refused."
+  ],
+  "concept": "CHECK refuses false, WHERE keeps only true.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "NULL gets in. Only `NOT NULL` would stop it."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora",
+  "revise": "constraints"
+ },
+ {
+  "id": "nx-sql-15-03-q15",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "$r(a, b)$. Which expression of relational algebra gives the same as `SELECT DISTINCT a FROM r WHERE b = 5`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\sigma_{b=5}(\\pi_a(r))$"
+   },
+   {
+    "l": "B",
+    "t": "$\\pi_a(\\sigma_{b=5}(r))$"
+   },
+   {
+    "l": "C",
+    "t": "$\\sigma_a(\\pi_{b=5}(r))$"
+   },
+   {
+    "l": "D",
+    "t": "$\\pi_a(r) - \\sigma_{b=5}(r)$"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "`WHERE` is σ and runs first.",
+   "`SELECT DISTINCT` is π and comes last."
+  ],
+  "concept": "From the inside out: σ, then π.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "After $\\pi_a$ there is no column b to test."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora",
+  "revise": "algebra-to-sql"
+ },
+ {
+  "id": "nx-sql-15-03-q16",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`emp(id, dept, pay)`: (1, A, 10), (2, A, 20), (3, A, 30), (4, B, 40), (5, B, 40), (6, C, 5). How many rows?\n\n```sql\nSELECT * FROM emp e\nWHERE 1 >= (SELECT count(*) FROM emp x\n            WHERE x.dept = e.dept AND x.pay > e.pay);\n```",
+  "answer": 5,
+  "solution": [
+   "The inside counts who earns more in the own department.",
+   "A: 2, 1, 0: two rows pass. B: 0 and 0: both pass. C: 0 passes.",
+   "$2 + 2 + 1 = 5$."
+  ],
+  "concept": "At most one is above me.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "Not one per department: up to one may be above."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora",
+  "revise": "correlated-and-exists"
+ },
+ {
+  "id": "nx-sql-15-03-q17",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "`student(sid)`, `course(cid, dept)`, `enrolled(sid, cid)`. What does this find?\n\n```sql\nSELECT s.sid FROM student s\nWHERE NOT EXISTS (\n  SELECT cid FROM course WHERE dept = 'CS'\n  EXCEPT\n  SELECT cid FROM enrolled e WHERE e.sid = s.sid);\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "Students enrolled in no CS course"
+   },
+   {
+    "l": "B",
+    "t": "Students enrolled only in CS courses"
+   },
+   {
+    "l": "C",
+    "t": "Students enrolled in every CS course"
+   },
+   {
+    "l": "D",
+    "t": "Students enrolled in some CS course"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Hold one student. The inside: CS courses minus the own ones.",
+   "That is what is missing. `NOT EXISTS`: nothing is missing."
+  ],
+  "concept": "All minus mine is empty: I have all.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "For that the two parts of `EXCEPT` stand the other way round."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora",
+  "revise": "for-all"
+ },
+ {
+  "id": "nx-sql-15-03-q18",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "$r(a)$ and $s(a)$ hold no `NULL`, but values may repeat. Which queries always give the same rows as\n\n```sql\nSELECT a FROM r\nWHERE a NOT IN (SELECT a FROM s);\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "`SELECT a FROM r WHERE NOT EXISTS (SELECT * FROM s WHERE s.a = r.a)`"
+   },
+   {
+    "l": "B",
+    "t": "`SELECT r.a FROM r LEFT JOIN s ON s.a = r.a WHERE s.a IS NULL`"
+   },
+   {
+    "l": "C",
+    "t": "`SELECT a FROM r EXCEPT SELECT a FROM s`"
+   },
+   {
+    "l": "D",
+    "t": "`SELECT a FROM r WHERE a <> ALL (SELECT a FROM s)`"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A: without `NULL` both ask the same.",
+   "B: only rows of r without a partner stay, each once.",
+   "C: `EXCEPT` removes repeats. With r = 1, 1 and an empty s it gives one row, not two.",
+   "D: `NOT IN` is `<> ALL`."
+  ],
+  "source": "nexora",
+  "concept": "NULL is ruled out, so try the repeat.",
+  "blocks": [],
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Right as sets, wrong in SQL as soon as r repeats a value."
+   }
+  ],
+  "revise": "set-operations"
+ },
+ {
+  "id": "nx-sql-15-03-q19",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`node(id PRIMARY KEY, parent REFERENCES node ON DELETE CASCADE)`: (1, –), (2, 1), (3, 1), (4, 2), (5, 4), (6, 3), (7, –), where – is `NULL`. After `DELETE FROM node WHERE id = 2`: how many rows are left?",
+  "answer": 4,
+  "solution": [
+   "2 goes. Its child 4 goes with it, and 5, the child of 4.",
+   "1, 3, 6 and 7 stay."
+  ],
+  "concept": "Cascade walks down the whole branch.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "The cascade goes on: with 4 also its child 5 goes."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora",
+  "revise": "foreign-keys"
+ },
+ {
+  "id": "nx-sql-15-03-q20",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The pays are 10, 20 and 30. What is `sum(pay)` after `UPDATE emp SET pay = pay + (SELECT max(pay) FROM emp)`?",
+  "answer": 150,
+  "solution": [
+   "The statement reads the table as it was before: the maximum is 30 for all rows.",
+   "$40 + 50 + 60 = 150$."
+  ],
+  "concept": "One statement sees one old state.",
+  "common_wrong": [
+   {
+    "answer": 220,
+    "why": "The maximum is not looked up again after each changed row."
+   }
+  ],
+  "blocks": [],
+  "source": "nexora",
+  "revise": "insert-update-delete"
+ }
+]

@@ -1,0 +1,35 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "Which table goes into the hash table?",
+ "data": {
+  "db": "busy",
+  "asks": {
+   "r0": "SELECT * FROM look($q$SELECT t.name, b.day\nFROM booking b\nJOIN train t USING (train_no)$q$)",
+   "r1": "SELECT * FROM look($q$SELECT t.name, b.day\nFROM train t\nJOIN booking b USING (train_no)$q$)"
+  },
+  "start": "Twelve trains and 24,000 bookings. We write the join both ways round.",
+  "show": "rows",
+  "plans": [
+   {
+    "name": "booking first",
+    "ask": "r0",
+    "sql": "SELECT t.name, b.day\nFROM booking b\nJOIN train t USING (train_no)",
+    "end": [
+     "The small table is hashed",
+     "Hash stands above train. Twelve rows need hardly any memory."
+    ]
+   },
+   {
+    "name": "train first",
+    "ask": "r1",
+    "sql": "SELECT t.name, b.day\nFROM train t\nJOIN booking b USING (train_no)",
+    "end": [
+     "The same plan",
+     "The order of an inner join in your SQL does not matter. PostgreSQL picks the smaller table for the hash table itself."
+    ]
+   }
+  ],
+  "label": "You write"
+ }
+}

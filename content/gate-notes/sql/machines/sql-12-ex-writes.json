@@ -1,0 +1,56 @@
+{
+ "kind": "sql",
+ "view": "story/tell",
+ "title": "1000 new bookings, and more and more indexes",
+ "data": {
+  "db": "busy",
+  "setup": "CREATE TABLE new_ones AS SELECT 30000 + pnr AS pnr, pid, train_no, day, status, amount, booked_at FROM booking WHERE pnr % 24 = 0;\nCREATE TABLE cost (indexes integer PRIMARY KEY, pages bigint, log_kb bigint);\nCREATE FUNCTION try_insert(n integer) RETURNS void LANGUAGE plpgsql AS $$\nDECLARE j json;\nBEGIN\n  BEGIN\n    EXECUTE 'EXPLAIN (ANALYZE, BUFFERS, WAL, FORMAT JSON, TIMING OFF) INSERT INTO booking SELECT * FROM new_ones' INTO j;\n    RAISE EXCEPTION 'take it back' USING ERRCODE = 'ZZ001';\n  EXCEPTION WHEN SQLSTATE 'ZZ001' THEN NULL;\n  END;\n  INSERT INTO cost VALUES (n, round((j -> 0 -> 'Plan' ->> 'Shared Hit Blocks')::numeric, -2), round((j -> 0 -> 'Plan' ->> 'WAL Bytes')::numeric / 1000, -1));\nEND $$;\nSELECT try_insert(1);\nCREATE INDEX ON booking (pid);\nSELECT try_insert(2);\nCREATE INDEX ON booking (day);\nSELECT try_insert(3);\nCREATE INDEX ON booking (train_no, day);\nSELECT try_insert(4);",
+  "asks": {
+   "cost": "SELECT indexes, pages, log_kb FROM cost ORDER BY indexes"
+  },
+  "steps": [
+   {
+    "title": "Only the primary key",
+    "text": "We insert 1000 rows and count how often a page is touched, and how much goes into the log.",
+    "show": [
+     {
+      "of": "cost",
+      "rows": [
+       "1"
+      ],
+      "lit": {
+       "1": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Each index wants its entry too",
+    "text": "One row in the table means one more entry in each index, each at its own place.",
+    "show": [
+     {
+      "of": "cost",
+      "lit": {
+       "4": "now",
+       "1": "seen"
+      }
+     }
+    ]
+   },
+   {
+    "title": "About three times the work",
+    "text": "Reading became faster, writing slower. So make the indexes that your queries need, and drop the others.",
+    "result": "Four indexes against one",
+    "show": [
+     {
+      "of": "cost",
+      "lit": {
+       "4.pages": "bad",
+       "1.pages": "done"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

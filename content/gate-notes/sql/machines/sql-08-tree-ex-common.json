@@ -1,0 +1,80 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "Who is the nearest boss of both?",
+  "hint": "Two walks up, and the first place where they meet.",
+  "data": {
+    "db": "company",
+    "keys": {
+      "a": [
+        "name"
+      ],
+      "b": [
+        "name"
+      ],
+      "c": [
+        "name"
+      ]
+    },
+    "asks": {
+      "a": "WITH RECURSIVE t AS (SELECT name, manager_id, 0 AS steps FROM emp WHERE name='Dev' UNION ALL SELECT m.name, m.manager_id, steps+1 FROM t JOIN emp m ON m.emp_id=t.manager_id) SELECT name, steps FROM t ORDER BY steps",
+      "b": "WITH RECURSIVE t AS (SELECT name, manager_id, 0 AS steps FROM emp WHERE name='Farhan' UNION ALL SELECT m.name, m.manager_id, steps+1 FROM t JOIN emp m ON m.emp_id=t.manager_id) SELECT name, steps FROM t ORDER BY steps"
+    },
+    "steps": [
+      {
+        "title": "Walk up from Dev",
+        "text": "Count the steps on the way.",
+        "show": [
+          {
+            "of": "a",
+            "as": "p",
+            "name": "from Dev"
+          }
+        ]
+      },
+      {
+        "title": "Walk up from Farhan",
+        "text": "Another branch, but the same top.",
+        "show": [
+          {
+            "of": "a",
+            "as": "p",
+            "name": "from Dev"
+          },
+          {
+            "of": "b",
+            "as": "q",
+            "name": "from Farhan"
+          }
+        ]
+      },
+      {
+        "title": "Who is in both walks?",
+        "text": "Join them by name and take the one with the fewest steps.",
+        "sql": "SELECT p.name\nFROM p JOIN q ON q.name = p.name\nORDER BY p.steps\nLIMIT 1",
+        "lit": [
+          "JOIN q ON q.name = p.name"
+        ],
+        "show": [
+          {
+            "of": "a",
+            "as": "p",
+            "name": "from Dev",
+            "lit": {
+              "Anita": "now"
+            }
+          },
+          {
+            "of": "b",
+            "as": "q",
+            "name": "from Farhan",
+            "lit": {
+              "Anita": "now"
+            }
+          }
+        ],
+        "result": "Anita"
+      }
+    ]
+  }
+}

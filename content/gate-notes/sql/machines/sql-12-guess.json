@@ -1,0 +1,77 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "Expected rows against real rows",
+ "hint": "Change the condition and compare the lowest step.",
+ "wide": true,
+ "data": {
+  "db": "busy",
+  "asks": {
+   "r0": "SELECT * FROM look($q$SELECT count(*) FROM booking\nWHERE day = '2026-03-01'$q$)",
+   "r1": "SELECT * FROM look($q$SELECT count(*) FROM booking\nWHERE EXTRACT(year FROM day)\n      = 2026$q$)",
+   "r2": "SELECT * FROM look($q$SELECT count(*) FROM booking\nWHERE day >= '2026-01-01'\n  AND day <  '2027-01-01'$q$)"
+  },
+  "start": "Before it runs anything, PostgreSQL guesses how many rows each step will give. The guess decides the plan.",
+  "show": "guess",
+  "plans": [
+   {
+    "name": "one day",
+    "ask": "r0",
+    "sql": "SELECT count(*) FROM booking\nWHERE day = '2026-03-01'",
+    "end": [
+     "A good guess",
+     "32 against 34. PostgreSQL keeps numbers about every column: how many different values, which are frequent."
+    ],
+    "say": {
+     "p0": [
+      "Seq Scan on booking",
+      "The numbers about the column day lead to 32 rows."
+     ],
+     "p": [
+      "Aggregate",
+      "One row, always. Here nothing can go wrong."
+     ]
+    }
+   },
+   {
+    "name": "year from a function",
+    "ask": "r1",
+    "sql": "SELECT count(*) FROM booking\nWHERE EXTRACT(year FROM day)\n      = 2026",
+    "end": [
+     "Wrong by a factor of 100",
+     "A step above would now be planned for 120 rows and get 12,135. That is how a nested loop is chosen by mistake."
+    ],
+    "say": {
+     "p0": [
+      "Seq Scan on booking",
+      "About the result of a function PostgreSQL knows nothing. It takes a fixed part: one row in 200."
+     ],
+     "p": [
+      "Aggregate",
+      "It hides the mistake: one row. So look at the scan."
+     ]
+    }
+   },
+   {
+    "name": "the same as a range",
+    "ask": "r2",
+    "sql": "SELECT count(*) FROM booking\nWHERE day >= '2026-01-01'\n  AND day <  '2027-01-01'",
+    "end": [
+     "A good guess again",
+     "The bare column stands alone on its side. Now the numbers about day can be used."
+    ],
+    "say": {
+     "p0": [
+      "Seq Scan on booking",
+      "How many days lie in the range is known well."
+     ],
+     "p": [
+      "Aggregate",
+      "One row."
+     ]
+    }
+   }
+  ],
+  "label": "The condition"
+ }
+}

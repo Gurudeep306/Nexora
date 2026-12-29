@@ -1,0 +1,14 @@
+{
+  "kind": "sql",
+  "view": "windows/rounds",
+  "title": "A second column is carried along",
+  "hint": "Each round makes the row from the row before.",
+  "data": {
+    "db": "empty",
+    "sql": "WITH RECURSIVE p AS (\n  SELECT 1 AS i, 2 AS power\n  UNION ALL\n  SELECT i + 1, power * 2\n  FROM p\n  WHERE i < 5\n)\nSELECT * FROM p",
+    "parts": [
+      "SELECT 1 AS i, 2 AS power",
+      "SELECT i + 1, power * 2\n  FROM p\n  WHERE i < 5"
+    ]
+  }
+}

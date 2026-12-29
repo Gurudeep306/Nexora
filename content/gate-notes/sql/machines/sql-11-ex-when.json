@@ -1,0 +1,28 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "Only when a fare goes down",
+ "data": {
+  "db": "railway",
+  "setup": "CREATE TABLE cheaper (class text, was integer, is_now integer);\nCREATE FUNCTION note() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN INSERT INTO cheaper VALUES (OLD.class, OLD.amount, NEW.amount); RETURN NULL; END $$;\nCREATE TRIGGER t AFTER UPDATE OF amount ON fare FOR EACH ROW WHEN (NEW.amount < OLD.amount) EXECUTE FUNCTION note();",
+  "script": [
+   "UPDATE fare SET amount = 2300 WHERE train_no = 29417 AND class = '2A'",
+   "UPDATE fare SET amount = 1400 WHERE train_no = 29417 AND class = '3A'"
+  ],
+  "watch": {
+   "fare": "SELECT class, amount FROM fare WHERE train_no = 29417 ORDER BY class",
+   "cheaper": "TABLE cheaper"
+  },
+  "start": "The trigger is AFTER UPDATE OF amount, with WHEN (NEW.amount < OLD.amount).",
+  "say": [
+   [
+    "The fare goes up",
+    "The condition is false. The function is not even called."
+   ],
+   [
+    "The fare goes down",
+    "Now it fires, and the line is written."
+   ]
+  ]
+ }
+}

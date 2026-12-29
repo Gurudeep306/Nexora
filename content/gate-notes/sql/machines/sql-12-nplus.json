@@ -1,0 +1,84 @@
+{
+ "kind": "sql",
+ "view": "story/tell",
+ "title": "A list of four bookings, with names",
+ "hint": "Count what is sent, not what is computed.",
+ "wide": true,
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE sent (n integer PRIMARY KEY, statement text);\nINSERT INTO sent VALUES (1, 'SELECT pnr, pid … LIMIT 4'), (2, '… passenger WHERE pid = 7'), (3, '… passenger WHERE pid = 3'), (4, '… passenger WHERE pid = 5'), (5, '… passenger WHERE pid = 3');\nCREATE TABLE one (n integer PRIMARY KEY, statement text);\nINSERT INTO one VALUES (1, 'SELECT … booking JOIN passenger');",
+  "asks": {
+   "sent": "SELECT * FROM sent ORDER BY n",
+   "one": "SELECT * FROM one"
+  },
+  "steps": [
+   {
+    "title": "First the list",
+    "text": "The program asks for four bookings. It gets passenger numbers, not names.",
+    "result": "1 trip",
+    "show": [
+     {
+      "of": "sent",
+      "as": "sent",
+      "name": "sent to the database",
+      "lit": {
+       "1": "now"
+      },
+      "rows": [
+       "1"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Then a question for each row",
+    "text": "In a loop it asks for one name after the other. Each question goes over the network and back.",
+    "result": "5 trips",
+    "show": [
+     {
+      "of": "sent",
+      "as": "sent",
+      "name": "sent to the database",
+      "lit": {
+       "2": "now",
+       "3": "now",
+       "4": "now",
+       "5": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "The database is fast, the way is long",
+    "text": "Each query is short and does not show up as slow. But with 100 rows there are 101 trips. And pid 3 was asked for twice.",
+    "result": "n + 1 trips",
+    "show": [
+     {
+      "of": "sent",
+      "as": "sent",
+      "name": "sent to the database",
+      "lit": {
+       "3": "bad",
+       "5": "bad"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Ask once",
+    "text": "A join brings the names along. One trip, however long the list is.",
+    "result": "1 trip",
+    "show": [
+     {
+      "of": "one",
+      "as": "sent",
+      "name": "sent to the database",
+      "lit": {
+       "1": "done"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

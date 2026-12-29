@@ -1,0 +1,17 @@
+{
+  "kind": "sql",
+  "view": "windows/rounds",
+  "title": "Every four hours, round the clock",
+  "hint": "There is no WHERE. Why does it stop?",
+  "data": {
+    "db": "empty",
+    "sql": "WITH RECURSIVE r AS (\n  SELECT 3 AS hour\n  UNION\n  SELECT (hour + 4) % 12\n  FROM r\n)\nSELECT hour FROM r",
+    "parts": [
+      "SELECT 3 AS hour",
+      "SELECT (hour + 4) % 12\n  FROM r"
+    ],
+    "say": {
+      "stop": "11 + 4 is 3 again, and 3 is already in the result. UNION throws it away, so nothing is left to read. With UNION ALL the clock would never stop."
+    }
+  }
+}

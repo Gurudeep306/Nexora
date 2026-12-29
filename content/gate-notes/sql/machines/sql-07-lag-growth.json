@@ -1,0 +1,114 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "From two numbers to a percentage",
+  "hint": "The old value always stands under the line.",
+  "data": {
+    "db": "railway",
+    "keys": {
+      "a": [
+        "day"
+      ]
+    },
+    "asks": {
+      "a": "WITH d AS (\n  SELECT day, sum(amount) AS earned\n  FROM booking\n  JOIN payment USING (pnr)\n  GROUP BY day\n)\nSELECT to_char(d.day, 'DD Mon') AS day, earned,\n  lag(earned) OVER w AS was,\n  earned - lag(earned) OVER w AS diff,\n  round(100.0 * (earned - lag(earned)\n    OVER w) / lag(earned) OVER w, 1)\n    AS pct\nFROM d\nWINDOW w AS (ORDER BY d.day)\nORDER BY d.day"
+    },
+    "steps": [
+      {
+        "title": "First the sum of each day",
+        "text": "The inner query makes one row for each day. The window comes later and works on these rows.",
+        "sql": "WITH d AS (\n  SELECT day, sum(amount) AS earned\n  FROM booking\n  JOIN payment USING (pnr)\n  GROUP BY day\n)\nSELECT day, earned,\n  lag(earned) OVER w AS was,\n  earned - lag(earned) OVER w AS diff,\n  round(100.0 * (earned - lag(earned)\n    OVER w) / lag(earned) OVER w, 1)\n    AS pct\nFROM d\nWINDOW w AS (ORDER BY day)",
+        "lit": [
+          "SELECT day, sum(amount) AS earned"
+        ],
+        "show": [
+          {
+            "of": "a",
+            "as": "t",
+            "name": "",
+            "cols": [
+              "day",
+              "earned"
+            ],
+            "lit": {
+              "earned": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Then the day before, beside it",
+        "text": "The first day has nobody before it: NULL, not known. That is honest. A 0 would be a lie.",
+        "sql": "WITH d AS (\n  SELECT day, sum(amount) AS earned\n  FROM booking\n  JOIN payment USING (pnr)\n  GROUP BY day\n)\nSELECT day, earned,\n  lag(earned) OVER w AS was,\n  earned - lag(earned) OVER w AS diff,\n  round(100.0 * (earned - lag(earned)\n    OVER w) / lag(earned) OVER w, 1)\n    AS pct\nFROM d\nWINDOW w AS (ORDER BY day)",
+        "lit": [
+          "lag(earned) OVER w AS was"
+        ],
+        "show": [
+          {
+            "of": "a",
+            "as": "t",
+            "name": "",
+            "cols": [
+              "day",
+              "earned",
+              "was"
+            ],
+            "lit": {
+              "was": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "The difference: new minus old",
+        "text": "Plus means more, minus means less. NULL stays NULL.",
+        "sql": "WITH d AS (\n  SELECT day, sum(amount) AS earned\n  FROM booking\n  JOIN payment USING (pnr)\n  GROUP BY day\n)\nSELECT day, earned,\n  lag(earned) OVER w AS was,\n  earned - lag(earned) OVER w AS diff,\n  round(100.0 * (earned - lag(earned)\n    OVER w) / lag(earned) OVER w, 1)\n    AS pct\nFROM d\nWINDOW w AS (ORDER BY day)",
+        "lit": [
+          "earned - lag(earned) OVER w AS diff"
+        ],
+        "show": [
+          {
+            "of": "a",
+            "as": "t",
+            "name": "",
+            "cols": [
+              "day",
+              "earned",
+              "was",
+              "diff"
+            ],
+            "lit": {
+              "diff": "now"
+            }
+          }
+        ],
+        "result": "new − old"
+      },
+      {
+        "title": "The percentage: divided by the old one",
+        "text": "16 Jan: 1590 / 1620 is 98.1 percent more. 17 Jan: −2670 / 3210 is 83.2 percent less.",
+        "sql": "WITH d AS (\n  SELECT day, sum(amount) AS earned\n  FROM booking\n  JOIN payment USING (pnr)\n  GROUP BY day\n)\nSELECT day, earned,\n  lag(earned) OVER w AS was,\n  earned - lag(earned) OVER w AS diff,\n  round(100.0 * (earned - lag(earned)\n    OVER w) / lag(earned) OVER w, 1)\n    AS pct\nFROM d\nWINDOW w AS (ORDER BY day)",
+        "lit": [
+          "round(100.0 * (earned - lag(earned)\n    OVER w) / lag(earned) OVER w, 1)"
+        ],
+        "show": [
+          {
+            "of": "a",
+            "as": "t",
+            "name": "",
+            "cols": [
+              "day",
+              "earned",
+              "was",
+              "pct"
+            ],
+            "lit": {
+              "pct": "now"
+            }
+          }
+        ],
+        "result": "(new − old) / old"
+      }
+    ]
+  }
+}

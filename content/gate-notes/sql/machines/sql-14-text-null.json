@@ -1,0 +1,30 @@
+{
+ "kind": "sql",
+ "view": "compare/two",
+ "title": "Notice 2 has no title",
+ "data": {
+  "db": "empty",
+  "names": [
+   "Joined with bars",
+   "With coalesce"
+  ],
+  "setup": "CREATE TABLE notice (id integer PRIMARY KEY, title text, body text); INSERT INTO notice VALUES (1, 'Delay', 'The signal is broken'), (2, NULL, 'Signal repaired');",
+  "asks": {
+   "a": "SELECT id, title, body\nFROM notice\nWHERE to_tsvector('english',\n    title || ' ' || body)\n  @@ to_tsquery('english', 'signal')\nORDER BY id",
+   "b": "SELECT id, title, body\nFROM notice\nWHERE to_tsvector('english',\n    coalesce(title, '') || ' ' || body)\n  @@ to_tsquery('english', 'signal')\nORDER BY id"
+  },
+  "lit": [
+   [
+    "title || ' ' || body"
+   ],
+   [
+    "coalesce(title, '')"
+   ]
+  ],
+  "say": [
+   "The missing title makes the joined text NULL. Notice 2 has no words at all.",
+   "An empty text in place of NULL, and the body is searched.",
+   "No error told you about the lost notice."
+  ]
+ }
+}

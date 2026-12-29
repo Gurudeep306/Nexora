@@ -1,0 +1,31 @@
+{
+ "kind": "sql",
+ "view": "compare/two",
+ "title": "Where does the missing city stand?",
+ "hint": "PostgreSQL runs both queries. The second one is told to sort as MySQL and SQL Server do.",
+ "data": {
+  "db": "shop",
+  "names": [
+   "PostgreSQL, Oracle",
+   "MySQL, SQL Server"
+  ],
+  "asks": {
+   "a": "SELECT name, city\nFROM customer\nORDER BY city NULLS LAST, name",
+   "b": "SELECT name, city\nFROM customer\nORDER BY city NULLS FIRST, name"
+  },
+  "lit": [
+   [
+    "NULLS LAST"
+   ],
+   [
+    "NULLS FIRST"
+   ]
+  ],
+  "ordered": true,
+  "say": [
+   "ORDER BY city alone does this in PostgreSQL and Oracle: a missing value counts as larger than all others.",
+   "In MySQL and SQL Server ORDER BY city alone does this: a missing value counts as the smallest.",
+   "The rows are the same, but LIMIT 1 would now give another customer. With DESC it is the other way round."
+  ]
+ }
+}

@@ -170,7 +170,7 @@ Read and write in one Repeatable Read transaction, and repeat it on error 40001.
 :::
 
 :::step{why="The third way makes the second reader wait."}
-Lock the row while reading it: `SELECT … FOR UPDATE`. That is the next lesson.
+Lock the row while reading it: `SELECT … FOR UPDATE`. That is [the lesson on locks](lesson:locks).
 :::
 
 :::answer

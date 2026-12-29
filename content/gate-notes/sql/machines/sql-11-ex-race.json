@@ -1,0 +1,64 @@
+{
+ "kind": "sql",
+ "view": "sessions/run",
+ "title": "Two triggers count at the same moment",
+ "data": {
+  "setup": "CREATE TABLE booking (pnr integer PRIMARY KEY, pid integer);\nINSERT INTO booking VALUES (1, 5);",
+  "who": [
+   "First",
+   "Second"
+  ],
+  "watch": "SELECT * FROM booking ORDER BY pnr",
+  "start": "Passenger 5 has one booking. At most 2 are allowed. The SELECT is what the trigger does before it lets the row in.",
+  "steps": [
+   {
+    "by": 0,
+    "sql": "BEGIN",
+    "title": "The first counter begins",
+    "why": "One booking is there."
+   },
+   {
+    "by": 1,
+    "sql": "BEGIN",
+    "title": "The second counter begins",
+    "why": "Also for passenger 5."
+   },
+   {
+    "by": 0,
+    "sql": "SELECT count(*) FROM booking WHERE pid = 5",
+    "title": "The first trigger counts",
+    "why": "1. One more is fine."
+   },
+   {
+    "by": 1,
+    "sql": "SELECT count(*) FROM booking WHERE pid = 5",
+    "title": "The second trigger counts",
+    "why": "Also 1."
+   },
+   {
+    "by": 0,
+    "sql": "INSERT INTO booking VALUES (2, 5)",
+    "title": "Let in",
+    "why": "Only the first session sees this row."
+   },
+   {
+    "by": 1,
+    "sql": "INSERT INTO booking VALUES (3, 5)",
+    "title": "Let in as well",
+    "why": "Nothing makes it wait: these are different rows."
+   },
+   {
+    "by": 0,
+    "sql": "COMMIT",
+    "title": "2 bookings",
+    "why": "Still within the rule."
+   },
+   {
+    "by": 1,
+    "sql": "COMMIT",
+    "title": "3 bookings",
+    "why": "The rule is broken, and no trigger has seen it."
+   }
+  ]
+ }
+}

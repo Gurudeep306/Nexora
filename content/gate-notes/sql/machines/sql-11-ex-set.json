@@ -1,0 +1,21 @@
+{
+ "kind": "sql",
+ "view": "compare/two",
+ "title": "A running total without a loop",
+ "data": {
+  "db": "railway",
+  "names": [
+   "A window",
+   "A subquery"
+  ],
+  "asks": {
+   "a": "SELECT pnr, amount,\n  sum(amount) OVER (ORDER BY pnr) AS so_far\nFROM payment\nWHERE method = 'Card'\nORDER BY pnr",
+   "b": "SELECT p.pnr, p.amount,\n  (SELECT sum(q.amount) FROM payment q\n   WHERE q.method = 'Card' AND q.pnr <= p.pnr) AS so_far\nFROM payment p\nWHERE method = 'Card'\nORDER BY pnr"
+  },
+  "say": [
+   "A running total is the usual reason for a cursor. A window does it in one pass.",
+   "The old way without a window: for each row, add up all rows before it.",
+   "Both give the running total, and nobody moves a finger. Look for such a query before you write a loop."
+  ]
+ }
+}

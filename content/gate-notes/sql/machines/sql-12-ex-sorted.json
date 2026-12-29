@@ -1,0 +1,44 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "The next five bookings of a train",
+ "data": {
+  "db": "busy",
+  "asks": {
+   "v": "VACUUM ANALYZE",
+   "r0": "SELECT * FROM look($q$SELECT * FROM booking\nWHERE train_no = 29101\nORDER BY day\nLIMIT 5$q$)",
+   "x10": "CREATE INDEX ON booking (train_no, day)",
+   "x11": "VACUUM ANALYZE",
+   "r1": "SELECT * FROM look($q$SELECT * FROM booking\nWHERE train_no = 29101\nORDER BY day\nLIMIT 5$q$)"
+  },
+  "start": "An index can save the sorting as well.",
+  "show": "pages",
+  "plans": [
+   {
+    "name": "no index",
+    "ask": "r0",
+    "sql": "SELECT * FROM booking\nWHERE train_no = 29101\nORDER BY day\nLIMIT 5",
+    "end": [
+     "All 2000 rows for five",
+     "Sort cannot give the first row before it has them all."
+    ]
+   },
+   {
+    "name": "(train_no, day)",
+    "ask": "r1",
+    "sql": "SELECT * FROM booking\nWHERE train_no = 29101\nORDER BY day\nLIMIT 5",
+    "end": [
+     "No Sort in the plan",
+     "Within one train the entries stand in the order of day. Limit takes five and stops."
+    ],
+    "say": {
+     "p0": [
+      "Index Scan on booking",
+      "It begins at the first entry of the train and hands out rows in order."
+     ]
+    }
+   }
+  ],
+  "label": "Index"
+ }
+}

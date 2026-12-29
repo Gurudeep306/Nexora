@@ -1,0 +1,17 @@
+{
+  "kind": "sql",
+  "view": "windows/slide",
+  "title": "The average of the others",
+  "hint": "EXCLUDE takes the row itself out of its frame.",
+  "data": {
+    "db": "company",
+    "windows": [
+      "others"
+    ],
+    "key": "name",
+    "lit": [
+      "EXCLUDE CURRENT ROW"
+    ],
+    "sql": "SELECT name, salary,\n  round(avg(salary) OVER\n    (ROWS BETWEEN UNBOUNDED PRECEDING\n     AND UNBOUNDED FOLLOWING\n     EXCLUDE CURRENT ROW)) AS others\nFROM emp\nWHERE dept_id = 10"
+  }
+}

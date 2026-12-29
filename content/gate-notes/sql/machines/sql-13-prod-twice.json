@@ -1,0 +1,30 @@
+{
+ "kind": "sql",
+ "view": "compare/two",
+ "title": "The same table, counted twice",
+ "data": {
+  "db": "empty",
+  "names": [
+   "Visits",
+   "People"
+  ],
+  "setup": "CREATE TABLE visit (who text, day date, PRIMARY KEY (who, day)); INSERT INTO visit VALUES ('Asha', '2026-01-05'), ('Asha', '2026-01-20'), ('Asha', '2026-02-03'), ('Asha', '2026-03-10'), ('Asha', '2026-03-20'), ('Ravi', '2026-01-12'), ('Ravi', '2026-03-02'), ('Divya', '2026-01-25'), ('Omar', '2026-02-14'), ('Omar', '2026-03-05'), ('Zoya', '2026-02-20'), ('Kabir', '2026-03-15');",
+  "asks": {
+   "a": "SELECT to_char(day, 'YYYY-MM') AS month,\n  count(*) AS n\nFROM visit\nGROUP BY to_char(day, 'YYYY-MM')\nORDER BY month",
+   "b": "SELECT to_char(day, 'YYYY-MM') AS month,\n  count(DISTINCT who) AS n\nFROM visit\nGROUP BY to_char(day, 'YYYY-MM')\nORDER BY month"
+  },
+  "lit": [
+   [
+    "count(*)"
+   ],
+   [
+    "count(DISTINCT who)"
+   ]
+  ],
+  "say": [
+   "Every visit counts. Asha came twice in January and twice in March.",
+   "Every person counts once in each month, however often they came.",
+   "In February each person came once, so both numbers are equal. A test with such data would hide the mistake."
+  ]
+ }
+}

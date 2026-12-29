@@ -1,0 +1,38 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "A subquery that runs once",
+ "data": {
+  "db": "busy",
+  "asks": {
+   "r0": "SELECT * FROM look($q$SELECT pnr FROM booking\nWHERE amount >\n  (SELECT avg(amount) FROM booking)$q$)"
+  },
+  "start": "Which bookings cost more than the average? The subquery does not mention the row outside.",
+  "show": "pages",
+  "plans": [
+   {
+    "name": "above the average",
+    "ask": "r0",
+    "sql": "SELECT pnr FROM booking\nWHERE amount >\n  (SELECT avg(amount) FROM booking)",
+    "end": [
+     "Twice 177 pages, not 24,000 times",
+     "loops=1 at the average. A subquery that does not look at the outer row is worked out once and then used as a number."
+    ],
+    "say": {
+     "p00": [
+      "Seq Scan on booking",
+      "All amounts, for the average."
+     ],
+     "p0": [
+      "Aggregate",
+      "One number. In the plan it stands under the word InitPlan: once, before the rest."
+     ],
+     "p": [
+      "Seq Scan on booking",
+      "Now each row is compared with this number."
+     ]
+    }
+   }
+  ]
+ }
+}

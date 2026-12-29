@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Fewer than two above it",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE fare (train integer, amount integer);\nINSERT INTO fare VALUES (29101, 540), (29205, 1180), (29311, 310), (29417, 1490);",
+    "sql": "SELECT x.train\nFROM fare x\nWHERE 2 > (\n  SELECT count(*) FROM fare y\n  WHERE y.amount > x.amount)"
+  }
+}

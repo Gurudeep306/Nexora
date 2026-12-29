@@ -1,0 +1,30 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "Two conditions that hang together",
+ "data": {
+  "db": "busy",
+  "asks": {
+   "r0": "SELECT * FROM look($q$SELECT * FROM booking\nWHERE train_no = 29101\n  AND status = 'WL'$q$)"
+  },
+  "start": "Train 29101 has 2000 bookings. 480 of the 24,000 bookings are on the waiting list.",
+  "show": "guess",
+  "plans": [
+   {
+    "name": "both",
+    "ask": "r0",
+    "sql": "SELECT * FROM booking\nWHERE train_no = 29101\n  AND status = 'WL'",
+    "end": [
+     "Half of what came",
+     "PostgreSQL multiplies: one in 12 and one in 50. This train has twice as many waiting as the others, and that it cannot know."
+    ],
+    "say": {
+     "p": [
+      "Seq Scan on booking",
+      "24,000 / 12 / 50 = 40 rows expected."
+     ]
+    }
+   }
+  ]
+ }
+}

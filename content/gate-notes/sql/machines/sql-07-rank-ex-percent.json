@@ -1,0 +1,17 @@
+{
+  "kind": "sql",
+  "view": "windows/slide",
+  "title": "Which share is cheaper?",
+  "hint": "The cheapest gets 0, the dearest gets 1.",
+  "data": {
+    "db": "railway",
+    "windows": [
+      "share"
+    ],
+    "key": "train",
+    "lit": [
+      "percent_rank()"
+    ],
+    "sql": "SELECT train_no AS train, amount,\n  round(percent_rank() OVER\n    (ORDER BY amount)::numeric, 2)\n    AS share\nFROM fare\nWHERE class <> 'SL'"
+  }
+}

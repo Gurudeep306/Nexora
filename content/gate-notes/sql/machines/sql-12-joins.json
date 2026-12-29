@@ -1,0 +1,20 @@
+{
+ "kind": "sql",
+ "view": "plans/looks",
+ "title": "Three ways to join the same two tables",
+ "hint": "Choose the way and compare the looks at the end.",
+ "wide": true,
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE booking (pid int, pnr int);\nINSERT INTO booking VALUES (7, 4101), (3, 4102), (5, 4103), (3, 4104);\nCREATE TABLE passenger (pid int, name text);\nINSERT INTO passenger VALUES (5, 'Meera'), (3, 'Ravi'), (8, 'Zoya'), (7, 'Imran'), (4, 'Divya');",
+  "asks": {
+   "a": "SELECT pid, pnr FROM booking",
+   "b": "SELECT pid, name FROM passenger"
+  },
+  "names": [
+   "booking",
+   "passenger"
+  ],
+  "start": "Each booking needs the name of its passenger. The answer is the same three times. The number of looks is not."
+ }
+}

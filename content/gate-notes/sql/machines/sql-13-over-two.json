@@ -1,0 +1,18 @@
+{
+ "kind": "sql",
+ "view": "patterns/overlap",
+ "title": "Slide b along the line",
+ "hint": "Move b: before a, across its start, inside it, across its end, and behind it.",
+ "data": {
+  "a": [
+   3,
+   7
+  ],
+  "b": [
+   5,
+   9
+  ],
+  "span": 14,
+  "unit": "h"
+ }
+}

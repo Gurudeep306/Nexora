@@ -1,0 +1,79 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "Each number holds until the next event",
+ "hint": "Hours after nine o'clock.",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE meeting (id integer PRIMARY KEY, starts time, ends time); INSERT INTO meeting VALUES (1, '09:00', '10:00'), (2, '09:30', '11:00'), (3, '10:00', '10:30'), (4, '10:30', '12:00'), (5, '13:00', '14:00');",
+  "asks": {
+   "bars": "SELECT 'no. ' || id AS lane, id AS id, extract(epoch FROM starts) / 3600 - 9 AS a, extract(epoch FROM ends) / 3600 - 9 AS b FROM meeting ORDER BY id",
+   "t": "SELECT to_char(e.at, 'HH24:MI') AS at, to_char(lead(e.at) OVER (ORDER BY e.at, d), 'HH24:MI') AS until, sum(d) OVER (ORDER BY e.at, d ROWS UNBOUNDED PRECEDING) AS n, row_number() OVER (ORDER BY e.at, d) AS k FROM (SELECT starts AS at, 1 AS d FROM meeting UNION ALL SELECT ends, -1 FROM meeting) e ORDER BY e.at, d",
+   "f": "SELECT to_char(x.at, 'HH24:MI') AS at, to_char(x.until, 'HH24:MI') AS until, n FROM (SELECT e.at, lead(e.at) OVER (ORDER BY e.at, d) AS until, sum(d) OVER (ORDER BY e.at, d ROWS UNBOUNDED PRECEDING) AS n FROM (SELECT starts AS at, 1 AS d FROM meeting UNION ALL SELECT ends, -1 FROM meeting) e) x WHERE n = 2 AND x.at < x.until ORDER BY x.at"
+  },
+  "steps": [
+   {
+    "title": "lead gives the next event",
+    "text": "The number 2 of 9:30 holds until 10:00. Rows with the same time twice are stretches without length.",
+    "bars": {
+     "of": "bars",
+     "span": 5.2,
+     "unit": "h",
+     "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "show": [
+     {
+      "of": "t",
+      "as": "e",
+      "name": "events",
+      "soft": [
+       "k"
+      ],
+      "lit": {
+       "until": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Keep the largest number",
+    "text": "Three stretches with 2 at once. They touch, so together they are one long busy time from 9:30 to 11:00.",
+    "bars": {
+     "of": "bars",
+     "span": 5.2,
+     "unit": "h",
+     "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "lit": {
+      "1": "seen",
+      "2": "now",
+      "3": "seen",
+      "4": "seen"
+     }
+    },
+    "show": [
+     {
+      "of": "f",
+      "as": "e",
+      "name": "two at once",
+      "lit": {
+       "n": "now"
+      }
+     }
+    ],
+    "result": "3 stretches"
+   }
+  ]
+ }
+}

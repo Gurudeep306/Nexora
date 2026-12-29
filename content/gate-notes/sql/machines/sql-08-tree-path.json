@@ -1,0 +1,26 @@
+{
+  "kind": "sql",
+  "view": "windows/tree",
+  "title": "The way is carried along",
+  "hint": "Each row takes the path of its parent and adds its own name.",
+  "wide": true,
+  "data": {
+    "db": "company",
+    "sql": "WITH RECURSIVE t AS (\n  SELECT emp_id, name, 0 AS level,\n    name AS path\n  FROM emp WHERE name = 'Anita'\n  UNION ALL\n  SELECT e.emp_id, e.name, level + 1,\n    path || ' > ' || e.name\n  FROM t JOIN emp e\n    ON e.manager_id = t.emp_id\n)\nSELECT level, path FROM t",
+    "asks": {
+      "edges": "SELECT m.name, e.name FROM emp e JOIN emp m ON m.emp_id = e.manager_id ORDER BY m.emp_id, e.emp_id"
+    },
+    "node": "name",
+    "cols": [
+      "level",
+      "path"
+    ],
+    "round": "Level",
+    "say": {
+      "0": "Level 0. The path is just the name.",
+      "1": "level + 1, and the path of Anita with one more name.",
+      "2": "Each row extends the path of its own manager, not of all.",
+      "stop": "Every row knows how deep it stands, and how one gets there."
+    }
+  }
+}

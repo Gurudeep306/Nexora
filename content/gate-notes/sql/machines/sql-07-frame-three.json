@@ -1,0 +1,26 @@
+{
+  "kind": "sql",
+  "view": "windows/slide",
+  "title": "ROWS, RANGE and GROUPS",
+  "hint": "Two payments on the 16th, none on the 18th and 19th.",
+  "data": {
+    "db": "railway",
+    "windows": [
+      "sum1",
+      "sum2",
+      "sum3"
+    ],
+    "key": "pay_id",
+    "choose": [
+      "ROWS",
+      "RANGE",
+      "GROUPS"
+    ],
+    "lit": [
+      "ROWS BETWEEN 1 PRECEDING",
+      "RANGE BETWEEN '1 day' PRECEDING",
+      "GROUPS BETWEEN 1 PRECEDING"
+    ],
+    "sql": "SELECT p.pay_id, b.day, p.amount,\n  sum(p.amount) OVER (ORDER BY b.day\n    ROWS BETWEEN 1 PRECEDING\n    AND CURRENT ROW) AS sum1,\n  sum(p.amount) OVER (ORDER BY b.day\n    RANGE BETWEEN '1 day' PRECEDING\n    AND CURRENT ROW) AS sum2,\n  sum(p.amount) OVER (ORDER BY b.day\n    GROUPS BETWEEN 1 PRECEDING\n    AND CURRENT ROW) AS sum3\nFROM payment p\nJOIN booking b USING (pnr)\nWHERE p.method <> 'UPI'"
+  }
+}

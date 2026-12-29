@@ -1,0 +1,37 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "A wall between two parts of a query",
+ "data": {
+  "db": "busy",
+  "asks": {
+   "x00": "CREATE INDEX ON booking (pid)",
+   "x01": "VACUUM ANALYZE",
+   "r0": "SELECT * FROM look($q$WITH x AS (\n  SELECT * FROM booking)\nSELECT * FROM x\nWHERE pid = 1234$q$)",
+   "r1": "SELECT * FROM look($q$WITH x AS MATERIALIZED (\n  SELECT * FROM booking)\nSELECT * FROM x\nWHERE pid = 1234$q$)"
+  },
+  "start": "There is an index on pid. The condition stands outside the WITH.",
+  "show": "pages",
+  "plans": [
+   {
+    "name": "WITH",
+    "ask": "r0",
+    "sql": "WITH x AS (\n  SELECT * FROM booking)\nSELECT * FROM x\nWHERE pid = 1234",
+    "end": [
+     "As if it were one query",
+     "PostgreSQL pushes the condition inside. The WITH is only a name."
+    ]
+   },
+   {
+    "name": "MATERIALIZED",
+    "ask": "r1",
+    "sql": "WITH x AS MATERIALIZED (\n  SELECT * FROM booking)\nSELECT * FROM x\nWHERE pid = 1234",
+    "end": [
+     "Everything first, then the filter",
+     "The word makes a wall: the inner part is worked out completely. Up to version 11 each WITH was such a wall."
+    ]
+   }
+  ],
+  "label": "Written"
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "kind": "sql",
+ "view": "lens/steps",
+ "title": "The change divided by the old value",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE revenue (month text, total integer); INSERT INTO revenue VALUES ('2026-01', 200), ('2026-02', 250), ('2026-03', 200);",
+  "sql": "SELECT month, total,\n  round(100.0 * (total - before) / before, 1)\n    AS growth\nFROM (\n  SELECT month, total,\n    lag(total) OVER (ORDER BY month) AS before\n  FROM revenue\n) t\nORDER BY month"
+ }
+}

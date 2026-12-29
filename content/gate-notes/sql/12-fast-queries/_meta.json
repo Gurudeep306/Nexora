@@ -1,0 +1,5 @@
+{
+  "title": "Fast queries",
+  "summary": "Read what the database really does, give it the right index, and write a slow query so that it becomes fast.",
+  "flow": true
+}

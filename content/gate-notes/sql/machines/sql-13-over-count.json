@@ -1,0 +1,135 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "One comes, one goes",
+ "hint": "Hours after nine o'clock.",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE meeting (id integer PRIMARY KEY, starts time, ends time); INSERT INTO meeting VALUES (1, '09:00', '10:00'), (2, '09:30', '11:00'), (3, '10:00', '10:30'), (4, '10:30', '12:00'), (5, '13:00', '14:00');",
+  "asks": {
+   "bars": "SELECT 'no. ' || id AS lane, id AS id, extract(epoch FROM starts) / 3600 - 9 AS a, extract(epoch FROM ends) / 3600 - 9 AS b FROM meeting ORDER BY id",
+   "m": "SELECT to_char(e.at, 'HH24:MI') AS at, d FROM (SELECT starts AS at, 1 AS d FROM meeting UNION ALL SELECT ends, -1 FROM meeting) e ORDER BY e.at, d",
+   "n": "SELECT to_char(e.at, 'HH24:MI') AS at, d, sum(d) OVER (ORDER BY e.at, d ROWS UNBOUNDED PRECEDING) AS n FROM (SELECT starts AS at, 1 AS d FROM meeting UNION ALL SELECT ends, -1 FROM meeting) e ORDER BY e.at, d"
+  },
+  "steps": [
+   {
+    "title": "Each meeting has two events",
+    "text": "A +1 where it starts, a −1 where it ends. Five meetings make ten rows, sorted by time.",
+    "bars": {
+     "of": "bars",
+     "span": 5.2,
+     "unit": "h",
+     "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "show": [
+     {
+      "of": "m",
+      "as": "e",
+      "name": "events",
+      "lit": {
+       "d": "now"
+      }
+     }
+    ],
+    "result": "10 events"
+   },
+   {
+    "title": "Add them up on the way",
+    "text": "The running sum is the number of meetings that are running after this event.",
+    "bars": {
+     "of": "bars",
+     "span": 5.2,
+     "unit": "h",
+     "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "show": [
+     {
+      "of": "n",
+      "as": "e",
+      "name": "events",
+      "lit": {
+       "n": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "At 10:00 one goes and one comes",
+    "text": "The −1 stands first, so the number goes from 2 to 1 and back to 2. The same room can be used again.",
+    "bars": {
+     "of": "bars",
+     "span": 5.2,
+     "unit": "h",
+     "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "lit": {
+      "1": "seen",
+      "3": "now"
+     }
+    },
+    "show": [
+     {
+      "of": "n",
+      "as": "e",
+      "name": "events",
+      "lit": {
+       "10:00": "seen",
+       "10:00+1": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "The largest number is the answer",
+    "text": "From 9:30 to 11:00 there are never more than two at once. Two rooms are enough for five meetings.",
+    "bars": {
+     "of": "bars",
+     "span": 5.2,
+     "unit": "h",
+     "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "lit": {
+      "1": "done",
+      "3": "done",
+      "4": "done",
+      "5": "done",
+      "2": "now"
+     }
+    },
+    "show": [
+     {
+      "of": "n",
+      "as": "e",
+      "name": "events",
+      "lit": {
+       "n": "done"
+      }
+     }
+    ],
+    "result": "2 rooms"
+   }
+  ]
+ }
+}

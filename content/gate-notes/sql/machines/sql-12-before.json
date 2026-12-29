@@ -1,0 +1,75 @@
+{
+ "kind": "sql",
+ "view": "story/tell",
+ "title": "Four questions, each written in two ways",
+ "hint": "Same rows out, fewer pages in.",
+ "wide": true,
+ "data": {
+  "db": "busy",
+  "setup": "CREATE INDEX ON booking (day);",
+  "asks": {
+   "v": "VACUUM ANALYZE",
+   "pages": "SELECT * FROM (VALUES\n  (1, 'one year', (SELECT pages FROM look($q$SELECT count(*) FROM booking\nWHERE EXTRACT(year FROM day)\n      = 2026$q$) WHERE id = 'p'), (SELECT pages FROM look($q$SELECT count(*) FROM booking\nWHERE day >= '2026-01-01'\n  AND day <  '2027-01-01'$q$) WHERE id = 'p')),\n  (2, 'page 2001', (SELECT pages FROM look($q$SELECT pnr, day FROM booking\nORDER BY pnr\nLIMIT 10 OFFSET 20000$q$) WHERE id = 'p'), (SELECT pages FROM look($q$SELECT pnr, day FROM booking\nWHERE pnr > 20000\nORDER BY pnr\nLIMIT 10$q$) WHERE id = 'p')),\n  (3, 'any waiting?', (SELECT pages FROM look($q$SELECT count(*) > 0\nFROM booking\nWHERE status = 'WL'$q$) WHERE id = 'p'), (SELECT pages FROM look($q$SELECT EXISTS (\n  SELECT 1 FROM booking\n  WHERE status = 'WL')$q$) WHERE id = 'p')),\n  (4, 'above average', (SELECT pages FROM look($q$SELECT pnr FROM booking b\nWHERE pnr <= 100\n  AND amount > (\n    SELECT avg(amount)\n    FROM booking x\n    WHERE x.train_no = b.train_no)$q$) WHERE id = 'p'), (SELECT pages FROM look($q$SELECT pnr FROM booking\nJOIN (\n  SELECT train_no,\n         avg(amount) AS usual\n  FROM booking\n  GROUP BY train_no) t\n  USING (train_no)\nWHERE pnr <= 100\n  AND amount > usual$q$) WHERE id = 'p'))) t(n, question, before, after) ORDER BY n"
+  },
+  "steps": [
+   {
+    "title": "Four slow queries",
+    "text": "All four give the right answer. The number is the pages that were touched for it.",
+    "show": [
+     {
+      "of": "pages",
+      "name": "pages touched",
+      "cols": [
+       "n",
+       "question",
+       "before"
+      ],
+      "lit": {
+       "before": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Written again",
+    "text": "The same answers. Nothing was bought and nothing was installed.",
+    "show": [
+     {
+      "of": "pages",
+      "name": "pages touched",
+      "cols": [
+       "n",
+       "question",
+       "before",
+       "after"
+      ],
+      "lit": {
+       "after": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Where did the work go?",
+    "text": "It was work for nothing: rows that were read and thrown away, or the same rows again and again. This lesson shows the four patterns.",
+    "result": "First find the work for nothing",
+    "show": [
+     {
+      "of": "pages",
+      "name": "pages touched",
+      "cols": [
+       "n",
+       "question",
+       "before",
+       "after"
+      ],
+      "lit": {
+       "4.before": "bad",
+       "4.after": "done"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

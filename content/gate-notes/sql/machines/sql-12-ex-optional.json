@@ -1,0 +1,40 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "One query for “all” and for “one”",
+ "data": {
+  "db": "busy",
+  "asks": {
+   "x00": "CREATE INDEX ON booking (pid)",
+   "x01": "VACUUM ANALYZE",
+   "x02": "PREPARE both_ways(int) AS SELECT * FROM booking WHERE $1 IS NULL OR pid = $1",
+   "x03": "PREPARE only_one(int) AS SELECT * FROM booking WHERE pid = $1",
+   "x04": "SET plan_cache_mode = force_generic_plan",
+   "r0": "SELECT * FROM look($q$EXECUTE both_ways(1234)$q$)",
+   "r1": "SELECT * FROM look($q$EXECUTE only_one(1234)$q$)"
+  },
+  "start": "A search form: if the field is empty, all bookings are wanted. There is an index on pid.",
+  "show": "pages",
+  "plans": [
+   {
+    "name": "one query for both",
+    "ask": "r0",
+    "sql": "SELECT * FROM booking\nWHERE $1 IS NULL\n   OR pid = $1",
+    "end": [
+     "A plan that must fit both",
+     "For NULL all rows are wanted, so the plan reads all of them, also for one passenger."
+    ]
+   },
+   {
+    "name": "two queries",
+    "ask": "r1",
+    "sql": "SELECT * FROM booking\nWHERE pid = $1",
+    "end": [
+     "A plan for this case",
+     "The program looks whether the field is empty and sends one query or the other."
+    ]
+   }
+  ],
+  "label": "In the program"
+ }
+}

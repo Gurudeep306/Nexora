@@ -1,0 +1,127 @@
+{
+ "kind": "sql",
+ "view": "story/tell",
+ "title": "One statement, two rows, six calls",
+ "hint": "Count the lines in the log.",
+ "wide": true,
+ "data": {
+  "db": "railway",
+  "setup": "CREATE TABLE log (n integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, what text);\nCREATE FUNCTION tell() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN\n  IF TG_LEVEL = 'ROW' THEN INSERT INTO log (what) VALUES (TG_WHEN || ' row ' || NEW.class); RETURN NEW; END IF;\n  INSERT INTO log (what) VALUES (TG_WHEN || ' statement'); RETURN NULL;\nEND $$;\nCREATE TABLE was AS SELECT * FROM fare WHERE train_no = 29417;\nCREATE TRIGGER a BEFORE UPDATE ON fare FOR EACH STATEMENT EXECUTE FUNCTION tell();\nCREATE TRIGGER b BEFORE UPDATE ON fare FOR EACH ROW EXECUTE FUNCTION tell();\nCREATE TRIGGER c AFTER UPDATE ON fare FOR EACH ROW EXECUTE FUNCTION tell();\nCREATE TRIGGER d AFTER UPDATE ON fare FOR EACH STATEMENT EXECUTE FUNCTION tell();\nUPDATE fare SET amount = amount + 50 WHERE train_no = 29417;",
+  "keys": {
+   "was": [
+    "class"
+   ],
+   "fare": [
+    "class"
+   ],
+   "l1": [
+    "n"
+   ],
+   "l3": [
+    "n"
+   ],
+   "l5": [
+    "n"
+   ],
+   "l6": [
+    "n"
+   ]
+  },
+  "asks": {
+   "was": "SELECT class, amount FROM was ORDER BY class",
+   "fare": "SELECT class, amount FROM fare WHERE train_no = 29417 ORDER BY class",
+   "l1": "SELECT n, what FROM log WHERE n <= 1 ORDER BY n",
+   "l3": "SELECT n, what FROM log WHERE n <= 3 ORDER BY n",
+   "l5": "SELECT n, what FROM log WHERE n <= 5 ORDER BY n",
+   "l6": "SELECT n, what FROM log WHERE n <= 6 ORDER BY n"
+  },
+  "steps": [
+   {
+    "title": "Four triggers wait",
+    "text": "Two of them are FOR EACH ROW, two are FOR EACH STATEMENT. The statement finds two rows.",
+    "sql": "UPDATE fare\nSET amount = amount + 50\nWHERE train_no = 29417",
+    "show": [
+     {
+      "of": "was",
+      "name": "fare"
+     }
+    ]
+   },
+   {
+    "title": "First: once for the statement",
+    "text": "It runs before any row is looked at. There is no OLD and no NEW here.",
+    "sql": "UPDATE fare\nSET amount = amount + 50\nWHERE train_no = 29417",
+    "show": [
+     {
+      "of": "was",
+      "name": "fare"
+     },
+     {
+      "of": "l1",
+      "name": "log",
+      "lit": {
+       "1": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "BEFORE, once for each row",
+    "text": "Row by row: the trigger runs, and then this row is written.",
+    "sql": "UPDATE fare\nSET amount = amount + 50\nWHERE train_no = 29417",
+    "show": [
+     {
+      "of": "fare",
+      "lit": {
+       "2A": "now",
+       "3A": "now"
+      }
+     },
+     {
+      "of": "l3",
+      "name": "log",
+      "lit": {
+       "2": "now",
+       "3": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "AFTER, once for each row",
+    "text": "These wait until all rows are written. Then they run one after the other.",
+    "sql": "UPDATE fare\nSET amount = amount + 50\nWHERE train_no = 29417",
+    "show": [
+     {
+      "of": "fare"
+     },
+     {
+      "of": "l5",
+      "name": "log",
+      "lit": {
+       "4": "now",
+       "5": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Last: once for the statement",
+    "text": "Six calls for two rows. With a million rows there are two million row calls, and still only two for the statement.",
+    "sql": "UPDATE fare\nSET amount = amount + 50\nWHERE train_no = 29417",
+    "show": [
+     {
+      "of": "fare"
+     },
+     {
+      "of": "l6",
+      "name": "log",
+      "lit": {
+       "6": "now"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}
