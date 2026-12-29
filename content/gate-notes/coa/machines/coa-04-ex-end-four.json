@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "modes/endian",
+ "title": "Which byte stands at 202?",
+ "data": {
+  "value": "0A1B2C3D",
+  "bytes": 4,
+  "order": "little",
+  "start": 200
+ }
+}

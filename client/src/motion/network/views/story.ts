@@ -29,7 +29,7 @@ interface Story {
   turn?: false
 }
 
-/** The Databases course tells its stories the same way, under its own name (../../database/views/story.ts). */
+/** Another course tells its stories the same way, under its own name (../../computer/views/story.ts). */
 export const stories = (write: typeof net): Views => ({
   tell: view<Story>({
     problems: (d) => {

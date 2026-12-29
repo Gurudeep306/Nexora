@@ -1,0 +1,48 @@
+{
+ "kind": "system",
+ "view": "sync/run",
+ "title": "One number and a line of sleepers",
+ "wide": true,
+ "hint": "Change the start value or the order of P and V, and see which endings are left.",
+ "data": {
+  "ask": "results",
+  "first": "turns",
+  "programs": [
+   {
+    "name": "One at a time",
+    "lines": [
+     "start S = 1",
+     "A: P(S); critical section; V(S)",
+     "B: P(S); critical section; V(S)",
+     "C: P(S); critical section; V(S)"
+    ]
+   },
+   {
+    "name": "Two at a time",
+    "lines": [
+     "start S = 2",
+     "A: P(S); critical section; V(S)",
+     "B: P(S); critical section; V(S)",
+     "C: P(S); critical section; V(S)"
+    ]
+   },
+   {
+    "name": "B, then C, then A",
+    "lines": [
+     "start S1 = 1, S2 = 0, S3 = 0",
+     "A: P(S3); print A",
+     "B: P(S1); print B; V(S2)",
+     "C: P(S2); print C; V(S3)"
+    ]
+   },
+   {
+    "name": "Opposite order",
+    "lines": [
+     "start S = 1, Q = 1",
+     "A: P(S); P(Q); print A; V(Q); V(S)",
+     "B: P(Q); P(S); print B; V(S); V(Q)"
+    ]
+   }
+  ]
+ }
+}

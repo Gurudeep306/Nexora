@@ -1,0 +1,32 @@
+{
+  "kind": "sql",
+  "view": "joins/ways",
+  "title": "Where can you go with one change?",
+  "hint": "Every arrow is a train. Watch what comes in and what goes out at each station.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "places": {
+      "JP": [
+        0,
+        0
+      ],
+      "NDLS": [
+        1,
+        0
+      ],
+      "ADI": [
+        0,
+        1
+      ],
+      "MMCT": [
+        1,
+        1
+      ]
+    },
+    "asks": {
+      "r": "SELECT from_code, to_code FROM train ORDER BY train_no",
+      "v": "SELECT t1.from_code AS \"from\", t2.to_code AS \"to\"\nFROM train t1\nJOIN train t2 ON t2.from_code = t1.to_code"
+    }
+  }
+}

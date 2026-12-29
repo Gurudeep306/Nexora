@@ -126,6 +126,33 @@ test('internal planning notes (_outline.md, _plan.md) are skipped; other stray f
   assert.match(e, /expected _meta\.json, viz\/ or NN-chapter-slug\/ directories only/);
 });
 
+test("a chapter can show another subject's lessons: listed with their subject, one address and one progress", async () => {
+  const content = scratch(LESSON);
+  const host = (shared, status) => {
+    fs.mkdirSync(path.join(content, 'hst', '01-borrowed'), { recursive: true });
+    fs.writeFileSync(path.join(content, 'hst', '_meta.json'), JSON.stringify({ title: 'Host', order: 2, icon: 'binary', color: 'info', description: 'Shows a lesson of tst.', status }));
+    fs.writeFileSync(path.join(content, 'hst', '01-borrowed', '_meta.json'), JSON.stringify({ title: 'Borrowed', shared }));
+    return build({ content });
+  };
+  const r = await host(['tst/alpha', 'tst/later'], 'draft');
+  assert.deepEqual(r.errors, []);
+  assert.ok(r.warnings.some((w) => /shared lesson "tst\/later" does not exist/.test(w)), 'a lesson still being written is left out with a warning');
+  const doc = JSON.parse(r.outputs.get('hst.json'));
+  assert.deepEqual(doc.chapters[0].shared, ['tst/alpha']);
+  assert.match((await host(['tst/alpha', 'tst/later'], 'published')).errors.join('\n'), /"tst\/later" does not exist/);
+  assert.match((await host(['tst/alpha', 'tst/alpha'], 'draft')).errors.join('\n'), /shared twice/);
+
+  const { shareLessons } = require('../src/routes/gate-notes');
+  const card = () => ({ lessonCount: 0, est_minutes: 0 });
+  const subjects = new Map([
+    ['tst', { card: card(), tree: { chapters: [{ id: '01-basics', lessons: [{ id: 'alpha', title: 'Alpha', est_minutes: 5 }] }] } }],
+    ['hst', { card: card(), tree: { chapters: [{ id: '01-borrowed', lessons: [], shared: ['tst/alpha'] }] } }],
+  ]);
+  assert.deepEqual([...shareLessons(subjects)], [['tst/alpha', ['hst']]]);
+  assert.deepEqual(subjects.get('hst').tree.chapters[0].lessons, [{ id: 'alpha', title: 'Alpha', est_minutes: 5, subject: 'tst' }]);
+  assert.deepEqual(subjects.get('hst').card, { lessonCount: 1, est_minutes: 5 });
+});
+
 test(':::lab embeds a known Live Lab; unknown labs, tabs and content are reported', async () => {
   const r = await build({ content: scratch(`${LESSON}\n:::lab{#lab-bench lab="gate-bench" tab="sets" depth="standard"}\n:::\n`) });
   assert.deepEqual(r.errors, []);

@@ -1,0 +1,47 @@
+{
+ "kind": "sql",
+ "view": "sessions/run",
+ "title": "The smaller id first",
+ "data": {
+  "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer); INSERT INTO account VALUES (1, 'Asha', 500), (2, 'Ravi', 300);",
+  "who": [
+   "Asha",
+   "Ravi"
+  ],
+  "watch": "SELECT * FROM account ORDER BY id",
+  "start": "The same two transfers. Now both programs change the row with the smaller id first.",
+  "show": "circle",
+  "steps": [
+   {
+    "by": 0,
+    "sql": "BEGIN; UPDATE account SET balance = balance - 100 WHERE id = 1",
+    "title": "Asha takes row 1",
+    "why": "The smaller id."
+   },
+   {
+    "by": 1,
+    "sql": "BEGIN; UPDATE account SET balance = balance + 50 WHERE id = 1",
+    "title": "Ravi wants row 1 as well",
+    "why": "He waits, and he holds nothing that anybody could need."
+   },
+   {
+    "by": 0,
+    "sql": "UPDATE account SET balance = balance + 100 WHERE id = 2",
+    "title": "Asha takes row 2",
+    "why": "It is free. This is the difference."
+   },
+   {
+    "by": 0,
+    "sql": "COMMIT",
+    "title": "Asha is done, Ravi goes on",
+    "why": "He gets row 1."
+   },
+   {
+    "by": 1,
+    "sql": "UPDATE account SET balance = balance - 50 WHERE id = 2; COMMIT",
+    "title": "Ravi finishes",
+    "why": "Both transfers count. There was a wait, but no circle."
+   }
+  ]
+ }
+}

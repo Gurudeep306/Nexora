@@ -1,0 +1,37 @@
+{
+  "kind": "sql",
+  "view": "change/script",
+  "title": "Two students called Ravi",
+  "hint": "The name lets both of them in. The roll number does not let two people share it.",
+  "data": {
+    "setup": "CREATE TABLE student (roll integer PRIMARY KEY, name text, year integer);\nINSERT INTO student VALUES (1, 'Asha', 2), (2, 'Ravi', 2), (3, 'Nisha', 3);",
+    "script": [
+      "INSERT INTO student\nVALUES (7, 'Ravi', 3);",
+      "INSERT INTO student\nVALUES (2, 'Meena', 1);",
+      "INSERT INTO student\nVALUES (NULL, 'Meena', 1);",
+      "INSERT INTO student\nVALUES (8, 'Meena', 1);"
+    ],
+    "watch": {
+      "student": "SELECT * FROM student ORDER BY roll"
+    },
+    "start": "Three students. Until today, the name alone says who is meant.",
+    "say": [
+      [
+        "A second Ravi arrives",
+        "From now on “Ravi” means two people. The name was never a key, it only looked like one."
+      ],
+      [
+        "The roll number 2 is taken",
+        "roll is the PRIMARY KEY, so the database refuses the row. This is a rule about all rows, also those that come later."
+      ],
+      [
+        "A key may not be missing",
+        "NULL means “not known”. A row that cannot be named could never be found again, so this is refused too."
+      ],
+      [
+        "A new number is fine",
+        "Now each row has exactly one name of its own: its roll number."
+      ]
+    ]
+  }
+}

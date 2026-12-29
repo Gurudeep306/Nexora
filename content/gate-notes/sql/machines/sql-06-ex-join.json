@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Each student beside the average of the department",
+  "hint": "Each student meets one row of the small table.",
+  "data": {
+    "db": "college",
+    "sql": "SELECT s.name, s.cgpa, t.mean\nFROM student s\nJOIN (SELECT dept_id, avg(cgpa) AS mean\n      FROM student\n      GROUP BY dept_id) t ON t.dept_id = s.dept_id\nWHERE s.cgpa > t.mean"
+  }
+}

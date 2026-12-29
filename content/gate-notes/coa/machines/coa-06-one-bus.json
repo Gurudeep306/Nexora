@@ -1,0 +1,69 @@
+{
+ "kind": "computer",
+ "view": "control/bus",
+ "title": "One instruction on one bus",
+ "hint": "Choose another instruction. Look for the steps in which the bus is empty.",
+ "wide": true,
+ "data": {
+  "tries": [
+   {
+    "name": "ADD",
+    "line": "ADD R3, R1, R2",
+    "regs": {
+     "1": 5,
+     "2": 7,
+     "3": 0,
+     "4": 9
+    }
+   },
+   {
+    "name": "LOAD",
+    "line": "LOAD R3, 2(R1)",
+    "regs": {
+     "1": 5,
+     "2": 7,
+     "4": 9
+    },
+    "mem": {
+     "7": 42
+    }
+   },
+   {
+    "name": "STORE",
+    "line": "STORE R2, 2(R1)",
+    "regs": {
+     "1": 5,
+     "2": 7,
+     "4": 9
+    },
+    "mem": {
+     "7": 42
+    }
+   },
+   {
+    "name": "BEQ, equal",
+    "line": "BEQ R1, R2, 6",
+    "regs": {
+     "1": 5,
+     "2": 5
+    }
+   },
+   {
+    "name": "BEQ, not equal",
+    "line": "BEQ R1, R2, 6",
+    "regs": {
+     "1": 5,
+     "2": 7
+    }
+   },
+   {
+    "name": "JUMP",
+    "line": "JUMP 9",
+    "regs": {
+     "1": 5,
+     "2": 7
+    }
+   }
+  ]
+ }
+}

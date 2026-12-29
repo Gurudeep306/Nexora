@@ -42,6 +42,8 @@ test('the last step of the drawing holds the rows PostgreSQL prints', async () =
     'SELECT d.name, count(s.roll) AS n FROM department d LEFT JOIN student s USING (dept_id) GROUP BY d.name ORDER BY n DESC, d.name',
     'SELECT name, rank() OVER (PARTITION BY dept_id ORDER BY cgpa DESC) AS place FROM student ORDER BY roll',
     'SELECT DISTINCT dept_id FROM student ORDER BY dept_id',
+    'SELECT dept_id, count(*) AS n FROM student GROUP BY dept_id ORDER BY dept_id',
+    'SELECT year, max(cgpa) AS best FROM student GROUP BY year ORDER BY best, year',
     'SELECT name FROM student s WHERE cgpa > (SELECT avg(cgpa) FROM student x WHERE x.dept_id = s.dept_id) ORDER BY name',
     'SELECT s.name, t.name AS guide FROM student s JOIN teacher t ON t.dept_id = s.dept_id ORDER BY 1, 2 LIMIT 4',
   ]) {
@@ -83,4 +85,10 @@ test('an answer is judged by its rows, on every hidden table', async () => {
   assert.equal((await v('SELECT name FROM department')).diff.kind, 'columns');
   assert.equal((await v('SELEC 1')).diff.kind, 'error');
   assert.equal((await v('')).ok, false);
+});
+
+test('each statement of a script says how many rows it changed itself', async () => {
+  await lab.open('CREATE TABLE t (x integer)');
+  const r = await lab.run('INSERT INTO t VALUES (1), (2); BEGIN; UPDATE t SET x = 5 WHERE x = 1; DELETE FROM t; COMMIT');
+  assert.deepEqual(r.outcomes.map((o) => o.changed), [2, 0, 1, 2, 0]);
 });

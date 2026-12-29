@@ -19,6 +19,8 @@ export type Control =
    * their order, with a space between them; `tries` are named orders, the first one stands there when the figure opens.
    */
   | { kind: 'order'; key: string; label: string; items: { id: string; group: string; text: string }[]; tries: { name: string; order: string }[] }
+  /** No button under the figure: the reader taps it in the drawing (an item of kind 'tap'). */
+  | { kind: 'tap'; key: string; label: string; options: string[]; value?: string }
   | { kind: 'number'; key: string; label: string; min: number; max: number; value: number; /** One press; 1 when left out. */ step?: number }
 
 export type Input = Record<string, string>
@@ -75,11 +77,11 @@ export interface CompilerSpec {
 
 /** What the reader finds when the figure opens. */
 export const firstInput = (controls: Control[]): Input =>
-  Object.fromEntries(controls.map((c) => [c.key, c.kind === 'text' ? c.tries[0] : c.kind === 'lines' ? c.tries[0].lines.join('\n') : c.kind === 'choice' ? (c.value ?? c.options[0][0]) : c.kind === 'order' ? c.tries[0].order : String(c.value)]))
+  Object.fromEntries(controls.map((c) => [c.key, c.kind === 'text' ? c.tries[0] : c.kind === 'lines' ? c.tries[0].lines.join('\n') : c.kind === 'choice' ? (c.value ?? c.options[0][0]) : c.kind === 'tap' ? (c.value ?? c.options[0]) : c.kind === 'order' ? c.tries[0].order : String(c.value)]))
 
 /** Every input the figure offers without typing: each try, option and end of a range, one at a time from the first. */
 export function offered(controls: Control[]): Input[] {
   const first = firstInput(controls)
-  const each = (c: Control) => (c.kind === 'text' ? c.tries : c.kind === 'lines' ? c.tries.map((t) => t.lines.join('\n')) : c.kind === 'choice' ? c.options.map((o) => o[0]) : c.kind === 'order' ? c.tries.map((t) => t.order) : [String(c.min), String(c.max)])
+  const each = (c: Control) => (c.kind === 'text' ? c.tries : c.kind === 'lines' ? c.tries.map((t) => t.lines.join('\n')) : c.kind === 'choice' ? c.options.map((o) => o[0]) : c.kind === 'tap' ? c.options : c.kind === 'order' ? c.tries.map((t) => t.order) : [String(c.min), String(c.max)])
   return [first, ...controls.flatMap((c) => each(c).filter((v) => v !== first[c.key]).map((v) => ({ ...first, [c.key]: v })))]
 }

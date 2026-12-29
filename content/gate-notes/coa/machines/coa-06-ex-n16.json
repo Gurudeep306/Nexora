@@ -1,0 +1,117 @@
+{
+ "kind": "computer",
+ "view": "control/equation",
+ "title": "PCin of N16",
+ "wide": true,
+ "data": {
+  "table": {
+   "ADD": [
+    [
+     "PCout",
+     "Zin"
+    ],
+    [
+     "Zout",
+     "PCin"
+    ],
+    [
+     "IRin"
+    ],
+    [
+     "Yin"
+    ],
+    [
+     "Zin"
+    ],
+    [
+     "Zout",
+     "End"
+    ],
+    [],
+    []
+   ],
+   "LOAD": [
+    [
+     "PCout",
+     "Zin"
+    ],
+    [
+     "Zout",
+     "PCin"
+    ],
+    [
+     "IRin"
+    ],
+    [
+     "Yin"
+    ],
+    [
+     "Zin"
+    ],
+    [
+     "MARin"
+    ],
+    [
+     "WMFC"
+    ],
+    [
+     "End"
+    ]
+   ],
+   "JUMP": [
+    [
+     "PCout",
+     "Zin"
+    ],
+    [
+     "Zout",
+     "PCin"
+    ],
+    [
+     "IRin"
+    ],
+    [
+     "PCin",
+     "End"
+    ],
+    [],
+    [],
+    [],
+    []
+   ],
+   "BEQ": [
+    [
+     "PCout",
+     "Zin"
+    ],
+    [
+     "Zout",
+     "PCin"
+    ],
+    [
+     "IRin"
+    ],
+    [
+     "Yin"
+    ],
+    [
+     "Zin"
+    ],
+    [
+     "PCout",
+     "Yin"
+    ],
+    [
+     "Zin"
+    ],
+    [
+     "PCin",
+     "End"
+    ]
+   ]
+  },
+  "signals": [
+   "PCin"
+  ]
+ }
+}

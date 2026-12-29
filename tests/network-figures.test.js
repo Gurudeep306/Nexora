@@ -34,6 +34,9 @@ test('every figure and every scene is sound for everything it offers', async () 
   }
 });
 
+// The words of a failure are made only when one happens: these checks run for every shape in every frame.
+const ok = (fine, say) => { if (!fine) assert.fail(say()); };
+
 test('nothing leaves the stage, no two things share an id, and every move is smooth', async () => {
   const [S, V, P, L, B] = await Promise.all(['network/spec.ts', 'compiler/view.ts', 'network/picture.ts', 'network/panels/index.ts', 'network/between.ts'].map(load));
   for (const [name, spec] of files()) {
@@ -47,27 +50,27 @@ test('nothing leaves the stage, no two things share an id, and every move is smo
         const lay = L.layoutNet(run.panels, w);
         const at = (i) => `${name} ${JSON.stringify(input)} at ${w} px, step ${i + 1}`;
         lay.steps.forEach((items, i) => {
-          assert.equal(new Set(items.map((x) => x.id)).size, items.length, `${at(i)}: an id is used twice: ${items.map((x) => x.id).find((x, k, a) => a.indexOf(x) !== k)}`);
-          assert.ok(items.length <= 320, `${at(i)}: ${items.length} shapes`);
+          ok(new Set(items.map((x) => x.id)).size === items.length, () => `${at(i)}: an id is used twice: ${items.map((x) => x.id).find((x, k, a) => a.indexOf(x) !== k)}`);
+          ok(items.length <= 320, () => `${at(i)}: ${items.length} shapes`);
           for (const it of items) {
             const b = box(it);
-            assert.ok(!b || (b.every(Number.isFinite) && b[0] >= -3 && b[1] >= -3 && b[2] <= w * 1.09 + 3 && b[3] <= lay.h + 4), `${at(i)}: ${it.id} is off the stage: ${b}`);
+            ok(!b || (b.every(Number.isFinite) && b[0] >= -3 && b[1] >= -3 && b[2] <= w * 1.09 + 3 && b[3] <= lay.h + 4), () => `${at(i)}: ${it.id} is off the stage: ${b}`);
           }
           if (!i) return;
           const move = B.change(lay.steps[i - 1], items);
-          assert.ok(move.ms <= 2200, `${at(i)}: takes ${move.ms} ms`);
+          ok(move.ms <= 2200, () => `${at(i)}: takes ${move.ms} ms`);
           // Starts at the old picture, ends at the new one.
           const [first, last] = [move.at(0), move.at(move.ms)];
           const [was, will] = [B.still(lay.steps[i - 1]), B.still(items)];
-          for (const [id, p] of will) for (const k of ['x', 'y', 'w', 'h', 'o']) if (p[k] !== undefined) assert.ok(Math.abs(last.get(id)[k] - p[k]) < 0.2, `${at(i)}: ${id} ends at the wrong ${k}`);
-          for (const [id, p] of was) if (first.get(id)?.o === 1) assert.ok(Math.hypot(first.get(id).x - p.x, first.get(id).y - p.y) < 0.2, `${at(i)}: ${id} jumps when the step begins`);
+          for (const [id, p] of will) for (const k of ['x', 'y', 'w', 'h', 'o']) if (p[k] !== undefined) ok(Math.abs(last.get(id)[k] - p[k]) < 0.2, () => `${at(i)}: ${id} ends at the wrong ${k}`);
+          for (const [id, p] of was) if (first.get(id)?.o === 1) ok(Math.hypot(first.get(id).x - p.x, first.get(id).y - p.y) < 0.2, () => `${at(i)}: ${id} jumps when the step begins`);
           // One frame of a 60 Hz screen never carries a visible thing further than this.
           let old = first;
           for (let ms = 16; ms <= move.ms; ms += 16) {
             const now = move.at(ms);
             for (const [id, p] of now) {
               const q = old.get(id);
-              if (p.o > 0.3 && q.o > 0.3) assert.ok(Math.hypot(p.x - q.x, p.y - q.y) < 40, `${at(i)}: ${id} jumps ${Math.round(Math.hypot(p.x - q.x, p.y - q.y))} px at ${ms} ms`);
+              if (p.o > 0.3 && q.o > 0.3) ok(Math.hypot(p.x - q.x, p.y - q.y) < 40, () => `${at(i)}: ${id} jumps ${Math.round(Math.hypot(p.x - q.x, p.y - q.y))} px at ${ms} ms`);
             }
             old = now;
           }

@@ -32,6 +32,7 @@ import { bookLine, chapterFacts, lessonFacts, lessonState, nextLesson, tabFrom, 
 import { SubjectHero, SubjectRail } from './SubjectHero'
 import { PlanTab } from './PlanTab'
 import { BoardTab } from './BoardTab'
+import { BeyondGallery } from './BeyondGallery'
 import { CourseFigure } from './CourseFigure'
 import './subject.css'
 
@@ -241,6 +242,7 @@ function SubjectBook({ subject, data }: { subject: string; data: SubjectData }) 
             {rail && <div className="sj-rail-inline">{rail}</div>}
             {book.chapters.length > 0 && <CourseFigure subject={subject} chapters={book.chapters} />}
             <LessonsTab subject={subject} chapters={book.chapters} loading={book.loading} error={book.error} retry={book.retry} />
+            <BeyondGallery subject={subject} chapters={book.chapters} />
           </>
         ) : tab === 'map' ? (
           <div className="sj-map">

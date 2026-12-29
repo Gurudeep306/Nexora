@@ -1,0 +1,10 @@
+{
+  "kind": "computer",
+  "view": "chipmaking/tested",
+  "title": "Why each piece is tested first",
+  "wide": true,
+  "hint": "Put more chips into the package.",
+  "data": {
+    "share": 0.9
+  }
+}

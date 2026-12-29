@@ -1,0 +1,17 @@
+{
+  "kind": "sql",
+  "view": "windows/slide",
+  "title": "Each row and the average of its part",
+  "hint": "No row looks into the other department.",
+  "data": {
+    "db": "company",
+    "windows": [
+      "average"
+    ],
+    "key": "name",
+    "lit": [
+      "PARTITION BY dept_id"
+    ],
+    "sql": "SELECT name, dept_id, salary,\n  round(avg(salary)\n    OVER (PARTITION BY dept_id)) AS average\nFROM emp\nWHERE dept_id IN (20, 30)"
+  }
+}

@@ -6,7 +6,7 @@ import { useEffect, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Icon, type IconName } from '@/components/icon/Icon'
 import { cn } from '@/lib/utils'
-import { NOTES_ROUTES, subjectStyle } from './api'
+import { lessonHref, subjectStyle } from './api'
 import { progressOf } from './progress'
 import { loadNotesFont, type NotesFontId } from './prefs'
 import type { ChapterSummary, LessonProgress, NotesColor } from './types'
@@ -102,7 +102,7 @@ export function LessonTree({
   return (
     <ol className="notes-tree-list">
       {chapters.map((ch) => {
-        const done = ch.lessons.filter((l) => progressOf(progress, subject, l.id).completed).length
+        const done = ch.lessons.filter((l) => progressOf(progress, l.subject ?? subject, l.id).completed).length
         return (
           <li key={ch.id}>
             <p className="notes-tree-chapter">
@@ -116,12 +116,12 @@ export function LessonTree({
                 return (
                   <li key={l.id}>
                     <Link
-                      to={NOTES_ROUTES.lesson(subject, l.id)}
+                      to={lessonHref(subject, l)}
                       aria-current={on ? 'page' : undefined}
                       onClick={onNavigate}
                       className={cn('notes-tree-link', on && 'is-current')}
                     >
-                      <LessonStatus p={progressOf(progress, subject, l.id)} />
+                      <LessonStatus p={progressOf(progress, l.subject ?? subject, l.id)} />
                       <span className="min-w-0 flex-1">{l.title}</span>
                     </Link>
                   </li>

@@ -1,0 +1,37 @@
+{
+  "kind": "sql",
+  "view": "nested/each",
+  "title": "Which suppliers appear twice?",
+  "hint": "S2 supplies two items. Are both in Nagpur?",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE supply (supplier text, item text, PRIMARY KEY (supplier, item));\nCREATE TABLE stock (item text, warehouse text, PRIMARY KEY (item, warehouse));\nINSERT INTO supply VALUES ('S1', 'i1'), ('S1', 'i2'), ('S2', 'i1'), ('S2', 'i3'), ('S3', 'i3');\nINSERT INTO stock VALUES ('i1', 'Nagpur'), ('i2', 'Nagpur'), ('i3', 'Pune');",
+    "asks": {
+      "outer": "SELECT DISTINCT supplier FROM supply ORDER BY 1",
+      "inner": "SELECT p.supplier, p.item, s.warehouse FROM supply p JOIN stock s ON s.item = p.item ORDER BY 1, 2",
+      "pairs": "SELECT p.supplier, p.supplier || '/' || p.item FROM supply p JOIN stock s ON s.item = p.item WHERE s.warehouse = 'Nagpur' ORDER BY 1, 2",
+      "answer": "SELECT x.supplier, (SELECT count(*) FROM supply p JOIN stock s ON s.item = p.item WHERE p.supplier = x.supplier AND s.warehouse = 'Nagpur'), (SELECT count(*) FROM supply p JOIN stock s ON s.item = p.item WHERE p.supplier = x.supplier AND s.warehouse = 'Nagpur') > 1 FROM (SELECT DISTINCT supplier FROM supply) x ORDER BY 1"
+    },
+    "keys": {
+      "inner": [
+        "supplier",
+        "item"
+      ]
+    },
+    "names": [
+      "supplier x",
+      "supply with stock"
+    ],
+    "query": "SELECT DISTINCT x.supplier\nFROM supply x\nWHERE NOT UNIQUE (\n  SELECT p.supplier\n  FROM supply p JOIN stock s ON s.item = p.item\n  WHERE p.supplier = x.supplier\n    AND s.warehouse = 'Nagpur')",
+    "borrow": "x.supplier",
+    "lend": [
+      "supplier",
+      "supplier"
+    ],
+    "back": "rows",
+    "say": "{n} for {supplier}: one for each of its items that stands in Nagpur.",
+    "none": "{supplier} has no item in Nagpur. An empty answer has no repeat.",
+    "start": "It needs one supplier. Then it prints the name of this supplier once for each item in Nagpur.",
+    "end": "NOT UNIQUE keeps S1 alone. S2 has two items, but only one of them in Nagpur."
+  }
+}

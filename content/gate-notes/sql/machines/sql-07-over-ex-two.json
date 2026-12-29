@@ -1,0 +1,19 @@
+{
+  "kind": "sql",
+  "view": "windows/slide",
+  "title": "Two windows in one query",
+  "hint": "Choose the window under the picture.",
+  "data": {
+    "db": "company",
+    "windows": [
+      "of_dept",
+      "of_boss"
+    ],
+    "key": "name",
+    "choose": [
+      "By department",
+      "By manager"
+    ],
+    "sql": "SELECT name, dept_id, manager_id AS boss,\n  count(*) OVER (PARTITION BY dept_id)\n    AS of_dept,\n  count(*) OVER (PARTITION BY manager_id)\n    AS of_boss\nFROM emp\nWHERE emp_id BETWEEN 2 AND 7"
+  }
+}

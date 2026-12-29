@@ -1025,7 +1025,7 @@
           "reason": "Overwriting the PC with the ISR address before saving it destroys the return address."
         }
       ],
-      "shortcut": "\"Finish – Save – Jump\": the current instruction must end first, and you can only save the PC before you overwrite it.",
+      "shortcut": "Finish, save, jump. The new address would overwrite the old PC, so (i) comes before (ii): (A).\n\n- **Works when:** the processor has no pipeline, so exactly one instruction is running.\n- **Fails when:** there is a pipeline. Then it must first be decided which of several instructions are finished.",
       "pitfalls": [
         "Thinking an asynchronous interrupt stops the CPU immediately — it is recognised only at an instruction boundary.",
         "Swapping (i) and (ii): once the PC is loaded with the ISR address, the return address is gone."
@@ -3231,7 +3231,7 @@
           "reason": "The word \"only\" is false: (A) and (C) are also possible. This trap catches readers who assume the usual MIPS-style datapath where only the second operand can be an immediate."
         }
       ],
-      "shortcut": "Two independent 2-way choices ⇒ all four pairs {reg, imm} × {reg, imm} are possible; any option with \"only\" is therefore false.",
+      "shortcut": "Write the sources of each ALU input and take every pair. Two registers, one of each and two immediates are all possible, so “only” in D is false.\n\n- **Works when:** each multiplexer is switched on its own.\n- **Fails when:** both hang on one wire, or one input has no multiplexer.",
       "pitfalls": [
         "Assuming, from the MIPS datapath, that only the second ALU input can take an immediate — this figure has an immediate input on both multiplexers.",
         "Rejecting (C) because adding two constants is \"useless\" — the question asks what the hardware can do, not what a compiler would emit."
@@ -4269,7 +4269,7 @@
           "reason": "$2^{14} = 16 \\times 2^{10}$: a 16-bit tag (the whole block number), which is the fully associative case, or a confusion with the 16 KB data size."
         }
       ],
-      "shortcut": "Direct-mapped tag bits $= \\log_2(\\text{memory}/\\text{cache}) = \\log_2(2^{20}/2^{14}) = 6$; lines $= 2^{14}/2^4 = 2^{10}$ ⇒ $6 \\times 2^{10}$.",
+      "shortcut": "One tag: memory ÷ cache $= 2^{20}/2^{14}$, so 6 bits. Number of tags: one for each line, $2^{14}/2^4 = 2^{10}$. Together $6 \\times 2^{10}$: A.\n\n- **Works when:** direct mapping, and only the tags are counted.\n- **Fails when:** valid or dirty bits are stored too. Add them to the 6 before multiplying.",
       "pitfalls": [
         "Counting cache lines as $2^{14}$ (bytes) instead of $2^{14}/16 = 2^{10}$ blocks.",
         "Using the fully associative tag (16 bits) for a direct-mapped cache."
@@ -4406,7 +4406,7 @@
           "reason": "24 leaves only 8 bits, which cannot hold a 6-bit opcode and a 6-bit register number."
         }
       ],
-      "shortcut": "$32 - \\lceil \\log_2 50 \\rceil - \\log_2 64 = 32 - 6 - 6 = 20$.",
+      "shortcut": "50 → 64 → 6 bits for the opcode, 64 registers → 6 bits. The instruction names **one** register, so $32 - 6 - 6 = 20$: option **B**.\n\n- **Works when:** the named register is both source and destination, as in the comment.\n- **Fails when:** the format has a second register field. Then 14 bits would be left.",
       "pitfalls": [
         "Taking $\\lfloor \\log_2 50 \\rfloor = 5$ opcode bits (only 32 opcodes).",
         "Reserving two or three register fields as in a generic three-address format; this instruction uses only R1."
@@ -6031,7 +6031,7 @@
         "number": 11.85,
         "matchesKey": true
       },
-      "shortcut": "Extra time per level: L2 adds $20-10 = 10$ ns, memory adds $200-20 = 180$ ns. AMAT $= 10 + 0.05(10) + 0.0075(180) = 10 + 0.5 + 1.35 = 11.85$ ns.",
+      "shortcut": "“Including the miss penalty” means whole times. L2 is 10 ns more than L1, memory 180 more than L2: $10 + 0.05 \\times 10 + 0.0075 \\times 180 = 11.85$ ns.\n\n- **Works when:** the times in the figure already contain the way there.\n- **Fails when:** they are times of one level alone. Then it is $10 + 0.05 \\times (20 + 0.15 \\times 200) = 12.5$.",
       "pitfalls": [
         "Treating 20 ns and 200 ns as the access time of that level alone and adding them on top: $10 + 0.05(20 + 0.15\\times 200) = 12.5$ ns, which double-counts the L1/L2 lookups.",
         "Using $0.15$ (instead of $0.05\\times 0.15 = 0.0075$) as the probability of going to main memory — the L2 hit rate is a *local* rate among L1 misses.",
@@ -6460,7 +6460,7 @@
         "number": 26,
         "matchesKey": true
       },
-      "shortcut": "Mark → cid 102 → team MI (tid 10) → players 1, 3 → ages 31, 26 → minimum 26.",
+      "shortcut": "Three small lists, from the inside out: Mark is coach 102; coach 102 has team 10; team 10 has players 1 and 3. Their ages are 31 and 26, so the minimum is **26**.\n\n- **Works when:** the inner query uses only its own tables. Then one list serves for all players.\n- **Fails when:** you take the minimum of the whole table. The youngest of all is 24, but plays for another team.",
       "pitfalls": [
         "Answering 24 — the minimum age of all players (Atharva, in team PK coached by Trevor).",
         "Matching Mark to team DC because Mark's cid (102) appears in row 1 of coach and DC appears second in team — always join on cid, not on row position.",

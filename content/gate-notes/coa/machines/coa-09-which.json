@@ -1,0 +1,21 @@
+{
+ "kind": "computer",
+ "view": "cache/wrap",
+ "title": "A block has one set and two lines",
+ "hint": "Choose a block; the picture shows its rivals.",
+ "wide": true,
+ "data": {
+  "tries": [
+   "11",
+   "4",
+   "14"
+  ],
+  "sets": 4,
+  "setsOf": [
+   2,
+   4,
+   8
+  ],
+  "ways": 2
+ }
+}

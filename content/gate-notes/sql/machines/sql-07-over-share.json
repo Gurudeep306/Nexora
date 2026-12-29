@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Each salary as a share of all",
+  "hint": "The total is the same in every row, and it is worked out once.",
+  "data": {
+    "db": "company",
+    "sql": "SELECT name, salary,\n  sum(salary) OVER () AS total,\n  round(100.0 * salary\n    / sum(salary) OVER (), 1) AS percent\nFROM emp\nWHERE dept_id = 20"
+  }
+}

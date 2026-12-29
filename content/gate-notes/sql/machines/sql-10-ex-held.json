@@ -1,0 +1,41 @@
+{
+ "kind": "sql",
+ "view": "sessions/run",
+ "title": "How long does a lock last?",
+ "data": {
+  "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer); INSERT INTO account VALUES (1, 'Asha', 500), (2, 'Ravi', 300);",
+  "who": [
+   "Asha",
+   "Ravi"
+  ],
+  "watch": "SELECT * FROM account ORDER BY id",
+  "start": "Asha's UPDATE was finished long ago. Her transaction was not.",
+  "locks": true,
+  "steps": [
+   {
+    "by": 0,
+    "sql": "BEGIN; UPDATE account SET balance = 400 WHERE id = 1",
+    "title": "Asha changes row 1",
+    "why": "This takes a thousandth of a second."
+   },
+   {
+    "by": 0,
+    "sql": "SELECT sum(balance) FROM account",
+    "title": "Asha does other things",
+    "why": "The lock stays, although the UPDATE is over."
+   },
+   {
+    "by": 1,
+    "sql": "UPDATE account SET balance = 0 WHERE id = 1",
+    "title": "Ravi wants the row",
+    "why": "He waits for the end of the transaction, not for the end of the UPDATE."
+   },
+   {
+    "by": 0,
+    "sql": "ROLLBACK",
+    "title": "Asha gives up",
+    "why": "A ROLLBACK also ends the transaction, so the lock is gone and Ravi goes on."
+   }
+  ]
+ }
+}

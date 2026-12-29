@@ -1,0 +1,26 @@
+{
+  "kind": "sql",
+  "view": "nested/sets",
+  "title": "Two lists, three questions",
+  "hint": "Choose another word between the two lists.",
+  "data": {
+    "db": "railway",
+    "asks": {
+      "a": "SELECT p.pid, p.name\nFROM booking b\nJOIN passenger p ON p.pid = b.pid\nWHERE b.train_no = 29101 ORDER BY 1",
+      "b": "SELECT p.pid, p.name\nFROM booking b\nJOIN passenger p ON p.pid = b.pid\nWHERE b.train_no = 29205 ORDER BY 1",
+      "UNION": "(SELECT p.pid, p.name\nFROM booking b\nJOIN passenger p ON p.pid = b.pid\nWHERE b.train_no = 29101) UNION (SELECT p.pid, p.name\nFROM booking b\nJOIN passenger p ON p.pid = b.pid\nWHERE b.train_no = 29205) ORDER BY 1",
+      "INTERSECT": "(SELECT p.pid, p.name\nFROM booking b\nJOIN passenger p ON p.pid = b.pid\nWHERE b.train_no = 29101) INTERSECT (SELECT p.pid, p.name\nFROM booking b\nJOIN passenger p ON p.pid = b.pid\nWHERE b.train_no = 29205) ORDER BY 1",
+      "EXCEPT": "(SELECT p.pid, p.name\nFROM booking b\nJOIN passenger p ON p.pid = b.pid\nWHERE b.train_no = 29101) EXCEPT (SELECT p.pid, p.name\nFROM booking b\nJOIN passenger p ON p.pid = b.pid\nWHERE b.train_no = 29205) ORDER BY 1"
+    },
+    "names": [
+      "train_29101",
+      "train_29205"
+    ],
+    "op": "UNION",
+    "end": {
+      "UNION": "Everybody who stands on at least one list, once: 4 + 3 lines, less 2 who stand on both.",
+      "INTERSECT": "Asha and Divya have booked both trains.",
+      "EXCEPT": "On the first list and not on the second. Meera, number 3, is on the second list only and plays no part."
+    }
+  }
+}

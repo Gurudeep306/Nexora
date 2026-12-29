@@ -1,0 +1,22 @@
+{
+  "kind": "sql",
+  "view": "nested/division",
+  "title": "Every train from Bhopal",
+  "hint": "No train starts in Bhopal. Who passes?",
+  "data": {
+    "db": "railway",
+    "asks": {
+      "need": "SELECT t.train_no FROM train t WHERE t.from_code = 'BPL' ORDER BY 1",
+      "who": "SELECT pid, name FROM passenger ORDER BY pid LIMIT 3",
+      "have": "SELECT DISTINCT pid, train_no FROM booking ORDER BY 1, 2",
+      "answer": "SELECT p.pid, p.name\nFROM passenger p\nWHERE p.pid <= 3 AND NOT EXISTS (\n  SELECT * FROM train t\n  WHERE t.from_code = 'BPL'\n    AND NOT EXISTS (\n      SELECT * FROM booking b\n      WHERE b.pid = p.pid\n        AND b.train_no = t.train_no)) ORDER BY 1"
+    },
+    "names": [
+      "needed",
+      "passenger"
+    ],
+    "called": "name",
+    "start": "No train starts in Bhopal. The list has no line at all.",
+    "end": "Everybody passes, also somebody who has booked nothing. “Every” over an empty list is true."
+  }
+}

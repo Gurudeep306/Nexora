@@ -1,0 +1,5 @@
+{ "kind": "system", "view": "sched/levels", "title": "Three queues that find out who is long", "wide": true, "hint": "Everybody starts at the top. Whoever uses up a turn moves down.",
+  "data": { "quanta": [2, 4], "programs": [
+    { "name": "One long, three short", "lines": ["A 0 9", "B 1 3", "C 4 2", "D 7 1"] },
+    { "name": "All arrive together", "lines": ["A 0 8", "B 0 5", "C 0 2"] },
+    { "name": "Short ones keep coming", "lines": ["A 0 10", "B 2 2", "C 4 2", "D 6 2", "E 8 2"] } ] } }

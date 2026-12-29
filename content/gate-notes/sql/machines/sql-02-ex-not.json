@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "NOT does not bring the row back",
+  "hint": "Look for Imran (4).",
+  "data": {
+    "db": "railway",
+    "names": [
+      "With <>",
+      "With NOT"
+    ],
+    "asks": {
+      "a": "SELECT pid, name\nFROM passenger\nWHERE phone <> '90000 11003'\nORDER BY pid",
+      "b": "SELECT pid, name\nFROM passenger\nWHERE NOT (phone = '90000 11003')\nORDER BY pid"
+    },
+    "lit": [
+      [
+        "phone <> '90000 11003'"
+      ],
+      [
+        "NOT (phone = '90000 11003')"
+      ]
+    ],
+    "say": [
+      "Imran is missing: for this row the answer is unknown.",
+      "The test in brackets is unknown for Imran. NOT unknown is unknown again.",
+      "NOT turns true into false and false into true. Unknown stays where it is."
+    ]
+  }
+}

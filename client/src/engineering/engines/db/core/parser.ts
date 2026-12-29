@@ -54,6 +54,8 @@ export interface Select {
   orderBy: OrderItem[]
   limit: Expr | null
   offset: Expr | null
+  /** FOR UPDATE: lock the rows given back; what to do with one that is locked already (only outside subqueries, on one table) */
+  lock?: 'wait' | 'nowait' | 'skip locked'
 }
 
 export interface ColumnDef {
@@ -174,7 +176,7 @@ export function tokenize(sql: string): Tok[] {
 /** words that cannot be a column alias without AS, or a table alias (PostgreSQL's reserved keywords used here) */
 const RESERVED = new Set([
   'all', 'and', 'any', 'as', 'asc', 'between', 'by', 'case', 'cast', 'create', 'cross', 'delete', 'desc', 'distinct', 'drop', 'else', 'end',
-  'except', 'exists', 'false', 'from', 'full', 'group', 'having', 'in', 'index', 'inner', 'insert', 'intersect', 'into', 'is', 'join', 'left',
+  'except', 'exists', 'false', 'for', 'from', 'full', 'group', 'having', 'in', 'index', 'inner', 'insert', 'intersect', 'into', 'is', 'join', 'left',
   'like', 'ilike', 'limit', 'not', 'null', 'offset', 'on', 'or', 'order', 'outer', 'primary', 'references', 'returning', 'right', 'select',
   'set', 'table', 'then', 'true', 'union', 'unique', 'update', 'using', 'values', 'when', 'where', 'with',
 ])
@@ -563,7 +565,14 @@ export function parse(sql: string): Statement[] {
   }
 
   function statement(): Statement {
-    if (isWord('select')) return select()
+    if (isWord('select')) {
+      const s = select()
+      if (!word('for')) return s
+      needWord('update')
+      if (word('nowait')) return { ...s, lock: 'nowait' }
+      if (word('skip')) return (needWord('locked'), { ...s, lock: 'skip locked' })
+      return { ...s, lock: 'wait' }
+    }
     if (word('explain')) {
       const analyze = word('analyze')
       return { k: 'explain', stmt: statement(), analyze }

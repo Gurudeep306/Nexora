@@ -18,7 +18,7 @@ are in [`docs/ui/sql-figures.md`](../../ui/sql-figures.md).
 | 1 | First queries | `01-first-queries` | A | 3 | 9 | 2 | 0 |
 | 2 | Choosing rows | `02-choosing-rows` | A | 4 | 13 | 2 | 1 |
 | 3 | Working with values | `03-working-with-values` | A | 4 | 12 | 0 | 0 |
-| 4 | Joining tables | `04-joining-tables` | B | 5 | 16 | 13 | 1 |
+| 4 | Joining tables | `04-joining-tables` | B | 5 | 17 | 13 | 1 |
 | 5 | Groups and totals | `05-groups-and-totals` | C | 6 | 18 | 10 | 3 |
 | 6 | Queries inside queries | `06-queries-inside-queries` | D | 6 | 21 | 24 | 6 |
 | 7 | Window functions | `07-window-functions` | E | 4 | 12 | 0 | 0 |
@@ -30,7 +30,7 @@ are in [`docs/ui/sql-figures.md`](../../ui/sql-figures.md).
 | 13 | Interview patterns | `13-interview-patterns` | H | 6 | 20 | 0 | 0 |
 | 14 | Other databases, JSON and arrays | `14-other-databases` | H | 3 | 6 | 0 | 0 |
 | 15 | Mastery | `15-mastery` | Base | 3 | 3 | 0 | 0 |
-| | **Total** | | | **60** | **176** | **53** | **11** |
+| | **Total** | | | **60** | **177** | **53** | **11** |
 
 ## Chapter 1: First queries
 
@@ -96,7 +96,7 @@ are in [`docs/ui/sql-figures.md`](../../ui/sql-figures.md).
 | Upper and lower case, and % itself | ILIKE, lower(), ESCAPE on the same names | — |
 | Regular expressions | ~ and !~ on phone numbers and codes: anchors, classes, counts | — |
 
-### sql-02-03-null-logic · NULL and three-valued logic
+### sql-02-03-null-logic · NULL, three answers and duplicates
 
 - Goal: Work out any condition that meets a NULL.
 - Traps: NULL = NULL is not true; NOT unknown is unknown; WHERE keeps only true.
@@ -108,6 +108,7 @@ are in [`docs/ui/sql-figures.md`](../../ui/sql-figures.md).
 | AND, OR, NOT with unknown | The three-valued tables built from "could it still change?" | — |
 | IS NULL, IS DISTINCT FROM | The row that = NULL never finds, found | — |
 | Rows lost by accident | dept <> 'CS' loses the student without a department; the lost row is shown | — |
+| Duplicates, and NULL among them | count(*), count(x), count(DISTINCT x) and DISTINCT on one column with gaps and repeats | — |
 
 ### sql-02-04-sort-and-limit · ORDER BY, LIMIT and ties
 
@@ -225,14 +226,15 @@ are in [`docs/ui/sql-figures.md`](../../ui/sql-figures.md).
 ### sql-04-05-other-joins · Natural, USING, and joins without equality
 
 - Goal: Read any join form and know its columns and its rows.
-- Traps: NATURAL joins on every common name; non-equal joins make many rows.
+- Traps: NATURAL joins on every common name; BETWEEN takes both ends; begin is compared with end, never with begin.
 - PYQs: 2
 
 | Category | The animation | PYQs |
 |---|---|---|
 | NATURAL JOIN and USING | Common columns melt into one; a second common name joins by surprise | `cse-2011-cs-46` |
-| Ranges: a mark and its grade | Each mark falls into one band | — |
-| Everything up to this row | Each date is joined to all earlier ones | `cse-2000-b-22-a` |
+| Between two values | The hours before departure fall into one band of the refund rule; BETWEEN leaves a gap | — |
+| Everything up to this row | Each payment is joined to all earlier ones, then each group is added up | `cse-2000-b-22-a` |
+| Do two periods overlap? | A new booking slides over a platform's day; each must begin before the other ends | — |
 
 ## Chapter 5: Groups and totals
 

@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "A calculation with NULL",
+  "hint": "One missing piece, and the whole text is missing.",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT pnr, 'Seat ' || seat_no AS label\nFROM booking\nWHERE train_no = 29205"
+  }
+}

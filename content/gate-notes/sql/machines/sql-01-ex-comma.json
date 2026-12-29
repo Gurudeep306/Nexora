@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "One comma less",
+  "hint": "Count the columns of the two answers.",
+  "data": {
+    "db": "college",
+    "names": [
+      "With the comma",
+      "Without it"
+    ],
+    "asks": {
+      "a": "SELECT name, salary\nFROM teacher",
+      "b": "SELECT name salary\nFROM teacher"
+    },
+    "lit": [
+      [
+        "name, salary"
+      ],
+      [
+        "name salary"
+      ]
+    ],
+    "say": [
+      "Two columns are asked for, and two come.",
+      "AS may be left out. So this reads: the column name, to be called salary.",
+      "No error, and a heading that lies. The names of people stand under “salary”."
+    ]
+  }
+}

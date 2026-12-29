@@ -27,12 +27,13 @@ const off = (it, w, h) => {
 };
 
 test('every figure of the built lessons is sound, on the stage, and moves smoothly', async () => {
-  const [S, N, L, B, P] = await Promise.all(['motion/sql/spec.ts', 'motion/network/spec.ts', 'motion/network/panels/index.ts', 'motion/network/between.ts', 'motion/network/picture.ts'].map(load));
+  const [S, N, L, B, P, V] = await Promise.all(['motion/sql/spec.ts', 'motion/network/spec.ts', 'motion/network/panels/index.ts', 'motion/network/between.ts', 'motion/network/picture.ts', 'motion/compiler/view.ts'].map(load));
   const all = built();
   assert.ok(all.size >= 12, `${all.size} figures`);
   for (const [name, spec] of all) {
     assert.deepEqual(S.sqlFigureProblems(spec), [], name);
-    const run = S.viewOf(spec.view).make(spec.data, {});
+    const view = S.viewOf(spec.view);
+    const run = view.make(spec.data, V.firstInput(view.controls?.(spec.data) ?? []));
     if (!P.isNet(run)) continue;
     for (const w of [spec.wide ? N.PHONE_WIDE : N.PHONE, 640, 860]) {
       const lay = L.layoutNet(run.panels, w);

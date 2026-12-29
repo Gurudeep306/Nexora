@@ -1,0 +1,31 @@
+{
+ "kind": "sql",
+ "view": "compare/two",
+ "title": "The newest day beside the wrong price",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE price (id integer PRIMARY KEY, product text, day date, amount integer); INSERT INTO price VALUES (1, 'Lamp', '2026-01-01', 750), (2, 'Pen', '2026-01-01', 20), (3, 'Mug', '2026-03-01', 250), (4, 'Lamp', '2026-03-05', 700), (5, 'Pen', '2026-03-10', 25);",
+  "names": [
+   "Two maxima",
+   "The latest row"
+  ],
+  "asks": {
+   "a": "SELECT product, max(day) AS day,\n  max(amount) AS amount\nFROM price\nGROUP BY product\nORDER BY product",
+   "b": "SELECT DISTINCT ON (product)\n  product, day, amount\nFROM price\nORDER BY product, day DESC"
+  },
+  "lit": [
+   [
+    "max(day)",
+    "max(amount)"
+   ],
+   [
+    "DISTINCT ON (product)"
+   ]
+  ],
+  "say": [
+   "Each max looks for its own largest value. For the lamp they come from two different rows.",
+   "The whole row is taken, so day and amount belong together.",
+   "Only the lamp shows the mistake, because only its price fell. Test data with rising prices would hide it."
+  ]
+ }
+}

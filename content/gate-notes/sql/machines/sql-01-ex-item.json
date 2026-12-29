@@ -1,0 +1,67 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "Orders, and lines of an order",
+  "hint": "Order 1 stands in item twice, once for each product.",
+  "data": {
+    "db": "shop",
+    "keys": {
+      "item": [
+        "order_id",
+        "product_id"
+      ]
+    },
+    "asks": {
+      "orders": "SELECT order_id, ordered FROM orders WHERE order_id <= 3 ORDER BY order_id",
+      "item": "SELECT order_id, product_id, qty FROM item WHERE order_id <= 3 ORDER BY order_id, product_id"
+    },
+    "steps": [
+      {
+        "title": "Two tables about buying",
+        "text": "orders has 3 rows here, item has 4. Which of them counts orders?",
+        "show": [
+          "orders",
+          "item"
+        ]
+      },
+      {
+        "title": "Follow order 1",
+        "text": "It has two rows in item: 10 of product 1, and 5 of product 2.",
+        "show": [
+          {
+            "of": "orders",
+            "lit": {
+              "1": "now"
+            }
+          },
+          {
+            "of": "item",
+            "lit": {
+              "1/1": "now",
+              "1/2": "now"
+            }
+          }
+        ],
+        "links": [
+          [
+            "orders:1",
+            "item:1/1"
+          ],
+          [
+            "orders:1",
+            "item:1/2"
+          ]
+        ]
+      },
+      {
+        "title": "So say what a row is",
+        "text": "In orders: one order. In item: one product in one order. To count orders, count the rows of orders.",
+        "show": [
+          "orders",
+          "item"
+        ],
+        "result": "3 orders, 4 lines"
+      }
+    ]
+  }
+}

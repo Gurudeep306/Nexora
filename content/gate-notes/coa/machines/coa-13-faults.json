@@ -1,0 +1,8 @@
+{
+  "kind": "computer",
+  "view": "evolution/faults",
+  "title": "A machine of many parts",
+  "wide": true,
+  "hint": "Choose how many parts there are, and how long one of them lasts.",
+  "data": {}
+}

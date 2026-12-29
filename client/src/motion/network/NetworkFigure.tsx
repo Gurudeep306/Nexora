@@ -24,7 +24,7 @@ export function NetworkFigure({ spec }: { spec: NetworkSpec }) {
 }
 
 type Load = (view: string) => Promise<{ views: Views }>
-/** The same shell for another course (../database/DatabaseFigure.tsx): only where the views come from differs. */
+/** The same shell for another course (../computer/ComputerFigure.tsx): only where the views come from differs. */
 export function PanelFigure({ spec, load }: { spec: NetworkSpec; load: Load }) {
   return isScene(spec) ? <Scene spec={spec} load={load} /> : <One spec={spec} load={load} />
 }

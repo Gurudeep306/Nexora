@@ -1,0 +1,5 @@
+{
+  "title": "Queries inside queries",
+  "summary": "Let one query use the answer of another: as a value, a list, a test for each row, a set, or a named step.",
+  "flow": true
+}

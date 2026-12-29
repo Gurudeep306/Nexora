@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "cache/target",
+ "title": "Which hit rate is enough?",
+ "hint": "Pull the point along the line.",
+ "wide": true,
+ "data": {
+  "t0": 5,
+  "h0": 0.9,
+  "t1": 8,
+  "penalty": 100
+ }
+}

@@ -1,0 +1,99 @@
+{
+  "kind": "sql",
+  "view": "joins/path",
+  "title": "From the question to the path",
+  "hint": "Choose another question. The tables stay where they are, the path changes.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "places": {
+      "passenger": [
+        0,
+        0
+      ],
+      "booking": [
+        1,
+        0
+      ],
+      "run": [
+        2,
+        0
+      ],
+      "payment": [
+        0,
+        1
+      ],
+      "station": [
+        1,
+        1
+      ],
+      "train": [
+        2,
+        1
+      ]
+    },
+    "asks": {
+      "keys": "SELECT r.relname, a.attname, f.relname, b.attname\nFROM pg_constraint c\nJOIN pg_class r ON r.oid = c.conrelid\nJOIN pg_class f ON f.oid = c.confrelid\nJOIN pg_attribute a ON a.attrelid = r.oid AND a.attnum = c.conkey[1]\nJOIN pg_attribute b ON b.attrelid = f.oid AND b.attnum = c.confkey[1]\nWHERE c.contype = 'f'\nORDER BY 1, 2",
+      "a": "SELECT p.name, r.seats_left\nFROM passenger p\nJOIN booking b ON b.pid = p.pid\nJOIN run r ON r.train_no = b.train_no AND r.day = b.day\nJOIN train t ON t.train_no = r.train_no\nWHERE t.name = 'Western Night'",
+      "b": "SELECT DISTINCT s.city\nFROM passenger p\nJOIN booking b ON b.pid = p.pid\nJOIN run r ON r.train_no = b.train_no AND r.day = b.day\nJOIN train t ON t.train_no = r.train_no\nJOIN station s ON s.code = t.from_code\nWHERE p.name = 'Meera Nair'",
+      "c": "SELECT p.name, m.amount\nFROM passenger p\nJOIN booking b ON b.pid = p.pid\nJOIN payment m ON m.pnr = b.pnr\nWHERE m.method = 'Cash'",
+      "d": "SELECT t.name, s.city\nFROM train t\nJOIN station s ON s.code = t.to_code"
+    },
+    "questions": [
+      {
+        "name": "Who is on the Western Night?",
+        "of": "a",
+        "path": [
+          "passenger",
+          "booking",
+          "run",
+          "train"
+        ],
+        "say": [
+          "The passenger's name is in passenger, the train's name in train. Two tables lie between them.",
+          "Four tables, three joins. The run is one train on one day, so its join compares two columns."
+        ]
+      },
+      {
+        "name": "Where does Meera get on?",
+        "of": "b",
+        "path": [
+          "passenger",
+          "booking",
+          "run",
+          "train",
+          "station"
+        ],
+        "say": [
+          "The name is in passenger, the city of departure in station. passenger has a city too, but that is where Meera lives.",
+          "Two arrows lead from train to station. The one from from_code is meant here."
+        ]
+      },
+      {
+        "name": "Who paid in cash?",
+        "of": "c",
+        "path": [
+          "passenger",
+          "booking",
+          "payment"
+        ],
+        "say": [
+          "The name is in passenger, the method in payment. Each payment belongs to a booking, and each booking to a passenger.",
+          "Three tables, two joins. The train is not asked for, so it stays out."
+        ]
+      },
+      {
+        "name": "Where does each train end?",
+        "of": "d",
+        "path": [
+          "train",
+          "station"
+        ],
+        "say": [
+          "The name of the train is in train, the city in station. An arrow joins them directly.",
+          "One arrow, one join. to_code is the right one of the two."
+        ]
+      }
+    ]
+  }
+}

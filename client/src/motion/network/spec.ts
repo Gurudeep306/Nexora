@@ -44,10 +44,10 @@ export const STEPS = 14
 const SCALE = 1.09
 export const ACT_NAME = 28
 
-export function runProblems(l: Lesson, phone: number): string[] {
+export function runProblems(l: Lesson, phone: number, most = STEPS): string[] {
   if (!isNet(l)) return lessonProblems(l)
   const out = [...lessonProblems(l, false), ...panelProblems(l.panels)]
-  if (l.frames.length > STEPS) out.push(`${l.frames.length} steps; at most ${STEPS}. A longer story is a scene of several acts`)
+  if (l.frames.length > most) out.push(`${l.frames.length} steps; at most ${most}. A longer story is a scene of several acts`)
   if (out.length) return out
   for (const w of [phone, 640]) {
     const lay = layoutNet(l.panels, w)
@@ -59,8 +59,8 @@ export function runProblems(l: Lesson, phone: number): string[] {
 
 export const networkProblems = (v: unknown): string[] => figureFileProblems(v, MODULES)
 
-/** The check of a figure file, for the views of one course. */
-export function figureFileProblems(v: unknown, modules: Record<string, Views>): string[] {
+/** The check of a figure file, for the views of one course; `most` steps in a run. */
+export function figureFileProblems(v: unknown, modules: Record<string, Views>, most = STEPS): string[] {
   const s = v as NetworkSpec
   const out: string[] = []
   const known = isScene(s) ? ['kind', 'title', 'hint', 'acts'] : ['kind', 'view', 'title', 'hint', 'rest', 'wide', 'data']
@@ -76,7 +76,7 @@ export function figureFileProblems(v: unknown, modules: Record<string, Views>): 
   if (f.wide !== undefined && typeof f.wide !== 'boolean') out.push('wide is true, or left out')
   const view = viewIn(modules, f.view)
   if (!view) return [...out, `view "${f.view}" does not exist; there are ${Object.entries(modules).flatMap(([file, x]) => Object.keys(x).map((n) => `${file}/${n}`)).join(', ') || 'none yet'}`]
-  return [...out, ...viewProblems(view, f.data ?? {}, (l) => runProblems(l, f.wide ? PHONE_WIDE : PHONE))].slice(0, 12)
+  return [...out, ...viewProblems(view, f.data ?? {}, (l) => runProblems(l, f.wide ? PHONE_WIDE : PHONE, most))].slice(0, 12)
 }
 
 /** Puts the figures of a big scene into it. `find` gives a figure of the same subject by its file name. */

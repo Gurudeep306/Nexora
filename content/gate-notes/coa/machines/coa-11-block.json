@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "arbiter/block",
+ "title": "One address, many words",
+ "hint": "Take 1 word, then 32.",
+ "wide": true,
+ "data": {
+  "words": 4,
+  "wait": 3,
+  "bytes": 4,
+  "mhz": 100
+ }
+}

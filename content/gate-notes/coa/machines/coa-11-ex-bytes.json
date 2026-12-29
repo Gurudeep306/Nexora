@@ -1,0 +1,33 @@
+{
+ "kind": "computer",
+ "view": "io/saved",
+ "title": "Words, but addresses of bytes",
+ "data": {
+  "start": 3000,
+  "bytes": 2,
+  "lines": [
+   {
+    "text": "LI R1, 9",
+    "words": 2
+   },
+   {
+    "text": "ADD R2, R2, R1",
+    "words": 1
+   },
+   {
+    "text": "INC R1",
+    "words": 1
+   },
+   {
+    "text": "JUMP on",
+    "words": 2
+   },
+   {
+    "text": "HALT",
+    "words": 1
+   }
+  ],
+  "during": 3,
+  "unit": "byte"
+ }
+}

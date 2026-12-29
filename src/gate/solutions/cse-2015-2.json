@@ -2255,6 +2255,7 @@
         "number": 14,
         "matchesKey": true
       },
+      "shortcut": "“Takes 50 ns on a cache miss” is the whole time, so 45 ns more than a hit: $5 + 0.2 \\times 45 = 14$ ns.\n\n- **Works when:** the time of the whole access is given.\n- **Fails when:** 50 ns were the penalty. Then it would be $5 + 0.2 \\times 50 = 15$.",
       "pitfalls": [
         "Adding the hit time to the miss time ($0.2 \\times 55$) gives 15 — the question already states the total time of a missing read."
       ],
@@ -3670,7 +3671,8 @@
       "pitfalls": [
         "The PC value 5FA0 is a distractor — it changes what is stored, not where SP ends."
       ],
-      "verification": "Two registers × 2 bytes = 4 bytes; $016E_{16} + 4 = 0172_{16}$."
+      "verification": "Two registers × 2 bytes = 4 bytes; $016E_{16} + 4 = 0172_{16}$.",
+      "shortcut": "PC and PSW are pushed, 2 bytes each, and the stack grows upward: $016E + 4 = 0172$, option **D**.\n\n- **Works when:** SP points to the top element, so it moves by exactly what is pushed.\n- **Fails when:** the stack grows downward. Then 016A, option A."
     },
     "cse-2015-2-cs-43": {
       "approach": "Recall the definitions: inspection is a formal review that checks the code against a checklist (including coding standards) before testing; a walkthrough is an informal peer review led by the author.",
@@ -3898,7 +3900,8 @@
         "Letting DIV's PO overlap MUL's PO (assumes multiple execution units).",
         "Waiting for WB before reading the operand — forwarding avoids that."
       ],
-      "verification": "Last instruction finishes at cycle $10\\ (\\text{DIV PO ends}) + 1\\ (\\text{ADD PO}) + 1\\ (\\text{SUB PO}) + 1\\ (\\text{SUB WB}) = 13$."
+      "verification": "Last instruction finishes at cycle $10\\ (\\text{DIV PO ends}) + 1\\ (\\text{ADD PO}) + 1\\ (\\text{SUB PO}) + 1\\ (\\text{SUB WB}) = 13$.",
+      "shortcut": "PO: $3 + 5 + 1 + 1 = 10$, other stages 3. **13**.\n\n- **Works when:** the value arrives just in time for the start of PO.\n- **Fails when:** the reader must already have the value **during** OF in an earlier cycle. Then each dependence costs one more."
     },
     "cse-2015-2-cs-45": {
       "approach": "After partitioning, the pivot is at index `left_end` with rank `left_end+1`. If $k$ is smaller, search the left part `a[0..left_end-1]`; otherwise search the right part, which starts at `a+left_end+1`, has `n-left_end-1` elements, and $k$ drops by `left_end+1`.",
@@ -4181,7 +4184,8 @@
       "pitfalls": [
         "Using the full rotation (4 ms) as the rotational delay."
       ],
-      "verification": "The four components sum to 6.11 ms, inside the accepted range 6.1–6.2."
+      "verification": "The four components sum to 6.11 ms, inside the accepted range 6.1–6.2.",
+      "shortcut": "15,000 RPM: wait 2 ms, seek 4 ms. Transfer and controller are 11 times $0.01024$ ms, about 0.11. Together 6.11 ms.\n\n- **Works when:** the controller is given as a multiple of the transfer.\n- **Fails when:** the seek is twice a whole turn. Here it is twice the **wait**."
     },
     "cse-2015-2-cs-50": {
       "approach": "An edge on a cycle has an alternative path between its endpoints, so removing it cannot disconnect the graph — a bridge is never on a cycle.",

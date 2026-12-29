@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "cache/distance",
+ "title": "Repeats count once",
+ "data": {
+  "tries": [
+   "9, 4, 4, 5, 4, 9"
+  ],
+  "ways": 3
+ }
+}

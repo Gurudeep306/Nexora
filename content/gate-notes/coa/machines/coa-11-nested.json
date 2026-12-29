@@ -1,0 +1,30 @@
+{
+ "kind": "computer",
+ "view": "io/nested",
+ "title": "Who may break into whose handler?",
+ "hint": "Let the urgent request wait.",
+ "wide": true,
+ "data": {
+  "requests": [
+   {
+    "id": "Disk",
+    "at": 8,
+    "needs": 4,
+    "level": 1
+   },
+   {
+    "id": "Printer",
+    "at": 5,
+    "needs": 8,
+    "level": 2
+   },
+   {
+    "id": "Keyboard",
+    "at": 10,
+    "needs": 3,
+    "level": 3
+   }
+  ],
+  "until": 25
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "kind": "sql",
+ "view": "sessions/run",
+ "title": "Look and hold on",
+ "data": {
+  "setup": "CREATE TABLE seat (id integer PRIMARY KEY, taken_by text); INSERT INTO seat VALUES (7, NULL), (8, NULL);",
+  "who": [
+   "Asha",
+   "Ravi"
+  ],
+  "watch": "SELECT * FROM seat ORDER BY id",
+  "start": "Both programs now read with FOR UPDATE. Follow the lock on seat 7.",
+  "locks": true,
+  "steps": [
+   {
+    "by": 0,
+    "sql": "BEGIN; SELECT taken_by FROM seat WHERE id = 7 FOR UPDATE",
+    "title": "Asha looks and locks",
+    "why": "Free, and now nobody else can take it."
+   },
+   {
+    "by": 1,
+    "sql": "BEGIN; SELECT taken_by FROM seat WHERE id = 7 FOR UPDATE",
+    "title": "Ravi looks, and waits",
+    "why": "His SELECT wants the same lock."
+   },
+   {
+    "by": 0,
+    "sql": "UPDATE seat SET taken_by = 'Zoya' WHERE id = 7; COMMIT",
+    "title": "Asha sells and commits",
+    "why": "Only now does Ravi's SELECT answer. It answers with the new row: Zoya."
+   },
+   {
+    "by": 1,
+    "sql": "ROLLBACK",
+    "title": "Ravi offers another seat",
+    "why": "His program saw a name, so it does not sell. One seat, one customer."
+   }
+  ]
+ }
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Two columns that can be NULL",
+  "hint": "Ravi takes Algorithms, but the marks are not known yet.",
+  "data": {
+    "db": "college",
+    "names": [
+      "key IS NULL",
+      "marks IS NULL"
+    ],
+    "asks": {
+      "a": "SELECT s.roll, s.name\nFROM student s\nLEFT JOIN enrolled e ON e.roll = s.roll\nWHERE e.course_id IS NULL",
+      "b": "SELECT s.roll, s.name\nFROM student s\nLEFT JOIN enrolled e ON e.roll = s.roll\nWHERE e.marks IS NULL"
+    },
+    "lit": [
+      [
+        "e.course_id IS NULL"
+      ],
+      [
+        "e.marks IS NULL"
+      ]
+    ],
+    "say": [
+      "course_id belongs to the key of enrolled. It is NULL only if there was no partner.",
+      "marks can be NULL in a real row too. Such a row now slips in.",
+      "Roll 2 is enrolled. Only the marks are missing, and that is enough to land in the second answer."
+    ]
+  }
+}

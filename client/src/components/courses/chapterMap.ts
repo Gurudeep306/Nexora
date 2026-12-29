@@ -57,6 +57,7 @@ const SIZES = [
   { title: 12, meta: 11, compact: false },
   { title: 13, meta: 11, compact: true },
   { title: 12, meta: 11, compact: true },
+  { title: 11.5, meta: 11, compact: true },
 ]
 const MAX_W = 260
 const MAX_H = 124

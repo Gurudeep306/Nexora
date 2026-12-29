@@ -1,0 +1,10 @@
+{
+ "kind": "system",
+ "view": "sync/diners",
+ "title": "Five philosophers, five forks",
+ "wide": true,
+ "hint": "Tap a plate to move that philosopher, and try to get everybody stuck. Then change the rule and try again.",
+ "data": {
+  "seats": 5
+ }
+}

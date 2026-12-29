@@ -1,11 +1,11 @@
 {
   "kind": "sql",
   "view": "lens/steps",
-  "title": "Every student with every teacher of the department",
-  "hint": "CS alone makes 9 of the 13 lines.",
+  "title": "Each booking beside the fares of its train",
+  "hint": "Train 29417 has two classes, so its two bookings come twice.",
   "data": {
-    "db": "college",
-    "rows": 13,
-    "sql": "SELECT s.name, t.name AS guide\nFROM student s\nJOIN teacher t ON t.dept_id = s.dept_id"
+    "db": "railway",
+    "rows": 15,
+    "sql": "SELECT b.pnr, f.class, f.amount\nFROM booking b\nJOIN fare f ON f.train_no = b.train_no"
   }
 }

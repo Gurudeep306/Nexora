@@ -1,0 +1,15 @@
+{
+  "kind": "computer",
+  "view": "chipmaking/chain",
+  "title": "A thousand steps, no slip",
+  "wide": true,
+  "hint": "Make each step better.",
+  "data": {
+    "steps": [
+      1,
+      10,
+      100,
+      1000
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+ "kind": "computer",
+ "view": "io/bus",
+ "title": "One word at a time",
+ "wide": true,
+ "data": {
+  "mode": "steal"
+ }
+}

@@ -684,6 +684,7 @@
           "reason": "The subquery has one value (the max); > it returns nothing."
         }
       ],
+      "shortcut": "The maximum is **at least as large as every** value: `>= ALL`, option **A**. The row meets itself on the list, so the `=` is needed.\n\n- **Works when:** you test each option on 100, 200, 200. A gives both 200, B gives all, C and D give none.\n- **Fails when:** a capacity is `NULL`. Then `>= ALL` is unknown for every row, and nothing is printed.",
       "pitfalls": [
         "Using > instead of >=: a row is never strictly greater than itself."
       ],
@@ -1504,6 +1505,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Offset 4 bits, line 12 bits, tag 4 bits: whole hex digits. Cut `E201F` as `E | 201 | F`: tag E, line 201. Answer A. The second address only shows that the next byte starts a new block.\n\n- **Works when:** all fields are multiples of 4 bits long.\n- **Fails when:** a cut falls inside a digit. Then write the address in binary first.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -3971,7 +3973,8 @@
           "reason": "S3 is false: an anti-dependence does not always stall."
         }
       ],
-      "verification": "Rechecked all later writes for registers read by $I_2$ (R1, R3): only $I_4$ writes R3."
+      "verification": "Rechecked all later writes for registers read by $I_2$ (R1, R3): only $I_4$ writes R3.",
+      "shortcut": "Anti-dependence is WAR. I2 reads R3, I4 writes R3: S2 is true. I2 and I5 both write R7: WAW, so S1 is false. “Always stalls” is false. Option (B).\n\n- **Works when:** you look only at the registers named in the statement.\n- **Fails when:** the machine lets instructions overtake. Then WAR needs care, but still not always a stall."
     },
     "cse-2015-3-cs-48": {
       "approach": "Evaluate the mixed int/double expression carefully, then trace the switch with fall-through for each $i$.",
@@ -4213,7 +4216,8 @@
           ]
         ],
         "mono": true
-      }
+      },
+      "shortcut": "Distances inside the rows: $5 - 1 = 4$ and $4 - 2 = 2$. Test constant gaps: 1 meets 2, 2 is forbidden, 3 gives 3, 6, 9: allowed. MAL = 3.\n\n- **Works when:** no mix of 1 and larger gaps is better. Here after 1 the next free gap is 5, which also averages 3.\n- **Fails when:** another table has a changing rhythm with a smaller average. So test 1 followed by the next allowed gap."
     },
     "cse-2015-3-cs-52": {
       "approach": "Each policy breaks one Coffman condition: I breaks hold-and-wait; II, III and IV impose a total order on requests, which breaks circular wait.",

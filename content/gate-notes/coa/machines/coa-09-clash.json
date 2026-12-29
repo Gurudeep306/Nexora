@@ -1,0 +1,22 @@
+{
+ "kind": "computer",
+ "view": "cache/run",
+ "title": "Two blocks, one place",
+ "hint": "Give each set two lines. What happens to the misses?",
+ "wide": true,
+ "data": {
+  "tries": [
+   "0, 4, 0, 4, 0, 4",
+   "0, 4, 8, 0, 4, 8",
+   "1, 5, 2, 1, 5, 2"
+  ],
+  "lines": 4,
+  "ways": 1,
+  "waysOf": [
+   1,
+   2,
+   4
+  ],
+  "memory": 12
+ }
+}

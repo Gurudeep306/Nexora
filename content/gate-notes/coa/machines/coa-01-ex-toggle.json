@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "logic/edges",
+ "title": "Q goes back to D, turned round",
+ "hint": "Count how often the clock rises, and how often Q does.",
+ "data": {
+  "show": [
+   "flip"
+  ],
+  "toggle": 4
+ }
+}

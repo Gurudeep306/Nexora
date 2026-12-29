@@ -125,7 +125,8 @@
       "pitfalls": [
         "Swapping the two: high-order interleaving does not spread consecutive words across modules."
       ],
-      "verification": "4 modules, 16 words: low-order puts word 5 in module $5 \\bmod 4 = 1$ and word 6 in module 2; high-order puts words 4–7 all in module 1. ✓"
+      "verification": "4 modules, 16 words: low-order puts word 5 in module $5 \\bmod 4 = 1$ and word 6 in module 2; high-order puts words 4–7 all in module 1. ✓",
+      "shortcut": "Write 0, 1, 2, 3 in binary. The last bits change every time: a new module each time, **low-order**. The first bits stay: **high-order**.\n\n- **Works when:** the question speaks of consecutive words.\n- **Fails when:** it speaks of every $k$-th word. Then the greatest common divisor decides."
     },
     "cse-1991-a-1-iii": {
       "approach": "Concept tested: counting 1s in binary. Evaluate the expression **exactly as printed**, then split the total into powers of two (or read it as hex).",
@@ -2719,7 +2720,8 @@
         "value": "T0: MAR ← PC; T1: MBR ← M[MAR], PC ← PC + 1; T2: IR ← MBR; T3: MAR ← IR[7..0] (+ X if indexed) — effective address formed in the fetch cycle",
         "matchesKey": true
       },
-      "verification": "Each state uses each bus/register at most once; the memory read in $T_1$ follows the MAR load in $T_0$."
+      "verification": "Each state uses each bus/register at most once; the memory read in $T_1$ follows the MAR load in $T_0$.",
+      "shortcut": "Write MAR, then MDR, then IR. Whatever needs neither MAR nor MDR shares a line with the reading: `PC ← PC + 1`. The address part exists only after IR is filled, so it comes last.\n\n- **Works when:** memory is reached through one address and one data register.\n- **Fails when:** the instruction is longer than a word. Then the address part needs a second trip."
     },
     "cse-1991-b-7-b": {
       "approach": "A hardwired controller = sequence counter + decoder producing timing signals $T_0..T_3$, the IR mode bit, and AND–OR gates that generate each control signal; the data path has PC, MAR, MBR, IR, X and an adder for the effective address.",
@@ -2746,7 +2748,8 @@
         "value": "One-hot state assignment with combinational control signal equations per clock step",
         "matchesKey": true
       },
-      "verification": "Each $T_i$ asserts exactly the micro-operations of the corresponding register-transfer step from part (a)."
+      "verification": "Each $T_i$ asserts exactly the micro-operations of the corresponding register-transfer step from part (a).",
+      "shortcut": "One flip-flop for each line of the transfer sequence. The output of number $k$ switches on all signals of line $k$ and feeds number $k + 1$.\n\n- **Works when:** there are few steps in a fixed order.\n- **Fails when:** the fewest flip-flops are asked for. Then take a counter and a decoder."
     },
     "cse-1991-b-8-a": {
       "approach": "Count T-states machine cycle by machine cycle, adding one wait state to every cycle that touches ROM (0000–07FF) and none for RAM (1000–17FF), then multiply by the clock period (crystal/2).",
@@ -3069,6 +3072,7 @@
           "body": "PART also has a city, but the question does not ask about it. DISTINCT prints each result once."
         }
       ],
+      "shortcut": "`SPPR` is the table in between: begin there and add one bridge for each fact, `SCODE` to the supplier's city and `PRCODE` to the project's city. `PART` is a decoy.\n\n- **Works when:** each city of the question belongs to its own table.\n- **Fails when:** both cities come from one table, such as two suppliers. Then that table is needed twice, under two names.",
       "answer": {
         "value": "(i) `SELECT DISTINCT X.PCODE FROM SPPR X, SUPPLIER S, PROJECTS P WHERE X.SCODE = S.SCODE AND X.PRCODE = P.PRCODE AND S.CITY = 'DELHI' AND P.CITY = 'DELHI'`; (ii) `SELECT DISTINCT S.CITY, X.PCODE, P.CITY FROM SPPR X, SUPPLIER S, PROJECTS P WHERE X.SCODE = S.SCODE AND X.PRCODE = P.PRCODE AND S.CITY <> P.CITY`",
         "matchesKey": true

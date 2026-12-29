@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "alu/ahead",
+ "title": "1111 + 0001",
+ "wide": true,
+ "data": {
+  "a": 15,
+  "b": 1
+ }
+}

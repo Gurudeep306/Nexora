@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "cache/array",
+ "title": "Six blocks, four lines, twice",
+ "hint": "Only the lines that were used twice miss again.",
+ "data": {
+  "rows": 1,
+  "cols": 24,
+  "per": 4,
+  "lines": 4,
+  "passes": 2
+ }
+}

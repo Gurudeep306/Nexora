@@ -1,0 +1,30 @@
+{
+ "kind": "computer",
+ "view": "modes/bits",
+ "title": "Count for A = 45",
+ "data": {
+  "programs": [
+   {
+    "name": "Shift right",
+    "lines": [
+     "L: CMP A, #0",
+     "JZ END",
+     "MOV B, A",
+     "AND B, #1",
+     "ADD C, B",
+     "SHR A",
+     "JMP L",
+     "END: HALT"
+    ]
+   }
+  ],
+  "regs": {
+   "A": 45,
+   "B": 0,
+   "C": 0
+  },
+  "bits": 8,
+  "show": "A",
+  "count": "C"
+ }
+}

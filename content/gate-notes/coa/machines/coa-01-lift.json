@@ -1,0 +1,136 @@
+{
+ "kind": "computer",
+ "view": "logic/circuit",
+ "title": "When may the lift start?",
+ "wide": true,
+ "rest": "last",
+ "hint": "Tap the door and the button. In how many of the four cases does the motor run?",
+ "data": {
+  "wide": {
+   "cols": 32,
+   "rows": 14,
+   "parts": [
+    {
+     "id": "D",
+     "shape": "switch",
+     "at": [
+      10,
+      1,
+      2.8,
+      2.8
+     ],
+     "name": "door shut"
+    },
+    {
+     "id": "K",
+     "shape": "switch",
+     "at": [
+      10,
+      9,
+      2.8,
+      2.8
+     ],
+     "name": "button"
+    },
+    {
+     "id": "G",
+     "shape": "and",
+     "at": [
+      17,
+      4,
+      5,
+      5
+     ],
+     "name": "both?"
+    },
+    {
+     "id": "M",
+     "shape": "lamp",
+     "at": [
+      24.4,
+      5.1,
+      2.8,
+      2.8
+     ],
+     "name": "motor"
+    }
+   ],
+   "wires": [
+    {
+     "id": "w1",
+     "pts": [
+      [
+       12.8,
+       2.4
+      ],
+      [
+       15,
+       2.4
+      ],
+      [
+       15,
+       5.4
+      ],
+      [
+       17,
+       5.4
+      ]
+     ]
+    },
+    {
+     "id": "w2",
+     "pts": [
+      [
+       12.8,
+       10.4
+      ],
+      [
+       15,
+       10.4
+      ],
+      [
+       15,
+       7.4
+      ],
+      [
+       17,
+       7.4
+      ]
+     ]
+    },
+    {
+     "id": "w3",
+     "pts": [
+      [
+       22,
+       6.5
+      ],
+      [
+       24.4,
+       6.5
+      ]
+     ]
+    }
+   ]
+  },
+  "nets": {
+   "w1": "D",
+   "w2": "K",
+   "w3": "G"
+  },
+  "in": {
+   "G": [
+    "D",
+    "K"
+   ],
+   "M": [
+    "G"
+   ]
+  },
+  "start": {
+   "D": "1",
+   "K": "0"
+  },
+  "answer": "door {D}, button {K}: motor {M}"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "kind": "computer",
+ "view": "disk/last",
+ "title": "The end of a file",
+ "hint": "Make the file longer.",
+ "data": {
+  "surfaces": 8,
+  "sectors": 64,
+  "bytes": 512,
+  "at": [
+   100,
+   2,
+   10
+  ],
+  "kb": 600,
+  "step": 50
+ }
+}

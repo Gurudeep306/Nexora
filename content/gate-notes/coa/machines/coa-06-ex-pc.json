@@ -1,0 +1,37 @@
+{
+ "kind": "computer",
+ "view": "control/pairs",
+ "title": "Three sources at the left",
+ "wide": true,
+ "data": {
+  "a": [
+   {
+    "name": "PC",
+    "value": 100
+   },
+   {
+    "name": "RA",
+    "value": 8
+   },
+   {
+    "name": "0",
+    "value": 0
+   }
+  ],
+  "b": [
+   {
+    "name": "RB",
+    "value": 3
+   },
+   {
+    "name": "Imm",
+    "value": 20
+   }
+  ],
+  "out": "RZ",
+  "start": [
+   0,
+   1
+  ]
+ }
+}

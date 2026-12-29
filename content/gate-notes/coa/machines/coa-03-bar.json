@@ -1,0 +1,17 @@
+{
+ "kind": "computer",
+ "view": "speed/bar",
+ "title": "Three numbers make the time",
+ "wide": true,
+ "hint": "Double the clock. Then double the cycles too. What happens?",
+ "data": {
+  "n": 4,
+  "cpi": 3,
+  "ghz": 1,
+  "most": {
+   "n": 5,
+   "cpi": 4,
+   "ghz": 4
+  }
+ }
+}

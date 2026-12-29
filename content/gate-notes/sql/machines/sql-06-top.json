@@ -1,0 +1,48 @@
+{
+  "kind": "sql",
+  "view": "nested/each",
+  "title": "For each fare: how many are higher?",
+  "hint": "The two fares of 1180 get the same number.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "asks": {
+      "outer": "SELECT train_no, class, amount FROM fare ORDER BY amount DESC, train_no",
+      "inner": "SELECT train_no, class, amount FROM fare ORDER BY amount DESC, train_no",
+      "pairs": "SELECT f.train_no || '/' || f.class, x.train_no || '/' || x.class FROM fare f JOIN fare x ON x.amount > f.amount ORDER BY 1, 2",
+      "answer": "SELECT f.train_no || '/' || f.class, (SELECT count(*) FROM fare x WHERE x.amount > f.amount), (SELECT count(*) FROM fare x WHERE x.amount > f.amount) < 3 FROM fare f ORDER BY 1"
+    },
+    "keys": {
+      "outer": [
+        "train_no",
+        "class"
+      ],
+      "inner": [
+        "train_no",
+        "class"
+      ]
+    },
+    "names": [
+      "fare f",
+      "fare x"
+    ],
+    "query": "SELECT f.train_no, f.class, f.amount\nFROM fare f\nWHERE (SELECT count(*) FROM fare x\n       WHERE x.amount > f.amount) < 3",
+    "borrow": "f.amount",
+    "lend": [
+      "amount",
+      "amount"
+    ],
+    "back": "higher",
+    "just": [
+      "29417/2A",
+      "29417/3A",
+      "29205/3A",
+      "29206/3A",
+      "29101/CC"
+    ],
+    "say": "{n} of x with an amount above {amount}. The count comes back, and the outer WHERE asks: is it less than 3?",
+    "none": "No row of x costs more than {amount}. The count is {back}: this is the dearest fare.",
+    "start": "f and x are the same table under two names. x needs the amount of one row of f.",
+    "end": "Fewer than 3 are higher: the first three places. Four rows, because two fares share the third place."
+  }
+}

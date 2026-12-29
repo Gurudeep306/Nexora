@@ -1,0 +1,5 @@
+{
+  "title": "Data path and control",
+  "summary": "How numbers travel between the parts of a processor, and who switches the ways on: gates, or a small program of its own.",
+  "flow": true
+}

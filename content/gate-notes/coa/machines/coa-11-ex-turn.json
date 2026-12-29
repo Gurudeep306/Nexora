@@ -1,0 +1,22 @@
+{
+ "kind": "computer",
+ "view": "arbiter/own",
+ "title": "In turn",
+ "wide": true,
+ "data": {
+  "masters": [
+   "Processor",
+   "Disk",
+   "Network",
+   "Graphics"
+  ],
+  "ask": [
+   "Processor",
+   "Disk",
+   "Network",
+   "Graphics"
+  ],
+  "last": "Network",
+  "order": "turn"
+ }
+}

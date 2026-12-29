@@ -1,0 +1,29 @@
+{
+ "kind": "sql",
+ "view": "compare/two",
+ "title": "One row for each mug, or for each customer?",
+ "data": {
+  "db": "shop",
+  "names": [
+   "A join",
+   "EXISTS"
+  ],
+  "asks": {
+   "a": "SELECT c.name\nFROM customer c\nJOIN orders o USING (customer_id)\nJOIN item i USING (order_id)\nWHERE i.product_id = 4\nORDER BY c.name",
+   "b": "SELECT c.name\nFROM customer c\nWHERE EXISTS (\n  SELECT 1 FROM orders o\n  JOIN item i USING (order_id)\n  WHERE o.customer_id = c.customer_id\n    AND i.product_id = 4)\nORDER BY c.name"
+  },
+  "lit": [
+   [
+    "JOIN orders o USING (customer_id)\nJOIN item i USING (order_id)"
+   ],
+   [
+    "WHERE EXISTS ("
+   ]
+  ],
+  "say": [
+   "After the joins one row is one line of an order. Bina ordered mugs twice, so she comes twice.",
+   "The query never leaves the table customer. For each customer it asks only whether there is such an order.",
+   "The extra row is Bina again. DISTINCT would hide it, but it would also merge two customers with the same name."
+  ]
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "kind": "computer",
+ "view": "modes/layout",
+ "title": "An interrupt in the middle",
+ "data": {
+  "code": [
+   {
+    "t": "LOAD",
+    "words": 2
+   },
+   {
+    "t": "CALL",
+    "words": 2
+   },
+   {
+    "t": "ADD",
+    "words": 1
+   },
+   {
+    "t": "HALT",
+    "words": 1
+   }
+  ],
+  "start": 200,
+  "bytes": 2,
+  "by": "byte",
+  "ask": 1
+ }
+}

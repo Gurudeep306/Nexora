@@ -2840,7 +2840,7 @@
           "reason": "Registers are programmer-visible state; instructions encode register numbers, so their count is fixed by the ISA (e.g. 32 integer registers in MIPS/RISC-V)."
         }
       ],
-      "shortcut": "Ask: \"would a compiled program have to change if this changed?\" Only the register count passes.",
+      "shortcut": "Run the same bits on a twin machine for each option. Another cache size, another clock, another number of cache levels: same result, other time. Fewer registers: the program names one that is missing. So only **D**.\n\n- **Works when:** the program computes and does not measure time.\n- **Fails when:** the program reads a clock or asks for the cache size.",
       "pitfalls": [
         "Thinking cache parameters are architectural because they affect performance — performance is not part of the ISA contract."
       ],
@@ -3848,7 +3848,7 @@
           "reason": "6 KB $= 4096 \\times (8 + 4)$ bits counts the tag storage too, which the question excludes; and 128 KB would need a 17-bit address."
         }
       ],
-      "shortcut": "Memory $= 2^{\\text{tag}+\\text{index}+\\text{offset}}$, cache $= 2^{\\text{index}+\\text{offset}}$: $2^{16}$ and $2^{12}$ bytes.",
+      "shortcut": "A block is one byte, so there is no offset. The address has $4 + 12 = 16$ bits: 64 KB of memory. The 12 bits name $2^{12}$ blocks of one byte: 4 KB. Answer A.\n\n- **Works when:** tag and index are given and the block is known.\n- **Fails when:** a block has $2^b$ bytes. Then add $b$ to both powers.",
       "pitfalls": [
         "Adding tag bits into the cache size (4096 × (8 + 4) bits = 6 KB, option D's trap).",
         "Assuming some offset bits even though the block is 1 byte."
@@ -5601,7 +5601,7 @@
           "reason": "The natural join is on rollno (the only common column), and the WHERE keeps course 1470 enrolments."
         }
       ],
-      "shortcut": "EXISTS ≡ COUNT(*) > 0 for a correlated subquery; spot the non-SQL keyword (SIZEOF) and check the natural join's common columns.",
+      "shortcut": "`EXISTS (…)` and `0 < COUNT(*)` ask the same: is there a row? So A and C are right. The natural join has one common column, `rollno`: D is right. `SIZEOF` is not SQL: **A, C, D**.\n\n- **Works when:** (rollno, courseno) is a key of Enrolled, so the join repeats no name.\n- **Fails when:** a student is enrolled twice in 1470. Then D prints the name twice.",
       "pitfalls": [
         "Thinking a NATURAL JOIN also matches on other columns — here rollno is the only shared name (Courses is not in the join).",
         "Accepting SIZEOF because it \"looks right\" — it is not part of SQL.",
@@ -5642,7 +5642,7 @@
         "number": 4,
         "matchesKey": true
       },
-      "shortcut": "$\\text{AMAT} = 1 + 0.1\\,(10 + 0.2 \\times 100) = 4$ — write the penalties nested, innermost first.",
+      "shortcut": "Inside first: $10 + 0.2 \\times 100 = 30$. Then $1 + 0.1 \\times 30 = 4.0$ ns.\n\n- **Works when:** penalties are given, so each time comes on top.\n- **Fails when:** the numbers are whole times of an access. Then weigh them by their shares.",
       "pitfalls": [
         "Using the global L2 miss rate as $0.2$ without multiplying by the L1 miss rate $0.1$ (the memory penalty applies to only $0.1 \\times 0.2 = 2\\%$ of accesses).",
         "Weighting the L1 time by the hit rate only ($0.9 \\times 1$): the L1 lookup is paid on every access in the hierarchical model."
@@ -5701,7 +5701,7 @@
         "number": 261.04,
         "matchesKey": true
       },
-      "shortcut": "$(k + n - 1)(\\max + \\text{latch}) = 1004 \\times 260 = 261.04\\ \\mu$s.",
+      "shortcut": "$(1000 + 4) \\times (250 + 10) = 1004 \\times 260 = 261040$ ns = 261.04 µs. That 250 stands there twice changes nothing.\n\n- **Works when:** no stalls.\n- **Fails when:** the answer is wanted in ns. Watch the unit in the last line.",
       "pitfalls": [
         "Summing the stage delays ($1000$ ns) as the cycle time — that is the non-pipelined time per instruction.",
         "Forgetting the latch: $1004 \\times 250 = 251$ µs.",
@@ -6516,7 +6516,7 @@
         "number": 3,
         "matchesKey": true
       },
-      "shortcut": "Average CPI $= 21/6.4 = 3.28125$; $t_{clk} = 6.3 / (6.4 \\times 10^8 \\times 3.28125) = 3$ ns.",
+      "shortcut": "Total cycles in units of $10^8$: $4.5 + 6 + 6.6 + 3.9 = 21$. Then $6.3 \\div 2.1 = 3$, and $10^{-9}$ s is a nanosecond: 3.0 ns.\n\n- **Works when:** counts and CPI are given for every kind. The total of $6.4 \\times 10^8$ is not even needed.\n- **Fails when:** percentages are given in place of counts. Then multiply them by the total first.",
       "pitfalls": [
         "Using the plain mean of the CPIs $(2+5+4+3)/4 = 3.5$ instead of the count-weighted CPI (gives 2.8 ns).",
         "Dropping the $10^8$ when converting to nanoseconds."

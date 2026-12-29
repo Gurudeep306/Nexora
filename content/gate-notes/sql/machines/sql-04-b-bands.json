@@ -1,0 +1,18 @@
+{
+  "kind": "sql",
+  "view": "joins/bands",
+  "title": "From the hours to the refund",
+  "hint": "Choose the hours, and one of the two conditions. Try 23.5 and 24.",
+  "wide": true,
+  "data": {
+    "setup": "CREATE TABLE refund (from_h integer, to_h integer, percent text);\nINSERT INTO refund VALUES (0, 11, '0%'), (12, 23, '50%'), (24, 47, '75%'), (48, 72, '100%');",
+    "asks": {
+      "bands": "SELECT from_h, to_h, percent FROM refund ORDER BY from_h"
+    },
+    "max": 72,
+    "value": 23.5,
+    "step": 0.5,
+    "what": "Hours before",
+    "table": "refund"
+  }
+}

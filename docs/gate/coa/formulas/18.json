@@ -1,0 +1,22 @@
+[
+ {
+  "id": "frame-time",
+  "name": "How long one picture stays",
+  "tex": "t = \\frac{1000}{f}\\ \\text{ms}",
+  "when": "A screen of f Hz; on average a letter waits for half a picture and needs two more",
+  "wrong": "Counting only the picture that shows the letter and not the one that draws it",
+  "lesson": "key-to-pixel",
+  "derive": "fig-tick",
+  "example": "ex-way"
+ },
+ {
+  "id": "battery-hours",
+  "name": "Hours from a battery",
+  "tex": "t = \\frac{E}{P}",
+  "when": "E in watt-hours, P in watts on average",
+  "wrong": "Taking the highest power instead of the average",
+  "lesson": "phone-to-supercomputer",
+  "derive": "fig-drain",
+  "example": "ex-battery"
+ }
+]

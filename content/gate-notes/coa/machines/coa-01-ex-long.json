@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "logic/ripple",
+ "title": "A carry that runs all the way",
+ "hint": "Change one bit so that the carry stops half way.",
+ "data": {
+  "a": "111",
+  "b": "001"
+ }
+}

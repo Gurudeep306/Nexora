@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "logic/paper",
+ "title": "As you learned it at school",
+ "wide": true,
+ "hint": "Watch the small digit that moves to the next column. You can type your own numbers.",
+ "data": {
+  "base": 10,
+  "tries": [
+   "47 + 38",
+   "256 + 128",
+   "999 + 1"
+  ]
+ }
+}

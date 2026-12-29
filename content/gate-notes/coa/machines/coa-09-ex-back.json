@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "cache/array",
+ "title": "From the end to the start",
+ "data": {
+  "rows": 1,
+  "cols": 16,
+  "per": 4,
+  "lines": 4,
+  "back": true
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "pipeline/time",
+ "title": "Fifty instructions",
+ "data": {
+  "tries": [
+   "2 1 2 1.5"
+  ],
+  "latch": 0,
+  "n": 50
+ }
+}

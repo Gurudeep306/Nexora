@@ -1,0 +1,10 @@
+{
+ "kind": "sql",
+ "view": "lens/steps",
+ "title": "How many different values are above?",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE e (name text, salary integer); INSERT INTO e VALUES ('Mina', 90), ('Neel', 90), ('Omar', 70), ('Priya', 50);",
+  "sql": "SELECT name FROM e\nWHERE 2 > (\n  SELECT count(DISTINCT x.salary)\n  FROM e x\n  WHERE x.salary > e.salary)"
+ }
+}

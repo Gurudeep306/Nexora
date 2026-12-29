@@ -1329,7 +1329,8 @@
       "pitfalls": [
         "Counting the 10 µs before the state is saved as overhead gives 89%, but the figure shows the main program still running then."
       ],
-      "verification": "Overhead $100/1000 = 10\\%$; $100\\% - 10\\% = 90\\%$."
+      "verification": "Overhead $100/1000 = 10\\%$; $100\\% - 10\\% = 90\\%$.",
+      "shortcut": "Add only what is **taken away** from the program: $10 + 80 + 10 = 100$ µs of 1000. So 90% is left.\n\n- **Works when:** the first 10 µs in the figure still belong to the main program.\n- **Fails when:** the figure counts them as part of the interrupt. Then 89% is left."
     },
     "cse-1993-ii-a-7-1": {
       "approach": "Both formals of P are var parameters bound to the same global m, so x := y+1 writes 0+1 into global m; P's local m is a different variable.",
@@ -2571,7 +2572,8 @@
         "Taking the operand address as 2000 — the PC was already incremented by the instruction fetch.",
         "Answering 2001 for (b) and forgetting the mode-2 post-increment."
       ],
-      "verification": "Memory layout: 2000 = instruction, 2001 = operand (consumed via PC), 2002 = next instruction — consistent with a 2-word immediate instruction."
+      "verification": "Memory layout: 2000 = instruction, 2001 = operand (consumed via PC), 2002 = next instruction — consistent with a 2-word immediate instruction.",
+      "shortcut": "One word long, so the fetch leaves PC = 2001. That is the address of the operand. Then the mode adds 1: PC = 2002.\n\n- **Works when:** PC moves on in the fetch, before the operand is taken.\n- **Fails when:** an instruction has two words. Then PC would be 2002 before the mode begins."
     },
     "cse-1993-ii-b-11": {
       "approach": "A word is always read from $M_1$. A request that refers to $M_2$ first costs a page transfer $T_1$ into $M_1$; a request that refers to $M_3$ costs $T_2$ (into $M_2$) and $T_1$ (into $M_1$). Weight each case by its probability.",
@@ -2603,7 +2605,8 @@
         "Using only $\\sum p_it_i$ (≈ 1.1 µs) — this ignores the page-transfer times, which dominate.",
         "The transfer times are in seconds while access times are microseconds — keep the units consistent."
       ],
-      "verification": "Alternative model reading the word at the level where it lives, $p_1t_1+p_2(t_2+T_1)+p_3(t_3+T_2+T_1)$, gives $0.99+10.08+2.02\\approx13.09\\,\\mu s$ — also $\\approx1.3\\times10^{-5}$ s, so the result is robust; the exact 13.000 µs suggests the first model is the intended one."
+      "verification": "Alternative model reading the word at the level where it lives, $p_1t_1+p_2(t_2+T_1)+p_3(t_3+T_2+T_1)$, gives $0.99+10.08+2.02\\approx13.09\\,\\mu s$ — also $\\approx1.3\\times10^{-5}$ s, so the result is robust; the exact 13.000 µs suggests the first model is the intended one.",
+      "shortcut": "Look at the large times only: $0.00998 \\times 1$ ms is about 10 µs, $0.00002 \\times 101$ ms is about 2 µs, all others together 1 µs. Sum: about 13 µs.\n\n- **Works when:** the transfers are a thousand times slower than an access.\n- **Fails when:** an exact value is asked. Then add the access times too."
     },
     "cse-1993-ii-b-12": {
       "approach": "Treat the single loop as a row-major walk over the $n\\times n$ array: advance $j$ along a row, and at the last column reset $j$ and move to the next row; stop when $i$ runs past the last row.",
@@ -3372,6 +3375,7 @@
           "body": "A student with grade A in two of Ramesh's courses (or a course with two teachers both named Ramesh) would otherwise appear twice; 'at least one' asks for each student once."
         }
       ],
+      "shortcut": "Mark the facts: name in `Students`, grade in `enroll`, Ramesh in `teach`. Three tables, two bridges: `rollno` and `cno`. The table `courses` holds nothing you need, so leave it out.\n\n- **Works when:** two tables of the path share the key directly, as `enroll` and `teach` share `cno`.\n- **Fails when:** the course **name** is asked too. Then `courses` must be joined as well.",
       "answer": {
         "value": "SELECT DISTINCT s.rollno, s.sname FROM Students s, enroll e, teach t WHERE s.rollno = e.rollno AND e.cno = t.cno AND t.tname = 'Ramesh' AND e.grade = 'A'",
         "matchesKey": true

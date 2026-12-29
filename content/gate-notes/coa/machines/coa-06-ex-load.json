@@ -1,0 +1,9 @@
+{
+ "kind": "computer",
+ "view": "control/hardwired",
+ "title": "LOAD through the controller",
+ "wide": true,
+ "data": {
+  "start": "LOAD"
+ }
+}

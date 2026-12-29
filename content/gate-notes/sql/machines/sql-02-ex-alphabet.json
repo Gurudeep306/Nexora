@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Names before M",
+  "hint": "Is Meera before M, or after it?",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT pid, name\nFROM passenger\nWHERE name < 'M'"
+  }
+}

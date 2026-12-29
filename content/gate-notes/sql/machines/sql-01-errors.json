@@ -1,0 +1,51 @@
+{
+  "kind": "sql",
+  "view": "rows/errors",
+  "title": "Five broken queries",
+  "hint": "First find the mistake yourself, then press on.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "broken": [
+      {
+        "name": "a name",
+        "means": "The table has no column with this name. PostgreSQL looked for it in passenger and did not find it.",
+        "say": "The column is called name. Often PostgreSQL even proposes the right word."
+      },
+      {
+        "name": "a comma",
+        "means": "After a comma another column must follow. PostgreSQL finds FROM there. The mistake stands one word before the place it points at.",
+        "say": "The last column of the list has no comma behind it."
+      },
+      {
+        "name": "quotes",
+        "means": "Double quotes mean the name of a column. So PostgreSQL looks for a column called Delhi.",
+        "say": "A text stands in single quotes."
+      },
+      {
+        "name": "a group",
+        "means": "One train is one row now, but its bookings have different values of status. Which one should be printed?",
+        "say": "With status in the groups, each group has exactly one status."
+      },
+      {
+        "name": "the order",
+        "means": "After ORDER BY no WHERE can come. The written order of the clauses is fixed as well.",
+        "say": "WHERE stands directly after FROM."
+      }
+    ],
+    "script": [
+      "SELECT nme, city\nFROM passenger\nORDER BY pid",
+      "SELECT name, city,\nFROM passenger\nORDER BY pid",
+      "SELECT name\nFROM passenger\nWHERE city = \"Delhi\"\nORDER BY pid",
+      "SELECT train_no, status, count(*) AS n\nFROM booking\nGROUP BY train_no\nORDER BY train_no",
+      "SELECT name, city\nFROM passenger\nORDER BY name\nWHERE pid <= 4"
+    ],
+    "asks": {
+      "0": "SELECT name, city\nFROM passenger\nORDER BY pid",
+      "1": "SELECT name, city\nFROM passenger\nORDER BY pid",
+      "2": "SELECT name\nFROM passenger\nWHERE city = 'Delhi'\nORDER BY pid",
+      "3": "SELECT train_no, status, count(*) AS n\nFROM booking\nGROUP BY train_no, status\nORDER BY train_no, status",
+      "4": "SELECT name, city\nFROM passenger\nWHERE pid <= 4\nORDER BY name"
+    }
+  }
+}

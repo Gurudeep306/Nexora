@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "arbiter/contest",
+ "title": "The numbers fight it out on the wires",
+ "hint": "Write your own numbers.",
+ "wide": true,
+ "data": {
+  "tries": [
+   "0101 0110",
+   "0011 0101 0100",
+   "1000 0111",
+   "0110 0101 0011 0001"
+  ]
+ }
+}

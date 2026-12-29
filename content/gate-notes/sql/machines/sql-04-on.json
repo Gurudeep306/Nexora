@@ -1,11 +1,11 @@
 {
   "kind": "sql",
   "view": "lens/steps",
-  "title": "Each student finds one department",
-  "hint": "Zoya has no department, and Chemistry has no students. Neither is in the answer.",
+  "title": "Each train finds the station it starts from",
+  "hint": "Three trains start in New Delhi. None starts in Bhopal, so Bhopal is not in the answer.",
   "wide": true,
   "data": {
-    "db": "college",
-    "sql": "SELECT s.name, d.building\nFROM student s\nJOIN department d ON d.dept_id = s.dept_id"
+    "db": "railway",
+    "sql": "SELECT t.name, s.city\nFROM train t\nJOIN station s ON s.code = t.from_code"
   }
 }

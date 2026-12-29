@@ -29,16 +29,16 @@
     "readyIds": [
       "dsa",
       "dl",
+      "coa",
       "os",
-      "dbms",
       "cn",
       "toc",
       "cd",
       "dm",
       "engineering"
     ],
-    "chapters": 80,
-    "lessons": 356,
+    "chapters": 85,
+    "lessons": 381,
     "scope": "written lessons on the Courses map (src/routes/courses.js serves the same)"
   },
   "judge": {

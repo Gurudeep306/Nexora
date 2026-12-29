@@ -1,0 +1,25 @@
+{
+ "kind": "computer",
+ "view": "alu/select",
+ "title": "Three circuits, one result",
+ "hint": "Choose another operation. The answers on the left do not change.",
+ "data": {
+  "inputs": [
+   {
+    "name": "AND",
+    "value": "0001"
+   },
+   {
+    "name": "OR",
+    "value": "0111"
+   },
+   {
+    "name": "Adder",
+    "value": "1000"
+   }
+  ],
+  "out": "Result",
+  "ask": "0101 with 0011",
+  "start": 2
+ }
+}

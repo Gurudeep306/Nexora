@@ -1,0 +1,36 @@
+{
+  "kind": "sql",
+  "view": "nested/each",
+  "title": "Nobody may be found",
+  "hint": "Look for the one row that spoils it.",
+  "data": {
+    "db": "railway",
+    "asks": {
+      "outer": "SELECT pid, name FROM passenger ORDER BY pid",
+      "inner": "SELECT pnr, pid, status FROM booking WHERE status <> 'CNF' ORDER BY pnr",
+      "pairs": "SELECT pid, pnr FROM booking WHERE status <> 'CNF' ORDER BY 1, 2",
+      "answer": "SELECT p.pid, NOT EXISTS (SELECT * FROM booking b WHERE b.pid = p.pid AND b.status <> 'CNF'), NOT EXISTS (SELECT * FROM booking b WHERE b.pid = p.pid AND b.status <> 'CNF') FROM passenger p ORDER BY 1"
+    },
+    "names": [
+      "passenger p",
+      "booking b, not CNF"
+    ],
+    "query": "SELECT p.pid, p.name\nFROM passenger p\nWHERE NOT EXISTS (\n  SELECT * FROM booking b\n  WHERE b.pid = p.pid\n    AND b.status <> 'CNF')",
+    "borrow": "p.pid",
+    "lend": [
+      "pid",
+      "pid"
+    ],
+    "back": "NOT EXISTS",
+    "just": [
+      "1",
+      "2",
+      "5",
+      "8"
+    ],
+    "say": "There is a booking of {name} that is not confirmed. One is enough to fail.",
+    "none": "No such booking of {name} is found. So nothing speaks against this passenger.",
+    "start": "It looks for bookings of this passenger that are not confirmed. There are three such rows in the whole table.",
+    "end": "Five passengers stay: all their bookings are confirmed. Zoya, number 8, stays too, because there is no booking that could spoil it."
+  }
+}
