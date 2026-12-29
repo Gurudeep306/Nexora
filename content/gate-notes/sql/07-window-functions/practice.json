@@ -437,5 +437,225 @@
    "fig-three"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-03-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(id, x)` holds (1, 5), (2, 8), (3, 8), (4, 3). An inner query computes `x - lag(x, 1, 0) OVER (ORDER BY id) AS d`. What is the sum of all `d`?",
+  "answer": 3,
+  "solution": [
+   "The differences are $5 - 0$, $8 - 5$, $8 - 8$ and $3 - 8$: 5, 3, 0, −5.",
+   "Their sum is 3. Everything in the middle cancels, and the last `x` is left."
+  ],
+  "concept": "The sum of all differences is last minus first stand-in.",
+  "common_wrong": [
+   {
+    "answer": -2,
+    "why": "That is the sum without the first row. The third argument 0 makes its difference 5."
+   },
+   {
+    "answer": 24,
+    "why": "That is the sum of `x`. The question sums the differences."
+   }
+  ],
+  "blocks": [
+   "fig-back",
+   "ex-default"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-03-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "All days are different. Which call always gives the same value as `lag(x) OVER (ORDER BY day)`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`lag(x) OVER (ORDER BY day DESC)`"
+   },
+   {
+    "l": "B",
+    "t": "`lead(x) OVER (ORDER BY day DESC)`"
+   },
+   {
+    "l": "C",
+    "t": "`lead(x) OVER (ORDER BY day)`"
+   },
+   {
+    "l": "D",
+    "t": "`first_value(x) OVER (ORDER BY day)`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "With `DESC` the rows stand upside down.",
+   "The older day now stands one row **below**, and `lead` looks down."
+  ],
+  "concept": "Turning the order swaps lag and lead.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "In the turned order one row back is the newer day."
+   },
+   {
+    "answer": "C",
+    "why": "`lead` in the same order gives the next day, not the one before."
+   }
+  ],
+  "blocks": [
+   "fig-back",
+   "trick-arm"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-03-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Sales are 40 in January, 50 in February and 45 in March. What is the growth of March against February, in percent?",
+  "answer": -10,
+  "solution": [
+   "New minus old: $45 - 50 = -5$.",
+   "Divided by the old one: $-5 / 50 = -10\\%$."
+  ],
+  "concept": "Growth is measured against the older value.",
+  "common_wrong": [
+   {
+    "answer": -11.1,
+    "why": "You divided by 45, the new value."
+   },
+   {
+    "answer": 12.5,
+    "why": "That is March against January."
+   }
+  ],
+  "blocks": [
+   "fig-growth",
+   "trick-ratio"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-03-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "`price` is 100 and `was` is 80, both `integer`. Which expression prints exactly `25.0`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`(price - was) / was * 100`"
+   },
+   {
+    "l": "B",
+    "t": "`100 * (price - was) / was`"
+   },
+   {
+    "l": "C",
+    "t": "`round(100.0 * (price - was) / was, 1)`"
+   },
+   {
+    "l": "D",
+    "t": "`100.0 * (price / was - 1)`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "`100.0 * 20` is `2000.0`, and divided by 80 it is 25.0000…",
+   "`round(…, 1)` leaves one digit: 25.0."
+  ],
+  "concept": "One decimal number at the beginning makes the whole division decimal.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "$20 / 80$ with whole numbers is 0, and $0 \\cdot 100 = 0$."
+   },
+   {
+    "answer": "B",
+    "why": "The value is right, but it is a whole number: it prints `25`."
+   },
+   {
+    "answer": "D",
+    "why": "$100 / 80$ with whole numbers is 1, so the result is 0.0."
+   }
+  ],
+  "blocks": [
+   "ex-integer"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-03-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "All values of `x` are different. What does `last_value(x) OVER (ORDER BY x)` give in each row?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The largest `x`"
+   },
+   {
+    "l": "B",
+    "t": "The `x` of the row before"
+   },
+   {
+    "l": "C",
+    "t": "The smallest `x`"
+   },
+   {
+    "l": "D",
+    "t": "The `x` of the row itself"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "No frame is written, so it reaches from the first row to the current one.",
+   "Its last row is the current row itself."
+  ],
+  "concept": "The default frame ends at the current row.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "For that the frame must reach to `UNBOUNDED FOLLOWING`."
+   },
+   {
+    "answer": "B",
+    "why": "That is `lag(x)`."
+   }
+  ],
+  "blocks": [
+   "fig-last",
+   "trick-last"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-03-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(x)` holds 5, 7, 7, 9, 12. In how many rows is `nth_value(x, 4) OVER (ORDER BY x)` equal to `NULL`?",
+  "answer": 3,
+  "solution": [
+   "Row 5 has a frame of 1 row.",
+   "Both 7s see 3 rows: they are equal in the order, so they come in together.",
+   "Row 9 sees 4 rows and finds 9. Row 12 sees 5. So 3 rows are `NULL`."
+  ],
+  "concept": "nth_value is NULL while the frame has fewer than n rows.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "The row with 9 is itself the fourth row of its frame."
+   },
+   {
+    "answer": 0,
+    "why": "That would need the whole part as frame."
+   }
+  ],
+  "blocks": [
+   "ex-nth",
+   "fig-last"
+  ],
+  "source": "nexora"
  }
 ]

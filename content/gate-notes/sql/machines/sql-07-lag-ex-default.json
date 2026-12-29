@@ -1,0 +1,17 @@
+{
+  "kind": "sql",
+  "view": "windows/slide",
+  "title": "A stand-in for the first row",
+  "hint": "The third argument is used only where no row is.",
+  "data": {
+    "db": "railway",
+    "windows": [
+      "was"
+    ],
+    "key": "pay_id",
+    "lit": [
+      "lag(amount, 1, 0)"
+    ],
+    "sql": "SELECT pay_id, amount,\n  lag(amount, 1, 0) OVER\n    (ORDER BY pay_id) AS was\nFROM payment\nWHERE pay_id <= 5"
+  }
+}

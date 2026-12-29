@@ -121,7 +121,8 @@ const slide = view<Slide>({
     const keyAt = d.key ? s.cols.indexOf(d.key) : shown[0].i
     const arg = d.arg ?? /^\w+\s*\(\s*(?:\w+\.)?(\w+)/.exec(w.text)?.[1]
     const argAt = arg ? s.cols.indexOf(arg) : -1
-    const name = (u: number) => print(row.get(u)![keyAt])
+    // A bare number says nothing in a title: "pay_id 3", but "Asha".
+    const name = (u: number) => { const v = print(row.get(u)![keyAt]); return /^\d{1,4}$/.test(v) ? `${s.cols[keyAt]} ${v}` : v }
     const text = tidy(d.sql!)
     const q = statement('q', text, [d.lit?.[k] ?? w.text])
     const table = (done: Set<number>, now?: number, seen: Set<number> = new Set(), source?: number): RelTable => ({
@@ -149,7 +150,7 @@ const slide = view<Slide>({
         const by = Number(/,\s*(\d+)/.exec(w.text)?.[1] ?? 1)
         const src = part[at + (w.fn === 'lag' ? -by : by)]
         const way = `${n(by)} ${w.fn === 'lag' ? 'back' : 'ahead'}`
-        f.step(src === undefined ? `${name(u)}: there is no row ${way}` : `${name(u)}: reach ${way}, to ${name(src)}`, src === undefined ? `This is the ${w.fn === 'lag' ? 'beginning' : 'end'} of the part. ${v === 'NULL' ? 'The answer is NULL: not known.' : `The third argument stands in: ${v}.`}` : `The value ${v} is read there and written here. Both rows stay where they are.`, [q, rel([table(done, u, new Set(src === undefined ? [] : [src]), src)])], { result: v })
+        f.step(src === undefined ? `${name(u)}: nothing stands ${way}` : `${name(u)}: reach ${way}, to ${name(src)}`, src === undefined ? `This is the ${w.fn === 'lag' ? 'beginning' : 'end'} of the part. ${v === 'NULL' ? 'The answer is NULL: not known.' : `The third argument stands in: ${v}.`}` : `The value ${v} is read there and written here. Both rows stay where they are.`, [q, rel([table(done, u, new Set(src === undefined ? [] : [src]), src)])], { result: v })
       } else if (PLACE.includes(w.fn)) {
         f.step(`${name(u)} gets ${v}`, place(w.fn, part.map((x) => print(row.get(x)![vCol])), at), [q, rel([table(done, u, new Set(part.slice(0, at)))])], { result: v })
       } else {
@@ -157,6 +158,7 @@ const slide = view<Slide>({
         const vals = argAt >= 0 ? frame.map((x) => row.get(x)![argAt]) : []
         const nums = vals.filter((x): x is string => x !== null)
         const after = frame.some((x) => part.indexOf(x) > at)
+        const nth = Number(/,\s*(\d+)/.exec(w.text)?.[1] ?? 1)
         const asked = /following/i.test(w.frame ?? '')
         const why = !frame.length
           ? 'No row lies in this frame, so there is nothing to work with.'
@@ -168,11 +170,13 @@ const slide = view<Slide>({
                 ? `The first row of the frame is ${name(frame[0])}.`
                 : w.fn === 'last_value'
                   ? `The last row of the frame is ${name(frame.at(-1)!)}.`
+                  : w.fn === 'nth_value'
+                    ? v === 'NULL' ? `The frame has only ${n(frame.length)}, so row ${nth} is not in it: NULL.` : `Row ${nth} of the frame is ${name(frame[nth - 1])}.`
                   : w.fn === 'count'
                     ? `Counted: ${n(vals.length ? nums.length : frame.length)}.`
                     : nums.length ? `Among ${nums.join(', ')} it is ${v}.` : `The value is ${v}.`
         const more = after && w.order.length && !asked ? ' A row that is equal in the order comes in at the same moment.' : !frame.includes(u) && frame.length ? ' The row itself is not in its frame.' : ''
-        const src = w.fn === 'first_value' ? frame[0] : w.fn === 'last_value' ? frame.at(-1) : undefined
+        const src = w.fn === 'first_value' ? frame[0] : w.fn === 'last_value' ? frame.at(-1) : w.fn === 'nth_value' ? frame[nth - 1] : undefined
         const sees = w.order.length || w.frame ? `the frame holds ${n(frame.length)}` : w.partition.length ? `its part has ${n(frame.length)}` : `it sees all ${n(frame.length)}`
         f.step(`${name(u)}: ${sees}`, clip(why + more, 260), [q, rel([table(done, u, new Set(frame), src)])], { result: `${names[k]} ${v}` })
       }

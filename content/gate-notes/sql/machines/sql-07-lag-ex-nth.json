@@ -1,0 +1,17 @@
+{
+  "kind": "sql",
+  "view": "windows/slide",
+  "title": "The second row of the frame",
+  "hint": "The first row does not see it yet.",
+  "data": {
+    "db": "company",
+    "windows": [
+      "second"
+    ],
+    "key": "name",
+    "lit": [
+      "nth_value(name, 2)"
+    ],
+    "sql": "SELECT name, salary,\n  nth_value(name, 2) OVER\n    (ORDER BY salary DESC) AS second\nFROM emp\nWHERE dept_id <> 10"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "The row before is not yesterday",
+  "hint": "No train has a booking on 19 January.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "The row before",
+      "The day before"
+    ],
+    "asks": {
+      "a": "SELECT day,\n  lag(day) OVER (ORDER BY day) AS was\nFROM (SELECT DISTINCT day\n      FROM booking) d\nORDER BY day",
+      "b": "SELECT day,\n  CASE WHEN lag(day) OVER w = day - 1\n    THEN lag(day) OVER w END AS was\nFROM (SELECT DISTINCT day\n      FROM booking) d\nWINDOW w AS (ORDER BY day)\nORDER BY day"
+    },
+    "lit": [
+      [
+        "lag(day)"
+      ],
+      [
+        "= day - 1"
+      ]
+    ],
+    "say": [
+      "The 20th gets the 18th, because that is the row above it.",
+      "Now the row above counts only if it is one day older.",
+      "LAG knows rows, not calendars. If days may be missing, check the distance."
+    ]
+  }
+}

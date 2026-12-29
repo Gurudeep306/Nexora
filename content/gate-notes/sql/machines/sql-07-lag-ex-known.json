@@ -1,0 +1,107 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "The last price that is known",
+  "hint": "The price is written down only on days when it changes.",
+  "data": {
+    "db": "empty",
+    "keys": {
+      "a": [
+        "day"
+      ]
+    },
+    "asks": {
+      "a": "SELECT day, price, lag(price) OVER (ORDER BY day) AS plain, lag(price) IGNORE NULLS OVER (ORDER BY day) AS known, last_value(price) IGNORE NULLS OVER (ORDER BY day) AS filled FROM (VALUES (1, 95), (2, NULL), (3, NULL), (4, 97), (5, NULL)) t(day, price) ORDER BY day"
+    },
+    "steps": [
+      {
+        "title": "A price list with holes",
+        "text": "NULL means: nobody wrote anything, so the old price still holds.",
+        "show": [
+          {
+            "of": "a",
+            "as": "t",
+            "name": "price",
+            "cols": [
+              "day",
+              "price"
+            ],
+            "lit": {
+              "2": "seen",
+              "3": "seen",
+              "5": "seen"
+            }
+          }
+        ]
+      },
+      {
+        "title": "LAG takes the row before, hole or not",
+        "text": "Day 3 looks at day 2 and finds NULL. LAG counts rows. It does not ask what they hold.",
+        "show": [
+          {
+            "of": "a",
+            "as": "t",
+            "name": "price",
+            "cols": [
+              "day",
+              "price",
+              "plain"
+            ],
+            "lit": {
+              "3.plain": "now",
+              "2.price": "seen"
+            }
+          }
+        ]
+      },
+      {
+        "title": "IGNORE NULLS jumps over the holes",
+        "text": "Now day 3 looks past day 2 and finds the 95 of day 1.",
+        "sql": "lag(price) IGNORE NULLS\n  OVER (ORDER BY day)",
+        "lit": [
+          "IGNORE NULLS"
+        ],
+        "show": [
+          {
+            "of": "a",
+            "as": "t",
+            "name": "price",
+            "cols": [
+              "day",
+              "price",
+              "known"
+            ],
+            "lit": {
+              "3.known": "now",
+              "1.price": "seen"
+            }
+          }
+        ]
+      },
+      {
+        "title": "LAST_VALUE counts the row itself too",
+        "text": "Each day gets its own price, or the last one before it. The holes are filled.",
+        "sql": "last_value(price) IGNORE NULLS\n  OVER (ORDER BY day)",
+        "lit": [
+          "last_value"
+        ],
+        "show": [
+          {
+            "of": "a",
+            "as": "t",
+            "name": "price",
+            "cols": [
+              "day",
+              "price",
+              "filled"
+            ],
+            "lit": {
+              "filled": "now"
+            }
+          }
+        ],
+        "result": "95, 95, 95, 97, 97"
+      }
+    ]
+  }
+}
