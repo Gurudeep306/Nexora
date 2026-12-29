@@ -20,6 +20,10 @@ const KINDS: Record<string, ComponentType<{ spec: never }>> = {
   sql: lazy(() => import('./sql/SqlFigure.tsx').then((m) => ({ default: m.SqlFigure }))),
   chip: lazy(() => import('./chip/ChipFigure.tsx').then((m) => ({ default: m.ChipFigure }))),
   planes: lazy(() => import('./chip/ArrayFigure.tsx').then((m) => ({ default: m.ArrayFigure }))),
+  detector: lazy(() => import('./chip/DetectorFigure.tsx').then((m) => ({ default: m.DetectorFigure }))),
+  twins: lazy(() => import('./chip/MergeFigure.tsx').then((m) => ({ default: m.MergeFigure }))),
+  edge: lazy(() => import('./chip/EdgeFigure.tsx').then((m) => ({ default: m.EdgeFigure }))),
+  tabular: lazy(() => import('./chip/TabularFigure.tsx').then((m) => ({ default: m.TabularFigure }))),
   grammar: lazy(() => import('./grammars/GrammarFigure.tsx').then((m) => ({ default: m.GrammarFigure }))),
 }
 

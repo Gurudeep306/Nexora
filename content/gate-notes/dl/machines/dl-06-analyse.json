@@ -1,0 +1,20 @@
+{
+ "kind": "chip",
+ "title": "The circuit draws its own state diagram.",
+ "hint": "Give it pulses. Tap a state to start from there.",
+ "map": "drawn",
+ "feed": {
+  "X": "1101001"
+ },
+ "circuits": [
+  {
+   "name": "GATE 2011",
+   "regs": "Q2 = Q0 ; Q1 = (Q2 + Q0)' ; Q0 = Q1Q0'",
+   "holds": "000"
+  },
+  {
+   "name": "With an input",
+   "regs": "Q1 = X ^ Q1 ; Q0 = Q1' ; Z = Q1Q0"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "kind": "chip",
+  "title": "Two maps that lie on top of each other.",
+  "hint": "A group may take the same cells in both halves. Then A drops out of its gate.",
+  "circuits": [
+    {
+      "name": "Sixteen 1s",
+      "cells": "10111010001101011011101000110000"
+    },
+    {
+      "name": "Two 1s, one gate",
+      "cells": "00010000000000000001000000000000"
+    },
+    {
+      "name": "Not neighbours",
+      "cells": "00100010000000001000100000000000"
+    }
+  ]
+}

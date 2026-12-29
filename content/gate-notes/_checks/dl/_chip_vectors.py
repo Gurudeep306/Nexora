@@ -1,7 +1,10 @@
 """Second engine for the live circuits (docs/ui/chip-figures.md): reads formulas with Python's own operators, and
 runs a circuit in time by asking, for every gate and every moment, what its inputs were one gate time before.
 Input: a JSON list of cases on stdin; output: the answers. Used by tests/chip-figures.test.js."""
-import functools, itertools, json, re, sys
+import functools, itertools, json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import minlib
 
 
 def value(expr, env):
@@ -34,6 +37,8 @@ def film(gates, was, flips, until):
                 if n == name and at <= t:
                     now = bit
             return now
+        if t < 0 and name in was:  # a circuit with loops: what it held before anything moved
+            return was[name]
         # Long ago everything was at rest: a delay deeper than the circuit cannot matter.
         return GATE[made[name][0]]([signal(n, t - 1) for n in made[name][1]])
     made = {g["id"]: (g["op"], g["in"]) for g in gates}
@@ -102,6 +107,107 @@ def stuck(gates, ins, outs, line, bit):
     return [r for r, w in enumerate(itertools.product([0, 1], repeat=len(ins))) if lamps(w, False) != lamps(w, True)]
 
 
+def after(text, state, x):
+    """One edge of the clock for a circuit given by its equations: all flip-flops read the old state."""
+    letters = dict(zip(["Q3", "Q2", "Q1", "Q0"], "MNPR"))
+    lines = [re.split(r"\s*=\s*", re.sub(r"Q\d", lambda m: letters[m[0]], line.strip())) for line in text.split(";")]
+    regs = [name for name, _ in lines if name in "MNPR"]
+    env = {**dict(zip(regs, map(int, state))), "X": x}
+    new = {name: value(formula, env) for name, formula in lines}
+    return "".join(str(new[r]) for r in regs), "".join(str(new[n]) for n, _ in lines if n not in regs)
+
+
+def edge(name, state, x):
+    """The same for the boards with flip-flops (memory.ts), as arithmetic; None where nothing is promised."""
+    n = int(state, 2)
+    if name.startswith("ripple"):
+        if name == "ripple-mod6":
+            return bits((n + 1) % 6, 3) if n < 6 else None
+        return bits((n + (1 if name == "ripple-up" else -1)) % 8, 3)
+    first = {"shift": x, "shift-ring": n % 2, "shift-johnson": 1 - n % 2, "shift-lfsr": (n ^ n >> 1) % 2}[name]
+    return bits(first * 8 + n // 2, 4)
+
+
+def walk(name, start, steps):
+    """What a small circuit with memory shows after each setting of its switches, from what a latch or a flip-flop is by definition."""
+    seen, was = [], start
+    q = {"or-loop": 0, "majority": 0, "nor-latch": 0, "nand-latch": 0, "d-latch": 0, "camera": [0, 0], "jk-level": 0, "jk-edge": 0}[name]
+    for v in [start] + steps:
+        jk = lambda j, k, q: q ^ 1 if j and k else 1 if j else 0 if k else q
+        if name == "or-loop":
+            q |= v[0]
+            shown = [q]
+        elif name == "majority":
+            q = v[0] if v[0] == v[1] else q
+            shown = [q]
+        elif name in ("nor-latch", "nand-latch"):
+            s, r = v if name == "nor-latch" else (1 - v[0], 1 - v[1])
+            q = 1 if s and not r else 0 if r and not s else q
+            forced = 0 if name == "nor-latch" else 1
+            shown = [forced, forced] if s and r else [q, 1 - q]
+            if s and r:
+                q = None  # whoever lets go first decides; asked below only one switch at a time
+        elif name == "d-latch":
+            q = v[0] if v[1] else q
+            shown = [q, 1 - q]
+        elif name == "camera":
+            q = [v[0] if v[1] else q[0], was[0] if v[1] and not was[1] else q[1]]
+            shown = list(q)
+        elif name == "jk-level":
+            q = jk(v[0], v[1], q) if v[2] else q
+            shown = [q]
+        else:
+            q = jk(was[0], was[1], q) if v[2] and not was[2] else q
+            shown = [q]
+        seen.append(shown)
+        was = v
+    return seen
+
+
+def detect(pattern, moore, overlap, tape):
+    """Where the pattern ends, by looking at the whole tape; and how much of it is held after every bit."""
+    k, hits, held, free = len(pattern), [], [], 0
+    for i in range(1, len(tape) + 1):
+        hit = i - free >= k and tape[i - k:i] == pattern
+        if hit:
+            hits.append(i - 1)
+            if not overlap:
+                free = i
+        since = tape[free:i]
+        if hit and moore:
+            held.append(pattern)
+        else:
+            held.append(next(since[-n:] if n else "" for n in range(k - 1, -1, -1) if n <= len(since) and since.endswith(pattern[:n])))
+    return [hits, held]
+
+
+def same(to, out):
+    """Which states no word can tell apart, and the length of the shortest word that does: by marking pairs."""
+    n, moore = len(to), len(out[0]) == 1
+    far = {(i, j): (0 if moore else 1) for i in range(n) for j in range(n) if out[i] != out[j]}
+    deep = 0 if moore else 1
+    while True:
+        deep += 1
+        new = {(i, j): deep for i in range(n) for j in range(n) if (i, j) not in far and any((to[i][x], to[j][x]) in far for x in (0, 1))}
+        if not new:
+            return [[far.get((i, j)) for j in range(n)] for i in range(n)]
+        far.update(new)
+
+
+def groups(cells, want, cover):
+    """By minlib.py: the prime implicants, those that are forced, the price and number of the smallest answers,
+    and the neighbours that the groups of `cover` leave without a common one."""
+    n = len(cells).bit_length() - 1
+    on = [m for m, v in enumerate(cells) if v == want]
+    dc = [m for m, v in enumerate(cells) if v == "X"]
+    kinds = minlib.classify(on, dc, n)
+    covers = minlib.min_covers(on, dc, n)
+    held = [m for m in on if any(m in minlib.cells(c) for c in cover)]
+    return {"primes": sorted(minlib.primes(on, dc, n)), "forced": sorted(minlib.essential(on, dc, n)), "count": len(covers),
+            "price": min(sum(minlib.literals(c) for c in x) for x in covers), "gaps": [list(p) for p in minlib.static1_hazards(cover, held)],
+            "rounds": [[c for c, _ in r] for r in minlib.qm(on, dc, n)[0]] if want == "1" else None}
+
+
 out = []
 for c in json.load(sys.stdin):
     if c["kind"] == "table":
@@ -110,6 +216,18 @@ for c in json.load(sys.stdin):
         out.append([board(c["name"], "".join(w)) for w in itertools.product("01", repeat=c["ins"])])
     elif c["kind"] == "stuck":
         out.append(stuck(c["gates"], c["ins"], c["outs"], c["line"], c["bit"]))
+    elif c["kind"] == "after":
+        out.append([after(c["text"], *a) for a in c["asks"]])
+    elif c["kind"] == "edge":
+        out.append([edge(c["name"], *a) for a in c["asks"]])
+    elif c["kind"] == "walk":
+        out.append(walk(c["name"], c["start"], c["steps"]))
+    elif c["kind"] == "detect":
+        out.append(detect(c["pattern"], c["moore"], c["overlap"], c["tape"]))
+    elif c["kind"] == "groups":
+        out.append(groups(c["cells"], c["want"], c["cover"]))
+    elif c["kind"] == "same":
+        out.append(same(c["to"], c["out"]))
     else:
         out.append(film(c["gates"], c["was"], c["flips"], c["until"]))
 print(json.dumps(out))

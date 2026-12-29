@@ -1,0 +1,12 @@
+{
+ "kind": "chip",
+ "title": "A counter that is thrown back at 6.",
+ "hint": "At the pulse after 5 the gate at the lower right wakes up.",
+ "map": "drawn",
+ "circuits": [
+  {
+   "name": "Mod-6",
+   "board": "ripple-mod6"
+  }
+ ]
+}

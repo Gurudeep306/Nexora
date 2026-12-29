@@ -1,0 +1,15 @@
+{
+  "kind": "chip",
+  "title": "A chessboard: no 1 has a neighbour.",
+  "hint": "Try to make a group of two. Then change one 0 into a 1 and try again.",
+  "circuits": [
+    {
+      "name": "Three inputs",
+      "cells": "01101001"
+    },
+    {
+      "name": "Four inputs",
+      "cells": "0110100110010110"
+    }
+  ]
+}

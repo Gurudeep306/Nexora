@@ -391,6 +391,16 @@ PI is $E$. So $E$ is a term.
 :::viz{#epi-viz spec="epi-highlight" mode="animate" depth="standard"}
 :::
 
+**Try it: forced, or free to choose?** The list under the map holds every prime implicant. The small number in each 1 counts how many of them
+lie over that cell. Tap a cell to see their names.
+
+:::machine{#fig-primes spec="dl-03-primes" depth="quick"}
+:::
+
+- **A yellow 1** marks a distinguished cell. Its prime implicant is forced.
+- **Mixed:** three are forced. They leave only $m_6$ and $m_7$, and $A'BC$ covers both.
+- **Spare middle:** no cell of $BD$ has a yellow 1. The biggest group of the map is never needed.
+
 :::trick{#trick-loner title="Look at the loners first" depth="standard"}
 A 1-cell with few neighbouring 1s (a "loner") usually has only one maximal loop, so it marks an EPI
 quickly. Scan for 1s whose neighbours are mostly 0s; loop each one as large as possible; those loops
@@ -530,6 +540,14 @@ cheapest result. For small maps, "every other pair around the ring" is the branc
 
 :::viz{#cyclic-viz spec="cyclic-map" mode="animate" depth="standard"}
 :::
+
+**Try it: walk round the ring.** Every 1 shows a 2: nobody is forced. Press Clear, take one prime implicant and then every other one around the ring.
+
+:::machine{#fig-ring spec="dl-03-ring" depth="quick"}
+:::
+
+- **Three inputs:** three pairs are enough, and there are two ways to choose them. Both cost 6 literals.
+- **Change one 1 into a 0** and the ring breaks: now some cells show a yellow 1, and the choice is made for you.
 
 :::trap{#trap-unique title="'The' minimal SOP" depth="quick"}
 Writing "the minimal SOP is ..." and marking every other minimal form wrong is a classic slip (one
@@ -671,6 +689,15 @@ is never minimal: every minimal SOP uses prime implicants only.
 
 :::viz{#dc-viz spec="dont-care-toggle" mode="animate" depth="standard"}
 :::
+
+**Try it: use an X, or leave it.** An X lets a group pass, but nobody has to cover it.
+
+:::machine{#fig-open spec="dl-03-open" depth="quick"}
+:::
+
+- **Two far 1s:** $m_0$ and $m_5$ join only over the two Xs. One group of four, 3 gates. Change both Xs into 0 and it takes 7 gates.
+- **Watch the lamp on an X:** it shows 1 when a group holds the X and 0 when none does. Your groups have decided.
+- **GATE 2018:** three groups, all forced by a real 1. $m_{12}$ and $m_{14}$ stay outside: covering them would help nobody.
 
 :::trick{#trick-dc-last title="Loop the 1s, then ask what each X could do" depth="standard"}
 First draw the loops you would draw without any X. Then, for each loop, ask: "would including a

@@ -1,0 +1,30 @@
+{
+  "kind": "chip",
+  "title": "Where two groups only touch, the lamp may flicker.",
+  "hint": "A changes, and F should stay at 1. Put a group over the red mark and watch F again.",
+  "wave": {
+    "span": 14
+  },
+  "plays": "A",
+  "circuits": [
+    {
+      "name": "AB + A'C",
+      "cells": "01010011",
+      "loops": [
+        "11-",
+        "0-1"
+      ],
+      "start": "111"
+    },
+    {
+      "name": "Four inputs",
+      "cells": "0100011111000011",
+      "loops": [
+        "0-01",
+        "-11-",
+        "100-"
+      ],
+      "start": "1001"
+    }
+  ]
+}

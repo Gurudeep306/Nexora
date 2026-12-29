@@ -1,6 +1,7 @@
 /* What the reader is looking at, in words. Every value is worked out from the inputs. */
 import { conducts, nodes } from './cmos.ts'
 import { count, gate, NAME, settle, type Bit, type Circuit, type Kind, type Op } from './net.ts'
+import type { Clock } from './clock.ts'
 import { PARTS, type Word } from './parts.ts'
 import { spot, type Plan } from './scene.ts'
 
@@ -13,16 +14,16 @@ const RULE: Record<Op, string> = {
 const list = (xs: (string | number)[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`)
 export const gateName = (op: Kind) => (Object.hasOwn(PARTS, op) ? PARTS[op].name.toLowerCase() : op === 'buf' ? 'buffer' : `${NAME[op as Op]} gate`)
 /** What a word, a lamp or a wire of a board stands at. */
-export function reader(c: Circuit, at: Record<string, Bit>): (name: string) => number {
-  const v = settle(c, at)
+export function reader(c: Circuit, at: Record<string, Bit>, clock?: Clock | null): (name: string) => number {
+  const v = clock?.nets('') ?? settle(c, at)
   const one = (n: string) => v.get(c.outs.find((o) => o.name === n)?.from ?? n)!
   return (n) => { const w = c.board?.words?.find((x) => x.name === n); return w ? w.bits.reduce((s, b) => s * 2 + one(b), 0) : one(n) }
 }
 export const worth = (w: Word, v: number) => (w.signed && v >= 2 ** (w.bits.length - 1) ? v - 2 ** w.bits.length : v)
 
 /** What goes into the gate at this path, when all is at rest. */
-export function inputsAt(top: Circuit, at: Record<string, Bit>, plan: Plan, path: string): Bit[] {
-  let v = settle(top, at)
+export function inputsAt(top: Circuit, at: Record<string, Bit>, plan: Plan, path: string, clock?: Clock | null): Bit[] {
+  let v = clock?.nets('') ?? settle(top, at)
   let c = plan.circuit
   let got: Bit[] = []
   const ids = path.split('#')[0].split('/')
@@ -32,25 +33,26 @@ export function inputsAt(top: Circuit, at: Record<string, Bit>, plan: Plan, path
     const next = spot(plan, ids.slice(0, i + 1).join('/'))!.within
     if (!next) return
     c = next.circuit
-    v = settle(c, Object.fromEntries(c.ins.map((n, k) => [n, got[k]])))
+    v = i < ids.length - 1 && clock ? clock.nets(ids.slice(0, i + 1).join('/')) : settle(c, Object.fromEntries(c.ins.map((n, k) => [n, got[k]])))
   })
   return got
 }
 
 export interface Said { title: string; text: string }
-export function say(plan: Plan, at: Record<string, Bit>, path: string): Said {
+/** `clock`: for a circuit that remembers, where the switches alone do not say what it holds. */
+export function say(plan: Plan, at: Record<string, Bit>, path: string, clock?: Clock | null): Said {
   const c = plan.circuit
-  const v = settle(c, at)
-  if (!path && c.board?.tell) return c.board.tell(reader(c, at))
+  const v = clock?.nets('') ?? settle(c, at)
+  if (!path && c.board?.tell) return c.board.tell(reader(c, at, clock))
   if (!path) {
     const [ins, outs] = [c.ins.map((i) => `${i} = ${at[i] ?? 0}`), c.outs.map((o) => `${o.name} = ${v.get(o.from)}`)]
     return { title: ins.length ? `${list(ins)}, so ${list(outs)}.` : `${list(outs)}, always.`, text: c.gates.length ? `Tap ${c.gates.length === 1 ? 'the' : 'a'} gate to go inside.` : '' }
   }
   const s = spot(plan, path)!
-  const got = inputsAt(c, at, plan, path)
+  const got = inputsAt(c, at, plan, path, clock)
   const part = PARTS[s.node!.op!]
   if (part) {
-    const o = settle(part.circuit, Object.fromEntries(part.circuit.ins.map((n, i) => [n, got[i]])))
+    const o = clock?.nets(path) ?? settle(part.circuit, Object.fromEntries(part.circuit.ins.map((n, i) => [n, got[i]])))
     const n = count(part.circuit)
     return { title: `${part.name}, ${n} gates inside.`, text: part.tell(got, part.circuit.outs.map((x) => o.get(x.from)!)) }
   }
