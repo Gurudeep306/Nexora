@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "cache/target",
+ "title": "A wished average",
+ "data": {
+  "t0": 2,
+  "h0": 0.9,
+  "t1": 2,
+  "penalty": 40,
+  "wish": 6
+ }
+}

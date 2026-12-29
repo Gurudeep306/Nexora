@@ -1,0 +1,23 @@
+# Real hardware for the Computer Organisation course
+
+Modelled in code, rendered with Blender's path tracer. All models are our own: no photo, no licence question. Marks on the chips are invented.
+
+```bash
+python3 -m venv /tmp/bl && /tmp/bl/bin/pip install bpy pillow       # Blender as a Python package
+/tmp/bl/bin/python scripts/coa/parts/render.py cpu dimm              # FAST=1 for a quick look; pictures land in /tmp/coa-parts
+```
+
+| File | Holds |
+|---|---|
+| `kit.py` | Surfaces (`M`), shapes (`box`, `slab`, `poly`, `cyl`, `text`, `many`), light, camera (`shoot`). 1 unit = 1 cm |
+| `models.py` | One function for each part: `cpu`, `dimm`, `ssd`, `dip`, `disk`, small `chip` and `cap` |
+| `models_things.py` | Everyday things for the stories, all equally large in the picture (`WEB=public/coa/things render.py counter-1`) |
+| `models_memory.py` | Pictures that carry marks and moving layers for chapters 8 and 10: opened disk, platters, washing machines, letterboxes, bookshelves, record player, baggage belt |
+| `memory.py` | Renders those into `public/coa/memory/`, seen straight from above, so that a photo panel can draw on them |
+| `models_machines.py` | Chapter 18: an opened watch, phone and server, and the aisle of a supercomputer |
+| `models_safe.py` | 14-07 and 16-04: a case with four drives (all in, all out), a board with two processors, a memory module with nine chips |
+| `models_gpu.py`, `models_mem.py` | Chapters 15 and 16: graphics card, its chip and one group of lanes; memory bank, stacked memory, flash chip and its cells |
+| `render.py` | Which part is shown how. Three-quarter from above, light from the upper left, clear background with a soft shadow |
+| `bench.py` | A drawing of a figure as a circuit board, straight from above (made for all figures by `../boards.mjs`) |
+
+A new group of parts gets its own `models_<group>.py` and uses `kit.py` as it is.

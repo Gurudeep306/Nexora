@@ -1,0 +1,75 @@
+{
+ "kind": "computer",
+ "view": "revision/signs",
+ "title": "Which part is asked?",
+ "wide": true,
+ "hint": "Read the words, name the part, and only then press next.",
+ "data": {
+  "cases": [
+   {
+    "name": "Return address",
+    "words": "“Which address is on the stack after the CALL?”",
+    "part": "pc",
+    "chapter": "Chapter 4: instructions",
+    "sign": "An address that is saved, or an offset, is about PC",
+    "move": "Write the address after this instruction, not of it. Then count in the unit that memory uses, bytes or words."
+   },
+   {
+    "name": "Overflow",
+    "words": "“Which flags are set after adding 0x7F and 0x01?”",
+    "part": "alu",
+    "chapter": "Chapter 5: the ALU",
+    "sign": "Flags, carries and adders are about the ALU",
+    "move": "Add bit by bit. Carry looks at what leaves the last place; overflow asks whether the sign can be right."
+   },
+   {
+    "name": "Dependence",
+    "words": "“How many cycles do these five instructions take?”",
+    "part": "D",
+    "chapter": "Chapter 7: pipelining",
+    "sign": "A list of instructions and stages is about the pipeline",
+    "move": "Draw rows and cycles. Mark which line needs a value of the line before, and ask first whether values are forwarded."
+   },
+   {
+    "name": "Chips",
+    "words": "“How many chips, and which address lines choose one?”",
+    "part": "memory",
+    "chapter": "Chapter 8: main memory",
+    "sign": "Chips and address lines are about main memory",
+    "move": "Compare the shapes: rows of chips give more words, chips side by side give wider words."
+   },
+   {
+    "name": "Tag bits",
+    "words": "“How many bits has the tag?”",
+    "part": "cache",
+    "chapter": "Chapter 9: cache",
+    "sign": "Tag, set, block and line are about the cache",
+    "move": "Cut the address from the right: offset from the block size, then index from the number of sets. The tag is the rest."
+   },
+   {
+    "name": "Page fault",
+    "words": "“One access in 100,000 finds no page in memory.”",
+    "part": "table",
+    "chapter": "Chapter 10: virtual memory",
+    "sign": "Pages, frames and faults are about the page table",
+    "move": "Bring everything to one unit first. The disk counts in milliseconds, memory in nanoseconds."
+   },
+   {
+    "name": "Rotation",
+    "words": "“The disk turns 7200 times a minute.”",
+    "part": "disk",
+    "chapter": "Chapter 10: disk",
+    "sign": "Turns, tracks and sectors are about the disk",
+    "move": "Find the time of one turn. On average half a turn is waited, and then the sectors pass under the head."
+   },
+   {
+    "name": "Cycle stealing",
+    "words": "“What share of its cycles does the processor lose?”",
+    "part": "dma",
+    "chapter": "Chapter 11: input and output",
+    "sign": "Lost cycles and count registers are about DMA",
+    "move": "How often does a word arrive, and how long is the bus busy with it? The share is the second over the first."
+   }
+  ]
+ }
+}

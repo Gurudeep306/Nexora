@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "cache/split",
+ "title": "Cut a hex address",
+ "data": {
+  "tries": [
+   "0x3A7C",
+   "0x3A80",
+   "0xFA7C"
+  ],
+  "bits": 16,
+  "size": 4096,
+  "block": 16
+ }
+}

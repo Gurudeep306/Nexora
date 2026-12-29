@@ -1,0 +1,14 @@
+{
+ "kind": "computer",
+ "view": "disk/translate",
+ "title": "One address on its way",
+ "hint": "Try all three addresses.",
+ "wide": true,
+ "data": {
+  "tries": [
+   "2ABC",
+   "1F04",
+   "3010"
+  ]
+ }
+}

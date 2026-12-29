@@ -1,0 +1,14 @@
+{
+ "kind": "computer",
+ "view": "modes/slide",
+ "title": "An absolute address after the move",
+ "data": {
+  "start": 200,
+  "length": 40,
+  "at": 6,
+  "target": 30,
+  "by": 40,
+  "most": 60,
+  "how": "absolute"
+ }
+}

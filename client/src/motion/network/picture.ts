@@ -339,7 +339,9 @@ export interface LanesPanel extends Base {
   now?: number
 }
 
-export type Panel = MapPanel | TimePanel | HeaderPanel | BitsPanel | LinePanel | UnitPanel | RulerPanel | TablePanel | FormulaPanel | PlotPanel | StatesPanel | LanesPanel | SqlPanel | RelPanel
+/** Kinds of another course (../computer/panels/), registered with addPanels(). */
+type ComputerPanel = import('../computer/picture.ts').ComputerPanel
+export type Panel = ComputerPanel | MapPanel | TimePanel | HeaderPanel | BitsPanel | LinePanel | UnitPanel | RulerPanel | TablePanel | FormulaPanel | PlotPanel | StatesPanel | LanesPanel | SqlPanel | RelPanel
 export type PanelKind = Panel['kind']
 
 /** A lesson of the library whose steps are drawn as panels: one list for each frame. */

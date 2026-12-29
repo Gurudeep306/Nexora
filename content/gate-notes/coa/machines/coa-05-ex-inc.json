@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "alu/codes",
+ "title": "The code 101",
+ "data": {
+  "a": 7,
+  "b": 9,
+  "code": "101",
+  "table": false
+ }
+}

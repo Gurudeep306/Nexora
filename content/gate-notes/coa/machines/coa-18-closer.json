@@ -1,0 +1,23 @@
+{
+  "kind": "computer",
+  "view": "whole/reach",
+  "title": "Why everything moves closer",
+  "wide": true,
+  "hint": "Step through the machines.",
+  "data": {
+    "clocks": [
+      [
+        "Zuse Z3, 5 Hz",
+        5.33
+      ],
+      [
+        "Intel 4004, 740 kHz",
+        740000
+      ],
+      [
+        "A core today, 3.2 GHz",
+        3200000000.0
+      ]
+    ]
+  }
+}

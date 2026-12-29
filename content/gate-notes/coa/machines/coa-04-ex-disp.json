@@ -1,0 +1,33 @@
+{
+ "kind": "computer",
+ "view": "modes/trail",
+ "title": "A register plus a constant",
+ "data": {
+  "regs": {
+   "R2": 600
+  },
+  "mem": [
+   {
+    "a": 600,
+    "v": 4
+   },
+   {
+    "a": 608,
+    "v": 15
+   },
+   {
+    "a": 616,
+    "v": 23
+   }
+  ],
+  "cases": [
+   {
+    "name": "Displacement",
+    "text": "LOAD R1, 16(R2)",
+    "mode": "displacement",
+    "a": 16,
+    "reg": "R2"
+   }
+  ]
+ }
+}

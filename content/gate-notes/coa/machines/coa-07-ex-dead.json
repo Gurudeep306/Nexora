@@ -1,0 +1,19 @@
+{
+ "kind": "computer",
+ "view": "hazards/moves",
+ "title": "A store that nobody sees",
+ "data": {
+  "tries": [
+   {
+    "name": "Store twice",
+    "before": [
+     "R1 > M",
+     "R2 > M"
+    ],
+    "after": [
+     "R2 > M"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "Four lockers at the swimming pool",
+ "wide": true,
+ "hint": "The number of a door and what lies behind it are two different things.",
+ "data": {
+  "steps": [
+   {
+    "title": "The key says 1",
+    "why": "Meera has a key with the number 1. She does not search. The number alone tells her which door to open.",
+    "panels": [
+     {
+      "id": "m",
+      "kind": "memory",
+      "title": "Lockers",
+      "cells": [
+       {
+        "addr": "0",
+        "v": "shoes"
+       },
+       {
+        "addr": "1",
+        "v": "a bag",
+        "tone": "now"
+       },
+       {
+        "addr": "2",
+        "v": ""
+       },
+       {
+        "addr": "3",
+        "v": "a book"
+       }
+      ],
+      "pointers": [
+       {
+        "id": "k",
+        "name": "key",
+        "at": "1",
+        "tone": "now"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "She looks inside",
+    "why": "In locker 1 lies a bag. She looks and shuts the door again. The bag is still there, and she could look a second time.",
+    "panels": [
+     {
+      "id": "m",
+      "kind": "memory",
+      "title": "Lockers",
+      "cells": [
+       {
+        "addr": "0",
+        "v": "shoes"
+       },
+       {
+        "addr": "1",
+        "v": "a bag",
+        "tone": "seen"
+       },
+       {
+        "addr": "2",
+        "v": ""
+       },
+       {
+        "addr": "3",
+        "v": "a book"
+       }
+      ],
+      "pointers": [
+       {
+        "id": "k",
+        "name": "key",
+        "at": "1",
+        "tone": "seen"
+       }
+      ]
+     }
+    ],
+    "result": "Looking changes nothing"
+   },
+   {
+    "title": "Another key, another door",
+    "why": "With the key number 3 she opens the last locker. The way is no longer than to the first: she only needs the number.",
+    "panels": [
+     {
+      "id": "m",
+      "kind": "memory",
+      "title": "Lockers",
+      "cells": [
+       {
+        "addr": "0",
+        "v": "shoes"
+       },
+       {
+        "addr": "1",
+        "v": "a bag"
+       },
+       {
+        "addr": "2",
+        "v": ""
+       },
+       {
+        "addr": "3",
+        "v": "a book",
+        "tone": "now"
+       }
+      ],
+      "pointers": [
+       {
+        "id": "k",
+        "name": "key",
+        "at": "3",
+        "tone": "now"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "She puts something in",
+    "why": "Only one thing fits into a locker here. She puts in a towel, and the book has to go.",
+    "panels": [
+     {
+      "id": "m",
+      "kind": "memory",
+      "title": "Lockers",
+      "cells": [
+       {
+        "addr": "0",
+        "v": "shoes"
+       },
+       {
+        "addr": "1",
+        "v": "a bag"
+       },
+       {
+        "addr": "2",
+        "v": ""
+       },
+       {
+        "addr": "3",
+        "v": "a towel",
+        "tone": "done"
+       }
+      ],
+      "pointers": [
+       {
+        "id": "k",
+        "name": "key",
+        "at": "3",
+        "tone": "done"
+       }
+      ]
+     }
+    ],
+    "result": "Putting in replaces what was there"
+   }
+  ]
+ }
+}

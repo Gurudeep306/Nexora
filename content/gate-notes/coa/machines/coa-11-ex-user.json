@@ -1,0 +1,122 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "A program forges its way in",
+ "data": {
+  "steps": [
+   {
+    "title": "An ordinary program",
+    "why": "In user mode it may write to its own stack. That is no secret and no danger.",
+    "panels": [
+     {
+      "id": "r",
+      "kind": "memory",
+      "title": "Processor",
+      "cells": [
+       {
+        "addr": "PC",
+        "v": "240"
+       },
+       {
+        "addr": "mode",
+        "v": "user"
+       }
+      ]
+     },
+     {
+      "id": "s",
+      "kind": "memory",
+      "title": "Stack",
+      "cells": [
+       {
+        "addr": "top",
+        "v": ""
+       },
+       {
+        "addr": "next",
+        "v": ""
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "It writes two words",
+    "why": "They look exactly like what an interrupt would have saved.",
+    "panels": [
+     {
+      "id": "r",
+      "kind": "memory",
+      "title": "Processor",
+      "cells": [
+       {
+        "addr": "PC",
+        "v": "242"
+       },
+       {
+        "addr": "mode",
+        "v": "user"
+       }
+      ]
+     },
+     {
+      "id": "s",
+      "kind": "memory",
+      "title": "Stack",
+      "cells": [
+       {
+        "addr": "top",
+        "v": "system",
+        "tone": "now"
+       },
+       {
+        "addr": "next",
+        "v": "500",
+        "tone": "now"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "It runs RETI",
+    "why": "The instruction believes the stack. At 500 stands the program’s own code, and it now runs in system mode.",
+    "panels": [
+     {
+      "id": "r",
+      "kind": "memory",
+      "title": "Processor",
+      "cells": [
+       {
+        "addr": "PC",
+        "v": "500",
+        "tone": "bad"
+       },
+       {
+        "addr": "mode",
+        "v": "system",
+        "tone": "bad"
+       }
+      ]
+     },
+     {
+      "id": "s",
+      "kind": "memory",
+      "title": "Stack",
+      "cells": [
+       {
+        "addr": "top",
+        "v": ""
+       },
+       {
+        "addr": "next",
+        "v": ""
+       }
+      ]
+     }
+    ],
+    "result": "so RETI must be refused in user mode"
+   }
+  ]
+ }
+}

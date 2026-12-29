@@ -1,0 +1,679 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "Cooking, a phone call, the doorbell",
+ "hint": "The last note written is the first one needed.",
+ "data": {
+  "steps": [
+   {
+    "title": "You cook from a recipe",
+    "why": "You are at line 7. As long as nobody disturbs you, your finger on the line is all you need to remember.",
+    "panels": [
+     {
+      "id": "things",
+      "kind": "board",
+      "wide": {
+       "cols": 62,
+       "rows": 11.6,
+       "plain": true,
+       "wires": [],
+       "parts": [
+        {
+         "id": "pot",
+         "shape": "photo",
+         "photo": "pot",
+         "name": "The kitchen",
+         "at": [
+          8.0,
+          0,
+          12,
+          9.0
+         ]
+        },
+        {
+         "id": "phone",
+         "shape": "photo",
+         "photo": "phone",
+         "name": "The phone",
+         "at": [
+          25.0,
+          0,
+          12,
+          9.0
+         ]
+        },
+        {
+         "id": "door",
+         "shape": "photo",
+         "photo": "door",
+         "name": "The door",
+         "at": [
+          42.0,
+          0,
+          12,
+          9.0
+         ]
+        }
+       ]
+      },
+      "narrow": {
+       "cols": 23.6,
+       "rows": 8.3,
+       "plain": true,
+       "wires": [],
+       "parts": [
+        {
+         "id": "pot",
+         "shape": "photo",
+         "photo": "pot",
+         "name": "The kitchen",
+         "at": [
+          0.0,
+          0,
+          7.6,
+          5.699999999999999
+         ]
+        },
+        {
+         "id": "phone",
+         "shape": "photo",
+         "photo": "phone",
+         "name": "The phone",
+         "at": [
+          8.0,
+          0,
+          7.6,
+          5.699999999999999
+         ]
+        },
+        {
+         "id": "door",
+         "shape": "photo",
+         "photo": "door",
+         "name": "The door",
+         "at": [
+          16.0,
+          0,
+          7.6,
+          5.699999999999999
+         ]
+        }
+       ]
+      },
+      "tones": {
+       "pot": "now"
+      }
+     },
+     {
+      "id": "n",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "3",
+        "v": ""
+       },
+       {
+        "addr": "2",
+        "v": ""
+       },
+       {
+        "addr": "1",
+        "v": ""
+       }
+      ],
+      "title": "Notes, the newest on top"
+     },
+     {
+      "id": "d",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "now",
+        "v": "recipe, line 7",
+        "tone": "now"
+       }
+      ],
+      "title": "What you are doing",
+      "beside": true
+     }
+    ]
+   },
+   {
+    "title": "The phone rings",
+    "why": "Before you go you write “recipe, line 8” on a note: the line where you will go on, not the one you have just done.",
+    "panels": [
+     {
+      "id": "things",
+      "kind": "board",
+      "wide": {
+       "cols": 62,
+       "rows": 11.6,
+       "plain": true,
+       "wires": [],
+       "parts": [
+        {
+         "id": "pot",
+         "shape": "photo",
+         "photo": "pot",
+         "name": "The kitchen",
+         "at": [
+          8.0,
+          0,
+          12,
+          9.0
+         ]
+        },
+        {
+         "id": "phone",
+         "shape": "photo",
+         "photo": "phone",
+         "name": "The phone",
+         "at": [
+          25.0,
+          0,
+          12,
+          9.0
+         ]
+        },
+        {
+         "id": "door",
+         "shape": "photo",
+         "photo": "door",
+         "name": "The door",
+         "at": [
+          42.0,
+          0,
+          12,
+          9.0
+         ]
+        }
+       ]
+      },
+      "narrow": {
+       "cols": 23.6,
+       "rows": 8.3,
+       "plain": true,
+       "wires": [],
+       "parts": [
+        {
+         "id": "pot",
+         "shape": "photo",
+         "photo": "pot",
+         "name": "The kitchen",
+         "at": [
+          0.0,
+          0,
+          7.6,
+          5.699999999999999
+         ]
+        },
+        {
+         "id": "phone",
+         "shape": "photo",
+         "photo": "phone",
+         "name": "The phone",
+         "at": [
+          8.0,
+          0,
+          7.6,
+          5.699999999999999
+         ]
+        },
+        {
+         "id": "door",
+         "shape": "photo",
+         "photo": "door",
+         "name": "The door",
+         "at": [
+          16.0,
+          0,
+          7.6,
+          5.699999999999999
+         ]
+        }
+       ]
+      },
+      "tones": {
+       "phone": "now"
+      }
+     },
+     {
+      "id": "n",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "3",
+        "v": ""
+       },
+       {
+        "addr": "2",
+        "v": ""
+       },
+       {
+        "addr": "1",
+        "v": "recipe, line 8",
+        "tone": "now"
+       }
+      ],
+      "title": "Notes, the newest on top"
+     },
+     {
+      "id": "d",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "now",
+        "v": "on the phone",
+        "tone": "now"
+       }
+      ],
+      "title": "What you are doing",
+      "beside": true
+     }
+    ]
+   },
+   {
+    "title": "In the middle of the call, the doorbell",
+    "why": "One more note, on top of the first: “phone, Asha waits”. The first note is still there, under it.",
+    "panels": [
+     {
+      "id": "things",
+      "kind": "board",
+      "wide": {
+       "cols": 62,
+       "rows": 11.6,
+       "plain": true,
+       "wires": [],
+       "parts": [
+        {
+         "id": "pot",
+         "shape": "photo",
+         "photo": "pot",
+         "name": "The kitchen",
+         "at": [
+          8.0,
+          0,
+          12,
+          9.0
+         ]
+        },
+        {
+         "id": "phone",
+         "shape": "photo",
+         "photo": "phone",
+         "name": "The phone",
+         "at": [
+          25.0,
+          0,
+          12,
+          9.0
+         ]
+        },
+        {
+         "id": "door",
+         "shape": "photo",
+         "photo": "door",
+         "name": "The door",
+         "at": [
+          42.0,
+          0,
+          12,
+          9.0
+         ]
+        }
+       ]
+      },
+      "narrow": {
+       "cols": 23.6,
+       "rows": 8.3,
+       "plain": true,
+       "wires": [],
+       "parts": [
+        {
+         "id": "pot",
+         "shape": "photo",
+         "photo": "pot",
+         "name": "The kitchen",
+         "at": [
+          0.0,
+          0,
+          7.6,
+          5.699999999999999
+         ]
+        },
+        {
+         "id": "phone",
+         "shape": "photo",
+         "photo": "phone",
+         "name": "The phone",
+         "at": [
+          8.0,
+          0,
+          7.6,
+          5.699999999999999
+         ]
+        },
+        {
+         "id": "door",
+         "shape": "photo",
+         "photo": "door",
+         "name": "The door",
+         "at": [
+          16.0,
+          0,
+          7.6,
+          5.699999999999999
+         ]
+        }
+       ]
+      },
+      "tones": {
+       "door": "now"
+      }
+     },
+     {
+      "id": "n",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "3",
+        "v": ""
+       },
+       {
+        "addr": "2",
+        "v": "phone, Asha waits",
+        "tone": "now"
+       },
+       {
+        "addr": "1",
+        "v": "recipe, line 8"
+       }
+      ],
+      "title": "Notes, the newest on top"
+     },
+     {
+      "id": "d",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "now",
+        "v": "at the door",
+        "tone": "now"
+       }
+      ],
+      "title": "What you are doing",
+      "beside": true
+     }
+    ]
+   },
+   {
+    "title": "Back again: take the top note",
+    "why": "The door is done. The note on top says where to go: to the phone. You throw the note away, and the other one is on top now.",
+    "panels": [
+     {
+      "id": "things",
+      "kind": "board",
+      "wide": {
+       "cols": 62,
+       "rows": 11.6,
+       "plain": true,
+       "wires": [],
+       "parts": [
+        {
+         "id": "pot",
+         "shape": "photo",
+         "photo": "pot",
+         "name": "The kitchen",
+         "at": [
+          8.0,
+          0,
+          12,
+          9.0
+         ]
+        },
+        {
+         "id": "phone",
+         "shape": "photo",
+         "photo": "phone",
+         "name": "The phone",
+         "at": [
+          25.0,
+          0,
+          12,
+          9.0
+         ]
+        },
+        {
+         "id": "door",
+         "shape": "photo",
+         "photo": "door",
+         "name": "The door",
+         "at": [
+          42.0,
+          0,
+          12,
+          9.0
+         ]
+        }
+       ]
+      },
+      "narrow": {
+       "cols": 23.6,
+       "rows": 8.3,
+       "plain": true,
+       "wires": [],
+       "parts": [
+        {
+         "id": "pot",
+         "shape": "photo",
+         "photo": "pot",
+         "name": "The kitchen",
+         "at": [
+          0.0,
+          0,
+          7.6,
+          5.699999999999999
+         ]
+        },
+        {
+         "id": "phone",
+         "shape": "photo",
+         "photo": "phone",
+         "name": "The phone",
+         "at": [
+          8.0,
+          0,
+          7.6,
+          5.699999999999999
+         ]
+        },
+        {
+         "id": "door",
+         "shape": "photo",
+         "photo": "door",
+         "name": "The door",
+         "at": [
+          16.0,
+          0,
+          7.6,
+          5.699999999999999
+         ]
+        }
+       ]
+      },
+      "tones": {
+       "phone": "now"
+      }
+     },
+     {
+      "id": "n",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "3",
+        "v": ""
+       },
+       {
+        "addr": "2",
+        "v": ""
+       },
+       {
+        "addr": "1",
+        "v": "recipe, line 8",
+        "tone": "now"
+       }
+      ],
+      "title": "Notes, the newest on top"
+     },
+     {
+      "id": "d",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "now",
+        "v": "on the phone",
+        "tone": "now"
+       }
+      ],
+      "title": "What you are doing",
+      "beside": true
+     }
+    ]
+   },
+   {
+    "title": "And once more",
+    "why": "The call is over. The last note leads back to line 8. The notes came off in the opposite order, and nothing was mixed up.",
+    "panels": [
+     {
+      "id": "things",
+      "kind": "board",
+      "wide": {
+       "cols": 62,
+       "rows": 11.6,
+       "plain": true,
+       "wires": [],
+       "parts": [
+        {
+         "id": "pot",
+         "shape": "photo",
+         "photo": "pot",
+         "name": "The kitchen",
+         "at": [
+          8.0,
+          0,
+          12,
+          9.0
+         ]
+        },
+        {
+         "id": "phone",
+         "shape": "photo",
+         "photo": "phone",
+         "name": "The phone",
+         "at": [
+          25.0,
+          0,
+          12,
+          9.0
+         ]
+        },
+        {
+         "id": "door",
+         "shape": "photo",
+         "photo": "door",
+         "name": "The door",
+         "at": [
+          42.0,
+          0,
+          12,
+          9.0
+         ]
+        }
+       ]
+      },
+      "narrow": {
+       "cols": 23.6,
+       "rows": 8.3,
+       "plain": true,
+       "wires": [],
+       "parts": [
+        {
+         "id": "pot",
+         "shape": "photo",
+         "photo": "pot",
+         "name": "The kitchen",
+         "at": [
+          0.0,
+          0,
+          7.6,
+          5.699999999999999
+         ]
+        },
+        {
+         "id": "phone",
+         "shape": "photo",
+         "photo": "phone",
+         "name": "The phone",
+         "at": [
+          8.0,
+          0,
+          7.6,
+          5.699999999999999
+         ]
+        },
+        {
+         "id": "door",
+         "shape": "photo",
+         "photo": "door",
+         "name": "The door",
+         "at": [
+          16.0,
+          0,
+          7.6,
+          5.699999999999999
+         ]
+        }
+       ]
+      },
+      "tones": {
+       "pot": "now"
+      }
+     },
+     {
+      "id": "n",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "3",
+        "v": ""
+       },
+       {
+        "addr": "2",
+        "v": ""
+       },
+       {
+        "addr": "1",
+        "v": ""
+       }
+      ],
+      "title": "Notes, the newest on top"
+     },
+     {
+      "id": "d",
+      "kind": "memory",
+      "cells": [
+       {
+        "addr": "now",
+        "v": "recipe, line 8",
+        "tone": "now"
+       }
+      ],
+      "title": "What you are doing",
+      "beside": true
+     }
+    ],
+    "result": "Last in, first out"
+   }
+  ]
+ }
+}

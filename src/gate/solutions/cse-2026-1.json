@@ -1699,7 +1699,7 @@
           "reason": "Immediate cannot hold a pointer target (that is indirect), and a constant needs no address calculation, so S–4 is wrong."
         }
       ],
-      "shortcut": "Variable offset (index register) ⇒ array; constant offset (displacement) ⇒ record field; address stored in memory ⇒ pointer; value in the instruction ⇒ constant. Only (B) has P–4 and Q–2 together.",
+      "shortcut": "Sure pairs: immediate – constant (P–4), indirect – pointer (Q–2). Only **B** has both.\n\n- **Works when:** the first two pairs already decide, as here.\n- **Fails when:** two options share these pairs. Then ask for “base with index”: the element of an array.",
       "pitfalls": [
         "Confusing \"base with index\" and \"base with displacement\": the index is a run-time register (array subscript), the displacement is a compile-time constant (field offset).",
         "Matching indirect with a record because records are \"accessed through a base\"."
@@ -1797,7 +1797,7 @@
           "reason": "Two LOADs, a register–register ADD and a STORE: the only sequence that respects the load-store rule and computes Z = X + Y."
         }
       ],
-      "shortcut": "In a load-store ISA every ADD must look like `ADD Rd, Rs, Rt`. Only (D) has such an ADD.",
+      "shortcut": "Cross out every option whose `ADD` names X, Y or Z. That removes A, B and C at once. **D** is left: two LOADs, ADD on registers, one STORE.\n\n- **Works when:** the question names a load-store machine.\n- **Fails when:** arithmetic may read memory: then C would be legal too.",
       "pitfalls": [
         "Picking the shortest sequence (A) — that is a memory-memory architecture.",
         "Thinking one LOAD is enough (B): Y and Z are still memory operands of ADD."
@@ -1867,7 +1867,7 @@
           "reason": "An output dependence; writes complete in program order in the in-order pipeline, so the final value is always correct."
         }
       ],
-      "shortcut": "Only a value flowing from producer to consumer (RAW) is a hazard in the basic pipeline; RAR is never a hazard.",
+      "shortcut": "A hazard needs a **value** that is not there yet: read after write, option (B). WAR and WAW share only a name, two reads share nothing dangerous.\n\n- **Works when:** a plain in-order pipeline is meant, as the single key shows.\n- **Fails when:** the text says that instructions finish out of order. Then WAR and WAW can be hazards too.",
       "pitfalls": [
         "Choosing WAR/WAW because they are called \"hazards\" in out-of-order (Tomasulo/scoreboard) designs — the question is about a pipelined processor in general, where RAW is the data hazard.",
         "Thinking RAR needs ordering."
@@ -4523,7 +4523,7 @@
           "reason": "Both the sign and the quantity are wrong ($K$ instead of $L$)."
         }
       ],
-      "shortcut": "Doubling associativity moves one bit from index to tag; $2^L$-way moves $L$ bits ⇒ $N = M + L$, independent of the sizes.",
+      "shortcut": "Going from 1 to $K = 2^L$ ways halves the sets $L$ times. Each time the index gives one bit to the tag: $N = M + L$, A.\n\n- **Works when:** capacity and block stay the same.\n- **Fails when:** you mix up $K$ and $L$: 8 ways add 3 bits, not 8.",
       "pitfalls": [
         "Confusing $K$ (number of ways) with $L = \\log_2 K$ (bits moved).",
         "Thinking the tag shrinks with associativity — it grows because the index shrinks."
@@ -7682,7 +7682,7 @@
         "number": 77.3,
         "matchesKey": true
       },
-      "shortcut": "$T = \\text{(total tracks moved)} \\times 1 + N\\left(\\frac{T_{rot}}{2} + \\frac{T_{rot}}{400}\\right) = 17 + 30(2.01) = 77.3$ ms.",
+      "shortcut": "Two lines: tracks moved $5 + 7 + 5 = 17$ ms. Sectors $30 \\times (2 + 0.01) = 60.3$ ms. Together 77.3 ms.\n\n- **Works when:** every sector on a track has a random place.\n- **Fails when:** the sectors of a track stand in a row. Then only 3 waits are paid.",
       "pitfalls": [
         "Paying the rotational latency once per track instead of once per sector — the sectors are randomly located, so each needs its own average wait.",
         "Using the full rotation (4 ms) instead of the average half-rotation as latency.",
@@ -7792,7 +7792,7 @@
         "number": 95,
         "matchesKey": true
       },
-      "shortcut": "Group by stalls per instruction: 1 stall — LOAD, IMUL, FADD, FSUB (15+10+10+5 = 40 instr); 2 stalls — IDIV, FMUL (5+15 = 20); 3 stalls — FDIV (5). Total 40×1 + 20×2 + 5×3 = 40 + 40 + 15 = 95.",
+      "shortcut": "Clock 1 ns: stalls of one instruction are $\\lceil t \\rceil - 1$. So 1.x costs 1, 2.x costs 2, 3.x costs 3. $(15 + 10 + 10 + 5) \\cdot 1 + (5 + 15) \\cdot 2 + 5 \\cdot 3 = 40 + 40 + 15 = 95$.\n\n- **Works when:** the clock is given and the latch time is ignored.\n- **Fails when:** a time is a whole number of cycles. Then do not round further up.",
       "pitfalls": [
         "Rounding 2.5 or 1.5 to the nearest integer instead of up — a 2.5 ns operation needs 3 full cycles.",
         "Counting ⌈t⌉ instead of ⌈t⌉ − 1 cycles for each multi-cycle instruction (gives 95 + 65 = 160).",

@@ -1,0 +1,23 @@
+{
+ "kind": "computer",
+ "view": "pipeline/compare",
+ "title": "Old machine against pipeline",
+ "wide": true,
+ "hint": "Give both machines the same clock. Then cycles alone would do.",
+ "data": {
+  "old": {
+   "ghz": 2,
+   "cycles": 5
+  },
+  "now": {
+   "ghz": 1.6
+  },
+  "parts": [
+   {
+    "name": "Stalls",
+    "share": 25,
+    "lost": 2
+   }
+  ]
+ }
+}

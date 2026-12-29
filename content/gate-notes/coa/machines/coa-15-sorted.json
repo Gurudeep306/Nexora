@@ -1,0 +1,28 @@
+{
+  "kind": "computer",
+  "view": "gpu/sorted",
+  "title": "Friends of one mind",
+  "wide": true,
+  "hint": "Sort the values first.",
+  "data": {
+    "values": [
+      12,
+      81,
+      33,
+      95,
+      70,
+      8,
+      64,
+      27,
+      55,
+      19,
+      90,
+      41,
+      3,
+      77,
+      22,
+      68
+    ],
+    "width": 8
+  }
+}

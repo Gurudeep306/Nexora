@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "memory/refresh",
+ "title": "Eight chips at the same time",
+ "hint": "Count the rows of one chip only.",
+ "data": {
+  "rows": 2048,
+  "ns": 60,
+  "ms": 8,
+  "chips": 8
+ }
+}

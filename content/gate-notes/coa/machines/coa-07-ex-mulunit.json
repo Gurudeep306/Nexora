@@ -1,0 +1,20 @@
+{
+ "kind": "computer",
+ "view": "hazards/run",
+ "title": "One multiplier",
+ "data": {
+  "cycles": {
+   "MUL": 2
+  },
+  "programs": [
+   {
+    "name": "Two MULs",
+    "lines": [
+     "MUL R1, R2, R3",
+     "MUL R4, R5, R6",
+     "ADD R7, R2, R3"
+    ]
+   }
+  ]
+ }
+}

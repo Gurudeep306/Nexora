@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "disk/split",
+ "title": "An address of 46 bits",
+ "hint": "Find the page size that fits.",
+ "wide": true,
+ "data": {
+  "bits": 46,
+  "levels": 3,
+  "entry": 4,
+  "p": 12
+ }
+}

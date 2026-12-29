@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "disk/table",
+ "title": "One flat table",
+ "hint": "Take 48 bits.",
+ "data": {
+  "bits": 32,
+  "page": 4096,
+  "entry": 4
+ }
+}

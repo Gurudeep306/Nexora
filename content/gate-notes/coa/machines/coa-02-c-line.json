@@ -1,0 +1,21 @@
+{
+ "kind": "computer",
+ "view": "cpu/line",
+ "title": "One line of C falls apart",
+ "wide": true,
+ "hint": "Write your own line. How many instructions will it need? Guess first.",
+ "data": {
+  "tries": [
+   "x = a + b",
+   "x = a + b - 3",
+   "x = (a - b) * 4",
+   "a = a + 1"
+  ],
+  "vars": {
+   "a": 9,
+   "b": 4,
+   "x": 0
+  },
+  "from": 20
+ }
+}

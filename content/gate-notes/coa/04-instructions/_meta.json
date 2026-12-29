@@ -1,0 +1,5 @@
+{
+  "title": "Instructions",
+  "summary": "What stands in the bits of an instruction, how it finds its numbers, how it jumps and calls, and how to follow a whole program by hand.",
+  "flow": true
+}

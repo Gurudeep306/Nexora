@@ -1,0 +1,120 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "An interrupt between two halves",
+ "data": {
+  "steps": [
+   {
+    "title": "First half: the status is back",
+    "why": "Interrupts are allowed again, and the mode is user. PC still points into the system.",
+    "panels": [
+     {
+      "id": "r",
+      "kind": "memory",
+      "title": "Processor",
+      "cells": [
+       {
+        "addr": "PC",
+        "v": "8064"
+       },
+       {
+        "addr": "mode",
+        "v": "user",
+        "tone": "now"
+       }
+      ]
+     },
+     {
+      "id": "s",
+      "kind": "memory",
+      "title": "Stack",
+      "cells": [
+       {
+        "addr": "PC",
+        "v": "1024"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Just now a request comes",
+    "why": "The processor saves what it finds: user mode, and an address of the system.",
+    "panels": [
+     {
+      "id": "r",
+      "kind": "memory",
+      "title": "Processor",
+      "cells": [
+       {
+        "addr": "PC",
+        "v": "8100",
+        "tone": "now"
+       },
+       {
+        "addr": "mode",
+        "v": "system",
+        "tone": "now"
+       }
+      ]
+     },
+     {
+      "id": "s",
+      "kind": "memory",
+      "title": "Stack",
+      "cells": [
+       {
+        "addr": "mode",
+        "v": "user",
+        "tone": "now"
+       },
+       {
+        "addr": "PC",
+        "v": "8064",
+        "tone": "now"
+       },
+       {
+        "addr": "older",
+        "v": "1024"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The way back is refused",
+    "why": "A user may not fetch from 8064. The second half of the return can never run.",
+    "panels": [
+     {
+      "id": "r",
+      "kind": "memory",
+      "title": "Processor",
+      "cells": [
+       {
+        "addr": "PC",
+        "v": "8064",
+        "tone": "bad"
+       },
+       {
+        "addr": "mode",
+        "v": "user"
+       }
+      ]
+     },
+     {
+      "id": "s",
+      "kind": "memory",
+      "title": "Stack",
+      "cells": [
+       {
+        "addr": "older",
+        "v": "1024"
+       }
+      ]
+     }
+    ],
+    "result": "the program is stuck"
+   }
+  ]
+ }
+}

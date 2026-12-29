@@ -1,0 +1,16 @@
+{
+ "kind": "computer",
+ "view": "control/decode",
+ "title": "A field of three bits",
+ "data": {
+  "names": [
+   "none",
+   "Add",
+   "Sub",
+   "And",
+   "Or",
+   "Slt"
+  ],
+  "code": "010"
+ }
+}

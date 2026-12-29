@@ -1,0 +1,35 @@
+{
+ "kind": "computer",
+ "view": "io/saved",
+ "title": "Which address is saved?",
+ "hint": "Interrupt another instruction, or count in words.",
+ "wide": true,
+ "data": {
+  "start": 200,
+  "bytes": 4,
+  "lines": [
+   {
+    "text": "LI R1, 3",
+    "words": 1
+   },
+   {
+    "text": "LOAD R2, X",
+    "words": 2
+   },
+   {
+    "text": "ADD R2, R2, R1",
+    "words": 1
+   },
+   {
+    "text": "STORE R2, X",
+    "words": 2
+   },
+   {
+    "text": "HALT",
+    "words": 1
+   }
+  ],
+  "during": 2,
+  "unit": "byte"
+ }
+}

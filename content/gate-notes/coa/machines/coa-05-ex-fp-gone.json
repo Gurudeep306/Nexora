@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "fpu/add",
+ "title": "16 + 0.5 − 16",
+ "wide": true,
+ "data": {
+  "tries": [
+   "16 + 0.5"
+  ]
+ }
+}

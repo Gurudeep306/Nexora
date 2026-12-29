@@ -1,0 +1,16 @@
+{
+ "kind": "computer",
+ "view": "hazards/predictor",
+ "title": "A guess that learns",
+ "wide": true,
+ "hint": "Compare one bit and two bits on the same branch.",
+ "data": {
+  "bits": 2,
+  "start": 0,
+  "tries": [
+   "TTTNTTTN",
+   "TNTNTNTN",
+   "TTTTTTTT"
+  ]
+ }
+}

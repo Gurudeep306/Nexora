@@ -1,0 +1,21 @@
+/* A triangle on a magnified screen. */
+.ot-stage { position: relative; overflow: hidden; border-radius: var(--r-md); background: #060709; cursor: crosshair; touch-action: none; }
+.ot-stage canvas { display: block; width: 100%; height: auto; }
+.ot-stage svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ot-stage polygon { fill: none; stroke: rgb(255 255 255 / .85); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.ot-stage rect { fill: none; stroke: #fff; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.ot-stage circle { fill: #fff; }
+.ot-stage button { position: absolute; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: grab; transform: translate(-50%, -50%); }
+.ot-stage button::before { content: ''; position: absolute; inset: 12px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px #fff, 0 2px 8px rgb(0 0 0 / .6); }
+.ot-stage button:active { cursor: grabbing; }
+.ot [data-c='red'] { --c: #ff4a45; } .ot [data-c='green'] { --c: #35c759; } .ot [data-c='blue'] { --c: #3f7dff; }
+.ot-row { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 24px; align-items: start; }
+.ot dl { display: grid; gap: 4px; margin: 14px 0 0; font-size: var(--t-sm); }
+.ot dl > div { display: grid; grid-template-columns: 3.5em minmax(0, 1fr) 3em; align-items: center; gap: 8px; }
+.ot dt, .ot dd { margin: 0; color: var(--text-2); font-weight: 400; }
+.ot dd:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.ot dd:has(i) { height: 8px; overflow: hidden; border-radius: 4px; background: var(--surface-2); }
+.ot dd i { display: block; height: 100%; border-radius: 4px; background: var(--c); transition: width .15s; }
+.ot .ot-count { margin: 4px 0 0; color: var(--text-2); font-size: var(--t-sm); text-align: left; }
+.ot-count b { color: var(--text); font-variant-numeric: tabular-nums; }
+@container (max-width: 640px) { .ot .ot-row { grid-template-columns: minmax(0, 1fr); gap: 0; } .ot.ot dl { margin-top: 4px; } }

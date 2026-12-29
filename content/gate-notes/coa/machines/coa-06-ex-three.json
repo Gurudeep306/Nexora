@@ -1,0 +1,63 @@
+{
+ "kind": "computer",
+ "view": "control/cycles",
+ "title": "Three numbers, one bus",
+ "wide": true,
+ "data": {
+  "does": {
+   "bus": "bus"
+  },
+  "tries": [
+   {
+    "name": "x",
+    "jobs": [
+     {
+      "id": "a",
+      "name": "S ← R1",
+      "uses": [
+       "bus"
+      ]
+     },
+     {
+      "id": "b",
+      "name": "T ← R2",
+      "uses": [
+       "bus"
+      ]
+     },
+     {
+      "id": "c",
+      "name": "S ← S + T",
+      "uses": [
+       "bus"
+      ],
+      "after": [
+       "a",
+       "b"
+      ]
+     },
+     {
+      "id": "d",
+      "name": "T ← R3",
+      "uses": [
+       "bus"
+      ],
+      "after": [
+       "c"
+      ]
+     },
+     {
+      "id": "e",
+      "name": "R0 ← S + T",
+      "uses": [
+       "bus"
+      ],
+      "after": [
+       "d"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "cache/fields",
+ "title": "Free choice of the line",
+ "data": {
+  "bits": 24,
+  "size": 2048,
+  "block": 32,
+  "ways": 64
+ }
+}

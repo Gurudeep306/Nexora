@@ -477,7 +477,8 @@
       "pitfalls": [
         "Using the 64 ns cycle time — it does not affect the refresh fraction."
       ],
-      "verification": "Units: $10^4$ ns / $10^6$ ns $=10^{-2}$."
+      "verification": "Units: $10^4$ ns / $10^6$ ns $=10^{-2}$.",
+      "shortcut": "Refreshes times time of one: $100 \\times 100$ ns $= 10\\ \\mu$s in every 1000 $\\mu$s, so 1%, option (C). The 64 ns are not needed.\n\n- **Works when:** the refreshes in a stretch of time are given.\n- **Fails when:** only rows and a period are given. Then the rows are the refreshes in one period."
     },
     "it-2005-cs-10": {
       "approach": "Concept tested: **switch networks (staircase circuit)**. Trace the loop: from pivot $a$ of S1, current must reach pivot $a$ of S2. The only paths are the b–b wire (both ON) or the c–c wire (both OFF), so the bulb lights iff S1 = S2.",
@@ -2559,7 +2560,8 @@
           "reason": "Negative saving would mean D2 is slower; it is faster."
         }
       ],
-      "verification": "$416 - 214 = 202$."
+      "verification": "$416 - 214 = 202$.",
+      "shortcut": "D1: $(5 + 99) \\times 4 = 416$. D2: $(8 + 99) \\times 2 = 214$. Difference 202 ns, option (B). Option (A) is only the time of D2.\n\n- **Works when:** no latch delay is given and nobody waits.\n- **Fails when:** the question asks for a ratio. Then divide."
     },
     "it-2005-cs-45": {
       "approach": "Read the column of the table for each signal: list every (instruction, step) where it appears, then group by step.",
@@ -2610,7 +2612,8 @@
           "reason": "Correct."
         }
       ],
-      "verification": "Counted S10 occurrences in the table: 7 (I1T4, I2T2, I2T5, I3T2, I3T4, I4T3, I4T5) — all covered by D’s terms."
+      "verification": "Counted S10 occurrences in the table: 7 (I1T4, I2T2, I2T5, I3T2, I3T4, I4T3, I4T5) — all covered by D’s terms.",
+      "shortcut": "All options agree on T4 and T5, so look only at S10 in T2 and T3. T2: I2 and I3, not I4. T3: I4. Only D has both.\n\n- **Works when:** the options differ in few terms.\n- **Fails when:** two options are equal after some algebra. Then compare them term by term."
     },
     "it-2005-cs-46": {
       "approach": "Concept tested: **counting multiple stuck-at faults**. In a multiple fault every line is in one of **three** states (fault-free, s-a-0, s-a-1), and at least one line must be faulty. Count all assignments of states and remove the all-fault-free one.",
@@ -2947,7 +2950,8 @@
         "Giving the vertical width (22) as the answer.",
         "Adding an extra \"no-op\" code per group: that gives 23 bits and a saving of 102, which is not an option."
       ],
-      "verification": "$2^5 = 32 \\ge 20$, $2^7 = 128 \\ge 70$, $2^1 = 2$, $2^4 = 16 \\ge 10$, $2^5 = 32 \\ge 23$, and each width is the smallest that fits."
+      "verification": "$2^5 = 32 \\ge 20$, $2^7 = 128 \\ge 70$, $2^1 = 2$, $2^4 = 16 \\ge 10$, $2^5 = 32 \\ge 23$, and each width is the smallest that fits.",
+      "shortcut": "Next power of two for each group: 32, 128, 2, 16, 32, so $5 + 7 + 1 + 4 + 5 = 22$. Saved: $125 - 22 = 103$.\n\n- **Works when:** exactly one signal of each group is on.\n- **Fails when:** a group may have none on. Then add one code to each group first."
     },
     "it-2005-cs-50": {
       "approach": "Build the sparsest tree of height h. Put a minimum tree of height h−1 on one side and as few nodes as the balance rule allows on the other, then solve the recurrence.",
@@ -4308,6 +4312,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Read backwards and keep two for each set (mod 4). 55: set 3. 16: set 0. 0: set 0. 7: set 3. 9: set 1. 3: set 3 is full, so it is gone. 5: set 1. Left are 0, 5, 7, 9, 16, 55: C.\n\n- **Works when:** LRU, and the content at the end is asked.\n- **Fails when:** FIFO is used, or misses are counted.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -5486,7 +5491,8 @@
       "pitfalls": [
         "Swapping the meanings: CAV keeps sectors per track constant, so outer tracks waste density."
       ],
-      "verification": "Outer/inner circumference ratio = 8, so the outer CLV track holds 80 MB; the sum 10 + 20 + … + 80 = 360."
+      "verification": "Outer/inner circumference ratio = 8, so the outer CLV track holds 80 MB; the sum 10 + 20 + … + 80 = 360.",
+      "shortcut": "8 tracks at 1, 2, …, 8 times the inner radius. Linear: $10 \\times 36 = 360$. Angular: $10 \\times 8 = 80$. Option (D).\n\n- **Works when:** the radii are whole multiples of the first one.\n- **Fails when:** the tracks begin further outside. Then add the real radii."
     },
     "it-2005-cs-81-2": {
       "approach": "Time = seek (inner → outer track) + rotational wait until sector 4 starts + transfer of the sectors holding 1 MB; the platter keeps rotating during the seek.",
@@ -5548,7 +5554,8 @@
         "Forgetting that the platter rotates during the seek.",
         "Using CLV capacities: the drive here is CAV, so every sector holds 0.5 MB."
       ],
-      "verification": "Elapsed 10 ms is exactly one revolution: the head ends at the end of sector 5 again, which is the end of the second sector read (4, 5). Consistent."
+      "verification": "Elapsed 10 ms is exactly one revolution: the head ends at the end of sector 5 again, which is the end of the second sector read (4, 5). Consistent.",
+      "shortcut": "One sector passes in 0.5 ms, so count in sectors. Seek 7, from the end of 12 to the start of 4: 11, read 2. Together $20 \\times 0.5 = 10$ ms, option (B).\n\n- **Works when:** it is said where the disk stands at the start.\n- **Fails when:** you take the average wait of half a turn: $3.5 + 5 + 1 = 9.5$ ms is option (C), and wrong."
     },
     "it-2005-cs-82-1": {
       "approach": "In (record-at-a-time) nested-loop join the inner table is scanned once per outer record: cost = b_outer + n_outer × b_inner. Try both orders.",

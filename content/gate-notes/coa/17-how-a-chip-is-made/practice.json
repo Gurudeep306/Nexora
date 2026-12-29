@@ -1,0 +1,471 @@
+[
+ {
+  "id": "nx-coa-17-01-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Why does a fin leak less than a flat transistor with a gate of the same length?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Its silicon is a better insulator"
+   },
+   {
+    "l": "B",
+    "t": "The gate holds the channel from three sides"
+   },
+   {
+    "l": "C",
+    "t": "Its channel is longer"
+   },
+   {
+    "l": "D",
+    "t": "It is closed with a higher voltage"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The gate reaches over the fin and holds it from three sides.",
+   "So no part of the channel is far from the gate, and the drain cannot pull current past it."
+  ],
+  "concept": "Leakage is a question of grip: how near every part of the channel is to the gate.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Both are made of silicon. Only the shape differs."
+   },
+   {
+    "answer": "D",
+    "why": "Both are closed at the same gate voltage in this comparison."
+   }
+  ],
+  "blocks": [
+   "fig-tight"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-17-01-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A transistor has 3 sheets. Each is 25 nm wide and 5 nm thick, with the gate all round. How many **nm** of width carry current, in all?",
+  "answer": 180,
+  "solution": [
+   "One sheet: 2 × (25 + 5) = 60 nm.",
+   "Three sheets: 3 × 60 = 180 nm."
+  ],
+  "concept": "With the gate all round, all four sides of each sheet count.",
+  "common_wrong": [
+   {
+    "answer": "75",
+    "why": "That counts only the top sides."
+   },
+   {
+    "answer": "150",
+    "why": "That leaves out the two narrow sides."
+   }
+  ],
+  "blocks": [
+   "fig-width"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-17-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A fin gives 106 nm of width. A circuit needs at least 300 nm. How many fins must the transistor have?",
+  "answer": 3,
+  "solution": [
+   "300 / 106 = 2.8.",
+   "Fins come only as whole ones, so 3."
+  ],
+  "concept": "Fins can only be counted out. Sheets can have any width.",
+  "common_wrong": [
+   {
+    "answer": "2",
+    "why": "Two fins give 212 nm, which is too little."
+   }
+  ],
+  "blocks": [
+   "fig-width"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-17-01-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A closed gate stands 350 mV below the opening point. The current falls to a tenth with every 70 mV. How many times smaller is the current than at the opening point?",
+  "answer": 100000,
+  "solution": [
+   "350 / 70 = 5 steps.",
+   "Each step divides by ten: 10⁵ = 100,000."
+  ],
+  "concept": "Voltage counts the zeros.",
+  "common_wrong": [
+   {
+    "answer": "5",
+    "why": "That is the number of steps, not the factor."
+   },
+   {
+    "answer": "50",
+    "why": "The steps multiply, they do not add."
+   }
+  ],
+  "blocks": [
+   "ex-swing"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-17-01-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A maker sells chips from a “2 nm process”. What does the 2 nm stand for?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The length of each gate"
+   },
+   {
+    "l": "B",
+    "t": "The thickness of the wafer"
+   },
+   {
+    "l": "C",
+    "t": "Nothing on the chip, it is a name"
+   },
+   {
+    "l": "D",
+    "t": "The distance between two transistors"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Long ago the name was the length of the gate.",
+   "Today it only says which generation it is. Gates and wires are clearly larger."
+  ],
+  "concept": "It is a name of a generation, not a measure.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Gates are several times as long."
+   }
+  ],
+  "blocks": [
+   "terms"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-17-02-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which order is right for one layer?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Resist, light, develop, etch, copper, polish"
+   },
+   {
+    "l": "B",
+    "t": "Resist, etch, light, develop, copper, polish"
+   },
+   {
+    "l": "C",
+    "t": "Light, resist, develop, copper, etch, polish"
+   },
+   {
+    "l": "D",
+    "t": "Copper, resist, polish, light, develop, etch"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "First the resist is put on. Light changes it, the bath opens it.",
+   "Then the glass is etched where it lies open, and copper fills the grooves."
+  ],
+  "concept": "Light only marks the resist. The resist then decides where the etching may work.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Etching needs the opened resist, so light and bath come before it."
+   }
+  ],
+  "blocks": [
+   "terms"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-17-02-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "EUV light has a wavelength of 13.5 nm. The optics have an opening of 0.33, and k = 0.33. How many **nm** has the finest line?",
+  "answer": 13.5,
+  "solution": [
+   "R = k × wavelength / opening.",
+   "0.33 × 13.5 / 0.33 = 13.5 nm."
+  ],
+  "concept": "The finest line shrinks with the wavelength and with a wider opening.",
+  "common_wrong": [
+   {
+    "answer": "1.47",
+    "why": "That multiplies by the opening instead of dividing."
+   }
+  ],
+  "blocks": [
+   "fig-finest"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-17-02-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these are true for EUV machines?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The light travels in a vacuum"
+   },
+   {
+    "l": "B",
+    "t": "They print coarser lines than light of 193 nm"
+   },
+   {
+    "l": "C",
+    "t": "They use mirrors and no lenses"
+   },
+   {
+    "l": "D",
+    "t": "A laser makes the light by hitting drops of tin"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "Glass and air swallow light of 13.5 nm. So there are mirrors instead of lenses, and a vacuum.",
+   "The light is made from drops of tin that a laser turns into plasma.",
+   "B is wrong: the shorter the wavelength, the finer the lines."
+  ],
+  "concept": "Every odd thing in this machine follows from one fact: all matter swallows this light.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "It is the other way round."
+   }
+  ],
+  "blocks": [
+   "terms"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-17-02-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Light meets 3 mirrors. Each gives back 70%. How many **percent** of the light are left?",
+  "answer": 34.3,
+  "solution": [
+   "0.7 × 0.7 × 0.7 = 0.343."
+  ],
+  "concept": "Shares one after the other multiply.",
+  "common_wrong": [
+   {
+    "answer": "10",
+    "why": "That takes 30% of the first amount away three times."
+   }
+  ],
+  "blocks": [
+   "ex-mirrors"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-17-02-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The machine lights a field of 26 × 33 mm at a time. A chip has 13 × 11 mm. How many chips does one print make?",
+  "answer": 6,
+  "solution": [
+   "26 / 13 = 2 and 33 / 11 = 3.",
+   "2 × 3 = 6."
+  ],
+  "concept": "What lies in one field is printed at the same moment, however much it is.",
+  "common_wrong": [
+   {
+    "answer": "5",
+    "why": "Two along the short side and three along the long one are multiplied, not added."
+   }
+  ],
+  "blocks": [
+   "ex-field"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-17-03-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A large chip is replaced by four small ones with a little more silicon together. Why can that be cheaper?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Four small ones need less silicon"
+   },
+   {
+    "l": "B",
+    "t": "Small chips attract fewer faults per cm²"
+   },
+   {
+    "l": "C",
+    "t": "Four small ones are faster together"
+   },
+   {
+    "l": "D",
+    "t": "A fault throws away a small piece only"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "A fault spoils only the piece it hits.",
+   "So less of the paid silicon is thrown away, and that is worth more than the extra edges."
+  ],
+  "concept": "What counts is the paid silicon for one processor that works.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Together they need more silicon, not less."
+   },
+   {
+    "answer": "B",
+    "why": "The factory is the same, so there are as many faults."
+   }
+  ],
+  "blocks": [
+   "fig-split"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-17-03-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A chip of 8 cm² has a yield of 0.4096. What is the yield of a chip of 2 cm² from the same factory? (Use yield = e^(−A·D).)",
+  "answer": 0.8,
+  "solution": [
+   "The large chip is four small ones: y⁴ = 0.4096.",
+   "y² = 0.64, so y = 0.8."
+  ],
+  "concept": "A quarter of the area: the fourth root of the yield.",
+  "common_wrong": [
+   {
+    "answer": "0.1024",
+    "why": "A smaller chip has a higher yield, not a lower one."
+   },
+   {
+    "answer": "1.6384",
+    "why": "A yield can never be above 1."
+   }
+  ],
+  "blocks": [
+   "ex-yield"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-17-03-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "90% of the chiplets are good. Four are joined **untested**, and the package works only if all four are good. How many **percent** of the packages work?",
+  "answer": 65.61,
+  "solution": [
+   "0.9 × 0.9 × 0.9 × 0.9 = 0.6561."
+  ],
+  "concept": "Without a test, the shares multiply again and the gain is lost.",
+  "common_wrong": [
+   {
+    "answer": "90",
+    "why": "That would be so if a package held one chiplet."
+   },
+   {
+    "answer": "60",
+    "why": "10% does not come off four times. The shares multiply."
+   }
+  ],
+  "blocks": [
+   "fig-tested"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-17-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Two chips lie on each other with contacts 20 µm apart, in both directions. How many contacts has one mm²?",
+  "answer": 2500,
+  "solution": [
+   "1000 / 20 = 50 along one side.",
+   "50 × 50 = 2500."
+  ],
+  "concept": "Half the distance gives four times as many contacts.",
+  "common_wrong": [
+   {
+    "answer": "50",
+    "why": "That is one row only."
+   }
+  ],
+  "blocks": [
+   "fig-contacts"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-17-03-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these are true for a processor made of chiplets?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Its parts can come from different processes"
+   },
+   {
+    "l": "B",
+    "t": "Parts can be tested before they are joined"
+   },
+   {
+    "l": "C",
+    "t": "Signals between two chiplets are cheaper than on one chip"
+   },
+   {
+    "l": "D",
+    "t": "All its silicon together must fit into one print"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "Each part can come from the process that suits it, and good parts are chosen before they are joined.",
+   "C is wrong: the way between chips is longer and has fewer wires than on one chip.",
+   "D is wrong: the processor may even be larger in all than one print allows."
+  ],
+  "concept": "Small pieces win at the factory and pay with the way between them.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "That is the price, not the gain."
+   }
+  ],
+  "blocks": [
+   "fig-contacts"
+  ],
+  "source": "nexora"
+ }
+]

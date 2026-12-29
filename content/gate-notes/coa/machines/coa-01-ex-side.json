@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "logic/ways",
+ "title": "Two switches side by side",
+ "hint": "Try all four settings.",
+ "data": {
+  "placed": "side",
+  "start": {
+   "A": "0",
+   "B": "1"
+  }
+ }
+}

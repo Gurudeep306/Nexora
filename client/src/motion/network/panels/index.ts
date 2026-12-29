@@ -22,6 +22,11 @@ import { layout as time } from './time.ts'
 import { layout as unit } from './unit.ts'
 
 const KINDS = { map, time, ruler, line: numbers, header, bits, unit, table, formula, plot, states, lanes, sql, rel } as unknown as Partial<Record<PanelKind, Layout<Panel>>>
+/** Another course's own panels (../../computer/panels/): they are only loaded with its figures. */
+export function addPanels(kinds: Record<string, unknown>, checks: Record<string, (p: never) => string[]> = {}) {
+  Object.assign(KINDS, kinds)
+  Object.assign(CHECKS, checks)
+}
 /** What is wrong with one step of a panel, by kind. */
 const CHECKS: Partial<Record<PanelKind, (p: never) => string[]>> = { map: mapProblems, ruler: rulerProblems, states: stateProblems, sql: sqlProblems, rel: relProblems }
 
@@ -52,7 +57,7 @@ const shift = (it: Item, id: string, dx: number, dy: number): Item => {
   const full = (n: string) => (n.startsWith(`${id}.`) ? n : `${id}.${n}`)
   const name = full(it.id)
   // `from` may name a thing of its own panel, or "panel.thing".
-  const base = { ...it, id: name, from: it.from && (it.from.startsWith('p.') ? `${id}.${it.from}` : it.from), route: it.route?.map(([x, y]): Pt => [x + dx, y + dy]), clip: it.clip && full(it.clip) }
+  const base = { ...it, id: name, from: it.from && (it.from.startsWith('p.') ? `${id}.${it.from}` : it.from), route: it.route?.map(([x, y]): Pt => [x + dx, y + dy]), spin: it.spin && ([it.spin[0], it.spin[1] + dx, it.spin[2] + dy] as Item['spin']), clip: it.clip && full(it.clip) }
   if (base.k === 'path') return { ...base, d: moveD(base.d, dx, dy) }
   if (base.k === 'point') return { ...base, x: base.x + dx, y: base.y + dy, drag: base.drag && { ...base.drag, x0: base.drag.x0 + dx, x1: base.drag.x1 + dx } }
   return { ...base, x: base.x + dx, y: base.y + dy }
@@ -107,6 +112,26 @@ export function layoutNet(steps: Panel[][], width: number): NetLayout {
     } else y += put(a, a.lay(a.shown, width), 0, width) + BELOW
   }
   return { w: width, h: Math.max(1, Math.round(y - BELOW)), over, steps: out, cut: [...cut] }
+}
+
+/** From the first thing at the left to the last at the right, over the whole run. Formulas are left out: they fit themselves. */
+export function spread(lay: NetLayout): number {
+  let [l, r] = [Infinity, -Infinity]
+  const see = (a: number, b: number) => {
+    l = Math.min(l, a)
+    r = Math.max(r, b)
+  }
+  for (const it of lay.steps.flat()) {
+    if (it.k === 'tex' || it.k === 'tap') continue
+    if (it.k === 'text') {
+      const w = textWidth(it.t, 13, false, 600)
+      const x = it.x - (it.anchor === 'middle' ? w / 2 : it.anchor === 'end' ? w : 0)
+      see(x, x + w)
+    } else if (it.k === 'path') (it.d.match(/-?\d+(\.\d+)?/g) ?? []).forEach((n, i) => i % 2 || see(Number(n), Number(n)))
+    else if (it.k === 'point' || it.k === 'part') see(it.x - 40, it.x + 40)
+    else see(it.x, it.x + it.w)
+  }
+  return r > l ? r - l : lay.w
 }
 
 /** What is wrong with the panels of a run, before they are placed. */

@@ -982,7 +982,8 @@
       "pitfalls": [
         "Treating \"implied accumulator\" as one more register you can name. The word *implied* means the opcode already fixes it, as in one-address machines."
       ],
-      "verification": "Compare formats: zero-address (stack, all operands implied), one-address (accumulator implied), two- and three-address (every operand named by a field, in memory or a register)."
+      "verification": "Compare formats: zero-address (stack, all operands implied), one-address (accumulator implied), two- and three-address (every operand named by a field, in memory or a register).",
+      "shortcut": "A field that is written names a memory place or a register. An implied accumulator needs no field, so S3 drops out: **A**.\n\n- **Works when:** the accumulator is implied, as the question says.\n- **Fails when:** the accumulator has a register number. Then it is simply one more register."
     },
     "cse-2015-1-cs-9": {
       "approach": "Enumerate the interleavings of the two read–write pairs; only the order of the reads and writes of B matters.",
@@ -2976,7 +2977,8 @@
         "Answering 5 (number of stages) — the old CPI was 4, not 5, and the clock got slower.",
         "Forgetting the clock-rate change (would give 4)."
       ],
-      "verification": "Equivalently $S = \\dfrac{\\text{CPI}_{np}}{\\text{CPI}_{p}} \\times \\dfrac{f_{p}}{f_{np}} = 4 \\times \\dfrac{2}{2.5} = 3.2$."
+      "verification": "Equivalently $S = \\dfrac{\\text{CPI}_{np}}{\\text{CPI}_{p}} \\times \\dfrac{f_{p}}{f_{np}} = 4 \\times \\dfrac{2}{2.5} = 3.2$.",
+      "shortcut": "Cycles by GHz: old $4 / 2.5 = 1.6$ ns, new $1 / 2 = 0.5$ ns. $S = 3.2$. The five stages are not needed.\n\n- **Works when:** no stalls, so the new CPI is 1.\n- **Fails when:** you take $4 / 1 = 4$ or 5: the clock became slower."
     },
     "cse-2015-1-cs-39": {
       "approach": "Concept tested: **completeness of a single function (no constants)**. Simplify each function; a single function is complete iff $f(0,\\ldots,0) = 1$, $f(1,\\ldots,1) = 0$ and it is not self-dual. Or construct NAND from it directly.",

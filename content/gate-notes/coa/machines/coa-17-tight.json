@@ -1,0 +1,11 @@
+{
+  "kind": "computer",
+  "view": "chipmaking/tight",
+  "title": "How tight is a closed gate?",
+  "wide": true,
+  "hint": "Pull the point to a shorter gate.",
+  "data": {
+    "from": 10,
+    "to": 40
+  }
+}

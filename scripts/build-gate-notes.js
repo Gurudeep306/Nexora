@@ -57,7 +57,14 @@ const LAB_TABS = { "gate-bench": ["bench", "challenge", "sets"], "kmap-solver": 
   "truth-table": ["table", "compare"], "quantifier-lab": ["evaluate", "models"], "relation-lab": ["matrix", "closure"], "hasse-lab": ["diagram", "lattice"],
   "group-lab": ["table", "subgroups"], "counting-lab": ["twelvefold", "pie"], "recurrence-lab": ["iterate", "series"], "graph-lab": ["explore", "colour", "tours"],
   // Operating Systems labs.
-  "scheduler-lab": ["gantt", "compare"] };
+  "scheduler-lab": ["gantt", "compare"],
+  // Computer Organisation, how computers evolved (no tabs).
+  "carry-wheels": [], "core-plane": [], "first-program": [], "laptop-zoom": [], "relay-parts": [], "three-switches": [],
+  "core-wide": [], "core-window": [], "beat-the-predictor": [], "photo-lanes": [], "shared-line": [], "who-works": [],
+  "one-triangle": [], "cup-stages": [], "gpu-pool": [], "warp-turns": [], "lanes-if": [], "shape-grid": [], "who-computes": [], "card-parts": [],
+  "open-rows": [], "line-walk": [], "one-read": [], "wear-out": [], "tower-parts": [], "nand-parts": [], "module-parts": [], "pull-a-drive": [], "whose-memory": [],
+  "gate-shapes": [], "print-layers": [], "wafer-yield": [], "sand-parts": [], "euv-parts": [], "chiplet-parts": [],
+  "app-blocks": [], "power-on": [], "key-way": [], "machine-parts": [], "machine-race": [], "whole-story": [] };
 const LABS = Object.keys(LAB_TABS);
 // Attribute kinds: 'text' (any short string), 'ref' (an id resolved later), or a list of allowed values.
 const BLOCKS = {
@@ -1335,9 +1342,9 @@ function loadSubject(dir, id, ctx) {
     for (const p of problems) report.error(file, 1, `machine: ${p}`);
     if (!problems.length) subject.machines.set(mm[1], j.value);
   }
-  // A big scene of the Computer Networks course carries its acts, which are figures of this folder.
+  // A big scene of the Computer Networks or Computer Organisation course carries its acts, which are figures of this folder.
   for (const [name, spec] of subject.machines) {
-    if (spec.kind !== "network" || !spec.acts) continue;
+    if (!["network", "computer"].includes(spec.kind) || !spec.acts) continue;
     const { spec: full, problems } = ctx.withScenes(spec, (n) => subject.machines.get(n));
     for (const p of problems) report.error(path.join(dir, "machines", `${name}.json`), 1, `machine: ${p}`);
     subject.machines.set(name, full);

@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "revision/doubt",
+ "title": "One stage takes three cycles",
+ "wide": true,
+ "data": {
+  "about": [
+   "steps"
+  ]
+ }
+}

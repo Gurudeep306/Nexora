@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "control/size",
+ "title": "60 instructions",
+ "wide": true,
+ "data": {
+  "instructions": 60,
+  "steps": 5,
+  "signals": 40,
+  "conditions": 0,
+  "fixed": true
+ }
+}

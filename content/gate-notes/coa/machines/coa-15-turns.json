@@ -1,0 +1,10 @@
+{
+  "kind": "computer",
+  "view": "gpu/turns",
+  "title": "Somebody else uses the gap",
+  "wide": true,
+  "hint": "Give the lanes more warps.",
+  "data": {
+    "wait": 12
+  }
+}

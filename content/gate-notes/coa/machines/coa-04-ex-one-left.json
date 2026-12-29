@@ -1,0 +1,18 @@
+{
+ "kind": "computer",
+ "view": "formats/statement",
+ "title": "From left to right",
+ "data": {
+  "tries": [
+   "Z = X - Y - W"
+  ],
+  "machines": [
+   "1"
+  ],
+  "values": {
+   "X": 9,
+   "Y": 4,
+   "W": 3
+  }
+ }
+}

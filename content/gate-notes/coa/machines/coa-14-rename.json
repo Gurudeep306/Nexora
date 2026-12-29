@@ -1,0 +1,8 @@
+{
+  "kind": "computer",
+  "view": "modern/rename",
+  "title": "One name, two boxes",
+  "wide": true,
+  "hint": "Step through the four lines.",
+  "data": {}
+}

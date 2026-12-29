@@ -1,0 +1,168 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "The grant takes its time",
+ "data": {
+  "steps": [
+   {
+    "title": "It reaches device 1",
+    "why": "Each device needs 40 ns to see that the grant is not for it, or to keep it.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 140,
+      "ticks": [
+       {
+        "at": 0,
+        "label": "0"
+       },
+       {
+        "at": 40,
+        "label": "40"
+       },
+       {
+        "at": 80,
+        "label": "80"
+       },
+       {
+        "at": 120,
+        "label": "120"
+       }
+      ],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "Grant at",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 0,
+          "to": 40,
+          "label": "1",
+          "tag": "",
+          "tone": "now"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "result": "40 ns"
+   },
+   {
+    "title": "Device 2",
+    "why": "The first one had to pass it on.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 140,
+      "ticks": [
+       {
+        "at": 0,
+        "label": "0"
+       },
+       {
+        "at": 40,
+        "label": "40"
+       },
+       {
+        "at": 80,
+        "label": "80"
+       },
+       {
+        "at": 120,
+        "label": "120"
+       }
+      ],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "Grant at",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 0,
+          "to": 40,
+          "label": "1",
+          "tag": ""
+         },
+         {
+          "id": "b01",
+          "from": 40,
+          "to": 80,
+          "label": "2",
+          "tag": "",
+          "tone": "now"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "result": "80 ns"
+   },
+   {
+    "title": "Device 3 keeps it",
+    "why": "The further away a device is, the longer it takes. So a chain cannot be made as long as one likes.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 140,
+      "ticks": [
+       {
+        "at": 0,
+        "label": "0"
+       },
+       {
+        "at": 40,
+        "label": "40"
+       },
+       {
+        "at": 80,
+        "label": "80"
+       },
+       {
+        "at": 120,
+        "label": "120"
+       }
+      ],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "Grant at",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 0,
+          "to": 40,
+          "label": "1",
+          "tag": ""
+         },
+         {
+          "id": "b01",
+          "from": 40,
+          "to": 80,
+          "label": "2",
+          "tag": ""
+         },
+         {
+          "id": "b02",
+          "from": 80,
+          "to": 120,
+          "label": "3",
+          "tag": "",
+          "tone": "now"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "result": "120 ns"
+   }
+  ]
+ }
+}

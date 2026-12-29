@@ -1,0 +1,41 @@
+{
+ "kind": "computer",
+ "view": "speed/designs",
+ "title": "Which design wins?",
+ "hint": "Guess first: is it better to improve the frequent part or the long one?",
+ "data": {
+  "parts": [
+   {
+    "name": "add",
+    "count": 70
+   },
+   {
+    "name": "multiply",
+    "count": 30
+   }
+  ],
+  "designs": [
+   {
+    "name": "old",
+    "cycles": [
+     1,
+     4
+    ]
+   },
+   {
+    "name": "X",
+    "cycles": [
+     0.8,
+     4
+    ]
+   },
+   {
+    "name": "Y",
+    "cycles": [
+     1.1,
+     3
+    ]
+   }
+  ]
+ }
+}

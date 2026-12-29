@@ -774,7 +774,8 @@
           "reason": "Cache is not a printer; interrupt I/O is not the ALU."
         }
       ],
-      "verification": "Each List II item is used once; all pairings are textbook associations."
+      "verification": "Each List II item is used once; all pairings are textbook associations.",
+      "shortcut": "Match the pair you are sure of: cache is high speed RAM, B-1. Only (B) has a 1 in the second place.\n\n- **Works when:** one pair is certain and decides between the options.\n- **Fails when:** several options share this pair. Then take DMA with the disk next: bulk data."
     },
     "cse-1997-a-15": {
       "approach": "Concept tested: **the delay of a hierarchical carry look-ahead adder**. 74181 slices output group generate/propagate; 74182 units combine four groups and can themselves be grouped, so the best architecture is a tree whose depth grows like $\\log N$.",
@@ -1903,7 +1904,8 @@
       "pitfalls": [
         "Ignoring that exponentiation has higher precedence (and is right-associative), changing the evaluation order."
       ],
-      "verification": "Code for op=+ : LOAD a, MUL b, MUL c, ADD d — no temporary; for ↑ one needs LOAD c, POW d first, so a*b must be stored."
+      "verification": "Code for op=+ : LOAD a, MUL b, MUL c, ADD d — no temporary; for ↑ one needs LOAD c, POW d first, so a*b must be stored.",
+      "shortcut": "After $(a * b) * c$ the next operator must not bind tighter. + and * do not, ↑ does: it would first need $c \\uparrow d$ in the only register. **A**.\n\n- **Works when:** the right operand can be taken straight from memory.\n- **Fails when:** only registers may be operands. Then even a sum needs a second one."
     },
     "cse-1997-a-35": {
       "approach": "Write $\\ln 7=\\int_1^7\\frac{dx}{x}$, bound $|f''|$ on $[1,7]$ and solve the error inequality for $h$, then $n=(b-a)/h$.",
@@ -2184,7 +2186,8 @@
       "pitfalls": [
         "Reading \"up to six\" as \"one of six\" (gives 5)."
       ],
-      "verification": "Count states: $4\\times2^6=256=2^8$, so 8 bits is the minimum under the simultaneous reading."
+      "verification": "Count states: $4\\times2^6=256=2^8$, so 8 bits is the minimum under the simultaneous reading.",
+      "shortcut": "“None or one of three”: 4 codes, 2 bits. “None or up to six” means any number of them together: one bit each, 6. Together 8.\n\n- **Works when:** “up to six” is read as several at the same time.\n- **Fails when:** only one of the six may be on. Then 7 codes need 3 bits, together 5."
     },
     "cse-1997-a-39": {
       "approach": "Concept tested: solving for an unknown radix. Square the right side, expand both numerals as polynomials in $r$, solve the quadratic, and keep the root that is a legal base.",

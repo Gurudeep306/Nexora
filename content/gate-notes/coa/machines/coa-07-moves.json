@@ -1,0 +1,53 @@
+{
+ "kind": "computer",
+ "view": "hazards/moves",
+ "title": "The short way round memory",
+ "wide": true,
+ "hint": "The last one is wrong. Watch what memory holds at the end.",
+ "data": {
+  "tries": [
+   {
+    "name": "Store, then load",
+    "before": [
+     "R1 > M",
+     "M > R2"
+    ],
+    "after": [
+     "R1 > R2",
+     "R1 > M"
+    ]
+   },
+   {
+    "name": "Load twice",
+    "before": [
+     "M > R1",
+     "M > R2"
+    ],
+    "after": [
+     "M > R1",
+     "R1 > R2"
+    ]
+   },
+   {
+    "name": "Store twice",
+    "before": [
+     "R1 > M",
+     "R2 > M"
+    ],
+    "after": [
+     "R2 > M"
+    ]
+   },
+   {
+    "name": "A store left out",
+    "before": [
+     "R1 > M",
+     "M > R2"
+    ],
+    "after": [
+     "R1 > R2"
+    ]
+   }
+  ]
+ }
+}

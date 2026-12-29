@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "memory/levels",
+ "title": "Decoders, level by level",
+ "hint": "Try it with 2 × 4 decoders.",
+ "data": {
+  "rows": 64,
+  "outs": 8
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "kind": "computer",
+ "view": "modes/trace",
+ "title": "Five lines, no jump",
+ "data": {
+  "programs": [
+   {
+    "name": "The question",
+    "lines": [
+     "MOV R1, #6",
+     "MOV R2, R1",
+     "ADD R2, R1",
+     "SUB R1, #2",
+     "ADD R1, R2"
+    ]
+   }
+  ],
+  "regs": {
+   "R1": 0,
+   "R2": 0
+  }
+ }
+}

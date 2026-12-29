@@ -1,0 +1,38 @@
+{
+ "kind": "computer",
+ "view": "modes/bits",
+ "title": "The last bit falls out",
+ "hint": "Choose another A and say the result before the loop runs.",
+ "wide": true,
+ "data": {
+  "programs": [
+   {
+    "name": "Shift right",
+    "lines": [
+     "L: CMP A, #0",
+     "JZ END",
+     "MOV B, A",
+     "AND B, #1",
+     "ADD C, B",
+     "SHR A",
+     "JMP L",
+     "END: HALT"
+    ]
+   }
+  ],
+  "regs": {
+   "A": 22,
+   "B": 0,
+   "C": 0
+  },
+  "bits": 8,
+  "show": "A",
+  "count": "C",
+  "set": {
+   "A": {
+    "min": 0,
+    "max": 255
+   }
+  }
+ }
+}

@@ -66,6 +66,8 @@ export interface FigureStage {
   paused: boolean
   label: string
   onSettled: () => void
+  /** The reader tapped something in the drawing that belongs to a step (0-based). */
+  go: (step: number) => void
 }
 
 /** Words in the title the step names: the frame's `named` items, drawn in the accent (Ciechanowski's colour words). */
@@ -319,7 +321,7 @@ export function Figure({ lesson, number: given, caption, start = 0, width = 'col
             </Room>
           )}
           {draw ? (
-            draw({ step, speed, paused: pausedAll || !onScreen, label: sentence || valueText, onSettled: settle })
+            draw({ step, speed, paused: pausedAll || !onScreen, label: sentence || valueText, onSettled: settle, go })
           ) : (
             <MotionStage frames={lesson.frames} index={step} speed={speed} label={sentence || valueText} paused={pausedAll} onSettled={settle} />
           )}

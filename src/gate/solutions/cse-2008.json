@@ -2031,7 +2031,8 @@
           "reason": "Includes the false statement II."
         }
       ],
-      "verification": "Example: the MC68000 mode `(A0)+` adds 1, 2 or 4 to A0 for byte, word or long operands — confirming III."
+      "verification": "Example: the MC68000 mode `(A0)+` adds 1, 2 or 4 to A0 for byte, word or long operands — confirming III.",
+      "shortcut": "The step is the size of the item: III is true. The register alone is the address, so nothing must be calculated before: II is false. It names a fixed place, so it does not help to move code: I is false. **C**.\n\n- **Works when:** the ALU can add the step while memory works.\n- **Fails when:** a design wants to do both in one cycle. That is speed, not a need."
     },
     "cse-2008-cs-34": {
       "approach": "RFE restores the saved PC and processor status (including the mode bit), so it must be privileged and must execute atomically. The accepted key (D) additionally treats RFE as a trap-type instruction.",
@@ -2086,7 +2087,8 @@
       "pitfalls": [
         "Thinking an unprivileged RFE is harmless — it would let user code switch to kernel mode."
       ],
-      "verification": "The two clearly-true statements (II and III) appear together only in option (D); no option lists \"II and III\" alone."
+      "verification": "The two clearly-true statements (II and III) appear together only in option (D); no option lists \"II and III\" alone.",
+      "shortcut": "RFE changes the mode, so it must be privileged (II), and nothing may come in between (III). Only (D) has both.\n\n- **Works when:** mode and PC are restored together.\n- **Fails when:** the options contain “II and III only”. Then “trap instruction” (I) has to be decided. The key counts RFE as one, because it changes the mode like a trap."
     },
     "cse-2008-cs-35": {
       "approach": "Inclusion means every block in L1 is also present in L2. The only unavoidable requirement is capacity; write policy concerns values, not presence, and associativity mismatches can be handled by back-invalidation.",
@@ -2116,6 +2118,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Inclusion asks which blocks are **there**. I and II are about when copies become new, so both are out. That already leaves only A.\n\n- **Works when:** the options can be cut down with one statement.\n- **Fails when:** “sufficient” is asked. IV alone is not: L1 must also drop what L2 drops.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -2191,7 +2194,8 @@
           "reason": "II is true."
         }
       ],
-      "verification": "Classic 5-stage MIPS: `lw r1,0(r2); add r3,r1,r4` needs a 1-cycle stall even with full forwarding, confirming I is false."
+      "verification": "Classic 5-stage MIPS: `lw r1,0(r2); add r3,r1,r4` needs a 1-cycle stall even with full forwarding, confirming I is false.",
+      "shortcut": "Look for the word “all”. I: a LOAD right before its user still stalls, so not true. III: a wrong guess still costs, so not true. II is true. NOT true are I and III: option (B).\n\n- **Works when:** the question asks for the statements that are **not** true.\n- **Fails when:** you read past the NOT."
     },
     "cse-2008-cs-37": {
       "approach": "Overlapping register windows let the caller's output registers become the callee's input registers, so parameters and locals live in registers instead of a memory stack frame.",
@@ -2246,7 +2250,8 @@
       "pitfalls": [
         "Thinking register windows reduce instruction fetches."
       ],
-      "verification": "SPARC: the caller's `%o0–%o7` become the callee's `%i0–%i7` — parameter passing with no memory traffic."
+      "verification": "SPARC: the caller's `%o0–%o7` become the callee's `%i0–%i7` — parameter passing with no memory traffic.",
+      "shortcut": "The overlap carries parameters, the window holds locals: I. Fetches stay as they are: III is out, and D with it. Windows are still saved and restored when they run out, so the key leaves II aside: **A**.\n\n- **Works when:** the question asks what the **overlap** saves.\n- **Fails when:** any saving counts. Windows also make most saves at a call unnecessary, so II can be argued."
     },
     "cse-2008-cs-38": {
       "approach": "The data TLB translates the virtual address of the data operand into a physical address, so it needs the complete effective (virtual) address — available only after effective-address calculation finishes.",
@@ -2302,7 +2307,8 @@
           "reason": "Too late: a physically-tagged cache lookup itself needs the TLB result (or runs in parallel with it)."
         }
       ],
-      "verification": "Classic MIPS pipeline: the EA is computed in EX and the D-TLB is accessed in MEM, immediately after."
+      "verification": "Classic MIPS pipeline: the EA is computed in EX and the D-TLB is accessed in MEM, immediately after.",
+      "shortcut": "The data TLB translates an **address**. That address comes out of the ALU in EX. So not before, not during, but after its calculation: option (C). And the TLB comes before the cache is finished, so not (D).\n\n- **Works when:** the address is worked out as register plus number.\n- **Fails when:** the question is about the **instruction** TLB. It uses PC and works already in the fetch stage."
     },
     "cse-2008-cs-39": {
       "approach": "Rewrite each function as a power of 2: $h(n) = 2^{(\\log n)^2}$, $f(n)=2^n$, and $n! = 2^{\\Theta(n\\log n)}$. Comparing exponents gives $h \\ll f \\ll g$.",
@@ -4730,6 +4736,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Lines: $64/16 = 4$ K. So the answer is 4 times the tag, in Kbits. One way has 32 KB, tag $= 32 - 15 = 17$. $4 \\times 17 = 68$ Kbits: D. The loop and the pages do not matter.\n\n- **Works when:** only the tags are counted.\n- **Fails when:** the directory also holds valid or dirty bits.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -4785,6 +4792,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Same index: the distance is a multiple of one way, 32 KB. A row has $1024 \\times 8 = 8$ KB, so that is **4 rows** further: `ARR[4][0]`, B.\n\n- **Works when:** the options are whole rows or elements of row 0.\n- **Fails when:** you use the whole 64 KB instead of one way: that would be 8 rows.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -4840,6 +4848,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Row by row: 2 doubles in a block of 16 bytes. The first misses, the second hits: **50%**, C. Size, ways and page do not matter.\n\n- **Works when:** the loop walks through neighbours, as `ARR[i][j]` with `j` inside does.\n- **Fails when:** `i` and `j` are swapped: then the next access is 8 KB away and nothing hits.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -5080,7 +5089,8 @@
       "pitfalls": [
         "Confusing the delay slot with branch prediction (which speculates on one path)."
       ],
-      "verification": "Consistent with Q77: the slot must hold an instruction safe to run on both paths."
+      "verification": "Consistent with Q77: the slot must hold an instruction safe to run on both paths.",
+      "shortcut": "Delay slot = the line right behind the branch **in memory** runs in any case: option (A).\n\n- **Works when:** the machine has delayed branching.\n- **Fails when:** you read “fall through path” as the same thing. With a filled slot the first line of that path stands behind the slot."
     },
     "cse-2008-cs-77": {
       "approach": "An instruction can move into the delay slot (after the branch) only if neither the instructions it jumps over nor the branch itself depend on it.",
@@ -5134,7 +5144,8 @@
       "pitfalls": [
         "Forgetting that the branch itself reads R1 produced by I3."
       ],
-      "verification": "The reordered sequence I1, I2, I3, BRANCH, I4 produces identical register and memory state on both paths."
+      "verification": "The reordered sequence I1, I2, I3, BRANCH, I4 produces identical register and memory state on both paths.",
+      "shortcut": "From the bottom: the branch tests R1, so I3 stays. I3 needs R2, so I1 stays. I4 needs R4, so I2 stays. I4 only stores: nobody below reads it. **I4**, option (D).\n\n- **Works when:** one slot, filled from before the branch.\n- **Fails when:** the branch or a later line reads that memory place before the slot."
     },
     "cse-2008-cs-78": {
       "approach": "Classify valid strings by their last bit: ending in 1 extends any valid string of length $n-1$; ending in 0 must end in '10', extending any valid string of length $n-2$.",

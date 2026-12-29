@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "cache/guess",
+ "title": "Who leaves? You say it",
+ "wide": true,
+ "data": {
+  "list": "3, 8, 5, 3, 1, 8, 5",
+  "lines": 3,
+  "ways": 3,
+  "leaves": true
+ }
+}

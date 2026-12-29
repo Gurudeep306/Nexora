@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "cache/average",
+ "title": "The whole miss is given",
+ "data": {
+  "hit": 75,
+  "t": 10,
+  "miss": 90,
+  "reading": "whole"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "kind": "computer",
+ "view": "memory/lines",
+ "title": "Row first, then column",
+ "hint": "Pins are shared, wires inside the chip are not.",
+ "data": {
+  "words": [
+   16777216,
+   1048576,
+   67108864
+  ],
+  "bits": [
+   4,
+   8
+  ],
+  "shared": true
+ }
+}

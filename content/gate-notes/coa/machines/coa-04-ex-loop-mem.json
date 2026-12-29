@@ -1,0 +1,32 @@
+{
+ "kind": "computer",
+ "view": "modes/trace",
+ "title": "A loop that changes memory",
+ "data": {
+  "programs": [
+   {
+    "name": "The question",
+    "lines": [
+     "MOV R1, #4",
+     "MOV R2, #300",
+     "L: ADD (R2), R1",
+     "INC R2",
+     "DEC R1",
+     "BNZ L",
+     "HALT"
+    ]
+   }
+  ],
+  "regs": {
+   "R1": 0,
+   "R2": 0
+  },
+  "mem": {
+   "300": 10,
+   "301": 10,
+   "302": 10,
+   "303": 10,
+   "304": 10
+  }
+ }
+}

@@ -950,7 +950,8 @@
       "pitfalls": [
         "Forgetting the start bit; even without it, $11\\times300=3300$ still needs 4800 among the options."
       ],
-      "verification": "$4800/12=400\\ge300$ characters/s."
+      "verification": "$4800/12=400\\ge300$ characters/s.",
+      "shortcut": "Add the unnamed start bit: $1 + 8 + 1 + 2 = 12$. $300 \\times 12 = 3600$, and the next rate on offer is 4800: (C).\n\n- **Works when:** the options are standard rates and the question says “minimum”.\n- **Fails when:** 3600 itself is an option. Then it is the answer."
     },
     "cse-1998-a-17": {
       "approach": "Concept tested: octal → binary by grouping, then reading the byte as signed. The 8085 treats signed bytes as 2's complement, so expand $(342)_8$ to bits, keep 8, and decode with the $-128$ weight.",
@@ -1060,7 +1061,8 @@
       "pitfalls": [
         "Ranking by importance to the user (keyboard) instead of by data rate."
       ],
-      "verification": "Standard rule: priority increases with transfer rate and timing criticality."
+      "verification": "Standard rule: priority increases with transfer rate and timing criticality.",
+      "shortcut": "Who loses data when it has to wait? The fastest device: the hard disk, (A).\n\n- **Works when:** the devices differ in speed.\n- **Fails when:** one of them warns of danger, like a temperature sensor or a power failure. That goes first."
     },
     "cse-1998-a-19": {
       "approach": "Relocation without touching the code needs addresses that are relative to where the code itself sits; PC-relative addressing does exactly that.",
@@ -1118,7 +1120,8 @@
       "pitfalls": [
         "Choosing base-register addressing: it relocates, but not 'without any change whatsoever'."
       ],
-      "verification": "Position-independent code (e.g. shared libraries) is built with PC-relative addressing."
+      "verification": "Position-independent code (e.g. shared libraries) is built with PC-relative addressing.",
+      "shortcut": "“No change whatsoever” leaves only the distance from PC, because PC moves by itself: **D**.\n\n- **Works when:** code and data move together.\n- **Fails when:** the base register may be changed. Then base would be right as well."
     },
     "cse-1998-a-20": {
       "approach": "Test each statement against how real processors (8085/8086) actually handle interrupts; only the one about interrupts needing to be enabled holds in general.",
@@ -1177,7 +1180,8 @@
       "pitfalls": [
         "Treating NMI as a counterexample to (a): it is an interrupt that is always enabled, not one processed while disabled."
       ],
-      "verification": "8085/8086 manuals: EI/STI enable maskable interrupts; STI and MOV SS inhibit interrupt recognition for the following instruction."
+      "verification": "8085/8086 manuals: EI/STI enable maskable interrupts; STI and MOV SS inhibit interrupt recognition for the following instruction.",
+      "shortcut": "Strike the absolute words: “not till they complete”, “only level triggered”. Between (A) and (C) the key takes (A): with interrupts disabled, nothing is served.\n\n- **Works when:** interrupts are maskable.\n- **Fails when:** a non-maskable interrupt is meant. It is served even when interrupts are disabled. (C) is also close to the truth, so expect such pairs in old papers."
     },
     "cse-1998-a-21": {
       "approach": "All-pairs shortest paths is solved by Floyd–Warshall, which builds $d^{(k)}$ from $d^{(k-1)}$ by allowing one more intermediate vertex — a textbook dynamic-programming recurrence.",
@@ -4608,6 +4612,7 @@
         "value": "The loop (n = km blocks ≤ kl blocks) fits in the cache: only the first pass misses, so h = (100n − n)/(100n) = 0.99 per block reference (1 − 1/(100b) per word). For l = 1 the cache holds only k blocks but the loop has mk > k blocks, so with LRU/FIFO every block reference misses: h = 0 (1 − 1/b per word, from spatial locality only).",
         "matchesKey": true
       },
+      "shortcut": "Ask only whether the loop fits. It has $km$ blocks, the cache $kl$, and $m \\le l$: it fits. So only the first of 100 rounds misses: $h = 0.99$. With $l = 1$ there is room for $k$ blocks, but the loop needs more. With LRU each block has just left: $h = 0$.\n\n- **Works when:** you count block accesses, and the blocks of the loop follow each other.\n- **Fails when:** words are counted. Then the neighbours in a block add hits.",
       "pitfalls": [
         "Assuming a set-associative cache can conflict even though each set receives at most k loop blocks.",
         "Applying the 1 < m ≤ l formula to l = 1, where that range is empty and the loop no longer fits."

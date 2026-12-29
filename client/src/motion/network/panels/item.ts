@@ -16,6 +16,8 @@ interface Common {
   route?: Pt[]
   /** New on this step: the id of the item whose place it starts from. */
   from?: string
+  /** Turned by so many degrees about a point of the stage: a disk, an arm. It turns the whole way to the next step's angle. */
+  spin?: [degrees: number, x: number, y: number]
   /** Only the part inside this `window` item of the same step is seen. */
   clip?: string
 }
@@ -28,10 +30,14 @@ export type Item = Common &
     | { k: 'window'; x: number; y: number; w: number; h: number }
     /** M, L, C and Z with absolute numbers, so that it can be moved. The class nt-hatch fills with hatching. */
     | { k: 'path'; cls: string; d: string }
+    /** A picture from public/: x, y is its top left corner. */
+    | { k: 'img'; cls: string; x: number; y: number; w: number; h: number; href: string }
     /** x, y is its centre. */
     | { k: 'part'; x: number; y: number; part: Part }
     /** x, y is its centre. `drag`: the control it sets, and the line it runs on. */
     | { k: 'point'; x: number; y: number; drag?: { key: string; x0: number; x1: number; min: number; max: number; value: number; label: string } }
+    /** Nothing to see: a place the reader can tap, to set a control or to go to a step (0-based). */
+    | { k: 'tap'; x: number; y: number; w: number; h: number; label: string; set?: { key: string; value: string }; step?: number; pressed?: boolean }
     /** KaTeX in a box; x, y is the top left corner. */
     | { k: 'tex'; x: number; y: number; w: number; h: number; tex: string }
   )

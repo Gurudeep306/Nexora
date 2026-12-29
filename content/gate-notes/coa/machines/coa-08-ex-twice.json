@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "memory/select",
+ "title": "The same chip, twice",
+ "hint": "Connect A14 to the select logic.",
+ "data": {
+  "pattern": "1?0xxxxxxxxxxxxx",
+  "live": [
+   14
+  ]
+ }
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "bus-cycles",
+    "name": "Cycles on one bus",
+    "tex": "\\text{values on the bus} + \\text{empty cycles}",
+    "when": "every register is as wide as the bus",
+    "wrong": "counting moves: one value may go to several registers",
+    "lesson": "one-bus",
+    "derive": "fig-cycles",
+    "example": "ex-add"
+  },
+  {
+    "id": "alu-pairs",
+    "name": "What an ALU with two multiplexers can add",
+    "tex": "(\\text{sources left}) \\times (\\text{sources right})",
+    "when": "each multiplexer has choosing wires of its own",
+    "wrong": "taking two sources of the same input",
+    "lesson": "more-buses",
+    "derive": "fig-ways",
+    "example": "ex-pairs"
+  },
+  {
+    "id": "count-width",
+    "name": "Width of a counter",
+    "tex": "\\lceil \\log_2 (m + 1) \\rceil",
+    "when": "it has to hold 0 to m",
+    "wrong": "log₂ m: one bit too few when m is a power of 2",
+    "lesson": "more-buses",
+    "derive": "fig-ones",
+    "example": "ex-counter"
+  },
+  {
+    "id": "signal-equation",
+    "name": "Equation of a control signal",
+    "tex": "S = \\sum_k T_k \\cdot (\\text{instructions that use } S \\text{ in step } k)",
+    "when": "on for all instructions: the step alone",
+    "wrong": "forgetting a row of the table",
+    "lesson": "hardwired-control",
+    "derive": "fig-equation",
+    "example": "ex-table"
+  },
+  {
+    "id": "step-counter",
+    "name": "Flip-flops of a step counter",
+    "tex": "\\lceil \\log_2 k \\rceil",
+    "when": "with a decoder; one-hot needs k",
+    "wrong": "taking k for both",
+    "lesson": "hardwired-control",
+    "derive": "fig-hardwired",
+    "example": "ex-parts"
+  },
+  {
+    "id": "control-words",
+    "name": "Words of a control memory",
+    "tex": "\\text{instructions} \\times \\text{steps of each}",
+    "when": "nothing is shared; a shared fetch counts once",
+    "wrong": "using the number of instructions alone",
+    "lesson": "microprogrammed-control",
+    "derive": "fig-size",
+    "example": "ex-shared"
+  },
+  {
+    "id": "control-width",
+    "name": "Width of a microinstruction",
+    "tex": "\\text{signals} + \\lceil \\log_2 \\text{conditions} \\rceil + \\lceil \\log_2 \\text{words} \\rceil",
+    "when": "horizontal, with one next address",
+    "wrong": "leaving out the next address",
+    "lesson": "microprogrammed-control",
+    "derive": "fig-size",
+    "example": "ex-cond"
+  },
+  {
+    "id": "coded-one",
+    "name": "Bits of a group, exactly one on",
+    "tex": "\\lceil \\log_2 n \\rceil",
+    "when": "the signals of a group exclude each other",
+    "wrong": "coding all groups together",
+    "lesson": "horizontal-and-vertical",
+    "derive": "fig-groups",
+    "example": "ex-save"
+  },
+  {
+    "id": "coded-none",
+    "name": "Bits of a group, none or one on",
+    "tex": "\\lceil \\log_2 (n + 1) \\rceil",
+    "when": "a step may leave the group out",
+    "wrong": "forgetting the code for none",
+    "lesson": "horizontal-and-vertical",
+    "derive": "fig-decode",
+    "example": "ex-two"
+  },
+  {
+    "id": "coded-most",
+    "name": "At most k of n signals on",
+    "tex": "k \\lceil \\log_2 (n + 1) \\rceil",
+    "when": "any k of them may go together",
+    "wrong": "one field only",
+    "lesson": "horizontal-and-vertical",
+    "derive": "fig-groups",
+    "example": "ex-most"
+  }
+]
