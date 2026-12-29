@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "locking/matrix",
+  "title": "S and X",
+  "hint": "Change what T1 holds.",
+  "data": {
+    "modes": [
+      "S",
+      "X"
+    ],
+    "first": "S"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "kind": "database",
+  "view": "storage/ask",
+  "title": "Your turn: count the reads",
+  "data": {
+    "ask": "Four frames, LRU, all empty. Pages are asked for in the order A B C D A E B. How many are read from disk?",
+    "clue": "Before E comes, which page was used longest ago?",
+    "label": "Reads",
+    "options": [
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "what": "reads",
+    "run": "buffer",
+    "data": {
+      "asks": "A B C D A E B",
+      "frames": 4,
+      "policy": "LRU"
+    }
+  }
+}

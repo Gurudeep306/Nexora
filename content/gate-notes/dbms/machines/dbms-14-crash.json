@@ -1,0 +1,15 @@
+{
+  "kind": "database",
+  "view": "recovery/run",
+  "title": "One payment, any crash",
+  "hint": "Move the crash to every step. Is it ever half a payment?",
+  "wide": true,
+  "data": {
+    "start": {
+      "A": 1000,
+      "C": 200
+    },
+    "do": "start T1; T1 A 1000 500; page A; T1 C 200 700; commit T1; page C",
+    "crash": 4
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "kind": "database",
+  "view": "schedules/reorder",
+  "title": "Lab: mix two bookings",
+  "hint": "Move the steps, and watch the values in the last table.",
+  "wide": true,
+  "data": {
+    "start": {
+      "S": 10,
+      "B": 0
+    },
+    "about": "A train has 10 free seats. T1 books 2 of them, T2 books 3. S counts the free seats, B the booked ones.",
+    "programs": [
+      "r1(S); w1(S) = S - 2; r1(B); w1(B) = B + 2",
+      "r2(S); w2(S) = S - 3; r2(B); w2(B) = B + 3"
+    ],
+    "tries": [
+      {
+        "name": "T1, then T2",
+        "schedule": "r1(S) w1(S) r1(B) w1(B) r2(S) w2(S) r2(B) w2(B)"
+      },
+      {
+        "name": "T2, then T1",
+        "schedule": "r2(S) w2(S) r2(B) w2(B) r1(S) w1(S) r1(B) w1(B)"
+      }
+    ],
+    "goals": [
+      {
+        "ask": "Lose an update: one booking must vanish from a counter.",
+        "want": "lost update",
+        "schedule": "r1(S) r2(S) w1(S) w2(S) r1(B) w1(B) r2(B) w2(B)",
+        "why": "Both read the same number, so the second write knows nothing of the first one. That booking is gone from the counter."
+      },
+      {
+        "ask": "Make a dirty read: read a value whose writer is still running.",
+        "want": "dirty read",
+        "schedule": "r1(S) w1(S) r2(S) w2(S) r1(B) w1(B) r2(B) w2(B)",
+        "why": "The writer still had work to do. If it fails now, the reader has worked with a number that never counted."
+      },
+      {
+        "ask": "Mix the two so that both counters end right.",
+        "want": "mixed, right values",
+        "schedule": "r1(S) w1(S) r2(S) w2(S) r1(B) w1(B) r2(B) w2(B)",
+        "why": "On each counter, one booking has read and written before the other one reads. So the end is that of a serial run."
+      }
+    ]
+  }
+}

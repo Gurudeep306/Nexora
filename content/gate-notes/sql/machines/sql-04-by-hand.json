@@ -1,0 +1,112 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "The building of Asha, found by hand",
+  "hint": "The value CS is the only thing that both rows share.",
+  "data": {
+    "db": "college",
+    "asks": {
+      "student": "SELECT roll, name, dept_id FROM student WHERE roll IN (1, 2, 3) ORDER BY roll",
+      "department": "SELECT dept_id, building FROM department ORDER BY dept_id",
+      "answer": "SELECT s.roll, s.name, s.dept_id, d.building FROM student s JOIN department d USING (dept_id) WHERE s.roll IN (1, 2, 3) ORDER BY s.roll"
+    },
+    "steps": [
+      {
+        "title": "Two lists, and one question",
+        "text": "Where does Asha sit? Her row has a name and a department, but no building.",
+        "show": [
+          {
+            "of": "student",
+            "lit": {
+              "1": "now"
+            }
+          },
+          "department"
+        ]
+      },
+      {
+        "title": "Read the value that points away",
+        "text": "In her row stands CS. It is the key of a row in the other table, so it says exactly where to look.",
+        "show": [
+          {
+            "of": "student",
+            "lit": {
+              "1.dept_id": "now"
+            }
+          },
+          "department"
+        ]
+      },
+      {
+        "title": "Find the row with the same value",
+        "text": "The row CS holds the building. The line is not stored anywhere: the equal value makes it.",
+        "show": [
+          {
+            "of": "student",
+            "lit": {
+              "1.dept_id": "now"
+            }
+          },
+          {
+            "of": "department",
+            "lit": {
+              "CS": "now"
+            }
+          }
+        ],
+        "links": [
+          [
+            "student:1",
+            "department:CS"
+          ]
+        ],
+        "result": "Asha sits in Block A"
+      },
+      {
+        "title": "The same for the other students",
+        "text": "Ravi leads to the row CS as well. A row of department may be used many times, and CH is used by nobody here.",
+        "show": [
+          "student",
+          {
+            "of": "department",
+            "lit": {
+              "CH": "gone",
+              "ME": "gone"
+            }
+          }
+        ],
+        "links": [
+          [
+            "student:1",
+            "department:CS"
+          ],
+          [
+            "student:2",
+            "department:CS"
+          ],
+          [
+            "student:3",
+            "department:EE"
+          ]
+        ]
+      },
+      {
+        "title": "Write each pair as one row",
+        "text": "Now every line holds a name and a building. The two tables themselves are unchanged, and the building is still stored once.",
+        "show": [
+          {
+            "of": "answer",
+            "name": "the answer",
+            "soft": [
+              "roll"
+            ],
+            "lit": {
+              "building": "now"
+            }
+          }
+        ],
+        "result": "3 rows"
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "database",
+  "view": "beyond/place",
+  "title": "Everybody writes to the last one",
+  "data": {
+    "keys": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106
+    ],
+    "ends": [
+      40,
+      80
+    ],
+    "more": [
+      40,
+      80,
+      103
+    ],
+    "range": [
+      104,
+      106
+    ],
+    "rule": "range",
+    "fixed": true
+  }
+}

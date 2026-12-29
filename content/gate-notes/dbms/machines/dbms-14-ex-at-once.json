@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "view": "recovery/again",
+  "title": "Stopped before the first repair",
+  "data": {
+    "log": "start T1; T1 X 5 8; commit T1",
+    "disk": {
+      "X": 5
+    },
+    "stop": 0
+  }
+}

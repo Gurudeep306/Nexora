@@ -1899,6 +1899,11 @@ async function initGateTables() {
     )`],
     [`CREATE INDEX IF NOT EXISTS idx_gate_notes_highlights_user ON gate_notes_highlights(username, subject, lesson)`],
   ]);
+  // Highlights outside the written notes (DSA, languages, AI, How Software Works): their
+  // lessons live in the client, so the course and lesson names are kept with the highlight.
+  await run("ALTER TABLE gate_notes_highlights ADD COLUMN course_title TEXT NOT NULL DEFAULT ''").catch(() => {});
+  await run("ALTER TABLE gate_notes_highlights ADD COLUMN lesson_title TEXT NOT NULL DEFAULT ''").catch(() => {});
+  await run("ALTER TABLE gate_notes_highlights ADD COLUMN href TEXT NOT NULL DEFAULT ''").catch(() => {});
   // Review (04 §3.7): a question can be suspended from the queue, and a
   // review answer keeps the member's own grade (1 forgot … 4 easily).
   const qsCols = await columnsOf("gate_qstate");

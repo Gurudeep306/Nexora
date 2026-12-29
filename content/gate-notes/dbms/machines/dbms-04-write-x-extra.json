@@ -1,0 +1,39 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "A name too many",
+  "data": {
+    "tables": {
+      "course": {
+        "cols": "cid* dept tid",
+        "rows": [
+          [
+            "C1",
+            "CS",
+            "T1"
+          ],
+          [
+            "C7",
+            "ME",
+            "T1"
+          ]
+        ]
+      },
+      "teach": {
+        "cols": "tid* dept",
+        "rows": [
+          [
+            "T1",
+            "CS"
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "course ⋈ teach",
+        "expr": "course ⋈ teach"
+      }
+    ]
+  }
+}

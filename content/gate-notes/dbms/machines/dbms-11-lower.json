@@ -1,0 +1,67 @@
+{
+  "kind": "database",
+  "view": "processing/tree",
+  "title": "One floor lower, the same answer",
+  "hint": "Compare the thickness of the line below the top.",
+  "data": {
+    "steps": [
+      {
+        "title": "The condition on top",
+        "why": "All {rows} rows of the join are made. Then the condition looks for Asha.",
+        "plan": [
+          "project",
+          "course_id",
+          [
+            "select",
+            "name = Asha",
+            [
+              "join",
+              "roll",
+              "student",
+              "enrolled"
+            ]
+          ]
+        ],
+        "now": "⋈ roll"
+      },
+      {
+        "title": "The condition below",
+        "why": "name is a column of student. So look for Asha there first: {rows} row is left for the join.",
+        "plan": [
+          "project",
+          "course_id",
+          [
+            "join",
+            "roll",
+            [
+              "select",
+              "name = Asha",
+              "student"
+            ],
+            "enrolled"
+          ]
+        ],
+        "now": "σ name = Asha"
+      },
+      {
+        "title": "The same courses come out",
+        "why": "{rows} rows, exactly those that came out before.",
+        "plan": [
+          "project",
+          "course_id",
+          [
+            "join",
+            "roll",
+            [
+              "select",
+              "name = Asha",
+              "student"
+            ],
+            "enrolled"
+          ]
+        ],
+        "now": "π course_id"
+      }
+    ]
+  }
+}

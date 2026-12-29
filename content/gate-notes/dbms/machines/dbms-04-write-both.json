@@ -1,0 +1,62 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "Who has taken C1 and C2?",
+  "hint": "Why is the first answer empty?",
+  "wide": true,
+  "data": {
+    "tables": {
+      "stud": {
+        "cols": "roll*",
+        "rows": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ]
+        ]
+      },
+      "took": {
+        "cols": "roll* course*",
+        "rows": [
+          [
+            1,
+            "C1"
+          ],
+          [
+            1,
+            "C2"
+          ],
+          [
+            2,
+            "C1"
+          ],
+          [
+            3,
+            "C2"
+          ]
+        ]
+      }
+    },
+    "tree": false,
+    "label": "Written with",
+    "ask": [
+      {
+        "name": "one σ",
+        "expr": "π[roll](σ[course = 'C1' ∧ course = 'C2'](took))",
+        "end": "No single row can be C1 and C2."
+      },
+      {
+        "name": "two answers and ∩",
+        "expr": "π[roll](σ[course = 'C1'](took)) ∩ π[roll](σ[course = 'C2'](took))"
+      }
+    ]
+  }
+}

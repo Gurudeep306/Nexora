@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "title": "One transfer, one day of interest",
+  "hint": "Play it once from the start. Then open single acts and change them in their lessons.",
+  "acts": [
+    "dbms-12-act-half",
+    "dbms-12-act-bad",
+    "dbms-12-act-circle",
+    "dbms-12-act-good",
+    "dbms-12-act-order",
+    "dbms-12-act-fall",
+    "dbms-12-act-gates"
+  ]
+}

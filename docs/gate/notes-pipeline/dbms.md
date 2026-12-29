@@ -13,23 +13,42 @@ The plan for a complete Databases course for GATE and beyond, and how separate s
 **Where they differ, this order wins:** the owner's words, `FLOW.md`, `dbms/BENCHMARK.md`, `cn/BENCHMARK.md` and `cn/TEACHING.md`, `toc/BENCHMARK.md`, this file, then
 [`README.md`](README.md) and `content/gate-notes/_style.md`.
 
-## What the owner asked for (2026-12-25)
+## The owner's brief (2026-12-28; it replaces every earlier one)
 
-- The Databases course the way every other subject is, with the same quality and professional content.
-- **All kinds of diagrams** and all parts properly shown. Everything in detail, no shortcut on content.
-- SQL and all the languages of databases written properly and **connected** to this course. The SQL course is used here and for placements.
-- With it, anyone can solve any question on it, in GATE, at companies and elsewhere.
-- Several sessions work side by side, each on its part.
+1. **Build only what helps someone understand databases.** Before a lesson, a figure or a chapter: "What does the learner understand after this that they didn't before?" No clear
+   answer, leave it out. No filler, no history chapter, no decorative 3D. The quality of the Computer Organisation course, without copying its content or structure.
+2. **Keep and improve the good lessons.** Nothing is rewritten from zero. Lessons that repeat each other are merged or dropped.
+3. **One database through the whole course: the train bookings** (below). Design it, turn it into tables, query it, find its flaws, normalise it, index it, let many people book at
+   once, crash it and recover it. Small separate examples only where a GATE question needs them.
+4. **What each GATE topic must show.** Why databases: two people edit the same file and data goes wrong in front of the learner. ER: real requirements become entities, keys and
+   cardinalities, then tables, with the reason for each table and the fewest tables. Relational model: try to insert, update or delete a row and see which constraint stops it, and why.
+   Algebra and calculus: rows move through each operator, with the same question in algebra, calculus and SQL side by side. SQL: the real order of execution, with the table after each
+   step. Dependencies and normal forms: first the update, insert and delete problems of a bad table. Files and indexes: records in blocks, block reads counted with and without an
+   index, every split, merge and borrow visible. Transactions: two side by side with the live values, so that a lost update or a dirty read is seen to happen.
+5. **Every past question has a place in a lesson**, with a solution in steps and a proven shortcut where one exists. At the end a formula sheet, a trick sheet and timed tests with new
+   questions.
+6. **Labs that really compute**, inside the lesson where they are needed, each with a small task: ER to tables; algebra and SQL step by step (the PostgreSQL in the page where it
+   fits); normalisation of any dependencies, with reasons; B and B+ trees with the reader's keys and order, disk reads counted; schedules with the precedence graph, the locks and the
+   final values; crash and recovery, stopped at any moment.
+7. **The look: professional and realistic, never cartoonish.** No pastel boxes, no cartoon people, no icon-style pictures. The real thing here is data: tables look like a real database
+   tool, with realistic rows; pages, trees, logs and schedules are precise technical drawings. A realistic 3D picture only where the physical object matters (how a disk or an SSD reads a
+   block). An animation shows a change: a row moves, a page splits, a lock waits. The learner can pause, step back, change the input and try again. Original work only.
+   "I want the best real animations possible for all parts": this holds for the finished chapters too.
+8. **Extra chapters after the GATE ones, marked as extra**, and only these five: inside PostgreSQL; slow queries; crashes and many users; more than one machine; SQL or NoSQL (each kind
+   with a problem it solves better, and when not to use it). From official documentation and original papers, with links to the sources.
+9. **Checks.** Every answer worked out a second time by a separate program and compared with the official key. Every SQL example run on real PostgreSQL. Every lesson opened at 360 px and
+   on a laptop, light and dark. What failed or was not checked is said.
+10. **Nothing goes live before the owner has seen the finished GATE part and said yes.** The same again for the extra part.
 
-From earlier rounds, for every subject: every formula derived, with an example; very many animations, big ones that show how things really work; as the last part the
-whole subject in one large scene.
+Teaching style: real problem, why the idea was needed, intuition, basics, build-up, the rule, a worked example, where it is used, common mistakes, recap, questions. A step that adds
+nothing is skipped. Simple English in short points, nothing important assumed.
 
 ## Where the course lives
 
 `content/gate-notes/dbms/`, read at `/courses/dbms` and `/courses/dbms/<slug>`. The bank calls the subject `db`, so topics are `db/er`, `db/ra`, `db/normalization`,
 `db/transactions`, `db/indexing`.
 
-**SQL is written once, in the subject `sql`** (`/courses/sql/<slug>`, its own thread). It fills place 6 of our chapter list.
+**SQL is written once, in the subject `sql`** (`/courses/sql/<slug>`, its own thread). Eight of its lessons are chapter 6 here, by a link with the same progress.
 
 | | This course | The SQL course |
 |---|---|---|
@@ -37,25 +56,26 @@ whole subject in one large scene.
 | Constraints | What a key and a foreign key mean, and what an update may break | How to declare them |
 | Performance | Costs of joins, operator trees, choosing a plan | Reading a real plan |
 | Transactions | Why anomalies happen, locks, timestamps, versions | The commands, two sessions tried live |
-| Questions | 236 (three filed under SQL are about foreign keys: `cse-2005-cs-76`, `cse-2001-a-50`, `it-2004-it-78`) | 53 |
+| Questions | 236 here (three filed under SQL are about foreign keys: `cse-2005-cs-76`, `cse-2001-a-50`, `it-2004-it-78`) | 53 |
 
 No lesson here teaches a SQL statement. Say in plain words which SQL lesson belongs beside yours; the base makes the links at the end.
 
 ## Who owns what
 
-| Part | Chapters | Lessons | PYQs | 2016 or later | Views files | Rules files |
-|---|---|---|---|---|---|---|
-| **A** Foundations | 1 why databases, 2 ER model, 3 relational model | 13 | 27 | 9 | `intro.ts`, `er.ts`, `relations.ts` | `rules/er.ts`, `rules/integrity.ts` |
-| **B** Query languages | 4 relational algebra, 5 calculus | 14 | 51 | 10 | `algebra.ts`, `calculus.ts` | `rules/algebra.ts`, `rules/calculus.ts` |
-| **C** Design | 7 functional dependencies, 8 normal forms | 16, `closure` is done | 62 | 19 | `dependencies.ts`, `forms.ts` | `rules/fd.ts` |
-| **D** Storage and indexes | 9 storage, 10 indexing | 14 | 49 | 11 | `storage.ts`, `index.ts` | `rules/storage.ts`, `rules/btree.ts`, `rules/hash.ts` |
-| **E** Processing and beyond | 11 query processing, 15 beyond one server | 10 | 7 | 1 | `processing.ts`, `beyond.ts` | `rules/cost.ts` |
-| **F** Transactions | 12 transactions and schedules | 7 | 30 | 14 | `schedules.ts` | `rules/schedule.ts` |
-| **G** Concurrency and recovery | 13 concurrency control, 14 recovery | 13 | 10 | 5 | `locking.ts`, `recovery.ts` | `rules/locks.ts`, `rules/log.ts` |
-| **Base** | 16 the whole database, 17 revision, the course home, the release | 4 | 0 | 0 | `finale.ts`, `revision.ts`, `course.ts`, `story.ts`, `example.ts` | |
+| Part | Chapters | Views files | Rules files |
+|---|---|---|---|
+| **A** | 1 what a database is for, 2 ER model, 3 relational model | `intro.ts`, `er.ts`, `relations.ts` | `rules/er.ts`, `rules/integrity.ts` |
+| **B** | 4 relational algebra, 5 calculus | `algebra.ts`, `calculus.ts` | `rules/algebra.ts`, `rules/calculus.ts` |
+| **SQL threads** | 6 SQL, eight lessons of the subject `sql` | `motion/sql/` | PostgreSQL itself |
+| **C** | 7 functional dependencies, 8 normal forms | `dependencies.ts`, `forms.ts` | `rules/fd.ts` |
+| **D** | 9 files on the disk, 10 indexes | `storage.ts`, `index.ts` | `rules/storage.ts`, `rules/btree.ts`, `rules/hash.ts` |
+| **E** | 11 what a query costs; extra 16, 17, 19, 20 | `processing.ts`, `beyond.ts` | `rules/cost.ts` |
+| **F** | 12 transactions; the timed tests of chapter 15 | `schedules.ts` | `rules/schedule.ts` |
+| **G** | 13 concurrency control, 14 recovery; extra 18 | `locking.ts`, `recovery.ts` | `rules/locks.ts`, `rules/log.ts` |
+| **Base** | the sheets of chapter 15, the course home, the shared tools, joining, the release | `finale.ts`, `revision.ts`, `course.ts`, `story.ts`, `example.ts` | |
 
-- **G uses F's `rules/schedule.ts`** (reading a schedule, conflicts). F writes that file first and pushes it. Until then G starts with recovery.
-- **E uses D's words and symbols** for blocks and indexes: they are in the table below, so nobody waits.
+- The outline has the lessons and their numbers. A lesson that moves to another chapter keeps its slug, its figure files, its practice ids and its checks (`git mv`, then its `chapter`
+  and `order`); its new chapter gets a `_meta.json` and a `practice.json`.
 - A part may split or join lessons inside its own chapters when its plan is better: change the outline on your branch (the assignment check must pass), keep the slugs that stay,
   and say it in your report.
 
@@ -64,9 +84,9 @@ figure files `dbms/machines/dbms-NN-…`; your views and rules files, and a fold
 
 | Shared file | Rule |
 |---|---|
-| `client/src/motion/database/`: `picture.ts`, `panels/`, `spec.ts`, `database.css`, `college.ts` | The base's. A small fix or a new panel kind: a commit of its own, reported, so the others get it |
+| `client/src/motion/database/`: `picture.ts`, `panels/`, `spec.ts`, `database.css`, `college.ts`, `railway*.ts`, `client/src/sql/data/railway.sql` | The base's. A small fix or a new panel kind: a commit of its own, reported, so the others get it |
 | `client/src/motion/network/`, `compiler/` | The shared stage under our figures. Do not change it for one figure |
-| `_checks/dbms/`: `dbmslib.py`, `_tricks.py`, `_practice.py`, `_figs.py`, `_lib_fd.py`, `college.py`, `teaching.py`, `formulas.py` | Add, never change what is there |
+| `_checks/dbms/`: `dbmslib.py`, `_tricks.py`, `_practice.py`, `_figs.py`, `_lib_fd.py`, `college.py`, `railway.py`, `teaching.py`, `formulas.py` | Add, never change what is there |
 | `src/gate/solutions/<paper>.json` | Only your own question ids. Never reformat the file |
 | `docs/gate/dbms/OUTLINE.md` | Only your own chapters and their rows in the table |
 | `content/nexus/dbms.json`, `dbms/_meta.json`, `AGENTS.md`, this file | The base only |
@@ -86,18 +106,24 @@ already there and registered.**
 - `lesson:<slug>` and `prerequisites` fail the build until that lesson exists. Name an unfinished lesson in plain words and leave it out of `prerequisites`; the outline has the
   list ("Needs first"), and the base fills both in at the end.
 
-## One college for the whole course
+## The train bookings, one database for the whole course
 
-`client/src/motion/database/college.ts` for figures, `_checks/dbms/college.py` for checks, and the SQL course's `college.sql` hold the same rows:
+`client/src/sql/data/railway.sql` is the one source: the SQL editor and every `:::sql` query run on it. `node scripts/gate-notes/railway.mjs` runs it on PostgreSQL, checks it and writes the
+same rows for the figures (`rail('booking', …)` from `database/railway.ts`) and for the checks (`_checks/dbms/railway.py`). Trains and people are made up. See it: `/viz-lab?machine=dbms/db-00-bookings`.
 
-- `department(dept_id, name, building)`: 4 rows, one without students
-- `teacher(teacher_id, name, dept_id, salary, head_id)`: 5 rows, `head_id` points into the same table
-- `student(roll, name, dept_id, year, cgpa)`: 8 rows, two called Ravi, one without a department
-- `course(course_id, title, dept_id, credits, teacher_id)`: 6 rows, one without a teacher
-- `enrolled(roll, course_id, marks)`: 12 rows, one without marks yet. Asha and Divya take all three CS courses, for division
-- `prereq(course_id, needs_id)`: 4 rows, a chain of three for recursion
+- `station(code, name, city)`; one city, Bhopal, has no train
+- `train(train_no, name, from_code, to_code, departs, return_no)`: `return_no` points into the same table
+- `fare(train_no, class, amount)` and `seat(train_no, seat_no, class)`: keys of two columns
+- `run(train_no, day, seats_left)`: a train on one day. `seats_left` is the number that two people change at once
+- `passenger(pid, name, phone, city)`: two people called Ravi Kumar; Zoya (8) has booked nothing
+- `booking(pnr, pid, train_no, day, seat_no, status)`: `CNF`, `WL` (waiting, `seat_no` is NULL) or `CAN`; one seat of one run is sold once
+- `payment(pay_id, pnr, amount, method)`: booking 4109 has none, booking 4113 has a refund
 
-Examples in words use these tables. Abstract questions keep $R(A, B, C)$, as in the exam. A past question keeps its own tables. Never add a row on your own: ask the base.
+Asha (1) and Divya (5) have booked every train from Delhi: division and "for all". Never add a row on your own: ask the base. Larger numbers for costs ("40,00,000 bookings, 200 bytes each") are
+stated in the lesson. Abstract questions keep $R(A, B, C)$ and $X, Y$, as in the exam; a past question keeps its own tables.
+
+**From the college to the trains.** Lessons written before use the college (`college.ts`). In each lesson the opening, the main figure and the first worked example move to the train
+bookings; a small college example may stay where it teaches something of its own.
 
 ## Words and symbols, the same in every chapter
 
@@ -122,7 +148,7 @@ Examples in words use these tables. Abstract questions keep $R(A, B, C)$, as in 
 
 1. Read the files above, the model lesson in the reader, and every one of your PYQs in full with its solution.
 2. Work out every key by program. Write your rules file, its Python twin and the test that compares them.
-3. Build **the big scene** of your part, then one lesson completely, and hold both against the benchmark. Push.
+3. Build one lesson completely, with its main figure, and hold both against the benchmark. Push.
 4. Write the rest. Then a second pass: missing kinds of question, examples, tricks, figures, wording.
 5. Run the checks of `dbms/BENCHMARK.md` §5, look at every figure at 1280 px and 360 px in both modes, push, report.
 
@@ -134,12 +160,20 @@ Examples in words use these tables. Abstract questions keep $R(A, B, C)$, as in 
 - 24 questions of the bank's `db` are flagged (`needsReview`): read their `reviewNote`, and tell the student plainly when a printed question is flawed. `it-2007-cs-68` has a key that was changed without an official one: part C
   proves the right one.
 
+## The new brief on a finished chapter
+
+1. Ask rule 1 of the brief about each figure and section. What answers it badly goes, or becomes a better one.
+2. Replace story maps with person, house or shop icons (`intro/…`, `story/…`) by the real thing: rows in tables, pages, a log, two sessions side by side.
+3. Give each lesson **one main figure the reader works with**: change the input, see the computed result, solve the small task (`goals`; steps to reorder with `order`: `docs/ui/compiler-figures.md`).
+4. Move the main example to the train bookings.
+5. Look at every changed figure at 1280 and 360 px in both modes.
+
 ## The base's last part
 
-Merge the parts; fill in links and prerequisites; link every lesson in `content/nexus/dbms.json`; write the finale and the revision chapter; check that `_coverage.md` misses nothing; read
+Merge the parts; fill in links and prerequisites; link every lesson in `content/nexus/dbms.json`; write the sheets of the revision chapter; check that `_coverage.md` misses nothing; read
 all lessons in order as a student would; hold every figure against the animation bar; delete the `db-00-…` example figures; then one pull request to `main`, with the subject `published`.
 
 ## Books, for facts only
 
 Silberschatz, Korth, Sudarshan, *Database System Concepts*; Elmasri, Navathe, *Fundamentals of Database Systems*; Ramakrishnan, Gehrke, *Database Management Systems*; Garcia-Molina, Ullman, Widom,
-*Database Systems: The Complete Book*; the PostgreSQL documentation (open). Everything is written in our own words with our own examples. Third-party notes are not used.
+*Database Systems: The Complete Book*; the PostgreSQL documentation (open). The extra chapters link the official pages and the original papers they use. Everything is written in our own words with our own examples. Third-party notes are not used.

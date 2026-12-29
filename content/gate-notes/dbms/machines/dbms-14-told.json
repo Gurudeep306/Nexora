@@ -1,0 +1,19 @@
+{
+  "kind": "database",
+  "view": "recovery/told",
+  "title": "Your turn: who is committed?",
+  "data": {
+    "start": {
+      "X": 5,
+      "Y": 6
+    },
+    "do": "start T1; T1 X 5 8; start T2; T2 Y 6 9; commit T2; T1 X 8 3",
+    "ask": "The power fails now. Which transactions are committed?",
+    "options": [
+      "T1",
+      "T2",
+      "T1, T2",
+      "none"
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "kind": "database",
+  "view": "dependencies/instance",
+  "title": "A column without repeats",
+  "data": {
+    "table": {
+      "cols": [
+        "P",
+        "Q",
+        "R"
+      ],
+      "rows": [
+        [
+          4,
+          1,
+          2
+        ],
+        [
+          7,
+          1,
+          2
+        ],
+        [
+          9,
+          3,
+          2
+        ]
+      ]
+    },
+    "fds": [
+      "P -> QR",
+      "R -> P"
+    ]
+  }
+}

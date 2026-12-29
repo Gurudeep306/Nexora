@@ -1,0 +1,26 @@
+{
+  "kind": "database",
+  "view": "dependencies/overlap",
+  "title": "Two keys share some supersets",
+  "hint": "Red sets hold both keys. They must be counted once.",
+  "data": {
+    "tables": [
+      {
+        "name": "AB and C",
+        "schema": "ABCD",
+        "keys": [
+          "AB",
+          "C"
+        ]
+      },
+      {
+        "name": "AB and BC",
+        "schema": "ABCD",
+        "keys": [
+          "AB",
+          "BC"
+        ]
+      }
+    ]
+  }
+}

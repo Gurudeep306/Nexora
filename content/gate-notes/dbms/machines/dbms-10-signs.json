@@ -1,0 +1,26 @@
+{
+  "kind": "database",
+  "view": "index/signs",
+  "title": "One signpost for each new leaf",
+  "data": {
+    "rules": {
+      "type": "b+",
+      "order": 4,
+      "leaf": 3
+    },
+    "keys": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60
+    ]
+  }
+}

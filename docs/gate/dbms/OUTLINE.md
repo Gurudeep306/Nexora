@@ -16,29 +16,35 @@ or used twice.
   it, or it is an obvious next question.
 - **Scope:** `GATE 2027` = named in the official syllabus or asked inside a named topic. `GATE support` = not named, but needed for what is.
   `Beyond GATE` = part of a complete database course and of interviews; the lesson says so in one line.
-- **Chapter 6 is SQL**, written once, in the SQL course. No lesson here teaches a SQL statement; link to it.
+- **Chapter 6 is SQL**, written once, in the subject `sql`. No lesson here teaches a SQL statement; a query may stand beside algebra and calculus.
 
 ## Chapters
+
+Chapters 1 to 15 are the GATE course, 16 to 20 the extra part. The owner's brief of 2026-12-28 decides what is in (`docs/gate/notes-pipeline/dbms.md`).
+
 | # | Chapter | Folder | Part | Lessons | Categories | PYQs | 2016 or later |
 |---|---|---|---|---|---|---|---|
-| 1 | What a database is for | `01-why-databases` | A | 3 | 6 | 3 | 1 |
+| 1 | What a database is for | `01-why-databases` | A | 2 | 4 | 3 | 1 |
 | 2 | The ER model | `02-er-model` | A | 6 | 14 | 12 | 5 |
 | 3 | The relational model | `03-relational-model` | A | 4 | 8 | 12 | 3 |
 | 4 | Relational algebra | `04-relational-algebra` | B | 9 | 22 | 40 | 7 |
-| 5 | Relational calculus | `05-relational-calculus` | B | 5 | 9 | 11 | 3 |
-| 6 | SQL | the subject `sql` | SQL course | its own | its own | 53 there | |
+| 5 | Relational calculus | `05-relational-calculus` | B | 4 | 8 | 11 | 3 |
+| 6 | SQL | from the subject `sql` | SQL course | 8 of its lessons | its own | 53 there | |
 | 7 | Functional dependencies | `07-functional-dependencies` | C | 7 | 14 | 22 | 9 |
-| 8 | Normal forms | `08-normal-forms` | C | 9 | 21 | 40 | 10 |
-| 9 | Storage and files | `09-storage` | D | 4 | 7 | 2 | 1 |
-| 10 | Indexes | `10-indexing` | D | 10 | 27 | 47 | 10 |
-| 11 | Query processing | `11-query-processing` | E | 6 | 9 | 7 | 1 |
-| 12 | Transactions and schedules | `12-transactions` | F | 7 | 15 | 30 | 14 |
-| 13 | Concurrency control | `13-concurrency-control` | G | 8 | 15 | 7 | 4 |
-| 14 | Recovery | `14-recovery` | G | 5 | 7 | 3 | 1 |
-| 15 | Beyond one relational server | `15-beyond-relational` | E | 4 | 7 | 0 | 0 |
-| 16 | The whole database at work | `16-whole-database` | Base | 1 | 1 | 0 | 0 |
-| 17 | Revision | `17-revision` | Base | 3 | 0 | 0 | 0 |
-| | **Total here** | | | **91** | **182** | **236** | **69** |
+| 8 | Normal forms | `08-normal-forms` | C | 8 | 19 | 40 | 10 |
+| 9 | Files on the disk | `09-storage` | D | 3 | 6 | 2 | 1 |
+| 10 | Indexes | `10-indexing` | D | 9 | 26 | 47 | 10 |
+| 11 | What a query costs | `11-query-processing` | E | 3 | 6 | 7 | 1 |
+| 12 | Transactions and schedules | `12-transactions` | F | 7 | 17 | 30 | 14 |
+| 13 | Concurrency control | `13-concurrency-control` | G | 4 | 9 | 7 | 4 |
+| 14 | Recovery | `14-recovery` | G | 3 | 7 | 3 | 1 |
+| 15 | Revision | `15-revision` | Base | 3 | 0 | 0 | 0 |
+| 16 | Extra: inside PostgreSQL | `16-inside-postgresql` | E | 2 | 3 | 0 | 0 |
+| 17 | Extra: slow queries | `17-slow-queries` | E | 4 | 7 | 0 | 0 |
+| 18 | Extra: crashes and many users | `18-crashes-many-users` | G | 5 | 10 | 0 | 0 |
+| 19 | Extra: more than one machine | `19-many-machines` | E | 3 | 6 | 0 | 0 |
+| 20 | Extra: SQL or NoSQL | `20-sql-or-nosql` | E | 3 | 6 | 0 | 0 |
+| | **Total here** | | | **89** | **192** | **236** | **69** |
 
 ## Chapter 1: What a database is for
 
@@ -70,27 +76,13 @@ or used twice.
 | Which level does it belong to? | One question sinks from a view through the tables to pages on a disk and rises again; the reader drops views, relations, indexes and files on their level | **`cse-2026-2-cs-5`** |
 | What may change without breaking programs? | A column is split, then a file gets an index; the mapping that is rewritten lights up and everything above it stays still | `cse-1994-a-3-11` |
 
-### dbms-01-03-inside-a-dbms · Inside a database system
-
-- Scope: GATE support
-- Goal: Follow one query and one update through the parts of a DBMS and say what each part does.
-- Needs first: three-levels
-- `pyq_topics`: none
-- Traps: The buffer manager moves pages, not rows; the DDL result is kept in the catalog.
-- PYQs: 0
-
-| Category | The animation | PYQs |
-|---|---|---|
-| Which part does this job? | The course's big map: parser, optimiser, executor, buffer, disk, log, locks. One query and one update travel through it; every later chapter is a place on this map | — |
-| DDL, DML or DCL? And who uses it? | Statements fall into the machine and come out as a change of the catalog, of the data or of the rights | — |
-
 ## Chapter 2: The ER model
 
 ### dbms-02-01-entities-attributes · Entities and attributes
 
 - Scope: GATE 2027
 - Goal: Turn a described world into entity sets with the right kind of attribute and key.
-- Needs first: inside-a-dbms
+- Needs first: three-levels
 - `pyq_topics`: db/er
 - Traps: A composite attribute is not a multivalued one; a derived attribute is not stored.
 - PYQs: 2
@@ -420,22 +412,10 @@ or used twice.
 | Is it safe? | The answer set is filled: from the tables it ends, from "everything that is not in r" it never ends | **`cse-2017-1-cs-41`** `cse-2001-a-49` |
 | Which languages say the same? | Three languages translate into each other in a ring; recursion stands outside | `it-2006-cs-15` `cse-2002-a-20` |
 
-### dbms-05-05-datalog · Datalog and recursion
-
-- Scope: Beyond GATE
-- Goal: Write recursive rules and run them to the fixed point.
-- Needs first: safety-and-power
-- `pyq_topics`: none
-- Traps: A rule that negates itself has no meaning.
-- PYQs: 0
-
-| Category | The animation | PYQs |
-|---|---|---|
-| What does the rule derive? | New facts appear in rounds until a round brings nothing new | — |
-
 ## Chapter 6: SQL
 
-The chapters of the SQL course stand here in the list of lessons and open the same lessons, with the same progress.
+Written once, in the subject `sql`, and shown here as a chapter with the same progress: how a query runs, NULLs and duplicates, joins, grouping, nested
+queries, correlated queries and "for all", tables and constraints, one question in three languages. Its examples run on the train bookings.
 
 ## Chapter 7: Functional dependencies
 
@@ -654,27 +634,13 @@ The chapters of the SQL course stand here in the list of lessons and open the sa
 | Which implications hold? | Teachers and books of a course: the rows swap their halves, and every swap must be there too | `it-2007-cs-67` |
 | Is it in 4NF? In 5NF? | Two independent lists multiply in one table and stand quietly in two | — |
 
-### dbms-08-09-design-in-practice · Design in practice, and when to stop
-
-- Scope: GATE support
-- Goal: Design a schema from a real description and defend one deliberate repetition.
-- Needs first: multivalued
-- `pyq_topics`: none
-- Traps: Denormalising is a decision with a price, not a mistake forgiven.
-- PYQs: 0
-
-| Category | The animation | PYQs |
-|---|---|---|
-| From a form to a schema | A hostel's paper form becomes FDs, keys, tables | — |
-| When is a copy worth it? | Reads and writes are counted for both designs; the crossing point moves with the reader's mix | — |
-
-## Chapter 9: Storage and files
+## Chapter 9: Files on the disk
 
 ### dbms-09-01-disks-and-pages · Disks, SSDs and pages
 
 - Scope: GATE support
 - Goal: Say why a database counts block accesses and not instructions.
-- Needs first: inside-a-dbms
+- Needs first: three-levels
 - `pyq_topics`: db/indexing
 - Traps: Sequential beats random by far on a disk; on an SSD the gap is smaller, not gone.
 - PYQs: 1
@@ -711,19 +677,6 @@ The chapters of the SQL course stand here in the list of lessons and open the sa
 |---|---|---|
 | Which organisation for which operation? | Four operations race on three files, and the block counter decides | **`cse-2024-2-cs-16`** |
 | Searching a sorted file | The middle block is read, half of the file greys out | — |
-
-### dbms-09-04-buffer-manager · The buffer manager
-
-- Scope: GATE support
-- Goal: Trace which pages are in memory, and why the DBMS does this itself.
-- Needs first: file-organisations
-- `pyq_topics`: none
-- Traps: LRU is bad for a repeated scan that is one page too long.
-- PYQs: 0
-
-| Category | The animation | PYQs |
-|---|---|---|
-| Hit or miss? | Pages walk into a few frames; pin counts and dirty marks decide who may leave | — |
 
 ## Chapter 10: Indexes
 
@@ -784,6 +737,7 @@ The chapters of the SQL course stand here in the list of lessons and open the sa
 | Category | The animation | PYQs |
 |---|---|---|
 | Borrow or merge? | A node falls below its minimum; the sibling lends through the parent, or both melt together | `it-2007-cs-85` |
+| What does one operation cost on the disk? | The reader's own tree: keys go in and out, and every block that is read or written is counted | — |
 
 ### dbms-10-05-bplus-trees · B+ trees: structure and order
 
@@ -860,40 +814,13 @@ The chapters of the SQL course stand here in the list of lessons and open the sa
 | Extendible hashing | A bucket overflows, splits alone, and the directory doubles only when it must | — |
 | Linear hashing | The split pointer walks round, bucket by bucket, whoever overflowed | — |
 
-### dbms-10-10-choosing-indexes · Bitmap, composite and covering indexes
+## Chapter 11: What a query costs
 
-- Scope: Beyond GATE
-- Goal: Choose indexes for a workload and say what each costs.
-- Needs first: hash-indexes
-- `pyq_topics`: none
-- Traps: An index on (a, b) does not help a search on b alone.
-- PYQs: 0
-
-| Category | The animation | PYQs |
-|---|---|---|
-| Does this index help this query? | A query slides along a composite index: with the first column it finds one stretch, without it the hits are scattered | — |
-| Bitmaps | Rows of 0 and 1 are combined with AND and OR in one stroke | — |
-
-## Chapter 11: Query processing
-
-### dbms-11-01-life-of-a-query · The life of a query
-
-- Scope: GATE support
-- Goal: Follow a query from text to plan to rows.
-- Needs first: select-project, buffer-manager
-- `pyq_topics`: none
-- Traps: SQL says what, the plan says how.
-- PYQs: 0
-
-| Category | The animation | PYQs |
-|---|---|---|
-| Which step does what? | Text becomes a tree, the tree a better tree, the tree a plan; rows are pulled up one at a time | — |
-
-### dbms-11-02-estimating-sizes · Estimating sizes
+### dbms-11-01-estimating-sizes · Estimating sizes
 
 - Scope: GATE 2027
 - Goal: Estimate the rows of a selection or join from the catalog.
-- Needs first: life-of-a-query
+- Needs first: joins, records-in-blocks
 - `pyq_topics`: db/ra
 - Traps: For OR subtract the overlap; independence is an assumption.
 - PYQs: 2
@@ -903,26 +830,13 @@ The chapters of the SQL course stand here in the list of lessons and open the sa
 | How many rows does σ keep? | A grid of all value pairs; the condition paints its share and the overlap is painted once | **`cse-2021-1-cs-23`** `it-2007-cs-65` |
 | How many rows does a join give? | Values of two columns are matched, and the larger number of distinct values divides | — |
 
-### dbms-11-03-external-sorting · External merge sort
-
-- Scope: GATE support
-- Goal: Count runs, passes and block transfers.
-- Needs first: life-of-a-query
-- `pyq_topics`: none
-- Traps: One buffer is for output, so the merge is (B − 1)-way.
-- PYQs: 0
-
-| Category | The animation | PYQs |
-|---|---|---|
-| How many passes? | Runs as long as memory are written, then merged B − 1 at a time until one is left | — |
-
-### dbms-11-04-nested-loop-joins · Nested loop joins
+### dbms-11-02-nested-loop-joins · Nested loop joins
 
 - Scope: GATE 2027
 - Goal: Give the block accesses of tuple, block and index nested loops.
 - Needs first: estimating-sizes
 - `pyq_topics`: db/indexing, db/ra
-- Traps: Outer: the relation with fewer tuples for the simple form, with fewer blocks for the block form.
+- Traps: Row by row the table with fewer rows in a block goes outside, block by block the one with fewer blocks.
 - PYQs: 4
 
 | Category | The animation | PYQs |
@@ -930,24 +844,11 @@ The chapters of the SQL course stand here in the list of lessons and open the sa
 | How many block accesses? | The outer block stands still while the inner table runs past; two counters tick, and the reader swaps the tables | `cse-2014-2-cs-30` `it-2005-cs-82-1` `it-2005-cs-82-2` |
 | With an index on the inner table | The inner scan is replaced by one dive into a tree for each outer row; the crossing point with a full scan is found | `cse-2006-cs-69` |
 
-### dbms-11-05-sort-hash-joins · Sort-merge and hash join
-
-- Scope: GATE support
-- Goal: Run both joins, count their cost and choose.
-- Needs first: nested-loop-joins, external-sorting
-- `pyq_topics`: none
-- Traps: A hash join answers equality only.
-- PYQs: 0
-
-| Category | The animation | PYQs |
-|---|---|---|
-| Which join is cheapest here? | Three joins race on one pair of tables while memory shrinks | — |
-
-### dbms-11-06-optimisation · Better plans: rewriting the tree
+### dbms-11-03-optimisation · Better plans: rewriting the tree
 
 - Scope: GATE 2027
 - Goal: Rewrite an expression to an equal and cheaper one.
-- Needs first: sort-hash-joins
+- Needs first: nested-loop-joins
 - `pyq_topics`: db/ra
 - Traps: Push σ only to a table that has its attributes.
 - PYQs: 1
@@ -963,7 +864,7 @@ The chapters of the SQL course stand here in the list of lessons and open the sa
 
 - Scope: GATE 2027
 - Goal: Match a failure to the ACID property it breaks and to the part that guards it.
-- Needs first: life-of-a-query
+- Needs first: none
 - `pyq_topics`: db/transactions
 - Traps: Consistency also depends on the program being right.
 - PYQs: 5
@@ -1028,6 +929,7 @@ The chapters of the SQL course stand here in the list of lessons and open the sa
 
 | Category | The animation | PYQs |
 |---|---|---|
+| How many schedules are there? | One schedule becomes a way through a grid; the ways to every corner are added up | — |
 | How many are serializable? | Interleavings as paths on a grid; conflicts are walls, and the allowed paths are counted | **`cse-2017-2-cs-44`** |
 
 ### dbms-12-06-view-serializability · View serializability
@@ -1041,6 +943,7 @@ The chapters of the SQL course stand here in the list of lessons and open the sa
 
 | Category | The animation | PYQs |
 |---|---|---|
+| Is the view the same? | A table says who reads from whom and who writes last; one serial order after the other is laid beside it | — |
 | View serializable though there is a cycle? | Who reads from whom and who writes last are drawn; a blind write makes the cycle harmless | — |
 
 ### dbms-12-07-recoverability · Recoverable, cascadeless, strict
@@ -1103,20 +1006,7 @@ The chapters of the SQL course stand here in the list of lessons and open the sa
 | Who waits and who dies? | Old meets young in all four cases, under both rules | **`cse-2017-1-cs-42`** |
 | Locks in a fixed order | All transactions climb the same ladder of items, so no circle can close | **`cse-2016-1-cs-51`** |
 
-### dbms-13-04-granularity · Multiple granularity and intention locks
-
-- Scope: GATE support
-- Goal: Lock a tree of objects with IS, IX, S, SIX and X.
-- Needs first: deadlocks
-- `pyq_topics`: none
-- Traps: Lock from the root down, release from the leaf up.
-- PYQs: 0
-
-| Category | The animation | PYQs |
-|---|---|---|
-| May both hold these locks? | Two transactions walk down one tree, and their intentions meet at the top | — |
-
-### dbms-13-05-timestamp-ordering · Timestamp ordering and Thomas' rule
+### dbms-13-04-timestamp-ordering · Timestamp ordering and Thomas' rule
 
 - Scope: GATE 2027
 - Goal: Run basic TO and Thomas' write rule on a schedule.
@@ -1130,54 +1020,13 @@ The chapters of the SQL course stand here in the list of lessons and open the sa
 | Accepted, ignored or rolled back? | Each item carries a read and a write stamp; an operation that comes too late is refused | — |
 | Which protocol gives what? | A table of protocols against serializable, deadlock-free, recoverable; each empty field gets its counterexample | **`cse-2019-cs-11`** `cse-2010-cs-20` |
 
-### dbms-13-06-optimistic · Optimistic concurrency control
-
-- Scope: GATE support
-- Goal: Run the read, validate and write phases.
-- Needs first: timestamp-ordering
-- `pyq_topics`: none
-- Traps: Good when conflicts are rare, bad when they are not.
-- PYQs: 0
-
-| Category | The animation | PYQs |
-|---|---|---|
-| Does it pass validation? | Read and write sets are laid over each other for overlapping transactions | — |
-
-### dbms-13-07-mvcc · Many versions: MVCC and snapshot isolation
-
-- Scope: GATE support
-- Goal: Say which version a transaction sees, and find write skew.
-- Needs first: optimistic
-- `pyq_topics`: none
-- Traps: Snapshot isolation is not serializable.
-- PYQs: 0
-
-| Category | The animation | PYQs |
-|---|---|---|
-| Which version is read? | Each write adds a version with its birth and death; a reader's snapshot picks one | — |
-| Write skew | Two doctors leave the night shift at once, each seeing the other on duty | — |
-
-### dbms-13-08-isolation-levels · Isolation levels, phantoms and index locks
-
-- Scope: GATE support
-- Goal: Say which anomaly each level allows and how it is stopped.
-- Needs first: mvcc
-- `pyq_topics`: none
-- Traps: The standard's levels are named by anomalies, and real systems differ.
-- PYQs: 0
-
-| Category | The animation | PYQs |
-|---|---|---|
-| Which anomaly is still possible? | One pair of transactions runs on four levels beside each other | — |
-| Phantoms | A row appears inside a range that was read; a lock on the gap keeps it out | — |
-
 ## Chapter 14: Recovery
 
 ### dbms-14-01-write-ahead-log · Failures and the write-ahead log
 
 - Scope: GATE 2027
 - Goal: Say what is lost in a crash, and why the log goes first.
-- Needs first: acid, buffer-manager
+- Needs first: acid
 - `pyq_topics`: none
 - Traps: Commit means the log record is on disk, not the page.
 - PYQs: 0
@@ -1185,6 +1034,7 @@ The chapters of the SQL course stand here in the list of lessons and open the sa
 | Category | The animation | PYQs |
 |---|---|---|
 | What survives the crash? | Memory goes dark; pages and log on disk stay, and the reader chooses the moment | — |
+| May this page go to the disk now? | A page wants to leave memory; the log's tail goes first, up to the last change of this page | — |
 
 ### dbms-14-02-undo-redo · Undo and redo
 
@@ -1213,8 +1063,165 @@ The chapters of the SQL course stand here in the list of lessons and open the sa
 | Category | The animation | PYQs |
 |---|---|---|
 | Which list does it go in? | Transactions as bars across the checkpoint and the crash; each falls into undo, redo or nothing | `cse-2015-2-cs-46` |
+| How far back must it read? | The checkpoint moves along the log; lists, undo and redo each light up the part they need | — |
 
-### dbms-14-04-aries · ARIES in three passes
+## Chapter 15: Revision
+
+### dbms-15-01-formula-sheet · All formulas
+
+- Scope: GATE 2027
+- Goal: Find any formula with its condition.
+- Needs first: none
+- `pyq_topics`: none
+- PYQs: 0
+
+### dbms-15-02-tricks · All tricks
+
+- Scope: GATE 2027
+- Goal: Use the fast ways, and know where each breaks.
+- Needs first: none
+- `pyq_topics`: none
+- PYQs: 0
+
+### dbms-15-03-timed-tests · Timed tests with new questions
+
+- Scope: GATE 2027
+- Goal: Solve a mixed set against the clock, and see which lesson to read again.
+- Needs first: none
+- `pyq_topics`: none
+- PYQs: 0
+
+## Chapter 16: Extra: inside PostgreSQL
+
+### dbms-16-01-life-of-a-query · The life of a query
+
+- Scope: Beyond GATE
+- Goal: Follow a query from text to plan to rows.
+- Needs first: select-project, buffer-manager
+- `pyq_topics`: none
+- Traps: SQL says what, the plan says how.
+- PYQs: 0
+
+| Category | The animation | PYQs |
+|---|---|---|
+| Which step does what? | Text becomes a tree, the tree a better tree, the tree a plan; rows are pulled up one at a time | — |
+
+### dbms-16-02-buffer-manager · The buffer manager
+
+- Scope: Beyond GATE
+- Goal: Trace which pages are in memory, and why the DBMS does this itself.
+- Needs first: file-organisations
+- `pyq_topics`: none
+- Traps: LRU is bad for a repeated scan that is one page too long.
+- PYQs: 0
+
+| Category | The animation | PYQs |
+|---|---|---|
+| Hit or miss? | Pages walk into a few frames; pin counts and dirty marks decide who may leave | — |
+| A scan that is one page too long | A loop reads four pages through three frames: LRU always throws out the page needed next, MRU keeps most of them | — |
+
+## Chapter 17: Extra: slow queries
+
+### dbms-17-01-reading-explain · Reading EXPLAIN
+
+- Scope: Beyond GATE
+- Goal: Read a real PostgreSQL plan from the inside out and find the step that costs the time.
+- Needs first: life-of-a-query, estimating-sizes
+- `pyq_topics`: none
+- Traps: A cost is not milliseconds. The guessed rows matter more than the cost.
+- PYQs: 0
+
+| Category | The animation | PYQs |
+|---|---|---|
+| Where does the time go? | A real plan as a tree: rows flow up, and each node shows the guess beside the truth | — |
+| Why did the planner guess wrong? | Old statistics and columns that depend on each other; ANALYZE runs and the plan changes | — |
+
+### dbms-17-02-external-sorting · External merge sort
+
+- Scope: Beyond GATE
+- Goal: Count runs, passes and block transfers.
+- Needs first: life-of-a-query
+- `pyq_topics`: none
+- Traps: One buffer is for output, so the merge is (B − 1)-way.
+- PYQs: 0
+
+| Category | The animation | PYQs |
+|---|---|---|
+| How many passes? | Runs as long as memory are written, then merged B − 1 at a time until one is left | — |
+
+### dbms-17-03-sort-hash-joins · Sort-merge and hash join
+
+- Scope: Beyond GATE
+- Goal: Run both joins, count their cost and choose.
+- Needs first: nested-loop-joins, external-sorting
+- `pyq_topics`: none
+- Traps: A hash join answers equality only.
+- PYQs: 0
+
+| Category | The animation | PYQs |
+|---|---|---|
+| Which join is cheapest here? | Three joins race on one pair of tables while memory shrinks | — |
+
+### dbms-17-04-choosing-indexes · Bitmap, composite and covering indexes
+
+- Scope: Beyond GATE
+- Goal: Choose indexes for a workload and say what each costs.
+- Needs first: hash-indexes, reading-explain
+- `pyq_topics`: none
+- Traps: An index on (a, b) does not help a search on b alone.
+- PYQs: 0
+
+| Category | The animation | PYQs |
+|---|---|---|
+| Does this index help this query? | A query slides along a composite index: with the first column it finds one stretch, without it the hits are scattered | — |
+| Bitmaps | Rows of 0 and 1 are combined with AND and OR in one stroke | — |
+| Is a deliberate copy worth it? | One slow query, then a stored count of free seats: the read becomes one row, and every booking pays for it | — |
+
+## Chapter 18: Extra: crashes and many users
+
+### dbms-18-01-mvcc · Many versions: MVCC and snapshot isolation
+
+- Scope: Beyond GATE
+- Goal: Say which version a transaction sees, find write skew, and run a validation at the end.
+- Needs first: timestamp-ordering
+- `pyq_topics`: none
+- Traps: Snapshot isolation is not serializable.
+- PYQs: 0
+
+| Category | The animation | PYQs |
+|---|---|---|
+| Which version is read? | Each write adds a version with its birth and death; a reader's snapshot picks one | — |
+| Write skew | Two ticket counters close at once, each clerk seeing the other one open | — |
+| Work first, check at the end | Read and write sets are laid over each other for overlapping transactions | — |
+
+### dbms-18-02-isolation-levels · Isolation levels, phantoms and index locks
+
+- Scope: Beyond GATE
+- Goal: Say which anomaly each level allows and how it is stopped.
+- Needs first: mvcc
+- `pyq_topics`: none
+- Traps: The standard's levels are named by anomalies, and real systems differ.
+- PYQs: 0
+
+| Category | The animation | PYQs |
+|---|---|---|
+| Which anomaly is still possible? | One pair of transactions runs on four levels beside each other | — |
+| Phantoms | A row appears inside a range that was read; a lock on the gap keeps it out | — |
+
+### dbms-18-03-granularity · Multiple granularity and intention locks
+
+- Scope: Beyond GATE
+- Goal: Lock a tree of objects with IS, IX, S, SIX and X.
+- Needs first: deadlocks
+- `pyq_topics`: none
+- Traps: Lock from the root down, release from the leaf up.
+- PYQs: 0
+
+| Category | The animation | PYQs |
+|---|---|---|
+| May both hold these locks? | Two transactions walk down one tree, and their intentions meet at the top | — |
+
+### dbms-18-04-aries · ARIES in three passes
 
 - Scope: Beyond GATE
 - Goal: Follow analysis, redo and undo with LSNs.
@@ -1225,9 +1232,10 @@ The chapters of the SQL course stand here in the list of lessons and open the sa
 
 | Category | The animation | PYQs |
 |---|---|---|
-| What does each pass do? | LSNs on pages and in the log are compared; repeated history is skipped or done, then the losers go | — |
+| Is this change repeated? | LSNs in the log and stamps on pages are compared; repeated history is skipped or done, losers too | — |
+| What does the undo write? | The losers go, largest LSN first; each CLR points to the next change, and a second crash goes on there | — |
 
-### dbms-14-05-backups · Shadow paging, backups and disk loss
+### dbms-18-05-backups · Shadow paging, backups and disk loss
 
 - Scope: Beyond GATE
 - Goal: Say how a database survives a lost disk.
@@ -1239,100 +1247,92 @@ The chapters of the SQL course stand here in the list of lessons and open the sa
 | Category | The animation | PYQs |
 |---|---|---|
 | From which copy do we restore? | A full backup, the log after it, and the moment to stop | — |
+| What does one pointer change? | Shadow paging: new pages and a new page table beside the old ones, then the root is switched | — |
 
-## Chapter 15: Beyond one relational server
+## Chapter 19: Extra: more than one machine
 
-### dbms-15-01-distributed · Many machines: partitioning, replication, two-phase commit
+### dbms-19-01-replication · Copies on other machines
 
 - Scope: Beyond GATE
-- Goal: Place data on machines and commit across them.
-- Needs first: write-ahead-log, two-phase-locking
+- Goal: Say what a leader and its followers send each other, and which reads can be old.
+- Needs first: write-ahead-log
 - `pyq_topics`: none
-- Traps: 2PC can block when the coordinator dies.
+- Traps: A copy is not a backup: it repeats a wrong DELETE at once.
+- PYQs: 0
+
+| Category | The animation | PYQs |
+|---|---|---|
+| Which reads are old? | The log travels to two followers with a delay; a booking is written on one and read on the other | — |
+| What if the leader dies? | Waiting for one follower, for all, or for none: which bookings survive | — |
+
+### dbms-19-02-sharding · Rows spread over machines
+
+- Scope: Beyond GATE
+- Goal: Choose the column that decides the machine, and say which queries then ask everyone.
+- Needs first: replication
+- `pyq_topics`: none
+- Traps: A shard key that grows with time sends all new rows to one machine.
 - PYQs: 0
 
 | Category | The animation | PYQs |
 |---|---|---|
 | On which machine is this row? | Keys spread over machines by range and by hash; a machine is added | — |
-| Will it commit? | Votes go to the coordinator, and one machine dies at the worst moment | — |
-| Which reads are stale? CAP | A cable is cut between two copies: answer with old data or do not answer | — |
+| Which queries hurt? | A query with the shard key goes to one machine, one without it to all of them | — |
 
-### dbms-15-02-nosql · Key-value, document, wide-column and graph stores
+### dbms-19-03-consistency · One answer from many machines
 
 - Scope: Beyond GATE
-- Goal: Choose a model for a workload, and say what is given up.
-- Needs first: distributed
+- Goal: Commit across machines, and say what is given up when a cable is cut.
+- Needs first: sharding
 - `pyq_topics`: none
-- Traps: "No SQL" does not mean "no schema": the program has it.
+- Traps: Two-phase commit can block when the coordinator dies. CAP is about a cut network, not about every day.
 - PYQs: 0
 
 | Category | The animation | PYQs |
 |---|---|---|
-| Which store fits? | One order as rows, as a document, as a wide row and as a graph; three questions are asked of each | — |
+| Will it commit? | Votes go to the coordinator, and one machine dies at the worst moment | — |
+| Which reads are stale? CAP | A cable is cut between two copies: answer with old data or do not answer | — |
 
-### dbms-15-03-lsm-and-columns · LSM trees and column stores
+## Chapter 20: Extra: SQL or NoSQL
+
+### dbms-20-01-key-value · Key-value stores and LSM trees
 
 - Scope: Beyond GATE
-- Goal: Say why write-heavy and analytic systems store data differently.
-- Needs first: nosql, bplus-insertion
+- Goal: Say why a store that only appends writes fast, and what a read pays.
+- Needs first: bplus-insertion
 - `pyq_topics`: none
 - Traps: An LSM tree writes less at once and reads more places.
 - PYQs: 0
 
 | Category | The animation | PYQs |
 |---|---|---|
+| When is a key enough? | Holding a seat for ten minutes: one key, one value and a time limit, beside the same in a table | — |
 | Where does a write go? | Writes gather in memory, land as sorted files, and are merged in the background | — |
-| Rows or columns? | A sum over one column reads three blocks or three hundred | — |
 
-### dbms-15-04-warehouses · Data warehouses and OLAP
+### dbms-20-02-document · Document databases
 
 - Scope: Beyond GATE
-- Goal: Design a star schema and read cube operations.
-- Needs first: lsm-and-columns
+- Goal: Decide what goes into one document and what stays apart.
+- Needs first: key-value
 - `pyq_topics`: none
-- Traps: A warehouse repeats facts on purpose.
+- Traps: "No schema" means that the program has it.
 - PYQs: 0
 
 | Category | The animation | PYQs |
 |---|---|---|
-| Roll up, drill down, slice, dice | A cube of sales is cut and folded, and the matching table stands beside it | — |
+| One document or several? | A booking with its passengers as one document and as four tables; one is read, then one passenger changes the phone number | — |
 
-## Chapter 16: The whole database at work
+### dbms-20-03-graph-and-vector · Graph and vector databases
 
-### dbms-16-01-whole-database · One payment through the whole database
-
-- Scope: GATE 2027
-- Goal: Name what happens at every level for one real transaction.
-- Needs first: isolation-levels, checkpoints, optimisation, bplus-insertion
+- Scope: Beyond GATE
+- Goal: Recognise a question about paths and one about likeness, and say when PostgreSQL is enough.
+- Needs first: document
 - `pyq_topics`: none
+- Traps: The nearest vector is likely, not right: an approximate index can miss it.
 - PYQs: 0
 
 | Category | The animation | PYQs |
 |---|---|---|
-| The whole subject in one animation | One hostel fee payment: ER diagram, tables, query, plan, index, buffer, locks, log, crash, recovery. Every act comes from a chapter | — |
-
-## Chapter 17: Revision
-
-### dbms-17-01-formula-sheet · All formulas
-
-- Scope: GATE 2027
-- Goal: Find any formula with its condition.
-- Needs first: none
-- `pyq_topics`: none
-- PYQs: 0
-
-### dbms-17-02-one-page · The course on one page
-
-- Scope: GATE 2027
-- Goal: Repeat the whole subject in twenty minutes.
-- Needs first: none
-- `pyq_topics`: none
-- PYQs: 0
-
-### dbms-17-03-tricks · All tricks
-
-- Scope: GATE 2027
-- Goal: Use the fast ways, and know where each breaks.
-- Needs first: none
-- `pyq_topics`: none
-- PYQs: 0
+| How are two things connected? | Routes with changes of train: a recursive join grows row by row, a graph walks from neighbour to neighbour | — |
+| What is similar? | Complaints as points; a new one finds its nearest, first by comparing with all, then through a graph of near ones | — |
+| Which store fits? | Six jobs of the booking system and five stores; each choice says what is given up | — |

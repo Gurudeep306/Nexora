@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "recovery/range",
+  "title": "An old transaction",
+  "data": {
+    "log": "start T1; T1 X 5 8; start T2; T2 Y 6 9; commit T2; T1 Z 1 2; start T3; commit T3",
+    "at": 6,
+    "fixed": true
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "database",
+  "view": "forms/rings",
+  "title": "Four tables, four rings",
+  "hint": "Each table fails exactly one more test than the next.",
+  "data": {
+    "items": [
+      {
+        "name": "AB→C, B→D",
+        "schema": "ABCD",
+        "fds": "AB -> C; B -> D"
+      },
+      {
+        "name": "A→B, B→C",
+        "schema": "ABC",
+        "fds": "A -> B; B -> C"
+      },
+      {
+        "name": "AB→C, C→B",
+        "schema": "ABC",
+        "fds": "AB -> C; C -> B"
+      },
+      {
+        "name": "A→BC",
+        "schema": "ABC",
+        "fds": "A -> BC"
+      }
+    ]
+  }
+}

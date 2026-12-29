@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "beyond/scan",
+  "title": "How many columns do you need?",
+  "hint": "Pull the point along the line.",
+  "wide": true,
+  "data": {
+    "rows": 100000,
+    "cols": 20,
+    "width": 8,
+    "block": 8192,
+    "want": 3
+  }
+}

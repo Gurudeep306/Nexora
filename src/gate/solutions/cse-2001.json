@@ -1311,7 +1311,8 @@
           "reason": "It is dependency preserving."
         }
       ],
-      "verification": "Lossless test: $R_1\\cap R_2 \\to R_1$ or $R_1\\cap R_2\\to R_2$ fails because the intersection is empty."
+      "verification": "Lossless test: $R_1\\cap R_2 \\to R_1$ or $R_1\\cap R_2\\to R_2$ fails because the intersection is empty.",
+      "shortcut": "The parts share **no** column: the join pairs everything with everything, so lossy. Both arrows lie inside a part, so preserved.\n\n- **Works when:** no column is shared, and each arrow fits into one part.\n- **Fails when:** a column is shared. Then close it before you decide."
     },
     "cse-2001-a-24": {
       "approach": "Relational algebra has no recursion; a fixed-length expression can follow only a bounded number of edges, so reachability (transitive closure) is not expressible.",
@@ -1366,7 +1367,8 @@
           "reason": "Needs transitive closure — unbounded length."
         }
       ],
-      "verification": "Aho–Ullman (1979): transitive closure is not expressible in relational algebra."
+      "verification": "Aho–Ullman (1979): transitive closure is not expressible in relational algebra.",
+      "shortcut": "Count the arrows you need at once: a neighbour 1, a self loop 1, a cycle of less than three vertices 2. Reachable: as many as the path is long, and that has no limit. D.\n\n- **Works when:** the expression must have a fixed length for all graphs.\n- **Fails when:** the number of vertices were fixed. Then a long expression with enough joins would do."
     },
     "cse-2001-a-25": {
       "approach": "A selection on an attribute of $r$ can be pushed down into $r$ before the join.",
@@ -1417,7 +1419,8 @@
           "reason": "C holds."
         }
       ],
-      "verification": "Silberschatz equivalence rule: $\\sigma_\\theta(E_1\\bowtie E_2)=\\sigma_\\theta(E_1)\\bowtie E_2$ when $\\theta$ uses only attributes of $E_1$."
+      "verification": "Silberschatz equivalence rule: $\\sigma_\\theta(E_1\\bowtie E_2)=\\sigma_\\theta(E_1)\\bowtie E_2$ when $\\theta$ uses only attributes of $E_1$.",
+      "shortcut": "Where does $A$ live? In $R$. So the test goes to $r$ and $s$ stays: $\\sigma_{A = a}(r) \\bowtie s$, option **C**. A and B cannot be right, because they have no columns of $s$.\n\n- **Works when:** the operator below is a join or a product.\n- **Fails when:** the join is an outer join that pads $r$. Then a test on $A$ after the join and before it can differ."
     },
     "cse-2001-a-26": {
       "approach": "Fix the units digit first (it decides evenness) and split on whether it is 0, because 0 cannot also be the leading digit.",
@@ -2897,7 +2900,8 @@
       "pitfalls": [
         "Missing that BC is also a key in (C)."
       ],
-      "verification": "Same pattern as the textbook street-city-zip example."
+      "verification": "Same pattern as the textbook street-city-zip example.",
+      "shortcut": "Look for an arrow that leads from a non-key **back into the key**: $AB \\to C$ with $C \\to A$. Cutting there tears $AB$ apart. The other options are chains or have one key.\n\n- **Works when:** no other arrow replaces the one that is lost.\n- **Fails when:** the arrow back starts from a key. Then the table is in BCNF already."
     },
     "cse-2001-a-49": {
       "approach": "An expression is unsafe if its result can contain tuples not drawn from the database domain — a bare negation is the typical case.",
@@ -5765,7 +5769,8 @@
       "pitfalls": [
         "Omitting $e1.regno \\ne e2.regno$: every tuple matches itself, so every name would be returned."
       ],
-      "verification": "With tuples (1, Ann), (2, Ann), (3, Bob): only the pairs (1,2) and (2,1) survive, giving {Ann}."
+      "verification": "With tuples (1, Ann), (2, Ann), (3, Bob): only the pairs (1,2) and (2,1) survive, giving {Ann}.",
+      "shortcut": "Two readers in one table: $\\rho_{e_1}$ and $\\rho_{e_2}$. One test for what is the same ($name$), one for “not the same row” ($regno$, the key). Then $\\pi_{e_1.name}$ strikes the copies.\n\n- **Works when:** the two rows can be told apart by a key.\n- **Fails when:** the second test is on $score$. Two namesakes with the same score would be missed."
     },
     "cse-2001-b-69-b": {
       "approach": "Compare each score with a scalar subquery that computes the overall average.",

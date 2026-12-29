@@ -1,0 +1,17 @@
+{
+  "kind": "database",
+  "view": "dependencies/cover",
+  "title": "The order decides",
+  "data": {
+    "lists": [
+      {
+        "name": "Written so",
+        "fds": "A -> BC; B -> AC; C -> AB"
+      },
+      {
+        "name": "Other order",
+        "fds": "C -> AB; B -> AC; A -> BC"
+      }
+    ]
+  }
+}

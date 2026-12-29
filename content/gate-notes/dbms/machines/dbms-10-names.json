@@ -1,0 +1,57 @@
+{
+  "kind": "database",
+  "view": "index/entries",
+  "title": "An index on the names",
+  "hint": "The index is sorted, whatever the order of the file.",
+  "data": {
+    "fixed": true,
+    "rows": [
+      [
+        1,
+        "Asha",
+        2
+      ],
+      [
+        2,
+        "Ravi",
+        2
+      ],
+      [
+        3,
+        "Nisha",
+        3
+      ],
+      [
+        4,
+        "Omar",
+        1
+      ],
+      [
+        5,
+        "Divya",
+        3
+      ],
+      [
+        6,
+        "Kiran",
+        2
+      ],
+      [
+        7,
+        "Ravi",
+        3
+      ],
+      [
+        8,
+        "Zoya",
+        1
+      ]
+    ],
+    "id": 0,
+    "by": 1,
+    "field": "name",
+    "per": 2,
+    "want": "Ravi",
+    "sorted": false
+  }
+}

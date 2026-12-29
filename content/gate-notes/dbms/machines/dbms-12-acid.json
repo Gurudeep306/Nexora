@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "schedules/acid",
+  "title": "Take one letter away",
+  "hint": "Choose the letter that is missing. Which part of the system brings it back?",
+  "data": {
+    "start": {
+      "A": 5000,
+      "B": 1000
+    },
+    "amount": 1000
+  }
+}

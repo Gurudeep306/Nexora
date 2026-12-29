@@ -1,0 +1,64 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "Which list do you divide by?",
+  "hint": "Nobody owns brand 3. Try the other list.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "own": {
+        "cols": "eid* bid*",
+        "rows": [
+          [
+            "e1",
+            1
+          ],
+          [
+            "e1",
+            2
+          ],
+          [
+            "e2",
+            1
+          ],
+          [
+            "e3",
+            1
+          ],
+          [
+            "e3",
+            2
+          ]
+        ]
+      },
+      "brand": {
+        "cols": "bid*",
+        "rows": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ]
+        ]
+      }
+    },
+    "tree": false,
+    "label": "Divide by",
+    "ask": [
+      {
+        "name": "all brands",
+        "expr": "own ÷ π[bid](brand)",
+        "end": "Nobody owns brand 3, so nobody owns all brands."
+      },
+      {
+        "name": "brands somebody owns",
+        "expr": "own ÷ π[bid](own)",
+        "end": "This list forgot brand 3. e1 and e3 are called owners of everything, which is wrong."
+      }
+    ]
+  }
+}

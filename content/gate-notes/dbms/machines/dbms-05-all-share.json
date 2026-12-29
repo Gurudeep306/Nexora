@@ -1,0 +1,100 @@
+{
+  "kind": "database",
+  "view": "calculus/share",
+  "title": "More than 35 percent",
+  "hint": "Move the limit.",
+  "wide": true,
+  "data": {
+    "table": "entry",
+    "by": "school",
+    "test": "∃b ∈ result (b.no = x.no ∧ b.exam = x.exam ∧ b.marks > 35)",
+    "over": 35,
+    "words": [
+      "passed",
+      "all"
+    ],
+    "tables": {
+      "entry": {
+        "cols": "school no* exam*",
+        "rows": [
+          [
+            "P",
+            1,
+            "M"
+          ],
+          [
+            "P",
+            1,
+            "S"
+          ],
+          [
+            "P",
+            2,
+            "M"
+          ],
+          [
+            "Q",
+            3,
+            "M"
+          ],
+          [
+            "Q",
+            4,
+            "M"
+          ],
+          [
+            "Q",
+            4,
+            "S"
+          ],
+          [
+            "Q",
+            5,
+            "S"
+          ]
+        ]
+      },
+      "result": {
+        "cols": "no* exam* marks",
+        "rows": [
+          [
+            1,
+            "M",
+            60
+          ],
+          [
+            1,
+            "S",
+            20
+          ],
+          [
+            2,
+            "M",
+            50
+          ],
+          [
+            3,
+            "M",
+            80
+          ],
+          [
+            4,
+            "M",
+            10
+          ],
+          [
+            4,
+            "S",
+            30
+          ],
+          [
+            5,
+            "S",
+            35
+          ]
+        ]
+      }
+    },
+    "end": "The entries of all exams stand in one set. No exam is looked at alone."
+  }
+}

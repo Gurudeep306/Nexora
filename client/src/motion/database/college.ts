@@ -4,7 +4,7 @@
 */
 import type { Column, Relation, Row, Tone, Value } from './picture.ts'
 
-interface Table { cols: Column[]; rows: Value[][] }
+export interface Table { cols: Column[]; rows: Value[][] }
 const key = (name: string): Column => ({ name, mark: 'key' })
 const foreign = (name: string): Column => ({ name, mark: 'foreign' })
 const plain = (name: string): Column => ({ name })
@@ -31,21 +31,22 @@ export interface Pick {
   /** Tones of single cells, by row id and column name. */
   cells?: Record<string, Record<string, Tone>>
 }
-/** A table of the college, or a part of it, for a `relations` panel. The id of a row is its key: "1", "CS", "1-C1". */
-export function table(name: TableName, o: Pick = {}): Relation {
-  const { cols, rows }: Table = COLLEGE[name]
+/** A table, or a part of it, for a `relations` panel. The id of a row is its key: "1", "CS", "1-C1". */
+export function pick(name: string, { cols, rows }: Table, o: Pick = {}, id: (key: Value[]) => string = (k) => k.join('-')): Relation {
   const shown = o.cols?.map((c) => {
     const i = cols.findIndex((x) => x.name === c)
     if (i < 0) throw new Error(`${name} has no column ${c}`)
     return i
   }) ?? cols.map((_, i) => i)
-  const keys = cols.flatMap((c, i) => (c.mark === 'key' ? [i] : []))
+  const keys = cols.flatMap((c, i) => (c.mark === 'key' || c.mark === 'both' ? [i] : []))
   const out: Row[] = rows.flatMap((r) => {
-    const id = keys.map((k) => r[k]).join('-')
+    const at = id(keys.map((k) => r[k]))
     const all = Object.fromEntries(cols.map((c, i) => [c.name, r[i]]))
-    if (Array.isArray(o.rows) ? !o.rows.includes(id) : o.rows && !o.rows(all)) return []
-    const marks = o.cells?.[id]
-    return [{ id, cells: shown.map((i) => r[i]), tone: o.tones?.[id], tones: marks && shown.map((i) => marks[cols[i].name]) }]
+    if (Array.isArray(o.rows) ? !o.rows.includes(at) : o.rows && !o.rows(all)) return []
+    const marks = o.cells?.[at]
+    return [{ id: at, cells: shown.map((i) => r[i]), tone: o.tones?.[at], tones: marks && shown.map((i) => marks[cols[i].name]) }]
   })
   return { id: o.id ?? name, name: o.name ?? name, cols: shown.map((i) => cols[i]), rows: out }
 }
+/** A table of the college. New figures use the train bookings (railway.ts). */
+export const table = (name: TableName, o: Pick = {}): Relation => pick(name, COLLEGE[name], o)

@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "dependencies/all",
+  "title": "A ring of four",
+  "data": {
+    "tables": [
+      {
+        "name": "t",
+        "schema": "ABCD",
+        "fds": "A -> B; B -> C; C -> D; D -> A"
+      }
+    ]
+  }
+}

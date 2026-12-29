@@ -1,0 +1,39 @@
+/*
+  Nexora Motion, SQL. The figure grammar's ink and one accent (motion.css --fig-*):
+  the coloured thing is this step's, grey is what stands ready or has been used.
+*/
+.nt text.sq-t { font: 500 12.5px var(--fig-mono); fill: var(--fig-ink); font-variant-ligatures: none; }
+.nt text.sq-key { font-weight: 700; }
+.nt text.sq-value { fill: var(--hue-jade-11); }
+.nt text.sq-quiet { fill: var(--text-2); }
+.sq-lit { fill: color-mix(in oklab, var(--fig-line) 14%, var(--fig-paper)); }
+.sq-lit[data-tone='now'] { fill: color-mix(in oklab, var(--fig-accent) 20%, var(--fig-paper)); }
+.sq-lit[data-tone='bad'] { fill: color-mix(in oklab, var(--err) 20%, var(--fig-paper)); }
+
+.sq-sheet { fill: var(--fig-paper); stroke: var(--fig-faint); stroke-width: 1px; }
+.sq-sheet[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 1.75px; }
+.sq-rule { fill: none; stroke: var(--fig-faint); stroke-width: 1px; }
+.nt text.sq-name-t { font: 600 12.5px var(--fig-mono); fill: var(--fig-ink); }
+.nt text.sq-th { font-size: 12px; font-weight: 500; fill: var(--fig-index); }
+.nt text.sq-th[data-tone] { fill: var(--fig-ink); font-weight: 600; }
+.nt text.sq-td { font-size: 12.5px; font-weight: 500; }
+.nt text.sq-null { font-size: 11px; font-weight: 500; letter-spacing: 0.02em; fill: var(--fig-index); }
+.nt text:is(.sq-td, .sq-null)[data-tone='gone'] { fill: var(--fig-quiet); }
+.nt text.sq-td:is([data-tone='now'], [data-tone='done'], [data-tone='bad']) { font-weight: 600; }
+.nt text.sq-more { font-size: 11.5px; fill: var(--fig-index); }
+.sq-row { fill: transparent; }
+.sq-row:is([data-tone='seen'], [data-tone='done']) { fill: color-mix(in oklab, var(--fig-line) 10%, var(--fig-paper)); }
+.sq-row[data-tone='now'] { fill: color-mix(in oklab, var(--fig-accent) 16%, var(--fig-paper)); }
+.sq-row[data-tone='bad'] { fill: color-mix(in oklab, var(--err) 16%, var(--fig-paper)); }
+.sq-col { fill: color-mix(in oklab, var(--fig-line) 12%, var(--fig-paper)); }
+.sq-col[data-tone='now'] { fill: color-mix(in oklab, var(--fig-accent) 14%, var(--fig-paper)); }
+.sq-cell { fill: color-mix(in oklab, var(--fig-line) 14%, var(--fig-paper)); }
+.sq-cell[data-tone='now'] { fill: color-mix(in oklab, var(--fig-accent) 26%, var(--fig-paper)); }
+.sq-cell[data-tone='bad'] { fill: color-mix(in oklab, var(--err) 26%, var(--fig-paper)); }
+.sq-cell[data-tone='gone'] { fill: none; }
+.sq-group { fill: none; stroke: var(--fig-line); stroke-width: 1.4px; }
+.sq-yes, .sq-no { fill: none; stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round; }
+.sq-yes { stroke: var(--ok); }
+.sq-no { stroke: var(--fig-quiet); }
+.nt text.sq-ask { font: 700 13px var(--fig-mono); fill: var(--warn); }
+.nt .sq-link { stroke-width: 1.5px; }

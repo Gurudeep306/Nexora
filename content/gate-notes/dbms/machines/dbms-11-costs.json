@@ -1,0 +1,20 @@
+{
+  "kind": "database",
+  "view": "processing/costs",
+  "title": "Your own two tables",
+  "hint": "Change rows and blocks. When does the order matter?",
+  "wide": true,
+  "data": {
+    "r": {
+      "name": "student",
+      "n": 6000,
+      "b": 200
+    },
+    "s": {
+      "name": "enrolled",
+      "n": 24000,
+      "b": 400
+    },
+    "m": 22
+  }
+}

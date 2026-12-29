@@ -1827,7 +1827,8 @@
           "reason": "Unclustered is the opposite: the record order is unrelated to the index order."
         }
       ],
-      "verification": "This is the wording of Ramakrishnan and Gehrke’s definition of a clustered index."
+      "verification": "This is the wording of Ramakrishnan and Gehrke’s definition of a clustered index.",
+      "shortcut": "Read only one phrase: the **file** has the same order as the index. That is the meaning of clustered: C. Dense and sparse speak about the number of entries, not about the order.\n\n- **Works when:** the question compares the order of the records with the order of the entries.\n- **Fails when:** it speaks of “an entry for every value”. Then it is about dense and sparse."
     },
     "cse-2015-1-cs-25": {
       "approach": "Height $h$ is counted in edges. The maximum is a complete binary tree with $2^{h+1}-1$ nodes, and the minimum is a single path with $h+1$ nodes.",

@@ -1,0 +1,8 @@
+{
+  "kind": "database",
+  "view": "locking/compare",
+  "title": "Five rules, three promises",
+  "hint": "The schedule shows how a “no” comes about.",
+  "wide": true,
+  "data": {}
+}

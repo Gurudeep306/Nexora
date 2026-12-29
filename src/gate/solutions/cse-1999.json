@@ -1216,7 +1216,8 @@
           "reason": "m+n is not a minimum; the join can be empty."
         }
       ],
-      "verification": "m = n = 2, all match → 4 = mn."
+      "verification": "m = n = 2, all match → 4 = mn.",
+      "shortcut": "Push the values to both ends. All rows with the same common value: every pair matches, $mn$. No value in common: 0. Option **B**.\n\n- **Works when:** no key and no foreign key is given, and there is a common column.\n- **Fails when:** there is no common column. Then maximum **and** minimum are $mn$."
     },
     "cse-1999-a-19": {
       "approach": "A conjunction of conditions on the same relation is the intersection of the two selections.",
@@ -2040,7 +2041,8 @@
           "reason": "Cyclic precedence graph and fails view equivalence with both serial orders."
         }
       ],
-      "verification": "Re-listed every pair of conflicting operations on A and B from the table."
+      "verification": "Re-listed every pair of conflicting operations on A and B from the table.",
+      "shortcut": "On $A$, $T_1$ is first: step 3 before step 4. On $B$, $T_2$ is first: step 2 before step 8. That is a circle, so A and B are out. 2PL lets only conflict serializable schedules through, so C is out as well.\n\n- **Works when:** the schedule is not serializable.\n- **Fails when:** it **is** serializable. Then 2PL may still refuse it, and you must place the locks."
     },
     "cse-1999-a-32": {
       "approach": "The FDs form a cycle S→T→U→V→S, so every single attribute is a candidate key; every attribute is prime, so any decomposition is in 3NF (hence 2NF).",
@@ -2097,7 +2099,8 @@
           "reason": "All attributes are prime in every component."
         }
       ],
-      "verification": "Example $R_1=(S,T,U)$, $R_2=(U,V)$: each attribute of $R_1$ determines the others through the cycle."
+      "verification": "Example $R_1=(S,T,U)$, $R_2=(U,V)$: each attribute of $R_1$ determines the others through the cycle.",
+      "shortcut": "The arrows run in a circle, so each single attribute gives all others. In every part each column is a key, and no arrow can break any form.\n\n- **Works when:** the dependencies form one circle through **all** attributes.\n- **Fails when:** one attribute lies outside the circle. Then not every column is a key."
     },
     "cse-1999-a-33": {
       "approach": "Concept tested: **steady states of a feedback loop**. The three AND gates in a chain collapse to one loop function $Y^+ = A\\,B\\,C\\,Y$; a steady state with $Y = 1$ needs $f(A, B, C, 1) = 1$.",
@@ -4976,7 +4979,8 @@
         "Giving the root m children in the minimum case — the root only needs 2.",
         "Counting keys in internal nodes when the question asks about leaves."
       ],
-      "verification": "m = 2 (a 2-3 tree), h = 1: leaves between 2 and 3, records between 2·1 = 2 and 3·2 = 6 — consistent with a 2-3 tree of height 1."
+      "verification": "m = 2 (a 2-3 tree), h = 1: leaves between 2 and 3, records between 2·1 = 2 and 3·2 = 6 — consistent with a 2-3 tree of height 1.",
+      "shortcut": "Leaves first. At most $2m - 1$ children on each of $h$ steps: $(2m-1)^h$ leaves. At least 2 at the root, then $m$: $2m^{h-1}$. A leaf holds $m - 1$ to $2m - 2$ records. Multiply.\n\n- **Works when:** the root is at height 0, as here.\n- **Fails when:** $h$ counts levels. Then use $h - 1$ steps. The question leaves open if it wants leaves or records: write both."
     },
     "cse-1999-b-70-a": {
       "approach": "Join EMP and DEPT on Dept-no, then filter on Location and Salary and project the name.",
@@ -5002,6 +5006,7 @@
           "body": "In a real database system names with a hyphen must be put in double quotes, as in `E.\"Employee-name\"`. Otherwise the hyphen is read as a minus."
         }
       ],
+      "shortcut": "Underline what is asked for and what is tested, and write its table beside each: name and salary in EMP, location in DEPT. Two tables need one joining equality.\n\n- **Works when:** each fact stands in one table and the tables share a key.\n- **Fails when:** the question says “no”, “only” or “every”. One row cannot prove these, so a join and a WHERE are not enough.",
       "answer": {
         "value": "SELECT E.Employee-name FROM EMP E, DEPT D WHERE E.Dept-no = D.Dept-no AND D.Location = 'Calcutta' AND E.Salary > 50000;",
         "matchesKey": true

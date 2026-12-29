@@ -1,0 +1,68 @@
+{
+  "kind": "database",
+  "view": "beyond/layout",
+  "title": "Two ways to lay it down",
+  "hint": "Compare the sum with the complete sale. Then change the layout.",
+  "wide": true,
+  "data": {
+    "cols": [
+      "sale",
+      "city",
+      "item",
+      "amount"
+    ],
+    "rows": [
+      [
+        1,
+        "Pune",
+        "Pen",
+        20
+      ],
+      [
+        2,
+        "Agra",
+        "Lamp",
+        90
+      ],
+      [
+        3,
+        "Pune",
+        "Pen",
+        30
+      ],
+      [
+        4,
+        "Agra",
+        "Pen",
+        10
+      ],
+      [
+        5,
+        "Pune",
+        "Lamp",
+        80
+      ],
+      [
+        6,
+        "Pune",
+        "Pen",
+        20
+      ],
+      [
+        7,
+        "Agra",
+        "Lamp",
+        70
+      ],
+      [
+        8,
+        "Agra",
+        "Pen",
+        40
+      ]
+    ],
+    "sum": "amount",
+    "per": 4,
+    "ask": 2
+  }
+}

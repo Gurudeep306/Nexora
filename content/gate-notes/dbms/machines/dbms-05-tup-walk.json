@@ -1,0 +1,51 @@
+{
+  "kind": "database",
+  "view": "calculus/walk",
+  "title": "Every row is a candidate",
+  "hint": "Which queries need a second variable?",
+  "wide": true,
+  "data": {
+    "tables": {
+      "stud": {
+        "cols": "roll* name dept",
+        "rows": [
+          [
+            1,
+            "Asha",
+            "CS"
+          ],
+          [
+            2,
+            "Ravi",
+            "CS"
+          ],
+          [
+            3,
+            "Nisha",
+            "EE"
+          ],
+          [
+            4,
+            "Omar",
+            "ME"
+          ]
+        ]
+      }
+    },
+    "called": "name",
+    "ask": [
+      {
+        "name": "CS",
+        "query": "{ s.name | s ∈ stud ∧ s.dept = 'CS' }"
+      },
+      {
+        "name": "not CS",
+        "query": "{ s.name | s ∈ stud ∧ ¬(s.dept = 'CS') }"
+      },
+      {
+        "name": "departments",
+        "query": "{ s.dept | s ∈ stud }"
+      }
+    ]
+  }
+}

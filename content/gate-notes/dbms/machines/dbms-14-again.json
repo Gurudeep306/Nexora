@@ -1,0 +1,15 @@
+{
+  "kind": "database",
+  "view": "recovery/again",
+  "title": "Crashed twice",
+  "hint": "Move the second crash. The end stays the same.",
+  "wide": true,
+  "data": {
+    "log": "start T1; T1 X 5 8; commit T1; start T2; T2 Y 6 9; T2 Y 9 4",
+    "disk": {
+      "X": 5,
+      "Y": 4
+    },
+    "stop": 2
+  }
+}

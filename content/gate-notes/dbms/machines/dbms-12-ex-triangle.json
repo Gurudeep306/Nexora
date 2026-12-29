@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "schedules/graph",
+  "title": "A circle of three",
+  "data": {
+    "cases": [
+      {
+        "name": "Three in a circle",
+        "schedule": "r1(X) r2(Y) w2(X) r3(Z) w3(Y) w1(Z)"
+      }
+    ]
+  }
+}

@@ -11,6 +11,7 @@
 */
 import type { LineIconName } from '@/icons/line/data'
 import { HUB_OPEN } from '../../pages/engineering/release.ts'
+import { WRITTEN_COURSES } from './courses.gen.ts'
 import { languageName } from '../../pages/learn-ink/languages/slugs.ts'
 
 export type AreaId = 'home' | 'courses' | 'gate' | 'practice' | 'community' | 'live' | 'career' | 'progress' | 'saved'
@@ -174,7 +175,8 @@ export interface SubPage {
 
 export const AREA_PAGES: Partial<Record<AreaId, readonly SubPage[]>> = {
   courses: [
-    { id: 'dsa', label: 'DSA', to: '/courses/dsa', paths: ['/courses/dsa'] },
+    // Every subject with written lessons, in the Courses page's order; made with the course tree (npm run courses:tree).
+    ...WRITTEN_COURSES.map(({ id, label }) => ({ id, label, to: `/courses/${id}`, paths: [`/courses/${id}`] })),
     // Hidden while the course is closed (pages/engineering/release.ts).
     ...(HUB_OPEN ? [{ id: 'engineering', label: 'How Software Works', to: '/engineering', paths: ['/engineering'] }] : []),
     { id: 'languages', label: 'Languages', to: '/learn/languages', paths: ['/learn/languages'] },
@@ -390,6 +392,7 @@ const LEVELS: Level[] = [
   [/^\/courses\/([^/]+)\/([^/]+)/, (m) => [{ label: humanize(m[1]), to: `/courses/${m[1]}` }, { label: humanize(m[2]) }]],
   [/^\/courses\/([^/]+)\/?$/, (m) => [{ label: humanize(m[1]) }]],
   [/^\/learn\/ai-courses\/([^/]+)(?:\/([^/]+))?(?:\/([^/]+))?/, (m) => [{ label: 'AI courses', to: '/learn/ai-courses' }, ...[m[1], m[2], m[3]].filter(Boolean).map((s) => ({ label: humanize(s) }))]],
+  [/^\/learn\/sql-editor\/?$/, () => [{ label: 'SQL', to: '/courses/sql' }, { label: 'Editor' }]],
   [/^\/learn\/ai-courses\/?$/, () => [{ label: 'AI courses' }]],
   [/^\/learn\/languages\/([^/]+)(?:\/([^/]+))?/, (m) => [{ label: 'Languages', to: '/learn/languages' }, ...[m[1], m[2]].filter(Boolean).map((s) => ({ label: languageName(s) ?? humanize(s.replace(/^pl-/, '')) }))]],
   [/^\/learn\/languages\/?$/, () => [{ label: 'Languages' }]],
@@ -538,7 +541,7 @@ export function focusMode(pathname: string): FocusMode {
   if (/\/(practice|skill)(\/|$)/.test(pathname)) return 'none'
   if (/^\/courses\/[^/]+\/[^/_][^/]*\/?$/.test(pathname) || /^\/courses\/dsa\/[^/]+\/[^/]+\/?$/.test(pathname)) return 'focus'
   // A lesson of the languages or AI courses reads like every other lesson.
-  if (/^\/learn\/(languages|ai-courses\/[^/]+)\/[^/]+(\/[^/]+)?\/?$/.test(pathname)) return 'focus'
+  if (/^\/learn\/(languages\/pl-[^/]+|ai-courses\/[^/]+\/[^/]+)(\/[^/]+)?\/?$/.test(pathname)) return 'focus'
   return 'none'
 }
 
@@ -556,6 +559,6 @@ export function edgePeek(pathname: string): boolean {
 export function isReaderPath(pathname: string): boolean {
   if (/\/(practice|skill)(\/|$)/.test(pathname)) return false
   if (/^\/engineering\/[0-9]{2}-[0-9]{2}-[a-z0-9-]+\/?$/.test(pathname) || /^\/engineering-preview\/?$/.test(pathname)) return true
-  if (/^\/learn\/(languages|ai-courses\/[^/]+)\/[^/]+(\/[^/]+)?\/?$/.test(pathname)) return true
+  if (/^\/learn\/(languages\/pl-[^/]+|ai-courses\/[^/]+\/[^/]+)(\/[^/]+)?\/?$/.test(pathname)) return true
   return /^\/courses\/[^/]+\/[^/_][^/]*\/?$/.test(pathname) || /^\/courses\/dsa\/[^/]+\/[^/]+\/?$/.test(pathname)
 }

@@ -1,0 +1,15 @@
+{
+  "kind": "database",
+  "view": "forms/synthesis",
+  "title": "Tables grow out of the arrows",
+  "hint": "Watch the last step: is a key inside?",
+  "data": {
+    "tables": [
+      {
+        "name": "R",
+        "schema": "ABCDE",
+        "fds": "A -> BC; C -> D"
+      }
+    ]
+  }
+}

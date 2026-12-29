@@ -1,0 +1,5 @@
+{
+  "title": "Query processing",
+  "summary": "From the text of a query to its rows: guessing sizes, sorting what does not fit into memory, joining in five ways and choosing the cheapest plan.",
+  "flow": true
+}

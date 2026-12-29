@@ -2820,7 +2820,8 @@
       "pitfalls": [
         "Treating $a$ alone as a key — $a^+=\\{a,c\\}$ only."
       ],
-      "verification": "$a^+=\\{a,c\\}$, $b^+=\\{b,d\\}$, $(ab)^+$ = all attributes — so $ab$ is the only key."
+      "verification": "$a^+=\\{a,c\\}$, $b^+=\\{b,d\\}$, $(ab)^+$ = all attributes — so $ab$ is the only key.",
+      "shortcut": "The key is $ab$, for nothing gives $a$ or $b$. Each of them alone gives a non-prime attribute: partial, so 1NF only.\n\n- **Works when:** the right sides of these arrows are in no key.\n- **Fails when:** a right side is prime. Such an arrow does not break 2NF."
     },
     "cse-1997-a-50": {
       "approach": "Referential integrity breaks only when a foreign-key value in S has no matching key in R. Ask which operation can create such a dangling reference.",
@@ -5207,7 +5208,8 @@
       "pitfalls": [
         "Using natural join ⋈ — it is not in the allowed operator set {σ, π, ×, ∪, −}."
       ],
-      "verification": "Each row of the product that survives the selection pairs an employee with one of his rows having pno = 3; projecting eno gives exactly the SQL result."
+      "verification": "Each row of the product that survives the selection pairs an employee with one of his rows having pno = 3; projecting eno gives exactly the SQL result.",
+      "shortcut": "Clause by clause: FROM is $\\times$, WHERE is $\\sigma$, SELECT is $\\pi$. $\\pi_{eno}(\\sigma_{EMP.eno = INVOLVED.eno \\wedge pno = 3}(EMP \\times INVOLVED))$.\n\n- **Works when:** the query is a plain SELECT, FROM, WHERE.\n- **Fails when:** SQL is asked for the exact rows: it keeps copies without DISTINCT, and $\\pi$ does not. Here an employee stands once per project, so there are none."
     },
     "cse-1997-b-76-b-i": {
       "approach": "Recognise the standard division pattern: (all employees × all projects) − actual pairs gives the missing pairs; employees with a missing pair are removed.",
@@ -5244,7 +5246,8 @@
       "pitfalls": [
         "Reading it as \"employees not in any project\" — the subtraction removes only those who miss some project."
       ],
-      "verification": "Example: projects {1, 2}; INVOLVED = {(e1,1),(e1,2),(e2,1)}. Missing pairs {(e2,2)} → result {e1}, the only employee in all projects."
+      "verification": "Example: projects {1, 2}; INVOLVED = {(e1,1),(e1,2),(e2,1)}. Missing pairs {(e2,2)} → result {e1}, the only employee in all projects.",
+      "shortcut": "Two minus signs with a $\\times$ inside: candidates minus those who miss something. In words: “employees who are involved in **every** project”.\n\n- **Works when:** the same relation stands first and at the end.\n- **Fails when:** only the bracket after the first minus is asked for. That is “employees who miss at least one project”."
     },
     "cse-1997-b-76-b-ii": {
       "approach": "Read the second term as $\\pi_{E.age}(\\sigma_{E.age<EMP.age}(\\rho_E(EMP)\\times EMP))$: the ages that are smaller than some other age. Subtracting them from all ages leaves the largest age.",
@@ -5278,7 +5281,8 @@
       "pitfalls": [
         "Projecting EMP.age instead of E.age would remove the non-minimum ages and give the minimum — the projected attribute is E.age."
       ],
-      "verification": "Ages {25, 30, 40}: ages smaller than some other = {25, 30}; difference = {40}, the maximum."
+      "verification": "Ages {25, 30, 40}: ages smaller than some other = {25, 30}; difference = {40}, the maximum.",
+      "shortcut": "Right side: ages that are smaller than some other age. All ages minus these: the one age that is smaller than none. **The highest age among the employees.** On paper the $\\sigma$ has slipped into the index of $\\pi$; read it as $\\pi_{E.age}(\\sigma_{E.age < EMP.age}(\\dots))$.\n\n- **Works when:** both sides of the minus have only the column $age$.\n- **Fails when:** you answer “the oldest employees”. The result is an age, not a person."
     }
   }
 }

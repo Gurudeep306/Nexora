@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "index/bounds",
+  "title": "Order 100, four levels",
+  "data": {
+    "fixed": true,
+    "order": 100,
+    "high": 4
+  }
+}

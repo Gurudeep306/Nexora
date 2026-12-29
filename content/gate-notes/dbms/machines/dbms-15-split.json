@@ -1,0 +1,15 @@
+{
+  "kind": "database",
+  "view": "beyond/split",
+  "title": "Cut it, or copy it",
+  "hint": "Two machines can do two different things for you.",
+  "wide": true,
+  "data": {
+    "table": "student",
+    "cols": [
+      "roll",
+      "name",
+      "dept_id"
+    ]
+  }
+}

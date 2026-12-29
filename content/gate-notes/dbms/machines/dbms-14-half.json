@@ -1,0 +1,119 @@
+{
+  "kind": "database",
+  "view": "story/tell",
+  "title": "Half a payment",
+  "hint": "Which of the two pages was written?",
+  "data": {
+    "nodes": [
+      {
+        "id": "you",
+        "part": "person",
+        "name": "Asha",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "mem",
+        "part": "server",
+        "name": "Memory",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "disk",
+        "part": "database",
+        "name": "Disk",
+        "at": [
+          2,
+          0
+        ]
+      }
+    ],
+    "links": [
+      {
+        "a": "you",
+        "b": "mem"
+      },
+      {
+        "a": "mem",
+        "b": "disk"
+      }
+    ],
+    "steps": [
+      {
+        "title": "Asha pays a fee of 500",
+        "why": "Two numbers must change: her account A and the college’s account C. They stand in two pages.",
+        "notes": {
+          "mem": "A 1000, C 200",
+          "disk": "A 1000, C 200"
+        },
+        "packets": [
+          {
+            "id": "p",
+            "at": [
+              "you",
+              "mem",
+              0.5
+            ],
+            "name": "pay",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "Memory changes both",
+        "why": "Work happens in memory, because it is about a thousand times faster than the disk.",
+        "notes": {
+          "mem": "A 500, C 700"
+        },
+        "tones": {
+          "mem": "now"
+        }
+      },
+      {
+        "title": "The first page is written",
+        "why": "A disk writes one page after the other. A is on its way, C comes next.",
+        "notes": {
+          "disk": "A 500, C 200"
+        },
+        "packets": [
+          {
+            "id": "a",
+            "at": "disk",
+            "name": "A",
+            "tone": "now"
+          }
+        ]
+      },
+      {
+        "title": "The power fails",
+        "why": "Memory is empty. On the disk A has been paid from, and C never got the money: 500 have vanished.",
+        "notes": {
+          "mem": "empty",
+          "disk": "A 500, C 200"
+        },
+        "tones": {
+          "mem": "gone",
+          "disk": "bad"
+        },
+        "links": {
+          "mem>disk": {
+            "state": "cut"
+          }
+        },
+        "result": "500 are gone"
+      },
+      {
+        "title": "Nobody can repair it",
+        "why": "The two numbers on the disk do not say what was going on. Was it a payment? How much? That knowledge stood only in memory.",
+        "tones": {
+          "disk": "now"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "Who has not taken C1?",
+  "hint": "Who is wrongly in, and who is wrongly out?",
+  "wide": true,
+  "data": {
+    "tables": {
+      "stud": {
+        "cols": "roll*",
+        "rows": [
+          [
+            1
+          ],
+          [
+            2
+          ],
+          [
+            3
+          ],
+          [
+            4
+          ]
+        ]
+      },
+      "took": {
+        "cols": "roll* course*",
+        "rows": [
+          [
+            1,
+            "C1"
+          ],
+          [
+            1,
+            "C2"
+          ],
+          [
+            2,
+            "C1"
+          ],
+          [
+            3,
+            "C2"
+          ]
+        ]
+      }
+    },
+    "tree": false,
+    "label": "Written with",
+    "ask": [
+      {
+        "name": "σ and ≠",
+        "expr": "π[roll](σ[course ≠ 'C1'](took))",
+        "end": "1 took C1 as well and is wrongly in. 4 took nothing and is wrongly out."
+      },
+      {
+        "name": "a minus",
+        "expr": "π[roll](stud) − π[roll](σ[course = 'C1'](took))",
+        "end": "Right: everybody, without those who took C1."
+      }
+    ]
+  }
+}

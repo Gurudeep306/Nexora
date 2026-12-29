@@ -2165,46 +2165,98 @@
     1756,
     344
    ],
-   "lessons": 20,
-   "pyqs": 6,
-   "written": 1,
+   "lessons": 79,
+   "pyqs": 193,
+   "written": 13,
    "size": {
-    "w": 800,
+    "w": 2718,
     "h": 350
    },
    "links": [
     [
-     "07-functional-dependencies",
-     "z2"
+     "01-why-databases",
+     "02-er-model"
+    ],
+    [
+     "02-er-model",
+     "03-relational-model"
+    ],
+    [
+     "03-relational-model",
+     "04-relational-algebra"
+    ],
+    [
+     "04-relational-algebra",
+     "07-functional-dependencies"
     ],
     [
      "07-functional-dependencies",
+     "08-normal-forms"
+    ],
+    [
+     "08-normal-forms",
+     "09-storage"
+    ],
+    [
+     "08-normal-forms",
+     "11-query-processing"
+    ],
+    [
+     "08-normal-forms",
      "z3"
     ],
     [
-     "07-functional-dependencies",
-     "z5"
+     "09-storage",
+     "10-indexing"
     ],
     [
-     "z2",
-     "z4"
+     "10-indexing",
+     "15-beyond-relational"
+    ],
+    [
+     "11-query-processing",
+     "12-transactions"
+    ],
+    [
+     "12-transactions",
+     "13-concurrency-control"
+    ],
+    [
+     "13-concurrency-control",
+     "14-recovery"
     ]
    ],
    "chapters": [
     {
-     "id": "07-functional-dependencies",
-     "title": "Functional dependencies",
+     "id": "01-why-databases",
+     "title": "What a database is for",
      "written": true,
      "lessons": [
       {
-       "id": "closure",
-       "title": "The closure of a set of attributes",
-       "href": "/courses/dbms/closure",
-       "minutes": 34,
+       "id": "files-to-databases",
+       "title": "From files to a database",
+       "href": "/courses/dbms/files-to-databases",
+       "minutes": 30,
        "pyq": [
         "db/normalization"
        ],
-       "pyqs": 6
+       "pyqs": 1
+      },
+      {
+       "id": "three-levels",
+       "title": "Three levels and data independence",
+       "href": "/courses/dbms/three-levels",
+       "minutes": 28,
+       "pyq": [
+        "db/er"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "inside-a-dbms",
+       "title": "Inside a database system",
+       "href": "/courses/dbms/inside-a-dbms",
+       "minutes": 30
       }
      ],
      "zone": 1,
@@ -2214,45 +2266,460 @@
      ]
     },
     {
-     "id": "z2",
-     "title": "Query languages",
-     "written": false,
+     "id": "02-er-model",
+     "title": "The ER model",
+     "written": true,
      "lessons": [
       {
-       "id": "relational-algebra",
-       "title": "Relational algebra",
-       "href": "/courses/dbms/skill/relational-algebra"
+       "id": "entities-attributes",
+       "title": "Entities and attributes",
+       "href": "/courses/dbms/entities-attributes",
+       "minutes": 30,
+       "pyq": [
+        "db/er"
+       ],
+       "pyqs": 2
       },
       {
-       "id": "joins-division",
-       "title": "Joins & division",
-       "href": "/courses/dbms/skill/joins-division"
+       "id": "relationships",
+       "title": "Relationships: how many, and who must",
+       "href": "/courses/dbms/relationships",
+       "minutes": 45,
+       "pyq": [
+        "db/er"
+       ],
+       "pyqs": 2
       },
       {
-       "id": "relational-calculus",
-       "title": "Relational calculus",
-       "href": "/courses/dbms/skill/relational-calculus"
+       "id": "weak-entities",
+       "title": "Weak entity sets",
+       "href": "/courses/dbms/weak-entities",
+       "minutes": 28,
+       "pyq": [
+        "db/er"
+       ],
+       "pyqs": 2
       },
       {
-       "id": "sql",
-       "title": "SQL",
-       "href": "/courses/dbms/skill/sql"
+       "id": "extended-er",
+       "title": "Kinds of things: ISA and aggregation",
+       "href": "/courses/dbms/extended-er",
+       "minutes": 28
       },
       {
-       "id": "sql-aggregation",
-       "title": "Aggregation & grouping",
-       "href": "/courses/dbms/skill/sql-aggregation"
+       "id": "er-to-tables",
+       "title": "From the diagram to tables",
+       "href": "/courses/dbms/er-to-tables",
+       "minutes": 36,
+       "pyq": [
+        "db/er"
+       ],
+       "pyqs": 1
       },
       {
-       "id": "nested-queries",
-       "title": "Nested queries",
-       "href": "/courses/dbms/skill/nested-queries"
+       "id": "fewest-tables",
+       "title": "The fewest tables",
+       "href": "/courses/dbms/fewest-tables",
+       "minutes": 34,
+       "pyq": [
+        "db/er"
+       ],
+       "pyqs": 5
+      }
+     ],
+     "zone": 1,
+     "at": [
+      400,
+      175
+     ]
+    },
+    {
+     "id": "03-relational-model",
+     "title": "The relational model",
+     "written": true,
+     "lessons": [
+      {
+       "id": "relations",
+       "title": "Relations, rows and NULL",
+       "href": "/courses/dbms/relations",
+       "minutes": 28,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "keys",
+       "title": "Keys: how to name a row",
+       "href": "/courses/dbms/keys",
+       "minutes": 28,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 3
+      },
+      {
+       "id": "foreign-keys",
+       "title": "Foreign keys and integrity",
+       "href": "/courses/dbms/foreign-keys",
+       "minutes": 34,
+       "pyq": [
+        "db/er",
+        "db/ra",
+        "db/sql"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "referential-actions",
+       "title": "Referential actions: cascade and set null",
+       "href": "/courses/dbms/referential-actions",
+       "minutes": 26,
+       "pyq": [
+        "db/ra",
+        "db/sql"
+       ],
+       "pyqs": 3
+      }
+     ],
+     "zone": 1,
+     "at": [
+      674,
+      175
+     ]
+    },
+    {
+     "id": "04-relational-algebra",
+     "title": "Relational algebra",
+     "written": true,
+     "lessons": [
+      {
+       "id": "select-project",
+       "title": "Selection and projection",
+       "href": "/courses/dbms/select-project",
+       "minutes": 30,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 3
+      },
+      {
+       "id": "set-operations",
+       "title": "Union, difference, intersection and rename",
+       "href": "/courses/dbms/set-operations",
+       "minutes": 32,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "joins",
+       "title": "Products and joins",
+       "href": "/courses/dbms/joins",
+       "minutes": 38,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "join-sizes",
+       "title": "How large can a join be?",
+       "href": "/courses/dbms/join-sizes",
+       "minutes": 26,
+       "pyq": [
+        "db/normalization",
+        "db/ra"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "outer-joins",
+       "title": "Outer joins",
+       "href": "/courses/dbms/outer-joins",
+       "minutes": 28,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "division",
+       "title": "Division: “for all”",
+       "href": "/courses/dbms/division",
+       "minutes": 30,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "writing-queries",
+       "title": "From English to algebra",
+       "href": "/courses/dbms/writing-queries",
+       "minutes": 36,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 9
+      },
+      {
+       "id": "reading-queries",
+       "title": "From algebra to English",
+       "href": "/courses/dbms/reading-queries",
+       "minutes": 28,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "extended-algebra",
+       "title": "Grouping, and what algebra cannot say",
+       "href": "/courses/dbms/extended-algebra",
+       "minutes": 28,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 3
+      }
+     ],
+     "zone": 1,
+     "at": [
+      948,
+      175
+     ]
+    },
+    {
+     "id": "07-functional-dependencies",
+     "title": "Functional dependencies",
+     "written": true,
+     "lessons": [
+      {
+       "id": "why-redundancy-hurts",
+       "title": "Redundancy and its three anomalies",
+       "href": "/courses/dbms/why-redundancy-hurts",
+       "minutes": 24
+      },
+      {
+       "id": "dependencies",
+       "title": "Functional dependencies",
+       "href": "/courses/dbms/dependencies",
+       "minutes": 30,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "armstrong",
+       "title": "Armstrong's axioms",
+       "href": "/courses/dbms/armstrong",
+       "minutes": 32,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 3
+      },
+      {
+       "id": "closure",
+       "title": "The closure of a set of attributes",
+       "href": "/courses/dbms/closure",
+       "minutes": 34,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 6
+      },
+      {
+       "id": "candidate-keys",
+       "title": "All candidate keys",
+       "href": "/courses/dbms/candidate-keys",
+       "minutes": 34,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "counting-superkeys",
+       "title": "Counting superkeys",
+       "href": "/courses/dbms/counting-superkeys",
+       "minutes": 26,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "minimal-cover",
+       "title": "Equivalent sets and the minimal cover",
+       "href": "/courses/dbms/minimal-cover",
+       "minutes": 30,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 1
+      }
+     ],
+     "zone": 1,
+     "at": [
+      1222,
+      175
+     ]
+    },
+    {
+     "id": "08-normal-forms",
+     "title": "Normal forms",
+     "written": true,
+     "lessons": [
+      {
+       "id": "first-second-form",
+       "title": "First and second normal form",
+       "href": "/courses/dbms/first-second-form",
+       "minutes": 32,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 7
+      },
+      {
+       "id": "third-form",
+       "title": "Third normal form",
+       "href": "/courses/dbms/third-form",
+       "minutes": 30,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "bcnf",
+       "title": "Boyce-Codd normal form",
+       "href": "/courses/dbms/bcnf",
+       "minutes": 28,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "highest-form",
+       "title": "The highest normal form of a table",
+       "href": "/courses/dbms/highest-form",
+       "minutes": 30,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 7
+      },
+      {
+       "id": "lossless-join",
+       "title": "Lossless decomposition",
+       "href": "/courses/dbms/lossless-join",
+       "minutes": 32,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "dependency-preservation",
+       "title": "Dependency preservation",
+       "href": "/courses/dbms/dependency-preservation",
+       "minutes": 28,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "decomposition",
+       "title": "Decomposing into 3NF and BCNF",
+       "href": "/courses/dbms/decomposition",
+       "minutes": 32,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 6
+      },
+      {
+       "id": "multivalued",
+       "title": "Multivalued dependencies, 4NF and 5NF",
+       "href": "/courses/dbms/multivalued",
+       "minutes": 30,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 1
+      }
+     ],
+     "zone": 1,
+     "at": [
+      1496,
+      175
+     ]
+    },
+    {
+     "id": "11-query-processing",
+     "title": "Query processing",
+     "written": true,
+     "lessons": [
+      {
+       "id": "life-of-a-query",
+       "title": "The life of a query",
+       "href": "/courses/dbms/life-of-a-query",
+       "minutes": 26
+      },
+      {
+       "id": "estimating-sizes",
+       "title": "Estimating sizes",
+       "href": "/courses/dbms/estimating-sizes",
+       "minutes": 34,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "external-sorting",
+       "title": "External merge sort",
+       "href": "/courses/dbms/external-sorting",
+       "minutes": 28
+      },
+      {
+       "id": "nested-loop-joins",
+       "title": "Nested loop joins",
+       "href": "/courses/dbms/nested-loop-joins",
+       "minutes": 40,
+       "pyq": [
+        "db/ra",
+        "db/indexing"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "sort-hash-joins",
+       "title": "Sort-merge and hash join",
+       "href": "/courses/dbms/sort-hash-joins",
+       "minutes": 35
+      },
+      {
+       "id": "optimisation",
+       "title": "Better plans: rewriting the tree",
+       "href": "/courses/dbms/optimisation",
+       "minutes": 40,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 1
       }
      ],
      "zone": 2,
      "at": [
-      400,
-      285
+      1770,
+      175
      ]
     },
     {
@@ -2288,72 +2755,337 @@
      ],
      "zone": 3,
      "at": [
-      400,
-      175
+      1770,
+      65
      ]
     },
     {
-     "id": "z4",
-     "title": "Transactions",
-     "written": false,
+     "id": "12-transactions",
+     "title": "Transactions and schedules",
+     "written": true,
      "lessons": [
       {
-       "id": "transactions",
-       "title": "Transactions",
-       "href": "/courses/dbms/skill/transactions"
+       "id": "acid",
+       "title": "Transactions and ACID",
+       "href": "/courses/dbms/acid",
+       "minutes": 30,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 5
       },
       {
-       "id": "serializability",
-       "title": "Serializability",
-       "href": "/courses/dbms/skill/serializability"
+       "id": "anomalies",
+       "title": "What goes wrong when transactions mix",
+       "href": "/courses/dbms/anomalies",
+       "minutes": 28,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "conflicts",
+       "title": "Schedules and conflicts",
+       "href": "/courses/dbms/conflicts",
+       "minutes": 28,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "conflict-serializability",
+       "title": "The precedence graph",
+       "href": "/courses/dbms/conflict-serializability",
+       "minutes": 38,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 13
+      },
+      {
+       "id": "counting-schedules",
+       "title": "Counting schedules",
+       "href": "/courses/dbms/counting-schedules",
+       "minutes": 26,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "view-serializability",
+       "title": "View serializability",
+       "href": "/courses/dbms/view-serializability",
+       "minutes": 26
       },
       {
        "id": "recoverability",
-       "title": "Recoverable schedules",
-       "href": "/courses/dbms/skill/recoverability"
-      },
-      {
-       "id": "concurrency-control",
-       "title": "Concurrency control",
-       "href": "/courses/dbms/skill/concurrency-control"
-      },
-      {
-       "id": "recovery",
-       "title": "Logging & recovery",
-       "href": "/courses/dbms/skill/recovery"
+       "title": "Recoverable, cascadeless, strict",
+       "href": "/courses/dbms/recoverability",
+       "minutes": 34,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 6
       }
      ],
      "zone": 4,
      "at": [
-      674,
-      285
+      2044,
+      175
      ]
     },
     {
-     "id": "z5",
-     "title": "Storage & indexing",
-     "written": false,
+     "id": "13-concurrency-control",
+     "title": "Concurrency control",
+     "written": true,
      "lessons": [
       {
-       "id": "file-organization",
-       "title": "File organisation",
-       "href": "/courses/dbms/skill/file-organization"
+       "id": "locks",
+       "title": "Shared and exclusive locks",
+       "href": "/courses/dbms/locks",
+       "minutes": 34,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 1
       },
       {
-       "id": "b-trees",
-       "title": "B-trees",
-       "href": "/courses/dbms/skill/b-trees"
+       "id": "two-phase-locking",
+       "title": "Two-phase locking",
+       "href": "/courses/dbms/two-phase-locking",
+       "minutes": 38,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 2
       },
       {
-       "id": "bplus-trees",
-       "title": "B+ trees",
-       "href": "/courses/dbms/skill/bplus-trees"
+       "id": "deadlocks",
+       "title": "Deadlocks: detect, prevent, time out",
+       "href": "/courses/dbms/deadlocks",
+       "minutes": 40,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "granularity",
+       "title": "Multiple granularity and intention locks",
+       "href": "/courses/dbms/granularity",
+       "minutes": 30
+      },
+      {
+       "id": "timestamp-ordering",
+       "title": "Timestamp ordering and Thomas’ rule",
+       "href": "/courses/dbms/timestamp-ordering",
+       "minutes": 36,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "mvcc",
+       "title": "Many versions: MVCC and snapshot isolation",
+       "href": "/courses/dbms/mvcc",
+       "minutes": 42
+      },
+      {
+       "id": "isolation-levels",
+       "title": "Isolation levels, phantoms and index locks",
+       "href": "/courses/dbms/isolation-levels",
+       "minutes": 40
+      }
+     ],
+     "zone": 4,
+     "at": [
+      2318,
+      175
+     ]
+    },
+    {
+     "id": "14-recovery",
+     "title": "Recovery",
+     "written": true,
+     "lessons": [
+      {
+       "id": "write-ahead-log",
+       "title": "Failures and the write-ahead log",
+       "href": "/courses/dbms/write-ahead-log",
+       "minutes": 30
+      },
+      {
+       "id": "undo-redo",
+       "title": "Undo and redo",
+       "href": "/courses/dbms/undo-redo",
+       "minutes": 38,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "checkpoints",
+       "title": "Checkpoints",
+       "href": "/courses/dbms/checkpoints",
+       "minutes": 30,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "aries",
+       "title": "ARIES in three passes",
+       "href": "/courses/dbms/aries",
+       "minutes": 36
+      },
+      {
+       "id": "backups",
+       "title": "Shadow paging, backups and disk loss",
+       "href": "/courses/dbms/backups",
+       "minutes": 30
+      }
+     ],
+     "zone": 4,
+     "at": [
+      2592,
+      175
+     ]
+    },
+    {
+     "id": "09-storage",
+     "title": "Storage and files",
+     "written": true,
+     "lessons": [
+      {
+       "id": "disks-and-pages",
+       "title": "Disks, SSDs and pages",
+       "href": "/courses/dbms/disks-and-pages",
+       "minutes": 30,
+       "pyq": [
+        "db/indexing"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "records-in-blocks",
+       "title": "Records in blocks",
+       "href": "/courses/dbms/records-in-blocks",
+       "minutes": 30
+      },
+      {
+       "id": "file-organisations",
+       "title": "Heap, sorted and hashed files",
+       "href": "/courses/dbms/file-organisations",
+       "minutes": 32,
+       "pyq": [
+        "db/indexing"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "buffer-manager",
+       "title": "The buffer manager",
+       "href": "/courses/dbms/buffer-manager",
+       "minutes": 28
       }
      ],
      "zone": 5,
      "at": [
-      400,
-      65
+      1770,
+      285
+     ]
+    },
+    {
+     "id": "10-indexing",
+     "title": "Indexes",
+     "written": true,
+     "lessons": [
+      {
+       "id": "index-kinds",
+       "title": "Primary, clustered, secondary; dense and sparse",
+       "href": "/courses/dbms/index-kinds",
+       "minutes": 32,
+       "pyq": [
+        "db/indexing"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "index-sizes",
+       "title": "Index size and multilevel indexes",
+       "href": "/courses/dbms/index-sizes",
+       "minutes": 30,
+       "pyq": [
+        "db/indexing"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "b-trees",
+       "title": "B-trees",
+       "href": "/courses/dbms/b-trees",
+       "minutes": 44,
+       "pyq": [
+        "db/indexing"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "b-tree-deletion",
+       "title": "Deleting from a B-tree",
+       "href": "/courses/dbms/b-tree-deletion",
+       "minutes": 34,
+       "pyq": [
+        "db/indexing"
+       ],
+       "pyqs": 1
+      }
+     ],
+     "zone": 5,
+     "at": [
+      2044,
+      285
+     ]
+    },
+    {
+     "id": "15-beyond-relational",
+     "title": "Beyond one relational server",
+     "written": true,
+     "lessons": [
+      {
+       "id": "distributed",
+       "title": "Many machines: partitions, copies, commit",
+       "href": "/courses/dbms/distributed",
+       "minutes": 45
+      },
+      {
+       "id": "nosql",
+       "title": "Key-value, document, wide-column, graph",
+       "href": "/courses/dbms/nosql",
+       "minutes": 30
+      },
+      {
+       "id": "lsm-and-columns",
+       "title": "LSM trees and column stores",
+       "href": "/courses/dbms/lsm-and-columns",
+       "minutes": 40
+      },
+      {
+       "id": "warehouses",
+       "title": "Data warehouses and cubes",
+       "href": "/courses/dbms/warehouses",
+       "minutes": 35
+      }
+     ],
+     "at": [
+      2318,
+      285
      ]
     }
    ]

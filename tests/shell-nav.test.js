@@ -177,14 +177,14 @@ test('3.4: focus modes — readers, Solve and Engineering lessons peek; the exam
     assert.equal(focusMode(p), 'focus', p);
   }
   for (const p of ['/gate/cbt', '/gate/cbt/gate-2024-set-1']) assert.equal(focusMode(p), 'exam', p);
-  for (const p of ['/hub', '/courses', '/courses/os', '/courses/os/skill/scheduling', '/courses/dsa/arrays/practice', '/learn/languages', '/learn/languages/pl-loops/practice', '/learn/ai-courses/ml', '/gate', '/gate/pyqs', '/problems', '/social', '/live']) {
+  for (const p of ['/hub', '/courses', '/courses/os', '/courses/os/skill/scheduling', '/courses/dsa/arrays/practice', '/learn/languages', '/learn/languages/python', '/learn/languages/c', '/learn/languages/checkpoint/values', '/learn/languages/pl-loops/practice', '/learn/ai-courses/ml', '/gate', '/gate/pyqs', '/problems', '/social', '/live']) {
     assert.equal(focusMode(p), 'none', p);
   }
   // isReaderPath mirrors the reader's own rule, so "[" never fights the reader's panels.
   const panels = fs.readFileSync(path.join(SRC, 'components', 'reader', 'panels.ts'), 'utf8');
   const body = /export function isReaderRoute\(pathname: string\): boolean \{([\s\S]*?)\n\}/.exec(panels)[1];
   const isReaderRoute = new Function('pathname', body);
-  for (const p of ['/courses/os/process-states', '/courses/dsa/arrays/intro', '/courses/os/skill/x', '/courses/dsa/arrays/practice', '/learn/languages/pl-loops', '/learn/languages/pl-loops/for-loops', '/learn/ai-courses/ml/linear-regression', '/learn/languages/pl-loops/practice', '/learn/ai-courses/ml', '/engineering/02-01-refresh-warning', '/engineering-preview', '/hub', '/courses/os', '/solve/x']) {
+  for (const p of ['/courses/os/process-states', '/courses/dsa/arrays/intro', '/courses/os/skill/x', '/courses/dsa/arrays/practice', '/learn/languages/pl-loops', '/learn/languages/pl-loops/for-loops', '/learn/ai-courses/ml/linear-regression', '/learn/languages/pl-loops/practice', '/learn/languages/python', '/learn/languages/checkpoint/values', '/learn/ai-courses/ml', '/engineering/02-01-refresh-warning', '/engineering-preview', '/hub', '/courses/os', '/solve/x']) {
     assert.equal(isReaderPath(p), isReaderRoute(p), p);
   }
 });
@@ -246,7 +246,9 @@ test('the page under an area lit for an address', async () => {
     ['gate', '/gate', '', null],
     ['gate', '/gate/daily', '', null],
     ['courses', '/courses/dsa/arrays/2', '', 'dsa'],
-    ['courses', '/courses/os/process-states', '', null],
+    ['courses', '/courses/os/process-states', '', 'os'],
+    ['courses', '/courses/cn', '', 'cn'],
+    ['courses', '/courses/coa', '', null],
     ['courses', '/engineering/02-01-refresh-warning', '', HUB_OPEN ? 'engineering' : null],
     ['practice', '/problems/sets/abc', '', 'sets'],
     ['practice', '/solve/123', '', null],

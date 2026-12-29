@@ -1,0 +1,122 @@
+[
+  {
+    "id": "mixes-of-two",
+    "name": "All schedules of two transactions",
+    "tex": "\\frac{(m+n)!}{m!\\,n!} = \\binom{m+n}{m}",
+    "when": "the transactions have m and n steps, and every commit that is written down is a step",
+    "wrong": "m · n, or (m + n)!: the steps of one transaction keep their order",
+    "lesson": "counting-schedules",
+    "derive": "fig-all",
+    "example": "ex-three-three"
+  },
+  {
+    "id": "mixes-of-many",
+    "name": "All schedules of several transactions",
+    "tex": "\\frac{(n_1 + n_2 + \\dots + n_k)!}{n_1!\\,n_2! \\cdots n_k!}",
+    "when": "each transaction keeps the order of its own steps",
+    "wrong": "dividing only once",
+    "lesson": "counting-schedules",
+    "derive": "fig-small",
+    "example": "ex-three-of-two"
+  },
+  {
+    "id": "serial-count",
+    "name": "Serial and non-serial schedules",
+    "tex": "\\text{serial} = k!, \\qquad \\text{non-serial} = \\text{all} - k!",
+    "when": "k transactions with at least one step each",
+    "wrong": "taking non-serial for not serializable",
+    "lesson": "counting-schedules",
+    "derive": "fig-all",
+    "example": "ex-not-serial"
+  },
+  {
+    "id": "serializable-count",
+    "name": "Conflict serializable schedules of two transactions",
+    "tex": "\\#(T_1 \\text{ first in every conflict}) + \\#(T_2 \\text{ first in every conflict})",
+    "when": "the two programs have at least one conflict",
+    "wrong": "using it without any conflict: then both groups are the same schedules",
+    "lesson": "counting-schedules",
+    "derive": "fig-walls",
+    "example": "ex-wall"
+  },
+  {
+    "id": "conflict-rule",
+    "name": "When two steps conflict",
+    "tex": "p, q \\text{ conflict} \\iff \\text{different transactions, same item, at least one write}",
+    "when": "reads and writes; commits conflict with nothing",
+    "wrong": "counting two steps of one transaction, or two reads",
+    "lesson": "conflicts",
+    "derive": "fig-pair",
+    "example": "ex-table"
+  },
+  {
+    "id": "conflict-count",
+    "name": "Conflicts of two transactions on one item",
+    "tex": "a \\cdot b - r_a \\cdot r_b",
+    "when": "a and b steps on the item, of which r_a and r_b are reads",
+    "wrong": "taking all pairs of steps on the item, also those of one transaction",
+    "lesson": "conflicts",
+    "derive": "fig-pair",
+    "example": "ex-count"
+  },
+  {
+    "id": "conflict-test",
+    "name": "The test with the precedence graph",
+    "tex": "S \\text{ conflict serializable} \\iff \\text{the precedence graph has no cycle}",
+    "when": "there is an arrow for every conflict, not only between neighbours",
+    "wrong": "reading a cycle as “not view serializable”: a blind write can still save it",
+    "lesson": "conflict-serializability",
+    "derive": "fig-arrow",
+    "example": "ex-draw"
+  },
+  {
+    "id": "serial-orders",
+    "name": "The equivalent serial orders",
+    "tex": "\\text{equivalent serial orders} = \\text{topological orders of the graph}",
+    "when": "the graph has no cycle",
+    "wrong": "giving one order where two transactions were free",
+    "lesson": "conflict-serializability",
+    "derive": "fig-order",
+    "example": "ex-line"
+  },
+  {
+    "id": "view-inside",
+    "name": "Conflict and view",
+    "tex": "\\text{conflict serializable} \\Rightarrow \\text{view serializable}",
+    "when": "always; without blind writes the other way holds too",
+    "wrong": "using the other way when some transaction writes without reading",
+    "lesson": "view-serializability",
+    "derive": "fig-circle",
+    "example": "ex-circle"
+  },
+  {
+    "id": "recoverable-rule",
+    "name": "Recoverable",
+    "tex": "T_j \\text{ reads from } T_i \\Rightarrow c_i < c_j",
+    "when": "for every read of a value that another transaction wrote",
+    "wrong": "comparing the commits of transactions that read nothing from each other",
+    "lesson": "recoverability",
+    "derive": "fig-ghost",
+    "example": "ex-places"
+  },
+  {
+    "id": "cascadeless-rule",
+    "name": "Cascadeless",
+    "tex": "r_j(X) \\text{ reads from } T_i \\Rightarrow c_i < r_j(X)",
+    "when": "for every read of a value that another transaction wrote",
+    "wrong": "asking only for the order of the commits",
+    "lesson": "recoverability",
+    "derive": "fig-fall",
+    "example": "ex-places"
+  },
+  {
+    "id": "class-order",
+    "name": "The classes lie inside each other",
+    "tex": "\\text{strict} \\subset \\text{cascadeless} \\subset \\text{recoverable}",
+    "when": "any schedule with commits; serializable is a separate question",
+    "wrong": "concluding that a strict schedule is serializable",
+    "lesson": "recoverability",
+    "derive": "fig-gates",
+    "example": "ex-places"
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "The same pay in the same department",
+  "data": {
+    "tables": {
+      "teacher": {
+        "of": "teacher",
+        "cols": "name salary",
+        "keep": [
+          "T1",
+          "T2",
+          "T5"
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "pairs",
+        "expr": "ρ[a](teacher) ⋈[a.salary = b.salary ∧ a.name < b.name] ρ[b](teacher)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "kind": "database",
+  "view": "schedules/run",
+  "title": "Two transfers at the same moment",
+  "hint": "Watch what each one believes about A.",
+  "data": {
+    "start": {
+      "A": 5000,
+      "B": 1000
+    },
+    "sum": true,
+    "about": "Two owners of account A send 1000 each to B, at the same moment.",
+    "runs": [
+      {
+        "name": "At the same moment",
+        "script": "r1(A); r2(A); w1(A) = A - 1000; w2(A) = A - 1000; r1(B); w1(B) = B + 1000; r2(B); w2(B) = B + 1000"
+      },
+      {
+        "name": "One after the other",
+        "script": "r1(A); w1(A) = A - 1000; r1(B); w1(B) = B + 1000; r2(A); w2(A) = A - 1000; r2(B); w2(B) = B + 1000"
+      }
+    ]
+  }
+}

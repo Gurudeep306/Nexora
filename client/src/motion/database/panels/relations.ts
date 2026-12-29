@@ -1,15 +1,19 @@
 /*
-  Tables side by side, on the next line where there is no room. Every table keeps its place and its column widths through the run;
+  Tables as a database client shows them: a frame with the name on its bar, a head with keys and types, a grid, numbers at the right
+  edge of their column. They stand side by side, on the next line where there is no room. Every table keeps its place and its column widths through the run;
   rows close up when one leaves. A new row's cells fly from the cells of the same column in the rows it comes from.
 */
 import type { Column, Relation, RelationsPanel, Row, Value } from '../picture.ts'
 import { line, type Item, type Layout, type Pt } from '../../network/panels/item.ts'
-import { curve, head, missing, sans, union } from './shape.ts'
+import { curve, head, missing, mono, oval, sans, union } from './shape.ts'
 
 const ROW = 24
-const HEAD = 24
+const HEAD_ = 24
 const NAME = 22
 const GAP = 26
+/** Room for the small key or arrow before the name of a marked column. */
+const ICON = 11
+const TYPES = 11
 const show = (v: Value) => (v === null ? 'NULL' : String(v))
 const col = (c: string | Column): Column => (typeof c === 'string' ? { name: c } : c)
 const colW = (t: string) => sans(t, 12, 500)
@@ -18,14 +22,27 @@ const cellW = (v: Value) => (v === null ? sans('NULL', 11, 500) : sans(show(v), 
 const bare = (n: string) => n.split('.').at(-1)!
 
 export const layout: Layout<RelationsPanel> = (steps, width) => {
+  // Icons and types come only where every table keeps its room.
+  const typed = steps.some((s) => s.tables.some((t) => t.cols.some((c) => col(c).type)))
+  const roomy = measure(steps, width, true, typed)
+  return roomy.fits ? roomy.draw() : measure(steps, width, false, false).draw()
+}
+
+function measure(steps: RelationsPanel[], width: number, icons: boolean, types: boolean) {
+  const HEAD = HEAD_ + (types ? TYPES : 0)
+  const mark = (c: Column) => (icons && c.mark ? ICON : 0)
   const ids = union(steps.map((s) => s.tables), (t) => t.id)
+  const order = steps.find((s) => s.order)?.order
+  if (order) ids.sort((a, b) => order.indexOf(a) - order.indexOf(b))
   const arrows = steps.some((s) => s.arrows?.length)
   const size = new Map(ids.map((id) => {
     const seen = steps.flatMap((s) => s.tables.filter((t) => t.id === id))
     const n = Math.max(...seen.map((t) => t.cols.length))
-    const least = Array.from({ length: n }, (_, c) => Math.max(14, ...seen.flatMap((t) => [t.cols[c] ? colW(col(t.cols[c]).name) : 0, ...t.rows.map((r) => (c < r.cells.length ? cellW(r.cells[c]) : 0))])))
-    const name = Math.max(0, ...seen.map((t) => (t.name ? sans(t.name, 12.5) : 0)))
-    return [id, { least, name, rows: Math.max(0, ...seen.map((t) => t.rows.length)), named: seen.some((t) => t.name) }]
+    const least = Array.from({ length: n }, (_, c) => Math.max(14, ...seen.flatMap((t) => [t.cols[c] ? Math.max(colW(col(t.cols[c]).name), types ? sans(col(t.cols[c]).type ?? '', 9.5, 500) : 0) + mark(col(t.cols[c])) : 0, ...t.rows.map((r) => (c < r.cells.length ? cellW(r.cells[c]) : 0))])))
+    const name = Math.max(0, ...seen.map((t) => (t.name ? mono(t.name, 12) + 12 : 0)))
+    // A column of numbers stands at its right edge, through the whole run.
+    const right = Array.from({ length: n }, (_, c) => seen.every((t) => t.rows.every((r) => c >= r.cells.length || r.cells[c] === null || typeof r.cells[c] === 'number')) && seen.some((t) => t.rows.some((r) => typeof r.cells[c] === 'number')))
+    return [id, { least, name, right, rows: Math.max(0, ...seen.map((t) => t.rows.length)), named: seen.some((t) => t.name) }]
   }))
   const sum = (a: number[]) => a.reduce((x, y) => x + y, 0)
   // Room at the right for arrows that go down to a table below.
@@ -57,7 +74,7 @@ export const layout: Layout<RelationsPanel> = (steps, width) => {
   }
   flush()
 
-  return {
+  const draw = () => ({
     need, h: y - 14,
     steps: steps.map((s, si) => {
       const out: Item[] = []
@@ -77,27 +94,44 @@ export const layout: Layout<RelationsPanel> = (steps, width) => {
         const { x, y: y0, ws } = place.get(t.id)!
         const w = sum(ws)
         const top = y0 + (size.get(t.id)!.named ? NAME : 0)
-        if (t.name) out.push({ k: 'text', id: `${t.id}.name`, cls: 'db-table', x: x + 2, y: y0 + 9, t: t.name, tone: t.tone })
         const xs = ws.map((_, c) => x + sum(ws.slice(0, c)))
+        const right = size.get(t.id)!.right
+        const foot = top + HEAD + t.rows.length * ROW
+        out.push({ k: 'rect', id: `${t.id}.frame`, cls: 'db-grid', x, y: y0, w, h: foot - y0, r: 4, tone: t.tone })
+        out.push({ k: 'rect', id: `${t.id}.bar`, cls: 'db-headbar', x: x + 0.5, y: top, w: w - 1, h: HEAD, r: 0 })
+        if (t.name) out.push({ k: 'text', id: `${t.id}.name`, cls: 'db-table', x: x + 8, y: y0 + NAME / 2, t: t.name, tone: t.tone })
         t.cols.map(col).forEach((c, i) => {
-          out.push({ k: 'text', id: `${t.id}.head.${i}`, cls: 'db-col', x: xs[i] + pad, y: top + HEAD / 2, t: c.name, tone: c.tone })
-          if (c.mark) out.push({ k: 'path', id: `${t.id}.head.${i}.mark`, cls: c.mark === 'key' ? 'db-under' : 'db-under db-dots', d: line([xs[i] + pad, top + HEAD - 4.5], [xs[i] + pad + colW(c.name), top + HEAD - 4.5]) })
+          const m = mark(c)
+          const tw = colW(c.name)
+          const tx = right[i] ? xs[i] + ws[i] - pad - tw : xs[i] + pad + m
+          const ty = top + HEAD_ / 2
+          out.push({ k: 'text', id: `${t.id}.head.${i}`, cls: 'db-col', x: tx, y: ty, t: c.name, tone: c.tone })
+          if (m) out.push({ k: 'path', id: `${t.id}.head.${i}.icon`, cls: c.mark === 'foreign' ? 'db-icon' : 'db-icon db-keyed', d: c.mark === 'foreign' ? `M${tx - 10} ${ty}L${tx - 4} ${ty}M${tx - 6.5} ${ty - 2.5}L${tx - 4} ${ty}L${tx - 6.5} ${ty + 2.5}` : `${oval(tx - 8.2, ty, 2, 2)}M${tx - 6.2} ${ty}L${tx - 2.6} ${ty}L${tx - 2.6} ${ty + 2.4}M${tx - 4.4} ${ty}L${tx - 4.4} ${ty + 1.8}` })
+          if (c.mark && c.mark !== 'foreign') out.push({ k: 'path', id: `${t.id}.head.${i}.mark`, cls: 'db-under', d: line([tx, ty + 7.5], [tx + tw, ty + 7.5]) })
+          if (c.mark === 'foreign' || c.mark === 'both') out.push({ k: 'path', id: `${t.id}.head.${i}.fk`, cls: 'db-under db-dots', d: line([tx, ty + (c.mark === 'both' ? 9.7 : 7.5)], [tx + tw, ty + (c.mark === 'both' ? 9.7 : 7.5)]) })
+          if (types && c.type) out.push({ k: 'text', id: `${t.id}.head.${i}.type`, cls: 'db-type', x: right[i] ? xs[i] + ws[i] - pad : tx, y: top + HEAD - 7, t: c.type, anchor: right[i] ? 'end' : undefined })
         })
-        out.push({ k: 'path', id: `${t.id}.rule`, cls: 'nt-rule', d: line([x, top + HEAD], [x + w, top + HEAD]) })
         spot.set(`${t.id}.*`, { x0: x, x1: x + w, y: top + HEAD / 2, cells: xs.map((cx, c) => [cx, cx + ws[c]]), names: t.cols.map((c) => col(c).name) })
         t.rows.forEach((r, i) => {
           const ry = top + HEAD + i * ROW
           const id = `${t.id}.${r.id}`
           spot.set(id, { x0: x, x1: x + w, y: ry + ROW / 2, cells: xs.map((cx, c) => [cx, cx + ws[c]]), names: t.cols.map((c) => col(c).name) })
           const [t0, r0] = String([r.from ?? []].flat()[0] ?? '').split('.')
-          out.push({ k: 'rect', id, cls: 'nt-tr', x, y: ry + 1.5, w, h: ROW - 3, r: 5, tone: r.tone, from: r0 ? `${s.id}.${t0}.${r0}` : undefined })
+          out.push({ k: 'rect', id, cls: 'db-row', x: x + 0.5, y: ry, w: w - 1, h: ROW, r: 0, tone: r.tone, from: r0 ? `${s.id}.${t0}.${r0}` : undefined })
           r.cells.forEach((v, c) => {
             const tone = r.tones?.[c]
-            if (tone) out.push({ k: 'rect', id: `${id}.${c}.box`, cls: 'db-cell', x: xs[c] + 2, y: ry + 2.5, w: ws[c] - 4, h: ROW - 5, r: 5, tone })
-            texts.push({ k: 'text', id: `${id}.${c}`, cls: v === null ? 'db-null' : 'nt-td-t', x: xs[c] + pad, y: ry + ROW / 2, t: show(v), tone: tone ?? r.tone, from: r.from ? origin(r, col(t.cols[c]).name) : undefined })
+            if (tone) out.push({ k: 'rect', id: `${id}.${c}.box`, cls: 'db-cell', x: xs[c] + 1, y: ry + 1, w: ws[c] - 2, h: ROW - 2, r: 2, tone })
+            texts.push({ k: 'text', id: `${id}.${c}`, cls: v === null ? 'db-null' : 'nt-td-t', x: right[c] ? xs[c] + ws[c] - pad : xs[c] + pad, y: ry + ROW / 2, t: show(v), anchor: right[c] ? 'end' : undefined, tone: tone ?? r.tone, from: r.from ? origin(r, col(t.cols[c]).name) : undefined })
           })
           if (r.tone === 'gone') out.push({ k: 'path', id: `${id}.strike`, cls: 'db-strike', d: line([x + 4, ry + ROW / 2], [x + w - 4, ry + ROW / 2]) })
         })
+      }
+      // The lines between columns lie over the rows, so that a marked row keeps its grid.
+      for (const t of s.tables) {
+        const { x, y: y0, ws } = place.get(t.id)!
+        const top = y0 + (size.get(t.id)!.named ? NAME : 0)
+        const d = ws.slice(1).map((_, c) => line([x + sum(ws.slice(0, c + 1)), top], [x + sum(ws.slice(0, c + 1)), top + HEAD + t.rows.length * ROW])).join('')
+        if (d) out.push({ k: 'path', id: `${t.id}.lines`, cls: 'db-lines', d })
       }
       out.push(...texts)
       for (const a of s.arrows ?? []) {
@@ -107,7 +141,9 @@ export const layout: Layout<RelationsPanel> = (steps, width) => {
         if (!p || !q) continue
         const at = c === undefined ? -1 : p.names.indexOf(c)
         const right = q.x0 > p.x1
-        const x0 = at < 0 ? (right ? p.x1 : q.x1 < p.x0 ? p.x0 : p.x1) : p.cells[at][1] - 3
+        // An arrow leaves at the edge of the table, never through the values beside its cell: the cell has a ring instead.
+        const x0 = !right && q.x1 < p.x0 ? p.x0 : p.x1
+        if (at >= 0) out.push({ k: 'rect', id: `arrow.${a.id}.from`, cls: 'db-ring', x: p.cells[at][0] + 1.5, y: p.y - ROW / 2 + 1.5, w: p.cells[at][1] - p.cells[at][0] - 3, h: ROW - 3, r: 3, tone: a.tone })
         let d: string
         let near: Pt
         let end: Pt
@@ -119,7 +155,7 @@ export const layout: Layout<RelationsPanel> = (steps, width) => {
         } else if (q.x1 < p.x0) {
           end = [q.x1 + 1, q.y]
           near = [end[0] + 10, q.y]
-          const from = at < 0 ? p.x0 : p.cells[at][0] + 3
+          const from = p.x0
           const m = Math.max(10, (from - end[0]) / 2)
           d = curve([from, p.y], [from - m, p.y], [end[0] + m, q.y], end)
         } else if (p === q) {
@@ -138,7 +174,8 @@ export const layout: Layout<RelationsPanel> = (steps, width) => {
       }
       return out
     }),
-  }
+  })
+  return { fits: need <= width && (pad >= 6 || !icons), draw }
 }
 
 export function relationsProblems(p: RelationsPanel): string[] {

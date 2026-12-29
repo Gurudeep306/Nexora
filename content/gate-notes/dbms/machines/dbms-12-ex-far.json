@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "schedules/walk",
+  "title": "Three items, no conflict",
+  "data": {
+    "schedule": "r1(X) r2(Y) w1(X) w2(Y)",
+    "to": [
+      "T2, T1"
+    ]
+  }
+}

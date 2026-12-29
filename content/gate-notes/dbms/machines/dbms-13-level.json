@@ -1,0 +1,9 @@
+{
+  "kind": "database",
+  "view": "locking/ask-level",
+  "title": "Your turn: which level is enough?",
+  "data": {
+    "run": "r1(A) w2(A) c2 r1(B) r1(A) c1",
+    "ask": "What is the lowest level at which nothing goes wrong here?"
+  }
+}

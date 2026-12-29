@@ -4814,6 +4814,7 @@
     },
     "it-2007-cs-65": {
       "approach": "Under a uniform distribution, the selectivity of A ≤ v is (v − min)/(max − min). Multiply by the number of tuples.",
+      "shortcut": "Read it as a length: 100 out of 500 is a fifth. A fifth of 1000 rows is 200: option (D).\n\n- **Works when:** the values are spread evenly over an interval.\n- **Fails when:** the values are whole numbers and few. Then count them: from 0 to 5, the condition $A \\le 1$ keeps 2 of 6 values, not a fifth.",
       "concepts": [
         "selectivity estimation",
         "uniform distribution",
@@ -4914,7 +4915,8 @@
         "Strict 2PL restricts only exclusive locks; shared locks may be released before commit.",
         "Rigorous 2PL (all locks held to commit) is stricter than what is asked."
       ],
-      "verification": "Checked the lock mode used for each write and the position of each X-unlock relative to commit, in all four options."
+      "verification": "Checked the lock mode used for each write and the position of each X-unlock relative to commit, in all four options.",
+      "shortcut": "Strict 2PL: a write needs X, and an X lock stays until after the commit.\n\n- A writes $B$ with only a shared lock. Out.\n- B locks $A$ with X in S1 and unlocks it before the commit. Out.\n- D unlocks everything before the commit. Out.\n\nC is left.\n\n- **Works when:** you check the lock mode first, then the unlocks above the commit.\n- **Fails when:** you expect a perfect option: as printed, the last two unlocks of S2 in C stand the wrong way round."
     },
     "it-2007-cs-67": {
       "approach": "Use two facts: every FD is also an MVD (X → Y ⇒ X →→ Y), but an MVD never yields an FD. Then check each implication with union/decomposition of FDs.",
@@ -4970,10 +4972,12 @@
         "Treating A →→ C as if it implied A → C.",
         "Forgetting that every FD is also an MVD."
       ],
-      "verification": "The two-tuple relation (1,1,1), (1,1,2) satisfies the premises of (i) and (iii) but violates their conclusions."
+      "verification": "The two-tuple relation (1,1,1), (1,1,2) satisfies the premises of (i) and (iii) but violates their conclusions.",
+      "shortcut": "From $\\to$ you may go to $\\twoheadrightarrow$, never back. (i) and (iii) end in $\\to$ with nothing but $\\twoheadrightarrow$ to support it: out. (ii) and (iv) end in $\\twoheadrightarrow$: valid.\n\n- **Works when:** the claim can be traced from an FD to an MVD.\n- **Fails when:** the FD that is claimed follows from another FD that is given."
     },
     "it-2007-cs-68": {
       "approach": "First discard rewrites that are not even legal (selections on attributes the relation lacks), then pick the legal plan that filters the small branch relation first and joins the large relations last.",
+      "shortcut": "Strike first: `account` and `depositor` have no `b-city`, so (C) and (D) are not even allowed. (B) joins the two big tables first. (A) is left.\n\n- **Works when:** the schemas are printed and one table is said to be small.\n- **Fails when:** all four options are allowed. Then compare the rows in the middle of each.",
       "concepts": [
         "Selection pushdown",
         "Join ordering",
@@ -6328,7 +6332,8 @@
       "pitfalls": [
         "Splitting with K20 as the middle key instead of K15."
       ],
-      "verification": "All nodes after both insertions hold 1–2 keys and the in-order listing is K10 K15 K20 K25 K30 K40 K50 K60 K70 K80."
+      "verification": "All nodes after both insertions hold 1–2 keys and the in-order listing is K10 K15 K20 K25 K30 K40 K50 K60 K70 K80.",
+      "shortcut": "Draw only the path. K15 goes to (K10, K20): K15 is the middle and moves up beside K30. K25 now belongs behind K20: (K20, K25). The changed nodes are (K15, K30), (K10) and (K20, K25). One candidate matches: A.\n\n- **Works when:** few keys are inserted.\n- **Fails when:** you place K25 in the old tree. The first split has already moved the border."
     },
     "it-2007-cs-85": {
       "approach": "Delete an internal key by replacing it with its in-order successor, then repair underflow by merging with a 1-key sibling or borrowing from a 2-key sibling through the parent.",
@@ -6529,7 +6534,8 @@
       "pitfalls": [
         "Using the predecessor K40: borrowing from (K20, K25) then destroys that node and no option fits."
       ],
-      "verification": "In-order listing after deletion: K10 K15 K20 K25 K30 K40 K60 K70 K80 — K50 gone, all nodes legal."
+      "verification": "In-order listing after deletion: K10 K15 K20 K25 K30 K40 K60 K70 K80 — K50 gone, all nodes legal.",
+      "shortcut": "K50 is an inner key: K60 takes its place, and its leaf is empty. K80 cannot lend: merge to (K70, K80). The node above is empty now, but (K15, K30) can lend: K30 goes up to the root. Three levels stay, (K20, K25) was never touched, the root is new: A.\n\n- **Works when:** the **next larger** key takes the place.\n- **Fails when:** the next smaller key K40 is used. Then (K20, K25) changes, and no option fits. The printed statement (ii) also lost its node: it means (K20, K25)."
     }
   }
 }

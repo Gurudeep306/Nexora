@@ -1,0 +1,21 @@
+{
+  "kind": "database",
+  "view": "dependencies/equal",
+  "title": "Each list proves the other",
+  "hint": "Then look at the second pair: one line fails.",
+  "wide": true,
+  "data": {
+    "pairs": [
+      {
+        "name": "Equal",
+        "f": "A -> C; AC -> D; E -> AD",
+        "g": "A -> CD; E -> A"
+      },
+      {
+        "name": "Not equal",
+        "f": "A -> B; B -> C",
+        "g": "A -> B; A -> C"
+      }
+    ]
+  }
+}
