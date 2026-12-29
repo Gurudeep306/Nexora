@@ -14,7 +14,7 @@ sources:
   - "Nexora's own text, examples and figures. Every restart is worked out by rules/log.ts and compared with every disk that the crash can leave by _checks/dbms/ch14_tricks.py and tests/database-recovery.test.js."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch14_tricks.py."
   - "The definitions checked against Silberschatz, Korth and Sudarshan, Database System Concepts, and Elmasri and Navathe, Fundamentals of Database Systems (recovery techniques)."
-updated: "2026-12-26"
+updated: "2026-12-29"
 ---
 
 The power is back, and the database starts again. On the disk lie pages and a log. Some pages are too old: they miss work that was promised. Others are too new: they hold
@@ -23,7 +23,7 @@ work that nobody finished. What do you write first, and what do you leave alone?
 :::why{#why}
 - **The problem:** After a crash every page may hold its newest value, an old one, or anything between. The program cannot see which.
 - **The obvious way:** Compare each page with the log and repair only what is wrong.
-- **Where it hurts:** The page holds the value 700, and two records of the log speak of 700. Which of them has the page seen? The number alone does not say it.
+- **Where it hurts:** The page says that 1 seat is left, and two records of the log speak of 1. Which of them has the page seen? The number alone does not say it.
 - **The idea:** Do not ask what the page has. Write the right value in any case. For finished transactions that is the new value, for all others the old one.
 :::
 
@@ -36,12 +36,13 @@ work that nobody finished. What do you write first, and what do you leave alone?
 - **Force:** At a commit all changed pages go to the disk at once.
 :::
 
-## Two payments, one crash
+## Two bookings, one crash
 
-Asha has paid 500 from $A$ to the college $C$ and was told “done”. Ravi’s payment of 200 from $R$ was still running when the power failed.
+Two seats of train 29101 were free. Asha booked one and was told “done”. Ravi’s booking was still running when the power failed.
 
-- $T_1$ is Asha’s payment. Its commit record is on the disk.
-- $T_2$ is Ravi’s. It has changed both numbers and has no commit record.
+- $S$ is the number of seats left. $P$ is what Asha has paid, $Q$ what Ravi has paid.
+- $T_1$ is Asha’s booking. Its commit record is on the disk.
+- $T_2$ is Ravi’s. It has changed $S$ and $Q$ and has no commit record.
 
 Follow the restart. Then switch to “No page went out”: the disk begins quite differently.
 
@@ -54,8 +55,8 @@ The last line is the same in both cases. That is the whole point: the restart do
 
 1. **Write every new value in the log again.** *Fails:* Ravi’s unfinished work comes back too.
 2. **Write again only what is committed.** *Fails:* a page of Ravi’s may have gone out before the crash, and nobody takes it back.
-3. **So take back what is not committed as well.** In which order? Ravi may have changed one number twice: 700 to 900, then 900 to 650. Going **forward**, the last old value written is 900. That is wrong.
-4. **Take back from the end.** Then 900 comes first and 700 last, and 700 is what stood there before Ravi.
+3. **So take back what is not committed as well.** In which order? Say a transaction takes two seats: $S$ goes from 2 to 1, then from 1 to 0. Going **forward**, the last old value written is 1. That is wrong.
+4. **Take back from the end.** Then 1 comes first and 2 last, and 2 is what stood there before.
 5. **Write again from the front.** The newest committed value has to be the last one written.
 
 :::proof{#why-right of="undo back, then redo forward, gives the committed values" depth="deep"}
@@ -77,6 +78,16 @@ stopped.
 - **PostgreSQL:** It only plays forward. It never overwrites an old row version, so an unfinished change stays unseen and needs no undo.
 - **MySQL with InnoDB:** It has both: a redo log, and undo records with the old values. After a crash it plays forward and then rolls back.
 - **An editor’s undo key** goes backwards for the same reason: the last change has to go first.
+:::
+
+## Pull the plug yourself
+
+The same two bookings, and now both commit. You choose when the power fails, and when page $S$ goes to the disk. Then the restart replays the log that is left.
+
+- Records that were only in memory are gone. The restart never hears of them.
+- After each crash compare the number of seats left with the payments: they fit every time.
+
+:::machine{#fig-crash-lab spec="dbms-14-crash-lab" depth="quick"}
 :::
 
 ## Undo or redo?
@@ -233,18 +244,18 @@ A record names a **value**, not a difference. So every further restart ends with
 :::
 
 ::::example{#ex-difference level="medium" title="Why the log holds values" depth="quick"}
-A log says “add 500 to $C$” in place of “set $C$ from 200 to 700”. The page already holds 700. What does a redo give?
+A log says “add 540 to $P$” in place of “set $P$ from 0 to 540”. The page already holds 540. What does a redo give?
 
 :::step{why="The redo cannot see that the page has the change."}
-$700 + 500 = 1200$
+$540 + 540 = 1080$
 :::
 
 :::step{why="With a value there is nothing to add."}
-set $C$ to 700
+set $P$ to 540
 :::
 
 :::answer
-**1200** with the difference, **700** with the value. Only the second may be repeated.
+**1080** with the difference, **540** with the value. Only the second may be repeated.
 :::
 ::::
 
@@ -415,7 +426,7 @@ half a transaction
 :::
 
 :::answer
-Between the writes: **2 moments**. The box works only if several pages can be switched in **one** step. Shadow paging, at the end of this chapter, does that.
+Between the writes: **2 moments**. The box works only if several pages can be switched in **one** step. Shadow paging, in the extra chapter on crashes, does that.
 :::
 ::::
 

@@ -3,6 +3,7 @@
 // the figures against programs that work from the definitions (_checks/dbms/_lib_locks.py, _lib_stamps.py, _lib_versions.py), on random schedules.
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
@@ -137,4 +138,27 @@ test('validation, snapshots and the four levels', async () => {
   const lost = (level) => S.mixes(['r1(A) w1(A) c1', 'r2(A) w2(A) c2'].map((x) => S.parse(x))).filter((s) => V.lostUpdate(V.runAt(s, level).ran)).length;
   assert.deepEqual(V.LEVELS.map((l) => lost(l) > 0), [true, true, false, false]);
   assert.deepEqual(table, { 'read uncommitted': V.TROUBLES, 'read committed': V.TROUBLES.slice(1), 'repeatable read': ['phantom'], serializable: [] });
+});
+
+test('the lock lab judges every order of its steps', async () => {
+  const S = await load('schedule.ts');
+  const { hasLab } = await import(pathToFileURL(path.join(root, 'client/src/motion/database/locking/lab.ts')).href);
+  const { data } = JSON.parse(fs.readFileSync(path.join(root, 'content/gate-notes/dbms/machines/dbms-13-lab.json'), 'utf8'));
+  const one = S.parse(data.tries[0].run);
+  const all = S.mixes(['T1', 'T2'].map((t) => one.filter((o) => o.t === t)));
+  const count = { waits: 0, stuck: 0, lost: 0 };
+  for (const s of all) {
+    const at = (id) => s.findIndex((o) => o.id === id);
+    const over = (x) => at(`r1${x}`) < at(`w2${x}`) && at(`r2${x}`) < at(`w1${x}`);
+    // T1 goes A, B and T2 goes B, A: they stand still when each has its first item before it asks for its second.
+    const stuck = at('r1A') < at('r2A') && at('r2B') < at('r1B');
+    // Without that, whoever has both first is the first; the other waits if it asks before that commit.
+    const waits = !stuck && (at('r1B') < at('r2B') ? at('r2B') < at('c1') : at('r1A') < at('c2'));
+    for (const [k, v] of Object.entries({ waits, stuck, lost: over('A') || over('B') })) {
+      const order = s.map((o) => o.id).join(' ');
+      assert.equal(hasLab(data, { order, rule: k === 'lost' ? 'none' : 'strict' }, k), v, `${k}: ${S.write(s)}`);
+      count[k] += v;
+    }
+  }
+  assert.ok(all.length === 252 && Object.values(count).every((n) => n > 0 && n < all.length), JSON.stringify(count));
 });

@@ -19,6 +19,8 @@ interface Manager {
   upgrade?: boolean
   show?: Shown['show']
   money?: Money
+  /** What an item is, for the table of values. */
+  names?: Record<string, string>
   /** Offers the same programs with their items in a fixed order. */
   sorted?: boolean
   fine?: boolean
@@ -43,12 +45,12 @@ export const manager = view<Manager>({
     const prevent = cure === 'wait-die' || cure === 'wound-wait' ? cure : undefined
     const run = manage(s, { protocol, upgrade: d.upgrade, prevent, circle: cure === 'youngest' ? 'youngest' : 'stop' })
     const show = (d.show ?? ['locks']).filter((k) => k !== 'locks' || protocol !== 'none')
-    return play(NAMES[protocol], s, run, { show, money: d.money, fine: d.fine, free: protocol === 'none', each: protocol === 'each', prevent }, (n, panels) => {
-      if (!d.money || run.stuck) return verdict(n, run, panels)
+    return play(NAMES[protocol], s, run, { show, money: d.money, names: d.names, fine: d.fine, free: protocol === 'none', each: protocol === 'each', prevent }, (n, panels) => {
+      if (!d.money || run.stuck || items(s).length > 1) return verdict(n, run, panels)
       const { start, add } = d.money
       const x = items(s)[0]
       const [is, right] = [values(data(run.ran), d.money).base[x], start[x] + Object.values(add).reduce((a, b) => a + b, 0)]
-      n.step(is === right ? `${x} is right` : `${x} is wrong: an update is lost`, is === right ? 'The second one read the value that the first one had written.' : `Both began from ${start[x]}. The second write covers the first, as if it had never been.`, panels(), { result: `${x} = ${is}, should be ${right}` })
+      n.step(is === right ? `${x} is right` : `${x} is wrong: an update is lost`, is === right ? 'The second one read the value that the first one had written.' : `Both began from ${start[x]}. The second write covers the first one, as if it had never been.`, panels(), { result: `${x} = ${is}, should be ${right}` })
     })
   },
 })

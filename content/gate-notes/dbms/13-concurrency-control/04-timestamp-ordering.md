@@ -3,7 +3,7 @@ id: timestamp-ordering
 subject: dbms
 chapter: concurrency-control
 title: Timestamp ordering and Thomas’ rule
-order: 5
+order: 4
 prerequisites: []
 pyq_topics: [db/transactions]
 est_minutes: 36
@@ -190,11 +190,11 @@ $A$ is **530**, as after $T_1, T_2, T_3$ in a row. Basic TO rolls back **2**.
 :::
 ::::
 
-:::practice{id="nx-dbms-13-05-q01" view="row" title="Which steps are refused?" depth="quick"}
+:::practice{id="nx-dbms-13-04-q01" view="row" title="Which steps are refused?" depth="quick"}
 :::
-:::practice{id="nx-dbms-13-05-q02" view="row" title="The two numbers of an item" depth="quick"}
+:::practice{id="nx-dbms-13-04-q02" view="row" title="The two numbers of an item" depth="quick"}
 :::
-:::practice{id="nx-dbms-13-05-q03" view="row" title="With Thomas’ rule" depth="quick"}
+:::practice{id="nx-dbms-13-04-q03" view="row" title="With Thomas’ rule" depth="quick"}
 :::
 
 ## Which protocol gives what?
@@ -301,9 +301,9 @@ It **starves**, although there is no deadlock.
 :::pyq{id="cse-2010-cs-20" view="row" title="Serializable and free from deadlock" tests="trick-wait-or-restart" depth="quick"}
 :::
 
-:::practice{id="nx-dbms-13-05-q04" view="row" title="Match the promises" depth="quick"}
+:::practice{id="nx-dbms-13-04-q04" view="row" title="Match the promises" depth="quick"}
 :::
-:::practice{id="nx-dbms-13-05-q05" view="row" title="True statements about timestamps" depth="quick"}
+:::practice{id="nx-dbms-13-04-q05" view="row" title="True statements about timestamps" depth="quick"}
 :::
 
 :::summary{#summary title="On one screen" depth="quick"}

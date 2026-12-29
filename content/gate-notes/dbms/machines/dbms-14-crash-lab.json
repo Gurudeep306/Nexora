@@ -1,0 +1,48 @@
+{
+  "kind": "database",
+  "view": "recovery/crash-lab",
+  "title": "Pull the plug",
+  "hint": "S: seats left. P: paid by Asha (T1). Q: paid by Ravi (T2). Choose the moment, then play the restart.",
+  "wide": true,
+  "data": {
+    "start": {
+      "S": 2,
+      "P": 0,
+      "Q": 0
+    },
+    "crash": 3,
+    "tries": [
+      {
+        "name": "Page S goes out early",
+        "do": "start T1; T1 S 2 1; T1 P 0 540; commit T1; start T2; T2 S 1 0; page S; T2 Q 0 540; commit T2"
+      },
+      {
+        "name": "Page S goes out last",
+        "do": "start T1; T1 S 2 1; T1 P 0 540; commit T1; start T2; T2 S 1 0; T2 Q 0 540; commit T2; page S"
+      }
+    ],
+    "goals": [
+      {
+        "ask": "Crash so that the restart has only redo work.",
+        "want": "redo",
+        "run": 1,
+        "crash": 4,
+        "why": "Asha’s commit record is on the disk, and her pages are not. Nobody else has a record there, so nothing is undone."
+      },
+      {
+        "ask": "Crash so that one page is too new and another one too old.",
+        "want": "both",
+        "run": 0,
+        "crash": 7,
+        "why": "Page S went out with Ravi’s unfinished change: undo. Page P never went out, although Asha has committed: redo."
+      },
+      {
+        "ask": "Crash so that Ravi’s change vanishes and the log on the disk never knew of it.",
+        "want": "unseen",
+        "run": 0,
+        "crash": 6,
+        "why": "His records were still in memory, and so was his page. There is nothing to undo."
+      }
+    ]
+  }
+}

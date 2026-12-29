@@ -6,8 +6,8 @@
   "data": {
     "tries": [
       {
-        "name": "A payment and a loser",
-        "log": "start T1; T1 A 1000 500; start T2; T2 R 700 500; T1 C 200 700; commit T1; T2 C 700 900"
+        "name": "Asha and Ravi",
+        "log": "start T1; T1 S 2 1; T1 P 0 540; commit T1; start T2; T2 S 1 0; T2 Q 0 540"
       },
       {
         "name": "With a checkpoint",

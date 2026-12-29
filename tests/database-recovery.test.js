@@ -115,3 +115,18 @@ test('a restore loads the fewest copies that hold everything, and stops at the w
     assert.deepEqual([r.chain.map((x) => x.at), r.to, r.lost], [loaded, reached, c.want - reached], JSON.stringify(c));
   });
 });
+
+test('the crash lab: at every moment the seats left fit the payments that count, and the tasks ask for different crashes', async () => {
+  const L = await load('rules/log.ts');
+  const { hasCrash } = await load('recovery/crash.ts');
+  const { data } = JSON.parse(require('node:fs').readFileSync(path.join(root, 'content/gate-notes/dbms/machines/dbms-14-crash-lab.json'), 'utf8'));
+  const found = { redo: [], both: [], unseen: [] };
+  data.tries.forEach((t, run) => L.runs(L.parseEvents(t.do), data.start, { ahead: true }).forEach((m, crash) => {
+    if (!crash) return;
+    const { committed, after } = L.crash(m, data.start);
+    assert.deepEqual(after, { S: 2 - committed.length, P: committed.includes('T1') ? 540 : 0, Q: committed.includes('T2') ? 540 : 0 }, `${t.name}, step ${crash}`);
+    for (const want of Object.keys(found)) if (hasCrash(data, { run: String(run), crash: String(crash) }, want)) found[want].push(`${run}.${crash}`);
+  }));
+  // Worked out by hand from the two runs: Ravi's page goes out in step 7 of the first run, and at the end of the second.
+  assert.deepEqual(found, { redo: ['0.4', '0.5', '0.6', '0.9', '1.4', '1.5', '1.6', '1.7', '1.8', '1.9'], both: ['0.7', '0.8'], unseen: ['0.6', '1.6', '1.7'] });
+});

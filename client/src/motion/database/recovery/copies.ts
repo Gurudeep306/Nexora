@@ -1,6 +1,6 @@
 /* When the disk itself is gone, and the way without a log: backups and shadow paging (lesson backups). */
 import { view } from '../../compiler/view.ts'
-import type { Bar } from '../../network/picture.ts'
+import type { Bar, TablePanel } from '../../network/picture.ts'
 import { db, type AnyPanel, type Relation, type RelationsPanel, type Tone, type Value } from '../picture.ts'
 import { restore, type Copy } from '../rules/backup.ts'
 import { and } from './parts.ts'
@@ -86,6 +86,30 @@ export const shadow = view<Shadow>({
     }
     n.step('Commit: the root is switched', 'First all new blocks and the new table go to the disk. Then one single block, the root, is written. That is the commit.', at({ root: 'new', copy: true, now: -1 }))
     n.step(input.crash === 'after' ? 'The power fails after the switch' : 'The old blocks are free', input.crash === 'after' ? 'The root names the new table, and all of it is on the disk. Nothing to redo.' : `${and(stale.map((b) => `b${b + 1}`))} can be used again. The pages do not stand beside each other any more: that is the price.`, at({ root: 'new', copy: true, free: stale }), { result: 'the new state, whole' })
+    return n.done()
+  },
+})
+
+interface Places {
+  /** Memory and disk, or a server and its copy: tables with the same columns, side by side. */
+  places: { id: string; title: string }[]
+  cols: string[]
+  /** What each place holds from this step on; [] is an empty table. `lit` marks rows by their first cell. */
+  steps: { title: string; why: string; rows?: Record<string, string[][]>; lit?: Record<string, Record<string, Tone>>; result?: string }[]
+}
+/** The same rows in two places, step by step. */
+export const places = view<Places>({
+  problems: (d) => d.steps.flatMap((s) => Object.keys({ ...s.rows, ...s.lit }).filter((k) => !d.places.some((p) => p.id === k)).map((k) => `“${s.title}”: there is no place ${k}`)),
+  make: (d) => {
+    const n = db('Two places')
+    const now: Record<string, string[][]> = {}
+    for (const s of d.steps) {
+      Object.assign(now, s.rows)
+      n.step(s.title, s.why, d.places.map((p, i): TablePanel => ({
+        id: p.id, kind: 'table', title: p.title, beside: i > 0, cols: d.cols,
+        rows: now[p.id]?.length ? now[p.id].map((r) => ({ id: r[0], cells: r, tone: s.lit?.[p.id]?.[r[0]] })) : [{ id: 'none', cells: ['no rows', ...d.cols.slice(1).map(() => '')], tone: 'bad' }],
+      })), s.result ? { result: s.result } : undefined)
+    }
     return n.done()
   },
 })

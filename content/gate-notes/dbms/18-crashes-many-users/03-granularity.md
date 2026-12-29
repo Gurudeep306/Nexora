@@ -1,13 +1,14 @@
 ---
 id: granularity
 subject: dbms
-chapter: concurrency-control
+chapter: crashes-many-users
 title: Multiple granularity and intention locks
-order: 4
+order: 3
 prerequisites: []
 pyq_topics: []
 est_minutes: 30
 difficulty: core
+scope: beyond
 status: published
 needs_review: false
 sources:
@@ -35,7 +36,7 @@ A clerk holds a lock on one row out of ten million. Now somebody wants to lock t
 
 ## A sign at every door
 
-$T_1$ changes row 1. On its way down it leaves IX at the college, at the table and at the page. Then it takes X on the row.
+$T_1$ changes row 1. On its way down it leaves IX at the database, at the table and at the page. Then it takes X on the row.
 
 - $T_2$ comes and wants to read the whole table. It asks for S at the table and finds the sign there.
 - Choose other wishes for $T_2$ and see how far each one gets.
@@ -198,15 +199,15 @@ $1 + 1 + 200 + 8000 = 8202$
 :::
 ::::
 
-:::practice{id="nx-dbms-13-04-q01" view="row" title="The signs above a page" depth="quick"}
+:::practice{id="nx-dbms-18-03-q01" view="row" title="The signs above a page" depth="quick"}
 :::
-:::practice{id="nx-dbms-13-04-q02" view="row" title="Which pairs go together?" depth="quick"}
+:::practice{id="nx-dbms-18-03-q02" view="row" title="Which pairs go together?" depth="quick"}
 :::
-:::practice{id="nx-dbms-13-04-q03" view="row" title="How many locks?" depth="quick"}
+:::practice{id="nx-dbms-18-03-q03" view="row" title="How many locks?" depth="quick"}
 :::
-:::practice{id="nx-dbms-13-04-q04" view="row" title="Where does it stop?" depth="quick"}
+:::practice{id="nx-dbms-18-03-q04" view="row" title="Where does it stop?" depth="quick"}
 :::
-:::practice{id="nx-dbms-13-04-q05" view="row" title="Two modes in one hand" depth="quick"}
+:::practice{id="nx-dbms-18-03-q05" view="row" title="Two modes in one hand" depth="quick"}
 :::
 
 :::summary{#summary title="On one screen" depth="quick"}

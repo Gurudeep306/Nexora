@@ -1,13 +1,14 @@
 ---
 id: isolation-levels
 subject: dbms
-chapter: concurrency-control
+chapter: crashes-many-users
 title: Isolation levels, phantoms and index locks
-order: 7
+order: 2
 prerequisites: []
 pyq_topics: []
 est_minutes: 40
 difficulty: core
+scope: beyond
 status: published
 needs_review: false
 sources:
@@ -184,11 +185,11 @@ $10 - 3 = 7$
 :::
 ::::
 
-:::practice{id="nx-dbms-13-07-q01" view="row" title="The lowest level that is enough" depth="quick"}
+:::practice{id="nx-dbms-18-02-q01" view="row" title="The lowest level that is enough" depth="quick"}
 :::
-:::practice{id="nx-dbms-13-07-q02" view="row" title="How many troubles can happen?" depth="quick"}
+:::practice{id="nx-dbms-18-02-q02" view="row" title="How many troubles can happen?" depth="quick"}
 :::
-:::practice{id="nx-dbms-13-07-q03" view="row" title="True statements about the levels" depth="quick"}
+:::practice{id="nx-dbms-18-02-q03" view="row" title="True statements about the levels" depth="quick"}
 :::
 
 ## Phantoms
@@ -291,9 +292,9 @@ not serializable
 :::
 ::::
 
-:::practice{id="nx-dbms-13-07-q04" view="row" title="Which keys are blocked?" depth="quick"}
+:::practice{id="nx-dbms-18-02-q04" view="row" title="Which keys are blocked?" depth="quick"}
 :::
-:::practice{id="nx-dbms-13-07-q05" view="row" title="Dirty read, changed row or phantom?" depth="quick"}
+:::practice{id="nx-dbms-18-02-q05" view="row" title="Dirty read, changed row or phantom?" depth="quick"}
 :::
 
 :::summary{#summary title="On one screen" depth="quick"}

@@ -1,13 +1,14 @@
 ---
 id: backups
 subject: dbms
-chapter: recovery
+chapter: crashes-many-users
 title: Shadow paging, backups and disk loss
 order: 5
 prerequisites: []
 pyq_topics: []
 est_minutes: 30
 difficulty: advanced
+scope: beyond
 status: published
 needs_review: false
 sources:
@@ -16,7 +17,7 @@ sources:
 updated: "2026-12-26"
 ---
 
-A clerk wants to delete one student who has left. The condition is forgotten, and all 8 rows of `student` are gone. The change is committed, correctly logged, and copied to the second
+A clerk wants to delete one cancelled booking. The condition is forgotten, and all rows of `booking` are gone. The change is committed, correctly logged, and copied to the second
 server within a second. No crash has happened. Which part of the database can help now?
 
 :::why{#why}
@@ -167,11 +168,11 @@ Load **one copy**, replay **12 hours**, lose nothing up to hour 60. A replay to 
 :::
 ::::
 
-:::practice{id="nx-dbms-14-05-q01" view="row" title="Which copies are loaded?" depth="quick"}
+:::practice{id="nx-dbms-18-05-q01" view="row" title="Which copies are loaded?" depth="quick"}
 :::
-:::practice{id="nx-dbms-14-05-q02" view="row" title="How much work is lost?" depth="quick"}
+:::practice{id="nx-dbms-18-05-q02" view="row" title="How much work is lost?" depth="quick"}
 :::
-:::practice{id="nx-dbms-14-05-q03" view="row" title="A replica or a backup?" depth="quick"}
+:::practice{id="nx-dbms-18-05-q03" view="row" title="A replica or a backup?" depth="quick"}
 :::
 
 ## What does one pointer change?
@@ -282,9 +283,9 @@ The page table is a tree: the root names 4 blocks of 256 entries each. One page 
 :::
 ::::
 
-:::practice{id="nx-dbms-14-05-q04" view="row" title="The state after the crash" depth="quick"}
+:::practice{id="nx-dbms-18-05-q04" view="row" title="The state after the crash" depth="quick"}
 :::
-:::practice{id="nx-dbms-14-05-q05" view="row" title="True statements about shadow paging" depth="quick"}
+:::practice{id="nx-dbms-18-05-q05" view="row" title="True statements about shadow paging" depth="quick"}
 :::
 
 ## The whole chapter in one scene

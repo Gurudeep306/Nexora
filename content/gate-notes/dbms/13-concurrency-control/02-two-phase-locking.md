@@ -14,11 +14,11 @@ sources:
   - "Nexora's own text, examples and figures. Every run is worked out by rules/locks.ts and compared with a program that works from the definitions, _checks/dbms/_lib_locks.py, in tests/database-concurrency.test.js."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch13_tricks.py."
   - "The definitions checked against Silberschatz, Korth and Sudarshan, Database System Concepts (two-phase locking), and Elmasri and Navathe, Fundamentals of Database Systems."
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 
-A clerk moves 500 from one account to another. In the middle of it a report adds up both accounts, and 500 are missing. Every single read and write had its lock. One small change in the
-order of two lines repairs it. Which one?
+Asha moves her trip to the next day: one seat is given back, another one is taken. In the middle of it a report counts the free seats of both days, and finds one too many. Every single read and
+write had its lock. One small change in the order of two lines repairs it. Which one?
 
 :::why{#why}
 - **The problem:** With a lock around each access, somebody can slip in between two steps that belong together.
@@ -39,7 +39,7 @@ order of two lines repairs it. Which one?
 
 ## One line earlier
 
-$T_1$ moves money from $A$ to $B$, $T_2$ adds the two up.
+$T_1$ gives a seat back in $A$ (20 January) and takes one in $B$ (21 January). $T_2$ adds the two up. The right sum is 2.
 
 - With a lock around each access, $T_1$ gives $A$ back and asks for $B$ later. $T_2$ slips in.
 - With two phases, $T_1$ asks for $B$ **before** it gives $A$ back.
@@ -49,7 +49,7 @@ Play both, and look at the arrows of the conflicts:
 :::machine{#fig-keep spec="dbms-13-keep" depth="quick"}
 :::
 
-With two phases $T_2$ finds $B$ locked when it comes to it. It waits, and it reads both new values. All arrows go one way.
+With two phases $T_2$ finds $B$ locked when it comes to it. It waits, and it reads both new values: $1 + 1 = 2$. All arrows go one way.
 
 ## Up, then down
 
@@ -80,6 +80,18 @@ Climb one hill and come down. Whoever has started to come down may not climb aga
 - **SQL Server and MySQL** keep write locks until the commit at every isolation level. How long read locks stay depends on the level.
 - **A kitchen:** You take all pans that you need from the shelf, one by one. Once you have begun to wash up, you do not start a new dish.
 :::
+
+## Now you set the order
+
+Asha ($T_1$) and Divya ($T_2$) both move their trip from 20 January ($A$) to 21 January ($B$). Asha’s program begins with $A$, Divya’s with $B$. Move the steps and solve the three tasks.
+
+- **Strict 2PL** keeps all X locks until the commit.
+- **No locks** shows what the same order would do without protection.
+
+:::machine{#fig-lab spec="dbms-13-lab" depth="quick"}
+:::
+
+An order that loses a seat without locks makes somebody **wait** with locks. The number stays right, and the price is time.
 
 ## Does it follow the protocol?
 
