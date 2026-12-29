@@ -1,0 +1,22 @@
+{
+  "kind": "sql",
+  "view": "rows/errors",
+  "title": "avg(count(*)) is refused",
+  "hint": "Read the message, then look at the repair.",
+  "data": {
+    "db": "railway",
+    "broken": [
+      {
+        "name": "two totals",
+        "means": "An aggregate makes one row out of a group. After that nothing is left in the group for a second aggregate.",
+        "say": "The count gets a query of its own. The average then reads its rows."
+      }
+    ],
+    "script": [
+      "SELECT avg(count(*)) AS average\nFROM booking\nGROUP BY train_no"
+    ],
+    "asks": {
+      "0": "SELECT round(avg(n), 2) AS average\nFROM (\n  SELECT train_no, count(*) AS n\n  FROM booking\n  GROUP BY train_no\n) AS t"
+    }
+  }
+}

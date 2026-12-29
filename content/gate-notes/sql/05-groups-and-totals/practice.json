@@ -820,5 +820,194 @@
    "ex-avg"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-05-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Order 1 has three rows in `item` with the amounts 100, 200, 300, and two rows in `paid` with the amounts 400, 200. What does this print?\n\n```sql\nSELECT sum(p.amount)\nFROM item i JOIN paid p ON p.order_id = i.order_id\nWHERE i.order_id = 1\n```",
+  "answer": 1800,
+  "solution": [
+   "3 items and 2 payments make 6 rows.",
+   "Each payment stands there 3 times: $3 \\times (400 + 200) = 1800$."
+  ],
+  "concept": "A value is repeated as often as the other list is long.",
+  "common_wrong": [
+   {
+    "answer": 600,
+    "why": "That was really paid. But the join shows each payment to three items."
+   },
+   {
+    "answer": 1200,
+    "why": "Twice is how often each **item** is repeated. A payment meets three items."
+   }
+  ],
+  "blocks": [
+   "fig-fan"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-05-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "After a join, **every** row of table `t(id, x)` stands in the result exactly twice. `id` is the key, `x` is never `NULL`, and `t` holds different positive values. Which give the same number as before the join?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`avg(x)`"
+   },
+   {
+    "l": "B",
+    "t": "`sum(x)`"
+   },
+   {
+    "l": "C",
+    "t": "`max(x)`"
+   },
+   {
+    "l": "D",
+    "t": "`count(DISTINCT id)`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "The sum and the number of rows both double, so their quotient `avg` stays.",
+   "`max` sees no new value, and `DISTINCT` on the key takes the copies away. `sum` doubles."
+  ],
+  "concept": "avg survives when every row is repeated equally often.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Each value is added twice, and all are positive. So the sum is twice as large."
+   }
+  ],
+  "blocks": [
+   "ex-extremes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-05-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`r(k)` holds 1, 1, 2, 3, 3, 3 and `s(k)` holds 1, 2, 2, 4. What does this print?\n\n```sql\nWITH a AS (SELECT k, count(*) AS n FROM r GROUP BY k),\n     b AS (SELECT k, count(*) AS n FROM s GROUP BY k)\nSELECT count(*) FROM a JOIN b ON a.k = b.k\n```",
+  "answer": 2,
+  "solution": [
+   "`a` has the keys 1, 2, 3 and `b` the keys 1, 2, 4, each once.",
+   "Both have 1 and 2: 2 rows."
+  ],
+  "concept": "After folding a key meets a key.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "So many rows give `r` and `s` without folding: 2 for the key 1 and 2 for the key 2."
+   }
+  ],
+  "blocks": [
+   "fig-fold-first"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-05-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(g, x)` holds (a, 4), (a, 6), (b, 2), (c, 9), (c, 3). What does this print?\n\n```sql\nSELECT avg(s)\nFROM (SELECT g, sum(x) AS s FROM t GROUP BY g) AS u\n```",
+  "answer": 8,
+  "solution": [
+   "The sums are 10, 2 and 12.",
+   "Their average is $24 / 3 = 8$."
+  ],
+  "concept": "The outer avg divides by the number of groups.",
+  "common_wrong": [
+   {
+    "answer": 4.8,
+    "why": "That is 24 / 5, the average of the five rows. The outer query sees three rows."
+   }
+  ],
+  "blocks": [
+   "fig-two-floors",
+   "trick-rows-groups"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-05-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`dept(d)` holds 1, 2, 3, 4. `emp(id, d)` has 3 people in department 1, 2 in department 2, 1 in department 3 and nobody in department 4. What does this print?\n\n```sql\nSELECT avg(n)\nFROM (SELECT dept.d, count(emp.id) AS n\n      FROM dept LEFT JOIN emp ON emp.d = dept.d\n      GROUP BY dept.d) AS t\n```",
+  "answer": 1.5,
+  "solution": [
+   "The counts are 3, 2, 1 and 0: `count(emp.id)` passes over the `NULL` of department 4.",
+   "$6 / 4 = 1.5$."
+  ],
+  "concept": "With LEFT JOIN the group of size 0 is there.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "That is 6 / 3, the answer with `JOIN`. Here department 4 is there with a 0."
+   },
+   {
+    "answer": 1.75,
+    "why": "That is the answer with `count(*)`, which counts the empty row of department 4 as 1."
+   }
+  ],
+  "blocks": [
+   "trick-rows-groups",
+   "ex-nobody"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-05-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which query prints the size of the largest group of `t` by `g`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`SELECT max(count(*)) FROM t GROUP BY g`"
+   },
+   {
+    "l": "B",
+    "t": "`SELECT max(n) FROM (SELECT count(*) AS n FROM t GROUP BY g) AS u`"
+   },
+   {
+    "l": "C",
+    "t": "`SELECT max(n) FROM (SELECT count(*) AS n FROM t) AS u`"
+   },
+   {
+    "l": "D",
+    "t": "`SELECT count(max(g)) FROM t GROUP BY g`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The inner query gives one count for each group, the outer one takes the largest."
+  ],
+  "concept": "Two totals, two SELECTs.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "One aggregate inside another is refused in PostgreSQL."
+   },
+   {
+    "answer": "C",
+    "why": "Without `GROUP BY` the inner query counts the whole table. Its one number is the largest of one."
+   },
+   {
+    "answer": "D",
+    "why": "Refused as well, and the order is turned around."
+   }
+  ],
+  "blocks": [
+   "ex-nested"
+  ],
+  "source": "nexora"
  }
 ]

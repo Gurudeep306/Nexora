@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "The train with the most money",
+  "hint": "First the totals, then the largest of them, then its owner.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "The largest total",
+      "Whose is it?"
+    ],
+    "asks": {
+      "a": "SELECT max(earned) AS most\nFROM (\n  SELECT sum(y.amount) AS earned\n  FROM booking b JOIN payment y USING (pnr)\n  GROUP BY train_no\n) AS t",
+      "b": "WITH t AS (\n  SELECT train_no, sum(y.amount) AS earned\n  FROM booking b JOIN payment y USING (pnr)\n  GROUP BY train_no\n)\nSELECT train_no, earned\nFROM t\nWHERE earned = (SELECT max(earned) FROM t)"
+    },
+    "lit": [
+      [
+        "max(earned)"
+      ],
+      [
+        "WHERE earned = (SELECT max(earned) FROM t)"
+      ]
+    ],
+    "say": [
+      "A total of totals. The number is there, but not the train.",
+      "Compare each total with the largest. If two trains are equal, both come.",
+      "LIMIT 1 would hide the second of two equal trains."
+    ]
+  }
+}

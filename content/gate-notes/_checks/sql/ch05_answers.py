@@ -190,6 +190,31 @@ shares = {"A": 3 // 8 * 100.0, "B": 100 * 3 // 8, "C": 100.0 * 3 / 8, "D": round
 key("04-q04", [next(k for k, v in shares.items() if v == 37.5)])
 key("04-q05", ask("SELECT avg(CASE WHEN x THEN 1.0 ELSE 0 END) FROM t", t=col(*[1] * 6, 0, 0, None, None))[0][0])
 
+# Lesson 5: totals after a join
+key("05-q01", ask("SELECT sum(p.amount) FROM item i JOIN paid p ON p.order_id = i.order_id WHERE i.order_id = 1",
+                  item=("order_id amount", [(1, 100), (1, 200), (1, 300)]), paid=("order_id amount", [(1, 400), (1, 200)]))[0][0])
+once = [(1, 3), (2, 8), (3, 10)]
+totals = ("avg(x)", "sum(x)", "max(x)", "count(DISTINCT id)")
+before, after = (ask(f"SELECT {', '.join(totals)} FROM t", t=("id x", r))[0] for r in (once, once * 2))
+key("05-q02", ["ABCD"[i] for i in range(4) if before[i] == after[i]])
+folded = "WITH a AS (SELECT k, count(*) AS n FROM r GROUP BY k), b AS (SELECT k, count(*) AS n FROM s GROUP BY k) SELECT count(*) FROM a JOIN b ON a.k = b.k"
+key("05-q03", ask(folded, r=("k", [(k,) for k in (1, 1, 2, 3, 3, 3)]), s=("k", [(k,) for k in (1, 2, 2, 4)]))[0][0])
+key("05-q04", ask("SELECT avg(s) FROM (SELECT g, sum(x) AS s FROM t GROUP BY g) AS u", t=("g x", [("a", 4), ("a", 6), ("b", 2), ("c", 9), ("c", 3)]))[0][0])
+key("05-q05", ask("SELECT avg(n) FROM (SELECT dept.d, count(emp.id) AS n FROM dept LEFT JOIN emp ON emp.d = dept.d GROUP BY dept.d) AS t",
+                  dept=("d", [(1,), (2,), (3,), (4,)]), emp=("id d", list(enumerate((1, 1, 1, 2, 2, 3)))))[0][0])
+sizes = {"B": "SELECT max(n) FROM (SELECT count(*) AS n FROM t GROUP BY g) AS u", "C": "SELECT max(n) FROM (SELECT count(*) AS n FROM t) AS u",
+         "A": "SELECT max(count(*)) FROM t GROUP BY g", "D": "SELECT count(max(g)) FROM t GROUP BY g"}
+
+
+def runs(sql):
+    try:
+        return ask(sql, t=("g", [("a",), ("a",), ("b",)]))[0][0]
+    except sqlite3.OperationalError:
+        return None
+
+
+key("05-q06", [k for k, s in sizes.items() if runs(s) == 2])
+
 left = sorted(set(MINE) - done)
 assert not left, f"not worked out: {left}"
 print(f"SQL chapter 5: {len(done)} answers agree")

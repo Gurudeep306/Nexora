@@ -266,6 +266,8 @@ interface Levels extends Answered {
   asks: { base: string } & Record<string, string>
   /** Name of the query in asks, and how it is written after GROUP BY. */
   ways: [name: string, text: string][]
+  /** What the rows are called. */
+  table: string
   value: string
 }
 
@@ -463,12 +465,12 @@ export const views: Views = {
       const [ta, tb] = [sum(a), sum(b)]
       const bad = n > 1 && (a.length > 1 || b.length > 1)
       f.step(`Two lists belong to ${d.one}`, `The true totals: ${ta} in ${na}, ${tb} in ${nb}. Nothing says which row of one list belongs to which row of the other.`, [w, rel([side('a'), side('b')])], { result: `${ta} and ${tb}` })
-      f.step('A join pairs every row with every row', `All of them carry the same order number, so each row of ${na} fits each row of ${nb}.`, [w, rel([side('a'), side('b')], a.flatMap((_, i) => b.map((_, j) => ({ a: `a:${i}`, b: `b:${j}`, tone: 'now' as const }))))], { result: `${a.length} × ${b.length} = ${count(n, 'row')}` })
+      f.step('A join pairs every row with every row', `All of them belong to ${d.one}, so each row of ${na} fits each row of ${nb}.`, [w, rel([side('a'), side('b')], a.flatMap((_, i) => b.map((_, j) => ({ a: `a:${i}`, b: `b:${j}`, tone: 'now' as const }))))], { result: `${a.length} × ${b.length} = ${count(n, 'row')}` })
       f.step(bad ? 'Amounts are written again and again' : 'One row beside one row', bad ? `Red amounts are copies. Each amount of ${na} stands here ${b.length === 1 ? 'once' : `${b.length} times`}, each amount of ${nb} ${a.length === 1 ? 'once' : `${a.length} times`}.` : 'With one row on each side nothing is repeated. This is why the mistake is not seen while the data is small.', [w, rel([{ id: 'j', name: 'after the joins', cols: [ca[0], `${na}.${ca[1]}`, cb[0], `${nb}.${cb[1]}`].map((c, i) => ({ id: `c${i}`, name: c, soft: i % 2 === 0 })), rows: a.flatMap((x, i) => b.map((y, j) => ({ id: `${i}-${j}`, cells: [x[0], { v: x[1], from: `a:${i}:${ca[1]}`, tone: j ? ('bad' as const) : undefined }, y[0], { v: y[1], from: `b:${j}:${cb[1]}`, tone: i ? ('bad' as const) : undefined }] }))) }])], { result: count(n, 'row') })
       const res = (x: number, y: number, tone: 'bad' | 'done'): RelTable => ({ id: 'r', name: 'answer', cols: [{ name: `sum of ${na}` }, { name: `sum of ${nb}` }], rows: [{ id: '0', cells: [{ v: print(x), tone: x === ta ? undefined : tone }, { v: print(y), tone: y === tb ? undefined : tone }] }] })
       f.step(bad ? 'The sums add the copies too' : 'The sums are right, by luck', bad ? `${ta} × ${b.length} = ${ta * b.length}, and ${tb} × ${a.length} = ${tb * a.length}. There is no error message. Only somebody who knows the true totals would notice.` : 'Add one row to either list, and one of the two sums becomes wrong.', [w, rel([res(ta * b.length, tb * a.length, 'bad')])], { result: `${ta * b.length} and ${tb * a.length}` })
       const fold = (id: 'a' | 'b', v: number): RelTable => ({ id: `f${id}`, name: `${id === 'a' ? na : nb}, added up`, cols: [{ name: 'total' }], rows: [{ id: '0', cells: [{ v: print(v), tone: 'now', from: `r:0:sum of ${id === 'a' ? na : nb}` }] }] })
-      f.step('The repair: total first, then join', 'Each list is added up alone, before it meets the other. One order has then one row on each side.', [r, rel([fold('a', ta), fold('b', tb)], [{ a: 'fa:0', b: 'fb:0', tone: 'now' }])], { result: '1 × 1 = 1 row' })
+      f.step('The repair: total first, then join', `Each list is added up alone, before it meets the other. Then ${d.one} has one row on each side.`, [r, rel([fold('a', ta), fold('b', tb)], [{ a: 'fa:0', b: 'fb:0', tone: 'now' }])], { result: '1 × 1 = 1 row' })
       f.step('Now both totals are true', 'One row met one row, so nothing could be copied, whatever the lists hold.', [r, rel([{ ...res(ta, tb, 'done'), tone: 'now' }])], { result: `${ta} and ${tb}` })
       return f.done()
     },
@@ -496,7 +498,7 @@ export const views: Views = {
       const n = g.cols.length - 2
       const keys = g.cols.slice(0, n)
       const f = net('One table, folded several times', 'SQL')
-      const q = statement('q', `SELECT ${keys.join(', ')}, sum(${d.value})\nFROM sales\nGROUP BY ${text}`, [`GROUP BY ${text}`])
+      const q = statement('q', `SELECT ${keys.join(', ')}, sum(${d.value})\nFROM ${d.table}\nGROUP BY ${text}`, [`GROUP BY ${text}`])
       const levels = [...new Set(g.rows.map((r) => Number(r[n + 1])))]
       const kept = (bits: number) => keys.filter((_, i) => !(bits & (1 << (n - 1 - i))))
       const id = (r: Cell[]) => r.slice(0, n).map(show).join('/') + `/${r[n + 1]}`
@@ -510,7 +512,7 @@ export const views: Views = {
           return { id: id(r), group: String(bits), tone: fresh ? 'seen' : undefined, cells: [...r.slice(0, n).map((v, i): RelRow['cells'][number] => (bits & (1 << (n - 1 - i)) ? { v, tone: 'gone' } : v)), fresh ? { v: r[n], tone: 'now' } : r[n]] }
         }),
       })
-      f.step('The rows, before any grouping', `They will be grouped ${count(levels.length, 'time').replace('1 time', 'once')}, each time from the start and each time by other columns.`, [q, rel([{ id: 'b', name: 'sales', cols: base.cols.map((c) => ({ name: c })), rows: base.rows.map((cells, i) => ({ id: String(i), cells })) }])], { result: count(base.rows.length, 'row') })
+      f.step('The rows, before any grouping', `They will be grouped ${count(levels.length, 'time').replace('1 time', 'once')}, each time from the start and each time by other columns.`, [q, rel([{ id: 'b', name: d.table, cols: base.cols.map((c) => ({ name: c })), rows: base.rows.map((cells, i) => ({ id: String(i), cells })) }])], { result: count(base.rows.length, 'row') })
       levels.forEach((bits, k) => {
         const [by, own] = [kept(bits), g.rows.filter((r) => Number(r[n + 1]) === bits).length]
         const gone = keys.filter((c) => !by.includes(c))
