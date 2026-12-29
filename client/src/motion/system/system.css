@@ -206,3 +206,20 @@
 .sy-pte[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2px; }
 .sy-pte-f { fill: #0c1216; stroke: none; }
 .nt text.sy-pte-p { font: 600 12px var(--fig-mono); }
+
+/* The live 3D table: it lies over the flat one, and its names are real buttons. */
+.nt-live { position: absolute; }
+.sy-live { position: absolute; inset: 0; overflow: hidden; border-radius: var(--r-md, 12px); opacity: 0; pointer-events: none; cursor: grab; }
+.sy-live[data-seen] { opacity: 1; pointer-events: auto; transition: opacity 0.4s; }
+.sy-live:active { cursor: grabbing; }
+.sy-live canvas { display: block; }
+.sy-live-s, .sy-live-f { position: absolute; left: 0; top: 0; }
+.sy-live-s { min-width: 36px; height: 26px; padding: 0 8px; border: 1px solid #64767f; border-radius: 7px; background: #1b2329e6; color: #eef2f4; font: 600 12px/24px var(--fig-mono); cursor: pointer; }
+.sy-live-s:disabled { opacity: 1; cursor: default; border-style: dashed; color: #c9d2d6; }
+.sy-live-s:not(:disabled):hover { border-color: #ffe3a0; }
+.sy-live-s:focus-visible { outline: 2px solid var(--fig-accent); outline-offset: 2px; }
+.sy-live-s[data-tone='now'] { background: #f3b43c; border-color: #ffe3a0; color: #14181b; }
+.sy-live-s[data-tone='seen'] { border: 1.5px solid #46c08c; }
+.sy-live-s[data-tone='bad'] { border: 1.5px solid var(--err); }
+.sy-live-f { font: 600 11px var(--fig-mono); color: #c9d2d6; text-shadow: 0 1px 3px #000; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .sy-live[data-seen] { transition: none; } }
