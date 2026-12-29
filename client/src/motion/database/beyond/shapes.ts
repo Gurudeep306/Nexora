@@ -3,7 +3,7 @@ import { view, type Goal, type Views } from '../../compiler/view.ts'
 import { db, type AnyPanel, type GraphPanel, type PlanNode, type PlanPanel, type Relation, type Tone } from '../picture.ts'
 import { POSTGRES } from '../postgres.data.ts'
 import { rail } from '../railway.ts'
-import { nearest, near, walk, type Point } from '../rules/beyond.ts'
+import { far, nearest, near, walk, type Point } from '../rules/beyond.ts'
 
 const FACTS = POSTGRES.stores
 interface Ticket { pnr: number; doc: { pnr: number; day: string; paid: number[]; seat: string | null; train: string; passenger: { name: string; phone: string } } }
@@ -88,8 +88,8 @@ const NEW = '90000 11099'
 
 export const views: Views = {
   /** The same bookings in a chosen shape, and three questions. */
-  shapes: view<{ shape?: Shape }>({
-    controls: (d) => [{ kind: 'choice', key: 'shape', label: 'Stored as', options: (Object.keys(SHAPES) as Shape[]).map((s) => [s, SHAPES[s].title]), value: d.shape ?? 'tables' }],
+  shapes: view<{ shape?: Shape; fixed?: boolean }>({
+    controls: (d) => (d.fixed ? [] : [{ kind: 'choice', key: 'shape', label: 'Stored as', options: (Object.keys(SHAPES) as Shape[]).map((s) => [s, SHAPES[s].title]), value: d.shape ?? 'tables' }]),
     make: (d, input) => {
       const s = SHAPES[(input.shape ?? d.shape ?? 'tables') as Shape]
       const n = db(s.title)
@@ -196,18 +196,18 @@ export const views: Views = {
       const ways = ROUTES[start]
       const n = db(`Where to from ${start}?`)
       const AT: Record<string, [number, number]> = { NDLS: [1, 0], JP: [0, 1], ADI: [1, 2], MMCT: [2, 1], BPL: [3, 0] }
-      const lines = [...new Set(rail('train').rows.map((r) => [r.cells[2], r.cells[3]].toSorted().join('>')))].map((x) => x.split('>'))
+      const lines = rail('train').rows.map((r) => [String(r.cells[2]), String(r.cells[3])])
       const last = Math.max(...ways.map((w) => w.trains))
       const show = (k: number): AnyPanel[] => {
         const now = ways.filter((w) => w.trains === k)
         const seen = new Set(ways.filter((w) => w.trains <= k).map((w) => w.code))
-        const just = (a: string, b: string) => now.some((w) => { const p = w.path.slice(-2); return p.length === 2 && ((p[0] === a && p[1] === b) || (p[0] === b && p[1] === a)) })
+        const just = (a: string, b: string) => now.some((w) => { const p = w.path.slice(-2); return p[0] === a && p[1] === b })
         return [
           { id: 'g', kind: 'graph', nodes: Object.entries(AT).map(([id, at]) => ({ id, at, tone: now.some((w) => w.code === id) ? 'now' as const : seen.has(id) ? 'done' as const : undefined })), edges: lines.map(([a, b]) => ({ a, b, tone: just(a, b) ? 'now' as const : undefined })) },
           { id: 'r', kind: 'table', beside: true, cols: ['Trains', 'Way'], rows: ways.filter((w) => w.trains <= k).map((w) => ({ id: w.path.join('-'), cells: [`${w.trains}`, w.path.join(' ')], tone: w.trains === k ? 'now' as const : undefined })) },
         ]
       }
-      n.step(`Start in ${start}`, 'The first row of the answer: no train, and we are where we are. The lines show which stations have a train between them.', show(0), { result: '1 row' })
+      n.step(`Start in ${start}`, 'The first row of the answer: no train, and we are where we are. Each arrow is a train.', show(0), { result: '1 row' })
       for (let k = 1; k <= last; k++) {
         const rows = ways.filter((w) => w.trains === k).length
         n.step(`${k} ${k === 1 ? 'train' : 'trains'}`, k === 1 ? 'The query joins its last rows with the table train. A graph store follows the lines of the point instead.' : `Only the rows of the last round are joined with train once more. A station that is already on the way is not visited again.`, show(k), { result: `${rows} new ${rows === 1 ? 'row' : 'rows'}` })
@@ -229,22 +229,23 @@ export const views: Views = {
       const links = near(ps, d.links)
       const right = nearest(ps, q.at)
       const n = db(all ? 'Compare with every one' : 'Walk through the links')
-      const show = (o: { ask?: boolean; lit?: number[]; at?: number; path?: number[]; net?: boolean; end?: 'done' | 'bad' }): AnyPanel[] => [{
+      const dist = (i: number) => far(ps[i], q.at).toFixed(1)
+      const show = (o: { ask?: boolean; lit?: number[]; at?: number; path?: number[]; net?: boolean; end?: 'done' | 'bad'; told?: number[] }): AnyPanel[] => [{
         id: 'p', kind: 'plot', square: true, x: { label: 'about money', min: 0, max: 10, ticks: [0, 5, 10] }, y: { label: 'about comfort', min: 0, max: 10, ticks: [0, 5, 10] },
         lines: [...(o.net ? links.flatMap((ls, i) => ls.filter((j) => j > i).map((j) => ({ id: `l${i}-${j}`, points: [ps[i], ps[j]], tone: 'gone' as const }))) : []), ...(o.path && o.path.length > 1 ? [{ id: 'way', points: o.path.map((i) => ps[i]), tone: 'now' as const }] : [])],
-        points: [...d.points.map((p, i) => ({ id: `p${i}`, x: p.at[0], y: p.at[1], tone: i === o.at ? (o.end ?? 'now' as const) : o.lit?.includes(i) ? 'seen' as const : undefined, label: i === o.at ? p.name : undefined })), ...(o.ask ? [{ id: 'q', x: q.at[0], y: q.at[1], label: 'new', tone: 'now' as const }] : [])],
-      }]
+        points: [...d.points.map((p, i) => ({ id: `p${i}`, x: p.at[0], y: p.at[1], tone: i === o.at ? (o.end ?? 'now' as const) : o.lit?.includes(i) ? 'seen' as const : undefined })), ...(o.ask ? [{ id: 'q', x: q.at[0], y: q.at[1], label: 'new', tone: 'now' as const }] : [])],
+      }, { id: 't', kind: 'table', beside: true, cols: ['Old complaint', 'Distance'], rows: (o.told ?? []).map((i) => ({ id: `t${i}`, cells: [d.points[i].name, dist(i)], tone: i === o.at ? (o.end === 'bad' ? 'bad' as const : 'now' as const) : undefined })) }]
       n.step(`${d.points.length} old complaints`, 'Each is a point. Texts that mean something alike lie near each other, even if they share no word.', show({}))
       n.step(`“${q.name}”`, 'The new text becomes a point in the same way. Which old complaint is nearest? Its answer will probably help here too.', show({ ask: true }))
       if (all) {
-        n.step('Measure every distance', `${d.points.length} distances, and the smallest one wins. This is always right. With ten million complaints it is slow.`, show({ ask: true, lit: ps.map((_, i) => i), at: right, end: 'done' }), { result: `“${d.points[right].name}” after ${d.points.length} comparisons` })
+        n.step('Measure every distance', `${d.points.length} distances, and the smallest one wins. This is always right. With ten million complaints it is slow.`, show({ ask: true, lit: ps.map((_, i) => i), at: right, end: 'done', told: ps.map((_, i) => i).toSorted((a, b) => far(ps[a], q.at) - far(ps[b], q.at)).slice(0, 3) }), { result: `“${d.points[right].name}” after ${d.points.length} comparisons` })
       } else {
         n.step('Links between near ones', `When a complaint was stored, it was linked with its ${d.links} nearest. This net is the index.`, show({ ask: true, net: true }))
         const steps = walk(ps, links, d.entry, q.at)
         steps.forEach((s, i) => {
           const end = i === steps.length - 1
           const ok = s.at === right
-          n.step(end ? 'No neighbour is nearer' : i ? 'On to the nearest one' : 'Start at the entry', end ? (ok ? 'The walk ends here, and it is the right one.' : `The walk ends here. But “${d.points[right].name}” is nearer, and no link led there.`) : 'Its neighbours are compared with the new point. The nearest of them is the next stop.', show({ ask: true, net: true, lit: end && !ok ? [...s.seen, right] : s.seen, at: s.at, path: steps.slice(0, i + 1).map((x) => x.at), end: end ? (ok ? 'done' : 'bad') : undefined }), { result: end ? `“${d.points[s.at].name}” after ${s.seen.length} comparisons` : `${s.seen.length} compared` })
+          n.step(end ? 'No neighbour is nearer' : i ? 'On to the nearest one' : 'Start at the entry', end ? (ok ? 'The walk ends here, and it is the right one.' : `The walk ends here. But “${d.points[right].name}” is nearer, and no link led there.`) : 'Its neighbours are compared with the new point. The nearest of them is the next stop.', show({ ask: true, net: true, lit: end && !ok ? [...s.seen, right] : s.seen, at: s.at, path: steps.slice(0, i + 1).map((x) => x.at), told: [...steps.slice(0, i + 1).map((x) => x.at), ...(end && !ok ? [right] : [])], end: end ? (ok ? 'done' : 'bad') : undefined }), { result: end ? `“${d.points[s.at].name}” after ${s.seen.length} comparisons` : `${s.seen.length} compared` })
         })
       }
       return n.done()
