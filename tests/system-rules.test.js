@@ -531,3 +531,42 @@ test('disks and devices: the arm, waiting, RAID, a power failure; and who may do
   });
   python(asks).forEach((theirs, i) => assert.deepEqual(asks[i].mine, theirs, JSON.stringify(asks[i])));
 });
+
+test('the whole system: who runs in every ms, every trip to the disk, every lock and every end', async () => {
+  const { run, parse, TAP } = await load('rules/whole.ts');
+  const line = { work: () => `work(${1 + rnd(9)});`, use: () => `use(${1 + rnd(4)});`, read: () => `read(${['photo', 'notes'][rnd(2)]});`, lock: () => `lock(${['a', 'b'][rnd(2)]});`, unlock: () => `unlock(${['a', 'b'][rnd(2)]});`, print: () => 'print(hi);', wait: () => 'wait();' };
+  const program = (kinds, n) => many(n, () => line[kinds[rnd(kinds.length)]]());
+  const seen = new Set();
+  const cases = many(1500, (i) => {
+    const app = program(Object.keys(line), 1 + rnd(8));
+    if (rnd(2)) app.splice(rnd(app.length + 1), 0, 'fork();');
+    const music = [line.work(), ...program(['work', 'lock', 'unlock', ...(i % 3 ? [] : ['read'])], rnd(5))];
+    const s = { app: parse(app.join('\n')), music: parse(music.join('\n')), frames: 3 + rnd(4), turn: 1 + rnd(6), disk: [1, 2, 8][rnd(3)] };
+    const r = run(s);
+    seen.add(r.end);
+    const until = r.events.at(-1).t;
+    const [ran, trips, prints, ends] = [[], [], [], []];
+    r.events.forEach((e, k) => {
+      const next = r.events[k + 1];
+      while (next && ran.length < next.t) ran.push(e.run ?? '');
+      // Somebody who wants a page that is on its way joins its request.
+      if ((e.kind === 'fault' || (e.kind === 'read' && !e.hit)) && e.disk.find((q) => q.page === e.what).who.length === 1) trips.push([e.t, e.who, e.what, e.other ?? null]);
+      if (e.kind === 'print') prints.push([e.t, e.who, e.what]);
+      if (e.kind === 'exit') ends.push([e.t, e.who]);
+      const pages = e.frames.map((f) => f.page).filter(Boolean);
+      assert.equal(new Set(pages).size, pages.length, 'one page lies in two frames');
+      assert.ok(e.procs.filter((p) => p.at === 'cpu').length <= 1);
+      for (const l of e.locks) assert.ok(!l.line.length || l.by, 'a free lock has a line');
+    });
+    const spent = Object.values(r.spent).reduce((a, b) => a + b, 0);
+    if (r.ended !== undefined) assert.equal(spent, r.ended - TAP, 'every ms of App is told once');
+    return { kind: 'whole', ...s, app: s.app.map((o) => [o.do, o.n, o.name]), music: s.music.map((o) => [o.do, o.n, o.name]), until, end: r.end, mine: { ran, trips, prints, ends, memory: r.events.at(-1).frames.filter((f) => f.page && !f.coming).map((f) => f.page).sort() } };
+  });
+  assert.deepEqual([...seen].sort(), ['cut', 'end', 'stuck']);
+  python(cases).forEach((theirs, i) => {
+    const { mine, until, end } = cases[i];
+    // Where the picture is cut, or everything stands still, things of the very last ms may be told or not.
+    const upTo = (r) => ({ ran: r.ran, ...Object.fromEntries(['trips', 'prints', 'ends'].map((k) => [k, end === 'end' ? r[k] : r[k].filter((x) => x[0] < until)])), memory: end === 'end' ? r.memory : null });
+    assert.deepEqual(upTo(mine), upTo(theirs), JSON.stringify(cases[i]));
+  });
+});

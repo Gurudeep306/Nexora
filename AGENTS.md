@@ -830,7 +830,7 @@ from a range, since test files run in parallel and a clash fails the run.
 - **Live 3D (owner, 2026-12-29: no ready-made pictures or films where a thing can be drawn live).** Real-time 3D figures stand on
   `client/src/motion/three/` (guide `docs/ui/live-3d.md`); the model is lesson `open-a-laptop`: the reader's own program runs while they
   zoom from a laptop to one transistor (`client/src/motion/computer/live/`).
-- **GATE Operating Systems** (`content/gate-notes/os/`) is getting one live figure per lesson that the reader changes and runs (all seven chapters are done, the closing scene is not;
+- **GATE Operating Systems** (`content/gate-notes/os/`) is getting one live figure per lesson that the reader changes and runs (all seven chapters are done, and chapter 8 runs the whole system: one computer, opened, with the reader's own program;
   2026-12). Plan, order of work and how a figure is made: `docs/gate/os/LIVE.md`. Figures are kind `"system"` (`client/src/motion/system/`): a rule in `rules/` with a second
   engine in `content/gate-notes/_checks/os/`, and one views file per topic. The recorded animations, questions and text stay. Lesson `round-robin` also has Hindi and Hinglish copies
   in `_i18n/`, which must keep the same blocks in the same order.

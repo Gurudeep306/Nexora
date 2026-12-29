@@ -66,12 +66,14 @@ So the scheduler of chapter 2, the semaphore of chapter 3 and the page fault of 
 | raid-journaling | a disk that dies; the moment the power fails | parity rebuilt; the journal replayed |
 | protection-and-security | who, what, which right | the check, and where the rule is stored |
 
-**The finale** (after chapter 7): *You press an app's icon.* One system, acts of all seven chapters: interrupt, `fork` and `exec`, page faults, the scheduler, a
-lock, files, the disk. The recall sheet of the whole subject stands beside it.
+**The finale** (chapter 8, "The whole system"): *You tap an app's icon.* One opened computer runs the reader's own program for the app (rule `rules/whole.ts`, second
+engine `_checks/os/_whole.py`): interrupt, `fork` and `exec`, page faults, turns, a lock, files, the disk. Tabs and taps go into the processor, the memory, the disk and the
+kernel's lists; the pictures come from `scripts/coa/parts/system.py`. Then: where the 53 ms go and what one change is worth, and which chapter a question asks about. The
+second lesson collects every trick of the subject (`:::tricks{#all}`), with the case where it fails.
 
 ## Order of work
 
-Chapter 2 first, because it makes the cards, the places and the clock. Then 3, 6, 5, 4, 1, 7, and the finale last. One chapter is one pull request, live as soon as it is whole. Built: 1 to 7.
+Chapter 2 first, because it makes the cards, the places and the clock. Then 3, 6, 5, 4, 1, 7, and the finale last. One chapter is one pull request, live as soon as it is whole. Built: 1 to 7 and the finale.
 
 **Drawn live, 2D or 3D (owner, 2026-12-29).** A figure must not feel like a ready-made video: the reader works in the drawing itself, looks closer and sees what is inside.
 
