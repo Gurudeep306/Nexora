@@ -40,7 +40,7 @@ export const views: Views = {
     make: (d, input) => coverRun(fds(chosen(d.lists, input.list).fds)),
   }),
   coverLab: view<{ tries: { name: string; fds: string }[] }>({
-    controls: (d) => [{ kind: 'lines', key: 'fds', label: 'Dependencies', tries: d.tries.map((t) => ({ name: t.name, lines: t.fds.split(';').map((s) => s.trim()) })), max: 6 }],
+    controls: (d) => [{ kind: 'lines', key: 'fds', label: 'Dependencies', tries: d.tries.map((t) => ({ name: t.name, lines: t.fds.split(';').map((s) => s.trim()) })), max: 160 }],
     make: (_, input) => {
       const fs = fds(input.fds)
       if (!fs.length) throw new Error('Write at least one dependency, for example AB -> C.')

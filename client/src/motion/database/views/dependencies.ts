@@ -131,7 +131,7 @@ export const views: Views = {
   /** The reader's own table: any dependencies, any start. */
   lab: view<{ tries: { name: string; fds: string; from: string }[] }>({
     controls: (d) => [
-      { kind: 'lines', key: 'fds', label: 'Dependencies', tries: d.tries.map((t) => ({ name: t.name, lines: t.fds.split(';').map((s) => s.trim()) })), max: 6 },
+      { kind: 'lines', key: 'fds', label: 'Dependencies', tries: d.tries.map((t) => ({ name: t.name, lines: t.fds.split(';').map((s) => s.trim()) })), max: 160 },
       { kind: 'text', key: 'from', label: 'Start with', tries: [...new Set(d.tries.map((t) => t.from))], max: 8 },
     ],
     make: (_, input) => {

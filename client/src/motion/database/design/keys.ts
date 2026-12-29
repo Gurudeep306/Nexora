@@ -8,7 +8,7 @@ import { cases, chosen, fdsPanel, isAre, list, many, setOf, tablePanel } from '.
 interface Schema { name: string; schema: string; fds: string }
 const read = (s: Schema): [string[], Fd[]] => [attrs(s.schema), fds(s.fds)]
 const wrong = (d: { tables: Schema[] }) => d.tables.flatMap((t) => { const [all, fs] = read(t); return fs.flatMap((f) => [...f.left, ...f.right]).filter((a) => !all.includes(a)).map((a) => `${t.name}: ${a} is not in the schema`) })
-const own: Control = { kind: 'lines', key: 'fds', label: 'Dependencies', tries: [], max: 6 }
+const own: Control = { kind: 'lines', key: 'fds', label: 'Dependencies', tries: [], max: 160 }
 
 function keysRun(all: string[], fs: Fd[]) {
   const { keys, swaps } = exchange(all, fs)

@@ -12,7 +12,7 @@ const read = (s: Schema): [string[], Fd[]] => [attrs(s.schema), fds(s.fds)]
 export const strangers = (tables: Schema[]) => tables.flatMap((t) => { const [all, fs] = read(t); return fs.flatMap((f) => [...f.left, ...f.right]).filter((a) => !all.includes(a)).map((a) => `${t.name}: ${a} is not in the schema`) })
 const same = (a: string[], b: string[]) => a.length === b.length && a.every((x) => b.includes(x))
 const keyGroups = (ks: string[][]) => ks.slice(0, 3).map((k, i) => ({ id: `k${i}`, name: `key ${show(k)}`, attrs: k }))
-export const own = (tries: Schema[], max = 6): Control => ({ kind: 'lines', key: 'fds', label: 'Dependencies', tries: tries.map((t) => ({ name: t.name, lines: t.fds.split(';').map((s) => s.trim()) })), max })
+export const own = (tries: Schema[]): Control => ({ kind: 'lines', key: 'fds', label: 'Dependencies', tries: tries.map((t) => ({ name: t.name, lines: t.fds.split(';').map((s) => s.trim()) })), max: 160 })
 /** The table that the reader's own dependencies speak about, with attributes that none of them names. */
 export function mine(input: Record<string, string>, most = 6): [string[], Fd[]] {
   const fs = fds(input.fds)
