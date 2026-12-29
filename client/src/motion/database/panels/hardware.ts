@@ -73,7 +73,9 @@ function draw(s: HardwarePanel, { k, w: W, h: H, width, tall, cut }: { k: number
     const out: Item[] = []
     if (m.to) {
       const [tx, ty] = P(m.to)
-      out.push({ k: 'path', id: `${m.id}.way`, cls: 'db-lead', d: line([x + w / 2, y + PLATE / 2], [tx, ty]) }, { k: 'path', id: `${m.id}.dot`, cls: 'db-lead-dot', d: dot(tx, ty) })
+      const way = line([x + w / 2, y + PLATE / 2], [tx, ty])
+      // A dark edge under the white line, so that it shows on bright metal as well.
+      out.push({ k: 'path', id: `${m.id}.edge`, cls: 'db-lead-edge', d: way }, { k: 'path', id: `${m.id}.way`, cls: 'db-lead', d: way }, { k: 'path', id: `${m.id}.dot`, cls: 'db-lead-dot', d: dot(tx, ty) })
     }
     return [...out, { k: 'rect', id: `${m.id}.plate`, cls: 'db-plate', x, y, w, h: PLATE, r: 5, tone: m.tone }, { k: 'text', id: `${m.id}.t`, cls: 'db-plate-t', x: x + w / 2, y: y + PLATE / 2, t: m.name, anchor: 'middle', tone: m.tone }]
   }
