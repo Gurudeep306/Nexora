@@ -214,6 +214,16 @@ To break **no preemption**, the system allows a waiting process to take a resour
 :::viz{#woundwait-viz spec="os-prevention-and-avoidance-woundwait" mode="animate" depth="standard"}
 :::
 
+**Try it: age decides.** T1 is the oldest. Choose a rule, then tap a process and the box it wants.
+
+:::machine{#fig-ages spec="os-04-ages" depth="quick"}
+:::
+
+- **Wait-die:** T3 asks last and would close the circle. It is the youngest, so it starts again and gives back R3, which T2 was waiting for.
+- **Wound-wait:** T1 does not wait at all. It takes R2 away from T2, which is younger.
+- **No rule:** the same requests as under wait-die end in a deadlock.
+- **Look at the arrows on the side:** under a rule they all point the same way, from old to young or from young to old. That is the whole proof.
+
 :::theorem{#ts-thm name="Timestamp schemes are deadlock-free" depth="standard"}
 Under both wait-die and wound-wait, every arrow "waits for" goes in the **same direction of age**: always old to young, or always young to old. So the arrows can never close a circle, and there is no deadlock.
 
@@ -389,6 +399,15 @@ Consider any wait-for chain $P_1 \to R_{a_1} \to P_2 \to R_{a_2} \to \dots$. The
 :::viz{#orderdemo-viz spec="os-prevention-and-avoidance-orderdemo" mode="animate" depth="standard"}
 :::
 
+**Try it: two locks in code.** P takes a lock, V gives it back. The key under a thread moves it by one line.
+
+:::machine{#fig-order spec="os-04-order" depth="quick"}
+:::
+
+- **Crosswise:** T1 takes A first, T2 takes B first. Two moves later both are asleep for ever, and "Progress" is broken.
+- **Both take A first:** the circle can't close any more. The figure has tried every order, and all three demands hold.
+- **All in one go:** a third lock lets only one thread at a time pick up its locks. This breaks *hold and wait*, and now the crosswise order does no harm.
+
 **Why it matters in GATE:** 2004 Q48, 2013 Q16 and 2015 Set-3 Q52 are all this rule. *Common mistake:* thinking only increasing numbers work — decreasing (policy III) and "larger than everything held" (policy IV) enforce the same total order and are equally valid (2015's answer D).
 
 ::::example{#ex-order-basic level="easy" title="How many resources may be requested next?" depth="quick"}
@@ -486,6 +505,14 @@ For a system where every resource type has exactly one instance, the current sta
 
 :::viz{#claim-viz spec="os-prevention-and-avoidance-claim" mode="animate" depth="standard"}
 :::
+
+**Try it: look ahead.** The dotted lines are the claims. Tap a process, then the box it asks for.
+
+:::machine{#fig-claims spec="os-04-claims" depth="quick"}
+:::
+
+- **Look ahead:** P2 asks for R2. It is free, but P2 has to wait, because P1 and P2 could then block each other. When P1 has ended, P2 gets it.
+- **Give what is free:** the same start without the look ahead. P2 gets R2 at once, and three steps later P1 and P2 are stuck.
 
 **Why it matters in GATE:** you get a graph with dashed claim edges and must say safe or unsafe, or whether a request may be granted.
 

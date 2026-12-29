@@ -237,6 +237,15 @@ Watch one cook and one stove:
 :::viz{#multiprog-viz spec="os-kinds-of-os-multiprog" mode="animate" depth="standard"}
 :::
 
+**Try it: one job in memory, or several?** Change the number, tap a row of the table, or write your own jobs. The times are CPU, device, CPU.
+
+:::machine{#fig-jobs spec="os-01-jobs" depth="quick"}
+:::
+
+- **A and B, one at a time:** the end comes at 250, and the processor is busy 64 % of the time. It waits together with A.
+- **Both in memory:** they end at 160, and the processor is busy all the time. The work is the same; only the gaps are filled.
+- **Four that wait a lot:** 33.3 % with one in memory, 57.1 % with two, 61.5 % with three, 88.9 % with four.
+
 :::definition{#multiprog-def term="Multiprogramming" depth="standard"}
 A **multiprogrammed** OS has two defining features:
 

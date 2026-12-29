@@ -1,0 +1,12 @@
+{
+ "kind": "system",
+ "view": "deadlock/enough",
+ "title": "How many are always enough?",
+ "wide": true,
+ "hint": "Change the three numbers, and look for the least that never gets stuck.",
+ "data": {
+  "processes": 3,
+  "each": 2,
+  "pieces": 3
+ }
+}

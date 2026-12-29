@@ -49,7 +49,141 @@ export interface PlacesPanel {
   left?: boolean
   jobs: Job[]
 }
-export type SystemPanel = PlacesPanel
+/** Lines of code side by side, with a bar at the line each thread stands at. */
+export interface ThreadsPanel {
+  id: string
+  title?: string
+  beside?: boolean
+  kind: 'threads'
+  /** The lines are the same through a run. `marks`: who stands at which line; a line number past the end is "finished". */
+  cols: { id: string; name: string; lines: string[]; /** The last line leads back to the first. */ again?: boolean; tone?: Tone; marks: { id: string; name?: string; line: number; tone?: Tone }[]; /** The key under the lines: a tap moves this thread. Greyed when `set` is left out. */ key?: { text: string; label: string; set?: { key: string; value: string } } }[]
+}
+/** One thing that is shared: a variable, a semaphore with its line, a buffer, what was printed. */
+export interface Cell {
+  id: string
+  name: string
+  v: string
+  /** A few small words under the name. */
+  note?: string
+  tone?: Tone
+  /** Belongs to one thread, not shared: drawn quieter. */
+  own?: boolean
+  /** A semaphore: who sleeps in its line, the front first, in this many places. */
+  line?: { slots: number; who: { id: string; name: string; tone?: Tone }[] }
+  /** A buffer: its places, the oldest item first. */
+  room?: { slots: number; items: { id: string; name: string; tone?: Tone }[] }
+}
+export interface SharedPanel {
+  id: string
+  title?: string
+  beside?: boolean
+  kind: 'shared'
+  cells: Cell[]
+}
+/** Answers the reader can tap: each plays the run that proves it. */
+export interface PicksPanel {
+  id: string
+  title?: string
+  beside?: boolean
+  kind: 'picks'
+  /** `share`: 0 to 1, a bar along the row. */
+  rows: { id: string; name: string; say: string; v?: string; /** The tone of `v` alone. */ vTone?: Tone; share?: number; tone?: Tone; set?: { key: string; value: string } }[]
+}
+/** A dinner table seen from above: a plate for each seat, a fork between every two. */
+export interface RoundPanel {
+  id: string
+  title?: string
+  beside?: boolean
+  kind: 'round'
+  /** Clockwise from the top. `set`: a tap on the plate. */
+  seats: { id: string; name: string; eats?: boolean; tone?: Tone; tap?: { label: string; set: { key: string; value: string } } }[]
+  /** Fork i lies between seat i - 1 and seat i. `by`: the seat that holds it. */
+  forks: { name: string; by?: number }[]
+}
+/** Things with arrows between them; a small label stands on an arrow. */
+export interface GraphPanel {
+  id: string
+  title?: string
+  beside?: boolean
+  kind: 'graph'
+  /** `at`: column and row; the graph turns on a narrow stage, and there `short` is written. */
+  nodes: { id: string; name: string; short?: string; at: [col: number, row: number]; tone?: Tone; tap?: { label: string; set: { key: string; value: string } } }[]
+  edges: { id: string; a: string; b: string; label?: string; tone?: Tone; /** The label's own tone. */ mark?: Tone }[]
+}
+/** Main memory with its frames, and the disk under or beside it. A page on the disk stays there; what lies in a frame is a copy. */
+export interface FramesPanel {
+  id: string
+  title?: string
+  beside?: boolean
+  kind: 'frames'
+  /** The frames in order; the same through a run. `mark`: a small word under the frame ("R 1"). `tap`: this frame is the reader's choice. */
+  frames: { id: string; name: string; mark?: string; tone?: Tone; tap?: { label: string; set: { key: string; value: string } } }[]
+  /** The clock's hand points at this frame. */
+  hand?: number
+  /** What lies in a frame. `out`: it is on its way out, drawn above the frame. */
+  pages: { id: string; name: string; at: number; sub?: string; dirty?: boolean; out?: boolean; tone?: Tone }[]
+  /** Every page there is, always at the same place; ids are those of `pages`. Left out: no disk in the picture. */
+  disk?: { id: string; name: string; tone?: Tone; tap?: { label: string; set: { key: string; value: string } } }[]
+  diskName?: string
+}
+/** Memory as an upright strip, true to scale, address 0 at the top; or two beside each other, with lines from a piece to where it lies. */
+export interface StripsPanel {
+  id: string
+  title?: string
+  beside?: boolean
+  kind: 'strips'
+  cols: {
+    id: string
+    name: string
+    /** The strip goes from 0 to here; the same through a run. */
+    max: number
+    /** Address 0 stands at the bottom, as books draw a process. */
+    up?: boolean
+    /** What lies in it; the rest is free. An id is one thing in the whole panel: it glides from strip to strip. */
+    blocks: Piece[]
+    /** Free places the reader may choose, or that are looked at. */
+    holes?: { id: string; from: number; to: number; note?: string; tone?: Tone; tap?: Piece['tap'] }[]
+    /** One address in it. */
+    pointer?: { at: number; label: string; tone?: Tone }
+  }[]
+  /** It stands beside the strip, as tall as it would be inside. */
+  waits?: { id: string; name: string; note?: string; size: number; tone?: Tone }
+  /** Lines from a block of the first strip to one of the second. */
+  links?: { a: string; b: string; tone?: Tone }[]
+}
+export interface Piece {
+  id: string
+  name: string
+  /** Small, at its right end: "120 KB". */
+  note?: string
+  from: number
+  to: number
+  tone?: Tone
+  tap?: { label: string; set: { key: string; value: string } }
+}
+/** Who holds and who waits: processes above, kinds of resources below with a socket for each piece. */
+export interface GrantsPanel {
+  id: string
+  title?: string
+  beside?: boolean
+  kind: 'grants'
+  /** The same through a run, in this order from the left. */
+  processes: { id: string; name: string; /** Small, under the name. */ sub?: string; tone?: Tone; tap?: Piece['tap'] }[]
+  /** `n` pieces. The pieces that are held come first, in the order of `arrows`. */
+  kinds: { id: string; name: string; n: number; tone?: Tone; tap?: Piece['tap'] }[]
+  /** has: from a piece to its owner. wants: from a process to a kind. may: it may ask for it one day. `p` and `k` are places in the lists above. */
+  arrows: { p: number; k: number; how: 'has' | 'wants' | 'may'; tone?: Tone }[]
+}
+/** A family of processes: every child under its parent, always at the same place. */
+export interface FamilyPanel {
+  id: string
+  title?: string
+  beside?: boolean
+  kind: 'family'
+  /** Those who are there by now, in the order of birth. `cut`: the parent has ended, or this one. */
+  members: { id: string; name: string; parent?: string; sub?: string; cut?: boolean; tone?: Tone; tap?: Piece['tap'] }[]
+}
+export type SystemPanel = FamilyPanel | GrantsPanel | StripsPanel | FramesPanel | PlacesPanel | ThreadsPanel | SharedPanel | PicksPanel | RoundPanel | GraphPanel
 
 /** Writes a run: `const s = system('…'); s.step(title, why, [panels]); return s.done()`. */
 export const system = (title: string) => net(title, 'Operating Systems')

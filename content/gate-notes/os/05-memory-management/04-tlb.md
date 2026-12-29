@@ -467,6 +467,15 @@ Watch both designs side by side — ASID-tagged entries coexisting, versus the f
 :::viz{#tlb-asid-viz spec="os-mem-tlb-asid" mode="animate" depth="standard"}
 :::
 
+**Try it: fill the TLB.** A1 means that process A touches its page 1. The line that was not used for longest leaves.
+
+:::machine{#fig-tlb spec="os-05-tlb" depth="quick"}
+:::
+
+- **The first run:** if the TLB is emptied at each change, 4 of 12 touches are hits. With names on the lines there are 6, because A finds its old lines again.
+- **The second run** needs 4 pages in a circle. With 4 lines half of the touches hit. With 3 lines not one does.
+- **The third run** changes the process again and again: 2 hits against 5. The more often processes change, the more an ASID is worth.
+
 :::definition{#tlb-context-switch term="TLB on a context switch" depth="standard"}
 Must the TLB be **saved** at a context switch? No. It is only a copy of lines that are in the page table anyway. Throw it away, and it fills up again. With ASIDs you do not even have to do that.
 
@@ -536,6 +545,15 @@ See both branches and the weighted average built up step by step:
 
 :::viz{#emat-branches-viz spec="os-mem-emat-branches" mode="animate" depth="standard"}
 :::
+
+**Try it: pull the hit ratio.** Each line stands for a page table with so many levels.
+
+:::machine{#fig-average spec="os-05-average" depth="quick"}
+:::
+
+- **80 % hits, one level:** 130 ns on average. With four levels it is 190 ns.
+- **98 % hits:** 112 ns with one level and 118 ns with four. Real TLBs hit about that often, so deep tables hardly hurt.
+- **Below 10 % hits** the TLB makes things slower than no TLB at all: the search costs more than it saves.
 
 :::trap{#trap-hit-ratio title="Hit ratio vs fault rate: do not confuse them" depth="standard"}
 Two different questions with similar numbers:

@@ -1,0 +1,56 @@
+{
+ "kind": "system",
+ "view": "deadlock/bank",
+ "title": "Is there an order for all?",
+ "wide": true,
+ "hint": "Tap a row that says yes, and it ends next. Or write your own tables.",
+ "data": {
+  "banks": [
+   {
+    "name": "The running example",
+    "lines": [
+     "free: 4 1 3",
+     "P0: 1 0 2 / 5 2 4",
+     "P1: 2 1 0 / 4 3 2",
+     "P2: 2 2 0 / 3 4 2",
+     "P3: 1 1 1 / 4 2 3",
+     "P4: 0 1 2 / 2 4 5"
+    ]
+   },
+   {
+    "name": "P1 asks",
+    "lines": [
+     "free: 4 1 3",
+     "P0: 1 0 2 / 5 2 4",
+     "P1: 2 1 0 / 4 3 2",
+     "P2: 2 2 0 / 3 4 2",
+     "P3: 1 1 1 / 4 2 3",
+     "P4: 0 1 2 / 2 4 5",
+     "P1 asks 1 0 1"
+    ]
+   },
+   {
+    "name": "P4 asks",
+    "lines": [
+     "free: 4 1 3",
+     "P0: 1 0 2 / 5 2 4",
+     "P1: 2 1 0 / 4 3 2",
+     "P2: 2 2 0 / 3 4 2",
+     "P3: 1 1 1 / 4 2 3",
+     "P4: 0 1 2 / 2 4 5",
+     "P4 asks 1 0 2"
+    ]
+   },
+   {
+    "name": "The scan gets stuck",
+    "lines": [
+     "free: 1 1",
+     "P0: 1 1 / 2 2",
+     "P1: 1 1 / 3 2",
+     "P2: 2 2 / 6 4",
+     "P3: 2 1 / 6 3"
+    ]
+   }
+  ]
+ }
+}

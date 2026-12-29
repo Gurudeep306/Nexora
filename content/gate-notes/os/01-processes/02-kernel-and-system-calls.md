@@ -362,6 +362,16 @@ user-mode code.
 :::viz{#viz-libc spec="os-kernel-and-system-calls-libc" mode="animate" depth="standard"}
 :::
 
+**Try it: what brings the processor into the kernel?** Tap what should happen next, up to six things in a row, and count.
+
+:::machine{#fig-call spec="os-01-call" depth="quick"}
+:::
+
+- **`read()`, then the timer:** four mode changes and one process switch. P sleeps after `read()`, so the timer finds nobody else who is ready.
+- **`printf` and `x = x + 1`:** no mode change at all.
+- **`HLT`:** the program can write the instruction, but the hardware does not carry it out.
+- **Every trip has two changes:** one in, one out, whatever the reason was.
+
 :::definition{#libc-def term="The C library wrapper" depth="standard"}
 Functions like `printf`, `malloc` and `strlen` are **library** functions. They run in user mode and cross into the kernel only when they must:
 

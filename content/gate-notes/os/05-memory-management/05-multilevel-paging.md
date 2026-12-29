@@ -366,6 +366,15 @@ every inner table exists.
 :::viz{#viz-2level-tables spec="os-mem-2level-tables" mode="animate" depth="standard"}
 :::
 
+**Try it: which tables have to exist?** Tap pages to use them or to drop them. The figure keeps up to 8 pages.
+
+:::machine{#fig-levels spec="os-05-levels" depth="quick"}
+:::
+
+- **Pages 0, 1, 2, 62 and 63:** a program with its code at the bottom and its stack at the top. Two levels need 24 lines, three levels 20, and one large table 64.
+- **Only pages 0 to 7:** one inner table is enough, 16 lines in all.
+- **Pages 0, 8, 16, 24, 32, 40, 48 and 56:** each needs an inner table of its own. That makes 72 lines, more than the 64 of one large table. Levels help only when the used pages lie close together.
+
 ::::example{#ex-tables-easy level="easy" title="Two pages, one table" depth="quick"}
 A 32-bit system, 4 KB pages, 4-byte entries, two-level 10|10|12 paging. A process uses only pages 5 and
 6 (VPNs 5 and 6). How many tables does it use, and how much memory is that?
@@ -693,6 +702,15 @@ An **inverted page table** has exactly one entry per physical frame. With $p$-bi
 
 :::viz{#viz-inverted spec="os-mem-inverted-walk" mode="animate" depth="standard"}
 :::
+
+**Try it: search it.** Eight frames hold pages of the programs A, B and C. Tap the page you want to find.
+
+:::machine{#fig-reverse spec="os-05-reverse" depth="quick"}
+:::
+
+- **B5, line by line:** 5 reads. A5 has the same page number, but it belongs to another program, so the line must name both.
+- **B8, line by line:** 8 reads, the whole table. With the hash it is 1.
+- **B5 with the hash:** still 4 reads, because pages 1, 5 and 9 all fall into the same bucket. A hash is fast only while the chains are short.
 
 ::::example{#ex-inverted-easy level="easy" title="Size of an inverted table" depth="quick"}
 A machine has 16 GB of physical memory and 4 KB frames. How many entries does its inverted page table

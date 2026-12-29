@@ -179,6 +179,8 @@ export interface Cell {
   id?: string
   v: string
   tone?: Tone
+  /** The reader can tap it: it sets this control. */
+  tap?: { label: string; set: { key: string; value: string } }
 }
 export interface BitRow {
   id: string
@@ -234,7 +236,7 @@ export interface UnitPanel extends Base {
 export interface TablePanel extends Base {
   kind: 'table'
   cols: string[]
-  rows: { id: string; cells: string[]; tone?: Tone; tones?: (Tone | undefined)[] }[]
+  rows: { id: string; cells: string[]; tone?: Tone; tones?: (Tone | undefined)[]; /** The whole row is the reader's choice. */ tap?: { label: string; set: { key: string; value: string } } }[]
 }
 
 /** A stretch of numbers, `to` not included. `out`: outside the window, drawn dashed. */
@@ -349,6 +351,10 @@ export type PanelKind = Panel['kind']
 /** A lesson of the library whose steps are drawn as panels: one list for each frame. */
 export interface NetLesson extends Lesson {
   panels: Panel[][]
+  /** The reader made this step by tapping in the drawing: the figure goes on from here, it does not start again. */
+  at?: number
+  /** With `at`: it plays on from there, up to the reader's next choice. */
+  on?: boolean
 }
 export const isNet = (l: Lesson): l is NetLesson => 'panels' in l
 

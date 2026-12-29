@@ -1,0 +1,37 @@
+{
+  "kind": "system",
+  "view": "process/jobs",
+  "title": "How many jobs in memory?",
+  "wide": true,
+  "hint": "Change the number, tap a row of the table, or write your own jobs.",
+  "data": {
+    "programs": [
+      {
+        "name": "A and B",
+        "lines": [
+          "A 30,70,30",
+          "B 80,20,20"
+        ]
+      },
+      {
+        "name": "A, B and C",
+        "lines": [
+          "A 30,70,30",
+          "B 80,20,20",
+          "C 10,90,10"
+        ]
+      },
+      {
+        "name": "Four that wait a lot",
+        "lines": [
+          "A 10,40,10",
+          "B 10,40,10",
+          "C 10,40,10",
+          "D 10,40,10"
+        ]
+      }
+    ],
+    "most": 4,
+    "value": 1
+  }
+}

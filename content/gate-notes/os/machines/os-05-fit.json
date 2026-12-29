@@ -1,0 +1,15 @@
+{
+ "kind": "system",
+ "view": "address/fit",
+ "title": "Which hole?",
+ "wide": true,
+ "hint": "Tap a rule, or “You”. A 200 lets A come with 200 KB, -A ends it.",
+ "data": {
+  "total": 1000,
+  "runs": [
+   "A 200, B 260, C 320, D 220, -D, -B, E 100, F 220, G 140",
+   "A 200, B 160, C 260, D 240, -A, -C, E 80, F 180, G 160",
+   "A 180, B 320, C 100, -C, -A, D 320, E 340"
+  ]
+ }
+}

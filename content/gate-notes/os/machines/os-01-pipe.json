@@ -1,0 +1,12 @@
+{
+  "kind": "system",
+  "view": "process/pipe",
+  "title": "A pipe at work",
+  "wide": true,
+  "hint": "Change the room and both speeds, or forget to close an end.",
+  "data": {
+    "room": 3,
+    "make": 1,
+    "use": 3
+  }
+}

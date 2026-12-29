@@ -373,15 +373,21 @@ async function photograph(page, ctx, { url, source, lesson, setup, checks }) {
     await stage.scrollIntoViewIfNeeded()
     // The picture is of the stage alone: fixed or sticky page chrome (the top
     // bar, the lesson's search bar, a focused "Skip to content" link) would
-    // otherwise sit over it, and differently on every run.
+    // otherwise sit over it, and differently on every run. The top bar may be
+    // drawn again a moment later, so whatever arrives until the picture is
+    // taken is hidden as well.
     await page.evaluate(() => {
       document.activeElement?.blur?.()
       const stage = document.querySelector('section.el-stage')
-      for (const el of document.querySelectorAll('body *')) {
-        if (!(el instanceof HTMLElement) || el.contains(stage) || stage?.contains(el)) continue
-        const pos = getComputedStyle(el).position
-        if (pos === 'fixed' || pos === 'sticky') el.style.setProperty('visibility', 'hidden', 'important')
+      const hide = () => {
+        for (const el of document.querySelectorAll('body *')) {
+          if (!(el instanceof HTMLElement) || el.contains(stage) || stage?.contains(el)) continue
+          const pos = getComputedStyle(el).position
+          if ((pos === 'fixed' || pos === 'sticky') && el.style.getPropertyPriority('visibility') !== 'important') el.style.setProperty('visibility', 'hidden', 'important')
+        }
       }
+      hide()
+      new MutationObserver(hide).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style'] })
     })
     await page.waitForTimeout(300)
     const png = await stage.screenshot({ animations: 'disabled', caret: 'hide', scale: 'css' })

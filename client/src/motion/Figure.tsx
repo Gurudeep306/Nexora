@@ -52,6 +52,10 @@ export interface FigureProps {
   draw?: (stage: FigureStage) => ReactNode
   /** The reader asked for this lesson: play it as soon as it arrives, even where figures do not start by themselves. */
   autoplay?: boolean
+  /** The reader made this lesson's step by hand: show that step and wait there. */
+  from?: number
+  /** With `from`: play on from there, because more happens before the reader's next choice. */
+  playOn?: boolean
   /** Start by itself when it comes on screen (inView.ts). Off for a figure opened on a chosen step. */
   playInView?: boolean
   /** Pause on each step at 1×, in ms; long enough to read the sentence when left out. */
@@ -101,7 +105,7 @@ function Sentence({ text, named }: { text: string; named: string[] }) {
   )
 }
 
-export function Figure({ lesson, number: given, caption, start = 0, width = 'column', inputs, extraActions, keySteps, draw, autoplay = false, playInView = true, dwell, onEnd }: FigureProps) {
+export function Figure({ lesson, number: given, caption, start = 0, width = 'column', inputs, extraActions, keySteps, draw, autoplay = false, from, playOn = false, playInView = true, dwell, onEnd }: FigureProps) {
   const number = useFigureNumber(given)
   const n = lesson.frames.length
   const reduced = usePrefersReduced()
@@ -140,11 +144,12 @@ export function Figure({ lesson, number: given, caption, start = 0, width = 'col
   // A rebuilt lesson (new inputs) starts again from its first step.
   const [seen, setSeen] = useState(lesson)
   if (seen !== lesson) {
+    const byTap = from !== undefined
     setSeen(lesson)
-    setStep(autoplay || auto ? 0 : Math.min(start, n - 1))
-    setPlaying((autoplay || auto) && n > 1)
-    setSettled(true)
-    setTouched(false)
+    setStep(byTap ? Math.min(from, n - 1) : autoplay || auto ? 0 : Math.min(start, n - 1))
+    setPlaying(byTap ? playOn && from < n - 1 : (autoplay || auto) && n > 1)
+    setSettled(!byTap)
+    setTouched(byTap)
     if (autoplay || auto) setByHand(false)
   }
 

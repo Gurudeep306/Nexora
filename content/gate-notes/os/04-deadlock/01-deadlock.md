@@ -332,6 +332,15 @@ If in the end every process is marked, there is **no** deadlock, and the order i
 :::viz{#cycle-table spec="os-deadlock-conditions-cycle-vs-dl" mode="animate" depth="standard"}
 :::
 
+**Try it: build the graph yourself.** Tap a process, then the box it wants. Tap a process twice, and it ends.
+
+:::machine{#fig-ask spec="os-04-ask" depth="quick"}
+:::
+
+- **One of each:** three requests in a ring, and nobody can move. The small drawing on the side is the wait-for graph of the next section, with the boxes left out.
+- **Two of R2:** P1 and P2 form a circle, but P3 waits for nothing. When P3 ends, P1 gets its piece and the circle is open. A circle, but no deadlock.
+- **Your turn:** with one of each, try to make a circle that is not a deadlock. You will not find one.
+
 **Why it matters in GATE:** 2022's statement "in a multi-instance system, a cycle in the wait-for graph indicates deadlock" is FALSE for exactly this reason; 1994's graph has cycles but is not deadlocked. *Common mistake:* answering from the cycle alone in a multi-instance graph — always write the free counts first.
 
 :::trap{#trap-cycle title="Cycle ≠ deadlock with multiple instances" depth="standard"}
@@ -448,6 +457,15 @@ Suppose $n$ processes share $m$ identical instances of one resource type (tape d
 
 :::viz{#minres-viz spec="os-deadlock-conditions-minres" mode="animate" depth="standard"}
 :::
+
+**Try it: how many are always enough?** Change the three numbers. The figure always plays the worst case.
+
+:::machine{#fig-enough spec="os-04-enough" depth="quick"}
+:::
+
+- **3 processes, 2 each, 3 pieces:** everybody holds one and waits for another. With 4 pieces one is left over, and that one opens everything.
+- **2 processes, 3 each:** 5 pieces are always enough, and 4 would not be.
+- **Each needs only 1:** a single piece is enough for any number of processes, because nobody holds and waits.
 
 :::theorem{#minres-thm name="The n(k−1)+1 guarantee" depth="standard"}
 With $n$ processes each needing at most $k$ instances of a single resource type, the system is guaranteed deadlock-free **if and only if**
