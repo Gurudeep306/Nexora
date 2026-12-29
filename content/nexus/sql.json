@@ -458,7 +458,10 @@
         "schema-design",
         "dbms:bplus-trees"
       ],
-      "xpReward": 120
+      "xpReward": 120,
+      "lessons": [
+        "indexes"
+      ]
     },
     {
       "id": "query-plans",
@@ -479,7 +482,11 @@
         "indexes",
         "joins"
       ],
-      "xpReward": 120
+      "xpReward": 120,
+      "lessons": [
+        "reading-a-plan",
+        "rewriting-slow-queries"
+      ]
     },
     {
       "id": "interview-patterns",

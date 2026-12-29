@@ -10173,11 +10173,11 @@
     2412,
     1004
    ],
-   "lessons": 58,
+   "lessons": 61,
    "pyqs": 56,
-   "written": 14,
+   "written": 15,
    "size": {
-    "w": 3814,
+    "w": 4088,
     "h": 130
    },
    "links": [
@@ -10223,6 +10223,10 @@
     ],
     [
      "11-programs-in-the-database",
+     "12-fast-queries"
+    ],
+    [
+     "12-fast-queries",
      "13-interview-patterns"
     ],
     [
@@ -10793,6 +10797,44 @@
      ]
     },
     {
+     "id": "12-fast-queries",
+     "title": "Fast queries",
+     "written": true,
+     "lessons": [
+      {
+       "id": "reading-a-plan",
+       "title": "Reading a plan with EXPLAIN",
+       "href": "/courses/sql/reading-a-plan",
+       "minutes": 55,
+       "pyq": [
+        "db/sql"
+       ]
+      },
+      {
+       "id": "indexes",
+       "title": "Indexes that help, and indexes that do not",
+       "href": "/courses/sql/indexes",
+       "minutes": 60,
+       "pyq": [
+        "db/sql"
+       ]
+      },
+      {
+       "id": "rewriting-slow-queries",
+       "title": "Making slow queries fast",
+       "href": "/courses/sql/rewriting-slow-queries",
+       "minutes": 60,
+       "pyq": [
+        "db/sql"
+       ]
+      }
+     ],
+     "at": [
+      3140,
+      65
+     ]
+    },
+    {
      "id": "13-interview-patterns",
      "title": "Interview patterns",
      "written": true,
@@ -10853,7 +10895,7 @@
       }
      ],
      "at": [
-      3140,
+      3414,
       65
      ]
     },
@@ -10891,7 +10933,7 @@
       }
      ],
      "at": [
-      3414,
+      3688,
       65
      ]
     },
@@ -10923,7 +10965,7 @@
       }
      ],
      "at": [
-      3688,
+      3962,
       65
      ]
     }

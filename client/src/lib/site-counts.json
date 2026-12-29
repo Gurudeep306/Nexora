@@ -39,8 +39,8 @@
       "sql",
       "engineering"
     ],
-    "chapters": 120,
-    "lessons": 529,
+    "chapters": 121,
+    "lessons": 532,
     "scope": "written lessons on the Courses map (src/routes/courses.js serves the same)"
   },
   "judge": {

@@ -73,7 +73,7 @@ _None._
 
 _None._
 
-## Lessons with no PYQs (38)
+## Lessons with no PYQs (41)
 
 - tables-and-keys
 - how-a-query-runs
@@ -101,6 +101,9 @@ _None._
 - functions-and-procedures
 - triggers
 - users-and-injection
+- reading-a-plan
+- indexes
+- rewriting-slow-queries
 - how-to-attack
 - nth-and-top-n
 - duplicates-and-latest
