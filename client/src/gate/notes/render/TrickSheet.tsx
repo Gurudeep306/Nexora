@@ -6,13 +6,13 @@
 import { useState } from 'react'
 import { ChevronDown } from '@/components/icon/lucide'
 import { Link } from 'react-router-dom'
-import { NOTES_ROUTES } from '../api'
+import { lessonHref } from '../api'
 import type { DirectiveNode, TrickEntry } from '../types'
 import { Nodes, useNotesContext } from './NotesContent'
 import { MarkButtons, Sheet, type Mark } from './Sheet'
 
 const find = (t: TrickEntry, q: string) => q.toLowerCase().split(/\s+/).every((w) => `${t.name} ${t.title}`.toLowerCase().includes(w))
-const keyOf = (t: TrickEntry) => `${t.lesson}#${t.id}`
+const keyOf = (t: TrickEntry) => `${t.subject ? `${t.subject}/` : ''}${t.lesson}#${t.id}`
 const NONE: never[] = []
 
 export function TrickSheet({ node }: { node: DirectiveNode }) {
@@ -39,7 +39,7 @@ function Row({ t, subject, mark, onMark }: { t: TrickEntry; subject: string; mar
         <div className="fs-trick is-trick">
           <Nodes nodes={t.c} />
           <div className="fs-actions">
-            <Link className="fs-link" to={`${NOTES_ROUTES.lesson(subject, t.lesson)}#${t.id}`}>
+            <Link className="fs-link" to={`${lessonHref(subject, { id: t.lesson, subject: t.subject })}#${t.id}`}>
               {t.title}
             </Link>
             <MarkButtons mark={mark} onMark={onMark} />

@@ -253,7 +253,7 @@ _None._
 
 _None._
 
-## Lessons with no PYQs (21)
+## Lessons with no PYQs (23)
 
 - extended-er
 - why-redundancy-hurts
@@ -261,7 +261,9 @@ _None._
 - view-serializability
 - write-ahead-log
 - distributed
+- formula-sheet
 - nosql
+- trick-sheet
 - lsm-and-columns
 - timed-tests
 - warehouses

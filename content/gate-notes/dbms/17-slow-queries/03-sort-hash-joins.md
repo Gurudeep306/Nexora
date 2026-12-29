@@ -8,6 +8,7 @@ prerequisites: [nested-loop-joins, external-sorting]
 pyq_topics: []
 est_minutes: 35
 difficulty: core
+scope: beyond
 status: published
 needs_review: false
 sources:

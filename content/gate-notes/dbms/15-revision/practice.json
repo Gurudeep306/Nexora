@@ -1,5 +1,358 @@
 [
   {
+    "id": "nx-dbms-15-01-q11",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "You have forgotten the average time in ms that a disk waits for the right sector to come round. Test the four versions with a disk that turns **once in a second** (60 rpm). Which one is right?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$60{,}000/\\text{rpm}$"
+      },
+      {
+        "l": "B",
+        "t": "$30{,}000/\\text{rpm}$"
+      },
+      {
+        "l": "C",
+        "t": "$\\text{rpm}/60$"
+      },
+      {
+        "l": "D",
+        "t": "$60/\\text{rpm}$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "One turn takes 1000 ms. On average the sector is half a turn away: 500 ms.",
+      "A: $60{,}000/60 = 1000$. B: $30{,}000/60 = 500$. C: $60/60 = 1$. D: $60/60 = 1$.",
+      "Only B gives 500."
+    ],
+    "concept": "A slow, round case shows at once which version is right.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "This is a whole turn, not half of one."
+      }
+    ],
+    "blocks": [],
+    "revise": "disks-and-pages",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-01-q12",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A table has 6 attributes and exactly one candidate key, which has 2 attributes. How many superkeys has it?",
+    "answer": 16,
+    "solution": [
+      "The 2 attributes of the key must be in every superkey.",
+      "Each of the other 4 may be in or out: $2^4 = 16$."
+    ],
+    "concept": "Superkeys with one key: $2^{n-k}$.",
+    "common_wrong": [
+      {
+        "answer": 60,
+        "why": "$2^6 - 2^2$ counts something else: it agrees only in small cases."
+      },
+      {
+        "answer": 4,
+        "why": "This is the number of free attributes, not of their choices."
+      }
+    ],
+    "blocks": [],
+    "revise": "counting-superkeys",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-01-q13",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A block has 1024 bytes, a key 12, a block pointer 8 and a record pointer 10 bytes. How many pairs of key and record pointer fit into one leaf of a B⁺ tree, which also holds a link to the next leaf?",
+    "answer": 46,
+    "solution": [
+      "A leaf holds one link: 8 bytes. $1024 - 8 = 1016$ bytes are left.",
+      "One pair has $12 + 10 = 22$ bytes.",
+      "$\\lfloor 1016/22 \\rfloor = \\lfloor 46.18 \\rfloor = 46$"
+    ],
+    "concept": "Leaf of a B⁺ tree: $\\lfloor (B - P)/(K + R) \\rfloor$.",
+    "common_wrong": [
+      {
+        "answer": 51,
+        "why": "$\\lfloor (1024 + 12)/(8 + 12) \\rfloor$ is the order of an **inner** node."
+      },
+      {
+        "answer": 47,
+        "why": "The number of pairs is rounded down."
+      }
+    ],
+    "blocks": [],
+    "revise": "bplus-trees",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-01-q14",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "A table has $n = 3$ attributes and one candidate key with $k = 1$ attribute. Which of these expressions give the right number of superkeys **in this case**?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$2^{n-k}$"
+      },
+      {
+        "l": "B",
+        "t": "$2^n - 2^k$"
+      },
+      {
+        "l": "C",
+        "t": "$2^n - 2^{n-k}$"
+      },
+      {
+        "l": "D",
+        "t": "$2^{k+1}$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "The key is in, the other two are free: 4 superkeys.",
+      "A: $2^{2} = 4$. B: $8 - 2 = 6$. C: $8 - 4 = 4$. D: $2^{2} = 4$.",
+      "So this one case strikes out only B. Take $k = 2$: there are 2 superkeys. A gives 2, C gives 6 and D gives 8. Now only A is left."
+    ],
+    "concept": "One case may let wrong versions pass. Take a second one.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "Only A is right in general, but the question asks about this case."
+      }
+    ],
+    "blocks": [],
+    "revise": "counting-superkeys",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-01-q15",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$r$ has 100 blocks and $s$ has 400. Memory has 12 frames: one is for reading $s$, one for the output, and the rest hold blocks of $r$. How many blocks does a block nested loop join read with $r$ outside?",
+    "answer": 4100,
+    "solution": [
+      "10 frames are left for $r$, so $r$ comes in $\\lceil 100/10 \\rceil = 10$ parts.",
+      "For each part, all of $s$ is read: $10 \\times 400 = 4000$.",
+      "$r$ itself is read once: $100 + 4000 = 4100$."
+    ],
+    "concept": "Block nested loop: $b_r + \\lceil b_r/(M-2) \\rceil \\cdot b_s$.",
+    "common_wrong": [
+      {
+        "answer": 3700,
+        "why": "All 12 frames cannot hold blocks of $r$: $\\lceil 100/12 \\rceil = 9$ parts would need them."
+      },
+      {
+        "answer": 4000,
+        "why": "The blocks of $r$ are read as well."
+      }
+    ],
+    "blocks": [],
+    "revise": "nested-loop-joins",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-02-q11",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$R(A, B, C, D)$ has the dependencies $AB \\to CD$ and $D \\to B$. Every attribute has one value in a cell. What is the highest normal form of $R$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "1NF"
+      },
+      {
+        "l": "B",
+        "t": "2NF"
+      },
+      {
+        "l": "C",
+        "t": "3NF"
+      },
+      {
+        "l": "D",
+        "t": "BCNF"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "$A$ is on no right side, so it is in every key. $AB$ is a key, and since $D$ gives $B$, $AD$ is one too.",
+      "$D \\to B$: $D$ is no superkey, so $R$ is **not in BCNF**.",
+      "$B$ is in the key $AB$, so it is prime, and 3NF allows the dependency.",
+      "The trick “one key: 3NF and BCNF are the same” does not hold here: there are two keys."
+    ],
+    "concept": "Count the keys before you use the one-key trick.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "$D$ alone does not give $A$ or $C$."
+      },
+      {
+        "answer": "B",
+        "why": "$D \\to B$ breaks 3NF only when $B$ is non-prime."
+      }
+    ],
+    "blocks": [],
+    "revise": "third-form",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-02-q12",
+    "type": "NAT",
+    "marks": 1,
+    "text": "$R(A, B)$ has 80 rows, and $S(\\underline{B}, C)$ has 30. In 12 rows of $R$ the value of $B$ does not occur in $S$. How many rows has the **left outer** join of $R$ with $S$ on $B$?",
+    "answer": 80,
+    "solution": [
+      "$B$ is the key of $S$, so a row of $R$ finds at most one partner. 68 rows find one.",
+      "The left outer join keeps the other 12 too, with NULL for $C$.",
+      "$68 + 12 = 80$"
+    ],
+    "concept": "The word “outer” brings back the rows that the join has lost.",
+    "common_wrong": [
+      {
+        "answer": 68,
+        "why": "This is the inner join."
+      },
+      {
+        "answer": 110,
+        "why": "The rows of $S$ are glued to rows of $R$, not added below them."
+      }
+    ],
+    "blocks": [],
+    "revise": "outer-joins",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-02-q13",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "What is true of the schedule $r_1(X)\\ r_2(X)\\ w_1(X)\\ w_2(X)$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Conflict serializable and view serializable"
+      },
+      {
+        "l": "B",
+        "t": "View serializable, but not conflict serializable"
+      },
+      {
+        "l": "C",
+        "t": "Conflict serializable, but not view serializable"
+      },
+      {
+        "l": "D",
+        "t": "Neither of the two"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "$r_1(X)$ before $w_2(X)$: $T_1 \\to T_2$. $r_2(X)$ before $w_1(X)$: $T_2 \\to T_1$. That is a circle, so it is not conflict serializable.",
+      "A circle settles the view question only when nobody writes blindly. Here each transaction reads $X$ before it writes it: no blind write.",
+      "So it is not view serializable either. Check: both read the first value of $X$. In a serial order the second one reads what the first has written."
+    ],
+    "concept": "Without a blind write, view and conflict give the same answer.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "For that, a blind write is needed."
+      }
+    ],
+    "blocks": [],
+    "revise": "view-serializability",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-02-q14",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "A table has a hash index on the column `amount`, and no other index. For which conditions can this index find the rows?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`amount = 540`"
+      },
+      {
+        "l": "B",
+        "t": "`amount BETWEEN 540 AND 1180`"
+      },
+      {
+        "l": "C",
+        "t": "`amount IN (540, 1180)`"
+      },
+      {
+        "l": "D",
+        "t": "`ORDER BY amount`"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A hash sends one exact value to one bucket.",
+      "`amount = 540` is one value, and `amount IN (540, 1180)` is two of them: two looks.",
+      "A range, or an order by size, needs neighbours, and a hash throws neighbours into different buckets."
+    ],
+    "concept": "A hash index can only do “equals”.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "A list of values is several “equals”."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "The hash of 541 says nothing about where 540 is."
+      }
+    ],
+    "blocks": [],
+    "revise": "hash-indexes",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-02-q15",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A file has 60,000 records, 20 in a block, and is sorted by `roll`. An index on `city` is built, and an index block holds 150 entries. More levels are added until the top one is a single block. How many blocks has the index in all?",
+    "answer": 404,
+    "solution": [
+      "The file is **not** sorted by `city`, so every record needs an entry: 60,000 entries.",
+      "First level: $60{,}000/150 = 400$ blocks. Second: $\\lceil 400/150 \\rceil = 3$. Third: 1.",
+      "$400 + 3 + 1 = 404$"
+    ],
+    "concept": "One entry for each block works only for the column that the file is sorted by.",
+    "common_wrong": [
+      {
+        "answer": 21,
+        "why": "This takes one entry for each block: $3000/150 = 20$, then 1. It needs a file sorted by `city`."
+      },
+      {
+        "answer": 400,
+        "why": "The two upper levels are missing."
+      }
+    ],
+    "blocks": [],
+    "revise": "index-sizes",
+    "source": "nexora"
+  },
+  {
     "id": "nx-dbms-15-03-q11",
     "type": "MCQ",
     "marks": 1,

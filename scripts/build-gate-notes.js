@@ -97,9 +97,9 @@ const BLOCKS = {
   // A timed test of our own questions (client/src/gate/notes/render/TimedTest.tsx): holds :::practice rows only.
   mock: { attrs: { title: "text", minutes: "ref" }, required: ["title", "minutes"] },
   // Every formula of the course, from docs/gate/<subject>/formulas (client/src/gate/notes/render/FormulaSheet.tsx).
-  formulas: { attrs: {}, leaf: true },
+  formulas: { attrs: { only: ["gate"] }, leaf: true },
   // Every :::trick of the course, collected from its lessons (client/src/gate/notes/render/TrickSheet.tsx).
-  tricks: { attrs: {}, leaf: true },
+  tricks: { attrs: { only: ["gate"] }, leaf: true },
   // Regular or not (client/src/motion/regular): strings, meters, bins and the pumping game.
   pattern: { attrs: { spec: "ref" }, required: ["spec"], leaf: true },
   // Regular expression and linear grammar figures (client/src/motion/regex).
@@ -862,8 +862,11 @@ function loadBank(file) {
   };
 }
 
+/** `only="gate"` leaves the lessons of the extra part out of a sheet. */
+const onSheet = (node) => (l) => node.attrs.only !== "gate" || l.fm.scope !== "beyond";
+
 /** The formulas of a subject by chapter, each with the figure that makes it and the example that uses it. */
-function formulaSheet(dir, s, katex, say) {
+function formulaSheet(dir, s, katex, say, on) {
   const out = [];
   for (const ch of s.chapters) {
     const file = path.join(dir, `${ch.id.slice(0, 2)}.json`);
@@ -875,6 +878,7 @@ function formulaSheet(dir, s, katex, say) {
         say(`"${f.id}" belongs to ${f.lesson}, which is not a lesson of ${s.id}`);
         continue;
       }
+      if (!on(lesson)) continue;
       const figure = lesson.c.machines.find((m) => m.id === f.derive)?.spec;
       if (!figure) say(`"${f.id}": ${f.lesson} has no figure "${f.derive}"`);
       if (!lesson.c.ids.has(f.example)) say(`"${f.id}": ${f.lesson} has no example "${f.example}"`);
@@ -890,13 +894,14 @@ function formulaSheet(dir, s, katex, say) {
   return out;
 }
 
-/** The tricks of a subject by chapter, as its lessons say them. */
-function trickSheet(s) {
+/** The tricks of a subject by chapter, as its lessons say them; `lessons`: "subject/lesson" → lesson, for a chapter that is shared. */
+function trickSheet(s, on, lessons) {
   return s.chapters
     .map((ch) => ({
       n: ch.n,
       title: ch.title,
-      items: s.lessons.filter((l) => l.chapterId === ch.id).flatMap((l) => l.c.trickNodes.map((t) => ({ id: t.id, name: t.attrs.title, lesson: l.fm.id, title: l.fm.title, c: t.c }))),
+      items: [...s.lessons.filter((l) => l.chapterId === ch.id && on(l)).map((l) => [l]), ...(ch.shared ?? []).map((x) => [lessons.get(x.ref), x.ref.split("/")[0]])]
+        .flatMap(([l, subject]) => l.c.trickNodes.map((t) => ({ id: t.id, name: t.attrs.title, lesson: l.fm.id, ...(subject ? { subject } : {}), title: l.fm.title, c: t.c }))),
     }))
     .filter((ch) => ch.items.length);
 }
@@ -1014,10 +1019,10 @@ async function build(opts = {}) {
       }
       for (const v of c.sheets) {
         if (v.node.name === "tricks") {
-          v.node.tricks = trickSheet(s);
+          v.node.tricks = trickSheet(s, onSheet(v.node), lessonIndex);
           continue;
         }
-        v.node.sheet = formulaSheet(o.formulas(s.id), s, tools.katex, (msg) => missing(file, v.line, `:::formulas: ${msg}`));
+        v.node.sheet = formulaSheet(o.formulas(s.id), s, tools.katex, (msg) => missing(file, v.line, `:::formulas: ${msg}`), onSheet(v.node));
         // Their figures play inside the sheet, so they belong to this lesson too.
         for (const ch of v.node.sheet) for (const f of ch.items) if (f.figure) c.machines.push({ spec: f.figure, line: v.line });
       }

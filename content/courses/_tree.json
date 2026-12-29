@@ -3098,7 +3098,7 @@
     1756,
     344
    ],
-   "lessons": 101,
+   "lessons": 103,
    "pyqs": 273,
    "written": 19,
    "size": {
@@ -4212,6 +4212,18 @@
      "title": "Revision",
      "written": true,
      "lessons": [
+      {
+       "id": "formula-sheet",
+       "title": "Every formula, and where it comes from",
+       "href": "/courses/dbms/formula-sheet",
+       "minutes": 50
+      },
+      {
+       "id": "trick-sheet",
+       "title": "Every trick, and when it fails",
+       "href": "/courses/dbms/trick-sheet",
+       "minutes": 45
+      },
       {
        "id": "timed-tests",
        "title": "Timed tests with new questions",
