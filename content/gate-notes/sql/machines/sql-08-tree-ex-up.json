@@ -1,0 +1,26 @@
+{
+  "kind": "sql",
+  "view": "windows/tree",
+  "title": "From Dev up to the top",
+  "hint": "The same table, walked the other way.",
+  "data": {
+    "db": "company",
+    "sql": "WITH RECURSIVE t AS (\n  SELECT name, manager_id\n  FROM emp WHERE name = 'Dev'\n  UNION ALL\n  SELECT m.name, m.manager_id\n  FROM t JOIN emp m\n    ON m.emp_id = t.manager_id\n)\nSELECT name FROM t",
+    "asks": {
+      "edges": "SELECT m.name, e.name FROM emp e JOIN emp m ON m.emp_id = e.manager_id WHERE m.emp_id < 4 AND e.emp_id < 8 ORDER BY m.emp_id, e.emp_id"
+    },
+    "node": "name",
+    "cols": [
+      "name"
+    ],
+    "parts": [
+      "SELECT name, manager_id\n  FROM emp WHERE name = 'Dev'",
+      "SELECT m.name, m.manager_id\n  FROM t JOIN emp m\n    ON m.emp_id = t.manager_id"
+    ],
+    "say": {
+      "1": "Dev carries the number of a manager. Who has this number? Bala.",
+      "2": "And Bala’s manager is Anita.",
+      "stop": "Anita has no manager: NULL. NULL = emp_id is never true, so the walk ends by itself."
+    }
+  }
+}

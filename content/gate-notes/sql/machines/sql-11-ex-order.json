@@ -1,0 +1,28 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "Two triggers on one row",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE monday (id integer PRIMARY KEY, price integer);\nCREATE TABLE friday (id integer PRIMARY KEY, price integer);\nCREATE FUNCTION half() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN NEW.price := NEW.price / 2; RETURN NEW; END $$;\nCREATE FUNCTION minus_50() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN NEW.price := NEW.price - 50; RETURN NEW; END $$;\nCREATE TRIGGER a_half BEFORE INSERT ON monday FOR EACH ROW EXECUTE FUNCTION half();\nCREATE TRIGGER b_minus BEFORE INSERT ON monday FOR EACH ROW EXECUTE FUNCTION minus_50();\nCREATE TRIGGER z_half BEFORE INSERT ON friday FOR EACH ROW EXECUTE FUNCTION half();\nCREATE TRIGGER b_minus BEFORE INSERT ON friday FOR EACH ROW EXECUTE FUNCTION minus_50();",
+  "script": [
+   "INSERT INTO monday VALUES (1, 200)",
+   "INSERT INTO friday VALUES (1, 200)"
+  ],
+  "watch": {
+   "monday": "TABLE monday",
+   "friday": "TABLE friday"
+  },
+  "start": "One trigger halves the price, one takes 50 off. On monday they are called a_half and b_minus, on friday z_half and b_minus.",
+  "say": [
+   [
+    "a_half, then b_minus",
+    "Half of 200 is 100, less 50 is 50. The second trigger gets the NEW of the first."
+   ],
+   [
+    "b_minus, then z_half",
+    "200 less 50 is 150, half of it is 75. PostgreSQL goes by the alphabet, not by the day they were made."
+   ]
+  ]
+ }
+}

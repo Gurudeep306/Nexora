@@ -1,0 +1,627 @@
+[
+ {
+  "id": "nx-sql-15-01-s01",
+  "title": "Count first, join later",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Joins that multiply"
+  ],
+  "ask": "For each train that has a booking: `train_no`, the number of its bookings (`bookings`) and the number of its classes in `fare` (`classes`).",
+  "hints": [
+   "Join `booking` and `fare` directly, and train 29417 has 4 rows for 2 bookings.",
+   "Count one of them in a subquery, or use `count(DISTINCT …)` for both."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT b.train_no,\n       count(DISTINCT b.pnr) AS bookings,\n       count(DISTINCT f.class) AS classes\nFROM booking b\nJOIN fare f ON f.train_no = b.train_no\nGROUP BY b.train_no;"
+   },
+   {
+    "name": "A subquery",
+    "sql": "SELECT train_no, count(*) AS bookings,\n       (SELECT count(*) FROM fare f\n        WHERE f.train_no = b.train_no) AS classes\nFROM booking b\nGROUP BY train_no;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT b.train_no, count(*) AS bookings, count(*) AS classes FROM booking b JOIN fare f ON f.train_no = b.train_no GROUP BY b.train_no",
+    "why": "Each booking meets each class of its train. `count(*)` counts these pairs."
+   },
+   {
+    "sql": "SELECT b.train_no, count(b.pnr) AS bookings, count(DISTINCT f.class) AS classes FROM booking b JOIN fare f ON f.train_no = b.train_no GROUP BY b.train_no",
+    "why": "29417 shows 4 bookings and has 2. Its bookings were counted once for each class."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a train with three classes",
+    "sql": "INSERT INTO fare VALUES (29205, '2A', 1700), (29205, 'SL', 450);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-15-01-s02",
+  "title": "From words to NOT EXISTS",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Correlated"
+  ],
+  "ask": "Passengers who are **not** the only one from their city, and have a smaller `pid` than all others from there. Show `pid` and `city`.",
+  "hints": [
+   "Two parts: there is another one, and there is none with a smaller `pid`.",
+   "Grouping by city is a shorter way."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT min(pid) AS pid, city\nFROM passenger\nGROUP BY city\nHAVING count(*) > 1;"
+   },
+   {
+    "name": "EXISTS",
+    "sql": "SELECT p.pid, p.city\nFROM passenger p\nWHERE EXISTS (\n  SELECT * FROM passenger q\n  WHERE q.city = p.city AND q.pid > p.pid)\nAND NOT EXISTS (\n  SELECT * FROM passenger q\n  WHERE q.city = p.city AND q.pid < p.pid);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT min(pid) AS pid, city FROM passenger GROUP BY city",
+    "why": "Zoya is the only one from Ahmedabad. Add `HAVING count(*) > 1`."
+   },
+   {
+    "sql": "SELECT p.pid, p.city FROM passenger p WHERE EXISTS (SELECT * FROM passenger q WHERE q.city = p.city AND q.pid > p.pid)",
+    "why": "Everybody but the last one of each city passes. Nobody with a smaller `pid` may be there."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two more from Ahmedabad",
+    "sql": "INSERT INTO passenger VALUES (9, 'Kabir Das', NULL, 'Ahmedabad'), (10, 'Tara Bose', NULL, 'Bhopal');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-15-01-s03",
+  "title": "The second highest fare",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Ties"
+  ],
+  "ask": "The second highest **different** `amount` in `fare`. If there is none, one row with `NULL`. Name the column `second`.",
+  "hints": [
+   "What is the largest amount that is smaller than the largest?",
+   "`max` over nothing gives `NULL` by itself."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT max(amount) AS second\nFROM fare\nWHERE amount < (SELECT max(amount) FROM fare);"
+   },
+   {
+    "name": "OFFSET",
+    "sql": "SELECT (SELECT DISTINCT amount FROM fare\n        ORDER BY amount DESC\n        LIMIT 1 OFFSET 1) AS second;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT amount AS second FROM fare ORDER BY amount DESC LIMIT 1 OFFSET 1",
+    "why": "If two trains share the highest fare, this shows the highest one again. And if there is only one row, it gives no row at all."
+   },
+   {
+    "sql": "SELECT DISTINCT amount AS second FROM fare ORDER BY amount DESC LIMIT 1 OFFSET 1",
+    "why": "With one single amount there is no second row. The question wants a row with `NULL`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two trains share the highest fare",
+    "sql": "UPDATE fare SET amount = 2150 WHERE train_no = 29101;"
+   },
+   {
+    "name": "all fares are equal",
+    "sql": "UPDATE fare SET amount = 500;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-15-01-s04",
+  "title": "No booking on that train",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "NOT",
+   "NULL"
+  ],
+  "ask": "Trains that are not the way back (`return_no`) of any train, and have at least one booking. Show `train_no` and `name`.",
+  "hints": [
+   "`return_no` holds `NULL`s. Which form of “not” is safe?",
+   "`NOT EXISTS` for the first part, `EXISTS` for the second."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT t.train_no, t.name\nFROM train t\nWHERE NOT EXISTS (\n  SELECT * FROM train x WHERE x.return_no = t.train_no)\nAND EXISTS (\n  SELECT * FROM booking b WHERE b.train_no = t.train_no);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT train_no, name FROM train WHERE train_no NOT IN (SELECT return_no FROM train) AND train_no IN (SELECT train_no FROM booking)",
+    "why": "`return_no` holds `NULL`, so `NOT IN` is never true. Use `NOT EXISTS`, or leave the `NULL`s out."
+   },
+   {
+    "sql": "SELECT t.train_no, t.name FROM train t JOIN booking b ON b.train_no = t.train_no WHERE NOT EXISTS (SELECT * FROM train x WHERE x.return_no = t.train_no)",
+    "why": "A train with two bookings comes twice. Ask with `EXISTS`."
+   },
+   {
+    "sql": "SELECT train_no, name FROM train WHERE return_no IS NULL",
+    "why": "This asks whether the train **has** a way back. The question is whether it **is** one. Look at a train that has a return which does not point back."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a return that goes only one way",
+    "sql": "UPDATE train SET return_no = 29311 WHERE train_no = 29417;"
+   },
+   {
+    "name": "a train without a booking",
+    "sql": "INSERT INTO train VALUES (29500, 'New Train', 'BPL', 'JP', '08:00', NULL);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-15-02-s01",
+  "title": "The lowest pay, with ties",
+  "level": "easy",
+  "db": "company",
+  "tags": [
+   "Ties"
+  ],
+  "ask": "Everybody with the lowest `salary`. Show `name` and `salary`.",
+  "hints": [
+   "What if two people share the lowest pay?",
+   "Compare with the minimum."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT name, salary\nFROM emp\nWHERE salary = (SELECT min(salary) FROM emp);"
+   },
+   {
+    "name": "WITH TIES",
+    "sql": "SELECT name, salary\nFROM emp\nORDER BY salary\nFETCH FIRST 1 ROW WITH TIES;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT name, salary FROM emp ORDER BY salary LIMIT 1",
+    "why": "Right today. As soon as two people share the lowest pay, one of them is missing."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two share the lowest pay",
+    "sql": "UPDATE emp SET salary = 60000 WHERE emp_id = 10;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-15-02-s02",
+  "title": "Projects, also the empty ones",
+  "level": "easy",
+  "db": "company",
+  "tags": [
+   "Outer joins"
+  ],
+  "ask": "Every project with the number of people who work on it: `name`, `people`. A project without people shows 0.",
+  "hints": [
+   "Which side must not lose a row?",
+   "What does `count` count in a row full of `NULL`s?"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT p.name, count(w.emp_id) AS people\nFROM project p\nLEFT JOIN works_on w ON w.project_id = p.project_id\nGROUP BY p.project_id, p.name;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT p.name, count(*) AS people FROM project p LEFT JOIN works_on w ON w.project_id = p.project_id GROUP BY p.project_id, p.name",
+    "why": "An empty project shows 1: `count(*)` counts the row of `NULL`s. Count `w.emp_id`."
+   },
+   {
+    "sql": "SELECT p.name, count(*) AS people FROM project p JOIN works_on w ON w.project_id = p.project_id GROUP BY p.project_id, p.name",
+    "why": "Projects without people are missing. Use `LEFT JOIN`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a new project without people",
+    "sql": "INSERT INTO project VALUES (900, 'Rocket', 30);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-15-02-s03",
+  "title": "No mark counts as zero",
+  "level": "medium",
+  "db": "college",
+  "tags": [
+   "NULL"
+  ],
+  "ask": "The average of `marks` for each course with at least one student, where a missing mark counts as **0**. Show `course_id` and `average`, rounded to 1 place.",
+  "hints": [
+   "`avg` leaves `NULL` out. Is that wanted here?",
+   "Put a 0 in the place of `NULL` first."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT course_id,\n       round(avg(coalesce(marks, 0)), 1) AS average\nFROM enrolled\nGROUP BY course_id;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT course_id, round(avg(marks), 1) AS average FROM enrolled GROUP BY course_id",
+    "why": "`avg` divides only by the marks that exist. A missing one should count as 0."
+   },
+   {
+    "sql": "SELECT course_id, round(sum(marks) / count(*), 1) AS average FROM enrolled GROUP BY course_id",
+    "why": "Two whole numbers are divided, so everything behind the point is cut off."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one more missing mark",
+    "sql": "UPDATE enrolled SET marks = NULL WHERE roll = 1;\nINSERT INTO enrolled SELECT 8, course_id, 71 FROM course WHERE course_id NOT IN (SELECT course_id FROM enrolled WHERE roll = 8);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-15-02-s04",
+  "title": "Each pair once",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "Self joins"
+  ],
+  "ask": "Pairs of employees with the same `salary`, each pair once. Show the two `emp_id`s as `a` and `b`, the smaller one as `a`.",
+  "hints": [
+   "Join `emp` with itself on the salary.",
+   "Which condition lets each pair through once, and nobody with themselves?"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT x.emp_id AS a, y.emp_id AS b\nFROM emp x\nJOIN emp y ON y.salary = x.salary\n         AND x.emp_id < y.emp_id;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT x.emp_id AS a, y.emp_id AS b FROM emp x JOIN emp y ON y.salary = x.salary AND x.emp_id <> y.emp_id",
+    "why": "Each pair comes twice: (4, 5) and (5, 4). Use `<`."
+   },
+   {
+    "sql": "SELECT x.emp_id AS a, y.emp_id AS b FROM emp x JOIN emp y ON y.salary = x.salary AND x.name < y.name",
+    "why": "Names are no key. Two people called Dev with the same pay are lost, and `a` need not be the smaller id."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two called Dev",
+    "sql": "INSERT INTO emp VALUES (11, 'Dev', 30, 8, 120000, '2024-05-01');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-15-03-s01",
+  "title": "Paid more than the manager",
+  "level": "easy",
+  "db": "company",
+  "tags": [
+   "Self joins"
+  ],
+  "revise": "self-joins",
+  "ask": "Employees who earn more than their own manager. Show `name`, `salary` and the manager's name as `manager`.",
+  "hints": [
+   "You need `emp` twice: once as the person, once as the manager.",
+   "`m.emp_id = e.manager_id`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT e.name, e.salary, m.name AS manager\nFROM emp e\nJOIN emp m ON m.emp_id = e.manager_id\nWHERE e.salary > m.salary;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT e.name, e.salary, m.name AS manager FROM emp e JOIN emp m ON m.manager_id = e.emp_id WHERE e.salary > m.salary",
+    "why": "The join goes the wrong way: here `m` is somebody who reports to `e`."
+   },
+   {
+    "sql": "SELECT e.name, e.salary, m.name AS manager FROM emp e JOIN emp m ON m.emp_id = e.manager_id WHERE e.salary >= m.salary",
+    "why": "Equal pay is not **more**."
+   }
+  ],
+  "cases": [
+   {
+    "name": "somebody earns the same as the manager",
+    "sql": "UPDATE emp SET salary = 180000 WHERE emp_id = 4;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-15-03-s02",
+  "title": "People and pay of every department",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "Outer joins"
+  ],
+  "revise": "outer-joins",
+  "ask": "For **every** department: `name`, the number of people (`people`) and the sum of the salaries (`total`). A department without people shows 0 and 0.",
+  "hints": [
+   "Start from `dept` and keep all of it.",
+   "`sum` over nothing is `NULL`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT d.name, count(e.emp_id) AS people,\n       coalesce(sum(e.salary), 0) AS total\nFROM dept d\nLEFT JOIN emp e ON e.dept_id = d.dept_id\nGROUP BY d.dept_id, d.name;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT d.name, count(*) AS people, coalesce(sum(e.salary), 0) AS total FROM dept d LEFT JOIN emp e ON e.dept_id = d.dept_id GROUP BY d.dept_id, d.name",
+    "why": "An empty department shows 1 person. `count(*)` counts the row of `NULL`s."
+   },
+   {
+    "sql": "SELECT d.name, count(e.emp_id) AS people, sum(e.salary) AS total FROM dept d LEFT JOIN emp e ON e.dept_id = d.dept_id GROUP BY d.dept_id, d.name",
+    "why": "The total of an empty department is `NULL`. Put a 0 there with `coalesce`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a new department",
+    "sql": "INSERT INTO dept VALUES (90, 'Research', 'Pune');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-15-03-s03",
+  "title": "Here in January, not in February",
+  "level": "medium",
+  "db": "shop",
+  "tags": [
+   "Set operators"
+  ],
+  "revise": "correlated-and-exists",
+  "ask": "Customers with an order in January 2026 and **none** in February 2026. Show `customer_id` and `name`.",
+  "hints": [
+   "Two questions: is there one in January, is there none in February?",
+   "A month is a half-open range: `>= '2026-01-01' AND < '2026-02-01'`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT c.customer_id, c.name\nFROM customer c\nWHERE EXISTS (\n  SELECT * FROM orders o\n  WHERE o.customer_id = c.customer_id\n    AND o.ordered >= '2026-01-01' AND o.ordered < '2026-02-01')\nAND NOT EXISTS (\n  SELECT * FROM orders o\n  WHERE o.customer_id = c.customer_id\n    AND o.ordered >= '2026-02-01' AND o.ordered < '2026-03-01');"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT DISTINCT c.customer_id, c.name FROM customer c JOIN orders o ON o.customer_id = c.customer_id WHERE o.ordered >= '2026-01-01' AND o.ordered < '2026-02-01' AND NOT (o.ordered >= '2026-02-01' AND o.ordered < '2026-03-01')",
+    "why": "Both tests look at the **same** order. An order in January is never in February, so the second test does nothing."
+   },
+   {
+    "sql": "SELECT c.customer_id, c.name FROM customer c JOIN orders o ON o.customer_id = c.customer_id WHERE o.ordered >= '2026-01-01' AND o.ordered < '2026-02-01' AND c.customer_id NOT IN (SELECT customer_id FROM orders WHERE ordered >= '2026-02-01' AND ordered < '2026-03-01')",
+    "why": "Somebody with two orders in January comes twice. Ask with `EXISTS`, or use `DISTINCT`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two orders in January",
+    "sql": "INSERT INTO orders VALUES (90, 5, '2026-01-31', 'delivered'), (91, 5, '2026-01-01', 'delivered');"
+   },
+   {
+    "name": "an order on 1 February",
+    "sql": "INSERT INTO orders VALUES (92, 5, '2026-01-31', 'delivered'), (93, 5, '2026-02-01', 'pending'), (94, 4, '2026-01-15', 'delivered');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-15-03-s04",
+  "title": "The two highest pays of each department",
+  "level": "hard",
+  "db": "company",
+  "tags": [
+   "Top N per group"
+  ],
+  "revise": "nth-and-top-n",
+  "ask": "In each department, everybody with one of the two highest **different** salaries. Show `dept_id`, `name`, `salary`. People without a department are left out.",
+  "hints": [
+   "Which ranking gives 1, 2, 2, 3 for 9, 8, 8, 7?",
+   "A window function cannot stand in `WHERE`. Put it into a subquery."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT dept_id, name, salary\nFROM (\n  SELECT dept_id, name, salary,\n         dense_rank() OVER (PARTITION BY dept_id\n                            ORDER BY salary DESC) AS place\n  FROM emp\n  WHERE dept_id IS NOT NULL) t\nWHERE place <= 2;"
+   },
+   {
+    "name": "Without a window",
+    "sql": "SELECT e.dept_id, e.name, e.salary\nFROM emp e\nWHERE 2 > (\n  SELECT count(DISTINCT x.salary) FROM emp x\n  WHERE x.dept_id = e.dept_id AND x.salary > e.salary)\nAND e.dept_id IS NOT NULL;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT dept_id, name, salary FROM (SELECT dept_id, name, salary, row_number() OVER (PARTITION BY dept_id ORDER BY salary DESC, emp_id) AS place FROM emp WHERE dept_id IS NOT NULL) t WHERE place <= 2",
+    "why": "`row_number` stops after two **rows**. With a tie at the second pay somebody is missing."
+   },
+   {
+    "sql": "SELECT dept_id, name, salary FROM (SELECT dept_id, name, salary, rank() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS place FROM emp WHERE dept_id IS NOT NULL) t WHERE place <= 2",
+    "why": "Two people share the first pay, then `rank` goes on with 3, and the second highest pay is lost. Use `dense_rank`."
+   },
+   {
+    "sql": "SELECT dept_id, name, salary FROM (SELECT dept_id, name, salary, dense_rank() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS place FROM emp) t WHERE place <= 2",
+    "why": "People without a department form a group of their own. They should be left out."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a tie at the second pay",
+    "sql": "UPDATE emp SET salary = 180000 WHERE emp_id = 4;"
+   },
+   {
+    "name": "three at the top",
+    "sql": "UPDATE emp SET salary = 250000 WHERE emp_id IN (2, 4);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-15-03-s05",
+  "title": "Share of returned orders",
+  "level": "medium",
+  "db": "shop",
+  "tags": [
+   "Conditional aggregation"
+  ],
+  "revise": "conditional-aggregation",
+  "ask": "For each customer with at least one order: `customer_id`, the number of orders (`orders`) and the share of returned ones in percent, rounded to 1 place (`returned`).",
+  "hints": [
+   "Count all, and count only the returned ones, in the same group.",
+   "Whole numbers cut the rest off. Multiply by `100.0` first."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT customer_id, count(*) AS orders,\n       round(100.0 * count(*) FILTER (WHERE status = 'returned')\n             / count(*), 1) AS returned\nFROM orders\nGROUP BY customer_id;"
+   },
+   {
+    "name": "CASE",
+    "sql": "SELECT customer_id, count(*) AS orders,\n       round(avg(CASE WHEN status = 'returned' THEN 100.0 ELSE 0 END), 1) AS returned\nFROM orders\nGROUP BY customer_id;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT customer_id, count(*) AS orders, 100.0 AS returned FROM orders WHERE status = 'returned' GROUP BY customer_id",
+    "why": "`WHERE` has thrown the other orders away, so there is nothing left to compare with."
+   },
+   {
+    "sql": "SELECT customer_id, count(*) AS orders, count(*) FILTER (WHERE status = 'returned') / count(*) * 100.0 AS returned FROM orders GROUP BY customer_id",
+    "why": "Whole numbers: 1 of 3 becomes 0. Multiply by `100.0` before you divide."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one of three is returned",
+    "sql": "UPDATE orders SET status = 'returned' WHERE order_id = 3;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-15-03-s06",
+  "title": "The last order of each customer",
+  "level": "medium",
+  "db": "shop",
+  "tags": [
+   "Latest row"
+  ],
+  "revise": "duplicates-and-latest",
+  "ask": "For each customer with an order the last one: `customer_id`, `order_id`, `ordered`, `status`. On the same day, the larger `order_id` is the later one.",
+  "hints": [
+   "The date alone does not decide. What breaks the tie?",
+   "Number the orders of each customer from the newest, and keep number 1."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT DISTINCT ON (customer_id)\n       customer_id, order_id, ordered, status\nFROM orders\nORDER BY customer_id, ordered DESC, order_id DESC;"
+   },
+   {
+    "name": "row_number",
+    "sql": "SELECT customer_id, order_id, ordered, status\nFROM (\n  SELECT o.*, row_number() OVER (PARTITION BY customer_id\n                                 ORDER BY ordered DESC, order_id DESC) AS n\n  FROM orders o) t\nWHERE n = 1;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT o.customer_id, o.order_id, o.ordered, o.status FROM orders o WHERE o.ordered = (SELECT max(x.ordered) FROM orders x WHERE x.customer_id = o.customer_id)",
+    "why": "Two orders on the last day: both come out. The larger `order_id` should win."
+   },
+   {
+    "sql": "SELECT o.customer_id, o.order_id, o.ordered, o.status FROM orders o WHERE o.order_id = (SELECT max(x.order_id) FROM orders x WHERE x.customer_id = o.customer_id)",
+    "why": "The largest number is not always the last date. Compare the date first."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two orders on the last day",
+    "sql": "INSERT INTO orders VALUES (90, 1, '2026-02-20', 'pending');"
+   },
+   {
+    "name": "an old order written down late",
+    "sql": "INSERT INTO orders VALUES (91, 2, '2026-01-02', 'delivered');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-15-03-s07",
+  "title": "On every project of the own department",
+  "level": "hard",
+  "db": "company",
+  "tags": [
+   "For all"
+  ],
+  "revise": "for-all",
+  "ask": "Employees who work on **every** project of their own department. The department must have at least one project. Show `emp_id` and `name`.",
+  "hints": [
+   "Turn it round: no project of the department is missing.",
+   "And the empty case: a department without projects would pass for free."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT e.emp_id, e.name\nFROM emp e\nWHERE EXISTS (\n  SELECT * FROM project p WHERE p.dept_id = e.dept_id)\nAND NOT EXISTS (\n  SELECT * FROM project p\n  WHERE p.dept_id = e.dept_id\n    AND NOT EXISTS (\n      SELECT * FROM works_on w\n      WHERE w.emp_id = e.emp_id AND w.project_id = p.project_id));"
+   },
+   {
+    "name": "Counting",
+    "sql": "SELECT e.emp_id, e.name\nFROM emp e\nJOIN project p ON p.dept_id = e.dept_id\nLEFT JOIN works_on w ON w.emp_id = e.emp_id\n                    AND w.project_id = p.project_id\nGROUP BY e.emp_id, e.name\nHAVING count(*) = count(w.project_id);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT e.emp_id, e.name FROM emp e WHERE NOT EXISTS (SELECT * FROM project p WHERE p.dept_id = e.dept_id AND NOT EXISTS (SELECT * FROM works_on w WHERE w.emp_id = e.emp_id AND w.project_id = p.project_id))",
+    "why": "Without any project nothing is missing, so people without a department, or in one without projects, pass too."
+   },
+   {
+    "sql": "SELECT DISTINCT e.emp_id, e.name FROM emp e JOIN works_on w ON w.emp_id = e.emp_id JOIN project p ON p.project_id = w.project_id AND p.dept_id = e.dept_id",
+    "why": "One project of the department is enough here. Asked is every one."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one more project",
+    "sql": "INSERT INTO project VALUES (900, 'Rocket', 20), (901, 'Glider', 20);\nINSERT INTO works_on VALUES (6, 900, 4), (6, 901, 4), (7, 900, 2);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-15-03-s08",
+  "title": "Share of a product in its category",
+  "level": "hard",
+  "db": "shop",
+  "tags": [
+   "Window functions"
+  ],
+  "revise": "over-and-partition",
+  "ask": "For each product in **delivered** orders: `category`, `name`, its revenue (`qty * price`, as `revenue`) and its share of the revenue of its category in percent, rounded to 1 place (`share`).",
+  "hints": [
+   "First one row for each product, with its sum.",
+   "Then the sum of these sums over the category: `sum(sum(…)) OVER (PARTITION BY …)`, or a `WITH`."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH sold AS (\n  SELECT p.category, p.name, sum(i.qty * p.price) AS revenue\n  FROM orders o\n  JOIN item i ON i.order_id = o.order_id\n  JOIN product p ON p.product_id = i.product_id\n  WHERE o.status = 'delivered'\n  GROUP BY p.product_id, p.category, p.name)\nSELECT category, name, revenue,\n       round(100 * revenue / sum(revenue) OVER (PARTITION BY category), 1) AS share\nFROM sold;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "WITH sold AS (SELECT p.category, p.name, sum(i.qty * p.price) AS revenue FROM orders o JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id WHERE o.status = 'delivered' GROUP BY p.product_id, p.category, p.name) SELECT category, name, revenue, round(100 * revenue / sum(revenue) OVER (), 1) AS share FROM sold",
+    "why": "`OVER ()` divides by the revenue of the whole shop. The share is asked inside the category."
+   },
+   {
+    "sql": "WITH sold AS (SELECT p.category, p.name, sum(i.qty * p.price) AS revenue FROM orders o JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id GROUP BY p.product_id, p.category, p.name) SELECT category, name, revenue, round(100 * revenue / sum(revenue) OVER (PARTITION BY category), 1) AS share FROM sold",
+    "why": "Returned and pending orders are no revenue here. Keep only `'delivered'`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one more order is delivered",
+    "sql": "UPDATE orders SET status = 'delivered' WHERE order_id = 4;"
+   }
+  ]
+ }
+]

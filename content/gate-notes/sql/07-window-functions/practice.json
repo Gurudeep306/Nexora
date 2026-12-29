@@ -219,5 +219,661 @@
    "fig-filter"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`t(x)` holds 50, 40, 40, 40, 30, 20. Which value does `rank() OVER (ORDER BY x DESC)` write beside 30?",
+  "answer": 5,
+  "solution": [
+   "Four rows are larger than 30: 50 and three times 40.",
+   "The rank is one more than that: 5."
+  ],
+  "concept": "rank is 1 + the number of rows that come before.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "That is `dense_rank`: 30 is the third different value."
+   },
+   {
+    "answer": 4,
+    "why": "Then only three rows would be before it. The three 40s are three rows."
+   }
+  ],
+  "blocks": [
+   "fig-three",
+   "trick-tally"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-02-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A column has 9 rows, 5 different values and no `NULL`. All three functions use `OVER (ORDER BY x)`. What is certain about the **largest number** each one writes?",
+  "options": [
+   {
+    "l": "A",
+    "t": "row_number 9, rank 9, dense_rank 5"
+   },
+   {
+    "l": "B",
+    "t": "row_number 9, rank between 5 and 9, dense_rank 5"
+   },
+   {
+    "l": "C",
+    "t": "row_number 9, rank 5, dense_rank 5"
+   },
+   {
+    "l": "D",
+    "t": "All three reach 9"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "`row_number` counts rows, so it reaches 9. `dense_rank` counts values, so it reaches 5.",
+   "The last value may stand in several rows. Then its rank is smaller than 9: with 3 equal rows at the end it is 7."
+  ],
+  "concept": "row_number counts rows, dense_rank counts values, rank depends on the last tie.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The rank of the last row is 9 only when the last value stands there once."
+   },
+   {
+    "answer": "C",
+    "why": "5 is the number of different values. `rank` leaves gaps, so it is at least 5, but it need not be 5."
+   }
+  ],
+  "blocks": [
+   "fig-three",
+   "ex-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`sale(shop, amount)` holds (A, 90), (A, 90), (A, 70), (B, 60), (B, 50), (C, 40), (C, 40), (C, 40). An inner query adds `rank() OVER (PARTITION BY shop ORDER BY amount DESC) AS p`. How many rows have `p <= 2`?",
+  "answer": 7,
+  "solution": [
+   "Shop A: 1, 1, 3. Two rows.",
+   "Shop B: 1, 2. Two rows.",
+   "Shop C: 1, 1, 1. Three rows.",
+   "$2 + 2 + 3 = 7$."
+  ],
+  "concept": "rank keeps all rows of a tie and then leaves a gap.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "With `dense_rank` the 70 in shop A would have 2 and stay. With `rank` it has 3."
+   },
+   {
+    "answer": 6,
+    "why": "With `row_number` each shop gives two rows. Here ties stay together."
+   }
+  ],
+  "blocks": [
+   "fig-best",
+   "ex-one"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-02-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Which query always gives **exactly one** order for each customer, the newest one?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`rank() OVER (PARTITION BY cid ORDER BY day DESC)`, keep 1"
+   },
+   {
+    "l": "B",
+    "t": "`row_number() OVER (ORDER BY cid, day DESC, oid)`, keep 1"
+   },
+   {
+    "l": "C",
+    "t": "`row_number() OVER (PARTITION BY cid ORDER BY day DESC, oid DESC)`, keep 1"
+   },
+   {
+    "l": "D",
+    "t": "`dense_rank() OVER (PARTITION BY cid ORDER BY day DESC, oid)`, keep the largest"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Exactly one row means that no two rows of a part may share the number: `row_number`.",
+   "The newest must be first: `ORDER BY day DESC`. The key `oid` decides when two orders have the same day, so the answer is the same on every run."
+  ],
+  "concept": "row_number = 1 with a full order gives one fixed row for each part.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Two orders on the newest day both get rank 1, and both are printed."
+   },
+   {
+    "answer": "B",
+    "why": "Without `PARTITION BY` there is one numbering for all customers, and one row comes out in total."
+   }
+  ],
+  "blocks": [
+   "ex-latest",
+   "ex-one"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-02-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`ntile(4)` deals 14 rows into buckets. How many rows are in bucket 3?",
+  "answer": 3,
+  "solution": [
+   "$14 = 4 \\times 3 + 2$: every bucket gets 3, and 2 rows are left over.",
+   "The first two buckets take one more each: 4, 4, 3, 3."
+  ],
+  "concept": "The rows left over go to the first buckets, one each.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "Only the first two buckets get an extra row."
+   },
+   {
+    "answer": 2,
+    "why": "The buckets differ by at most one row. 4, 4, 4, 2 would differ by two."
+   }
+  ],
+  "blocks": [
+   "fig-ntile",
+   "trick-deal"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-02-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Five runners need 10, 11, 11, 12 and 15 seconds. The window is `ORDER BY seconds`. Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The runner with 12 seconds has rank 4"
+   },
+   {
+    "l": "B",
+    "t": "The runner with 12 seconds has `percent_rank` 0.75"
+   },
+   {
+    "l": "C",
+    "t": "A runner with 11 seconds has `cume_dist` 0.4"
+   },
+   {
+    "l": "D",
+    "t": "The runner with 15 seconds has `dense_rank` 4"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "Ranks: 1, 2, 2, 4, 5. The runner with 12 has rank 4 and dense rank 3.",
+   "`percent_rank` for 12 is $(4 - 1) / (5 - 1) = 0.75$. `cume_dist` for 11 counts the rows up to its last equal: $3 / 5 = 0.6$."
+  ],
+  "concept": "percent_rank looks at rows before, cume_dist at rows up to here with the equals.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "The equal rows count too: 10, 11 and 11 are three rows of five."
+   }
+  ],
+  "blocks": [
+   "ex-percent",
+   "fig-three"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-03-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(id, x)` holds (1, 5), (2, 8), (3, 8), (4, 3). An inner query computes `x - lag(x, 1, 0) OVER (ORDER BY id) AS d`. What is the sum of all `d`?",
+  "answer": 3,
+  "solution": [
+   "The differences are $5 - 0$, $8 - 5$, $8 - 8$ and $3 - 8$: 5, 3, 0, −5.",
+   "Their sum is 3. Everything in the middle cancels, and the last `x` is left."
+  ],
+  "concept": "The sum of all differences is last minus first stand-in.",
+  "common_wrong": [
+   {
+    "answer": -2,
+    "why": "That is the sum without the first row. The third argument 0 makes its difference 5."
+   },
+   {
+    "answer": 24,
+    "why": "That is the sum of `x`. The question sums the differences."
+   }
+  ],
+  "blocks": [
+   "fig-back",
+   "ex-default"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-03-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "All days are different. Which call always gives the same value as `lag(x) OVER (ORDER BY day)`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`lag(x) OVER (ORDER BY day DESC)`"
+   },
+   {
+    "l": "B",
+    "t": "`lead(x) OVER (ORDER BY day DESC)`"
+   },
+   {
+    "l": "C",
+    "t": "`lead(x) OVER (ORDER BY day)`"
+   },
+   {
+    "l": "D",
+    "t": "`first_value(x) OVER (ORDER BY day)`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "With `DESC` the rows stand upside down.",
+   "The older day now stands one row **below**, and `lead` looks down."
+  ],
+  "concept": "Turning the order swaps lag and lead.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "In the turned order one row back is the newer day."
+   },
+   {
+    "answer": "C",
+    "why": "`lead` in the same order gives the next day, not the one before."
+   }
+  ],
+  "blocks": [
+   "fig-back",
+   "trick-arm"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-03-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Sales are 40 in January, 50 in February and 45 in March. What is the growth of March against February, in percent?",
+  "answer": -10,
+  "solution": [
+   "New minus old: $45 - 50 = -5$.",
+   "Divided by the old one: $-5 / 50 = -10\\%$."
+  ],
+  "concept": "Growth is measured against the older value.",
+  "common_wrong": [
+   {
+    "answer": -11.1,
+    "why": "You divided by 45, the new value."
+   },
+   {
+    "answer": 12.5,
+    "why": "That is March against January."
+   }
+  ],
+  "blocks": [
+   "fig-growth",
+   "trick-ratio"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-03-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "`price` is 100 and `was` is 80, both `integer`. Which expression prints exactly `25.0`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`(price - was) / was * 100`"
+   },
+   {
+    "l": "B",
+    "t": "`100 * (price - was) / was`"
+   },
+   {
+    "l": "C",
+    "t": "`round(100.0 * (price - was) / was, 1)`"
+   },
+   {
+    "l": "D",
+    "t": "`100.0 * (price / was - 1)`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "`100.0 * 20` is `2000.0`, and divided by 80 it is 25.0000…",
+   "`round(…, 1)` leaves one digit: 25.0."
+  ],
+  "concept": "One decimal number at the beginning makes the whole division decimal.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "$20 / 80$ with whole numbers is 0, and $0 \\cdot 100 = 0$."
+   },
+   {
+    "answer": "B",
+    "why": "The value is right, but it is a whole number: it prints `25`."
+   },
+   {
+    "answer": "D",
+    "why": "$100 / 80$ with whole numbers is 1, so the result is 0.0."
+   }
+  ],
+  "blocks": [
+   "ex-integer"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-03-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "All values of `x` are different. What does `last_value(x) OVER (ORDER BY x)` give in each row?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The largest `x`"
+   },
+   {
+    "l": "B",
+    "t": "The `x` of the row before"
+   },
+   {
+    "l": "C",
+    "t": "The smallest `x`"
+   },
+   {
+    "l": "D",
+    "t": "The `x` of the row itself"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "No frame is written, so it reaches from the first row to the current one.",
+   "Its last row is the current row itself."
+  ],
+  "concept": "The default frame ends at the current row.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "For that the frame must reach to `UNBOUNDED FOLLOWING`."
+   },
+   {
+    "answer": "B",
+    "why": "That is `lag(x)`."
+   }
+  ],
+  "blocks": [
+   "fig-last",
+   "trick-last"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-03-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(x)` holds 5, 7, 7, 9, 12. In how many rows is `nth_value(x, 4) OVER (ORDER BY x)` equal to `NULL`?",
+  "answer": 3,
+  "solution": [
+   "Row 5 has a frame of 1 row.",
+   "Both 7s see 3 rows: they are equal in the order, so they come in together.",
+   "Row 9 sees 4 rows and finds 9. Row 12 sees 5. So 3 rows are `NULL`."
+  ],
+  "concept": "nth_value is NULL while the frame has fewer than n rows.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "The row with 9 is itself the fourth row of its frame."
+   },
+   {
+    "answer": 0,
+    "why": "That would need the whole part as frame."
+   }
+  ],
+  "blocks": [
+   "ex-nth",
+   "fig-last"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-04-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(x)` holds 10, 20, 20, 30. What does `sum(x) OVER (ORDER BY x)` write beside the **first** 20?",
+  "answer": 50,
+  "solution": [
+   "No frame is written, so equal rows come in together.",
+   "$10 + 20 + 20 = 50$, beside both 20s."
+  ],
+  "concept": "The default frame ends after the last equal row.",
+  "common_wrong": [
+   {
+    "answer": 30,
+    "why": "That is the total with `ROWS UNBOUNDED PRECEDING`."
+   },
+   {
+    "answer": 80,
+    "why": "That is the sum of the whole table; the 30 comes later in the order."
+   }
+  ],
+  "blocks": [
+   "ex-tie",
+   "trick-default"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-04-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "When do `ROWS UNBOUNDED PRECEDING` and the frame that is used when you write none always give the same running totals?",
+  "options": [
+   {
+    "l": "A",
+    "t": "If all amounts are positive"
+   },
+   {
+    "l": "B",
+    "t": "If no two rows of a part are equal in the `ORDER BY` columns"
+   },
+   {
+    "l": "C",
+    "t": "If there is a `PARTITION BY`"
+   },
+   {
+    "l": "D",
+    "t": "Always"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The two differ only in rows that are equal in the order.",
+   "If the order has no equal rows, there is nothing to differ in."
+  ],
+  "concept": "Without ties ROWS and RANGE hold the same rows.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Positive amounts do not help: two rows of one day still come in together."
+   },
+   {
+    "answer": "C",
+    "why": "A part can still hold equal rows."
+   }
+  ],
+  "blocks": [
+   "ex-tie",
+   "fig-three"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-04-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`t(id, x)` holds (1, 6), (2, 9), (3, 3), (4, 12). What does `avg(x) OVER (ORDER BY id ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)` give in row 4?",
+  "answer": 8,
+  "solution": [
+   "The frame of row 4 holds the rows 2, 3 and 4.",
+   "$(9 + 3 + 12) / 3 = 8$."
+  ],
+  "concept": "2 PRECEDING and the row itself make three rows.",
+  "common_wrong": [
+   {
+    "answer": 7.5,
+    "why": "That is the average of all four rows, or of the last two."
+   },
+   {
+    "answer": 6,
+    "why": "That is the average in row 3."
+   }
+  ],
+  "blocks": [
+   "fig-moving",
+   "trick-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-04-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`sales` has exactly one row for each day, without holes. Which frame gives the total of **the last 7 days, today included**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`ROWS BETWEEN 6 PRECEDING AND CURRENT ROW`"
+   },
+   {
+    "l": "B",
+    "t": "`ROWS BETWEEN 7 PRECEDING AND CURRENT ROW`"
+   },
+   {
+    "l": "C",
+    "t": "`ROWS BETWEEN 3 PRECEDING AND 3 FOLLOWING`"
+   },
+   {
+    "l": "D",
+    "t": "`ROWS 7 PRECEDING`"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Six rows back and the row itself make seven."
+  ],
+  "concept": "n rows need n − 1 PRECEDING.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "That makes 8 rows: seven before, and today."
+   },
+   {
+    "answer": "C",
+    "why": "That is a window of 7 days with today in its middle."
+   }
+  ],
+  "blocks": [
+   "fig-moving",
+   "trick-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-04-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(day, x)` with integer days holds (1, 10), (1, 20), (2, 30), (4, 40), (5, 50). Let $r$ be the value on day 4 of `sum(x)` with `ORDER BY day RANGE BETWEEN 1 PRECEDING AND CURRENT ROW`, and $g$ the same with `GROUPS`. What is $g - r$?",
+  "answer": 30,
+  "solution": [
+   "`RANGE` takes the days 3 and 4. Day 3 has no row, so $r = 40$.",
+   "`GROUPS` takes the group before, whatever its distance: day 2. So $g = 30 + 40 = 70$.",
+   "$70 - 40 = 30$."
+  ],
+  "concept": "RANGE measures the value, GROUPS counts the groups of equal rows.",
+  "common_wrong": [
+   {
+    "answer": 0,
+    "why": "The two agree only when no day is missing."
+   },
+   {
+    "answer": 20,
+    "why": "The group before day 4 is day 2, with 30."
+   }
+  ],
+  "blocks": [
+   "fig-three",
+   "trick-word"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-04-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "With ties in the order, a running total with `ROWS` may differ from run to run"
+   },
+   {
+    "l": "B",
+    "t": "In the first row `avg` over `2 PRECEDING` to `CURRENT ROW` divides by 3"
+   },
+   {
+    "l": "C",
+    "t": "In the first row such a frame holds one row"
+   },
+   {
+    "l": "D",
+    "t": "`sum(x) OVER ()` uses the whole table in every row"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "`ROWS` counts rows. Which of two equal rows comes first is open, so the total beside each may change.",
+   "A frame at the edge is simply smaller; nothing is filled in.",
+   "Without `ORDER BY` all rows are equal in the order, so all are in the default frame."
+  ],
+  "concept": "Frames hold real rows only, and ties are decided by the kind of frame.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`avg` divides by the number of rows that are there, here 1, not by 3."
+   }
+  ],
+  "blocks": [
+   "ex-young",
+   "fig-three",
+   "ex-tie"
+  ],
+  "source": "nexora"
  }
 ]

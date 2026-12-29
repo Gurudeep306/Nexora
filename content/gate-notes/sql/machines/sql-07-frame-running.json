@@ -1,0 +1,17 @@
+{
+  "kind": "sql",
+  "view": "windows/slide",
+  "title": "The frame grows by one row",
+  "hint": "Each total is the one above, plus the own amount.",
+  "data": {
+    "db": "railway",
+    "windows": [
+      "total"
+    ],
+    "key": "pay_id",
+    "lit": [
+      "ROWS UNBOUNDED PRECEDING"
+    ],
+    "sql": "SELECT pay_id, amount,\n  sum(amount) OVER\n    (ORDER BY pay_id\n     ROWS UNBOUNDED PRECEDING) AS total\nFROM payment\nWHERE pay_id <= 6"
+  }
+}

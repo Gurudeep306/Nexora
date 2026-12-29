@@ -1,0 +1,47 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "A cast that nobody wrote",
+ "data": {
+  "db": "busy",
+  "asks": {
+   "x00": "CREATE INDEX ON booking (amount)",
+   "x01": "VACUUM ANALYZE",
+   "r0": "SELECT * FROM look($q$SELECT count(*) FROM booking\nWHERE amount * 1.18 > 2570$q$)",
+   "r1": "SELECT * FROM look($q$SELECT count(*) FROM booking\nWHERE amount\n      > 2570 / 1.18$q$)",
+   "r2": "SELECT * FROM look($q$SELECT count(*) FROM booking\nWHERE amount > 2177$q$)"
+  },
+  "start": "amount is an integer and has an index. With 18% tax the amount shall be above 2570.",
+  "show": "pages",
+  "plans": [
+   {
+    "name": "amount * 1.18",
+    "ask": "r0",
+    "sql": "SELECT count(*) FROM booking\nWHERE amount * 1.18 > 2570",
+    "end": [
+     "A sum on the column",
+     "The index is sorted by amount, not by amount * 1.18."
+    ]
+   },
+   {
+    "name": "2570 / 1.18",
+    "ask": "r1",
+    "sql": "SELECT count(*) FROM booking\nWHERE amount\n      > 2570 / 1.18",
+    "end": [
+     "Still not!",
+     "2570 / 1.18 is a numeric. To compare, PostgreSQL turns every amount into a numeric. EXPLAIN shows it: (amount)::numeric."
+    ]
+   },
+   {
+    "name": "2177",
+    "ask": "r2",
+    "sql": "SELECT count(*) FROM booking\nWHERE amount > 2177",
+    "end": [
+     "Now the index is used",
+     "An integer against an integer. 2177.97 rounded down gives the same rows, because amounts are whole numbers."
+    ]
+   }
+  ],
+  "label": "Written as"
+ }
+}

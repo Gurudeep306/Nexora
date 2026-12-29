@@ -1153,5 +1153,1332 @@
     "sql": "DELETE FROM price;"
    }
   ]
+ },
+ {
+  "id": "nx-sql-13-04-s01",
+  "title": "Which invoice numbers are missing?",
+  "level": "easy",
+  "db": "empty",
+  "setup": "CREATE TABLE invoice (no integer PRIMARY KEY); INSERT INTO invoice VALUES (1), (2), (4), (5), (8);",
+  "tags": [
+   "Gaps"
+  ],
+  "ask": "`invoice(no)` holds the numbers that were used. Print every missing number `n` between the **smallest and the largest** number in the table.",
+  "hints": [
+   "`generate_series(a, b)` makes the full list.",
+   "The ends come from the table: `(SELECT min(no) FROM invoice)`."
+  ],
+  "solutions": [
+   {
+    "name": "EXCEPT",
+    "sql": "SELECT n\nFROM generate_series((SELECT min(no) FROM invoice),\n                     (SELECT max(no) FROM invoice)) AS g(n)\nEXCEPT\nSELECT no FROM invoice;"
+   },
+   {
+    "name": "NOT EXISTS",
+    "sql": "SELECT g.n\nFROM generate_series((SELECT min(no) FROM invoice),\n                     (SELECT max(no) FROM invoice)) AS g(n)\nWHERE NOT EXISTS (SELECT 1 FROM invoice i WHERE i.no = g.n);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT no + 1 FROM invoice i WHERE NOT EXISTS (SELECT 1 FROM invoice x WHERE x.no = i.no + 1) AND no < (SELECT max(no) FROM invoice)",
+    "why": "This finds only the **first** number of each hole. 7 is missing too."
+   },
+   {
+    "sql": "SELECT n FROM generate_series(1, 8) AS g(n) WHERE n NOT IN (SELECT no FROM invoice)",
+    "why": "The ends are typed by hand. With other data they are wrong: take them from the table."
+   }
+  ],
+  "cases": [
+   {
+    "name": "other ends",
+    "sql": "UPDATE invoice SET no = no + 10;"
+   },
+   {
+    "name": "nothing is missing",
+    "sql": "DELETE FROM invoice WHERE no > 2;"
+   },
+   {
+    "name": "an empty table",
+    "sql": "DELETE FROM invoice;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-04-s02",
+  "title": "Orders for each day, also the quiet ones",
+  "level": "medium",
+  "db": "shop",
+  "tags": [
+   "Gaps",
+   "Calendar"
+  ],
+  "ask": "For **each day** from 2026-02-01 to 2026-02-28 print `day` (a date) and `orders`, the number of orders of that day. A day without an order shows 0.",
+  "hints": [
+   "The days come from `generate_series`, one row for each day.",
+   "`count(o.order_id)` counts 0 when there is no partner, `count(*)` counts 1."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT c.day::date AS day, count(o.order_id) AS orders\nFROM generate_series(DATE '2026-02-01', DATE '2026-02-28',\n                     INTERVAL '1 day') AS c(day)\nLEFT JOIN orders o ON o.ordered = c.day::date\nGROUP BY c.day;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT ordered, count(*) FROM orders WHERE ordered BETWEEN '2026-02-01' AND '2026-02-28' GROUP BY ordered",
+    "why": "Days without an order have no row in `orders`, so no group. Start with the calendar."
+   },
+   {
+    "sql": "SELECT c.day::date, count(*) FROM generate_series(DATE '2026-02-01', DATE '2026-02-28', INTERVAL '1 day') AS c(day) LEFT JOIN orders o ON o.ordered = c.day::date GROUP BY c.day",
+    "why": "`count(*)` counts the row of the calendar, so quiet days show 1. Count a column of `orders`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "no orders at all",
+    "sql": "DELETE FROM item; DELETE FROM orders;"
+   },
+   {
+    "name": "two orders on one day",
+    "sql": "INSERT INTO orders VALUES (30, 1, '2026-02-28', 'pending'), (31, 2, '2026-02-28', 'pending');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-04-s03",
+  "title": "Every streak of every person",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE login (who text, day date, PRIMARY KEY (who, day)); INSERT INTO login SELECT 'Asha', d FROM unnest(ARRAY['2026-03-01','2026-03-02','2026-03-03','2026-03-06','2026-03-07','2026-03-09']::date[]) d; INSERT INTO login SELECT 'Ravi', d FROM unnest(ARRAY['2026-03-02','2026-03-04','2026-03-05','2026-03-06','2026-03-07']::date[]) d; INSERT INTO login VALUES ('Zoya', '2026-02-28'), ('Zoya', '2026-03-01');",
+  "tags": [
+   "Islands"
+  ],
+  "ask": "`login(who, day)` has one row for each person and day. Print every run of days without a hole: `who`, `first_day`, `last_day` and `days` (its length). A day alone is a run of 1.",
+  "hints": [
+   "`day - row_number() OVER (PARTITION BY who ORDER BY day)::int` is the same inside a run.",
+   "Make this label in an inner query, then group by `who` and the label."
+  ],
+  "solutions": [
+   {
+    "name": "Day minus row number",
+    "sql": "SELECT who, min(day) AS first_day, max(day) AS last_day, count(*) AS days\nFROM (\n  SELECT who, day,\n         day - row_number() OVER (PARTITION BY who ORDER BY day)::int AS label\n  FROM login\n) t\nGROUP BY who, label;"
+   },
+   {
+    "name": "A flag and a running sum",
+    "sql": "SELECT who, min(day) AS first_day, max(day) AS last_day, count(*) AS days\nFROM (\n  SELECT who, day, sum(new) OVER (PARTITION BY who ORDER BY day) AS run\n  FROM (\n    SELECT who, day,\n           CASE WHEN day - lag(day) OVER (PARTITION BY who ORDER BY day) = 1\n                THEN 0 ELSE 1 END AS new\n    FROM login\n  ) a\n) b\nGROUP BY who, run;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT min(who), min(day), max(day), count(*) FROM (SELECT who, day, day - row_number() OVER (PARTITION BY who ORDER BY day)::int AS label FROM login) t GROUP BY label",
+    "why": "Two people can have the same label. Then their runs melt together: group by `who` as well."
+   },
+   {
+    "sql": "SELECT who, min(day), max(day), count(*) FROM (SELECT who, day, day - row_number() OVER (ORDER BY day)::int AS label FROM login) t GROUP BY who, label",
+    "why": "Without `PARTITION BY who` the days of other people raise the number, and runs break."
+   },
+   {
+    "sql": "SELECT who, min(day), max(day), count(*) FROM login GROUP BY who",
+    "why": "This is one row for each person, with the holes inside."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one long run over the end of the month",
+    "sql": "DELETE FROM login; INSERT INTO login SELECT 'Asha', d::date FROM generate_series(DATE '2026-02-25', DATE '2026-03-05', INTERVAL '1 day') d;"
+   },
+   {
+    "name": "single days only",
+    "sql": "DELETE FROM login WHERE extract(day FROM day)::int % 2 = 0;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-04-s04",
+  "title": "The longest streak",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE login (who text, at timestamp); INSERT INTO login VALUES ('Asha', '2026-03-01 08:00'), ('Asha', '2026-03-02 09:00'), ('Asha', '2026-03-02 21:00'), ('Asha', '2026-03-03 07:30'), ('Asha', '2026-03-06 10:00'), ('Ravi', '2026-03-02 08:00'), ('Ravi', '2026-03-04 23:50'), ('Ravi', '2026-03-05 00:10'), ('Zoya', '2026-03-05 12:00');",
+  "tags": [
+   "Islands",
+   "Clean values"
+  ],
+  "ask": "`login(who, at)` holds **every** login, with day and time, and there can be several on one day. Print `who` and `longest`: the length in days of the longest run of days with at least one login.",
+  "hints": [
+   "First make it one row for each person and day: `SELECT DISTINCT who, at::date AS day`.",
+   "Then the label, one group for each run, and `max` for each person."
+  ],
+  "solutions": [
+   {
+    "name": "DISTINCT first",
+    "sql": "WITH d AS (\n  SELECT DISTINCT who, at::date AS day FROM login\n), r AS (\n  SELECT who, count(*) AS days\n  FROM (\n    SELECT who, day,\n           day - row_number() OVER (PARTITION BY who ORDER BY day)::int AS label\n    FROM d\n  ) t\n  GROUP BY who, label\n)\nSELECT who, max(days) AS longest\nFROM r\nGROUP BY who;"
+   },
+   {
+    "name": "dense_rank",
+    "sql": "SELECT who, max(days) AS longest\nFROM (\n  SELECT who, count(DISTINCT day) AS days\n  FROM (\n    SELECT who, at::date AS day,\n           at::date - dense_rank() OVER (PARTITION BY who ORDER BY at::date)::int AS label\n    FROM login\n  ) t\n  GROUP BY who, label\n) r\nGROUP BY who;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT who, max(days) FROM (SELECT who, count(*) AS days FROM (SELECT who, at::date - row_number() OVER (PARTITION BY who ORDER BY at)::int AS label FROM login) t GROUP BY who, label) r GROUP BY who",
+    "why": "Two logins on 2 March get two numbers, so the run of Asha breaks. Make the days `DISTINCT` first."
+   },
+   {
+    "sql": "SELECT who, max(days) FROM (SELECT who, count(*) AS days FROM (SELECT who, at::date - dense_rank() OVER (PARTITION BY who ORDER BY at::date)::int AS label FROM login) t GROUP BY who, label) r GROUP BY who",
+    "why": "The label is right, but `count(*)` counts logins. Count days: `count(DISTINCT day)`."
+   },
+   {
+    "sql": "SELECT who, count(DISTINCT at::date) FROM login GROUP BY who",
+    "why": "These are all days of each person, with the holes."
+   }
+  ],
+  "cases": [
+   {
+    "name": "many logins on one day",
+    "sql": "INSERT INTO login SELECT 'Zoya', '2026-03-05 13:00'::timestamp + n * INTERVAL '1 minute' FROM generate_series(1, 5) n;"
+   },
+   {
+    "name": "two runs of the same length",
+    "sql": "INSERT INTO login VALUES ('Asha', '2026-03-07 10:00'), ('Asha', '2026-03-08 10:00');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-04-s05",
+  "title": "When was the server down?",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE server (hour integer PRIMARY KEY, state text); INSERT INTO server VALUES (1, 'up'), (2, 'up'), (3, 'down'), (4, 'down'), (5, 'up'), (6, 'up'), (7, 'up');",
+  "tags": [
+   "Islands",
+   "Runs of equal values"
+  ],
+  "ask": "`server(hour, state)` has one row for each hour. Print each run of equal states as `state`, `from_hour` and `to_hour`.",
+  "hints": [
+   "The hours have no hole, so `hour - row_number()` does not help.",
+   "Take the difference of two row numbers: over all rows, and over the rows with the same state.",
+   "Or: a 1 where the state differs from the hour before, then a running sum."
+  ],
+  "solutions": [
+   {
+    "name": "Two row numbers",
+    "sql": "SELECT state, min(hour) AS from_hour, max(hour) AS to_hour\nFROM (\n  SELECT hour, state,\n         row_number() OVER (ORDER BY hour)\n       - row_number() OVER (PARTITION BY state ORDER BY hour) AS label\n  FROM server\n) t\nGROUP BY state, label;"
+   },
+   {
+    "name": "A flag and a running sum",
+    "note": "`IS DISTINCT FROM` is also true in the first row, where `lag` is `NULL`.",
+    "sql": "SELECT state, min(hour) AS from_hour, max(hour) AS to_hour\nFROM (\n  SELECT hour, state, sum(new) OVER (ORDER BY hour) AS run\n  FROM (\n    SELECT hour, state,\n           CASE WHEN state IS DISTINCT FROM lag(state) OVER (ORDER BY hour)\n                THEN 1 ELSE 0 END AS new\n    FROM server\n  ) a\n) b\nGROUP BY state, run;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT state, min(hour), max(hour) FROM server GROUP BY state",
+    "why": "This melts both times of `up` into one. The down time in the middle would be up as well."
+   },
+   {
+    "sql": "SELECT min(state), min(hour), max(hour) FROM (SELECT hour, state, row_number() OVER (ORDER BY hour) - row_number() OVER (PARTITION BY state ORDER BY hour) AS label FROM server) t GROUP BY label",
+    "why": "The same label can belong to `up` and to `down`. Group by the state too."
+   }
+  ],
+  "cases": [
+   {
+    "name": "it changes every hour",
+    "sql": "UPDATE server SET state = CASE WHEN hour % 2 = 0 THEN 'up' ELSE 'down' END;"
+   },
+   {
+    "name": "three states",
+    "sql": "UPDATE server SET state = 'slow' WHERE hour IN (2, 6);"
+   },
+   {
+    "name": "never down",
+    "sql": "UPDATE server SET state = 'up';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-04-s06",
+  "title": "Three equal numbers in a row",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE draw (id integer PRIMARY KEY, num integer); INSERT INTO draw VALUES (1, 1), (2, 1), (3, 1), (4, 2), (5, 1), (6, 2), (8, 2), (9, 3), (10, 3), (11, 3), (12, 3);",
+  "tags": [
+   "In a row"
+  ],
+  "ask": "`draw(id, num)`: the order of the draws is the order of `id`, and an `id` may be missing. Print each number `num` that came **at least three times in a row**, once.",
+  "hints": [
+   "`lag(num)` and `lag(num, 2)` show the two draws before.",
+   "Four in a row must still be printed once: `DISTINCT`."
+  ],
+  "solutions": [
+   {
+    "name": "lag twice",
+    "sql": "SELECT DISTINCT num\nFROM (\n  SELECT num, lag(num) OVER (ORDER BY id) AS one_back,\n         lag(num, 2) OVER (ORDER BY id) AS two_back\n  FROM draw\n) t\nWHERE num = one_back AND num = two_back;"
+   },
+   {
+    "name": "Islands",
+    "sql": "SELECT DISTINCT num\nFROM (\n  SELECT num, row_number() OVER (ORDER BY id)\n            - row_number() OVER (PARTITION BY num ORDER BY id) AS label\n  FROM draw\n) t\nGROUP BY num, label\nHAVING count(*) >= 3;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT num FROM draw GROUP BY num HAVING count(*) >= 3",
+    "why": "This counts the number anywhere. 2 came three times, but not in a row."
+   },
+   {
+    "sql": "SELECT num FROM (SELECT num, lag(num) OVER (ORDER BY id) AS a, lag(num, 2) OVER (ORDER BY id) AS b FROM draw) t WHERE num = a AND num = b",
+    "why": "Four in a row print the number twice. Add `DISTINCT`."
+   },
+   {
+    "sql": "SELECT DISTINCT a.num FROM draw a JOIN draw b ON b.id = a.id + 1 AND b.num = a.num JOIN draw c ON c.id = a.id + 2 AND c.num = a.num",
+    "why": "An `id` can be missing. Then the next draw does not have `id + 1`. `lag` takes the row before."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a hole inside a run",
+    "sql": "UPDATE draw SET id = 20 WHERE id = 12; UPDATE draw SET num = 5 WHERE id = 9;"
+   },
+   {
+    "name": "no run",
+    "sql": "DELETE FROM draw WHERE id IN (2, 10, 11);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-04-s07",
+  "title": "On three days in a row",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE login (who text, day date, PRIMARY KEY (who, day)); INSERT INTO login SELECT 'Asha', d FROM unnest(ARRAY['2026-03-01','2026-03-02','2026-03-03','2026-03-06','2026-03-07','2026-03-09']::date[]) d; INSERT INTO login SELECT 'Ravi', d FROM unnest(ARRAY['2026-03-02','2026-03-04','2026-03-05','2026-03-06','2026-03-07']::date[]) d; INSERT INTO login VALUES ('Zoya', '2026-02-28'), ('Zoya', '2026-03-01');",
+  "tags": [
+   "In a row"
+  ],
+  "ask": "`login(who, day)` has one row for each person and day. Print `who` for everybody who was there on **at least three days in a row**, each person once.",
+  "hints": [
+   "Two rows back must be exactly two days ago.",
+   "`lag(day, 2) OVER (PARTITION BY who ORDER BY day) = day - 2`, worked out in an inner query."
+  ],
+  "solutions": [
+   {
+    "name": "One look back",
+    "sql": "SELECT DISTINCT who\nFROM (\n  SELECT who, day, lag(day, 2) OVER (PARTITION BY who ORDER BY day) AS back\n  FROM login\n) t\nWHERE back = day - 2;"
+   },
+   {
+    "name": "Two joins",
+    "sql": "SELECT DISTINCT a.who\nFROM login a\nJOIN login b ON b.who = a.who AND b.day = a.day + 1\nJOIN login c ON c.who = a.who AND c.day = a.day + 2;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT who FROM login GROUP BY who HAVING count(*) >= 3",
+    "why": "Three days, but perhaps with holes between them."
+   },
+   {
+    "sql": "SELECT DISTINCT who FROM (SELECT who, day, lag(day, 2) OVER (ORDER BY day) AS back FROM login) t WHERE back = day - 2",
+    "why": "Without `PARTITION BY who`, `lag` looks at the rows of other people."
+   },
+   {
+    "sql": "SELECT who FROM (SELECT who, day, lag(day, 2) OVER (PARTITION BY who ORDER BY day) AS back FROM login) t WHERE back = day - 2",
+    "why": "Ravi has four days in a row and comes twice. Each person once: `DISTINCT`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "three days with holes",
+    "sql": "INSERT INTO login VALUES ('Omar', '2026-03-01'), ('Omar', '2026-03-03'), ('Omar', '2026-03-05');"
+   },
+   {
+    "name": "over the end of the month",
+    "sql": "INSERT INTO login VALUES ('Zoya', '2026-03-02');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-04-s08",
+  "title": "The visits of a website",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE click (who text, at timestamp, PRIMARY KEY (who, at)); INSERT INTO click VALUES ('Asha', '2026-03-01 10:00'), ('Asha', '2026-03-01 10:10'), ('Asha', '2026-03-01 10:25'), ('Asha', '2026-03-01 11:30'), ('Asha', '2026-03-01 11:40'), ('Ravi', '2026-03-01 10:05'), ('Ravi', '2026-03-01 10:35'), ('Ravi', '2026-03-01 11:20');",
+  "tags": [
+   "Sessions"
+  ],
+  "ask": "`click(who, at)`: a new visit begins with a person's first click, and with every click that comes **more than 30 minutes** after that person's last one. Print one row for each visit: `who`, `visit` (1, 2, … for each person), `first_click` and `clicks`.",
+  "hints": [
+   "The pause: `at - lag(at) OVER (PARTITION BY who ORDER BY at)`.",
+   "A 1 where a visit begins, then `sum(new) OVER (PARTITION BY who ORDER BY at)`.",
+   "Group by `who` and the number of the visit."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT who, visit, min(at) AS first_click, count(*) AS clicks\nFROM (\n  SELECT who, at, sum(new) OVER (PARTITION BY who ORDER BY at) AS visit\n  FROM (\n    SELECT who, at,\n           CASE WHEN at - lag(at) OVER (PARTITION BY who ORDER BY at) <= INTERVAL '30 min'\n                THEN 0 ELSE 1 END AS new\n    FROM click\n  ) a\n) b\nGROUP BY who, visit;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT who, visit, min(at), count(*) FROM (SELECT who, at, sum(new) OVER (PARTITION BY who ORDER BY at) AS visit FROM (SELECT who, at, CASE WHEN at - lag(at) OVER (PARTITION BY who ORDER BY at) > INTERVAL '30 min' THEN 1 ELSE 0 END AS new FROM click) a) b GROUP BY who, visit",
+    "why": "The first click has no pause: `NULL > 30 min` is not true, so its flag is 0. The visits are then numbered from 0."
+   },
+   {
+    "sql": "SELECT who, visit, min(at), count(*) FROM (SELECT who, at, sum(new) OVER (PARTITION BY who ORDER BY at) AS visit FROM (SELECT who, at, CASE WHEN at - lag(at) OVER (PARTITION BY who ORDER BY at) < INTERVAL '30 min' THEN 0 ELSE 1 END AS new FROM click) a) b GROUP BY who, visit",
+    "why": "Exactly 30 minutes is still the same visit. The rule says **more than** 30."
+   },
+   {
+    "sql": "SELECT who, sum(new) OVER (ORDER BY who, at) AS visit, at, 1 FROM (SELECT who, at, CASE WHEN at - lag(at) OVER (PARTITION BY who ORDER BY at) <= INTERVAL '30 min' THEN 0 ELSE 1 END AS new FROM click) a",
+    "why": "This prints one row for each click. Group by the person and the visit."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a visit over midnight",
+    "sql": "INSERT INTO click VALUES ('Zoya', '2026-03-01 23:50'), ('Zoya', '2026-03-02 00:15');"
+   },
+   {
+    "name": "one click only",
+    "sql": "DELETE FROM click WHERE at <> '2026-03-01 10:00';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-04-s09",
+  "title": "How long was the average visit?",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE click (who text, at timestamp, PRIMARY KEY (who, at)); INSERT INTO click VALUES ('Asha', '2026-03-01 10:00'), ('Asha', '2026-03-01 10:10'), ('Asha', '2026-03-01 10:25'), ('Asha', '2026-03-01 11:30'), ('Asha', '2026-03-01 11:40'), ('Ravi', '2026-03-01 10:05'), ('Ravi', '2026-03-01 10:35'), ('Ravi', '2026-03-01 11:20');",
+  "tags": [
+   "Sessions"
+  ],
+  "ask": "The same rule for a visit (a new one after **more than 30 minutes** without a click). The length of a visit is the time from its first to its last click. Print one row: `visits` (the number of visits of all people) and `minutes`, the average length in minutes, rounded to 1 decimal.",
+  "hints": [
+   "First one row for each visit with `max(at) - min(at)`, then the average over these rows.",
+   "`extract(epoch FROM …) / 60` turns an interval into minutes."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH v AS (\n  SELECT who, visit, extract(epoch FROM max(at) - min(at)) / 60 AS len\n  FROM (\n    SELECT who, at, sum(new) OVER (PARTITION BY who ORDER BY at) AS visit\n    FROM (\n      SELECT who, at,\n             CASE WHEN at - lag(at) OVER (PARTITION BY who ORDER BY at) <= INTERVAL '30 min'\n                  THEN 0 ELSE 1 END AS new\n      FROM click\n    ) a\n  ) b\n  GROUP BY who, visit\n)\nSELECT count(*) AS visits, round(avg(len), 1) AS minutes\nFROM v;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT count(DISTINCT who), round(avg(len), 1) FROM (SELECT who, extract(epoch FROM max(at) - min(at)) / 60 AS len FROM click GROUP BY who) t",
+    "why": "This measures from the first to the last click of the whole day. The long pause is no visit."
+   },
+   {
+    "sql": "WITH v AS (SELECT visit, extract(epoch FROM max(at) - min(at)) / 60 AS len FROM (SELECT who, at, sum(new) OVER (PARTITION BY who ORDER BY at) AS visit FROM (SELECT who, at, CASE WHEN at - lag(at) OVER (PARTITION BY who ORDER BY at) <= INTERVAL '30 min' THEN 0 ELSE 1 END AS new FROM click) a) b GROUP BY visit) SELECT count(*), round(avg(len), 1) FROM v",
+    "why": "Everybody has a visit number 1. Group by `who` too, or the visits of all people melt together."
+   },
+   {
+    "sql": "WITH v AS (SELECT who, visit, extract(epoch FROM max(at) - min(at)) / 60 AS len FROM (SELECT who, at, sum(new) OVER (PARTITION BY who ORDER BY at) AS visit FROM (SELECT who, at, CASE WHEN at - lag(at) OVER (PARTITION BY who ORDER BY at) <= INTERVAL '30 min' THEN 0 ELSE 1 END AS new FROM click) a) b GROUP BY who, visit HAVING count(*) > 1) SELECT count(*), round(avg(len), 1) FROM v",
+    "why": "A visit with one click counts too, with the length 0."
+   }
+  ],
+  "cases": [
+   {
+    "name": "only single clicks",
+    "sql": "DELETE FROM click WHERE at NOT IN ('2026-03-01 10:00', '2026-03-01 11:20');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-05-s01",
+  "title": "Monthly active users",
+  "level": "easy",
+  "db": "empty",
+  "setup": "CREATE TABLE visit (who text, day date, PRIMARY KEY (who, day)); INSERT INTO visit VALUES ('Asha', '2026-01-05'), ('Asha', '2026-01-20'), ('Asha', '2026-02-03'), ('Asha', '2026-03-10'), ('Asha', '2026-03-20'), ('Ravi', '2026-01-12'), ('Ravi', '2026-03-02'), ('Divya', '2026-01-25'), ('Omar', '2026-02-14'), ('Omar', '2026-03-05'), ('Zoya', '2026-02-20'), ('Kabir', '2026-03-15');",
+  "tags": [
+   "Active users"
+  ],
+  "ask": "`visit(who, day)`: print for each month with visits the first day of the month as `month` (a date) and `active`, the number of **different people** who came.",
+  "hints": [
+   "`date_trunc('month', day)::date` is the first of the month.",
+   "Asha came twice in January and counts once."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT date_trunc('month', day)::date AS month, count(DISTINCT who) AS active\nFROM visit\nGROUP BY date_trunc('month', day)::date;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT date_trunc('month', day)::date, count(*) FROM visit GROUP BY 1",
+    "why": "This counts visits. Two visits of one person are still one person: `count(DISTINCT who)`."
+   },
+   {
+    "sql": "SELECT make_date(2026, extract(month FROM day)::int, 1), count(DISTINCT who) FROM visit GROUP BY 1",
+    "why": "The month alone is not enough: January of another year would fall into the same group."
+   }
+  ],
+  "cases": [
+   {
+    "name": "another year",
+    "sql": "INSERT INTO visit VALUES ('Lata', '2025-01-10');"
+   },
+   {
+    "name": "one person only",
+    "sql": "DELETE FROM visit WHERE who <> 'Asha';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-05-s02",
+  "title": "New and returning people",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE visit (who text, day date, PRIMARY KEY (who, day)); INSERT INTO visit VALUES ('Asha', '2026-01-05'), ('Asha', '2026-01-20'), ('Asha', '2026-02-03'), ('Asha', '2026-03-10'), ('Asha', '2026-03-20'), ('Ravi', '2026-01-12'), ('Ravi', '2026-03-02'), ('Divya', '2026-01-25'), ('Omar', '2026-02-14'), ('Omar', '2026-03-05'), ('Zoya', '2026-02-20'), ('Kabir', '2026-03-15');",
+  "tags": [
+   "Active users"
+  ],
+  "ask": "For each month with visits print `month` (the first day of the month, a date), `new` and `returning`. A person is **new** in the month of their very first visit and **returning** in every later month with a visit. Count each person once a month.",
+  "hints": [
+   "First one row for each person and month: `SELECT DISTINCT`.",
+   "`min(month) OVER (PARTITION BY who)` puts the first month beside each row.",
+   "Two counts with `FILTER`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT month,\n       count(*) FILTER (WHERE month = first) AS new,\n       count(*) FILTER (WHERE month > first) AS returning\nFROM (\n  SELECT who, month, min(month) OVER (PARTITION BY who) AS first\n  FROM (\n    SELECT DISTINCT who, date_trunc('month', day)::date AS month\n    FROM visit\n  ) a\n) b\nGROUP BY month;"
+   },
+   {
+    "name": "Join with the first month",
+    "sql": "WITH f AS (\n  SELECT who, date_trunc('month', min(day))::date AS first\n  FROM visit\n  GROUP BY who\n)\nSELECT date_trunc('month', v.day)::date AS month,\n       count(DISTINCT v.who) FILTER (WHERE date_trunc('month', v.day) = f.first) AS new,\n       count(DISTINCT v.who) FILTER (WHERE date_trunc('month', v.day) > f.first) AS returning\nFROM visit v\nJOIN f ON f.who = v.who\nGROUP BY 1;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT date_trunc('month', day)::date, count(*) FILTER (WHERE day = first), count(*) FILTER (WHERE day > first) FROM (SELECT who, day, min(day) OVER (PARTITION BY who) AS first FROM visit) t GROUP BY 1",
+    "why": "Asha's second visit in January counts as returning here. Compare **months**, and make one row for each person and month."
+   },
+   {
+    "sql": "SELECT m, count(*) FILTER (WHERE m = first), count(*) FILTER (WHERE m > first) FROM (SELECT date_trunc('month', day)::date AS m, date_trunc('month', min(day) OVER (PARTITION BY who))::date AS first FROM visit) t GROUP BY m",
+    "why": "Nearly: a person with two visits in a month is counted twice. Use `DISTINCT` first."
+   }
+  ],
+  "cases": [
+   {
+    "name": "everybody new",
+    "sql": "DELETE FROM visit WHERE day >= '2026-02-01';"
+   },
+   {
+    "name": "over the new year",
+    "sql": "INSERT INTO visit VALUES ('Zoya', '2025-12-30');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-05-s03",
+  "title": "Who was lost?",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE visit (who text, day date, PRIMARY KEY (who, day)); INSERT INTO visit VALUES ('Asha', '2026-01-05'), ('Asha', '2026-01-20'), ('Asha', '2026-02-03'), ('Asha', '2026-03-10'), ('Asha', '2026-03-20'), ('Ravi', '2026-01-12'), ('Ravi', '2026-03-02'), ('Divya', '2026-01-25'), ('Omar', '2026-02-14'), ('Omar', '2026-03-05'), ('Zoya', '2026-02-20'), ('Kabir', '2026-03-15');",
+  "tags": [
+   "Active users",
+   "Anti-join"
+  ],
+  "ask": "A person is **lost** in a month if they came in the month before but not in this one. Print for February and March 2026 `month` (its first day, a date) and `lost`. If nobody is lost, print 0.",
+  "hints": [
+   "Make a list with one row for each person and month.",
+   "Join each month with the people of the month before, then look for a visit in this month.",
+   "`LEFT JOIN` keeps a month without anybody lost."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH m AS (\n  SELECT DISTINCT who, date_trunc('month', day)::date AS month FROM visit\n), c(month) AS (\n  VALUES (DATE '2026-02-01'), (DATE '2026-03-01')\n)\nSELECT c.month, count(b.who) FILTER (WHERE n.who IS NULL) AS lost\nFROM c\nLEFT JOIN m b ON b.month = c.month - INTERVAL '1 month'\nLEFT JOIN m n ON n.who = b.who AND n.month = c.month\nGROUP BY c.month;"
+   },
+   {
+    "name": "A subquery for each month",
+    "sql": "SELECT c.month,\n       (SELECT count(DISTINCT b.who)\n        FROM visit b\n        WHERE date_trunc('month', b.day) = c.month - INTERVAL '1 month'\n          AND NOT EXISTS (SELECT 1 FROM visit n\n                          WHERE n.who = b.who\n                            AND date_trunc('month', n.day) = c.month)) AS lost\nFROM (VALUES (DATE '2026-02-01'), (DATE '2026-03-01')) AS c(month);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT c.month, (SELECT count(DISTINCT b.who) FROM visit b WHERE b.day < c.month AND NOT EXISTS (SELECT 1 FROM visit n WHERE n.who = b.who AND date_trunc('month', n.day) = c.month)) FROM (VALUES (DATE '2026-02-01'), (DATE '2026-03-01')) AS c(month)",
+    "why": "This counts everybody who was ever there before. Only the month directly before counts."
+   },
+   {
+    "sql": "SELECT (m.month + INTERVAL '1 month')::date, count(*) FROM (SELECT DISTINCT who, date_trunc('month', day)::date AS month FROM visit WHERE day < '2026-03-01') m WHERE NOT EXISTS (SELECT 1 FROM visit n WHERE n.who = m.who AND date_trunc('month', n.day) = m.month + INTERVAL '1 month') GROUP BY m.month",
+    "why": "A month in which nobody is lost has no row here. The question asks for a 0."
+   }
+  ],
+  "cases": [
+   {
+    "name": "nobody is lost",
+    "sql": "INSERT INTO visit VALUES ('Ravi', '2026-02-10'), ('Divya', '2026-02-11');"
+   },
+   {
+    "name": "everybody is lost",
+    "sql": "DELETE FROM visit WHERE day >= '2026-02-01';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-05-s04",
+  "title": "Back on the next day",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE play (who text, day date); INSERT INTO play VALUES ('Asha', '2026-03-01'), ('Asha', '2026-03-02'), ('Ravi', '2026-03-01'), ('Ravi', '2026-03-04'), ('Divya', '2026-03-03'), ('Omar', '2026-03-05'), ('Omar', '2026-03-06');",
+  "tags": [
+   "Retention"
+  ],
+  "ask": "`play(who, day)` holds a row for each game played, so a day can come twice. Print one number `share`: the part of all players who played again on the day **after their first day**, rounded to 2 decimals.",
+  "hints": [
+   "First the first day of each player.",
+   "A `LEFT JOIN` to the day after keeps the others.",
+   "Whole numbers divide to 0: write `1.0 *`."
+  ],
+  "solutions": [
+   {
+    "name": "LEFT JOIN",
+    "sql": "WITH f AS (\n  SELECT who, min(day) AS first FROM play GROUP BY who\n)\nSELECT round(1.0 * count(DISTINCT p.who) / count(DISTINCT f.who), 2) AS share\nFROM f\nLEFT JOIN play p ON p.who = f.who AND p.day = f.first + 1;"
+   },
+   {
+    "name": "Yes or no for each player",
+    "sql": "WITH f AS (\n  SELECT who, min(day) AS first FROM play GROUP BY who\n)\nSELECT round(avg(CASE WHEN EXISTS (SELECT 1 FROM play p\n                                   WHERE p.who = f.who AND p.day = f.first + 1)\n                      THEN 1.0 ELSE 0 END), 2) AS share\nFROM f;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT round(1.0 * count(DISTINCT b.who) / (SELECT count(DISTINCT who) FROM play), 2) FROM play a JOIN play b ON b.who = a.who AND b.day = a.day + 1",
+    "why": "This finds two days in a row anywhere. The first of them must be the player's **first** day."
+   },
+   {
+    "sql": "WITH f AS (SELECT who, min(day) AS first FROM play GROUP BY who) SELECT round(1.0 * count(p.who) / count(*), 2) FROM f LEFT JOIN play p ON p.who = f.who AND p.day = f.first + 1",
+    "why": "Two games on that day make two rows for one player. Count `DISTINCT` people."
+   },
+   {
+    "sql": "WITH f AS (SELECT who, min(day) AS first FROM play GROUP BY who) SELECT round((count(DISTINCT p.who) / count(DISTINCT f.who))::numeric, 2) FROM f LEFT JOIN play p ON p.who = f.who AND p.day = f.first + 1",
+    "why": "Whole number divided by whole number drops the remainder: 2 / 4 = 0."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two days in a row later",
+    "sql": "INSERT INTO play VALUES ('Ravi', '2026-03-05');"
+   },
+   {
+    "name": "two games on the next day",
+    "sql": "INSERT INTO play VALUES ('Asha', '2026-03-02');"
+   },
+   {
+    "name": "everybody came back",
+    "sql": "DELETE FROM play WHERE who IN ('Ravi', 'Divya');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-05-s05",
+  "title": "The retention triangle",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE visit (who text, day date, PRIMARY KEY (who, day)); INSERT INTO visit VALUES ('Asha', '2026-01-05'), ('Asha', '2026-01-20'), ('Asha', '2026-02-03'), ('Asha', '2026-03-10'), ('Asha', '2026-03-20'), ('Ravi', '2026-01-12'), ('Ravi', '2026-03-02'), ('Divya', '2026-01-25'), ('Omar', '2026-02-14'), ('Omar', '2026-03-05'), ('Zoya', '2026-02-20'), ('Kabir', '2026-03-15');",
+  "tags": [
+   "Retention",
+   "Cohort"
+  ],
+  "ask": "The **cohort** of a person is the month of their first visit. Print for each cohort and each later month in which somebody of it came: `cohort` (first day of the month, a date), `age` (months since the cohort month, 0, 1, 2, …), `people` (how many different people of the cohort came) and `percent` (of the size of the cohort, rounded to a whole number).",
+  "hints": [
+   "`f`: one row for each person with the cohort. Join it with `visit`.",
+   "`age` from years and months: `12 * (year − year) + (month − month)`.",
+   "The size is the number at age 0: `first_value(people) OVER (PARTITION BY cohort ORDER BY age)`."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH f AS (\n  SELECT who, date_trunc('month', min(day))::date AS cohort\n  FROM visit\n  GROUP BY who\n), a AS (\n  SELECT f.cohort, v.who,\n         (12 * (extract(year FROM v.day) - extract(year FROM f.cohort))\n          + extract(month FROM v.day) - extract(month FROM f.cohort))::int AS age\n  FROM f\n  JOIN visit v ON v.who = f.who\n), c AS (\n  SELECT cohort, age, count(DISTINCT who) AS people\n  FROM a\n  GROUP BY cohort, age\n)\nSELECT cohort, age, people,\n       round(100.0 * people / first_value(people) OVER (PARTITION BY cohort ORDER BY age)) AS percent\nFROM c;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "WITH f AS (SELECT who, date_trunc('month', min(day))::date AS cohort FROM visit GROUP BY who), a AS (SELECT f.cohort, v.who, (12 * (extract(year FROM v.day) - extract(year FROM f.cohort)) + extract(month FROM v.day) - extract(month FROM f.cohort))::int AS age FROM f JOIN visit v ON v.who = f.who), c AS (SELECT cohort, age, count(*) AS people FROM a GROUP BY cohort, age) SELECT cohort, age, people, round(100.0 * people / first_value(people) OVER (PARTITION BY cohort ORDER BY age)) FROM c",
+    "why": "Asha came twice in January, so the cohort looks larger than it is. Count `DISTINCT who`."
+   },
+   {
+    "sql": "WITH f AS (SELECT who, date_trunc('month', min(day))::date AS cohort FROM visit GROUP BY who), a AS (SELECT f.cohort, v.who, (extract(month FROM v.day) - extract(month FROM f.cohort))::int AS age FROM f JOIN visit v ON v.who = f.who), c AS (SELECT cohort, age, count(DISTINCT who) AS people FROM a GROUP BY cohort, age) SELECT cohort, age, people, round(100.0 * people / max(people) FILTER (WHERE age = 0) OVER (PARTITION BY cohort)) FROM c",
+    "why": "Over the new year the month falls from 12 to 1, and the age becomes negative. Count the years too."
+   },
+   {
+    "sql": "WITH f AS (SELECT who, date_trunc('month', min(day))::date AS cohort FROM visit GROUP BY who), a AS (SELECT f.cohort, v.who, (12 * (extract(year FROM v.day) - extract(year FROM f.cohort)) + extract(month FROM v.day) - extract(month FROM f.cohort))::int AS age FROM f JOIN visit v ON v.who = f.who), c AS (SELECT cohort, age, count(DISTINCT who) AS people FROM a GROUP BY cohort, age) SELECT cohort, age, people, round(100.0 * people / sum(people) OVER (PARTITION BY cohort)) FROM c",
+    "why": "The lower number is the size of the cohort, the people at age 0, not the sum over all months."
+   }
+  ],
+  "cases": [
+   {
+    "name": "over the new year",
+    "sql": "UPDATE visit SET day = day - 31;"
+   },
+   {
+    "name": "nobody returns",
+    "sql": "DELETE FROM visit WHERE (who, day) NOT IN (SELECT who, min(day) FROM visit GROUP BY who);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-05-s06",
+  "title": "A funnel in the right order",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE step (who text, what text, at timestamp); INSERT INTO step VALUES ('Asha', 'view', '2026-03-01 10:00'), ('Asha', 'cart', '2026-03-01 10:05'), ('Asha', 'pay', '2026-03-01 10:09'), ('Ravi', 'view', '2026-03-01 11:00'), ('Ravi', 'cart', '2026-03-01 11:20'), ('Divya', 'view', '2026-03-01 09:15'), ('Omar', 'pay', '2026-03-01 09:50'), ('Omar', 'view', '2026-03-01 10:20'), ('Omar', 'cart', '2026-03-01 10:22'), ('Zoya', 'cart', '2026-03-01 09:00'), ('Zoya', 'view', '2026-03-01 09:30');",
+  "tags": [
+   "Funnel"
+  ],
+  "ask": "`step(who, what, at)` has the steps `view`, `cart` and `pay`, each at most once for a person. Print one row with three numbers of people: `viewed`, `carted` (cart **after** the view) and `paid` (pay after that cart).",
+  "hints": [
+   "Turn the rows of a person into one row: `min(at) FILTER (WHERE what = 'view')`.",
+   "A comparison with a missing time is `NULL`, and `FILTER` leaves it out."
+  ],
+  "solutions": [
+   {
+    "name": "One row for each person",
+    "sql": "SELECT count(view) AS viewed,\n       count(*) FILTER (WHERE view < cart) AS carted,\n       count(*) FILTER (WHERE view < cart AND cart < pay) AS paid\nFROM (\n  SELECT who,\n         min(at) FILTER (WHERE what = 'view') AS view,\n         min(at) FILTER (WHERE what = 'cart') AS cart,\n         min(at) FILTER (WHERE what = 'pay') AS pay\n  FROM step\n  GROUP BY who\n) p;"
+   },
+   {
+    "name": "Two outer joins",
+    "sql": "SELECT count(v.who) AS viewed, count(c.who) AS carted, count(p.who) AS paid\nFROM step v\nLEFT JOIN step c ON c.who = v.who AND c.what = 'cart' AND c.at > v.at\nLEFT JOIN step p ON p.who = c.who AND p.what = 'pay' AND p.at > c.at\nWHERE v.what = 'view';"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT count(*) FILTER (WHERE what = 'view'), count(*) FILTER (WHERE what = 'cart'), count(*) FILTER (WHERE what = 'pay') FROM step",
+    "why": "Each step is counted for itself. Omar paid before the view, and Zoya's cart is older than the view."
+   },
+   {
+    "sql": "SELECT count(view), count(*) FILTER (WHERE view < cart), count(*) FILTER (WHERE view < pay) FROM (SELECT who, min(at) FILTER (WHERE what = 'view') AS view, min(at) FILTER (WHERE what = 'cart') AS cart, min(at) FILTER (WHERE what = 'pay') AS pay FROM step GROUP BY who) p",
+    "why": "Paying must come after the **cart**. Somebody may pay without a cart, or before it."
+   },
+   {
+    "sql": "SELECT count(v.who), count(c.who), count(p.who) FROM step v JOIN step c ON c.who = v.who AND c.what = 'cart' AND c.at > v.at JOIN step p ON p.who = c.who AND p.what = 'pay' AND p.at > c.at WHERE v.what = 'view'",
+    "why": "An inner join keeps only those who reach the end, so all three numbers are the same."
+   }
+  ],
+  "cases": [
+   {
+    "name": "paid without a cart",
+    "sql": "INSERT INTO step VALUES ('Divya', 'pay', '2026-03-01 09:40');"
+   },
+   {
+    "name": "nobody pays",
+    "sql": "DELETE FROM step WHERE what = 'pay';"
+   },
+   {
+    "name": "nothing happened",
+    "sql": "DELETE FROM step;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-05-s07",
+  "title": "Where do we lose most people?",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE reached (step integer PRIMARY KEY, name text, people integer); INSERT INTO reached VALUES (1, 'visit', 1000), (2, 'view', 600), (3, 'cart', 240), (4, 'address', 180), (5, 'pay', 144);",
+  "tags": [
+   "Funnel",
+   "lag"
+  ],
+  "ask": "`reached(step, name, people)` holds how many people reached each step. Print for each step `name`, `people`, `of_previous` (percent of the step before) and `of_all` (percent of the first step), both rounded to 1 decimal. The first step has `NULL` in `of_previous`.",
+  "hints": [
+   "The step before: `lag(people) OVER (ORDER BY step)`.",
+   "The first step: `first_value(people) OVER (ORDER BY step)`.",
+   "`100.0 *` first, so that nothing is cut off."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT name, people,\n       round(100.0 * people / lag(people) OVER (ORDER BY step), 1) AS of_previous,\n       round(100.0 * people / first_value(people) OVER (ORDER BY step), 1) AS of_all\nFROM reached;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT name, people, round(100.0 * people / lag(people) OVER (ORDER BY step), 1), round(100.0 * people / sum(people) OVER (), 1) FROM reached",
+    "why": "`of_all` is measured against the **first** step. The sum of all steps counts the same people again and again."
+   },
+   {
+    "sql": "SELECT name, people, round(100.0 * lag(people) OVER (ORDER BY step) / people, 1), round(100.0 * people / first_value(people) OVER (ORDER BY step), 1) FROM reached",
+    "why": "Turned over: the new number stands above the line, the old one below."
+   },
+   {
+    "sql": "SELECT name, people, round((100 * people / lag(people) OVER (ORDER BY step))::numeric, 1), round((100 * people / first_value(people) OVER (ORDER BY step))::numeric, 1) FROM reached",
+    "why": "100 is a whole number, so the division cuts off the rest. Write `100.0`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "numbers that do not divide",
+    "sql": "UPDATE reached SET people = people - 7 * step;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-05-s08",
+  "title": "The products that make 80 percent",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE sales (product text PRIMARY KEY, amount integer); INSERT INTO sales VALUES ('Lamp', 400), ('Bag', 190), ('Mug', 180), ('Pen', 130), ('Cap', 60), ('Pin', 40);",
+  "tags": [
+   "Running share"
+  ],
+  "ask": "Take the products from the largest `amount` down, until they make **at least 80 %** of all sales together. Print `product` and `amount` of these products, no more than needed. (If two amounts are equal, the product name decides, alphabetically.)",
+  "hints": [
+   "The running total, largest first: `sum(amount) OVER (ORDER BY amount DESC, product)`.",
+   "A product is needed if the products **before** it have not reached 80 % yet.",
+   "Before it: running total minus its own amount."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT product, amount\nFROM (\n  SELECT product, amount,\n         sum(amount) OVER (ORDER BY amount DESC, product) AS so_far,\n         sum(amount) OVER () AS total\n  FROM sales\n) t\nWHERE so_far - amount < 0.8 * total;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT product, amount FROM (SELECT product, amount, sum(amount) OVER (ORDER BY amount DESC, product) AS s, sum(amount) OVER () AS total FROM sales) t WHERE s <= 0.8 * total",
+    "why": "These stay **below** 80 %. The product that crosses the line is needed too."
+   },
+   {
+    "sql": "SELECT product, amount FROM sales WHERE amount >= 0.2 * (SELECT sum(amount) FROM sales)",
+    "why": "This looks at each product alone, not at the total so far."
+   },
+   {
+    "sql": "SELECT product, amount FROM (SELECT product, amount, sum(amount) OVER (ORDER BY amount, product) AS s, sum(amount) OVER () AS total FROM sales) t WHERE s - amount < 0.8 * total",
+    "why": "Start with the **largest** amount: `ORDER BY amount DESC`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "exactly 80 percent",
+    "sql": "UPDATE sales SET amount = 220 WHERE product = 'Bag'; UPDATE sales SET amount = 10 WHERE product = 'Pin';"
+   },
+   {
+    "name": "equal amounts",
+    "sql": "UPDATE sales SET amount = 100;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-05-s09",
+  "title": "The average of the last three days",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE sales (day date PRIMARY KEY, amount integer); INSERT INTO sales VALUES ('2026-03-01', 40), ('2026-03-02', 20), ('2026-03-03', 60), ('2026-03-05', 30), ('2026-03-06', 50), ('2026-03-09', 90);",
+  "tags": [
+   "Moving average",
+   "Calendar"
+  ],
+  "ask": "Days without sales have no row in `sales(day, amount)`. Print for **each day** from the first to the last one in the table `day` and `average`: the average amount of this day and the two days before it, where a quiet day counts as **0**. For the first two days take the days there are. Round to 1 decimal.",
+  "hints": [
+   "Make all days with `generate_series` and put 0 where there is no row: `coalesce(amount, 0)`.",
+   "With a row for every day, `ROWS 2 PRECEDING` means two days."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH d AS (\n  SELECT g.day::date AS day, coalesce(s.amount, 0) AS amount\n  FROM generate_series((SELECT min(day) FROM sales),\n                       (SELECT max(day) FROM sales), INTERVAL '1 day') AS g(day)\n  LEFT JOIN sales s ON s.day = g.day::date\n)\nSELECT day, round(avg(amount) OVER (ORDER BY day ROWS 2 PRECEDING), 1) AS average\nFROM d;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT day, round(avg(amount) OVER (ORDER BY day ROWS 2 PRECEDING), 1) FROM sales",
+    "why": "Quiet days are missing, and two rows back may be five days ago."
+   },
+   {
+    "sql": "WITH d AS (SELECT g.day::date AS day, s.amount FROM generate_series((SELECT min(day) FROM sales), (SELECT max(day) FROM sales), INTERVAL '1 day') AS g(day) LEFT JOIN sales s ON s.day = g.day::date) SELECT day, round(avg(amount) OVER (ORDER BY day ROWS 2 PRECEDING), 1) FROM d",
+    "why": "`avg` leaves out `NULL`. A quiet day should count as 0: `coalesce(amount, 0)`."
+   },
+   {
+    "sql": "WITH d AS (SELECT g.day::date AS day, coalesce(s.amount, 0) AS amount FROM generate_series((SELECT min(day) FROM sales), (SELECT max(day) FROM sales), INTERVAL '1 day') AS g(day) LEFT JOIN sales s ON s.day = g.day::date) SELECT day, round(avg(amount) OVER (ORDER BY day ROWS 3 PRECEDING), 1) FROM d",
+    "why": "`3 PRECEDING` and this row are four days."
+   }
+  ],
+  "cases": [
+   {
+    "name": "no quiet day",
+    "sql": "DELETE FROM sales WHERE day > '2026-03-03';"
+   },
+   {
+    "name": "one day only",
+    "sql": "DELETE FROM sales WHERE day > '2026-03-01';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-05-s10",
+  "title": "The median salary of each department",
+  "level": "hard",
+  "db": "company",
+  "tags": [
+   "Median"
+  ],
+  "ask": "Print `dept_id` and `median`, the median `salary` of each department. Leave out people without a department. With an even number of people take the average of the two in the middle.",
+  "hints": [
+   "`percentile_cont(0.5) WITHIN GROUP (ORDER BY salary)` works with `GROUP BY`.",
+   "By hand: `row_number()` and `count(*)` with the same `PARTITION BY`, then the places `(c + 1) / 2` and `(c + 2) / 2`."
+  ],
+  "solutions": [
+   {
+    "name": "percentile_cont",
+    "sql": "SELECT dept_id, percentile_cont(0.5) WITHIN GROUP (ORDER BY salary) AS median\nFROM emp\nWHERE dept_id IS NOT NULL\nGROUP BY dept_id;"
+   },
+   {
+    "name": "By hand",
+    "note": "This way works in every database with windows.",
+    "sql": "SELECT dept_id, avg(salary) AS median\nFROM (\n  SELECT dept_id, salary,\n         row_number() OVER (PARTITION BY dept_id ORDER BY salary) AS n,\n         count(*) OVER (PARTITION BY dept_id) AS c\n  FROM emp\n  WHERE dept_id IS NOT NULL\n) t\nWHERE n IN ((c + 1) / 2, (c + 2) / 2)\nGROUP BY dept_id;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT dept_id, avg(salary) FROM emp WHERE dept_id IS NOT NULL GROUP BY dept_id",
+    "why": "This is the average. One very high salary pulls it up, the median stays."
+   },
+   {
+    "sql": "SELECT dept_id, percentile_disc(0.5) WITHIN GROUP (ORDER BY salary) FROM emp WHERE dept_id IS NOT NULL GROUP BY dept_id",
+    "why": "`percentile_disc` takes the lower one of the two in the middle. The question wants their average."
+   },
+   {
+    "sql": "SELECT dept_id, percentile_cont(0.5) WITHIN GROUP (ORDER BY salary) FROM emp GROUP BY dept_id",
+    "why": "People without a department make a group of their own. Leave them out."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one more in Support",
+    "sql": "UPDATE emp SET dept_id = 30 WHERE dept_id IS NULL;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-06-s01",
+  "title": "Who is in my way?",
+  "level": "easy",
+  "db": "empty",
+  "setup": "CREATE TABLE booking (id integer PRIMARY KEY, room text, starts time, ends time); INSERT INTO booking VALUES (1, 'Blue', '09:00', '10:00'), (2, 'Green', '09:30', '11:00'), (3, 'Blue', '10:00', '10:30'), (4, 'Blue', '10:30', '12:00'), (5, 'Green', '13:00', '14:00');",
+  "tags": [
+   "Overlap"
+  ],
+  "ask": "`booking(id, room, starts, ends)`: print `id`, `room`, `starts` and `ends` of every booking that shares some time with **10:00 to 11:00**. A booking that only touches this period is not in the way.",
+  "hints": [
+   "Each must begin before the other ends.",
+   "`starts < '11:00'` and `ends > '10:00'`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT id, room, starts, ends\nFROM booking\nWHERE starts < '11:00' AND ends > '10:00';"
+   },
+   {
+    "name": "OVERLAPS",
+    "sql": "SELECT id, room, starts, ends\nFROM booking\nWHERE (starts, ends) OVERLAPS (TIME '10:00', TIME '11:00');"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT id, room, starts, ends FROM booking WHERE starts >= '10:00' AND starts < '11:00'",
+    "why": "A booking that began earlier and still runs is missed."
+   },
+   {
+    "sql": "SELECT id, room, starts, ends FROM booking WHERE starts <= '11:00' AND ends >= '10:00'",
+    "why": "With `<=` and `>=` a booking that only touches is found as well."
+   },
+   {
+    "sql": "SELECT id, room, starts, ends FROM booking WHERE starts >= '10:00' AND ends <= '11:00'",
+    "why": "These lie wholly inside the hour. A booking may also stick out on one side."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one covers the whole hour",
+    "sql": "DELETE FROM booking WHERE id <> 5; UPDATE booking SET starts = '08:00', ends = '14:00';"
+   },
+   {
+    "name": "they only touch",
+    "sql": "DELETE FROM booking WHERE id IN (2, 3, 4); INSERT INTO booking VALUES (6, 'Red', '11:00', '12:00');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-06-s02",
+  "title": "Which rooms are free?",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE room (name text PRIMARY KEY, seats integer); INSERT INTO room VALUES ('Blue', 6), ('Green', 10), ('Red', 4), ('White', 12); CREATE TABLE booking (id integer PRIMARY KEY, room text, starts time, ends time); INSERT INTO booking VALUES (1, 'Blue', '09:00', '10:00'), (2, 'Green', '09:30', '11:00'), (3, 'Blue', '10:00', '10:30'), (4, 'White', '10:30', '12:00'), (5, 'Green', '13:00', '14:00'), (6, 'White', '09:00', '10:00');",
+  "tags": [
+   "Overlap",
+   "NOT EXISTS"
+  ],
+  "ask": "Print the `name` and `seats` of every room that is free for the **whole** time from **11:00 to 13:30**. A room without any booking is free.",
+  "hints": [
+   "Free means: there is no booking of this room that overlaps.",
+   "`NOT EXISTS`, with the overlap rule inside."
+  ],
+  "solutions": [
+   {
+    "name": "NOT EXISTS",
+    "sql": "SELECT r.name, r.seats\nFROM room r\nWHERE NOT EXISTS (\n  SELECT 1 FROM booking b\n  WHERE b.room = r.name AND b.starts < '13:30' AND b.ends > '11:00'\n);"
+   },
+   {
+    "name": "LEFT JOIN",
+    "sql": "SELECT r.name, r.seats\nFROM room r\nLEFT JOIN booking b ON b.room = r.name\n                   AND b.starts < '13:30' AND b.ends > '11:00'\nWHERE b.id IS NULL;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT DISTINCT r.name, r.seats FROM room r JOIN booking b ON b.room = r.name WHERE NOT (b.starts < '13:30' AND b.ends > '11:00')",
+    "why": "This finds rooms with **some** harmless booking. Another booking of the same room can be in the way, and a room without bookings is missing."
+   },
+   {
+    "sql": "SELECT r.name, r.seats FROM room r WHERE NOT EXISTS (SELECT 1 FROM booking b WHERE b.room = r.name AND b.starts >= '11:00' AND b.starts < '13:30')",
+    "why": "The booking of White began at 10:30 and still runs."
+   },
+   {
+    "sql": "SELECT r.name, r.seats FROM room r WHERE NOT EXISTS (SELECT 1 FROM booking b WHERE b.room = r.name AND b.starts <= '13:30' AND b.ends >= '11:00' AND b.id <> 5)",
+    "why": "Only touching is allowed: use `<` and `>`. And no booking may be left out."
+   }
+  ],
+  "cases": [
+   {
+    "name": "no bookings",
+    "sql": "DELETE FROM booking;"
+   },
+   {
+    "name": "one booking ends at eleven",
+    "sql": "UPDATE booking SET starts = '10:00', ends = '11:00' WHERE id = 1;"
+   },
+   {
+    "name": "all day",
+    "sql": "UPDATE booking SET starts = '08:00', ends = '18:00' WHERE id = 1;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-06-s03",
+  "title": "Booked twice",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE booking (id integer PRIMARY KEY, room text, starts time, ends time); INSERT INTO booking VALUES (1, 'Blue', '09:00', '10:30'), (2, 'Blue', '10:00', '11:00'), (3, 'Blue', '11:00', '12:00'), (4, 'Red', '10:00', '11:30');",
+  "tags": [
+   "Overlap",
+   "Self join"
+  ],
+  "ask": "Print each pair of bookings of the **same room** that overlap: `first` (the smaller `id`), `second` (the larger one), and the shared time as `from_time` and `to_time`. Each pair once.",
+  "hints": [
+   "Join `booking` with itself: same room, `a.id < b.id`, and the overlap rule.",
+   "The shared time goes from the later start to the earlier end: `greatest` and `least`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT a.id AS first, b.id AS second,\n       greatest(a.starts, b.starts) AS from_time,\n       least(a.ends, b.ends) AS to_time\nFROM booking a\nJOIN booking b ON b.room = a.room\n              AND a.id < b.id\n              AND a.starts < b.ends\n              AND b.starts < a.ends;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT a.id, b.id, greatest(a.starts, b.starts), least(a.ends, b.ends) FROM booking a JOIN booking b ON a.id < b.id AND a.starts < b.ends AND b.starts < a.ends",
+    "why": "Two rooms can be used at the same time. Compare only bookings of one room."
+   },
+   {
+    "sql": "SELECT a.id, b.id, greatest(a.starts, b.starts), least(a.ends, b.ends) FROM booking a JOIN booking b ON b.room = a.room AND a.id <> b.id AND a.starts < b.ends AND b.starts < a.ends",
+    "why": "With `<>` each pair comes twice, once in each direction."
+   },
+   {
+    "sql": "SELECT a.id, b.id, b.starts, a.ends FROM booking a JOIN booking b ON b.room = a.room AND a.id < b.id AND a.starts < b.ends AND b.starts < a.ends",
+    "why": "The smaller `id` need not begin first, and one can lie inside the other. Take the later start and the earlier end."
+   },
+   {
+    "sql": "SELECT a.id, b.id, greatest(a.starts, b.starts), least(a.ends, b.ends) FROM booking a JOIN booking b ON b.room = a.room AND a.id < b.id AND a.starts <= b.ends AND b.starts <= a.ends",
+    "why": "Bookings 2 and 3 only touch. Use `<`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one inside the other",
+    "sql": "INSERT INTO booking VALUES (5, 'Red', '10:15', '10:45');"
+   },
+   {
+    "name": "the later one has the smaller id",
+    "sql": "INSERT INTO booking VALUES (0, 'Red', '11:00', '12:00');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-06-s04",
+  "title": "How many rooms are needed?",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE meeting (id integer PRIMARY KEY, starts time, ends time); INSERT INTO meeting VALUES (1, '09:00', '10:00'), (2, '09:30', '11:00'), (3, '10:00', '10:30'), (4, '10:30', '12:00'), (5, '13:00', '14:00');",
+  "tags": [
+   "At once",
+   "Running sum"
+  ],
+  "ask": "`meeting(id, starts, ends)`: print one number `rooms`, the smallest number of rooms for all meetings. A room that becomes free at 10:00 can be used again at 10:00.",
+  "hints": [
+   "Two rows for each meeting: +1 at the start, −1 at the end.",
+   "Running sum in the order of time. At the same time first the −1: `ORDER BY at, d`."
+  ],
+  "solutions": [
+   {
+    "name": "Events",
+    "sql": "SELECT max(n) AS rooms\nFROM (\n  SELECT sum(d) OVER (ORDER BY at, d ROWS UNBOUNDED PRECEDING) AS n\n  FROM (\n    SELECT starts AS at, 1 AS d FROM meeting\n    UNION ALL\n    SELECT ends, -1 FROM meeting\n  ) e\n) t;"
+   },
+   {
+    "name": "Count at each start",
+    "note": "The largest number is always reached at some start. This compares every meeting with every other, so it is slow for many.",
+    "sql": "SELECT max(n) AS rooms\nFROM (\n  SELECT count(*) AS n\n  FROM meeting a\n  JOIN meeting b ON b.starts <= a.starts AND a.starts < b.ends\n  GROUP BY a.id\n) t;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT max(n) FROM (SELECT sum(d) OVER (ORDER BY at, d DESC ROWS UNBOUNDED PRECEDING) AS n FROM (SELECT starts AS at, 1 AS d FROM meeting UNION ALL SELECT ends, -1 FROM meeting) e) t",
+    "why": "At 10:00 the new meeting is counted before the old one has gone. Put the −1 first: `ORDER BY at, d`."
+   },
+   {
+    "sql": "SELECT max(n) FROM (SELECT count(*) AS n FROM meeting a JOIN meeting b ON a.starts < b.ends AND b.starts < a.ends GROUP BY a.id) t",
+    "why": "This counts everything that overlaps with one meeting. Those need not run at the same time as each other."
+   },
+   {
+    "sql": "SELECT count(*) FROM meeting",
+    "why": "Meetings one after the other can share a room."
+   }
+  ],
+  "cases": [
+   {
+    "name": "all at the same time",
+    "sql": "UPDATE meeting SET starts = '09:00', ends = '10:00';"
+   },
+   {
+    "name": "one after the other",
+    "sql": "UPDATE meeting SET starts = make_time(8 + id, 0, 0), ends = make_time(9 + id, 0, 0);"
+   },
+   {
+    "name": "one long meeting over all",
+    "sql": "INSERT INTO meeting VALUES (6, '08:00', '18:00');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-06-s05",
+  "title": "The busiest time",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE visit (id integer PRIMARY KEY, comes time, goes time); INSERT INTO visit VALUES (1, '09:00', '09:50'), (2, '09:20', '10:40'), (3, '09:30', '09:40'), (4, '10:00', '11:00'), (5, '10:30', '11:30'), (6, '14:00', '15:00');",
+  "tags": [
+   "At once",
+   "lead"
+  ],
+  "ask": "`visit(id, comes, goes)` of a museum. Print every stretch of time in which the **largest number** of visitors was there: `from_time`, `to_time` and `people`. Leave out stretches without length.",
+  "hints": [
+   "Events +1 and −1, running sum `n`.",
+   "Each number holds until the next event: `lead(at)` in the same order.",
+   "Keep the rows with the largest `n` and `at < until`."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH e AS (\n  SELECT comes AS at, 1 AS d FROM visit\n  UNION ALL\n  SELECT goes, -1 FROM visit\n), t AS (\n  SELECT at, lead(at) OVER (ORDER BY at, d) AS until,\n         sum(d) OVER (ORDER BY at, d ROWS UNBOUNDED PRECEDING) AS n\n  FROM e\n)\nSELECT at AS from_time, until AS to_time, n AS people\nFROM t\nWHERE n = (SELECT max(n) FROM t) AND at < until;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "WITH e AS (SELECT comes AS at, 1 AS d FROM visit UNION ALL SELECT goes, -1 FROM visit), t AS (SELECT at, lead(at) OVER (ORDER BY at, d) AS until, sum(d) OVER (ORDER BY at, d ROWS UNBOUNDED PRECEDING) AS n FROM e) SELECT at, until, n FROM t ORDER BY n DESC, at LIMIT 1",
+    "why": "The largest number can be reached several times. Keep all of these stretches."
+   },
+   {
+    "sql": "WITH e AS (SELECT comes AS at, 1 AS d FROM visit UNION ALL SELECT goes, -1 FROM visit), t AS (SELECT at, lead(at) OVER (ORDER BY at) AS until, d FROM e) SELECT at, until, (SELECT count(*) FROM visit) FROM t WHERE d = 1",
+    "why": "`people` is the number at that time, not the number of all visitors. Use the running sum."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one stretch only",
+    "sql": "DELETE FROM visit WHERE id = 5;"
+   },
+   {
+    "name": "one goes, one comes",
+    "sql": "INSERT INTO visit VALUES (7, '09:40', '09:45');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-06-s06",
+  "title": "Guests in each night",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE stay (guest text, arrives date, leaves date); INSERT INTO stay VALUES ('Asha', '2026-03-01', '2026-03-04'), ('Ravi', '2026-03-02', '2026-03-03'), ('Divya', '2026-03-04', '2026-03-06'), ('Omar', '2026-03-03', NULL);",
+  "tags": [
+   "At once",
+   "Calendar"
+  ],
+  "ask": "`stay(guest, arrives, leaves)`: a guest sleeps in the hotel from the night of `arrives` until the night **before** `leaves`. If `leaves` is `NULL`, the guest is still there. Print for each night from 2026-03-01 to 2026-03-07 `night` (a date) and `guests`.",
+  "hints": [
+   "The nights come from `generate_series`.",
+   "Join: `arrives <= night` and `night < leaves`. An open end needs `coalesce(leaves, 'infinity')`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT n.night::date AS night, count(s.guest) AS guests\nFROM generate_series(DATE '2026-03-01', DATE '2026-03-07',\n                     INTERVAL '1 day') AS n(night)\nLEFT JOIN stay s ON s.arrives <= n.night::date\n                AND n.night::date < coalesce(s.leaves, 'infinity')\nGROUP BY n.night;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT n.night::date, count(s.guest) FROM generate_series(DATE '2026-03-01', DATE '2026-03-07', INTERVAL '1 day') AS n(night) LEFT JOIN stay s ON n.night::date BETWEEN s.arrives AND coalesce(s.leaves, 'infinity') GROUP BY n.night",
+    "why": "`BETWEEN` counts the day of leaving as a night. Use `night < leaves`."
+   },
+   {
+    "sql": "SELECT n.night::date, count(s.guest) FROM generate_series(DATE '2026-03-01', DATE '2026-03-07', INTERVAL '1 day') AS n(night) LEFT JOIN stay s ON s.arrives <= n.night::date AND n.night::date < s.leaves GROUP BY n.night",
+    "why": "Omar has not left. `night < NULL` is unknown, so Omar is never counted."
+   },
+   {
+    "sql": "SELECT n.night::date, count(*) FROM generate_series(DATE '2026-03-01', DATE '2026-03-07', INTERVAL '1 day') AS n(night) LEFT JOIN stay s ON s.arrives <= n.night::date AND n.night::date < coalesce(s.leaves, 'infinity') GROUP BY n.night",
+    "why": "In an empty night `count(*)` counts the row of the calendar. Count `s.guest`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "an empty house",
+    "sql": "DELETE FROM stay;"
+   },
+   {
+    "name": "all have left",
+    "sql": "UPDATE stay SET leaves = '2026-03-05' WHERE leaves IS NULL;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-06-s07",
+  "title": "Merge the periods",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE shift (id integer PRIMARY KEY, starts time, ends time); INSERT INTO shift VALUES (1, '09:00', '12:00'), (2, '09:30', '10:00'), (3, '11:00', '13:00'), (4, '13:00', '14:00'), (5, '15:00', '16:00'), (6, '15:30', '17:00');",
+  "tags": [
+   "Merge"
+  ],
+  "ask": "Merge all periods of `shift(id, starts, ends)` that overlap **or touch**. Print `from_time` and `to_time` of each merged period.",
+  "hints": [
+   "Sort by the start and remember the largest end so far.",
+   "`max(ends) OVER (ORDER BY starts, id ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING)`",
+   "A 1 where `starts` lies after it, then a running sum, then `GROUP BY`."
+  ],
+  "solutions": [
+   {
+    "name": "Largest end so far",
+    "sql": "SELECT min(starts) AS from_time, max(ends) AS to_time\nFROM (\n  SELECT starts, ends, sum(new) OVER (ORDER BY starts, id) AS piece\n  FROM (\n    SELECT id, starts, ends,\n           CASE WHEN starts <= max(ends) OVER (ORDER BY starts, id\n                     ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING)\n                THEN 0 ELSE 1 END AS new\n    FROM shift\n  ) a\n) b\nGROUP BY piece;"
+   },
+   {
+    "name": "range_agg",
+    "note": "Only in PostgreSQL. There is no range type for `time`, so a day is added.",
+    "sql": "SELECT lower(r)::time AS from_time, upper(r)::time AS to_time\nFROM (\n  SELECT unnest(range_agg(tsrange(DATE '2026-01-01' + starts,\n                                  DATE '2026-01-01' + ends))) AS r\n  FROM shift\n) t;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT min(starts), max(ends) FROM (SELECT starts, ends, sum(new) OVER (ORDER BY starts, id) AS piece FROM (SELECT id, starts, ends, CASE WHEN starts <= lag(ends) OVER (ORDER BY starts, id) THEN 0 ELSE 1 END AS new FROM shift) a) b GROUP BY piece",
+    "why": "`lag(ends)` sees only the row before. The long period 1 still runs when 3 begins."
+   },
+   {
+    "sql": "SELECT min(starts), max(ends) FROM (SELECT starts, ends, sum(new) OVER (ORDER BY starts, id) AS piece FROM (SELECT id, starts, ends, CASE WHEN starts < max(ends) OVER (ORDER BY starts, id ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) THEN 0 ELSE 1 END AS new FROM shift) a) b GROUP BY piece",
+    "why": "Periods that touch should be merged too: use `<=`."
+   },
+   {
+    "sql": "SELECT min(starts), max(ends) FROM shift",
+    "why": "This is one period from the first start to the last end. The free time between is swallowed."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one covers all others",
+    "sql": "INSERT INTO shift VALUES (7, '08:00', '18:00');"
+   },
+   {
+    "name": "nothing overlaps",
+    "sql": "DELETE FROM shift WHERE id IN (2, 3, 4, 6);"
+   },
+   {
+    "name": "the same period twice",
+    "sql": "INSERT INTO shift VALUES (7, '15:00', '16:00');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-06-s08",
+  "title": "Busy hours of each person",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE shift (who text, starts time, ends time); INSERT INTO shift VALUES ('Asha', '09:00', '12:00'), ('Asha', '09:30', '10:00'), ('Asha', '11:00', '13:00'), ('Asha', '15:00', '16:00'), ('Ravi', '09:00', '10:00'), ('Ravi', '10:00', '11:30');",
+  "tags": [
+   "Merge"
+  ],
+  "ask": "Print for each person `who` and `minutes`: the time in minutes in which **at least one** of their shifts ran. Time in two shifts counts once.",
+  "hints": [
+   "Only the part of a shift after the largest end so far is new time.",
+   "New time: `ends − greatest(starts, reached)`, but never less than 0.",
+   "Or merge the shifts of each person first."
+  ],
+  "solutions": [
+   {
+    "name": "Only the new time",
+    "sql": "SELECT who,\n       sum(greatest(0, extract(epoch FROM\n             ends - greatest(starts, coalesce(reached, starts))) / 60))::int AS minutes\nFROM (\n  SELECT who, starts, ends,\n         max(ends) OVER (PARTITION BY who ORDER BY starts, ends\n                         ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS reached\n  FROM shift\n) t\nGROUP BY who;"
+   },
+   {
+    "name": "Merge first",
+    "sql": "WITH a AS (\n  SELECT who, starts, ends,\n         CASE WHEN starts <= max(ends) OVER (PARTITION BY who ORDER BY starts, ends\n                   ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING)\n              THEN 0 ELSE 1 END AS new\n  FROM shift\n), b AS (\n  SELECT who, starts, ends,\n         sum(new) OVER (PARTITION BY who ORDER BY starts, ends\n                        ROWS UNBOUNDED PRECEDING) AS piece\n  FROM a\n), m AS (\n  SELECT who, max(ends) - min(starts) AS len\n  FROM b\n  GROUP BY who, piece\n)\nSELECT who, (extract(epoch FROM sum(len)) / 60)::int AS minutes\nFROM m\nGROUP BY who;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT who, (extract(epoch FROM sum(ends - starts)) / 60)::int FROM shift GROUP BY who",
+    "why": "Time in two shifts is counted twice."
+   },
+   {
+    "sql": "SELECT who, (extract(epoch FROM max(ends) - min(starts)) / 60)::int FROM shift GROUP BY who",
+    "why": "This counts the free time from 13:00 to 15:00 as well."
+   },
+   {
+    "sql": "SELECT who, sum(greatest(0, extract(epoch FROM ends - greatest(starts, coalesce(reached, starts))) / 60))::int FROM (SELECT who, starts, ends, lag(ends) OVER (PARTITION BY who ORDER BY starts, ends) AS reached FROM shift) t GROUP BY who",
+    "why": "`lag` sees only the shift directly before. Take the largest end so far."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a shift inside another",
+    "sql": "INSERT INTO shift VALUES ('Ravi', '09:15', '09:45');"
+   },
+   {
+    "name": "the same shift twice",
+    "sql": "INSERT INTO shift VALUES ('Ravi', '09:00', '10:00');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-06-s09",
+  "title": "The free times of the day",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE meeting (id integer PRIMARY KEY, starts time, ends time); INSERT INTO meeting VALUES (1, '09:00', '10:00'), (2, '09:30', '11:00'), (3, '10:00', '10:30'), (4, '10:30', '12:00'), (5, '13:00', '14:00');",
+  "tags": [
+   "Gaps",
+   "Merge"
+  ],
+  "ask": "The office is open from **09:00 to 18:00**, and all meetings lie in this time. Print every stretch in which no meeting runs: `from_time` and `to_time`.",
+  "hints": [
+   "Between the largest end so far and the next start lies free time.",
+   "Add two empty periods, `('09:00', '09:00')` and `('18:00', '18:00')`, for the borders of the day."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT reached AS from_time, starts AS to_time\nFROM (\n  SELECT starts, max(ends) OVER (ORDER BY starts, ends\n                   ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS reached\n  FROM (\n    SELECT starts, ends FROM meeting\n    UNION ALL\n    VALUES (TIME '09:00', TIME '09:00'), (TIME '18:00', TIME '18:00')\n  ) p\n) t\nWHERE reached < starts;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT reached, starts FROM (SELECT starts, max(ends) OVER (ORDER BY starts, ends ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS reached FROM meeting) t WHERE reached < starts",
+    "why": "The time after the last meeting is free too. The end of the day is missing in the list."
+   },
+   {
+    "sql": "SELECT l, starts FROM (SELECT starts, lag(ends) OVER (ORDER BY starts, ends) AS l FROM (SELECT starts, ends FROM meeting UNION ALL VALUES (TIME '09:00', TIME '09:00'), (TIME '18:00', TIME '18:00')) p) t WHERE l < starts",
+    "why": "When a long meeting covers a short one, `lag` sees the end of the short one, and time in the long meeting looks free."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a free morning",
+    "sql": "DELETE FROM meeting WHERE id < 4;"
+   },
+   {
+    "name": "a short one inside a long one",
+    "sql": "UPDATE meeting SET ends = '12:30' WHERE id = 1;"
+   },
+   {
+    "name": "no meeting at all",
+    "sql": "DELETE FROM meeting;"
+   }
+  ]
  }
 ]

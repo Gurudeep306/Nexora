@@ -1,0 +1,62 @@
+{
+ "kind": "sql",
+ "view": "engine/program",
+ "title": "A finger on one row",
+ "hint": "Twelve steps for two rows. sum() needs one line.",
+ "wide": true,
+ "data": {
+  "db": "railway",
+  "setup": "CREATE FUNCTION meera_paid() RETURNS integer LANGUAGE plpgsql AS $nx$\nDECLARE\n  c CURSOR FOR SELECT pnr, amount FROM payment JOIN booking USING (pnr) WHERE pid = 3 ORDER BY pnr;\n  p integer;\n  a integer;\n  total integer := 0;\nBEGIN\n  OPEN c;\n  LOOP\n    FETCH c INTO p, a;\n    EXIT WHEN NOT FOUND;\n    total := total + a;\n  END LOOP;\n  CLOSE c;\n  RETURN total;\nEND;\n$nx$;\nCREATE FUNCTION meera_paid_noted() RETURNS jsonb LANGUAGE plpgsql AS $nx$\nDECLARE\nnx jsonb := '[]'; nl integer; nb boolean; nr jsonb;\n  c CURSOR FOR SELECT pnr, amount FROM payment JOIN booking USING (pnr) WHERE pid = 3 ORDER BY pnr;\n  p integer;\n  a integer;\n  total integer := 0;\nBEGIN\nBEGIN\nnx := nx || jsonb_build_object('line', 0, 'vars', jsonb_build_object('p', p, 'a', a, 'total', total));\nBEGIN\nnl := 7;   OPEN c; nx := nx || jsonb_build_object('line', 7, 'vars', jsonb_build_object('p', p, 'a', a, 'total', total));\n  LOOP\nnl := 9;     FETCH c INTO p, a; nx := nx || jsonb_build_object('line', 9, 'vars', jsonb_build_object('p', p, 'a', a, 'total', total));\nnl := 10; nb := NOT FOUND; nx := nx || jsonb_build_object('line', 10, 'vars', jsonb_build_object('p', p, 'a', a, 'total', total), 'yes', nb); EXIT WHEN nb;\nnl := 11;     total := total + a; nx := nx || jsonb_build_object('line', 11, 'vars', jsonb_build_object('p', p, 'a', a, 'total', total));\n  END LOOP;\nnl := 13;   CLOSE c; nx := nx || jsonb_build_object('line', 13, 'vars', jsonb_build_object('p', p, 'a', a, 'total', total));\nnl := 14; nx := nx || jsonb_build_object('line', 14, 'vars', jsonb_build_object('p', p, 'a', a, 'total', total), 'ret', total); RETURN nx;\nEND; RETURN nx; EXCEPTION WHEN OTHERS THEN nx := nx || jsonb_build_object('line', nl, 'vars', jsonb_build_object('p', p, 'a', a, 'total', total), 'error', SQLERRM); RETURN nx; END; END;\n$nx$;",
+  "asks": {
+   "notes": "SELECT meera_paid_noted()",
+   "rows": "SELECT pnr, amount FROM payment JOIN booking USING (pnr) WHERE pid = 3 ORDER BY pnr",
+   "real": "SELECT * FROM meera_paid()"
+  },
+  "program": "DECLARE\n  c CURSOR FOR SELECT pnr, amount FROM payment JOIN booking USING (pnr) WHERE pid = 3 ORDER BY pnr;\n  p integer;\n  a integer;\n  total integer := 0;\nBEGIN\n  OPEN c;\n  LOOP\n    FETCH c INTO p, a;\n    EXIT WHEN NOT FOUND;\n    total := total + a;\n  END LOOP;\n  CLOSE c;\n  RETURN total;\nEND;",
+  "vars": [
+   "p",
+   "a",
+   "total"
+  ],
+  "call": "meera_paid()",
+  "start": "What has Meera paid in all? The program looks at her payments one by one.",
+  "say": {
+   "7": [
+    "Open the cursor",
+    "The query starts. The finger stands above the first row."
+   ],
+   "9": [
+    "Next row",
+    "The finger moves down, and the row goes into p and a."
+   ],
+   "9#3": [
+    "Next row? There is none",
+    "FETCH finds nothing. p and a become NULL, and FOUND becomes false."
+   ],
+   "10-": [
+    "Was there no row?",
+    "There was one, so the loop goes on."
+   ],
+   "10+": [
+    "Was there no row?",
+    "Right, there was none. EXIT leaves the loop."
+   ],
+   "11": [
+    "Add it",
+    "total is now {total}."
+   ],
+   "13": [
+    "Close the cursor",
+    "The query is no longer needed."
+   ],
+   "14": [
+    "The answer",
+    "SELECT sum(amount) gives the same number, without a program."
+   ]
+  },
+  "finger": {
+   "var": "p",
+   "name": "the query of c"
+  }
+ }
+}

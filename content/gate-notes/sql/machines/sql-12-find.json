@@ -1,0 +1,54 @@
+{
+ "kind": "sql",
+ "view": "plans/pages",
+ "title": "Six rows in 177 pages",
+ "hint": "Switch between the two and compare the pages.",
+ "wide": true,
+ "data": {
+  "db": "busy",
+  "asks": {
+   "v": "VACUUM ANALYZE",
+   "size": "SELECT pg_relation_size('booking') / 8192 AS pages",
+   "p0": "SELECT * FROM look($q$SELECT * FROM booking\nWHERE pid = 1234$q$)",
+   "r0": "SELECT DISTINCT (ctid::text::point)[0]::int AS page FROM booking ORDER BY 1",
+   "u0": "SELECT DISTINCT (ctid::text::point)[0]::int AS page FROM booking WHERE pid = 1234 ORDER BY 1",
+   "x10": "CREATE INDEX ON booking (pid)",
+   "p1": "SELECT * FROM look($q$SELECT * FROM booking\nWHERE pid = 1234$q$)",
+   "r1": "SELECT DISTINCT (ctid::text::point)[0]::int AS page FROM booking WHERE pid = 1234 ORDER BY 1"
+  },
+  "start": "The six bookings of passenger 1234 lie somewhere in the table.",
+  "table": "booking",
+  "plans": [
+   {
+    "name": "no index",
+    "sql": "SELECT * FROM booking\nWHERE pid = 1234",
+    "plan": "p0",
+    "read": "r0",
+    "use": "u0",
+    "say": [
+     "Open every page",
+     "PostgreSQL cannot know where the six rows are. It has to look at all 24,000."
+    ],
+    "end": [
+     "177 pages for six rows",
+     "The dark squares held a row. The rest was read for nothing."
+    ]
+   },
+   {
+    "name": "with an index",
+    "sql": "CREATE INDEX\n  ON booking (pid);\n\nSELECT * FROM booking\nWHERE pid = 1234",
+    "plan": "p1",
+    "read": "r1",
+    "say": [
+     "Ask the index first",
+     "It is sorted by pid. A short walk leads to the six entries, and each names a page."
+    ],
+    "end": [
+     "Eight pages",
+     "Two of the index and six of the table. With ten times as many bookings it would be hardly more."
+    ]
+   }
+  ],
+  "label": "The table"
+ }
+}

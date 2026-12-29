@@ -1,0 +1,18 @@
+{
+  "kind": "sql",
+  "view": "windows/slide",
+  "title": "Three days, not three rows",
+  "hint": "19 January has no row, but it still counts as a day.",
+  "data": {
+    "db": "railway",
+    "windows": [
+      "three"
+    ],
+    "key": "day",
+    "arg": "earned",
+    "lit": [
+      "RANGE BETWEEN\n     '2 days' PRECEDING\n     AND CURRENT ROW"
+    ],
+    "sql": "SELECT b.day, sum(p.amount) AS earned,\n  sum(sum(p.amount)) OVER\n    (ORDER BY b.day RANGE BETWEEN\n     '2 days' PRECEDING\n     AND CURRENT ROW) AS three\nFROM booking b\nJOIN payment p USING (pnr)\nGROUP BY b.day"
+  }
+}

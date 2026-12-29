@@ -1,0 +1,27 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "With whose rights does a view read?",
+ "data": {
+  "db": "railway",
+  "setup": "CREATE VIEW plain AS SELECT pid FROM passenger;\nCREATE VIEW strict WITH (security_invoker = true) AS SELECT pid FROM passenger;\nCREATE ROLE guide;\nGRANT SELECT ON plain, strict TO guide;",
+  "script": [
+   "SET ROLE guide;\nSELECT * FROM plain",
+   "SELECT * FROM strict"
+  ],
+  "watch": {
+   "plain": "SELECT count(*) AS rows_seen FROM plain"
+  },
+  "start": "Two views on passenger, both open to guide. strict has the option security_invoker.",
+  "say": [
+   [
+    "An ordinary view",
+    "It reads passenger with the rights of the owner of the view."
+   ],
+   [
+    "security_invoker = true",
+    "It reads with the rights of the one who asks. guide has none on passenger."
+   ]
+  ]
+ }
+}

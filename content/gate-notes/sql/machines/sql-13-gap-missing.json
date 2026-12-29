@@ -1,0 +1,91 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "The full list minus what is there",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE invoice (no integer PRIMARY KEY); INSERT INTO invoice VALUES (1), (2), (4), (5), (8);",
+  "asks": {
+   "i": "SELECT no FROM invoice ORDER BY no",
+   "g": "SELECT g.n, i.no FROM generate_series(1, 8) AS g(n) LEFT JOIN invoice i ON i.no = g.n ORDER BY g.n",
+   "n": "SELECT n FROM generate_series(1, 8) AS g(n) ORDER BY n",
+   "r": "SELECT g.n FROM generate_series(1, 8) AS g(n) WHERE NOT EXISTS (SELECT 1 FROM invoice i WHERE i.no = g.n) ORDER BY g.n"
+  },
+  "steps": [
+   {
+    "title": "What is there",
+    "text": "Five invoices. That 3 is missing can only be seen by somebody who knows that 3 should be here.",
+    "show": [
+     {
+      "of": "i",
+      "as": "i",
+      "name": "invoice"
+     }
+    ]
+   },
+   {
+    "title": "Make the list that should be there",
+    "text": "generate_series(1, 8) makes eight rows from nothing. It is the class list with all numbers.",
+    "show": [
+     {
+      "of": "i",
+      "as": "i",
+      "name": "invoice"
+     },
+     {
+      "of": "n",
+      "as": "g",
+      "name": "generate_series(1, 8)",
+      "lit": {
+       "n": "now"
+      }
+     }
+    ],
+    "result": "8 numbers"
+   },
+   {
+    "title": "Tick what is present",
+    "text": "A LEFT JOIN puts each invoice beside its number. Three numbers find no partner.",
+    "show": [
+     {
+      "of": "i",
+      "as": "i",
+      "name": "invoice"
+     },
+     {
+      "of": "g",
+      "as": "g",
+      "name": "generate_series(1, 8)",
+      "lit": {
+       "3": "now",
+       "6": "now",
+       "7": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Without a partner: missing",
+    "text": "NOT EXISTS keeps exactly these numbers.",
+    "show": [
+     {
+      "of": "i",
+      "as": "i",
+      "name": "invoice"
+     },
+     {
+      "of": "r",
+      "as": "g",
+      "name": "missing",
+      "lit": {
+       "3": "now",
+       "6": "now",
+       "7": "now"
+      }
+     }
+    ],
+    "result": "3 rows"
+   }
+  ]
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "Replace the document, or merge into it",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE message (id integer PRIMARY KEY, doc jsonb); INSERT INTO message VALUES (2, '{\"to\": \"Ravi\", \"paid\": false}');",
+  "script": [
+   "UPDATE message\nSET doc = doc || '{\"paid\": true}'\nWHERE id = 2",
+   "UPDATE message\nSET doc = '{\"paid\": true}'\nWHERE id = 2"
+  ],
+  "watch": {
+   "message": "SELECT id, doc FROM message"
+  },
+  "start": "Order 2 is not paid yet.",
+  "say": [
+   [
+    "Merged with two bars",
+    "Both objects are put together. The key paid is in both, and the right one wins. The name stays."
+   ],
+   [
+    "Replaced by mistake",
+    "Without doc || the new document takes the place of the old one. The name is gone."
+   ]
+  ]
+ }
+}

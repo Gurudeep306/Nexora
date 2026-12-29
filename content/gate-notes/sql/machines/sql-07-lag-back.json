@@ -1,0 +1,18 @@
+{
+  "kind": "sql",
+  "view": "windows/slide",
+  "title": "An arm reaches one row back",
+  "hint": "The first row finds nobody there.",
+  "data": {
+    "db": "railway",
+    "windows": [
+      "was"
+    ],
+    "key": "day",
+    "arg": "earned",
+    "lit": [
+      "lag(sum(p.amount))"
+    ],
+    "sql": "SELECT b.day, sum(p.amount) AS earned,\n  lag(sum(p.amount)) OVER\n    (ORDER BY b.day) AS was\nFROM booking b\nJOIN payment p USING (pnr)\nGROUP BY b.day"
+  }
+}

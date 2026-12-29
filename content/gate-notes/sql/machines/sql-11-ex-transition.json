@@ -1,0 +1,23 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "All changed rows as a table",
+ "data": {
+  "db": "railway",
+  "setup": "CREATE TABLE summary (changed bigint, plus bigint);\nCREATE FUNCTION sum_up() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN\n  INSERT INTO summary SELECT count(*), sum(n.amount) - (SELECT sum(amount) FROM old_rows) FROM new_rows n; RETURN NULL;\nEND $$;\nCREATE TRIGGER t AFTER UPDATE ON fare REFERENCING OLD TABLE AS old_rows NEW TABLE AS new_rows FOR EACH STATEMENT EXECUTE FUNCTION sum_up();",
+  "script": [
+   "UPDATE fare SET amount = amount + 10 WHERE amount > 1000"
+  ],
+  "watch": {
+   "fare": "SELECT train_no, class, amount FROM fare WHERE amount > 1000 ORDER BY train_no, class",
+   "summary": "TABLE summary"
+  },
+  "start": "A statement trigger can see all old and all new rows at once, as two small tables.",
+  "say": [
+   [
+    "Four rows, one line",
+    "The function ran once. It counted the new rows and took the old sum from the new sum."
+   ]
+  ]
+ }
+}

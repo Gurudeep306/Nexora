@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "The last booking of each passenger",
+  "hint": "One row for each passenger, whatever happens.",
+  "data": {
+    "db": "railway",
+    "sql": "WITH b AS (\n  SELECT pid, pnr, day,\n    row_number() OVER\n      (PARTITION BY pid\n       ORDER BY day DESC, pnr DESC)\n      AS no\n  FROM booking\n  WHERE pid <= 3\n)\nSELECT pid, pnr, day\nFROM b\nWHERE no = 1"
+  }
+}

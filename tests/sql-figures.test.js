@@ -75,3 +75,12 @@ test('an empty line in a statement leaves room', async () => {
   assert.deepEqual(lines('SELECT 1\n\nSELECT 2', 80).map((l) => l.down > 0), [false, true]);
   assert.ok(layout([{ id: 'q', kind: 'sql', text: 'SELECT 1\n\nSELECT 2' }], 400).h > layout([{ id: 'q', kind: 'sql', text: 'SELECT 1\nSELECT 2' }], 400).h);
 });
+
+test('the course map: one question for each chapter, with PostgreSQL\'s own answers', () => {
+  const root = require('node:path').join(__dirname, '..');
+  const { execFileSync } = require('node:child_process');
+  execFileSync(process.execPath, ['--experimental-strip-types', '--no-warnings', 'scripts/gate-notes/sql-course-map.mjs', '--check'], { cwd: root, stdio: 'pipe' });
+  const src = require('node:fs').readFileSync(`${root}/client/src/motion/sql/course.gen.ts`, 'utf8');
+  const chapters = require('node:fs').readdirSync(`${root}/content/gate-notes/sql`).filter((d) => /^\d\d-/.test(d));
+  for (const c of chapters) assert.ok(src.includes(`'${c.slice(3)}':`), `chapter ${c} has no question in client/src/motion/sql/course.ts`);
+});

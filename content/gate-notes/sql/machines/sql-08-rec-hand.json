@@ -1,0 +1,90 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "A row for a day on which nothing happened",
+  "hint": "Look for 19 January.",
+  "data": {
+    "db": "railway",
+    "keys": {
+      "a": [
+        "day"
+      ],
+      "b": [
+        "day"
+      ],
+      "c": [
+        "day"
+      ]
+    },
+    "asks": {
+      "a": "SELECT to_char(day, 'DD Mon') AS day, count(*) AS booked FROM booking GROUP BY booking.day ORDER BY booking.day",
+      "b": "SELECT to_char(day, 'DD Mon') AS day FROM (VALUES (date '2027-01-15'), ('2027-01-16'), ('2027-01-17')) v(day) ORDER BY v.day",
+      "c": "WITH RECURSIVE c AS (SELECT date '2027-01-15' AS day UNION ALL SELECT day + 1 FROM c WHERE day < '2027-01-20') SELECT to_char(c.day, 'DD Mon') AS day, count(b.pnr) AS booked FROM c LEFT JOIN booking b ON b.day = c.day GROUP BY c.day ORDER BY c.day"
+    },
+    "steps": [
+      {
+        "title": "Bookings for each day",
+        "text": "The list goes from the 18th to the 20th. The 19th is missing, and nobody would notice.",
+        "sql": "SELECT day, count(*) AS booked\nFROM booking\nGROUP BY day",
+        "show": [
+          {
+            "of": "a",
+            "as": "t",
+            "name": "",
+            "lit": {
+              "18 Jan": "seen",
+              "20 Jan": "seen"
+            }
+          }
+        ],
+        "result": "5 rows for 6 days"
+      },
+      {
+        "title": "GROUP BY cannot invent a row",
+        "text": "A group needs at least one row. No booking, no group, no 0. The days must come from somewhere else.",
+        "sql": "SELECT day, count(*) AS booked\nFROM booking\nGROUP BY day",
+        "lit": [
+          "GROUP BY day"
+        ],
+        "show": [
+          {
+            "of": "a",
+            "as": "t",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "title": "The obvious way: write the days down",
+        "text": "One SELECT for each day. For three days that is fine. For a year it is a page, and next year you write it again.",
+        "sql": "SELECT date '2027-01-15' AS day\nUNION ALL\nSELECT date '2027-01-16'\nUNION ALL\nSELECT date '2027-01-17'",
+        "show": [
+          {
+            "of": "b",
+            "as": "t",
+            "name": ""
+          }
+        ]
+      },
+      {
+        "title": "All these lines say the same",
+        "text": "“The day before, plus one.” So write this once, and let it read its own result until it is told to stop.",
+        "sql": "SELECT date '2027-01-15' AS day\nUNION ALL\nSELECT day + 1\nFROM … the days so far …\nWHERE day < '2027-01-20'",
+        "lit": [
+          "SELECT day + 1"
+        ],
+        "show": [
+          {
+            "of": "c",
+            "as": "t",
+            "name": "",
+            "lit": {
+              "19 Jan": "now"
+            }
+          }
+        ],
+        "result": "the 19th, with 0"
+      }
+    ]
+  }
+}

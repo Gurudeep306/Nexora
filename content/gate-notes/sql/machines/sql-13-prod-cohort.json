@@ -1,0 +1,107 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "A triangle of months fills",
+ "hint": "The cells with a dot lie in the future. They are not zeros.",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE visit (who text, day date, PRIMARY KEY (who, day)); INSERT INTO visit VALUES ('Asha', '2026-01-05'), ('Asha', '2026-01-20'), ('Asha', '2026-02-03'), ('Asha', '2026-03-10'), ('Asha', '2026-03-20'), ('Ravi', '2026-01-12'), ('Ravi', '2026-03-02'), ('Divya', '2026-01-25'), ('Omar', '2026-02-14'), ('Omar', '2026-03-05'), ('Zoya', '2026-02-20'), ('Kabir', '2026-03-15');",
+  "asks": {
+   "p": "SELECT who, to_char(min(day), 'Mon') AS first, string_agg(DISTINCT extract(month FROM day)::int::text, ' ') AS months FROM visit GROUP BY who ORDER BY to_char(min(day), 'MM'), who",
+   "t0": "SELECT to_char(c, 'Mon') AS cohort, count(DISTINCT who) FILTER (WHERE age = 0)::text AS \"0\", '·' AS \"1\", '·' AS \"2\" FROM (SELECT who, c, (extract(month FROM day) - extract(month FROM c))::int AS age FROM visit JOIN (SELECT who, date_trunc('month', min(day)) AS c FROM visit GROUP BY who) f USING (who)) x GROUP BY c ORDER BY c",
+   "t1": "SELECT to_char(c, 'Mon') AS cohort, count(DISTINCT who) FILTER (WHERE age = 0)::text AS \"0\", CASE WHEN extract(month FROM c) <= 2 THEN count(DISTINCT who) FILTER (WHERE age = 1)::text ELSE '·' END AS \"1\", '·' AS \"2\" FROM (SELECT who, c, (extract(month FROM day) - extract(month FROM c))::int AS age FROM visit JOIN (SELECT who, date_trunc('month', min(day)) AS c FROM visit GROUP BY who) f USING (who)) x GROUP BY c ORDER BY c",
+   "t2": "SELECT to_char(c, 'Mon') AS cohort, count(DISTINCT who) FILTER (WHERE age = 0)::text AS \"0\", CASE WHEN extract(month FROM c) <= 2 THEN count(DISTINCT who) FILTER (WHERE age = 1)::text ELSE '·' END AS \"1\", CASE WHEN extract(month FROM c) <= 1 THEN count(DISTINCT who) FILTER (WHERE age = 2)::text ELSE '·' END AS \"2\" FROM (SELECT who, c, (extract(month FROM day) - extract(month FROM c))::int AS age FROM visit JOIN (SELECT who, date_trunc('month', min(day)) AS c FROM visit GROUP BY who) f USING (who)) x GROUP BY c ORDER BY c",
+   "t3": "SELECT to_char(c, 'Mon') AS cohort, '100%' AS \"0\", CASE WHEN extract(month FROM c) <= 2 THEN round(100.0 * count(DISTINCT who) FILTER (WHERE age = 1) / count(DISTINCT who)) || '%' ELSE '·' END AS \"1\", CASE WHEN extract(month FROM c) <= 1 THEN round(100.0 * count(DISTINCT who) FILTER (WHERE age = 2) / count(DISTINCT who)) || '%' ELSE '·' END AS \"2\" FROM (SELECT who, c, (extract(month FROM day) - extract(month FROM c))::int AS age FROM visit JOIN (SELECT who, date_trunc('month', min(day)) AS c FROM visit GROUP BY who) f USING (who)) x GROUP BY c ORDER BY c"
+  },
+  "steps": [
+   {
+    "title": "Everybody belongs to one cohort",
+    "text": "The first month decides, and it never changes. Three people began in January, two in February, one in March.",
+    "show": [
+     {
+      "of": "p",
+      "as": "p",
+      "name": "people",
+      "lit": {
+       "first": "now"
+      }
+     },
+     {
+      "of": "t0",
+      "as": "t",
+      "name": "months later",
+      "lit": {
+       "0": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "One month later",
+    "text": "Of January only Asha came in February. Of February only Omar came in March.",
+    "show": [
+     {
+      "of": "p",
+      "as": "p",
+      "name": "people",
+      "lit": {
+       "Asha": "now",
+       "Omar": "now"
+      }
+     },
+     {
+      "of": "t1",
+      "as": "t",
+      "name": "months later",
+      "lit": {
+       "1": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Two months later",
+    "text": "Of January Asha and Ravi came in March. The other cohorts are too young, so their cells keep the dot.",
+    "show": [
+     {
+      "of": "p",
+      "as": "p",
+      "name": "people",
+      "lit": {
+       "Asha": "now",
+       "Ravi": "now"
+      }
+     },
+     {
+      "of": "t2",
+      "as": "t",
+      "name": "months later",
+      "lit": {
+       "2": "now"
+      }
+     }
+    ],
+    "result": "6 cells"
+   },
+   {
+    "title": "Divide by the size of the cohort",
+    "text": "Each row is divided by its own first number. Now cohorts of different size can be compared.",
+    "show": [
+     {
+      "of": "p",
+      "as": "p",
+      "name": "people"
+     },
+     {
+      "of": "t3",
+      "as": "t",
+      "name": "months later",
+      "lit": {
+       "0": "seen"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

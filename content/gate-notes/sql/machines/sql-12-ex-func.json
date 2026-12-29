@@ -1,0 +1,38 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "The column must stand alone",
+ "data": {
+  "db": "busy",
+  "asks": {
+   "v": "VACUUM ANALYZE",
+   "x00": "CREATE INDEX ON booking (booked_at)",
+   "x01": "VACUUM ANALYZE",
+   "r0": "SELECT * FROM look($q$SELECT * FROM booking\nWHERE booked_at::date\n    = '2026-03-01'$q$)",
+   "r1": "SELECT * FROM look($q$SELECT * FROM booking\nWHERE booked_at >= '2026-03-01'\n  AND booked_at <  '2026-03-02'$q$)"
+  },
+  "start": "There is an index on booked_at. All bookings made on the first of March are wanted.",
+  "show": "pages",
+  "plans": [
+   {
+    "name": "with a cast",
+    "ask": "r0",
+    "sql": "SELECT * FROM booking\nWHERE booked_at::date\n    = '2026-03-01'",
+    "end": [
+     "The index is of no use",
+     "The condition is about booked_at::date. The index is sorted by booked_at."
+    ]
+   },
+   {
+    "name": "as a range",
+    "ask": "r1",
+    "sql": "SELECT * FROM booking\nWHERE booked_at >= '2026-03-01'\n  AND booked_at <  '2026-03-02'",
+    "end": [
+     "The same rows",
+     "A day is everything from midnight to the next midnight."
+    ]
+   }
+  ],
+  "label": "Written"
+ }
+}

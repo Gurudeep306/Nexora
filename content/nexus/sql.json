@@ -10,6 +10,9 @@
   "color": "#336791",
   "description": "Writing SQL for real: queries, joins, aggregation, schema design, window functions, transactions and indexes.",
   "rankTitle": "Join Master",
+  "gate": {
+    "notesSubject": "sql"
+  },
   "zones": [
     {
       "level": 1,
@@ -51,7 +54,10 @@
       "requires": [
         "dbms:relational-model"
       ],
-      "xpReward": 40
+      "xpReward": 40,
+      "lessons": [
+        "tables-and-keys"
+      ]
     },
     {
       "id": "select-queries",
@@ -72,7 +78,12 @@
       "requires": [
         "tables-keys"
       ],
-      "xpReward": 40
+      "xpReward": 40,
+      "lessons": [
+        "first-select",
+        "how-a-query-runs",
+        "sort-and-limit"
+      ]
     },
     {
       "id": "filtering",
@@ -93,7 +104,38 @@
       "requires": [
         "select-queries"
       ],
-      "xpReward": 40
+      "xpReward": 40,
+      "lessons": [
+        "where-conditions",
+        "text-patterns",
+        "null-logic",
+        "case-and-coalesce"
+      ]
+    },
+    {
+      "id": "values",
+      "zone": 1,
+      "name": "Numbers, text & dates",
+      "icon": "type",
+      "desc": "Types and rounding, text functions, dates and periods.",
+      "summary": "You will be able to compute with numbers, clean text and work with dates without losing a row or a cent.",
+      "topics": [
+        "Integer and decimal division",
+        "Rounding and casts",
+        "Cutting, joining and cleaning text",
+        "Half-open periods",
+        "date_trunc and intervals"
+      ],
+      "kind": "concept",
+      "requires": [
+        "select-queries"
+      ],
+      "xpReward": 40,
+      "lessons": [
+        "types-and-numbers",
+        "text-functions",
+        "dates-and-times"
+      ]
     },
     {
       "id": "aggregation",
@@ -113,7 +155,15 @@
       "requires": [
         "filtering"
       ],
-      "xpReward": 60
+      "xpReward": 60,
+      "lessons": [
+        "aggregates",
+        "group-by",
+        "having",
+        "conditional-aggregation",
+        "groups-after-joins",
+        "grouping-sets"
+      ]
     },
     {
       "id": "joins",
@@ -135,7 +185,14 @@
         "select-queries",
         "dbms:relational-algebra"
       ],
-      "xpReward": 60
+      "xpReward": 60,
+      "lessons": [
+        "inner-join",
+        "many-tables",
+        "outer-joins",
+        "self-joins",
+        "other-joins"
+      ]
     },
     {
       "id": "subqueries",
@@ -156,7 +213,13 @@
         "joins",
         "aggregation"
       ],
-      "xpReward": 60
+      "xpReward": 60,
+      "lessons": [
+        "scalar-subqueries",
+        "in-any-all",
+        "correlated-and-exists",
+        "for-all"
+      ]
     },
     {
       "id": "set-operations",
@@ -176,7 +239,11 @@
       "requires": [
         "select-queries"
       ],
-      "xpReward": 60
+      "xpReward": 60,
+      "lessons": [
+        "set-operations",
+        "algebra-to-sql"
+      ]
     },
     {
       "id": "dml",
@@ -196,7 +263,10 @@
       "requires": [
         "select-queries"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "lessons": [
+        "insert-update-delete"
+      ]
     },
     {
       "id": "ddl-constraints",
@@ -216,7 +286,12 @@
       "requires": [
         "tables-keys"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "lessons": [
+        "create-table",
+        "constraints",
+        "foreign-keys"
+      ]
     },
     {
       "id": "views",
@@ -236,7 +311,10 @@
       "requires": [
         "subqueries"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "lessons": [
+        "views"
+      ]
     },
     {
       "id": "schema-design",
@@ -277,7 +355,13 @@
       "requires": [
         "aggregation"
       ],
-      "xpReward": 100
+      "xpReward": 100,
+      "lessons": [
+        "over-and-partition",
+        "ranking",
+        "lag-and-lead",
+        "frames"
+      ]
     },
     {
       "id": "ctes",
@@ -297,7 +381,12 @@
       "requires": [
         "subqueries"
       ],
-      "xpReward": 100
+      "xpReward": 100,
+      "lessons": [
+        "with-queries",
+        "recursive-with",
+        "trees-and-graphs"
+      ]
     },
     {
       "id": "sql-transactions",
@@ -318,7 +407,12 @@
         "dml",
         "dbms:transactions"
       ],
-      "xpReward": 100
+      "xpReward": 100,
+      "lessons": [
+        "commit-and-rollback",
+        "two-sessions",
+        "locks"
+      ]
     },
     {
       "id": "procedures-triggers",
@@ -338,7 +432,12 @@
       "requires": [
         "dml"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "lessons": [
+        "functions-and-procedures",
+        "triggers",
+        "users-and-injection"
+      ]
     },
     {
       "id": "indexes",
@@ -359,7 +458,10 @@
         "schema-design",
         "dbms:bplus-trees"
       ],
-      "xpReward": 120
+      "xpReward": 120,
+      "lessons": [
+        "indexes"
+      ]
     },
     {
       "id": "query-plans",
@@ -380,7 +482,91 @@
         "indexes",
         "joins"
       ],
-      "xpReward": 120
+      "xpReward": 120,
+      "lessons": [
+        "reading-a-plan",
+        "rewriting-slow-queries"
+      ]
+    },
+    {
+      "id": "interview-patterns",
+      "zone": 5,
+      "name": "Interview patterns",
+      "icon": "target",
+      "desc": "The questions companies ask again and again, and how to attack them.",
+      "summary": "You will recognise the common interview questions and build each answer step by step.",
+      "topics": [
+        "From the sentence to the query",
+        "The Nth highest and the top N of a group",
+        "Duplicates and the latest row",
+        "Gaps, islands and streaks",
+        "Overlapping intervals"
+      ],
+      "kind": "concept",
+      "requires": [
+        "window-functions",
+        "subqueries"
+      ],
+      "xpReward": 80,
+      "lessons": [
+        "how-to-attack",
+        "nth-and-top-n",
+        "duplicates-and-latest",
+        "gaps-and-islands",
+        "intervals-and-schedules"
+      ]
+    },
+    {
+      "id": "other-databases",
+      "zone": 5,
+      "name": "Other databases & JSON",
+      "icon": "layers",
+      "desc": "What changes in MySQL, Oracle and SQL Server, JSON and arrays, text search.",
+      "summary": "You will be able to move a query to another database and to work with JSON, arrays and text search.",
+      "topics": [
+        "The same query in four databases",
+        "JSON and jsonb",
+        "Arrays",
+        "Searching text"
+      ],
+      "kind": "concept",
+      "requires": [
+        "joins",
+        "aggregation"
+      ],
+      "xpReward": 50,
+      "lessons": [
+        "dialects",
+        "json-and-arrays",
+        "text-search"
+      ]
+    },
+    {
+      "id": "gate-sql",
+      "zone": 5,
+      "name": "GATE SQL & timed tests",
+      "icon": "timer",
+      "desc": "Every kind of GATE question, every trick on one page, tests by the clock.",
+      "summary": "You will know the method for each kind of question and use it under time.",
+      "topics": [
+        "How many rows",
+        "What does the query find",
+        "Are the queries the same",
+        "Tricks and when they fail",
+        "Timed tests"
+      ],
+      "kind": "concept",
+      "requires": [
+        "subqueries",
+        "aggregation",
+        "set-operations"
+      ],
+      "xpReward": 80,
+      "lessons": [
+        "gate-sql",
+        "sql-tricks",
+        "mock-tests"
+      ]
     },
     {
       "id": "library-db",
@@ -426,7 +612,10 @@
         "ctes",
         "query-plans"
       ],
-      "xpReward": 300
+      "xpReward": 300,
+      "lessons": [
+        "product-questions"
+      ]
     }
   ]
 }

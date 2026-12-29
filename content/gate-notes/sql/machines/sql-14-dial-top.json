@@ -1,0 +1,43 @@
+{
+ "kind": "sql",
+ "view": "patterns/dialects",
+ "title": "One wish, four spellings",
+ "hint": "Choose the database that you know. The others follow.",
+ "data": {
+  "does": "the three newest orders",
+  "each": [
+   {
+    "name": "PostgreSQL",
+    "sql": "SELECT order_id, ordered\nFROM orders\nORDER BY ordered DESC\nLIMIT 3",
+    "lit": [
+     "LIMIT 3"
+    ],
+    "say": "Sorted first, then the first three rows. FETCH FIRST 3 ROWS ONLY means the same here."
+   },
+   {
+    "name": "MySQL",
+    "sql": "SELECT order_id, ordered\nFROM orders\nORDER BY ordered DESC\nLIMIT 3",
+    "lit": [
+     "LIMIT 3"
+    ],
+    "say": "The same word as in PostgreSQL. MySQL has no FETCH FIRST and no way to keep ties."
+   },
+   {
+    "name": "Oracle",
+    "sql": "SELECT order_id, ordered\nFROM orders\nORDER BY ordered DESC\nFETCH FIRST 3 ROWS ONLY",
+    "lit": [
+     "FETCH FIRST 3 ROWS ONLY"
+    ],
+    "say": "The word of the standard, since version 12c. In older queries you find WHERE ROWNUM <= 3 around a sorted subquery."
+   },
+   {
+    "name": "SQL Server",
+    "sql": "SELECT TOP (3) order_id, ordered\nFROM orders\nORDER BY ordered DESC",
+    "lit": [
+     "TOP (3)"
+    ],
+    "say": "The number stands at the front, but the rows are still sorted first. For a later page there is OFFSET … FETCH."
+   }
+  ]
+ }
+}

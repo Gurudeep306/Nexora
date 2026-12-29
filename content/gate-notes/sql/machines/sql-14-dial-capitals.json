@@ -1,0 +1,30 @@
+{
+ "kind": "sql",
+ "view": "compare/two",
+ "title": "Which texts are equal?",
+ "data": {
+  "db": "empty",
+  "names": [
+   "PostgreSQL",
+   "As in MySQL"
+  ],
+  "setup": "CREATE TABLE guest (name text); INSERT INTO guest VALUES ('Asha'), ('asha'), ('ASHA'), ('Ravi');",
+  "asks": {
+   "a": "SELECT name, count(*)\nFROM guest\nGROUP BY name\nORDER BY name COLLATE \"C\"",
+   "b": "SELECT lower(name) AS name, count(*)\nFROM guest\nGROUP BY lower(name)\nORDER BY 1"
+  },
+  "lit": [
+   [
+    "GROUP BY name"
+   ],
+   [
+    "GROUP BY lower(name)"
+   ]
+  ],
+  "say": [
+   "Every letter counts, so Asha makes three groups.",
+   "The usual collation of MySQL does not see the difference between capital and small letters. lower does the same here.",
+   "A count of different people is 4 in one database and 2 in the other."
+  ]
+ }
+}

@@ -24,7 +24,7 @@
       ]
     },
     "asks": {
-      "keys": "SELECT r.relname, a.attname, f.relname, b.attname\nFROM pg_constraint c\nJOIN pg_class r ON r.oid = c.conrelid\nJOIN pg_class f ON f.oid = c.confrelid\nJOIN pg_attribute a ON a.attrelid = r.oid AND a.attnum = c.conkey[1]\nJOIN pg_attribute b ON b.attrelid = f.oid AND b.attnum = c.confkey[1]\nWHERE c.contype = 'f'\nORDER BY 1, 2",
+      "keys": "SELECT r.relname, a.attname, f.relname, b.attname\nFROM pg_constraint c\nJOIN pg_class r ON r.oid = c.conrelid\nJOIN pg_class f ON f.oid = c.confrelid\nJOIN pg_attribute a ON a.attrelid = r.oid AND a.attnum = c.conkey[1]\nJOIN pg_attribute b ON b.attrelid = f.oid AND b.attnum = c.confkey[1]\nWHERE c.contype = 'f'\nORDER BY 1, 2, 3, 4",
       "a": "SELECT DISTINCT p.name\nFROM customer c\nJOIN orders o ON o.customer_id = c.customer_id\nJOIN item i ON i.order_id = o.order_id\nJOIN product p ON p.product_id = i.product_id\nWHERE c.city = 'Delhi'"
     },
     "questions": [

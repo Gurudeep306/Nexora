@@ -1,17 +1,22 @@
 /*
   Our own practice questions: is an answer right, and how a timed test of them
   is marked. GATE's rule: a wrong MCQ costs a third of its marks; MSQ and NAT
-  have no negative marks. No React here (tests/notes-timed-test.test.js).
+  have no negative marks. A problem to write SQL for counts when it is solved. No React here (tests/notes-timed-test.test.js).
 */
 import type { PracticeQuestion } from '../types'
 
 export type Pick = string | string[] | null
-type Graded = Omit<PracticeQuestion, 'text' | 'options' | 'solution' | 'concept' | 'common_wrong' | 'blocks' | 'source'>
+/** A problem answered by writing SQL: its editor has run and checked it, so the pick is the verdict. */
+export interface Written { id: string; type: 'SQL'; marks?: number; revise?: { id: string; title: string } }
+export const SOLVED = 'solved'
+export const TRIED = 'tried'
+export type Graded = Omit<PracticeQuestion, 'text' | 'options' | 'solution' | 'concept' | 'common_wrong' | 'blocks' | 'source'> | Written
 
 export const hasPick = (pick: Pick | undefined): pick is string | string[] => pick !== null && pick !== undefined && pick !== '' && !(Array.isArray(pick) && !pick.length)
 
 export function isCorrect(q: Graded, pick: Pick | undefined): boolean {
   if (!hasPick(pick)) return false
+  if (q.type === 'SQL') return pick === SOLVED
   if (q.type === 'MCQ') return pick === q.answer
   if (q.type === 'MSQ') {
     const want = [...(q.answer as string[])].sort().join()

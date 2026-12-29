@@ -1,0 +1,30 @@
+{
+ "kind": "sql",
+ "view": "compare/two",
+ "title": "Letters or parts",
+ "data": {
+  "db": "empty",
+  "names": [
+   "As text",
+   "As a document"
+  ],
+  "setup": "CREATE TABLE message (id integer PRIMARY KEY, doc jsonb); INSERT INTO message VALUES (1, '{\"customer\": \"Asha\", \"items\": [\"Pen\", \"Lamp\"]}'), (2, '{\"customer\": \"Penny\", \"items\": [\"Mug\"]}'), (3, '{\"customer\": \"Ravi\", \"items\": [\"Pencil\"]}');",
+  "asks": {
+   "a": "SELECT id, doc ->> 'customer' AS customer\nFROM message\nWHERE doc::text LIKE '%Pen%'\nORDER BY id",
+   "b": "SELECT id, doc ->> 'customer' AS customer\nFROM message\nWHERE doc @> '{\"items\": [\"Pen\"]}'\nORDER BY id"
+  },
+  "lit": [
+   [
+    "LIKE '%Pen%'"
+   ],
+   [
+    "doc @> '{\"items\": [\"Pen\"]}'"
+   ]
+  ],
+  "say": [
+   "The letters P, e, n stand in the name Penny and in the word Pencil too. All three orders are found.",
+   "Only a document with Pen in the list called items is found.",
+   "Two of the three answers were wrong. The text knew nothing about names and lists."
+  ]
+ }
+}

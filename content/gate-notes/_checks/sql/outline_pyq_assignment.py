@@ -1,6 +1,6 @@
 """Every SQL PYQ is assigned to exactly one problem category in docs/gate/sql/OUTLINE.md.
 
-Three questions about references belong to the DBMS course. Fails if another db/sql question in src/gate/questions.json is missing from the outline, appears in two
+Fails if a db/sql question in src/gate/questions.json is missing from the outline, appears in two
 places, or if a table names an id that is not an SQL PYQ. Also checks each lesson's "PYQs: N" line,
 the chapter table, and that lesson slugs are unique (the reader needs unique ids in a subject).
 """
@@ -12,8 +12,7 @@ ROOT = pathlib.Path.cwd()
 OUTLINE = ROOT / "docs" / "gate" / "sql" / "OUTLINE.md"
 BANK = ROOT / "src" / "gate" / "questions.json"
 
-DBMS = {"cse-2001-a-50", "cse-2005-cs-76", "it-2004-it-78"}
-sql = {q["id"]: q for q in json.loads(BANK.read_text())["questions"] if (q["subject"], q["topic"]) == ("db", "sql") and q["id"] not in DBMS}
+sql = {q["id"]: q for q in json.loads(BANK.read_text())["questions"] if (q["subject"], q["topic"]) == ("db", "sql")}
 chapters, stated, where, lessons = {}, {}, {}, {}
 lesson = None
 for line in OUTLINE.read_text().splitlines():

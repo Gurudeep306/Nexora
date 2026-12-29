@@ -1,0 +1,10 @@
+{
+ "kind": "sql",
+ "view": "lens/steps",
+ "title": "Where the next number jumps",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE invoice (no integer PRIMARY KEY); INSERT INTO invoice VALUES (1), (2), (4), (5), (8);",
+  "sql": "SELECT no + 1 AS \"from\", next - 1 AS \"to\"\nFROM (\n  SELECT no, lead(no) OVER (ORDER BY no) AS next\n  FROM invoice\n) t\nWHERE next > no + 1"
+ }
+}

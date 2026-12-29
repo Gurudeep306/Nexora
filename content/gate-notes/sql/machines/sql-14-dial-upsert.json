@@ -1,0 +1,48 @@
+{
+ "kind": "sql",
+ "view": "patterns/dialects",
+ "title": "Insert it, or change the price",
+ "data": {
+  "does": "insert or update",
+  "each": [
+   {
+    "name": "PostgreSQL",
+    "sql": "INSERT INTO price (id, amount)\nVALUES (1, 25)\nON CONFLICT (id)\nDO UPDATE SET amount = EXCLUDED.amount",
+    "lit": [
+     "ON CONFLICT (id)",
+     "EXCLUDED.amount"
+    ],
+    "say": "You name the key that may collide. EXCLUDED is the row that was not let in."
+   },
+   {
+    "name": "MySQL",
+    "sql": "INSERT INTO price (id, amount)\nVALUES (1, 25) AS new\nON DUPLICATE KEY UPDATE\n  amount = new.amount",
+    "lit": [
+     "AS new",
+     "ON DUPLICATE KEY UPDATE"
+    ],
+    "say": "Any unique key can be the one that collides. The new row gets a name of your choice."
+   },
+   {
+    "name": "Oracle",
+    "sql": "MERGE INTO price p\nUSING (SELECT 1 AS id, 25 AS amount\n  FROM dual) n\nON (p.id = n.id)\nWHEN MATCHED THEN\n  UPDATE SET p.amount = n.amount\nWHEN NOT MATCHED THEN\n  INSERT (id, amount)\n  VALUES (n.id, n.amount)",
+    "lit": [
+     "MERGE INTO",
+     "WHEN MATCHED",
+     "WHEN NOT MATCHED"
+    ],
+    "say": "The new rows are a table. For each row it is decided whether a partner exists."
+   },
+   {
+    "name": "SQL Server",
+    "sql": "MERGE INTO price AS p\nUSING (VALUES (1, 25)) AS n (id, amount)\nON p.id = n.id\nWHEN MATCHED THEN\n  UPDATE SET amount = n.amount\nWHEN NOT MATCHED THEN\n  INSERT (id, amount)\n  VALUES (n.id, n.amount);",
+    "lit": [
+     "MERGE INTO",
+     "WHEN MATCHED",
+     "WHEN NOT MATCHED"
+    ],
+    "say": "Nearly the same as in Oracle. The semicolon at the end is required here."
+   }
+  ]
+ }
+}

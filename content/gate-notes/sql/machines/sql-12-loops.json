@@ -1,0 +1,43 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "A step that runs twenty times",
+ "hint": "Switch to the join and compare the pages.",
+ "wide": true,
+ "data": {
+  "db": "busy",
+  "asks": {
+   "r0": "SELECT * FROM look($q$SELECT p.name,\n  (SELECT count(*) FROM booking b\n   WHERE b.pid = p.pid) AS trips\nFROM passenger p\nWHERE p.pid <= 20$q$)",
+   "r1": "SELECT * FROM look($q$SELECT p.name, count(b.pnr) AS trips\nFROM passenger p\nLEFT JOIN booking b ON b.pid = p.pid\nWHERE p.pid <= 20\nGROUP BY p.pid$q$)"
+  },
+  "start": "For 20 passengers we want the number of their bookings. The subquery stands in the SELECT list.",
+  "show": "pages",
+  "plans": [
+   {
+    "name": "subquery",
+    "ask": "r0",
+    "sql": "SELECT p.name,\n  (SELECT count(*) FROM booking b\n   WHERE b.pid = p.pid) AS trips\nFROM passenger p\nWHERE p.pid <= 20",
+    "end": [
+     "About 3500 pages for 20 numbers",
+     "booking has 177 pages, and it was read 20 times. The plan shows one line with loops=20, so it is easy to miss."
+    ],
+    "say": {
+     "p": [
+      "Index Scan on passenger",
+      "20 passengers. For each of them the SubPlan below it runs."
+     ]
+    }
+   },
+   {
+    "name": "join and GROUP BY",
+    "ask": "r1",
+    "sql": "SELECT p.name, count(b.pnr) AS trips\nFROM passenger p\nLEFT JOIN booking b ON b.pid = p.pid\nWHERE p.pid <= 20\nGROUP BY p.pid",
+    "end": [
+     "The same 20 numbers",
+     "booking is read once. That is a twentieth of the work."
+    ]
+   }
+  ],
+  "label": "Written as"
+ }
+}

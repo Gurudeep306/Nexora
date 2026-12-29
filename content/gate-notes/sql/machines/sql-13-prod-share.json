@@ -1,0 +1,10 @@
+{
+ "kind": "sql",
+ "view": "lens/steps",
+ "title": "Total so far, divided by the whole",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE sales (name text, v integer); INSERT INTO sales VALUES ('Pen', 5), ('Lamp', 50), ('Mug', 15), ('Bag', 30);",
+  "sql": "SELECT name, v,\n  100 * sum(v) OVER (ORDER BY v DESC, name)\n    / sum(v) OVER () AS share\nFROM sales\nORDER BY v DESC, name"
+ }
+}

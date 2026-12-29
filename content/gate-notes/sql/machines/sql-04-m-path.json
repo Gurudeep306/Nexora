@@ -33,7 +33,7 @@
       ]
     },
     "asks": {
-      "keys": "SELECT r.relname, a.attname, f.relname, b.attname\nFROM pg_constraint c\nJOIN pg_class r ON r.oid = c.conrelid\nJOIN pg_class f ON f.oid = c.confrelid\nJOIN pg_attribute a ON a.attrelid = r.oid AND a.attnum = c.conkey[1]\nJOIN pg_attribute b ON b.attrelid = f.oid AND b.attnum = c.confkey[1]\nWHERE c.contype = 'f'\nORDER BY 1, 2",
+      "keys": "SELECT r.relname, a.attname, f.relname, b.attname\nFROM pg_constraint c\nJOIN pg_class r ON r.oid = c.conrelid\nJOIN pg_class f ON f.oid = c.confrelid\nJOIN pg_attribute a ON a.attrelid = r.oid AND a.attnum = c.conkey[1]\nJOIN pg_attribute b ON b.attrelid = f.oid AND b.attnum = c.confkey[1]\nWHERE c.contype = 'f'\nORDER BY 1, 2, 3, 4",
       "a": "SELECT p.name, r.seats_left\nFROM passenger p\nJOIN booking b ON b.pid = p.pid\nJOIN run r ON r.train_no = b.train_no AND r.day = b.day\nJOIN train t ON t.train_no = r.train_no\nWHERE t.name = 'Western Night'",
       "b": "SELECT DISTINCT s.city\nFROM passenger p\nJOIN booking b ON b.pid = p.pid\nJOIN run r ON r.train_no = b.train_no AND r.day = b.day\nJOIN train t ON t.train_no = r.train_no\nJOIN station s ON s.code = t.from_code\nWHERE p.name = 'Meera Nair'",
       "c": "SELECT p.name, m.amount\nFROM passenger p\nJOIN booking b ON b.pid = p.pid\nJOIN payment m ON m.pnr = b.pnr\nWHERE m.method = 'Cash'",

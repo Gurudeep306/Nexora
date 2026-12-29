@@ -1,0 +1,17 @@
+{
+  "kind": "sql",
+  "view": "windows/slide",
+  "title": "The two highest salaries of Engineering",
+  "hint": "Dev and Esha share the third value.",
+  "data": {
+    "db": "company",
+    "windows": [
+      "level"
+    ],
+    "key": "name",
+    "lit": [
+      "dense_rank()"
+    ],
+    "sql": "SELECT name, dept_id, salary,\n  dense_rank() OVER\n    (PARTITION BY dept_id\n     ORDER BY salary DESC) AS level\nFROM emp\nWHERE dept_id IN (10, 20)"
+  }
+}

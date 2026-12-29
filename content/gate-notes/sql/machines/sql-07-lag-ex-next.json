@@ -1,0 +1,17 @@
+{
+  "kind": "sql",
+  "view": "windows/slide",
+  "title": "The next journey of each passenger",
+  "hint": "The arm never reaches into another part.",
+  "data": {
+    "db": "railway",
+    "windows": [
+      "next"
+    ],
+    "key": "day",
+    "lit": [
+      "lead(day)"
+    ],
+    "sql": "SELECT pid, day,\n  lead(day) OVER\n    (PARTITION BY pid\n     ORDER BY day) AS next\nFROM booking\nWHERE pid <= 3"
+  }
+}

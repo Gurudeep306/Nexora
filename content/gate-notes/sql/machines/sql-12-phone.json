@@ -1,0 +1,120 @@
+{
+ "kind": "sql",
+ "view": "story/tell",
+ "title": "An index on two columns is a phone book",
+ "hint": "Watch which entries stand together.",
+ "wide": true,
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE b (train text, day integer);\nINSERT INTO b SELECT t, d FROM (VALUES ('A'), ('B'), ('C')) x(t), generate_series(1, 3) d;",
+  "asks": {
+   "td": "SELECT train, day FROM b ORDER BY train, day",
+   "dt": "SELECT day, train FROM b ORDER BY day, train"
+  },
+  "keys": {
+   "td": [
+    "train",
+    "day"
+   ],
+   "dt": [
+    "train",
+    "day"
+   ]
+  },
+  "steps": [
+   {
+    "title": "Sorted by train, then by day",
+    "text": "Like last name, then first name. Only among equal trains do the days stand in order.",
+    "show": [
+     {
+      "of": "td",
+      "as": "book",
+      "name": "index (train, day)",
+      "lit": {}
+     }
+    ]
+   },
+   {
+    "title": "train = 'B'",
+    "text": "All entries stand together. One walk to the first of them, then read on.",
+    "show": [
+     {
+      "of": "td",
+      "as": "book",
+      "name": "index (train, day)",
+      "lit": {
+       "B/1": "now",
+       "B/2": "now",
+       "B/3": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "train = 'B' and day >= 2",
+    "text": "Still one block. The first column with =, then a range on the second.",
+    "show": [
+     {
+      "of": "td",
+      "as": "book",
+      "name": "index (train, day)",
+      "lit": {
+       "B/2": "now",
+       "B/3": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "day = 2",
+    "text": "Scattered over the whole book, like all people with the first name Ravi.",
+    "show": [
+     {
+      "of": "td",
+      "as": "book",
+      "name": "index (train, day)",
+      "lit": {
+       "A/2": "bad",
+       "B/2": "bad",
+       "C/2": "bad"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Now sort by day first",
+    "text": "For this question it is the right book: day 2 stands together.",
+    "show": [
+     {
+      "of": "dt",
+      "as": "book",
+      "name": "index (day, train)",
+      "lit": {
+       "A/2": "now",
+       "B/2": "now",
+       "C/2": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "But train = 'B' and day >= 2 is torn apart",
+    "text": "Between the two entries stands one of another train. With a long range there are thousands.",
+    "result": "Put = first, the range last",
+    "show": [
+     {
+      "of": "dt",
+      "as": "book",
+      "name": "index (day, train)",
+      "lit": {
+       "B/2": "now",
+       "C/2": "bad",
+       "A/3": "bad",
+       "B/3": "now"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

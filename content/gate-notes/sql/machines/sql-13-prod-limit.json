@@ -1,0 +1,55 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "The time limit stands in ON",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE step (who text, what text, at timestamp); INSERT INTO step VALUES ('Asha', 'view', '2026-03-01 10:00'), ('Asha', 'cart', '2026-03-01 10:05'), ('Asha', 'pay', '2026-03-01 10:09'), ('Ravi', 'view', '2026-03-01 11:00'), ('Ravi', 'cart', '2026-03-01 11:20'), ('Divya', 'view', '2026-03-01 09:15'), ('Omar', 'pay', '2026-03-01 09:50'), ('Omar', 'view', '2026-03-01 10:20'), ('Omar', 'cart', '2026-03-01 10:22'), ('Zoya', 'cart', '2026-03-01 09:00'), ('Zoya', 'view', '2026-03-01 09:30');",
+  "asks": {
+   "a": "SELECT v.who, to_char(v.at, 'HH24:MI') AS view, to_char(p.at, 'HH24:MI') AS pay FROM step v LEFT JOIN step p ON p.who = v.who AND p.what = 'pay' WHERE v.what = 'view' ORDER BY v.who",
+   "b": "SELECT v.who, to_char(v.at, 'HH24:MI') AS view, to_char(p.at, 'HH24:MI') AS pay FROM step v LEFT JOIN step p ON p.who = v.who AND p.what = 'pay' AND p.at > v.at AND p.at <= v.at + INTERVAL '10 min' WHERE v.what = 'view' ORDER BY v.who"
+  },
+  "steps": [
+   {
+    "title": "Every viewer with a payment",
+    "text": "The LEFT JOIN keeps all five viewers. Two of them have paid, but Omar did it before the view.",
+    "sql": "SELECT count(DISTINCT v.who),\n  count(DISTINCT p.who)\nFROM step v\nLEFT JOIN step p\n  ON p.who = v.who\n  AND p.what = 'pay'\n  AND p.at > v.at\n  AND p.at <= v.at\n    + INTERVAL '10 min'\nWHERE v.what = 'view'",
+    "lit": [
+     "ON p.who = v.who",
+     "AND p.what = 'pay'"
+    ],
+    "show": [
+     {
+      "of": "a",
+      "as": "v",
+      "name": "viewers",
+      "lit": {
+       "Asha": "now",
+       "Omar": "bad"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Only payments in the ten minutes count",
+    "text": "A payment outside is no partner any more. The viewer stays in the list, with NULL.",
+    "sql": "SELECT count(DISTINCT v.who),\n  count(DISTINCT p.who)\nFROM step v\nLEFT JOIN step p\n  ON p.who = v.who\n  AND p.what = 'pay'\n  AND p.at > v.at\n  AND p.at <= v.at\n    + INTERVAL '10 min'\nWHERE v.what = 'view'",
+    "lit": [
+     "AND p.at > v.at",
+     "AND p.at <= v.at"
+    ],
+    "show": [
+     {
+      "of": "b",
+      "as": "v",
+      "name": "viewers",
+      "lit": {
+       "Asha": "now"
+      }
+     }
+    ],
+    "result": "1 of 5"
+   }
+  ]
+ }
+}

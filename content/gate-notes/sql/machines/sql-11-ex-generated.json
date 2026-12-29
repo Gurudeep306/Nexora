@@ -1,0 +1,32 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "No trigger needed",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE bill (id integer PRIMARY KEY, amount integer, tax integer GENERATED ALWAYS AS (amount * 5 / 100) STORED);",
+  "script": [
+   "INSERT INTO bill (id, amount) VALUES (1, 1180)",
+   "UPDATE bill SET amount = 2000",
+   "UPDATE bill SET tax = 0"
+  ],
+  "watch": {
+   "bill": "TABLE bill"
+  },
+  "start": "tax is GENERATED ALWAYS AS (amount * 5 / 100) STORED.",
+  "say": [
+   [
+    "The tax is worked out",
+    "One line in CREATE TABLE does it."
+   ],
+   [
+    "It follows",
+    "The column is worked out again with every change."
+   ],
+   [
+    "And nobody can change it",
+    "A trigger would have to defend itself against this."
+   ]
+  ]
+ }
+}

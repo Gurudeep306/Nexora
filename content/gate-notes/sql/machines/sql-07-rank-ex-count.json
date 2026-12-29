@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "RANK without a window",
+  "hint": "Each row counts the rows that are dearer.",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT class, amount,\n  1 + (SELECT count(*)\n       FROM fare g\n       WHERE g.amount > f.amount)\n    AS place\nFROM fare f\nWHERE train_no < 29300"
+  }
+}

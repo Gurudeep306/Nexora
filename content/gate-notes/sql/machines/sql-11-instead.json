@@ -1,0 +1,40 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "A change that has two possible places",
+ "hint": "First refused, then explained, then done.",
+ "wide": true,
+ "data": {
+  "db": "railway",
+  "setup": "CREATE VIEW ticket AS SELECT b.pnr, p.name, b.train_no, b.status FROM booking b JOIN passenger p USING (pid);\nCREATE FUNCTION rename_ticket() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN\n  IF TG_OP = 'DELETE' THEN UPDATE booking SET status = 'CAN', seat_no = NULL WHERE pnr = OLD.pnr; RETURN OLD; END IF;\n  UPDATE booking SET pid = (SELECT min(pid) FROM passenger WHERE name = NEW.name) WHERE pnr = OLD.pnr; RETURN NEW;\nEND $$;",
+  "script": [
+   "UPDATE ticket SET name = 'Zoya Sheikh'\nWHERE pnr = 4108",
+   "CREATE TRIGGER t INSTEAD OF UPDATE OR DELETE ON ticket\nFOR EACH ROW EXECUTE FUNCTION rename_ticket()",
+   "UPDATE ticket SET name = 'Zoya Sheikh'\nWHERE pnr = 4108",
+   "DELETE FROM ticket WHERE pnr = 4107"
+  ],
+  "watch": {
+   "ticket": "SELECT * FROM ticket WHERE pnr IN (4107, 4108) ORDER BY pnr",
+   "booking": "SELECT pnr, pid, status FROM booking WHERE pnr IN (4107, 4108) ORDER BY pnr"
+  },
+  "start": "The view ticket joins booking with passenger. Zoya (pid 8) takes over the ticket of Divya (pid 5).",
+  "say": [
+   [
+    "PostgreSQL refuses",
+    "Shall Divya get a new name, or the ticket a new passenger? The view cannot know what you mean."
+   ],
+   [
+    "You say what it means",
+    "The function will be run in the place of the change: it looks up the passenger and changes booking.pid."
+   ],
+   [
+    "The same statement again",
+    "booking has the new pid. The table passenger was not touched."
+   ],
+   [
+    "And a DELETE",
+    "The function decided: a deleted ticket is a cancelled booking. The row stays."
+   ]
+  ]
+ }
+}

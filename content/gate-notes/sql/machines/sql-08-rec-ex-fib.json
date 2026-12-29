@@ -1,0 +1,17 @@
+{
+  "kind": "sql",
+  "view": "windows/rounds",
+  "title": "Two numbers make the next one",
+  "hint": "A round sees one row, so the row must carry both.",
+  "data": {
+    "db": "empty",
+    "sql": "WITH RECURSIVE f AS (\n  SELECT 1 AS a, 1 AS b\n  UNION ALL\n  SELECT b, a + b\n  FROM f\n  WHERE b < 10\n)\nSELECT a FROM f",
+    "parts": [
+      "SELECT 1 AS a, 1 AS b",
+      "SELECT b, a + b\n  FROM f\n  WHERE b < 10"
+    ],
+    "say": {
+      "stop": "The last b is 13, and 13 < 10 is not true. The rows are finished."
+    }
+  }
+}

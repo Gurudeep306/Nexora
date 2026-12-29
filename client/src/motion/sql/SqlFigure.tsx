@@ -11,7 +11,8 @@ import './sql.css'
 const FILES = import.meta.glob<{ views: Views }>('./views/*.ts')
 const loaded = new Map<string, Promise<{ views: Views }>>()
 function load(file: string) {
-  if (!loaded.has(file)) loaded.set(file, FILES[`./views/${file}.ts`]())
+  // Plans are drawn with panels of the Databases course, whose styles only they need.
+  if (!loaded.has(file)) loaded.set(file, file === 'plans' ? import('../database/database.css').then(() => FILES['./views/plans.ts']()) : FILES[`./views/${file}.ts`]())
   return loaded.get(file)!
 }
 

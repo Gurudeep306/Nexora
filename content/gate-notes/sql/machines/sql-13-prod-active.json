@@ -1,0 +1,134 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "The first month is new, every later one a return",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE visit (who text, day date, PRIMARY KEY (who, day)); INSERT INTO visit VALUES ('Asha', '2026-01-05'), ('Asha', '2026-01-20'), ('Asha', '2026-02-03'), ('Asha', '2026-03-10'), ('Asha', '2026-03-20'), ('Ravi', '2026-01-12'), ('Ravi', '2026-03-02'), ('Divya', '2026-01-25'), ('Omar', '2026-02-14'), ('Omar', '2026-03-05'), ('Zoya', '2026-02-20'), ('Kabir', '2026-03-15');",
+  "asks": {
+   "bars": "SELECT who AS lane, extract(month FROM day)::int AS a, extract(month FROM day)::int + 1 AS b FROM (SELECT DISTINCT who, date_trunc('month', day) AS day FROM visit) t ORDER BY min(day) OVER (PARTITION BY who), who <> 'Asha', who, day",
+   "m": "SELECT to_char(month, 'Mon') AS month, count(*) AS active, count(*) FILTER (WHERE month = first) AS new, count(*) FILTER (WHERE month > first) AS returning FROM (SELECT who, month, min(month) OVER (PARTITION BY who) AS first FROM (SELECT DISTINCT who, date_trunc('month', day) AS month FROM visit) a) b GROUP BY b.month ORDER BY b.month"
+  },
+  "steps": [
+   {
+    "title": "One box for each person and month",
+    "text": "Asha came twice in January, but there is only one box. Now boxes can be counted.",
+    "bars": {
+     "of": "bars",
+     "span": 4.2,
+     "unit": "month",
+     "ticks": [
+      1,
+      2,
+      3
+     ]
+    },
+    "show": [
+     {
+      "of": "m",
+      "as": "m",
+      "name": "months",
+      "only": []
+     }
+    ]
+   },
+   {
+    "title": "The first box of each person",
+    "text": "Here the person is new: three in January, two in February, one in March. Everybody is new exactly once.",
+    "bars": {
+     "of": "bars",
+     "span": 4.2,
+     "unit": "month",
+     "ticks": [
+      1,
+      2,
+      3
+     ],
+     "lit": {
+      "Asha@1": "now",
+      "Ravi@1": "now",
+      "Divya@1": "now",
+      "Omar@2": "now",
+      "Zoya@2": "now",
+      "Kabir@3": "now"
+     }
+    },
+    "show": [
+     {
+      "of": "m",
+      "as": "m",
+      "name": "months",
+      "only": []
+     }
+    ],
+    "result": "6 people"
+   },
+   {
+    "title": "Every later box is a return",
+    "text": "Ravi was away in February and came back in March. That counts as returning too.",
+    "bars": {
+     "of": "bars",
+     "span": 4.2,
+     "unit": "month",
+     "ticks": [
+      1,
+      2,
+      3
+     ],
+     "lit": {
+      "Asha@2": "done",
+      "Asha@3": "done",
+      "Ravi@3": "done",
+      "Omar@3": "done"
+     }
+    },
+    "show": [
+     {
+      "of": "m",
+      "as": "m",
+      "name": "months",
+      "only": []
+     }
+    ]
+   },
+   {
+    "title": "Count each column",
+    "text": "Active is new plus returning. The number of active people hardly moves, but more and more of them come back.",
+    "bars": {
+     "of": "bars",
+     "span": 4.2,
+     "unit": "month",
+     "ticks": [
+      1,
+      2,
+      3
+     ],
+     "lit": {
+      "Asha@1": "now",
+      "Ravi@1": "now",
+      "Divya@1": "now",
+      "Omar@2": "now",
+      "Zoya@2": "now",
+      "Kabir@3": "now",
+      "Asha@2": "done",
+      "Asha@3": "done",
+      "Ravi@3": "done",
+      "Omar@3": "done"
+     }
+    },
+    "show": [
+     {
+      "of": "m",
+      "as": "m",
+      "name": "months",
+      "lit": {
+       "new": "now",
+       "returning": "seen"
+      }
+     }
+    ],
+    "result": "3 months"
+   }
+  ]
+ }
+}

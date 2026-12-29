@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "As high as all of them",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE fare (train integer, amount integer);\nINSERT INTO fare VALUES (29101, 540), (29205, 1180), (29311, 310), (29417, 1490);",
+    "sql": "SELECT train\nFROM fare\nWHERE amount >= ALL (\n  SELECT amount FROM fare)"
+  }
+}

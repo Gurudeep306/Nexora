@@ -1,0 +1,18 @@
+{
+ "kind": "sql",
+ "view": "inject/login",
+ "title": "A name with an apostrophe",
+ "data": {
+  "setup": "CREATE TABLE member (login text PRIMARY KEY, pin text, city text);\nINSERT INTO member VALUES ('asha', '4821', 'Delhi'), ('meera', '7745', 'Mumbai'), ('ravi', '1190', 'Jaipur');",
+  "member": "SELECT * FROM member ORDER BY login",
+  "template": "SELECT login, city FROM member\nWHERE login = '§' AND pin = '0000'",
+  "tries": [
+   "d'souza"
+  ],
+  "unasked": [
+   "d'souza"
+  ],
+  "asks": {},
+  "start": "Nobody means any harm here. A visitor is called d'souza."
+ }
+}

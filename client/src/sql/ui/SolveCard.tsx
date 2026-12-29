@@ -27,11 +27,14 @@ export interface SolveProblem<N> extends Omit<Problem, 'solutions' | 'wrong'> {
   tags?: string[]
   /** What the right answer gives on the tables of the lesson. */
   expected?: Rows
+  /** The lesson to open again when this problem of a timed test is not solved. */
+  revise?: { id: string; title: string }
 }
 
 const LEVEL = { easy: 'Easy', medium: 'Medium', hard: 'Hard' }
 
-export function SolveCard<N>({ p, draw, onTried, solved }: { p: SolveProblem<N>; draw: (n: N) => ReactNode; onTried?: (ok: boolean) => void; solved?: boolean }) {
+/** `alone`: a timed test is running, so no topic, no hints, no solution and no word on where the mistake is. */
+export function SolveCard<N>({ p, draw, onTried, solved, alone }: { p: SolveProblem<N>; draw: (n: N) => ReactNode; onTried?: (ok: boolean) => void; solved?: boolean; alone?: boolean }) {
   const [hints, setHints] = useState(0)
   const [answer, setAnswer] = useState(false)
   const [want, setWant] = useState(false)
@@ -43,7 +46,7 @@ export function SolveCard<N>({ p, draw, onTried, solved }: { p: SolveProblem<N>;
         <p className="sv-title">{p.title}</p>
         <p className="sv-meta">
           {LEVEL[p.level]}
-          {p.tags?.map((t) => <span key={t}> · {t}</span>)}
+          {!alone && p.tags?.map((t) => <span key={t}> · {t}</span>)}
           {done && <span className="sv-done"> · Solved</span>}
         </p>
       </header>
@@ -65,17 +68,17 @@ export function SolveCard<N>({ p, draw, onTried, solved }: { p: SolveProblem<N>;
           if (v.ok) setDone(true)
           onTried?.(v.ok)
         }}
-        verdict={(v) => <Said v={v} why={v.known === undefined ? undefined : p.wrong?.[v.known]?.why} draw={draw} />}
+        verdict={(v) => <Said v={v} alone={alone} why={alone || v.known === undefined ? undefined : p.wrong?.[v.known]?.why} draw={draw} />}
       />
       {hints > 0 && (
         <ol className="sv-hints">
           {all.slice(0, hints).map((h, i) => <li key={i}>{draw(h)}</li>)}
         </ol>
       )}
-      <div className="sp-bar">
+      {!alone && <div className="sp-bar">
         {hints < all.length && <Button size="sm" variant="ghost" onClick={() => setHints(hints + 1)}>{hints ? 'Next hint' : 'Hint'} ({hints + 1} of {all.length})</Button>}
         <Button size="sm" variant="ghost" aria-expanded={answer} onClick={() => setAnswer(!answer)}>{answer ? 'Hide solution' : 'Show solution'}</Button>
-      </div>
+      </div>}
       {answer && (
         <div className="sv-answer">
           {p.solutions.map((s, i) => (
@@ -91,9 +94,10 @@ export function SolveCard<N>({ p, draw, onTried, solved }: { p: SolveProblem<N>;
   )
 }
 
-function Said<N>({ v, why, draw }: { v: Verdict; why?: N; draw: (n: N) => ReactNode }) {
+function Said<N>({ v, why, draw, alone }: { v: Verdict; alone?: boolean; why?: N; draw: (n: N) => ReactNode }) {
   if (v.ok) return <p className="sv-ok" role="status"><b>Correct.</b> {v.cases > 1 ? `It gives the right rows on all ${v.cases} sets of tables, the hard ones too.` : 'It gives the right rows.'}</p>
   const d = v.diff!
+  if (alone && v.at && v.passed > 0 && d.kind !== 'error') return <p className="sv-no" role="status"><b>Not yet.</b> It is right on the tables above, and wrong on others that you do not see.</p>
   const wrong = [...(d.missing ?? []).map((r) => ({ r, m: 'missing' as const })), ...(d.extra ?? []).map((r) => ({ r, m: 'extra' as const }))]
   return (
     <div className="sv-no" role="status">

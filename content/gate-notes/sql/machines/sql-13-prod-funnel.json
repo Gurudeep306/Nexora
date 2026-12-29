@@ -1,0 +1,96 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "People left after each step",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE step (who text, what text, at timestamp); INSERT INTO step VALUES ('Asha', 'view', '2026-03-01 10:00'), ('Asha', 'cart', '2026-03-01 10:05'), ('Asha', 'pay', '2026-03-01 10:09'), ('Ravi', 'view', '2026-03-01 11:00'), ('Ravi', 'cart', '2026-03-01 11:20'), ('Divya', 'view', '2026-03-01 09:15'), ('Omar', 'pay', '2026-03-01 09:50'), ('Omar', 'view', '2026-03-01 10:20'), ('Omar', 'cart', '2026-03-01 10:22'), ('Zoya', 'cart', '2026-03-01 09:00'), ('Zoya', 'view', '2026-03-01 09:30');",
+  "asks": {
+   "loose": "SELECT what AS lane, 0 AS a, count(DISTINCT who) AS b, count(DISTINCT who) AS label FROM step GROUP BY what ORDER BY 3 DESC",
+   "strict": "WITH p AS (SELECT who, min(at) FILTER (WHERE what = 'view') AS view, min(at) FILTER (WHERE what = 'cart') AS cart, min(at) FILTER (WHERE what = 'pay') AS pay FROM step GROUP BY who) SELECT 'view' AS lane, 0 AS a, count(view) AS b, count(view) AS label FROM p UNION ALL SELECT 'cart', 0, count(*) FILTER (WHERE view < cart), count(*) FILTER (WHERE view < cart) FROM p UNION ALL SELECT 'pay', 0, count(*) FILTER (WHERE view < cart AND cart < pay), count(*) FILTER (WHERE view < cart AND cart < pay) FROM p",
+   "p": "SELECT who, to_char(min(at) FILTER (WHERE what = 'view'), 'HH24:MI') AS view, to_char(min(at) FILTER (WHERE what = 'cart'), 'HH24:MI') AS cart, to_char(min(at) FILTER (WHERE what = 'pay'), 'HH24:MI') AS pay FROM step GROUP BY who ORDER BY who"
+  },
+  "steps": [
+   {
+    "title": "Count each step for itself",
+    "text": "Five looked, four had something in the cart, two paid. This looks good, but nobody checked the order.",
+    "bars": {
+     "of": "loose",
+     "span": 5.6,
+     "unit": "people",
+     "ticks": [
+      0,
+      2,
+      4
+     ]
+    },
+    "show": [
+     {
+      "of": "p",
+      "as": "p",
+      "name": "one row for each person"
+     }
+    ]
+   },
+   {
+    "title": "Two people did it in another order",
+    "text": "Zoya's cart at 9:00 is older than the view. Omar had paid at 9:50, half an hour before the view.",
+    "bars": {
+     "of": "loose",
+     "span": 5.6,
+     "unit": "people",
+     "ticks": [
+      0,
+      2,
+      4
+     ],
+     "lit": {
+      "cart@0": "bad",
+      "pay@0": "bad"
+     }
+    },
+    "show": [
+     {
+      "of": "p",
+      "as": "p",
+      "name": "one row for each person",
+      "lit": {
+       "Zoya": "bad",
+       "Omar": "bad"
+      }
+     }
+    ]
+   },
+   {
+    "title": "View before cart, cart before pay",
+    "text": "Now each step needs the one before it. Asha, Ravi and Omar reach the cart, and only Asha pays.",
+    "bars": {
+     "of": "strict",
+     "span": 5.6,
+     "unit": "people",
+     "ticks": [
+      0,
+      2,
+      4
+     ],
+     "lit": {
+      "view@0": "now",
+      "cart@0": "now",
+      "pay@0": "now"
+     }
+    },
+    "show": [
+     {
+      "of": "p",
+      "as": "p",
+      "name": "one row for each person",
+      "lit": {
+       "Asha": "now"
+      }
+     }
+    ],
+    "result": "5, 3, 1"
+   }
+  ]
+ }
+}

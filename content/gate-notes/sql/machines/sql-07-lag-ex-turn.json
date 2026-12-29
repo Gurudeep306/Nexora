@@ -1,0 +1,17 @@
+{
+  "kind": "sql",
+  "view": "windows/slide",
+  "title": "Turn the order round",
+  "hint": "The lowest salary is now the first row.",
+  "data": {
+    "db": "company",
+    "windows": [
+      "least"
+    ],
+    "key": "name",
+    "lit": [
+      "ORDER BY salary"
+    ],
+    "sql": "SELECT name, salary,\n  first_value(name) OVER\n    (ORDER BY salary) AS least\nFROM emp\nWHERE dept_id <> 10"
+  }
+}

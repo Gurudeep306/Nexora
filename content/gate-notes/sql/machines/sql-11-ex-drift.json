@@ -1,0 +1,23 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "The total that slowly goes wrong",
+ "data": {
+  "db": "railway",
+  "setup": "CREATE FUNCTION count_seats() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN\n  IF TG_OP = 'INSERT' THEN UPDATE run SET seats_left = seats_left - 1 WHERE train_no = NEW.train_no AND day = NEW.day;\n  ELSE UPDATE run SET seats_left = seats_left + 1 WHERE train_no = OLD.train_no AND day = OLD.day; END IF;\n  RETURN NULL;\nEND $$;\nCREATE TRIGGER seats AFTER INSERT OR DELETE ON booking FOR EACH ROW EXECUTE FUNCTION count_seats();",
+  "script": [
+   "UPDATE booking\nSET train_no = 29417, day = '2027-01-21', seat_no = 'B1-9'\nWHERE pnr = 4112"
+  ],
+  "watch": {
+   "booking": "SELECT pnr, train_no, day FROM booking WHERE pnr = 4112",
+   "run": "SELECT train_no, day, seats_left FROM run WHERE train_no IN (29102, 29417) ORDER BY train_no, day"
+  },
+  "start": "This trigger is only for INSERT OR DELETE. John has seat C1-12 in train 29102 and wants to go by 29417 instead.",
+  "say": [
+   [
+    "The booking moves to another train",
+    "Neither number has changed. 29102 has one free seat more than it says, 29417 one less. An UPDATE is a leaving and an arriving, and both rows must be told."
+   ]
+  ]
+ }
+}

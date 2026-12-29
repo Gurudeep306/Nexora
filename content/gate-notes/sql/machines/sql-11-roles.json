@@ -1,0 +1,39 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "The counter tries four statements",
+ "hint": "What is not allowed is refused. Nobody has to forbid it.",
+ "wide": true,
+ "data": {
+  "db": "railway",
+  "setup": "CREATE ROLE counter;\nGRANT SELECT ON fare TO counter;\nGRANT SELECT, INSERT ON booking TO counter;",
+  "script": [
+   "SET ROLE counter;\nSELECT count(*) FROM fare",
+   "UPDATE fare SET amount = 1 WHERE train_no = 29101",
+   "INSERT INTO booking VALUES\n  (4114, 8, 29101, '2027-01-16', NULL, 'WL')",
+   "DELETE FROM booking WHERE pnr = 4114"
+  ],
+  "watch": {
+   "fare": "SELECT train_no, class, amount FROM fare WHERE train_no = 29101"
+  },
+  "start": "The role counter has the right to read fare and to read and add bookings. Nothing else.",
+  "say": [
+   [
+    "Read the fares",
+    "SELECT on fare was given. It works."
+   ],
+   [
+    "Change a fare",
+    "UPDATE was never given. The table stays as it is."
+   ],
+   [
+    "Add a booking",
+    "INSERT on booking was given."
+   ],
+   [
+    "Take it back",
+    "Not even its own row. INSERT and DELETE are two rights."
+   ]
+  ]
+ }
+}

@@ -286,7 +286,7 @@ $540 + 1180 + 2150$
 :::
 
 :::answer
-**3870.** The join has $1 + 2 + 3 + 4 = 10$ rows for four payments, and for a million payments half a billion. Window functions, chapter 7, do it in one pass.
+**3870.** The join has $1 + 2 + 3 + 4 = 10$ rows for four payments, and for a million payments half a billion. [A window function](lesson:over-and-partition) does it in one pass.
 :::
 ::::
 

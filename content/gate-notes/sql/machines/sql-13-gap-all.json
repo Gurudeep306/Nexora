@@ -1,0 +1,66 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "The size of the run beside each day",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE visits (day date PRIMARY KEY, people integer); INSERT INTO visits VALUES ('2026-03-01', 80), ('2026-03-02', 120), ('2026-03-03', 150), ('2026-03-04', 100), ('2026-03-05', 60), ('2026-03-06', 200);",
+  "asks": {
+   "a": "SELECT to_char(day, 'FMDD Mon') AS day, people FROM visits ORDER BY visits.day",
+   "b": "SELECT to_char(day, 'FMDD Mon') AS day, people, count(*) OVER (PARTITION BY label) AS size FROM (SELECT day, people, day - (row_number() OVER (ORDER BY day))::int AS label FROM visits WHERE people >= 100) t ORDER BY t.day",
+   "c": "SELECT to_char(day, 'FMDD Mon') AS day, people, size FROM (SELECT day, people, count(*) OVER (PARTITION BY label) AS size FROM (SELECT day, people, day - (row_number() OVER (ORDER BY day))::int AS label FROM visits WHERE people >= 100) t) u WHERE size >= 3 ORDER BY u.day"
+  },
+  "steps": [
+   {
+    "title": "Keep the crowded days",
+    "text": "The filter comes first. 1 and 5 March go, and their absence makes the holes between the runs.",
+    "show": [
+     {
+      "of": "a",
+      "as": "v",
+      "name": "visits",
+      "marks": {
+       "1 Mar": "no",
+       "2 Mar": "yes",
+       "3 Mar": "yes",
+       "4 Mar": "yes",
+       "5 Mar": "no",
+       "6 Mar": "yes"
+      }
+     }
+    ]
+   },
+   {
+    "title": "How long is my run?",
+    "text": "The label finds the runs, and a window counts the rows of each run. Every day keeps its row.",
+    "show": [
+     {
+      "of": "b",
+      "as": "v",
+      "name": "crowded",
+      "lit": {
+       "size": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Runs of three or more",
+    "text": "All three days of the run come out, not only the last one.",
+    "show": [
+     {
+      "of": "c",
+      "as": "v",
+      "name": "the answer",
+      "lit": {
+       "2 Mar": "done",
+       "3 Mar": "done",
+       "4 Mar": "done"
+      }
+     }
+    ],
+    "result": "3 rows"
+   }
+  ]
+ }
+}

@@ -1,0 +1,117 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "A sentence becomes a list of stems",
+ "data": {
+  "db": "empty",
+  "asks": {
+   "t": "SELECT 'The trains were running late'",
+   "w": "SELECT token AS word, row_number() OVER ()::integer AS place FROM ts_parse('default', 'The trains were running late') WHERE tokid <> 12",
+   "k": "SELECT token AS word, CASE WHEN cardinality(ts_lexize('english_stem', token)) = 0 THEN '·' ELSE (ts_lexize('english_stem', token))[1] END AS stem, row_number() OVER ()::integer AS place FROM ts_parse('default', 'The trains were running late') WHERE tokid <> 12",
+   "v": "SELECT lexeme AS stem, positions[1] AS place FROM unnest(to_tsvector('english', 'The trains were running late')) ORDER BY 2",
+   "q": "SELECT q AS search, to_tsquery('english', q)::text AS stem, to_tsvector('english', 'The trains were running late') @@ to_tsquery('english', q) AS matches FROM (VALUES ('Runs'), ('ran')) t(q)"
+  },
+  "steps": [
+   {
+    "title": "Cut the text into words",
+    "text": "Each word gets its place, from 1. The places will be needed for phrases.",
+    "doc": {
+     "of": "t"
+    },
+    "show": [
+     {
+      "of": "w",
+      "as": "a",
+      "name": "words"
+     }
+    ]
+   },
+   {
+    "title": "Leave out the stop words",
+    "text": "The and were stand in nearly every text. They help nobody to find this one.",
+    "doc": {
+     "of": "t",
+     "lit": [
+      "The",
+      "were"
+     ]
+    },
+    "show": [
+     {
+      "of": "k",
+      "as": "a",
+      "name": "words",
+      "lit": {
+       "The": "now",
+       "were": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Cut off the endings",
+    "text": "Trains becomes train, running becomes run. The stem need not be a real word.",
+    "doc": {
+     "of": "t",
+     "lit": [
+      "trains",
+      "running",
+      "late"
+     ]
+    },
+    "show": [
+     {
+      "of": "k",
+      "as": "a",
+      "name": "words",
+      "lit": {
+       "trains": "now",
+       "running": "now",
+       "late": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "This is the tsvector",
+    "text": "Three stems with their old places. This list is searched, not the sentence.",
+    "doc": {
+     "of": "t"
+    },
+    "show": [
+     {
+      "of": "v",
+      "as": "b",
+      "name": "tsvector"
+     }
+    ],
+    "result": "3 stems"
+   },
+   {
+    "title": "The search goes the same way",
+    "text": "Runs becomes run and is on the list. Ran stays ran, and it is not.",
+    "doc": {
+     "of": "t"
+    },
+    "show": [
+     {
+      "of": "v",
+      "as": "b",
+      "name": "tsvector",
+      "lit": {
+       "run": "now"
+      }
+     },
+     {
+      "of": "q",
+      "as": "c",
+      "name": "searches",
+      "lit": {
+       "Runs": "now"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

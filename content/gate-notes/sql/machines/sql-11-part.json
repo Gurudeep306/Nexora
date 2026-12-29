@@ -1,0 +1,34 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "The view is open, the table is not",
+ "hint": "A window, not a door.",
+ "wide": true,
+ "data": {
+  "db": "railway",
+  "setup": "CREATE VIEW board AS SELECT p.pid, split_part(p.name, ' ', 1) AS first_name, p.city FROM passenger p;\nCREATE ROLE guide;\nGRANT SELECT ON board TO guide;",
+  "script": [
+   "SET ROLE guide;\nSELECT * FROM board",
+   "SELECT name, phone FROM passenger",
+   "SELECT phone FROM board"
+  ],
+  "watch": {
+   "board": "SELECT * FROM board WHERE pid <= 3 ORDER BY pid"
+  },
+  "start": "The tour guide needs first names and cities. The table passenger holds phone numbers as well. The view board leaves them out.",
+  "say": [
+   [
+    "The guide reads the view",
+    "Allowed. The view reads passenger with the rights of its owner."
+   ],
+   [
+    "The guide tries the table",
+    "Refused. A right to a view is not a right to its table."
+   ],
+   [
+    "Then through the view",
+    "There is no such column. What the view does not show cannot be asked for."
+   ]
+  ]
+ }
+}

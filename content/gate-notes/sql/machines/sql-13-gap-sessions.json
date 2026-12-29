@@ -1,0 +1,133 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "A 1 at each long pause, then a running sum",
+ "hint": "Minutes after ten o'clock. A pause of more than 30 minutes begins a new visit.",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE click (who text, at timestamp, PRIMARY KEY (who, at)); INSERT INTO click VALUES ('Asha', '2026-03-01 10:00'), ('Asha', '2026-03-01 10:10'), ('Asha', '2026-03-01 10:25'), ('Asha', '2026-03-01 11:30'), ('Asha', '2026-03-01 11:40'), ('Ravi', '2026-03-01 10:05'), ('Ravi', '2026-03-01 10:35'), ('Ravi', '2026-03-01 11:20');",
+  "asks": {
+   "bars": "SELECT who AS lane, (extract(epoch FROM at - '2026-03-01 10:00') / 60)::int AS a, (extract(epoch FROM at - '2026-03-01 10:00') / 60)::int + 4 AS b FROM click WHERE who = 'Asha' ORDER BY at",
+   "a": "SELECT to_char(click.at, 'HH24:MI') AS at FROM click WHERE who = 'Asha' ORDER BY click.at",
+   "b": "SELECT to_char(click.at, 'HH24:MI') AS at, extract(epoch FROM click.at - lag(click.at) OVER (ORDER BY click.at))::int / 60 AS pause FROM click WHERE who = 'Asha' ORDER BY click.at",
+   "c": "SELECT to_char(t.at, 'HH24:MI') AS at, pause, CASE WHEN pause IS NULL OR pause > 30 THEN 1 ELSE 0 END AS new FROM (SELECT click.at, extract(epoch FROM click.at - lag(click.at) OVER (ORDER BY click.at))::int / 60 AS pause FROM click WHERE who = 'Asha') t ORDER BY t.at",
+   "d": "SELECT to_char(u.at, 'HH24:MI') AS at, pause, new, sum(new) OVER (ORDER BY u.at) AS visit FROM (SELECT t.at, pause, CASE WHEN pause IS NULL OR pause > 30 THEN 1 ELSE 0 END AS new FROM (SELECT click.at, extract(epoch FROM click.at - lag(click.at) OVER (ORDER BY click.at))::int / 60 AS pause FROM click WHERE who = 'Asha') t) u ORDER BY u.at"
+  },
+  "steps": [
+   {
+    "title": "Five clicks",
+    "text": "Three close together, a long pause, then two more. The table holds only the times.",
+    "bars": {
+     "of": "bars",
+     "span": 110,
+     "unit": "min",
+     "ticks": [
+      0,
+      30,
+      60,
+      90
+     ]
+    },
+    "show": [
+     {
+      "of": "a",
+      "as": "c",
+      "name": "click"
+     }
+    ]
+   },
+   {
+    "title": "How long was the pause?",
+    "text": "lag gives the click before. The first click has none, so its pause is NULL.",
+    "bars": {
+     "of": "bars",
+     "span": 110,
+     "unit": "min",
+     "ticks": [
+      0,
+      30,
+      60,
+      90
+     ]
+    },
+    "show": [
+     {
+      "of": "b",
+      "as": "c",
+      "name": "click",
+      "lit": {
+       "pause": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "A 1 where a visit begins",
+    "text": "Longer than 30 minutes, or no click before at all. Each row decides this for itself.",
+    "bars": {
+     "of": "bars",
+     "span": 110,
+     "unit": "min",
+     "ticks": [
+      0,
+      30,
+      60,
+      90
+     ],
+     "lit": {
+      "Asha@0": "now",
+      "Asha@90": "now"
+     }
+    },
+    "show": [
+     {
+      "of": "c",
+      "as": "c",
+      "name": "click",
+      "lit": {
+       "10:00": "now",
+       "11:30": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "The running sum counts the visits",
+    "text": "It stays the same as long as zeros come and goes up at each 1. That is the number of the visit.",
+    "bars": {
+     "of": "bars",
+     "span": 110,
+     "unit": "min",
+     "ticks": [
+      0,
+      30,
+      60,
+      90
+     ],
+     "lit": {
+      "Asha@0": "now",
+      "Asha@10": "now",
+      "Asha@25": "now",
+      "Asha@90": "seen",
+      "Asha@100": "seen"
+     }
+    },
+    "show": [
+     {
+      "of": "d",
+      "as": "c",
+      "name": "click",
+      "lit": {
+       "10:00": "now",
+       "10:10": "now",
+       "10:25": "now",
+       "11:30": "seen",
+       "11:40": "seen"
+      }
+     }
+    ],
+    "result": "2 visits"
+   }
+  ]
+ }
+}

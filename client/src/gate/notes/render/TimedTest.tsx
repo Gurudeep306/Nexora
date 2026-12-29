@@ -11,7 +11,7 @@ import { markChecked } from '../progress'
 import type { DirectiveNode } from '../types'
 import { useNotesContext } from './NotesContent'
 import { TestContext, type TestState } from './testContext'
-import { clock, hasPick, marksText, score, type Outcome, type Pick } from './testRules'
+import { clock, hasPick, marksText, score, type Graded, type Outcome, type Pick } from './testRules'
 import './timed-test.css'
 
 interface Run {
@@ -36,7 +36,18 @@ const WORD: Record<Outcome, string> = { right: 'right', wrong: 'wrong', skipped:
 export function TimedTest({ node, domId, children }: { node: DirectiveNode; domId: string; children: ReactNode }) {
   const ctx = useNotesContext()
   const minutes = Number(node.attrs.minutes)
-  const questions = useMemo(() => node.c.flatMap((c) => (c.t === 'block' && c.name === 'practice' && ctx?.practice[c.attrs.id!] ? [ctx.practice[c.attrs.id!]] : [])), [node, ctx])
+  const questions = useMemo(
+    () =>
+      node.c.flatMap((c): Graded[] => {
+        if (c.t !== 'block') return []
+        const id = c.attrs.id!
+        const [q, p] = [c.name === 'practice' && ctx?.practice[id], c.name === 'solve' && ctx?.solves?.[id]]
+        return q ? [q] : p ? [{ id, type: 'SQL', revise: p.revise }] : []
+      }),
+    [node, ctx],
+  )
+  // A set of problems to write SQL for, as companies give it: what counts is how many are solved.
+  const written = questions.every((q) => q.type === 'SQL')
   const key = `nexora:test:${ctx?.subject.id}/${ctx?.lessonId}/${node.id}`
   const [run, setRun] = useState<Run>(() => load(key))
   const [now, setNow] = useState(() => Date.now())
@@ -107,7 +118,9 @@ export function TimedTest({ node, domId, children }: { node: DirectiveNode; domI
         <p className="tt-title" ref={head} tabIndex={-1}>
           <b>{node.attrs.title}</b>
           <span>
-            {run.phase === 'done' ? `${marksText(result.thirds)} of ${result.full} marks` : `${questions.length} questions · ${result.full} marks · ${minutes} minutes`}
+            {run.phase === 'done'
+              ? written ? `${result.right} of ${questions.length} solved` : `${marksText(result.thirds)} of ${result.full} marks`
+              : written ? `${questions.length} problems · ${minutes} minutes` : `${questions.length} questions · ${result.full} marks · ${minutes} minutes`}
           </span>
         </p>
         {run.phase === 'running' && (
@@ -147,11 +160,18 @@ export function TimedTest({ node, domId, children }: { node: DirectiveNode; domI
         )}
       </div>
 
-      {run.phase === 'running' && <p className="tt-note">{answered} of {questions.length} answered. Your answers are saved as you choose them, and marked when you finish.</p>}
+      {run.phase === 'running' && (
+        <p className="tt-note">
+          {written
+            ? `${result.right} of ${questions.length} solved. Run and check as often as you like. Hints and solutions open when you finish.`
+            : `${answered} of ${questions.length} answered. Your answers are saved as you choose them, and marked when you finish.`}
+        </p>
+      )}
       {run.phase === 'done' && (
         <div className="tt-result">
           <p>
-            {result.right} right, {result.wrong} wrong, {result.skipped} not answered, in {used} {used === 1 ? 'minute' : 'minutes'}. A wrong MCQ costs a third of its marks, as in GATE.
+            {result.right} {written ? 'solved' : 'right'}, {result.wrong} {written ? 'tried' : 'wrong'}, {result.skipped} not {written ? 'tried' : 'answered'}, in {used} {used === 1 ? 'minute' : 'minutes'}.
+            {!written && ' A wrong MCQ costs a third of its marks, as in GATE.'}
           </p>
           {result.revise.length > 0 ? (
             <>
@@ -168,7 +188,7 @@ export function TimedTest({ node, domId, children }: { node: DirectiveNode; domI
               </ul>
             </>
           ) : (
-            <p className="tt-again">Every answer is right. Nothing to revise from this test.</p>
+            <p className="tt-again">{written ? 'Every problem is solved.' : 'Every answer is right.'} Nothing to revise from this test.</p>
           )}
         </div>
       )}

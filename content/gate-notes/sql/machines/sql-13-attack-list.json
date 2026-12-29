@@ -21,7 +21,7 @@
    ]
   ],
   "say": [
-   "After the joins one row is one line of an order. Bina ordered mugs twice, so she comes twice.",
+   "After the joins one row is one line of an order. Bina ordered mugs twice, so Bina comes twice.",
    "The query never leaves the table customer. For each customer it asks only whether there is such an order.",
    "The extra row is Bina again. DISTINCT would hide it, but it would also merge two customers with the same name."
   ]

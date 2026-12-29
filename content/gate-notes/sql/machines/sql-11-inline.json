@@ -1,0 +1,105 @@
+{
+ "kind": "sql",
+ "view": "story/tell",
+ "title": "The call is replaced by the query",
+ "hint": "A function is a query with a name and a hole.",
+ "wide": true,
+ "data": {
+  "db": "railway",
+  "setup": "CREATE FUNCTION paid_for(p integer) RETURNS integer LANGUAGE sql AS $$ SELECT sum(amount) FROM payment WHERE pnr = p $$;",
+  "asks": {
+   "payment": "SELECT pay_id, pnr, amount FROM payment WHERE pnr IN (4112, 4113) ORDER BY pay_id",
+   "one": "SELECT paid_for(4113) AS paid_for",
+   "both": "SELECT pnr, status, paid_for(pnr) AS paid_for FROM booking WHERE pnr IN (4112, 4113) ORDER BY pnr"
+  },
+  "steps": [
+   {
+    "title": "A question with a hole in it",
+    "text": "What was paid for one booking? The query is always the same. Only the number changes. So the number gets a name: p.",
+    "sql": "SELECT sum(amount)\nFROM payment\nWHERE pnr = p",
+    "lit": [
+     "pnr = p"
+    ],
+    "show": [
+     "payment"
+    ]
+   },
+   {
+    "title": "Call it with 4113",
+    "text": "The value takes the place of p. What runs is an ordinary query.",
+    "sql": "SELECT sum(amount)\nFROM payment\nWHERE pnr = 4113",
+    "lit": [
+     "4113"
+    ],
+    "show": [
+     {
+      "of": "payment",
+      "lit": {
+       "12": "now",
+       "13": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "The answer takes the place of the call",
+    "text": "310 was paid and 310 went back.",
+    "sql": "SELECT paid_for(4113)",
+    "lit": [
+     "paid_for(4113)"
+    ],
+    "result": "0",
+    "show": [
+     {
+      "of": "payment",
+      "lit": {
+       "12": "seen",
+       "13": "seen"
+      }
+     },
+     {
+      "of": "one",
+      "name": "",
+      "lit": {
+       "0": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Used like any other expression",
+    "text": "In a SELECT it is called once for each row, with the number of that row.",
+    "sql": "SELECT pnr, status, paid_for(pnr)\nFROM booking",
+    "lit": [
+     "paid_for(pnr)"
+    ],
+    "show": [
+     {
+      "of": "payment"
+     },
+     {
+      "of": "both",
+      "name": "",
+      "lit": {
+       "paid_for": "now"
+      }
+     }
+    ],
+    "links": [
+     [
+      "payment:11",
+      "both:4112"
+     ],
+     [
+      "payment:12",
+      "both:4113"
+     ],
+     [
+      "payment:13",
+      "both:4113"
+     ]
+    ]
+   }
+  ]
+ }
+}

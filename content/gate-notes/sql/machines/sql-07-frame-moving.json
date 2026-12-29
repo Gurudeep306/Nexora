@@ -1,0 +1,18 @@
+{
+  "kind": "sql",
+  "view": "windows/slide",
+  "title": "Three rows, sliding down",
+  "hint": "One row leaves at the top, one comes in at the bottom.",
+  "data": {
+    "db": "railway",
+    "windows": [
+      "avg3"
+    ],
+    "key": "day",
+    "arg": "earned",
+    "lit": [
+      "ROWS BETWEEN 2 PRECEDING\n     AND CURRENT ROW"
+    ],
+    "sql": "SELECT b.day, sum(p.amount) AS earned,\n  round(avg(sum(p.amount)) OVER\n    (ORDER BY b.day\n     ROWS BETWEEN 2 PRECEDING\n     AND CURRENT ROW)) AS avg3\nFROM booking b\nJOIN payment p USING (pnr)\nGROUP BY b.day"
+  }
+}

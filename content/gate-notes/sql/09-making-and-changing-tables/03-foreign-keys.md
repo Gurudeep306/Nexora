@@ -183,6 +183,8 @@ Even train 77777 goes in.
 
 :::pyq{id="cse-2014-1-cs-22" view="row" title="CHECK in place of a foreign key?" tests="ex-pair" depth="quick"}
 :::
+:::pyq{id="it-2004-it-78" view="row" title="NULL on both ends" tests="ex-move" depth="quick"}
+:::
 :::practice{id="nx-sql-09-03-q01" view="row" title="Which statements can be refused?" depth="quick"}
 :::
 :::practice{id="nx-sql-09-03-q02" view="row" title="Five statements, two tables" depth="quick"}
@@ -387,6 +389,10 @@ Its arrow has to go first.
 :::
 ::::
 
+:::pyq{id="cse-2005-cs-76" view="row" title="A wave in one table" tests="ex-tree" depth="quick"}
+:::
+:::pyq{id="cse-2001-a-50" view="row" title="Greater than or equal" tests="trick-waves" depth="quick"}
+:::
 :::practice{id="nx-sql-09-03-q06" view="row" title="A branch of the tree" depth="quick"}
 :::
 :::solve{id="nx-sql-09-03-s05" view="row" depth="quick"}

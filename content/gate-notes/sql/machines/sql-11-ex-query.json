@@ -1,0 +1,33 @@
+{
+ "kind": "sql",
+ "view": "engine/program",
+ "title": "RETURN QUERY does not leave",
+ "data": {
+  "db": "railway",
+  "setup": "CREATE FUNCTION ways_to(c text) RETURNS SETOF text LANGUAGE plpgsql AS $nx$\nBEGIN\n  RETURN QUERY SELECT t.name AS value FROM train t JOIN station s ON s.code = t.to_code WHERE s.city = c ORDER BY t.train_no;\n  RETURN NEXT 'Bus from Delhi';\n  RETURN;\nEND;\n$nx$;\nCREATE FUNCTION ways_to_noted(c text) RETURNS jsonb LANGUAGE plpgsql AS $nx$\nDECLARE nx jsonb := '[]'; nl integer; nb boolean; nr jsonb;\nBEGIN\nBEGIN\nnx := nx || jsonb_build_object('line', 0, 'vars', jsonb_build_object('c', c));\nBEGIN\nnl := 2; SELECT coalesce(jsonb_agg(to_jsonb(t)), '[]') INTO nr FROM (SELECT t.name AS value FROM train t JOIN station s ON s.code = t.to_code WHERE s.city = c ORDER BY t.train_no) t; nx := nx || jsonb_build_object('line', 2, 'vars', jsonb_build_object('c', c), 'rows', nr);\nnl := 3; nx := nx || jsonb_build_object('line', 3, 'vars', jsonb_build_object('c', c), 'rows', jsonb_build_array(jsonb_build_object('value', 'Bus from Delhi')));\nnl := 4; nx := nx || jsonb_build_object('line', 4, 'vars', jsonb_build_object('c', c)); RETURN nx;\nEND; RETURN nx; EXCEPTION WHEN OTHERS THEN nx := nx || jsonb_build_object('line', nl, 'vars', jsonb_build_object('c', c), 'error', SQLERRM); RETURN nx; END; END;\n$nx$;",
+  "asks": {
+   "notes": "SELECT ways_to_noted('Ahmedabad')",
+   "real": "SELECT * FROM ways_to('Ahmedabad')"
+  },
+  "program": "BEGIN\n  RETURN QUERY SELECT t.name AS value FROM train t JOIN station s ON s.code = t.to_code WHERE s.city = c ORDER BY t.train_no;\n  RETURN NEXT 'Bus from Delhi';\n  RETURN;\nEND;",
+  "vars": [
+   "c"
+  ],
+  "call": "ways_to('Ahmedabad')",
+  "start": "The function shall give all ways to a city: the trains from the table, and a bus.",
+  "say": {
+   "2": [
+    "The rows of a query",
+    "They are laid into the result. The program goes on."
+   ],
+   "3": [
+    "One more row",
+    "RETURN NEXT adds a single row, and goes on as well."
+   ],
+   "4": [
+    "Now it ends",
+    "RETURN without a value. The caller gets all rows that were collected."
+   ]
+  }
+ }
+}
