@@ -5,6 +5,6 @@
   "hint": "prereq holds pairs: this course needs that one.",
   "data": {
     "db": "college",
-    "sql": "SELECT p1.course_id, p2.needs_id AS earlier\nFROM prereq p1\nJOIN prereq p2 ON p2.course_id = p1.needs_id"
+    "sql": "SELECT p1.course_id,\n       p2.needs_id AS earlier\nFROM prereq p1\nJOIN prereq p2 ON p2.course_id = p1.needs_id"
   }
 }

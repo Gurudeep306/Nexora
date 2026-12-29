@@ -166,7 +166,7 @@ Chitra (20) and Hari (30) are under Anita (10).
 
 ## Pairs of rows
 
-**Picture it:** at a party everybody shakes hands with everybody. Nobody shakes the own hand, and “Asha with Ravi” is the same handshake as “Ravi with Asha”.
+**Picture it:** at a party everybody shakes hands with everybody. Nobody shakes their own hand, and “Asha with Ravi” is the same handshake as “Ravi with Asha”.
 
 - Joining on an equal value pairs everybody with everybody, also with themselves.
 - `a.pid < b.pid` keeps each handshake once.

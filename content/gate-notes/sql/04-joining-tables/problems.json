@@ -1014,9 +1014,9 @@
   "level": "medium",
   "db": "company",
   "tags": [
-   "Employee and manager"
+   "Managers"
   ],
-  "ask": "Print `name` and `salary` of every employee who earns **more** than the own manager.",
+  "ask": "Print `name` and `salary` of every employee who earns **more** than their own manager.",
   "hints": [
    "The two salaries stand in two rows of `emp`.",
    "First put each employee beside the manager, then compare."
@@ -1057,7 +1057,7 @@
   "level": "medium",
   "db": "company",
   "tags": [
-   "Employee and manager",
+   "Managers",
    "LEFT JOIN"
   ],
   "ask": "Print the `name` of **every** employee and the name of the manager's manager as `second`. If there is none, print `NULL`.",

@@ -190,7 +190,7 @@ const climb = view<Climb>({
       if ((here === null ? null : nameOf.get(here)) !== v) throw new Error(`the drawing is at ${here}, PostgreSQL says ${v}`)
       const tree: StatesPanel = {
         id: 'tree', kind: 'states', markers: [],
-        boxes: people.map((r) => ({ id: r[1]!, short: r[1]![0], at: at.get(r[0]!)!, tone: r[0] === here ? 'now' : been.includes(r[0]!) ? 'seen' : undefined })),
+        boxes: people.map((r) => ({ id: r[1]!, at: at.get(r[0]!)!, tone: r[0] === here ? 'now' : been.includes(r[0]!) ? 'seen' : undefined })),
         arrows: people.filter((r) => r[2] !== null).map((r) => ({ a: r[1]!, b: nameOf.get(r[2]!)!, tone: been.includes(r[0]!) && been.includes(r[2]!) ? (r[2] === here && been.at(-2) === r[0] ? 'now' : 'seen') : undefined })),
       }
       const q: SqlPanel = { id: 'q', kind: 'sql', beside: true, text, lit: [...lines.slice(0, i).map((x) => ({ ...x, tone: 'seen' as const })), { ...l, tone: 'now' as const }] }
@@ -249,7 +249,7 @@ const ways = view<Ways>({
       const [a, b] = [new Set(pairs.map((p) => p[0].join('>'))), new Set(pairs.map((p) => p[1].join('>')))]
       f.step(`Change at ${mid}`, `${a.size} in, ${b.size} out${a.size * b.size === pairs.length ? `: ${a.size} × ${b.size} = ${pairs.length}` : `: ${pairs.length} of these use a new arrow`}. The place in the middle joins them, and is not printed.`, [map((x, y) => a.has(`${x}>${y}`) || b.has(`${x}>${y}`), mid), out(k)], { result: rowsOf(found.length) })
     }
-    f.step('No other place joins two arrows', `At the other ${none} places nothing arrives, or nothing ${fresh.size ? 'new ' : ''}goes on. The answer is complete.`, [map(() => false), out(-1)], { result: rowsOf(found.length) })
+    f.step(none ? 'No other place joins two arrows' : 'All places are done', `${none ? `At the other ${none === 1 ? 'place' : `${none} places`} nothing arrives, or nothing ${fresh.size ? 'new ' : ''}goes on. ` : 'Every place has been looked at. '}The answer is complete.`, [map(() => false), out(-1)], { result: rowsOf(found.length) })
     const bag = (x: (string | null)[][]) => x.map((y) => y.join('>')).sort().join()
     if (bag(found.map((x) => x.row)) !== bag(d.got!.v.rows)) throw new Error(`the drawing finds ${bag(found.map((x) => x.row))}, PostgreSQL ${bag(d.got!.v.rows)}`)
     return f.done()
