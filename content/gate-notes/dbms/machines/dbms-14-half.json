@@ -1,7 +1,7 @@
 {
   "kind": "database",
   "view": "recovery/places",
-  "title": "Half a payment",
+  "title": "Half a booking",
   "hint": "Which of the two pages was written?",
   "data": {
     "places": [
@@ -16,36 +16,36 @@
     ],
     "cols": [
       "Item",
-      "Account of",
-      "Balance"
+      "What it is",
+      "Value"
     ],
     "steps": [
       {
-        "title": "Asha pays 500 for a ticket",
-        "why": "Two numbers must change: her account A and the railway’s account C. They stand in two pages.",
+        "title": "Asha books a seat on train 29101",
+        "why": "Two numbers must change: the seats that are left, and what she has paid. They stand in two pages.",
         "rows": {
           "mem": [
             [
-              "A",
-              "Asha",
-              "1000"
+              "S",
+              "seats left, 15 Jan",
+              "2"
             ],
             [
-              "C",
-              "Railway",
-              "200"
+              "P",
+              "paid, PNR 4101",
+              "0"
             ]
           ],
           "disk": [
             [
-              "A",
-              "Asha",
-              "1000"
+              "S",
+              "seats left, 15 Jan",
+              "2"
             ],
             [
-              "C",
-              "Railway",
-              "200"
+              "P",
+              "paid, PNR 4101",
+              "0"
             ]
           ]
         }
@@ -56,63 +56,63 @@
         "rows": {
           "mem": [
             [
-              "A",
-              "Asha",
-              "500"
+              "S",
+              "seats left, 15 Jan",
+              "1"
             ],
             [
-              "C",
-              "Railway",
-              "700"
+              "P",
+              "paid, PNR 4101",
+              "540"
             ]
           ]
         },
         "lit": {
           "mem": {
-            "A": "now",
-            "C": "now"
+            "S": "now",
+            "P": "now"
           }
         }
       },
       {
         "title": "The first page is written",
-        "why": "A disk writes one page after the other. A has arrived, C comes next.",
+        "why": "A disk writes one page after the other. S has arrived, P comes next.",
         "rows": {
           "disk": [
             [
-              "A",
-              "Asha",
-              "500"
+              "S",
+              "seats left, 15 Jan",
+              "1"
             ],
             [
-              "C",
-              "Railway",
-              "200"
+              "P",
+              "paid, PNR 4101",
+              "0"
             ]
           ]
         },
         "lit": {
           "disk": {
-            "A": "now"
+            "S": "now"
           }
         }
       },
       {
         "title": "The power fails",
-        "why": "Memory is empty. On the disk A has paid, and C never got the money: 1200 before, 700 now.",
+        "why": "Memory is empty. On the disk the seat is taken, and nobody has paid for it.",
         "rows": {
           "mem": []
         },
         "lit": {
           "disk": {
-            "C": "bad"
+            "P": "bad"
           }
         },
-        "result": "500 are gone"
+        "result": "1 seat gone, 0 paid"
       },
       {
         "title": "Nobody can repair it",
-        "why": "The two numbers on the disk do not say what was going on. Was it a payment? How much? That knowledge stood only in memory."
+        "why": "The two numbers do not say what was going on. Who took the seat? Was it paid? That knowledge stood only in memory."
       }
     ]
   }

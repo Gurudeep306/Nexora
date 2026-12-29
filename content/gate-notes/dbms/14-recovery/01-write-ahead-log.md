@@ -13,16 +13,16 @@ needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every value after a crash is worked out by rules/log.ts and proved against the definition by _checks/dbms/ch14_lessons.py, ch14_tricks.py and ch14_practice.py."
   - "The definitions checked against Silberschatz, Korth and Sudarshan, Database System Concepts (recovery system), Ramakrishnan and Gehrke, Database Management Systems (crash recovery), and the PostgreSQL documentation (reliability and the write-ahead log)."
-updated: "2026-12-26"
+updated: "2026-12-29"
 ---
 
-You pay for the last seat of a train. The screen says **Paid**. One second later the power in the server room fails. The new
-numbers stood only in the memory of the server, and memory forgets everything without power. Have you paid?
+Asha books a seat on the Aravalli Express and pays 540 rupees. The screen says **Paid**. One second later the power in the server room fails. The new
+numbers stood only in the memory of the server, and memory forgets everything without power. Has she paid, and does she have a seat?
 
 :::why{#why}
 - **The problem:** A database works in memory and writes to the disk later, because the disk is much slower. A crash wipes the memory in the middle of the work.
 - **The obvious way:** Write every changed page to the disk as soon as the transaction is over.
-- **Where it hurts:** A payment changes two pages, and a disk writes one after the other. If the power fails between them, 500 rupees have left one account and never reached the other.
+- **Where it hurts:** A booking changes two pages, and a disk writes one after the other. If the power fails between them, a seat is taken and nobody has paid for it.
 - **The idea:** Before anything is changed on the disk, write down **what** will be changed, with the old and the new value, in one file that only grows at its end.
 :::
 
@@ -37,7 +37,7 @@ numbers stood only in the memory of the server, and memory forgets everything wi
 
 ## The power fails between two pages
 
-Asha pays 500 for a ticket. Her account is $A$, the account of the railway is $C$. Watch what is left on the disk.
+$S$ is `seats_left` of train 29101 on 15 January. $P$ is what is paid for Asha’s booking, PNR 4101. Watch what is left on the disk.
 
 :::machine{#fig-half spec="dbms-14-half" depth="quick"}
 :::
@@ -50,7 +50,7 @@ Not every failure is a crash, and each kind needs its own help:
 | What fails | What is lost | What helps |
 |---|---|---|
 | One transaction: a rule is broken, or a deadlock | nothing | take back its changes |
-| The system: power, operating system | memory | the log, in this lesson and the next three |
+| The system: power, operating system | memory | the log, in this chapter |
 | The disk | the disk | copies on another machine |
 
 ## Four tries until the log
@@ -60,7 +60,7 @@ Build the method yourself. Each try fails at one place, and the repair is the ne
 1. **Write all pages at the commit.** *Fails:* two pages are two writes. The crash comes between them.
 2. **Change the page on the disk, then write a note about it.** *Fails:* the crash comes after the page and before the note. The old value is gone for good.
 3. **Write the note first, then the page.** Now the note always knows more than the page. Whatever the crash leaves, the note tells what was going on.
-4. **When is the payment done?** When one more note is on the disk: *commit*. It is a single small write, so there is no half of it.
+4. **When is the booking done?** When one more note is on the disk: *commit*. It is a single small write, so there is no half of it.
 
 Play the second try, then the third:
 
@@ -84,12 +84,12 @@ and the last line that can be read decides which sale counts.
 ## What survives the crash?
 
 **Picture it:** the server is on again. Its memory is empty. Two things are left: the pages, some old and some new, and the log up to some line. From these two you
-have to say who has paid.
+have to say who has a seat.
 
 - The pages do not decide. A new value may come from a transaction that never finished, and an old value from one that did.
 - The log decides: a transaction is committed when its **commit record is on the disk**.
 
-Move the crash through one payment and look at the last step each time:
+Move the crash through one booking and look at the last step each time:
 
 :::machine{#fig-crash spec="dbms-14-crash" depth="quick"}
 :::
