@@ -1,0 +1,28 @@
+{
+  "kind": "sql",
+  "view": "change/script",
+  "title": "CHECK lets unknown pass",
+  "hint": "The rule says: a price must be more than 0.",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE ticket (\n  no integer PRIMARY KEY,\n  price integer CHECK (price > 0)\n);\nINSERT INTO ticket VALUES (1, 540);",
+    "script": [
+      "INSERT INTO ticket VALUES (2, -5)",
+      "INSERT INTO ticket VALUES (3, NULL)"
+    ],
+    "watch": {
+      "ticket": "SELECT * FROM ticket ORDER BY no"
+    },
+    "start": "One ticket is in the table. Two more want to come in.",
+    "say": [
+      [
+        "The price -5 is refused",
+        "-5 > 0 is false. A row for which the rule is false may not come in."
+      ],
+      [
+        "No price at all is accepted",
+        "NULL > 0 is unknown. CHECK refuses only false. To forbid this row, add NOT NULL."
+      ]
+    ]
+  }
+}

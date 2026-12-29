@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "One is empty, one is right",
+  "hint": "The two statements differ in one word.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "= NULL",
+      "IS NULL"
+    ],
+    "asks": {
+      "a": "SELECT train_no, name\nFROM train\nWHERE return_no = NULL\nORDER BY train_no",
+      "b": "SELECT train_no, name\nFROM train\nWHERE return_no IS NULL\nORDER BY train_no"
+    },
+    "lit": [
+      [
+        "return_no = NULL"
+      ],
+      [
+        "return_no IS NULL"
+      ]
+    ],
+    "say": [
+      "No error, and no row. The answer is unknown for each of the six trains.",
+      "IS NULL does not compare. It asks whether there is a value, and that is always known.",
+      "A program with = NULL runs for years and finds nothing."
+    ]
+  }
+}
