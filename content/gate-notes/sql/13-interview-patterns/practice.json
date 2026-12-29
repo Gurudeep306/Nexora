@@ -953,5 +953,274 @@
    }
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-05-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Active people: January 300, February 320, March 310. What can you say about the number of different people from January to March?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It is 930"
+   },
+   {
+    "l": "B",
+    "t": "It is 310, the average"
+   },
+   {
+    "l": "C",
+    "t": "It lies between 320 and 930"
+   },
+   {
+    "l": "D",
+    "t": "It is 320"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "If the same people come each month, it is as small as the largest month: 320.",
+   "If nobody comes twice, it is the sum: $300 + 320 + 310 = 930$."
+  ],
+  "concept": "Active users of several months cannot be added.",
+  "blocks": [
+   "trick-new-sum",
+   "fig-active"
+  ],
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "A person who comes in all three months would be counted three times."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-05-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Revenue falls from 400 to 300 and then rises to 360. What is the growth of the last month in percent?",
+  "answer": 20,
+  "solution": [
+   "Change: $360 - 300 = 60$. Old value: 300.",
+   "$60 / 300 = 20\\,\\%$."
+  ],
+  "concept": "Growth is divided by the old value.",
+  "blocks": [
+   "ex-growth"
+  ],
+  "common_wrong": [
+   {
+    "answer": 16.7,
+    "why": "This divides by the new value, 360."
+   },
+   {
+    "answer": -10,
+    "why": "This compares with the first month. Growth looks one month back."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-05-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "People at each age of a cohort:\n\n| cohort | 0 | 1 | 2 |\n|---|---|---|---|\n| Jan | 80 | 40 | 32 |\n| Feb | 50 | 30 | |\n\nHow many percent of the January cohort were active two months later?",
+  "answer": 40,
+  "solution": [
+   "Divide by the size of the cohort, the number at age 0: $32 / 80 = 40\\,\\%$."
+  ],
+  "concept": "Retention divides by the size of the cohort.",
+  "blocks": [
+   "fig-cohort",
+   "trick-denominator"
+  ],
+  "common_wrong": [
+   {
+    "answer": 80,
+    "why": "$32 / 40$ compares with the month before, not with the cohort."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-05-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "`f(who, first)` has one row for each player. `play(who, day)` has **no day twice**. Which queries give the part of all players who came back on day `first + 1`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`SELECT 1.0 * count(p.who) / count(*) FROM f LEFT JOIN play p ON p.who = f.who AND p.day = f.first + 1`"
+   },
+   {
+    "l": "B",
+    "t": "`SELECT 1.0 * count(p.who) / count(*) FROM f LEFT JOIN play p ON p.who = f.who WHERE p.day = f.first + 1`"
+   },
+   {
+    "l": "C",
+    "t": "`SELECT 1.0 * count(p.who) / count(*) FROM f JOIN play p ON p.who = f.who AND p.day = f.first + 1`"
+   },
+   {
+    "l": "D",
+    "t": "`SELECT 1.0 * count(*) / (SELECT count(*) FROM f) FROM f JOIN play p ON p.who = f.who AND p.day = f.first + 1`"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "(A) keeps players without a partner, so `count(*)` is all players. (D) counts all players in a query of its own.",
+   "In (B) `WHERE`, and in (C) the inner join, remove those who did not come back. The result is always 1."
+  ],
+  "concept": "The lower number must still contain those who did not come back.",
+  "blocks": [
+   "ex-nextday",
+   "trick-denominator"
+  ],
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`WHERE` on the right table turns the outer join into an inner one."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-05-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Visit 1000, view 500, cart 100, pay 80. Between which two steps is the **largest part** lost?",
+  "options": [
+   {
+    "l": "A",
+    "t": "visit → view"
+   },
+   {
+    "l": "B",
+    "t": "view → cart"
+   },
+   {
+    "l": "C",
+    "t": "cart → pay"
+   },
+   {
+    "l": "D",
+    "t": "visit → pay"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Parts that go on: $500/1000 = 50\\,\\%$, $100/500 = 20\\,\\%$, $80/100 = 80\\,\\%$.",
+   "From view to cart 80 % are lost. That is the weakest step, although visit → view loses more people."
+  ],
+  "concept": "Compare each step with the one before.",
+  "blocks": [
+   "ex-two-rates",
+   "trick-funnel"
+  ],
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Here most **people** are lost, 500, but it is only half of them."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-05-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "One row for each person (times in minutes, `NULL` = never):\n\n| who | v | c | p |\n|---|---|---|---|\n| A | 1 | 5 | 9 |\n| B | 4 | 2 | 8 |\n| C | 3 | NULL | 6 |\n| D | 2 | 7 | 5 |\n| E | NULL | 1 | 2 |\n\nWhat is `count(*) FILTER (WHERE v < c)`?",
+  "answer": 2,
+  "solution": [
+   "A: 1 < 5, yes. D: 2 < 7, yes. B: 4 < 2, no.",
+   "C and E have a `NULL`: unknown, not counted."
+  ],
+  "concept": "A missing step gives NULL, and FILTER leaves it out.",
+  "blocks": [
+   "fig-funnel",
+   "ex-funnel"
+  ],
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "That is `v < c AND c < p`: only A."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-05-q07",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The values are 3, 100, 7, 5, 9, 8 and one `NULL`. What does `percentile_cont(0.5) WITHIN GROUP (ORDER BY v)` give?",
+  "answer": 7.5,
+  "solution": [
+   "`NULL` is left out. Sorted: 3, 5, **7, 8**, 9, 100.",
+   "Six values, so the average of the third and the fourth: $(7 + 8) / 2 = 7.5$."
+  ],
+  "concept": "Sort first, leave out NULL, take the middle.",
+  "blocks": [
+   "fig-median",
+   "trick-middle"
+  ],
+  "common_wrong": [
+   {
+    "answer": 22,
+    "why": "That is the average. 100 pulls it up."
+   },
+   {
+    "answer": 8,
+    "why": "With seven values the fourth would be the middle, but `NULL` does not count."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-05-q08",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "`s(day, v)` has the rows (1 March, 10), (2 March, 20), (6 March, 60). What is `avg(v) OVER (ORDER BY day RANGE BETWEEN INTERVAL '2 days' PRECEDING AND CURRENT ROW)` on 6 March?",
+  "options": [
+   {
+    "l": "A",
+    "t": "60"
+   },
+   {
+    "l": "B",
+    "t": "30"
+   },
+   {
+    "l": "C",
+    "t": "40"
+   },
+   {
+    "l": "D",
+    "t": "20"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "`RANGE` takes the days from 4 to 6 March. Only one row lies there: 60.",
+   "`ROWS 2 PRECEDING` would take all three rows: 30."
+  ],
+  "concept": "RANGE measures days, ROWS counts rows.",
+  "blocks": [
+   "ex-moving",
+   "fig-ex-moving"
+  ],
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "This is `ROWS`: it mixes in days that are four and five days old."
+   },
+   {
+    "answer": "D",
+    "why": "$60 / 3$ would count the quiet days as 0. They have no row, so `avg` does not know them."
+   }
+  ],
+  "source": "nexora"
  }
 ]

@@ -1,0 +1,116 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "The middle stays, the average moves",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE pay (who text, v integer, w integer); INSERT INTO pay VALUES ('Asha', 40, 40), ('Ravi', 20, 20), ('Divya', 100, 200), ('Omar', 30, 30), ('Zoya', 60, 60);",
+  "asks": {
+   "raw": "SELECT who AS lane, 0 AS a, v AS b, v AS label FROM pay",
+   "s": "SELECT who AS lane, 0 AS a, v AS b, v AS label FROM pay ORDER BY v",
+   "s2": "SELECT who AS lane, 0 AS a, w AS b, w AS label FROM pay ORDER BY w",
+   "n": "SELECT who, v, row_number() OVER (ORDER BY v) AS n FROM pay ORDER BY v",
+   "n2": "SELECT who, w AS v, row_number() OVER (ORDER BY w) AS n FROM pay ORDER BY w",
+   "m": "SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY v) AS median, round(avg(v)) AS average FROM pay",
+   "m2": "SELECT percentile_cont(0.5) WITHIN GROUP (ORDER BY w) AS median, round(avg(w)) AS average FROM pay"
+  },
+  "steps": [
+   {
+    "title": "Sort by the value",
+    "text": "Five people, from the lowest to the highest. The middle has a meaning only in a sorted list.",
+    "bars": {
+     "of": "s",
+     "span": 210,
+     "ticks": [
+      0,
+      100,
+      200
+     ]
+    },
+    "show": [
+     {
+      "of": "n",
+      "as": "n",
+      "name": "numbered",
+      "lit": {
+       "n": "now"
+      }
+     },
+     {
+      "of": "m",
+      "as": "m",
+      "name": "result",
+      "only": []
+     }
+    ]
+   },
+   {
+    "title": "Take the one in the middle",
+    "text": "Two are below, two are above. The median is 40. The average is 50, because the largest value pulls at it.",
+    "bars": {
+     "of": "s",
+     "span": 210,
+     "ticks": [
+      0,
+      100,
+      200
+     ],
+     "lit": {
+      "Asha@0": "now"
+     }
+    },
+    "show": [
+     {
+      "of": "n",
+      "as": "n",
+      "name": "numbered",
+      "lit": {
+       "Asha": "now"
+      }
+     },
+     {
+      "of": "m",
+      "as": "m",
+      "name": "result"
+     }
+    ]
+   },
+   {
+    "title": "The largest value doubles",
+    "text": "The place in the middle does not change. The average jumps from 50 to 70, although four of five people earn the same.",
+    "bars": {
+     "of": "s2",
+     "span": 210,
+     "ticks": [
+      0,
+      100,
+      200
+     ],
+     "lit": {
+      "Asha@0": "now",
+      "Divya@0": "bad"
+     }
+    },
+    "show": [
+     {
+      "of": "n2",
+      "as": "n",
+      "name": "numbered",
+      "lit": {
+       "Asha": "now",
+       "Divya": "bad"
+      }
+     },
+     {
+      "of": "m2",
+      "as": "m",
+      "name": "result",
+      "lit": {
+       "average": "bad"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

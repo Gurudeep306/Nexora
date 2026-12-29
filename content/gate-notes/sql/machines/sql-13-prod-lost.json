@@ -1,0 +1,80 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "Is there a box in the next month?",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE visit (who text, day date, PRIMARY KEY (who, day)); INSERT INTO visit VALUES ('Asha', '2026-01-05'), ('Asha', '2026-01-20'), ('Asha', '2026-02-03'), ('Asha', '2026-03-10'), ('Asha', '2026-03-20'), ('Ravi', '2026-01-12'), ('Ravi', '2026-03-02'), ('Divya', '2026-01-25'), ('Omar', '2026-02-14'), ('Omar', '2026-03-05'), ('Zoya', '2026-02-20'), ('Kabir', '2026-03-15');",
+  "asks": {
+   "bars": "SELECT who AS lane, extract(month FROM day)::int AS a, extract(month FROM day)::int + 1 AS b FROM (SELECT DISTINCT who, date_trunc('month', day) AS day FROM visit) t ORDER BY min(day) OVER (PARTITION BY who), who <> 'Asha', who, day",
+   "l": "SELECT to_char(m + interval '1 month', 'Mon') AS month, count(*) AS lost, string_agg(who, ', ' ORDER BY who) AS who FROM (SELECT DISTINCT who, date_trunc('month', day) AS m FROM visit) a WHERE m < '2026-03-01' AND NOT EXISTS (SELECT 1 FROM visit v WHERE v.who = a.who AND date_trunc('month', v.day) = a.m + interval '1 month') GROUP BY m ORDER BY m"
+  },
+  "steps": [
+   {
+    "title": "From January to February",
+    "text": "Asha has a box in the next month. Ravi and Divya have none, so they are lost in February.",
+    "bars": {
+     "of": "bars",
+     "span": 4.2,
+     "unit": "month",
+     "ticks": [
+      1,
+      2,
+      3
+     ],
+     "lit": {
+      "Asha@1": "done",
+      "Asha@2": "done",
+      "Ravi@1": "bad",
+      "Divya@1": "bad"
+     }
+    },
+    "show": [
+     {
+      "of": "l",
+      "as": "l",
+      "name": "lost",
+      "only": [
+       "Feb"
+      ],
+      "lit": {
+       "Feb": "bad"
+      }
+     }
+    ]
+   },
+   {
+    "title": "From February to March",
+    "text": "Asha and Omar stay. Zoya is lost. Ravi is back, but was not there the month before, so nothing changes.",
+    "bars": {
+     "of": "bars",
+     "span": 4.2,
+     "unit": "month",
+     "ticks": [
+      1,
+      2,
+      3
+     ],
+     "lit": {
+      "Asha@2": "done",
+      "Asha@3": "done",
+      "Omar@2": "done",
+      "Omar@3": "done",
+      "Zoya@2": "bad"
+     }
+    },
+    "show": [
+     {
+      "of": "l",
+      "as": "l",
+      "name": "lost",
+      "lit": {
+       "Mar": "bad"
+      }
+     }
+    ],
+    "result": "2 months"
+   }
+  ]
+ }
+}

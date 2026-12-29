@@ -1,0 +1,10 @@
+{
+ "kind": "sql",
+ "view": "lens/steps",
+ "title": "The first day, and the day after",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE play (who text, day date); INSERT INTO play VALUES ('Asha', '2026-03-01'), ('Asha', '2026-03-02'), ('Ravi', '2026-03-01'), ('Ravi', '2026-03-04'), ('Divya', '2026-03-03'), ('Omar', '2026-03-05'), ('Omar', '2026-03-06');",
+  "sql": "WITH f AS (\n  SELECT who, min(day) AS first\n  FROM play\n  GROUP BY who\n)\nSELECT round(1.0 * count(p.who)\n  / count(*), 2) AS share\nFROM f\nLEFT JOIN play p ON p.who = f.who\n  AND p.day = f.first + 1"
+ }
+}

@@ -1576,5 +1576,466 @@
     "sql": "DELETE FROM click WHERE at NOT IN ('2026-03-01 10:00', '2026-03-01 11:20');"
    }
   ]
+ },
+ {
+  "id": "nx-sql-13-05-s01",
+  "title": "Monthly active users",
+  "level": "easy",
+  "db": "empty",
+  "setup": "CREATE TABLE visit (who text, day date, PRIMARY KEY (who, day)); INSERT INTO visit VALUES ('Asha', '2026-01-05'), ('Asha', '2026-01-20'), ('Asha', '2026-02-03'), ('Asha', '2026-03-10'), ('Asha', '2026-03-20'), ('Ravi', '2026-01-12'), ('Ravi', '2026-03-02'), ('Divya', '2026-01-25'), ('Omar', '2026-02-14'), ('Omar', '2026-03-05'), ('Zoya', '2026-02-20'), ('Kabir', '2026-03-15');",
+  "tags": [
+   "Active users"
+  ],
+  "ask": "`visit(who, day)`: print for each month with visits the first day of the month as `month` (a date) and `active`, the number of **different people** who came.",
+  "hints": [
+   "`date_trunc('month', day)::date` is the first of the month.",
+   "Asha came twice in January and counts once."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT date_trunc('month', day)::date AS month, count(DISTINCT who) AS active\nFROM visit\nGROUP BY date_trunc('month', day)::date;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT date_trunc('month', day)::date, count(*) FROM visit GROUP BY 1",
+    "why": "This counts visits. Two visits of one person are still one person: `count(DISTINCT who)`."
+   },
+   {
+    "sql": "SELECT make_date(2026, extract(month FROM day)::int, 1), count(DISTINCT who) FROM visit GROUP BY 1",
+    "why": "The month alone is not enough: January of another year would fall into the same group."
+   }
+  ],
+  "cases": [
+   {
+    "name": "another year",
+    "sql": "INSERT INTO visit VALUES ('Lata', '2025-01-10');"
+   },
+   {
+    "name": "one person only",
+    "sql": "DELETE FROM visit WHERE who <> 'Asha';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-05-s02",
+  "title": "New and returning people",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE visit (who text, day date, PRIMARY KEY (who, day)); INSERT INTO visit VALUES ('Asha', '2026-01-05'), ('Asha', '2026-01-20'), ('Asha', '2026-02-03'), ('Asha', '2026-03-10'), ('Asha', '2026-03-20'), ('Ravi', '2026-01-12'), ('Ravi', '2026-03-02'), ('Divya', '2026-01-25'), ('Omar', '2026-02-14'), ('Omar', '2026-03-05'), ('Zoya', '2026-02-20'), ('Kabir', '2026-03-15');",
+  "tags": [
+   "Active users"
+  ],
+  "ask": "For each month with visits print `month` (the first day of the month, a date), `new` and `returning`. A person is **new** in the month of their very first visit and **returning** in every later month with a visit. Count each person once a month.",
+  "hints": [
+   "First one row for each person and month: `SELECT DISTINCT`.",
+   "`min(month) OVER (PARTITION BY who)` puts the first month beside each row.",
+   "Two counts with `FILTER`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT month,\n       count(*) FILTER (WHERE month = first) AS new,\n       count(*) FILTER (WHERE month > first) AS returning\nFROM (\n  SELECT who, month, min(month) OVER (PARTITION BY who) AS first\n  FROM (\n    SELECT DISTINCT who, date_trunc('month', day)::date AS month\n    FROM visit\n  ) a\n) b\nGROUP BY month;"
+   },
+   {
+    "name": "Join with the first month",
+    "sql": "WITH f AS (\n  SELECT who, date_trunc('month', min(day))::date AS first\n  FROM visit\n  GROUP BY who\n)\nSELECT date_trunc('month', v.day)::date AS month,\n       count(DISTINCT v.who) FILTER (WHERE date_trunc('month', v.day) = f.first) AS new,\n       count(DISTINCT v.who) FILTER (WHERE date_trunc('month', v.day) > f.first) AS returning\nFROM visit v\nJOIN f ON f.who = v.who\nGROUP BY 1;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT date_trunc('month', day)::date, count(*) FILTER (WHERE day = first), count(*) FILTER (WHERE day > first) FROM (SELECT who, day, min(day) OVER (PARTITION BY who) AS first FROM visit) t GROUP BY 1",
+    "why": "Asha's second visit in January counts as returning here. Compare **months**, and make one row for each person and month."
+   },
+   {
+    "sql": "SELECT m, count(*) FILTER (WHERE m = first), count(*) FILTER (WHERE m > first) FROM (SELECT date_trunc('month', day)::date AS m, date_trunc('month', min(day) OVER (PARTITION BY who))::date AS first FROM visit) t GROUP BY m",
+    "why": "Nearly: a person with two visits in a month is counted twice. Use `DISTINCT` first."
+   }
+  ],
+  "cases": [
+   {
+    "name": "everybody new",
+    "sql": "DELETE FROM visit WHERE day >= '2026-02-01';"
+   },
+   {
+    "name": "over the new year",
+    "sql": "INSERT INTO visit VALUES ('Zoya', '2025-12-30');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-05-s03",
+  "title": "Who was lost?",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE visit (who text, day date, PRIMARY KEY (who, day)); INSERT INTO visit VALUES ('Asha', '2026-01-05'), ('Asha', '2026-01-20'), ('Asha', '2026-02-03'), ('Asha', '2026-03-10'), ('Asha', '2026-03-20'), ('Ravi', '2026-01-12'), ('Ravi', '2026-03-02'), ('Divya', '2026-01-25'), ('Omar', '2026-02-14'), ('Omar', '2026-03-05'), ('Zoya', '2026-02-20'), ('Kabir', '2026-03-15');",
+  "tags": [
+   "Active users",
+   "Anti-join"
+  ],
+  "ask": "A person is **lost** in a month if they came in the month before but not in this one. Print for February and March 2026 `month` (its first day, a date) and `lost`. If nobody is lost, print 0.",
+  "hints": [
+   "Make a list with one row for each person and month.",
+   "Join each month with the people of the month before, then look for a visit in this month.",
+   "`LEFT JOIN` keeps a month without anybody lost."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH m AS (\n  SELECT DISTINCT who, date_trunc('month', day)::date AS month FROM visit\n), c(month) AS (\n  VALUES (DATE '2026-02-01'), (DATE '2026-03-01')\n)\nSELECT c.month, count(b.who) FILTER (WHERE n.who IS NULL) AS lost\nFROM c\nLEFT JOIN m b ON b.month = c.month - INTERVAL '1 month'\nLEFT JOIN m n ON n.who = b.who AND n.month = c.month\nGROUP BY c.month;"
+   },
+   {
+    "name": "A subquery for each month",
+    "sql": "SELECT c.month,\n       (SELECT count(DISTINCT b.who)\n        FROM visit b\n        WHERE date_trunc('month', b.day) = c.month - INTERVAL '1 month'\n          AND NOT EXISTS (SELECT 1 FROM visit n\n                          WHERE n.who = b.who\n                            AND date_trunc('month', n.day) = c.month)) AS lost\nFROM (VALUES (DATE '2026-02-01'), (DATE '2026-03-01')) AS c(month);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT c.month, (SELECT count(DISTINCT b.who) FROM visit b WHERE b.day < c.month AND NOT EXISTS (SELECT 1 FROM visit n WHERE n.who = b.who AND date_trunc('month', n.day) = c.month)) FROM (VALUES (DATE '2026-02-01'), (DATE '2026-03-01')) AS c(month)",
+    "why": "This counts everybody who was ever there before. Only the month directly before counts."
+   },
+   {
+    "sql": "SELECT (m.month + INTERVAL '1 month')::date, count(*) FROM (SELECT DISTINCT who, date_trunc('month', day)::date AS month FROM visit WHERE day < '2026-03-01') m WHERE NOT EXISTS (SELECT 1 FROM visit n WHERE n.who = m.who AND date_trunc('month', n.day) = m.month + INTERVAL '1 month') GROUP BY m.month",
+    "why": "A month in which nobody is lost has no row here. The question asks for a 0."
+   }
+  ],
+  "cases": [
+   {
+    "name": "nobody is lost",
+    "sql": "INSERT INTO visit VALUES ('Ravi', '2026-02-10'), ('Divya', '2026-02-11');"
+   },
+   {
+    "name": "everybody is lost",
+    "sql": "DELETE FROM visit WHERE day >= '2026-02-01';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-05-s04",
+  "title": "Back on the next day",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE play (who text, day date); INSERT INTO play VALUES ('Asha', '2026-03-01'), ('Asha', '2026-03-02'), ('Ravi', '2026-03-01'), ('Ravi', '2026-03-04'), ('Divya', '2026-03-03'), ('Omar', '2026-03-05'), ('Omar', '2026-03-06');",
+  "tags": [
+   "Retention"
+  ],
+  "ask": "`play(who, day)` holds a row for each game played, so a day can come twice. Print one number `share`: the part of all players who played again on the day **after their first day**, rounded to 2 decimals.",
+  "hints": [
+   "First the first day of each player.",
+   "A `LEFT JOIN` to the day after keeps the others.",
+   "Whole numbers divide to 0: write `1.0 *`."
+  ],
+  "solutions": [
+   {
+    "name": "LEFT JOIN",
+    "sql": "WITH f AS (\n  SELECT who, min(day) AS first FROM play GROUP BY who\n)\nSELECT round(1.0 * count(DISTINCT p.who) / count(DISTINCT f.who), 2) AS share\nFROM f\nLEFT JOIN play p ON p.who = f.who AND p.day = f.first + 1;"
+   },
+   {
+    "name": "Yes or no for each player",
+    "sql": "WITH f AS (\n  SELECT who, min(day) AS first FROM play GROUP BY who\n)\nSELECT round(avg(CASE WHEN EXISTS (SELECT 1 FROM play p\n                                   WHERE p.who = f.who AND p.day = f.first + 1)\n                      THEN 1.0 ELSE 0 END), 2) AS share\nFROM f;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT round(1.0 * count(DISTINCT b.who) / (SELECT count(DISTINCT who) FROM play), 2) FROM play a JOIN play b ON b.who = a.who AND b.day = a.day + 1",
+    "why": "This finds two days in a row anywhere. The first of them must be the player's **first** day."
+   },
+   {
+    "sql": "WITH f AS (SELECT who, min(day) AS first FROM play GROUP BY who) SELECT round(1.0 * count(p.who) / count(*), 2) FROM f LEFT JOIN play p ON p.who = f.who AND p.day = f.first + 1",
+    "why": "Two games on that day make two rows for one player. Count `DISTINCT` people."
+   },
+   {
+    "sql": "WITH f AS (SELECT who, min(day) AS first FROM play GROUP BY who) SELECT round((count(DISTINCT p.who) / count(DISTINCT f.who))::numeric, 2) FROM f LEFT JOIN play p ON p.who = f.who AND p.day = f.first + 1",
+    "why": "Whole number divided by whole number drops the remainder: 2 / 4 = 0."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two days in a row later",
+    "sql": "INSERT INTO play VALUES ('Ravi', '2026-03-05');"
+   },
+   {
+    "name": "two games on the next day",
+    "sql": "INSERT INTO play VALUES ('Asha', '2026-03-02');"
+   },
+   {
+    "name": "everybody came back",
+    "sql": "DELETE FROM play WHERE who IN ('Ravi', 'Divya');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-05-s05",
+  "title": "The retention triangle",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE visit (who text, day date, PRIMARY KEY (who, day)); INSERT INTO visit VALUES ('Asha', '2026-01-05'), ('Asha', '2026-01-20'), ('Asha', '2026-02-03'), ('Asha', '2026-03-10'), ('Asha', '2026-03-20'), ('Ravi', '2026-01-12'), ('Ravi', '2026-03-02'), ('Divya', '2026-01-25'), ('Omar', '2026-02-14'), ('Omar', '2026-03-05'), ('Zoya', '2026-02-20'), ('Kabir', '2026-03-15');",
+  "tags": [
+   "Retention",
+   "Cohort"
+  ],
+  "ask": "The **cohort** of a person is the month of their first visit. Print for each cohort and each later month in which somebody of it came: `cohort` (first day of the month, a date), `age` (months since the cohort month, 0, 1, 2, …), `people` (how many different people of the cohort came) and `percent` (of the size of the cohort, rounded to a whole number).",
+  "hints": [
+   "`f`: one row for each person with the cohort. Join it with `visit`.",
+   "`age` from years and months: `12 * (year − year) + (month − month)`.",
+   "The size is the number at age 0: `first_value(people) OVER (PARTITION BY cohort ORDER BY age)`."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH f AS (\n  SELECT who, date_trunc('month', min(day))::date AS cohort\n  FROM visit\n  GROUP BY who\n), a AS (\n  SELECT f.cohort, v.who,\n         (12 * (extract(year FROM v.day) - extract(year FROM f.cohort))\n          + extract(month FROM v.day) - extract(month FROM f.cohort))::int AS age\n  FROM f\n  JOIN visit v ON v.who = f.who\n), c AS (\n  SELECT cohort, age, count(DISTINCT who) AS people\n  FROM a\n  GROUP BY cohort, age\n)\nSELECT cohort, age, people,\n       round(100.0 * people / first_value(people) OVER (PARTITION BY cohort ORDER BY age)) AS percent\nFROM c;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "WITH f AS (SELECT who, date_trunc('month', min(day))::date AS cohort FROM visit GROUP BY who), a AS (SELECT f.cohort, v.who, (12 * (extract(year FROM v.day) - extract(year FROM f.cohort)) + extract(month FROM v.day) - extract(month FROM f.cohort))::int AS age FROM f JOIN visit v ON v.who = f.who), c AS (SELECT cohort, age, count(*) AS people FROM a GROUP BY cohort, age) SELECT cohort, age, people, round(100.0 * people / first_value(people) OVER (PARTITION BY cohort ORDER BY age)) FROM c",
+    "why": "Asha came twice in January, so the cohort looks larger than it is. Count `DISTINCT who`."
+   },
+   {
+    "sql": "WITH f AS (SELECT who, date_trunc('month', min(day))::date AS cohort FROM visit GROUP BY who), a AS (SELECT f.cohort, v.who, (extract(month FROM v.day) - extract(month FROM f.cohort))::int AS age FROM f JOIN visit v ON v.who = f.who), c AS (SELECT cohort, age, count(DISTINCT who) AS people FROM a GROUP BY cohort, age) SELECT cohort, age, people, round(100.0 * people / max(people) FILTER (WHERE age = 0) OVER (PARTITION BY cohort)) FROM c",
+    "why": "Over the new year the month falls from 12 to 1, and the age becomes negative. Count the years too."
+   },
+   {
+    "sql": "WITH f AS (SELECT who, date_trunc('month', min(day))::date AS cohort FROM visit GROUP BY who), a AS (SELECT f.cohort, v.who, (12 * (extract(year FROM v.day) - extract(year FROM f.cohort)) + extract(month FROM v.day) - extract(month FROM f.cohort))::int AS age FROM f JOIN visit v ON v.who = f.who), c AS (SELECT cohort, age, count(DISTINCT who) AS people FROM a GROUP BY cohort, age) SELECT cohort, age, people, round(100.0 * people / sum(people) OVER (PARTITION BY cohort)) FROM c",
+    "why": "The lower number is the size of the cohort, the people at age 0, not the sum over all months."
+   }
+  ],
+  "cases": [
+   {
+    "name": "over the new year",
+    "sql": "UPDATE visit SET day = day - 31;"
+   },
+   {
+    "name": "nobody returns",
+    "sql": "DELETE FROM visit WHERE (who, day) NOT IN (SELECT who, min(day) FROM visit GROUP BY who);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-05-s06",
+  "title": "A funnel in the right order",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE step (who text, what text, at timestamp); INSERT INTO step VALUES ('Asha', 'view', '2026-03-01 10:00'), ('Asha', 'cart', '2026-03-01 10:05'), ('Asha', 'pay', '2026-03-01 10:09'), ('Ravi', 'view', '2026-03-01 11:00'), ('Ravi', 'cart', '2026-03-01 11:20'), ('Divya', 'view', '2026-03-01 09:15'), ('Omar', 'pay', '2026-03-01 09:50'), ('Omar', 'view', '2026-03-01 10:20'), ('Omar', 'cart', '2026-03-01 10:22'), ('Zoya', 'cart', '2026-03-01 09:00'), ('Zoya', 'view', '2026-03-01 09:30');",
+  "tags": [
+   "Funnel"
+  ],
+  "ask": "`step(who, what, at)` has the steps `view`, `cart` and `pay`, each at most once for a person. Print one row with three numbers of people: `viewed`, `carted` (cart **after** the view) and `paid` (pay after that cart).",
+  "hints": [
+   "Turn the rows of a person into one row: `min(at) FILTER (WHERE what = 'view')`.",
+   "A comparison with a missing time is `NULL`, and `FILTER` leaves it out."
+  ],
+  "solutions": [
+   {
+    "name": "One row for each person",
+    "sql": "SELECT count(view) AS viewed,\n       count(*) FILTER (WHERE view < cart) AS carted,\n       count(*) FILTER (WHERE view < cart AND cart < pay) AS paid\nFROM (\n  SELECT who,\n         min(at) FILTER (WHERE what = 'view') AS view,\n         min(at) FILTER (WHERE what = 'cart') AS cart,\n         min(at) FILTER (WHERE what = 'pay') AS pay\n  FROM step\n  GROUP BY who\n) p;"
+   },
+   {
+    "name": "Two outer joins",
+    "sql": "SELECT count(v.who) AS viewed, count(c.who) AS carted, count(p.who) AS paid\nFROM step v\nLEFT JOIN step c ON c.who = v.who AND c.what = 'cart' AND c.at > v.at\nLEFT JOIN step p ON p.who = c.who AND p.what = 'pay' AND p.at > c.at\nWHERE v.what = 'view';"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT count(*) FILTER (WHERE what = 'view'), count(*) FILTER (WHERE what = 'cart'), count(*) FILTER (WHERE what = 'pay') FROM step",
+    "why": "Each step is counted for itself. Omar paid before the view, and Zoya's cart is older than the view."
+   },
+   {
+    "sql": "SELECT count(view), count(*) FILTER (WHERE view < cart), count(*) FILTER (WHERE view < pay) FROM (SELECT who, min(at) FILTER (WHERE what = 'view') AS view, min(at) FILTER (WHERE what = 'cart') AS cart, min(at) FILTER (WHERE what = 'pay') AS pay FROM step GROUP BY who) p",
+    "why": "Paying must come after the **cart**. Somebody may pay without a cart, or before it."
+   },
+   {
+    "sql": "SELECT count(v.who), count(c.who), count(p.who) FROM step v JOIN step c ON c.who = v.who AND c.what = 'cart' AND c.at > v.at JOIN step p ON p.who = c.who AND p.what = 'pay' AND p.at > c.at WHERE v.what = 'view'",
+    "why": "An inner join keeps only those who reach the end, so all three numbers are the same."
+   }
+  ],
+  "cases": [
+   {
+    "name": "paid without a cart",
+    "sql": "INSERT INTO step VALUES ('Divya', 'pay', '2026-03-01 09:40');"
+   },
+   {
+    "name": "nobody pays",
+    "sql": "DELETE FROM step WHERE what = 'pay';"
+   },
+   {
+    "name": "nothing happened",
+    "sql": "DELETE FROM step;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-05-s07",
+  "title": "Where do we lose most people?",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE reached (step integer PRIMARY KEY, name text, people integer); INSERT INTO reached VALUES (1, 'visit', 1000), (2, 'view', 600), (3, 'cart', 240), (4, 'address', 180), (5, 'pay', 144);",
+  "tags": [
+   "Funnel",
+   "lag"
+  ],
+  "ask": "`reached(step, name, people)` holds how many people reached each step. Print for each step `name`, `people`, `of_previous` (percent of the step before) and `of_all` (percent of the first step), both rounded to 1 decimal. The first step has `NULL` in `of_previous`.",
+  "hints": [
+   "The step before: `lag(people) OVER (ORDER BY step)`.",
+   "The first step: `first_value(people) OVER (ORDER BY step)`.",
+   "`100.0 *` first, so that nothing is cut off."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT name, people,\n       round(100.0 * people / lag(people) OVER (ORDER BY step), 1) AS of_previous,\n       round(100.0 * people / first_value(people) OVER (ORDER BY step), 1) AS of_all\nFROM reached;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT name, people, round(100.0 * people / lag(people) OVER (ORDER BY step), 1), round(100.0 * people / sum(people) OVER (), 1) FROM reached",
+    "why": "`of_all` is measured against the **first** step. The sum of all steps counts the same people again and again."
+   },
+   {
+    "sql": "SELECT name, people, round(100.0 * lag(people) OVER (ORDER BY step) / people, 1), round(100.0 * people / first_value(people) OVER (ORDER BY step), 1) FROM reached",
+    "why": "Turned over: the new number stands above the line, the old one below."
+   },
+   {
+    "sql": "SELECT name, people, round((100 * people / lag(people) OVER (ORDER BY step))::numeric, 1), round((100 * people / first_value(people) OVER (ORDER BY step))::numeric, 1) FROM reached",
+    "why": "100 is a whole number, so the division cuts off the rest. Write `100.0`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "numbers that do not divide",
+    "sql": "UPDATE reached SET people = people - 7 * step;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-05-s08",
+  "title": "The products that make 80 percent",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE sales (product text PRIMARY KEY, amount integer); INSERT INTO sales VALUES ('Lamp', 400), ('Bag', 190), ('Mug', 180), ('Pen', 130), ('Cap', 60), ('Pin', 40);",
+  "tags": [
+   "Running share"
+  ],
+  "ask": "Take the products from the largest `amount` down, until they make **at least 80 %** of all sales together. Print `product` and `amount` of these products, no more than needed. (If two amounts are equal, the product name decides, alphabetically.)",
+  "hints": [
+   "The running total, largest first: `sum(amount) OVER (ORDER BY amount DESC, product)`.",
+   "A product is needed if the products **before** it have not reached 80 % yet.",
+   "Before it: running total minus its own amount."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT product, amount\nFROM (\n  SELECT product, amount,\n         sum(amount) OVER (ORDER BY amount DESC, product) AS so_far,\n         sum(amount) OVER () AS total\n  FROM sales\n) t\nWHERE so_far - amount < 0.8 * total;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT product, amount FROM (SELECT product, amount, sum(amount) OVER (ORDER BY amount DESC, product) AS s, sum(amount) OVER () AS total FROM sales) t WHERE s <= 0.8 * total",
+    "why": "These stay **below** 80 %. The product that crosses the line is needed too."
+   },
+   {
+    "sql": "SELECT product, amount FROM sales WHERE amount >= 0.2 * (SELECT sum(amount) FROM sales)",
+    "why": "This looks at each product alone, not at the total so far."
+   },
+   {
+    "sql": "SELECT product, amount FROM (SELECT product, amount, sum(amount) OVER (ORDER BY amount, product) AS s, sum(amount) OVER () AS total FROM sales) t WHERE s - amount < 0.8 * total",
+    "why": "Start with the **largest** amount: `ORDER BY amount DESC`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "exactly 80 percent",
+    "sql": "UPDATE sales SET amount = 220 WHERE product = 'Bag'; UPDATE sales SET amount = 10 WHERE product = 'Pin';"
+   },
+   {
+    "name": "equal amounts",
+    "sql": "UPDATE sales SET amount = 100;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-05-s09",
+  "title": "The average of the last three days",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE sales (day date PRIMARY KEY, amount integer); INSERT INTO sales VALUES ('2026-03-01', 40), ('2026-03-02', 20), ('2026-03-03', 60), ('2026-03-05', 30), ('2026-03-06', 50), ('2026-03-09', 90);",
+  "tags": [
+   "Moving average",
+   "Calendar"
+  ],
+  "ask": "Days without sales have no row in `sales(day, amount)`. Print for **each day** from the first to the last one in the table `day` and `average`: the average amount of this day and the two days before it, where a quiet day counts as **0**. For the first two days take the days there are. Round to 1 decimal.",
+  "hints": [
+   "Make all days with `generate_series` and put 0 where there is no row: `coalesce(amount, 0)`.",
+   "With a row for every day, `ROWS 2 PRECEDING` means two days."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH d AS (\n  SELECT g.day::date AS day, coalesce(s.amount, 0) AS amount\n  FROM generate_series((SELECT min(day) FROM sales),\n                       (SELECT max(day) FROM sales), INTERVAL '1 day') AS g(day)\n  LEFT JOIN sales s ON s.day = g.day::date\n)\nSELECT day, round(avg(amount) OVER (ORDER BY day ROWS 2 PRECEDING), 1) AS average\nFROM d;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT day, round(avg(amount) OVER (ORDER BY day ROWS 2 PRECEDING), 1) FROM sales",
+    "why": "Quiet days are missing, and two rows back may be five days ago."
+   },
+   {
+    "sql": "WITH d AS (SELECT g.day::date AS day, s.amount FROM generate_series((SELECT min(day) FROM sales), (SELECT max(day) FROM sales), INTERVAL '1 day') AS g(day) LEFT JOIN sales s ON s.day = g.day::date) SELECT day, round(avg(amount) OVER (ORDER BY day ROWS 2 PRECEDING), 1) FROM d",
+    "why": "`avg` leaves out `NULL`. A quiet day should count as 0: `coalesce(amount, 0)`."
+   },
+   {
+    "sql": "WITH d AS (SELECT g.day::date AS day, coalesce(s.amount, 0) AS amount FROM generate_series((SELECT min(day) FROM sales), (SELECT max(day) FROM sales), INTERVAL '1 day') AS g(day) LEFT JOIN sales s ON s.day = g.day::date) SELECT day, round(avg(amount) OVER (ORDER BY day ROWS 3 PRECEDING), 1) FROM d",
+    "why": "`3 PRECEDING` and this row are four days."
+   }
+  ],
+  "cases": [
+   {
+    "name": "no quiet day",
+    "sql": "DELETE FROM sales WHERE day > '2026-03-03';"
+   },
+   {
+    "name": "one day only",
+    "sql": "DELETE FROM sales WHERE day > '2026-03-01';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-05-s10",
+  "title": "The median salary of each department",
+  "level": "hard",
+  "db": "company",
+  "tags": [
+   "Median"
+  ],
+  "ask": "Print `dept_id` and `median`, the median `salary` of each department. Leave out people without a department. With an even number of people take the average of the two in the middle.",
+  "hints": [
+   "`percentile_cont(0.5) WITHIN GROUP (ORDER BY salary)` works with `GROUP BY`.",
+   "By hand: `row_number()` and `count(*)` with the same `PARTITION BY`, then the places `(c + 1) / 2` and `(c + 2) / 2`."
+  ],
+  "solutions": [
+   {
+    "name": "percentile_cont",
+    "sql": "SELECT dept_id, percentile_cont(0.5) WITHIN GROUP (ORDER BY salary) AS median\nFROM emp\nWHERE dept_id IS NOT NULL\nGROUP BY dept_id;"
+   },
+   {
+    "name": "By hand",
+    "note": "This way works in every database with windows.",
+    "sql": "SELECT dept_id, avg(salary) AS median\nFROM (\n  SELECT dept_id, salary,\n         row_number() OVER (PARTITION BY dept_id ORDER BY salary) AS n,\n         count(*) OVER (PARTITION BY dept_id) AS c\n  FROM emp\n  WHERE dept_id IS NOT NULL\n) t\nWHERE n IN ((c + 1) / 2, (c + 2) / 2)\nGROUP BY dept_id;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT dept_id, avg(salary) FROM emp WHERE dept_id IS NOT NULL GROUP BY dept_id",
+    "why": "This is the average. One very high salary pulls it up, the median stays."
+   },
+   {
+    "sql": "SELECT dept_id, percentile_disc(0.5) WITHIN GROUP (ORDER BY salary) FROM emp WHERE dept_id IS NOT NULL GROUP BY dept_id",
+    "why": "`percentile_disc` takes the lower one of the two in the middle. The question wants their average."
+   },
+   {
+    "sql": "SELECT dept_id, percentile_cont(0.5) WITHIN GROUP (ORDER BY salary) FROM emp GROUP BY dept_id",
+    "why": "People without a department make a group of their own. Leave them out."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one more in Support",
+    "sql": "UPDATE emp SET dept_id = 30 WHERE dept_id IS NULL;"
+   }
+  ]
  }
 ]

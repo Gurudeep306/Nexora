@@ -1,0 +1,68 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "The first cart, or the first cart after the view",
+ "hint": "Minutes after nine o'clock.",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE step (what text, at timestamp); INSERT INTO step VALUES ('cart', '2026-03-01 09:00'), ('view', '2026-03-01 09:30'), ('cart', '2026-03-01 09:40');",
+  "asks": {
+   "bars": "SELECT what AS lane, extract(minute FROM at)::int AS a, extract(minute FROM at)::int + 2 AS b FROM step ORDER BY what DESC, at",
+   "m": "SELECT to_char(min(at) FILTER (WHERE what = 'view'), 'HH24:MI') AS view, to_char(min(at) FILTER (WHERE what = 'cart'), 'HH24:MI') AS cart, (min(at) FILTER (WHERE what = 'view') < min(at) FILTER (WHERE what = 'cart'))::text AS counted FROM step",
+   "j": "SELECT to_char(v.at, 'HH24:MI') AS view, to_char(min(c.at), 'HH24:MI') AS cart, (count(c.at) > 0)::text AS counted FROM (SELECT min(at) AS at FROM step WHERE what = 'view') v LEFT JOIN step c ON c.what = 'cart' AND c.at > v.at GROUP BY v.at"
+  },
+  "steps": [
+   {
+    "title": "min takes the first cart of all",
+    "text": "It lies before the view. The comparison is false, and Zoya is not counted.",
+    "bars": {
+     "of": "bars",
+     "span": 50,
+     "unit": "min",
+     "ticks": [
+      0,
+      30,
+      40
+     ],
+     "lit": {
+      "view@30": "seen",
+      "cart@0": "bad"
+     }
+    },
+    "show": [
+     {
+      "of": "m",
+      "as": "m",
+      "name": "with min"
+     }
+    ]
+   },
+   {
+    "title": "The first cart after the view",
+    "text": "A join with c.at > v.at looks only to the right of the view. There is a cart at 9:40.",
+    "bars": {
+     "of": "bars",
+     "span": 50,
+     "unit": "min",
+     "ticks": [
+      0,
+      30,
+      40
+     ],
+     "lit": {
+      "view@30": "seen",
+      "cart@40": "now"
+     }
+    },
+    "show": [
+     {
+      "of": "j",
+      "as": "m",
+      "name": "with a join"
+     }
+    ],
+    "result": "counted"
+   }
+  ]
+ }
+}
