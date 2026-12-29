@@ -1,0 +1,22 @@
+{
+  "kind": "sql",
+  "view": "rows/errors",
+  "title": "The pointer stands behind the mistake",
+  "hint": "Look at the word before the light.",
+  "data": {
+    "db": "railway",
+    "broken": [
+      {
+        "name": "x",
+        "means": "PostgreSQL read FORM as another name and could go on. Only at the next word nothing fitted any more.",
+        "say": "FORM became FROM. The missing comma after name gave no error at all: PostgreSQL would have called the names city."
+      }
+    ],
+    "script": [
+      "SELECT name city, phone\nFORM passenger\nORDER BY pid"
+    ],
+    "asks": {
+      "0": "SELECT name, city, phone\nFROM passenger\nORDER BY pid"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "title": "Choosing rows",
+  "summary": "Write the test that keeps the right rows: comparisons, text patterns, NULL, and the order in which rows come out.",
+  "flow": true
+}

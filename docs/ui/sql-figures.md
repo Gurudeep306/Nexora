@@ -122,6 +122,15 @@ When none of the four fits (an index as a tree, two sessions side by side, a cal
 - Ask PostgreSQL through `asks`, `sql` or `script` and read `got`, `trace`, `states`. **Never write a result into the file.**
 - Whatever has the same id on two steps moves; a cell with `from` comes out of another one.
 
+**The views of `rows.ts`**, free to use in any lesson:
+
+| View | What the reader does | Data |
+|---|---|---|
+| `rows/choices` | changes a clause; the whole query is taken apart again (as `lens/steps`) | `choices`: `[{ label, options }]`; `runs`: one statement for each combination, `"0-2"` = first option of the first choice, third of the second |
+| `rows/names` | picks the clause that uses an alias | `alias`, `means`, `places`: `[{ name, clause, sql, why }]`; those that run also in `asks` by their number, those that fail in `script` |
+| `rows/errors` | reads PostgreSQL's words on a broken query, then sees it repaired | `broken`: `[{ name, means, say }]`, `script`: the broken ones, `asks`: the repaired ones by number |
+| `rows/truth` | sets two sides of AND or OR to true, false or unknown | `asks.all`: nine rows p, q, p AND q, p OR q from PostgreSQL |
+
 **Limits, checked by the build:** 14 steps, 3 panels a step, title 60 letters, reason 260, hint 160. It must fit a stage of **238 px** (a folded example
 on a phone), or 328 px with `"wide": true` for a figure that is never folded. No text under 11 px.
 

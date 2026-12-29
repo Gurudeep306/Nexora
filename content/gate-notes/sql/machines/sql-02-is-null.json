@@ -1,0 +1,27 @@
+{
+  "kind": "sql",
+  "view": "rows/choices",
+  "title": "A test that always knows its answer",
+  "hint": "Compare these with = and <>. No question mark is left.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "choices": [
+      {
+        "label": "Condition",
+        "options": [
+          "phone IS NULL",
+          "phone IS NOT NULL",
+          "phone IS DISTINCT FROM '90000 11003'",
+          "phone IS NOT DISTINCT FROM '90000 11003'"
+        ]
+      }
+    ],
+    "runs": {
+      "0": "SELECT pid, name, phone\nFROM passenger\nWHERE phone IS NULL",
+      "1": "SELECT pid, name, phone\nFROM passenger\nWHERE phone IS NOT NULL",
+      "2": "SELECT pid, name, phone\nFROM passenger\nWHERE phone IS DISTINCT FROM '90000 11003'",
+      "3": "SELECT pid, name, phone\nFROM passenger\nWHERE phone IS NOT DISTINCT FROM '90000 11003'"
+    }
+  }
+}

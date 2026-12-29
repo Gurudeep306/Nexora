@@ -1,0 +1,22 @@
+{
+  "kind": "sql",
+  "view": "rows/choices",
+  "title": "NOT IN with a NULL in the list",
+  "hint": "Which trains are the return of no other train?",
+  "data": {
+    "db": "railway",
+    "choices": [
+      {
+        "label": "Condition",
+        "options": [
+          "NULL in the list",
+          "without NULL"
+        ]
+      }
+    ],
+    "runs": {
+      "0": "SELECT train_no, name\nFROM train\nWHERE train_no NOT IN (\n  SELECT return_no FROM train)",
+      "1": "SELECT train_no, name\nFROM train\nWHERE train_no NOT IN (\n  SELECT return_no FROM train\n  WHERE return_no IS NOT NULL)"
+    }
+  }
+}

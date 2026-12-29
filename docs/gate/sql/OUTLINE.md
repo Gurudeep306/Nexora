@@ -96,7 +96,7 @@ are in [`docs/ui/sql-figures.md`](../../ui/sql-figures.md).
 | Upper and lower case, and % itself | ILIKE, lower(), ESCAPE on the same names | — |
 | Regular expressions | ~ and !~ on phone numbers and codes: anchors, classes, counts | — |
 
-### sql-02-03-null-logic · NULL and three-valued logic
+### sql-02-03-null-logic · NULL, three answers and duplicates
 
 - Goal: Work out any condition that meets a NULL.
 - Traps: NULL = NULL is not true; NOT unknown is unknown; WHERE keeps only true.
@@ -108,6 +108,7 @@ are in [`docs/ui/sql-figures.md`](../../ui/sql-figures.md).
 | AND, OR, NOT with unknown | The three-valued tables built from "could it still change?" | — |
 | IS NULL, IS DISTINCT FROM | The row that = NULL never finds, found | — |
 | Rows lost by accident | dept <> 'CS' loses the student without a department; the lost row is shown | — |
+| Duplicates, and NULL among them | count(*), count(x), count(DISTINCT x) and DISTINCT on one column with gaps and repeats | — |
 
 ### sql-02-04-sort-and-limit · ORDER BY, LIMIT and ties
 

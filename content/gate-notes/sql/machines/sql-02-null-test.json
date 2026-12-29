@@ -1,0 +1,27 @@
+{
+  "kind": "sql",
+  "view": "rows/choices",
+  "title": "Eight passengers, one unknown phone",
+  "hint": "Change the condition. Watch the row of Imran.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "choices": [
+      {
+        "label": "Condition",
+        "options": [
+          "phone = '90000 11003'",
+          "phone <> '90000 11003'",
+          "phone = NULL",
+          "phone = phone"
+        ]
+      }
+    ],
+    "runs": {
+      "0": "SELECT pid, name, phone\nFROM passenger\nWHERE phone = '90000 11003'",
+      "1": "SELECT pid, name, phone\nFROM passenger\nWHERE phone <> '90000 11003'",
+      "2": "SELECT pid, name, phone\nFROM passenger\nWHERE phone = NULL",
+      "3": "SELECT pid, name, phone\nFROM passenger\nWHERE phone = phone"
+    }
+  }
+}
