@@ -53,7 +53,7 @@ export const PHOTOS: Record<'relay' | 'switches' | 'card' | 'stack' | 'nand' | '
   nand: {
     title: 'Flash cells, cut open', src: '/coa/mem/cells.webp', size: [1440, 1080],
     alt: 'A block of many thin layers with round pillars standing in holes through all of them. The front is cut through the middle of a row of pillars. On the right the layers end in a staircase, and a wire stands on each step.',
-    says: 'The cells do not lie side by side. They stand on top of each other round tall pillars. Ten layers are drawn; chips of 2023 have over 200.',
+    says: 'The cells do not lie side by side. They stand on top of each other round tall pillars. Nine layers are drawn; chips of 2023 have over 200.',
     parts: [
       { name: 'Word plate', x: 80, y: 62, r: 11, side: 'bottom', says: 'A sheet of metal that surrounds all pillars. It is the gate of all cells on its level: the voltage on it opens or closes them, or pushes electrons in.' },
       { name: 'Channel', x: 40.8, y: 55, r: 7, side: 'top', says: 'Green: a tube of silicon in which the current runs, from the top through all cells down to the bottom.' },
