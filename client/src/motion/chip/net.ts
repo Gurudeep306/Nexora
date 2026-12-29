@@ -1,0 +1,211 @@
+/*
+  Live chips: from a formula or a truth table to gates, and from a gate to what
+  it is made of. No drawing and no time here; the notes build loads it in Node.
+
+    F = AB + C'        and, or, not         A ^ B      exclusive or
+    F = nand(A, B)     any gate by name     G = A+B; F = GC   one gate after another
+*/
+export type Bit = 0 | 1
+export type Op = 'not' | 'buf' | 'and' | 'or' | 'nand' | 'nor' | 'xor' | 'xnor'
+/** Goes in: an input of the circuit, another gate, or the constant "0" or "1". A gate's result has the gate's id. */
+export interface Gate { id: string; op: Op; in: string[] }
+export interface Circuit { ins: string[]; gates: Gate[]; outs: { name: string; from: string }[] }
+export type Form = 'plain' | 'nand' | 'nor'
+
+export const NAME: Record<Op, string> = { not: 'NOT', buf: 'Buffer', and: 'AND', or: 'OR', nand: 'NAND', nor: 'NOR', xor: 'XOR', xnor: 'XNOR' }
+/** The most inputs a gate of this course has, and the most a formula may have. */
+export const FAN = 8
+export const MOST_INS = 5
+export const MOST_GATES = 28
+
+export function gate(op: Op, v: Bit[]): Bit {
+  const all = v.every(Boolean), some = v.some(Boolean), odd = v.filter(Boolean).length % 2 === 1
+  const r = { not: !v[0], buf: !!v[0], and: all, nand: !all, or: some, nor: !some, xor: odd, xnor: !odd }[op]
+  return r ? 1 : 0
+}
+
+/* ------------------------------------------------------------------ formulas */
+
+type Tree = string | { op: Op; of: Tree[] }
+const NOT = (t: Tree): Tree => (typeof t === 'object' && t.op === 'not' ? t.of[0] : { op: 'not', of: [t] })
+
+function tokens(text: string, known: Set<string>): string[] {
+  const out: string[] = []
+  let s = text.replace(/[·.*&]/g, '*').replace(/[|∨]/g, '+').replace(/⊕/g, '^').replace(/⊙/g, '~').replace(/[’′]/g, "'")
+  while ((s = s.trimStart())) {
+    const word = /^[a-z]+(?=\s*\()/.exec(s)?.[0] ?? [...known].sort((a, b) => b.length - a.length).find((k) => s.startsWith(k)) ?? /^[A-Za-z01+*^~'(),]/.exec(s)?.[0]
+    if (!word) throw new Error(`“${s[0]}” does not belong in a formula. Use letters, + for OR, ' for NOT, ^ for XOR.`)
+    out.push(word)
+    s = s.slice(word.length)
+  }
+  return out
+}
+
+function parse(text: string, known: Set<string>): Tree {
+  const t = tokens(text, known)
+  let i = 0
+  const many = (op: Op, next: () => Tree, more: () => boolean): Tree => {
+    const of = [next()]
+    while (more()) of.push(next())
+    if (of.length === 1) return of[0]
+    // A OR (B OR C) is one gate; exclusive ors stay gates with two inputs.
+    if (op === 'xor' || op === 'xnor') return of.reduce((a, b) => ({ op, of: [a, b] }))
+    if (of.length > FAN) throw new Error(`At most ${FAN} inputs go into one gate here.`)
+    return { op, of }
+  }
+  const take = (c: string) => (t[i] === c ? (i++, true) : false)
+  const or = (): Tree => many('or', xor, () => take('+'))
+  const xor = (): Tree => many('xor', same, () => take('^'))
+  const same = (): Tree => many('xnor', and, () => take('~'))
+  const and = (): Tree => many('and', one, () => take('*') || (i < t.length && !"+^~),'".includes(t[i])))
+  const one = (): Tree => {
+    const w = t[i++]
+    if (w === undefined) throw new Error('The formula stops too early.')
+    let r: Tree
+    if (w === '(') {
+      r = or()
+      if (!take(')')) throw new Error('A bracket is not closed.')
+    } else if (/^[a-z]{2,}$/.test(w) && !known.has(w)) {
+      if (!Object.hasOwn(NAME, w)) throw new Error(`There is no gate “${w}”.`)
+      i++
+      const of = [or()]
+      while (take(',')) of.push(or())
+      if (!take(')')) throw new Error('A bracket is not closed.')
+      const op = w as Op
+      if ((op === 'not' || op === 'buf') !== (of.length === 1)) throw new Error(`${NAME[op]} has ${of.length === 1 ? 'at least two inputs' : 'one input'}.`)
+      if (of.length > ((op === 'xor' || op === 'xnor') ? 2 : FAN)) throw new Error(`That is too many inputs for one ${NAME[op]} here.`)
+      r = { op, of }
+    } else if (/^[A-Za-z01]/.test(w)) r = known.has(w) || w === '0' || w === '1' ? w : w.toUpperCase()
+    else throw new Error(`“${w}” stands where a letter should be.`)
+    while (take("'")) r = NOT(r)
+    return r
+  }
+  if (!t.length) throw new Error('Write a formula, such as AB + C’.')
+  const r = or()
+  if (i < t.length) throw new Error(`“${t[i]}” stands where it cannot.`)
+  return r
+}
+
+const nots = (op: 'nand' | 'nor', t: Tree): Tree => (typeof t === 'object' && t.op === op && t.of.length === 2 && t.of[0] === t.of[1] ? t.of[0] : { op, of: [t, t] })
+/** The same function from one kind of gate. Two NOTs in a row are left out. */
+function only(op: 'nand' | 'nor', t: Tree): Tree {
+  if (typeof t === 'string') return t
+  const of = t.of.map((x) => only(op, x))
+  const no = (x: Tree) => nots(op, x)
+  const [own, other]: Op[] = op === 'nand' ? ['and', 'or'] : ['or', 'and']
+  const four = (): Tree => {
+    const m: Tree = { op, of }
+    return { op, of: [{ op, of: [of[0], m] }, { op, of: [of[1], m] }] }
+  }
+  switch (t.op) {
+    case 'buf': return of[0]
+    case 'not': return no(of[0])
+    case own: return no({ op, of })
+    case other: return { op, of: of.map(no) }
+    case 'nand': case 'nor': return t.op === op ? { op, of } : no({ op, of: of.map(no) })
+    // Four gates make XOR from NAND, and XNOR from NOR.
+    default: return (t.op === 'xor') === (op === 'nand') ? four() : no(four())
+  }
+}
+
+/** Formulas, separated by ";", to gates. A letter that is not defined is an input. The same gate is never built twice. */
+export function read(text: string, form: Form = 'plain', apart = false, most = MOST_INS): Circuit {
+  const gates: Gate[] = []
+  const known = new Map<string, string>()
+  const seen = new Map<string, string>()
+  const ins = new Set<string>()
+  const outs: Circuit['outs'] = []
+  const used = new Set<string>()
+  let part = 0
+  const build = (t: Tree): string => {
+    if (typeof t === 'string') {
+      const n = known.get(t)
+      if (n) return used.add(t), n
+      if (t !== '0' && t !== '1') ins.add(t)
+      return t
+    }
+    const from = t.of.map(build)
+    const key = `${apart ? part : ''}${t.op}(${[...from].sort()})`
+    if (!seen.has(key)) {
+      const id = `g${gates.length + 1}`
+      gates.push({ id, op: t.op, in: from })
+      seen.set(key, id)
+    }
+    return seen.get(key)!
+  }
+  for (const line of text.split(';').map((l) => l.trim()).filter(Boolean)) {
+    const [, name, body] = /^([A-Za-z]\w*)\s*=(.*)$/s.exec(line) ?? [null, 'F', line]
+    if (known.has(name)) throw new Error(`${name} is defined twice.`)
+    const tree = parse(body, new Set(known.keys()))
+    const id = build(form === 'plain' ? tree : only(form, tree))
+    if (ins.has(name)) throw new Error(`${name} cannot be made from itself here.`)
+    known.set(name, id)
+    outs.push({ name, from: id })
+    part++
+  }
+  if (!outs.length) throw new Error('Write a formula, such as AB + C’.')
+  if (ins.size > most) throw new Error(`At most ${most} different letters, please.`)
+  if (gates.length > MOST_GATES) throw new Error(`That needs ${gates.length} gates; at most ${MOST_GATES} fit here.`)
+  return { ins: [...ins].sort(), gates, outs: outs.filter((o) => !used.has(o.name)) }
+}
+
+/** A truth table to its formula: a product for every 1, or a sum for every 0. */
+export function canonical(vars: string[], ones: number[], form: 'sop' | 'pos'): string {
+  const rows = Array.from({ length: 2 ** vars.length }, (_, r) => r).filter((r) => ones.includes(r) === (form === 'sop'))
+  if (!rows.length) return form === 'sop' ? '0' : '1'
+  const bit = (r: number, i: number) => (r >> (vars.length - 1 - i)) & 1
+  if (form === 'sop') return rows.map((r) => vars.map((v, i) => (bit(r, i) ? v : `${v}'`)).join('')).join(' + ')
+  return rows.map((r) => `(${vars.map((v, i) => (bit(r, i) ? `${v}'` : v)).join(' + ')})`).join('')
+}
+
+/* ------------------------------------------------------------ what it does */
+
+/** All nets, once everything has settled. */
+export function settle(c: Circuit, at: Record<string, Bit>): Map<string, Bit> {
+  const v = new Map<string, Bit>([['0', 0], ['1', 1], ...c.ins.map((i): [string, Bit] => [i, at[i] ?? 0])])
+  for (const g of c.gates) v.set(g.id, gate(g.op, g.in.map((n) => v.get(n)!)))
+  return v
+}
+export const row = (ins: string[], r: number): Record<string, Bit> => Object.fromEntries(ins.map((n, i) => [n, ((r >> (ins.length - 1 - i)) & 1) as Bit]))
+/** table[row][output] */
+export function table(c: Circuit): Bit[][] {
+  return Array.from({ length: 2 ** c.ins.length }, (_, r) => {
+    const v = settle(c, row(c.ins, r))
+    return c.outs.map((o) => v.get(o.from)!)
+  })
+}
+/** Gates on the longest way from an input to an output. */
+export function depth(c: Circuit): number {
+  const d = new Map<string, number>()
+  for (const g of c.gates) d.set(g.id, 1 + Math.max(...g.in.map((n) => d.get(n) ?? 0)))
+  return Math.max(0, ...c.outs.map((o) => d.get(o.from) ?? 0))
+}
+
+/* ------------------------------------------------------------ what is inside */
+
+const made = new Map<string, Circuit | null>()
+/** A gate opened: the smaller gates in it, or null when it is made of transistors directly. */
+export function inside(op: Op, n: number): Circuit | null {
+  const key = `${op}${n}`
+  if (!made.has(key)) made.set(key, open(op, n))
+  return made.get(key)!
+}
+function open(op: Op, n: number): Circuit | null {
+  if (op === 'not' || ((op === 'nand' || op === 'nor') && n <= 4)) return null
+  const v = [...'ABCDEGHJ'].slice(0, n) // F is what comes out
+  const half = Math.ceil(n / 2)
+  const [a, b] = [v.slice(0, half).join(','), v.slice(half).join(',')]
+  const text = op === 'buf' ? "F = not(not(A))"
+    : op === 'xor' ? 'M = nand(A,B); F = nand(nand(A,M),nand(B,M))'
+    : op === 'xnor' ? 'M = nor(A,B); F = nor(nor(A,M),nor(B,M))'
+    : n <= 4 ? `F = not(${op === 'and' ? 'nand' : 'nor'}(${v}))`
+    : { and: `F = nor(nand(${a}),nand(${b}))`, or: `F = nand(nor(${a}),nor(${b}))`, nand: `F = not(nor(nand(${a}),nand(${b})))`, nor: `F = not(nand(nor(${a}),nor(${b})))` }[op as 'and']
+  return read(text, 'plain', false, FAN)
+}
+/** Two transistors for every input of a NOT, NAND or NOR. */
+export function transistors(c: Circuit): number {
+  return c.gates.reduce((sum, g) => {
+    const deep = inside(g.op, g.in.length)
+    return sum + (deep ? transistors(deep) : 2 * g.in.length)
+  }, 0)
+}

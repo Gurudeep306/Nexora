@@ -1,0 +1,16 @@
+{
+ "kind": "chip",
+ "title": "From a truth table to a circuit.",
+ "hint": "Tap a bit in the column F to change it. The circuit is built again.",
+ "circuits": [],
+ "rows": {
+  "vars": "ABC",
+  "ones": [
+   2,
+   3,
+   5,
+   6,
+   7
+  ]
+ }
+}

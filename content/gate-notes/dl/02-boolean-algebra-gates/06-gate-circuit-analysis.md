@@ -383,6 +383,14 @@ $$
 and a single faulty gate on a two-literal term gives $\text{NAND}(a, d) = a' + d'$.
 :::
 
+**Try it: find the mistake.** Two boards on the same switches: the plan and what was built. A test only helps on a row where the lamps differ.
+
+:::machine{#fig-wrong spec="dl-02-wrong" depth="quick"}
+:::
+
+- **NAND for AND:** with C = 1 the board looks perfect, because the OR hides the mistake. Test with C = 0.
+- **OR for XOR:** only one of the eight rows shows it, the row 111.
+
 :::definition{#switch-networks term="Switch (contact) networks" depth="quick"}
 A switch that is closed when its variable is 1 is a contact. **Series** contacts compute AND,
 **parallel** contacts compute OR.
@@ -531,6 +539,17 @@ Chapter 3 shows how to remove such hazards from real circuits with the consensus
 
 :::viz{#glitch-viz spec="glitch-timing" mode="animate" depth="standard"}
 :::
+
+**Try it: catch the glitch.** The strip below the circuit shows every signal over time. Tap A and watch F.
+
+:::machine{#fig-glitch spec="dl-02-glitch" depth="quick"}
+:::
+
+- **AA′:** F jumps to 1 for one unit when A rises, and stays 0 when A falls.
+- **A + A′:** the other way round. F dips to 0 when A falls.
+- **AB + A′C** with B = C = 1: the truth table says 1 before and after, and still F dips when A falls. AB is gone before A′C has come.
+- **With BC added:** BC stays 1 all the time and holds F up. The term that adds nothing to the table removes the glitch.
+- **Edge detector:** a buffer delays A by one unit, so the XOR gives a short pulse at every edge.
 
 :::trap{#trap-glitch-edge title="The X·X′ glitch is on the rising edge only" depth="quick"}
 For $X \cdot X'$, the pulse to 1 happens after $X$ goes from 0 to 1, because only then are both AND inputs

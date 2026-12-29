@@ -198,6 +198,15 @@ $G_2 = 0$, $G_3 = 1$, $F = 1$.
 :::viz{#xornand-viz spec="xor-from-nand" mode="animate" depth="standard"}
 :::
 
+**Try it: build it from one kind of gate.** Pick a function, then switch between the gates it is written with, only NAND and only NOR.
+
+:::machine{#fig-one-kind spec="dl-02-one-kind" depth="quick"}
+:::
+
+- **XOR:** 4 NAND gates or 5 NOR gates. **XNOR:** 5 NAND or 4 NOR.
+- **AB + CD:** three gates become three NAND gates. The NOTs come in pairs and cancel. From NOR gates the same function needs far more.
+- This figure translates gate by gate. For a few functions a cleverer circuit exists; the table below gives the smallest number.
+
 :::table{#gate-count-table title="Minimum numbers of 2-input gates (proved by exhaustive search)" depth="quick"}
 | Function | NAND only | NOR only |
 |:--|:-:|:-:|

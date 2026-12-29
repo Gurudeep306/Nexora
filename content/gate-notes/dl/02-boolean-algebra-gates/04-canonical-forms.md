@@ -183,6 +183,15 @@ POS. This is why GATE options are best compared by their minterm lists.
 :::viz{#highlighter-viz spec="minterm-highlighter" mode="animate" depth="standard"}
 :::
 
+**Try it: write your own table.** Tap the bits of the column F. Every 1 brings its own AND gate, and the circuit is built in front of you.
+
+:::machine{#fig-table spec="dl-02-table" depth="quick"}
+:::
+
+- **Products of the 1s:** five rows give 1, so there are five AND gates, one detector for each row.
+- **Sums of the 0s:** only three rows give 0, so three OR gates do the same work. Few 0s: take the product of sums.
+- Set every bit to 0, and nothing is left but a wire to 0.
+
 ## Converting between Σ and Π
 
 You can describe a class by listing who is present or by listing who is absent. Either list gives you

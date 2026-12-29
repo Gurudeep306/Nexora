@@ -23,6 +23,7 @@ import { computerProblems } from './computer/spec.ts'
 import { systemProblems } from './system/spec.ts'
 import { sqlFigureProblems } from './sql/spec.ts'
 import type { SqlFigureSpec } from './sql/view.ts'
+import { chipProblems, type ChipSpec } from './chip/spec.ts'
 import { CONSTRUCT_KINDS, constructProblems, type ConstructSpec } from './nfa/spec.ts'
 
 /** kind → the check that refuses a bad file ([] when it is good). */
@@ -43,11 +44,13 @@ const CHECKS: Record<string, (v: unknown) => string[]> = {
   system: systemProblems,
   // SQL: queries and tables, answered by PostgreSQL when the notes are built (docs/ui/sql-figures.md).
   sql: sqlFigureProblems,
+  // Digital Logic: circuits the reader works and goes into (docs/ui/chip-figures.md).
+  chip: chipProblems,
   // NFAs, products and minimising: many kinds, one folder (docs/ui/constructions.md).
   ...Object.fromEntries(CONSTRUCT_KINDS.map((k) => [k, constructProblems])),
 }
 
-export type FigureSpec = (MachineSpec & { kind?: undefined }) | PushdownSpec | TuringSpec | DecideSpec | MatchSpec | RevisionSpec | GrammarSpec | CompilerSpec | NetworkSpec | SqlFigureSpec | ConstructSpec
+export type FigureSpec = (MachineSpec & { kind?: undefined }) | PushdownSpec | TuringSpec | DecideSpec | MatchSpec | RevisionSpec | GrammarSpec | CompilerSpec | NetworkSpec | SqlFigureSpec | ConstructSpec | ChipSpec
 
 export function figureProblems(v: unknown): string[] {
   const kind = v && typeof v === 'object' ? (v as { kind?: unknown }).kind : undefined
