@@ -1,0 +1,74 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "One look back proves four days",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE login (who text, day date, PRIMARY KEY (who, day)); INSERT INTO login SELECT 'Asha', d FROM unnest(ARRAY['2026-03-01','2026-03-02','2026-03-03','2026-03-06','2026-03-07']::date[]) d; INSERT INTO login SELECT 'Ravi', d FROM unnest(ARRAY['2026-03-02','2026-03-04','2026-03-05','2026-03-06','2026-03-07']::date[]) d;",
+  "asks": {
+   "bars": "SELECT who AS lane, extract(day FROM day)::int AS a, extract(day FROM day)::int + 1 AS b, extract(day FROM day)::int AS label FROM login WHERE who = 'Ravi' ORDER BY day",
+   "t": "SELECT to_char(login.day, 'FMDD Mon') AS day, to_char(lag(login.day, 3) OVER (ORDER BY login.day), 'FMDD Mon') AS back, to_char(login.day - 3, 'FMDD Mon') AS wanted FROM login WHERE who = 'Ravi' ORDER BY login.day"
+  },
+  "steps": [
+   {
+    "title": "Three rows back from 6 March",
+    "text": "There stands 2 March. That is four days ago, not three, so a day is missing in between.",
+    "bars": {
+     "of": "bars",
+     "span": 9,
+     "unit": "March",
+     "ticks": [
+      1,
+      4,
+      7
+     ],
+     "lit": {
+      "Ravi@6": "now",
+      "Ravi@2": "bad"
+     }
+    },
+    "show": [
+     {
+      "of": "t",
+      "as": "l",
+      "name": "Ravi",
+      "lit": {
+       "6 Mar": "bad"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Three rows back from 7 March",
+    "text": "There stands 4 March, exactly three days ago. Between them lie two rows and two days, so both days are there.",
+    "bars": {
+     "of": "bars",
+     "span": 9,
+     "unit": "March",
+     "ticks": [
+      1,
+      4,
+      7
+     ],
+     "lit": {
+      "Ravi@4": "now",
+      "Ravi@5": "seen",
+      "Ravi@6": "seen",
+      "Ravi@7": "now"
+     }
+    },
+    "show": [
+     {
+      "of": "t",
+      "as": "l",
+      "name": "Ravi",
+      "lit": {
+       "7 Mar": "now"
+      }
+     }
+    ],
+    "result": "4 days in a row"
+   }
+  ]
+ }
+}

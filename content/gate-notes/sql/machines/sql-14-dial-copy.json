@@ -1,0 +1,44 @@
+{
+ "kind": "sql",
+ "view": "patterns/dialects",
+ "title": "Two texts side by side",
+ "hint": "What the last three databases answer is taken from their manuals.",
+ "data": {
+  "does": "join two texts",
+  "each": [
+   {
+    "name": "PostgreSQL",
+    "sql": "SELECT 'Asha' || ' ' || 'Rao'",
+    "lit": [
+     "||"
+    ],
+    "say": "The answer is Asha Rao. In the SQL standard this sign joins two texts."
+   },
+   {
+    "name": "MySQL",
+    "sql": "SELECT 'Asha' || ' ' || 'Rao'",
+    "lit": [
+     "||"
+    ],
+    "say": "The answer is 0. Here the sign means OR, and a text without digits counts as 0. There is no error, only warnings."
+   },
+   {
+    "name": "Oracle",
+    "sql": "SELECT 'Asha' || ' ' || 'Rao'\nFROM dual",
+    "lit": [
+     "||",
+     "FROM dual"
+    ],
+    "say": "The answer is Asha Rao. Before version 23ai every SELECT also needs a table, so people take dual."
+   },
+   {
+    "name": "SQL Server",
+    "sql": "SELECT 'Asha' + ' ' + 'Rao'",
+    "lit": [
+     "+"
+    ],
+    "say": "The answer is Asha Rao. The plus sign joins texts. Since SQL Server 2025 the standard sign works too."
+   }
+  ]
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "The short one hides the long one",
+ "hint": "Hours after nine o'clock.",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE p (id integer PRIMARY KEY, starts time, ends time); INSERT INTO p VALUES (1, '09:00', '12:00'), (2, '09:30', '10:00'), (3, '11:00', '13:00');",
+  "asks": {
+   "bars": "SELECT 'no. ' || id AS lane, id AS id, extract(epoch FROM starts) / 3600 - 9 AS a, extract(epoch FROM ends) / 3600 - 9 AS b FROM p ORDER BY id",
+   "l": "SELECT id, to_char(starts, 'HH24:MI') AS starts, to_char(lag(ends) OVER (ORDER BY p.starts), 'HH24:MI') AS lag, to_char(max(ends) OVER (ORDER BY p.starts ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING), 'HH24:MI') AS largest FROM p ORDER BY p.starts"
+  },
+  "steps": [
+   {
+    "title": "lag looks at one row",
+    "text": "Before number 3 stands number 2, and that ended at 10:00. So a new piece would begin at 11:00.",
+    "bars": {
+     "of": "bars",
+     "span": 4.4,
+     "unit": "h",
+     "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "lit": {
+      "2": "bad",
+      "3": "now"
+     }
+    },
+    "show": [
+     {
+      "of": "l",
+      "as": "p",
+      "name": "p",
+      "lit": {
+       "lag": "bad"
+      }
+     }
+    ]
+   },
+   {
+    "title": "The largest end looks at all of them",
+    "text": "Number 1 still runs until 12:00. So 11:00 lies on painted wall, and all three are one piece.",
+    "bars": {
+     "of": "bars",
+     "span": 4.4,
+     "unit": "h",
+     "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "lit": {
+      "1": "seen",
+      "3": "now"
+     }
+    },
+    "show": [
+     {
+      "of": "l",
+      "as": "p",
+      "name": "p",
+      "lit": {
+       "largest": "now"
+      }
+     }
+    ],
+    "result": "1 piece"
+   }
+  ]
+ }
+}

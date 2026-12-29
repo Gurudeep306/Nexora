@@ -1,0 +1,138 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "How far is the wall painted?",
+ "hint": "Hours after nine o'clock.",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE meeting (id integer PRIMARY KEY, starts time, ends time); INSERT INTO meeting VALUES (1, '09:00', '10:00'), (2, '09:30', '11:00'), (3, '10:00', '10:30'), (4, '10:30', '12:00'), (5, '13:00', '14:00');",
+  "asks": {
+   "bars": "SELECT 'no. ' || id AS lane, id AS id, extract(epoch FROM starts) / 3600 - 9 AS a, extract(epoch FROM ends) / 3600 - 9 AS b FROM meeting ORDER BY id",
+   "a": "SELECT id, to_char(starts, 'HH24:MI') AS starts, to_char(ends, 'HH24:MI') AS ends FROM meeting ORDER BY meeting.starts, id",
+   "b": "SELECT id, to_char(starts, 'HH24:MI') AS starts, to_char(ends, 'HH24:MI') AS ends, to_char(max(ends) OVER w, 'HH24:MI') AS reached FROM meeting WINDOW w AS (ORDER BY meeting.starts, id ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) ORDER BY meeting.starts, id",
+   "c": "SELECT id, to_char(t.starts, 'HH24:MI') AS starts, to_char(t.ends, 'HH24:MI') AS ends, to_char(reached, 'HH24:MI') AS reached, CASE WHEN t.starts <= reached THEN 0 ELSE 1 END AS new FROM (SELECT *, max(ends) OVER (ORDER BY starts, id ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS reached FROM meeting) t ORDER BY t.starts, id",
+   "d": "SELECT piece, to_char(min(u.starts), 'HH24:MI') AS starts, to_char(max(u.ends), 'HH24:MI') AS ends FROM (SELECT *, sum(new) OVER (ORDER BY starts, id) AS piece FROM (SELECT *, CASE WHEN starts <= max(ends) OVER (ORDER BY starts, id ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) THEN 0 ELSE 1 END AS new FROM meeting) t) u GROUP BY piece ORDER BY piece"
+  },
+  "steps": [
+   {
+    "title": "Sort by the start",
+    "text": "Now it is enough to look back. Nothing that comes later can begin earlier.",
+    "bars": {
+     "of": "bars",
+     "span": 5.2,
+     "unit": "h",
+     "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    "show": [
+     {
+      "of": "a",
+      "as": "m",
+      "name": "meeting"
+     }
+    ]
+   },
+   {
+    "title": "The largest end so far",
+    "text": "Before number 4 the wall is painted until 11:00, by number 2. The end of number 3 does not pull it back.",
+    "bars": {
+     "of": "bars",
+     "span": 5.2,
+     "unit": "h",
+     "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "lit": {
+      "2": "seen",
+      "4": "now"
+     }
+    },
+    "show": [
+     {
+      "of": "b",
+      "as": "m",
+      "name": "meeting",
+      "lit": {
+       "reached": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Does it begin on painted wall?",
+    "text": "Numbers 2, 3 and 4 do. Number 5 begins at 13:00, but only the wall until 12:00 is painted: a new piece.",
+    "bars": {
+     "of": "bars",
+     "span": 5.2,
+     "unit": "h",
+     "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "lit": {
+      "1": "now",
+      "5": "now"
+     }
+    },
+    "show": [
+     {
+      "of": "c",
+      "as": "m",
+      "name": "meeting",
+      "lit": {
+       "1": "now",
+       "5": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "One row for each piece",
+    "text": "The running sum of the ones is the label. The piece goes from its first start to its largest end.",
+    "bars": {
+     "of": "bars",
+     "span": 5.2,
+     "unit": "h",
+     "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "lit": {
+      "1": "now",
+      "2": "now",
+      "3": "now",
+      "4": "now",
+      "5": "seen"
+     }
+    },
+    "show": [
+     {
+      "of": "d",
+      "as": "m",
+      "name": "pieces",
+      "lit": {
+       "1": "now",
+       "2": "seen"
+      }
+     }
+    ],
+    "result": "2 pieces"
+   }
+  ]
+ }
+}

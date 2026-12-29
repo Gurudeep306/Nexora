@@ -1,0 +1,21 @@
+{
+ "kind": "sql",
+ "view": "patterns/overlap",
+ "title": "The wish lies inside the booking",
+ "data": {
+  "names": [
+   "booking",
+   "wish"
+  ],
+  "a": [
+   9,
+   12
+  ],
+  "b": [
+   10,
+   11
+  ],
+  "span": 15,
+  "unit": "h"
+ }
+}

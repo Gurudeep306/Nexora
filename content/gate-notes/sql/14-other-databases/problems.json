@@ -1,0 +1,219 @@
+[
+ {
+  "id": "nx-sql-14-01-s01",
+  "title": "From MySQL to PostgreSQL",
+  "level": "medium",
+  "db": "shop",
+  "tags": [
+   "Dialects"
+  ],
+  "ask": "This query runs in MySQL:\n\n```sql\nSELECT IFNULL(city, '?') AS city,\n       GROUP_CONCAT(name ORDER BY name SEPARATOR ', ') AS names\nFROM customer\nGROUP BY IFNULL(city, '?')\n```\n\nWrite it for PostgreSQL.",
+  "hints": [
+   "`IFNULL` is `coalesce`.",
+   "`string_agg(name, ', ' ORDER BY name)`"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT coalesce(city, '?') AS city,\n       string_agg(name, ', ' ORDER BY name) AS names\nFROM customer\nGROUP BY coalesce(city, '?');"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT city, string_agg(name, ', ' ORDER BY name) FROM customer GROUP BY city",
+    "why": "A missing city should be printed as a question mark."
+   },
+   {
+    "sql": "SELECT coalesce(city, '?'), string_agg(name, ',' ORDER BY name) FROM customer GROUP BY 1",
+    "why": "The separator is a comma **and a space**."
+   },
+   {
+    "sql": "SELECT coalesce(city, '?'), string_agg(name, ', ' ORDER BY name DESC) FROM customer GROUP BY 1",
+    "why": "The names must be sorted upwards."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two without a city",
+    "sql": "UPDATE customer SET city = NULL WHERE name IN ('Bina', 'Elsa');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-14-01-s02",
+  "title": "From SQL Server to PostgreSQL",
+  "level": "medium",
+  "db": "shop",
+  "tags": [
+   "Dialects",
+   "Ties"
+  ],
+  "ask": "This query runs in SQL Server:\n\n```sql\nSELECT TOP (2) WITH TIES c.name, COUNT(*) AS orders\nFROM customer AS c\nJOIN orders AS o ON o.customer_id = c.customer_id\nGROUP BY c.customer_id, c.name\nORDER BY COUNT(*) DESC\n```\n\nWrite it for PostgreSQL. The order of the rows does not matter.",
+  "hints": [
+   "`TOP (2)` alone would be `LIMIT 2`.",
+   "Ties are kept by `FETCH FIRST 2 ROWS WITH TIES`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT c.name, count(*) AS orders\nFROM customer c\nJOIN orders o ON o.customer_id = c.customer_id\nGROUP BY c.customer_id, c.name\nORDER BY count(*) DESC\nFETCH FIRST 2 ROWS WITH TIES;"
+   },
+   {
+    "name": "With rank",
+    "note": "This runs in all four databases.",
+    "sql": "SELECT name, orders\nFROM (\n  SELECT c.name, count(*) AS orders, rank() OVER (ORDER BY count(*) DESC) AS place\n  FROM customer c\n  JOIN orders o ON o.customer_id = c.customer_id\n  GROUP BY c.customer_id, c.name\n) t\nWHERE place <= 2;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT c.name, count(*) FROM customer c JOIN orders o ON o.customer_id = c.customer_id GROUP BY c.customer_id, c.name ORDER BY count(*) DESC, c.name LIMIT 1",
+    "why": "`TOP (2)` means two rows, and more if there are ties."
+   },
+   {
+    "sql": "SELECT c.name, count(*) FROM customer c JOIN orders o ON o.customer_id = c.customer_id GROUP BY c.customer_id, c.name ORDER BY count(*) DESC, c.name LIMIT 2",
+    "why": "`LIMIT` cuts after two rows, also if the next one has the same number of orders."
+   },
+   {
+    "sql": "SELECT name, orders FROM (SELECT c.name, count(*) AS orders, dense_rank() OVER (ORDER BY count(*) DESC) AS place FROM customer c JOIN orders o ON o.customer_id = c.customer_id GROUP BY c.customer_id, c.name) t WHERE place <= 2",
+    "why": "`dense_rank` keeps the two largest **numbers**. With two in front, `WITH TIES` stops there."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a tie on the second place",
+    "sql": "INSERT INTO orders VALUES (20, 3, '2026-03-20', 'pending'), (21, 4, '2026-03-20', 'pending'); DELETE FROM item WHERE order_id = 8; DELETE FROM orders WHERE order_id = 8;"
+   },
+   {
+    "name": "everybody has ordered once",
+    "sql": "DELETE FROM item WHERE order_id IN (3, 5, 6, 8); DELETE FROM orders WHERE order_id IN (3, 5, 6, 8);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-14-01-s03",
+  "title": "NULL last, in every database",
+  "level": "medium",
+  "db": "shop",
+  "ordered": true,
+  "tags": [
+   "Sorting",
+   "Missing values"
+  ],
+  "avoid": [
+   "nulls"
+  ],
+  "ask": "Print `name` and `city` of all customers, sorted by `city` **downwards** (Z to A), then by `name` upwards. Customers without a city come **last**. Write it so that it runs in all four databases: the words `NULLS LAST` are not allowed.",
+  "hints": [
+   "In PostgreSQL `NULL` comes first when you sort downwards.",
+   "Sort first by a number that you make yourself: 0 with a city, 1 without."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT name, city\nFROM customer\nORDER BY CASE WHEN city IS NULL THEN 1 ELSE 0 END, city DESC, name;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT name, city FROM customer ORDER BY city DESC, name",
+    "why": "Sorted downwards, PostgreSQL puts `NULL` first."
+   },
+   {
+    "sql": "SELECT name, city FROM customer ORDER BY CASE WHEN city IS NULL THEN 1 ELSE 0 END, city, name",
+    "why": "The cities should go from Z to A."
+   }
+  ],
+  "cases": [
+   {
+    "name": "several without a city",
+    "sql": "UPDATE customer SET city = NULL WHERE name = 'Aman';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-14-01-s04",
+  "title": "The share, with decimals",
+  "level": "easy",
+  "db": "shop",
+  "tags": [
+   "Division"
+  ],
+  "ask": "Print one number `share`: the part of all orders with the status `returned`, between 0 and 1, rounded to 3 decimals. It must be right in databases that cut off whole number divisions.",
+  "hints": [
+   "`sum(CASE WHEN … THEN 1 ELSE 0 END)` counts with a condition everywhere.",
+   "Multiply by `1.0` **before** you divide."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT round(1.0 * sum(CASE WHEN status = 'returned' THEN 1 ELSE 0 END) / count(*), 3) AS share\nFROM orders;"
+   },
+   {
+    "name": "avg",
+    "sql": "SELECT round(avg(CASE WHEN status = 'returned' THEN 1.0 ELSE 0 END), 3) AS share\nFROM orders;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT round(sum(CASE WHEN status = 'returned' THEN 1 ELSE 0 END) / count(*), 3) FROM orders",
+    "why": "Whole number divided by whole number: PostgreSQL cuts off the rest, and 1 / 8 is 0."
+   },
+   {
+    "sql": "SELECT round(1.0 * count(CASE WHEN status = 'returned' THEN 1 ELSE 0 END) / count(*), 3) FROM orders",
+    "why": "`count` counts the zeros too, because 0 is a value. Use `sum`, or leave out the `ELSE`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "more returns",
+    "sql": "UPDATE orders SET status = 'returned' WHERE order_id IN (1, 2);"
+   },
+   {
+    "name": "no returns",
+    "sql": "UPDATE orders SET status = 'pending';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-14-01-s05",
+  "title": "Repair a GROUP BY from an old MySQL",
+  "level": "hard",
+  "db": "shop",
+  "tags": [
+   "GROUP BY",
+   "Latest row"
+  ],
+  "ask": "An old program sends this to MySQL, and people believe that it prints the **newest customer of each city**:\n\n```sql\nSELECT city, name, MAX(joined) AS joined\nFROM customer\nWHERE city IS NOT NULL\nGROUP BY city\n```\n\nWrite a query that really does so: `city`, `name`, `joined`. If two customers of a city joined on the same day, take the smaller `customer_id`.",
+  "hints": [
+   "The name must come from the row with the latest day.",
+   "`ROW_NUMBER() OVER (PARTITION BY city ORDER BY joined DESC, customer_id)`"
+  ],
+  "solutions": [
+   {
+    "name": "ROW_NUMBER",
+    "note": "This runs in all four databases.",
+    "sql": "SELECT city, name, joined\nFROM (\n  SELECT city, name, joined,\n         row_number() OVER (PARTITION BY city ORDER BY joined DESC, customer_id) AS n\n  FROM customer\n  WHERE city IS NOT NULL\n) t\nWHERE n = 1;"
+   },
+   {
+    "name": "DISTINCT ON",
+    "sql": "SELECT DISTINCT ON (city) city, name, joined\nFROM customer\nWHERE city IS NOT NULL\nORDER BY city, joined DESC, customer_id;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT city, min(name), max(joined) FROM customer WHERE city IS NOT NULL GROUP BY city",
+    "why": "Now the query runs, but name and day may come from two different customers. In Delhi it prints Aman with the day of Charu."
+   },
+   {
+    "sql": "SELECT city, name, joined FROM customer c WHERE joined = (SELECT max(joined) FROM customer x WHERE x.city = c.city)",
+    "why": "Two customers who joined on the same day both appear."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the same day twice",
+    "sql": "INSERT INTO customer VALUES (6, 'Farid', 'Pune', '2026-01-10');"
+   },
+   {
+    "name": "a city with an older customer",
+    "sql": "INSERT INTO customer VALUES (7, 'Gita', 'Chennai', '2025-12-01');"
+   }
+  ]
+ }
+]

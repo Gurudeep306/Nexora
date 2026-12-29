@@ -1,0 +1,194 @@
+[
+ {
+  "id": "nx-sql-14-01-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "For which database was this written?\n\n```sql\nSELECT TOP (5) name, ISNULL(city, '-') AS city\nFROM customer\nORDER BY joined DESC\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "PostgreSQL"
+   },
+   {
+    "l": "B",
+    "t": "MySQL"
+   },
+   {
+    "l": "C",
+    "t": "Oracle"
+   },
+   {
+    "l": "D",
+    "t": "SQL Server"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "`TOP` stands behind `SELECT` only in SQL Server, and `ISNULL` with two values is its word too.",
+   "MySQL: `LIMIT 5` and `IFNULL`. Oracle: `FETCH FIRST 5 ROWS ONLY` and `NVL`."
+  ],
+  "concept": "TOP and ISNULL are T-SQL.",
+  "blocks": [
+   "fig-top"
+  ],
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`ISNULL(x)` exists in MySQL, but with **one** value, and it answers 0 or 1."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-14-01-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which expressions run in PostgreSQL 19, MySQL 8.4, Oracle 26ai **and** SQL Server 2025, with the same meaning?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`COALESCE(city, '?')`"
+   },
+   {
+    "l": "B",
+    "t": "`city::text`"
+   },
+   {
+    "l": "C",
+    "t": "`SUM(CASE WHEN qty > 1 THEN 1 ELSE 0 END)`"
+   },
+   {
+    "l": "D",
+    "t": "`NVL(city, '?')`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "`COALESCE` and `CASE` are standard SQL, and all four have them.",
+   "`::` is a sign of PostgreSQL, the standard says `CAST`. `NVL` is a word of Oracle."
+  ],
+  "concept": "Standard words travel.",
+  "blocks": [
+   "trick-standard"
+  ],
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "Oracle has it, and MySQL and PostgreSQL do not."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-14-01-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A query moves from PostgreSQL to MySQL 8.4 with usual settings. Which parts still run but can give **another answer**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`WHERE name = 'asha'`"
+   },
+   {
+    "l": "B",
+    "t": "`ORDER BY city LIMIT 1`, and some cities are `NULL`"
+   },
+   {
+    "l": "C",
+    "t": "`a || b`"
+   },
+   {
+    "l": "D",
+    "t": "`count(DISTINCT customer_id)`, a whole number"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "(A) MySQL also finds `Asha`. (B) `NULL` stands first there, last in PostgreSQL. (C) `||` means `OR`.",
+   "(D) counts numbers, and they are equal or not in the same way everywhere."
+  ],
+  "concept": "Text comparison, NULL order and || change silently.",
+  "blocks": [
+   "fig-nulls",
+   "ex-capitals",
+   "fig-copy"
+  ],
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "Counting different whole numbers does not depend on the collation."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-14-01-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In Oracle a column `phone` (`VARCHAR2`) gets the values `'98'`, `''`, `NULL`, `'77'`. What does `SELECT COUNT(phone) FROM t` give?",
+  "answer": 2,
+  "solution": [
+   "Oracle stores `''` as `NULL`.",
+   "`COUNT(phone)` counts values that are not `NULL`: `'98'` and `'77'`."
+  ],
+  "concept": "The empty text is NULL in Oracle.",
+  "blocks": [
+   "ex-empty",
+   "fig-ex-empty"
+  ],
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "That is the answer in PostgreSQL, where `''` is a text like any other."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-14-01-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "What does `SELECT 9 / 4` give in PostgreSQL, SQL Server and MySQL, in this order?",
+  "options": [
+   {
+    "l": "A",
+    "t": "2.25, 2.25, 2.25"
+   },
+   {
+    "l": "B",
+    "t": "2, 2, 2.25"
+   },
+   {
+    "l": "C",
+    "t": "2, 2.25, 2.25"
+   },
+   {
+    "l": "D",
+    "t": "2, 2, 2"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "PostgreSQL and SQL Server cut off the rest of a whole number division: 2.",
+   "MySQL keeps decimals and prints 2.2500. For the whole part it has `9 DIV 4`."
+  ],
+  "concept": "Whole number division differs between databases.",
+  "blocks": [
+   "ex-percent"
+  ],
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "MySQL has the word `DIV` for this. `/` keeps the decimals there."
+   }
+  ],
+  "source": "nexora"
+ }
+]

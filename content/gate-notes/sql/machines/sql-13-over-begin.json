@@ -1,0 +1,132 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "A wish from 10 to 11",
+ "hint": "Hours after nine o'clock. The wish lies between 1 and 2.",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE booking (id integer PRIMARY KEY, room text, starts time, ends time); INSERT INTO booking VALUES (1, 'Blue', '09:00', '10:00'), (2, 'Green', '09:30', '11:00'), (3, 'Blue', '10:00', '10:30'), (4, 'Blue', '10:30', '12:00'), (5, 'Green', '13:00', '14:00');",
+  "asks": {
+   "bars": "SELECT 'no. ' || id AS lane, id AS id, extract(epoch FROM starts) / 3600 - 9 AS a, extract(epoch FROM ends) / 3600 - 9 AS b FROM booking UNION ALL SELECT 'wish', 0, 1, 2 ORDER BY id",
+   "a": "SELECT id, to_char(starts, 'HH24:MI') AS starts, to_char(ends, 'HH24:MI') AS ends FROM booking ORDER BY id"
+  },
+  "steps": [
+   {
+    "title": "Who begins in my hour?",
+    "text": "The test looks only at the start. Numbers 3 and 4 begin between 10 and 11.",
+    "sql": "SELECT * FROM booking\nWHERE starts >= '10:00'\n  AND starts < '11:00'",
+    "lit": [
+     "starts >= '10:00'",
+     "starts < '11:00'"
+    ],
+    "bars": {
+     "of": "bars",
+     "span": 5.2,
+     "unit": "h",
+     "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "lit": {
+      "0": "seen",
+      "3": "now",
+      "4": "now"
+     }
+    },
+    "show": [
+     {
+      "of": "a",
+      "as": "b",
+      "name": "booking",
+      "marks": {
+       "3": "yes",
+       "4": "yes"
+      }
+     }
+    ],
+    "result": "2 found"
+   },
+   {
+    "title": "Number 2 is in the way too",
+    "text": "It began at 9:30 and runs through the whole hour. The test does not see it.",
+    "sql": "SELECT * FROM booking\nWHERE starts >= '10:00'\n  AND starts < '11:00'",
+    "bars": {
+     "of": "bars",
+     "span": 5.2,
+     "unit": "h",
+     "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "lit": {
+      "0": "seen",
+      "2": "bad",
+      "3": "now",
+      "4": "now"
+     }
+    },
+    "show": [
+     {
+      "of": "a",
+      "as": "b",
+      "name": "booking",
+      "marks": {
+       "3": "yes",
+       "4": "yes"
+      },
+      "lit": {
+       "2": "bad"
+      }
+     }
+    ],
+    "result": "1 missed"
+   },
+   {
+    "title": "Each begins before the other ends",
+    "text": "Now 2, 3 and 4 are found. Number 1 ends exactly when the wish begins, so it is not in the way.",
+    "sql": "SELECT * FROM booking\nWHERE starts < '11:00'\n  AND ends > '10:00'",
+    "lit": [
+     "starts < '11:00'",
+     "ends > '10:00'"
+    ],
+    "bars": {
+     "of": "bars",
+     "span": 5.2,
+     "unit": "h",
+     "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "lit": {
+      "0": "seen",
+      "2": "now",
+      "3": "now",
+      "4": "now"
+     }
+    },
+    "show": [
+     {
+      "of": "a",
+      "as": "b",
+      "name": "booking",
+      "marks": {
+       "2": "yes",
+       "3": "yes",
+       "4": "yes"
+      }
+     }
+    ],
+    "result": "3 found"
+   }
+  ]
+ }
+}

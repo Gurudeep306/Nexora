@@ -23,7 +23,7 @@ interface Bars {
   span: number
   unit?: string
   ticks?: number[]
-  /** A tone for a bar, by its id ("lane@a" when the query gives none). */
+  /** A tone for a bar, by its id ("lane@a" when the query gives none). Without `lit` all bars are "seen". */
   lit?: Record<string, Tone>
   /** Only these bars. The lanes of the others stay, empty. */
   only?: string[]
@@ -62,7 +62,7 @@ function lanes(d: Tell, b: Bars): LanesPanel {
     id: 'bars',
     kind: 'lanes',
     rows: [...new Set(all.map((x) => x.row))].map((x) => ({ id: x, name: x })),
-    bars: all.filter((x) => !b.only || b.only.includes(x.id)).map((x) => ({ ...x, tone: b.lit?.[x.id] })),
+    bars: all.filter((x) => !b.only || b.only.includes(x.id)).map((x) => ({ ...x, tone: b.lit ? b.lit[x.id] : 'seen' })),
     span: b.span,
     unit: b.unit,
     ticks: b.ticks,
@@ -85,6 +85,9 @@ interface Dialects {
 }
 
 const n = (v: string | undefined, or: number) => (v === undefined || v === '' ? or : Number(v))
+
+/** The longest second period a reader can set in `overlap`. */
+const LONGEST = 5
 
 export const views: Views = {
   tell: view<Tell>({
@@ -130,15 +133,16 @@ export const views: Views = {
   }),
 
   overlap: view<Two>({
-    problems: (d) => (d.a?.length === 2 && d.b?.length === 2 && d.span ? [] : ['data needs a, b and span']),
+    problems: (d) => (d.a?.length === 2 && d.b?.length === 2 && d.span && d.b[1] - d.b[0] <= LONGEST && d.b[0] <= d.span - LONGEST ? [] : [`data needs a, b and span; b is at most ${LONGEST} long and starts at least ${LONGEST} before the end of the line`]),
+    // The length is asked, not the end: whatever the reader sets, b ends after it starts and fits on the line.
     controls: (d) => [
-      { kind: 'number', key: 'from', label: 'b starts', min: 0, max: d.span - 1, value: d.b[0] },
-      { kind: 'number', key: 'to', label: 'b ends', min: 1, max: d.span, value: d.b[1] },
+      { kind: 'number', key: 'from', label: `${d.names?.[1] ?? 'b'} starts`, min: 0, max: d.span - LONGEST, value: d.b[0] },
+      { kind: 'number', key: 'long', label: `${d.names?.[1] ?? 'b'} lasts`, min: 1, max: LONGEST, value: d.b[1] - d.b[0] },
     ],
     make: (d, input) => {
       const [p, q] = d.a
-      const [r, s] = [n(input.from, d.b[0]), n(input.to, d.b[1])]
-      if (r >= s) throw new Error('A period must end after it starts. Move the end of b to the right.')
+      const r = n(input.from, d.b[0])
+      const s = r + n(input.long, d.b[1] - d.b[0])
       const [A, B] = d.names ?? ['a', 'b']
       const f = net('Do two periods overlap?', 'SQL')
       const [one, two] = [p < s, r < q]
@@ -175,7 +179,7 @@ export const views: Views = {
       const f = net('One question, several databases', 'SQL')
       const home = d.each.find((x) => x.name === input.home) ?? d.each[0]
       for (const x of [home, ...d.each.filter((y) => y !== home)]) {
-        f.step(x === home ? `${x.name}: ${d.does}` : `The same in ${x.name}`, x.say, [statement('q', tidy(x.sql), x.lit)])
+        f.step(x === home ? `${x.name}: ${d.does}` : `The same in ${x.name}`, x.say, [statement('q', `-- ${x.name}\n${tidy(x.sql)}`, x.lit)])
       }
       return f.done()
     },

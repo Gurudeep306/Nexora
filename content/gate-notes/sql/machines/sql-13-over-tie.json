@@ -1,0 +1,30 @@
+{
+ "kind": "sql",
+ "view": "compare/two",
+ "title": "The order at the same moment",
+ "data": {
+  "db": "empty",
+  "names": [
+   "Out first",
+   "In first"
+  ],
+  "setup": "CREATE TABLE event (at time, d integer); INSERT INTO event VALUES ('09:00', 1), ('09:30', 1), ('10:00', -1), ('10:00', 1), ('10:30', -1), ('11:00', -1);",
+  "asks": {
+   "a": "SELECT at, d, sum(d) OVER (\n  ORDER BY at, d\n  ROWS UNBOUNDED PRECEDING) AS n\nFROM event\nORDER BY at, d",
+   "b": "SELECT at, d, sum(d) OVER (\n  ORDER BY at, d DESC\n  ROWS UNBOUNDED PRECEDING) AS n\nFROM event\nORDER BY at, d DESC"
+  },
+  "lit": [
+   [
+    "ORDER BY at, d"
+   ],
+   [
+    "ORDER BY at, d DESC"
+   ]
+  ],
+  "say": [
+   "At 10:00 the −1 comes first. The largest number is 2.",
+   "Now the new one comes in before the old one has left. For an instant the counter shows 3.",
+   "One word in ORDER BY decides whether you rent a third room."
+  ]
+ }
+}

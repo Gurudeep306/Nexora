@@ -1,0 +1,141 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "The distance stays the same inside a run",
+ "hint": "The label is a day in February or March. It means nothing, it only has to be equal.",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE login (who text, day date, PRIMARY KEY (who, day)); INSERT INTO login SELECT 'Asha', d::date FROM unnest(ARRAY['2026-03-01','2026-03-02','2026-03-03','2026-03-06','2026-03-07','2026-03-09']::date[]) d;",
+  "asks": {
+   "bars": "SELECT who AS lane, extract(day FROM day)::int AS a, extract(day FROM day)::int + 1 AS b, extract(day FROM day)::int AS label, extract(day FROM day)::int AS id FROM login ORDER BY day",
+   "a": "SELECT to_char(day, 'FMDD Mon') AS day FROM login ORDER BY login.day",
+   "b": "SELECT to_char(day, 'FMDD Mon') AS day, row_number() OVER (ORDER BY login.day) AS n FROM login ORDER BY login.day",
+   "c": "SELECT to_char(day, 'FMDD Mon') AS day, row_number() OVER (ORDER BY login.day) AS n, to_char(login.day - (row_number() OVER (ORDER BY login.day))::int, 'FMDD Mon') AS label FROM login ORDER BY login.day",
+   "g": "SELECT to_char(min(day), 'FMDD Mon') AS \"from\", to_char(max(day), 'FMDD Mon') AS \"to\", count(*) AS days FROM (SELECT login.day, login.day - (row_number() OVER (ORDER BY login.day))::int AS label FROM login) t GROUP BY label ORDER BY min(t.day)"
+  },
+  "steps": [
+   {
+    "title": "One row for each day",
+    "text": "Three runs are hidden in the list. Each row knows only its own day.",
+    "bars": {
+     "of": "bars",
+     "span": 11,
+     "unit": "March",
+     "ticks": [
+      1,
+      3,
+      6,
+      9
+     ]
+    },
+    "show": [
+     {
+      "of": "a",
+      "as": "l",
+      "name": "login"
+     }
+    ]
+   },
+   {
+    "title": "Number the rows",
+    "text": "The number grows by one with every row. The day grows by one only while no day is missing.",
+    "bars": {
+     "of": "bars",
+     "span": 11,
+     "unit": "March",
+     "ticks": [
+      1,
+      3,
+      6,
+      9
+     ]
+    },
+    "show": [
+     {
+      "of": "b",
+      "as": "l",
+      "name": "login",
+      "lit": {
+       "n": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Subtract: day minus number",
+    "text": "1 March minus 1, 2 March minus 2, 3 March minus 3: always 28 February. After the hole the distance is new.",
+    "bars": {
+     "of": "bars",
+     "span": 11,
+     "unit": "March",
+     "ticks": [
+      1,
+      3,
+      6,
+      9
+     ],
+     "lit": {
+      "1": "now",
+      "2": "now",
+      "3": "now",
+      "6": "seen",
+      "7": "seen",
+      "9": "done"
+     }
+    },
+    "show": [
+     {
+      "of": "c",
+      "as": "l",
+      "name": "login",
+      "lit": {
+       "1 Mar": "now",
+       "2 Mar": "now",
+       "3 Mar": "now",
+       "6 Mar": "seen",
+       "7 Mar": "seen",
+       "9 Mar": "done"
+      }
+     }
+    ],
+    "result": "3 different labels"
+   },
+   {
+    "title": "Group by the label",
+    "text": "Equal labels are one run. The ends are the smallest and the largest day, and the day alone is a run too.",
+    "bars": {
+     "of": "bars",
+     "span": 11,
+     "unit": "March",
+     "ticks": [
+      1,
+      3,
+      6,
+      9
+     ],
+     "lit": {
+      "1": "now",
+      "2": "now",
+      "3": "now",
+      "6": "seen",
+      "7": "seen",
+      "9": "done"
+     }
+    },
+    "show": [
+     {
+      "of": "g",
+      "as": "l",
+      "name": "runs",
+      "lit": {
+       "1 Mar": "now",
+       "6 Mar": "seen",
+       "9 Mar": "done"
+      }
+     }
+    ],
+    "result": "3 runs"
+   }
+  ]
+ }
+}
