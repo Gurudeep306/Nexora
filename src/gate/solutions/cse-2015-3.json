@@ -684,6 +684,7 @@
           "reason": "The subquery has one value (the max); > it returns nothing."
         }
       ],
+      "shortcut": "The maximum is **at least as large as every** value: `>= ALL`, option **A**. The row meets itself on the list, so the `=` is needed.\n\n- **Works when:** you test each option on 100, 200, 200. A gives both 200, B gives all, C and D give none.\n- **Fails when:** a capacity is `NULL`. Then `>= ALL` is unknown for every row, and nothing is printed.",
       "pitfalls": [
         "Using > instead of >=: a row is never strictly greater than itself."
       ],

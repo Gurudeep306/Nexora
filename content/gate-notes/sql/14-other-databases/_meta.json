@@ -1,0 +1,5 @@
+{
+  "title": "Other databases, JSON and arrays",
+  "summary": "Carry a query to MySQL, Oracle and SQL Server, read documents with SQL, and search in text.",
+  "flow": true
+}

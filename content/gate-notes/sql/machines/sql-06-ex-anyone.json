@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "More than anyone: more than all, or than some?",
+  "hint": "Sales pays 170000, 160000 and 90000.",
+  "data": {
+    "db": "company",
+    "names": [
+      "NOT EXISTS",
+      "> ANY"
+    ],
+    "asks": {
+      "a": "SELECT e.name, e.salary\nFROM emp e\nWHERE NOT EXISTS (\n  SELECT * FROM emp s\n  WHERE s.dept_id = 20\n    AND s.salary >= e.salary)",
+      "b": "SELECT e.name, e.salary\nFROM emp e\nWHERE e.salary > ANY (\n  SELECT s.salary FROM emp s\n  WHERE s.dept_id = 20)"
+    },
+    "say": [
+      "Nobody in Sales earns as much or more. So this person earns more than all of them.",
+      "More than at least one person in Sales, the one with 90000.",
+      "The sentence “more than anyone in Sales” means the first query. The word ANY of SQL means the second."
+    ],
+    "lit": [
+      [
+        "s.salary >= e.salary"
+      ],
+      [
+        "> ANY"
+      ]
+    ]
+  }
+}

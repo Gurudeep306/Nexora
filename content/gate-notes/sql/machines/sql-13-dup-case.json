@@ -1,0 +1,30 @@
+{
+ "kind": "sql",
+ "view": "compare/two",
+ "title": "Clean first, then compare",
+ "data": {
+  "db": "empty",
+  "names": [
+   "As stored",
+   "Cleaned"
+  ],
+  "setup": "CREATE TABLE list (email text); INSERT INTO list VALUES ('asha@mail'), ('Asha@Mail'), ('asha@mail '), ('ravi@mail');",
+  "asks": {
+   "a": "SELECT email, count(*)\nFROM list\nGROUP BY email\nORDER BY email COLLATE \"C\"",
+   "b": "SELECT lower(trim(email)) AS email, count(*)\nFROM list\nGROUP BY lower(trim(email))\nORDER BY 1"
+  },
+  "lit": [
+   [
+    "GROUP BY email"
+   ],
+   [
+    "GROUP BY lower(trim(email))"
+   ]
+  ],
+  "say": [
+   "Four different texts make four piles. The space at the end cannot even be seen.",
+   "trim takes away the spaces at both ends, lower writes small letters. Three texts become equal.",
+   "The same people, but only the second query finds that one of them is there three times."
+  ]
+ }
+}

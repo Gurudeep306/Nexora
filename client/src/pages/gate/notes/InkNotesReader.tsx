@@ -26,12 +26,12 @@ import { LanguageMenu } from '@/components/reader/LanguageMenu'
 import { LectureButton } from '@/components/reader/LecturePlayer'
 import { LessonHighlights } from '@/components/reader/LessonHighlights'
 import { useNexusStructure } from '@/lib/lessonSearch'
-import { NOTES_ROUTES } from '@/gate/notes/api'
+import { NOTES_ROUTES, lessonHref } from '@/gate/notes/api'
 import { flushScroll, markRead, progressOf, reportScroll, setBookmarked, setCompleted, useNotesProgress } from '@/gate/notes/progress'
 import { NotesContextProvider, Nodes, type NotesContext } from '@/gate/notes/render/NotesContent'
 import { domId } from '@/gate/notes/render/ids'
 import { langInfo, useNotesLang } from '@/gate/notes/lang'
-import type { ChapterSummary, Lesson, LessonPayload, PyqLink } from '@/gate/notes/types'
+import type { ChapterSummary, Lesson, LessonPayload, LessonSummary, NotesSubject, PyqLink } from '@/gate/notes/types'
 // The notes blocks' own rules (tables, worked examples, definitions); the reader frame adds the Ink layer.
 import '@/gate/notes/notes.css'
 import { questionLink } from '@/gate/shell/links'
@@ -58,17 +58,28 @@ const NEXUS_OF: Record<string, string> = { db: 'dbms', pds: 'c' }
 /** The notes' three difficulty names on the meter's five-step scale. */
 const LEVEL = { basic: 1, core: 3, advanced: 5 } as const
 
-export default function InkNotesReader({ data, chapters }: { data: LessonPayload; chapters: ChapterSummary[] | null }) {
-  const { lesson, subject, chapter, prev, next } = data
+/** `home`: the subject whose chapter shows this lesson, when it isn't the lesson's own (SQL inside Databases). */
+export default function InkNotesReader({ data, chapters, home }: { data: LessonPayload; chapters: ChapterSummary[] | null; home?: NotesSubject }) {
+  const { lesson, subject } = data
+  const course = home ?? subject
+  const isHere = (l: LessonSummary) => l.id === lesson.id && (l.subject ?? course.id) === subject.id
+  const all = (chapters ?? []).flatMap((c) => c.lessons)
+  const found = all.findIndex(isHere)
+  const chapter = (home && chapters?.find((c) => c.lessons.some(isHere))) || data.chapter
+  // From the list on the left, so a chapter of another subject's lessons is walked through like any other.
+  const step = (by: 1 | -1) => (found >= 0 && all[found + by] ? { to: lessonHref(course.id, all[found + by]), title: all[found + by].title } : undefined)
+  const own = (l: LessonPayload['next']) => (l && found < 0 ? { to: NOTES_ROUTES.lesson(subject.id, l.id), title: l.title } : undefined)
+  const next = step(1) ?? own(data.next)
+  const prev = step(-1) ?? own(data.prev)
   const wanted = useNotesLang()
-  const progressMap = useNotesProgress(subject.id)
+  const progressMap = useNotesProgress(all.some((l) => l.subject) ? '*' : subject.id)
   const { user } = useAuth()
   const toast = useToast()
   const p = progressOf(progressMap, subject.id, lesson.id)
-  const nexusId = NEXUS_OF[subject.id] ?? subject.id
+  const nexusId = NEXUS_OF[course.id] ?? course.id
   const structure = useNexusStructure()
   const cluster = structure?.clusters.find((c) => c.id === nexusId) ?? null
-  const homeHref = cluster ? `/courses/${nexusId}` : NOTES_ROUTES.subject(subject.id)
+  const homeHref = cluster ? `/courses/${nexusId}` : NOTES_ROUTES.subject(course.id)
   const prose = useRef<HTMLDivElement>(null)
   const { hash } = useLocation()
   const [resumeFrom] = useState(() => (p.completed ? 0 : p.scrollPct))
@@ -114,12 +125,12 @@ export default function InkNotesReader({ data, chapters }: { data: LessonPayload
   }, [lesson.id, data.lang])
 
   const copyLink = () => {
-    const url = `${location.origin}${location.pathname}${active ? `#${active}` : ''}`
+    const url = `${location.origin}${location.pathname}${location.search}${active ? `#${active}` : ''}`
     void navigator.clipboard?.writeText(url).then(() => toast.done('Link copied'), () => toast.error("Couldn't copy the link"))
   }
 
   const groups: RailGroup[] = (chapters ?? []).map((ch) => {
-    const done = ch.lessons.filter((l) => progressOf(progressMap, subject.id, l.id).completed).length
+    const done = ch.lessons.filter((l) => progressOf(progressMap, l.subject ?? course.id, l.id).completed).length
     return {
       id: ch.id,
       n: String(ch.n),
@@ -128,16 +139,15 @@ export default function InkNotesReader({ data, chapters }: { data: LessonPayload
       total: ch.lessons.length,
       current: ch.id === chapter.id,
       writing: ch.lessons.length === 0,
-      rows: ch.lessons.map((l) => {
-        const lp = progressOf(progressMap, subject.id, l.id)
+      rows: ch.lessons.map((l, i) => {
+        const lp = progressOf(progressMap, l.subject ?? course.id, l.id)
         const state: LearnState = lp.completed ? 'done' : lp.scrollPct > 3 ? 'part' : 'none'
-        return { to: NOTES_ROUTES.lesson(subject.id, l.id), title: l.title, state, current: l.id === lesson.id }
+        return { to: lessonHref(course.id, l), n: `${ch.n}.${i + 1}`, title: l.title, state, current: isHere(l) }
       }),
     }
   })
-  const all = (chapters ?? []).flatMap((c) => c.lessons)
-  const doneAll = all.filter((l) => progressOf(progressMap, subject.id, l.id).completed).length
-  const at = Math.max(0, all.findIndex((l) => l.id === lesson.id))
+  const doneAll = all.filter((l) => progressOf(progressMap, l.subject ?? course.id, l.id).completed).length
+  const at = Math.max(0, found)
 
   const signedIn = !!user
   const tools = (
@@ -168,12 +178,12 @@ export default function InkNotesReader({ data, chapters }: { data: LessonPayload
 
   return (
     <ReaderFrame
-      railLabel={`Lessons in ${subject.title}`}
+      railLabel={`Lessons in ${course.title}`}
       rail={
         <LessonRail
-          head={{ title: subject.title, to: homeHref }}
+          head={{ title: course.title, to: homeHref }}
           progress={all.length ? `${doneAll} of ${all.length} lessons done` : undefined}
-          foldKey={subject.id}
+          foldKey={course.id}
           groups={groups}
         />
       }
@@ -191,13 +201,16 @@ export default function InkNotesReader({ data, chapters }: { data: LessonPayload
       <LessonHead
         crumb={
           <>
-            <Link to={homeHref}>{subject.title}</Link> · Chapter {chapter.n} · {chapter.title}
+            <Link to={homeHref}>{course.title}</Link> · Chapter {chapter.n} · {chapter.title}
           </>
         }
         title={lesson.title}
         meta={{ minutes: lesson.est_minutes, checks: lesson.practice.length + (lesson.solves?.length ?? 0), figures, past: pyqCount }}
         difficulty={LEVEL[lesson.difficulty as keyof typeof LEVEL]}
-        before={lesson.prerequisites.map((pr) => ({ to: NOTES_ROUTES.lesson(pr.subject, pr.id), title: pr.title }))}
+        before={lesson.prerequisites.map((pr) => {
+          const listed = all.find((l) => l.id === pr.id && (l.subject ?? course.id) === pr.subject)
+          return { to: listed ? lessonHref(course.id, listed) : NOTES_ROUTES.lesson(pr.subject, pr.id), title: pr.title }
+        })}
         tools={tools}
         notes={
           <>
@@ -262,8 +275,8 @@ export default function InkNotesReader({ data, chapters }: { data: LessonPayload
           signedIn={signedIn}
           onFinish={() => void setCompleted(subject.id, lesson.id, true)}
           onUnmark={() => void setCompleted(subject.id, lesson.id, false)}
-          next={next ? { to: NOTES_ROUTES.lesson(subject.id, next.id), title: next.title } : { to: homeHref, title: `Back to ${subject.title}` }}
-          prev={prev ? { to: NOTES_ROUTES.lesson(subject.id, prev.id), title: prev.title } : undefined}
+          next={next ?? { to: homeHref, title: `Back to ${course.title}` }}
+          prev={prev}
           practise={lesson.practice.length ? { to: `/gate/practice?subject=${encodeURIComponent(subject.id)}`, count: lesson.practice.length } : undefined}
         />
       </div>

@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "NULLs in one group",
+  "hint": "Two trains without a return train.",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT return_no, count(*) AS n\nFROM train\nGROUP BY return_no"
+  }
+}

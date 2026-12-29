@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "No row becomes NULL",
+  "hint": "Chemistry has no teacher, so every answer is unknown.",
+  "data": {
+    "db": "college",
+    "sql": "SELECT name, salary\nFROM teacher\nWHERE salary > (SELECT salary FROM teacher WHERE dept_id = 'CH')"
+  }
+}

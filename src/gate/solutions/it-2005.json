@@ -4731,6 +4731,7 @@
           "reason": "0 assumes both use the same (bag or set) semantics."
         }
       ],
+      "shortcut": "SQL keeps repeats, algebra does not. So the difference is rows of the join minus different hostels. Hobbies of the six students: $1+1+2+1+1+1 = 7$. Hostels: 5, 6, 7. $7 - 3 = 4$, option **B**.\n\n- **Works when:** the SQL query has no `DISTINCT`.\n- **Fails when:** a student has no hobby: then this student gives no row at all.",
       "pitfalls": [
         "Forgetting that student 2643 has two hobbies.",
         "Treating the SQL result as a set."
@@ -4783,6 +4784,7 @@
           "reason": "Correct."
         }
       ],
+      "shortcut": "The inner query prints the supplier's own id, once for each item kept in Nagpur. `NOT UNIQUE` means this id comes at least twice: **two or more items**, option D.\n\n- **Works when:** (itemcode, warehouse) is a key of Inventory, so an item counts once.\n- **Fails when:** the inner query prints the item code. Then no value repeats, and nobody is found.",
       "pitfalls": [
         "Reading NOT UNIQUE as NOT EXISTS."
       ],

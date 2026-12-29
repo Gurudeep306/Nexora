@@ -1,0 +1,49 @@
+{
+ "kind": "sql",
+ "view": "sessions/run",
+ "title": "Two workers, three jobs",
+ "hint": "A locked row is a job in work. No column is needed for that.",
+ "wide": true,
+ "data": {
+  "setup": "CREATE TABLE job (id integer PRIMARY KEY, state text); INSERT INTO job VALUES (1, 'open'), (2, 'open'), (3, 'open');",
+  "who": [
+   "Anu",
+   "Bala"
+  ],
+  "watch": "SELECT * FROM job ORDER BY id",
+  "start": "Each worker takes the first open job that nobody else holds.",
+  "locks": true,
+  "steps": [
+   {
+    "by": 0,
+    "sql": "BEGIN; SELECT id FROM job WHERE state = 'open' ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED",
+    "title": "Anu takes a job",
+    "why": "Job 1 is the first one. It is now locked by Anu."
+   },
+   {
+    "by": 1,
+    "sql": "BEGIN; SELECT id FROM job WHERE state = 'open' ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED",
+    "title": "Bala takes a job",
+    "why": "Job 1 is locked, so it is skipped. Bala gets job 2 and does not wait."
+   },
+   {
+    "by": 1,
+    "sql": "UPDATE job SET state = 'done' WHERE id = 2; COMMIT",
+    "title": "Bala is faster",
+    "why": "Job 2 is done, while Anu still works."
+   },
+   {
+    "by": 1,
+    "sql": "BEGIN; SELECT id FROM job WHERE state = 'open' ORDER BY id LIMIT 1 FOR UPDATE SKIP LOCKED",
+    "title": "Bala takes the next one",
+    "why": "1 is still locked, 2 is done, so it is 3."
+   },
+   {
+    "by": 0,
+    "sql": "UPDATE job SET state = 'done' WHERE id = 1; COMMIT",
+    "title": "Anu is done as well",
+    "why": "Nobody has waited, and no job was done twice."
+   }
+  ]
+ }
+}

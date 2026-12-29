@@ -1,0 +1,110 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "Dear for what?",
+  "hint": "One average for all is not fair. Each class needs its own.",
+  "data": {
+    "db": "railway",
+    "keys": {
+      "f": [
+        "train_no",
+        "class"
+      ],
+      "win": [
+        "train_no",
+        "class"
+      ]
+    },
+    "asks": {
+      "f": "SELECT train_no, class, amount FROM fare ORDER BY class, train_no",
+      "a": "SELECT round(avg(amount)) AS average FROM fare",
+      "c": "SELECT class, round(avg(amount)) AS average FROM fare GROUP BY class ORDER BY class",
+      "win": "SELECT f.train_no, f.class, f.amount\nFROM fare f\nWHERE f.amount > (SELECT avg(x.amount)\n                  FROM fare x\n                  WHERE x.class = f.class)"
+    },
+    "steps": [
+      {
+        "title": "Compared with the average of all",
+        "text": "Every fare in 3A is above 1056. But 3A is always dearer than a chair car. Nobody learns anything from that.",
+        "show": [
+          {
+            "of": "f",
+            "name": "fare",
+            "lit": {
+              "29205/3A": "seen",
+              "29206/3A": "seen",
+              "29417/3A": "seen",
+              "29417/2A": "seen"
+            }
+          },
+          {
+            "of": "a",
+            "name": "of all fares",
+            "lit": {
+              "1056": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Each class has its own average",
+        "text": "Now 1180 is less than usual for 3A, and 1490 is more.",
+        "show": [
+          {
+            "of": "f",
+            "name": "fare",
+            "lit": {
+              "29205/3A": "seen",
+              "29206/3A": "seen",
+              "29417/3A": "seen"
+            }
+          },
+          {
+            "of": "c",
+            "name": "by class",
+            "lit": {
+              "3A": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Each fare looks at one line only",
+        "text": "The fare lends its class. The line with the same class gives back the number to compare with.",
+        "show": [
+          {
+            "of": "f",
+            "name": "fare",
+            "lit": {
+              "29417/3A": "now"
+            }
+          },
+          {
+            "of": "c",
+            "name": "by class",
+            "lit": {
+              "3A.average": "now"
+            }
+          }
+        ],
+        "links": [
+          [
+            "f:29417/3A",
+            "c:3A"
+          ]
+        ],
+        "result": "1490 > 1283"
+      },
+      {
+        "title": "One fare is dear for its class",
+        "text": "In 2A, CC and SL every fare is equal to the average of its class.",
+        "show": [
+          {
+            "of": "win",
+            "name": "the answer"
+          }
+        ],
+        "result": "train 29417 in 3A"
+      }
+    ]
+  }
+}

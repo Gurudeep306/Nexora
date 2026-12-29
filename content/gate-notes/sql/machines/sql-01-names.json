@@ -1,0 +1,46 @@
+{
+  "kind": "sql",
+  "view": "rows/names",
+  "title": "Which clause knows the name total?",
+  "hint": "Choose where the name is used. Follow the running order.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "alias": "total",
+    "means": "the value",
+    "places": [
+      {
+        "name": "WHERE",
+        "clause": "WHERE",
+        "sql": "SELECT train_no, amount + 50 AS total\nFROM fare\nWHERE total > 1000",
+        "why": "WHERE is second in the running order. SELECT is still to come, so nobody has made total yet."
+      },
+      {
+        "name": "GROUP BY",
+        "clause": "GROUP BY",
+        "sql": "SELECT amount + 50 AS total, count(*) AS n\nFROM fare\nGROUP BY total\nORDER BY total",
+        "why": "PostgreSQL and MySQL make an exception: here they put in the expression behind the name. Oracle before 23ai and SQL Server do not."
+      },
+      {
+        "name": "HAVING",
+        "clause": "HAVING",
+        "sql": "SELECT class, sum(amount) AS total\nFROM fare\nGROUP BY class\nHAVING total > 1000",
+        "why": "HAVING also runs before SELECT, and PostgreSQL makes no exception for it. Write sum(amount) > 1000. MySQL would accept total."
+      },
+      {
+        "name": "ORDER BY",
+        "clause": "ORDER BY",
+        "sql": "SELECT train_no, amount + 50 AS total\nFROM fare\nORDER BY total",
+        "why": "ORDER BY runs after SELECT. The column total stands there finished."
+      }
+    ],
+    "script": [
+      "SELECT train_no, amount + 50 AS total\nFROM fare\nWHERE total > 1000",
+      "SELECT class, sum(amount) AS total\nFROM fare\nGROUP BY class\nHAVING total > 1000"
+    ],
+    "asks": {
+      "1": "SELECT amount + 50 AS total, count(*) AS n\nFROM fare\nGROUP BY total\nORDER BY total",
+      "3": "SELECT train_no, amount + 50 AS total\nFROM fare\nORDER BY total"
+    }
+  }
+}

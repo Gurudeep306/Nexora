@@ -5601,7 +5601,7 @@
           "reason": "The natural join is on rollno (the only common column), and the WHERE keeps course 1470 enrolments."
         }
       ],
-      "shortcut": "EXISTS ≡ COUNT(*) > 0 for a correlated subquery; spot the non-SQL keyword (SIZEOF) and check the natural join's common columns.",
+      "shortcut": "`EXISTS (…)` and `0 < COUNT(*)` ask the same: is there a row? So A and C are right. The natural join has one common column, `rollno`: D is right. `SIZEOF` is not SQL: **A, C, D**.\n\n- **Works when:** (rollno, courseno) is a key of Enrolled, so the join repeats no name.\n- **Fails when:** a student is enrolled twice in 1470. Then D prints the name twice.",
       "pitfalls": [
         "Thinking a NATURAL JOIN also matches on other columns — here rollno is the only shared name (Courses is not in the join).",
         "Accepting SIZEOF because it \"looks right\" — it is not part of SQL.",

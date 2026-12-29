@@ -3644,6 +3644,7 @@
           "body": "A student may match through several parlors or ice-creams; DISTINCT prints each student once. An equivalent form uses `WHERE EXISTS (SELECT * FROM SERVES S, LIKES L WHERE ...)`."
         }
       ],
+      "shortcut": "Say one row aloud: **this** student visits **this** parlour, it serves **this** ice cream, and **this** student likes it. Three things are named twice, so there are three equalities.\n\n- **Works when:** the question wants at least one fitting combination.\n- **Fails when:** it says “only” or “every” parlour, as in the other parts of this question. One joined row cannot prove that.",
       "answer": {
         "value": "SELECT DISTINCT F.student FROM FREQUENTS F, SERVES S, LIKES L WHERE F.parlor = S.parlor AND S.ice_cream = L.ice_cream AND F.student = L.student",
         "matchesKey": true

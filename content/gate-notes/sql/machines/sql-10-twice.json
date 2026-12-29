@@ -1,0 +1,42 @@
+{
+ "kind": "sql",
+ "view": "sessions/run",
+ "title": "One seat, two happy customers",
+ "hint": "Between looking and selling, the seat belonged to nobody.",
+ "wide": true,
+ "data": {
+  "setup": "CREATE TABLE seat (id integer PRIMARY KEY, taken_by text); INSERT INTO seat VALUES (7, NULL), (8, NULL);",
+  "who": [
+   "Asha",
+   "Ravi"
+  ],
+  "watch": "SELECT * FROM seat ORDER BY id",
+  "start": "Seat 7 is free. Two programs look at the same moment. Each one checks first and sells after.",
+  "steps": [
+   {
+    "by": 0,
+    "sql": "SELECT taken_by FROM seat WHERE id = 7",
+    "title": "Asha's program looks",
+    "why": "NULL: nobody has seat 7."
+   },
+   {
+    "by": 1,
+    "sql": "SELECT taken_by FROM seat WHERE id = 7",
+    "title": "Ravi's program looks",
+    "why": "NULL as well."
+   },
+   {
+    "by": 0,
+    "sql": "UPDATE seat SET taken_by = 'Zoya' WHERE id = 7",
+    "title": "Asha sells the seat to Zoya",
+    "why": "Zoya gets a ticket."
+   },
+   {
+    "by": 1,
+    "sql": "UPDATE seat SET taken_by = 'Omar' WHERE id = 7",
+    "title": "Ravi sells the seat to Omar",
+    "why": "Omar gets a ticket too. The table has forgotten Zoya. She will find out in the evening."
+   }
+  ]
+ }
+}

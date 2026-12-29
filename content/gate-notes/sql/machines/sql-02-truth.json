@@ -1,0 +1,18 @@
+{
+  "kind": "sql",
+  "view": "rows/truth",
+  "title": "Try both, then compare",
+  "hint": "Set the two sides yourself.",
+  "wide": true,
+  "data": {
+    "db": "empty",
+    "open": [
+      "unknown",
+      "AND",
+      "false"
+    ],
+    "asks": {
+      "all": "SELECT p.name, q.name,\n  coalesce((p.v AND q.v)::text, 'unknown') AS both_true,\n  coalesce((p.v OR q.v)::text, 'unknown') AS one_true\nFROM (VALUES (1, 'true', true), (2, 'false', false), (3, 'unknown', NULL::boolean)) p(n, name, v)\nCROSS JOIN (VALUES (1, 'true', true), (2, 'false', false), (3, 'unknown', NULL::boolean)) q(n, name, v)\nORDER BY p.n, q.n"
+    }
+  }
+}

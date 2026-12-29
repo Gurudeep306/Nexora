@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "LEFT JOIN and RIGHT JOIN, tables exchanged",
+  "hint": "What counts is on which side of the word the table stands.",
+  "data": {
+    "setup": "CREATE TABLE student (name text, dept text);\nCREATE TABLE dept (id text, building text);\nINSERT INTO student VALUES ('Asha', 'CS'), ('Ravi', 'CS'), ('Nisha', 'EE'), ('Zoya', NULL);\nINSERT INTO dept VALUES ('CS', 'Block A'), ('EE', 'Block B'), ('CH', 'Block D');",
+    "names": [
+      "LEFT JOIN",
+      "RIGHT JOIN"
+    ],
+    "asks": {
+      "a": "SELECT d.building, s.name\nFROM dept d\nLEFT JOIN student s ON s.dept = d.id",
+      "b": "SELECT d.building, s.name\nFROM student s\nRIGHT JOIN dept d ON s.dept = d.id"
+    },
+    "lit": [
+      [
+        "dept d\nLEFT JOIN"
+      ],
+      [
+        "RIGHT JOIN dept d"
+      ]
+    ],
+    "say": [
+      "dept stands left of the word, so all departments are kept.",
+      "Now dept stands right of the word, and RIGHT keeps that side.",
+      "The same rows. Most people write only LEFT JOIN and put the table to be kept first."
+    ]
+  }
+}

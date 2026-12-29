@@ -4344,6 +4344,7 @@
           "reason": "Correct — no non-GOOD customer ⇔ all customers GOOD."
         }
       ],
+      "shortcut": "Name what the inner query looks for: “a customer of this employee who is **not** GOOD”. There is none: **all** are GOOD, option **D**.\n\n- **Works when:** everybody has at least one customer, as the question says.\n- **Fails when:** an employee has no customer. The query prints this one too, although no customer is GOOD.",
       "pitfalls": [
         "Missing the double negation (NOT EXISTS + `<>`) that turns into \"all\".",
         "NULL ratings: `NULL <> 'GOOD'` is unknown, so such customers do not block the employee; the options ignore this edge case."

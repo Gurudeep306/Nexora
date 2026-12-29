@@ -1,0 +1,31 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Two ranks that are both wrong",
+  "hint": "Asif and Beena both have 900. Chand has 500.",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE account (customer text PRIMARY KEY, balance integer NOT NULL);\nINSERT INTO account VALUES ('Asif', 900), ('Beena', 900), ('Chand', 500);",
+    "names": [
+      "Count >=",
+      "1 + count >"
+    ],
+    "asks": {
+      "a": "SELECT a.customer, count(b.customer) AS rank\nFROM account a, account b\nWHERE a.balance <= b.balance\nGROUP BY a.customer",
+      "b": "SELECT a.customer, 1 + count(b.customer) AS rank\nFROM account a, account b\nWHERE a.balance < b.balance\nGROUP BY a.customer"
+    },
+    "lit": [
+      [
+        "a.balance <= b.balance"
+      ],
+      [
+        "a.balance < b.balance"
+      ]
+    ],
+    "say": [
+      "Everybody counts the own row and all equal ones. Two people share the top, and both get 2.",
+      "Nobody has more than 900. Asif and Beena find no partner, so the join drops them.",
+      "Right is 1, 1, 3. A count in SELECT gives it: 1 + (SELECT count(*) … WHERE b.balance > a.balance). There a 0 is a number too."
+    ]
+  }
+}

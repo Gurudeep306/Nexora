@@ -1,0 +1,38 @@
+{
+  "kind": "sql",
+  "view": "change/script",
+  "title": "A line must end somewhere",
+  "hint": "The database checks both ends of the line: when a row comes, and when a row goes.",
+  "data": {
+    "setup": "CREATE TABLE dept (dept_id text PRIMARY KEY, name text);\nCREATE TABLE student (roll integer PRIMARY KEY, name text, dept_id text REFERENCES dept);\nINSERT INTO dept VALUES ('CS', 'Computer Science'), ('CH', 'Chemistry');\nINSERT INTO student VALUES (1, 'Asha', 'CS');",
+    "script": [
+      "INSERT INTO student\nVALUES (2, 'Ravi', 'XX');",
+      "INSERT INTO student\nVALUES (3, 'Zoya', NULL);",
+      "DELETE FROM dept\nWHERE dept_id = 'CS';",
+      "DELETE FROM dept\nWHERE dept_id = 'CH';"
+    ],
+    "watch": {
+      "student": "SELECT * FROM student ORDER BY roll",
+      "dept": "SELECT * FROM dept ORDER BY dept_id"
+    },
+    "start": "REFERENCES dept says: a value in student.dept_id must exist as a key of dept.",
+    "say": [
+      [
+        "A department that does not exist",
+        "XX is no key of dept. The value would point at nothing, so the row is refused."
+      ],
+      [
+        "No department at all",
+        "NULL points nowhere on purpose. The rule is about values, and here is none."
+      ],
+      [
+        "Asha still points at CS",
+        "If this row went, her value would hang in the air. So the delete is refused."
+      ],
+      [
+        "Nobody points at CH",
+        "No line ends here, so the row may go."
+      ]
+    ]
+  }
+}

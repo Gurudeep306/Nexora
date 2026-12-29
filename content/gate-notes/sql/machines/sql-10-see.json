@@ -1,0 +1,48 @@
+{
+ "kind": "sql",
+ "view": "sessions/run",
+ "title": "When does the change appear on the other screen?",
+ "hint": "Follow the clock at the bottom. The committed table changes only at COMMIT.",
+ "wide": true,
+ "data": {
+  "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer); INSERT INTO account VALUES (1, 'Asha', 500), (2, 'Ravi', 300);",
+  "who": [
+   "Clerk",
+   "Boss"
+  ],
+  "watch": "SELECT id, balance FROM account ORDER BY id",
+  "start": "Two people look at the same table, each on a screen of their own. The clerk is about to raise Asha's balance.",
+  "steps": [
+   {
+    "by": 0,
+    "sql": "BEGIN",
+    "title": "The clerk opens a transaction",
+    "why": "The clerk works in pencil from here on."
+   },
+   {
+    "by": 0,
+    "sql": "UPDATE account SET balance = 900 WHERE id = 1",
+    "title": "The clerk writes 900",
+    "why": "The clerk already reads 900. Everybody else still gets 500."
+   },
+   {
+    "by": 1,
+    "sql": "SELECT balance FROM account WHERE id = 1",
+    "title": "The boss looks",
+    "why": "500. The boss does not wait, and does not see a number that may still be taken back."
+   },
+   {
+    "by": 0,
+    "sql": "COMMIT",
+    "title": "The clerk hands it in",
+    "why": "At this moment, and not before, 900 counts for everybody."
+   },
+   {
+    "by": 1,
+    "sql": "SELECT balance FROM account WHERE id = 1",
+    "title": "The boss looks again",
+    "why": "The same question, another answer. In between, a transaction was committed."
+   }
+  ]
+ }
+}

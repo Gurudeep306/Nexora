@@ -4773,6 +4773,7 @@
           "reason": "Both 3 and 5 are false."
         }
       ],
+      "shortcut": "Test with two customers who both have 900. Query1 gives both rank 2: wrong. Query2 gives them no row: wrong. So statement 4 holds. On an empty table both give nothing: statement 1. Option **C**.\n\n- **Works when:** you try a tie on top, and the first customer alone.\n- **Fails when:** you test only different balances. Then Query1 looks right.",
       "pitfalls": [
         "Thinking Query2 is correct because $1+$(number strictly richer) is the right formula — the inner join loses the richest customers.",
         "Forgetting that $A$ pairs with itself in Query1 ($A.balance \\le A.balance$)."
@@ -4833,6 +4834,7 @@
           "reason": "A read-only query cannot violate an integrity constraint (and none are declared)."
         }
       ],
+      "shortcut": "Ask which table each query walks through. Query2 and Query4 walk through `paid`: one row for each student. Query1 and Query3 give one row for each **course**. So **B**.\n\n- **Works when:** `student` is the key of `paid`, and there are no `NULL`s.\n- **Fails when:** every student has only one course. Then all four look equal, so test with two courses.",
       "verification": "Example: enrolled = {(s1,c1),(s1,c2)}, paid = {(s1,100)}: Q1 = Q3 = 2 rows, Q2 = Q4 = 1 row."
     },
     "cse-2006-cs-69": {

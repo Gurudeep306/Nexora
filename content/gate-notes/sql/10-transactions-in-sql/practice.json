@@ -1,0 +1,702 @@
+[
+ {
+  "id": "nx-sql-10-01-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`t(x)` is empty. One session runs:\n\n```sql\nINSERT INTO t VALUES (1);\nBEGIN;\nINSERT INTO t VALUES (2);\nINSERT INTO t VALUES (4);\nROLLBACK;\nINSERT INTO t VALUES (8);\nROLLBACK;\nSELECT sum(x) FROM t;\n```\n\nWhat is printed?",
+  "answer": 9,
+  "solution": [
+   "The 1 stands before `BEGIN`: it commits itself at once.",
+   "2 and 4 are inside the transaction and go with the first `ROLLBACK`.",
+   "The 8 stands outside again and commits itself. The last `ROLLBACK` finds no open transaction and only gives a warning.",
+   "$1 + 8 = 9$."
+  ],
+  "concept": "Outside BEGIN … COMMIT every statement is committed at once.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "The second `ROLLBACK` cannot reach 8: that `INSERT` was committed the moment it ran."
+   },
+   {
+    "answer": 15,
+    "why": "2 and 4 were inside the transaction that was rolled back."
+   }
+  ],
+  "blocks": [
+   "trick-pencil",
+   "fig-crash"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-01-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In PostgreSQL, `t.x` is a primary key and `t` is empty. A program sends `BEGIN`, `INSERT 1`, `INSERT 1`, `INSERT 2`, `COMMIT`, one after another, and ignores every error message. How many rows does `t` hold afterwards?",
+  "options": [
+   {
+    "l": "A",
+    "t": "0"
+   },
+   {
+    "l": "B",
+    "t": "1"
+   },
+   {
+    "l": "C",
+    "t": "2"
+   },
+   {
+    "l": "D",
+    "t": "3"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "The second `INSERT 1` breaks the primary key. The transaction is now aborted.",
+   "`INSERT 2` is refused, whatever it says.",
+   "`COMMIT` on an aborted transaction rolls it back, so the first row goes as well: 0 rows."
+  ],
+  "concept": "An error aborts the whole transaction in PostgreSQL.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "That is what MySQL does: there only the failing statement is undone. PostgreSQL gives up the whole transaction."
+   },
+   {
+    "answer": "B",
+    "why": "The first row was only written in pencil. `COMMIT` answered `ROLLBACK`."
+   }
+  ],
+  "blocks": [
+   "ex-aborted"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-01-q03",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "A transaction in PostgreSQL ends with `ROLLBACK`. Which effects of its statements are **not** taken back?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Rows that were deleted"
+   },
+   {
+    "l": "B",
+    "t": "The numbers taken from a sequence with `nextval`"
+   },
+   {
+    "l": "C",
+    "t": "A table that was dropped"
+   },
+   {
+    "l": "D",
+    "t": "An email that the program sent after the first statement"
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "(A) and (C) are changes of tables: PostgreSQL undoes them, `DROP TABLE` included.",
+   "(B) A sequence never gives a number twice, not even after a rollback. That is why ids have gaps.",
+   "(D) The email has left the database, which knows nothing of it."
+  ],
+  "concept": "ROLLBACK undoes tables, not sequences and not the outside world.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "In MySQL and Oracle a `DROP TABLE` cannot be taken back. In PostgreSQL it can."
+   }
+  ],
+  "blocks": [
+   "ex-ddl",
+   "ex-bracket"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-01-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`t(x)` is empty.\n\n```sql\nBEGIN;\nINSERT INTO t VALUES (1);\nSAVEPOINT a;\nINSERT INTO t VALUES (2);\nSAVEPOINT b;\nINSERT INTO t VALUES (3);\nROLLBACK TO b;\nINSERT INTO t VALUES (4);\nRELEASE a;\nCOMMIT;\n```\n\nWhich values does `t` hold?",
+  "options": [
+   {
+    "l": "A",
+    "t": "1 and 4"
+   },
+   {
+    "l": "B",
+    "t": "1"
+   },
+   {
+    "l": "C",
+    "t": "1, 2 and 4"
+   },
+   {
+    "l": "D",
+    "t": "1, 2, 3 and 4"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Back to `b` removes only what stands behind `b`: the 3.",
+   "4 is written. `RELEASE a` forgets the bookmarks and keeps the changes.",
+   "`COMMIT` makes 1, 2 and 4 count."
+  ],
+  "concept": "ROLLBACK TO removes what is behind the bookmark, RELEASE removes nothing.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "2 stands before bookmark `b`, so it is not touched."
+   },
+   {
+    "answer": "B",
+    "why": "`RELEASE` is not a rollback. It only forgets the name."
+   }
+  ],
+  "blocks": [
+   "trick-stack",
+   "fig-savepoint"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A program loads 1000 lines in one transaction. Before each line it sets a savepoint, and when a line fails it goes back to that savepoint. 7 lines fail. After line 600 (4 failures so far) it also sends `COMMIT` and `BEGIN`. Then, after all 1000 lines, the connection breaks **before** the last `COMMIT`. How many rows count?",
+  "answer": 596,
+  "solution": [
+   "Everything up to line 600 is committed: $600 - 4 = 596$ rows.",
+   "The other lines are in the second transaction. It never got its `COMMIT`, so it is rolled back."
+  ],
+  "concept": "Only what a COMMIT has closed survives; savepoints do not commit.",
+  "common_wrong": [
+   {
+    "answer": 993,
+    "why": "The savepoints rescued the good lines from the errors, but not from the missing `COMMIT`."
+   },
+   {
+    "answer": 0,
+    "why": "The first 600 lines had a `COMMIT` of their own."
+   }
+  ],
+  "blocks": [
+   "fig-savepoint",
+   "ex-rescue"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-01-q06",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements are true in PostgreSQL?",
+  "options": [
+   {
+    "l": "A",
+    "t": "After an error, `ROLLBACK TO` a savepoint makes the transaction usable again"
+   },
+   {
+    "l": "B",
+    "t": "`SAVEPOINT` works without `BEGIN`"
+   },
+   {
+    "l": "C",
+    "t": "`ROLLBACK TO s` also removes the savepoints that were set after `s`"
+   },
+   {
+    "l": "D",
+    "t": "After `RELEASE s` other sessions can see the changes made since `s`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "(A) That is what makes savepoints useful against errors.",
+   "(B) False: a savepoint lives only inside a transaction, so without `BEGIN` it is an error.",
+   "(C) Savepoints set after `s` lie behind it and go too.",
+   "(D) False: others see nothing before `COMMIT`."
+  ],
+  "concept": "A savepoint is a place inside one transaction, nothing more.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "`RELEASE` is not a commit. The changes are still only yours."
+   }
+  ],
+  "blocks": [
+   "fig-savepoint",
+   "ex-release"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`t` holds one row with `x = 5`. Both sessions run at Read Committed. The lines run from top to bottom:\n\n```sql\nA: BEGIN;\nA: UPDATE t SET x = x + 10;\nB: SELECT x FROM t;\nA: SELECT x FROM t;\nA: COMMIT;\nB: SELECT x FROM t;\n```\n\nWhat is the sum of the three numbers that are printed?",
+  "answer": 35,
+  "solution": [
+   "B reads before A's `COMMIT`: 5.",
+   "A sees the own change: 15.",
+   "B's second query starts after `COMMIT`: 15.",
+   "$5 + 15 + 15 = 35$."
+  ],
+  "concept": "Others see a change from COMMIT on; the session itself sees it at once.",
+  "common_wrong": [
+   {
+    "answer": 45,
+    "why": "B's first read comes before `COMMIT`, so it still gets 5."
+   },
+   {
+    "answer": 25,
+    "why": "A reads after its own `UPDATE`. A session always sees its own changes."
+   }
+  ],
+  "blocks": [
+   "trick-commits",
+   "fig-see"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-02-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Accounts X and Y hold 100 each. At Read Committed, session A reads X, then reads Y in a second statement. Session B moves 50 from X to Y in one committed transaction, at some moment. Which sum can A **not** get?",
+  "options": [
+   {
+    "l": "A",
+    "t": "150"
+   },
+   {
+    "l": "B",
+    "t": "250"
+   },
+   {
+    "l": "C",
+    "t": "200"
+   },
+   {
+    "l": "D",
+    "t": "Each of the three is possible"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "B before both reads: $50 + 150 = 200$. B after both: $100 + 100 = 200$.",
+   "B between the reads: X is old (100), Y is new (150): 250.",
+   "For 150, A would need the new X (50) and the old Y (100). But Y is read later than X, so if X is new, Y is new as well."
+  ],
+  "concept": "Two statements have two pictures, and the later picture is never the older one.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "250 happens when B commits between the two reads: old X, new Y."
+   },
+   {
+    "answer": "C",
+    "why": "That is the normal case, when B does not come in between."
+   }
+  ],
+  "blocks": [
+   "ex-between"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t` holds one row with `x = 5`. Session A works at **Repeatable Read**, B sends single statements without `BEGIN`.\n\n```sql\nA: BEGIN;  -- Repeatable Read\nB: UPDATE t SET x = x + 1;\nA: SELECT x FROM t;\nB: UPDATE t SET x = x + 1;\nA: SELECT x FROM t;\nA: COMMIT;\nA: SELECT x FROM t;\n```\n\nWhat is the sum of the three numbers that A prints?",
+  "answer": 19,
+  "solution": [
+   "A's picture is taken by its first query, after B's first change: 6.",
+   "The second query uses the same picture: 6.",
+   "After `COMMIT` a new picture is taken: 7.",
+   "$6 + 6 + 7 = 19$."
+  ],
+  "concept": "The first query takes the picture, and COMMIT ends it.",
+  "common_wrong": [
+   {
+    "answer": 17,
+    "why": "You let `BEGIN` take the picture (5, 5, 7). It is taken by the first query."
+   },
+   {
+    "answer": 20,
+    "why": "That is Read Committed: 6, 7, 7. At Repeatable Read the second query still sees 6."
+   }
+  ],
+  "blocks": [
+   "ex-photo-time",
+   "fig-levels"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-02-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A stock holds 20. Three programs run at Read Committed. Each one reads the stock, then writes the result of its own subtraction as a number. They take 1, 4 and 6. All three read before any of them writes. What is the **largest** stock that the table can show at the end?",
+  "answer": 19,
+  "solution": [
+   "All three have read 20.",
+   "They write 19, 16 and 14, in some order. Each write replaces the one before.",
+   "The last one wins. If the program that takes 1 is last, the table shows 19, although it should show 9."
+  ],
+  "concept": "With an old number in memory the last writer wins.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "That is the right stock. It would need `SET stock = stock - …`. Here every program writes a number from its memory."
+   },
+   {
+    "answer": 14,
+    "why": "This is the smallest possible result, when the program that takes 6 writes last."
+   }
+  ],
+  "blocks": [
+   "fig-lost",
+   "trick-old-number"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-02-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A course has 30 places and 29 students. Two sessions run this at the same time: count the rows of the course, and if the count is below 30, `INSERT` one more student. In PostgreSQL, what is the lowest level that prevents 31 students?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Read Committed"
+   },
+   {
+    "l": "B",
+    "t": "Repeatable Read"
+   },
+   {
+    "l": "C",
+    "t": "Serializable"
+   },
+   {
+    "l": "D",
+    "t": "No level is enough"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "At Read Committed and at Repeatable Read both can count 29, because neither sees the new row of the other.",
+   "They insert **different** rows, so no change is overwritten, and Repeatable Read finds no conflict.",
+   "This is write skew. Only Serializable notices that no order of the two gives 31."
+  ],
+  "concept": "A check over many rows, then an insert: this needs Serializable.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Repeatable Read refuses only a change of a row that somebody else has changed. Two new rows are not that."
+   },
+   {
+    "answer": "D",
+    "why": "Serializable is enough: one of the two gets error 40001 and counts 30 the next time."
+   }
+  ],
+  "blocks": [
+   "fig-doctors",
+   "ex-choose"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-02-q06",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements are true in PostgreSQL?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`READ UNCOMMITTED` shows changes before their `COMMIT`"
+   },
+   {
+    "l": "B",
+    "t": "At Repeatable Read a phantom row does not appear"
+   },
+   {
+    "l": "C",
+    "t": "After error 40001 the whole transaction must be repeated, with its first `SELECT`"
+   },
+   {
+    "l": "D",
+    "t": "At Serializable every reader waits until the writers have finished"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "(A) False: it behaves like Read Committed, so there are no dirty reads.",
+   "(B) True: the picture leaves out every row that was committed later.",
+   "(C) True: the decision may depend on what was read at the beginning.",
+   "(D) False: readers and writers do not block each other. When something does not fit, one transaction is refused."
+  ],
+  "concept": "Know what PostgreSQL does beyond the standard.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The name exists, the behaviour does not. It is Read Committed."
+   },
+   {
+    "answer": "D",
+    "why": "Serializable in PostgreSQL watches and refuses. It does not make readers wait."
+   }
+  ],
+  "blocks": [
+   "ex-uncommitted",
+   "ex-phantom",
+   "ex-retry"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-03-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Session A has sent `BEGIN; DELETE FROM t WHERE id = 3;` and nothing more. The table has the rows 1 to 5. Which statements of session B **wait**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`SELECT * FROM t`"
+   },
+   {
+    "l": "B",
+    "t": "`SELECT * FROM t WHERE id = 3 FOR UPDATE`"
+   },
+   {
+    "l": "C",
+    "t": "`UPDATE t SET x = 0 WHERE id = 4`"
+   },
+   {
+    "l": "D",
+    "t": "`UPDATE t SET x = 0 WHERE id > 2`"
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "(A) A plain `SELECT` never waits for a row. It still sees row 3.",
+   "(B) `FOR UPDATE` wants the lock of row 3: it waits.",
+   "(C) Row 4 is free.",
+   "(D) `id > 2` holds for row 3 too: it waits."
+  ],
+  "concept": "Writers of the same row wait, readers never.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Reading needs no lock. B sees row 3 as long as A has not committed."
+   },
+   {
+    "answer": "C",
+    "why": "Another row, another lock."
+   }
+  ],
+  "blocks": [
+   "fig-wait",
+   "trick-key"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-03-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`t` holds one row with `x = 10`. Both sessions run at Read Committed. The lines are sent in this order:\n\n```sql\nA: BEGIN;\nA: UPDATE t SET x = x * 2;\nB: UPDATE t SET x = x + 5;\nA: UPDATE t SET x = x + 1;\nA: COMMIT;\n```\n\nB works without `BEGIN`. What is `x` at the end?",
+  "answer": 26,
+  "solution": [
+   "A doubles: 20. B has to wait, because A holds the row.",
+   "A holds the row already, so its second `UPDATE` goes through: 21.",
+   "A commits. B reads the row again and adds 5: $21 + 5 = 26$."
+  ],
+  "concept": "After the wait an UPDATE reads the new row.",
+  "common_wrong": [
+   {
+    "answer": 15,
+    "why": "B does not use the old 10. At Read Committed it reads the row again after the wait."
+   },
+   {
+    "answer": 31,
+    "why": "This would be $(10 + 5) \\times 2 + 1$. But A was first, and B had to wait for its `COMMIT`."
+   }
+  ],
+  "blocks": [
+   "fig-wait"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-03-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Four sessions hold one row each: P holds 1, Q holds 2, R holds 3, S holds 4. Now P asks for 2, Q asks for 3, and S asks for 1. Which next request closes a circle?",
+  "options": [
+   {
+    "l": "A",
+    "t": "R asks for 3"
+   },
+   {
+    "l": "B",
+    "t": "R asks for 5, which nobody holds"
+   },
+   {
+    "l": "C",
+    "t": "R asks for 4"
+   },
+   {
+    "l": "D",
+    "t": "P asks for 4"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The arrows so far: P → Q, Q → R, S → P. In one line: S → P → Q → R.",
+   "A circle needs an arrow from R, the only one who does not wait yet, back into the line.",
+   "R asks for 4, which S holds: R → S. The circle is R → S → P → Q → R."
+  ],
+  "concept": "Draw waits as arrows; a deadlock is a circle.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "R holds row 3 itself. A transaction never waits for its own lock."
+   },
+   {
+    "answer": "B",
+    "why": "Nobody holds row 5, so R does not wait."
+   },
+   {
+    "answer": "D",
+    "why": "P is waiting already. A session that waits cannot send another request."
+   }
+  ],
+  "blocks": [
+   "ex-draw",
+   "fig-deadlock"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-03-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Rows 1 and 2 hold 100 each. A moves 10 from row 1 to row 2. B moves 20 from row 2 to row 1. Each changes first the row that it takes from. They meet in a deadlock, and B is ended. B's program notices error 40P01 and runs its **whole** transaction again. What does row 1 hold at the end?",
+  "answer": 110,
+  "solution": [
+   "B's first attempt is undone completely.",
+   "A commits: row 1 has 90, row 2 has 110.",
+   "B's second attempt: row 2 has 90, row 1 has $90 + 20 = 110$."
+  ],
+  "concept": "The ended transaction leaves nothing behind, so repeating it is safe.",
+  "common_wrong": [
+   {
+    "answer": 90,
+    "why": "That is the state before B tries again. The program repeats its transaction."
+   },
+   {
+    "answer": 130,
+    "why": "The first attempt left nothing behind. The 20 is added once."
+   }
+  ],
+  "blocks": [
+   "ex-victim",
+   "trick-same-order"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-03-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`job` has the open jobs 1 to 5. Every worker asks with `… WHERE state = 'open' ORDER BY id LIMIT 2 FOR UPDATE SKIP LOCKED` inside a transaction.\n\n1. Anu asks.\n2. Bala asks.\n3. Anu's connection breaks.\n4. Chitra asks.\n\nWhat is the sum of the job numbers that Chitra gets?",
+  "answer": 3,
+  "solution": [
+   "Anu locks 1 and 2. Bala skips them and locks 3 and 4.",
+   "The broken connection is a `ROLLBACK`: 1 and 2 are free, and still open.",
+   "Chitra gets the first two that are open and not locked: 1 and 2. The sum is 3."
+  ],
+  "concept": "A lock vanishes with its transaction.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "This is the answer if Anu still held 1 and 2. Then only job 5 would be left."
+   },
+   {
+    "answer": 11,
+    "why": "Nobody marks a job as lost. 1 and 2 come first again."
+   }
+  ],
+  "blocks": [
+   "fig-queue",
+   "ex-queue-lost"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-10-03-q06",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements are true in PostgreSQL?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A row lock is kept until `COMMIT` or `ROLLBACK`"
+   },
+   {
+    "l": "B",
+    "t": "`SELECT … FOR UPDATE` that finds no row prevents others from inserting it"
+   },
+   {
+    "l": "C",
+    "t": "Whenever two transactions want the same row, one of them gets error 40P01"
+   },
+   {
+    "l": "D",
+    "t": "`SELECT count(*)` over a subquery with `FOR UPDATE SKIP LOCKED` can be smaller than the real number of rows"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "(A) True. That is why transactions should be short.",
+   "(B) False: no row, no lock.",
+   "(C) False: a wait ends when the other one commits. Only a circle is a deadlock.",
+   "(D) True: locked rows are missing from the answer."
+  ],
+  "concept": "A lock lives as long as its transaction and only on rows that exist.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Two sessions can both find nothing and both insert. A `UNIQUE` constraint or a lock on a parent row helps."
+   },
+   {
+    "answer": "C",
+    "why": "Waiting is normal. PostgreSQL ends a transaction only when the waits form a circle."
+   }
+  ],
+  "blocks": [
+   "ex-held",
+   "ex-no-row",
+   "trick-words"
+  ],
+  "source": "nexora"
+ }
+]

@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "What “equal” means with two columns",
+  "hint": "DISTINCT compares whole rows, never one column of them.",
+  "data": {
+    "db": "college",
+    "names": [
+      "One column",
+      "Two columns"
+    ],
+    "asks": {
+      "a": "SELECT DISTINCT dept_id\nFROM student\nORDER BY dept_id",
+      "b": "SELECT DISTINCT dept_id, year\nFROM student\nORDER BY dept_id, year"
+    },
+    "lit": [
+      [
+        "dept_id"
+      ],
+      [
+        "dept_id, year"
+      ]
+    ],
+    "say": [
+      "CS, EE, ME and NULL: four different values.",
+      "Now (CS, 2) and (CS, 3) are different rows, so both stay. Only Asha and Ravi fall together: both CS, both year 2.",
+      "More columns can only give more rows, never fewer. The word DISTINCT stands once and speaks about the whole row."
+    ]
+  }
+}

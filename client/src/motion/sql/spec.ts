@@ -16,11 +16,12 @@ import { views as nested } from './views/nested.ts'
 import { views as patterns } from './views/patterns.ts'
 import { views as rows } from './views/rows.ts'
 import { views as schema } from './views/schema.ts'
+import { views as sessions } from './views/sessions.ts'
 import { views as story } from './views/story.ts'
 import { views as windows } from './views/windows.ts'
 
 /** One file per part of the course, and four that all of them use; SqlFigure.tsx loads only the one a figure needs. */
-export const MODULES: Record<string, Views> = { change, compare, lens, story, engine, groups, joins, nested, patterns, rows, schema, windows }
+export const MODULES: Record<string, Views> = { change, compare, lens, story, engine, groups, joins, nested, patterns, rows, schema, sessions, windows }
 export const viewOf = (name: string): View | undefined => {
   const [file, v] = String(name).split('/')
   return Object.hasOwn(MODULES, file) && Object.hasOwn(MODULES[file], v ?? '') ? MODULES[file][v] : undefined

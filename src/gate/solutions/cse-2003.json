@@ -6052,6 +6052,7 @@
           "body": "A test that no course by Korth is missing, for example with NOT EXISTS. This query has none."
         }
       ],
+      "shortcut": "Read one joined row as a sentence: this student has an A in this course, and Korth teaches it. A plain join prints the name as soon as **one** such row exists: “at least one”, so (C).\n\n- **Works when:** the query is only a join with filters, without a subquery or a count.\n- **Fails when:** it has `NOT EXISTS … EXCEPT` or compares two counts. That is how “all courses” is written.",
       "answer": {
         "value": "Names of students with an A in at least one course taught by Korth",
         "choice": [

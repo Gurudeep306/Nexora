@@ -3069,6 +3069,7 @@
           "body": "PART also has a city, but the question does not ask about it. DISTINCT prints each result once."
         }
       ],
+      "shortcut": "`SPPR` is the table in between: begin there and add one bridge for each fact, `SCODE` to the supplier's city and `PRCODE` to the project's city. `PART` is a decoy.\n\n- **Works when:** each city of the question belongs to its own table.\n- **Fails when:** both cities come from one table, such as two suppliers. Then that table is needed twice, under two names.",
       "answer": {
         "value": "(i) `SELECT DISTINCT X.PCODE FROM SPPR X, SUPPLIER S, PROJECTS P WHERE X.SCODE = S.SCODE AND X.PRCODE = P.PRCODE AND S.CITY = 'DELHI' AND P.CITY = 'DELHI'`; (ii) `SELECT DISTINCT S.CITY, X.PCODE, P.CITY FROM SPPR X, SUPPLIER S, PROJECTS P WHERE X.SCODE = S.SCODE AND X.PRCODE = P.PRCODE AND S.CITY <> P.CITY`",
         "matchesKey": true

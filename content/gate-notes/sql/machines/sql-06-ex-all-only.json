@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "All of it, or nothing else?",
+  "hint": "Every course of CS, or only courses of CS?",
+  "data": {
+    "db": "college",
+    "names": [
+      "All",
+      "Only"
+    ],
+    "asks": {
+      "a": "SELECT s.roll, s.name\nFROM student s\nWHERE NOT EXISTS (\n  SELECT course_id FROM course\n  WHERE dept_id = 'CS'\n  EXCEPT\n  SELECT course_id FROM enrolled e\n  WHERE e.roll = s.roll)",
+      "b": "SELECT s.roll, s.name\nFROM student s\nWHERE NOT EXISTS (\n  SELECT course_id FROM enrolled e\n  WHERE e.roll = s.roll\n  EXCEPT\n  SELECT course_id FROM course\n  WHERE dept_id = 'CS')"
+    },
+    "say": [
+      "Needed minus taken: no course of CS is missing.",
+      "Taken minus needed: no other course is there. Omar takes something else and goes. Zoya takes nothing and stays.",
+      "Ravi takes only CS courses, but not all. The two parts of EXCEPT have changed places, that is all."
+    ],
+    "lit": [
+      [
+        "EXCEPT"
+      ],
+      [
+        "EXCEPT"
+      ]
+    ]
+  }
+}

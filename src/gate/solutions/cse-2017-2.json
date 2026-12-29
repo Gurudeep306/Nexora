@@ -3670,7 +3670,7 @@
         "number": 7,
         "matchesKey": true
       },
-      "shortcut": "`> ANY` ≡ `> MIN`, `> ALL` ≡ `> MAX` (and `> ALL` of an empty set is always true).",
+      "shortcut": "No row for Spain: `> ALL` of nothing is true, cross it out. Germany's smallest is 10: `> ANY` means more than 10. Thirteen rows, six of them with exactly 10: $13 - 6 = 7$.\n\n- **Works when:** the list for `ANY` has a value and no `NULL`: use its minimum.\n- **Fails when:** you put `max` in place of `ALL` on the empty list. `max` gives `NULL`, and the answer would be 0.",
       "pitfalls": [
         "Treating `> ALL (empty)` as false (that would give 0).",
         "Using `>=` and counting the 10-goal players."

@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Is a value equal to itself?",
+  "hint": "Six trains. Two have no return train.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "All trains",
+      "Equal to itself"
+    ],
+    "asks": {
+      "a": "SELECT train_no, return_no\nFROM train\nORDER BY train_no",
+      "b": "SELECT train_no, return_no\nFROM train\nWHERE return_no = return_no\nORDER BY train_no"
+    },
+    "lit": [
+      [
+        "FROM train"
+      ],
+      [
+        "return_no = return_no"
+      ]
+    ],
+    "say": [
+      "The last two have no return train in the table.",
+      "NULL = NULL is asked for these two. The answer is unknown, so they go.",
+      "Two values that nobody knows may be equal or not. So nobody can say “true”."
+    ]
+  }
+}

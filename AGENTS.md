@@ -297,7 +297,7 @@ from a range, since test files run in parallel and a clash fails the run.
   its own picture in every language. A new structure needs a fixture in
   `tests/fixtures/dryrun-structures/` and its expectation in
   `tests/dryrun-structures.test.js`. No step may have an empty stage.
-- **Every animation is drawn by Nexora Motion** (`client/src/motion/`, guide `docs/ui/motion-library.md`, gallery `/motion-lab`: open in dev, off the live site). New animations are written with the recorder (`m.list`, `m.array`, `m.tree`, `m.graph`, `m.table`, `m.grid`, `m.timeline`, `m.circuit`, …, then `m.step(…)`); the library does layout, arrows and movement in the solid look. DSA traces, GATE solution scenes and notes figures reach it through `motion/adapt/trace.ts`, `motion/adapt/gate.ts` and `viz/VizScene.tsx`. Never position or time things by hand, and never add a renderer in a page: extend the library. `tests/nexora-motion*.test.js` check every animation's geometry, every frame between the pictures (t = 0.25, 0.5, 0.75), stability over each run (foresighted layout: structures keep one place) and labels, in English and in a pseudo-language 40% longer, and that every content kind has a drawing. Teaching labels use `textMode: 'wrap'` (whole lines, never cut); `client/src/engineering/views/grammar.ts` is the engineering course's one visual grammar. Under Nexora Ink the library draws the figure grammar (`motion/grammar.ts`, 03 §G): states `current`/`compared`/`visited`/`named`/…, at most one current, two compared, one named and one fault per frame (a ratchet in `tests/fixtures/motion-state-limits.json`; a new animation must keep the limits), and `MotionPlayer` becomes the frameless `Figure` shell.
+- **Every animation is drawn by Nexora Motion** (`client/src/motion/`, guide `docs/ui/motion-library.md`, gallery `/motion-lab`: open in dev, off the live site). New animations are written with the recorder (`m.list`, `m.array`, `m.tree`, `m.graph`, `m.table`, `m.grid`, `m.timeline`, `m.circuit`, …, then `m.step(…)`); the library does layout, arrows and movement in the solid look. DSA traces, GATE solution scenes and notes figures reach it through `motion/adapt/trace.ts`, `motion/adapt/gate.ts` and `viz/VizScene.tsx`. Never position or time things by hand, and never add a renderer in a page: extend the library. `tests/nexora-motion*.test.js` check every animation's geometry, every frame between the pictures (t = 0.25, 0.5, 0.75), stability over each run (foresighted layout: structures keep one place) and labels, in English and in a pseudo-language 40% longer, and that every content kind has a drawing. Teaching labels use `textMode: 'wrap'` (whole lines, never cut); `client/src/engineering/views/grammar.ts` is the engineering course's one visual grammar. Under Nexora Ink the library draws the figure grammar (`motion/grammar.ts`, 03 §G): states `current`/`compared`/`visited`/`named`/…, at most one current, two compared, one named and one fault per frame (a ratchet in `tests/fixtures/motion-state-limits.json`; a new animation must keep the limits), and `MotionPlayer` becomes the frameless `Figure` shell. A box's change of state fades in the stage (`INK_FACE` and `faceFadeStyle` in `motion/grammar.ts`), never with a CSS transition on the boxes: those transitions made each step's style pass long enough to fail the phone smoothness check (`tests/nexora-motion-tone-fade.test.js`).
 - **Premium look, site-wide (2026).** See `docs/ui/premium.md`:
   - The NexoraGuru mark is "One line": the N and G written by hand in one
     line of ink with a shared stem, and a vermilion full stop where the pen stops
@@ -403,6 +403,11 @@ from a range, since test files run in parallel and a clash fails the run.
   GATE bar's after Home, `tests/shell-nav.test.js`), the rail shows them in a flyout, the
   marker glides (`SidebarGlide.tsx`), and Customize sidebar keeps `hiddenAreas`, `badges` and
   `showToday` in `ui_shell` (client `shellStore.ts` and server `src/ui-shell.js` must agree).
+  The subjects under Courses are every subject with written lessons, in `courses.gen.ts`, written by `npm run courses:tree`: never typed by hand.
+- **The lesson sidebar shows the whole course** (`components/reader/ink/LessonRail.tsx`; 2026-12-26): chapters, their lessons
+  numbered as on the course page, and in DSA, languages and AI the open topic unfolded into its pages (`learn/ui/courseRail.ts`).
+  The chapter you are in is always open. A topic's read pages are counted with `pagesRead` against `learn/content/pages.gen.ts`;
+  after adding, renaming or removing a page run `node scripts/learn/build-pages.mjs` (`tests/course-rail.test.js`).
 - **Box size (owner, 2026-12-20: boxes read "bigger than normal").** A card's
   inside space is `--card-pad` (20px, 16px on phones; `styles/ink-premium.css`),
   corners are `--r-md` 12px, and big numbers use `--t-num` (at most 30px). New
@@ -426,8 +431,12 @@ from a range, since test files run in parallel and a clash fails the run.
   sidebar. Reading pages use the whole window (`isReaderRoute`), with
   no GATE frame and no Dock. GATE notes and DSA lessons both use it, and a
   skill with written notes opens them here (the skill card is `?card=1`).
-  Members can highlight and annotate notes lessons (`components/reader/LessonHighlights.tsx`,
-  table `gate_notes_highlights`): painted with the CSS Custom Highlight API, so
+  Members can highlight and annotate **any text on the site** (owner, 2026-12-26; table
+  `gate_notes_highlights`): each course's reader mounts `components/reader/LessonHighlights.tsx`
+  with a ref to the element that holds the lesson's text, and `PageHighlights.tsx` covers every other
+  page (not admin, live rooms, messages or a running test). A new course's reader mounts it too; a
+  part shown on several pages names its address in `data-hl-href`. Check with
+  `node scripts/site/highlights.cjs` (also `--phone`, `--dark`). They are painted with the CSS Custom Highlight API, so
   the lesson's markup is never touched, and found again by quote plus context
   (`components/reader/anchor.ts`). They are listed in GATE → Notebook → Highlights.
   A lesson is **done only when earned** (owner's choice, 2026-12): read to

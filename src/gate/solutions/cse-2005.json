@@ -5365,6 +5365,7 @@
           "reason": "Correct: counts 0–4 all satisfy `< 5`."
         }
       ],
+      "shortcut": "The count of dearer books is the place minus 1. Less than 5 means the counts 0 to 4: places 1 to 5. The **five** dearest books, option **D**.\n\n- **Works when:** no two prices are equal, as the question says.\n- **Fails when:** two books share the fifth place. Both have the count 4, and six titles are printed.",
       "pitfalls": [
         "The reprint misprints the relation as \"hook\"."
       ],

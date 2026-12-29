@@ -1,0 +1,1157 @@
+[
+ {
+  "id": "nx-sql-13-01-s01",
+  "title": "Hours of each project",
+  "level": "easy",
+  "db": "company",
+  "tags": [
+   "One row is one …"
+  ],
+  "ask": "For **each project**, print its `name` and the total `hours` worked on it. A project nobody works on gets **0**.",
+  "hints": [
+   "One row is one project. Which table has all of them?",
+   "`LEFT JOIN works_on`, then one group for each project. What does `sum` give for a project without rows?"
+  ],
+  "solutions": [
+   {
+    "name": "LEFT JOIN and coalesce",
+    "sql": "SELECT p.name, coalesce(sum(w.hours), 0) AS hours\nFROM project p\nLEFT JOIN works_on w ON w.project_id = p.project_id\nGROUP BY p.project_id, p.name;"
+   },
+   {
+    "name": "A subquery for each project",
+    "note": "Starts from `project` too, so nobody is lost.",
+    "sql": "SELECT p.name,\n       coalesce((SELECT sum(w.hours) FROM works_on w\n                 WHERE w.project_id = p.project_id), 0) AS hours\nFROM project p;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT p.name, sum(w.hours) FROM project p JOIN works_on w ON w.project_id = p.project_id GROUP BY p.project_id, p.name",
+    "why": "An inner join loses the projects nobody works on. The question asks for **each** project."
+   },
+   {
+    "sql": "SELECT p.name, sum(w.hours) FROM project p LEFT JOIN works_on w ON w.project_id = p.project_id GROUP BY p.project_id, p.name",
+    "why": "The sum of no rows is `NULL`, not 0. Put `coalesce(…, 0)` around it."
+   },
+   {
+    "sql": "SELECT p.name, coalesce(sum(w.hours), 0) FROM project p LEFT JOIN works_on w ON w.project_id = p.project_id GROUP BY p.name",
+    "why": "Two projects may have the same name. Group by the key `project_id`, and the name with it."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two projects with one name",
+    "sql": "INSERT INTO project VALUES (104, 'Search', 20); INSERT INTO works_on VALUES (6, 104, 7);"
+   },
+   {
+    "name": "nobody works on anything",
+    "sql": "DELETE FROM works_on;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-01-s02",
+  "title": "Who bought a mug?",
+  "level": "easy",
+  "db": "shop",
+  "tags": [
+   "One row is one …"
+  ],
+  "ask": "List the customers who have a **Mug** in at least one order, whatever its status. Print `customer_id` and `name`, **each customer once**.",
+  "hints": [
+   "One row is one customer, however many mugs there were.",
+   "Either ask `EXISTS`, or compare `customer_id` with a list."
+  ],
+  "solutions": [
+   {
+    "name": "EXISTS",
+    "sql": "SELECT c.customer_id, c.name\nFROM customer c\nWHERE EXISTS (\n  SELECT 1\n  FROM orders o\n  JOIN item i ON i.order_id = o.order_id\n  JOIN product p ON p.product_id = i.product_id\n  WHERE o.customer_id = c.customer_id AND p.name = 'Mug'\n);"
+   },
+   {
+    "name": "DISTINCT",
+    "note": "Correct here, because the key stands in the answer. The join first makes the repeated rows, then removes them.",
+    "sql": "SELECT DISTINCT c.customer_id, c.name\nFROM customer c\nJOIN orders o ON o.customer_id = c.customer_id\nJOIN item i ON i.order_id = o.order_id\nJOIN product p ON p.product_id = i.product_id\nWHERE p.name = 'Mug';"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT c.customer_id, c.name FROM customer c JOIN orders o ON o.customer_id = c.customer_id JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id WHERE p.name = 'Mug'",
+    "why": "After the joins one row is one line of an order. A customer with two such orders comes twice."
+   },
+   {
+    "sql": "SELECT c.customer_id, c.name FROM customer c WHERE EXISTS (SELECT 1 FROM orders o JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id WHERE o.customer_id = c.customer_id AND p.name = 'Mug' AND o.status = 'delivered')",
+    "why": "The question says “whatever its status”. Returned orders count too."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two customers with one name",
+    "sql": "INSERT INTO customer VALUES (6, 'Bina', 'Goa', '2026-03-01'); INSERT INTO orders VALUES (20, 6, '2026-03-02', 'delivered'); INSERT INTO item VALUES (20, 4, 1);"
+   },
+   {
+    "name": "nobody bought a mug",
+    "sql": "DELETE FROM item WHERE product_id = 4;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-01-s03",
+  "title": "Every customer, every category",
+  "level": "hard",
+  "db": "shop",
+  "tags": [
+   "The grain is a pair"
+  ],
+  "ask": "For **each customer and each category** of products, print the customer's `name`, the `category` and the money `spent` (pieces × price, orders of every status). Pairs without a sale show **0**.",
+  "hints": [
+   "One row is a pair. How many pairs must there be?",
+   "First make all pairs: `customer CROSS JOIN (SELECT DISTINCT category FROM product)`.",
+   "Work out the sales for each pair in a step of its own, then `LEFT JOIN` it."
+  ],
+  "solutions": [
+   {
+    "name": "All pairs, then the sales",
+    "sql": "WITH pairs AS (\n  SELECT c.customer_id, c.name, k.category\n  FROM customer c\n  CROSS JOIN (SELECT DISTINCT category FROM product) k\n), sales AS (\n  SELECT o.customer_id, p.category, sum(i.qty * p.price) AS spent\n  FROM orders o\n  JOIN item i ON i.order_id = o.order_id\n  JOIN product p ON p.product_id = i.product_id\n  GROUP BY o.customer_id, p.category\n)\nSELECT a.name, a.category, coalesce(s.spent, 0) AS spent\nFROM pairs a\nLEFT JOIN sales s ON s.customer_id = a.customer_id\n                 AND s.category = a.category;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT c.name, p.category, sum(i.qty * p.price) FROM customer c JOIN orders o ON o.customer_id = c.customer_id JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id GROUP BY c.customer_id, c.name, p.category",
+    "why": "Only pairs with a sale can come out of these joins. A pair that never happened stands in no table, so you have to make it."
+   },
+   {
+    "sql": "SELECT c.name, k.category, coalesce(sum(i.qty * p.price), 0) FROM customer c CROSS JOIN (SELECT DISTINCT category FROM product) k LEFT JOIN orders o ON o.customer_id = c.customer_id LEFT JOIN item i ON i.order_id = o.order_id LEFT JOIN product p ON p.product_id = i.product_id GROUP BY c.customer_id, c.name, k.category",
+    "why": "The pairs are right, but the sales are not tied to the **category**: each category gets all the money of the customer."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a category nobody bought",
+    "sql": "INSERT INTO product VALUES (6, 'Tent', 'Outdoor', 4000);"
+   },
+   {
+    "name": "no orders at all",
+    "sql": "DELETE FROM item; DELETE FROM orders;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-01-s04",
+  "title": "Big spenders",
+  "level": "medium",
+  "db": "shop",
+  "tags": [
+   "Checked steps"
+  ],
+  "ask": "Which customers spent **more than 1000** in **delivered** orders, all together? Print `name` and `spent`.",
+  "hints": [
+   "Money of one line: `qty * price`. Which three tables do you need for it?",
+   "Sum by customer first. The filter on the sum comes after the groups: `HAVING`, or a second step."
+  ],
+  "solutions": [
+   {
+    "name": "In steps",
+    "sql": "WITH spent AS (\n  SELECT o.customer_id, sum(i.qty * p.price) AS spent\n  FROM orders o\n  JOIN item i ON i.order_id = o.order_id\n  JOIN product p ON p.product_id = i.product_id\n  WHERE o.status = 'delivered'\n  GROUP BY o.customer_id\n)\nSELECT c.name, s.spent\nFROM spent s\nJOIN customer c ON c.customer_id = s.customer_id\nWHERE s.spent > 1000;"
+   },
+   {
+    "name": "With HAVING",
+    "sql": "SELECT c.name, sum(i.qty * p.price) AS spent\nFROM customer c\nJOIN orders o ON o.customer_id = c.customer_id\nJOIN item i ON i.order_id = o.order_id\nJOIN product p ON p.product_id = i.product_id\nWHERE o.status = 'delivered'\nGROUP BY c.customer_id, c.name\nHAVING sum(i.qty * p.price) > 1000;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT c.name, sum(i.qty * p.price) FROM customer c JOIN orders o ON o.customer_id = c.customer_id JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id GROUP BY c.customer_id, c.name HAVING sum(i.qty * p.price) > 1000",
+    "why": "Pending and returned orders are counted too. Keep only `status = 'delivered'`, before the groups."
+   },
+   {
+    "sql": "SELECT c.name, sum(i.qty * p.price) FROM customer c JOIN orders o ON o.customer_id = c.customer_id JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id WHERE o.status = 'delivered' AND i.qty * p.price > 1000 GROUP BY c.customer_id, c.name",
+    "why": "This tests each **line** of an order. The question tests the total of a customer."
+   },
+   {
+    "sql": "SELECT c.name, sum(p.price) FROM customer c JOIN orders o ON o.customer_id = c.customer_id JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id WHERE o.status = 'delivered' GROUP BY c.customer_id, c.name HAVING sum(p.price) > 1000",
+    "why": "Ten pens cost ten times the price: multiply by `qty`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "exactly 1000",
+    "sql": "DELETE FROM item WHERE order_id = 3; INSERT INTO item VALUES (3, 4, 1); DELETE FROM item WHERE order_id = 1; DELETE FROM item WHERE order_id = 6; INSERT INTO item VALUES (6, 4, 3);"
+   },
+   {
+    "name": "two customers with one name",
+    "sql": "UPDATE customer SET name = 'Aman';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-01-s05",
+  "title": "Above the average of their own department",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "Checked steps"
+  ],
+  "ask": "Print `name`, `salary` and `average` for everybody who earns **more than the average of their own department**. `average` is the average of that department, rounded to a whole number. Compare with the exact average, not with the rounded one.",
+  "hints": [
+   "Which number stands in no table? Make it first, one row for each department.",
+   "Join it back to `emp` with `dept_id`."
+  ],
+  "solutions": [
+   {
+    "name": "WITH and a join",
+    "sql": "WITH dept_avg AS (\n  SELECT dept_id, avg(salary) AS average\n  FROM emp\n  GROUP BY dept_id\n)\nSELECT e.name, e.salary, round(a.average) AS average\nFROM emp e\nJOIN dept_avg a ON a.dept_id = e.dept_id\nWHERE e.salary > a.average;"
+   },
+   {
+    "name": "With a window",
+    "note": "The average stands beside each row at once. The filter needs an outer query.",
+    "sql": "SELECT name, salary, round(average) AS average\nFROM (\n  SELECT name, salary, dept_id,\n         avg(salary) OVER (PARTITION BY dept_id) AS average\n  FROM emp\n) t\nWHERE salary > average;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT name, salary, (SELECT round(avg(salary)) FROM emp) FROM emp WHERE salary > (SELECT avg(salary) FROM emp)",
+    "why": "This is the average of the whole company. Each person has to be compared with their own department."
+   },
+   {
+    "sql": "SELECT e.name, e.salary, round(a.average) FROM emp e JOIN (SELECT dept_id, avg(salary) AS average FROM emp GROUP BY dept_id) a ON a.dept_id = e.dept_id WHERE e.salary >= a.average",
+    "why": "“More than” leaves out somebody who earns exactly the average, such as the only person of a department."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a department with one person",
+    "sql": "INSERT INTO emp VALUES (11, 'Kala', 40, 1, 100000, '2024-01-01');"
+   },
+   {
+    "name": "everybody earns the same",
+    "sql": "UPDATE emp SET salary = 50000;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-01-s06",
+  "title": "The busiest month",
+  "level": "medium",
+  "db": "shop",
+  "tags": [
+   "Checked steps",
+   "Tie"
+  ],
+  "ask": "In which month were the **most orders** placed? Print `month` as text like `2026-01` and the number of `orders`. If several months share the first place, print **all** of them.",
+  "hints": [
+   "`to_char(ordered, 'YYYY-MM')` gives the month.",
+   "First count by month. Then keep the months whose count equals the largest one."
+  ],
+  "solutions": [
+   {
+    "name": "Compare with the maximum",
+    "sql": "WITH monthly AS (\n  SELECT to_char(ordered, 'YYYY-MM') AS month, count(*) AS orders\n  FROM orders\n  GROUP BY 1\n)\nSELECT month, orders\nFROM monthly\nWHERE orders = (SELECT max(orders) FROM monthly);"
+   },
+   {
+    "name": "FETCH … WITH TIES",
+    "note": "`WITH TIES` keeps the rows equal to the last one. In PostgreSQL since version 13.",
+    "sql": "SELECT to_char(ordered, 'YYYY-MM') AS month, count(*) AS orders\nFROM orders\nGROUP BY 1\nORDER BY orders DESC\nFETCH FIRST 1 ROW WITH TIES;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT to_char(ordered, 'YYYY-MM') AS month, count(*) AS orders FROM orders GROUP BY 1 ORDER BY 2 DESC, 1 LIMIT 1",
+    "why": "`LIMIT 1` gives one month even when two share the first place."
+   },
+   {
+    "sql": "WITH m AS (SELECT to_char(ordered, 'MM') AS month, count(*) AS orders FROM orders GROUP BY 1) SELECT month, orders FROM m WHERE orders = (SELECT max(orders) FROM m)",
+    "why": "January 2026 and January 2027 are two months. Keep the year in the text."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the same month of another year",
+    "sql": "INSERT INTO orders VALUES (20, 1, '2027-03-05', 'delivered'), (21, 1, '2027-03-06', 'delivered'), (22, 1, '2027-03-07', 'delivered');"
+   },
+   {
+    "name": "no orders",
+    "sql": "DELETE FROM item; DELETE FROM orders;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-01-s07",
+  "title": "Who manages nobody?",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "NULL test"
+  ],
+  "ask": "Print the `name` of everybody who is the manager of **nobody**.",
+  "hints": [
+   "Look at the column `manager_id`. Is it ever `NULL`?",
+   "`NOT EXISTS` asks: is there anybody whose `manager_id` is my `emp_id`?"
+  ],
+  "solutions": [
+   {
+    "name": "NOT EXISTS",
+    "sql": "SELECT e.name\nFROM emp e\nWHERE NOT EXISTS (\n  SELECT 1 FROM emp x WHERE x.manager_id = e.emp_id\n);"
+   },
+   {
+    "name": "LEFT JOIN",
+    "sql": "SELECT e.name\nFROM emp e\nLEFT JOIN emp x ON x.manager_id = e.emp_id\nWHERE x.emp_id IS NULL;"
+   },
+   {
+    "name": "NOT IN, with the NULL taken out",
+    "sql": "SELECT name\nFROM emp\nWHERE emp_id NOT IN (\n  SELECT manager_id FROM emp WHERE manager_id IS NOT NULL\n);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT name FROM emp WHERE emp_id NOT IN (SELECT manager_id FROM emp)",
+    "why": "Anita has no manager, so the list contains a `NULL`. Then `NOT IN` is never true, and nobody comes out."
+   },
+   {
+    "sql": "SELECT name FROM emp WHERE manager_id IS NOT NULL",
+    "why": "This finds the people who **have** a manager. The question is who **is** no manager."
+   }
+  ],
+  "cases": [
+   {
+    "name": "only one person",
+    "sql": "DELETE FROM works_on; DELETE FROM emp WHERE emp_id <> 1;"
+   },
+   {
+    "name": "everybody under Anita",
+    "sql": "UPDATE emp SET manager_id = 1 WHERE emp_id <> 1;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-01-s08",
+  "title": "Orders for each customer, on average",
+  "level": "hard",
+  "db": "shop",
+  "tags": [
+   "Empty test"
+  ],
+  "ask": "What is the average number of orders for each **registered** customer? A customer without an order counts as 0. Print one number, `average`, rounded to 2 places. If there is no customer at all, print `NULL`.",
+  "hints": [
+   "Two steps: the number of orders of each customer, then the average of these numbers.",
+   "The first step must have one row for each customer, also with 0."
+  ],
+  "solutions": [
+   {
+    "name": "Two steps",
+    "sql": "SELECT round(avg(n), 2) AS average\nFROM (\n  SELECT c.customer_id, count(o.order_id) AS n\n  FROM customer c\n  LEFT JOIN orders o ON o.customer_id = c.customer_id\n  GROUP BY c.customer_id\n) t;"
+   },
+   {
+    "name": "Divide two counts",
+    "note": "`nullif` turns 0 customers into `NULL`, so that nothing is divided by zero.",
+    "sql": "SELECT round((SELECT count(*) FROM orders)::numeric\n       / nullif((SELECT count(*) FROM customer), 0), 2) AS average;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT round(avg(n), 2) FROM (SELECT customer_id, count(*) AS n FROM orders GROUP BY customer_id) t",
+    "why": "`orders` knows only customers who ordered. Those with 0 are missing, so the average is too high."
+   },
+   {
+    "sql": "SELECT round(avg(n), 2) FROM (SELECT c.customer_id, count(*) AS n FROM customer c LEFT JOIN orders o ON o.customer_id = c.customer_id GROUP BY c.customer_id) t",
+    "why": "`count(*)` counts the row that `LEFT JOIN` makes for a customer without orders. Count `o.order_id`."
+   },
+   {
+    "sql": "SELECT (SELECT count(*) FROM orders) / nullif((SELECT count(*) FROM customer), 0)",
+    "why": "Two whole numbers are divided, so the part after the point is cut off. Make one of them `numeric`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "nobody has ordered",
+    "sql": "DELETE FROM item; DELETE FROM orders;"
+   },
+   {
+    "name": "no customers",
+    "sql": "DELETE FROM item; DELETE FROM orders; DELETE FROM customer;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-02-s01",
+  "title": "The second highest salary",
+  "level": "easy",
+  "db": "company",
+  "tags": [
+   "Nth value"
+  ],
+  "ask": "Print the **second highest salary** of `emp` as `second`. Equal salaries count once. If there is no second salary, print one row with `NULL`.",
+  "hints": [
+   "The largest salary that is smaller than the largest one.",
+   "`max` of no rows is `NULL`. That fits the last sentence."
+  ],
+  "solutions": [
+   {
+    "name": "The maximum below the maximum",
+    "sql": "SELECT max(salary) AS second\nFROM emp\nWHERE salary < (SELECT max(salary) FROM emp);"
+   },
+   {
+    "name": "OFFSET inside a SELECT",
+    "note": "Works for any N. The brackets turn “no row” into `NULL`.",
+    "sql": "SELECT (\n  SELECT DISTINCT salary\n  FROM emp\n  ORDER BY salary DESC\n  LIMIT 1 OFFSET 1\n) AS second;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT salary FROM emp ORDER BY salary DESC LIMIT 1 OFFSET 1",
+    "why": "This is the second **row**. When two people share the highest salary, it shows the highest one again. Use `DISTINCT`."
+   },
+   {
+    "sql": "SELECT DISTINCT salary FROM emp ORDER BY salary DESC LIMIT 1 OFFSET 1",
+    "why": "Right as long as a second salary exists. If not, it gives no row, and the question asks for one row with `NULL`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two people share the first place",
+    "sql": "UPDATE emp SET salary = 250000 WHERE emp_id = 5;"
+   },
+   {
+    "name": "everybody earns the same",
+    "sql": "UPDATE emp SET salary = 50000;"
+   },
+   {
+    "name": "no employees",
+    "sql": "DELETE FROM works_on; DELETE FROM emp;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-02-s02",
+  "title": "Who earns the fifth highest salary?",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "Nth value",
+   "People"
+  ],
+  "ask": "Print `name` and `salary` of **everybody** who earns the **fifth highest** salary. Equal salaries count as one.",
+  "hints": [
+   "`DENSE_RANK` numbers the values.",
+   "A window cannot stand in `WHERE`. Number in an inner query, filter outside."
+  ],
+  "solutions": [
+   {
+    "name": "DENSE_RANK",
+    "sql": "SELECT name, salary\nFROM (\n  SELECT name, salary,\n         dense_rank() OVER (ORDER BY salary DESC) AS place\n  FROM emp\n) t\nWHERE place = 5;"
+   },
+   {
+    "name": "The value first",
+    "sql": "SELECT name, salary\nFROM emp\nWHERE salary = (\n  SELECT DISTINCT salary\n  FROM emp\n  ORDER BY salary DESC\n  LIMIT 1 OFFSET 4\n);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT name, salary FROM (SELECT name, salary, row_number() OVER (ORDER BY salary DESC, emp_id) AS place FROM emp) t WHERE place = 5",
+    "why": "`ROW_NUMBER` gives each row its own number, so only one of the people with this salary comes."
+   },
+   {
+    "sql": "SELECT name, salary FROM (SELECT name, salary, rank() OVER (ORDER BY salary DESC) AS place FROM emp) t WHERE place = 5",
+    "why": "`RANK` leaves gaps after a tie, so number 5 may be missing, or stand at another value."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a tie at the top",
+    "sql": "UPDATE emp SET salary = 250000 WHERE emp_id = 2;"
+   },
+   {
+    "name": "only four different salaries",
+    "sql": "UPDATE emp SET salary = 120000 WHERE salary < 170000;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-02-s03",
+  "title": "Third highest, the hard way",
+  "level": "hard",
+  "db": "company",
+  "tags": [
+   "Nth value",
+   "Without a window"
+  ],
+  "ask": "Print the `name` of everybody who earns the **third highest** salary, **without** `LIMIT`, `OFFSET`, `FETCH` or a window function. Equal salaries count once.",
+  "avoid": [
+   "limit",
+   "offset",
+   "over",
+   "fetch"
+  ],
+  "hints": [
+   "Say it differently: exactly two different salaries are higher.",
+   "A subquery counts them for each row: `count(DISTINCT x.salary)`."
+  ],
+  "solutions": [
+   {
+    "name": "Count the values above",
+    "sql": "SELECT e.name\nFROM emp e\nWHERE 2 = (\n  SELECT count(DISTINCT x.salary)\n  FROM emp x\n  WHERE x.salary > e.salary\n);"
+   },
+   {
+    "name": "The maximum three times",
+    "note": "Clear, but it grows with N.",
+    "sql": "SELECT name\nFROM emp\nWHERE salary = (\n  SELECT max(salary) FROM emp WHERE salary < (\n    SELECT max(salary) FROM emp WHERE salary < (\n      SELECT max(salary) FROM emp)));"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT e.name FROM emp e WHERE 2 = (SELECT count(x.salary) FROM emp x WHERE x.salary > e.salary)",
+    "why": "This counts **people** above, not values. Two people on the first step already make 2. Add `DISTINCT`."
+   },
+   {
+    "sql": "SELECT e.name FROM emp e WHERE 3 = (SELECT count(DISTINCT x.salary) FROM emp x WHERE x.salary > e.salary)",
+    "why": "Three values above means the **fourth** place. For place N there are N − 1 above."
+   },
+   {
+    "sql": "SELECT e.name FROM emp e WHERE 2 >= (SELECT count(DISTINCT x.salary) FROM emp x WHERE x.salary > e.salary)",
+    "why": "This gives the places 1, 2 **and** 3."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two people share the first place",
+    "sql": "UPDATE emp SET salary = 250000 WHERE emp_id = 2;"
+   },
+   {
+    "name": "two people share the third place",
+    "sql": "UPDATE emp SET salary = 170000 WHERE emp_id = 9;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-02-s04",
+  "title": "The top two salaries of each department",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "Top N in each group"
+  ],
+  "ask": "For each department print the people who earn one of the **two highest salaries** of the department: `dept` (its name), `name`, `salary`. Equal salaries count as one, so more than two people may come. People without a department are left out.",
+  "hints": [
+   "“Salaries” are values: which of the three functions numbers values?",
+   "`PARTITION BY dept_id` starts again at 1 for each department."
+  ],
+  "solutions": [
+   {
+    "name": "DENSE_RANK",
+    "sql": "SELECT dept, name, salary\nFROM (\n  SELECT d.name AS dept, e.name, e.salary,\n         dense_rank() OVER (PARTITION BY e.dept_id\n                            ORDER BY e.salary DESC) AS place\n  FROM emp e\n  JOIN dept d ON d.dept_id = e.dept_id\n) t\nWHERE place <= 2;"
+   },
+   {
+    "name": "Count the values above",
+    "sql": "SELECT d.name AS dept, e.name, e.salary\nFROM emp e\nJOIN dept d ON d.dept_id = e.dept_id\nWHERE (\n  SELECT count(DISTINCT x.salary)\n  FROM emp x\n  WHERE x.dept_id = e.dept_id AND x.salary > e.salary\n) < 2;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT dept, name, salary FROM (SELECT d.name AS dept, e.name, e.salary, row_number() OVER (PARTITION BY e.dept_id ORDER BY e.salary DESC, e.emp_id) AS place FROM emp e JOIN dept d ON d.dept_id = e.dept_id) t WHERE place <= 2",
+    "why": "`ROW_NUMBER` stops after two **people**, also when they share one salary."
+   },
+   {
+    "sql": "SELECT dept, name, salary FROM (SELECT d.name AS dept, e.name, e.salary, rank() OVER (PARTITION BY e.dept_id ORDER BY e.salary DESC) AS place FROM emp e JOIN dept d ON d.dept_id = e.dept_id) t WHERE place <= 2",
+    "why": "After a tie at the top, `RANK` jumps to 3, and the second salary is lost."
+   },
+   {
+    "sql": "SELECT dept, name, salary FROM (SELECT d.name AS dept, e.name, e.salary, dense_rank() OVER (ORDER BY e.salary DESC) AS place FROM emp e JOIN dept d ON d.dept_id = e.dept_id) t WHERE place <= 2",
+    "why": "Without `PARTITION BY` there is one list for the whole company."
+   }
+  ],
+  "cases": [
+   {
+    "name": "three people at the top",
+    "sql": "UPDATE emp SET salary = 250000 WHERE emp_id IN (2, 4);"
+   },
+   {
+    "name": "a tie at the second place",
+    "sql": "UPDATE emp SET salary = 160000 WHERE emp_id = 6;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-02-s05",
+  "title": "Exactly one person for each department",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "Top N in each group",
+   "Tie"
+  ],
+  "ask": "Each department sends **exactly one** person to a meeting: the one with the highest salary. In a tie the one who was **hired first** goes, and if this is equal too, the smaller `emp_id`. Print `dept_id` and `name`. Departments without people send nobody.",
+  "hints": [
+   "“Exactly one” calls for `ROW_NUMBER`, or `DISTINCT ON`.",
+   "Three keys decide the order: `salary DESC, hired, emp_id`."
+  ],
+  "solutions": [
+   {
+    "name": "ROW_NUMBER",
+    "sql": "SELECT dept_id, name\nFROM (\n  SELECT dept_id, name,\n         row_number() OVER (PARTITION BY dept_id\n                            ORDER BY salary DESC, hired, emp_id) AS place\n  FROM emp\n  WHERE dept_id IS NOT NULL\n) t\nWHERE place = 1;"
+   },
+   {
+    "name": "DISTINCT ON",
+    "note": "Only PostgreSQL has it. The first row of each `dept_id` in the sorted list stays.",
+    "sql": "SELECT DISTINCT ON (dept_id) dept_id, name\nFROM emp\nWHERE dept_id IS NOT NULL\nORDER BY dept_id, salary DESC, hired, emp_id;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT dept_id, name FROM (SELECT dept_id, name, rank() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS place FROM emp WHERE dept_id IS NOT NULL) t WHERE place = 1",
+    "why": "In a tie `RANK` gives both people place 1, so two would go."
+   },
+   {
+    "sql": "SELECT dept_id, name FROM (SELECT dept_id, name, row_number() OVER (PARTITION BY dept_id ORDER BY salary DESC, emp_id) AS place FROM emp WHERE dept_id IS NOT NULL) t WHERE place = 1",
+    "why": "In a tie the date of hiring comes before the number."
+   },
+   {
+    "sql": "SELECT dept_id, name FROM (SELECT dept_id, name, row_number() OVER (PARTITION BY dept_id ORDER BY salary DESC, hired, emp_id) AS place FROM emp) t WHERE place = 1",
+    "why": "`NULL` makes a part of its own, so a person without a department comes as well."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a tie, the later number was hired first",
+    "sql": "UPDATE emp SET salary = 250000, hired = '2010-01-01' WHERE emp_id = 5;"
+   },
+   {
+    "name": "a tie, hired on one day",
+    "sql": "UPDATE emp SET salary = 250000, hired = '2015-04-01' WHERE emp_id = 4;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-02-s06",
+  "title": "The best customer of each city",
+  "level": "hard",
+  "db": "shop",
+  "tags": [
+   "Top N in each group",
+   "Checked steps"
+  ],
+  "ask": "For each `city`, who has spent the most money (pieces × price, orders of every status)? Print `city`, `name` and `spent`. In a tie print all of them. Customers without a city and customers without an order are left out.",
+  "hints": [
+   "Two steps: the money of each customer, then the place inside the city.",
+   "In a tie all come: `RANK`, and keep 1."
+  ],
+  "solutions": [
+   {
+    "name": "Sum first, then rank",
+    "sql": "WITH spent AS (\n  SELECT c.customer_id, c.name, c.city, sum(i.qty * p.price) AS spent\n  FROM customer c\n  JOIN orders o ON o.customer_id = c.customer_id\n  JOIN item i ON i.order_id = o.order_id\n  JOIN product p ON p.product_id = i.product_id\n  WHERE c.city IS NOT NULL\n  GROUP BY c.customer_id, c.name, c.city\n), placed AS (\n  SELECT *, rank() OVER (PARTITION BY city ORDER BY spent DESC) AS place\n  FROM spent\n)\nSELECT city, name, spent\nFROM placed\nWHERE place = 1;"
+   },
+   {
+    "name": "Group and window in one query",
+    "note": "The window runs after `GROUP BY`, so it can sort by the sum.",
+    "sql": "SELECT city, name, spent\nFROM (\n  SELECT c.city, c.name, sum(i.qty * p.price) AS spent,\n         rank() OVER (PARTITION BY c.city\n                      ORDER BY sum(i.qty * p.price) DESC) AS place\n  FROM customer c\n  JOIN orders o ON o.customer_id = c.customer_id\n  JOIN item i ON i.order_id = o.order_id\n  JOIN product p ON p.product_id = i.product_id\n  WHERE c.city IS NOT NULL\n  GROUP BY c.customer_id, c.city, c.name\n) t\nWHERE place = 1;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "WITH s AS (SELECT c.customer_id, c.name, c.city, sum(i.qty * p.price) AS spent FROM customer c JOIN orders o ON o.customer_id = c.customer_id JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id GROUP BY c.customer_id, c.name, c.city), r AS (SELECT *, rank() OVER (PARTITION BY city ORDER BY spent DESC) AS place FROM s) SELECT city, name, spent FROM r WHERE place = 1",
+    "why": "Customers whose city is not known form a part of their own. The question leaves them out."
+   },
+   {
+    "sql": "WITH s AS (SELECT c.customer_id, c.name, c.city, i.qty * p.price AS spent FROM customer c JOIN orders o ON o.customer_id = c.customer_id JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id WHERE c.city IS NOT NULL), r AS (SELECT *, rank() OVER (PARTITION BY city ORDER BY spent DESC) AS place FROM s) SELECT city, name, spent FROM r WHERE place = 1",
+    "why": "This compares single lines of orders. Add up the money of each customer first."
+   },
+   {
+    "sql": "SELECT DISTINCT ON (city) city, name, spent FROM (SELECT c.customer_id, c.name, c.city, sum(i.qty * p.price) AS spent FROM customer c JOIN orders o ON o.customer_id = c.customer_id JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id WHERE c.city IS NOT NULL GROUP BY c.customer_id, c.name, c.city) t ORDER BY city, spent DESC, customer_id",
+    "why": "`DISTINCT ON` keeps one row for each city, so a tie loses a customer."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two customers spend the same",
+    "sql": "UPDATE customer SET city = 'Goa'; DELETE FROM item; INSERT INTO item VALUES (1, 4, 2), (2, 4, 2), (4, 1, 1);"
+   },
+   {
+    "name": "many small orders beat one big one",
+    "sql": "DELETE FROM item; INSERT INTO item VALUES (1, 4, 2), (3, 4, 2), (6, 4, 2), (4, 3, 1);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-02-s07",
+  "title": "More than the manager",
+  "level": "easy",
+  "db": "company",
+  "tags": [
+   "Self join"
+  ],
+  "ask": "Print `name`, `salary`, the name of the `manager` and the salary of the manager as `manager_salary`, for everybody who earns **more than their own manager**.",
+  "hints": [
+   "Use `emp` twice: `emp e` for the person, `emp m` for the manager.",
+   "`m.emp_id = e.manager_id`: the key of the manager equals the pointer in the person."
+  ],
+  "solutions": [
+   {
+    "name": "Self join",
+    "sql": "SELECT e.name, e.salary, m.name AS manager, m.salary AS manager_salary\nFROM emp e\nJOIN emp m ON m.emp_id = e.manager_id\nWHERE e.salary > m.salary;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT e.name, e.salary, m.name, m.salary FROM emp e JOIN emp m ON e.emp_id = m.manager_id WHERE e.salary > m.salary",
+    "why": "The bridge is turned round: here `e` is the manager of `m`."
+   },
+   {
+    "sql": "SELECT e.name, e.salary, m.name, m.salary FROM emp e JOIN emp m ON m.dept_id = e.dept_id WHERE e.salary > m.salary",
+    "why": "People of one department are colleagues. The manager is named by `manager_id`."
+   },
+   {
+    "sql": "SELECT e.name, e.salary, m.name, m.salary FROM emp e JOIN emp m ON m.emp_id = e.manager_id WHERE e.salary >= m.salary",
+    "why": "“More than” leaves out equal salaries."
+   }
+  ],
+  "cases": [
+   {
+    "name": "equal salaries",
+    "sql": "UPDATE emp SET salary = 180000 WHERE emp_id = 4;"
+   },
+   {
+    "name": "nobody has a manager",
+    "sql": "UPDATE emp SET manager_id = NULL;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-02-s08",
+  "title": "Over one bar, under the other",
+  "level": "hard",
+  "db": "company",
+  "tags": [
+   "Two bars"
+  ],
+  "ask": "Print the `name` of everybody who earns **more than the average of their own department** and **less than half of their own manager's salary, or has no manager**. The average is taken over all people of the department.",
+  "hints": [
+   "Two bars for each row: one from the group, one from another row.",
+   "Somebody without a manager must stay: `LEFT JOIN`, and `m.emp_id IS NULL OR …`.",
+   "Half of the salary: `2 * e.salary < m.salary` needs no division."
+  ],
+  "solutions": [
+   {
+    "name": "A window and a LEFT JOIN",
+    "sql": "SELECT e.name\nFROM (\n  SELECT *, avg(salary) OVER (PARTITION BY dept_id) AS average\n  FROM emp\n  WHERE dept_id IS NOT NULL\n) e\nLEFT JOIN emp m ON m.emp_id = e.manager_id\nWHERE e.salary > e.average\n  AND (m.emp_id IS NULL OR 2 * e.salary < m.salary);"
+   },
+   {
+    "name": "Two subqueries",
+    "sql": "SELECT e.name\nFROM emp e\nWHERE e.salary > (SELECT avg(x.salary) FROM emp x WHERE x.dept_id = e.dept_id)\n  AND (e.manager_id IS NULL\n       OR 2 * e.salary < (SELECT m.salary FROM emp m WHERE m.emp_id = e.manager_id));"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT e.name FROM (SELECT *, avg(salary) OVER (PARTITION BY dept_id) AS average FROM emp WHERE dept_id IS NOT NULL) e JOIN emp m ON m.emp_id = e.manager_id WHERE e.salary > e.average AND 2 * e.salary < m.salary",
+    "why": "The inner join loses the people without a manager. The question keeps them."
+   },
+   {
+    "sql": "SELECT e.name FROM (SELECT *, avg(salary) OVER (PARTITION BY dept_id) AS average FROM emp WHERE dept_id IS NOT NULL) e LEFT JOIN emp m ON m.emp_id = e.manager_id WHERE e.salary > e.average AND m.emp_id IS NULL OR 2 * e.salary < m.salary",
+    "why": "`AND` binds more strongly than `OR`. Put brackets around the two conditions about the manager."
+   }
+  ],
+  "cases": [
+   {
+    "name": "nobody has a manager",
+    "sql": "UPDATE emp SET manager_id = NULL;"
+   },
+   {
+    "name": "a rich boss",
+    "sql": "UPDATE emp SET salary = 900000 WHERE emp_id = 1;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-03-s01",
+  "title": "Who registered more than once?",
+  "level": "easy",
+  "db": "empty",
+  "setup": "CREATE TABLE reg (id integer PRIMARY KEY, email text, exam text, phone text, at timestamp); INSERT INTO reg VALUES (1, 'asha@mail', 'DB', '111', '2026-03-01 09:00'), (2, 'asha@mail', 'DB', '111', '2026-03-01 09:01'), (3, 'divya@mail', 'DB', '222', '2026-03-01 10:00'), (4, 'divya@mail', 'OS', '222', '2026-03-01 10:02'), (5, 'asha@mail', 'DB', '119', '2026-03-01 11:30'), (6, 'ravi@mail', 'OS', '333', '2026-03-02 08:00');",
+  "tags": [
+   "Find duplicates"
+  ],
+  "ask": "`reg(id, email, exam, phone, at)` holds registrations. Print `email`, `exam` and `times` for everybody who registered **more than once for the same exam**. `times` is the number of rows.",
+  "hints": [
+   "Two rows are the same when … Which columns?",
+   "One group for each pile, then keep the groups with more than one row."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT email, exam, count(*) AS times\nFROM reg\nGROUP BY email, exam\nHAVING count(*) > 1;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT email, min(exam), count(*) FROM reg GROUP BY email HAVING count(*) > 1",
+    "why": "One person may take two exams. That is no duplicate: the exam belongs to the key."
+   },
+   {
+    "sql": "SELECT email, exam, count(*) FROM reg GROUP BY email, exam",
+    "why": "These are all piles. Keep those with more than one row: `HAVING count(*) > 1`."
+   },
+   {
+    "sql": "SELECT email, exam, count(*) FROM reg GROUP BY email, exam, phone HAVING count(*) > 1",
+    "why": "Asha changed the phone number. It is still the same registration, so `phone` is not part of the key."
+   }
+  ],
+  "cases": [
+   {
+    "name": "no duplicates",
+    "sql": "DELETE FROM reg WHERE id IN (2, 5);"
+   },
+   {
+    "name": "two piles",
+    "sql": "INSERT INTO reg VALUES (7, 'ravi@mail', 'OS', '333', '2026-03-03 08:00');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-03-s02",
+  "title": "One person behind three spellings",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE member (id integer PRIMARY KEY, email text, name text); INSERT INTO member VALUES (1, 'Asha@Mail.in', 'Asha'), (2, 'ravi@mail.in', 'Ravi'), (3, ' asha@mail.in', 'Asha K'), (4, 'divya@mail.in', 'Divya'), (5, 'asha@mail.in', 'A. Kumar'), (6, NULL, 'Omar'), (7, NULL, 'Zoya');",
+  "tags": [
+   "Find duplicates",
+   "Clean values"
+  ],
+  "ask": "In `member(id, email, name)` the same address was typed in different ways: with capital letters, or with spaces before or after it. Print the cleaned address as `email` (small letters, no spaces around it) and the number of rows as `times`, for each address that is there **more than once**. A missing address is no duplicate.",
+  "hints": [
+   "`lower(trim(email))` brings all spellings into one form.",
+   "Group by the cleaned value. All `NULL`s would form one group, so leave them out."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT lower(trim(email)) AS email, count(*) AS times\nFROM member\nWHERE email IS NOT NULL\nGROUP BY lower(trim(email))\nHAVING count(*) > 1;"
+   },
+   {
+    "name": "Count the column",
+    "note": "`count(email)` counts no `NULL`, so the group of missing addresses has the number 0.",
+    "sql": "SELECT lower(trim(email)) AS email, count(email) AS times\nFROM member\nGROUP BY 1\nHAVING count(email) > 1;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT email, count(*) FROM member WHERE email IS NOT NULL GROUP BY email HAVING count(*) > 1",
+    "why": "The three spellings are three different texts. Clean them before you group."
+   },
+   {
+    "sql": "SELECT lower(trim(email)), count(*) FROM member GROUP BY 1 HAVING count(*) > 1",
+    "why": "`GROUP BY` puts all `NULL`s into one group, so two people without an address look like a duplicate."
+   },
+   {
+    "sql": "SELECT lower(email), count(*) FROM member WHERE email IS NOT NULL GROUP BY 1 HAVING count(*) > 1",
+    "why": "The space before the address is still there. Use `trim` as well."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a space at the end",
+    "sql": "INSERT INTO member VALUES (8, 'RAVI@mail.in ', 'Ravi S');"
+   },
+   {
+    "name": "every address once",
+    "sql": "DELETE FROM member WHERE id IN (3, 5);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-03-s03",
+  "title": "The full rows of every duplicate",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE reg (id integer PRIMARY KEY, email text, exam text, phone text, at timestamp); INSERT INTO reg VALUES (1, 'asha@mail', 'DB', '111', '2026-03-01 09:00'), (2, 'asha@mail', 'DB', '111', '2026-03-01 09:01'), (3, 'divya@mail', 'DB', '222', '2026-03-01 10:00'), (4, 'divya@mail', 'OS', '222', '2026-03-01 10:02'), (5, 'asha@mail', 'DB', '119', '2026-03-01 11:30'), (6, 'ravi@mail', 'OS', '333', '2026-03-02 08:00');",
+  "tags": [
+   "Find duplicates",
+   "Window"
+  ],
+  "ask": "Print `id`, `email`, `exam` and `phone` of **all rows** of `reg` whose `email` and `exam` appear more than once together. The first registration belongs to the list too.",
+  "hints": [
+   "`GROUP BY` melts the rows. A window does not.",
+   "`count(*) OVER (PARTITION BY email, exam)`, then filter outside."
+  ],
+  "solutions": [
+   {
+    "name": "Window",
+    "sql": "SELECT id, email, exam, phone\nFROM (\n  SELECT *, count(*) OVER (PARTITION BY email, exam) AS n\n  FROM reg\n) t\nWHERE n > 1;"
+   },
+   {
+    "name": "EXISTS",
+    "sql": "SELECT r.id, r.email, r.exam, r.phone\nFROM reg r\nWHERE EXISTS (\n  SELECT 1 FROM reg o\n  WHERE o.email = r.email AND o.exam = r.exam AND o.id <> r.id\n);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT id, email, exam, phone FROM (SELECT *, row_number() OVER (PARTITION BY email, exam ORDER BY id) AS n FROM reg) t WHERE n > 1",
+    "why": "This leaves out the first row of each pile. The question asks for all of them."
+   },
+   {
+    "sql": "SELECT a.id, a.email, a.exam, a.phone FROM reg a JOIN reg b ON a.email = b.email AND a.exam = b.exam AND a.id <> b.id",
+    "why": "A pile of three rows gives each row two partners, so each comes twice."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a pile of two",
+    "sql": "DELETE FROM reg WHERE id = 5;"
+   },
+   {
+    "name": "a pile of four",
+    "sql": "INSERT INTO reg VALUES (8, 'asha@mail', 'DB', '111', '2026-03-04 08:00');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-03-s04",
+  "title": "Keep the newest, delete the rest",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE reg (id integer PRIMARY KEY, email text, exam text, phone text, at timestamp); INSERT INTO reg VALUES (1, 'asha@mail', 'DB', '111', '2026-03-01 09:00'), (2, 'asha@mail', 'DB', '111', '2026-03-01 09:01'), (3, 'divya@mail', 'DB', '222', '2026-03-01 10:00'), (4, 'divya@mail', 'OS', '222', '2026-03-01 10:02'), (5, 'asha@mail', 'DB', '119', '2026-03-01 11:30'), (6, 'ravi@mail', 'OS', '333', '2026-03-02 08:00');",
+  "probe": "SELECT * FROM reg ORDER BY id",
+  "tags": [
+   "Delete duplicates"
+  ],
+  "ask": "Write a `DELETE` that leaves **one row** of `reg` for each `email` and `exam`: the **newest** one (`at`). If two have the same time, the larger `id` stays.",
+  "hints": [
+   "Number each pile so that the row to keep gets number 1.",
+   "`ORDER BY at DESC, id DESC`",
+   "Delete by `id`: `WHERE id IN (SELECT id FROM (…) t WHERE n > 1)`."
+  ],
+  "solutions": [
+   {
+    "name": "ROW_NUMBER",
+    "sql": "DELETE FROM reg\nWHERE id IN (\n  SELECT id\n  FROM (\n    SELECT id, row_number() OVER (PARTITION BY email, exam\n                                  ORDER BY at DESC, id DESC) AS n\n    FROM reg\n  ) t\n  WHERE n > 1\n);"
+   },
+   {
+    "name": "A newer twin exists",
+    "note": "The two values are compared as a pair: first `at`, then `id`.",
+    "sql": "DELETE FROM reg r\nWHERE EXISTS (\n  SELECT 1 FROM reg o\n  WHERE o.email = r.email AND o.exam = r.exam\n    AND (o.at, o.id) > (r.at, r.id)\n);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "DELETE FROM reg WHERE (email, exam) IN (SELECT email, exam FROM reg GROUP BY email, exam HAVING count(*) > 1)",
+    "why": "The condition is true for the whole pile, so **all** copies go. Nobody of them is registered any more."
+   },
+   {
+    "sql": "DELETE FROM reg WHERE id NOT IN (SELECT min(id) FROM reg GROUP BY email, exam)",
+    "why": "This keeps the **oldest** row. The corrected phone number is lost."
+   },
+   {
+    "sql": "DELETE FROM reg WHERE id NOT IN (SELECT max(id) FROM reg GROUP BY email, exam)",
+    "why": "The largest `id` need not have the latest time. The question goes by `at`."
+   },
+   {
+    "sql": "DELETE FROM reg WHERE id NOT IN (SELECT DISTINCT ON (email) id FROM reg ORDER BY email, at DESC, id DESC)",
+    "why": "The exam belongs to the key. Now everybody has only one exam left."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the same time twice",
+    "sql": "UPDATE reg SET at = '2026-03-01 11:30';"
+   },
+   {
+    "name": "a smaller id with a later time",
+    "sql": "UPDATE reg SET at = '2026-04-01 08:00' WHERE id = 1;"
+   },
+   {
+    "name": "an empty table",
+    "sql": "DELETE FROM reg;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-03-s05",
+  "title": "Register, or correct the phone",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE reg (email text, exam text, phone text, times integer NOT NULL DEFAULT 1, PRIMARY KEY (email, exam)); INSERT INTO reg VALUES ('asha@mail', 'DB', '111', 1), ('ravi@mail', 'OS', '333', 2);",
+  "probe": "SELECT email, exam, phone, times FROM reg ORDER BY email, exam",
+  "tags": [
+   "Upsert"
+  ],
+  "ask": "`reg(email, exam, phone, times)` has the key `(email, exam)`. Write **one** statement that registers `asha@mail` for `DB` with the phone `119`. If this registration is there already, do not add a row: write the new phone into it, and raise `times` by 1. A new row begins with `times` 1.",
+  "hints": [
+   "`INSERT … ON CONFLICT (email, exam) DO UPDATE SET …`",
+   "`EXCLUDED.phone` is the new phone, `reg.times` the old number."
+  ],
+  "solutions": [
+   {
+    "sql": "INSERT INTO reg (email, exam, phone)\nVALUES ('asha@mail', 'DB', '119')\nON CONFLICT (email, exam)\nDO UPDATE SET phone = EXCLUDED.phone,\n              times = reg.times + 1;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "UPDATE reg SET phone = '119', times = times + 1 WHERE email = 'asha@mail' AND exam = 'DB'",
+    "why": "If the registration is not there yet, an `UPDATE` changes nothing, and the student is not registered."
+   },
+   {
+    "sql": "INSERT INTO reg (email, exam, phone) VALUES ('asha@mail', 'DB', '119') ON CONFLICT (email, exam) DO NOTHING",
+    "why": "`DO NOTHING` keeps the old phone number."
+   },
+   {
+    "sql": "INSERT INTO reg (email, exam, phone) VALUES ('asha@mail', 'DB', '119') ON CONFLICT (email, exam) DO UPDATE SET phone = EXCLUDED.phone, times = EXCLUDED.times + 1",
+    "why": "`EXCLUDED.times` is the value of the new row, always 1. Count on from the old one: `reg.times + 1`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "not registered yet",
+    "sql": "DELETE FROM reg WHERE email = 'asha@mail';"
+   },
+   {
+    "name": "registered three times already",
+    "sql": "UPDATE reg SET times = 3;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-03-s06",
+  "title": "The last order of each customer",
+  "level": "easy",
+  "db": "shop",
+  "tags": [
+   "Latest row"
+  ],
+  "ask": "For each customer who has ordered, print `customer_id` and the `order_id`, `ordered` and `status` of the **last** order. If a customer has two orders on that day, take the one with the larger `order_id`.",
+  "hints": [
+   "The whole row is asked, not only the latest date.",
+   "`DISTINCT ON (customer_id)` with the right `ORDER BY`, or number 1 of each customer."
+  ],
+  "solutions": [
+   {
+    "name": "DISTINCT ON",
+    "sql": "SELECT DISTINCT ON (customer_id) customer_id, order_id, ordered, status\nFROM orders\nORDER BY customer_id, ordered DESC, order_id DESC;"
+   },
+   {
+    "name": "ROW_NUMBER",
+    "sql": "SELECT customer_id, order_id, ordered, status\nFROM (\n  SELECT *, row_number() OVER (PARTITION BY customer_id\n                               ORDER BY ordered DESC, order_id DESC) AS n\n  FROM orders\n) t\nWHERE n = 1;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT customer_id, max(order_id), max(ordered), max(status) FROM orders GROUP BY customer_id",
+    "why": "Each `max` looks for itself: the status may come from another order. Take one whole row."
+   },
+   {
+    "sql": "SELECT o.customer_id, o.order_id, o.ordered, o.status FROM orders o WHERE o.ordered = (SELECT max(x.ordered) FROM orders x WHERE x.customer_id = o.customer_id)",
+    "why": "Two orders on the last day both come. The question wants the one with the larger number."
+   },
+   {
+    "sql": "SELECT DISTINCT ON (customer_id) customer_id, order_id, ordered, status FROM orders ORDER BY customer_id, ordered, order_id",
+    "why": "This is the **first** order of each customer: sort the days downwards."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two orders on the last day",
+    "sql": "INSERT INTO orders VALUES (20, 1, '2026-02-20', 'pending');"
+   },
+   {
+    "name": "a later order with a smaller number",
+    "sql": "INSERT INTO orders VALUES (0, 2, '2026-04-01', 'pending');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-03-s07",
+  "title": "Every customer, with the last order or without",
+  "level": "medium",
+  "db": "shop",
+  "tags": [
+   "Latest row",
+   "Nobody is lost"
+  ],
+  "ask": "For **every** customer print `name`, the day of the last order as `last_order` and the number of days from that order to **2026-03-31** as `quiet_days`. A customer who never ordered has `NULL` in both.",
+  "hints": [
+   "One row is one customer, so begin at `customer`.",
+   "Only the date is asked, no other column of the order. Then `max` is enough."
+  ],
+  "solutions": [
+   {
+    "name": "max after a LEFT JOIN",
+    "sql": "SELECT c.name, max(o.ordered) AS last_order,\n       DATE '2026-03-31' - max(o.ordered) AS quiet_days\nFROM customer c\nLEFT JOIN orders o ON o.customer_id = c.customer_id\nGROUP BY c.customer_id, c.name;"
+   },
+   {
+    "name": "LATERAL",
+    "note": "This way also works when you need the whole order.",
+    "sql": "SELECT c.name, o.ordered AS last_order,\n       DATE '2026-03-31' - o.ordered AS quiet_days\nFROM customer c\nLEFT JOIN LATERAL (\n  SELECT ordered FROM orders\n  WHERE customer_id = c.customer_id\n  ORDER BY ordered DESC\n  LIMIT 1\n) o ON true;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT c.name, max(o.ordered), DATE '2026-03-31' - max(o.ordered) FROM customer c JOIN orders o ON o.customer_id = c.customer_id GROUP BY c.customer_id, c.name",
+    "why": "Customers without an order are lost. The question asks for every customer."
+   },
+   {
+    "sql": "SELECT c.name, max(o.ordered), DATE '2026-03-31' - max(o.ordered) FROM customer c LEFT JOIN orders o ON o.customer_id = c.customer_id GROUP BY c.name",
+    "why": "Two customers with one name fall into one group. Group by the key."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two customers with one name",
+    "sql": "INSERT INTO customer VALUES (6, 'Aman', 'Goa', '2026-01-01');"
+   },
+   {
+    "name": "nobody has ordered",
+    "sql": "DELETE FROM item; DELETE FROM orders;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-03-s08",
+  "title": "What did it cost on that day?",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE price (product text, day date, amount integer, PRIMARY KEY (product, day)); CREATE TABLE sale (sale_id integer PRIMARY KEY, product text, day date); INSERT INTO price VALUES ('Lamp', '2026-01-01', 750), ('Pen', '2026-01-01', 20), ('Mug', '2026-03-01', 250), ('Lamp', '2026-03-05', 700), ('Pen', '2026-03-10', 25); INSERT INTO sale VALUES (1, 'Lamp', '2026-02-10'), (2, 'Lamp', '2026-03-05'), (3, 'Pen', '2026-03-09'), (4, 'Mug', '2026-02-01'), (5, 'Pen', '2026-04-01'), (6, 'Mug', '2026-03-01');",
+  "tags": [
+   "Latest row",
+   "As of a day"
+  ],
+  "ask": "`price(product, day, amount)` holds each new price and the day from which it is valid. For each row of `sale(sale_id, product, day)` print `sale_id` and the `amount` that was valid **on the day of the sale**. A price is valid from its own day on. If there was no price yet, print `NULL`.",
+  "hints": [
+   "For one sale: which prices were already there? Which of them is the latest?",
+   "`LEFT JOIN LATERAL (… ORDER BY day DESC LIMIT 1)` asks this for each sale."
+  ],
+  "solutions": [
+   {
+    "name": "LATERAL",
+    "sql": "SELECT s.sale_id, p.amount\nFROM sale s\nLEFT JOIN LATERAL (\n  SELECT amount\n  FROM price\n  WHERE product = s.product AND day <= s.day\n  ORDER BY day DESC\n  LIMIT 1\n) p ON true;"
+   },
+   {
+    "name": "DISTINCT ON",
+    "sql": "SELECT DISTINCT ON (s.sale_id) s.sale_id, p.amount\nFROM sale s\nLEFT JOIN price p ON p.product = s.product AND p.day <= s.day\nORDER BY s.sale_id, p.day DESC;"
+   },
+   {
+    "name": "A subquery as a value",
+    "sql": "SELECT s.sale_id,\n       (SELECT amount FROM price p\n        WHERE p.product = s.product AND p.day <= s.day\n        ORDER BY p.day DESC LIMIT 1) AS amount\nFROM sale s;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT s.sale_id, p.amount FROM sale s LEFT JOIN price p ON p.product = s.product AND p.day = s.day",
+    "why": "A price holds from its day until the next one. With `=` you only find sales on the very day of a change."
+   },
+   {
+    "sql": "SELECT s.sale_id, (SELECT amount FROM price p WHERE p.product = s.product ORDER BY p.day DESC LIMIT 1) FROM sale s",
+    "why": "This is today's price. On the day of the sale later prices were not known yet."
+   },
+   {
+    "sql": "SELECT s.sale_id, (SELECT amount FROM price p WHERE p.product = s.product AND p.day < s.day ORDER BY p.day DESC LIMIT 1) FROM sale s",
+    "why": "A price is valid on its own day too: use `<=`."
+   },
+   {
+    "sql": "SELECT s.sale_id, max(p.amount) FROM sale s LEFT JOIN price p ON p.product = s.product AND p.day <= s.day GROUP BY s.sale_id",
+    "why": "The **highest** price so far is not the **latest** one. Prices can fall."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a price falls",
+    "sql": "INSERT INTO price VALUES ('Lamp', '2026-02-01', 500);"
+   },
+   {
+    "name": "no prices",
+    "sql": "DELETE FROM price;"
+   }
+  ]
+ }
+]

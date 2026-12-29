@@ -21,7 +21,8 @@ const SIZE = 12.5
 const colId = (c: RelCol) => c.id ?? c.name
 const value = (c: RelCell): { v: string | null; tone?: string; from?: string } => (c !== null && typeof c === 'object' ? c : { v: c })
 const shown = (v: string | null) => (v === null ? 'NULL' : v === '' ? '’’' : v)
-const wide = (t: string, head = false) => textWidth(t, head ? 12 : SIZE, false, head ? 500 : 600)
+/** Digits are drawn all as wide as 0 (tabular-nums), so they are measured so. */
+const wide = (t: string, head = false) => textWidth(t.replace(/\d/g, '0'), head ? 12 : SIZE, false, head ? 500 : 600)
 
 interface Plan {
   cols: { c: RelCol; at: number; x: number; w: number }[]

@@ -1,0 +1,222 @@
+[
+  {
+    "id": "nx-sql-02-03-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Column `x` of `t` holds 1, 2, 2, 5, `NULL`, `NULL`. How many rows does `SELECT * FROM t WHERE x <> 2` give?",
+    "answer": 2,
+    "solution": [
+      "1 and 5 are different from 2: true. The two 2s: false.",
+      "For `NULL` the answer is unknown, and `WHERE` keeps only true. 2 rows."
+    ],
+    "concept": "WHERE keeps a row only when the condition is true.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "That counts the two NULLs as different from 2. The comparison with them is unknown."
+      }
+    ],
+    "blocks": [
+      "fig-null-test",
+      "ex-halves"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-02-03-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "`x` is `NULL`. Which conditions are **unknown**?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`x = 5 OR 1 = 1`"
+      },
+      {
+        "l": "B",
+        "t": "`x > 3 AND 1 = 2`"
+      },
+      {
+        "l": "C",
+        "t": "`NOT (x = 5)`"
+      },
+      {
+        "l": "D",
+        "t": "`x <> x`"
+      }
+    ],
+    "answer": [
+      "C",
+      "D"
+    ],
+    "solution": [
+      "(A): one side of OR is true, that is enough: true. (B): one side of AND is false: false.",
+      "(C): NOT unknown is unknown. (D): a comparison with NULL, also with itself, is unknown."
+    ],
+    "concept": "One side can decide AND or OR; NOT never decides.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "OR needs only one true side, and `1 = 1` is true whatever `x` is."
+      }
+    ],
+    "blocks": [
+      "fig-truth",
+      "ex-three"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-02-03-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`r(a)` holds 1, 2, `NULL`. `s(b)` holds 2, 3, `NULL`. How many rows does `SELECT a FROM r WHERE a NOT IN (SELECT b FROM s)` give?",
+    "answer": 0,
+    "solution": [
+      "NOT IN means: `a <> 2 AND a <> 3 AND a <> NULL`. The last part is unknown.",
+      "With one unknown the AND can be false or unknown, never true. No row stays."
+    ],
+    "concept": "One NULL in the list of NOT IN empties the answer.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "Without the NULL in `s`, the row 1 would stay. With it, `1 <> NULL` is unknown."
+      }
+    ],
+    "blocks": [
+      "ex-not-in",
+      "trick-not-in"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-02-03-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`x` holds 4, `NULL`, 6, `NULL`, 8, 4. What is `count(*) + count(x) + count(DISTINCT x)`?",
+    "answer": 13,
+    "solution": [
+      "`count(*)` counts rows: 6. `count(x)` passes over NULL: 4.",
+      "`count(DISTINCT x)` counts 4, 6 and 8: 3. Together 13."
+    ],
+    "concept": "Only count(*) counts rows with NULL.",
+    "common_wrong": [
+      {
+        "answer": 14,
+        "why": "That counts NULL as a fourth different value. `SELECT DISTINCT x` prints it, `count(DISTINCT x)` does not count it."
+      }
+    ],
+    "blocks": [
+      "fig-same"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-02-03-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "In a `WHERE`, which condition keeps the same rows as `a IS NOT DISTINCT FROM b`?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`a = b`"
+      },
+      {
+        "l": "B",
+        "t": "`a = b OR a IS NULL`"
+      },
+      {
+        "l": "C",
+        "t": "`a = b OR (a IS NULL AND b IS NULL)`"
+      },
+      {
+        "l": "D",
+        "t": "`NOT (a <> b)`"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "IS NOT DISTINCT FROM is “equal”, with NULL counted as a value.",
+      "So it is true for equal values, and for two NULLs. That is (C)."
+    ],
+    "concept": "IS NOT DISTINCT FROM is = that also accepts two NULLs.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "With two NULLs `a <> b` is unknown, and NOT keeps it unknown. The row would be lost."
+      }
+    ],
+    "blocks": [
+      "fig-is-null",
+      "ex-distinct-from"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-02-03-q06",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Where does PostgreSQL treat two `NULL`s as the same, unless it is told otherwise?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`SELECT DISTINCT`"
+      },
+      {
+        "l": "B",
+        "t": "`GROUP BY`"
+      },
+      {
+        "l": "C",
+        "t": "`UNION`"
+      },
+      {
+        "l": "D",
+        "t": "A `UNIQUE` column"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "DISTINCT, GROUP BY and UNION put rows together, and NULL goes with NULL.",
+      "UNIQUE compares like `=`: two NULLs are not equal, so both may stand in the column."
+    ],
+    "concept": "NULLs are the same when rows are put together, not when they are compared.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "A UNIQUE column may hold many NULLs. `NULLS NOT DISTINCT` changes that."
+      }
+    ],
+    "blocks": [
+      "ex-group",
+      "ex-unique"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-02-03-q07",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`x` holds 10, `NULL`, 20, `NULL`, 30. What is `avg(x) - sum(x) / count(*)`?",
+    "answer": 8,
+    "solution": [
+      "`avg` passes over NULL: 60 / 3 = 20.",
+      "`sum(x)` is 60 and `count(*)` is 5: 12. The difference is 8."
+    ],
+    "concept": "avg divides by the number of values, not of rows.",
+    "common_wrong": [
+      {
+        "answer": 0,
+        "why": "That divides by 5 in both. `avg(x)` divides by `count(x)`, which is 3."
+      }
+    ],
+    "blocks": [
+      "ex-avg"
+    ],
+    "source": "nexora"
+  }
+]

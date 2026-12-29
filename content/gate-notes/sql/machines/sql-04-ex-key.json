@@ -2,9 +2,10 @@
   "kind": "sql",
   "view": "lens/steps",
   "title": "Lines that end at a key",
-  "hint": "From each student goes one line at most.",
+  "hint": "From each booking goes exactly one line.",
   "data": {
-    "db": "college",
-    "sql": "SELECT s.name, d.name\nFROM student s\nJOIN department d ON d.dept_id = s.dept_id"
+    "db": "railway",
+    "rows": 13,
+    "sql": "SELECT b.pnr, p.name\nFROM booking b\nJOIN passenger p ON p.pid = b.pid"
   }
 }

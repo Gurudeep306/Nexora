@@ -924,7 +924,8 @@
           "reason": "Correct: projection with bag (duplicate-retaining) semantics."
         }
       ],
-      "verification": "`SELECT DISTINCT` is the exact equivalent of $\\pi$, confirming plain SELECT keeps duplicates."
+      "verification": "`SELECT DISTINCT` is the exact equivalent of $\\pi$, confirming plain SELECT keeps duplicates.",
+      "shortcut": "Two questions settle it. Does `SELECT a` choose columns or rows? Columns: projection, so (C) or (D). Are equal rows kept? Yes: (D).\n\n- **Works when:** the plain `SELECT` list is meant.\n- **Fails when:** `SELECT DISTINCT` is asked. That is exactly the projection of algebra, and the answer would be (C)."
     },
     "cse-2015-1-cs-8": {
       "approach": "An address field exists to **name** an operand. So ask which of S1, S2, S3 is something that has to be named; an *implied* operand, by definition, is not.",
