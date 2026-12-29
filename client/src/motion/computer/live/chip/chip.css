@@ -1,0 +1,15 @@
+/* The live chip has the shape of its picture, so nothing moves when it takes its place. */
+.lx-live { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-md); background: #15181e; }
+.lx-3d, .lx-before { position: absolute; inset: 0; }
+.lx-3d { container-type: inline-size; cursor: grab; user-select: none; -webkit-user-select: none; }
+.lx-3d:active { cursor: grabbing; }
+.lx-3d[data-tap] { cursor: pointer; }
+.lx-3d canvas { display: block; outline: none; }
+.lx-3d > span { left: 0; top: 0; z-index: 1; opacity: 0; pointer-events: none; transition: none; will-change: transform; }
+.lx-3d > .lx-mark { font-size: calc(clamp(9px, 1.9cqw, 15px) * var(--near, 1)); }
+.lx-3d > .lx-token { z-index: 2; transition: background-color .3s; }
+.lx-eye { position: absolute; right: 8px; bottom: 8px; z-index: 3; display: flex; gap: 6px; }
+.lx-eye button { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 0; border-radius: var(--r-sm); background: rgb(30 35 45 / .88); color: #f3f5f9; cursor: pointer; }
+.lx-eye button:hover { background: rgb(44 50 63 / .96); }
+@media (pointer: coarse) { .lx-eye button { width: 40px; height: 40px; } }
+@container (max-width: 260px) { .lx-eye { display: none; } }

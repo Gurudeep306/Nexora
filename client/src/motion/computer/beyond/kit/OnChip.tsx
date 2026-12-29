@@ -1,8 +1,9 @@
 /*
-  A rendered piece of silicon as a stage: parts light up, carry names, and round tokens travel from part to part. Places
-  come from the camera with which the picture was made (scenes.ts), so they fit it.
+  A piece of silicon as a stage: parts light up, carry names, and round tokens travel from part to part. It is live 3D
+  (../../live/chip); the picture of it stands there until the model has come, and where a device draws no 3D. Places come
+  from the camera with which the picture was made (scenes.ts), so they fit both.
 */
-import type { CSSProperties } from 'react'
+import { lazy, Suspense, type CSSProperties } from 'react'
 import { seen, type P3 } from '../zoom/camera.ts'
 import { SCENES, type Field, type Scene, type SceneId } from './scenes.ts'
 import './kit.css'
@@ -33,7 +34,7 @@ function seats(scene: Scene, id: string, n: number): [number, number][] {
 
 const COLOR = { now: '#7cc4ff', wait: '#ffc966', done: '#8fe0b4', bad: '#ff9d94' }
 
-interface Props {
+export interface ChipProps {
   scene: SceneId
   /** Part to the name shown on it. */
   names: Record<string, string>
@@ -49,10 +50,19 @@ interface Props {
   alt: string
   /** Parts that can be tapped. */
   onTap?: (id: string) => void
+  /** Parts pulled out of their case, by the start of their name. */
+  out?: string[]
+  /** What only the picture needs. */
   children?: React.ReactNode
 }
 
-export function OnChip({ scene: name, names, pins = {}, lit = [], warm = [], dark = [], tokens = [], marks = {}, alt, onTap, children }: Props) {
+const LiveChip = lazy(() => import('../../live/chip/LiveChip.tsx'))
+export function OnChip(props: ChipProps) {
+  const flat = <FlatChip {...props} />
+  return <Suspense fallback={flat}><LiveChip {...props} flat={flat} /></Suspense>
+}
+
+function FlatChip({ scene: name, names, pins = {}, lit = [], warm = [], dark = [], tokens = [], marks = {}, alt, onTap, children }: ChipProps) {
   const scene: Scene = SCENES[name]
   const taken = new Map<string, number>()
   const count = new Map<string, number>()
