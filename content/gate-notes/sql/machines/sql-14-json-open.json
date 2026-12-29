@@ -6,7 +6,7 @@
   "db": "empty",
   "setup": "CREATE TABLE message (id integer PRIMARY KEY, doc jsonb); INSERT INTO message VALUES (1, '{\"customer\": {\"name\": \"Asha\", \"city\": \"Pune\"}, \"items\": [{\"name\": \"Pen\", \"qty\": 10}, {\"name\": \"Lamp\", \"qty\": 1}]}'), (2, '{\"customer\": {\"name\": \"Ravi\"}, \"items\": [{\"name\": \"Mug\", \"qty\": 2}]}'), (3, '{\"customer\": {\"name\": \"Zoya\", \"city\": null}, \"items\": []}');",
   "asks": {
-   "d": "SELECT E'{\\n  \"customer\": {\\n    \"name\": \"Asha\",\\n    \"city\": \"Pune\" },\\n  \"items\": [\\n    { \"name\": \"Pen\", \"qty\": 10 },\\n    { \"name\": \"Lamp\", \"qty\": 1 } ]\\n}'",
+   "d": "SELECT E'{\\n  \"customer\": {\\n    \"name\": \"Asha\",\\n    \"city\": \"Pune\" },\\n  \"items\": [\\n    {\"name\": \"Pen\", \"qty\": 10},\\n    {\"name\": \"Lamp\", \"qty\": 1}\\n  ]\\n}'",
    "a": "SELECT 'doc' AS step, 'jsonb' AS type",
    "b": "SELECT 'doc -> ''customer''' AS step, 'jsonb' AS type",
    "c": "SELECT doc -> 'customer' ->> 'name' AS name FROM message WHERE id = 1",
