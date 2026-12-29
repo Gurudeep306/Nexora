@@ -1,11 +1,11 @@
 {
   "kind": "database",
   "view": "index/pack",
-  "title": "A million keys, half full",
+  "title": "The bookings, half full",
   "data": {
     "fixed": true,
     "how": "half",
-    "records": 1000000,
+    "records": 4000000,
     "leaf": 255,
     "fan": 256
   }

@@ -36,7 +36,7 @@ Show all bookings between 1 and 7 May. A B-tree finds 1 May quickly. But where i
 
 ## Every search ends in a leaf
 
-Look for 45. It stands in the root, but there it is only a signpost.
+The keys are the last two digits of a PNR. Look for 45. It stands in the root, but there it is only a signpost.
 
 :::machine{#fig-bp-find spec="dbms-10-bp-find" depth="quick"}
 :::

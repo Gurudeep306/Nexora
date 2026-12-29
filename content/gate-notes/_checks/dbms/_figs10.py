@@ -1,12 +1,16 @@
 """The figures of chapter 10. Run `python3 content/gate-notes/_checks/dbms/_figs10.py` after a change."""
 from _figs import Figures
 from college import ROWS as COLLEGE
+from railway import rows as rail
 
 FIGS = Figures("10")
 add = FIGS.add
 
-# The file that runs through chapters 9 and 10, and the entries of its indexes: a key of 8 bytes and a pointer of 8.
-STUDENTS, RECORD, BLOCK, ENTRY = 20000, 200, 4096, 16
+# The booking file that runs through chapters 9 and 10, and the entries of its indexes: a key of 8 bytes and a pointer of 8.
+BOOKINGS, RECORD, BLOCK, ENTRY = 4_000_000, 200, 4096, 16
+FILE = [[r["pnr"], r["train_no"], r["pid"]] for r in rail("booking")][:8]       # pnr, train, passenger
+SEATS = [[i + 1, r["train_no"], r["pid"], r["seat_no"]] for i, r in enumerate(rail("booking")[:8])]
+PEOPLE = [[r["pid"], r["name"], r["city"]] for r in rail("passenger")]
 ROWS = [list(r) for r in COLLEGE["student"]]            # roll, name, dept_id, year, cgpa
 SHORT = [[r[0], r[1], r[3]] for r in ROWS]            # roll, name, year
 
@@ -17,28 +21,28 @@ def yn(b, k, **more):
 
 
 # ── index-kinds ─────────────────────────────────────────────────────────────
-add("names", "index/entries", "An index on the names", "The index is sorted, whatever the order of the file.", fixed=True, rows=SHORT, id=0, by=1, field="name", per=2, want="Ravi", sorted=False)
-add("rolls", "index/entries", "An index on the roll number", "Compare the arrows with those of the figure before.", fixed=True, rows=SHORT, id=0, by=0, field="roll", per=2, want=5, sorted=True)
-add("clustered", "index/entries", "Side by side, or crossing", "Change the order of the file and count the blocks again.", rows=SHORT, id=0, by=2, field="year", per=2, want=3, sorted=True)
+add("trains", "index/entries", "An index on the trains", "The index is sorted, whatever the order of the file.", fixed=True, rows=FILE, id=0, by=1, field="train", per=2, want=29205, sorted=False)
+add("pnrs", "index/entries", "An index on the PNR", "Compare the arrows with those of the figure before.", fixed=True, rows=FILE, id=0, by=0, field="PNR", per=2, want=4105, sorted=True)
+add("clustered", "index/entries", "Side by side, or crossing", "Change the order of the file and count the blocks again.", rows=FILE, id=0, by=1, field="train", per=2, want=29101, sorted=True)
 KEYS12 = [4, 9, 13, 18, 25, 31, 36, 42, 50]
 MIXED = [31, 4, 18, 50, 9, 36, 13, 42, 25]
 add("strike", "index/strike", "From dense to sparse", "Look for 42 in the file that is not sorted.", keys=MIXED, per=3, find=25)
-add("listed", "index/listed", "Which column is the index built on?", "Only one column runs sorted.", cols=["No.", "name", "year", "cgpa"], rows=[[r[0], r[1], r[3], r[4]] for r in ROWS], list=[4, 7, 6, 2, 3, 8, 1, 5], start="name")
+add("listed", "index/listed", "Which column is the index built on?", "Only one column runs sorted.", cols=["No.", "train", "passenger", "seat"], rows=SEATS, list=[3, 2, 6, 5, 1, 8, 4, 7], start="seat")
 
-TEACHERS = [[i + 1, r[1], r[2], r[3]] for i, r in enumerate(COLLEGE["teacher"])]
-COURSES = [[i + 1, r[1], r[3], r[2]] for i, r in enumerate(COLLEGE["course"])]
-add("ex-grade", "index/entries", "Two students with 8.2", fixed=True, rows=[[r[0], r[1], r[4]] for r in ROWS], id=0, by=2, field="cgpa", per=2, want=8.2, sorted=False)
-add("ex-first-year", "index/entries", "The students of year 1", fixed=True, rows=SHORT, id=0, by=2, field="year", per=2, want=1, sorted=True)
+FARES = [[i + 1, r["train_no"], r["class"], r["amount"]] for i, r in enumerate(rail("fare"))]
+TRAINS = [[i + 1, r["name"].split()[0], r["from_code"], r["departs"]] for i, r in enumerate(rail("train"))]
+add("ex-same-name", "index/entries", "Two passengers called Ravi Kumar", fixed=True, rows=[r[:2] for r in PEOPLE], id=0, by=1, field="name", per=2, want="Ravi Kumar", sorted=False)
+add("ex-one-city", "index/entries", "The passengers from Delhi", fixed=True, rows=[r[::2] for r in PEOPLE], id=0, by=1, field="city", per=2, want="Delhi", sorted=True)
 add("ex-not-there", "index/strike", "A key between two entries", fixed=True, keys=MIXED, per=3, find=30)
 add("ex-lost", "index/strike", "A key that gets lost", fixed=True, keys=MIXED, per=3, find=42, sorted=False)
-add("ex-teachers", "index/listed", "Five teachers", cols=["No.", "name", "dept", "salary"], rows=TEACHERS, list=[4, 2, 5, 3, 1], start="salary")
-add("ex-courses", "index/listed", "Six courses", cols=["No.", "title", "credits", "dept"], rows=COURSES, list=[3, 4, 1, 5, 2, 6], start="title")
+add("ex-fares", "index/listed", "Seven fares", cols=["No.", "train", "class", "fare"], rows=FARES, list=[5, 2, 1, 4, 3, 7, 6], start="fare")
+add("ex-trains", "index/listed", "Six trains", cols=["No.", "name", "from", "departs"], rows=TRAINS, list=[1, 5, 6, 2, 4, 3], start="departs")
 
 # ── index-sizes ─────────────────────────────────────────────────────────────
 add("levels", "index/levels", "An index of the index", "Type a key that is not there, for example 30.", keys=[3 * i for i in range(1, 19)], per=2, fan=3, find=39)
-SIZES = dict(records=STUDENTS, record=RECORD, block=BLOCK, entry=ENTRY)
+SIZES = dict(records=BOOKINGS, record=RECORD, block=BLOCK, entry=ENTRY)
 add("pour", "index/pour", "Pour the entries into blocks", "Change the first level to dense.", kind="sparse", **SIZES)
-add("ways", "index/ways", "Six ways to one record", "Set five million records. Which rows hardly change?", **SIZES)
+add("ways", "index/ways", "Six ways to one record", "Set forty million records. Which rows hardly change?", **SIZES)
 add("ask-blocks", "index/ask", "Your turn: blocks of an index", ask="12,000 records, 8 in a file block. The index is sparse, 40 entries fit in an index block. How many blocks do all levels have together?", clue="Who gets an entry: each record or each block?",
     label="Blocks", options=["38", "39", "308", "309"], what="index blocks", run="pour", data=dict(records=12000, record=100, block=800, entry=20, kind="sparse", fixed=True))
 add("ex-dense", "index/pour", "A dense index", fixed=True, records=5000, record=64, block=512, entry=16, kind="dense")
@@ -98,14 +102,14 @@ add("ex-full-root", "index/full", "The thinnest tree of three levels", rules=P43
 add("ex-full-find", "index/full", "One node is too empty", rules=P43, start=[[50], [[20, 35], [[5, 10]], [[20, 25, 30]], [[35, 40]]], [[60], [[50]], [[60, 70]]]])
 
 # ── bplus-search ────────────────────────────────────────────────────────────
-add("grow", "index/grow", "How far do the levels reach?", "Set a hundred million keys.", records=STUDENTS, leaf=255, fan=256)
+add("grow", "index/grow", "How far do the levels reach?", "Set a hundred million keys.", records=BOOKINGS, leaf=255, fan=256)
 add("signs", "index/signs", "One signpost for each new leaf", rules=P43, keys=[5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60])
 add("range", "index/range", "Down once, then along", "Ask for 1 to 99.", rules=P43, start=FULL, from_=17, to=52)
 add("early", "index/search", "Early in a B-tree, last in a B+ tree", "Look for 30 in both trees.", rules=B4, keys=[10, 20, 30, 40, 50, 60, 70], find=30, types=True)
 add("bp-miss", "index/search", "A key that is not there", "Then try 40.", rules=P43, start=FULL, find=35)
-add("pack", "index/pack", "Packed level by level", "Make the nodes as empty as allowed. Does the height change?", records=1000000, leaf=255, fan=256)
+add("pack", "index/pack", "Packed level by level", "Make the nodes as empty as allowed. Does the height change?", records=BOOKINGS, leaf=255, fan=256)
 add("ex-levels-two", "index/pack", "Fifty thousand keys", fixed=True, records=50000, leaf=255, fan=256)
-add("ex-levels-half", "index/pack", "A million keys, half full", fixed=True, how="half", records=1000000, leaf=255, fan=256)
+add("ex-levels-half", "index/pack", "The bookings, half full", fixed=True, how="half", records=BOOKINGS, leaf=255, fan=256)
 add("ex-signs-six", "index/signs", "Seven keys, two signposts", rules=P43, keys=list(range(1, 8)))
 add("ex-signs-split", "index/signs", "An inner node splits", rules=yn("b+", 3, leaf=2), keys=list(range(1, 9)))
 add("ex-range-one", "index/range", "One leaf is enough", fixed=True, rules=P43, start=FULL, from_=46, to=52)

@@ -20,7 +20,7 @@ updated: "2026-12-26"
 The index of a large file is a large file itself. So who finds the right place **in the index**? The answer is short and a little funny: another index. Three small divisions tell you how often you have to say this.
 
 :::why{#why}
-- **The problem:** 20,000 students, 20 in a block: 1000 blocks. An index with one entry for each block makes the search shorter. But by how much?
+- **The problem:** 40,00,000 bookings, 20 in a block: 2,00,000 blocks. An index with one entry for each block makes the search shorter. But by how much?
 - **The obvious way:** Put the entries into a sorted file and halve it again and again, as we did with the sorted file itself.
 - **Where it hurts:** Halving wastes what the disk gives us. One access brings 256 entries, and halving uses them only to say “left” or “right”.
 - **The idea:** Let the block that was read say **exactly** which block comes next. Then each access divides the work by 256, not by 2.
@@ -45,9 +45,9 @@ A small file first: 18 records, two in a block, three entries in an index block.
 - Each entry of level 2 stands for one block of level 1.
 - A search reads **one block on each level**, and then one block of the file.
 
-## The numbers of the college
+## The numbers of the booking file
 
-Now the real file. A roll number takes 8 bytes and a pointer 8, so an entry has 16 bytes.
+Now the real file. A PNR takes 8 bytes and a pointer 8, so an entry has 16 bytes.
 
 :::machine{#fig-pour spec="dbms-10-pour" depth="quick"}
 :::
@@ -61,7 +61,7 @@ Signs on the way to a shop. The motorway has one sign for each city, the city on
 :::
 
 :::world{#world}
-- **MySQL:** The primary key of a table with a million rows usually needs three levels. The top ones nearly always stay in memory.
+- **MySQL:** The primary key of a table with a few million rows usually needs three levels. The top ones nearly always stay in memory.
 - **ISAM:** An old and famous multilevel index. Its levels were built once. New records went to overflow blocks, and the file slowly got worse.
 - **PostgreSQL:** The extension `pageinspect` shows the levels of an index block by block.
 :::
@@ -108,7 +108,7 @@ Ask this before any division. File in the order of the index: one entry for each
 
 - **Works when:** the first level of any ordered index is counted.
 - **Fails when:** a question calls an index on the ordering field dense. Then count records.
-- **Example:** sorted by roll, index on a second key: 1,50,000 records are 1,50,000 entries.
+- **Example:** bookings sorted by PNR, index on the payment number: 1,50,000 records are 1,50,000 entries.
 :::
 
 :::trick{#trick-no-record-size title="The record size may be a decoy" depth="quick"}
@@ -142,11 +142,11 @@ $\lceil 5000/32 \rceil = 157$, $\lceil 157/32 \rceil = 5$, $1$
 ::::
 
 ::::example{#ex-million view="row" level="medium" title="A million records" adds="with fan-out 100 three levels reach very far" depth="quick"}
-1,000,000 records of 100 bytes in blocks of 1000 bytes, a sparse index with entries of 10 bytes. How many levels?
+10,00,000 records of 100 bytes in blocks of 1000 bytes, a sparse index with entries of 10 bytes. How many levels?
 
 
-:::step{why="The file has 100,000 blocks."}
-100,000 entries
+:::step{why="The file has 1,00,000 blocks."}
+1,00,000 entries
 :::
 
 :::step{why="Fan-out 100."}
@@ -259,7 +259,7 @@ $3$ as well
 ::::
 
 ::::example{#ex-same view="row" level="medium" title="Dense or sparse, the same way" adds="one more factor of 10 may fit in the same levels" depth="quick"}
-1,000,000 records of 100 bytes, blocks of 1000 bytes, entries of 10 bytes. Compare all ways for a dense and a sparse index.
+10,00,000 records of 100 bytes, blocks of 1000 bytes, entries of 10 bytes. Compare all ways for a dense and a sparse index.
 
 
 :::step{why="Halving: dense 10,000 blocks, sparse 1000."}

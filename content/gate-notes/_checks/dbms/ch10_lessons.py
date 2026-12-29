@@ -2,7 +2,7 @@
 import json
 import math
 
-from _figs10 import BLOCK, ENTRY, FIGS, KEYS12, MIXED, RECORD, ROWS, STUDENTS
+from _figs10 import BLOCK, ENTRY, FIGS, KEYS12, MIXED, RECORD, BOOKINGS, FILE, PEOPLE
 from _lib_btree import Tree, btree_order, build, drawn, inner_order, leaf_order, sound, tower
 from _lib_storage import lay, worst_halvings
 
@@ -14,9 +14,9 @@ def cut(rows, per):
 
 
 # ── index-kinds ─────────────────────────────────────────────────────────────
-assert lay(STUDENTS, RECORD, BLOCK) == 1000 and BLOCK // RECORD == 20
-assert sum(r[1] == "Ravi" for r in ROWS) == 2
-assert sorted(MIXED) == KEYS12 and 400 / 20 == 20 and STUDENTS / 20 == 1000
+assert lay(BOOKINGS, RECORD, BLOCK) == 200_000 and BLOCK // RECORD == 20
+assert len(FILE) == 8 and sum(r[1] == 29205 for r in FILE) == 2 and [r[0] for r in PEOPLE if r[1] == "Ravi Kumar"] == [2, 6]
+assert sorted(MIXED) == KEYS12 and 400 / 20 == 20 and BOOKINGS / 20 == 200_000
 rice = {1: ("Rice", 60), 2: ("Oil", 140), 3: ("Salt", 20), 4: ("Dal", 90)}
 names, prices = zip(*[rice[i] for i in (4, 2, 1, 3)])
 assert list(names) == sorted(names) and prices[:3] == (90, 140, 60)
@@ -32,7 +32,7 @@ def stack(entries, fan):
     return out
 
 
-assert BLOCK // ENTRY == 256 and stack(1000, 256) == [4, 1] and stack(STUDENTS, 256) == [79, 1]
+assert BLOCK // ENTRY == 256 and stack(200_000, 256) == [782, 4, 1] and stack(BOOKINGS, 256) == [15625, 62, 1]
 f = FIGS["levels"]
 assert len(f["keys"]) == 18 and stack(9, f["fan"]) == [3, 1]
 assert lay(60000, 100, 1024) == 6000 and stack(6000, 1024 // 16) == [94, 2, 1] and 94 + 2 + 1 == 97
@@ -120,7 +120,7 @@ assert [k for k in keys if f["from"] <= k <= f["to"]] == [15, 20, 25, 30, 40] an
 assert -(-256 // 2) == 128 and -(-255 // 2) == 128
 
 # ── bplus-search ────────────────────────────────────────────────────────────
-assert tower(10**6, 255, 256) == [3922, 16, 1] and 256 * 255 == 65_280 and 256**3 * 255 > 4 * 10**9
+assert tower(BOOKINGS, 255, 256) == [15687, 62, 1] and 256 * 255 == 65_280 and 256**3 * 255 > 4 * 10**9
 assert tower(20_000, 255, 256) == [79, 1]
 assert all(35 not in n for n in drawn(full)[-1]) and FIGS["bp-miss"]["find"] == 35
 assert -(-1000 // 255) == 4 and 1000 % 255 != 0
@@ -151,7 +151,7 @@ assert 2 in heights and 3 in heights, heights
 # ── hash-indexes ────────────────────────────────────────────────────────────
 from _lib_hash import extendible  # noqa: E402
 
-assert tower(4_000_000, 255, 256) == [15687, 62, 1]
+assert tower(BOOKINGS, 255, 256) == [15687, 62, 1]
 assert {k % 4 for k in (4, 8, 12)} == {0}
 assert extendible([4, 12, 2, 7, 1], 2) == (2, [[1, 7], [2], [4, 12]])
 assert extendible([4, 12, 7, 1, 8], 2) == (3, [[1, 7], [4, 12], [8]]) and 2 ** (3 - 1) == 4

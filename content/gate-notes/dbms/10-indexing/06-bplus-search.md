@@ -68,7 +68,7 @@ A post code. The first digit chooses a region, the next one a town, the next one
 
 ## How many levels for so many records?
 
-**Picture it:** you pack a million letters into boxes of 255. The boxes go onto pallets of 256, and the pallets into containers of 256. How often do you pack before there is only one thing left? Each round of packing is one level of the tree.
+**Picture it:** you pack 40 lakh letters into boxes of 255. The boxes go onto pallets of 256, and the pallets into containers of 256. How often do you pack before there is only one thing left? Each round of packing is one level of the tree.
 
 :::machine{#fig-pack spec="dbms-10-pack" depth="quick"}
 :::
@@ -79,20 +79,20 @@ $$\left\lceil \frac{n}{q} \right\rceil \to \left\lceil \frac{\cdot}{p} \right\rc
 $n$ keys, $q$ pairs in a leaf, $p$ children, $h$ levels, all nodes full. Reading the record costs $h + 1$.
 :::
 
-::::example{#ex-levels level="medium" title="A million bookings" depth="quick"}
+::::example{#ex-levels level="medium" title="40,00,000 bookings" depth="quick"}
 Leaves hold 255 pairs, inner nodes have 256 children, all nodes are as full as possible. How many blocks are read for one record?
 
 
 :::step{why="Leaves."}
-$\lceil 1\,000\,000 / 255 \rceil = 3922$
+$\lceil 40{,}00{,}000 / 255 \rceil = 15{,}687$
 :::
 
 :::step{why="The level above."}
-$\lceil 3922 / 256 \rceil = 16$
+$\lceil 15{,}687 / 256 \rceil = 62$
 :::
 
 :::step{why="The root."}
-$\lceil 16 / 256 \rceil = 1$
+$\lceil 62 / 256 \rceil = 1$
 :::
 
 :::step{why="Three levels, and the block of the record."}
@@ -112,7 +112,7 @@ Start with $q$, then multiply by $p$ again and again. The number of values you w
 
 - **Works when:** the nodes are full, so “minimum number of accesses”.
 - **Fails when:** the question wants the **maximum**. Then the nodes are half full and the root has 2 children.
-- **Example:** 255, then 65 280, then 16 711 680. A million is reached with the third value: 3 levels.
+- **Example:** 255, then 65 280, then 16 711 680. 40 lakh is reached with the third value: 3 levels.
 :::
 
 ::::example{#ex-levels-two view="row" level="easy" title="Fifty thousand keys" adds="two levels go further than one expects" depth="quick"}
@@ -136,7 +136,7 @@ $256 \cdot 255 = 65\,280$, enough
 :::
 ::::
 
-::::example{#ex-levels-half view="row" level="medium" title="The same million, half full" adds="the worst case has often the same height" depth="quick"}
+::::example{#ex-levels-half view="row" level="medium" title="The same bookings, half full" adds="the worst case has often the same height" depth="quick"}
 Now every node is as empty as allowed: 128 pairs in a leaf, 128 children. How many levels at most?
 
 
@@ -205,7 +205,7 @@ $\ell$ is the number of leaves. The order of the tree and the number of levels d
 :::
 
 ::::example{#ex-signs level="easy" title="Our index" depth="quick"}
-The index on 20 000 keys has 79 full leaves. How many signposts stand above them?
+The index on 20,000 passengers has 79 full leaves. How many signposts stand above them?
 
 
 :::step{why="Between two neighbours stands one signpost."}

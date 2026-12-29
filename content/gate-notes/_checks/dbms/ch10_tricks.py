@@ -4,7 +4,7 @@ import json
 import math
 import random
 
-from _figs10 import COURSES, FIGS, KEYS12, MIXED, ROWS, TEACHERS
+from _figs10 import FARES, FIGS, KEYS12, MIXED, PEOPLE, TRAINS
 from _lib_btree import Tree, btree_order, build, drawn, inner_order, leaf_order, sound, tower
 from _lib_hash import bits, extendible
 from _lib_storage import lay, worst_halvings
@@ -24,13 +24,13 @@ def rises(xs):
 
 
 # ──────────────────────────────────────────────────────────── 1  index-kinds
-@proves("trick-order-of-file", "ex-grade", "ex-first-year", "ex-worth", "cse-2015-1-cs-24", "cse-2013-cs-15")
+@proves("trick-order-of-file", "ex-same-name", "ex-one-city", "ex-worth", "cse-2015-1-cs-24", "cse-2013-cs-15")
 def the_order_of_the_file():
     """Rows with equal values share blocks when the file is in the order of the index, and need not when it is not."""
     def blocks(rows, col, want, per=2):
         return [i for i, b in enumerate(cut(rows, per)) for r in b if r[col] == want]
-    assert blocks(ROWS, 4, 8.2) == [0, 1]
-    assert set(blocks(sorted(ROWS, key=lambda r: r[3]), 3, 1)) == {0}
+    assert blocks(PEOPLE, 1, "Ravi Kumar") == [0, 2]
+    assert blocks(sorted(PEOPLE, key=lambda r: r[2]), 2, "Delhi") == [0, 1, 1]
     for _ in range(200):
         rows = [rnd.randint(1, 9) for _ in range(60)]
         k = rows.count(5)
@@ -64,23 +64,23 @@ def sparse():
     assert bad == [[31, 4, 18], [50, 9, 36], [13, 42, 25]] and sparse_find(bad, 42) == [31, 4, 18]
     buckets = [[k for k in KEYS12 if k % 3 == r] for r in range(3)]
     assert any(k not in (sparse_find([b for b in buckets if b], k) or []) for k in KEYS12)
-    assert len(set(range(8))) == 8
+    assert len({k % 1200 for k in range(4000)}) == 1200
     key("cse-2026-2-cs-36", "A")
 
 
-@proves("trick-first-pair", "ex-teachers", "ex-courses", "ex-two-fit", "cse-1998-a-35")
+@proves("trick-first-pair", "ex-fares", "ex-trains", "ex-two-fit", "cse-1998-a-35")
 def which_column():
     """Exactly the columns that run sorted can be the search key."""
     def fit(rows, order):
         by = {r[0]: r for r in rows}
         return [c for c in range(1, len(rows[0])) if rises([by[i][c] for i in order])]
-    for name, rows, want in (("ex-teachers", TEACHERS, 3), ("ex-courses", COURSES, 1)):
+    for name, rows, want in (("ex-fares", FARES, 3), ("ex-trains", TRAINS, 3)):
         assert fit(rows, FIGS[name]["list"]) == [want], name
-    assert [TEACHERS[i - 1][3] for i in (4, 2, 5, 3, 1)] == [60000, 70000, 70000, 80000, 90000]
-    assert [FIGS["ex-courses"]["cols"][c] for c in (2, 3)] == ["credits", "dept"] and [COURSES[i - 1][2] for i in (3, 4)] == [4, 3]
+    assert [FARES[i - 1][3] for i in (5, 2, 1, 4, 3, 7, 6)] == [310, 540, 540, 1180, 1180, 1490, 2150]
+    assert [TRAINS[i - 1][2] for i in (1, 5)] == ["NDLS", "MMCT"] and [TRAINS[i - 1][1] for i in (1, 5, 6, 2)] == ["Aravalli", "Konkan", "Western", "Aravalli"]
     f = FIGS["listed"]
     assert fit(f["rows"], f["list"]) == [3]
-    assert fit([[1, 1, 6.5], [2, 1, 7.5], [3, 2, 8.0]], [1, 2, 3]) == [1, 2]
+    assert fit([[1, 29101, 12], [2, 29101, 13], [3, 29205, 17]], [1, 2, 3]) == [1, 2]
     people = [[1, 27, "Rama", "CON", "A"], [2, 22, "Abdul", "ENG", "A"], [3, 28, "Jeniffer", "DOC", "B"], [4, 32, "Maya", "SER", "D"], [5, 24, "Dev", "MUS", "C"]]
     assert all(str(r[1]) in BANK["cse-1998-a-35"]["text"] and r[3] in BANK["cse-1998-a-35"]["text"] for r in people)
     assert fit(people, [1, 3, 2, 5, 4]) == [3]
@@ -407,8 +407,8 @@ def heights():
     for _ in range(300):
         q, p, n = rnd.randint(2, 60), rnd.randint(3, 60), rnd.randint(1, 10**6)
         assert next(h for h in range(1, 40) if q * p ** (h - 1) >= n) == len(tower(n, q, p))
-    assert len(tower(50_000, 255, 256)) == 2 and tower(50_000, 255, 256)[0] == 197 and len(tower(10**6, 255, 256)) == 3
-    assert 2 * 128 * 128 == 32_768 and 2 * 128**3 == 4_194_304 and deepest(10**6, 128, 128) == 3
+    assert len(tower(50_000, 255, 256)) == 2 and tower(50_000, 255, 256)[0] == 197 and len(tower(4_000_000, 255, 256)) == 3
+    assert 2 * 128 * 128 == 32_768 and 2 * 128**3 == 4_194_304 and deepest(4_000_000, 128, 128) == 3
     assert groups(30, 3) == 14
     p, q = inner_order(4096, 12, 8), leaf_order(4096, 12, 8, 8)
     assert (p, q, p * q) == (205, 204, 41_820) and p * p * q > 8 * 10**6

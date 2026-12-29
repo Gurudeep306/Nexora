@@ -1,56 +1,48 @@
 {
   "kind": "database",
   "view": "index/entries",
-  "title": "Two students with 8.2",
+  "title": "Two passengers called Ravi Kumar",
   "data": {
     "fixed": true,
     "rows": [
       [
         1,
-        "Asha",
-        9.1
+        "Asha Verma"
       ],
       [
         2,
-        "Ravi",
-        8.2
+        "Ravi Kumar"
       ],
       [
         3,
-        "Nisha",
-        8.2
+        "Meera Nair"
       ],
       [
         4,
-        "Omar",
-        6.9
+        "Imran Khan"
       ],
       [
         5,
-        "Divya",
-        9.4
+        "Divya Rao"
       ],
       [
         6,
-        "Kiran",
-        7.5
+        "Ravi Kumar"
       ],
       [
         7,
-        "Ravi",
-        7.1
+        "John Mathew"
       ],
       [
         8,
-        "Zoya",
-        8.8
+        "Zoya Sheikh"
       ]
     ],
     "id": 0,
-    "by": 2,
-    "field": "cgpa",
+    "by": 1,
+    "field": "name",
     "per": 2,
-    "want": 8.2,
+    "want": "Ravi Kumar",
     "sorted": false
   }
 }

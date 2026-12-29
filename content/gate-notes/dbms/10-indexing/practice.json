@@ -132,39 +132,39 @@
     "id": "nx-dbms-10-01-q04",
     "type": "MCQ",
     "marks": 1,
-    "text": "The file `student` is sorted by roll. Which of these indexes may be sparse?",
+    "text": "The file `booking` is sorted by pnr. Which of these indexes may be sparse?",
     "options": [
       {
         "l": "A",
-        "t": "an index on name"
+        "t": "an index on pid"
       },
       {
         "l": "B",
-        "t": "an index on cgpa"
+        "t": "an index on day"
       },
       {
         "l": "C",
-        "t": "an index on roll"
+        "t": "an index on pnr"
       },
       {
         "l": "D",
-        "t": "an index on dept_id"
+        "t": "an index on status"
       }
     ],
     "answer": "C",
     "solution": [
-      "Only the roll numbers between two entries are sure to stand in the block of the first entry.",
+      "Only the PNRs between two entries are sure to stand in the block of the first entry.",
       "For all other columns the file has no order."
     ],
     "concept": "Sparse only in the order of the file.",
     "common_wrong": [
       {
         "answer": "D",
-        "why": "Few different values do not help. The file is not sorted by department."
+        "why": "Few different values do not help. The file is not sorted by status."
       },
       {
         "answer": "A",
-        "why": "An index that is sorted by name does not sort the file."
+        "why": "An index that is sorted by pid does not sort the file."
       }
     ],
     "blocks": [
