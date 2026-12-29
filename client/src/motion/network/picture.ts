@@ -351,6 +351,8 @@ export interface NetLesson extends Lesson {
   panels: Panel[][]
   /** The reader made this step by tapping in the drawing: the figure goes on from here, it does not start again. */
   at?: number
+  /** With `at`: it plays on from there, up to the reader's next choice. */
+  on?: boolean
 }
 export const isNet = (l: Lesson): l is NetLesson => 'panels' in l
 
