@@ -1,0 +1,69 @@
+{
+  "kind": "sql",
+  "view": "schema/form",
+  "title": "From a paper form to CREATE TABLE",
+  "hint": "Each field of the form becomes one line of the statement.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "setup": "CREATE SCHEMA before; CREATE TABLE before.lost_item (); SET search_path = public, before;",
+    "script": [
+      "CREATE TABLE lost_item (\n  item_id  integer GENERATED ALWAYS AS IDENTITY,\n  what     text NOT NULL,\n  found    date NOT NULL,\n  train_no integer REFERENCES train,\n  worth    numeric(8,2),\n  returned boolean NOT NULL DEFAULT false\n)",
+      "INSERT INTO lost_item (what, found, train_no, worth)\nVALUES ('Blue umbrella', '2027-01-15', 29101, 350)"
+    ],
+    "watch": {
+      "lost_item": "TABLE lost_item"
+    },
+    "form": [
+      {
+        "field": "Report no.",
+        "answer": "1",
+        "title": "A number for every report",
+        "why": "Nobody should have to think of the next number. The database counts by itself: an identity column."
+      },
+      {
+        "field": "What is it?",
+        "answer": "Blue umbrella",
+        "title": "Words of any length",
+        "why": "text has no limit. NOT NULL: a report that does not say what was found helps nobody."
+      },
+      {
+        "field": "Found on",
+        "answer": "15 Jan 2027",
+        "title": "A day of the calendar",
+        "why": "date knows the calendar. It sorts days correctly, and 30 February cannot get in."
+      },
+      {
+        "field": "Train",
+        "answer": "29101",
+        "title": "A row of another table",
+        "why": "REFERENCES train: the number must stand in the table train. It may be missing, if the thing lay on a platform."
+      },
+      {
+        "field": "Worth about",
+        "answer": "350.00",
+        "title": "Money, to the paisa",
+        "why": "numeric(8,2): at most 8 digits, 2 of them after the point. It counts exactly. The field may stay empty."
+      },
+      {
+        "field": "Given back?",
+        "answer": "no",
+        "title": "Yes or no",
+        "why": "boolean holds true or false. A new report always begins with “no”, so false is the DEFAULT."
+      }
+    ],
+    "soft": [
+      "found",
+      "train_no"
+    ],
+    "start": "The lost property office of a railway writes this form. Each field asks two things: which kind of value, and may it be missing?",
+    "made": [
+      "The table exists, and is empty",
+      "CREATE TABLE makes only the columns and the rules. It has no rows yet."
+    ],
+    "filled": [
+      "The first report",
+      "Two columns were not named. The database wrote the number 1 and the value false by itself."
+    ]
+  }
+}

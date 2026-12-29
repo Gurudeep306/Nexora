@@ -9,6 +9,7 @@
     flow       a script, with the cells that new values are read from
     refused    a task: which of these statements does PostgreSQL refuse?
     try        the reader puts a row together, and sees which rule stops it
+    types      the same values offered to one type after another: what does it keep?
 
   Every row, every refusal and every order of events comes from PostgreSQL's answers.
 */
@@ -64,6 +65,7 @@ function after(id: string, was: Rows, now: Rows, key?: string[], name = id): Rel
   })
   return { ...b, cols: b.cols.map((c, j) => (place[j] < 0 ? { ...c, tone: 'now' as const } : c)), rows, fresh, gone, changed }
 }
+const softly = (t: RelTable, soft: string[] = []): RelTable => ({ ...t, cols: t.cols.map((c) => (soft.includes(c.id!) ? { ...c, soft: true } : c)) })
 const bare = ({ id, name, cols, rows, more, tone }: RelTable): RelTable => ({ id, name, cols, rows, more, tone })
 
 /** The rows an INSERT … VALUES brings, as they are written. */
@@ -95,6 +97,8 @@ interface Form extends Answered {
   watch: Record<string, string>
   /** What stands on the paper, in the order of the lines of CREATE TABLE, and why the line reads as it does. */
   form: { field: string; answer: string; title: string; why: string }[]
+  /** Columns that may go where the stage is narrow. */
+  soft?: string[]
   /** The step before, the one that makes the table, and the one that puts the first row in. */
   start: string
   made: [title: string, why: string]
@@ -335,6 +339,35 @@ function runTry(d: Try, input: Input) {
   return f.done()
 }
 
+/* ----------------------------------------------------------------- types */
+
+interface Types extends Answered {
+  /** `kept` gives type, wrote, kept and msg: every value offered to every type, in the reader's order. */
+  asks: { kept: string }
+  start: string
+  /** For each type: the line of a CREATE TABLE, and one sentence for each value. */
+  types: { name: string; line: string; say: string[] }[]
+}
+
+function runTypes(d: Types, input: Input) {
+  const t = d.types.find((x) => x.name === input.type) ?? d.types[0]
+  const rows = d.got!.kept.rows.filter((r) => r[0] === t.name)
+  if (rows.length !== t.say.length) throw new Error(`${t.name} was offered ${rows.length} values and has ${t.say.length} sentences`)
+  const f = net('What a type keeps', 'SQL')
+  const at = (k: number): RelTable => ({
+    id: 'kept',
+    name: '',
+    cols: [{ id: 'wrote', name: 'you write' }, { id: 'kept', name: 'the column keeps' }],
+    rows: rows.map(([, wrote, kept, msg], i): RelRow => {
+      const bad = i <= k && msg !== null
+      return { id: String(i), tone: i === k ? (bad ? 'bad' : 'now') : undefined, mark: i > k ? undefined : bad ? 'no' : 'yes', cells: [wrote, i > k ? '\u00a0' : bad ? 'refused' : kept] }
+    }),
+  })
+  f.step(`A column of type ${t.name}`, d.start, [statement('q', t.line), rel([at(-1)])])
+  rows.forEach(([, wrote, , msg], k) => f.step(`${wrote}: ${msg === null ? 'kept' : 'refused'}`, t.say[k], [statement('q', t.line, [t.name], msg === null ? 'now' : 'bad'), rel([at(k)])], { result: msg === null ? undefined : `ERROR: ${msg}` }))
+  return f.done()
+}
+
 const TAKEN = 'goes through'
 const REFUSED = 'refused'
 
@@ -358,8 +391,8 @@ export const views: Views = {
       }
       f.step('The form on paper', d.start, [line(-1), rel([paper(-1)])])
       d.form.forEach((x, k) => f.step(x.title, x.why, [line(k), rel([paper(k)])]))
-      f.step(d.made[0], d.made[1], [line(-1), rel([table(name, d.states![1].tables[name], name)])], { result: said(d.states![1]) })
-      f.step(d.filled[0], d.filled[1], [statement('q', tidy(d.script[1])), rel([bare(after(name, d.states![1].tables[name], d.states![2].tables[name]))])], { result: said(d.states![2]) })
+      f.step(d.made[0], d.made[1], [line(-1), rel([table(name, d.states![1].tables[name], name, undefined, d.soft)])], { result: said(d.states![1]) })
+      f.step(d.filled[0], d.filled[1], [statement('q', tidy(d.script[1])), rel([softly(bare(after(name, d.states![1].tables[name], d.states![2].tables[name])), d.soft)])], { result: said(d.states![2]) })
       return f.done()
     },
   }),
@@ -420,8 +453,8 @@ export const views: Views = {
     make: (d) => {
       const f = net('What a script does', 'SQL')
       const names = Object.keys(d.watch)
-      const softly = (t: RelTable): RelTable => ({ ...t, cols: t.cols.map((c) => (d.soft?.[t.id]?.includes(c.id!) ? { ...c, soft: true } : c)) })
-      const at = (k: number, show = names) => show.map((w) => softly(table(w, d.states![k].tables[w], w, d.keys?.[w])))
+      const narrow = (t: RelTable): RelTable => softly(t, d.soft?.[t.id])
+      const at = (k: number, show = names) => show.map((w) => narrow(table(w, d.states![k].tables[w], w, d.keys?.[w])))
       f.step('Before', d.start, [statement('q', tidy(d.script[0])), rel(at(0, d.say[0].show))])
       d.script.forEach((sql, k) => {
         const [say, st] = [d.say[k], d.states![k + 1]]
@@ -446,7 +479,7 @@ export const views: Views = {
               return { v: plain(c), tone: 'now', from: source }
             })
           }
-          return softly(bare(t))
+          return narrow(bare(t))
         })
         if (from.size) throw new Error(`there is no cell ${[...from.keys()].join(', ')}`)
         f.step(say.title, say.why, [ran(sql, st, say.lit), rel(tables, say.links)], { result: said(st) })
@@ -459,6 +492,12 @@ export const views: Views = {
     problems: (d) => (d.got?.verdicts?.cols.join() === 'k,con,msg' && d.got[d.of] && d.fields?.length && d.stages?.length ? [] : ['data needs "create", "of", "fields", "row", "stages", and asks.verdicts (k, con, msg) and the table itself in "asks"']),
     controls: (d) => d.fields.map((x) => ({ kind: 'choice', key: x.key, label: x.label, options: x.options.map((o) => [o.name, o.name]) })),
     make: runTry,
+  }),
+
+  types: view<Types>({
+    problems: (d) => (d.got?.kept?.cols.join() === 'type,wrote,kept,msg' && d.types?.length ? [] : ['data needs "types", "start" and asks.kept (type, wrote, kept, msg)']),
+    controls: (d) => [{ kind: 'choice', key: 'type', label: 'The type', options: d.types.map((t) => [t.name, t.name]) }],
+    make: runTypes,
   }),
 
   refused: view<Refused>({

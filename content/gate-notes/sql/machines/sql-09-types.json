@@ -1,0 +1,72 @@
+{
+  "kind": "sql",
+  "view": "schema/types",
+  "title": "What does each type keep?",
+  "hint": "Guess first, then press play. Change the type and guess again.",
+  "wide": true,
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE probe (i integer, n numeric(5,2), v varchar(4), t text, d date);\nCREATE FUNCTION keeps(col text, val text, OUT kept text, OUT msg text) LANGUAGE plpgsql AS $$\nBEGIN\n  EXECUTE format('INSERT INTO probe (%I) VALUES (%s) RETURNING %I::text', col, val, col) INTO kept;\nEXCEPTION WHEN OTHERS THEN msg := SQLERRM;\nEND $$;",
+    "asks": {
+      "kept": "SELECT t.type, v.wrote, k.kept, k.msg FROM (VALUES (0, 'integer', 'i'), (1, 'numeric(5,2)', 'n'), (2, 'varchar(4)', 'v'), (3, 'text', 't'), (4, 'date', 'd')) t(n, type, col), (VALUES (0, $q$12.345$q$), (1, $q$'C1-12'$q$), (2, $q$'2027-02-30'$q$), (3, $q$'2027-2-5'$q$), (4, $q$''$q$)) v(n, wrote), LATERAL keeps(t.col, v.wrote) k ORDER BY t.n, v.n"
+    },
+    "start": "The same five values come one after another. A type keeps a value, changes it, or refuses it.",
+    "types": [
+      {
+        "name": "integer",
+        "line": "seats integer",
+        "say": [
+          "A whole number is wanted, so 12.345 is rounded, without any message.",
+          "A letter is not a number.",
+          "Not a number either, although it has digits.",
+          "The same: a text with lines in it.",
+          "An empty text is not a number. If a number is missing, write NULL."
+        ]
+      },
+      {
+        "name": "numeric(5,2)",
+        "line": "price numeric(5,2)",
+        "say": [
+          "Two places after the point are kept, and the third one rounds the second.",
+          "A letter is not a number.",
+          "Not a number.",
+          "Not a number.",
+          "An empty text is not a number."
+        ]
+      },
+      {
+        "name": "varchar(4)",
+        "line": "seat_no varchar(4)",
+        "say": [
+          "The number becomes a text of 6 letters. Only 4 have room.",
+          "5 letters. PostgreSQL does not cut the value, it refuses it.",
+          "Too long. The calendar was not even asked.",
+          "8 letters: too long.",
+          "An empty text is a text of length 0. It is not NULL."
+        ]
+      },
+      {
+        "name": "text",
+        "line": "remark text",
+        "say": [
+          "Kept as six letters. You can no longer add it up.",
+          "Kept.",
+          "Kept, although this day does not exist. A text does not know what it means.",
+          "Kept as it was written. Another clerk writes it in another way.",
+          "An empty text is kept as an empty text. It is not NULL."
+        ]
+      },
+      {
+        "name": "date",
+        "line": "found date",
+        "say": [
+          "A number is not a day.",
+          "Not a day.",
+          "February has 28 days in 2027. Only this type knows that.",
+          "Kept as a day, and always printed in the same way.",
+          "An empty text is not a day. If the day is not known, write NULL."
+        ]
+      }
+    ]
+  }
+}

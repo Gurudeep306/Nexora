@@ -1,0 +1,231 @@
+[
+ {
+  "id": "nx-sql-09-01-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`t` has one column `x numeric(6,1)`. The value 2.25 is inserted three times. What does `SELECT sum(x) FROM t` print?",
+  "answer": 6.9,
+  "solution": [
+   "One place after the point is kept, so 2.25 becomes 2.3 when it comes in.",
+   "$3 \\times 2.3 = 6.9$. The hundredths are gone for good."
+  ],
+  "concept": "A type changes the value when it is stored, not when it is printed.",
+  "common_wrong": [
+   {
+    "answer": 6.8,
+    "why": "You added 2.25 three times and rounded at the end. The table never held 2.25."
+   },
+   {
+    "answer": 6.6,
+    "why": "2.25 is rounded to 2.3, not cut to 2.2."
+   }
+  ],
+  "blocks": [
+   "fig-types"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-09-01-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which values can be stored in a column of type `numeric(4,2)`, rounded if needed?",
+  "options": [
+   {
+    "l": "A",
+    "t": "99.994"
+   },
+   {
+    "l": "B",
+    "t": "99.995"
+   },
+   {
+    "l": "C",
+    "t": "-45.678"
+   },
+   {
+    "l": "D",
+    "t": "100"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "4 digits, 2 of them after the point: 2 digits are left before it. The largest value is 99.99.",
+   "(A) is rounded to 99.99 and fits. (C) becomes -45.68; the sign is not a digit.",
+   "(B) is rounded to 100.00 first, and that needs three digits before the point. (D) needs three as well."
+  ],
+  "concept": "numeric(p, s): p digits in all, s after the point. Round first, then count.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "100 has only three digits, but two of the four places are kept for the paise."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "99.995 is rounded up to 100.00, and that is too big."
+   }
+  ],
+  "blocks": [
+   "trick-digits"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-09-01-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`no` is an identity column and starts at 1. Three rows go in, the next `INSERT` is refused by a `CHECK`, and one more row goes in. Which number does the last row get?",
+  "answer": 5,
+  "solution": [
+   "The three rows get 1, 2 and 3.",
+   "The refused row has already taken 4 from the counter.",
+   "So the last row gets 5."
+  ],
+  "concept": "A counter never goes back, not even after an error or a ROLLBACK.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "The refused row used up the 4, although it is not in the table."
+   }
+  ],
+  "blocks": [
+   "ex-gaps"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-09-01-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`CREATE TABLE meal (dish text, plates integer DEFAULT 1)`. These run: `INSERT INTO meal VALUES ('tea', DEFAULT), ('rice', NULL), ('dal', 3)` and `INSERT INTO meal (dish) VALUES ('roti')`. What is `sum(plates)`?",
+  "answer": 5,
+  "solution": [
+   "tea: the word `DEFAULT` asks for it, so 1.",
+   "rice: NULL was written on purpose, so NULL stays.",
+   "dal: 3. roti: the column is left out, so 1.",
+   "`sum` skips the NULL: 1 + 3 + 1 = 5."
+  ],
+  "concept": "A default is used when the column is left out, not when NULL is given.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "You replaced the NULL of rice by 1. A default does not do that."
+   },
+   {
+    "answer": 4,
+    "why": "roti was left out of your sum. Its plates are 1, from the default."
+   }
+  ],
+  "blocks": [
+   "fig-fill-in",
+   "trick-left-out"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-09-01-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`ALTER TABLE r ADD COLUMN c integer NOT NULL` is run on a table `r`. When does it go through?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Always"
+   },
+   {
+    "l": "B",
+    "t": "Only when `r` has no rows"
+   },
+   {
+    "l": "C",
+    "t": "Only when `r` has a primary key"
+   },
+   {
+    "l": "D",
+    "t": "Never"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Each row that exists would get NULL in the new column.",
+   "NOT NULL forbids this, so one row is enough to stop the statement.",
+   "Without rows there is nothing to forbid."
+  ],
+  "concept": "A new rule is checked on the rows that are already there.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "It works in a test with an empty table, and fails on the day of the release."
+   },
+   {
+    "answer": "D",
+    "why": "On an empty table no row breaks the rule."
+   }
+  ],
+  "blocks": [
+   "fig-alter"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-09-01-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "What is true in PostgreSQL?",
+  "options": [
+   {
+    "l": "A",
+    "t": "After `TRUNCATE t`, `SELECT * FROM t` gives no rows"
+   },
+   {
+    "l": "B",
+    "t": "After `DROP TABLE t`, `SELECT * FROM t` gives no rows"
+   },
+   {
+    "l": "C",
+    "t": "`DELETE FROM t` without `WHERE` removes every row of `t`"
+   },
+   {
+    "l": "D",
+    "t": "`TRUNCATE t WHERE x = 1` removes some rows"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "(A) The table is still there, and it is empty.",
+   "(B) The table is gone, so the query is an error, not an empty answer.",
+   "(C) Without `WHERE` all rows are meant.",
+   "(D) `TRUNCATE` knows no `WHERE`."
+  ],
+  "concept": "DELETE and TRUNCATE empty a table, DROP removes it.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "After DROP there is no table to ask. PostgreSQL says: relation “t” does not exist."
+   }
+  ],
+  "blocks": [
+   "trick-three",
+   "ex-empty"
+  ],
+  "source": "nexora"
+ }
+]

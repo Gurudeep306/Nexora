@@ -1,0 +1,38 @@
+{
+  "kind": "sql",
+  "view": "change/script",
+  "title": "A name that is too long",
+  "hint": "The limit is checked when a value comes in.",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE coach (code varchar(3)); INSERT INTO coach VALUES ('B2');",
+    "script": [
+      "INSERT INTO coach VALUES ('HA1')",
+      "INSERT INTO coach VALUES ('GEN1')",
+      "ALTER TABLE coach ALTER COLUMN code TYPE varchar(5)",
+      "INSERT INTO coach VALUES ('GEN1')"
+    ],
+    "watch": {
+      "coach": "TABLE coach"
+    },
+    "start": "A coach code has room for 3 letters.",
+    "say": [
+      [
+        "Three letters fit",
+        "The value uses the whole room."
+      ],
+      [
+        "Four do not",
+        "Nothing is cut off. The row is refused."
+      ],
+      [
+        "Make the room bigger",
+        "The rows stay as they are. Only the limit changes."
+      ],
+      [
+        "Now it fits",
+        "The same statement goes through."
+      ]
+    ]
+  }
+}

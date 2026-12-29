@@ -1,0 +1,260 @@
+[
+ {
+  "id": "nx-sql-09-01-s01",
+  "title": "A table for lost things",
+  "level": "easy",
+  "db": "empty",
+  "tags": [
+   "CREATE TABLE",
+   "types"
+  ],
+  "setup": "CREATE TABLE tries (n integer, what text, statement text);\nINSERT INTO tries VALUES\n  (1, 'an umbrella', $q$INSERT INTO lost_item (item_id, what, found, worth) VALUES (1, 'Umbrella', '2027-01-15', 350) RETURNING worth$q$),\n  (2, 'the number 1 again', $q$INSERT INTO lost_item (item_id, what, found) VALUES (1, 'Phone', '2027-01-15')$q$),\n  (3, 'nothing under what', $q$INSERT INTO lost_item (item_id, found) VALUES (2, '2027-01-15')$q$),\n  (4, 'found on 30 February', $q$INSERT INTO lost_item (item_id, what, found) VALUES (3, 'Bag', '2027-02-30')$q$),\n  (5, 'no day at all', $q$INSERT INTO lost_item (item_id, what) VALUES (4, 'Bag')$q$),\n  (6, 'a thing of unknown worth', $q$INSERT INTO lost_item (item_id, what, found) VALUES (5, 'Bag', '2027-01-17')$q$),\n  (7, 'worth 12.5', $q$INSERT INTO lost_item (item_id, what, found, worth) VALUES (6, 'Pen', '2027-01-17', 12.5) RETURNING worth$q$);\nCREATE FUNCTION attempt(q text) RETURNS text LANGUAGE plpgsql AS $$\nDECLARE r text;\nBEGIN\n  IF q ~* '^select|returning' THEN EXECUTE q INTO r; ELSE EXECUTE q; END IF;\n  RETURN coalesce(r, 'goes in');\nEXCEPTION\n  WHEN undefined_table OR undefined_column THEN RETURN SQLERRM;\n  WHEN OTHERS THEN RETURN 'refused';\nEND $$;",
+  "ask": "Write the table `lost_item` for this form: `item_id`, a whole number and the key. `what`, words of any length, never missing. `found`, a day, never missing. `worth`, rupees and paise with at most 8 digits in all; it may be missing.\n\nAfter your statement some rows try to come in. The answer shows which of them go in.",
+  "start": "CREATE TABLE lost_item (\n  \n);",
+  "hints": [
+   "One line for each field: a name, a type, and then whether it may be missing.",
+   "A day is a `date`. Money is `numeric(8,2)`. “Never missing” is `NOT NULL`, and the key is `PRIMARY KEY`."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE TABLE lost_item (\n  item_id integer PRIMARY KEY,\n  what    text NOT NULL,\n  found   date NOT NULL,\n  worth   numeric(8,2)\n);"
+   },
+   {
+    "sql": "CREATE TABLE lost_item (\n  item_id integer,\n  what    text NOT NULL,\n  found   date NOT NULL,\n  worth   numeric(8,2),\n  PRIMARY KEY (item_id)\n);",
+    "name": "The key on a line of its own",
+    "note": "You need this form when the key has two columns."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE TABLE lost_item (\n  item_id integer PRIMARY KEY,\n  what    text NOT NULL,\n  found   text NOT NULL,\n  worth   numeric(8,2)\n);",
+    "why": "With `text`, 30 February gets in. Only `date` knows the calendar."
+   },
+   {
+    "sql": "CREATE TABLE lost_item (\n  item_id integer PRIMARY KEY,\n  what    text,\n  found   date NOT NULL,\n  worth   numeric(8,2)\n);",
+    "why": "A report that does not say what was found is taken. `what` needs `NOT NULL`."
+   },
+   {
+    "sql": "CREATE TABLE lost_item (\n  item_id integer PRIMARY KEY,\n  what    text NOT NULL,\n  found   date NOT NULL,\n  worth   numeric\n);",
+    "why": "`numeric` without brackets keeps 12.5 as 12.5 and has no limit. Paise need two places: `numeric(8,2)`."
+   },
+   {
+    "sql": "CREATE TABLE lost_item (\n  item_id integer,\n  what    text NOT NULL,\n  found   date NOT NULL,\n  worth   numeric(8,2)\n);",
+    "why": "The number 1 is there twice. `item_id` is the key, so say `PRIMARY KEY`."
+   },
+   {
+    "sql": "CREATE TABLE lost_item (\n  item_id integer PRIMARY KEY,\n  what    text NOT NULL,\n  found   date NOT NULL,\n  worth   numeric(8,2) NOT NULL\n);",
+    "why": "The worth may be missing. Your table refuses such a report."
+   }
+  ],
+  "cases": [
+   {
+    "name": "more reports",
+    "sql": "INSERT INTO tries VALUES\n  (8, 'worth 999999.99', $q$INSERT INTO lost_item VALUES (7, 'Ring', '2027-01-18', 999999.99) RETURNING worth$q$),\n  (9, 'worth one million', $q$INSERT INTO lost_item VALUES (8, 'Ring', '2027-01-18', 1000000)$q$);"
+   }
+  ],
+  "probe": "SELECT what, attempt(statement) AS answer FROM tries ORDER BY n",
+  "uses": [
+   "create"
+  ]
+ },
+ {
+  "id": "nx-sql-09-01-s02",
+  "title": "The counter and the default",
+  "level": "easy",
+  "db": "empty",
+  "tags": [
+   "identity",
+   "DEFAULT"
+  ],
+  "setup": "CREATE TABLE tries (n integer, what text, statement text);\nINSERT INTO tries VALUES\n  (1, 'only the dish', $q$INSERT INTO meal (dish) VALUES ('Thali') RETURNING concat_ws(', ', meal_no, plates, paid)$q$),\n  (2, 'three plates', $q$INSERT INTO meal (dish, plates) VALUES ('Dosa', 3) RETURNING concat_ws(', ', meal_no, plates, paid)$q$),\n  (3, 'a number of our own', $q$INSERT INTO meal (meal_no, dish) VALUES (9, 'Tea')$q$),\n  (4, 'no dish', $q$INSERT INTO meal (plates) VALUES (2)$q$);\nCREATE FUNCTION attempt(q text) RETURNS text LANGUAGE plpgsql AS $$\nDECLARE r text;\nBEGIN\n  IF q ~* '^select|returning' THEN EXECUTE q INTO r; ELSE EXECUTE q; END IF;\n  RETURN coalesce(r, 'goes in');\nEXCEPTION\n  WHEN undefined_table OR undefined_column THEN RETURN SQLERRM;\n  WHEN OTHERS THEN RETURN 'refused';\nEND $$;",
+  "ask": "Write the table `meal`: `meal_no`, a whole number that the database counts itself and that nobody can write; `dish`, a text that is never missing; `plates`, a whole number, 1 if nothing is said; `paid`, yes or no, “no” if nothing is said.",
+  "start": "CREATE TABLE meal (\n  \n);",
+  "hints": [
+   "Two columns need a `DEFAULT`. One needs `GENERATED … AS IDENTITY`.",
+   "Nobody may write the number: `GENERATED ALWAYS AS IDENTITY`, not `BY DEFAULT`."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE TABLE meal (\n  meal_no integer GENERATED ALWAYS AS IDENTITY,\n  dish    text NOT NULL,\n  plates  integer DEFAULT 1,\n  paid    boolean DEFAULT false\n);",
+    "note": "Add `PRIMARY KEY` to `meal_no` as well: counting alone does not make it a key."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE TABLE meal (meal_no integer GENERATED BY DEFAULT AS IDENTITY, dish text NOT NULL, plates integer DEFAULT 1, paid boolean DEFAULT false);",
+    "why": "`BY DEFAULT` counts, but lets somebody write a number of their own. `ALWAYS` refuses it."
+   },
+   {
+    "sql": "CREATE TABLE meal (meal_no integer GENERATED ALWAYS AS IDENTITY, dish text NOT NULL, plates integer, paid boolean);",
+    "why": "Without a `DEFAULT` the columns that are left out hold NULL."
+   },
+   {
+    "sql": "CREATE TABLE meal (meal_no integer PRIMARY KEY, dish text NOT NULL, plates integer DEFAULT 1, paid boolean DEFAULT false);",
+    "why": "A key does not count by itself. The first row has no number, so it is refused."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one more meal",
+    "sql": "INSERT INTO tries VALUES\n  (5, 'paid at once', $q$INSERT INTO meal (dish, paid) VALUES ('Tea', true) RETURNING concat_ws(', ', meal_no, plates, paid)$q$);"
+   }
+  ],
+  "probe": "SELECT what, attempt(statement) AS answer FROM tries ORDER BY n",
+  "uses": [
+   "create"
+  ]
+ },
+ {
+  "id": "nx-sql-09-01-s03",
+  "title": "A new column for trains that run",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "ALTER TABLE"
+  ],
+  "setup": "CREATE TABLE tries (n integer, what text, statement text);\nINSERT INTO tries VALUES\n  (1, 'trains with 12 coaches', $q$SELECT count(*) FROM train WHERE coaches = 12$q$),\n  (2, 'a train that says 18', $q$INSERT INTO train (train_no, name, from_code, to_code, departs, coaches) VALUES (29500, 'New Mail', 'NDLS', 'BPL', '08:00', 18) RETURNING coaches$q$),\n  (3, 'a train that says nothing', $q$INSERT INTO train (train_no, name, from_code, to_code, departs) VALUES (29501, 'New Mail', 'BPL', 'NDLS', '20:00')$q$),\n  (4, 'coaches of this last train', $q$SELECT coalesce(max(coaches)::text, 'nothing') FROM train WHERE train_no = 29501$q$);\nCREATE FUNCTION attempt(q text) RETURNS text LANGUAGE plpgsql AS $$\nDECLARE r text;\nBEGIN\n  IF q ~* '^select|returning' THEN EXECUTE q INTO r; ELSE EXECUTE q; END IF;\n  RETURN coalesce(r, 'goes in');\nEXCEPTION\n  WHEN undefined_table OR undefined_column THEN RETURN SQLERRM;\n  WHEN OTHERS THEN RETURN 'refused';\nEND $$;",
+  "ask": "Add a column `coaches` (a whole number) to `train`. All trains that exist now have 12. From then on **every new train must say its number**: if it is left out, the row is refused.",
+  "hints": [
+   "A column that is `NOT NULL` needs a value for the old rows. Where can it come from?",
+   "Add it with `DEFAULT 12`, and take the default away in a second statement."
+  ],
+  "solutions": [
+   {
+    "sql": "ALTER TABLE train ADD COLUMN coaches integer NOT NULL DEFAULT 12;\nALTER TABLE train ALTER COLUMN coaches DROP DEFAULT;"
+   },
+   {
+    "sql": "ALTER TABLE train ADD COLUMN coaches integer;\nUPDATE train SET coaches = 12;\nALTER TABLE train ALTER COLUMN coaches SET NOT NULL;",
+    "name": "Fill first, then forbid",
+    "note": "Longer, but this way each old row can get a value of its own."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "ALTER TABLE train ADD COLUMN coaches integer NOT NULL DEFAULT 12;",
+    "why": "The default is still there. A train that says nothing silently gets 12."
+   },
+   {
+    "sql": "ALTER TABLE train ADD COLUMN coaches integer;",
+    "why": "The old trains hold NULL, and new ones may leave the number out."
+   },
+   {
+    "sql": "ALTER TABLE train ADD COLUMN coaches integer; UPDATE train SET coaches = 12;",
+    "why": "The old trains are right, but nothing forbids NULL for a new one."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one train more",
+    "sql": "INSERT INTO train VALUES (29600, 'Night Mail', 'JP', 'ADI', '22:00', NULL);"
+   }
+  ],
+  "probe": "SELECT what, attempt(statement) AS answer FROM tries ORDER BY n",
+  "uses": [
+   "alter"
+  ]
+ },
+ {
+  "id": "nx-sql-09-01-s04",
+  "title": "A price that is always up to date",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "generated column"
+  ],
+  "setup": "CREATE TABLE tries (n integer, what text, statement text);\nINSERT INTO tries VALUES\n  (1, 'sum of all', $q$SELECT sum(with_tax) FROM fare$q$),\n  (2, 'the fare changes', $q$UPDATE fare SET amount = 1010 WHERE train_no = 29311 RETURNING with_tax$q$);\nCREATE FUNCTION attempt(q text) RETURNS text LANGUAGE plpgsql AS $$\nDECLARE r text;\nBEGIN\n  IF q ~* '^select|returning' THEN EXECUTE q INTO r; ELSE EXECUTE q; END IF;\n  RETURN coalesce(r, 'goes in');\nEXCEPTION\n  WHEN undefined_table OR undefined_column THEN RETURN SQLERRM;\n  WHEN OTHERS THEN RETURN 'refused';\nEND $$;",
+  "ask": "Give `fare` a column `with_tax`: the amount plus 5 percent, in rupees and paise (`numeric(8,2)`). It must stay right **by itself** when `amount` is changed later.",
+  "hints": [
+   "A default is used once, when the row comes in. You need a column that is worked out from another one.",
+   "`ADD COLUMN with_tax numeric(8,2) GENERATED ALWAYS AS (…)`."
+  ],
+  "solutions": [
+   {
+    "sql": "ALTER TABLE fare\nADD COLUMN with_tax numeric(8,2)\n  GENERATED ALWAYS AS (amount * 1.05);"
+   },
+   {
+    "sql": "ALTER TABLE fare\nADD COLUMN with_tax numeric(8,2)\n  GENERATED ALWAYS AS (amount * 1.05) STORED;",
+    "name": "STORED",
+    "note": "The value is written to the disk with the row. Without the word PostgreSQL works it out when it is read."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "ALTER TABLE fare ADD COLUMN with_tax numeric(8,2); UPDATE fare SET with_tax = amount * 1.05;",
+    "why": "Right today. After the next change of `amount` the old price still stands there."
+   },
+   {
+    "sql": "ALTER TABLE fare ADD COLUMN with_tax integer GENERATED ALWAYS AS (amount * 1.05);",
+    "why": "`integer` rounds the paise away."
+   },
+   {
+    "sql": "ALTER TABLE fare ADD COLUMN with_tax numeric(8,2) GENERATED ALWAYS AS (amount * 0.05);",
+    "why": "This is only the tax. Asked is the amount together with it."
+   }
+  ],
+  "cases": [
+   {
+    "name": "another fare",
+    "sql": "UPDATE fare SET amount = 555 WHERE class = 'CC';"
+   }
+  ],
+  "probe": "SELECT what, attempt(statement) AS answer FROM tries ORDER BY n",
+  "uses": [
+   "generated"
+  ]
+ },
+ {
+  "id": "nx-sql-09-01-s05",
+  "title": "Prices that were typed as text",
+  "level": "hard",
+  "db": "empty",
+  "tags": [
+   "ALTER TYPE",
+   "USING"
+  ],
+  "setup": "CREATE TABLE menu (id integer PRIMARY KEY, dish text, price text);\nINSERT INTO menu VALUES (1, 'Thali', 'Rs 120'), (2, 'Tea', 'Rs 15.50'), (3, 'Party box', 'Rs 1,250'), (4, 'Water', NULL);",
+  "ask": "Turn `price` into `numeric(8,2)`, in **the same column**. Each value begins with `Rs ` and may hold commas. A price that is not known stays NULL.",
+  "hints": [
+   "`ALTER COLUMN price TYPE numeric(8,2)` alone is refused. It needs `USING` and the way from the old value to the new one.",
+   "`replace(price, ',', '')` takes the commas away. Do the same with `Rs `, then `::numeric`."
+  ],
+  "solutions": [
+   {
+    "sql": "ALTER TABLE menu\nALTER COLUMN price TYPE numeric(8,2)\nUSING replace(replace(price, 'Rs ', ''), ',', '')::numeric;"
+   },
+   {
+    "sql": "ALTER TABLE menu\nALTER COLUMN price TYPE numeric(8,2)\nUSING translate(price, 'Rs ,', '')::numeric;",
+    "name": "translate",
+    "note": "`translate` with an empty last text removes each of these letters."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "ALTER TABLE menu ALTER COLUMN price TYPE numeric(8,2) USING regexp_replace(price, '[^0-9]', '', 'g')::numeric;",
+    "why": "You also removed the point: 15.50 has become 1550."
+   },
+   {
+    "sql": "ALTER TABLE menu ALTER COLUMN price TYPE numeric(8,2) USING split_part(replace(price, 'Rs ', ''), ',', 1)::numeric;",
+    "why": "Everything after the comma is gone: 1,250 has become 1."
+   },
+   {
+    "sql": "ALTER TABLE menu ALTER COLUMN price TYPE numeric(8,2) USING coalesce(replace(replace(price, 'Rs ', ''), ',', ''), '0')::numeric;",
+    "why": "Water now costs 0. Its price is not known, and that is something else."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two commas",
+    "sql": "UPDATE menu SET price = 'Rs 1,23,456.75' WHERE id = 3;"
+   },
+   {
+    "name": "no prices at all",
+    "sql": "UPDATE menu SET price = NULL;"
+   }
+  ],
+  "probe": "SELECT id, price, price * 2 AS double FROM menu ORDER BY id",
+  "uses": [
+   "alter"
+  ]
+ }
+]
