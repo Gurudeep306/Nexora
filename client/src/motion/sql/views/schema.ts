@@ -137,7 +137,7 @@ interface Enter extends Answered {
   script: string[]
   start: string
   /** The rules in the order PostgreSQL looks at them. `error` is a piece of its message when this one says no; `line` is the rule in CREATE TABLE. */
-  rules: { error: string; line: string; cell?: string; ok: string; no: string }[]
+  rules: { error: string; line: string; cell?: string; /** The table this rule looks into: a line shows the row it finds. */ to?: string; ok: string; no: string }[]
   pass: [title: string, why: string]
 }
 const placeOf = (d: Enter, input: Input) => d.choices.reduce((n, c) => n * c.options.length + Math.max(0, c.options.findIndex(([name]) => name === input[c.col])), 0)
@@ -374,10 +374,15 @@ export const views: Views = {
       const others = Object.keys(d.watch).filter((w) => w !== d.of).map((w) => table(w, was.tables[w], w, d.keys?.[w]))
       const want = (cell?: string, tone?: Tone): RelTable => ({ id: 'in', name: 'this wants in', cols: row.cols.map((c) => ({ name: c })), rows: row.rows.map((r) => ({ id: 'new', mark: tone === 'bad' ? 'no' : tone === 'done' ? 'yes' : undefined, cells: r.map((v, j) => (row.cols[j] === cell ? { v, tone: tone ?? 'now' } : v)) })) })
       const base = () => table(d.of, was.tables[d.of], d.of, d.keys?.[d.of])
+      const found = (r: Enter['rules'][number]): Line[] => {
+        const v = r.to && row.rows[0][row.cols.indexOf(r.cell!)]
+        const end = v && others.find((t) => t.id === r.to)?.rows.find((x) => x.id === v)
+        return end ? [['in:new', `${r.to}:${end.id}`]] : []
+      }
       f.step('A row arrives', d.start, [statement('q', create), rel([want(), base(), ...others])])
       for (const [i, r] of d.rules.entries()) {
         const no = !!st.error?.includes(r.error)
-        f.step(no ? `Rule ${i + 1} says no` : `Rule ${i + 1} says yes`, no ? r.no : r.ok, [statement('q', create, [r.line], no ? 'bad' : 'now'), rel([want(r.cell, no ? 'bad' : 'now'), base(), ...others])], no ? { result: said(st) } : {})
+        f.step(no ? `Rule ${i + 1} says no` : `Rule ${i + 1} says yes`, no ? r.no : r.ok, [statement('q', create, [r.line], no ? 'bad' : 'now'), rel([want(r.cell, no ? 'bad' : 'now'), base(), ...others], found(r))], no ? { result: said(st) } : {})
         if (no) return f.done()
       }
       const t = after(d.of, was.tables[d.of], st.tables[d.of], d.keys?.[d.of])

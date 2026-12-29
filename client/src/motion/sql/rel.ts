@@ -103,7 +103,8 @@ export const layout: Layout<RelPanel> = (steps, width) => {
     drop(i, column, width - (linked ? BOW : 0))
     return s.tables.length > 1
   })
-  const need = (i: number, tight: boolean) => (stacks[i] ? column(i, tight) + (steps[i].links?.length ? BOW : 0) : row(i, tight))
+  const inside = (l: { a: string; b: string }) => l.a.split(':')[0] === l.b.split(':')[0]
+  const need = (i: number, tight: boolean) => (stacks[i] ? column(i, tight) + (steps[i].links?.length ? BOW : 0) : row(i, tight) + (steps[i].links?.some(inside) ? BOW : 0))
   const tights = steps.map((_, i) => need(i, false) > width)
   const full = Math.max(...steps.map((_, i) => need(i, tights[i])))
   const left = Math.max(0, (width - full) / 2)
@@ -177,6 +178,12 @@ export const layout: Layout<RelPanel> = (steps, width) => {
         if (!a || !b) continue
         if (stack) {
           items.push({ k: 'path', id: `link:${l.a}>${l.b}`, cls: 'nt-curve sq-link', d: `M${n(a.r)} ${n(a.y)}C${n(out)} ${n(a.y)} ${n(out)} ${n(b.y)} ${n(b.r)} ${n(b.y)}`, tone: l.tone })
+          continue
+        }
+        // Between two rows of one table the line goes round outside, never across the words.
+        if (inside(l)) {
+          const far = a.r + Math.min(BOW - 4, 16 + Math.abs(a.y - b.y) * 0.4)
+          items.push({ k: 'path', id: `link:${l.a}>${l.b}`, cls: 'nt-curve sq-link', d: `M${n(a.r)} ${n(a.y)}C${n(far)} ${n(a.y)} ${n(far)} ${n(b.y)} ${n(b.r)} ${n(b.y)}`, tone: l.tone })
           continue
         }
         const [p, q] = a.r <= b.l ? [a.r, b.l] : [a.l, b.r]
