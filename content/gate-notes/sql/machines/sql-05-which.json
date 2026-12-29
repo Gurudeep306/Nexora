@@ -1,0 +1,46 @@
+{
+  "kind": "sql",
+  "view": "groups/build",
+  "title": "Which query printed this?",
+  "hint": "",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "ask": "The table booking has 13 rows. Choose the two clauses so that the answer is this one:",
+    "clue": "Start with the heading: it names the key. Then add the numbers.",
+    "asks": {
+      "rows": "SELECT pnr, pid, train_no, day, status FROM booking ORDER BY pnr",
+      "check": "SELECT day, count(*) FROM booking WHERE status = 'WL' GROUP BY day"
+    },
+    "table": "booking",
+    "where": [
+      null,
+      [
+        "status",
+        "=",
+        "CNF"
+      ],
+      [
+        "status",
+        "=",
+        "WL"
+      ]
+    ],
+    "keys": [
+      "train_no",
+      "day",
+      "status"
+    ],
+    "show": [
+      "count(*)"
+    ],
+    "open": [
+      2,
+      1,
+      0
+    ],
+    "soft": [
+      "pid"
+    ]
+  }
+}

@@ -10,12 +10,12 @@
       "One sum of a sum"
     ],
     "asks": {
-      "r": "SELECT * FROM pay ORDER BY wage",
+      "pay": "SELECT * FROM pay ORDER BY wage",
       "a": "SELECT sum(wage) + sum(bonus) AS total\nFROM pay",
       "b": "SELECT sum(wage + bonus) AS total\nFROM pay"
     },
     "first": [
-      "r"
+      "pay"
     ],
     "lit": [
       [

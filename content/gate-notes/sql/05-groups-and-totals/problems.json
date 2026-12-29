@@ -297,5 +297,299 @@
     "sql": "DELETE FROM enrolled WHERE course_id = 'C1' AND roll <> 1;"
    }
   ]
+ },
+ {
+  "id": "nx-sql-05-02-s01",
+  "title": "How do the bookings stand?",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "GROUP BY"
+  ],
+  "ask": "For each `status`, print the `status` and the number of bookings, `total`.",
+  "hints": [
+   "“For each status” is the key.",
+   "The key stands in `SELECT` too, or nobody knows whose number it is."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT status, count(*) AS total\nFROM booking\nGROUP BY status;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT status, count(seat_no) AS total FROM booking GROUP BY status",
+    "why": "`count(seat_no)` counts seats. Waiting and cancelled bookings have none, so they show 0."
+   },
+   {
+    "sql": "SELECT status, count(DISTINCT pid) AS total FROM booking GROUP BY status",
+    "why": "This counts passengers. Somebody with two confirmed bookings is counted once."
+   },
+   {
+    "sql": "SELECT DISTINCT status, 1 AS total FROM booking",
+    "why": "The statuses are right, but nothing was counted."
+   }
+  ],
+  "cases": [
+   {
+    "name": "nobody is waiting",
+    "sql": "UPDATE booking SET status = 'CAN' WHERE status = 'WL';"
+   },
+   {
+    "name": "no bookings at all",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-02-s02",
+  "title": "Seats sold on each train",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "WHERE and GROUP BY"
+  ],
+  "ask": "For each train with at least one **confirmed** booking, print `train_no` and the number of confirmed bookings, `sold`.",
+  "hints": [
+   "“Confirmed” is a question to one booking.",
+   "What asks single rows stands before the groups: `WHERE`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT train_no, count(*) AS sold\nFROM booking\nWHERE status = 'CNF'\nGROUP BY train_no;",
+    "name": "Filter the status"
+   },
+   {
+    "sql": "SELECT train_no, count(*) AS sold\nFROM booking\nWHERE seat_no IS NOT NULL\nGROUP BY train_no;",
+    "name": "Filter the seat",
+    "note": "A rule of this table says that a booking has a seat exactly when it is confirmed."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT train_no, count(*) FROM booking GROUP BY train_no",
+    "why": "Waiting and cancelled bookings are counted as well."
+   },
+   {
+    "sql": "SELECT train_no, count(seat_no) FROM booking GROUP BY train_no",
+    "why": "Nearly: a train with waiting passengers only is listed with 0, and only trains with a confirmed booking are asked for."
+   },
+   {
+    "sql": "SELECT train_no, count(*) FROM booking WHERE status <> 'WL' GROUP BY train_no",
+    "why": "Cancelled bookings are not confirmed either."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a train with waiting passengers only",
+    "sql": "UPDATE booking SET status = 'WL', seat_no = NULL WHERE train_no = 29102;"
+   },
+   {
+    "name": "no bookings at all",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-02-s03",
+  "title": "Income of each train",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Join and group"
+  ],
+  "ask": "For each train, print `train_no` and `income`: the sum of all payments for its bookings. A refund is a negative payment and counts. Trains without a payment are left out.",
+  "hints": [
+   "The money is in `payment`, the train in `booking`. What do they share?",
+   "Join first. The groups are made of the joined rows."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT b.train_no, sum(y.amount) AS income\nFROM payment y\nJOIN booking b ON b.pnr = y.pnr\nGROUP BY b.train_no;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT b.train_no, sum(DISTINCT y.amount) FROM payment y JOIN booking b ON b.pnr = y.pnr GROUP BY b.train_no",
+    "why": "Two passengers who pay the same fare are two payments. `DISTINCT` drops one of them."
+   },
+   {
+    "sql": "SELECT b.train_no, sum(y.amount) FROM payment y JOIN booking b ON b.pnr = y.pnr WHERE y.amount > 0 GROUP BY b.train_no",
+    "why": "The refund is missing. It lowers the income."
+   },
+   {
+    "sql": "SELECT b.train_no, sum(y.amount) FROM payment y JOIN booking b ON b.pnr = y.pnr GROUP BY b.train_no, y.pnr",
+    "why": "One row for each booking. Only the train belongs in the key."
+   },
+   {
+    "sql": "SELECT b.train_no, sum(y.amount) FROM payment y JOIN booking b ON b.pnr = y.pnr WHERE b.status = 'CNF' GROUP BY b.train_no",
+    "why": "Waiting passengers have paid too. The question does not ask for confirmed bookings."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a train whose only booking is unpaid",
+    "sql": "DELETE FROM payment WHERE pnr = 4106;"
+   },
+   {
+    "name": "everything on a train was paid back",
+    "sql": "INSERT INTO payment VALUES (50, 4112, -540, 'Card');"
+   },
+   {
+    "name": "no bookings at all",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-02-s04",
+  "title": "Every passenger, also those with 0",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "LEFT JOIN",
+   "Zero rows"
+  ],
+  "ask": "Print `pid`, `name` and `bookings` for **every** passenger: how many bookings the passenger has. Who has none is listed with 0.",
+  "hints": [
+   "Which join keeps a passenger without a booking?",
+   "Then such a passenger has one row full of `NULL`s. What must you count to get 0?",
+   "Two passengers have the same name."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT p.pid, p.name, count(b.pnr) AS bookings\nFROM passenger p\nLEFT JOIN booking b ON b.pid = p.pid\nGROUP BY p.pid, p.name;",
+    "name": "Left join"
+   },
+   {
+    "sql": "SELECT p.pid, p.name,\n       (SELECT count(*) FROM booking b WHERE b.pid = p.pid) AS bookings\nFROM passenger p;",
+    "name": "A count for each row",
+    "note": "No `GROUP BY`: the inner count of nothing is 0 by itself."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT p.pid, p.name, count(*) FROM passenger p JOIN booking b ON b.pid = p.pid GROUP BY p.pid, p.name",
+    "why": "An inner join drops the passengers without a booking."
+   },
+   {
+    "sql": "SELECT p.pid, p.name, count(*) FROM passenger p LEFT JOIN booking b ON b.pid = p.pid GROUP BY p.pid, p.name",
+    "why": "`count(*)` counts the row of `NULL`s, so who has nothing gets 1. Count `b.pnr`."
+   },
+   {
+    "sql": "SELECT min(p.pid), p.name, count(b.pnr) FROM passenger p LEFT JOIN booking b ON b.pid = p.pid GROUP BY p.name",
+    "why": "Grouped by the name: two people called Ravi Kumar become one."
+   }
+  ],
+  "cases": [
+   {
+    "name": "nobody has booked",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
+   },
+   {
+    "name": "one more without a booking",
+    "sql": "INSERT INTO passenger VALUES (9, 'Asha Verma', NULL, 'Bhopal');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-02-s05",
+  "title": "Bookings and people of each day",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "DISTINCT",
+   "Two counts"
+  ],
+  "ask": "For each `day` with a booking print `day`, `bookings` (how many) and `people` (how many **different** passengers).",
+  "hints": [
+   "Two aggregates may look at the same group.",
+   "Somebody can book two trains for one day."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT day, count(*) AS bookings, count(DISTINCT pid) AS people\nFROM booking\nGROUP BY day;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT day, count(*), count(pid) FROM booking GROUP BY day",
+    "why": "`count(pid)` counts one passenger again for each booking. Use `DISTINCT` inside."
+   },
+   {
+    "sql": "SELECT day, count(DISTINCT train_no), count(DISTINCT pid) FROM booking GROUP BY day",
+    "why": "The first number counts trains, not bookings."
+   },
+   {
+    "sql": "SELECT day, count(*), 1 FROM booking GROUP BY day, pid",
+    "why": "With `pid` in the key each passenger gets a row of their own."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one person books twice more",
+    "sql": "INSERT INTO booking VALUES (4120, 7, 29102, '2027-01-17', NULL, 'WL'), (4121, 7, 29102, '2027-01-17', NULL, 'WL');"
+   },
+   {
+    "name": "no bookings at all",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-02-s06",
+  "title": "How full is every run?",
+  "level": "hard",
+  "db": "railway",
+  "tags": [
+   "LEFT JOIN",
+   "Two columns",
+   "Interview"
+  ],
+  "ask": "A **run** is a train on one day. For **every** row of `run` print `train_no`, `day` and `sold`, the number of confirmed bookings. A run without one is listed with 0.",
+  "hints": [
+   "Start from `run`, so that no run is lost.",
+   "Train and day together name a run: both belong in the join.",
+   "Where does `status = 'CNF'` go? In `WHERE` it would remove the empty runs again."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT r.train_no, r.day, count(b.pnr) AS sold\nFROM run r\nLEFT JOIN booking b ON b.train_no = r.train_no\n  AND b.day = r.day AND b.status = 'CNF'\nGROUP BY r.train_no, r.day;",
+    "name": "The condition in ON"
+   },
+   {
+    "sql": "SELECT r.train_no, r.day, count(b.seat_no) AS sold\nFROM run r\nLEFT JOIN booking b ON b.train_no = r.train_no AND b.day = r.day\nGROUP BY r.train_no, r.day;",
+    "name": "Count the seats",
+    "note": "Only a confirmed booking has a seat, and `count` passes over `NULL`."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT r.train_no, r.day, count(b.pnr) FROM run r LEFT JOIN booking b ON b.train_no = r.train_no AND b.day = r.day WHERE b.status = 'CNF' GROUP BY r.train_no, r.day",
+    "why": "The `WHERE` throws away the row of `NULL`s that the left join has kept. The empty runs are gone."
+   },
+   {
+    "sql": "SELECT r.train_no, r.day, count(b.pnr) FROM run r LEFT JOIN booking b ON b.train_no = r.train_no AND b.day = r.day GROUP BY r.train_no, r.day",
+    "why": "Waiting and cancelled bookings are counted as well."
+   },
+   {
+    "sql": "SELECT r.train_no, r.day, count(b.pnr) FROM run r LEFT JOIN booking b ON b.train_no = r.train_no AND b.status = 'CNF' GROUP BY r.train_no, r.day",
+    "why": "The day is missing in the join, so each run gets the bookings of all days of its train."
+   },
+   {
+    "sql": "SELECT r.train_no, r.day, count(*) FROM run r LEFT JOIN booking b ON b.train_no = r.train_no AND b.day = r.day AND b.status = 'CNF' GROUP BY r.train_no, r.day",
+    "why": "An empty run has one row of `NULL`s, and `count(*)` calls it 1."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a run with a waiting passenger only",
+    "sql": "UPDATE booking SET status = 'WL', seat_no = NULL WHERE pnr = 4106;"
+   },
+   {
+    "name": "nobody has booked",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
+   }
+  ]
  }
 ]
