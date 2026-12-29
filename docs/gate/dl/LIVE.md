@@ -41,10 +41,10 @@ chapter's machine can be opened from the state diagram down to the silicon.
 | prime-implicants | own function | which groups are forced, which are a choice |
 | tabular-method | own function | pairs merging column by column |
 | two-level-implementation | the form | AND-OR, NAND-NAND, OR-AND, NOR-NOR side by side |
-| adders-ripple-carry | two numbers | the carry running from adder to adder |
-| carry-look-ahead | the width | both adders racing on the same numbers |
-| adder-subtractor-overflow | two numbers, the mode | one XOR row turning + into −; the two last carries |
-| multipliers-booth | two numbers | the array filling; its longest way |
+| adders-ripple-carry ✓ | two numbers | the carry running from adder to adder; a full adder opened down to its transistors |
+| carry-look-ahead ✓ | two numbers, which circuit | both adders racing on the same numbers |
+| adder-subtractor-overflow ✓ | two numbers, the mode; two decimal digits | one XOR row turning + into −; the two last carries; the BCD repair |
+| multipliers-booth ✓ | two numbers | the array filling; its longest way |
 | combinational-design | the table of a small task | from words to a circuit that does it |
 | multiplexers | the select lines, the data inputs | one way open; any function from a table on its inputs |
 | decoders-encoders | the code | one line alive; several asking at once |
@@ -69,4 +69,4 @@ opens every part down to a transistor.
 ## Order of work
 
 Chapter 2 first, because it makes the circuit. Then 4 and 5, whose blocks open into chapter 2's gates. Then 6, which needs loops and a clock in `net.ts` and `clock.ts`. Then 3, 1
-and 7, and the finale last. One chapter is one pull request. Built: 2.
+and 7, and the finale last. One chapter is one pull request. Built: 2, 4.

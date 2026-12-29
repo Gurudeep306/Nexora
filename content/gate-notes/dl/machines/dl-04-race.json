@@ -1,0 +1,40 @@
+{
+  "kind": "chip",
+  "title": "Both adders get the same numbers at the same moment.",
+  "hint": "Below, the time runs in gate times. Every dot is a lamp that changes for the last time.",
+  "circuits": [
+    {
+      "name": "Ripple",
+      "board": "ripple4",
+      "start": "000000000"
+    },
+    {
+      "name": "Look-ahead",
+      "board": "cla4",
+      "start": "000000000"
+    }
+  ],
+  "race": true,
+  "tries": [
+    {
+      "name": "15 + 0 + 1",
+      "bits": "111100001"
+    },
+    {
+      "name": "0 + 0",
+      "bits": "000000000"
+    },
+    {
+      "name": "5 + 10 + 1",
+      "bits": "010110101"
+    },
+    {
+      "name": "9 + 4",
+      "bits": "100101000"
+    },
+    {
+      "name": "7 + 1",
+      "bits": "011100010"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "chip",
+  "title": "K and C0 as two separate switches.",
+  "hint": "Four settings, four formulas.",
+  "circuits": [
+    {
+      "name": "Two control lines",
+      "board": "control4",
+      "start": "1001010000"
+    }
+  ],
+  "tries": [
+    {
+      "name": "A + B",
+      "bits": "1001010000"
+    },
+    {
+      "name": "A + B + 1",
+      "bits": "1001010001"
+    },
+    {
+      "name": "A − B − 1",
+      "bits": "1001010010"
+    },
+    {
+      "name": "A − B",
+      "bits": "1001010011"
+    }
+  ]
+}
