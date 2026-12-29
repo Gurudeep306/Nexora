@@ -113,6 +113,8 @@ test("a step's reason shows its maths, code and bold instead of the raw signs", 
   assert.ok(!JSON.stringify(rich.why).includes('$'));
   assert.equal((await stepOf('Plain words.')).why, undefined);
   assert.equal((await stepOf('+ is written by T.')).why, undefined, 'an operator at the start is no list');
+  const ratio = await stepOf('A `4` side: 4:1 and M:N stay.');
+  assert.match(JSON.stringify(ratio.why), /4:1 and M:N stay\./, 'a colon between letters or digits is text, read from the reason itself');
 });
 
 test('internal planning notes (_outline.md, _plan.md) are skipped; other stray files still fail', async () => {

@@ -59,8 +59,8 @@ Chapters 1 to 15 are the GATE course, 16 to 20 the extra part. The owner's brief
 
 | Category | The animation | PYQs |
 |---|---|---|
-| What breaks with plain files? | A college keeps fees and marks in two files; an address changes in one of them, two clerks save at once, the power fails half-way; each failure stops the picture and names the part of a DBMS that prevents it | — |
-| Which data model is this? | The same five facts as a tree, as a network of records and as tables; a question is asked of all three and the path each must walk lights up | `cse-1992-b-13-a` |
+| What breaks with plain files? | Two counters sell the last seat of a train: the reader moves the steps and changes who writes. Then a phone number in two files, a power cut between two writes, a fare below 0 | — |
+| Which data model is this? | The same bookings as a tree, as a network of records and as tables; a question is asked of all three and the path each must walk lights up | `cse-1992-b-13-a` |
 
 ### dbms-01-02-three-levels · Three levels and data independence
 

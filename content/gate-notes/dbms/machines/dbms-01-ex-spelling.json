@@ -1,129 +1,129 @@
 {
   "kind": "database",
   "view": "intro/rows",
-  "title": "One student, two spellings",
+  "title": "One passenger, two spellings",
   "data": {
     "steps": [
       {
         "title": "Two files, two typists",
-        "why": "The office wrote S. Kumar, the library wrote Suresh Kumar. It is one student.",
+        "why": "The booking counter wrote Ravi Kumar, the refund desk wrote R. Kumar. It is one passenger.",
         "tables": [
           {
-            "name": "office",
+            "name": "booking",
             "cols": [
               "name",
-              "class"
+              "pnr"
             ],
             "rows": [
               [
-                "S. Kumar",
-                "CS-2"
+                "Ravi Kumar",
+                4113
               ]
             ],
             "ids": [
-              "S"
+              "R"
             ]
           },
           {
-            "name": "library",
+            "name": "refund",
             "cols": [
               "name",
-              "books"
+              "amount"
             ],
             "rows": [
               [
-                "Suresh Kumar",
-                3
+                "R. Kumar",
+                310
               ]
             ],
             "ids": [
-              "S"
+              "R"
             ]
           }
         ]
       },
       {
-        "title": "Who may graduate?",
-        "why": "The program looks for S. Kumar in the library file and finds nobody.",
-        "result": "0 books? wrong",
+        "title": "Was the money sent back?",
+        "why": "The program looks for Ravi Kumar in the refund file and finds nobody.",
+        "result": "no refund? wrong",
         "tables": [
           {
-            "name": "office",
+            "name": "booking",
             "cols": [
               "name",
-              "class"
+              "pnr"
             ],
             "rows": [
               [
-                "S. Kumar",
-                "CS-2"
+                "Ravi Kumar",
+                4113
               ]
             ],
             "ids": [
-              "S"
+              "R"
             ],
             "now": [
-              "S"
+              "R"
             ]
           },
           {
-            "name": "library",
+            "name": "refund",
             "cols": [
               "name",
-              "books"
+              "amount"
             ],
             "rows": [
               [
-                "Suresh Kumar",
-                3
+                "R. Kumar",
+                310
               ]
             ],
             "ids": [
-              "S"
+              "R"
             ],
             "bad": [
-              "S.name"
+              "R.name"
             ]
           }
         ]
       },
       {
         "title": "One name, and a number",
-        "why": "The name stands once. The library stores only the roll number, which nobody spells in two ways.",
-        "result": "3 books",
+        "why": "The name stands once. The other tables hold only the number, which nobody spells in two ways.",
+        "result": "310 sent back",
         "tables": [
           {
-            "name": "student",
+            "name": "passenger",
             "cols": [
-              "roll",
+              "pid",
               "name"
             ],
             "rows": [
               [
-                7,
-                "Suresh Kumar"
+                2,
+                "Ravi Kumar"
               ]
             ],
-            "id": "office",
+            "id": "booking",
             "now": [
-              "7.roll"
+              "2.pid"
             ]
           },
           {
-            "name": "loans",
+            "name": "payment",
             "cols": [
-              "roll",
-              "books"
+              "pid",
+              "amount"
             ],
             "rows": [
               [
-                7,
-                3
+                2,
+                -310
               ]
             ],
-            "id": "library",
+            "id": "refund",
             "now": [
-              "7.roll"
+              "2.pid"
             ]
           }
         ]
