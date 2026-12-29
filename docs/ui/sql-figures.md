@@ -165,6 +165,16 @@ PostgreSQL gives for that part. `questions`: `[{ name, say, algebra, calculus, s
 | `schema/flow` | a script, statement by statement: `read` lights the cells that are read, `from` lets a value travel from cell to cell, `links` draws the pairs | `sql-09-d-update` |
 | `schema/refused` | a task: which statements go through? | `sql-09-c-ex-task` |
 
+**Views for windows and recursion** (`views/windows.ts`, where every field is described; `sql` is the statement that PostgreSQL runs):
+
+| View | Shows | Example |
+|---|---|---|
+| `windows/beside` | `GROUP BY` folds the rows, `OVER` keeps them and writes the total beside each. `asks.rows`, `asks.groups` | `sql-07-over-beside` |
+| `windows/slide` | any window function, row by row: the part as a frame, the rows of the window in grey, the current row in blue, and a sentence that says where the value comes from. It is worked out for aggregates, the ranking functions, `lag`, `lead`, `first_value`, `last_value` and `nth_value`. `choose` lets the reader switch between several windows | `sql-07-lag-last` |
+| `windows/curve` | the values and the smooth line of a moving average, with one frame drawn. `asks.rows` has three columns | `sql-07-frame-curve` |
+| `windows/rounds` | `WITH RECURSIVE` round by round: the working table that is read, and the result that grows. `parts` names the pieces of the statement to light, `say` replaces the sentence of a round, `answer` adds the query after it | `sql-08-tree-ex-reach` |
+| `windows/tree` | the same rounds on a drawing: a tree places itself, a map with circles gets its places in `at`. `parts` adds the statement | `sql-08-tree-route` |
+
 **Limits, checked by the build:** 14 steps, 3 panels a step, title 60 letters, reason 260, hint 160. It must fit a stage of **238 px** (a folded example
 on a phone), or 328 px with `"wide": true` for a figure that is never folded. No text under 11 px.
 

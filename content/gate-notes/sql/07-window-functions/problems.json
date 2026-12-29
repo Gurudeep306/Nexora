@@ -395,7 +395,7 @@
    {
     "sql": "SELECT p.name, b.day, b.train_no\nFROM (SELECT DISTINCT ON (pid) pid, day, train_no\n      FROM booking\n      WHERE status = 'CNF'\n      ORDER BY pid, day, pnr) b\nJOIN passenger p ON p.pid = b.pid;",
     "name": "With DISTINCT ON",
-    "note": "Short, but only PostgreSQL and DuckDB know it."
+    "note": "Short, but not standard SQL. PostgreSQL, DuckDB and ClickHouse know it, MySQL and SQL Server do not."
    }
   ],
   "wrong": [
