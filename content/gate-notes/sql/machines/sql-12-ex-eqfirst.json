@@ -1,0 +1,61 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "One train, three months",
+ "data": {
+  "db": "busy",
+  "asks": {
+   "v": "VACUUM ANALYZE",
+   "x00": "CREATE INDEX ON booking (train_no, day)",
+   "x01": "VACUUM ANALYZE",
+   "r0": "SELECT * FROM look($q$SELECT * FROM booking\nWHERE train_no = 29101\n  AND day >= '2026-03-01'\n  AND day <  '2026-06-01'$q$)",
+   "x10": "DROP INDEX booking_train_no_day_idx",
+   "x11": "CREATE INDEX ON booking (day, train_no)",
+   "x12": "VACUUM ANALYZE",
+   "r1": "SELECT * FROM look($q$SELECT * FROM booking\nWHERE train_no = 29101\n  AND day >= '2026-03-01'\n  AND day <  '2026-06-01'$q$)"
+  },
+  "start": "Both indexes hold the same two columns. Only the order differs.",
+  "show": "pages",
+  "plans": [
+   {
+    "name": "(train_no, day)",
+    "ask": "r0",
+    "sql": "SELECT * FROM booking\nWHERE train_no = 29101\n  AND day >= '2026-03-01'\n  AND day <  '2026-06-01'",
+    "end": [
+     "Two pages of the index",
+     "All 258 entries stand side by side."
+    ],
+    "say": {
+     "p0": [
+      "Bitmap Index Scan",
+      "It goes to train 29101, first of March, and reads on to the end of May."
+     ],
+     "p": [
+      "Bitmap Heap Scan on booking",
+      "It visits the pages that hold these 258 rows."
+     ]
+    }
+   },
+   {
+    "name": "(day, train_no)",
+    "ask": "r1",
+    "sql": "SELECT * FROM booking\nWHERE train_no = 29101\n  AND day >= '2026-03-01'\n  AND day <  '2026-06-01'",
+    "end": [
+     "Eight pages of the index",
+     "The way to the table is the same. In the index all twelve trains of the three months were read."
+    ],
+    "say": {
+     "p0": [
+      "Bitmap Index Scan",
+      "It must go through all entries of three months and picks out one train."
+     ],
+     "p": [
+      "Bitmap Heap Scan on booking",
+      "The same rows as before."
+     ]
+    }
+   }
+  ],
+  "label": "Index on"
+ }
+}

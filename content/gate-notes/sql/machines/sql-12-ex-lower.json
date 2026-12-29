@@ -1,0 +1,40 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "An index on lower(email)",
+ "data": {
+  "db": "busy",
+  "asks": {
+   "v": "VACUUM ANALYZE",
+   "x00": "CREATE INDEX ON passenger (email)",
+   "x01": "VACUUM ANALYZE",
+   "r0": "SELECT * FROM look($q$SELECT pid, name FROM passenger\nWHERE lower(email)\n    = 'kabir.verma7@mail.example'$q$)",
+   "x10": "CREATE INDEX ON passenger (lower(email))",
+   "x11": "VACUUM ANALYZE",
+   "r1": "SELECT * FROM look($q$SELECT pid, name FROM passenger\nWHERE lower(email)\n    = 'kabir.verma7@mail.example'$q$)"
+  },
+  "start": "Some people typed their address with capital letters. So the login asks with lower().",
+  "show": "pages",
+  "plans": [
+   {
+    "name": "(email)",
+    "ask": "r0",
+    "sql": "SELECT pid, name FROM passenger\nWHERE lower(email)\n    = 'kabir.verma7@mail.example'",
+    "end": [
+     "The index was not used",
+     "It is sorted by email. Where lower(email) would stand, it does not know."
+    ]
+   },
+   {
+    "name": "(lower(email))",
+    "ask": "r1",
+    "sql": "SELECT pid, name FROM passenger\nWHERE lower(email)\n    = 'kabir.verma7@mail.example'",
+    "end": [
+     "Now it fits",
+     "The index holds the result of the function, already worked out for each row."
+    ]
+   }
+  ],
+  "label": "Index on"
+ }
+}

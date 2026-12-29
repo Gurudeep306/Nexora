@@ -294,5 +294,338 @@
    "ex-multiply"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "An index is 3 pages deep. A query finds 20 rows with it. They lie in 15 different pages of the table. How many pages are read in all, if no page is read twice and all entries stand in one leaf?",
+  "answer": 18,
+  "solution": [
+   "Down the index: 3 pages.",
+   "Table: 15 pages, because rows in the same page cost only one.",
+   "$3 + 15 = 18$."
+  ],
+  "concept": "Index depth plus the different pages of the table.",
+  "common_wrong": [
+   {
+    "answer": 23,
+    "why": "Count pages, not rows. The 20 rows lie in only 15 pages."
+   },
+   {
+    "answer": 15,
+    "why": "The way down the index also costs pages."
+   }
+  ],
+  "blocks": [
+   "ex-count",
+   "ex-day"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-02-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these make an index in PostgreSQL by themselves?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`PRIMARY KEY`"
+   },
+   {
+    "l": "B",
+    "t": "`UNIQUE`"
+   },
+   {
+    "l": "C",
+    "t": "`REFERENCES passenger`"
+   },
+   {
+    "l": "D",
+    "t": "`NOT NULL`"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "A primary key and `UNIQUE` need an index, so that a second equal value is found at once.",
+   "`REFERENCES` uses the index of the **other** table. The column itself gets none.",
+   "`NOT NULL` and `CHECK` look only at the row itself."
+  ],
+  "concept": "PRIMARY KEY and UNIQUE bring an index, REFERENCES does not.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "MySQL does it, PostgreSQL does not."
+   }
+  ],
+  "blocks": [
+   "ex-fk"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-02-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "There is one index, on `(a, b, c)`.\n\n```sql\nWHERE a = 1\n  AND b > 5\n  AND c = 3\n```\n\nWhich conditions limit the block of the index that is read?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Only `a`"
+   },
+   {
+    "l": "B",
+    "t": "`a` and `b`"
+   },
+   {
+    "l": "C",
+    "t": "`a`, `b` and `c`"
+   },
+   {
+    "l": "D",
+    "t": "None"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Sorted by a, then b, then c: `a = 1 AND b > 5` is one block.",
+   "Inside this block the values of `c` are mixed. `c = 3` is tested entry by entry."
+  ],
+  "concept": "The block ends at the first range.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "After a range the next column is not in order any more."
+   },
+   {
+    "answer": "A",
+    "why": "The range on `b` still belongs to one block: from (1, 5) to the end of a = 1."
+   }
+  ],
+  "blocks": [
+   "fig-phone",
+   "trick-block"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-02-q04",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "The index is on `(city, age)`. Which queries find their rows as **one block** or already sorted?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`WHERE city = 'Agra'`"
+   },
+   {
+    "l": "B",
+    "t": "`WHERE city = 'Agra' AND age > 30`"
+   },
+   {
+    "l": "C",
+    "t": "`WHERE age = 30`"
+   },
+   {
+    "l": "D",
+    "t": "`WHERE city = 'Agra' ORDER BY age`"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "(A) All of one city stand together.",
+   "(B) Within the city the ages are sorted, so the range is one block.",
+   "(C) The age 30 is scattered over all cities.",
+   "(D) That is the order of the index."
+  ],
+  "concept": "First column alone, or = on the first and a range on the second.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Without the city there is no place to begin. It is the first name in the phone book."
+   }
+  ],
+  "blocks": [
+   "fig-phone",
+   "ex-sorted"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-02-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "This query runs a thousand times a second:\n\n```sql\nSELECT name\nFROM passenger\nWHERE email = $1\n```\n\nWhich index answers it without opening the table?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`(email)`"
+   },
+   {
+    "l": "B",
+    "t": "`(name, email)`"
+   },
+   {
+    "l": "C",
+    "t": "`(email) INCLUDE (name)`"
+   },
+   {
+    "l": "D",
+    "t": "`(name) INCLUDE (email)`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The search needs `email` at the front.",
+   "`name` only has to be there: `INCLUDE` puts it into the leaves."
+  ],
+  "concept": "Search column first, the rest included.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "This finds the row, but the name is in the table."
+   },
+   {
+    "answer": "B",
+    "why": "It holds both columns, but it is sorted by name. The email would have to be looked for everywhere."
+   }
+  ],
+  "blocks": [
+   "fig-cover",
+   "trick-star"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-02-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`orders` has 1,000,000 rows, 2% of them are open. A page of an index holds 200 entries. How many leaf pages does a partial index on the open orders save against a full index?",
+  "answer": 4900,
+  "solution": [
+   "Full: $1000000 / 200 = 5000$ pages.",
+   "Partial: $20000 / 200 = 100$ pages.",
+   "$5000 - 100 = 4900$."
+  ],
+  "concept": "Only the rows that fit the WHERE of the index are in it.",
+  "common_wrong": [
+   {
+    "answer": 100,
+    "why": "That is the size of the partial index. The question is what it saves."
+   },
+   {
+    "answer": 5000,
+    "why": "The partial index has pages too: 100."
+   }
+  ],
+  "blocks": [
+   "ex-partial"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-02-q07",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "`booked_at` has an index. Which conditions can use it?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`booked_at > now() - interval '1 day'`"
+   },
+   {
+    "l": "B",
+    "t": "`booked_at + interval '1 day' > now()`"
+   },
+   {
+    "l": "C",
+    "t": "`booked_at BETWEEN $1 AND $2`"
+   },
+   {
+    "l": "D",
+    "t": "`EXTRACT(year FROM booked_at) = 2026`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "(A) and (C): the bare column stands alone on one side.",
+   "(B) and (D): the index knows nothing of the sum or of the function."
+  ],
+  "concept": "The bare column alone on one side.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "It means the same as (A). But PostgreSQL does not solve it for `booked_at`; you have to."
+   },
+   {
+    "answer": "D",
+    "why": "Write a range from the first of January to the first of January of the next year."
+   }
+  ],
+  "blocks": [
+   "trick-alone",
+   "ex-func"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-02-q08",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "90% of the members are active. There is an index on `active`, and still `SELECT * FROM member WHERE active` shows a Seq Scan. What is the best reaction?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Forbid it with `enable_seqscan = off`"
+   },
+   {
+    "l": "B",
+    "t": "Run `ANALYZE`"
+   },
+   {
+    "l": "C",
+    "t": "Make the index again"
+   },
+   {
+    "l": "D",
+    "t": "Leave it, and drop the index if nobody needs it"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "Nine of ten rows are wanted, so nearly every page is needed.",
+   "By way of the index each page would be opened many times. The full read is cheaper."
+  ],
+  "concept": "For most of the table, a Seq Scan is right.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The query would become slower."
+   },
+   {
+    "answer": "B",
+    "why": "The numbers are right: the planner knows that 90% are active."
+   },
+   {
+    "answer": "C",
+    "why": "The same two values, the same problem."
+   }
+  ],
+  "blocks": [
+   "fig-unused",
+   "trick-where"
+  ],
+  "source": "nexora"
  }
 ]

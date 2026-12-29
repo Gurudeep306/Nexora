@@ -342,5 +342,325 @@
    }
   ],
   "ordered": true
+ },
+ {
+  "id": "nx-sql-12-02-s01",
+  "title": "Make “My journeys” fast",
+  "level": "easy",
+  "db": "busy",
+  "tags": [
+   "CREATE INDEX"
+  ],
+  "ask": "Members look at their own journeys: `SELECT day, train_no FROM booking WHERE pid = …`. Today each look reads all 177 pages. Make one index so that at most 12 pages are touched.",
+  "hints": [
+   "Which column stands in the `WHERE`?",
+   "`CREATE INDEX ON table (column);`"
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE INDEX ON booking (pid);"
+   },
+   {
+    "sql": "CREATE INDEX ON booking (pid)\n  INCLUDE (day, train_no);",
+    "name": "Covering",
+    "note": "The two columns that are shown ride along. After a `VACUUM` the table need not be opened."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE INDEX ON booking (day, train_no);",
+    "why": "These columns are shown. But PostgreSQL has to **search** by `pid`."
+   },
+   {
+    "sql": "CREATE INDEX ON booking (day, pid);",
+    "why": "`pid` stands second. The bookings of one passenger are scattered over all days."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a passenger with many bookings",
+    "sql": "UPDATE booking SET pid = 77 WHERE pnr IN (11, 12, 13);"
+   }
+  ],
+  "probe": "ANALYZE;\nSELECT query, bool_or(node = 'Seq Scan') AS reads_all, max(pages) <= 12 AS few_pages FROM (SELECT 1 AS query, x.* FROM look($q$SELECT day, train_no FROM booking WHERE pid = 1234$q$) x UNION ALL SELECT 2 AS query, x.* FROM look($q$SELECT day, train_no FROM booking WHERE pid = 77$q$) x) p GROUP BY query ORDER BY query"
+ },
+ {
+  "id": "nx-sql-12-02-s02",
+  "title": "Foreign keys without an index",
+  "level": "hard",
+  "db": "railway",
+  "tags": [
+   "Catalog"
+  ],
+  "ask": "Find the foreign keys that nobody has given an index. Show `table_name` and `column_name` of each foreign key of **one** column in the schema `public` whose column is not the **first** column of any index of its table. Sort by both.",
+  "hints": [
+   "`pg_constraint` holds the foreign keys: `contype = 'f'`, `conrelid` is the table and `conkey` the list of its column numbers.",
+   "`pg_index` holds the indexes: `indrelid` is the table, `indkey[0]` the number of the first column.",
+   "The name of a column is in `pg_attribute`: `attrelid`, `attnum`, `attname`. `conrelid::regclass::text` is the name of the table."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT c.conrelid::regclass::text AS table_name,\n       a.attname::text AS column_name\nFROM pg_constraint c\nJOIN pg_attribute a ON a.attrelid = c.conrelid\n                   AND a.attnum = c.conkey[1]\nWHERE c.contype = 'f'\n  AND c.connamespace = 'public'::regnamespace\n  AND cardinality(c.conkey) = 1\n  AND NOT EXISTS (\n    SELECT 1 FROM pg_index i\n    WHERE i.indrelid = c.conrelid\n      AND i.indkey[0] = c.conkey[1]\n  )\nORDER BY 1, 2;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT c.conrelid::regclass::text AS table_name, a.attname::text AS column_name FROM pg_constraint c JOIN pg_attribute a ON a.attrelid = c.conrelid AND a.attnum = c.conkey[1] WHERE c.contype = 'f' AND c.connamespace = 'public'::regnamespace AND cardinality(c.conkey) = 1 ORDER BY 1, 2",
+    "why": "Some of these columns are the first column of the primary key. They have an index."
+   },
+   {
+    "sql": "SELECT c.conrelid::regclass::text AS table_name, a.attname::text AS column_name FROM pg_constraint c JOIN pg_attribute a ON a.attrelid = c.conrelid AND a.attnum = c.conkey[1] WHERE c.contype = 'f' AND c.connamespace = 'public'::regnamespace AND cardinality(c.conkey) = 1 AND NOT EXISTS (SELECT 1 FROM pg_index i WHERE i.indrelid = c.conrelid AND c.conkey[1] = ANY (i.indkey::int2[])) ORDER BY 1, 2",
+    "why": "A column in second place of an index is not served by it: think of the phone book."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one is repaired",
+    "sql": "CREATE INDEX ON booking (pid);"
+   },
+   {
+    "name": "only in second place",
+    "sql": "CREATE INDEX ON booking (seat_no, pid);"
+   }
+  ],
+  "ordered": true
+ },
+ {
+  "id": "nx-sql-12-02-s03",
+  "title": "One index for two conditions",
+  "level": "medium",
+  "db": "busy",
+  "tags": [
+   "Composite index"
+  ],
+  "ask": "The station asks for `count(*)` of the bookings of **one** train in a span of days: `WHERE train_no = … AND day >= … AND day < …`. Make **one** index whose entries for such a question stand in one block.",
+  "hints": [
+   "Which of the two columns is compared with `=`?",
+   "`CREATE INDEX ON booking (first, second);`"
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE INDEX ON booking (train_no, day);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE INDEX ON booking (day, train_no);",
+    "why": "The range stands first. Between the entries you want stand those of eleven other trains."
+   },
+   {
+    "sql": "CREATE INDEX ON booking (train_no);",
+    "why": "This finds all 2000 bookings of the train. The days must then be looked up in the table."
+   },
+   {
+    "sql": "CREATE INDEX ON booking (day);",
+    "why": "Now the days are found, but for all trains."
+   }
+  ],
+  "cases": [
+   {
+    "name": "no waiting list",
+    "sql": "DELETE FROM booking WHERE status = 'WL';"
+   }
+  ],
+  "probe": "SELECT count(*) FILTER (WHERE a1.attname = 'train_no' AND a2.attname = 'day') > 0 AS one_block,\n       string_agg(concat_ws(', ', a1.attname, a2.attname), '; ') AS sorted_by\nFROM pg_index i\nLEFT JOIN pg_attribute a1 ON a1.attrelid = i.indrelid AND a1.attnum = i.indkey[0]\nLEFT JOIN pg_attribute a2 ON a2.attrelid = i.indrelid AND i.indnkeyatts > 1 AND a2.attnum = i.indkey[1]\nWHERE i.indrelid = 'booking'::regclass AND NOT i.indisprimary"
+ },
+ {
+  "id": "nx-sql-12-02-s04",
+  "title": "Without sorting",
+  "level": "medium",
+  "db": "busy",
+  "tags": [
+   "ORDER BY",
+   "LIMIT"
+  ],
+  "ask": "A page shows the five **dearest** bookings of a train: `WHERE train_no = … ORDER BY amount DESC LIMIT 5`. Make one index so that the plan has no `Sort` and touches at most 12 pages.",
+  "hints": [
+   "The rows must come out of the index already sorted, within one train.",
+   "An index can be read backwards. So `DESC` need not be written."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE INDEX ON booking (train_no, amount);"
+   },
+   {
+    "sql": "CREATE INDEX ON booking (train_no, amount DESC);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE INDEX ON booking (train_no);",
+    "why": "It finds the 2000 bookings of the train. They still have to be sorted."
+   },
+   {
+    "sql": "CREATE INDEX ON booking (amount);",
+    "why": "Sorted, but over all trains: many others must be passed over until five are found."
+   }
+  ],
+  "cases": [
+   {
+    "name": "some are cancelled",
+    "sql": "DELETE FROM booking WHERE status = 'CAN';"
+   }
+  ],
+  "probe": "ANALYZE;\nSELECT query, bool_or(node LIKE '%Sort') AS sorts, max(pages) <= 12 AS few_pages FROM (SELECT 1 AS query, x.* FROM look($q$SELECT * FROM booking WHERE train_no = 29101 ORDER BY amount DESC LIMIT 5$q$) x UNION ALL SELECT 2 AS query, x.* FROM look($q$SELECT * FROM booking WHERE train_no = 29632 ORDER BY amount DESC LIMIT 5$q$) x) p GROUP BY query ORDER BY query"
+ },
+ {
+  "id": "nx-sql-12-02-s05",
+  "title": "The answer is in the index",
+  "level": "medium",
+  "db": "busy",
+  "tags": [
+   "INCLUDE"
+  ],
+  "ask": "`SELECT sum(amount) FROM booking WHERE pid = …` runs all day. Make one index on `booking` that finds the passenger **and** holds everything the query needs, so that the table need not be opened.",
+  "hints": [
+   "Search column first.",
+   "`CREATE INDEX ON … (…) INCLUDE (…);`"
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE INDEX ON booking (pid) INCLUDE (amount);"
+   },
+   {
+    "sql": "CREATE INDEX ON booking (pid, amount);",
+    "name": "As a second column",
+    "note": "It covers the query as well, and is also sorted by amount."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE INDEX ON booking (pid);",
+    "why": "It finds the rows. For the amount the table must be opened."
+   },
+   {
+    "sql": "CREATE INDEX ON booking (amount) INCLUDE (pid);",
+    "why": "It holds both, but is sorted by `amount`. The passenger cannot be found in it."
+   }
+  ],
+  "cases": [
+   {
+    "name": "fewer bookings",
+    "sql": "DELETE FROM booking WHERE pnr > 20000;"
+   }
+  ],
+  "probe": "SELECT bool_or(f.attname = 'pid') AS finds_passenger,\n       bool_or(f.attname = 'pid' AND EXISTS (SELECT 1 FROM pg_attribute x WHERE x.attrelid = i.indrelid AND x.attname = 'amount' AND x.attnum = ANY (i.indkey::int2[]))) AS covers\nFROM pg_index i\nJOIN pg_attribute f ON f.attrelid = i.indrelid AND f.attnum = i.indkey[0]\nWHERE i.indrelid = 'booking'::regclass AND i.indpred IS NULL"
+ },
+ {
+  "id": "nx-sql-12-02-s06",
+  "title": "At most one open order",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "Partial index",
+   "UNIQUE"
+  ],
+  "setup": "CREATE TABLE orders (id integer PRIMARY KEY, pid integer NOT NULL, paid boolean NOT NULL);\nINSERT INTO orders VALUES (1, 7, true), (2, 7, false), (3, 8, true);",
+  "ask": "In `orders (id, pid, paid)` a passenger may have any number of paid orders, but at most **one** that is not paid. Make one index that enforces this rule.",
+  "hints": [
+   "A unique index compares only the rows it holds.",
+   "`CREATE UNIQUE INDEX ON … (…) WHERE …;`"
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE UNIQUE INDEX ON orders (pid)\n  WHERE NOT paid;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE UNIQUE INDEX ON orders (pid, paid);",
+    "why": "Now a passenger may have only one **paid** order as well."
+   },
+   {
+    "sql": "CREATE INDEX ON orders (pid) WHERE NOT paid;",
+    "why": "Without `UNIQUE` it is fast, but forbids nothing."
+   }
+  ],
+  "cases": [
+   {
+    "name": "more passengers",
+    "sql": "INSERT INTO orders VALUES (4, 9, false);"
+   }
+  ],
+  "probe": "CREATE FUNCTION tries(s text) RETURNS text LANGUAGE plpgsql AS $$ BEGIN EXECUTE s; RETURN 'allowed'; EXCEPTION WHEN unique_violation THEN RETURN 'refused'; END $$;\nCREATE TEMP TABLE r AS SELECT 1 AS n, 'a second paid order of 7' AS what, tries('INSERT INTO orders VALUES (11, 7, true)') AS result;\nINSERT INTO r SELECT 2, 'a second open order of 7', tries('INSERT INTO orders VALUES (12, 7, false)');\nINSERT INTO r SELECT 3, 'a first open order of 8', tries('INSERT INTO orders VALUES (13, 8, false)');\nINSERT INTO r SELECT 4, 'two more paid orders of 8', tries('INSERT INTO orders VALUES (14, 8, true), (15, 8, true)');\nSELECT * FROM r ORDER BY n"
+ },
+ {
+  "id": "nx-sql-12-02-s07",
+  "title": "Same address, other capitals",
+  "level": "medium",
+  "db": "busy",
+  "tags": [
+   "Expression index",
+   "UNIQUE"
+  ],
+  "ask": "Two addresses that differ only in capital letters belong to the same person. Make **one** index on `passenger` that forbids such a second address and also makes the login fast: `WHERE lower(email) = …`.",
+  "hints": [
+   "The index should hold what the query compares.",
+   "`CREATE UNIQUE INDEX ON … (lower(…));`"
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE UNIQUE INDEX ON passenger (lower(email));"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE UNIQUE INDEX ON passenger (email);",
+    "why": "`Asha@…` and `asha@…` are two different texts for this index. And the login does not use it."
+   },
+   {
+    "sql": "CREATE INDEX ON passenger (lower(email));",
+    "why": "The login is fast. But a second address is still accepted."
+   }
+  ],
+  "cases": [
+   {
+    "name": "fewer passengers",
+    "sql": "DELETE FROM booking WHERE pid > 3000; DELETE FROM passenger WHERE pid > 3000;"
+   }
+  ],
+  "probe": "ANALYZE;\nCREATE FUNCTION tries(s text) RETURNS text LANGUAGE plpgsql AS $$ BEGIN EXECUTE s; RETURN 'allowed'; EXCEPTION WHEN unique_violation THEN RETURN 'refused'; END $$;\nSELECT (SELECT bool_or(node = 'Seq Scan') FROM look($q$SELECT pid FROM passenger WHERE lower(email) = 'kabir.verma7@mail.example'$q$)) AS login_reads_all,\n       tries($q$INSERT INTO passenger VALUES (5001, 'Kabir Verma', 'KABIR.verma7@mail.example', 'Delhi')$q$) AS same_address,\n       tries($q$INSERT INTO passenger VALUES (5002, 'New Person', 'new@mail.example', 'Delhi')$q$) AS new_address"
+ },
+ {
+  "id": "nx-sql-12-02-s08",
+  "title": "Let the index work",
+  "level": "medium",
+  "db": "busy",
+  "tags": [
+   "View",
+   "Range"
+  ],
+  "setup": "CREATE INDEX ON booking (booked_at);\nCREATE VIEW made_in_march AS\nSELECT pnr, booked_at FROM booking\nWHERE to_char(booked_at, 'YYYY-MM') = '2026-03';",
+  "ask": "There is an index on `booking (booked_at)`, but the view `made_in_march` cannot use it. Write the view again with `CREATE OR REPLACE VIEW made_in_march AS …`: the same rows (`pnr`, `booked_at` of all bookings **made** in March 2026), and no full read of the table.",
+  "hints": [
+   "The bare column must stand alone.",
+   "From the first of March, and **before** the first of April."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE OR REPLACE VIEW made_in_march AS\nSELECT pnr, booked_at\nFROM booking\nWHERE booked_at >= '2026-03-01'\n  AND booked_at < '2026-04-01';"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE OR REPLACE VIEW made_in_march AS SELECT pnr, booked_at FROM booking WHERE booked_at BETWEEN '2026-03-01' AND '2026-03-31';",
+    "why": "`'2026-03-31'` means midnight at the **beginning** of that day. The last day is missing."
+   },
+   {
+    "sql": "CREATE OR REPLACE VIEW made_in_march AS SELECT pnr, booked_at FROM booking WHERE date_trunc('month', booked_at) = '2026-03-01';",
+    "why": "Right rows, but again a function around the column."
+   },
+   {
+    "sql": "CREATE OR REPLACE VIEW made_in_march AS SELECT pnr, booked_at FROM booking WHERE booked_at >= '2026-03-01' AND booked_at <= '2026-04-01';",
+    "why": "A booking made exactly at midnight on the first of April gets in."
+   }
+  ],
+  "cases": [
+   {
+    "name": "exactly at midnight",
+    "sql": "UPDATE booking SET booked_at = '2026-04-01 00:00' WHERE pnr = 14000; UPDATE booking SET booked_at = '2026-03-01 00:00' WHERE pnr = 14001;"
+   }
+  ],
+  "probe": "ANALYZE;\nSELECT (SELECT count(*) FROM made_in_march) AS bookings, (SELECT sum(pnr) FROM made_in_march) AS sum_of_pnr,\n       (SELECT bool_or(node = 'Seq Scan') FROM look('SELECT * FROM made_in_march')) AS reads_all"
  }
 ]

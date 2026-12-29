@@ -1,0 +1,49 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "An index that holds the answer",
+ "hint": "Look for Index Only Scan.",
+ "wide": true,
+ "data": {
+  "db": "busy",
+  "asks": {
+   "v": "VACUUM ANALYZE",
+   "x00": "CREATE INDEX ON booking (pid)",
+   "x01": "VACUUM ANALYZE",
+   "r0": "SELECT * FROM look($q$SELECT sum(amount) FROM booking\nWHERE pid = 1234$q$)",
+   "x10": "DROP INDEX booking_pid_idx",
+   "x11": "CREATE INDEX ON booking (pid) INCLUDE (amount)",
+   "x12": "VACUUM ANALYZE",
+   "r1": "SELECT * FROM look($q$SELECT sum(amount) FROM booking\nWHERE pid = 1234$q$)"
+  },
+  "start": "How much has passenger 1234 paid in all?",
+  "show": "pages",
+  "plans": [
+   {
+    "name": "(pid)",
+    "ask": "r0",
+    "sql": "SELECT sum(amount) FROM booking\nWHERE pid = 1234",
+    "end": [
+     "Index, then table",
+     "The index knows where the six rows are, but not their amounts. Six pages of the table had to be opened."
+    ]
+   },
+   {
+    "name": "(pid) INCLUDE (amount)",
+    "ask": "r1",
+    "sql": "SELECT sum(amount) FROM booking\nWHERE pid = 1234",
+    "end": [
+     "The table was not opened",
+     "The amount stands in the index as a passenger that rides along. This is called a covering index."
+    ],
+    "say": {
+     "p0": [
+      "Index Only Scan on booking",
+      "pid and amount both stand in the index. Nothing else is asked for."
+     ]
+    }
+   }
+  ],
+  "label": "Index on"
+ }
+}

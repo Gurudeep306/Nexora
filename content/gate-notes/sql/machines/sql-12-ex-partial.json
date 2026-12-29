@@ -1,0 +1,55 @@
+{
+ "kind": "sql",
+ "view": "story/tell",
+ "title": "An index for the waiting list only",
+ "data": {
+  "db": "busy",
+  "setup": "CREATE INDEX all_rows ON booking (day);\nCREATE INDEX only_waiting ON booking (day) WHERE status = 'WL';",
+  "asks": {
+   "v": "VACUUM ANALYZE",
+   "size": "SELECT relname AS index, reltuples::int AS entries, relpages AS pages FROM pg_class WHERE relname IN ('all_rows', 'only_waiting') ORDER BY 1"
+  },
+  "steps": [
+   {
+    "title": "Two indexes on day",
+    "text": "One holds all bookings, the other only those on the waiting list.",
+    "sql": "CREATE INDEX only_waiting\n  ON booking (day)\n  WHERE status = 'WL'",
+    "lit": [
+     "WHERE status = 'WL'"
+    ],
+    "show": [
+     "size"
+    ]
+   },
+   {
+    "title": "480 entries in place of 24,000",
+    "text": "It is small, it stays in memory, and a confirmed booking does not have to be entered at all.",
+    "sql": "CREATE INDEX only_waiting\n  ON booking (day)\n  WHERE status = 'WL'",
+    "show": [
+     {
+      "of": "size",
+      "lit": {
+       "only_waiting": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Only for queries that ask for the same",
+    "text": "The query must say status = 'WL'. Without it PostgreSQL cannot use this index: the other rows are not in it.",
+    "sql": "SELECT * FROM booking\nWHERE status = 'WL'\n  AND day >= '2026-12-01'",
+    "lit": [
+     "status = 'WL'"
+    ],
+    "show": [
+     {
+      "of": "size",
+      "lit": {
+       "only_waiting": "done"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}
