@@ -14,7 +14,7 @@ export type Kind = Op | (string & {})
 /** Goes in: an input of the circuit, another gate, or the constant "0" or "1". A gate's result has the gate's id; a block names each of its results in `out`. */
 export interface Gate { id: string; op: Kind; in: string[]; out?: string[] }
 /** `board`: where everything stands, when it is not worked out by place.ts. */
-export interface Circuit { ins: string[]; gates: Gate[]; outs: { name: string; from: string }[]; board?: Board; /** The names that a formula gave to its gates. */ names?: Record<string, string>; /** It has loops, so it remembers. What these nets hold at first; a flip-flop is told by its Q alone. */ loop?: Record<string, Bit> }
+export interface Circuit { ins: string[]; gates: Gate[]; outs: { name: string; from: string }[]; board?: Board; /** The names that a formula gave to its gates. */ names?: Record<string, string>; /** Which group of a Karnaugh map a gate stands for. */ marks?: Record<string, number>; /** It has loops, so it remembers. What these nets hold at first; a flip-flop is told by its Q alone. */ loop?: Record<string, Bit> }
 export type Form = 'plain' | 'nand' | 'nor'
 
 export const NAME: Record<Op, string> = { not: 'NOT', buf: 'Buffer', and: 'AND', or: 'OR', nand: 'NAND', nor: 'NOR', xor: 'XOR', xnor: 'XNOR' }

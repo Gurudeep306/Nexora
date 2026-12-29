@@ -31,6 +31,9 @@ no truth tables and no counts: they are worked out from the formula. The notes b
 | `delays` | Gate times other than 1, such as `{ "xor": 2 }` |
 | `regs`, `holds`, `word` | In a circuit, instead of `made`: a synchronous circuit from its equations, `"Q1 = X ^ Q1 ; Q0 = Q1' ; Z = Q1Q0"`; what the flip-flops hold at first; the name of the state when it is read as a number |
 | `next` | Instead of `regs`: the next state of every state, `"001 010 01X …"`. The reader changes the bits, and the smallest equations follow |
+| `cells`, `loops` | In a circuit, instead of `made`: a Karnaugh map as the value of every row (`"0110X…"`, 2 to 5 variables) and the groups at first (`"1-0-"`); without `loops` the smallest answer |
+| `forms` with `cells` | `sop`, `nand`, `pos`, `nor`: AND-OR, NAND-NAND, OR-AND, NOR-NOR. The last two group the 0s |
+| `primes: true` | On a map: all prime implicants are listed, forced ones marked, and the reader chooses among them |
 | `map` | `drawn`: the state diagram grows with every pulse. `whole`: it is there from the start |
 | `feed` | What the inputs bring at each pulse while the figure plays by itself: `{ "X": "1101" }` |
 | `plays` | The switches that move while the figure plays by itself. Without it: all rows in turn |
@@ -82,6 +85,20 @@ Three figures of their own stand beside them, with rules in `machine.ts` and `ed
 | `detector` | sends bits to a machine that finds a pattern, also one of their own; Mealy or Moore, overlapping or not | `patterns`, `tape` |
 | `twins` | splits the states of a machine into blocks, round by round, changes any cell, and asks for the shortest input that tells two states apart | `machines`, each with `rows` such as `"A D0 B1"` (Mealy) or `"A1 B E"` (Moore) |
 | `edge` | moves the two changes of D around the edge | only a title and a hint |
+
+## Groups that are gates
+
+A circuit with `cells` is built from the groups on a Karnaugh map (`kmap.ts`, `Kmap.tsx`): one gate for each group, in the colour of the group, and one that brings them together.
+
+- **Tapping.** The first tap begins a group. Every further tap makes it the smallest group that holds all tapped cells, as long as no wrong cell gets into it; else the text names
+  the cells in the way and a new group begins.
+- **The text** (`advice`) says one thing at a time: cells without a group, a group that can double, a spare group, a cheaper choice, or that it cannot get smaller. "Smallest" means
+  the fewest literals, then the fewest terms, as in the lessons.
+- **Flicker.** With `wave` the map marks every two neighbours that share no group (`gaps`). A dip on the line of F comes from the gate times alone.
+- The rules for prime implicants and smallest answers are those of the K-map lab (`gate/notes/labs/kmapLogic.ts`), checked against `minlib.py`.
+
+`"kind": "tabular"` (`tabular.ts`, `TabularFigure.tsx`) is the tabular method by hand: rows merged two by two, and the chart in which rows are paid for. `lists` holds functions as
+`cells`, up to four variables; `chart: true` begins with the chart.
 
 ## How it works
 

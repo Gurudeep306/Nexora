@@ -19,7 +19,9 @@ import { formula, gateName, reader, say, worth } from './say.ts'
 import { plan as planOf, spot, trail, up, type Box } from './scene.ts'
 import { arrows } from './seq.ts'
 import { arrowId, StateMap } from './StateMap.tsx'
-import { agree, circuitOf, firstPick, FORM, formsOf, formulaOf, nextOf, sizeOf, startOf, type ChipSpec, type Pick } from './spec.ts'
+import { Kmap } from './Kmap.tsx'
+import { advice, best, cubeCells, gaps, missed, sideOf, standing, wanted, type Way } from './kmap.ts'
+import { agree, cellsOf, circuitOf, firstPick, formName, formsOf, formulaOf, loopsOf, nextOf, sizeOf, startOf, type ChipSpec, type Pick } from './spec.ts'
 import '../figure.css'
 import './chip.css'
 
@@ -43,6 +45,8 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
   const [wrong, setWrong] = useState('')
   const [touched, setTouched] = useState(false)
   const [path, setPath] = useState('')
+  /** What the last tap on the map did. */
+  const [note, setNote] = useState('')
   /** How many gate times the last change took, on a board; null while it is on its way. */
   const [took, setTook] = useState<number | null>()
 
@@ -61,7 +65,10 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
   const found = useMemo(() => (spec.faults ? testsOf(circuit) : new Map<string, number[]>()), [spec, circuit])
   const fault = useMemo(() => (broke && spec.faults ? faults(circuit).find((f) => faultId(f) === broke) ?? null : null), [broke, spec, circuit])
   // A display shows the same as its table, and needs the room.
-  const listed = rows.length <= 16 && rows.length > 1 && !board?.face && circuit.outs.length < 8
+  const cells = cellsOf(spec, pick)
+  const loops = cells ? loopsOf(spec, pick) : []
+  const way = pick.form as Way
+  const listed = !cells && rows.length <= 16 && rows.length > 1 && !board?.face && circuit.outs.length < 8
   // A long chain runs faster, so that nobody waits half a minute for it.
   const { clock: pulse, beat = 9, state } = board ?? {}
   const unit = pulse ? (path ? 330 : 125) : board ? Math.min(UNIT, 5200 / size.depth) : UNIT
@@ -340,7 +347,7 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
     return () => window.clearInterval(id)
   }, [beats, touched, tick, spec, circuit, beat, unit, speed])
   useEffect(() => {
-    if (!auto || !circuit.ins.length || pulse) return
+    if (!auto || !circuit.ins.length || pulse || (cells && !spec.circuits[pick.which].loops)) return
     const names = spec.plays ? [...spec.plays] : circuit.ins
     let n = 0
     // As in a Gray code: one switch at a time, and every row comes.
@@ -353,10 +360,28 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
       flip(names[i])
     }, Math.max(REST, (size.depth + 2) * unit + (spec.wave ? 3 * UNIT : 0) + (board ? 1500 : 0)) / speed)
     return () => window.clearInterval(id)
-  }, [auto, circuit, board, spec, flip, speed, size, unit, pulse])
+  }, [auto, circuit, board, spec, flip, speed, size, unit, pulse, cells, pick.which])
+  // On a map one group after the other appears, each with a cell that needs it.
+  const shows = auto && !!cells && !spec.circuits[pick.which].loops
+  useEffect(() => {
+    if (!shows) return
+    const side = sideOf(way)
+    const all = best(cells, side).covers[0]
+    const names = [...'ABCDE'].slice(0, Math.log2(cells.length))
+    let n = 0
+    const id = window.setInterval(() => {
+      if (document.hidden) return
+      n = (n + 1) % (all.length + 3)
+      const some = all.slice(0, Math.max(0, n - 1))
+      const m = n < 2 ? wanted(cells, side)[0] : n === all.length + 2 ? wanted(cells, side === '1' ? '0' : '1')[0] : cubeCells(some.at(-1)!).find((c) => cells[c] === side)
+      setPick((p) => ({ ...p, loops: { ...p.loops, [side]: some } }))
+      if (m !== undefined) setAt(row(names, m))
+    }, REST / speed)
+    return () => window.clearInterval(id)
+  }, [shows, cells, way, speed])
 
   const press = (n: string) => { setTouched(true); flip(n) }
-  const choose = (p: Partial<Pick>) => { setTouched(true); setWrong(''); setPick((was) => ({ ...was, ...p })) }
+  const choose = (p: Partial<Pick>) => { setTouched(true); setWrong(''); setNote(''); setPick((was) => ({ ...was, ...p })) }
   const own = () => {
     setTouched(true)
     try {
@@ -435,7 +460,7 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
 
   const fullScreen = () => { if (document.fullscreenElement) void document.exitFullscreen(); else void root.current?.requestFullscreen?.() }
 
-  const said = fault && !path ? sayFault(circuit, at, fault) : say(plan, at, path, rested?.clock)
+  const said = cells && !path ? advice(cells, way, loops, note, !!spec.wave) : fault && !path ? sayFault(circuit, at, fault) : say(plan, at, path, rested?.clock)
   const here = spot(plan, path)
   const label = (p: string) => {
     const s = spot(plan, p)!
@@ -497,14 +522,14 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
         <div className="chip-top">
           {spec.circuits.length > 1 && (spec.circuits.length <= 7 ? (
             <div className="chip-seg" role="group" aria-label="Circuit">
-              {spec.circuits.map((c, i) => <button key={c.name} type="button" aria-pressed={pick.own === null && pick.which === i} onClick={() => choose({ which: i, own: null, next: undefined })}>{c.name}</button>)}
+              {spec.circuits.map((c, i) => <button key={c.name} type="button" aria-pressed={pick.own === null && pick.which === i} onClick={() => choose({ which: i, own: null, next: undefined, cells: undefined, loops: undefined })}>{c.name}</button>)}
             </div>
           ) : (
             <Dropdown aria-label="Circuit" value={pick.own === null ? String(pick.which) : ''} onChange={(e) => choose({ which: Number(e.target.value), own: null })} options={spec.circuits.map((c, i) => ({ value: String(i), label: c.name }))} />
           ))}
           {forms.length > 1 && (
             <div className="chip-seg" role="group" aria-label="Built from">
-              {forms.map((f) => <button key={f} type="button" aria-pressed={pick.form === f} onClick={() => choose({ form: f })}>{FORM[f]}</button>)}
+              {forms.map((f) => <button key={f} type="button" aria-pressed={pick.form === f} onClick={() => choose({ form: f })}>{formName(spec, f)}</button>)}
             </div>
           )}
           {spec.own && (
@@ -532,7 +557,7 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
             <button type="button" aria-label="Full screen" onClick={fullScreen}><Icon icon={Maximize} size={16} /></button>
           </span>
         </div>
-        <div className="chip-body" data-table={listed || undefined} data-map={states.length > 0 || undefined}>
+        <div className="chip-body" data-table={listed || undefined} data-map={states.length > 0 || !!cells || undefined}>
           <div>
             <div ref={stage} className="chip-stage" data-zoom-skip data-board={board ? '' : undefined} style={{ ['--tall' as string]: tall }}>
               <canvas ref={canvas} data-in={path ? '' : undefined} role="img" aria-label={`${said.title} ${said.text}`} onPointerDown={down} onPointerMove={move} onPointerUp={lift} onPointerCancel={lift} onPointerLeave={() => { if (live.current.hover) { live.current.hover = null; wake() } }} />
@@ -610,6 +635,13 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
               </table>
             </div>
           )}
+          {cells && (
+            <Kmap key={`${pick.which}${way}`} cells={cells} way={way} loops={loops} now={nowRow} primes={spec.primes} seams={!!spec.wave}
+              onGo={(m) => { setTouched(true); setAt(row(circuit.ins, m)) }}
+              onLoops={(l, note) => { choose({ loops: { ...pick.loops, [sideOf(way)]: l } }); setNote(note) }}
+              onCells={(c) => choose({ cells: c, loops: { 1: standing(c, '1', sideOf(way) === '1' ? loops : pick.loops?.[1] ?? []), 0: standing(c, '0', sideOf(way) === '0' ? loops : pick.loops?.[0] ?? []) } })}
+              onBest={() => { const b = best(cells, sideOf(way)).covers[0]; if (b.length > 8) { setTouched(true); setNote(`This function needs ${b.length} groups; the drawing has room for eight.`) } else choose({ loops: { ...pick.loops, [sideOf(way)]: b } }) }} />
+          )}
           {spec.map && states.length > 0 && (
             <div className="chip-side">
               {next && (
@@ -649,8 +681,9 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
         {keeps && rested?.restless && <span>It does not come to rest</span>}
         {passed && passed.seen.length > 2 && <span>It went {passed.seen.join(' → ')}, wrong for {+passed.time.toFixed(1)} gate {passed.time > 1 ? 'times' : 'time'} in between</span>}
         {board && !keeps && !racers && took !== undefined && <span>{took === null ? 'The change is on its way' : took ? `The last lamp changed after ${+took.toFixed(1)} of at most ${size.depth} gate times` : 'No lamp changed'}</span>}
-        {board && !next && spec.circuits[pick.which].regs === undefined ? null : spec.rows || pick.own !== null || spec.circuits.length > 0 ? <span className="chip-formula">{(spec.rows ? 'F = ' : '') + formulaOf(spec, pick).replace(/;\s*/g, ' ;  ')}</span> : null}
+        {board && !next && spec.circuits[pick.which].regs === undefined ? null : spec.rows || pick.own !== null || spec.circuits.length > 0 ? <span className="chip-formula">{(spec.rows || cells ? 'F = ' : '') + formulaOf(spec, pick).replace(/;\s*/g, ' ;  ')}</span> : null}
         <span>{size.gates} {size.gates === 1 ? 'gate' : 'gates'}, {size.transistors} transistors{keeps ? '' : `, at most ${size.depth} ${size.depth === 1 ? 'gate' : 'gates'} in a row`}</span>
+        {cells && spec.wave && !missed(cells, sideOf(way), loops).length && (() => { const n = gaps(cells, sideOf(way), loops).length; return <span data-good={!n || undefined}>{n ? `${n} ${n === 1 ? 'place' : 'places'} where the lamp may flicker` : 'No single switch can make the lamp flicker'}</span> })()}
         {spec.rows && <span>Σ({pick.ones.join(', ')}) = Π({rows.flatMap((_, r) => (pick.ones.includes(r) ? [] : [r])).join(', ')})</span>}
         {lines.length > 0 && <span data-good={(kept.length > 0 && caught === found.size - never) || undefined}>{kept.length} {kept.length === 1 ? 'test finds' : 'tests find'} {caught} of {found.size} faults{never ? `; ${never} can never be found` : ''}</span>}
         {spec.same && <span data-good={equal === rows.length || undefined}>{equal === rows.length ? `Equal in all ${rows.length} rows: the same function` : `Equal in ${equal} of ${rows.length} rows: not the same`}</span>}

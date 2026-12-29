@@ -395,6 +395,70 @@ test('ROM, PLA and PAL: every program gives the table that was asked for, and on
   assert.match(A.arrayProblems({ ...three, want: [[0], [1]] }).join(), /wrong in rows/);
 });
 
+test('groups on a map: the circuit gives what is on the map, and a second engine finds the same smallest answers and the same gaps', async () => {
+  const [M, N, K, T] = await Promise.all(['kmap.ts', 'net.ts', 'clock.ts', 'tabular.ts'].map(load));
+  const maps = many(120, (i) => many([4, 8, 16, 16, 32][i % 5], () => '0101X'[rnd(i % 2 ? 5 : 4)]).join('')).filter((c) => c.includes('0') && c.includes('1'));
+  const cases = maps.flatMap((cells) => ['1', '0'].map((want) => ({ kind: 'groups', cells, want, cover: M.best(cells, want).covers[0] })));
+  const theirs = python(cases);
+  cases.forEach(({ cells, want, cover }, i) => {
+    const [mine, at] = [theirs[i], `${cells}, groups of ${want}`];
+    const { primes, essential } = M.kinds(cells, want);
+    assert.deepEqual([[...primes].sort(), [...essential].sort()], [mine.primes, mine.forced], at);
+    const { covers } = M.best(cells, want);
+    assert.deepEqual([covers.length, covers[0].reduce((s, l) => s + M.literals(l), 0)], [Math.min(64, mine.count), mine.price], at);
+    assert.deepEqual(M.gaps(cells, want, cover), mine.gaps, at);
+    if (want === '1' && cells.length <= 16) assert.deepEqual(T.columns(cells).map((c) => c.map((x) => x.row)), mine.rounds, at);
+    if (cover.length > 8) return;
+    assert.match(M.advice(cells, want === '1' ? 'sop' : 'pos', cover).title, /cannot get smaller/, at);
+    for (const way of want === '1' ? ['sop', 'nand'] : ['pos', 'nor']) for (const loops of [cover, cover.slice(1), []]) {
+      const c = M.built(cells, way, loops);
+      const held = new Set(loops.flatMap(M.cubeCells));
+      N.table(c).forEach(([f], m) => assert.equal(f, held.has(m) === (want === '1') ? 1 : 0, `${at}, ${way}, row ${m}`));
+      if (way.startsWith('n')) assert.ok(c.gates.every((g) => g.op === way), at);
+      for (const id of Object.keys(c.marks)) assert.ok(c.gates.some((g) => g.id === id), at);
+    }
+  });
+  // Where every two neighbours share a group, no single switch makes the lamp flicker, whatever the gates need.
+  let dips = 0;
+  for (const { cells, want, cover } of cases.filter((c) => c.want === '1' && c.cells.length <= 16 && c.cover.length <= 6)) {
+    const closed = [...cover, ...M.gaps(cells, want, cover).map(([a, b]) => { const n = Math.log2(cells.length); return M.join(...[a, b].map((m) => m.toString(2).padStart(n, '0'))); })];
+    if (closed.length > 8) continue;
+    for (const loops of [cover, closed]) {
+      const c = M.built(cells, 'sop', loops);
+      const f = N.table(c).map((r) => r[0]);
+      const gaps = new Set(M.gaps(cells.replaceAll('X', '0'), want, loops).map(String));
+      for (let m = 0; m < f.length; m++) for (let b = 1; b < f.length; b *= 2) {
+        // A cell that was left open may be on as well, so only the real 1s are asked.
+        if (cells[m] !== '1' || cells[m ^ b] !== '1') continue;
+        const k = new K.Clock(c, N.row(c.ins, m), { and: 1 + rnd(3) / 2, not: 1 + rnd(4) / 2, or: 1 });
+        const to = N.row(c.ins, m ^ b);
+        for (const n of c.ins) k.set(n, to[n]);
+        k.finish();
+        const changes = c.gates.length ? k.history(k.top.nets.get(c.outs[0].from).net).length - 1 : 0;
+        if (changes) { dips++; assert.ok(gaps.has(String([m, m ^ b].sort((x, y) => x - y))), `${cells} ${loops} ${m} to ${m ^ b}`); }
+      }
+    }
+  }
+  assert.ok(dips > 5);
+  // Tapping only ever makes groups that may stand.
+  for (let i = 0; i < 200; i++) {
+    const cells = maps[i % maps.length];
+    let s = { loops: [], active: -1 };
+    for (let k = 0; k < 14; k++) { s = M.tapped(cells, '1', s.loops, s.active, rnd(cells.length)); for (const l of s.loops) assert.deepEqual(M.against(cells, '1', l), []); assert.equal(new Set(s.loops).size, s.loops.length); }
+  }
+  // Following the chart's advice, one always gets to the end, and without a ring for the lowest price.
+  for (const cells of maps.filter((c) => c.length <= 16)) {
+    const taken = [];
+    for (let k = 0; k < 20; k++) {
+      const { title } = T.chartSays(cells, taken);
+      const name = / is forced\.$/.test(title) && title.replace(' is forced.', '');
+      if (!name) break;
+      taken.push(T.chartRows(cells).find((r) => T.term(r) === name));
+    }
+    assert.ok(taken.every((r) => M.kinds(cells, '1').primes.includes(r)), cells);
+  }
+});
+
 test('what the lessons say about the figures is so', async () => {
   const [P, N, K] = await Promise.all(['spec.ts', 'net.ts', 'clock.ts'].map(load));
   const all = new Map(files());
@@ -527,4 +591,40 @@ test('what the lessons say about the figures is so', async () => {
   assert.deepEqual([hits('101', false, true, '10101'), hits('101', false, false, '10101'), hits('0110', false, true, '0110110')], [[2, 4], [2], [3, 6]]);
   const twins = JSON.parse(fs.readFileSync(path.join(dir, 'dl-06-merge.json'), 'utf8')).machines.map((m) => X.rounds(X.tableOf(m.rows)).map((p) => new Set(p).size));
   assert.deepEqual(twins, [[2, 3], [4, 5], [2, 3, 4], [2, 3, 4, 5]]);
+  // Chapter 3.
+  const [M, T] = await Promise.all(['kmap.ts', 'tabular.ts'].map(load));
+  const S = await load('spec.ts');
+  const file = (f) => JSON.parse(fs.readFileSync(path.join(dir, `dl-03-${f}.json`), 'utf8'));
+  const cost = (f, which, form) => { const x = file(f); const c = S.circuitOf(x, { ...S.firstPick(x), which, ...(form ? { form } : {}) }); return [N.count(c), N.transistors(c)]; };
+  const cellsOf = (f, i) => (file(f).circuits ?? file(f).lists)[i].cells;
+  assert.deepEqual([cost('groups', 0)[0], cost('groups', 2)[0], cost('primes', 2)[0]], [2, 8, 7]);
+  let tap = { loops: [], active: -1 };
+  for (const m of [0, 2, 4, 6]) tap = M.tapped(cellsOf('groups', 1), '1', tap.loops, tap.active, m);
+  assert.deepEqual(tap.loops, ['0--0']);
+  assert.match(M.advice(cellsOf('groups', 2), 'sop', file('groups').circuits[2].loops).text, /^Every 1 of BD /);
+  assert.deepEqual([['zeros', 0, 'sop'], ['zeros', 0, 'pos'], ['zeros', 1, 'sop'], ['zeros', 1, 'pos'], ['checker', 1]].map((x) => cost(...x)[0]), [2, 3, 5, 3, 13]);
+  assert.deepEqual(['sop', 'nand'].map((w) => cost('levels', 0, w)), [[3, 18], [3, 12]]);
+  assert.deepEqual([cost('levels', 2, 'pos'), cost('levels', 2, 'nor'), cost('levels', 1, 'nand')], [[3, 18], [3, 12], [2, 8]]);
+  const checker = cellsOf('checker', 1);
+  for (const [m, v] of [...checker].entries()) if (v === '0') assert.equal(many(4, (b) => checker[m ^ (1 << b)]).join(''), '1111');
+  const kinds = (f, i) => M.kinds(cellsOf(f, i), '1');
+  assert.deepEqual([kinds('primes', 1).essential.length, M.missed(cellsOf('primes', 1), '1', kinds('primes', 1).essential)], [3, [6, 7]]);
+  assert.deepEqual(kinds('primes', 2).redundant, ['-1-1']);
+  assert.deepEqual([kinds('ring', 0).essential, kinds('ring', 1).essential, M.best(cellsOf('ring', 0), '1').covers.length], [[], [], 2]);
+  for (let m = 1; m < 7; m++) assert.ok(M.kinds('01111110'.slice(0, m) + '0' + '01111110'.slice(m + 1), '1').essential.length);
+  assert.deepEqual([cost('open', 0)[0], N.count(M.built('1000010000000000', 'sop', ['0000', '0101']))], [3, 7]);
+  assert.deepEqual([kinds('open', 2).essential.length, M.best(cellsOf('open', 2), '1').covers[0].flatMap(M.cubeCells).filter((m) => m === 12 || m === 14)], [3, []]);
+  assert.deepEqual(T.columns(cellsOf('merge', 0)).map((c) => c.length), [6, 6, 1]);
+  assert.match(T.merge('010-', '-010').why, /different places/);
+  assert.match(T.chartSays(cellsOf('chart', 0), ['-00-', '--10']).title, /can go/);
+  assert.deepEqual(M.missed(cellsOf('chart', 0), '1', ['-00-', '--10']), [5, 7]);
+  assert.match(T.chartSays(cellsOf('chart', 2), []).title, /^No row is forced/);
+  assert.match(M.tapped(cellsOf('five', 2), '1', ['00010'], 0, 16).note, /m0 and m18/);
+  assert.deepEqual(M.best(cellsOf('five', 0), '1').covers[0].map((l) => l[0]).sort(), ['-', '-', '0']);
+  const two = file('flicker').circuits;
+  assert.deepEqual(two.map((c) => M.gaps(c.cells, '1', c.loops)), [[[3, 7]], [[1, 9], [5, 7]]]);
+  const dip = (from) => { const k = new K.Clock(M.built(two[0].cells, 'sop', two[0].loops), { A: from, B: 1, C: 1 }); k.set('A', 1 - from); k.finish(); return k.history(k.top.nets.get(k.top.circuit.outs[0].from).net).slice(1).map(([t]) => t); };
+  assert.deepEqual([dip(0).length, dip(1).length, +(dip(1)[1] - dip(1)[0]).toFixed(6)], [0, 2, 1]);
+  assert.deepEqual([cost('shared', 0), cost('shared', 1)], [[8, 40], [7, 36]]);
+  assert.deepEqual([0, 1].map((i) => N.table(get('dl-03-shared', i)))[0], N.table(get('dl-03-shared', 1)));
 });
