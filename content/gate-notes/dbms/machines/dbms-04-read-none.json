@@ -6,41 +6,30 @@
   "wide": true,
   "data": {
     "tables": {
-      "emp": {
-        "cols": "id* age",
-        "rows": [
-          [
-            "e1",
-            30
-          ],
-          [
-            "e2",
-            25
-          ],
-          [
-            "e3",
-            41
-          ],
-          [
-            "e4",
-            25
-          ]
+      "fare": {
+        "of": "fare",
+        "cols": "train_no amount",
+        "keep": [
+          "29101-CC",
+          "29102-CC",
+          "29205-3A",
+          "29417-3A"
         ]
       }
     },
-    "outer": "emp",
-    "inner": "emp",
-    "test": "i.age < o.age",
+    "outer": "fare",
+    "inner": "fare",
+    "test": "i.amount < o.amount",
     "keep": "none",
     "words": [
-      "younger",
-      "not younger"
+      "cheaper",
+      "not cheaper"
     ],
-    "called": "id",
+    "called": "train_no",
     "open": [
-      "One person younger, and you go",
-      "Each employee is held against all others. Whoever has somebody younger is taken away by the minus."
+      "One cheaper train, and you go",
+      "Each train is held against all others. Whichever has a cheaper one is taken away by the minus."
     ],
-    "end": "Nobody is younger than e2 and e4. A tie at the bottom leaves both."
+    "end": "Nothing is cheaper than 29101 and 29102. A tie at the bottom leaves both."
   }
 }

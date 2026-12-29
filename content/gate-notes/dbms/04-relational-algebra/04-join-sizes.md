@@ -17,7 +17,7 @@ sources:
 updated: "2026-12-26"
 ---
 
-A colleague joins a table of 200 rows with a table of 100 rows and asks you whether the screen will be enough. You cannot see a single row. Can you say anything at all? Yes: a lower and an upper bound, and with one more fact, the key, even the exact number.
+A colleague joins 200 bookings with 100 passengers and asks you whether the screen will be enough. You cannot see a single row. Can you say anything at all? Yes: a lower and an upper bound, and with one more fact, the key, even the exact number.
 
 :::why{#why}
 - **The problem:** You know how many rows go into a join, and want to know how many come out.
@@ -172,12 +172,12 @@ at most 1 partner each
 
 ## With a key or a foreign key
 
-**Picture it:** now $R$ is a list of students, each roll number once. $S$ is a pile of exam papers with a roll number on each. However long the list is, you can never match more pairs than there are **papers**.
+**Picture it:** now $R$ is the list of passengers, each number once. $S$ is a pile of bookings with a passenger number on each. However long the list is, you can never match more pairs than there are **bookings**.
 
 :::machine{#fig-size-key spec="dbms-04-size-key" depth="quick"}
 :::
 
-If the papers can only carry roll numbers from the list, not one stays over.
+If the bookings can only carry numbers from the list, not one stays over.
 
 :::machine{#fig-size-foreign spec="dbms-04-size-foreign" depth="quick"}
 :::
@@ -232,11 +232,11 @@ The minimum is 0. Only a foreign key without NULLs lifts it, and then to the siz
 :::
 
 ::::example{#ex-papers view="row" level="easy" title="Along a foreign key" adds="the size is exact, not only bounded" depth="quick"}
-$took(\underline{roll, course})$ has 4 rows and $stud(\underline{roll}, name)$ has 3. $took.roll$ refers to $stud$. How many rows has $took \bowtie stud$?
+Take 4 rows of $booking(\underline{pnr}, pid)$ and 4 of $passenger(\underline{pid}, name)$. $booking.pid$ refers to $passenger$. How many rows has $booking \bowtie passenger$?
 
 
-:::step{why="$roll$ is the key of $stud$."}
-at most one partner for each row of $took$
+:::step{why="$pid$ is the key of $passenger$."}
+at most one partner for each booking
 :::
 
 :::step{why="The foreign key promises that it is there."}
@@ -244,7 +244,7 @@ exactly one
 :::
 
 :::answer
-**4.** Ravi took nothing, and that does not matter: we count the rows of $took$.
+**4**, one for each **booking**. Zoya booked nothing and Asha twice, and neither changes the count.
 :::
 
 :::machine{#fig-size-x-fk spec="dbms-04-size-x-fk" depth="quick"}

@@ -1,18 +1,18 @@
 {
   "kind": "database",
   "view": "algebra/rows",
-  "title": "Not in CS",
+  "title": "Not from this number",
   "data": {
     "tables": {
-      "student": {
-        "of": "student",
-        "cols": "name dept_id"
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid phone"
       }
     },
     "ask": [
       {
-        "name": "dept_id ≠ 'CS'",
-        "expr": "σ[dept_id ≠ 'CS'](student)"
+        "name": "phone ≠ …",
+        "expr": "σ[phone ≠ '90000 11001'](passenger)"
       }
     ]
   }

@@ -863,7 +863,8 @@
       "pitfalls": [
         "Unrestricted (unsafe) calculus is more expressive (can give infinite answers); safety is what makes them equal."
       ],
-      "verification": "Korth/Silberschatz, Database System Concepts, ch. on relational calculus."
+      "verification": "Korth/Silberschatz, Database System Concepts, ch. on relational calculus.",
+      "shortcut": "Look for the word “safe”. It stands at both calculi, so all three are equal by Codd’s theorem: D.\n\n- **Works when:** “restricted to safe expressions” is written there.\n- **Fails when:** the word is missing. Then the calculi say more than algebra."
     },
     "it-2006-cs-16": {
       "approach": "Cyclomatic complexity = number of linearly independent paths; a basis-path test set of that size is sufficient (never more needed) for executing every statement at least once.",

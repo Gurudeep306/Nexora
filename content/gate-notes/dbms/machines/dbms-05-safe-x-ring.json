@@ -2,8 +2,6 @@
   "kind": "database",
   "view": "calculus/ring",
   "title": "Who can say what?",
-  "hint": "What stands outside the ring?",
-  "wide": true,
   "data": {
     "nodes": [
       {
@@ -16,15 +14,15 @@
       },
       {
         "id": "t",
-        "name": "safe tuple",
+        "name": "tuple",
         "at": [
-          1.4,
+          1.2,
           0
         ]
       },
       {
         "id": "d",
-        "name": "safe domain",
+        "name": "domain",
         "at": [
           0,
           1.3
@@ -32,9 +30,9 @@
       },
       {
         "id": "x",
-        "name": "reachable",
+        "name": "paths",
         "at": [
-          1.4,
+          1.2,
           1.3
         ]
       }
@@ -42,7 +40,7 @@
     "steps": [
       {
         "title": "Three languages",
-        "why": "Each was made for itself. Can one say something that another cannot?",
+        "why": "Calculus stands here for its safe queries only. Can one say something that another cannot?",
         "edges": [],
         "now": [
           "a",

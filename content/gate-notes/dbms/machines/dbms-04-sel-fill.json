@@ -4,33 +4,33 @@
   "title": "Your turn: fill the chain",
   "data": {
     "tables": {
-      "student": {
-        "of": "student",
-        "cols": "roll name year cgpa"
+      "booking": {
+        "of": "booking",
+        "cols": "pnr pid train_no status"
       }
     },
-    "ask": "The names of all students in year 3 with a cgpa over 8.",
-    "expr": "π[{0}](σ[{1} {2} cgpa > 8](student))",
+    "ask": "The numbers of all passengers with a confirmed seat on train 29101.",
+    "expr": "π[{0}](σ[{1} {2} status = 'CNF'](booking))",
     "clue": "Which column does the answer show? Which rows may stay?",
-    "yes": "Yes. Nisha and Divya.",
+    "yes": "Yes. Passengers 1, 2 and 5.",
     "gaps": [
       {
         "label": "kept columns",
         "options": [
-          "name",
-          "year",
-          "name, cgpa"
+          "pid",
+          "train_no",
+          "pid, status"
         ],
-        "right": "name"
+        "right": "pid"
       },
       {
         "label": "first test",
         "options": [
-          "year = 3",
-          "year > 3",
-          "name = 3"
+          "train_no = 29101",
+          "train_no > 29101",
+          "pid = 29101"
         ],
-        "right": "year = 3"
+        "right": "train_no = 29101"
       },
       {
         "label": "between the tests",

@@ -4,49 +4,42 @@
   "title": "No row in the other table",
   "data": {
     "tables": {
-      "stud": {
-        "cols": "roll*",
-        "rows": [
-          [
-            1
-          ],
-          [
-            2
-          ],
-          [
-            3
-          ],
-          [
-            4
-          ]
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid",
+        "keep": [
+          "1",
+          "2",
+          "3",
+          "8"
         ]
       },
-      "took": {
-        "cols": "roll* course*",
+      "went": {
+        "cols": "pid* train_no*",
         "rows": [
           [
             1,
-            "C1"
+            29101
           ],
           [
             1,
-            "C2"
+            29205
           ],
           [
             2,
-            "C1"
+            29101
           ],
           [
             3,
-            "C2"
+            29205
           ]
         ]
       }
     },
     "ask": [
       {
-        "name": "stud ▷ took",
-        "expr": "stud ▷ took"
+        "name": "passenger ▷ went",
+        "expr": "passenger ▷ went"
       }
     ]
   }

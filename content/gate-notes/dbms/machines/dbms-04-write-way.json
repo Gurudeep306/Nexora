@@ -6,82 +6,77 @@
   "wide": true,
   "data": {
     "tables": {
-      "student": "student",
-      "enrolled": "enrolled",
-      "course": "course",
-      "teacher": "teacher",
-      "department": "department"
+      "passenger": "passenger",
+      "booking": "booking",
+      "train": "train",
+      "payment": "payment",
+      "fare": "fare"
     },
     "at": {
-      "student": [
+      "passenger": [
         0,
         0
       ],
-      "enrolled": [
+      "booking": [
         0,
         1.7
       ],
-      "course": [
+      "train": [
         0,
         3.4
       ],
-      "teacher": [
+      "payment": [
+        1.5,
+        1.7
+      ],
+      "fare": [
         1.5,
         3.4
-      ],
-      "department": [
-        1.5,
-        0
       ]
     },
     "edges": [
       [
-        "student",
-        "enrolled",
-        "roll"
+        "passenger",
+        "booking",
+        "pid"
       ],
       [
-        "enrolled",
-        "course",
-        "course_id"
+        "booking",
+        "train",
+        "train_no"
       ],
       [
-        "course",
-        "teacher",
-        "teacher_id"
+        "booking",
+        "payment",
+        "pnr"
       ],
       [
-        "student",
-        "department",
-        "dept_id"
-      ],
-      [
-        "teacher",
-        "department",
-        "dept_id"
+        "train",
+        "fare",
+        "train_no"
       ]
     ],
     "ask": [
       {
-        "want": "student.name",
-        "where": "course",
-        "test": "title = Databases",
-        "name": "Who takes Databases?",
-        "expr": "π[name](student ⋈ π[roll](enrolled ⋈ σ[title = 'Databases'](course)))"
+        "want": "passenger.name",
+        "where": "train",
+        "test": "name = Konkan Superfast",
+        "name": "Who booked the Konkan?",
+        "expr": "π[name](passenger ⋈ π[pid](booking ⋈ σ[name = 'Konkan Superfast'](train)))"
       },
       {
-        "want": "teacher.name",
-        "where": "enrolled",
-        "test": "roll = 2",
-        "name": "Who teaches roll 2?",
-        "expr": "π[name](teacher ⋈ π[teacher_id](course ⋈ σ[roll = 2](enrolled)))"
+        "want": "train.name",
+        "where": "booking",
+        "test": "pid = 3",
+        "name": "Which trains has 3?",
+        "expr": "π[name](train ⋈ π[train_no](σ[pid = 3](booking)))"
       },
       {
-        "want": "student.name",
-        "where": "department",
-        "test": "building = Block A",
-        "name": "Who studies in Block A?",
-        "expr": "π[name](student ⋈ π[dept_id](σ[building = 'Block A'](department)))"
+        "want": "passenger.name",
+        "where": "payment",
+        "test": "method = Cash",
+        "name": "Who paid in cash?",
+        "expr": "π[name](passenger ⋈ π[pid](booking ⋈ σ[method = 'Cash'](payment)))"
       }
     ]
   }

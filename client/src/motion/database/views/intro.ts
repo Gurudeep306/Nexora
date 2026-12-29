@@ -1,7 +1,6 @@
 /* Chapter 1, what a database is for: failures of plain files, the three data models, the three levels, and the way of a query through a DBMS. Guide: docs/ui/database-figures.md. */
 import { view, type Views } from '../../compiler/view.ts'
 import type { MapLink, MapNode, MapPacket, TablePanel } from '../../network/picture.ts'
-import { COLLEGE, table } from '../college.ts'
 import { rail, RAILWAY } from '../railway.ts'
 import { fileViews } from '../intro/files.ts'
 import { db, type AnyPanel, type GraphPanel, type Relation, type Tone, type Value } from '../picture.ts'

@@ -1,5 +1,5 @@
 /* An expression at work: one operator after another, each with its inputs, its result and its place in the tree. */
-import { view } from '../../compiler/view.ts'
+import { view, type Goal, type Input } from '../../compiler/view.ts'
 import { db, type AnyPanel, type Relation, type Tone } from '../picture.ts'
 import { colName, common, condText, inOrder, parse, run, sameAnswer, show, type Expr, type Run } from '../rules/algebra.ts'
 import { count, isLeaf, leafName, list, load, marksOf, sheet, tree, type Tables } from './tables.ts'
@@ -72,6 +72,46 @@ export function play(title: string, tables: Tables, expr: string, o: { say?: Rec
   return n.done()
 }
 
+/** A small task: reached when the reader's expression has the same answer as `expr`. */
+interface Aim { ask: string; expr: string; why: string }
+const aims = <A extends Aim>(tables: Tables, goals: A[] = [], text: (input: Input) => string, solution: (g: A) => Input): Goal[] => {
+  const { db: base } = load(tables)
+  return goals.map((g) => {
+    const want = run(parse(g.expr), base).out
+    return {
+      ask: g.ask, why: g.why, solution: solution(g),
+      met: (input) => {
+        try {
+          return sameAnswer(run(parse(text(input)), base).out, want)
+        } catch {
+          return false
+        }
+      },
+    }
+  })
+}
+
+/** One part of the builder: "{}" in an option stands for what was built before it. The first part holds the tables; "" leaves a part out. */
+interface Part { key: string; label: string; options: [text: string, name: string][] }
+interface BuildData { tables: Tables; parts: Part[]; goals: (Aim & { with: Input })[] }
+/** The expression as far as it can be worked out, and what stopped it. */
+function built(d: BuildData, input: Input): { text: string; stop?: string } {
+  const { db: base } = load(d.tables)
+  let text = ''
+  for (const p of d.parts) {
+    const next = input[p.key]
+    if (!next) continue
+    const more = text ? next.replace('{}', text) : next
+    try {
+      run(parse(more), base)
+    } catch (e) {
+      return { text, stop: `The part “${p.options.find(([v]) => v === next)?.[1]}” cannot work here. ${(e as Error).message}` }
+    }
+    text = more
+  }
+  return { text }
+}
+
 interface RunData { tables: Tables; ask: { name: string; expr: string; say?: Record<string, [string, string]>; end?: string }[]; label?: string; tree?: boolean }
 export const runs = {
   /** An expression, or several to choose from, operator by operator. */
@@ -83,7 +123,8 @@ export const runs = {
     },
   }),
   /** The reader's own expression. */
-  lab: view<{ tables: Tables; tries: string[] }>({
+  lab: view<{ tables: Tables; tries: string[]; goals?: Aim[] }>({
+    goals: (d) => aims(d.tables, d.goals, (input) => input.expr, (g) => ({ expr: g.expr })),
     controls: (d) => [{ kind: 'text', key: 'expr', label: 'Expression', tries: d.tries, max: 160 }],
     make: (d, input) => {
       const e = parse(input.expr)
@@ -92,8 +133,22 @@ export const runs = {
       if (big) throw new Error(`${show(big.e)} has ${big.out.rows.length} rows. At most 24 fit here: select first.`)
       const wide = inOrder(r).find((x) => x.out.cols.length > 7)
       if (wide) throw new Error(`${show(wide.e)} has ${wide.out.cols.length} columns. At most 7 fit here: project first.`)
-      if (isLeaf(e)) throw new Error('This is only a table. Put an operator in front of it, for example π[name](student).')
+      if (isLeaf(e)) throw new Error('This is only a table. Put an operator in front of it, for example π[name](passenger).')
       return play(show(e), d.tables, input.expr)
+    },
+  }),
+  /** An expression put together part by part, from the inside out, with the table after each part. */
+  build: view<BuildData>({
+    controls: (d) => d.parts.map((p) => ({ kind: 'choice', key: p.key, label: p.label, options: p.options })),
+    goals: (d) => aims(d.tables, d.goals, (input) => { const b = built(d, input); return b.stop ? '' : b.text }, (g) => ({ ...Object.fromEntries(d.parts.map((p) => [p.key, ''])), ...g.with })),
+    make: (d, input) => {
+      const { text, stop } = built(d, input)
+      const e = parse(text)
+      if (!isLeaf(e)) return play(show(e), d.tables, text, { end: stop })
+      const n = db(text)
+      const { db: base, marks } = load(d.tables)
+      n.step(`The table ${text}`, stop ?? 'Add a part, and watch the table that comes out.', [{ id: 'rows', kind: 'relations', tables: [sheet('x', text, base[text], { marks: marks[text] })] }])
+      return n.done()
     },
   }),
   /** A task: fill the gaps of an expression. A wrong one is run, so that the reader sees what it finds instead. */

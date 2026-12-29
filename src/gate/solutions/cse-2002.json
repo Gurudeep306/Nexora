@@ -1147,7 +1147,8 @@
           "reason": "C is true."
         }
       ],
-      "verification": "Standard result (Codd 1972), stated in all database textbooks."
+      "verification": "Standard result (Codd 1972), stated in all database textbooks.",
+      "shortcut": "B says “relational calculus”, C says “safe relational calculus”. Only with “safe” is the power the same. C.\n\n- **Works when:** two options differ in this one word.\n- **Fails when:** the question asks about SQL. It says more than both."
     },
     "cse-2002-a-21": {
       "approach": "Concept tested: **the overflow condition** for 2's-complement addition. Overflow needs same-sign operands; equivalently the carry into the sign bit differs from the carry out of it.",

@@ -6,41 +6,30 @@
   "wide": true,
   "data": {
     "tables": {
-      "emp": {
-        "cols": "id* age",
-        "rows": [
-          [
-            "e1",
-            30
-          ],
-          [
-            "e2",
-            25
-          ],
-          [
-            "e3",
-            41
-          ],
-          [
-            "e4",
-            25
-          ]
+      "fare": {
+        "of": "fare",
+        "cols": "train_no amount",
+        "keep": [
+          "29101-CC",
+          "29102-CC",
+          "29205-3A",
+          "29417-3A"
         ]
       }
     },
-    "outer": "emp",
-    "inner": "emp",
-    "test": "i.age < o.age",
+    "outer": "fare",
+    "inner": "fare",
+    "test": "i.amount < o.amount",
     "keep": "some",
     "words": [
-      "younger",
-      "not younger"
+      "cheaper",
+      "not cheaper"
     ],
-    "called": "id",
+    "called": "train_no",
     "open": [
-      "Pairs with somebody younger",
-      "The join puts each employee beside everybody who is younger. π then keeps the employee, however many partners there are."
+      "Pairs with a cheaper train",
+      "The join puts each train beside every train that is cheaper. π then keeps the train, however many partners there are."
     ],
-    "end": "One partner is enough to be here. Only those with the smallest age have none."
+    "end": "One partner is enough to be here. Only the trains with the lowest price have none."
   }
 }

@@ -15,12 +15,24 @@ import re
 import sys
 
 import college
+import railway
 
 TOKEN = re.compile(r"\s*('[^']*'|\d+(?:\.\d+)?|(?:left|right|full)\s+join\b|[A-Za-z_][\w#]*(?:\.[A-Za-z_][\w#]*)?|->|<>|!=|<=|>=|\S)")
 SIGNS = {"select": "σ", "project": "π", "rename": "ρ", "group": "γ", "distinct": "δ", "join": "⋈", "times": "×", "divide": "÷", "union": "∪", "intersect": "∩", "minus": "−", "semijoin": "⋉",
          "antijoin": "▷", "and": "∧", "or": "∨", "not": "¬", "-": "−", "/": "÷", "<>": "≠", "!=": "≠", "<=": "≤", ">=": "≥", "->": "→", "left join": "⟕", "right join": "⟖", "full join": "⟗"}
 ALLOWED = set("σπργδ×⋈⟕⟖⟗⋉▷÷∪∩−=≠<≤>≥∧∨¬→()[],;*")
+
+
+def day_text(v):
+    """A day as the figures write it (client/src/motion/database/railway.ts): "2027-01-15" is "15 Jan"."""
+    m = re.fullmatch(r"\d{4}-(\d\d)-(\d\d)", v) if isinstance(v, str) else None
+    return f"{int(m[2])} {'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()[int(m[1]) - 1]}" if m else v
+
+
+# The train bookings and the college: no table name stands in both.
 COLLEGE = {t: (list(college.COLUMNS[t]), list(college.ROWS[t])) for t in college.COLUMNS}
+COLLEGE |= {t: ([c["name"] for c in d["cols"]], [tuple(day_text(v) for v in r) for r in d["rows"]]) for t, d in railway.DB.items()}
+KEYS = dict(college.KEYS) | {t: railway.key(t) for t in railway.DB}
 
 
 def given(tables):
@@ -340,8 +352,8 @@ def of_figure(tables_):
         g = {"of": g} if isinstance(g, str) else g
         cols, rows = COLLEGE[g["of"]]
         want = g["cols"].split() if g.get("cols") else cols
-        keys = college.KEYS[g["of"]]
-        ids = ["-".join(str(r[cols.index(k)]) for k in keys) for r in rows]
+        keys = KEYS[g["of"]]
+        ids = ["-".join(str(r[cols.index(k)]) for k in keys).replace(" ", "") for r in rows]
         out[name] = (want, [tuple(r[cols.index(c)] for c in want) for i, r in zip(ids, rows) if i in g.get("keep", ids)])
     return out
 

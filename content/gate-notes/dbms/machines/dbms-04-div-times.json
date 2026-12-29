@@ -6,7 +6,7 @@
   "data": {
     "tables": {
       "q": {
-        "cols": "roll",
+        "cols": "pid",
         "rows": [
           [
             1
@@ -17,18 +17,7 @@
         ]
       },
       "s": {
-        "cols": "course",
-        "rows": [
-          [
-            "C1"
-          ],
-          [
-            "C2"
-          ],
-          [
-            "C3"
-          ]
-        ]
+        "ask": "π[train_no](σ[from_code = 'NDLS'](train))"
       }
     },
     "tree": false,

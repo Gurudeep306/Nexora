@@ -4,42 +4,29 @@
   "title": "Nobody on the left is lost",
   "data": {
     "tables": {
-      "dept": {
-        "cols": "dept*",
-        "rows": [
-          [
-            "CS"
-          ],
-          [
-            "EE"
-          ],
-          [
-            "CH"
-          ]
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name",
+        "keep": [
+          "2",
+          "6",
+          "8"
         ]
       },
-      "stud": {
-        "cols": "name* dept",
-        "rows": [
-          [
-            "Asha",
-            "CS"
-          ],
-          [
-            "Ravi",
-            "CS"
-          ],
-          [
-            "Nisha",
-            "EE"
-          ]
+      "booking": {
+        "of": "booking",
+        "cols": "pnr pid",
+        "keep": [
+          "4104",
+          "4111",
+          "4113"
         ]
       }
     },
     "ask": [
       {
-        "name": "dept ⟕ stud",
-        "expr": "dept ⟕ stud"
+        "name": "passenger ⟕ booking",
+        "expr": "passenger ⟕ booking"
       }
     ]
   }

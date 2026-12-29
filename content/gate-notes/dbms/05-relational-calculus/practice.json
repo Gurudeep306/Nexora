@@ -1,0 +1,694 @@
+[
+  {
+    "id": "nx-dbms-05-01-q01",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$passenger(pid, name)$ and $booking(pid, train, status)$. Which query returns the names of the passengers with a cancelled booking (status C)?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\{\\, p.name \\mid p \\in passenger \\wedge \\exists b \\in booking\\,(b.status = C) \\,\\}$"
+      },
+      {
+        "l": "B",
+        "t": "$\\{\\, p.name \\mid p \\in passenger \\wedge \\exists b \\in booking\\,(b.pid = p.pid \\wedge b.status = C) \\,\\}$"
+      },
+      {
+        "l": "C",
+        "t": "$\\{\\, p.name \\mid p \\in booking \\wedge \\exists b \\in passenger\\,(b.pid = p.pid \\wedge p.status = C) \\,\\}$"
+      },
+      {
+        "l": "D",
+        "t": "$\\{\\, p.name \\mid p \\in passenger \\wedge \\neg\\exists b \\in booking\\,(b.pid = p.pid \\wedge b.status \\ne C) \\,\\}$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "B: the range is right, the tie is $b.pid = p.pid$, and the test is on the same row $b$.",
+      "A has no tie. One cancelled booking of anybody lets everybody in.",
+      "C asks a row of $booking$ for $name$. That column is not there.",
+      "D says: no booking that is not cancelled. It also lets in those without any booking."
+    ],
+    "concept": "Ranges first, then the tie, then the test.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Nothing connects $b$ with $p$."
+      },
+      {
+        "answer": "D",
+        "why": "“None that is not cancelled” also holds for somebody with no booking."
+      }
+    ],
+    "blocks": [
+      "rule-read",
+      "trick-ranges-first"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-05-01-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$r(A, B)$ and $s(A, B)$. Which statements are true for all contents?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\{t \\mid t \\in r \\wedge t \\in s\\} = r \\cap s$"
+      },
+      {
+        "l": "B",
+        "t": "$\\{t \\mid t \\in r \\wedge (t.A = 1 \\vee t.B = 2)\\} = \\sigma_{A=1}(r) \\cup \\sigma_{B=2}(r)$"
+      },
+      {
+        "l": "C",
+        "t": "$\\{t.A \\mid t \\in r \\wedge t \\in s\\} = \\pi_{A}(r) \\cap \\pi_{A}(s)$"
+      },
+      {
+        "l": "D",
+        "t": "$\\{t \\mid t \\in r \\wedge \\neg\\exists u \\in s\\,(u.A = t.A)\\} = r - s$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "A and B: tests on one row variable are set operations.",
+      "C: on the left the whole row must be in both tables. With $r = \\{(1, 2)\\}$ and $s = \\{(1, 3)\\}$ the left side is empty, the right side is $\\{1\\}$.",
+      "D: the left side is $r \\mathrel{▷}_{A} s$. With the same tables it is empty, and $r - s = \\{(1, 2)\\}$."
+    ],
+    "concept": "Compare whole rows with whole rows.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "Equal $A$ in two different rows is not the same row."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "The left side compares only $A$, the minus compares all columns."
+      }
+    ],
+    "blocks": [
+      "trick-and-or",
+      "ex-nobody"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-05-01-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Wanted are the ids of suppliers who supply a red part: $S(sid, sname)$, $P(pid, color)$, $C(sid, pid)$. Three of these say it. Which one does not?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\pi_{sid}(C \\bowtie \\sigma_{color = red}(P))$"
+      },
+      {
+        "l": "B",
+        "t": "$\\{\\, c.sid \\mid c \\in C \\wedge \\exists p \\in P\\,(p.pid = c.pid \\wedge p.color = red) \\,\\}$"
+      },
+      {
+        "l": "C",
+        "t": "$\\{\\, s.sid \\mid s \\in S \\wedge \\exists c \\in C\\,\\exists p \\in P\\,(c.sid = s.sid \\wedge p.color = red) \\,\\}$"
+      },
+      {
+        "l": "D",
+        "t": "`SELECT DISTINCT C.sid FROM C, P WHERE C.pid = P.pid AND P.color = 'red'`"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Shown is $sid$ in all four. The tables $C$ and $P$ must be tied by $pid$.",
+      "A does it with the common name, B and D with an equality.",
+      "C ties $c$ to $s$, but $p$ to nothing. Every supplier of any part comes in as soon as one red part exists."
+    ],
+    "concept": "Each variable needs its tie.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "$S$ is not needed, because $sid$ stands in $C$."
+      },
+      {
+        "answer": "B",
+        "why": "A free variable over $C$ is as good as one over $S$, since only the id is shown."
+      }
+    ],
+    "blocks": [
+      "trick-checklist",
+      "rule-parts"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-05-01-q04",
+    "type": "NAT",
+    "marks": 1,
+    "text": "$passenger(pid, name)$ is $\\{(1, Asha), (2, Ravi), (3, Asha)\\}$ and $booking(pid, train\\_no)$ is $\\{(1, 7), (1, 8), (3, 7), (2, 8)\\}$. By how many rows is the result of `SELECT name FROM passenger p, booking b WHERE p.pid = b.pid` larger than $\\{\\, p.name \\mid p \\in passenger \\wedge \\exists b \\in booking\\,(b.pid = p.pid) \\,\\}$?",
+    "answer": 2,
+    "solution": [
+      "SQL returns one row for each pair: 4 rows.",
+      "Calculus returns a set of names: Asha and Ravi, 2.",
+      "$4 - 2 = 2$"
+    ],
+    "concept": "A witness is found once, a join row comes each time.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "Passenger 1 has two bookings, and two passengers are called Asha. Both make copies."
+      },
+      {
+        "answer": 0,
+        "why": "Without DISTINCT, SQL keeps the copies."
+      }
+    ],
+    "blocks": [
+      "trick-distinct"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-05-01-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$emp(id, sal)$ is $\\{(1, 40), (2, 70), (3, 70), (4, 55), (5, 90)\\}$. How many tuples has the result?\n\n$$\\{\\, x.id \\mid x \\in emp \\wedge \\exists y \\in emp\\,(y.sal > x.sal) \\wedge \\exists z \\in emp\\,(z.sal < x.sal) \\,\\}$$",
+    "answer": 3,
+    "solution": [
+      "$y$ is a witness that somebody earns more. This removes only employee 5.",
+      "$z$ is a witness that somebody earns less. This removes only employee 1.",
+      "2, 3 and 4 are left."
+    ],
+    "concept": "Somebody above and somebody below: neither the highest nor the lowest.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "2 and 3 earn the same, but they are two ids."
+      },
+      {
+        "answer": 5,
+        "why": "Each row needs both witnesses."
+      }
+    ],
+    "blocks": [
+      "ex-self",
+      "rule-read"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-05-02-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which formula is equivalent to $\\neg\\forall t \\in r\\,(t.A > 5)$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\forall t \\in r\\,(t.A \\le 5)$"
+      },
+      {
+        "l": "B",
+        "t": "$\\exists t \\in r\\,(t.A \\le 5)$"
+      },
+      {
+        "l": "C",
+        "t": "$\\neg\\exists t \\in r\\,(t.A > 5)$"
+      },
+      {
+        "l": "D",
+        "t": "$\\exists t \\notin r\\,(t.A > 5)$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "$\\neg$ passes $\\forall$ and turns it into $\\exists$.",
+      "The test $t.A > 5$ becomes $t.A \\le 5$.",
+      "The range stays $t \\in r$."
+    ],
+    "concept": "“Not all” means that somebody fails.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "“All fail” is stronger than “not all pass”."
+      },
+      {
+        "answer": "C",
+        "why": "This says that nobody passes. It is the same as A."
+      }
+    ],
+    "blocks": [
+      "rule-turn",
+      "trick-two-nots"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-05-02-q02",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$book(id, author, price)$. What does the query return?\n\n$$\\{\\, a.author \\mid a \\in book \\wedge \\forall b\\,(\\neg book(b) \\vee b.author \\ne a.author \\vee b.price > 500) \\,\\}$$",
+    "options": [
+      {
+        "l": "A",
+        "t": "authors with a book over 500"
+      },
+      {
+        "l": "B",
+        "t": "authors with no book over 500"
+      },
+      {
+        "l": "C",
+        "t": "authors all of whose books cost more than 500"
+      },
+      {
+        "l": "D",
+        "t": "authors of the most expensive book"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Forbidden is a book of the same author that does not cost more than 500.",
+      "No such book: all books of this author cost more than 500.",
+      "$a$ is itself a book of the author, so there is at least one."
+    ],
+    "concept": "Negate the parts of the chain and forbid the result.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "One dear book is not enough. A cheap one beside it spoils it."
+      },
+      {
+        "answer": "B",
+        "why": "The last part of the chain is the “then”, not the forbidden case."
+      }
+    ],
+    "blocks": [
+      "trick-build-counter",
+      "trick-empty-passes"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-05-02-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$P(t, y)$ is any test, $T$ and $Y$ are tables. Which statements are always true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "If $T$ is empty, then $\\forall t \\in T\\,\\exists y \\in Y\\,(P)$ is true."
+      },
+      {
+        "l": "B",
+        "t": "If $Y$ is empty, then $\\exists y \\in Y\\,\\forall t \\in T\\,(P)$ is false."
+      },
+      {
+        "l": "C",
+        "t": "$\\exists y \\in Y\\,\\forall t \\in T\\,(P)$ implies $\\forall t \\in T\\,\\exists y \\in Y\\,(P)$."
+      },
+      {
+        "l": "D",
+        "t": "$\\forall t \\in T\\,\\exists y \\in Y\\,(P)$ implies $\\exists y \\in Y\\,\\forall t \\in T\\,(P)$."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "A: without a $t$ there is no counterexample.",
+      "B: without a $y$ there is no witness, whatever stands behind it.",
+      "C: the one $y$ that fits all $t$ is a witness for each of them.",
+      "D: each $t$ may have another $y$. False."
+    ],
+    "concept": "The order of different quantifiers matters.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "In D no single $y$ needs to fit all."
+      },
+      {
+        "answer": [
+          "C"
+        ],
+        "why": "The empty cases are true as well: $\\forall$ over nothing is true, $\\exists$ over nothing is false."
+      }
+    ],
+    "blocks": [
+      "rule-division",
+      "ex-swap",
+      "trick-empty-passes"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-05-02-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$sale(shop, month, amount)$. What does the query return?\n\n$$\\{\\, t \\mid \\exists s \\in sale\\,(t = s.shop) \\wedge |\\{x \\mid x \\in sale \\wedge x.shop = t \\wedge x.amount > 1000\\}| \\ge 3 \\,\\}$$",
+    "options": [
+      {
+        "l": "A",
+        "t": "shops with at least 3 sales over 1000 in some month"
+      },
+      {
+        "l": "B",
+        "t": "shops with at least 3 sales over 1000 in all months together"
+      },
+      {
+        "l": "C",
+        "t": "shops with a sale over 1000 in at least 3 different months"
+      },
+      {
+        "l": "D",
+        "t": "shops whose sales add up to more than 3000"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Inside the braces only the shop is fixed. The month is not mentioned.",
+      "So the sales of all months are in one set, and its rows are counted."
+    ],
+    "concept": "What is not fixed is thrown together.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Rows are counted, not months. Three sales in one month are enough."
+      },
+      {
+        "answer": "A",
+        "why": "For this, $x.month$ would have to be fixed."
+      }
+    ],
+    "blocks": [
+      "trick-what-is-fixed",
+      "rule-size"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-05-02-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$passenger(pid) = \\{1, 2, 3, 4, 5\\}$ and $trip(pid, paid)$ is $\\{(1, 900), (1, 300), (2, 700), (3, 800), (3, 650), (4, 200)\\}$. How many tuples has the result?\n\n$$\\{\\, p \\mid p \\in passenger \\wedge \\forall b \\in trip\\,(b.pid = p.pid \\Rightarrow b.paid > 600) \\,\\}$$",
+    "answer": 3,
+    "solution": [
+      "Counterexamples are $(1, 300)$ and $(4, 200)$. Passengers 1 and 4 go.",
+      "2 and 3 paid over 600 each time.",
+      "5 has no trip and therefore no counterexample."
+    ],
+    "concept": "Look for the counterexamples and count who is left.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "Passenger 5 has no trip and passes."
+      },
+      {
+        "answer": 4,
+        "why": "Passenger 1 has 900, but 300 is a counterexample."
+      }
+    ],
+    "blocks": [
+      "rule-turn",
+      "trick-empty-passes",
+      "trick-wedge"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-05-03-q01",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$A(k, m)$, $B(m, n)$ and\n\n$$E = \\{\\langle x, z\\rangle \\mid \\exists y\\,(\\langle y, x\\rangle \\in A \\wedge \\langle z, y\\rangle \\in B)\\}$$\n\nWhich expression is equivalent to $E$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\pi_{A.m, B.n}(A \\bowtie_{A.k = B.m} B)$"
+      },
+      {
+        "l": "B",
+        "t": "$\\pi_{A.k, B.m}(A \\bowtie_{A.m = B.n} B)$"
+      },
+      {
+        "l": "C",
+        "t": "$\\pi_{A.m, B.m}(A \\bowtie_{A.k = B.n} B)$"
+      },
+      {
+        "l": "D",
+        "t": "$\\pi_{A.m, B.m}(A \\bowtie_{A.m = B.m} B)$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "$y$ is the first place of $A$ and the second of $B$: $A.k = B.n$.",
+      "$x$ is the second place of $A$: $A.m$.",
+      "$z$ is the first place of $B$: $B.m$."
+    ],
+    "concept": "Read positions, not names.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "That is the natural join by the name $m$. The query never compares the two $m$."
+      },
+      {
+        "answer": "B",
+        "why": "Here the shared letter and the shown ones have changed places."
+      }
+    ],
+    "blocks": [
+      "trick-twice",
+      "rule-letters"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-05-03-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$r(A)$ and $s(A)$ hold numbers. Which queries are safe?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\{t \\mid t \\in r \\wedge \\forall u \\in s\\,(u.A \\ne t.A)\\}$"
+      },
+      {
+        "l": "B",
+        "t": "$\\{t \\mid \\forall u \\in s\\,(u.A \\ne t.A)\\}$"
+      },
+      {
+        "l": "C",
+        "t": "$\\{t \\mid \\exists u \\in r\\,(t.A = u.A) \\vee \\exists v \\in s\\,(t.A = v.A)\\}$"
+      },
+      {
+        "l": "D",
+        "t": "$\\{t \\mid \\exists u \\in r\\,(t.A < u.A)\\}$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A: $t$ comes from $r$. The $\\forall$ only takes away.",
+      "B: everything that is not in $s$. No end.",
+      "C: both sides of $\\vee$ tie $t.A$ with $=$.",
+      "D: every smaller number fits. No end."
+    ],
+    "concept": "$=$ and $\\in$ tie, everything else does not.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "In B, $u$ runs over $s$, but $t$ runs over the whole world."
+      },
+      {
+        "answer": [
+          "C"
+        ],
+        "why": "$\\forall$ in A is harmless, because $t \\in r$ stands in front of it."
+      }
+    ],
+    "blocks": [
+      "rule-tied",
+      "trick-point",
+      "ex-or-side"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-05-03-q03",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$R(a, b)$. Which domain calculus query is **not** safe?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\{\\langle x\\rangle \\mid \\exists y\\,(\\langle x, y\\rangle \\in R \\wedge y > 5)\\}$"
+      },
+      {
+        "l": "B",
+        "t": "$\\{\\langle x\\rangle \\mid \\exists y\\,(\\langle y, x\\rangle \\in R) \\wedge \\neg\\exists z\\,(\\langle x, z\\rangle \\in R)\\}$"
+      },
+      {
+        "l": "C",
+        "t": "$\\{\\langle x, y\\rangle \\mid \\langle x, 1\\rangle \\in R \\wedge \\langle 1, y\\rangle \\in R\\}$"
+      },
+      {
+        "l": "D",
+        "t": "$\\{\\langle x, y\\rangle \\mid \\exists z\\,(\\langle x, z\\rangle \\in R \\wedge \\neg(\\langle z, y\\rangle \\in R))\\}$"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "In D, $y$ stands only behind a $\\neg$. Every value that is not a partner of $z$ fits.",
+      "In A, B and C each shown letter stands in an atom without $\\neg$."
+    ],
+    "concept": "Each shown letter needs an atom without $\\neg$.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The $\\neg$ stands behind an atom that ties $x$ already."
+      },
+      {
+        "answer": "C",
+        "why": "It is a product, large but finite."
+      }
+    ],
+    "blocks": [
+      "trick-point",
+      "ex-three-atoms"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-05-03-q04",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Every relational algebra expression can be written in safe tuple calculus."
+      },
+      {
+        "l": "B",
+        "t": "Every tuple calculus query can be written in relational algebra."
+      },
+      {
+        "l": "C",
+        "t": "Safe domain calculus can say everything that safe tuple calculus can say."
+      },
+      {
+        "l": "D",
+        "t": "Safe tuple calculus can say “all places reachable from a”."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A and C are two arrows of the ring.",
+      "B: $\\{t \\mid \\neg(t \\in r)\\}$ has no expression. The word “safe” is missing.",
+      "D: a path of any length needs recursion."
+    ],
+    "concept": "The ring holds the safe queries, and recursion stands outside.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "Unsafe queries have no counterpart in algebra."
+      },
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "A formula has a fixed length, a path does not."
+      }
+    ],
+    "blocks": [
+      "rule-codd",
+      "trick-safe-word",
+      "ex-sql-more"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-05-03-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R(a, b)$ is $\\{(1, 2), (2, 2), (2, 3), (3, 1), (4, 2)\\}$. How many tuples has the result?\n\n$$\\{\\langle x, y\\rangle \\mid \\exists z\\,(\\langle x, z\\rangle \\in R \\wedge \\langle z, y\\rangle \\in R) \\wedge \\neg(\\langle x, y\\rangle \\in R)\\}$$",
+    "answer": 4,
+    "solution": [
+      "Paths of two arrows: from 1 through 2 to 2 and 3, from 2 to 2, 3 and, through 3, to 1, from 3 through 1 to 2, from 4 through 2 to 2 and 3.",
+      "These are $(1,2), (1,3), (2,2), (2,3), (2,1), (3,2), (4,2), (4,3)$.",
+      "$(1,2)$, $(2,2)$, $(2,3)$ and $(4,2)$ stand in $R$ and go. Left are $(1,3)$, $(2,1)$, $(3,2)$ and $(4,3)$."
+    ],
+    "concept": "Join by the shared letter, then take away.",
+    "common_wrong": [
+      {
+        "answer": 8,
+        "why": "The pairs that stand in $R$ must go."
+      },
+      {
+        "answer": 3,
+        "why": "$2 \\to 3 \\to 1$ is a path of two arrows as well."
+      }
+    ],
+    "blocks": [
+      "rule-letters",
+      "ex-same-letter"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-05-03-q06",
+    "type": "NAT",
+    "marks": 1,
+    "text": "$R(P, Q)$ is $\\{(1, 5), (2, 5), (3, 6), (4, 7)\\}$ and $S(X, Y)$ is $\\{(5, 1), (5, 2), (7, 3), (8, 4)\\}$. How many tuples has $\\{\\langle p, y\\rangle \\mid \\exists c\\,(\\langle p, c\\rangle \\in R \\wedge \\langle c, y\\rangle \\in S)\\}$?",
+    "answer": 5,
+    "solution": [
+      "$c$ is second in $R$ and first in $S$. Common values are 5 and 7.",
+      "For 5 there are 2 rows in $R$ and 2 in $S$: 4 pairs.",
+      "For 7 there is 1 row in each: 1 pair. $4 + 1 = 5$"
+    ],
+    "concept": "Multiply the partners for each shared value, then add.",
+    "common_wrong": [
+      {
+        "answer": 16,
+        "why": "That would be the product, without the shared letter."
+      },
+      {
+        "answer": 2,
+        "why": "The shared values are counted here, not the pairs."
+      }
+    ],
+    "blocks": [
+      "rule-letters",
+      "trick-twice"
+    ],
+    "source": "nexora"
+  }
+]

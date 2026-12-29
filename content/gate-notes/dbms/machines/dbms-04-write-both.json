@@ -1,46 +1,39 @@
 {
   "kind": "database",
   "view": "algebra/run",
-  "title": "Who has taken C1 and C2?",
+  "title": "Who has booked 29101 and 29205?",
   "hint": "Why is the first answer empty?",
   "wide": true,
   "data": {
     "tables": {
-      "stud": {
-        "cols": "roll*",
-        "rows": [
-          [
-            1
-          ],
-          [
-            2
-          ],
-          [
-            3
-          ],
-          [
-            4
-          ]
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid",
+        "keep": [
+          "1",
+          "2",
+          "3",
+          "8"
         ]
       },
-      "took": {
-        "cols": "roll* course*",
+      "went": {
+        "cols": "pid* train_no*",
         "rows": [
           [
             1,
-            "C1"
+            29101
           ],
           [
             1,
-            "C2"
+            29205
           ],
           [
             2,
-            "C1"
+            29101
           ],
           [
             3,
-            "C2"
+            29205
           ]
         ]
       }
@@ -50,12 +43,12 @@
     "ask": [
       {
         "name": "one σ",
-        "expr": "π[roll](σ[course = 'C1' ∧ course = 'C2'](took))",
-        "end": "No single row can be C1 and C2."
+        "expr": "π[pid](σ[train_no = 29101 ∧ train_no = 29205](went))",
+        "end": "No single row can hold two train numbers."
       },
       {
         "name": "two answers and ∩",
-        "expr": "π[roll](σ[course = 'C1'](took)) ∩ π[roll](σ[course = 'C2'](took))"
+        "expr": "π[pid](σ[train_no = 29101](went)) ∩ π[pid](σ[train_no = 29205](went))"
       }
     ]
   }

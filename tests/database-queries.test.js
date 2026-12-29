@@ -3,7 +3,9 @@
 // Python side, which works from the definitions (content/gate-notes/_checks/dbms/_lib_ra.py, _lib_rc.py), on random tables.
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const path = require('node:path');
+const { createRequire } = require('node:module');
 const { execFileSync } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
 const root = path.join(__dirname, '..');
@@ -132,4 +134,35 @@ test('calculus: what cannot be read or has no meaning is said in a sentence', as
   // Two variables of one name are two variables.
   assert.equal(C.showQuery(C.parse('{ t.A | t ∈ r ∧ ∃t ∈ r (t.B = 1) }')), '{ t.A | t ∈ r ∧ ∃t′ ∈ r (t′.B = 1) }');
   for (const [t, m] of [['', /Write a query/], ['{ t.A | t ∈ r', /“}” is missing/], ['{ t.C | t ∈ r }', /no column C/], ['{ t | t ∈ q }', /no table q/], ['{ t | t ∈ r ∧ s.A = 1 }', /s has no ∃ or ∀/], ['{ ⟨a⟩ | ⟨a⟩ ∈ r }', /2 columns/], ['{ ⟨a, c⟩ | ∃b (⟨a, b⟩ ∈ r) }', /Nothing is said about c/], ['{ t | t.A }', /comparison is missing/]]) assert.match(said(t), m, t);
+});
+
+test('one question, four languages: PostgreSQL gives the names that algebra and both calculi give', async () => {
+  const [A, C, T] = [await load('rules/algebra.ts'), await load('rules/calculus.ts'), await load('algebra/tables.ts')];
+  const client = createRequire(path.join(root, 'client/package.json'));
+  const { PGlite } = await import(pathToFileURL(client.resolve('@electric-sql/pglite')).href);
+  const d = JSON.parse(fs.readFileSync(path.join(root, 'content/gate-notes/dbms/machines/dbms-05-tup-four.json'), 'utf8')).data;
+  const last = d.steps.at(-1);
+  const pg = await PGlite.create();
+  await pg.exec(fs.readFileSync(path.join(root, 'client/src/sql/data/railway.sql'), 'utf8'));
+  const agree = async (tables, want) => {
+    const { db } = T.load(tables);
+    const rows = (await pg.query(last.sql)).rows.map((r) => Object.values(r));
+    assert.deepEqual(sorted(rows), sorted(want.map((x) => [x])));
+    assert.deepEqual(sorted(A.run(A.parse(last.algebra), db).out.rows.map((r) => r.cells)), sorted(rows));
+    for (const l of ['tuple', 'domain']) {
+      const q = C.parse(last[l]);
+      assert.deepEqual(sorted(C.answer(q, C.world(db, q)).rows), sorted(rows), l);
+    }
+  };
+  const whole = Object.fromEntries(Object.entries(d.tables).map(([n, g]) => [n, { of: g.of, cols: g.cols }]));
+  await agree(whole, ['Asha Verma', 'Ravi Kumar', 'Divya Rao']);
+  // The rows of the figure alone: tables of this session with the same names stand in front of the real ones.
+  const { db } = T.load(d.tables);
+  for (const [n, { cols, rows }] of Object.entries(db)) {
+    await pg.exec(`CREATE TEMP TABLE ${n} AS SELECT ${cols.map((c) => c.name).join(', ')} FROM public.${n} WHERE false`);
+    const places = cols.map((_, i) => `$${i + 1}`).join(', ');
+    for (const r of rows) await pg.query(`INSERT INTO ${n} VALUES (${places})`, r.cells);
+  }
+  await agree(d.tables, ['Asha Verma', 'Ravi Kumar']);
+  await pg.close();
 });
