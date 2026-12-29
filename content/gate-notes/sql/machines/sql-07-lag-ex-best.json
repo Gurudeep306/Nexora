@@ -1,0 +1,17 @@
+{
+  "kind": "sql",
+  "view": "windows/slide",
+  "title": "The best salary, beside every colleague",
+  "hint": "The first row is in every frame.",
+  "data": {
+    "db": "company",
+    "windows": [
+      "best"
+    ],
+    "key": "name",
+    "lit": [
+      "first_value(salary)"
+    ],
+    "sql": "SELECT name, dept_id, salary,\n  first_value(salary) OVER\n    (PARTITION BY dept_id\n     ORDER BY salary DESC) AS best\nFROM emp\nWHERE dept_id IN (10, 20)"
+  }
+}

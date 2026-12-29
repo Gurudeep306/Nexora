@@ -1,0 +1,18 @@
+{
+  "kind": "sql",
+  "view": "windows/slide",
+  "title": "A frame with the row in its middle",
+  "hint": "At the top and at the bottom one neighbour is missing.",
+  "data": {
+    "db": "railway",
+    "windows": [
+      "mid"
+    ],
+    "key": "day",
+    "arg": "earned",
+    "lit": [
+      "ROWS BETWEEN 1 PRECEDING\n     AND 1 FOLLOWING"
+    ],
+    "sql": "SELECT b.day, sum(p.amount) AS earned,\n  round(avg(sum(p.amount)) OVER\n    (ORDER BY b.day\n     ROWS BETWEEN 1 PRECEDING\n     AND 1 FOLLOWING)) AS mid\nFROM booking b\nJOIN payment p USING (pnr)\nGROUP BY b.day"
+  }
+}

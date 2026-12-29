@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "One of each class, or all the best",
+  "hint": "The class CC has two fares of 540.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "Exactly one",
+      "All the best"
+    ],
+    "asks": {
+      "a": "SELECT class, train_no\nFROM (SELECT *, row_number() OVER\n        (PARTITION BY class ORDER BY\n         amount DESC, train_no) AS n\n      FROM fare) r\nWHERE n = 1\nORDER BY class, train_no",
+      "b": "SELECT class, train_no\nFROM (SELECT *, rank() OVER\n        (PARTITION BY class ORDER BY\n         amount DESC) AS n\n      FROM fare) r\nWHERE n = 1\nORDER BY class, train_no"
+    },
+    "lit": [
+      [
+        "row_number()"
+      ],
+      [
+        "rank()"
+      ]
+    ],
+    "say": [
+      "Exactly one row for each class. In CC the train number decided.",
+      "Every row that is as dear as the dearest. CC has two.",
+      "“The dearest train” sounds like one. Ask what should happen at a tie before you choose."
+    ]
+  }
+}

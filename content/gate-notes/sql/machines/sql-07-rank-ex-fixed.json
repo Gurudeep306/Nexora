@@ -1,0 +1,17 @@
+{
+  "kind": "sql",
+  "view": "windows/slide",
+  "title": "A second key decides the tie",
+  "hint": "The train number has the last word, so every run gives the same answer.",
+  "data": {
+    "db": "railway",
+    "windows": [
+      "no"
+    ],
+    "key": "train",
+    "lit": [
+      "ORDER BY amount DESC, train_no"
+    ],
+    "sql": "SELECT train_no AS train, amount,\n  row_number() OVER\n    (ORDER BY amount DESC, train_no)\n    AS no\nFROM fare\nWHERE class IN ('CC', 'SL')"
+  }
+}

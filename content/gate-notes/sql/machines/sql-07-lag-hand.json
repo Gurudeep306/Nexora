@@ -1,0 +1,84 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "How much more than the day before?",
+  "hint": "Two numbers are needed, and they stand in two rows.",
+  "data": {
+    "db": "railway",
+    "keys": {
+      "a": [
+        "day"
+      ],
+      "b": [
+        "day"
+      ],
+      "p": [
+        "day"
+      ]
+    },
+    "asks": {
+      "a": "SELECT to_char(b.day, 'DD Mon') AS day, sum(p.amount) AS earned FROM booking b JOIN payment p USING (pnr) GROUP BY b.day ORDER BY b.day",
+      "p": "WITH d AS (SELECT day, sum(amount) AS earned FROM booking JOIN payment USING (pnr) GROUP BY day) SELECT to_char(d.day, 'DD Mon') AS day, d.earned, to_char(e.day, 'DD Mon') AS partner, e.earned AS its FROM d LEFT JOIN d e ON e.day = (SELECT max(x.day) FROM d x WHERE x.day < d.day) ORDER BY d.day",
+      "b": "WITH d AS (SELECT day, sum(amount) AS earned FROM booking JOIN payment USING (pnr) GROUP BY day) SELECT to_char(day, 'DD Mon') AS day, earned, lag(earned) OVER (ORDER BY day) AS was FROM d ORDER BY d.day"
+    },
+    "steps": [
+      {
+        "title": "What the railway earned on each day",
+        "text": "One row for each day of travel. The office asks: was it more or less than the day before?",
+        "show": [
+          {
+            "of": "a",
+            "as": "t",
+            "name": "income"
+          }
+        ]
+      },
+      {
+        "title": "The answer for 16 Jan needs two rows",
+        "text": "3210 − 1620 = 1590 more. But an expression in SELECT sees one row only. It cannot look one line up.",
+        "show": [
+          {
+            "of": "a",
+            "as": "t",
+            "name": "income",
+            "lit": {
+              "16 Jan.earned": "now",
+              "15 Jan.earned": "seen"
+            }
+          }
+        ],
+        "result": "1590 more"
+      },
+      {
+        "title": "The old way: join the table with itself",
+        "text": "Each day needs a partner: the largest day before it. So the sums are made twice, and an inner query looks for the partner of every row.",
+        "show": [
+          {
+            "of": "p",
+            "as": "t",
+            "name": "income, twice",
+            "lit": {
+              "its": "seen",
+              "partner": "seen"
+            }
+          }
+        ]
+      },
+      {
+        "title": "LAG reaches one row back",
+        "text": "The window sorts the days. LAG takes the value from the line above and writes it here. Now both numbers stand in one row.",
+        "show": [
+          {
+            "of": "b",
+            "as": "t",
+            "name": "income",
+            "lit": {
+              "was": "now"
+            }
+          }
+        ],
+        "result": "earned − was"
+      }
+    ]
+  }
+}

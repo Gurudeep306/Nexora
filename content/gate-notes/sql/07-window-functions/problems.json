@@ -274,5 +274,871 @@
     "sql": "INSERT INTO emp VALUES (21, 'Mani', NULL, 1, 75000, '2024-01-01');"
    }
   ]
+ },
+ {
+  "id": "nx-sql-07-02-s01",
+  "title": "The fare board",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "rank"
+  ],
+  "ask": "Print `train_no`, `class`, `amount` and `place` for every fare. The dearest fare has place 1. Equal fares share a place, and the place after them is **left out** (1, 2, 2, 4).",
+  "hints": [
+   "Equal fares share a place: this is not `row_number`.",
+   "A place is left out after a tie: `rank`, not `dense_rank`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT train_no, class, amount,\n  rank() OVER (ORDER BY amount DESC) AS place\nFROM fare;",
+    "name": "With rank"
+   },
+   {
+    "sql": "SELECT train_no, class, amount,\n  1 + (SELECT count(*) FROM fare g WHERE g.amount > f.amount) AS place\nFROM fare f;",
+    "name": "Counted",
+    "note": "The place is one more than the number of dearer fares. It reads the table again for each row."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT train_no, class, amount, dense_rank() OVER (ORDER BY amount DESC) AS place FROM fare",
+    "why": "`dense_rank` leaves no place out: 1, 2, 2, 3."
+   },
+   {
+    "sql": "SELECT train_no, class, amount, rank() OVER (ORDER BY amount) AS place FROM fare",
+    "why": "Now the cheapest fare is first. The dearest needs `DESC`."
+   },
+   {
+    "sql": "SELECT train_no, class, amount, row_number() OVER (ORDER BY amount DESC, train_no) AS place FROM fare",
+    "why": "`row_number` gives equal fares different places."
+   }
+  ],
+  "cases": [
+   {
+    "name": "all fares are equal",
+    "sql": "UPDATE fare SET amount = 500;"
+   },
+   {
+    "name": "a tie at the top",
+    "sql": "UPDATE fare SET amount = 2150 WHERE train_no = 29205;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-02-s02",
+  "title": "The second highest salary",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "dense_rank"
+  ],
+  "ask": "Print `name` and `salary` of everybody who earns the **second highest different salary** of the company. If all earn the same, nothing is printed.",
+  "hints": [
+   "“Second highest different value”: which function counts different values?",
+   "Number in an inner query, filter outside."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT name, salary\nFROM (SELECT name, salary,\n        dense_rank() OVER (ORDER BY salary DESC) AS level\n      FROM emp) r\nWHERE level = 2;",
+    "name": "With dense_rank"
+   },
+   {
+    "sql": "SELECT name, salary\nFROM emp\nWHERE salary = (SELECT max(salary) FROM emp\n                WHERE salary < (SELECT max(salary) FROM emp));",
+    "name": "With max twice",
+    "note": "Fine for the second. For the fifth it becomes a tower."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT name, salary FROM (SELECT name, salary, row_number() OVER (ORDER BY salary DESC, emp_id) AS n FROM emp) r WHERE n = 2",
+    "why": "If two people share the highest salary, line 2 holds the highest again. Count different values."
+   },
+   {
+    "sql": "SELECT name, salary FROM (SELECT name, salary, rank() OVER (ORDER BY salary DESC) AS n FROM emp) r WHERE n = 2",
+    "why": "If two people share the highest salary, `rank` goes 1, 1, 3, and nobody has 2."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two at the top",
+    "sql": "UPDATE emp SET salary = 250000 WHERE emp_id = 2;"
+   },
+   {
+    "name": "three share the second place",
+    "sql": "UPDATE emp SET salary = 170000 WHERE emp_id IN (2, 3);"
+   },
+   {
+    "name": "all equal",
+    "sql": "UPDATE emp SET salary = 100000;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-02-s03",
+  "title": "The next journey of everybody",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Latest row"
+  ],
+  "ask": "For each passenger print the **first** confirmed journey: `name`, `day` and `train_no`. Only bookings with status `CNF` count. If two are on the same day, take the smaller `pnr`. Passengers without a confirmed booking are left out.",
+  "hints": [
+   "One row for each passenger: `row_number` with `PARTITION BY pid`.",
+   "Filter `CNF` before the numbers are given, that is, inside.",
+   "The order needs two keys: `day, pnr`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT p.name, b.day, b.train_no\nFROM (SELECT pid, day, train_no,\n        row_number() OVER (PARTITION BY pid ORDER BY day, pnr) AS n\n      FROM booking\n      WHERE status = 'CNF') b\nJOIN passenger p ON p.pid = b.pid\nWHERE b.n = 1;",
+    "name": "With row_number"
+   },
+   {
+    "sql": "SELECT p.name, b.day, b.train_no\nFROM (SELECT DISTINCT ON (pid) pid, day, train_no\n      FROM booking\n      WHERE status = 'CNF'\n      ORDER BY pid, day, pnr) b\nJOIN passenger p ON p.pid = b.pid;",
+    "name": "With DISTINCT ON",
+    "note": "Short, but only PostgreSQL and DuckDB know it."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT p.name, b.day, b.train_no FROM (SELECT pid, day, train_no, status, row_number() OVER (PARTITION BY pid ORDER BY day, pnr) AS n FROM booking) b JOIN passenger p ON p.pid = b.pid WHERE b.n = 1 AND b.status = 'CNF'",
+    "why": "You filtered after numbering. Whoever has a cancelled booking first loses the confirmed one behind it."
+   },
+   {
+    "sql": "SELECT p.name, b.day, b.train_no FROM (SELECT pid, day, train_no, rank() OVER (PARTITION BY pid ORDER BY day) AS n FROM booking WHERE status = 'CNF') b JOIN passenger p ON p.pid = b.pid WHERE b.n = 1",
+    "why": "`rank` keeps both bookings when two are on the first day. One is wanted: `row_number` with a second key."
+   },
+   {
+    "sql": "SELECT p.name, b.day, b.train_no FROM (SELECT p.name AS who, b.day, b.train_no, p.pid, row_number() OVER (PARTITION BY p.name ORDER BY b.day, b.pnr) AS n FROM booking b JOIN passenger p ON p.pid = b.pid WHERE b.status = 'CNF') b JOIN passenger p ON p.pid = b.pid WHERE b.n = 1",
+    "why": "Two passengers are called Ravi Kumar. `PARTITION BY` the key, not the name."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a waiting booking before the confirmed one",
+    "sql": "UPDATE booking SET status = 'WL', seat_no = NULL WHERE pnr = 4101;"
+   },
+   {
+    "name": "both called Ravi Kumar travel",
+    "sql": "UPDATE booking SET status = 'CAN', seat_no = NULL WHERE pnr = 4101; UPDATE booking SET status = 'CNF', seat_no = 'C1-12' WHERE pnr = 4111;"
+   },
+   {
+    "name": "two on one day",
+    "sql": "UPDATE booking SET day = '2027-01-16', train_no = 29101, seat_no = 'C1-13' WHERE pnr = 4101;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-02-s04",
+  "title": "Two best salaries of each department",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "Top N per group"
+  ],
+  "ask": "For each department print the people with one of its **two highest different salaries**: `dept` (the name of the department), `name`, `salary`. People without a department are left out.",
+  "hints": [
+   "Which rows belong together? `PARTITION BY dept_id`.",
+   "“Two highest different salaries”: `dense_rank`, and keep 1 and 2."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT d.name AS dept, r.name, r.salary\nFROM (SELECT name, salary, dept_id,\n        dense_rank() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS level\n      FROM emp) r\nJOIN dept d ON d.dept_id = r.dept_id\nWHERE r.level <= 2;",
+    "name": "With dense_rank"
+   },
+   {
+    "sql": "SELECT d.name AS dept, e.name, e.salary\nFROM emp e\nJOIN dept d ON d.dept_id = e.dept_id\nWHERE (SELECT count(DISTINCT x.salary) FROM emp x\n       WHERE x.dept_id = e.dept_id AND x.salary > e.salary) < 2;",
+    "name": "Counted",
+    "note": "Fewer than two different salaries lie above. The way before windows."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT d.name AS dept, r.name, r.salary FROM (SELECT name, salary, dept_id, row_number() OVER (PARTITION BY dept_id ORDER BY salary DESC, emp_id) AS level FROM emp) r JOIN dept d ON d.dept_id = r.dept_id WHERE r.level <= 2",
+    "why": "`row_number` stops after two people, and drops others with the same salary."
+   },
+   {
+    "sql": "SELECT d.name AS dept, r.name, r.salary FROM (SELECT name, salary, dept_id, rank() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS level FROM emp) r JOIN dept d ON d.dept_id = r.dept_id WHERE r.level <= 2",
+    "why": "With three people at the top `rank` goes 1, 1, 1, 4, and the second highest salary is lost."
+   },
+   {
+    "sql": "SELECT d.name AS dept, r.name, r.salary FROM (SELECT name, salary, dept_id, dense_rank() OVER (ORDER BY salary DESC) AS level FROM emp) r JOIN dept d ON d.dept_id = r.dept_id WHERE r.level <= 2",
+    "why": "This ranks the whole company. Each department needs its own numbering."
+   }
+  ],
+  "cases": [
+   {
+    "name": "three share the second salary",
+    "sql": "UPDATE emp SET salary = 120000 WHERE emp_id = 2;"
+   },
+   {
+    "name": "three at the top of Engineering",
+    "sql": "UPDATE emp SET salary = 250000 WHERE name IN ('Bala', 'Dev');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-02-s05",
+  "title": "Remove the double entries",
+  "level": "hard",
+  "db": "empty",
+  "tags": [
+   "Duplicates"
+  ],
+  "setup": "CREATE TABLE ticket (id integer PRIMARY KEY, pid integer NOT NULL, day date NOT NULL);\nINSERT INTO ticket VALUES (1, 1, '2027-01-15'), (2, 2, '2027-01-15'), (3, 1, '2027-01-15'), (4, 1, '2027-01-16'), (5, 2, '2027-01-15'), (6, 2, '2027-01-15');",
+  "ask": "The clerk pressed the button twice. Print the `id`s of the rows that must be **deleted**: rows with the same `pid` and `day` are copies, and the one with the smallest `id` stays.",
+  "hints": [
+   "Which rows are copies of each other? They agree in `pid` and `day`: that is the partition.",
+   "Number them by `id`. Number 1 stays."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT id\nFROM (SELECT id,\n        row_number() OVER (PARTITION BY pid, day ORDER BY id) AS n\n      FROM ticket) t\nWHERE n > 1;",
+    "name": "With row_number"
+   },
+   {
+    "sql": "SELECT t.id\nFROM ticket t\nWHERE EXISTS (SELECT 1 FROM ticket u\n              WHERE u.pid = t.pid AND u.day = t.day AND u.id < t.id);",
+    "name": "With EXISTS",
+    "note": "A row goes if an older copy exists."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT id FROM (SELECT id, count(*) OVER (PARTITION BY pid, day) AS n FROM ticket) t WHERE n > 1",
+    "why": "This lists every row that has a copy, also the one that must stay."
+   },
+   {
+    "sql": "SELECT id FROM (SELECT id, row_number() OVER (PARTITION BY pid ORDER BY id) AS n FROM ticket) t WHERE n > 1",
+    "why": "The same passenger on another day is no copy. `day` belongs into the partition too."
+   },
+   {
+    "sql": "SELECT max(id) AS id FROM ticket GROUP BY pid, day HAVING count(*) > 1",
+    "why": "That finds only one row in each group. With three copies, two must go."
+   }
+  ],
+  "cases": [
+   {
+    "name": "four copies",
+    "sql": "INSERT INTO ticket VALUES (20, 7, '2027-01-15'), (21, 7, '2027-01-15'), (22, 7, '2027-01-15'), (23, 7, '2027-01-15');"
+   },
+   {
+    "name": "nothing twice",
+    "sql": "DELETE FROM ticket WHERE id IN (3, 5, 6);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-02-s06",
+  "title": "Four steps of pay",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "ntile"
+  ],
+  "ask": "Deal all employees into **four** buckets of nearly equal size, the best paid in bucket 1. At equal salary the smaller `emp_id` comes first. For each bucket print `bucket`, `people`, and the lowest and the highest salary in it as `low` and `high`.",
+  "hints": [
+   "`ntile(4)` with a full order: `salary DESC, emp_id`.",
+   "The buckets are ready after the inner query. Group by them outside."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT bucket, count(*) AS people, min(salary) AS low, max(salary) AS high\nFROM (SELECT salary,\n        ntile(4) OVER (ORDER BY salary DESC, emp_id) AS bucket\n      FROM emp) t\nGROUP BY bucket;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT bucket, count(*) AS people, min(salary) AS low, max(salary) AS high FROM (SELECT salary, ntile(4) OVER (ORDER BY salary, emp_id) AS bucket FROM emp) t GROUP BY bucket",
+    "why": "Bucket 1 must hold the best paid: `ORDER BY salary DESC`."
+   },
+   {
+    "sql": "SELECT bucket, count(*) AS people, max(salary) AS low, min(salary) AS high FROM (SELECT salary, ntile(4) OVER (ORDER BY salary DESC, emp_id) AS bucket FROM emp) t GROUP BY bucket",
+    "why": "`low` and `high` are exchanged."
+   }
+  ],
+  "cases": [
+   {
+    "name": "eleven people",
+    "sql": "INSERT INTO emp VALUES (11, 'Kala', 10, 1, 130000, '2024-01-01');"
+   },
+   {
+    "name": "three people",
+    "sql": "DELETE FROM works_on; UPDATE emp SET manager_id = NULL; DELETE FROM emp WHERE emp_id > 3;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-03-s01",
+  "title": "The journey before",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "lag"
+  ],
+  "ask": "For every booking print `pnr`, `pid`, `day` and `before`: the day of the same passenger’s **previous** booking, or `NULL` if there is none. Order the bookings of a passenger by `day`, then by `pnr`.",
+  "hints": [
+   "“Of the same passenger” names the part.",
+   "One row back: `lag(day)`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT pnr, pid, day,\n  lag(day) OVER (PARTITION BY pid ORDER BY day, pnr) AS before\nFROM booking;",
+    "name": "With lag"
+   },
+   {
+    "sql": "SELECT b.pnr, b.pid, b.day,\n  (SELECT x.day FROM booking x\n   WHERE x.pid = b.pid AND (x.day, x.pnr) < (b.day, b.pnr)\n   ORDER BY x.day DESC, x.pnr DESC LIMIT 1) AS before\nFROM booking b;",
+    "name": "With an inner query",
+    "note": "It looks for the row before again and again."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT pnr, pid, day, lag(day) OVER (ORDER BY pid, day, pnr) AS before FROM booking",
+    "why": "The first booking of a passenger now gets the last one of somebody else. `PARTITION BY pid`."
+   },
+   {
+    "sql": "SELECT pnr, pid, day, lead(day) OVER (PARTITION BY pid ORDER BY day, pnr) AS before FROM booking",
+    "why": "`lead` looks ahead. You need the row before."
+   },
+   {
+    "sql": "SELECT pnr, pid, day, min(day) OVER (PARTITION BY pid) AS before FROM booking",
+    "why": "That is the first day of the passenger, not the one before."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two bookings on one day",
+    "sql": "INSERT INTO booking VALUES (4120, 5, 29311, '2027-01-16', NULL, 'WL');"
+   },
+   {
+    "name": "one each",
+    "sql": "DELETE FROM payment; DELETE FROM booking WHERE pnr > 4101 AND pid IN (1, 2, 3, 5);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-03-s02",
+  "title": "The longest pause",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Days between"
+  ],
+  "ask": "How many days lie at most between two bookings of a passenger that follow each other? Print `name` and `pause` for every passenger with **at least two** bookings. Bookings with status `CAN` do not count.",
+  "hints": [
+   "First the pause before each booking: `day - lag(day)`.",
+   "Then the largest one for each passenger, one query further out.",
+   "Filter `CAN` inside, before `lag` looks."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT p.name, max(b.pause) AS pause\nFROM (SELECT pid, day - lag(day) OVER (PARTITION BY pid ORDER BY day) AS pause\n      FROM booking\n      WHERE status <> 'CAN') b\nJOIN passenger p ON p.pid = b.pid\nGROUP BY p.pid, p.name\nHAVING count(*) > 1;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT p.name, max(b.day) - min(b.day) AS pause FROM booking b JOIN passenger p ON p.pid = b.pid WHERE b.status <> 'CAN' GROUP BY p.pid, p.name HAVING count(*) > 1",
+    "why": "From the first to the last booking is the whole time. With three bookings there are two pauses."
+   },
+   {
+    "sql": "SELECT p.name, max(b.pause) AS pause FROM (SELECT pid, day - lag(day) OVER (PARTITION BY pid ORDER BY day) AS pause FROM booking) b JOIN passenger p ON p.pid = b.pid GROUP BY p.pid, p.name HAVING count(*) > 1",
+    "why": "Cancelled bookings are still in it."
+   },
+   {
+    "sql": "SELECT p.name, max(b.pause) AS pause FROM (SELECT pid, day - lag(day) OVER (PARTITION BY pid ORDER BY day) AS pause FROM booking WHERE status <> 'CAN') b JOIN passenger p ON p.pid = b.pid GROUP BY p.pid, p.name",
+    "why": "Passengers with one booking have no pause. They must be left out."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a cancelled one in the middle",
+    "sql": "UPDATE booking SET status = 'CAN', seat_no = NULL WHERE pnr = 4102;"
+   },
+   {
+    "name": "nobody twice",
+    "sql": "DELETE FROM payment; DELETE FROM booking WHERE pnr NOT IN (4101, 4104, 4107);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-03-s03",
+  "title": "Growth from day to day",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Growth"
+  ],
+  "ask": "For each day of travel print `day`, `earned` (the sum of the payments) and `pct`: the growth against the day before in the list, in percent, with **one** digit after the point. The first day has `NULL`.",
+  "hints": [
+   "First one row for each day, with `GROUP BY`.",
+   "Growth is (new − old) / old.",
+   "Begin with `100.0 *`, or whole numbers will eat the result."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH d AS (\n  SELECT b.day, sum(p.amount) AS earned\n  FROM booking b JOIN payment p ON p.pnr = b.pnr\n  GROUP BY b.day\n)\nSELECT day, earned,\n  round(100.0 * (earned - lag(earned) OVER w) / lag(earned) OVER w, 1) AS pct\nFROM d\nWINDOW w AS (ORDER BY day);",
+    "name": "In two steps"
+   },
+   {
+    "sql": "SELECT b.day, sum(p.amount) AS earned,\n  round(100.0 * sum(p.amount) / lag(sum(p.amount)) OVER (ORDER BY b.day) - 100, 1) AS pct\nFROM booking b JOIN payment p ON p.pnr = b.pnr\nGROUP BY b.day;",
+    "name": "In one step",
+    "note": "The window runs after `GROUP BY`, so it may use the sums. New / old − 1 is the same growth."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT b.day, sum(p.amount) AS earned, round((sum(p.amount) - lag(sum(p.amount)) OVER (ORDER BY b.day)) / lag(sum(p.amount)) OVER (ORDER BY b.day) * 100, 1) AS pct FROM booking b JOIN payment p ON p.pnr = b.pnr GROUP BY b.day",
+    "why": "Whole numbers: the division throws the rest away before you multiply."
+   },
+   {
+    "sql": "SELECT b.day, sum(p.amount) AS earned, round(100.0 * (sum(p.amount) - lag(sum(p.amount)) OVER (ORDER BY b.day)) / sum(p.amount), 1) AS pct FROM booking b JOIN payment p ON p.pnr = b.pnr GROUP BY b.day",
+    "why": "You divided by the new value. Growth is measured against the old one."
+   },
+   {
+    "sql": "SELECT b.day, sum(p.amount) AS earned, round(100.0 * sum(p.amount) / lag(sum(p.amount)) OVER (ORDER BY b.day), 1) AS pct FROM booking b JOIN payment p ON p.pnr = b.pnr GROUP BY b.day",
+    "why": "That is new / old. Without growth it would print 100, not 0."
+   }
+  ],
+  "cases": [
+   {
+    "name": "equal days",
+    "sql": "UPDATE payment SET amount = 600 WHERE pnr = 4112; UPDATE payment SET amount = 600 WHERE pnr = 4106;"
+   },
+   {
+    "name": "one day only",
+    "sql": "DELETE FROM payment WHERE pnr NOT IN (4101, 4104);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-03-s04",
+  "title": "Three in a row",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "Interview classic"
+  ],
+  "setup": "CREATE TABLE log (id integer PRIMARY KEY, num integer NOT NULL);\nINSERT INTO log VALUES (1, 1), (2, 1), (3, 1), (4, 3), (5, 2), (6, 3), (7, 2), (8, 2), (9, 3);",
+  "ask": "`log(id, num)` has the ids 1, 2, 3, … without holes. Print every number, as `num`, that stands in **at least three rows one after another**. Print each number once.",
+  "hints": [
+   "Bring the two rows before beside each row: `lag(num, 1)` and `lag(num, 2)`.",
+   "Compare outside, and use `DISTINCT`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT DISTINCT num\nFROM (SELECT num,\n        lag(num, 1) OVER (ORDER BY id) AS a,\n        lag(num, 2) OVER (ORDER BY id) AS b\n      FROM log) t\nWHERE num = a AND num = b;",
+    "name": "With lag"
+   },
+   {
+    "sql": "SELECT DISTINCT x.num\nFROM log x\nJOIN log y ON y.id = x.id + 1 AND y.num = x.num\nJOIN log z ON z.id = x.id + 2 AND z.num = x.num;",
+    "name": "With two joins",
+    "note": "This works only because the ids have no holes."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT num FROM log GROUP BY num HAVING count(*) >= 3",
+    "why": "You counted all rows with this number. They need not stand together."
+   },
+   {
+    "sql": "SELECT DISTINCT num FROM (SELECT num, lag(num) OVER (ORDER BY id) AS a FROM log) t WHERE num = a",
+    "why": "Two in a row are found too. You need three."
+   },
+   {
+    "sql": "SELECT num FROM (SELECT num, lag(num, 1) OVER (ORDER BY id) AS a, lag(num, 2) OVER (ORDER BY id) AS b FROM log) t WHERE num = a AND num = b",
+    "why": "With four in a row the number comes twice. Use `DISTINCT`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "five in a row",
+    "sql": "INSERT INTO log VALUES (10, 7), (11, 7), (12, 7), (13, 7), (14, 7);"
+   },
+   {
+    "name": "never three",
+    "sql": "DELETE FROM log WHERE id > 2;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-03-s05",
+  "title": "Warmer than yesterday",
+  "level": "hard",
+  "db": "empty",
+  "tags": [
+   "Interview classic",
+   "Missing days"
+  ],
+  "setup": "CREATE TABLE weather (id integer PRIMARY KEY, day date UNIQUE NOT NULL, temp integer NOT NULL);\nINSERT INTO weather VALUES (1, '2027-01-01', 10), (2, '2027-01-02', 25), (3, '2027-01-03', 20), (4, '2027-01-05', 30), (5, '2027-01-06', 32);",
+  "ask": "Print the `day` of every row of `weather` that is **warmer than yesterday**. Yesterday means the calendar day before. If nothing was measured yesterday, the day is not printed.",
+  "hints": [
+   "`lag` gives the row before. Is it from yesterday?",
+   "Bring back two things: `lag(temp)` and `lag(day)`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT day\nFROM (SELECT day, temp,\n        lag(day) OVER (ORDER BY day) AS d,\n        lag(temp) OVER (ORDER BY day) AS t\n      FROM weather) w\nWHERE temp > t AND d = day - 1;",
+    "name": "With lag"
+   },
+   {
+    "sql": "SELECT a.day\nFROM weather a\nJOIN weather b ON b.day = a.day - 1\nWHERE a.temp > b.temp;",
+    "name": "With a self join",
+    "note": "Here the join is just as short, and it says “yesterday” directly."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT day FROM (SELECT day, temp, lag(temp) OVER (ORDER BY day) AS t FROM weather) w WHERE temp > t",
+    "why": "The row before may be some days old. Check its date."
+   },
+   {
+    "sql": "SELECT day FROM (SELECT day, temp, lag(day) OVER (ORDER BY id) AS d, lag(temp) OVER (ORDER BY id) AS t FROM weather) w WHERE temp > t AND d = day - 1",
+    "why": "The ids do not follow the days. Order by `day`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "measured in mixed order",
+    "sql": "INSERT INTO weather VALUES (9, '2027-02-02', 30), (7, '2027-02-01', 25), (8, '2027-02-03', 31);"
+   },
+   {
+    "name": "the same warmth",
+    "sql": "UPDATE weather SET temp = 20;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-03-s06",
+  "title": "Best and lowest beside you",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "first_value"
+  ],
+  "ask": "For every employee with a department print `name`, `top` and `low`: the **names** of the best paid and of the lowest paid person of the department. At equal salary the smaller `emp_id` counts as better paid.",
+  "hints": [
+   "One order for both: `ORDER BY salary DESC, emp_id`.",
+   "`top` is the first row. For `low` the frame must reach to the end."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT name,\n  first_value(name) OVER w AS top,\n  last_value(name) OVER w AS low\nFROM emp\nWHERE dept_id IS NOT NULL\nWINDOW w AS (PARTITION BY dept_id ORDER BY salary DESC, emp_id\n             ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING);",
+    "name": "With the whole frame"
+   },
+   {
+    "sql": "SELECT name,\n  first_value(name) OVER (PARTITION BY dept_id ORDER BY salary DESC, emp_id) AS top,\n  first_value(name) OVER (PARTITION BY dept_id ORDER BY salary, emp_id DESC) AS low\nFROM emp\nWHERE dept_id IS NOT NULL;",
+    "name": "With the order turned",
+    "note": "Turn every key, the second one too."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT name, first_value(name) OVER (PARTITION BY dept_id ORDER BY salary DESC, emp_id) AS top, last_value(name) OVER (PARTITION BY dept_id ORDER BY salary DESC, emp_id) AS low FROM emp WHERE dept_id IS NOT NULL",
+    "why": "The default frame ends at the row itself, so everybody is the lowest."
+   },
+   {
+    "sql": "SELECT name, first_value(name) OVER (PARTITION BY dept_id ORDER BY salary DESC, emp_id) AS top, first_value(name) OVER (PARTITION BY dept_id ORDER BY salary, emp_id) AS low FROM emp WHERE dept_id IS NOT NULL",
+    "why": "You turned the salary, but not `emp_id`. At equal pay the wrong person is chosen."
+   },
+   {
+    "sql": "SELECT name, max(name) OVER (PARTITION BY dept_id) AS top, min(name) OVER (PARTITION BY dept_id) AS low FROM emp WHERE dept_id IS NOT NULL",
+    "why": "That is the last and first name in the alphabet, not the pay."
+   }
+  ],
+  "cases": [
+   {
+    "name": "all earn the same",
+    "sql": "UPDATE emp SET salary = 90000;"
+   },
+   {
+    "name": "a tie at the top",
+    "sql": "UPDATE emp SET salary = 250000 WHERE emp_id = 5;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-04-s01",
+  "title": "The balance after each payment",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "Running total"
+  ],
+  "ask": "For every payment print `pay_id`, `amount` and `total`: the sum of all payments up to this one, in the order of `pay_id`.",
+  "hints": [
+   "`sum(amount)` with an order inside `OVER`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT pay_id, amount,\n  sum(amount) OVER (ORDER BY pay_id) AS total\nFROM payment;",
+    "name": "With a window",
+    "note": "`pay_id` is unique, so no frame is needed."
+   },
+   {
+    "sql": "SELECT p.pay_id, p.amount,\n  (SELECT sum(x.amount) FROM payment x WHERE x.pay_id <= p.pay_id) AS total\nFROM payment p;",
+    "name": "With an inner query",
+    "note": "Correct, but it adds everything again for each row."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT pay_id, amount, sum(amount) OVER () AS total FROM payment",
+    "why": "Without `ORDER BY` every row gets the whole sum."
+   },
+   {
+    "sql": "SELECT pay_id, amount, sum(amount) OVER (ORDER BY amount, pay_id) AS total FROM payment",
+    "why": "The totals must grow in the order of `pay_id`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the ids are not in the order of writing",
+    "sql": "INSERT INTO payment VALUES (40, 4101, 100, 'UPI'), (30, 4101, 200, 'UPI');"
+   },
+   {
+    "name": "one payment",
+    "sql": "DELETE FROM payment WHERE pay_id > 1;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-04-s02",
+  "title": "Income up to each day",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Running total",
+   "Ties"
+  ],
+  "ask": "For each **day of travel** print `day`, `earned` (the sum of its payments) and `total` (the sum of all days up to this one). One row for each day.",
+  "hints": [
+   "`GROUP BY` first. The window may then use the sums.",
+   "`sum(sum(amount)) OVER (ORDER BY day)`"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT b.day, sum(p.amount) AS earned,\n  sum(sum(p.amount)) OVER (ORDER BY b.day) AS total\nFROM booking b JOIN payment p ON p.pnr = b.pnr\nGROUP BY b.day;",
+    "name": "In one step"
+   },
+   {
+    "sql": "WITH d AS (\n  SELECT b.day, sum(p.amount) AS earned\n  FROM booking b JOIN payment p ON p.pnr = b.pnr\n  GROUP BY b.day\n)\nSELECT day, earned, sum(earned) OVER (ORDER BY day) AS total\nFROM d;",
+    "name": "In two steps"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT b.day, p.amount AS earned, sum(p.amount) OVER (ORDER BY b.day) AS total FROM booking b JOIN payment p ON p.pnr = b.pnr",
+    "why": "One row for each payment comes out. One for each day was asked."
+   },
+   {
+    "sql": "SELECT b.day, sum(p.amount) AS earned, sum(sum(p.amount)) OVER () AS total FROM booking b JOIN payment p ON p.pnr = b.pnr GROUP BY b.day",
+    "why": "The whole sum stands in every row. Put `ORDER BY` into `OVER`."
+   },
+   {
+    "sql": "SELECT b.day, count(*) AS earned, sum(count(*)) OVER (ORDER BY b.day) AS total FROM booking b JOIN payment p ON p.pnr = b.pnr GROUP BY b.day",
+    "why": "You counted the payments. Their amounts were asked."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a day with a loss",
+    "sql": "INSERT INTO payment VALUES (50, 4112, -900, 'UPI');"
+   },
+   {
+    "name": "one day",
+    "sql": "DELETE FROM payment WHERE pnr NOT IN (4101, 4104);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-04-s03",
+  "title": "The average of three",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "Moving average"
+  ],
+  "setup": "CREATE TABLE visit (day date PRIMARY KEY, people integer NOT NULL);\nINSERT INTO visit VALUES ('2027-01-30', 40), ('2027-01-31', 64), ('2027-02-01', 35), ('2027-02-02', 70), ('2027-02-03', 42), ('2027-02-04', 75), ('2027-02-05', 50);",
+  "ask": "`visit(day, people)` has one row for each day, without holes. Print `day` and `mean`: the average of this day and the **two days before it**, rounded to **one** digit. Leave out the days that do not have two days before them.",
+  "hints": [
+   "Three rows: `2 PRECEDING` and the row itself.",
+   "How do you know that the frame is full? Count its rows, or the lines."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT day, mean\nFROM (SELECT day,\n        round(avg(people) OVER w, 1) AS mean,\n        count(*) OVER w AS n\n      FROM visit\n      WINDOW w AS (ORDER BY day ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)) t\nWHERE n = 3;",
+    "name": "Count the frame"
+   },
+   {
+    "sql": "SELECT a.day, round((a.people + b.people + c.people) / 3.0, 1) AS mean\nFROM visit a\nJOIN visit b ON b.day = a.day - 1\nJOIN visit c ON c.day = a.day - 2;",
+    "name": "With two joins",
+    "note": "Fine for three days. For thirty nobody wants to write it."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT day, round(avg(people) OVER (ORDER BY day ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 1) AS mean FROM visit",
+    "why": "The first two days are still there, with a smaller frame."
+   },
+   {
+    "sql": "SELECT day, mean FROM (SELECT day, round(avg(people) OVER (ORDER BY day ROWS BETWEEN 3 PRECEDING AND CURRENT ROW), 1) AS mean, row_number() OVER (ORDER BY day) AS n FROM visit) t WHERE n >= 3",
+    "why": "3 before and the day itself are four rows."
+   },
+   {
+    "sql": "SELECT day, mean FROM (SELECT day, round(avg(people) OVER (ORDER BY day ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING), 1) AS mean, count(*) OVER (ORDER BY day ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING) AS n FROM visit) t WHERE n = 3",
+    "why": "That frame has the day in its middle. The question looks only back."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a month change",
+    "sql": "INSERT INTO visit VALUES ('2027-02-06', 11), ('2027-02-07', 12), ('2027-02-08', 98);"
+   },
+   {
+    "name": "two days only",
+    "sql": "DELETE FROM visit WHERE day > '2027-01-31';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-04-s04",
+  "title": "The last one into the lift",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "Interview classic",
+   "Running total"
+  ],
+  "setup": "CREATE TABLE queue (id integer PRIMARY KEY, name text NOT NULL, kg integer NOT NULL, turn integer UNIQUE NOT NULL);\nINSERT INTO queue VALUES (1, 'Asha', 60, 4), (2, 'Ravi', 95, 2), (3, 'Meera', 58, 6), (4, 'Imran', 110, 1), (5, 'Divya', 105, 3), (6, 'John', 80, 5);",
+  "ask": "People enter a lift one after another, in the order of `turn`. It carries at most **400** kg. Print the `name` of the **last person who can still enter**. The first one always fits. Whoever is too heavy stops the queue.",
+  "hints": [
+   "Weigh everybody who is already in: a running total.",
+   "Keep the totals up to 400. Who has the largest turn?"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT name\nFROM (SELECT name, turn, sum(kg) OVER (ORDER BY turn) AS load\n      FROM queue) q\nWHERE load <= 400\nORDER BY turn DESC\nLIMIT 1;",
+    "name": "With a running total"
+   },
+   {
+    "sql": "SELECT q.name\nFROM queue q\nJOIN queue x ON x.turn <= q.turn\nGROUP BY q.name, q.turn\nHAVING sum(x.kg) <= 400\nORDER BY q.turn DESC\nLIMIT 1;",
+    "name": "With a self join"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT name FROM (SELECT name, turn, sum(kg) OVER (ORDER BY id) AS load FROM queue) q WHERE load <= 400 ORDER BY turn DESC LIMIT 1",
+    "why": "They enter in the order of `turn`, not of `id`."
+   },
+   {
+    "sql": "SELECT name FROM (SELECT name, turn, sum(kg) OVER (ORDER BY turn) AS load FROM queue) q WHERE load < 400 ORDER BY turn DESC LIMIT 1",
+    "why": "Exactly 400 is still allowed: `<=`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "exactly 400",
+    "sql": "UPDATE queue SET kg = 100 WHERE turn <= 4; UPDATE queue SET kg = 90 WHERE turn > 4;"
+   },
+   {
+    "name": "all fit",
+    "sql": "UPDATE queue SET kg = 50;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-04-s05",
+  "title": "When did the order money pass 1000?",
+  "level": "hard",
+  "db": "shop",
+  "tags": [
+   "Running total",
+   "First that…"
+  ],
+  "ask": "For each customer who has spent **1000 or more** in delivered orders, print `name` and `ordered`: the day of the order with which their total **first** reached 1000. The price of an order is the sum of `qty * price`.",
+  "hints": [
+   "First the price of each delivered order.",
+   "Then a running total for each customer.",
+   "The first day with total ≥ 1000 is a minimum."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH o AS (\n  SELECT o.order_id, o.customer_id, o.ordered, sum(i.qty * p.price) AS price\n  FROM orders o\n  JOIN item i ON i.order_id = o.order_id\n  JOIN product p ON p.product_id = i.product_id\n  WHERE o.status = 'delivered'\n  GROUP BY o.order_id\n), r AS (\n  SELECT customer_id, ordered,\n    sum(price) OVER (PARTITION BY customer_id ORDER BY ordered, order_id) AS total\n  FROM o\n)\nSELECT c.name, min(r.ordered) AS ordered\nFROM r JOIN customer c ON c.customer_id = r.customer_id\nWHERE r.total >= 1000\nGROUP BY c.customer_id, c.name;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "WITH o AS (SELECT o.order_id, o.customer_id, o.ordered, sum(i.qty * p.price) AS price FROM orders o JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id GROUP BY o.order_id), r AS (SELECT customer_id, ordered, sum(price) OVER (PARTITION BY customer_id ORDER BY ordered, order_id) AS total FROM o) SELECT c.name, min(r.ordered) AS ordered FROM r JOIN customer c ON c.customer_id = r.customer_id WHERE r.total >= 1000 GROUP BY c.customer_id, c.name",
+    "why": "Orders that are returned or pending are counted too."
+   },
+   {
+    "sql": "WITH o AS (SELECT o.order_id, o.customer_id, o.ordered, sum(i.qty * p.price) AS price FROM orders o JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id WHERE o.status = 'delivered' GROUP BY o.order_id) SELECT c.name, min(o.ordered) AS ordered FROM o JOIN customer c ON c.customer_id = o.customer_id WHERE o.price >= 1000 GROUP BY c.customer_id, c.name",
+    "why": "That looks for one single order of 1000. The total of all orders so far counts."
+   },
+   {
+    "sql": "WITH o AS (SELECT o.order_id, o.customer_id, o.ordered, sum(i.qty * p.price) AS price FROM orders o JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id WHERE o.status = 'delivered' GROUP BY o.order_id), r AS (SELECT customer_id, ordered, sum(price) OVER (PARTITION BY customer_id ORDER BY ordered, order_id) AS total FROM o) SELECT c.name, max(r.ordered) AS ordered FROM r JOIN customer c ON c.customer_id = r.customer_id WHERE r.total >= 1000 GROUP BY c.customer_id, c.name",
+    "why": "`max` gives the last order, not the first that passed 1000."
+   }
+  ],
+  "cases": [
+   {
+    "name": "all delivered",
+    "sql": "UPDATE orders SET status = 'delivered';"
+   },
+   {
+    "name": "nobody reaches it",
+    "sql": "UPDATE product SET price = 10;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-04-s06",
+  "title": "The last three days, holes included",
+  "level": "hard",
+  "db": "empty",
+  "tags": [
+   "RANGE",
+   "Missing days"
+  ],
+  "setup": "CREATE TABLE sale (id integer PRIMARY KEY, day date NOT NULL, amount integer NOT NULL);\nINSERT INTO sale VALUES (1, '2027-01-15', 10), (2, '2027-01-15', 20), (3, '2027-01-16', 30), (4, '2027-01-18', 40), (5, '2027-01-19', 50), (6, '2027-01-19', 5), (7, '2027-01-25', 60);",
+  "ask": "`sale(id, day, amount)` may have several rows for a day, and none for others. For every day **that has a sale** print `day` and `three`: the sum of all sales of this day and of the **two calendar days before it**. One row for each day.",
+  "hints": [
+   "Two problems: several rows a day, and missing days.",
+   "First one row for each day.",
+   "Then a frame that measures days, not rows: `RANGE BETWEEN '2 days' PRECEDING …`"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT day,\n  sum(sum(amount)) OVER (ORDER BY day\n    RANGE BETWEEN '2 days' PRECEDING AND CURRENT ROW) AS three\nFROM sale\nGROUP BY day;",
+    "name": "With RANGE"
+   },
+   {
+    "sql": "SELECT d.day, sum(s.amount) AS three\nFROM (SELECT DISTINCT day FROM sale) d\nJOIN sale s ON s.day BETWEEN d.day - 2 AND d.day\nGROUP BY d.day;",
+    "name": "With a join",
+    "note": "This works in every database, also where `RANGE` does not know days."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT day, sum(sum(amount)) OVER (ORDER BY day ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) AS three FROM sale GROUP BY day",
+    "why": "Two rows back may be a week back. Days can be missing."
+   },
+   {
+    "sql": "SELECT day, sum(amount) OVER (ORDER BY day RANGE BETWEEN '2 days' PRECEDING AND CURRENT ROW) AS three FROM sale",
+    "why": "The sums are right, but a day with several sales is printed several times."
+   },
+   {
+    "sql": "SELECT day, sum(sum(amount)) OVER (ORDER BY day RANGE BETWEEN '3 days' PRECEDING AND CURRENT ROW) AS three FROM sale GROUP BY day",
+    "why": "Three days back and today are four days."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a long pause",
+    "sql": "INSERT INTO sale VALUES (20, '2027-03-01', 70), (21, '2027-03-04', 5), (22, '2027-03-04', 6), (23, '2027-03-05', 1);"
+   },
+   {
+    "name": "one day",
+    "sql": "DELETE FROM sale WHERE day > '2027-01-15';"
+   }
+  ]
  }
 ]

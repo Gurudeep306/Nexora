@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "The dearest fare of each class",
+  "hint": "Numbers first, then the filter in the query around it.",
+  "data": {
+    "db": "railway",
+    "sql": "WITH r AS (\n  SELECT class, train_no, amount,\n    rank() OVER\n      (PARTITION BY class\n       ORDER BY amount DESC) AS place\n  FROM fare\n)\nSELECT class, train_no, amount\nFROM r\nWHERE place = 1"
+  }
+}

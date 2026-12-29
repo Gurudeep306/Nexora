@@ -1,0 +1,20 @@
+{
+  "kind": "sql",
+  "view": "windows/rounds",
+  "title": "Counting to four",
+  "hint": "Left: what this round reads. Right: everything so far.",
+  "data": {
+    "db": "empty",
+    "sql": "WITH RECURSIVE n AS (\n  SELECT 1 AS i\n  UNION ALL\n  SELECT i + 1\n  FROM n\n  WHERE i < 4\n)\nSELECT i FROM n",
+    "parts": [
+      "SELECT 1 AS i",
+      "SELECT i + 1\n  FROM n\n  WHERE i < 4",
+      "SELECT i FROM n"
+    ],
+    "answer": true,
+    "say": {
+      "2": "n stands for the working table only: the row 2, not the rows 1 and 2.",
+      "stop": "The working table holds 4. WHERE 4 < 4 is not true, so nothing comes out, and nothing is left to read."
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "The zero that disappears",
+  "hint": "Only confirmed bookings should count.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "Filter in WHERE",
+      "Filter in ON"
+    ],
+    "asks": {
+      "a": "SELECT c.day, count(b.pnr) AS sure\nFROM (VALUES (date '2027-01-18'),\n  ('2027-01-19'), ('2027-01-20')) c(day)\nLEFT JOIN booking b ON b.day = c.day\nWHERE b.status = 'CNF'\nGROUP BY c.day ORDER BY c.day",
+      "b": "SELECT c.day, count(b.pnr) AS sure\nFROM (VALUES (date '2027-01-18'),\n  ('2027-01-19'), ('2027-01-20')) c(day)\nLEFT JOIN booking b ON b.day = c.day\n  AND b.status = 'CNF'\nGROUP BY c.day ORDER BY c.day"
+    },
+    "lit": [
+      [
+        "WHERE b.status = 'CNF'"
+      ],
+      [
+        "AND b.status = 'CNF'"
+      ]
+    ],
+    "say": [
+      "The 19th has NULL as status. NULL = CNF is not true, so WHERE throws the day away.",
+      "ON only chooses partners. A day without a partner still stays.",
+      "Everything about the right table belongs into ON, or the calendar was for nothing."
+    ]
+  }
+}

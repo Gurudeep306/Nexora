@@ -8,6 +8,7 @@
     "windows": [
       "company"
     ],
+    "arg": "paid",
     "lit": [
       "sum(sum(salary)) OVER ()"
     ],
