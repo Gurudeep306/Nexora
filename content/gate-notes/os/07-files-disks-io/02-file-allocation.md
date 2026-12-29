@@ -350,9 +350,6 @@ In **indexed allocation** all block numbers of a file are in one **index block**
 The largest file is
 $$\text{max size} = (\text{number of index blocks}) \times \frac{B}{A} \times B,$$
 with block size $B$ and address size $A$. So it depends on all three: the block size, the **number** of index blocks **and** the address size (GATE 2002).
-$$\text{max size} = (\text{number of index blocks}) \times \frac{B}{A} \times B,$$
-where $B$ is the block size and $A$ the address size: it depends on the block size, the **number** of
-index blocks, **and** the address size — all three (GATE 2002).
 :::
 
 :::viz{#indexed-viz spec="os-file-allocation-indexed" mode="animate" depth="standard"}
@@ -433,9 +430,6 @@ A Unix **inode** holds
 If $P = B/A$ addresses fit into one block, the inode reaches
 $$\text{max blocks} = D + S\cdot P + D_2\cdot P^2 + T\cdot P^3$$
 blocks. $D$ is the number of direct pointers, and $S, D_2, T$ are the numbers of single, double and triple indirect ones, usually 0 or 1.
-$$\text{max blocks} = D + S\cdot P + D_2\cdot P^2 + T\cdot P^3$$
-blocks, where $D$ is the number of direct pointers and $S, D_2, T \in \{0,1\}$ say which indirect
-pointers exist.
 :::
 
 :::viz{#inode-viz spec="os-file-allocation-inode" mode="animate" depth="standard"}
@@ -443,6 +437,16 @@ pointers exist.
 
 :::viz{#maxsize-viz spec="os-file-allocation-maxsize" mode="animate" depth="standard"}
 :::
+
+**Try it: the way to any block.** Write its number, and change the size of a block or of a block number.
+
+:::machine{#fig-inode spec="os-07-inode" depth="quick"}
+:::
+
+- **Block 5:** a direct pointer, 1 trip. **Block 100:** 2 trips. **Block 2000:** 3 trips. **Block 1,000,000:** 4 trips.
+- **The largest file here** has 16.06 GB, and nearly all of it hangs on the triple indirect pointer.
+- **8 bytes for a number instead of 4:** only 128 numbers fit into a block of 1 KB, and the largest file shrinks to 2.02 GB.
+- **The numbers in the lists** are what is left after dividing. It is the same as with the digits of a number, only with 256 instead of 10.
 
 :::theorem{#maxsize-formula name="Maximum file size of an inode" depth="standard"}
 With block size $B$, address size $A$, $P = B/A$ addresses per block, and $D$ direct pointers plus
@@ -589,6 +593,16 @@ None of the three is best for everything. Ask what is done with the file. Is it 
 
 :::viz{#insert-viz spec="os-file-allocation-insert" mode="animate" depth="standard"}
 :::
+
+**Try it: count the trips yourself.** The same file of six blocks, kept in four ways. Tap a block to read it, or put a new one in between.
+
+:::machine{#fig-alloc spec="os-07-alloc" depth="quick"}
+:::
+
+- **Read block 3:** 1 trip in a row, 4 trips when linked, 1 with a FAT in memory, 2 with an index block.
+- **A new block after the first 3:** 7 trips in a row, 5 when linked, 2 with a FAT, 3 with an index block.
+- **Why 7?** Three blocks have to move, with one read and one write each. Then comes the new one.
+- **In a row, the block behind the end must be free.** If another file lies there, the whole file has to move.
 
 :::table{#compare-table title="The allocation schemes compared" depth="standard"}
 | Property | Contiguous | Linked (FAT) | Indexed | Inode (Unix) |

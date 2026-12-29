@@ -1,0 +1,29 @@
+{
+  "kind": "system",
+  "view": "files/raid",
+  "title": "Let a drive die",
+  "wide": true,
+  "hint": "Tap the name of a drive to let it die, or a byte to write it. Then try another RAID level.",
+  "data": {
+    "bytes": [
+      "D3",
+      "66",
+      "0A",
+      "B5",
+      "3C",
+      "96",
+      "6C",
+      "0F",
+      "33",
+      "41",
+      "E2",
+      "58",
+      "7D",
+      "90",
+      "1B",
+      "C4"
+    ],
+    "go": "1n",
+    "level": "5"
+  }
+}
