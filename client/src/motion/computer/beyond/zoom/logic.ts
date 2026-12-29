@@ -6,8 +6,6 @@
 export const BITS = 64
 /** The bit the zoom goes into, counted from 0. Its place is worth 16. */
 export const DOOR_BIT = 4
-export const PLACE = 2 ** DOOR_BIT
-export const MOST = 9999
 
 export type Bit = 0 | 1
 export interface Sum { x: number; y: number }
@@ -39,16 +37,6 @@ export function columns({ x, y }: Sum): Column[] {
     carry = w.g9
     return col
   })
-}
-
-/** Changes one input of the zoomed column, and keeps the two numbers true to it. */
-export function flip(s: Sum, what: 'a' | 'b' | 'c'): Sum {
-  const col = columns(s)[DOOR_BIT]
-  if (what === 'a') return { ...s, x: s.x + (col.a ? -PLACE : PLACE) }
-  if (what === 'b') return { ...s, y: s.y + (col.b ? -PLACE : PLACE) }
-  // A carry comes from the bits below: 15 + 1 makes one, 0 + 0 makes none.
-  const low = (n: number, v: number) => n - (n % PLACE) + v
-  return col.carry ? { x: low(s.x, 0), y: low(s.y, 0) } : { x: low(s.x, PLACE - 1), y: low(s.y, 1) }
 }
 
 /** Which of the four transistors of a NAND let current through, and what comes out. */

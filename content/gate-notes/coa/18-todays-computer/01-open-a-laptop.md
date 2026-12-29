@@ -14,8 +14,8 @@ needs_review: false
 sources:
   - "Nexora's own text, models and pictures; every number is worked out and checked by _checks/coa/ch18_open_a_laptop.py."
   - "Transistors and area of the chip: Apple M1, as in docs/gate/coa/BEYOND.md (`m1`). Sizes below the core are worked out from its average density."
-  - "The models are in scripts/coa/parts/, the player in client/src/motion/computer/beyond/zoom/."
-updated: "2026-12-28"
+  - "The models are in scripts/coa/parts/, the live scene in client/src/motion/computer/live/."
+updated: "2026-12-29"
 ---
 
 You type `25 + 17` and the screen says `42`. Somewhere below the keys, something added.
@@ -45,20 +45,20 @@ Scope: **extra, not asked in GATE**. It uses the adder and the NAND gate of the 
 
 **Picture it:** you fly over a country at night. First you see its shape, then a city, a street, a house, a window, and a hand on a light switch.
 
-Travel in yourself. Open the laptop, tap a part to read what it does, and press **Go inside**:
+Travel in yourself. Write a small program, press **Run**, and go inside while it works. Tap a part to read what it does:
 
-:::lab{lab="laptop-zoom"}
+:::lab{lab="inside-the-computer"}
 :::
 
 Try this:
 
-1. At the **adder**, type two other numbers. The columns that light up are the ones that give a 1.
-2. At **one bit**, change an input. Follow the light from gate to gate until the sum turns.
-3. At the **transistor**, change the gate. That is the hand on the light switch.
+1. Run the program and stay at the **core**. Each instruction is fetched, decoded and calculated there, one step after the other.
+2. Go down to the **adder** and change the two numbers in the program. The columns that light up are the ones that give a 1.
+3. At the **transistor**, step through the program. The gate gets a 1 or a 0, and the switch closes or opens. That is the hand on the light switch.
 
 **Rule:** a computer is the same trick, stacked. Switches make gates, gates make an adder, an adder and its helpers make a core, and cores with memory make a computer.
 
-The four lowest stops are one true calculation: your numbers, their bits, the gates of one bit, the switches of one gate.
+The four lowest stops are one true calculation: the numbers of your program, their bits, the gates of one bit, the switches of one gate. The core is simplified: a real one works on many instructions at once, and here you see one at a time.
 
 :::intuition{#build-up}
 Nobody at any stop needs to know the whole. The transistor does not know that it adds. The adder does not know about the keyboard.

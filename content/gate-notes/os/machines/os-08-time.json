@@ -1,0 +1,62 @@
+{
+  "kind": "system",
+  "view": "whole/time",
+  "title": "Where do 53 milliseconds go?",
+  "wide": true,
+  "hint": "Tap a change to see what it is worth. The program of the app stays the same.",
+  "data": {
+    "app": [
+      "work(2);",
+      "use(1);",
+      "lock(sound);",
+      "work(3);",
+      "unlock(sound);",
+      "read(photo);",
+      "print(hello);"
+    ],
+    "music": [
+      "work(2);",
+      "lock(sound);",
+      "work(6);",
+      "unlock(sound);"
+    ],
+    "frames": 4,
+    "turn": 3,
+    "disk": 8,
+    "changes": [
+      {
+        "id": "ssd",
+        "name": "SSD",
+        "say": "a trip to the disk takes 1 ms instead of 8",
+        "disk": 1,
+        "why": "The three trips now take 3 ms together instead of 24. App comes back sooner, so it even gets the lock before Music does. It stands in line a little longer, 14 ms instead of 10, because Music wants the processor too."
+      },
+      {
+        "id": "frames",
+        "name": "More memory",
+        "say": "6 frames instead of 4",
+        "frames": 6,
+        "why": "App reads its code, its data and its photo for the first time. Those three trips are needed however much memory there is. Only Home gains: its page is still in memory when it comes back, after App has ended."
+      },
+      {
+        "id": "short",
+        "name": "Short lock",
+        "say": "Music holds its lock for 2 ms instead of 7",
+        "music": [
+          "work(7);",
+          "lock(sound);",
+          "work(1);",
+          "unlock(sound);"
+        ],
+        "why": "App never waits for the lock now, which saves 6 ms. But it stands in line for 13 ms instead of 10, so only 3 ms are left of the gain."
+      },
+      {
+        "id": "turn",
+        "name": "Longer turns",
+        "say": "6 ms instead of 3",
+        "turn": 6,
+        "why": "Each time App comes back from the disk, Music may keep the processor for up to 6 ms. App stands in line for 21 ms instead of 10, and Home starts it 3 ms later. Long turns are bad for a program that often waits."
+      }
+    ]
+  }
+}

@@ -1,0 +1,251 @@
+[
+  {
+    "id": "nx-os-08-01-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A running process touches a page that lies on the disk. Other processes are ready. Which state does it go to next?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Ready"
+      },
+      {
+        "l": "B",
+        "t": "Blocked"
+      },
+      {
+        "l": "C",
+        "t": "Terminated"
+      },
+      {
+        "l": "D",
+        "t": "It stays running until the page is there"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The page needs a trip to the disk, and until then the processor is of no use to the process.",
+      "So it sleeps, and another process runs. When the page is there it becomes ready."
+    ],
+    "concept": "A page fault is a wait for a device.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Ready comes later, when the page has arrived."
+      }
+    ],
+    "blocks": [
+      "fig-whole",
+      "trap-woken"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-08-01-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Round robin with turns of 4 ms. P works 2 ms, reads from the disk for 10 ms and works 2 ms more. Q only calculates, without end. P begins at 0, and switching costs nothing. At which ms does P end?",
+    "answer": 16,
+    "solution": [
+      "P works until 2 and sleeps until 12.",
+      "Q has turns from 2 to 6, 6 to 10 and 10 to 14. So P works from 14 to 16."
+    ],
+    "concept": "A woken process waits for the end of the running turn.",
+    "common_wrong": [
+      {
+        "answer": 14,
+        "why": "That lets P run the moment the disk is ready."
+      }
+    ],
+    "blocks": [
+      "ex-turns"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-08-01-q03",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A process ends 60 ms after its start. It worked 14 ms, made 4 trips of 9 ms to the disk and waited 3 ms for a lock. How many ms did it spend in the ready line?",
+    "answer": 7,
+    "solution": [
+      "$14 + 4 \\times 9 + 3 = 53$ ms are known.",
+      "$60 - 53 = 7$ ms."
+    ],
+    "concept": "The time in line is what is left.",
+    "common_wrong": [
+      {
+        "answer": 46,
+        "why": "That counts sleeping as standing in line."
+      }
+    ],
+    "blocks": [
+      "trick-rest",
+      "ex-rest"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-08-01-q04",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Each of 3 programs waits for a device half of its time, independent of the others. For what percentage of the time is the processor busy?",
+    "answer": 87.5,
+    "solution": [
+      "It is idle only when all three wait: $0.5^3 = 0.125$.",
+      "$100 - 12.5 = 87.5$ %."
+    ],
+    "concept": "Idle means that all wait together.",
+    "common_wrong": [
+      {
+        "answer": 150,
+        "why": "The shares of work cannot be added: two programs cannot use the processor at once."
+      }
+    ],
+    "blocks": [
+      "ex-share"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-08-01-q05",
+    "type": "NAT",
+    "marks": 1,
+    "text": "4 processes need 3 units of one resource each, and ask for them one by one. What is the smallest number of units with which a deadlock is impossible?",
+    "answer": 9,
+    "solution": [
+      "The worst case: each holds 2 and wants one more, so 8 units are gone.",
+      "With 9 units one of them can finish."
+    ],
+    "concept": "One less than needed for each, and one more.",
+    "common_wrong": [
+      {
+        "answer": 12,
+        "why": "With 12 everybody could finish at the same time. That is more than needed."
+      },
+      {
+        "answer": 8,
+        "why": "With 8 each may hold 2, and nobody can go on."
+      }
+    ],
+    "blocks": [
+      "ex-units"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-08-01-q06",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A program runs twice with the same page references and LRU, the second time with more frames. Memory is empty at the start each time. What is true for the number of page faults?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It always falls"
+      },
+      {
+        "l": "B",
+        "t": "It falls or stays the same"
+      },
+      {
+        "l": "C",
+        "t": "It may rise"
+      },
+      {
+        "l": "D",
+        "t": "It becomes 0 when there are enough frames"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "With LRU, the pages in a small memory are always among the pages in a bigger one, so no new fault can appear.",
+      "But the first look at every page is a fault in any case, so it need not fall and never becomes 0."
+    ],
+    "concept": "First looks cannot be saved.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "That can happen with FIFO, not with LRU."
+      },
+      {
+        "answer": "D",
+        "why": "Every page has to come from the disk once."
+      }
+    ],
+    "blocks": [
+      "ex-frames",
+      "fig-time"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-08-02-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many processes are there, with the first one, after `fork() || fork();`?",
+    "answer": 3,
+    "solution": [
+      "The parent gets a number that is not 0. For “or” this is enough, so it does not make the second call.",
+      "The child gets 0 and goes on to the second call: one more process."
+    ],
+    "concept": "C stops as soon as the result is known.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "That would need both processes to reach the second call."
+      }
+    ],
+    "blocks": [
+      "ex-and"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-08-02-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Round robin with 4 processes that are always ready, turns of 5 ms, and 1 ms for each switch. A turn of P has just ended. After how many ms does P run again?",
+    "answer": 19,
+    "solution": [
+      "Three others have a turn: $3 \\times 5 = 15$ ms.",
+      "There are 4 switches: to each of the others, and back to P. $15 + 4 = 19$ ms."
+    ],
+    "concept": "One switch more than there are others.",
+    "common_wrong": [
+      {
+        "answer": 15,
+        "why": "That is the trick without the price of a switch."
+      },
+      {
+        "answer": 18,
+        "why": "The switch back to P is missing."
+      }
+    ],
+    "blocks": [
+      "all"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-os-08-02-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Three processes ask for units of one resource, one by one. Two of them need 2 units, one needs only 1. What is the smallest number of units with which a deadlock is impossible?",
+    "answer": 3,
+    "solution": [
+      "One less than needed: $1 + 1 + 0 = 2$.",
+      "One more: 3."
+    ],
+    "concept": "Take what each process really needs.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "That is the answer when all three need 2 units."
+      }
+    ],
+    "blocks": [
+      "all"
+    ],
+    "source": "nexora"
+  }
+]

@@ -54,7 +54,9 @@ export function NetStage({ panels, stage, from }: { panels: Panel[][]; stage: Fi
   const [was, setWas] = useState<{ step: number; lay: typeof lay; move: Change | null }>({ step, lay, move: null })
   if (was.step !== step || was.lay !== lay) {
     const goesOn = was.lay === lay || (from === step && was.lay?.w === lay?.w && was.lay?.h === lay?.h)
-    const near = lay && was.lay && goesOn && step === was.step + 1 && !stage.paused && !reduced
+    // The next step, or a closer look at the same one: then everything glides from where it was.
+    const closer = step === was.step && from === step && was.lay !== lay
+    const near = lay && was.lay && goesOn && (step === was.step + 1 || closer) && !stage.paused && !reduced
     setWas({ step, lay, move: near ? change(was.lay!.steps[was.step], lay.steps[step]) : null })
   }
   const { move } = was

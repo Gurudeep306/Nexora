@@ -13,5 +13,6 @@ import { layout as round } from './round.ts'
 import { layout as shared, problems as sharedProblems } from './shared.ts'
 import { layout as strips, problems as stripsProblems } from './strips.ts'
 import { layout as threads, problems as threadsProblems } from './threads.ts'
+import { layout as whole, problems as wholeProblems } from './whole.ts'
 
-addPanels({ blocks, chain, family, frames, places, threads, shared, picks, round, graph, strips, grants }, { blocks: blocksProblems, chain: chainProblems, family: familyProblems, frames: framesProblems, graph: graphProblems, grants: grantsProblems, places: placesProblems, threads: threadsProblems, shared: sharedProblems, strips: stripsProblems })
+addPanels({ blocks, chain, family, frames, places, threads, shared, picks, round, graph, strips, grants, whole }, { blocks: blocksProblems, chain: chainProblems, family: familyProblems, frames: framesProblems, graph: graphProblems, grants: grantsProblems, places: placesProblems, threads: threadsProblems, shared: sharedProblems, strips: stripsProblems, whole: wholeProblems })
