@@ -13,19 +13,18 @@ needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every statement with a number, every example and every trick is worked out by _checks/dbms/ch01_lessons.py, ch01_tricks.py and ch01_practice.py."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch01_tricks.py."
-  - "The terms checked against Silberschatz, Korth and Sudarshan, Database System Concepts (purpose of database systems), and Elmasri and Navathe, Fundamentals of Database Systems (hierarchical and network models)."
-updated: "2026-12-26"
+  - "The terms checked against Silberschatz, Korth and Sudarshan, Database System Concepts (purpose of database systems), and Elmasri and Navathe, Fundamentals of Database Systems (hierarchical and network models). The two products in “world”: sqlite.org and the PostgreSQL documentation."
+updated: "2026-12-28"
 ---
 
-You move to another city and tell your college. The fee office writes to the new address. Six weeks later your mark sheet arrives at the old one.
+One seat is left on the train to Jaipur. Meera buys it at one counter, John buys it at another. Both get a ticket, and both tickets say **C1-13**.
 
-Nobody was
-careless. The new address was typed in correctly. So where did the old one come from?
+Neither clerk made a mistake, and neither program stopped with an error. So who sold the seat twice?
 
 :::why{#why}
-- **The problem:** Many programs of one college need the same facts: who you are, where you live, what you have paid.
-- **The obvious way:** Each program keeps its own file with everything it needs.
-- **Where it hurts:** One address stands in five files. A change reaches one of them, two clerks overwrite each other, and a power cut leaves a change half done.
+- **The problem:** Many programs of one railway need the same facts: who travels, on which train, on which seat, and what is paid.
+- **The obvious way:** Each program reads and writes the files it needs.
+- **Where it hurts:** Two programs write at the same moment, a phone number stands in three files, a power cut leaves half of the work, and nobody checks the values.
 - **The idea:** Store each fact once, and let **one program** look after it. All others ask that program.
 :::
 
@@ -38,33 +37,37 @@ careless. The new address was typed in correctly. So where did the old one come 
 - **Data model:** The form in which facts are written down: as a tree, as linked records, or as tables.
 :::
 
-## Every program brings its own file
+## Sell the last seat twice
 
-You need nothing for this course except the habit of keeping lists. Start with a college that grows. First it buys a program for fees. A year later somebody writes one
-for marks, and then the library wants one too.
+You need nothing for this course except the habit of keeping lists. A booking program works in four small moves, and two counters use it:
 
-- Each program was written alone, so each one stores what **it** needs.
-- All three need your name and your city. So all three store them.
+1. Read how many seats are left.
+2. Is the number more than 0? Then print a ticket.
+3. Write the ticket into the booking file.
+4. Write the number back, one smaller.
 
-:::machine{#fig-middle spec="dbms-01-middle" depth="quick"}
+Each counter does this correctly. Watch what the two do **together**, then change the order yourself.
+
+:::machine{#fig-seat spec="dbms-01-seat"}
 :::
 
-Step 2 and step 3 show two different troubles. In step 2 the same fact stands three times. In step 3 it stands once, but three programs write
-into one file and nobody keeps order.
+- The trouble is in the gap between reading and saving. In that time the number on the screen gets old.
+- One after the other, all is well. But with files nothing makes the second counter wait.
+- With a DBMS the counters may press their keys in any order. The second one gets its number later, and it is the right number.
 
 ## From many files to one keeper
 
 Repair it yourself. Each try fails at one place, and the repair is the next try.
 
-1. **Copy the file every night.** All programs get the newest city in the morning. *Fails:* two files changed on the same day. Which one is copied over the other?
+1. **A file for each counter,** joined every night. *Fails:* both files have sold seat C1-13. Which ticket is right?
 2. **Use one file for all.** Now there is no copy. *Fails:* two programs write at the same time, and the second one wipes out the first.
 3. **Write rules for all programmers:** lock the file, check the values, note every change. *Fails:* every program must keep every rule, and one that forgets is enough.
 4. **Put the rules into one program,** and let nobody else touch the file.
 
 That one program is the **DBMS**. The file behind it is the **database**.
 
-The rest of this course is about how the two do their work: how to choose the tables, how to ask,
-how to find a row among millions, and how to survive a crash.
+The rest of this course follows this one booking system. You will draw it, turn it into tables, ask it questions, find its flaws and repair them. Then you make it
+fast, let many people book at once, crash it, and bring it back.
 
 :::intuition{#picture title="Keep this picture" depth="quick"}
 A shop without a counter: everybody walks into the store room and takes things. Now add a counter with one storekeeper. You say what you want, and only the
@@ -72,40 +75,41 @@ storekeeper goes in. The store room is the database. The storekeeper is the DBMS
 :::
 
 :::world{#world}
-- **Your phone:** Many apps keep their data in SQLite, a DBMS that is a small library inside the app.
-- **A flight to the moon:** IBM built its hierarchical database IMS in the 1960s for the parts list of the Apollo programme. Banks still run it.
-- **1970:** Edgar Codd at IBM published the idea of storing data as tables. The relational model of this course goes back to that paper.
+- **Your phone:** Many apps keep their data in [SQLite](https://www.sqlite.org/whentouse.html), a DBMS that is a small library inside the app.
+- **A server for many users:** [PostgreSQL](https://www.postgresql.org/docs/current/tutorial-arch.html) runs as a program of its own. Every website and every counter sends it a request, and only PostgreSQL touches the files.
 - **Trees today:** Folders on a disk, web pages and JSON files are trees. They have the same trouble with things that belong in two places.
 :::
 
 ## What breaks with plain files?
 
-**Picture it:** you get a story, not a definition. “After the update the two reports show different balances.” “One of the two payments has disappeared.” Your task
+**Picture it:** you get a story, not a definition. “After the update the two reports show different phone numbers.” “One of the two bookings has disappeared.” Your task
 is to give the trouble its name, and to know what a DBMS does against it.
 
-Choose each of the four accidents, and stop at the step where the wrong value appears.
+You have seen the first trouble, two writers at once. Here are the other three. Stop at the step where the wrong value appears.
 
 :::machine{#fig-files spec="dbms-01-files" depth="quick"}
 :::
 
-:::note{#rule-trouble title="Rule: four troubles, four parts of a DBMS" depth="quick"}
+:::note{#rule-trouble title="Rule: four troubles, four repairs" depth="quick"}
 | What you see | Its name | What helps |
 |---|---|---|
-| two copies say different things | redundancy, then inconsistency | each fact stored **once** |
-| two people write, one change is lost | concurrent access anomaly | the **lock manager** |
-| half of a change is stored | atomicity problem | the **log** |
-| an impossible value is stored | integrity problem | **constraints**, stored with the data |
+| two copies differ | inconsistency, from redundancy | store it **once** |
+| a change is lost | concurrent access anomaly | **locks** |
+| half a change | atomicity problem | the **log** |
+| a value that cannot be | integrity problem | **constraints** |
 :::
 
 ::::example{#ex-exam-hall level="medium" title="Name the trouble" depth="quick"}
-The exam office keeps two files: `seats(roll, hall)` and `papers(roll, hall, code)`. Roll 7 moves from hall 1 to hall 2. A program changes `seats`, then the machine is switched off. In
-`papers` roll 7 still sits in hall 1. Which troubles are here?
+The railway keeps two files: `seats(pnr, seat_no)` for the counters and `chart(pnr, seat_no, name)` for the ticket checker.
+
+Booking 4101 moves from seat C1-12 to C1-13. A program changes `seats`, then the machine is switched
+off. In `chart` booking 4101 still has C1-12. Which troubles are here?
 
 :::step{why="The same fact is in both files."}
-The hall of roll 7 stands twice: **redundancy**.
+The seat of booking 4101 stands twice: **redundancy**.
 :::
 
-:::step{why="One file says hall 2, the other says hall 1."}
+:::step{why="One file says C1-13, the other says C1-12."}
 The two copies disagree: **inconsistency**.
 :::
 
@@ -118,20 +122,20 @@ Three. No two people wrote at the same time, so concurrency is **not** one of th
 :::
 ::::
 
-**Spot it:** a story about a college, a bank or a hospital, and options such as redundancy, atomicity, integrity, isolation.
+**Spot it:** a story about a railway, a bank or a hospital, and options such as redundancy, atomicity, integrity, isolation.
 
 :::trick{#trick-count-writers title="Count the copies, then the writers" depth="quick"}
 Ask two questions in this order. Is the fact stored twice? Are two people writing at once? If both answers are no, the work stopped half-way, or a rule was missing.
 
 - **Works when:** the story names one thing that went wrong.
 - **Fails when:** several things go wrong together. Then every “yes” counts.
-- **Example:** “640 marks out of 100 were stored.” One copy, one writer, nothing stopped: a missing rule, so integrity.
+- **Example:** “A fare of −1180 was stored.” One copy, one writer, nothing stopped: a missing rule, so integrity.
 :::
 
-::::example{#ex-spelling view="row" level="easy" title="One student, two spellings" adds="the copies need not look equal to be copies of one fact" depth="quick"}
-The office file says `S. Kumar`, the library file says `Suresh Kumar`. The program finds no library books for `S. Kumar`. What is the trouble?
+::::example{#ex-spelling view="row" level="easy" title="One passenger, two spellings" adds="the copies need not look equal to be copies of one fact" depth="quick"}
+The booking file says `Ravi Kumar`, the refund file says `R. Kumar`. A program looks for the refund of `Ravi Kumar` and finds none. What is the trouble?
 
-:::step{why="Two files hold the name of one student."}
+:::step{why="Two files hold the name of one passenger."}
 The name is stored twice: redundancy.
 :::
 
@@ -140,34 +144,31 @@ The two names differ: inconsistency.
 :::
 
 :::answer
-**Redundancy that became inconsistency.** The repair is one place for the name, and a roll number everywhere else.
+**Redundancy that became inconsistency.** The repair is one place for the name, and a passenger number everywhere else.
 :::
 
 :::machine{#fig-x-spelling spec="dbms-01-ex-spelling" depth="quick"}
 :::
 ::::
 
-::::example{#ex-seat view="row" level="medium" title="The last seat" adds="two readers are harmless, two writers are not" depth="quick"}
-One seat is free in Robotics. Asha and Omar press “book” in the same second, and both get a confirmation. What went wrong?
+::::example{#ex-seat view="row" level="medium" title="Three counters, two seats" adds="the loss grows with the number of writers" depth="quick"}
+Two seats are left. Three counters read the number, and then all three save. How many tickets are printed, and what does the file say at the end?
 
-:::step{why="There is only one copy of the number."}
-It is not redundancy.
+:::step{why="All three read before anybody saved."}
+Every screen shows 2, which is more than 0. So **3** tickets are printed.
 :::
 
-:::step{why="Two people use the number at once."}
-Both **read** 1 before one of them **wrote** 0.
+:::step{why="Each program writes its own old number minus one."}
+Each writes $2 - 1 = 1$, one over the other.
 :::
 
 :::answer
-A **concurrent access anomaly**. A DBMS makes the second one wait and read again.
-:::
-
-:::machine{#fig-x-seat spec="dbms-01-ex-seat" depth="quick"}
+**3 tickets for 2 seats, and the file says 1 seat is left.** A fourth passenger can still buy it. This is the concurrent access anomaly.
 :::
 ::::
 
 ::::example{#ex-layout view="row" level="gate" title="A new field in the file" adds="the program itself can depend on the file" depth="quick"}
-A program reads “the third field of each line” as the money due. Somebody adds a phone number as the second field. Which property was missing: atomicity, data independence or integrity?
+A program reads “the third field of each line” as the amount to pay. Somebody adds a phone number as the second field. Which property was missing: atomicity, data independence or integrity?
 
 :::step{why="Nobody typed anything wrong."}
 Every value in the file is right.
@@ -186,7 +187,7 @@ The layout moved, and the program did not.
 ::::
 
 ::::example{#ex-not-cured view="row" level="gate" title="What a DBMS does not cure" adds="a DBMS keeps rules, it does not know the truth" depth="quick"}
-Which of these can happen in a correct DBMS too? (P) An address is stored in two tables and changed in one. (Q) Half of a transfer is stored. (R) A clerk types 46 where the paper says 64.
+Which of these can happen in a correct DBMS too? (P) A phone number is stored in two tables and changed in one. (Q) The payment is stored, its booking is not, because the power failed between them. (R) A clerk types 450 where the paper says 540.
 
 :::step{why="The designer decides how often a fact is stored. The DBMS does not forbid two copies."}
 P can happen.
@@ -196,7 +197,7 @@ P can happen.
 Q cannot happen.
 :::
 
-:::step{why="46 is an allowed value, so no constraint is broken."}
+:::step{why="450 is more than 0, so no constraint is broken."}
 R can happen.
 :::
 
@@ -214,16 +215,16 @@ R can happen.
 
 ## Which data model is this?
 
-**Picture it:** Asha takes Databases and Networks. Ravi takes Databases too. You want to write these facts down so that both questions are easy: “what does Asha take?” and “who takes
-Databases?”. 
+**Picture it:** Asha booked the trains 29101 and 29205. Ravi booked 29101 too. You want to write these facts down so that both questions are easy: “which trains did Asha book?” and “who
+booked 29101?”.
 
 Three answers were built, one after the other, and each repairs what hurt in the one before.
 
 :::machine{#fig-models spec="dbms-01-models" depth="quick"}
 :::
 
-- **Hierarchical:** a tree. A record has **one** parent, so a course hangs under each of its students, once for every student.
-- **Network:** records with links. A record may have **several** owners, so each course stands once. The program follows the links by hand.
+- **Hierarchical:** a tree. A record has **one** parent, so a train hangs under each of its passengers, once for every passenger.
+- **Network:** records with links. A record may have **several** owners, so each train stands once. The program follows the links by hand.
 - **Relational:** tables. No links at all: two rows belong together when they hold **equal values**.
 
 :::note{#rule-models title="Rule: how each model stores a fact once" depth="quick"}

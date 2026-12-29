@@ -2,6 +2,8 @@
 import { view, type Views } from '../../compiler/view.ts'
 import type { MapLink, MapNode, MapPacket, TablePanel } from '../../network/picture.ts'
 import { COLLEGE, table } from '../college.ts'
+import { RAILWAY, rail } from '../railway.ts'
+import { fileViews } from '../intro/files.ts'
 import { db, type AnyPanel, type GraphPanel, type PagesPanel, type Relation, type Tone, type Value } from '../picture.ts'
 
 const list = (a: string[]) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : (a[0] ?? ''))
@@ -9,10 +11,10 @@ const list = (a: string[]) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and 
 /* ---------------------------------------------------- the three models */
 
 const PICKED = ['1', '2', '3']
-const pupils = COLLEGE.student.rows.filter((r) => PICKED.includes(String(r[0]))).map((r) => ({ id: String(r[0]), name: String(r[1]) }))
-const taken = COLLEGE.enrolled.rows.filter((r) => PICKED.includes(String(r[0])) && ['C1', 'C2'].includes(String(r[1]))).map((r) => ({ s: String(r[0]), c: String(r[1]) }))
-const titles = Object.fromEntries(COLLEGE.course.rows.map((r) => [String(r[0]), String(r[1])]))
-const subjects = [...new Set(taken.map((t) => t.c))].sort()
+const TRAINS = ['29101', '29205']
+const people = RAILWAY.passenger.rows.filter((r) => PICKED.includes(String(r[0]))).map((r) => ({ id: String(r[0]), name: String(r[1]).split(' ')[0] }))
+const taken = RAILWAY.booking.rows.filter((r) => PICKED.includes(String(r[1])) && TRAINS.includes(String(r[2]))).map((r) => ({ pnr: String(r[0]), s: String(r[1]), c: String(r[2]) }))
+const trains = [...new Set(taken.map((t) => t.c))].sort()
 
 /* -------------------------------------------- tables written in the data */
 
@@ -47,66 +49,7 @@ const WIRES: MapLink[] = [
 interface Stop { at: string; title: string; why: string; carry: string; notes?: Record<string, string>; via?: string[]; result?: string }
 
 export const views: Views = {
-  /** Two files that hold the same address, and what goes wrong with them; then the same in a database. */
-  files: view({
-    controls: () => [{ kind: 'choice', key: 'case', label: 'What happens', options: [['copy', 'An address changes'], ['two', 'Two clerks at once'], ['power', 'The power fails'], ['rule', 'A wrong value']] }],
-    make: (_, input) => {
-      const c = input.case ?? 'copy'
-      const n = db('Two files, one college')
-      const T = (id: string, name: string, cols: string[], rows: Value[][], tones?: Record<number, (Tone | undefined)[]>): Relation => ({ id, name, cols, rows: rows.map((cells, i) => ({ id: `r${i}`, cells, tones: tones?.[i] })) })
-      const show = (...tables: Relation[]): AnyPanel[] => [{ id: 'files', kind: 'relations', tables }]
-      const cell = (i: number, k: number, tone: Tone) => Array.from({ length: k }, (_, j) => (j === i ? tone : undefined))
-      if (c === 'copy') {
-        const [fees, marks] = [(a: string, t?: Tone) => T('fees', 'fees file', ['name', 'city', 'due'], [['Asha', a, 500], ['Omar', 'Delhi', 0]], t && { 0: cell(1, 3, t) }), (a: string, t?: Tone) => T('marks', 'marks file', ['name', 'city', 'marks'], [['Asha', a, 88], ['Omar', 'Delhi', 55]], t && { 0: cell(1, 3, t) })]
-        n.step('Each program keeps its own file', 'The fee program and the marks program were written by different people. Both need the city, so both store it.', show(fees('Pune'), marks('Pune')))
-        n.step('Asha moves to Chennai', 'The fee office hears of it and changes its file. Nobody thinks of the other one.', show(fees('Chennai', 'now'), marks('Pune')))
-        n.step('Where does Asha live?', 'The two files disagree, and nothing shows which one is right. This is inconsistency, and the second copy is redundancy.', show(fees('Chennai', 'bad'), marks('Pune', 'bad')), { result: '2 answers to 1 question' })
-        n.step('In a database', 'The city stands once, and both programs read it there. One change is enough.', show(T('fees', 'student', ['name', 'city'], [['Asha', 'Chennai'], ['Omar', 'Delhi']], { 0: cell(1, 2, 'now') })), { result: 'one fact, one place' })
-        return n.done()
-      }
-      if (c === 'two') {
-        const due = 500
-        const [a, b] = [200, 100]
-        const at = (stored: number, x?: string, y?: string, bad?: boolean) => show(T('fees', 'fees file', ['name', 'due'], [['Asha', stored]], { 0: cell(1, 2, bad ? 'bad' : 'now') }), T('clerks', 'on the screens', ['clerk', 'has read', 'will write'], [['Meera', x ? due : '', x ?? ''], ['Arun', y ? due : '', y ?? '']]))
-        n.step(`Asha owes ${due}`, `Asha pays ${a} at one desk while a parent pays ${b} at another.`, at(due))
-        n.step('Both clerks read the file', `Both see ${due}, and both work out the new sum.`, at(due, String(due - a), String(due - b)))
-        n.step(`Meera saves ${due - a}`, `${due} − ${a} = ${due - a}. So far all is well.`, at(due - a, String(due - a), String(due - b)))
-        n.step(`Arun saves ${due - b}`, `This screen still held the old sum, and it writes over the new one. The payment of ${a} is lost.`, at(due - b, String(due - a), String(due - b), true), { result: `${due - b}, but right is ${due - a - b}` })
-        n.step('In a database', 'The lock manager lets the second clerk wait until the first has saved, and then read the new sum.', at(due - a - b, String(due - a), String(due - a - b)), { result: String(due - a - b) })
-        return n.done()
-      }
-      if (c === 'power') {
-        const at = (x: number, y: number, t?: [Tone?, Tone?]) => show(T('fees', 'hostel account', ['item', 'money'], [['Mess', x], ['Library', y]], { 0: cell(1, 2, t?.[0] as Tone), 1: cell(1, 2, t?.[1] as Tone) }), T('sum', 'together', ['money'], [[x + y]]))
-        n.step('Move 300 to the library', 'That is two changes in the file: take 300 away here, and add 300 there.', at(900, 100))
-        n.step('The first change is saved', '900 − 300 = 600. The second one comes next.', at(600, 100, ['now']))
-        n.step('The power fails', 'The library never got its money. The file has no idea that half of the work is missing.', at(600, 100, ['bad', 'bad']), { result: '300 have vanished' })
-        n.step('In a database', 'Before a change, the log notes the old and the new value. After the restart the half-done work is taken back: all or nothing.', at(900, 100, ['now']), { result: 'nothing is lost' })
-        return n.done()
-      }
-      const at = (m: Value, t?: Tone) => show(T('marks', 'marks file', ['name', 'course', 'marks'], [['Asha', 'Databases', 88], ['Ravi', 'Databases', m]], t && { 1: cell(2, 3, t) }))
-      n.step('Marks go from 0 to 100', 'The marks program checks this. A second program, written later for retests, does not.', at(64))
-      n.step('Someone types 640', 'The second program writes what it is given. The file takes everything.', at(640, 'bad'), { result: 'a false value is stored' })
-      n.step('In a database', 'The rule is stored with the data, not in each program. Whoever writes, the DBMS checks it and refuses.', at(64, 'now'), { result: '640 is refused' })
-      return n.done()
-    },
-  }),
-
-  /** Three programs and their files; one shared file; then a DBMS between them. */
-  middle: view({
-    make: () => {
-      const n = db('Who looks after the data?')
-      const programs = ['Fees', 'Marks', 'Library']
-      const men = programs.map((name, i): MapNode => ({ id: name, part: 'host', name, at: [0, i] }))
-      const show = (rest: MapNode[], links: MapLink[], lit: Record<string, Tone> = {}, notes: Record<string, string> = {}): AnyPanel[] => [{ id: 'map', kind: 'map', nodes: [...men, ...rest].map((m) => ({ ...m, tone: lit[m.id], note: notes[m.id] })), links }]
-      const own = programs.map((p, i): MapNode => ({ id: `f${i}`, part: 'file', name: `${p.toLowerCase()} file`, at: [3, i] }))
-      const one: MapNode = { id: 'data', part: 'file', name: 'one file', at: [3, 1] }
-      n.step('Each program has its own file', 'Nobody planned it. Each program was written when it was needed, and it stored what it needed.', show(own, programs.map((p, i) => ({ a: p, b: `f${i}` }))))
-      n.step('The city stands three times', 'All three write to Asha, so all three store the city.', show(own, programs.map((p, i) => ({ a: p, b: `f${i}` })), { f0: 'bad', f1: 'bad', f2: 'bad' }, { f0: 'Pune', f1: 'Pune', f2: 'Pune' }), { result: '3 copies of 1 fact' })
-      n.step('One file for all', 'The copies are gone. Now three programs write into the same file, and none of them knows what the others are doing.', show([one], programs.map((p) => ({ a: p, b: 'data' })), { data: 'bad' }, { data: 'Pune' }))
-      n.step('One keeper in between', 'Only one program may touch the data: the DBMS. The others ask it, and it can check, line up and note down everything.', show([{ id: 'dbms', part: 'server', name: 'DBMS', at: [1.5, 1] }, { id: 'data', part: 'database', name: 'database', at: [3, 1] }], [...programs.map((p) => ({ a: p, b: 'dbms' })), { a: 'dbms', b: 'data' }], { dbms: 'now' }), { result: 'DBMS + database = database system' })
-      return n.done()
-    },
-  }),
+  ...fileViews,
 
   /** Small tables that change from step to step, written out in the figure's data. A row is known by its first value, or by `id`. */
   rows: view<{ steps: Shown[] }>({
@@ -131,45 +74,45 @@ export const views: Views = {
   models: view({
     controls: () => [
       { kind: 'choice', key: 'model', label: 'Data model', options: [['tree', 'Hierarchical'], ['net', 'Network'], ['rel', 'Relational']] },
-      { kind: 'choice', key: 'ask', label: 'Question', options: [['s', 'What does Asha take?'], ['c', 'Who takes Databases?']] },
+      { kind: 'choice', key: 'ask', label: 'Question', options: [['s', 'Which trains did Asha book?'], ['c', 'Who booked 29101?']] },
     ],
     make: (_, input) => {
       const model = input.model ?? 'tree'
       const down = (input.ask ?? 's') === 's'
       const n = db('Three ways to store the same facts')
-      const name = (s: string) => pupils.find((p) => p.id === s)!.name
-      const who = pupils[0]
-      const hit = taken.filter((t) => (down ? t.s === who.id : t.c === 'C1'))
-      const answer = list(hit.map((t) => (down ? titles[t.c] : name(t.s))))
-      const q = down ? `What does ${who.name} take?` : 'Who takes Databases?'
+      const name = (s: string) => people.find((p) => p.id === s)!.name
+      const who = people[0]
+      const hit = taken.filter((t) => (down ? t.s === who.id : t.c === '29101'))
+      const answer = list(hit.map((t) => (down ? t.c : name(t.s))))
+      const q = down ? `Which trains did ${who.name} book?` : 'Who booked 29101?'
       if (model === 'rel') {
         const show = (tones: Record<string, Tone> = {}, own?: [string, Tone]): AnyPanel[] => [{ id: 'rows', kind: 'relations', tables: [
-          table('student', { cols: ['roll', 'name'], rows: PICKED, tones: own && down ? { [own[0]]: own[1] } : down ? {} : Object.fromEntries(Object.entries(tones).map(([k, v]) => [k.split('-')[0], v])) }),
-          table('enrolled', { cols: ['roll', 'course_id'], rows: taken.map((t) => `${t.s}-${t.c}`), tones }),
-          table('course', { cols: ['course_id', 'title'], rows: subjects, tones: own && !down ? { [own[0]]: own[1] } : down ? Object.fromEntries(Object.entries(tones).map(([k, v]) => [k.split('-')[1], v])) : {} }),
+          rail('passenger', { cols: ['pid', 'name'], rows: PICKED, tones: own && down ? { [own[0]]: own[1] } : down ? {} : Object.fromEntries(Object.entries(tones).map(([k, v]) => [taken.find((t) => t.pnr === k)!.s, v])) }),
+          rail('booking', { cols: ['pnr', 'pid', 'train_no'], rows: taken.map((t) => t.pnr), tones }),
+          rail('train', { cols: ['train_no', 'name'], rows: trains, tones: own && !down ? { [own[0]]: own[1] } : down ? Object.fromEntries(Object.entries(tones).map(([k, v]) => [taken.find((t) => t.pnr === k)!.c, v])) : {} }),
         ] }]
-        n.step('Three tables', 'No arrows at all. A row of enrolled holds two values, and the same values stand in the other tables.', show(), { result: 'each fact once' })
-        n.step(q, `Find ${down ? who.name : 'Databases'} and take the key: ${down ? who.id : 'C1'}.`, show({}, [down ? who.id : 'C1', 'now']))
-        n.step('Look for equal values', `The rows of enrolled with ${down ? `roll ${who.id}` : 'course C1'}. Their other value leads to the names.`, show(Object.fromEntries(hit.map((t) => [`${t.s}-${t.c}`, 'now'])), [down ? who.id : 'C1', 'seen']), { result: answer })
+        n.step('Three tables', 'No arrows at all. A row of booking holds two numbers, and the same numbers stand in the other tables.', show(), { result: 'each fact once' })
+        n.step(q, `Find ${down ? who.name : '29101'}. The key is ${down ? who.id : '29101'}.`, show({}, [down ? who.id : '29101', 'now']))
+        n.step('Look for equal values', `The rows of booking with ${down ? `pid ${who.id}` : 'train_no 29101'}. Their other number leads to the other table.`, show(Object.fromEntries(hit.map((t) => [t.pnr, 'now'])), [down ? who.id : '29101', 'seen']), { result: answer })
         n.step('Any question works this way', 'You say what you want, by values. No path was planned for it, and the other direction is just as short.', show())
         return n.done()
       }
       const net = model === 'net'
-      // The tree has the students on top, so a course stands once under each of its students.
-      const rows = net ? subjects.map((c, i) => ({ id: c, at: [1.5 + i, 1] as [number, number] })) : taken.map((t, i) => ({ id: `${t.s}-${t.c}`, at: [i, 1] as [number, number] }))
-      const top = (s: string): [number, number] => { const mine = taken.flatMap((t, i) => (t.s === s ? [i] : [])); return [net ? pupils.findIndex((p) => p.id === s) + 1 : mine.reduce((a, b) => a + b, 0) / mine.length, 0] }
+      // The tree has the passengers on top, so a train stands once under each of its passengers.
+      const rows = net ? trains.map((c, i) => ({ id: c, at: [1.5 + i, 1] as [number, number] })) : taken.map((t, i) => ({ id: `${t.s}-${t.c}`, at: [i, 1] as [number, number] }))
+      const top = (s: string): [number, number] => { const mine = taken.flatMap((t, i) => (t.s === s ? [i] : [])); return [net ? people.findIndex((p) => p.id === s) + 1 : mine.reduce((a, b) => a + b, 0) / mine.length, 0] }
       const show = (now: string[] = [], past: string[] = [], found: string[] = []): AnyPanel[] => {
         const tone = (x: string): Tone | undefined => (now.includes(x) ? 'now' : found.includes(x) ? 'done' : past.includes(x) ? 'seen' : undefined)
-        const g: GraphPanel = { id: 'g', kind: 'graph', nodes: [...pupils.map((p) => ({ id: p.id, name: p.name, at: top(p.id), tone: tone(p.id) })), ...rows.map((r) => ({ id: r.id, name: net ? r.id : r.id.split('-')[1], at: r.at, tone: tone(r.id) }))], edges: taken.map((t) => ({ a: t.s, b: net ? t.c : `${t.s}-${t.c}`, tone: undefined })) }
+        const g: GraphPanel = { id: 'g', kind: 'graph', nodes: [...people.map((p) => ({ id: p.id, name: p.name, at: top(p.id), tone: tone(p.id) })), ...rows.map((r) => ({ id: r.id, name: net ? r.id : r.id.split('-')[1], at: r.at, tone: tone(r.id) }))], edges: taken.map((t) => ({ a: t.s, b: net ? t.c : `${t.s}-${t.c}`, tone: undefined })) }
         return [g]
       }
-      const copies = taken.length - subjects.length
-      n.step(net ? 'Records with links' : 'A tree of records', net ? 'Each record stands once. A record may hang under several owners, so C1 has three links to it.' : `The student is the parent, the courses hang below. A child has one parent only, so C1 (Databases) is written ${taken.filter((t) => t.c === 'C1').length} times.`, show(), { result: net ? 'each record once' : `${copies} copies` })
-      n.step(q, down ? `Start at ${who.name} and follow the links down. This is the way the data was built for.` : net ? 'Start at C1 and follow its links back to the owners.' : 'The question runs against the tree. There is no way from a course up to all its students, so every student is visited.', show(down ? [who.id] : net ? ['C1'] : [pupils[0].id]))
+      const copies = taken.length - trains.length
+      n.step(net ? 'Records with links' : 'A tree of records', net ? 'Each record stands once. A record may hang under several owners, so 29101 has two.' : 'The passenger is the parent, the trains hang below. A child has one parent only, so each train is written once for every passenger.', show(), { result: net ? 'each record once' : `${copies} copies` })
+      n.step(q, down ? `Start at ${who.name} and follow the links down. This is the way the data was built for.` : net ? 'Start at 29101 and follow its links back to the owners.' : 'The question runs against the tree. There is no way from a train up to all its passengers, so every passenger is visited.', show(down ? [who.id] : net ? ['29101'] : [people[0].id]))
       if (down) n.step('One look at the children', 'Few steps, no search.', show([], [who.id], hit.map((t) => (net ? t.c : `${t.s}-${t.c}`))), { result: answer })
-      else if (net) n.step('Along the links', 'The program must know these links by name. When the links change, the program changes.', show([], ['C1'], hit.map((t) => t.s)), { result: answer })
-      else pupils.slice(0).forEach((p, i) => { const mine = taken.filter((t) => t.s === p.id); n.step(`${p.name}: ${mine.some((t) => t.c === 'C1') ? 'yes' : 'no'}`, `Read all children of ${p.name} and compare.`, show([p.id], pupils.slice(0, i).map((x) => x.id), hit.filter((t) => Number(t.s) <= i + 1).map((t) => `${t.s}-${t.c}`)), { result: `${i + 1} of ${pupils.length} students read` }) })
-      n.step(net ? 'The price of links' : 'The price of a tree', net ? 'A program walks from record to record. For a new kind of question a programmer has to write a new walk.' : 'One direction is short, the other reads everything. And each copy of a course can be wrong.', show())
+      else if (net) n.step('Along the links', 'The program must know these links by name. When the links change, the program changes.', show([], ['29101'], hit.map((t) => t.s)), { result: answer })
+      else people.slice(0).forEach((p, i) => { const mine = taken.filter((t) => t.s === p.id); n.step(`${p.name}: ${mine.some((t) => t.c === '29101') ? 'yes' : 'no'}`, `Read all children of ${p.name} and compare.`, show([p.id], people.slice(0, i).map((x) => x.id), hit.filter((t) => Number(t.s) <= i + 1).map((t) => `${t.s}-${t.c}`)), { result: `${i + 1} of ${people.length} passengers read` }) })
+      n.step(net ? 'The price of links' : 'The price of a tree', net ? 'A program walks from record to record. For a new kind of question a programmer has to write a new walk.' : 'One direction is short, the other reads everything. And each copy of a train can be wrong.', show())
       return n.done()
     },
   }),

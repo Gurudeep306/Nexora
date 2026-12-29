@@ -17,7 +17,8 @@ const TYPES = 11
 const show = (v: Value) => (v === null ? 'NULL' : String(v))
 const col = (c: string | Column): Column => (typeof c === 'string' ? { name: c } : c)
 const colW = (t: string) => sans(t, 12, 500)
-const cellW = (v: Value) => (v === null ? sans('NULL', 11, 500) : sans(show(v), 12.5))
+// Many digits in a row (a phone number) run wider in a marked cell than the measure says.
+const cellW = (v: Value) => (v === null ? sans('NULL', 11, 500) : sans(show(v), 12.5) + (/\d.*\d{6}|\d{5} \d/.test(show(v)) ? 6 : 0))
 /** "S.dept_id" and "dept_id" are the same column of a source. */
 const bare = (n: string) => n.split('.').at(-1)!
 
@@ -59,6 +60,12 @@ function measure(steps: RelationsPanel[], width: number, icons: boolean, types: 
   }
   const wide = (id: string, pad: number) => Math.max(...kinds.get(id)!.map((k) => Math.max(sum(pads(k, pad)), size.get(k)!.name + 4)))
   const need = Math.max(...ids.map((id) => wide(id, 4))) + side
+  /** The columns a table has on this step; the last one is widened where the name on the bar is longer than all of them. */
+  const own = (t: Relation, all: number[]) => {
+    const ws = all.slice(0, t.cols.length)
+    const short = (t.name ? mono(t.name, 12) + 16 : 0) - sum(ws)
+    return short > 0 ? ws.map((w, i) => (i === ws.length - 1 ? w + short : w)) : ws
+  }
   const pad = [10, 8, 6, 5].find((p) => ids.every((id) => wide(id, p) + side <= width)) ?? 4
 
   const place = new Map<string, { x: number; y: number; w: number }>()
@@ -86,8 +93,8 @@ function measure(steps: RelationsPanel[], width: number, icons: boolean, types: 
   /** Where a table stands: in the middle of its place, with the widths of its own columns. */
   const stand = (t: Relation) => {
     const { x, y, w } = place.get(t.id)!
-    const ws = pads(called(t), pad)
-    return { x: x + (w - sum(ws)) / 2, y0: y, ws, ...size.get(called(t))! }
+    const all = pads(called(t), pad)
+    return { x: x + (w - sum(all)) / 2, y0: y, ws: own(t, all), ...size.get(called(t))! }
   }
 
   const draw = () => ({

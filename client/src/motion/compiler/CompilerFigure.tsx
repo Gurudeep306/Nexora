@@ -5,7 +5,7 @@
   are loaded.
 */
 import { lazy, Suspense, use, useEffect, useId, useMemo, useState, type ReactNode } from 'react'
-import { Check, Circle } from 'lucide-react'
+import { Check, Circle } from '@/components/icon/lucide'
 import { Figure, type FigureProps, type FigureStage } from '../Figure.tsx'
 import type { Lesson } from '../model.ts'
 import { isNet } from '../network/picture.ts'
