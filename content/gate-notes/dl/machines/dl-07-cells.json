@@ -1,0 +1,10 @@
+{
+  "kind": "bench",
+  "title": "64 cells, one of them chosen",
+  "hint": "Tap a cell or the address bits, and change the shape.",
+  "show": "cells",
+  "start": {
+    "rowBits": 3,
+    "address": 21
+  }
+}

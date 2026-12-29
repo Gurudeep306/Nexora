@@ -1,0 +1,9 @@
+{
+  "kind": "bench",
+  "title": "Cells that leak, and the refresh that saves them",
+  "hint": "The line in each cell marks half its charge.",
+  "show": "leak",
+  "start": {
+    "period": 64
+  }
+}

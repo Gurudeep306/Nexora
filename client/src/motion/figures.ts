@@ -30,6 +30,7 @@ import { detectorProblems, mergeProblems, type DetectorSpec, type MergeSpec } fr
 import { edgeProblems, type EdgeSpec } from './chip/edge.ts'
 import { tabularProblems, type TabularSpec } from './chip/tabular.ts'
 import { numberProblems, type NumberSpec } from './chip/numbers.ts'
+import { benchProblems, type BenchSpec } from './chip/bench.ts'
 import { CONSTRUCT_KINDS, constructProblems, type ConstructSpec } from './nfa/spec.ts'
 
 /** kind → the check that refuses a bad file ([] when it is good). */
@@ -62,11 +63,12 @@ const CHECKS: Record<string, (v: unknown) => string[]> = {
   edge: edgeProblems,
   tabular: tabularProblems,
   number: numberProblems,
+  bench: benchProblems,
   // NFAs, products and minimising: many kinds, one folder (docs/ui/constructions.md).
   ...Object.fromEntries(CONSTRUCT_KINDS.map((k) => [k, constructProblems])),
 }
 
-export type FigureSpec = (MachineSpec & { kind?: undefined }) | PushdownSpec | TuringSpec | DecideSpec | MatchSpec | RevisionSpec | GrammarSpec | CompilerSpec | NetworkSpec | SqlFigureSpec | ConstructSpec | ChipSpec | ArraySpec | DetectorSpec | MergeSpec | EdgeSpec | TabularSpec | NumberSpec
+export type FigureSpec = (MachineSpec & { kind?: undefined }) | PushdownSpec | TuringSpec | DecideSpec | MatchSpec | RevisionSpec | GrammarSpec | CompilerSpec | NetworkSpec | SqlFigureSpec | ConstructSpec | ChipSpec | ArraySpec | DetectorSpec | MergeSpec | EdgeSpec | TabularSpec | NumberSpec | BenchSpec
 
 export function figureProblems(v: unknown): string[] {
   const kind = v && typeof v === 'object' ? (v as { kind?: unknown }).kind : undefined

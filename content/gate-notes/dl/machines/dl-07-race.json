@@ -1,0 +1,9 @@
+{
+  "kind": "bench",
+  "title": "Three converters measure the same voltage",
+  "hint": "Slide the input, then go clock by clock.",
+  "show": "race",
+  "start": {
+    "volts": 11.3
+  }
+}
