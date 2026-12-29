@@ -1,0 +1,25 @@
+/* The hard disk to work with: where to read, the time of each piece, and the two files. */
+.hd .wk { aspect-ratio: 16 / 10; }
+.hd-asks { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 20px; margin-bottom: 12px; }
+.hd-asks label { flex: 1 1 130px; color: var(--text-2); font-size: var(--t-sm); }
+.hd-asks label span { display: block; margin-bottom: 4px; }
+.hd-asks label b { color: var(--text); font-variant-numeric: tabular-nums; }
+.hd-asks input { width: 100%; accent-color: var(--text); }
+.hd-flat { overflow: hidden; border-radius: var(--r-md); }
+.hd-flat img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; }
+.hd-strip { display: flex; gap: 2px; height: 16px; margin-top: 12px; }
+.hd-strip i { min-width: 2px; border-radius: 3px; background: var(--k); opacity: .22; transition: opacity .2s; }
+.hd-strip i[data-past] { opacity: .8; }
+.hd-strip i[data-now] { opacity: 1; }
+.hd-strip:empty { border-radius: 3px; background: color-mix(in srgb, var(--text) 8%, transparent); }
+.hd [data-k='seek'] { --k: #e0a243; }
+.hd [data-k='wait'] { --k: #8b93a5; }
+.hd [data-k='read'] { --k: #3e86e0; }
+.hd-key { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 8px 0 0; color: var(--text-2); font-size: var(--t-sm); text-align: left; }
+.hd-key span::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; background: var(--k); }
+.hd-key b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.hd-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.hd-foot > div { margin: 0; font-size: var(--t-sm); font-variant-numeric: tabular-nums; text-align: left; }
+.hd-note { margin: 10px 0 0; color: var(--text-2); font-size: var(--t-sm); line-height: 1.5; text-align: left; }
+@container (max-width: 560px) { .hd .wk { aspect-ratio: 1; } .hd-asks { gap: 10px 12px; } .hd-asks label { flex-basis: 60px; } .hd-asks .lx-btn { flex: 1 1 100%; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .hd-strip i { transition: none; } }
