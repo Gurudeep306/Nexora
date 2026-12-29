@@ -4,49 +4,31 @@
   "title": "One partner for each row",
   "data": {
     "tables": {
-      "took": {
-        "cols": "roll* course*",
-        "rows": [
-          [
-            1,
-            "C1"
-          ],
-          [
-            1,
-            "C2"
-          ],
-          [
-            3,
-            "C1"
-          ],
-          [
-            3,
-            "C4"
-          ]
+      "booking": {
+        "of": "booking",
+        "cols": "pnr pid",
+        "keep": [
+          "4101",
+          "4102",
+          "4104",
+          "4105"
         ]
       },
-      "stud": {
-        "cols": "roll* name",
-        "rows": [
-          [
-            1,
-            "Asha"
-          ],
-          [
-            2,
-            "Ravi"
-          ],
-          [
-            3,
-            "Nisha"
-          ]
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name",
+        "keep": [
+          "1",
+          "2",
+          "3",
+          "8"
         ]
       }
     },
     "ask": [
       {
-        "name": "took ⋈ stud",
-        "expr": "took ⋈ stud"
+        "name": "booking ⋈ passenger",
+        "expr": "booking ⋈ passenger"
       }
     ]
   }

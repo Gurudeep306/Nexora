@@ -17,12 +17,12 @@ sources:
 updated: "2026-12-26"
 ---
 
-A student may start the project only after **every** course of the CS department. You have a list of who took what, and a list of the CS courses. Which roll numbers may start? $\sigma$ sees one row, a join sees a pair. “Every” needs the whole list.
+The railway thanks passengers who have booked **every** train that leaves Delhi. You have a list of who booked which train, and a list of the trains from Delhi. Who gets the letter? $\sigma$ sees one row, a join sees a pair. “Every” needs the whole list.
 
 :::why{#why}
-- **The problem:** “Suppliers of all parts”, “people with all the skills”, “students of every CS course”.
-- **The obvious way:** Join three times: a row with C1, a row with C2, a row with C3.
-- **Where it hurts:** Next year there are five courses and the query is wrong. The list belongs in a table, not in the query.
+- **The problem:** “Suppliers of all parts”, “people with all the skills”, “passengers of every train from Delhi”.
+- **The obvious way:** Join three times: a row with 29101, one with 29205, one with 29417.
+- **Where it hurts:** Next year there are five trains and the query is wrong. The list belongs in a table, not in the query.
 - **The idea:** Take the list as a second table and ask for the names that stand beside **each** of its entries: **division**.
 :::
 
@@ -35,14 +35,14 @@ A student may start the project only after **every** course of the CS department
 
 ## A checklist for everybody
 
-Give each student a copy of the list and tick off what they took. One empty box and the student is out.
+Give each passenger a copy of the list and tick off what they booked. One empty box and the passenger is out.
 
 :::machine{#fig-div-walk spec="dbms-04-div-walk" depth="quick"}
 :::
 
-- More than the list is fine. Nisha has C4, which stands on the list of EE, and C1 beside it.
-- The answer has only the roll number. The list was the question, so its column is gone.
-- Divide by a shorter list and **more** students can pass, not fewer.
+- More than the list is fine. For the short list only 29101 counts, and Asha’s other trains do no harm.
+- The answer has only the passenger number. The list was the question, so its column is gone.
+- Divide by a shorter list and **more** passengers can pass, not fewer.
 
 ## Why is it called division?
 
@@ -213,23 +213,23 @@ $$r \div s \;=\; \pi_{X}(r) \;-\; \pi_{X}\big((\pi_{X}(r) \times s) - r\big)$$
 :::
 
 ::::example{#ex-holes level="medium" title="Count the holes" depth="quick"}
-Six students stand in $took$, and the list has 3 courses. 9 of the pairs from the list stand in $took$. Rolls 2, 3, 4 and 6 miss something. How large is each part of the formula?
+Seven passengers stand in $went$, and the list has 3 trains. 9 of the pairs from the list stand in $went$. All but 1 and 5 miss something. How large is each part of the formula?
 
 
 :::step{why="$\pi_{X}(r) \times s$"}
-$6 \cdot 3 = 18$ pairs
+$7 \cdot 3 = 21$ pairs
 :::
 
 :::step{why="Strike the real ones."}
-9 holes
+12 holes
 :::
 
 :::step{why="Whose holes?"}
-4 students, with 1, 2, 3 and 3 holes
+5 passengers, with 2, 2, 2, 3 and 3 holes
 :::
 
 :::answer
-**$6 - 4 = 2$ students** have everything: 1 and 5.
+**$7 - 5 = 2$ passengers** have everything: 1 and 5.
 :::
 ::::
 
@@ -294,10 +294,10 @@ $\{e_2, e_4\}$ and $\{e_2\}$. For “who has **all**” both give $e_1$, unless 
 ::::
 
 ::::example{#ex-joins-in-formula view="row" level="gate" title="Which operators are needed?" adds="÷ adds no power" depth="quick"}
-Can “students who took every course” be written with only $\sigma, \pi, \times, \bowtie$ and $\cup$?
+Can “passengers who booked every train” be written with only $\sigma, \pi, \times, \bowtie$ and $\cup$?
 
 
-:::step{why="Add a new course that nobody took."}
+:::step{why="Add a new train that nobody booked."}
 The answer must become **empty**.
 :::
 

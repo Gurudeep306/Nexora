@@ -1,28 +1,40 @@
 {
   "kind": "database",
   "view": "algebra/rows",
-  "title": "Who teaches which course?",
+  "title": "Who holds which booking?",
   "hint": "Switch from all pairs to the pairs that fit.",
   "wide": true,
   "data": {
     "tables": {
-      "course": {
-        "ask": "ρ[c(course, tid)](π[course_id, teacher_id](σ[course_id = 'C1' ∨ course_id = 'C2' ∨ course_id = 'C3' ∨ course_id = 'C6'](course)))"
+      "booking": {
+        "of": "booking",
+        "cols": "pnr pid",
+        "keep": [
+          "4101",
+          "4103",
+          "4104"
+        ]
       },
-      "teacher": {
-        "ask": "ρ[t(tid, name)](π[teacher_id, name](σ[dept_id = 'CS'](teacher)))"
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name",
+        "keep": [
+          "1",
+          "2",
+          "8"
+        ]
       }
     },
     "label": "Operator",
     "ask": [
       {
         "name": "× all pairs",
-        "expr": "course × teacher"
+        "expr": "booking × passenger"
       },
       {
         "name": "⋈ only what fits",
-        "expr": "course ⋈ teacher",
-        "end": "C6 has no teacher yet and Kabir has no course: both are gone."
+        "expr": "booking ⋈ passenger",
+        "end": "Zoya has no booking, so passenger 8 is gone."
       }
     ]
   }

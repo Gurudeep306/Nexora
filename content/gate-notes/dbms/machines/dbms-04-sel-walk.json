@@ -1,29 +1,29 @@
 {
   "kind": "database",
   "view": "algebra/rows",
-  "title": "Who is in the second year?",
+  "title": "Who lives in Delhi?",
   "hint": "Then ask the second question, about two columns at once.",
   "wide": true,
   "data": {
     "tables": {
-      "student": {
-        "of": "student",
-        "cols": "roll name year cgpa"
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name city"
       }
     },
     "label": "σ asks",
     "ask": [
       {
-        "name": "year = 2",
-        "expr": "σ[year = 2](student)"
+        "name": "city = 'Delhi'",
+        "expr": "σ[city = 'Delhi'](passenger)"
       },
       {
-        "name": "cgpa > 8 ∧ year = 2",
-        "expr": "σ[cgpa > 8 ∧ year = 2](student)"
+        "name": "city = 'Delhi' ∧ pid > 4",
+        "expr": "σ[city = 'Delhi' ∧ pid > 4](passenger)"
       },
       {
-        "name": "cgpa > 9 ∨ year = 1",
-        "expr": "σ[cgpa > 9 ∨ year = 1](student)"
+        "name": "city = 'Jaipur' ∨ pid = 8",
+        "expr": "σ[city = 'Jaipur' ∨ pid = 8](passenger)"
       }
     ]
   }

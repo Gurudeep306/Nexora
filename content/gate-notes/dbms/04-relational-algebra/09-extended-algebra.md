@@ -17,7 +17,7 @@ sources:
 updated: "2026-12-26"
 ---
 
-“What does each department spend on salaries?” You have $\sigma, \pi, \bowtie, -$ and $\div$, and none of them can add two numbers. Is that a gap in what you know, or a gap in the language? It is a gap in the language. This lesson shows where algebra ends, and what is added so that it can count.
+“How much came in by UPI, by card and in cash?” You have $\sigma, \pi, \bowtie, -$ and $\div$, and none of them can add two numbers. Is that a gap in what you know, or a gap in the language? It is a gap in the language. This lesson shows where algebra ends, and what is added so that it can count.
 
 :::why{#why}
 - **The problem:** People ask for sums, averages and counts, and for “everything that can be reached”.
@@ -35,13 +35,13 @@ updated: "2026-12-26"
 
 ## One pile, one row
 
-$\gamma_{dept\_id;\ count(*) \to n}(teacher)$ has two parts. Before the semicolon stands what the piles are made by. Behind it stands what is calculated, and the name of the new column.
+$\gamma_{method;\ count(*) \to n}(payment)$ has two parts. Before the semicolon stands what the piles are made by. Behind it stands what is calculated, and the name of the new column.
 
 :::machine{#fig-ext-piles spec="dbms-04-ext-piles" depth="quick"}
 :::
 
-- The number of rows is the number of **different** values of $dept\_id$, here 3.
-- Only the grouping columns and the results are left. $name$ is gone, because a pile has several names.
+- The number of rows is the number of **different** values of $method$, here 3.
+- Only the grouping columns and the results are left. $pay\_id$ is gone, because a pile has several of them.
 - Without grouping columns, everything is one pile, and one row comes out.
 
 ## Sets forget, bags count
@@ -51,7 +51,7 @@ A set holds each row once. That was pleasant so far. As soon as you add, it is d
 :::machine{#fig-ext-bag spec="dbms-04-ext-bag" depth="quick"}
 :::
 
-Two teachers earn 70000. If you first keep only the salaries, the two rows become one, and one salary is missing in the sum. So the extended algebra works with **bags** and has a sign of its own for removing copies: $\delta$.
+Two of the payments are 540 rupees. If you first keep only the amounts, the two rows become one, and 540 rupees are missing in the sum. So the extended algebra works with **bags** and has a sign of its own for removing copies: $\delta$.
 
 :::intuition{#picture title="Keep this picture" depth="quick"}
 The cash desk of a shop. $\sigma$ and $\pi$ sort the receipts, $\bowtie$ staples them together. $\gamma$ is the adding machine: a pile goes in, one number comes out. And throwing away “equal” receipts before adding is a bad idea.
@@ -227,15 +227,15 @@ Read it in the order FROM, WHERE, SELECT and write from the inside to the outsid
 :::
 
 ::::example{#ex-forgot view="row" level="easy" title="A condition is missing" adds="the comma alone joins nothing" depth="quick"}
-$stud \times dept$ with only $block = A$ as the condition: which names come out?
+$train \times station$ with only $city = Delhi$ as the condition: which train numbers come out?
 
 
-:::step{why="No condition ties a student to their department."}
-Everybody stands beside block A.
+:::step{why="No condition ties a train to its station."}
+Every train stands beside Delhi.
 :::
 
 :::answer
-**All three names.** The missing $did = id$ is the most frequent mistake with commas.
+**All three trains.** The missing $from\_code = code$ is the most frequent mistake with commas.
 :::
 
 :::machine{#fig-ext-x-forgot spec="dbms-04-ext-x-forgot" depth="quick"}
@@ -287,7 +287,7 @@ $\pi_{A}(r) = \{1, 2\}$
 
 ## Grouping with γ
 
-**Picture it:** you want the departments with at least two teachers who earn over 65000. There are two tests here. “Over 65000” is about **one** teacher and happens before the piles are made. “At least two” is about a **pile** and can only happen afterwards.
+**Picture it:** you want the methods with at least two payments over 1000 rupees. There are two tests here. “Over 1000” is about **one** payment and happens before the piles are made. “At least two” is about a **pile** and can only happen afterwards.
 
 :::machine{#fig-ext-having spec="dbms-04-ext-having" depth="quick"}
 :::
@@ -299,19 +299,19 @@ In SQL the inner one is WHERE and the outer one is HAVING.
 :::
 
 ::::example{#ex-two-tests level="medium" title="The order matters" depth="quick"}
-$teacher$ has CS: 90000, 70000, 70000, EE: 80000, ME: 60000. Which departments have an average over 70000? And which have at least two teachers over 65000?
+$payment$ has Card: 2150, 1180, 540, and Cash: 540, 310. UPI has 8 payments, three of them over 1000, and they add up to 5470. Which methods have an average over 700? And which have at least two payments over 1000?
 
 
-:::step{why="$230000 / 3$ for CS, the others have one teacher each."}
-Averages: CS 76666.67, EE 80000, ME 60000.
+:::step{why="Divide each sum by its count."}
+Averages: Card 1290, Cash 425, UPI 683.75.
 :::
 
-:::step{why="ME has only 60000."}
-Over 65000: three in CS, one in EE.
+:::step{why="Cash has nothing over 1000."}
+Over 1000: two by Card, three by UPI.
 :::
 
 :::answer
-Average over 70000: **CS and EE**. At least two: **CS**. The second one needs a $\sigma$ on both sides of $\gamma$.
+Average over 700: **Card**. At least two over 1000: **Card and UPI**. The second one needs a $\sigma$ on both sides of $\gamma$.
 :::
 ::::
 
@@ -323,9 +323,9 @@ GATE asks about grouping in SQL questions rather than with the sign $\gamma$. Th
 Ask: can I decide it with a single row in my hand? Then the $\sigma$ stands inside. If I need the whole pile, it stands outside.
 
 
-- **Works when:** the sentence has two numbers in it, such as “at least 2 … over 65000”.
+- **Works when:** the sentence has two numbers in it, such as “at least 2 … over 1000”.
 - **Fails when:** a test on the grouping column itself. It gives the same result on both sides, and inside is cheaper.
-- **Example:** $\sigma_{n \ge 2}(\gamma_{dept;\ count(*) \to n}(\sigma_{sal > 65000}(t)))$
+- **Example:** $\sigma_{n \ge 2}(\gamma_{method;\ count(*) \to n}(\sigma_{amount > 1000}(t)))$
 :::
 
 :::trick{#trick-star-or-column title="count(*) or count(column)?" depth="quick"}
@@ -361,20 +361,20 @@ $140 / 2 = 70$
 :::
 ::::
 
-::::example{#ex-zero view="row" level="medium" title="A department with nobody" adds="after an outer join, count a column of the other side" depth="quick"}
-Every department with its number of students, also 0. Why does $count(*)$ give 1 for CE?
+::::example{#ex-zero view="row" level="medium" title="A passenger without a booking" adds="after an outer join, count a column of the other side" depth="quick"}
+Every passenger with the number of their bookings, also 0. Why does $count(*)$ give 1 for passenger 8?
 
 
-:::step{why="$dept \mathrel{⟕} stud$ keeps CE with a padded row."}
+:::step{why="$passenger \mathrel{⟕} booking$ keeps 8 with a padded row."}
 One row, so $count(*) = 1$.
 :::
 
-:::step{why="$roll$ is NULL there."}
-$count(roll) = 0$
+:::step{why="$pnr$ is NULL there."}
+$count(pnr) = 0$
 :::
 
 :::answer
-Use $\gamma_{did;\ count(roll) \to n}(dept \mathrel{⟕} stud)$: CS 2, EE 1, CE 0.
+Use $\gamma_{pid;\ count(pnr) \to n}(passenger \mathrel{⟕} booking)$: 2 for number 2, 1 for number 6, 0 for number 8.
 :::
 
 :::machine{#fig-ext-x-zero spec="dbms-04-ext-x-zero" depth="quick"}

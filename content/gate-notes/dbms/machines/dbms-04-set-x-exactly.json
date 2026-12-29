@@ -5,10 +5,10 @@
   "data": {
     "tables": {
       "two": {
-        "ask": "π[a.course_id](ρ[a](enrolled) ⋈[a.course_id = b.course_id ∧ a.roll < b.roll] ρ[b](enrolled))"
+        "ask": "π[a.train_no](ρ[a](booking) ⋈[a.train_no = b.train_no ∧ a.pnr < b.pnr] ρ[b](booking))"
       },
       "three": {
-        "ask": "π[a.course_id](ρ[a](enrolled) ⋈[a.course_id = b.course_id ∧ a.roll < b.roll] ρ[b](enrolled) ⋈[b.course_id = c.course_id ∧ b.roll < c.roll] ρ[c](enrolled))"
+        "ask": "π[a.train_no](ρ[a](booking) ⋈[a.train_no = b.train_no ∧ a.pnr < b.pnr] ρ[b](booking) ⋈[b.train_no = c.train_no ∧ b.pnr < c.pnr] ρ[c](booking))"
       }
     },
     "ask": [

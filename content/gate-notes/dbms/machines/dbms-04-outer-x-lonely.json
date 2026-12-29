@@ -4,42 +4,30 @@
   "title": "Ask for the empty place",
   "data": {
     "tables": {
-      "stud": {
-        "cols": "roll* name",
-        "rows": [
-          [
-            1,
-            "Asha"
-          ],
-          [
-            7,
-            "Ravi"
-          ],
-          [
-            8,
-            "Zoya"
-          ]
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name",
+        "keep": [
+          "1",
+          "2",
+          "8"
         ]
       },
-      "took": {
-        "cols": "roll* course*",
-        "rows": [
-          [
-            1,
-            "C1"
-          ],
-          [
-            1,
-            "C2"
-          ]
+      "booking": {
+        "of": "booking",
+        "cols": "pnr pid",
+        "keep": [
+          "4101",
+          "4102",
+          "4104"
         ]
       }
     },
     "tree": false,
     "ask": [
       {
-        "name": "nothing taken",
-        "expr": "π[name](σ[course is null](stud ⟕ took))"
+        "name": "nothing booked",
+        "expr": "π[name](σ[pnr is null](passenger ⟕ booking))"
       }
     ]
   }

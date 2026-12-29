@@ -2,23 +2,20 @@
   "kind": "database",
   "view": "algebra/missing",
   "title": "Look for the holes",
-  "hint": "Follow one student with a hole.",
+  "hint": "Follow one passenger with a hole.",
   "wide": true,
   "data": {
     "tables": {
-      "took": {
-        "ask": "ρ[k(roll, course)](π[roll, course_id](enrolled))"
+      "went": {
+        "ask": "π[pid, train_no](booking)"
       },
-      "cs": {
-        "ask": "ρ[k(course)](π[course_id](σ[dept_id = 'CS'](course)))"
-      },
-      "ee": {
-        "ask": "ρ[k(course)](π[course_id](σ[dept_id = 'EE'](course)))"
+      "delhi": {
+        "ask": "π[train_no](σ[from_code = 'NDLS'](train))"
       }
     },
-    "have": "took",
-    "need": "cs",
-    "ask": "Who took every CS course?",
-    "end": "This is took ÷ cs, made of ×, − and π."
+    "have": "went",
+    "need": "delhi",
+    "ask": "Who has booked every train from Delhi?",
+    "end": "This is went ÷ delhi, made of ×, − and π."
   }
 }

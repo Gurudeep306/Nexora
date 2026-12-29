@@ -1,54 +1,38 @@
 {
   "kind": "database",
   "view": "algebra/run",
-  "title": "The department with nobody",
+  "title": "The passenger with no booking",
   "data": {
     "tables": {
-      "dept": {
-        "cols": "did* title",
-        "rows": [
-          [
-            "CS",
-            "Computing"
-          ],
-          [
-            "EE",
-            "Electrical"
-          ],
-          [
-            "CE",
-            "Civil"
-          ]
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name",
+        "keep": [
+          "2",
+          "6",
+          "8"
         ]
       },
-      "stud": {
-        "cols": "roll* did",
-        "rows": [
-          [
-            1,
-            "CS"
-          ],
-          [
-            2,
-            "CS"
-          ],
-          [
-            3,
-            "EE"
-          ]
+      "booking": {
+        "of": "booking",
+        "cols": "pnr pid",
+        "keep": [
+          "4104",
+          "4111",
+          "4113"
         ]
       }
     },
     "tree": false,
     "ask": [
       {
-        "name": "count(roll)",
-        "expr": "γ[did; count(roll) → n](dept ⟕ stud)"
+        "name": "count(pnr)",
+        "expr": "γ[pid; count(pnr) → n](passenger ⟕ booking)"
       },
       {
         "name": "count(*)",
-        "expr": "γ[did; count(*) → n](dept ⟕ stud)",
-        "end": "The padded row of CE is counted as a student."
+        "expr": "γ[pid; count(*) → n](passenger ⟕ booking)",
+        "end": "The padded row of passenger 8 is counted as a booking."
       }
     ]
   }

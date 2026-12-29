@@ -4,37 +4,21 @@
   "title": "The forgotten condition",
   "data": {
     "tables": {
-      "stud": {
-        "cols": "roll* name did",
-        "rows": [
-          [
-            1,
-            "Asha",
-            "CS"
-          ],
-          [
-            2,
-            "Ravi",
-            "CS"
-          ],
-          [
-            3,
-            "Nisha",
-            "EE"
-          ]
+      "train": {
+        "of": "train",
+        "cols": "train_no from_code",
+        "keep": [
+          "29101",
+          "29205",
+          "29311"
         ]
       },
-      "dept": {
-        "cols": "id* block",
-        "rows": [
-          [
-            "CS",
-            "A"
-          ],
-          [
-            "EE",
-            "B"
-          ]
+      "station": {
+        "of": "station",
+        "cols": "code city",
+        "keep": [
+          "NDLS",
+          "MMCT"
         ]
       }
     },
@@ -42,8 +26,8 @@
     "ask": [
       {
         "name": "no join condition",
-        "expr": "π[name](σ[block = 'A'](stud × dept))",
-        "end": "Nisha is here, although her department is in block B."
+        "expr": "π[train_no](σ[city = 'Delhi'](train × station))",
+        "end": "29311 is here, although it leaves from Mumbai."
       }
     ]
   }

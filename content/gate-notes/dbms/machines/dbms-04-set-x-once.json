@@ -4,22 +4,25 @@
   "title": "Names that stand once",
   "data": {
     "tables": {
-      "student": {
-        "of": "student",
-        "cols": "roll name",
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name",
         "keep": [
           "1",
           "2",
           "3",
-          "7"
+          "6"
         ]
+      },
+      "twice": {
+        "ask": "π[p1.name](ρ[p1](passenger) ⋈[p1.name = p2.name ∧ p1.pid ≠ p2.pid] ρ[p2](passenger))"
       }
     },
     "tree": false,
     "ask": [
       {
         "name": "once",
-        "expr": "π[name](student) − π[s1.name](ρ[s1](student) ⋈[s1.name = s2.name ∧ s1.roll ≠ s2.roll] ρ[s2](student))"
+        "expr": "π[name](passenger) − ρ[twice(name)](twice)"
       }
     ]
   }

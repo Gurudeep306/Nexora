@@ -48,7 +48,7 @@ def as_a_sentence():
         b = ask("π[AuthorName](BOOKS ⋈ σ[HomeTown = 1](USERS ⋈ ISSUED))", db=db)
         assert b == {(k[2],) for k in books for i in issued for u in users if i[0] == k[0] and i[1] == u[0] and u[2] == 1}
     assert refused("σ[UserNo = 6](π[BookTitle](B))", B=("UserNo BookTitle", []))
-    assert one("π[name](σ[year = 2](student))") == {"Asha", "Ravi", "Kiran"}
+    assert one("π[name](σ[city = 'Delhi'](passenger))") == {"Asha Verma", "Divya Rao", "Ravi Kumar"}
 
 
 @proves("trick-key-in-pi", "ex-copies", "ex-bounds")
@@ -57,8 +57,8 @@ def key_or_values():
     for db in some(300, {"r": "A* B C"}):
         n = len(db["r"][1])
         assert len(ask("π[A, B](r)", db=db)) == n and len(ask("π[B, C](r)", db=db)) == len({r[1:] for r in db["r"][1]})
-    assert len(ask("π[roll, year](student)")) == 8 and len(ask("π[year](student)")) == len(ask("π[year](π[roll, year](student))")) == 3
-    assert shown("sel-x-copies") == {(90000,), (70000,), (80000,), (60000,)}
+    assert len(ask("π[pid, city](passenger)")) == 8 and len(ask("π[city](passenger)")) == len(ask("π[city](π[pid, city](passenger))")) == 4
+    assert shown("sel-x-copies") == {(540,), (1180,), (310,), (2150,), (1490,)}
 
     def bounds(rows, b, c):
         most = [(i, i % b, i // b % c) for i in range(rows)]
@@ -75,8 +75,7 @@ def key_or_values():
 @proves("ex-null")
 def null_passes_nothing():
     """Zoya's department is NULL."""
-    assert len(shown("sel-x-null")) == 4 and len(ask("σ[dept_id = 'CS'](student)")) == 3 and len(ask("student")) == 8
-    assert len(ask("σ[dept_id = 'EE'](student)")) == len(ask("σ[dept_id = 'ME'](student)")) == 2
+    assert len(shown("sel-x-null")) == 6 and ask("π[name](σ[phone = '90000 11001'](passenger))") == {("Asha Verma",)} and ask("π[name](σ[phone is null](passenger))") == {("Imran Khan",)}
 
 
 @proves("ex-both")
@@ -200,7 +199,7 @@ def self_pairs():
     db = {"e": (["regno", "name"], [(1, "Asha"), (2, "Ravi"), (3, "Nisha"), (7, "Ravi")])}
     for test in ("p1.name = p2.name", "p1.regno ≠ p2.regno"):
         assert len(ask(f"π[p1.name](σ[{test}](ρ[p1](e) × ρ[p2](e)))", db=db)) == 3
-    assert shown("set-x-once") == {("Asha",), ("Nisha",)} and {(r[0], r[2]) for r in shown("set-x-pay")} == {("Arun", "Kabir")}
+    assert shown("set-x-once") == {("Asha Verma",), ("Meera Nair",)} and {(r[0], r[2]) for r in shown("set-x-pay")} == {(29101, 29102)}
 
 
 def at_least(k, t="Person", by="city", key_="pid"):
@@ -227,8 +226,8 @@ def fingers():
     pick("cse-2024-2-cs-35", {"A": False, "B": at_least(3).count("×") == 2, "C": False, "D": False})
     d = FIGS["set-x-two"]
     db = of_figure(d["tables"])
-    got = lambda k: one(at_least(k, "enrolled", "course_id", "roll"), db=db)  # noqa: E731
-    assert got(2) == {"C1", "C2", "C3", "C4"} and got(3) == {"C1", "C3"} and {c for (c,) in shown("set-x-exactly")} == got(2) - got(3) == {"C2", "C4"}
+    got = lambda k: one(at_least(k, "booking", "train_no", "pnr"), db=db)  # noqa: E731
+    assert got(2) == {29101, 29205, 29311, 29417} and got(3) == {29101, 29205} and {c for (c,) in shown("set-x-exactly")} == got(2) - got(3) == {29311, 29417}
 
 
 # ─────────────────────────────────────────────────────────── 3  joins
@@ -301,9 +300,9 @@ def lost_tie():
 @proves("ex-early")
 def close_early():
     """The two forms agree on random tables; without roll they do not."""
-    two = {"student": "roll name year", "took": "roll course_id"}
+    two = {"passenger": "pid name city", "booking": "pnr pid"}
     d = FIGS["join-x-early"]
-    assert differ(d["a"], d["b"], two) is None and differ(d["a"], "π[name](π[name](student) ⋈ π[roll](took))", two)
+    assert differ(d["a"], d["b"], two) is None and differ(d["a"], "π[name](π[name](passenger) ⋈ π[pid](booking))", two)
 
 
 @proves("ex-false-rows")
@@ -392,7 +391,7 @@ def promised_partner():
     pick("cse-2004-cs-14", {o: t == (hi, lo) for o, t in {"A": (8, 8), "B": (120, 8), "C": (960, 8), "D": (960, 120)}.items()})
     assert len(ask("e ⋈ s", e=("roll cid", [(1, 1), (None, 2)]), s=("roll name", [(1, "a"), (2, "b")]))) == 1
     db, expr = fig("size-x-fk")
-    assert len(ask(expr, db=db)) == len(db["took"][1]) == 4
+    assert len(ask(expr, db=db)) == len(db["booking"][1]) == 4
     star = dict(E=("roll cid marks", [(r, c, 0) for r in range(200) for c in range(3)]), S=("roll name", [(r, "n") for r in range(200)]), C=("cid title", [(c, "t") for c in range(20)]))
     assert len(ask("S ⋈ E ⋈ C", **star)) == 600 and len(ask("S ⋈ C", **star)) == 4000
     emp = lambda name: dict(Emp=("eid name did", [(i, name, i % 5) for i in range(50)]), Dept=("did name", [(i, "d") for i in range(5)]))  # noqa: E731
@@ -446,7 +445,7 @@ def filter_places():
 @proves("ex-gaps", "ex-chain")
 def lonely_rows():
     """The empty place gives the antijoin; a later plain join throws the padded rows out."""
-    assert shown("outer-x-lonely") == {("Ravi",), ("Zoya",)} == ask("π[name](stud ▷ took)", db=fig("outer-x-lonely")[0])
+    assert shown("outer-x-lonely") == {("Zoya Sheikh",)} == ask("π[name](passenger ▷ booking)", db=fig("outer-x-lonely")[0])
     assert differ("π[A, B](σ[C is null](r ⟕ s))", "r ▷ s", RT) is None
     assert differ("(r ⟕ s) ⋈ t", "r ⋈ s ⋈ t", RT | {"t": "C D"}) is None
 
@@ -566,7 +565,7 @@ def follow_the_joins():
           ("π[EMP.eno](σ[EMP.eno = INVOLVED.eno ∧ INVOLVED.pno = 3](EMP × INVOLVED))", lambda t: {e[0] for e in t["EMP"] if (e[0], 3) in t["INVOLVED"]}))
     agree({"v": "who hotel", "s": "hotel snack", "l": "who snack"},
           ("π[who](v ⋈ s ⋈ l)", lambda t: {w for w, h in t["v"] if any((h, x) in t["s"] for a, x in t["l"] if a == w)}))
-    assert shown("write-x-top") == {("Asha",), ("Nisha",)} and shown("write-x-three") == {("Asha",)}
+    assert shown("write-x-top") == {("Divya Rao",), ("Ravi Kumar",)} and shown("write-x-three") == {("Asha",)}
     db, _ = fig("write-x-extra")
     assert len(ask("course ⋈ teach", db=db)) == 1 and len(ask("course ⋈[course.tid = teach.tid] teach", db=db)) == 2
 
@@ -584,7 +583,7 @@ def say_the_opposite():
     job = {"ST": "roll* name deg", "I": "firm roll day", "O": "firm roll pay"}
     agree(job, ("π[roll, name](ST ⋈ (π[roll](I) − π[roll](O)))", lambda t: {s[:2] for s in t["ST"] if s[0] in {i[1] for i in t["I"]} and s[0] not in {o[1] for o in t["O"]}}))
     assert differ("π[roll](I) − π[roll](O)", "π[roll](ST) − π[roll](O)", job) and differ("π[roll](I) − π[roll](O)", "π[roll](π[firm, roll](I) − π[firm, roll](O))", job)
-    assert shown("write-x-only") == {(1,)} and shown("write-x-never") == {(4,)}
+    assert shown("write-x-only") == {(5,)} and shown("write-x-never") == {(8,)}
 
 
 @proves("trick-rows-or-one", "trick-counterexample", "cse-2002-b-63-a-ii", "cse-1991-b-12-b", "ex-namesakes", "ex-offers", "ex-one-city")
@@ -600,7 +599,7 @@ def two_rows_two_answers():
            lambda t: {p[0] for p in t["P"] for x in t["SP"] for s in t["S"] if x[2] == p[0] and x[0] == s[0] and s[2] != p[2]}))
     for one_row in some(100, supply):
         assert not ask("σ[pr = 1 ∧ pr = 2](SP)", db=one_row)
-    assert shown("write-x-names") == {("Asha",), ("Ravi",)} and ask("π[roll](σ[course = 'C1'](took)) ∩ π[roll](σ[course = 'C2'](took))", db=fig("write-x-names")[0]) == {(1,)}
+    assert shown("write-x-names") == {("Ravi Kumar",)} and not ask("π[pid](σ[status = 'CAN'](open)) ∩ π[pid](σ[status = 'WL'](open))", db=fig("write-x-names")[0])
     assert shown("write-x-offers") == {(1,)}
 
 
@@ -686,7 +685,7 @@ def comma_is_a_product():
         right &= ask("π[a, c](σ[r.b ≤ s.b](r × s))", db=db) == want
     assert right and any(ask("π[a, c](σ[r.b ≤ s.b](r ⋈[r.b = s.b] s))", db=db) != set(in_sql(q, db)) for db in some(50, schema))
     key("cse-2003-cs-30", "A" if right else "?")  # C and D would need equal columns
-    assert shown("ext-x-forgot") == {("Asha",), ("Ravi",), ("Nisha",)}
+    assert shown("ext-x-forgot") == {(29101,), (29205,), (29311,)}
     rows = {"r": ("A B", [(1, "x"), (1, "y"), (2, "x")])}
     assert len(in_sql("select A from r", rows)) == 3 and len(ask("π[A](r)", db=rows)) == len(in_sql("select distinct A from r", rows)) == 2
     assert differ("π[r.A](σ[r.A = s.A](r × s))", "π[A](r ⋈ s)", {"r": "A B", "s": "A C"}) is None and differ("π[r.A](σ[r.A = s.A](r × s))", "π[A](r ⋈ s)", {"r": "A B", "s": "A B"})
@@ -699,7 +698,7 @@ def rows_and_piles():
         assert ask("σ[n ≥ 2](γ[d; count(*) → n](σ[s > 1](t)))", db=db) == set(in_sql("select d, count(*) from t where s > 1 group by d having count(*) >= 2", db))
         assert ask("σ[d = 1](γ[d; count(*) → n](t))", db=db) == ask("γ[d; count(*) → n](σ[d = 1](t))", db=db)
     assert shown("ext-x-null") == {(3, 2, 70)}
-    assert shown("ext-x-zero") == {("CS", 2), ("EE", 1), ("CE", 0)} and ("CE", 1) in shown("ext-x-zero", 1)
+    assert shown("ext-x-zero") == {(2, 2), (6, 1), (8, 0)} and (8, 1) in shown("ext-x-zero", 1)
     most, least = [(i, i % 5, (i + i // 30) % 30) for i in range(100)], [(i, i % 5, i % 30) for i in range(100)]
     for rows, n in ((most, 100), (least, 30)):
         assert len({r[1] for r in rows}) == 5 and len({r[2] for r in rows}) == 30 and len(ask("γ[a, b; count(*) → n](r)", r=("i a b", rows))) == n

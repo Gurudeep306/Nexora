@@ -1,23 +1,23 @@
 {
   "kind": "database",
   "view": "algebra/rows",
-  "title": "The same pay in the same department",
+  "title": "Two trains, one price",
   "data": {
     "tables": {
-      "teacher": {
-        "of": "teacher",
-        "cols": "name salary",
+      "fare": {
+        "of": "fare",
+        "cols": "train_no amount",
         "keep": [
-          "T1",
-          "T2",
-          "T5"
+          "29101-CC",
+          "29102-CC",
+          "29205-3A"
         ]
       }
     },
     "ask": [
       {
         "name": "pairs",
-        "expr": "ρ[a](teacher) ⋈[a.salary = b.salary ∧ a.name < b.name] ρ[b](teacher)"
+        "expr": "ρ[a(t1, a1)](fare) ⋈[a1 = a2 ∧ t1 < t2] ρ[b(t2, a2)](fare)"
       }
     ]
   }

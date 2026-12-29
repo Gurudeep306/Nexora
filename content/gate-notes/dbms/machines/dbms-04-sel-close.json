@@ -2,33 +2,33 @@
   "kind": "database",
   "view": "algebra/rows",
   "title": "Close the columns nobody asked for",
-  "hint": "Try roll: why does no row melt there?",
+  "hint": "Try pid: why does no row melt there?",
   "wide": true,
   "data": {
     "tables": {
-      "student": {
-        "of": "student",
-        "cols": "roll name year cgpa"
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name city"
       }
     },
     "label": "π keeps",
     "ask": [
       {
         "name": "name",
-        "expr": "π[name](student)"
+        "expr": "π[name](passenger)"
       },
       {
-        "name": "year",
-        "expr": "π[year](student)"
+        "name": "city",
+        "expr": "π[city](passenger)"
       },
       {
-        "name": "year, cgpa",
-        "expr": "π[year, cgpa](student)"
+        "name": "name, city",
+        "expr": "π[name, city](passenger)"
       },
       {
-        "name": "roll",
-        "expr": "π[roll](student)",
-        "end": "The roll number is a key, so no two rows can become equal."
+        "name": "pid",
+        "expr": "π[pid](passenger)",
+        "end": "The passenger number is a key, so no two rows can become equal."
       }
     ]
   }

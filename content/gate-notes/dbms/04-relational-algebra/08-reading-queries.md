@@ -37,13 +37,13 @@ An exam prints one long line of signs and four English sentences. All four sound
 
 The expression below looks hard only as long as it is one piece.
 
-$$\pi_{id}\big(emp \bowtie_{age > age1} \rho_{b(id1, age1)}(emp)\big)$$
+$$\pi_{train}\big(fare \bowtie_{amount > amount1} \rho_{b(train1, amount1)}(fare)\big)$$
 
 1. $\rho$: a second copy of the same table. Call it “the others”.
-2. $\bowtie$ with $age > age1$: an employee beside somebody **younger**.
-3. $\pi_{id}$: the employees who found **at least one** such partner.
+2. $\bowtie$ with $amount > amount1$: a train beside one that is **cheaper**.
+3. $\pi_{train}$: the trains that found **at least one** such partner.
 
-So: “employees who are older than somebody”.
+So: “trains that cost more than some other”.
 
 :::machine{#fig-read-some spec="dbms-04-read-some" depth="quick"}
 :::
@@ -57,9 +57,9 @@ First read the right side. It names the people who are thrown out. Then the left
 :::machine{#fig-read-parts spec="dbms-04-read-parts" depth="quick"}
 :::
 
-- Right side: those who are older than somebody.
-- Left side: all employees.
-- Together: those who are older than **nobody**. So nobody is younger, and they have the smallest age.
+- Right side: those that cost more than some other.
+- Left side: all trains.
+- Together: those that cost more than **none**. So no other is cheaper, and they have the lowest price.
 
 :::intuition{#picture title="Keep this picture" depth="quick"}
 A knockout tournament. The join is the match, the $\pi$ writes down everybody who lost a match, and the minus sends them home. Whoever is left has never lost. Two players of equal strength can both be left.
@@ -73,7 +73,7 @@ A knockout tournament. The join is the match, the $\pi$ writes down everybody wh
 
 ## The smallest and the largest
 
-**Picture it:** algebra has no word for “maximum”. But every row can play against all rows of its table. Meet somebody younger and you are out. In the end only the youngest have never lost. Two who are equally young do not beat each other.
+**Picture it:** algebra has no word for “maximum”. But every row can play against all rows of its table. Meet somebody cheaper and you are out. Only the cheapest trains have never lost. Two equal prices do not beat each other.
 
 :::machine{#fig-read-none spec="dbms-04-read-none" depth="quick"}
 :::
@@ -85,19 +85,19 @@ Without the minus: everything that is **not** the largest. With $>$ in place of 
 :::
 
 ::::example{#ex-not-min level="medium" title="With and without the minus" depth="quick"}
-$emp(id, age)$ is $\{(e_1, 30), (e_2, 25), (e_3, 41), (e_4, 25)\}$. What does $\pi_{id}(emp \bowtie_{age > age1} \rho_{b(id1, age1)}(emp))$ return?
+Four trains cost 540, 540, 1180 and 1490 rupees: 29101, 29102, 29205 and 29417. What does $\pi_{train}(fare \bowtie_{amount > amount1} \rho_{b(train1, amount1)}(fare))$ return?
 
 
-:::step{why="$e_1$ is older than the two with 25, and $e_3$ than all others."}
-$e_1$ and $e_3$ find a partner.
+:::step{why="1180 is more than the two 540, and 1490 is more than all others."}
+29205 and 29417 find a partner.
 :::
 
-:::step{why="They are the youngest, and 25 is not greater than 25."}
-$e_2$ and $e_4$ find none.
+:::step{why="They are the cheapest, and 540 is not greater than 540."}
+29101 and 29102 find none.
 :::
 
 :::answer
-$\{e_1, e_3\}$: **everybody whose age is not the minimum.** Not the maximum, although $>$ stands there.
+$\{29205, 29417\}$: **every train whose price is not the minimum.** Not the maximum, although $>$ stands there.
 :::
 ::::
 

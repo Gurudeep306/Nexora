@@ -1,30 +1,30 @@
 {
   "kind": "database",
   "view": "algebra/rows",
-  "title": "Who took every course on the list?",
+  "title": "Who has booked every train from Delhi?",
   "hint": "Then divide by the shorter list.",
   "wide": true,
   "data": {
     "tables": {
-      "took": {
-        "ask": "ρ[k(roll, course)](π[roll, course_id](enrolled))"
+      "went": {
+        "ask": "π[pid, train_no](booking)"
       },
-      "cs": {
-        "ask": "ρ[k(course)](π[course_id](σ[dept_id = 'CS'](course)))"
+      "delhi": {
+        "ask": "π[train_no](σ[from_code = 'NDLS'](train))"
       },
-      "ee": {
-        "ask": "ρ[k(course)](π[course_id](σ[dept_id = 'EE'](course)))"
+      "jaipur": {
+        "ask": "π[train_no](σ[to_code = 'JP'](train))"
       }
     },
-    "label": "Course list of",
+    "label": "Trains",
     "ask": [
       {
-        "name": "CS",
-        "expr": "took ÷ cs"
+        "name": "from Delhi",
+        "expr": "went ÷ delhi"
       },
       {
-        "name": "EE",
-        "expr": "took ÷ ee"
+        "name": "to Jaipur",
+        "expr": "went ÷ jaipur"
       }
     ]
   }

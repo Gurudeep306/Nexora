@@ -6,31 +6,31 @@
   "wide": true,
   "data": {
     "tables": {
-      "student": {
-        "of": "student",
-        "cols": "roll name",
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name",
         "keep": [
           "1",
           "2",
           "3",
-          "7"
+          "6"
         ]
       }
     },
     "label": "Pairs with",
     "ask": [
       {
-        "name": "same name, other roll",
-        "expr": "ρ[s1](student) ⋈[s1.name = s2.name ∧ s1.roll ≠ s2.roll] ρ[s2](student)"
+        "name": "same name, other pid",
+        "expr": "ρ[p1](passenger) ⋈[p1.name = p2.name ∧ p1.pid ≠ p2.pid] ρ[p2](passenger)"
       },
       {
         "name": "same name only",
-        "expr": "ρ[s1](student) ⋈[s1.name = s2.name] ρ[s2](student)",
+        "expr": "ρ[p1](passenger) ⋈[p1.name = p2.name] ρ[p2](passenger)",
         "end": "Every row has met itself, so every name is here."
       },
       {
-        "name": "same name, smaller roll",
-        "expr": "ρ[s1](student) ⋈[s1.name = s2.name ∧ s1.roll < s2.roll] ρ[s2](student)",
+        "name": "same name, smaller pid",
+        "expr": "ρ[p1](passenger) ⋈[p1.name = p2.name ∧ p1.pid < p2.pid] ρ[p2](passenger)",
         "end": "Each pair stands here once."
       }
     ]

@@ -47,7 +47,7 @@
     "wrong": "giving the number of copies instead of the products between them",
     "lesson": "set-operations",
     "derive": "fig-set-fingers",
-    "example": "ex-two-courses"
+    "example": "ex-two-bookings"
   },
   {
     "id": "join-count",
@@ -147,7 +147,7 @@
     "wrong": "a σ with ≠, which finds a row and does not exclude a person",
     "lesson": "writing-queries",
     "derive": "fig-write-not",
-    "example": "ex-not-c1"
+    "example": "ex-not-booked"
   },
   {
     "id": "both",

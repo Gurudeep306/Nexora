@@ -1,46 +1,39 @@
 {
   "kind": "database",
   "view": "algebra/run",
-  "title": "Who has not taken C1?",
+  "title": "Who has not booked 29101?",
   "hint": "Who is wrongly in, and who is wrongly out?",
   "wide": true,
   "data": {
     "tables": {
-      "stud": {
-        "cols": "roll*",
-        "rows": [
-          [
-            1
-          ],
-          [
-            2
-          ],
-          [
-            3
-          ],
-          [
-            4
-          ]
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid",
+        "keep": [
+          "1",
+          "2",
+          "3",
+          "8"
         ]
       },
-      "took": {
-        "cols": "roll* course*",
+      "went": {
+        "cols": "pid* train_no*",
         "rows": [
           [
             1,
-            "C1"
+            29101
           ],
           [
             1,
-            "C2"
+            29205
           ],
           [
             2,
-            "C1"
+            29101
           ],
           [
             3,
-            "C2"
+            29205
           ]
         ]
       }
@@ -50,13 +43,13 @@
     "ask": [
       {
         "name": "σ and ≠",
-        "expr": "π[roll](σ[course ≠ 'C1'](took))",
-        "end": "1 took C1 as well and is wrongly in. 4 took nothing and is wrongly out."
+        "expr": "π[pid](σ[train_no ≠ 29101](went))",
+        "end": "1 booked 29101 as well and is wrongly in. 8 booked nothing and is wrongly out."
       },
       {
         "name": "a minus",
-        "expr": "π[roll](stud) − π[roll](σ[course = 'C1'](took))",
-        "end": "Right: everybody, without those who took C1."
+        "expr": "π[pid](passenger) − π[pid](σ[train_no = 29101](went))",
+        "end": "Right: everybody, without those who booked 29101."
       }
     ]
   }

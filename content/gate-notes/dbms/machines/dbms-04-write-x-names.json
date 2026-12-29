@@ -4,38 +4,16 @@
   "title": "Two people, one name",
   "data": {
     "tables": {
-      "took": {
-        "cols": "roll* name course*",
-        "rows": [
-          [
-            1,
-            "Asha",
-            "C1"
-          ],
-          [
-            1,
-            "Asha",
-            "C2"
-          ],
-          [
-            2,
-            "Ravi",
-            "C1"
-          ],
-          [
-            7,
-            "Ravi",
-            "C2"
-          ]
-        ]
+      "open": {
+        "ask": "π[pid, name, status](σ[status ≠ 'CNF'](booking ⋈ passenger))"
       }
     },
     "tree": false,
     "ask": [
       {
         "name": "by name",
-        "expr": "π[name](σ[course = 'C1'](took)) ∩ π[name](σ[course = 'C2'](took))",
-        "end": "Ravi is in, and no Ravi took both: these are roll 2 and roll 7."
+        "expr": "π[name](σ[status = 'CAN'](open)) ∩ π[name](σ[status = 'WL'](open))",
+        "end": "Ravi Kumar is in, and these are two people: number 2 and number 6."
       }
     ]
   }

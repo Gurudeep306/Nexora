@@ -2,24 +2,24 @@
   "kind": "database",
   "view": "algebra/swap",
   "title": "σ first or π first?",
-  "hint": "Let π keep only name, and ask about cgpa.",
+  "hint": "Let π keep only name, and ask about the city.",
   "wide": true,
   "data": {
     "tables": {
-      "student": {
-        "of": "student",
-        "cols": "roll name year cgpa"
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name city"
       }
     },
-    "table": "student",
+    "table": "passenger",
     "cols": [
-      "name, year",
+      "name, city",
       "name",
-      "name, cgpa"
+      "pid, name"
     ],
     "conds": [
-      "year = 2",
-      "cgpa > 8"
+      "city = 'Delhi'",
+      "pid > 4"
     ]
   }
 }
