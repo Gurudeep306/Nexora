@@ -149,6 +149,19 @@ When none of the four fits (an index as a tree, two sessions side by side, a cal
 | `joins/bands` | a number that falls into one band, with `BETWEEN` or half-open | `sql-04-b-bands` |
 | `joins/overlap` | a new booking against the ones that are there | `sql-04-d-overlap` |
 
+**Views for tables, keys and rules** (`views/schema.ts`; a `script` runs for real, so a refused statement shows PostgreSQL's own words):
+
+| View | Shows | Example |
+|---|---|---|
+| `schema/form` | a paper form becomes a `CREATE TABLE`, field by field | (for “create table”) |
+| `schema/blueprint` | the plan of several tables, read from the catalogue | (for “create table”) |
+| `schema/gate` | rows arrive one by one; the rule that stops one is named | `sql-09-c-ex-cross` |
+| `schema/enter` | the reader puts a row together; the rules are asked in PostgreSQL's order. A rule with `to` draws a line to the row it finds | `sql-09-f-enter` |
+| `schema/try` | the same with more fields and stages: every combination is asked in one query | `sql-09-try` |
+| `schema/arrows` | tables with foreign keys as lines, and what a delete does under each rule the reader picks (`stories`) | `sql-09-f-rules` |
+| `schema/flow` | a script, statement by statement: `read` lights the cells that are read, `from` lets a value travel from cell to cell, `links` draws the pairs | `sql-09-d-update` |
+| `schema/refused` | a task: which statements go through? | `sql-09-c-ex-task` |
+
 **Limits, checked by the build:** 14 steps, 3 panels a step, title 60 letters, reason 260, hint 160. It must fit a stage of **238 px** (a folded example
 on a phone), or 328 px with `"wide": true` for a figure that is never folded. No text under 11 px.
 

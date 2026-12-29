@@ -21,7 +21,7 @@
       },
       {
         "title": "Without WHERE",
-        "why": "Then every row passes. All trains cost 560 now, and the old fares are nowhere any more. PostgreSQL says only: UPDATE 4."
+        "why": "Then every row passes. All trains cost 560 now, and the old fares are nowhere any more.."
       }
     ]
   }

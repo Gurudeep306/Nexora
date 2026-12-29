@@ -30,7 +30,7 @@ are in [`docs/ui/sql-figures.md`](../../ui/sql-figures.md).
 | 13 | Interview patterns | `13-interview-patterns` | H | 6 | 20 | 0 | 0 |
 | 14 | Other databases, JSON and arrays | `14-other-databases` | H | 3 | 6 | 0 | 0 |
 | 15 | Mastery | `15-mastery` | Base | 3 | 3 | 0 | 0 |
-| | **Total** | | | **60** | **178** | **53** | **11** |
+| | **Total** | | | **60** | **179** | **53** | **11** |
 
 ## Chapter 1: First queries
 
