@@ -1,0 +1,34 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "The average, and a division by hand",
+  "hint": "10 + 11 + 14 = 35, and 35 ÷ 3 is not a whole number.",
+  "data": {
+    "setup": "CREATE TABLE t (x integer);\nINSERT INTO t VALUES (10), (11), (14);",
+    "names": [
+      "avg",
+      "sum divided by count"
+    ],
+    "asks": {
+      "r": "SELECT x FROM t ORDER BY x",
+      "a": "SELECT round(avg(x), 2) AS answer\nFROM t",
+      "b": "SELECT sum(x) / count(x) AS answer\nFROM t"
+    },
+    "first": [
+      "r"
+    ],
+    "lit": [
+      [
+        "avg(x)"
+      ],
+      [
+        "sum(x) / count(x)"
+      ]
+    ],
+    "say": [
+      "In PostgreSQL the average of integers is an exact decimal number. Here it is rounded to two places.",
+      "Both parts are integers, so the division gives an integer. The part after the point is cut off, not rounded.",
+      "Write avg(x), or make one side a decimal: 1.0 * sum(x) / count(x)."
+    ]
+  }
+}

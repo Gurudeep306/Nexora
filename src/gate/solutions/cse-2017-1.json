@@ -1804,7 +1804,7 @@
         "number": 2.6,
         "matchesKey": true
       },
-      "shortcut": "AVG of per-group counts = total rows / number of groups = 13/5.",
+      "shortcut": "The subquery lists the size of each department. The average of all group sizes is rows ÷ groups: 13 ÷ 5 = 2.6. No single size is needed.\n\n- **Works when:** the average is taken over the counts of all groups, and every row is in exactly one group.\n- **Fails when:** a HAVING or WHERE removes groups or rows first, or the column counted has NULLs.",
       "pitfalls": [
         "Averaging only the counts above 1, or dividing by 13 instead of the 5 departments.",
         "Getting stuck on the unusual alias syntax: EC simply names the grouped result."

@@ -4169,7 +4169,8 @@
         "`COUNT(*) > 5` counts offers, not students — a student with two offers would be counted twice.",
         "Putting the count condition in WHERE is illegal; aggregates go in HAVING."
       ],
-      "verification": "Degree with 6 students holding 9 offers passes (6 > 5); degree with 3 students holding 8 offers is rejected, which COUNT(*) would wrongly accept."
+      "verification": "Degree with 6 students holding 9 offers passes (6 > 5); degree with 3 students holding 8 offers is rejected, which COUNT(*) would wrongly accept.",
+      "shortcut": "“Each degree” is `GROUP BY sdegree`. “More than five students” tests a whole group, so it is a `HAVING`. An offer is not a student: write `COUNT(DISTINCT srollno)`.\n\n- **Works when:** the test needs a count, a sum or an average of the group.\n- **Fails when:** the test speaks about one row, such as an offer above some salary. That is a `WHERE`."
     },
     "cse-2002-b-64-a": {
       "approach": "Binary decomposition test: lossless iff $R_1\\cap R_2$ is a superkey of $R_1$ or of $R_2$.",

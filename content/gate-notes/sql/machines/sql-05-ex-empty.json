@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "No row goes in, one row comes out",
+  "hint": "Nobody has year 4. Still the answer has a row.",
+  "data": {
+    "db": "college",
+    "sql": "SELECT count(*), sum(cgpa)\nFROM student\nWHERE year = 4"
+  }
+}

@@ -4669,7 +4669,8 @@
       "pitfalls": [
         "COUNT(*) counts NULL rows, but AVG uses only the non-NULL values."
       ],
-      "verification": "The old average over non-NULL rows is 20; adding 5 to each gives 25."
+      "verification": "The old average over non-NULL rows is 20; adding 5 to each gives 25.",
+      "shortcut": "Cross out the NULL row before you do anything: it stays NULL after + 5, and avg does not see it. The other three have the average 20, and adding 5 to every value adds 5 to the average: 25.\n\n- **Works when:** the update adds the same number to every known value.\n- **Fails when:** the update writes a value in place of the NULL, as `coalesce(marks, 0) + 5` would. Then four rows count."
     },
     "it-2004-it-77": {
       "approach": "Build the precedence graph from conflicting pairs. A cycle rules out conflict serializability; a quick view check (who reads what, final writers) confirms that neither serial order is equivalent.",

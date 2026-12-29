@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "First the rows, then the count",
+  "hint": "Zoya has 8.8, but she is not in CS.",
+  "data": {
+    "db": "college",
+    "sql": "SELECT count(*), max(cgpa)\nFROM student\nWHERE dept_id = 'CS'"
+  }
+}

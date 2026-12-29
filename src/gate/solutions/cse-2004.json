@@ -3657,7 +3657,8 @@
       "pitfalls": [
         "Assuming the WHERE clause also applies to the subquery."
       ],
-      "verification": "The subquery has its own FROM with no WHERE and no reference to the outer row."
+      "verification": "The subquery has its own FROM with no WHERE and no reference to the outer row.",
+      "shortcut": "Give each `avg` its own FROM and WHERE. The outer one sees only men of one department. The inner one has no WHERE, so it sees the whole company.\n\n- **Works when:** the inner query names no table of the outer one.\n- **Fails when:** the inner query compares with the outer row, such as `e2.deptName = e1.deptName`. Then its average belongs to one department."
     },
     "cse-2004-cs-54": {
       "shortcut": "A has a new frame: 1 collision, 2 slots. B still has the old one: 2 collisions, 4 slots. A is first with $1 - \\frac{2 + 1}{2 \\cdot 4} = \\frac{5}{8}$.\n\n- **Works when:** A picks from the smaller window.\n- **Fails when:** the first race was a tie. Then both frames have 2 collisions, and both windows have 4 slots.",
