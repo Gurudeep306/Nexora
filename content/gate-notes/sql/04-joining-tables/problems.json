@@ -1182,6 +1182,9 @@
    "Who has none"
   ],
   "ask": "Print `dept_id`, `name` and `salary` of the best paid employees of each department. Do not use `max`, only joins. If two share the first place, print both. Leave out employees without a department.",
+  "avoid": [
+   "max"
+  ],
   "hints": [
    "Look for colleagues of the same department who earn **more**.",
    "Whoever finds nobody is the best. That is a `LEFT JOIN` with `IS NULL`.",
@@ -1299,6 +1302,374 @@
    {
     "name": "no prerequisites",
     "sql": "DELETE FROM prereq;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-05-s01",
+  "title": "The price of each seat",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "USING"
+  ],
+  "ask": "Print `train_no`, `seat_no`, `class` and the `amount` of the fare for every seat.",
+  "hints": [
+   "What does the fare depend on? Look at the key of `fare`.",
+   "`USING` can hold more than one column."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT train_no, seat_no, class, amount\nFROM seat\nJOIN fare USING (train_no, class);",
+    "name": "USING"
+   },
+   {
+    "sql": "SELECT train_no, seat_no, class, amount\nFROM seat NATURAL JOIN fare;",
+    "name": "NATURAL JOIN",
+    "note": "Right today. A new column with the same name in both tables would change it."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT train_no, seat_no, seat.class, amount FROM seat JOIN fare USING (train_no)",
+    "why": "A train with two classes has two fares. Each of its seats comes twice."
+   },
+   {
+    "sql": "SELECT seat.train_no, seat_no, class, amount FROM seat JOIN fare USING (class)",
+    "why": "The fare also depends on the train."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a second class on a train",
+    "sql": "INSERT INTO fare VALUES (29205, '2A', 1900); INSERT INTO seat VALUES (29205, 'A1-1', '2A');"
+   },
+   {
+    "name": "a class without seats",
+    "sql": "INSERT INTO fare VALUES (29311, '3A', 800);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-05-s02",
+  "title": "A station in your city",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Shared names"
+  ],
+  "ask": "Print the `name` of each passenger and the `code` of every station in their city.",
+  "hints": [
+   "Which column means the same in both tables? And which only has the same name?"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT p.name, s.code\nFROM passenger p\nJOIN station s USING (city);",
+    "name": "USING"
+   },
+   {
+    "sql": "SELECT p.name, s.code\nFROM passenger p\nJOIN station s ON s.city = p.city;",
+    "name": "ON"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT name, code FROM passenger NATURAL JOIN station",
+    "why": "`name` is shared too: the passenger would have to be called like the station."
+   },
+   {
+    "sql": "SELECT p.name, s.code FROM passenger p LEFT JOIN station s USING (city)",
+    "why": "Passengers from a city without a station are in your list, with `NULL`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two stations in one city",
+    "sql": "INSERT INTO station VALUES ('NZM', 'Hazrat Nizamuddin', 'Delhi');"
+   },
+   {
+    "name": "a passenger from elsewhere",
+    "sql": "UPDATE passenger SET city = 'Pune' WHERE pid = 1;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-05-s03",
+  "title": "The refund",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE cancelled (\n  pnr   integer PRIMARY KEY,\n  hours numeric NOT NULL\n);\nCREATE TABLE refund (\n  from_h  integer NOT NULL,\n  to_h    integer,\n  percent integer NOT NULL\n);\nINSERT INTO cancelled VALUES (4107, 18), (4110, 60), (4113, 30), (4102, 12), (4104, 3.5);\nINSERT INTO refund VALUES (0, 12, 0), (12, 24, 50), (24, 48, 75), (48, NULL, 100);",
+  "tags": [
+   "Range join"
+  ],
+  "ask": "Print `pnr` and `percent` for every cancelled ticket. A row of `refund` holds from `from_h` up to, but not including, `to_h`. The last row has no upper end: its `to_h` is `NULL`.",
+  "hints": [
+   "`c.hours >= r.from_h AND …`",
+   "`60 < NULL` is not true. Allow the open end with `OR`, and mind the brackets."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT c.pnr, r.percent\nFROM cancelled c\nJOIN refund r\n  ON c.hours >= r.from_h\n  AND (c.hours < r.to_h OR r.to_h IS NULL);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT c.pnr, r.percent FROM cancelled c JOIN refund r ON c.hours >= r.from_h AND c.hours < r.to_h",
+    "why": "The tickets of the last row are missing: nothing is less than `NULL`."
+   },
+   {
+    "sql": "SELECT c.pnr, r.percent FROM cancelled c JOIN refund r ON c.hours BETWEEN r.from_h AND coalesce(r.to_h, 1000)",
+    "why": "A ticket exactly on an end finds two rows."
+   },
+   {
+    "sql": "SELECT c.pnr, r.percent FROM cancelled c JOIN refund r ON c.hours >= r.from_h AND c.hours < r.to_h OR r.to_h IS NULL",
+    "why": "`AND` binds before `OR`. Without brackets every ticket also finds the last row."
+   }
+  ],
+  "cases": [
+   {
+    "name": "exactly on every end",
+    "sql": "UPDATE cancelled SET hours = 24 WHERE pnr = 4113; UPDATE cancelled SET hours = 48 WHERE pnr = 4110;"
+   },
+   {
+    "name": "very early",
+    "sql": "INSERT INTO cancelled VALUES (4199, 2000);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-05-s04",
+  "title": "The price at that time",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE price (\n  item     text NOT NULL,\n  amount   integer NOT NULL,\n  from_day date NOT NULL,\n  to_day   date NOT NULL\n);\nCREATE TABLE sale (\n  sale_id integer PRIMARY KEY,\n  item    text NOT NULL,\n  day     date NOT NULL\n);\nINSERT INTO price VALUES\n  ('Lamp', 700, '2026-01-01', '2026-03-01'), ('Lamp', 750, '2026-03-01', '2027-01-01'),\n  ('Mug', 250, '2026-01-01', '2027-01-01');\nINSERT INTO sale VALUES\n  (1, 'Lamp', '2026-02-10'), (2, 'Lamp', '2026-03-01'), (3, 'Mug', '2026-03-01'), (4, 'Lamp', '2026-05-20');",
+  "tags": [
+   "Range join"
+  ],
+  "ask": "Print `sale_id`, `item` and the `amount` that was valid on the day of the sale. A price holds from `from_day` up to, but not including, `to_day`.",
+  "hints": [
+   "The item must be the same, and the day must lie in between.",
+   "Test the sale of 1 March."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT s.sale_id, s.item, p.amount\nFROM sale s\nJOIN price p\n  ON p.item = s.item\n  AND s.day >= p.from_day\n  AND s.day < p.to_day;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT s.sale_id, s.item, p.amount FROM sale s JOIN price p ON p.item = s.item AND s.day BETWEEN p.from_day AND p.to_day",
+    "why": "On the day of the change a sale finds the old price and the new one."
+   },
+   {
+    "sql": "SELECT s.sale_id, s.item, p.amount FROM sale s JOIN price p ON p.item = s.item",
+    "why": "Every sale finds all prices the item ever had."
+   },
+   {
+    "sql": "SELECT s.sale_id, s.item, p.amount FROM sale s JOIN price p ON s.day >= p.from_day AND s.day < p.to_day",
+    "why": "You also find the prices of other items."
+   }
+  ],
+  "cases": [
+   {
+    "name": "three prices",
+    "sql": "UPDATE price SET to_day = '2026-04-01' WHERE amount = 750; INSERT INTO price VALUES ('Lamp', 800, '2026-04-01', '2027-01-01');"
+   },
+   {
+    "name": "a sale on the first day",
+    "sql": "INSERT INTO sale VALUES (5, 'Mug', '2026-01-01');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-05-s05",
+  "title": "The total so far",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Running total"
+  ],
+  "ask": "Print `pay_id`, `amount` and `so_far` for every payment: the sum of all payments up to this one, in the order of `pay_id`.",
+  "hints": [
+   "Join each payment with all that are not later.",
+   "The rows of one payment `a` form a group."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT a.pay_id, a.amount, sum(b.amount) AS so_far\nFROM payment a\nJOIN payment b ON b.pay_id <= a.pay_id\nGROUP BY a.pay_id, a.amount;",
+    "name": "a self join"
+   },
+   {
+    "sql": "SELECT pay_id, amount,\n       sum(amount) OVER (ORDER BY pay_id) AS so_far\nFROM payment;",
+    "name": "a window function",
+    "note": "One pass over the table. It has a chapter of its own."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT a.pay_id, a.amount, sum(b.amount) AS so_far FROM payment a JOIN payment b ON b.pay_id < a.pay_id GROUP BY a.pay_id, a.amount",
+    "why": "The payment itself is missing in its total, and the first one is lost."
+   },
+   {
+    "sql": "SELECT a.pay_id, a.amount, sum(a.amount) AS so_far FROM payment a JOIN payment b ON b.pay_id <= a.pay_id GROUP BY a.pay_id, a.amount",
+    "why": "You add up `a`, the same amount again and again. The earlier payments are in `b`."
+   },
+   {
+    "sql": "SELECT a.pay_id, a.amount, sum(b.amount) AS so_far FROM payment a JOIN payment b ON b.pay_id >= a.pay_id GROUP BY a.pay_id, a.amount",
+    "why": "That is the total from this payment to the end."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a missing number",
+    "sql": "DELETE FROM payment WHERE pay_id = 5;"
+   },
+   {
+    "name": "one payment only",
+    "sql": "DELETE FROM payment WHERE pay_id > 1;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-05-s06",
+  "title": "First, second, third order",
+  "level": "hard",
+  "db": "shop",
+  "tags": [
+   "Running count"
+  ],
+  "ask": "Number the orders of each customer by date: print `order_id`, `customer_id` and `nth` (1 for the first). If a customer orders twice on one day, the smaller `order_id` comes first.",
+  "hints": [
+   "Count the orders of the same customer that are not later.",
+   "On the same day compare `order_id`. A pair can be compared at once: `(x, y) <= (u, v)`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT a.order_id, a.customer_id, count(*) AS nth\nFROM orders a\nJOIN orders b\n  ON b.customer_id = a.customer_id\n  AND (b.ordered, b.order_id) <= (a.ordered, a.order_id)\nGROUP BY a.order_id, a.customer_id;",
+    "name": "a self join"
+   },
+   {
+    "sql": "SELECT order_id, customer_id,\n       row_number() OVER (PARTITION BY customer_id\n                          ORDER BY ordered, order_id) AS nth\nFROM orders;",
+    "name": "row_number()",
+    "note": "A window function. It has a chapter of its own."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT a.order_id, a.customer_id, count(*) AS nth FROM orders a JOIN orders b ON b.customer_id = a.customer_id AND b.ordered <= a.ordered GROUP BY a.order_id, a.customer_id",
+    "why": "Two orders of one day get the same number."
+   },
+   {
+    "sql": "SELECT a.order_id, a.customer_id, count(*) AS nth FROM orders a JOIN orders b ON b.customer_id = a.customer_id AND b.order_id <= a.order_id GROUP BY a.order_id, a.customer_id",
+    "why": "The number of an order need not follow the date."
+   },
+   {
+    "sql": "SELECT a.order_id, a.customer_id, count(*) AS nth FROM orders a JOIN orders b ON (b.ordered, b.order_id) <= (a.ordered, a.order_id) GROUP BY a.order_id, a.customer_id",
+    "why": "You count the orders of all customers."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two orders on one day",
+    "sql": "INSERT INTO orders VALUES (9, 1, '2026-01-28', 'delivered');"
+   },
+   {
+    "name": "an old order written down late",
+    "sql": "INSERT INTO orders VALUES (10, 2, '2026-01-02', 'delivered');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-05-s07",
+  "title": "Two trains, one platform",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE stay (\n  stay_id  integer PRIMARY KEY,\n  train_no integer NOT NULL,\n  platform integer NOT NULL,\n  arrives  time NOT NULL,\n  leaves   time NOT NULL\n);\nINSERT INTO stay VALUES\n  (1, 29102, 1, '10:40', '11:10'), (2, 29206, 1, '11:10', '11:40'), (3, 29311, 1, '11:30', '12:00'),\n  (4, 29417, 2, '10:50', '12:30'), (5, 29205, 2, '11:00', '11:20');",
+  "tags": [
+   "Overlap"
+  ],
+  "ask": "Find all pairs of stays that are on the **same platform at the same time**. Print `first` and `second` (the two `stay_id`, the smaller one first) and `platform`. One train may arrive in the minute in which another leaves.",
+  "hints": [
+   "Two rows of one table, each pair once.",
+   "Compare crosswise: my arrival with your departure, and the reverse."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT a.stay_id AS first, b.stay_id AS second, a.platform\nFROM stay a\nJOIN stay b\n  ON b.platform = a.platform\n  AND a.stay_id < b.stay_id\n  AND a.arrives < b.leaves\n  AND b.arrives < a.leaves;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT a.stay_id AS first, b.stay_id AS second, a.platform FROM stay a JOIN stay b ON b.platform = a.platform AND a.stay_id < b.stay_id AND a.arrives <= b.leaves AND b.arrives <= a.leaves",
+    "why": "Trains that only touch are allowed."
+   },
+   {
+    "sql": "SELECT a.stay_id AS first, b.stay_id AS second, a.platform FROM stay a JOIN stay b ON b.platform = a.platform AND a.stay_id < b.stay_id AND b.arrives >= a.arrives AND b.arrives < a.leaves",
+    "why": "You miss pairs in which the stay with the larger number comes first."
+   },
+   {
+    "sql": "SELECT a.stay_id AS first, b.stay_id AS second, a.platform FROM stay a JOIN stay b ON a.stay_id < b.stay_id AND a.arrives < b.leaves AND b.arrives < a.leaves",
+    "why": "Two trains on different platforms are not in each other's way."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the later number comes first",
+    "sql": "INSERT INTO stay VALUES (6, 29101, 1, '10:30', '10:50');"
+   },
+   {
+    "name": "no clash",
+    "sql": "DELETE FROM stay WHERE stay_id IN (3, 5);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-05-s08",
+  "title": "A free platform",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE platform (\n  no integer PRIMARY KEY\n);\nCREATE TABLE stay (\n  stay_id  integer PRIMARY KEY,\n  train_no integer NOT NULL,\n  platform integer NOT NULL,\n  arrives  time NOT NULL,\n  leaves   time NOT NULL\n);\nINSERT INTO platform VALUES (1), (2), (3), (4);\nINSERT INTO stay VALUES\n  (1, 29102, 1, '10:40', '11:10'), (2, 29206, 1, '11:10', '11:40'), (3, 29311, 1, '11:30', '12:00'),\n  (4, 29417, 2, '10:50', '12:30'), (5, 29205, 3, '09:30', '11:00');",
+  "tags": [
+   "Overlap",
+   "Who has none"
+  ],
+  "ask": "A train needs a platform from 11:00 to 11:30. Print the `no` of every platform that is free for the **whole** time. One train may arrive in the minute in which another leaves.",
+  "hints": [
+   "Which stays are in the way? Those that overlap 11:00 to 11:30.",
+   "Keep all platforms and look for those without such a stay. Where does the condition go, `ON` or `WHERE`?"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT p.no\nFROM platform p\nLEFT JOIN stay s\n  ON s.platform = p.no\n  AND s.arrives < '11:30'\n  AND s.leaves > '11:00'\nWHERE s.stay_id IS NULL;",
+    "name": "LEFT JOIN"
+   },
+   {
+    "sql": "SELECT p.no\nFROM platform p\nWHERE NOT EXISTS (\n  SELECT 1 FROM stay s\n  WHERE s.platform = p.no\n    AND s.arrives < '11:30'\n    AND s.leaves > '11:00');",
+    "name": "NOT EXISTS"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT DISTINCT p.no FROM platform p JOIN stay s ON s.platform = p.no WHERE NOT (s.arrives < '11:30' AND s.leaves > '11:00')",
+    "why": "One stay that is not in the way does not make a platform free. And a platform without any stay is missing."
+   },
+   {
+    "sql": "SELECT p.no FROM platform p LEFT JOIN stay s ON s.platform = p.no AND s.arrives >= '11:00' AND s.leaves <= '11:30' WHERE s.stay_id IS NULL",
+    "why": "You look only for stays that lie completely inside. A long one covers the time too."
+   },
+   {
+    "sql": "SELECT p.no FROM platform p LEFT JOIN stay s ON s.platform = p.no AND s.arrives <= '11:30' AND s.leaves >= '11:00' WHERE s.stay_id IS NULL",
+    "why": "A train that leaves at 11:00 is not in the way."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one stay before and one after",
+    "sql": "INSERT INTO stay VALUES (6, 29101, 4, '10:00', '11:00'), (7, 29102, 4, '11:30', '12:00');"
+   },
+   {
+    "name": "everything is taken",
+    "sql": "INSERT INTO stay VALUES (8, 29101, 3, '11:05', '11:10'), (9, 29102, 4, '11:20', '13:00');"
    }
   ]
  }

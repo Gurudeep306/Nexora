@@ -266,6 +266,8 @@ interface Bands extends Answered {
   value: number
   step?: number
   what: string
+  /** The table's name in the drawing. */
+  table?: string
 }
 
 const bands = view<Bands>({
@@ -290,7 +292,7 @@ const bands = view<Bands>({
       pointer: { at: x, label: String(x) },
     })
     const rel = (k: number): RelPanel => {
-      const t = table('bands', got, 'grade bands', [got.cols[2]])
+      const t = table('bands', got, d.table ?? 'bands', [got.cols[2]])
       t.rows = t.rows.map((r, i) => ({ ...r, tone: i === k ? 'now' : i < k && !fits[i] ? 'gone' : undefined, mark: i <= k ? (fits[i] ? 'yes' : 'no') : undefined }))
       return { id: 'rel', kind: 'rel', tables: [t] }
     }
@@ -311,6 +313,8 @@ interface Overlap extends Answered {
   asks: { rows: string }
   max: number
   unit: string
+  /** What is booked: room, platform. */
+  place?: string
   /** The reader's own booking. */
   from: number
   to: number
@@ -323,8 +327,9 @@ const overlap = view<Overlap>({
     { kind: 'number', key: 'to', label: 'New: ends', min: 1, max: d.max, value: d.to },
   ],
   make: (d, input) => {
-    const [s, e] = [Number(input.from ?? d.from), Number(input.to ?? d.to)]
-    if (e <= s) throw new Error('A booking ends after it starts.')
+    const s = Number(input.from ?? d.from)
+    // A period lasts at least one unit: an end before the start is moved behind it.
+    const e = Math.max(Number(input.to ?? d.to), s + 1)
     const rows = d.got!.rows.rows.map(([name, a, b]) => ({ name: name!, a: Number(a), b: Number(b) }))
     const f = net('Do they meet?', 'SQL')
     const meets = rows.map((r) => r.a < e && s < r.b)
@@ -339,10 +344,10 @@ const overlap = view<Overlap>({
       id: 'tab', kind: 'table', cols: ['old', 'old start < new end', 'new start < old end', 'meet?'],
       rows: rows.map((r, i) => ({ id: r.name, tone: i === k ? 'now' : undefined, cells: i <= k ? [r.name, `${r.a} < ${e}: ${r.a < e ? 'yes' : 'no'}`, `${s} < ${r.b}: ${s < r.b ? 'yes' : 'no'}`, meets[i] ? 'yes' : 'no'] : [r.name, BLANK, BLANK, BLANK] })),
     })
-    f.step(`A new booking from ${s} to ${e}`, `Times are in ${d.unit}. Each period must begin before the other one ends: that is the whole test.`, [line(-1), tab(-1)])
+    f.step(`A new booking from ${s} to ${e}`, `${Number(input.to ?? d.to) <= s ? `A booking must end after ${s}, so the shortest one is drawn. ` : `Times are in ${d.unit}. `}Each period must begin before the other one ends: that is the whole test.`, [line(-1), tab(-1)])
     rows.forEach((r, i) => f.step(`${r.name}: ${meets[i] ? 'they meet' : 'free'}`, meets[i] ? 'Both comparisons are true: each begins before the other ends.' : r.a >= e ? `The new one is over at ${e}, before ${r.name} begins. One “no” is enough.` : `${r.name} is over at ${r.b}, before the new one begins. One “no” is enough.`, [line(i), tab(i)]))
     const n = meets.filter(Boolean).length
-    f.step(n ? 'The room is taken' : 'The room is free', n ? 'Each “yes” is one row of the join. The booking must be refused.' : 'No row comes out of the join, so the booking may be written.', [line(rows.length), tab(rows.length)], { result: rowsOf(n) })
+    f.step(`The ${d.place ?? 'room'} is ${n ? 'taken' : 'free'}`, n ? 'Each “yes” is one row of the join. The booking must be refused.' : 'No row comes out of the join, so the booking may be written.', [line(rows.length), tab(rows.length)], { result: rowsOf(n) })
     return f.done()
   },
 })

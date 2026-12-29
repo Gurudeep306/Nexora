@@ -1,0 +1,110 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "How much comes back?",
+  "hint": "No value of the left table stands in the right one.",
+  "wide": true,
+  "data": {
+    "setup": "CREATE TABLE cancelled (pnr integer, hours numeric);\nCREATE TABLE refund (from_h integer, to_h integer, percent integer);\nINSERT INTO cancelled VALUES (4107, 18), (4110, 60), (4113, 30);\nINSERT INTO refund VALUES (0, 12, 0), (12, 24, 50), (24, 48, 75), (48, 1000, 100);",
+    "asks": {
+      "c": "SELECT pnr, hours FROM cancelled ORDER BY pnr",
+      "f": "SELECT from_h, to_h, percent FROM refund ORDER BY from_h",
+      "out": "SELECT c.pnr, c.hours, r.percent FROM cancelled c JOIN refund r ON c.hours >= r.from_h AND c.hours < r.to_h ORDER BY c.pnr"
+    },
+    "steps": [
+      {
+        "title": "Look for 30 in the rule",
+        "text": "Booking 4113 was cancelled 30 hours before departure. No row of refund says 30, so an equality finds nothing.",
+        "show": [
+          {
+            "of": "c",
+            "name": "cancelled",
+            "lit": {
+              "4113": "now"
+            }
+          },
+          {
+            "of": "f",
+            "name": "refund"
+          }
+        ]
+      },
+      {
+        "title": "30 lies between 24 and 48",
+        "text": "You find the row with your eyes at once: 30 is at least 24, and less than 48. Two comparisons, no equality.",
+        "show": [
+          {
+            "of": "c",
+            "name": "cancelled",
+            "lit": {
+              "4113": "now"
+            }
+          },
+          {
+            "of": "f",
+            "name": "refund",
+            "lit": {
+              "24": "now"
+            }
+          }
+        ],
+        "links": [
+          [
+            "c:4113",
+            "f:24"
+          ]
+        ]
+      },
+      {
+        "title": "The other two",
+        "text": "18 lies between 12 and 24. 60 lies between 48 and 1000. Every number falls into exactly one row.",
+        "show": [
+          {
+            "of": "c",
+            "name": "cancelled",
+            "lit": {
+              "4107": "now",
+              "4110": "now",
+              "4113": "seen"
+            }
+          },
+          {
+            "of": "f",
+            "name": "refund",
+            "lit": {
+              "12": "now",
+              "48": "now",
+              "24": "seen"
+            }
+          }
+        ],
+        "links": [
+          [
+            "c:4107",
+            "f:12"
+          ],
+          [
+            "c:4110",
+            "f:48"
+          ],
+          [
+            "c:4113",
+            "f:24",
+            "seen"
+          ]
+        ]
+      },
+      {
+        "title": "Each line becomes a row",
+        "text": "This is a join like any other. Only the condition is not an equality.",
+        "show": [
+          {
+            "of": "out",
+            "name": "answer"
+          }
+        ],
+        "result": "3 rows"
+      }
+    ]
+  }
+}
