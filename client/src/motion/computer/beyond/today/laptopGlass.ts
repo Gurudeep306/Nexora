@@ -33,16 +33,19 @@ export const GLASS = lay(PAGE.w, PAGE.h, CORNERS)
 const ROWS = ['`1234567890-=', 'QWERTYUIOP[]\\', "ASDFGHJKL;'", 'ZXCVBNM,./']
 /** The first key of each row before the letters, and the sum of all keys in the row, in widths of one key. */
 const LEAD = [[0, 14.6, 14], [1.6, 14.6, 14], [1.9, 14.8, 13], [2.45, 14.9, 12]]
-/** The upper face of a key as four corners, by its letter. */
-export function keyFace(letter: string): P2[] | null {
+/** The middle of a key and its width, in the units of the model. */
+export function keySpot(letter: string): { x: number; y: number; w: number } | null {
   const r = ROWS.findIndex((row) => row.includes(letter))
   if (r < 0 || !letter) return null
   const [lead, sum, n] = LEAD[r]
   const w = (12.3 - 0.07 * (n - 1)) / sum
-  const i = ROWS[r].indexOf(letter)
-  const x = -6.15 + (lead ? lead * w + 0.07 : 0) + i * (w + 0.07) + w / 2
-  const y = 3.12 - 0.78 * r
-  const [a, b] = [w / 2, 0.355]
-  return ([[-a, b], [a, b], [a, -b], [-a, -b]] as const).map(([u, v]) => px([x + u, y + v, 0.695]))
+  return { x: -6.15 + (lead ? lead * w + 0.07 : 0) + ROWS[r].indexOf(letter) * (w + 0.07) + w / 2, y: 3.12 - 0.78 * r, w }
+}
+/** The upper face of a key as four corners, by its letter. */
+export function keyFace(letter: string): P2[] | null {
+  const k = keySpot(letter)
+  if (!k) return null
+  const [a, b] = [k.w / 2, 0.355]
+  return ([[-a, b], [a, b], [a, -b], [-a, -b]] as const).map(([u, v]) => px([k.x + u, k.y + v, 0.695]))
 }
 export const LETTERS = ROWS.join('').replace(/[^A-Z0-9]/g, '')

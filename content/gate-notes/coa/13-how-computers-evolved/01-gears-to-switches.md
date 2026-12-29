@@ -48,7 +48,7 @@ In 1642 a young man named Blaise Pascal began to build a machine for his father,
 
 - One wheel holds one digit. Its **position** is the memory.
 - Turning is adding. Seven places on means plus 7.
-- When a wheel goes from 9 to 0, a pin pushes the next wheel one place on. The machine carries **by itself**.
+- When a wheel goes from 9 to 0, a finger under it pushes a small star, and the star turns the next wheel one place on. The machine carries **by itself**. Tap **Look inside** to watch it.
 
 Try **199 + 1**. One push at the right moves all three wheels. Each carry waits for the one before it, and that is still a problem in the adders of today.
 
