@@ -584,3 +584,25 @@
 .cel-dive { animation: cel-dive 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @keyframes cel-dive { from { transform: scale(0.12); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .ben-tank i, .ben-current i, .cel-wire, .cel-body, .cel-fill { transition: none; } .cel-dive { animation: none; } }
+
+/* The keypad and the door of the closing scene. */
+.pad { display: flex; align-items: center; justify-content: center; gap: 22px; padding: 14px 0 12px; }
+.pad-door { flex: 0 1 132px; min-width: 96px; }
+.pad-frame { fill: #51626b; } .pad-room { fill: #f6d28a; } .pad-floor { fill: #c9a04e; }
+.pad-wood { fill: #7a4a2b; stroke: #4d2c17; } .pad-panel { fill: #8c5836; stroke: #5d381f; stroke-width: 1.4; }
+.pad-knob { fill: #e4d2a0; } .pad-bolt { fill: #cfd8dc; stroke: #6b7e88; transition: transform 0.35s; } .pad-lamp { fill: #2a353c; }
+.pad-leaf { transform-origin: 18px 62px; transition: transform 0.6s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.pad-door[data-open] .pad-leaf { transform: scaleX(0.2) skewY(-9deg); } .pad-door[data-open] .pad-bolt { transform: translateX(8px); } .pad-door[data-open] .pad-lamp { fill: #7fe0b4; }
+.pad-door[data-dead] .pad-lamp { fill: #ff6b6b; }
+.pad-keys { display: grid; grid-template-columns: repeat(2, 58px); gap: 8px; }
+.pad-keys button { min-height: 46px; border-radius: 10px; color: #eef3f5; background: #2f3b43; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 3px 0 #0c1114; font: 600 20px var(--font-code); }
+.pad-keys button:active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 1px 0 #0c1114; }
+.pad-keys button[data-last] { color: #1b1405; background: #f7b733; }
+.pad-keys button:disabled { cursor: default; }
+.pad-more { display: grid; gap: 12px; justify-items: start; color: #a9b7bd; font: 500 13.5px var(--font-ui); }
+.pad-more > div > div { display: flex; gap: 5px; margin-top: 5px; }
+.pad-more > div button { width: 38px; min-height: 40px; border-radius: 8px; color: #ffd76b; background: #0c1215; box-shadow: inset 0 0 0 1px #51626b; font: 600 18px var(--font-code); }
+.pad-more .pad-clear { min-height: 42px; padding: 0 14px; border-radius: 10px; color: #eef3f5; box-shadow: inset 0 0 0 1px #51626b; font: 500 14px var(--font-ui); }
+.pad-clear:disabled { color: #8b9aa2; }
+@container chip (max-width: 420px) { .pad { flex-wrap: wrap; gap: 12px 16px; } .pad-door { flex: 0 0 112px; } .pad-keys { grid-template-columns: repeat(2, 52px); } .pad-more { flex-basis: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 14px; } }
+@media (prefers-reduced-motion: reduce) { .pad-leaf, .pad-bolt { transition: none; } }

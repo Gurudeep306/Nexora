@@ -21,6 +21,8 @@ export interface Board {
   state?: { bits: string[]; ins?: string[]; /** One lamp that is written into every state or beside every arrow. */ out?: string }
   /** The lines whose values over time stand under the drawing. */
   show?: string[]
+  /** A keypad: a key puts its bits on the wires, and when all is at rest the clock gives one pulse. `dip`: a switch that goes to 0 for a moment. `code`: the switches that hold the right keys. `demo`: the keys that the figure presses by itself. */
+  pad?: { keys: { name: string; set: Record<string, Bit> }[]; clear: { name: string; dip: string }; code: { name: string; bits: string[] }[]; demo: string[] }
   /** What has just been worked out, in a sentence. */
   tell?: (v: (name: string) => number) => { title: string; text: string }
 }

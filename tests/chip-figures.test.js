@@ -752,3 +752,48 @@ test('what the lessons of chapter 7 say about their figures', async () => {
   assert.deepEqual([bad('ttl', 'ttl', 0.4), bad('ttl', 'ttl', 0.5), bad('cmos', 'cmos', 1.4), bad('ttl', 'cmos', 0)], [['1', '0'], ['?', '?'], ['1', '0'], ['?', '0']]);
   assert.deepEqual([B.fanOut('std', 'std'), B.fanOut('ls', 'ls'), B.fanOut('ls', 'std')], [{ low: 10, high: 10 }, { low: 20, high: 20 }, { low: 5, high: 10 }]);
 });
+
+test('the door lock: random codes and keys against a second engine, and the spark that a flip-flop cures', async () => {
+  const [P, K, N] = [await load('parts.ts'), await load('clock.ts'), await load('net.ts')];
+  const ins = (code, k) => Object.fromEntries([...'ABC'].flatMap((n, i) => [[`${n}1`, code[i] >> 1], [`${n}0`, code[i] & 1]]).concat([['K1', k >> 1], ['K0', k & 1], ['CLK', 0], ["CLR'", 1]]));
+  const run = (board, code, keys) => {
+    const k = new K.Clock(P.BOARDS[board], ins(code, 0));
+    const v = (n) => k.nets('').get(n);
+    let sparks = 0;
+    const seen = keys.map((key) => {
+      const was = v('OPEN');
+      if (key === 'owner') { k.set("CLR'", 0); k.finish(); k.set("CLR'", 1); k.finish(); }
+      else {
+        k.set('K1', key >> 1); k.set('K0', key & 1); k.finish();
+        k.set('CLK', 1);
+        const from = k.now;
+        k.finish();
+        // OPEN may move once at an edge, never there and back.
+        const film = many(400, (i) => from + ((k.now - from) * i) / 399).map((t) => k.value(k.top.nets.get('OPEN').net, t));
+        if (was === v('OPEN') && film.some((x) => x !== was)) sparks++;
+        k.set('CLK', 0); k.finish();
+      }
+      return [v('S1') * 2 + v('S0'), v('W1') * 2 + v('W0'), v('OPEN'), v('STOP'), [...'abcdefg'].filter((x) => v(x)).join('')];
+    });
+    return { seen, sparks };
+  };
+  const ask = [], got = [];
+  for (const board of ['lock', 'lock-held']) for (let n = 0; n < 12; n++) {
+    const code = many(3, () => rnd(4));
+    // Half of the keys follow the code, so that the door does open.
+    let at = 0;
+    const keys = many(24, () => { if (!rnd(9)) { at = 0; return 'owner'; } const right = rnd(4) > 0; const k = right ? code[at % 3] : rnd(4); at = k === code[at % 3] ? at + 1 : 0; return k; });
+    const r = run(board, code, keys);
+    got.push(r.seen); ask.push(['play', code, keys]);
+    if (board === 'lock-held') assert.equal(r.sparks, 0, `${code} ${keys}`);
+  }
+  assert.ok(got.flat().some((x) => x[2]) && got.flat().some((x) => x[3]));
+  assert.deepEqual(got, python(ask, '_lock'));
+  // What the lesson says.
+  assert.deepEqual([run('lock', [3, 1, 2], [3, 1]).sparks, run('lock', [3, 1, 2], [3]).sparks, run('lock-held', [3, 1, 2], [3, 1]).sparks], [1, 0, 0]);
+  const t = run('lock', [3, 1, 2], [3, 1, 0, 3, 1, 2, 0]).seen;
+  assert.deepEqual([t.map((x) => x[0]), t.map((x) => x[1])], [[1, 2, 0, 1, 2, 3, 0], [0, 0, 1, 1, 1, 1, 0]]);
+  assert.equal(run('lock', [3, 1, 2], [3, 3, 1, 3, 1]).seen.at(-1)[1], 2);
+  assert.deepEqual(python([['states', [3, 1, 2]], ['states', [0, 0, 0]], ['thief']], '_lock'), [13, 13, 10]);
+  assert.deepEqual(['lock', 'lock-held'].map((b) => [N.count(P.BOARDS[b]), N.transistors(P.BOARDS[b])]), [[80, 438], [91, 484]]);
+});
