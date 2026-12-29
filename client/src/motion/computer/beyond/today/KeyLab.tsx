@@ -1,9 +1,13 @@
 /* The way of one letter from the key to the light (docs/gate/coa/BEYOND.md, 18-04). The rule is `keyWay` in ../rules/today.ts. */
-import { useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { usePrefersReduced } from '../../../MotionStage.tsx'
 import { Pick, PlayBar } from '../kit/Controls.tsx'
 import { OnChip } from '../kit/OnChip.tsx'
 import { useSteps } from '../kit/useSteps.ts'
 import { keyWay, total } from '../rules/today.ts'
+import { paintLetter } from '../../live/pages.ts'
+import { LiveWorks } from '../../live/works/LiveWorks.tsx'
+import { Notebook } from '../../live/works/Notebook.ts'
 import { Laptop } from './Laptop.tsx'
 import { LETTERS } from './laptopGlass.ts'
 
@@ -20,12 +24,18 @@ export default function KeyLab() {
   const leg = steps.at ? legs[steps.at - 1] : null
   const ms = total(legs)
   const sofar = total(legs.slice(0, steps.at))
-  const press = (l: string) => { setLetter(l); steps.restart() }
+  const reduced = usePrefersReduced()
+  // Where nothing plays by itself, the first part is shown at once.
+  const press = (l: string) => { setLetter(l); if (reduced) steps.go(1); else steps.restart() }
   const onKeyDown = (e: KeyboardEvent) => {
     const l = e.key.toUpperCase()
     if (e.key.length === 1 && LETTERS.includes(l) && !e.ctrlKey && !e.metaKey && !e.altKey) press(l)
   }
   const there = steps.at === legs.length
+  const [works, setWorks] = useState<Notebook | null>(null)
+  useEffect(() => { works?.show((g) => paintLetter(g, WORDS, there ? letter.toLowerCase() : '')) }, [works, there, letter])
+  const down = steps.at === 1 ? letter : null
+  useEffect(() => { works?.press(down) }, [works, down])
   return (
     <section className="lx" ref={root} aria-label="From the key to the screen" onKeyDown={onKeyDown}>
       <div className="lx-asks">
@@ -34,9 +44,13 @@ export default function KeyLab() {
         <Pick label="Program" value={program} onPick={(v) => { setProgram(v); steps.own() }} options={[[7, 'light'], [60, 'busy']]} />
       </div>
       <div className="td-two">
-        <Laptop alt="An open laptop. Its keys can be tapped." pressed={steps.at === 1 ? letter : null} onKey={press}>
-          <div className="td-doc"><header>letter.txt</header>{WORDS}{there && <mark>{letter.toLowerCase()}</mark>}<i /></div>
-        </Laptop>
+        <LiveWorks<Notebook>
+          file="live/laptop" alt="An open laptop. Its keys can be tapped." at={[0, 4, -1.6]} eye={[-3.3, 16.4, 22.6]} words={[]}
+          make={(world, file, small) => new Notebook(world, file, small, LETTERS)} onReady={setWorks} onTap={press}
+          flat={<Laptop alt="An open laptop. Its keys can be tapped." pressed={down} onKey={press}>
+            <div className="td-doc"><header>letter.txt</header>{WORDS}{there && <mark>{letter.toLowerCase()}</mark>}<i /></div>
+          </Laptop>}
+        />
         <OnChip scene="whole" lit={leg?.lit} names={{ io: 'Input', small: 'Small core', core: 'Large core', slc: 'Cache for all', gpu: 'GPU', media: 'Display' }} pins={{ io: [0.5, 1.6], small: [1.6, 0.85], core: [0.9, 0.9], slc: [0, 0.1], gpu: [1, 0] }}
           alt="The floor of the processor chip. The part that works on the letter shines." />
       </div>

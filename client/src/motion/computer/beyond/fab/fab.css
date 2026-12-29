@@ -1,25 +1,19 @@
 /* The labs on how a chip is made. */
 .fb-stage { position: relative; overflow: hidden; border-radius: var(--r-md); background: #15171b; }
-.fb-stage :is(img, canvas) { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; }
-.fb-stage canvas { aspect-ratio: 4 / 3; cursor: grab; touch-action: pan-y; }
-.fb-stage canvas:active { cursor: grabbing; }
+.fb-stage img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; }
 .fb-stage .fb-in { position: absolute; inset: 0; animation: fb-in .4s ease-out; }
 @keyframes fb-in { from { opacity: 0; } }
+.fb .wk { aspect-ratio: 4 / 3; }
 .fb-slide { flex: 1 1 200px; max-width: 300px; color: var(--text-2); font-size: var(--t-sm); }
 .fb-slide span { display: block; margin-bottom: 8px; }
 .fb-slide b { color: var(--text); font-variant-numeric: tabular-nums; }
 .fb-slide input { width: 100%; accent-color: var(--text); }
 .fb-low { align-self: end; }
-.lx .fb-key { position: absolute; left: 12px; bottom: 10px; display: flex; flex-wrap: wrap; gap: 2px 14px; color: #dfe3e8; font: 500 12px/1.6 var(--font-ui); pointer-events: none; }
-.fb-key span::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 3px; background: var(--k); }
-.fb-key [data-k='metal'] { --k: #a3a4a6; } .fb-key [data-k='skin'] { --k: #e3a52c; } .fb-key [data-k='channel'] { --k: #2f74d0; } .fb-key [data-k='grown'] { --k: #4d7fae; }
 .lx .fb-table { width: 100%; margin: 10px 0 0; border-collapse: collapse; color: var(--text-2); font-size: var(--t-sm); font-variant-numeric: tabular-nums; }
 .fb-table caption { padding-bottom: 6px; color: var(--text-2); text-align: left; }
 .lx .fb-table :is(th, td) { padding: 6px 12px 6px 0; border: 0; border-top: 1px solid var(--edge); background: transparent; color: inherit; font-weight: 400; text-align: left; }
 .fb-table [data-here] { color: var(--text); }
 .lx .fb-table [data-here] :is(th, td) { font-weight: 600; }
-.fb-turn { display: flex; align-items: center; gap: 12px; margin-top: 10px; color: var(--text-2); font-size: var(--t-sm); }
-.fb-turn input { flex: 1; max-width: 320px; accent-color: var(--text); }
 .lx .fb-row { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; margin-top: 10px; }
 .fb-row button { display: grid; place-items: center; width: 100%; min-height: 36px; padding: 0 4px; border: 0; border-radius: var(--r-sm); background: var(--surface-2); color: var(--text-2); font: 500 var(--t-sm) var(--font-ui); cursor: pointer; }
 .fb-row button[aria-pressed='true'] { background: var(--text); color: var(--bg); }
@@ -31,7 +25,6 @@
 @container (max-width: 560px) {
   .lx .fb-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .fb-row button { min-height: 44px; }
-  .lx .fb-key { position: static; padding: 8px 12px; }
   .fb .lx-says { min-height: 7.5em; }
 }
 @media (prefers-reduced-motion: reduce) { .fb-stage .fb-in { animation: none; } }

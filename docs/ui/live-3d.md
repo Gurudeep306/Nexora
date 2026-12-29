@@ -67,3 +67,22 @@ The picture of the scene stands there until its model has come, and stays where 
 skin (`scripts/coa/parts/chips.py`), cut into blocks by the parts of its scene, so a new plate needs only its entry in
 `scenes.ts`, its picture and `chips.py <name>`. A board or a case comes as a model with named parts.
 `tests/computer-chips.test.js` checks the names. Look at a lab alone with the page above and `?lab=core-wide`.
+
+## Machines that work in the hand
+
+The number wheels that carry (13-01), the plane of magnetic rings (13-04), the printing of a chip and its wafer (17-01 to
+17-03) and the laptop (18-03, 18-04) do what the reader does to them.
+`computer/live/works/` draws them:
+
+| File | What it does |
+|---|---|
+| `Works.ts` | The base of a machine: light, table, and `make(kind)`, which sets one more of a kind of part. The model holds each kind once |
+| `Wheels.ts`, `Cores.ts` | The two machines. Their movement comes from `beyond/rules/wheels.ts` and `memory.ts`, so a tooth is where it has to be at every moment |
+| `Print.ts` | Two layers of wiring, grown, lit, dug and filled. The boxes and their heights at every moment are `beyond/rules/print.ts` |
+| `Wafer.ts` | All chips of a wafer as one instanced shape. Its colours are those of a grating, so they wander when it is turned |
+| `Gate.ts` | One transistor; `beyond/fab/gateModel.ts` builds it for any gate length and any place of the cut, so both can move |
+| `Notebook.ts` | The laptop of the Explorer. `live/pages.ts` paints its screen, and single keys go down |
+| `LiveWorks.tsx` | The stage, the camera (`live/Look.tsx`, shared with the chips), and the words. A word with `tap` is a button, so the keyboard works too |
+
+The lab keeps the state and the text, gets the machine by `onReady`, and gives its old pictures as `flat`. The models of
+the first two come from `scripts/coa/parts/works.py`; a machine without `file` is built in code. `tests/computer-works.test.js` checks them. Look at one alone with `?lab=carry-wheels`.
