@@ -11,7 +11,7 @@ const setup = (d: Told, id: string): Setup => {
   const c = d.changes.find((x) => x.id === id)
   return { app: parse(d.app.join('\n')), music: parse((c?.music ?? d.music).join('\n')), frames: c?.frames ?? d.frames, turn: c?.turn ?? d.turn, disk: c?.disk ?? d.disk }
 }
-const LOOK: Record<At | 'born', [name: string, tone: Tone]> = { born: ['Home', 'done'], cpu: ['runs', 'now'], ready: ['in line', 'gone'], disk: ['disk', 'seen'], lock: ['lock', 'bad'], child: ['child', 'seen'], touch: ['', 'gone'], zombie: ['', 'gone'] }
+const LOOK: Record<At | 'born', [name: string, tone: Tone, short?: string]> = { born: ['Home', 'done'], cpu: ['runs', 'now'], ready: ['in line', 'gone'], disk: ['disk', 'seen', 'D'], lock: ['lock', 'bad', 'L'], child: ['child', 'seen'], touch: ['', 'gone'], zombie: ['', 'gone'] }
 
 /** What App does in every ms from the tap to its end, and the times the disk is busy. */
 function lanes(r: Result, row: string, which: ('app' | 'cpu' | 'disk')[]): LaneBar[] {
@@ -31,11 +31,13 @@ function lanes(r: Result, row: string, which: ('app' | 'cpu' | 'disk')[]): LaneB
   })
   return which.flatMap((key) => parts[key].filter((p) => p.what).map((p): LaneBar => {
     const base = { id: `${row}.${key}.${p.from}`, row: which.length > 1 ? key : row, from: p.from - TAP, to: p.to - TAP, short: '' }
-    if (key === 'app') { const [name, tone] = LOOK[p.what as At]; return { ...base, name, tone } }
+    if (key === 'app') { const [name, tone, short = ''] = LOOK[p.what as At]; return { ...base, name, short, tone } }
     if (key === 'cpu') return { ...base, name: p.what, tone: p.what === 'App' ? 'now' : 'done' }
     return { ...base, name: p.what, tone: 'seen' }
   }))
 }
+
+const KEY = 'App: gold runs, D disk, L lock, dashed in line'
 
 export function tell(d: Told, input: Input): NetLesson {
   const c = system('Where the time of one app goes')
@@ -51,14 +53,14 @@ export function tell(d: Told, input: Input): NetLesson {
   if (!chosen) {
     const rows = [['app', 'App'], ['cpu', 'Processor'], ['disk', 'Disk']] as const
     const all = lanes(base, 'x', ['app', 'cpu', 'disk'])
-    const show = (n: number): LanesPanel => ({ id: 'clock', kind: 'lanes', span, unit: 'ms', rows: rows.map(([id, name], i) => ({ id, name, tone: i === n - 1 ? 'now' : undefined })), bars: all.filter((b) => rows.slice(0, n).some((r) => r[0] === b.row)) })
+    const show = (n: number): LanesPanel => ({ id: 'clock', kind: 'lanes', title: KEY, span, unit: 'ms', rows: rows.map(([id, name], i) => ({ id, name, tone: i === n - 1 ? 'now' : undefined })), bars: all.filter((b) => rows.slice(0, n).some((r) => r[0] === b.row)) })
     c.step(`${ms(base)} ms for ${s.cpu} ms of work`, `App itself runs for ${s.cpu} ms. It waits ${s.disk} ms for the disk, ${s.lock} ms for a lock, and stands in the ready line for ${s.ready} ms. Before all that, Home needs ${s.born} ms to start it.`, [show(1), picks()])
     c.step('The processor is never idle', 'While App waits, Music works. That is the whole idea of many processes: the waiting of one is the time of another.', [show(2), picks()])
     c.step('The disk works at the same time', `Every trip takes ${d.disk} ms, and the processor does something else meanwhile. Only at the end of a trip does the disk interrupt it.`, [show(3), picks()])
     return c.done()
   }
   const r = run(setup(d, chosen.id))
-  const show = (both: boolean): LanesPanel => ({ id: 'clock', kind: 'lanes', span, unit: 'ms', rows: [{ id: 'old', name: 'Before' }, { id: 'new', name: 'Now', tone: both ? 'now' : undefined }], bars: [...lanes(base, 'old', ['app']), ...(both ? lanes(r, 'new', ['app']) : [])] })
+  const show = (both: boolean): LanesPanel => ({ id: 'clock', kind: 'lanes', title: KEY, span, unit: 'ms', rows: [{ id: 'old', name: 'Before' }, { id: 'new', name: 'Now', tone: both ? 'now' : undefined }], bars: [...lanes(base, 'old', ['app']), ...(both ? lanes(r, 'new', ['app']) : [])] })
   c.step('The run as it was', `${ms(base)} ms from the tap to the end. Now one thing is different: ${chosen.say}.`, [show(false), picks(chosen.id)])
   const won = ms(base) - ms(r)
   c.step(won ? `${chosen.name}: ${ms(r)} ms, ${won > 0 ? `${won} ms less` : `${-won} ms more`}` : `${chosen.name}: still ${ms(r)} ms`, chosen.why, [show(true), picks(chosen.id)])

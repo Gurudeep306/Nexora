@@ -22,3 +22,6 @@ python3 -m venv /tmp/bl && /tmp/bl/bin/pip install bpy pillow       # Blender as
 | `bench.py` | A drawing of a figure as a circuit board, straight from above (made for all figures by `../boards.mjs`) |
 
 A new group of parts gets its own `models_<group>.py` and uses `kit.py` as it is.
+
+`system.py` makes the pictures of the Operating Systems finale (`public/coa/system/`: the open computer for wide and narrow screens, and the open core). The core needs
+`scipy` and the stops of the zoom: `node --experimental-strip-types scripts/coa/stops.mjs` first.

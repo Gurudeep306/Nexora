@@ -163,23 +163,26 @@ export const layout: Layout<WholePanel> = (steps, width) => {
         if (runs) card(`job.${runs.id}`, runs.name, { x: cpu.x + (cpu.w - cw) / 2, y: cpu.y + cpu.h / 2 - 14, w: cw, h: 28 }, { tone: s.cpu.mode === 'program' ? 'now' : undefined })
         pill('mode', cpu.x + cpu.w / 2, cpu.y + cpu.h - (phone ? 13 : 16), s.cpu.mode === 'nothing' ? 'idle' : s.cpu.mode, s.cpu.mode === 'kernel' ? 'seen' : undefined)
         // Three trays: who could run, who sleeps, and what the screen shows.
-        const [rowH, tall] = phone ? [28, 40] : [32, 42]
-        const lw = 50
+        // On a small phone the desk is lower than the rows would like: they share what there is.
+        const gap = phone ? Math.min(6, d.h / 20) : 9
+        const tall = phone ? Math.min(40, d.h * 0.42) : 42
+        const rowH = phone ? Math.min(28, (d.h - tall - 2 * gap) / 2) : 32
+        const rim = rowH < 26 ? 2 : 4
+        const lw = phone && W < 300 ? 44 : 50
         const tray = (id: string, name: string, y: number, h: number) => {
           text(`tr.${id}.n`, 'sy-place-n', d.x, y + h / 2, name)
           rect(`tr.${id}`, 'sy-tray', { x: d.x + lw, y, w: d.w - lw, h }, { r: 8 })
         }
-        const gap = phone ? 6 : 9
         const y0 = d.y
         const [y1, y2] = [y0 + rowH + gap, y0 + rowH + tall + gap * 2]
         tray('ready', 'Ready', y0, rowH)
         tray('sleep', 'Asleep', y1, tall)
         tray('screen', 'Screen', y2, rowH)
-        const jw = Math.min(66, (d.w - lw - 10) / 4 - 5)
+        const jw = Math.min(66, (d.w - lw - 5) / 4 - 5)
         for (const j of s.jobs) {
           if (j.at === 'cpu') continue
           const asleep = j.at === 'asleep'
-          card(`job.${j.id}`, j.name, { x: d.x + lw + 5 + j.slot * (jw + 5), y: (asleep ? y1 : y0) + 4, w: jw, h: (asleep ? tall : rowH) - 8 }, { sub: asleep ? j.why : undefined, tone: j.tone })
+          card(`job.${j.id}`, j.name, { x: d.x + lw + 5 + j.slot * (jw + 5), y: (asleep ? y1 : y0) + rim, w: jw, h: (asleep ? tall : rowH) - 2 * rim }, { sub: asleep ? j.why : undefined, tone: j.tone })
         }
         s.screen.slice(-3).forEach((t, i, a) => text(`sc.${s.screen.length - a.length + i}`, 'sy-screen', d.x + lw + 12 + a.slice(0, i).reduce((w, q) => w + bold(q) + 14, 0), y2 + rowH / 2 + 0.5, t))
         const lock = s.locks.map((l) => `${l.name}: ${l.by ? `held by ${by(l.by)?.name ?? l.by}` : 'free'}`).join('   ')

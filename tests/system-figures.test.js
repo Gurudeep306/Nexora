@@ -478,3 +478,58 @@ test('files, disks and devices: what the lessons tell is what the figures show',
   assert.throws(() => make('arm', { ask: '53, 98' }), /a colon/);
   assert.throws(() => make('inode', { k: '99999999' }), /cannot have a block/);
 });
+
+test('the whole system: what the lessons tell is what the figures show', async () => {
+  const { views } = await load('system/views/whole.ts');
+  const { firstInput } = await load('compiler/view.ts');
+  const all = new Map(files());
+  const folder = path.join(root, 'content/gate-notes/os/08-whole-system');
+  const lesson = fs.readFileSync(path.join(folder, '01-whole-system.md'), 'utf8');
+  const data = (name) => all.get(`os-08-${name === 'run' ? 'whole' : name}`).data;
+  const make = (name, input = {}) => views[name].make(data(name), { ...firstInput(views[name].controls(data(name))), ...input });
+  const app = (name) => data('run').apps.find((a) => a.name === name).lines.join('\n');
+  const end = (ms) => new RegExp(`ended ${ms} ms after the tap`);
+  for (const [name, input, shown, told] of [
+    ['run', {}, /ended 53 ms after the tap: Home needed 2, App ran 11,/, 'it ends 53 ms after the tap, and runs for only 11 of them'],
+    ['run', { app: app('Same file twice') }, end(29), '**Same file twice:** 29 ms'],
+    ['run', { app: app('Big app') }, end(66), '66 ms with 4 frames'],
+    ['run', { app: app('Big app'), frames: '3' }, end(78), '78 ms with 3'],
+    ['run', { app: app('Big app'), frames: '6' }, end(57), '57 ms with 6'],
+    ['run', { music: 'never' }, /never comes to its end/, 'the app never comes to its end'],
+    ['time', { try: 'ssd' }, /^SSD: 30 ms, 23 ms less/, '**SSD:** 30 ms instead of 53'],
+    ['time', { try: 'frames' }, /^More memory: still 53 ms/, '**More memory:** still 53 ms'],
+    ['time', { try: 'short' }, /^Short lock: 50 ms, 3 ms less/, '**Short lock:** 50 ms'],
+    ['time', { try: 'turn' }, /^Longer turns: 65 ms, 12 ms more/, '**Longer turns:** 65 ms'],
+  ]) {
+    const last = (name === 'run' ? make('run', input) : views.time.make(data('time'), input)).frames.at(-1).note;
+    assert.match(name === 'run' ? last.result : last.title, shown);
+    assert.ok(lesson.includes(told), `the lesson does not say “${told}”`);
+  }
+  // What the changes say of themselves: the pieces of the time of App, before and after.
+  const { parse, run } = await load('system/rules/whole.ts');
+  const d = data('time');
+  const spent = (c = {}) => run({ app: parse(d.app.join('\n')), music: parse((c.music ?? d.music).join('\n')), frames: c.frames ?? d.frames, turn: c.turn ?? d.turn, disk: c.disk ?? d.disk }).spent;
+  const by = Object.fromEntries(d.changes.map((c) => [c.id, spent(c)]));
+  const was = spent();
+  assert.deepEqual([was.disk, was.lock, was.ready, by.ssd.disk, by.ssd.lock, by.ssd.ready], [24, 6, 10, 3, 0, 14]);
+  assert.deepEqual([by.short.lock, by.short.ready, by.turn.ready, by.turn.born - was.born, by.frames.disk], [0, 13, 21, 3, 24]);
+  // A wrong chapter is crossed out, a right one leads on, and the end counts the first taps.
+  const asks = data('signs').asks;
+  const all6 = asks.map((a) => a.chapter).join('');
+  const signs = (go) => views.signs.make(data('signs'), { go });
+  assert.match(signs(all6).frames.at(-1).note.result, /^All 6 named, 6 at the first tap/);
+  assert.match(signs(`1${all6}`).frames.at(-1).note.result, /^All 6 named, 5 at the first tap/);
+  assert.equal(signs('1').panels.at(-1)[0].rows[1].set, undefined);
+  assert.equal(signs('1').at, 1);
+});
+
+test('the open computer keeps its lists clear of the disk on the smallest phone', async () => {
+  const [{ views }, { firstInput }, L] = await Promise.all(['system/views/whole.ts', 'compiler/view.ts', 'network/panels/index.ts', 'system/spec.ts'].map(load));
+  const d = files().find(([f]) => f === 'os-08-whole')[1].data;
+  const run = views.run.make(d, firstInput(views.run.controls(d)));
+  for (const w of [238, 250, 280, 328]) for (const items of L.layoutNet(run.panels, w).steps) {
+    const by = (end) => items.find((x) => x.id.endsWith(end));
+    const [screen, disk] = [by('.tr.screen'), items.filter((x) => x.k === 'tap' && x.label === 'Look into the disk').sort((a, b) => b.y - a.y)[0]];
+    assert.ok(screen.y + screen.h <= disk.y, `${w} px: the last list ends at ${screen.y + screen.h}, the disk begins at ${disk.y}`);
+  }
+});

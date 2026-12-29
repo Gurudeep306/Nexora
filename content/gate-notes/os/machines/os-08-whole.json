@@ -13,7 +13,7 @@
     ],
     "music": [
       { "id": "long", "name": "Music holds its lock long", "lines": ["work(2);", "lock(sound);", "work(6);", "unlock(sound);"] },
-      { "id": "short", "name": "Short", "lines": ["work(6);", "lock(sound);", "work(1);", "unlock(sound);"] },
+      { "id": "short", "name": "Short", "lines": ["work(7);", "lock(sound);", "work(1);", "unlock(sound);"] },
       { "id": "never", "name": "Never gives it back", "lines": ["work(2);", "lock(sound);", "work(6);"] }
     ],
     "frames": 4,
