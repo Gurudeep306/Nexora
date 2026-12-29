@@ -1,0 +1,22 @@
+{
+  "kind": "sql",
+  "view": "rows/errors",
+  "title": "One column, one type",
+  "hint": "The branches give a number and a text.",
+  "data": {
+    "db": "railway",
+    "broken": [
+      {
+        "name": "mixed",
+        "means": "All branches fill the same column, so they must have the same type. 'full' cannot become a number.",
+        "say": "Every branch gives a text now."
+      }
+    ],
+    "script": [
+      "SELECT train_no,\n  CASE WHEN seats_left = 0\n    THEN 'full'\n    ELSE seats_left\n  END AS seats\nFROM run\nWHERE day = '2027-01-16'\nORDER BY train_no"
+    ],
+    "asks": {
+      "0": "SELECT train_no,\n  CASE WHEN seats_left = 0\n    THEN 'full'\n    ELSE seats_left::text\n  END AS seats\nFROM run\nWHERE day = '2027-01-16'\nORDER BY train_no"
+    }
+  }
+}

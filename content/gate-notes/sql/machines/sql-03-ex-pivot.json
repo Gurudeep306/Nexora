@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Counting into columns",
+  "hint": "A CASE inside sum gives 1 or 0 for each row.",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT day,\n  sum(CASE WHEN status = 'CNF'\n    THEN 1 ELSE 0 END) AS cnf,\n  sum(CASE WHEN status = 'WL'\n    THEN 1 ELSE 0 END) AS wl\nFROM booking\nWHERE day < '2027-01-17'\nGROUP BY day"
+  }
+}
