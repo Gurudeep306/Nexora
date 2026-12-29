@@ -287,7 +287,7 @@ In `enrolled`, students repeat and courses repeat. Which rule stops two marks fo
 
 **Rule:** a foreign key holds the key of an existing row, or `NULL`. Many rows may hold the same value.
 
-The line goes from the many to the one: from the student to the department. With `REFERENCES`, the database watches both ends. How a join follows these lines is chapter 4.
+The line goes from the many to the one: from the student to the department. With `REFERENCES`, the database watches both ends. How a join follows these lines: [Joining two tables](lesson:inner-join).
 
 ::::example{#ex-point level="easy" title="Find the lines in the college" depth="quick"}
 `course(course_id, title, dept_id, credits, teacher_id)`. Which columns point away, and where to?
@@ -342,7 +342,7 @@ Asha points at CS. Nobody points at CH.
 :::
 
 :::answer
-**The first and the third.** What else may happen at a delete, such as `CASCADE`, comes in chapter 9.
+**The first and the third.** What else may happen at a delete, such as `CASCADE`: [Foreign keys](lesson:foreign-keys).
 :::
 
 :::machine{#fig-ex-refuse spec="sql-01-ex-refuse" depth="quick"}

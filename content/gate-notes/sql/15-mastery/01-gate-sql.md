@@ -365,7 +365,7 @@ In `HAVING` it is an error.
 - Rows: one number behind each clause. In a join, multiply per value.
 - `LEFT JOIN` adds the lonely rows. A `WHERE` on the right table removes them again.
 - Meaning: hold one outer row, name the inside, then add the word in front.
-- Two `NOT EXISTS` mean “every”. `>= ALL` is the largest, `> ANY` is not the smallest.
+- Two `NOT EXISTS` mean [“every”](lesson:for-all). `>= ALL` is the largest, `> ANY` is not the smallest.
 - Same: try a repeat, a `NULL` and an empty table. One difference decides.
 - A key or `NOT NULL` in the schema line forbids some of these tables.
 :::

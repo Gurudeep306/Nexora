@@ -240,7 +240,7 @@ The 19th is not in the table, so `lag` cannot see that it is missing.
 :::
 
 :::answer
-**The 18th, two days earlier.** Compare the dates: use the value only if `lag(day)` is `day - 1`. Or fill in the missing days first, as in the lesson on recursive queries.
+**The 18th, two days earlier.** Compare the dates: use the value only if `lag(day)` is `day - 1`. Or fill in the missing days first, as in [WITH RECURSIVE](lesson:recursive-with).
 :::
 
 :::machine{#fig-ex-gap spec="sql-07-lag-ex-gap" depth="quick"}

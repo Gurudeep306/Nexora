@@ -81,6 +81,13 @@ The lesson to copy from: `content/gate-notes/sql/04-joining-tables/` and its fig
 
 Rows that only one of them has are coloured by the build. `"first": ["r", "s"]` shows other queries of `asks` before.
 
+**`compare/hunt`** (`sql-15-g-hunt`, `sql-15-t-fails`): are two queries always the same? The reader picks a pair and what the table `s` holds (ordinary, a repeat, a `NULL`,
+empty). `pairs` have `name`, `names`, `a`, `b`, `lit` and one sentence `say` for each of the `worlds`. `setup` makes `s0`, `s1` …, one for each world, and `r` if a query reads it.
+`asks` holds `r`, `s0` … and, for pair i, world k: `"i-k-a"`, `"i-k-b"`, the query with `FROM s` written as `FROM sk s`. The build says what is missing.
+
+**The figure on the course's page** is view `course/map`: one question for each chapter in `client/src/motion/sql/course.ts`. PostgreSQL's answers are written to
+`course.gen.ts` by `node --experimental-strip-types scripts/gate-notes/sql-course-map.mjs`; a test fails while they are old.
+
 ## 5. Statements that change tables: `change/script`
 
 ```json

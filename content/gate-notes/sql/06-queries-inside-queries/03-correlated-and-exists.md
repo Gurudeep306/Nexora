@@ -334,7 +334,7 @@ The search for Chemistry finds nobody.
 ::::
 
 ::::example{#ex-safe view="row" level="medium" title="The free seat, found" adds="NOT IN and NOT EXISTS differ on NULL" depth="quick"}
-In the last lesson `NOT IN` lost the free seat S3-42. Write the question with `NOT EXISTS`.
+In [the lesson on `IN`](lesson:in-any-all) `NOT IN` lost the free seat S3-42. Write the question with `NOT EXISTS`.
 
 :::step{why="Which row would spoil a seat? A booking with this seat number."}
 `b.seat_no = s.seat_no`. For the booking without a seat this is unknown: no hit.
