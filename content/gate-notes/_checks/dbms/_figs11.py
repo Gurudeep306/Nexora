@@ -1,43 +1,12 @@
-"""The figures of chapter 11 (what a query costs), and those that moved with their lessons to the extra chapters 16 and 17. Run `python3 content/gate-notes/_checks/dbms/_figs11.py` after a change."""
+"""The figures of chapter 11 (what a query costs), and those that moved with their lessons to the extra chapter 17. Run `python3 content/gate-notes/_checks/dbms/_figs11.py` after a change."""
 from _figs import Figures
 
 FIGS = Figures("11")
 add = FIGS.add
 
 
-def task(name, title, ask, gaps, yes, lines=None, clue=None):
-    """A question with gaps: (label, options, answer, {wrong option: what to say})."""
-    add(name, "processing/choose", title, wide=True, ask=ask, **({"lines": lines} if lines else {}), **({"clue": clue} if clue else {}), yes=yes,
-        gaps=[dict(key=f"g{i}", label=label, options=options, answer=answer, no=no) for i, (label, options, answer, no) in enumerate(gaps)])
-
-
-# The query of the chapter: the courses in which student 1 has more than 80 marks.
-JOIN = ["join", "course_id", "enrolled", "course"]
-LATE = ["project", "title", ["select", "roll = 1 and marks > 80", JOIN]]
-EARLY = ["project", "title", ["join", "course_id", ["select", "roll = 1 and marks > 80", "enrolled"], "course"]]
-WAYS = {"σ roll = 1 ∧ marks > 80": "index scan: roll = 1, then marks > 80", "⋈ course_id": "index nested loop on course_id", "π title": "keep title"}
 # A small railway for the cost examples: rows and blocks.
 PASSENGER, BOOKING = dict(name="passenger", n=6000, b=200), dict(name="booking", n=24000, b=400)
-
-# ── life-of-a-query ─────────────────────────────────────────────────────────
-add("two-ways", "processing/tree", "One question, two ways to answer it", "The answer is the same. Compare the rows that have to be made.", wide=True, steps=[
-    dict(title="Join first", why="Every row of enrolled is glued to its course. That makes {rows} rows, for a question about one student.", plan=LATE, now="⋈ course_id"),
-    dict(title="Then throw away", why="Only {rows} of them are about student 1 with more than 80 marks. The others were made for nothing.", plan=LATE, now="σ roll = 1 ∧ marks > 80"),
-    dict(title="Or throw away first", why="The condition reads only roll and marks, and both stand in enrolled. So it can work before the join: {rows} rows are left.", plan=EARLY, now="σ roll = 1 ∧ marks > 80"),
-    dict(title="Now the join is small", why="It meets 2 rows in place of 12 and makes {rows}. The answer did not change, only the work.", plan=EARLY, now="⋈ course_id"),
-])
-add("life", "processing/life", "From text to rows", "Six steps. The person who asked sees only the first and the last.", wide=True,
-    sql="SELECT title FROM enrolled JOIN course USING (course_id) WHERE roll = 1 AND marks > 80", written=LATE, better=EARLY, ways=WAYS)
-SCAN = ["project", "roll, course_id", ["select", "marks > 90", "enrolled"]]
-SORTED = ["project", "roll, course_id, marks", ["sort", "marks", ["select", "marks > 80", "enrolled"]]]
-add("pull", "processing/pull", "Rows on demand", "Then choose the plan with a sort. When does its first row come?", wide=True, plans=[dict(name="without a sort", plan=SCAN), dict(name="with a sort", plan=SORTED)])
-add("ex-first-row", "processing/pull", "How much is read for the first row?", plans=[dict(name="scan", plan=["project", "roll", ["select", "course_id = C3", "enrolled"]])])
-add("ex-blocking", "processing/pull", "The same with a sort", plans=[dict(name="sort", plan=["project", "name", ["sort", "cgpa", ["select", "dept_id = CS", "student"]]])])
-task("who", "Your turn: who notices it?", "Three things go wrong. Which part of the system finds each of them?", [
-    ("SELECT title FORM course", ["parser", "catalog", "optimiser", "executor"], "parser", {"catalog": "Nothing was looked up yet: FORM is no word of the language at that place.", "optimiser": "It never gets this query.", "executor": "It never gets this query."}),
-    ("There is no column titel", ["parser", "catalog", "optimiser", "executor"], "catalog", {"parser": "The grammar is fine: any name could stand there. Somebody has to look the name up.", "optimiser": "It works on a tree whose names are known to be right.", "executor": "Then half of the rows could be out before anybody notices. Names are checked before."}),
-    ("100 / credits, and one course has 0 credits", ["parser", "catalog", "optimiser", "executor"], "executor", {"parser": "It sees the text, not the rows.", "catalog": "It knows the columns, not each value in them.", "optimiser": "It chooses the way. It does not compute the rows."}),
-], "Yes. The text, then the names, and only at the very end the values.", clue="What must be known to see the mistake: the grammar, the names, or the rows?")
 
 # ── estimating-sizes ────────────────────────────────────────────────────────
 add("bars", "processing/bars", "Evenly spread, or not?", "1000 passengers from four cities.", wide=True, column="city", labels=["Agra", "Delhi", "Pune", "Surat"], counts=[610, 190, 120, 80], ask=0)

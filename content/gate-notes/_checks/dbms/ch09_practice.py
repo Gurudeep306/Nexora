@@ -1,5 +1,5 @@
 """The answers of chapter 9's own practice questions, worked out from the words of each question."""
-from _lib_storage import Page, faults, lay, pool, worst_halvings
+from _lib_storage import Page, lay, worst_halvings
 from _practice import all_answered, answer, choices, near
 
 P = "nx-dbms-09-"
@@ -46,13 +46,5 @@ answer(P + "03-q03", choices(A=True, B=False, C=False, D=True))
 answer(P + "03-q04", worst_halvings(lay(60_000, 150, 1024)))
 answer(P + "03-q05", worst_halvings(2000) + 250 // 10 - 1)
 answer(P + "03-q06", max(b for b in range(1, 1000) if worst_halvings(b) <= 7) * 12)
-
-# ── buffer-manager ──────────────────────────────────────────────────────────
-answer(P + "04-q01", faults("1 2 3 4 2 5 1 2 3".split(), 4, "LRU"))
-answer(P + "04-q02", sum(pool(["read A", "change B", "change C", "read A", "read B"], 2)))
-answer(P + "04-q03", choices(A=True, B=False, C=False, D=True))
-answer(P + "04-q04", faults(list(range(30)) * 10, 29, "LRU"))
-five = list(range(5)) * 6
-answer(P + "04-q05", choices(A=faults(five, 5, "LRU") == 5, B=faults(five, 4, "LRU") == len(five), C=faults(five, 4, "FIFO") == len(five), D=faults(five, 4, "MRU") == len(five)))
 
 all_answered(P)

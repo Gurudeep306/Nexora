@@ -116,3 +116,7 @@ test('machines, copies, files and cubes are what trying every case gives', async
   assert.deepEqual(B.commit2([true, false], 'none'), { end: 'abort', blocked: [] });
   assert.deepEqual(B.commit2([true, true], 'coordinator').blocked, [0, 1]);
 });
+
+test('the figures about PostgreSQL show what it answers today', () => {
+  execFileSync(process.execPath, [path.join(root, 'scripts/gate-notes/postgres.mjs'), '--check'], { encoding: 'utf8' });
+});

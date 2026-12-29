@@ -1,0 +1,8 @@
+{
+  "kind": "database",
+  "view": "postgres/scans",
+  "title": "One table, read twice",
+  "hint": "Then take the large table. How much of it stays in memory?",
+  "wide": true,
+  "data": {}
+}

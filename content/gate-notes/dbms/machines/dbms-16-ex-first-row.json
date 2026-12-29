@@ -8,11 +8,11 @@
         "name": "scan",
         "plan": [
           "project",
-          "roll",
+          "pnr",
           [
             "select",
-            "course_id = C3",
-            "enrolled"
+            "method = Card",
+            "payment"
           ]
         ]
       }

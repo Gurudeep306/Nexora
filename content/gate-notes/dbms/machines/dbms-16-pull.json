@@ -10,11 +10,11 @@
         "name": "without a sort",
         "plan": [
           "project",
-          "roll, course_id",
+          "pnr, pid",
           [
             "select",
-            "marks > 90",
-            "enrolled"
+            "status = WL",
+            "booking"
           ]
         ]
       },
@@ -22,15 +22,11 @@
         "name": "with a sort",
         "plan": [
           "project",
-          "roll, course_id, marks",
+          "name, city",
           [
             "sort",
-            "marks",
-            [
-              "select",
-              "marks > 80",
-              "enrolled"
-            ]
+            "city",
+            "passenger"
           ]
         ]
       }

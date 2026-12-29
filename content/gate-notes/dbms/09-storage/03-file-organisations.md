@@ -373,4 +373,4 @@ $10 + 14 = $ **24 accesses**.
 - Halve the **blocks**. Turn records into blocks first.
 :::
 
-Next: the pages that are already in memory, and who must leave when it is full.
+Next: how a small extra file finds a row without searching the table.

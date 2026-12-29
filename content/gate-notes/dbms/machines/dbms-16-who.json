@@ -4,56 +4,56 @@
   "title": "Your turn: who notices it?",
   "wide": true,
   "data": {
-    "ask": "Three things go wrong. Which part of the system finds each of them?",
+    "ask": "Three queries on the train bookings go wrong. Which part of PostgreSQL finds each mistake?",
     "clue": "What must be known to see the mistake: the grammar, the names, or the rows?",
     "yes": "Yes. The text, then the names, and only at the very end the values.",
     "gaps": [
       {
         "key": "g0",
-        "label": "SELECT title FORM course",
+        "label": "SELECT name FORM passenger",
         "options": [
           "parser",
-          "catalog",
-          "optimiser",
+          "analyzer",
+          "planner",
           "executor"
         ],
         "answer": "parser",
         "no": {
-          "catalog": "Nothing was looked up yet: FORM is no word of the language at that place.",
-          "optimiser": "It never gets this query.",
+          "analyzer": "It never gets this query. After name, the word FORM is taken as a new name, and then passenger may not stand there.",
+          "planner": "It never gets this query.",
           "executor": "It never gets this query."
         }
       },
       {
         "key": "g1",
-        "label": "There is no column titel",
+        "label": "There is no table pasenger",
         "options": [
           "parser",
-          "catalog",
-          "optimiser",
+          "analyzer",
+          "planner",
           "executor"
         ],
-        "answer": "catalog",
+        "answer": "analyzer",
         "no": {
           "parser": "The grammar is fine: any name could stand there. Somebody has to look the name up.",
-          "optimiser": "It works on a tree whose names are known to be right.",
+          "planner": "It gets a tree whose names are known to be right.",
           "executor": "Then half of the rows could be out before anybody notices. Names are checked before."
         }
       },
       {
         "key": "g2",
-        "label": "100 / credits, and one course has 0 credits",
+        "label": "100 / seats_left, and a run has 0 seats left",
         "options": [
           "parser",
-          "catalog",
-          "optimiser",
+          "analyzer",
+          "planner",
           "executor"
         ],
         "answer": "executor",
         "no": {
           "parser": "It sees the text, not the rows.",
-          "catalog": "It knows the columns, not each value in them.",
-          "optimiser": "It chooses the way. It does not compute the rows."
+          "analyzer": "It knows the columns and their types, not each value in them.",
+          "planner": "It chooses the way. It does not compute the rows."
         }
       }
     ]
