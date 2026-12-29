@@ -3,12 +3,13 @@
   "view": "forms/bcnf",
   "title": "Cut where BCNF breaks",
   "hint": "The name over a box is the arrow that breaks it.",
+  "wide": true,
   "data": {
     "tables": [
       {
-        "name": "R",
-        "schema": "ABCD",
-        "fds": "A -> B; B -> C; C -> D"
+        "name": "ticket",
+        "schema": "pnr, pid, pname, train_no, tname",
+        "fds": "pnr -> pid, train_no; pid -> pname; train_no -> tname"
       }
     ]
   }

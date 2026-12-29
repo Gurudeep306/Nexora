@@ -4,7 +4,7 @@
   "title": "How far do the levels reach?",
   "hint": "Set a hundred million keys.",
   "data": {
-    "records": 20000,
+    "records": 4000000,
     "leaf": 255,
     "fan": 256
   }

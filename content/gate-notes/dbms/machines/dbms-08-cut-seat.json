@@ -5,67 +5,67 @@
   "hint": "Two of the three rules are now easy to check. Which one is not?",
   "data": {
     "table": {
-      "name": "learns",
+      "name": "crew",
       "cols": [
-        "roll",
-        "subject",
-        "teacher"
+        "train_no",
+        "duty",
+        "member"
       ],
       "key": [
-        "roll",
-        "subject"
+        "train_no",
+        "duty"
       ],
       "rows": [
         [
-          1,
-          "DB",
-          "Meera"
+          29101,
+          "tickets",
+          "Sunil"
         ],
         [
-          2,
-          "DB",
-          "Meera"
+          29102,
+          "tickets",
+          "Sunil"
         ],
         [
-          3,
-          "DB",
-          "Kabir"
+          29205,
+          "tickets",
+          "Farah"
         ],
         [
-          1,
-          "CN",
-          "Arun"
+          29101,
+          "meals",
+          "Leela"
         ],
         [
-          2,
-          "CN",
-          "Arun"
+          29102,
+          "meals",
+          "Leela"
         ]
       ]
     },
     "parts": [
       {
-        "name": "teaches",
+        "name": "trained",
         "cols": [
-          "teacher",
-          "subject"
+          "member",
+          "duty"
         ],
         "key": [
-          "teacher"
+          "member"
         ]
       },
       {
-        "name": "has",
+        "name": "on_board",
         "cols": [
-          "roll",
-          "teacher"
+          "train_no",
+          "member"
         ],
         "key": [
-          "roll",
-          "teacher"
+          "train_no",
+          "member"
         ]
       }
     ],
-    "end": "Each teacher's subject stands once. But “one teacher for a roll and a subject” now needs both tables."
+    "end": "Each member's duty stands once. But “one member for a duty on a train” now needs both tables."
   }
 }

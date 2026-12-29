@@ -1,0 +1,27 @@
+{
+ "kind": "computer",
+ "view": "modes/call",
+ "title": "A stack that grows upward",
+ "data": {
+  "hex": true,
+  "start": {
+   "pc": 16380,
+   "sp": 510
+  },
+  "order": {
+   "grows": "up",
+   "sp": "top"
+  },
+  "call": 4,
+  "pc": 2,
+  "psw": 2,
+  "tries": [
+   {
+    "name": "one call",
+    "todo": [
+     "5000"
+    ]
+   }
+  ]
+ }
+}

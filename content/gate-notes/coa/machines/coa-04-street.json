@@ -1,0 +1,422 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "Three houses back",
+ "hint": "Whoever counts must know from which house.",
+ "data": {
+  "steps": [
+   {
+    "title": "A message at house 25",
+    "why": "You deliver letters in a street. In the box of house 25 lies a message: “Go back, three houses.” You need the house, not the distance.",
+    "panels": [
+     {
+      "id": "street",
+      "kind": "line",
+      "max": 8,
+      "rows": [
+       {
+        "id": "s",
+        "name": "houses",
+        "bars": [
+         {
+          "id": "h0",
+          "from": 0,
+          "to": 1,
+          "label": "20"
+         },
+         {
+          "id": "h1",
+          "from": 1,
+          "to": 2,
+          "label": "21"
+         },
+         {
+          "id": "h2",
+          "from": 2,
+          "to": 3,
+          "label": "22"
+         },
+         {
+          "id": "h3",
+          "from": 3,
+          "to": 4,
+          "label": "23"
+         },
+         {
+          "id": "h4",
+          "from": 4,
+          "to": 5,
+          "label": "24"
+         },
+         {
+          "id": "h5",
+          "from": 5,
+          "to": 6,
+          "label": "25",
+          "tone": "now"
+         },
+         {
+          "id": "h6",
+          "from": 6,
+          "to": 7,
+          "label": "26"
+         },
+         {
+          "id": "h7",
+          "from": 7,
+          "to": 8,
+          "label": "27"
+         }
+        ]
+       },
+       {
+        "id": "w",
+        "name": "the way",
+        "bars": []
+       }
+      ],
+      "pointer": {
+       "at": 5.5,
+       "label": "you"
+      }
+     }
+    ]
+   },
+   {
+    "title": "You have already gone on",
+    "why": "While you were reading, you walked on to the next house, as always. So you stand at 26 now.",
+    "panels": [
+     {
+      "id": "street",
+      "kind": "line",
+      "max": 8,
+      "rows": [
+       {
+        "id": "s",
+        "name": "houses",
+        "bars": [
+         {
+          "id": "h0",
+          "from": 0,
+          "to": 1,
+          "label": "20"
+         },
+         {
+          "id": "h1",
+          "from": 1,
+          "to": 2,
+          "label": "21"
+         },
+         {
+          "id": "h2",
+          "from": 2,
+          "to": 3,
+          "label": "22"
+         },
+         {
+          "id": "h3",
+          "from": 3,
+          "to": 4,
+          "label": "23"
+         },
+         {
+          "id": "h4",
+          "from": 4,
+          "to": 5,
+          "label": "24"
+         },
+         {
+          "id": "h5",
+          "from": 5,
+          "to": 6,
+          "label": "25"
+         },
+         {
+          "id": "h6",
+          "from": 6,
+          "to": 7,
+          "label": "26",
+          "tone": "now"
+         },
+         {
+          "id": "h7",
+          "from": 7,
+          "to": 8,
+          "label": "27"
+         }
+        ]
+       },
+       {
+        "id": "w",
+        "name": "the way",
+        "bars": []
+       }
+      ],
+      "pointer": {
+       "at": 6.5,
+       "label": "you"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Counted from where you stand",
+    "why": "Three back from 26 is 23. The writer knew that readers walk on, and counted from there.",
+    "panels": [
+     {
+      "id": "street",
+      "kind": "line",
+      "max": 8,
+      "rows": [
+       {
+        "id": "s",
+        "name": "houses",
+        "bars": [
+         {
+          "id": "h0",
+          "from": 0,
+          "to": 1,
+          "label": "20"
+         },
+         {
+          "id": "h1",
+          "from": 1,
+          "to": 2,
+          "label": "21"
+         },
+         {
+          "id": "h2",
+          "from": 2,
+          "to": 3,
+          "label": "22"
+         },
+         {
+          "id": "h3",
+          "from": 3,
+          "to": 4,
+          "label": "23",
+          "tone": "now"
+         },
+         {
+          "id": "h4",
+          "from": 4,
+          "to": 5,
+          "label": "24"
+         },
+         {
+          "id": "h5",
+          "from": 5,
+          "to": 6,
+          "label": "25"
+         },
+         {
+          "id": "h6",
+          "from": 6,
+          "to": 7,
+          "label": "26"
+         },
+         {
+          "id": "h7",
+          "from": 7,
+          "to": 8,
+          "label": "27"
+         }
+        ]
+       },
+       {
+        "id": "w",
+        "name": "the way",
+        "bars": [
+         {
+          "id": "w",
+          "from": 3.5,
+          "to": 6.5,
+          "label": "3 back",
+          "tone": "done"
+         }
+        ]
+       }
+      ],
+      "pointer": {
+       "at": 3.5,
+       "label": "you"
+      }
+     }
+    ],
+    "result": "26 − 3 = 23"
+   },
+   {
+    "title": "Counted from the message",
+    "why": "Three back from 25 would be 22, one house too far. Neither way is wrong by nature. Both sides must use the same one.",
+    "panels": [
+     {
+      "id": "street",
+      "kind": "line",
+      "max": 8,
+      "rows": [
+       {
+        "id": "s",
+        "name": "houses",
+        "bars": [
+         {
+          "id": "h0",
+          "from": 0,
+          "to": 1,
+          "label": "20"
+         },
+         {
+          "id": "h1",
+          "from": 1,
+          "to": 2,
+          "label": "21"
+         },
+         {
+          "id": "h2",
+          "from": 2,
+          "to": 3,
+          "label": "22",
+          "tone": "now"
+         },
+         {
+          "id": "h3",
+          "from": 3,
+          "to": 4,
+          "label": "23"
+         },
+         {
+          "id": "h4",
+          "from": 4,
+          "to": 5,
+          "label": "24"
+         },
+         {
+          "id": "h5",
+          "from": 5,
+          "to": 6,
+          "label": "25"
+         },
+         {
+          "id": "h6",
+          "from": 6,
+          "to": 7,
+          "label": "26"
+         },
+         {
+          "id": "h7",
+          "from": 7,
+          "to": 8,
+          "label": "27"
+         }
+        ]
+       },
+       {
+        "id": "w",
+        "name": "the way",
+        "bars": [
+         {
+          "id": "w",
+          "from": 2.5,
+          "to": 5.5,
+          "label": "3 back",
+          "tone": "done"
+         }
+        ]
+       }
+      ],
+      "pointer": {
+       "at": 2.5,
+       "label": "you"
+      }
+     }
+    ],
+    "result": "One house off"
+   },
+   {
+    "title": "The street gets longer",
+    "why": "New houses are built in front, and every number grows by 10. The message still works, because it never named a number.",
+    "panels": [
+     {
+      "id": "street",
+      "kind": "line",
+      "max": 8,
+      "rows": [
+       {
+        "id": "s",
+        "name": "houses",
+        "bars": [
+         {
+          "id": "h0",
+          "from": 0,
+          "to": 1,
+          "label": "30"
+         },
+         {
+          "id": "h1",
+          "from": 1,
+          "to": 2,
+          "label": "31"
+         },
+         {
+          "id": "h2",
+          "from": 2,
+          "to": 3,
+          "label": "32"
+         },
+         {
+          "id": "h3",
+          "from": 3,
+          "to": 4,
+          "label": "33",
+          "tone": "now"
+         },
+         {
+          "id": "h4",
+          "from": 4,
+          "to": 5,
+          "label": "34"
+         },
+         {
+          "id": "h5",
+          "from": 5,
+          "to": 6,
+          "label": "35"
+         },
+         {
+          "id": "h6",
+          "from": 6,
+          "to": 7,
+          "label": "36"
+         },
+         {
+          "id": "h7",
+          "from": 7,
+          "to": 8,
+          "label": "37"
+         }
+        ]
+       },
+       {
+        "id": "w",
+        "name": "the way",
+        "bars": [
+         {
+          "id": "w",
+          "from": 3.5,
+          "to": 6.5,
+          "label": "3 back",
+          "tone": "done"
+         }
+        ]
+       }
+      ],
+      "pointer": {
+       "at": 3.5,
+       "label": "you"
+      }
+     }
+    ],
+    "result": "36 − 3 = 33"
+   }
+  ]
+ }
+}

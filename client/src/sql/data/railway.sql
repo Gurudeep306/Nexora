@@ -61,11 +61,9 @@ INSERT INTO station VALUES
   ('NDLS', 'New Delhi', 'Delhi'), ('JP', 'Jaipur Junction', 'Jaipur'), ('ADI', 'Ahmedabad Junction', 'Ahmedabad'),
   ('MMCT', 'Mumbai Central', 'Mumbai'), ('BPL', 'Bhopal Junction', 'Bhopal');
 INSERT INTO train VALUES
-  (29101, 'Aravalli Express', 'NDLS', 'JP', '06:10', NULL), (29102, 'Aravalli Express', 'JP', 'NDLS', '17:45', 29101),
-  (29205, 'Sabarmati Mail', 'NDLS', 'ADI', '19:55', NULL), (29206, 'Sabarmati Mail', 'ADI', 'NDLS', '18:30', 29205),
+  (29101, 'Aravalli Express', 'NDLS', 'JP', '06:10', 29102), (29102, 'Aravalli Express', 'JP', 'NDLS', '17:45', 29101),
+  (29205, 'Sabarmati Mail', 'NDLS', 'ADI', '19:55', 29206), (29206, 'Sabarmati Mail', 'ADI', 'NDLS', '18:30', 29205),
   (29311, 'Konkan Superfast', 'MMCT', 'ADI', '13:05', NULL), (29417, 'Western Night', 'NDLS', 'MMCT', '16:25', NULL);
-UPDATE train SET return_no = 29102 WHERE train_no = 29101;
-UPDATE train SET return_no = 29206 WHERE train_no = 29205;
 INSERT INTO fare VALUES
   (29101, 'CC', 540), (29102, 'CC', 540), (29205, '3A', 1180), (29206, '3A', 1180), (29311, 'SL', 310),
   (29417, '2A', 2150), (29417, '3A', 1490);

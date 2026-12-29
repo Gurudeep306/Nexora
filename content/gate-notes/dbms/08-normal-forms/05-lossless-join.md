@@ -37,21 +37,21 @@ are true. Which cuts are safe?
 
 ## Two ways to cut
 
-One table, two cuts. The first shares `roll`, the second shares `dept`.
+One table of bookings, two cuts. The first shares `pnr`, the second shares `train_no`.
 
 :::machine{#fig-two-ways spec="dbms-08-two-ways" depth="quick"}
 :::
 
-- `roll` names one row in both parts. Each row finds one partner.
-- `dept` stands twice in both parts. Two rows meet two rows: four rows, and two of them are false.
+- `pnr` names one row in both parts. Each row finds one partner.
+- Train 29101 stands twice in both parts. Two rows meet two rows: four rows, and two of them are false.
 - The join never loses a row. It can only add some.
 
 ## What makes a partner unique?
 
 You want a rule that works for all rows, also for tomorrow's.
 
-1. **The parts share a column.** *Too weak:* `dept` was shared as well.
-2. **The shared columns have no repeated value today.** *Too weak:* a new student changes that.
+1. **The parts share a column.** *Too weak:* `train_no` was shared as well.
+2. **The shared columns have no repeated value today.** *Too weak:* the next booking changes that.
 3. **The shared columns determine one whole part.** Then a row of the other part meets at most one row there. This is a promise for every day.
 
 :::proof{#two-parts of="the test for two parts, in both directions" depth="deep"}
@@ -264,9 +264,6 @@ All get $a$ in $D$.
 
 :::answer
 **Lossless**: row 1 is all $a$.
-:::
-
-:::machine{#fig-x-three spec="dbms-08-ex-three" depth="quick"}
 :::
 ::::
 

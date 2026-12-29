@@ -116,6 +116,55 @@ class Tree:
         del keys[k], node[k + 2]
 
 
+class Counted(Tree):
+    """The same tree, but it notes every node it looks into: what the lab calls read and written blocks."""
+
+    def cost(self, what, v):
+        def nodes(n):
+            return [n] + [x for c in n[1:] for x in nodes(c)]
+        def bytes_():
+            """What stands in each block: keys, pointers to children, and in a leaf of a B+ tree the pointer to the next leaf."""
+            every = nodes(self.root)
+            leaves = [id(n) for n in every if len(n) == 1] if self.type == "b+" else []
+            behind = dict(zip(leaves, leaves[1:]))
+            return {id(n): (n, [list(n[0]), [id(c) for c in n[1:]], behind.get(id(n))]) for n in every}
+        self.seen = {}
+        old = bytes_()
+        if what == "find":
+            self._find(self.root, v)
+        else:
+            (self.add if what == "insert" else self.drop)(v)
+        written = sum(i not in old or old[i][1] != what_[1] for i, what_ in bytes_().items())
+        # A node that was made just now was never read.
+        return [sum(i in old for i in self.seen), written]
+
+    def look(self, n):
+        self.seen[id(n)] = n
+
+    def _find(self, n, v):
+        self.look(n)
+        if len(n) > 1 and not (self.type == "b" and v in n[0]):
+            self._find(n[self.child(n[0], v) + 1], v)
+
+    def _add(self, n, v):
+        self.look(n)
+        return super()._add(n, v)
+
+    def _drop(self, n, v):
+        self.look(n)
+        return super()._drop(n, v)
+
+    def _mend(self, n, j):
+        kids = n[1:]
+        if len(kids[j][0]) < self.least(kids[j]):
+            for i in (j - 1, j + 1):  # stop asking at the first neighbour that can give
+                if 0 <= i < len(kids):
+                    self.look(kids[i])
+                    if len(kids[i][0]) > self.least(kids[i]):
+                        break
+        super()._mend(n, j)
+
+
 def build(keys, order=None, **how):
     t = Tree(order, **how)
     for k in keys:
@@ -188,6 +237,13 @@ def tower(records, leaf, fan):
 if __name__ == "__main__" and "--json" in sys.argv:
     out = []
     for c in json.load(sys.stdin):
+        if "ops" in c:
+            t = Counted(c["order"], type=c["type"])
+            out.append([t.cost(what, v) for what, v in c["ops"]])
+            continue
+        if "records" in c:
+            out.append(tower(c["records"], c["leaf"], c["fan"]))
+            continue
         if "block" in c:
             out.append([inner_order(c["block"], c["key"], c["ptr"]), leaf_order(c["block"], c["key"], c["ptr"], c["rec"]), btree_order(c["block"], c["key"], c["ptr"], c["rec"])])
             continue

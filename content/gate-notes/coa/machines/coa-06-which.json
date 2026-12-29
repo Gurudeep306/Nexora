@@ -1,0 +1,38 @@
+{
+ "kind": "computer",
+ "view": "control/list",
+ "title": "What does this list do?",
+ "hint": "Watch where the old PC goes. Then say the name of the operation.",
+ "wide": true,
+ "data": {
+  "regs": {
+   "PC": "501",
+   "SP": "40",
+   "MAR": "",
+   "MDR": "",
+   "V": "900"
+  },
+  "mem": {
+   "39": "0",
+   "40": "0"
+  },
+  "tries": [
+   {
+    "name": "The list",
+    "lines": [
+     "MDR <- PC",
+     "MAR <- SP",
+     "PC <- V",
+     "M[MAR] <- MDR"
+    ]
+   }
+  ],
+  "says": [
+   "The address of the next instruction is copied away. Who would do that? Someone who wants to come back.",
+   "A place in memory is chosen for it.",
+   "PC gets a completely new address.",
+   "The old one is now safe in memory."
+  ],
+  "ends": "The return address is saved, and PC is somewhere else"
+ }
+}

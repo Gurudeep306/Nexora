@@ -20,10 +20,10 @@ updated: "2026-12-26"
 A textbook of 900 pages, and you want the page about deadlocks. You do not start at page 1. You open the last pages, find “deadlock, 412” and go there. Those few pages at the end are an **index**, and a database builds the same thing for its tables.
 
 :::why{#why}
-- **The problem:** The student file has 1000 blocks and is in the order of the roll number. Somebody asks for all students called Ravi.
-- **The obvious way:** Read the file from the first block to the last one. The names may stand anywhere.
-- **Where it hurts:** 1000 accesses for a few rows, and the same again for the next name. Sorting the file by name would help here and spoil the search by roll number.
-- **The idea:** Leave the file alone. Write a small second file with only the names, **sorted**, and beside each name the place of its row.
+- **The problem:** The booking file has 2,00,000 blocks and is in the order of the booking number, the PNR. Somebody asks for all bookings of train 29205.
+- **The obvious way:** Read the file from the first block to the last one. These bookings may stand anywhere.
+- **Where it hurts:** 2,00,000 accesses for a few hundred rows, and the same again for the next train. Sorting the file by train would help here and spoil the search by PNR.
+- **The idea:** Leave the file alone. Write a small second file with only the train numbers, **sorted**, and beside each one the place of its row.
 :::
 
 :::terms{#terms}
@@ -35,22 +35,22 @@ A textbook of 900 pages, and you want the page about deadlocks. You do not start
 - **Dense, sparse:** An entry for every key value, or only for some of them.
 :::
 
-## A second file with the names
+## A second file with the train numbers
 
-Here are the eight students, two in a block. Watch the entries fly out of the file and find their places in the index.
+Here are eight bookings, two in a block. Each row has a PNR, a train and a passenger. Watch the entries fly out of the file and find their places in the index.
 
-:::machine{#fig-names spec="dbms-10-names" depth="quick"}
+:::machine{#fig-trains spec="dbms-10-trains" depth="quick"}
 :::
 
 - The index is sorted, although the file is not.
-- It is much smaller than the file: a name and a pointer in place of a whole row.
-- There may be many indexes on one file: one on names, one on years, one on grades.
+- It is much smaller than the file: a train number and a pointer in place of a whole row.
+- There may be many indexes on one file: one on trains, one on days, one on passengers.
 
 ## An index in the order of the file
 
-The same file, but now the index is on the roll number. The file is already in this order.
+The same file, but now the index is on the PNR. The file is already in this order.
 
-:::machine{#fig-rolls spec="dbms-10-rolls" depth="quick"}
+:::machine{#fig-pnrs spec="dbms-10-pnrs" depth="quick"}
 :::
 
 Each kind of index has a name. Two questions decide which one it is: is the **file** in this order, and can a value occur **twice**?
@@ -65,7 +65,7 @@ The index of a book and its table of contents. The table of contents runs side b
 
 :::world{#world}
 - **MySQL:** InnoDB keeps the rows inside the index of the primary key. So every table is clustered by it.
-- **PostgreSQL:** `CLUSTER student USING idx_year` puts the file into the order of an index, once. Later inserts do not keep this order.
+- **PostgreSQL:** `CLUSTER booking USING idx_train` puts the file into the order of an index, once. Later inserts do not keep this order.
 - **Primary key:** Both build an index on it by themselves, because each insert must check that the value is new.
 :::
 
@@ -85,8 +85,8 @@ $$\text{clustered: } \left\lceil \frac{k}{\text{bfr}} \right\rceil \text{ or one
 $k$ rows match, bfr rows fit in a block. These are the blocks of the **file**; the blocks of the index come on top.
 :::
 
-::::example{#ex-clustered level="medium" title="400 students of one year" depth="quick"}
-The file has 1000 blocks with 20 students each. 400 students match a query. How many blocks of the file are read with a clustered and with an unclustered index?
+::::example{#ex-clustered level="medium" title="400 bookings of one train" depth="quick"}
+A block holds 20 bookings, and 400 bookings are for train 29205. How many blocks of the file are read with a clustered and with an unclustered index?
 
 
 :::step{why="Clustered: the rows are neighbours."}
@@ -110,7 +110,7 @@ Look only at the order of the file. The same order as the index means clustered.
 
 - **Works when:** the options talk about candidate keys, primary keys or unique values: strike them.
 - **Fails when:** the question says **primary** index or **clustering** index in the strict sense. Then uniqueness counts as well.
-- **Example:** a file sorted by year, an index on year: clustered, although year is no key.
+- **Example:** bookings sorted by train, an index on the train: clustered, although one train has many bookings.
 :::
 
 :::trick{#trick-key-ordering title="Two words, three names" depth="quick"}
@@ -119,18 +119,18 @@ Ordering and key: primary. Ordering and not a key: clustering. Not ordering: sec
 
 - **Works when:** a question asks for the type of field an index is defined on.
 - **Fails when:** a text calls any index on the primary key “primary”, even when the file is a heap.
-- **Example:** the file is sorted by dept_id, and the index is on dept_id: clustering.
+- **Example:** bookings sorted by day, an index on the day: clustering.
 :::
 
-::::example{#ex-grade view="row" level="easy" title="Two students with grade 8.2" adds="equal values are neighbours in the index, not in the file" depth="quick"}
-The file is in the order of the roll number. Ravi (roll 2) and Nisha (roll 3) both have a CGPA of 8.2. How many blocks of the file does the index on CGPA lead to?
+::::example{#ex-same-name view="row" level="easy" title="Two passengers called Ravi Kumar" adds="equal values are neighbours in the index, not in the file" depth="quick"}
+The passenger file is in the order of pid, two rows in a block. The passengers 2 and 6 are both called Ravi Kumar. How many blocks of the file does the index on the name lead to?
 
 
 :::step{why="The two entries stand side by side in the index."}
 One look there
 :::
 
-:::step{why="Roll 2 lies in block 1, roll 3 in block 2."}
+:::step{why="Passenger 2 lies in block 1, passenger 6 in block 3."}
 Two different blocks
 :::
 
@@ -139,28 +139,28 @@ Two different blocks
 :::
 
 
-:::machine{#fig-ex-grade spec="dbms-10-ex-grade" depth="quick"}
+:::machine{#fig-ex-same-name spec="dbms-10-ex-same-name" depth="quick"}
 :::
 ::::
 
-::::example{#ex-first-year view="row" level="medium" title="One stretch of the file" adds="with a clustered index the matching rows share blocks" depth="quick"}
-Now the file is sorted by year, two rows in a block. How many blocks hold the students of year 1?
+::::example{#ex-one-city view="row" level="medium" title="One stretch of the file" adds="with a clustered index the matching rows share blocks" depth="quick"}
+Now the file is sorted by city. How many blocks hold the three passengers from Delhi?
 
 
-:::step{why="Omar and Zoya are the only ones."}
-2 rows
+:::step{why="One passenger from Ahmedabad comes first."}
+Delhi begins in the middle of block 1
 :::
 
-:::step{why="The file begins with them."}
-Both stand in block 1
+:::step{why="Three rows from there."}
+Blocks 1 and 2
 :::
 
 :::answer
-**1 block** for 2 rows.
+**2 blocks** for 3 rows: $\lceil 3/2 \rceil = 2$. With three rows in a block it could still be 2, if they begin late.
 :::
 
 
-:::machine{#fig-ex-first-year spec="dbms-10-ex-first-year" depth="quick"}
+:::machine{#fig-ex-one-city spec="dbms-10-ex-one-city" depth="quick"}
 :::
 ::::
 
@@ -213,19 +213,19 @@ To find $k$ in a sparse index, take the largest entry that is not above $k$ and 
 :::
 
 ::::example{#ex-sparse level="medium" title="Count the entries" depth="quick"}
-A file has 20,000 records, 20 in a block. Roll numbers are unique. How many entries has a dense, how many a sparse index on the roll number?
+The booking file has 40,00,000 records, 20 in a block. How many entries has a dense, how many a sparse index on the PNR?
 
 
-:::step{why="Dense: one for each roll number."}
-20,000 entries
+:::step{why="Dense: one for each PNR."}
+40,00,000 entries
 :::
 
 :::step{why="Sparse: one for each block."}
-$20{,}000/20 = 1000$ entries
+$40{,}00{,}000/20 = 2{,}00{,}000$ entries
 :::
 
 :::answer
-**20,000 and 1000.** The sparse one is as many times smaller as records fit in a block.
+**40,00,000 and 2,00,000.** The sparse one is as many times smaller as records fit in a block.
 :::
 ::::
 
@@ -237,7 +237,7 @@ An index may be sparse only if the file is sorted by its column. So a secondary 
 
 - **Works when:** the lowest level of the index points into the file.
 - **Fails when:** it is an upper level of an index. It points to index blocks, and those are always sorted.
-- **Example:** a file sorted by roll, an index on name: it must be dense.
+- **Example:** a file sorted by PNR, an index on the train: it must be dense.
 :::
 
 ::::example{#ex-not-there view="row" level="easy" title="Between two entries" adds="a sparse index also proves that a key is missing" depth="quick"}
@@ -283,11 +283,11 @@ The largest one not above 42 is 31
 ::::
 
 ::::example{#ex-values view="row" level="gate" title="One entry for each value" adds="dense counts values, and values may repeat" depth="quick"}
-A file of 20,000 students is sorted by dept_id. There are 8 departments. A dense index on dept_id has an entry for every **value**, and each entry points to the first record with it. How many entries?
+A file of 40,00,000 bookings is sorted by train. There are 1200 trains. A dense index on the train number has an entry for every **value**, and each entry points to the first record with it. How many entries?
 
 
 :::step{why="Count different values, not records."}
-8
+1200
 :::
 
 :::step{why="The file is sorted, so the other records follow the first one."}
@@ -295,7 +295,7 @@ No more pointers are needed
 :::
 
 :::answer
-**8 entries.** If every record had an entry, there would be 20,000.
+**1200 entries.** If every record had an entry, there would be 40,00,000.
 :::
 ::::
 
@@ -350,61 +350,61 @@ Take the first two record numbers and compare all columns there. Then the next t
 - **Example:** the list begins with 4, 2 and the prices are 90, 60: price is out after one look.
 :::
 
-::::example{#ex-teachers view="row" level="easy" title="Five teachers" adds="equal values may stand in any order" depth="quick"}
-The index lists 4, 2, 5, 3, 1. The salaries in this order: 60,000, 70,000, 70,000, 80,000, 90,000. Does salary fit?
+::::example{#ex-fares view="row" level="easy" title="Seven fares" adds="equal values may stand in any order" depth="quick"}
+The index lists 5, 2, 1, 4, 3, 7, 6. The fares in this order: 310, 540, 540, 1180, 1180, 1490, 2150. Is it built on the fare?
 
 
 :::step{why="Each value is at least as large as the one before."}
 Sorted
 :::
 
-:::step{why="Records 2 and 5 are equal."}
+:::step{why="Records 1 and 2 are equal, and so are 3 and 4."}
 Either may come first
 :::
 
 :::answer
-**Yes, it is built on salary.**
+**Yes, it is built on the fare.**
 :::
 
 
-:::machine{#fig-ex-teachers spec="dbms-10-ex-teachers" depth="quick"}
+:::machine{#fig-ex-fares spec="dbms-10-ex-fares" depth="quick"}
 :::
 ::::
 
-::::example{#ex-courses view="row" level="medium" title="Six courses" adds="a column with few values can also drop out" depth="quick"}
-The index lists 3, 4, 1, 5, 2, 6. Try title, credits and department.
+::::example{#ex-trains view="row" level="medium" title="Six trains" adds="a column with few values can also drop out" depth="quick"}
+The index lists 1, 5, 6, 2, 4, 3. Try the name, the first station and the time of departure.
 
 
-:::step{why="Titles: Algorithms, Circuits, Databases, Machines, Networks, Robotics."}
-Sorted
-:::
-
-:::step{why="Credits: 4, 3."}
+:::step{why="Stations: NDLS, MMCT."}
 Out at once
 :::
 
-:::step{why="Departments: CS, EE, CS."}
-Out at the third
+:::step{why="Names: Aravalli, Konkan, Western, Aravalli."}
+Out at the fourth
+:::
+
+:::step{why="Times: 06:10, 13:05, 16:25, 17:45, 18:30, 19:55."}
+Sorted
 :::
 
 :::answer
-**The title.**
+**The time of departure.**
 :::
 
 
-:::machine{#fig-ex-courses spec="dbms-10-ex-courses" depth="quick"}
+:::machine{#fig-ex-trains spec="dbms-10-ex-trains" depth="quick"}
 :::
 ::::
 
 ::::example{#ex-two-fit view="row" level="gate" title="Two columns fit" adds="the list alone may not decide" depth="quick"}
-Records: 1 (year 1, 6.5), 2 (year 1, 7.5), 3 (year 2, 8.0). The index lists 1, 2, 3. Is it built on the year or on the grade?
+Records: 1 (train 29101, seat 12), 2 (train 29101, seat 13), 3 (train 29205, seat 17). The index lists 1, 2, 3. Is it built on the train or on the seat?
 
 
-:::step{why="Years: 1, 1, 2."}
+:::step{why="Trains: 29101, 29101, 29205."}
 Sorted
 :::
 
-:::step{why="Grades: 6.5, 7.5, 8.0."}
+:::step{why="Seats: 12, 13, 17."}
 Sorted as well
 :::
 

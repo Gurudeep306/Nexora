@@ -122,7 +122,8 @@
       "pitfalls": [
         "Confusing \"PC = next instruction\" with \"PC = current/last instruction\"."
       ],
-      "verification": "In 8085, MOV A,B leaves all flags unchanged, so D is false; the other two are false by definition."
+      "verification": "In 8085, MOV A,B leaves all flags unchanged, so D is false; the other two are false by definition.",
+      "shortcut": "The word pushed last comes off first: LIFO, **C**. ROM is only read, PC points to the next instruction, and a MOV leaves the flags alone on many machines.\n\n- **Works when:** each statement is judged for machines in general.\n- **Fails when:** one machine is named: on some, a load does set flags."
     },
     "cse-1995-a-3": {
       "approach": "Vectored means the device itself supplies the vector (address or number) that tells the CPU where its service routine is.",
@@ -180,7 +181,8 @@
       "pitfalls": [
         "8085 RST 5.5/6.5/7.5 branch to fixed addresses but each line has its own address — still not option A's \"single fixed location for all\"."
       ],
-      "verification": "8086 INTR: the device puts a type number on the bus during INTA, and the CPU reads the vector table at type × 4 — the source supplies the branch information."
+      "verification": "8086 INTR: the device puts a type number on the bus during INTA, and the CPU reads the vector table at type × 4 — the source supplies the branch information.",
+      "shortcut": "**Vector** means: the device brings the information along. Only (B) says so.\n\n- **Works when:** the source is a device that names itself.\n- **Fails when:** one fixed address belongs to all interrupts. That is the non-vectored way, option (A)."
     },
     "cse-1995-a-4": {
       "approach": "Resolve the dangling else: the else belongs to the nearest unmatched if (the inner one). Then the outer test is false, so nothing runs.",
@@ -344,7 +346,8 @@
           "reason": "Caches work because of temporal and spatial locality. Correct."
         }
       ],
-      "verification": "Virtual memory/paging is the other mechanism that relies on locality; none of the other options do."
+      "verification": "Virtual memory/paging is the other mechanism that relies on locality; none of the other options do.",
+      "shortcut": "Locality means: the same again, or its neighbour. This helps only something that **keeps** what was used: the cache, option (D).\n\n- **Works when:** one option stores what was used lately.\n- **Fails when:** the options are kinds of locality. Then ask “again or beside?”."
     },
     "cse-1995-a-7": {
       "approach": "In paged segmentation each segment is paged; if the segment table itself is larger than one page it too must be paged, which needs a page table for it.",
@@ -1487,7 +1490,8 @@
           "reason": "Data lines must equal the word width, 16, not 12."
         }
       ],
-      "verification": "$2^{12} \\times 16 = 65536$ bits $= 4\\text{K} \\times 16$."
+      "verification": "$2^{12} \\times 16 = 65536$ bits $= 4\\text{K} \\times 16$.",
+      "shortcut": "4K: $2 + 10 = 12$ address lines. The 16 behind the × are the data lines: option (C).\n\n- **Works when:** every word has an address.\n- **Fails when:** bytes are numbered. Then a word of 16 bits needs one line more."
     },
     "cse-1995-a-28": {
       "approach": "This is the subtraction form of Euclid's algorithm: replacing the larger number by (larger − smaller) keeps the GCD unchanged until both are equal.",
@@ -2929,6 +2933,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "WORD first: 64 words in a block need 6 bits. Only option D has 6 there. Check SET: $4096/64 = 64$ blocks, $64/4 = 16$ sets, 4 bits.\n\n- **Works when:** the options differ in the field that is quickest to find.\n- **Fails when:** two options share this field. Then count the sets.",
       "optionAnalysis": [
         {
           "option": "A",

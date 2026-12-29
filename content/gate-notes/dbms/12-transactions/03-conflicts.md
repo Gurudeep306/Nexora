@@ -14,14 +14,14 @@ sources:
   - "Nexora's own text, examples and figures. Every schedule, order and count is worked out by _checks/dbms/ch12_lessons.py, ch12_tricks.py and ch12_practice.py from the definitions, not from the rule that the lesson teaches."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch12_tricks.py."
   - "The definitions checked against Silberschatz, Korth and Sudarshan, Database System Concepts, and Elmasri and Navathe, Fundamentals of Database Systems (conflict operations, conflict equivalence, serializability)."
-updated: "2026-12-26"
+updated: "2026-12-29"
 ---
 
-You test a new banking program. You try two mixed transactions, and the balance is right. You ship it. A week later a customer calls: with their balance, the same mix loses
-money. Nothing in the program has changed. How can one and the same mix be right for you and wrong for them?
+You test a new booking program on a full train. You mix two transactions, and the number of free seats is right. A week later the same mix gives a wrong number on another train.
+Nothing in the program has changed. How can one and the same mix be right for one train and wrong for the next?
 
 :::why{#why}
-- **The problem:** You want to know if a mixed schedule is safe, for every balance that any customer may have.
+- **The problem:** You want to know if a mixed schedule is safe, for every number that may stand in a row.
 - **The obvious way:** Run it with some numbers and compare the end with a serial run.
 - **Where it hurts:** The numbers may fit by luck, and there are endlessly many other ones. Besides, the database does not know what your program calculates.
 - **The idea:** Forget the numbers. Look only at the **order** of the reads and writes, and ask which steps may change places without anybody noticing.
@@ -29,7 +29,7 @@ money. Nothing in the program has changed. How can one and the same mix be right
 
 :::terms{#terms}
 - **Step:** One read or one write of one item by one transaction.
-- **Item:** What is read or written, such as an account $A$. In exam questions also $X$, $Y$, $Z$.
+- **Item:** What is read or written, such as the fare $A$. In exam questions also $X$, $Y$, $Z$.
 - **Conflict:** Two steps whose order can be noticed.
 - **Swap:** Two neighbours in the schedule change places.
 - **Conflict equivalent:** Swaps lead from one schedule to the other, and no conflict is ever turned round.
@@ -37,12 +37,12 @@ money. Nothing in the program has changed. How can one and the same mix be right
 
 ## Right by luck
 
-$T_1$ doubles $X$ and $T_2$ adds 100. Both read before the other one writes. Run the same schedule from two different starts.
+$S$ is `seats_left`. $T_1$ doubles it, because a second, equal coach is added. $T_2$ adds 2, because a family has cancelled. Both read before the other one writes. Run the same schedule on two trains.
 
 :::machine{#fig-luck spec="dbms-12-luck" depth="quick"}
 :::
 
-- From $X = 0$ the end is 100, as in a serial run. From $X = 50$ it is 150, and the serial runs give 200 or 300.
+- The full train starts with 0 and ends with 2, as in a serial run. The other one starts with 2 and ends with 4, and the serial runs give 6 or 8.
 - So one good run proves nothing. We need a test that holds for **all** values and all calculations.
 
 ## Write down only what can matter
@@ -135,9 +135,6 @@ Both see the same value in either order.
 
 :::answer
 **No conflict.** A write is missing.
-:::
-
-:::machine{#fig-x-reads spec="dbms-12-ex-reads" depth="quick"}
 :::
 ::::
 
@@ -259,9 +256,6 @@ There is no conflict at all.
 
 :::answer
 **Yes**, and into $T_1$ then $T_2$ too.
-:::
-
-:::machine{#fig-x-far spec="dbms-12-ex-far" depth="quick"}
 :::
 ::::
 

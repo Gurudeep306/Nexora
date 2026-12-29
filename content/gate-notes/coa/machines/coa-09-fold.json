@@ -1,0 +1,17 @@
+{
+ "kind": "computer",
+ "view": "cache/fold",
+ "title": "The lines fold into sets",
+ "hint": "The marked lines are the ones where the block may stand.",
+ "wide": true,
+ "data": {
+  "lines": 8,
+  "tries": [
+   "13",
+   "6",
+   "40"
+  ],
+  "bits": 12,
+  "block": 16
+ }
+}

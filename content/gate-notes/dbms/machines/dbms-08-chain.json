@@ -1,58 +1,63 @@
 {
   "kind": "database",
   "view": "forms/hidden",
-  "title": "The building is written again",
+  "title": "The phone is written again",
   "hint": "No half of a key is to blame: the key has no halves.",
-  "wide": true,
   "data": {
     "tables": [
       {
-        "name": "student",
+        "name": "booking",
         "table": {
-          "name": "student",
+          "name": "booking",
           "cols": [
-            "roll",
-            "name",
-            "dept",
-            "building"
+            "pnr",
+            "pid",
+            "pname",
+            "phone"
           ],
           "key": [
-            "roll"
+            "pnr"
           ],
           "rows": [
             [
+              4101,
               1,
-              "Asha",
-              "CS",
-              "Block A"
+              "Asha Verma",
+              "90000 11001"
             ],
             [
+              4102,
+              1,
+              "Asha Verma",
+              "90000 11001"
+            ],
+            [
+              4103,
+              1,
+              "Asha Verma",
+              "90000 11001"
+            ],
+            [
+              4104,
               2,
-              "Ravi",
-              "CS",
-              "Block A"
+              "Ravi Kumar",
+              "90000 11002"
             ],
             [
+              4105,
               3,
-              "Nisha",
-              "EE",
-              "Block B"
+              "Meera Nair",
+              "90000 11003"
             ],
             [
-              4,
-              "Omar",
-              "ME",
-              "Block C"
-            ],
-            [
-              5,
-              "Divya",
-              "CS",
-              "Block A"
+              4106,
+              3,
+              "Meera Nair",
+              "90000 11003"
             ]
           ]
         },
-        "fds": "roll -> name, dept; dept -> building"
+        "fds": "pnr -> pid; pid -> pname, phone"
       }
     ]
   }

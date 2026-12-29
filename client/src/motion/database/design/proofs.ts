@@ -1,6 +1,6 @@
 /* Rules about dependencies: attacked with two rows, or proved with Armstrong's axioms. */
 import { view, type Views } from '../../compiler/view.ts'
-import { db, type AnyPanel, type Tone } from '../picture.ts'
+import { db, type AnyPanel, type Tone, type Value } from '../picture.ts'
 import { against, prove, reach, reaches, said, type Axiom, type Line } from '../rules/armstrong.ts'
 import { closure, fd, fds, show, showFd, type Fd } from '../rules/fd.ts'
 import { cases, chosen, isAre, list, many, relation, setOf, tablePanel } from './words.ts'
@@ -90,24 +90,26 @@ export const views: Views = {
     },
   }),
   /** The three axioms, each on two rows. */
-  axioms: view<Record<string, never>>({
+  axioms: view<{ rules: Record<string, { cols: string[]; row: Value[] }> }>({
+    problems: (d) => AXIOMS.filter((a) => d.rules[a]?.cols.length !== d.rules[a]?.row.length || !d.rules[a]).map((a) => `${a}: a value for each column, please`),
     controls: () => [{ kind: 'choice', key: 'ax', label: 'Axiom', options: AXIOMS.map((a): [string, string] => [a, a]) }],
-    make: (_, input) => {
+    make: (d, input) => {
       const ax = AXIOMS.find((a) => a === input.ax) ?? 'reflexivity'
       const n = db(ax)
-      const cols = ['X', 'Y', 'Z']
-      const at = (same: string[], now: string[]): AnyPanel[] => [{ id: 't', kind: 'relations', tables: [relation('t', { cols, rows: [[0, 0, 0], cols.map((c) => (same.includes(c) ? 0 : '?'))] }, { cell: (_i, c) => (now.includes(c) ? 'now' : same.includes(c) ? 'seen' : undefined) })] }]
+      const { cols, row } = d.rules[ax]
+      const [x, y, z] = cols
+      const at = (same: string[], now: string[]): AnyPanel[] => [{ id: 't', kind: 'relations', tables: [relation('t', { cols, rows: [row, cols.map((c, i) => (same.includes(c) ? row[i] : '?'))] }, { cell: (_i, c) => (now.includes(c) ? 'now' : same.includes(c) ? 'seen' : undefined) })] }]
       if (ax === 'reflexivity') {
-        n.step('Two rows agree in XY', 'They agree in X, and they agree in Y.', at(['X', 'Y'], ['X', 'Y']))
-        n.step('So they agree in Y', 'That is not news, it is one half of what we said. XY → Y holds in every table.', at(['X', 'Y'], ['Y']), { result: 'a set gives its parts' })
+        n.step(`Two rows agree in ${x} and ${y}`, 'Both values together are X.', at(cols, cols))
+        n.step(`So they agree in ${y}`, `That is not news, it is one half of what we said. ${x}, ${y} → ${y} holds in every table.`, at(cols, [y]), { result: 'a set gives its parts' })
       } else if (ax === 'augmentation') {
-        n.step('Given: X → Y', 'Take two rows that agree in X and in Z.', at(['X', 'Z'], ['X', 'Z']))
-        n.step('They agree in Y too', 'X → Y forces it. The extra Z does not disturb.', at(cols, ['Y']))
-        n.step('So XZ → YZ', 'Z was equal before and is equal after: it may be written on both sides.', at(cols, ['Y', 'Z']), { result: 'the same on both sides' })
+        n.step(`Given: ${x} → ${y}`, `Take two rows that agree in ${x} and also in ${z}.`, at([x, z], [x, z]))
+        n.step(`They agree in ${y} too`, `${x} → ${y} forces it. The extra ${z} does not disturb.`, at(cols, [y]))
+        n.step(`So ${x}, ${z} → ${y}, ${z}`, `The ${z} was equal before and is equal after: it may be written on both sides.`, at(cols, [y, z]), { result: 'the same on both sides' })
       } else {
-        n.step('Given: X → Y and Y → Z', 'Take two rows that agree in X.', at(['X'], ['X']))
-        n.step('X → Y forces Y', 'Now the rows agree in Y.', at(['X', 'Y'], ['Y']))
-        n.step('Y → Z forces Z', 'From X we have come to Z: X → Z.', at(cols, ['Z']), { result: 'the middle can go' })
+        n.step(`Given: ${x} → ${y} and ${y} → ${z}`, `Take two rows that agree in ${x}.`, at([x], [x]))
+        n.step(`${x} → ${y} forces ${y}`, `Now the rows agree in ${y}.`, at([x, y], [y]))
+        n.step(`${y} → ${z} forces ${z}`, `From ${x} we have come to ${z}: ${x} → ${z}.`, at(cols, [z]), { result: 'the middle can go' })
       }
       return n.done()
     },

@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Which platform is free from 3 to 6?",
+  "hint": "Look for a stay that is in the way. Who has none?",
+  "data": {
+    "setup": "CREATE TABLE platform (no integer);\nINSERT INTO platform VALUES (1), (2), (3);\nCREATE TABLE stay (train text, plat integer, arr integer, dep integer);\nINSERT INTO stay VALUES ('29102', 1, 1, 3), ('29206', 1, 5, 8), ('29417', 2, 7, 10);",
+    "sql": "SELECT p.no\nFROM platform p\nLEFT JOIN stay s ON s.plat = p.no\n                AND s.arr < 6\n                AND 3 < s.dep\nWHERE s.train IS NULL"
+  }
+}

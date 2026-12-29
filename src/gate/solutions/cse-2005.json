@@ -1156,7 +1156,8 @@
       "pitfalls": [
         "Assuming one request line means one device; the line is shared and priority comes from the grant chain."
       ],
-      "verification": "The classic Intel scheme (single INTR, single INTA, device supplies vector) is exactly this configuration."
+      "verification": "The classic Intel scheme (single INTR, single INTA, device supplies vector) is exactly this configuration.",
+      "shortcut": "One request line can be pulled by many devices, and the grant passes along a chain. Whoever keeps it sends a vector. Both are possible: (C).\n\n- **Works when:** there is a grant line. It is what makes the chain.\n- **Fails when:** there is a request line only. Then the program has to ask round."
     },
     "cse-2005-cs-20": {
       "approach": "With memory-mapped I/O, device registers are ordinary addresses; the OS protects them the same way it protects memory — by not mapping those addresses into user address spaces.",
@@ -1215,7 +1216,8 @@
       "pitfalls": [
         "Arguing (b) because a page fault is a hardware trap — the deciding mechanism is the OS-controlled mapping."
       ],
-      "verification": "This is how Linux/Unix protect memory-mapped device registers: only kernel mappings include them (or mmap of /dev/mem by privileged code)."
+      "verification": "This is how Linux/Unix protect memory-mapped device registers: only kernel mappings include them (or mmap of /dev/mem by privileged code).",
+      "shortcut": "Read “device register” as “memory address”. Memory is protected by the tables of the operating system, so the devices are too: (A).\n\n- **Works when:** the processor has no I/O instructions.\n- **Fails when:** devices have ports. Then `IN` and `OUT` are privileged, and a trap stops a user program."
     },
     "cse-2005-cs-21": {
       "approach": "Swap space is the disk area that backs virtual memory: pages or whole processes evicted from RAM are written there.",
@@ -1665,7 +1667,8 @@
           "reason": "Correct: block-oriented transfer makes high fan-out nodes efficient."
         }
       ],
-      "verification": "Standard textbook reason (Silberschatz/Korth): B+-tree node size = disk block size minimises I/O."
+      "verification": "Standard textbook reason (Silberschatz/Korth): B+-tree node size = disk block size minimises I/O.",
+      "shortcut": "Look for the word **block**. One node with hundreds of keys pays off only because a whole block comes with one access: D.\n\n- **Works when:** the question asks for the reason to prefer wide nodes.\n- **Fails when:** you take a true sentence for the reason. A is true, but a binary tree can hold many records as well."
     },
     "cse-2005-cs-29": {
       "approach": "Recall the decomposition guarantees: 3NF always has a lossless, dependency-preserving decomposition (synthesis algorithm); BCNF always has a lossless one but dependency preservation may be impossible.",
@@ -4508,7 +4511,8 @@
       "pitfalls": [
         "Counting the instruction fetch of words 2 and 3 (A and B) in the execute phase."
       ],
-      "verification": "Memory references: M[B], M[M[B]], M[A+R0] (read), M[A+R0] (write) — four."
+      "verification": "Memory references: M[B], M[M[B]], M[A+R0] (read), M[A+R0] (write) — four.",
+      "shortcut": "Write *words, reads, writes*: 3, then 2 for `@B` and 1 for `A[R0]`, then 1. Execution leaves out the 3: $2 + 1 + 1 = 4$.\n\n- **Works when:** one trip to memory moves one word.\n- **Fails when:** the question asks for the whole instruction. Then the 3 words of the fetch count too, and it is 7."
     },
     "cse-2005-cs-66": {
       "approach": "Map each statement to the hardware mode that implements it in a single operand: array subscripts → indexed, pointer walk with post-increment → autoincrement, plain dereference → indirect.",
@@ -4565,7 +4569,8 @@
           "reason": "`A[I]` is indexed (not indirect) and `*x` is indirect (not autoincrement)."
         }
       ],
-      "verification": "Each mode used exactly once, consistent with the one-to-one matching."
+      "verification": "Each mode used exactly once, consistent with the one-to-one matching.",
+      "shortcut": "`*A++` takes the item and moves on: auto-increment, (2, c). `*x` is a pointer: indirect, (3, a). Only **C** has both.\n\n- **Works when:** the C code shows the step or the star.\n- **Fails when:** `x` is already in a register. Then the mode is register indirect."
     },
     "cse-2005-cs-67": {
       "approach": "Split the 32-bit address into tag | index | offset: offset from block size, index from number of cache lines, tag is the rest.",
@@ -4598,6 +4603,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Index and offset together name the bytes of the cache: $32\\text{ KB} = 2^{15}$, so 15 bits, and the tag is $32 - 15 = 17$. Take the offset away: $15 - 5 = 10$. Answer A.\n\n- **Works when:** the cache is direct mapped and addresses name bytes.\n- **Fails when:** a set has several lines: each doubling moves one bit from the index to the tag.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -4751,7 +4757,8 @@
       "pitfalls": [
         "Forgetting the unavoidable one-cycle load-use stall even with forwarding (gives 7, not an option)."
       ],
-      "verification": "Formula: $k + (n-1) + \\text{stalls} = 5 + 2 + 1 = 8$."
+      "verification": "Formula: $k + (n-1) + \\text{stalls} = 5 + 2 + 1 = 8$.",
+      "shortcut": "One LOAD, and its user right behind it: $5 + 2 + 1 = 8$, option (A). The second pair is ALU to ALU: free.\n\n- **Works when:** forwarding is used. Without it the count is 11, which is no option.\n- **Fails when:** LOAD gets its value in EX."
     },
     "cse-2005-cs-69": {
       "approach": "In program-controlled (busy-wait) mode the CPU is tied up for the whole inter-byte gap; in interrupt mode it spends only the interrupt overhead per byte. Gain = gap / overhead.",
@@ -4806,7 +4813,8 @@
       "pitfalls": [
         "Using 1 KB = 1024 B gives 97.66 μs and gain ≈ 24.4; the intended (and nearest) value is 25."
       ],
-      "verification": "With $1\\text{ KB}=1024$ B the gain is $\\approx 24.4$, still closest to 25."
+      "verification": "With $1\\text{ KB}=1024$ B the gain is $\\approx 24.4$, still closest to 25.",
+      "shortcut": "One byte takes $1/10$ KB/s $= 100$ µs. The loop is busy for all of it, the interrupt for 4 µs: $100/4 = 25$, (B).\n\n- **Works when:** one interrupt brings one byte.\n- **Fails when:** one interrupt brings a word or a block. Then multiply by its bytes. With 1 KB = 1024 it is about 24.4, still (B)."
     },
     "cse-2005-cs-70": {
       "approach": "In cycle-stealing mode the CPU loses exactly one memory cycle per transferred word, so the blocked fraction is (memory cycle time) / (time between successive words from the disk).",
@@ -4857,7 +4865,7 @@
           "reason": "50% would need a word every 80 ns."
         }
       ],
-      "shortcut": "Fraction = cycle × (bytes/s ÷ word size) = 40 ns × 6.55 M words/s ≈ 0.26.",
+      "shortcut": "Time for one word against one memory cycle. A track of $512$ KB passes in $20$ ms, so 4 bytes take about $153$ ns. $40/153 = 26\\%$, nearest (B).\n\n- **Works when:** every word needs one memory cycle of its own.\n- **Fails when:** several words are moved in one cycle. Then the share falls by that number.",
       "pitfalls": [
         "Surfaces and tracks per surface do not affect the rate — only one head transfers at a time.",
         "Use bytes per rotation × rotations per second, not total capacity."
@@ -5369,6 +5377,7 @@
           "reason": "Correct: counts 0–4 all satisfy `< 5`."
         }
       ],
+      "shortcut": "The count of dearer books is the place minus 1. Less than 5 means the counts 0 to 4: places 1 to 5. The **five** dearest books, option **D**.\n\n- **Works when:** no two prices are equal, as the question says.\n- **Fails when:** two books share the fifth place. Both have the count 4, and six titles are printed.",
       "pitfalls": [
         "The reprint misprints the relation as \"hook\"."
       ],
@@ -5481,7 +5490,8 @@
       "pitfalls": [
         "The execution cycle excludes instruction fetch."
       ],
-      "verification": "Bus usage: R0, R1, ALU-out — three distinct values, one per cycle, so 3 is a lower bound and achievable."
+      "verification": "Bus usage: R0, R1, ALU-out — three distinct values, one per cycle, so 3 is a lower bound and achievable.",
+      "shortcut": "Three values cross the bus: R0, R1 and the sum. That is 3 cycles.\n\n- **Works when:** the ALU puts its result straight on the bus, and all registers are as wide as the bus.\n- **Fails when:** there is a register behind the ALU that holds the result first, or the fetch is counted as well."
     },
     "cse-2005-cs-80": {
       "approach": "PC already points to the second word (the address `sub`). One bus cycle can copy PC into both MAR and S; the memory read and the ALU increment then overlap, and PC is loaded from MDR last.",
@@ -5537,7 +5547,8 @@
         "The question asks for the **minimum**, so allowed overlaps must be used.",
         "The answer is debated (3 vs 4/5) because it depends on whether the internal bus can carry the ALU result while MDR is filled from the memory bus."
       ],
-      "verification": "Dependencies: PC ← MDR needs the read (2 cycles) to finish first, so 3 is a lower bound; the schedule above achieves it."
+      "verification": "Dependencies: PC ← MDR needs the read (2 cycles) to finish first, so 3 is a lower bound; the schedule above achieves it.",
+      "shortcut": "Three values cross: PC (to MAR and to the ALU at once), PC + 1 and the word from memory. PC + 1 crosses while memory reads. So 3 cycles.\n\n- **Works when:** one value may go to two registers in the same cycle, and the bus is free during the reading.\n- **Fails when:** the steps may not overlap. Then the count is larger."
     },
     "cse-2005-cs-81a": {
       "approach": "Space of a recursive function = maximum depth of the call stack × space per frame. Time is exponential, but only one chain of calls is live at any moment.",

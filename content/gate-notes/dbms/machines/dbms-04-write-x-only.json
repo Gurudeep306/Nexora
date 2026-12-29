@@ -1,36 +1,18 @@
 {
   "kind": "database",
   "view": "algebra/run",
-  "title": "Only CS courses",
+  "title": "Only by UPI",
   "data": {
     "tables": {
-      "took": {
-        "cols": "roll* dept*",
-        "rows": [
-          [
-            1,
-            "CS"
-          ],
-          [
-            3,
-            "CS"
-          ],
-          [
-            3,
-            "EE"
-          ],
-          [
-            6,
-            "EE"
-          ]
-        ]
+      "paid": {
+        "ask": "π[pid, method](σ[pid = 1 ∨ pid = 2 ∨ pid = 5](booking ⋈ payment))"
       }
     },
     "tree": false,
     "ask": [
       {
-        "name": "only CS",
-        "expr": "π[roll](took) − π[roll](σ[dept ≠ 'CS'](took))"
+        "name": "only UPI",
+        "expr": "π[pid](paid) − π[pid](σ[method ≠ 'UPI'](paid))"
       }
     ]
   }

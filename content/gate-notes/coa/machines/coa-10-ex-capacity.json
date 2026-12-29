@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "disk/capacity",
+ "title": "Multiply up",
+ "hint": "Half as many sectors, one bit less.",
+ "data": {
+  "surfaces": 4,
+  "tracks": 512,
+  "sectors": 128,
+  "bytes": 1024
+ }
+}

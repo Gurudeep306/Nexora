@@ -6,9 +6,9 @@
   "data": {
     "tables": [
       {
-        "name": "plan",
-        "schema": "RSTC",
-        "fds": "RS -> C; C -> T; TS -> R"
+        "name": "ticket",
+        "schema": "TDSPC",
+        "fds": "TDS -> P; P -> TDS; TS -> C"
       }
     ]
   }

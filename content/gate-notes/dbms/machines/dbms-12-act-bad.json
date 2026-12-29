@@ -4,16 +4,15 @@
   "title": "Two at the same time",
   "data": {
     "start": {
-      "A": 5000,
-      "B": 1000
+      "A": 2150,
+      "B": 1490
     },
-    "sum": true,
     "quiet": true,
-    "about": "T1 moves 1000 from A to B. T2 adds 10% interest to both. The sum should become 6600.",
+    "about": "T1 takes 100 off both fares, T2 raises both by 10%.",
     "runs": [
       {
         "name": "Mixed badly",
-        "script": "r1(A); w1(A) = A - 1000; r2(A); w2(A) = A * 1.1; r2(B); w2(B) = B * 1.1; r1(B); w1(B) = B + 1000"
+        "script": "r1(A); w1(A) = A - 100; r2(A); w2(A) = A * 1.1; r2(B); w2(B) = B * 1.1; r1(B); w1(B) = B - 100"
       }
     ]
   }

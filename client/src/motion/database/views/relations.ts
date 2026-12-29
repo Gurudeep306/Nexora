@@ -1,7 +1,9 @@
 /* Chapter 3, the relational model: rows without an order, keys, foreign keys and what a change sets off. The rules are ../rules/integrity.ts. Guide: docs/ui/database-figures.md. */
 import { view, type Views } from '../../compiler/view.ts'
-import { COLLEGE, table, type Pick, type TableName } from '../college.ts'
+import type { Pick } from '../college.ts'
 import { db, type AnyPanel, type Column, type Relation, type RelationsPanel, type Tone, type Value } from '../picture.ts'
+import { dayText, rail, RAILWAY, type RailTable } from '../railway.ts'
+import { colsOf, get, judge, keyOf, read, RULES, type RailName, type Verdict } from '../rules/railcheck.ts'
 import { change, dangling, rowKeys, twins, type Action, type Cells, type Change, type Hit, type Outcome, type Store, type Tab } from '../rules/integrity.ts'
 
 const say = (v: Value) => (v === null ? 'NULL' : String(v))
@@ -9,12 +11,12 @@ const list = (a: string[]) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and 
 const many = (n: number, w = 'row') => `${n} ${w}${n === 1 ? '' : 's'}`
 const rid = (v: Value) => say(v).replace(/\./g, '-')
 
-/** Rows given in the file, or taken from the college. */
-interface Given { college?: { table: TableName } & Pick; cols?: string[]; rows?: Cells[] }
+/** Rows given in the file, or taken from the train bookings. */
+interface Given { rail?: { table: RailTable } & Pick; cols?: string[]; rows?: Cells[] }
 function given(d: Given): { name: string; cols: string[]; rows: Cells[] } {
-  if (!d.college) return { name: 'R', cols: d.cols ?? [], rows: d.rows ?? [] }
-  const t = table(d.college.table, d.college)
-  return { name: d.college.table, cols: t.cols.map((c) => (typeof c === 'string' ? c : c.name)), rows: t.rows.map((r) => r.cells) }
+  if (!d.rail) return { name: 'R', cols: d.cols ?? [], rows: d.rows ?? [] }
+  const t = rail(d.rail.table, d.rail)
+  return { name: d.rail.table, cols: t.cols.map((c) => (typeof c === 'string' ? c : c.name)), rows: t.rows.map((r) => r.cells) }
 }
 /** What the reader types: one row a line, values between spaces or commas. */
 function typed(text: string, most = 8): Cells[] {
@@ -125,7 +127,121 @@ const seen = (cols: string[], data: Cells[], pick: string[], pair: [number, numb
   }],
 })
 
+/* ------------------------------------------- a row against every constraint */
+
+interface Wanted { ask: string; why: string; solution: string; /** What must happen: the constraint that stops it, or "stored". */ gets: string; table?: RailName; kind?: 'insert' | 'update' | 'delete'; /** These columns of the row must hold these values. */ with?: Record<string, Value> }
+interface Tester { tries: { name: string; line: string }[]; goals?: Wanted[] }
+const shown = (v: Value) => (typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v) ? dayText(v) : v)
+/** Rows of the real tables, only some columns, so that they fit beside the row that is tried. */
+const part = (t: RailName, id: string, rows: Cells[], cols: string[], tone: (r: Cells) => Tone | undefined, hot: string[] = []): Relation => ({
+  id, name: t,
+  cols: cols.map((c): Column => ({ name: c, mark: RULES[t].unique[0].cols.includes(c) ? 'key' : RULES[t].foreign.some((f) => f.cols.includes(c)) ? 'foreign' : undefined, type: colsOf(t).find((x) => x.name === c)!.type })),
+  rows: rows.map((r) => ({ id: rid(keyOf(t, r).join('-')).replace(/ /g, ''), cells: cols.map((c) => shown(get(t, r)(c))), tone: hot.length ? undefined : tone(r), tones: hot.length ? cols.map((c) => (hot.includes(c) ? tone(r) : undefined)) : undefined })),
+})
+const KINDS = ['type', 'not null', 'check', 'unique', 'foreign'] as const
+type Kind = (typeof KINDS)[number]
+
+function tried(line: string) {
+  const typed = read(line)
+  const { change: c, bad } = typed
+  const v: Verdict = judge(typed)
+  const t = c.table
+  const cols = colsOf(t)
+  const R = RULES[t]
+  const key = R.unique[0].cols
+  const n = db('A row against every constraint')
+  const table = (id: string, title: string, row: Cells, tone: Record<string, Tone>): AnyPanel => ({ id, kind: 'relations', title, tables: [{ id: 'row', name: t, cols: ['column', 'type', 'value'], rows: cols.map((x, i) => ({ id: `c-${x.name}`, cells: [x.name, x.type, shown(row[i])], tone: tone[x.name] })) }] })
+  if (c.kind === 'delete') {
+    const row = v.before!
+    n.step(`Delete ${t} ${keyOf(t, row).map(shown).map(say).join(', ')}`, 'A row that goes away breaks no rule of its own table. The question is who still points at it.', [table('new', 'This row goes', row, Object.fromEntries(key.map((k) => [k, 'now' as const])))])
+    const s = v.stop
+    if (s?.kind === 'in use') {
+      const show = [...new Set([...RULES[s.from].unique[0].cols, ...s.cols])]
+      n.step(`Stopped by ${s.name}`, `${many(s.rows.length)} of ${s.from} ${s.rows.length > 1 ? 'point' : 'points'} at ${s.of === t ? 'it' : `a row of ${s.of} that would go too`}. After the delete ${s.rows.length > 1 ? 'they' : 'it'} would point at nothing.`, [table('new', 'This row stays', row, {}), { id: 'far', kind: 'relations', beside: true, title: 'Who points at it', tables: [part(s.from, 'far', s.rows.slice(0, 5), show, () => 'bad', s.cols)] }], { result: 'nothing is changed' })
+      return n.done()
+    }
+    n.step('Deleted', v.also.length ? `Nobody else points at it. ${many(v.also.length)} of ${list([...new Set(v.also.map((x) => x.table))])} went with it, because that foreign key says ON DELETE CASCADE.` : 'No row of any table points at it, so nothing is left hanging.', [table('new', 'This row is gone', row, Object.fromEntries(cols.map((x) => [x.name, 'gone' as const])))], { result: 'done' })
+    return n.done()
+  }
+  const row = v.row!
+  const touched = c.kind === 'update' ? Object.keys(c.set) : []
+  // One line for each constraint, in the order in which PostgreSQL looks at them.
+  const rules: { id: string; kind: Kind; text: string; name?: string }[] = [
+    { id: 'type', kind: 'type', text: 'each value fits its type' },
+    { id: 'null', kind: 'not null', text: `NOT NULL: ${R.notNull.length === cols.length ? 'every column' : `all but ${list(cols.filter((x) => !R.notNull.includes(x.name)).map((x) => x.name))}`}` },
+    ...R.checks.map((x) => ({ id: x.name, kind: 'check' as const, text: `CHECK ${x.rule}`, name: x.name })),
+    ...R.unique.map((x, i) => ({ id: x.name, kind: 'unique' as const, text: `${i ? 'UNIQUE' : 'KEY'} ${x.cols.join(', ')}`, name: x.name })),
+    ...R.foreign.map((x) => ({ id: x.name, kind: 'foreign' as const, text: `${x.cols.join(', ')} → ${x.to}`, name: x.name })),
+  ]
+  const s = v.stop
+  const stopAt = !s ? rules.length : s.kind === 'in use' ? rules.findIndex((r) => r.kind === 'foreign') : rules.findIndex((r) => ('name' in s ? r.name === s.name : r.kind === s.kind))
+  const board = (upTo: number, now: number[], bad = -1): AnyPanel => ({ id: 'rules', kind: 'table', title: 'The constraints of this table', cols: ['Constraint', 'Verdict'], rows: rules.map((r, i) => ({ id: r.id, cells: [r.text, i === bad ? 'stops it' : i < upTo ? 'ok' : ''], tone: i === bad ? 'bad' : now.includes(i) ? 'now' : undefined })) })
+  const title = c.kind === 'insert' ? 'The new row' : 'The changed row'
+  n.step(c.kind === 'insert' ? `A new row for ${t}` : `${t} ${keyOf(t, v.before!).map(shown).map(say).join(', ')}: ${touched.map((x) => `${x} = ${say(shown(get(t, row)(x)))}`).join(', ').slice(0, 34)}`, `${t} has ${many(rules.length, 'line')} of constraints. The row must pass all of them, or nothing is stored.`, [table('new', title, row, Object.fromEntries(touched.map((x) => [x, 'now' as const]))), { ...board(0, []), beside: true } as AnyPanel])
+  const good: Record<Kind, [string, string]> = {
+    type: ['Every value fits its type', 'The type is the domain of the column: whole numbers, dates, or text.'],
+    'not null': ['No forced cell is empty', R.notNull.length === cols.length ? 'Every column of this table must hold a value.' : 'A cell may stay empty only where the table allows it.'],
+    check: ['The CHECK conditions hold', 'A CHECK is a condition on the row itself. It looks at no other row.'],
+    unique: ['No other row has this key', 'Now the other rows of the same table matter. A NULL never equals anything, so it breaks no UNIQUE.'],
+    foreign: ['Every foreign key finds its row', 'Now other tables matter. A foreign key with a NULL in it points nowhere, and that is allowed.'],
+  }
+  for (const k of KINDS) {
+    const mine = rules.flatMap((r, i) => (r.kind === k ? [i] : []))
+    if (!mine.length) continue
+    if (mine.includes(stopAt)) break
+    n.step(...good[k], [table('new', title, row, {}), { ...board(mine.at(-1)! + 1, mine), beside: true } as AnyPanel])
+  }
+  if (!s) {
+    const others = v.after[t].filter((r) => r !== row).slice(-3)
+    n.step('Stored', c.kind === 'insert' ? `All constraints hold, so ${t} has ${many(v.after[t].length)} now.` : 'All constraints hold, so the new value replaces the old one.', [table('new', title, row, {}), { ...board(rules.length, []), beside: true } as AnyPanel, { id: 'far', kind: 'relations', title: `The end of ${t}`, tables: [part(t, 'far', c.kind === 'insert' ? [...others, row] : [...others.slice(1), row], c.kind === 'insert' ? cols.slice(0, 4).map((x) => x.name) : [...new Set([...key, ...touched])], (r) => (r === row ? 'now' : undefined))] }], { result: 'done' })
+    return n.done()
+  }
+  const red: string[] = s.kind === 'type' || s.kind === 'not null' ? [s.col] : s.kind === 'check' ? cols.map((x) => x.name).filter((x) => s.rule.includes(x) || (s.name === 'booking_check' && ['status', 'seat_no'].includes(x))) : s.kind === 'in use' ? key : s.cols
+  const far: AnyPanel | undefined =
+    s.kind === 'unique' ? { id: 'far', kind: 'relations', title: 'This row is there already', tables: [part(t, 'far', [s.met], [...new Set([...key, ...s.cols])], () => 'bad', s.cols)] }
+    : s.kind === 'foreign' ? { id: 'far', kind: 'relations', title: 'The nearest rows', tables: [part(s.to, 'far', near(s.to, v, s.cols.map((x) => get(t, row)(x))), [...new Set([...RULES[s.to].unique[0].cols, ...colsOf(s.to).map((x) => x.name)])].slice(0, Math.max(2, s.cols.length)), () => undefined)] }
+    : s.kind === 'in use' ? { id: 'far', kind: 'relations', title: 'Who points at the old key', tables: [part(s.from, 'far', s.rows.slice(0, 4), [...new Set([...RULES[s.from].unique[0].cols, ...s.cols])], () => 'bad', s.cols)] } : undefined
+  const what = s.kind === 'check' || s.kind === 'type' || s.kind === 'not null' ? '' : list(s.cols.map((x) => say(shown(s.kind === 'in use' ? get(t, v.before!)(RULES[s.of].unique[0].cols[s.cols.indexOf(x)]) : get(t, row)(x)))))
+  const why =
+    s.kind === 'type' ? `${s.col} is of type ${cols.find((x) => x.name === s.col)!.type}, and ${bad.length ? `“${say(get(t, row)(s.col))}”` : 'this'} is no such value. The row does not even get into the table to be compared.`
+    : s.kind === 'not null' ? `Without ${s.col} this row would leave a question open that ${t} must always answer.`
+    : s.kind === 'check' ? `The condition is “${s.rule}”, and this row makes it false. No other row was needed to see it.`
+    : s.kind === 'unique' ? (s.primary ? `${what} names another row already. Two rows with one key could not be told apart.` : `${what} stands in another row already, and these columns together are UNIQUE.`)
+    : s.kind === 'foreign' ? `No row of ${s.to} has ${RULES[s.to].unique[0].cols.join(', ')} = ${what}. The row would point at nothing.`
+    : `${many(s.rows.length)} of ${s.from} still ${s.rows.length > 1 ? 'point' : 'points'} at the old key ${what}.`
+  const name = s.kind === 'type' ? `the type of ${s.col}` : s.kind === 'not null' ? `NOT NULL on ${s.col}` : s.name
+  n.step(`Stopped by ${name}`.slice(0, 60), why, [table('new', title, row, Object.fromEntries(red.map((x) => [x, 'bad' as const]))), { ...board(stopAt, [], stopAt), beside: true } as AnyPanel, ...(far ? [far] : [])], { result: 'nothing is changed' })
+  return n.done()
+}
+/** Four rows of a table that come nearest to the wanted key: the same train on other days, the numbers beside a number. */
+const near = (t: RailName, v: Verdict, want: Cells) => {
+  const far = (r: Cells) => { const k = keyOf(t, r); return typeof want[0] === 'number' ? Math.abs(Number(k[0]) - want[0]) : k[0] === want[0] ? 0 : 1 }
+  const hit = v.after[t].map((r, i) => ({ r, i, d: far(r) })).sort((x, y) => x.d - y.d || x.i - y.i).slice(0, 4)
+  return hit.sort((x, y) => x.i - y.i).map((x) => x.r)
+}
+
+function got(g: Wanted, line: string): boolean {
+  try {
+    const x = read(line)
+    const v = judge(x)
+    const s = v.stop
+    const is = !s ? 'stored' : s.kind === 'type' ? 'type' : s.kind === 'not null' ? `not null ${s.col}` : s.name
+    const row = v.row ?? v.before!
+    return is === g.gets && (!g.table || g.table === x.change.table) && (!g.kind || g.kind === x.change.kind) && Object.entries(g.with ?? {}).every(([k, w]) => get(x.change.table, row)(k) === w)
+  } catch { return false }
+}
+
 export const views: Views = {
+  /** The reader's own insert, update or delete on the train bookings, held against every constraint of its table. */
+  tester: view<Tester>({
+    controls: (d) => [{ kind: 'lines', key: 'line', label: 'One insert, change or delete', tries: d.tries.map((t) => ({ name: t.name, lines: [t.line] })), max: 120 }],
+    goals: (d) => (d.goals ?? []).map((g) => ({ ask: g.ask, why: g.why, solution: { line: g.solution }, met: (input) => got(g, input.line) })),
+    make: (_, input) => {
+      if (input.line.trim().includes('\n')) throw new Error('One line at a time: one row, one change or one delete.')
+      return tried(input.line)
+    },
+  }),
+
   /** A relation is a set: shake the rows and the columns, put a copy in, and count. */
   set: view<Given>({
     make: (d) => {
@@ -144,21 +260,21 @@ export const views: Views = {
     },
   }),
 
-  /** One empty place, three stories, and what a comparison with it says. */
+  /** One empty place, and what a comparison with it says. */
   empty: view({
-    controls: () => [{ kind: 'choice', key: 'test', label: 'Which students?', options: [['is', "dept_id = 'CS'"], ['not', "dept_id ≠ 'CS'"], ['null', 'dept_id = NULL'], ['isnull', 'dept_id is empty']] }],
+    controls: () => [{ kind: 'choice', key: 'test', label: 'Which bookings?', options: [['is', "seat_no = 'C1-12'"], ['not', "seat_no ≠ 'C1-12'"], ['null', 'seat_no = NULL'], ['isnull', 'seat_no is empty']] }],
     make: (_, input) => {
       const test = input.test ?? 'is'
-      const T = COLLEGE.student
-      const pick = ['1', '3', '5', '8']
-      const people = T.rows.filter((r) => pick.includes(String(r[0]))).map((r) => ({ id: String(r[0]), name: String(r[1]), dept: r[2] as Value }))
-      const says = (v: Value): 'true' | 'false' | 'unknown' => (test === 'isnull' ? (v === null ? 'true' : 'false') : v === null || test === 'null' ? 'unknown' : (test === 'is') === (v === 'CS') ? 'true' : 'false')
+      const T = RAILWAY.booking
+      const at = (c: string) => T.cols.findIndex((x) => (typeof x === 'string' ? x : x.name) === c)
+      const some = [4101, 4104, 4108, 4111].map((p) => T.rows.find((r) => r[0] === p)!).map((r) => ({ pnr: Number(r[0]), seat: r[at('seat_no')], status: String(r[at('status')]) }))
+      const says = (v: Value): 'true' | 'false' | 'unknown' => (test === 'isnull' ? (v === null ? 'true' : 'false') : v === null || test === 'null' ? 'unknown' : (test === 'is') === (v === 'C1-12') ? 'true' : 'false')
       const n = db('Comparing with an empty place')
-      const at = (k: number): AnyPanel[] => [{ id: 'rows', kind: 'relations', tables: [{ id: 't', name: 'student', cols: ['roll', 'name', 'dept_id', 'the test says'], rows: people.map((p, i) => { const s = says(p.dept); return { id: p.id, cells: [Number(p.id), p.name, p.dept, i < k ? s : ''], tone: i === k - 1 ? 'now' : i < k ? (s === 'true' ? 'done' : 'gone') : undefined } }) }] }]
-      n.step('Four students, one empty place', 'NULL is not a value. It says: here is none, or nobody has told us which.', at(0))
-      people.forEach((p, i) => { const s = says(p.dept); n.step(`${p.name}: ${s}`, s === 'unknown' ? (p.dept === null && test !== 'null' ? 'Is an unknown department CS? It could be. It could also be another. Neither yes nor no is true.' : 'Nothing is ever equal to NULL, not even NULL. The answer is unknown.') : test === 'isnull' ? `This test asks only if the place is empty. ${p.dept === null ? 'It is.' : 'It is not.'}` : `The place holds ${say(p.dept)}, so the answer is plain.`, at(i + 1)) })
-      const hit = people.filter((p) => says(p.dept) === 'true')
-      n.step('Only “true” is kept', hit.length ? `${list(hit.map((p) => p.name))} ${hit.length > 1 ? 'pass' : 'passes'}. A row with the answer unknown is left out, like one with false.` : 'No row passes. To find empty places there is a test of its own: “is empty”.', at(people.length + 1), { result: many(hit.length) })
+      const show = (k: number): AnyPanel[] => [{ id: 'rows', kind: 'relations', tables: [{ id: 't', name: 'booking', cols: ['pnr', 'status', 'seat_no', 'the test says'], rows: some.map((p, i) => { const s = says(p.seat); return { id: String(p.pnr), cells: [p.pnr, p.status, p.seat, i < k ? s : ''], tone: i === k - 1 ? 'now' : i < k ? (s === 'true' ? 'done' : 'gone') : undefined } }) }] }]
+      n.step('Four bookings, one empty place', 'Booking 4111 is waiting (WL). NULL is not a value. It says: here is none, or nobody has told us which.', show(0))
+      some.forEach((p, i) => { const s = says(p.seat); n.step(`${p.pnr}: ${s}`, s === 'unknown' ? (p.seat === null && test !== 'null' ? 'Will its seat be C1-12? It could be. It could also be another. Neither yes nor no is true.' : 'Nothing is ever equal to NULL, not even NULL. The answer is unknown.') : test === 'isnull' ? `This test asks only if the place is empty. ${p.seat === null ? 'It is.' : 'It is not.'}` : `The place holds ${say(p.seat)}, so the answer is plain.`, show(i + 1)) })
+      const hit = some.filter((p) => says(p.seat) === 'true')
+      n.step('Only “true” is kept', hit.length ? `${list(hit.map((p) => String(p.pnr)))} ${hit.length > 1 ? 'pass' : 'passes'}. A row with the answer unknown is left out, like one with false.` : 'No row passes. To find empty places there is a test of its own: “is empty”.', show(some.length + 1), { result: many(hit.length) })
       return n.done()
     },
   }),
@@ -190,8 +306,15 @@ export const views: Views = {
   }),
 
   /** The reader's own rows: every smallest set of columns that tells them apart. */
-  keys: view<{ tries: { name: string; lines: string[] }[] }>({
-    controls: (d) => [{ kind: 'lines', key: 'rows', label: 'Rows', tries: d.tries, max: 8 }],
+  keys: view<{ tries: { name: string; lines: string[] }[]; /** Exactly these keys, in at least so many rows. */ goals?: { ask: string; why: string; keys: string[]; rows?: number; solution: string[] }[] }>({
+    controls: (d) => [{ kind: 'lines', key: 'rows', label: 'Rows', tries: d.tries, max: 90 }],
+    goals: (d) => (d.goals ?? []).map((g) => ({ ask: g.ask, why: g.why, solution: { rows: g.solution.join('\n') }, met: (input) => {
+      try {
+        const data = typed(input.rows)
+        const cols = data[0].map((_, i) => 'ABCDE'[i])
+        return data.length >= (g.rows ?? 2) && !twins(cols, data, cols) && rowKeys(cols, data).map((k) => k.join('')).toSorted().join() === g.keys.toSorted().join()
+      } catch { return false }
+    } })),
     make: (d, input) => {
       const data = typed(input.rows ?? d.tries[0].lines.join('\n'))
       if (data[0].length > 5) throw new Error('At most 5 columns fit here.')
@@ -238,9 +361,19 @@ export const views: Views = {
   }),
 
   /** Two columns, the second points at the first: the reader's own rows, and one that is deleted. */
-  cascade: view<{ cols: [string, string]; tries: { name: string; lines: string[]; del: Value }[] }>({
+  cascade: view<{ cols: [string, string]; tries: { name: string; lines: string[]; del: Value }[]; /** So many rows, of which so many go besides the first. */ goals?: { ask: string; why: string; rows: number; gone: number; act: Action; solution: { rows: string[]; del: string } }[] }>({
+    goals: (d) => (d.goals ?? []).map((g) => ({ ask: g.ask, why: g.why, solution: { rows: g.solution.rows.join('\n'), del: g.solution.del, act: g.act }, met: (input) => {
+      try {
+        const data = typed(input.rows)
+        if (data.length !== g.rows || input.del !== g.solution.del || input.act !== g.act) return false
+        const s: Store = { tables: [{ name: 'R', cols: [...d.cols], key: d.cols[0], rows: data }], refs: [{ from: 'R', col: d.cols[1], to: 'R', onDelete: g.act }] }
+        if (dangling(s).length || new Set(data.map((r) => r[0])).size < data.length) return false
+        const o = change(s, { kind: 'delete', table: 'R', key: Number(g.solution.del) })
+        return o.ok && o.after.tables[0].rows.length === g.rows - 1 - g.gone && (g.act !== 'set null' || o.waves.length > 0)
+      } catch { return false }
+    } })),
     controls: (d) => [
-      { kind: 'lines', key: 'rows', label: `Rows (${d.cols.join(' ')})`, tries: d.tries.map(({ name, lines }) => ({ name, lines })), max: 8 },
+      { kind: 'lines', key: 'rows', label: `Rows (${d.cols.join(' ')})`, tries: d.tries.map(({ name, lines }) => ({ name, lines })), max: 90 },
       { kind: 'text', key: 'del', label: `Delete ${d.cols[0]} =`, tries: [...new Set(d.tries.map((t) => String(t.del)))], max: 6 },
       { kind: 'choice', key: 'act', label: 'On delete', options: [['cascade', 'cascade'], ['set null', 'set null'], ['restrict', 'restrict']] },
     ],
@@ -287,14 +420,14 @@ export const views: Views = {
   }),
 
   /** A schema diagram: every table is a card of its columns, and one arrow comes after another. Give the tables so that each arrow meets a neighbour. */
-  schema: view<{ tables: { name: string; cols: string[]; key: string[] }[]; refs: { from: string; col: string; to: string; why: string }[] }>({
+  schema: view<{ tables: { name: string; cols: string[]; key: string[] }[]; refs: { from: string; col: string; /** The other columns of the same foreign key. */ also?: string[]; to: string; why: string }[] }>({
     problems: (d) => d.refs.filter((r) => !d.tables.some((t) => t.name === r.from && t.cols.includes(r.col)) || !d.tables.some((t) => t.name === r.to)).map((r) => `there is no ${r.from}.${r.col} or no ${r.to}`),
     make: (d) => {
       const n = db('A schema diagram')
-      const role = (t: (typeof d.tables)[number], c: string) => [t.key.includes(c) ? 'key' : '', d.refs.some((r) => r.from === t.name && r.col === c) ? 'foreign' : ''].filter(Boolean).join(', ')
+      const role = (t: (typeof d.tables)[number], c: string) => [t.key.includes(c) ? 'key' : '', d.refs.some((r) => r.from === t.name && (r.col === c || r.also?.includes(c))) ? 'foreign' : ''].filter(Boolean).join(', ')
       const at = (k: number): AnyPanel[] => [{
         id: 'rows', kind: 'relations', stack: true,
-        tables: d.tables.map((t) => ({ id: t.name, name: t.name, cols: ['column', 'role'], rows: t.cols.map((c) => ({ id: `c-${c}`, cells: [c, role(t, c)], tone: k >= 0 && d.refs[k].from === t.name && d.refs[k].col === c ? 'now' as const : undefined })) })),
+        tables: d.tables.map((t) => ({ id: t.name, name: t.name, cols: ['column', 'role'], rows: t.cols.map((c) => ({ id: `c-${c}`, cells: [c, role(t, c)], tone: k >= 0 && d.refs[k].from === t.name && (d.refs[k].col === c || d.refs[k].also?.includes(c)) ? 'now' as const : undefined })) })),
         arrows: d.refs.slice(0, k + 1).map((r, i) => ({ id: `${r.from}-${r.col}`, from: `${r.from}.c-${r.col}`, to: `${r.to}.c-${d.tables.find((t) => t.name === r.to)!.key[0]}`, tone: i === k ? 'now' : undefined })),
       }]
       n.step('Only the headings', 'A schema diagram shows no data. Each card is one table with its columns, and says which of them are keys.', at(-1), { result: many(d.tables.length, 'table') })

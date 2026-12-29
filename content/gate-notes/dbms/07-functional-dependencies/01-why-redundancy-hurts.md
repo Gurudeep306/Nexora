@@ -13,16 +13,16 @@ needs_review: false
 sources:
   - "Nexora's own text, examples and figures, worked out from the definitions by _checks/dbms/ch07_lessons.py, ch07_tricks.py and ch07_practice.py."
   - "The definitions checked against Silberschatz, Korth and Sudarshan, Database System Concepts, and Elmasri and Navathe, Fundamentals of Database Systems."
-updated: "2026-12-25"
+updated: "2026-12-29"
 ---
 
-The exam office keeps one big sheet: who takes which course, what the course is called, who teaches it, and the marks. One afternoon the teacher of a course
-changes. A clerk corrects the sheet, and the next day two students print two different names. How can one correction make a sheet wrong?
+The railway office prints one sheet: every ticket, with its train, and with the name and phone of the passenger. Asha has a new phone number. A clerk corrects the
+sheet, and the next day two conductors call two different numbers. How can one correction make a sheet wrong?
 
 :::why{#why}
-- **The problem:** A college writes down 12 enrolments. Each one also needs the title and the teacher of its course, so that people can read it.
+- **The problem:** Ten tickets are sold. A ticket names a train and a passenger, and people also want to read the name of both.
 - **The obvious way:** One table with everything in it. Each row is complete, and nobody has to look anywhere else.
-- **Where it hurts:** Course C1 has 4 students, so its teacher is written 4 times. Change it in 3 rows, and the sheet contradicts itself.
+- **Where it hurts:** Asha has 3 tickets, so her phone is written 3 times. Change it in one row, and the sheet contradicts itself.
 - **The idea:** Find out which column a fact really belongs to, and write the fact once, in a table of its own.
 :::
 
@@ -33,21 +33,21 @@ changes. A clerk corrects the sheet, and the next day two students print two dif
 - **Decomposition:** Cutting one table into several, each with some of the columns.
 :::
 
-## One sheet for the whole college
+## One sheet for every ticket
 
-Six of the enrolments in one table. A row is named by `roll` and `course_id` together. The columns `title` and `teacher` say something about the **course**, not about the
-enrolment.
+All ten tickets that have a seat, joined from the tables `booking`, `passenger` and `train`. The key is `pnr`, the number of the ticket. `tname` says something about the **train**, and
+`pname` something about the **passenger**. Neither is about the ticket.
 
 :::machine{#fig-wide spec="dbms-07-wide" depth="quick"}
 :::
 
-- The table is not too large. Six rows are nothing. The trouble is that **one fact stands in many rows**.
+- The table is not too large. Ten rows are nothing. The trouble is that **one fact stands in many rows**.
 - Nothing keeps the copies equal. The table does not even know that they are copies.
-- Two rows with the same mark would be no copies. Asha's 88 and another student's 88 are two facts that look alike.
+- Two rows with the same day would be no copies. Two tickets for 16 January are two facts that look alike.
 
 ## Change, add, delete
 
-A table lives: rows change, come and go. Try each of the three on the sheet, and look at what happens to the course.
+A table lives: rows change, come and go. Now you sit at the ticket desk. Do each of the five jobs, and ask the sheet afterwards.
 
 :::machine{#fig-anomalies spec="dbms-07-anomalies" depth="quick"}
 :::
@@ -56,18 +56,19 @@ A table lives: rows change, come and go. Try each of the three on the sheet, and
 - **Insertion anomaly:** A true fact cannot be written down, because the rest of its row does not exist yet.
 - **Deletion anomaly:** You remove one fact, and another one that was in the same row is lost with it.
 
-All three have one cause: a course has no row of its own. It lives only inside the rows of its students.
+All three have one cause: a passenger has no row of their own. They live only inside the rows of their tickets.
 
 ## Cut it where the fact belongs
 
-Now repair it. Ask of each column: **what is it about?** `marks` is about a student in a course. `title` and `teacher` are about the course alone, so they move out,
-together with the column that names the course.
+Now repair it. Ask of each column: **what is it about?** `train_no` is about a ticket. `pname` and `phone` are about the passenger alone, so they move out, together with the column
+that names the passenger.
 
 :::machine{#fig-split spec="dbms-07-split" depth="quick"}
 :::
 
-- `course_id` stays in both tables. It is the way back: with it the two halves can be joined again.
-- Its value still repeats in `enrolled`. That is no redundancy: each row says something new, namely who takes the course.
+- `pid` stays in both tables. It is the way back: with it the two halves can be joined again.
+- Its value still repeats in `booking`. That is no redundancy: each row says something new, namely who bought this ticket.
+- Only 2 cells are saved. Room was never the point. Now each fact has **one** place where it is changed.
 
 The rest of these two chapters makes this exact: how to find “what a column is about”, and how to cut without losing anything.
 
@@ -105,27 +106,27 @@ it. With $n = k$ there are no copies.
 :::
 
 ::::example{#ex-count level="medium" title="Count the copied cells" depth="quick"}
-A table `college` has 6 rows. Course C1 stands in 3 of them, C2 in 2, C5 in 1. Each row also has the `title` and the `teacher` of its course. How many cells only repeat what
-another row says?
+The booking sheet has 10 rows. Its tickets belong to 6 passengers: one has 3 tickets, two have 2, three have 1. Each row also has the `pname` and the `phone` of its passenger. How many
+cells only repeat what another row says?
 
-:::step{why="These are the rows, and the different courses in them."}
-$n = 6$, $k = 3$
+:::step{why="These are the rows, and the different passengers in them."}
+$n = 10$, $k = 6$
 :::
 
-:::step{why="A course tells two columns: title and teacher."}
+:::step{why="A passenger tells two columns: pname and phone."}
 $m = 2$
 :::
 
-:::step{why="Each course needs one row for its fact. The others repeat it."}
-$(6 - 3) \cdot 2 = 6$
+:::step{why="Each passenger needs one row for their facts. The others repeat them."}
+$(10 - 6) \cdot 2 = 8$
 :::
 
-:::step{why="Count per course: C1 repeats in 2 rows, C2 in 1, C5 in none."}
-$2 \cdot 2 + 1 \cdot 2 + 0 = 6$, the same
+:::step{why="Count per passenger: 3 tickets make 2 repeats, 2 tickets make 1, one ticket makes none."}
+$2 \cdot 2 + (1 + 1) \cdot 2 + 0 = 8$, the same
 :::
 
 :::answer
-**6 cells**.
+**8 cells**.
 :::
 ::::
 

@@ -17,8 +17,7 @@ sources:
 updated: "2026-12-26"
 ---
 
-Two teachers bring their class lists to the office. One teaches Databases, the other Circuits. “Who sits in both classes? Who only in mine?” Both lists
-look the same: a roll number and a name. So the office only has to compare rows.
+Two trains leave Delhi: the Aravalli Express and the Sabarmati Mail. “Who has booked both? Who only the first?” Each train has its passenger list, and both lists look the same: a number and a name. So you only have to compare rows.
 
 :::why{#why}
 - **The problem:** Some questions put whole answers against each other: in this list **or** that one, in this one **but not** in that one.
@@ -42,16 +41,16 @@ Take the first row of the left list. Is the same row anywhere in the right list?
 :::machine{#fig-set-walk spec="dbms-04-set-walk" depth="quick"}
 :::
 
-- Rows are compared **whole**. The same name with another roll number is another row.
+- Rows are compared **whole**. The same name with another number is another row.
 - $\cup$ and $\cap$ do not care which list comes first. The difference does: $r - s$ and $s - r$ have no row in common.
 - The columns of the result take the names of the first table.
 
 ## Two names for one table
 
-Now a question about one table: which two students have the same name? You need two fingers, one on each student. But both fingers move in the same table, so `name` would mean two things.
+Now a question about one table: which two passengers have the same name? You need two fingers, one on each passenger. But both fingers move in the same table, so `name` would mean two things.
 
-1. Give the table two names: $\rho_{s_1}(student)$ and $\rho_{s_2}(student)$. No row is copied anywhere, you only talk about two readers.
-2. Now $s_1.name$ and $s_2.name$ are different columns, and a test can compare them.
+1. Give the table two names: $\rho_{p_1}(passenger)$ and $\rho_{p_2}(passenger)$. No row is copied anywhere, you only talk about two readers.
+2. Now $p_1.name$ and $p_2.name$ are different columns, and a test can compare them.
 3. Pair the rows of the two with $\times$. The next lesson looks at it closely; here it means “every row beside every row”.
 
 $\rho$ can also give new names to columns: $\rho_{s(a, b)}(r)$ calls the table $s$ and its columns $a$ and $b$. You need that when two tables must get the same column names.
@@ -68,7 +67,7 @@ Two sheets of glass with names on them. $\cup$ is everything you see through bot
 
 ## One operator from the others
 
-**Picture it:** you have the Databases list and only one tool, an eraser that wipes from one list what stands in another. How do you find the students of both classes? Wipe twice: first find those who are **only** in Databases, then wipe exactly these.
+**Picture it:** you have the Aravalli list and only one tool, an eraser that wipes from one list what stands in another. How do you find the passengers of both trains? Wipe twice: find those who are **only** on it, then wipe exactly these.
 
 :::machine{#fig-set-twice spec="dbms-04-set-twice" depth="quick"}
 :::
@@ -86,7 +85,7 @@ $r \cap s$ has at least 0 and at most $\min(|r|, |s|)$ rows. Everything else fol
 :::
 
 ::::example{#ex-both-lists level="easy" title="Work out r − (r − s)" depth="quick"}
-Two lists of roll numbers: $r = \{1, 2, 3, 5\}$ and $s = \{3, 6\}$. What is $r - (r - s)$?
+Two lists of passenger numbers: $r = \{1, 2, 3, 5\}$ and $s = \{3, 6\}$. What is $r - (r - s)$?
 
 
 :::step{why="The bracket first: what is only in $r$?"}
@@ -195,7 +194,7 @@ from 4 to 12
 
 ## Two, but not the same: self-pairs
 
-**Picture it:** you look for namesakes in the student list. Your left finger rests on Ravi, and the right one goes down the same list. It finds Ravi: another Ravi, or
+**Picture it:** you look for namesakes in the passenger list. Your left finger rests on Ravi, and the right one goes down the same list. It finds Ravi: another Ravi, or
 the **same row** again? The names cannot tell. The key can.
 
 :::machine{#fig-set-self spec="dbms-04-set-self" depth="quick"}
@@ -208,18 +207,18 @@ The first test says what the two rows share. The second says that they are **two
 :::
 
 ::::example{#ex-namesakes level="medium" title="Which names stand twice?" depth="quick"}
-$student(roll, name)$ holds $(1, Asha)$, $(2, Ravi)$, $(3, Nisha)$ and $(7, Ravi)$. How many of the 16 pairs pass both tests, and what is left after $\pi_{s_1.name}$?
+$passenger(pid, name)$ holds $(1, Asha)$, $(2, Ravi)$, $(3, Meera)$ and $(6, Ravi)$. How many of the 16 pairs pass both tests, and what is left after $\pi_{p_1.name}$?
 
 
 :::step{why="Same name."}
 Each row with itself, and the two Ravis with each other: $4 + 2 = 6$
 :::
 
-:::step{why="Different roll."}
+:::step{why="Different number."}
 The 4 pairs with themselves go. 2 are left.
 :::
 
-:::step{why="$\pi_{s_1.name}$"}
+:::step{why="$\pi_{p_1.name}$"}
 Ravi, Ravi
 :::
 
@@ -239,20 +238,20 @@ Say the question with two people: “$e_1$ and $e_2$ have the same …, and they
 - **Example:** Names that stand twice: $e_1.name = e_2.name \wedge e_1.regno \ne e_2.regno$.
 :::
 
-::::example{#ex-same-pay view="row" level="easy" title="Two teachers, one salary" adds="< gives each pair once" depth="quick"}
-Meera earns 90000, Arun 70000 and Kabir 70000. Which pairs earn the same?
+::::example{#ex-same-pay view="row" level="easy" title="Two trains, one price" adds="< gives each pair once" depth="quick"}
+Trains 29101 and 29102 cost 540 rupees, train 29205 costs 1180. Which pairs of trains cost the same?
 
 
-:::step{why="Same salary, and the first name before the second."}
-Arun and Kabir
+:::step{why="Same amount, and the first number before the second."}
+29101 and 29102
 :::
 
-:::step{why="With $\ne$ the pair Kabir and Arun would stand there too."}
+:::step{why="With $\ne$ the pair 29102 and 29101 would stand there too."}
 2 rows
 :::
 
 :::answer
-**One pair:** (Arun, Kabir).
+**One pair:** (29101, 29102).
 :::
 
 :::machine{#fig-set-x-pay spec="dbms-04-set-x-pay" depth="quick"}
@@ -260,7 +259,7 @@ Arun and Kabir
 ::::
 
 ::::example{#ex-once view="row" level="medium" title="Names that stand only once" adds="“once” is “all” minus “twice”" depth="quick"}
-Write a query for the names that exactly one student has.
+Write a query for the names that exactly one of the four passengers has.
 
 
 :::step{why="Names that stand twice are the self-pairs."}
@@ -268,7 +267,7 @@ Write a query for the names that exactly one student has.
 :::
 
 :::step{why="All names."}
-{Asha, Ravi, Nisha}
+{Asha, Ravi, Meera}
 :::
 
 :::step{why="Take the first from the second."}
@@ -276,7 +275,7 @@ a difference
 :::
 
 :::answer
-$\pi_{name}(student) - \pi_{s_1.name}(\dots) = \{Asha, Nisha\}$. A single $\sigma$ cannot do it: “no other row” is not visible in one row.
+$\pi_{name}(passenger) - \pi_{p_1.name}(\dots) = \{Asha, Meera\}$. A single $\sigma$ cannot do it: “no other row” is not visible in one row.
 :::
 
 :::machine{#fig-set-x-once spec="dbms-04-set-x-once" depth="quick"}
@@ -284,14 +283,14 @@ $\pi_{name}(student) - \pi_{s_1.name}(\dots) = \{Asha, Nisha\}$. A single $\sigm
 ::::
 
 ::::example{#ex-forgotten view="row" level="gate" title="What if one test is missing?" adds="what each of the two tests is there for" depth="quick"}
-On the same four students, what does $\pi_{s_1.name}$ return when only $s_1.name = s_2.name$ is tested? And when only $s_1.roll \ne s_2.roll$ is?
+On the same four passengers, what does $\pi_{p_1.name}$ return when only $p_1.name = p_2.name$ is tested? And when only $p_1.pid \ne p_2.pid$ is?
 
 
 :::step{why="Only the name: every row has itself as a partner."}
 all names
 :::
 
-:::step{why="Only the roll: every row has some other row."}
+:::step{why="Only the number: every row has some other row."}
 all names again
 :::
 
@@ -308,8 +307,8 @@ all names again
 
 ## At least k of something
 
-**Picture it:** a guard has to report every department with at least three students. The guard cannot count. But the guard has fingers: if three fingers fit on
-three different students of one department, that is enough.
+**Picture it:** a guard has to report every city with at least three passengers. The guard cannot count. But the guard has fingers: if three fingers fit on
+three different passengers of one city, that is enough.
 
 :::machine{#fig-set-fingers spec="dbms-04-set-fingers" depth="quick"}
 :::
@@ -326,26 +325,26 @@ Take an expression with $\sigma$, $\pi$, $\rho$ and $m$ products. It reads $m + 
 Suppose it answers “at least $k$” with only $m = k - 2$ products. Take a city with exactly $k$ persons. It is in the answer because of at most $k - 1$ rows. Delete the other persons. The same $k - 1$ rows are still there, so the city is **still** in the answer, although only $k - 1$ persons are left. That is wrong.
 :::
 
-::::example{#ex-two-courses level="medium" title="At least two courses" depth="quick"}
-$enrolled(roll, course\_id)$ has the key $\{roll, course\_id\}$. Write “students in at least two courses”.
+::::example{#ex-two-bookings level="medium" title="At least two bookings" depth="quick"}
+$booking(pnr, pid, train\_no)$ has the key $pnr$. Write “passengers with at least two bookings”.
 
 
 :::step{why="Two fingers in one table."}
-$\rho_{a}(enrolled) \times \rho_{b}(enrolled)$
+$\rho_{a}(booking) \times \rho_{b}(booking)$
 :::
 
-:::step{why="The same student, two different rows."}
-$a.roll = b.roll \wedge a.course\_id < b.course\_id$
+:::step{why="The same passenger, two different rows."}
+$a.pid = b.pid \wedge a.pnr < b.pnr$
 :::
 
-:::step{why="Report the student."}
-$\pi_{a.roll}$
+:::step{why="Report the passenger."}
+$\pi_{a.pid}$
 :::
 
 :::answer
 **One product** is enough:
 
-$$\pi_{a.roll}(\sigma_{F}(\rho_{a}(enrolled) \times \rho_{b}(enrolled)))$$
+$$\pi_{a.pid}(\sigma_{F}(\rho_{a}(booking) \times \rho_{b}(booking)))$$
 
 $F$ is the test of the second step.
 :::
@@ -371,20 +370,20 @@ $e_1.key < e_2.key < e_3.key$ makes all three different with two tests. With $\n
 - **Example:** For $k = 4$ the chain has 3 tests, and $\ne$ needs 6.
 :::
 
-::::example{#ex-popular view="row" level="easy" title="Courses with two students or more" adds="the group is the course, the finger the student" depth="quick"}
-In $enrolled$ the courses C1 to C5 have 4, 2, 3, 2 and 1 students. What does the query with two copies return, and what if there are three copies?
+::::example{#ex-popular view="row" level="easy" title="Trains with two bookings or more" adds="the group is the train, the finger the booking" depth="quick"}
+The six trains have 4, 3, 2, 2, 1 and 1 bookings. What does the query with two copies return, and what if there are three copies?
 
 
 :::step{why="Two fingers fit wherever 2 or more rows stand."}
-C1, C2, C3, C4
+29101, 29205, 29311, 29417
 :::
 
 :::step{why="Three fingers."}
-C1, C3
+29101, 29205
 :::
 
 :::answer
-**4 courses, then 2.** Set the copies to 3 to see it.
+**4 trains, then 2.** Set the copies to 3 to see it.
 :::
 
 :::machine{#fig-set-x-two spec="dbms-04-set-x-two" depth="quick"}
@@ -392,15 +391,15 @@ C1, C3
 ::::
 
 ::::example{#ex-exactly-two view="row" level="medium" title="Exactly two" adds="“exactly” is a difference of two “at least”" depth="quick"}
-Which courses have exactly two students?
+Which trains have exactly two bookings?
 
 
 :::step{why="At least two."}
-{C1, C2, C3, C4}
+{29101, 29205, 29311, 29417}
 :::
 
 :::step{why="At least three."}
-{C1, C3}
+{29101, 29205}
 :::
 
 :::step{why="Exactly two means at least two, but not at least three."}
@@ -408,7 +407,7 @@ a minus
 :::
 
 :::answer
-**{C2, C4}.** Without $-$ this cannot be written: adding a student can throw a course out of the answer, and $\sigma$, $\pi$, $\times$ never lose a row when a table grows.
+**{29311, 29417}.** Without $-$ this cannot be written: adding a booking can throw a train out of the answer, and $\sigma$, $\pi$, $\times$ never lose a row when a table grows.
 :::
 
 :::machine{#fig-set-x-exactly spec="dbms-04-set-x-exactly" depth="quick"}

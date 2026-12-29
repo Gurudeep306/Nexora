@@ -1,8 +1,9 @@
 /* Chapter 2, the ER model: diagrams that grow, ratios tried on real pairs, and diagrams that turn into tables. The rules are ../rules/er.ts. Guide: docs/ui/database-figures.md. */
 import { view, type Views } from '../../compiler/view.ts'
-import { draw } from '../er/draw.ts'
+import { draw, slug } from '../er/draw.ts'
+import { parse, write } from '../er/write.ts'
 import { db, type AnyPanel, type ErLink, type ErNode, type ErPanel, type GraphPanel, type Relation, type Tone, type Value } from '../picture.ts'
-import { broken, ratioOf, rejoin, toTables, type Fact, type Model, type Pair, type Rule, type Table } from '../rules/er.ts'
+import { broken, fullKey, ratioOf, rejoin, tablesOf, toTables, type End, type Fact, type Model, type Pair, type Rule, type Table } from '../rules/er.ts'
 
 /* ------------------------------------------------------- a drawn diagram */
 
@@ -43,12 +44,12 @@ interface Mapped {
 }
 const relation = (t: Table, now: string[] | 'all' | undefined, rows?: Value[][]): Relation => ({
   id: t.id.replace(/[^A-Za-z0-9_]+/g, '-'), name: t.name, tone: now === 'all' ? 'now' : undefined,
-  cols: t.cols.map((c) => ({ name: c.name, mark: c.key ? 'key' : c.ref ? 'foreign' : undefined, tone: Array.isArray(now) && now.includes(c.name) ? 'now' : undefined })),
+  cols: t.cols.map((c) => ({ name: c.name, mark: c.key && c.ref ? 'both' : c.key ? 'key' : c.ref ? 'foreign' : undefined, tone: Array.isArray(now) && now.includes(c.name) ? 'now' : undefined })),
   rows: (rows ?? []).filter((r) => r.length === t.cols.length).map((cells, i) => ({ id: `r${i}`, cells, tones: Array.isArray(now) ? t.cols.map((c) => (now.includes(c.name) ? 'now' : undefined)) : undefined })),
 })
 const many = (n: number, w = 'table') => `${n} ${w}${n === 1 ? '' : 's'}`
 
-function mapping(m: Model, o: { nulls?: boolean; rows?: Mapped['rows'] }) {
+function mapping(m: Model, o: { nulls?: boolean; rows?: Mapped['rows']; count?: boolean }) {
   const n = db('From the diagram to tables')
   const moves = toTables(m, o)
   n.step('The diagram', 'Each symbol asks one question: does it need a table, or does it fit into a table that is there already?', [draw(m)], { result: '0 tables' })
@@ -58,7 +59,61 @@ function mapping(m: Model, o: { nulls?: boolean; rows?: Mapped['rows'] }) {
     n.step(v.title, v.why, [draw(m, tones), { id: 'tables', kind: 'relations', tables: v.tables.map((t) => relation(t, t.id === v.now.table ? (v.now.cols ?? 'all') : undefined, o.rows?.[t.name])) }], { result: many(v.tables.length) })
     for (const s of v.symbols) done[s] = 'gone'
   })
+  if (o.count) {
+    const all = moves.at(-1)!.tables
+    // Why each table is there: the move that made it.
+    const made = all.map((t) => { const v = moves.find((x) => x.now.table === t.id && !x.now.cols)!; return [t.name, m.rels.some((r) => r.name === v.symbols[0]) ? 'many on both sides' : v.symbols[0].includes('-') ? 'several values' : v.symbols.length > 1 ? 'a weak entity' : 'an entity'] })
+    n.step(`${many(all.length)}, and why each is there`, `${all.length === 1 ? 'It cannot be fewer.' : 'Leave one out and a fact has no place.'} ${m.rels.some((r) => r.ends.some((x) => x.max === '1')) ? 'A relationship with a 1 got no table: it is a column, or it folded two tables into one.' : ''}`.trim(), [draw(m), { id: 'tables', kind: 'relations', tables: all.map((t) => relation(t, undefined)) }, { id: 'why', kind: 'table', cols: ['Table', 'It is there for'], rows: made.map((c, i) => ({ id: `w${i}`, cells: c })) }], { result: many(all.length) })
+  }
   return n.done()
+}
+
+/* ------------------------------------------------- the reader's diagram */
+
+/** What a goal asks of the reader's diagram; everything that is given must hold. */
+interface Wanted { ask: string; why: string; solution: { diagram: string[]; nulls?: boolean }; tables?: number; /** These entities are still in it. */ entities?: string[]; /** This relationship is still in it. */ rel?: string; table?: { name: string; key?: string[]; cols?: string[] }; /** These are drawn: "Passenger.phone+", "weak Seat", "Passenger 1 - makes = N Booking" (from either end). */ has?: string[]; /** And these are not. */ not?: string[] }
+interface Build { tries: { name: string; lines: string[] }[]; goals?: Wanted[]; /** Only the drawing, read aloud symbol by symbol; no tables. */ only?: 'diagram' }
+/** Everything a diagram says, one short text for each symbol. */
+function said(m: Model): string[] {
+  return write(m).split('\n').flatMap((l) => {
+    const e = /^(weak )?(\w+): (.*)$/.exec(l)
+    if (e) return [e[2], ...(e[1] ? [`weak ${e[2]}`] : []), ...e[3].split(', ').map((a) => `${e[2]}.${a}`)]
+    const [line, attrs] = l.split(': ')
+    const [a, x, p, name, q, y, b] = line.split(' ')
+    return [line, `${b} ${y} ${q} ${name} ${p} ${x} ${a}`, ...(attrs?.split(', ').map((t) => `${name}.${t}`) ?? [])]
+  })
+}
+const a1 = (n: string) => (/^[AEIOU]/i.test(n) ? `an ${n}` : `a ${n}`)
+/** The diagram grows, and every symbol is said as a sentence: the reader hears if it is what they meant. */
+function aloud(m: Model) {
+  const n = db('Your diagram, read aloud')
+  const shape = draw(m)
+  const on = new Set<string>()
+  const show = (now: string[]): AnyPanel[] => { now.forEach((x) => on.add(x)); return [{ ...shape, nodes: shape.nodes.filter((x) => on.has(x.id)).map((x) => ({ ...x, tone: now.includes(x.id) ? 'now' as const : undefined })), links: shape.links.filter((l) => on.has(l.a) && on.has(l.b)) }] }
+  const list = (a: string[]) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0])
+  for (const e of m.entities) {
+    const owner = m.rels.find((r) => r.weak === e.name)?.ends.find((x) => x.e !== e.name)?.e
+    const more = [e.attrs?.length ? `It has one ${list(e.attrs)}.` : '', e.multi?.length ? `It can have several values of ${list(e.multi)}.` : '', e.derived?.length ? `${list(e.derived)} is worked out, not stored.` : '']
+    n.step(owner ? `${e.name}: weak` : e.name, [owner ? `${list(e.key)} tells the rows of one ${owner} apart, not all of them.` : `No two of them share ${list(e.key)}.`, ...more].filter(Boolean).join(' '), show([slug(e.name), ...[...e.key, ...(e.attrs ?? []), ...(e.multi ?? []), ...(e.derived ?? [])].map((x) => slug(`${e.name}-${x}`))]), { result: `key: ${[...(owner ? fullKey(m, owner) : []), ...e.key].join(', ')}` })
+  }
+  for (const r of m.rels) {
+    const [a, b] = r.ends
+    // How many partners one of `x` has: at most from the far letter, at least from the near line.
+    const one = (x: End, y: End) => `One ${x.e} has ${y.max === '1' ? (x.total ? `exactly one ${y.e}` : `at most one ${y.e}`) : x.total ? `at least one ${y.e}, perhaps many` : `any number of ${y.e}, or none`}.`
+    n.step(`${r.name}: ${a.max === 'N' && b.max === 'N' ? 'M' : a.max}:${b.max}`, `${one(a, b)} ${one(b, a)}${r.attrs ? ` ${list(r.attrs)} belongs to the pair.` : ''}`, show([slug(r.name), ...(r.attrs ?? []).map((x) => slug(`${r.name}-${x}`))]))
+  }
+  n.step('Is this what you meant?', `Compare every sentence with the real world: could there be ${a1(m.entities[0].name)} that breaks one? Then change the letter or the line.`, show([]), { result: `${m.entities.length} ${m.entities.length === 1 ? 'entity set' : 'entity sets'}, ${m.rels.length} ${m.rels.length === 1 ? 'relationship set' : 'relationship sets'}` })
+  return n.done()
+}
+const same = (a: string[], b: string[]) => a.length === b.length && a.every((x) => b.includes(x))
+function reached(g: Wanted, input: Record<string, string>): boolean {
+  let m: Model
+  try { m = parse(input.diagram) } catch { return false }
+  const all = tablesOf(m, { nulls: input.nulls === 'yes' })
+  const t = g.table && all.find((x) => x.name === g.table!.name)
+  const words = g.has || g.not ? said(m) : []
+  return (g.has ?? []).every((x) => words.includes(x)) && !(g.not ?? []).some((x) => words.includes(x)) && (g.tables === undefined || all.length === g.tables) && (g.entities ?? []).every((x) => m.entities.some((e) => e.name === x)) && (!g.rel || m.rels.some((r) => r.name === g.rel)) &&
+    (!g.table || (!!t && (!g.table.key || same(g.table.key, t.cols.filter((c) => c.key).map((c) => c.name))) && (g.table.cols ?? []).every((x) => t.cols.some((c) => c.name === x))))
 }
 
 /* ---------------------------------------------------- lines between dots */
@@ -67,7 +122,7 @@ const RATIO: [string, string][] = [['1:1', '1 : 1'], ['1:N', '1 : N'], ['N:1', '
 const ruleOf = (ratio: string, part = 'none'): Rule => ({ left: ratio[0] === '1' ? '1' : 'N', right: ratio.at(-1) === '1' ? '1' : 'N', leftTotal: part === 'left' || part === 'both', rightTotal: part === 'right' || part === 'both' })
 interface Dots { left: string[]; right: string[]; /** What one of them is called. */ names: [string, string]; pairs: Pair[]; ratio: string; part?: string; ask?: 'ratio' | 'part' | 'both'; tries?: string[] }
 const dots = (d: Dots, pairs: Pair[], tone: Record<string, Tone> = {}, lines: Record<number, Tone> = {}): GraphPanel => ({
-  id: 'dots', kind: 'graph',
+  id: 'dots', kind: 'net',
   nodes: [...d.left.map((x, i) => ({ id: `l-${x}`, name: x, at: [0, i] as [number, number], tone: tone[x] })), ...d.right.map((x, i) => ({ id: `r-${x}`, name: x, at: [2, i + Math.max(0, (d.left.length - d.right.length) / 2)] as [number, number], tone: tone[x] }))],
   edges: pairs.map((p, i) => ({ a: `l-${p[0]}`, b: `r-${p[1]}`, tone: lines[i] })),
 })
@@ -127,21 +182,41 @@ export const views: Views = {
     },
   }),
 
-  /** The reader sets the ratio and who must take part; the tables follow. */
-  lab: view<{ a: string; b: string; rel: string }>({
-    controls: () => [
-      { kind: 'choice', key: 'ratio', label: 'Ratio', options: RATIO, value: 'N:1' },
-      { kind: 'choice', key: 'part', label: 'Must take part', options: [['none', 'Nobody'], ['left', 'The left side'], ['right', 'The right side'], ['both', 'Both']] },
-      { kind: 'choice', key: 'more', label: 'Also', options: [['no', 'Nothing'], ['attr', 'A date on the relationship'], ['multi', 'Several phones']] },
-      { kind: 'choice', key: 'nulls', label: 'Empty places', options: [['no', 'Not to save a table'], ['yes', 'Allowed']] },
-    ],
-    make: (d, input) => {
-      const r = ruleOf(input.ratio ?? 'N:1', input.part)
-      return mapping({
-        entities: [{ name: d.a, key: ['a'], attrs: ['x'], multi: input.more === 'multi' ? ['phone'] : undefined }, { name: d.b, key: ['b'], attrs: ['y'] }],
-        rels: [{ name: d.rel, ends: [{ e: d.a, max: r.left, total: r.leftTotal }, { e: d.b, max: r.right, total: r.rightTotal }], attrs: input.more === 'attr' ? ['since'] : undefined }],
-      }, { nulls: input.nulls === 'yes' })
+  /** A diagram too big for one line, with its own places: symbol by symbol it becomes the schema of the course. Each table is a card of its columns. */
+  system: view<{ model: Model; nodes: ErNode[]; links: ErLink[]; /** Symbols that are done in one step, in the order of the rules. */ together?: { symbols: string[]; title: string; why: string }[] }>({
+    make: (d) => {
+      const n = db('From the diagram to the schema')
+      const er = (tone: Record<string, Tone>): ErPanel => ({ id: 'er', kind: 'er', nodes: d.nodes.map((x) => ({ ...x, tone: tone[x.id] })), links: d.links })
+      // One place for the table that changes, so the drawing and its table stay close together.
+      const card = (t: Table, now: string[] | 'all', slot = 0): Relation => ({ id: `t${slot}`, name: t.name, cols: ['column', 'role'], rows: t.cols.map((c) => ({ id: `c-${c.name}`, cells: [c.name, [c.key ? 'key' : '', c.ref ? `→ ${c.ref}` : ''].filter(Boolean).join(' ')], tone: now === 'all' || now?.includes(c.name) ? 'now' as const : undefined })) })
+      const moves = toTables(d.model)
+      n.step('The whole diagram', 'Boxes first, then the weak boxes, then the diamonds. For each symbol: a table, a column, or nothing?', [er({})], { result: '0 tables' })
+      const done: Record<string, Tone> = {}
+      const group = (x: string) => d.together?.find((g) => g.symbols.includes(x))
+      for (let i = 0; i < moves.length; ) {
+        const g = group(moves[i].symbols[0])
+        const some = g ? moves.slice(i, i + g.symbols.length) : [moves[i]]
+        const last = some.at(-1)!
+        const now = new Map<string, string[] | 'all'>()
+        for (const v of some) { const old = now.get(v.now.table); now.set(v.now.table, !v.now.cols || old === 'all' ? 'all' : [...(old ?? []), ...v.now.cols]) }
+        const lit = Object.fromEntries(some.flatMap((v) => v.symbols.map((x, k) => [slug(x), k ? ('seen' as const) : ('now' as const)])))
+        n.step(g?.title ?? last.title, g?.why ?? last.why, [er({ ...done, ...lit }), { id: 'card', kind: 'relations', tables: [...now].map(([id, cols], k) => card(last.tables.find((t) => t.id === id)!, cols, k)) }], { result: many(last.tables.length) })
+        for (const x of Object.keys(lit)) done[x] = 'gone'
+        i += some.length
+      }
+      n.step('Nothing is left to store', 'Every box is a table. No diamond got one, because each has a 1 on some side.', [er(done), { id: 'card', kind: 'relations', tables: [card(moves.at(-1)!.tables.find((t) => t.id === moves.at(-1)!.now.table)!, [])] }], { result: moves.at(-1)!.tables.map((t) => t.name).join(', ') })
+      return n.done()
     },
+  }),
+
+  /** The reader writes the diagram (../er/write.ts); its tables follow, each with its reason. */
+  build: view<Build>({
+    controls: (d) => [
+      { kind: 'lines', key: 'diagram', label: 'Your diagram: one entity or relationship in each line', tries: d.tries, max: 420 },
+      ...(d.only ? [] : [{ kind: 'choice' as const, key: 'nulls', label: 'Empty cells', options: [['no', 'No empty cells to save a table'], ['yes', 'Empty cells allowed']] as [string, string][] }]),
+    ],
+    goals: (d) => (d.goals ?? []).map((g) => ({ ask: g.ask, why: g.why, solution: { diagram: g.solution.diagram.join('\n'), ...(d.only ? {} : { nulls: g.solution.nulls ? 'yes' : 'no' }) }, met: (input) => reached(g, input) })),
+    make: (d, input) => d.only ? aloud(parse(input.diagram)) : mapping(parse(input.diagram), { nulls: input.nulls === 'yes', count: true }),
   }),
 
   /** Lines are drawn one after another; the ratio and the participation say which are allowed. */

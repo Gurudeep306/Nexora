@@ -20,7 +20,7 @@ export function columns(s: Schedule, { tones, arrows, until }: Lit = {}, ts = tr
 }
 /** A graph of the transactions beside the schedule. */
 export function graphOf(ts: string[], edges: { a: string; b: string; items?: string[]; tone?: Tone }[], title: string, tones: Record<string, Tone | undefined> = {}): GraphPanel {
-  return { id: 'g', kind: 'graph', beside: true, title, nodes: ts.map((id) => ({ id, tone: tones[id] })), edges: edges.map((e) => ({ a: e.a, b: e.b, label: e.items?.join(', '), tone: e.tone })) }
+  return { id: 'g', kind: 'net', beside: true, title, nodes: ts.map((id) => ({ id, tone: tones[id] })), edges: edges.map((e) => ({ a: e.a, b: e.b, label: e.items?.join(', '), tone: e.tone })) }
 }
 /** The arrows that lie on a circle. */
 export const onCircle = (c: string[], e: Pick<Edge, 'a' | 'b'>) => c.some((t, i) => t === e.a && c[(i + 1) % c.length] === e.b)

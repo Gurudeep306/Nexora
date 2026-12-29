@@ -24,6 +24,8 @@ export interface Rel {
   weak?: string
   /** What the foreign key column is called, when not like the key it points to. */
   as?: string
+  /** Columns of the partner's key that are here already mean the same thing: the train of a booking's run and of its seat. */
+  share?: boolean
 }
 export interface Model { entities: Entity[]; rels: Rel[] }
 
@@ -111,10 +113,14 @@ export function toTables(m: Model, o: { nulls?: boolean } = {}): Move[] {
       continue
     }
     const t = at(child.e)
-    const names = fresh(t, fullKey(m, parent.e))
+    const wanted = fullKey(m, parent.e)
+    // Shared columns only learn that they point there too.
+    const there = r.share ? wanted.filter((x) => t.cols.some((c) => c.name === x)) : []
+    const names = fresh(t, wanted.filter((x) => !there.includes(x)))
     const cols = [...names.map((name): Col => ({ name, ref: parent.e, nulls: !child.total || undefined })), ...own.map((c) => ({ ...c, nulls: !child.total || undefined }))]
+    for (const c of t.cols) if (there.includes(c.name)) c.ref ??= parent.e
     t.cols.push(...cols)
-    put({ symbols: [r.name], title: `${r.name} becomes a column`, why: `Each ${child.e} has at most one ${parent.e}${a.e === b.e ? ' in this role' : ''}. So one more column in ${t.name} is enough.${child.total ? ' It is never empty, because every one takes part.' : ` It is NULL for a ${child.e} without a partner.`}`, now: { table: t.id, cols: cols.map((c) => c.name) } })
+    put({ symbols: [r.name], title: `${r.name} becomes ${names.length > 1 ? `${names.length} columns` : 'a column'}`, why: `Each ${child.e} has at most one ${parent.e}${a.e === b.e ? ' in this role' : ''}. So ${names.length > 1 ? 'its whole key fits into the row' : `one more column in ${t.name} is enough`}.${there.length ? ` ${words(there)} is there already, and it is the same one.` : ''}${child.total ? ' It is never empty, because every one takes part.' : ` It is NULL for a ${child.e} without a partner.`}`, now: { table: t.id, cols: [...there, ...cols.map((c) => c.name)] } })
   }
   return out
 }

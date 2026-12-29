@@ -4,27 +4,26 @@
   "title": "Cover columns, compare rows",
   "hint": "Choose what stays open. Can you still tell every row?",
   "data": {
-    "college": {
-      "table": "student",
+    "rail": {
+      "table": "passenger",
       "cols": [
-        "roll",
+        "pid",
         "name",
-        "dept_id",
-        "year"
+        "city"
       ],
       "rows": [
         "1",
         "2",
         "3",
         "5",
-        "7"
+        "6"
       ]
     },
     "from": [
       "name",
-      "name, year",
-      "roll",
-      "roll, name"
+      "name, city",
+      "pid",
+      "pid, name"
     ]
   }
 }

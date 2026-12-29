@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "control/decode",
+ "title": "Two bits, four sources of the bus",
+ "hint": "Tap the bits. Can PC and MDR be on together?",
+ "data": {
+  "names": [
+   "none",
+   "PCout",
+   "MDRout",
+   "Zout"
+  ],
+  "code": "01"
+ }
+}

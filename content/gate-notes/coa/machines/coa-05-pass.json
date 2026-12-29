@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "alu/pass",
+ "title": "From ear to ear, or called out",
+ "hint": "Make the queue longer.",
+ "data": {
+  "n": 6,
+  "each": 5
+ }
+}

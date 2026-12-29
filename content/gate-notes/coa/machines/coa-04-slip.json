@@ -1,0 +1,241 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "Six boxes on a library slip",
+ "hint": "What one field takes, the other one loses.",
+ "data": {
+  "steps": [
+   {
+    "title": "Every slip has six boxes",
+    "why": "The library prints slips with six boxes for digits. A slip must say on which shelf a book stands, and which book it is there.",
+    "panels": [
+     {
+      "id": "slip",
+      "kind": "bits",
+      "rows": [
+       {
+        "id": "s",
+        "cells": [
+         {
+          "v": "0",
+          "tone": "now"
+         },
+         {
+          "v": "7",
+          "tone": "now"
+         },
+         {
+          "v": "0",
+          "tone": "seen"
+         },
+         {
+          "v": "4",
+          "tone": "seen"
+         },
+         {
+          "v": "1",
+          "tone": "seen"
+         },
+         {
+          "v": "2",
+          "tone": "seen"
+         }
+        ]
+       }
+      ],
+      "ranges": [
+       {
+        "id": "a",
+        "row": "s",
+        "from": 0,
+        "to": 1,
+        "label": "shelf"
+       },
+       {
+        "id": "b",
+        "row": "s",
+        "from": 2,
+        "to": 5,
+        "label": "book on the shelf"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "70 shelves need two boxes",
+    "why": "One digit would only reach shelf 9. Two digits reach 99, more than enough. The 30 numbers left over are of no use to anybody else.",
+    "panels": [
+     {
+      "id": "slip",
+      "kind": "bits",
+      "rows": [
+       {
+        "id": "s",
+        "cells": [
+         {
+          "v": "6",
+          "tone": "now"
+         },
+         {
+          "v": "9",
+          "tone": "now"
+         },
+         {
+          "v": "0",
+          "tone": "seen"
+         },
+         {
+          "v": "4",
+          "tone": "seen"
+         },
+         {
+          "v": "1",
+          "tone": "seen"
+         },
+         {
+          "v": "2",
+          "tone": "seen"
+         }
+        ]
+       }
+      ],
+      "ranges": [
+       {
+        "id": "a",
+        "row": "s",
+        "from": 0,
+        "to": 1,
+        "label": "shelf"
+       },
+       {
+        "id": "b",
+        "row": "s",
+        "from": 2,
+        "to": 5,
+        "label": "book on the shelf"
+       }
+      ]
+     }
+    ],
+    "result": "2 boxes for the shelf"
+   },
+   {
+    "title": "What is left names the book",
+    "why": "Four boxes remain, so a shelf can hold books 0 to 9999. Nobody chose this number. It is simply what was left.",
+    "panels": [
+     {
+      "id": "slip",
+      "kind": "bits",
+      "rows": [
+       {
+        "id": "s",
+        "cells": [
+         {
+          "v": "6",
+          "tone": "seen"
+         },
+         {
+          "v": "9",
+          "tone": "seen"
+         },
+         {
+          "v": "9",
+          "tone": "now"
+         },
+         {
+          "v": "9",
+          "tone": "now"
+         },
+         {
+          "v": "9",
+          "tone": "now"
+         },
+         {
+          "v": "9",
+          "tone": "now"
+         }
+        ]
+       }
+      ],
+      "ranges": [
+       {
+        "id": "a",
+        "row": "s",
+        "from": 0,
+        "to": 1,
+        "label": "shelf"
+       },
+       {
+        "id": "b",
+        "row": "s",
+        "from": 2,
+        "to": 5,
+        "label": "book on the shelf"
+       }
+      ]
+     }
+    ],
+    "result": "6 − 2 = 4 boxes for the book"
+   },
+   {
+    "title": "Shelf 100 is built",
+    "why": "One shelf too many, and the shelf now needs three boxes. The slip has still only six, so the book loses one: 0 to 999.",
+    "panels": [
+     {
+      "id": "slip",
+      "kind": "bits",
+      "rows": [
+       {
+        "id": "s",
+        "cells": [
+         {
+          "v": "1",
+          "tone": "seen"
+         },
+         {
+          "v": "0",
+          "tone": "seen"
+         },
+         {
+          "v": "0",
+          "tone": "seen"
+         },
+         {
+          "v": "9",
+          "tone": "now"
+         },
+         {
+          "v": "9",
+          "tone": "now"
+         },
+         {
+          "v": "9",
+          "tone": "now"
+         }
+        ]
+       }
+      ],
+      "ranges": [
+       {
+        "id": "a",
+        "row": "s",
+        "from": 0,
+        "to": 2,
+        "label": "shelf"
+       },
+       {
+        "id": "b",
+        "row": "s",
+        "from": 3,
+        "to": 5,
+        "label": "book on the shelf"
+       }
+      ]
+     }
+    ],
+    "result": "One more shelf, ten times fewer books"
+   }
+  ]
+ }
+}

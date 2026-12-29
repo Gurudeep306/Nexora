@@ -1,0 +1,17 @@
+{
+  "kind": "database",
+  "view": "index/insert",
+  "title": "Rising keys",
+  "data": {
+    "fixed": true,
+    "rules": {
+      "type": "b+",
+      "order": 3,
+      "leaf": 2
+    },
+    "brief": true,
+    "tries": [
+      "1 2 3 4 5 6 7 8"
+    ]
+  }
+}

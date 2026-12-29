@@ -1,10 +1,10 @@
 {
   "kind": "database",
   "title": "From spoken sentences to BCNF",
-  "hint": "Eight acts on the college table. Jump to any of them.",
+  "hint": "Eight acts on the booking sheet. Jump to any of them.",
   "acts": [
     "dbms-08-act-words",
-    "dbms-08-act-list",
+    "dbms-08-list",
     "dbms-08-act-copies",
     "dbms-08-act-keys",
     "dbms-08-act-ladder",

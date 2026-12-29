@@ -1,0 +1,20 @@
+{
+ "kind": "computer",
+ "view": "cache/back",
+ "title": "How large is the cache?",
+ "data": {
+  "find": "size",
+  "bits": 30,
+  "size": 65536,
+  "ways": 8,
+  "tags": [
+   17,
+   16
+  ],
+  "waysOf": [
+   2,
+   4,
+   8
+  ]
+ }
+}

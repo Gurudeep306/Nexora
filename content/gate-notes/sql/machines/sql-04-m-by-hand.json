@@ -1,0 +1,151 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "Who travels on the Western Night? By hand",
+  "hint": "Read the lines backwards: from the name to the number, from the number to the passenger.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "keys": {
+      "booking": [
+        "pid",
+        "train_no"
+      ]
+    },
+    "asks": {
+      "passenger": "SELECT pid, name FROM passenger WHERE pid IN (1, 5, 7) ORDER BY pid",
+      "booking": "SELECT pid, train_no FROM booking WHERE pid IN (1, 5, 7) ORDER BY pid, train_no",
+      "train": "SELECT train_no, name FROM train WHERE train_no IN (29101, 29102, 29205, 29417) ORDER BY train_no",
+      "answer": "SELECT p.name, b.pnr, t.name AS train FROM booking b JOIN passenger p USING (pid) JOIN train t USING (train_no) WHERE t.name = 'Western Night' ORDER BY p.pid"
+    },
+    "steps": [
+      {
+        "title": "Two facts, far apart",
+        "text": "The question gives the name of a train and wants names of passengers. The two outer tables share no value that says who takes what.",
+        "show": [
+          {
+            "of": "passenger",
+            "lit": {
+              "name": "now"
+            }
+          },
+          {
+            "of": "booking",
+            "lit": {}
+          },
+          {
+            "of": "train",
+            "lit": {
+              "name": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "The table between them",
+        "text": "Look at the middle. Each row of booking holds the number of a passenger and the number of a train. No names, only values that point both ways.",
+        "show": [
+          "passenger",
+          {
+            "of": "booking",
+            "lit": {
+              "pid": "now",
+              "train_no": "now"
+            }
+          },
+          "train"
+        ]
+      },
+      {
+        "title": "From the name to its number",
+        "text": "Western Night has the number 29417. Two of these bookings carry it.",
+        "show": [
+          "passenger",
+          {
+            "of": "booking",
+            "lit": {
+              "1/29417": "now",
+              "5/29417": "now"
+            }
+          },
+          {
+            "of": "train",
+            "lit": {
+              "29417": "now"
+            }
+          }
+        ],
+        "links": [
+          [
+            "booking:1/29417",
+            "train:29417"
+          ],
+          [
+            "booking:5/29417",
+            "train:29417"
+          ]
+        ]
+      },
+      {
+        "title": "From the number to the passenger",
+        "text": "The same two rows carry the numbers 1 and 5. These are Asha Verma and Divya Rao.",
+        "show": [
+          {
+            "of": "passenger",
+            "lit": {
+              "1": "now",
+              "5": "now"
+            }
+          },
+          {
+            "of": "booking",
+            "lit": {
+              "1/29417": "seen",
+              "5/29417": "seen"
+            }
+          },
+          {
+            "of": "train",
+            "lit": {
+              "29417": "seen"
+            }
+          }
+        ],
+        "links": [
+          [
+            "passenger:1",
+            "booking:1/29417"
+          ],
+          [
+            "passenger:5",
+            "booking:5/29417"
+          ],
+          [
+            "booking:1/29417",
+            "train:29417",
+            "seen"
+          ],
+          [
+            "booking:5/29417",
+            "train:29417",
+            "seen"
+          ]
+        ]
+      },
+      {
+        "title": "One long row for each",
+        "text": "Three short rows, one from each table, stand beside each other. Now passenger and train are in one line.",
+        "result": "2 passengers",
+        "show": [
+          {
+            "of": "answer",
+            "lit": {
+              "Asha Verma": "seen",
+              "Divya Rao": "seen"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

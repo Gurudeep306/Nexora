@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "logic/paper",
+ "title": "Three 1s in one column",
+ "hint": "In which column do three 1s meet?",
+ "data": {
+  "base": 2,
+  "tries": [
+   "111 + 011"
+  ]
+ }
+}

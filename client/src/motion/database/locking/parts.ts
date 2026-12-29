@@ -18,7 +18,7 @@ export const lockTable = (xs: string[], m?: Moment, now?: string): TablePanel =>
 })
 /** Arrows from the one who waits to the one it waits for, or from the earlier to the later one of a conflict. */
 export const graph = (title: string, ts: string[], edges: { a: string; b: string }[], ring: string[] = []): GraphPanel => ({
-  id: 'g', kind: 'graph', title, beside: true, nodes: ts.map((t) => ({ id: t, tone: ring.includes(t) ? 'bad' : undefined })),
+  id: 'g', kind: 'net', title, beside: true, nodes: ts.map((t) => ({ id: t, tone: ring.includes(t) ? 'bad' : undefined })),
   edges: edges.map((e) => ({ a: e.a, b: e.b, tone: ring.length && ring[(ring.indexOf(e.a) + 1) % ring.length] === e.b && ring.includes(e.a) ? 'bad' : undefined })),
 })
 
@@ -46,12 +46,12 @@ export function values(ran: Step[], m: Money): { base: Values; copy: Record<stri
   }
   return { base, copy }
 }
-const valueTable = (xs: string[], ts: string[], ran: Step[], m: Money, now?: Step): TablePanel => {
+const valueTable = (xs: string[], ts: string[], ran: Step[], m: Money, now?: Step, names: Record<string, string> = {}): TablePanel => {
   const v = values(ran, m)
   const at = now?.act === 'w' ? 1 : now?.act === 'r' ? 2 + ts.indexOf(now.t) : -1
   return {
     id: 'v', kind: 'table', title: 'Values', beside: true, cols: ['Item', 'Database', ...ts.map((t) => `${t} knows`)],
-    rows: xs.map((x) => ({ id: x, cells: [x, String(v.base[x]), ...ts.map((t) => String(v.copy[t]?.[x] ?? '-'))], tones: [undefined, undefined, ...ts.map(() => undefined)].map((_, i) => (now?.item === x && i === at ? 'now' as const : undefined)) })),
+    rows: xs.map((x) => ({ id: x, cells: [names[x] ? `${x}: ${names[x]}` : x, String(v.base[x]), ...ts.map((t) => String(v.copy[t]?.[x] ?? '-'))], tones: [undefined, undefined, ...ts.map(() => undefined)].map((_, i) => (now?.item === x && i === at ? 'now' as const : undefined)) })),
   }
 }
 
@@ -118,6 +118,8 @@ export interface Shown {
   /** Which panels stand beside the schedule. */
   show: ('locks' | 'waits' | 'values' | 'order')[]
   money?: Money
+  /** What an item is, for the table of values. */
+  names?: Record<string, string>
   /** Locks and unlocks stand in the schedule too. */
   fine?: boolean
   /** No locks are used at all. */
@@ -132,7 +134,7 @@ export function play(title: string, s: Schedule, run: Run, o: Shown, last: (n: R
   const [ts, xs] = [transactions(s), items(s)]
   const at = (m?: Moment, now?: Step, side?: AnyPanel): AnyPanel[] => {
     const ran = m?.ran ?? []
-    const more: AnyPanel[] = o.show.map((k) => (k === 'locks' ? lockTable(xs, m, now?.item) : k === 'values' ? valueTable(xs, ts, data(ran), o.money!, now) : k === 'order' ? conflictsOf(ts, ran) : graph('Who waits for whom', ts, m?.waits ?? [], run.stuck && m === run.moments.at(-1) ? run.stuck : [])))
+    const more: AnyPanel[] = o.show.map((k) => (k === 'locks' ? lockTable(xs, m, now?.item) : k === 'values' ? valueTable(xs, ts, data(ran), o.money!, now, o.names) : k === 'order' ? conflictsOf(ts, ran) : graph('Who waits for whom', ts, m?.waits ?? [], run.stuck && m === run.moments.at(-1) ? run.stuck : [])))
     // The last step may put a picture of its own in the last place.
     if (side) more[more.length - 1] = side
     return [track(ts, o.fine ? ran : data(ran), (q) => (q.id === now?.id ? 'now' : undefined)), ...more]

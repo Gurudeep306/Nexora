@@ -4,26 +4,26 @@
   "title": "JOIN … ON, and a comma with WHERE",
   "hint": "Two ways to write the same join.",
   "data": {
-    "db": "college",
+    "db": "railway",
     "names": [
       "JOIN … ON",
       "Comma and WHERE"
     ],
     "asks": {
-      "a": "SELECT s.name, d.building\nFROM student s\nJOIN department d ON s.dept_id = d.dept_id",
-      "b": "SELECT s.name, d.building\nFROM student s, department d\nWHERE s.dept_id = d.dept_id"
+      "a": "SELECT t.train_no, s.city\nFROM train t\nJOIN station s ON s.code = t.to_code",
+      "b": "SELECT t.train_no, s.city\nFROM train t, station s\nWHERE s.code = t.to_code"
     },
     "lit": [
       [
-        "ON s.dept_id = d.dept_id"
+        "ON s.code = t.to_code"
       ],
       [
-        "WHERE s.dept_id = d.dept_id"
+        "WHERE s.code = t.to_code"
       ]
     ],
     "say": [
       "The condition stands beside the join it belongs to.",
-      "The comma makes all 32 pairs of 8 students and 4 departments. WHERE keeps those that fit.",
+      "The comma makes all 30 pairs of 6 trains and 5 stations. WHERE keeps those that fit.",
       "Row by row the same. The database plans both in the same way, so neither is faster."
     ]
   }

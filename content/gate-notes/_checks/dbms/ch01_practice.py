@@ -45,14 +45,4 @@ answer("nx-dbms-01-02-q03", choices(A=True, B=True, C=False, D=False))
 answer("nx-dbms-01-02-q04", letter("nx-dbms-01-02-q04", "accounts office"))
 answer("nx-dbms-01-02-q05", letter("nx-dbms-01-02-q05", "physical"))
 
-# ── inside-a-dbms ───────────────────────────────────────────────────────────
-answer("nx-dbms-01-03-q01", letter("nx-dbms-01-03-q01", "catalog"))
-answer("nx-dbms-01-03-q02", len({(r - 1) // 10 for r in (3, 8, 12, 5, 31, 19, 38)}))
-# "Done" is said when the log is safe; the block follows at some later time; memory is lost.
-states = [dict(block=b, log="new", buffer=None) for b in ("old", "new")]
-answer("nx-dbms-01-03-q03", choices(A=any(s["block"] == "old" for s in states), B=any(s["log"] == "old" for s in states), C=any((s["block"], s["log"]) == ("old", "new") for s in states), D=any(s["buffer"] for s in states)))
-CATALOG = {"drop column": True, "change rows": False, "make view": True, "list": False}
-answer("nx-dbms-01-03-q04", choices(**dict(zip("ABCD", CATALOG.values()))))
-answer("nx-dbms-01-03-q05", letter("nx-dbms-01-03-q05", "backups"))
-
 all_answered("nx-dbms-01-")

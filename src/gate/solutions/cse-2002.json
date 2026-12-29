@@ -754,7 +754,8 @@
           "reason": "A TLB is a specialised cache, hence memory."
         }
       ],
-      "verification": "Each of A, B, D can store and return bits; C cannot."
+      "verification": "Each of A, B, D can store and return bits; C cannot.",
+      "shortcut": "Could I write something into it and read it later? Into a cache, a register and a TLB: yes. An opcode is part of what is written in them: option (C).\n\n- **Works when:** places and contents are mixed in the options.\n- **Fails when:** all options are places. Then ask for power, speed or refreshing."
     },
     "cse-2002-a-14": {
       "approach": "Concept tested: converting a decimal fraction to binary, and knowing which fractions are exact. $0.25 = 1/4$ has a power-of-2 denominator, so it terminates; repeated doubling gives its bits.",
@@ -1146,7 +1147,8 @@
           "reason": "C is true."
         }
       ],
-      "verification": "Standard result (Codd 1972), stated in all database textbooks."
+      "verification": "Standard result (Codd 1972), stated in all database textbooks.",
+      "shortcut": "B says “relational calculus”, C says “safe relational calculus”. Only with “safe” is the power the same. C.\n\n- **Works when:** two options differ in this one word.\n- **Fails when:** the question asks about SQL. It says more than both."
     },
     "cse-2002-a-21": {
       "approach": "Concept tested: **the overflow condition** for 2's-complement addition. Overflow needs same-sign operands; equivalently the carry into the sign bit differs from the carry out of it.",
@@ -1360,7 +1362,8 @@
           "reason": "That is implied (implicit) addressing."
         }
       ],
-      "verification": "8085 `LDA 2050H` is the textbook direct (absolute) example: the 16-bit address is part of the instruction."
+      "verification": "8085 `LDA 2050H` is the textbook direct (absolute) example: the 16-bit address is part of the instruction.",
+      "shortcut": "“Inside the instruction stands the **address** of the operand”: direct, or absolute. That is **B**.\n\n- **Works when:** the option names one thing inside the instruction.\n- **Fails when:** a register is added. That would be displacement."
     },
     "cse-2002-a-25": {
       "approach": "Without self loops (and parallel edges), each unordered pair of distinct vertices gives at most one edge.",
@@ -1911,7 +1914,8 @@
           "reason": "All three are valid reasons."
         }
       ],
-      "verification": "Matches the three standard sources of pipeline inefficiency (imbalance, data hazards, structural hazards)."
+      "verification": "Matches the three standard sources of pipeline inefficiency (imbalance, data hazards, structural hazards).",
+      "shortcut": "Test each option as a hazard: uneven stages slow the clock, a dependence is a value, a shared part is a structure. All three are real, so “all of the above”, option (D).\n\n- **Works when:** every option names something that can make an instruction wait or the clock longer.\n- **Fails when:** an option names something harmless, such as two instructions that only read the same register."
     },
     "cse-2002-a-32": {
       "approach": "Horizontal microcode dedicates one bit per control signal, so it needs no decoding but makes microinstructions wide.",
@@ -1966,7 +1970,8 @@
           "reason": "All three are properties of horizontal microprogramming."
         }
       ],
-      "verification": "Contrast: vertical microcode encodes signals in fields (needs decoders, shorter words)."
+      "verification": "Contrast: vertical microcode encodes signals in fields (needs decoders, shorter words).",
+      "shortcut": "Horizontal means one bit for each signal. From this follow both: a long word, and nothing to decode. So all three hold.\n\n- **Works when:** the pure form is meant.\n- **Fails when:** fields and single bits are mixed in one word."
     },
     "cse-2002-a-33": {
       "approach": "C stores arrays in row-major order: address = base + (i × columns + j) × element size.",
@@ -2846,7 +2851,8 @@
       "pitfalls": [
         "Using p keys instead of p − 1 (gives 512/12 = 42)."
       ],
-      "verification": "43 uses 508 B, 44 needs 520 B > 512."
+      "verification": "43 uses 508 B, 44 needs 520 B > 512.",
+      "shortcut": "Add one key, then divide: $(512 + 8)/(4 + 8) = 43.3$, so 43, C.\n\n- **Works when:** the degree is the number of pointers.\n- **Fails when:** you divide 512 by 12. That gives 42, option B."
     },
     "cse-2002-a-49": {
       "approach": "Every BCNF decomposition is also in 3NF, so only the stricter BCNF test can tell the two apart.",
@@ -3732,6 +3738,7 @@
         "value": "None — the 8 KB array fits exactly in the 8 KB cache (blocks 0–511 map to distinct lines); $A[1..3]$ share $A[0]$’s block, so they do not conflict",
         "matchesKey": true
       },
+      "shortcut": "The array has $2048 \\times 4 = 8$ KB, exactly the size of the cache. So each block has a line of its own, and nothing conflicts with A[0]. A[1] to A[3] are in its block: friends, not rivals.\n\n- **Works when:** the array is not larger than one way and lies in one piece.\n- **Fails when:** the array is larger. Then the element one cache size further on is a rival.",
       "pitfalls": [
         "Calling $A[1..3]$ conflicts — same block means same tag, so they hit together.",
         "Mixing pages (virtual memory) with cache lines."
@@ -3763,6 +3770,7 @@
         "value": "512 misses (one compulsory miss per 16-byte block; no conflict misses)",
         "matchesKey": true
       },
+      "shortcut": "Blocks, not elements: $8192/16 = 512$ blocks, one miss each. Forwards or backwards makes no difference: **512**.\n\n- **Works when:** one pass over new data, neighbour by neighbour.\n- **Fails when:** the loop jumps by a block or more. Then every access misses.",
       "pitfalls": [
         "Answering 2048 — that ignores that a 16-byte line brings in 4 elements at once."
       ],
@@ -4174,7 +4182,8 @@
         "`COUNT(*) > 5` counts offers, not students — a student with two offers would be counted twice.",
         "Putting the count condition in WHERE is illegal; aggregates go in HAVING."
       ],
-      "verification": "Degree with 6 students holding 9 offers passes (6 > 5); degree with 3 students holding 8 offers is rejected, which COUNT(*) would wrongly accept."
+      "verification": "Degree with 6 students holding 9 offers passes (6 > 5); degree with 3 students holding 8 offers is rejected, which COUNT(*) would wrongly accept.",
+      "shortcut": "“Each degree” is `GROUP BY sdegree`. “More than five students” tests a whole group, so it is a `HAVING`. An offer is not a student: write `COUNT(DISTINCT srollno)`.\n\n- **Works when:** the test needs a count, a sum or an average of the group.\n- **Fails when:** the test speaks about one row, such as an offer above some salary. That is a `WHERE`."
     },
     "cse-2002-b-64-a": {
       "approach": "Binary decomposition test: lossless iff $R_1\\cap R_2$ is a superkey of $R_1$ or of $R_2$.",
@@ -4308,7 +4317,8 @@
       "pitfalls": [
         "Treating a match against a B+-tree routing key in an internal node as a successful search — the data is only at the leaf."
       ],
-      "verification": "B-tree of height 3 with key k at root: 1 node read; key in a leaf: 3 reads. Missing key: always 3. B+-tree: always 3."
+      "verification": "B-tree of height 3 with key k at root: 1 node read; key in a leaf: 3 reads. Missing key: always 3. B+-tree: always 3.",
+      "shortcut": "Ask where the record pointers are. B-tree: on all levels, so a hit varies. All other searches end in a leaf, and all leaves are on one level. X1 is Variable, X2, X3 and X4 are Constant.\n\n- **Works when:** time means nodes that are read.\n- **Fails when:** you take a signpost in a B⁺ tree for a hit. The search still goes down to the leaf."
     },
     "cse-2002-b-65-b-i": {
       "approach": "$V$ is the composition $R\\circ R$: for each tuple $(a,b)$, pair it with every tuple whose $A$ equals $b$ and output $(a, \\text{that tuple's } B)$.",
@@ -4386,6 +4396,7 @@
           "body": "| A | B |\n|---|---|\n| 1 | 3 |\n| 1 | 4 |\n| 2 | 5 |"
         }
       ],
+      "shortcut": "Look only at values that stand in **both** columns: 2 and 4. For each multiply arrows in by arrows out: 2 has $1 \\times 2$, 4 has $1 \\times 1$. So V has 3 rows.\n\n- **Works when:** R is joined to itself on `R1.B = R2.A`.\n- **Fails when:** the query says `DISTINCT` and two middle values give the same pair. Then the products count it twice.",
       "answer": {
         "value": "$V=\\{(1,3),\\ (1,4),\\ (2,5)\\}$",
         "matchesKey": true
@@ -4453,6 +4464,7 @@
           "body": "None of these was already in $V=\\{(1,3),(1,4),(2,5)\\}$, so the additions are $(1,11)$, $(2,6)$, $(11,7)$, $(11,8)$."
         }
       ],
+      "shortcut": "Give each new pair both roles. (2, 11) as the first step meets (11, 6), as the second step it follows (1, 2). (11, 6) as the first step meets (6, 7) and (6, 8). That makes 4.\n\n- **Works when:** rows are only added.\n- **Fails when:** a pair of two new rows is counted in both roles: (2, 6) comes once, not twice.",
       "answer": {
         "value": "$(1,11),\\ (2,6),\\ (11,7),\\ (11,8)$",
         "matchesKey": true

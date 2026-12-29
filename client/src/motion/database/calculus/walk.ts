@@ -13,7 +13,7 @@ export const bind = (v: string, rel: Rel, r: Tuple): Env => new Map(rel.cols.map
 /** Why one part is true or false here, in words. */
 function because(f: Formula, env: Env, w: World): string {
   const yes = test(f, env, w)
-  if (f.op === '¬' && (f.a.op === '∃' || f.a.op === '∀')) return `${because(f.a, env, w)}${yes ? '' : ' There should be none.'}`
+  if (f.op === '¬' && (f.a.op === '∃' || f.a.op === '∀')) return `${because(f.a, env, w)}${yes ? '' : f.a.op === '∃' ? ' There should be none.' : ' There should be one.'}`
   if (f.op === '∃' || f.op === '∀') {
     const [p] = proof(f, env, w)
     const rel = f.over ?? p?.rel

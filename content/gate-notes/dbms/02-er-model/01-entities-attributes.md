@@ -13,51 +13,52 @@ needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every statement with a number, every example and every trick is worked out by _checks/dbms/ch02_lessons.py, ch02_tricks.py and ch02_practice.py."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch02_tricks.py."
-  - "The symbols and the kinds of attributes checked against Silberschatz, Korth and Sudarshan, Database System Concepts, and Elmasri and Navathe, Fundamentals of Database Systems (the entity-relationship model, Chen notation)."
-updated: "2026-12-26"
+  - "The symbols and the kinds of attributes after P. Chen, The Entity-Relationship Model: Toward a Unified View of Data, 1976 (https://www.comp.nus.edu.sg/~lingtw/papers/tods76.chen.pdf)."
+  - "And after Silberschatz, Korth and Sudarshan, Database System Concepts, the authors’ slides of chapter 6 (https://cse.iitkgp.ac.in/~ksrao/pdf/dbms-22/ch6.pdf)."
+updated: "2026-12-29"
 ---
 
-The library calls you: “We want a database.” You ask what for, and you get two pages of text. There are members, books, authors, days, shelves, phone numbers.
+The booking office of a railway calls you: “We want a database.” You ask what for, and you get two pages of text.
 
-You know that a database holds
+There are passengers, trains, stations, days, seats, phone numbers. You know that a database holds
 tables. But which of these words becomes a table, and which one is only a column?
 
 :::why{#why}
 - **The problem:** People describe their world in sentences. A database needs a fixed design before the first row is stored.
 - **The obvious way:** Start at once, and make a table for whatever you hear first.
-- **Where it hurts:** Later you find that a member has two phones, or that a shelf has facts of its own. Then tables full of data have to be rebuilt.
-- **The idea:** First **draw** the world with three symbols. A drawing is cheap to change, and the library can read it too.
+- **Where it hurts:** Later you find that a passenger has two phones, or that a station has facts of its own. Then tables full of data have to be rebuilt.
+- **The idea:** First **draw** the world with three symbols. A drawing is cheap to change, and the office can read it too.
 :::
 
 :::terms{#terms}
-- **Entity:** One thing that can be told apart from all others: the student with roll number 1.
-- **Entity set (entity type):** All entities of one kind: Student. In a drawing it is a **rectangle**.
-- **Attribute:** A property that every entity of the set has: name, year. It is an **oval**.
-- **Relationship:** A connection between entities: Asha **takes** Databases. Its kind is a **diamond**.
+- **Entity:** One thing that can be told apart from all others: the passenger with number 1.
+- **Entity set (entity type):** All entities of one kind: Passenger. In a drawing it is a **rectangle**.
+- **Attribute:** A property that every entity of the set has: name, city. It is an **oval**.
+- **Relationship:** A connection between entities: Asha **books** train 29101. Its kind is a **diamond**.
 - **Key:** An attribute, or several together, that no two entities share. It is **underlined**.
 - **ER model:** The entity-relationship model: this way of drawing, published by Peter Chen in 1976.
 :::
 
-## From four students to one box
+## From eight passengers to one box
 
-You cannot draw every student. So you draw what they have in common.
+You cannot draw every passenger. So you draw what they have in common.
 
 :::machine{#fig-first spec="dbms-02-first" depth="quick"}
 :::
 
-- The box is **not** Asha. It is the pattern that Asha, Ravi and all later students fit into.
-- The oval holds the **name** of a property, such as `year`. The value 2 is not drawn.
-- The key must tell apart **all** students there may ever be. Today’s four names differ, but names may repeat tomorrow.
+- The box is **not** Asha. It is the pattern that Asha, Ravi and all later passengers fit into.
+- The oval holds the **name** of a property, such as `city`. The value Delhi is not drawn.
+- The key must tell apart **all** passengers there may ever be. The name fails today already: there are two called Ravi Kumar.
 
 ## Why not draw tables at once?
 
-Try it with the library, and see why three symbols are needed.
+Try it with the booking office, and see why three symbols are needed.
 
-1. **Every noun becomes a table.** Member, book, title, day. *Fails:* a title is only a word on a book. A table of titles has nothing else to say.
-2. **Every noun becomes a column of one table.** *Fails:* a member with three books stands there three times, with name and phone.
+1. **Every noun becomes a table.** Passenger, train, city, day. *Fails:* a city is only a word about a passenger. A table of cities has nothing else to say.
+2. **Every noun becomes a column of one table.** *Fails:* Asha has three bookings, so she stands there three times, with name and phone.
 3. **Things become boxes, their properties become ovals, and the connections between things become diamonds.** Nothing is written twice, and nothing is lost.
 
-The rule behind it: ask what a fact is **about**. A title is about a book. A loan is about a book **and** a member.
+The rule behind it: ask what a fact is **about**. A name is about a passenger. A booking is about a passenger **and** a train.
 
 :::intuition{#picture title="Keep this picture" depth="quick"}
 Think of a sentence. The nouns that you want to know more about are boxes. The words that describe them are ovals. The verbs between them are diamonds.
@@ -71,9 +72,9 @@ Think of a sentence. The nouns that you want to know more about are boxes. The w
 
 ## Which kind of attribute is it?
 
-**Picture it:** you take a student card and want to draw it. The roll number is easy.
+**Picture it:** you take the form that a passenger filled in, and want to draw it. The number `pid` is easy.
 
-But the name has two parts, there are two phone numbers, and the card says “age 19”, which will be wrong next year. Four fields, and
+But the name has two parts, there are two phone numbers, and the form says “age 19”, which will be wrong next year. Four fields, and
 each of them behaves in its own way.
 
 :::machine{#fig-card spec="dbms-02-card" depth="quick"}
@@ -228,6 +229,11 @@ In each wrong diagram one word has got the wrong symbol, or a line goes to the w
 one at a time, and give every word its symbol yourself.
 
 :::machine{#fig-words spec="dbms-02-words" depth="quick"}
+:::
+
+Now write a diagram yourself. It is drawn, and then read back to you: is every sentence true?
+
+:::machine{#fig-own spec="dbms-02-own" depth="quick"}
 :::
 
 :::note{#rule-words title="Rule: what becomes of a word" depth="quick"}

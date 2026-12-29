@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "formats/packed",
+ "title": "36 bits in whole words",
+ "data": {
+  "bits": 36,
+  "count": 200,
+  "unit": 32
+ }
+}

@@ -17,8 +17,7 @@ sources:
 updated: "2026-12-26"
 ---
 
-The college office asks: “Who is in the second year? Only the names, please.” The student table has 8 rows and 5 columns, and the
-answer is 3 names. How do you tell a machine what to leave out?
+A train from Delhi is cancelled. The booking office asks: “Which passengers live in Delhi? Only the names, please.” The passenger table has 8 rows and 4 columns, and the answer is 3 names. How do you tell a machine what to leave out?
 
 :::why{#why}
 - **The problem:** One table holds everything. Every question wants a small part of it: some rows, some columns, sometimes from two tables together.
@@ -31,18 +30,18 @@ answer is 3 names. How do you tell a machine what to leave out?
 - **Relation:** A table: named columns and a **set** of rows. No row stands twice, and the rows have no order.
 - **Selection $\sigma$ (sigma):** Keeps the rows that pass a test.
 - **Projection $\pi$ (pi):** Keeps the named columns.
-- **Expression:** Operators written inside each other, such as $\pi_{name}(\sigma_{year = 2}(student))$.
+- **Expression:** Operators written inside each other, such as $\pi_{name}(\sigma_{city = Delhi}(passenger))$.
 - **Degree and cardinality:** The number of columns, and the number of rows.
 :::
 
 ## Ask every row the same question
 
-You go down the list with a finger. At each row you ask: second year? If yes, you copy the row. That is all that $\sigma$ does.
+You go down the list with a finger. At each row you ask: Delhi? If yes, you copy the row. That is all that $\sigma$ does.
 
 :::machine{#fig-sel-walk spec="dbms-04-sel-walk" depth="quick"}
 :::
 
-- The test is written under the sign: $\sigma_{year = 2}(student)$. It may join several tests with $\wedge$ (and), $\vee$ (or) and $\neg$ (not).
+- The test is written under the sign: $\sigma_{city = Delhi}(passenger)$. It may join several tests with $\wedge$ (and), $\vee$ (or) and $\neg$ (not).
 - It sees **one row at a time**. “Higher than the average” is no test for $\sigma$, because it needs the other rows as well.
 - Nothing happens to the columns. The degree stays, the number of rows stays or shrinks.
 
@@ -98,23 +97,23 @@ $|r|$ is the number of rows. $\sigma$ may leave nothing. $\pi$ leaves at least o
 :::
 
 ::::example{#ex-chain level="medium" title="Which rows, which columns?" depth="quick"}
-$r(A, B, C)$ holds $(1, 5, x)$, $(2, 5, y)$, $(3, 7, x)$, $(4, 5, x)$ and $(5, 9, y)$. What is $\pi_{B}(\sigma_{C = x}(r))$?
+$fare(train\_no, class, amount)$ has 7 rows. The five under 1200 rupees are $(29101, CC, 540)$, $(29102, CC, 540)$, $(29205, 3A, 1180)$, $(29206, 3A, 1180)$ and $(29311, SL, 310)$. What is $\pi_{class}(\sigma_{amount < 1200}(fare))$?
 
 
-:::step{why="Inside first: which rows have $C = x$?"}
-$(1, 5, x)$, $(3, 7, x)$, $(4, 5, x)$
+:::step{why="Inside first: which rows pass the test?"}
+the five rows above
 :::
 
-:::step{why="Cover $A$ and $C$."}
-$5$, $7$, $5$
+:::step{why="Cover the train and the amount."}
+CC, CC, 3A, 3A, SL
 :::
 
-:::step{why="A set holds 5 only once."}
-$\{5, 7\}$
+:::step{why="A set holds each class only once."}
+$\{CC, 3A, SL\}$
 :::
 
 :::answer
-**2 rows.** Three rows passed $\sigma$, and $\pi$ made two of them equal.
+**3 rows.** Five rows passed $\sigma$, and $\pi$ made some of them equal.
 :::
 ::::
 
@@ -131,7 +130,7 @@ Read $\sigma$ as “those with …” and $\pi$ as “only their …”. The inn
 
 - **Works when:** each operator uses columns that are still there.
 - **Fails when:** two parts are subtracted. Then the sentence turns round: “those who are **not** …”.
-- **Example:** $\pi_{name}(\sigma_{year = 2}(student))$: students, those in year 2, only their names.
+- **Example:** $\pi_{name}(\sigma_{city = Delhi}(passenger))$: passengers, those from Delhi, only their names.
 :::
 
 :::trick{#trick-key-in-pi title="A key in π: no copies to look for" depth="quick"}
@@ -139,24 +138,24 @@ If the kept columns contain a key, count the rows and stop. Otherwise count the 
 
 
 - **Works when:** the key belongs to the table on which $\pi$ works.
-- **Fails when:** the key was closed earlier. In $\pi_{year}(\pi_{roll, year}(student))$ the outer $\pi$ has no `roll`, so rows melt.
-- **Example:** $\pi_{roll, year}(student)$ has 8 rows, $\pi_{year}(student)$ has 3.
+- **Fails when:** the key was closed earlier. In $\pi_{city}(\pi_{pid, city}(passenger))$ the outer $\pi$ has no `pid`, so rows melt.
+- **Example:** $\pi_{pid, city}(passenger)$ has 8 rows, $\pi_{city}(passenger)$ has 4.
 :::
 
-::::example{#ex-copies view="row" level="easy" title="How many salaries?" adds="π counts different values, not rows" depth="quick"}
-Five teachers earn 90000, 70000, 80000, 60000 and 70000. How many rows has $\pi_{salary}(teacher)$?
+::::example{#ex-copies view="row" level="easy" title="How many prices?" adds="π counts different values, not rows" depth="quick"}
+The seven fares are 540, 540, 1180, 1180, 310, 2150 and 1490 rupees. How many rows has $\pi_{amount}(fare)$?
 
 
 :::step{why="Cover the other column."}
-five numbers
+seven numbers
 :::
 
-:::step{why="70000 stands twice."}
-One of them goes.
+:::step{why="540 and 1180 stand twice."}
+Two of them go.
 :::
 
 :::answer
-**4 rows.**
+**5 rows.**
 :::
 
 :::machine{#fig-sel-x-copies spec="dbms-04-sel-x-copies" depth="quick"}
@@ -164,19 +163,19 @@ One of them goes.
 ::::
 
 ::::example{#ex-null view="row" level="medium" title="A row without a value" adds="NULL passes neither a test nor its opposite" depth="quick"}
-Eight students: three in CS, two in EE, two in ME, and Zoya has no department yet (NULL). How many rows has $\sigma_{dept\_id \ne 'CS'}(student)$?
+Eight passengers, each with another phone number, and Imran has given none (NULL). How many rows has $\sigma_{phone \ne x}(passenger)$, where $x$ is the number of Asha?
 
 
 :::step{why="NULL compared with anything is neither true nor false."}
-Zoya does not pass.
+Imran does not pass.
 :::
 
-:::step{why="EE and ME pass."}
-$2 + 2$
+:::step{why="Asha fails, everybody else passes."}
+$8 - 2$
 :::
 
 :::answer
-**4**, not 5. Together with the 3 rows of $\sigma_{dept\_id = 'CS'}$ that is 7 of 8. Exam questions usually say that there are no NULLs.
+**6**, not 7. Together with the one row of $\sigma_{phone = x}$ that is 7 of 8. Exam questions usually say that there are no NULLs.
 :::
 
 :::machine{#fig-sel-x-null spec="dbms-04-sel-x-null" depth="quick"}
@@ -236,8 +235,8 @@ The question of 1996 uses $\bowtie$. For now read it as “write the rows that b
 
 ## Swapping and merging σ and π
 
-**Picture it:** you may cover the columns first and then cut out the rows. But if you have covered the year, how will you find
-the second-year students? The question can only be asked while its column is still there.
+**Picture it:** you may cover the columns first and then cut out the rows. But if you have covered the city, how will you find
+the passengers from Delhi? The question can only be asked while its column is still there.
 
 - Two $\sigma$ in a row: a row must pass both, in any order. One $\sigma$ with $\wedge$ does the same.
 - Two $\pi$ in a row: the outer one decides. The inner one only had to keep what the outer one wants.
@@ -296,11 +295,11 @@ Strike every inner $\pi$, and write all tests into one $\sigma$ with $\wedge$ be
 :::
 
 ::::example{#ex-or view="row" level="easy" title="One σ with “or”" adds="∨ inside a test is a ∪ outside" depth="quick"}
-Write $\sigma_{year = 1 \vee cgpa > 9}(student)$ with two selections.
+Write $\sigma_{city = Delhi \vee pid < 3}(passenger)$ with two selections.
 
 
 :::step{why="Which rows pass?"}
-Those of year 1, and those with a cgpa over 9.
+Those from Delhi, and those with a number under 3.
 :::
 
 :::step{why="Somebody who passes both must stand there once."}
@@ -308,7 +307,7 @@ $\cup$ takes care of it.
 :::
 
 :::answer
-$\sigma_{year = 1}(student) \cup \sigma_{cgpa > 9}(student)$
+$\sigma_{city = Delhi}(passenger) \cup \sigma_{pid < 3}(passenger)$
 :::
 
 :::machine{#fig-sel-x-or spec="dbms-04-sel-x-or" depth="quick"}

@@ -146,9 +146,78 @@ def look(blocks, key):
     return read, False
 
 
+def organised(keys, per, org):
+    """The records dealt into blocks one at a time."""
+    if org == "hash":
+        out = [[] for _ in range(lay(len(keys), 1, per))]
+        for k in keys:
+            out[k % len(out)].append(k)
+        return out
+    out = [[]]
+    for k in sorted(keys) if org == "sorted" else keys:
+        if len(out[-1]) == per:
+            out.append([])
+        out[-1].append(k)
+    return out
+
+
+def visits(blocks, org, op, a, b):
+    """The blocks that are read and the blocks that are written, as two sorted lists of different numbers from 0."""
+    every, end = list(range(len(blocks))), len(blocks) - 1
+    if op == "scan" or (org != "sorted" and op == "range"):
+        return [every, []]
+    if org == "hash":
+        return [[a % len(blocks)], [a % len(blocks)] if op == "insert" else []]
+    if org == "heap":
+        if op == "insert":
+            return [[end], [end]]
+        read = []
+        for i in every:
+            read.append(i)
+            if a in blocks[i]:
+                break
+        return [read, []]
+    read = {i - 1 for i in look(blocks, a)[0]}
+    if op == "find":
+        return [sorted(read), []]
+    if op == "range":
+        i = 0
+        while i <= end and max(blocks[i]) < a:
+            i += 1
+        while i <= end:
+            read.add(i)
+            if max(blocks[i]) >= b:
+                break
+            i += 1
+        return [sorted(read), []]
+    # Every block from the place of the new key to the end hands one record on.
+    new = sorted([k for x in blocks for k in x] + [a])
+    place = min(new.index(a) // len(blocks[0]), end)
+    moved = list(range(place, end + 1))
+    return [sorted(read | set(moved)), moved]
+
+
+def int_bytes(digits, signed):
+    big = int("9" * digits)
+    for b in (1, 2, 4, 8):
+        try:
+            big.to_bytes(b, "big", signed=signed)
+            return b
+        except OverflowError:
+            pass
+    return None
+
+
 if __name__ == "__main__" and "--json" in sys.argv:
     out = []
     for c in json.load(sys.stdin):
+        if "org" in c:
+            blocks = organised(c["keys"], c["per"], c["org"])
+            out.append([blocks, visits(blocks, c["org"], c["op"], c["a"], c["b"])])
+            continue
+        if "digits" in c:
+            out.append(int_bytes(c["digits"], c["signed"]))
+            continue
         if "pages" in c:
             out.append([faults(c["pages"], c["frames"], p) for p in ("LRU", "FIFO", "MRU")] + [clock(c["pages"], c["frames"])])
         else:

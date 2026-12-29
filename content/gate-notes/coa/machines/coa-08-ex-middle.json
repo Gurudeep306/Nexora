@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "memory/select",
+ "title": "Select bits in the middle",
+ "hint": "Choose another block.",
+ "data": {
+  "pattern": "xxx01xx",
+  "live": [
+   3,
+   2
+  ]
+ }
+}

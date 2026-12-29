@@ -2,79 +2,79 @@
   "kind": "database",
   "view": "relations/change",
   "title": "A table that points at itself",
-  "hint": "May somebody be their own head? May the head be missing?",
+  "hint": "May a train be its own return? May the return be missing?",
   "data": {
     "tables": [
       {
-        "name": "teacher",
+        "name": "train",
         "cols": [
-          "teacher_id",
-          "name",
-          "head_id"
+          "train_no",
+          "departs",
+          "return_no"
         ],
-        "key": "teacher_id",
+        "key": "train_no",
         "rows": [
           [
-            "T1",
-            "Meera",
+            29101,
+            "06:10",
+            29102
+          ],
+          [
+            29102,
+            "17:45",
+            29101
+          ],
+          [
+            29311,
+            "13:05",
             null
-          ],
-          [
-            "T2",
-            "Arun",
-            "T1"
-          ],
-          [
-            "T5",
-            "Kabir",
-            "T1"
           ]
         ]
       }
     ],
     "refs": [
       {
-        "from": "teacher",
-        "col": "head_id",
-        "to": "teacher"
+        "from": "train",
+        "col": "return_no",
+        "to": "train"
       }
     ],
     "ops": [
       {
-        "name": "A new teacher under T2",
+        "name": "29312, the return of 29311",
         "kind": "insert",
-        "table": "teacher",
+        "table": "train",
         "row": [
-          "T6",
-          "Leela",
-          "T2"
+          29312,
+          "21:40",
+          29311
         ]
       },
       {
-        "name": "A teacher who is their own head",
+        "name": "A ring train: its own return",
         "kind": "insert",
-        "table": "teacher",
+        "table": "train",
         "row": [
-          "T6",
-          "Leela",
-          "T6"
+          29500,
+          "06:00",
+          29500
         ]
       },
       {
-        "name": "A head who is not there",
+        "name": "A return that is not there",
         "kind": "insert",
-        "table": "teacher",
+        "table": "train",
         "row": [
-          "T6",
-          "Leela",
-          "T9"
+          29500,
+          "06:00",
+          29999
         ]
       },
       {
-        "name": "Delete T1",
+        "name": "Delete 29101",
         "kind": "delete",
-        "table": "teacher",
-        "key": "T1"
+        "table": "train",
+        "key": 29101
       }
     ]
   }

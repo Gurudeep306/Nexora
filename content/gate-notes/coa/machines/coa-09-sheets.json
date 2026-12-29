@@ -1,0 +1,18 @@
+{
+ "kind": "computer",
+ "view": "cache/array",
+ "title": "Stamps on sheets",
+ "hint": "Walk the other way and count how often you change the sheet.",
+ "wide": true,
+ "data": {
+  "rows": 4,
+  "cols": 4,
+  "per": 4,
+  "lines": 1,
+  "turn": true,
+  "names": {
+   "element": "stamp",
+   "block": "sheet"
+  }
+ }
+}

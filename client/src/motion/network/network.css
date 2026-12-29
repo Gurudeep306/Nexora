@@ -143,6 +143,9 @@
 .nt-state-head[data-tone='seen'] { fill: var(--fig-line); }
 .nt-state-way[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.5px; }
 .nt-state-head[data-tone='now'] { fill: var(--fig-accent); }
+.nt-state-box[data-tone='bad'] { fill: color-mix(in oklab, var(--err) 14%, var(--fig-paper)); stroke: var(--err); stroke-width: 2px; }
+.nt-state-way[data-tone='bad'] { stroke: var(--err); stroke-width: 2.5px; }
+.nt-state-head[data-tone='bad'] { fill: var(--err); }
 .nt-state-mark { fill: var(--fig-line); stroke: var(--fig-paper); stroke-width: 1.5px; }
 .nt-state-mark[data-tone='now'] { fill: var(--fig-accent); }
 .nt text.nt-state-mark-t { font-size: 11px; font-weight: 700; fill: var(--fig-on-ink); }
@@ -182,6 +185,11 @@
 .nt-handle { cursor: ew-resize; touch-action: none; outline: none; }
 .nt-grab { fill: transparent; }
 .nt-handle:focus-visible .nt-grab { fill: none; stroke: var(--link); stroke-width: 2px; }
+
+/* a place in the drawing that is a button */
+.nt-tap { fill: transparent; stroke: none; cursor: pointer; outline: none; touch-action: manipulation; }
+.nt-tap:hover { stroke: var(--fig-quiet); stroke-width: 1.5px; }
+.nt-tap:focus-visible { stroke: var(--link); stroke-width: 2.5px; }
 
 /* space across, time down (panels/time.ts) */
 .nt-life { fill: none; stroke: var(--fig-line); stroke-width: 1px; }

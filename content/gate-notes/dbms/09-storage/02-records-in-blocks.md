@@ -17,7 +17,7 @@ updated: "2026-12-26"
 ---
 
 
-The college has 20,000 students, and each row takes 200 bytes. How many boxes of 4096 bytes does the disk need for them? If your answer is a division, you are nearly
+There are 40,00,000 bookings, and each row takes 200 bytes. How many boxes of 4096 bytes does the disk need for them? If your answer is a division, you are nearly
 right. The two places where you must **round** are what exam questions are about.
 
 :::why{#why}
@@ -38,7 +38,7 @@ right. The two places where you must **round** are what exam questions are about
 
 ## One row becomes bytes
 
-A row of the student table has five columns. Put it into bytes in two ways, and watch where each column begins.
+A row of the passenger table has four columns. Put it into bytes in two ways, and watch where each column begins.
 
 :::machine{#fig-record spec="dbms-09-record" depth="quick"}
 :::
@@ -57,9 +57,9 @@ Now pack the rows. Improve the plan until nothing hurts any more.
 3. **Remember rows by their byte position.** *Fails:* delete one row, push the others together, and all addresses are wrong.
 4. **Remember rows by a slot number.** The slot says where the row is now. The row may move, the slot stays.
 
-Here is the college table. Its rows have 200 bytes, a block has 4096.
+Here is the booking table. Its rows have 200 bytes, a block has 4096.
 
-:::machine{#fig-college-block spec="dbms-09-college-block" depth="quick"}
+:::machine{#fig-booking-block spec="dbms-09-booking-block" depth="quick"}
 :::
 
 :::intuition{#picture title="Keep this picture" depth="quick"}
@@ -67,7 +67,7 @@ Eggs in boxes. A box has places for ten eggs, and you never put half an egg into
 :::
 
 :::world{#world}
-- **PostgreSQL:** `SELECT ctid, * FROM student` shows the record id of each row: the number of its page and its place in the page.
+- **PostgreSQL:** `SELECT ctid, * FROM booking` shows the record id of each row: the number of its page and its place in the page.
 - **Very long values:** A long text does not stay in its row. PostgreSQL moves it to a side table once the row gets longer than about 2 KB.
 - **Narrow tables are fast:** A table with half the row length needs half the blocks, and a full scan takes about half the time.
 :::

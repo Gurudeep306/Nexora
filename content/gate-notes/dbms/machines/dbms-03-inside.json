@@ -6,52 +6,52 @@
   "wide": true,
   "data": {
     "a": {
-      "name": "student",
+      "name": "booking",
       "cols": [
-        "roll",
-        "dept_id"
+        "pnr",
+        "pid"
       ],
-      "col": "dept_id",
+      "col": "pid",
       "rows": [
         [
-          1,
-          "CS"
+          4101,
+          1
         ],
         [
-          2,
-          "CS"
+          4102,
+          1
         ],
         [
-          3,
-          "EE"
+          4104,
+          2
         ]
       ]
     },
     "b": {
-      "name": "department",
+      "name": "passenger",
       "cols": [
-        "dept_id",
+        "pid",
         "name"
       ],
-      "col": "dept_id",
+      "col": "pid",
       "rows": [
         [
-          "CS",
-          "Computer"
+          1,
+          "Asha Verma"
         ],
         [
-          "EE",
-          "Electrical"
+          2,
+          "Ravi Kumar"
         ],
         [
-          "ME",
-          "Mechanical"
+          8,
+          "Zoya Sheikh"
         ]
       ]
     },
     "more": [
-      4,
-      "ME"
+      4114,
+      8
     ]
   }
 }

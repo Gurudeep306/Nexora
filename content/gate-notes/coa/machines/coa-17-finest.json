@@ -1,0 +1,27 @@
+{
+  "kind": "computer",
+  "view": "chipmaking/finest",
+  "title": "From 193 to 13.5 nanometres",
+  "wide": true,
+  "hint": "Step through the three lights.",
+  "data": {
+    "k": 0.3,
+    "lights": [
+      {
+        "name": "Deep ultraviolet, with water",
+        "nm": 193,
+        "na": 1.35
+      },
+      {
+        "name": "EUV",
+        "nm": 13.5,
+        "na": 0.33
+      },
+      {
+        "name": "EUV, wider opening",
+        "nm": 13.5,
+        "na": 0.55
+      }
+    ]
+  }
+}

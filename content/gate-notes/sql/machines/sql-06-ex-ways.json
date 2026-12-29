@@ -1,0 +1,24 @@
+{
+  "kind": "sql",
+  "view": "nested/sets",
+  "title": "Every connection, there and back",
+  "hint": "(from, to) on one side, (to, from) on the other.",
+  "data": {
+    "db": "railway",
+    "asks": {
+      "a": "SELECT from_code AS a, to_code AS b FROM train ORDER BY 1, 2",
+      "b": "SELECT to_code AS a, from_code AS b FROM train ORDER BY 1, 2",
+      "UNION": "(SELECT from_code AS a, to_code AS b FROM train) UNION (SELECT to_code AS a, from_code AS b FROM train) ORDER BY 1, 2",
+      "UNION ALL": "(SELECT from_code AS a, to_code AS b FROM train) UNION ALL (SELECT to_code AS a, from_code AS b FROM train) ORDER BY 1, 2",
+      "INTERSECT": "(SELECT from_code AS a, to_code AS b FROM train) INTERSECT (SELECT to_code AS a, from_code AS b FROM train) ORDER BY 1, 2"
+    },
+    "names": [
+      "there",
+      "back"
+    ],
+    "op": "UNION",
+    "end": {
+      "UNION": "6 + 6 rows, and four stand on both sides: 8 stay. The two sides have the same types, so changed places give no error."
+    }
+  }
+}

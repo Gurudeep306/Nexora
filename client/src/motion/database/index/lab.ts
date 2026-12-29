@@ -1,5 +1,5 @@
 /* The tree lab of chapter 10: the reader's own keys and order, inserts, deletes and searches on a B-tree or a B+ tree, with every node read and written counted. */
-import { view, type Views } from '../../compiler/view.ts'
+import { view, type Goal, type Input, type Views } from '../../compiler/view.ts'
 import { db, type AnyPanel } from '../picture.ts'
 import { empty, height, insert, isLeaf, minOf, parentOf, remove, search, type Event, type Kind, type Tree } from '../rules/btree.ts'
 import { more } from '../storage/say.ts'
@@ -62,11 +62,24 @@ export function replay(ops: Op[], k: Kind): Done[] {
   for (const op of ops) out.push(run(out.at(-1)?.after ?? empty(), op, k))
   return out
 }
+/** The small tasks of the lab, ticked when the reader's own keys reach them. A figure names the ones it wants. */
+const TASKS: Record<string, { ask: string; why: string; met: (done: Done[], k: Kind) => boolean; ops: (type: Kind['type']) => string }> = {
+  room: { ask: 'End with an insert that writes only one block.', why: 'The leaf had room. Most inserts are as cheap as this one.', met: (d) => d.at(-1)!.op.what === 'insert' && d.length > 3 && d.at(-1)!.cost.written === 1, ops: () => '10 20 30 40 50' },
+  many: { ask: 'End with an insert that writes at least 5 blocks.', why: 'Two nodes split: two halves each, and one node above that takes the last key.', met: (d) => d.at(-1)!.op.what === 'insert' && d.at(-1)!.cost.written >= 5, ops: (t) => (t === 'b' ? '1 2 3 4 5 6 7 8 9 10 11 12 13' : '5 10 15 20 25 30 35 40 45 50') },
+  borrow: { ask: 'Delete a key so that a neighbour lends one.', why: 'The neighbour had one key to spare. The key between the two is corrected, and the work ends there.', met: (d) => d.at(-1)!.op.what === 'delete' && d.at(-1)!.events.some((e) => e.what === 'borrow'), ops: (t) => (t === 'b' ? '10 20 30 40 50 60 -10 -20' : '10 20 30 40 50 -10') },
+  lower: { ask: 'Make the tree one level lower.', why: 'The root lost its last key in a merge. There is no other way for a tree to get lower.', met: (d) => d.at(-1)!.op.what === 'delete' && height(d.at(-1)!.after) < height(d.at(-1)!.before), ops: (t) => (t === 'b' ? '10 20 30 40 -40 -10' : '10 20 30 40 -10') },
+  ghost: { ask: 'Delete a key whose signpost stays in the tree.', why: 'The record is gone, but the signpost still leads every search the right way. So nobody pays for changing it.', met: (d, k) => k.type === 'b+' && d.at(-1)!.op.what === 'delete' && Object.values(d.at(-1)!.after.nodes).some((n) => !isLeaf(n) && n.keys.some((x) => x.v === d.at(-1)!.op.key)), ops: () => '10 20 30 40 50 -30' },
+}
 const NAME = { insert: 'Insert', delete: 'Delete', find: 'Find' }
 
 export const views: Views = {
   /** One step for each operation, and the last one in every detail. */
-  lab: view<{ type: Kind['type']; order: number; tries: string[]; fixed?: boolean }>({
+  lab: view<{ type: Kind['type']; order: number; tries: string[]; fixed?: boolean; tasks?: string[] }>({
+    goals: (d) => (d.tasks ?? []).map((id): Goal => {
+      const t = TASKS[id]
+      const met = (input: Input) => { const k: Kind = { type: (input.type ?? d.type) as Kind['type'], order: Number(input.order ?? d.order) }; try { return t.met(replay(parse(String(input.ops ?? d.tries[0])), k), k) } catch { return false } }
+      return { ask: t.ask, why: t.why, met, solution: { ops: t.ops(d.type) } }
+    }),
     controls: (d) => (d.fixed ? [] : [
       { kind: 'text', key: 'ops', label: '30, -30 or ?30', tries: d.tries, max: 80 },
       { kind: 'choice', key: 'type', label: 'Tree', options: [['b', 'B-tree'], ['b+', 'B+ tree']], value: d.type },

@@ -7,9 +7,9 @@
   "data": {
     "pairs": [
       {
-        "name": "college",
-        "f": "roll -> name, dept; dept -> building; roll -> building",
-        "g": "roll -> name; roll -> dept; dept -> building"
+        "name": "ticket",
+        "f": "pnr -> train_no, class; train_no, class -> amount; pnr -> amount",
+        "g": "pnr -> train_no; pnr -> class; train_no, class -> amount"
       }
     ]
   }

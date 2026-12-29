@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "arbiter/block",
+ "title": "16 words",
+ "wide": true,
+ "data": {
+  "words": 16,
+  "wait": 3,
+  "bytes": 4,
+  "mhz": 100
+ }
+}

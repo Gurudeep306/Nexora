@@ -1,6 +1,6 @@
 {
   "kind": "database",
-  "title": "One transfer, one day of interest",
+  "title": "One cancelled ticket, two changes of fare",
   "hint": "Play it once from the start. Then open single acts and change them in their lessons.",
   "acts": [
     "dbms-12-act-half",

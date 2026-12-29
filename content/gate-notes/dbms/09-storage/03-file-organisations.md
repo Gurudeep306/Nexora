@@ -21,9 +21,9 @@ Three friends keep the same phone numbers. One writes each new number under the 
 letter. Who finds a number first, and who writes a new one first? There is no winner for both, and that is the topic of this lesson.
 
 :::why{#why}
-- **The problem:** The student table fills 1000 blocks. We must decide in which order the 20,000 rows stand in them.
+- **The problem:** The booking table fills 2,00,000 blocks. We must decide in which order the 40,00,000 rows stand in them.
 - **The obvious way:** Put each new row at the end, where there is room.
-- **Where it hurts:** To find one roll number, half of the blocks are read on average. That is 500 accesses, more than six seconds on a hard disk.
+- **Where it hurts:** To find one PNR, half of the blocks are read on average. That is 1,00,000 accesses. One by one, a hard disk needs more than 20 minutes.
 - **The idea:** Let the **place** of a row depend on its key: in sorted order, or in a block that is worked out from the key. Then the key tells you where to look.
 :::
 
@@ -78,7 +78,7 @@ So first ask what is done with the file, then choose. Try all twelve cases:
 :::machine{#fig-files spec="dbms-09-files" depth="quick"}
 :::
 
-The same in numbers, for the 1000 blocks of the college:
+The same in numbers, for the 2,00,000 blocks of the booking table:
 
 :::machine{#fig-costs spec="dbms-09-costs" depth="quick"}
 :::
@@ -130,7 +130,7 @@ If the question says between, less than, largest, or sorted output, strike hashi
 
 - **Works when:** the hash function scatters the keys, as good ones do.
 - **Fails when:** the range holds a few whole numbers only. Then each of them can be hashed by itself.
-- **Example:** `roll = 7`: one block. `cgpa > 8`: all blocks.
+- **Example:** `pnr = 4107`: one block. `day > '2027-01-15'`: all blocks.
 :::
 
 ::::example{#ex-heap-range view="row" level="easy" title="A range in a heap" adds="a heap gives no reason to stop early" depth="quick"}
@@ -238,19 +238,19 @@ $b$ is the number of **blocks**. Twice as many blocks cost one access more. This
 :::
 
 ::::example{#ex-binary level="medium" title="From records to accesses" depth="quick"}
-A sorted file has 20,000 records, 20 in a block. How many accesses does a binary search take in the worst case?
+The booking table is sorted by PNR: 40,00,000 records, 20 in a block. How many accesses does a binary search take in the worst case?
 
 
 :::step{why="Blocks first."}
-$20{,}000/20 = 1000$
+$40{,}00{,}000/20 = 2{,}00{,}000$
 :::
 
-:::step{why="How often can 1000 be halved?"}
-$2^9 = 512$ is too small, $2^{10} = 1024$ is enough
+:::step{why="How often can 2,00,000 be halved?"}
+$2^{17} = 1{,}31{,}072$ is too small, $2^{18} = 2{,}62{,}144$ is enough
 :::
 
 :::answer
-**10 accesses**, against 500 on average in a heap.
+**18 accesses**, against 1,00,000 on average in a heap.
 :::
 ::::
 
@@ -342,7 +342,7 @@ Only the first **10 or 11** looks touch a new block. That is why exams count blo
 ::::
 
 ::::example{#ex-range-sorted view="row" level="gate" title="A range in a sorted file" adds="the rows of the range are read block by block" depth="quick"}
-1000 blocks, 20 records in each, sorted by roll. 300 students lie in the range. The first one stands at the beginning of a block. How many accesses, with a binary search first?
+1000 blocks, 20 records in each, sorted by PNR. 300 bookings lie in the range. The first one stands at the beginning of a block. How many accesses, with a binary search first?
 
 
 :::step{why="Find the first block of the range."}
@@ -373,4 +373,4 @@ $10 + 14 = $ **24 accesses**.
 - Halve the **blocks**. Turn records into blocks first.
 :::
 
-Next: how a small extra file finds a row without searching the table.
+Next: a small second file, the index. It finds one booking among 2,00,000 blocks with only 4 accesses.

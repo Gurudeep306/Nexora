@@ -1,0 +1,82 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "Number each pile, keep number 1",
+ "hint": "The newest row of a pile gets number 1. Here that is the one with the corrected phone.",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE reg (id integer PRIMARY KEY, email text, exam text, phone text, at timestamp); INSERT INTO reg VALUES (1, 'asha@mail', 'DB', '111', '2026-03-01 09:00'), (2, 'asha@mail', 'DB', '111', '2026-03-01 09:01'), (3, 'divya@mail', 'DB', '222', '2026-03-01 10:00'), (4, 'divya@mail', 'OS', '222', '2026-03-01 10:02'), (5, 'asha@mail', 'DB', '119', '2026-03-01 11:30'), (6, 'ravi@mail', 'OS', '333', '2026-03-02 08:00');",
+  "asks": {
+   "p": "SELECT id, email, exam, phone FROM reg ORDER BY email, exam, at DESC",
+   "n": "SELECT id, email, exam, phone, row_number() OVER (PARTITION BY email, exam ORDER BY at DESC, id DESC) AS n FROM reg ORDER BY email, exam, at DESC",
+   "l": "SELECT id, email, exam, phone, n FROM (SELECT *, row_number() OVER (PARTITION BY email, exam ORDER BY at DESC, id DESC) AS n FROM reg) t WHERE n = 1 ORDER BY email, exam"
+  },
+  "steps": [
+   {
+    "title": "Pile up what means the same",
+    "text": "PARTITION BY the key: email and exam. In each pile the newest row lies on top.",
+    "show": [
+     {
+      "of": "p",
+      "as": "r",
+      "name": "reg",
+      "lit": {
+       "email": "seen",
+       "exam": "seen"
+      }
+     }
+    ],
+    "result": "4 piles"
+   },
+   {
+    "title": "Number each pile",
+    "text": "ROW_NUMBER starts again at 1 in every pile. A pile with one row has only the number 1.",
+    "show": [
+     {
+      "of": "n",
+      "as": "r",
+      "name": "reg",
+      "lit": {
+       "n": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Look before you delete",
+    "text": "A SELECT with n > 1 shows what would go: two rows of Asha. That is the number we expected.",
+    "show": [
+     {
+      "of": "n",
+      "as": "r",
+      "name": "reg",
+      "lit": {
+       "2": "bad",
+       "1": "bad"
+      },
+      "marks": {
+       "1": "no",
+       "2": "no"
+      }
+     }
+    ],
+    "result": "2 rows to remove"
+   },
+   {
+    "title": "Delete them by their id",
+    "text": "The primary key names exactly these rows. Every person is still there, once for each exam.",
+    "show": [
+     {
+      "of": "l",
+      "as": "r",
+      "name": "reg",
+      "lit": {
+       "5": "done"
+      }
+     }
+    ],
+    "result": "4 rows left"
+   }
+  ]
+ }
+}

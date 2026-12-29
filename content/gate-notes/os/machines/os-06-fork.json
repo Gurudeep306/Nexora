@@ -1,0 +1,8 @@
+{
+ "kind": "system",
+ "view": "memory/fork",
+ "title": "fork copies nothing, until somebody writes",
+ "wide": true,
+ "hint": "Tap a page in one of the two tables: its owner writes to it.",
+ "data": { "pages": 3 }
+}

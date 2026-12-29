@@ -1,0 +1,35 @@
+{
+ "kind": "computer",
+ "view": "hazards/table",
+ "title": "A table that slides over itself",
+ "wide": true,
+ "hint": "Change the gap between the two starts until no ✕ is left.",
+ "data": {
+  "gap": 2,
+  "tables": [
+   {
+    "name": "Three stages",
+    "lines": [
+     "S1: 1 4",
+     "S2: 2",
+     "S3: 3 5"
+    ]
+   },
+   {
+    "name": "One stage twice",
+    "lines": [
+     "S1: 1 3",
+     "S2: 2"
+    ]
+   },
+   {
+    "name": "Nothing twice",
+    "lines": [
+     "S1: 1",
+     "S2: 2",
+     "S3: 3"
+    ]
+   }
+  ]
+ }
+}

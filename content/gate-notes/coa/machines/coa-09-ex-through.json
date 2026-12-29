@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "cache/mix",
+ "title": "Every write waits for memory",
+ "data": {
+  "reads": 80,
+  "hit": 95,
+  "times": {
+   "rh": 1,
+   "rm": 21,
+   "wh": 20,
+   "wm": 20
+  }
+ }
+}

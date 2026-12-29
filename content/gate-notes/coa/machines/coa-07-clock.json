@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "pipeline/clock",
+ "title": "The slowest stage sets the clock",
+ "wide": true,
+ "hint": "Type your own delays, or change the latch.",
+ "data": {
+  "tries": [
+   "5 6 11 8",
+   "10 10 10 10",
+   "3 9 4 6 5"
+  ],
+  "latch": 1
+ }
+}

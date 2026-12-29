@@ -1,15 +1,20 @@
 /* Chapters 4 and 5: the tables of a figure file, and a relation as a table of the `relations` panel. */
-import { COLLEGE, type TableName } from '../college.ts'
+import { COLLEGE, type Table } from '../college.ts'
 import type { Column, PlanPanel, Relation, Row, Tone, Value } from '../picture.ts'
+import { RAILWAY } from '../railway.ts'
 import { colName, isUnary, kids, label, parse, run, type Database, type Expr, type Rel, type Run, type Tuple } from '../rules/algebra.ts'
 
 /**
- * One table of a figure: a table of the college ("student"), a part of it, the answer of a query on the college, or rows of its own.
+ * One table of a figure: a table of the train bookings or of the college ("booking", "student"), a part of it, the answer of a query on
+ * them, or rows of its own.
  * Columns are names between spaces. An underlined column has a star: "roll* name".
  */
 export type Given = string | { ask: string } | { of: string; cols?: string; keep?: string[] } | { cols: string; rows: Value[][] }
 export interface Tables { [name: string]: Given }
 type Marks = Record<string, (Column['mark'] | undefined)[]>
+
+/** The names of the two databases are different, so a table is found by its name alone. */
+const SHARED: Record<string, Table | undefined> = { ...COLLEGE, ...RAILWAY }
 
 /** A database to ask, and the underlines of its columns. The id of a row is its key, or its place. */
 export function load(tables: Tables): { db: Database; marks: Marks } {
@@ -23,18 +28,18 @@ export function load(tables: Tables): { db: Database; marks: Marks } {
       continue
     }
     if (typeof g === 'object' && 'ask' in g) {
-      const { out } = run(parse(g.ask), load(Object.fromEntries(Object.keys(COLLEGE).map((t) => [t, t]))).db)
+      const { out } = run(parse(g.ask), load(Object.fromEntries(Object.keys(SHARED).map((t) => [t, t]))).db)
       marks[name] = []
       db[name] = { cols: out.cols.map((c) => ({ name: c.name })), rows: out.rows.map((r) => ({ id: r.id, cells: r.cells, from: [] })) }
       continue
     }
     const { of, cols, keep } = typeof g === 'string' ? { of: g, cols: undefined, keep: undefined } : g
-    const t: { cols: Column[]; rows: Value[][] } | undefined = COLLEGE[of as TableName]
-    if (!t) throw new Error(`the college has no table ${of}`)
+    const t = SHARED[of]
+    if (!t) throw new Error(`neither the train bookings nor the college have a table ${of}`)
     const at = cols ? cols.split(' ').map((c) => t.cols.findIndex((x) => x.name === c)) : t.cols.map((_, i) => i)
     if (at.includes(-1)) throw new Error(`${of} has not all of ${cols}`)
-    const keys = t.cols.flatMap((c, i) => (c.mark === 'key' ? [i] : []))
-    const rows = t.rows.map((r): Tuple => ({ id: keys.map((k) => r[k]).join('-'), cells: at.map((i) => r[i]), from: [] })).filter((r) => !keep || keep.includes(r.id))
+    const keys = t.cols.flatMap((c, i) => (c.mark === 'key' || c.mark === 'both' ? [i] : []))
+    const rows = t.rows.map((r): Tuple => ({ id: keys.map((k) => r[k]).join('-').replace(/ /g, ''), cells: at.map((i) => r[i]), from: [] })).filter((r) => !keep || keep.includes(r.id))
     marks[name] = at.map((i) => t.cols[i].mark)
     db[name] = { cols: at.map((i) => ({ name: t.cols[i].name })), rows }
   }

@@ -40,16 +40,6 @@
     "example": "ex-decide"
   },
   {
-    "id": "intention",
-    "name": "Signs on the way down",
-    "tex": "S, IS \\Rightarrow \\text{at least } IS \\text{ above} \\qquad X, IX, SIX \\Rightarrow \\text{at least } IX \\text{ above}",
-    "when": "locks are taken from the root down and released from the leaf up",
-    "wrong": "IX beside S on one node: one of them wants to change what the other reads",
-    "lesson": "granularity",
-    "derive": "fig-signs",
-    "example": "ex-walk"
-  },
-  {
     "id": "late-steps",
     "name": "Timestamp ordering: too late",
     "tex": "\\text{read: } TS < W(X) \\qquad \\text{write: } TS < R(X) \\text{ or } TS < W(X)",
@@ -68,45 +58,5 @@
     "lesson": "timestamp-ordering",
     "derive": "fig-thomas",
     "example": "ex-left-out"
-  },
-  {
-    "id": "snapshot-read",
-    "name": "What a snapshot shows",
-    "tex": "\\text{the last version with } commit < start(T)",
-    "when": "snapshot isolation, and T has not written the item itself",
-    "wrong": "taking the newest version at the time of the read: that is read committed",
-    "lesson": "mvcc",
-    "derive": "fig-versions",
-    "example": "ex-by-hand"
-  },
-  {
-    "id": "write-skew",
-    "name": "Write skew",
-    "tex": "R_1 \\cap W_2 \\ne \\varnothing,\\; R_2 \\cap W_1 \\ne \\varnothing,\\; W_1 \\cap W_2 = \\varnothing",
-    "when": "two transactions that overlap under snapshot isolation",
-    "wrong": "one crossed read is enough: it has to be both",
-    "lesson": "mvcc",
-    "derive": "fig-skew",
-    "example": "ex-why-circle"
-  },
-  {
-    "id": "validation",
-    "name": "Validation",
-    "tex": "U \\text{ ended before } T \\text{ began, or } W(U) \\cap R(T) = \\varnothing",
-    "when": "U passed before T and has finished writing when T is checked",
-    "wrong": "comparing the two write sets, or comparing with one that failed",
-    "lesson": "mvcc",
-    "derive": "fig-check",
-    "example": "ex-sets"
-  },
-  {
-    "id": "next-key",
-    "name": "What next-key locks close",
-    "tex": "(\\text{last key below the range},\\ \\text{first key above the range})",
-    "when": "the range is read through an index",
-    "wrong": "locking the rows that were found and nothing between them",
-    "lesson": "isolation-levels",
-    "derive": "fig-gap",
-    "example": "ex-which-gaps"
   }
 ]

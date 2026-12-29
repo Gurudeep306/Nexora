@@ -1,0 +1,24 @@
+{
+ "kind": "computer",
+ "view": "memory/falls",
+ "title": "Both asked at once",
+ "hint": "Ask them one after another instead.",
+ "data": {
+  "levels": [
+   {
+    "name": "Cache",
+    "time": 20,
+    "hit": 0.8
+   },
+   {
+    "name": "Memory",
+    "time": 120,
+    "hit": 1
+   }
+  ],
+  "n": 100,
+  "unit": "ns",
+  "both": true,
+  "turn": false
+ }
+}

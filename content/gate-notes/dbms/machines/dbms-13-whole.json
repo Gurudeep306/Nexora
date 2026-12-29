@@ -1,6 +1,6 @@
 {
   "kind": "database",
-  "title": "Many at once, from the lost payment to the phantom",
+  "title": "Many at once, from the lost seat to the late write",
   "hint": "Each act is a figure of this chapter. Open the one you want to see again.",
   "acts": [
     "dbms-13-lost",
@@ -9,11 +9,7 @@
     "dbms-13-circle",
     "dbms-13-cures",
     "dbms-13-ladder",
-    "dbms-13-signs",
-    "dbms-13-thomas",
-    "dbms-13-check",
-    "dbms-13-versions",
-    "dbms-13-skew",
-    "dbms-13-gap"
+    "dbms-13-stamps",
+    "dbms-13-thomas"
   ]
 }

@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "disk/spin",
+ "title": "Seek, wait, read",
+ "hint": "Turn the disk faster.",
+ "wide": true,
+ "data": {
+  "rpm": 6000,
+  "seek": 8,
+  "sectors": 200,
+  "bytes": 512
+ }
+}

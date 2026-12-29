@@ -2,55 +2,48 @@
   "kind": "database",
   "view": "dependencies/instance",
   "title": "Four rows cannot promise",
-  "hint": "Do the first rows prove that a name has one department?",
-  "wide": true,
+  "hint": "Do the first rows prove that a name has one city?",
   "data": {
     "table": {
-      "name": "student",
+      "name": "passenger",
       "cols": [
-        "roll",
+        "pid",
         "name",
-        "dept_id",
-        "year"
+        "city"
       ],
       "key": [
-        "roll"
+        "pid"
       ],
       "rows": [
         [
           1,
-          "Asha",
-          "CS",
-          2
+          "Asha Verma",
+          "Delhi"
         ],
         [
           2,
-          "Ravi",
-          "CS",
-          2
+          "Ravi Kumar",
+          "Jaipur"
         ],
         [
           3,
-          "Nisha",
-          "EE",
-          3
+          "Meera Nair",
+          "Mumbai"
         ],
         [
           5,
-          "Divya",
-          "CS",
-          3
+          "Divya Rao",
+          "Delhi"
         ]
       ]
     },
     "fds": [
-      "name -> dept_id"
+      "name -> city"
     ],
     "next": [
-      7,
-      "Ravi",
-      "ME",
-      3
+      6,
+      "Ravi Kumar",
+      "Delhi"
     ]
   }
 }

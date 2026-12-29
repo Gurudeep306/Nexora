@@ -1,0 +1,21 @@
+{
+ "kind": "computer",
+ "view": "modes/branch",
+ "title": "A distance counted in instructions",
+ "data": {
+  "names": [
+   "I0",
+   "I1",
+   "I2",
+   "I3",
+   "I4",
+   "I5",
+   "I6"
+  ],
+  "branch": 4,
+  "target": 1,
+  "size": 2,
+  "unit": "instructions",
+  "start": 600
+ }
+}

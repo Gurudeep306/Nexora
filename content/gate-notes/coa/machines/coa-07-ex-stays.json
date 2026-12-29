@@ -1,0 +1,18 @@
+{
+ "kind": "computer",
+ "view": "hazards/slot",
+ "title": "May I1 move?",
+ "data": {
+  "move": 1,
+  "programs": [
+   {
+    "name": "Three lines",
+    "lines": [
+     "ADD R1, R2, R3",
+     "OR R7, R5, R6",
+     "BEQ R1, R0, 9"
+    ]
+   }
+  ]
+ }
+}

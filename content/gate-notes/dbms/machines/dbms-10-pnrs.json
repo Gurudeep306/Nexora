@@ -1,0 +1,57 @@
+{
+  "kind": "database",
+  "view": "index/entries",
+  "title": "An index on the PNR",
+  "hint": "Compare the arrows with those of the figure before.",
+  "data": {
+    "fixed": true,
+    "rows": [
+      [
+        4101,
+        29101,
+        1
+      ],
+      [
+        4102,
+        29205,
+        1
+      ],
+      [
+        4103,
+        29417,
+        1
+      ],
+      [
+        4104,
+        29101,
+        2
+      ],
+      [
+        4105,
+        29205,
+        3
+      ],
+      [
+        4106,
+        29206,
+        3
+      ],
+      [
+        4107,
+        29311,
+        4
+      ],
+      [
+        4108,
+        29101,
+        5
+      ]
+    ],
+    "id": 0,
+    "by": 0,
+    "field": "PNR",
+    "per": 2,
+    "want": 4105,
+    "sorted": true
+  }
+}

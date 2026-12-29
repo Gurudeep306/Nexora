@@ -7,9 +7,9 @@
   "data": {
     "tables": [
       {
-        "name": "college",
-        "schema": "roll, course_id, title, marks",
-        "fds": "roll, course_id -> marks; course_id -> title"
+        "name": "seat",
+        "schema": "train_no, seat_no, tname, class",
+        "fds": "train_no, seat_no -> class; train_no -> tname"
       }
     ]
   }

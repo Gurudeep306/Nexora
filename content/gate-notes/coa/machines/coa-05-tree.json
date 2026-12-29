@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "fpu/tree",
+ "title": "Six rows melt into two",
+ "hint": "Choose your own numbers. The number of levels never changes.",
+ "wide": true,
+ "data": {
+  "m": 45,
+  "q": 59,
+  "n": 6
+ }
+}

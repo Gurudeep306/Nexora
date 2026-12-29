@@ -26,9 +26,9 @@
       "r6": []
     },
     "names": {
-      "db": "college",
-      "st": "student",
-      "co": "course",
+      "db": "railway",
+      "st": "booking",
+      "co": "train",
       "p1": "page 1",
       "p2": "page 2",
       "r1": "row 1",

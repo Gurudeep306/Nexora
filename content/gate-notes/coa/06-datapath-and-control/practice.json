@@ -1,0 +1,1071 @@
+[
+ {
+  "id": "nx-coa-06-01-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "The word at the address in R2 shall go to R1. Memory is reached through MAR and MDR. Which list does it?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`MDR ← R2`; then `MAR ← M[MDR]`; then `R1 ← MAR`"
+   },
+   {
+    "l": "B",
+    "t": "`MAR ← R2`; then `R1 ← MDR`; then `MDR ← M[MAR]`"
+   },
+   {
+    "l": "C",
+    "t": "`MAR ← R2`; then `MDR ← M[MAR]`; then `R1 ← MDR`"
+   },
+   {
+    "l": "D",
+    "t": "`MAR ← M[R2]`; then `MDR ← MAR`; then `R1 ← MDR`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The address goes to MAR first: `MAR ← R2`.",
+   "Then memory fills MDR: `MDR ← M[MAR]`.",
+   "Then the word goes to its target: `R1 ← MDR`."
+  ],
+  "concept": "Address to MAR, word to MDR, MDR to the target.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "R2 holds the address, not the word. It belongs in MAR."
+   },
+   {
+    "answer": "B",
+    "why": "MDR is copied before memory has filled it."
+   }
+  ],
+  "blocks": [
+   "fig-write",
+   "trick-door"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-01-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "All sources of a line are read at the start of the cycle. Each register has ways of its own, and memory works only with MAR and MDR. Which pairs give the same result on **one** line as on two lines in the given order?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`MDR ← M[MAR]` and `PC ← PC + 1`"
+   },
+   {
+    "l": "B",
+    "t": "`MAR ← PC` and `MDR ← M[MAR]`"
+   },
+   {
+    "l": "C",
+    "t": "`MAR ← SP` and `MDR ← R1`"
+   },
+   {
+    "l": "D",
+    "t": "`A ← B` and `B ← A`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: PC + 1 does not use anything the first move makes.",
+   "B: the second move needs the new MAR. On one line it would see the old one.",
+   "C: two sources, two targets, nothing shared.",
+   "D: on two lines B gets back its own value. On one line A and B are swapped."
+  ],
+  "concept": "Two moves may share a line when neither needs what the other makes.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "On one line memory would still use the old address."
+   },
+   {
+    "answer": "D",
+    "why": "On one line both sources are read first, so the values change places."
+   }
+  ],
+  "blocks": [
+   "ex-swap",
+   "trap-line"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "PC = 300, SP = 80, M[80] = 25, M[25] = 60, M[300] = 7. The list runs: `MAR ← SP`; `MDR ← M[MAR]`; `MAR ← MDR`; `MDR ← M[MAR]`; `R1 ← MDR + SP`. What stands in R1 at the end?",
+  "answer": 140,
+  "solution": [
+   "MAR = 80, so MDR = 25.",
+   "MAR = 25, so MDR = 60.",
+   "$R1 = 60 + 80 = 140$."
+  ],
+  "concept": "Follow MAR and MDR line by line.",
+  "common_wrong": [
+   {
+    "answer": 105,
+    "why": "That takes the first word, 25. But MDR is filled a second time."
+   },
+   {
+    "answer": 87,
+    "why": "That uses M[300]. PC does not appear in the list."
+   }
+  ],
+  "blocks": [
+   "fig-write",
+   "ex-indirect"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-01-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "What does this list do? `Y ← PC`; `PC ← Y + IR[offset]` if Z = 1.",
+  "options": [
+   {
+    "l": "A",
+    "t": "Subroutine call"
+   },
+   {
+    "l": "B",
+    "t": "Conditional branch"
+   },
+   {
+    "l": "C",
+    "t": "Return from an interrupt"
+   },
+   {
+    "l": "D",
+    "t": "Load with an offset"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "PC gets a new value, a sum of the old one and an offset.",
+   "Nothing is saved, so nobody will come back.",
+   "It happens only when the zero flag is set."
+  ],
+  "concept": "Follow PC: a sum with an offset is a branch.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "For a call the old PC would have to be kept somewhere for the way back. Y is overwritten soon."
+   },
+   {
+    "answer": "D",
+    "why": "An address in memory would go to MAR. Here the sum goes to PC."
+   }
+  ],
+  "blocks": [
+   "fig-which",
+   "trick-pc"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "SP = 200 and PC = 1000 (already moved on). A call runs: `SP ← SP − 1`; `MAR ← SP; MDR ← PC`; `M[MAR] ← MDR; PC ← 4000`. The subroutine calls another one in the same way, after PC has reached 4010. What is the sum of the two words that are then on top of the stack?",
+  "answer": 5010,
+  "solution": [
+   "First call: M[199] = 1000.",
+   "Second call: M[198] = 4010.",
+   "$1000 + 4010 = 5010$."
+  ],
+  "concept": "Each call saves the address of its own next instruction.",
+  "common_wrong": [
+   {
+    "answer": 5000,
+    "why": "The second call does not save the start of the subroutine, but the place where it goes on: 4010."
+   },
+   {
+    "answer": 397,
+    "why": "These are the addresses 199 and 198, not the words in them."
+   }
+  ],
+  "blocks": [
+   "ex-push",
+   "ex-return"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-02-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "All registers and the bus have 32 bits. The ALU takes its numbers from registers S and T and can drive the bus. MAR and MDR are connected to the bus. Memory needs one cycle to write, after MAR and MDR are filled. How many cycles does the execution of $M[R3] ← R1 - R2$ take at least?",
+  "answer": 5,
+  "solution": [
+   "Values on the bus: R1, R2, the difference (to MDR), R3 (to MAR): 4 cycles.",
+   "Then memory writes: 1 cycle, and nothing is left for the bus.",
+   "$4 + 1 = 5$."
+  ],
+  "concept": "Different values on the bus, plus cycles in which it waits.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "The write itself still comes after the last value."
+   },
+   {
+    "answer": 6,
+    "why": "The difference can go from the ALU straight to MDR. No register in between is needed."
+   }
+  ],
+  "blocks": [
+   "fig-cycles",
+   "trick-values"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-02-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The bus has 8 wires. SP and MAR have 16 bits, MDR and r have 8. Reading memory takes 2 cycles, and SP counts by itself without the bus. How many cycles does `pop r` take: $r ← M[SP]$, $SP ← SP + 1$?",
+  "answer": 5,
+  "solution": [
+   "SP to MAR in two halves: 2 cycles.",
+   "Memory reads: 2 cycles. SP can count meanwhile.",
+   "MDR to r: 1 cycle. $2 + 2 + 1 = 5$."
+  ],
+  "concept": "A register wider than the bus crosses in pieces.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "SP has 16 bits and does not cross 8 wires in one cycle."
+   },
+   {
+    "answer": 6,
+    "why": "SP counts by itself while memory is at work."
+   }
+  ],
+  "blocks": [
+   "ex-halves",
+   "trick-values"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "One bus, S and T in front of the ALU, which drives the bus. Memory needs one cycle after MAR is loaded, and uses no bus. How many cycles are needed at least for the execution of $R1 ← R1 + M[R2]$?",
+  "answer": 4,
+  "solution": [
+   "Cycle 1: `MAR ← R2`.",
+   "Cycle 2: memory reads, and the free bus carries `S ← R1`.",
+   "Cycle 3: `T ← MDR`. Cycle 4: `R1 ← S + T`."
+  ],
+  "concept": "Use the cycle in which memory works.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "R1 can go to S while memory reads."
+   },
+   {
+    "answer": 3,
+    "why": "Four different values cross the bus: R2, R1, the word and the sum."
+   }
+  ],
+  "blocks": [
+   "ex-overlap",
+   "trap-minimum"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-02-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "These steps belong to `LOAD R3, 2(R1)` on one bus. (1) `Zout, MARin, Read` (2) `MDRout, R3in` (3) `R1out, Yin` (4) `WMFC` (5) `IMMout, SelectY, Add, Zin`. Which order is right?",
+  "options": [
+   {
+    "l": "A",
+    "t": "3, 5, 1, 2, 4"
+   },
+   {
+    "l": "B",
+    "t": "5, 3, 1, 4, 2"
+   },
+   {
+    "l": "C",
+    "t": "1, 4, 3, 5, 2"
+   },
+   {
+    "l": "D",
+    "t": "3, 5, 1, 4, 2"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "3 writes Y, 5 reads it.",
+   "5 writes Z, 1 reads it and starts memory.",
+   "4 waits, and only then 2 takes the word out of MDR."
+  ],
+  "concept": "Written before read.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "2 takes MDR before 4 has waited for memory."
+   },
+   {
+    "answer": "B",
+    "why": "5 reads Y, which 3 has not filled yet."
+   }
+  ],
+  "blocks": [
+   "trick-pairs",
+   "fig-order"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-02-q05",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these can be a single step on a data path with one bus? The ALU takes its first number from Y, its second from the bus, and gives its result to Z.",
+  "options": [
+   {
+    "l": "A",
+    "t": "`R1out, Yin, R2out, Add, Zin`"
+   },
+   {
+    "l": "B",
+    "t": "`R2out, SelectY, Sub, Zin`"
+   },
+   {
+    "l": "C",
+    "t": "`PCout, MARin, Yin, Read`"
+   },
+   {
+    "l": "D",
+    "t": "`PCout, MARin, Zout, R1in`"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "Only one register may drive the bus in a step.",
+   "A has two drivers, R1 and R2. D has two, PC and Z.",
+   "B: one driver, and the ALU works. C: one driver, three takers."
+  ],
+  "concept": "One “out”, any number of “in”.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "R1 and R2 would drive the bus at the same time."
+   },
+   {
+    "answer": "D",
+    "why": "PC and Z would drive the bus at the same time."
+   }
+  ],
+  "blocks": [
+   "ex-same",
+   "trap-listen"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-02-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "On N16 with one bus, `ADD`, `SUB` and `ADDI` take 6 steps, `LOAD` and `STORE` 8, a branch 8 if it jumps and 6 if not. The loop `LOAD; ADD; ADDI; BNE` runs 10 times. It jumps back 9 times. How many steps is that?",
+  "answer": 278,
+  "solution": [
+   "Without the branch each round takes $8 + 6 + 6 = 20$ steps: 200.",
+   "9 branches with 8 steps and one with 6: 78.",
+   "$200 + 78 = 278$."
+  ],
+  "concept": "The last branch does not jump and is shorter.",
+  "common_wrong": [
+   {
+    "answer": 280,
+    "why": "In the last round the branch does not jump: 6 steps, not 8."
+   },
+   {
+    "answer": 28,
+    "why": "That is a single round."
+   }
+  ],
+  "blocks": [
+   "fig-one-bus",
+   "ex-store"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-03-q01",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "The left input of the ALU takes R1 or an immediate, the right one R2 or PC. Each input has a multiplexer with its own choosing wire. Which sums can be made in one pass?",
+  "options": [
+   {
+    "l": "A",
+    "t": "PC + immediate"
+   },
+   {
+    "l": "B",
+    "t": "R1 + R2"
+   },
+   {
+    "l": "C",
+    "t": "R2 + PC"
+   },
+   {
+    "l": "D",
+    "t": "R1 + PC"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "Pairs: R1 + R2, R1 + PC, immediate + R2, immediate + PC.",
+   "R2 and PC are both at the right, so R2 + PC does not exist."
+  ],
+  "concept": "One source from the left, one from the right.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "R2 and PC hang on the same input. Only one of them gets through."
+   }
+  ],
+  "blocks": [
+   "fig-ways",
+   "ex-pairs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-03-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Left input of the ALU: a multiplexer with 4 sources. Right input: one with 4 other sources. To save wires, **the same** two choosing wires go to both. How many pairs of sources can reach the ALU?",
+  "answer": 4,
+  "solution": [
+   "Two wires have 4 patterns.",
+   "Each pattern sets both multiplexers, so it gives exactly one pair."
+  ],
+  "concept": "Shared choosing wires tie the two choices together.",
+  "common_wrong": [
+   {
+    "answer": 16,
+    "why": "That would need choosing wires of its own for each multiplexer."
+   },
+   {
+    "answer": 8,
+    "why": "The sources are 8, but they come in fixed pairs."
+   }
+  ],
+  "blocks": [
+   "trick-only",
+   "fig-ways"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-03-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "With three buses, `ADD` takes 4 steps and `LOAD` 6. With one bus they take 6 and 8. A program runs 300 `ADD` and 100 `LOAD`. How many steps does the machine with three buses save?",
+  "answer": 800,
+  "solution": [
+   "One bus: $300 \\times 6 + 100 \\times 8 = 2600$.",
+   "Three buses: $300 \\times 4 + 100 \\times 6 = 1800$.",
+   "$2600 - 1800 = 800$."
+  ],
+  "concept": "More buses save the steps for bringing and taking away.",
+  "common_wrong": [
+   {
+    "answer": 600,
+    "why": "`LOAD` gains two steps as well."
+   },
+   {
+    "answer": 1800,
+    "why": "That is what the three-bus machine still needs."
+   }
+  ],
+  "blocks": [
+   "fig-buses",
+   "fig-three-bus"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A data path counts the ones of a 64-bit word that is always a multiple of 4. In each cycle it looks at the first bit and shifts by one. How many cycles are needed at least, and how many bits has the counter? Give the sum.",
+  "answer": 68,
+  "solution": [
+   "The last two bits are 0: 62 bits have to be looked at.",
+   "Up to 62 ones: $\\lceil \\log_2 63 \\rceil = 6$ bits.",
+   "$62 + 6 = 68$."
+  ],
+  "concept": "What is known already need not be looked at.",
+  "common_wrong": [
+   {
+    "answer": 71,
+    "why": "That is 64 cycles and 7 bits, without using that the word is a multiple of 4."
+   },
+   {
+    "answer": 70,
+    "why": "64 cycles are more than needed."
+   }
+  ],
+  "blocks": [
+   "ex-even",
+   "trick-largest"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-03-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Two registers start with A = 21 and B = 15. In each cycle the smaller one is taken away from the larger one, until both are equal. After how many subtractions does it stop?",
+  "answer": 4,
+  "solution": [
+   "$(21, 15) \\to (6, 15) \\to (6, 9) \\to (6, 3) \\to (3, 3)$.",
+   "Four subtractions."
+  ],
+  "concept": "If the number of rounds depends on the input, follow the registers.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "After three the pair is (6, 3). It is not equal yet."
+   },
+   {
+    "answer": 5,
+    "why": "The loop stops as soon as both are equal, not at 0."
+   }
+  ],
+  "blocks": [
+   "ex-gcd"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-04-q01",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A hardwired CPU has three instructions with these signals:\n\n| | T1 | T2 | T3 | T4 |\n|---|---|---|---|---|\n| I1 | P, Q | Q, R | P | End |\n| I2 | P, R | Q | P, S | End |\n| I3 | P, Q | S | P | End |\n\nWhich expression generates Q?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$T_1 + T_2 (I_1 + I_2)$"
+   },
+   {
+    "l": "B",
+    "t": "$T_1 (I_1 + I_3) + T_2 (I_1 + I_2)$"
+   },
+   {
+    "l": "C",
+    "t": "$T_1 (I_1 + I_3) + T_2$"
+   },
+   {
+    "l": "D",
+    "t": "$T_1 I_1 + T_2 I_2 + T_3 I_3$"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "T1: I1 and I3 have Q, I2 does not.",
+   "T2: I1 and I2 have it.",
+   "T3 and T4: nobody.",
+   "$Q = T_1 (I_1 + I_3) + T_2 (I_1 + I_2)$."
+  ],
+  "concept": "Step by step, ask every row.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "In T1, I2 has P and R but no Q."
+   },
+   {
+    "answer": "C",
+    "why": "In T2, I3 has only S."
+   }
+  ],
+  "blocks": [
+   "ex-table",
+   "trick-differ"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-04-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A hardwired CPU has three instructions with these signals:\n\n| | T1 | T2 | T3 | T4 |\n|---|---|---|---|---|\n| I1 | P, Q | Q, R | P | End |\n| I2 | P, R | Q | P, S | End |\n| I3 | P, Q | S | P | End |\n\nWhich equations are right?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$P = T_1 + T_3$"
+   },
+   {
+    "l": "B",
+    "t": "$R = T_1 I_1 + T_2 I_2$"
+   },
+   {
+    "l": "C",
+    "t": "$S = T_2 I_3 + T_3 I_2$"
+   },
+   {
+    "l": "D",
+    "t": "$End = T_4$"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "P: all rows in T1 and in T3. So $T_1 + T_3$.",
+   "R: I2 in T1, I1 in T2.",
+   "S: I3 in T2, I2 in T3.",
+   "End: all rows in T4."
+  ],
+  "concept": "On for all: the step alone.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "I1 has R in T2 and I2 has it in T1. Here they are exchanged."
+   }
+  ],
+  "blocks": [
+   "trap-all",
+   "fig-equation"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-04-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$S = T_1 + T_3 (I_1 + I_2) + T_5 I_3 + T_6 (I_1 + I_3)$ is built exactly as written: an OR gate for each bracket, an AND gate for each product, and one OR gate for the terms. How many gates are needed?",
+  "answer": 6,
+  "solution": [
+   "Brackets: 2 OR gates.",
+   "Products: 3 AND gates. $T_1$ alone needs none.",
+   "One OR gate joins the four terms: $2 + 3 + 1 = 6$."
+  ],
+  "concept": "A term with a step alone needs no AND.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "$T_1$ stands alone and needs no AND gate."
+   },
+   {
+    "answer": 5,
+    "why": "The OR gate at the end is missing."
+   }
+  ],
+  "blocks": [
+   "fig-equation",
+   "ex-out"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-04-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The longest instruction of a hardwired processor takes 12 steps. The step counter and its decoder are to be replaced by a one-hot ring. How many flip-flops **more** does this need?",
+  "answer": 8,
+  "solution": [
+   "The counter: $\\lceil \\log_2 12 \\rceil = 4$ flip-flops.",
+   "The ring: one for each step, 12.",
+   "$12 - 4 = 8$."
+  ],
+  "concept": "One-hot: a flip-flop for each step.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "The 4 flip-flops of the counter are no longer needed."
+   },
+   {
+    "answer": 9,
+    "why": "3 flip-flops count only to 8."
+   }
+  ],
+  "blocks": [
+   "ex-parts",
+   "trick-onehot"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-04-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In which step can the control unit use the output of the instruction decoder for the first time, if the fetch is `T1: PCout, MARin, Read, …`, `T2: …, WMFC`, `T3: MDRout, IRin`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "T1"
+   },
+   {
+    "l": "B",
+    "t": "T2"
+   },
+   {
+    "l": "C",
+    "t": "T3"
+   },
+   {
+    "l": "D",
+    "t": "T4"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "IR takes the instruction at the end of T3.",
+   "So the decoder shows it from T4 on."
+  ],
+  "concept": "The fetch is the same for all, because nobody knows the instruction yet.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "During T3 the instruction is only on its way to IR. The decoder still sees the old one."
+   }
+  ],
+  "blocks": [
+   "ex-jump",
+   "fig-hardwired"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-05-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A control unit holds a microprogram for 50 instructions with 8 microinstructions each. A microinstruction has 45 signal bits, a field to choose one of 8 conditions, and one next address. How many bits has the control memory, if it has exactly as many words as are needed?",
+  "answer": 22800,
+  "solution": [
+   "Words: $50 \\times 8 = 400$.",
+   "Width: $45 + 3 + 9 = 57$ bits, because $2^9 = 512$ reaches 400 words.",
+   "$400 \\times 57 = 22\\,800$ bits."
+  ],
+  "concept": "Depth first, then width, then multiply.",
+  "common_wrong": [
+   {
+    "answer": 29184,
+    "why": "That is a memory of 512 words. Only 400 are needed here."
+   },
+   {
+    "answer": 21600,
+    "why": "The field for the condition is missing."
+   }
+  ],
+  "blocks": [
+   "fig-size",
+   "trick-size"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-05-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The control memory has 2048 words of 40 bits. Each word has a next address and a field that chooses one of 32 conditions. The rest are signals, one bit each. How many signals are there at most?",
+  "answer": 24,
+  "solution": [
+   "Next address: 11 bits, because $2^{11} = 2048$.",
+   "Conditions: 5 bits.",
+   "$40 - 11 - 5 = 24$."
+  ],
+  "concept": "What is left after address and condition are the signals.",
+  "common_wrong": [
+   {
+    "answer": 29,
+    "why": "The field for the 32 conditions is missing."
+   },
+   {
+    "answer": 25,
+    "why": "10 bits reach only 1024 words."
+   }
+  ],
+  "blocks": [
+   "ex-fields",
+   "trick-size"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-05-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The fetch has 4 microinstructions and is stored once. After it, 90 instructions have 5 microinstructions of their own and 20 have 12. How many bits must the control address register have at least?",
+  "answer": 10,
+  "solution": [
+   "$4 + 90 \\times 5 + 20 \\times 12 = 4 + 450 + 240 = 694$ words.",
+   "$2^9 = 512 < 694 \\le 1024 = 2^{10}$."
+  ],
+  "concept": "Count the words that are really stored.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "9 bits reach 512 words, but there are 694."
+   },
+   {
+    "answer": 11,
+    "why": "That would be needed for more than 1024 words. With the fetch stored for each instruction there would be 1130."
+   }
+  ],
+  "blocks": [
+   "ex-shared",
+   "trap-address"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-05-q04",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements about control units are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A microprogrammed control can get a new instruction without new gates"
+   },
+   {
+    "l": "B",
+    "t": "A microprogrammed control is usually faster than a hardwired one"
+   },
+   {
+    "l": "C",
+    "t": "A microinstruction holds the control signals of one step"
+   },
+   {
+    "l": "D",
+    "t": "The micro PC holds the address of the next instruction in main memory"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: a routine is only a change in memory.",
+   "B: gates are faster than reading a memory first.",
+   "C: each step is one word.",
+   "D: the micro PC points into the control memory, PC into main memory."
+  ],
+  "concept": "A microprogram is easy to change, gates are fast.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Before every step the control memory has to be read. That takes longer than a few gates."
+   },
+   {
+    "answer": "D",
+    "why": "PC and micro PC belong to two different memories."
+   }
+  ],
+  "blocks": [
+   "fig-micro",
+   "trap-memory"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-05-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A step of the data path takes 14 ns. A hardwired control gives the signals after 6 ns, a control memory after 10 ns and then 4 ns for a decoder. Signals and data path work one after the other. By what factor is the hardwired processor faster than the one with the coded microprogram?",
+  "answer": 1.4,
+  "solution": [
+   "Hardwired: $6 + 14 = 20$ ns.",
+   "Coded microprogram: $10 + 4 + 14 = 28$ ns.",
+   "$28 / 20 = 1.4$."
+  ],
+  "concept": "The cycle holds the control and the work.",
+  "common_wrong": [
+   {
+    "answer": 2.33,
+    "why": "That compares only the control, $14 / 6$. The data path needs its time in both."
+   },
+   {
+    "answer": 1.2,
+    "why": "That leaves out the decoder."
+   }
+  ],
+  "blocks": [
+   "ex-cycle",
+   "ex-race"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-06-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The control signals fall into groups of 9, 16, 5 and 3. In each group either none or exactly one signal is on. How many bits has the coded control field?",
+  "answer": 14,
+  "solution": [
+   "Codes with “none”: 10, 17, 6, 4.",
+   "Bits: $4 + 5 + 3 + 2 = 14$."
+  ],
+  "concept": "None or one: add 1 before the logarithm.",
+  "common_wrong": [
+   {
+    "answer": 13,
+    "why": "The group of 16 needs a 17th code for “none”."
+   },
+   {
+    "answer": 33,
+    "why": "That is one bit for each signal."
+   }
+  ],
+  "blocks": [
+   "ex-two",
+   "trick-none"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-06-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A control memory has 512 words. Its 84 signals form 4 groups of 40, 24, 16 and 4 signals, and in each group exactly one is on in every step. How many bits does the whole control memory save, if the groups are coded?",
+  "answer": 34304,
+  "solution": [
+   "Coded: $6 + 5 + 4 + 2 = 17$ bits.",
+   "Saved in a word: $84 - 17 = 67$.",
+   "$67 \\times 512 = 34\\,304$ bits."
+  ],
+  "concept": "Saved bits of a word times the number of words.",
+  "common_wrong": [
+   {
+    "answer": 67,
+    "why": "That is saved in a single word. There are 512."
+   },
+   {
+    "answer": 39424,
+    "why": "That codes all 84 signals together with 7 bits. Then only one signal could be on in a step."
+   }
+  ],
+  "blocks": [
+   "ex-save",
+   "trap-together"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-06-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A microinstruction must tell: (a) none or one of 7 signals, (b) any number of 5 signals, (c) at most two of 12 signals. How many bits are enough, if (a) is coded and (c) uses two equal fields?",
+  "answer": 16,
+  "solution": [
+   "(a) $\\lceil \\log_2 8 \\rceil = 3$.",
+   "(b) 5 bits, one for each.",
+   "(c) $2 \\times \\lceil \\log_2 13 \\rceil = 8$.",
+   "$3 + 5 + 8 = 16$."
+  ],
+  "concept": "Read how many may be on, for each group.",
+  "common_wrong": [
+   {
+    "answer": 14,
+    "why": "“Any number” cannot be coded with 3 bits. Each of the 5 signals needs its own bit."
+   },
+   {
+    "answer": 12,
+    "why": "“At most two” needs two fields, not one."
+   }
+  ],
+  "blocks": [
+   "ex-most",
+   "trick-none"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-06-q04",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements are true of **vertical** microinstructions, compared with horizontal ones?",
+  "options": [
+   {
+    "l": "A",
+    "t": "They are shorter"
+   },
+   {
+    "l": "B",
+    "t": "They have one bit for each signal"
+   },
+   {
+    "l": "C",
+    "t": "They need decoders"
+   },
+   {
+    "l": "D",
+    "t": "They allow fewer signals at the same time"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "Codes make the word shorter and need decoders.",
+   "From each field only one signal can be on, so fewer things happen at once.",
+   "The decoder costs time."
+  ],
+  "concept": "Vertical: short, coded, slower.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "One bit for each signal is the horizontal form."
+   }
+  ],
+  "blocks": [
+   "trick-opposite",
+   "fig-price"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-06-06-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A horizontal microprogram has 400 words of 72 bits. The vertical form has 24 bits in a word, but every fourth horizontal word must be split into two. By how many bits is the vertical microprogram smaller?",
+  "answer": 16800,
+  "solution": [
+   "Horizontal: $400 \\times 72 = 28\\,800$ bits.",
+   "Vertical: $400 + 100 = 500$ words, $500 \\times 24 = 12\\,000$ bits.",
+   "$28\\,800 - 12\\,000 = 16\\,800$."
+  ],
+  "concept": "Words times width, for both.",
+  "common_wrong": [
+   {
+    "answer": 19200,
+    "why": "That forgets the 100 words that are added by splitting."
+   },
+   {
+    "answer": 12000,
+    "why": "That is the size of the vertical one, not the difference."
+   }
+  ],
+  "blocks": [
+   "ex-total",
+   "ex-even"
+  ],
+  "source": "nexora"
+ }
+]

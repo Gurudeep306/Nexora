@@ -17,11 +17,11 @@ sources:
 updated: "2026-12-25"
 ---
 
-You cut a table, and the join gives back every row. Good. Then a clerk enters a student with two teachers for one subject. No table complains. The rule was there before the cut. Where has it
-gone?
+You cut a table, and the join gives back every row. Good. Then a clerk enters 1180 for one 3A seat of train 29205 and 1200 for the next one. No table complains. The rule “one fare for a class of a
+train” was there before the cut. Where has it gone?
 
 :::why{#why}
-- **The problem:** A rule such as `roll, subject → teacher` speaks about three columns. After the cut they live in two tables.
+- **The problem:** The rule `train_no, class → amount` speaks about three columns. The cut put the class of a seat into one table and its amount into another.
 - **The obvious way:** Join the parts after every insert and look at the result.
 - **Where it hurts:** One new row would cost a join of whole tables. Nobody pays that.
 - **The idea:** Let each part check the arrows that it can see. A rule is safe if these small checks together force it.
@@ -127,9 +127,6 @@ both ticked
 :::answer
 **Yes.**
 :::
-
-:::machine{#fig-x-inside spec="dbms-08-ex-inside" depth="quick"}
-:::
 ::::
 
 ::::example{#ex-around view="row" level="medium" title="The arrow over the middle" adds="an implied arrow needs no home" depth="quick"}
@@ -179,10 +176,16 @@ Neither gives anything new.
 
 ## Lossless, preserving, BCNF: all three?
 
-**Picture it:** three lamps hang over a design. The first burns if the join is exact, the second if every rule can be checked in one table, the third if all parts are in BCNF. Move one column, and see which lamp goes out.
+**Picture it:** three lamps hang over a design. The first burns if the join is exact, the second if every rule can be checked in one table, the third if all parts are in BCNF.
+
+The table here lists the seats with class and fare. Cut it in three ways, and see which lamp goes out.
 
 :::machine{#fig-lamps spec="dbms-08-lamps" depth="quick"}
 :::
+
+- **Through the class:** seats with a class, classes with a fare. Each rule has its table.
+- **Both with the seat:** the join is exact, and the clerk's mistake goes in. This is the cut of the opening.
+- **Through the amount:** two classes may cost the same one day, so the join is not safe.
 
 :::note{#rule-lamps title="Rule: three separate questions" depth="quick"}
 **Lossless:** close the shared columns. **Preserving:** walk with each arrow. **BCNF:** test each part with the arrows it sees. No answer follows from another.
@@ -233,9 +236,6 @@ preserving, BCNF
 
 :::answer
 **All three.**
-:::
-
-:::machine{#fig-x-three-yes spec="dbms-08-ex-three-yes" depth="quick"}
 :::
 ::::
 

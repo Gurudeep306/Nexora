@@ -14,7 +14,7 @@ sources:
   - "Nexora's own text, examples and figures, worked out from the definitions by _checks/dbms/ch07_lessons.py, ch07_tricks.py and ch07_practice.py."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch07_tricks.py."
   - "The definitions checked against Silberschatz, Korth and Sudarshan, Database System Concepts, and Elmasri and Navathe, Fundamentals of Database Systems."
-updated: "2026-12-25"
+updated: "2026-12-29"
 ---
 
 You found a key for a table in one minute and went on. In the exam the next question says: “How many candidate keys are there?” Your one key is right, and your answer is wrong. How do you know
@@ -35,27 +35,28 @@ when you have them all?
 - **Core:** Our word for the attributes that no arrow gives. They are in every key.
 :::
 
-## One table, three keys
+## One table, two keys
 
-A timetable: `plan(room, slot, teacher, course)`. A room holds one course in a slot. A course has one teacher. A teacher is in one room in a slot. Test the sets one by one.
+Take the tickets with their class: `pnr, train_no, day, seat_no, class`. A ticket number names one ticket. And one seat of one train is sold only once on a day. So a row has two names.
+Test the sets one by one.
 
 :::machine{#fig-plan spec="dbms-07-plan" depth="quick"}
 :::
 
-- Three different pairs name one row. None of them is “the” key by nature.
-- `slot` is in all three. No arrow gives the slot, so nothing can stand in for it.
-- `room`, `teacher` and `course` take turns. Each can be reached from another one.
+- One key has one attribute, the other has three. Keys need not have the same size.
+- `train_no, seat_no` is no key: the same seat is sold again on another day.
+- `pnr, day` names a row too, but `day` is spare. It is a superkey and no key.
 
 ## How one key leads to the next
 
-Say you found `room, slot`. Must you search again from zero for the others? Try to reuse it.
+Say you found `train_no, day, seat_no`. Must you search again from zero for the others? Try to reuse it.
 
 1. **Take another set and test it.** *Fails:* there are too many sets, and you never know when to stop.
-2. **Exchange a member of your key.** `room` could go if something else gives `room`. The arrow `teacher, slot → room` does. So put `teacher, slot` in its place: a new superkey.
-3. **Check the new set for spare members.** *It may hold too much.* Leave out what is not needed. What remains is a key.
+2. **Exchange what something else gives.** `pnr` gives the train, the day and the seat. So these three can go, and `pnr` comes in their place: a new superkey.
+3. **Check the new set for spare members.** *It may hold too much.* Leave out what is not needed. Here `pnr` stands alone, so nothing is spare: a new key.
 4. **Do the same with each new key.** When no exchange gives anything new, you have them all.
 
-In letters: $R$ room, $S$ slot, $T$ teacher, $C$ course.
+In letters: $T$ train, $D$ day, $S$ seat, $P$ ticket number, $C$ class.
 
 :::machine{#fig-exchange spec="dbms-07-exchange" depth="quick"}
 :::
@@ -74,7 +75,7 @@ change leads to a team you know, the list is complete.
 :::
 
 :::world{#world}
-- **A student record:** The roll number is a key, and so is the exam registration number. The college picks one as primary key and declares the other one unique.
+- **Our tickets:** `booking` has `pnr` as its primary key, and declares `train_no, day, seat_no` unique. So the database refuses to sell a seat twice.
 - **A flight:** Plane and departure time name it. So do pilot and departure time.
 - **Declaring keys:** A database checks only the keys you tell it. A forgotten candidate key lets in two rows that cannot both be true.
 :::

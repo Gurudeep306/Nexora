@@ -1,0 +1,45 @@
+{
+ "kind": "system",
+ "view": "sync/arrows",
+ "title": "Put a semaphore on every arrow",
+ "wide": true,
+ "hint": "A green statement may run now. Tap the statements in your own order.",
+ "data": {
+  "programs": [
+   {
+    "name": "GATE 1993",
+    "lines": [
+     "S1 -> S2, S3",
+     "S2 -> S4, S5",
+     "S3 -> S5",
+     "S6 -> S4, S5"
+    ]
+   },
+   {
+    "name": "One arrow too many",
+    "lines": [
+     "S1 -> S2, S3, S4",
+     "S2 -> S4",
+     "S3 -> S4"
+    ]
+   },
+   {
+    "name": "Making breakfast",
+    "lines": [
+     "A -> B",
+     "B -> D",
+     "C -> D",
+     "D -> E"
+    ]
+   },
+   {
+    "name": "A simple chain",
+    "lines": [
+     "S1 -> S2",
+     "S2 -> S3",
+     "S3 -> S4"
+    ]
+   }
+  ]
+ }
+}

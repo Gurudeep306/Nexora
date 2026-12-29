@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "A bridge is missing",
+  "hint": "Who has cancelled a booking?",
+  "data": {
+    "db": "railway",
+    "names": [
+      "Tied",
+      "Not tied"
+    ],
+    "asks": {
+      "a": "SELECT p.pid, p.name\nFROM passenger p\nWHERE EXISTS (SELECT * FROM booking b\n              WHERE b.pid = p.pid\n                AND b.status = 'CAN')",
+      "b": "SELECT p.pid, p.name\nFROM passenger p\nWHERE EXISTS (SELECT * FROM booking b\n              WHERE b.status = 'CAN')"
+    },
+    "say": [
+      "Has this passenger cancelled a booking?",
+      "Has anybody cancelled a booking? The answer is yes, and it is the same yes for every row.",
+      "Without a column of the outer row the test is all or nothing: every passenger, or none."
+    ],
+    "lit": [
+      [
+        "b.pid = p.pid"
+      ],
+      [
+        "WHERE b.status = 'CAN'"
+      ]
+    ]
+  }
+}

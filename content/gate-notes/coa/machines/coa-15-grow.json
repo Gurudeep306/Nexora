@@ -1,0 +1,16 @@
+{
+  "kind": "computer",
+  "view": "gpu/grow",
+  "title": "Why a grid pays",
+  "wide": true,
+  "hint": "Follow one row to the right.",
+  "data": {
+    "sizes": [
+      2,
+      4,
+      8,
+      64,
+      256
+    ]
+  }
+}

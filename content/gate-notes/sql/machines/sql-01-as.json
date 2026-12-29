@@ -1,0 +1,66 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "The heading changes, the values do not",
+  "hint": "Look only at the heading. The numbers under it stay the same.",
+  "data": {
+    "db": "college",
+    "asks": {
+      "plain": "SELECT name, salary * 12 FROM teacher ORDER BY teacher_id",
+      "named": "SELECT name, salary * 12 AS per_year FROM teacher ORDER BY teacher_id",
+      "stored": "SELECT * FROM teacher ORDER BY teacher_id"
+    },
+    "steps": [
+      {
+        "title": "A column without a name",
+        "text": "PostgreSQL does not know what to call salary * 12, so it writes ?column?.",
+        "show": [
+          {
+            "of": "plain",
+            "as": "x",
+            "name": "the answer",
+            "lit": {
+              "?column?": "now"
+            }
+          }
+        ],
+        "sql": "SELECT name, salary * 12\nFROM teacher",
+        "lit": [
+          "salary * 12"
+        ]
+      },
+      {
+        "title": "AS gives it a name",
+        "text": "The same five values, under a heading that a person can read.",
+        "show": [
+          {
+            "of": "named",
+            "as": "x",
+            "name": "the answer",
+            "lit": {
+              "per_year": "now"
+            }
+          }
+        ],
+        "sql": "SELECT name, salary * 12 AS per_year\nFROM teacher",
+        "lit": [
+          "AS per_year"
+        ]
+      },
+      {
+        "title": "The table itself knows nothing of it",
+        "text": "teacher still has its old columns. The name lives in this one answer and is gone after it.",
+        "show": [
+          {
+            "of": "stored",
+            "name": "teacher",
+            "soft": [
+              "head_id",
+              "dept_id"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

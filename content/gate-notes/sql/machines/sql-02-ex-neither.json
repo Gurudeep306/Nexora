@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Neither 2A nor 3A",
+  "hint": "NOT goes into the brackets and turns OR into AND.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "NOT ( … OR … )",
+      "AND of two NOTs"
+    ],
+    "asks": {
+      "a": "SELECT train_no, class, amount\nFROM fare\nWHERE NOT (class = '2A' OR class = '3A')\nORDER BY train_no",
+      "b": "SELECT train_no, class, amount\nFROM fare\nWHERE class <> '2A' AND class <> '3A'\nORDER BY train_no"
+    },
+    "lit": [
+      [
+        "NOT (class = '2A' OR class = '3A')"
+      ],
+      [
+        "class <> '2A' AND class <> '3A'"
+      ]
+    ],
+    "say": [
+      "Three fares are in neither class.",
+      "“Not the one and not the other”: the same three.",
+      "With OR between the two <> every fare would stay: each differs from at least one of them."
+    ]
+  }
+}

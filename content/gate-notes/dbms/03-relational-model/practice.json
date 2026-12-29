@@ -198,6 +198,62 @@
     "source": "nexora"
   },
   {
+    "id": "nx-dbms-03-01-q06",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "item(ino, price, stock): ino is NOT NULL, price has CHECK (price > 0), stock has CHECK (stock ≥ 0). All three are integers. Which rows are accepted into the empty table?",
+    "options": [
+      {
+        "l": "A",
+        "t": "(1, NULL, 0)"
+      },
+      {
+        "l": "B",
+        "t": "(2, 0, 5)"
+      },
+      {
+        "l": "C",
+        "t": "(3, 80, NULL)"
+      },
+      {
+        "l": "D",
+        "t": "(NULL, 80, 5)"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A: price > 0 is unknown, not false, and 0 ≥ 0 is true.",
+      "B: 0 > 0 is false: refused.",
+      "C: stock ≥ 0 is unknown: accepted.",
+      "D: ino must hold a value: refused."
+    ],
+    "concept": "A CHECK stops only false.",
+    "common_wrong": [
+      {
+        "answer": [
+          "C"
+        ],
+        "why": "In A the price is NULL, so the condition is unknown. That does not stop the row."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "0 is not greater than 0."
+      }
+    ],
+    "blocks": [
+      "rule-limits",
+      "trick-only-false-stops"
+    ],
+    "source": "nexora"
+  },
+  {
     "id": "nx-dbms-03-02-q01",
     "type": "MSQ",
     "marks": 2,
@@ -586,8 +642,8 @@
       "D"
     ],
     "solution": [
-      "A: `enrolled.roll` is part of the key and points at student.",
-      "B: `head_id` points at `teacher_id`. Names are free.",
+      "A: `run.train_no` is part of the key and points at train.",
+      "B: `return_no` points at `train_no`. Names are free.",
       "C: home and guest both point at team.",
       "D: the target must be a candidate key. Which one was chosen as primary does not matter."
     ],
@@ -603,7 +659,7 @@
     ],
     "blocks": [
       "rule-freedom",
-      "trick-kill-with-college"
+      "trick-kill-with-train"
     ],
     "source": "nexora"
   },

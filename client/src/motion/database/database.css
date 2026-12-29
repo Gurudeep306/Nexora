@@ -11,6 +11,18 @@
 .nt :is(.db-attr, .db-opn, .db-round)[data-tone='done'] { fill: var(--fig-line); stroke: var(--fig-line); }
 .nt text:is(.db-attr-t, .db-opn-t, .db-round-t)[data-tone='done'] { fill: var(--fig-on-ink); }
 
+/* programs and sessions, each in its window */
+.nt .db-win { fill: var(--fig-paper); stroke: color-mix(in oklab, var(--fig-line) 55%, var(--fig-paper)); stroke-width: 1px; }
+.nt .db-win[data-tone='seen'] { fill: var(--fig-wash); }
+.nt .db-now { fill: color-mix(in oklab, var(--fig-line) 8%, var(--fig-paper)); stroke: none; }
+.nt .db-now[data-tone='now'] { fill: color-mix(in oklab, var(--fig-accent) 17%, var(--fig-paper)); }
+.nt .db-now[data-tone='bad'] { fill: color-mix(in oklab, var(--err) 15%, var(--fig-paper)); }
+.nt text.db-sign { font: 600 11px var(--fig-mono); fill: var(--fig-index); }
+.nt text.db-do { font: 600 11px var(--fig-mono); }
+.nt text.db-said { font: 500 11px var(--fig-mono); fill: var(--text-2); }
+.nt text.db-said[data-tone='bad'] { fill: var(--err); }
+.nt text.db-wait { fill: var(--fig-accent); }
+
 /* tables as a database client shows them, with rows that move */
 .nt text.db-table { font: 600 12px var(--fig-mono); }
 .nt text.db-table[data-tone='now'] { fill: var(--fig-accent); }
@@ -28,7 +40,6 @@
 .nt text.db-col[data-tone='bad'] { fill: var(--err); }
 .nt text.db-type { font: 500 9.5px var(--fig-mono); fill: var(--fig-index); }
 .nt text.db-null { font: 500 10.5px var(--fig-mono); fill: var(--fig-index); }
-.nt .nt-td-t { font-variant-numeric: tabular-nums; }
 .db-icon { fill: none; stroke: var(--fig-quiet); stroke-width: 1.1px; stroke-linecap: round; stroke-linejoin: round; }
 .db-icon.db-keyed { stroke: var(--hue-amber-9); }
 .db-under { fill: none; stroke: var(--fig-line); stroke-width: 1.25px; }
@@ -116,9 +127,20 @@
 .nt .db-fd[data-tone='bad'] { stroke: var(--err); stroke-width: 2.25px; }
 .nt .db-dot[data-tone='bad'] { fill: var(--err); }
 
-/* the disk */
-.db-arm { fill: none; stroke: var(--fig-ink); stroke-width: 3px; stroke-linecap: round; stroke-linejoin: round; }
-.db-arm.db-tip { fill: var(--fig-paper); stroke-width: 2px; }
+/* real hardware, rendered (panels/hardware.ts): the same picture in both themes, so the marks on it have fixed colours */
+.db-track { fill: rgb(20 28 40 / 0.3); stroke: none; }
+.db-lit { fill: rgb(255 176 32 / 0.92); stroke: #fff; stroke-width: 1.5px; stroke-linejoin: round; }
+.db-lit.is-quiet { fill: none; stroke: #ffb020; stroke-width: 2.25px; }
+.db-lit[data-tone='bad'] { fill: rgb(235 74 74 / 0.72); }
+.db-lit[data-tone='done'] { fill: rgb(64 190 130 / 0.85); }
+.db-lit[data-tone='gone'] { fill: rgb(12 16 22 / 0.55); }
+.db-lead { fill: none; stroke: #fff; stroke-width: 1.5px; }
+.db-lead-edge { fill: none; stroke: rgb(0 0 0 / 0.55); stroke-width: 3px; stroke-linecap: round; }
+.db-lead-dot { fill: #fff; stroke: rgb(0 0 0 / 0.55); stroke-width: 1px; }
+.db-plate { fill: rgb(14 18 24 / 0.9); stroke: rgb(255 255 255 / 0.25); stroke-width: 1px; }
+.nt text.db-plate-t { font-size: 12px; font-weight: 600; fill: #f4f6f8; }
+.nt text.db-plate-t[data-tone='now'] { fill: #ffc65c; }
+.nt text.db-plate-t[data-tone='bad'] { fill: #ff9d9d; }
 .nt .db-slot[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 1.75px; }
 
 /* fields of pairs, the ring, the cube */

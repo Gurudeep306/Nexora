@@ -1,7 +1,7 @@
-/* Chapter 10, hash indexes: fixed buckets with overflow blocks, extendible and linear hashing. Worked out by ../rules/hash.ts. */
+/* Chapter 10, hash indexes: fixed buckets with overflow blocks, and extendible hashing. Worked out by ../rules/hash.ts. */
 import { view, type Views } from '../../compiler/view.ts'
 import { db, type AnyPanel, type Block, type BlocksPanel, type Tone } from '../picture.ts'
-import { bits, chain, extendible, extInsert, fixed, linAddress, linear, linInsert, type Extendible, type Linear } from '../rules/hash.ts'
+import { bits, chain, extendible, extInsert, fixed, type Extendible } from '../rules/hash.ts'
 import { build, range, search } from '../rules/btree.ts'
 import { more } from '../storage/say.ts'
 import { numbers, treePanel } from './trees.ts'
@@ -36,8 +36,8 @@ function shorten(said: Said[]) {
 
 export const views: Views = {
   /** A fixed number of buckets: keys fall in, and overflow blocks grow behind a full bucket. */
-  fixed: view<{ buckets: number; size: number; tries: string[]; find: number }>({
-    controls: (d) => [{ kind: 'text', key: 'keys', label: 'Keys', tries: d.tries, max: 60 }],
+  fixed: view<{ buckets: number; size: number; tries: string[]; find: number; fixed?: boolean }>({
+    controls: (d) => (d.fixed ? [] : [{ kind: 'text', key: 'keys', label: 'Keys', tries: d.tries, max: 60 }]),
     make: (d, input) => {
       const keys = numbers(input.keys ?? d.tries[0], 14)
       const n = db(`${d.buckets} buckets`)
@@ -112,37 +112,6 @@ export const views: Views = {
       }
       shorten(said)
       n.step('The start', `The directory uses ${more(d.depth, 'bit')} of the key, read from the right. A bucket holds ${more(d.size, 'key')}.`, at(extendible(d.depth, d.size)))
-      for (const s of said) n.step(s.title, s.why, s.panels, { result: s.result })
-      return n.done()
-    },
-  }),
-  /** Linear hashing: a pointer walks round, and the bucket under it splits, whoever overflowed. */
-  linear: view<{ first: number; size: number; tries: string[]; fixed?: boolean }>({
-    controls: (d) => (d.fixed ? [] : [{ kind: 'text', key: 'keys', label: 'Keys', tries: d.tries, max: 48 }]),
-    make: (d, input) => {
-      const keys = numbers(input.keys ?? d.tries[0], 12)
-      const n = db('Linear hashing')
-      const at = (t: Linear, lit: number[] = [], tones: Record<number, Tone> = {}): AnyPanel[] => {
-        const N = t.first * 2 ** t.level
-        return [
-          { id: 'h', kind: 'blocks', ...buckets(t.buckets.map((b, i) => ({ id: `${i}`, name: `${i === t.next ? '▸ ' : ''}Bucket ${i}`, keys: b, tone: tones[i] })), t.size, lit) },
-          { id: 'c', kind: 'table', beside: true, cols: ['', 'Value'], rows: [{ id: 'a', cells: ['next to split', `${t.next}`], tone: tones[t.next - 1] ? 'now' : undefined }, { id: 'b', cells: ['rule', `key mod ${N}`] }, { id: 'c', cells: ['if the rest is below next', `key mod ${2 * N}`] }] },
-        ]
-      }
-      let t = linear(d.first, d.size)
-      const said: Said[] = []
-      for (const v of keys) {
-        for (const e of linInsert(t, v)) {
-          const N = t.first * 2 ** t.level
-          const x = e.table
-          if (e.what === 'put' || e.what === 'over') said.push({ title: `Insert ${v}: bucket ${e.at}`, why: `${v} mod ${N} = ${v % N}${v % N < t.next ? `. This bucket has been split already, so take ${v} mod ${2 * N} = ${linAddress(t, v)}` : ''}. ${e.what === 'over' ? 'The bucket is full: an overflow block is hung behind it, and this calls for a split.' : 'There is room.'}`, panels: at(x, [v], { [e.at]: e.what === 'over' ? 'bad' : 'now' }), result: e.what === 'over' ? 'overflow' : undefined, plain: e.what === 'put' ? [v] : undefined })
-          if (e.what === 'split') said.push({ title: `Bucket ${e.at} splits, whoever overflowed`, why: `The pointer stood at bucket ${e.at}. Its keys are shared between ${e.at} and ${e.other} by key mod ${2 * N}. Then the pointer moves on.`, panels: at(x, [], { [e.at]: 'now', [e.other!]: 'now' }), result: more(x.buckets.length, 'bucket') })
-          if (e.what === 'round') said.push({ title: 'A round is over', why: `All ${N} old buckets have been split. The pointer goes back to 0, and the rule is now key mod ${2 * N} for everybody.`, panels: at(x), result: `mod ${2 * N}` })
-        }
-        t = linInsert(t, v).at(-1)!.table
-      }
-      shorten(said)
-      n.step('The start', `${d.first} buckets, ${more(d.size, 'key')} in a block. There is no directory, only a pointer to the bucket that splits next.`, at(linear(d.first, d.size)))
       for (const s of said) n.step(s.title, s.why, s.panels, { result: s.result })
       return n.done()
     },

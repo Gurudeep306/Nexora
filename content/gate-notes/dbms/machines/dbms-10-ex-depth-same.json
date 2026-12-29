@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "index/extendible",
+  "title": "Three keys, sixteen entries",
+  "data": {
+    "fixed": true,
+    "depth": 1,
+    "size": 2,
+    "tries": [
+      "4 20 12"
+    ]
+  }
+}

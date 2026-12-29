@@ -14,13 +14,13 @@ sources:
   - "Nexora's own text, examples and figures. Every schedule, order and count is worked out by _checks/dbms/ch12_lessons.py, ch12_tricks.py and ch12_practice.py from the definitions, not from the rule that the lesson teaches."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch12_tricks.py."
   - "The definitions checked against Silberschatz, Korth and Sudarshan, Database System Concepts, and Elmasri and Navathe, Fundamentals of Database Systems (recoverable, cascadeless and strict schedules, cascading rollback)."
-updated: "2026-12-26"
+updated: "2026-12-29"
 ---
 
-A friend tells you that the exam has moved to Friday. You tell the whole class. An hour later your friend says: “Sorry, I was wrong.” Now you can still run after some people. But one of them has already booked a train
-ticket that cannot be given back.
+Asha cancels her ticket for the full train 29101. For a moment one seat is free. Zoya's program sees it, sells it, commits, and prints her ticket. Then Asha's cancellation fails, and everything it did is taken
+back. Now the train has two seats and three people with a ticket.
 
-The order of the messages was fine. The trouble is that somebody acted for good on news that was not final.
+The order of the steps was fine. The trouble is that somebody acted for good on a number that was not final.
 
 :::why{#why}
 - **The problem:** So far every transaction has finished well. In real life some of them fail, and all their writes are taken back.
@@ -40,17 +40,17 @@ The order of the messages was fine. The trouble is that somebody acted for good 
 
 ## A value that never counted
 
-$T_1$ puts 1000 into $A$ and then fails. In between, $T_2$ copies $A$ into $B$ and commits.
+$T_1$ cancels a ticket, gives the seat back, and then fails. In between, $T_2$ sells this seat and commits.
 
 :::machine{#fig-ghost spec="dbms-12-ghost" depth="quick"}
 :::
 
-- The steps look like $T_1$ then $T_2$, so the graph has no circle. And still $B$ holds 6000 rupees that come from nowhere.
+- The steps look like $T_1$ then $T_2$, so the graph has no circle. And still the train has sold one ticket too many.
 - $T_2$ cannot be taken back: it is committed. $T_1$ must be taken back: it failed. **Both promises cannot be kept.**
 
 ## Undo can destroy a good write
 
-Now nobody reads at all. $T_1$ and $T_2$ only set $A$ to a new value.
+Now nobody reads at all. $A$ is the 2A fare of train 29417, and $T_1$ and $T_2$ only set it to a new value.
 
 :::machine{#fig-before spec="dbms-12-before" depth="quick"}
 :::
@@ -245,9 +245,6 @@ No foreign read and no foreign write.
 :::answer
 **Strict.**
 :::
-
-:::machine{#fig-x-no-reader spec="dbms-12-ex-no-reader" depth="quick"}
-:::
 ::::
 
 ::::example{#ex-circle-strict view="row" level="medium" title="Strict with a circle" adds="strict does not mean serializable" depth="quick"}
@@ -405,7 +402,7 @@ Look at the values in the last task. **Strict** makes the undo easy. It does not
 
 ## The whole chapter in one scene
 
-Type your own schedule first. Then watch one transfer and one day of interest go through everything that you have learned: the crash, the bad mix, the graph, the good mix, the failure, and the gates.
+Type your own schedule first. Then watch one cancelled ticket and two changes of fare go through everything that you have learned: the crash, the bad mix, the graph, the good mix, the failure, and the gates.
 
 :::machine{#fig-check spec="dbms-12-check" depth="quick"}
 :::

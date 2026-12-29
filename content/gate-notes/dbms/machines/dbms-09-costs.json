@@ -2,8 +2,8 @@
   "kind": "database",
   "view": "storage/costs",
   "title": "The same for a large file",
-  "hint": "Set the number of blocks to 2000. Which entries hardly change?",
+  "hint": "Set the number of blocks to 1000. Which entries hardly change?",
   "data": {
-    "blocks": 1000
+    "blocks": 200000
   }
 }

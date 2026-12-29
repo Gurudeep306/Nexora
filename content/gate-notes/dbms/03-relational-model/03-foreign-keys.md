@@ -13,13 +13,14 @@ needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every statement with a number, every example and every trick is worked out by _checks/dbms/ch03_lessons.py, ch03_tricks.py and ch03_practice.py."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch03_tricks.py."
-  - "The integrity rules checked against Codd, Extending the Database Relational Model to Capture More Meaning (1979), Silberschatz, Korth and Sudarshan, Database System Concepts (foreign keys, referential integrity), and the PostgreSQL documentation (constraints, foreign keys, MATCH SIMPLE)."
-updated: "2026-12-26"
+  - "Foreign keys after E. F. Codd, A Relational Model of Data for Large Shared Data Banks, 1970 (https://web.eecs.umich.edu/~michjc/eecs584/Papers/codd_1970.pdf)."
+  - "What an empty column does after the PostgreSQL documentation, Constraints (https://www.postgresql.org/docs/current/ddl-constraints.html)."
+updated: "2026-12-29"
 ---
 
-The student list says that Vik is in the department LAW. You look for LAW in the table of departments, and there is none. Is it a typing mistake?
+A booking says that its passenger has the number 9. You look for 9 in the table of passengers, and there is none. Is it a typing mistake?
 
-Was the department closed? Nobody knows any more. A number that points at nothing is worse than an empty field, because it looks like a fact.
+Was the passenger deleted? Nobody knows any more. A number that points at nothing is worse than an empty field, because it looks like a fact.
 
 :::why{#why}
 - **The problem:** One table refers to rows of another by their key. Either side can change alone.
@@ -30,8 +31,8 @@ Was the department closed? Nobody knows any more. A number that points at nothin
 
 :::terms{#terms}
 - **Foreign key:** Attributes whose values must be a key value in another relation, or in the same one.
-- **Referencing relation:** The one that holds the foreign key: student.
-- **Referenced relation:** The one that is pointed at: department.
+- **Referencing relation:** The one that holds the foreign key: booking.
+- **Referenced relation:** The one that is pointed at: passenger.
 - **Referential integrity:** No foreign key value points at nothing.
 - **Entity integrity:** No attribute of a primary key is NULL.
 - **Dangling reference:** A value that has no row to meet.
@@ -45,14 +46,14 @@ In the last chapter, a diamond with a “one” side became a column with the ke
 :::
 
 - The arrow starts at the **foreign key** and ends at the **key**: from the many to the one.
-- The two columns may have different names: `head_id` points at `teacher_id`.
+- The two columns may have different names: `return_no` points at `train_no`.
 - It must point at a candidate key. Mostly it is the primary key.
 
 ## Three rules that the DBMS keeps
 
-Break each of them once, and read why the change is refused.
+Write a row, a change or a delete of your own. Watch which constraint stops it, by the name that PostgreSQL gives it.
 
-:::machine{#fig-null-key spec="dbms-03-null-key" depth="quick"}
+:::machine{#fig-tester spec="dbms-03-tester" depth="quick"}
 :::
 
 1. **Key rule:** a key value is there at most once.
@@ -60,15 +61,15 @@ Break each of them once, and read why the change is refused.
 3. **Referential integrity:** a foreign key value meets a row, **or is NULL**. NULL points nowhere, so it cannot point wrong.
 
 :::note{#note-not-null title="When NULL is not wanted" depth="quick"}
-Total participation, the double line, says that every student has a department. Then the column is declared “not NULL” as well. This is an extra rule, not part of the foreign key.
+Total participation, the double line, says that every booking has a passenger. Then `pid` is declared NOT NULL as well. This is an extra rule, not part of the foreign key.
 :::
 
 :::intuition{#picture title="Keep this picture" depth="quick"}
-Two rooms with threads. Each thread is tied to a student and must be tied to a department that is there. You may leave a student without a thread. You may not leave a thread hanging in the air.
+Two rooms with threads. Each thread is tied to a booking and must be tied to a seat that is there. You may leave a booking without a thread. You may not leave a thread hanging in the air.
 :::
 
 :::world{#world}
-- **Order of loading:** Departments are loaded before students, or every student row is refused.
+- **Order of loading:** Passengers are loaded before bookings, or every booking is refused.
 - **Big web systems** sometimes switch foreign keys off to write faster. Then they need programs that look for dangling rows at night.
 - **Deleted accounts:** “Unknown user” under an old comment is a foreign key that became NULL.
 :::
@@ -83,34 +84,34 @@ Do not learn the answer by heart. Ask one thing for each operation: does it make
 :::
 
 :::note{#rule-operations title="Rule: what can break a foreign key" depth="quick"}
-| | referencing (student) | referenced (department) |
+| | referencing (booking) | referenced (passenger) |
 |---|---|---|
 | insert | **can**: the value may not be there | never |
 | delete | never | **can**: rows may still point at it |
 | update | **can**, if the foreign key changes | **can**, if the key changes |
 :::
 
-::::example{#ex-library-ops level="medium" title="Four changes in a library" depth="quick"}
-loan.copy_no is a foreign key to copy. Say for each change whether it can break the constraint: a new copy, a new loan, deleting a loan, deleting a copy.
+::::example{#ex-payment-ops level="medium" title="Four changes around a payment" depth="quick"}
+payment.pnr is a foreign key to booking. Say for each change whether it can break the constraint: a new booking, a new payment, deleting a payment, deleting a booking.
 
 :::step{why="Nothing points at it yet."}
-A new copy is safe.
+A new booking is safe.
 :::
 
-:::step{why="Its copy_no may not exist."}
-A new loan can break the constraint.
+:::step{why="Its pnr may not exist."}
+A new payment can break the constraint.
 :::
 
 :::step{why="It only takes a thread away."}
-Deleting a loan is safe.
+Deleting a payment is safe.
 :::
 
-:::step{why="A loan may still point at it."}
-Deleting a copy can break the constraint.
+:::step{why="A payment may still point at it."}
+Deleting a booking can break the constraint.
 :::
 
 :::answer
-**New loan and deleting a copy.**
+**A new payment, and deleting a booking.**
 :::
 ::::
 
@@ -312,7 +313,7 @@ Exactly **100.** The 20 does not matter. This is the size of a join along a fore
 
 ## How many, and to whom?
 
-**Picture it:** two short sentences about foreign keys, both with words like “at most” or “cannot”. Such sentences are not proved, they are attacked: one table that does it, and the sentence is dead. Our own college has all the tables you need for this.
+**Picture it:** two short sentences about foreign keys, both with words like “at most” or “cannot”. Such sentences are not proved, they are attacked: one table that does it, and the sentence is dead. The trains have all the rows you need for this.
 
 :::machine{#fig-self spec="dbms-03-self" depth="quick"}
 :::
@@ -346,12 +347,12 @@ flight(fno, from_city, to_city, plane_id, next_fno). Cities, planes and flights 
 
 **Spot it:** “at most one foreign key”, “cannot refer to”, “statements S1 and S2”.
 
-:::trick{#trick-kill-with-college title="Kill it with one table" depth="quick"}
-Test each claim on `teacher(teacher_id, dept_id, head_id)`: it has two foreign keys, one to itself, and Meera’s head is NULL.
+:::trick{#trick-kill-with-train title="Kill it with one table" depth="quick"}
+Test each claim on `train(train_no, from_code, to_code, return_no)`: it has three foreign keys, two to station and one to itself, and train 29311 has no return train.
 
 - **Works when:** the sentence says “at most one”, “never”, “cannot” or “must”.
 - **Fails when:** the claim is about the **primary** key. A relation has only one of those.
-- **Example:** “a foreign key must be NOT NULL”: Meera’s head_id is NULL. Dead.
+- **Example:** “a foreign key must be NOT NULL”: the return_no of 29311 is NULL. Dead.
 :::
 
 ::::example{#ex-match view="row" level="easy" title="Two arrows to one table" adds="names may differ" depth="quick"}
@@ -412,7 +413,7 @@ The key of room is (hostel, room). It holds (Ganga, 101) and (Yamuna, 101). May 
 :::
 ::::
 
-:::pyq{id="cse-2021-2-cs-6" view="row" title="Two statements about foreign keys" tests="trick-kill-with-college" depth="quick"}
+:::pyq{id="cse-2021-2-cs-6" view="row" title="Two statements about foreign keys" tests="trick-kill-with-train" depth="quick"}
 :::
 
 :::practice{id="nx-dbms-03-03-q04" view="row" title="What may a foreign key do?" depth="quick"}

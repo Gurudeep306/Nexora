@@ -1,0 +1,24 @@
+{
+ "kind": "computer",
+ "view": "memory/falls",
+ "title": "A thousand requests",
+ "hint": "Pull the hit ratio of the cache.",
+ "wide": true,
+ "data": {
+  "levels": [
+   {
+    "name": "Cache",
+    "time": 10,
+    "hit": 0.9
+   },
+   {
+    "name": "Main memory",
+    "time": 100,
+    "hit": 1
+   }
+  ],
+  "n": 1000,
+  "unit": "ns",
+  "both": true
+ }
+}

@@ -1,14 +1,14 @@
 {
   "kind": "database",
   "view": "er/story",
-  "title": "A student card, taken apart",
+  "title": "A passenger’s form, taken apart",
   "hint": "Four kinds of ovals. Say the reason before you go on.",
   "data": {
     "nodes": [
       {
         "id": "s",
         "part": "entity",
-        "name": "Student",
+        "name": "Passenger",
         "at": [
           2,
           1
@@ -19,9 +19,9 @@
         ]
       },
       {
-        "id": "roll",
+        "id": "pid",
         "part": "key",
-        "name": "roll",
+        "name": "pid",
         "at": [
           0.8,
           1
@@ -113,7 +113,7 @@
     "links": [
       {
         "a": "s",
-        "b": "roll"
+        "b": "pid"
       },
       {
         "a": "s",
@@ -143,10 +143,10 @@
     "steps": [
       {
         "title": "One value, no parts",
-        "why": "A roll number is one number for each student: simple and single-valued. It is also the key.",
+        "why": "The number pid is one value for each passenger: simple and single-valued. It is also the key.",
         "add": [
           "s",
-          "roll"
+          "pid"
         ]
       },
       {
@@ -160,7 +160,7 @@
       },
       {
         "title": "Several values",
-        "why": "Asha has two phones. The double oval says that one student may have many values: multivalued.",
+        "why": "Asha has two phones. The double oval says that one passenger may have many values: multivalued.",
         "add": [
           "phone"
         ]

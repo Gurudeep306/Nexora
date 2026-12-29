@@ -1,30 +1,30 @@
 {
   "kind": "database",
   "view": "er/attach",
-  "title": "Where do the marks belong?",
-  "hint": "Store the marks with the student, then with the course, then with the relationship.",
+  "title": "Where does the seat belong?",
+  "hint": "Store the seat with the passenger, then with the train, then with the relationship.",
   "wide": true,
   "data": {
     "sides": [
-      "student",
-      "course"
+      "passenger",
+      "train"
     ],
-    "value": "marks",
+    "value": "seat",
     "facts": [
       [
         "Asha",
-        "C1",
-        88
+        29101,
+        "C1-12"
       ],
       [
         "Asha",
-        "C2",
-        75
+        29205,
+        "B2-17"
       ],
       [
         "Ravi",
-        "C1",
-        64
+        29101,
+        "C1-13"
       ]
     ]
   }

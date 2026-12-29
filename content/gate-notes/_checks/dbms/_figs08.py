@@ -1,7 +1,6 @@
 """The figures of chapter 8. Run `python3 content/gate-notes/_checks/dbms/_figs08.py` after a change."""
 from _figs import Figures
-from _figs07 import WIDE
-from college import rows
+from _lib_sheet import COLS, FDS, PARTS, ROWS, sheet
 
 FIGS = Figures("08")
 
@@ -20,61 +19,61 @@ def T(name, schema, fds, *parts):
 
 # ── first-second-form ───────────────────────────────────────────────────────
 BY = {}
-for r in rows("enrolled"):
-    BY.setdefault(r["roll"], []).append(r["course_id"])
-NAME = {r["roll"]: r["name"] for r in rows("student")}
-add("list", "atomic", "A list in one cell", "Watch the key when the rows appear.", table=dict(name="student", cols=["roll", "name", "course"], key=["roll"], rows=[[i, NAME[i], BY[i] if len(BY[i]) > 1 else BY[i][0]] for i in (1, 2, 4)]),
-    col="course", key=["roll", "course"], ask="Who takes C3?", depends="roll -> name")
-ENROLL = "roll, course_id, title, marks"
-add("half", "partial", "Half of the key is enough", "Two attributes in the key: test each one alone.", wide=True, tables=one("college", ENROLL, "roll, course_id -> marks; course_id -> title"))
-TITLES = {r["course_id"]: r["title"] for r in rows("course")}
-SMALL = dict(name="college", cols=["roll", "course_id", "title", "marks"], key=["roll", "course_id"], rows=[[r["roll"], r["course_id"], TITLES[r["course_id"]], r["marks"]] for r in rows("enrolled") if (r["roll"], r["course_id"]) in ((1, "C1"), (1, "C2"), (2, "C1"), (5, "C1"), (5, "C2"))])
-add("repair", "dependencies/split", "The half gets its own table", "The column that both tables share joins them again.", wide=True, table=SMALL,
-    parts=[dict(name="enrolled", cols=["roll", "course_id", "marks"], key=["roll", "course_id"]), dict(name="course", cols=["course_id", "title"], key=["course_id"])],
-    end="The title hangs on the whole key of its own table. Both tables are in 2NF.")
+for r in ROWS:
+    BY.setdefault((r[3], r[4]), []).append(r[6])
+LISTS = [[pid, name, trains if len(trains) > 1 else trains[0]] for (pid, name), trains in BY.items()]
+add("list", "atomic", "A list in one cell", "Watch the key when the rows appear.", table=dict(name="passenger", cols=["pid", "pname", "train_no"], key=["pid"], rows=LISTS[:3]),
+    col="train_no", key=["pid", "train_no"], ask="Who is on train 29205?", depends="pid -> pname")
+SEAT = "train_no, seat_no -> class; train_no -> tname"
+add("half", "partial", "Half of the key is enough", "Two attributes in the key: test each one alone.", wide=True, tables=one("seat", "train_no, seat_no, tname, class", SEAT))
+SEATS = dict(name="seat", cols=["train_no", "seat_no", "tname", "class"], key=["train_no", "seat_no"], rows=[list(r) for r in dict.fromkeys((r[6], r[2], r[7], r[8]) for r in ROWS)][:6])
+add("repair", "dependencies/split", "The half gets its own table", "The column that both tables share joins them again.", wide=True, table=SEATS,
+    parts=[dict(name="seat", cols=["train_no", "seat_no", "class"], key=["train_no", "seat_no"]), dict(name="train", cols=["train_no", "tname"], key=["train_no"])],
+    end="The name hangs on the whole key of its own table. Both tables are in 2NF.")
 add("order", "atomic", "An order with a list of items", table=dict(name="orders", cols=["bill", "city", "item"], key=["bill"], rows=[[71, "Pune", ["pen", "ink"]], [72, "Surat", "pen"], [73, "Delhi", ["map", "pen"]]]),
     col="item", key=["bill", "item"], ask="How many orders have a pen?", depends="bill -> city")
 add("parts", "partial", "Break every key in two", "In the second table a half gives something, and it is allowed.", tables=[T("One key", "ABCD", "AB -> C; B -> D"), T("Two keys", "ABCD", "AB -> CD; C -> A"), T("No half gives", "ABCD", "AB -> C; C -> D")])
 add("new-key", "partial", "The same columns, another key", "Choose the second key. What does title hang on now?", wide=True, tables=[T("One shop", "isbn, title, shop, price", "isbn -> title, shop, price"), T("Many shops", "isbn, title, shop, price", "isbn -> title; isbn, shop -> price")])
 add("ex-phones", "atomic", "Two phones in one cell", table=dict(name="person", cols=["id", "name", "phone"], key=["id"], rows=[[1, "Asha", ["98", "70"]], [2, "Ravi", "81"]]), col="phone", key=["id", "phone"], ask="Whose number is 70?", depends="id -> name")
 add("ex-nested", "atomic", "Marks inside a cell", table=dict(name="result", cols=["roll", "year", "paper"], key=["roll"], rows=[[1, 2, ["DB", "CN"]], [2, 2, ["DB", "OS"]], [3, 3, "OS"]]), col="paper", key=["roll", "paper"], ask="How many took DB?", depends="roll -> year")
-add("ex-half", "partial", "One half gives something", tables=one("R", "ABCD", "AB -> C; B -> D"))
 add("ex-prime-part", "partial", "A half gives a prime one", tables=one("R", "ABCD", "AB -> CD; D -> B"))
 add("ex-goes-on", "partial", "The half goes further", tables=one("R", "ABCDE", "AB -> C; B -> D; D -> E"))
 add("ex-single", "partial", "A key of one attribute", wide=True, tables=one("student", "roll, name, dept, building", "roll -> name, dept; dept -> building"))
 add("ex-added", "partial", "One more column", wide=True, tables=[T("Before", "flight, from, to", "flight -> from, to"), T("With date", "flight, date, from, to, pilot", "flight -> from, to; flight, date -> pilot")])
 
 # ── third-form ──────────────────────────────────────────────────────────────
-BUILD = {r["dept_id"]: r["building"] for r in rows("department")}
-STU = dict(name="student", cols=["roll", "name", "dept", "building"], key=["roll"], rows=[[r["roll"], r["name"], r["dept_id"], BUILD[r["dept_id"]]] for r in rows("student")[:5]])
-add("chain", "hidden", "The building is written again", "No half of a key is to blame: the key has no halves.", wide=True, tables=[dict(name="student", table=STU, fds="roll -> name, dept; dept -> building")])
-add("two-gates", "gates", "Two gates", "One open gate is enough.", wide=True, tables=one("student", "roll, name, dept, building", "roll -> name, dept; dept -> building"))
-add("repair-chain", "dependencies/split", "The chain is cut", "dept stays behind as the link.", wide=True, table=STU, parts=[dict(name="student", cols=["roll", "name", "dept"], key=["roll"]), dict(name="department", cols=["dept", "building"], key=["dept"])],
-    end="Each building stands once. In both tables only keys give something.")
+OWNER = {**sheet("pnr", "pid", "pname", "phone", name="booking"), "rows": sheet("pnr", "pid", "pname", "phone")["rows"][:6]}
+OWNER_F = "pnr -> pid; pid -> pname, phone"
+add("chain", "hidden", "The phone is written again", "No half of a key is to blame: the key has no halves.", tables=[dict(name="booking", table=OWNER, fds=OWNER_F)])
+add("two-gates", "gates", "Two gates", "One open gate is enough.", wide=True, tables=one("booking", "pnr, pid, pname, phone", OWNER_F))
+add("repair-chain", "dependencies/split", "The chain is cut", "pid stays behind as the link.", wide=True, table=OWNER, parts=[dict(name="booking", cols=["pnr", "pid"], key=["pnr"]), dict(name="passenger", cols=["pid", "pname", "phone"], key=["pid"])],
+    end="Each phone stands once. In both tables only keys give something.")
 add("gates", "gates", "Every arrow needs an open gate", "Look at the second table: which gate lets C → A pass?", tables=[T("A chain", "ABC", "A -> B; B -> C"), T("A way back", "ABC", "AB -> C; C -> A"), T("Three arrows", "ABCD", "AB -> C; C -> D; D -> A")])
-TEACH = dict(name="learns", cols=["roll", "subject", "teacher"], key=["roll", "subject"], rows=[[1, "DB", "Meera"], [2, "DB", "Meera"], [3, "DB", "Kabir"], [1, "CN", "Arun"], [2, "CN", "Arun"]])
-SEAT = "roll, subject -> teacher; teacher -> subject"
-add("still", "hidden", "In 3NF, and still a copy", "Each teacher teaches one subject.", tables=[dict(name="learns", table=TEACH, fds="roll, subject -> teacher; teacher -> subject")])
-add("let-in", "gates", "The gate that let it in", "Switch to BCNF: the second gate is gone.", wide=True, tables=one("learns", "roll, subject, teacher", SEAT), forms=["3NF", "BCNF"])
+# The staff of the trains: not in railway.sql, because no table of ours is in 3NF and not in BCNF.
+CREW = dict(name="crew", cols=["train_no", "duty", "member"], key=["train_no", "duty"], rows=[[29101, "tickets", "Sunil"], [29102, "tickets", "Sunil"], [29205, "tickets", "Farah"], [29101, "meals", "Leela"], [29102, "meals", "Leela"]])
+DUTY = "train_no, duty -> member; member -> duty"
+add("still", "hidden", "In 3NF, and still a copy", "Each member of the staff has one duty.", tables=[dict(name="crew", table=CREW, fds=DUTY)])
+add("let-in", "gates", "The gate that let it in", "Switch to BCNF: the second gate is gone.", wide=True, tables=one("crew", "train_no, duty, member", DUTY), forms=["3NF", "BCNF"])
 add("ex-chain", "gates", "A chain of two arrows", tables=one("R", "ABC", "A -> B; B -> C"))
 add("ex-prime-saves", "gates", "Saved by the second gate", tables=one("R", "ABCD", "AB -> CD; D -> B"))
 add("ex-count-copies", "hidden", "Which cells are copies?", tables=[dict(name="posted", table=dict(name="post", cols=["street", "city", "pin"], key=["street", "city"], rows=[["MG Road", "Pune", 411], ["Hill St", "Pune", 411], ["MG Road", "Surat", 395], ["Lake St", "Pune", 412]]), fds="street, city -> pin; pin -> city")])
 add("ex-one-key", "gates", "With one key the forms agree", tables=one("R", "ABCD", "A -> BC; C -> D"), forms=["3NF", "BCNF"])
 
 # ── bcnf ────────────────────────────────────────────────────────────────────
-add("one-gate", "gates", "One gate is closed for good", "Compare the two tests.", wide=True, tables=one("learns", "roll, subject, teacher", SEAT), forms=["BCNF", "3NF"])
-add("cut-seat", "dependencies/split", "The copy disappears", "Two of the three rules are now easy to check. Which one is not?", table=TEACH, parts=[dict(name="teaches", cols=["teacher", "subject"], key=["teacher"]), dict(name="has", cols=["roll", "teacher"], key=["roll", "teacher"])],
-    end="Each teacher's subject stands once. But “one teacher for a roll and a subject” now needs both tables.")
+add("one-gate", "gates", "One gate is closed for good", "Compare the two tests.", wide=True, tables=one("crew", "train_no, duty, member", DUTY), forms=["BCNF", "3NF"])
+add("cut-seat", "dependencies/split", "The copy disappears", "Two of the three rules are now easy to check. Which one is not?", table=CREW, parts=[dict(name="trained", cols=["member", "duty"], key=["member"]), dict(name="on_board", cols=["train_no", "member"], key=["train_no", "member"])],
+    end="Each member's duty stands once. But “one member for a duty on a train” now needs both tables.")
 add("strict", "gates", "Strict or not?", "Test each table for both forms.", tables=[T("Way back", "ABC", "AB -> C; C -> B"), T("Two keys", "ABCD", "A -> BCD; BC -> AD"), T("Two names", "ABCD", "A -> B; B -> A; AC -> D")], forms=["BCNF", "3NF"])
-CLEAN = dict(name="course", cols=["course_id", "title", "teacher"], key=["course_id"], rows=[r for r in [["C1", "Databases", "Meera"], ["C2", "Networks", "Arun"], ["C3", "Algorithms", "Meera"], ["C4", "Circuits", "Leela"]]])
-add("nothing-left", "hidden", "Search a table in BCNF", "Meera stands there twice. Is that a copy?", wide=True, tables=[dict(name="BCNF", table=CLEAN, fds="course_id -> title, teacher"), dict(name="Only 3NF", table=TEACH, fds=SEAT)])
+CLEAN = sheet("pnr", "train_no", "day", name="booking", only=lambda r: r["pnr"] < 4106)
+add("nothing-left", "hidden", "Search a table in BCNF", "16 Jan stands there twice. Is that a copy?", tables=[dict(name="BCNF", table=CLEAN, fds="pnr -> train_no, day"), dict(name="Only 3NF", table=CREW, fds=DUTY)])
 add("ex-equal", "gates", "Two names for a student", wide=True, tables=one("grade", "roll, name, course, grade", "roll -> name; name -> roll; roll, course -> grade"), forms=["BCNF", "3NF"])
 add("ex-two-ok", "gates", "Two keys that share nothing", tables=one("R", "ABCD", "A -> BCD; BC -> AD"), forms=["BCNF"])
 add("ex-bcnf-zero", "hidden", "Same value, no copy", tables=[dict(name="book", table=dict(name="book", cols=["isbn", "title", "price"], key=["isbn"], rows=[[11, "Optics", 300], [12, "Algebra", 300], [13, "Optics", 450]]), fds="isbn -> title, price")])
-add("ex-lists", "product", "Copies that no arrow makes", x=["course", "C1"], left=["teacher", ["Meera", "Kabir", "Arun"]], right=["book", ["Korth", "Navathe", "Date"]], m=2, n=2)
+STOPS, MEALS = ["Jaipur", "Ajmer", "Abu Road"], ["Thali", "Biryani", "Tea"]
+add("ex-lists", "product", "Copies that no arrow makes", x=["train", 29205], left=["stop", STOPS], right=["meal", MEALS], m=2, n=2)
 
 # ── highest-form ────────────────────────────────────────────────────────────
-add("ladder", "ladder", "Each arrow climbs a ladder", "The lowest rung that is taken is the answer.", tables=one("R", "ABCDE", "AB -> C; C -> D; B -> E"))
+add("ladder", "ladder", "Each arrow climbs a ladder", "The lowest rung that is taken is the answer.", wide=True, tables=one("ticket", "train_no, day, seat_no, pid, phone, class", "train_no, day, seat_no -> pid; pid -> phone; train_no, seat_no -> class"))
 add("rungs", "ladder", "Who holds the table down?", "Three tables, three answers.", tables=[T("Chain", "ABCD", "AB -> C; C -> D"), T("Way back", "ABCD", "AB -> CD; D -> A"), T("Half a key", "ABCD", "AB -> C; A -> D")])
 add("compare", "compare", "Before and after", "Read the lowest rung in each column.", wide=True, tables=[T("old", "ABCD", "AB -> C; B -> D"), T("ABC", "ABC", "AB -> C"), T("BD", "BD", "B -> D")])
 add("rings", "rings", "Four tables, four rings", "Each table fails exactly one more test than the next.", items=[T("AB→C, B→D", "ABCD", "AB -> C; B -> D"), T("A→B, B→C", "ABC", "A -> B; B -> C"), T("AB→C, C→B", "ABC", "AB -> C; C -> B"), T("A→BC", "ABC", "A -> BC")])
@@ -90,10 +89,10 @@ add("ex-all-prime", "rings", "Only prime attributes", items=[T("AB→C, C→A", 
 add("ex-single-key", "rings", "Only one key", items=[T("A→B, B→C", "ABC", "A -> B; B -> C"), T("A→BC", "ABC", "A -> BC")])
 
 # ── lossless-join ───────────────────────────────────────────────────────────
-ENR = dict(name="stay", cols=["roll", "dept", "room"], key=["roll"], rows=[[1, "CS", "R1"], [2, "CS", "R2"], [4, "ME", "R3"]])
-add("two-ways", "rejoin", "Two ways to cut", "Cut on roll first, then on dept.", cases=[
-    dict(name="Share roll", table=ENR, parts=[dict(name="part 1", cols=["roll", "dept"]), dict(name="part 2", cols=["roll", "room"])]),
-    dict(name="Share dept", table=ENR, parts=[dict(name="part 1", cols=["roll", "dept"]), dict(name="part 2", cols=["dept", "room"])])])
+TWO = sheet("pnr", "train_no", "pid", name="booking", only=lambda r: r["pnr"] in (4101, 4104, 4107))
+add("two-ways", "rejoin", "Two ways to cut", "Cut on pnr first, then on train_no.", cases=[
+    dict(name="Share pnr", table=TWO, parts=[dict(name="part 1", cols=["pnr", "train_no"]), dict(name="part 2", cols=["pnr", "pid"])]),
+    dict(name="Share train_no", table=TWO, parts=[dict(name="part 1", cols=["pnr", "train_no"]), dict(name="part 2", cols=["train_no", "pid"])])])
 ABC = dict(name="r", cols=["A", "B", "C"], rows=[[1, 5, 7], [2, 5, 8], [3, 6, 8]])
 add("common", "rejoin", "What do the parts share?", "Is the shared column a key of one part?", cases=[
     dict(name="AB, BC", table=ABC, parts=[dict(name="AB", cols=["A", "B"]), dict(name="BC", cols=["B", "C"])]),
@@ -105,42 +104,46 @@ add("split-lab", "splitLab", "Your own split", "Parts with spaces between them. 
 add("ex-share", "rejoin", "The shared column is a key", cases=[dict(name="R", table=dict(name="r", cols=["A", "B", "C"], rows=[[1, 4, 6], [1, 4, 7], [2, 4, 6]]), parts=[dict(name="AB", cols=["A", "B"]), dict(name="AC", cols=["A", "C"])])])
 add("ex-none", "rejoin", "Nothing shared", cases=[dict(name="R", table=dict(name="r", cols=["A", "B", "C", "D"], rows=[[1, 2, 5, 6], [3, 4, 7, 8]]), parts=[dict(name="AB", cols=["A", "B"]), dict(name="CD", cols=["C", "D"])])])
 add("ex-far-key", "lamps", "The key is seen by closure", splits=[T("R", "ABCDE", "C -> D; D -> E; AB -> C", "ABC", "CDE")])
-add("ex-three", "chase", "Three parts on a chain", splits=[T("R", "ABCD", "A -> B; A -> C; C -> D", "AB", "AC", "CD")])
 add("ex-chase-fails", "chase", "The chase gets stuck", splits=[T("R", "ABCD", "B -> C; D -> A", "AB", "BC", "CD")])
 add("ex-b-meets-b", "chase", "Two b's become one", splits=[T("R", "ABCDE", "A -> B; B -> C; CD -> E; E -> C", "AD", "AB", "BDE", "CE")])
 
 # ── dependency-preservation ─────────────────────────────────────────────────
 add("sees", "preserved", "Each part sees its own arrows", "R2 has no arrow of the list inside. Does it see one all the same?", splits=[T("R", "ABC", "A -> B; B -> C; C -> A", "AB", "BC")])
 add("preserved", "preserved", "Ask the parts in turn", "The set may go from one part to the next and back.", splits=[T("Kept", "ABCD", "A -> B; B -> C; C -> D; D -> A", "AB", "BC", "CD"), T("Lost", "ABCD", "AB -> CD; D -> B", "ACD", "BD")])
-add("lamps", "lamps", "Three questions, three answers", "Move one attribute and see which answer changes.", splits=[T("AB, BC", "ABC", "A -> B; B -> C", "AB", "BC"), T("AB, AC", "ABC", "A -> B; B -> C", "AB", "AC"), T("AC, BC", "ABC", "A -> B; B -> C", "AC", "BC")])
-add("ex-inside", "preserved", "All inside", splits=[T("R", "ABCD", "A -> BC; C -> D", "ABC", "CD")])
+PRICE, PRICE_F = "train_no, seat_no, class, amount", "train_no, seat_no -> class; train_no, class -> amount"
+add("lamps", "lamps", "Three questions, three answers", "Change the split and see which answer changes.", wide=True, splits=[T("Through the class", PRICE, PRICE_F, "train_no, seat_no, class", "train_no, class, amount"),
+    T("Both with the seat", PRICE, PRICE_F, "train_no, seat_no, class", "train_no, seat_no, amount"), T("Through the amount", PRICE, PRICE_F, "train_no, seat_no, amount", "train_no, class, amount")])
 add("ex-around", "preserved", "Kept, but in no part", splits=[T("R", "ABC", "A -> B; B -> C; A -> C", "AB", "BC")])
 add("ex-lost", "preserved", "The left side is torn apart", splits=[T("R", "ABCD", "AB -> C; C -> D; D -> A", "BC", "CD", "AD")])
-add("ex-three-yes", "lamps", "Three times yes", splits=[T("R", "ABCD", "A -> BC; C -> D", "ABC", "CD")])
 add("ex-lossy-kept", "lamps", "All rules kept, and useless", splits=[T("R", "ABCD", "A -> B; C -> D", "AB", "CD")])
 add("ex-not-bcnf", "lamps", "Good, but not BCNF", splits=[T("R", "ABCD", "AB -> C; C -> B; A -> D", "ABC", "AD")])
 
 # ── decomposition ───────────────────────────────────────────────────────────
-add("groups", "synthesis", "Tables grow out of the arrows", "Watch the last step: is a key inside?", tables=one("R", "ABCDE", "A -> BC; C -> D"))
-add("tree", "bcnf", "Cut where BCNF breaks", "The name over a box is the arrow that breaks it.", tables=one("R", "ABCD", "A -> B; B -> C; C -> D"))
+FIVE, FIVE_F = "pnr, pid, pname, train_no, tname", "pnr -> pid, train_no; pid -> pname; train_no -> tname"
+add("groups", "synthesis", "Tables grow out of the arrows", "Watch the last step: is a key inside?", wide=True, tables=one("ticket", FIVE, FIVE_F), names={"pnr, pid, train_no": "booking", "pid, pname": "passenger", "train_no, tname": "train"})
+add("tree", "bcnf", "Cut where BCNF breaks", "The name over a box is the arrow that breaks it.", wide=True, tables=one("ticket", FIVE, FIVE_F))
 add("synthesis", "synthesis", "Four steps to 3NF", "The second table needs a key of its own.", tables=[T("Key inside", "ABCDE", "AB -> C; C -> D; C -> E"), T("Key missing", "ABCD", "A -> B; C -> D"), T("Table in table", "ABC", "AB -> C; C -> B")])
 add("cuts", "bcnf", "Cut until nothing breaks", "In the third table the cut has a price.", tables=[T("Two cuts", "ABCDE", "AB -> C; C -> D; D -> E"), T("Half a key", "ABCD", "AB -> C; B -> D"), T("Way back", "ABC", "AB -> C; C -> B")])
 add("tried", "tried", "All ways to cut one table", "No row will have three times yes.", wide=True, schema="ABC", fds="AB -> C; C -> B", splits=[["ABC"], ["AB", "AC"], ["AB", "BC"], ["AC", "BC"]])
-add("build-lab", "buildLab", "Build tables from your own list", "Run both methods on the same list.", tries=[T("A chain", "ABCD", "A -> B; B -> C; C -> D"), T("Way back", "ABC", "AB -> C; C -> B"), T("Two islands", "ABCD", "A -> B; C -> D")])
+SHEET, FLAT = ", ".join(COLS), "pnr -> pid, train_no, day, seat_no; train_no, day, seat_no -> pnr; pid -> pname, phone; train_no -> tname; train_no, seat_no -> class; train_no, class -> amount"
+assert FLAT == FDS
+add("own-table", "normalise", "Your own table, worked through", "Write any dependencies, with letters or with names. Everything below is computed from them.", wide=True, tries=[dict(name="Booking sheet", fds=FLAT), dict(name="Letters", fds="AB -> C; C -> D; B -> E")], goals=[
+    dict(ask="Write a table with three or more candidate keys.", why="In a circle each member can stand in for the next.", want="keys3", fds="A -> B; B -> C; C -> A"),
+    dict(ask="Write a table that is in 2NF and not in 3NF.", why="The bad arrow starts outside every key and ends in a non-prime column.", want="second", fds="A -> B; B -> C"),
+    dict(ask="Write a table where BCNF loses a dependency.", why="An arrow back into a key: the cut tears the key apart.", want="price", fds="AB -> C; C -> B")])
 add("ex-cover-first", "synthesis", "Why the cover comes first", tables=one("R", "ABC", "A -> B; B -> C; A -> C"))
 add("ex-key-added", "synthesis", "A key table is added", tables=one("R", "ABCD", "A -> C; B -> D"))
 add("ex-lies-inside", "synthesis", "One table lies in another", tables=one("R", "ABCD", "AB -> CD; D -> A"))
-add("ex-one-cut", "bcnf", "One cut", tables=one("R", "ABCD", "A -> BCD; C -> D"))
 add("ex-two-cuts", "bcnf", "Two cuts", tables=one("R", "ABCDE", "A -> B; C -> D"))
 add("ex-price", "bcnf", "A cut with a price", tables=one("R", "ABCD", "ABC -> D; D -> A"))
 add("ex-possible", "tried", "Here all three are possible", wide=True, schema="ABC", fds="A -> B; B -> C", splits=[["ABC"], ["AB", "AC"], ["AB", "BC"], ["AC", "BC"]])
 add("ex-both-orders", "tried", "Two orders of cutting, and a third way", wide=True, schema="ABC", fds="A -> B; C -> B", splits=[["AB", "AC"], ["BC", "AC"], ["AB", "BC", "AC"]])
 
 # ── multivalued ─────────────────────────────────────────────────────────────
-CTB = dict(name="uses", cols=["course", "teacher", "book"], rows=[["C1", "Meera", "Korth"], ["C1", "Meera", "Date"], ["C1", "Kabir", "Korth"], ["C1", "Kabir", "Date"]])
+OFFERS = dict(name="offers", cols=["train", "stop", "meal"], rows=[[29205, a, b] for a in STOPS[:2] for b in MEALS[:2]])
 add("swap", "swap", "Two rows swap their halves", "One row is missing in the second table.", cases=[
-    dict(name="All pairs", table=CTB, x="course", y="teacher"), dict(name="One missing", table={**CTB, "rows": CTB["rows"][:3]}, x="course", y="teacher")])
-add("product", "product", "Two lists that multiply", "Make both lists longer.", x=["course", "C1"], left=["teacher", ["Meera", "Kabir", "Arun"]], right=["book", ["Korth", "Date", "Navathe"]], m=2, n=3)
+    dict(name="All pairs", table=OFFERS, x="train", y="stop"), dict(name="One missing", table={**OFFERS, "rows": OFFERS["rows"][:3]}, x="train", y="stop")])
+add("product", "product", "Two lists that multiply", "Make both lists longer.", x=["train", 29205], left=["stop", STOPS], right=["meal", MEALS], m=2, n=3)
 add("claims", "swap", "Try a claim on rows", "The first table keeps A →→ B, and A gives no single B.", cases=[
     dict(name="Only MVD", table=dict(name="r", cols=["A", "B", "C"], rows=[[1, 1, 1], [1, 1, 2], [1, 2, 1], [1, 2, 2]]), x="A", y="B"),
     dict(name="A → B", table=dict(name="r", cols=["A", "B", "C"], rows=[[1, 5, 1], [1, 5, 2], [2, 6, 1]]), x="A", y="B"),
@@ -154,20 +157,23 @@ add("ex-count", "product", "Three and three", x=["emp", "E1"], left=["skill", ["
 add("ex-5nf", "rejoin", "Three parts are still too few", cases=[dict(name="r", table={**SPJ, "rows": SPJ["rows"][:3]}, parts=SHOP3)])
 
 # ── the big scene: one table from anomalies to its final form ───────────────
-STORY = "roll, name, course_id, title, teacher, marks"
-STORY_F = "roll -> name; course_id -> title, teacher; roll, course_id -> marks"
-SAID = [dict(text="Each student has a roll number and a name", why="The roll number gives the name.", fd="roll -> name"), dict(text="Two students may share a name", why="So the name does not give the roll number. A sentence can forbid an arrow."),
-        dict(text="A course has one title and one teacher", why="The course gives both.", fd="course_id -> title, teacher"), dict(text="A teacher may have several courses", why="So the teacher does not give the course."),
-        dict(text="A student gets one mark in each course", why="Neither the student alone nor the course alone gives the mark. Both together do.", fd="roll, course_id -> marks")]
-add("act-words", "describe", "Sentences become arrows", wide=True, attrs=STORY.split(", "), sentences=SAID)
-add("act-list", "atomic", "A list in a cell", table=dict(name="college", cols=["roll", "name", "course_id"], key=["roll"], rows=[[1, "Asha", ["C1", "C2"]], [2, "Ravi", "C1"], [5, "Divya", ["C1", "C2"]]]), col="course_id", key=["roll", "course_id"], ask="Who takes C2?", depends="roll -> name")
-add("act-copies", "dependencies/repeats", "The copies", wide=True, table=WIDE, fds=["course_id -> title, teacher"])
-add("act-keys", "partial", "Halves of the key", wide=True, tables=one("college", STORY, STORY_F))
-add("act-ladder", "ladder", "The lowest rung", wide=True, tables=one("college", STORY, STORY_F))
-add("act-build", "synthesis", "Three tables", wide=True, tables=one("college", STORY, STORY_F))
-add("act-join", "dependencies/split", "Cut and joined", wide=True, table=WIDE, parts=[dict(name="enrolled", cols=["roll", "course_id", "marks"], key=["roll", "course_id"]), dict(name="course", cols=["course_id", "title", "teacher"], key=["course_id"])])
-add("act-lamps", "lamps", "Three questions", wide=True, splits=[T("college", "roll, name, course_id, title, marks", "roll -> name; course_id -> title; roll, course_id -> marks", "roll, name", "course_id, title", "roll, course_id, marks")])
-FIGS.scene("journey", "From spoken sentences to BCNF", ["act-words", "act-list", "act-copies", "act-keys", "act-ladder", "act-build", "act-join", "act-lamps"], "Eight acts on the college table. Jump to any of them.")
+SAID = [dict(text="A ticket names a passenger, a train, a day and a seat", why="The number of the ticket gives all the others.", fd="pnr -> pid, train_no, day, seat_no"),
+        dict(text="On one day a seat of a train is sold once", why="So these three together name the ticket: a second way to a row.", fd="train_no, day, seat_no -> pnr"),
+        dict(text="A passenger has a name and a phone", why="The number of the passenger gives both.", fd="pid -> pname, phone"), dict(text="Two passengers may share a name", why="So the name does not give the passenger. A sentence can forbid an arrow."),
+        dict(text="A train has one name", why="The number gives the name. The way back carries the same name, so there is no arrow back.", fd="train_no -> tname"),
+        dict(text="A seat of a train belongs to one class", why="The seat number alone is not enough: every train has its own seats.", fd="train_no, seat_no -> class"),
+        dict(text="In a train, each class has one fare", why="Not the ticket decides the fare, but the train and the class.", fd="train_no, class -> amount")]
+assert "; ".join(x["fd"] for x in SAID if "fd" in x) == FLAT
+NAMES = {", ".join(cols): name for name, cols in PARTS.items()}
+add("act-words", "describe", "Sentences become arrows", wide=True, attrs=COLS, sentences=SAID)
+TRIPS = sheet("pnr", "train_no", "tname", "pid", "pname")
+add("act-copies", "dependencies/repeats", "The copies", wide=True, table=TRIPS, fds=["pid -> pname", "train_no -> tname"])
+add("act-keys", "partial", "Parts of the key", wide=True, tables=one("booking_sheet", SHEET, FLAT))
+add("act-ladder", "ladder", "The lowest rung", wide=True, tables=one("booking_sheet", SHEET, FLAT))
+add("act-build", "synthesis", "Five tables", wide=True, tables=one("booking_sheet", SHEET, FLAT), names=NAMES)
+add("act-join", "dependencies/split", "The rows move in", wide=True, table=TRIPS, parts=[dict(name="booking", cols=["pnr", "train_no", "pid"], key=["pnr"]), dict(name="train", cols=["train_no", "tname"], key=["train_no"]), dict(name="passenger", cols=["pid", "pname"], key=["pid"])], end="Each train and each passenger stands in one row. The numbers in booking lead there.")
+add("act-lamps", "lamps", "Three questions", wide=True, splits=[T("booking_sheet", SHEET, FLAT, *(", ".join(c) for c in PARTS.values()))])
+FIGS.scene("journey", "From spoken sentences to BCNF", ["act-words", "list", "act-copies", "act-keys", "act-ladder", "act-build", "act-join", "act-lamps"], "Eight acts on the booking sheet. Jump to any of them.")
 
 if __name__ == "__main__":
     FIGS.write()

@@ -1,0 +1,33 @@
+{
+ "kind": "computer",
+ "view": "pipeline/overlap",
+ "title": "Four baskets of washing",
+ "wide": true,
+ "hint": "Add a basket. How many hours does it cost in each of the two ways?",
+ "data": {
+  "item": "Basket",
+  "n": 4,
+  "stages": [
+   {
+    "v": "W",
+    "name": "the washer",
+    "hue": "io"
+   },
+   {
+    "v": "D",
+    "name": "the dryer",
+    "hue": "alu"
+   },
+   {
+    "v": "F",
+    "name": "the table",
+    "hue": "memory"
+   },
+   {
+    "v": "C",
+    "name": "the cupboard",
+    "hue": "register"
+   }
+  ]
+ }
+}

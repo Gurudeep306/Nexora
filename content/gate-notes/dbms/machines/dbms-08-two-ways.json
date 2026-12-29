@@ -2,36 +2,36 @@
   "kind": "database",
   "view": "forms/rejoin",
   "title": "Two ways to cut",
-  "hint": "Cut on roll first, then on dept.",
+  "hint": "Cut on pnr first, then on train_no.",
   "data": {
     "cases": [
       {
-        "name": "Share roll",
+        "name": "Share pnr",
         "table": {
-          "name": "stay",
+          "name": "booking",
           "cols": [
-            "roll",
-            "dept",
-            "room"
+            "pnr",
+            "train_no",
+            "pid"
           ],
           "key": [
-            "roll"
+            "pnr"
           ],
           "rows": [
             [
-              1,
-              "CS",
-              "R1"
+              4101,
+              29101,
+              1
             ],
             [
-              2,
-              "CS",
-              "R2"
+              4104,
+              29101,
+              2
             ],
             [
-              4,
-              "ME",
-              "R3"
+              4107,
+              29311,
+              4
             ]
           ]
         },
@@ -39,46 +39,46 @@
           {
             "name": "part 1",
             "cols": [
-              "roll",
-              "dept"
+              "pnr",
+              "train_no"
             ]
           },
           {
             "name": "part 2",
             "cols": [
-              "roll",
-              "room"
+              "pnr",
+              "pid"
             ]
           }
         ]
       },
       {
-        "name": "Share dept",
+        "name": "Share train_no",
         "table": {
-          "name": "stay",
+          "name": "booking",
           "cols": [
-            "roll",
-            "dept",
-            "room"
+            "pnr",
+            "train_no",
+            "pid"
           ],
           "key": [
-            "roll"
+            "pnr"
           ],
           "rows": [
             [
-              1,
-              "CS",
-              "R1"
+              4101,
+              29101,
+              1
             ],
             [
-              2,
-              "CS",
-              "R2"
+              4104,
+              29101,
+              2
             ],
             [
-              4,
-              "ME",
-              "R3"
+              4107,
+              29311,
+              4
             ]
           ]
         },
@@ -86,15 +86,15 @@
           {
             "name": "part 1",
             "cols": [
-              "roll",
-              "dept"
+              "pnr",
+              "train_no"
             ]
           },
           {
             "name": "part 2",
             "cols": [
-              "dept",
-              "room"
+              "train_no",
+              "pid"
             ]
           }
         ]

@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "memory/rounds",
+ "title": "A block in rounds",
+ "hint": "More banks, fewer rounds.",
+ "data": {
+  "words": 16,
+  "banks": 4,
+  "first": 60,
+  "next": 10,
+  "unit": "ns"
+ }
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "One shared name too many",
+  "hint": "student and department both have a name.",
+  "data": {
+    "db": "college",
+    "names": [
+      "you name it",
+      "the names decide"
+    ],
+    "asks": {
+      "a": "SELECT roll, building\nFROM student\nJOIN department USING (dept_id)",
+      "b": "SELECT roll, building\nFROM student\nNATURAL JOIN department"
+    },
+    "lit": [
+      [
+        "USING (dept_id)"
+      ],
+      [
+        "NATURAL JOIN"
+      ]
+    ],
+    "say": [
+      "You name the column. Nothing else is compared.",
+      "Now dept_id and name must both be equal. No student is called like the department.",
+      "USING says what you mean, and is as short."
+    ]
+  }
+}

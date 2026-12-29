@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "arbiter/contest",
+ "title": "Three numbers",
+ "wide": true,
+ "data": {
+  "tries": [
+   "0100 0111 0101"
+  ]
+ }
+}

@@ -1,0 +1,51 @@
+{
+  "kind": "database",
+  "view": "index/full",
+  "title": "The thinnest tree of three levels",
+  "data": {
+    "rules": {
+      "type": "b+",
+      "order": 4,
+      "leaf": 3
+    },
+    "start": [
+      [
+        50
+      ],
+      [
+        [
+          30
+        ],
+        [
+          [
+            10,
+            20
+          ]
+        ],
+        [
+          [
+            30,
+            40
+          ]
+        ]
+      ],
+      [
+        [
+          70
+        ],
+        [
+          [
+            50,
+            60
+          ]
+        ],
+        [
+          [
+            70,
+            80
+          ]
+        ]
+      ]
+    ]
+  }
+}

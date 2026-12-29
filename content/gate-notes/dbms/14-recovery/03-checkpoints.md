@@ -17,8 +17,8 @@ sources:
 updated: "2026-12-26"
 ---
 
-The college server has been running for three months, and its log has 40 million records. Then the power fails for a second. Must the restart really repeat every payment since
-October before the first student can log in?
+The booking server has been running for three months, and its log has 40 million records. Then the power fails for a second. Must the restart really repeat every payment since
+October before the first ticket can be sold?
 
 :::why{#why}
 - **The problem:** The log only grows. A page changed in October has surely reached the disk since then, but nothing says so.
@@ -320,4 +320,7 @@ At most **300 s**, five minutes. More checkpoints mean a shorter restart and mor
 - One long transaction keeps the log long.
 :::
 
-Next: ARIES, which takes checkpoints without stopping anybody.
+:::machine{#fig-whole spec="dbms-14-whole" depth="quick"}
+:::
+
+This is the end of the chapter. Beyond GATE, the extra chapter on crashes and many users goes on with ARIES, which takes checkpoints without stopping anybody.

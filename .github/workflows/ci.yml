@@ -99,7 +99,8 @@ jobs:
   server:
     name: Server tests
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # A run takes 9 to 15 minutes, by how fast the runner is. At 15 one was stopped after its last test had passed.
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

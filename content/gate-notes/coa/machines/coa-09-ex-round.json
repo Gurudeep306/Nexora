@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "cache/distance",
+ "title": "Round and round, one too many",
+ "data": {
+  "tries": [
+   "1, 2, 3, 4, 1, 2, 3, 4"
+  ],
+  "ways": 3
+ }
+}

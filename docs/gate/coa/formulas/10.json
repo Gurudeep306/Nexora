@@ -1,0 +1,132 @@
+[
+  {
+    "id": "disk-capacity",
+    "name": "Capacity of a disk",
+    "tex": "\\text{capacity} = \\text{surfaces} \\times \\text{tracks} \\times \\text{sectors} \\times \\text{bytes}",
+    "when": "every track has the same number of sectors",
+    "wrong": "counting platters instead of surfaces",
+    "lesson": "disk-geometry",
+    "derive": "fig-capacity",
+    "example": "ex-capacity"
+  },
+  {
+    "id": "disk-density",
+    "name": "Capacity with equal density",
+    "tex": "\\text{capacity} = \\text{inner track} \\times (1 + 2 + \\dots + n)",
+    "when": "the bits stand equally close and the radii are 1 to n times the inner one",
+    "wrong": "using it for constant angular velocity, where all tracks hold the same",
+    "lesson": "disk-geometry",
+    "derive": "fig-ex-density",
+    "example": "ex-density"
+  },
+  {
+    "id": "sector-number",
+    "name": "Number of a sector",
+    "tex": "n = (c \\times \\text{surfaces} + h) \\times \\text{sectors} + s",
+    "when": "sectors are numbered from 0, cylinder by cylinder",
+    "wrong": "multiplying the surface by the number of surfaces",
+    "lesson": "disk-geometry",
+    "derive": "fig-number",
+    "example": "ex-number"
+  },
+  {
+    "id": "sector-cylinder",
+    "name": "Cylinder of a sector number",
+    "tex": "c = \\left\\lfloor \\frac{n}{\\text{surfaces} \\times \\text{sectors}} \\right\\rfloor",
+    "when": "sectors are numbered from 0, cylinder by cylinder",
+    "wrong": "dividing by the sectors of one track only",
+    "lesson": "disk-geometry",
+    "derive": "fig-ex-last",
+    "example": "ex-last"
+  },
+  {
+    "id": "disk-turn",
+    "name": "Time of one turn",
+    "tex": "\\text{one turn} = \\frac{60{,}000\\ \\text{ms}}{\\text{RPM}}",
+    "when": "the speed is given in turns a minute",
+    "wrong": "taking it for the average wait, which is half of it",
+    "lesson": "disk-time",
+    "derive": "fig-spin",
+    "example": "ex-access"
+  },
+  {
+    "id": "disk-access",
+    "name": "One access to a disk",
+    "tex": "T = \\text{seek} + \\frac{\\text{one turn}}{2} + \\frac{\\text{one turn}}{\\text{sectors on a track}}",
+    "when": "it is not known where the disk stands",
+    "wrong": "waiting a whole turn, or forgetting the seek",
+    "lesson": "disk-time",
+    "derive": "fig-spin",
+    "example": "ex-access"
+  },
+  {
+    "id": "disk-random",
+    "name": "Many random sectors",
+    "tex": "T = n \\times (\\text{seek} + \\text{wait} + \\text{transfer})",
+    "when": "every sector is at a place of its own",
+    "wrong": "paying seek and wait only once",
+    "lesson": "disk-time",
+    "derive": "fig-file",
+    "example": "ex-file"
+  },
+  {
+    "id": "disk-row",
+    "name": "Many sectors in a row",
+    "tex": "T = \\text{seek} + \\text{wait} + n \\times \\text{transfer}",
+    "when": "the sectors stand behind each other and the step to the next track is not counted",
+    "wrong": "paying the wait for every sector",
+    "lesson": "disk-time",
+    "derive": "fig-ex-row",
+    "example": "ex-row"
+  },
+  {
+    "id": "disk-tour",
+    "name": "Tracks in a given order",
+    "tex": "T = \\text{tracks moved} \\times \\text{step} + n \\times (\\text{wait} + \\text{transfer})",
+    "when": "the arm visits given tracks and reads n random sectors",
+    "wrong": "measuring every way from the first track",
+    "lesson": "disk-time",
+    "derive": "fig-ex-tour",
+    "example": "ex-tour"
+  },
+  {
+    "id": "page-levels",
+    "name": "Page size from the levels",
+    "tex": "L \\times (p - e) + p = \\text{bits of the virtual address}",
+    "when": "every table fills exactly one page",
+    "wrong": "taking the bits of an entry for its bytes",
+    "lesson": "virtual-memory-in-hardware",
+    "derive": "fig-split",
+    "example": "ex-page"
+  },
+  {
+    "id": "flat-table",
+    "name": "Size of a flat page table",
+    "tex": "\\text{table size} = \\frac{2^{\\text{virtual bits}}}{\\text{page size}} \\times \\text{entry size}",
+    "when": "there is one level",
+    "wrong": "using the bits of the physical address",
+    "lesson": "virtual-memory-in-hardware",
+    "derive": "fig-ex-table",
+    "example": "ex-flat"
+  },
+  {
+    "id": "tlb-average",
+    "name": "Average time with a TLB",
+    "tex": "T = \\text{TLB} + \\text{memory} + \\text{miss ratio} \\times L \\times \\text{memory}",
+    "when": "there is no cache and no page fault",
+    "wrong": "forgetting the trip for the word itself",
+    "lesson": "virtual-memory-in-hardware",
+    "derive": "fig-ex-tlb",
+    "example": "ex-tlb"
+  },
+  {
+    "id": "page-colours",
+    "name": "Page colours",
+    "tex": "\\text{colours} = \\frac{\\text{cache size} / \\text{ways}}{\\text{page size}}",
+    "when": "the cache is indexed with the virtual address",
+    "wrong": "leaving out the ways, or answering with the number of bits",
+    "lesson": "virtual-memory-in-hardware",
+    "derive": "fig-overlap",
+    "example": "ex-colours"
+  }
+]

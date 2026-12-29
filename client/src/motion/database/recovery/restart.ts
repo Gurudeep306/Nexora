@@ -14,16 +14,16 @@ export function leftOnDisk(log: LogRec[], how: 'all' | 'none'): Values {
   }
   return now
 }
-const lists = (log: LogRec[], known: boolean, beside = false): AnyPanel => ({ id: 'l', kind: 'table', beside, cols: ['Undo', 'Redo', 'Nothing to do'], rows: [{ id: 'l', cells: known ? [set(listOf(log, 'undo')), set(listOf(log, 'redo')), set(listOf(log, 'none'))] : ['?', '?', '?'] }] })
+export const lists = (log: LogRec[], known: boolean, beside = false): AnyPanel => ({ id: 'l', kind: 'table', beside, cols: ['Undo', 'Redo', 'Nothing to do'], rows: [{ id: 'l', cells: known ? [set(listOf(log, 'undo')), set(listOf(log, 'redo')), set(listOf(log, 'none'))] : ['?', '?', '?'] }] })
 const why = (log: LogRec[]) => {
   const f = fates(log)
   const [u, r, o] = [f.filter((x) => x.list === 'undo'), f.filter((x) => x.list === 'redo'), f.filter((x) => x.list === 'none')]
   const cp = lastCheckpoint(log) >= 0
   return [r.length ? `${and(r.map((x) => x.t))} committed${cp ? ' after the checkpoint' : ''}: redo.` : '', u.length ? `${and(u.map((x) => x.t))} ${u.length > 1 ? 'have' : 'has'} no commit record: undo.` : '', o.length ? `${and(o.map((x) => x.t))} ended before the checkpoint: nothing to do.` : ''].filter(Boolean).join(' ')
 }
-const mark = (f: Fix) => `${f.kind}: ${f.value}`
+export const mark = (f: Fix) => `${f.kind}: ${f.value}`
 /** The words for one repair. */
-function fix(f: Fix, log: LogRec[], disk: Values): [string, string] {
+export function fix(f: Fix, log: LogRec[], disk: Values): [string, string] {
   const r = log[f.at] as Write
   const idle = disk[f.x] === f.value ? ` It is ${f.value} already; writing it once more does no harm.` : ''
   return f.kind === 'undo' ? [`Undo record ${f.at + 1}: ${f.x} gets ${f.value} back`, `${r.t} did not commit. Going back from the end, its old value is written.${idle}`] : [`Redo record ${f.at + 1}: ${f.x} becomes ${f.value}`, `${r.t} committed. Going forward, its new value is written.${idle}`]
@@ -78,7 +78,7 @@ export const restart = view<Restart>({
 /** The reader's own log. */
 export const lab = view<{ tries: { name: string; log: string }[] }>({
   controls: (d) => [
-    { kind: 'lines', key: 'log', label: 'Log', tries: d.tries.map((t) => ({ name: t.name, lines: t.log.split(';').map((s) => s.trim()) })), max: 12 },
+    { kind: 'lines', key: 'log', label: 'Log', tries: d.tries.map((t) => ({ name: t.name, lines: t.log.split(';').map((s) => s.trim()) })), max: 400 },
     { kind: 'choice', key: 'disk', label: 'Before the crash', options: [['all', 'Every page went out'], ['none', 'No page went out']] },
   ],
   make: (_, input) => {

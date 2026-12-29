@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Equal for the group, not for the join",
+  "hint": "t holds 1, NULL and NULL.",
+  "data": {
+    "setup": "CREATE TABLE t (x integer);\nINSERT INTO t VALUES (1), (NULL), (NULL);",
+    "names": [
+      "GROUP BY",
+      "Join with itself"
+    ],
+    "asks": {
+      "a": "SELECT x, count(*)\nFROM t\nGROUP BY x\nORDER BY x",
+      "b": "SELECT a.x, count(*)\nFROM t a JOIN t b ON a.x = b.x\nGROUP BY a.x\nORDER BY a.x"
+    },
+    "lit": [
+      [
+        "GROUP BY x"
+      ],
+      [
+        "a.x = b.x"
+      ]
+    ],
+    "say": [
+      "Both NULLs stand in one group of 2.",
+      "ON compares with =. NULL = NULL is unknown, so these rows find no partner and are gone before the groups.",
+      "GROUP BY, DISTINCT and UNION put NULLs together. WHERE and ON do not."
+    ]
+  }
+}

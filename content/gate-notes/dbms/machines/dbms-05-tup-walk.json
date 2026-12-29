@@ -2,49 +2,28 @@
   "kind": "database",
   "view": "calculus/walk",
   "title": "Every row is a candidate",
-  "hint": "Which queries need a second variable?",
+  "hint": "Why does Delhi appear only once in the third query?",
   "wide": true,
   "data": {
     "tables": {
-      "stud": {
-        "cols": "roll* name dept",
-        "rows": [
-          [
-            1,
-            "Asha",
-            "CS"
-          ],
-          [
-            2,
-            "Ravi",
-            "CS"
-          ],
-          [
-            3,
-            "Nisha",
-            "EE"
-          ],
-          [
-            4,
-            "Omar",
-            "ME"
-          ]
-        ]
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name city"
       }
     },
     "called": "name",
     "ask": [
       {
-        "name": "CS",
-        "query": "{ s.name | s ∈ stud ∧ s.dept = 'CS' }"
+        "name": "from Delhi",
+        "query": "{ p.name | p ∈ passenger ∧ p.city = 'Delhi' }"
       },
       {
-        "name": "not CS",
-        "query": "{ s.name | s ∈ stud ∧ ¬(s.dept = 'CS') }"
+        "name": "not from Delhi",
+        "query": "{ p.name | p ∈ passenger ∧ ¬(p.city = 'Delhi') }"
       },
       {
-        "name": "departments",
-        "query": "{ s.dept | s ∈ stud }"
+        "name": "cities",
+        "query": "{ p.city | p ∈ passenger }"
       }
     ]
   }

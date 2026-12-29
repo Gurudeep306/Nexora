@@ -1,0 +1,116 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "Three ways to the top of each pile",
+ "hint": "The way changes, the marked rows stay the same.",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE price (id integer PRIMARY KEY, product text, day date, amount integer); INSERT INTO price VALUES (1, 'Lamp', '2026-01-01', 750), (2, 'Pen', '2026-01-01', 20), (3, 'Mug', '2026-03-01', 250), (4, 'Lamp', '2026-03-05', 700), (5, 'Pen', '2026-03-10', 25);",
+  "asks": {
+   "p": "SELECT id, product, day, amount FROM price ORDER BY product, day DESC",
+   "n": "SELECT id, product, day, amount, row_number() OVER (PARTITION BY product ORDER BY day DESC) AS n FROM price ORDER BY product, day DESC",
+   "l": "SELECT DISTINCT ON (product) id, product, day, amount FROM price ORDER BY product, day DESC"
+  },
+  "steps": [
+   {
+    "title": "DISTINCT ON: the first of each",
+    "text": "ORDER BY puts equal products together and the newest day on top. DISTINCT ON keeps the first row of each product.",
+    "sql": "SELECT DISTINCT ON (product) *\nFROM price\nORDER BY product, day DESC",
+    "lit": [
+     "DISTINCT ON (product)",
+     "ORDER BY product, day DESC"
+    ],
+    "show": [
+     {
+      "of": "p",
+      "as": "p",
+      "name": "price",
+      "soft": [
+       "id"
+      ],
+      "marks": {
+       "4": "yes",
+       "1": "no",
+       "3": "yes",
+       "5": "yes",
+       "2": "no"
+      }
+     }
+    ]
+   },
+   {
+    "title": "ROW_NUMBER: number 1 of each",
+    "text": "The same order, written as a number. The filter keeps the ones. With n <= 3 you would get the last three prices.",
+    "sql": "SELECT * FROM (\n  SELECT *, row_number() OVER (\n    PARTITION BY product\n    ORDER BY day DESC) AS n\n  FROM price) t\nWHERE n = 1",
+    "lit": [
+     "n = 1"
+    ],
+    "show": [
+     {
+      "of": "n",
+      "as": "p",
+      "name": "price",
+      "soft": [
+       "id"
+      ],
+      "lit": {
+       "n": "now"
+      },
+      "marks": {
+       "4": "yes",
+       "1": "no",
+       "3": "yes",
+       "5": "yes",
+       "2": "no"
+      }
+     }
+    ]
+   },
+   {
+    "title": "NOT EXISTS: nothing lies above",
+    "text": "For the old lamp price there is a later one, so it goes. For the row of 5 March there is none.",
+    "sql": "SELECT * FROM price a\nWHERE NOT EXISTS (\n  SELECT 1 FROM price b\n  WHERE b.product = a.product\n    AND b.day > a.day)",
+    "lit": [
+     "b.day > a.day"
+    ],
+    "show": [
+     {
+      "of": "p",
+      "as": "p",
+      "name": "price",
+      "soft": [
+       "id"
+      ],
+      "lit": {
+       "1": "gone",
+       "2": "gone"
+      },
+      "marks": {
+       "4": "yes",
+       "1": "no",
+       "3": "yes",
+       "5": "yes",
+       "2": "no"
+      }
+     }
+    ]
+   },
+   {
+    "title": "One answer",
+    "text": "Three ways of saying the same thing: the row on top of each pile, with all its columns.",
+    "sql": "SELECT DISTINCT ON (product) *\nFROM price\nORDER BY product, day DESC",
+    "show": [
+     {
+      "of": "l",
+      "as": "p",
+      "name": "the answer",
+      "soft": [
+       "id"
+      ]
+     }
+    ],
+    "result": "3 rows"
+   }
+  ]
+ }
+}

@@ -2,69 +2,44 @@
   "kind": "database",
   "view": "calculus/letters",
   "title": "One letter in two places",
-  "hint": "Which columns get the same letter?",
+  "hint": "What if the letter stood in other columns?",
   "wide": true,
   "data": {
     "tables": {
-      "stud": {
-        "cols": "roll* name dept",
-        "rows": [
-          [
-            1,
-            "Asha",
-            "CS"
-          ],
-          [
-            2,
-            "Ravi",
-            "CS"
-          ],
-          [
-            3,
-            "Nisha",
-            "EE"
-          ],
-          [
-            4,
-            "Omar",
-            "ME"
-          ]
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name city",
+        "keep": [
+          "1",
+          "2",
+          "3",
+          "6",
+          "8"
         ]
       },
-      "took": {
-        "cols": "roll* course* marks",
-        "rows": [
-          [
-            1,
-            "C1",
-            92
-          ],
-          [
-            1,
-            "C2",
-            75
-          ],
-          [
-            2,
-            "C1",
-            68
-          ],
-          [
-            3,
-            "C1",
-            95
-          ]
+      "booking": {
+        "of": "booking",
+        "cols": "pid train_no status",
+        "keep": [
+          "4101",
+          "4102",
+          "4103",
+          "4104",
+          "4105",
+          "4106",
+          "4111",
+          "4113"
         ]
       }
     },
     "ask": [
       {
-        "name": "names in C1",
-        "query": "{ ⟨n⟩ | ∃r, d, m (⟨r, n, d⟩ ∈ stud ∧ ⟨r, 'C1', m⟩ ∈ took) }"
+        "name": "on 29205",
+        "query": "{ ⟨n⟩ | ∃i, c, s (⟨i, n, c⟩ ∈ passenger ∧ ⟨i, 29205, s⟩ ∈ booking) }"
       },
       {
-        "name": "over 90",
-        "query": "{ ⟨n, m⟩ | ∃r, d, c (⟨r, n, d⟩ ∈ stud ∧ ⟨r, c, m⟩ ∈ took ∧ m > 90) }"
+        "name": "not confirmed",
+        "query": "{ ⟨n, s⟩ | ∃i, c, t (⟨i, n, c⟩ ∈ passenger ∧ ⟨i, t, s⟩ ∈ booking ∧ s ≠ 'CNF') }"
       }
     ]
   }

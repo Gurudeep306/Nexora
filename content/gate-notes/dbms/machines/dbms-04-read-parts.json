@@ -6,25 +6,14 @@
   "wide": true,
   "data": {
     "tables": {
-      "emp": {
-        "cols": "id* age",
-        "rows": [
-          [
-            "e1",
-            30
-          ],
-          [
-            "e2",
-            25
-          ],
-          [
-            "e3",
-            41
-          ],
-          [
-            "e4",
-            25
-          ]
+      "fare": {
+        "of": "fare",
+        "cols": "train_no amount",
+        "keep": [
+          "29101-CC",
+          "29102-CC",
+          "29205-3A",
+          "29417-3A"
         ]
       }
     },
@@ -32,8 +21,8 @@
     "ask": [
       {
         "name": "all minus losers",
-        "expr": "π[id](emp) − π[emp.id](emp ⋈[emp.age > b.age] ρ[b](emp))",
-        "end": "Everybody without those who have somebody younger: the youngest are left."
+        "expr": "π[train_no](fare) − π[fare.train_no](fare ⋈[fare.amount > b.amount] ρ[b](fare))",
+        "end": "All trains without those that have a cheaper one: the cheapest are left."
       }
     ]
   }

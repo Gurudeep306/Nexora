@@ -1,0 +1,17 @@
+{
+ "kind": "computer",
+ "view": "disk/number",
+ "title": "Count the sectors before it",
+ "hint": "Move to another cylinder.",
+ "wide": true,
+ "data": {
+  "surfaces": 8,
+  "sectors": 32,
+  "cylinders": 10,
+  "at": [
+   3,
+   5,
+   20
+  ]
+ }
+}

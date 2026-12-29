@@ -1,0 +1,8 @@
+{
+  "kind": "computer",
+  "view": "modern/threads",
+  "title": "Four places in every cycle",
+  "wide": true,
+  "hint": "Run A alone, B alone, then both.",
+  "data": {}
+}

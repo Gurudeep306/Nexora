@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "A list of two, typed by hand",
+  "hint": "IN is a row of = with OR between them.",
+  "data": {
+    "db": "college",
+    "sql": "SELECT name, dept_id\nFROM student\nWHERE dept_id IN ('CS', 'ME')"
+  }
+}

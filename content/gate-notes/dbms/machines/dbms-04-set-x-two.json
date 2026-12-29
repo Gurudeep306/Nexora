@@ -1,19 +1,19 @@
 {
   "kind": "database",
   "view": "algebra/atleast",
-  "title": "Courses with at least two students",
+  "title": "Trains with at least two bookings",
   "data": {
     "tables": {
-      "enrolled": {
-        "of": "enrolled",
-        "cols": "roll course_id"
+      "booking": {
+        "of": "booking",
+        "cols": "pnr train_no"
       }
     },
-    "table": "enrolled",
-    "key": "roll",
-    "by": "course_id",
-    "one": "course",
-    "many": "students",
+    "table": "booking",
+    "key": "pnr",
+    "by": "train_no",
+    "one": "train",
+    "many": "bookings",
     "k": 2,
     "most": 5
   }

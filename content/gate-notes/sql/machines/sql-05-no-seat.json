@@ -1,0 +1,23 @@
+{
+  "kind": "sql",
+  "view": "groups/piles",
+  "title": "Three bookings without a seat",
+  "hint": "NULL is not equal to NULL. Watch where the third one goes.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "asks": {
+      "rows": "SELECT pnr, status, seat_no FROM booking WHERE day <= '2027-01-16' ORDER BY pnr",
+      "seat_no": "SELECT seat_no, count(*), count(seat_no) FROM booking WHERE day <= '2027-01-16' GROUP BY seat_no"
+    },
+    "table": "booking",
+    "where": "day <= '2027-01-16'",
+    "keys": [
+      "seat_no"
+    ],
+    "show": [
+      "count(*)",
+      "count(seat_no)"
+    ]
+  }
+}

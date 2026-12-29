@@ -5,7 +5,7 @@
   are loaded.
 */
 import { lazy, Suspense, use, useEffect, useId, useMemo, useState, type ReactNode } from 'react'
-import { Check, Circle } from 'lucide-react'
+import { Check, Circle } from '@/components/icon/lucide'
 import { Figure, type FigureProps, type FigureStage } from '../Figure.tsx'
 import type { Lesson } from '../model.ts'
 import { isNet } from '../network/picture.ts'
@@ -31,9 +31,9 @@ const NetStage = lazy(() => import('../network/NetStage.tsx').then((m) => ({ def
 /** The library's figure; a lesson that carries record pictures or network panels is drawn by its own stage. */
 function Played(props: Omit<FigureProps, 'draw'>) {
   const { lesson } = props
-  const own = (s: FigureStage): ReactNode => (isNet(lesson) ? <NetStage panels={lesson.panels} stage={s} /> : isRecords(lesson) ? <RecordStage pictures={lesson.pictures} stage={s} /> : null)
+  const own = (s: FigureStage): ReactNode => (isNet(lesson) ? <NetStage panels={lesson.panels} stage={s} from={lesson.at} /> : isRecords(lesson) ? <RecordStage pictures={lesson.pictures} stage={s} /> : null)
   const draw: FigureProps['draw'] = (s) => <Suspense fallback={<div className="am-stage" style={{ minHeight: 160 }} />}>{own(s)}</Suspense>
-  return <Figure {...props} draw={isNet(lesson) || isRecords(lesson) ? draw : undefined} />
+  return <Figure {...props} from={isNet(lesson) ? lesson.at : undefined} playOn={isNet(lesson) && lesson.on} draw={isNet(lesson) || isRecords(lesson) ? draw : undefined} />
 }
 
 export function CompilerFigure({ spec }: { spec: CompilerSpec }) {
@@ -89,11 +89,11 @@ function Shown({ spec, view, play = false, onEnd }: { spec: Shell; view: View; p
     const text = String(Math.round(v * 1e6) / 1e6)
     if (text !== input[key]) set(key, text)
   }
-  const handle: InputHandle = { to: (key, v) => number(key, () => v), by: (key, n) => number(key, (now, by) => now + n * by) }
+  const handle: InputHandle = { to: (key, v) => number(key, () => v), by: (key, n) => number(key, (now, by) => now + n * by), put: (key, v) => { if (v !== input[key]) set(key, v) } }
   const small = controls.filter((c) => c.kind === 'choice' || c.kind === 'number')
   return (
     <>
-      {goals.length > 0 && <Goals goals={goals} met={met} />}
+      {goals.length > 0 && <Goals goals={goals} met={met} of={spec.title} />}
       {controls.map((c) => (c.kind === 'text' ? <Line key={c.key} c={c} value={input[c.key]} onSet={(v) => set(c.key, v)} /> : c.kind === 'lines' ? <Lines key={c.key} c={c} value={input[c.key]} onSet={(v) => set(c.key, v)} /> : null))}
       {small.length > 0 && (
         <div className="am-bar">
@@ -110,9 +110,9 @@ function Shown({ spec, view, play = false, onEnd }: { spec: Shell; view: View; p
   )
 }
 
-function Goals({ goals, met }: { goals: Goal[]; met: number[] }) {
+function Goals({ goals, met, of }: { goals: Goal[]; met: number[]; of: string }) {
   return (
-    <section className="cp-goals" aria-label="Your task">
+    <section className="cp-goals" aria-label={`Your task: ${of}`}>
       <p className="cp-goals-n">
         Your task <span>{met.length} of {goals.length}</span>
       </p>

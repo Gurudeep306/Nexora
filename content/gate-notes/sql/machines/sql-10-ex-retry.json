@@ -1,0 +1,56 @@
+{
+ "kind": "sql",
+ "view": "sessions/run",
+ "title": "Refused, and tried again",
+ "hint": "A program that uses this level needs a loop: on error 40001, run the whole transaction again.",
+ "data": {
+  "setup": "CREATE TABLE doctor (id integer PRIMARY KEY, name text, on_call boolean); INSERT INTO doctor VALUES (1, 'Asha', true), (2, 'Ravi', true);",
+  "who": [
+   "Asha",
+   "Ravi"
+  ],
+  "watch": "SELECT * FROM doctor ORDER BY id",
+  "start": "Two doctors are on call. Ravi's transaction will be refused. What does his program do with this error?",
+  "levels": [
+   "serializable"
+  ],
+  "steps": [
+   {
+    "by": 0,
+    "sql": "BEGIN; SELECT count(*) FROM doctor WHERE on_call; UPDATE doctor SET on_call = false WHERE id = 1",
+    "title": "Asha counts 2 and goes off duty",
+    "why": "Both run at Serializable."
+   },
+   {
+    "by": 1,
+    "sql": "BEGIN; SELECT count(*) FROM doctor WHERE on_call; UPDATE doctor SET on_call = false WHERE id = 2",
+    "title": "Ravi counts 2 and goes off duty",
+    "why": "At the same time."
+   },
+   {
+    "by": 0,
+    "sql": "COMMIT",
+    "title": "Asha commits",
+    "why": "She was first."
+   },
+   {
+    "by": 1,
+    "sql": "COMMIT",
+    "title": "Ravi is refused",
+    "why": "The error has the code 40001. It means: your picture does not fit any more, begin again. Everything he wrote is undone."
+   },
+   {
+    "by": 1,
+    "sql": "BEGIN; SELECT count(*) FROM doctor WHERE on_call",
+    "title": "His program begins again",
+    "why": "From the first statement on, with a new picture. Now it counts 1."
+   },
+   {
+    "by": 1,
+    "sql": "ROLLBACK",
+    "title": "He stays",
+    "why": "1 is not enough, so the program ends without a change. The rule holds, and nobody wrote a lock by hand."
+   }
+  ]
+ }
+}

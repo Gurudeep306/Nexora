@@ -1,0 +1,12 @@
+{
+  "kind": "computer",
+  "view": "gpu/split",
+  "title": "One mixture or every mixture",
+  "wide": true,
+  "hint": "Two chips with 16 places each.",
+  "data": {
+    "units": 16,
+    "corners": 4,
+    "work": 112
+  }
+}

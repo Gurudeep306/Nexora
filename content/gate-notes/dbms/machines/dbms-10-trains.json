@@ -1,0 +1,57 @@
+{
+  "kind": "database",
+  "view": "index/entries",
+  "title": "An index on the trains",
+  "hint": "The index is sorted, whatever the order of the file.",
+  "data": {
+    "fixed": true,
+    "rows": [
+      [
+        4101,
+        29101,
+        1
+      ],
+      [
+        4102,
+        29205,
+        1
+      ],
+      [
+        4103,
+        29417,
+        1
+      ],
+      [
+        4104,
+        29101,
+        2
+      ],
+      [
+        4105,
+        29205,
+        3
+      ],
+      [
+        4106,
+        29206,
+        3
+      ],
+      [
+        4107,
+        29311,
+        4
+      ],
+      [
+        4108,
+        29101,
+        5
+      ]
+    ],
+    "id": 0,
+    "by": 1,
+    "field": "train",
+    "per": 2,
+    "want": 29205,
+    "sorted": false
+  }
+}

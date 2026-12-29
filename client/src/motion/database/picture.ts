@@ -163,7 +163,7 @@ export interface PlanPanel extends Base {
 
 /** Transactions that precede or wait for each other; attributes and what they determine. */
 export interface GraphPanel extends Base {
-  kind: 'graph'
+  kind: 'net'
   /** On a ring in this order, or `at` a column and row. */
   nodes: { id: string; name?: string; at?: [col: number, row: number]; tone?: Tone }[]
   edges: { a: string; b: string; label?: string; tone?: Tone }[]
@@ -186,6 +186,30 @@ export interface SchedulePanel extends Base {
   ops: Op[]
   /** Arrows between two operations: a conflict, who read from whom. */
   arrows?: { a: string; b: string; tone?: Tone }[]
+}
+
+/* ------------------------------------------- programs side by side */
+
+export interface SessionLine {
+  id: string
+  who: string
+  /** What is typed or done: "SELECT seats_left …", "read the file". */
+  does: string
+  /** What comes back. Left out while there is no answer yet. */
+  says?: string
+  /** The item this answer flies out of: "panel.table.row.column number". */
+  from?: string
+  /** `says` is a wait, not an answer. */
+  wait?: boolean
+  /** The moment, where two windows do something at the same one: lines with the same number stand side by side. */
+  at?: number
+  tone?: Tone
+}
+/** Two or three windows, each a program or a database session. The lines of all share one time, from top to bottom. */
+export interface SessionsPanel extends Base {
+  kind: 'sessions'
+  who: { id: string; name: string; /** At the right of its bar: "waiting". */ note?: string; tone?: Tone }[]
+  lines: SessionLine[]
 }
 
 /* ----------------------------------------------- ways through a grid */
@@ -273,15 +297,33 @@ export interface BlocksPanel extends Base {
   arrows?: { from: string; to: string; tone?: Tone }[]
 }
 
-/* -------------------------------------------------------------- the disk */
+/* -------------------------------------------------------------- hardware */
 
-/** A platter from above. The arm stands over a track; the wanted block comes round to it. */
-export interface DiskPanel extends Base {
-  kind: 'disk'
-  tracks: number
-  /** The track under the head; 0 is the outermost. */
-  head: number
-  block: { track: number; /** Turns until its beginning is under the head: 0.4, then 0; a little below 0 when it has passed. */ away: number; name?: string; tone?: Tone }
+/** A mark on a picture of hardware: a sector on a track, some pages of a block, a chip. Its name stands at `at`, with a line to `to` (cm of the model). */
+export interface HardwareMark {
+  id: string
+  name?: string
+  tone?: Tone
+  at?: [x: number, y: number, z: number]
+  to?: [x: number, y: number, z: number]
+  /** 0 is the outermost of 5. Cut into sectors; with `sector` one of them is lit. */
+  track?: number
+  sector?: boolean
+  /** The block, its first and its last page (0 is the lowest). */
+  pages?: [block: number, from: number, to: number]
+  chip?: 'controller' | 'memory' | 'flash1' | 'flash2'
+  /** An outline only. */
+  quiet?: boolean
+}
+/** An open hard disk, an SSD or the inside of a flash chip, rendered from a 3D model (scripts/dbms/parts/storage.py). */
+export interface HardwarePanel extends Base {
+  kind: 'hardware'
+  of: 'disk' | 'ssd' | 'flash'
+  /** The track under the head. */
+  head?: number
+  /** Degrees until the lit sector is under the head: 200, then 0; below 0 when it has passed. */
+  away?: number
+  marks?: HardwareMark[]
 }
 
 /* ------------------------------------------------- fields of pairs */
@@ -327,11 +369,12 @@ export type DbPanel =
   | PlanPanel
   | GraphPanel
   | SchedulePanel
+  | SessionsPanel
   | LatticePanel
   | PagesPanel
   | FdsPanel
   | BlocksPanel
-  | DiskPanel
+  | HardwarePanel
   | GridPanel
   | RingPanel
   | CubePanel

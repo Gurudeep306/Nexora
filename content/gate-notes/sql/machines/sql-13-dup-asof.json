@@ -1,0 +1,81 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "What was known on 6 March",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE price (id integer PRIMARY KEY, product text, day date, amount integer); INSERT INTO price VALUES (1, 'Lamp', '2026-01-01', 750), (2, 'Pen', '2026-01-01', 20), (3, 'Mug', '2026-03-01', 250), (4, 'Lamp', '2026-03-05', 700), (5, 'Pen', '2026-03-10', 25);",
+  "asks": {
+   "a": "SELECT id, product, day, amount FROM price ORDER BY product, day DESC",
+   "b": "SELECT id, product, day, amount FROM price WHERE day <= '2026-03-06' ORDER BY product, day DESC",
+   "c": "SELECT DISTINCT ON (product) id, product, day, amount FROM price WHERE day <= '2026-03-06' ORDER BY product, day DESC"
+  },
+  "steps": [
+   {
+    "title": "Later prices were not known",
+    "text": "The pen price of 10 March lies in the future of that day. WHERE removes it first.",
+    "sql": "SELECT DISTINCT ON (product)\n  product, day, amount\nFROM price\nWHERE day <= '2026-03-06'\nORDER BY product, day DESC",
+    "lit": [
+     "WHERE day <= '2026-03-06'"
+    ],
+    "show": [
+     {
+      "of": "a",
+      "as": "p",
+      "name": "price",
+      "soft": [
+       "id"
+      ],
+      "lit": {
+       "5": "bad"
+      },
+      "marks": {
+       "5": "no"
+      }
+     }
+    ]
+   },
+   {
+    "title": "On top of each pile",
+    "text": "Of the prices that remain, the newest of each product is taken. For the pen that is the old one.",
+    "sql": "SELECT DISTINCT ON (product)\n  product, day, amount\nFROM price\nWHERE day <= '2026-03-06'\nORDER BY product, day DESC",
+    "lit": [
+     "DISTINCT ON (product)",
+     "ORDER BY product, day DESC"
+    ],
+    "show": [
+     {
+      "of": "b",
+      "as": "p",
+      "name": "price",
+      "soft": [
+       "id"
+      ],
+      "marks": {
+       "4": "yes",
+       "1": "no",
+       "3": "yes",
+       "2": "yes"
+      }
+     }
+    ]
+   },
+   {
+    "title": "The price list of that day",
+    "text": "If the filter stood outside, after the choice, the pen would be missing: its newest row is from 10 March.",
+    "sql": "SELECT DISTINCT ON (product)\n  product, day, amount\nFROM price\nWHERE day <= '2026-03-06'\nORDER BY product, day DESC",
+    "show": [
+     {
+      "of": "c",
+      "as": "p",
+      "name": "the answer",
+      "soft": [
+       "id"
+      ]
+     }
+    ],
+    "result": "3 rows"
+   }
+  ]
+ }
+}

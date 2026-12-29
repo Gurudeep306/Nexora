@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "index/node",
+  "title": "1000 bytes after the header",
+  "data": {
+    "fixed": true,
+    "form": "inner",
+    "block": 1000,
+    "key": 16,
+    "ptr": 8,
+    "rec": 8
+  }
+}

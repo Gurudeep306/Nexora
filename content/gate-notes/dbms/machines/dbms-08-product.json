@@ -5,23 +5,23 @@
   "hint": "Make both lists longer.",
   "data": {
     "x": [
-      "course",
-      "C1"
+      "train",
+      29205
     ],
     "left": [
-      "teacher",
+      "stop",
       [
-        "Meera",
-        "Kabir",
-        "Arun"
+        "Jaipur",
+        "Ajmer",
+        "Abu Road"
       ]
     ],
     "right": [
-      "book",
+      "meal",
       [
-        "Korth",
-        "Date",
-        "Navathe"
+        "Thali",
+        "Biryani",
+        "Tea"
       ]
     ],
     "m": 2,

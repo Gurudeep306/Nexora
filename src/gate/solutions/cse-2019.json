@@ -565,6 +565,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Fully associative: one set, so the index has 0 bits. That leaves A and D. The offset has 4 bits, so the tag has $32 - 4 = 28$: D.\n\n- **Works when:** the question says fully associative.\n- **Fails when:** the cache has several sets. Then the index takes its bits from the tag.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -641,7 +642,8 @@
           "reason": "DA00 = $1101\\ldots$ has $A_{12} = 1$, which disables CS."
         }
       ],
-      "verification": "$\\text{CFFF} - \\text{C800} + 1 = \\text{0800}_{16} = 2048 = 2^{11}$ ✓."
+      "verification": "$\\text{CFFF} - \\text{C800} + 1 = \\text{0800}_{16} = 2048 = 2^{11}$ ✓.",
+      "shortcut": "Groups of four: 1100, then 1xxx, then two free digits. So C, 8 to F, 00 to FF: C800 to CFFF, option (A).\n\n- **Works when:** the fixed lines are the highest ones.\n- **Fails when:** a line is missing in the select logic. Then there is more than one range."
     },
     "cse-2019-cs-3": {
       "approach": "LR = Left-to-right scan, Rightmost derivation. A bottom-up parser builds that derivation backwards by reductions, i.e. a rightmost derivation in reverse.",
@@ -1315,7 +1317,8 @@
       "pitfalls": [
         "Confusing B+ trees with B trees, where internal nodes do carry record pointers."
       ],
-      "verification": "Standard B+ tree definition (Silberschatz/Korth): record pointers appear only in leaf nodes."
+      "verification": "Standard B+ tree definition (Silberschatz/Korth): record pointers appear only in leaf nodes.",
+      "shortcut": "One sentence decides it: in a B⁺ tree **records hang only on the leaves**. Option B gives them to the non-leaf nodes, so B is not correct.\n\n- **Works when:** the tree is a B⁺ tree.\n- **Fails when:** it is a B-tree. There every node points to records, and D would be the wrong statement."
     },
     "cse-2019-cs-15": {
       "approach": "A pumping length $p$ must make **every** string of length $\\ge p$ pumpable. The string $b^{10}$ cannot be pumped at all, so $p > 10$; then check that 24 works.",
@@ -2967,7 +2970,8 @@
         "number": 160,
         "matchesKey": true
       },
-      "verification": "Blocks per second $= 60\\times10^6/12 = 5\\times10^6$; $\\times 32 = 160\\times10^6$ ✓."
+      "verification": "Blocks per second $= 60\\times10^6/12 = 5\\times10^6$; $\\times 32 = 160\\times10^6$ ✓.",
+      "shortcut": "Once 1, once 3, eight times 1: 12 cycles for 32 bytes. $32 \\times 60 / 12 = 160$ million bytes a second.\n\n- **Works when:** each block is over before the next one begins.\n- **Fails when:** you take only the 8 bus cycles. That gives 240 and forgets the waiting."
     },
     "cse-2019-cs-46": {
       "approach": "With 8 leaves the tree has depth 3. Since $a$ and $b$ are chosen independently, fix $a$ and classify $b$ by the level of their lowest common ancestor.",
@@ -3202,7 +3206,8 @@
       "pitfalls": [
         "Assuming an implicit join on Roll_no — without it, even Rohan and Smita appear."
       ],
-      "verification": "Names are all distinct, so groups = students = 5."
+      "verification": "Names are all distinct, so groups = students = 5.",
+      "shortcut": "Look for the condition between the two tables before you read the marks. There is none, so every student meets every row of Performance. One row with marks above 84 is enough to bring in all 5 names.\n\n- **Works when:** no condition connects the tables, and at least one row passes the filter.\n- **Fails when:** the bridge `S.Roll_no = P.Roll_no` is there. Then only students with such marks count: 2."
     },
     "cse-2019-cs-52": {
       "approach": "Trace the loop: $j$ doubles each iteration and the loop test is $2/j > 0.0625$, i.e. $j < 32$. Count the iterations (one print each).",

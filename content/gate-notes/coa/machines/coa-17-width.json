@@ -1,0 +1,12 @@
+{
+  "kind": "computer",
+  "view": "chipmaking/width",
+  "title": "Where does the current run?",
+  "wide": true,
+  "hint": "Change the fins and the sheets.",
+  "data": {
+    "high": 50,
+    "thick": 6,
+    "sheet": 5
+  }
+}

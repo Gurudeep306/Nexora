@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "alu/slice",
+ "title": "Both answers are there",
+ "data": {
+  "a": "1",
+  "b": "0",
+  "c": "1",
+  "s": 1
+ }
+}

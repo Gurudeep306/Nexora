@@ -1,0 +1,212 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "Three buckets, four looks",
+ "wide": true,
+ "hint": "Count the looks and the buckets separately.",
+ "data": {
+  "steps": [
+   {
+    "title": "Are there any left? Yes, 3",
+    "why": "Asha has to carry three buckets upstairs. She cannot count them from above, so each time she looks before she works.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "she looks",
+       "buckets left",
+       "she works"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "1st time",
+         "3",
+         "carries one"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "",
+         "",
+         ""
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "",
+         "",
+         ""
+        ]
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "",
+         "",
+         ""
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Are there any left? Yes, 2",
+    "why": "She is back downstairs and looks again.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "she looks",
+       "buckets left",
+       "she works"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "1st time",
+         "3",
+         "carries one"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "2nd time",
+         "2",
+         "carries one"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "",
+         "",
+         ""
+        ]
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "",
+         "",
+         ""
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Are there any left? Yes, 1",
+    "why": "The last bucket goes up. But she does not know yet that it was the last one.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "she looks",
+       "buckets left",
+       "she works"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "1st time",
+         "3",
+         "carries one"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "2nd time",
+         "2",
+         "carries one"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "3rd time",
+         "1",
+         "carries one"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "",
+         "",
+         ""
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Are there any left? No",
+    "why": "She had to come down once more to find out. So she looked four times and carried three times.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "she looks",
+       "buckets left",
+       "she works"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "1st time",
+         "3",
+         "carries one"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "2nd time",
+         "2",
+         "carries one"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "3rd time",
+         "1",
+         "carries one"
+        ]
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "4th time",
+         "0",
+         "stops"
+        ],
+        "tone": "now"
+       }
+      ]
+     }
+    ],
+    "result": "3 times work, 4 times looking"
+   }
+  ]
+ }
+}

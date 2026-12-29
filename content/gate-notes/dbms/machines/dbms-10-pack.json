@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "index/pack",
+  "title": "Packed level by level",
+  "hint": "Make the nodes as empty as allowed. Does the height change?",
+  "data": {
+    "records": 4000000,
+    "leaf": 255,
+    "fan": 256
+  }
+}

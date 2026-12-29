@@ -1,18 +1,18 @@
 {
   "kind": "database",
   "view": "algebra/rows",
-  "title": "How many salaries?",
+  "title": "How many different prices?",
   "data": {
     "tables": {
-      "teacher": {
-        "of": "teacher",
-        "cols": "name salary"
+      "fare": {
+        "of": "fare",
+        "cols": "train_no amount"
       }
     },
     "ask": [
       {
-        "name": "salary",
-        "expr": "π[salary](teacher)"
+        "name": "amount",
+        "expr": "π[amount](fare)"
       }
     ]
   }

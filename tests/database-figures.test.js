@@ -14,7 +14,7 @@ const files = () => fs.readdirSync(dir).map((f) => [f.replace('.json', ''), JSON
 
 /** The box of an item, near enough for "is it on the stage"; null for what has no box of its own. */
 const box = (it) => {
-  if (['rect', 'tex', 'window'].includes(it.k)) return [it.x, it.y, it.x + it.w, it.y + it.h];
+  if (['rect', 'img', 'tex', 'window'].includes(it.k)) return [it.x, it.y, it.x + it.w, it.y + it.h];
   if (it.k === 'part') return [it.x - 26, it.y - 20, it.x + 26, it.y + 20];
   if (it.k === 'point') return [it.x - 5, it.y - 5, it.x + 5, it.y + 5];
   if (it.k === 'path') {

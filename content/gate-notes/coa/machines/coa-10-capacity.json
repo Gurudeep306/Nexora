@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "disk/capacity",
+ "title": "From one sector to the whole disk",
+ "hint": "Double the surfaces.",
+ "wide": true,
+ "data": {
+  "surfaces": 8,
+  "tracks": 1024,
+  "sectors": 256,
+  "bytes": 512
+ }
+}

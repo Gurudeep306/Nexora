@@ -1,0 +1,113 @@
+{
+ "kind": "system",
+ "view": "sync/run",
+ "title": "Which lock keeps all three promises?",
+ "wide": true,
+ "hint": "Tap a broken promise to see the shortest order that breaks it, or move the threads yourself.",
+ "data": {
+  "ask": "lock",
+  "first": "broken",
+  "programs": [
+   {
+    "name": "Taking turns",
+    "lines": [
+     "start turn = 0",
+     "P0:",
+     "while (turn != 0)",
+     "critical section",
+     "turn = 1",
+     "remainder section",
+     "repeat",
+     "P1:",
+     "while (turn != 1)",
+     "critical section",
+     "turn = 0",
+     "remainder section",
+     "repeat"
+    ]
+   },
+   {
+    "name": "Flags only",
+    "lines": [
+     "start flag[0] = 0, flag[1] = 0",
+     "P0:",
+     "flag[0] = 1",
+     "while (flag[1])",
+     "critical section",
+     "flag[0] = 0",
+     "remainder section",
+     "repeat",
+     "P1:",
+     "flag[1] = 1",
+     "while (flag[0])",
+     "critical section",
+     "flag[1] = 0",
+     "remainder section",
+     "repeat"
+    ]
+   },
+   {
+    "name": "Peterson",
+    "lines": [
+     "start flag[0] = 0, flag[1] = 0, turn = 0",
+     "P0:",
+     "flag[0] = 1",
+     "turn = 1",
+     "while (flag[1] && turn == 1)",
+     "critical section",
+     "flag[0] = 0",
+     "remainder section",
+     "repeat",
+     "P1:",
+     "flag[1] = 1",
+     "turn = 0",
+     "while (flag[0] && turn == 0)",
+     "critical section",
+     "flag[1] = 0",
+     "remainder section",
+     "repeat"
+    ]
+   },
+   {
+    "name": "Two lines swapped",
+    "lines": [
+     "start flag[0] = 0, flag[1] = 0, turn = 0",
+     "P0:",
+     "turn = 1",
+     "flag[0] = 1",
+     "while (flag[1] && turn == 1)",
+     "critical section",
+     "flag[0] = 0",
+     "remainder section",
+     "repeat",
+     "P1:",
+     "turn = 0",
+     "flag[1] = 1",
+     "while (flag[0] && turn == 0)",
+     "critical section",
+     "flag[1] = 0",
+     "remainder section",
+     "repeat"
+    ]
+   },
+   {
+    "name": "Test and set",
+    "lines": [
+     "start lock = 0",
+     "P0:",
+     "while (TestAndSet(lock))",
+     "critical section",
+     "lock = 0",
+     "remainder section",
+     "repeat",
+     "P1:",
+     "while (TestAndSet(lock))",
+     "critical section",
+     "lock = 0",
+     "remainder section",
+     "repeat"
+    ]
+   }
+  ]
+ }
+}

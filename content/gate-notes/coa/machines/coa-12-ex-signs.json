@@ -1,0 +1,18 @@
+{
+ "kind": "computer",
+ "view": "revision/signs",
+ "title": "Chips, or cache?",
+ "wide": true,
+ "data": {
+  "cases": [
+   {
+    "name": "q",
+    "words": "“A 64 KB memory is built from 16 KB chips.”",
+    "part": "memory",
+    "chapter": "Chapter 8: main memory",
+    "sign": "“Built from chips”: main memory, not the cache",
+    "move": "64/16 = 4 chips, and 2 address lines choose one of them."
+   }
+  ]
+ }
+}

@@ -181,6 +181,8 @@ export interface Cell {
   id?: string
   v: string
   tone?: Tone
+  /** The reader can tap it: it sets this control. */
+  tap?: { label: string; set: { key: string; value: string } }
 }
 export interface BitRow {
   id: string
@@ -341,12 +343,20 @@ export interface LanesPanel extends Base {
   now?: number
 }
 
-export type Panel = MapPanel | TimePanel | HeaderPanel | BitsPanel | LinePanel | UnitPanel | RulerPanel | TablePanel | FormulaPanel | PlotPanel | StatesPanel | LanesPanel | SqlPanel | RelPanel
+/** Kinds of another course (../computer/panels/), registered with addPanels(). */
+type ComputerPanel = import('../computer/picture.ts').ComputerPanel
+/** The Operating Systems figures (../system/panels/). */
+type SystemPanel = import('../system/picture.ts').SystemPanel
+export type Panel = ComputerPanel | SystemPanel | MapPanel | TimePanel | HeaderPanel | BitsPanel | LinePanel | UnitPanel | RulerPanel | TablePanel | FormulaPanel | PlotPanel | StatesPanel | LanesPanel | SqlPanel | RelPanel
 export type PanelKind = Panel['kind']
 
 /** A lesson of the library whose steps are drawn as panels: one list for each frame. */
 export interface NetLesson extends Lesson {
   panels: Panel[][]
+  /** The reader made this step by tapping in the drawing: the figure goes on from here, it does not start again. */
+  at?: number
+  /** With `at`: it plays on from there, up to the reader's next choice. */
+  on?: boolean
 }
 export const isNet = (l: Lesson): l is NetLesson => 'panels' in l
 

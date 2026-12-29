@@ -37,7 +37,7 @@ const documents = (lit: Lit): AnyPanel[] => {
 const keys = (lit: Lit): AnyPanel[] => [{ id: 'k', kind: 'table', cols: ['Key', 'Value: only bytes for the store'], rows: TRIP.map(([o]) => ({ id: `k${o}`, cells: [`ticket:${o}`, `{${nameOf(o)}; ${trainOf(o)}}`], tone: lit(`k${o}`) })) }]
 const graph = (lit: Lit): AnyPanel[] => {
   const p: GraphPanel = {
-    id: 'g', kind: 'graph',
+    id: 'g', kind: 'net',
     nodes: [...PASSENGER.map(([, n], i) => ({ id: n, at: [0, i * 2] as [number, number], tone: lit(n) })), ...TRIP.map(([o], i) => ({ id: o, at: [1.5, i] as [number, number], tone: lit(o) })), ...TRAINS.map((x, i) => ({ id: x, at: [3, i * 2] as [number, number], tone: lit(x) }))],
     edges: TRIP.flatMap(([o]) => [{ a: nameOf(o), b: o, tone: lit(`${nameOf(o)}>${o}`) }, { a: o, b: trainOf(o), tone: lit(`${o}>${trainOf(o)}`) }]),
   }
@@ -169,7 +169,7 @@ export const views: Views = {
       const n = db(d.asks)
       const name = (id: string) => d.nodes.find((x) => x.id === id)?.name ?? id
       const next = (xs: string[]) => [...new Set(d.edges.flatMap(([a, b]) => (xs.includes(a) ? [b] : xs.includes(b) ? [a] : [])))]
-      const show = (now: string[], old: string[]): AnyPanel[] => [{ id: 'g', kind: 'graph', nodes: d.nodes.map((x) => ({ ...x, tone: now.includes(x.id) ? 'now' : old.includes(x.id) ? 'done' : undefined })), edges: d.edges.map(([a, b]) => ({ a, b, tone: (now.includes(a) && old.includes(b)) || (now.includes(b) && old.includes(a)) ? 'now' : undefined })) }]
+      const show = (now: string[], old: string[]): AnyPanel[] => [{ id: 'g', kind: 'net', nodes: d.nodes.map((x) => ({ ...x, tone: now.includes(x.id) ? 'now' : old.includes(x.id) ? 'done' : undefined })), edges: d.edges.map(([a, b]) => ({ a, b, tone: (now.includes(a) && old.includes(b)) || (now.includes(b) && old.includes(a)) ? 'now' : undefined })) }]
       let [seen, front, hop] = [[] as string[], [d.start], 0]
       n.step(`Start at ${name(d.start)}`, 'The lines of a point are stored with it. No table is searched.', show(front, []))
       for (;;) {
@@ -203,7 +203,7 @@ export const views: Views = {
         const seen = new Set(ways.filter((w) => w.trains <= k).map((w) => w.code))
         const just = (a: string, b: string) => now.some((w) => { const p = w.path.slice(-2); return p[0] === a && p[1] === b })
         return [
-          { id: 'g', kind: 'graph', nodes: Object.entries(AT).map(([id, at]) => ({ id, at, tone: now.some((w) => w.code === id) ? 'now' as const : seen.has(id) ? 'done' as const : undefined })), edges: lines.map(([a, b]) => ({ a, b, tone: just(a, b) ? 'now' as const : undefined })) },
+          { id: 'g', kind: 'net', nodes: Object.entries(AT).map(([id, at]) => ({ id, at, tone: now.some((w) => w.code === id) ? 'now' as const : seen.has(id) ? 'done' as const : undefined })), edges: lines.map(([a, b]) => ({ a, b, tone: just(a, b) ? 'now' as const : undefined })) },
           { id: 'r', kind: 'table', beside: true, cols: ['Trains', 'Way'], rows: ways.filter((w) => w.trains <= k).map((w) => ({ id: w.path.join('-'), cells: [`${w.trains}`, w.path.join(' ')], tone: w.trains === k ? 'now' as const : undefined })) },
         ]
       }

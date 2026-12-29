@@ -2290,6 +2290,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Try the options. The rate of L1 is twice that of L2, so only A and D are left. A: $1 + 0.111 \\times (8 + 0.056 \\times 18) = 1 + 0.111 \\times 9 = 2$. No quadratic equation is needed.\n\n- **Works when:** the options give both rates.\n- **Fails when:** it is a numerical question. Then solve $36m^2 + 16m = 1$ for the rate $m$ of L2.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -3641,7 +3642,7 @@
         "number": 4.72,
         "matchesKey": true
       },
-      "shortcut": "Compute the common L2 miss-path time (17 ns) once, then reuse it for both L1 caches.",
+      "shortcut": "One bracket for both halves: $8 + 0.1 \\times 90 = 17$. Mixed miss rate: $0.6 \\times 0.2 + 0.4 \\times 0.1 = 0.16$. So $2 + 0.16 \\times 17 = 4.72$ ns.\n\n- **Works when:** I-cache and D-cache take the same time and share one L2.\n- **Fails when:** the two halves take different times. Then mix the hit times by 60 and 40 as well.",
       "pitfalls": [
         "Using one L1 hit ratio for all reads — the I- and D-caches have different hit ratios.",
         "Forgetting the L2 time on an L2 miss (hierarchical access adds 2 + 8 + 90)."
@@ -3673,7 +3674,7 @@
         "number": 7,
         "matchesKey": true
       },
-      "shortcut": "`> ANY` ≡ `> MIN`, `> ALL` ≡ `> MAX` (and `> ALL` of an empty set is always true).",
+      "shortcut": "No row for Spain: `> ALL` of nothing is true, cross it out. Germany's smallest is 10: `> ANY` means more than 10. Thirteen rows, six of them with exactly 10: $13 - 6 = 7$.\n\n- **Works when:** the list for `ANY` has a value and no `NULL`: use its minimum.\n- **Fails when:** you put `max` in place of `ALL` on the empty list. `max` gives `NULL`, and the answer would be 0.",
       "pitfalls": [
         "Treating `> ALL (empty)` as false (that would give 0).",
         "Using `>=` and counting the 10-goal players."
@@ -3776,7 +3777,8 @@
       "pitfalls": [
         "Dividing 512 by (8 + 2) = 51.2 → 51, which forgets that an internal node has one more pointer than keys."
       ],
-      "verification": "$p = 52$: $52\\cdot2 + 51\\cdot8 = 104 + 408 = 512$ fits exactly; $p = 53$ needs $106 + 416 = 522 > 512$."
+      "verification": "$p = 52$: $52\\cdot2 + 51\\cdot8 = 104 + 408 = 512$ fits exactly; $p = 53$ needs $106 + 416 = 522 > 512$.",
+      "shortcut": "Lend one key to the block and divide by a pointer and a key: $(512 + 8)/(2 + 8) = 520/10 = 52$. It divides without a rest, so the block is filled exactly.\n\n- **Works when:** order means the most children of an inner node.\n- **Fails when:** you divide 512 by 10. That gives 51 and forgets the last pointer."
     },
     "cse-2017-2-cs-50": {
       "approach": "Build the Huffman tree by repeatedly merging the two smallest probabilities, read off each code length (depth), and compute $100 \\times \\sum p_i \\ell_i$.",
@@ -4095,6 +4097,7 @@
         "number": 18,
         "matchesKey": true
       },
+      "shortcut": "The cache holds $512 \\times 32 = 2^9 \\times 2^5 = 2^{14}$ bytes. Tag $= 32 - 14 = 18$.\n\n- **Works when:** direct mapped: add the powers of two of lines and block, and take them from the address.\n- **Fails when:** 512 is the number of sets or ways of another mapping. Then find the number of sets first.",
       "pitfalls": [
         "Using cache size instead of line count for the index."
       ],

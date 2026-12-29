@@ -17,11 +17,11 @@ sources:
 updated: "2026-12-26"
 ---
 
-The office prints a list of all courses with their teachers. Robotics is missing from it. Nobody deleted it: it has no teacher yet, so the join found no partner and dropped it. How do you print a list that forgets nobody?
+The office prints a list of all passengers with their bookings. Zoya is missing from it. Nobody deleted her: she has booked nothing yet, so the join found no partner and dropped the row. How do you print a list that forgets nobody?
 
 :::why{#why}
-- **The problem:** “All courses, with the teacher if there is one.” The join gives only the courses that have one.
-- **The obvious way:** Make a second query for the courses without a teacher and paste both lists together.
+- **The problem:** “All passengers, with their bookings if there are any.” The join gives only those who have one.
+- **The obvious way:** Make a second query for the passengers without a booking and paste both lists together.
 - **Where it hurts:** The two lists have different columns, so $\cup$ refuses. And you must repeat the join only to find out who was left over.
 - **The idea:** Let the join itself keep the lonely rows, and write NULL where the partner would stand.
 :::
@@ -40,7 +40,7 @@ The office prints a list of all courses with their teachers. Robotics is missing
 :::
 
 - The rows with a partner are the same in both answers. An outer join only **adds**.
-- Kabir is still missing: $\mathrel{⟕}$ looks after the left table only.
+- $\mathrel{⟕}$ looks after the left table only. A lonely row on the right would still be lost.
 - The sign shows who is safe: the little lines stand on the side of the table that keeps all its rows.
 
 ## Five joins, one question
@@ -114,20 +114,20 @@ Join as usual. Cross off every row that was used, on both sides. What is not cro
 - **Example:** A tuple with NULLs on **both** sides of the common column cannot appear.
 :::
 
-::::example{#ex-at-least-once view="row" level="easy" title="Departments with their students" adds="every row on the left gives at least one row" depth="quick"}
-$dept$ holds CS, EE and CH. Two students are in CS, one in EE, none in CH. How many rows has $dept \mathrel{⟕} stud$?
+::::example{#ex-at-least-once view="row" level="easy" title="Passengers with their bookings" adds="every row on the left gives at least one row" depth="quick"}
+Take the passengers 2, 6 and 8. Number 2 has two bookings, 6 has one, 8 has none. How many rows has $passenger \mathrel{⟕} booking$?
 
 
-:::step{why="CS has 2 partners, EE has 1."}
+:::step{why="2 has 2 partners, 6 has 1."}
 $2 + 1$ rows
 :::
 
-:::step{why="CH has none and is padded."}
+:::step{why="8 has none and is padded."}
 $1$ row
 :::
 
 :::answer
-**4.** If you now count students per department, do not count the row of CH as one student.
+**4.** If you now count bookings per passenger, do not count the padded row of 8 as one.
 :::
 
 :::machine{#fig-outer-x-count spec="dbms-04-outer-x-count" depth="quick"}
@@ -262,15 +262,15 @@ a row of $s$ that nobody refers to
 ::::
 
 ::::example{#ex-gaps view="row" level="medium" title="Who has taken nothing?" adds="asking for the NULL gives the antijoin" depth="quick"}
-Write “names of students without any course” with an outer join.
+Write “names of passengers without any booking” with an outer join.
 
 
-:::step{why="Keep all students."}
-$stud \mathrel{⟕} took$
+:::step{why="Keep all passengers."}
+$passenger \mathrel{⟕} booking$
 :::
 
-:::step{why="Lonely students have an empty course."}
-$\sigma_{course \text{ is NULL}}$
+:::step{why="Lonely passengers have an empty booking number."}
+$\sigma_{pnr \text{ is NULL}}$
 :::
 
 :::step{why="Only the names."}
@@ -278,7 +278,7 @@ $\pi_{name}$
 :::
 
 :::answer
-$\pi_{name}(\sigma_{course \text{ is NULL}}(stud \mathrel{⟕} took))$: Ravi and Zoya. It is $\pi_{name}(stud \mathrel{▷} took)$. Test a key column of $took$, which is never NULL by itself.
+$\pi_{name}(\sigma_{pnr \text{ is NULL}}(passenger \mathrel{⟕} booking))$: Zoya. It is $\pi_{name}(passenger \mathrel{▷} booking)$. Test a key column of $booking$, which is never NULL by itself.
 :::
 
 :::machine{#fig-outer-x-lonely spec="dbms-04-outer-x-lonely" depth="quick"}

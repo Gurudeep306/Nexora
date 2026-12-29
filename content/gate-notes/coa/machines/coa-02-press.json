@@ -1,0 +1,14 @@
+{
+ "kind": "computer",
+ "view": "cpu/press",
+ "title": "One key press, all the way",
+ "wide": true,
+ "hint": "Press a key of your own. Which numbers change, and which stay?",
+ "data": {
+  "tries": [
+   "A",
+   "g",
+   "7"
+  ]
+ }
+}

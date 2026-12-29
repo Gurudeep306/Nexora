@@ -6,10 +6,10 @@
   "wide": true,
   "data": {
     "start": {
-      "A": 1000,
-      "C": 200
+      "S": 2,
+      "P": 0
     },
-    "do": "start T1; T1 A 1000 500; page A",
+    "do": "start T1; T1 S 2 1; page S",
     "crash": 3,
     "rule": true
   }

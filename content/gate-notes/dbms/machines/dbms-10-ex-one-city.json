@@ -1,0 +1,48 @@
+{
+  "kind": "database",
+  "view": "index/entries",
+  "title": "The passengers from Delhi",
+  "data": {
+    "fixed": true,
+    "rows": [
+      [
+        1,
+        "Delhi"
+      ],
+      [
+        2,
+        "Jaipur"
+      ],
+      [
+        3,
+        "Mumbai"
+      ],
+      [
+        4,
+        "Mumbai"
+      ],
+      [
+        5,
+        "Delhi"
+      ],
+      [
+        6,
+        "Delhi"
+      ],
+      [
+        7,
+        "Jaipur"
+      ],
+      [
+        8,
+        "Ahmedabad"
+      ]
+    ],
+    "id": 0,
+    "by": 1,
+    "field": "city",
+    "per": 2,
+    "want": "Delhi",
+    "sorted": true
+  }
+}

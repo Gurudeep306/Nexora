@@ -13,8 +13,8 @@ needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every statement with a number, every example and every trick is worked out by _checks/dbms/ch02_lessons.py, ch02_tricks.py and ch02_practice.py."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch02_tricks.py."
-  - "The mapping rules checked against Silberschatz, Korth and Sudarshan, Database System Concepts (reduction to relational schemas), and Elmasri and Navathe, Fundamentals of Database Systems (ER-to-relational mapping algorithm)."
-updated: "2026-12-26"
+  - "The mapping rules after Silberschatz, Korth and Sudarshan, Database System Concepts, the authors’ slides of chapter 6 (https://cse.iitkgp.ac.in/~ksrao/pdf/dbms-22/ch6.pdf)."
+updated: "2026-12-29"
 ---
 
 The drawing hangs on the wall and everybody agrees with it. But a database has no boxes and no diamonds. It has tables, and every cell holds one value. The boxes are easy. Where do you put a diamond?
@@ -22,7 +22,7 @@ The drawing hangs on the wall and everybody agrees with it. But a database has n
 :::why{#why}
 - **The problem:** Two boxes become two tables. The connection between them has no place yet.
 - **The obvious way:** Make a table for every symbol, for diamonds too.
-- **Where it hurts:** It works, but each question about a teacher’s department then has to look into three tables.
+- **Where it hurts:** It works, but each question about the passenger of a booking then has to look into three tables.
 - **The idea:** If one side has **at most one** partner, a single column holds it. Only M:N needs a table of its own.
 :::
 
@@ -36,13 +36,13 @@ The drawing hangs on the wall and everybody agrees with it. But a database has n
 
 ## One more column
 
-You have the diagram: many teachers work in one department. Write the two boxes as tables. Then look for a place for *works in*.
+You have the diagram: each booking is made by one passenger. Write the two boxes as tables. Then look for a place for *made by*.
 
 :::machine{#fig-one-column spec="dbms-02-one-column" depth="quick"}
 :::
 
-- At Dept it fails: a cell cannot hold two teachers.
-- At Teacher it works, because the ratio promises **at most one** department for each teacher.
+- At Passenger it fails: a cell cannot hold two bookings.
+- At Booking it works, because the ratio promises **at most one** passenger for each booking.
 
 ## Four ratios, one question
 
@@ -59,7 +59,7 @@ A name tag. If each child has one school, write the school on the child’s tag.
 :::
 
 :::world{#world}
-- **An online shop:** The table of orders has a column `customer_id`. This is the 1:N diamond “places”.
+- **An online shop:** The table of orders has a column `customer_id`. This is a folded 1:N diamond.
 - **Followers:** A social network stores a table of pairs (who, whom). M:N, so nothing shorter is possible.
 - **Tools do it for you:** Design programs turn a diagram into tables by these very rules. To check the result you have to know them.
 - **SQL:** How the tables are declared is the subject of the SQL lessons on `CREATE TABLE` and keys.
@@ -102,7 +102,7 @@ It gets its own table with both keys and `since`.
 :::
 
 :::answer
-`Student(`**`roll`**`, name, hid)`, `Hostel(`**`hid`**`, warden)`, `Club(`**`cid`**`, title)`, `joins(`**`roll, cid`**`, since)`: **4 tables**.
+Student(**roll**, name, hid), Hostel(**hid**, warden), Club(**cid**, title), joins(**roll, cid**, since): **4 tables**.
 :::
 ::::
 
@@ -136,7 +136,7 @@ Members borrow books, M:N, and each loan has a due date. Which columns has the t
 :::
 
 :::answer
-`borrows(`**`mid, isbn`**`, due)`.
+borrows(**mid, isbn**, due).
 :::
 
 :::machine{#fig-x-ticket spec="dbms-02-ex-ticket" depth="quick"}
@@ -155,7 +155,7 @@ The column is an `eid` under a new name.
 :::
 
 :::answer
-`Employee(`**`eid`**`, ename, …)` with a column for the boss’s `eid`. For the person at the top it is **NULL**.
+Employee(**eid**, ename, …) with a column for the boss’s `eid`. For the person at the top it is **NULL**.
 :::
 
 :::machine{#fig-x-boss spec="dbms-02-ex-boss" depth="quick"}
@@ -217,15 +217,15 @@ A triangle can be stored in three ways. Play all three with the same four people
 `Hotel(hno, name)` has several phones. `Room` is weak, with number `rno` and `beds`. A room has an address label made of floor and wing. Write the tables.
 
 :::step{why="It is a strong box."}
-`Hotel(`**`hno`**`, name)`
+Hotel(**hno**, name)
 :::
 
 :::step{why="`phone` is multivalued."}
-`Hotel_phone(`**`hno, phone`**`)`
+Hotel_phone(**hno, phone**)
 :::
 
 :::step{why="It is a weak box, and a composite attribute leaves only its parts."}
-`Room(`**`hno, rno`**`, beds, floor, wing)`
+Room(**hno, rno**, beds, floor, wing)
 :::
 
 :::answer
@@ -274,7 +274,7 @@ Line gets the column `ino`.
 :::
 
 :::answer
-`Line(`**`bno, lno`**`, count, ino)`. In all 3 tables.
+Line(**bno, lno**, count, ino). In all 3 tables.
 :::
 
 :::machine{#fig-x-weak-loan spec="dbms-02-ex-weak-loan" depth="quick"}
@@ -309,6 +309,29 @@ The way with **only the kinds** fails. It needs **total and disjoint**.
 :::practice{id="nx-dbms-02-05-q05" view="row" title="Columns of a small design" depth="quick"}
 :::
 
+
+## The booking office becomes eight tables
+
+In the lesson on weak entity sets the office was drawn: 8 boxes and 11 diamonds. You know every rule for it now.
+
+:::machine{#fig-eight spec="dbms-02-eight" depth="quick"}
+:::
+
+These eight tables stay with you until the end of the course. Each is there because some fact has no other place.
+
+| Table | Key | Why it is there |
+|---|---|---|
+| `station` | code | the city of a station is a fact about the station, not about a train |
+| `train` | train_no | name and time are the same on every day |
+| `fare` | train_no, class | the price belongs to a class, not to a seat |
+| `seat` | train_no, seat_no | a seat exists before anybody books it |
+| `run` | train_no, day | the seats left are counted for each day |
+| `passenger` | pid | a phone number is written once, not in each booking |
+| `booking` | pnr | it joins passenger, run and seat |
+| `payment` | pay_id | one booking can be paid and later refunded |
+
+- `booking` has **one** column `train_no`, although two diamonds bring it. The seat must be in the train of the run, so one value serves both.
+- The rule without a symbol, “a seat is sold once for a day”, becomes a rule on three columns: no two bookings share train, day and seat. The next chapter teaches such rules.
 
 :::summary{#summary title="On one screen"}
 - Each strong box is a table. Composite attributes give their parts, derived ones nothing.

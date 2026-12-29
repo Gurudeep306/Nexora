@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "memory/select",
+ "title": "Read the range",
+ "hint": "Turn A12 round.",
+ "data": {
+  "pattern": "0110xxxxxxxxxxxx",
+  "live": [
+   13,
+   12
+  ]
+ }
+}

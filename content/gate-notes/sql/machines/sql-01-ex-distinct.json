@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Three cities, although many rows are equal",
+  "hint": "DISTINCT runs before LIMIT.",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT DISTINCT city\nFROM passenger\nORDER BY city\nLIMIT 3"
+  }
+}

@@ -1,6 +1,6 @@
 /*
-  Hashing: a fixed number of buckets with overflow blocks, extendible and linear hashing. The hash value is the key itself, read from
-  its last bits (extendible, linear) or by mod (static). Twin: content/gate-notes/_checks/dbms/_lib_hash.py.
+  Hashing: a fixed number of buckets with overflow blocks, and extendible hashing. The hash value is the key itself, read from
+  its last bits (extendible) or by mod (static). Twin: content/gate-notes/_checks/dbms/_lib_hash.py.
 */
 
 /** The last `n` bits of a key: "101". */
@@ -49,42 +49,4 @@ export function extInsert(start: Extendible, key: number): ExtEvent[] {
     t.dir = t.dir.map((d, i) => (d === b.id && i & one ? id : d))
     say('split', b.id, id)
   }
-}
-
-/* ---------------------------------------------------------------- linear */
-
-export interface Linear { /** Buckets at the very start. */ first: number; size: number; level: number; next: number; buckets: number[][] }
-export interface LinEvent { what: 'put' | 'over' | 'split' | 'round'; table: Linear; key: number; at: number; other?: number }
-
-export const linear = (first: number, size: number): Linear => ({ first, size, level: 0, next: 0, buckets: Array.from({ length: first }, () => []) })
-/** Buckets before the split pointer have been split in this round, so they use one bit more. */
-export function linAddress(t: Linear, key: number): number {
-  const n = t.first * 2 ** t.level
-  const b = key % n
-  return b < t.next ? key % (2 * n) : b
-}
-/** A split is made whenever an insert needs a new overflow block. */
-export function linInsert(start: Linear, key: number): LinEvent[] {
-  const t = structuredClone(start)
-  const out: LinEvent[] = []
-  const say = (what: LinEvent['what'], at: number, other?: number) => out.push({ what, key, at, other, table: structuredClone(t) })
-  const b = linAddress(t, key)
-  if (t.buckets[b].includes(key)) throw new Error(`${key} is there already.`)
-  const over = t.buckets[b].length >= t.size && t.buckets[b].length % t.size === 0
-  t.buckets[b].push(key)
-  say(over ? 'over' : 'put', b)
-  if (!over) return out
-  const n = t.first * 2 ** t.level
-  const old = t.buckets[t.next]
-  t.buckets.push(old.filter((k) => k % (2 * n) !== t.next))
-  t.buckets[t.next] = old.filter((k) => k % (2 * n) === t.next)
-  const was = t.next
-  t.next++
-  say('split', was, was + n)
-  if (t.next === n) {
-    t.next = 0
-    t.level++
-    say('round', was)
-  }
-  return out
 }

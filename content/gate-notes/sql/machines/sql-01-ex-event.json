@@ -1,0 +1,63 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "A table without a place for the date",
+  "hint": "What is lost is not in the table any more, so no query can bring it back.",
+  "data": {
+    "setup": "CREATE TABLE a (roll integer, status text); INSERT INTO a VALUES (1, 'present'), (2, 'absent');\nCREATE TABLE a2 (roll integer, status text); INSERT INTO a2 VALUES (1, 'absent'), (2, 'absent');\nCREATE TABLE b (roll integer, day text, status text); INSERT INTO b VALUES (1, 'Mon', 'present'), (1, 'Tue', 'absent'), (2, 'Mon', 'absent'), (2, 'Tue', 'present');",
+    "keys": {
+      "b": [
+        "roll",
+        "day"
+      ]
+    },
+    "asks": {
+      "a": "SELECT * FROM a ORDER BY roll",
+      "a2": "SELECT * FROM a2 ORDER BY roll",
+      "b": "SELECT * FROM b ORDER BY roll, day"
+    },
+    "steps": [
+      {
+        "title": "One row is one student",
+        "text": "It holds one status for each student. On Tuesday, Asha (1) is absent. Where do we write that?",
+        "show": [
+          {
+            "of": "a",
+            "name": "attendance",
+            "lit": {
+              "1.status": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Written over, Monday is gone",
+        "text": "There is one cell for a fact that happens every day. The new value can only replace the old one.",
+        "show": [
+          {
+            "of": "a2",
+            "as": "a",
+            "name": "attendance",
+            "lit": {
+              "1.status": "bad"
+            }
+          }
+        ]
+      },
+      {
+        "title": "One row is one student on one day",
+        "text": "With the day as a column, each day adds rows and nothing is overwritten.",
+        "show": [
+          {
+            "of": "b",
+            "name": "attendance",
+            "lit": {
+              "day": "now"
+            }
+          }
+        ],
+        "result": "2 students × 2 days = 4 rows"
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "The largest value, then its row",
+  "hint": "The inner query gives one number. The outer one looks for it.",
+  "data": {
+    "db": "college",
+    "rows": 8,
+    "sql": "SELECT name, cgpa\nFROM student\nWHERE cgpa = (SELECT max(cgpa)\n              FROM student)"
+  }
+}

@@ -8,7 +8,7 @@ import { cases, chosen, fdsPanel, isAre, list, many, setOf, tablePanel } from '.
 interface Schema { name: string; schema: string; fds: string }
 const read = (s: Schema): [string[], Fd[]] => [attrs(s.schema), fds(s.fds)]
 const wrong = (d: { tables: Schema[] }) => d.tables.flatMap((t) => { const [all, fs] = read(t); return fs.flatMap((f) => [...f.left, ...f.right]).filter((a) => !all.includes(a)).map((a) => `${t.name}: ${a} is not in the schema`) })
-const own: Control = { kind: 'lines', key: 'fds', label: 'Dependencies', tries: [], max: 6 }
+const own: Control = { kind: 'lines', key: 'fds', label: 'Dependencies', tries: [], max: 160 }
 
 function keysRun(all: string[], fs: Fd[]) {
   const { keys, swaps } = exchange(all, fs)
@@ -18,7 +18,7 @@ function keysRun(all: string[], fs: Fd[]) {
   // Beside each other in rows of three, so that a new key has its place from the start.
   const at = (k: number, from: number, fd = -1): AnyPanel[] => [
     fdsPanel(all, fs, (a) => (keys[k]?.includes(a) ? 'now' : core.includes(a) ? 'done' : undefined), (i) => (i === fd ? 'now' : undefined)),
-    { id: 'g', kind: 'graph', nodes: keys.map((x, i) => ({ id: `k${i}`, name: show(x), at: [i % 3, Math.floor(i / 3)] as [number, number], tone: (i === k ? 'now' : i === from ? 'seen' : i <= Math.max(k, from) || k < 0 ? 'done' : undefined) as Tone | undefined })).slice(0, k < 0 ? keys.length : k + 1), edges: swaps.slice(0, k < 0 ? undefined : k).map((s, i) => ({ a: `k${s.from}`, b: `k${i + 1}`, tone: i + 1 === k ? ('now' as const) : undefined })) } satisfies GraphPanel,
+    { id: 'g', kind: 'net', nodes: keys.map((x, i) => ({ id: `k${i}`, name: show(x), at: [i % 3, Math.floor(i / 3)] as [number, number], tone: (i === k ? 'now' : i === from ? 'seen' : i <= Math.max(k, from) || k < 0 ? 'done' : undefined) as Tone | undefined })).slice(0, k < 0 ? keys.length : k + 1), edges: swaps.slice(0, k < 0 ? undefined : k).map((s, i) => ({ a: `k${s.from}`, b: `k${i + 1}`, tone: i + 1 === k ? ('now' as const) : undefined })) } satisfies GraphPanel,
   ]
   n.step(`The first key: ${show(keys[0])}`, `Start with all attributes and leave out what the rest still gives. ${core.length ? `${list(core)} ${isAre(core)} given by nothing, so ${core.length > 1 ? 'they stay' : 'it stays'}.` : 'Every attribute is given by something, so there is no fixed part.'}`, at(0, -1), { result: `${setOf(keys[0])}⁺ = all` })
   swaps.forEach((s, i) => {

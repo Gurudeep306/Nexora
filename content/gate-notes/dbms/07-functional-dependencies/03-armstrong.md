@@ -14,16 +14,16 @@ sources:
   - "Nexora's own text, examples and figures, worked out from the definitions by _checks/dbms/ch07_lessons.py, ch07_tricks.py and ch07_practice.py."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch07_tricks.py."
   - "The definitions checked against Silberschatz, Korth and Sudarshan, Database System Concepts, and Elmasri and Navathe, Fundamentals of Database Systems."
-updated: "2026-12-25"
+updated: "2026-12-29"
 ---
 
-The roll number gives the department. The department gives the building. Nobody has written down that the roll number gives the building, and you are sure of it all the same. What
-gives you the right to be sure?
+The train number gives the station where the train starts. The code of a station gives its name. Nobody has written down that the train number gives the name of the station, and you are
+sure of it all the same. What gives you the right to be sure?
 
 :::why{#why}
 - **The problem:** You have 3 written dependencies. You use a fourth one that seems to follow. A mistake here puts wrong data into a table with 10,000 rows.
 - **The obvious way:** Trust your feeling. “$AB$ gives $C$, so $A$ will surely help to find $C$.”
-- **Where it hurts:** Some feelings are right and some are false, and they look the same. A room and an hour give one course. The room alone does not.
+- **Where it hurts:** Some feelings are right and some are false, and they look the same. A train and a class give one fare. The class alone does not.
 - **The idea:** Agree on a few tiny steps that can never be wrong, and build everything from them. What cannot be built gets a table that breaks it.
 :::
 
@@ -75,7 +75,7 @@ stands on the wall itself.
 :::
 
 :::world{#world}
-- **Query planners:** A database that knows `roll → name` can drop `name` from a sorting by `roll, name`. It uses chains of dependencies to see that.
+- **Query planners:** A database that knows `pid → name` can drop `name` from a sorting by `pid, name`. It uses chains of dependencies to see that.
 - **Design tools:** They derive keys from a few stated dependencies, with a faster method that rests on these three steps.
 - **Law and mathematics:** The same division of work: a few accepted steps, a proof for what follows, one counterexample for what does not.
 :::
@@ -141,7 +141,7 @@ Rows $(0, 0, 0)$ and $(0, 1, 0)$
 :::
 
 :::answer
-**No.** Two students may be in the same department and still have different names.
+**No.** Two passengers may live in the same city and still have different names.
 :::
 
 :::machine{#fig-x-same-target spec="dbms-07-ex-same-target" depth="quick"}

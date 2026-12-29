@@ -1,93 +1,119 @@
 {
   "kind": "database",
   "view": "dependencies/split",
-  "title": "The table falls into two",
+  "title": "The sheet falls into two",
   "hint": "Compare the number of cells before and after.",
   "wide": true,
   "data": {
     "table": {
-      "name": "college",
+      "name": "booking_sheet",
       "cols": [
-        "roll",
-        "course_id",
-        "title",
-        "teacher",
-        "marks"
+        "pnr",
+        "train_no",
+        "pid",
+        "pname",
+        "phone"
       ],
       "key": [
-        "roll",
-        "course_id"
+        "pnr"
       ],
       "rows": [
         [
+          4101,
+          29101,
           1,
-          "C1",
-          "Databases",
-          "Meera",
-          88
+          "Asha Verma",
+          "90000 11001"
         ],
         [
+          4102,
+          29205,
           1,
-          "C2",
-          "Networks",
-          "Arun",
-          75
+          "Asha Verma",
+          "90000 11001"
         ],
         [
+          4103,
+          29417,
+          1,
+          "Asha Verma",
+          "90000 11001"
+        ],
+        [
+          4104,
+          29101,
           2,
-          "C1",
-          "Databases",
-          "Meera",
-          64
+          "Ravi Kumar",
+          "90000 11002"
         ],
         [
+          4105,
+          29205,
+          3,
+          "Meera Nair",
+          "90000 11003"
+        ],
+        [
+          4106,
+          29206,
+          3,
+          "Meera Nair",
+          "90000 11003"
+        ],
+        [
+          4107,
+          29311,
           4,
-          "C5",
-          "Machines",
-          "John",
-          55
+          "Imran Khan",
+          null
         ],
         [
+          4108,
+          29101,
           5,
-          "C1",
-          "Databases",
-          "Meera",
-          95
+          "Divya Rao",
+          "90000 11005"
         ],
         [
+          4110,
+          29417,
           5,
-          "C2",
-          "Networks",
-          "Arun",
-          89
+          "Divya Rao",
+          "90000 11005"
+        ],
+        [
+          4112,
+          29102,
+          7,
+          "John Mathew",
+          "90000 11007"
         ]
       ]
     },
     "parts": [
       {
-        "name": "enrolled",
+        "name": "booking",
         "cols": [
-          "roll",
-          "course_id",
-          "marks"
+          "pnr",
+          "train_no",
+          "pid"
         ],
         "key": [
-          "roll",
-          "course_id"
+          "pnr"
         ]
       },
       {
-        "name": "course",
+        "name": "passenger",
         "cols": [
-          "course_id",
-          "title",
-          "teacher"
+          "pid",
+          "pname",
+          "phone"
         ],
         "key": [
-          "course_id"
+          "pid"
         ]
       }
     ],
-    "end": "Arun takes over C1: one row changes. C6 without students: one new row. Omar leaves: the course stays."
+    "end": "Asha has a new phone: one row changes. Zoya registers: one new row. John cancels: he stays a passenger."
   }
 }

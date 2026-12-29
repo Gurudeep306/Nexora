@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "The NULL goes before the counting",
+  "hint": "NULL <> 10 is unknown, so WHERE does not let this row pass.",
+  "data": {
+    "setup": "CREATE TABLE t (x integer);\nINSERT INTO t VALUES (10), (20), (NULL), (30);",
+    "sql": "SELECT count(*), count(x)\nFROM t\nWHERE x <> 10"
+  }
+}

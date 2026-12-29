@@ -17,11 +17,11 @@ sources:
 updated: "2026-12-25"
 ---
 
-3NF let one arrow pass because it ends in a prime attribute. The database does not care why it was allowed. “DB” stands beside Meera in every row, and if Meera changes to another subject, all of
+3NF let one arrow pass because it ends in a prime attribute. The database does not care why it was allowed. “tickets” stands beside Sunil in every row, and if Sunil is trained for another duty, all of
 them must change. Can we close the second gate too?
 
 :::why{#why}
-- **The problem:** `teacher → subject` in the table `learns(roll, subject, teacher)`. It is in 3NF, and it still makes copies.
+- **The problem:** `member → duty` in the staff plan `crew(train_no, duty, member)`. It is in 3NF, and it still makes copies.
 - **The obvious way:** Say that 3NF is good enough and live with the copies.
 - **Where it hurts:** Copies of a prime attribute drift apart just like any others.
 - **The idea:** Close the second gate for good. Every arrow must start from a superkey. Then ask what this costs.
@@ -41,17 +41,17 @@ The same table meets both tests. Change between them.
 :::machine{#fig-one-gate spec="dbms-08-one-gate" depth="quick"}
 :::
 
-- Under 3NF, `teacher → subject` passes, since `subject` is in the key `roll, subject`.
+- Under 3NF, `member → duty` passes, since `duty` is in the key `train_no, duty`.
 - Under BCNF nobody asks about the right side any more.
 - BCNF is the stricter test: what passes BCNF passes 3NF.
 
 ## What does the cut cost?
 
-You move `teacher, subject` into its own table. The copies are gone. Is anything else gone?
+You move `member, duty` into its own table. The copies are gone. Is anything else gone?
 
-1. **Check the copies.** Each teacher has one row. Good.
-2. **Check that the tables join back.** They share `teacher`, a key of the new table. Good.
-3. **Check the old rules.** “One teacher for a student in a subject” spoke of three columns. *No table holds all three any more.* This rule now needs a join.
+1. **Check the copies.** Each member has one row. Good.
+2. **Check that the tables join back.** They share `member`, a key of the new table. Good.
+3. **Check the old rules.** “One member for each duty on a train” spoke of three columns. *No table holds all three any more.* This rule now needs a join.
 
 :::machine{#fig-cut-seat spec="dbms-08-cut-seat" depth="quick"}
 :::
@@ -237,7 +237,7 @@ Copies **from functional dependencies**: zero in BCNF. Copies of any kind: BCNF 
 
 - **Works when:** the question names the source of the redundancy.
 - **Fails when:** it says only “redundancy”. A table with two independent lists is in BCNF and still full of copies.
-- **Example:** `uses(course, teacher, book)` with all pairs written down: no dependency, BCNF, many copies.
+- **Example:** `offers(train, stop, meal)` with all pairs written down: no dependency, BCNF, many copies.
 :::
 
 ::::example{#ex-two-cols view="row" level="easy" title="Two columns" adds="small tables need no test" depth="quick"}
@@ -274,7 +274,7 @@ none
 ::::
 
 ::::example{#ex-lists view="row" level="gate" title="In BCNF, and full of copies" adds="BCNF is blind to independent lists" depth="quick"}
-Course C1 has 2 teachers and 2 books, and every pair is one row of `uses(course, teacher, book)`. Which form, and how many rows disappear if you keep two lists?
+Train 29205 has 2 stops and 2 meals, every meal is sold at every stop, and each pair is one row of `offers(train, stop, meal)`. Which form, and how many rows disappear if you keep two lists?
 
 
 :::step{why="No attribute gives another, so all three form the key."}
@@ -282,7 +282,7 @@ BCNF
 :::
 
 :::step{why="One table: $2 \cdot 2 = 4$ rows. Two lists: $2 + 2 = 4$ rows."}
-With 3 teachers: 6 against 5
+With 3 stops: 6 against 5
 :::
 
 :::answer

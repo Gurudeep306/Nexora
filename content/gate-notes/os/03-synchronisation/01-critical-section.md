@@ -148,6 +148,17 @@ Follow the bad interleaving in the animation: P loads 0, Q loads 0 (both registe
 :::viz{#outcomes-viz spec="os-critical-section-outcomes" mode="animate" depth="standard"}
 :::
 
+**Try it: be the scheduler.** Now you decide who moves next. Tap the key under a thread, and one machine step of it runs.
+
+:::machine{#fig-race spec="os-03-race" depth="quick"}
+:::
+
+- **Try to get 2.** It works only if one thread does all three steps before the other one loads. That is 2 of the 20 orders. The other 18 lose an update.
+- **Tap a result** in the list, and you see an order that gives it.
+- **Different variables:** the same mixing, and nothing is ever lost. Mixing does no harm alone; it needs something shared that is written.
+- **GATE 2015:** the list shows the three values that B can end with.
+- **Write your own:** put in the statements of a question and read off every possible value.
+
 :::intuition{#interleaving-def title="Where interleavings come from" depth="standard"}
 The scheduler can switch after any instruction: when a time slice ends, when a process blocks for I/O, when a more important one becomes ready. At each of these places, instructions of others can slip in.
 
@@ -603,14 +614,14 @@ When each process does one read-modify-write of the form `x = x + delta`, the fi
 ### Worked examples
 
 ::::example{#ex-num-1 level="medium" title="Two updates, one shared variable" depth="standard"}
-X = 10. P does `X = X + 5` (load/add/store), Q does `X = X * 2` (load/mul/store). Each statement is atomic. Which final values of X are possible?
+X = 10. P does `X = X + 5` (load/add/store), Q does `X = X * 2` (load/mul/store). Each load, add, mul and store is atomic. Which final values of X are possible?
 
-:::step{why="6 interleavings of 3+3 statements. The final value is the last store: (load value of last storer) op its constant."}
+:::step{why="C(6,3) = 20 interleavings of 3+3 machine steps. The final value is the last store: (load value of last storer) op its constant."}
 Last store P: loaded 10 → 15, or loaded 20 → 25. Last store Q: loaded 10 → 20, or loaded 15 → 30.
 :::
 
 :::answer
-{15, 20, 25, 30}. Check by enumeration: 6 orders give finals 15, 20, 25, 30 (with repeats).
+{15, 20, 25, 30}. Check by enumeration: the 20 orders give 15 and 20 nine times each, and 25 and 30 once each.
 :::
 ::::
 

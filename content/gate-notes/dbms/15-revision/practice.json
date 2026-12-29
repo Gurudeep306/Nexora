@@ -1,0 +1,1739 @@
+[
+  {
+    "id": "nx-dbms-15-03-q11",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A coach has a number such as B2, a type and a number of berths. Coach numbers begin again in every train, so `COACH` is a weak entity set of `TRAIN(train_no, name)`. What is the primary key of the table for `COACH`?",
+    "options": [
+      {
+        "l": "A",
+        "t": "{`coach_no`}"
+      },
+      {
+        "l": "B",
+        "t": "{`train_no`, `coach_no`}"
+      },
+      {
+        "l": "C",
+        "t": "{`train_no`}"
+      },
+      {
+        "l": "D",
+        "t": "{`train_no`, `coach_no`, `type`}"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Two trains may both have a coach B2. So `coach_no` alone does not name one coach.",
+      "A weak entity set borrows the key of its owner: `train_no`.",
+      "Together with its own partial key this is {`train_no`, `coach_no`}. The type is not needed: the pair already names one coach."
+    ],
+    "concept": "Key of a weak entity = key of the owner + partial key.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "B2 exists in many trains."
+      },
+      {
+        "answer": "D",
+        "why": "This is a superkey, but not a minimal one."
+      }
+    ],
+    "blocks": [],
+    "revise": "weak-entities",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q12",
+    "type": "NAT",
+    "marks": 1,
+    "text": "$S(\\underline{B}, C)$ has 45 rows. $R(A, B)$ has 120 rows, and $R.B$ is a foreign key to $S$. In 17 rows of $R$ the value of $B$ is NULL. How many rows has $R \\bowtie S$?",
+    "answer": 103,
+    "solution": [
+      "A foreign key that is not NULL finds its row in $S$. $B$ is the key there, so it finds exactly one.",
+      "A NULL is equal to nothing, so these 17 rows find no partner.",
+      "$120 - 17 = 103$. The 45 plays no part."
+    ],
+    "concept": "Along a foreign key, every row that is not NULL finds exactly one partner.",
+    "common_wrong": [
+      {
+        "answer": 120,
+        "why": "The rows with NULL do not join."
+      },
+      {
+        "answer": 45,
+        "why": "Several rows of $R$ may point at the same row of $S$."
+      }
+    ],
+    "blocks": [],
+    "revise": "join-sizes",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q13",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "All transactions follow the basic two-phase locking protocol. Locks may be released before the commit. What is certain for every schedule that comes out?",
+    "options": [
+      {
+        "l": "A",
+        "t": "There is no deadlock."
+      },
+      {
+        "l": "B",
+        "t": "It is conflict serializable."
+      },
+      {
+        "l": "C",
+        "t": "It is recoverable."
+      },
+      {
+        "l": "D",
+        "t": "No abort can cascade."
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Order the transactions by the moment of their last lock. Every conflict points forward in this order, so there is no cycle: the schedule is conflict serializable.",
+      "A released item can be read before the commit. So the schedule may be not recoverable, and an abort may cascade.",
+      "Two transactions can each hold what the other one wants. So a deadlock is possible."
+    ],
+    "concept": "Basic 2PL gives serializability and nothing more.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "For this, the X locks must be kept until the commit: strict 2PL."
+      },
+      {
+        "answer": "A",
+        "why": "Only taking all locks at the start, or a fixed order, prevents it."
+      }
+    ],
+    "blocks": [],
+    "revise": "two-phase-locking",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q14",
+    "type": "NAT",
+    "marks": 2,
+    "text": "In an ER diagram, `PASSENGER` has a multivalued attribute `phone`. The relationship *makes* joins `PASSENGER` (1) and `BOOKING` (N), *for* joins `BOOKING` (N) and `TRAIN` (1), and *stops* joins `TRAIN` (M) and `STATION` (N). `BOOKING` takes part totally in *makes* and in *for*. All four entity sets are strong and have an attribute that is their key. What is the smallest number of tables, all in 1NF?",
+    "answer": 6,
+    "solution": [
+      "Four strong entity sets give 4 tables.",
+      "*makes* and *for* are one-to-many. Their keys go as foreign keys into `BOOKING`, on the N side: no new table.",
+      "*stops* is many-to-many: 1 more table.",
+      "A multivalued attribute does not fit into one cell: 1 more table for `phone`.",
+      "$4 + 1 + 1 = 6$"
+    ],
+    "concept": "One-to-many needs a column, many-to-many and multivalued need a table.",
+    "common_wrong": [
+      {
+        "answer": 8,
+        "why": "The two one-to-many relationships need no table of their own."
+      },
+      {
+        "answer": 5,
+        "why": "The phones were forgotten."
+      }
+    ],
+    "blocks": [],
+    "revise": "fewest-tables",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q15",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$R(A, B, C, D, E)$ has the dependencies $AB \\to C$, $C \\to D$ and $D \\to B$. Which of these are candidate keys of $R$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$ABE$"
+      },
+      {
+        "l": "B",
+        "t": "$ACE$"
+      },
+      {
+        "l": "C",
+        "t": "$AE$"
+      },
+      {
+        "l": "D",
+        "t": "$ADE$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "$A$ and $E$ stand on no right side, so both are in every key.",
+      "$\\{A, E\\}^+ = AE$: not yet a key.",
+      "Add $B$: $ABE \\to C \\to D$, everything. Add $C$: $ACE \\to D \\to B$, everything. Add $D$: $ADE \\to B$, then $AB \\to C$, everything.",
+      "Each of the three has only $AE$ and one more letter, so nothing can be left out.",
+      "**Faster:** first write down what is on no right side. Then add one letter at a time."
+    ],
+    "concept": "What stands on no right side is in every key.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "$C$ and $D$ lead back to $B$, so they can take its place."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "$AE$ alone reaches nothing new."
+      }
+    ],
+    "blocks": [],
+    "revise": "candidate-keys",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q16",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R$ has 5 attributes $A, B, C, D, E$. Its only candidate keys are $AB$ and $BC$. How many superkeys has $R$?",
+    "answer": 12,
+    "solution": [
+      "A superkey holds $AB$ or $BC$.",
+      "With $AB$ inside: the other 3 letters are free, $2^3 = 8$. With $BC$ inside: also 8.",
+      "Both inside means $ABC$: $2^2 = 4$ sets were counted twice.",
+      "$8 + 8 - 4 = 12$"
+    ],
+    "concept": "Add for each key, take away what holds both.",
+    "common_wrong": [
+      {
+        "answer": 16,
+        "why": "The sets that hold $ABC$ were counted twice."
+      },
+      {
+        "answer": 14,
+        "why": "The overlap has $2^2 = 4$ sets, not 2."
+      }
+    ],
+    "blocks": [],
+    "revise": "counting-superkeys",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q17",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$R(A, B, C, D)$ has the dependencies $AB \\to CD$ and $C \\to B$. All values are atomic. Which is the highest normal form of $R$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "1NF"
+      },
+      {
+        "l": "B",
+        "t": "2NF"
+      },
+      {
+        "l": "C",
+        "t": "3NF"
+      },
+      {
+        "l": "D",
+        "t": "BCNF"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Keys: $AB^+ = ABCD$. $AC^+ = ACB$, then $D$: also everything. So the keys are $AB$ and $AC$.",
+      "$AB \\to CD$ has a key on its left side: fine for all forms.",
+      "$C \\to B$: $C$ is no superkey, so $R$ is not in BCNF.",
+      "But $B$ is prime, because it is in the key $AB$. So 3NF holds."
+    ],
+    "concept": "3NF forgives a dependency whose right side is prime.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "$C$ alone is not a superkey."
+      },
+      {
+        "answer": "B",
+        "why": "$C$ is a part of the key $AC$, but $B$ is prime, so 2NF and 3NF are not broken."
+      }
+    ],
+    "blocks": [],
+    "revise": "highest-form",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q18",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`booking`, a part of it:\n\n| pid | train_no | status |\n|---|---|---|\n| 1 | 29101 | CNF |\n| 1 | 29205 | CNF |\n| 1 | 29417 | CNF |\n| 2 | 29101 | CNF |\n| 3 | 29205 | CNF |\n| 5 | 29101 | CNF |\n| 5 | 29205 | WL |\n| 5 | 29417 | CNF |\n| 6 | 29101 | WL |\n\nHow many rows has $\\pi_{pid}(booking) - \\pi_{pid}(\\sigma_{status \\ne 'CNF'}(booking))$?",
+    "answer": 3,
+    "solution": [
+      "$\\pi_{pid}(booking) = \\{1, 2, 3, 5, 6\\}$: a set, so each number once.",
+      "The rows that are not CNF belong to 5 and 6.",
+      "$\\{1, 2, 3, 5, 6\\} - \\{5, 6\\} = \\{1, 2, 3\\}$: 3 rows. These are the passengers whose bookings are **all** confirmed."
+    ],
+    "concept": "All minus those with a counterexample gives “only”.",
+    "common_wrong": [
+      {
+        "answer": 5,
+        "why": "This is the number of passengers with at least one booking here."
+      },
+      {
+        "answer": 4,
+        "why": "These are the passengers with at least one CNF: 5 is one of them, and must go."
+      },
+      {
+        "answer": 7,
+        "why": "The projection removes copies."
+      }
+    ],
+    "blocks": [],
+    "revise": "set-operations",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q19",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`booking`, a part of it:\n\n| pid | train_no | status |\n|---|---|---|\n| 1 | 29101 | CNF |\n| 1 | 29205 | CNF |\n| 1 | 29417 | CNF |\n| 2 | 29101 | CNF |\n| 3 | 29205 | CNF |\n| 5 | 29101 | CNF |\n| 5 | 29205 | WL |\n| 5 | 29417 | CNF |\n| 6 | 29101 | WL |\n\nHow many rows does this query return?\n\n```sql\nSELECT train_no\nFROM booking\nWHERE status = 'CNF'\nGROUP BY train_no\nHAVING count(*) > 2;\n```",
+    "answer": 1,
+    "solution": [
+      "`WHERE` works first, on single rows. 7 rows stay.",
+      "Groups: 29101 has 3 rows, 29205 has 2, 29417 has 2.",
+      "`HAVING count(*) > 2` keeps only 29101."
+    ],
+    "concept": "WHERE before the groups, HAVING after them.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "Without the `WHERE`, 29205 would have 3 rows."
+      },
+      {
+        "answer": 3,
+        "why": "More than 2, not at least 2."
+      }
+    ],
+    "blocks": [],
+    "revise": "extended-algebra",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q20",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`passenger` has 8 rows. `phone` is UNIQUE, one row has NULL there, and one row has '90000 11001'. What number does this query return?\n\n```sql\nSELECT count(*)\nFROM passenger\nWHERE phone\n  <> '90000 11001';\n```",
+    "answer": 6,
+    "solution": [
+      "For the row with this phone the condition is false.",
+      "For the row with NULL it is **unknown**. `WHERE` keeps only what is true.",
+      "$8 - 1 - 1 = 6$"
+    ],
+    "concept": "A comparison with NULL is unknown, and WHERE drops it.",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "The row with NULL is dropped as well."
+      },
+      {
+        "answer": 1,
+        "why": "This would be `=`, not `<>`."
+      }
+    ],
+    "blocks": [],
+    "revise": "select-project",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q21",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Of the columns used here, only `booking.pid` may be NULL. Which queries always return the `pid` of all passengers without any booking, whatever the tables hold?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`SELECT pid FROM passenger WHERE pid NOT IN (SELECT pid FROM booking)`"
+      },
+      {
+        "l": "B",
+        "t": "`SELECT pid FROM passenger p WHERE NOT EXISTS (SELECT 1 FROM booking b WHERE b.pid = p.pid)`"
+      },
+      {
+        "l": "C",
+        "t": "`SELECT p.pid FROM passenger p LEFT JOIN booking b ON b.pid = p.pid WHERE b.pid IS NULL`"
+      },
+      {
+        "l": "D",
+        "t": "`SELECT pid FROM passenger EXCEPT SELECT pid FROM booking`"
+      }
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: if one `booking.pid` is NULL, then `pid NOT IN (…)` is never true, and the result is empty.",
+      "B: a row of `booking` with NULL never fulfils `b.pid = p.pid`, so it does no harm.",
+      "C: a passenger without a partner gets NULL in `b.pid`, and only these rows stay.",
+      "D: `EXCEPT` takes the numbers away one by one. A NULL in the second list takes nothing away."
+    ],
+    "concept": "NOT IN fails as soon as the list holds a NULL.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "With a NULL in the list, A returns nothing."
+      },
+      {
+        "answer": [
+          "B",
+          "D"
+        ],
+        "why": "The rows without a partner carry NULL, so C works too."
+      }
+    ],
+    "blocks": [],
+    "revise": "outer-joins",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q22",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A B+ tree has blocks of 2048 bytes. A key takes 14 bytes and a block pointer 8 bytes. The order $p$ is the largest number of pointers in an inner node. What is $p$?",
+    "answer": 93,
+    "solution": [
+      "$p$ pointers have $p - 1$ keys between them.",
+      "$8p + 14(p - 1) \\le 2048$",
+      "$22p \\le 2062$, so $p \\le 93.7$ and $p = 93$.",
+      "**Faster:** add one key to the block, then divide by the pair: $\\lfloor (2048 + 14) / 22 \\rfloor = 93$."
+    ],
+    "concept": "One pointer more than keys.",
+    "common_wrong": [
+      {
+        "answer": 94,
+        "why": "94 pointers need $752 + 1302 = 2054$ bytes."
+      },
+      {
+        "answer": 92,
+        "why": "This is the number of keys."
+      }
+    ],
+    "blocks": [],
+    "revise": "index-sizes",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q23",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A B+ tree on a key holds entries for 500000 records. A leaf holds at most 100 entries, and an inner node has at most 80 children. What is the smallest possible number of levels, with the root and the leaves counted?",
+    "answer": 3,
+    "solution": [
+      "Leaves: $500000 / 100 = 5000$.",
+      "Level above: $\\lceil 5000 / 80 \\rceil = 63$ nodes.",
+      "Level above that: $\\lceil 63 / 80 \\rceil = 1$, the root.",
+      "Leaves, one inner level, root: 3 levels."
+    ],
+    "concept": "Divide by the fan-out until one node is left.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "One root has room for 80 leaves only."
+      },
+      {
+        "answer": 4,
+        "why": "63 nodes fit under one root."
+      }
+    ],
+    "blocks": [],
+    "revise": "index-sizes",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q24",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "To which serial orders is this schedule conflict equivalent?\n\n$$r_2(X)\\; w_1(X)\\; r_3(Y)\\; w_2(Z)\\; w_1(Y)$$",
+    "options": [
+      {
+        "l": "A",
+        "t": "$T_2, T_3, T_1$"
+      },
+      {
+        "l": "B",
+        "t": "$T_3, T_2, T_1$"
+      },
+      {
+        "l": "C",
+        "t": "$T_1, T_2, T_3$"
+      },
+      {
+        "l": "D",
+        "t": "$T_2, T_1, T_3$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "On $X$: $r_2$ before $w_1$, so $T_2 \\to T_1$.",
+      "On $Y$: $r_3$ before $w_1$, so $T_3 \\to T_1$.",
+      "On $Z$ there is only one step: no arrow.",
+      "$T_1$ stands last. Between $T_2$ and $T_3$ there is no arrow, so both orders are right."
+    ],
+    "concept": "No arrow between two transactions: both orders fit.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "Nothing says that $T_2$ must come before $T_3$."
+      },
+      {
+        "answer": [
+          "B"
+        ],
+        "why": "Nothing says that $T_3$ must come before $T_2$."
+      }
+    ],
+    "blocks": [],
+    "revise": "conflict-serializability",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q25",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A system changes the database at once and keeps an undo/redo log. At the crash the log holds, in this order:\n\n`start T1` · `T1: A 10 → 20` · `start T2` · `T2: B 5 → 15` · `commit T1` · `start T3` · `checkpoint {T2, T3}` · `T3: C 7 → 9` · `commit T2` · `start T4` · `T4: D 1 → 3`\n\nAt a checkpoint all changed pages go to the disk. Which transactions are undone and which are redone?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Undo T3, T4; redo T1, T2"
+      },
+      {
+        "l": "B",
+        "t": "Undo T3, T4; redo T2"
+      },
+      {
+        "l": "C",
+        "t": "Undo T3; redo T2"
+      },
+      {
+        "l": "D",
+        "t": "Undo T2, T3, T4; redo T1"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Begin with the list of the checkpoint: T2 and T3 were running. T4 starts later.",
+      "A commit after the checkpoint moves a transaction to redo: T2.",
+      "Those without a commit are undone: T3 and T4.",
+      "T1 committed **before** the checkpoint. Its change is on the disk: nothing to do."
+    ],
+    "concept": "Committed after the checkpoint: redo. Not committed: undo. Committed before: nothing.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "T1 is already safe on the disk."
+      },
+      {
+        "answer": "C",
+        "why": "T4 has written, and it has no commit."
+      }
+    ],
+    "blocks": [],
+    "revise": "checkpoints",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q26",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "`booking.pid` is a foreign key to `passenger.pid`, with no action given for deletes. Which operations can violate this foreign key?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Inserting into `passenger`"
+      },
+      {
+        "l": "B",
+        "t": "Inserting into `booking`"
+      },
+      {
+        "l": "C",
+        "t": "Deleting from `passenger`"
+      },
+      {
+        "l": "D",
+        "t": "Deleting from `booking`"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "solution": [
+      "The rule: every `booking.pid` must be found in `passenger`.",
+      "A new passenger adds a possible partner, and a deleted booking takes a demand away. Neither can break it.",
+      "A new booking may name a passenger who does not exist. A deleted passenger may leave bookings behind."
+    ],
+    "concept": "Insert on the side that points, delete on the side that is pointed at.",
+    "common_wrong": [
+      {
+        "answer": [
+          "B"
+        ],
+        "why": "A deleted passenger may still have bookings."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "More passengers or fewer bookings never leave a booking without a passenger."
+      }
+    ],
+    "blocks": [],
+    "revise": "foreign-keys",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q27",
+    "type": "NAT",
+    "marks": 1,
+    "text": "$T_1$ has 4 steps and $T_2$ has 3 steps. Each transaction keeps its own order. How many schedules of the two are **not** serial?",
+    "answer": 33,
+    "solution": [
+      "7 places, and 3 of them belong to $T_2$: $\\binom{7}{3} = 35$ schedules.",
+      "Two of them are serial: $T_1, T_2$ and $T_2, T_1$.",
+      "$35 - 2 = 33$"
+    ],
+    "concept": "Choose the places of one transaction, then take the serial ones away.",
+    "common_wrong": [
+      {
+        "answer": 35,
+        "why": "The two serial ones are counted here."
+      },
+      {
+        "answer": 34,
+        "why": "There are two serial orders."
+      }
+    ],
+    "blocks": [],
+    "revise": "counting-schedules",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q28",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The records of a file stand in the order of `city`, which is not a key: many passengers share a city. What is an index on `city` called?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Primary index"
+      },
+      {
+        "l": "B",
+        "t": "Clustering index"
+      },
+      {
+        "l": "C",
+        "t": "Secondary index"
+      },
+      {
+        "l": "D",
+        "t": "Hash index"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "A primary index needs the file to be ordered by a **key**.",
+      "The file is ordered by `city`, but `city` is not a key: this is a clustering index.",
+      "A secondary index stands on something by which the file is not ordered."
+    ],
+    "concept": "Ordered by a key: primary. Ordered by a non-key: clustering. Not ordered: secondary.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "For this, `city` would have to be a key."
+      },
+      {
+        "answer": "C",
+        "why": "The file is ordered by `city`."
+      }
+    ],
+    "blocks": [],
+    "revise": "index-kinds",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q29",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$A$ and $B$ are entity sets with at least one entity each. $R$ is a many-to-one relationship from $A$ to $B$, and $A$ takes part totally. Which statements are true in every state of the database?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Every entity of $A$ is joined with exactly one entity of $B$."
+      },
+      {
+        "l": "B",
+        "t": "$R$ has as many pairs as $A$ has entities."
+      },
+      {
+        "l": "C",
+        "t": "$A$ has at least as many entities as $B$."
+      },
+      {
+        "l": "D",
+        "t": "The key of $A$ is a key of the table for $R$."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "Many-to-one: each $a$ has **at most** one partner. Total: it has **at least** one. Together: exactly one.",
+      "So $R$ has one pair for each $a$: $|R| = |A|$.",
+      "C is false: 1 entity in $A$ and 5 in $B$ are allowed, since $B$ takes part only partially.",
+      "D is true: knowing $a$ names the pair, so the key of $A$ is a key of $R$."
+    ],
+    "concept": "Many-to-one and total: exactly one partner.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "$B$ may hold entities that nobody is joined with."
+      },
+      {
+        "answer": [
+          "A",
+          "D"
+        ],
+        "why": "One pair for each $a$: so the two sizes are equal."
+      }
+    ],
+    "blocks": [],
+    "revise": "relationships",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q30",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R(A, B, C, D, E, F)$ has the dependencies $A \\to B$, $B \\to C$, $C \\to A$, $D \\to E$ and $E \\to D$. How many candidate keys has $R$?",
+    "answer": 6,
+    "solution": [
+      "$F$ stands in no dependency: it is in every key.",
+      "$A, B, C$ run in a ring: any one of them gives the other two.",
+      "$D$ and $E$ give each other: any one of them is enough.",
+      "$3 \\cdot 2 \\cdot 1 = 6$ keys, such as $ADF$ and $CEF$."
+    ],
+    "concept": "One letter from each ring.",
+    "common_wrong": [
+      {
+        "answer": 5,
+        "why": "Multiply the choices, do not add them."
+      },
+      {
+        "answer": 3,
+        "why": "$D$ and $E$ give two choices."
+      }
+    ],
+    "blocks": [],
+    "revise": "candidate-keys",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q31",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$F = \\{A \\to BC,\\; B \\to E,\\; CD \\to EF\\}$. Which dependencies follow from $F$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$A \\to E$"
+      },
+      {
+        "l": "B",
+        "t": "$AD \\to F$"
+      },
+      {
+        "l": "C",
+        "t": "$BD \\to F$"
+      },
+      {
+        "l": "D",
+        "t": "$CE \\to D$"
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "$A^+ = ABCE$. It holds $E$, so A is true.",
+      "$(AD)^+ = ABCDEF$: $A$ brings $C$, and $CD$ brings $F$. So B is true.",
+      "$(BD)^+ = BDE$. There is no $C$, so $CD \\to EF$ never fires: C is false.",
+      "$(CE)^+ = CE$: D is false."
+    ],
+    "concept": "A dependency follows when the closure of its left side holds its right side.",
+    "common_wrong": [
+      {
+        "answer": [
+          "B"
+        ],
+        "why": "$A \\to B$ and $B \\to E$ give $A \\to E$."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "$BD$ never reaches $C$."
+      }
+    ],
+    "blocks": [],
+    "revise": "closure",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q32",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$R(A, B, C, D)$ has the dependencies $AB \\to C$, $C \\to D$ and $D \\to A$. It is split into $R_1(A, C, D)$ and $R_2(B, C)$. What is true for this split?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Lossless and dependency preserving"
+      },
+      {
+        "l": "B",
+        "t": "Lossless, but not dependency preserving"
+      },
+      {
+        "l": "C",
+        "t": "Dependency preserving, but not lossless"
+      },
+      {
+        "l": "D",
+        "t": "Neither"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Both parts share $C$. $C^+ = CDA$ holds all of $R_1$, so the join is lossless.",
+      "$C \\to D$ and $D \\to A$ can be checked inside $R_1$.",
+      "$AB \\to C$: with only the dependencies that live inside the parts, $AB$ reaches nothing new. It is lost."
+    ],
+    "concept": "Lossless: the shared part is a key of one side. Preserved: each dependency can be checked inside the parts.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "$A$ and $B$ never stand in one part, and nothing leads from $AB$ to $C$."
+      },
+      {
+        "answer": "C",
+        "why": "$C$ is a key of $R_1$, so the join gives exactly $R$."
+      }
+    ],
+    "blocks": [],
+    "revise": "dependency-preservation",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q33",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Each relation has only the dependencies that are given. Which ones are in BCNF?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$R(A, B, C)$ with $A \\to B$, $B \\to C$"
+      },
+      {
+        "l": "B",
+        "t": "$R(A, B, C)$ with $AB \\to C$, $C \\to B$"
+      },
+      {
+        "l": "C",
+        "t": "$R(A, B, C)$ with $A \\to BC$, $B \\to A$"
+      },
+      {
+        "l": "D",
+        "t": "$R(A, B)$ with $A \\to B$"
+      }
+    ],
+    "answer": [
+      "C",
+      "D"
+    ],
+    "solution": [
+      "BCNF: every left side is a superkey.",
+      "A: $B \\to C$, and $B^+ = BC$ is not everything. No.",
+      "B: $C \\to B$, and $C^+ = BC$. No.",
+      "C: $A^+ = ABC$ and $B^+ = BAC$: both left sides are keys. Yes.",
+      "D: $A \\to B$ in a relation of two attributes: $A$ is the key. Yes, as always with two attributes."
+    ],
+    "concept": "In BCNF every left side is a superkey.",
+    "common_wrong": [
+      {
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "B is in 3NF, because $B$ is prime, but not in BCNF."
+      },
+      {
+        "answer": [
+          "D"
+        ],
+        "why": "In C both left sides are keys."
+      }
+    ],
+    "blocks": [],
+    "revise": "bcnf",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q34",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`booking`, a part of it:\n\n| pid | train_no | status |\n|---|---|---|\n| 1 | 29101 | CNF |\n| 1 | 29205 | CNF |\n| 1 | 29417 | CNF |\n| 2 | 29101 | CNF |\n| 3 | 29205 | CNF |\n| 5 | 29101 | CNF |\n| 5 | 29205 | WL |\n| 5 | 29417 | CNF |\n| 6 | 29101 | WL |\n\n$T$ is a table with one column `train_no` and the rows 29101 and 29205. How many rows has $\\pi_{pid,\\, train\\_no}(booking) \\div T$?",
+    "answer": 2,
+    "solution": [
+      "The division keeps each `pid` that stands together with **all** rows of $T$.",
+      "1 has both, and 5 has both: the status does not matter here.",
+      "2 and 6 have only 29101, 3 has only 29205.",
+      "The result is $\\{1, 5\\}$: 2 rows. That they have booked 29417 as well does no harm."
+    ],
+    "concept": "Division answers “with all of them”.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "The waiting list booking of 5 counts too: no condition on the status is given."
+      },
+      {
+        "answer": 5,
+        "why": "These have at least one of the two trains."
+      },
+      {
+        "answer": 0,
+        "why": "More trains than asked for are allowed."
+      }
+    ],
+    "blocks": [],
+    "revise": "division",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q35",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$\\mathit{went}(pid, train\\_no)$ says who has booked which train, and $T(train\\_no)$ is a list of trains that is not empty. What does this expression return?\n\n$$\\pi_{pid}(went) - \\pi_{pid}\\big((\\pi_{pid}(went) \\times T) - went\\big)$$",
+    "options": [
+      {
+        "l": "A",
+        "t": "Passengers who booked at least one train of $T$"
+      },
+      {
+        "l": "B",
+        "t": "Passengers who booked no train of $T$"
+      },
+      {
+        "l": "C",
+        "t": "Passengers who booked only trains of $T$"
+      },
+      {
+        "l": "D",
+        "t": "Passengers who booked every train of $T$"
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "$\\pi_{pid}(went) \\times T$: every passenger with every train of the list, as if all had booked all.",
+      "Minus $went$: the pairs that are **missing**.",
+      "Its $\\pi_{pid}$: passengers for whom at least one train is missing. Take them away.",
+      "What stays has no missing train. This is division, written out."
+    ],
+    "concept": "Nothing is missing: all are there.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "A passenger may have booked other trains too: nothing here forbids it."
+      },
+      {
+        "answer": "A",
+        "why": "One booked train is not enough: one missing train is enough to be taken away."
+      }
+    ],
+    "blocks": [],
+    "revise": "division",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q36",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`booking`, a part of it:\n\n| pid | train_no | status |\n|---|---|---|\n| 1 | 29101 | CNF |\n| 1 | 29205 | CNF |\n| 1 | 29417 | CNF |\n| 2 | 29101 | CNF |\n| 3 | 29205 | CNF |\n| 5 | 29101 | CNF |\n| 5 | 29205 | WL |\n| 5 | 29417 | CNF |\n| 6 | 29101 | WL |\n\n`passenger` has 8 rows, with `pid` from 1 to 8. How many rows does this query return?\n\n```sql\nSELECT p.pid, train_no\nFROM passenger p\nLEFT JOIN booking b\nON b.pid = p.pid\nAND b.status = 'WL';\n```",
+    "answer": 8,
+    "solution": [
+      "The condition stands in the `ON`. So it decides who is a partner, not who stays.",
+      "Partners: 5 has one booking on the waiting list, 6 has one, the others have none.",
+      "A left join keeps everybody: 2 rows with a partner and 6 rows with NULL. $2 + 6 = 8$"
+    ],
+    "concept": "A condition in ON chooses partners, a condition in WHERE removes rows.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "This would be the result with the condition in the `WHERE`."
+      },
+      {
+        "answer": 12,
+        "why": "With no status condition: 9 pairs, and 3 passengers without a booking."
+      }
+    ],
+    "blocks": [],
+    "revise": "outer-joins",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q37",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`fare`, without its column for the train:\n\n| class | amount |\n|---|---|\n| CC | 540 |\n| CC | 540 |\n| 3A | 1180 |\n| 3A | 1180 |\n| SL | 310 |\n| 2A | 2150 |\n| 3A | 1490 |\n\nWhat number does this query return?\n\n```sql\nSELECT sum(amount)\nFROM fare f\nWHERE amount > (\n SELECT avg(amount)\n FROM fare g\n WHERE\n  g.class = f.class);\n```",
+    "answer": 1490,
+    "solution": [
+      "The inner query runs for each row of `f`, with the class of this row.",
+      "CC: average 540, and 540 is not more. SL and 2A have one row each, equal to its own average.",
+      "3A: $(1180 + 1180 + 1490) / 3 = 1283.3$. Only 1490 is more.",
+      "The sum over this one row is 1490."
+    ],
+    "concept": "A correlated subquery is worked out again for every row.",
+    "common_wrong": [
+      {
+        "answer": 6000,
+        "why": "Here every fare was compared with the average of **all** fares, 1055.7."
+      },
+      {
+        "answer": 3850,
+        "why": "This is the sum of all 3A fares."
+      }
+    ],
+    "blocks": [],
+    "revise": "extended-algebra",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q38",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "`fare` is not empty, and `amount` is never NULL. Which conditions, put after `SELECT * FROM fare f WHERE`, return exactly the rows with the highest amount?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`amount = (SELECT max(amount) FROM fare)`"
+      },
+      {
+        "l": "B",
+        "t": "`amount >= ALL (SELECT amount FROM fare)`"
+      },
+      {
+        "l": "C",
+        "t": "`NOT EXISTS (SELECT 1 FROM fare g WHERE g.amount > f.amount)`"
+      },
+      {
+        "l": "D",
+        "t": "`amount > ANY (SELECT amount FROM fare)`"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "C"
+    ],
+    "solution": [
+      "A compares with the highest value: right.",
+      "B: at least as large as **all**, so nothing is larger: right.",
+      "C: there is no row with a larger amount: the same in other words.",
+      "D: larger than **some** amount. This is true for every row that is not the smallest."
+    ],
+    "concept": "Highest = nothing is larger.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "“No larger one exists” says the same."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "`> ANY` needs only one smaller row."
+      }
+    ],
+    "blocks": [],
+    "revise": "extended-algebra",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q39",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A file has 60000 records of 200 bytes, ordered by its key. Blocks have 4096 bytes, and no record is cut. An index entry takes 16 bytes. How many blocks more does a dense index need than a sparse one with one entry for each block?",
+    "answer": 223,
+    "solution": [
+      "Records in a block: $\\lfloor 4096 / 200 \\rfloor = 20$. Blocks of the file: $60000 / 20 = 3000$.",
+      "Entries in a block: $4096 / 16 = 256$.",
+      "Dense: $\\lceil 60000 / 256 \\rceil = 235$ blocks. Sparse: $\\lceil 3000 / 256 \\rceil = 12$ blocks.",
+      "$235 - 12 = 223$"
+    ],
+    "concept": "Dense: one entry for each record. Sparse: one for each block.",
+    "common_wrong": [
+      {
+        "answer": 222,
+        "why": "Round each of the two up: 234.4 becomes 235."
+      },
+      {
+        "answer": 235,
+        "why": "The sparse index needs 12 blocks as well."
+      }
+    ],
+    "blocks": [],
+    "revise": "index-sizes",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q40",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "What is true for this schedule?\n\n$$w_1(X)\\; r_2(X)\\; w_2(Y)\\; w_1(Z)\\; c_1\\; c_2$$",
+    "options": [
+      {
+        "l": "A",
+        "t": "It is recoverable."
+      },
+      {
+        "l": "B",
+        "t": "It is cascadeless."
+      },
+      {
+        "l": "C",
+        "t": "It is strict."
+      },
+      {
+        "l": "D",
+        "t": "It is conflict serializable."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "solution": [
+      "$T_2$ reads $X$ from $T_1$, and $T_1$ commits first: recoverable.",
+      "It reads **before** this commit: not cascadeless, and so not strict.",
+      "The only conflict is $w_1(X)$ with $r_2(X)$. One arrow $T_1 \\to T_2$ and no cycle: conflict serializable."
+    ],
+    "concept": "Compare the read with the commit of the writer, then the two commits.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "An abort of $T_1$ after the read would take $T_2$ along."
+      },
+      {
+        "answer": [
+          "D"
+        ],
+        "why": "The commits stand in the right order, so it is recoverable."
+      }
+    ],
+    "blocks": [],
+    "revise": "recoverability",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q41",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The file of `booking` gets a new index, and its records are moved to a faster disk. No table and no program changes. What makes this possible?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Physical data independence"
+      },
+      {
+        "l": "B",
+        "t": "Logical data independence"
+      },
+      {
+        "l": "C",
+        "t": "Entity integrity"
+      },
+      {
+        "l": "D",
+        "t": "Referential integrity"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Index and place on the disk belong to the internal level.",
+      "The tables, that is the conceptual level, stay as they are. Only the mapping between these two levels changes.",
+      "This is physical data independence. Logical independence would be a change of the tables without a change of the programs."
+    ],
+    "concept": "Files and indexes change, tables do not: physical.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "No table has changed here."
+      },
+      {
+        "answer": "C",
+        "why": "The key rule has nothing to do with it."
+      }
+    ],
+    "blocks": [],
+    "revise": "three-levels",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q42",
+    "type": "NAT",
+    "marks": 1,
+    "text": "$R(\\underline{A}, B)$ has 8 rows and $S(\\underline{A}, C)$ has 6 rows. Exactly 5 values of $A$ stand in both. How many rows has the full outer join of $R$ and $S$ on $A$?",
+    "answer": 9,
+    "solution": [
+      "$A$ is a key on both sides, so the 5 shared values give 5 joined rows.",
+      "$R$ keeps $8 - 5 = 3$ rows without a partner, $S$ keeps $6 - 5 = 1$.",
+      "$5 + 3 + 1 = 9$",
+      "**Faster:** with a key on both sides, $8 + 6 - 5 = 9$."
+    ],
+    "concept": "Joined rows, plus the lonely ones of both sides.",
+    "common_wrong": [
+      {
+        "answer": 14,
+        "why": "The 5 pairs were counted twice."
+      },
+      {
+        "answer": 8,
+        "why": "This is the left outer join."
+      },
+      {
+        "answer": 5,
+        "why": "This is the inner join."
+      }
+    ],
+    "blocks": [],
+    "revise": "outer-joins",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q43",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$T_1$ has the timestamp 5 and $T_2$ the timestamp 9. $T_1$ holds an X lock on $Q$, and $T_2$ asks for it. What happens to $T_2$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It waits under both rules."
+      },
+      {
+        "l": "B",
+        "t": "It waits under wait-die, and is rolled back under wound-wait."
+      },
+      {
+        "l": "C",
+        "t": "It is rolled back under wait-die, and waits under wound-wait."
+      },
+      {
+        "l": "D",
+        "t": "It is rolled back under both rules."
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The smaller timestamp is the older one: $T_2$ is younger.",
+      "Wait-die: only an **older** one may wait. The younger $T_2$ dies.",
+      "Wound-wait: an older one wounds a younger holder. A younger one that asks simply waits. So $T_2$ waits."
+    ],
+    "concept": "Both rules spare the older one.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The two rules were changed round."
+      },
+      {
+        "answer": "A",
+        "why": "In wait-die only an older one waits."
+      }
+    ],
+    "blocks": [],
+    "revise": "deadlocks",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q44",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A leaf of a B+ tree holds at most 3 keys, and an inner node has at most 4 children. When a leaf gets a 4th key, it splits into 2 and 2. The keys 10, 20, 30, 40, 50, 60, 70, 80 are inserted in this order into an empty tree. How many leaves has the tree at the end?",
+    "answer": 4,
+    "solution": [
+      "10, 20, 30 fill the first leaf. 40 splits it: (10, 20) and (30, 40).",
+      "50 fits. 60 splits the last leaf: (30, 40) and (50, 60).",
+      "70 fits. 80 splits again: (50, 60) and (70, 80).",
+      "4 leaves with 2 keys each: the keys rise, so only the last leaf ever grows, and the others stay half full."
+    ],
+    "concept": "With rising keys every split leaves a half-full leaf behind.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "8 keys would fit into 3 leaves, but the splits leave them half full."
+      },
+      {
+        "answer": 5,
+        "why": "The root is no leaf."
+      }
+    ],
+    "blocks": [],
+    "revise": "b-trees",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q45",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$F = \\{A \\to BC,\\; B \\to C,\\; AB \\to D,\\; D \\to B\\}$. How many dependencies has a minimal cover of $F$, with one attribute on each right side?",
+    "answer": 3,
+    "solution": [
+      "Split: $A \\to B$, $A \\to C$, $B \\to C$, $AB \\to D$, $D \\to B$.",
+      "Left side of $AB \\to D$: $A^+$ holds $B$ already, so $A \\to D$ is enough.",
+      "$A \\to B$ is not needed: $A \\to D \\to B$. $A \\to C$ is not needed: $A \\to D \\to B \\to C$.",
+      "Left: $A \\to D$, $D \\to B$, $B \\to C$. None of them can go: 3."
+    ],
+    "concept": "Split, shorten the left sides, then strike what follows from the rest.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "$A \\to B$ follows from $A \\to D$ and $D \\to B$."
+      },
+      {
+        "answer": 5,
+        "why": "This is the number after the split only."
+      }
+    ],
+    "blocks": [],
+    "revise": "minimal-cover",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q46",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R(A, B, C, D, E)$ has the dependencies $A \\to B$, $B \\to C$ and $D \\to E$, which are already minimal. The 3NF synthesis makes a lossless split that keeps all dependencies. How many relations does it give?",
+    "answer": 4,
+    "solution": [
+      "One relation for each left side: $AB$, $BC$, $DE$.",
+      "The key: $A$ and $D$ stand on no right side, and $(AD)^+$ is everything. So $AD$ is the only key.",
+      "No relation holds $AD$. So $AD$ is added, and the join becomes lossless.",
+      "$3 + 1 = 4$"
+    ],
+    "concept": "If no part holds a key, one is added.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "No part holds the key $AD$, so the join would be lossy."
+      },
+      {
+        "answer": 2,
+        "why": "$A \\to B$ and $B \\to C$ have different left sides."
+      }
+    ],
+    "blocks": [],
+    "revise": "decomposition",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q47",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about normal forms are always true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Every relation with two attributes is in BCNF."
+      },
+      {
+        "l": "B",
+        "t": "If every attribute is prime, the relation is in 3NF."
+      },
+      {
+        "l": "C",
+        "t": "Every relation has a lossless split into BCNF that keeps all dependencies."
+      },
+      {
+        "l": "D",
+        "t": "If a relation in 3NF has only one candidate key, it is in BCNF."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: with one single attribute on the left, it is the key. With no dependency, nothing can be broken.",
+      "B: 3NF asks that the right side is prime or the left side a superkey. Here every right side is prime.",
+      "C is false: $AB \\to C$, $C \\to B$ cannot be split into BCNF without losing $AB \\to C$.",
+      "D: with only one key, a prime right side would sit inside this key, and its left side could take its place: a second key. So 3NF leaves only superkeys on the left."
+    ],
+    "concept": "Two keys that overlap are what lies between 3NF and BCNF.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "With only one candidate key the two forms are the same."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "A split into BCNF may lose a dependency."
+      }
+    ],
+    "blocks": [],
+    "revise": "bcnf",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q48",
+    "type": "NAT",
+    "marks": 2,
+    "text": "| R.A | R.B |\n|---|---|\n| 1 | 2 |\n| 2 | 3 |\n| 3 | 5 |\n| 4 | 5 |\n\n| S.B | S.C |\n|---|---|\n| 2 | 4 |\n| 3 | 1 |\n| 5 | 5 |\n| 5 | 7 |\n\nHow many rows has $\\sigma_{A < C}(R \\bowtie S)$?",
+    "answer": 5,
+    "solution": [
+      "$B = 2$: $1 \\cdot 1$ row, (1, 2, 4). $B = 3$: one row, (2, 3, 1). $B = 5$: $2 \\cdot 2 = 4$ rows.",
+      "The join has 6 rows.",
+      "$A < C$ fails only for (2, 3, 1). 5 rows stay."
+    ],
+    "concept": "Multiply inside each group of equal values.",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "This is the join before the selection."
+      },
+      {
+        "answer": 3,
+        "why": "For $B = 5$ every row of $R$ meets every row of $S$."
+      }
+    ],
+    "blocks": [],
+    "revise": "joins",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q49",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$R$ and $S$ are sets of rows with the same columns, and $c$ is a condition on these columns. Which equations hold for all $R$ and $S$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$\\sigma_c(R - S) = \\sigma_c(R) - S$"
+      },
+      {
+        "l": "B",
+        "t": "$\\pi_a(R \\cap S) = \\pi_a(R) \\cap \\pi_a(S)$"
+      },
+      {
+        "l": "C",
+        "t": "$\\pi_a(R \\cup S) = \\pi_a(R) \\cup \\pi_a(S)$"
+      },
+      {
+        "l": "D",
+        "t": "$\\sigma_c(R \\cap S) = \\sigma_c(R) \\cap S$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: a row stays when it is in $R$, fulfils $c$ and is not in $S$. Both sides say this.",
+      "B is false: $R = \\{(1, 2)\\}$ and $S = \\{(1, 3)\\}$ share no row, but both have 1 in the column $a$.",
+      "C: a row of the union comes from $R$ or $S$, and so does its part $a$.",
+      "D: the same words as in A, with “and is in $S$”."
+    ],
+    "concept": "A projection does not go through an intersection.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "Two different rows can have the same part $a$."
+      },
+      {
+        "answer": [
+          "C",
+          "D"
+        ],
+        "why": "In A, a row that fails $c$ is gone on both sides, whether $S$ holds it or not."
+      }
+    ],
+    "blocks": [],
+    "revise": "set-operations",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q50",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "What does this query of the tuple calculus return?\n\n$$\\{\\, p.name \\mid passenger(p) \\land \\neg \\exists b\\, (booking(b) \\land b.pid = p.pid \\land b.status = \\text{'CAN'}) \\,\\}$$",
+    "options": [
+      {
+        "l": "A",
+        "t": "Names of passengers with a cancelled booking"
+      },
+      {
+        "l": "B",
+        "t": "Names of passengers with at least one booking, and none cancelled"
+      },
+      {
+        "l": "C",
+        "t": "Names of all passengers without a cancelled booking, also of those who never booked"
+      },
+      {
+        "l": "D",
+        "t": "Names of passengers with at least one booking that is not cancelled"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Read the inner part: there is a cancelled booking of $p$.",
+      "With $\\neg$ before it: $p$ has no cancelled booking.",
+      "Who has never booked has no cancelled one either, so these names are in the result too."
+    ],
+    "concept": "“Not exists” is also true for those who have nothing at all.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Nothing here asks for a booking to exist."
+      },
+      {
+        "answer": "D",
+        "why": "For this, the $\\neg$ would stand before the status, inside the $\\exists$."
+      }
+    ],
+    "blocks": [],
+    "revise": "reading-queries",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q51",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`booking`, a part of it:\n\n| pid | train_no | status |\n|---|---|---|\n| 1 | 29101 | CNF |\n| 1 | 29205 | CNF |\n| 1 | 29417 | CNF |\n| 2 | 29101 | CNF |\n| 3 | 29205 | CNF |\n| 5 | 29101 | CNF |\n| 5 | 29205 | WL |\n| 5 | 29417 | CNF |\n| 6 | 29101 | WL |\n\n$n_1$, $n_2$ and $n_3$ are the numbers of rows of the three queries that come out when `op` is `UNION`, `UNION ALL` and `INTERSECT`. What is $n_1 + n_2 + n_3$?\n\n```sql\nSELECT pid\nFROM booking\nWHERE train_no = 29101\nop\nSELECT pid\nFROM booking\nWHERE train_no = 29205;\n```",
+    "answer": 14,
+    "solution": [
+      "First part: 1, 2, 5, 6. Second part: 1, 3, 5.",
+      "`UNION` removes copies: 1, 2, 3, 5, 6, so $n_1 = 5$.",
+      "`UNION ALL` keeps all: $n_2 = 4 + 3 = 7$.",
+      "`INTERSECT`: 1 and 5, so $n_3 = 2$.",
+      "$5 + 7 + 2 = 14$. A check: here $n_1 + n_3 = n_2$, because neither part has copies of its own."
+    ],
+    "concept": "UNION removes copies, UNION ALL does not.",
+    "common_wrong": [
+      {
+        "answer": 16,
+        "why": "`UNION` does not keep the 1 and the 5 twice."
+      },
+      {
+        "answer": 12,
+        "why": "The `INTERSECT` has 2 rows."
+      }
+    ],
+    "blocks": [],
+    "revise": "set-operations",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q52",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`train`:\n\n| train_no | return_no |\n|---|---|\n| 29101 | 29102 |\n| 29102 | 29101 |\n| 29205 | 29206 |\n| 29206 | 29205 |\n| 29311 | NULL |\n| 29417 | NULL |\n\nHow many rows does this query return?\n\n```sql\nSELECT train_no\nFROM train\nWHERE train_no NOT IN\n (SELECT return_no\n  FROM train);\n```",
+    "answer": 0,
+    "solution": [
+      "The list holds 29102, 29101, 29206, 29205 and NULL.",
+      "The first four trains are in the list: false.",
+      "For 29311: `29311 <> NULL` is unknown, so the whole `NOT IN` is unknown, not true. The same for 29417.",
+      "No row is true: 0 rows."
+    ],
+    "concept": "NOT IN with a NULL in the list is never true.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "This is what one expects, and what `NOT EXISTS` returns."
+      },
+      {
+        "answer": 4,
+        "why": "These trains are in the list."
+      }
+    ],
+    "blocks": [],
+    "revise": "select-project",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q53",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`booking`, a part of it:\n\n| pid | train_no | status |\n|---|---|---|\n| 1 | 29101 | CNF |\n| 1 | 29205 | CNF |\n| 1 | 29417 | CNF |\n| 2 | 29101 | CNF |\n| 3 | 29205 | CNF |\n| 5 | 29101 | CNF |\n| 5 | 29205 | WL |\n| 5 | 29417 | CNF |\n| 6 | 29101 | WL |\n\nPassengers 1, 5 and 6 live in Delhi, 2 in Jaipur and 3 in Mumbai. What number does this query return?\n\n```sql\nSELECT max(n) FROM (\n SELECT count(*) AS n\n FROM passenger p\n JOIN booking b\n ON b.pid = p.pid\n GROUP BY p.city) t;\n```",
+    "answer": 7,
+    "solution": [
+      "The join has one row for each of the 9 bookings, with the city beside it.",
+      "Delhi: 3 rows of passenger 1, 3 of 5 and 1 of 6, that is 7. Jaipur: 1. Mumbai: 1.",
+      "The largest group has 7 rows."
+    ],
+    "concept": "After a join, count(*) counts pairs, not passengers.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "3 passengers live in Delhi, but the rows after the join are bookings."
+      },
+      {
+        "answer": 9,
+        "why": "This is the sum over all cities."
+      }
+    ],
+    "blocks": [],
+    "revise": "extended-algebra",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q54",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$R$ has 400 blocks and $S$ has 1000 blocks. A block nested loop join has 22 frames: one for the inner table, one for the output, the rest for the outer one. The better table is chosen as the outer one. How many blocks are read?",
+    "answer": 20400,
+    "solution": [
+      "20 frames are left for the outer table.",
+      "$R$ outside: $\\lceil 400 / 20 \\rceil = 20$ rounds, and each reads all of $S$.",
+      "$400 + 20 \\cdot 1000 = 20400$",
+      "$S$ outside: $1000 + 50 \\cdot 400 = 21000$, which is more.",
+      "**Faster:** the product is the same when both divide evenly, so only the first term decides: the smaller table goes outside."
+    ],
+    "concept": "Outer once, inner once for each load of the outer.",
+    "common_wrong": [
+      {
+        "answer": 21000,
+        "why": "The smaller table goes outside."
+      },
+      {
+        "answer": 400400,
+        "why": "This is the loop with one frame for the outer table."
+      }
+    ],
+    "blocks": [],
+    "revise": "nested-loop-joins",
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-15-03-q55",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "What is true for this schedule?\n\n$$r_1(X)\\; w_2(X)\\; w_2(Y)\\; w_1(X)\\; w_3(X)\\; w_3(Y)$$",
+    "options": [
+      {
+        "l": "A",
+        "t": "It is conflict serializable."
+      },
+      {
+        "l": "B",
+        "t": "It is view serializable."
+      },
+      {
+        "l": "C",
+        "t": "It is view equivalent to $T_1, T_2, T_3$."
+      },
+      {
+        "l": "D",
+        "t": "It is view equivalent to $T_2, T_1, T_3$."
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "solution": [
+      "$r_1(X)$ before $w_2(X)$: $T_1 \\to T_2$. $w_2(X)$ before $w_1(X)$: $T_2 \\to T_1$. A cycle, so it is not conflict serializable.",
+      "$T_2$ writes $X$ without reading it: a blind write, so look at the view.",
+      "$r_1(X)$ gets the first value. The last writes on $X$ and on $Y$ are those of $T_3$.",
+      "In $T_1, T_2, T_3$ all of this is the same: view equivalent. In $T_2, T_1, T_3$ the read would get the value of $T_2$."
+    ],
+    "concept": "A blind write that is covered later can hide a cycle.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "The two arrows between $T_1$ and $T_2$ make a cycle."
+      },
+      {
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "With $T_2$ first, $r_1(X)$ would no longer get the first value."
+      }
+    ],
+    "blocks": [],
+    "revise": "view-serializability",
+    "source": "nexora"
+  }
+]

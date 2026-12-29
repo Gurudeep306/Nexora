@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "storage/disk",
+  "title": "A hard disk reads one block",
+  "hint": "Follow the bright sector.",
+  "data": {
+    "row": 4107,
+    "neighbour": 4108,
+    "seek": 9,
+    "rpm": 7200,
+    "rate": 100,
+    "block": 4096
+  }
+}

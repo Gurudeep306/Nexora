@@ -6,13 +6,13 @@
   "wide": true,
   "data": {
     "start": "read committed",
-    "run": "r1(A) w2(A) c2 r1(A) c1",
+    "run": "r1(S) w2(S) c2 r1(S) c1",
     "money": {
       "start": {
-        "A": 12
+        "S": 2
       },
       "add": {
-        "w2A": -2
+        "w2S": -1
       }
     }
   }

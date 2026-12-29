@@ -14,11 +14,11 @@ sources:
   - "Nexora's own text, examples and figures. Every run is worked out by rules/locks.ts and compared with a program that tries every way to go on, _checks/dbms/_lib_locks.py, in tests/database-concurrency.test.js."
   - "GATE past questions with their official keys, checked by _checks/dbms/ch13_tricks.py."
   - "The definitions checked against Silberschatz, Korth and Sudarshan, Database System Concepts (deadlock handling), and Rosenkrantz, Stearns and Lewis, System Level Concurrency Control for Distributed Database Systems, ACM TODS 1978 (wait-die and wound-wait)."
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 
-Asha sends money to Ravi. At the same second Ravi sends money to Asha. Each payment locks the account that it takes from, and then asks for the other one. Both are polite and wait. They
-will wait until somebody pulls the plug.
+Asha and Divya both move their trip from 20 to 21 January. Asha’s program locks the old day first and then asks for the new one. Divya’s program locks the new day first and then asks for the
+old one. Both are polite and wait. They will wait until somebody pulls the plug.
 
 :::why{#why}
 - **The problem:** With locks, one transaction can hold what another one needs, and need what that one holds. Nobody makes a mistake, and nothing moves.
@@ -36,9 +36,9 @@ will wait until somebody pulls the plug.
 - **Timeout:** Whoever waits longer than a fixed time is rolled back.
 :::
 
-## Two payments, two directions
+## Two bookings, two directions
 
-$T_1$ writes $A$ and then $B$. $T_2$ writes $B$ and then $A$. Both use rigorous 2PL.
+$A$ is the number of free seats on 20 January, $B$ on 21 January. $T_1$ (Asha) writes $A$ and then $B$. $T_2$ (Divya) writes $B$ and then $A$. Both use rigorous 2PL.
 
 - Watch the lock table and the graph of who waits for whom.
 - Then let the database help: it finds the circle and rolls one back.
@@ -328,7 +328,7 @@ Look for **one** order that all programs follow. Which one, plays no part.
 
 - **Works when:** each transaction knows its items in advance.
 - **Fails when:** one program goes the other way, or S is raised to X later.
-- **Example:** always the smaller account number first, whoever pays whom.
+- **Example:** always the earlier day first, whoever moves in which direction.
 :::
 
 ::::example{#ex-ladder view="row" level="easy" title="Three on one ladder" adds="waiting is allowed, a circle is not" depth="quick"}
@@ -402,4 +402,4 @@ No deadlock, but **not** always serializable. Serializability comes from the two
 - One order of items for all: no deadlock. Serializability still needs two phases.
 :::
 
-Next: one lock for a whole table and locks on single rows, side by side.
+Next: a way without any waiting, by the age of the transactions.

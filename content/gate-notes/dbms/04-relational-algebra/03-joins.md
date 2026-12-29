@@ -17,12 +17,12 @@ sources:
 updated: "2026-12-26"
 ---
 
-The course table says that Databases is taught by T1. Who is T1? The name stands in another table. A person looks there and comes back with “Meera”. How do you tell a machine to go and look?
+The conductor sees booking 4104 on the screen: passenger 2, train 29101. Who is passenger 2? The name stands in another table. A person looks there and comes back with “Ravi Kumar”. How do you tell a machine to go and look?
 
 :::why{#why}
 - **The problem:** A good database keeps each fact once, so the facts of one answer lie in different tables.
-- **The obvious way:** Keep one wide table with everything in it. Then “Meera” stands in every row of every course she teaches.
-- **Where it hurts:** She changes her name and you must find all those rows. Miss one, and the database says two things.
+- **The obvious way:** Keep one wide table with everything in it. Then name and phone number stand in every booking of Ravi Kumar.
+- **Where it hurts:** The phone number changes, and you must find all those rows. Miss one, and the database says two things.
 - **The idea:** Keep the tables apart, and put rows side by side only when a question needs it. Lay **every** row beside **every** row, then keep the pairs that belong together.
 :::
 
@@ -36,13 +36,13 @@ The course table says that Databases is taught by T1. Who is T1? The name stands
 
 ## Every row beside every row
 
-You put a finger on the first course and walk along all teachers. Then the second course, and again all teachers. That is the product. Most of the pairs are nonsense: Databases beside a teacher who never taught it.
+You put a finger on the first booking and walk along all passengers. Then the second booking, and again all passengers. That is the product. Most of the pairs are nonsense: a booking beside somebody who never made it.
 
 :::machine{#fig-join-walk spec="dbms-04-join-walk" depth="quick"}
 :::
 
 - The join is the product with the nonsense left out. It is written as one sign because nobody wants the rest.
-- A row without a partner disappears **silently**. C6 is a course, but the answer does not know it. Lesson 5 brings such rows back.
+- A row without a partner disappears **silently**. Zoya is a passenger, but the answer does not know it. Lesson 5 brings such rows back.
 - NULL is not equal to anything, not even to another NULL. So it never finds a partner.
 
 ## The names decide
@@ -233,19 +233,19 @@ Give each table a single row. Let them agree in the kept column and differ in th
 :::
 
 ::::example{#ex-early view="row" level="easy" title="What may be closed before the join?" adds="the join column and the answer must stay" depth="quick"}
-$\pi_{name}(student \bowtie took)$, where $took(roll, course\_id)$. Which columns can go before the join?
+$\pi_{name}(passenger \bowtie booking)$, where the tie is $pid$. Which columns can go before the join?
 
 
-:::step{why="The join compares $roll$."}
+:::step{why="The join compares $pid$."}
 Keep it on both sides.
 :::
 
 :::step{why="The answer needs $name$."}
-Keep it in $student$.
+Keep it in $passenger$.
 :::
 
 :::answer
-$\pi_{name}(\pi_{roll, name}(student) \bowtie \pi_{roll}(took))$. Year and course are closed early, and nothing changes.
+$\pi_{name}(\pi_{pid, name}(passenger) \bowtie \pi_{pid}(booking))$. The city and the booking number are closed early, and nothing changes.
 :::
 
 :::machine{#fig-join-x-early spec="dbms-04-join-x-early" depth="quick"}
@@ -297,7 +297,7 @@ all three are equal
 
 ## Moving σ through a join
 
-**Picture it:** the office wants the second-year students with their courses. You could pair every student with their courses and throw most of it away. Or you ask “second year?” first and pair three students. The answer is the same, the work is not.
+**Picture it:** the office wants the bookings of passengers from Jaipur. You could pair every passenger with their bookings and throw most of it away. Or you ask “Jaipur?” first and pair two passengers. The answer is the same, the work is not.
 
 :::machine{#fig-join-push spec="dbms-04-join-push" depth="quick"}
 :::

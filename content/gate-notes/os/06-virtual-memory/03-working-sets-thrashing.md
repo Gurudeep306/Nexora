@@ -190,6 +190,15 @@ Follow the model compute $W$ reference by reference on a small trace:
 :::viz{#viz-wsmodel spec="os-working-sets-thrashing-wsmodel" mode="animate" depth="standard"}
 :::
 
+**Try it: slide the window.** The bracket covers the last Δ touches. The different pages under it are the working set.
+
+:::machine{#fig-window spec="os-06-window" depth="quick"}
+:::
+
+- **The first string with Δ = 4:** 5 faults, and the program needs between 1 and 4 frames.
+- **The second string goes round 5 pages.** With Δ = 4 every touch is a fault. With Δ = 5 only the first five are.
+- **The third string** stays with one page for a while. The working set is small, and it grows only when the program moves on.
+
 **Why it matters in GATE:** 1992 computes exactly this — the working set at each reference of a 10-reference
 string with $\Delta = 4$, counting faults and average frames. *Common mistake:* including the current reference
 in the fault test (then nothing ever faults) or using the raw reference list instead of the distinct-page set.
@@ -404,6 +413,18 @@ Watch frames per process shrink as processes are added, then watch the full curv
 
 :::viz{#viz-curve spec="os-working-sets-thrashing-curve" mode="animate" depth="standard"}
 :::
+
+**Try it: let in one more.** 48 frames, and every program works with 8 pages. The figure runs a small computer with one processor and one disk, and measures how busy they are.
+
+:::machine{#fig-crowd spec="os-06-crowd" depth="quick"}
+:::
+
+- **3 programs:** the processor is busy 57 % of the time. More programs would help.
+- **6 programs** need 6 × 8 = 48 frames, and that is all there is.
+- **7 programs:** each has 6 frames and needs 8. The processor falls to 10 %, and everybody stands in line at the disk.
+- **Let in only as many as fit:** the seventh waits outside, and the cliff is gone.
+
+The exact percentages belong to this small model. The shape, a rise and then a cliff, is what every real system shows.
 
 **Why it matters in GATE:** the curve's shape is a favourite conceptual question — thrashing is the collapse past
 the knee, i.e. excessive page I/O at high DMP. *Common mistake:* believing that more processes always means more
@@ -799,6 +820,15 @@ See the same 8×8 array traversed both ways — 8 faults vs 64 faults with the s
 
 :::viz{#viz-struct spec="os-working-sets-thrashing-struct" mode="animate" depth="standard"}
 :::
+
+**Try it: turn the loops round.** A table of 6 × 6 numbers. The number in each cell is the page it lies in.
+
+:::machine{#fig-loops spec="os-06-loops" depth="quick"}
+:::
+
+- **Row by row:** 6 faults. Each page is used to the end before the next one comes.
+- **Column by column with 3 frames:** 36 faults, one for every number. Each page leaves just before it is needed again.
+- **Give it 6 frames:** now both walks cost 6. The order of the loops matters only while the table does not fit.
 
 And here is the address arithmetic in a small, complete C program — the column stride is what decides the page
 jumps (compiled and run by the lesson's check script):

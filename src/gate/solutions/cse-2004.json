@@ -1289,7 +1289,8 @@
           "reason": "Includes the non-relocatable absolute and indirect modes."
         }
       ],
-      "verification": "Shift the program by Δ: based EA becomes (base+Δ)+offset, relative EA becomes (PC+Δ)+offset — both track the move automatically."
+      "verification": "Shift the program by Δ: based EA becomes (base+Δ)+offset, relative EA becomes (PC+Δ)+offset — both track the move automatically.",
+      "shortcut": "Based and relative store a distance: (ii) and (iii), **C**. Absolute and indirect store an address.\n\n- **Works when:** the base register may be changed at run time.\n- **Fails when:** “without any change” is asked. Then base falls out too."
     },
     "cse-2004-cs-21": {
       "approach": "A process must be able to complete any single instruction; the worst-case number of distinct pages one instruction can touch is fixed by the instruction set architecture.",
@@ -3607,7 +3608,8 @@
       "pitfalls": [
         "Counting p keys instead of p − 1."
       ],
-      "verification": "Direct byte count for 26 and 27 shown above."
+      "verification": "Direct byte count for 26 and 27 shown above.",
+      "shortcut": "Add one key, then divide: $(512 + 14)/(6 + 14) = 26.3$, so 26, C.\n\n- **Works when:** a node has one pointer more than keys.\n- **Fails when:** you divide 512 by 20. That gives 25, option B."
     },
     "cse-2004-cs-53": {
       "approach": "Trace the query clauses in order: WHERE filters to male rows before grouping, so the HAVING average is over male employees per department, while the subquery has no filter.",
@@ -3661,7 +3663,8 @@
       "pitfalls": [
         "Assuming the WHERE clause also applies to the subquery."
       ],
-      "verification": "The subquery has its own FROM with no WHERE and no reference to the outer row."
+      "verification": "The subquery has its own FROM with no WHERE and no reference to the outer row.",
+      "shortcut": "Give each `avg` its own FROM and WHERE. The outer one sees only men of one department. The inner one has no WHERE, so it sees the whole company.\n\n- **Works when:** the inner query names no table of the outer one.\n- **Fails when:** the inner query compares with the outer row, such as `e2.deptName = e1.deptName`. Then its average belongs to one department."
     },
     "cse-2004-cs-54": {
       "shortcut": "A has a new frame: 1 collision, 2 slots. B still has the old one: 2 collisions, 4 slots. A is first with $1 - \\frac{2 + 1}{2 \\cdot 4} = \\frac{5}{8}$.\n\n- **Works when:** A picks from the smaller window.\n- **Fails when:** the first race was a tie. Then both frames have 2 collisions, and both windows have 4 slots.",
@@ -4429,7 +4432,8 @@
       "pitfalls": [
         "Treating the memory as word addressable."
       ],
-      "verification": "Total program size 7 words = 28 bytes; 1000 + 28 = 1028."
+      "verification": "Total program size 7 words = 28 bytes; 1000 + 28 = 1028.",
+      "shortcut": "$2 + 1 + 1 + 2 + 1 = 7$ words of 4 bytes: $1000 + 28 = 1028$, option **D**. HALT has been fetched, so it counts.\n\n- **Works when:** memory is byte addressable and sizes are in words.\n- **Fails when:** memory is word addressable. Then it is 1007, option A."
     },
     "cse-2004-cs-64": {
       "approach": "Total = fetch/decode cycles (2 per word) + execution cycles (3 per memory transfer, 1 for a register ADD).",
@@ -4483,7 +4487,8 @@
       "pitfalls": [
         "Charging fetch per instruction instead of per word."
       ],
-      "verification": "Recount per instruction: 7, 5, 3, 7, 2 → 24."
+      "verification": "Recount per instruction: 7, 5, 3, 7, 2 → 24.",
+      "shortcut": "Add up the words first: $2 + 1 + 1 + 2 + 1 = 7$, so 14 cycles for fetching. Then the work: three trips to memory and one ADD, $3 \\cdot 3 + 1 = 10$. Together 24.\n\n- **Works when:** fetch and decode cost the same for every word.\n- **Fails when:** the instructions overlap, or the fetch is counted for each instruction and not for each word."
     },
     "cse-2004-cs-65": {
       "approach": "4 blocks, 2-way ⇒ 2 sets; set = block mod 2. All of 8, 12, 0 are even, so they compete for the 2 ways of set 0 under LRU.",
@@ -4641,6 +4646,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Two sets, and all five blocks are even: only set 0 works. Two places: 8 and 12 miss, 0 pushes out 8, 12 hits, 8 misses again. **4 misses**, C.\n\n- **Works when:** all blocks fall into one set. Then it is one short list.\n- **Fails when:** you spread the blocks over all four lines: that would give 3.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -4792,7 +4798,8 @@
       "pitfalls": [
         "Using 8 bits for Y (one per status bit) instead of an encoded select."
       ],
-      "verification": "13 + 10 + 3 = 26 ✓."
+      "verification": "13 + 10 + 3 = 26 ✓.",
+      "shortcut": "8 status bits need 3 select bits. $26 - 13 - 3 = 10$ bits are left for the address, and $2^{10} = 1024$ words.\n\n- **Works when:** a microinstruction names one next address.\n- **Fails when:** it holds two addresses, one for each result of the test. Then halve the rest."
     },
     "cse-2004-cs-68": {
       "approach": "Per block, the CPU spends 300 + 900 cycles; the block itself takes block size / transfer rate. Ratio = CPU time / transfer time.",
@@ -4846,7 +4853,8 @@
       "pitfalls": [
         "Mixing µs and ms."
       ],
-      "verification": "With binary K/M: 20·2¹⁰ / (10·2²⁰) = 1.95 ms → 0.102% ≈ 0.1%."
+      "verification": "With binary K/M: 20·2¹⁰ / (10·2²⁰) = 1.95 ms → 0.102% ≈ 0.1%.",
+      "shortcut": "One block: $1200$ cycles of $600$ MHz are 2 µs. 20 KB at 10 MB/s take 2000 µs. $2/2000 = 0.1\\%$, (D).\n\n- **Works when:** the controller moves the data on its own.\n- **Fails when:** cycle stealing is counted too. Then every stolen cycle is added."
     },
     "cse-2004-cs-69": {
       "approach": "Constant clock ⇒ cycle = slowest stage + register delay. Time for n items on k stages = (k + n − 1) cycles.",
@@ -4900,7 +4908,8 @@
       "pitfalls": [
         "Forgetting the latch delay or the k − 1 fill cycles."
       ],
-      "verification": "1000 × 165 = 165 µs plus 3 × 165 ns = 0.495 µs → 165.495 µs."
+      "verification": "1000 × 165 = 165 µs plus 3 × 165 ns = 0.495 µs → 165.495 µs.",
+      "shortcut": "$T = 160 + 5 = 165$ ns. The answer is a little above $1000 \\times 165$ ns = 165 µs: 165.5 µs, option (C).\n\n- **Works when:** n is much larger than k and the options lie far apart.\n- **Fails when:** n is small. Then the k − 1 cycles at the start weigh a lot."
     },
     "cse-2004-cs-70": {
       "approach": "Concept tested: **satisfiable but not valid (contingency)**. Find one row that falsifies the formula and one that satisfies it.",

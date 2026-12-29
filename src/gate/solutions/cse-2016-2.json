@@ -971,7 +971,8 @@
         "number": 16,
         "matchesKey": true
       },
-      "verification": "$6 + 5 + 5 + 16 = 32$. ✓"
+      "verification": "$6 + 5 + 5 + 16 = 32$. ✓",
+      "shortcut": "40 → 64 → 6. 24 → 32 → 5, twice. $32 - 6 - 10 = 16$.\n\n- **Works when:** each field is rounded up on its own.\n- **Fails when:** somebody packs both registers into one number: $24^2 = 576$ would need 10 bits as well, but for other sizes it differs."
     },
     "cse-2016-2-cs-11": {
       "approach": "BFS visits a binary tree level by level; $t$ at depth 4 is visited latest when levels 0–3 are full and level 4 is full with $t$ last.",
@@ -1516,7 +1517,8 @@
           "reason": "Leaf occupancy can differ widely too (half-full to full)."
         }
       ],
-      "verification": "Insertion/deletion only change height at the root, so depths remain identical."
+      "verification": "Insertion/deletion only change height at the root, so depths remain identical.",
+      "shortcut": "Balanced here means one thing: **all leaves are on one level**. That is A.\n\n- **Works when:** the tree is a B-tree or a B⁺ tree.\n- **Fails when:** the tree is an AVL tree. There the heights may differ by 1, which is the idea behind option B."
     },
     "cse-2016-2-cs-22": {
       "approach": "An edge $T_i\\to T_j$ means $T_i$ must precede $T_j$; for an acyclic graph a topological order respects every such edge, giving an equivalent serial schedule.",
@@ -2121,7 +2123,8 @@
         ],
         "upto": 0,
         "cursor": 0
-      }
+      },
+      "shortcut": "G: 3 / 2 per job, F: 5 / 2 per job. F is narrow: 10 jobs on 2 units are 5 rounds. One G before it: $3 + 5 \\times 5 = 28$.\n\n- **Works when:** two units of G feed both units of F at the same moment.\n- **Fails when:** there is only one G. Then the second F starts 3 ns later."
     },
     "cse-2016-2-cs-31": {
       "approach": "Add the bit widths of all fields, round up to whole bytes, multiply by 100.",
@@ -2159,7 +2162,8 @@
       "pitfalls": [
         "Using $34/8=4.25$ bytes ⇒ 425 — byte alignment forces 5 bytes."
       ],
-      "verification": "4 bytes = 32 bits < 34 ≤ 40 bits = 5 bytes."
+      "verification": "4 bytes = 32 bits < 34 ≤ 40 bits = 5 bytes.",
+      "shortcut": "12 instructions → 4 bits, three registers of 6 bits, 12 bits constant: 34 bits. Round to 40 bits = 5 bytes, then $100 \\times 5 = 500$.\n\n- **Works when:** every instruction is byte-aligned.\n- **Fails when:** you multiply first: 425 bytes, too few."
     },
     "cse-2016-2-cs-32": {
       "approach": "Index + offset bits always equal $\\log_2(\\text{cache size}/\\text{associativity})$, so the block size cancels and tag = address bits minus that.",
@@ -2190,7 +2194,7 @@
         "number": 24,
         "matchesKey": true
       },
-      "shortcut": "$\\log_2(512\\text{K}/8)=\\log_2 64\\text{K}=16$; $40-16=24$.",
+      "shortcut": "One way has $512/8 = 64$ KB $= 2^{16}$ bytes. Tag $= 40 - 16 = 24$. The block size is missing because nobody needs it.\n\n- **Works when:** capacity, ways and address length are given.\n- **Fails when:** the number of sets is asked. That needs the block.",
       "verification": "With 64 B blocks: offset 6, sets $2^{19}/(8\\cdot64)=1024$ ⇒ index 10; $40-10-6=24$ ✓."
     },
     "cse-2016-2-cs-33": {
@@ -2222,7 +2226,8 @@
         "Splitting $\\tau_1$ (looks first in the equation) instead of the largest stage $\\tau_2$.",
         "Doubling the frequency to 6 GHz — the new bottleneck is $\\tau_1$, not half of $\\tau_2$."
       ],
-      "verification": "$f_{new}/f_{old}=8/6=4/3$, and $3\\times\\tfrac43=4$."
+      "verification": "$f_{new}/f_{old}=8/6=4/3$, and $3\\times\\tfrac43=4$.",
+      "shortcut": "Take τ3 = 3: then τ1 = 6 and τ2 = 8. The longest, 8, becomes 4 and 4, so the new longest is 6. $3 \\times 8 / 6 = 4$ GHz.\n\n- **Works when:** only ratios are given and latches cost nothing.\n- **Fails when:** you look only at the two pieces: 3 × 8 / 4 = 6 GHz forgets that τ1 = 6 is now the longest."
     },
     "cse-2016-2-cs-34": {
       "approach": "In a min-heap every ancestor of 9 is smaller than 9, so at most 8 ancestors fit: depth ≤ 8; and a chain $1\\to2\\to\\dots\\to9$ achieves it since the heap has depths 0–9.",
@@ -3483,6 +3488,7 @@
         "number": 2,
         "matchesKey": true
       },
+      "shortcut": "Write two small tables. Totals: Ajmer 20, Bikaner 40, Churu 30, Dungargarh 10. Their average: 100 / 4 = 25. At least 25 have Bikaner and Churu: **2**.\n\n- **Works when:** you divide by the number of rows in `total`, here 4.\n- **Fails when:** you divide by the 7 rows of the first table. That gives 14.3, and Ajmer comes in.",
       "pitfalls": [
         "Averaging the 7 raw rows (100/7 ≈ 14.3) instead of the 4 district totals, which gives 3."
       ],

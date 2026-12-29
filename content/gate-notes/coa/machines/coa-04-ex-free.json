@@ -1,0 +1,24 @@
+{
+ "kind": "computer",
+ "view": "modes/stack",
+ "title": "SP at the first free place",
+ "data": {
+  "sp": 200,
+  "order": {
+   "grows": "up",
+   "sp": "free"
+  },
+  "orders": false,
+  "tries": [
+   {
+    "name": "The question",
+    "lines": [
+     "PUSH 4",
+     "PUSH 6",
+     "PUSH 1",
+     "POP"
+    ]
+   }
+  ]
+ }
+}

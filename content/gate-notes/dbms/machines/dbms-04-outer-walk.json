@@ -1,29 +1,41 @@
 {
   "kind": "database",
   "view": "algebra/rows",
-  "title": "The course that got lost",
+  "title": "The passenger who got lost",
   "hint": "Compare the last row of the two answers.",
   "wide": true,
   "data": {
     "tables": {
-      "course": {
-        "ask": "ρ[c(course, tid)](π[course_id, teacher_id](σ[course_id = 'C1' ∨ course_id = 'C2' ∨ course_id = 'C3' ∨ course_id = 'C6'](course)))"
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name",
+        "keep": [
+          "1",
+          "2",
+          "8"
+        ]
       },
-      "teacher": {
-        "ask": "ρ[t(tid, name)](π[teacher_id, name](σ[dept_id = 'CS'](teacher)))"
+      "booking": {
+        "of": "booking",
+        "cols": "pnr pid",
+        "keep": [
+          "4101",
+          "4103",
+          "4104"
+        ]
       }
     },
     "label": "Operator",
     "ask": [
       {
         "name": "⋈ join",
-        "expr": "course ⋈ teacher",
-        "end": "C6 is a course, and the answer does not know it."
+        "expr": "passenger ⋈ booking",
+        "end": "Zoya is a passenger, and the answer does not know it."
       },
       {
         "name": "⟕ left outer",
-        "expr": "course ⟕ teacher",
-        "end": "Now every course is there."
+        "expr": "passenger ⟕ booking",
+        "end": "Now every passenger is there."
       }
     ]
   }

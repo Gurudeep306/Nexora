@@ -1,0 +1,42 @@
+[
+ {
+  "id": "memory-bandwidth",
+  "name": "What a memory delivers in a second",
+  "tex": "\\text{bytes a second} = \\frac{\\text{wires} \\times \\text{bits a second on each}}{8}",
+  "when": "All wires carry data all the time; opening rows takes some of it",
+  "wrong": "Leaving out the 8: that gives bits, not bytes",
+  "lesson": "dram-today",
+  "derive": "fig-wide",
+  "example": "ex-wide"
+ },
+ {
+  "id": "cell-levels",
+  "name": "Amounts of charge for b bits",
+  "tex": "\\text{amounts} = 2^b",
+  "when": "b bits in one flash cell",
+  "wrong": "2b: each further bit doubles the amounts",
+  "lesson": "flash-and-ssd",
+  "derive": "fig-cell",
+  "example": "ex-bits"
+ },
+ {
+  "id": "check-bits",
+  "name": "Check bits that find one wrong bit",
+  "tex": "2^r \\ge m + r + 1",
+  "when": "m data bits, one fault; one more bit also notices two faults",
+  "wrong": "Leaving out r itself: the check bits can be wrong too",
+  "lesson": "when-memory-fails",
+  "derive": "fig-checks",
+  "example": "ex-bits"
+ },
+ {
+  "id": "raid-parity",
+  "name": "The sum in a RAID 5",
+  "tex": "P = D_1 \\oplus D_2 \\oplus D_3",
+  "when": "One piece of a row is missing, and it is known which",
+  "wrong": "Adding with carries: XOR has none",
+  "lesson": "when-memory-fails",
+  "derive": "fig-change",
+  "example": "ex-xor"
+ }
+]

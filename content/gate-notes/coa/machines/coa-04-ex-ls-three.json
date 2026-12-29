@@ -1,0 +1,20 @@
+{
+ "kind": "computer",
+ "view": "formats/statement",
+ "title": "Three numbers on a load-store machine",
+ "data": {
+  "tries": [
+   "Z = X + Y - W"
+  ],
+  "machines": [
+   "ls"
+  ],
+  "values": {
+   "X": 6,
+   "Y": 4,
+   "W": 3,
+   "V": 2,
+   "Z": 0
+  }
+ }
+}

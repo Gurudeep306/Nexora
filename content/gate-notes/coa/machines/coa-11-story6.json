@@ -1,0 +1,309 @@
+{
+ "kind": "computer",
+ "view": "story/board",
+ "title": "A bridge for one car",
+ "hint": "Which rule would you choose?",
+ "wide": true,
+ "data": {
+  "keep": false,
+  "wide": {
+   "cols": 62,
+   "rows": 32,
+   "plain": true,
+   "parts": [
+    {
+     "id": "red",
+     "shape": "photo",
+     "photo": "car-red",
+     "name": "Red car",
+     "at": [
+      0.4,
+      0.4,
+      13,
+      9.75
+     ]
+    },
+    {
+     "id": "truck",
+     "shape": "photo",
+     "photo": "truck",
+     "name": "Truck",
+     "at": [
+      0.4,
+      17,
+      13,
+      9.75
+     ]
+    },
+    {
+     "id": "bridge",
+     "shape": "photo",
+     "photo": "bridge",
+     "name": "The bridge",
+     "at": [
+      24.4,
+      8.7,
+      13,
+      9.75
+     ]
+    },
+    {
+     "id": "grey",
+     "shape": "photo",
+     "photo": "car-grey",
+     "name": "Grey car",
+     "at": [
+      48.6,
+      8.7,
+      13,
+      9.75
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "id": "w-red",
+     "pts": [
+      [
+       13.7,
+       5.3
+      ],
+      [
+       19,
+       5.3
+      ],
+      [
+       19,
+       11.6
+      ],
+      [
+       24.1,
+       11.6
+      ]
+     ]
+    },
+    {
+     "id": "w-truck",
+     "pts": [
+      [
+       13.7,
+       21.9
+      ],
+      [
+       19,
+       21.9
+      ],
+      [
+       19,
+       15.4
+      ],
+      [
+       24.1,
+       15.4
+      ]
+     ]
+    },
+    {
+     "id": "w-grey",
+     "pts": [
+      [
+       48.3,
+       13.5
+      ],
+      [
+       37.7,
+       13.5
+      ]
+     ]
+    }
+   ]
+  },
+  "narrow": {
+   "cols": 32.6,
+   "rows": 41,
+   "plain": true,
+   "parts": [
+    {
+     "id": "red",
+     "shape": "photo",
+     "photo": "car-red",
+     "name": "Red car",
+     "at": [
+      0.4,
+      0.4,
+      12,
+      9
+     ]
+    },
+    {
+     "id": "truck",
+     "shape": "photo",
+     "photo": "truck",
+     "name": "Truck",
+     "at": [
+      20.2,
+      0.4,
+      12,
+      9
+     ]
+    },
+    {
+     "id": "bridge",
+     "shape": "photo",
+     "photo": "bridge",
+     "name": "The bridge",
+     "at": [
+      10.3,
+      15.4,
+      12,
+      9
+     ]
+    },
+    {
+     "id": "grey",
+     "shape": "photo",
+     "photo": "car-grey",
+     "name": "Grey car",
+     "at": [
+      10.3,
+      28.6,
+      12,
+      9
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "id": "w-red",
+     "pts": [
+      [
+       4,
+       13.2
+      ],
+      [
+       4,
+       18
+      ],
+      [
+       10,
+       18
+      ]
+     ]
+    },
+    {
+     "id": "w-truck",
+     "pts": [
+      [
+       28.6,
+       13.2
+      ],
+      [
+       28.6,
+       18
+      ],
+      [
+       22.6,
+       18
+      ]
+     ]
+    },
+    {
+     "id": "w-grey",
+     "pts": [
+      [
+       10,
+       33
+      ],
+      [
+       6,
+       33
+      ],
+      [
+       6,
+       22.5
+      ],
+      [
+       10,
+       22.5
+      ]
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "title": "Three of them come at the same time",
+    "why": "The bridge carries one car. If two drive on, they meet in the middle, and nobody gets over.",
+    "tones": {
+     "bridge": "bad"
+    },
+    "values": {
+     "bridge": "who first?"
+    },
+    "tokens": []
+   },
+   {
+    "title": "A man stands at the bridge and gives a sign",
+    "why": "Now it is clear at any moment whose turn it is. Only the one who has the sign drives.",
+    "tones": {
+     "w-red": "now",
+     "red": "done"
+    },
+    "values": {
+     "bridge": "red car"
+    },
+    "tokens": [
+     {
+      "id": "t",
+      "name": "go",
+      "via": [
+       "-w-red"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "“Cars before trucks!”",
+    "why": "That is a rule, and it is quick. But today cars come without end, and the truck stands there in the evening.",
+    "tones": {
+     "truck": "bad",
+     "w-grey": "seen"
+    },
+    "values": {
+     "bridge": "cars only",
+     "truck": "waits all day"
+    },
+    "tokens": [
+     {
+      "id": "t",
+      "name": "go",
+      "via": [
+       "-w-grey"
+      ]
+     }
+    ]
+   },
+   {
+    "title": "“One after the other!”",
+    "why": "Whoever has just driven goes to the end of the order. Everybody waits a little, nobody for ever.",
+    "tones": {
+     "w-truck": "now",
+     "truck": "done"
+    },
+    "values": {
+     "bridge": "in turn"
+    },
+    "tokens": [
+     {
+      "id": "t",
+      "name": "go",
+      "via": [
+       "-w-truck"
+      ]
+     }
+    ],
+    "result": "One way over, one sign, one rule"
+   }
+  ]
+ }
+}

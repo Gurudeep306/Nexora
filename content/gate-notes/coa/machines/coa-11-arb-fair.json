@@ -1,0 +1,21 @@
+{
+ "kind": "computer",
+ "view": "arbiter/fair",
+ "title": "Thirty cycles of a busy bus",
+ "hint": "Change the rule and look at the last row.",
+ "wide": true,
+ "data": {
+  "masters": [
+   "Processor",
+   "Disk",
+   "Network"
+  ],
+  "every": [
+   0,
+   2,
+   3
+  ],
+  "long": 2,
+  "until": 30
+ }
+}

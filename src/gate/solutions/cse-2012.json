@@ -1669,7 +1669,8 @@
       "verification": "Both example queries are accepted by standard SQL engines (PostgreSQL, Oracle).",
       "pitfalls": [
         "Reversing the rule: selected plain columns must be grouped; grouped columns need not be selected."
-      ]
+      ],
+      "shortcut": "Test each sentence with one short query. `SELECT count(*) FROM emp HAVING count(*) > 5` runs, so P. `SELECT count(*) FROM emp GROUP BY dept` runs, so S.\n\n- **Works when:** you go by the SQL standard and by real databases: P and S.\n- **Fails when:** you need the marks of this paper. Its official key is C, against the standard."
     },
     "cse-2012-cs-16": {
       "approach": "To move $n$ discs: move $n-1$ to the spare peg, move the largest disc once, move the $n-1$ back on top — two subproblems of size $n-1$ plus one move.",
@@ -1994,7 +1995,8 @@
           "reason": "Address translation is done by the MMU/TLB."
         }
       ],
-      "verification": "Tomasulo's algorithm uses reservation-station tags exactly for this renaming."
+      "verification": "Tomasulo's algorithm uses reservation-station tags exactly for this renaming.",
+      "shortcut": "Renaming removes WAR and WAW: “certain kinds of hazards”, option (C). RAW stays.\n\n- **Works when:** the options talk about the purpose of renaming.\n- **Fails when:** an option says **all** hazards."
     },
     "cse-2012-cs-21": {
       "approach": "$F(x) = P(X \\le x)$ includes the point itself, so the jump at each value is already counted.",
@@ -4939,6 +4941,7 @@
           "reason": "1 assumes Arun (age 60) is compared with himself from A; the subquery reads B, where Arun does not exist."
         }
       ],
+      "shortcut": "Look for an Arun in **B**: there is none. `> ALL` of an empty list is true for every row of A, so **3** rows, option B.\n\n- **Works when:** the inner query gives no row. Then no age has to be compared.\n- **Fails when:** the word is `ANY`: over an empty list it is false, and the answer would be 0.",
       "pitfalls": [
         "Confusing ALL with ANY on an empty set: ALL → true, ANY → false."
       ],
@@ -5202,6 +5205,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "One way has $256/4 = 64$ KB, 16 bits. Tag $= 32 - 16 = 16$: C. Valid, modified and replacement bits are kept beside the tag, they are not part of the address.\n\n- **Works when:** the tag **field of the address** is asked.\n- **Fails when:** the size of a directory entry is asked. Then add the 4 extra bits.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -5280,6 +5284,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "$256/32 = 8$ K lines. The tag has 16 bits, plus $2 + 1 + 1 = 4$: 20 bits. $8 \\times 20 = 160$ Kbits: A.\n\n- **Works when:** the extra bits are given for each entry, that is for each line.\n- **Fails when:** you count sets: 2 K × 20 = 40 Kbits is offered as C.",
       "optionAnalysis": [
         {
           "option": "A",

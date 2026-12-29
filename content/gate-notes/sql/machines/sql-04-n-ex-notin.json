@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Free seats, asked in two ways",
+  "hint": "The cancelled booking 4113 has no seat. Its NULL is in the list.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "LEFT JOIN",
+      "NOT IN"
+    ],
+    "asks": {
+      "a": "SELECT s.seat_no\nFROM seat s\nLEFT JOIN booking b\n  ON b.train_no = s.train_no\n  AND b.seat_no = s.seat_no\nWHERE s.train_no = 29311\n  AND b.pnr IS NULL",
+      "b": "SELECT s.seat_no\nFROM seat s\nWHERE s.train_no = 29311\n  AND s.seat_no NOT IN\n    (SELECT seat_no FROM booking\n     WHERE train_no = 29311)"
+    },
+    "lit": [
+      [
+        "b.pnr IS NULL"
+      ],
+      [
+        "AND s.seat_no NOT IN"
+      ]
+    ],
+    "say": [
+      "Nobody has booked S3-42, so it finds no partner.",
+      "The list holds S3-41 and NULL. Is S3-42 different from something unknown? Unknown, so WHERE drops the row.",
+      "The two look alike, and differ as soon as the list holds one NULL."
+    ]
+  }
+}

@@ -1,18 +1,85 @@
 {
   "kind": "database",
-  "view": "schedules/run",
+  "view": "schedules/sessions",
   "title": "A wrong program, alone",
   "data": {
     "start": {
-      "A": 5000,
-      "B": 1000
+      "T": 0,
+      "S": 0
     },
-    "sum": true,
-    "about": "T1 should move 1000. Its programmer has mistyped one number.",
+    "who": {
+      "T1": "Asha cancels"
+    },
+    "rule": {
+      "name": "Free seats + tickets",
+      "expr": "S - T + 2",
+      "want": 2
+    },
+    "about": "The program should give one seat back. Its programmer has typed 2.",
+    "places": {
+      "T": {
+        "table": "booking",
+        "row": "4101",
+        "name": "Ticket 4101",
+        "words": [
+          "CNF",
+          "CAN"
+        ],
+        "states": [
+          {
+            "status": "CNF",
+            "seat_no": "C1-12"
+          },
+          {
+            "status": "CAN",
+            "seat_no": null
+          }
+        ],
+        "sql": "UPDATE booking SET status = 'CAN', seat_no = NULL WHERE …",
+        "did": "cancels ticket 4101",
+        "why": "Asha gives seat C1-12 back. The row of the booking stays, with status CAN."
+      },
+      "S": {
+        "table": "run",
+        "row": "29101-15Jan",
+        "col": "seats_left",
+        "name": "seats_left",
+        "sql": "UPDATE run SET seats_left = {v} WHERE …"
+      }
+    },
+    "show": [
+      {
+        "table": "booking",
+        "cols": [
+          "pnr",
+          "seat_no",
+          "status"
+        ],
+        "rows": [
+          "4101",
+          "4104"
+        ]
+      },
+      {
+        "table": "run",
+        "cols": [
+          "train_no",
+          "day",
+          "seats_left"
+        ],
+        "rows": [
+          "29101-15Jan"
+        ]
+      }
+    ],
     "runs": [
       {
-        "name": "The mistyped transfer",
-        "script": "r1(A); w1(A) = A - 1000; r1(B); w1(B) = B + 100; c1"
+        "name": "The mistyped program",
+        "script": "w1(T) = 1; r1(S); w1(S) = S + 2; c1",
+        "end": [
+          "The rule is broken for good",
+          "Nobody disturbed it and nothing crashed. The mistake stands in the program."
+        ]
       }
     ]
   }

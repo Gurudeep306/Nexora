@@ -1,0 +1,39 @@
+{
+  "kind": "sql",
+  "view": "groups/lights",
+  "title": "One pass, three counts",
+  "hint": "Ravi has no mark in C3. Which counters does this row light?",
+  "wide": true,
+  "data": {
+    "db": "college",
+    "setup": "CREATE TABLE result AS SELECT s.name, e.marks FROM enrolled e JOIN student s USING (roll) WHERE e.course_id IN ('C1', 'C3') ORDER BY s.roll, e.course_id;",
+    "asks": {
+      "rows": "SELECT * FROM result ORDER BY ctid",
+      "answer": "SELECT count(*), count(CASE WHEN marks >= 90 THEN 1 END), count(CASE WHEN marks < 70 THEN 1 END) FROM result"
+    },
+    "table": "result",
+    "sql": "SELECT count(*) AS total,\n  count(CASE WHEN marks >= 90 THEN 1 END) AS top,\n  count(CASE WHEN marks < 70 THEN 1 END) AS low\nFROM result",
+    "counters": [
+      {
+        "name": "total"
+      },
+      {
+        "name": "top",
+        "when": [
+          "marks",
+          ">=",
+          "90"
+        ]
+      },
+      {
+        "name": "low",
+        "when": [
+          "marks",
+          "<",
+          "70"
+        ]
+      }
+    ],
+    "never": "0"
+  }
+}

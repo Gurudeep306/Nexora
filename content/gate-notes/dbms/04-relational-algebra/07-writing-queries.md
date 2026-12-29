@@ -17,7 +17,7 @@ sources:
 updated: "2026-12-26"
 ---
 
-“Print the hotels that serve a snack that Rama likes.” You know every operator by now, and still the page stays empty. Where do you begin? Not with the operators. Begin with the **last** word of the answer and the **first** thing you know.
+“Who has a confirmed seat on the Konkan Superfast? Names, please.” You know every operator by now, and still the page stays empty. Where do you begin? Not with the operators. Begin with the **last** word of the answer and the **first** thing you know.
 
 :::why{#why}
 - **The problem:** A sentence names what it wants, but not the way there.
@@ -41,16 +41,20 @@ updated: "2026-12-26"
 
 The first three steps answer every “there is” question. The fourth decides between $\bowtie$ and $-$.
 
-## Try your own
+:::machine{#fig-write-build spec="dbms-04-write-build" depth="quick"}
+:::
 
-Write an expression with words or with signs, and watch it work. The box says what is wrong when it cannot be read.
+Three small tasks stand above the tables. Try a wrong order as well: the table says what is missing.
+
+## Write your own
+
+Now without help: with words or with signs. The box says what is wrong when it cannot be read.
 
 :::machine{#fig-write-lab spec="dbms-04-write-lab" depth="quick"}
 :::
 
-- Which students are in year 3 **and** have a cgpa over 9?
-- Who has taken no course at all? Compare your answer with the third example.
-- What comes out if you join $student$ and $course$? They share `dept_id`, although nobody asked for that.
+- Who has booked nothing at all? Compare your answer with the third example.
+- What comes out if you join $passenger$ and $train$? They share `name`, although nobody asked for that.
 
 :::intuition{#picture title="Keep this picture" depth="quick"}
 A city with tables as stations and shared columns as tracks. The $\sigma$ tells you where to get on, the $\pi$ where to get off. Take the shortest line. Stations beside it only cost time, and sometimes they send you the wrong way.
@@ -64,7 +68,7 @@ A city with tables as stations and shared columns as tracks. The $\sigma$ tells 
 
 ## Follow the joins
 
-**Picture it:** you want names, and you know a course title. The name stands in $student$, the title in $course$. The two tables share nothing useful, so you need a table that knows both: $enrolled$. That is the whole query, only the signs are missing.
+**Picture it:** you want names of passengers, and you know the name of a train. The first stand in $passenger$, the second in $train$. You need a table that knows both: $booking$. That is the whole query, only the signs are missing.
 
 :::machine{#fig-write-way spec="dbms-04-write-way" depth="quick"}
 :::
@@ -75,26 +79,26 @@ $$\pi_{\text{shown}}(T_1 \bowtie T_2 \bowtie \dots \bowtie \sigma_{\text{known}}
 Take only the tables on the way. If two neighbours share **more** names than the way needs, close them with $\pi$ or rename them with $\rho$ first.
 :::
 
-::::example{#ex-by-title level="medium" title="Names of the Databases students" depth="quick"}
-$student(roll, name, dept)$, $enrolled(roll, cid)$, $course(cid, title, dept)$. Write the names of the students who take Databases.
+::::example{#ex-by-title level="medium" title="Passengers of the Konkan Superfast" depth="quick"}
+$passenger(pid, name)$, $booking(pnr, pid, train\_no)$, $train(train\_no, name)$. Write the names of the passengers who have booked the Konkan Superfast.
 
 
-:::step{why="Known: the title."}
-$\sigma_{title = Databases}(course)$
+:::step{why="Known: the name of the train."}
+$\sigma_{name = Konkan}(train)$
 :::
 
-:::step{why="The known $cid$ leads to $enrolled$, and $roll$ leads to $student$."}
+:::step{why="The known $train\_no$ leads to $booking$, and $pid$ leads to $passenger$."}
 Two joins on the way back.
 :::
 
-:::step{why="$dept$ stands in $student$ and in $course$."}
-Close it: only $roll$ goes on.
+:::step{why="$name$ stands in $passenger$ and in $train$."}
+Close it: only $pid$ goes on.
 :::
 
 :::answer
-$\pi_{name}(student \bowtie \pi_{roll}(enrolled \bowtie \sigma_{title = Databases}(course)))$
+$\pi_{name}(passenger \bowtie \pi_{pid}(booking \bowtie \sigma_{name = Konkan}(train)))$
 
-Without $\pi_{roll}$ only students of the course’s own department would be found.
+Without $\pi_{pid}$ only passengers who are called like the train would be found.
 :::
 ::::
 
@@ -118,20 +122,20 @@ Write the $\pi$ and the $\sigma$ first. Fill the gap with the fewest tables. Oft
 - **Example:** $\pi_{PNAME}(PUBLISHER)$, not $\pi_{PNAME}(BOOK)$.
 :::
 
-::::example{#ex-over-90 view="row" level="easy" title="Somebody with more than 90" adds="“some” needs only a join" depth="quick"}
-Print the names of the students who got more than 90 in some course.
+::::example{#ex-over-90 view="row" level="easy" title="Somebody on the waiting list" adds="“some” needs only a join" depth="quick"}
+Print the names of the passengers who have some booking on the waiting list (WL).
 
 
-:::step{why="Known: the marks."}
-$\sigma_{marks > 90}(took)$
+:::step{why="Known: the status."}
+$\sigma_{status = WL}(booking)$
 :::
 
-:::step{why="The name stands one step away, in $stud$."}
-One join: $stud \bowtie \dots$
+:::step{why="The name stands one step away, in $passenger$."}
+One join: $passenger \bowtie \dots$
 :::
 
 :::answer
-$\pi_{name}(stud \bowtie \sigma_{marks > 90}(took))$: Asha and Nisha. The $\pi$ also removes students with two such courses.
+$\pi_{name}(passenger \bowtie \sigma_{status = WL}(booking))$: Divya Rao and Ravi Kumar. The $\pi$ also removes copies of somebody with two such bookings.
 :::
 
 :::machine{#fig-write-x-top spec="dbms-04-write-x-top" depth="quick"}
@@ -194,7 +198,7 @@ $\pi_{who}(visits \bowtie serves \bowtie likes)$: only Asha. The second join com
 
 ## “Not”, “never”, “no”
 
-**Picture it:** you look for students who did **not** take C1. You go through the list of registrations and keep all rows without C1. But Asha has two rows. The row with C2 stays, and Asha is in, although she took C1.
+**Picture it:** you look for passengers who have **not** booked 29101. You go through the bookings and keep all rows with another train. But Asha has two rows. The row with 29205 stays, and Asha is in, although she booked 29101.
 
 :::machine{#fig-write-not spec="dbms-04-write-not" depth="quick"}
 :::
@@ -202,27 +206,27 @@ $\pi_{who}(visits \bowtie serves \bowtie likes)$: only Asha. The second join com
 :::note{#rule-not title="Rule: “not” is a difference" depth="quick"}
 $$\text{those without } P \;=\; \text{everybody} \;-\; \text{those with } P$$
 
-$\sigma_{course \ne C1}$ answers another question: “who has a row that is **not** C1?”
+$\sigma_{train \ne 29101}$ answers another question: “who has a row that is **not** 29101?”
 :::
 
-::::example{#ex-not-c1 level="medium" title="Two mistakes at once" depth="quick"}
-Students 1, 2, 3, 4. $took = \{(1, C1), (1, C2), (2, C1), (3, C2)\}$. Who took no C1, and what does $\pi_{roll}(\sigma_{course \ne C1}(took))$ return?
+::::example{#ex-not-booked level="medium" title="Two mistakes at once" depth="quick"}
+Passengers 1, 2, 3, 8. $went = \{(1, 29101), (1, 29205), (2, 29101), (3, 29205)\}$. Who has not booked 29101, and what does $\pi_{pid}(\sigma_{train \ne 29101}(went))$ return?
 
 
-:::step{why="Look for a row with C1."}
-With C1: 1 and 2.
+:::step{why="Look for a row with 29101."}
+With 29101: 1 and 2.
 :::
 
 :::step{why="Everybody, without those two."}
-Without C1: 3 and 4.
+Without 29101: 3 and 8.
 :::
 
-:::step{why="It keeps the rows with C2, whoever they belong to."}
+:::step{why="It keeps the rows with 29205, whoever they belong to."}
 $\sigma$ with $\ne$ returns 1 and 3.
 :::
 
 :::answer
-**{3, 4} is right, {1, 3} is wrong twice:** 1 should be out, and 4, who has no row at all, should be in.
+**{3, 8} is right, {1, 3} is wrong twice:** 1 should be out, and 8, who has no row at all, should be in.
 :::
 ::::
 
@@ -246,40 +250,40 @@ Do the minus on the key, and join the names on afterwards.
 - **Example:** $\pi_{roll, name}(STUDENT \bowtie (\pi_{roll}(I) - \pi_{roll}(O)))$
 :::
 
-::::example{#ex-never view="row" level="easy" title="Students without any course" adds="“no row at all” is ▷ or a minus on the key" depth="quick"}
-Who has taken nothing? $stud = \{1, 2, 3, 4\}$, $took$ as above.
+::::example{#ex-never view="row" level="easy" title="Passengers without any booking" adds="“no row at all” is ▷ or a minus on the key" depth="quick"}
+Who has booked nothing? The passengers are $\{1, 2, 3, 8\}$, and $went$ is as above.
 
 
-:::step{why="These rolls stand in $took$."}
-With a course: 1, 2, 3.
+:::step{why="These numbers stand in $went$."}
+With a booking: 1, 2, 3.
 :::
 
 :::step{why="Everybody minus these."}
-Without one: 4.
+Without one: 8.
 :::
 
 :::answer
-$\pi_{roll}(stud) - \pi_{roll}(took)$, or shorter $stud \mathrel{▷} took$.
+$\pi_{pid}(passenger) - \pi_{pid}(went)$, or shorter $passenger \mathrel{▷} went$.
 :::
 
 :::machine{#fig-write-x-never spec="dbms-04-write-x-never" depth="quick"}
 :::
 ::::
 
-::::example{#ex-only view="row" level="medium" title="Only CS courses" adds="only means: no other one" depth="quick"}
-$took(roll, dept)$ says in which departments a student took courses: $(1, CS)$, $(3, CS)$, $(3, EE)$, $(6, EE)$. Who took **only** CS courses?
+::::example{#ex-only view="row" level="medium" title="Only by UPI" adds="only means: no other one" depth="quick"}
+$paid(pid, method)$ says how somebody has paid so far: $(1, UPI)$, $(1, Card)$, $(2, Cash)$, $(2, UPI)$, $(5, UPI)$. Who paid **only** by UPI?
 
 
-:::step{why="“Only CS” means: no course outside CS."}
+:::step{why="“Only UPI” means: no payment that is not UPI."}
 Look for the opposite.
 :::
 
-:::step{why="3 has CS and EE, 6 has EE."}
-With a course outside CS: 3 and 6.
+:::step{why="1 has a card payment, 2 has paid in cash."}
+With another method: 1 and 2.
 :::
 
 :::answer
-$\pi_{roll}(took) - \pi_{roll}(\sigma_{dept \ne CS}(took)) = \{1\}$. Here $\sigma$ with $\ne$ is right, because it stands **behind** the minus.
+$\pi_{pid}(paid) - \pi_{pid}(\sigma_{method \ne UPI}(paid)) = \{5\}$. Here $\sigma$ with $\ne$ is right, because it stands **behind** the minus.
 :::
 
 :::machine{#fig-write-x-only spec="dbms-04-write-x-only" depth="quick"}
@@ -287,10 +291,10 @@ $\pi_{roll}(took) - \pi_{roll}(\sigma_{dept \ne CS}(took)) = \{1\}$. Here $\sigm
 ::::
 
 ::::example{#ex-neither view="row" level="gate" title="Neither … nor" adds="one minus with an “or” behind it" depth="quick"}
-Who took neither C1 nor C2? Compare $E - \pi_{roll}(\sigma_{course = C1 \vee course = C2}(took))$ with $(E - A_1) \cup (E - A_2)$, where $E$ is everybody and $A_i$ those with $C_i$.
+Who has booked neither train 1 nor train 2? Compare $E - \pi_{pid}(\sigma_{t = 1 \vee t = 2}(went))$ with $(E - A_1) \cup (E - A_2)$, where $E$ is everybody and $A_i$ those with train $i$.
 
 
-:::step{why="“Neither” means not C1 and also not C2."}
+:::step{why="“Neither” means not train 1 and also not train 2."}
 Take away both groups: $E - (A_1 \cup A_2)$.
 :::
 
@@ -315,7 +319,7 @@ The second form returns too many.
 
 ## “Both” and “every”
 
-**Picture it:** somebody asks for students with C1 **and** C2. You write $\sigma$ with $\wedge$ and get nothing, although Asha has both. $\sigma$ looks at one row, and one row has one course. The two courses stand in **two** rows.
+**Picture it:** somebody asks for passengers of 29101 **and** 29205. You write $\sigma$ with $\wedge$ and get nothing, although Asha has booked both. $\sigma$ looks at one row, and one row has one train. The two trains stand in **two** rows.
 
 :::machine{#fig-write-both spec="dbms-04-write-both" depth="quick"}
 :::
@@ -357,7 +361,7 @@ Ask: can a single row make the sentence true? Then use one $\sigma$ with $\wedge
 
 - **Works when:** the two conditions are on the same column.
 - **Fails when:** the sentence has “or”. Then one row is enough: $\sigma$ with $\vee$, or $\cup$.
-- **Example:** “CS and year 2” stands in one row. “C1 and C2” takes two.
+- **Example:** “Train 29101 and confirmed” stands in one row. “29101 and 29205” takes two.
 :::
 
 :::trick{#trick-counterexample title="“Every” is “no counterexample”" depth="quick"}
@@ -370,19 +374,19 @@ Describe one thing that spoils the sentence, find everybody who has one, and tak
 :::
 
 ::::example{#ex-namesakes view="row" level="easy" title="Two people, one name" adds="intersect keys, never names" depth="quick"}
-Roll 2 is called Ravi and took C1. Roll 7 is called Ravi and took C2. Asha took both. What does the $\cap$ of the two **name** lists return?
+Passenger 2 is called Ravi Kumar and has cancelled a booking. Passenger 6 is also called Ravi Kumar and is on the waiting list, as Divya Rao is. What does the $\cap$ of the two **name** lists return for “cancelled one and waits for another”?
 
 
-:::step{why="Rolls 1 and 2 have C1."}
-Names with C1: Asha, Ravi.
+:::step{why="Only number 2 has cancelled."}
+Cancelled: Ravi Kumar.
 :::
 
-:::step{why="Rolls 1 and 7 have C2."}
-Names with C2: Asha, Ravi.
+:::step{why="Numbers 5 and 6 are waiting."}
+Waiting: Divya Rao, Ravi Kumar.
 :::
 
 :::answer
-**Ravi is in, and no Ravi took both.** Intersect the rolls, then join the names on.
+**Ravi Kumar is in, and these are two people.** Intersect the numbers, then join the names on.
 :::
 
 :::machine{#fig-write-x-names spec="dbms-04-write-x-names" depth="quick"}

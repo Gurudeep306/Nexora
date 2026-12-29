@@ -14,10 +14,10 @@ sources:
   - "Nexora's own text, examples and figures, worked out from the definitions by _checks/dbms/ch07_lessons.py, ch07_tricks.py and ch07_practice.py."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch07_tricks.py."
   - "The definitions checked against Silberschatz, Korth and Sudarshan, Database System Concepts, and Elmasri and Navathe, Fundamentals of Database Systems."
-updated: "2026-12-25"
+updated: "2026-12-29"
 ---
 
-Two students write down the rules of the same table. One has three arrows, the other has six. They argue about who is right. Both can be, and the shorter list is worth more than it looks:
+Two clerks write down the rules of the same table. One has three arrows, the other has six. They argue about who is right. Both can be, and the shorter list is worth more than it looks:
 the next chapter turns each arrow of it into a table.
 
 :::why{#why}
@@ -37,13 +37,13 @@ the next chapter turns each arrow of it into a table.
 
 ## Two lists for one table
 
-List $F$ says that the roll number gives the building. List $G$ leaves that out. Is something lost? Take each line of one list, and ask the **other** list for a closure.
+List $F$ says that the ticket number gives the fare. List $G$ leaves that out. Is something lost? Take each line of one list, and ask the **other** list for a closure.
 
 :::machine{#fig-two-lists spec="dbms-07-two-lists" depth="quick"}
 :::
 
 - Every line of $F$ can be proved in $G$, and the other way round. So the lists are equivalent.
-- `roll → building` in $F$ is no lie. It is only unnecessary, because the department leads there.
+- `pnr → amount` in $F$ is no lie. It is only unnecessary, because the train and the class lead there.
 - The number of lines says nothing: a longer list can say less than a short one.
 
 ## Strike what the others say
@@ -141,9 +141,6 @@ Both stay.
 
 :::answer
 $\{A \to B,\; B \to C\}$.
-:::
-
-:::machine{#fig-x-shortcut spec="dbms-07-ex-shortcut" depth="quick"}
 :::
 ::::
 

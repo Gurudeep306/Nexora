@@ -132,39 +132,39 @@
     "id": "nx-dbms-10-01-q04",
     "type": "MCQ",
     "marks": 1,
-    "text": "The file `student` is sorted by roll. Which of these indexes may be sparse?",
+    "text": "The file `booking` is sorted by pnr. Which of these indexes may be sparse?",
     "options": [
       {
         "l": "A",
-        "t": "an index on name"
+        "t": "an index on pid"
       },
       {
         "l": "B",
-        "t": "an index on cgpa"
+        "t": "an index on day"
       },
       {
         "l": "C",
-        "t": "an index on roll"
+        "t": "an index on pnr"
       },
       {
         "l": "D",
-        "t": "an index on dept_id"
+        "t": "an index on status"
       }
     ],
     "answer": "C",
     "solution": [
-      "Only the roll numbers between two entries are sure to stand in the block of the first entry.",
+      "Only the PNRs between two entries are sure to stand in the block of the first entry.",
       "For all other columns the file has no order."
     ],
     "concept": "Sparse only in the order of the file.",
     "common_wrong": [
       {
         "answer": "D",
-        "why": "Few different values do not help. The file is not sorted by department."
+        "why": "Few different values do not help. The file is not sorted by status."
       },
       {
         "answer": "A",
-        "why": "An index that is sorted by name does not sort the file."
+        "why": "An index that is sorted by pid does not sort the file."
       }
     ],
     "blocks": [
@@ -862,6 +862,1058 @@
     "blocks": [
       "rule-cost",
       "ex-melt"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-05-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "The inner nodes of a B⁺ tree fill blocks of 2048 bytes. A key has 14 bytes, a child pointer 6 bytes and a record pointer 10 bytes. What is the largest number of children of an inner node?",
+    "answer": 103,
+    "solution": [
+      "The record pointer is only in the leaves.",
+      "$(2048 + 14) / (6 + 14) = 103.1$.",
+      "103 children: $618 + 1428 = 2046$ bytes. One more needs 2066."
+    ],
+    "concept": "An inner node holds p pointers and p − 1 keys.",
+    "common_wrong": [
+      {
+        "answer": 102,
+        "why": "This is 2048 / 20. The last pointer has no key."
+      },
+      {
+        "answer": 69,
+        "why": "This puts a record pointer beside each key, as in a B-tree."
+      }
+    ],
+    "blocks": [
+      "rule-inner",
+      "trick-strike-record"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-05-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "One size is changed and all others stay. Which change does **not** change the order of the inner nodes of a B⁺ tree?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A longer key"
+      },
+      {
+        "l": "B",
+        "t": "A larger block"
+      },
+      {
+        "l": "C",
+        "t": "A longer record pointer"
+      },
+      {
+        "l": "D",
+        "t": "A shorter child pointer"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "An inner node holds keys and child pointers in one block. These are A, B and D.",
+      "Record pointers are only in the leaves."
+    ],
+    "concept": "Strike out what is not in the node.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Longer keys leave room for fewer children."
+      },
+      {
+        "answer": "D",
+        "why": "Shorter pointers leave room for more children."
+      }
+    ],
+    "blocks": [
+      "rule-inner"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-05-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A leaf of a B⁺ tree is a block of 1200 bytes. It holds pairs of a key (14 bytes) and a record pointer (10 bytes), and one pointer of 6 bytes to the next leaf. How many pairs fit?",
+    "answer": 49,
+    "solution": [
+      "Take the link away: 1194 bytes.",
+      "$1194 / 24 = 49.75$, rounded down 49."
+    ],
+    "concept": "First the link, then the pairs.",
+    "common_wrong": [
+      {
+        "answer": 50,
+        "why": "50 pairs fill the whole block. The link has no room."
+      },
+      {
+        "answer": 40,
+        "why": "This gives every pair a link of its own."
+      }
+    ],
+    "blocks": [
+      "rule-leaf",
+      "trick-add-or-take"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-05-q04",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which statements are true for every B⁺ tree with three levels?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Every key of the table stands in a leaf."
+      },
+      {
+        "l": "B",
+        "t": "The same key can stand in an inner node and in a leaf."
+      },
+      {
+        "l": "C",
+        "t": "An inner node holds pointers to records."
+      },
+      {
+        "l": "D",
+        "t": "All leaves are on the same level."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "All records hang on the leaves, so A is true and C is false.",
+      "Signposts are copies: B is true.",
+      "The tree is balanced: D is true."
+    ],
+    "concept": "Records only below, signposts above.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "Pointers to records above the leaves would make it a B-tree."
+      },
+      {
+        "answer": [
+          "A",
+          "D"
+        ],
+        "why": "A signpost is a copy of a key, and the key stays in its leaf."
+      }
+    ],
+    "blocks": [
+      "rule-why"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-05-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A B-tree and a B⁺ tree on the same key use blocks of the same size. Why is the B⁺ tree often lower?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Its inner nodes hold no record pointers, so more children fit."
+      },
+      {
+        "l": "B",
+        "t": "It stores fewer keys in all."
+      },
+      {
+        "l": "C",
+        "t": "Its inner nodes need not be half full."
+      },
+      {
+        "l": "D",
+        "t": "Its leaves are linked."
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Without record pointers, a key takes less room in an inner node.",
+      "More children on each level mean fewer levels."
+    ],
+    "concept": "More children, fewer levels.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "It stores even more keys, because signposts are copies."
+      },
+      {
+        "answer": "D",
+        "why": "The links help ranges, but not the height."
+      }
+    ],
+    "blocks": [
+      "rule-why",
+      "ex-why-room"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-05-q06",
+    "type": "NAT",
+    "marks": 1,
+    "text": "A leaf of a B⁺ tree has room for 63 pairs. How many pairs must a leaf hold at least, if it is not the root?",
+    "answer": 32,
+    "solution": [
+      "Half of 63 is 31.5.",
+      "Rounded up: 32."
+    ],
+    "concept": "A leaf counts pairs, not children.",
+    "common_wrong": [
+      {
+        "answer": 31,
+        "why": "Rounding goes up, not down."
+      },
+      {
+        "answer": 33,
+        "why": "There is no child to add for a leaf."
+      }
+    ],
+    "blocks": [
+      "rule-full"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-05-q07",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "In a B⁺ tree an inner node has at most 6 children and a leaf at most 4 pairs. Which nodes are allowed, if they are not the root?",
+    "options": [
+      {
+        "l": "A",
+        "t": "An inner node with 2 keys"
+      },
+      {
+        "l": "B",
+        "t": "An inner node with 1 key"
+      },
+      {
+        "l": "C",
+        "t": "A leaf with 2 pairs"
+      },
+      {
+        "l": "D",
+        "t": "A leaf with 1 pair"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "Inner node: at least 3 children, so 2 keys. A is allowed, B is not.",
+      "Leaf: at least 2 pairs. C is allowed, D is not."
+    ],
+    "concept": "Half of the children above, half of the pairs below.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "One key means only two children. Only the root may have so few."
+      },
+      {
+        "answer": [
+          "C"
+        ],
+        "why": "An inner node with 2 keys has 3 children: that is half of 6."
+      }
+    ],
+    "blocks": [
+      "rule-full",
+      "trick-children-first"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-06-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A B⁺ tree indexes 2 000 000 records. An inner node has at most 100 children and a leaf at most 100 pairs. Nothing is in memory. What is the smallest number of block accesses to fetch one record by its key?",
+    "answer": 5,
+    "solution": [
+      "Three levels reach $100^3 = 1\\,000\\,000$ keys: too few.",
+      "Four levels reach $100^4$: enough.",
+      "4 nodes and the block of the record: 5."
+    ],
+    "concept": "Multiply until it is enough, then add the record.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "This counts the nodes only. The record itself is in the table."
+      },
+      {
+        "answer": 3,
+        "why": "Three levels reach only one million keys."
+      }
+    ],
+    "blocks": [
+      "rule-levels",
+      "trick-multiply-up"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-06-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A full B⁺ tree with 3 levels has 200 children in each inner node. Each inner node stays the same, but the tree gets one level more, again full. How does the number of keys change?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It grows by 200."
+      },
+      {
+        "l": "B",
+        "t": "It doubles."
+      },
+      {
+        "l": "C",
+        "t": "It grows to 200 times as many."
+      },
+      {
+        "l": "D",
+        "t": "It grows to $200^3$ times as many."
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Each leaf becomes a node with 200 leaves below it.",
+      "So there are 200 times as many leaves, and 200 times as many keys."
+    ],
+    "concept": "One level more multiplies by the fan-out.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The levels multiply. They do not add."
+      },
+      {
+        "answer": "D",
+        "why": "This is the number of leaves of a tree with four levels, not the change."
+      }
+    ],
+    "blocks": [
+      "rule-levels"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-06-q03",
+    "type": "NAT",
+    "marks": 1,
+    "text": "The inner nodes of a B⁺ tree hold 149 keys in all. How many leaves has the tree?",
+    "answer": 150,
+    "solution": [
+      "Signposts are one less than the leaves.",
+      "$149 + 1 = 150$."
+    ],
+    "concept": "One signpost stands between two neighbours.",
+    "common_wrong": [
+      {
+        "answer": 148,
+        "why": "The leaves are one more, not one less."
+      },
+      {
+        "answer": 149,
+        "why": "The first leaf has no signpost of its own."
+      }
+    ],
+    "blocks": [
+      "rule-signs",
+      "trick-fences"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-06-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A B⁺ tree has 4 levels. A range query finds 90 keys. They begin with the first key of a leaf, and every leaf holds exactly 20 keys. How many nodes of the tree are read?",
+    "answer": 8,
+    "solution": [
+      "$90 / 20 = 4.5$: the hits stand in 5 leaves.",
+      "The fifth leaf also holds larger keys, so the scan stops there.",
+      "$4 + 4 = 8$."
+    ],
+    "concept": "Levels plus links.",
+    "common_wrong": [
+      {
+        "answer": 9,
+        "why": "This counts the first leaf twice."
+      },
+      {
+        "answer": 5,
+        "why": "The way down to the first leaf is missing."
+      }
+    ],
+    "blocks": [
+      "rule-range",
+      "trick-levels-plus-links"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-06-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Nothing is in memory. Which searches read the same number of nodes for **every** key they may be asked for?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Keys that are in a B-tree"
+      },
+      {
+        "l": "B",
+        "t": "Keys that are not in a B-tree"
+      },
+      {
+        "l": "C",
+        "t": "Keys that are in a B⁺ tree"
+      },
+      {
+        "l": "D",
+        "t": "Keys that are not in a B⁺ tree"
+      }
+    ],
+    "answer": [
+      "B",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "In a B-tree a key may stand on any level, so A varies.",
+      "A missing key is only certain in a leaf: B and D are constant.",
+      "In a B⁺ tree every record pointer is in a leaf: C is constant."
+    ],
+    "concept": "Only a hit in a B-tree can come early.",
+    "common_wrong": [
+      {
+        "answer": [
+          "C",
+          "D"
+        ],
+        "why": "A missing key in a B-tree also needs all levels, and all its leaves are on one level."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "A key in the root of a B-tree is found with one node."
+      }
+    ],
+    "blocks": [
+      "rule-same",
+      "trick-where-records"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-07-q01",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "In a B⁺ tree every node holds at most 3 keys. The root is (20, 40, 60), and the leaves are (5, 10, 15), (20, 30), (40, 50) and (60, 70, 80). The key 90 is inserted. When a node splits, the longer half stays on the left, or both halves are equal. What is the root afterwards?",
+    "options": [
+      {
+        "l": "A",
+        "t": "(60)"
+      },
+      {
+        "l": "B",
+        "t": "(80)"
+      },
+      {
+        "l": "C",
+        "t": "(40)"
+      },
+      {
+        "l": "D",
+        "t": "(20, 40, 60, 80)"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "The last leaf splits: (60, 70) and (80, 90). 80 is copied up.",
+      "The root has 20, 40, 60, 80 now: too many. It splits without its middle key: (20, 40), 60, (80).",
+      "60 moves into a new root."
+    ],
+    "concept": "Copy in the leaf, move above.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "80 is copied into the old root. The key that rises from there is its middle one."
+      },
+      {
+        "answer": "C",
+        "why": "40 would rise if the longer half went to the right."
+      },
+      {
+        "answer": "D",
+        "why": "Four keys are one too many."
+      }
+    ],
+    "blocks": [
+      "rule-copy-move",
+      "trick-full-run"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-07-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "In a B⁺ tree with three levels, a leaf splits and the key 35 goes up. The parent is full and splits too, and 35 is its middle key. The root has room. Where does 35 stand afterwards?",
+    "options": [
+      {
+        "l": "A",
+        "t": "In a leaf"
+      },
+      {
+        "l": "B",
+        "t": "In one of the two halves of the parent"
+      },
+      {
+        "l": "C",
+        "t": "In the root"
+      },
+      {
+        "l": "D",
+        "t": "In no node except the root"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "The leaf keeps 35, because only a copy went up.",
+      "The parent moves 35 on, so none of its halves keeps it.",
+      "The root receives 35."
+    ],
+    "concept": "Copied by the leaf, moved by the parent.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "An inner split does not leave a copy behind."
+      },
+      {
+        "answer": [
+          "C"
+        ],
+        "why": "The record pointer of 35 is in a leaf, and the key stays with it."
+      }
+    ],
+    "blocks": [
+      "rule-copy-move"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-07-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "The keys 1, 2, …, 20 are inserted in this order into an empty B⁺ tree. A leaf holds at most 4 keys. When a leaf splits, the longer half stays on the left. How many leaf splits happen?",
+    "answer": 6,
+    "solution": [
+      "A leaf splits with 5 keys into 3 and 2. Finished leaves hold 3 keys.",
+      "Leaves: six with 3 keys, 1 to 18, and the last one with 19, 20.",
+      "7 leaves, so 6 splits."
+    ],
+    "concept": "Leaves at the end minus one.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "This assumes that finished leaves are full."
+      },
+      {
+        "answer": 7,
+        "why": "These are the leaves. The first one was there from the beginning."
+      }
+    ],
+    "blocks": [
+      "rule-leaf-splits",
+      "trick-finished-leaves"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-07-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A leaf of a B⁺ tree holds at most 4 keys. The root is (50), and the leaves are (10, 20, 30) and (50, 60, 70, 80). A full leaf first moves its smallest key to the left neighbour, if there is room. The key 90 is inserted. What is the root afterwards?",
+    "options": [
+      {
+        "l": "A",
+        "t": "(50)"
+      },
+      {
+        "l": "B",
+        "t": "(60)"
+      },
+      {
+        "l": "C",
+        "t": "(70)"
+      },
+      {
+        "l": "D",
+        "t": "(50, 70)"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The right leaf is full, and the left one has a free place. 50 moves over.",
+      "The right leaf is (60, 70, 80, 90) now.",
+      "The signpost must be the first key of the right leaf: 60."
+    ],
+    "concept": "When a key moves over, the signpost moves too.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "A search for 50 would go to the right leaf and not find it."
+      },
+      {
+        "answer": "D",
+        "why": "This is the tree with a split. The neighbour had room."
+      }
+    ],
+    "blocks": [
+      "rule-fill",
+      "ex-fill-small"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-07-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "The keys 1, 2, …, 900 are inserted in rising order into a B⁺ tree whose leaves hold at most 9 keys. A full leaf always asks its left neighbour for room before it splits. How many leaves does the tree have in the end?",
+    "answer": 100,
+    "solution": [
+      "Finished leaves are filled up to 9 keys.",
+      "$900 / 9 = 100$."
+    ],
+    "concept": "With the neighbour's help every finished leaf is full.",
+    "common_wrong": [
+      {
+        "answer": 180,
+        "why": "This is the number when leaves split at once into 5 and 5."
+      },
+      {
+        "answer": 99,
+        "why": "This is the number of leaf splits."
+      }
+    ],
+    "blocks": [
+      "rule-fill",
+      "trick-finished-leaves"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-08-q01",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "In a B⁺ tree, a leaf (30, 40, 50) hangs to the right of the signpost 30. The key 30 is deleted. The leaf still has enough keys. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The tree is still correct if the signpost 30 stays."
+      },
+      {
+        "l": "B",
+        "t": "A search for 30 reads as many nodes as before, and finds nothing."
+      },
+      {
+        "l": "C",
+        "t": "The signpost must be changed to 40."
+      },
+      {
+        "l": "D",
+        "t": "If 35 is inserted next, it goes to the same leaf."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "The signpost separates smaller keys from keys of 30 and more. That stays true: A holds, C does not.",
+      "Every search goes to a leaf: B holds.",
+      "35 is not smaller than 30, so it goes right: D holds."
+    ],
+    "concept": "A signpost shows the way. It is not a record.",
+    "common_wrong": [
+      {
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "The signpost may stay. Changing it would cost one more write."
+      },
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "35 lies right of 30, exactly where the leaf hangs."
+      }
+    ],
+    "blocks": [
+      "rule-delete"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-08-q02",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A leaf of a B⁺ tree holds 2 or 3 keys. The root is (20, 40), and the leaves are (5, 10, 15), (20, 30) and (40, 50). The key 30 is deleted. A neighbour lends if it can. What is the root afterwards?",
+    "options": [
+      {
+        "l": "A",
+        "t": "(15, 40)"
+      },
+      {
+        "l": "B",
+        "t": "(20, 40)"
+      },
+      {
+        "l": "C",
+        "t": "(40)"
+      },
+      {
+        "l": "D",
+        "t": "(10, 40)"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "20 is alone. The left neighbour has 3 keys and gives its largest one, 15.",
+      "The middle leaf is (15, 20) now, so its signpost is 15."
+    ],
+    "concept": "The signpost is the first key of the leaf on its right.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "15 stands in the middle leaf now. A search for 15 would go left and miss it."
+      },
+      {
+        "answer": "C",
+        "why": "A merge happens only if nobody can lend."
+      }
+    ],
+    "blocks": [
+      "rule-delete",
+      "ex-delete"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-08-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "In a B⁺ tree, inner nodes have 2 to 4 children and leaves hold 2 or 3 keys. The root is (50). Its children are (30) and (70), and the leaves are (10, 20), (30, 40), (50, 60) and (70, 80). The key 80 is deleted. How many nodes does the tree have afterwards?",
+    "answer": 4,
+    "solution": [
+      "(70) alone merges with (50, 60): 3 leaves are left.",
+      "The inner node on the right has a single child. Its neighbour (30) cannot lend: they merge with 50 to (30, 50).",
+      "The old root is empty and disappears. 3 leaves and 1 root."
+    ],
+    "concept": "One delete can remove a node on every level.",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "Only the leaf was merged here. The inner node has too few children as well."
+      },
+      {
+        "answer": 5,
+        "why": "The empty root does not stay."
+      }
+    ],
+    "blocks": [
+      "rule-delete",
+      "ex-del-lower"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-08-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Two **inner** nodes of a B⁺ tree merge. What happens to the key that stands between them in the parent?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It comes down into the merged node."
+      },
+      {
+        "l": "B",
+        "t": "It is deleted, because it was a copy."
+      },
+      {
+        "l": "C",
+        "t": "It moves to a leaf."
+      },
+      {
+        "l": "D",
+        "t": "It stays in the parent."
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "The merged node has the children of both nodes. Between the two groups a signpost is needed.",
+      "The key between them in the parent does exactly this job, so it comes down."
+    ],
+    "concept": "Leaves drop the signpost, inner nodes pull it down.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "This is right for two leaves."
+      },
+      {
+        "answer": "D",
+        "why": "The parent has one child less, so it needs one key less."
+      }
+    ],
+    "blocks": [
+      "trick-down-or-gone"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-08-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A B⁺ tree has 4 levels, and nothing is in memory. A key is deleted. Its leaf, the first one of its parent, gets too empty, and the direct neighbour lends a key. Every changed node is written once. How many blocks are read and written **together**?",
+    "answer": 8,
+    "solution": [
+      "Read: 4 nodes on the way down, and the neighbour. 5 blocks.",
+      "Written: the leaf, the neighbour, and the parent with the new signpost. 3 blocks."
+    ],
+    "concept": "A loan changes three nodes.",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "The neighbour must be read before it can lend."
+      },
+      {
+        "answer": 6,
+        "why": "The leaf that receives the key and the parent both change."
+      }
+    ],
+    "blocks": [
+      "rule-cost",
+      "ex-cost-lend"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-09-q01",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "The table `booking` has a hash index on `pnr` and no other index. For which conditions does the index save reading the whole table?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`pnr = 4107`"
+      },
+      {
+        "l": "B",
+        "t": "`pnr BETWEEN 4100 AND 9000`"
+      },
+      {
+        "l": "C",
+        "t": "`pnr IN (4101, 4109)`"
+      },
+      {
+        "l": "D",
+        "t": "`pnr > 4107`"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A asks for one value: one bucket.",
+      "C asks for two values: two buckets, one after the other.",
+      "B and D are ranges. The hash function scatters them over all buckets."
+    ],
+    "concept": "A hash index answers equal, and a short list of equals.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "A list of two values is just two questions with an equals sign."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "A long range would need a question for every possible number."
+      }
+    ],
+    "blocks": [
+      "rule-which",
+      "trick-equals-sign"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-09-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A static hash index has 1000 buckets. It holds 4,00,000 entries, spread evenly, and a block holds 100 entries. How many blocks are read at most to find one entry?",
+    "answer": 4,
+    "solution": [
+      "$4{,}00{,}000 / 1000 = 400$ entries in each bucket.",
+      "$400 / 100 = 4$ blocks in its chain."
+    ],
+    "concept": "The number of buckets is fixed, so the chains grow.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "One block holds only 100 of the 400 entries."
+      },
+      {
+        "answer": 400,
+        "why": "Blocks are read, not entries."
+      }
+    ],
+    "blocks": [
+      "ex-which-chain"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-09-q03",
+    "type": "NAT",
+    "marks": 1,
+    "text": "In extendible hashing the global depth is 6, and a bucket has the local depth 4. How many entries of the directory point to this bucket?",
+    "answer": 4,
+    "solution": [
+      "Two bits more than the bucket needs are read by the directory.",
+      "$2^{6-4} = 4$."
+    ],
+    "concept": "Each bit the bucket does not use doubles its pointers.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "The difference is the exponent, not the answer."
+      },
+      {
+        "answer": 16,
+        "why": "$2^4$ counts the endings with four bits."
+      }
+    ],
+    "blocks": [
+      "rule-depth",
+      "trick-depths"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-09-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "In extendible hashing the global depth is 5. A bucket with the local depth 3 is full, and a new key arrives there. Its keys differ in the next bit. What happens?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The bucket splits, and the directory keeps its size."
+      },
+      {
+        "l": "B",
+        "t": "The directory doubles, and then the bucket splits."
+      },
+      {
+        "l": "C",
+        "t": "An overflow block is hung behind the bucket."
+      },
+      {
+        "l": "D",
+        "t": "All buckets are divided again."
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$3 < 5$: several entries point to this bucket already.",
+      "After the split, half of them point to the new bucket."
+    ],
+    "concept": "Smaller local depth: only the bucket splits.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The directory doubles only when both depths are equal."
+      },
+      {
+        "answer": "C",
+        "why": "That is the method with a fixed number of buckets."
+      }
+    ],
+    "blocks": [
+      "rule-depth",
+      "ex-depth-alone"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-09-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Extendible hashing reads the last bits of the key. A bucket holds 2 keys, and the directory starts with 1 bit. The keys 6, 2, 10 and 14 are inserted. How many entries has the directory in the end?",
+    "answer": 8,
+    "solution": [
+      "In bits: 0110, 0010, 1010, 1110. All end with 10.",
+      "With 3 bits: 110, 010, 010, 110. Two keys in each bucket.",
+      "$2^3 = 8$ entries."
+    ],
+    "concept": "Count the bits until no group is too large.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "With 2 bits all four keys are still in one bucket."
+      },
+      {
+        "answer": 16,
+        "why": "The fourth bit is not needed: no bucket holds more than 2 keys."
+      }
+    ],
+    "blocks": [
+      "rule-depth",
+      "ex-depth-same"
     ],
     "source": "nexora"
   }

@@ -12,7 +12,9 @@ FIGS.check()
 
 # ── locks ───────────────────────────────────────────────────────────────────
 f = FIGS["lost"]["money"]
-assert f["start"]["C"] + sum(f["add"].values()) == 1000 and f["start"]["C"] + f["add"]["w2C"] == 500 and f["start"]["C"] + f["add"]["w1C"] == 700
+assert f["start"]["S"] == 2 and f["start"]["S"] + sum(f["add"].values()) == 0 and f["start"]["S"] + f["add"]["w2S"] == 1
+f = FIGS["early"]["money"]  # the report reads the new A and the old B: 3 free seats, and with two phases both new ones: 2
+assert f["start"]["A"] + f["start"]["B"] == 2 and f["start"]["A"] + f["add"]["w1A"] + f["start"]["B"] == 3 and sum(f["start"].values()) + sum(f["add"].values()) == 2
 assert [compatible(a, b) for a in "SX" for b in "SX"] == [True, False, False, False]
 assert queue("s1(A) s2(A) x3(A)") == (["3"], {("3", "1"), ("3", "2")}) and queue("s2(A) x3(A)")[0] == ["3"]
 f = FIGS["who"]
@@ -59,7 +61,7 @@ s = plain(FIGS["late"]["run"])
 assert [o[0] for o, how in zip(s, fates(s)) if how == "late"] == ["1", "2"] and "T1, T2" in FIGS["late"]["options"]
 
 # ── mvcc ────────────────────────────────────────────────────────────────────
-seen = lambda run: [u for _, _, u in snapshot_run(plain(run), dict(A=0, B=0, M=0))["seen"]]  # noqa: E731
+seen = lambda run: [u for _, _, u in snapshot_run(plain(run), dict(A=0, B=0, M=0, S=0))["seen"]]  # noqa: E731
 assert seen(FIGS["versions"]["run"]) == ["0", "2", "0"] and seen("w1(A) r2(A) c1 r2(A) r3(A)") == ["0", "0", "1"]
 f = FIGS["seen"]
 assert snapshot_run(plain(f["run"]), f["start"])["seen"][-1] == ("2", "A", "0") and f["options"][0] == str(f["start"]["A"])

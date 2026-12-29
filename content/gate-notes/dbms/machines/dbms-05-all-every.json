@@ -1,71 +1,56 @@
 {
   "kind": "database",
   "view": "calculus/walk",
-  "title": "Every CS course",
-  "hint": "Whom does one missing course throw out?",
+  "title": "On every train that leaves Delhi",
+  "hint": "Then change the order of ∀ and ∃.",
   "wide": true,
   "data": {
-    "called": "name",
     "tables": {
-      "stud": {
-        "cols": "roll* name",
-        "rows": [
-          [
-            1,
-            "Asha"
-          ],
-          [
-            2,
-            "Ravi"
-          ],
-          [
-            3,
-            "Nisha"
-          ]
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name",
+        "keep": [
+          "1",
+          "2",
+          "3",
+          "5"
         ]
       },
-      "cs": {
-        "cols": "course*",
-        "rows": [
-          [
-            "C1"
-          ],
-          [
-            "C2"
-          ]
+      "train": {
+        "of": "train",
+        "cols": "train_no",
+        "keep": [
+          "29101",
+          "29205",
+          "29417"
         ]
       },
-      "took": {
-        "cols": "roll* course*",
-        "rows": [
-          [
-            1,
-            "C1"
-          ],
-          [
-            1,
-            "C2"
-          ],
-          [
-            2,
-            "C1"
-          ],
-          [
-            3,
-            "C2"
-          ]
+      "booking": {
+        "of": "booking",
+        "cols": "pid train_no",
+        "keep": [
+          "4101",
+          "4102",
+          "4103",
+          "4104",
+          "4105",
+          "4108",
+          "4109",
+          "4110"
         ]
       }
     },
+    "called": "name",
     "ask": [
       {
-        "name": "every course",
-        "query": "{ s.name | s ∈ stud ∧ ∀c ∈ cs (∃e ∈ took (e.roll = s.roll ∧ e.course = c.course)) }"
+        "name": "∀ then ∃",
+        "query": "{ p.name | p ∈ passenger ∧ ∀t ∈ train (∃b ∈ booking (b.pid = p.pid ∧ b.train_no = t.train_no)) }",
+        "end": "For each train another row may be the witness."
       },
       {
-        "name": "one row for all",
-        "query": "{ s.name | s ∈ stud ∧ ∃e ∈ took (∀c ∈ cs (e.roll = s.roll ∧ e.course = c.course)) }",
-        "end": "Nobody. The order was changed: now a single row would have to hold both courses."
+        "name": "∃ then ∀",
+        "query": "{ p.name | p ∈ passenger ∧ ∃b ∈ booking (∀t ∈ train (b.pid = p.pid ∧ b.train_no = t.train_no)) }",
+        "end": "Nobody. One single booking would have to name all three trains."
       }
     ]
   }

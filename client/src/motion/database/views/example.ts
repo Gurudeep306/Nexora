@@ -129,7 +129,7 @@ export const views: Views = {
         const tone = n === 2 ? 'bad' as const : 'now' as const
         return [
           { id: 's', kind: 'schedule', ts: [{ id: 'T1' }, { id: 'T2' }], ops: ops.map((o) => ({ ...o, tone: o.id === now?.a || o.id === now?.b ? 'now' : undefined })), arrows: all.map(({ a, b }) => ({ a, b, tone: a === now?.a ? 'now' as const : undefined })) },
-          { id: 'g', kind: 'graph', beside: true, title: 'Who must come first', nodes: [{ id: 'T1' }, { id: 'T2' }], edges: all.map((c) => ({ ...c.edge, tone: n === 2 || c === now ? tone : undefined })) },
+          { id: 'g', kind: 'net', beside: true, title: 'Who must come first', nodes: [{ id: 'T1' }, { id: 'T2' }], edges: all.map((c) => ({ ...c.edge, tone: n === 2 || c === now ? tone : undefined })) },
         ]
       }
       d.step('Two transactions', 'Time runs down. Both touch X and Y, and one of them writes.', at(0))
@@ -161,13 +161,13 @@ export const views: Views = {
       return d.done()
     },
   }),
-  /** Panel `disk`: the arm moves, then the platter turns the block under it. */
-  disk: view({
+  /** Panel `hardware`: the arm moves, then the platter turns the sector under it. */
+  hardware: view({
     make: () => {
       const d = db('One block of a disk')
-      const at = (head: number, away: number, tone?: 'now'): AnyPanel[] => [{ id: 'disk', kind: 'disk', tracks: 5, head, block: { track: 3, away, tone } }]
-      d.step('The arm is elsewhere', 'The head stands over one track, the wanted block lies on another.', at(1, 0.75))
-      d.step('The arm moves', 'It swings to the right track: the seek.', at(3, 0.5))
+      const at = (head: number, away: number, tone?: 'now'): AnyPanel[] => [{ id: 'disk', kind: 'hardware', of: 'disk', head, away, marks: [{ id: 's', track: 3, sector: true, tone }] }]
+      d.step('The arm is elsewhere', 'The head stands over one track, the wanted block lies on another.', at(0, 250))
+      d.step('The arm moves', 'It swings to the right track: the seek.', at(3, 150))
       d.step('The platter turns', 'The head waits until the block comes round.', at(3, 0, 'now'), { result: 'the block can be read' })
       return d.done()
     },

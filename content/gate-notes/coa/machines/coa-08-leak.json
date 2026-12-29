@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "memory/leak",
+ "title": "The charge of one cell",
+ "hint": "Find the longest time that still saves the bit.",
+ "wide": true,
+ "data": {
+  "every": 80
+ }
+}

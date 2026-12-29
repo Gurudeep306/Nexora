@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "speed/stall",
+ "title": "Where the time really goes",
+ "wide": true,
+ "hint": "Set the data misses to 0. Then make a miss twice as expensive.",
+ "data": {
+  "cpi": 2,
+  "share": 30,
+  "missI": 1,
+  "missD": 10,
+  "penalty": 50,
+  "most": 60
+ }
+}

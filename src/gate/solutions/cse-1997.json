@@ -774,7 +774,8 @@
           "reason": "Cache is not a printer; interrupt I/O is not the ALU."
         }
       ],
-      "verification": "Each List II item is used once; all pairings are textbook associations."
+      "verification": "Each List II item is used once; all pairings are textbook associations.",
+      "shortcut": "Match the pair you are sure of: cache is high speed RAM, B-1. Only (B) has a 1 in the second place.\n\n- **Works when:** one pair is certain and decides between the options.\n- **Fails when:** several options share this pair. Then take DMA with the disk next: bulk data."
     },
     "cse-1997-a-15": {
       "approach": "Concept tested: **the delay of a hierarchical carry look-ahead adder**. 74181 slices output group generate/propagate; 74182 units combine four groups and can themselves be grouped, so the best architecture is a tree whose depth grows like $\\log N$.",
@@ -1903,7 +1904,8 @@
       "pitfalls": [
         "Ignoring that exponentiation has higher precedence (and is right-associative), changing the evaluation order."
       ],
-      "verification": "Code for op=+ : LOAD a, MUL b, MUL c, ADD d — no temporary; for ↑ one needs LOAD c, POW d first, so a*b must be stored."
+      "verification": "Code for op=+ : LOAD a, MUL b, MUL c, ADD d — no temporary; for ↑ one needs LOAD c, POW d first, so a*b must be stored.",
+      "shortcut": "After $(a * b) * c$ the next operator must not bind tighter. + and * do not, ↑ does: it would first need $c \\uparrow d$ in the only register. **A**.\n\n- **Works when:** the right operand can be taken straight from memory.\n- **Fails when:** only registers may be operands. Then even a sum needs a second one."
     },
     "cse-1997-a-35": {
       "approach": "Write $\\ln 7=\\int_1^7\\frac{dx}{x}$, bound $|f''|$ on $[1,7]$ and solve the error inequality for $h$, then $n=(b-a)/h$.",
@@ -2184,7 +2186,8 @@
       "pitfalls": [
         "Reading \"up to six\" as \"one of six\" (gives 5)."
       ],
-      "verification": "Count states: $4\\times2^6=256=2^8$, so 8 bits is the minimum under the simultaneous reading."
+      "verification": "Count states: $4\\times2^6=256=2^8$, so 8 bits is the minimum under the simultaneous reading.",
+      "shortcut": "“None or one of three”: 4 codes, 2 bits. “None or up to six” means any number of them together: one bit each, 6. Together 8.\n\n- **Works when:** “up to six” is read as several at the same time.\n- **Fails when:** only one of the six may be on. Then 7 codes need 3 bits, together 5."
     },
     "cse-1997-a-39": {
       "approach": "Concept tested: solving for an unknown radix. Square the right side, expand both numerals as polynomials in $r$, solve the quadratic, and keep the root that is a legal base.",
@@ -4002,7 +4005,8 @@
         "value": "$l-1$",
         "matchesKey": true
       },
-      "verification": "A root with 1 key and 2 leaves: $l=2$, keys $=1=l-1$ ✓."
+      "verification": "A root with 1 key and 2 leaves: $l=2$, keys $=1=l-1$ ✓.",
+      "shortcut": "A signpost stands between two neighbouring leaves. $l$ leaves have $l - 1$ gaps, so **$l - 1$** keys.\n\n- **Works when:** every inner node has one child more than keys. Order and height do not matter.\n- **Fails when:** keys in **all** nodes are asked. Then add the keys in the leaves."
     },
     "cse-1997-b-64-b": {
       "approach": "To maximise internal nodes, give every node the minimum fan-out: non-root internal nodes need ≥ 4 keys = 5 children, root ≥ 2 children. Build level by level from the 52 leaves.",
@@ -4033,7 +4037,8 @@
         "Using $\\lceil52/5\\rceil=11$ — 11 nodes would need ≥ 55 leaves.",
         "Forgetting the root may have as few as 2 children."
       ],
-      "verification": "Any other split has ≤ 10 nodes above the leaves and then ≤ 2 above them, so 13 is the maximum."
+      "verification": "Any other split has ≤ 10 nodes above the leaves and then ≤ 2 above them, so 13 is the maximum.",
+      "shortcut": "Order 4 here: 5 to 9 children, the root at least 2. The most nodes means 5 children each, rounded **down**: $52 \\to 10 \\to 2 \\to 1$. Together $10 + 2 + 1 = 13$.\n\n- **Works when:** the most nodes are wanted.\n- **Fails when:** you round up. 11 nodes would need 55 leaves. For the fewest nodes, take 9 children and round up."
     },
     "cse-1997-b-64-c": {
       "approach": "Minimise fan-out at every level: the root has at least 2 children and every other internal node at least $d+1$ children; leaves are all at depth $h$.",
@@ -4067,7 +4072,8 @@
         "Using $d$ (keys) instead of $d+1$ (children) as the minimum fan-out.",
         "Giving the root $d+1$ children — it may have only 2."
       ],
-      "verification": "$h=1$: root with 2 leaves → $2(d+1)^0=2$ ✓. Cross-check with (b): $d=4,h=3$ minimum leaves $=2\\cdot25=50\\le52$, consistent with the 3-level tree found there."
+      "verification": "$h=1$: root with 2 leaves → $2(d+1)^0=2$ ✓. Cross-check with (b): $d=4,h=3$ minimum leaves $=2\\cdot25=50\\le52$, consistent with the 3-level tree found there.",
+      "shortcut": "The thinnest tree: 2 children at the root, then $d + 1$ in each step. $h$ steps lead to the leaves, and the first one is the root's: $2(d+1)^{h-1}$.\n\n- **Works when:** height counts steps and order $d$ means at least $d$ **keys**.\n- **Fails when:** height counts levels. Then the exponent is $h - 2$."
     },
     "cse-1997-b-65": {
       "approach": "Track two counters at once: $\\#a \\bmod 2$ and $\\#b \\bmod 3$. The product of a 2-state and a 3-state DFA gives 6 states, and all 6 are pairwise distinguishable, so 6 is minimum.",

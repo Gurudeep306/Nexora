@@ -56,7 +56,7 @@ export const pictures = {
       n.step('Three sentences about one table', `The first two mean the same, the third is the trap: it says that no row has ${P}.`, at(0, {}))
       const tone: Record<string, Tone> = {}
       for (const [i, r] of rel.rows.entries()) {
-        n.step(`${values(r)} ${fit[i] ? 'passes' : 'fails'}`, fit[i] ? `${P} is true. No counterexample yet.` : `One row is enough: “all” is false, and somebody who fails exists.`, at(i + 1, { ...tone, [r.id]: fit[i] ? 'now' : 'bad' }))
+        n.step(`${values(r)} ${fit[i] ? 'passes' : 'fails'}`, fit[i] ? `${P} is true. No counterexample yet.` : `One row is enough: “all” is false, and a row that fails exists.`, at(i + 1, { ...tone, [r.id]: fit[i] ? 'now' : 'bad' }))
         if (!fit[i]) break
         tone[r.id] = 'done'
       }
@@ -171,7 +171,7 @@ export const pictures = {
         return [{ id: 'rows', kind: 'relations', tables: ts, arrows, order: [...rows.map((_, k) => `a${k}`), 'out'] }]
       }
       n.step('Write the letters over the columns', 'The first letter in ⟨…⟩ is the first column, the second is the second. Names of columns do not appear in the query at all.', at([]))
-      for (const [v, p] of ties) n.step(`${v} stands in ${count(p.length, 'place')}`, `One letter is one value. So ${p.join(' = ')}: that is the join condition.`, at([v], { dead: true, arrows: true }), { result: p.join(' = ') })
+      for (const [v, p] of ties) n.step(`${v} stands in ${count(p.length, 'place')}`, `One letter is one value. So ${p.join(' = ')}: that is ${rows.filter((a) => a.args.some((t) => letter(t) === v)).length > 1 ? 'the join condition' : 'a selection inside one table'}.`, at([v], { dead: true, arrows: true }), { result: p.join(' = ') })
       if (fixed.length || rest.length) n.step('Values and comparisons', `${list([...fixed, ...rest.map((f) => show(f))])}: that is the selection.`, at([], { dead: true }))
       if (single.length) n.step(`${list(single)} ${single.length > 1 ? 'stand' : 'stands'} once`, `Any value will do. The letter only fills its place, and the ∃ closes it again.`, at(single, { dead: true }))
       n.step(`${q.head.join(', ')} ${q.head.length > 1 ? 'are' : 'is'} shown`, 'What stands in front of the bar is the π.', at(q.head, { dead: true, out: true, arrows: true }), { result: count(out.rows.length) })
@@ -259,7 +259,7 @@ export const pictures = {
       let old: [string, string][] = []
       for (const s of d.steps) {
         const has = (a: [string, string]) => old.some((b) => b.join() === a.join())
-        n.step(s.title, s.why, [{ id: 'g', kind: 'graph', nodes: d.nodes.map((x) => ({ ...x, tone: s.out?.includes(x.id) ? 'bad' : s.now?.includes(x.id) ? 'now' : undefined })), edges: s.edges.map(([a, b]) => ({ a, b, tone: has([a, b]) ? undefined : 'now' })) }])
+        n.step(s.title, s.why, [{ id: 'g', kind: 'net', nodes: d.nodes.map((x) => ({ ...x, tone: s.out?.includes(x.id) ? 'bad' : s.now?.includes(x.id) ? 'now' : undefined })), edges: s.edges.map(([a, b]) => ({ a, b, tone: has([a, b]) ? undefined : 'now' })) }])
         old = s.edges
       }
       return n.done()

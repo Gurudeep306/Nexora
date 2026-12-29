@@ -1,0 +1,18 @@
+{
+ "kind": "computer",
+ "view": "logic/edges",
+ "title": "Who listens when?",
+ "wide": true,
+ "hint": "Write two bits for each cycle: one at the edge, one that comes a little later.",
+ "data": {
+  "tries": [
+   "10 01 11",
+   "10 10 01",
+   "11 00 11"
+  ],
+  "show": [
+   "latch",
+   "flip"
+  ]
+ }
+}

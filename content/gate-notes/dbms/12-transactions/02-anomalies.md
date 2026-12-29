@@ -12,13 +12,14 @@ status: published
 needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every value in every run is worked out by _checks/dbms/ch12_lessons.py, ch12_tricks.py and ch12_practice.py."
+  - "The session figures were run statement by statement on PostgreSQL 16 (_checks/dbms/_pg12.py). It never shows the dirty read; the figure shows what a system without that protection does."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch12_tricks.py."
   - "The definitions checked against Silberschatz, Korth and Sudarshan, Database System Concepts, and Elmasri and Navathe, Fundamentals of Database Systems (concurrent execution and its problems)."
-updated: "2026-12-25"
+updated: "2026-12-29"
 ---
 
-Two clerks open the same account at the same moment. One takes out 1000 rupees, the other adds 10% interest. Both see 5000, both work correctly, both press “save”. In the
-evening the account holds 5500, and the 1000 rupees that went over the counter are nowhere in the books. Which of the two made the mistake?
+Train 29417 has 2 free seats. Zoya and Imran open the booking page at the same moment. Both see 2, both programs work correctly, both save. In the
+evening two tickets are sold, and the database says that 1 seat is still free. Tomorrow somebody will buy a seat that does not exist. Which of the two programs made the mistake?
 
 :::why{#why}
 - **The problem:** Thousands of people use one database, and their transactions touch the same rows.
@@ -32,7 +33,7 @@ evening the account holds 5500, and the 1000 rupees that went over the counter a
 - **Concurrent:** The steps of several transactions are mixed in time.
 - **Schedule:** The list of all steps in the order in which they really happened.
 - **Anomaly:** A trouble that no serial run can have.
-- **$r_1(A)$, $w_1(A)$:** $T_1$ reads $A$, $T_1$ writes $A$. The small number says who does it.
+- **$r_1(A)$, $w_1(A)$:** $T_1$ reads $A$, $T_1$ writes $A$. Here $A$ is any single value, such as the `seats_left` of one run. The small number says who does it.
 :::
 
 ## Why not one after the other?
@@ -45,17 +46,30 @@ Give each transaction 2 ms of computing and 6 ms of waiting for the disk. Then a
 - Nobody computes faster in the mixed run. Only the **waiting** overlaps.
 - With three transactions, 24 ms shrink to 12 ms. So every real database mixes, and it needs a test for “this mix is still right”.
 
+## One row, three troubles
+
+Zoya and Imran sit in front of the same row. Watch the number in the table, and what each program believes.
+
+- Choose one of the three stories, and go on until a step turns red.
+
+:::machine{#fig-which spec="dbms-12-which" depth="quick"}
+:::
+
+- **Lost update:** two seats sold, one counted. Imran's program wrote over a number that it had never seen.
+- **Dirty read:** Zoya wanted both seats, and her card was refused. Imran saw 0 and went away, though two seats were free all the time.
+- **Unrepeatable read:** one program asked twice and got two answers.
+
 ## Right means: like some serial run
 
-$T_1$ moves 1000 from $A$ to $B$. $T_2$ adds 10% interest to both. Which end is the right one?
+$T_1$ takes 100 rupees off both fares of train 29417. $T_2$ raises both by 10%. $A$ is the 2A fare of 2150, $B$ the 3A fare of 1490. Which end is the right one?
 
 :::machine{#fig-right spec="dbms-12-right" depth="quick"}
 :::
 
-1. The two serial runs already end differently: $4400$ and $2200$, or $4500$ and $2100$.
-2. Both are right. Nobody has told the database who should go first, and in both the sum is 6600.
+1. The two serial runs already end differently: $2255$ and $1529$, or $2265$ and $1539$.
+2. Both are right. Nobody has told the database who should go first.
 3. The third run is mixed, and ends like the first one. So it is right as well.
-4. The fourth ends with $4400$ and $2100$. No serial run gives this, and 100 rupees are missing.
+4. The fourth ends with $2255$ and $1539$. One fare had the discount first, the other one the raise. No serial run gives this.
 
 So we never ask “is this the number I expected?”. We ask: **could it have come from one after the other?**
 
@@ -77,12 +91,7 @@ gone. Nobody cooked badly. They only looked too early and wrote too late.
 
 So do not read the whole schedule at once. Take one item, look at who touches it, and stop at the step that would have seen something else in a serial run.
 
-- Choose one of the three, and go on until a step turns red.
-
-:::machine{#fig-which spec="dbms-12-which" depth="quick"}
-:::
-
-The fourth trouble has no wrong value in any row. Here $T_1$ counts the students of a department twice:
+The fourth trouble has no wrong value in any row. Here $T_1$ counts the bookings of one train twice:
 
 :::machine{#fig-phantom spec="dbms-12-phantom" depth="quick"}
 :::
@@ -138,56 +147,57 @@ The same row with another value is an unrepeatable read. The same condition with
 
 - **Works when:** one transaction asks the same question twice.
 - **Fails when:** it asks only once. Then look for a dirty read or a lost update.
-- **Example:** “How many students are in CS?” first gives 3, then 4: phantom.
+- **Example:** “How many bookings has train 29205?” first gives 3, then 4: phantom.
 :::
 
-::::example{#ex-mark view="row" level="easy" title="A mark that is taken back" adds="the database is right at the end, and still harm was done" depth="quick"}
-$T_1$ changes a mark from 64 to 84 and then aborts. In between, $T_2$ prints a certificate. What is wrong?
+::::example{#ex-mark view="row" level="easy" title="A seat that was never free" adds="the database is right at the end, and still harm was done" depth="quick"}
+Train 29101 is full. $T_1$ cancels a ticket and writes `seats_left = 1`. $T_2$ reads 1 and tells Zoya “one seat is free”. Then $T_1$ aborts. What is wrong?
 
 :::step{why="$T_1$ had not ended when $T_2$ read."}
-$T_2$ saw 84: a dirty read.
+$T_2$ saw 1: a dirty read.
 :::
 
 :::step{why="After the abort the old value is back."}
-The database holds 64.
+The database holds 0.
 :::
 
 :::answer
-**A dirty read.** The table is right, but the certificate says 84.
-:::
-
-:::machine{#fig-x-mark spec="dbms-12-ex-mark" depth="quick"}
+**A dirty read.** The table is right, but Zoya was promised a seat that was never free.
 :::
 ::::
 
-::::example{#ex-price view="row" level="medium" title="A price changes while you look" adds="reading alone can already go wrong" depth="quick"}
-$T_1$ reads a price of 400, thinks, and reads it again. In between, $T_2$ raises it by 50 and commits. What does $T_1$ see, and what is this called?
+::::example{#ex-one view="row" level="medium" title="One statement instead of two" adds="a lost update can be avoided by letting the database subtract" depth="quick"}
+Zoya and Imran book again, with 2 free seats. This time each program sends only `UPDATE run SET seats_left = seats_left - 1`, and reads nothing before. Both statements arrive together. What is the end?
 
-:::step{why="$T_2$ has committed, so its value is not dirty."}
-The second read gives 450.
+:::step{why="An `UPDATE` locks its row until the commit."}
+$T_1$ writes $2 - 1 = 1$. $T_2$ has to wait.
+:::
+
+:::step{why="$T_2$ goes on with the number that stands there now."}
+$1 - 1 = 0$
 :::
 
 :::answer
-**400, then 450: an unrepeatable read.** $T_1$ writes nothing, and still no serial run could show it both prices.
+**0, which is right.** There is no old copy any more that could be wrong.
 :::
 
-:::machine{#fig-x-price spec="dbms-12-ex-price" depth="quick"}
+:::machine{#fig-x-one spec="dbms-12-ex-one" depth="quick"}
 :::
 ::::
 
-::::example{#ex-skew view="row" level="gate" title="A sum that never existed" adds="a trouble across two items has none of the four names" depth="quick"}
-$A = 5000$, $B = 1000$. $T_2$ reads $A$. Then $T_1$ moves 1000 from $A$ to $B$ and commits. Then $T_2$ reads $B$ and writes the sum. Which sum? Is one of the four patterns there?
+::::example{#ex-skew view="row" level="gate" title="A count that never existed" adds="a trouble across two items has none of the four names" depth="quick"}
+Train 29101 has 0 free seats and 2 tickets. $T_2$ reads `seats_left`. Then $T_1$ cancels one ticket, raises `seats_left` and commits. Then $T_2$ looks at the tickets and adds up. Which sum? Is one of the four patterns there?
 
-:::step{why="An old $A$ meets a new $B$."}
-$5000 + 2000 = 7000$, but every serial run gives 6000.
+:::step{why="An old number of free seats meets a new number of tickets."}
+$0 + 1 = 1$, but every serial run gives 2.
 :::
 
-:::step{why="$T_2$ reads each item once, and only values that are committed."}
+:::step{why="$T_2$ reads each value once, and only values that are committed."}
 No dirty, no unrepeatable read, no lost update, no phantom.
 :::
 
 :::answer
-**7000, and none of the four.** So a list of names is not enough. The next lessons build a test that finds every wrong mix.
+**1, and none of the four.** So a list of names is not enough. The next lessons build a test that finds every wrong mix.
 :::
 
 :::machine{#fig-x-skew spec="dbms-12-ex-skew" depth="quick"}
@@ -203,8 +213,8 @@ No dirty, no unrepeatable read, no lost update, no phantom.
 
 ## Does the order of the transactions matter?
 
-**Picture it:** the college raises salaries. Up to 70000 rupees, a teacher gets 20% more. Above that, 10%. Two scripts do the work, one for each group. They run one after the other, without any
-mixing. And still three teachers get two raises.
+**Picture it:** the railway raises its fares. Up to 1200 rupees, a fare goes up by 20%. Above that, by 10%. Two scripts do the work, one for each group. They run one after the other, without any
+mixing. And still two fares go up twice.
 
 - Isolation is perfect here. The database did what it promised.
 - But a row can leave the first group and walk into the second one. Try both orders.
@@ -218,19 +228,19 @@ $$T_1 \text{ then } T_2 \;\ne\; T_2 \text{ then } T_1 \quad\text{is allowed}$$
 Read it as: both serial results count as right for the database. If only one of them is right for **you**, you must fix the order yourself, or write one transaction that does both.
 :::
 
-::::example{#ex-john level="medium" title="Two raises for John" depth="quick"}
-John earns 60000. $T_1$ raises salaries up to 70000 by 20%, $T_2$ those above 70000 by 10%. What does he earn after each order?
+::::example{#ex-john level="medium" title="Two raises for one fare" depth="quick"}
+The 3A fare of train 29205 is 1180. $T_1$ raises fares up to 1200 by 20%, $T_2$ those above 1200 by 10%. What is the fare after each order?
 
-:::step{why="$T_1$ first lifts him over the limit, and $T_2$ finds him there."}
-$60000 \to 72000 \to 79200$
+:::step{why="$T_1$ first lifts it over the limit, and $T_2$ finds it there."}
+$1180 \to 1416 \to 1557.6$, stored as 1558
 :::
 
-:::step{why="$T_2$ first passes him over. Then $T_1$ raises him once."}
-$60000 \to 72000$
+:::step{why="$T_2$ first passes it over. Then $T_1$ raises it once."}
+$1180 \to 1416$
 :::
 
 :::answer
-**79200 or 72000.** Only $T_2$ then $T_1$ gives each teacher one raise.
+**1558 or 1416.** Only $T_2$ then $T_1$ raises each fare once.
 :::
 ::::
 
@@ -311,7 +321,7 @@ $T_1$ first. What it cuts stays low, and $T_2$ never sees it.
 
 ## Make the trouble yourself
 
-Two people book seats on one train. $S$ counts the free seats, $B$ the booked ones, so $S + B$ must stay 10.
+The two fares of train 29417 once more. $T_1$ takes 100 rupees off both, $T_2$ adds 40 rupees for a meal to both.
 
 - Move the steps, and solve the three tasks. Each program keeps its own order.
 - After every move, the last table compares your end with the two serial runs. Press play to see each step.

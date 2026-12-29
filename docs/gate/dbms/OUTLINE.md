@@ -28,8 +28,8 @@ Chapters 1 to 15 are the GATE course, 16 to 20 the extra part. The owner's brief
 | 2 | The ER model | `02-er-model` | A | 6 | 14 | 12 | 5 |
 | 3 | The relational model | `03-relational-model` | A | 4 | 8 | 12 | 3 |
 | 4 | Relational algebra | `04-relational-algebra` | B | 9 | 22 | 40 | 7 |
-| 5 | Relational calculus | `05-relational-calculus` | B | 4 | 8 | 11 | 3 |
-| 6 | SQL | from the subject `sql` | SQL course | 8 of its lessons | its own | 53 there | |
+| 5 | Relational calculus | `05-relational-calculus` | B | 3 | 8 | 11 | 3 |
+| 6 | SQL | from the subject `sql` | SQL course | 15 of its lessons | its own | 53 there | |
 | 7 | Functional dependencies | `07-functional-dependencies` | C | 7 | 14 | 22 | 9 |
 | 8 | Normal forms | `08-normal-forms` | C | 8 | 19 | 40 | 10 |
 | 9 | Files on the disk | `09-storage` | D | 3 | 6 | 2 | 1 |
@@ -44,7 +44,7 @@ Chapters 1 to 15 are the GATE course, 16 to 20 the extra part. The owner's brief
 | 18 | Extra: crashes and many users | `18-crashes-many-users` | G | 5 | 10 | 0 | 0 |
 | 19 | Extra: more than one machine | `19-many-machines` | E | 3 | 6 | 0 | 0 |
 | 20 | Extra: SQL or NoSQL | `20-sql-or-nosql` | E | 3 | 6 | 0 | 0 |
-| | **Total here** | | | **89** | **192** | **236** | **69** |
+| | **Total here** | | | **88** | **192** | **236** | **69** |
 
 ## Chapter 1: What a database is for
 
@@ -59,8 +59,8 @@ Chapters 1 to 15 are the GATE course, 16 to 20 the extra part. The owner's brief
 
 | Category | The animation | PYQs |
 |---|---|---|
-| What breaks with plain files? | A college keeps fees and marks in two files; an address changes in one of them, two clerks save at once, the power fails half-way; each failure stops the picture and names the part of a DBMS that prevents it | — |
-| Which data model is this? | The same five facts as a tree, as a network of records and as tables; a question is asked of all three and the path each must walk lights up | `cse-1992-b-13-a` |
+| What breaks with plain files? | Two counters sell the last seat of a train: the reader moves the steps and changes who writes. Then a phone number in two files, a power cut between two writes, a fare below 0 | — |
+| Which data model is this? | The same bookings as a tree, as a network of records and as tables; a question is asked of all three and the path each must walk lights up | `cse-1992-b-13-a` |
 
 ### dbms-01-02-three-levels · Three levels and data independence
 
@@ -385,37 +385,26 @@ Chapters 1 to 15 are the GATE course, 16 to 20 the extra part. The owner's brief
 | What does this ∀ query say? | The implication is switched on row by row: rows outside the condition do not matter | `cse-2007-cs-60` |
 | Counting inside calculus | A set is built for each school and its size is compared | `it-2008-it-75` |
 
-### dbms-05-03-domain-calculus · Domain relational calculus
-
-- Scope: GATE support
-- Goal: Read DRC and translate it to algebra.
-- Needs first: tuple-calculus
-- `pyq_topics`: db/ra
-- Traps: Order of the variables is the order of the columns.
-- PYQs: 1
-
-| Category | The animation | PYQs |
-|---|---|---|
-| From variables to a join | Two boxes with the same letter are tied together: that tie is the join condition | **`cse-2026-1-cs-33`** |
-
-### dbms-05-04-safety-and-power · Safe queries and expressive power
+### dbms-05-03-safe-queries · Domain calculus and safe queries
 
 - Scope: GATE 2027
-- Goal: Decide whether an expression is safe, and compare the languages.
-- Needs first: for-all, domain-calculus
+- Goal: Read a query made of letters, decide whether a query is safe, and compare the languages.
+- Needs first: tuple-calculus, for-all
 - `pyq_topics`: db/ra
-- Traps: Not every query with ¬ is unsafe; what counts is where the results can come from.
-- PYQs: 4
+- Traps: The order of the letters is the order of the columns. Not every query with ¬ is unsafe; what counts is where the results can come from.
+- PYQs: 5
 
 | Category | The animation | PYQs |
 |---|---|---|
-| Is it safe? | The answer set is filled: from the tables it ends, from "everything that is not in r" it never ends | **`cse-2017-1-cs-41`** `cse-2001-a-49` |
-| Which languages say the same? | Three languages translate into each other in a ring; recursion stands outside | `it-2006-cs-15` `cse-2002-a-20` |
+| From letters to a join | Two boxes with the same letter are tied together: that tie is the join condition | **`cse-2026-1-cs-33`** |
+| Is it safe? | The world grows by one value after another: a tied answer does not notice, a loose one grows with it | **`cse-2017-1-cs-41`** `cse-2001-a-49` |
+| Which languages say the same? | Each operator beside its formula, on the same rows | `it-2006-cs-15` `cse-2002-a-20` |
 
 ## Chapter 6: SQL
 
-Written once, in the subject `sql`, and shown here as a chapter with the same progress: how a query runs, NULLs and duplicates, joins, grouping, nested
-queries, correlated queries and "for all", tables and constraints, one question in three languages. Its examples run on the train bookings.
+Written once, in the subject `sql`, and shown here as a chapter with the same progress (`"shared"` in `06-sql/_meta.json`): how a query runs, NULLs,
+inner and outer joins, groups and HAVING, subqueries, IN / ANY / ALL, correlated queries and EXISTS, "for all", set operations, WITH, constraints,
+foreign keys and changing rows. Its examples run on the train bookings.
 
 ## Chapter 7: Functional dependencies
 
@@ -798,11 +787,12 @@ queries, correlated queries and "for all", tables and constraints, one question 
 | Category | The animation | PYQs |
 |---|---|---|
 | What does the tree look like after the delete? | The leaf falls below its minimum, borrows or merges, and the parent's key is corrected | `cse-2001-b-70-b` |
+| Your own tree: what does each operation cost? | The lab: the reader's own keys and order, blocks read and written counted, four small tasks | — |
 
-### dbms-10-09-hash-indexes · Hash indexes: static, extendible, linear
+### dbms-10-09-hash-indexes · Hash indexes: static and extendible
 
 - Scope: GATE support
-- Goal: Run all three schemes, and say when hashing beats a tree.
+- Goal: Run both schemes, and say when hashing beats a tree.
 - Needs first: bplus-deletion
 - `pyq_topics`: db/indexing
 - Traps: Hashing answers "=" only.
@@ -811,8 +801,7 @@ queries, correlated queries and "for all", tables and constraints, one question 
 | Category | The animation | PYQs |
 |---|---|---|
 | Hash or tree for this query? | An equality and a range are sent to both; the hash scatters the range over all buckets | `cse-2011-cs-39` |
-| Extendible hashing | A bucket overflows, splits alone, and the directory doubles only when it must | — |
-| Linear hashing | The split pointer walks round, bucket by bucket, whoever overflowed | — |
+| When does the directory double? | A bucket overflows, splits alone, and the directory doubles only when it must | — |
 
 ## Chapter 11: What a query costs
 

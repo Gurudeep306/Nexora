@@ -1,0 +1,27 @@
+{
+  "kind": "sql",
+  "view": "rows/choices",
+  "title": "One test for each of seven fares",
+  "hint": "Look at the two fares of 1180. One sign decides about them.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "choices": [
+      {
+        "label": "Condition",
+        "options": [
+          "amount > 1180",
+          "amount >= 1180",
+          "amount <> 540",
+          "class = '3A'"
+        ]
+      }
+    ],
+    "runs": {
+      "0": "SELECT train_no, class, amount\nFROM fare\nWHERE amount > 1180",
+      "1": "SELECT train_no, class, amount\nFROM fare\nWHERE amount >= 1180",
+      "2": "SELECT train_no, class, amount\nFROM fare\nWHERE amount <> 540",
+      "3": "SELECT train_no, class, amount\nFROM fare\nWHERE class = '3A'"
+    }
+  }
+}

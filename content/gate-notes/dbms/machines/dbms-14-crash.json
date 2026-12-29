@@ -1,15 +1,15 @@
 {
   "kind": "database",
   "view": "recovery/run",
-  "title": "One payment, any crash",
-  "hint": "Move the crash to every step. Is it ever half a payment?",
+  "title": "One booking, any crash",
+  "hint": "Move the crash to every step. Is it ever half a booking?",
   "wide": true,
   "data": {
     "start": {
-      "A": 1000,
-      "C": 200
+      "S": 2,
+      "P": 0
     },
-    "do": "start T1; T1 A 1000 500; page A; T1 C 200 700; commit T1; page C",
+    "do": "start T1; T1 S 2 1; page S; T1 P 0 540; commit T1; page P",
     "crash": 4
   }
 }

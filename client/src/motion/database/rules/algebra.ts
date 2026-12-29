@@ -120,7 +120,7 @@ export function parse(text: string): Expr {
       return { op: 'is null', x }
     }
     const t = ts[i]
-    if (t?.t !== 'sign' || !'=≠<≤>≥'.includes(t.v)) throw new Error('A condition compares two things, for example year = 2.')
+    if (t?.t !== 'sign' || !'=≠<≤>≥'.includes(t.v)) throw new Error('A condition compares two things, for example pid = 2.')
     i++
     return { op: t.v as Compare, x, y: operand() }
   }
@@ -203,7 +203,7 @@ export function parse(text: string): Expr {
     return a
   }
   const expr: () => Expr = level('∪−', level('∩', level('×⋈⟕⟖⟗⋉▷÷', primary)))
-  if (!ts.length) throw new Error('Write an expression, for example π[name](student).')
+  if (!ts.length) throw new Error('Write an expression, for example π[name](passenger).')
   const e = expr()
   if (i < ts.length) throw new Error(`I did not expect “${ts[i].v}”.`)
   return e

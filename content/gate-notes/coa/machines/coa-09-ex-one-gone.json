@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "cache/levels",
+ "title": "Without the second level",
+ "data": {
+  "many": 1000,
+  "m1": 5,
+  "m2": 100,
+  "t1": 2,
+  "t2": 0,
+  "t3": 150
+ }
+}

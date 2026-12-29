@@ -80,6 +80,15 @@ test('a category with too few folded examples is caught', async () => {
   assert.ok(said.includes('0 folded examples; a category has at least 3'));
 });
 
+test('a section of timed tests is no category, but one more question outside the test makes it one', async () => {
+  const { lessonProblems } = await load();
+  const q = ':::practice{id="nx-a" view="row" title="Question 1" depth="quick"}\n:::\n';
+  const page = (more) => `---\nid: x\n---\n\nHello.\n\n## The tests\n\n::::mock{#t title="Test" minutes="9" depth="quick"}\n${q}::::\n${more}`;
+  const told = (s) => lessonProblems(s, { practice: [], years: {}, shortcuts: {} }).filter((m) => m.startsWith('“The tests”'));
+  assert.deepEqual(told(page('')), []);
+  assert.ok(told(page(`\n${q}`)).length);
+});
+
 test('the SQL course is held to it too, with problems to solve in every lesson', async () => {
   const { checkCourse } = await load();
   const rows = checkCourse(undefined, '', 'sql');

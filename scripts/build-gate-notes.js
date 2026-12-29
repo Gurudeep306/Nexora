@@ -57,7 +57,14 @@ const LAB_TABS = { "gate-bench": ["bench", "challenge", "sets"], "kmap-solver": 
   "truth-table": ["table", "compare"], "quantifier-lab": ["evaluate", "models"], "relation-lab": ["matrix", "closure"], "hasse-lab": ["diagram", "lattice"],
   "group-lab": ["table", "subgroups"], "counting-lab": ["twelvefold", "pie"], "recurrence-lab": ["iterate", "series"], "graph-lab": ["explore", "colour", "tours"],
   // Operating Systems labs.
-  "scheduler-lab": ["gantt", "compare"] };
+  "scheduler-lab": ["gantt", "compare"],
+  // Computer Organisation, how computers evolved (no tabs).
+  "carry-wheels": [], "core-plane": [], "first-program": [], "laptop-zoom": [], "relay-parts": [], "three-switches": [],
+  "core-wide": [], "core-window": [], "beat-the-predictor": [], "photo-lanes": [], "shared-line": [], "who-works": [],
+  "one-triangle": [], "cup-stages": [], "gpu-pool": [], "warp-turns": [], "lanes-if": [], "shape-grid": [], "who-computes": [], "card-parts": [],
+  "open-rows": [], "line-walk": [], "one-read": [], "wear-out": [], "tower-parts": [], "nand-parts": [], "module-parts": [], "pull-a-drive": [], "whose-memory": [],
+  "gate-shapes": [], "print-layers": [], "wafer-yield": [], "sand-parts": [], "euv-parts": [], "chiplet-parts": [],
+  "app-blocks": [], "power-on": [], "key-way": [], "machine-parts": [], "machine-race": [], "whole-story": [] };
 const LABS = Object.keys(LAB_TABS);
 // Attribute kinds: 'text' (any short string), 'ref' (an id resolved later), or a list of allowed values.
 const BLOCKS = {
@@ -600,8 +607,13 @@ class Compiler {
     // A step's reason is written in an attribute; its maths, code and bold are compiled like any other line.
     if (name === "step" && attrs.why && this.parse && /[$`*_\\]/.test(attrs.why)) {
       // A reason such as "* is the strongest" starts with an operator, not with a list.
-      const [p, ...more] = this.parse(attrs.why.replace(/^[-+*#>](?=\s)/, "\\$&")).children;
+      const why = attrs.why.replace(/^[-+*#>](?=\s)/, "\\$&");
+      const [p, ...more] = this.parse(why).children;
+      // The places in this tree count from the start of the reason, not of the file ("M:N" is read back from its text).
+      const file = this.src;
+      this.src = why;
       if (p?.type === "paragraph" && !more.length) node.why = this.inlineOf(p.children);
+      this.src = file;
     }
     const blockTitle = label ? this.plain(label) : attrs.term || attrs.name || attrs.title || attrs.of || "";
     this.blocks.push({ id, name, depth, line, title: String(blockTitle).trim() });
@@ -920,6 +932,20 @@ async function build(opts = {}) {
   // Every lesson of every subject, for links and prerequisites.
   const lessonIndex = new Map(); // "subject/lesson" → lesson
   for (const s of subjects) for (const l of s.lessons) lessonIndex.set(`${s.id}/${l.fm.id}`, l);
+  for (const s of subjects) {
+    const seen = new Set();
+    for (const ch of s.chapters) {
+      if (ch.shared && s.lessons.some((l) => l.chapterId === ch.id)) report.error(ch.shared[0]?.file ?? s.dir, 1, "a chapter holds its own lessons or shared ones, not both");
+      ch.shared = ch.shared?.filter(({ ref, file, line }) => {
+        if (seen.has(ref)) report.error(file, line, `"${ref}" is shared twice in this subject`);
+        else if (ref.startsWith(`${s.id}/`)) report.error(file, line, `"${ref}" is this subject's own lesson`);
+        else if (lessonIndex.has(ref)) return seen.add(ref);
+        // While the subject is being written, a lesson that another thread still writes is left out.
+        else (s.meta.status === "published" ? report.error : report.warn).call(report, file, line, `shared lesson "${ref}" does not exist`);
+        return false;
+      });
+    }
+  }
   const practiceIndex = new Map(); // question id → { subject, q }
   for (const s of subjects) for (const q of s.practice) practiceIndex.set(q.id, { subject: s, q });
   const solveIndex = new Map(subjects.flatMap((s) => s.problems.map((p) => [p.id, s])));
@@ -1191,6 +1217,7 @@ async function build(opts = {}) {
         title: ch.title,
         ...(ch.summary ? { summary: ch.summary } : {}),
         lessons: s.lessons.filter((l) => l.chapterId === ch.id).map((l) => l.fm.id),
+        ...(ch.shared?.length ? { shared: ch.shared.map((x) => x.ref) } : {}),
       })),
       lessons,
       practice,
@@ -1317,12 +1344,12 @@ function loadSubject(dir, id, ctx) {
     if (!j) continue;
     // The queries of an SQL figure are answered first; then it is checked like any other.
     if (j.value?.kind === "sql" && isObj(j.value.data)) {
-      const { trace, got, states, ...asked } = j.value.data;
-      const { db, setup, sql, asks, script, watch } = asked;
+      const { trace, traces, got, states, ...asked } = j.value.data;
+      const { db, setup, sql, runs, asks, script, watch } = asked;
       subject.machines.set(mm[1], j.value);
       ctx.later.push({
         kind: "figure",
-        q: { db, setup, sql, asks, script, watch },
+        q: { db, setup, sql, runs, asks, script, watch },
         put: (a) => {
           j.value.data = { ...asked, ...a };
           for (const p of ctx.figureProblems(j.value)) report.error(file, 1, `machine: ${p}`);
@@ -1335,9 +1362,9 @@ function loadSubject(dir, id, ctx) {
     for (const p of problems) report.error(file, 1, `machine: ${p}`);
     if (!problems.length) subject.machines.set(mm[1], j.value);
   }
-  // A big scene of the Computer Networks or Databases course carries its acts, which are figures of this folder.
+  // A big scene of the Computer Networks, Databases or Computer Organisation course carries its acts, which are figures of this folder.
   for (const [name, spec] of subject.machines) {
-    if (!["network", "database"].includes(spec.kind) || !spec.acts) continue;
+    if (!["network", "database", "computer", "system"].includes(spec.kind) || !spec.acts) continue;
     const { spec: full, problems } = ctx.withScenes(spec, (n) => subject.machines.get(n));
     for (const p of problems) report.error(path.join(dir, "machines", `${name}.json`), 1, `machine: ${p}`);
     subject.machines.set(name, full);
@@ -1404,7 +1431,12 @@ function loadSubject(dir, id, ctx) {
     if (fs.existsSync(chMetaFile)) {
       const j = readJson(chMetaFile, report);
       if (j) {
-        for (const k of Object.keys(j.value || {})) if (!["title", "summary", "flow"].includes(k)) report.error(chMetaFile, lineOf(j.raw, new RegExp(`"${k}"`)), `${k} is not a known field (title, summary, flow)`);
+        for (const k of Object.keys(j.value || {})) if (!["title", "summary", "flow", "shared"].includes(k)) report.error(chMetaFile, lineOf(j.raw, new RegExp(`"${k}"`)), `${k} is not a known field (title, summary, flow, shared)`);
+        // Lessons of another subject shown as this chapter's: read at their own address, with one progress.
+        if (j.value.shared !== undefined) {
+          if (strList(j.value.shared, 60, 100) && j.value.shared.every((r) => /^[a-z0-9-]+\/[a-z0-9-]+$/.test(r))) chapter.shared = j.value.shared.map((ref) => ({ ref, file: chMetaFile, line: lineOf(j.raw, new RegExp(`"${ref}"`)) }));
+          else report.error(chMetaFile, lineOf(j.raw, /"shared"/), 'shared must be a list of "subject/lesson"');
+        }
         if (j.value.title !== undefined) {
           if (isStr(j.value.title, 80)) chapter.title = j.value.title;
           else report.error(chMetaFile, lineOf(j.raw, /"title"/), "title must be a string");

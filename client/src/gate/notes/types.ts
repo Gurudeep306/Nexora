@@ -169,6 +169,8 @@ export interface LessonSummary {
   pyq_topics: string[]
   pyqCount: number
   practiceCount: number
+  /** Set when the lesson belongs to another subject and is shown in this one's chapter (SQL inside Databases). */
+  subject?: string
 }
 
 export interface ChapterSummary {

@@ -1,0 +1,48 @@
+{
+  "kind": "database",
+  "view": "relations/tester",
+  "title": "Will run take this row?",
+  "hint": "run(train_no, day, seats_left). Train 29101 runs on 15 and 16 Jan.",
+  "wide": true,
+  "data": {
+    "tries": [
+      {
+        "name": "A new run",
+        "line": "run: 29101, 20 Jan, 2"
+      },
+      {
+        "name": "30 February",
+        "line": "run: 29101, 30 Feb, 2"
+      },
+      {
+        "name": "Seats unknown",
+        "line": "run: 29101, 20 Jan, NULL"
+      },
+      {
+        "name": "Minus one seat",
+        "line": "run: 29101, 20 Jan, -1"
+      },
+      {
+        "name": "One seat fewer",
+        "line": "run 29101, 16 Jan: seats_left = 0"
+      }
+    ],
+    "goals": [
+      {
+        "ask": "Take one seat more from the full run of 29101 on 15 Jan.",
+        "gets": "run_seats_left_check",
+        "table": "run",
+        "kind": "update",
+        "why": "0 seats are left. The CHECK is asked on every change, so the number can never fall below 0.",
+        "solution": "run 29101, 15 Jan: seats_left = -1"
+      },
+      {
+        "ask": "fare(train_no, class, amount): offer class 1A on train 29417.",
+        "gets": "fare_class_check",
+        "table": "fare",
+        "why": "1A is a good text, so the domain has nothing against it. The CHECK lists the four classes that are sold.",
+        "solution": "fare: 29417, 1A, 3900"
+      }
+    ]
+  }
+}
