@@ -1,7 +1,7 @@
-/* Schedules with values: accounts, what each transaction knows, crashes, rows that move into a condition, the life of a transaction. */
+/* Schedules with values: what each transaction knows, rows that come into a condition, the life of a transaction. Sessions with SQL are in sessions.ts. */
 import { view, type Views } from '../../compiler/view.ts'
-import { table as rowsOf } from '../college.ts'
-import { db, type AnyPanel, type Relation, type Tone } from '../picture.ts'
+import { db, type AnyPanel, type Tone } from '../picture.ts'
+import { rail } from '../railway.ts'
 import { isSerial, transactions } from '../rules/schedule.ts'
 import { run, script, serialEnds, type After, type Move, type Store } from '../rules/run.ts'
 import { columns, numbers, order, table } from './words.ts'
@@ -36,46 +36,6 @@ export function tell(moves: Move[], i: number, now: After, was: Store): [string,
   const how = /^[\d.]+$/.test(m.expr ?? '') ? `${m.t} sets ${m.item} to ${now.value} without asking what stands there.` : m.expr ? `${m.t} works out ${m.expr.replaceAll('-', '−').replaceAll('*', '×')} from its own copy: ${now.value}.` : `${m.t} writes its own copy.`
   if (now.trouble) return [`${m.t} writes ${m.item} = ${now.value}: a lost update`, `${how} It never saw the ${was[m.item!]} that ${by!.t} wrote, and writes over it.`]
   return [`${m.t} writes ${m.item} = ${now.value}`, `${how} In the database it replaces ${was[m.item!]}.`]
-}
-
-const LETTERS = [['A', 'Atomicity'], ['C', 'Consistency'], ['I', 'Isolation'], ['D', 'Durability']] as const
-type Letter = (typeof LETTERS)[number][0]
-interface Scene { title: string; why: string; memory: Store | null; disk: Store; mark?: Partial<Record<string, Tone>>; dark?: boolean; result?: string }
-
-/** The four stories: a transfer without the property, and what the system does to keep it. */
-function acid(letter: Letter, start: Store, amount: number): Scene[] {
-  const [a, b] = Object.keys(start)
-  const half = { ...start, [a]: start[a] - amount }
-  const full = { ...half, [b]: start[b] + amount }
-  const sum = total(start)
-  const go: Scene = { title: 'A transfer begins', why: `T1 moves ${amount} from ${a} to ${b}. The database works in memory, and the disk keeps what must last. The sum is ${sum}.`, memory: start, disk: start }
-  if (letter === 'A') return [
-    go,
-    { title: `T1 has taken ${amount} from ${a}`, why: `The new ${a} is on the disk already. The other half of the transfer is still missing.`, memory: half, disk: half, mark: { [a]: 'now' } },
-    { title: 'The power fails', why: `Memory is empty. On the disk ${a} is smaller and ${b} is not larger: half a transfer. Atomicity is broken.`, memory: null, disk: half, mark: { [a]: 'bad', [b]: 'bad' }, dark: true, result: `${amount} rupees are gone` },
-    { title: 'Recovery takes the half back', why: `The log on the disk says which value ${a} had before. The recovery manager writes it back. All or nothing: here it is nothing.`, memory: start, disk: start, mark: { [a]: 'done' }, result: `sum ${sum} again` },
-  ]
-  if (letter === 'C') {
-    const wrong = { ...full, [b]: start[b] + amount - 10 }
-    return [
-      go,
-      { title: 'The program has a mistake', why: `It takes ${amount} from ${a} and adds only ${amount - 10} to ${b}. It runs alone, to its end, and nothing crashes.`, memory: wrong, disk: start, mark: { [b]: 'now' } },
-      { title: 'The database keeps the mistake', why: 'All of it happened, nobody disturbed it, and it is saved. Still the rule “the sum stays the same” is broken. Consistency is dark.', memory: wrong, disk: wrong, mark: { [b]: 'bad' }, dark: true, result: `sum ${total(wrong)}, not ${sum}` },
-      { title: 'Who guards it?', why: 'The programmer first: a transaction must be right when it runs alone. The database helps with the rules it was told, such as keys, foreign keys and checks.', memory: full, disk: full, mark: { [b]: 'done' }, result: `sum ${sum}` },
-    ]
-  }
-  if (letter === 'I') return [
-    go,
-    { title: `T1 has taken ${amount} from ${a}`, why: 'T1 is in the middle of its work. That is normal, as long as nobody looks.', memory: half, disk: start, mark: { [a]: 'now' } },
-    { title: 'T2 adds up the accounts now', why: `T2 reads both accounts between the two halves and reports ${total(half)}. No moment before or after the transfer has this sum. Isolation is broken.`, memory: half, disk: start, mark: { [a]: 'bad', [b]: 'bad' }, dark: true, result: `T2 reports ${total(half)}, not ${sum}` },
-    { title: 'Concurrency control makes T2 wait', why: `With a lock on ${a}, T2 reads only after T1 has finished. It sees all of the transfer or nothing of it.`, memory: full, disk: full, mark: { [a]: 'done', [b]: 'done' }, result: `T2 reports ${sum}` },
-  ]
-  return [
-    go,
-    { title: 'T1 commits', why: 'Both halves are done in memory, and the customer reads “successful”. The disk still has the old values.', memory: full, disk: start, mark: { [a]: 'now', [b]: 'now' } },
-    { title: 'The power fails', why: 'Memory is empty, and the disk knows nothing of a transfer that was promised. Durability is broken.', memory: null, disk: start, mark: { [a]: 'bad', [b]: 'bad' }, dark: true, result: 'a promise is broken' },
-    { title: 'Recovery does it again', why: 'Before the word “successful”, the log records of T1 were forced to the disk. The recovery manager repeats the changes from them.', memory: full, disk: full, mark: { [a]: 'done', [b]: 'done' }, result: 'the transfer is there' },
-  ]
 }
 
 const WAYS = {
@@ -170,44 +130,26 @@ export const money: Views = {
       return n.done()
     },
   }),
-  /** One transfer, four failures: the letter that goes dark, and who repairs it. */
-  acid: view<{ start: Store; amount: number; first?: Letter }>({
-    controls: (d) => [{ kind: 'choice', key: 'letter', label: 'Break', options: LETTERS.map(([l, w]): [string, string] => [l, w]), value: d.first ?? 'A' }],
-    make: (d, input) => {
-      const letter = (input.letter ?? d.first ?? 'A') as Letter
-      const items = Object.keys(d.start)
-      const n = db(`Without ${LETTERS.find(([l]) => l === letter)![1].toLowerCase()}`)
-      for (const s of acid(letter, d.start, d.amount)) {
-        n.step(s.title, s.why, [
-          { id: 'l', kind: 'bits', rows: [{ id: 'acid', cells: LETTERS.map(([l]) => ({ id: l, v: l, tone: l !== letter ? undefined : s.dark ? 'bad' : 'seen' })) }] },
-          { id: 'v', kind: 'table', cols: ['', 'In memory', 'On the disk'], rows: [
-            ...items.map((x) => ({ id: x, cells: [x, s.memory ? numbers(s.memory[x]) : 'lost', numbers(s.disk[x])], tone: s.mark?.[x] })),
-            { id: 'sum', cells: ['Sum', s.memory ? numbers(total(s.memory)) : '', numbers(total(s.disk))] },
-          ] },
-        ], { result: s.result })
-      }
-      return n.done()
-    },
-  }),
-  /** A row moves into a condition between two looks: the phantom. */
-  phantom: view<{ dept: string; roll: string }>({
+  /** A row comes into a condition between two looks: the phantom. */
+  phantom: view<{ train: number; day: string; pnr: number; pid: number }>({
     make: (d) => {
       const n = db('The same question twice')
-      const cols = ['roll', 'name', 'dept_id']
-      const base = rowsOf('student', { cols })
-      const at = (moved: boolean, look: boolean, ghost = false): AnyPanel[] => {
-        const rows = base.rows.map((r) => {
-          const cells = r.id === d.roll && moved ? [...r.cells.slice(0, 2), d.dept] : r.cells
-          const inside = cells[2] === d.dept
-          return { ...r, cells, tone: ghost && r.id === d.roll ? 'bad' as const : look && inside ? 'done' as const : undefined }
-        })
-        return [{ id: 'r', kind: 'relations', tables: [{ ...base, rows } as Relation] }, table('c', ['T1 asks', 'Answer'], [{ id: 'one', cells: ['First time', String(count(false))] }, { id: 'two', cells: ['Second time', ghost ? String(count(true)) : ''], tone: ghost ? 'bad' : undefined }])]
-      }
-      const count = (moved: boolean) => base.rows.filter((r) => (r.id === d.roll && moved ? d.dept : r.cells[2]) === d.dept).length
-      const who = String(base.rows.find((r) => r.id === d.roll)!.cells[1])
-      n.step(`T1 counts the ${d.dept} students`, `T1 looks for rows with dept_id = ${d.dept} and finds ${count(false)}. It could lock exactly these rows, and nobody could change them.`, at(false, true), { result: `${count(false)} students` })
-      n.step(`T2 puts ${who} into ${d.dept}`, `T2 changes a row that T1 never counted, so no lock of T1 is in the way. A new row inserted for ${d.dept} would do the same. T2 commits.`, at(true, false))
-      n.step('T1 counts again: a phantom', `Every row that T1 had counted is unchanged. Still there is one more now. A row that was not there before cannot be locked as a row.`, at(true, true, true), { result: `${count(true)} students` })
+      const base = rail('booking', { cols: ['pnr', 'pid', 'status'], rows: (r) => r.train_no === d.train && r.day === d.day })
+      const who = String(rail('passenger', { cols: ['name'], rows: [String(d.pid)] }).rows[0].cells[0]).split(' ')[0]
+      const count = base.rows.length
+      const ask = `SELECT count(*) FROM booking WHERE train_no = ${d.train} AND\u00a0…;`
+      const insert = `INSERT INTO booking VALUES (${d.pnr}, …);`
+      const at = (k: 1 | 2 | 3): AnyPanel[] => [
+        { id: 'r', kind: 'relations', tables: [{ ...base, rows: [...base.rows.map((r) => ({ ...r, tone: k === 2 ? undefined : 'done' as const })), ...(k > 1 ? [{ id: 'new', cells: [d.pnr, d.pid, 'WL'], tone: k === 2 ? 'now' as const : 'bad' as const }] : [])] }] },
+        { id: 's', kind: 'sessions', beside: true, who: [{ id: 'T1', name: 'T1: a report', tone: k === 2 ? undefined : 'now' }, { id: 'T2', name: `T2: ${who}`, tone: k === 2 ? 'now' : undefined }], lines: [
+          { id: 'one', who: 'T1', does: ask, says: `${count}`, tone: k === 1 ? 'now' : undefined },
+          ...(k > 1 ? [{ id: 'add', who: 'T2', does: `${insert} COMMIT;`, tone: k === 2 ? 'now' as const : 'seen' as const }] : []),
+          ...(k > 2 ? [{ id: 'two', who: 'T1', does: ask, says: `${count + 1}`, tone: 'bad' as const }] : []),
+        ] },
+      ]
+      n.step('T1 counts the bookings', `T1 finds ${count} rows. It could lock exactly these rows, and nobody could change them.`, at(1), { result: `${count} bookings` })
+      n.step(`T2 adds a booking for ${who}`, 'The row is new, so no lock of T1 is in the way. T2 commits.', at(2))
+      n.step('T1 counts again: a phantom', 'Every row that T1 had counted is unchanged. Still there is one more now. A row that was not there before cannot be locked as a row.', at(3), { result: `${count + 1} bookings` })
       return n.done()
     },
   }),
@@ -216,27 +158,27 @@ export const money: Views = {
     controls: () => [{ kind: 'choice', key: 'order', label: 'Order', options: [['12', 'T1, then T2'], ['21', 'T2, then T1']] }],
     make: (d, input) => {
       const first = (input.order ?? '12') === '12'
-      const base = rowsOf('teacher', { cols: ['name', 'salary'] })
-      const salary = new Map(base.rows.map((r) => [r.id, Number(r.cells[1])]))
+      const base = rail('fare')
+      const fare = new Map(base.rows.map((r) => [r.id, Number(r.cells[2])]))
       const times = new Map(base.rows.map((r) => [r.id, 0]))
       const n = db(first ? 'The low ones first' : 'The high ones first')
       const at = (hit: Set<string>, end = false): AnyPanel[] => [{ id: 'r', kind: 'relations', tables: [{
-        id: 't', name: 'teacher', cols: ['name', 'salary', 'raises'],
-        rows: base.rows.map((r) => ({ id: r.id, cells: [r.cells[0], salary.get(r.id)!, times.get(r.id)!], tone: times.get(r.id)! > 1 ? 'bad' : hit.has(r.id) ? 'now' : end ? 'done' : undefined })),
+        id: 't', name: 'fare', cols: ['train_no', 'class', 'amount', 'raised'],
+        rows: base.rows.map((r) => ({ id: r.id, cells: [r.cells[0], r.cells[1], fare.get(r.id)!, times.get(r.id)!], tone: times.get(r.id)! > 1 ? 'bad' : hit.has(r.id) ? 'now' : end ? 'done' : undefined })),
       }] }]
       const pc = (f: number) => `${Math.round((f - 1) * 100)}%`
-      n.step('Two rules, two transactions', `T1 raises every salary up to ${d.limit} by ${pc(d.low)}. T2 raises every salary above ${d.limit} by ${pc(d.high)}. Each teacher should get one raise.`, at(new Set()))
+      n.step('Two rules, two transactions', `T1 raises every fare up to ${d.limit} rupees by ${pc(d.low)}. T2 raises every fare above ${d.limit} by ${pc(d.high)}. Each fare should go up once.`, at(new Set()))
       for (const low of first ? [true, false] : [false, true]) {
-        const hit = new Set([...salary].filter(([, v]) => (low ? v <= d.limit : v > d.limit)).map(([id]) => id))
+        const hit = new Set([...fare].filter(([, v]) => (low ? v <= d.limit : v > d.limit)).map(([id]) => id))
         for (const id of hit) {
-          salary.set(id, Math.round(salary.get(id)! * (low ? d.low : d.high)))
+          fare.set(id, Math.round(fare.get(id)! * (low ? d.low : d.high)))
           times.set(id, times.get(id)! + 1)
         }
         const twice = [...times.values()].filter((v) => v > 1).length
-        n.step(low ? 'T1 raises the low salaries' : 'T2 raises the high salaries', twice ? `${twice} teachers were lifted over ${d.limit} by T1 a moment ago. T2 cannot know that, and raises them a second time.` : low && first ? `These rows are at most ${d.limit}. Look where some of them stand afterwards: above ${d.limit}.` : low ? `The rows that T1 lifts over ${d.limit} are safe: T2 has already run.` : `Rows above ${d.limit} go up and stay above. T1 will not touch them.`, at(hit))
+        n.step(low ? 'T1 raises the low fares' : 'T2 raises the high fares', twice ? `${twice} fares were lifted over ${d.limit} by T1 a moment ago. T2 cannot know that, and raises them a second time.` : low && first ? `These rows are at most ${d.limit}. Look where some of them stand afterwards: above ${d.limit}.` : low ? `The rows that T1 lifts over ${d.limit} are safe: T2 has already run.` : `Rows above ${d.limit} go up and stay above. T1 will not touch them.`, at(hit))
       }
       const twice = [...times.values()].filter((v) => v > 1).length
-      n.step(twice ? 'Some were raised twice' : 'Everybody once', twice ? 'Both transactions ran alone and without a mistake. The order itself was wrong for this task.' : 'Go from the top down: a row that moves up only enters a range that is finished.', at(new Set(), true), { result: twice ? `${twice} raised twice` : 'one raise each' })
+      n.step(twice ? 'Some were raised twice' : 'Each fare once', twice ? 'Both transactions ran alone and without a mistake. The order itself was wrong for this task.' : 'Go from the top down: a row that moves up only enters a range that is finished.', at(new Set(), true), { result: twice ? `${twice} raised twice` : 'once each' })
       return n.done()
     },
   }),

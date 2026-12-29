@@ -201,6 +201,8 @@ export interface SessionLine {
   from?: string
   /** `says` is a wait, not an answer. */
   wait?: boolean
+  /** The moment, where two windows do something at the same one: lines with the same number stand side by side. */
+  at?: number
   tone?: Tone
 }
 /** Two or three windows, each a program or a database session. The lines of all share one time, from top to bottom. */

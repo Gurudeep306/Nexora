@@ -28,8 +28,8 @@ from _lib_schedule import (
     write,
 )
 from _tricks import finish, proves
-from college import ROWS
 from dbmslib import BANK, key, options, pick
+from railway import rows
 
 rnd = random.Random(12)
 
@@ -77,15 +77,16 @@ def values_of_the_runs():
     """The runs behind the folded examples, step by step."""
     d = FIGS["ex-order"]
     trace = run(d["runs"][0]["script"], d["start"], trace=True)
-    assert trace[-1] == d["start"] == {"Stock": 8, "Orders": 40} and trace[-2] == {"Stock": 7, "Orders": 41}
-    end, serial = ends(FIGS["ex-report"])
-    assert end["S"] == 5000 and {s["S"] for s in serial.values()} == {6000}
+    assert trace[-1] == d["start"] == {"S": 2, "N": 0} and trace[-2] == {"S": 1, "N": 1}
+    d = FIGS["ex-report"]
+    trace = run(d["runs"][0]["script"], d["start"], trace=True)
+    assert trace[1] == trace[2] == {"S": 0, "T": 1} and trace[-1] == {"S": 1, "T": 1}, "T2 sees 0 free seats and one ticket of two"
     d = FIGS["ex-seat"]
     script = d["runs"][0]["script"]
-    assert run(script, d["start"]) == {"Seats": 0} and all(s["Seats"] == -1 for s in serial_ends(script, d["start"]).values())
+    assert run(script, d["start"]) == {"S": 0} and all(s["S"] == -1 for s in serial_ends(script, d["start"]).values())
     d = FIGS["ex-lonely"]
     end = run(d["runs"][0]["script"], d["start"])
-    assert end == {"A": 4000, "B": 1100} and sum(end.values()) == 5100
+    assert end == {"S": 2, "T": 1} and end["S"] - end["T"] + 2 == 3
 
 
 @proves("trick-add-up", "trick-alone", "cse-2025-2-cs-17")
@@ -145,7 +146,7 @@ def patterns(s):
     return out
 
 
-@proves("trick-middle", "ex-mark", "ex-price", "ex-skew")
+@proves("trick-middle", "ex-mark", "ex-one", "ex-skew")
 def the_step_in_the_middle():
     """The pattern on one item gives the name; the sum of an old A and a new B shows no pattern and is still wrong."""
     names = {"w1(X) r2(X) a1 c2": "dirty read", "r1(X) w2(X) c2 r1(X)": "unrepeatable read", "r1(X) r2(X) w2(X) w1(X)": "lost update"}
@@ -153,18 +154,26 @@ def the_step_in_the_middle():
         assert patterns(parse(text)) == {name}
     d = FIGS["spot"]
     assert patterns(parse(d["script"])) == {"lost update"}
-    for fig, name in (("ex-mark", {"dirty read"}), ("ex-price", {"unrepeatable read"}), ("ex-skew", set())):
-        assert patterns(parse(FIGS[fig]["runs"][0]["script"])) == name, fig
-    assert run(FIGS["ex-mark"]["runs"][0]["script"], {"Mark": 64}) == {"Mark": 64}
-    end, serial = ends(FIGS["ex-skew"])
-    assert end["S"] == 7000 and {s["S"] for s in serial.values()} == {6000}
+    d = FIGS["which"]
+    for r, name in zip(d["runs"], ("lost update", "dirty read", "unrepeatable read")):
+        assert patterns(parse(r["script"])) == {name}
+    assert patterns(parse("r1(S) w1(S) r2(S) a1 c2")) == {"dirty read"}  # a seat that was never free
+    d = FIGS["ex-one"]
+    end, serial = ends(d)
+    assert end == {"S": 0} and end in serial.values()
+    d = FIGS["ex-skew"]
+    s = parse(d["runs"][0]["script"])
+    assert patterns(s) == set() and not orders(s)
+    trace = run(d["runs"][0]["script"], d["start"], trace=True)
+    free, ticket = trace[0]["S"], trace[5]["T"]
+    assert free + (1 - ticket) + 1 == 1 and {t["S"] + (1 - t["T"]) + 1 for t in (d["start"], trace[-1])} == {2}
 
 
 @proves("trick-value-or-rows")
 def rows_or_values():
-    """The CS students of the college before and after Zoya joins; the rows that were there have not changed."""
-    before = [s for s in ROWS["student"] if s[2] == "CS"]
-    after = [s for s in (s if s[1] != "Zoya" else (*s[:2], "CS", *s[3:]) for s in ROWS["student"]) if s[2] == "CS"]
+    """The bookings of train 29205 before and after Zoya joins the waiting list; the rows that were there have not changed."""
+    before = [tuple(b.values()) for b in rows("booking") if b["train_no"] == 29205]
+    after = [*before, (4114, 8, 29205, "2027-01-16", None, "WL")]
     assert len(before) == 3 and len(after) == 4 and set(before) < set(after)
 
 

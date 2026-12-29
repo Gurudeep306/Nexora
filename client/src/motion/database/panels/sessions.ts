@@ -29,8 +29,10 @@ export const layout: Layout<SessionsPanel> = (steps, width) => {
   const parts = (l: SessionLine) => ({ does: wrap(l.does, room), says: l.says ? wrap(l.says, room) : [] })
   const high = (l: SessionLine) => { const p = parts(l); return (p.does.length + p.says.length) * LINE + 11 }
   // An entry keeps its height while its answer is still missing, so nothing below it moves.
-  const most = new Map(union(steps.map((s) => s.lines), (l) => l.id).map((id) => [id, Math.max(...steps.flatMap((s) => s.lines.filter((l) => l.id === id).map(high)))]))
-  const h = HEAD + 6 + Math.max(...steps.map((s) => s.lines.reduce((a, l) => a + most.get(l.id)!, 0)))
+  const moment = (l: SessionLine) => l.at ?? l.id
+  const most = new Map<number | string, number>()
+  for (const l of steps.flatMap((s) => s.lines)) most.set(moment(l), Math.max(most.get(moment(l)) ?? 0, high(l)))
+  const h = HEAD + 6 + Math.max(...steps.map((s) => [...new Set(s.lines.map(moment))].reduce<number>((a, m) => a + most.get(m)!, 0)))
   const word = Math.max(...steps.flatMap((s) => s.lines.flatMap((l) => [l.does, l.says ?? ''].flatMap((t) => t.split(' ')).map((t) => mono(t, SIZE)))), 40)
   return {
     need: (word + PAD * 2 + SIGN) * who.length + GAP * (who.length - 1), h: h + 2,
@@ -44,16 +46,16 @@ export const layout: Layout<SessionsPanel> = (steps, width) => {
         if (p.note && sans(p.note, 11) + mono(p.name, 12) + PAD * 3 <= w) texts.push({ k: 'text', id: `${p.id}.note`, cls: 'db-said', x: x(p.id) + w - PAD, y: HEAD / 2, t: p.note, anchor: 'end' })
       }
       let y = HEAD + 5
-      for (const l of s.lines) {
+      s.lines.forEach((l, li) => {
         const p = parts(l)
         const x0 = x(l.who)
-        const all = most.get(l.id)!
+        const all = most.get(moment(l))!
         if (l.tone) out.push({ k: 'rect', id: `${l.id}.lit`, cls: 'db-now', x: x0 + 1, y, w: w - 2, h: all - 3, r: 0, tone: l.tone })
         texts.push({ k: 'text', id: `${l.id}.sign`, cls: 'db-sign', x: x0 + PAD, y: y + 4 + LINE / 2, t: '>' })
         p.does.forEach((t, i) => texts.push({ k: 'text', id: `${l.id}.do.${i}`, cls: 'db-do', x: x0 + PAD + SIGN, y: y + 4 + (i + 0.5) * LINE, t }))
         p.says.forEach((t, i) => texts.push({ k: 'text', id: `${l.id}.say.${i}`, cls: l.wait ? 'db-said db-wait' : 'db-said', x: x0 + PAD + SIGN, y: y + 4 + (p.does.length + i + 0.5) * LINE, t, tone: l.tone === 'bad' ? 'bad' : undefined, from: i ? undefined : l.from }))
-        y += all
-      }
+        if (!s.lines[li + 1] || moment(s.lines[li + 1]) !== moment(l)) y += all
+      })
       return [...out, ...texts]
     }),
   }

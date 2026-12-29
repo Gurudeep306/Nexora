@@ -2,22 +2,22 @@
   "kind": "database",
   "view": "schedules/run",
   "title": "Right by luck",
-  "hint": "The same schedule twice. Only the first value of X is different.",
+  "hint": "The same schedule twice. Only the first value of S is different.",
   "data": {
     "start": {
-      "X": 0
+      "S": 0
     },
-    "about": "T1 doubles X. T2 adds 100. Each reads before the other one writes.",
+    "about": "S is seats_left. T1 doubles it, T2 adds 2. Each reads before the other one writes.",
     "runs": [
       {
-        "name": "X starts at 0",
-        "script": "r1(X); r2(X); w1(X) = X * 2; w2(X) = X + 100"
+        "name": "Full train 29101",
+        "script": "r1(S); r2(S); w1(S) = S * 2; w2(S) = S + 2"
       },
       {
-        "name": "X starts at 50",
-        "script": "r1(X); r2(X); w1(X) = X * 2; w2(X) = X + 100",
+        "name": "Train 29417, 2 free",
+        "script": "r1(S); r2(S); w1(S) = S * 2; w2(S) = S + 2",
         "start": {
-          "X": 50
+          "S": 2
         }
       }
     ]

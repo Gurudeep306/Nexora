@@ -14,11 +14,11 @@ sources:
   - "Nexora's own text, examples and figures. Every schedule, order and count is worked out by _checks/dbms/ch12_lessons.py, ch12_tricks.py and ch12_practice.py from the definitions, not from the rule that the lesson teaches."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch12_tricks.py."
   - "The definitions checked against Silberschatz, Korth and Sudarshan, Database System Concepts, and Elmasri and Navathe, Fundamentals of Database Systems (schedules, serial and conflict serializable schedules)."
-updated: "2026-12-26"
+updated: "2026-12-29"
 ---
 
-You shuffle two small packs of cards into each other. The red cards keep their order, and so do the black ones. How many different results can come out? With two packs of ten cards there are
-already $184756$. Two transactions with ten steps each can be mixed in exactly as many ways, and only some of these are right.
+Two booking programs of ten steps each run at the same time. In how many ways can their steps be mixed? It is like shuffling two packs of cards: the red cards keep their order, and so do the black ones.
+The answer is $184756$. Only some of these mixes are right, and nobody can try them all.
 
 :::why{#why}
 - **The problem:** Two programs are given. How many schedules do they have, and how many of these are conflict serializable?
@@ -233,9 +233,6 @@ One conflict gives one arrow, never a circle.
 
 :::answer
 **All 6**: 3 with $T_1$ first and 3 with $T_2$ first.
-:::
-
-:::machine{#fig-x-late-item spec="dbms-12-ex-late-item" depth="quick"}
 :::
 ::::
 

@@ -14,11 +14,11 @@ sources:
   - "Nexora's own text, examples and figures. Every schedule, order and count is worked out by _checks/dbms/ch12_lessons.py, ch12_tricks.py and ch12_practice.py from the definitions, not from the rule that the lesson teaches."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch12_tricks.py."
   - "The definitions checked against Silberschatz, Korth and Sudarshan, Database System Concepts, and Elmasri and Navathe, Fundamentals of Database Systems (conflict operations, conflict equivalence, serializability)."
-updated: "2026-12-26"
+updated: "2026-12-29"
 ---
 
-Three friends plan a wedding. Asha must sing before Ravi, Ravi must sing before Nisha, and Nisha must sing before Asha. You can try all evening: no programme fits. Nobody made a big mistake.
-Each wish alone is fine, but together they run in a circle. A mixed schedule breaks in exactly the same way.
+Three programs work for train 29101 tonight. Selling comes before the seat chart, which prints what was sold. The chart comes before the refunds, which read it. And the
+refunds come before the selling, because they free the seats. Each wish alone is fine. Together they run in a circle. No order fits. A mixed schedule breaks the same way.
 
 :::why{#why}
 - **The problem:** You have a mixed schedule and want to know whether **some** serial order is conflict equivalent to it.
@@ -36,12 +36,13 @@ Each wish alone is fine, but together they run in a circle. A mixed schedule bre
 
 ## Undo the mix by hand
 
-$T_1$ moves money, $T_2$ adds interest. Swap neighbours that do not conflict until $T_1$ stands completely first.
+The two changes of fare again: $T_1$ takes 100 rupees off, $T_2$ adds 10%. In the last lesson, swaps of neighbours without a conflict brought all of $T_1$ to the front:
 
-:::machine{#fig-undo spec="dbms-12-undo" depth="quick"}
-:::
+$$r_1(A)\; w_1(A)\; r_2(A)\; w_2(A)\; r_1(B)\; w_1(B)\; r_2(B)\; w_2(B)$$
+$$\downarrow \text{ 4 swaps}$$
+$$r_1(A)\; w_1(A)\; r_1(B)\; w_1(B)\; r_2(A)\; w_2(A)\; r_2(B)\; w_2(B)$$
 
-- Four swaps, and the mix has become $T_1$ then $T_2$. So it was right for every balance.
+- $r_1(B)$ passes two steps of $T_2$ on $A$, and so does $w_1(B)$. The mix is as good as $T_1$ then $T_2$, for every fare.
 - But why did we aim at $T_1$ first? Because $r_1(A)$ stands before $w_2(A)$, and no swap can ever change that.
 
 ## Every conflict is a sentence
@@ -55,7 +56,7 @@ Read each conflict as a sentence: “$T_1$ must come before $T_2$”. Then there
 2. In the second mix one sentence says $T_1$ before $T_2$, another one $T_2$ before $T_1$. **No order can obey both.**
 3. The number of conflicts does not matter. Five equal sentences are one arrow.
 
-With three transactions, two sentences may never contradict each other directly. The trouble can still run round through all three, as in the wedding.
+With three transactions, two sentences may never contradict each other directly. The trouble can still run round through all three, as with the three programs of tonight.
 
 :::intuition{#picture title="Keep this picture" depth="quick"}
 Each arrow is a wish “me before you”. Put the people in a line. If all wishes point to the right, the line is your serial order. If the wishes run in a circle, no line in the world will do.
@@ -139,9 +140,6 @@ $T_2 \to T_1$ and $T_1 \to T_2$
 
 :::answer
 **No.** It is the lost update of the lesson before the last.
-:::
-
-:::machine{#fig-x-one-item spec="dbms-12-ex-one-item" depth="quick"}
 :::
 ::::
 
@@ -277,9 +275,6 @@ $T_3 \to T_1 \to T_2$
 
 :::answer
 **Only $T_3, T_1, T_2$.**
-:::
-
-:::machine{#fig-x-chain spec="dbms-12-ex-chain" depth="quick"}
 :::
 ::::
 
@@ -431,7 +426,7 @@ Only the serial runs: **2**.
 
 ## Move a step, move an arrow
 
-The two bookings again, now with their graph. Solve the three tasks. The last one is the surprise.
+The discount and the meal again, now with their graph. Solve the three tasks. The last one is the surprise.
 
 :::machine{#fig-move spec="dbms-12-move-graph" depth="quick"}
 :::

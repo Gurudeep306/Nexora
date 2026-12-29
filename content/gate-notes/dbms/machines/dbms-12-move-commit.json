@@ -7,12 +7,12 @@
   "data": {
     "classes": true,
     "start": {
-      "S": 10
+      "S": 2
     },
-    "about": "A train has 10 free seats. T1 books 2 of them, T2 books 3. S counts the free seats.",
+    "about": "Train 29417 has 2 free seats on 21 January. S is seats_left. T1 books one seat, and so does T2.",
     "programs": [
-      "r1(S); w1(S) = S - 2; c1",
-      "r2(S); w2(S) = S - 3; c2"
+      "r1(S); w1(S) = S - 1; c1",
+      "r2(S); w2(S) = S - 1; c2"
     ],
     "tries": [
       {
