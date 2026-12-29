@@ -1,0 +1,9 @@
+{
+  "kind": "chip",
+  "title": "A door lock, open down to its transistors.",
+  "hint": "Type the code, or tap a block to go inside.",
+  "circuits": [
+    { "name": "First design", "board": "lock", "start": "1101100001" },
+    { "name": "OPEN from a flip-flop", "board": "lock-held", "start": "1101100001" }
+  ]
+}

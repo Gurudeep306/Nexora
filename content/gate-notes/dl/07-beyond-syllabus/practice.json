@@ -3219,5 +3219,236 @@
    "families"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-04-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The code of the lock is 3 1 2 and both counters are 0. The keys 3, 3, 1, 3, 1 are pressed, one after the other. What is $W$, the number of wrong tries, now?",
+  "answer": 2,
+  "solution": [
+   "Key 3 is right: $S = 1$.",
+   "The lock waits for 1, so key 3 is wrong: $S = 0$, $W = 1$. This key is not taken as a new first digit.",
+   "The lock waits for 3, so key 1 is wrong: $S = 0$, $W = 2$.",
+   "Keys 3 and 1 are right: $S = 2$, and $W$ stays 2."
+  ],
+  "concept": "A wrong key sends S to 0 and is itself forgotten.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "This takes the second 3 as the first digit of a new try. The rule sets S to 0, not to 1."
+   },
+   {
+    "answer": 0,
+    "why": "Right digits do not set W back. Only an open door does."
+   }
+  ],
+  "blocks": [
+   "rules",
+   "ex-trace"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-04-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "The door is open and the code is 3 1 2. Which row of keys, starting with the next key, opens the door again?",
+  "options": [
+   {
+    "l": "A",
+    "t": "3, 1, 2"
+   },
+   {
+    "l": "B",
+    "t": "3, 3, 1"
+   },
+   {
+    "l": "C",
+    "t": "0, 3, 1, 2"
+   },
+   {
+    "l": "D",
+    "t": "0, 3, 2, 1"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "While OPEN = 1, the next key only shuts the door: $S = 0$ and $W = 0$, whatever key it is.",
+   "After that the three digits 3, 1, 2 are needed.",
+   "So four keys are needed: any key, then 3, 1, 2. Row C has this form."
+  ],
+  "concept": "The key after an open door shuts it and is not compared.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The 3 only shuts the door. Then 1 is wrong, and 2 is wrong too."
+   },
+   {
+    "answer": "B",
+    "why": "The 3 shuts the door, 3 and 1 are right, but the last digit is missing."
+   },
+   {
+    "answer": "D",
+    "why": "The 0 shuts the door and 3 is right, but then the lock waits for 1, and 2 comes."
+   }
+  ],
+  "blocks": [
+   "rules"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-04-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A better lock has a code of five digits. Its counter of right digits must hold every value from 0 to 5. How many flip-flops does this counter need at least?",
+  "answer": 3,
+  "solution": [
+   "The values 0, 1, 2, 3, 4, 5 are 6 states.",
+   "$2^2 = 4 < 6 \\le 8 = 2^3$, so 3 flip-flops."
+  ],
+  "concept": "n states need ⌈log₂ n⌉ flip-flops.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "One flip-flop for each digit works too, but it is not the smallest number."
+   },
+   {
+    "answer": 2,
+    "why": "Two flip-flops hold only 4 values."
+   }
+  ],
+  "blocks": [
+   "ex-bits"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-04-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "$S_1S_0$ comes from two flip-flops whose outputs rise a little earlier than they fall. OPEN $= S_1 \\cdot S_0$. At which step of the counter can OPEN show a short false 1?",
+  "options": [
+   {
+    "l": "A",
+    "t": "00 → 01"
+   },
+   {
+    "l": "B",
+    "t": "01 → 10"
+   },
+   {
+    "l": "C",
+    "t": "10 → 11"
+   },
+   {
+    "l": "D",
+    "t": "10 → 00"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "A false 1 needs both inputs of the AND to be 1 for a moment, although neither the old nor the new state is 11.",
+   "From 01 to 10, $S_1$ rises first and $S_0$ is still 1: for a moment 11.",
+   "From 00 to 01 and from 10 to 00, one of the two stays 0 all the time. At 10 to 11 the 1 is not false."
+  ],
+  "concept": "A gate output can glitch when two of its inputs change at the same edge in opposite directions.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "$S_1$ stays 0, so the AND stays 0."
+   },
+   {
+    "answer": "C",
+    "why": "The new state is 11, so this 1 is right."
+   },
+   {
+    "answer": "D",
+    "why": "$S_0$ stays 0, so the AND stays 0."
+   }
+  ],
+  "blocks": [
+   "cure",
+   "two-designs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-04-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "The display shows how many tries are left: 3, 2, 1, and E when none are left, for $W_1W_0 = 00, 01, 10, 11$. Segment c (lower right) is on in 3 and 1, and off in 2 and E. What is c?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\overline{W_0}$"
+   },
+   {
+    "l": "B",
+    "t": "$\\overline{W_1}$"
+   },
+   {
+    "l": "C",
+    "t": "$W_1 W_0$"
+   },
+   {
+    "l": "D",
+    "t": "$\\overline{W_1 W_0}$"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Read the rows: c = 1 for $W_1W_0 = 00$ (it shows 3) and for 10 (it shows 1).",
+   "c = 0 for 01 and for 11.",
+   "So $W_1$ does not matter: $c = \\overline{W_0}$."
+  ],
+  "concept": "Each segment is its own small function of the code.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "This is 1 for 00 and 01, but the 2 has no segment c."
+   },
+   {
+    "answer": "C",
+    "why": "This is off for all but 11, which shows E."
+   },
+   {
+    "answer": "D",
+    "why": "This is on for 01 too, where the 2 has no segment c."
+   }
+  ],
+  "blocks": [
+   "parts"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dl-07-04-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The lock gets a fourth digit, so its code has 256 possibilities. It still goes dead at the third wrong try, and a wrong digit is still shown at once. For how many of the 256 codes does a thief who never repeats a mistake open the door?",
+  "answer": 15,
+  "solution": [
+   "Let $a, b, c, d$ be the mistakes at the four digits, each 0 to 3. The door opens when $a + b + c + d \\le 2$.",
+   "Sum 0: 1 way. Sum 1: 4 ways.",
+   "Sum 2: 4 ways with one 2, and $\\binom{4}{2} = 6$ ways with two 1s, so 10.",
+   "$1 + 4 + 10 = 15$."
+  ],
+  "concept": "With feedback after each digit, count the ways to share the allowed mistakes among the digits.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "This is right for a lock that speaks only after the last digit."
+   },
+   {
+    "answer": 10,
+    "why": "This is the answer for three digits."
+   }
+  ],
+  "blocks": [
+   "ex-thief"
+  ],
+  "source": "nexora"
  }
 ]

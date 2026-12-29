@@ -139,6 +139,13 @@ The same questions are answered by a second engine, `content/gate-notes/_checks/
 
 The second engine is `content/gate-notes/_checks/dl/_bench.py`.
 
+## The door lock
+
+`board: "lock"` and `"lock-held"` (`lock.ts`) are the closing scene: five blocks, two of them with flip-flops. In the first, OPEN comes from a gate and has a real false
+pulse when the count goes from 01 to 10; in the second it has its own flip-flop. A board with a `pad` gets keys and a door (`Keypad.tsx`) instead of its row of switches:
+`keys` (which inputs a key sets), `clear` (the input that dips to 0), `code` (words the reader changes by tapping) and `demo` (what is typed until somebody touches it).
+A key sets its bits, waits until the circuit is still, and only then gives one clock pulse. Second engine: `_checks/dl/_lock.py`, the lock described without a gate.
+
 ## How it works
 
 | File | Holds |
