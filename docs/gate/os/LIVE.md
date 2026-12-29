@@ -71,7 +71,9 @@ lock, files, the disk. The recall sheet of the whole subject stands beside it.
 
 ## Order of work
 
-Chapter 2 first, because it makes the cards, the places and the clock. Then 3, 6, 5, 4, 1, 7, and the finale last. One chapter is one pull request, live as soon as it is whole.
+Chapter 2 first, because it makes the cards, the places and the clock. Then 3, 6, 5, 4, 1, 7, and the finale last. One chapter is one pull request, live as soon as it is whole. Built: 2 and 3.
+
+**Drawn live, 2D or 3D (owner, 2026-12-29).** A figure must not feel like a ready-made video: the reader works in the drawing itself, looks closer and sees what is inside.
 
 ## How a figure is made
 
