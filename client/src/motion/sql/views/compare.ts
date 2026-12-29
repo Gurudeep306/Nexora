@@ -58,7 +58,7 @@ export const views: Views = {
       f.step(`${d.names[1]}: ${n(b.rows.length)}`, d.say[1], [q([1]), rel([t('b', 1)])], { result: n(b.rows.length) })
       const [x, y] = [alone(a.rows, b.rows), alone(b.rows, a.rows)]
       const same = !x.size && !y.size
-      f.step(same ? 'The same rows' : 'Where they differ', d.say[2], [q([0, 1]), rel([t('a', 0, x), t('b', 1, y)])], { result: same ? 'same answer here' : `${n(x.size + y.size)} not in both` })
+      f.step(same ? 'The same rows' : 'Where they differ', d.say[2], [q([0, 1]), rel([t('a', 0, x), t('b', 1, y)])], { result: same ? (JSON.stringify(a.rows) === JSON.stringify(b.rows) ? 'same answer here' : 'only the order differs') : `${n(x.size + y.size)} not in both` })
       return f.done()
     },
   }),

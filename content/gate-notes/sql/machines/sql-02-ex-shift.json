@@ -1,0 +1,60 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "A new row between two clicks",
+  "hint": "Watch booking 4104.",
+  "data": {
+    "db": "railway",
+    "script": [
+      "INSERT INTO booking VALUES (4100, 8, 29417, '2027-01-21', NULL, 'WL')"
+    ],
+    "watch": {
+      "p1": "SELECT pnr, pid FROM booking ORDER BY pnr LIMIT 4 OFFSET 0",
+      "p2": "SELECT pnr, pid FROM booking ORDER BY pnr LIMIT 4 OFFSET 4"
+    },
+    "steps": [
+      {
+        "title": "You read page 1",
+        "text": "Four bookings. You are at 4104.",
+        "show": [
+          {
+            "of": "p1",
+            "at": 0,
+            "name": "page 1"
+          }
+        ],
+        "sql": "LIMIT 4 OFFSET 0"
+      },
+      {
+        "title": "Meanwhile a row comes in",
+        "text": "Booking 4100 is written. In the sorted list it stands at the very top, and pushes all others down by one.",
+        "show": [
+          {
+            "of": "p1",
+            "at": 1,
+            "name": "page 1 now",
+            "lit": {
+              "4100": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "You press “next”",
+        "text": "OFFSET 4 jumps over four rows. 4104 is the fifth now, so you see it again.",
+        "show": [
+          {
+            "of": "p2",
+            "at": 1,
+            "name": "page 2",
+            "lit": {
+              "4104": "bad"
+            }
+          }
+        ],
+        "sql": "LIMIT 4 OFFSET 4",
+        "result": "4104 comes twice"
+      }
+    ]
+  }
+}

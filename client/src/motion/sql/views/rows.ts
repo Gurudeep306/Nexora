@@ -212,8 +212,8 @@ const truth = view<Truths>({
 /** asks.all: the whole list. asks "0", "1" …: what each statement takes; its first column (or `key`) names the rows of the list. */
 interface Keep extends Answered {
   key?: string[]
-  /** Over the list, and the first step. */
-  name: string
+  /** What stands over the list. */
+  over: string
   start: string
   soft?: string[]
   variants: { name: string; sql: string; why: string; /** Rows that are read before the last one is found; the others are not touched. */ read?: number }[]
@@ -227,7 +227,7 @@ const keep = view<Keep>({
     const i = Number(input.v ?? 0)
     const v = d.variants[i]
     const f = net('Which rows are taken', 'SQL')
-    const all = table('all', d.got!.all, d.name, d.key, d.soft)
+    const all = table('all', d.got!.all, d.over, d.key, d.soft)
     const took = new Set(table('t', d.got![String(i)], '', d.key?.filter((k) => d.got![String(i)].cols.includes(k))).rows.map((r) => r.id))
     for (const k of took) if (!all.rows.some((r) => r.id === k)) throw new Error(`the row ${k} of "${v.name}" is not in the list`)
     const q = statement('q', tidy(v.sql))
@@ -414,7 +414,7 @@ const sort = view<Sort>({
     const [one, two] = [v.name.split(', ')[0], v.name.split(', ')[1]]
     f.step('As they are stored', 'No order is promised here. Another day the rows may stand in another order.', [{ id: 'q', kind: 'sql', text }, rel(t(g.start, [], false))])
     f.step(`First key: ${one}`, v.one, [statement('q', text, [`ORDER BY ${one}`]), rel(t(g[`${i}a`], [v.by[0]], true))])
-    f.step(`Second key: ${two}`, v.two, [statement('q', text, [two]), rel(t(g[`${i}b`], [v.by[1]], true))])
+    f.step(`Second key: ${two}`, v.two, [{ id: 'q', kind: 'sql', text, lit: [{ from: text.length - two.length, to: text.length, tone: 'now' }] }, rel(t(g[`${i}b`], [v.by[1]], true))])
     f.step('The finished order', 'The first key decides. The second one speaks only where the first is equal.', [{ id: 'q', kind: 'sql', text }, rel(t(g[`${i}b`], [], false))], { result: count(g.start.rows.length) })
     return f.done()
   },

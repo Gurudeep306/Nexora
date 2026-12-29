@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Where does NULL stand?",
+  "hint": "Two trains have no return train.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "As it comes",
+      "Asked for"
+    ],
+    "asks": {
+      "a": "SELECT train_no, return_no\nFROM train\nORDER BY return_no, train_no",
+      "b": "SELECT train_no, return_no\nFROM train\nORDER BY return_no NULLS FIRST, train_no"
+    },
+    "lit": [
+      [
+        "ORDER BY return_no"
+      ],
+      [
+        "NULLS FIRST"
+      ]
+    ],
+    "say": [
+      "PostgreSQL puts NULL last, as if it were larger than every value. With DESC it comes first.",
+      "You may say it yourself.",
+      "MySQL does it the other way round: NULL first, and last with DESC."
+    ]
+  }
+}
