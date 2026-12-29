@@ -1,0 +1,42 @@
+{
+  "kind": "chip",
+  "title": "A code goes in, and a digit appears.",
+  "hint": "Set the digit with − and +, or tap a gate to go inside.",
+  "circuits": [
+    {
+      "name": "Seven segments",
+      "board": "seven",
+      "start": "0010"
+    }
+  ],
+  "tries": [
+    {
+      "name": "2",
+      "bits": "0010"
+    },
+    {
+      "name": "3",
+      "bits": "0011"
+    },
+    {
+      "name": "4",
+      "bits": "0100"
+    },
+    {
+      "name": "5",
+      "bits": "0101"
+    },
+    {
+      "name": "8",
+      "bits": "1000"
+    },
+    {
+      "name": "9",
+      "bits": "1001"
+    },
+    {
+      "name": "12",
+      "bits": "1100"
+    }
+  ]
+}

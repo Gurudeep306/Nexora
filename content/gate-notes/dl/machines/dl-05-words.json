@@ -1,0 +1,23 @@
+{
+  "kind": "chip",
+  "title": "Sentences, and the circuits that carry them out.",
+  "hint": "Tap a row of the table to see that case, or write your own formula.",
+  "own": true,
+  "circuits": [
+    {
+      "name": "Two of three judges",
+      "made": "F = AB + BC + CA",
+      "start": "110"
+    },
+    {
+      "name": "Digit is 5 or more",
+      "made": "F = A + BC + BD",
+      "start": "0101"
+    },
+    {
+      "name": "The same, factored",
+      "made": "F = A + B(C + D)",
+      "start": "0101"
+    }
+  ]
+}

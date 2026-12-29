@@ -1,0 +1,17 @@
+{
+  "kind": "chip",
+  "title": "A code goes in, and one line comes on.",
+  "hint": "Set A with − and +. Every AND gate knows only one code.",
+  "circuits": [
+    {
+      "name": "2:4 with enable",
+      "board": "dec24",
+      "start": "101"
+    },
+    {
+      "name": "3:8 from two",
+      "board": "dec38",
+      "start": "110"
+    }
+  ]
+}

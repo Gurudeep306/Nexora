@@ -1,0 +1,59 @@
+{
+  "kind": "planes",
+  "title": "The same two functions in three kinds of chip.",
+  "hint": "Tap a crossing to join it or to blow its fuse. Use + to see what a crossing is made of.",
+  "types": [
+    "rom",
+    "pla",
+    "pal"
+  ],
+  "ins": "ABC",
+  "outs": [
+    "f1",
+    "f2"
+  ],
+  "want": [
+    [
+      2,
+      6,
+      7
+    ],
+    [
+      1,
+      3,
+      6,
+      7
+    ]
+  ],
+  "pla": [
+    {
+      "term": "AB",
+      "outs": [
+        0,
+        1
+      ]
+    },
+    {
+      "term": "BC'",
+      "outs": [
+        0
+      ]
+    },
+    {
+      "term": "A'C",
+      "outs": [
+        1
+      ]
+    }
+  ],
+  "pal": [
+    [
+      "AB",
+      "BC'"
+    ],
+    [
+      "AB",
+      "A'C"
+    ]
+  ]
+}

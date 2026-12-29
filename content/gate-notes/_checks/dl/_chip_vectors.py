@@ -46,7 +46,7 @@ def bits(v, n):
 
 def board(name, w):
     """The lamps of a board (client/src/motion/chip/parts.ts) from whole-number arithmetic. w: its switches, as a string."""
-    a, b, rest = (int(w[:4], 2), int(w[4:8], 2), [int(x) for x in w[8:]]) if len(w) > 3 else (0, 0, [])
+    a, b, rest = (int(w[:4], 2), int(w[4:8], 2), [int(x) for x in w[8:]]) if len(w) > 7 else (0, 0, [])
     if name == "full-adder":
         return bits(w.count("1"), 2)
     if name in ("ripple4", "cla4"):
@@ -60,6 +60,46 @@ def board(name, w):
         return bits(a * b, 8)
     if name == "bcd":  # promised only for two decimal digits
         return bits((a + b + rest[0]) // 10, 1) + bits((a + b + rest[0]) % 10, 4) if max(a, b) < 10 else None
+    x = [int(q) for q in w]
+    one_hot = lambda i, n: "".join(str(int(k == i)) for k in range(n))
+    if name == "seven":  # which segments a digit lights; nothing is promised for 10 to 15
+        lit = "abcdef bc abged abcdg bcfg acdfg acdefg abc abcdefg abcdfg".split()
+        return "".join(str(int(q in lit[int(w, 2)])) for q in "abcdefg") if int(w, 2) < 10 else None
+    if name in ("mux4", "mux-table"):
+        return w[int(w[4:], 2)]
+    if name == "mux8":
+        return w[int(w[8:], 2)]
+    if name in ("mux-adder", "dec-adder"):
+        return bits(sum(x), 2)
+    if name == "dec24":
+        return one_hot(int(w[:2], 2) if x[2] else -1, 4)
+    if name == "dec38":
+        return one_hot(int(w, 2), 8)
+    if name in ("encoder4", "priority4"):
+        asks = [3 - k for k in range(4) if x[k]]
+        if name == "encoder4":
+            return bits(functools.reduce(lambda p, q: p | q, asks, 0), 2)
+        return bits(max(asks, default=0), 2) + str(int(bool(asks)))
+    if name == "compare4":
+        return f"{int(a > b)}{int(a == b)}{int(a < b)}"
+    if name == "parity":  # the flag only depends on how many bits were flipped
+        return str(sum(x[4:]) % 2)
+
+
+def stuck(gates, ins, outs, line, bit):
+    """The rows in which a lamp shows that this line is held at this bit. line: a net, or "gate:input" for one branch."""
+    def lamps(w, broken):
+        env = {**dict(zip(ins, w)), "0": 0, "1": 1}
+        def signal(n):
+            if broken and n == line:
+                return bit
+            if n in env:
+                return env[n]
+            op, src = made[n]
+            return GATE[op]([bit if broken and line == f"{n}:{i}" else signal(m) for i, m in enumerate(src)])
+        return [signal(o) for o in outs]
+    made = {g["id"]: (g["op"], g["in"]) for g in gates}
+    return [r for r, w in enumerate(itertools.product([0, 1], repeat=len(ins))) if lamps(w, False) != lamps(w, True)]
 
 
 out = []
@@ -68,6 +108,8 @@ for c in json.load(sys.stdin):
         out.append([value(c["text"], dict(zip(c["ins"], bits))) for bits in itertools.product([0, 1], repeat=len(c["ins"]))])
     elif c["kind"] == "board":
         out.append([board(c["name"], "".join(w)) for w in itertools.product("01", repeat=c["ins"])])
+    elif c["kind"] == "stuck":
+        out.append(stuck(c["gates"], c["ins"], c["outs"], c["line"], c["bit"]))
     else:
         out.append(film(c["gates"], c["was"], c["flips"], c["until"]))
 print(json.dumps(out))

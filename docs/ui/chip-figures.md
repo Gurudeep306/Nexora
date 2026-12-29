@@ -27,6 +27,7 @@ no truth tables and no counts: they are worked out from the formula. The notes b
 | `same: true` | Two lamps are compared in every row. Rows that differ are red |
 | `apart: true` | The two circuits share no gate, even where they could |
 | `wave` | `{ "span": 12 }`: every signal over time, under the circuit |
+| `faults: true` | Every line can be held at 0 or 1. Red is where the circuit goes wrong; the reader keeps inputs as tests, and each fault they find gets a tick. Only with formulas |
 | `delays` | Gate times other than 1, such as `{ "xor": 2 }` |
 | `plays` | The switches that move while the figure plays by itself. Without it: all rows in turn |
 
@@ -42,15 +43,29 @@ wires. Measures are whole grid units: a gate is 6 wide and 2 × (inputs + 1) hig
 - A gate names its result; a part names all of them: `g('fa0', 'fa', 'A0 B0 C0', 'S0 C1')`. An input `0` or `1` is tied to that bit.
 - `'flip'` turns a piece round, so that it looks to the left, the way a carry runs. What is inside turns with it.
 - `words` are the numbers of a board. When all bits of a word are switches, the reader gets − and + for it.
+- `face` draws a display of seven segments beside the lamps a to g.
 - `tell` says what has just been worked out. It reads the lamps, never the plan.
 - A board has at most as many gates as can be followed: 76 in the array multiplier. Give a new board a row in `board()` of the second engine.
+
+## A broken line
+
+`fault.ts` holds the stuck-at model of the course: a line is an input, the result of a gate, or one branch of a wire that goes to several gates. A name given in a formula
+(`T = CD`) names its line; other gates get a free letter, and branches a number (`B1`, `B2`). A second clock runs the same circuit without the fault, and every wire that
+differs from it gets a red seam. Red means "not as it should be" and nothing else, as in the table.
+
+## ROM, PLA and PAL
+
+`"kind": "planes"` is a figure of its own (`array.ts`, `ArrayFigure.tsx`): the reader joins or blows every crossing that this kind of chip leaves free, and sees rows, outputs and
+table at once. The file gives the functions (`want`, the rows that give 1) and the programs (`pla`, `pal`); the notes build refuses a program that does not give them. An ×
+is a joined crossing that can be set, a dot is a fixed one, as in the lesson. From near, a crossing is a diode with its fuse, the way of the early fuse-programmed chips.
+`number` is for a ROM whose word is read as a number.
 
 ## How it works
 
 | File | Holds |
 |---|---|
 | `net.ts` | Formula to gates, other forms, truth table, what is inside a gate |
-| `parts.ts`, `route.ts` | Blocks and boards; the wires between pieces that stand at fixed places |
+| `parts.ts` (chapter 4), `choose.ts` (chapter 5), `kit.ts`, `route.ts` | Blocks and boards, what they are written with; the wires between pieces that stand at fixed places |
 | `clock.ts` | The circuit in time. A block takes the time of the gates inside it, each its full unit. A gate takes one unit, wire included; the gates inside it share that unit. Glitches come out by themselves |
 | `place.ts` | Columns of gates and square wires on tracks. Two signals never share a piece of the way |
 | `cmos.ts` | The transistors of NOT, NAND and NOR up to 4 inputs. All other gates are made of these |
@@ -66,7 +81,7 @@ wires. Measures are whole grid units: a gate is 6 wide and 2 × (inputs + 1) hig
   reached with the keyboard, through the buttons that a screen reader finds.
 - XOR is drawn as four NAND gates, 16 transistors. Real chips also use smaller ones, so the text says "here".
 
-**Checks** (`tests/chip-figures.test.js`): 600 random formulas in three forms, and circuits in time, against a second engine (`content/gate-notes/_checks/dl/_chip_vectors.py`);
+**Checks** (`tests/chip-figures.test.js`): every fault of every figure and of 60 random circuits against a second engine; every program of the planes; 600 random formulas in three forms, and circuits in time, against a second engine (`content/gate-notes/_checks/dl/_chip_vectors.py`);
 every gate against its inside down to the transistors; 500 layouts for overlaps; every board against whole-number arithmetic for all its settings, and its wires piece by piece; every place in every figure; and what the lessons say about the figures. When a lesson
 makes a new claim about a figure, add it to the last test.
 

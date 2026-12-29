@@ -1,0 +1,30 @@
+{
+  "kind": "chip",
+  "title": "Four data inputs, and only one way is open.",
+  "hint": "Set S, then flip the data inputs one after another.",
+  "circuits": [
+    {
+      "name": "4:1",
+      "board": "mux4",
+      "start": "011010"
+    }
+  ],
+  "tries": [
+    {
+      "name": "S = 2",
+      "bits": "011010"
+    },
+    {
+      "name": "S = 3",
+      "bits": "011011"
+    },
+    {
+      "name": "S = 0",
+      "bits": "011000"
+    },
+    {
+      "name": "S = 1",
+      "bits": "011001"
+    }
+  ]
+}

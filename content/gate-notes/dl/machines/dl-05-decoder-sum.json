@@ -1,0 +1,12 @@
+{
+  "kind": "chip",
+  "title": "A decoder and two OR gates add three bits.",
+  "hint": "Follow the one line that is on: does it reach an OR gate?",
+  "circuits": [
+    {
+      "name": "Full adder",
+      "board": "dec-adder",
+      "start": "011"
+    }
+  ]
+}

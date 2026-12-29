@@ -1,0 +1,30 @@
+{
+  "kind": "chip",
+  "title": "Two numbers, read from the left until they differ.",
+  "hint": "Go into one place to see how it decides.",
+  "circuits": [
+    {
+      "name": "4-bit comparator",
+      "board": "compare4",
+      "start": "10010110"
+    }
+  ],
+  "tries": [
+    {
+      "name": "9 and 6",
+      "bits": "10010110"
+    },
+    {
+      "name": "6 and 7",
+      "bits": "01100111"
+    },
+    {
+      "name": "5 and 5",
+      "bits": "01010101"
+    },
+    {
+      "name": "3 and 12",
+      "bits": "00111100"
+    }
+  ]
+}

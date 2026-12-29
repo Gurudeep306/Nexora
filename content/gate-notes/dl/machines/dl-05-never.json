@@ -1,0 +1,18 @@
+{
+  "kind": "chip",
+  "title": "Faults that no input can show.",
+  "hint": "The struck numbers are the faults that stay hidden for ever.",
+  "faults": true,
+  "circuits": [
+    {
+      "name": "GATE IT 2007",
+      "made": "N = nand(A,B,C); Q = N + D; T = CD; F = nor(Q,T)",
+      "start": "1111"
+    },
+    {
+      "name": "With a spare term",
+      "made": "P = AB; Q = A'C; R = BC; F = P + Q + R",
+      "start": "111"
+    }
+  ]
+}

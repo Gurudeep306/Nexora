@@ -1,0 +1,35 @@
+{
+  "kind": "chip",
+  "title": "Several ask at once: a mixed code, or the highest one.",
+  "hint": "Switch D1 and D2 on together and compare the two.",
+  "circuits": [
+    {
+      "name": "Plain encoder",
+      "board": "encoder4",
+      "start": "0110"
+    },
+    {
+      "name": "Priority encoder",
+      "board": "priority4",
+      "start": "0110"
+    }
+  ],
+  "tries": [
+    {
+      "name": "Only D2",
+      "bits": "0100"
+    },
+    {
+      "name": "D1 and D2",
+      "bits": "0110"
+    },
+    {
+      "name": "D0 and D3",
+      "bits": "1001"
+    },
+    {
+      "name": "Nobody",
+      "bits": "0000"
+    }
+  ]
+}
