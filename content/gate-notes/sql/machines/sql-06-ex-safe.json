@@ -20,7 +20,7 @@
     ],
     "lit": [
       [
-        "NOT IN"
+        "NOT IN#2"
       ],
       [
         "b.seat_no = s.seat_no"

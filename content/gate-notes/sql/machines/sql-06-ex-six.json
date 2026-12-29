@@ -1,0 +1,27 @@
+{
+  "kind": "sql",
+  "view": "nested/sets",
+  "title": "One pair of lists, six answers",
+  "hint": "Guess the number of rows, then choose the next word.",
+  "data": {
+    "db": "railway",
+    "asks": {
+      "a": "SELECT x FROM (VALUES (1), (1), (1), (2), (2), (3)) t(x) ORDER BY 1",
+      "b": "SELECT x FROM (VALUES (1), (2), (2), (2), (4)) t(x) ORDER BY 1",
+      "UNION": "(SELECT x FROM (VALUES (1), (1), (1), (2), (2), (3)) t(x)) UNION (SELECT x FROM (VALUES (1), (2), (2), (2), (4)) t(x)) ORDER BY 1",
+      "INTERSECT": "(SELECT x FROM (VALUES (1), (1), (1), (2), (2), (3)) t(x)) INTERSECT (SELECT x FROM (VALUES (1), (2), (2), (2), (4)) t(x)) ORDER BY 1",
+      "EXCEPT": "(SELECT x FROM (VALUES (1), (1), (1), (2), (2), (3)) t(x)) EXCEPT (SELECT x FROM (VALUES (1), (2), (2), (2), (4)) t(x)) ORDER BY 1",
+      "UNION ALL": "(SELECT x FROM (VALUES (1), (1), (1), (2), (2), (3)) t(x)) UNION ALL (SELECT x FROM (VALUES (1), (2), (2), (2), (4)) t(x)) ORDER BY 1",
+      "INTERSECT ALL": "(SELECT x FROM (VALUES (1), (1), (1), (2), (2), (3)) t(x)) INTERSECT ALL (SELECT x FROM (VALUES (1), (2), (2), (2), (4)) t(x)) ORDER BY 1",
+      "EXCEPT ALL": "(SELECT x FROM (VALUES (1), (1), (1), (2), (2), (3)) t(x)) EXCEPT ALL (SELECT x FROM (VALUES (1), (2), (2), (2), (4)) t(x)) ORDER BY 1"
+    },
+    "names": [
+      "r",
+      "s"
+    ],
+    "op": "INTERSECT ALL",
+    "end": {
+      "INTERSECT ALL": "For 1 the smaller number is 1, for 2 it is 2. 3 and 4 are on one side only."
+    }
+  }
+}

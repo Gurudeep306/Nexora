@@ -317,6 +317,56 @@ for n in (["a"], ["a", "b"]):
                 fits.discard(o)
 key(own("04-q05"), sorted(fits))
 
+# ------------------------------------------------------------ lesson 5
+t = printed("it-2006-cs-84")
+D, R_, C = t
+sub = "SELECT R.did FROM C, R WHERE R.cid = C.cid AND C.color = '%s'"
+q = db(D=D, R=R_, C=C)
+got = [r[0] for r in q(f"SELECT D.dname FROM D WHERE D.did IN ({sub % 'red'} INTERSECT {sub % 'green'})")]
+key("it-2006-cs-84", {("Karthikeyan", "Boris"): "A", ("Sachin", "Salman"): "B", ("Karthikeyan", "Boris", "Sachin"): "C", ("Schumacher", "Senna"): "D"}[tuple(got)])
+
+
+def linear(x, keys):
+    """Comparisons to find x from the top; the whole list when it is not there."""
+    return keys.index(x) + 1 if x in keys else len(keys)
+
+
+cars, res, drivers = [(r[0], r[2]) for r in C[1]], [(r[0], r[1]) for r in R_[1]], [r[0] for r in D[1]]
+for once in (True, False):  # the red list with and without repeats
+    n, lists = 0, []
+    for colour in ("red", "green"):
+        n += len(cars)
+        cids = [c for c, k in cars if k == colour]
+        n += sum(linear(c, cids) for _, c in res)
+        dids = [d for d, c in res if c in cids]
+        lists.append(list(dict.fromkeys(dids)) if once else dids)
+    n += sum(linear(d, lists[1]) for d in lists[0])
+    n += sum(linear(d, drivers) for d in dict.fromkeys(lists[0]) if d in lists[1])
+    assert n == (45 if once else 48) and 44 <= n <= 48, n
+key("it-2006-cs-85", "B")
+
+A, B, C3 = {1, 2, 3}, {2, 3, 4}, {3, 4, 5}
+key(own("05-q01"), len(A | (B & C3)))
+want = "SELECT x FROM R INTERSECT SELECT x FROM S"
+fits = {"A": "SELECT x FROM R WHERE x IN (SELECT x FROM S)", "B": "SELECT R.x FROM R JOIN S ON R.x = S.x", "C": "SELECT DISTINCT x FROM R WHERE x IN (SELECT x FROM S)", "D": "SELECT x FROM R EXCEPT SELECT * FROM (SELECT x FROM R EXCEPT SELECT x FROM S)"}
+lists = [c for k in range(4) for c in itertools.product((1, 2, None), repeat=k)]
+for r in lists:
+    for s in lists:
+        q = db(R=one("x", *r), S=one("x", *s))
+        w = sorted(map(str, q(want)))
+        fits = {o: f for o, f in fits.items() if sorted(map(str, q(f))) == w}
+key(own("05-q02"), sorted(fits))
+key(own("05-q03"), sum(linear(x, [5, 8, 12, 20, 31]) for x in (8, 20)))
+R5, S5 = [1, 1, 2, 2, 2, 3], [1, 2, 2, 4, 4]
+vals = set(R5) | set(S5)
+key(own("05-q04"), sum(max(0, R5.count(v) - S5.count(v)) for v in vals))
+real = {"A": len(R5) + len(S5) == 11, "B": len(vals) == 4, "C": sum(min(R5.count(v), S5.count(v)) for v in vals) == 2, "D": len(set(R5) & set(S5)) == 2}
+key(own("05-q05"), [o for o, v in real.items() if v])
+cols = ["nr", "name"]  # the SQL standard: the first query names the columns
+key(own("05-q06"), [o for o, n in {"A": "nr", "B": "roll", "C": "teacher_id", "D": "title"}.items() if n in cols])
+q = db(t=(["a", "b"], [[1, 2], [2, 1], [1, 1], [2, 3]]))
+key(own("05-q07"), len(q("SELECT a, b FROM t UNION SELECT b, a FROM t")))
+
 # ------------------------------------------------------------ nothing forgotten
 CHECKED_BY_HAND = {"cse-2001-b-69-b"}  # a query to write; PostgreSQL runs it in the lesson
 missing = set(MINE) - done

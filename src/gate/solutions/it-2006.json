@@ -5512,6 +5512,7 @@
           "reason": "Schumacher (58) and Senna (71) have no reservations."
         }
       ],
+      "shortcut": "Mark the ids beside the cars. Red is 102 or 104: 22, 31, 64. Green is 103: 22, 31, 74. On both lists are **22 and 31**: Karthikeyan and Boris, option A.\n\n- **Works when:** you compare ids and look up the names at the end.\n- **Fails when:** you compare names. Sachin is 64 (red only) and 74 (green only), two people.",
       "pitfalls": [
         "There are two drivers named Sachin (64 and 74): each reserved only one colour."
       ],
@@ -5633,6 +5634,7 @@
           "reason": "100–104 is roughly a full nested-loop (Reserves × Cars per sub-query plus Drivers scans) — far from optimal."
         }
       ],
+      "shortcut": "Add four parts. Cars, once for each colour: 4 + 4. Reserves against two red ids: 17, against one green id: 10. The two id lists: 6. Finding 22 and 31 in Drivers: 1 + 3. Together **45**, option B.\n\n- **Works when:** a search stops at the first hit.\n- **Fails when:** you need the exact number. Other ways of counting give 48, still in 44 to 48.",
       "pitfalls": [
         "The exact count depends on the counting convention; the published range 44–48 is kept (needsReview stays set)."
       ],
