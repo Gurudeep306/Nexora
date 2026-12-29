@@ -62,6 +62,9 @@
       {
         "from": "booking",
         "col": "train_no",
+        "also": [
+          "day"
+        ],
         "to": "run",
         "why": "The key of run has two columns, so train_no and day point there together. One table may have many foreign keys."
       },

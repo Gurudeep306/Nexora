@@ -420,14 +420,14 @@ export const views: Views = {
   }),
 
   /** A schema diagram: every table is a card of its columns, and one arrow comes after another. Give the tables so that each arrow meets a neighbour. */
-  schema: view<{ tables: { name: string; cols: string[]; key: string[] }[]; refs: { from: string; col: string; to: string; why: string }[] }>({
+  schema: view<{ tables: { name: string; cols: string[]; key: string[] }[]; refs: { from: string; col: string; /** The other columns of the same foreign key. */ also?: string[]; to: string; why: string }[] }>({
     problems: (d) => d.refs.filter((r) => !d.tables.some((t) => t.name === r.from && t.cols.includes(r.col)) || !d.tables.some((t) => t.name === r.to)).map((r) => `there is no ${r.from}.${r.col} or no ${r.to}`),
     make: (d) => {
       const n = db('A schema diagram')
-      const role = (t: (typeof d.tables)[number], c: string) => [t.key.includes(c) ? 'key' : '', d.refs.some((r) => r.from === t.name && r.col === c) ? 'foreign' : ''].filter(Boolean).join(', ')
+      const role = (t: (typeof d.tables)[number], c: string) => [t.key.includes(c) ? 'key' : '', d.refs.some((r) => r.from === t.name && (r.col === c || r.also?.includes(c))) ? 'foreign' : ''].filter(Boolean).join(', ')
       const at = (k: number): AnyPanel[] => [{
         id: 'rows', kind: 'relations', stack: true,
-        tables: d.tables.map((t) => ({ id: t.name, name: t.name, cols: ['column', 'role'], rows: t.cols.map((c) => ({ id: `c-${c}`, cells: [c, role(t, c)], tone: k >= 0 && d.refs[k].from === t.name && d.refs[k].col === c ? 'now' as const : undefined })) })),
+        tables: d.tables.map((t) => ({ id: t.name, name: t.name, cols: ['column', 'role'], rows: t.cols.map((c) => ({ id: `c-${c}`, cells: [c, role(t, c)], tone: k >= 0 && d.refs[k].from === t.name && (d.refs[k].col === c || d.refs[k].also?.includes(c)) ? 'now' as const : undefined })) })),
         arrows: d.refs.slice(0, k + 1).map((r, i) => ({ id: `${r.from}-${r.col}`, from: `${r.from}.c-${r.col}`, to: `${r.to}.c-${d.tables.find((t) => t.name === r.to)!.key[0]}`, tone: i === k ? 'now' : undefined })),
       }]
       n.step('Only the headings', 'A schema diagram shows no data. Each card is one table with its columns, and says which of them are keys.', at(-1), { result: many(d.tables.length, 'table') })

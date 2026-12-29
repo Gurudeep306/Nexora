@@ -134,7 +134,7 @@ add("map", "relations/schema", "The train bookings, drawn with arrows", "Each ar
     {"name": "train", "cols": ["train_no", "name", "return_no"], "key": ["train_no"]},
 ], refs=[
     {"from": "booking", "col": "pid", "to": "passenger", "why": "Every booking belongs to a passenger who is there."},
-    {"from": "booking", "col": "train_no", "to": "run", "why": "The key of run has two columns, so train_no and day point there together. One table may have many foreign keys."},
+    {"from": "booking", "col": "train_no", "also": ["day"], "to": "run", "why": "The key of run has two columns, so train_no and day point there together. One table may have many foreign keys."},
     {"from": "run", "col": "train_no", "to": "train", "why": "A column can be part of the key and a foreign key at once."},
     {"from": "train", "col": "return_no", "to": "train", "why": "The return train is a train, so the arrow comes back to its own table."},
 ])
