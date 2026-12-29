@@ -1,0 +1,108 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "Which trains bring in the first 80 percent?",
+  "hint": "The running total, divided by the whole total.",
+  "data": {
+    "db": "railway",
+    "keys": {
+      "a": [
+        "train_no"
+      ]
+    },
+    "asks": {
+      "a": "WITH t AS (SELECT b.train_no, sum(p.amount) AS earned FROM payment p JOIN booking b USING (pnr) GROUP BY b.train_no) SELECT train_no, earned, sum(earned) OVER (ORDER BY earned DESC, train_no) AS upto, sum(earned) OVER () AS whole, round(100.0 * sum(earned) OVER (ORDER BY earned DESC, train_no) / sum(earned) OVER (), 1) AS pct FROM t ORDER BY earned DESC, train_no"
+    },
+    "steps": [
+      {
+        "title": "The trains, the best first",
+        "text": "t holds the income of each train. Sort it from high to low.",
+        "sql": "SELECT train_no, earned,\n  sum(earned) OVER\n    (ORDER BY earned DESC, train_no)\n    AS upto,\n  sum(earned) OVER () AS whole\nFROM t",
+        "lit": [
+          "ORDER BY earned DESC, train_no"
+        ],
+        "show": [
+          {
+            "of": "a",
+            "as": "t",
+            "name": "",
+            "cols": [
+              "train_no",
+              "earned"
+            ],
+            "lit": {
+              "earned": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "A running total from the top",
+        "text": "This train and all better ones together.",
+        "sql": "SELECT train_no, earned,\n  sum(earned) OVER\n    (ORDER BY earned DESC, train_no)\n    AS upto,\n  sum(earned) OVER () AS whole\nFROM t",
+        "lit": [
+          "sum(earned) OVER\n    (ORDER BY earned DESC, train_no)"
+        ],
+        "show": [
+          {
+            "of": "a",
+            "as": "t",
+            "name": "",
+            "cols": [
+              "train_no",
+              "earned",
+              "upto"
+            ],
+            "lit": {
+              "upto": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "The whole total beside it",
+        "text": "An empty OVER: every row sees all rows.",
+        "sql": "SELECT train_no, earned,\n  sum(earned) OVER\n    (ORDER BY earned DESC, train_no)\n    AS upto,\n  sum(earned) OVER () AS whole\nFROM t",
+        "lit": [
+          "sum(earned) OVER ()"
+        ],
+        "show": [
+          {
+            "of": "a",
+            "as": "t",
+            "name": "",
+            "cols": [
+              "train_no",
+              "upto",
+              "whole"
+            ],
+            "lit": {
+              "whole": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Divide the one by the other",
+        "text": "The percentage climbs to 100. Read where it passes 80.",
+        "sql": "SELECT train_no, earned,\n  sum(earned) OVER\n    (ORDER BY earned DESC, train_no)\n    AS upto,\n  sum(earned) OVER () AS whole\nFROM t",
+        "show": [
+          {
+            "of": "a",
+            "as": "t",
+            "name": "",
+            "cols": [
+              "train_no",
+              "earned",
+              "pct"
+            ],
+            "lit": {
+              "pct": "now"
+            }
+          }
+        ],
+        "result": "100.0 * upto / whole"
+      }
+    ]
+  }
+}

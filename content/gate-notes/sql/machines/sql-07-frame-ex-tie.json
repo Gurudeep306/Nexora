@@ -1,0 +1,17 @@
+{
+  "kind": "sql",
+  "view": "windows/slide",
+  "title": "The jump on 16 January",
+  "hint": "Without a frame, both rows of the 16th come in together.",
+  "data": {
+    "db": "railway",
+    "windows": [
+      "total"
+    ],
+    "key": "pay_id",
+    "lit": [
+      "(ORDER BY b.day)"
+    ],
+    "sql": "SELECT b.day, p.pay_id, p.amount,\n  sum(p.amount) OVER\n    (ORDER BY b.day) AS total\nFROM payment p\nJOIN booking b USING (pnr)\nWHERE p.method <> 'UPI'"
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "What may line 5 see?",
+  "hint": "The same line, four different frames.",
+  "data": {
+    "db": "railway",
+    "keys": {
+      "a": [
+        "no"
+      ]
+    },
+    "asks": {
+      "a": "SELECT pay_id AS no, amount FROM payment WHERE pay_id <= 7 ORDER BY pay_id"
+    },
+    "steps": [
+      {
+        "title": "Stand on line 5",
+        "text": "The rows are sorted. Now say how far this line may look. That is the frame.",
+        "show": [
+          {
+            "of": "a",
+            "as": "t",
+            "name": "payment",
+            "lit": {
+              "5": "now"
+            }
+          }
+        ],
+        "sql": "sum(amount) OVER (\n  ORDER BY pay_id\n  …)",
+        "lit": [
+          "ORDER BY pay_id"
+        ]
+      },
+      {
+        "title": "From the first line to here",
+        "text": "Everything up to today: that is a running total, like the balance in a bank book.",
+        "show": [
+          {
+            "of": "a",
+            "as": "t",
+            "name": "payment",
+            "lit": {
+              "1": "seen",
+              "2": "seen",
+              "3": "seen",
+              "4": "seen",
+              "5": "now"
+            }
+          }
+        ],
+        "sql": "sum(amount) OVER (\n  ORDER BY pay_id\n  ROWS BETWEEN UNBOUNDED PRECEDING\n       AND CURRENT ROW)",
+        "lit": [
+          "UNBOUNDED PRECEDING",
+          "CURRENT ROW"
+        ],
+        "result": "540 + 1180 + 2150 + 540 + 1180 = 5590"
+      },
+      {
+        "title": "Two lines back to here",
+        "text": "Always three lines. In the next row the frame moves down by one: a line leaves, a line comes in.",
+        "show": [
+          {
+            "of": "a",
+            "as": "t",
+            "name": "payment",
+            "lit": {
+              "3": "seen",
+              "4": "seen",
+              "5": "now"
+            }
+          }
+        ],
+        "sql": "sum(amount) OVER (\n  ORDER BY pay_id\n  ROWS BETWEEN 2 PRECEDING\n       AND CURRENT ROW)",
+        "lit": [
+          "2 PRECEDING",
+          "CURRENT ROW"
+        ],
+        "result": "2150 + 540 + 1180 = 3870"
+      },
+      {
+        "title": "One line back, one line ahead",
+        "text": "FOLLOWING looks down. The line itself is in the middle.",
+        "show": [
+          {
+            "of": "a",
+            "as": "t",
+            "name": "payment",
+            "lit": {
+              "4": "seen",
+              "6": "seen",
+              "5": "now"
+            }
+          }
+        ],
+        "sql": "sum(amount) OVER (\n  ORDER BY pay_id\n  ROWS BETWEEN 1 PRECEDING\n       AND 1 FOLLOWING)",
+        "lit": [
+          "1 PRECEDING",
+          "1 FOLLOWING"
+        ],
+        "result": "540 + 1180 + 1180 = 2900"
+      },
+      {
+        "title": "From the first to the last",
+        "text": "The whole part. Every line gets the same total.",
+        "show": [
+          {
+            "of": "a",
+            "as": "t",
+            "name": "payment",
+            "lit": {
+              "1": "seen",
+              "2": "seen",
+              "3": "seen",
+              "4": "seen",
+              "6": "seen",
+              "7": "seen",
+              "5": "now"
+            }
+          }
+        ],
+        "sql": "sum(amount) OVER (\n  ORDER BY pay_id\n  ROWS BETWEEN UNBOUNDED PRECEDING\n       AND UNBOUNDED FOLLOWING)",
+        "lit": [
+          "UNBOUNDED PRECEDING",
+          "UNBOUNDED FOLLOWING"
+        ],
+        "result": "7080"
+      }
+    ]
+  }
+}

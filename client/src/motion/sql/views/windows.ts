@@ -163,9 +163,9 @@ const slide = view<Slide>({
         const why = !frame.length
           ? 'No row lies in this frame, so there is nothing to work with.'
           : w.fn === 'sum' && nums.length
-            ? `${nums.join(' + ')} = ${v}.`
+            ? nums.length === 1 ? `Only one value: ${v}.` : `${nums.join(' + ')} = ${v}.`
             : w.fn === 'avg' && nums.length
-              ? `(${nums.join(' + ')}) / ${nums.length} = ${v}.`
+              ? nums.length === 1 ? `Only one value: ${v}.` : `(${nums.join(' + ')}) / ${nums.length} = ${v}.`
               : w.fn === 'first_value'
                 ? `The first row of the frame is ${name(frame[0])}.`
                 : w.fn === 'last_value'
@@ -173,7 +173,7 @@ const slide = view<Slide>({
                   : w.fn === 'nth_value'
                     ? v === 'NULL' ? `The frame has only ${n(frame.length)}, so row ${nth} is not in it: NULL.` : `Row ${nth} of the frame is ${name(frame[nth - 1])}.`
                   : w.fn === 'count'
-                    ? `Counted: ${n(vals.length ? nums.length : frame.length)}.`
+                    ? frame.length < 5 && !vals.some((x) => x === null) ? `Counted: ${frame.map(name).join(', ')}.` : `Counted: ${n(vals.length ? nums.length : frame.length)}.`
                     : nums.length ? `Among ${nums.join(', ')} it is ${v}.` : `The value is ${v}.`
         const more = after && w.order.length && !asked ? ' A row that is equal in the order comes in at the same moment.' : !frame.includes(u) && frame.length ? ' The row itself is not in its frame.' : ''
         const src = w.fn === 'first_value' ? frame[0] : w.fn === 'last_value' ? frame.at(-1) : w.fn === 'nth_value' ? frame[nth - 1] : undefined

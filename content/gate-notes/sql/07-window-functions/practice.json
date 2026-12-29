@@ -657,5 +657,223 @@
    "fig-last"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-04-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(x)` holds 10, 20, 20, 30. What does `sum(x) OVER (ORDER BY x)` write beside the **first** 20?",
+  "answer": 50,
+  "solution": [
+   "No frame is written, so equal rows come in together.",
+   "$10 + 20 + 20 = 50$, beside both 20s."
+  ],
+  "concept": "The default frame ends after the last equal row.",
+  "common_wrong": [
+   {
+    "answer": 30,
+    "why": "That is the total with `ROWS UNBOUNDED PRECEDING`."
+   },
+   {
+    "answer": 80,
+    "why": "That is the sum of the whole table; the 30 comes later in the order."
+   }
+  ],
+  "blocks": [
+   "ex-tie",
+   "trick-default"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-04-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "When do `ROWS UNBOUNDED PRECEDING` and the frame that is used when you write none always give the same running totals?",
+  "options": [
+   {
+    "l": "A",
+    "t": "If all amounts are positive"
+   },
+   {
+    "l": "B",
+    "t": "If no two rows of a part are equal in the `ORDER BY` columns"
+   },
+   {
+    "l": "C",
+    "t": "If there is a `PARTITION BY`"
+   },
+   {
+    "l": "D",
+    "t": "Always"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The two differ only in rows that are equal in the order.",
+   "If the order has no equal rows, there is nothing to differ in."
+  ],
+  "concept": "Without ties ROWS and RANGE hold the same rows.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Positive amounts do not help: two rows of one day still come in together."
+   },
+   {
+    "answer": "C",
+    "why": "A part can still hold equal rows."
+   }
+  ],
+  "blocks": [
+   "ex-tie",
+   "fig-three"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-04-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`t(id, x)` holds (1, 6), (2, 9), (3, 3), (4, 12). What does `avg(x) OVER (ORDER BY id ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)` give in row 4?",
+  "answer": 8,
+  "solution": [
+   "The frame of row 4 holds the rows 2, 3 and 4.",
+   "$(9 + 3 + 12) / 3 = 8$."
+  ],
+  "concept": "2 PRECEDING and the row itself make three rows.",
+  "common_wrong": [
+   {
+    "answer": 7.5,
+    "why": "That is the average of all four rows, or of the last two."
+   },
+   {
+    "answer": 6,
+    "why": "That is the average in row 3."
+   }
+  ],
+  "blocks": [
+   "fig-moving",
+   "trick-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-04-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`sales` has exactly one row for each day, without holes. Which frame gives the total of **the last 7 days, today included**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`ROWS BETWEEN 6 PRECEDING AND CURRENT ROW`"
+   },
+   {
+    "l": "B",
+    "t": "`ROWS BETWEEN 7 PRECEDING AND CURRENT ROW`"
+   },
+   {
+    "l": "C",
+    "t": "`ROWS BETWEEN 3 PRECEDING AND 3 FOLLOWING`"
+   },
+   {
+    "l": "D",
+    "t": "`ROWS 7 PRECEDING`"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Six rows back and the row itself make seven."
+  ],
+  "concept": "n rows need n − 1 PRECEDING.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "That makes 8 rows: seven before, and today."
+   },
+   {
+    "answer": "C",
+    "why": "That is a window of 7 days with today in its middle."
+   }
+  ],
+  "blocks": [
+   "fig-moving",
+   "trick-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-04-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(day, x)` with integer days holds (1, 10), (1, 20), (2, 30), (4, 40), (5, 50). Let $r$ be the value on day 4 of `sum(x)` with `ORDER BY day RANGE BETWEEN 1 PRECEDING AND CURRENT ROW`, and $g$ the same with `GROUPS`. What is $g - r$?",
+  "answer": 30,
+  "solution": [
+   "`RANGE` takes the days 3 and 4. Day 3 has no row, so $r = 40$.",
+   "`GROUPS` takes the group before, whatever its distance: day 2. So $g = 30 + 40 = 70$.",
+   "$70 - 40 = 30$."
+  ],
+  "concept": "RANGE measures the value, GROUPS counts the groups of equal rows.",
+  "common_wrong": [
+   {
+    "answer": 0,
+    "why": "The two agree only when no day is missing."
+   },
+   {
+    "answer": 20,
+    "why": "The group before day 4 is day 2, with 30."
+   }
+  ],
+  "blocks": [
+   "fig-three",
+   "trick-word"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-04-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "With ties in the order, a running total with `ROWS` may differ from run to run"
+   },
+   {
+    "l": "B",
+    "t": "In the first row `avg` over `2 PRECEDING` to `CURRENT ROW` divides by 3"
+   },
+   {
+    "l": "C",
+    "t": "In the first row such a frame holds one row"
+   },
+   {
+    "l": "D",
+    "t": "`sum(x) OVER ()` uses the whole table in every row"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "`ROWS` counts rows. Which of two equal rows comes first is open, so the total beside each may change.",
+   "A frame at the edge is simply smaller; nothing is filled in.",
+   "Without `ORDER BY` all rows are equal in the order, so all are in the default frame."
+  ],
+  "concept": "Frames hold real rows only, and ties are decided by the kind of frame.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`avg` divides by the number of rows that are there, here 1, not by 3."
+   }
+  ],
+  "blocks": [
+   "ex-young",
+   "fig-three",
+   "ex-tie"
+  ],
+  "source": "nexora"
  }
 ]

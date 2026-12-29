@@ -1,0 +1,18 @@
+{
+  "kind": "sql",
+  "view": "windows/slide",
+  "title": "Who earns about as much as you?",
+  "hint": "RANGE measures the distance of the values.",
+  "data": {
+    "db": "company",
+    "windows": [
+      "near"
+    ],
+    "key": "name",
+    "arg": "salary",
+    "lit": [
+      "RANGE BETWEEN 20000 PRECEDING\n     AND 20000 FOLLOWING"
+    ],
+    "sql": "SELECT name, salary,\n  count(*) OVER\n    (ORDER BY salary\n     RANGE BETWEEN 20000 PRECEDING\n     AND 20000 FOLLOWING) AS near\nFROM emp\nWHERE dept_id <> 10"
+  }
+}

@@ -853,5 +853,292 @@
     "sql": "UPDATE emp SET salary = 250000 WHERE emp_id = 5;"
    }
   ]
+ },
+ {
+  "id": "nx-sql-07-04-s01",
+  "title": "The balance after each payment",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "Running total"
+  ],
+  "ask": "For every payment print `pay_id`, `amount` and `total`: the sum of all payments up to this one, in the order of `pay_id`.",
+  "hints": [
+   "`sum(amount)` with an order inside `OVER`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT pay_id, amount,\n  sum(amount) OVER (ORDER BY pay_id) AS total\nFROM payment;",
+    "name": "With a window",
+    "note": "`pay_id` is unique, so no frame is needed."
+   },
+   {
+    "sql": "SELECT p.pay_id, p.amount,\n  (SELECT sum(x.amount) FROM payment x WHERE x.pay_id <= p.pay_id) AS total\nFROM payment p;",
+    "name": "With an inner query",
+    "note": "Correct, but it adds everything again for each row."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT pay_id, amount, sum(amount) OVER () AS total FROM payment",
+    "why": "Without `ORDER BY` every row gets the whole sum."
+   },
+   {
+    "sql": "SELECT pay_id, amount, sum(amount) OVER (ORDER BY amount, pay_id) AS total FROM payment",
+    "why": "The totals must grow in the order of `pay_id`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the ids are not in the order of writing",
+    "sql": "INSERT INTO payment VALUES (40, 4101, 100, 'UPI'), (30, 4101, 200, 'UPI');"
+   },
+   {
+    "name": "one payment",
+    "sql": "DELETE FROM payment WHERE pay_id > 1;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-04-s02",
+  "title": "Income up to each day",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Running total",
+   "Ties"
+  ],
+  "ask": "For each **day of travel** print `day`, `earned` (the sum of its payments) and `total` (the sum of all days up to this one). One row for each day.",
+  "hints": [
+   "`GROUP BY` first. The window may then use the sums.",
+   "`sum(sum(amount)) OVER (ORDER BY day)`"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT b.day, sum(p.amount) AS earned,\n  sum(sum(p.amount)) OVER (ORDER BY b.day) AS total\nFROM booking b JOIN payment p ON p.pnr = b.pnr\nGROUP BY b.day;",
+    "name": "In one step"
+   },
+   {
+    "sql": "WITH d AS (\n  SELECT b.day, sum(p.amount) AS earned\n  FROM booking b JOIN payment p ON p.pnr = b.pnr\n  GROUP BY b.day\n)\nSELECT day, earned, sum(earned) OVER (ORDER BY day) AS total\nFROM d;",
+    "name": "In two steps"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT b.day, p.amount AS earned, sum(p.amount) OVER (ORDER BY b.day) AS total FROM booking b JOIN payment p ON p.pnr = b.pnr",
+    "why": "One row for each payment comes out. One for each day was asked."
+   },
+   {
+    "sql": "SELECT b.day, sum(p.amount) AS earned, sum(sum(p.amount)) OVER () AS total FROM booking b JOIN payment p ON p.pnr = b.pnr GROUP BY b.day",
+    "why": "The whole sum stands in every row. Put `ORDER BY` into `OVER`."
+   },
+   {
+    "sql": "SELECT b.day, count(*) AS earned, sum(count(*)) OVER (ORDER BY b.day) AS total FROM booking b JOIN payment p ON p.pnr = b.pnr GROUP BY b.day",
+    "why": "You counted the payments. Their amounts were asked."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a day with a loss",
+    "sql": "INSERT INTO payment VALUES (50, 4112, -900, 'UPI');"
+   },
+   {
+    "name": "one day",
+    "sql": "DELETE FROM payment WHERE pnr NOT IN (4101, 4104);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-04-s03",
+  "title": "The average of three",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "Moving average"
+  ],
+  "setup": "CREATE TABLE visit (day date PRIMARY KEY, people integer NOT NULL);\nINSERT INTO visit VALUES ('2027-01-30', 40), ('2027-01-31', 64), ('2027-02-01', 35), ('2027-02-02', 70), ('2027-02-03', 42), ('2027-02-04', 75), ('2027-02-05', 50);",
+  "ask": "`visit(day, people)` has one row for each day, without holes. Print `day` and `mean`: the average of this day and the **two days before it**, rounded to **one** digit. Leave out the days that do not have two days before them.",
+  "hints": [
+   "Three rows: `2 PRECEDING` and the row itself.",
+   "How do you know that the frame is full? Count its rows, or the lines."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT day, mean\nFROM (SELECT day,\n        round(avg(people) OVER w, 1) AS mean,\n        count(*) OVER w AS n\n      FROM visit\n      WINDOW w AS (ORDER BY day ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)) t\nWHERE n = 3;",
+    "name": "Count the frame"
+   },
+   {
+    "sql": "SELECT a.day, round((a.people + b.people + c.people) / 3.0, 1) AS mean\nFROM visit a\nJOIN visit b ON b.day = a.day - 1\nJOIN visit c ON c.day = a.day - 2;",
+    "name": "With two joins",
+    "note": "Fine for three days. For thirty nobody wants to write it."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT day, round(avg(people) OVER (ORDER BY day ROWS BETWEEN 2 PRECEDING AND CURRENT ROW), 1) AS mean FROM visit",
+    "why": "The first two days are still there, with a smaller frame."
+   },
+   {
+    "sql": "SELECT day, mean FROM (SELECT day, round(avg(people) OVER (ORDER BY day ROWS BETWEEN 3 PRECEDING AND CURRENT ROW), 1) AS mean, row_number() OVER (ORDER BY day) AS n FROM visit) t WHERE n >= 3",
+    "why": "3 before and the day itself are four rows."
+   },
+   {
+    "sql": "SELECT day, mean FROM (SELECT day, round(avg(people) OVER (ORDER BY day ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING), 1) AS mean, count(*) OVER (ORDER BY day ROWS BETWEEN 1 PRECEDING AND 1 FOLLOWING) AS n FROM visit) t WHERE n = 3",
+    "why": "That frame has the day in its middle. The question looks only back."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a month change",
+    "sql": "INSERT INTO visit VALUES ('2027-02-06', 11), ('2027-02-07', 12), ('2027-02-08', 98);"
+   },
+   {
+    "name": "two days only",
+    "sql": "DELETE FROM visit WHERE day > '2027-01-31';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-04-s04",
+  "title": "The last one into the lift",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "Interview classic",
+   "Running total"
+  ],
+  "setup": "CREATE TABLE queue (id integer PRIMARY KEY, name text NOT NULL, kg integer NOT NULL, turn integer UNIQUE NOT NULL);\nINSERT INTO queue VALUES (1, 'Asha', 60, 4), (2, 'Ravi', 95, 2), (3, 'Meera', 58, 6), (4, 'Imran', 110, 1), (5, 'Divya', 105, 3), (6, 'John', 80, 5);",
+  "ask": "People enter a lift one after another, in the order of `turn`. It carries at most **400** kg. Print the `name` of the **last person who can still enter**. The first one always fits. Whoever is too heavy stops the queue.",
+  "hints": [
+   "Weigh everybody who is already in: a running total.",
+   "Keep the totals up to 400. Who has the largest turn?"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT name\nFROM (SELECT name, turn, sum(kg) OVER (ORDER BY turn) AS load\n      FROM queue) q\nWHERE load <= 400\nORDER BY turn DESC\nLIMIT 1;",
+    "name": "With a running total"
+   },
+   {
+    "sql": "SELECT q.name\nFROM queue q\nJOIN queue x ON x.turn <= q.turn\nGROUP BY q.name, q.turn\nHAVING sum(x.kg) <= 400\nORDER BY q.turn DESC\nLIMIT 1;",
+    "name": "With a self join"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT name FROM (SELECT name, turn, sum(kg) OVER (ORDER BY id) AS load FROM queue) q WHERE load <= 400 ORDER BY turn DESC LIMIT 1",
+    "why": "They enter in the order of `turn`, not of `id`."
+   },
+   {
+    "sql": "SELECT name FROM (SELECT name, turn, sum(kg) OVER (ORDER BY turn) AS load FROM queue) q WHERE load < 400 ORDER BY turn DESC LIMIT 1",
+    "why": "Exactly 400 is still allowed: `<=`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "exactly 400",
+    "sql": "UPDATE queue SET kg = 100 WHERE turn <= 4; UPDATE queue SET kg = 90 WHERE turn > 4;"
+   },
+   {
+    "name": "all fit",
+    "sql": "UPDATE queue SET kg = 50;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-04-s05",
+  "title": "When did the order money pass 1000?",
+  "level": "hard",
+  "db": "shop",
+  "tags": [
+   "Running total",
+   "First that…"
+  ],
+  "ask": "For each customer who has spent **1000 or more** in delivered orders, print `name` and `ordered`: the day of the order with which their total **first** reached 1000. The price of an order is the sum of `qty * price`.",
+  "hints": [
+   "First the price of each delivered order.",
+   "Then a running total for each customer.",
+   "The first day with total ≥ 1000 is a minimum."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH o AS (\n  SELECT o.order_id, o.customer_id, o.ordered, sum(i.qty * p.price) AS price\n  FROM orders o\n  JOIN item i ON i.order_id = o.order_id\n  JOIN product p ON p.product_id = i.product_id\n  WHERE o.status = 'delivered'\n  GROUP BY o.order_id\n), r AS (\n  SELECT customer_id, ordered,\n    sum(price) OVER (PARTITION BY customer_id ORDER BY ordered, order_id) AS total\n  FROM o\n)\nSELECT c.name, min(r.ordered) AS ordered\nFROM r JOIN customer c ON c.customer_id = r.customer_id\nWHERE r.total >= 1000\nGROUP BY c.customer_id, c.name;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "WITH o AS (SELECT o.order_id, o.customer_id, o.ordered, sum(i.qty * p.price) AS price FROM orders o JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id GROUP BY o.order_id), r AS (SELECT customer_id, ordered, sum(price) OVER (PARTITION BY customer_id ORDER BY ordered, order_id) AS total FROM o) SELECT c.name, min(r.ordered) AS ordered FROM r JOIN customer c ON c.customer_id = r.customer_id WHERE r.total >= 1000 GROUP BY c.customer_id, c.name",
+    "why": "Orders that are returned or pending are counted too."
+   },
+   {
+    "sql": "WITH o AS (SELECT o.order_id, o.customer_id, o.ordered, sum(i.qty * p.price) AS price FROM orders o JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id WHERE o.status = 'delivered' GROUP BY o.order_id) SELECT c.name, min(o.ordered) AS ordered FROM o JOIN customer c ON c.customer_id = o.customer_id WHERE o.price >= 1000 GROUP BY c.customer_id, c.name",
+    "why": "That looks for one single order of 1000. The total of all orders so far counts."
+   },
+   {
+    "sql": "WITH o AS (SELECT o.order_id, o.customer_id, o.ordered, sum(i.qty * p.price) AS price FROM orders o JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id WHERE o.status = 'delivered' GROUP BY o.order_id), r AS (SELECT customer_id, ordered, sum(price) OVER (PARTITION BY customer_id ORDER BY ordered, order_id) AS total FROM o) SELECT c.name, max(r.ordered) AS ordered FROM r JOIN customer c ON c.customer_id = r.customer_id WHERE r.total >= 1000 GROUP BY c.customer_id, c.name",
+    "why": "`max` gives the last order, not the first that passed 1000."
+   }
+  ],
+  "cases": [
+   {
+    "name": "all delivered",
+    "sql": "UPDATE orders SET status = 'delivered';"
+   },
+   {
+    "name": "nobody reaches it",
+    "sql": "UPDATE product SET price = 10;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-04-s06",
+  "title": "The last three days, holes included",
+  "level": "hard",
+  "db": "empty",
+  "tags": [
+   "RANGE",
+   "Missing days"
+  ],
+  "setup": "CREATE TABLE sale (id integer PRIMARY KEY, day date NOT NULL, amount integer NOT NULL);\nINSERT INTO sale VALUES (1, '2027-01-15', 10), (2, '2027-01-15', 20), (3, '2027-01-16', 30), (4, '2027-01-18', 40), (5, '2027-01-19', 50), (6, '2027-01-19', 5), (7, '2027-01-25', 60);",
+  "ask": "`sale(id, day, amount)` may have several rows for a day, and none for others. For every day **that has a sale** print `day` and `three`: the sum of all sales of this day and of the **two calendar days before it**. One row for each day.",
+  "hints": [
+   "Two problems: several rows a day, and missing days.",
+   "First one row for each day.",
+   "Then a frame that measures days, not rows: `RANGE BETWEEN '2 days' PRECEDING …`"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT day,\n  sum(sum(amount)) OVER (ORDER BY day\n    RANGE BETWEEN '2 days' PRECEDING AND CURRENT ROW) AS three\nFROM sale\nGROUP BY day;",
+    "name": "With RANGE"
+   },
+   {
+    "sql": "SELECT d.day, sum(s.amount) AS three\nFROM (SELECT DISTINCT day FROM sale) d\nJOIN sale s ON s.day BETWEEN d.day - 2 AND d.day\nGROUP BY d.day;",
+    "name": "With a join",
+    "note": "This works in every database, also where `RANGE` does not know days."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT day, sum(sum(amount)) OVER (ORDER BY day ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) AS three FROM sale GROUP BY day",
+    "why": "Two rows back may be a week back. Days can be missing."
+   },
+   {
+    "sql": "SELECT day, sum(amount) OVER (ORDER BY day RANGE BETWEEN '2 days' PRECEDING AND CURRENT ROW) AS three FROM sale",
+    "why": "The sums are right, but a day with several sales is printed several times."
+   },
+   {
+    "sql": "SELECT day, sum(sum(amount)) OVER (ORDER BY day RANGE BETWEEN '3 days' PRECEDING AND CURRENT ROW) AS three FROM sale GROUP BY day",
+    "why": "Three days back and today are four days."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a long pause",
+    "sql": "INSERT INTO sale VALUES (20, '2027-03-01', 70), (21, '2027-03-04', 5), (22, '2027-03-04', 6), (23, '2027-03-05', 1);"
+   },
+   {
+    "name": "one day",
+    "sql": "DELETE FROM sale WHERE day > '2027-01-15';"
+   }
+  ]
  }
 ]
