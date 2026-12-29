@@ -1,0 +1,42 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "The right to pass it on",
+ "data": {
+  "db": "railway",
+  "setup": "CREATE ROLE lead;\nCREATE ROLE trainee;",
+  "script": [
+   "GRANT SELECT ON fare TO lead WITH GRANT OPTION",
+   "SET ROLE lead;\nGRANT SELECT ON fare TO trainee;\nRESET ROLE",
+   "REVOKE SELECT ON fare FROM lead",
+   "REVOKE SELECT ON fare FROM lead CASCADE"
+  ],
+  "watch": {
+   "rights": "SELECT grantor AS from_who, grantee AS to_who, privilege_type AS may FROM information_schema.role_table_grants WHERE table_name = 'fare' AND grantee IN ('lead', 'trainee') ORDER BY 2"
+  },
+  "keys": {
+   "rights": [
+    "to_who"
+   ]
+  },
+  "start": "lead shall be able to give the right to others.",
+  "say": [
+   [
+    "lead gets it, and may give it",
+    "The option makes the difference."
+   ],
+   [
+    "lead gives it to trainee",
+    "The row remembers who gave it."
+   ],
+   [
+    "PostgreSQL refuses",
+    "The right of trainee hangs on that of lead."
+   ],
+   [
+    "Both go",
+    "Everything that hung on it goes too."
+   ]
+  ]
+ }
+}

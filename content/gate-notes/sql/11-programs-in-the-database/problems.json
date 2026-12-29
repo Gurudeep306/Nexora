@@ -703,5 +703,338 @@
    }
   ],
   "probe": "DELETE FROM traveller WHERE pnr IN (4104, 4107);\nSELECT pnr, seat_no, status FROM booking ORDER BY pnr"
+ },
+ {
+  "id": "nx-sql-11-03-s01",
+  "title": "Rights for the ticket machine",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "GRANT"
+  ],
+  "setup": "CREATE ROLE machine;",
+  "ask": "The role `machine` exists and has no rights. It must be able to: read `fare` and `run`; read `booking` and add rows to it; change `run`. Give it **exactly** that.",
+  "hints": [
+   "One `GRANT` for each table. Several rights are separated by commas.",
+   "`GRANT SELECT, INSERT ON booking TO machine;`"
+  ],
+  "solutions": [
+   {
+    "sql": "GRANT SELECT ON fare TO machine;\nGRANT SELECT, UPDATE ON run TO machine;\nGRANT SELECT, INSERT ON booking TO machine;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "GRANT ALL ON fare, run, booking TO machine;",
+    "why": "`ALL` also gives `DELETE` and more. Name only what is needed."
+   },
+   {
+    "sql": "GRANT SELECT, INSERT, UPDATE ON fare, run, booking TO machine;",
+    "why": "Now the machine may change fares and bookings. Go table by table."
+   },
+   {
+    "sql": "GRANT SELECT ON fare TO machine; GRANT UPDATE ON run TO machine; GRANT SELECT, INSERT ON booking TO machine;",
+    "why": "`run` can be changed but not read. Even `SET seats_left = seats_left - 1` would fail."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the machine already has a right",
+    "sql": "GRANT INSERT ON booking TO machine;"
+   }
+  ],
+  "probe": "RESET ROLE;\nSELECT x.t AS table_name, x.r AS may, has_table_privilege('machine', x.t, x.r) AS yes\nFROM (VALUES ('booking', 'SELECT'), ('booking', 'INSERT'), ('booking', 'UPDATE'), ('booking', 'DELETE'), ('fare', 'SELECT'), ('fare', 'INSERT'), ('fare', 'UPDATE'), ('fare', 'DELETE'), ('passenger', 'SELECT'), ('passenger', 'INSERT'), ('passenger', 'UPDATE'), ('passenger', 'DELETE'), ('run', 'SELECT'), ('run', 'INSERT'), ('run', 'UPDATE'), ('run', 'DELETE')) x(t, r) ORDER BY 1, 2"
+ },
+ {
+  "id": "nx-sql-11-03-s02",
+  "title": "One goes, one comes",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Roles"
+  ],
+  "setup": "CREATE ROLE counter;\nCREATE ROLE asha;\nCREATE ROLE ravi;\nGRANT SELECT ON booking TO counter;\nGRANT counter TO asha;",
+  "ask": "`counter` is a role for a job, and `asha` is a member of it. Asha leaves the job, and `ravi` takes it. After that, `counter` shall have one right more: `DELETE` on `booking`. Do not give any right to a person directly.",
+  "hints": [
+   "`GRANT role TO role` and `REVOKE role FROM role` have no `ON`."
+  ],
+  "solutions": [
+   {
+    "sql": "REVOKE counter FROM asha;\nGRANT counter TO ravi;\nGRANT DELETE ON booking TO counter;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "REVOKE SELECT ON booking FROM asha; GRANT counter TO ravi; GRANT DELETE ON booking TO counter;",
+    "why": "Asha is still a member of `counter`, and may now even delete. She never had a right of her own that could be taken: `REVOKE counter FROM asha`."
+   },
+   {
+    "sql": "REVOKE counter FROM asha; GRANT SELECT, DELETE ON booking TO ravi;",
+    "why": "The rights hang on Ravi now, not on the job. Whoever comes next begins again from nothing."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the job can do more",
+    "sql": "GRANT UPDATE ON booking TO counter;"
+   }
+  ],
+  "probe": "RESET ROLE;\nSELECT p.who, r.may, has_table_privilege(p.who, 'booking', r.may) AS yes\nFROM (VALUES ('asha'), ('ravi'), ('counter')) p(who), (VALUES ('SELECT'), ('INSERT'), ('UPDATE'), ('DELETE')) r(may)\nORDER BY 1, 2"
+ },
+ {
+  "id": "nx-sql-11-03-s03",
+  "title": "A window on the passengers",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "View"
+  ],
+  "setup": "CREATE FUNCTION rows_of(statement text) RETURNS text LANGUAGE plpgsql AS $$\nDECLARE r text;\nBEGIN\n  EXECUTE 'SELECT coalesce(string_agg(x::text, '' '' ORDER BY x::text), ''no rows'') FROM (' || statement || ') x' INTO r;\n  RETURN r;\nEXCEPTION WHEN insufficient_privilege THEN RETURN 'refused';\nWHEN OTHERS THEN RETURN 'error';\nEND $$;\nCREATE ROLE guide;",
+  "ask": "The role `guide` exists. Make a view `people` with the columns `pid`, `name` and `city` of all passengers, and let `guide` read **only** the view.",
+  "hints": [
+   "`CREATE VIEW …`, then one `GRANT`.",
+   "The table `passenger` needs no `GRANT`."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE VIEW people AS\n  SELECT pid, name, city FROM passenger;\nGRANT SELECT ON people TO guide;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE VIEW people AS SELECT pid, name, city FROM passenger; GRANT SELECT ON people, passenger TO guide;",
+    "why": "`guide` can now read the phone numbers in the table itself."
+   },
+   {
+    "sql": "CREATE VIEW people AS SELECT pid, name, city FROM passenger;",
+    "why": "The view is there, but `guide` may not read it. A new view has no rights for others."
+   },
+   {
+    "sql": "CREATE VIEW people WITH (security_invoker = true) AS SELECT pid, name, city FROM passenger; GRANT SELECT ON people TO guide;",
+    "why": "With `security_invoker` the view reads `passenger` with the rights of `guide`, and there are none."
+   }
+  ],
+  "cases": [
+   {
+    "name": "others live there",
+    "sql": "UPDATE passenger SET city = 'Agra' WHERE pid > 5;"
+   }
+  ],
+  "probe": "SET ROLE guide;\nCREATE TEMP TABLE seen AS SELECT rows_of('SELECT pid, name, city FROM people') AS view, rows_of('SELECT phone FROM passenger') AS phones, rows_of('SELECT pid FROM passenger') AS the_table;\nRESET ROLE;\nALTER TABLE seen ADD right_on_view boolean;\nUPDATE seen SET right_on_view = has_table_privilege('guide', 'people', 'SELECT');\nSELECT * FROM seen"
+ },
+ {
+  "id": "nx-sql-11-03-s04",
+  "title": "Each firm sees its own rows",
+  "level": "hard",
+  "db": "empty",
+  "tags": [
+   "Policy"
+  ],
+  "setup": "CREATE FUNCTION rows_of(statement text) RETURNS text LANGUAGE plpgsql AS $$\nDECLARE r text;\nBEGIN\n  EXECUTE 'SELECT coalesce(string_agg(x::text, '' '' ORDER BY x::text), ''no rows'') FROM (' || statement || ') x' INTO r;\n  RETURN r;\nEXCEPTION WHEN insufficient_privilege THEN RETURN 'refused';\nWHEN OTHERS THEN RETURN 'error';\nEND $$;\nCREATE TABLE invoice (id integer PRIMARY KEY, firm text, amount integer);\nINSERT INTO invoice VALUES (1, 'acme', 100), (2, 'zenit', 250), (3, 'acme', 40), (4, 'other', 900);\nCREATE ROLE acme;\nCREATE ROLE zenit;\nGRANT SELECT ON invoice TO acme, zenit;",
+  "ask": "`invoice (id, firm, amount)` holds the bills of several firms. The roles `acme` and `zenit` may already `SELECT` from it. Make sure that each of them sees only the rows whose `firm` is the name of its role.",
+  "hints": [
+   "Two statements: switch it on for the table, then write the rule.",
+   "`ALTER TABLE … ENABLE ROW LEVEL SECURITY;` and `CREATE POLICY … USING (…);`"
+  ],
+  "solutions": [
+   {
+    "sql": "ALTER TABLE invoice ENABLE ROW LEVEL SECURITY;\nCREATE POLICY own_firm ON invoice\n  USING (firm = current_user);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE POLICY own_firm ON invoice USING (firm = current_user);",
+    "why": "The policy is written but not switched on: `ENABLE ROW LEVEL SECURITY` is missing."
+   },
+   {
+    "sql": "ALTER TABLE invoice ENABLE ROW LEVEL SECURITY;",
+    "why": "Switched on without a policy, the table shows nothing to anybody but the owner."
+   },
+   {
+    "sql": "ALTER TABLE invoice ENABLE ROW LEVEL SECURITY; CREATE POLICY own_firm ON invoice USING (firm = 'acme');",
+    "why": "Now `zenit` sees the bills of `acme`. Compare with `current_user`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "more bills",
+    "sql": "INSERT INTO invoice VALUES (5, 'zenit', 70), (6, 'other', 80), (7, NULL, 90);"
+   }
+  ],
+  "probe": "SET ROLE acme;\nCREATE TEMP TABLE a AS SELECT rows_of('SELECT id FROM invoice') AS acme_sees;\nRESET ROLE;\nSET ROLE zenit;\nCREATE TEMP TABLE z AS SELECT rows_of('SELECT id FROM invoice') AS zenit_sees;\nRESET ROLE;\nSELECT * FROM a, z"
+ },
+ {
+  "id": "nx-sql-11-03-s05",
+  "title": "Repair the login",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "Injection"
+  ],
+  "setup": "CREATE FUNCTION rows_of(statement text) RETURNS text LANGUAGE plpgsql AS $$\nDECLARE r text;\nBEGIN\n  EXECUTE 'SELECT coalesce(string_agg(x::text, '' '' ORDER BY x::text), ''no rows'') FROM (' || statement || ') x' INTO r;\n  RETURN r;\nEXCEPTION WHEN insufficient_privilege THEN RETURN 'refused';\nWHEN OTHERS THEN RETURN 'error';\nEND $$;\nCREATE TABLE member (login text PRIMARY KEY, pin text, city text);\nINSERT INTO member VALUES ('asha', '4821', 'Delhi'), ('meera', '7745', 'Mumbai'), ('ravi', '1190', 'Jaipur'), ('d''souza', '3300', 'Goa');",
+  "ask": "The function in the editor glues. Write it again so that `who` and `code` are only ever values. Same name, same parameters, same answer for honest people. `d'souza` must be able to log in as well.",
+  "start": "CREATE FUNCTION city_of(who text, code text)\nRETURNS SETOF text\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  RETURN QUERY EXECUTE\n    'SELECT city FROM member WHERE login = ''' || who || ''' AND pin = ''' || code || '''';\nEND;\n$$;\n",
+  "hints": [
+   "Nothing in this query changes except two values. So no `EXECUTE` is needed.",
+   "`RETURN QUERY SELECT city FROM member WHERE login = who AND pin = code;`"
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE FUNCTION city_of(who text, code text)\nRETURNS SETOF text\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  RETURN QUERY\n    SELECT m.city FROM member m\n    WHERE m.login = who AND m.pin = code;\nEND;\n$$;"
+   },
+   {
+    "sql": "CREATE FUNCTION city_of(who text, code text)\nRETURNS SETOF text\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  RETURN QUERY EXECUTE\n    'SELECT city FROM member WHERE login = $1 AND pin = $2'\n    USING who, code;\nEND;\n$$;",
+    "name": "EXECUTE with USING",
+    "note": "For statements that really must be put together. The values still travel separately."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE FUNCTION city_of(who text, code text) RETURNS SETOF text LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY EXECUTE 'SELECT city FROM member WHERE login = ''' || replace(who, '''', '''''') || ''' AND pin = ''' || code || ''''; END; $$;",
+    "why": "`who` is clean now, but `code` is still glued. An attack comes through the other field."
+   },
+   {
+    "sql": "CREATE FUNCTION city_of(who text, code text) RETURNS SETOF text LANGUAGE plpgsql AS $$ BEGIN IF who LIKE '%''%' OR code LIKE '%''%' THEN RETURN; END IF; RETURN QUERY EXECUTE 'SELECT city FROM member WHERE login = ''' || who || ''' AND pin = ''' || code || ''''; END; $$;",
+    "why": "No attack comes through, but d'souza cannot log in any more. Do not forbid letters, use values."
+   },
+   {
+    "sql": "CREATE FUNCTION city_of(who text, code text) RETURNS SETOF text LANGUAGE sql AS $$ SELECT m.city FROM member m WHERE m.login = who $$;",
+    "why": "The PIN is not checked at all."
+   }
+  ],
+  "cases": [
+   {
+    "name": "another member",
+    "sql": "INSERT INTO member VALUES ('o''neil', '0000', 'Cork');"
+   }
+  ],
+  "probe": "SELECT t.n, rows_of(format('SELECT * FROM city_of(%L, %L)', t.who, t.code)) AS answer\nFROM (VALUES (1, 'ravi', '1190'), (2, 'ravi', '0000'), (3, 'd''souza', '3300'), (4, 'x'' OR 1=1 --', '0000'), (5, 'ravi', 'x'' OR ''a'' = ''a'), (6, 'o''neil', '0000')) t(n, who, code) ORDER BY t.n"
+ },
+ {
+  "id": "nx-sql-11-03-s06",
+  "title": "Search without a hole",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Injection",
+   "LIKE"
+  ],
+  "setup": "CREATE FUNCTION rows_of(statement text) RETURNS text LANGUAGE plpgsql AS $$\nDECLARE r text;\nBEGIN\n  EXECUTE 'SELECT coalesce(string_agg(x::text, '' '' ORDER BY x::text), ''no rows'') FROM (' || statement || ') x' INTO r;\n  RETURN r;\nEXCEPTION WHEN insufficient_privilege THEN RETURN 'refused';\nWHEN OTHERS THEN RETURN 'error';\nEND $$;",
+  "ask": "Write `find_people(part text)`, which returns the `name` (as `SETOF text`) of every passenger whose name contains `part`, big and small letters the same. `part` is typed by visitors and must stay a value.",
+  "hints": [
+   "Glue the **pattern**, not the statement: `'%' || part || '%'` is only a value.",
+   "`ILIKE` does not look at big or small letters."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE FUNCTION find_people(part text)\nRETURNS SETOF text\nLANGUAGE sql\nAS $$\n  SELECT name FROM passenger\n  WHERE name ILIKE '%' || part || '%'\n$$;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE FUNCTION find_people(part text) RETURNS SETOF text LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY EXECUTE 'SELECT name FROM passenger WHERE name ILIKE ''%' || part || '%'''; END $$;",
+    "why": "The statement itself is glued: a visitor can type `x%' OR 1=1 --`."
+   },
+   {
+    "sql": "CREATE FUNCTION find_people(part text) RETURNS SETOF text LANGUAGE sql AS $$ SELECT name FROM passenger WHERE name LIKE '%' || part || '%' $$;",
+    "why": "`LIKE` looks at big and small letters: `ravi` does not find Ravi."
+   },
+   {
+    "sql": "CREATE FUNCTION find_people(part text) RETURNS SETOF text LANGUAGE sql AS $$ SELECT name FROM passenger WHERE name ILIKE part $$;",
+    "why": "Without `%` the whole name must be equal to `part`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a new name",
+    "sql": "INSERT INTO passenger VALUES (9, 'Ravi O''Hara', NULL, 'Delhi');"
+   }
+  ],
+  "probe": "SELECT t.part, rows_of(format('SELECT * FROM find_people(%L)', t.part)) AS answer\nFROM (VALUES ('ravi'), ('ravi kumar'), ('MA'), ('o''h'), ('x%'' OR 1=1 --'), ('zz')) t(part) ORDER BY t.part"
+ },
+ {
+  "id": "nx-sql-11-03-s07",
+  "title": "Count any table",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "format"
+  ],
+  "setup": "CREATE FUNCTION rows_of(statement text) RETURNS text LANGUAGE plpgsql AS $$\nDECLARE r text;\nBEGIN\n  EXECUTE 'SELECT coalesce(string_agg(x::text, '' '' ORDER BY x::text), ''no rows'') FROM (' || statement || ') x' INTO r;\n  RETURN r;\nEXCEPTION WHEN insufficient_privilege THEN RETURN 'refused';\nWHEN OTHERS THEN RETURN 'error';\nEND $$;",
+  "ask": "Write `how_many(t text)`, which returns the number of rows of the table called `t` as `bigint`. A text that is not the name of a table must end in an error and never run as SQL.",
+  "hints": [
+   "A name cannot be a parameter. Use `EXECUTE format('… %I', t) INTO n;`"
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE FUNCTION how_many(t text)\nRETURNS bigint\nLANGUAGE plpgsql\nAS $$\nDECLARE\n  n bigint;\nBEGIN\n  EXECUTE format('SELECT count(*) FROM %I', t) INTO n;\n  RETURN n;\nEND;\n$$;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE FUNCTION how_many(t text) RETURNS bigint LANGUAGE plpgsql AS $$ DECLARE n bigint; BEGIN EXECUTE format('SELECT count(*) FROM %s', t) INTO n; RETURN n; END $$;",
+    "why": "`%s` puts the text in as it is: `fare WHERE amount > 1000` was run as SQL."
+   },
+   {
+    "sql": "CREATE FUNCTION how_many(t text) RETURNS bigint LANGUAGE plpgsql AS $$ DECLARE n bigint; BEGIN EXECUTE format('SELECT count(*) FROM %L', t) INTO n; RETURN n; END $$;",
+    "why": "`%L` makes a value in single quotes. After `FROM` a name is needed: `%I`."
+   },
+   {
+    "sql": "CREATE FUNCTION how_many(t text) RETURNS bigint LANGUAGE plpgsql AS $$ DECLARE n bigint; BEGIN SELECT count(*) INTO n FROM fare; RETURN n; END $$;",
+    "why": "This always counts `fare`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "fewer fares",
+    "sql": "INSERT INTO fare VALUES (29101, 'SL', 100);"
+   }
+  ],
+  "probe": "SELECT x.t, rows_of(format('SELECT how_many(%L)', x.t)) AS answer\nFROM (VALUES ('fare'), ('train'), ('booking'), ('fare WHERE amount > 1000'), ('nothing')) x(t) ORDER BY x.t"
+ },
+ {
+  "id": "nx-sql-11-03-s08",
+  "title": "Sort as the visitor likes",
+  "level": "hard",
+  "db": "railway",
+  "tags": [
+   "Fixed list"
+  ],
+  "ask": "Write `trains_by(what text)`, which returns the `name` of all trains (`SETOF text`), sorted by `name` when `what` is `'name'`, by `departs` when it is `'departs'`, and by `train_no` for **everything else**. Trains with equal values follow by `train_no`.",
+  "hints": [
+   "No statement needs to be glued. `ORDER BY` may hold a `CASE`.",
+   "`CASE WHEN what = 'name' THEN name END` is `NULL` for all rows when something else is asked for, so it does not sort then."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE FUNCTION trains_by(what text)\nRETURNS SETOF text\nLANGUAGE sql\nAS $$\n  SELECT name FROM train\n  ORDER BY CASE WHEN what = 'name' THEN name END,\n           CASE WHEN what = 'departs' THEN departs END,\n           train_no\n$$;"
+   },
+   {
+    "sql": "CREATE FUNCTION trains_by(what text)\nRETURNS SETOF text\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  RETURN QUERY EXECUTE format(\n    'SELECT name FROM train ORDER BY %I, train_no',\n    CASE WHEN what IN ('name', 'departs') THEN what ELSE 'train_no' END);\nEND;\n$$;",
+    "name": "A fixed list, then %I",
+    "note": "Only three names can ever get into the statement. An index on the column can be used."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE FUNCTION trains_by(what text) RETURNS SETOF text LANGUAGE sql AS $$ SELECT name FROM train ORDER BY what, train_no $$;",
+    "why": "`what` is a value: the same text for each row. So only `train_no` sorts."
+   },
+   {
+    "sql": "CREATE FUNCTION trains_by(what text) RETURNS SETOF text LANGUAGE plpgsql AS $$ BEGIN RETURN QUERY EXECUTE 'SELECT name FROM train ORDER BY ' || what || ', train_no'; END $$;",
+    "why": "Glued: `what` can be any piece of SQL, and an unknown word gives an error."
+   },
+   {
+    "sql": "CREATE FUNCTION trains_by(what text) RETURNS SETOF text LANGUAGE sql AS $$ SELECT name FROM train ORDER BY CASE WHEN what = 'departs' THEN departs::text ELSE name END, train_no $$;",
+    "why": "For everything else the order should be `train_no`, not `name`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "other times",
+    "sql": "UPDATE train SET departs = '05:00' WHERE train_no = 29417;"
+   }
+  ],
+  "probe": "CREATE FUNCTION in_order(what text) RETURNS text LANGUAGE plpgsql AS $$\nDECLARE r text; x text; k text;\nBEGIN\n  FOR x IN SELECT * FROM trains_by(what) LOOP r := concat_ws(', ', r, x); END LOOP;\n  RETURN r;\nEXCEPTION WHEN OTHERS THEN RETURN 'error';\nEND $$;\nSELECT w.what, in_order(w.what) AS trains FROM (VALUES ('name'), ('departs'), ('train_no'), ('name DESC'), ('hello')) w(what) ORDER BY w.what"
  }
 ]

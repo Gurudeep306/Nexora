@@ -1,0 +1,22 @@
+{
+ "kind": "sql",
+ "view": "inject/login",
+ "title": "A number needs no quote",
+ "data": {
+  "setup": "CREATE TABLE ticket (pnr integer PRIMARY KEY, name text);\nINSERT INTO ticket VALUES (4101, 'Asha'), (4104, 'Ravi'), (4105, 'Meera');",
+  "member": "SELECT * FROM ticket ORDER BY pnr",
+  "template": "SELECT pnr, name FROM ticket WHERE pnr = §",
+  "tries": [
+   "4101 OR 1=1",
+   "4101"
+  ],
+  "asks": {
+   "t1": "SELECT pnr, name FROM ticket WHERE pnr = 4101",
+   "t0": "SELECT pnr, name FROM ticket WHERE pnr = 4101 OR 1=1"
+  },
+  "start": "The program puts the typed number after the =. There are no quotes that could be closed.",
+  "name": "ticket",
+  "label": "Typed as the PNR",
+  "number": true
+ }
+}

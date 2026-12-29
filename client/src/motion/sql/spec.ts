@@ -10,6 +10,7 @@ import { views as change } from './views/change.ts'
 import { views as compare } from './views/compare.ts'
 import { views as engine } from './views/engine.ts'
 import { views as groups } from './views/groups.ts'
+import { views as inject } from './views/inject.ts'
 import { views as joins } from './views/joins.ts'
 import { views as lens } from './views/lens.ts'
 import { views as nested } from './views/nested.ts'
@@ -22,7 +23,7 @@ import { views as story } from './views/story.ts'
 import { views as windows } from './views/windows.ts'
 
 /** One file per part of the course, and four that all of them use; SqlFigure.tsx loads only the one a figure needs. */
-export const MODULES: Record<string, Views> = { change, compare, lens, story, engine, groups, joins, languages, nested, patterns, rows, schema, sessions, windows }
+export const MODULES: Record<string, Views> = { change, compare, lens, story, engine, groups, inject, joins, languages, nested, patterns, rows, schema, sessions, windows }
 export const viewOf = (name: string): View | undefined => {
   const [file, v] = String(name).split('/')
   return Object.hasOwn(MODULES, file) && Object.hasOwn(MODULES[file], v ?? '') ? MODULES[file][v] : undefined

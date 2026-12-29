@@ -592,5 +592,352 @@
    "ex-race"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-03-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "A role shall run only this:\n\n```sql\nUPDATE run\nSET seats_left =\n  seats_left - 1\nWHERE train_no = 29101;\n```\n\nWhich rights does it need?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`UPDATE` on `run`"
+   },
+   {
+    "l": "B",
+    "t": "`SELECT` on `run`"
+   },
+   {
+    "l": "C",
+    "t": "`INSERT` on `run`"
+   },
+   {
+    "l": "D",
+    "t": "`DELETE` on `run`"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "`UPDATE` on `run`, because rows are changed.",
+   "`SELECT` on `run`, because `seats_left` and `train_no` are read.",
+   "No row is added or removed, so no `INSERT` and no `DELETE`."
+  ],
+  "concept": "What stands in `WHERE` or on the right of `=` is read.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "PostgreSQL keeps versions of rows inside, but the right that is asked for is `UPDATE`."
+   },
+   {
+    "answer": "D",
+    "why": "Nothing is removed."
+   }
+  ],
+  "blocks": [
+   "trick-verbs",
+   "ex-least"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-03-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "```sql\nGRANT SELECT ON booking\n  TO asha;\nGRANT SELECT ON booking\n  TO counter;\nGRANT counter TO asha;\nREVOKE SELECT ON booking\n  FROM asha;\n```\n\nMay `asha` still read `booking`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "No, `REVOKE` was the last word"
+   },
+   {
+    "l": "B",
+    "t": "Yes, as a member of `counter`"
+   },
+   {
+    "l": "C",
+    "t": "Only with `WITH GRANT OPTION`"
+   },
+   {
+    "l": "D",
+    "t": "The third statement gives an error"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The last line removes only the right that was given to `asha` herself.",
+   "`asha` is a member of `counter`, and `counter` still has the right."
+  ],
+  "concept": "`REVOKE` closes one way, not all ways.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "`REVOKE` is not a ban. The way over the group is still open."
+   },
+   {
+    "answer": "C",
+    "why": "No option is needed to use a right."
+   },
+   {
+    "answer": "D",
+    "why": "Several rights side by side are no error."
+   }
+  ],
+  "blocks": [
+   "ex-revoke",
+   "ex-group"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-03-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`boss` owns the table `pay` and the ordinary view `names` on it. `guide` has `SELECT` on `names` only. The owner then runs `REVOKE ALL ON pay FROM guide`. What does `SELECT * FROM names` give `guide`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "All rows of the view"
+   },
+   {
+    "l": "B",
+    "t": "Permission denied for `pay`"
+   },
+   {
+    "l": "C",
+    "t": "An empty table"
+   },
+   {
+    "l": "D",
+    "t": "It works only until `guide` logs in again"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "`guide` never had a right to `pay`, so nothing changes.",
+   "The view reads `pay` with the rights of `boss`, its owner."
+  ],
+  "concept": "The view asks with the rights of its owner.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "That would be so for a view with `security_invoker = true`."
+   },
+   {
+    "answer": "C",
+    "why": "A view does not hide rows by itself."
+   },
+   {
+    "answer": "D",
+    "why": "A right to a table and a right to a view are separate."
+   }
+  ],
+  "blocks": [
+   "fig-part",
+   "ex-invoker"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-03-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`trip` has 9 rows. 4 have `owner = 'ravi'`, 2 have `owner = NULL`, 3 belong to others. Row level security is enabled with\n\n```sql\nCREATE POLICY own ON trip\nUSING (owner = current_user);\n```\n\n`ravi` has `SELECT` on `trip` and is not its owner. How many rows does `SELECT * FROM trip` give `ravi`?",
+  "answer": 4,
+  "solution": [
+   "The condition is added like a `WHERE`.",
+   "`NULL = 'ravi'` is not true, so these 2 rows are left out.",
+   "4 rows."
+  ],
+  "concept": "A policy lets a row through only when the condition is true.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "Rows without an owner do not pass: the condition is not known there."
+   },
+   {
+    "answer": 9,
+    "why": "Without a policy it would be 9."
+   }
+  ],
+  "blocks": [
+   "ex-policy"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-03-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`member` has 5 rows. One of them is `login = 'ravi'`, `pin = '1190'`. The program sends\n\n```text\nSELECT * FROM member\nWHERE pin = '0000' AND login = '§'\n```\n\nand puts `x' OR login <> 'ravi` in the place of §. Nobody has the PIN 0000. How many rows come back?",
+  "answer": 4,
+  "solution": [
+   "It becomes `WHERE pin = '0000' AND login = 'x' OR login <> 'ravi'`.",
+   "`AND` comes first: `(pin = '0000' AND login = 'x') OR login <> 'ravi'`.",
+   "The first part is never true. The second holds for the 4 others."
+  ],
+  "concept": "Put the text in, then set the brackets: `AND` before `OR`.",
+  "common_wrong": [
+   {
+    "answer": 0,
+    "why": "The PIN belongs only to the part before `OR`."
+   },
+   {
+    "answer": 5,
+    "why": "`login <> 'ravi'` leaves Ravi out."
+   }
+  ],
+  "blocks": [
+   "ex-and"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-03-q06",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "`x` comes from a visitor. Which lines can be attacked?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`EXECUTE 'SELECT * FROM t WHERE a = ''' || x || ''''`"
+   },
+   {
+    "l": "B",
+    "t": "`EXECUTE 'SELECT * FROM t LIMIT ' || x`, where `x` is a text"
+   },
+   {
+    "l": "C",
+    "t": "`EXECUTE 'SELECT * FROM t WHERE a = $1' USING x`"
+   },
+   {
+    "l": "D",
+    "t": "`EXECUTE format('SELECT * FROM t WHERE a = %s', x)`"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "(A) and (B) glue `x` into the text. For the number no quote is needed.",
+   "(C) sends `x` as a value.",
+   "(D) `%s` puts the letters in as they are. `%I` or `%L` would add quotes."
+  ],
+  "concept": "Look for text that is put together, not for the word login.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "`USING` hands `x` over as a value, after the statement was read."
+   }
+  ],
+  "blocks": [
+   "trick-glue",
+   "ex-format"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-03-q07",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A page sorts trains. The visitor picks the column, and “up” or “down”. Which plan is right?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Both as parameters"
+   },
+   {
+    "l": "B",
+    "t": "Both with `%I`"
+   },
+   {
+    "l": "C",
+    "t": "The column with `%I`, the direction from a fixed list"
+   },
+   {
+    "l": "D",
+    "t": "Glue both, after removing all quotes"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "A column is a name: `%I`, or a fixed list.",
+   "“up” and “down” are words of SQL (`ASC`, `DESC`). They come from a fixed list in the program.",
+   "A parameter can stand only for a value."
+  ],
+  "concept": "Value: parameter. Name: `%I`. Word: list.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "`ORDER BY $1` sorts by one fixed text. The order does not change."
+   },
+   {
+    "answer": "B",
+    "why": "`\"DESC\"` in double quotes is the name of a column, not a direction."
+   },
+   {
+    "answer": "D",
+    "why": "Without quotes in it, `(SELECT …)` is still possible."
+   }
+  ],
+  "blocks": [
+   "trick-place"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-03-q08",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "A shop glues input into its queries. Its role has only `SELECT` on `product` and `INSERT` on `orders`. Which attacks still work?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Reading products that are hidden on the page"
+   },
+   {
+    "l": "B",
+    "t": "Deleting old orders"
+   },
+   {
+    "l": "C",
+    "t": "Reading the table `customer`"
+   },
+   {
+    "l": "D",
+    "t": "`DROP TABLE product`"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "solution": [
+   "(A) `UNION SELECT` or `OR 1=1` on `product` is within the rights.",
+   "(B), (C) and (D) need rights the role does not have. The second wall holds."
+  ],
+  "concept": "Few rights do not stop the injection. They make the damage small.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "No `DELETE` on any table."
+   },
+   {
+    "answer": "C",
+    "why": "No `SELECT` on `customer`."
+   },
+   {
+    "answer": "D",
+    "why": "Only the owner may drop a table."
+   }
+  ],
+  "blocks": [
+   "trick-verbs",
+   "trick-glue"
+  ],
+  "source": "nexora"
  }
 ]

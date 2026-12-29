@@ -165,6 +165,13 @@ PostgreSQL gives for that part. `questions`: `[{ name, say, algebra, calculus, s
 | `schema/flow` | a script, statement by statement: `read` lights the cells that are read, `from` lets a value travel from cell to cell, `links` draws the pairs | `sql-09-d-update` |
 | `schema/refused` | a task: which statements go through? | `sql-09-c-ex-task` |
 
+Programs, users and injection (chapter 11):
+
+| View | Draws | Example |
+|---|---|---|
+| `engine/program` | a PL/pgSQL program line by line, with its variables, a cursor's finger and the rows it hands out. Written by `_checks/sql/ch11_programs.py --write`, which lets PostgreSQL note every line; never by hand | `sql-11-refund` |
+| `inject/login` | the reader types into a form; the text becomes part of a statement or a parameter, and NexoraDB runs it. Red letters are read as SQL. `tries` are answered by PostgreSQL as well (`asks.t0`, `t1` …), and both must agree | `sql-11-login` |
+
 **Limits, checked by the build:** 14 steps, 3 panels a step, title 60 letters, reason 260, hint 160. It must fit a stage of **238 px** (a folded example
 on a phone), or 328 px with `"wide": true` for a figure that is never folded. No text under 11 px.
 

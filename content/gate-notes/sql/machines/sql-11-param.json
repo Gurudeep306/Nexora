@@ -1,0 +1,87 @@
+{
+ "kind": "sql",
+ "view": "story/tell",
+ "title": "First the statement, then the value",
+ "hint": "Every programming language can do this. The sign is ?, $1 or :name.",
+ "wide": true,
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE member (login text PRIMARY KEY, pin text, city text);\nINSERT INTO member VALUES ('asha', '4821', 'Delhi'), ('meera', '7745', 'Mumbai'), ('ravi', '1190', 'Jaipur');\nPREPARE find (text) AS\n  SELECT login, city FROM member WHERE login = $1;",
+  "keys": {
+   "m": [
+    "login"
+   ],
+   "good": [
+    "login"
+   ],
+   "bad": [
+    "login"
+   ]
+  },
+  "asks": {
+   "m": "SELECT login, city FROM member ORDER BY login",
+   "good": "EXECUTE find('ravi')",
+   "bad": "EXECUTE find(''' OR 1=1 --')",
+   "sent": "SELECT ''' OR 1=1 --' AS \"$1\""
+  },
+  "steps": [
+   {
+    "title": "The statement is read without any value",
+    "text": "The database now knows what will happen: compare login with one text. That is fixed.",
+    "sql": "PREPARE find (text) AS\n  SELECT login, city FROM member WHERE login = $1",
+    "lit": [
+     "$1"
+    ],
+    "show": [
+     {
+      "of": "m",
+      "name": "member"
+     }
+    ]
+   },
+   {
+    "title": "The value comes later",
+    "text": "ravi takes the place of $1.",
+    "sql": "EXECUTE find('ravi')",
+    "lit": [
+     "'ravi'"
+    ],
+    "show": [
+     {
+      "of": "m",
+      "name": "member",
+      "lit": {
+       "ravi": "now"
+      }
+     },
+     {
+      "of": "good",
+      "name": "the answer"
+     }
+    ]
+   },
+   {
+    "title": "The same with a nasty text",
+    "text": "It is compared letter by letter with every login. It is not read as SQL, because all reading is over.",
+    "sql": "EXECUTE find(''' OR 1=1 --')",
+    "show": [
+     {
+      "of": "m",
+      "name": "member"
+     },
+     {
+      "of": "sent",
+      "name": "the value",
+      "lit": {
+       "$1": "now"
+      }
+     },
+     {
+      "of": "bad",
+      "name": "the answer"
+     }
+    ]
+   }
+  ]
+ }
+}
