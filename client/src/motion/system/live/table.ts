@@ -10,11 +10,15 @@ export const R = 5.98
 export const RING = R * 0.63
 export const PLATE = 1.32
 
-const round = (outline: [number, number][], steps = 96) => new LatheGeometry(outline.map(([r, y]) => new Vector2(r, y)), steps)
+function round(outline: [number, number][], steps = 96): BufferGeometry {
+  const g = new LatheGeometry(outline.map(([r, y]) => new Vector2(r, y)), steps)
+  // A column that stands on an axis up to a rounding error lets the dark through as a line of specks.
+  return g.rotateY(0.013)
+}
 
 /** The top: its picture lies on it from above. */
 export function top(): BufferGeometry {
-  const g = round([[0.001, -0.24], [R - 0.1, -0.24], [R - 0.02, -0.2], [R, -0.12], [R - 0.03, -0.05], [R - 0.1, 0], [0.001, 0]], 160)
+  const g = round([[0.001, -0.24], [R - 0.1, -0.24], [R - 0.02, -0.2], [R, -0.12], [R - 0.03, -0.05], [R - 0.1, 0], [4, 0], [2, 0], [0.4, 0], [0, 0]], 160)
   const p = g.getAttribute('position')
   const uv = new Float32Array(p.count * 2)
   for (let i = 0; i < p.count; i++) uv.set([0.5 + p.getX(i) / 12.4, 0.5 - p.getZ(i) / 12.4], i * 2)
@@ -91,10 +95,10 @@ export function leaves(): BufferGeometry {
 
 const matter = (color: number, roughness: number, metalness = 0, more: Partial<MeshPhysicalMaterial> = {}) => new MeshPhysicalMaterial({ color, roughness, metalness, ...more })
 export const materials = () => ({
-  wood: grainy(matter(0xffe9d6, 0.5, 0, { envMapIntensity: 0.32, clearcoat: 0.12, clearcoatRoughness: 0.45 }), { grain: 0.004, scale: 7, spread: 0.12 }),
+  wood: matter(0xffe9d6, 0.5, 0, { envMapIntensity: 0.32, clearcoat: 0.12, clearcoatRoughness: 0.45 }),
   china: matter(0xcfcdc6, 0.18, 0, { envMapIntensity: 0.75, clearcoat: 0.7, clearcoatRoughness: 0.08 }),
   rim: matter(0x1d2f4e, 0.3),
-  steel: grainy(matter(0xc4c8cd, 0.2, 1), { grain: 0.001, scale: 30, spread: 0.08 }),
+  steel: grainy(matter(0xd6d9dc, 0.36, 0.82), { grain: 0.001, scale: 30, spread: 0.08 }),
   noodle: matter(0xe2ab4e, 0.4, 0, { clearcoat: 0.35, clearcoatRoughness: 0.3 }),
   sauce: matter(0x9c1f0c, 0.26, 0, { clearcoat: 0.6, clearcoatRoughness: 0.15 }),
   leaf: matter(0x2d6b1c, 0.42),
