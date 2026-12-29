@@ -85,10 +85,12 @@ const path = view<Path>({
         f.step(`Begin at ${t}`, `Each table of the path gets one line. ${q.path.length > 1 ? `${q.path.length} tables need ${q.path.length - 1} join${q.path.length > 2 ? 's' : ''}.` : 'All facts stand in one table, so there is nothing to join.'}`, [map([t]), sql(lines[0])], { result: '1 table' })
         return
       }
-      const k = keys.find((x) => (x.a === t && here.has(x.b)) || (x.b === t && here.has(x.a)))
+      const fit = keys.filter((x) => (x.a === t && here.has(x.b)) || (x.b === t && here.has(x.a)))
+      const line = text.slice(lines[i].from, lines[i].to)
+      const k = fit.find((x) => new RegExp(`\\b${x.ac}\\b`).test(line)) ?? fit[0]
       if (!k) throw new Error(`no foreign key leads from ${[...here].join(', ')} to ${t}`)
       here.add(t)
-      f.step(`Bring in ${t}`, `The arrow is a foreign key: ${k.a}.${k.ac} names a row of ${k.b}. Its two ends are the condition after ON.`, [map([t], `${k.a}>${k.b}`), sql(lines[i], i)], { result: `${i + 1} tables` })
+      f.step(`Bring in ${t}`, `The arrow is a foreign key: ${k.a}.${k.ac} names a row of ${k.b}${/\bAND\b/.test(line) ? ', together with the other columns of the key' : ''}. Its two ends are the condition after ON.`, [map([t], `${k.a}>${k.b}`), sql(lines[i], i)], { result: `${i + 1} tables` })
       used.add(`${k.a}>${k.b}`)
     })
     const got = d.got![q.of]
@@ -188,7 +190,7 @@ const climb = view<Climb>({
       if ((here === null ? null : nameOf.get(here)) !== v) throw new Error(`the drawing is at ${here}, PostgreSQL says ${v}`)
       const tree: StatesPanel = {
         id: 'tree', kind: 'states', markers: [],
-        boxes: people.map((r) => ({ id: r[1]!, short: r[1]![0], at: at.get(r[0]!)!, tone: r[0] === here ? 'now' : been.includes(r[0]!) ? 'seen' : undefined })),
+        boxes: people.map((r) => ({ id: r[1]!, at: at.get(r[0]!)!, tone: r[0] === here ? 'now' : been.includes(r[0]!) ? 'seen' : undefined })),
         arrows: people.filter((r) => r[2] !== null).map((r) => ({ a: r[1]!, b: nameOf.get(r[2]!)!, tone: been.includes(r[0]!) && been.includes(r[2]!) ? (r[2] === here && been.at(-2) === r[0] ? 'now' : 'seen') : undefined })),
       }
       const q: SqlPanel = { id: 'q', kind: 'sql', beside: true, text, lit: [...lines.slice(0, i).map((x) => ({ ...x, tone: 'seen' as const })), { ...l, tone: 'now' as const }] }
@@ -247,7 +249,7 @@ const ways = view<Ways>({
       const [a, b] = [new Set(pairs.map((p) => p[0].join('>'))), new Set(pairs.map((p) => p[1].join('>')))]
       f.step(`Change at ${mid}`, `${a.size} in, ${b.size} out${a.size * b.size === pairs.length ? `: ${a.size} × ${b.size} = ${pairs.length}` : `: ${pairs.length} of these use a new arrow`}. The place in the middle joins them, and is not printed.`, [map((x, y) => a.has(`${x}>${y}`) || b.has(`${x}>${y}`), mid), out(k)], { result: rowsOf(found.length) })
     }
-    f.step('No other place joins two arrows', `At the other ${none} places nothing arrives, or nothing ${fresh.size ? 'new ' : ''}goes on. The answer is complete.`, [map(() => false), out(-1)], { result: rowsOf(found.length) })
+    f.step(none ? 'No other place joins two arrows' : 'All places are done', `${none ? `At the other ${none === 1 ? 'place' : `${none} places`} nothing arrives, or nothing ${fresh.size ? 'new ' : ''}goes on. ` : 'Every place has been looked at. '}The answer is complete.`, [map(() => false), out(-1)], { result: rowsOf(found.length) })
     const bag = (x: (string | null)[][]) => x.map((y) => y.join('>')).sort().join()
     if (bag(found.map((x) => x.row)) !== bag(d.got!.v.rows)) throw new Error(`the drawing finds ${bag(found.map((x) => x.row))}, PostgreSQL ${bag(d.got!.v.rows)}`)
     return f.done()

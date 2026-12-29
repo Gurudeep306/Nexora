@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Teachers and their heads",
+  "hint": "Three teachers have no head. LEFT JOIN keeps them.",
+  "data": {
+    "db": "college",
+    "sql": "SELECT t.name, h.name AS head\nFROM teacher t\nLEFT JOIN teacher h ON h.teacher_id = t.head_id"
+  }
+}

@@ -16,19 +16,19 @@ sources:
 updated: "2026-12-28"
 ---
 
-“Who is in the Databases class?” The teacher wants a list of names. The names stand in `student`, the title in `course`. You can join two tables by now, so you look for the value that both share. **There is none that says who takes what.**
+The train Western Night is two hours late. “Send a message to everybody who travels on it.” The names of the passengers stand in `passenger`, the name of the train in `train`. You can join two tables by now, so you look for the value that both share. **There is none that says who takes which train.**
 
 Scope: **GATE 2027**, and the usual first task of an SQL interview.
 
 :::why{#why}
-- **The problem:** One student takes many courses, and one course has many students. The names are in one table, the titles in another.
-- **The obvious way:** Put a column `course_id` into `student`. Then the two tables touch.
-- **Where it hurts:** Asha takes three courses, and one cell holds one value. Three rows for Asha would repeat her name, her department and her cgpa three times.
-- **The idea:** Give each pair “this student, this course” a row of its own, in a table between the two. A question then walks from table to table, one join for each step.
+- **The problem:** One passenger takes many trains, and one train has many passengers. Their names are in two different tables.
+- **The obvious way:** Put a column `train_no` into `passenger`. Then the two tables touch.
+- **Where it hurts:** Asha Verma has booked three trains, and one cell holds one value. Three rows for Asha would repeat name, phone and city three times.
+- **The idea:** Give each pair “this passenger, this train” a row of its own, in a table between the two. A question then walks from table to table, one join for each step.
 :::
 
 :::terms{#terms}
-- **Table in between:** A table whose rows only connect two others, as `enrolled` connects a student with a course. Books call it a junction table.
+- **Table in between:** A table whose rows connect two others, as `booking` connects a passenger with a train. Books call it a junction table.
 - **Many to many:** One row here can have many partners there, and the other way round.
 - **Path:** The tables from one fact of the question to the other, each touching the next.
 - **Two roads:** Two different ways to join the same two tables. They answer different questions.
@@ -36,36 +36,36 @@ Scope: **GATE 2027**, and the usual first task of an SQL interview.
 
 ## A road that looks right
 
-`student` and `course` do have a column in common: `dept_id`. So why not join on that? Ask for the courses of Omar in both ways.
+`passenger` has a `city`, and `station` has one too. From the station you reach its trains. So why not go that way? Ask for the trains of Meera Nair in both ways.
 
 :::machine{#fig-guess spec="sql-04-m-guess" depth="quick"}
 :::
 
 - Both queries run. Nothing warns you.
-- `dept_id` in `course` says which department **owns** the course. It says nothing about who takes it.
+- `city` in `passenger` says where somebody **lives**. It says nothing about the trains they take.
 - A common column is not enough. The path must mean what the question means.
 
 ## Follow the numbers, by hand
 
-Now find the names for Databases on paper. A third list is on the table: one line for each student in each course.
+Now find the passengers of the Western Night on paper. A third list is on the table: one line for each booking.
 
 :::machine{#fig-by-hand spec="sql-04-m-by-hand" depth="quick"}
 :::
 
-1. Find the title. Read its code: `C1`.
-2. In the list between them, take the lines with `C1`. Read their roll numbers.
-3. Look up these numbers in the list of students. Read the names.
+1. Find the train. Read its number: 29417.
+2. In the list between them, take the lines with 29417. Read the numbers of the passengers.
+3. Look up these numbers in the list of passengers. Read the names.
 
 SQL needs the same three tables, and one condition for each step between them:
 
-:::sql{#sql-first db="college" title="Students and marks in Databases"}
+:::sql{#sql-first db="railway" title="Passengers of the Western Night"}
 ```sql
-SELECT s.name, e.marks
-FROM student s
-JOIN enrolled e ON e.roll = s.roll
-JOIN course c ON c.course_id = e.course_id
-WHERE c.title = 'Databases'
-ORDER BY s.roll;
+SELECT p.name, p.phone, b.seat_no
+FROM passenger p
+JOIN booking b ON b.pid = p.pid
+JOIN train t ON t.train_no = b.train_no
+WHERE t.name = 'Western Night'
+ORDER BY p.pid;
 ```
 :::
 
@@ -74,7 +74,7 @@ A join of three tables is two ordinary joins. The first makes **one** wider tabl
 :::
 
 :::world{#world}
-- **A shop:** Customer, order, line of the order, product. “What do people in Delhi buy?” walks through all four.
+- **A college:** Student, enrolment, course. “Who learns from this teacher?” walks through all of them.
 - **A film site:** Film, cast, actor. The cast table holds only pairs of numbers.
 - **Rights at work:** User, role of the user, role, permission. Each click on a page may ask this path.
 - **When not to:** Do not add a table from which you need neither a column nor a filter, and which does not lie on the path. It can only lose or repeat rows.
@@ -92,27 +92,29 @@ A join of three tables is two ordinary joins. The first makes **one** wider tabl
 
 **Rule:** $n$ tables need at least $n - 1$ conditions between them. With fewer, one table is connected to nothing, and its rows are multiplied into the answer.
 
-::::example{#ex-path level="medium" title="From the words to the joins" depth="quick"}
-“Print the names of the students who have more than 80 marks in a course given by Leela.”
+You may skip a table that only hands a value on. `booking` and `train` both hold `train_no`, so `run` is needed only if you ask for something of the run.
 
-:::step{why="Underline each fact and write its table beside it. Names of people stand in two tables here, so be exact."}
-Student's name: `student`. Marks: `enrolled`. Leela: `teacher`.
+::::example{#ex-path level="medium" title="From the words to the joins" depth="quick"}
+“Print the names of the passengers with a confirmed seat on a train that starts in Mumbai.”
+
+:::step{why="Underline each fact and write its table beside it. A city stands in two tables here, so be exact."}
+Passenger's name: `passenger`. Confirmed: `booking`. The city where a train starts: `station`.
 :::
 
-:::step{why="Do these three touch? enrolled touches student, but not teacher. One table is missing."}
-`enrolled.course_id` leads to `course`, and `course.teacher_id` leads to `teacher`.
+:::step{why="Do these three touch? booking touches passenger, but not station. One table is missing."}
+`booking.train_no` leads to `train`, and `train.from_code` leads to `station`.
 :::
 
 :::step{why="Four tables, so three conditions. Count them before you go on."}
-`e.roll = s.roll`, `c.course_id = e.course_id`, `t.teacher_id = c.teacher_id`.
+`b.pid = p.pid`, `t.train_no = b.train_no`, `s.code = t.from_code`.
 :::
 
 :::step{why="Filters and columns come last."}
-`WHERE t.name = 'Leela' AND e.marks > 80`, then `SELECT s.name`.
+`WHERE s.city = 'Mumbai' AND b.status = 'CNF'`, then `SELECT p.name`.
 :::
 
 :::answer
-**Nisha**, with 82 marks in Circuits. `course` gives neither a column nor a filter, but without it the path is broken.
+**Imran Khan**, on the Konkan Superfast. `train` gives neither a column nor a filter, but without it the path is broken.
 :::
 ::::
 
@@ -230,7 +232,7 @@ Club: `m.club = i.club`. Day: `f.day = m.day`. Student: `f.student = i.student`.
 :::
 
 :::answer
-**Asha.** Ravi is in the chess club, but he is free only on Friday. Three tables, and here **three** conditions.
+**Asha.** Ravi is in the chess club, but is free only on Friday. Three tables, and here **three** conditions.
 :::
 ::::
 
@@ -308,7 +310,7 @@ Which students walk to another building for a course? Print their own building a
 
 ## The same names several times
 
-**Picture it:** you ask in the hostel, “Who has a good mark?” Asha answers for Databases, and again for Algorithms. She is one person, but you have heard her name twice.
+**Picture it:** you ask in the hostel, “Who has a good mark?” Asha answers for Databases, and again for Algorithms. It is one person, but you have heard the name twice.
 
 - A join gives one row for each **combination**: here for each mark, not for each student.
 - `DISTINCT` compares the finished rows and keeps one of each.
