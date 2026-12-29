@@ -1,16 +1,25 @@
 /*
-  Operator trees that run on the college's rows (../college.ts). A tree is written as nested lists in a figure file:
+  Operator trees that run on real rows. A tree is written as nested lists in a figure file:
 
-    ["project", "title", ["select", "roll = 1 and marks > 80", ["join", "course_id", "enrolled", "course"]]]
+    ["project", "train.name", ["select", "status = WL", ["join", "train_no", "booking", "train"]]]
 
-  Leaves are tables of the college. A join keeps the shared column once; another name that stands on both sides gets its table's name in front.
+  Leaves are tables of the train bookings (../railway.ts), or of the small college (../college.ts). A join keeps the shared column once; another name that stands on both sides gets its table's name in front.
 */
-import { COLLEGE, type TableName } from '../college.ts'
+import { COLLEGE, table, type Pick, type Table } from '../college.ts'
+import { RAILWAY, rail, type RailTable } from '../railway.ts'
 import type { PlanNode, Value } from '../picture.ts'
 import { passes } from './cost.ts'
 
 export type Plan = string | ['select' | 'project' | 'sort' | 'distinct', string, Plan] | ['join', string, Plan, Plan] | ['product', Plan, Plan]
 export interface Rows { cols: string[]; rows: Value[][] }
+
+const TABLES: Record<string, Table> = { ...COLLEGE, ...RAILWAY }
+/** A base table as a `relations` panel draws it. */
+export const sheet = (name: string, o?: Pick) => (name in RAILWAY ? rail(name as RailTable, o) : table(name as keyof typeof COLLEGE, o))
+export const tableOf = (name: string): Table => {
+  if (!TABLES[name]) throw new Error(`There is no table ${name}.`)
+  return TABLES[name]
+}
 
 const list = (s: string) => s.split(',').map((x) => x.trim())
 export const parts = (cond: string) => cond.split(' and ').map((c) => c.trim())
@@ -33,8 +42,7 @@ const nameOf = (p: Plan): string => (typeof p === 'string' ? p : nameOf(children
 /** One operator on finished inputs. */
 export function apply(p: Plan, input: Rows[]): Rows {
   if (typeof p === 'string') {
-    const t = COLLEGE[p as TableName]
-    if (!t) throw new Error(`The college has no table ${p}.`)
+    const t = tableOf(p)
     return { cols: t.cols.map((c) => c.name), rows: t.rows }
   }
   const [a, b] = input

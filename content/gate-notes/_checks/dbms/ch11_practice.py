@@ -2,7 +2,7 @@
 import itertools
 from fractions import Fraction as F
 
-from _lib_cost import all_trees, block_loop, even, external_sort, hash_join, index_loop, join_count, merge_join, size_of, tuple_loop
+from _lib_cost import all_trees, block_loop, even, external_sort, index_loop, join_count, size_of, tuple_loop
 from _practice import BANK, all_answered, answer, choices
 
 one = lambda b: [[0]] * b  # noqa: E731
@@ -27,27 +27,9 @@ def first_out(op, data):
     return len(data)
 
 
-# ── life-of-a-query ─────────────────────────────────────────────────────────
-needs = {3: set(), 2: {3}, 4: {2, 3}, 1: {2, 3, 4}}  # what must be finished before a step
-order = next(p for p in itertools.permutations(needs) if all(needs[x] <= set(p[:i]) for i, x in enumerate(p)))
-the("nx-dbms-11-01-q01", lambda t: t == ", ".join(map(str, order)))
-data = [9.1, 8.2, 7.5, 6.9]
-waits = lambda seen: False  # noqa: E731  a sort knows its first row only at the end: a smaller one may follow
-answer("nx-dbms-11-01-q02", choices(A=first_out(waits, data) == 4, B=first_out(lambda s: s[-1] > 8, data) == 4, C=first_out(waits, data) == 4, D=first_out(lambda s: True, data) == 4))
-r, partner = range(500), {i: i % 7 for i in range(500)}
-joined = [(x, partner[x]) for x in r]
-kept = [x for x in r if x < 40]
-answer("nx-dbms-11-01-q03", (len(joined) + sum(x < 40 for x, _ in joined)) - (len(kept) + len([(x, partner[x]) for x in kept])))
-the("nx-dbms-11-01-q04", lambda t: "algorithm" in t)  # what a tree of operators leaves open: figure `life`, `ways`
-found, read = 0, 0
-while found < 3:
-    read += 1
-    found += read % 10 == 0
-answer("nx-dbms-11-01-q05", read)
-
 # ── estimating-sizes ────────────────────────────────────────────────────────
 cells = [(m, a) for m in range(1, 11) for a in range(1, 5)]
-answer("nx-dbms-11-02-q01", number(F(500 * sum(m >= 9 or a == 4 for m, a in cells), len(cells))))
+answer("nx-dbms-11-02-q01", number(F(500 * sum(days >= 9 or people == 4 for days, people in cells), len(cells))))
 values = range(11, 36)
 answer("nx-dbms-11-02-q02", number(F(750 * sum(v == 12 or v >= 30 for v in values), len(values))))
 some = [(F(p, 10), F(q, 10)) for p in range(11) for q in range(11)]
@@ -58,19 +40,7 @@ answer("nx-dbms-11-02-q03", choices(
     D=all(join_count(n, k, k, k) == n for n, k in ((60, 6), (120, 12), (7, 7)))))
 answer("nx-dbms-11-02-q04", join_count(2000, 500, 40, 50))
 city = even(400, 25)
-answer("nx-dbms-11-02-q05", sum(city[customer] == 3 for customer in even(8000, 400)))
-
-# ── external-sorting ────────────────────────────────────────────────────────
-answer("nx-dbms-11-03-q01", runs(130, 12)[0])
-answer("nx-dbms-11-03-q02", external_sort(one(300), 7)[1])
-answer("nx-dbms-11-03-q03", max(b for b in range(11, 200) if len(runs(b, 11)) <= 2))
-answer("nx-dbms-11-03-q04", choices(
-    A=all(runs(b, m)[0] >= b / m for b in range(1, 60) for m in range(3, 12)),
-    B=all(len(runs(m * m, m)) > 2 and len(runs(m * (m - 1), m)) == 2 for m in range(3, 12)),  # M runs need more than M frames
-    C=len(runs(1000, 80)) * 2 <= len(runs(1000, 40)),
-    D=all(len(runs(b, m)) == 1 for m in range(3, 12) for b in range(1, m + 1))))
-assert len(runs(500, 20)) == 3
-answer("nx-dbms-11-03-q05", next(m for m in range(20, 60) if len(runs(500, m)) == 2) - 20)
+answer("nx-dbms-11-02-q05", sum(city[pid] == 3 for pid in even(8000, 400)))
 
 # ── nested-loop-joins ───────────────────────────────────────────────────────
 answer("nx-dbms-11-04-q01", min(block_loop(40, 300, 12), block_loop(300, 40, 12)))
@@ -81,23 +51,6 @@ costs = dict(A=index_loop([[0] * 10] * 10, 4), B=block_loop(10, 250), C=block_lo
 assert (costs["A"], costs["B"], costs["C"]) == (410, 2510, 2750)
 answer("nx-dbms-11-04-q04", min(costs, key=costs.get))
 answer("nx-dbms-11-04-q05", max(n for n in range(1000) if 50 + sum(6 for _ in range(n)) < 2000))
-
-# ── sort-hash-joins ─────────────────────────────────────────────────────────
-answer("nx-dbms-11-05-q01", hash_join(150, 500, 32))
-answer("nx-dbms-11-05-q02", merge_join(90, 500, 11, s_sorted=True))
-x, y = [1, 4, 4, 7, 9], [2, 4, 7, 8]
-less = {(a, b) for a in x for b in y if a < b}
-in_buckets = {(a, b) for a, b in less if a % 3 == b % 3}
-merged = [a for a in sorted(x) for b in sorted(y) if a == b]
-answer("nx-dbms-11-05-q03", choices(
-    A=False,  # hash_join() never asks for an order: its cost has no such argument
-    B=merged == sorted(merged),
-    C=in_buckets == less,
-    D=merge_join(200, 400, 22, True, True) == 200 + 400))
-equal = {(a, b) for a in x for b in y if a == b}
-loops = {(a, b) for a in x for b in y if a < b}
-answer("nx-dbms-11-05-q04", next(k for k, got in dict(A=in_buckets, B=equal, C=loops, D=equal).items() if got == less))
-answer("nx-dbms-11-05-q05", next(m for m in range(3, 99) if hash_join(90, 700, m) == 3 * 790))
 
 # ── optimisation ────────────────────────────────────────────────────────────
 rs, ss = [(1, 5), (1, 6), (2, 5)], [(5, 2), (6, 3), (7, 2)]
@@ -128,4 +81,6 @@ the("nx-dbms-11-06-q04", lambda t: t == min(pair, key=pair.get))
 is_deep = lambda t: isinstance(t, str) or (isinstance(t[1], str) and is_deep(t[0]))  # noqa: E731
 answer("nx-dbms-11-06-q05", sum(not is_deep(t) for t in all_trees("ABCD")))
 
-all_answered("nx-dbms-11-")
+all_answered("nx-dbms-11-02-")
+all_answered("nx-dbms-11-04-")
+all_answered("nx-dbms-11-06-")

@@ -6,12 +6,12 @@
   "wide": true,
   "data": {
     "r": {
-      "name": "student",
+      "name": "passenger",
       "n": 6000,
       "b": 200
     },
     "s": {
-      "name": "enrolled",
+      "name": "booking",
       "n": 24000,
       "b": 400
     },

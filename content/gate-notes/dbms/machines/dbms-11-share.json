@@ -2,24 +2,46 @@
   "kind": "database",
   "view": "processing/share",
   "title": "Two conditions paint a field",
-  "hint": "Switch between OR and AND, and move the border.",
+  "hint": "1000 bookings: made 1 to 10 days before the train leaves, for 1 to 5 people.",
   "wide": true,
   "data": {
     "n": 1000,
     "a": {
-      "name": "A",
+      "name": "days",
       "min": 1,
       "max": 10,
       "op": ">",
       "v": 6
     },
     "b": {
-      "name": "B",
+      "name": "people",
       "min": 1,
       "max": 5,
       "op": "=",
       "v": 2
     },
-    "how": "or"
+    "how": "or",
+    "goals": [
+      {
+        "ask": "Keep exactly 40 bookings.",
+        "why": "Two columns of ten and one row of five: with AND, only the small crossing is left.",
+        "solution": {
+          "how": "and",
+          "a": "8"
+        },
+        "least": 40,
+        "most": 40
+      },
+      {
+        "ask": "Keep 800 bookings or more.",
+        "why": "With OR, one wide condition is enough. The second one adds only what the first has missed.",
+        "solution": {
+          "how": "or",
+          "a": "2"
+        },
+        "least": 800,
+        "most": 1000
+      }
+    ]
   }
 }

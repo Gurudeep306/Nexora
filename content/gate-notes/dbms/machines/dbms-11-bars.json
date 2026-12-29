@@ -2,7 +2,7 @@
   "kind": "database",
   "view": "processing/bars",
   "title": "Evenly spread, or not?",
-  "hint": "1000 students from four cities.",
+  "hint": "1000 passengers from four cities.",
   "wide": true,
   "data": {
     "column": "city",

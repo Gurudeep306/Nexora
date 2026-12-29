@@ -9,34 +9,34 @@
         "why": "{rows} rows are made first.",
         "plan": [
           "select",
-          "year = 2 and marks > 70",
+          "city = Mumbai and status = CNF",
           [
             "join",
-            "roll",
-            "student",
-            "enrolled"
+            "pid",
+            "passenger",
+            "booking"
           ]
         ],
-        "now": "⋈ roll"
+        "now": "⋈ pid"
       },
       {
         "title": "One for each side",
-        "why": "year stands in student and marks in enrolled. The join now makes {rows} rows.",
+        "why": "city stands in passenger and status in booking. The join now makes {rows} rows.",
         "plan": [
           "join",
-          "roll",
+          "pid",
           [
             "select",
-            "year = 2",
-            "student"
+            "city = Mumbai",
+            "passenger"
           ],
           [
             "select",
-            "marks > 70",
-            "enrolled"
+            "status = CNF",
+            "booking"
           ]
         ],
-        "now": "⋈ roll"
+        "now": "⋈ pid"
       }
     ]
   }

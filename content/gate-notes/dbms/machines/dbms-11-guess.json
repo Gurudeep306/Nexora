@@ -7,36 +7,36 @@
   "data": {
     "steps": [
       {
-        "title": "Filter on the year",
-        "why": "Before the join, {rows} students are left. But the optimiser may not run the filter to find that out.",
+        "title": "Filter on the city",
+        "why": "Before the join, {rows} passengers are left. But the optimiser may not run the filter to find that out.",
         "plan": [
           "join",
-          "roll",
+          "pid",
           [
             "select",
-            "year = 1",
-            "student"
+            "city = Delhi",
+            "passenger"
           ],
-          "enrolled"
+          "booking"
         ],
-        "now": "σ year = 1",
+        "now": "σ city = Delhi",
         "result": "kept: {rows} of 8"
       },
       {
-        "title": "Filter on the marks",
+        "title": "Filter on the status",
         "why": "Another first step leaves {rows} rows. Which one is better can only be said with numbers for both.",
         "plan": [
           "join",
-          "roll",
+          "pid",
           [
             "select",
-            "marks > 80",
-            "enrolled"
+            "status = WL",
+            "booking"
           ],
-          "student"
+          "passenger"
         ],
-        "now": "σ marks > 80",
-        "result": "kept: {rows} of 12"
+        "now": "σ status = WL",
+        "result": "kept: {rows} of 13"
       }
     ]
   }

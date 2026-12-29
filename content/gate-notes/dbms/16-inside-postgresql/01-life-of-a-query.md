@@ -1,7 +1,7 @@
 ---
 id: life-of-a-query
 subject: dbms
-chapter: query-processing
+chapter: inside-postgresql
 title: The life of a query
 order: 1
 prerequisites: []

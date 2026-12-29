@@ -1,0 +1,208 @@
+[
+ {
+  "id": "nx-dbms-11-01-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A query arrives as text. In which order do these steps happen?\n\n1. The rows are fetched.\n2. The names of tables and columns are looked up in the catalog.\n3. The grammar is checked.\n4. A plan is chosen by its cost.",
+  "options": [
+   {
+    "l": "A",
+    "t": "3, 4, 2, 1"
+   },
+   {
+    "l": "B",
+    "t": "2, 3, 4, 1"
+   },
+   {
+    "l": "C",
+    "t": "3, 2, 4, 1"
+   },
+   {
+    "l": "D",
+    "t": "3, 2, 1, 4"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Without correct grammar there is no tree, so 3 comes first.",
+   "Only then are there names to look up: 2.",
+   "Costs need the sizes of tables that exist: 4.",
+   "The chosen plan is run: 1. So 3, 2, 4, 1."
+  ],
+  "concept": "Each step needs what the step before it has found.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Costs cannot be guessed for a table that may not exist."
+   },
+   {
+    "answer": "D",
+    "why": "The rows come last. No part before the executor reads them."
+   }
+  ],
+  "blocks": [
+   "fig-life",
+   "trick-needs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-11-01-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "The rows of the input come in no special order. Which operators must read **all** of it before they can give out their first row?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Sorting by `cgpa`"
+   },
+   {
+    "l": "B",
+    "t": "$\\sigma_{\\text{marks} > 80}$"
+   },
+   {
+    "l": "C",
+    "t": "Grouping by sorting on `dept_id`"
+   },
+   {
+    "l": "D",
+    "t": "$\\pi_{\\text{name}}$ that keeps duplicates"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "The smallest `cgpa` can stand in the last row, so sorting waits.",
+   "A selection decides about each row alone and hands it on.",
+   "For grouping by sorting, the sort must be finished first.",
+   "A projection that keeps duplicates only cuts columns off each row."
+  ],
+  "concept": "An operator blocks when the last row could change the first answer.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A"
+    ],
+    "why": "Grouping by sorting contains a sort, and the sort waits for the last row."
+   },
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "This projection keeps duplicates, so it needs no other row."
+   }
+  ],
+  "blocks": [
+   "rule-blocking",
+   "trick-last-row"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-11-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$r$ has 500 rows, and each finds exactly one partner in $s$. A condition on $r$ lets 40 rows pass. Plan 1 joins first and then selects. Plan 2 selects first and then joins. In each plan, add up the rows that the join and the selection give out. By how much is the sum of plan 1 larger?",
+  "answer": 460,
+  "solution": [
+   "Plan 1: the join gives 500 rows, the selection 40. Together 540.",
+   "Plan 2: the selection gives 40 rows, and each finds one partner: 40 more. Together 80.",
+   "$540 - 80 = 460$"
+  ],
+  "concept": "The same answer, but not the same amount of rows on the way.",
+  "common_wrong": [
+   {
+    "answer": 500,
+    "why": "The rows of plan 2 have to be taken away: it makes 80."
+   },
+   {
+    "answer": 420,
+    "why": "40 rows leave the selection in plan 1 too."
+   }
+  ],
+  "blocks": [
+   "fig-two-ways",
+   "ex-steps"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-11-01-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "The optimiser turns a tree of operators into a **plan**. What does the plan have that the tree does not have?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The names of the tables"
+   },
+   {
+    "l": "B",
+    "t": "An algorithm for each operator"
+   },
+   {
+    "l": "C",
+    "t": "The columns of the result"
+   },
+   {
+    "l": "D",
+    "t": "The rows of the result"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The tree already says which operators run, on which tables and columns.",
+   "It leaves open **how**: a join can be done by loops, by sorting or by hashing.",
+   "The plan names the algorithm, and an index if one is used.",
+   "Rows appear only when the plan runs."
+  ],
+  "concept": "The tree says what is done, the plan says how.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "The optimiser works with numbers from the catalog. No row has been read."
+   },
+   {
+    "answer": "C",
+    "why": "The columns stand in the projections of the tree already."
+   }
+  ],
+  "blocks": [
+   "fig-life",
+   "terms"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-11-01-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A table has 1000 rows. Its rows number 10, 20, 30 and so on pass the condition. A plan reads the table from the start, selects, projects, and stops after **3** rows of the result. How many rows of the table are read?",
+  "answer": 30,
+  "solution": [
+   "No operator here blocks, so each row that passes leaves at once.",
+   "The third one that passes is row 30.",
+   "Then nobody asks for more."
+  ],
+  "concept": "A pipelined plan reads only as far as it is asked.",
+  "common_wrong": [
+   {
+    "answer": 1000,
+    "why": "That is the number with a sort below the limit."
+   },
+   {
+    "answer": 3,
+    "why": "The rows that fail are read too."
+   }
+  ],
+  "blocks": [
+   "fig-pull",
+   "ex-limit"
+  ],
+  "source": "nexora"
+ }
+]

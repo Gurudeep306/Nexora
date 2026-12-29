@@ -6,12 +6,12 @@
   "wide": true,
   "data": {
     "outer": {
-      "name": "student",
+      "name": "passenger",
       "n": 6000,
       "b": 200
     },
     "inner": {
-      "name": "enrolled",
+      "name": "booking",
       "n": 24000,
       "b": 400
     },

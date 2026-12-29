@@ -1,219 +1,13 @@
 [
  {
-  "id": "nx-dbms-11-01-q01",
-  "type": "MCQ",
-  "marks": 1,
-  "text": "A query arrives as text. In which order do these steps happen?\n\n1. The rows are fetched.\n2. The names of tables and columns are looked up in the catalog.\n3. The grammar is checked.\n4. A plan is chosen by its cost.",
-  "options": [
-   {
-    "l": "A",
-    "t": "3, 4, 2, 1"
-   },
-   {
-    "l": "B",
-    "t": "2, 3, 4, 1"
-   },
-   {
-    "l": "C",
-    "t": "3, 2, 4, 1"
-   },
-   {
-    "l": "D",
-    "t": "3, 2, 1, 4"
-   }
-  ],
-  "answer": "C",
-  "solution": [
-   "Without correct grammar there is no tree, so 3 comes first.",
-   "Only then are there names to look up: 2.",
-   "Costs need the sizes of tables that exist: 4.",
-   "The chosen plan is run: 1. So 3, 2, 4, 1."
-  ],
-  "concept": "Each step needs what the step before it has found.",
-  "common_wrong": [
-   {
-    "answer": "A",
-    "why": "Costs cannot be guessed for a table that may not exist."
-   },
-   {
-    "answer": "D",
-    "why": "The rows come last. No part before the executor reads them."
-   }
-  ],
-  "blocks": [
-   "fig-life",
-   "trick-needs"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-dbms-11-01-q02",
-  "type": "MSQ",
-  "marks": 1,
-  "text": "The rows of the input come in no special order. Which operators must read **all** of it before they can give out their first row?",
-  "options": [
-   {
-    "l": "A",
-    "t": "Sorting by `cgpa`"
-   },
-   {
-    "l": "B",
-    "t": "$\\sigma_{\\text{marks} > 80}$"
-   },
-   {
-    "l": "C",
-    "t": "Grouping by sorting on `dept_id`"
-   },
-   {
-    "l": "D",
-    "t": "$\\pi_{\\text{name}}$ that keeps duplicates"
-   }
-  ],
-  "answer": [
-   "A",
-   "C"
-  ],
-  "solution": [
-   "The smallest `cgpa` can stand in the last row, so sorting waits.",
-   "A selection decides about each row alone and hands it on.",
-   "For grouping by sorting, the sort must be finished first.",
-   "A projection that keeps duplicates only cuts columns off each row."
-  ],
-  "concept": "An operator blocks when the last row could change the first answer.",
-  "common_wrong": [
-   {
-    "answer": [
-     "A"
-    ],
-    "why": "Grouping by sorting contains a sort, and the sort waits for the last row."
-   },
-   {
-    "answer": [
-     "A",
-     "C",
-     "D"
-    ],
-    "why": "This projection keeps duplicates, so it needs no other row."
-   }
-  ],
-  "blocks": [
-   "rule-blocking",
-   "trick-last-row"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-dbms-11-01-q03",
-  "type": "NAT",
-  "marks": 2,
-  "text": "$r$ has 500 rows, and each finds exactly one partner in $s$. A condition on $r$ lets 40 rows pass. Plan 1 joins first and then selects. Plan 2 selects first and then joins. In each plan, add up the rows that the join and the selection give out. By how much is the sum of plan 1 larger?",
-  "answer": 460,
-  "solution": [
-   "Plan 1: the join gives 500 rows, the selection 40. Together 540.",
-   "Plan 2: the selection gives 40 rows, and each finds one partner: 40 more. Together 80.",
-   "$540 - 80 = 460$"
-  ],
-  "concept": "The same answer, but not the same amount of rows on the way.",
-  "common_wrong": [
-   {
-    "answer": 500,
-    "why": "The rows of plan 2 have to be taken away: it makes 80."
-   },
-   {
-    "answer": 420,
-    "why": "40 rows leave the selection in plan 1 too."
-   }
-  ],
-  "blocks": [
-   "fig-two-ways",
-   "ex-steps"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-dbms-11-01-q04",
-  "type": "MCQ",
-  "marks": 1,
-  "text": "The optimiser turns a tree of operators into a **plan**. What does the plan have that the tree does not have?",
-  "options": [
-   {
-    "l": "A",
-    "t": "The names of the tables"
-   },
-   {
-    "l": "B",
-    "t": "An algorithm for each operator"
-   },
-   {
-    "l": "C",
-    "t": "The columns of the result"
-   },
-   {
-    "l": "D",
-    "t": "The rows of the result"
-   }
-  ],
-  "answer": "B",
-  "solution": [
-   "The tree already says which operators run, on which tables and columns.",
-   "It leaves open **how**: a join can be done by loops, by sorting or by hashing.",
-   "The plan names the algorithm, and an index if one is used.",
-   "Rows appear only when the plan runs."
-  ],
-  "concept": "The tree says what is done, the plan says how.",
-  "common_wrong": [
-   {
-    "answer": "D",
-    "why": "The optimiser works with numbers from the catalog. No row has been read."
-   },
-   {
-    "answer": "C",
-    "why": "The columns stand in the projections of the tree already."
-   }
-  ],
-  "blocks": [
-   "fig-life",
-   "terms"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-dbms-11-01-q05",
-  "type": "NAT",
-  "marks": 1,
-  "text": "A table has 1000 rows. Its rows number 10, 20, 30 and so on pass the condition. A plan reads the table from the start, selects, projects, and stops after **3** rows of the result. How many rows of the table are read?",
-  "answer": 30,
-  "solution": [
-   "No operator here blocks, so each row that passes leaves at once.",
-   "The third one that passes is row 30.",
-   "Then nobody asks for more."
-  ],
-  "concept": "A pipelined plan reads only as far as it is asked.",
-  "common_wrong": [
-   {
-    "answer": 1000,
-    "why": "That is the number with a sort below the limit."
-   },
-   {
-    "answer": 3,
-    "why": "The rows that fail are read too."
-   }
-  ],
-  "blocks": [
-   "fig-pull",
-   "ex-limit"
-  ],
-  "source": "nexora"
- },
- {
   "id": "nx-dbms-11-02-q01",
   "type": "NAT",
   "marks": 2,
-  "text": "`result(marks, attendance)` has 500 rows. `marks` takes the whole numbers 1 to 10 and `attendance` takes 1 to 4, evenly and independently. How many rows has $\\sigma_{\\text{marks} \\ge 9 \\,\\lor\\, \\text{attendance} = 4}$, as an estimate?",
+  "text": "500 bookings are made 1 to 10 days ahead, for 1 to 4 people. `days` and `people` are whole numbers, evenly spread and independent. How many rows has $\\sigma_{\\text{days} \\ge 9 \\,\\lor\\, \\text{people} = 4}$, as an estimate?",
   "answer": 200,
   "solution": [
-   "`marks` fails with 1 to 8: $\\tfrac{8}{10}$.",
-   "`attendance` fails with 1 to 3: $\\tfrac34$.",
+   "`days` fails with 1 to 8: $\\tfrac{8}{10}$.",
+   "`people` fails with 1 to 3: $\\tfrac34$.",
    "Both fail in $\\tfrac{8}{10} \\cdot \\tfrac34 = \\tfrac{6}{10}$ of the rows.",
    "$500 \\cdot \\tfrac{4}{10} = 200$"
   ],
@@ -354,11 +148,11 @@
   "id": "nx-dbms-11-02-q05",
   "type": "NAT",
   "marks": 2,
-  "text": "`customer` has 400 rows with 25 cities, spread evenly. `orders` has 8000 rows, and each refers to one customer. How many rows has $\\sigma_{\\text{city} = \\text{Pune}}(\\text{customer}) \\bowtie \\text{orders}$, as an estimate?",
+  "text": "`passenger` has 400 rows with 25 cities, spread evenly. `booking` has 8000 rows, and each refers to one passenger. How many rows has $\\sigma_{\\text{city} = \\text{Pune}}(\\text{passenger}) \\bowtie \\text{booking}$, as an estimate?",
   "answer": 320,
   "solution": [
-   "$\\tfrac{400}{25} = 16$ customers live in Pune.",
-   "A customer has $\\tfrac{8000}{400} = 20$ orders.",
+   "$\\tfrac{400}{25} = 16$ passengers live in Pune.",
+   "A passenger has $\\tfrac{8000}{400} = 20$ bookings.",
    "$16 \\cdot 20 = 320$, which is just $\\tfrac{8000}{25}$."
   ],
   "concept": "Behind a foreign key, the share of the filter goes straight to the join.",
@@ -369,7 +163,7 @@
    },
    {
     "answer": 16,
-    "why": "These are the customers. Each has 20 orders."
+    "why": "These are the passengers. Each has 20 bookings."
    }
   ],
   "blocks": [
@@ -379,195 +173,25 @@
   "source": "nexora"
  },
  {
-  "id": "nx-dbms-11-03-q01",
-  "type": "NAT",
-  "marks": 1,
-  "text": "A file of 130 blocks is sorted with 12 frames. How many runs are there after pass 0?",
-  "answer": 11,
-  "solution": [
-   "Each run is as long as memory: 12 blocks.",
-   "$\\tfrac{130}{12} = 10.8$, so 10 full runs and a shorter one."
-  ],
-  "concept": "Pass 0 uses all frames, also the one that is the output later.",
-  "common_wrong": [
-   {
-    "answer": 12,
-    "why": "$\\lceil 130 / 11 \\rceil$ keeps a frame for the output, but pass 0 needs none."
-   },
-   {
-    "answer": 10,
-    "why": "The last 10 blocks are a run too."
-   }
-  ],
-  "blocks": [
-   "rule-passes",
-   "fig-sort"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-dbms-11-03-q02",
-  "type": "NAT",
-  "marks": 2,
-  "text": "A file of 300 blocks is sorted with 7 frames. The result is written to the disk. How many block transfers are there in all?",
-  "answer": 2400,
-  "solution": [
-   "$\\lceil 300 / 7 \\rceil = 43$ runs.",
-   "$\\lceil 43 / 6 \\rceil = 8$, then $\\lceil 8 / 6 \\rceil = 2$, then 1. That is pass 0 and three more.",
-   "$2 \\cdot 300 \\cdot 4 = 2400$"
-  ],
-  "concept": "Round up after every division, and count the numbers.",
-  "common_wrong": [
-   {
-    "answer": 1800,
-    "why": "Dividing by 7 each time gives $43, 7, 1$: a pass too few."
-   },
-   {
-    "answer": 1200,
-    "why": "Each pass reads **and** writes."
-   }
-  ],
-  "blocks": [
-   "trick-divide",
-   "rule-passes"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-dbms-11-03-q03",
-  "type": "NAT",
-  "marks": 1,
-  "text": "With 11 frames, how many blocks can a file have at most, if it shall be sorted in **two** passes?",
-  "answer": 110,
-  "solution": [
-   "Pass 0 makes runs of 11 blocks.",
-   "The one merge can take $11 - 1 = 10$ runs.",
-   "$11 \\cdot 10 = 110$"
-  ],
-  "concept": "Two passes: at most $M - 1$ runs of $M$ blocks.",
-  "common_wrong": [
-   {
-    "answer": 121,
-    "why": "11 runs need 11 frames and one more for the output."
-   },
-   {
-    "answer": 100,
-    "why": "The runs of pass 0 are 11 blocks long, not 10."
-   }
-  ],
-  "blocks": [
-   "trick-two-passes",
-   "fig-merge"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-dbms-11-03-q04",
-  "type": "MSQ",
-  "marks": 2,
-  "text": "Which statements about external merge sort with $M$ frames are true? Pass 0 fills memory, sorts it and writes it.",
-  "options": [
-   {
-    "l": "A",
-    "t": "A run after pass 0 has at most $M$ blocks."
-   },
-   {
-    "l": "B",
-    "t": "To merge $k$ runs at once, $k + 1$ frames are needed."
-   },
-   {
-    "l": "C",
-    "t": "Twice as many frames mean half as many passes."
-   },
-   {
-    "l": "D",
-    "t": "A file with at most $M$ blocks needs one pass."
-   }
-  ],
-  "answer": [
-   "A",
-   "B",
-   "D"
-  ],
-  "solution": [
-   "Pass 0 writes what memory held: at most $M$ blocks.",
-   "One frame for each run, and one for the output.",
-   "The number of passes goes with a logarithm. From 40 to 80 frames, 1000 blocks need 2 passes both times.",
-   "Everything is in memory at once, so nothing is left to merge."
-  ],
-  "concept": "Memory sets the length of the runs and how many are merged.",
-  "common_wrong": [
-   {
-    "answer": [
-     "A",
-     "B",
-     "C",
-     "D"
-    ],
-    "why": "Doubling the memory often saves nothing at all."
-   },
-   {
-    "answer": [
-     "A",
-     "D"
-    ],
-    "why": "The output needs a frame too, so $k$ runs need $k + 1$."
-   }
-  ],
-  "blocks": [
-   "rule-passes",
-   "ex-one-more"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-dbms-11-03-q05",
-  "type": "NAT",
-  "marks": 2,
-  "text": "A file of 500 blocks is sorted with 20 frames, in 3 passes. How many frames must be **added** at least, so that 2 passes are enough?",
-  "answer": 3,
-  "solution": [
-   "Two passes need $M(M - 1) \\ge 500$.",
-   "$22 \\cdot 21 = 462$ is too small, and $23 \\cdot 22 = 506$ is enough.",
-   "$23 - 20 = 3$"
-  ],
-  "concept": "Turn the limit for two passes round.",
-  "common_wrong": [
-   {
-    "answer": 23,
-    "why": "That is the new number of frames, not what is added."
-   },
-   {
-    "answer": 2,
-    "why": "With 22 frames there are 23 runs, and only 21 can be merged at once."
-   }
-  ],
-  "blocks": [
-   "trick-two-passes",
-   "ex-backwards"
-  ],
-  "source": "nexora"
- },
- {
   "id": "nx-dbms-11-04-q01",
   "type": "NAT",
   "marks": 2,
-  "text": "`orders` has 300 blocks and `customer` has 40. There are 12 frames, one of them for the result. The block nested loop join fills all the others as well as it can. How many blocks does it read with the better table outside?",
+  "text": "`booking` has 300 blocks and `passenger` has 40. There are 12 frames, one of them for the result. The block nested loop join fills all the others as well as it can. How many blocks does it read with the better table outside?",
   "answer": 1240,
   "solution": [
    "One frame is for the inner table, one for the result: 10 are left for the outer one.",
-   "`customer` outside: 4 loads, $40 + 4 \\cdot 300 = 1240$.",
-   "`orders` outside: 30 loads, $300 + 30 \\cdot 40 = 1500$."
+   "`passenger` outside: 4 loads, $40 + 4 \\cdot 300 = 1240$.",
+   "`booking` outside: 30 loads, $300 + 30 \\cdot 40 = 1500$."
   ],
   "concept": "Loads of $M - 2$ blocks, and both orders worked out.",
   "common_wrong": [
    {
     "answer": 1500,
-    "why": "That is `orders` outside."
+    "why": "That is `booking` outside."
    },
    {
     "answer": 12040,
-    "why": "This loads one block of `customer` at a time."
+    "why": "This loads one block of `passenger` at a time."
    }
   ],
   "blocks": [
@@ -721,192 +345,6 @@
   "blocks": [
    "trick-turn",
    "fig-cross"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-dbms-11-05-q01",
-  "type": "NAT",
-  "marks": 1,
-  "text": "$r$ has 150 blocks, $s$ has 500, and there are 32 frames. What does a hash join cost in block transfers, without writing the result?",
-  "answer": 1950,
-  "solution": [
-   "31 buckets: $\\lceil 150 / 31 \\rceil = 5$ blocks of $r$ in each. 30 would fit, so one split is enough.",
-   "Each block is read, written and read again: $3 \\cdot (150 + 500) = 1950$."
-  ],
-  "concept": "Three times everything, after checking the bucket of the smaller table.",
-  "common_wrong": [
-   {
-    "answer": 650,
-    "why": "150 blocks do not fit into 30 frames, so the tables must be split first."
-   },
-   {
-    "answer": 1300,
-    "why": "The buckets are read once more after they are written."
-   }
-  ],
-  "blocks": [
-   "rule-hash",
-   "trick-three"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-dbms-11-05-q02",
-  "type": "NAT",
-  "marks": 2,
-  "text": "$r$ has 90 blocks and is not sorted. $s$ has 500 blocks and is stored in the order of the join column. There are 11 frames. What does the sort-merge join cost? The sorted $r$ is written to the disk, the result is not counted.",
-  "answer": 950,
-  "solution": [
-   "$\\lceil 90 / 11 \\rceil = 9$ runs, and 10 can be merged at once: 2 passes.",
-   "Sorting $r$: $2 \\cdot 2 \\cdot 90 = 360$.",
-   "Merging: $90 + 500 = 590$.",
-   "$360 + 590 = 950$"
-  ],
-  "concept": "Only the table that is not in order is sorted.",
-  "common_wrong": [
-   {
-    "answer": 590,
-    "why": "That is only the merge."
-   },
-   {
-    "answer": 1770,
-    "why": "$3 \\cdot 590$ is the cost of the hash join."
-   }
-  ],
-  "blocks": [
-   "rule-merge",
-   "trick-sorted"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-dbms-11-05-q03",
-  "type": "MSQ",
-  "marks": 2,
-  "text": "Which statements are true? Groups of equal values fit into memory.",
-  "options": [
-   {
-    "l": "A",
-    "t": "A hash join is faster when both tables are sorted."
-   },
-   {
-    "l": "B",
-    "t": "The result of a merge join comes out in the order of the join column."
-   },
-   {
-    "l": "C",
-    "t": "A hash join can answer the condition $r.x < s.y$."
-   },
-   {
-    "l": "D",
-    "t": "If both tables are sorted, a merge join reads each block once."
-   }
-  ],
-  "answer": [
-   "B",
-   "D"
-  ],
-  "solution": [
-   "Hashing needs no order at all.",
-   "The two fingers only move forwards, so the pairs come out in order.",
-   "$x < y$ says nothing about the hash values of $x$ and $y$.",
-   "No finger goes back to the start of a table."
-  ],
-  "concept": "What an order gives, and what a hash function cannot give.",
-  "common_wrong": [
-   {
-    "answer": [
-     "B"
-    ],
-    "why": "Sorted tables are passed through once each."
-   },
-   {
-    "answer": [
-     "B",
-     "C",
-     "D"
-    ],
-    "why": "Rows with $x < y$ are spread over different buckets."
-   }
-  ],
-  "blocks": [
-   "fig-fingers",
-   "fig-buckets"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-dbms-11-05-q04",
-  "type": "MCQ",
-  "marks": 1,
-  "text": "Two tables are joined on $r.x < s.y$. Which method gives the right result for this condition?",
-  "options": [
-   {
-    "l": "A",
-    "t": "Split both tables by a hash function, then join bucket by bucket"
-   },
-   {
-    "l": "B",
-    "t": "Sort both, then write a pair when the two fingers see equal values"
-   },
-   {
-    "l": "C",
-    "t": "Compare block by block with nested loops"
-   },
-   {
-    "l": "D",
-    "t": "Look up each $x$ in a hash index on $y$"
-   }
-  ],
-  "answer": "C",
-  "solution": [
-   "A hash function sends equal values to the same bucket. For $x < y$ the partners can be anywhere.",
-   "A merge that writes only equal values misses nearly all pairs.",
-   "The loops compare every pair of rows, so any condition will do."
-  ],
-  "concept": "Loops work for every condition.",
-  "common_wrong": [
-   {
-    "answer": "A",
-    "why": "Bucket 0 of $r$ would have to meet all buckets of $s$."
-   },
-   {
-    "answer": "B",
-    "why": "The rule “move the smaller finger” rests on equality."
-   }
-  ],
-  "blocks": [
-   "rule-hash",
-   "fig-buckets"
-  ],
-  "source": "nexora"
- },
- {
-  "id": "nx-dbms-11-05-q05",
-  "type": "NAT",
-  "marks": 2,
-  "text": "The smaller table of a hash join has 90 blocks, the larger one 700. What is the smallest number of frames for which one split is enough? One frame is for the blocks of the larger table and one for the result.",
-  "answer": 11,
-  "solution": [
-   "$M - 1$ buckets, and a bucket of the smaller table must fit into $M - 2$ frames.",
-   "$M = 10$: $\\lceil 90 / 9 \\rceil = 10 > 8$.",
-   "$M = 11$: $\\lceil 90 / 10 \\rceil = 9 \\le 9$."
-  ],
-  "concept": "Only the smaller table decides.",
-  "common_wrong": [
-   {
-    "answer": 10,
-    "why": "The buckets have 10 blocks, and only 8 fit."
-   },
-   {
-    "answer": 28,
-    "why": "This uses 700, but the larger table is only read past."
-   }
-  ],
-  "blocks": [
-   "ex-frames",
-   "rule-hash"
   ],
   "source": "nexora"
  },

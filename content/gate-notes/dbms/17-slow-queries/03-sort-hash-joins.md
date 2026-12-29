@@ -1,9 +1,9 @@
 ---
 id: sort-hash-joins
 subject: dbms
-chapter: query-processing
+chapter: slow-queries
 title: Sort-merge and hash join
-order: 5
+order: 3
 prerequisites: [nested-loop-joins, external-sorting]
 pyq_topics: []
 est_minutes: 35

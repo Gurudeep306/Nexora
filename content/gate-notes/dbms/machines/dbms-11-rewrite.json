@@ -2,7 +2,7 @@
   "kind": "database",
   "view": "processing/tree",
   "title": "The tree gets lighter",
-  "hint": "Titles of CS courses with an enrolment above 85 marks.",
+  "hint": "Names of the trains from New Delhi in which seat C1-12 is booked.",
   "wide": true,
   "data": {
     "steps": [
@@ -11,119 +11,119 @@
         "why": "Join first: {rows} rows go up, and the condition above throws most of them away.",
         "plan": [
           "project",
-          "title",
+          "name",
           [
             "select",
-            "marks > 85 and dept_id = CS",
+            "seat_no = C1-12 and from_code = NDLS",
             [
               "join",
-              "course_id",
-              "course",
-              "enrolled"
+              "train_no",
+              "booking",
+              "train"
             ]
           ]
         ],
-        "now": "⋈ course_id"
+        "now": "⋈ train_no"
       },
       {
         "title": "Cut the condition in two",
-        "why": "marks > 85 reads only enrolled, so it goes down on that side. {rows} rows pass.",
+        "why": "seat_no is a column of booking, so this half goes down on that side. {rows} rows pass.",
         "plan": [
           "project",
-          "title",
+          "name",
           [
             "select",
-            "dept_id = CS",
+            "from_code = NDLS",
             [
               "join",
-              "course_id",
-              "course",
+              "train_no",
               [
                 "select",
-                "marks > 85",
-                "enrolled"
-              ]
+                "seat_no = C1-12",
+                "booking"
+              ],
+              "train"
             ]
           ]
         ],
-        "now": "σ marks > 85"
+        "now": "σ seat_no = C1-12"
       },
       {
         "title": "The other half goes the other way",
-        "why": "dept_id is a column of course, so this half goes down there: {rows} courses are left.",
+        "why": "from_code is a column of train, so this half goes down there: {rows} trains are left.",
         "plan": [
           "project",
-          "title",
+          "name",
           [
             "join",
-            "course_id",
+            "train_no",
             [
               "select",
-              "dept_id = CS",
-              "course"
+              "seat_no = C1-12",
+              "booking"
             ],
             [
               "select",
-              "marks > 85",
-              "enrolled"
+              "from_code = NDLS",
+              "train"
             ]
           ]
         ],
-        "now": "σ dept_id = CS"
+        "now": "σ from_code = NDLS"
       },
       {
         "title": "Now the join is small",
         "why": "It makes {rows} rows, and no condition is left above it. Every row that it makes is needed.",
         "plan": [
           "project",
-          "title",
+          "name",
           [
             "join",
-            "course_id",
+            "train_no",
             [
               "select",
-              "dept_id = CS",
-              "course"
+              "seat_no = C1-12",
+              "booking"
             ],
             [
               "select",
-              "marks > 85",
-              "enrolled"
+              "from_code = NDLS",
+              "train"
             ]
           ]
         ],
-        "now": "⋈ course_id"
+        "now": "⋈ train_no"
       },
       {
         "title": "Carry only what is used",
-        "why": "Above, only title is wanted, and course_id for the join. Narrow rows mean more rows in a block. The number of rows stays the same.",
+        "why": "Above, only name is wanted, and train_no for the join. Narrow rows mean more rows in a block. The number of rows stays the same.",
         "plan": [
           "project",
-          "title",
+          "name",
           [
             "join",
-            "course_id",
+            "train_no",
             [
               "project",
-              "course_id, title",
+              "train_no",
               [
                 "select",
-                "dept_id = CS",
-                "course"
+                "seat_no = C1-12",
+                "booking"
               ]
             ],
             [
               "project",
-              "course_id",
+              "train_no, name",
               [
                 "select",
-                "marks > 85",
-                "enrolled"
+                "from_code = NDLS",
+                "train"
               ]
             ]
           ]
         ],
-        "now": "π course_id, title",
+        "now": "π train_no, name",
         "result": "as many rows, but narrower ones"
       }
     ]

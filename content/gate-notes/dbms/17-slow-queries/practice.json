@@ -1,0 +1,358 @@
+[
+ {
+  "id": "nx-dbms-11-03-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A file of 130 blocks is sorted with 12 frames. How many runs are there after pass 0?",
+  "answer": 11,
+  "solution": [
+   "Each run is as long as memory: 12 blocks.",
+   "$\\tfrac{130}{12} = 10.8$, so 10 full runs and a shorter one."
+  ],
+  "concept": "Pass 0 uses all frames, also the one that is the output later.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "$\\lceil 130 / 11 \\rceil$ keeps a frame for the output, but pass 0 needs none."
+   },
+   {
+    "answer": 10,
+    "why": "The last 10 blocks are a run too."
+   }
+  ],
+  "blocks": [
+   "rule-passes",
+   "fig-sort"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-11-03-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A file of 300 blocks is sorted with 7 frames. The result is written to the disk. How many block transfers are there in all?",
+  "answer": 2400,
+  "solution": [
+   "$\\lceil 300 / 7 \\rceil = 43$ runs.",
+   "$\\lceil 43 / 6 \\rceil = 8$, then $\\lceil 8 / 6 \\rceil = 2$, then 1. That is pass 0 and three more.",
+   "$2 \\cdot 300 \\cdot 4 = 2400$"
+  ],
+  "concept": "Round up after every division, and count the numbers.",
+  "common_wrong": [
+   {
+    "answer": 1800,
+    "why": "Dividing by 7 each time gives $43, 7, 1$: a pass too few."
+   },
+   {
+    "answer": 1200,
+    "why": "Each pass reads **and** writes."
+   }
+  ],
+  "blocks": [
+   "trick-divide",
+   "rule-passes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-11-03-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "With 11 frames, how many blocks can a file have at most, if it shall be sorted in **two** passes?",
+  "answer": 110,
+  "solution": [
+   "Pass 0 makes runs of 11 blocks.",
+   "The one merge can take $11 - 1 = 10$ runs.",
+   "$11 \\cdot 10 = 110$"
+  ],
+  "concept": "Two passes: at most $M - 1$ runs of $M$ blocks.",
+  "common_wrong": [
+   {
+    "answer": 121,
+    "why": "11 runs need 11 frames and one more for the output."
+   },
+   {
+    "answer": 100,
+    "why": "The runs of pass 0 are 11 blocks long, not 10."
+   }
+  ],
+  "blocks": [
+   "trick-two-passes",
+   "fig-merge"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-11-03-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about external merge sort with $M$ frames are true? Pass 0 fills memory, sorts it and writes it.",
+  "options": [
+   {
+    "l": "A",
+    "t": "A run after pass 0 has at most $M$ blocks."
+   },
+   {
+    "l": "B",
+    "t": "To merge $k$ runs at once, $k + 1$ frames are needed."
+   },
+   {
+    "l": "C",
+    "t": "Twice as many frames mean half as many passes."
+   },
+   {
+    "l": "D",
+    "t": "A file with at most $M$ blocks needs one pass."
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "Pass 0 writes what memory held: at most $M$ blocks.",
+   "One frame for each run, and one for the output.",
+   "The number of passes goes with a logarithm. From 40 to 80 frames, 1000 blocks need 2 passes both times.",
+   "Everything is in memory at once, so nothing is left to merge."
+  ],
+  "concept": "Memory sets the length of the runs and how many are merged.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "Doubling the memory often saves nothing at all."
+   },
+   {
+    "answer": [
+     "A",
+     "D"
+    ],
+    "why": "The output needs a frame too, so $k$ runs need $k + 1$."
+   }
+  ],
+  "blocks": [
+   "rule-passes",
+   "ex-one-more"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-11-03-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A file of 500 blocks is sorted with 20 frames, in 3 passes. How many frames must be **added** at least, so that 2 passes are enough?",
+  "answer": 3,
+  "solution": [
+   "Two passes need $M(M - 1) \\ge 500$.",
+   "$22 \\cdot 21 = 462$ is too small, and $23 \\cdot 22 = 506$ is enough.",
+   "$23 - 20 = 3$"
+  ],
+  "concept": "Turn the limit for two passes round.",
+  "common_wrong": [
+   {
+    "answer": 23,
+    "why": "That is the new number of frames, not what is added."
+   },
+   {
+    "answer": 2,
+    "why": "With 22 frames there are 23 runs, and only 21 can be merged at once."
+   }
+  ],
+  "blocks": [
+   "trick-two-passes",
+   "ex-backwards"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-11-05-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "$r$ has 150 blocks, $s$ has 500, and there are 32 frames. What does a hash join cost in block transfers, without writing the result?",
+  "answer": 1950,
+  "solution": [
+   "31 buckets: $\\lceil 150 / 31 \\rceil = 5$ blocks of $r$ in each. 30 would fit, so one split is enough.",
+   "Each block is read, written and read again: $3 \\cdot (150 + 500) = 1950$."
+  ],
+  "concept": "Three times everything, after checking the bucket of the smaller table.",
+  "common_wrong": [
+   {
+    "answer": 650,
+    "why": "150 blocks do not fit into 30 frames, so the tables must be split first."
+   },
+   {
+    "answer": 1300,
+    "why": "The buckets are read once more after they are written."
+   }
+  ],
+  "blocks": [
+   "rule-hash",
+   "trick-three"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-11-05-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$r$ has 90 blocks and is not sorted. $s$ has 500 blocks and is stored in the order of the join column. There are 11 frames. What does the sort-merge join cost? The sorted $r$ is written to the disk, the result is not counted.",
+  "answer": 950,
+  "solution": [
+   "$\\lceil 90 / 11 \\rceil = 9$ runs, and 10 can be merged at once: 2 passes.",
+   "Sorting $r$: $2 \\cdot 2 \\cdot 90 = 360$.",
+   "Merging: $90 + 500 = 590$.",
+   "$360 + 590 = 950$"
+  ],
+  "concept": "Only the table that is not in order is sorted.",
+  "common_wrong": [
+   {
+    "answer": 590,
+    "why": "That is only the merge."
+   },
+   {
+    "answer": 1770,
+    "why": "$3 \\cdot 590$ is the cost of the hash join."
+   }
+  ],
+  "blocks": [
+   "rule-merge",
+   "trick-sorted"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-11-05-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements are true? Groups of equal values fit into memory.",
+  "options": [
+   {
+    "l": "A",
+    "t": "A hash join is faster when both tables are sorted."
+   },
+   {
+    "l": "B",
+    "t": "The result of a merge join comes out in the order of the join column."
+   },
+   {
+    "l": "C",
+    "t": "A hash join can answer the condition $r.x < s.y$."
+   },
+   {
+    "l": "D",
+    "t": "If both tables are sorted, a merge join reads each block once."
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "Hashing needs no order at all.",
+   "The two fingers only move forwards, so the pairs come out in order.",
+   "$x < y$ says nothing about the hash values of $x$ and $y$.",
+   "No finger goes back to the start of a table."
+  ],
+  "concept": "What an order gives, and what a hash function cannot give.",
+  "common_wrong": [
+   {
+    "answer": [
+     "B"
+    ],
+    "why": "Sorted tables are passed through once each."
+   },
+   {
+    "answer": [
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "Rows with $x < y$ are spread over different buckets."
+   }
+  ],
+  "blocks": [
+   "fig-fingers",
+   "fig-buckets"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-11-05-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Two tables are joined on $r.x < s.y$. Which method gives the right result for this condition?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Split both tables by a hash function, then join bucket by bucket"
+   },
+   {
+    "l": "B",
+    "t": "Sort both, then write a pair when the two fingers see equal values"
+   },
+   {
+    "l": "C",
+    "t": "Compare block by block with nested loops"
+   },
+   {
+    "l": "D",
+    "t": "Look up each $x$ in a hash index on $y$"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "A hash function sends equal values to the same bucket. For $x < y$ the partners can be anywhere.",
+   "A merge that writes only equal values misses nearly all pairs.",
+   "The loops compare every pair of rows, so any condition will do."
+  ],
+  "concept": "Loops work for every condition.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Bucket 0 of $r$ would have to meet all buckets of $s$."
+   },
+   {
+    "answer": "B",
+    "why": "The rule “move the smaller finger” rests on equality."
+   }
+  ],
+  "blocks": [
+   "rule-hash",
+   "fig-buckets"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-11-05-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The smaller table of a hash join has 90 blocks, the larger one 700. What is the smallest number of frames for which one split is enough? One frame is for the blocks of the larger table and one for the result.",
+  "answer": 11,
+  "solution": [
+   "$M - 1$ buckets, and a bucket of the smaller table must fit into $M - 2$ frames.",
+   "$M = 10$: $\\lceil 90 / 9 \\rceil = 10 > 8$.",
+   "$M = 11$: $\\lceil 90 / 10 \\rceil = 9 \\le 9$."
+  ],
+  "concept": "Only the smaller table decides.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "The buckets have 10 blocks, and only 8 fit."
+   },
+   {
+    "answer": 28,
+    "why": "This uses 700, but the larger table is only read past."
+   }
+  ],
+  "blocks": [
+   "ex-frames",
+   "rule-hash"
+  ],
+  "source": "nexora"
+ }
+]

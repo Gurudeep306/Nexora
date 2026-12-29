@@ -1,9 +1,9 @@
 ---
 id: external-sorting
 subject: dbms
-chapter: query-processing
+chapter: slow-queries
 title: External merge sort
-order: 3
+order: 2
 prerequisites: [life-of-a-query]
 pyq_topics: []
 est_minutes: 28

@@ -162,8 +162,10 @@ export function checkCourse(root = ROOT, only = '', subject = 'toc') {
     const metaFile = path.join(dir, ch, '_meta.json')
     const flow = fs.existsSync(metaFile) && JSON.parse(fs.readFileSync(metaFile, 'utf8')).flow === true
     for (const f of fs.readdirSync(path.join(dir, ch)).filter((x) => /^\d\d-.*\.md$/.test(x)).sort()) {
-      const practice = all.filter((q) => q.id.startsWith(`nx-${subject}-${ch.slice(0, 2)}-${f.slice(0, 2)}-`))
-      out.push({ lesson: `${ch}/${f}`, problems: lessonProblems(fs.readFileSync(path.join(dir, ch, f), 'utf8'), { practice, years, shortcuts, flow, solves: SOLVES[subject] }) })
+      // By what the lesson shows, not by the number in the id: a lesson that moves keeps its ids.
+      const source = fs.readFileSync(path.join(dir, ch, f), 'utf8')
+      const practice = all.filter((q) => source.includes(`id="${q.id}"`))
+      out.push({ lesson: `${ch}/${f}`, problems: lessonProblems(source, { practice, years, shortcuts, flow, solves: SOLVES[subject] }) })
     }
   }
   return out

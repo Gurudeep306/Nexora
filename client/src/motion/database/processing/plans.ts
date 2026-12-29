@@ -1,9 +1,8 @@
 /* Operator trees of chapter 11: a query becomes a tree, the tree is rewritten, rows are pulled through it, and join orders are compared. */
 import { view, type Views } from '../../compiler/view.ts'
-import { COLLEGE, table, type TableName } from '../college.ts'
 import { db, type AnyPanel, type PlanNode, type Row } from '../picture.ts'
 import { bestOrders, leftDeep, rowsOf, treesOf, type JoinGraph } from '../rules/cost.ts'
-import { apply, childrenOf, middle, nodesOf, run, type Plan, type Rows } from '../rules/plans.ts'
+import { apply, childrenOf, middle, nodesOf, run, sheet, tableOf, type Plan, type Rows } from '../rules/plans.ts'
 
 const rows = (n: number) => `${n.toLocaleString('en-US')} ${n === 1 ? 'row' : 'rows'}`
 const flow = (n: number) => (n > 12 ? 4 : n > 4 ? 3 : n > 1 ? 2 : 1)
@@ -82,9 +81,9 @@ export const views: Views = {
     make: (d, input) => {
       const p = (d.plans.find((x) => x.name === input.plan) ?? d.plans[0]).plan
       const leaf = first(p)
-      const t = COLLEGE[leaf as TableName]
+      const t = tableOf(leaf)
       const cols = t.cols.map((c) => c.name)
-      const source = table(leaf as TableName)
+      const source = sheet(leaf)
       const n = db('Rows on demand')
       const { root, nodes } = nodesOf(p)
       const blocked = waits(p)
@@ -176,7 +175,7 @@ export const views: Views = {
       const n = db('How many trees?')
       const ns = Array.from({ length: k - 1 }, (_x, i) => i + 2)
       ns.forEach((x, i) => n.step(`${x} tables`, x === 2 ? 'Two tables: either of them may stand on the left.' : `One more table can go to every place of every smaller tree. That is why the number does not grow, it explodes.`,
-        [{ id: 't', kind: 'table', cols: ['Tables', 'Left-deep trees', 'All trees'], rows: ns.slice(0, i + 1).map((y) => ({ id: `n${y}`, cells: [String(y), leftDeep(y).toLocaleString('en-US'), treesOf(y).toLocaleString('en-IN')], tone: y === x ? 'now' : undefined })) },
+        [{ id: 't', kind: 'table', cols: ['Tables', 'Left-deep trees', 'All trees'], rows: ns.slice(0, i + 1).map((y) => ({ id: `n${y}`, cells: [String(y), leftDeep(y).toLocaleString('en-US'), treesOf(y).toLocaleString('en-US')], tone: y === x ? 'now' : undefined })) },
           { id: 'f', kind: 'formula', lines: [{ id: 'l', tex: String.raw`\text{left-deep} = ${x}! = ${leftDeep(x)}` }, { id: 'a', tex: String.raw`\text{all} = \frac{(2 \cdot ${x} - 2)!}{(${x} - 1)!} = ${treesOf(x)}` }] }]))
       return n.done()
     },
