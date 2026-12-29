@@ -88,11 +88,7 @@ function measure(steps: RelationsPanel[], width: number, icons: boolean, types: 
   const stand = (t: Relation) => {
     const { x, y, w } = place.get(t.id)!
     const all = pads(called(t), pad)
-    // Columns that come later leave the frame narrower until then; its left edge never moves.
-    const ws = all.slice(0, t.cols.length)
-    const short = (t.name ? mono(t.name, 12) + 16 : 0) - sum(ws)
-    if (short > 0 && ws.length) ws[ws.length - 1] += short
-    return { ...size.get(called(t))!, x: x + (w - sum(all)) / 2, y0: y, ws }
+    return { x: x + (w - sum(all)) / 2, y0: y, ws: own(t, all), ...size.get(called(t))! }
   }
 
   const draw = () => ({
