@@ -1009,5 +1009,201 @@
    "ex-nested"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-06-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`t(a, b)` holds (1, p), (1, q), (1, p), (2, p), (3, q), (3, q). How many rows does `SELECT a, b, count(*) FROM t GROUP BY ROLLUP (a, b)` give?",
+  "answer": 8,
+  "solution": [
+   "The pairs that occur: (1, p), (1, q), (2, p), (3, q). That is 4.",
+   "Then one row for each `a`: 3, and one for all: 1. Together 8."
+  ],
+  "concept": "Pairs that occur, then the first column, then all.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "That is 3 × 2 pairs + 3 + 1. The pairs (2, q) and (3, p) do not occur, so they have no row."
+   },
+   {
+    "answer": 7,
+    "why": "The grand total is missing."
+   }
+  ],
+  "blocks": [
+   "fig-levels",
+   "trick-levels"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-06-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(a, b)` holds (1, p), (1, q), (1, p), (2, p), (3, q), (3, q). How many rows does `SELECT a, b, count(*) FROM t GROUP BY CUBE (a, b)` give?",
+  "answer": 10,
+  "solution": [
+   "4 pairs, 3 values of `a`, 2 values of `b`, 1 for all."
+  ],
+  "concept": "CUBE also has the totals of the second column alone.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "That is `ROLLUP`. `CUBE` also has a row for p and one for q."
+   },
+   {
+    "answer": 12,
+    "why": "(3 + 1) × (2 + 1) is right only if all six pairs occur."
+   }
+  ],
+  "blocks": [
+   "fig-levels",
+   "trick-levels"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-06-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which give the same rows as `SELECT a, b, sum(x) FROM t GROUP BY ROLLUP (a, b)`? The tables are not empty.",
+  "options": [
+   {
+    "l": "A",
+    "t": "`… GROUP BY GROUPING SETS ((a, b), (a), ())`"
+   },
+   {
+    "l": "B",
+    "t": "`… GROUP BY GROUPING SETS ((a, b), (b), ())`"
+   },
+   {
+    "l": "C",
+    "t": "`GROUP BY a, b`, `GROUP BY a` and no `GROUP BY`, glued with `UNION ALL`, with `NULL` for the missing columns"
+   },
+   {
+    "l": "D",
+    "t": "`… GROUP BY CUBE (a, b)`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "`ROLLUP` drops the last column first: `(a, b)`, `(a)`, `()`. (A) writes this list, (C) writes it as three queries."
+  ],
+  "concept": "ROLLUP is a short name for one list of grouping sets.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`b` is dropped first, not `a`. This is `ROLLUP (b, a)`."
+   },
+   {
+    "answer": "D",
+    "why": "It has the totals for each `b` as well."
+   }
+  ],
+  "blocks": [
+   "fig-glued",
+   "ex-order"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-06-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(a, x)` holds (1, 10), (1, 5), (2, 15). What does this print?\n\n```sql\nSELECT sum(s)\nFROM (SELECT a, sum(x) AS s FROM t GROUP BY ROLLUP (a)) AS r\n```",
+  "answer": 60,
+  "solution": [
+   "The inner query gives 15, 15 and the grand total 30.",
+   "The outer one adds all three: 60."
+  ],
+  "concept": "A report with a total in it must not be added up again.",
+  "common_wrong": [
+   {
+    "answer": 30,
+    "why": "That is the sum of `x`. Here the grand total is one of the rows that are added."
+   }
+  ],
+  "blocks": [
+   "ex-total"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-06-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Column `c` can be `NULL`. The query has `GROUP BY ROLLUP (c)`. Which `HAVING` always keeps exactly the line for all rows?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`HAVING c IS NULL`"
+   },
+   {
+    "l": "B",
+    "t": "`HAVING grouping(c) = 1`"
+   },
+   {
+    "l": "C",
+    "t": "`HAVING count(c) = 0`"
+   },
+   {
+    "l": "D",
+    "t": "`HAVING grouping(c) = 0`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "`grouping(c)` is 1 only where `ROLLUP` has dropped `c`."
+  ],
+  "concept": "The value cannot say where it comes from.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The group of rows whose `c` is `NULL` stays as well."
+   },
+   {
+    "answer": "C",
+    "why": "`count(c)` is 0 for the group of real `NULL`s, and that is not the total."
+   },
+   {
+    "answer": "D",
+    "why": "These are the ordinary groups."
+   }
+  ],
+  "blocks": [
+   "fig-which-null",
+   "trick-grouping"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-06-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What does `grouping(a, b)` give for a row of `GROUP BY CUBE (a, b)` that is the total of one value of `b`?",
+  "answer": 2,
+  "solution": [
+   "`a` was dropped: 1. `b` was kept: 0.",
+   "Read `10` in binary: 2."
+  ],
+  "concept": "Dropped is 1, and the first column counts most.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "That is `01`: `b` was dropped and `a` kept."
+   },
+   {
+    "answer": 3,
+    "why": "`11` is the grand total, where both are dropped."
+   }
+  ],
+  "blocks": [
+   "ex-bits"
+  ],
+  "source": "nexora"
  }
 ]

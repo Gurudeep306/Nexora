@@ -1443,5 +1443,253 @@
     "sql": "DELETE FROM payment; DELETE FROM booking;"
    }
   ]
+ },
+ {
+  "id": "nx-sql-05-06-s01",
+  "title": "A total under the list",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "ROLLUP"
+  ],
+  "ask": "Print `method` and `amount`: the sum of all payments for each method, and one more line with the method `all` and the sum of all payments.",
+  "hints": [
+   "`ROLLUP` with one column adds the line for all.",
+   "Its method is `NULL`. Give it a name."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT coalesce(method, 'all') AS method, sum(amount) AS amount\nFROM payment\nGROUP BY ROLLUP (method);",
+    "name": "ROLLUP",
+    "note": "`method` is `NOT NULL`, so here `coalesce` can meet only the `NULL` of `ROLLUP`."
+   },
+   {
+    "sql": "SELECT method, sum(amount) AS amount\nFROM payment\nGROUP BY method\nUNION ALL\nSELECT 'all', sum(amount)\nFROM payment;",
+    "name": "Two queries"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT method, sum(amount) FROM payment GROUP BY ROLLUP (method)",
+    "why": "The last line has no name. It should say `all`."
+   },
+   {
+    "sql": "SELECT method, sum(amount) FROM payment GROUP BY method",
+    "why": "The line for all is missing."
+   },
+   {
+    "sql": "SELECT method, sum(amount) FROM payment GROUP BY method UNION SELECT 'all', count(*) FROM payment",
+    "why": "The last line counts the payments. Their sum is asked."
+   }
+  ],
+  "cases": [
+   {
+    "name": "only one method",
+    "sql": "UPDATE payment SET method = 'UPI';"
+   },
+   {
+    "name": "one more refund",
+    "sql": "INSERT INTO payment VALUES (40, 4103, -2150, 'Card');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-06-s02",
+  "title": "Trains, status and all",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "ROLLUP"
+  ],
+  "ask": "Print `train_no`, `status` and `n`, the number of bookings: for each pair that occurs, for each train, and for all bookings. A column that is not used in a line shows `NULL`.",
+  "hints": [
+   "Three levels, and each has one column less.",
+   "Which column is dropped first?"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT train_no, status, count(*) AS n\nFROM booking\nGROUP BY ROLLUP (train_no, status);",
+    "name": "ROLLUP"
+   },
+   {
+    "sql": "SELECT train_no, status, count(*) AS n\nFROM booking\nGROUP BY GROUPING SETS ((train_no, status), (train_no), ());",
+    "name": "GROUPING SETS"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT train_no, status, count(*) FROM booking GROUP BY CUBE (train_no, status)",
+    "why": "This has totals for each status as well."
+   },
+   {
+    "sql": "SELECT train_no, status, count(*) FROM booking GROUP BY ROLLUP (status, train_no)",
+    "why": "Now the train is dropped first, so you get totals for each status."
+   },
+   {
+    "sql": "SELECT train_no, status, count(*) FROM booking GROUP BY train_no, ROLLUP (status)",
+    "why": "The train stays in every line, so the line for all is missing."
+   },
+   {
+    "sql": "SELECT train_no, status, count(*) FROM booking GROUP BY train_no, status",
+    "why": "Only the pairs. The totals are missing."
+   }
+  ],
+  "cases": [
+   {
+    "name": "everybody is confirmed or gone",
+    "sql": "DELETE FROM payment WHERE pnr IN (4111, 4113); DELETE FROM booking WHERE status <> 'CNF';"
+   },
+   {
+    "name": "one train only",
+    "sql": "DELETE FROM payment WHERE pnr > 4101; DELETE FROM booking WHERE pnr > 4101;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-06-s03",
+  "title": "By train and by day",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "GROUPING SETS"
+  ],
+  "ask": "Print `train_no`, `day` and `n`, the number of bookings: one line for each train with a booking, and one line for each day with a booking. **No pairs and no line for all.** The unused column shows `NULL`.",
+  "hints": [
+   "Neither `ROLLUP` nor `CUBE` fits. Write the list yourself.",
+   "Two grouping sets with one column each."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT train_no, day, count(*) AS n\nFROM booking\nGROUP BY GROUPING SETS ((train_no), (day));",
+    "name": "GROUPING SETS"
+   },
+   {
+    "sql": "SELECT train_no, NULL::date AS day, count(*) AS n\nFROM booking GROUP BY train_no\nUNION ALL\nSELECT NULL, day, count(*)\nFROM booking GROUP BY day;",
+    "name": "Two queries"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT train_no, day, count(*) FROM booking GROUP BY GROUPING SETS ((train_no, day))",
+    "why": "One set with two columns gives the pairs. You need two sets with one column each."
+   },
+   {
+    "sql": "SELECT train_no, day, count(*) FROM booking GROUP BY CUBE (train_no, day)",
+    "why": "This has the pairs and the line for all as well."
+   },
+   {
+    "sql": "SELECT train_no, day, count(*) FROM booking GROUP BY ROLLUP (train_no, day)",
+    "why": "There is no total for a day here, but pairs and a line for all."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one day only",
+    "sql": "DELETE FROM payment WHERE pnr NOT IN (4101, 4104, 4111); DELETE FROM booking WHERE day <> '2027-01-15';"
+   },
+   {
+    "name": "no bookings at all",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-06-s04",
+  "title": "Coaches, and no coach",
+  "level": "hard",
+  "db": "railway",
+  "tags": [
+   "grouping()",
+   "NULL"
+  ],
+  "ask": "The coach is the part of the seat before the line: `left(seat_no, 2)`. Print `coach` and `n`, the number of bookings: one line for each coach, one line `no seat` for bookings without a seat (if there are any), and one line `all`.",
+  "hints": [
+   "After `ROLLUP` two lines can have `NULL` as coach.",
+   "`grouping(…)` with the same expression says which one is the total."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT CASE\n         WHEN grouping(left(seat_no, 2)) = 1 THEN 'all'\n         ELSE coalesce(left(seat_no, 2), 'no seat')\n       END AS coach,\n       count(*) AS n\nFROM booking\nGROUP BY ROLLUP (left(seat_no, 2));",
+    "name": "grouping"
+   },
+   {
+    "sql": "SELECT coalesce(coach, 'all') AS coach, count(*) AS n\nFROM (\n  SELECT coalesce(left(seat_no, 2), 'no seat') AS coach\n  FROM booking\n) AS b\nGROUP BY ROLLUP (coach);",
+    "name": "Name it first",
+    "note": "If the real `NULL`s get their name before the grouping, only one `NULL` is left."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT coalesce(left(seat_no, 2), 'all'), count(*) FROM booking GROUP BY ROLLUP (left(seat_no, 2))",
+    "why": "Bookings without a seat are called `all` too."
+   },
+   {
+    "sql": "SELECT coalesce(left(seat_no, 2), 'no seat'), count(*) FROM booking GROUP BY ROLLUP (left(seat_no, 2))",
+    "why": "The total is called `no seat`."
+   },
+   {
+    "sql": "SELECT left(seat_no, 2), count(*) FROM booking WHERE seat_no IS NOT NULL GROUP BY left(seat_no, 2) UNION ALL SELECT 'all', count(*) FROM booking",
+    "why": "The line `no seat` is missing."
+   }
+  ],
+  "cases": [
+   {
+    "name": "everybody has a seat",
+    "sql": "DELETE FROM payment WHERE pnr IN (4111, 4113); DELETE FROM booking WHERE seat_no IS NULL;"
+   },
+   {
+    "name": "no bookings at all",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-06-s05",
+  "title": "Only the totals",
+  "level": "hard",
+  "db": "railway",
+  "tags": [
+   "CUBE",
+   "HAVING"
+  ],
+  "ask": "Print `method`, `day` (the travel day of the booking) and `total`, the sum of the payments: one line for each method, one for each day, and one for all. **No pairs.** The unused column shows `NULL`.",
+  "hints": [
+   "`CUBE` has everything you need, and the pairs too.",
+   "On the level of the pairs `grouping(method, day)` is 0."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT y.method, b.day, sum(y.amount) AS total\nFROM payment y\nJOIN booking b ON b.pnr = y.pnr\nGROUP BY CUBE (y.method, b.day)\nHAVING grouping(y.method, b.day) > 0;",
+    "name": "CUBE and HAVING"
+   },
+   {
+    "sql": "SELECT y.method, b.day, sum(y.amount) AS total\nFROM payment y\nJOIN booking b ON b.pnr = y.pnr\nGROUP BY GROUPING SETS ((y.method), (b.day), ());",
+    "name": "GROUPING SETS"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT y.method, b.day, sum(y.amount) FROM payment y JOIN booking b ON b.pnr = y.pnr GROUP BY CUBE (y.method, b.day)",
+    "why": "The pairs are still there."
+   },
+   {
+    "sql": "SELECT y.method, b.day, sum(y.amount) FROM payment y JOIN booking b ON b.pnr = y.pnr GROUP BY GROUPING SETS ((y.method), (b.day))",
+    "why": "The line for all is missing. It is the empty set `()`."
+   },
+   {
+    "sql": "SELECT y.method, b.day, sum(y.amount) FROM payment y JOIN booking b ON b.pnr = y.pnr GROUP BY ROLLUP (y.method, b.day) HAVING grouping(b.day) = 1",
+    "why": "`ROLLUP` never drops the method alone, so the lines for the days are missing."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one method only",
+    "sql": "UPDATE payment SET method = 'UPI';"
+   },
+   {
+    "name": "one day only",
+    "sql": "DELETE FROM payment WHERE pnr NOT IN (4101, 4104, 4111); DELETE FROM booking WHERE day <> '2027-01-15';"
+   }
+  ]
  }
 ]

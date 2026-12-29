@@ -215,6 +215,24 @@ def runs(sql):
 
 key("05-q06", [k for k, s in sizes.items() if runs(s) == 2])
 
+# Lesson 6: subtotals. SQLite has no ROLLUP, so each grouping set is folded here by hand.
+def folded_by(rows, sets):
+    """The keys of the answer: one set of kept columns after the other; a dropped column is written as `*`."""
+    return [k for keep in sets for k in {tuple(r[i] if i in keep else "*" for i in range(len(r))) for r in rows}]
+
+
+ROLLUP, CUBE = [(0, 1), (0,), ()], [(0, 1), (0,), (1,), ()]
+six = [(1, "p"), (1, "q"), (1, "p"), (2, "p"), (3, "q"), (3, "q")]
+key("06-q01", len(folded_by(six, ROLLUP)))
+key("06-q02", len(folded_by(six, CUBE)))
+ways = {"A": [(0, 1), (0,), ()], "B": [(0, 1), (1,), ()], "C": [(0, 1), (0,), ()], "D": CUBE}
+key("06-q03", [k for k, sets in ways.items() if sorted(map(str, folded_by(six, sets))) == sorted(map(str, folded_by(six, ROLLUP)))])
+key("06-q04", ask("SELECT sum(s) FROM (SELECT a, sum(x) AS s FROM t GROUP BY a UNION ALL SELECT NULL, sum(x) FROM t) AS r", t=("a x", [(1, 10), (1, 5), (2, 15)]))[0][0])
+lines = [(c, 0, n) for c, n in ask("SELECT c, count(c) FROM t GROUP BY c", t=("c", [("p",), (N,), (N,)]))] + [(N, 1, 1)]
+tests = {"A": lambda c, g, n: c is N, "B": lambda c, g, n: g == 1, "C": lambda c, g, n: n == 0, "D": lambda c, g, n: g == 0}
+key("06-q05", [k for k, f in tests.items() if [r for r in lines if f(*r)] == [(N, 1, 1)]])
+key("06-q06", int("".join("0" if i in (1,) else "1" for i in range(2)), 2))
+
 left = sorted(set(MINE) - done)
 assert not left, f"not worked out: {left}"
 print(f"SQL chapter 5: {len(done)} answers agree")

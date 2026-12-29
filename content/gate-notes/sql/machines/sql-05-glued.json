@@ -1,0 +1,37 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Three queries, or one",
+  "hint": "Both should give the pairs, a subtotal for each train and the grand total.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "setup": "CREATE VIEW money AS\n  SELECT train_no, method, amount\n  FROM booking JOIN payment USING (pnr)\n  WHERE train_no IN (29101, 29417);",
+    "names": [
+      "Glued together",
+      "ROLLUP"
+    ],
+    "asks": {
+      "money": "SELECT * FROM money ORDER BY train_no, method, amount",
+      "a": "SELECT train_no, method, sum(amount) AS total\nFROM money GROUP BY train_no, method\nUNION ALL\nSELECT train_no, NULL, sum(amount)\nFROM money GROUP BY train_no\nUNION ALL\nSELECT NULL, NULL, sum(amount)\nFROM money\nORDER BY train_no NULLS LAST, method NULLS LAST",
+      "b": "SELECT train_no, method, sum(amount) AS total\nFROM money\nGROUP BY ROLLUP (train_no, method)\nORDER BY train_no NULLS LAST, method NULLS LAST"
+    },
+    "first": [
+      "money"
+    ],
+    "lit": [
+      [
+        "UNION ALL",
+        "UNION ALL#2"
+      ],
+      [
+        "ROLLUP (train_no, method)"
+      ]
+    ],
+    "say": [
+      "Three groupings, each with its own query. The table is read three times.",
+      "The same seven rows. One word says which groupings you want.",
+      "No row differs. ROLLUP is a short way to write the three queries."
+    ]
+  }
+}
