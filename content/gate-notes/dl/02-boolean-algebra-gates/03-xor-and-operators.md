@@ -120,6 +120,14 @@ XNOR is 1 when $x = y$. The middle form reads the 1-rows 00 and 11; the last say
 and $y$ implies $x$".
 :::
 
+**Try it: three circuits for one gate.** Each form is a real circuit. Compare what they cost.
+
+:::machine{#fig-xor-forms spec="dl-02-xor-forms" depth="quick"}
+:::
+
+- $x'y + xy'$ and $(x + y)(x' + y')$ need 5 gates each.
+- $(x + y)(xy)'$ needs only 4. With a NAND for $(xy)'$ it is 3.
+
 :::note{#recap-forms title="Recap" depth="quick"}
 XOR $= x'y + xy' = (x + y)(xy)'$; XNOR $= xy + x'y' = (x \oplus y)'$. XOR is "differ", "odd",
 "add without carry"; XNOR is "equal".
@@ -505,6 +513,14 @@ all $n$ inputs is odd.
 
 :::viz{#parity-viz spec="xor-parity-chain" mode="animate" depth="standard"}
 :::
+
+**Try it: count the 1s.** Tap any switch. The lamp flips every time, wherever the switch stands in the chain.
+
+:::machine{#fig-parity spec="dl-02-parity" depth="quick"}
+:::
+
+- **XOR of 4:** the lamp is on for one or three 1s, and off for none, two or four.
+- **XNOR chain of 3:** compare its table with the XOR of 3. They are the same. With 4 inputs they are opposites. The next section explains why.
 
 A note on a slip that appears in some references: "$x_1 \oplus x_2 \oplus x_3 \oplus x_4 = 0$ means the
 number of 1s is a multiple of 4" is wrong. It means the number of 1s is **even**: 0, 2 or 4.

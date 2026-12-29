@@ -1,0 +1,41 @@
+{
+ "kind": "chip",
+ "title": "The seven gates, from the outside and from the inside.",
+ "hint": "Tap a switch to change a bit. Tap the gate to go inside.",
+ "circuits": [
+  {
+   "name": "NOT",
+   "made": "F = not(A)"
+  },
+  {
+   "name": "AND",
+   "made": "F = and(A,B)",
+   "start": "10"
+  },
+  {
+   "name": "OR",
+   "made": "F = or(A,B)",
+   "start": "10"
+  },
+  {
+   "name": "NAND",
+   "made": "F = nand(A,B)",
+   "start": "10"
+  },
+  {
+   "name": "NOR",
+   "made": "F = nor(A,B)",
+   "start": "10"
+  },
+  {
+   "name": "XOR",
+   "made": "F = xor(A,B)",
+   "start": "10"
+  },
+  {
+   "name": "XNOR",
+   "made": "F = xnor(A,B)",
+   "start": "10"
+  }
+ ]
+}
