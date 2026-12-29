@@ -49,7 +49,68 @@ export interface PlacesPanel {
   left?: boolean
   jobs: Job[]
 }
-export type SystemPanel = PlacesPanel
+/** Lines of code side by side, with a bar at the line each thread stands at. */
+export interface ThreadsPanel {
+  id: string
+  title?: string
+  beside?: boolean
+  kind: 'threads'
+  /** The lines are the same through a run. `marks`: who stands at which line; a line number past the end is "finished". */
+  cols: { id: string; name: string; lines: string[]; /** The last line leads back to the first. */ again?: boolean; tone?: Tone; marks: { id: string; name?: string; line: number; tone?: Tone }[]; /** The key under the lines: a tap moves this thread. Greyed when `set` is left out. */ key?: { text: string; label: string; set?: { key: string; value: string } } }[]
+}
+/** One thing that is shared: a variable, a semaphore with its line, a buffer, what was printed. */
+export interface Cell {
+  id: string
+  name: string
+  v: string
+  /** A few small words under the name. */
+  note?: string
+  tone?: Tone
+  /** Belongs to one thread, not shared: drawn quieter. */
+  own?: boolean
+  /** A semaphore: who sleeps in its line, the front first, in this many places. */
+  line?: { slots: number; who: { id: string; name: string; tone?: Tone }[] }
+  /** A buffer: its places, the oldest item first. */
+  room?: { slots: number; items: { id: string; name: string; tone?: Tone }[] }
+}
+export interface SharedPanel {
+  id: string
+  title?: string
+  beside?: boolean
+  kind: 'shared'
+  cells: Cell[]
+}
+/** Answers the reader can tap: each plays the run that proves it. */
+export interface PicksPanel {
+  id: string
+  title?: string
+  beside?: boolean
+  kind: 'picks'
+  /** `share`: 0 to 1, a bar along the row. */
+  rows: { id: string; name: string; say: string; v?: string; /** The tone of `v` alone. */ vTone?: Tone; share?: number; tone?: Tone; set?: { key: string; value: string } }[]
+}
+/** A dinner table seen from above: a plate for each seat, a fork between every two. */
+export interface RoundPanel {
+  id: string
+  title?: string
+  beside?: boolean
+  kind: 'round'
+  /** Clockwise from the top. `set`: a tap on the plate. */
+  seats: { id: string; name: string; eats?: boolean; tone?: Tone; tap?: { label: string; set: { key: string; value: string } } }[]
+  /** Fork i lies between seat i - 1 and seat i. `by`: the seat that holds it. */
+  forks: { name: string; by?: number }[]
+}
+/** Things with arrows between them; a small label stands on an arrow. */
+export interface GraphPanel {
+  id: string
+  title?: string
+  beside?: boolean
+  kind: 'graph'
+  /** `at`: column and row; the graph turns on a narrow stage. */
+  nodes: { id: string; name: string; at: [col: number, row: number]; tone?: Tone; tap?: { label: string; set: { key: string; value: string } } }[]
+  edges: { id: string; a: string; b: string; label?: string; tone?: Tone; /** The label's own tone. */ mark?: Tone }[]
+}
+export type SystemPanel = PlacesPanel | ThreadsPanel | SharedPanel | PicksPanel | RoundPanel | GraphPanel
 
 /** Writes a run: `const s = system('…'); s.step(title, why, [panels]); return s.done()`. */
 export const system = (title: string) => net(title, 'Operating Systems')

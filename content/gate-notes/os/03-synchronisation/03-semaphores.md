@@ -295,7 +295,7 @@ P2 sleeps; mutex = −1.
 :::
 
 :::step{why="P1's V(mutex): −1 → 0, still ≤ 0, so the queue head P2 is woken."}
-P2 becomes runnable, later runs P(mutex)?? No — it was already past its P; it proceeds to print 'B'.
+P2 is ready again. It is already past its P(mutex), so next it prints 'B'.
 :::
 
 :::answer
@@ -574,6 +574,16 @@ Circular wait — deadlock.
 Deadlock. Fix: both processes take x before y (or y before x) — a global lock order removes the cycle.
 :::
 ::::
+
+**Try it: the three uses of a semaphore, and the trap.** You move the threads. The box shows the value, and beside it stand those who sleep.
+
+:::machine{#fig-semaphores spec="os-03-semaphores" depth="quick"}
+:::
+
+- **One at a time:** S starts at 1. Move all three to their P, and the value falls to −2: two are asleep.
+- **Two at a time:** the same code, but S starts at 2. Only the start value has changed.
+- **B, then C, then A:** two semaphores start at 0. All 28 orders print BCA.
+- **Opposite order:** 4 of the 18 orders end in a deadlock. Tap “Stuck for ever” to see one. Then write the two P of B in the same order as in A: that ending disappears.
 
 :::viz{#pyq-2014-viz spec="os-semaphores-pyq-2014" mode="animate" depth="standard"}
 :::

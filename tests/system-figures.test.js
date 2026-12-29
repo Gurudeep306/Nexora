@@ -128,3 +128,50 @@ test('the numbers a lesson tells about a live figure are the numbers the figure 
     assert.ok(lesson(n).includes(told), `lesson ${n} does not say “${told}”`);
   }
 });
+
+test('threads: what the lessons tell is what the figures show, and a tap goes on from the picture on screen', async () => {
+  const { views } = await load('system/views/sync.ts');
+  const all = new Map(files());
+  const folder = path.join(root, 'content/gate-notes/os/03-synchronisation');
+  const lesson = (n) => fs.readFileSync(path.join(folder, fs.readdirSync(folder).find((f) => f.startsWith(n))), 'utf8');
+  const make = (name, program, more = {}) => {
+    const { view, data } = all.get(name);
+    const p = data.programs.find((x) => x.name === program).lines.join('\n');
+    return views[view.split('/')[1]].make(data, { program: p, arrows: p, order: '', ...more });
+  };
+  const rows = (run) => run.panels.at(-1).find((p) => p.kind === 'picks').rows.map((r) => `${r.name}: ${r.v}`);
+  for (const [n, name, program, shown, told] of [
+    ['01', 'os-03-race', 'Both add 1', 'x = 2: 2 of 20 orders', 'That is 2 of the 20 orders'],
+    ['02', 'os-03-locks', 'Taking turns', 'Progress: broken', '**Taking turns** breaks progress'],
+    ['02', 'os-03-locks', 'Flags only', 'Progress: broken', '**Flags only** breaks progress after four moves'],
+    ['02', 'os-03-locks', 'Two lines swapped', 'Mutual exclusion: broken', 'Both get in after six moves'],
+    ['02', 'os-03-locks', 'Test and set', 'Bounded waiting: broken', 'breaks only bounded waiting'],
+    ['03', 'os-03-semaphores', 'B, then C, then A', 'prints BCA: 28 of 28 orders', 'All 28 orders print BCA'],
+    ['03', 'os-03-semaphores', 'Opposite order', 'Stuck for ever: 4 of 18 orders', '4 of the 18 orders end in a deadlock'],
+    ['04', 'os-03-buffer', 'Lock first, then wait', 'Nobody waits for ever: broken', 'The cook sleeps with the mutex in its hand'],
+    ['04', 'os-03-buffer', 'No mutex', 'One hand at a time: broken', 'both have a hand on the shelf at once'],
+    ['05', 'os-03-arrows', 'GATE 1993', 'Orders still possible: 19', '19 are left'],
+    ['05', 'os-03-arrows', 'GATE 1993', 'Semaphores needed: 7', '7 arrows, 7 semaphores'],
+    ['05', 'os-03-arrows', 'One arrow too many', 'Semaphores needed: 4', '4 semaphores are enough'],
+  ]) {
+    assert.ok(rows(make(name, program)).includes(shown), `${name}, ${program}: ${rows(make(name, program)).join(' | ')}`);
+    assert.ok(lesson(n).includes(told), `lesson ${n} does not say “${told}”`);
+  }
+  assert.ok(rows(make('os-03-locks', 'Peterson')).every((r) => r.endsWith('holds')));
+  assert.equal(make('os-03-locks', 'Flags only').frames.length, 5);
+  assert.equal(make('os-03-locks', 'Two lines swapped').frames.length, 7);
+  // The key under a thread: one move more, everything before it as it was.
+  let run = make('os-03-race', 'Both add 1');
+  let order = '';
+  for (const i of [0, 1, 1, 0, 1, 0]) {
+    const at = run.at ?? 0;
+    order = run.panels[at].find((p) => p.kind === 'threads').cols[i].key.set.value;
+    const next = make('os-03-race', 'Both add 1', { order });
+    assert.equal(next.at, at + 1);
+    assert.deepEqual(next.panels[at].find((p) => p.kind === 'shared'), run.panels[at].find((p) => p.kind === 'shared'));
+    run = next;
+  }
+  assert.equal(run.frames.at(-1).note.title, 'A: x = R1');
+  // An order made for one program means nothing in another.
+  assert.equal(make('os-03-race', 'GATE 2015', { order }).at, undefined);
+});

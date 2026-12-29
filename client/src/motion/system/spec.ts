@@ -7,9 +7,10 @@ import './panels/register.ts'
 import type { Views } from '../compiler/view.ts'
 import { figureFileProblems } from '../network/spec.ts'
 import { views as sched } from './views/sched.ts'
+import { views as sync } from './views/sync.ts'
 
 /** One file per topic; SystemFigure.tsx loads only the one a figure needs. */
-export const MODULES: Record<string, Views> = { sched }
+export const MODULES: Record<string, Views> = { sched, sync }
 export const STEPS = 40
 
 export const systemProblems = (v: unknown): string[] => figureFileProblems(v, MODULES, STEPS)

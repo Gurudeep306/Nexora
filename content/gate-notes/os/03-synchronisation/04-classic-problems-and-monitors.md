@@ -162,6 +162,16 @@ Deadlock. Swapping the producer's two waits (P(F) before P(S)) removes the cycle
 Never take a lock (mutex) and then block on a counting semaphore while holding it, if the process that can release the counting semaphore needs that lock. Rule: **take the counting semaphore (resource count) first, the mutex (data lock) second; release in the opposite order.** This is the same global-lock-order rule that prevents deadlock in Chapter 4.
 :::
 
+**Try it: run the shelf yourself.** A cook puts plates on the shelf, a waiter takes them. Every order of the two has been tried for you.
+
+:::machine{#fig-buffer spec="os-03-buffer" depth="quick"}
+:::
+
+- **All in order:** nothing can go wrong. Move only the waiter: it falls asleep at `full` and wakes up when the cook says V.
+- **Lock first, then wait:** the shelf has one place, and it is full. The cook sleeps with the mutex in its hand, and the waiter cannot get in to make room.
+- **No mutex:** the counts are still right, but both have a hand on the shelf at once.
+- **Nobody counts:** the waiter takes from an empty shelf after two moves.
+
 ### Worked examples: producer–consumer
 
 ::::example{#ex-pc-init level="easy" title="Initial values of the three semaphores" depth="quick"}
@@ -425,7 +435,7 @@ It is a picture of any program in which each process needs two things at once.
 :::
 
 :::definition{#dp-problem term="The dining-philosophers problem" depth="standard"}
-$N$ philosophers $P_0 \dots P_{N-1}$ sit in a ring; fork $f_i$ lies between $P_i$ and $P_{i+1 \bmod N}$. Each philosopher alternates thinking and eating; eating requires both adjacent forks, held exclusively. A correct solution must guarantee **deadlock freedom** (some philosopher can always eventually eat) and mutual exclusion on each fork. Starvation freedom is a stronger, separate property.
+$N$ philosophers $P_0 \dots P_{N-1}$ sit in a ring; philosopher $P_i$ has fork $f_i$ at the left and fork $f_{(i+1) \bmod N}$ at the right. Each philosopher alternates thinking and eating; eating requires both adjacent forks, held exclusively. A correct solution must guarantee **deadlock freedom** (some philosopher can always eventually eat) and mutual exclusion on each fork. Starvation freedom is a stronger, separate property.
 :::
 
 :::definition{#dp-deadlock term="The naive solution and its deadlock" depth="standard"}
@@ -455,6 +465,17 @@ Any rule that breaks the circular wait works:
 
 :::viz{#dpfix-viz spec="os-classic-problems-and-monitors-dpfix" mode="animate" depth="standard"}
 :::
+
+**Try it: sit at the table.** Tap a plate to move that philosopher. Can you get all of them stuck?
+
+:::machine{#fig-diners spec="os-03-diners" depth="quick"}
+:::
+
+- **All take the left fork first:** let each take one fork. Then everybody waits for the next one, all round the table.
+- **One takes the right first:** P4 and P0 now want the same fork first, so one of them waits with empty hands. The circle cannot close.
+- **One seat stays empty:** with four at the table and five forks, somebody always gets two.
+- **One at a time picks up:** a mutex guards the picking up. It is safe, but one who waits for a fork also stops the others from reaching.
+- With five forks at most **two** can eat at the same time, whatever the rule.
 
 :::viz{#pyq96-viz spec="os-classic-problems-and-monitors-pyq96" mode="animate" depth="standard"}
 :::
