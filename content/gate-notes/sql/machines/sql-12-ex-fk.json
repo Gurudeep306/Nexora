@@ -9,7 +9,7 @@
    "CREATE INDEX ON booking (train_no)"
   ],
   "watch": {
-   "columns": "SELECT a.attname AS column_name, coalesce((SELECT string_agg(CASE contype WHEN 'p' THEN 'primary key' WHEN 'f' THEN 'foreign key' END, ', ') FROM pg_constraint c WHERE c.conrelid = a.attrelid AND contype IN ('p', 'f') AND c.conkey[1] = a.attnum), '') AS rule, CASE WHEN EXISTS (SELECT 1 FROM pg_index i WHERE i.indrelid = a.attrelid AND i.indkey[0] = a.attnum) THEN 'yes' ELSE 'no' END AS has_index FROM pg_attribute a WHERE a.attrelid = 'booking'::regclass AND a.attnum IN (1, 2, 3) AND NOT a.attisdropped ORDER BY a.attnum"
+   "columns": "SELECT a.attname AS column_name, coalesce((SELECT string_agg(CASE contype WHEN 'p' THEN 'primary key' WHEN 'f' THEN 'foreign key' END, ', ' ORDER BY contype DESC) FROM pg_constraint c WHERE c.conrelid = a.attrelid AND contype IN ('p', 'f') AND c.conkey[1] = a.attnum), '') AS rule, CASE WHEN EXISTS (SELECT 1 FROM pg_index i WHERE i.indrelid = a.attrelid AND i.indkey[0] = a.attnum) THEN 'yes' ELSE 'no' END AS has_index FROM pg_attribute a WHERE a.attrelid = 'booking'::regclass AND a.attnum IN (1, 2, 3) AND NOT a.attisdropped ORDER BY a.attnum"
   },
   "keys": {
    "columns": [

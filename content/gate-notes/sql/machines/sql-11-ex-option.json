@@ -12,7 +12,7 @@
    "REVOKE SELECT ON fare FROM lead CASCADE"
   ],
   "watch": {
-   "rights": "SELECT grantor AS from_who, grantee AS to_who, privilege_type AS may FROM information_schema.role_table_grants WHERE table_name = 'fare' AND grantee IN ('lead', 'trainee') ORDER BY 2"
+   "rights": "SELECT grantor AS from_who, grantee AS to_who, privilege_type AS may FROM information_schema.role_table_grants WHERE table_name = 'fare' AND grantee IN ('lead', 'trainee') ORDER BY 2, 1, 3"
   },
   "keys": {
    "rights": [
