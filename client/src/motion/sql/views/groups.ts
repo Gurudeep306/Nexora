@@ -84,6 +84,8 @@ interface Piles extends Answered {
   /** rows: the table. Beside it one query for each key, named like the key: its columns, then `show`. */
   asks: { rows: string } & Record<string, string>
   table: string
+  /** The condition the rows have already passed, shown in the statement. */
+  where?: string
   keys: string[]
   show: string[]
 }
@@ -338,7 +340,7 @@ export const views: Views = {
       const aggs = d.show.map(agg)
       const used = new Set([...names, ...aggs.map((a) => a.col)])
       const f = net('Rows find their pile', 'SQL')
-      const q = statement('q', `SELECT ${[key, ...d.show].join(', ')}\nFROM ${d.table}\nGROUP BY ${key}`, [`GROUP BY ${key}`])
+      const q = statement('q', `SELECT ${[key, ...d.show].join(', ')}\nFROM ${d.table}${d.where ? `\nWHERE ${d.where}` : ''}\nGROUP BY ${key}`, [`GROUP BY ${key}`])
       // What names the row, and what is used: nothing else is needed on the stage.
       const at = r.cols.flatMap((c, i) => (i < 2 || used.has(c) ? [i] : []))
       const source = (k: number): RelTable => ({ id: 's', name: d.table, cols: at.map((i) => ({ name: r.cols[i], soft: !used.has(r.cols[i]), tone: names.includes(r.cols[i]) ? 'seen' : undefined })), rows: reading(r.rows.map((x) => at.map((i) => x[i])), k) })

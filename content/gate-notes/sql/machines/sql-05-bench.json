@@ -1,0 +1,51 @@
+{
+  "kind": "sql",
+  "view": "groups/query",
+  "title": "Thirteen bookings, and a query you can change",
+  "hint": "Task: find the choice that gives exactly two rows.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "asks": {
+      "rows": "SELECT pnr, pid, train_no, day, status FROM booking ORDER BY pnr",
+      "check": "SELECT train_no, count(*) FROM booking WHERE status = 'CNF' GROUP BY train_no"
+    },
+    "table": "booking",
+    "where": [
+      null,
+      [
+        "status",
+        "=",
+        "CNF"
+      ],
+      [
+        "day",
+        "<=",
+        "2027-01-16"
+      ],
+      [
+        "train_no",
+        "=",
+        "29205"
+      ]
+    ],
+    "keys": [
+      "train_no",
+      "status",
+      "pid",
+      "day"
+    ],
+    "show": [
+      "count(*)"
+    ],
+    "open": [
+      1,
+      0,
+      0
+    ],
+    "soft": [
+      "pid",
+      "day"
+    ]
+  }
+}

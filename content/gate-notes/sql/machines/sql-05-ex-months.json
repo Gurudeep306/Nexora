@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Group by something you work out",
+  "hint": "The key may be an expression.",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT extract(day FROM day) AS date,\n  count(*)\nFROM booking\nWHERE status = 'CNF'\nGROUP BY extract(day FROM day)\nORDER BY date"
+  }
+}

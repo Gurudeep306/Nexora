@@ -1,0 +1,26 @@
+{
+  "kind": "sql",
+  "view": "groups/piles",
+  "title": "Friday and Saturday, one pile for each train",
+  "hint": "Change the key: the same nine bookings fall into other piles.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "asks": {
+      "rows": "SELECT pnr, train_no, day, status FROM booking WHERE day <= '2027-01-16' ORDER BY pnr",
+      "train_no": "SELECT train_no, count(*) FROM booking WHERE day <= '2027-01-16' GROUP BY train_no",
+      "day": "SELECT day, count(*) FROM booking WHERE day <= '2027-01-16' GROUP BY day",
+      "status": "SELECT status, count(*) FROM booking WHERE day <= '2027-01-16' GROUP BY status"
+    },
+    "table": "booking",
+    "where": "day <= '2027-01-16'",
+    "keys": [
+      "train_no",
+      "day",
+      "status"
+    ],
+    "show": [
+      "count(*)"
+    ]
+  }
+}

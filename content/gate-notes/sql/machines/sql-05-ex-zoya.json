@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "A passenger who has booked nothing",
+  "hint": "Zoya keeps her row in the left join. What does each count say?",
+  "data": {
+    "db": "railway",
+    "names": [
+      "count(*)",
+      "count(b.pnr)"
+    ],
+    "asks": {
+      "a": "SELECT p.name, count(*)\nFROM passenger p\nLEFT JOIN booking b ON b.pid = p.pid\nWHERE p.pid >= 6\nGROUP BY p.pid, p.name\nORDER BY p.pid",
+      "b": "SELECT p.name, count(b.pnr)\nFROM passenger p\nLEFT JOIN booking b ON b.pid = p.pid\nWHERE p.pid >= 6\nGROUP BY p.pid, p.name\nORDER BY p.pid"
+    },
+    "lit": [
+      [
+        "count(*)"
+      ],
+      [
+        "count(b.pnr)"
+      ]
+    ],
+    "say": [
+      "The left join keeps Zoya with one row full of NULLs. A row is a row, so it is counted.",
+      "The booking number of this row is NULL, and count passes over it.",
+      "After a LEFT JOIN count a column of the right table that is never NULL, such as its key."
+    ]
+  }
+}
