@@ -19,7 +19,7 @@
 :root[data-ui='ink'] .rf-prose .tt .tt-numbers { display: flex; flex: 1 1 100%; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
 :root[data-ui='ink'] .rf-prose .tt .tt-numbers li { margin: 0; padding: 0; }
 .tt-numbers li::before { content: none !important; }
-.tt-numbers button { width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: var(--surface-1); color: var(--text-2); font: 500 14px var(--font-ui); font-variant-numeric: tabular-nums; cursor: pointer; }
+.tt-numbers button { width: 32px; height: 32px; padding: 0; text-align: center; border: 0; border-radius: 8px; background: var(--surface-1); color: var(--text-2); font: 500 14px var(--font-ui); font-variant-numeric: tabular-nums; cursor: pointer; }
 .tt-numbers button[data-state='answered'] { background: var(--text); color: var(--bg); font-weight: 600; }
 .tt-numbers button[data-state='right'] { background: color-mix(in srgb, var(--ok) 18%, var(--surface-1)); color: var(--ok); font-weight: 600; }
 .tt-numbers button[data-state='wrong'] { background: color-mix(in srgb, var(--err) 18%, var(--surface-1)); color: var(--err); font-weight: 600; }

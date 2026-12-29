@@ -33,7 +33,7 @@ export interface SolveProblem<N> extends Omit<Problem, 'solutions' | 'wrong'> {
 
 const LEVEL = { easy: 'Easy', medium: 'Medium', hard: 'Hard' }
 
-/** `alone`: a timed test is running, so no hints, no solution and no word on what the mistake is. */
+/** `alone`: a timed test is running, so no topic, no hints, no solution and no word on where the mistake is. */
 export function SolveCard<N>({ p, draw, onTried, solved, alone }: { p: SolveProblem<N>; draw: (n: N) => ReactNode; onTried?: (ok: boolean) => void; solved?: boolean; alone?: boolean }) {
   const [hints, setHints] = useState(0)
   const [answer, setAnswer] = useState(false)
@@ -46,7 +46,7 @@ export function SolveCard<N>({ p, draw, onTried, solved, alone }: { p: SolveProb
         <p className="sv-title">{p.title}</p>
         <p className="sv-meta">
           {LEVEL[p.level]}
-          {p.tags?.map((t) => <span key={t}> · {t}</span>)}
+          {!alone && p.tags?.map((t) => <span key={t}> · {t}</span>)}
           {done && <span className="sv-done"> · Solved</span>}
         </p>
       </header>
@@ -68,7 +68,7 @@ export function SolveCard<N>({ p, draw, onTried, solved, alone }: { p: SolveProb
           if (v.ok) setDone(true)
           onTried?.(v.ok)
         }}
-        verdict={(v) => <Said v={v} why={alone || v.known === undefined ? undefined : p.wrong?.[v.known]?.why} draw={draw} />}
+        verdict={(v) => <Said v={v} alone={alone} why={alone || v.known === undefined ? undefined : p.wrong?.[v.known]?.why} draw={draw} />}
       />
       {hints > 0 && (
         <ol className="sv-hints">
@@ -94,9 +94,10 @@ export function SolveCard<N>({ p, draw, onTried, solved, alone }: { p: SolveProb
   )
 }
 
-function Said<N>({ v, why, draw }: { v: Verdict; why?: N; draw: (n: N) => ReactNode }) {
+function Said<N>({ v, why, draw, alone }: { v: Verdict; alone?: boolean; why?: N; draw: (n: N) => ReactNode }) {
   if (v.ok) return <p className="sv-ok" role="status"><b>Correct.</b> {v.cases > 1 ? `It gives the right rows on all ${v.cases} sets of tables, the hard ones too.` : 'It gives the right rows.'}</p>
   const d = v.diff!
+  if (alone && v.at && v.passed > 0 && d.kind !== 'error') return <p className="sv-no" role="status"><b>Not yet.</b> It is right on the tables above, and wrong on others that you do not see.</p>
   const wrong = [...(d.missing ?? []).map((r) => ({ r, m: 'missing' as const })), ...(d.extra ?? []).map((r) => ({ r, m: 'extra' as const }))]
   return (
     <div className="sv-no" role="status">

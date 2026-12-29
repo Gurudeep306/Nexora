@@ -8,6 +8,7 @@ import { PHONE, PHONE_WIDE, runProblems } from '../network/spec.ts'
 import type { SqlFigureSpec } from './view.ts'
 import { views as change } from './views/change.ts'
 import { views as compare } from './views/compare.ts'
+import { views as course } from './views/course.ts'
 import { views as engine } from './views/engine.ts'
 import { views as groups } from './views/groups.ts'
 import { views as joins } from './views/joins.ts'
@@ -22,7 +23,7 @@ import { views as story } from './views/story.ts'
 import { views as windows } from './views/windows.ts'
 
 /** One file per part of the course, and four that all of them use; SqlFigure.tsx loads only the one a figure needs. */
-export const MODULES: Record<string, Views> = { change, compare, lens, story, engine, groups, joins, languages, nested, patterns, rows, schema, sessions, windows }
+export const MODULES: Record<string, Views> = { change, compare, course, lens, story, engine, groups, joins, languages, nested, patterns, rows, schema, sessions, windows }
 export const viewOf = (name: string): View | undefined => {
   const [file, v] = String(name).split('/')
   return Object.hasOwn(MODULES, file) && Object.hasOwn(MODULES[file], v ?? '') ? MODULES[file][v] : undefined

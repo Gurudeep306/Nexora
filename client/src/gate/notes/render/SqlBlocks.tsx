@@ -81,7 +81,7 @@ export function SolveSlot({ node }: { node: DirectiveNode }) {
   const kept = test && test.phase !== 'open' ? test.answers[p.id] : undefined
   if (node.attrs.view === 'row')
     return (
-      <QuestionRow node={{ ...node, attrs: { ...node.attrs, title: p.title } }} tag={kept === SOLVED ? 'Solved' : kept === TRIED ? 'Tried' : test?.phase === 'done' ? 'Not tried' : 'Write SQL'} facts={[LEVEL[p.level], ...(p.tags ?? []).slice(0, 1)].join(' · ')}>
+      <QuestionRow node={{ ...node, attrs: { ...node.attrs, title: p.title } }} tag={kept === SOLVED ? 'Solved' : kept === TRIED ? 'Tried' : test?.phase === 'done' ? 'Not tried' : 'Write SQL'} facts={[LEVEL[p.level], ...(test?.phase === 'running' ? [] : (p.tags ?? []).slice(0, 1))].join(' · ')}>
         {card}
       </QuestionRow>
     )
