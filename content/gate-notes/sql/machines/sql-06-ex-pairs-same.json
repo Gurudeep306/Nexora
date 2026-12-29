@@ -1,0 +1,31 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Which two passengers have the same trains?",
+  "hint": "a and b are two passengers, and a has the smaller number.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "One way",
+      "Both ways"
+    ],
+    "asks": {
+      "a": "SELECT a.pid AS a, b.pid AS b\nFROM passenger a\nJOIN passenger b ON a.pid < b.pid\nWHERE NOT EXISTS (\n  SELECT train_no FROM booking WHERE pid = b.pid\n  EXCEPT\n  SELECT train_no FROM booking WHERE pid = a.pid)",
+      "b": "SELECT a.pid AS a, b.pid AS b\nFROM passenger a\nJOIN passenger b ON a.pid < b.pid\nWHERE NOT EXISTS (\n  SELECT train_no FROM booking WHERE pid = b.pid\n  EXCEPT\n  SELECT train_no FROM booking WHERE pid = a.pid)\nAND NOT EXISTS (\n  SELECT train_no FROM booking WHERE pid = a.pid\n  EXCEPT\n  SELECT train_no FROM booking WHERE pid = b.pid)"
+    },
+    "say": [
+      "Everything that b has, a has too. Zoya, number 8, has nothing, so this holds against everybody.",
+      "And everything that a has, b has too. Now both lists are equal.",
+      "Asha and Divya have booked the same three trains. One EXCEPT proves “part of”, two prove “the same”."
+    ],
+    "lit": [
+      [
+        "EXCEPT"
+      ],
+      [
+        "EXCEPT",
+        "EXCEPT#2"
+      ]
+    ]
+  }
+}

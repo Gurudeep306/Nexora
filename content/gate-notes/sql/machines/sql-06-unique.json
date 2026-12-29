@@ -1,0 +1,36 @@
+{
+  "kind": "sql",
+  "view": "nested/each",
+  "title": "Does the inner answer hold two equal rows?",
+  "hint": "One row, or none, is still “unique”.",
+  "data": {
+    "db": "railway",
+    "asks": {
+      "outer": "SELECT pid, name FROM passenger ORDER BY pid",
+      "inner": "SELECT pnr, pid FROM booking WHERE status = 'CNF' ORDER BY pnr",
+      "pairs": "SELECT pid, pnr FROM booking WHERE status = 'CNF' ORDER BY 1, 2",
+      "answer": "SELECT p.pid, (SELECT count(*) FROM booking b WHERE b.pid = p.pid AND b.status = 'CNF'), (SELECT count(*) FROM booking b WHERE b.pid = p.pid AND b.status = 'CNF') > 1 FROM passenger p ORDER BY 1"
+    },
+    "names": [
+      "passenger p",
+      "booking b, CNF"
+    ],
+    "query": "SELECT p.pid, p.name\nFROM passenger p\nWHERE NOT UNIQUE (\n  SELECT b.pid FROM booking b\n  WHERE b.pid = p.pid\n    AND b.status = 'CNF')",
+    "borrow": "p.pid",
+    "lend": [
+      "pid",
+      "pid"
+    ],
+    "back": "rows",
+    "just": [
+      "1",
+      "2",
+      "3",
+      "8"
+    ],
+    "say": "{n} for {name}. The inner query prints the number {pid} once for each of them.",
+    "none": "No row at all for {name}. Nothing is there twice, so the answer counts as unique.",
+    "start": "The inner query prints the pid of this passenger, once for each confirmed booking.",
+    "end": "NOT UNIQUE keeps who has two or more. PostgreSQL has no UNIQUE test: there you write (SELECT count(*) …) > 1."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "kind": "sql",
+  "view": "nested/sets",
+  "title": "Two lists, and what each has more",
+  "hint": "EXCEPT looks from the left only.",
+  "data": {
+    "db": "railway",
+    "asks": {
+      "a": "SELECT DISTINCT train_no FROM booking WHERE pid = 6 ORDER BY 1",
+      "b": "SELECT DISTINCT train_no FROM booking WHERE pid = 2 ORDER BY 1",
+      "EXCEPT": "SELECT train_no FROM booking WHERE pid = 6 EXCEPT SELECT train_no FROM booking WHERE pid = 2 ORDER BY 1",
+      "INTERSECT": "SELECT train_no FROM booking WHERE pid = 6 INTERSECT SELECT train_no FROM booking WHERE pid = 2 ORDER BY 1",
+      "UNION": "SELECT train_no FROM booking WHERE pid = 6 UNION SELECT train_no FROM booking WHERE pid = 2 ORDER BY 1"
+    },
+    "names": [
+      "passenger_6",
+      "passenger_2"
+    ],
+    "op": "EXCEPT",
+    "end": {
+      "EXCEPT": "Nothing is left. So passenger 2 has everything that 6 has. But the lists are not equal: 2 also has 29311."
+    }
+  }
+}

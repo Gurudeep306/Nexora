@@ -4784,6 +4784,7 @@
           "reason": "Correct."
         }
       ],
+      "shortcut": "The inner query prints the supplier's own id, once for each item kept in Nagpur. `NOT UNIQUE` means this id comes at least twice: **two or more items**, option D.\n\n- **Works when:** (itemcode, warehouse) is a key of Inventory, so an item counts once.\n- **Fails when:** the inner query prints the item code. Then no value repeats, and nobody is found.",
       "pitfalls": [
         "Reading NOT UNIQUE as NOT EXISTS."
       ],

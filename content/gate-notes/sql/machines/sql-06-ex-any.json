@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Departments with a student",
+  "hint": "SELECT 1, SELECT * or SELECT NULL: EXISTS does not look at it.",
+  "data": {
+    "db": "college",
+    "sql": "SELECT d.dept_id, d.name\nFROM department d\nWHERE EXISTS (SELECT 1\n              FROM student s\n              WHERE s.dept_id = d.dept_id)"
+  }
+}

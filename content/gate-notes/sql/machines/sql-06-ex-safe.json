@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "NOT EXISTS does not mind the NULL",
+  "hint": "Which seat of train 29311 is free?",
+  "data": {
+    "db": "railway",
+    "names": [
+      "NOT IN",
+      "NOT EXISTS"
+    ],
+    "asks": {
+      "a": "SELECT s.seat_no FROM seat s\nWHERE s.train_no = 29311\n  AND s.seat_no NOT IN (\n    SELECT b.seat_no FROM booking b\n    WHERE b.train_no = 29311)",
+      "b": "SELECT s.seat_no FROM seat s\nWHERE s.train_no = 29311\n  AND NOT EXISTS (\n    SELECT * FROM booking b\n    WHERE b.train_no = 29311\n      AND b.seat_no = s.seat_no)"
+    },
+    "say": [
+      "One booking has no seat. With this NULL on the list, NOT IN is not true for any seat.",
+      "NULL = S3-42 is unknown, so this booking is no hit. No hit is found: true.",
+      "The same words in English, two answers. For “there is none”, NOT EXISTS is the safe way."
+    ],
+    "lit": [
+      [
+        "NOT IN"
+      ],
+      [
+        "b.seat_no = s.seat_no"
+      ]
+    ]
+  }
+}

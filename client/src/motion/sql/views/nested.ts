@@ -85,7 +85,9 @@ const each = view<Each>({
       }
     }
     const rel = (tables: RelTable[], links: RelPanel['links'] = []): RelPanel => ({ id: 'rel', kind: 'rel', beside: true, tables, links: links.length ? links : undefined })
-    f.step('The inner query cannot run alone', d.start ?? `It uses ${d.borrow}, a value of the outer row. So it waits until an outer row lends one.`, [q([d.borrow]), rel([left(), right()])])
+    // The place inside the brackets is the last one.
+    const lent = `${d.borrow}#${d.query.split(d.borrow).length - 1}`
+    f.step('The inner query cannot run alone', d.start ?? `It uses ${d.borrow}, a value of the outer row. So it waits until an outer row lends one.`, [q([lent]), rel([left(), right()])])
     const shown = d.just ?? outer.rows.map((r) => r.id)
     for (const id of shown) {
       const r = outer.rows.find((x) => x.id === id)
@@ -102,7 +104,7 @@ const each = view<Each>({
       })
       told.add(id)
       const links = (d.stop ? hit.slice(0, 1) : hit).map((x) => ({ a: `o:${id}`, b: `i:${x}`, tone: 'now' as const }))
-      f.step(`${print(r.cells[at] as Cell)} goes in, ${d.back} comes back: ${print(a[1])}`, say, [q([d.borrow]), rel([left(id), right(id)], links)], { result: test ? (mark(a[2]) === 'yes' ? 'the row stays' : 'the row goes') : print(a[1]) })
+      f.step(`${print(r.cells[at] as Cell)} goes in, ${d.back} comes back: ${print(a[1])}`, say, [q([lent]), rel([left(id), right(id)], links)], { result: test ? (mark(a[2]) === 'yes' ? 'the row stays' : 'the row goes') : print(a[1]) })
     }
     for (const r of outer.rows) told.add(r.id)
     f.step('Every outer row has its own answer', d.end, [q([]), rel([left(), right()])], { result: test ? `${[...answer.values()].filter((r) => mark(r[2]) === 'yes').length} of ${rows(outer.rows.length)} stay` : undefined })
@@ -212,7 +214,7 @@ const line = view<Line>({
       f.step(`${x} ${op} ${v ?? 'NULL'} is ${TRUTH(t)}`, before ? 'The whole test was decided before this value. It changes nothing.' : t === null ? 'NULL means not known. So nobody can say how this test ends.' : t === all ? (all ? 'This one is passed. ALL goes on to the next value.' : 'This one does not help. Another may.') : `One ${t} test decides it: the others cannot change the answer.`, [q([v === null ? 'NULL' : String(v)].map((s) => (text.indexOf(s) < text.indexOf('(') ? `${s}#2` : s))), draw(i, false), tests(i)])
     })
     const t = anyAll(all, x, op, list)
-    const limit = real.length && !list.includes(null) && /[<>]=?$/.test(op) && op !== '<>' ? ` ${op} ${word} is the same as ${op} ${op[0] === '>' === all ? 'the largest' : 'the smallest'}, here ${op[0] === '>' === all ? real.at(-1) : real[0]}.` : ''
+    const limit = real.length && !list.includes(null) && /[<>]=?$/.test(op) && op !== '<>' ? ` ${op} ${word} is the same as ${op} ${(op[0] === '>') === all ? 'the largest' : 'the smallest'}, here ${(op[0] === '>') === all ? real.at(-1) : real[0]}.` : ''
     const why = !list.length ? (all ? 'Nobody is on the list who could make a test false. So ALL is true.' : 'Nobody is on the list who could make a test true. So ANY is false.') : t === null ? `No test decides it, and one answer is not known. WHERE lets only true pass.` : `${all ? (t ? 'Every test is true.' : 'At least one test is false.') : t ? 'At least one test is true.' : 'No test is true.'}${limit}`
     f.step(`The whole test is ${TRUTH(t)}`, why, [q([]), draw(-1, true), tests(list.length)], { result: TRUTH(t) })
     return f.done()
@@ -276,12 +278,12 @@ const division = view<Division>({
       told.add(r.id)
       f.step(
         pass(r.id) ? `${name}: nothing is left over` : l.length ? `${name}: ${l.join(', ')} ${l.length === 1 ? 'is' : 'are'} left over` : `${name}: ${e.join(', ')} is too much`,
-        `${has.get(r.id)!.length ? `${name} has ${has.get(r.id)!.join(', ')}.` : `${name} has nothing, so nothing is crossed off.`} ${pass(r.id) ? 'Every line of the list is crossed off, so there is none without a tick.' : l.length ? 'A line without a tick is enough to fail.' : 'The whole list is there, and something else as well.'}`,
+        !ids.length && pass(r.id) ? 'The list has no line. Nothing can be missing.' : `${has.get(r.id)!.length ? `${name} has ${has.get(r.id)!.join(', ')}.` : `${name} has nothing, so nothing is crossed off.`} ${pass(r.id) ? 'Every line of the list is crossed off, so there is none without a tick.' : l.length ? 'A line without a tick is enough to fail.' : 'The whole list is there, and something else as well.'}`,
         [...q(1), rel([left(r.id), right(r.id)])],
         { result: pass(r.id) ? 'passes' : 'does not pass' },
       )
     }
-    f.step(`An empty rest means: every one`, d.end, [...q(), rel([left(), right()])], { result: `${rows(g.answer.rows.length)}` })
+    f.step(d.only ? 'Nothing left over on either side: the same set' : 'An empty rest means: every one', d.end, [...q(), rel([left(), right()])], { result: `${rows(g.answer.rows.length)}` })
     return f.done()
   },
 })
