@@ -1,0 +1,41 @@
+"""The second engine of the live figures (client/src/motion/system/rules/), for tests/system-rules.test.js.
+Reads cases as JSON from stdin and answers with what mlfqlib, rtlib and mplib make of them:
+  {"kind": "feedback", "jobs": [[name, arrival, need]], "quanta": [2, 4, null], "boost": 0}
+  {"kind": "aging", "jobs": [[name, arrival, need, priority]], "every": 2, "until": 20}
+  {"kind": "tasks", "tasks": [[name, period, need]], "policy": "rm"}
+  {"kind": "cores", "jobs": [[name, need]], "cores": 3, "order": "lpt"}
+Run by itself with nothing to read, it does nothing."""
+import json
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import mplib  # noqa: E402
+from mlfqlib import aging, mlq  # noqa: E402
+from rtlib import hyperperiod, simulate, tasks  # noqa: E402
+
+
+def bars(segments):
+    return [[int(a), int(b), n] for a, b, n in segments]
+
+
+def answer(c):
+    if c["kind"] == "feedback":
+        s = mlq([tuple(j) for j in c["jobs"]], c["quanta"], feedback=True, boost=c["boost"] or None)
+        return {"segments": bars(s.segments), "ends": s.completion, "levels": [lv[n] if n else None for _, n, _, lv in s.trace]}
+    if c["kind"] == "aging":
+        s = aging([tuple(j) for j in c["jobs"]], every=c["every"] or None, horizon=c["until"])
+        return {"segments": bars(s["segments"]), "ends": s["completion"], "numbers": [e for _, _, _, e in s["trace"]]}
+    if c["kind"] == "tasks":
+        ts = tasks([tuple(t) for t in c["tasks"]])
+        r = simulate(ts, "rms" if c["policy"] == "rm" else "edf")
+        first = r.misses[0] if r.misses else None
+        return {"hyper": int(hyperperiod(ts)), "segments": bars(r.gantt()), "missed": [int(first[0]), sorted(j.name for t, j in r.misses if t == first[0])] if first else None}
+    r = mplib.list_schedule([tuple(j) for j in c["jobs"]], c["cores"], c["order"])
+    return {"cores": [[[int(a), int(b), n] for a, b, n in s] for s in r.segments]}
+
+
+if __name__ == "__main__":
+    text = "" if sys.stdin.isatty() else sys.stdin.read()
+    if text.strip():
+        print(json.dumps([answer(c) for c in json.loads(text)]))

@@ -1344,7 +1344,7 @@ function loadSubject(dir, id, ctx) {
   }
   // A big scene of the Computer Networks or Computer Organisation course carries its acts, which are figures of this folder.
   for (const [name, spec] of subject.machines) {
-    if (!["network", "computer"].includes(spec.kind) || !spec.acts) continue;
+    if (!["network", "computer", "system"].includes(spec.kind) || !spec.acts) continue;
     const { spec: full, problems } = ctx.withScenes(spec, (n) => subject.machines.get(n));
     for (const p of problems) report.error(path.join(dir, "machines", `${name}.json`), 1, `machine: ${p}`);
     subject.machines.set(name, full);

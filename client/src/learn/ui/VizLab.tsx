@@ -79,7 +79,7 @@ async function whole(key: string): Promise<FigureSpec> {
     const asked = spec.data ?? {}
     return { ...spec, data: { ...asked, ...(await answerFigure(asked, asked.db ? (await dataset(asked.db)).sql : '')) } }
   }
-  if ((spec.kind !== 'network' && spec.kind !== 'computer') || !spec.acts) return spec
+  if ((spec.kind !== 'network' && spec.kind !== 'computer' && spec.kind !== 'system') || !spec.acts) return spec
   const scenes = await Promise.all(spec.acts.map((a) => MACHINES[key.replace(/[^/]+$/, `${a}.json`)]?.()))
   return { ...spec, scenes: scenes.filter(Boolean) as NetworkFigure[] }
 }
