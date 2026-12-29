@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "The train without a waiting passenger",
+  "hint": "Six trains run. How many of them should be on the list?",
+  "data": {
+    "db": "railway",
+    "names": [
+      "Filter first",
+      "Condition inside the count"
+    ],
+    "asks": {
+      "a": "SELECT train_no, count(*) AS waiting\nFROM booking\nWHERE status = 'WL'\nGROUP BY train_no\nORDER BY train_no",
+      "b": "SELECT train_no,\n  count(CASE WHEN status = 'WL' THEN 1 END)\n    AS waiting\nFROM booking\nGROUP BY train_no\nORDER BY train_no"
+    },
+    "lit": [
+      [
+        "WHERE status = 'WL'"
+      ],
+      [
+        "CASE WHEN status = 'WL' THEN 1 END"
+      ]
+    ],
+    "say": [
+      "WHERE has removed all rows of four trains. Without a row there is no group, and no 0 either.",
+      "No row is removed, so every train has its group. The condition stands inside the count.",
+      "Nobody asked for the zeros in the first query. If a report needs them, keep the rows and count with a condition."
+    ]
+  }
+}

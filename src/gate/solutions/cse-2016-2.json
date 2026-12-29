@@ -3488,6 +3488,7 @@
         "number": 2,
         "matchesKey": true
       },
+      "shortcut": "Write two small tables. Totals: Ajmer 20, Bikaner 40, Churu 30, Dungargarh 10. Their average: 100 / 4 = 25. At least 25 have Bikaner and Churu: **2**.\n\n- **Works when:** you divide by the number of rows in `total`, here 4.\n- **Fails when:** you divide by the 7 rows of the first table. That gives 14.3, and Ajmer comes in.",
       "pitfalls": [
         "Averaging the 7 raw rows (100/7 ≈ 14.3) instead of the 4 district totals, which gives 3."
       ],

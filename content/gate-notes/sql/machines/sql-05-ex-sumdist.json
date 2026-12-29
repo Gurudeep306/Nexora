@@ -10,12 +10,12 @@
       "Different salaries"
     ],
     "asks": {
-      "r": "SELECT name, salary FROM teacher WHERE dept_id = 'CS' ORDER BY teacher_id",
+      "teacher": "SELECT name, salary FROM teacher WHERE dept_id = 'CS' ORDER BY teacher_id",
       "a": "SELECT sum(salary)\nFROM teacher\nWHERE dept_id = 'CS'",
       "b": "SELECT sum(DISTINCT salary)\nFROM teacher\nWHERE dept_id = 'CS'"
     },
     "first": [
-      "r"
+      "teacher"
     ],
     "lit": [
       [

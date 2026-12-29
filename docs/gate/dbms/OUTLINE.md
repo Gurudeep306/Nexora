@@ -29,7 +29,7 @@ Chapters 1 to 15 are the GATE course, 16 to 20 the extra part. The owner's brief
 | 3 | The relational model | `03-relational-model` | A | 4 | 8 | 12 | 3 |
 | 4 | Relational algebra | `04-relational-algebra` | B | 9 | 22 | 40 | 7 |
 | 5 | Relational calculus | `05-relational-calculus` | B | 3 | 8 | 11 | 3 |
-| 6 | SQL | from the subject `sql` | SQL course | 8 of its lessons | its own | 53 there | |
+| 6 | SQL | from the subject `sql` | SQL course | 15 of its lessons | its own | 53 there | |
 | 7 | Functional dependencies | `07-functional-dependencies` | C | 7 | 14 | 22 | 9 |
 | 8 | Normal forms | `08-normal-forms` | C | 8 | 19 | 40 | 10 |
 | 9 | Files on the disk | `09-storage` | D | 3 | 6 | 2 | 1 |
@@ -402,8 +402,9 @@ Chapters 1 to 15 are the GATE course, 16 to 20 the extra part. The owner's brief
 
 ## Chapter 6: SQL
 
-Written once, in the subject `sql`, and shown here as a chapter with the same progress: how a query runs, NULLs and duplicates, joins, grouping, nested
-queries, correlated queries and "for all", tables and constraints, one question in three languages. Its examples run on the train bookings.
+Written once, in the subject `sql`, and shown here as a chapter with the same progress (`"shared"` in `06-sql/_meta.json`): how a query runs, NULLs,
+inner and outer joins, groups and HAVING, subqueries, IN / ANY / ALL, correlated queries and EXISTS, "for all", set operations, WITH, constraints,
+foreign keys and changing rows. Its examples run on the train bookings.
 
 ## Chapter 7: Functional dependencies
 

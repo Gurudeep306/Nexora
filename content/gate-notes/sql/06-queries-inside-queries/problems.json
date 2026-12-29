@@ -1391,5 +1391,274 @@
     "sql": "INSERT INTO item VALUES (6, 1, 2);"
    }
   ]
+ },
+ {
+  "id": "nx-sql-06-06-s01",
+  "title": "Trains above the average income",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "WITH",
+   "Average of sums"
+  ],
+  "ask": "The income of a train is the sum of the payments for its bookings. Print `train_no` and `total` of the trains with a payment whose income is **above the average income of these trains**.",
+  "hints": [
+   "First step: one row for each train with its sum. Give it a name.",
+   "The average of what? Of the rows of the first step."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH income AS (\n  SELECT b.train_no, sum(y.amount) AS total\n  FROM booking b\n  JOIN payment y ON y.pnr = b.pnr\n  GROUP BY b.train_no\n), middle AS (\n  SELECT avg(total) AS mean\n  FROM income\n)\nSELECT i.train_no, i.total\nFROM income i, middle m\nWHERE i.total > m.mean;",
+    "name": "Three steps"
+   },
+   {
+    "sql": "WITH income AS (\n  SELECT b.train_no, sum(y.amount) AS total\n  FROM booking b\n  JOIN payment y ON y.pnr = b.pnr\n  GROUP BY b.train_no\n)\nSELECT train_no, total\nFROM income\nWHERE total > (SELECT avg(total) FROM income);",
+    "name": "One name, read twice"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "WITH income AS (\n  SELECT b.train_no, sum(y.amount) AS total\n  FROM booking b\n  JOIN payment y ON y.pnr = b.pnr\n  GROUP BY b.train_no\n) SELECT train_no, total FROM income WHERE total > (SELECT avg(amount) FROM payment)",
+    "why": "This is the average of single payments. The question asks for the average of the totals."
+   },
+   {
+    "sql": "WITH income AS (\n  SELECT b.train_no, sum(y.amount) AS total\n  FROM booking b\n  JOIN payment y ON y.pnr = b.pnr\n  GROUP BY b.train_no\n) SELECT train_no, total FROM income WHERE total >= (SELECT avg(total) FROM income)",
+    "why": "A train that is exactly on the average is not above it."
+   }
+  ],
+  "cases": [
+   {
+    "name": "every train earns the same",
+    "sql": "DELETE FROM payment; INSERT INTO payment VALUES (30, 4101, 500, 'UPI'), (31, 4102, 500, 'UPI');"
+   },
+   {
+    "name": "one more big payment",
+    "sql": "INSERT INTO payment VALUES (32, 4112, 5000, 'Card');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-06-06-s02",
+  "title": "The department that pays the most",
+  "level": "easy",
+  "db": "company",
+  "tags": [
+   "WITH"
+  ],
+  "ask": "For each department with employees add up the salaries. Print `dept_id` and `total` of the department (or departments) with the **highest** total. Leave out people without a department.",
+  "hints": [
+   "Name the first step `pay`: `dept_id`, `total`.",
+   "The highest total is a query over `pay`."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH pay AS (\n  SELECT dept_id, sum(salary) AS total\n  FROM emp\n  WHERE dept_id IS NOT NULL\n  GROUP BY dept_id\n)\nSELECT dept_id, total\nFROM pay\nWHERE total = (SELECT max(total) FROM pay);",
+    "name": "One name, read twice"
+   },
+   {
+    "sql": "SELECT dept_id, sum(salary) AS total\nFROM emp\nWHERE dept_id IS NOT NULL\nGROUP BY dept_id\nORDER BY total DESC\nFETCH FIRST 1 ROW WITH TIES;",
+    "name": "First row with ties",
+    "note": "`WITH TIES` keeps the others with the same total."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT dept_id, sum(salary) AS total FROM emp WHERE dept_id IS NOT NULL GROUP BY dept_id ORDER BY total DESC LIMIT 1",
+    "why": "If two departments share the top, one of them is lost."
+   },
+   {
+    "sql": "WITH pay AS (SELECT dept_id, sum(salary) AS total FROM emp GROUP BY dept_id) SELECT dept_id, total FROM pay WHERE total = (SELECT max(total) FROM pay)",
+    "why": "The people without a department form a group of their own, and it may win."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two share the top",
+    "sql": "UPDATE emp SET salary = 100000 WHERE dept_id = 10; UPDATE emp SET salary = 40000 WHERE dept_id = 30; UPDATE emp SET salary = 100000 WHERE dept_id = 20; INSERT INTO emp VALUES (11, 'Kavya', 20, 3, 100000, '2024-01-01');"
+   },
+   {
+    "name": "a rich one without a department",
+    "sql": "UPDATE emp SET salary = 9000000 WHERE emp_id = 10;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-06-06-s03",
+  "title": "The best month",
+  "level": "medium",
+  "db": "shop",
+  "tags": [
+   "WITH",
+   "Two steps"
+  ],
+  "ask": "Income of a month: `qty * price` of all items in orders of this month that are **not** `'returned'`. Print `month` (a number, 1 for January) and `total` of the month or months with the highest income.",
+  "hints": [
+   "The month of a date: `extract(month FROM o.ordered)`.",
+   "Step 1: the total for each month. Step 2: the row with the maximum."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH sales AS (\n  SELECT extract(month FROM o.ordered) AS month,\n         sum(i.qty * p.price) AS total\n  FROM orders o\n  JOIN item i ON i.order_id = o.order_id\n  JOIN product p ON p.product_id = i.product_id\n  WHERE o.status <> 'returned'\n  GROUP BY 1\n)\nSELECT month, total\nFROM sales\nWHERE total = (SELECT max(total) FROM sales);",
+    "name": "Two steps"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "WITH sales AS (SELECT extract(month FROM o.ordered) AS month, sum(i.qty * p.price) AS total FROM orders o JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id GROUP BY 1) SELECT month, total FROM sales WHERE total = (SELECT max(total) FROM sales)",
+    "why": "Returned orders are counted too."
+   },
+   {
+    "sql": "WITH sales AS (SELECT extract(month FROM o.ordered) AS month, sum(p.price) AS total FROM orders o JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id WHERE o.status <> 'returned' GROUP BY 1) SELECT month, total FROM sales WHERE total = (SELECT max(total) FROM sales)",
+    "why": "Ten pens cost ten times 20. The quantity is missing."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the returned order was the biggest",
+    "sql": "UPDATE item SET qty = 40 WHERE order_id = 4;"
+   },
+   {
+    "name": "many pens in March",
+    "sql": "UPDATE item SET qty = 200 WHERE order_id = 8 AND product_id = 1;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-06-06-s04",
+  "title": "The lowest balance",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE ledger (acct text, day int, amount int, PRIMARY KEY (acct, day)); INSERT INTO ledger VALUES ('A', 1, 500), ('A', 2, -300), ('A', 3, 200), ('A', 4, -350), ('B', 1, 100), ('B', 3, 50);",
+  "tags": [
+   "Running total",
+   "Two steps"
+  ],
+  "ask": "`ledger(acct, day, amount)` has at most one row for each account and day; `amount` is positive for money in and negative for money out. Print `acct` and `lowest`: the lowest balance that the account ever reached **after** one of its rows.",
+  "hints": [
+   "The balance of a day is the sum of all amounts of this account up to this day.",
+   "Join `ledger` with itself: `u.day <= t.day`. Then take the smallest sum."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH balance AS (\n  SELECT t.acct, t.day,\n         sum(u.amount) AS total\n  FROM ledger t\n  JOIN ledger u ON u.acct = t.acct\n               AND u.day <= t.day\n  GROUP BY t.acct, t.day\n)\nSELECT acct, min(total) AS lowest\nFROM balance\nGROUP BY acct;",
+    "name": "Self-join, then the minimum"
+   },
+   {
+    "sql": "WITH balance AS (\n  SELECT acct, day,\n         sum(amount) OVER (PARTITION BY acct ORDER BY day) AS total\n  FROM ledger\n)\nSELECT acct, min(total) AS lowest\nFROM balance\nGROUP BY acct;",
+    "name": "With a window",
+    "note": "The running total comes in the next chapter. It reads the table once."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT acct, min(amount) AS lowest FROM ledger GROUP BY acct",
+    "why": "This is the largest single payment out, not a balance."
+   },
+   {
+    "sql": "SELECT acct, sum(amount) AS lowest FROM ledger GROUP BY acct",
+    "why": "This is the last balance. It may have been lower on the way."
+   }
+  ],
+  "cases": [
+   {
+    "name": "low in the middle",
+    "sql": "INSERT INTO ledger VALUES ('A', 5, 900), ('B', 2, -90);"
+   },
+   {
+    "name": "one row only",
+    "sql": "DELETE FROM ledger; INSERT INTO ledger VALUES ('C', 7, 25);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-06-06-s05",
+  "title": "The last two bookings of everybody",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "LATERAL",
+   "Top n of a group"
+  ],
+  "ask": "Print `pid`, `pnr` and `day` of the **two latest** bookings of each passenger, or of the only one. If two bookings are on the same day, the one with the larger `pnr` is the later one.",
+  "hints": [
+   "For one passenger: `ORDER BY day DESC, pnr DESC LIMIT 2`.",
+   "`LATERAL` lets this query use `p.pid`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT p.pid, b.pnr, b.day\nFROM passenger p\nCROSS JOIN LATERAL (\n  SELECT x.pnr, x.day\n  FROM booking x\n  WHERE x.pid = p.pid\n  ORDER BY x.day DESC, x.pnr DESC\n  LIMIT 2\n) b;",
+    "name": "LATERAL"
+   },
+   {
+    "sql": "SELECT b.pid, b.pnr, b.day\nFROM booking b\nWHERE (SELECT count(*)\n       FROM booking x\n       WHERE x.pid = b.pid\n         AND (x.day, x.pnr) > (b.day, b.pnr)) < 2;",
+    "name": "Count the later ones",
+    "note": "Pairs are compared like words in a dictionary: first the day, then the number."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT b.pid, b.pnr, b.day FROM booking b ORDER BY b.day DESC, b.pnr DESC LIMIT 2",
+    "why": "These are the latest two of the whole table, not of each passenger."
+   },
+   {
+    "sql": "SELECT b.pid, b.pnr, b.day FROM booking b WHERE (SELECT count(*) FROM booking x WHERE x.pid = b.pid AND x.day > b.day) < 2",
+    "why": "With equal days nobody is later than the other. Then three can come through."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a fourth booking",
+    "sql": "INSERT INTO booking VALUES (4901, 1, 29417, '2027-01-21', NULL, 'WL');"
+   },
+   {
+    "name": "only one passenger has booked",
+    "sql": "DELETE FROM payment; DELETE FROM booking WHERE pid <> 5;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-06-06-s06",
+  "title": "The best paid in each department",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "LEFT JOIN LATERAL"
+  ],
+  "ask": "Print `dept`, the name of **every** department, and `best`, the name of its highest paid employee, or `NULL` if nobody works there. If two earn the same, take the smaller `emp_id`.",
+  "hints": [
+   "Which join keeps Legal, where nobody works?",
+   "The inner query: people of this department, highest salary first, one row."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT d.name AS dept, e.name AS best\nFROM dept d\nLEFT JOIN LATERAL (\n  SELECT x.name\n  FROM emp x\n  WHERE x.dept_id = d.dept_id\n  ORDER BY x.salary DESC, x.emp_id\n  LIMIT 1\n) e ON true;",
+    "name": "LEFT JOIN LATERAL"
+   },
+   {
+    "sql": "SELECT d.name AS dept,\n       (SELECT x.name\n        FROM emp x\n        WHERE x.dept_id = d.dept_id\n        ORDER BY x.salary DESC, x.emp_id\n        LIMIT 1) AS best\nFROM dept d;",
+    "name": "Scalar subquery",
+    "note": "One column and one row: here a value in `SELECT` is enough."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT d.name AS dept, e.name AS best FROM dept d CROSS JOIN LATERAL (SELECT x.name FROM emp x WHERE x.dept_id = d.dept_id ORDER BY x.salary DESC, x.emp_id LIMIT 1) e",
+    "why": "`CROSS JOIN` drops Legal, which gets an empty table."
+   },
+   {
+    "sql": "SELECT d.name AS dept, e.name AS best FROM dept d LEFT JOIN emp e ON e.dept_id = d.dept_id AND e.salary = (SELECT max(salary) FROM emp x WHERE x.dept_id = d.dept_id)",
+    "why": "If two share the highest salary, both are printed."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two earn the most",
+    "sql": "UPDATE emp SET salary = 170000 WHERE emp_id = 3;"
+   },
+   {
+    "name": "nobody has a department",
+    "sql": "UPDATE emp SET dept_id = NULL;"
+   }
+  ]
  }
 ]

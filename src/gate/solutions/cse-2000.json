@@ -5670,6 +5670,7 @@
         "value": "CREATE VIEW V AS SELECT acctno, date, SUM(amount) AS balance FROM TP GROUP BY acctno, date; SELECT acctno, MIN(balance) FROM V GROUP BY acctno;",
         "matchesKey": true
       },
+      "shortcut": "“The lowest … ever reached” means two steps. Step V: a balance for each account and day, `SUM(amount)` with `GROUP BY acctno, date`. Last step: `MIN(balance)` with `GROUP BY acctno`.\n\n- **Works when:** TP already holds, for each day, all amounts up to this day.\n- **Fails when:** you take `MIN(amount)`. That is the largest single withdrawal.",
       "pitfalls": [
         "Taking MIN(amount) directly: that is the largest single withdrawal, not the lowest balance."
       ],

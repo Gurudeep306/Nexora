@@ -1,0 +1,35 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Two people are called Ravi Kumar",
+  "hint": "Three bookings carry this name. Whose are they?",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "names": [
+      "By the name",
+      "By the passenger"
+    ],
+    "asks": {
+      "Ravi Kumar": "SELECT p.pid, p.name, b.pnr FROM passenger p JOIN booking b ON b.pid = p.pid WHERE p.name = 'Ravi Kumar' ORDER BY b.pnr",
+      "a": "SELECT p.name, count(*)\nFROM passenger p\nJOIN booking b ON b.pid = p.pid\nGROUP BY p.name\nORDER BY p.name",
+      "b": "SELECT p.name, count(*)\nFROM passenger p\nJOIN booking b ON b.pid = p.pid\nGROUP BY p.pid, p.name\nORDER BY p.name, p.pid"
+    },
+    "first": [
+      "Ravi Kumar"
+    ],
+    "lit": [
+      [
+        "GROUP BY p.name"
+      ],
+      [
+        "GROUP BY p.pid, p.name"
+      ]
+    ],
+    "say": [
+      "The group looks at the name only. Passenger 2 and passenger 6 fall into one group with 3 bookings.",
+      "The number tells the two people apart: 2 bookings and 1 booking.",
+      "6 rows against 7. Group by the key when you mean people, and show the name beside it."
+    ]
+  }
+}

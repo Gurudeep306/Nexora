@@ -1,0 +1,58 @@
+{
+  "kind": "sql",
+  "view": "groups/query",
+  "title": "The same number, before and after",
+  "hint": "Put 1000 into WHERE, then into HAVING. Who changes the average?",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "asks": {
+      "rows": "SELECT pay_id, method, amount FROM payment ORDER BY pay_id",
+      "check": "SELECT method, count(*), avg(amount) FROM payment WHERE amount > 1000 GROUP BY method"
+    },
+    "table": "payment",
+    "where": [
+      null,
+      [
+        "amount",
+        ">",
+        "0"
+      ],
+      [
+        "amount",
+        ">",
+        "1000"
+      ],
+      [
+        "method",
+        "<>",
+        "UPI"
+      ]
+    ],
+    "keys": [
+      "method"
+    ],
+    "having": [
+      null,
+      [
+        "avg(amount)",
+        ">",
+        "1000"
+      ],
+      [
+        "count(*)",
+        ">",
+        "2"
+      ]
+    ],
+    "show": [
+      "count(*)",
+      "avg(amount)"
+    ],
+    "open": [
+      2,
+      0,
+      0
+    ]
+  }
+}

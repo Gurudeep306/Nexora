@@ -1,0 +1,31 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "And who has no booking?",
+  "hint": "The last booking of everybody.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "CROSS JOIN",
+      "LEFT JOIN"
+    ],
+    "asks": {
+      "a": "SELECT p.pid, b.pnr\nFROM passenger p\nCROSS JOIN LATERAL (\n  SELECT x.pnr FROM booking x\n  WHERE x.pid = p.pid\n  ORDER BY x.day DESC, x.pnr DESC\n  LIMIT 1\n) b",
+      "b": "SELECT p.pid, b.pnr\nFROM passenger p\nLEFT JOIN LATERAL (\n  SELECT x.pnr FROM booking x\n  WHERE x.pid = p.pid\n  ORDER BY x.day DESC, x.pnr DESC\n  LIMIT 1\n) b ON true"
+    },
+    "say": [
+      "Zoya, number 8, gets an empty table back. No partner, no row.",
+      "LEFT JOIN keeps every passenger. Where nothing comes back stands NULL.",
+      "ON true: the condition is already inside. The word ON is still needed after LEFT JOIN."
+    ],
+    "lit": [
+      [
+        "CROSS JOIN#2"
+      ],
+      [
+        "LEFT JOIN#2",
+        "ON true"
+      ]
+    ]
+  }
+}
