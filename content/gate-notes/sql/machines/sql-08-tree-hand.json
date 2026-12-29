@@ -1,0 +1,88 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "Who works under Anita?",
+  "hint": "One join finds one level.",
+  "data": {
+    "db": "company",
+    "keys": {
+      "a": [
+        "name"
+      ],
+      "b": [
+        "one"
+      ],
+      "c": [
+        "one",
+        "two"
+      ]
+    },
+    "asks": {
+      "a": "SELECT e.name, m.name AS manager FROM emp e LEFT JOIN emp m ON m.emp_id = e.manager_id ORDER BY e.emp_id",
+      "b": "SELECT a.name AS one FROM emp a JOIN emp t ON t.emp_id = a.manager_id WHERE t.name = 'Anita' ORDER BY a.emp_id",
+      "c": "SELECT a.name AS one, b.name AS two FROM emp a JOIN emp t ON t.emp_id = a.manager_id JOIN emp b ON b.manager_id = a.emp_id WHERE t.name = 'Anita' ORDER BY a.emp_id, b.emp_id"
+    },
+    "steps": [
+      {
+        "title": "Every row knows only its own manager",
+        "text": "Dev’s manager is Bala. That Bala’s manager is Anita stands in another row.",
+        "sql": "SELECT e.name, m.name AS manager\nFROM emp e\nLEFT JOIN emp m ON m.emp_id = e.manager_id",
+        "show": [
+          {
+            "of": "a",
+            "as": "t",
+            "name": "emp",
+            "lit": {
+              "Dev": "now",
+              "Bala": "seen"
+            }
+          }
+        ]
+      },
+      {
+        "title": "One self join: the people right below",
+        "text": "Four people. But Dev, Esha and three others also work for Anita, one step further down.",
+        "sql": "SELECT a.name AS one\nFROM emp t\nJOIN emp a ON a.manager_id = t.emp_id\nWHERE t.name = 'Anita'",
+        "lit": [
+          "JOIN emp a ON a.manager_id = t.emp_id"
+        ],
+        "show": [
+          {
+            "of": "b",
+            "as": "u",
+            "name": ""
+          }
+        ],
+        "result": "level 1"
+      },
+      {
+        "title": "Another join for the next level",
+        "text": "Five more. And Jai is gone, because nobody works under Jai.",
+        "sql": "SELECT a.name AS one, b.name AS two\nFROM emp t\nJOIN emp a ON a.manager_id = t.emp_id\nJOIN emp b ON b.manager_id = a.emp_id\nWHERE t.name = 'Anita'",
+        "lit": [
+          "JOIN emp b ON b.manager_id = a.emp_id"
+        ],
+        "show": [
+          {
+            "of": "c",
+            "as": "u",
+            "name": ""
+          }
+        ],
+        "result": "level 2"
+      },
+      {
+        "title": "How many joins are enough?",
+        "text": "You cannot know. Next year there may be five levels. But each join is the same sentence: go one step down. That is a rule for a recursion.",
+        "sql": "… JOIN emp e ON e.manager_id = t.emp_id\n… JOIN emp e ON e.manager_id = t.emp_id\n… JOIN emp e ON e.manager_id = t.emp_id",
+        "show": [
+          {
+            "of": "c",
+            "as": "u",
+            "name": ""
+          }
+        ]
+      }
+    ]
+  }
+}

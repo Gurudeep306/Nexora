@@ -1,0 +1,28 @@
+{
+  "kind": "sql",
+  "view": "windows/tree",
+  "title": "One level in each round",
+  "hint": "The rows of the last round open the next level.",
+  "wide": true,
+  "data": {
+    "db": "company",
+    "sql": "WITH RECURSIVE t AS (\n  SELECT emp_id, name\n  FROM emp WHERE name = 'Anita'\n  UNION ALL\n  SELECT e.emp_id, e.name\n  FROM t JOIN emp e\n    ON e.manager_id = t.emp_id\n)\nSELECT name FROM t",
+    "asks": {
+      "edges": "SELECT m.name, e.name FROM emp e JOIN emp m ON m.emp_id = e.manager_id ORDER BY m.emp_id, e.emp_id"
+    },
+    "node": "name",
+    "cols": [
+      "name"
+    ],
+    "round": "Round",
+    "parts": [
+      "SELECT emp_id, name\n  FROM emp WHERE name = 'Anita'",
+      "SELECT e.emp_id, e.name\n  FROM t JOIN emp e\n    ON e.manager_id = t.emp_id"
+    ],
+    "say": {
+      "1": "Whose manager is Anita? Four people. They are the next working table.",
+      "2": "Whose manager is one of these four? Nobody asks about Anita again.",
+      "stop": "Nobody works under Dev, Esha, Farhan, Gita or Isha. No row comes out."
+    }
+  }
+}

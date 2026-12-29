@@ -1,0 +1,58 @@
+{
+  "kind": "sql",
+  "view": "windows/tree",
+  "title": "What is in one bicycle?",
+  "hint": "On the way down the numbers are multiplied.",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE part (whole text, piece text, qty integer);\nINSERT INTO part VALUES ('bike', 'wheel', 2), ('bike', 'brake', 2), ('wheel', 'spoke', 32), ('wheel', 'screw', 2), ('brake', 'screw', 2);",
+    "sql": "WITH RECURSIVE r AS (\n  SELECT 'bike' AS piece, 1 AS qty\n  UNION ALL\n  SELECT p.piece, r.qty * p.qty\n  FROM r JOIN part p\n    ON p.whole = r.piece\n)\nSELECT piece, qty FROM r",
+    "asks": {
+      "edges": "SELECT whole, piece FROM part"
+    },
+    "node": "piece",
+    "at": {
+      "bike": [
+        1,
+        0
+      ],
+      "wheel": [
+        0,
+        1
+      ],
+      "brake": [
+        2,
+        1
+      ],
+      "spoke": [
+        0,
+        2
+      ],
+      "screw": [
+        2,
+        2
+      ]
+    },
+    "short": {
+      "bike": "bike",
+      "wheel": "whe",
+      "brake": "bra",
+      "spoke": "spo",
+      "screw": "scr"
+    },
+    "cols": [
+      "piece",
+      "qty"
+    ],
+    "parts": [
+      "SELECT 'bike' AS piece, 1 AS qty",
+      "SELECT p.piece, r.qty * p.qty\n  FROM r JOIN part p\n    ON p.whole = r.piece"
+    ],
+    "say": {
+      "0": "One bicycle.",
+      "1": "2 wheels and 2 brakes.",
+      "2": "2 wheels with 32 spokes each: 64. Screws come by two ways: 2 · 2 in the wheels, 2 · 2 in the brakes. That gives two rows.",
+      "stop": "Spokes and screws have no parts of their own."
+    }
+  }
+}

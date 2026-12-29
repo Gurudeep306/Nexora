@@ -211,8 +211,8 @@ const curve = view<Curve>({
       kind: 'plot',
       x: { label: d.x, min: 1, max: rows.length, ticks: rows.map((_, i) => i + 1) },
       y: d.y,
-      lines: [{ id: 'raw', name: d.names[0], points: raw, tone: 'seen', dash: true }, ...(upTo ? [{ id: 'soft', name: d.names[1], points: soft.filter(([x]) => x <= upTo), tone: 'now' as const }] : [])],
-      points: frame === undefined ? [] : [...raw.filter(([x]) => x <= frame && x > frame - d.size).map(([x, y]) => ({ id: `r${x}`, x, y, tone: 'seen' as const })), { id: 'mean', x: frame, y: soft.find(([x]) => x === frame)![1], label: rows[frame - 1][2]!, tone: 'now' as const }],
+      lines: [{ id: 'raw', name: d.names[0], points: raw, tone: 'seen', dash: true }, ...(upTo ? [{ id: 'soft', name: frame === undefined ? d.names[1] : undefined, points: soft.filter(([x]) => x <= upTo), tone: 'now' as const }] : [])],
+      points: frame === undefined ? [] : [...raw.filter(([x]) => x <= frame && x > frame - d.size).map(([x, y]) => ({ id: `r${x}`, x, y, tone: 'seen' as const })), { id: 'mean', x: frame, y: soft.find(([x]) => x === frame)![1], tone: 'now' as const }],
     })
     const mid = Math.max(d.size, Math.ceil(rows.length / 2))
     f.step('The values jump up and down', d.say[0], [plot(0)])

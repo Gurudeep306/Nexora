@@ -1,0 +1,62 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "CYCLE does the bookkeeping",
+  "hint": "PostgreSQL adds two columns and stops at a repeat.",
+  "data": {
+    "db": "railway",
+    "keys": {
+      "a": [
+        "no"
+      ]
+    },
+    "asks": {
+      "a": "WITH RECURSIVE r AS (SELECT 'NDLS' AS stop, 0 AS level UNION ALL SELECT t.to_code, level + 1 FROM r JOIN train t ON t.from_code = r.stop) CYCLE stop SET again USING way SELECT row_number() OVER (ORDER BY level, way::text) AS no, level, stop, again FROM r ORDER BY 1"
+    },
+    "steps": [
+      {
+        "title": "One line instead of your own list",
+        "text": "CYCLE names the column that must not repeat. The way is kept for you.",
+        "sql": "WITH RECURSIVE r AS (\n  … UNION ALL …\n) CYCLE stop SET again USING way\nSELECT level, stop, again FROM r",
+        "lit": [
+          "CYCLE stop SET again USING way"
+        ],
+        "show": [
+          {
+            "of": "a",
+            "as": "t",
+            "name": "",
+            "cols": [
+              "level",
+              "stop"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "A repeated stop is marked, not left out",
+        "text": "The row with true is printed once, but the walk does not go on from there.",
+        "sql": "WITH RECURSIVE r AS (\n  … UNION ALL …\n) CYCLE stop SET again USING way\nSELECT level, stop, again FROM r",
+        "lit": [
+          "SET again"
+        ],
+        "show": [
+          {
+            "of": "a",
+            "as": "t",
+            "name": "",
+            "cols": [
+              "level",
+              "stop",
+              "again"
+            ],
+            "lit": {
+              "again": "now"
+            }
+          }
+        ],
+        "result": "WHERE NOT again"
+      }
+    ]
+  }
+}

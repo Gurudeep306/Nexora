@@ -380,7 +380,7 @@ Sales has 3 people, Support 2. What does `SELECT DISTINCT dept_id, count(*) OVER
 :::
 ::::
 
-**Other databases:** Snowflake, BigQuery and DuckDB have a clause `QUALIFY` for this. MySQL and SQL Server do not, so know the wrapped query.
+**Other databases:** Snowflake, BigQuery, DuckDB and Oracle 26ai have a clause `QUALIFY` for this. PostgreSQL 19 and SQL Server 2025 do not, so know the wrapped query.
 
 :::practice{id="nx-sql-07-01-q05" view="row" title="Where may a window stand?" depth="quick"}
 :::

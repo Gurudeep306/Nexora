@@ -1,0 +1,17 @@
+{
+  "kind": "sql",
+  "view": "windows/rounds",
+  "title": "Which stations can be reached?",
+  "hint": "No way is kept, only the stations.",
+  "data": {
+    "db": "railway",
+    "sql": "WITH RECURSIVE r AS (\n  SELECT 'NDLS' AS stop\n  UNION\n  SELECT t.to_code\n  FROM r JOIN train t\n    ON t.from_code = r.stop\n)\nSELECT stop FROM r",
+    "parts": [
+      "SELECT 'NDLS' AS stop",
+      "SELECT t.to_code\n  FROM r JOIN train t\n    ON t.from_code = r.stop"
+    ],
+    "say": {
+      "stop": "The trains lead to NDLS and ADI, and both are in the result already. UNION drops them, and nothing new is left."
+    }
+  }
+}
