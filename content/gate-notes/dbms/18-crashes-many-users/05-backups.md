@@ -14,8 +14,10 @@ needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every restore is worked out by rules/backup.ts and compared with a search over all sets of copies by _checks/dbms/ch14_tricks.py."
   - "The definitions checked against Silberschatz, Korth and Sudarshan, Database System Concepts, Elmasri and Navathe, Fundamentals of Database Systems (shadow paging), and the PostgreSQL documentation (continuous archiving and point-in-time recovery)."
-updated: "2026-12-26"
+updated: "2026-12-29"
 ---
+
+**Extra: GATE does not ask this.** It is the part of a database that you need on your worst day.
 
 A clerk wants to delete one cancelled booking. The condition is forgotten, and all rows of `booking` are gone. The change is committed, correctly logged, and copied to the second
 server within a second. No crash has happened. Which part of the database can help now?
@@ -35,8 +37,6 @@ server within a second. No crash has happened. Which part of the database can he
 - **Replica:** A second server that follows every change.
 - **Shadow paging:** A way to survive crashes without a log: new pages beside the old ones, and one pointer.
 :::
-
-This lesson is **beyond the GATE syllabus**, except that shadow paging is in most textbooks. In interviews and at work the questions on backups come up all the time.
 
 ## A replica is not a backup
 
@@ -288,13 +288,6 @@ The page table is a tree: the root names 4 blocks of 256 entries each. One page 
 :::practice{id="nx-dbms-18-05-q05" view="row" title="True statements about shadow paging" depth="quick"}
 :::
 
-## The whole chapter in one scene
-
-From the first write to the restore: play it through, or open any act.
-
-:::machine{#fig-whole spec="dbms-14-whole" depth="quick"}
-:::
-
 :::summary{#summary title="On one screen" depth="quick"}
 - Crash: the log. Broken disk: a replica or a backup. Wrong command: an old copy and the log up to the minute before.
 - Full copy, then the last differential one or all incremental ones, then the log.
@@ -302,5 +295,7 @@ From the first write to the restore: play it through, or open any act.
 - Shadow paging: new pages, new table, one root. No undo, no redo.
 - Test a backup by restoring it.
 :::
+
+**Read the originals:** [PostgreSQL, Continuous Archiving and Point-in-Time Recovery](https://www.postgresql.org/docs/current/continuous-archiving.html); [Lorie, Physical Integrity in a Large Segmented Database, 1977 (shadow paging)](https://researchr.org/publication/Lorie77).
 
 This is the end of the chapter. Next: databases that are larger than one machine.

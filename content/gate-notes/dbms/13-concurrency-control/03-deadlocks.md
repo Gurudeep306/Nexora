@@ -402,4 +402,4 @@ No deadlock, but **not** always serializable. Serializability comes from the two
 - One order of items for all: no deadlock. Serializability still needs two phases.
 :::
 
-Next: one lock for a whole table and locks on single rows, side by side.
+Next: a way without any waiting, by the age of the transactions.

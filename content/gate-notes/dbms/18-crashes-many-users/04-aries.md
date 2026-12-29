@@ -14,8 +14,10 @@ needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every pass is worked out by rules/aries.ts and compared on random runs with the changes that the disk really lacks (_checks/dbms/_lib_aries.py)."
   - "The method checked against C. Mohan and others, ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging (ACM TODS, 1992), and Ramakrishnan and Gehrke, Database Management Systems (crash recovery)."
-updated: "2026-12-26"
+updated: "2026-12-29"
 ---
+
+**Extra: GATE does not ask this.** It is the base of the recovery in many real systems.
 
 A checkpoint that writes all dirty pages stops the whole shop. With 64 GB of memory that is a lot of pages, and nobody can pay while they are written. Can the
 database mark its place **without** writing the pages, and still know after a crash what is missing?
@@ -35,8 +37,6 @@ database mark its place **without** writing the pages, and still know after a cr
 - **Loser:** A transaction that the crash caught before its commit.
 - **CLR:** Compensation log record. It says “this change was taken back”, and where the undo goes on.
 :::
-
-This lesson is **beyond the GATE syllabus**. It is the base of the recovery in many real systems and a favourite topic of advanced interviews.
 
 ## The page says what it has seen
 
@@ -305,5 +305,7 @@ It writes **2** more CLRs. Altogether 3, one for each change.
 - Undo: the losers’ changes, largest LSN first, one CLR each.
 - A CLR is redone, never undone. So a crash during the undo costs nothing twice.
 :::
+
+**Read the originals:** [Mohan and others, ARIES, 1992](https://research.ibm.com/publications/aries-a-transaction-recovery-method-supporting-fine-granularity-locking-and-partial-rollbacks-using-write-ahead-logging); [PostgreSQL, Write-Ahead Logging](https://www.postgresql.org/docs/current/wal-intro.html).
 
 Next: what to do when the disk itself is gone.

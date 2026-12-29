@@ -105,7 +105,7 @@ add("ex-log", "recovery/copies", "The log archive helps", max=120, copies=[dict(
 add("shadow", "recovery/shadow", "Two page tables, one root", "Let the power fail before and after the switch.", wide=True, pages=[5, 6, 7], change=[dict(page=2, value=9), dict(page=3, value=1)])
 add("ex-one-page", "recovery/shadow", "One page changes", pages=[5, 6], change=[dict(page=1, value=8)])
 add("ex-both-pages", "recovery/shadow", "Every page changes", pages=[5, 6], change=[dict(page=1, value=8), dict(page=2, value=9)])
-FIGS.scene("whole", "A crash, from the first write to the restore", ["half", "rule", "crash", "restart", "again", "bars", "pass1", "pass2", "pass3", "moment"], "Each act is a figure of this chapter. Open the one you want to see again.")
+FIGS.scene("whole", "A crash, from the first write to the last repair", ["half", "rule", "crash", "restart", "again", "bars", "range"], "Each act is a figure of this chapter. Open the one you want to see again.")
 
 if __name__ == "__main__":
     FIGS.write()

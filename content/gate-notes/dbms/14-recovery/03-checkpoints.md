@@ -320,4 +320,7 @@ At most **300 s**, five minutes. More checkpoints mean a shorter restart and mor
 - One long transaction keeps the log long.
 :::
 
-Next: ARIES, which takes checkpoints without stopping anybody.
+:::machine{#fig-whole spec="dbms-14-whole" depth="quick"}
+:::
+
+This is the end of the chapter. Beyond GATE, the extra chapter on crashes and many users goes on with ARIES, which takes checkpoints without stopping anybody.

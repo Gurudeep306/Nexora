@@ -5,12 +5,15 @@
   "hint": "The upright line is the moment at which the transaction began.",
   "wide": true,
   "data": {
-    "run": "r1(A) w2(A) c2 r3(A) r1(A) c3 c1",
+    "run": "r1(S) w2(S) c2 r3(S) r1(S) c3 c1",
     "start": {
-      "A": 12
+      "S": 2
     },
     "writes": {
-      "w2A": 10
+      "w2S": 1
+    },
+    "names": {
+      "S": "S: seats left"
     }
   }
 }

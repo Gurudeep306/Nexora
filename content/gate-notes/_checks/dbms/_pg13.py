@@ -34,12 +34,12 @@ class Session:
 
 
 def fresh(s):
-    s.do("DROP TABLE IF EXISTS coach; CREATE TABLE coach (coach text PRIMARY KEY, free int); INSERT INTO coach VALUES ('S1', 12), ('S2', 5);"
+    s.do("DROP TABLE IF EXISTS run; CREATE TABLE run (train_no int, day date, seats_left int, PRIMARY KEY (train_no, day)); INSERT INTO run VALUES (29101, '2027-01-15', 2), (29101, '2027-01-16', 1);"
          "DROP TABLE IF EXISTS counter; CREATE TABLE counter (name text PRIMARY KEY, open boolean); INSERT INTO counter VALUES ('A', true), ('B', true);"
          "DROP TABLE IF EXISTS booking; CREATE TABLE booking (seat int PRIMARY KEY); INSERT INTO booking VALUES (10), (14), (18), (26);")
 
 
-FREE = "SELECT free FROM coach WHERE coach = 'S1';"
+FREE = "SELECT seats_left FROM run WHERE train_no = 29101 AND day = '2027-01-15';"
 
 
 def main(where):
@@ -48,15 +48,15 @@ def main(where):
     # A dirty read is not possible, not even at the lowest level.
     fresh(a)
     begin(a, "READ UNCOMMITTED"), begin(b, "READ UNCOMMITTED")
-    a.do("UPDATE coach SET free = 10 WHERE coach = 'S1';")
-    assert b.do(FREE) == "12"
+    a.do("UPDATE run SET seats_left = 1 WHERE train_no = 29101 AND day = '2027-01-15';")
+    assert b.do(FREE) == "2"
     a.do("ROLLBACK;"), b.do("ROLLBACK;")
     # Two reads, two answers: read committed yes, repeatable read no.
-    for level, second in (("READ COMMITTED", "10"), ("REPEATABLE READ", "12")):
+    for level, second in (("READ COMMITTED", "1"), ("REPEATABLE READ", "2")):
         fresh(a)
         begin(a, level)
-        assert a.do(FREE) == "12"
-        b.do("UPDATE coach SET free = 10 WHERE coach = 'S1';")
+        assert a.do(FREE) == "2"
+        b.do("UPDATE run SET seats_left = 1 WHERE train_no = 29101 AND day = '2027-01-15';")
         assert a.do(FREE) == second, level
         a.do("COMMIT;")
     # A phantom: the standard allows it at repeatable read, PostgreSQL does not show it.
@@ -72,23 +72,23 @@ def main(where):
     for level in ("READ COMMITTED", "REPEATABLE READ"):
         fresh(a)
         begin(a, level), begin(b, level)
-        assert a.do(FREE) == b.do(FREE) == "12"
-        a.do("UPDATE coach SET free = 10 WHERE coach = 'S1';")
-        b.send("UPDATE coach SET free = 9 WHERE coach = 'S1';")  # waits for the row lock
+        assert a.do(FREE) == b.do(FREE) == "2"
+        a.do("UPDATE run SET seats_left = 1 WHERE train_no = 29101 AND day = '2027-01-15';")
+        b.send("UPDATE run SET seats_left = 0 WHERE train_no = 29101 AND day = '2027-01-15';")  # waits for the row lock
         time.sleep(0.3)
         a.do("COMMIT;")
         said = b.get()
         b.do("COMMIT;")
-        assert a.do(FREE) == ("9" if level == "READ COMMITTED" else "10")
+        assert a.do(FREE) == ("0" if level == "READ COMMITTED" else "1")
         assert ("could not serialize access due to concurrent update" in said) == (level == "REPEATABLE READ"), said
     # The same without reading first: the row is read again after the wait.
     fresh(a)
     begin(a, "READ COMMITTED"), begin(b, "READ COMMITTED")
-    a.do("UPDATE coach SET free = free - 2 WHERE coach = 'S1';")
-    b.send("UPDATE coach SET free = free - 3 WHERE coach = 'S1';")
+    a.do("UPDATE run SET seats_left = seats_left - 1 WHERE train_no = 29101 AND day = '2027-01-15';")
+    b.send("UPDATE run SET seats_left = seats_left - 1 WHERE train_no = 29101 AND day = '2027-01-15';")
     time.sleep(0.3)
     a.do("COMMIT;"), b.get(), b.do("COMMIT;")
-    assert a.do(FREE) == "7"
+    assert a.do(FREE) == "0"
     # Write skew: repeatable read lets it through, serializable does not.
     for level in ("REPEATABLE READ", "SERIALIZABLE"):
         fresh(a)
@@ -102,17 +102,17 @@ def main(where):
     # Row versions carry the number of the transaction that made them and of the one that ended them.
     fresh(a)
     begin(a, "REPEATABLE READ")
-    first = a.do("SELECT xmin, xmax, free FROM coach WHERE coach = 'S1';").split("|")
-    b.do("UPDATE coach SET free = 10 WHERE coach = 'S1';")
-    old, new = a.do("SELECT xmin, xmax, free FROM coach WHERE coach = 'S1';").split("|"), b.do("SELECT xmin, xmax, free FROM coach WHERE coach = 'S1';").split("|")
-    assert first[1] == "0" and old[0] == first[0] and old[1] == new[0] and new[1] == "0" and (old[2], new[2]) == ("12", "10")
+    first = a.do("SELECT xmin, xmax, seats_left FROM run WHERE train_no = 29101 AND day = '2027-01-15';").split("|")
+    b.do("UPDATE run SET seats_left = 1 WHERE train_no = 29101 AND day = '2027-01-15';")
+    old, new = a.do("SELECT xmin, xmax, seats_left FROM run WHERE train_no = 29101 AND day = '2027-01-15';").split("|"), b.do("SELECT xmin, xmax, seats_left FROM run WHERE train_no = 29101 AND day = '2027-01-15';").split("|")
+    assert first[1] == "0" and old[0] == first[0] and old[1] == new[0] and new[1] == "0" and (old[2], new[2]) == ("2", "1")
     a.do("COMMIT;")
     # A deadlock is found and one of the two is rolled back.
     fresh(a)
-    a.do("BEGIN; UPDATE coach SET free = 11 WHERE coach = 'S1';"), b.do("BEGIN; UPDATE coach SET free = 4 WHERE coach = 'S2';")
-    a.send("UPDATE coach SET free = 6 WHERE coach = 'S2';")
+    a.do("BEGIN; UPDATE run SET seats_left = 1 WHERE train_no = 29101 AND day = '2027-01-15';"), b.do("BEGIN; UPDATE run SET seats_left = 0 WHERE train_no = 29101 AND day = '2027-01-16';")
+    a.send("UPDATE run SET seats_left = 2 WHERE train_no = 29101 AND day = '2027-01-16';")
     time.sleep(0.2)
-    b.send("UPDATE coach SET free = 13 WHERE coach = 'S1';")
+    b.send("UPDATE run SET seats_left = 3 WHERE train_no = 29101 AND day = '2027-01-15';")
     said = a.get() + b.get()
     assert "deadlock detected" in said and re.search(r"waits for ShareLock on transaction", said)
     a.do("ROLLBACK;"), b.do("ROLLBACK;")
