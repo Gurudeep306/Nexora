@@ -159,7 +159,20 @@ export interface Piece {
   tone?: Tone
   tap?: { label: string; set: { key: string; value: string } }
 }
-export type SystemPanel = StripsPanel | FramesPanel | PlacesPanel | ThreadsPanel | SharedPanel | PicksPanel | RoundPanel | GraphPanel
+/** Who holds and who waits: processes above, kinds of resources below with a socket for each piece. */
+export interface GrantsPanel {
+  id: string
+  title?: string
+  beside?: boolean
+  kind: 'grants'
+  /** The same through a run, in this order from the left. */
+  processes: { id: string; name: string; /** Small, under the name. */ sub?: string; tone?: Tone; tap?: Piece['tap'] }[]
+  /** `n` pieces. The pieces that are held come first, in the order of `arrows`. */
+  kinds: { id: string; name: string; n: number; tone?: Tone; tap?: Piece['tap'] }[]
+  /** has: from a piece to its owner. wants: from a process to a kind. may: it may ask for it one day. `p` and `k` are places in the lists above. */
+  arrows: { p: number; k: number; how: 'has' | 'wants' | 'may'; tone?: Tone }[]
+}
+export type SystemPanel = GrantsPanel | StripsPanel | FramesPanel | PlacesPanel | ThreadsPanel | SharedPanel | PicksPanel | RoundPanel | GraphPanel
 
 /** Writes a run: `const s = system('…'); s.step(title, why, [panels]); return s.done()`. */
 export const system = (title: string) => net(title, 'Operating Systems')

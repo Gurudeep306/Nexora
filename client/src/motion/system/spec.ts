@@ -7,13 +7,14 @@ import './panels/register.ts'
 import type { Views } from '../compiler/view.ts'
 import { figureFileProblems } from '../network/spec.ts'
 import { views as address } from './views/address.ts'
+import { views as deadlock } from './views/deadlock.ts'
 import { views as memory } from './views/memory.ts'
 import { views as sched } from './views/sched.ts'
 import { views as sync } from './views/sync.ts'
 import { views as virtual } from './views/virtual.ts'
 
 /** One file per topic; SystemFigure.tsx loads only the one a figure needs. */
-export const MODULES: Record<string, Views> = { address, memory, sched, sync, virtual }
+export const MODULES: Record<string, Views> = { address, deadlock, memory, sched, sync, virtual }
 export const STEPS = 40
 
 export const systemProblems = (v: unknown): string[] => figureFileProblems(v, MODULES, STEPS)
