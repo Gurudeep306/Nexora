@@ -1,0 +1,23 @@
+{
+  "kind": "chip",
+  "title": "The same function from its 1s and from its 0s.",
+  "hint": "Change between the two and compare the number of gates.",
+  "forms": [
+    "sop",
+    "pos"
+  ],
+  "circuits": [
+    {
+      "name": "Three 0s",
+      "cells": "00011111"
+    },
+    {
+      "name": "Shorter from the 0s",
+      "cells": "0000011101110111"
+    },
+    {
+      "name": "Shorter from the 1s",
+      "cells": "0001000100011111"
+    }
+  ]
+}

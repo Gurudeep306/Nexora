@@ -178,6 +178,16 @@ give a don't-care a column in the chart.
 :::viz{#qm-viz spec="qm-tabulation" mode="animate" depth="standard"}
 :::
 
+**Try it: merge the rows yourself.** Tap a row, then its partner. Rows that cannot fit because of their number of 1s turn pale.
+
+:::machine{#fig-merge spec="dl-03-merge" depth="quick"}
+:::
+
+- **GATE 2015:** six pairs and one group of four. Tap 010– and –010 and read why they do not merge.
+- **The group of four** comes out of two different pairs of rows. The second time, nothing new is written.
+- **With open rows:** $m_5$ and $m_{15}$ merge like all others.
+- **The numbers at the top** change the function. What has no tick at the end is a prime implicant.
+
 :::trap{#trap-qm-dashes title="Combining cubes whose dashes do not line up" depth="standard"}
 00−1 and 0−11 differ in only two characters, so they look like neighbours, but their dashes are
 in different places: their cells $\{1, 3\}$ and $\{3, 7\}$ together are $\{1, 3, 7\}$, three
@@ -361,6 +371,14 @@ nothing.
 
 :::viz{#chart-viz spec="pi-chart-dominance" mode="animate" depth="standard"}
 :::
+
+**Try it: pay for the rows.** Tap a row to take it. The columns it covers turn green, and the text says what follows next.
+
+:::machine{#fig-chart spec="dl-03-chart" depth="quick"}
+:::
+
+- **Ten 1s:** take the two forced rows. Then columns 5 and 7 are left, and $A'BD$ does alone what two other rows would do together.
+- **A ring:** nothing is forced and no row can go. Take any row and follow the text. Then start again from its neighbour: the price is the same.
 
 :::definition{#cyclic-chart term="Cyclic charts" depth="quick"}
 If, after removing essential rows and applying dominance, no column has a single mark and no row
@@ -619,6 +637,16 @@ drawing: always ask which layout the paper uses.
 
 :::viz{#five-var-viz spec="five-var-map" mode="animate" depth="standard"}
 :::
+
+**Try it: one group on two maps.** The upper map holds the rows with A = 0, the lower one those with A = 1. Lay them on top of each other in your
+mind: the same place in both is a pair of neighbours.
+
+:::machine{#fig-five spec="dl-03-five" depth="quick"}
+:::
+
+- **Two 1s, one gate:** press Clear, tap $m_3$, then $m_{19}$. They join, and A has no wire to the AND gate any more.
+- **Not neighbours:** $m_2$ and $m_{16}$ look close when the maps are drawn side by side. Tap both: the figure says which 0s their group would take.
+- **Sixteen 1s:** two groups lie on both maps, the third only on the upper one.
 
 :::definition{#six-var-map term="The six-variable map" depth="standard"}
 For six variables use four 4-variable maps over $C, D, E, F$, one for each value of $AB$,

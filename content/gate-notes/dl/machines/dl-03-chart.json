@@ -1,0 +1,20 @@
+{
+  "kind": "tabular",
+  "title": "Every 1 needs a row, and every row has its price.",
+  "hint": "Tap rows to take them. A yellow mark is alone in its column.",
+  "chart": true,
+  "lists": [
+    {
+      "name": "Ten 1s",
+      "cells": "1110011111100010"
+    },
+    {
+      "name": "Two forced",
+      "cells": "0101110001011100"
+    },
+    {
+      "name": "A ring",
+      "cells": "1100010010001100"
+    }
+  ]
+}

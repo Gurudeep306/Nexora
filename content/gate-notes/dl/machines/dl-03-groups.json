@@ -1,0 +1,26 @@
+{
+  "kind": "chip",
+  "title": "Every group on the map is one gate.",
+  "hint": "Tap a 1 and then its neighbours: the group grows and its gate loses a wire. Tap a gate to go inside.",
+  "circuits": [
+    {
+      "name": "The stair lamp",
+      "cells": "00011111"
+    },
+    {
+      "name": "Round the edges",
+      "cells": "1110111011001110"
+    },
+    {
+      "name": "A spare middle",
+      "cells": "0100011100011101",
+      "loops": [
+        "-1-1",
+        "0-01",
+        "011-",
+        "1-11",
+        "110-"
+      ]
+    }
+  ]
+}

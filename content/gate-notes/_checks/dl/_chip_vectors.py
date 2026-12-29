@@ -1,7 +1,10 @@
 """Second engine for the live circuits (docs/ui/chip-figures.md): reads formulas with Python's own operators, and
 runs a circuit in time by asking, for every gate and every moment, what its inputs were one gate time before.
 Input: a JSON list of cases on stdin; output: the answers. Used by tests/chip-figures.test.js."""
-import functools, itertools, json, re, sys
+import functools, itertools, json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import minlib
 
 
 def value(expr, env):
@@ -191,6 +194,20 @@ def same(to, out):
         far.update(new)
 
 
+def groups(cells, want, cover):
+    """By minlib.py: the prime implicants, those that are forced, the price and number of the smallest answers,
+    and the neighbours that the groups of `cover` leave without a common one."""
+    n = len(cells).bit_length() - 1
+    on = [m for m, v in enumerate(cells) if v == want]
+    dc = [m for m, v in enumerate(cells) if v == "X"]
+    kinds = minlib.classify(on, dc, n)
+    covers = minlib.min_covers(on, dc, n)
+    held = [m for m in on if any(m in minlib.cells(c) for c in cover)]
+    return {"primes": sorted(minlib.primes(on, dc, n)), "forced": sorted(minlib.essential(on, dc, n)), "count": len(covers),
+            "price": min(sum(minlib.literals(c) for c in x) for x in covers), "gaps": [list(p) for p in minlib.static1_hazards(cover, held)],
+            "rounds": [[c for c, _ in r] for r in minlib.qm(on, dc, n)[0]] if want == "1" else None}
+
+
 out = []
 for c in json.load(sys.stdin):
     if c["kind"] == "table":
@@ -207,6 +224,8 @@ for c in json.load(sys.stdin):
         out.append(walk(c["name"], c["start"], c["steps"]))
     elif c["kind"] == "detect":
         out.append(detect(c["pattern"], c["moore"], c["overlap"], c["tape"]))
+    elif c["kind"] == "groups":
+        out.append(groups(c["cells"], c["want"], c["cover"]))
     elif c["kind"] == "same":
         out.append(same(c["to"], c["out"]))
     else:
