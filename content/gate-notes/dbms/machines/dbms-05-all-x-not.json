@@ -1,0 +1,51 @@
+{
+  "kind": "database",
+  "view": "calculus/walk",
+  "title": "Not all of them",
+  "data": {
+    "tables": {
+      "p": {
+        "cols": "pid* name",
+        "rows": [
+          [
+            1,
+            "Asha"
+          ],
+          [
+            2,
+            "Ravi"
+          ],
+          [
+            3,
+            "Omar"
+          ]
+        ]
+      },
+      "b": {
+        "cols": "pid fare",
+        "rows": [
+          [
+            1,
+            940
+          ],
+          [
+            1,
+            610
+          ],
+          [
+            2,
+            480
+          ]
+        ]
+      }
+    },
+    "called": "name",
+    "ask": [
+      {
+        "name": "¬∀",
+        "query": "{ x.name | x ∈ p ∧ ¬∀y ∈ b (y.pid = x.pid ⇒ y.fare > 600) }",
+        "end": "“Not all” needs a counterexample. Without a row there is none, so Omar is not in."
+      }
+    ]
+  }
+}

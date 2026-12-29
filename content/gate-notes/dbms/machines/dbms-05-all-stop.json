@@ -11,64 +11,64 @@
         "name": "one fails",
         "tables": {
           "r": {
-            "cols": "id* marks",
+            "cols": "id* fare",
             "rows": [
               [
                 1,
-                70
+                700
               ],
               [
                 2,
-                55
+                550
               ],
               [
                 3,
-                30
+                300
               ],
               [
                 4,
-                80
+                800
               ]
             ]
           }
         },
         "table": "r",
-        "test": "t.marks ≥ 40"
+        "test": "t.fare ≥ 400"
       },
       {
         "name": "all pass",
         "tables": {
           "r": {
-            "cols": "id* marks",
+            "cols": "id* fare",
             "rows": [
               [
                 1,
-                70
+                700
               ],
               [
                 2,
-                55
+                550
               ],
               [
                 3,
-                80
+                800
               ]
             ]
           }
         },
         "table": "r",
-        "test": "t.marks ≥ 40"
+        "test": "t.fare ≥ 400"
       },
       {
         "name": "no row",
         "tables": {
           "r": {
-            "cols": "id* marks",
+            "cols": "id* fare",
             "rows": []
           }
         },
         "table": "r",
-        "test": "t.marks ≥ 40"
+        "test": "t.fare ≥ 400"
       }
     ]
   }

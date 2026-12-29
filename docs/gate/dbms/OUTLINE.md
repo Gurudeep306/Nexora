@@ -25,7 +25,7 @@ or used twice.
 | 2 | The ER model | `02-er-model` | A | 6 | 14 | 12 | 5 |
 | 3 | The relational model | `03-relational-model` | A | 4 | 8 | 12 | 3 |
 | 4 | Relational algebra | `04-relational-algebra` | B | 9 | 22 | 40 | 7 |
-| 5 | Relational calculus | `05-relational-calculus` | B | 5 | 9 | 11 | 3 |
+| 5 | Relational calculus | `05-relational-calculus` | B | 3 | 8 | 11 | 3 |
 | 6 | SQL | the subject `sql` | SQL course | its own | its own | 53 there | |
 | 7 | Functional dependencies | `07-functional-dependencies` | C | 7 | 14 | 22 | 9 |
 | 8 | Normal forms | `08-normal-forms` | C | 9 | 21 | 40 | 10 |
@@ -393,45 +393,20 @@ or used twice.
 | What does this ∀ query say? | The implication is switched on row by row: rows outside the condition do not matter | `cse-2007-cs-60` |
 | Counting inside calculus | A set is built for each school and its size is compared | `it-2008-it-75` |
 
-### dbms-05-03-domain-calculus · Domain relational calculus
-
-- Scope: GATE support
-- Goal: Read DRC and translate it to algebra.
-- Needs first: tuple-calculus
-- `pyq_topics`: db/ra
-- Traps: Order of the variables is the order of the columns.
-- PYQs: 1
-
-| Category | The animation | PYQs |
-|---|---|---|
-| From variables to a join | Two boxes with the same letter are tied together: that tie is the join condition | **`cse-2026-1-cs-33`** |
-
-### dbms-05-04-safety-and-power · Safe queries and expressive power
+### dbms-05-03-safe-queries · Domain calculus and safe queries
 
 - Scope: GATE 2027
-- Goal: Decide whether an expression is safe, and compare the languages.
-- Needs first: for-all, domain-calculus
+- Goal: Read a query made of letters, decide whether a query is safe, and compare the languages.
+- Needs first: tuple-calculus, for-all
 - `pyq_topics`: db/ra
-- Traps: Not every query with ¬ is unsafe; what counts is where the results can come from.
-- PYQs: 4
+- Traps: The order of the letters is the order of the columns. Not every query with ¬ is unsafe; what counts is where the results can come from.
+- PYQs: 5
 
 | Category | The animation | PYQs |
 |---|---|---|
-| Is it safe? | The answer set is filled: from the tables it ends, from "everything that is not in r" it never ends | **`cse-2017-1-cs-41`** `cse-2001-a-49` |
-| Which languages say the same? | Three languages translate into each other in a ring; recursion stands outside | `it-2006-cs-15` `cse-2002-a-20` |
-
-### dbms-05-05-datalog · Datalog and recursion
-
-- Scope: Beyond GATE
-- Goal: Write recursive rules and run them to the fixed point.
-- Needs first: safety-and-power
-- `pyq_topics`: none
-- Traps: A rule that negates itself has no meaning.
-- PYQs: 0
-
-| Category | The animation | PYQs |
-|---|---|---|
-| What does the rule derive? | New facts appear in rounds until a round brings nothing new | — |
+| From letters to a join | Two boxes with the same letter are tied together: that tie is the join condition | **`cse-2026-1-cs-33`** |
+| Is it safe? | The world grows by one value after another: a tied answer does not notice, a loose one grows with it | **`cse-2017-1-cs-41`** `cse-2001-a-49` |
+| Which languages say the same? | Each operator beside its formula, on the same rows | `it-2006-cs-15` `cse-2002-a-20` |
 
 ## Chapter 6: SQL
 

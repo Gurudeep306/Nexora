@@ -1,0 +1,80 @@
+{
+  "kind": "database",
+  "view": "calculus/walk",
+  "title": "Three ways to write “only”",
+  "hint": "The third one looks right. Who is left there?",
+  "wide": true,
+  "data": {
+    "tables": {
+      "passenger": {
+        "cols": "pid* name city",
+        "rows": [
+          [
+            1,
+            "Asha",
+            "Delhi"
+          ],
+          [
+            2,
+            "Ravi",
+            "Pune"
+          ],
+          [
+            3,
+            "Nisha",
+            "Delhi"
+          ],
+          [
+            4,
+            "Omar",
+            "Surat"
+          ]
+        ]
+      },
+      "booking": {
+        "cols": "pid* train* fare",
+        "rows": [
+          [
+            1,
+            12627,
+            940
+          ],
+          [
+            1,
+            12951,
+            610
+          ],
+          [
+            2,
+            12627,
+            480
+          ],
+          [
+            3,
+            12627,
+            1250
+          ]
+        ]
+      }
+    },
+    "called": "name",
+    "label": "Written with",
+    "ask": [
+      {
+        "name": "∀ and ⇒",
+        "query": "{ p.name | p ∈ passenger ∧ ∀b ∈ booking (b.pid = p.pid ⇒ b.fare > 600) }",
+        "end": "All bookings of these passengers cost more than 600. Omar has none, and stays."
+      },
+      {
+        "name": "¬∃¬",
+        "query": "{ p.name | p ∈ passenger ∧ ¬∃b ∈ booking (b.pid = p.pid ∧ ¬(b.fare > 600)) }",
+        "end": "The same names: nobody here has a booking that fails."
+      },
+      {
+        "name": "∀ and ∧",
+        "query": "{ p.name | p ∈ passenger ∧ ∀b ∈ booking (b.pid = p.pid ∧ b.fare > 600) }",
+        "end": "Nobody. Now every booking in the table would have to be theirs."
+      }
+    ]
+  }
+}

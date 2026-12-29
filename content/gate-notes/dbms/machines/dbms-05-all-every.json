@@ -1,14 +1,13 @@
 {
   "kind": "database",
   "view": "calculus/walk",
-  "title": "Every CS course",
-  "hint": "Whom does one missing course throw out?",
+  "title": "On every train",
+  "hint": "Then change the order of ∀ and ∃.",
   "wide": true,
   "data": {
-    "called": "name",
     "tables": {
-      "stud": {
-        "cols": "roll* name",
+      "p": {
+        "cols": "pid* name",
         "rows": [
           [
             1,
@@ -24,48 +23,50 @@
           ]
         ]
       },
-      "cs": {
-        "cols": "course*",
+      "train": {
+        "cols": "no*",
         "rows": [
           [
-            "C1"
+            12627
           ],
           [
-            "C2"
+            12951
           ]
         ]
       },
-      "took": {
-        "cols": "roll* course*",
+      "b": {
+        "cols": "pid* train*",
         "rows": [
           [
             1,
-            "C1"
+            12627
           ],
           [
             1,
-            "C2"
+            12951
           ],
           [
             2,
-            "C1"
+            12627
           ],
           [
             3,
-            "C2"
+            12951
           ]
         ]
       }
     },
+    "called": "name",
     "ask": [
       {
-        "name": "every course",
-        "query": "{ s.name | s ∈ stud ∧ ∀c ∈ cs (∃e ∈ took (e.roll = s.roll ∧ e.course = c.course)) }"
+        "name": "∀ then ∃",
+        "query": "{ x.name | x ∈ p ∧ ∀t ∈ train (∃y ∈ b (y.pid = x.pid ∧ y.train = t.no)) }",
+        "end": "For each train another row may be the witness."
       },
       {
-        "name": "one row for all",
-        "query": "{ s.name | s ∈ stud ∧ ∃e ∈ took (∀c ∈ cs (e.roll = s.roll ∧ e.course = c.course)) }",
-        "end": "Nobody. The order was changed: now a single row would have to hold both courses."
+        "name": "∃ then ∀",
+        "query": "{ x.name | x ∈ p ∧ ∃y ∈ b (∀t ∈ train (y.pid = x.pid ∧ y.train = t.no)) }",
+        "end": "Nobody. One single row would have to name both trains."
       }
     ]
   }

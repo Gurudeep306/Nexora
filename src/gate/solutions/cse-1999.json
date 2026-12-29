@@ -1268,7 +1268,8 @@
           "reason": "Difference gives A = 10 ∧ B ≠ 20."
         }
       ],
-      "verification": "Tuple (10, 5) is excluded by C but included by A and B; (10, 20) is excluded by D."
+      "verification": "Tuple (10, 5) is excluded by C but included by A and B; (10, 20) is excluded by D.",
+      "shortcut": "Two tests on one row, joined by $\\wedge$: a row must be in both selections. That is $\\cap$. C.\n\n- **Works when:** both tests are about the same variable $t$.\n- **Fails when:** the sign is $\\vee$. Then it is $\\cup$, which is B, or the $\\sigma$ with $\\vee$ of A."
     },
     "cse-1999-a-20": {
       "approach": "Concept tested: **Booth recoding of a negative number**. Write $-57$ in 8-bit 2's complement, append $q_{-1} = 0$, and recode each pair $(q_i, q_{i-1})$: $10 \\to -1$, $01 \\to +1$, else 0.",

@@ -1,0 +1,54 @@
+{
+  "kind": "database",
+  "view": "calculus/walk",
+  "title": "Nobody may be a witness",
+  "data": {
+    "tables": {
+      "p": {
+        "cols": "pid* name",
+        "rows": [
+          [
+            1,
+            "Asha"
+          ],
+          [
+            2,
+            "Ravi"
+          ],
+          [
+            3,
+            "Omar"
+          ]
+        ]
+      },
+      "b": {
+        "cols": "pid train",
+        "rows": [
+          [
+            1,
+            12627
+          ],
+          [
+            1,
+            12951
+          ],
+          [
+            2,
+            12627
+          ]
+        ]
+      }
+    },
+    "called": "name",
+    "ask": [
+      {
+        "name": "no booking",
+        "query": "{ x.name | x ∈ p ∧ ¬∃y ∈ b (y.pid = x.pid) }"
+      },
+      {
+        "name": "not on 12951",
+        "query": "{ x.name | x ∈ p ∧ ¬∃y ∈ b (y.pid = x.pid ∧ y.train = 12951) }"
+      }
+    ]
+  }
+}

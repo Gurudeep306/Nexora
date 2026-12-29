@@ -2749,7 +2749,8 @@
           "reason": "Omits I; the SQL uses DISTINCT and is correct."
         }
       ],
-      "verification": "Each query has the same join condition, the same two filters and projects only sname."
+      "verification": "Each query has the same join condition, the same two filters and projects only sname.",
+      "shortcut": "Tick four parts in each query: shown $sname$, tables $Students$ and $Registration$, tie $rollno$, test 107 and over 90. In I the tie is in WHERE, in II in $\\bowtie$, in III an equality, in IV the letter $S_R$ stands twice. All four are complete: A.\n\n- **Works when:** I has DISTINCT, as the question asks.\n- **Fails when:** DISTINCT is missing. Then I returns copies and is not equal to the sets of the others."
     },
     "cse-2013-cs-36": {
       "shortcut": "The frame lasts $\\frac{10000}{500} = 20$ µs, so one way may take 10 µs. At 200 m in each µs that is 2000 m = 2 km.\n\n- **Works when:** collisions must be noticed, as on an Ethernet LAN with a shared cable.\n- **Fails when:** the links are full duplex. Then there are no collisions, and no such limit.",

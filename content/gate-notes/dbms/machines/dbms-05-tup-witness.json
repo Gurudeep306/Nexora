@@ -2,57 +2,57 @@
   "kind": "database",
   "view": "calculus/walk",
   "title": "Looking for a witness",
-  "hint": "Then forget the tie: who comes in?",
+  "hint": "Then forget the tie. Who comes in?",
   "wide": true,
   "data": {
     "tables": {
-      "stud": {
-        "cols": "roll* name dept",
+      "passenger": {
+        "cols": "pid* name city",
         "rows": [
           [
             1,
             "Asha",
-            "CS"
+            "Delhi"
           ],
           [
             2,
             "Ravi",
-            "CS"
+            "Pune"
           ],
           [
             3,
             "Nisha",
-            "EE"
+            "Delhi"
           ],
           [
             4,
             "Omar",
-            "ME"
+            "Surat"
           ]
         ]
       },
-      "took": {
-        "cols": "roll* course* marks",
+      "booking": {
+        "cols": "pid* train* fare",
         "rows": [
           [
             1,
-            "C1",
-            92
+            12627,
+            940
           ],
           [
             1,
-            "C2",
-            75
+            12951,
+            610
           ],
           [
             2,
-            "C1",
-            68
+            12627,
+            480
           ],
           [
             3,
-            "C1",
-            95
+            12627,
+            1250
           ]
         ]
       }
@@ -60,17 +60,13 @@
     "called": "name",
     "ask": [
       {
-        "name": "with C1",
-        "query": "{ s.name | s ∈ stud ∧ ∃e ∈ took (e.roll = s.roll ∧ e.course = 'C1') }"
+        "name": "on train 12951",
+        "query": "{ p.name | p ∈ passenger ∧ ∃b ∈ booking (b.pid = p.pid ∧ b.train = 12951) }"
       },
       {
         "name": "without the tie",
-        "query": "{ s.name | s ∈ stud ∧ ∃e ∈ took (e.course = 'C1') }",
-        "end": "The formula says nothing about s any more, so everybody is in."
-      },
-      {
-        "name": "without any course",
-        "query": "{ s.name | s ∈ stud ∧ ¬∃e ∈ took (e.roll = s.roll) }"
+        "query": "{ p.name | p ∈ passenger ∧ ∃b ∈ booking (b.train = 12951) }",
+        "end": "The formula says nothing about p any more. So everybody is in."
       }
     ]
   }

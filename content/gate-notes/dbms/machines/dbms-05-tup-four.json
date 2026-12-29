@@ -1,58 +1,58 @@
 {
   "kind": "database",
   "view": "calculus/languages",
-  "title": "Names of students with more than 90 in C1",
+  "title": "One question, four languages",
   "hint": "Follow one part through all four lines.",
   "wide": true,
   "data": {
     "tables": {
-      "stud": {
-        "cols": "roll* name dept",
+      "passenger": {
+        "cols": "pid* name city",
         "rows": [
           [
             1,
             "Asha",
-            "CS"
+            "Delhi"
           ],
           [
             2,
             "Ravi",
-            "CS"
+            "Pune"
           ],
           [
             3,
             "Nisha",
-            "EE"
+            "Delhi"
           ],
           [
             4,
             "Omar",
-            "ME"
+            "Surat"
           ]
         ]
       },
-      "took": {
-        "cols": "roll* course* marks",
+      "booking": {
+        "cols": "pid* train* fare",
         "rows": [
           [
             1,
-            "C1",
-            92
+            12627,
+            940
           ],
           [
             1,
-            "C2",
-            75
+            12951,
+            610
           ],
           [
             2,
-            "C1",
-            68
+            12627,
+            480
           ],
           [
             3,
-            "C1",
-            95
+            12627,
+            1250
           ]
         ]
       }
@@ -64,39 +64,39 @@
           "The name comes first in every language: as π, in front of the bar, or behind SELECT."
         ],
         "algebra": "π[name](…)",
-        "tuple": "{ s.name | … }",
+        "tuple": "{ p.name | … }",
         "domain": "{ ⟨n⟩ | … }",
         "sql": "SELECT DISTINCT name …"
       },
       {
         "say": [
           "Where it comes from",
-          "Two tables are needed. Tuple calculus names one row of each, domain calculus one letter for each column."
+          "Two tables are needed. Tuple calculus takes one row of each, domain calculus one letter for each column."
         ],
-        "algebra": "π[name](… (stud … took))",
-        "tuple": "{ s.name | s ∈ stud ∧ ∃e ∈ took (…) }",
-        "domain": "{ ⟨n⟩ | ∃r, d, m (⟨r, n, d⟩ ∈ stud ∧ ⟨…, …, m⟩ ∈ took …) }",
-        "sql": "SELECT DISTINCT name FROM stud, took WHERE …"
+        "algebra": "π[name](… (passenger … booking))",
+        "tuple": "{ p.name | p ∈ passenger ∧ ∃b ∈ booking (…) }",
+        "domain": "{ ⟨n⟩ | ∃i, c, f (⟨i, n, c⟩ ∈ passenger ∧ ⟨…, …, f⟩ ∈ booking …) }",
+        "sql": "SELECT DISTINCT name FROM passenger, booking WHERE …"
       },
       {
         "say": [
           "What ties them",
-          "The same roll number: by the natural join, by an equality, or by using the letter r twice."
+          "The same pid: by the natural join, by an equality, or because the letter i stands twice."
         ],
-        "algebra": "π[name](… (stud ⋈ took))",
-        "tuple": "{ s.name | s ∈ stud ∧ ∃e ∈ took (e.roll = s.roll ∧ …) }",
-        "domain": "{ ⟨n⟩ | ∃r, d, m (⟨r, n, d⟩ ∈ stud ∧ ⟨r, …, m⟩ ∈ took …) }",
-        "sql": "SELECT DISTINCT name FROM stud, took WHERE stud.roll = took.roll AND …"
+        "algebra": "π[name](… (passenger ⋈ booking))",
+        "tuple": "{ p.name | p ∈ passenger ∧ ∃b ∈ booking (b.pid = p.pid ∧ …) }",
+        "domain": "{ ⟨n⟩ | ∃i, c, f (⟨i, n, c⟩ ∈ passenger ∧ ⟨i, …, f⟩ ∈ booking …) }",
+        "sql": "SELECT DISTINCT name FROM passenger, booking WHERE passenger.pid = booking.pid AND …"
       },
       {
         "say": [
           "What is tested",
-          "The two conditions are the same everywhere. All four are run on these rows and give the same answer."
+          "The two conditions are the same everywhere, and all four queries give the same names."
         ],
-        "algebra": "π[name](σ[course = 'C1' ∧ marks > 90](stud ⋈ took))",
-        "tuple": "{ s.name | s ∈ stud ∧ ∃e ∈ took (e.roll = s.roll ∧ e.course = 'C1' ∧ e.marks > 90) }",
-        "domain": "{ ⟨n⟩ | ∃r, d, m (⟨r, n, d⟩ ∈ stud ∧ ⟨r, 'C1', m⟩ ∈ took ∧ m > 90) }",
-        "sql": "SELECT DISTINCT name FROM stud, took WHERE stud.roll = took.roll AND course = 'C1' AND marks > 90"
+        "algebra": "π[name](σ[train = 12627 ∧ fare > 900](passenger ⋈ booking))",
+        "tuple": "{ p.name | p ∈ passenger ∧ ∃b ∈ booking (b.pid = p.pid ∧ b.train = 12627 ∧ b.fare > 900) }",
+        "domain": "{ ⟨n⟩ | ∃i, c, f (⟨i, n, c⟩ ∈ passenger ∧ ⟨i, 12627, f⟩ ∈ booking ∧ f > 900) }",
+        "sql": "SELECT DISTINCT name FROM passenger, booking WHERE passenger.pid = booking.pid AND train = 12627 AND fare > 900"
       }
     ]
   }

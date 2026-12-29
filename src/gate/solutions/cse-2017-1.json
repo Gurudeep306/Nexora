@@ -3030,7 +3030,7 @@
         },
         {
           "title": "The rest",
-          "body": "\"For all\" or \"there is\" goes only over DEPT, which is finite too. The \"$\\ne$\" is then harmless."
+          "body": "\"For all\" or \"there is\" goes only over DEPT, which is finite too. The official key therefore counts all three as safe. Read strictly, $t[DeptId]$ in (I) and (II) stands only beside a \"$\\ne$\", which would let in endlessly many other values. The key takes it as a value of the database."
         },
         {
           "title": "Answer",
@@ -3069,7 +3069,8 @@
       "pitfalls": [
         "Under the strict textbook definition, t[DeptId] in (I) and (II) is not tied to u, which is why many argue for (C) only — the official key is (D)."
       ],
-      "verification": "Official GATE 2017 Set-1 key: D."
+      "verification": "Official GATE 2017 Set-1 key: D.",
+      "shortcut": "All three start with $\\exists u \\in EMP\\,(t[EmpName] = u[EmpName])$, and $v$ runs over $DEPT$. All quantifiers run over tables, so the key counts all three as safe: D.\n\n- **Works when:** you follow the official key, which looks at the ranges.\n- **Fails when:** you read it strictly. Then $t[DeptId]$ is tied by $=$ only in (III), and in (I) and (II) by $\\ne$, which ties nothing."
     },
     "cse-2017-1-cs-42": {
       "approach": "Identify the scheme: if the requester T2 is older (smaller timestamp), it kills (wounds) the holder T1; a younger requester waits. This is wound-wait.",

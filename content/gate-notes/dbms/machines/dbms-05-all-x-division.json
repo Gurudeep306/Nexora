@@ -1,0 +1,47 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "The same with ÷",
+  "data": {
+    "tables": {
+      "b": {
+        "cols": "pid* train*",
+        "rows": [
+          [
+            1,
+            12627
+          ],
+          [
+            1,
+            12951
+          ],
+          [
+            2,
+            12627
+          ],
+          [
+            3,
+            12951
+          ]
+        ]
+      },
+      "t": {
+        "cols": "train*",
+        "rows": [
+          [
+            12627
+          ],
+          [
+            12951
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "÷",
+        "expr": "b ÷ t"
+      }
+    ]
+  }
+}

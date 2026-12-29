@@ -1,0 +1,32 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "Counting with γ",
+  "data": {
+    "tables": {
+      "b": {
+        "cols": "pid train",
+        "rows": [
+          [
+            1,
+            12627
+          ],
+          [
+            1,
+            12951
+          ],
+          [
+            2,
+            12627
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "γ",
+        "expr": "γ[pid; count(*) → n](b)"
+      }
+    ]
+  }
+}

@@ -171,7 +171,7 @@ export const pictures = {
         return [{ id: 'rows', kind: 'relations', tables: ts, arrows, order: [...rows.map((_, k) => `a${k}`), 'out'] }]
       }
       n.step('Write the letters over the columns', 'The first letter in ⟨…⟩ is the first column, the second is the second. Names of columns do not appear in the query at all.', at([]))
-      for (const [v, p] of ties) n.step(`${v} stands in ${count(p.length, 'place')}`, `One letter is one value. So ${p.join(' = ')}: that is the join condition.`, at([v], { dead: true, arrows: true }), { result: p.join(' = ') })
+      for (const [v, p] of ties) n.step(`${v} stands in ${count(p.length, 'place')}`, `One letter is one value. So ${p.join(' = ')}: that is ${rows.filter((a) => a.args.some((t) => letter(t) === v)).length > 1 ? 'the join condition' : 'a selection inside one table'}.`, at([v], { dead: true, arrows: true }), { result: p.join(' = ') })
       if (fixed.length || rest.length) n.step('Values and comparisons', `${list([...fixed, ...rest.map((f) => show(f))])}: that is the selection.`, at([], { dead: true }))
       if (single.length) n.step(`${list(single)} ${single.length > 1 ? 'stand' : 'stands'} once`, `Any value will do. The letter only fills its place, and the ∃ closes it again.`, at(single, { dead: true }))
       n.step(`${q.head.join(', ')} ${q.head.length > 1 ? 'are' : 'is'} shown`, 'What stands in front of the bar is the π.', at(q.head, { dead: true, out: true, arrows: true }), { result: count(out.rows.length) })

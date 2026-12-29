@@ -1,0 +1,29 @@
+{
+  "kind": "database",
+  "view": "calculus/all",
+  "title": "A quantifier over a small table",
+  "data": {
+    "ask": [
+      {
+        "name": "two rows",
+        "tables": {
+          "r": {
+            "cols": "id* fare",
+            "rows": [
+              [
+                1,
+                500
+              ],
+              [
+                2,
+                700
+              ]
+            ]
+          }
+        },
+        "table": "r",
+        "test": "t.fare < 600"
+      }
+    ]
+  }
+}

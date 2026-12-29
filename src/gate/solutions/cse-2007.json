@@ -4250,7 +4250,8 @@
           "reason": "Again about e’s supervisor, which the query never looks at."
         }
       ],
-      "verification": "An employee with one female report fails the condition (x = that report makes all three disjuncts false); one with only male reports passes."
+      "verification": "An employee with one female report fails the condition (x = that report makes all three disjuncts false); one with only male reports passes.",
+      "shortcut": "Negate the three parts: $x$ is an employee, the supervisor of $x$ is $e$, and $x$ is not male. This row is forbidden. So: **no immediate female subordinates**. C.\n\n- **Works when:** the $\\vee$-chain stands behind $\\forall$.\n- **Fails when:** you read it as “has male subordinates”. Somebody without any subordinates is in the answer too, which rules out A and D."
     },
     "cse-2007-cs-61": {
       "approach": "Translate each query: Q1 says \"no one in dept 5 earns $\\ge$ e\" = e earns more than **all** of dept 5. Q2 uses $>$ ANY, which means more than **at least one**.",

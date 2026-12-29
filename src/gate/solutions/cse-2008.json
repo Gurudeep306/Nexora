@@ -885,7 +885,8 @@
           "reason": "IV is about tuples outside $r$, so it is not equivalent."
         }
       ],
-      "verification": "With $r=\\{t_1\\}$ and $P(t_1)$ true: the original and III are true, I is false."
+      "verification": "With $r=\\{t_1\\}$ and $P(t_1)$ true: the original and III are true, I is false.",
+      "shortcut": "Count the nots. “All pass” is “nobody fails”: one $\\neg$ in front, one inside, and the range $t \\in r$ untouched. That is III. I has one, and II and IV look at tuples outside $r$. C.\n\n- **Works when:** $P$ is any test.\n- **Fails when:** the question were about $\\neg\\forall$. Then a single $\\neg$ inside is right: $\\exists t \\in r\\,(\\neg P)$."
     },
     "cse-2008-cs-16": {
       "approach": "By definition (Elmasri–Navathe) a clustering index is built on a non-key field by which the file is physically ordered.",

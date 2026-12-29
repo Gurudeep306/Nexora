@@ -1,0 +1,31 @@
+{
+  "kind": "database",
+  "view": "calculus/grows",
+  "title": "All values above",
+  "data": {
+    "tables": {
+      "r": {
+        "cols": "A",
+        "rows": [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      }
+    },
+    "more": [
+      7,
+      8
+    ],
+    "ask": [
+      {
+        "name": "above",
+        "query": "{ t | ∀u ∈ r (t.A > u.A) }",
+        "safe": "Every larger number is in the answer. A comparison with < or > ties nothing."
+      }
+    ]
+  }
+}

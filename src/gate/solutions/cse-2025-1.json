@@ -4601,7 +4601,7 @@
           "reason": "Both errors at once: swapped relations and no join condition."
         }
       ],
-      "shortcut": "Eliminate swapped ranges (B, D), then keep the option with $p.\\mathit{tid} = t.\\mathit{tid}$ (A).",
+      "shortcut": "Ranges first: $pname$ is a column of $players$ only, so $p \\in players$. B and D are out. Then the tie: C never says $p.tid = t.tid$, so it returns every player as soon as a team MI exists. A.\n\n- **Works when:** each shown column belongs to one table only.\n- **Fails when:** both tables have the shown column. Then you must read which one the sentence means.",
       "pitfalls": [
         "Picking (C) because it \"mentions MI\": without the join it is a cross-product test that ignores which team the player belongs to."
       ],

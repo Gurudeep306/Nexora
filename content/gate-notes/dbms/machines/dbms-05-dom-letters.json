@@ -1,0 +1,47 @@
+{
+  "kind": "database",
+  "view": "calculus/letters",
+  "title": "One letter for each column",
+  "hint": "Which column gets the letter c?",
+  "wide": true,
+  "data": {
+    "tables": {
+      "passenger": {
+        "cols": "pid* name city",
+        "rows": [
+          [
+            1,
+            "Asha",
+            "Delhi"
+          ],
+          [
+            2,
+            "Ravi",
+            "Pune"
+          ],
+          [
+            3,
+            "Nisha",
+            "Delhi"
+          ],
+          [
+            4,
+            "Omar",
+            "Surat"
+          ]
+        ]
+      }
+    },
+    "label": "Shown",
+    "ask": [
+      {
+        "name": "names from Delhi",
+        "query": "{ ⟨n⟩ | ∃i (⟨i, n, 'Delhi'⟩ ∈ passenger) }"
+      },
+      {
+        "name": "name and city",
+        "query": "{ ⟨c, n⟩ | ∃i (⟨i, n, c⟩ ∈ passenger) }"
+      }
+    ]
+  }
+}

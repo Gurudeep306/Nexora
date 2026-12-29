@@ -5410,7 +5410,7 @@
           "reason": "Equates $v$ with $S.Y$, i.e. requires $\\langle w, v\\rangle \\in S$, which reverses the tuple of $S$."
         }
       ],
-      "shortcut": "Spot the variable that occurs in both atoms ($v$): its positions ($R$ 2nd, $S$ 1st) are the join attributes $R.Q, S.X$. Only option (B) uses that pair.",
+      "shortcut": "Find the letter that stands in both atoms: $v$. It is second in $R(P, Q)$ and first in $S(X, Y)$, so the condition is $R.Q = S.X$. Only B has it. The order of the two tables does not matter.\n\n- **Works when:** exactly one letter is shared.\n- **Fails when:** you go by the look of the options: A and B both begin with $\\Pi_P$.",
       "pitfalls": [
         "Matching by attribute names or by \"first attribute with first attribute\" instead of by the shared variable.",
         "Being thrown by the operand order $S \\bowtie R$: join is commutative."

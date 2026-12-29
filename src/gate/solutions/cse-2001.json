@@ -2961,7 +2961,8 @@
       "pitfalls": [
         "Thinking any negation is unsafe — (A) negates only a condition on an already-bound value."
       ],
-      "verification": "Standard example from database texts."
+      "verification": "Standard example from database texts.",
+      "shortcut": "Point at the table that $t$ comes from. A and D have $t[A] = u[A]$ with $u \\in R_1$. C has only $\\neg(t \\in R_1)$: every tuple in the world that is not in $R_1$. C.\n\n- **Works when:** one option is unsafe for every database.\n- **Fails when:** you test B strictly. Without an “x” in $R_1$ it lets everything in, but with one it ends. C never does."
     },
     "cse-2001-a-50": {
       "approach": "Deleting $(x,y)$ cascades to every tuple whose ub equals x, and recursively onward; follow the inequalities lb ≤ ub along the chain.",

@@ -5070,7 +5070,8 @@
           "reason": "The query never separates by exam name, so it does not test each exam separately."
         }
       ],
-      "verification": "Neither set is restricted to a particular exam name, confirming the pooled interpretation."
+      "verification": "Neither set is restricted to a particular exam name, confirming the pooled interpretation.",
+      "shortcut": "Both sets fix only $x.school\\text{-}id = t$. The exam is not fixed, so all exams are in one pile. The upper set also asks for marks over 35. Passed ÷ all × 100 over 35: C.\n\n- **Works when:** no equality ties the exam to something outside the braces.\n- **Fails when:** $x.examname$ were fixed by an outer variable. Then it would be a percentage for each exam, D."
     },
     "it-2008-it-76": {
       "approach": "Use the handshake lemma together with edges $= n - 1$ in a tree.",
