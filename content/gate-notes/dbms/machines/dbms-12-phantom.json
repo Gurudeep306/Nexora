@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "schedules/phantom",
+  "title": "The fourth trouble: a phantom",
+  "hint": "All rows that were counted stay as they are. Still the count changes.",
+  "data": {
+    "dept": "CS",
+    "roll": "8"
+  }
+}

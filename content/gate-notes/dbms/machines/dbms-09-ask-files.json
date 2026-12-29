@@ -1,0 +1,46 @@
+{
+  "kind": "database",
+  "view": "storage/ask",
+  "title": "Your turn: how many accesses?",
+  "data": {
+    "ask": "The file with rests holds the same 14 keys in 4 blocks. How many block accesses does inserting 20 take?",
+    "clue": "Which block, and what happens to it afterwards?",
+    "label": "Accesses",
+    "options": [
+      "1",
+      "2",
+      "4",
+      "6"
+    ],
+    "what": "accesses",
+    "run": "files",
+    "data": {
+      "fixed": true,
+      "org": "hash",
+      "op": "insert",
+      "keys": [
+        23,
+        8,
+        41,
+        14,
+        35,
+        2,
+        29,
+        17,
+        50,
+        11,
+        38,
+        5,
+        44,
+        32
+      ],
+      "per": 4,
+      "find": 35,
+      "range": [
+        14,
+        30
+      ],
+      "add": 20
+    }
+  }
+}

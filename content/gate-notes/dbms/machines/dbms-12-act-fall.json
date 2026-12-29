@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "schedules/fall",
+  "title": "T1 fails",
+  "data": {
+    "schedule": "r1(A) w1(A) r2(A) w2(A) r1(B) w1(B) r2(B) w2(B)",
+    "fails": [
+      "T1"
+    ]
+  }
+}

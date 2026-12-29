@@ -1,0 +1,17 @@
+{
+  "kind": "database",
+  "view": "intro/shift",
+  "title": "A column gets a new name",
+  "data": {
+    "shifts": [
+      {
+        "name": "cgpa becomes grade",
+        "level": 1,
+        "before": "student(…, cgpa)",
+        "after": "student(…, grade)",
+        "map": "The view says: show grade under the name cgpa.",
+        "still": "Programs that ask the view still ask for cgpa, and get it."
+      }
+    ]
+  }
+}

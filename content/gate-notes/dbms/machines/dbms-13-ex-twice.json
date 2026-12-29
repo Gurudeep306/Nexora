@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "locking/phases",
+  "title": "Two short visits",
+  "data": {
+    "runs": [
+      {
+        "name": "T1",
+        "run": "s1(A) r1(A) u1(A) x1(A) w1(A) u1(A) c1"
+      }
+    ]
+  }
+}

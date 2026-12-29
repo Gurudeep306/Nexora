@@ -1,0 +1,99 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "Give it a number, and it is strong",
+  "data": {
+    "steps": [
+      {
+        "title": "Weak: the name is borrowed",
+        "why": "A copy of a book is found by ISBN and copy number.",
+        "tables": [
+          {
+            "name": "copy",
+            "cols": [
+              "isbn",
+              "copyno",
+              "shelf"
+            ],
+            "rows": [
+              [
+                "978-1",
+                1,
+                "A"
+              ],
+              [
+                "978-1",
+                2,
+                "B"
+              ],
+              [
+                "978-2",
+                1,
+                "A"
+              ]
+            ],
+            "ids": [
+              "a",
+              "b",
+              "c"
+            ],
+            "seen": [
+              "a.isbn",
+              "b.isbn",
+              "c.isbn",
+              "a.copyno",
+              "b.copyno",
+              "c.copyno"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Strong: a barcode on each copy",
+        "why": "Now one number finds the copy. The relationship to the book stays, but it no longer lends a key.",
+        "result": "key: barcode",
+        "tables": [
+          {
+            "name": "copy",
+            "cols": [
+              "barcode",
+              "isbn",
+              "copyno",
+              "shelf"
+            ],
+            "rows": [
+              [
+                5001,
+                "978-1",
+                1,
+                "A"
+              ],
+              [
+                5002,
+                "978-1",
+                2,
+                "B"
+              ],
+              [
+                5003,
+                "978-2",
+                1,
+                "A"
+              ]
+            ],
+            "ids": [
+              "a",
+              "b",
+              "c"
+            ],
+            "now": [
+              "a.barcode",
+              "b.barcode",
+              "c.barcode"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

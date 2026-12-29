@@ -1,0 +1,29 @@
+{
+  "kind": "database",
+  "view": "forms/gates",
+  "title": "Strict or not?",
+  "hint": "Test each table for both forms.",
+  "data": {
+    "tables": [
+      {
+        "name": "Way back",
+        "schema": "ABC",
+        "fds": "AB -> C; C -> B"
+      },
+      {
+        "name": "Two keys",
+        "schema": "ABCD",
+        "fds": "A -> BCD; BC -> AD"
+      },
+      {
+        "name": "Two names",
+        "schema": "ABCD",
+        "fds": "A -> B; B -> A; AC -> D"
+      }
+    ],
+    "forms": [
+      "BCNF",
+      "3NF"
+    ]
+  }
+}

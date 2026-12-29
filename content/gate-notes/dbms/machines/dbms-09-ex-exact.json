@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "storage/fill",
+  "title": "Nothing is left over",
+  "data": {
+    "block": 1024,
+    "record": 128,
+    "n": 70
+  }
+}

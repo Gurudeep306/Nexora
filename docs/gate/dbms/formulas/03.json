@@ -1,0 +1,22 @@
+[
+  {
+    "id": "largest-relation",
+    "name": "How large a relation can be",
+    "tex": "\\text{tuples} \\le d_1 \\cdot d_2 \\cdots d_n \\quad \\text{instances} = 2^{\\,d_1 \\cdots d_n}",
+    "when": "the domains have d_1 to d_n values and no key or other rule is declared",
+    "wrong": "leaving out the empty relation, or using it although a key is declared",
+    "lesson": "relations",
+    "derive": "fig-x-largest",
+    "example": "ex-small-world"
+  },
+  {
+    "id": "referential-subset",
+    "name": "Referential integrity as sets",
+    "tex": "\\Pi_B(r_1) \\subseteq \\Pi_C(r_2) \\iff \\Pi_B(r_1) - \\Pi_C(r_2) = \\emptyset",
+    "when": "B of r_1 is a foreign key to C of r_2 and holds no NULL",
+    "wrong": "taking the difference the other way round: unused keys may be left over",
+    "lesson": "foreign-keys",
+    "derive": "fig-inside",
+    "example": "ex-how-many-values"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "kind": "database",
+  "view": "index/insert",
+  "title": "Seven keys, order 3",
+  "data": {
+    "fixed": true,
+    "rules": {
+      "type": "b",
+      "order": 3
+    },
+    "tries": [
+      "1 2 3 4 5 6 7"
+    ]
+  }
+}

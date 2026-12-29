@@ -1180,7 +1180,8 @@
           "reason": "The granularities differ, so the concurrency differs."
         }
       ],
-      "verification": "Two transactions updating different rows of the same page can both proceed only with row locks."
+      "verification": "Two transactions updating different rows of the same page can both proceed only with row locks.",
+      "shortcut": "The more concurrency, the smaller the object under one lock. Order the list by size: row, page, table. Take the smallest: **row**, option C.\n\n- **Works when:** the question asks for concurrency in general.\n- **Fails when:** it asks for the least locking overhead. Then the largest object wins."
     },
     "it-2004-it-22": {
       "approach": "In packet switching, packets queue at routers, so delay varies (jitter). A circuit has fixed reserved capacity and roughly constant delay. So B is false.",
@@ -4512,7 +4513,8 @@
       "pitfalls": [
         "A 1:m relationship without attributes needs no table of its own."
       ],
-      "verification": "E1: $A11\\to A12,A13$; E2: $A21\\to A22,A11$; E2_A23 is all-key — every table is in 3NF."
+      "verification": "E1: $A11\\to A12,A13$; E2: $A21\\to A22,A11$; E2_A23 is all-key — every table is in 3NF.",
+      "shortcut": "Two boxes, a 1:m that folds into E2, and one double oval A23 that needs its own table: $2 + 0 + 1 = 3$.\n\n- **Works when:** multivalued attributes are named in the question.\n- **Fails when:** you skip the double oval. A row of E2 cannot hold several values of A23."
     },
     "it-2004-it-74": {
       "approach": "A comma-separated FROM list with no WHERE clause is a Cartesian product: rows multiply, columns add.",
@@ -4530,6 +4532,7 @@
           "body": "Rows $=3\\times2=6$; columns $=3+2=5$ (both dept_id columns are kept)."
         }
       ],
+      "shortcut": "With a comma and no WHERE, multiply the rows and add the columns: $3\\times2=6$ and $3+2=5$.\n\n- **Works when:** the FROM list has no condition and SELECT is a star.\n- **Fails when:** the tables are joined with NATURAL JOIN or USING. Then the common column appears once, and only the rows that fit are counted.",
       "answer": {
         "value": "6 rows and 5 columns",
         "choice": [
@@ -4618,7 +4621,8 @@
       "pitfalls": [
         "{street, city, state} and pincode are not keys — they don't determine empcode or name."
       ],
-      "verification": "$pincode^+=\\{pincode, city, state\\}$ — not a superkey, and the RHS is non-prime ⇒ 3NF violation."
+      "verification": "$pincode^+=\\{pincode, city, state\\}$ — not a superkey, and the RHS is non-prime ⇒ 3NF violation.",
+      "shortcut": "Key: `empcode`. The pin code gives city and state, and it is no key: 2NF, not 3NF. Now see which option names exactly this.\n\n- **Works when:** the key is a single attribute, so 2NF is certain.\n- **Fails when:** the key has several attributes. Then test the halves first."
     },
     "it-2004-it-76": {
       "approach": "Arithmetic on NULL stays NULL, and AVG ignores NULLs in both the sum and the count.",
@@ -4771,7 +4775,8 @@
         ],
         "edges": [],
         "caption": "Precedence graph of S"
-      }
+      },
+      "shortcut": "Forget the calculations. On $A$, Write(A) of $T_2$ stands between Read(A) and Write(A) of $T_1$. That is a circle at once, so neither order fits.\n\n- **Works when:** a foreign write stands between two steps on one item.\n- **Fails when:** the question asks for **view** serializability. Then a third transaction that writes last could still save such a schedule."
     },
     "it-2004-it-78": {
       "approach": "A foreign-key column may be NULL (unless declared NOT NULL); a primary-key column may never be NULL.",
@@ -4823,7 +4828,8 @@
       "pitfalls": [
         "Referential integrity checks only non-NULL foreign-key values."
       ],
-      "verification": "Entity integrity: no primary-key attribute is NULL; referential integrity: every non-NULL foreign key matches a primary key."
+      "verification": "Entity integrity: no primary-key attribute is NULL; referential integrity: every non-NULL foreign key matches a primary key.",
+      "shortcut": "(i) sets a **foreign** key to NULL: allowed. (ii) sets a **primary** key to NULL: refused, whoever points at it. So (i) succeeds and (ii) fails.\n\n- **Works when:** the column is not declared NOT NULL.\n- **Fails when:** Student.Dept_id were NOT NULL, or part of the primary key. Then (i) fails as well."
     },
     "it-2004-it-79": {
       "approach": "A B-tree node of order p holds p block pointers, $p-1$ keys and $p-1$ data pointers; make the total fit in 512 bytes.",
@@ -4873,7 +4879,8 @@
       "pitfalls": [
         "In a B-tree (unlike a B$^+$-tree) every key in a node carries a data pointer."
       ],
-      "verification": "$p=23$: 511 bytes; $p=24$: $120+414=534>512$."
+      "verification": "$p=23$: 511 bytes; $p=24$: $120+414=534>512$.",
+      "shortcut": "Lend one key and one data pointer to the block: $512 + 18 = 530$. One group has $10 + 8 + 5 = 23$ bytes. $530/23 = 23.04$, so **23**, C.\n\n- **Works when:** $p$ is the most tree pointers and every key has a data pointer.\n- **Fails when:** it is an inner node of a B⁺ tree. Then there is no data pointer: $522/15 = 34$."
     },
     "it-2004-it-80": {
       "shortcut": "The flag has three 1s, so a 0 goes in after every two. Put it in even when the next bit is a 0: `011 0 1 011 0 0`.\n\n- **Works when:** the flag is a 0 with a run of 1s. The limit is one fewer than the run.\n- **Fails when:** you use the five of `01111110` here. No run in the data is that long, and nothing would be stuffed.",

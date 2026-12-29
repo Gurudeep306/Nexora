@@ -1960,7 +1960,8 @@
           "reason": "Correct: 3NF is considered adequate for normal design."
         }
       ],
-      "verification": "Standard textbook statement: \"3NF is generally considered adequate for most database designs.\""
+      "verification": "Standard textbook statement: \"3NF is generally considered adequate for most database designs.\"",
+      "shortcut": "Ask which form you can **always** reach without losing a row or a rule: 3NF. That is why it counts as enough for normal design.\n\n- **Works when:** the question asks for the usual aim of design.\n- **Fails when:** it asks for the form without any redundancy from dependencies. That is BCNF."
     },
     "cse-1998-a-35": {
       "approach": "An index file lists record numbers in the sorted order of the indexed field; sort the records by each field and see which order is 1, 3, 2, 5, 4.",
@@ -2011,7 +2012,8 @@
           "reason": "Category order is 1, 2, 3, 5, 4."
         }
       ],
-      "verification": "Alphabetical check of the occupations CON, DOC, ENG, MUS, SER confirms 1, 3, 2, 5, 4."
+      "verification": "Alphabetical check of the occupations CON, DOC, ENG, MUS, SER confirms 1, 3, 2, 5, 4.",
+      "shortcut": "Write down the columns in the order 1, 3, 2, 5, 4 and stop at the first wrong pair. Age: 27, 28, 22 is out. Name: Rama, Jeniffer is out. Category: A, B, A is out. Occupation: CON, DOC, ENG, MUS, SER is sorted: C.\n\n- **Works when:** the index is sorted upwards and one column fits.\n- **Fails when:** two columns fit. Then the list alone cannot decide."
     },
     "cse-1998-a-36": {
       "approach": "Spot that row 4 is exactly 3 × row 1, so rank ≤ 3; then show a non-zero 3×3 minor from rows 1–3.",
@@ -3306,7 +3308,8 @@
       "pitfalls": [
         "Forgetting the sign character (would give $4\\to2$, i.e. 50%)."
       ],
-      "verification": "$2/5=40\\%$ of the original remains, i.e. 60% saved."
+      "verification": "$2/5=40\\%$ of the original remains, i.e. 60% saved.",
+      "shortcut": "Count both forms: the sign and 4 digits are 5 characters, and 9999 lies below 32,767, so 2 bytes are enough. $3/5 = 60\\%$: C.\n\n- **Works when:** the values are whole numbers and a character takes one byte.\n- **Fails when:** the values have no sign. Then it is 4 bytes against 2, which is 50%."
     },
     "cse-1998-a-56-a": {
       "approach": "Model arrival times $X,Y$ as independent uniform on $[0,60]$ minutes. They meet iff $|X-Y|\\le10$ (the end-of-hour cap never cuts a wait short of the other's arrival, since both arrive by 60). Compute the complementary area.",
@@ -5260,7 +5263,8 @@
       "pitfalls": [
         "Calling it 3NF because the key is a single attribute — that only guarantees 2NF."
       ],
-      "verification": "Decomposing into (Book-id, Subject, Author) and (Author, Nationality) removes the transitive dependency, confirming 3NF was violated."
+      "verification": "Decomposing into (Book-id, Subject, Author) and (Author, Nationality) removes the transitive dependency, confirming 3NF was violated.",
+      "shortcut": "The key is **one** attribute, so it has no parts: 2NF for free. Then look for an arrow between non-key columns to exclude 3NF.\n\n- **Works when:** every candidate key has one attribute.\n- **Fails when:** there is a further key with two attributes."
     },
     "cse-1998-b-78-b": {
       "approach": "With the composite key (Name-of-Author, Book-title), attributes depending on Name-of-Author alone are partial dependencies.",
@@ -5294,7 +5298,8 @@
       "pitfalls": [
         "Overlooking that Name-of-Author is only part of the new key."
       ],
-      "verification": "Any non-prime attribute determined by a proper subset of a candidate key violates 2NF — Nationality is such an attribute."
+      "verification": "Any non-prime attribute determined by a proper subset of a candidate key violates 2NF — Nationality is such an attribute.",
+      "shortcut": "The key has grown to two columns. Look which old arrow now starts from only one of them and ends in a non-key column. It is partial: 1NF.\n\n- **Works when:** the old facts still hold after the change.\n- **Fails when:** the old arrow ends as well, because the new column can change its right side."
     },
     "cse-1998-b-79": {
       "approach": "Find courses having at least one prerequisite the student has NOT completed, and subtract them from all courses (division via set difference).",

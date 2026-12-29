@@ -1,0 +1,27 @@
+{
+  "kind": "database",
+  "view": "dependencies/which",
+  "title": "Name the anomaly",
+  "data": {
+    "ask": "One hostel table: stay(student, room, warden). A room has one warden, and the key is student. What goes wrong?",
+    "lines": [
+      "1. note the warden of an empty room",
+      "2. the last student leaves a room",
+      "3. a warden changes in 1 row of 4"
+    ],
+    "events": [
+      {
+        "text": "Event 1",
+        "is": "insertion"
+      },
+      {
+        "text": "Event 2",
+        "is": "deletion"
+      },
+      {
+        "text": "Event 3",
+        "is": "update"
+      }
+    ]
+  }
+}

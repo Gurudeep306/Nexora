@@ -1,0 +1,18 @@
+{
+  "kind": "database",
+  "view": "schedules/graph",
+  "title": "Does the graph close?",
+  "hint": "The second schedule has the same steps. Only one of them stands elsewhere.",
+  "data": {
+    "cases": [
+      {
+        "name": "First schedule",
+        "schedule": "r1(X) w2(X) r2(Y) w3(Y) w3(Z) r1(Z)"
+      },
+      {
+        "name": "Second schedule",
+        "schedule": "r1(X) w2(X) r2(Y) w3(Y) r1(Z) w3(Z)"
+      }
+    ]
+  }
+}

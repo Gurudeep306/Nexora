@@ -1,0 +1,53 @@
+{
+  "kind": "database",
+  "view": "index/listed",
+  "title": "Five teachers",
+  "data": {
+    "cols": [
+      "No.",
+      "name",
+      "dept",
+      "salary"
+    ],
+    "rows": [
+      [
+        1,
+        "Meera",
+        "CS",
+        90000
+      ],
+      [
+        2,
+        "Arun",
+        "CS",
+        70000
+      ],
+      [
+        3,
+        "Leela",
+        "EE",
+        80000
+      ],
+      [
+        4,
+        "John",
+        "ME",
+        60000
+      ],
+      [
+        5,
+        "Kabir",
+        "CS",
+        70000
+      ]
+    ],
+    "list": [
+      4,
+      2,
+      5,
+      3,
+      1
+    ],
+    "start": "salary"
+  }
+}

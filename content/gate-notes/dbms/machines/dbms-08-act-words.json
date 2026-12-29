@@ -1,0 +1,41 @@
+{
+  "kind": "database",
+  "view": "forms/describe",
+  "title": "Sentences become arrows",
+  "wide": true,
+  "data": {
+    "attrs": [
+      "roll",
+      "name",
+      "course_id",
+      "title",
+      "teacher",
+      "marks"
+    ],
+    "sentences": [
+      {
+        "text": "Each student has a roll number and a name",
+        "why": "The roll number gives the name.",
+        "fd": "roll -> name"
+      },
+      {
+        "text": "Two students may share a name",
+        "why": "So the name does not give the roll number. A sentence can forbid an arrow."
+      },
+      {
+        "text": "A course has one title and one teacher",
+        "why": "The course gives both.",
+        "fd": "course_id -> title, teacher"
+      },
+      {
+        "text": "A teacher may have several courses",
+        "why": "So the teacher does not give the course."
+      },
+      {
+        "text": "A student gets one mark in each course",
+        "why": "Neither the student alone nor the course alone gives the mark. Both together do.",
+        "fd": "roll, course_id -> marks"
+      }
+    ]
+  }
+}

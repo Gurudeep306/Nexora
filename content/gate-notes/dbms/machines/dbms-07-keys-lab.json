@@ -1,0 +1,26 @@
+{
+  "kind": "database",
+  "view": "dependencies/allLab",
+  "title": "All keys of your own table",
+  "hint": "Type the dependencies of any question. Attributes that no dependency names go in the second field.",
+  "data": {
+    "tries": [
+      {
+        "name": "Four keys",
+        "fds": "A -> BC; CD -> E; B -> D; E -> A"
+      },
+      {
+        "name": "A ring",
+        "fds": "A -> B; B -> C; C -> A"
+      },
+      {
+        "name": "Two letters",
+        "fds": "AB -> C; C -> A"
+      }
+    ],
+    "alone": [
+      "",
+      "H"
+    ]
+  }
+}

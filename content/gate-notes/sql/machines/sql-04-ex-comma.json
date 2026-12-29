@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "JOIN … ON, and a comma with WHERE",
+  "hint": "Two ways to write the same join.",
+  "data": {
+    "db": "college",
+    "names": [
+      "JOIN … ON",
+      "Comma and WHERE"
+    ],
+    "asks": {
+      "a": "SELECT s.name, d.building\nFROM student s\nJOIN department d ON s.dept_id = d.dept_id",
+      "b": "SELECT s.name, d.building\nFROM student s, department d\nWHERE s.dept_id = d.dept_id"
+    },
+    "lit": [
+      [
+        "ON s.dept_id = d.dept_id"
+      ],
+      [
+        "WHERE s.dept_id = d.dept_id"
+      ]
+    ],
+    "say": [
+      "The condition stands beside the join it belongs to.",
+      "The comma makes all 32 pairs of 8 students and 4 departments. WHERE keeps those that fit.",
+      "Row by row the same. The database plans both in the same way, so neither is faster."
+    ]
+  }
+}

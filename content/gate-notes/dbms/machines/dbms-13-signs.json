@@ -1,0 +1,58 @@
+{
+  "kind": "database",
+  "view": "locking/tree",
+  "title": "A sign at every door",
+  "hint": "Choose what T2 wants, and see where it is stopped.",
+  "wide": true,
+  "data": {
+    "tree": {
+      "db": [
+        "st",
+        "co"
+      ],
+      "st": [
+        "p1",
+        "p2"
+      ],
+      "co": [],
+      "p1": [
+        "r1",
+        "r2"
+      ],
+      "p2": [
+        "r6"
+      ],
+      "r1": [],
+      "r2": [],
+      "r6": []
+    },
+    "names": {
+      "db": "college",
+      "st": "student",
+      "co": "course",
+      "p1": "page 1",
+      "p2": "page 2",
+      "r1": "row 1",
+      "r2": "row 2",
+      "r6": "row 6"
+    },
+    "asks": [
+      {
+        "t": "T1",
+        "node": "r1",
+        "mode": "X"
+      },
+      {
+        "t": "T2",
+        "node": "st",
+        "mode": "S"
+      }
+    ],
+    "choose": [
+      "S st",
+      "X r6",
+      "S co",
+      "X p1"
+    ]
+  }
+}

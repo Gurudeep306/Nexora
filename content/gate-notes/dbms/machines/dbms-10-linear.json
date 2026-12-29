@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "index/linear",
+  "title": "Linear hashing",
+  "hint": "Which bucket overflows, and which one splits?",
+  "data": {
+    "first": 2,
+    "size": 2,
+    "tries": [
+      "4 7 12 1 8 3 16",
+      "2 4 6 8 10"
+    ]
+  }
+}

@@ -101,7 +101,7 @@
     font-size: 1rem;
     line-height: 1.65;
     color: var(--color-text-primary);
-    max-width: 72ch;
+    max-width: var(--q-max, 72ch);
     min-width: 0;
     overflow-wrap: anywhere;
   }

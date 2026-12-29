@@ -1,0 +1,16 @@
+{
+  "kind": "database",
+  "view": "locking/snap",
+  "title": "Reader beside writer",
+  "hint": "The upright line is the moment at which the transaction began.",
+  "wide": true,
+  "data": {
+    "run": "r1(A) w2(A) c2 r3(A) r1(A) c3 c1",
+    "start": {
+      "A": 12
+    },
+    "writes": {
+      "w2A": 10
+    }
+  }
+}

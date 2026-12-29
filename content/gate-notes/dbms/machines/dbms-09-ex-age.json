@@ -1,0 +1,9 @@
+{
+  "kind": "database",
+  "view": "storage/values",
+  "title": "An age",
+  "data": {
+    "digits": 2,
+    "signed": false
+  }
+}

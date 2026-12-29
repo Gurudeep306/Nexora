@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "view": "recovery/run",
+  "title": "The page was out already",
+  "data": {
+    "start": {
+      "X": 5
+    },
+    "do": "start T1; T1 X 5 8; page X",
+    "crash": 3
+  }
+}

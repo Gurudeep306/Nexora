@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "view": "index/ways",
+  "title": "Dense or sparse, the same way",
+  "data": {
+    "fixed": true,
+    "records": 1000000,
+    "record": 100,
+    "block": 1000,
+    "entry": 10
+  }
+}

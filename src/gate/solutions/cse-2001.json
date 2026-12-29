@@ -1311,7 +1311,8 @@
           "reason": "It is dependency preserving."
         }
       ],
-      "verification": "Lossless test: $R_1\\cap R_2 \\to R_1$ or $R_1\\cap R_2\\to R_2$ fails because the intersection is empty."
+      "verification": "Lossless test: $R_1\\cap R_2 \\to R_1$ or $R_1\\cap R_2\\to R_2$ fails because the intersection is empty.",
+      "shortcut": "The parts share **no** column: the join pairs everything with everything, so lossy. Both arrows lie inside a part, so preserved.\n\n- **Works when:** no column is shared, and each arrow fits into one part.\n- **Fails when:** a column is shared. Then close it before you decide."
     },
     "cse-2001-a-24": {
       "approach": "Relational algebra has no recursion; a fixed-length expression can follow only a bounded number of edges, so reachability (transitive closure) is not expressible.",
@@ -2899,7 +2900,8 @@
       "pitfalls": [
         "Missing that BC is also a key in (C)."
       ],
-      "verification": "Same pattern as the textbook street-city-zip example."
+      "verification": "Same pattern as the textbook street-city-zip example.",
+      "shortcut": "Look for an arrow that leads from a non-key **back into the key**: $AB \\to C$ with $C \\to A$. Cutting there tears $AB$ apart. The other options are chains or have one key.\n\n- **Works when:** no other arrow replaces the one that is lost.\n- **Fails when:** the arrow back starts from a key. Then the table is in BCNF already."
     },
     "cse-2001-a-49": {
       "approach": "An expression is unsafe if its result can contain tuples not drawn from the database domain — a bare negation is the typical case.",
@@ -3016,7 +3018,8 @@
       "pitfalls": [
         "Mixing up which column references which: ub references the primary key lb."
       ],
-      "verification": "Example: (1,2), (2,3), (3,4); delete (3,4) → (2,3) deleted ($w = 3 = x$) → (1,2) deleted ($w = 2 < 3$)."
+      "verification": "Example: (1,2), (2,3), (3,4); delete (3,4) → (2,3) deleted ($w = 3 = x$) → (1,2) deleted ($w = 2 < 3$).",
+      "shortcut": "Deleted rows have ub = x, so lb ≤ x. The next ones have ub = that lb. So numbers only go **down**: w < x is possible, z > x is not.\n\n- **Works when:** every row has lb ≤ ub.\n- **Fails when:** the foreign key were lb and the key ub. Then the wave would go up."
     },
     "cse-2001-b-51-a": {
       "approach": "Prove set equality by a chain of equivalences on an arbitrary set $X$: membership in a powerset is just the subset relation, and \"subset of an intersection\" splits into two subset conditions.",

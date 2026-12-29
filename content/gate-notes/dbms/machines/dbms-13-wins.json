@@ -1,0 +1,17 @@
+{
+  "kind": "database",
+  "view": "locking/snap",
+  "title": "Two writers of one item",
+  "hint": "Who commits first?",
+  "wide": true,
+  "data": {
+    "run": "r1(A) r2(A) w1(A) w2(A) c1 c2",
+    "start": {
+      "A": 12
+    },
+    "writes": {
+      "w1A": 10,
+      "w2A": 9
+    }
+  }
+}

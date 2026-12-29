@@ -1,0 +1,35 @@
+{
+  "kind": "database",
+  "view": "er/tables",
+  "title": "A boss is an employee too",
+  "data": {
+    "model": {
+      "entities": [
+        {
+          "name": "Employee",
+          "key": [
+            "eid"
+          ],
+          "attrs": [
+            "ename"
+          ]
+        }
+      ],
+      "rels": [
+        {
+          "name": "reports_to",
+          "ends": [
+            {
+              "e": "Employee",
+              "max": "N"
+            },
+            {
+              "e": "Employee",
+              "max": "1"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

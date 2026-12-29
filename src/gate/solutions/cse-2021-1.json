@@ -1340,7 +1340,8 @@
         "Thinking the first recovery leaves a record of its progress. That is what a checkpoint would do, and the question rules it out.",
         "Mixing up \"it is harmless to repeat\" (true) with \"it is not repeated\" (false)."
       ],
-      "verification": "Example: T1 committed with x: 5 → 8, T2 not committed with y: 3 → 9. Every recovery run sets x = 8 and y = 3, however many times it is interrupted and restarted."
+      "verification": "Example: T1 committed with x: 5 → 8, T2 not committed with y: 3 → 9. Every recovery run sets x = 8 and y = 3, however many times it is interrupted and restarted.",
+      "shortcut": "Ask what the second crash has changed in the log: nothing. The same log gives the same lists, so A. The repairs set fixed values, so doing them again is harmless: B and D fall. They are done again: C falls.\n\n- **Works when:** no checkpoint is taken during the recovery.\n- **Fails when:** a checkpoint is written after the repairs. Then finished transactions leave the lists."
     },
     "cse-2021-1-cs-14": {
       "approach": "A library call always enters the kernel only if its job inherently needs a kernel service every time; check each function for a path that stays in user space.",
@@ -1873,6 +1874,7 @@
     },
     "cse-2021-1-cs-23": {
       "approach": "With uniform, independent attributes, estimate the selectivity of the OR with inclusion–exclusion: $P(X \\lor Y) = P(X) + P(Y) - P(X)P(Y)$.",
+      "shortcut": "Count who is **left out**: neither condition holds. $\\tfrac{5}{15} \\cdot \\tfrac{19}{20} \\cdot 1200 = 380$ are out, so 820 are in.\n\n- **Works when:** the conditions are joined by OR and are independent. No overlap has to be subtracted.\n- **Fails when:** they are joined by AND. Then multiply the two shares directly: $\\tfrac{10}{15} \\cdot \\tfrac{1}{20} \\cdot 1200 = 40$.",
       "concepts": [
         "Selectivity estimation",
         "Inclusion–exclusion",
@@ -2572,7 +2574,8 @@
           "reason": "S2 is conflict serializable (≡ T2 T1)."
         }
       ],
-      "verification": "Serial T2 T1 keeps every conflicting pair of S2 in the same order: w2(y) < r1(y) and r2(x) < w1(x) ✓."
+      "verification": "Serial T2 T1 keeps every conflicting pair of S2 in the same order: w2(y) < r1(y) and r2(x) < w1(x) ✓.",
+      "shortcut": "Two transactions: who is first on each item? $S_1$: on $y$ it is $T_1$, on $x$ it is $T_2$. Circle. $S_2$: on both it is $T_2$. Right.\n\n- **Works when:** only two transactions take part.\n- **Fails when:** there are three. Each two can agree, and the circle still runs through all of them."
     },
     "cse-2021-1-cs-33": {
       "approach": "Join the fragments step by step; each join is lossless when the common attributes are a key (via the FDs) of one side. A fragment sharing no attributes with the rest makes the decomposition lossy.",
@@ -2628,7 +2631,8 @@
           "reason": "D1 is lossless."
         }
       ],
-      "verification": "Chase test for D1: the row of (P,Q,S,T) becomes all-distinguished after applying Q → Y, Y → ZW and P → X ✓."
+      "verification": "Chase test for D1: the row of (P,Q,S,T) becomes all-distinguished after applying Q → Y, Y → ZW and P → X ✓.",
+      "shortcut": "The key is $PQST$. $D_1$ has it as a part. In $D_2$ no part holds it: lossy at once. For $D_1$ merge over $PT$, $Q$ and $Y$, each a key of the part that comes in.\n\n- **Works when:** no part holds a candidate key. That alone proves “lossy”.\n- **Fails when:** a part does hold a key. Then lossless still has to be shown."
     },
     "cse-2021-1-cs-34": {
       "approach": "By Lagrange, a proper non-trivial subgroup of a group of order 6 has order 2 or 3 — prime, hence cyclic; G itself can be the non-abelian S3.",

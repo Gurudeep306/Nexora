@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "schedules/sees",
+  "title": "A reader in between",
+  "data": {
+    "cases": [
+      {
+        "name": "A reader in between",
+        "schedule": "r1(X) w2(X) r3(X) w1(X) w3(X)"
+      }
+    ]
+  }
+}

@@ -156,3 +156,17 @@ test('a link from one lesson to another opens a page that exists', () => {
   }
   assert.ok(links > 0)
 })
+
+test('a long line of a lab or a find-the-fault box wraps on a narrow screen, set in under its own start', () => {
+  const lab = readFileSync(join(__dirname, '../client/src/learn/ui/lab-ink.css'), 'utf8')
+  const code = readFileSync(join(__dirname, '../client/src/learn/ui/pl/Code.tsx'), 'utf8')
+  const width = /WRAP_BELOW = (\d+)/.exec(code)?.[1]
+  for (const [name, text, line] of [['the lab', lab, '.lab-src'], ['find the fault', css, '.plb-tap-code']]) {
+    const narrow = [...text.matchAll(/@container \(max-width: ([\d.]+)px\) \{([\s\S]*?)\n\}/g)].find((m) => m[2].includes(line))
+    assert.ok(narrow, `${name} wraps long lines when it is narrow`)
+    assert.equal(Math.ceil(Number(narrow[1])), Number(width), `${name} wraps at the width Code.tsx knows`)
+    assert.match(narrow[2], /text-indent: calc\(\(var\(--in, 0\) \+ 2\) \* -1ch\)/)
+    assert.match(narrow[2], /data-soft='keep'\]::before \{ content: '\\2060'/, `${name} never leaves a line's first row empty`)
+    assert.match(narrow[2], /data-soft='cut'\]::before \{ content: '\\200B'/, `${name} breaks a long word at a sign`)
+  }
+})

@@ -1,0 +1,8 @@
+{
+  "kind": "database",
+  "view": "beyond/commit",
+  "title": "All or nobody",
+  "hint": "Time runs down. Choose what goes wrong.",
+  "wide": true,
+  "data": {}
+}

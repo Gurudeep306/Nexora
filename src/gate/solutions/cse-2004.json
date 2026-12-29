@@ -838,7 +838,8 @@
           "reason": "Every r1 tuple joins with its referenced r2 tuple, so this is non-empty whenever r1 is."
         }
       ],
-      "verification": "The counter-example r2 = {(1,x),(2,y)}, r1 = {(a,b,1)} respects the constraint and makes A, C, D non-empty."
+      "verification": "The counter-example r2 = {(1,x),(2,y)}, r1 = {(a,b,1)} respects the constraint and makes A, C, D non-empty.",
+      "shortcut": "C of $r_1$ points at D of $r_2$. Pointer minus target: $\\Pi_C(r_1) - \\Pi_D(r_2)$ is empty, option B. The two joins need no thought: a join on C = D finds a partner for every row.\n\n- **Works when:** an expression must be empty in **every** legal state.\n- **Fails when:** $r_1$ is empty. Then more options are empty, but not necessarily."
     },
     "cse-2004-cs-14": {
       "approach": "The natural join is on rollno, the key of Student, so each Enroll tuple matches at most one Student tuple; with every enrolled roll number being a student, each matches exactly one.",
@@ -3487,7 +3488,8 @@
       "pitfalls": [
         "Missing the second candidate key and calling rollNo non-prime (would give 2NF)."
       ],
-      "verification": "Closure of {name} alone is {name, rollNo} — not a key, confirming the BCNF violation."
+      "verification": "Closure of {name} alone is {name, rollNo} — not a key, confirming the BCNF violation.",
+      "shortcut": "`name` and `rollNo` give each other, so both stand in a key together with `courseNo`. `name → rollNo` starts from a non-key and ends in a prime column: exactly 3NF.\n\n- **Works when:** two columns are names for the same thing, and the key needs a further column.\n- **Fails when:** `name` alone were a key of the whole. Then it would be BCNF."
     },
     "cse-2004-cs-51": {
       "approach": "The join pairs each girl with every boy who has at least as many marks; projecting those girls and subtracting them from all girls leaves girls who beat every boy.",

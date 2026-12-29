@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "dependencies/prime",
+  "title": "One key",
+  "data": {
+    "tables": [
+      {
+        "name": "t",
+        "schema": "ABCD",
+        "fds": "AB -> C; C -> D"
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "kind": "database",
+  "view": "forms/compare",
+  "title": "A cut that repairs nothing",
+  "data": {
+    "tables": [
+      {
+        "name": "old",
+        "schema": "ABCD",
+        "fds": "AB -> C; B -> D"
+      },
+      {
+        "name": "ABD",
+        "schema": "ABD",
+        "fds": "B -> D"
+      },
+      {
+        "name": "ABC",
+        "schema": "ABC",
+        "fds": "AB -> C"
+      }
+    ]
+  }
+}

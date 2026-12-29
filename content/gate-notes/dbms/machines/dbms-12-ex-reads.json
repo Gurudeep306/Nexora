@@ -1,0 +1,9 @@
+{
+  "kind": "database",
+  "view": "schedules/pair",
+  "title": "Two readers",
+  "data": {
+    "first": "r",
+    "second": "r"
+  }
+}

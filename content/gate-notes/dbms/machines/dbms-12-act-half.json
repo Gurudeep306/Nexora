@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "schedules/acid",
+  "title": "A transfer is cut off",
+  "data": {
+    "start": {
+      "A": 5000,
+      "B": 1000
+    },
+    "amount": 1000,
+    "first": "A"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "index/node",
+  "title": "A leaf is filled",
+  "hint": "The link to the next leaf comes first.",
+  "data": {
+    "form": "leaf",
+    "block": 100,
+    "key": 10,
+    "ptr": 6,
+    "rec": 8
+  }
+}

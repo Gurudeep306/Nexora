@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "title": "One request, down to the disk and back",
+  "hint": "Six acts. Each one answers what the one before leaves open.",
+  "acts": [
+    "dbms-09-access",
+    "dbms-09-sequential",
+    "dbms-09-fill",
+    "dbms-09-files",
+    "dbms-09-binary",
+    "dbms-09-buffer"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "dependencies/sort",
+  "title": "One more is needed",
+  "data": {
+    "tables": [
+      {
+        "name": "t",
+        "schema": "PQRS",
+        "fds": "P -> Q; Q -> R; R -> P"
+      }
+    ]
+  }
+}

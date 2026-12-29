@@ -628,7 +628,8 @@
       "pitfalls": [
         "Swapping the two definitions: physical = storage-level changes, logical = conceptual-schema changes."
       ],
-      "verification": "Standard textbook statement (Elmasri–Navathe, Silberschatz): physical independence is easier and more common."
+      "verification": "Standard textbook statement (Elmasri–Navathe, Silberschatz): physical independence is easier and more common.",
+      "shortcut": "Ask what the change is hidden from. A new index hides behind the tables. A changed table must be hidden from every program that knows its columns, and a deleted column cannot be hidden at all. So the logical kind is harder: False.\n\n- **Works when:** the two kinds are compared.\n- **Fails when:** you name the kind after the part that stays. Physical independence keeps the **logical** schema unchanged."
     },
     "cse-1994-a-3-12": {
       "approach": "Use $A^{-1}=\\dfrac{\\operatorname{adj}A}{\\det A}$: compute the determinant, the cofactors, transpose, divide, and check $AA^{-1}=I$.",
@@ -916,7 +917,8 @@
       "pitfalls": [
         "Confusing with 3NF, which always has a lossless and dependency-preserving decomposition."
       ],
-      "verification": "Classic example: Street–City–Zip with $\\{Street, City\\}\\to Zip$, $Zip \\to City$."
+      "verification": "Classic example: Street–City–Zip with $\\{Street, City\\}\\to Zip$, $Zip \\to City$.",
+      "shortcut": "One table is enough: $AB \\to C$, $C \\to B$. It must be cut at $C \\to B$, and then no part holds $A$, $B$ and $C$. So: false.\n\n- **Works when:** the statement promises both properties for every table.\n- **Fails when:** the statement is about 3NF. For 3NF it is true."
     },
     "cse-1994-a-3-7": {
       "approach": "Keys are properties of the schema (all legal instances), not of one instance; one instance can only refute a key, never prove it.",
@@ -949,7 +951,8 @@
       "pitfalls": [
         "Inferring constraints from sample data."
       ],
-      "verification": "The converse does hold: a repeated $A$ value in an instance proves $A$ is *not* a key."
+      "verification": "The converse does hold: a repeated $A$ value in an instance proves $A$ is *not* a key.",
+      "shortcut": "Rows can only say no. Distinct values in one instance do not bind the next one: **No**.\n\n- **Works when:** the claim is about the schema R.\n- **Fails when:** the question asks for a key of **this instance**. Then distinct values are enough."
     },
     "cse-1994-a-3-8": {
       "approach": "Remove from $R$ everything that is not in $S$; what remains is exactly $R\\cap S$.",

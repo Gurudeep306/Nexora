@@ -1,0 +1,257 @@
+{
+  "kind": "database",
+  "view": "beyond/olap",
+  "title": "One layer",
+  "data": {
+    "op": "slice",
+    "fixed": true,
+    "dims": [
+      {
+        "name": "city",
+        "values": [
+          "Agra",
+          "Kanpur",
+          "Nagpur",
+          "Pune"
+        ]
+      },
+      {
+        "name": "month",
+        "values": [
+          "Jan",
+          "Feb",
+          "Mar"
+        ]
+      },
+      {
+        "name": "item",
+        "values": [
+          "Pen",
+          "Lamp"
+        ]
+      }
+    ],
+    "facts": [
+      [
+        [
+          "Agra",
+          "Jan",
+          "Pen"
+        ],
+        20
+      ],
+      [
+        [
+          "Agra",
+          "Feb",
+          "Pen"
+        ],
+        25
+      ],
+      [
+        [
+          "Agra",
+          "Mar",
+          "Pen"
+        ],
+        30
+      ],
+      [
+        [
+          "Kanpur",
+          "Jan",
+          "Pen"
+        ],
+        10
+      ],
+      [
+        [
+          "Kanpur",
+          "Feb",
+          "Pen"
+        ],
+        15
+      ],
+      [
+        [
+          "Kanpur",
+          "Mar",
+          "Pen"
+        ],
+        20
+      ],
+      [
+        [
+          "Nagpur",
+          "Jan",
+          "Pen"
+        ],
+        30
+      ],
+      [
+        [
+          "Nagpur",
+          "Feb",
+          "Pen"
+        ],
+        20
+      ],
+      [
+        [
+          "Nagpur",
+          "Mar",
+          "Pen"
+        ],
+        25
+      ],
+      [
+        [
+          "Pune",
+          "Jan",
+          "Pen"
+        ],
+        40
+      ],
+      [
+        [
+          "Pune",
+          "Feb",
+          "Pen"
+        ],
+        45
+      ],
+      [
+        [
+          "Pune",
+          "Mar",
+          "Pen"
+        ],
+        50
+      ],
+      [
+        [
+          "Agra",
+          "Jan",
+          "Lamp"
+        ],
+        60
+      ],
+      [
+        [
+          "Agra",
+          "Feb",
+          "Lamp"
+        ],
+        40
+      ],
+      [
+        [
+          "Agra",
+          "Mar",
+          "Lamp"
+        ],
+        50
+      ],
+      [
+        [
+          "Kanpur",
+          "Jan",
+          "Lamp"
+        ],
+        30
+      ],
+      [
+        [
+          "Kanpur",
+          "Feb",
+          "Lamp"
+        ],
+        20
+      ],
+      [
+        [
+          "Kanpur",
+          "Mar",
+          "Lamp"
+        ],
+        10
+      ],
+      [
+        [
+          "Nagpur",
+          "Jan",
+          "Lamp"
+        ],
+        70
+      ],
+      [
+        [
+          "Nagpur",
+          "Feb",
+          "Lamp"
+        ],
+        60
+      ],
+      [
+        [
+          "Nagpur",
+          "Mar",
+          "Lamp"
+        ],
+        50
+      ],
+      [
+        [
+          "Pune",
+          "Jan",
+          "Lamp"
+        ],
+        80
+      ],
+      [
+        [
+          "Pune",
+          "Feb",
+          "Lamp"
+        ],
+        90
+      ],
+      [
+        [
+          "Pune",
+          "Mar",
+          "Lamp"
+        ],
+        70
+      ]
+    ],
+    "coarse": {
+      "name": "state",
+      "values": [
+        "UP",
+        "MH"
+      ]
+    },
+    "up": {
+      "Agra": "UP",
+      "Kanpur": "UP",
+      "Nagpur": "MH",
+      "Pune": "MH"
+    },
+    "slice": "Lamp",
+    "dice": {
+      "rows": [
+        "Nagpur",
+        "Pune"
+      ],
+      "cols": [
+        "Jan",
+        "Feb"
+      ],
+      "slabs": [
+        "Pen",
+        "Lamp"
+      ]
+    }
+  }
+}

@@ -1157,7 +1157,8 @@
           "reason": "Same pigeonhole argument: some E2 entity has more than one E1 partner."
         }
       ],
-      "verification": "Example: E1 = {a, b, c}, E2 = {x, y}, R = {(a,x), (b,x), (c,y)} satisfies everything; A holds, B, C, D fail."
+      "verification": "Example: E1 = {a, b, c}, E2 = {x, y}, R = {(a,x), (b,x), (c,y)} satisfies everything; A holds, B, C, D fail.",
+      "shortcut": "Many-to-one: an E1 has **at most** one partner. Total: it has **at least** one. Together exactly one: A. More E1 than E2 only says that some E2 is shared, which strikes C and D.\n\n- **Works when:** the statement is about the many side, and that side is total.\n- **Fails when:** E1 were partial. Then some E1 may have no partner, and “exactly one” is false."
     },
     "cse-2018-cs-12": {
       "approach": "A full outer join returns the matched pairs plus the unmatched rows of both sides (padded with NULLs), so it contains the rows of the inner, left and right joins.",
@@ -3268,7 +3269,8 @@
       "pitfalls": [
         "Missing the second candidate key {email, courseid} in Schema II, which is what makes rollno prime."
       ],
-      "verification": "Closure: {email, courseid}+ = {email, rollno, courseid}, confirming it is a key and rollno is prime."
+      "verification": "Closure: {email, courseid}+ = {email, rollno, courseid}, confirming it is a key and rollno is prime.",
+      "shortcut": "“In 3NF, not in BCNF” means: some left side is no key, and what it gives is **in** a key. Only one table has a non-key that gives a key column.\n\n- **Works when:** the primary key and all arrows of each table are given.\n- **Fails when:** a table has a second key that is not marked. Work it out first."
     },
     "cse-2018-cs-43": {
       "approach": "A permutation of 100 numbers has 99 adjacent positions to swap, giving the degree; adjacent swaps (bubble-sort moves) can turn any permutation into any other, so the graph is connected.",

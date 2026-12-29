@@ -1,0 +1,40 @@
+{
+  "kind": "database",
+  "view": "er/count",
+  "title": "Read (min, max) from the lines",
+  "hint": "Count at every dot. Then change the lines.",
+  "data": {
+    "pairs": [
+      [
+        "Meera",
+        "CS"
+      ],
+      [
+        "Arun",
+        "CS"
+      ],
+      [
+        "Leela",
+        "EE"
+      ]
+    ],
+    "tries": [
+      "Meera-CS, Arun-CS, Arun-EE",
+      "Meera-CS, Arun-EE, Leela-ME"
+    ],
+    "left": [
+      "Meera",
+      "Arun",
+      "Leela"
+    ],
+    "right": [
+      "CS",
+      "EE",
+      "ME"
+    ],
+    "names": [
+      "teacher",
+      "department"
+    ]
+  }
+}

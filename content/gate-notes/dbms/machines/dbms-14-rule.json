@@ -1,0 +1,16 @@
+{
+  "kind": "database",
+  "view": "recovery/run",
+  "title": "Page first or log first?",
+  "hint": "Choose “Log first” and play it again.",
+  "wide": true,
+  "data": {
+    "start": {
+      "A": 1000,
+      "C": 200
+    },
+    "do": "start T1; T1 A 1000 500; page A",
+    "crash": 3,
+    "rule": true
+  }
+}

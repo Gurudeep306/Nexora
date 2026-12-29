@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "index/lab",
+  "title": "A delete that borrows",
+  "data": {
+    "fixed": true,
+    "type": "b",
+    "order": 5,
+    "tries": [
+      "10 20 30 40 50 60 -10"
+    ]
+  }
+}

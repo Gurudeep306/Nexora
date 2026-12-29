@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "storage/fill",
+  "title": "Records that are cut",
+  "data": {
+    "block": 1000,
+    "record": 300,
+    "n": 1000,
+    "spanned": true
+  }
+}

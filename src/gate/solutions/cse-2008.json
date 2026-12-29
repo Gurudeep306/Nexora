@@ -942,7 +942,8 @@
           "reason": "Non-ordering key → secondary (key) index."
         }
       ],
-      "verification": "Elmasri–Navathe, single-level ordered indexes."
+      "verification": "Elmasri–Navathe, single-level ordered indexes.",
+      "shortcut": "Two questions: is the file in this order (ordering), and is each value unique (key)? Ordering and key: primary. Ordering and non-key: clustering. So A.\n\n- **Works when:** the strict names of the textbook are used.\n- **Fails when:** “clustered” only means that file and index have the same order. Then C would also be clustered."
     },
     "cse-2008-cs-17": {
       "approach": "The active open — the client's `connect()` — starts the three-way handshake by sending SYN.",
@@ -2616,7 +2617,8 @@
           ],
           "tone": "error"
         }
-      }
+      },
+      "shortcut": "Insert rising keys and keep the longer half on the right. The leaf splits with keys 4, 6, 8 and 10. Four keys went up, but a node holds 3, so the root splits as well: $4 + 1 = 5$, C.\n\n- **Works when:** you may choose keys and halves, and want the **most** splits.\n- **Fails when:** the question gives the keys or says which half is longer. Then trace it: with the longer half on the left, rising keys split only 3 times."
     },
     "cse-2008-cs-42": {
       "approach": "Use the two spanning trees: each tree crosses every cut and is a forest on any vertex subset. That gives (A), (B) and, via Menger, (C). For (D), glue two such graphs at a single vertex to create a cut vertex.",
@@ -4642,7 +4644,8 @@
       "pitfalls": [
         "Treating Publisher Title Year → Price as partial because Title is in the key — a partial dependency needs a proper subset of a key on the left."
       ],
-      "verification": "Closure of {Publisher, Title, Year} is {Publisher, Title, Year, Price}, which lacks Author, so it is not a superkey."
+      "verification": "Closure of {Publisher, Title, Year} is {Publisher, Title, Year, Price}, which lacks Author, so it is not a superkey.",
+      "shortcut": "Collection has only arrows between its two keys: BCNF. In Book, {Publisher, Title, Year} is no superkey, and Price is in no key: not 3NF. Only one option fits both.\n\n- **Works when:** the keys were found first: {Title, Author} and Catalog_no.\n- **Fails when:** an arrow starts from a proper part of a key. Then Book would be in 1NF only."
     },
     "cse-2008-cs-70": {
       "approach": "A secondary index on a key field is dense: one entry (key + block pointer) per record. Divide by the index blocking factor level by level.",
@@ -4701,7 +4704,8 @@
       "pitfalls": [
         "Using the data file's block count (sparse index) for a secondary index — the file is ordered on a different field, so every record needs an entry."
       ],
-      "verification": "Data file has $1024/32=32$ records per block, i.e. 512 data blocks — irrelevant for a dense secondary index."
+      "verification": "Data file has $1024/32=32$ records per block, i.e. 512 data blocks — irrelevant for a dense secondary index.",
+      "shortcut": "Another order than the file, so 16,384 entries of 16 bytes. $1024/16 = 64 = 2^6$. In powers of two: $2^{14}/2^6 = 2^8 = 256$, then $2^8/2^6 = 4$. So C.\n\n- **Works when:** entries and fan-out are powers of two: subtract the exponents.\n- **Fails when:** the index is on the ordering field. Then the 512 file blocks would be the entries."
     },
     "cse-2008-cs-71": {
       "approach": "Split the 32-bit address into tag, set index and offset, then multiply the tag width by the number of cache lines.",
@@ -5406,7 +5410,8 @@
       "pitfalls": [
         "Making a separate table for the identifying relationship R2 — it is always absorbed into the weak entity's table."
       ],
-      "verification": "Every attribute and relationship is represented: M1–M3, P1–P2, N1–N2, R1 via M.P1, R2 via N.P1."
+      "verification": "Every attribute and relationship is represented: M1–M3, P1–P2, N1–N2, R1 via M.P1, R2 via N.P1.",
+      "shortcut": "Three boxes: M, P and the weak N. R1 has an arrow, so it folds into M. R2 is the double diamond, so it folds into N. No M:N, no double oval: 3.\n\n- **Works when:** every diamond has a “one” side.\n- **Fails when:** you count R1 as M:N because no letters are written. The **arrowhead** is the 1."
     },
     "cse-2008-cs-83": {
       "approach": "Use the three tables from Q82 and match the options against them.",
@@ -5464,7 +5469,8 @@
       "pitfalls": [
         "Picking the R1 relationship table {M1, P1}, which belongs to a non-minimal design."
       ],
-      "verification": "Consistent with the count of 3 tables in Q82."
+      "verification": "Consistent with the count of 3 tables in Q82.",
+      "shortcut": "Look for the box whose own attributes are complete, plus the key of a “one” partner. M1, M2, M3 are all of M, and P1 is the key behind the arrow: A. In B, M1 is a stranger at N.\n\n- **Works when:** the options are attribute sets of the smallest design.\n- **Fails when:** more tables are allowed. {M1, P1} would be a separate table for R1."
     },
     "cse-2008-cs-84": {
       "approach": "Trace the loop on each case. The bug is $i=k$: once $j=i+1$, $k=i$ and if $Y[k]<x$ nothing changes, so the loop never terminates.",

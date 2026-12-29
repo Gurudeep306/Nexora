@@ -417,6 +417,8 @@ Type the dependencies of any question you meet, and a set to start with.
 :::machine{#fig-lab spec="dbms-07-lab" depth="quick"}
 :::
 
+**Task:** write two dependencies on $A, B, C, D$ so that $A^+$ is everything and $B^+$ is only $B$.
+
 :::summary{#summary title="On one screen" depth="quick"}
 - Closure: start with $X$. An arrow fires when its **whole** left side is inside. Go round until a full round adds nothing.
 - $X \to Y$ follows exactly when $Y \subseteq X^+$.

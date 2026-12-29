@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "view": "index/ways",
+  "title": "Six ways to one record",
+  "hint": "Set five million records. Which rows hardly change?",
+  "data": {
+    "records": 20000,
+    "record": 200,
+    "block": 4096,
+    "entry": 16
+  }
+}

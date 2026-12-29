@@ -1,0 +1,83 @@
+"""The answers of chapter 10's own practice questions, worked out from the words of each question."""
+import math
+
+from _lib_btree import Tree, btree_order, build, drawn, inner_order, leaf_order
+from _lib_storage import lay, worst_halvings
+from _practice import all_answered, answer, choices, near
+
+P = "nx-dbms-10-"
+# ── index-kinds ─────────────────────────────────────────────────────────────
+answer(P + "01-q01", "A")
+answer(P + "01-q02", 600 - math.ceil(600 / 40))
+answer(P + "01-q03", choices(A=True, B=False, C=True, D=False))
+answer(P + "01-q04", "C")
+towns = {1: ("Pune", 7, 30), 2: ("Agra", 9, 10), 3: ("Kochi", 4, 20), 4: ("Delhi", 2, 40)}
+fits = [c for c in range(3) if (col := [towns[i][c] for i in (4, 3, 1, 2)]) == sorted(col)]
+assert len(fits) == 1
+answer(P + "01-q05", "ABC"[fits[0]])
+people = {1: (1, "Zoya"), 2: (3, "Omar"), 3: (2, "Asha"), 4: (1, "Kiran")}
+answer(P + "01-q06", {"1432": "A", "4132": "B", "3421": "C", "4123": "D"}["".join(map(str, sorted(people, key=people.get)))])
+
+# ── index-sizes ─────────────────────────────────────────────────────────────
+def stack(entries, fan):
+    out = [math.ceil(entries / fan)]
+    while out[-1] > 1:
+        out.append(math.ceil(out[-1] / fan))
+    return out
+
+
+answer(P + "02-q01", stack(80_000, 2048 // 32)[0])
+answer(P + "02-q02", sum(stack(9000, 50)))
+first = lambda key=12, block=1200, record=100, dense=False: stack(100_000 if dense else lay(100_000, record, block), block // (key + 8))[0]
+assert 1200 // 100 == 12
+answer(P + "02-q03", choices(A=first(key=6) < first(), B=first(block=2400) < first(), C=first(record=60) < first(), D=first(dense=True) < first()))
+answer(P + "02-q04", worst_halvings(stack(lay(40_000, 250, 1000), 1000 // 20)[0]) + 1)
+answer(P + "02-q05", {3: "A", 4: "B", 7: "C", 21: "D"}[len(stack(10**6, 100)) + 1])
+
+# ── b-trees ─────────────────────────────────────────────────────────────────
+def fewest(order, levels):
+    least = -(-order // 2)
+    keys, nodes = 1, 2
+    for _ in range(levels - 1):
+        keys, nodes = keys + nodes * (least - 1), nodes * least
+    return keys
+
+
+answer(P + "03-q01", sum(build(range(10, 100, 10), 3, type="b").splits.values()))
+t = Tree(3, type="b")
+for k in (10, 20, 30, 40, 50, 60, 70):
+    t.add(k)
+assert len(drawn(t)) == 3
+answer(P + "03-q02", {4: "A", 5: "B", 6: "C", 7: "D"}[2 * 3 + 1])
+t = Tree(3, type="b")
+t.root = [[40], [[10, 30]], [[50, 70]]]
+t.add(60).add(20)
+assert drawn(t)[:2] == [[[40]], [[20], [60]]]
+answer(P + "03-q03", "C")
+answer(P + "03-q04", btree_order(2048, 16, 8, 8))
+answer(P + "03-q05", fewest(7, 4))
+answer(P + "03-q06", choices(**{o: fewest(5, h) <= 100 <= 5**h - 1 for o, h in zip("ABCD", (2, 3, 4, 5))}))
+
+# ── b-tree-deletion ─────────────────────────────────────────────────────────
+def shrunk(start, order, k):
+    t = Tree(order, type="b")
+    t.root = start
+    return drawn(t.drop(k))
+
+
+answer(P + "04-q01", {40: "A", 50: "B", 70: "C", 30: "D"}[shrunk([[50], [[20, 30, 40]], [[60, 70]]], 5, 60)[0][0][0]])
+answer(P + "04-q02", -(-12 // 2) - 1)
+merged = shrunk([[30, 60], [[10, 20]], [[40, 50]], [[70, 80]]], 5, 10)
+assert merged == [[[60]], [[20, 30, 40, 50], [70, 80]]]
+answer(P + "04-q03", choices(A=30 in merged[1][0], B=len(merged[0][0]) == 1, C=len(merged) < 2, D=True))
+t, most = Tree(3, type="b"), 0
+for k in range(1, 16):
+    before, s = {tuple(n) for level in drawn(t) for n in level}, sum(t.splits.values())
+    t.add(k)
+    if sum(t.splits.values()) - s == 3:
+        most = len({tuple(n) for level in drawn(t) for n in level} - before)
+answer(P + "04-q04", most)
+old = {(30, 60), (10, 20), (40, 50), (70, 80)}
+answer(P + "04-q05", 3 + len({tuple(n) for level in merged for n in level} - old))
+
+all_answered(P)

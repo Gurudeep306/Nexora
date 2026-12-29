@@ -1006,7 +1006,8 @@
           "reason": "Correct."
         }
       ],
-      "verification": "SQL allows multiple `FOREIGN KEY` clauses per table and `REFERENCES` to the same table."
+      "verification": "SQL allows multiple `FOREIGN KEY` clauses per table and `REFERENCES` to the same table.",
+      "shortcut": "Kill both with one table: teacher(teacher_id, dept_id, head_id) has two foreign keys, and head_id points at teacher itself. Both are false.\n\n- **Works when:** a statement says “at most one” or “cannot”.\n- **Fails when:** it speaks of the primary key. A relation has exactly one."
     },
     "cse-2021-2-cs-7": {
       "approach": "The second segment of the handshake is the SYN-ACK: Q announces its own ISN $Y$ (SYN = 1) and acknowledges P's SYN, which consumes one sequence number, so ACK number $= X+1$.",
@@ -2102,7 +2103,8 @@
         "Treating it as a sparse index (one entry per data block) — that only works on the ordering key RollNo.",
         "Dividing total bytes without flooring the blocking factor."
       ],
-      "verification": "697 × 215 = 149855 < 150000 ≤ 698 × 215 = 150070."
+      "verification": "697 × 215 = 149855 < 150000 ≤ 698 × 215 = 150070.",
+      "shortcut": "The file is sorted on `RollNo`, the index is on `ANum`: every record needs an entry. $\\lfloor 4096/19 \\rfloor = 215$ entries in a block, and $1{,}50{,}000/215 = 697.7$, so **698**.\n\n- **Works when:** the index field is not the field that sorts the file.\n- **Fails when:** the index is on `RollNo`. Then one entry for each block would do, and the record size would be needed."
     },
     "cse-2021-2-cs-22": {
       "approach": "$X \\sim \\text{Binomial}(n=1000, p=0.4)$, so $\\sigma = \\sqrt{np(1-p)}$.",
@@ -2883,7 +2885,8 @@
           }
         ],
         "edges": []
-      }
+      },
+      "shortcut": "For Q: $T_3$ reads the $X$ that $T_1$ wrote. If $T_3$ commits first, the reader's commit stands before the writer's. Q is false: A and C are out. For P draw the arrows: $T_1 \\to T_2 \\to T_3$ and $T_1 \\to T_3$, no circle.\n\n- **Works when:** a transaction reads a foreign value.\n- **Fails when:** no value is read from another transaction. Then any order of the commits is recoverable."
     },
     "cse-2021-2-cs-33": {
       "approach": "Show by induction that in this (Pólya) urn the probability of red on every trial stays $\\frac{r}{r+b}$: compute trial 2 explicitly and note the same algebra repeats.",

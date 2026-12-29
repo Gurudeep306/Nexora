@@ -1,0 +1,55 @@
+{
+  "kind": "database",
+  "view": "intro/journey",
+  "title": "The same question twice",
+  "data": {
+    "trips": [
+      {
+        "name": "Twice",
+        "stops": [
+          {
+            "at": "exec",
+            "title": "First time",
+            "why": "The executor wants a row of block 0.",
+            "carry": "row 1"
+          },
+          {
+            "at": "disk",
+            "title": "Not in memory",
+            "why": "The buffer manager fetches the block.",
+            "carry": "block 0",
+            "via": [
+              "buffer"
+            ],
+            "result": "1 disk read"
+          },
+          {
+            "at": "exec",
+            "title": "The row goes back",
+            "why": "The block stays in the buffer.",
+            "carry": "row 1",
+            "notes": {
+              "buffer": "block 0"
+            },
+            "via": [
+              "buffer"
+            ]
+          },
+          {
+            "at": "buffer",
+            "title": "Second time",
+            "why": "The same block is wanted, and it is there.",
+            "carry": "row 1"
+          },
+          {
+            "at": "exec",
+            "title": "No disk at all",
+            "why": "This is why the second run of a question is often much faster.",
+            "carry": "row 1",
+            "result": "still 1 disk read"
+          }
+        ]
+      }
+    ]
+  }
+}

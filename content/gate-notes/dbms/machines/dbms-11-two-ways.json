@@ -1,0 +1,87 @@
+{
+  "kind": "database",
+  "view": "processing/tree",
+  "title": "One question, two ways to answer it",
+  "hint": "The answer is the same. Compare the rows that have to be made.",
+  "wide": true,
+  "data": {
+    "steps": [
+      {
+        "title": "Join first",
+        "why": "Every row of enrolled is glued to its course. That makes {rows} rows, for a question about one student.",
+        "plan": [
+          "project",
+          "title",
+          [
+            "select",
+            "roll = 1 and marks > 80",
+            [
+              "join",
+              "course_id",
+              "enrolled",
+              "course"
+            ]
+          ]
+        ],
+        "now": "⋈ course_id"
+      },
+      {
+        "title": "Then throw away",
+        "why": "Only {rows} of them are about student 1 with more than 80 marks. The others were made for nothing.",
+        "plan": [
+          "project",
+          "title",
+          [
+            "select",
+            "roll = 1 and marks > 80",
+            [
+              "join",
+              "course_id",
+              "enrolled",
+              "course"
+            ]
+          ]
+        ],
+        "now": "σ roll = 1 ∧ marks > 80"
+      },
+      {
+        "title": "Or throw away first",
+        "why": "The condition reads only roll and marks, and both stand in enrolled. So it can work before the join: {rows} rows are left.",
+        "plan": [
+          "project",
+          "title",
+          [
+            "join",
+            "course_id",
+            [
+              "select",
+              "roll = 1 and marks > 80",
+              "enrolled"
+            ],
+            "course"
+          ]
+        ],
+        "now": "σ roll = 1 ∧ marks > 80"
+      },
+      {
+        "title": "Now the join is small",
+        "why": "It meets 2 rows in place of 12 and makes {rows}. The answer did not change, only the work.",
+        "plan": [
+          "project",
+          "title",
+          [
+            "join",
+            "course_id",
+            [
+              "select",
+              "roll = 1 and marks > 80",
+              "enrolled"
+            ],
+            "course"
+          ]
+        ],
+        "now": "⋈ course_id"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "forms/bcnf",
+  "title": "One cut",
+  "data": {
+    "tables": [
+      {
+        "name": "R",
+        "schema": "ABCD",
+        "fds": "A -> BCD; C -> D"
+      }
+    ]
+  }
+}

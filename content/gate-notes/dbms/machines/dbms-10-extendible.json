@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "index/extendible",
+  "title": "Extendible hashing",
+  "hint": "Count the buckets that change when the directory doubles.",
+  "data": {
+    "depth": 1,
+    "size": 2,
+    "tries": [
+      "4 7 12 1 8 3 16",
+      "5 9 13 2 6 10"
+    ]
+  }
+}

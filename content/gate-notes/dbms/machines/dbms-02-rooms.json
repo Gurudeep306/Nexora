@@ -1,0 +1,89 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "Room 101 in two hostels",
+  "data": {
+    "steps": [
+      {
+        "title": "Two rooms with one number",
+        "why": "Each hostel counts its own rooms from 101.",
+        "result": "number is no key",
+        "tables": [
+          {
+            "name": "room",
+            "cols": [
+              "number",
+              "beds"
+            ],
+            "rows": [
+              [
+                101,
+                2
+              ],
+              [
+                101,
+                3
+              ],
+              [
+                102,
+                2
+              ]
+            ],
+            "ids": [
+              "a",
+              "b",
+              "c"
+            ],
+            "bad": [
+              "a.number",
+              "b.number"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Say the hostel too",
+        "why": "Ganga 101 and Yamuna 101 are different. The hostel’s key and the number together find one room.",
+        "result": "key: hostel, number",
+        "tables": [
+          {
+            "name": "room",
+            "cols": [
+              "hostel",
+              "number",
+              "beds"
+            ],
+            "rows": [
+              [
+                "Ganga",
+                101,
+                2
+              ],
+              [
+                "Yamuna",
+                101,
+                3
+              ],
+              [
+                "Yamuna",
+                102,
+                2
+              ]
+            ],
+            "ids": [
+              "a",
+              "b",
+              "c"
+            ],
+            "now": [
+              "a.hostel",
+              "a.number",
+              "b.hostel",
+              "b.number"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

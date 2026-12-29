@@ -1,0 +1,35 @@
+{
+  "kind": "database",
+  "view": "beyond/lsm",
+  "title": "Six changes, two in memory",
+  "data": {
+    "writes": [
+      [
+        2,
+        "a"
+      ],
+      [
+        6,
+        "b"
+      ],
+      [
+        2,
+        "c"
+      ],
+      [
+        4,
+        "d"
+      ],
+      [
+        6,
+        "×"
+      ],
+      [
+        1,
+        "e"
+      ]
+    ],
+    "size": 2,
+    "files": 2
+  }
+}
