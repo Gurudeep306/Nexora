@@ -1,0 +1,39 @@
+{
+  "kind": "system",
+  "view": "process/threads",
+  "title": "User threads, kernel threads, cores",
+  "wide": true,
+  "hint": "Change the kernel threads and the cores, or tap a row of the table.",
+  "data": {
+    "programs": [
+      {
+        "name": "One blocks",
+        "lines": [
+          "T1 2,6,1",
+          "T2 4",
+          "T3 3"
+        ]
+      },
+      {
+        "name": "All block",
+        "lines": [
+          "T1 1,4,1",
+          "T2 1,4,1",
+          "T3 1,4,1",
+          "T4 1,4,1"
+        ]
+      },
+      {
+        "name": "Only computing",
+        "lines": [
+          "T1 4",
+          "T2 4",
+          "T3 4",
+          "T4 4"
+        ]
+      }
+    ],
+    "kernel": 1,
+    "cores": 2
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "kind": "system",
+  "view": "process/states",
+  "title": "Lead a process through its states",
+  "wide": true,
+  "hint": "Tap the state P should go to next. What cannot be is refused, with the reason.",
+  "data": {
+    "five": ["ready", "running", "ready", "running", "waiting", "ready", "running", "ended"],
+    "seven": ["ready", "running", "waiting", "waiting suspend", "ready suspend", "ready", "running", "ended"]
+  }
+}

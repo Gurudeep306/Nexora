@@ -106,8 +106,8 @@ export interface GraphPanel {
   title?: string
   beside?: boolean
   kind: 'graph'
-  /** `at`: column and row; the graph turns on a narrow stage. */
-  nodes: { id: string; name: string; at: [col: number, row: number]; tone?: Tone; tap?: { label: string; set: { key: string; value: string } } }[]
+  /** `at`: column and row; the graph turns on a narrow stage, and there `short` is written. */
+  nodes: { id: string; name: string; short?: string; at: [col: number, row: number]; tone?: Tone; tap?: { label: string; set: { key: string; value: string } } }[]
   edges: { id: string; a: string; b: string; label?: string; tone?: Tone; /** The label's own tone. */ mark?: Tone }[]
 }
 /** Main memory with its frames, and the disk under or beside it. A page on the disk stays there; what lies in a frame is a copy. */
@@ -137,6 +137,8 @@ export interface StripsPanel {
     name: string
     /** The strip goes from 0 to here; the same through a run. */
     max: number
+    /** Address 0 stands at the bottom, as books draw a process. */
+    up?: boolean
     /** What lies in it; the rest is free. An id is one thing in the whole panel: it glides from strip to strip. */
     blocks: Piece[]
     /** Free places the reader may choose, or that are looked at. */
@@ -172,7 +174,16 @@ export interface GrantsPanel {
   /** has: from a piece to its owner. wants: from a process to a kind. may: it may ask for it one day. `p` and `k` are places in the lists above. */
   arrows: { p: number; k: number; how: 'has' | 'wants' | 'may'; tone?: Tone }[]
 }
-export type SystemPanel = GrantsPanel | StripsPanel | FramesPanel | PlacesPanel | ThreadsPanel | SharedPanel | PicksPanel | RoundPanel | GraphPanel
+/** A family of processes: every child under its parent, always at the same place. */
+export interface FamilyPanel {
+  id: string
+  title?: string
+  beside?: boolean
+  kind: 'family'
+  /** Those who are there by now, in the order of birth. `cut`: the parent has ended, or this one. */
+  members: { id: string; name: string; parent?: string; sub?: string; cut?: boolean; tone?: Tone; tap?: Piece['tap'] }[]
+}
+export type SystemPanel = FamilyPanel | GrantsPanel | StripsPanel | FramesPanel | PlacesPanel | ThreadsPanel | SharedPanel | PicksPanel | RoundPanel | GraphPanel
 
 /** Writes a run: `const s = system('…'); s.step(title, why, [panels]); return s.done()`. */
 export const system = (title: string) => net(title, 'Operating Systems')

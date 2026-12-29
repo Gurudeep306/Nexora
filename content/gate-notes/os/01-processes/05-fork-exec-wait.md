@@ -417,6 +417,17 @@ per process.
 :::viz{#viz-print-count spec="os-fork-exec-wait-print-count" mode="animate" depth="standard"}
 :::
 
+**Try it: your own fork program.** Take one of the examples, or paste the program of an exam question. The key moves everybody by one call, a tap moves one process alone.
+
+:::machine{#fig-fork spec="os-01-fork" depth="quick"}
+:::
+
+- **Two forks:** 4 processes, and `hello` stands on the screen 4 times. The names beside a line show who comes to it next.
+- **Each other turn:** the loop has 6 turns, but only 3 of them fork: 8 processes.
+- **With wait:** 8 processes print `hello` 14 times, 2 + 4 + 8.
+- **Like a shell:** `never` is never printed, because after `exec` the old program is gone.
+- **Let a child end before its parent calls `wait`:** the red card is a zombie.
+
 ```c
 #include <stdio.h>
 #include <unistd.h>

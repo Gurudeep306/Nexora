@@ -23,7 +23,8 @@ export const layout: Layout<StripsPanel> = (steps, width) => {
   const left = Math.max(0, (width - rest - w * wide) / 2) + SIDE
   const x = (k: number) => left + k * (w + BETWEEN)
   const top = HEAD + PAD
-  const y = (c: { max: number }, at: number) => top + (at / c.max) * H
+  const y = (c: { max: number; up?: boolean }, at: number) => top + (c.up ? 1 - at / c.max : at / c.max) * H
+  const ends = (c: { max: number; up?: boolean }, p: { from: number; to: number }) => (c.up ? [y(c, p.to), y(c, p.from)] : [y(c, p.from), y(c, p.to)])
   return {
     need: rest + least * wide, h: HEAD + H + PAD * 2 + 6,
     steps: steps.map((s) => {
@@ -42,13 +43,13 @@ export const layout: Layout<StripsPanel> = (steps, width) => {
         out.push({ k: 'rect', id: `${c.id}.pcb`, cls: 'sy-pcb', x: cx, y: HEAD, w, h: H + PAD * 2, r: 7 })
         out.push({ k: 'rect', id: `${c.id}.in`, cls: 'sy-frame', x: cx + PAD - 1, y: top - 1, w: w - PAD * 2 + 2, h: H + 2, r: 5 })
         for (const h of c.holes ?? []) {
-          const [a, b] = [y(c, h.from) + 1, y(c, h.to) - 1]
+          const [a, b] = [ends(c, h)[0] + 1, ends(c, h)[1] - 1]
           out.push({ k: 'rect', id: `h.${h.id}`, cls: 'sy-hole', x: cx + PAD, y: a, w: w - PAD * 2, h: b - a, r: Math.min(5, (b - a) / 3), tone: h.tone })
           if (h.note && b - a >= 12) out.push({ k: 'text', id: `h.${h.id}.n`, cls: 'sy-strip-v', x: cx + w - PAD - 8, y: (a + b) / 2 + 0.5, t: h.note, anchor: 'end' })
           if (h.tap) taps.push({ k: 'tap', id: `x.h.${h.id}`, x: cx, y: Math.min(a, (a + b) / 2 - 12), w, h: Math.max(24, b - a), label: h.tap.label, set: h.tap.set })
         }
         for (const b of c.blocks) {
-          const [a, z] = [y(c, b.from) + 0.75, y(c, b.to) - 0.75]
+          const [a, z] = [ends(c, b)[0] + 0.75, ends(c, b)[1] - 0.75]
           spot.set(b.id, [k, a, z])
           block(b, cx + PAD, a, z - a)
           if (b.tap) taps.push({ k: 'tap', id: `x.b.${b.id}`, x: cx, y: Math.min(a, (a + z) / 2 - 12), w, h: Math.max(24, z - a), label: b.tap.label, set: b.tap.set })

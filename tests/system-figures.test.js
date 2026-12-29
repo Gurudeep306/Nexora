@@ -368,3 +368,58 @@ test('deadlock: what the lessons tell is what the figures show, and the reader c
   const done = make('ask', { go: box });
   assert.equal(done.frames[done.at].note.title, 'P2 asks for R3 and gets it');
 });
+
+test('processes and threads: what the lessons tell is what the figures show, and a tap goes on from there', async () => {
+  const { views } = await load('system/views/process.ts');
+  const { firstInput } = await load('compiler/view.ts');
+  const all = new Map(files());
+  const folder = path.join(root, 'content/gate-notes/os/01-processes');
+  const lesson = (n) => fs.readFileSync(path.join(folder, fs.readdirSync(folder).find((f) => f.startsWith(n))), 'utf8');
+  const data = (name) => all.get(`os-01-${name}`).data;
+  const make = (name, input = {}) => views[name].make(data(name), { ...firstInput(views[name].controls(data(name))), ...input });
+  const lines = (name, i) => data(name).programs[i].lines.join('\n');
+  const event = (...ids) => ids.map((id) => ['add', 'print', 'getpid', 'read', 'page', 'halt', 'timer', 'disk'].indexOf(id)).join('');
+  for (const [n, name, input, shown, told] of [
+    ['01', 'jobs', {}, 'Ends at 250, the processor was busy 160 of it: 64 %', 'at 250, and the processor is busy 64 %'],
+    ['01', 'jobs', { n: '2' }, 'Ends at 160, the processor was busy 160 of it: 100 %', 'they end at 160'],
+    ...[['1', '33.3 % with one'], ['2', '57.1 % with two'], ['3', '61.5 % with three'], ['4', '88.9 % with four']].map(([k, t]) => ['01', 'jobs', { jobs: lines('jobs', 2), n: k }, `it: ${t.split(' ')[0]} %`, t]),
+    ['02', 'call', {}, '4 mode changes, 1 process switch', 'four mode changes and one process switch'],
+    ['02', 'call', { go: event('print', 'add') }, '0 mode changes, 0 process switches', 'no mode change at all'],
+    ['02', 'call', { go: event('halt') }, 'does not carry it out', 'the hardware does not carry it out'],
+    ['03', 'image', {}, '1 frame, 1 block on the heap', 'their frames are gone'],
+    ['03', 'image', { run: 'b' }, 'the place that was given back before', 'gets the same place'],
+    ['03', 'image', { run: 'c' }, 'Stack overflow', 'stack overflow'],
+    ['03', 'image', { run: 'd' }, '1 frame, 6 blocks on the heap', 'a memory leak'],
+    ['04', 'states', { go: 'five:1323' }, 'there is no such arrow', 'Try ready → waiting'],
+    ['04', 'states', { go: 'five:1232' }, 'it stands in the ready queue first', 'P stands in the ready queue first'],
+    ['04', 'states', { model: 'seven' }, 'Seven states, and 11 arrows', 'two more states and five more arrows'],
+    ['05', 'fork', {}, '4 processes, 3 of them new; “hello” 4 times', '4 processes, and `hello` stands on the screen 4 times'],
+    ['05', 'fork', { program: lines('fork', 2) }, '8 processes, 7 of them new', 'only 3 of them fork: 8 processes'],
+    ['05', 'fork', { program: lines('fork', 4) }, '“hello” 14 times', '`hello` 14 times'],
+    ['05', 'fork', { program: lines('fork', 5) }, '2 processes, 1 of them new; “done” once', '`never` is never printed'],
+    ['06', 'threads', {}, 'Nobody runs from 2 to 8', 'T1 sleeps from 2 to 8'],
+    ['06', 'threads', {}, '2 cores: all ended at 16', 'All have ended at 16'],
+    ['06', 'threads', { k: '2' }, 'all ended at 9', 'All have ended at 9'],
+    ['06', 'threads', { c: '4' }, 'all ended at 16', 'It stays at 16'],
+    ...['1', '2', '4'].map((k) => ['06', 'threads', { threads: lines('threads', 2), k, c: '1' }, 'all ended at 16', 'always 16']),
+    ['07', 'pipe', {}, 'The pipe is full: the writer sleeps', 'the writer sleeps in `write()`'],
+    ['07', 'pipe', { room: '1' }, 'Over at 19', 'the end comes at 19 both times'],
+    ['07', 'pipe', { room: '5' }, 'Over at 19', 'the end comes at 19 both times'],
+    ['07', 'pipe', { end: 'forget' }, 'The reader sleeps for ever', 'the reader sleeps for ever'],
+    ['07', 'pipe', { end: 'leave' }, 'SIGPIPE', 'brings SIGPIPE'],
+  ]) {
+    assert.ok(JSON.stringify(make(name, input)).includes(shown), `${name} ${JSON.stringify(input)} does not show “${shown}”`);
+    assert.ok(lesson(n).includes(told), `lesson ${n} does not say “${told}”`);
+  }
+  // One process alone, twice: the figure stands where the last tap has led, and can be played to the end.
+  const tap = (run, name) => run.panels[run.at ?? 0].find((p) => p.id === 'kin').members.find((m) => m.id === name).tap.set.value;
+  const one = make('fork', { order: tap(make('fork'), 'P1') });
+  const two = make('fork', { order: tap(one, 'P2') });
+  assert.equal(two.at, 2);
+  assert.match(two.frames[2].note.title, /^P2 calls fork\(\): P3 is born/);
+  assert.match(two.frames.at(-1).note.result, /^4 processes/);
+  // Too big for the picture, but the answer is given.
+  assert.throws(() => make('fork', { program: 'int i;\nfor (i = 0; i < 10; i++)\n  if (i % 2 == 0) fork();' }), /makes 32 processes, so 31 new ones/);
+  // A refused move is counted as a try, not as a change.
+  assert.match(make('states', { go: 'five:4124' }).frames.at(-1).note.result, /^3 changes/);
+});
