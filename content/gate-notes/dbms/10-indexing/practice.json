@@ -1735,5 +1735,186 @@
       "ex-cost-lend"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-09-q01",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "The table `booking` has a hash index on `pnr` and no other index. For which conditions does the index save reading the whole table?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`pnr = 4107`"
+      },
+      {
+        "l": "B",
+        "t": "`pnr BETWEEN 4100 AND 9000`"
+      },
+      {
+        "l": "C",
+        "t": "`pnr IN (4101, 4109)`"
+      },
+      {
+        "l": "D",
+        "t": "`pnr > 4107`"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A asks for one value: one bucket.",
+      "C asks for two values: two buckets, one after the other.",
+      "B and D are ranges. The hash function scatters them over all buckets."
+    ],
+    "concept": "A hash index answers equal, and a short list of equals.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "A list of two values is just two questions with an equals sign."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "A long range would need a question for every possible number."
+      }
+    ],
+    "blocks": [
+      "rule-which",
+      "trick-equals-sign"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-09-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A static hash index has 1000 buckets. It holds 4,00,000 entries, spread evenly, and a block holds 100 entries. How many blocks are read at most to find one entry?",
+    "answer": 4,
+    "solution": [
+      "$4{,}00{,}000 / 1000 = 400$ entries in each bucket.",
+      "$400 / 100 = 4$ blocks in its chain."
+    ],
+    "concept": "The number of buckets is fixed, so the chains grow.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "One block holds only 100 of the 400 entries."
+      },
+      {
+        "answer": 400,
+        "why": "Blocks are read, not entries."
+      }
+    ],
+    "blocks": [
+      "ex-which-chain"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-09-q03",
+    "type": "NAT",
+    "marks": 1,
+    "text": "In extendible hashing the global depth is 6, and a bucket has the local depth 4. How many entries of the directory point to this bucket?",
+    "answer": 4,
+    "solution": [
+      "Two bits more than the bucket needs are read by the directory.",
+      "$2^{6-4} = 4$."
+    ],
+    "concept": "Each bit the bucket does not use doubles its pointers.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "The difference is the exponent, not the answer."
+      },
+      {
+        "answer": 16,
+        "why": "$2^4$ counts the endings with four bits."
+      }
+    ],
+    "blocks": [
+      "rule-depth",
+      "trick-depths"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-09-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "In extendible hashing the global depth is 5. A bucket with the local depth 3 is full, and a new key arrives there. Its keys differ in the next bit. What happens?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The bucket splits, and the directory keeps its size."
+      },
+      {
+        "l": "B",
+        "t": "The directory doubles, and then the bucket splits."
+      },
+      {
+        "l": "C",
+        "t": "An overflow block is hung behind the bucket."
+      },
+      {
+        "l": "D",
+        "t": "All buckets are divided again."
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$3 < 5$: several entries point to this bucket already.",
+      "After the split, half of them point to the new bucket."
+    ],
+    "concept": "Smaller local depth: only the bucket splits.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The directory doubles only when both depths are equal."
+      },
+      {
+        "answer": "C",
+        "why": "That is the method with a fixed number of buckets."
+      }
+    ],
+    "blocks": [
+      "rule-depth",
+      "ex-depth-alone"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-09-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Extendible hashing reads the last bits of the key. A bucket holds 2 keys, and the directory starts with 1 bit. The keys 6, 2, 10 and 14 are inserted. How many entries has the directory in the end?",
+    "answer": 8,
+    "solution": [
+      "In bits: 0110, 0010, 1010, 1110. All end with 10.",
+      "With 3 bits: 110, 010, 010, 110. Two keys in each bucket.",
+      "$2^3 = 8$ entries."
+    ],
+    "concept": "Count the bits until no group is too large.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "With 2 bits all four keys are still in one bucket."
+      },
+      {
+        "answer": 16,
+        "why": "The fourth bit is not needed: no bucket holds more than 2 keys."
+      }
+    ],
+    "blocks": [
+      "rule-depth",
+      "ex-depth-same"
+    ],
+    "source": "nexora"
   }
 ]

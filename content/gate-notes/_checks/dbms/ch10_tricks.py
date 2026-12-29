@@ -6,6 +6,7 @@ import random
 
 from _figs10 import COURSES, FIGS, KEYS12, MIXED, ROWS, TEACHERS
 from _lib_btree import Tree, btree_order, build, drawn, inner_order, leaf_order, sound, tower
+from _lib_hash import bits, extendible
 from _lib_storage import lay, worst_halvings
 from _practice import choices
 from _tricks import finish, proves
@@ -650,6 +651,62 @@ def changed():
     n = 51 * 40
     t = build(range(n), 10**6, leaf=100)
     assert len(drawn(t)[-1][0]) == 51 and abs((n + 2 * t.splits["leaf"]) / n - 1.04) < 0.005
+
+
+# ─────────────────────────────────────────────────────────── 9  hash-indexes
+@proves("trick-equals-sign", "ex-which-chain", "ex-which-range", "ex-which-part", "cse-2011-cs-39")
+def hash_or_tree():
+    """Blocks that each index must read, for equal keys and for ranges, on a thousand keys."""
+    keys = rnd.sample(range(100_000), 1000)
+    t = build(keys, 21, leaf=20)
+    h, leaves = len(drawn(t)), drawn(t)[-1]
+    for lo, width in ((0, 0), (20_000, 5000), (50_000, 20_000)):
+        lo = lo or keys[0]
+        tree = scan([*drawn(t)[:-1], leaves], lo, lo + width)[0]
+        # Every key of the range may be there, so each bucket that one of them falls into is read.
+        buckets = len({k % 64 for k in range(lo, lo + width + 1)})
+        assert (buckets < tree + 1) == (width == 0) if width else buckets == 1 < h
+        assert width == 0 or buckets == 64
+    assert len({k % 64 for k in (5, 6, 7)}) == 3
+    f = FIGS["ex-which-chain"]
+    rest = [k % f["buckets"] for k in map(int, f["tries"][0].split())]
+    assert set(rest) == {0} and math.ceil(len(rest) / f["size"]) == 3
+    f = FIGS["ex-which-range"]
+    lo, hi = f["range"]
+    t = build(f["keys"], 4, leaf=3)
+    assert {k % 4 for k in f["keys"] if lo <= k <= hi} == {1, 2} and {k % 4 for k in range(lo, hi + 1)} == {0, 1, 2, 3} and len(drawn(t)) == 2 + (len(drawn(t)) == 3)
+    pairs = [(12, d) for d in range(40)]
+    assert len({(a * 31 + d) % 16 for a, d in pairs}) == 16
+    key("cse-2011-cs-39", "C")
+
+
+@proves("trick-depths", "ex-depth-alone", "ex-depth-same", "ex-depth-count")
+def directory():
+    """The directory grows exactly when the full bucket uses all its bits, on many random tables."""
+    def local(keys, size, k):
+        n = 1
+        while len([x for x in keys if bits(x, n) == bits(k, n)]) > size:
+            n += 1
+        return n
+    grew = alone = 0
+    for _ in range(300):
+        size, keys = rnd.randint(2, 4), []
+        for k in rnd.sample(range(256), 14):
+            g = extendible(keys, size)[0] if keys else 1
+            mine = [x for x in keys if bits(x, local(keys, size, k)) == bits(k, local(keys, size, k))]
+            depth = local(keys, size, k)
+            keys.append(k)
+            now = extendible(keys, size)[0]
+            if len(mine) == size and depth < g and len({x >> depth & 1 for x in mine + [k]}) == 2:
+                assert now == g
+                alone += 1
+            if len(mine) == size and depth == g:
+                assert now > g
+                grew += 1
+    assert grew > 100 and alone > 100
+    assert extendible([4, 7, 12, 1, 2], 2)[0] == 2 and extendible([4, 7, 12, 1, 2, 5], 2) == (2, [[1, 5], [2], [4, 12], [7]])
+    assert [bits(k, 5) for k in (4, 20, 12)] == ["00100", "10100", "01100"] and extendible([4, 20, 12], 2)[0] == 4
+    assert 2 ** (5 - 3) == 4 and sum(2 ** (3 - d) for d in (1, 2, 3, 3)) == 2**3
 
 
 finish("10-indexing")

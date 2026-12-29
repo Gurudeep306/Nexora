@@ -2,6 +2,7 @@
 import math
 
 from _lib_btree import Tree, btree_order, build, drawn, inner_order, leaf_order, sound, tower
+from _lib_hash import extendible
 from _lib_storage import lay, worst_halvings
 from _practice import all_answered, answer, choices, near
 
@@ -146,5 +147,12 @@ answer(P + "08-q03", sum(map(len, thin(80))))
 assert thin(80)[0] == [[30, 50]]
 answer(P + "08-q04", "A")
 answer(P + "08-q05", (4 + 1) + 3)
+
+# ── hash-indexes ────────────────────────────────────────────────────────────
+answer(P + "09-q01", choices(A=True, B=False, C=True, D=False))
+answer(P + "09-q02", math.ceil(400_000 / 1000 / 100))
+answer(P + "09-q03", 2**6 // 2**4)
+answer(P + "09-q04", "A" if 3 < 5 else "B")
+answer(P + "09-q05", 2 ** extendible([6, 2, 10, 14], 2)[0])
 
 all_answered(P)

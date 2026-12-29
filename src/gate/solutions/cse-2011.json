@@ -3206,7 +3206,8 @@
       "pitfalls": [
         "Assuming hashing is always faster."
       ],
-      "verification": "Standard textbook trade-off (Silberschatz, ordered vs hash indices)."
+      "verification": "Standard textbook trade-off (Silberschatz, ordered vs hash indices).",
+      "shortcut": "Look only at the comparison. Q1 has $=$: hashing reads one bucket. Q2 has a range: neighbours are scattered, so the ordered index wins. That is C. The projection does not matter.\n\n- **Works when:** the condition is on the indexed attribute $A_p$.\n- **Fails when:** an option says “always” and the case is special, for example a tree that is completely in memory. The question means the usual case."
     },
     "cse-2011-cs-40": {
       "approach": "The matrix is upper triangular, so its eigenvalues are the diagonal entries.",

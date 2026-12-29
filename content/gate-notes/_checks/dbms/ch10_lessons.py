@@ -147,3 +147,11 @@ assert rest("bp-lend", 40)[1][0] == [15, 25] and rest("bp-lend", 40)[-1][1:3] ==
 assert rest("remove", 70)[-1][-2:] == [[45, 50], [55, 60]] and rest("remove", 70)[1][1] == [55]
 heights = [len(rest("remove", *map(int, tries.split()))) for tries in FIGS["remove"]["tries"]]
 assert 2 in heights and 3 in heights, heights
+
+# ── hash-indexes ────────────────────────────────────────────────────────────
+from _lib_hash import extendible  # noqa: E402
+
+assert tower(4_000_000, 255, 256) == [15687, 62, 1]
+assert {k % 4 for k in (4, 8, 12)} == {0}
+assert extendible([4, 12, 2, 7, 1], 2) == (2, [[1, 7], [2], [4, 12]])
+assert extendible([4, 12, 7, 1, 8], 2) == (3, [[1, 7], [4, 12], [8]]) and 2 ** (3 - 1) == 4

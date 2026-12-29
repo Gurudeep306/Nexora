@@ -142,7 +142,11 @@ add("remove", "index/remove", "Borrow or merge?", "Try each list. Which one make
 add("fixed", "index/fixed", "Buckets and overflow blocks", "Try the second list. Is this still fast?", buckets=4, size=2, tries=["12 7 21 9 30 5 17", "4 8 12 16 20 24 28"], find=17)
 add("which", "index/which", "One question, two indexes", "Now ask for the range.", keys=[3, 8, 14, 17, 21, 26, 30, 35, 39, 44], buckets=4, size=4, order=4, leaf=3, find=26, range=[14, 26])
 add("extendible", "index/extendible", "Extendible hashing", "Count the buckets that change when the directory doubles.", depth=1, size=2, tries=["4 7 12 1 8 3 16", "5 9 13 2 6 10"])
-add("linear", "index/linear", "Linear hashing", "Which bucket overflows, and which one splits?", first=2, size=2, tries=["4 7 12 1 8 3 16", "2 4 6 8 10"])
+add("directory", "index/extendible", "A full bucket splits", "Which buckets change, and which stay?", fixed=True, depth=1, size=2, tries=["4 7 12 1 2"])
+add("ex-which-chain", "index/fixed", "All in one bucket", fixed=True, buckets=4, size=2, tries=["4 8 12 16 20"], find=20)
+add("ex-which-range", "index/which", "14 to 21 in both indexes", start="range", keys=[3, 8, 14, 17, 21, 26, 30, 35, 39, 44], buckets=4, size=4, order=4, leaf=3, find=17, range=[14, 21])
+add("ex-depth-alone", "index/extendible", "One bucket splits alone", fixed=True, depth=1, size=2, tries=["4 7 12 1 2 5"])
+add("ex-depth-same", "index/extendible", "Three keys, sixteen entries", fixed=True, depth=1, size=2, tries=["4 20 12"])
 
 # ── choosing-indexes ────────────────────────────────────────────────────────
 ENROLLED = [[r[0], r[1], r[2] if r[2] is not None else "–"] for r in COLLEGE["enrolled"]]
