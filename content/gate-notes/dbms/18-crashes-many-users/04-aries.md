@@ -1,13 +1,14 @@
 ---
 id: aries
 subject: dbms
-chapter: recovery
+chapter: crashes-many-users
 title: ARIES in three passes
 order: 4
 prerequisites: []
 pyq_topics: []
 est_minutes: 36
 difficulty: advanced
+scope: beyond
 status: published
 needs_review: false
 sources:
@@ -187,11 +188,11 @@ It would **lie** about 60, and the undo would take back a change that is not the
 :::
 ::::
 
-:::practice{id="nx-dbms-14-04-q01" view="row" title="Where does redo begin?" depth="quick"}
+:::practice{id="nx-dbms-18-04-q01" view="row" title="Where does redo begin?" depth="quick"}
 :::
-:::practice{id="nx-dbms-14-04-q02" view="row" title="How many changes are repeated?" depth="quick"}
+:::practice{id="nx-dbms-18-04-q02" view="row" title="How many changes are repeated?" depth="quick"}
 :::
-:::practice{id="nx-dbms-14-04-q03" view="row" title="Skipped without reading the page" depth="quick"}
+:::practice{id="nx-dbms-18-04-q03" view="row" title="Skipped without reading the page" depth="quick"}
 :::
 
 ## What does the undo write?
@@ -292,9 +293,9 @@ It writes **2** more CLRs. Altogether 3, one for each change.
 :::
 ::::
 
-:::practice{id="nx-dbms-14-04-q04" view="row" title="How many CLRs are still written?" depth="quick"}
+:::practice{id="nx-dbms-18-04-q04" view="row" title="How many CLRs are still written?" depth="quick"}
 :::
-:::practice{id="nx-dbms-14-04-q05" view="row" title="In which order is it undone?" depth="quick"}
+:::practice{id="nx-dbms-18-04-q05" view="row" title="In which order is it undone?" depth="quick"}
 :::
 
 :::summary{#summary title="On one screen" depth="quick"}

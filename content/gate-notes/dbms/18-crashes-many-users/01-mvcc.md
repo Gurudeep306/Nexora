@@ -1,13 +1,14 @@
 ---
 id: mvcc
 subject: dbms
-chapter: concurrency-control
+chapter: crashes-many-users
 title: "Many versions: MVCC and snapshot isolation"
-order: 6
+order: 1
 prerequisites: []
 pyq_topics: []
 est_minutes: 42
 difficulty: core
+scope: beyond
 status: published
 needs_review: false
 sources:
@@ -183,9 +184,9 @@ $A = 7$. No booking is lost.
 :::
 ::::
 
-:::practice{id="nx-dbms-13-06-q01" view="row" title="What do the reads see?" depth="quick"}
+:::practice{id="nx-dbms-18-01-q01" view="row" title="What do the reads see?" depth="quick"}
 :::
-:::practice{id="nx-dbms-13-06-q02" view="row" title="How many may commit?" depth="quick"}
+:::practice{id="nx-dbms-18-01-q02" view="row" title="How many may commit?" depth="quick"}
 :::
 
 ## Write skew
@@ -286,9 +287,9 @@ Only $T_1$ and $T_2$.
 :::
 ::::
 
-:::practice{id="nx-dbms-13-06-q03" view="row" title="Which pair gives write skew?" depth="quick"}
+:::practice{id="nx-dbms-18-01-q03" view="row" title="Which pair gives write skew?" depth="quick"}
 :::
-:::practice{id="nx-dbms-13-06-q04" view="row" title="True statements about snapshots" depth="quick"}
+:::practice{id="nx-dbms-18-01-q04" view="row" title="True statements about snapshots" depth="quick"}
 :::
 
 ## Work first, check at the end
@@ -387,9 +388,9 @@ $T_1$ and $T_3$. The $B$ of $T_2$ was never written.
 :::
 ::::
 
-:::practice{id="nx-dbms-13-06-q05" view="row" title="Who passes validation?" depth="quick"}
+:::practice{id="nx-dbms-18-01-q05" view="row" title="Who passes validation?" depth="quick"}
 :::
-:::practice{id="nx-dbms-13-06-q06" view="row" title="The price of being optimistic" depth="quick"}
+:::practice{id="nx-dbms-18-01-q06" view="row" title="The price of being optimistic" depth="quick"}
 :::
 
 :::summary{#summary title="On one screen" depth="quick"}

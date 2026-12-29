@@ -14,16 +14,16 @@ sources:
   - "Nexora's own text, examples and figures. Every run is worked out by rules/locks.ts and compared with a program that works from the definitions, _checks/dbms/_lib_locks.py, in tests/database-concurrency.test.js."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch13_tricks.py."
   - "The definitions checked against Silberschatz, Korth and Sudarshan, Database System Concepts (concurrency control), and Elmasri and Navathe, Fundamentals of Database Systems."
-updated: "2026-12-26"
+updated: "2026-12-28"
 ---
 
-The railway’s account holds 200. Asha pays 500 for a ticket and Ravi pays 300, at the same second. A minute later the account holds 500. Nobody made a wrong step, and no machine broke. Where are the
-other 500?
+Two seats are left on the Aravalli Express of 15 January. Asha and Ravi book at the same second, and both get a seat. A minute later the database still says that one seat is left. Nobody made a
+wrong step, and no machine broke. Who will sit there?
 
 :::why{#why}
-- **The problem:** Two transactions work on the same number at the same time. Each is right alone, and together they lose money.
+- **The problem:** Two transactions work on the same number at the same time. Each is right alone, and together they leave a wrong number.
 - **The obvious way:** Run one after the other, always. Then nothing can go wrong.
-- **Where it hurts:** One slow report would stop every payment of the day, although most of them never touch the same row.
+- **Where it hurts:** One slow report would stop every booking of the day, although most of them are for other trains.
 - **The idea:** Stop only those who really meet. Whoever uses an item puts a **lock** on it first. The others wait for this item and for nothing else.
 :::
 
@@ -36,19 +36,19 @@ other 500?
 - **Granted:** The lock manager says yes. If it does not, the transaction **waits** in a queue.
 :::
 
-## Two payments at once
+## Two bookings at once
 
-Both payments do the same: read the account, add in their own memory, write the sum.
+Both programs do the same: read `seats_left`, take away 1 in their own memory, write the result.
 
-- $T_1$ is Asha’s payment of 500, $T_2$ is Ravi’s of 300.
-- Right would be $200 + 500 + 300 = 1000$.
+- $T_1$ books for Asha, $T_2$ for Ravi. $S$ is `seats_left` of train 29101 on 15 January.
+- Right would be $2 - 1 - 1 = 0$.
 
 Each column is one transaction, and time runs down. Watch what each one knows:
 
 :::machine{#fig-lost spec="dbms-13-lost" depth="quick"}
 :::
 
-Both read 200 before anybody wrote. The second write covers the first one. This is called a **lost update**. With “Rigorous 2PL” $T_2$ has to wait, and it reads 700.
+Both read 2 before anybody wrote. The second write covers the first one. This is called a **lost update**, and the seat that seems free will be sold a third time. With “Rigorous 2PL” $T_2$ has to wait, and it reads 1.
 
 ## Which locks go together?
 
@@ -66,13 +66,13 @@ Reading beside reading changes nothing. As soon as one of the two writes, somebo
 
 A tempting rule: lock an item just before each access and unlock it right after. Nobody can then disturb a single read or write.
 
-- $T_1$ moves money: it writes $A$ and later $B$.
-- $T_2$ adds up $A$ and $B$ between the two writes.
+- $T_1$ moves Asha’s trip on train 29417 from 20 to 21 January. It gives the old seat back in $A$ and later takes a new one in $B$.
+- $T_2$ is a report. It adds up the free seats of both days between the two writes. There are 2, before and after.
 
 :::machine{#fig-early spec="dbms-13-early" depth="quick"}
 :::
 
-$T_2$ saw the new $A$ and the old $B$. Every access was locked, and the sum is wrong all the same. It matters how long a lock is kept. The next lesson is about **when**.
+$T_2$ saw the new $A$ and the old $B$ and reports 3 free seats. Every access was locked, and the sum is wrong all the same. It matters how long a lock is kept. The next lesson is about **when**.
 
 :::intuition{#picture title="Keep this picture" depth="quick"}
 S is a glass door with a sign “please look, do not touch”. Many can stand before it. X is a closed door with one person inside.

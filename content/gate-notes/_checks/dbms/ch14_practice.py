@@ -88,7 +88,7 @@ answer("nx-dbms-14-03-q04", min(120, 97, 140, 64))
 answer("nx-dbms-14-03-q05", 10 * 60 * 500 // 5000)
 
 # ── aries ───────────────────────────────────────────────────────────────────
-answer("nx-dbms-14-04-q01", min(80, 35, 55))
+answer("nx-dbms-18-04-q01", min(80, 35, 55))
 
 
 def written(table, stamp, changes):
@@ -103,22 +103,22 @@ def written(table, stamp, changes):
     return out, unread
 
 
-answer("nx-dbms-14-04-q02", len(written({"P1": 20, "P2": 50}, {"P1": 40, "P2": 10}, [(20, "P1"), (30, "P3"), (40, "P1"), (50, "P2"), (60, "P1"), (70, "P2")])[0]))
+answer("nx-dbms-18-04-q02", len(written({"P1": 20, "P2": 50}, {"P1": 40, "P2": 10}, [(20, "P1"), (30, "P3"), (40, "P1"), (50, "P2"), (60, "P1"), (70, "P2")])[0]))
 four = dict(A=(40, "P1"), B=(40, "P2"), C=(50, "P3"), D=(60, "P1"))
-answer("nx-dbms-14-04-q03", [k for k, c in four.items() if written({"P1": 60, "P2": 30}, {}, [c])[1]])
-answer("nx-dbms-14-04-q04", 4 + 3 - 5)
+answer("nx-dbms-18-04-q03", [k for k, c in four.items() if written({"P1": 60, "P2": 30}, {}, [c])[1]])
+answer("nx-dbms-18-04-q04", 4 + 3 - 5)
 back = ", ".join(map(str, sorted([20, 50, 70] + [30, 60], reverse=True)))
-answer("nx-dbms-14-04-q05", next(o["l"] for o in BANK["nx-dbms-14-04-q05"]["options"] if o["t"] == back))
+answer("nx-dbms-18-04-q05", next(o["l"] for o in BANK["nx-dbms-18-04-q05"]["options"] if o["t"] == back))
 
 # ── backups ─────────────────────────────────────────────────────────────────
 week = [dict(at=0, kind="full")] + [dict(at=24 * d, kind="inc") for d in (1, 2, 4, 5)]
-answer("nx-dbms-14-05-q01", len(restore(week, 96)[0]))
+answer("nx-dbms-18-05-q01", len(restore(week, 96)[0]))
 burns = 14 * 60 + 50
-answer("nx-dbms-14-05-q02", burns - max(m for m in range(20, burns + 1, 20)))
+answer("nx-dbms-18-05-q02", burns - max(m for m in range(20, burns + 1, 20)))
 # Whether the newest state is wrong, and whether the main server's own disk is lost.
 cases = dict(A=(False, True), B=(True, False), C=(False, False), D=(True, False))
-answer("nx-dbms-14-05-q03", [k for k, (wrong, _) in cases.items() if wrong])
-answer("nx-dbms-14-05-q04", "B")
-answer("nx-dbms-14-05-q05", ["A", "C", "D"])
+answer("nx-dbms-18-05-q03", [k for k, (wrong, _) in cases.items() if wrong])
+answer("nx-dbms-18-05-q04", "B")
+answer("nx-dbms-18-05-q05", ["A", "C", "D"])
 
 all_answered("nx-dbms-14-")

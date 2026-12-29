@@ -1,0 +1,1048 @@
+[
+  {
+    "id": "nx-dbms-18-01-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Snapshot isolation. At the start $A = 12$ and $B = 3$. The schedule is $r_1(B)$, $w_2(A)$: 10, $c_2$, $r_1(A)$, $w_3(A)$: 7, $r_3(A)$, $c_3$, $r_1(A)$. What is the sum of the three values read from $A$?",
+    "answer": 31,
+    "solution": [
+      "$T_1$ began at its first read, before $c_2$: it sees 12.",
+      "$T_3$ reads its own write: 7.",
+      "$T_1$ keeps its snapshot: 12 again.",
+      "$12 + 7 + 12 = 31$."
+    ],
+    "concept": "The snapshot belongs to the start of the transaction, own writes come first.",
+    "common_wrong": [
+      {
+        "answer": 24,
+        "why": "This takes the newest committed value each time: 10, 7, 7. That is read committed."
+      },
+      {
+        "answer": 29,
+        "why": "The first read of $A$ does not take a new snapshot. $T_1$ began at $r_1(B)$."
+      }
+    ],
+    "blocks": [
+      "rule-snapshot",
+      "fig-versions"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-18-01-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Four transactions begin at the same moment under snapshot isolation. They write $T_1$: $\\{A\\}$, $T_2$: $\\{A, B\\}$, $T_3$: $\\{B\\}$, $T_4$: $\\{C\\}$, and want to commit in this order. How many of them commit?",
+    "answer": 3,
+    "solution": [
+      "$T_1$ commits. $A$ has a new version.",
+      "$T_2$ also wrote $A$: rolled back. Its $B$ is thrown away.",
+      "$T_3$: nobody has **committed** a new $B$. It commits.",
+      "$T_4$ commits. Together 3."
+    ],
+    "concept": "Only committed versions count against a writer.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "$T_3$ is not stopped by $T_2$: that one was rolled back."
+      },
+      {
+        "answer": 4,
+        "why": "$T_1$ and $T_2$ both wrote $A$, and only the first may commit."
+      }
+    ],
+    "blocks": [
+      "rule-snapshot",
+      "fig-wins"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-18-01-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "All run at the same time under snapshot isolation. $T_1$ reads $X, Y$ and writes $X$. $T_2$ reads $Y, Z$ and writes $Z$. $T_3$ reads $X$ and writes $Y$. $T_4$ reads $Z$ and writes $Z$. Which pair can show write skew?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$T_1, T_2$"
+      },
+      {
+        "l": "B",
+        "t": "$T_1, T_3$"
+      },
+      {
+        "l": "C",
+        "t": "$T_2, T_3$"
+      },
+      {
+        "l": "D",
+        "t": "$T_2, T_4$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "$T_1$ reads $Y$, which $T_3$ writes. $T_3$ reads $X$, which $T_1$ writes. They write different items: write skew.",
+      "$T_1, T_2$: neither reads what the other writes.",
+      "$T_2, T_3$: only $T_2$ reads what the other writes.",
+      "$T_2, T_4$: both write $Z$, so one is stopped."
+    ],
+    "concept": "Reads crossed both ways, writes apart.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "One arrow is not a circle. $T_3$ does not read $Z$."
+      },
+      {
+        "answer": "D",
+        "why": "The common write of $Z$ stops the second one."
+      }
+    ],
+    "blocks": [
+      "rule-skew",
+      "fig-skew"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-18-01-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about snapshot isolation are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A transaction that only reads never waits for a writer."
+      },
+      {
+        "l": "B",
+        "t": "Two overlapping transactions that write the same item can both commit."
+      },
+      {
+        "l": "C",
+        "t": "Every schedule that it allows is conflict serializable."
+      },
+      {
+        "l": "D",
+        "t": "A transaction never reads a value that is not committed, except its own."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "solution": [
+      "A: the old version is there to read.",
+      "B: the first to commit wins, the other is rolled back.",
+      "C: write skew has a circle in the precedence graph.",
+      "D: a snapshot holds committed versions only."
+    ],
+    "concept": "Snapshot isolation is strong, but not serializable.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "Write skew is the counterexample to C."
+      }
+    ],
+    "blocks": [
+      "rule-snapshot",
+      "rule-skew"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-18-01-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Validation at the end. $T_1$ works from 0, is checked at 5, has written at 6, reads $A$, writes $B$. $T_2$: 2, 8, 9, reads $B, C$, writes $C$. $T_3$: 3, 10, 11, reads $C$, writes $A$. $T_4$: 7, 12, 13, reads $B$, writes $D$. Which ones pass?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$T_1$"
+      },
+      {
+        "l": "B",
+        "t": "$T_2$"
+      },
+      {
+        "l": "C",
+        "t": "$T_3$"
+      },
+      {
+        "l": "D",
+        "t": "$T_4$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "$T_1$ is the first: passes.",
+      "$T_2$ overlaps $T_1$ and has read $B$, which $T_1$ wrote: fails.",
+      "$T_3$ is compared with $T_1$ only: $B$ against $C$. Passes.",
+      "$T_4$ began at 7, after $T_1$ had finished. $T_3$ wrote $A$, and $T_4$ read $B$. Passes."
+    ],
+    "concept": "Compare what the passed ones wrote with what I read.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "D"
+        ],
+        "why": "$T_3$ read $C$, but the $C$ of $T_2$ was never written, because $T_2$ failed."
+      },
+      {
+        "answer": [
+          "A",
+          "C"
+        ],
+        "why": "$T_1$ wrote $B$ before $T_4$ began, so $T_4$ saw it."
+      }
+    ],
+    "blocks": [
+      "rule-validate",
+      "fig-check"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-18-01-q06",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Ten transactions begin together. Each one reads and writes the **same** row and is checked at its end. Those that fail begin again together, until all are done. How many runs are there in all?",
+    "answer": 55,
+    "solution": [
+      "In each round all have read the old value. The first one checked passes, and it wrote what all others read.",
+      "So one gets through per round.",
+      "$10 + 9 + \\dots + 1 = 55$ runs for ten results."
+    ],
+    "concept": "Being optimistic is expensive when all want the same row. With locks it would be 10 runs, one after the other.",
+    "common_wrong": [
+      {
+        "answer": 10,
+        "why": "That would be locks: each one waits and then runs once."
+      },
+      {
+        "answer": 100,
+        "why": "Those that are done do not run again."
+      }
+    ],
+    "blocks": [
+      "rule-validate",
+      "fig-check"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-18-02-q01",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "What is the **lowest** level of the SQL standard at which this cannot go wrong for $T_1$? $r_1(A)$, $w_2(B)$, $c_2$, $r_1(B)$, $w_3(A)$, $c_3$, $r_1(A)$, $c_1$",
+    "options": [
+      {
+        "l": "A",
+        "t": "Read uncommitted"
+      },
+      {
+        "l": "B",
+        "t": "Read committed"
+      },
+      {
+        "l": "C",
+        "t": "Repeatable read"
+      },
+      {
+        "l": "D",
+        "t": "Serializable"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "$B$ is read once, after the commit of $T_2$. No trouble.",
+      "$A$ is read twice, and $T_3$ commits a change in between: a non-repeatable read.",
+      "Repeatable read is the first level without it."
+    ],
+    "concept": "Name the trouble, then climb to the level that stops it.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "Read committed only keeps out values that are not committed. The new $A$ was committed."
+      },
+      {
+        "answer": "D",
+        "why": "No row comes or goes, so no lock on a range is needed."
+      }
+    ],
+    "blocks": [
+      "rule-levels",
+      "fig-read-twice"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-18-02-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Nobody takes read locks. $T_1$ changes the fare. $T_2$ reads this fare. $T_1$ is rolled back. $T_2$ lists the bookings of coach S1. $T_3$ adds a booking to S1 and commits. $T_2$ lists them again and commits. How many of the three troubles (dirty read, non-repeatable read, phantom) does $T_2$ meet?",
+    "answer": 2,
+    "solution": [
+      "The fare was not committed, and it was taken back: a dirty read.",
+      "The list has one more row: a phantom.",
+      "No single row was read twice with two values. Together 2."
+    ],
+    "concept": "Count kinds of trouble by asking: committed? same row? new row?",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "The fare was read once only, so there is no non-repeatable read."
+      },
+      {
+        "answer": 1,
+        "why": "The second list has a new row."
+      }
+    ],
+    "blocks": [
+      "rule-levels",
+      "terms"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-18-02-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "The levels are kept with locks, as in the lesson. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "At read committed an update can get lost."
+      },
+      {
+        "l": "B",
+        "t": "At repeatable read, a row inserted by another transaction can appear in the second answer."
+      },
+      {
+        "l": "C",
+        "t": "At serializable, all transactions run one after the other."
+      },
+      {
+        "l": "D",
+        "t": "If $T_1$ runs at serializable, $T_2$ at read uncommitted has no dirty reads."
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "A: the short read lock is gone before the write.",
+      "B: rows are locked, but not the gaps. This is a phantom.",
+      "C: they still overlap. Only the **result** is the one of some serial order.",
+      "D: each transaction chooses for itself. $T_2$ takes no read locks and may read what $T_1$ has not committed."
+    ],
+    "concept": "A level protects the transaction that chose it.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "Serializable is about the result, not about the way it is done."
+      }
+    ],
+    "blocks": [
+      "rule-levels",
+      "ex-update-lost"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-18-02-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "An index holds the berths 5, 9, 20, 31, 40. $T_1$ reads all berths from 10 to 25 with next-key locks. How many whole numbers, not yet in the index, cannot be inserted until $T_1$ commits?",
+    "answer": 20,
+    "solution": [
+      "Found: 20. The gap in front of it is (9, 20).",
+      "The next key after the range is 31, with the gap (20, 31).",
+      "New keys that wait: 10 to 19 and 21 to 30, $10 + 10 = 20$."
+    ],
+    "concept": "Go from the ends of the range to the next keys that exist.",
+    "common_wrong": [
+      {
+        "answer": 15,
+        "why": "This counts only the free numbers of the range itself, 10 to 25. The gap up to 31 is locked as a whole."
+      },
+      {
+        "answer": 10,
+        "why": "The gap in front of 20 is locked, and also the one after it."
+      }
+    ],
+    "blocks": [
+      "rule-gaps",
+      "fig-gap"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-18-02-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$T_1$ counts all bookings with status `WAITING`: 5. $T_2$ changes **one** booking from `CONFIRMED` to `WAITING` and commits. $T_1$ counts again: 6. What is this?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A dirty read"
+      },
+      {
+        "l": "B",
+        "t": "A non-repeatable read of a row that $T_1$ had read"
+      },
+      {
+        "l": "C",
+        "t": "A phantom"
+      },
+      {
+        "l": "D",
+        "t": "A lost update"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The change was committed, so it is not dirty.",
+      "$T_1$ had not read this row before: it did not fit the condition.",
+      "Another set of rows fits now. This is a phantom, although nothing was inserted."
+    ],
+    "concept": "A phantom is a change of the set of rows, whichever way it comes.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The five rows that $T_1$ had read are unchanged. The sixth one is new in the answer."
+      }
+    ],
+    "blocks": [
+      "terms",
+      "rule-gaps"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-18-03-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A transaction wants to read all rows of one page. The tree is database, table, page, row. Which locks does it take?",
+    "options": [
+      {
+        "l": "A",
+        "t": "S on the page only"
+      },
+      {
+        "l": "B",
+        "t": "IS on database and table, S on the page"
+      },
+      {
+        "l": "C",
+        "t": "IX on database and table, S on the page"
+      },
+      {
+        "l": "D",
+        "t": "IS on database and table, S on the page and on each row"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "A read further down is announced with IS.",
+      "S on the page covers its rows."
+    ],
+    "concept": "Signs above, the real lock at the object, nothing below.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Without the signs a table lock would not notice it."
+      },
+      {
+        "answer": "D",
+        "why": "The rows are covered by the lock on the page."
+      }
+    ],
+    "blocks": [
+      "rule-modes",
+      "fig-signs"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-18-03-q02",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which pairs of locks may two transactions hold on the same table at the same time?",
+    "options": [
+      {
+        "l": "A",
+        "t": "IX and IX"
+      },
+      {
+        "l": "B",
+        "t": "S and IX"
+      },
+      {
+        "l": "C",
+        "t": "SIX and IS"
+      },
+      {
+        "l": "D",
+        "t": "IS and X"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A: both ask again further down.",
+      "B: S reads all rows without asking, IX changes some.",
+      "C: IS asks again at the rows.",
+      "D: X goes with nothing."
+    ],
+    "concept": "Two intentions go together. A whole lock and a write do not.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "S would read rows that the other one is changing."
+      },
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "SIX asks before it writes a row, so single readers may come in."
+      }
+    ],
+    "blocks": [
+      "rule-modes",
+      "trick-without-asking"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-18-03-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A table has 50 pages with 20 rows each. A transaction changes 30 rows that lie in 3 different pages, with X locks on the rows. The tree is database, table, page, row. How many locks does it hold at the end?",
+    "answer": 35,
+    "solution": [
+      "IX on the database and on the table: 2.",
+      "IX on each of the 3 pages: 3.",
+      "X on each row: 30.",
+      "$2 + 3 + 30 = 35$."
+    ],
+    "concept": "One sign for each object on the way, counted once.",
+    "common_wrong": [
+      {
+        "answer": 30,
+        "why": "The signs above the rows are locks too."
+      },
+      {
+        "answer": 120,
+        "why": "The three upper levels are not locked again for every row."
+      }
+    ],
+    "blocks": [
+      "ex-walk",
+      "ex-many"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-18-03-q04",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$T_1$ holds X on row 5 in page 2 of table $R$, with the usual intention locks. $T_2$ asks for S on page 2. At which object is it stopped?",
+    "options": [
+      {
+        "l": "A",
+        "t": "at the database"
+      },
+      {
+        "l": "B",
+        "t": "at the table $R$"
+      },
+      {
+        "l": "C",
+        "t": "at page 2"
+      },
+      {
+        "l": "D",
+        "t": "at row 5"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Database and table: IS against IX goes together.",
+      "Page 2: $T_2$ wants S, and $T_1$ has IX there. This does not go."
+    ],
+    "concept": "The clash shows where the larger lock is asked for.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "$T_2$ asks for no row lock. The sign on the page stops it before."
+      },
+      {
+        "answer": "B",
+        "why": "At the table $T_2$ only announces with IS."
+      }
+    ],
+    "blocks": [
+      "fig-signs",
+      "ex-page-row"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-18-03-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$T_1$ holds S on a table and now wants to change one of its rows. Nobody else holds a lock. Which lock does it need on the table?",
+    "options": [
+      {
+        "l": "A",
+        "t": "S is enough"
+      },
+      {
+        "l": "B",
+        "t": "IS"
+      },
+      {
+        "l": "C",
+        "t": "SIX"
+      },
+      {
+        "l": "D",
+        "t": "X is the only possibility"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "For X on a row the table must be locked in IX or stronger.",
+      "S and IX in one hand are SIX."
+    ],
+    "concept": "SIX: read all, change some.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Under S on the table others think that nothing is changed."
+      },
+      {
+        "answer": "D",
+        "why": "X works too, but it would keep out every single reader without need."
+      }
+    ],
+    "blocks": [
+      "rule-modes",
+      "ex-six"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-18-04-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "After the analysis the page table holds $P_1$ with 80, $P_2$ with 35, $P_3$ with 55, and the transaction table holds $T_4$ with 95. The checkpoint has LSN 60. At which LSN does the redo begin?",
+    "answer": 35,
+    "solution": [
+      "Redo starts at the smallest first LSN of the page table: $\\min(80, 35, 55) = 35$.",
+      "That $P_2$ was dirty before the checkpoint is allowed: the checkpoint writes no pages."
+    ],
+    "concept": "The page table decides, not the checkpoint.",
+    "common_wrong": [
+      {
+        "answer": 60,
+        "why": "This is where the analysis begins. $P_2$ may miss a change from LSN 35 on."
+      },
+      {
+        "answer": 95,
+        "why": "This is the last change of a loser: the undo begins there."
+      }
+    ],
+    "blocks": [
+      "rule-redo",
+      "trick-smallest-rec"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-18-04-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "The page table is $P_1$: 20, $P_2$: 50. On the disk $P_1$ has the stamp 40 and $P_2$ the stamp 10. The changes in the log are 20 on $P_1$, 30 on $P_3$, 40 on $P_1$, 50 on $P_2$, 60 on $P_1$, 70 on $P_2$. How many changes does the redo write?",
+    "answer": 3,
+    "solution": [
+      "20 and 40: the stamp of $P_1$ is 40, so both are there. 30: $P_3$ is not in the table.",
+      "50: the stamp 10 is smaller, write. 60: 40 is smaller, write. 70: the stamp is now 50, write.",
+      "3 changes are written."
+    ],
+    "concept": "Compare the stamp with the LSN, and remember that each write raises the stamp.",
+    "common_wrong": [
+      {
+        "answer": 5,
+        "why": "The changes 20 and 40 are on the page already, its stamp says so."
+      },
+      {
+        "answer": 2,
+        "why": "70 is written as well: after the change 50 the stamp of $P_2$ is 50, smaller than 70."
+      }
+    ],
+    "blocks": [
+      "rule-redo",
+      "ex-tests"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-18-04-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "The page table holds $P_1$ with first LSN 60 and $P_2$ with first LSN 30. Which of these changes are skipped **without reading the page** from the disk?",
+    "options": [
+      {
+        "l": "A",
+        "t": "LSN 40 on $P_1$"
+      },
+      {
+        "l": "B",
+        "t": "LSN 40 on $P_2$"
+      },
+      {
+        "l": "C",
+        "t": "LSN 50 on $P_3$"
+      },
+      {
+        "l": "D",
+        "t": "LSN 60 on $P_1$"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A: the table says 60 for $P_1$, larger than 40. Skip.",
+      "C: $P_3$ is not in the table. Skip.",
+      "B and D: the first LSN is not larger than the LSN of the change, so the stamp must be read."
+    ],
+    "concept": "Tests 1 and 2 need only the table.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "A page that is not in the table is clean, so C is skipped too."
+      },
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "60 is not larger than 60. The change 60 is exactly the one that may be missing."
+      }
+    ],
+    "blocks": [
+      "rule-redo",
+      "ex-tests"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-18-04-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "At a crash two transactions are unfinished. $T_1$ made 4 changes, $T_2$ made 3. The restart writes 5 CLRs, and then the power fails again. How many CLRs does the second restart write, if it is not interrupted?",
+    "answer": 2,
+    "solution": [
+      "Each change of a loser gets one CLR: $4 + 3 = 7$.",
+      "5 are in the log and are only repeated by redo. $7 - 5 = 2$ new ones."
+    ],
+    "concept": "One CLR for each change, over all restarts together.",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "With CLRs the undo does not begin again from the front. It goes on where the last CLR points."
+      },
+      {
+        "answer": 12,
+        "why": "CLRs are never undone."
+      }
+    ],
+    "blocks": [
+      "rule-clr",
+      "trick-count-clr"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-18-04-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$T_1$ changed pages with LSN 20, 50 and 70, $T_2$ with 30 and 60, $T_3$ with 40. $T_3$ has committed, the other two have not. In which order are changes undone?",
+    "options": [
+      {
+        "l": "A",
+        "t": "70, 50, 20, 60, 30"
+      },
+      {
+        "l": "B",
+        "t": "70, 60, 50, 30, 20"
+      },
+      {
+        "l": "C",
+        "t": "20, 30, 50, 60, 70"
+      },
+      {
+        "l": "D",
+        "t": "70, 60, 50, 40, 30, 20"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The losers are $T_1$ and $T_2$. Their changes are 20, 30, 50, 60 and 70.",
+      "Always the largest one next, whoever it belongs to: 70, 60, 50, 30, 20."
+    ],
+    "concept": "One common walk back through the log.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "This undoes one loser after the other. Then the log would be walked back twice."
+      },
+      {
+        "answer": "D",
+        "why": "40 belongs to $T_3$, which has committed."
+      }
+    ],
+    "blocks": [
+      "rule-clr",
+      "ex-two-losers"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-18-05-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "Full copy on Sunday at 0:00. Incremental copies on Monday, Tuesday, Thursday and Friday at 0:00, each with what is new since the copy before it. How many copies are loaded to get the state of Thursday 0:00?",
+    "answer": 4,
+    "solution": [
+      "The full one, then every incremental one up to the wanted moment: Monday, Tuesday, Thursday.",
+      "$1 + 3 = 4$. Friday’s copy is too young."
+    ],
+    "concept": "Incremental copies form a chain.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "This would do for differential copies. Incremental ones hold only one step each."
+      },
+      {
+        "answer": 5,
+        "why": "The copy of Friday holds changes that must not be there."
+      }
+    ],
+    "blocks": [
+      "rule-restore",
+      "trick-two-or-all"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-18-05-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A full copy is made each night at 0:00. Pieces of the log are copied away every 20 minutes, the first one at 0:20. At 14:50 the building with the server burns down. How many minutes of work are lost?",
+    "answer": 10,
+    "solution": [
+      "The last piece of the log was copied at 14:40.",
+      "From 14:40 to 14:50 nothing is known: 10 minutes."
+    ],
+    "concept": "Lost work: from the last moment that a copy or the log reaches.",
+    "common_wrong": [
+      {
+        "answer": 890,
+        "why": "This counts from the full copy at 0:00. The log pieces bring it up to 14:40."
+      },
+      {
+        "answer": 20,
+        "why": "20 minutes is the worst case, just before the next piece is copied."
+      }
+    ],
+    "blocks": [
+      "rule-restore",
+      "ex-wed"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-18-05-q03",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "A server has a replica that follows within one second. There is also a full copy of last night and the complete log archive. In which cases must the copy of last night be used?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The disk of the main server breaks."
+      },
+      {
+        "l": "B",
+        "t": "A committed command has set all salaries to 0, and it is noticed an hour later."
+      },
+      {
+        "l": "C",
+        "t": "The main server loses power for a minute."
+      },
+      {
+        "l": "D",
+        "t": "A table was dropped by mistake at 14:05, and its state of 14:04 is wanted."
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "solution": [
+      "B and D: the replica has repeated the mistake. An old copy and the log up to the minute before are needed.",
+      "A: the replica takes over. C: the log on the server’s own disk is enough."
+    ],
+    "concept": "A replica helps against a broken machine, a backup against wrong data.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "For a broken disk the replica is there, with the newest state."
+      },
+      {
+        "answer": [
+          "D"
+        ],
+        "why": "B is a wrong committed command too, and the replica has copied it."
+      }
+    ],
+    "blocks": [
+      "rule-restore",
+      "fig-replica"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-18-05-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "With shadow paging a transaction has written 4 new pages and the new page table to the disk. The power fails before the root is written. What does the database hold after the restart?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The new values of all 4 pages"
+      },
+      {
+        "l": "B",
+        "t": "The old state"
+      },
+      {
+        "l": "C",
+        "t": "The new values, after a redo from the log"
+      },
+      {
+        "l": "D",
+        "t": "A mixture of old and new pages"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The root still names the old page table, and that table names the old blocks.",
+      "The new blocks are free again. No undo is needed."
+    ],
+    "concept": "Follow the root.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The new page table is on the disk, but nothing names it."
+      },
+      {
+        "answer": "C",
+        "why": "Shadow paging has no log for a redo."
+      }
+    ],
+    "blocks": [
+      "rule-shadow",
+      "trick-follow-root"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-18-05-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about shadow paging are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "After a crash neither undo nor redo is needed."
+      },
+      {
+        "l": "B",
+        "t": "A page in use is overwritten at the commit."
+      },
+      {
+        "l": "C",
+        "t": "Pages that were neighbours on the disk can end up far apart."
+      },
+      {
+        "l": "D",
+        "t": "Blocks that nobody names any more have to be collected."
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A: the root names one whole state, the old or the new one.",
+      "B is false: new versions go to free blocks. Only the root is overwritten.",
+      "C and D are its price."
+    ],
+    "concept": "Never overwrite a page in use, switch one pointer.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "New versions go wherever a block is free, and old blocks stay behind: C and D are true."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "If pages were overwritten, a crash in the middle would leave a mixture."
+      }
+    ],
+    "blocks": [
+      "rule-shadow",
+      "ex-both-pages"
+    ],
+    "source": "nexora"
+  }
+]

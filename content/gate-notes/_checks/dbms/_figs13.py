@@ -6,18 +6,20 @@ FIGS = Figures("13")
 add = FIGS.add
 LEFT = {r["day"]: r["seats_left"] for r in rows("run") if r["train_no"] == 29417}
 
-# Two payments reach the railway's account C at the same moment: 500 from Asha (T1) and 300 from Ravi (T2).
-PAY = dict(run="r1(C) r2(C) w1(C) w2(C) c1 c2", money=dict(start=dict(C=200), add=dict(w1C=500, w2C=300)))
-# T1 moves money from A to B, T2 adds both up between the two writes.
+# Asha (4101) and Ravi (4104) take the two seats of run 29101 on 15 Jan. Before them seats_left (S) was 2, and the table has it as 0 after them.
+FREE = next(r["seats_left"] for r in rows("run") if (r["train_no"], r["day"]) == (29101, "2027-01-15")) + sum(b["pnr"] in (4101, 4104) for b in rows("booking"))
+SEATS = dict(run="r1(S) r2(S) w1(S) w2(S) c1 c2", money=dict(start=dict(S=FREE), add=dict(w1S=-1, w2S=-1)), names=dict(S="seats left"))
+# Train 29417: Asha gives back a seat of 20 Jan (A) and takes one of 21 Jan (B). A report adds up the free seats of both days between the two writes.
 SUM = "w1(A) r2(A) r2(B) w1(B) c2 c1"
+MOVE = dict(money=dict(start=dict(A=LEFT["2027-01-20"], B=LEFT["2027-01-21"]), add=dict(w1A=1, w1B=-1)), names=dict(A="20 Jan", B="21 Jan"))
 CROSS = "w1(A) w2(B) w1(B) w2(A) c1 c2"
 
 # ── locks ───────────────────────────────────────────────────────────────────
-add("lost", "locking/manager", "Two payments at once", "Choose “Rigorous 2PL”: now each one locks C and keeps it.", wide=True, protocol=["none", "rigorous"], show=["values", "locks"], **PAY)
+add("lost", "locking/manager", "Two bookings at once", "Choose “Rigorous 2PL”: now each one locks S and keeps it.", wide=True, protocol=["none", "rigorous"], show=["values", "locks"], **SEATS)
 add("matrix", "locking/matrix", "S and X", "Change what T1 holds.", modes=["S", "X"], first="S")
 add("requests", "locking/manager", "Three transactions and a lock table", "Follow the column “Waiting”.", wide=True, run="r1(A) r2(A) w3(A) r1(B) c1 c2 c3", protocol="rigorous")
 add("who", "locking/ask-waiting", "Your turn: who waits?", run="s1(A) s2(A) x3(B) x1(B) s4(A) x4(C)", ask="Six requests arrive in this order, and nobody gives a lock back. Who is waiting at the end?", options=["T1", "T3", "T1, T4", "nobody"])
-add("early", "locking/manager", "Locked, and still wrong", "Every access has its lock. Look at the order of the conflicts.", wide=True, run=SUM, protocol="each", show=["order"])
+add("early", "locking/manager", "Locked, and still wrong", "Every access has its lock. Look at the order of the conflicts.", wide=True, run=SUM, protocol="each", show=["values", "order"], **MOVE)
 add("ex-readers", "locking/manager", "Two readers and a writer", run="r1(A) r2(A) w3(A) c1 c2 c3", protocol="rigorous")
 add("ex-queue", "locking/manager", "A reader behind a writer", run="r1(A) w2(A) r3(A) c1 c2 c3", protocol="rigorous")
 add("ex-stronger", "locking/manager", "From S to X", run="r1(A) r2(A) c2 w1(A) c1", protocol="rigorous", upgrade=True)
@@ -32,7 +34,7 @@ add("phases", "locking/phases", "The locks of one transaction", "Compare the fou
     dict(name="Strict", run="s1(A) r1(A) x1(B) u1(A) w1(B) c1 u1(B)"),
     dict(name="Rigorous", run="s1(A) r1(A) x1(B) w1(B) c1 u1(A) u1(B)"),
 ])
-add("keep", "locking/manager", "Now with two phases", "Now T1 asks for B before it gives A back.", wide=True, run=SUM, protocol=["each", "basic"], fine=True, show=["order"])
+add("keep", "locking/manager", "Now with two phases", "Now T1 asks for B before it gives A back.", wide=True, run=SUM, protocol=["each", "basic"], fine=True, show=["values", "order"], **MOVE)
 add("rule", "locking/ask-family", "Your turn: which rules does it keep?", run="s1(A) r1(A) x1(B) w1(B) u1(A) c1 u1(B)", ask="Read the program of T1 from top to bottom. Which of the three rules does it keep?")
 add("ex-twice", "locking/phases", "Two short visits", runs=[dict(name="T1", run="s1(A) r1(A) u1(A) x1(A) w1(A) u1(A) c1")])
 add("ex-reader", "locking/phases", "A transaction that only reads", runs=[dict(name="T1", run="s1(A) r1(A) s1(B) u1(A) r1(B) u1(B) c1")])
@@ -53,7 +55,7 @@ add("lab", "locking/lab", "Your order, and the locks", "A: seats left on 20 Jan.
     ])
 
 # ── deadlocks ───────────────────────────────────────────────────────────────
-add("circle", "locking/manager", "Two payments, two directions", "Choose “Find it, roll one back”.", wide=True, run=CROSS, protocol="rigorous", cure=["none", "youngest"], show=["locks", "waits"])
+add("circle", "locking/manager", "Two bookings, two directions", "Choose “Find it, roll one back”.", wide=True, run=CROSS, protocol="rigorous", cure=["none", "youngest"], show=["locks", "waits"])
 add("graph", "locking/ask-stuck", "Your turn: who is in the deadlock?", waits=[["T1", "T2"], ["T2", "T3"], ["T3", "T4"], ["T4", "T2"], ["T5", "T1"]], ask="Five transactions wait. Which of them form the deadlock?", options=["T2, T3, T4", "T1, T2, T3, T4", "T1, T2, T3, T4, T5", "nobody"])
 add("ex-three", "locking/manager", "A circle of three", wide=True, run="w1(A) w2(B) w3(C) w1(B) w2(C) w3(A) c1 c2 c3", protocol="rigorous", show=["waits"])
 add("ex-chain", "locking/manager", "A long queue is no circle", wide=True, run="w1(A) w2(B) w2(A) w3(B) c1 c2 c3", protocol="rigorous", show=["waits"])
@@ -120,7 +122,7 @@ add("gap", "locking/gaps", "A lock on what is not there", "Lock the gaps too, th
 add("ex-outside", "locking/gaps", "Outside the range, and still blocked", wide=True, **{"from": 12, "to": 20}, insert=23, all=True, **KEYS)
 add("ex-empty", "locking/gaps", "Nothing found, a gap locked", wide=True, **{"from": 19, "to": 24}, insert=22, all=True, **KEYS)
 
-FIGS.scene("whole", "Many at once, from the lost payment to the phantom", ["lost", "early", "keep", "circle", "cures", "ladder", "signs", "thomas", "check", "versions", "skew", "gap"], "Each act is a figure of this chapter. Open the one you want to see again.")
+FIGS.scene("whole", "Many at once, from the lost seat to the phantom", ["lost", "early", "keep", "circle", "cures", "ladder", "signs", "thomas", "check", "versions", "skew", "gap"], "Each act is a figure of this chapter. Open the one you want to see again.")
 
 if __name__ == "__main__":
     FIGS.write()

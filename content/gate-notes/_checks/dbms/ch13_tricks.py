@@ -497,4 +497,4 @@ def neighbours():
 
 
 if __name__ == "__main__":
-    finish("13-concurrency-control")
+    finish("13-concurrency-control", "18-crashes-many-users")

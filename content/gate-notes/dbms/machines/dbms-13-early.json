@@ -8,7 +8,22 @@
     "run": "w1(A) r2(A) r2(B) w1(B) c2 c1",
     "protocol": "each",
     "show": [
+      "values",
       "order"
-    ]
+    ],
+    "money": {
+      "start": {
+        "A": 0,
+        "B": 2
+      },
+      "add": {
+        "w1A": 1,
+        "w1B": -1
+      }
+    },
+    "names": {
+      "A": "20 Jan",
+      "B": "21 Jan"
+    }
   }
 }
