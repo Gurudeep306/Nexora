@@ -16,7 +16,7 @@
     layout    dagre (MIT), left to right: prerequisites on the left.
 
     node scripts/courses/build-tree.mjs           # write the file
-    node scripts/courses/build-tree.mjs --check   # exit 1 when the file is out of date
+    node scripts/courses/build-tree.mjs --check   # exit 1 when a file is out of date
 */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -406,17 +406,29 @@ function build() {
   return out
 }
 
-const json = JSON.stringify(build(), null, 1) + '\n'
+const tree = build()
+const json = JSON.stringify(tree, null, 1) + '\n'
+/** The site sidebar's list under Courses: every subject with written lessons (How Software Works has its own row, nav.ts). */
+const MENU = path.join(root, 'client/src/components/shell/courses.gen.ts')
+const menu = `/* Made by scripts/courses/build-tree.mjs (npm run courses:tree): do not edit. */
+export const WRITTEN_COURSES: readonly { id: string; label: string }[] = [
+${tree.subjects
+  .filter((s) => s.written > 0 && s.id !== 'engineering')
+  .map((s) => `  { id: '${s.id}', label: ${JSON.stringify(s.id === 'dsa' ? 'DSA' : s.name)} },`)
+  .join('\n')}
+]
+`
 if (process.argv.includes('--check')) {
   const now = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : ''
-  if (now !== json) {
-    console.error('content/courses/_tree.json is out of date: run node scripts/courses/build-tree.mjs')
+  if (now !== json || !fs.existsSync(MENU) || fs.readFileSync(MENU, 'utf8') !== menu) {
+    console.error('content/courses/_tree.json or client/src/components/shell/courses.gen.ts is out of date: run node scripts/courses/build-tree.mjs')
     process.exit(1)
   }
   console.log('courses tree is current')
 } else {
   fs.mkdirSync(path.dirname(OUT), { recursive: true })
   fs.writeFileSync(OUT, json)
+  fs.writeFileSync(MENU, menu)
   const t = JSON.parse(json)
   console.log(`wrote ${path.relative(root, OUT)}: ${t.subjects.length} subjects, ${t.links.length} subject links, ${t.subjects.reduce((n, s) => n + s.chapters.length, 0)} chapters, ${t.subjects.reduce((n, s) => n + s.lessons, 0)} lessons, ${(json.length / 1024).toFixed(0)} KB`)
 }

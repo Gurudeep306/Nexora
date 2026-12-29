@@ -66,9 +66,10 @@ test('lab styles live under the switch and use tokens only', () => {
   const file = path.join(__dirname, '..', 'client', 'src', 'learn', 'ui', 'lab-ink.css')
   const css = fs.readFileSync(file, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')
   for (const rule of css.split('}')) {
-    const sel = rule.split('{')[0].trim()
-    if (!sel || sel.startsWith('@media')) continue
-    for (const s of sel.replace(/^@media[^{]*\{/, '').split(',')) assert.match(s.trim(), /^:root\[data-ui='ink'\]/, s)
+    // The first rule inside @media or @container stands behind the at-rule: it is checked like any other.
+    const sel = rule.trim().replace(/^@(?:media|container)[^{]*\{/, '').split('{')[0].trim()
+    if (!sel) continue
+    for (const s of sel.split(',')) assert.match(s.trim(), /^:root\[data-ui='ink'\]/, s)
   }
   assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b|gradient|blur\(|letter-spacing|uppercase|background:/i)
 })
