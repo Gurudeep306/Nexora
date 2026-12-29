@@ -195,15 +195,15 @@ A program wants only **2** rows with `marks > 90` from `enrolled` (12 rows, in t
 :::
 ::::
 
-:::practice{id="nx-dbms-11-01-q01" view="row" title="The order of the steps" depth="quick"}
+:::practice{id="nx-dbms-16-01-q01" view="row" title="The order of the steps" depth="quick"}
 :::
-:::practice{id="nx-dbms-11-01-q02" view="row" title="Which operators block?" depth="quick"}
+:::practice{id="nx-dbms-16-01-q02" view="row" title="Which operators block?" depth="quick"}
 :::
-:::practice{id="nx-dbms-11-01-q03" view="row" title="Rows made on the way" depth="quick"}
+:::practice{id="nx-dbms-16-01-q03" view="row" title="Rows made on the way" depth="quick"}
 :::
-:::practice{id="nx-dbms-11-01-q04" view="row" title="What does a plan add to a tree?" depth="quick"}
+:::practice{id="nx-dbms-16-01-q04" view="row" title="What does a plan add to a tree?" depth="quick"}
 :::
-:::practice{id="nx-dbms-11-01-q05" view="row" title="Rows read before the first answer" depth="quick"}
+:::practice{id="nx-dbms-16-01-q05" view="row" title="Rows read before the first answer" depth="quick"}
 :::
 
 :::summary{#summary title="On one screen" depth="quick"}

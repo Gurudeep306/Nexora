@@ -1,6 +1,6 @@
 [
  {
-  "id": "nx-dbms-11-02-q01",
+  "id": "nx-dbms-11-01-q01",
   "type": "NAT",
   "marks": 2,
   "text": "500 bookings are made 1 to 10 days ahead, for 1 to 4 people. `days` and `people` are whole numbers, evenly spread and independent. How many rows has $\\sigma_{\\text{days} \\ge 9 \\,\\lor\\, \\text{people} = 4}$, as an estimate?",
@@ -29,7 +29,7 @@
   "source": "nexora"
  },
  {
-  "id": "nx-dbms-11-02-q02",
+  "id": "nx-dbms-11-01-q02",
   "type": "NAT",
   "marks": 2,
   "text": "$r(A)$ has 750 rows. $A$ takes the whole numbers from 11 to 35, evenly. How many rows does $\\sigma_{A = 12 \\,\\lor\\, A \\ge 30}(r)$ keep, as an estimate?",
@@ -57,7 +57,7 @@
   "source": "nexora"
  },
  {
-  "id": "nx-dbms-11-02-q03",
+  "id": "nx-dbms-11-01-q03",
   "type": "MSQ",
   "marks": 2,
   "text": "Two independent conditions keep the shares $p$ and $q$ of a table. The usual rules for estimates are used. Which statements are true?",
@@ -116,7 +116,7 @@
   "source": "nexora"
  },
  {
-  "id": "nx-dbms-11-02-q04",
+  "id": "nx-dbms-11-01-q04",
   "type": "NAT",
   "marks": 1,
   "text": "$r(A, B)$ has 2000 rows with 40 values of $B$. $s(B, C)$ has 500 rows with 50 values of $B$. The values are spread evenly, and those of $r$ all occur in $s$. How many rows has $r \\bowtie s$?",
@@ -145,7 +145,7 @@
   "source": "nexora"
  },
  {
-  "id": "nx-dbms-11-02-q05",
+  "id": "nx-dbms-11-01-q05",
   "type": "NAT",
   "marks": 2,
   "text": "`passenger` has 400 rows with 25 cities, spread evenly. `booking` has 8000 rows, and each refers to one passenger. How many rows has $\\sigma_{\\text{city} = \\text{Pune}}(\\text{passenger}) \\bowtie \\text{booking}$, as an estimate?",
@@ -173,7 +173,7 @@
   "source": "nexora"
  },
  {
-  "id": "nx-dbms-11-04-q01",
+  "id": "nx-dbms-11-02-q01",
   "type": "NAT",
   "marks": 2,
   "text": "`booking` has 300 blocks and `passenger` has 40. There are 12 frames, one of them for the result. The block nested loop join fills all the others as well as it can. How many blocks does it read with the better table outside?",
@@ -201,7 +201,7 @@
   "source": "nexora"
  },
  {
-  "id": "nx-dbms-11-04-q02",
+  "id": "nx-dbms-11-02-q02",
   "type": "MCQ",
   "marks": 2,
   "text": "$T$ has 900 rows in 30 blocks and $U$ has 600 rows in 15 blocks. Memory holds one block of each. The nested loop join reads the inner table once for **each row** of the outer one. How many blocks are read with the better choice?",
@@ -247,7 +247,7 @@
   "source": "nexora"
  },
  {
-  "id": "nx-dbms-11-04-q03",
+  "id": "nx-dbms-11-02-q03",
   "type": "NAT",
   "marks": 1,
   "text": "$r$ has 60 blocks and is the outer table of a block nested loop join. $s$ shall be read at most 5 times. How many frames are needed at least, with one for the result?",
@@ -274,7 +274,7 @@
   "source": "nexora"
  },
  {
-  "id": "nx-dbms-11-04-q04",
+  "id": "nx-dbms-11-02-q04",
   "type": "MCQ",
   "marks": 2,
   "text": "$R$ has 100 rows in 10 blocks. $S$ has 5000 rows in 250 blocks, and an index on the join column of $S$ finds the matches of one value with 4 block accesses. $R$ has no index, and there are 3 frames. Which way reads the fewest blocks?",
@@ -321,7 +321,7 @@
   "source": "nexora"
  },
  {
-  "id": "nx-dbms-11-04-q05",
+  "id": "nx-dbms-11-02-q05",
   "type": "NAT",
   "marks": 2,
   "text": "After a filter, $n$ rows of $r$ are left. Finding them reads 50 blocks. A dive into the index of $s$ costs 6 blocks for each row. A hash join would cost 2000 blocks in all. What is the largest $n$ for which the index is **cheaper**?",
@@ -349,7 +349,7 @@
   "source": "nexora"
  },
  {
-  "id": "nx-dbms-11-06-q01",
+  "id": "nx-dbms-11-03-q01",
   "type": "MCQ",
   "marks": 1,
   "text": "$r(A, B)$ and $s(B, C)$ are given. Which expression always gives the same rows as $\\sigma_{A = 1 \\,\\wedge\\, C = 2}(r \\bowtie s)$?",
@@ -399,7 +399,7 @@
   "source": "nexora"
  },
  {
-  "id": "nx-dbms-11-06-q02",
+  "id": "nx-dbms-11-03-q02",
   "type": "NAT",
   "marks": 2,
   "text": "$r(A, B)$ has 6000 rows with 30 values of $A$. $B$ refers to the key $B$ of $s(B, C)$, which has 2000 rows with 10 values of $C$. Everything is spread evenly and independently. For $\\sigma_{A = 7 \\,\\wedge\\, C = 3}(r \\bowtie s)$ both conditions are pushed down. How many rows does the join then make, as an estimate?",
@@ -427,7 +427,7 @@
   "source": "nexora"
  },
  {
-  "id": "nx-dbms-11-06-q03",
+  "id": "nx-dbms-11-03-q03",
   "type": "MSQ",
   "marks": 2,
   "text": "Which of these hold for **all** tables? $p$ is a condition, and in (C) and (D) it reads only the columns that are named there.",
@@ -485,7 +485,7 @@
   "source": "nexora"
  },
  {
-  "id": "nx-dbms-11-06-q04",
+  "id": "nx-dbms-11-03-q04",
   "type": "MCQ",
   "marks": 2,
   "text": "$X$, $Y$ and $Z$ have 1000, 500 and 20 rows. Each row of $X$ refers to one row of $Y$, and each row of $Y$ refers to one row of $Z$. $X$ and $Z$ have no common column. Which pair is joined first, if the middle result shall be small?",
@@ -531,7 +531,7 @@
   "source": "nexora"
  },
  {
-  "id": "nx-dbms-11-06-q05",
+  "id": "nx-dbms-11-03-q05",
   "type": "NAT",
   "marks": 2,
   "text": "Four tables are joined. Left and right are told apart. How many of all possible join trees are **not** left-deep?",

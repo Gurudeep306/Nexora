@@ -243,15 +243,15 @@ $M = 15$: $\lceil 200/14 \rceil = 15 > 13$. $M = 16$: $\lceil 200/15 \rceil = 14
 :::
 ::::
 
-:::practice{id="nx-dbms-11-05-q01" view="row" title="The price of a hash join" depth="quick"}
+:::practice{id="nx-dbms-17-03-q01" view="row" title="The price of a hash join" depth="quick"}
 :::
-:::practice{id="nx-dbms-11-05-q02" view="row" title="Merge join, one side sorted" depth="quick"}
+:::practice{id="nx-dbms-17-03-q02" view="row" title="Merge join, one side sorted" depth="quick"}
 :::
-:::practice{id="nx-dbms-11-05-q03" view="row" title="True about the two joins" depth="quick"}
+:::practice{id="nx-dbms-17-03-q03" view="row" title="True about the two joins" depth="quick"}
 :::
-:::practice{id="nx-dbms-11-05-q04" view="row" title="A condition with less than" depth="quick"}
+:::practice{id="nx-dbms-17-03-q04" view="row" title="A condition with less than" depth="quick"}
 :::
-:::practice{id="nx-dbms-11-05-q05" view="row" title="Smallest memory for one split" depth="quick"}
+:::practice{id="nx-dbms-17-03-q05" view="row" title="Smallest memory for one split" depth="quick"}
 :::
 
 ## When hashing is the wrong choice

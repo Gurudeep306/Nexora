@@ -186,11 +186,11 @@ The list of answers we started from named C. We could not find an official key. 
 :::pyq{id="it-2007-cs-68" view="row" title="Accounts in Agra with nothing in them" tests="trick-strike-first" depth="quick"}
 :::
 
-:::practice{id="nx-dbms-11-06-q01" view="row" title="Which rewrite keeps the answer?" depth="quick"}
+:::practice{id="nx-dbms-11-03-q01" view="row" title="Which rewrite keeps the answer?" depth="quick"}
 :::
-:::practice{id="nx-dbms-11-06-q02" view="row" title="Rows after pushing down" depth="quick"}
+:::practice{id="nx-dbms-11-03-q02" view="row" title="Rows after pushing down" depth="quick"}
 :::
-:::practice{id="nx-dbms-11-06-q03" view="row" title="True about rewriting" depth="quick"}
+:::practice{id="nx-dbms-11-03-q03" view="row" title="True about rewriting" depth="quick"}
 :::
 
 ## In which order to join?
@@ -319,9 +319,9 @@ $BC$, then $BCD$: $10 + 10 = 20$. $AB$ and $CD$: $100 + 50 = 150$
 :::
 ::::
 
-:::practice{id="nx-dbms-11-06-q04" view="row" title="Which pair first?" depth="quick"}
+:::practice{id="nx-dbms-11-03-q04" view="row" title="Which pair first?" depth="quick"}
 :::
-:::practice{id="nx-dbms-11-06-q05" view="row" title="Counting join trees" depth="quick"}
+:::practice{id="nx-dbms-11-03-q05" view="row" title="Counting join trees" depth="quick"}
 :::
 
 ## Your turn: make the cheapest plan

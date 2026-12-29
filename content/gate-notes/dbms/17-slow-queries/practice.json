@@ -1,6 +1,6 @@
 [
  {
-  "id": "nx-dbms-11-03-q01",
+  "id": "nx-dbms-17-02-q01",
   "type": "NAT",
   "marks": 1,
   "text": "A file of 130 blocks is sorted with 12 frames. How many runs are there after pass 0?",
@@ -27,7 +27,7 @@
   "source": "nexora"
  },
  {
-  "id": "nx-dbms-11-03-q02",
+  "id": "nx-dbms-17-02-q02",
   "type": "NAT",
   "marks": 2,
   "text": "A file of 300 blocks is sorted with 7 frames. The result is written to the disk. How many block transfers are there in all?",
@@ -55,7 +55,7 @@
   "source": "nexora"
  },
  {
-  "id": "nx-dbms-11-03-q03",
+  "id": "nx-dbms-17-02-q03",
   "type": "NAT",
   "marks": 1,
   "text": "With 11 frames, how many blocks can a file have at most, if it shall be sorted in **two** passes?",
@@ -83,7 +83,7 @@
   "source": "nexora"
  },
  {
-  "id": "nx-dbms-11-03-q04",
+  "id": "nx-dbms-17-02-q04",
   "type": "MSQ",
   "marks": 2,
   "text": "Which statements about external merge sort with $M$ frames are true? Pass 0 fills memory, sorts it and writes it.",
@@ -142,7 +142,7 @@
   "source": "nexora"
  },
  {
-  "id": "nx-dbms-11-03-q05",
+  "id": "nx-dbms-17-02-q05",
   "type": "NAT",
   "marks": 2,
   "text": "A file of 500 blocks is sorted with 20 frames, in 3 passes. How many frames must be **added** at least, so that 2 passes are enough?",
@@ -170,7 +170,7 @@
   "source": "nexora"
  },
  {
-  "id": "nx-dbms-11-05-q01",
+  "id": "nx-dbms-17-03-q01",
   "type": "NAT",
   "marks": 1,
   "text": "$r$ has 150 blocks, $s$ has 500, and there are 32 frames. What does a hash join cost in block transfers, without writing the result?",
@@ -197,7 +197,7 @@
   "source": "nexora"
  },
  {
-  "id": "nx-dbms-11-05-q02",
+  "id": "nx-dbms-17-03-q02",
   "type": "NAT",
   "marks": 2,
   "text": "$r$ has 90 blocks and is not sorted. $s$ has 500 blocks and is stored in the order of the join column. There are 11 frames. What does the sort-merge join cost? The sorted $r$ is written to the disk, the result is not counted.",
@@ -226,7 +226,7 @@
   "source": "nexora"
  },
  {
-  "id": "nx-dbms-11-05-q03",
+  "id": "nx-dbms-17-03-q03",
   "type": "MSQ",
   "marks": 2,
   "text": "Which statements are true? Groups of equal values fit into memory.",
@@ -282,7 +282,7 @@
   "source": "nexora"
  },
  {
-  "id": "nx-dbms-11-05-q04",
+  "id": "nx-dbms-17-03-q04",
   "type": "MCQ",
   "marks": 1,
   "text": "Two tables are joined on $r.x < s.y$. Which method gives the right result for this condition?",
@@ -328,7 +328,7 @@
   "source": "nexora"
  },
  {
-  "id": "nx-dbms-11-05-q05",
+  "id": "nx-dbms-17-03-q05",
   "type": "NAT",
   "marks": 2,
   "text": "The smaller table of a hash join has 90 blocks, the larger one 700. What is the smallest number of frames for which one split is enough? One frame is for the blocks of the larger table and one for the result.",

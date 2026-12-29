@@ -198,11 +198,11 @@ $s$ outside: $8 + 2 \cdot 7 = 22$
 :::pyq{id="it-2005-cs-82-2" view="row" title="How much does the block form save?" tests="trick-product" depth="quick"}
 :::
 
-:::practice{id="nx-dbms-11-04-q01" view="row" title="Bookings and passengers, by blocks" depth="quick"}
+:::practice{id="nx-dbms-11-02-q01" view="row" title="Bookings and passengers, by blocks" depth="quick"}
 :::
-:::practice{id="nx-dbms-11-04-q02" view="row" title="Which table outside, row by row?" depth="quick"}
+:::practice{id="nx-dbms-11-02-q02" view="row" title="Which table outside, row by row?" depth="quick"}
 :::
-:::practice{id="nx-dbms-11-04-q03" view="row" title="How many frames to read s 5 times?" depth="quick"}
+:::practice{id="nx-dbms-11-02-q03" view="row" title="How many frames to read s 5 times?" depth="quick"}
 :::
 
 ## With an index on the inner table
@@ -315,9 +315,9 @@ $20 + 500 \cdot 23 = $ **11,520 blocks**. Stored in order, with the 20 matches i
 :::pyq{id="cse-2006-cs-69" view="row" title="Filter before or after the index join" tests="rule-index" depth="quick"}
 :::
 
-:::practice{id="nx-dbms-11-04-q04" view="row" title="Which outer table with an index?" depth="quick"}
+:::practice{id="nx-dbms-11-02-q04" view="row" title="Which outer table with an index?" depth="quick"}
 :::
-:::practice{id="nx-dbms-11-04-q05" view="row" title="Up to how many rows?" depth="quick"}
+:::practice{id="nx-dbms-11-02-q05" view="row" title="Up to how many rows?" depth="quick"}
 :::
 
 :::summary{#summary title="On one screen" depth="quick"}

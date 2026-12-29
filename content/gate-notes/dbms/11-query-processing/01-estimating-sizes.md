@@ -208,11 +208,11 @@ $800 \cdot \tfrac{7}{10} = $ **560 rows**.
 :::pyq{id="it-2007-cs-65" view="row" title="Up to 100 out of 500" tests="trick-fence" depth="quick"}
 :::
 
-:::practice{id="nx-dbms-11-02-q01" view="row" title="Early, or four people" depth="quick"}
+:::practice{id="nx-dbms-11-01-q01" view="row" title="Early, or four people" depth="quick"}
 :::
-:::practice{id="nx-dbms-11-02-q02" view="row" title="Two conditions on one column" depth="quick"}
+:::practice{id="nx-dbms-11-01-q02" view="row" title="Two conditions on one column" depth="quick"}
 :::
-:::practice{id="nx-dbms-11-02-q03" view="row" title="True about estimates" depth="quick"}
+:::practice{id="nx-dbms-11-01-q03" view="row" title="True about estimates" depth="quick"}
 :::
 
 ## How many rows does a join give?
@@ -314,9 +314,9 @@ $50 \cdot 120 = $ **6000 rows**: a quarter of the full join.
 :::
 ::::
 
-:::practice{id="nx-dbms-11-02-q04" view="row" title="A join with 40 and 50 values" depth="quick"}
+:::practice{id="nx-dbms-11-01-q04" view="row" title="A join with 40 and 50 values" depth="quick"}
 :::
-:::practice{id="nx-dbms-11-02-q05" view="row" title="Bookings from one city" depth="quick"}
+:::practice{id="nx-dbms-11-01-q05" view="row" title="Bookings from one city" depth="quick"}
 :::
 
 :::summary{#summary title="On one screen" depth="quick"}

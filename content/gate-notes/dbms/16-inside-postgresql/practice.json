@@ -1,6 +1,6 @@
 [
  {
-  "id": "nx-dbms-11-01-q01",
+  "id": "nx-dbms-16-01-q01",
   "type": "MCQ",
   "marks": 1,
   "text": "A query arrives as text. In which order do these steps happen?\n\n1. The rows are fetched.\n2. The names of tables and columns are looked up in the catalog.\n3. The grammar is checked.\n4. A plan is chosen by its cost.",
@@ -47,7 +47,7 @@
   "source": "nexora"
  },
  {
-  "id": "nx-dbms-11-01-q02",
+  "id": "nx-dbms-16-01-q02",
   "type": "MSQ",
   "marks": 1,
   "text": "The rows of the input come in no special order. Which operators must read **all** of it before they can give out their first row?",
@@ -103,7 +103,7 @@
   "source": "nexora"
  },
  {
-  "id": "nx-dbms-11-01-q03",
+  "id": "nx-dbms-16-01-q03",
   "type": "NAT",
   "marks": 2,
   "text": "$r$ has 500 rows, and each finds exactly one partner in $s$. A condition on $r$ lets 40 rows pass. Plan 1 joins first and then selects. Plan 2 selects first and then joins. In each plan, add up the rows that the join and the selection give out. By how much is the sum of plan 1 larger?",
@@ -131,7 +131,7 @@
   "source": "nexora"
  },
  {
-  "id": "nx-dbms-11-01-q04",
+  "id": "nx-dbms-16-01-q04",
   "type": "MCQ",
   "marks": 1,
   "text": "The optimiser turns a tree of operators into a **plan**. What does the plan have that the tree does not have?",
@@ -178,7 +178,7 @@
   "source": "nexora"
  },
  {
-  "id": "nx-dbms-11-01-q05",
+  "id": "nx-dbms-16-01-q05",
   "type": "NAT",
   "marks": 1,
   "text": "A table has 1000 rows. Its rows number 10, 20, 30 and so on pass the condition. A plan reads the table from the start, selects, projects, and stops after **3** rows of the result. How many rows of the table are read?",
