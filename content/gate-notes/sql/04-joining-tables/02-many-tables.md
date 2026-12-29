@@ -63,7 +63,8 @@ SQL needs the same three tables, and one condition for each step between them:
 SELECT p.name, p.phone, b.seat_no
 FROM passenger p
 JOIN booking b ON b.pid = p.pid
-JOIN train t ON t.train_no = b.train_no
+JOIN train t
+  ON t.train_no = b.train_no
 WHERE t.name = 'Western Night'
 ORDER BY p.pid;
 ```

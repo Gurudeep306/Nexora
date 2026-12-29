@@ -104,6 +104,17 @@ When none of the four fits (an index as a tree, two sessions side by side, a cal
 - Ask PostgreSQL through `asks`, `sql` or `script` and read `got`, `trace`, `states`. **Never write a result into the file.**
 - Whatever has the same id on two steps moves; a cell with `from` comes out of another one.
 
+**Views for joins** (`views/joins.ts`; copy the example file and change the queries):
+
+| View | Shows | Example |
+|---|---|---|
+| `joins/path` | the tables as a map, the foreign keys as arrows, and the joins along the path of a question the reader picks | `sql-04-m-path` |
+| `joins/kinds` | one pair of tables under JOIN, LEFT, RIGHT and FULL | `sql-04-o-kinds` |
+| `joins/climb` | a tree (managers); each self join is one step up | `sql-04-e-climb` |
+| `joins/ways` | rows as arrows; the join as two-step ways, counted at each place in the middle | `sql-04-c-ways` |
+| `joins/bands` | a number that falls into one band, with `BETWEEN` or half-open | `sql-04-b-bands` |
+| `joins/overlap` | a new booking against the ones that are there | `sql-04-d-overlap` |
+
 **Limits, checked by the build:** 14 steps, 3 panels a step, title 60 letters, reason 260, hint 160. It must fit a stage of **238 px** (a folded example
 on a phone), or 328 px with `"wide": true` for a figure that is never folded. No text under 11 px.
 
