@@ -822,6 +822,7 @@ from a range, since test files run in parallel and a clash fails the run.
   **Never type a result**: PostgreSQL (PGlite, in `client/src/sql/`) answers every figure (`kind: "sql"`), every `:::sql` query and every problem
   (`problems.json`, shown with `:::solve`) while the notes are built (`scripts/gate-notes/sql.mjs`), and proves that each solution passes and each
   listed wrong answer fails. The same database runs in the reader's browser (`/learn/sql-editor`); “How it runs” (`motion/sql/lens.ts`) draws any SELECT.
+  A notes chapter can show lessons of another subject (`"shared"` in its `_meta.json`, `notes-pipeline/README.md` §2): DBMS chapter 6 is SQL lessons.
 - **GATE Computer Organisation** (`content/gate-notes/coa/`; GATE part is chapters 1–12, 2026-12; the extra part, how computers evolved, is chapters 13 up, `scope: beyond`, outline `docs/gate/coa/BEYOND.md`). Job book and parts
   `docs/gate/notes-pipeline/coa.md`, outline `docs/gate/coa/OUTLINE.md`, figures `docs/ui/computer-figures.md`. Circuits and block diagrams are **live**: the reader
   taps switches and runs own programs on N16, the course's one machine (`client/src/motion/computer/rules/n16.ts`, second engine `_checks/coa/_n16.py`). The model
