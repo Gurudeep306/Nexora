@@ -139,6 +139,7 @@ export class Bench {
       return m
     }
     m.emissiveIntensity = Math.min(m.emissiveIntensity, name.startsWith('door') ? 2.4 : 3)
+    if (name === 'rule') m.color.multiplyScalar(0.45)
     if (name === 'dial') { m.polygonOffset = true; m.polygonOffsetFactor = m.polygonOffsetUnits = -8 }
     if (FACE.test(name) && m.map && m instanceof MeshPhysicalMaterial) {
       m.iridescence = 0.55

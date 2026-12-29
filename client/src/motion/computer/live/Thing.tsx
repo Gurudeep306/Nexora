@@ -24,9 +24,9 @@ const GROUND: [number, number, number][] = [[10, 11, 14], [20, 22, 28], [38, 42,
 function Eye({ thing, bench, near, apart, reset, still, onTurned }: { thing: Thing; bench: Bench; near: Step['near'] | null; apart: boolean; reset: number; still: boolean; onTurned: (yes: boolean) => void }) {
   const { gl, size } = useThree()
   const [controls, setControls] = useState<CameraControls | null>(null)
-  const { at, far, turn, tip, swing } = thing.view
+  const { at, far, turn, tip, swing, wide = 1.36 } = thing.view
   // A narrow window sees less to the sides, so the eye steps back.
-  const back = Math.max(1, 1.3 / (size.width / size.height)) ** 0.8
+  const back = Math.max(1, wide / (size.width / size.height))
   const held = useRef(false)
   const first = useRef(true)
   useEffect(() => { held.current = false; onTurned(false) }, [reset, thing, onTurned])

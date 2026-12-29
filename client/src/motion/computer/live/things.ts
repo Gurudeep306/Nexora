@@ -24,7 +24,7 @@ export interface Thing {
   words?: Record<string, string>
   /** Parts that the picture does not name. */
   more?: { id: string; name: string; says: string }[]
-  view: { at: Vec; far: number; turn: number; tip: number; /** How far it may be turned to each side, in radians. */ swing?: number }
+  view: { at: Vec; far: number; turn: number; tip: number; /** How far it may be turned to each side, in radians. */ swing?: number; /** How wide it lies for its height; a narrow window steps back for it. */ wide?: number }
   table?: boolean
   /** Where the name of a part stands, if not over its middle: another piece, or a place. */
   pins?: Record<string, string | Vec>
@@ -81,7 +81,7 @@ export const THINGS: Record<ThingId, Thing> = {
   card: {
     file: 'card', photo: PHOTOS.card, ids: ['gpu', 'memory', 'power', 'screens', 'bus', 'plug'],
     pins: { memory: 'memory~3', power: [5, 0.6, 0.6] },
-    view: { at: [0, 0.1, 0.2], far: 19, turn: -20, tip: 44 },
+    view: { at: [0, 0.1, 0.2], far: 19, turn: -20, tip: 44, wide: 1.5 },
     apart: { gpu: [0, 1.7, 0], memory: [0, 0.9, 0], power: [0, 0.8, 0], screens: [-1.4, 0.3, 0], plug: [0, 0.9, -0.8], bus: [0, 0, 1.0] },
     work: 'One picture on its way',
     steps: [
@@ -124,7 +124,7 @@ export const THINGS: Record<ThingId, Thing> = {
   module: {
     file: 'module', photo: PHOTOS.module, ids: ['eight', 'ninth', 'contacts'],
     pins: { eight: 'eight~3' },
-    view: { at: [0, 0.3, 0], far: 16.5, turn: -13, tip: 47 },
+    view: { at: [0, 0.3, 0], far: 16.5, turn: -13, tip: 47, wide: 1.62 },
     apart: { eight: (k) => [0, 0.7 + (k % 2) * 0.35, 0], ninth: [0, 1.9, 0], contacts: [0, 0, 0.8] },
     work: 'One word, and one wrong bit',
     steps: [
