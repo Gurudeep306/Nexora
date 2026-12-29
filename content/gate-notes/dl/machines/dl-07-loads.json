@@ -1,0 +1,11 @@
+{
+  "kind": "bench",
+  "title": "How many inputs one output can serve",
+  "hint": "Add inputs until a current runs out.",
+  "show": "loads",
+  "start": {
+    "from": "std",
+    "to": "std",
+    "inputs": 6
+  }
+}

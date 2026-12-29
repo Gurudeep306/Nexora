@@ -1,0 +1,10 @@
+{
+  "kind": "bench",
+  "title": "A swing turned into numbers and back",
+  "hint": "Change the number of bits and of measurements.",
+  "show": "wave",
+  "start": {
+    "bits": 3,
+    "samples": 16
+  }
+}

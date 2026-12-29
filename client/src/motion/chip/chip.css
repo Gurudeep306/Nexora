@@ -349,7 +349,7 @@
 .num-want { fill: #ff8f8f; }
 .num-ruler text { fill: #a9b7bd; font: 500 13px var(--font-code); text-anchor: middle; }
 .num-slide { display: grid; grid-template-columns: auto minmax(0, 1fr) 40px; align-items: center; gap: 10px; padding: 8px 4px 14px; color: #dfe7ea; font: 500 14px var(--font-ui); }
-.num-slide input { width: 100%; min-height: 34px; accent-color: #ff8f8f; }
+.num-slide input { width: 100%; min-height: 34px; accent-color: #ffc53d; }
 .num-slide output { font: 600 14px var(--font-code); text-align: end; }
 /* the wheel of patterns */
 .num-dial { display: block; width: 100%; max-width: 360px; margin: 0 auto; }
@@ -474,3 +474,113 @@
 }
 @media (pointer: coarse) { .num-bits button, .num-group button, .num-wheel button, .num-reads button, .num-steps button { min-height: 42px; } }
 @media (prefers-reduced-motion: reduce) { .num-drum > div, .num-share span, .num-reach { transition: none; } }
+/* Memory chips, converters and voltages. */
+.ben-cells { display: block; width: 100%; max-width: 420px; margin: 0 auto; }
+.ben-block { fill: #26323a; stroke: #51626b; }
+.ben-word { fill: none; stroke: #ffc53d; stroke-width: 3; }
+.ben-word[data-out] { stroke: #7cc4ee; }
+.ben-line { stroke: #51626b; stroke-width: 1.4; }
+.ben-line[data-one] { stroke: #c08a1c; }
+.ben-cell { cursor: pointer; }
+.ben-cell rect { fill: #1c272d; stroke: #33434c; }
+.ben-cell[data-one] rect { fill: #4a3a14; }
+.ben-cell[data-row] rect { stroke: #c08a1c; }
+.ben-cell[data-now] rect { fill: #7cc4ee; stroke: #fff; stroke-width: 1.6; }
+.ben-cell text { fill: #a9b7bd; font: 600 12.5px/1 var(--font-code); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.ben-cell[data-one] text { fill: #ffd76b; } .ben-cell[data-now] text { fill: #06202f; }
+.ben-dram { display: grid; gap: 5px; max-width: 460px; margin: 0 auto; }
+.ben-dramrow { display: grid; grid-template-columns: 44px repeat(4, minmax(0, 1fr)) 44px; gap: 6px; align-items: center; padding: 3px 6px; border-radius: 8px; color: #a9b7bd; font: 500 13px var(--font-ui); }
+.ben-dramrow[data-now] { background: rgb(100 184 156 / 0.2); color: #fff; }
+.ben-dramrow i { position: relative; height: 28px; border-radius: 3px 3px 7px 7px; overflow: hidden; background: #0c1215; box-shadow: inset 0 0 0 1px #51626b; }
+.ben-dramrow i::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgb(255 255 255 / 0.4); }
+.ben-dramrow i b { position: absolute; left: 1px; right: 1px; bottom: 0; background: #f7b733; }
+.ben-dramrow i[data-weak] b { background: #ff6b6b; }
+.ben-dramrow em { color: #7fe0b4; font-style: normal; }
+.ben-address { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 2px 10px; margin-bottom: 12px; font: 600 18px var(--font-code); }
+.ben-address [data-tone='part'] { color: #ffc53d; } .ben-address [data-tone='exp'] { color: #7cc4ee; }
+.ben-banks { display: grid; gap: 6px; max-width: 560px; margin: 0 auto; }
+.ben-bank { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 8px; align-items: center; }
+.ben-bank > div { display: grid; gap: 8px; }
+.ben-select { padding: 6px 0; border-radius: 6px; text-align: center; color: #a9b7bd; background: #1c272d; font: 600 14px var(--font-code); }
+.ben-bank[data-on] .ben-select { color: #1b1405; background: #f7b733; }
+.ben-chip { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 42px; padding: 0 10px; border-radius: 7px; background: #202b32; box-shadow: inset 0 0 0 1px #3c4c55; }
+.ben-chip span { color: #a9b7bd; font: 500 12.5px var(--font-code); }
+.ben-chip b { color: #8b9aa2; font: 600 17px var(--font-code); }
+.ben-bank[data-on] .ben-chip { background: #2c3a42; box-shadow: inset 0 0 0 1.5px #ffc53d; }
+.ben-bank[data-on] .ben-chip b { color: #ffd76b; } .ben-bank[data-on] .ben-chip span { color: #eef3f5; }
+.ben-bank[data-spare] .ben-chip { background: none; box-shadow: inset 0 0 0 1px #33434c; }
+.ben-bank[data-spare][data-on] .ben-chip { box-shadow: inset 0 0 0 1.5px #ff6b6b; }
+.ben-bus { padding: 12px 0 2px; text-align: center; } .ben-bus b { color: #fff; font: 600 22px var(--font-code); }
+.ben-want { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+.ben-want button { display: grid; justify-items: center; gap: 2px; min-width: 50px; padding: 7px 0; border-radius: 9px; background: #2a353c; box-shadow: inset 0 0 0 1px #4d5d66, 0 2px 0 #0c1114; }
+.ben-want button span { color: #cdd8dd; font: 500 12.5px var(--font-ui); } .ben-want button b { font: 600 16px var(--font-code); }
+.ben-want button[data-value='1'] { background: #f7b733; } .ben-want button[data-value='1'] :is(b, span) { color: #1b1405; }
+.ben-want button[data-value='-'] { background: none; box-shadow: inset 0 0 0 1px #4d5d66; } .ben-want button[data-value='-'] b { color: #a9b7bd; }
+.ben-low { padding-left: 6px; color: #a9b7bd; font: 500 12.5px/1.4 var(--font-ui); }
+.ben-map { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; max-width: 560px; margin: 14px auto 0; }
+.ben-map > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; min-height: 40px; padding: 2px 8px; border-radius: 6px; color: #a9b7bd; background: #1c272d; font: 500 13px var(--font-code); }
+.ben-map > div[data-on] { color: #0c2a1f; background: #7fe0b4; }
+.ben-map b { font: 600 13px var(--font-ui); }
+.ben-race { display: block; width: 100%; max-width: 400px; margin: 0 auto; }
+.ben-race text, .ben-curve text { fill: #cdd8dd; font: 500 13px var(--font-ui); text-anchor: middle; }
+.ben-race .ben-scale, .ben-curve .ben-scale { fill: #a9b7bd; font: 500 12px var(--font-code); text-anchor: end; }
+.ben-race .ben-code { fill: #8b9aa2; font: 600 16px var(--font-code); } .ben-race .ben-code[data-done] { fill: #7fe0b4; }
+.ben-lane { fill: #0e1519; stroke: #33434c; }
+.ben-rung { stroke: #51626b; stroke-width: 1; }
+.ben-guard { fill: #26323a; stroke: #6b7e88; } .ben-guard[data-one] { fill: #ffc53d; stroke: #ffe3a0; }
+.ben-range { fill: rgb(124 196 238 / 0.32); } .ben-climb { fill: #c08a1c; }
+.ben-trial { stroke: #ff8f8f; stroke-width: 3; } .ben-trial[data-keep] { stroke: #7fe0b4; }
+.ben-input { stroke: #fff; stroke-width: 1.6; stroke-dasharray: 5 4; }
+.num-slide.ben-wide { grid-template-columns: auto minmax(0, 1fr) 58px; }
+.ben-wave { display: block; width: 100%; height: 210px; border-radius: 8px; background: #0e1519; }
+.ben-wave path, .ben-curve path { vector-effect: non-scaling-stroke; fill: none; }
+.ben-grid { stroke: #26323a; stroke-width: 1; }
+.ben-real { stroke: #7cc4ee; stroke-width: 1.8; } .ben-copy { stroke: #ffc53d; stroke-width: 2.2; stroke-linejoin: round; } .ben-stop { stroke: #ff8f8f; stroke-width: 1.4; stroke-dasharray: 5 4; }
+.ben-dot { fill: #7cc4ee; }
+.ben-key { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; padding: 9px 0 2px; color: #cdd8dd; font: 500 13px var(--font-ui); }
+.ben-key span::before { content: ''; display: inline-block; width: 14px; height: 9px; margin-right: 7px; border-radius: 2px; background: #51626b; }
+.ben-key [data-real]::before { background: #7cc4ee; height: 3px; vertical-align: 3px; } .ben-key [data-copy]::before { background: #ffc53d; height: 3px; vertical-align: 3px; }
+.ben-key [data-one]::before { background: #7a5a18; } .ben-key [data-zero]::before { background: #34566b; }
+.ben-gap { height: 12px; }
+.ben-tanks { display: flex; align-items: flex-start; justify-content: center; min-height: 200px; padding-top: 10px; }
+.ben-tank { position: relative; flex: 0 1 62px; min-width: 0; height: 150px; border-radius: 5px 5px 10px 10px; background: #0c1215; box-shadow: inset 0 0 0 1px #51626b; }
+.ben-tank i { position: absolute; left: 2px; right: 2px; bottom: 2px; max-height: calc(100% - 4px); border-radius: 0 0 8px 8px; background: #c08a1c; transition: height 0.5s; }
+.ben-tank[data-weak] i { background: #b4553f; }
+.ben-tank b { position: absolute; left: 0; right: 0; top: 154px; text-align: center; color: #fff; font: 600 13px/1.4 var(--font-code); white-space: nowrap; }
+.ben-tank span { position: absolute; left: 0; right: 0; top: 174px; text-align: center; color: #a9b7bd; font: 500 13px var(--font-ui); }
+.ben-mos { flex: 0 1 44px; min-width: 0; height: 66px; margin-top: 44px; } .ben-mos path, .ben-mos circle { fill: none; stroke: #dbe4e8; stroke-width: 2; }
+.ben-curve { display: block; width: 100%; max-width: 380px; }
+.ben-one { fill: rgb(247 183 51 / 0.22); } .ben-zero { fill: rgb(124 196 238 / 0.22); } .ben-none { fill: #1c272d; }
+.ben-got { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; padding: 6px 6px 0 46px; }
+.ben-got i { font-style: normal; } .ben-noise text { fill: #a9b7bd; font: 500 12px var(--font-code); text-anchor: end; }
+.ben-got > div { display: grid; justify-items: center; padding: 4px 0; border-radius: 6px; background: rgb(255 255 255 / 0.04); }
+.ben-got span { color: #a9b7bd; font: 500 11.5px var(--font-ui); } .ben-got b { color: #7fe0b4; font: 600 17px var(--font-code); }
+.ben-got > div[data-bad] { background: rgb(255 107 107 / 0.24); } .ben-got > div[data-bad] b { color: #ffb3b3; }
+.ben-loads { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; max-width: 520px; margin: 0 auto 14px; }
+.ben-loads svg { width: 100%; opacity: 0.22; } .ben-loads path, .ben-loads circle { fill: none; stroke: #dbe4e8; stroke-width: 1.8; stroke-linejoin: round; }
+.ben-loads svg[data-on] { opacity: 1; } .ben-loads svg[data-on] path { stroke: #ffc53d; fill: rgb(255 197 61 / 0.18); }
+.ben-loads svg[data-over] path { stroke: #ff6b6b; fill: rgb(255 107 107 / 0.3); }
+.ben-current { display: grid; grid-template-columns: 94px minmax(0, 1fr); gap: 2px 10px; align-items: center; margin-bottom: 8px; color: #cdd8dd; font: 500 13.5px var(--font-ui); }
+.ben-current > div { height: 16px; border-radius: 4px; overflow: hidden; background: #0c1215; box-shadow: inset 0 0 0 1px #33434c; }
+.ben-current i { display: block; height: 100%; background: #c08a1c; transition: width 0.25s; } .ben-current i[data-over] { background: #ff6b6b; }
+.ben-current b { grid-column: 2; font: 600 13px var(--font-code); }
+@container chip (max-width: 420px) { .cel text { font-size: 14.5px; } .ben-got i { display: block; } .ben-tank b { font-size: 11.5px; } .chip-two .num-field .num-bits button { width: 30px; } }
+@container chip (min-width: 640px) { .ben-map { grid-template-columns: repeat(8, minmax(0, 1fr)); } .ben-loads { grid-template-columns: repeat(12, minmax(0, 1fr)); } .ben-current { grid-template-columns: 110px minmax(0, 1fr) 160px; } .ben-current b { grid-column: 3; } }
+.chip-top .ben-out, .chip-tries .ben-in { color: #1b1405; background: #f7b733; }
+.chip-top .ben-out { min-height: 38px; padding: 0 14px; border-radius: 10px; font: 600 14px var(--font-ui); }
+.cel { display: block; width: 100%; max-width: 460px; margin: 0 auto 6px; }
+.cel text { fill: #cdd8dd; font: 500 12.5px var(--font-ui); } .cel .cel-end { text-anchor: end; } .cel .cel-soft { fill: #a9b7bd; }
+.cel-wire { fill: none; stroke: #5f7680; stroke-width: 2; transition: stroke 0.35s; } .cel-wire[data-thick] { stroke-width: 4; }
+.cel-wire[data-v='1'] { stroke: #ffc53d; } .cel-wire[data-v='half'] { stroke: #c9a55a; stroke-dasharray: 5 4; }
+.cel-body { fill: #202b32; stroke: #51626b; transition: fill 0.35s; } .cel-mos[data-on] .cel-body { fill: #1f4a3c; stroke: #7fe0b4; }
+.cel-way { fill: none; stroke: #8b9aa2; stroke-width: 3; stroke-linecap: round; } .cel-mos[data-on] .cel-way { stroke: #7fe0b4; }
+.cel-gate { stroke: #dbe4e8; stroke-width: 2.4; } .cel-bubble { fill: #11191d; stroke: #dbe4e8; stroke-width: 1.6; }
+.cel-ground { fill: none; stroke: #8b9aa2; stroke-width: 1.8; }
+.cel-knot { fill: #33434c; stroke: #0c1215; stroke-width: 2; } .cel-knot[data-v='1'] { fill: #f7b733; }
+.cel .cel-bit { fill: #fff; font: 700 14px var(--font-code); text-anchor: middle; dominant-baseline: central; } .cel .cel-bit[data-v='1'] { fill: #1b1405; }
+.cel-tank { fill: #0c1215; stroke: #6b7e88; stroke-width: 1.6; } .cel-fill { fill: #c08a1c; transition: y 0.6s, height 0.6s; }
+.cel .cel-num { fill: #fff; font: 600 15px var(--font-code); text-anchor: middle; }
+.cel-amp { fill: #26323a; stroke: #6b7e88; stroke-width: 1.6; } .cel-amp[data-on] { fill: #1f4a3c; stroke: #7fe0b4; }
+.cel-dive { animation: cel-dive 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+@keyframes cel-dive { from { transform: scale(0.12); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ben-tank i, .ben-current i, .cel-wire, .cel-body, .cel-fill { transition: none; } .cel-dive { animation: none; } }

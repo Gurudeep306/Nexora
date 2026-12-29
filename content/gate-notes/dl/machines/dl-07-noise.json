@@ -1,0 +1,11 @@
+{
+  "kind": "bench",
+  "title": "Seven bits on a noisy wire",
+  "hint": "Turn up the noise, or join two families.",
+  "show": "noise",
+  "start": {
+    "from": "ttl",
+    "to": "ttl",
+    "noise": 0.3
+  }
+}

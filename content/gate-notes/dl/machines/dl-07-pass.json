@@ -1,0 +1,10 @@
+{
+  "kind": "bench",
+  "title": "What comes out behind a transistor",
+  "hint": "Change the switch and the bit it has to pass.",
+  "show": "pass",
+  "start": {
+    "switch": "n",
+    "bit": 1
+  }
+}
