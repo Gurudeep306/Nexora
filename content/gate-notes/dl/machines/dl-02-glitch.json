@@ -1,0 +1,34 @@
+{
+ "kind": "chip",
+ "title": "A glitch, caught in the act.",
+ "hint": "Every gate takes one unit of time. Flip A and watch F.",
+ "plays": "A",
+ "wave": {
+  "span": 12
+ },
+ "circuits": [
+  {
+   "name": "AA'",
+   "made": "F = AA'"
+  },
+  {
+   "name": "A + A'",
+   "made": "F = A + A'",
+   "start": "1"
+  },
+  {
+   "name": "AB + A'C",
+   "made": "F = AB + A'C",
+   "start": "111"
+  },
+  {
+   "name": "With BC added",
+   "made": "F = AB + A'C + BC",
+   "start": "111"
+  },
+  {
+   "name": "Edge detector",
+   "made": "D = buf(A); F = A ^ D"
+  }
+ ]
+}

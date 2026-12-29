@@ -1,0 +1,28 @@
+{
+ "kind": "chip",
+ "title": "A circuit that you can work.",
+ "hint": "Each change runs along the wires, one gate after another. Tap a gate to go inside.",
+ "own": true,
+ "circuits": [
+  {
+   "name": "AB + C'",
+   "made": "F = AB + C'",
+   "start": "101"
+  },
+  {
+   "name": "NOR, then XOR",
+   "made": "G = nor(A,B); F = G ^ A",
+   "start": "01"
+  },
+  {
+   "name": "A(A + B)",
+   "made": "F = A(A + B)",
+   "start": "10"
+  },
+  {
+   "name": "Majority",
+   "made": "F = AB + BC + AC",
+   "start": "010"
+  }
+ ]
+}

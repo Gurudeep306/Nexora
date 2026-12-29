@@ -1,0 +1,24 @@
+{
+ "kind": "chip",
+ "title": "One function, three circuits.",
+ "hint": "Tap a switch: both lamps always agree.",
+ "same": true,
+ "apart": true,
+ "circuits": [
+  {
+   "name": "A'B + AB'",
+   "made": "F = A'B + AB'; G = A ^ B",
+   "start": "01"
+  },
+  {
+   "name": "(A + B)(A' + B')",
+   "made": "F = (A+B)(A'+B'); G = A ^ B",
+   "start": "01"
+  },
+  {
+   "name": "(A + B)(AB)'",
+   "made": "F = (A+B)(AB)'; G = A ^ B",
+   "start": "01"
+  }
+ ]
+}

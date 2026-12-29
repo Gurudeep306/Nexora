@@ -1,0 +1,68 @@
+/* The live circuit (docs/ui/chip-figures.md): a dark desk in both modes, like the boards of the computer course. */
+:root[data-ui='ink'] .fig.chip { container: chip / inline-size; }
+.chip-desk {
+  border-radius: 12px; overflow: hidden; color: #eef3f5; color-scheme: dark;
+  background: radial-gradient(120% 90% at 50% -10%, #222d34, #141b20 72%); /* ink-allow gradient: light falling on a real desk, part of the picture */
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), inset 0 0 0 1px rgb(255 255 255 / 0.035), 0 1px 2px rgb(0 0 0 / 0.22), 0 10px 24px -14px rgb(0 0 0 / 0.5);
+}
+.chip button { font: inherit; cursor: pointer; }
+.chip-desk button { color: inherit; background: none; border: 0; }
+.chip :is(button, input):focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+.chip-desk button:focus-visible { outline-color: #ffc53d; }
+.chip-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 4px 8px 0 12px; }
+.chip-bar nav { display: flex; flex-wrap: wrap; min-width: 0; font: 500 13px/1.3 var(--font-ui); }
+.chip-bar nav span { display: inline-flex; align-items: center; color: #a9b7bd; }
+.chip-bar nav button { padding: 6px 5px; border-radius: 6px; color: #c3ced3; }
+.chip-bar nav button:hover { color: #fff; }
+.chip-bar nav [aria-current] { color: #fff; font-weight: 600; }
+.chip-tools { display: flex; flex: none; }
+.chip-tools button { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px; color: #c3ced3; }
+.chip-tools button:hover { background: rgb(255 255 255 / 0.08); color: #fff; }
+.chip-body { display: grid; grid-template-columns: minmax(0, 1fr); }
+.chip-body > * { min-width: 0; }
+.chip-stage { margin: 0 12px 12px; border-radius: 10px; overflow: hidden; background: #131b20; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05); height: clamp(250px, calc(100cqw * var(--tall) + 20px), 400px); }
+.chip-stage canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; user-select: none; }
+.chip-stage canvas[data-in] { touch-action: none; }
+.chip-wave { margin: 0 14px 6px; padding: 8px 10px; border-radius: 8px; background: #0e1519; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06); }
+.chip-wave canvas { display: block; width: 100%; }
+.chip-keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 4px 12px 14px; }
+.chip-keys button { min-width: 64px; min-height: 38px; padding: 0 12px; border-radius: 9px; font: 600 14px var(--font-code); color: #dfe7ea; background: #2a353c; box-shadow: inset 0 0 0 1px #4d5d66, 0 2px 0 #0c1114; }
+.chip-keys button[aria-pressed='true'] { color: #1b1405; background: #f7b733; box-shadow: inset 0 0 0 1px #ffe3a0, 0 1px 0 #0c1114; }
+/* Written twice, to stand above the lesson's own look for tables. */
+.chip.chip .chip-table { max-height: 300px; overflow: auto; margin: 0 12px 14px; border-radius: 8px; background: #0e1519; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06); }
+.chip.chip .chip-table table { width: 100%; margin: 0; border-collapse: collapse; font: 500 13.5px/1 var(--font-code); text-align: center; font-variant-numeric: tabular-nums; }
+.chip.chip .chip-table :is(th, td) { padding: 0 8px; height: 27px; border: 0; box-shadow: none; font: inherit; letter-spacing: normal; white-space: nowrap; color: #b9c5ca; background: none; text-align: center; }
+.chip.chip .chip-table th { position: sticky; top: 0; z-index: 1; height: 32px; text-transform: none; color: #eef3f5; background: #182228; font-weight: 600; }
+.chip.chip .chip-table .is-out { box-shadow: inset 1px 0 0 rgb(255 255 255 / 0.1); }
+.chip.chip .chip-table td[data-one] { color: #ffc53d; font-weight: 700; }
+.chip.chip .chip-table tbody tr { cursor: pointer; }
+.chip.chip .chip-table tbody tr:hover td { background: rgb(255 255 255 / 0.04); }
+.chip.chip .chip-table tr[data-now] td { color: #fff; background: rgb(255 197 61 / 0.17); }
+.chip.chip .chip-table tr[data-now] td[data-one] { color: #ffd76b; }
+.chip.chip .chip-table tr[data-off] .is-out { background: rgb(255 107 107 / 0.2); }
+.chip.chip .chip-table td button { padding: 4px 6px; border-radius: 5px; }
+.chip.chip .chip-table .chip-cell { min-width: 30px; min-height: 24px; background: #2a353c; box-shadow: inset 0 0 0 1px #4d5d66; }
+.chip.chip .chip-table .chip-cell:hover { background: #3a4850; }
+@container chip (min-width: 640px) {
+  .chip-body[data-table] { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+  .chip.chip .chip-table { max-height: 440px; min-width: 130px; margin: 0 14px 14px 0; }
+}
+.chip-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 12px; }
+.chip-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; border-radius: 10px; background: var(--surface-2); }
+.chip-seg button { min-height: 32px; padding: 0 11px; border: 0; border-radius: 7px; background: transparent; color: var(--text-2); font: 500 13.5px var(--font-ui); }
+.chip-seg button:hover { color: var(--text); }
+.chip-seg button[aria-pressed='true'] { color: var(--text); background: var(--surface-1); box-shadow: 0 1px 2px rgb(0 0 0 / 0.16), inset 0 0 0 1px var(--edge); }
+.chip-own { display: flex; flex: 1 1 230px; gap: 8px; max-width: 420px; }
+.chip-own input { flex: 1; min-width: 0; height: 38px; padding: 0 11px; border: 0; border-radius: 8px; color: var(--text); background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--edge); font: 500 14px var(--font-code); }
+.chip-own button { flex: none; height: 38px; padding: 0 13px; border: 0; border-radius: 8px; color: var(--text); background: var(--surface-2); font: 500 14px var(--font-ui); }
+.chip-own button:disabled { color: var(--text-3); cursor: default; }
+.chip-wrong { flex-basis: 100%; margin: 0; color: var(--err); font-size: 14px; }
+:root[data-ui='ink'] .chip .chip-say { min-height: 4.5em; margin: 8px 0 0; color: var(--text-2); font: 400 var(--t-ui, 15px)/1.5 var(--font-ui); text-align: start; hyphens: manual; }
+.chip-say b { color: var(--text); font-weight: 600; }
+:root[data-ui='ink'] .chip .chip-size { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 6px 0 0; color: var(--text-2); font: 400 13.5px/1.5 var(--font-ui); text-align: start; }
+.chip-formula { color: var(--text); font-family: var(--font-code); overflow-wrap: anywhere; }
+.chip-size [data-good] { color: var(--ok, var(--text)); font-weight: 600; }
+.fig.chip:fullscreen { max-width: none; overflow: auto; padding: 20px; background: var(--page, var(--surface-1)); }
+.fig.chip:fullscreen .chip-stage { margin: 0 12px 12px; border-radius: 10px; overflow: hidden; background: #131b20; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.05); height: calc(100vh - 330px); }
+@container chip (min-width: 640px) { :root[data-ui='ink'] .chip .chip-say { min-height: 3em; } }
+@media (pointer: coarse) { .chip-tools button { width: 42px; height: 42px; } .chip-seg button, .chip-keys button { min-height: 42px; } .chip-bar nav button { padding-block: 11px; } }
