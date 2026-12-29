@@ -7,6 +7,7 @@ import { layout as picks } from './picks.ts'
 import { layout as places, problems as placesProblems } from './places.ts'
 import { layout as round } from './round.ts'
 import { layout as shared, problems as sharedProblems } from './shared.ts'
+import { layout as strips, problems as stripsProblems } from './strips.ts'
 import { layout as threads, problems as threadsProblems } from './threads.ts'
 
-addPanels({ frames, places, threads, shared, picks, round, graph }, { frames: framesProblems, graph: graphProblems, places: placesProblems, threads: threadsProblems, shared: sharedProblems })
+addPanels({ frames, places, threads, shared, picks, round, graph, strips }, { frames: framesProblems, graph: graphProblems, places: placesProblems, threads: threadsProblems, shared: sharedProblems, strips: stripsProblems })

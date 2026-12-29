@@ -122,3 +122,19 @@
 .sy-stored { fill: rgb(18 26 32 / 0.92); stroke: #8b9ba3; stroke-width: 1px; }
 .sy-stored[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2px; }
 .nt text.sy-stored-n { font: 600 13px var(--fig-mono); fill: #eef2f4; }
+
+/* memory standing upright (panels/strips.ts) */
+.sy-hole { fill: rgb(100 118 127 / 0.14); stroke: #64767f; stroke-width: 1px; stroke-dasharray: 3 3; }
+.sy-hole[data-tone='seen'] { fill: rgb(243 180 60 / 0.16); stroke: var(--fig-accent); }
+.sy-hole[data-tone='now'] { fill: rgb(243 180 60 / 0.3); stroke: var(--fig-accent); stroke-width: 2px; stroke-dasharray: none; }
+.nt text.sy-strip-n { font: 600 13px var(--fig-mono); fill: #eef2f4; }
+.nt text.sy-strip-s { font: 600 10px var(--fig-mono); fill: #eef2f4; }
+.nt text.sy-strip-v { font: 500 11px var(--fig-mono); fill: #c9d2d6; }
+.nt text:is(.sy-strip-n, .sy-strip-s, .sy-strip-v)[data-tone='now'] { fill: var(--fig-on-ink); }
+.sy-point { stroke: var(--fig-accent); stroke-width: 2px; }
+.sy-point[data-tone='bad'] { stroke: var(--err); }
+.nt text.sy-point-t { font: 600 12px var(--fig-mono); fill: var(--fig-accent); }
+.nt text.sy-point-t[data-tone='bad'] { fill: #ff9d9d; }
+.sy-band { fill: rgb(125 141 149 / 0.16); stroke: none; }
+.sy-band[data-tone='now'] { fill: rgb(243 180 60 / 0.28); }
+.sy-band[data-tone='bad'] { fill: rgb(240 90 90 / 0.25); }

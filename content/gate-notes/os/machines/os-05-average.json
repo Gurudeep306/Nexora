@@ -1,0 +1,13 @@
+{
+ "kind": "system",
+ "view": "address/average",
+ "title": "Hits make deep tables cheap",
+ "wide": true,
+ "hint": "Pull the yellow point along the line, and add levels.",
+ "data": {
+  "tlb": 10,
+  "memory": 100,
+  "hit": 80,
+  "levels": 1
+ }
+}

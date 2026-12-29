@@ -71,7 +71,7 @@ lock, files, the disk. The recall sheet of the whole subject stands beside it.
 
 ## Order of work
 
-Chapter 2 first, because it makes the cards, the places and the clock. Then 3, 6, 5, 4, 1, 7, and the finale last. One chapter is one pull request, live as soon as it is whole. Built: 2, 3 and 6.
+Chapter 2 first, because it makes the cards, the places and the clock. Then 3, 6, 5, 4, 1, 7, and the finale last. One chapter is one pull request, live as soon as it is whole. Built: 2, 3, 5 and 6.
 
 **Drawn live, 2D or 3D (owner, 2026-12-29).** A figure must not feel like a ready-made video: the reader works in the drawing itself, looks closer and sees what is inside.
 
@@ -89,6 +89,7 @@ Chapter 2 first, because it makes the cards, the places and the clock. Then 3, 6
 | `picks` | Answers the reader can tap; each plays the run that proves it |
 | `graph` | Boxes with arrows, a label on an arrow; turns on a phone. For precedence, resource allocation, process trees |
 | `round` | The philosophers' table |
+| `strips` | Memory standing upright and to scale: blocks, holes that can be tapped, one address, something waiting outside, and bands from one strip to the next |
 | `frames` | A memory module with its frames, the disk beside it, pages that move between the two, and marks (R, D, a clock hand) |
 
 - The scheduler is `client/src/gate/notes/labs/schedLogic.ts`, held to `_checks/os/schedlib.py` on its vectors. Do not write another.
