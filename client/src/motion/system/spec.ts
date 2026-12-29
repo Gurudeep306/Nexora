@@ -14,9 +14,10 @@ import { views as processes } from './views/process.ts'
 import { views as sched } from './views/sched.ts'
 import { views as sync } from './views/sync.ts'
 import { views as virtual } from './views/virtual.ts'
+import { views as whole } from './views/whole.ts'
 
 /** One file per topic; SystemFigure.tsx loads only the one a figure needs. */
-export const MODULES: Record<string, Views> = { address, deadlock, files, memory, process: processes, sched, sync, virtual }
+export const MODULES: Record<string, Views> = { address, deadlock, files, memory, process: processes, sched, sync, virtual, whole }
 export const STEPS = 40
 
 export const systemProblems = (v: unknown): string[] => figureFileProblems(v, MODULES, STEPS)

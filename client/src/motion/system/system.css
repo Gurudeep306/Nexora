@@ -178,3 +178,31 @@
 .nt text.sy-block-n { font: 600 13px var(--fig-mono); }
 .nt text:is(.sy-block-n, .sy-frame-n):is([data-tone='now'], [data-tone='done']) { fill: var(--fig-on-ink); }
 .nt text.sy-block-n[data-tone='gone'] { fill: var(--text-2); }
+
+/* The opened computer of the last chapter (panels/whole.ts), rendered in public/coa/system. */
+.sy-tab { fill: rgb(255 255 255 / 0.05); stroke: #35434b; stroke-width: 1px; }
+.sy-tab[data-tone='now'] { fill: #c9d2d6; stroke: #f3f6f7; }
+.nt text.sy-tab-t { font-size: 12px; font-weight: 600; fill: #dfe6e9; }
+.nt text.sy-tab-t[data-tone='now'] { fill: var(--fig-on-ink); }
+.sy-veil { fill: rgb(8 12 15 / 0.8); }
+.sy-veil-more { fill: rgb(8 12 15 / 0.88); }
+.sy-frame-edge { fill: none; stroke: #35434b; stroke-width: 1px; }
+.sy-track-lit { fill: none; stroke: var(--fig-accent); stroke-width: 3px; opacity: 0.9; }
+.sy-lit { fill: rgb(243 180 60 / 0.35); stroke: var(--fig-accent); stroke-width: 2px; }
+.sy-off { fill: rgb(8 12 15 / 0.55); stroke: none; }
+.sy-lens { fill: rgb(12 18 22 / 0.86); stroke: #c9d2d6; stroke-width: 1px; }
+.sy-lens-p { fill: none; stroke: #f3f6f7; stroke-width: 1.75px; stroke-linecap: round; }
+.sy-pill { fill: rgb(12 18 22 / 0.86); stroke: #64767f; stroke-width: 1px; }
+.sy-pill[data-tone='seen'] { stroke: var(--fig-accent); }
+.nt text.sy-lab { font-size: 11px; font-weight: 600; fill: #eef2f4; }
+.nt text.sy-lab[data-tone='seen'] { fill: #ffd27a; }
+.nt text.sy-lab-light { font: 600 12px var(--fig-mono); fill: #eef2f4; }
+.nt text.sy-screen { font: 600 12.5px var(--fig-mono); fill: #7ef0c0; }
+.nt text.sy-clock { font: 600 14px var(--fig-mono); fill: #f3f6f7; }
+.nt text.sy-pick-t[data-tone='bad'] { fill: #ff9d9d; }
+.sy-slot-full { fill: #0c1216; stroke: #4d6068; stroke-width: 1px; }
+.sy-slot-full[data-tone='now'] { fill: var(--nt-lit); stroke: #ffe3a0; }
+.sy-pte { fill: var(--nt-key); stroke: #64767f; stroke-width: 1px; }
+.sy-pte[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2px; }
+.sy-pte-f { fill: #0c1216; stroke: none; }
+.nt text.sy-pte-p { font: 600 12px var(--fig-mono); }
