@@ -134,7 +134,7 @@ interface Arrows extends Answered {
   /** Which column points where: ["emp", "dept_id", "dept"]; the key is the first column there unless it is named. */
   refs: [from: string, col: string, to: string, key?: string][]
   /** Stories the reader may choose between; each a stretch of `script` that starts from its own tables. */
-  runs: { name: string; /** Said over the statement: the line that makes the difference. */ line?: string; from?: number; to?: number; start: string; say: { aim: [string, string]; hit?: string[]; waves: [string, string][] }[] }[]
+  stories: { name: string; /** Said over the statement: the line that makes the difference. */ line?: string; from?: number; to?: number; start: string; say: { aim: [string, string]; hit?: string[]; waves: [string, string][] }[] }[]
 }
 
 /** The lines there are now, from every value that points to the row that has it. */
@@ -154,7 +154,7 @@ function lines(refs: Arrows['refs'], tables: RelTable[]): Line[] {
 }
 
 function runArrows(d: Arrows, input: Input) {
-  const run = d.runs.find((r) => r.name === input.run) ?? d.runs[0]
+  const run = d.stories.find((r) => r.name === input.run) ?? d.stories[0]
   const [first, last] = [run.from ?? 0, run.to ?? d.script.length]
   const names = Object.keys(d.watch)
   const f = net('A change runs along the arrows', 'SQL')
@@ -406,8 +406,8 @@ export const views: Views = {
   }),
 
   arrows: view<Arrows>({
-    problems: (d) => (d.states && d.refs?.length && d.runs?.length ? [] : ['data needs "script", "watch", "refs" and "runs"']),
-    controls: (d) => (d.runs.length > 1 ? [{ kind: 'choice', key: 'run', label: 'The rule', options: d.runs.map((r) => [r.name, r.name]) }] : []),
+    problems: (d) => (d.states && d.refs?.length && d.stories?.length ? [] : ['data needs "script", "watch", "refs" and "stories"']),
+    controls: (d) => (d.stories.length > 1 ? [{ kind: 'choice', key: 'run', label: 'The rule', options: d.stories.map((r) => [r.name, r.name]) }] : []),
     make: runArrows,
   }),
 

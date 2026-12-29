@@ -6,7 +6,7 @@
   store (the server, or this device), whose rules decide when the lesson is
   done. The lesson marks itself done the moment the last required part is in.
 */
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, CircleCheck, PanelLeftClose, PanelLeftOpen, PanelRightOpen } from 'lucide-react'
 import { Button } from '@/components/sc/button'
@@ -15,6 +15,7 @@ import { cn } from '@/lib/utils'
 import { useInk } from '@/lib/ink'
 import { useReaderPanels } from '@/components/reader/panels'
 import { useScrollSpy, type OutlineItem } from '@/components/reader/outlineSpy'
+import { LessonHighlights } from '@/components/reader/LessonHighlights'
 import { Outline } from '@/components/reader/Outline'
 import { translator } from '@/engineering/i18n'
 import type { ProgressAnswer } from '@/engineering/contracts'
@@ -87,6 +88,7 @@ export function LessonPlayer({ source, lesson, lang, store, hrefOf, canChoose, o
   // Under Nexora Ink the boxes are flat blocks drawn by player.css; the old material class is left off.
   const ink = useInk()
   const panels = useReaderPanels()
+  const prose = useRef<HTMLElement>(null)
   const [loaded, setLoaded] = useState<{ key: string; bundle: LessonBundle | null; titles: Record<string, string>; placement: PlacementBundle | null; failed: boolean } | null>(null)
   const [progress, setProgress] = useState<ProgressAnswer | null>(null)
   const [placementOpen, setPlacementOpen] = useState(false)
@@ -324,6 +326,11 @@ export function LessonPlayer({ source, lesson, lang, store, hrefOf, canChoose, o
                 <span key={l}>{t(`eng.ui.label.${l}`)}</span>
               ))}
               <span>{t('eng.ui.player.checked', { date: lesson.verified })}</span>
+              {canChoose && !preview && (
+                <span className="nr-meta-actions">
+                  <LessonHighlights target={prose} subject="eng" lesson={lesson.id} enabled place={() => ({ courseTitle: 'How Software Works', lessonTitle: title, href: hrefOf(lesson) })} />
+                </span>
+              )}
             </div>
           </header>
 
@@ -370,7 +377,7 @@ export function LessonPlayer({ source, lesson, lang, store, hrefOf, canChoose, o
               </div>
             ))}
 
-          <article className="nr-prose el-prose" aria-label={title} lang={bundle.lang === 'pseudo' ? 'en' : bundle.lang}>
+          <article ref={prose} className="nr-prose el-prose" aria-label={title} lang={bundle.lang === 'pseudo' ? 'en' : bundle.lang}>
             {steps.map((s, i) => {
               const folded = expert && !showWorked && worked.has(s.id)
               return (

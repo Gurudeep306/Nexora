@@ -1,0 +1,68 @@
+{
+ "kind": "sql",
+ "view": "sessions/run",
+ "title": "Let the database do the subtraction",
+ "data": {
+  "setup": "CREATE TABLE ticket (show_id integer PRIMARY KEY, left_over integer); INSERT INTO ticket VALUES (1, 10);",
+  "who": [
+   "Asha",
+   "Ravi"
+  ],
+  "watch": "SELECT * FROM ticket",
+  "start": "The same two sales. Now nobody remembers a number: the UPDATE reads and writes in one step. Try both levels.",
+  "levels": [
+   "read committed",
+   "repeatable read"
+  ],
+  "steps": [
+   {
+    "by": 0,
+    "sql": "BEGIN",
+    "title": "Asha begins",
+    "why": "She sells 1 ticket."
+   },
+   {
+    "by": 1,
+    "sql": "BEGIN",
+    "title": "Ravi begins",
+    "why": "He sells 2."
+   },
+   {
+    "by": 0,
+    "sql": "UPDATE ticket SET left_over = left_over - 1 WHERE show_id = 1",
+    "title": "Asha takes 1",
+    "why": "9, in pencil."
+   },
+   {
+    "by": 1,
+    "sql": "UPDATE ticket SET left_over = left_over - 2 WHERE show_id = 1",
+    "title": "Ravi has to wait",
+    "why": "The row is being changed by Asha. PostgreSQL cannot know yet whether 10 or 9 is the number to subtract from."
+   },
+   {
+    "by": 0,
+    "sql": "COMMIT",
+    "title": "Asha commits, and Ravi goes on",
+    "why": "His UPDATE reads the row once more, finds 9, and writes 7.",
+    "at": {
+     "repeatable read": {
+      "title": "Asha commits, and Ravi is refused",
+      "why": "His picture still says 10. Writing 8 would lose Asha's sale, so PostgreSQL stops him with an error."
+     }
+    }
+   },
+   {
+    "by": 1,
+    "sql": "COMMIT",
+    "title": "Ravi commits",
+    "why": "7 tickets left: 10 − 1 − 2. Nothing is lost.",
+    "at": {
+     "repeatable read": {
+      "title": "Ravi's COMMIT becomes a ROLLBACK",
+      "why": "9 tickets left. His program must do the whole transaction again, with a new picture."
+     }
+    }
+   }
+  ]
+ }
+}

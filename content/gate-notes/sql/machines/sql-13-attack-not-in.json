@@ -1,0 +1,29 @@
+{
+ "kind": "sql",
+ "view": "compare/two",
+ "title": "NOT IN and NOT EXISTS with one NULL",
+ "data": {
+  "db": "company",
+  "names": [
+   "NOT IN",
+   "NOT EXISTS"
+  ],
+  "asks": {
+   "a": "SELECT name FROM emp\nWHERE emp_id NOT IN (\n  SELECT manager_id FROM emp)\nORDER BY emp_id",
+   "b": "SELECT name FROM emp e\nWHERE NOT EXISTS (\n  SELECT 1 FROM emp x\n  WHERE x.manager_id = e.emp_id)\nORDER BY emp_id"
+  },
+  "lit": [
+   [
+    "NOT IN"
+   ],
+   [
+    "NOT EXISTS"
+   ]
+  ],
+  "say": [
+   "The list of managers holds the NULL of Anita. “Not equal to NULL” is unknown for everybody, so no row passes.",
+   "For each person it looks for somebody below. When no row is found, the answer is true. A NULL fits nobody and does no harm.",
+   "Six people were lost through one NULL in another row. With NOT IN, always ask whether the list can hold a NULL."
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "kind": "computer",
+ "view": "modes/slide",
+ "title": "The whole program moves",
+ "hint": "Choose another way of naming the data, then move the program.",
+ "wide": true,
+ "data": {
+  "start": 100,
+  "length": 40,
+  "at": 4,
+  "target": 28,
+  "by": 60,
+  "most": 80,
+  "how": "absolute"
+ }
+}

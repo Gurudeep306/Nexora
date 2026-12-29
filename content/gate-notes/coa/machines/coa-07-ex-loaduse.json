@@ -1,0 +1,23 @@
+{
+ "kind": "computer",
+ "view": "hazards/run",
+ "title": "LOAD, ADD, STORE",
+ "data": {
+  "machine": {
+   "forward": true
+  },
+  "toggles": [
+   "forward"
+  ],
+  "programs": [
+   {
+    "name": "x = x + x",
+    "lines": [
+     "LOAD R1, 0(R2)",
+     "ADD R3, R1, R1",
+     "STORE R3, 4(R2)"
+    ]
+   }
+  ]
+ }
+}

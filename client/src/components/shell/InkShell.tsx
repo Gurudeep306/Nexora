@@ -57,6 +57,7 @@ import { ShortcutSheet } from './keys/ShortcutSheet'
 
 const Palette = lazy(() => import('./palette/Palette').then((m) => ({ default: m.Palette })))
 const AgentPanel = lazy(() => import('@/components/layout/AgentPanel').then((m) => ({ default: m.AgentPanel })))
+const PageHighlights = lazy(() => import('@/components/reader/PageHighlights'))
 const TeacherHost = lazy(() => import('@/voice/teacher/TeacherHost').then((m) => ({ default: m.TeacherHost })))
 
 const PEEK_OPEN_MS = 120
@@ -371,6 +372,7 @@ export function InkShell() {
       {idle && (
         <Suspense fallback={null}>
           <TeacherHost />
+          {focus !== 'exam' && <PageHighlights />}
           {featureOn('ai_tutor') && <AgentPanel />}
         </Suspense>
       )}

@@ -1,0 +1,77 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "Which columns could be the key?",
+  "hint": "Two equal values in a column end its chance. A pair ends only when both values are equal in two rows.",
+  "data": {
+    "setup": "CREATE TABLE r (n integer, a integer, b integer, c integer);\nINSERT INTO r VALUES (1, 1, 5, 7), (2, 1, 6, 8), (3, 2, 5, 8), (4, 3, 6, 9);",
+    "asks": {
+      "r": "SELECT n, a, b, c FROM r ORDER BY n"
+    },
+    "steps": [
+      {
+        "title": "Four rows, three columns",
+        "text": "The number n only helps us to talk about the rows. Can a, b or c name a row?",
+        "show": [
+          {
+            "of": "r"
+          }
+        ]
+      },
+      {
+        "title": "a: rows 1 and 2 are equal",
+        "text": "Both hold a 1, so a alone cannot tell them apart.",
+        "show": [
+          {
+            "of": "r",
+            "lit": {
+              "1.a": "bad",
+              "2.a": "bad"
+            }
+          }
+        ]
+      },
+      {
+        "title": "b and c fail as well",
+        "text": "5 stands twice in b, and 8 stands twice in c.",
+        "show": [
+          {
+            "of": "r",
+            "lit": {
+              "1.b": "bad",
+              "3.b": "bad",
+              "2.c": "bad",
+              "3.c": "bad"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Now the pair (a, b)",
+        "text": "1·5, 1·6, 2·5, 3·6: all different. These rows allow it.",
+        "show": [
+          {
+            "of": "r",
+            "lit": {
+              "a": "now",
+              "b": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "And the pairs with c",
+        "text": "(a, c) gives 1·7, 1·8, 2·8, 3·9 and (b, c) gives 5·7, 6·8, 5·8, 6·9. Both are different everywhere too.",
+        "show": [
+          {
+            "of": "r",
+            "lit": {
+              "c": "now"
+            }
+          }
+        ],
+        "result": "3 pairs are possible, no single column"
+      }
+    ]
+  }
+}

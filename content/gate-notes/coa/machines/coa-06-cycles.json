@@ -1,0 +1,135 @@
+{
+ "kind": "computer",
+ "view": "control/cycles",
+ "title": "Moves on the clock",
+ "hint": "Compare the three. Which way is taken, and who waits for whom?",
+ "wide": true,
+ "data": {
+  "does": {
+   "bus": "bus",
+   "mem": "mem",
+   "alu": "ALU"
+  },
+  "tries": [
+   {
+    "name": "add",
+    "jobs": [
+     {
+      "id": "a",
+      "name": "S ← R0",
+      "uses": [
+       "bus"
+      ]
+     },
+     {
+      "id": "b",
+      "name": "T ← R1",
+      "uses": [
+       "bus"
+      ]
+     },
+     {
+      "id": "c",
+      "name": "R0 ← S + T",
+      "uses": [
+       "bus"
+      ],
+      "after": [
+       "a",
+       "b"
+      ]
+     }
+    ],
+    "says": [
+     "The bus carries R0.",
+     "It carries R1. Both could not come at once.",
+     "The sum needs both numbers, and then the bus."
+    ]
+   },
+   {
+    "name": "load",
+    "jobs": [
+     {
+      "id": "a",
+      "name": "MAR ← R1",
+      "uses": [
+       "bus"
+      ]
+     },
+     {
+      "id": "b",
+      "name": "MDR ← M",
+      "uses": [
+       "mem"
+      ],
+      "after": [
+       "a"
+      ]
+     },
+     {
+      "id": "c",
+      "name": "R0 ← MDR",
+      "uses": [
+       "bus"
+      ],
+      "after": [
+       "b"
+      ]
+     }
+    ],
+    "says": [
+     "The address goes over the bus.",
+     "Memory works on its own way. The bus is free, but nobody can use it here.",
+     "The word goes over the bus."
+    ]
+   },
+   {
+    "name": "call",
+    "jobs": [
+     {
+      "id": "a",
+      "name": "MAR ← PC, S ← PC",
+      "uses": [
+       "bus"
+      ]
+     },
+     {
+      "id": "b",
+      "name": "MDR ← M",
+      "uses": [
+       "mem"
+      ],
+      "after": [
+       "a"
+      ]
+     },
+     {
+      "id": "c",
+      "name": "Rn ← S + 1",
+      "uses": [
+       "bus"
+      ],
+      "after": [
+       "a"
+      ]
+     },
+     {
+      "id": "d",
+      "name": "PC ← MDR",
+      "uses": [
+       "bus"
+      ],
+      "after": [
+       "b"
+      ]
+     }
+    ],
+    "says": [
+     "One value on the bus, but two registers may take it at the same time.",
+     "Memory reads, and the free bus carries the sum.",
+     "The new address goes to PC."
+    ]
+   }
+  ]
+ }
+}

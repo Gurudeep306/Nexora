@@ -1,0 +1,45 @@
+{
+ "kind": "computer",
+ "view": "formats/compared",
+ "title": "All kinds take the same room",
+ "data": {
+  "kinds": [
+   {
+    "name": "3 registers",
+    "fields": [
+     {
+      "name": "r",
+      "bits": 5
+     },
+     {
+      "name": "r",
+      "bits": 5
+     },
+     {
+      "name": "r",
+      "bits": 5
+     }
+    ],
+    "used": 40,
+    "min": 1,
+    "max": 64
+   },
+   {
+    "name": "reg + 10 bits",
+    "fields": [
+     {
+      "name": "r",
+      "bits": 5
+     },
+     {
+      "name": "n",
+      "bits": 10
+     }
+    ],
+    "used": 24,
+    "min": 1,
+    "max": 64
+   }
+  ]
+ }
+}

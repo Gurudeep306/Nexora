@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "A running balance for each account",
+  "hint": "The same account, and not later.",
+  "data": {
+    "setup": "CREATE TABLE move (acct text, day integer, amount integer);\nINSERT INTO move VALUES ('A', 1, 500), ('A', 3, -200), ('B', 2, 900), ('A', 5, 100);",
+    "sql": "SELECT a.acct, a.day, sum(b.amount) AS balance\nFROM move a\nJOIN move b ON b.acct = a.acct\n           AND b.day <= a.day\nGROUP BY a.acct, a.day"
+  }
+}

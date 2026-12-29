@@ -1,0 +1,20 @@
+{
+  "kind": "sql",
+  "view": "joins/climb",
+  "title": "From an employee up to the top",
+  "hint": "Nine employees of the company. Choose where to start. Each join reads the same table once more.",
+  "wide": true,
+  "data": {
+    "db": "company",
+    "starts": [
+      "4",
+      "9",
+      "3",
+      "1"
+    ],
+    "asks": {
+      "people": "SELECT emp_id, name, manager_id FROM emp WHERE emp_id <= 9 ORDER BY emp_id",
+      "chain": "SELECT e.emp_id, e.name, m1.name AS m1, m2.name AS m2, m3.name AS m3\nFROM emp e\nLEFT JOIN emp m1 ON m1.emp_id = e.manager_id\nLEFT JOIN emp m2 ON m2.emp_id = m1.manager_id\nLEFT JOIN emp m3 ON m3.emp_id = m2.manager_id\nORDER BY e.emp_id"
+    }
+  }
+}

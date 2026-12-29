@@ -1,0 +1,28 @@
+{
+  "kind": "sql",
+  "view": "nested/sets",
+  "title": "Seats on 16 January: offered and taken",
+  "hint": "Take ALL away, and look at CC.",
+  "data": {
+    "db": "railway",
+    "asks": {
+      "a": "SELECT s.class FROM run r JOIN seat s ON s.train_no = r.train_no WHERE r.day = '2027-01-16' ORDER BY 1",
+      "b": "SELECT s.class FROM booking b JOIN seat s ON s.train_no = b.train_no AND s.seat_no = b.seat_no WHERE b.day = '2027-01-16' AND b.status = 'CNF' ORDER BY 1",
+      "UNION": "(SELECT s.class FROM run r JOIN seat s ON s.train_no = r.train_no WHERE r.day = '2027-01-16') UNION (SELECT s.class FROM booking b JOIN seat s ON s.train_no = b.train_no AND s.seat_no = b.seat_no WHERE b.day = '2027-01-16' AND b.status = 'CNF') ORDER BY 1",
+      "INTERSECT": "(SELECT s.class FROM run r JOIN seat s ON s.train_no = r.train_no WHERE r.day = '2027-01-16') INTERSECT (SELECT s.class FROM booking b JOIN seat s ON s.train_no = b.train_no AND s.seat_no = b.seat_no WHERE b.day = '2027-01-16' AND b.status = 'CNF') ORDER BY 1",
+      "EXCEPT": "(SELECT s.class FROM run r JOIN seat s ON s.train_no = r.train_no WHERE r.day = '2027-01-16') EXCEPT (SELECT s.class FROM booking b JOIN seat s ON s.train_no = b.train_no AND s.seat_no = b.seat_no WHERE b.day = '2027-01-16' AND b.status = 'CNF') ORDER BY 1",
+      "UNION ALL": "(SELECT s.class FROM run r JOIN seat s ON s.train_no = r.train_no WHERE r.day = '2027-01-16') UNION ALL (SELECT s.class FROM booking b JOIN seat s ON s.train_no = b.train_no AND s.seat_no = b.seat_no WHERE b.day = '2027-01-16' AND b.status = 'CNF') ORDER BY 1",
+      "INTERSECT ALL": "(SELECT s.class FROM run r JOIN seat s ON s.train_no = r.train_no WHERE r.day = '2027-01-16') INTERSECT ALL (SELECT s.class FROM booking b JOIN seat s ON s.train_no = b.train_no AND s.seat_no = b.seat_no WHERE b.day = '2027-01-16' AND b.status = 'CNF') ORDER BY 1",
+      "EXCEPT ALL": "(SELECT s.class FROM run r JOIN seat s ON s.train_no = r.train_no WHERE r.day = '2027-01-16') EXCEPT ALL (SELECT s.class FROM booking b JOIN seat s ON s.train_no = b.train_no AND s.seat_no = b.seat_no WHERE b.day = '2027-01-16' AND b.status = 'CNF') ORDER BY 1"
+    },
+    "names": [
+      "offered",
+      "taken"
+    ],
+    "op": "EXCEPT ALL",
+    "end": {
+      "EXCEPT ALL": "One CC seat and one SL seat are still free. In 3A both are taken: 2 − 2 = 0.",
+      "EXCEPT": "No row at all: each class is taken at least once, and one copy on the right is enough. The two free seats are lost."
+    }
+  }
+}

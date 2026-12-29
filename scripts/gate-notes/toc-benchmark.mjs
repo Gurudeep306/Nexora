@@ -112,6 +112,8 @@ export function lessonProblems(source, { practice = [], years = {}, shortcuts, f
       else if (t.length > LIMITS.title) say(`the title “${t}” is over ${LIMITS.title} characters`)
     }
     if (!pyqs.length && !own.length && !/\*\*Spot it:\*\*/.test(s)) continue // not a category
+    // A timed test alone is not a category either.
+    if (!pyqs.length && !/\*\*Spot it:\*\*/.test(s) && !/^:{3,}practice\{/m.test(s.replace(/^(:{4,})mock\{[^]*?^\1$/gm, ''))) continue
     if (!/\*\*Spot it:\*\*/.test(s)) say('a category starts with **Spot it:**, the words in a question that give it away')
     const more = [...s.matchAll(MORE)]
     const levels = more.map(([, , head]) => ['easy', 'medium', 'gate'].indexOf(attr(head, 'level')))

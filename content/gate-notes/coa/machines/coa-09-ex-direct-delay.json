@@ -1,0 +1,14 @@
+{
+ "kind": "computer",
+ "view": "cache/delay",
+ "title": "One comparator, no choice",
+ "data": {
+  "bits": 32,
+  "size": 65536,
+  "block": 64,
+  "ways": 1,
+  "perBit": 0.05,
+  "mux": 0.4,
+  "read": 1.0
+ }
+}

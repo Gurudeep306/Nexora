@@ -1,0 +1,29 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "A join that repeats nothing",
+  "data": {
+    "db": "railway",
+    "names": [
+      "IN",
+      "JOIN"
+    ],
+    "asks": {
+      "a": "SELECT b.pnr, b.train_no\nFROM booking b\nWHERE b.train_no IN (SELECT train_no FROM train\n                     WHERE from_code = 'MMCT')",
+      "b": "SELECT b.pnr, b.train_no\nFROM booking b\nJOIN train t ON t.train_no = b.train_no\nWHERE t.from_code = 'MMCT'"
+    },
+    "say": [
+      "Bookings on a train from Mumbai.",
+      "train_no is the key of train, so a booking finds one train and no second one.",
+      "The same rows. The list side is a key, so the join cannot repeat anything."
+    ],
+    "lit": [
+      [
+        "b.train_no IN"
+      ],
+      [
+        "t.train_no = b.train_no"
+      ]
+    ]
+  }
+}

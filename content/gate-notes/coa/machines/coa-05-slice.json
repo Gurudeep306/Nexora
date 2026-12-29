@@ -1,0 +1,8 @@
+{
+ "kind": "computer",
+ "view": "alu/slice",
+ "title": "One bit of an ALU, live",
+ "hint": "Tap a, b, c, S1 or S0. All three circuits work all the time.",
+ "wide": true,
+ "data": {}
+}

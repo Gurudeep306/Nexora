@@ -1,0 +1,8 @@
+{
+  "kind": "computer",
+  "view": "modern/lost",
+  "title": "Two cores count visitors",
+  "wide": true,
+  "hint": "Choose how the adding is done.",
+  "data": {}
+}

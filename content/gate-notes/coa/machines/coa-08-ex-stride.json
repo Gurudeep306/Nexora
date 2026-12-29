@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "memory/stride",
+ "title": "Every sixth word",
+ "hint": "Which steps meet all banks?",
+ "data": {
+  "step": 6,
+  "banks": 16
+ }
+}

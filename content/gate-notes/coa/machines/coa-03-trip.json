@@ -1,0 +1,270 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "A plane that is twice as fast",
+ "wide": true,
+ "hint": "How long would it take with a plane that needs no time at all?",
+ "data": {
+  "steps": [
+   {
+    "title": "The whole journey takes 6 hours",
+    "why": "Two hours to the airport, two hours in the air, two hours to the hotel.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "lanes",
+      "rows": [
+       {
+        "id": "r0",
+        "name": "old plane"
+       },
+       {
+        "id": "r1",
+        "name": "new plane"
+       }
+      ],
+      "bars": [
+       {
+        "id": "b0",
+        "row": "r0",
+        "from": 0,
+        "to": 2,
+        "name": "to the airport",
+        "tone": "seen",
+        "short": "2 h"
+       },
+       {
+        "id": "b1",
+        "row": "r0",
+        "from": 2,
+        "to": 4,
+        "name": "flight",
+        "tone": "done",
+        "short": "2 h"
+       },
+       {
+        "id": "b2",
+        "row": "r0",
+        "from": 4,
+        "to": 6,
+        "name": "to the hotel",
+        "tone": "seen",
+        "short": "2 h"
+       }
+      ],
+      "span": 7,
+      "unit": "h"
+     }
+    ]
+   },
+   {
+    "title": "A new plane, twice as fast",
+    "why": "The way to the airport is as long as ever.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "lanes",
+      "rows": [
+       {
+        "id": "r0",
+        "name": "old plane"
+       },
+       {
+        "id": "r1",
+        "name": "new plane"
+       }
+      ],
+      "bars": [
+       {
+        "id": "b0",
+        "row": "r0",
+        "from": 0,
+        "to": 2,
+        "name": "to the airport",
+        "tone": "seen",
+        "short": "2 h"
+       },
+       {
+        "id": "b1",
+        "row": "r0",
+        "from": 2,
+        "to": 4,
+        "name": "flight",
+        "tone": "done",
+        "short": "2 h"
+       },
+       {
+        "id": "b2",
+        "row": "r0",
+        "from": 4,
+        "to": 6,
+        "name": "to the hotel",
+        "tone": "seen",
+        "short": "2 h"
+       },
+       {
+        "id": "b3",
+        "row": "r1",
+        "from": 0,
+        "to": 2,
+        "name": "to the airport",
+        "tone": "seen",
+        "short": "2 h"
+       }
+      ],
+      "span": 7,
+      "unit": "h"
+     }
+    ]
+   },
+   {
+    "title": "The flight takes 1 hour now",
+    "why": "Here the new plane does what it promises: half the time.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "lanes",
+      "rows": [
+       {
+        "id": "r0",
+        "name": "old plane"
+       },
+       {
+        "id": "r1",
+        "name": "new plane"
+       }
+      ],
+      "bars": [
+       {
+        "id": "b0",
+        "row": "r0",
+        "from": 0,
+        "to": 2,
+        "name": "to the airport",
+        "tone": "seen",
+        "short": "2 h"
+       },
+       {
+        "id": "b1",
+        "row": "r0",
+        "from": 2,
+        "to": 4,
+        "name": "flight",
+        "tone": "done",
+        "short": "2 h"
+       },
+       {
+        "id": "b2",
+        "row": "r0",
+        "from": 4,
+        "to": 6,
+        "name": "to the hotel",
+        "tone": "seen",
+        "short": "2 h"
+       },
+       {
+        "id": "b3",
+        "row": "r1",
+        "from": 0,
+        "to": 2,
+        "name": "to the airport",
+        "tone": "seen",
+        "short": "2 h"
+       },
+       {
+        "id": "b4",
+        "row": "r1",
+        "from": 2,
+        "to": 3,
+        "name": "1 h",
+        "tone": "now",
+        "short": ""
+       }
+      ],
+      "span": 7,
+      "unit": "h"
+     }
+    ]
+   },
+   {
+    "title": "5 hours instead of 6",
+    "why": "The passenger arrives 1.2 times as fast, not 2 times. The rest of the way does not care about the plane.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "lanes",
+      "rows": [
+       {
+        "id": "r0",
+        "name": "old plane"
+       },
+       {
+        "id": "r1",
+        "name": "new plane"
+       }
+      ],
+      "bars": [
+       {
+        "id": "b0",
+        "row": "r0",
+        "from": 0,
+        "to": 2,
+        "name": "to the airport",
+        "tone": "seen",
+        "short": "2 h"
+       },
+       {
+        "id": "b1",
+        "row": "r0",
+        "from": 2,
+        "to": 4,
+        "name": "flight",
+        "tone": "done",
+        "short": "2 h"
+       },
+       {
+        "id": "b2",
+        "row": "r0",
+        "from": 4,
+        "to": 6,
+        "name": "to the hotel",
+        "tone": "seen",
+        "short": "2 h"
+       },
+       {
+        "id": "b3",
+        "row": "r1",
+        "from": 0,
+        "to": 2,
+        "name": "to the airport",
+        "tone": "seen",
+        "short": "2 h"
+       },
+       {
+        "id": "b4",
+        "row": "r1",
+        "from": 2,
+        "to": 3,
+        "name": "1 h",
+        "tone": "now",
+        "short": ""
+       },
+       {
+        "id": "b5",
+        "row": "r1",
+        "from": 3,
+        "to": 5,
+        "name": "to the hotel",
+        "tone": "seen",
+        "short": "2 h"
+       }
+      ],
+      "span": 7,
+      "unit": "h"
+     }
+    ],
+    "result": "6 ÷ 5 = 1.2"
+   }
+  ]
+ }
+}

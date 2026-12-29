@@ -1,0 +1,25 @@
+{
+  "kind": "sql",
+  "view": "rows/choices",
+  "title": "The same three tests, three meanings",
+  "hint": "Watch the fare of 2150.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "choices": [
+      {
+        "label": "Condition",
+        "options": [
+          "no brackets",
+          "brackets",
+          "NOT with brackets"
+        ]
+      }
+    ],
+    "runs": {
+      "0": "SELECT train_no, class, amount\nFROM fare\nWHERE class = '2A' OR class = '3A' AND amount < 1200",
+      "1": "SELECT train_no, class, amount\nFROM fare\nWHERE (class = '2A' OR class = '3A') AND amount < 1200",
+      "2": "SELECT train_no, class, amount\nFROM fare\nWHERE NOT (class = '2A' OR class = '3A')"
+    }
+  }
+}

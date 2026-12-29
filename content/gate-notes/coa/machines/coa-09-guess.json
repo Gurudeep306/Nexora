@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "cache/guess",
+ "title": "Hit or miss? You say it",
+ "wide": true,
+ "data": {
+  "list": "8, 9, 20, 10, 21, 11, 12, 8",
+  "lines": 4,
+  "ways": 4,
+  "per": 4
+ }
+}

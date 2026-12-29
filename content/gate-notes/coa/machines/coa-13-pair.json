@@ -1,0 +1,8 @@
+{
+  "kind": "computer",
+  "view": "evolution/pair",
+  "title": "One fast core, or more slow ones",
+  "wide": true,
+  "hint": "Change the speed and the number of cores.",
+  "data": {}
+}

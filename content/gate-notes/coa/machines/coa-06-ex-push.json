@@ -1,0 +1,29 @@
+{
+ "kind": "computer",
+ "view": "control/list",
+ "title": "A push",
+ "wide": true,
+ "data": {
+  "own": false,
+  "regs": {
+   "SP": "40",
+   "MAR": "",
+   "MDR": "",
+   "R1": "77"
+  },
+  "mem": {
+   "39": "0",
+   "40": "5"
+  },
+  "tries": [
+   {
+    "name": "x",
+    "lines": [
+     "SP <- SP - 1",
+     "MAR <- SP; MDR <- R1",
+     "M[MAR] <- MDR"
+    ]
+   }
+  ]
+ }
+}

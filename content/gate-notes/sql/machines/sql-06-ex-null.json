@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Trains that are nobody's return train",
+  "hint": "Two trains have no return train: return_no is NULL there.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "NOT IN",
+      "EXCEPT"
+    ],
+    "asks": {
+      "a": "SELECT train_no FROM train\nWHERE train_no NOT IN\n  (SELECT return_no FROM train)",
+      "b": "SELECT train_no FROM train\nEXCEPT\nSELECT return_no FROM train"
+    },
+    "say": [
+      "The list holds a NULL. So NOT IN is never true, and nothing is printed.",
+      "EXCEPT asks whether an equal row is on the right. The NULL takes away nothing but another NULL.",
+      "Set operations treat two NULLs as the same. An = in WHERE does not."
+    ],
+    "lit": [
+      [
+        "NOT IN#2"
+      ],
+      [
+        "EXCEPT#2"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "“Different”, with NULL as a value",
+  "hint": "Look for Imran (4) again.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "<>",
+      "IS DISTINCT FROM"
+    ],
+    "asks": {
+      "a": "SELECT pid, phone\nFROM passenger\nWHERE phone <> '90000 11003'\nORDER BY pid",
+      "b": "SELECT pid, phone\nFROM passenger\nWHERE phone IS DISTINCT FROM '90000 11003'\nORDER BY pid"
+    },
+    "lit": [
+      [
+        "phone <> '90000 11003'"
+      ],
+      [
+        "phone IS DISTINCT FROM '90000 11003'"
+      ]
+    ],
+    "say": [
+      "Six rows. The unknown phone may be this number, so its row goes.",
+      "Seven rows. Here NULL counts as one more value, different from every number.",
+      "The second asks “do the two cells look different?”. Most people mean this."
+    ]
+  }
+}

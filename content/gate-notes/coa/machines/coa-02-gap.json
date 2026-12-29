@@ -1,0 +1,66 @@
+{
+ "kind": "computer",
+ "view": "cpu/gap",
+ "title": "Fill the three gaps",
+ "wide": true,
+ "data": {
+  "ask": "for (i = 0; i < 3; i++) a[i] = b[i] * 2; Choose the operands. Your program is really run.",
+  "clue": "In N16 every number takes one box, so the next element is one box further on.",
+  "lines": [
+   "LI R1, b",
+   "LI R2, a",
+   "first: LI R3, 3",
+   "loop: LOAD R4, 0(R1)",
+   "ADD R4, R4, {U1}",
+   "STORE R4, 0(R2)",
+   "ADDI R1, R1, 1",
+   "ADDI R2, R2, {U2}",
+   "ADDI R3, R3, -1",
+   "BNE R3, R0, {U3}",
+   "HALT",
+   "b: 5",
+   "7",
+   "9",
+   "a: 0",
+   "0",
+   "0"
+  ],
+  "gaps": [
+   {
+    "key": "U1",
+    "options": [
+     "R4",
+     "R1",
+     "R0"
+    ]
+   },
+   {
+    "key": "U2",
+    "options": [
+     "1",
+     "2",
+     "4"
+    ]
+   },
+   {
+    "key": "U3",
+    "options": [
+     "first",
+     "loop"
+    ]
+   }
+  ],
+  "answer": {
+   "U1": "R4",
+   "U2": "1",
+   "U3": "loop"
+  },
+  "name": "a",
+  "at": "a",
+  "want": [
+   10,
+   14,
+   18
+  ]
+ }
+}

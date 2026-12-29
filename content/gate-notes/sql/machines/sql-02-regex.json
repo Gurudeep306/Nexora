@@ -1,0 +1,28 @@
+{
+  "kind": "sql",
+  "view": "rows/choices",
+  "title": "Six phone numbers, typed by six people",
+  "hint": "~ is true as soon as the pattern is found somewhere.",
+  "wide": true,
+  "data": {
+    "db": "empty",
+    "choices": [
+      {
+        "label": "Condition",
+        "options": [
+          "phone ~ '[0-9]{5}'",
+          "phone ~ '^[0-9]{5} [0-9]{5}$'",
+          "phone !~ '[0-9]'",
+          "phone ~ '^[+]'"
+        ]
+      }
+    ],
+    "runs": {
+      "0": "SELECT id, phone\nFROM contact\nWHERE phone ~ '[0-9]{5}'",
+      "1": "SELECT id, phone\nFROM contact\nWHERE phone ~ '^[0-9]{5} [0-9]{5}$'",
+      "2": "SELECT id, phone\nFROM contact\nWHERE phone !~ '[0-9]'",
+      "3": "SELECT id, phone\nFROM contact\nWHERE phone ~ '^[+]'"
+    },
+    "setup": "CREATE TABLE contact (id integer PRIMARY KEY, phone text);\nINSERT INTO contact VALUES (1, '90000 11001'), (2, '+91 90000 11002'), (3, '90000-11003'), (4, '9000 11004'), (5, 'call me'), (6, 'x90000 11006');"
+  }
+}

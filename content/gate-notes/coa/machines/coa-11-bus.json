@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "io/bus",
+ "title": "The bus changes hands",
+ "hint": "Choose the mode.",
+ "wide": true,
+ "data": {
+  "mode": "burst"
+ }
+}

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "refresh-share",
+    "name": "Time lost for refreshing",
+    "tex": "\\text{share lost} = \\frac{\\text{rows} \\times \\text{time for one row}}{\\text{refresh period}}",
+    "when": "every row is refreshed once in a period, all chips together",
+    "wrong": "multiplying by the number of chips, or answering the share that is left",
+    "lesson": "memory-cells",
+    "derive": "fig-refresh",
+    "example": "ex-refresh"
+  },
+  {
+    "id": "address-lines",
+    "name": "Address lines of a memory",
+    "tex": "\\text{address lines} = \\lceil \\log_2 W \\rceil",
+    "when": "every one of the W words has a number",
+    "wrong": "counting the width of a word into it",
+    "lesson": "memory-from-chips",
+    "derive": "fig-lines",
+    "example": "ex-lines"
+  },
+  {
+    "id": "memory-capacity",
+    "name": "Capacity of a memory",
+    "tex": "\\text{capacity} = W \\cdot b\\ \\text{bits}",
+    "when": "W words with b bits each",
+    "wrong": "reading 64K × 8 as bytes on both sides",
+    "lesson": "memory-from-chips",
+    "derive": "fig-lines",
+    "example": "ex-lines"
+  },
+  {
+    "id": "chip-count",
+    "name": "Number of chips",
+    "tex": "\\text{chips} = \\left\\lceil \\frac{W}{w} \\right\\rceil \\times \\left\\lceil \\frac{b}{c} \\right\\rceil",
+    "when": "W × b out of chips w × c; round up in each direction",
+    "wrong": "dividing bits by bits when the chips do not fit exactly",
+    "lesson": "memory-from-chips",
+    "derive": "fig-grid",
+    "example": "ex-count"
+  },
+  {
+    "id": "chip-range",
+    "name": "Last address of a chip",
+    "tex": "\\text{highest} = \\text{lowest} + 2^n - 1",
+    "when": "n free lines, all of them at the low end",
+    "wrong": "forgetting the minus one, or a line that is not decoded",
+    "lesson": "address-decoding",
+    "derive": "fig-select",
+    "example": "ex-range"
+  },
+  {
+    "id": "bank-number",
+    "name": "Bank of a word",
+    "tex": "\\text{bank} = \\text{word} \\bmod m",
+    "when": "low-order interleaving over m banks",
+    "wrong": "using it for high-order interleaving",
+    "lesson": "interleaving",
+    "derive": "fig-deal",
+    "example": "ex-word"
+  },
+  {
+    "id": "bank-place",
+    "name": "Place inside the bank",
+    "tex": "\\text{place in it} = \\left\\lfloor \\frac{\\text{word}}{m} \\right\\rfloor",
+    "when": "low-order interleaving over m banks",
+    "wrong": "exchanging it with the bank",
+    "lesson": "interleaving",
+    "derive": "fig-deal",
+    "example": "ex-word"
+  },
+  {
+    "id": "banks-met",
+    "name": "Banks that a step meets",
+    "tex": "\\text{banks met} = \\frac{m}{\\gcd(k, m)}",
+    "when": "every k-th word is read, low-order interleaving",
+    "wrong": "thinking that every step uses all banks",
+    "lesson": "interleaving",
+    "derive": "fig-stride",
+    "example": "ex-stride"
+  },
+  {
+    "id": "block-time",
+    "name": "Time for a block from several banks",
+    "tex": "T = \\text{address} + \\text{rounds} \\times \\text{bank time} + \\text{words} \\times \\text{bus time}",
+    "when": "a round begins when the last word of the one before has left",
+    "wrong": "multiplying the bank time by the words, or the bus time by the rounds",
+    "lesson": "interleaving",
+    "derive": "fig-burst",
+    "example": "ex-block"
+  },
+  {
+    "id": "average-in-turn",
+    "name": "Average time, asked in turn",
+    "tex": "T = t_1 + (1 - h_1)\\, t_2",
+    "when": "the second level is asked only after a miss",
+    "wrong": "leaving out the first level for the misses",
+    "lesson": "memory-hierarchy",
+    "derive": "fig-falls",
+    "example": "ex-two"
+  },
+  {
+    "id": "average-at-once",
+    "name": "Average time, asked at once",
+    "tex": "T = h_1 t_1 + (1 - h_1)\\, t_2",
+    "when": "both levels are asked at the same moment",
+    "wrong": "using it when the second level is asked after a miss",
+    "lesson": "memory-hierarchy",
+    "derive": "fig-ex-once",
+    "example": "ex-once"
+  },
+  {
+    "id": "average-three",
+    "name": "Average time over three levels",
+    "tex": "T = t_1 + (1-h_1)\\bigl(t_2 + (1-h_2)\\, t_3\\bigr)",
+    "when": "asked in turn; each hit ratio counts what reaches its level",
+    "wrong": "using hit ratios of all requests as if they were local",
+    "lesson": "memory-hierarchy",
+    "derive": "fig-ex-three",
+    "example": "ex-three"
+  }
+]

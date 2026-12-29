@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "DISTINCT comes after the window",
+  "hint": "The window makes its numbers first, then equal rows are thrown away.",
+  "data": {
+    "db": "company",
+    "sql": "SELECT DISTINCT dept_id,\n  count(*) OVER (PARTITION BY dept_id)\n    AS people\nFROM emp\nWHERE dept_id IN (20, 30)"
+  }
+}

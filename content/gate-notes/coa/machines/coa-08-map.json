@@ -1,0 +1,30 @@
+{
+ "kind": "computer",
+ "view": "memory/map",
+ "title": "Chips in the address space",
+ "hint": "Type an address of your own.",
+ "wide": true,
+ "data": {
+  "bits": 16,
+  "parts": [
+   {
+    "name": "ROM",
+    "size": 8192
+   },
+   {
+    "name": "RAM 1",
+    "size": 16384
+   },
+   {
+    "name": "RAM 2",
+    "size": 16384
+   }
+  ],
+  "tries": [
+   "1ABC",
+   "5000",
+   "3000",
+   "F000"
+  ]
+ }
+}

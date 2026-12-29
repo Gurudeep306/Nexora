@@ -1,0 +1,8 @@
+{
+  "kind": "computer",
+  "view": "evolution/switch",
+  "title": "A switch that a switch can move",
+  "wide": true,
+  "hint": "Choose how it is made, and watch what has to move.",
+  "data": {}
+}

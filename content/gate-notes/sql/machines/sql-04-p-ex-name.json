@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "The same name, two people",
+  "hint": "The key tells them apart. Without it everybody would find a partner: themselves.",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT a.name, a.pid, b.pid AS other\nFROM passenger a\nJOIN passenger b ON b.name = a.name\n                AND a.pid < b.pid"
+  }
+}

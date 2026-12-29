@@ -1,0 +1,275 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "Who is at the station first?",
+ "wide": true,
+ "hint": "What would have to change for Ravi to win?",
+ "data": {
+  "steps": [
+   {
+    "title": "Both walk the same way",
+    "why": "Ravi has long legs and needs fewer steps. Asha has short ones. Is Ravi there first?",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "",
+       "steps",
+       "s for a step",
+       "time"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "Asha",
+         "",
+         "",
+         ""
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "Ravi",
+         "",
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     {
+      "id": "l",
+      "kind": "lanes",
+      "rows": [
+       {
+        "id": "r0",
+        "name": "Asha"
+       },
+       {
+        "id": "r1",
+        "name": "Ravi"
+       }
+      ],
+      "bars": [],
+      "span": 30,
+      "unit": "min"
+     }
+    ]
+   },
+   {
+    "title": "Asha: 600 steps of 2 seconds",
+    "why": "600 · 2 = 1200 seconds, that is 20 minutes.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "",
+       "steps",
+       "s for a step",
+       "time"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "Asha",
+         "600",
+         "2",
+         "20 minutes"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "Ravi",
+         "",
+         "",
+         ""
+        ]
+       }
+      ]
+     },
+     {
+      "id": "l",
+      "kind": "lanes",
+      "rows": [
+       {
+        "id": "r0",
+        "name": "Asha"
+       },
+       {
+        "id": "r1",
+        "name": "Ravi"
+       }
+      ],
+      "bars": [
+       {
+        "id": "b0",
+        "row": "r0",
+        "from": 0,
+        "to": 20,
+        "name": "20 min",
+        "tone": "now",
+        "short": "20"
+       }
+      ],
+      "span": 30,
+      "unit": "min"
+     }
+    ]
+   },
+   {
+    "title": "Ravi: 400 steps of 4 seconds",
+    "why": "He takes long, slow steps. 400 · 4 = 1600 seconds, nearly 27 minutes.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "",
+       "steps",
+       "s for a step",
+       "time"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "Asha",
+         "600",
+         "2",
+         "20 minutes"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "Ravi",
+         "400",
+         "4",
+         "26.7 minutes"
+        ],
+        "tone": "now"
+       }
+      ]
+     },
+     {
+      "id": "l",
+      "kind": "lanes",
+      "rows": [
+       {
+        "id": "r0",
+        "name": "Asha"
+       },
+       {
+        "id": "r1",
+        "name": "Ravi"
+       }
+      ],
+      "bars": [
+       {
+        "id": "b0",
+        "row": "r0",
+        "from": 0,
+        "to": 20,
+        "name": "20 min",
+        "tone": "done",
+        "short": "20"
+       },
+       {
+        "id": "b1",
+        "row": "r1",
+        "from": 0,
+        "to": 26.67,
+        "name": "27 min",
+        "tone": "now",
+        "short": "27"
+       }
+      ],
+      "span": 30,
+      "unit": "min"
+     }
+    ]
+   },
+   {
+    "title": "Fewer steps, and later",
+    "why": "Neither the number of steps nor their speed decides alone. Only the product does.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "",
+       "steps",
+       "s for a step",
+       "time"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "Asha",
+         "600",
+         "2",
+         "20 minutes"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "Ravi",
+         "400",
+         "4",
+         "26.7 minutes"
+        ],
+        "tone": "now"
+       }
+      ]
+     },
+     {
+      "id": "l",
+      "kind": "lanes",
+      "rows": [
+       {
+        "id": "r0",
+        "name": "Asha"
+       },
+       {
+        "id": "r1",
+        "name": "Ravi"
+       }
+      ],
+      "bars": [
+       {
+        "id": "b0",
+        "row": "r0",
+        "from": 0,
+        "to": 20,
+        "name": "20 min",
+        "tone": "done",
+        "short": "20"
+       },
+       {
+        "id": "b1",
+        "row": "r1",
+        "from": 0,
+        "to": 26.67,
+        "name": "27 min",
+        "tone": "seen",
+        "short": "27"
+       }
+      ],
+      "span": 30,
+      "unit": "min"
+     }
+    ],
+    "result": "time = steps · time of one step"
+   }
+  ]
+ }
+}

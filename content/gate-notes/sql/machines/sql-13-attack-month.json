@@ -1,0 +1,10 @@
+{
+ "kind": "sql",
+ "view": "lens/steps",
+ "title": "The largest count, and who else has it",
+ "hint": "Two months share the first place. LIMIT 1 would show one of them.",
+ "data": {
+  "db": "shop",
+  "sql": "WITH monthly AS (\n  SELECT to_char(ordered, 'YYYY-MM') AS month, count(*) AS orders\n  FROM orders GROUP BY 1\n)\nSELECT month, orders FROM monthly\nWHERE orders = (SELECT max(orders) FROM monthly)\nORDER BY month"
+ }
+}

@@ -1,0 +1,22 @@
+{
+  "kind": "sql",
+  "view": "rows/errors",
+  "title": "A count in WHERE",
+  "hint": "The groups do not exist yet.",
+  "data": {
+    "db": "railway",
+    "broken": [
+      {
+        "name": "x",
+        "means": "WHERE looks at one row at a time, before any group exists. There is nothing to count yet.",
+        "say": "HAVING runs after GROUP BY. There each group can be counted."
+      }
+    ],
+    "script": [
+      "SELECT train_no, count(*) AS n\nFROM booking\nWHERE count(*) >= 3\nGROUP BY train_no\nORDER BY train_no"
+    ],
+    "asks": {
+      "0": "SELECT train_no, count(*) AS n\nFROM booking\nGROUP BY train_no\nHAVING count(*) >= 3\nORDER BY train_no"
+    }
+  }
+}

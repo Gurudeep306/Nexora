@@ -1,0 +1,39 @@
+{
+ "kind": "computer",
+ "view": "cpu/who",
+ "title": "Who does it?",
+ "wide": true,
+ "data": {
+  "ask": "The computer works out 30 + 12. Choose the part for each job.",
+  "clue": "Keep, move, calculate or give orders: which of the four is it?",
+  "parts": [
+   "ALU",
+   "register",
+   "control unit",
+   "PC",
+   "memory"
+  ],
+  "jobs": [
+   {
+    "what": "Adds 30 and 12",
+    "part": "ALU",
+    "because": "Calculating is done in one place only, the ALU."
+   },
+   {
+    "what": "Holds the 30 while the ALU works",
+    "part": "register",
+    "because": "Numbers in work wait in a register, inside the processor."
+   },
+   {
+    "what": "Reads the operation code",
+    "part": "control unit",
+    "because": "The control unit reads the code in IR and switches the parts on."
+   },
+   {
+    "what": "Knows where the next instruction stands",
+    "part": "PC",
+    "because": "That address is the only thing that PC holds."
+   }
+  ]
+ }
+}

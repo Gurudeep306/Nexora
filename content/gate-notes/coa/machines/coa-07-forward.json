@@ -1,0 +1,44 @@
+{
+ "kind": "computer",
+ "view": "hazards/run",
+ "title": "Straight from one stage to the next",
+ "wide": true,
+ "hint": "Switch forwarding off and compare the last line.",
+ "data": {
+  "machine": {
+   "forward": true
+  },
+  "toggles": [
+   "forward"
+  ],
+  "programs": [
+   {
+    "name": "ADD, then use",
+    "lines": [
+     "ADD R1, R2, R3",
+     "SUB R4, R1, R5",
+     "AND R6, R1, R7",
+     "OR R8, R1, R3"
+    ]
+   },
+   {
+    "name": "LOAD, then use",
+    "lines": [
+     "LOAD R1, 0(R2)",
+     "SUB R4, R1, R5",
+     "AND R6, R1, R7",
+     "OR R8, R1, R3"
+    ]
+   },
+   {
+    "name": "LOAD, one between",
+    "lines": [
+     "LOAD R1, 0(R2)",
+     "OR R8, R2, R3",
+     "SUB R4, R1, R5",
+     "AND R6, R1, R7"
+    ]
+   }
+  ]
+ }
+}

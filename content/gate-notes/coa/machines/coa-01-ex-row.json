@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "logic/ways",
+ "title": "Two switches in a row",
+ "hint": "Try all four settings.",
+ "data": {
+  "placed": "row",
+  "start": {
+   "A": "1",
+   "B": "0"
+  }
+ }
+}

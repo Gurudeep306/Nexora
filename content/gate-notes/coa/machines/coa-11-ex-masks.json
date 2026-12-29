@@ -1,0 +1,161 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "The mask of each handler",
+ "data": {
+  "steps": [
+   {
+    "title": "Source 1",
+    "why": "Nothing is stronger, so nothing may break in. Its mask is all zeros.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "Handler of",
+       "Mask 1 2 3 4",
+       "May break in"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "source 1",
+         "0 0 0 0",
+         "nobody"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "source 2",
+         "1 0 0 0",
+         "1"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "source 3",
+         "1 1 0 0",
+         "1, 2"
+        ]
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "source 4",
+         "1 1 1 0",
+         "1, 2, 3"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Source 2",
+    "why": "Only source 1 is stronger. Its own bit is 0 too, or it could interrupt itself.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "Handler of",
+       "Mask 1 2 3 4",
+       "May break in"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "source 1",
+         "0 0 0 0",
+         "nobody"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "source 2",
+         "1 0 0 0",
+         "1"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "source 3",
+         "1 1 0 0",
+         "1, 2"
+        ]
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "source 4",
+         "1 1 1 0",
+         "1, 2, 3"
+        ]
+       }
+      ]
+     }
+    ],
+    "result": "1000"
+   },
+   {
+    "title": "Source 4",
+    "why": "Everybody else is stronger. The ones form a staircase.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "Handler of",
+       "Mask 1 2 3 4",
+       "May break in"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "source 1",
+         "0 0 0 0",
+         "nobody"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "source 2",
+         "1 0 0 0",
+         "1"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "source 3",
+         "1 1 0 0",
+         "1, 2"
+        ]
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "source 4",
+         "1 1 1 0",
+         "1, 2, 3"
+        ],
+        "tone": "now"
+       }
+      ]
+     }
+    ],
+    "result": "1110"
+   }
+  ]
+ }
+}

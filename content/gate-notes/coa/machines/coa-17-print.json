@@ -1,0 +1,16 @@
+{
+  "kind": "computer",
+  "view": "chipmaking/print",
+  "title": "A pen or a stamp?",
+  "wide": true,
+  "hint": "Choose how many layers.",
+  "data": {
+    "field": [
+      26,
+      33
+    ],
+    "point": 13,
+    "perSecond": 1000000000.0,
+    "fields": 70
+  }
+}

@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "memory/water",
+ "title": "Six bits in glasses of water",
+ "hint": "Wait longer before you pour again.",
+ "wide": true,
+ "data": {
+  "every": 80
+ }
+}

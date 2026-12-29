@@ -1,0 +1,28 @@
+{
+  "kind": "sql",
+  "view": "groups/query",
+  "title": "Groups inside groups",
+  "hint": "Swap the two columns: do the groups change, or only the order of the columns?",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "asks": {
+      "rows": "SELECT pnr, train_no, day, status FROM booking ORDER BY pnr",
+      "check": "SELECT train_no, status, count(*) FROM booking GROUP BY train_no, status"
+    },
+    "table": "booking",
+    "keys": [
+      "train_no, status",
+      "status, train_no",
+      "train_no, day",
+      "train_no"
+    ],
+    "show": [
+      "count(*)"
+    ],
+    "soft": [
+      "pnr",
+      "day"
+    ]
+  }
+}

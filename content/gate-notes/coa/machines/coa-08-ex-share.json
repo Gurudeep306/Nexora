@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "memory/refresh",
+ "title": "What is left for reading?",
+ "hint": "Double the rows, and look at the last step.",
+ "data": {
+  "rows": 4096,
+  "ns": 200,
+  "ms": 4
+ }
+}

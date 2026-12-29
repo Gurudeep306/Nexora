@@ -1,0 +1,39 @@
+{
+ "kind": "computer",
+ "view": "cpu/passes",
+ "title": "The assembler goes through twice",
+ "wide": true,
+ "hint": "In which line would one pass alone get stuck?",
+ "data": {
+  "programs": [
+   {
+    "name": "A jump forward",
+    "lines": [
+     "LI R1, 3",
+     "BEQ R1, R0, end",
+     "OUT R1",
+     "end: HALT"
+    ]
+   },
+   {
+    "name": "A jump back",
+    "lines": [
+     "LI R1, 2",
+     "loop: OUT R1",
+     "ADDI R1, R1, -1",
+     "BNE R1, R0, loop",
+     "HALT"
+    ]
+   },
+   {
+    "name": "A named box",
+    "lines": [
+     "LOAD R1, n",
+     "OUT R1",
+     "HALT",
+     "n: 42"
+    ]
+   }
+  ]
+ }
+}

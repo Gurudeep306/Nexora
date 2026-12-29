@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "One row, or none at all",
+  "hint": "Is 13 more than 20?",
+  "data": {
+    "db": "railway",
+    "names": [
+      "Without HAVING",
+      "With HAVING"
+    ],
+    "asks": {
+      "a": "SELECT count(*)\nFROM payment",
+      "b": "SELECT count(*)\nFROM payment\nHAVING count(*) > 20"
+    },
+    "lit": [
+      [
+        "count(*)"
+      ],
+      [
+        "HAVING count(*) > 20"
+      ]
+    ],
+    "say": [
+      "One group, one row.",
+      "The only group does not pass, so nothing is left. Not 0, not NULL: no row.",
+      "This is the only way in which a total without GROUP BY gives no row."
+    ]
+  }
+}

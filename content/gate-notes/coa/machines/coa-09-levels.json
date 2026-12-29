@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "cache/levels",
+ "title": "What falls through two levels",
+ "hint": "Change a miss rate and watch the last bar.",
+ "wide": true,
+ "data": {
+  "many": 1000,
+  "m1": 10,
+  "m2": 20,
+  "t1": 1,
+  "t2": 10,
+  "t3": 100
+ }
+}

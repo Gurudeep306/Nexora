@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Put a list on top, take it away again",
+  "hint": "Three lists, one after the other.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "EXCEPT",
+      "EXCEPT ALL"
+    ],
+    "asks": {
+      "a": "SELECT city FROM passenger\nWHERE pid <= 4\nUNION ALL\nSELECT city FROM station\nWHERE city <> 'Bhopal'\nEXCEPT\nSELECT city FROM station",
+      "b": "SELECT city FROM passenger\nWHERE pid <= 4\nUNION ALL\nSELECT city FROM station\nWHERE city <> 'Bhopal'\nEXCEPT ALL\nSELECT city FROM station"
+    },
+    "say": [
+      "First UNION ALL: eight rows. Then every city with a station goes, with all its copies.",
+      "Here one copy of each city goes. Mumbai came three times and Jaipur twice.",
+      "UNION and EXCEPT have the same rank: they run from top to bottom."
+    ],
+    "lit": [
+      [
+        "EXCEPT#2"
+      ],
+      [
+        "EXCEPT ALL#2"
+      ]
+    ]
+  }
+}

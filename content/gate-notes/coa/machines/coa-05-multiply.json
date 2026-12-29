@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "alu/multiply",
+ "title": "Multiply with one adder",
+ "hint": "Bits move, M stays. Each used bit of Q makes room for one of the product.",
+ "wide": true,
+ "data": {
+  "m": 13,
+  "q": 11
+ }
+}

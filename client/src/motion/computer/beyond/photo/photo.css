@@ -1,0 +1,18 @@
+/* A picture with points to tap. */
+.ph { container-type: inline-size; color: var(--text); font-family: var(--font-ui); }
+.ph-stage { position: relative; overflow: hidden; border-radius: var(--r-md); background: #15171b; }
+.ph-stage img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; }
+.ph-dim { position: absolute; inset: 0; pointer-events: none; }
+.ph-point { position: absolute; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; transform: translate(-50%, -50%); cursor: pointer; }
+.ph-point i { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; border: 2px solid #fff; border-radius: 50%; background: rgb(12 14 18 / .55); box-shadow: 0 0 0 1px rgb(0 0 0 / .4); transform: translate(-50%, -50%); }
+.ph-point:hover i { background: rgb(255 255 255 / .55); }
+.ph-point[aria-pressed='true'] i { background: #fff; }
+.ph-point span { position: absolute; padding: 2px 8px; border-radius: var(--r-xs); background: rgb(12 14 18 / .78); color: #f3f4f6; font: 500 12px/1.5 var(--font-ui); white-space: nowrap; }
+.ph-point[aria-pressed='true'] span { background: #f6f7f8; color: #111317; }
+.ph-point span[data-side='right'] { left: 34px; top: 50%; transform: translateY(-50%); }
+.ph-point span[data-side='left'] { right: 34px; top: 50%; transform: translateY(-50%); }
+.ph-point span[data-side='top'] { left: 50%; bottom: 34px; transform: translateX(-50%); }
+.ph-point span[data-side='bottom'] { left: 50%; top: 34px; transform: translateX(-50%); }
+.ph-point:focus-visible { outline: 2px solid #fff; outline-offset: -4px; border-radius: 50%; }
+.ph .ph-says { min-height: 4.5em; margin: 0; padding-top: 12px; font-size: var(--t-ui); line-height: 1.5; text-align: left; }
+@container (max-width: 480px) { .ph .ph-says { min-height: 7.5em; } }

@@ -369,6 +369,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Ask what the other words of the block are for. They are **neighbours** of the word that missed, and they help only if a neighbour is needed next: spatial locality, B.\n\n- **Works when:** one feature of a cache has to be matched with one habit of programs.\n- **Fails when:** the feature is keeping a block after its first use. That serves the same word again: temporal.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -557,7 +558,8 @@
       "pitfalls": [
         "A \"stack pointer register\" is a convenience, not a requirement; a stack is just memory plus any pointer."
       ],
-      "verification": "MIPS uses `jal` (return address in register `ra`) and a GPR by convention as stack pointer, supporting nested calls and interrupts."
+      "verification": "MIPS uses `jal` (return address in register `ra`) and a GPR by convention as stack pointer, supporting nested calls and interrupts.",
+      "shortcut": "A stack needs an area of memory and an address. Any register or a place in memory can hold it. So nothing is lost: **D**.\n\n- **Works when:** the machine can load, store and jump to an address in a register.\n- **Fails when:** it could not jump to an address that was calculated. Then a return would be hard."
     },
     "cse-2001-a-11": {
       "approach": "Concept tested: **minimal SOP with many don't-cares**, on a map whose rows are $yz$ and columns $wx$. There is no essential PI, so compare covers by cost.",
@@ -1986,7 +1988,8 @@
       "pitfalls": [
         "Swapping base-register and indexed addressing."
       ],
-      "verification": "Consistent with standard COA texts."
+      "verification": "Consistent with standard COA texts.",
+      "shortcut": "Indexed – array (Y, I) and base register – code that can be moved (Z, II) are sure. **A** has both. An array parameter arrives as an address: indirect.\n\n- **Works when:** the list has only these three uses.\n- **Fails when:** “displacement” is meant by base register. Then a record would fit as well."
     },
     "cse-2001-a-35": {
       "approach": "Concept tested: radix complement in hex. Three hex digits are 12 bits, and the 16's complement in 3 digits is the 2's complement in 12 bits: $16^3 - 539$. Compute it as the F's complement plus 1.",
@@ -2322,7 +2325,8 @@
         "Ignoring that SP is 16-bit while the bus is 8-bit.",
         "Charging an extra cycle for SP ← SP − 1 — it is local."
       ],
-      "verification": "Lower bound: 3 bus transfers must precede the write, and the write is 2 cycles, so no schedule beats 5."
+      "verification": "Lower bound: 3 bus transfers must precede the write, and the write is 2 cycles, so no schedule beats 5.",
+      "shortcut": "Count crossings. The address has 16 bits and the bus 8: 2 cycles. The data: 1. The bus then waits for memory: 2. Together 5.\n\n- **Works when:** SP is changed locally, without the bus.\n- **Fails when:** SP has to go through the ALU. Then its halves cross again."
     },
     "cse-2001-a-39": {
       "approach": "BFS dequeues vertices in non-decreasing order of distance from r, but ties are possible.",
@@ -3610,6 +3614,7 @@
         "value": "$4096$ sets ($2^{12}$)",
         "matchesKey": true
       },
+      "shortcut": "Divide in powers of two: $2^{18}/2^4/2^2 = 2^{12} = 4096$ sets. The 32 bits of the address play no part.\n\n- **Works when:** size, block and ways are given in powers of two.\n- **Fails when:** you stop at $2^{14}$: those are the lines.",
       "pitfalls": [
         "Dividing by the block size only gives the number of lines (16384), not sets."
       ],
@@ -3640,6 +3645,7 @@
         "value": "16 bits",
         "matchesKey": true
       },
+      "shortcut": "One way has $256/4 = 64$ KB = $2^{16}$ bytes. Tag $= 32 - 16 = 16$ bits. The block of 16 bytes is not needed.\n\n- **Works when:** you need only the tag.\n- **Fails when:** index or offset is asked as well. They need the size of a block.",
       "pitfalls": [
         "Using the line count ($2^{14}$, 14 bits) as the index gives the direct-mapped tag (14 bits) instead."
       ],
@@ -3670,6 +3676,7 @@
         "value": "4 comparators, each 16 bits wide",
         "matchesKey": true
       },
+      "shortcut": "As many comparators as ways: **4**. Each is as wide as the tag: one way has 64 KB, so $32 - 16 = 16$ bits.\n\n- **Works when:** all tags of a set are compared at once.\n- **Fails when:** the cache is fully associative: then every line has a comparator.",
       "pitfalls": [
         "Not 4096 × 4: comparators are shared across sets, only the selected set is compared."
       ],
@@ -3698,6 +3705,7 @@
         "value": "4 bits",
         "matchesKey": true
       },
+      "shortcut": "Only the block counts: 16 bytes $= 2^4$, so 4 bits. Size, ways and address length play no part.\n\n- **Works when:** addresses name bytes.\n- **Fails when:** addresses name words. Then count the words of a block.",
       "pitfalls": [
         "Associativity does not change the offset width."
       ],
@@ -3727,6 +3735,7 @@
         "value": "$2^{14} \\times 16$ bits $= 32768$ bytes ($32$ KB)",
         "matchesKey": true
       },
+      "shortcut": "16 K lines with 16 bits (2 bytes) each: $16\\text{ K} \\times 2 = $ **32 KB**.\n\n- **Works when:** the tag is a whole number of bytes, and no extra bits are counted.\n- **Fails when:** valid or dirty bits are stored too. Then multiply in bits, and divide by 8 last.",
       "pitfalls": [
         "Valid/dirty bits are not asked — only tag bits."
       ],
@@ -4139,7 +4148,8 @@
       "pitfalls": [
         "sw has no destination register; r2 is a source (the value stored) together with r1."
       ],
-      "verification": "Checked all 6 ordered pairs (I1,I2), (I1,I3), (I1,I4), (I2,I3), (I2,I4), (I3,I4); (I2,I3) and (I3,I4) share no written register."
+      "verification": "Checked all 6 ordered pairs (I1,I2), (I1,I3), (I1,I4), (I2,I3), (I2,I4), (I3,I4); (I2,I3) and (I3,I4) share no written register.",
+      "shortcut": "One register at a time. r2: W1 R2 R3 R4. r4: R1 W2 R4. r3: R1 R2 W4. Read off: 4 RAW, 3 WAR, no WAW.\n\n- **Works when:** a STORE counts as a **reader** of its register.\n- **Fails when:** you take `sw r2` for a write to r2."
     },
     "cse-2001-b-60-b": {
       "approach": "Only RAW dependencies can become hazards in an in-order 5-stage pipeline. With write in the first half and read in the second half of a cycle, a RAW is a hazard only if the consumer's ID comes before the producer's WB cycle.",
@@ -4258,7 +4268,8 @@
             ]
           }
         ]
-      }
+      },
+      "shortcut": "Hazard = RAW with distance 1 or 2. 1→2, 1→3 and 2→4 are close. 1→4 has distance 3: written and read in the same cycle, no hazard.\n\n- **Works when:** writes come in the first phase, reads in the second.\n- **Fails when:** the register can be read only one cycle later. Then distance 3 is a hazard too."
     },
     "cse-2001-b-60-c": {
       "approach": "Every producer is an ALU instruction (sub), so its result exists at the end of EX; forwarding from the EX/MEM and MEM/WB latches reaches each consumer in time. Only a load-use RAW would need a stall, and there is none.",
@@ -4402,7 +4413,8 @@
             ]
           }
         ]
-      }
+      },
+      "shortcut": "Look for a LOAD in front of its user. There is none: only sub and sw. So every value is ready after EX in time. Yes.\n\n- **Works when:** forwarding goes to EX, and for sw also to MEM.\n- **Fails when:** a LOAD is followed directly by its user. Then one stall stays."
     },
     "cse-2001-b-61-a": {
       "approach": "Let $f(s)$ be the string printed by `abc(s)`. Each call prints the output of the suffix call twice and then its own first character, so build the output from the shortest suffix upward.",
@@ -5791,6 +5803,7 @@
         "value": "`SELECT regno FROM examinee WHERE score > (SELECT AVG(score) FROM examinee);`",
         "matchesKey": true
       },
+      "shortcut": "“Greater than the average” needs one value that no single row knows. Write that value as its own query in brackets, then compare: `score > (SELECT AVG(score) FROM examinee)`.\n\n- **Works when:** the average is taken over the whole table, so the inner query stands alone.\n- **Fails when:** the question says “the average **of the own class**”. Then the inner query needs `WHERE` with a value of the outer row.",
       "pitfalls": [
         "`WHERE score > AVG(score)` is illegal: aggregates cannot appear in WHERE without a subquery."
       ],
@@ -5820,6 +5833,7 @@
           "body": "A centre may have several such examinees, but it should be listed once."
         }
       ],
+      "shortcut": "The score is in `examinee`, the centre in `appears`. Two tables, one bridge: `regno`. A centre has many examinees and its code is all you print, so add `DISTINCT`.\n\n- **Works when:** the question lists the things that have **some** fitting row.\n- **Fails when:** it asks for centres where **every** examinee scored above 80. One good row does not prove that.",
       "answer": {
         "value": "`SELECT DISTINCT a.centr_code FROM appears a, examinee e WHERE a.regno = e.regno AND e.score > 80;`",
         "matchesKey": true

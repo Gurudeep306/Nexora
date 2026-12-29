@@ -1,0 +1,19 @@
+{
+ "kind": "computer",
+ "view": "cache/writes",
+ "title": "A notebook and the big ledger",
+ "hint": "A star marks a page that is newer than the ledger.",
+ "wide": true,
+ "data": {
+  "tries": [
+   "R 1, W 1, W 1, W 1, R 2"
+  ],
+  "lines": 1,
+  "names": {
+   "who": "Shop",
+   "cache": "Notebook",
+   "memory": "Ledger",
+   "block": "page"
+  }
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "kind": "computer",
+ "view": "revision/run",
+ "title": "Once more, from the fetch",
+ "wide": true,
+ "data": {
+  "act": 5
+ }
+}

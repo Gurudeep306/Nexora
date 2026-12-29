@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Four rows travel, or one",
+  "hint": "Both queries read the same four marks.",
+  "data": {
+    "db": "college",
+    "names": [
+      "All the marks",
+      "One number"
+    ],
+    "asks": {
+      "a": "SELECT marks\nFROM enrolled\nWHERE course_id = 'C1'\nORDER BY roll",
+      "b": "SELECT avg(marks)\nFROM enrolled\nWHERE course_id = 'C1'"
+    },
+    "lit": [
+      [
+        "marks"
+      ],
+      [
+        "avg(marks)"
+      ]
+    ],
+    "say": [
+      "Every mark is sent, and somebody has to add them up elsewhere. With a million students a million rows travel.",
+      "The database adds while it reads, and sends the result only. A million marks would still give one row.",
+      "The same rows were read. The difference is who does the adding, and how much is sent."
+    ]
+  }
+}

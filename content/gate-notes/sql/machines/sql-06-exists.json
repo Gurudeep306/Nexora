@@ -1,0 +1,34 @@
+{
+  "kind": "sql",
+  "view": "nested/each",
+  "title": "Is there one? The search stops at the first hit",
+  "hint": "Delhi has three trains. How many are read?",
+  "data": {
+    "db": "railway",
+    "stop": true,
+    "soft": [
+      "name"
+    ],
+    "asks": {
+      "outer": "SELECT code, city FROM station ORDER BY code",
+      "inner": "SELECT train_no, name, from_code FROM train ORDER BY train_no",
+      "pairs": "SELECT s.code, t.train_no FROM station s JOIN train t ON t.from_code = s.code ORDER BY 1, 2",
+      "answer": "SELECT s.code, EXISTS (SELECT * FROM train t WHERE t.from_code = s.code), EXISTS (SELECT * FROM train t WHERE t.from_code = s.code) FROM station s ORDER BY 1"
+    },
+    "names": [
+      "station s",
+      "train t"
+    ],
+    "query": "SELECT s.code, s.city\nFROM station s\nWHERE EXISTS (SELECT *\n              FROM train t\n              WHERE t.from_code = s.code)",
+    "borrow": "s.code",
+    "lend": [
+      "code",
+      "from_code"
+    ],
+    "back": "EXISTS",
+    "say": "A train that starts in {code} is found. That is enough: the rows after it need not be read, and its columns are of no interest.",
+    "none": "All six trains are read, and none starts in {code}. The inner answer is empty, so EXISTS is false.",
+    "start": "It needs the code of one station. EXISTS will ask only this: does the inner query give any row?",
+    "end": "Each station is printed once or not at all, also Delhi with its three trains."
+  }
+}

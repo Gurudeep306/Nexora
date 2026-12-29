@@ -1,0 +1,116 @@
+/*
+  Nexora Motion, system: the panel the Operating Systems figures add to those of
+  the network and the computer figures. The plan is docs/gate/os/LIVE.md. Panels
+  hold data, never pixels. No React here: the notes build loads it in Node.
+*/
+import { net, type NetLesson, type Tone } from '../network/picture.ts'
+
+export type { NetLesson, Tone }
+
+/** Somewhere a process can be: a queue, the processor, a device, "finished". */
+export interface Place {
+  id: string
+  name: string
+  /** How many cards stand side by side; the same through a run. */
+  slots: number
+  /** cpu: a processor chip under the card. pile: small cards without a bar, for those who are finished. */
+  look?: 'cpu' | 'pile'
+  /** A few words at the right end of its name line. */
+  note?: string
+  tone?: Tone
+}
+/** A process or a thread: the same card in the whole course. */
+export interface Job {
+  id: string
+  name: string
+  at: string
+  /** 0 is the front, at the right end, next to whatever comes after the place. */
+  slot: number
+  /** Work it still has, and work it began with: the bar. Left out: no bar. */
+  left?: number
+  total?: number
+  /** Written instead of `left`. */
+  v?: string
+  /** A small line under the name: "priority 3". */
+  sub?: string
+  tone?: Tone
+}
+/** Places with cards that move between them. An arrow runs from each place of a row to the next. */
+export interface PlacesPanel {
+  id: string
+  title?: string
+  beside?: boolean
+  kind: 'places'
+  places: Place[]
+  /** Which places stand side by side: on the page, and on a phone. The same through a run. */
+  wide: string[][]
+  narrow: string[][]
+  /** Short rows stand under the left end of the long one, not under the right. */
+  left?: boolean
+  jobs: Job[]
+}
+/** Lines of code side by side, with a bar at the line each thread stands at. */
+export interface ThreadsPanel {
+  id: string
+  title?: string
+  beside?: boolean
+  kind: 'threads'
+  /** The lines are the same through a run. `marks`: who stands at which line; a line number past the end is "finished". */
+  cols: { id: string; name: string; lines: string[]; /** The last line leads back to the first. */ again?: boolean; tone?: Tone; marks: { id: string; name?: string; line: number; tone?: Tone }[]; /** The key under the lines: a tap moves this thread. Greyed when `set` is left out. */ key?: { text: string; label: string; set?: { key: string; value: string } } }[]
+}
+/** One thing that is shared: a variable, a semaphore with its line, a buffer, what was printed. */
+export interface Cell {
+  id: string
+  name: string
+  v: string
+  /** A few small words under the name. */
+  note?: string
+  tone?: Tone
+  /** Belongs to one thread, not shared: drawn quieter. */
+  own?: boolean
+  /** A semaphore: who sleeps in its line, the front first, in this many places. */
+  line?: { slots: number; who: { id: string; name: string; tone?: Tone }[] }
+  /** A buffer: its places, the oldest item first. */
+  room?: { slots: number; items: { id: string; name: string; tone?: Tone }[] }
+}
+export interface SharedPanel {
+  id: string
+  title?: string
+  beside?: boolean
+  kind: 'shared'
+  cells: Cell[]
+}
+/** Answers the reader can tap: each plays the run that proves it. */
+export interface PicksPanel {
+  id: string
+  title?: string
+  beside?: boolean
+  kind: 'picks'
+  /** `share`: 0 to 1, a bar along the row. */
+  rows: { id: string; name: string; say: string; v?: string; /** The tone of `v` alone. */ vTone?: Tone; share?: number; tone?: Tone; set?: { key: string; value: string } }[]
+}
+/** A dinner table seen from above: a plate for each seat, a fork between every two. */
+export interface RoundPanel {
+  id: string
+  title?: string
+  beside?: boolean
+  kind: 'round'
+  /** Clockwise from the top. `set`: a tap on the plate. */
+  seats: { id: string; name: string; eats?: boolean; tone?: Tone; tap?: { label: string; set: { key: string; value: string } } }[]
+  /** Fork i lies between seat i - 1 and seat i. `by`: the seat that holds it. */
+  forks: { name: string; by?: number }[]
+}
+/** Things with arrows between them; a small label stands on an arrow. */
+export interface GraphPanel {
+  id: string
+  title?: string
+  beside?: boolean
+  kind: 'graph'
+  /** `at`: column and row; the graph turns on a narrow stage. */
+  nodes: { id: string; name: string; at: [col: number, row: number]; tone?: Tone; tap?: { label: string; set: { key: string; value: string } } }[]
+  edges: { id: string; a: string; b: string; label?: string; tone?: Tone; /** The label's own tone. */ mark?: Tone }[]
+}
+export type SystemPanel = PlacesPanel | ThreadsPanel | SharedPanel | PicksPanel | RoundPanel | GraphPanel
+
+/** Writes a run: `const s = system('…'); s.step(title, why, [panels]); return s.done()`. */
+export const system = (title: string) => net(title, 'Operating Systems')

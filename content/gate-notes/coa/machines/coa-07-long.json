@@ -1,0 +1,44 @@
+{
+ "kind": "computer",
+ "view": "hazards/run",
+ "title": "Long work, and a value to wait for",
+ "wide": true,
+ "hint": "MUL needs 3 cycles in EX, DIV 5. Both programs, once with forwarding and once without.",
+ "data": {
+  "machine": {
+   "stages": [
+    "IF",
+    "ID",
+    "EX",
+    "WB"
+   ],
+   "mem": "",
+   "forward": true
+  },
+  "cycles": {
+   "MUL": 3,
+   "DIV": 5
+  },
+  "toggles": [
+   "forward"
+  ],
+  "programs": [
+   {
+    "name": "MUL, then a user",
+    "lines": [
+     "MUL R1, R2, R3",
+     "ADD R4, R1, R5",
+     "SUB R6, R4, R2"
+    ]
+   },
+   {
+    "name": "Independent",
+    "lines": [
+     "MUL R1, R2, R3",
+     "ADD R4, R2, R5",
+     "SUB R6, R5, R2"
+    ]
+   }
+  ]
+ }
+}

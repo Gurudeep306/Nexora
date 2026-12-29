@@ -1,0 +1,22 @@
+{
+  "kind": "sql",
+  "view": "rows/errors",
+  "title": "A test needs two sides",
+  "hint": "People say “2A or 3A”. SQL wants more words.",
+  "data": {
+    "db": "railway",
+    "broken": [
+      {
+        "name": "x",
+        "means": "Behind OR must stand something that is true or false. The text '3A' is neither.",
+        "say": "Each side is a whole test now. Shorter: class IN ('2A', '3A')."
+      }
+    ],
+    "script": [
+      "SELECT train_no, class\nFROM fare\nWHERE class = '2A' OR '3A'\nORDER BY train_no, class"
+    ],
+    "asks": {
+      "0": "SELECT train_no, class\nFROM fare\nWHERE class = '2A' OR class = '3A'\nORDER BY train_no, class"
+    }
+  }
+}

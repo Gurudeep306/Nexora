@@ -1,0 +1,30 @@
+{
+  "kind": "computer",
+  "view": "today/start",
+  "title": "From the button to the login",
+  "wide": true,
+  "data": {
+    "parts": [
+      {
+        "name": "Firmware",
+        "s": 6.898
+      },
+      {
+        "name": "Loader",
+        "s": 6.791
+      },
+      {
+        "name": "Kernel",
+        "s": 1.012
+      },
+      {
+        "name": "Finding the disk",
+        "s": 2.708
+      },
+      {
+        "name": "All programs",
+        "s": 8.208
+      }
+    ]
+  }
+}

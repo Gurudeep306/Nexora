@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Exactly two letters",
+  "hint": "Five codes. How many are two letters long?",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT code, name\nFROM station\nWHERE code LIKE '__'"
+  }
+}

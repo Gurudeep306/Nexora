@@ -1,0 +1,10 @@
+{
+ "kind": "sql",
+ "view": "lens/steps",
+ "title": "Everybody on the fifth step",
+ "data": {
+  "db": "company",
+  "rows": 7,
+  "sql": "SELECT name, salary\nFROM (\n  SELECT name, salary,\n    dense_rank() OVER (ORDER BY salary DESC) AS place\n  FROM emp\n) t\nWHERE place = 5"
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "memory/locality",
+ "title": "What a loop asks for",
+ "hint": "Let it read every 4th number.",
+ "wide": true,
+ "data": {
+  "items": 8
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "kind": "computer",
+ "view": "cpu/walk",
+ "title": "One step of two bytes",
+ "hint": "Which bytes does the second pass mix?",
+ "data": {
+  "b": [
+   3,
+   6,
+   9,
+   4
+  ],
+  "step": 2,
+  "shift": 3,
+  "steps": [
+   2,
+   4
+  ],
+  "shifts": [
+   3
+  ]
+ }
+}

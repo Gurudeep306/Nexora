@@ -1,0 +1,589 @@
+[
+  {
+    "id": "nx-sql-02-01-s01",
+    "title": "Cheap seats in 3A",
+    "level": "easy",
+    "db": "railway",
+    "tags": [
+      "WHERE"
+    ],
+    "ask": "Print `train_no` and `amount` of the fares in class `3A` that cost **at most 1200**.",
+    "hints": [
+      "Two tests that must both be true.",
+      "“At most” includes the number itself: `<=`."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT train_no, amount\nFROM fare\nWHERE class = '3A' AND amount <= 1200;"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT train_no, amount FROM fare WHERE class = '3A'",
+        "why": "The price is not tested yet."
+      },
+      {
+        "sql": "SELECT train_no, amount FROM fare WHERE class = '3A' AND amount < 1200",
+        "why": "A fare of exactly 1200 belongs to “at most 1200”."
+      },
+      {
+        "sql": "SELECT train_no, amount FROM fare WHERE class = '3A' OR amount <= 1200",
+        "why": "With `OR` one true test is enough. Cheap seats of other classes come in."
+      }
+    ],
+    "cases": [
+      {
+        "name": "a fare of exactly 1200",
+        "sql": "INSERT INTO fare VALUES (29101, '3A', 1200);"
+      },
+      {
+        "name": "no 3A",
+        "sql": "DELETE FROM payment; DELETE FROM booking; DELETE FROM seat; DELETE FROM fare WHERE class = '3A';"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-02-01-s02",
+    "title": "Two cities, one limit",
+    "level": "medium",
+    "db": "railway",
+    "tags": [
+      "AND",
+      "OR"
+    ],
+    "ask": "Print `pid` and `name` of the passengers from Delhi or Jaipur whose `pid` is **more than 2**. The query in the editor gives too many. Repair it.",
+    "start": "SELECT pid, name\nFROM passenger\nWHERE city = 'Delhi' OR city = 'Jaipur' AND pid > 2;",
+    "hints": [
+      "`AND` is worked out before `OR`.",
+      "Put the two cities into brackets, or into a list."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT pid, name\nFROM passenger\nWHERE city IN ('Delhi', 'Jaipur') AND pid > 2;",
+        "name": "IN"
+      },
+      {
+        "sql": "SELECT pid, name\nFROM passenger\nWHERE (city = 'Delhi' OR city = 'Jaipur') AND pid > 2;",
+        "name": "Brackets"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT pid, name FROM passenger WHERE city = 'Delhi' OR city = 'Jaipur' AND pid > 2",
+        "why": "Every passenger from Delhi stays, whatever the `pid` is. `AND` holds only for Jaipur."
+      },
+      {
+        "sql": "SELECT pid, name FROM passenger WHERE city IN ('Delhi', 'Jaipur')",
+        "why": "The limit on `pid` is missing."
+      },
+      {
+        "sql": "SELECT pid, name FROM passenger WHERE city IN ('Delhi', 'Jaipur') AND pid >= 2",
+        "why": "“More than 2” does not include 2."
+      }
+    ],
+    "cases": [
+      {
+        "name": "nobody from Delhi",
+        "sql": "UPDATE passenger SET city = 'Bhopal' WHERE city = 'Delhi';"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-02-01-s03",
+    "title": "Trains of the afternoon",
+    "level": "medium",
+    "db": "railway",
+    "tags": [
+      "BETWEEN",
+      "time"
+    ],
+    "ask": "Print `train_no` and `departs` of all trains that leave from 13:00 up to and including 18:00, **except** those that start in `NDLS`.",
+    "hints": [
+      "A time is written like a text: `'13:00'`.",
+      "`BETWEEN` includes both ends.",
+      "“Except”: `from_code <> 'NDLS'`."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT train_no, departs\nFROM train\nWHERE departs BETWEEN '13:00' AND '18:00'\n  AND from_code <> 'NDLS';"
+      },
+      {
+        "sql": "SELECT train_no, departs\nFROM train\nWHERE departs >= '13:00' AND departs <= '18:00'\n  AND NOT from_code = 'NDLS';",
+        "name": "Two comparisons"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT train_no, departs FROM train WHERE departs BETWEEN '13:00' AND '18:00'",
+        "why": "Trains from NDLS are still in the list."
+      },
+      {
+        "sql": "SELECT train_no, departs FROM train WHERE departs > '13:00' AND departs < '18:00' AND from_code <> 'NDLS'",
+        "why": "A train at exactly 13:00 or 18:00 belongs to the answer."
+      }
+    ],
+    "cases": [
+      {
+        "name": "trains on the two ends",
+        "sql": "UPDATE train SET departs = '13:00' WHERE train_no = 29311; UPDATE train SET departs = '18:00' WHERE train_no = 29206;"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-02-01-s04",
+    "title": "Neither paid by card nor small",
+    "level": "hard",
+    "db": "railway",
+    "tags": [
+      "NOT",
+      "OR"
+    ],
+    "ask": "Print `pay_id`, `amount` and `method` of the payments for which **neither** of these is true: the method is `Card`; the amount is under 500.",
+    "hints": [
+      "Neither p nor q: `NOT (p OR q)`.",
+      "Or: `method <> 'Card' AND amount >= 500`."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT pay_id, amount, method\nFROM payment\nWHERE NOT (method = 'Card' OR amount < 500);",
+        "name": "NOT with brackets"
+      },
+      {
+        "sql": "SELECT pay_id, amount, method\nFROM payment\nWHERE method <> 'Card' AND amount >= 500;",
+        "name": "NOT taken inside"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT pay_id, amount, method FROM payment WHERE NOT method = 'Card' OR amount < 500",
+        "why": "Without brackets `NOT` holds only for the first test."
+      },
+      {
+        "sql": "SELECT pay_id, amount, method FROM payment WHERE method <> 'Card' OR amount >= 500",
+        "why": "`NOT` turns `OR` into `AND`. With `OR` one of the two is enough."
+      },
+      {
+        "sql": "SELECT pay_id, amount, method FROM payment WHERE method <> 'Card' AND amount > 500",
+        "why": "The opposite of “under 500” includes 500 itself."
+      }
+    ],
+    "cases": [
+      {
+        "name": "a payment of exactly 500",
+        "sql": "INSERT INTO payment VALUES (30, 4107, 500, 'Cash');"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-02-02-s01",
+    "title": "Express trains",
+    "level": "easy",
+    "db": "railway",
+    "tags": [
+      "LIKE"
+    ],
+    "ask": "Print `train_no` and `name` of the trains whose name **ends** with `Express`.",
+    "hints": [
+      "Anything may stand before it: `%`.",
+      "Nothing may stand after it."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT train_no, name\nFROM train\nWHERE name LIKE '%Express';"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT train_no, name FROM train WHERE name LIKE 'Express'",
+        "why": "Without `%` the whole name must be Express."
+      },
+      {
+        "sql": "SELECT train_no, name FROM train WHERE name LIKE '%Express%'",
+        "why": "This also finds names that go on after Express."
+      }
+    ],
+    "cases": [
+      {
+        "name": "Express in the middle",
+        "sql": "UPDATE train SET name = 'Express Link' WHERE train_no = 29417; UPDATE train SET name = 'Night Express Two' WHERE train_no = 29311;"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-02-02-s02",
+    "title": "The third letter",
+    "level": "easy",
+    "db": "railway",
+    "tags": [
+      "LIKE",
+      "_"
+    ],
+    "ask": "Print `pid` and `name` of the passengers whose name has `h` as its **third** letter.",
+    "hints": [
+      "Two letters stand before it: `__`.",
+      "Then `h`, then any rest."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT pid, name\nFROM passenger\nWHERE name LIKE '__h%';"
+      },
+      {
+        "sql": "SELECT pid, name\nFROM passenger\nWHERE name ~ '^..h';",
+        "name": "Regular expression",
+        "note": "A dot stands for one letter."
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT pid, name FROM passenger WHERE name LIKE '%h%'",
+        "why": "An h at any place is found. It should be the third letter."
+      },
+      {
+        "sql": "SELECT pid, name FROM passenger WHERE name LIKE '_h%'",
+        "why": "One `_` stands for one letter: here h is the second."
+      }
+    ],
+    "cases": [
+      {
+        "name": "an h in second place",
+        "sql": "UPDATE passenger SET name = 'Shah Alam' WHERE pid = 5; UPDATE passenger SET name = 'Uthra Devi' WHERE pid = 8;"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-02-02-s03",
+    "title": "Search in any size",
+    "level": "medium",
+    "db": "railway",
+    "tags": [
+      "ILIKE",
+      "lower"
+    ],
+    "ask": "Somebody types `NAIR` into the search field. Print `pid` and `name` of all passengers whose name **contains** these letters, whatever is small or capital.",
+    "hints": [
+      "`ILIKE` does not look at capitals.",
+      "Or make both sides small with `lower()`."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT pid, name\nFROM passenger\nWHERE name ILIKE '%nair%';",
+        "name": "ILIKE"
+      },
+      {
+        "sql": "SELECT pid, name\nFROM passenger\nWHERE lower(name) LIKE '%' || lower('NAIR') || '%';",
+        "name": "lower",
+        "note": "Works in every database that has `||`."
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT pid, name FROM passenger WHERE name LIKE '%Nair%'",
+        "why": "Only this one spelling is found. NAIR and nair are missing."
+      },
+      {
+        "sql": "SELECT pid, name FROM passenger WHERE name ILIKE 'nair%'",
+        "why": "Names that only **begin** with nair. The letters may stand anywhere."
+      }
+    ],
+    "cases": [
+      {
+        "name": "three spellings",
+        "sql": "UPDATE passenger SET name = 'ANIL NAIR' WHERE pid = 5; UPDATE passenger SET name = 'nair leela' WHERE pid = 8;"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-02-02-s04",
+    "title": "Numbers that are no numbers",
+    "level": "hard",
+    "db": "empty",
+    "setup": "CREATE TABLE contact (id integer PRIMARY KEY, phone text);\nINSERT INTO contact VALUES (1, '90000 11001'), (2, '+91 90000 11002'), (3, '90000-11003'), (4, '9000 11004'), (5, 'call me'), (6, 'x90000 11006');",
+    "tags": [
+      "~",
+      "Regular expression"
+    ],
+    "ask": "A good entry is exactly: five digits, one blank, five digits. Print `id` and `phone` of all entries that are **not** good.",
+    "hints": [
+      "Five digits: `[0-9]{5}`.",
+      "Hold the pattern at both ends with `^` and `$`.",
+      "`!~` means: does not match."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT id, phone\nFROM contact\nWHERE phone !~ '^[0-9]{5} [0-9]{5}$';"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT id, phone FROM contact WHERE phone !~ '[0-9]{5} [0-9]{5}'",
+        "why": "Without `^` and `$` a good number inside a longer text is enough."
+      },
+      {
+        "sql": "SELECT id, phone FROM contact WHERE phone NOT LIKE '_____ _____'",
+        "why": "`_` is any letter, not only a digit."
+      },
+      {
+        "sql": "SELECT id, phone FROM contact WHERE phone ~ '^[0-9]{5} [0-9]{5}$'",
+        "why": "These are the good ones."
+      }
+    ],
+    "cases": [
+      {
+        "name": "letters in the right shape",
+        "sql": "INSERT INTO contact VALUES (7, 'abcde fghij'), (8, '90000 11008');"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-02-03-s01",
+    "title": "No phone number",
+    "level": "easy",
+    "db": "railway",
+    "tags": [
+      "IS NULL"
+    ],
+    "ask": "Print `pid` and `name` of all passengers whose phone number is not known.",
+    "hints": [
+      "Not known means `NULL`.",
+      "`=` never finds a `NULL`. There is a test of two words."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT pid, name\nFROM passenger\nWHERE phone IS NULL;"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT pid, name FROM passenger WHERE phone = NULL",
+        "why": "A comparison with `NULL` is never true. Write `IS NULL`."
+      },
+      {
+        "sql": "SELECT pid, name FROM passenger WHERE phone IS NOT NULL",
+        "why": "These are the passengers who do have a number."
+      }
+    ],
+    "cases": [
+      {
+        "name": "two without a number",
+        "sql": "UPDATE passenger SET phone = NULL WHERE pid = 8;"
+      },
+      {
+        "name": "everybody has a number",
+        "sql": "UPDATE passenger SET phone = '90000 11004' WHERE pid = 4;"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-02-03-s02",
+    "title": "Not in seat C1-12",
+    "level": "easy",
+    "db": "railway",
+    "tags": [
+      "NULL",
+      "<>"
+    ],
+    "ask": "Print `pnr` and `seat_no` of every booking that does **not** have the seat `C1-12`. Bookings without any seat belong to the answer.",
+    "hints": [
+      "`seat_no <> 'C1-12'` alone loses the bookings without a seat.",
+      "Add them with `OR`, or use `IS DISTINCT FROM`."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT pnr, seat_no\nFROM booking\nWHERE seat_no IS DISTINCT FROM 'C1-12';",
+        "name": "IS DISTINCT FROM"
+      },
+      {
+        "sql": "SELECT pnr, seat_no\nFROM booking\nWHERE seat_no <> 'C1-12' OR seat_no IS NULL;",
+        "name": "With OR"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT pnr, seat_no FROM booking WHERE seat_no <> 'C1-12'",
+        "why": "Bookings without a seat are missing: for them the comparison is unknown."
+      },
+      {
+        "sql": "SELECT pnr, seat_no FROM booking WHERE seat_no IS NULL",
+        "why": "These are only the bookings without a seat. The other seats belong to the answer as well."
+      }
+    ],
+    "cases": [
+      {
+        "name": "nobody has a seat",
+        "sql": "UPDATE booking SET status = 'CAN', seat_no = NULL;"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-02-03-s03",
+    "title": "Nobody’s return train",
+    "level": "medium",
+    "db": "railway",
+    "tags": [
+      "NOT IN",
+      "NULL"
+    ],
+    "ask": "`return_no` holds the number of the train that goes back. Print `train_no` of all trains whose number stands in **no** `return_no`.",
+    "start": "SELECT train_no\nFROM train\nWHERE train_no NOT IN (SELECT return_no FROM train);",
+    "hints": [
+      "Run the query in the editor. Why is it empty?",
+      "Look at the list: `SELECT return_no FROM train`. It holds a `NULL`.",
+      "Keep the `NULL`s out of the list."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT train_no\nFROM train\nWHERE train_no NOT IN (\n  SELECT return_no FROM train WHERE return_no IS NOT NULL);",
+        "name": "NULL kept out"
+      },
+      {
+        "sql": "SELECT train_no\nFROM train t\nWHERE NOT EXISTS (\n  SELECT 1 FROM train x WHERE x.return_no = t.train_no);",
+        "name": "NOT EXISTS",
+        "note": "It asks “is there a row?”. That is never unknown."
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT train_no FROM train WHERE train_no NOT IN (SELECT return_no FROM train)",
+        "why": "The list holds a `NULL`, so `NOT IN` is never true."
+      },
+      {
+        "sql": "SELECT train_no FROM train WHERE return_no IS NULL",
+        "why": "These trains **have** no return train. The question is whether they **are** one."
+      }
+    ],
+    "cases": [
+      {
+        "name": "a one-way entry",
+        "sql": "UPDATE train SET return_no = NULL WHERE train_no = 29101;"
+      },
+      {
+        "name": "every train has a partner",
+        "sql": "UPDATE train SET return_no = 29417 WHERE train_no = 29311; UPDATE train SET return_no = 29311 WHERE train_no = 29417;"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-02-03-s04",
+    "title": "Three ways to count",
+    "level": "medium",
+    "db": "railway",
+    "tags": [
+      "count",
+      "DISTINCT"
+    ],
+    "ask": "Print one row: `bookings` (all bookings), `with_seat` (bookings that have a seat number) and `seats` (how many **different** seat numbers appear).",
+    "hints": [
+      "`count(*)` counts rows, `count(x)` counts values.",
+      "`DISTINCT` may stand inside the brackets of `count`."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT count(*) AS bookings, count(seat_no) AS with_seat, count(DISTINCT seat_no) AS seats\nFROM booking;"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT count(*) AS bookings, count(*) AS with_seat, count(DISTINCT seat_no) AS seats FROM booking",
+        "why": "`count(*)` also counts bookings without a seat. Put the column into the brackets."
+      },
+      {
+        "sql": "SELECT count(*) AS bookings, count(seat_no) AS with_seat, count(seat_no) AS seats FROM booking",
+        "why": "Seat C1-12 is counted once for each booking. The third number wants different seats."
+      }
+    ],
+    "cases": [
+      {
+        "name": "no bookings",
+        "sql": "DELETE FROM payment; DELETE FROM booking;"
+      },
+      {
+        "name": "all in one seat number",
+        "sql": "DELETE FROM payment; DELETE FROM booking WHERE seat_no IS DISTINCT FROM 'C1-12';"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-02-03-s05",
+    "title": "Whose number has changed?",
+    "level": "medium",
+    "db": "empty",
+    "setup": "CREATE TABLE change (\n  pid integer PRIMARY KEY,\n  old_phone text,\n  new_phone text\n);\nINSERT INTO change VALUES\n  (1, '90000 11001', '90000 11001'), (2, '90000 11002', '90000 22002'), (3, NULL, '90000 11003'),\n  (4, NULL, NULL), (5, '90000 11005', NULL);",
+    "tags": [
+      "IS DISTINCT FROM"
+    ],
+    "ask": "`change` holds the old and the new phone number of each passenger. Print `pid` where the two are different. A number that came new, or that was removed, is a change. No number before and after is **no** change.",
+    "hints": [
+      "`<>` finds only pid 2.",
+      "There is a comparison for which `NULL` is a value like any other."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT pid\nFROM change\nWHERE old_phone IS DISTINCT FROM new_phone;",
+        "name": "IS DISTINCT FROM",
+        "note": "In MySQL: `NOT (old_phone <=> new_phone)`."
+      },
+      {
+        "sql": "SELECT pid\nFROM change\nWHERE old_phone <> new_phone\n   OR (old_phone IS NULL AND new_phone IS NOT NULL)\n   OR (old_phone IS NOT NULL AND new_phone IS NULL);",
+        "name": "Spelt out"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT pid FROM change WHERE old_phone <> new_phone",
+        "why": "Numbers that came new or went away are missing: the comparison with `NULL` is unknown."
+      },
+      {
+        "sql": "SELECT pid FROM change WHERE old_phone <> new_phone OR old_phone IS NULL OR new_phone IS NULL",
+        "why": "Passenger 4 had no number and has none. Nothing changed there."
+      }
+    ],
+    "cases": [
+      {
+        "name": "nothing has changed",
+        "sql": "UPDATE change SET new_phone = old_phone;"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-02-03-s06",
+    "title": "The average of the stars",
+    "level": "hard",
+    "db": "empty",
+    "setup": "CREATE TABLE feedback (\n  pnr integer PRIMARY KEY,\n  stars integer\n);\nINSERT INTO feedback VALUES (4101, 5), (4102, NULL), (4103, 4), (4104, 3), (4105, NULL), (4106, 4);",
+    "tags": [
+      "avg",
+      "NULL"
+    ],
+    "ask": "`stars` is `NULL` when a passenger gave no answer. Print one row: `missing` (how many gave no answer), `average` (of the answers that were given) and `as_zero` (the average when a missing answer counts as 0). Round both averages to 2 places.",
+    "hints": [
+      "`count(*) - count(stars)` is the number of missing ones.",
+      "`avg` passes over `NULL` by itself.",
+      "`coalesce(stars, 0)` gives 0 where `stars` is `NULL`."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT count(*) - count(stars) AS missing,\n       round(avg(stars), 2) AS average,\n       round(avg(coalesce(stars, 0)), 2) AS as_zero\nFROM feedback;"
+      },
+      {
+        "sql": "SELECT count(*) - count(stars) AS missing,\n       round(sum(stars)::numeric / count(stars), 2) AS average,\n       round(sum(stars)::numeric / count(*), 2) AS as_zero\nFROM feedback;",
+        "name": "By sum and count"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT count(*) - count(stars) AS missing, round(avg(stars), 2) AS average, round(avg(stars), 2) AS as_zero FROM feedback",
+        "why": "`avg` leaves the missing answers out. For the last number they must become 0 first."
+      },
+      {
+        "sql": "SELECT count(stars) AS missing, round(avg(stars), 2) AS average, round(avg(coalesce(stars, 0)), 2) AS as_zero FROM feedback",
+        "why": "`count(stars)` is the number of answers that **were** given."
+      }
+    ],
+    "cases": [
+      {
+        "name": "one more missing",
+        "sql": "INSERT INTO feedback VALUES (4107, NULL);"
+      }
+    ]
+  }
+]

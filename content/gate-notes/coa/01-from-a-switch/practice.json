@@ -1,0 +1,1020 @@
+[
+ {
+  "id": "nx-coa-01-01-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A lamp hangs between the power and two transistors **in a row**, and these end at the ground. The upper one has no ring, the lower one has a ring. For which inputs (upper, lower) is the lamp lit?",
+  "options": [
+   {
+    "l": "A",
+    "t": "(0, 0)"
+   },
+   {
+    "l": "B",
+    "t": "(1, 0)"
+   },
+   {
+    "l": "C",
+    "t": "(0, 1)"
+   },
+   {
+    "l": "D",
+    "t": "(1, 1)"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "No ring: closed at 1. With a ring: closed at 0.",
+   "In a row both must be closed: upper = 1 and lower = 0."
+  ],
+  "concept": "In a row, every switch must be closed.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "That would need the ring on the upper transistor."
+   },
+   {
+    "answer": "D",
+    "why": "At 1 the transistor with the ring is open."
+   }
+  ],
+  "blocks": [
+   "fig-transistor",
+   "ex-row"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-01-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these statements about a transistor used as a switch are correct?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The voltage at the gate decides whether the way is closed."
+   },
+   {
+    "l": "B",
+    "t": "The current of the lamp runs through the gate."
+   },
+   {
+    "l": "C",
+    "t": "A transistor with a ring is closed when its gate is 0."
+   },
+   {
+    "l": "D",
+    "t": "The transistor itself knows that a high voltage means 1."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "The gate only closes or opens the way beside it: A holds, and B does not.",
+   "A ring means that 0 closes the way: C holds.",
+   "That 1 is the high voltage is an agreement between people, not a property of the part: D does not hold."
+  ],
+  "concept": "The gate decides, the current runs beside it.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The current runs from one end of the way to the other, not into the gate."
+   },
+   {
+    "answer": "D",
+    "why": "We could call the low voltage 1. The transistor would work the same."
+   }
+  ],
+  "blocks": [
+   "fig-transistor",
+   "ex-levels"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-01-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A shop wants to give each of its 1000 products its own code of equal length. How many bits does a code need at least?",
+  "answer": 10,
+  "solution": [
+   "$2^9 = 512$ codes are too few.",
+   "$2^{10} = 1024$ codes are enough."
+  ],
+  "concept": "The smallest n with $2^n$ at least as large as the number of things.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "9 bits give only 512 codes."
+   },
+   {
+    "answer": 1000,
+    "why": "One bit for each product is not needed: a code is a pattern of all bits together."
+   }
+  ],
+  "blocks": [
+   "fig-names",
+   "trick-doubling"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-01-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What is the largest number that 12 switches can show, when all of them are read together as one number that starts at 0?",
+  "answer": 4095,
+  "solution": [
+   "12 bits have $2^{12} = 4096$ patterns.",
+   "The first of them is 0, so the last one is $4096 - 1 = 4095$."
+  ],
+  "concept": "The largest number is one less than the number of patterns.",
+  "common_wrong": [
+   {
+    "answer": 4096,
+    "why": "That is how many patterns there are. Zero is one of them."
+   }
+  ],
+  "blocks": [
+   "fig-switches",
+   "fig-names"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A ticket has three fields: one of 12 months, one of 31 days and one of 24 hours. Each field gets its own bits, as few as possible. How many bits does a ticket have?",
+  "answer": 14,
+  "solution": [
+   "Month: $2^4 = 16 \\ge 12$, so 4 bits.",
+   "Day: $2^5 = 32 \\ge 31$, so 5 bits. Hour: $2^5 = 32 \\ge 24$, so 5 bits.",
+   "$4 + 5 + 5 = 14$."
+  ],
+  "concept": "Round up every field on its own, then add.",
+  "common_wrong": [
+   {
+    "answer": 13.12,
+    "why": "Logarithms were added without rounding. A field cannot have a part of a bit."
+   },
+   {
+    "answer": 67,
+    "why": "$12 + 31 + 24$ counts things, not bits."
+   }
+  ],
+  "blocks": [
+   "ex-fields"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-01-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "One more bit is added to a code. What happens to the number of things it can name?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It grows by 1."
+   },
+   {
+    "l": "B",
+    "t": "It grows by 2."
+   },
+   {
+    "l": "C",
+    "t": "It doubles."
+   },
+   {
+    "l": "D",
+    "t": "It is squared."
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Each old code can be continued with 0 or with 1.",
+   "So each of them becomes two: the number doubles."
+  ],
+  "concept": "One more bit: twice as many codes.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The number of **bits** goes up by one, not the number of codes."
+   },
+   {
+    "answer": "D",
+    "why": "Squaring needs twice as many bits: $2^{2n} = (2^n)^2$."
+   }
+  ],
+  "blocks": [
+   "fig-names"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-02-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In a circuit of switches, the lower half (between the output Y and the ground) has two transistors **side by side**, with gates A and B. The upper half is its mirror. What is Y?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A AND B"
+   },
+   {
+    "l": "B",
+    "t": "A OR B"
+   },
+   {
+    "l": "C",
+    "t": "A NAND B"
+   },
+   {
+    "l": "D",
+    "t": "A NOR B"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "Side by side: Y is joined to the ground as soon as A or B is 1.",
+   "So Y = 0 for A OR B, and 1 otherwise: $Y = \\overline{A + B}$, a NOR."
+  ],
+  "concept": "Read the lower half, then turn the answer round.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The lower half pulls Y down to 0, so the answer has to be turned round."
+   },
+   {
+    "answer": "C",
+    "why": "NAND has its two lower transistors in a row."
+   }
+  ],
+  "blocks": [
+   "fig-nand",
+   "trick-lower"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-02-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A NAND gate with **three** inputs is built like the one with two. How many transistors does it have?",
+  "answer": 6,
+  "solution": [
+   "Every input works one transistor in the lower half and one in the upper half.",
+   "$3 \\times 2 = 6$."
+  ],
+  "concept": "Two transistors for each input.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "The upper half was forgotten. Without it, Y would never be joined to the power."
+   },
+   {
+    "answer": 8,
+    "why": "$2^3$ counts the settings of the inputs, not the switches."
+   }
+  ],
+  "blocks": [
+   "fig-nand",
+   "ex-read"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Three transistors with gates A, B and C stand **in a row** between Y and the ground; the upper half is the mirror of this. For how many of the 8 settings is Y = 1?",
+  "answer": 7,
+  "solution": [
+   "In a row all three must be closed, so Y is joined to the ground only for (1, 1, 1).",
+   "In the other $8 - 1 = 7$ settings a closed way leads to the power."
+  ],
+  "concept": "In a row: one single setting gives 0.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "That is the number of settings with Y = 0."
+   },
+   {
+    "answer": 3,
+    "why": "Three inputs do not mean three settings."
+   }
+  ],
+  "blocks": [
+   "fig-nand",
+   "trick-lower"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-02-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Only NAND gates with two inputs are in the box. How many are needed for $A \\cdot B$, and how many for $A + B$? Give the **sum** of the two numbers.",
+  "answer": 5,
+  "solution": [
+   "AND is NAND and then NOT: 2 gates.",
+   "OR turns both inputs round and takes NAND: 3 gates.",
+   "$2 + 3 = 5$."
+  ],
+  "concept": "AND takes 2, OR takes 3.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "OR with two gates is not possible: each input must be turned round by a gate of its own."
+   }
+  ],
+  "blocks": [
+   "fig-from-nand"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-02-q05",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "One input of a two-input NAND is X. What can its output be, depending on where the **other** input is connected?",
+  "options": [
+   {
+    "l": "A",
+    "t": "X"
+   },
+   {
+    "l": "B",
+    "t": "NOT X"
+   },
+   {
+    "l": "C",
+    "t": "always 1"
+   },
+   {
+    "l": "D",
+    "t": "always 0"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "Other input 1: the output is NOT X. Other input X: also NOT X.",
+   "Other input 0: the output is 1, whatever X is.",
+   "It can never be X itself, and never always 0."
+  ],
+  "concept": "Put 0, 1 and X in, one after the other.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "NAND turns round what comes in. For X itself a second gate is needed."
+   },
+   {
+    "answer": "D",
+    "why": "A NAND gives 0 only when both inputs are 1, so X = 0 always gives 1."
+   }
+  ],
+  "blocks": [
+   "ex-held"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-02-q06",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Two NAND gates take (A, B) and (C, D). A third NAND takes their outputs. All three are now exchanged for **NOR** gates. What does the new circuit give?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$AB + CD$"
+   },
+   {
+    "l": "B",
+    "t": "$A + B + C + D$"
+   },
+   {
+    "l": "C",
+    "t": "$(A+B)(C+D)$"
+   },
+   {
+    "l": "D",
+    "t": "$\\overline{AB + CD}$"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The first two give $\\overline{A+B}$ and $\\overline{C+D}$.",
+   "The last one is 1 only when both of these are 0, so when $A+B = 1$ and $C+D = 1$.",
+   "That is $(A+B)(C+D)$."
+  ],
+  "concept": "NAND, NAND makes a sum of products; NOR, NOR makes a product of sums.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That is what the NAND circuit gives."
+   },
+   {
+    "answer": "B",
+    "why": "The last gate would have to be an OR of the two sums."
+   }
+  ],
+  "blocks": [
+   "ex-two",
+   "trick-two-level"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-03-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A full adder has the inputs A, B and C. For how many of the 8 settings is the **carry** out 1?",
+  "answer": 4,
+  "solution": [
+   "A carry needs at least two 1s.",
+   "Two 1s: 3 settings (110, 101, 011). Three 1s: 1 setting.",
+   "$3 + 1 = 4$."
+  ],
+  "concept": "Half of all settings have two or more 1s.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "The setting 111 was forgotten. It gives a carry, too."
+   },
+   {
+    "answer": 2,
+    "why": "That counts the settings with A = B = 1 only. A carry can also come from C and one other 1."
+   }
+  ],
+  "blocks": [
+   "fig-full",
+   "trick-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-03-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A full adder is built from two half adders and an OR gate. The first half adder takes A and B, the second takes the first sum and C. Now A = 0, B = 1 and C = 1. Which gates give 1?",
+  "options": [
+   {
+    "l": "A",
+    "t": "the XOR of the first half adder"
+   },
+   {
+    "l": "B",
+    "t": "the AND of the first half adder"
+   },
+   {
+    "l": "C",
+    "t": "the AND of the second half adder"
+   },
+   {
+    "l": "D",
+    "t": "the OR"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "First half adder: 0 and 1 differ, so XOR gives 1. They are not both 1, so AND gives 0.",
+   "Second half adder: it gets 1 and 1. XOR gives 0, AND gives 1.",
+   "OR gets 0 and 1 and gives 1."
+  ],
+  "concept": "Follow the bits once from left to right.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "A and B are not both 1. The carry is made in the second half adder."
+   }
+  ],
+  "blocks": [
+   "fig-full",
+   "ex-one-column"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-03-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these are the carry out of a full adder with the inputs A, B and C?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$AB + BC + AC$"
+   },
+   {
+    "l": "B",
+    "t": "$AB + C(A \\oplus B)$"
+   },
+   {
+    "l": "C",
+    "t": "$A \\oplus B \\oplus C$"
+   },
+   {
+    "l": "D",
+    "t": "$AB + C(A + B)$"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "The carry is 1 when at least two inputs are 1. That is $AB + BC + AC$.",
+   "$AB + C(A \\oplus B)$ is what the two half adders give.",
+   "With $A + B$ in place of $A \\oplus B$ only A = B = 1 changes, and there $AB$ is already 1."
+  ],
+  "concept": "Test each formula with 110, 101, 011 and 111.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "That is the sum bit. For 110 it gives 0, but the carry is 1."
+   }
+  ],
+  "blocks": [
+   "fig-full",
+   "trick-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-03-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Eight full adders stand in a row. Each needs 3 ns for its two outputs after its last input has arrived. After how many ns is the result right for **every** pair of numbers?",
+  "answer": 24,
+  "solution": [
+   "In the worst case the carry is born at place 1 and passes all eight adders.",
+   "$8 \\times 3 = 24$ ns."
+  ],
+  "concept": "Number of adders times the time of one.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "All adders start at once, but each needs the carry of its right neighbour."
+   },
+   {
+    "answer": 21,
+    "why": "The first adder needs its 3 ns too: 8 adders, not 7."
+   }
+  ],
+  "blocks": [
+   "fig-settle",
+   "fig-ripple"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-03-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Four full adders add A = 1011 and B = 0110. The last carry is not joined to anything. Which decimal number do the four sum lamps show?",
+  "answer": 1,
+  "solution": [
+   "A = 11 and B = 6, so the sum is 17.",
+   "Four lamps show at most 15. The missing carry is worth 16: $17 - 16 = 1$.",
+   "Column by column: 0001 with a carry of 1."
+  ],
+  "concept": "17 is too large by one 16.",
+  "common_wrong": [
+   {
+    "answer": 17,
+    "why": "17 needs five bits. The fifth is the carry that goes nowhere."
+   },
+   {
+    "answer": 15,
+    "why": "The lamps do not stop at the largest number. The carry falls away and the rest stays."
+   }
+  ],
+  "blocks": [
+   "trick-wrap",
+   "ex-two-bits"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-03-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Four full adders add A = 0101 and a number B. Every one of the four adders gives a **carry out of 1**. What is the smallest such B, in decimal?",
+  "answer": 11,
+  "solution": [
+   "Place 1: nothing comes in, so both bits must be 1: B has a 1 here.",
+   "Place 2: A has 0, a carry comes in, so B needs a 1.",
+   "Place 4: A has 1 and a carry comes in. That is enough: B has 0.",
+   "Place 8: A has 0, so B needs a 1. B = 1011 = 11."
+  ],
+  "concept": "Where A has a 1 and a carry comes in, B can be 0.",
+  "common_wrong": [
+   {
+    "answer": 15,
+    "why": "That works too, but at place 4 the 1 of A and the carry are already enough."
+   },
+   {
+    "answer": 10,
+    "why": "At place 1 no carry comes in, so B needs a 1 there."
+   }
+  ],
+  "blocks": [
+   "fig-ripple",
+   "ex-long"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-04-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A latch from two NOR gates gets these pairs (set, reset), one after the other: (1, 0), (0, 0), (0, 1), (0, 0), (0, 0), (1, 0), (0, 0). After how many of the 7 pairs is Q = 1?",
+  "answer": 4,
+  "solution": [
+   "(1, 0) sets: 1. (0, 0) keeps: 1.",
+   "(0, 1) resets: 0. Twice (0, 0) keeps: 0, 0.",
+   "(1, 0) sets: 1, and (0, 0) keeps: 1. Together 4 times."
+  ],
+  "concept": "At (0, 0) copy the value before.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "Only the pairs with set = 1 were counted. The bit also stays when set is 0 again."
+   },
+   {
+    "answer": 5,
+    "why": "After the reset the two pairs (0, 0) keep the 0."
+   }
+  ],
+  "blocks": [
+   "fig-latch",
+   "trick-last"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-04-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Two **NAND** gates are crossed: one takes X and the output of the other, the other takes Y and the output of the first. For which pair (X, Y) does the circuit simply **keep** its bit?",
+  "options": [
+   {
+    "l": "A",
+    "t": "(0, 0)"
+   },
+   {
+    "l": "B",
+    "t": "(0, 1)"
+   },
+   {
+    "l": "C",
+    "t": "(1, 0)"
+   },
+   {
+    "l": "D",
+    "t": "(1, 1)"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "A NAND with one input at 1 is a NOT for the other input.",
+   "So with X = Y = 1 the circuit is a ring of two NOT gates, and it keeps its bit.",
+   "A 0 forces its gate to 1. With NAND the push is a 0."
+  ],
+  "concept": "Which input value makes the gate a simple NOT? For NOR it is 0, for NAND it is 1.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That is the answer for NOR. For NAND (0, 0) forces both outputs to 1: the forbidden case."
+   }
+  ],
+  "blocks": [
+   "fig-latch",
+   "ex-both"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-04-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A flip-flop takes D at the rising edges, which come at 10, 20, 30, 40 and 50 ns. D is 1 from 4 to 12 ns, from 14 to 19 ns and from 27 to 43 ns, and 0 otherwise. For how many ns between 10 and 60 ns is Q = 1?",
+  "answer": 30,
+  "solution": [
+   "D at the edges: at 10 it is 1, at 20 it is 0, at 30 and at 40 it is 1, at 50 it is 0.",
+   "So Q is 1 from 10 to 20 and from 30 to 50 ns.",
+   "$10 + 20 = 30$ ns."
+  ],
+  "concept": "Read D only at the five edges.",
+  "common_wrong": [
+   {
+    "answer": 23,
+    "why": "That is roughly how long D itself is 1. Q keeps each value for a whole cycle."
+   },
+   {
+    "answer": 40,
+    "why": "The time from 14 to 19 ns lies between two edges and is never seen."
+   }
+  ],
+  "blocks": [
+   "trick-edges",
+   "ex-edges"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-04-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In two flip-flops “not Q” is led back to D. The first gets a clock of 800 MHz. The second gets the Q of the first as its clock. With how many MHz does the Q of the second go up and down?",
+  "answer": 200,
+  "solution": [
+   "The first Q changes at each rising edge, so it needs two cycles for one of its own: 400 MHz.",
+   "The second does the same with 400 MHz: 200 MHz."
+  ],
+  "concept": "Each of them halves the frequency.",
+  "common_wrong": [
+   {
+    "answer": 400,
+    "why": "That is the first flip-flop. The second halves once more."
+   },
+   {
+    "answer": 1600,
+    "why": "Q cannot be faster than the clock that moves it."
+   }
+  ],
+  "blocks": [
+   "ex-toggle"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-04-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A register holds 12. At the next four edges 7, 20, 33 and 4 stand on D, and load is 0, 1, 0, 0. What does the register hold after the fourth edge?",
+  "answer": 20,
+  "solution": [
+   "The last edge with load = 1 is the second one.",
+   "There 20 stands on D. After that the register does not listen any more."
+  ],
+  "concept": "Go back to the last load = 1.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "4 stands on D at the last edge, but load is 0 there."
+   },
+   {
+    "answer": 12,
+    "why": "At the second edge the register does listen."
+   }
+  ],
+  "blocks": [
+   "trick-load",
+   "ex-words"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-04-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A register of 4 bits holds 14. Its output goes into an adder that adds 1, and the four sum bits go back to its input D. load is always 1. What does the register hold after 5 edges, in decimal?",
+  "answer": 3,
+  "solution": [
+   "At each edge the word becomes one larger: 15 after the first edge.",
+   "15 + 1 = 16 does not fit in 4 bits. The carry is lost, and 0 is left.",
+   "After 5 edges: 15, 0, 1, 2, 3."
+  ],
+  "concept": "Count on from 14, and from 15 go to 0.",
+  "common_wrong": [
+   {
+    "answer": 19,
+    "why": "19 needs five bits. The register has only four."
+   },
+   {
+    "answer": 4,
+    "why": "After 15 comes 0, not 1."
+   }
+  ],
+  "blocks": [
+   "trick-load",
+   "fig-register"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-05-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A decoder has 5 address inputs. How many of its outputs are **0** at any moment?",
+  "answer": 31,
+  "solution": [
+   "$2^5 = 32$ outputs.",
+   "Exactly one of them is 1, so $32 - 1 = 31$ are 0."
+  ],
+  "concept": "All outputs but one.",
+  "common_wrong": [
+   {
+    "answer": 32,
+    "why": "That is the number of outputs. One of them is always 1."
+   },
+   {
+    "answer": 4,
+    "why": "The number of outputs doubles with every input. It is not the number of inputs less one."
+   }
+  ],
+  "blocks": [
+   "fig-decoder"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-05-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A memory holds 64 KB. Each address means one box of 32 bits. How many address wires does the memory have?",
+  "answer": 14,
+  "solution": [
+   "32 bits are 4 bytes: $64\\,\\text{KB} \\div 4 = 16\\,\\text{K}$ boxes.",
+   "$16\\,\\text{K} = 2^4 \\cdot 2^{10} = 2^{14}$, so 14 wires."
+  ],
+  "concept": "First bytes to boxes, then count the doublings.",
+  "common_wrong": [
+   {
+    "answer": 16,
+    "why": "$2^{16}$ is the number of bytes. Here an address means 4 bytes."
+   },
+   {
+    "answer": 11,
+    "why": "Divided by 32 in place of 4: a box has 32 bits, and that is 4 bytes."
+   }
+  ],
+  "blocks": [
+   "trick-halve",
+   "ex-bytes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-05-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "In a decoder for two address wires the NOT at A0 is broken: its output is always 1. What happens at the address $A_1 A_0 = 01$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "No box opens"
+   },
+   {
+    "l": "B",
+    "t": "Boxes 0 and 1 open together"
+   },
+   {
+    "l": "C",
+    "t": "Only box 1 opens, as it should"
+   },
+   {
+    "l": "D",
+    "t": "Boxes 1 and 3 open together"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The gate of box 1 asks $\\overline{A_1} \\cdot A_0$. It works as before and gives 1.",
+   "The gate of box 0 asks $\\overline{A_1}$ and the broken wire. Both are 1, so it gives 1 as well.",
+   "So boxes 0 and 1 are open at the same time."
+  ],
+  "concept": "Go through the four gates with the broken wire at 1.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The gate of box 1 does not use the broken NOT, so it works."
+   },
+   {
+    "answer": "C",
+    "why": "Box 1 does open. But box 0 opens with it."
+   }
+  ],
+  "blocks": [
+   "fig-decoder",
+   "ex-gate"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-05-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "These orders are given one after the other: write 7 at 2; write 9 at 3; read 2 into R; write R + 1 at 3; read 3. Which number does the last read give?",
+  "answer": 8,
+  "solution": [
+   "Box 2 holds 7, so R = 7.",
+   "R + 1 = 8 is written at 3 and replaces the 9.",
+   "The last read gives 8."
+  ],
+  "concept": "The last write to address 3 decides.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "The 9 was replaced by the second write to the same box."
+   },
+   {
+    "answer": 10,
+    "why": "R was read from box 2, not from box 3."
+   }
+  ],
+  "blocks": [
+   "trick-last-write",
+   "ex-three-orders"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-05-q05",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these are true of the memory of this lesson?",
+  "options": [
+   {
+    "l": "A",
+    "t": "After a read the box is empty"
+   },
+   {
+    "l": "B",
+    "t": "After a write the old word is lost"
+   },
+   {
+    "l": "C",
+    "t": "Each box keeps its own address beside the word"
+   },
+   {
+    "l": "D",
+    "t": "Every box can be reached equally fast"
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A read lets out a copy; the box keeps its word.",
+   "A write replaces the word, and nothing brings the old one back.",
+   "The address is given by the wires of the decoder and is not kept anywhere.",
+   "The way through the decoder is equally long for every address."
+  ],
+  "concept": "Address outside, word inside.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "A read is a copy, not a taking away."
+   },
+   {
+    "answer": "C",
+    "why": "The box does not know its number."
+   }
+  ],
+  "blocks": [
+   "fig-ram",
+   "trap-address"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-01-05-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The boxes 0 to 5 hold 4, 2, 5, 1, 3, 0. R begins with 0. Four times the same order is given: read the box whose address is in R, and put the word into R. What does R hold at the end?",
+  "answer": 2,
+  "solution": [
+   "R = 0: box 0 holds 4, so R = 4.",
+   "Box 4 holds 3: R = 3. Box 3 holds 1: R = 1.",
+   "Box 1 holds 2: R = 2. That was the fourth read."
+  ],
+  "concept": "Every word is the next address.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "That is R after three reads."
+   },
+   {
+    "answer": 5,
+    "why": "A fifth read, of box 2, would give 5."
+   }
+  ],
+  "blocks": [
+   "ex-pointer"
+  ],
+  "source": "nexora"
+ }
+]

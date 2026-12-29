@@ -1,0 +1,43 @@
+{
+ "kind": "computer",
+ "view": "control/list",
+ "title": "LOAD R1, 7 as a list of moves",
+ "hint": "Write your own list for STORE: the number of R2 shall go to place 7.",
+ "wide": true,
+ "data": {
+  "regs": {
+   "ADDR": "7",
+   "MAR": "",
+   "MDR": "",
+   "R1": "0",
+   "R2": "30"
+  },
+  "mem": {
+   "6": "11",
+   "7": "42"
+  },
+  "tries": [
+   {
+    "name": "Load",
+    "lines": [
+     "MAR <- ADDR",
+     "MDR <- M[MAR]",
+     "R1 <- MDR"
+    ]
+   },
+   {
+    "name": "Store",
+    "lines": [
+     "MAR <- ADDR; MDR <- R2",
+     "M[MAR] <- MDR"
+    ]
+   }
+  ],
+  "says": [
+   "ADDR is the address part of the instruction. It names the place.",
+   "Memory puts a copy of the word into MDR.",
+   "From MDR it goes to the register."
+  ],
+  "ends": "R1 = 42"
+ }
+}

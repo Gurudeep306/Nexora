@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "fpu/save",
+ "title": "Three numbers become two",
+ "hint": "No carry goes further than one place.",
+ "wide": true,
+ "data": {
+  "a": 21,
+  "b": 14,
+  "c": 9
+ }
+}

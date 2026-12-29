@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "The sum of nothing",
+  "hint": "Elsa has never ordered. The sum is NULL before coalesce makes it 0.",
+  "data": {
+    "setup": "CREATE TABLE customer (name text);\nCREATE TABLE sale (name text, price integer);\nINSERT INTO customer VALUES ('Aman'), ('Bina'), ('Elsa');\nINSERT INTO sale VALUES ('Aman', 200), ('Aman', 50), ('Bina', 750);",
+    "sql": "SELECT c.name, sum(s.price) AS total, coalesce(sum(s.price), 0) AS shown\nFROM customer c\nLEFT JOIN sale s ON s.name = c.name\nGROUP BY c.name"
+  }
+}

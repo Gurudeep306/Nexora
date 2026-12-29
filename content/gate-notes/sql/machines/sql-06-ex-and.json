@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Booked both trains",
+  "hint": "Who has booked 29101 and also 29205?",
+  "data": {
+    "db": "railway",
+    "names": [
+      "AND",
+      "INTERSECT"
+    ],
+    "asks": {
+      "a": "SELECT pid FROM booking\nWHERE train_no = 29101\n  AND train_no = 29205",
+      "b": "SELECT pid FROM booking\nWHERE train_no = 29101\nINTERSECT\nSELECT pid FROM booking\nWHERE train_no = 29205"
+    },
+    "say": [
+      "One booking has one train number. It cannot be both, so no row stays.",
+      "Each side looks for its own booking. Then the two lists are compared.",
+      "AND asks one row two questions. INTERSECT compares two lists of rows."
+    ],
+    "lit": [
+      [
+        "AND#2"
+      ],
+      [
+        "INTERSECT#2"
+      ]
+    ]
+  }
+}

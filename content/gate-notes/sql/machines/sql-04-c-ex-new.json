@@ -1,0 +1,35 @@
+{
+  "kind": "sql",
+  "view": "joins/ways",
+  "title": "Two new arrows",
+  "hint": "Grey arrows are new. Give each of them both roles: first step and second step.",
+  "data": {
+    "setup": "CREATE TABLE r (a text, b text);\nINSERT INTO r VALUES ('P', 'Q'), ('Q', 'S'), ('S', 'T'), ('T', 'Q');",
+    "places": {
+      "P": [
+        0,
+        0
+      ],
+      "Q": [
+        1,
+        0
+      ],
+      "S": [
+        1,
+        1
+      ],
+      "T": [
+        0,
+        1
+      ]
+    },
+    "added": [
+      "S>T",
+      "T>Q"
+    ],
+    "asks": {
+      "r": "SELECT a, b FROM r",
+      "v": "SELECT x.a, y.b FROM r x JOIN r y ON y.a = x.b WHERE x.a IN ('S', 'T') OR y.a IN ('S', 'T')"
+    }
+  }
+}

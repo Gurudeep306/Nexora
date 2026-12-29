@@ -1,0 +1,22 @@
+{
+ "kind": "computer",
+ "view": "hazards/units",
+ "title": "Jobs on shared units",
+ "wide": true,
+ "hint": "Buy one more unit. Which one makes the end come earlier?",
+ "data": {
+  "jobs": 6,
+  "steps": [
+   {
+    "kind": "G",
+    "time": 2,
+    "units": 1
+   },
+   {
+    "kind": "F",
+    "time": 4,
+    "units": 2
+   }
+  ]
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "kind": "computer",
+ "view": "pipeline/overlap",
+ "title": "Instructions in a pipe of k stages",
+ "wide": true,
+ "hint": "Change the number of stages. The first instruction gets no faster.",
+ "data": {
+  "item": "I",
+  "n": 4,
+  "k": true,
+  "stages": [
+   {
+    "v": "IF",
+    "name": "fetch",
+    "hue": "io"
+   },
+   {
+    "v": "ID",
+    "name": "decode",
+    "hue": "control"
+   },
+   {
+    "v": "EX",
+    "name": "execute",
+    "hue": "alu"
+   },
+   {
+    "v": "ME",
+    "name": "memory",
+    "hue": "memory"
+   },
+   {
+    "v": "WB",
+    "name": "write back",
+    "hue": "register"
+   }
+  ]
+ }
+}

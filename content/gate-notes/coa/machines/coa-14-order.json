@@ -1,0 +1,10 @@
+{
+  "kind": "computer",
+  "view": "modern/order",
+  "title": "Who works when",
+  "wide": true,
+  "hint": "Forbid the overtaking.",
+  "data": {
+    "wait": 16
+  }
+}

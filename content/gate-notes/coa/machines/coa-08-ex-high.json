@@ -1,0 +1,9 @@
+{
+ "kind": "computer",
+ "view": "memory/deal",
+ "title": "Neighbours in one bank",
+ "hint": "Change it to the last bits.",
+ "data": {
+  "way": "high"
+ }
+}

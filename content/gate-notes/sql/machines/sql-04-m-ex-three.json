@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Two joins, one after the other",
+  "hint": "After the first join there is one table. The second join works on that.",
+  "data": {
+    "db": "college",
+    "sql": "SELECT s.name, c.title\nFROM enrolled e\nJOIN student s ON s.roll = e.roll\nJOIN course c ON c.course_id = e.course_id\nWHERE e.marks >= 90"
+  }
+}

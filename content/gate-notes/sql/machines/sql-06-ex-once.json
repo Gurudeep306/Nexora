@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Classes that only one train has",
+  "hint": "Exactly once: count the group.",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT class, count(*) AS trains\nFROM fare\nGROUP BY class\nHAVING count(*) = 1"
+  }
+}

@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "cache/array",
+ "title": "Down the columns",
+ "data": {
+  "rows": 4,
+  "cols": 8,
+  "per": 4,
+  "lines": 2,
+  "by": "cols",
+  "turn": true
+ }
+}

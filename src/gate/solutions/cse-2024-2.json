@@ -978,7 +978,8 @@
           }
         ],
         "reveal": 1
-      }
+      },
+      "shortcut": "$4 \\times 10^6 \\times 0.01 = 40\\,000$ stolen cycles. Each carries $8$ **bytes** $= 64$ bits: $25{,}60{,}000$, (C).\n\n- **Works when:** the options are in bits a second.\n- **Fails when:** bytes a second are wanted: $3{,}20{,}000$."
     },
     "cse-2024-2-cs-2": {
       "approach": "Concept tested: **'cannot B when A' is $A \\to \\neg B$**. Identify the condition (the 'when' clause) as the hypothesis and check by the forbidden situation.",
@@ -3045,7 +3046,7 @@
           "reason": "I3 writes R3 and I4 reads R3 — RAW. I4 writes R7, so there is no WAW."
         }
       ],
-      "shortcut": "Name the hazard by the *second* instruction's action followed by the first's: read-after-write (RAW), write-after-read (WAR), write-after-write (WAW). Check each option's pair in two seconds.",
+      "shortcut": "R3: W1, R2, W3, R4. So RAW 1→2 (A true), WAW 1→3 (B is wrong), WAR 2→3 (C is wrong), RAW 3→4 (D is wrong). Only (A).\n\n- **Works when:** the destination stands first in the format.\n- **Fails when:** a format puts the destination last. Then all letters turn round.",
       "pitfalls": [
         "Reversing the order of the acronym (e.g. calling I2-reads/I3-writes a RAW).",
         "Accepting (C) because a RAW exists between I2 and I3 — it is on R5, not R3."
@@ -6131,7 +6132,7 @@
         "number": 30.06,
         "matchesKey": true
       },
-      "shortcut": "Per random sector $\\approx$ seek $+$ half a rotation $= 5+5=10$ ms (transfer $0.02$ ms is tiny) → $3000\\times10.02$ ms $\\approx 30.06$ s.",
+      "shortcut": "Each random sector: $5 + 5 + 0.02 = 10.02$ ms. $3000 \\times 10.02$ ms $= 30.06$ s.\n\n- **Works when:** the sectors are located randomly.\n- **Fails when:** they stand in a row. Then it is $10 + 60 = 70$ ms.",
       "pitfalls": [
         "Treating the file as contiguous (one seek + one latency + $3000\\times0.02=60$ ms) gives $\\approx0.07$ s — wrong, the sectors are **random**.",
         "Using a full rotation (10 ms) as latency instead of the average half rotation gives $3000\\times15.02$ ms $=45.06$ s.",
@@ -6600,7 +6601,7 @@
         "number": 32,
         "matchesKey": true
       },
-      "shortcut": "$32-16-2\\log_2 16-\\log_2 8=5$ → $2^5=32$.",
+      "shortcut": "Go down from 32: scalar 16, two registers of 4 bits, mode 3. $32 - 16 - 8 - 3 = 5$ bits are left for the opcode, $2^5 = 32$.\n\n- **Works when:** the mode has a field of its own, so each mode can go with each opcode.\n- **Fails when:** mode and opcode share one field. Then the 8 bits would be divided.",
       "pitfalls": [
         "Multiplying by the modes ($32\\times8=256$): that counts opcode–mode combinations, not opcodes per mode.",
         "Using 16 registers as 16 bits, or forgetting one of the two register fields."
@@ -6676,7 +6677,7 @@
         "number": 3,
         "matchesKey": true
       },
-      "shortcut": "Speedup $=\\dfrac{\\text{CPI}_{\\text{non-pipe}}}{1+\\text{stalls}}=\\dfrac{6}{2}=3$.",
+      "shortcut": "Same clock, so only cycles count. CPI: $1 + 0.2 \\cdot 2 + 0.2 \\cdot 3 = 2$. $6 / 2 = 3$.\n\n- **Works when:** both run at 2 GHz.\n- **Fails when:** you forget the 1 in the CPI: $6 / 1 = 6$.",
       "pitfalls": [
         "Using the number of stages (5) as the non-pipelined CPI gives 2.5 — the question says the unit takes 6 cycles per instruction.",
         "Applying each stall to all instructions ($1+2+3=6$) gives speedup 1 — only 20% of instructions incur each stall.",
@@ -7280,7 +7281,7 @@
         "number": 34,
         "matchesKey": true
       },
-      "shortcut": "From the two formats, $X=32-Y-18$ and $Z=32-Y-12$, so $X+2Y+Z=64-30=34$ — independent of $Y$.",
+      "shortcut": "One type bit, then 75 instructions of each type → 7 bits: $Y = 8$. 50 registers → 6 bits. $X = 32 - 8 - 18 = 6$, $Z = 32 - 8 - 12 = 12$. So $6 + 16 + 12 = 34$.\n\n- **Works when:** one bit is reserved for the type, as the question says.\n- **Fails when:** the 150 instructions are coded together. That is 8 bits here too, but only by chance.",
       "pitfalls": [
         "Using $\\lceil\\log_2150\\rceil=8$ bits for the operation part plus the type bit ($Y=9$): $Y$ changes, but $X$ and $Z$ shrink with it, and the sum is still 34 (the expression is designed to be robust).",
         "Taking register width as $\\log_2 50\\approx5.6\\to5$ bits: 5 bits address only 32 registers.",

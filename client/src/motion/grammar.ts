@@ -130,3 +130,36 @@ export const INK_BEATS = { detach: 340, move: 560, swap: 1000, attach: 460, valu
 
 /** The value cross-fade (03 §G5): 180 ms. */
 export const VALUE_FADE_MS = 180
+
+/**
+ * Ink: the colours of a box's surface (`.nm-face`) in each state, as the
+ * stylesheet gives them (motion.css, the ink state table; a test keeps the
+ * two the same). A box whose state just changed fades from the old colours to
+ * the new (choreo.ts DrawBlock.toneFade): the stage (Stage.tsx) mixes them in
+ * the style of the box's surface for the few frames of the fade. A CSS transition on
+ * every box did this before, and starting those transitions made each step's
+ * style pass long enough to drop a frame on a phone.
+ */
+export const INK_FACE: Record<string, { fill: string; stroke: string }> = {
+  base: { fill: 'var(--fig-paper)', stroke: 'var(--fig-line)' },
+  active: { fill: 'var(--fig-ink)', stroke: 'var(--fig-ink)' },
+  focus: { fill: 'var(--fig-paper)', stroke: 'var(--fig-ink)' },
+  visited: { fill: 'var(--fig-wash)', stroke: 'var(--fig-line)' },
+  named: { fill: 'var(--fig-paper)', stroke: 'var(--fig-accent)' },
+  done: { fill: 'var(--fig-paper)', stroke: 'var(--fig-faint)' },
+  muted: { fill: 'var(--fig-paper)', stroke: 'var(--fig-faint)' },
+  warn: { fill: 'var(--fig-paper)', stroke: 'var(--fig-warn)' },
+  error: { fill: 'var(--fig-paper)', stroke: 'var(--fig-error)' },
+  cat1: { fill: 'color-mix(in oklab, var(--text) 6%, var(--bg))', stroke: 'var(--fig-line)' },
+  cat2: { fill: 'color-mix(in oklab, var(--text) 12%, var(--bg))', stroke: 'var(--fig-line)' },
+  cat3: { fill: 'color-mix(in oklab, var(--text) 18%, var(--bg))', stroke: 'var(--fig-line)' },
+}
+const inkFace = (t: Tone | null | undefined) => INK_FACE[t ?? 'base'] ?? INK_FACE.base
+
+/** The surface colours part way through a state's fade (oklab, as the theme's colours are mixed). */
+export function faceFadeStyle(was: Tone | null | undefined, now: Tone | undefined, k: number): { fill: string; stroke: string } {
+  const a = inkFace(was)
+  const b = inkFace(now)
+  const p = `${(k * 100).toFixed(1)}%`
+  return { fill: `color-mix(in oklab, ${b.fill} ${p}, ${a.fill})`, stroke: `color-mix(in oklab, ${b.stroke} ${p}, ${a.stroke})` }
+}

@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "speed/limit",
+ "title": "The wall",
+ "wide": true,
+ "hint": "Pull the point. Then raise the share: only that moves the wall.",
+ "data": {
+  "share": 80,
+  "by": 4,
+  "most": 40
+ }
+}

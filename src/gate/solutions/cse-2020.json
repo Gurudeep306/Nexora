@@ -694,7 +694,8 @@
           "reason": "Leaves out I, which is true."
         }
       ],
-      "verification": "Each statement checked against its standard definition. Only I and III hold."
+      "verification": "Each statement checked against its standard definition. Only I and III hold.",
+      "shortcut": "II contradicts itself: a vector is there so that nobody has to poll. IV fails because a bus has one master at a time. I and III are left: (C).\n\n- **Works when:** statements combine a method with the work it should save.\n- **Fails when:** the processor works from its cache during DMA. Then both work at the same time, but there is still only one bus master."
     },
     "cse-2020-cs-4": {
       "approach": "On a single bus only one value can travel per step. First fetch the instruction (PC → MAR, memory → MDR → IR). Then put one operand in TEMP1, send the other over the bus into the ALU with TEMP2 catching the sum, and finally copy TEMP2 to R0.",
@@ -833,7 +834,8 @@
       "pitfalls": [
         "Step 1 *reads* TEMP1, so step 2 (which writes TEMP1) must come before it."
       ],
-      "verification": "Checked each read against the write before it: IR is written (5) before use, TEMP1 (2) before 1, TEMP2 (1) before 4."
+      "verification": "Checked each read against the write before it: IR is written (5) before use, TEMP1 (2) before 1, TEMP2 (1) before 4.",
+      "shortcut": "The fetch (3, 5) is in front. Step 2 writes TEMP1, step 1 reads it and writes TEMP2, step 4 reads that. Only C has 2 before 1 after the fetch.\n\n- **Works when:** each register is written by exactly one step.\n- **Fails when:** a register is written twice. Then ask which value is meant."
     },
     "cse-2020-cs-5": {
       "approach": "Rebuild the BST from the preorder: the first element is the root, the smaller values form the left subtree and the larger ones the right. Then read off the postorder (left, right, root).",
@@ -1579,6 +1581,7 @@
           "reason": "2 is the number of distinct suppliers; SELECT without DISTINCT keeps duplicate rows."
         }
       ],
+      "shortcut": "Work out the inner number first: the P4 rows cost 200 and 250, so 225. Now cross out every catalogue row up to 225. Left are 250, 250, 300, 250: **4**. Each has exactly one supplier, so the join changes nothing.\n\n- **Works when:** the join goes from a foreign key to a key, and there is no `DISTINCT`.\n- **Fails when:** the query says `SELECT DISTINCT s.sno, s.sname`. Then S3 counts once and the answer is 2.",
       "pitfalls": [
         "Applying DISTINCT mentally and answering 2.",
         "Using the average of all costs instead of P4 only."
@@ -1981,6 +1984,7 @@
         "number": 13.5,
         "matchesKey": true
       },
+      "shortcut": "A word has 8 bytes, so 32 words: $20 + 31 \\times 5 = 175$ ns to bring a block. Every access looks first: $3 + 0.06 \\times 175 = 13.5$ ns. The size of 1 MB is not needed.\n\n- **Works when:** the processor waits for the whole block, and the look takes place before the trip.\n- **Fails when:** it may go on after the first word. Then only 20 ns count.",
       "pitfalls": [
         "Charging 20 ns for every word (gives 640 ns penalty).",
         "Dropping the cache access on a miss: 0.94×3 + 0.06×175 = 13.32."
@@ -2616,6 +2620,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "One way has 16 KB, 14 bits: offset 8, index 6. Take the two middle digits and keep 6 bits. `C8`: 001000, `68`: 101000, `28`: 101000, `48`: 001000. A2 and A3 agree: B.\n\n- **Works when:** only the index bits are compared.\n- **Fails when:** all 8 bits of the two digits are compared. The top two belong to the tag.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -3568,7 +3573,8 @@
         "Using the same clock for both processors (would give 5/1.85 = 2.70).",
         "Branches are 100 − 30 − 60 = 10% of instructions."
       ],
-      "verification": "Equivalently $(5/2.5)/(1.85/2) = 2/0.925 = 2.162$."
+      "verification": "Equivalently $(5/2.5)/(1.85/2) = 2/0.925 = 2.162$.",
+      "shortcut": "100 instructions: 30 memory, 5 % of them are 1.5 misses · 50 = 75 cycles. 10 branches, half of them · 2 = 10. CPI 1.85. New: $1.85 / 2 = 0.925$ ns, old: $5 / 2.5 = 2$ ns. $S = 2.16$.\n\n- **Works when:** branches are the rest: 100 − 30 − 60 = 10 %.\n- **Fails when:** you compare only cycles: 5 / 1.85 = 2.70 is wrong, the clocks differ."
     },
     "cse-2020-cs-44": {
       "approach": "Count the 16-bit encoding space. Each I-type opcode uses up all patterns of its 10 operand bits; each R-type opcode uses all patterns of its 12 operand bits. Whatever space the I-types leave is shared by R-types.",
@@ -3606,7 +3612,8 @@
       "pitfalls": [
         "Answering 16 − 8 = 8 forgets that one 4-bit R-slot, extended by 2 more bits, holds 4 I-type opcodes."
       ],
-      "verification": "$14 \\times 2^{12} + 8 \\times 2^{10} = 57344 + 8192 = 65536 = 2^{16}$."
+      "verification": "$14 \\times 2^{12} + 8 \\times 2^{10} = 57344 + 8192 = 65536 = 2^{16}$.",
+      "shortcut": "I has $6 + 4 = 10$ operand bits, R has 12. In words: $2^{16} - 8 \\cdot 2^{10} = 57344$, and $57344 / 2^{12} = 14$.\n\n- **Works when:** the free words come in whole blocks of $2^{12}$, as here: 8 I-types fill exactly two.\n- **Fails when:** the number of I-types is no multiple of 4. Then round down."
     },
     "cse-2020-cs-45": {
       "approach": "Since a ≠ 0, pick an index j with a_j = 1. Fixing all other bits of x, flipping x_j flips the parity of the sum, so exactly half of all x give an odd sum.",

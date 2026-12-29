@@ -1,0 +1,18 @@
+{
+ "kind": "computer",
+ "view": "revision/signs",
+ "title": "Two parts in one question",
+ "wide": true,
+ "data": {
+  "cases": [
+   {
+    "name": "q",
+    "words": "“Virtual address 32 bits, page 4 KB, cache 16 KB”",
+    "part": "tlb",
+    "chapter": "Chapters 9 and 10 together",
+    "sign": "Page and cache: first the TLB, then the cache",
+    "move": "Do them in the order in which the address passes. The page offset, 12 bits, goes through unchanged."
+   }
+  ]
+ }
+}

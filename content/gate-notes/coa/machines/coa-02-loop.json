@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "cpu/loop",
+ "title": "How often does the loop run?",
+ "wide": true,
+ "hint": "Move the test to the bottom. Then start at 0 and see what happens.",
+ "data": {
+  "n": 3,
+  "where": "top"
+ }
+}

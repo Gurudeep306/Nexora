@@ -1,0 +1,36 @@
+{
+ "kind": "sql",
+ "view": "sessions/run",
+ "title": "The power fails between two statements",
+ "hint": "Each statement is right. What is wrong is the moment between them.",
+ "wide": true,
+ "data": {
+  "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer); INSERT INTO account VALUES (1, 'Asha', 500), (2, 'Ravi', 300);",
+  "who": [
+   "Transfer",
+   "Report"
+  ],
+  "watch": "SELECT * FROM account ORDER BY id",
+  "start": "Asha sends Ravi ₹100. That takes two statements. Together the accounts hold ₹800.",
+  "steps": [
+   {
+    "by": 0,
+    "sql": "UPDATE account SET balance = balance - 100 WHERE id = 1",
+    "title": "Asha's money leaves",
+    "why": "Nobody has said that the two statements belong together, so this one counts at once, for everybody."
+   },
+   {
+    "by": 0,
+    "sql": "CRASH",
+    "title": "The power fails",
+    "why": "The program was stopped before its second statement. After the restart nobody remembers that something was missing."
+   },
+   {
+    "by": 1,
+    "sql": "SELECT sum(balance) FROM account",
+    "title": "The report adds up the accounts",
+    "why": "₹800 were there in the morning. Asha paid, Ravi got nothing, and no row says where the ₹100 went."
+   }
+  ]
+ }
+}

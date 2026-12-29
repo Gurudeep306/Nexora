@@ -1,0 +1,22 @@
+{
+ "kind": "computer",
+ "view": "pipeline/cpi",
+ "title": "Lost cycles, shared by all",
+ "wide": true,
+ "hint": "Set one share to 0 and see what the other one costs alone.",
+ "data": {
+  "stages": 5,
+  "parts": [
+   {
+    "name": "LOAD, then use",
+    "share": 20,
+    "lost": 1
+   },
+   {
+    "name": "Branches",
+    "share": 15,
+    "lost": 2
+   }
+  ]
+ }
+}

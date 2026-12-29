@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "io/handshake",
+ "title": "Two wires keep both in step",
+ "hint": "Make the receiver slower.",
+ "wide": true,
+ "data": {
+  "slow": 2
+ }
+}

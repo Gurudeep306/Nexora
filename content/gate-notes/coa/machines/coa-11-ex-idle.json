@@ -1,0 +1,9 @@
+{
+ "kind": "computer",
+ "view": "io/polling",
+ "title": "Polling without a single key",
+ "data": {
+  "look": 50,
+  "work": 0
+ }
+}

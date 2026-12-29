@@ -1,0 +1,49 @@
+{
+ "kind": "sql",
+ "view": "sessions/run",
+ "title": "Who has to wait?",
+ "hint": "Only one of Ravi's three statements waits: the one that writes a row which somebody else has written.",
+ "wide": true,
+ "data": {
+  "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer); INSERT INTO account VALUES (1, 'Asha', 500), (2, 'Ravi', 300);",
+  "who": [
+   "Asha",
+   "Ravi"
+  ],
+  "watch": "SELECT * FROM account ORDER BY id",
+  "start": "Asha changes row 1 and keeps the transaction open. Ravi first reads the same row, then changes the other one, then the same one.",
+  "locks": true,
+  "steps": [
+   {
+    "by": 0,
+    "sql": "BEGIN; UPDATE account SET balance = 400 WHERE id = 1",
+    "title": "Asha changes row 1",
+    "why": "The row is now locked by her transaction, until it ends."
+   },
+   {
+    "by": 1,
+    "sql": "SELECT balance FROM account WHERE id = 1",
+    "title": "Ravi reads row 1",
+    "why": "He does not wait. He gets the last committed value."
+   },
+   {
+    "by": 1,
+    "sql": "UPDATE account SET balance = 350 WHERE id = 2",
+    "title": "Ravi changes row 2",
+    "why": "He does not wait. Nobody has locked this row."
+   },
+   {
+    "by": 1,
+    "sql": "UPDATE account SET balance = balance + 10 WHERE id = 1",
+    "title": "Ravi changes row 1",
+    "why": "Now he waits. There is no error and no answer. His screen simply stands still."
+   },
+   {
+    "by": 0,
+    "sql": "COMMIT",
+    "title": "Asha commits",
+    "why": "The lock is gone. In the same moment Ravi's UPDATE goes on, reads 400 and writes 410."
+   }
+  ]
+ }
+}

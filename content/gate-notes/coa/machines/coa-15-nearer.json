@@ -1,0 +1,19 @@
+{
+  "kind": "computer",
+  "view": "gpu/nearer",
+  "title": "Who may keep the pixel?",
+  "wide": true,
+  "hint": "Draw them the other way round.",
+  "data": {
+    "red": [
+      2,
+      8,
+      5
+    ],
+    "blue": [
+      5,
+      11,
+      3
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "Two students called Ravi",
+  "hint": "What DISTINCT compares is the printed row, nothing else.",
+  "data": {
+    "db": "college",
+    "asks": {
+      "s": "SELECT roll, name, cgpa FROM student WHERE cgpa < 8.5 ORDER BY roll"
+    },
+    "steps": [
+      {
+        "title": "Five students below 8.5",
+        "text": "Two of them are called Ravi. They have different roll numbers, so they are two people.",
+        "show": [
+          {
+            "of": "s",
+            "as": "s",
+            "name": "student",
+            "lit": {
+              "2": "now",
+              "7": "now"
+            }
+          }
+        ],
+        "result": "5 students"
+      },
+      {
+        "title": "DISTINCT name: only names are compared",
+        "text": "The roll number is not printed, so the two rows now look the same. One of them goes.",
+        "sql": "SELECT DISTINCT name\nFROM student\nWHERE cgpa < 8.5",
+        "lit": [
+          "DISTINCT name"
+        ],
+        "show": [
+          {
+            "of": "s",
+            "as": "s",
+            "name": "student",
+            "cols": [
+              "name"
+            ],
+            "marks": {
+              "2": "yes",
+              "3": "yes",
+              "4": "yes",
+              "6": "yes",
+              "7": "no"
+            },
+            "lit": {
+              "7": "gone"
+            }
+          }
+        ],
+        "result": "4 rows"
+      },
+      {
+        "title": "DISTINCT roll, name: both are compared",
+        "text": "With the key in the row no two people are equal. Print it, or you lose somebody.",
+        "sql": "SELECT DISTINCT roll, name\nFROM student\nWHERE cgpa < 8.5",
+        "lit": [
+          "DISTINCT roll, name"
+        ],
+        "show": [
+          {
+            "of": "s",
+            "as": "s",
+            "name": "student",
+            "cols": [
+              "roll",
+              "name"
+            ],
+            "marks": {
+              "2": "yes",
+              "3": "yes",
+              "4": "yes",
+              "6": "yes",
+              "7": "yes"
+            }
+          }
+        ],
+        "result": "5 rows"
+      }
+    ]
+  }
+}

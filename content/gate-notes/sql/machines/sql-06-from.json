@@ -1,0 +1,94 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "The inner answer stands there as a table",
+  "hint": "First the rows become groups, then the groups become one number.",
+  "data": {
+    "db": "railway",
+    "keys": {
+      "ones": [
+        "pid"
+      ]
+    },
+    "asks": {
+      "ones": "SELECT city, pid, name FROM passenger ORDER BY city, pid",
+      "t": "SELECT city, count(*) AS n FROM passenger GROUP BY city ORDER BY city",
+      "mean": "SELECT round(avg(n), 2) AS avg FROM (SELECT count(*) AS n FROM passenger GROUP BY city) t"
+    },
+    "steps": [
+      {
+        "title": "The query in brackets goes first",
+        "text": "It reads the passengers. Those from the same city belong together.",
+        "sql": "SELECT avg(t.n)\nFROM (SELECT city, count(*) AS n\n      FROM passenger\n      GROUP BY city) t",
+        "lit": [
+          "(SELECT city, count(*) AS n\n      FROM passenger\n      GROUP BY city)"
+        ],
+        "show": [
+          {
+            "of": "ones",
+            "name": "passenger",
+            "soft": [
+              "name"
+            ],
+            "lit": {
+              "1": "seen",
+              "5": "seen",
+              "6": "seen",
+              "3": "seen",
+              "4": "seen"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Its answer is a small table",
+        "text": "One row for each city. It gets the name t, and the passengers cannot be seen any more.",
+        "sql": "SELECT avg(t.n)\nFROM (SELECT city, count(*) AS n\n      FROM passenger\n      GROUP BY city) t",
+        "lit": [
+          "(SELECT city, count(*) AS n\n      FROM passenger\n      GROUP BY city)",
+          ") t"
+        ],
+        "show": [
+          {
+            "of": "ones",
+            "name": "passenger",
+            "soft": [
+              "name"
+            ]
+          },
+          {
+            "of": "t",
+            "lit": {
+              "n": "now"
+            }
+          }
+        ],
+        "result": "4 rows"
+      },
+      {
+        "title": "The outer query reads only t",
+        "text": "For it, t is a table like any other. avg goes over the four counts: (1 + 3 + 2 + 2) / 4.",
+        "sql": "SELECT avg(t.n)\nFROM (SELECT city, count(*) AS n\n      FROM passenger\n      GROUP BY city) t",
+        "lit": [
+          "SELECT avg(t.n)"
+        ],
+        "show": [
+          {
+            "of": "t",
+            "lit": {
+              "n": "seen"
+            }
+          },
+          {
+            "of": "mean",
+            "name": "the answer",
+            "lit": {
+              "avg": "now"
+            }
+          }
+        ],
+        "result": "2 passengers for each city"
+      }
+    ]
+  }
+}

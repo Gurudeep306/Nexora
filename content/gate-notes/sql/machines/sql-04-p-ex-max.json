@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Nobody earns more",
+  "hint": "Each person looks for people with a higher salary. Who finds none?",
+  "data": {
+    "setup": "CREATE TABLE emp (name text, salary integer);\nINSERT INTO emp VALUES ('Dev', 120), ('Farhan', 90), ('Gita', 170), ('Hari', 80);",
+    "sql": "SELECT a.name, a.salary\nFROM emp a\nLEFT JOIN emp b ON b.salary > a.salary\nWHERE b.name IS NULL"
+  }
+}

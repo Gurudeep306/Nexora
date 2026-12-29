@@ -34,7 +34,7 @@ export interface NotebookInput {
   saved: { id: string; at?: number }[]
   mistakes: { id: string; at?: number }[]
   notes: { questionId: string; text: string; updatedAt: number }[]
-  highlights: { id: string; subject: string; lesson: string; quote: string; note: string; updatedAt: number; subjectTitle?: string; lessonTitle?: string }[]
+  highlights: { id: string; subject: string; lesson: string; quote: string; note: string; updatedAt: number; subjectTitle?: string; lessonTitle?: string; href?: string }[]
   hand: { id: string; target: string; images: string[]; note: string; createdAt: number; title?: string }[]
   /** A question's label and opening text, when loaded. */
   question: (id: string) => { label: string; text: string } | null
@@ -54,7 +54,7 @@ export function notebookRows(i: NotebookInput): NoteRow[] {
       text: h.quote,
       note: h.note.trim() || undefined,
       at: h.updatedAt,
-      href: `/courses/${encodeURIComponent(h.subject)}/${encodeURIComponent(h.lesson)}#hl=${h.id}`,
+      href: `${h.href || `/courses/${encodeURIComponent(h.subject)}/${encodeURIComponent(h.lesson)}`}#hl=${h.id}`,
     })),
     ...i.hand.map((h) => ({
       kind: 'hand' as const,

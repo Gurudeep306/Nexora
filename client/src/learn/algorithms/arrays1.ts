@@ -78,17 +78,17 @@ void update(int *arr, int i, int v) {
       if (idx >= vals.length) throw new Error(`Index ${idx} is outside 0…${vals.length - 1}.`)
       const base = 0x1000
       const a = t.array('arr', vals, { label: 'arr (int, 4 bytes each)', address: { base, size: 4 } })
-      t.step('start', `The array lives in one block of memory. arr[0] is at 0x${base.toString(16)} and each int takes 4 bytes, so element k sits at 0x${base.toString(16)} + 4·k.`, { i: idx })
+      t.step('start', `The array lives in one block of memory. arr[0] is at ${base} and each int takes 4 bytes, so element k sits at ${base} + 4·k.`, { i: idx })
       a.ptr('i', idx)
       const addr = base + idx * 4
-      t.step('addr', `To reach arr[${idx}] no searching is needed: the address is 0x${base.toString(16)} + ${idx}×4 = 0x${addr.toString(16)}. That is one multiplication and one addition — O(1), whatever the size of the array.`, { i: idx, address: `0x${addr.toString(16)}` })
+      t.step('addr', `To reach arr[${idx}] no searching is needed: the address is ${base} + ${idx}×4 = ${addr}. That is one multiplication and one addition — O(1), whatever the size of the array.`, { i: idx, address: addr })
       a.role(idx, 'active')
-      t.step('read', `Read the value at 0x${addr.toString(16)}: arr[${idx}] = ${vals[idx]}.`, { i: idx, address: `0x${addr.toString(16)}`, x: vals[idx] })
+      t.step('read', `Read the value at ${addr}: arr[${idx}] = ${vals[idx]}.`, { i: idx, address: addr, x: vals[idx] })
       a.clear()
-      t.step('addr2', `Writing works the same way: compute 0x${addr.toString(16)} again, then store.`, { i: idx, address: `0x${addr.toString(16)}`, v: v as number })
+      t.step('addr2', `Writing works the same way: compute ${addr} again, then store.`, { i: idx, address: addr, v: v as number })
       a.set(idx, v as number)
       a.role(idx, 'write')
-      t.step('write', `arr[${idx}] now holds ${v}. Nothing else moved — updating by index is also O(1).`, { i: idx, address: `0x${addr.toString(16)}`, v: v as number })
+      t.step('write', `arr[${idx}] now holds ${v}. Nothing else moved — updating by index is also O(1).`, { i: idx, address: addr, v: v as number })
     }),
 }
 

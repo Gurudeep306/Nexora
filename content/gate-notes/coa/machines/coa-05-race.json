@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "alu/race",
+ "title": "Two adders on one ruler",
+ "hint": "Pull the width up and watch the difference.",
+ "wide": true,
+ "data": {
+  "n": 16
+ }
+}

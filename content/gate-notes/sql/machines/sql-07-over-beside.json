@@ -1,0 +1,16 @@
+{
+  "kind": "sql",
+  "view": "windows/beside",
+  "title": "GROUP BY folds, OVER writes beside",
+  "hint": "Watch the number of rows.",
+  "data": {
+    "db": "company",
+    "asks": {
+      "rows": "SELECT dept_id, name, salary, sum(salary) OVER (PARTITION BY dept_id) AS total FROM emp WHERE dept_id IN (20, 30) ORDER BY dept_id, emp_id",
+      "groups": "SELECT dept_id, sum(salary) AS total FROM emp WHERE dept_id IN (20, 30) GROUP BY dept_id ORDER BY dept_id"
+    },
+    "total": "total",
+    "group": "SELECT dept_id,\n       sum(salary) AS total\nFROM emp\nGROUP BY dept_id",
+    "over": "SELECT dept_id, name, salary,\n       sum(salary)\n         OVER (PARTITION BY dept_id) AS total\nFROM emp"
+  }
+}

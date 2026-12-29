@@ -1,0 +1,35 @@
+{
+ "kind": "computer",
+ "view": "control/price",
+ "title": "A group that costs cycles",
+ "wide": true,
+ "data": {
+  "steps": [
+   [
+    "PCout",
+    "MARin",
+    "Read",
+    "Zin"
+   ],
+   [
+    "Zout",
+    "PCin"
+   ]
+  ],
+  "groups": [
+   [
+    "PCout",
+    "Zout"
+   ],
+   [
+    "MARin",
+    "Read",
+    "Zin"
+   ],
+   [
+    "PCin"
+   ]
+  ],
+  "open": "mid"
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "io/gain",
+ "title": "Wait for a byte, or be called",
+ "hint": "Make the device faster.",
+ "wide": true,
+ "data": {
+  "rate": 20,
+  "overhead": 5
+ }
+}

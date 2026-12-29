@@ -1,0 +1,51 @@
+{
+ "kind": "computer",
+ "view": "formats/split",
+ "title": "32 bits, shared out",
+ "hint": "Go from 64 registers to 65, and watch the constant.",
+ "wide": true,
+ "rest": "last",
+ "data": {
+  "width": 32,
+  "sets": {
+   "ops": {
+    "label": "Instructions",
+    "what": "instructions",
+    "value": 45,
+    "min": 1,
+    "max": 300,
+    "step": 1
+   },
+   "regs": {
+    "label": "Registers",
+    "what": "registers",
+    "value": 64,
+    "min": 2,
+    "max": 128,
+    "step": 1
+   }
+  },
+  "fields": [
+   {
+    "id": "op",
+    "name": "opcode",
+    "of": "ops"
+   },
+   {
+    "id": "rd",
+    "name": "register",
+    "of": "regs"
+   },
+   {
+    "id": "rs",
+    "name": "register",
+    "of": "regs"
+   },
+   {
+    "id": "imm",
+    "name": "constant",
+    "rest": "unsigned"
+   }
+  ]
+ }
+}

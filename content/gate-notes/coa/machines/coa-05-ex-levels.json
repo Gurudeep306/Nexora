@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "fpu/levels",
+ "title": "12 rows",
+ "wide": true,
+ "data": {
+  "n": 12,
+  "sizes": [
+   12
+  ]
+ }
+}

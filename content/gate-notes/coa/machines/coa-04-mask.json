@@ -1,0 +1,18 @@
+{
+ "kind": "computer",
+ "view": "modes/mask",
+ "title": "One bit under a mask",
+ "hint": "Try the wrong masks too. Can you find a register where they fail?",
+ "wide": true,
+ "data": {
+  "value": "10110010",
+  "pos": 5,
+  "how": "one",
+  "ways": [
+   "one",
+   "ones",
+   "pos",
+   "low"
+  ]
+ }
+}

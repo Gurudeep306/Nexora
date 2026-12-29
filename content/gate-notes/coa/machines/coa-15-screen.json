@@ -1,0 +1,10 @@
+{
+  "kind": "computer",
+  "view": "gpu/screen",
+  "title": "What does a screen ask for?",
+  "wide": true,
+  "hint": "Choose a screen and its speed.",
+  "data": {
+    "sums": 100
+  }
+}

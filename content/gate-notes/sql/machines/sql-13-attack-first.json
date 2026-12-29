@@ -1,0 +1,32 @@
+{
+ "kind": "sql",
+ "view": "compare/two",
+ "title": "The first try, and what was asked",
+ "hint": "Support and Legal have nobody above one lakh. The question still asks for them.",
+ "data": {
+  "db": "company",
+  "names": [
+   "The first try",
+   "What was asked"
+  ],
+  "asks": {
+   "a": "SELECT d.name, count(*) AS people\nFROM dept d\nJOIN emp e ON e.dept_id = d.dept_id\nWHERE e.salary > 100000\nGROUP BY d.name\nORDER BY d.name",
+   "b": "SELECT d.name, count(e.emp_id) AS people\nFROM dept d\nLEFT JOIN emp e ON e.dept_id = d.dept_id\n              AND e.salary > 100000\nGROUP BY d.name\nORDER BY d.name"
+  },
+  "lit": [
+   [
+    "WHERE e.salary > 100000"
+   ],
+   [
+    "LEFT JOIN",
+    "AND e.salary > 100000",
+    "count(e.emp_id)"
+   ]
+  ],
+  "say": [
+   "The filter on the salary comes before the groups. Support loses all its people, so it never becomes a group.",
+   "The salary is a part of the join now. A department without such a person stays, with NULL, and count(e.emp_id) counts no NULL.",
+   "Two departments were missing, and there was no error. You see it only if you expected four rows."
+  ]
+ }
+}

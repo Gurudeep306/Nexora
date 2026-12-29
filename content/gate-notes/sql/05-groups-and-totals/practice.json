@@ -1,0 +1,666 @@
+[
+ {
+  "id": "nx-sql-05-01-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The average of 9 marks is 60. A tenth mark is entered, and `avg(marks)` becomes 62. What is the tenth mark?",
+  "answer": 80,
+  "solution": [
+   "Sum before: $9 \\times 60 = 540$. Sum after: $10 \\times 62 = 620$.",
+   "The difference is the new mark: $620 - 540 = 80$."
+  ],
+  "concept": "An average can be turned back into its sum.",
+  "common_wrong": [
+   {
+    "answer": 64,
+    "why": "That is the mean of 60 and 68, or 60 + 2 × 2. The new mark must lift all ten marks by 2, not only itself."
+   }
+  ],
+  "blocks": [
+   "trick-sum",
+   "fig-run"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-01-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Column `x` of table `t` holds 4, NULL, 6, NULL, 5. What is `count(*) + count(x) + avg(x)`?",
+  "answer": 13,
+  "solution": [
+   "`count(*)` counts rows: 5. `count(x)` counts known values: 3.",
+   "`avg(x)` is $15 / 3 = 5$. Together $5 + 3 + 5 = 13$."
+  ],
+  "concept": "Only count(*) sees the rows with NULL.",
+  "common_wrong": [
+   {
+    "answer": 11,
+    "why": "This divides 15 by 5 rows and gets 3. The average divides by the 3 known values."
+   }
+  ],
+  "blocks": [
+   "fig-nulls",
+   "trick-nks"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-01-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "`t(x)` has some rows, and at least one of them holds a number and at least one holds `NULL`. Which expressions **always** equal `avg(x)`? Take all divisions as exact.",
+  "options": [
+   {
+    "l": "A",
+    "t": "`sum(x) / count(*)`"
+   },
+   {
+    "l": "B",
+    "t": "`sum(x) / count(x)`"
+   },
+   {
+    "l": "C",
+    "t": "`avg(coalesce(x, 0))`"
+   },
+   {
+    "l": "D",
+    "t": "`sum(coalesce(x, 0)) / count(x)`"
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "The average is the sum of the known values divided by their number: (B).",
+   "In (D) the zeros change nothing in a sum, and `count(x)` still counts the known values only.",
+   "(A) and (C) both divide by the number of rows, which is larger here."
+  ],
+  "concept": "A zero does not change a sum, but it changes a count.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "`coalesce` turns each NULL into a value, so it is counted. The average becomes smaller, unless the sum is 0."
+   }
+  ],
+  "blocks": [
+   "ex-zero",
+   "trick-nks"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-01-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Column `x` holds 3, 3, NULL, 7, 7, 7. What is `count(x) - count(DISTINCT x)`?",
+  "answer": 3,
+  "solution": [
+   "`count(x)`: the 5 known values.",
+   "`count(DISTINCT x)`: 3 and 7, so 2. The difference is 3."
+  ],
+  "concept": "DISTINCT counts each known value once.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "This counts NULL as a third different value. `count(DISTINCT x)` passes over NULL as well."
+   }
+  ],
+  "blocks": [
+   "fig-distinct"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-01-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Table `t` has no rows. What does `SELECT count(x), sum(x), max(x) FROM t` print?",
+  "options": [
+   {
+    "l": "A",
+    "t": "No row at all"
+   },
+   {
+    "l": "B",
+    "t": "One row: 0, 0, 0"
+   },
+   {
+    "l": "C",
+    "t": "One row: 0, NULL, NULL"
+   },
+   {
+    "l": "D",
+    "t": "One row: NULL, NULL, NULL"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "An aggregate without `GROUP BY` always gives one row, also for an empty table.",
+   "Counting nothing gives 0. A sum or a largest value of nothing is not known: `NULL`."
+  ],
+  "concept": "Empty table: count is 0, all others are NULL.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "People expect a sum of nothing to be 0. SQL gives `NULL`, so write `coalesce(sum(x), 0)`."
+   },
+   {
+    "answer": "A",
+    "why": "That happens with `GROUP BY`: no row, no group. Without it there is always one row."
+   }
+  ],
+  "blocks": [
+   "ex-empty",
+   "trick-coalesce"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-01-q06",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "`emp(eid, bonus)` has 10 rows. In 4 of them `bonus` is `NULL`, in the others it is 500. What does this print?\n\n```sql\nSELECT count(*) - count(bonus), avg(bonus)\nFROM emp\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "4, 300"
+   },
+   {
+    "l": "B",
+    "t": "4, 500"
+   },
+   {
+    "l": "C",
+    "t": "0, 500"
+   },
+   {
+    "l": "D",
+    "t": "6, 300"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "10 rows minus 6 known values: 4 are missing.",
+   "The average uses the 6 known values, all 500."
+  ],
+  "concept": "count(*) - count(col) counts the NULLs.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "300 is $3000 / 10$. The four unknown values are not zeros, and they are not in the count."
+   }
+  ],
+  "blocks": [
+   "trick-nks",
+   "fig-nulls"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-02-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`train(train_no, name, from_code, departs)` has the key `train_no`. Which query does PostgreSQL **refuse**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`SELECT from_code, count(*) FROM train GROUP BY from_code`"
+   },
+   {
+    "l": "B",
+    "t": "`SELECT count(*) FROM train GROUP BY from_code`"
+   },
+   {
+    "l": "C",
+    "t": "`SELECT from_code, name, count(*) FROM train GROUP BY from_code`"
+   },
+   {
+    "l": "D",
+    "t": "`SELECT from_code, min(departs) FROM train GROUP BY from_code`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Several trains leave one station, so a group has several names and only one place for them.",
+   "In (B) the key is not shown. That is allowed: only the other direction is a rule."
+  ],
+  "concept": "A selected column must be in the key or inside an aggregate.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The key need not be selected. The answer is then hard to read, but it is legal."
+   }
+  ],
+  "blocks": [
+   "sql-refused",
+   "fig-bench"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-02-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(k, v)` holds (a, 5), (b, 2), (a, 1), (c, 7), (b, 4), (d, 6), (d, 1). How many rows of this answer have the sum 6?\n\n```sql\nSELECT k, sum(v)\nFROM t\nWHERE v > 1\nGROUP BY k\n```",
+  "answer": 2,
+  "solution": [
+   "`WHERE` removes (a, 1) and (d, 1) first.",
+   "The sums are a: 5, b: 6, c: 7, d: 6. Two of them are 6."
+  ],
+  "concept": "WHERE runs before the sums are made.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "Without the `WHERE` you get a: 6, b: 6, c: 7, d: 7, or you missed that d loses its 1."
+   }
+  ],
+  "blocks": [
+   "fig-bench",
+   "ex-income"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`emp(id, name)` holds (1, Ana), (2, Bo), (3, Ana), (4, Cy). `sale(id, amt)` holds (1, 10), (3, 20), (3, 30), (2, 5). How many rows come out?\n\n```sql\nSELECT e.name, sum(s.amt)\nFROM emp e, sale s\nWHERE e.id = s.id\nGROUP BY e.name\n```",
+  "answer": 2,
+  "solution": [
+   "The bridge is there. The sales belong to 1, 3, 3 and 2.",
+   "Their names are Ana, Ana, Ana and Bo. Two different names."
+  ],
+  "concept": "The group sees the name, not the person.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "You counted people with a sale: 1, 2 and 3. But 1 and 3 have the same name, and the name is the key."
+   },
+   {
+    "answer": 4,
+    "why": "You counted the joined rows, or all people. Cy has no sale."
+   }
+  ],
+  "blocks": [
+   "fig-names",
+   "trick-rows"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-02-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`emp(id, name)` holds (1, Ana), (2, Bo), (3, Ana), (4, Cy). `sale(id, amt)` holds (1, 10), (3, 20), (3, 30), (2, 5). How many rows come out now?\n\n```sql\nSELECT e.name, sum(s.amt)\nFROM emp e, sale s\nWHERE s.amt > 15\nGROUP BY e.name\n```",
+  "answer": 3,
+  "solution": [
+   "No condition ties the tables. Each of the 4 people meets the sales of 20 and 30.",
+   "All names are there: Ana, Bo, Cy. Three different keys."
+  ],
+  "concept": "Without a bridge every key of the first table comes out.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "That is the answer with `e.id = s.id`: only Ana has such sales. The query does not say it."
+   },
+   {
+    "answer": 4,
+    "why": "Four people, but Ana stands there twice."
+   }
+  ],
+  "blocks": [
+   "ex-comma",
+   "trick-rows"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-02-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Table `t(a, b)` has 12 rows and no `NULL`. Column `a` has 3 different values, column `b` has 5. Which of these can be the number of rows of `SELECT a, b, count(*) FROM t GROUP BY a, b`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "3"
+   },
+   {
+    "l": "B",
+    "t": "5"
+   },
+   {
+    "l": "C",
+    "t": "12"
+   },
+   {
+    "l": "D",
+    "t": "15"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "Each of the 5 values of `b` is in at least one group, so there are 5 or more.",
+   "A group needs a row, so there are at most 12, although 15 pairs exist."
+  ],
+  "concept": "Between the larger column and the smaller of product and rows.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "15 is the number of possible pairs. A pair that no row has gets no group, and there are only 12 rows."
+   },
+   {
+    "answer": "A",
+    "why": "With 3 groups only 3 values of `b` could be seen, but there are 5."
+   }
+  ],
+  "blocks": [
+   "ex-bounds",
+   "fig-pairs"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-02-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`t(a, b)` holds (1, x), (1, y), (2, x), (1, x), (2, NULL), (2, NULL). How many rows does `SELECT a, b, count(*) FROM t GROUP BY a, b` give?",
+  "answer": 4,
+  "solution": [
+   "The keys are (1, x), (1, y), (2, x) and (2, NULL).",
+   "(1, x) and (2, NULL) both stand there twice."
+  ],
+  "concept": "Two NULLs in the same column agree for GROUP BY.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "You gave each `NULL` a group of its own. For `GROUP BY` they belong together."
+   },
+   {
+    "answer": 3,
+    "why": "You left the `NULL` rows out. They are rows, and they get a group."
+   }
+  ],
+  "blocks": [
+   "trick-null-key",
+   "ex-two-nulls"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-02-q07",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Column `x` of `t` holds 5, NULL, 5, NULL, 8. What does `SELECT x, count(*), count(x) FROM t GROUP BY x` print for the `NULL`s?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Nothing"
+   },
+   {
+    "l": "B",
+    "t": "One row: NULL, 2, 0"
+   },
+   {
+    "l": "C",
+    "t": "One row: NULL, 2, 2"
+   },
+   {
+    "l": "D",
+    "t": "Two rows: NULL, 1, 0"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The two `NULL`s form one group with 2 rows.",
+   "`count(x)` counts known values, and there is none in this group."
+  ],
+  "concept": "One group; count(*) sees rows, count(x) sees values.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "`NULL = NULL` is not true, but `GROUP BY` does not use `=`. It puts them together."
+   },
+   {
+    "answer": "C",
+    "why": "`count(x)` passes over `NULL`, here too."
+   }
+  ],
+  "blocks": [
+   "fig-no-seat"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-03-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(k, v)` holds (a, 5), (a, 7), (b, 20), (c, 3), (c, 4), (c, 5), (d, 6), (d, 4). How many rows come out?\n\n```sql\nSELECT k, sum(v)\nFROM t\nGROUP BY k\nHAVING sum(v) > 10 AND count(*) > 1\n```",
+  "answer": 2,
+  "solution": [
+   "The groups are a: 12 from 2 rows, b: 20 from 1 row, c: 12 from 3 rows, d: 10 from 2 rows.",
+   "b fails the count. d fails the sum, because 10 is not more than 10. Left are a and c."
+  ],
+  "concept": "HAVING may use an aggregate that is not selected.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "You left out the test on `count(*)`, or you let 10 pass as more than 10."
+   }
+  ],
+  "blocks": [
+   "fig-weigh"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-03-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`visit(cust, day, shop)` has a row for each visit. A customer can visit several shops on one day. Which `HAVING`, after `GROUP BY cust`, finds the customers who came on **at least three days**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`count(*) >= 3`"
+   },
+   {
+    "l": "B",
+    "t": "`count(day) >= 3`"
+   },
+   {
+    "l": "C",
+    "t": "`count(DISTINCT day) >= 3`"
+   },
+   {
+    "l": "D",
+    "t": "`max(day) >= 3`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "One row is a visit, not a day. Three visits on one day are three rows.",
+   "Days are counted by `count(DISTINCT day)`."
+  ],
+  "concept": "Ask what one row of the group is.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`count(day)` counts all visits with a known day. It does not notice that a day is repeated."
+   },
+   {
+    "answer": "A",
+    "why": "This finds customers with three visits, perhaps all on one morning."
+   }
+  ],
+  "blocks": [
+   "trick-distinct",
+   "ex-people"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-03-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(k, v)` holds (a, 10), (a, 2), (b, 6), (b, 6), (c, 9), (c, 1), (c, 1), (d, 4). How many rows come out?\n\n```sql\nSELECT k, avg(v)\nFROM t\nWHERE v > 1\nGROUP BY k\nHAVING avg(v) > 5\n```",
+  "answer": 3,
+  "solution": [
+   "`WHERE` takes the two ones of c away.",
+   "The averages are now a: 6, b: 6, c: 9, d: 4. Three of them are above 5."
+  ],
+  "concept": "WHERE changes the average that HAVING tests.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "With the ones, c has the average 11 / 3 and fails. But `WHERE` has removed them before."
+   }
+  ],
+  "blocks": [
+   "fig-order",
+   "trick-one-row"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-03-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "`shop(name, kind, city, price)` lists shops. What does this query find?\n\n```sql\nSELECT city\nFROM shop\nWHERE kind = 'food'\nGROUP BY city\nHAVING avg(price) < (SELECT avg(price) FROM shop)\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "Cities where the average price of the food shops is below the average of all food shops"
+   },
+   {
+    "l": "B",
+    "t": "Cities where the average price of the food shops is below the average of all shops in all cities"
+   },
+   {
+    "l": "C",
+    "t": "Cities where the average price of all shops is below the average of all shops in all cities"
+   },
+   {
+    "l": "D",
+    "t": "Cities where the average price of the food shops is below the average of all shops in the same city"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The outer average is made after `WHERE`, so it is that of the food shops of one city.",
+   "The brackets have no `WHERE` and do not mention the city. Their average is over the whole table."
+  ],
+  "concept": "Each avg takes the rows of its own FROM and WHERE.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The word food stands only in the outer query. The brackets do not see it."
+   },
+   {
+    "answer": "D",
+    "why": "For this the brackets would have to compare their city with the city outside."
+   }
+  ],
+  "blocks": [
+   "trick-brackets",
+   "ex-inner"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-03-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "In `SELECT k, sum(v) FROM t WHERE … GROUP BY k` a condition is moved from `WHERE` to `HAVING`. For which conditions is the answer the same on **every** table?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`k > 5`"
+   },
+   {
+    "l": "B",
+    "t": "`k IS NOT NULL`"
+   },
+   {
+    "l": "C",
+    "t": "`k < 3 OR k = 7`"
+   },
+   {
+    "l": "D",
+    "t": "`k = v`"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "C"
+  ],
+  "solution": [
+   "(A), (B) and (C) use the key only. All rows of a group agree in it, so they pass or fail together.",
+   "(D) needs `v`, which has many values in a group. In `HAVING` it is not even allowed."
+  ],
+  "concept": "Only tests on the key can move.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "`k = v` can be true for one row of the group and false for the next."
+   }
+  ],
+  "blocks": [
+   "ex-either",
+   "ex-swap"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-03-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "`emp(name, dept, pay)` is a table. Which queries does PostgreSQL **run**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`SELECT sum(pay) FROM emp HAVING count(*) > 2`"
+   },
+   {
+    "l": "B",
+    "t": "`SELECT dept FROM emp HAVING count(*) > 2`"
+   },
+   {
+    "l": "C",
+    "t": "`SELECT count(*) FROM emp GROUP BY dept HAVING max(pay) > 5`"
+   },
+   {
+    "l": "D",
+    "t": "`SELECT dept FROM emp WHERE count(*) > 2 GROUP BY dept`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "(A) has one group, the whole table. (C) neither shows the key nor its test, and need not.",
+   "(B) wants a `dept` of a group that has many. (D) asks for a count before the groups exist."
+  ],
+  "concept": "HAVING needs no GROUP BY; plain columns need the key; WHERE takes no aggregate.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`HAVING` without `GROUP BY` is fine, but then no plain column can be selected."
+   },
+   {
+    "answer": "D",
+    "why": "The condition on `count(*)` belongs after `HAVING`."
+   }
+  ],
+  "blocks": [
+   "fig-alone",
+   "ex-judge"
+  ],
+  "source": "nexora"
+ }
+]
