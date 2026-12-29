@@ -73,7 +73,7 @@ export function timed(_: Timed, input: Input): NetLesson {
     {
       id: 'clock', kind: 'lanes', span, now, rows: [{ id: 'cpu', name: 'CPU' }, ...ts.map((t) => ({ id: t.name, name: `${t.name} (${t.period}, ${t.need})`, tone: t.name === live ? ('now' as const) : undefined }))],
       bars: [
-        ...ts.flatMap((t) => Array.from({ length: Math.ceil(span / t.period) }, (_, k): LaneBar => ({ id: `${t.name}.w${k}`, row: t.name, from: k * t.period, to: (k + 1) * t.period, ...(missed && missed.task === t.name && missed.job === k + 1 && now >= missed.at ? { hatch: true, tone: 'bad' as const } : { tone: 'gone' as const }) }))),
+        ...ts.flatMap((t) => Array.from({ length: Math.ceil(span / t.period) }, (_, k): LaneBar => ({ id: `${t.name}.w${k}`, row: t.name, from: k * t.period, to: Math.min(span, (k + 1) * t.period), ...(missed && missed.task === t.name && missed.job === k + 1 && now >= missed.at ? { hatch: true, tone: 'bad' as const } : { tone: 'gone' as const }) }))),
         ...joined.filter((p) => p.task).flatMap((p): LaneBar[] => { const tone = p.to === now && live ? 'now' : 'done'; return [{ id: `cpu.${p.from}`, row: 'cpu', from: p.from, to: p.to, name: p.task!, tone }, { id: `${p.task}.r${p.from}`, row: p.task!, from: p.from, to: p.to, name: String(p.to - p.from), tone }] }),
       ],
     },
