@@ -1,0 +1,18 @@
+/* The DRAM cells to work with: refresh, the row that was read, and the cells without 3D. */
+.dm .wk { aspect-ratio: 16 / 10; }
+.dm-asks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+.dm-asks > div { margin: 0 0 0 auto; color: var(--text-2); font-size: var(--t-sm); font-variant-numeric: tabular-nums; }
+.dm-read { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; margin-top: 12px; }
+.dm-read > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.dm-read span { min-width: 6.4em; color: var(--text-2); font-size: var(--t-sm); }
+.dm-read > div:last-child button { width: 34px; height: 36px; padding: 0; border: 0; border-radius: var(--r-sm); background: color-mix(in srgb, var(--text) 9%, transparent); color: var(--text); font: 500 15px/1 var(--font-mono); cursor: pointer; }
+.dm-read > div:last-child button[data-one] { background: color-mix(in srgb, #3f97ee 34%, transparent); }
+.dm-read > div:last-child button:disabled { cursor: default; }
+.dm-note { margin: 10px 0 0; color: var(--text-2); font-size: var(--t-sm); line-height: 1.5; text-align: left; }
+.dm-flat { display: grid; align-content: center; gap: 12px; height: 100%; padding: 20px 16px; border-radius: var(--r-md); background: #15171b; }
+.dm-flat > div { display: flex; justify-content: center; gap: clamp(6px, 3cqi, 14px); }
+.dm-flat > div > i { display: flex; align-items: end; flex: 0 1 34px; min-width: 0; height: 54px; overflow: hidden; border-radius: 6px; position: relative; background: #262b35; }
+.dm-flat > div > i::after { content: ''; position: absolute; inset: 50% 0 auto; height: 1px; background: #8b95a8; }
+.dm-flat > div > i > i { width: 100%; background: rgb(63 151 238 / .85); }
+.dm-flat > div > i[data-lost] > i { background: #e0533f; }
+@container (max-width: 560px) { .dm .wk { aspect-ratio: 1; } .dm-asks > div { flex-basis: 100%; } .dm-read span { flex-basis: 100%; } .dm-read .lx-btn { padding-inline: 9px; } }

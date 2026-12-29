@@ -71,7 +71,7 @@ skin (`scripts/coa/parts/chips.py`), cut into blocks by the parts of its scene, 
 ## Machines that work in the hand
 
 The number wheels that carry (13-01), the plane of magnetic rings (13-04), the printing of a chip and its wafer (17-01 to
-17-03) and the laptop (18-03, 18-04) do what the reader does to them.
+17-03), the laptop (18-03, 18-04), the hard disk (10-01, 10-02) and the cells of a DRAM (08-01) do what the reader does to them.
 `computer/live/works/` draws them:
 
 | File | What it does |
@@ -82,7 +82,12 @@ The number wheels that carry (13-01), the plane of magnetic rings (13-04), the p
 | `Wafer.ts` | All chips of a wafer as one instanced shape. Its colours are those of a grating, so they wander when it is turned |
 | `Gate.ts` | One transistor; `beyond/fab/gateModel.ts` builds it for any gate length and any place of the cut, so both can move |
 | `Notebook.ts` | The laptop of the Explorer. `live/pages.ts` paints its screen, and single keys go down |
+| `Disk.ts` | A hard disk built in code. The motor never stops; `rules/reads.ts` works out seek, wait and read from where the platter stands |
+| `Dram.ts` | Cells as glasses of charge. `rules/dram.ts` leaks, opens and refreshes them, also without 3D |
 | `LiveWorks.tsx` | The stage, the camera (`live/Look.tsx`, shared with the chips), and the words. A word with `tap` is a button, so the keyboard works too |
 
 The lab keeps the state and the text, gets the machine by `onReady`, and gives its old pictures as `flat`. The models of
 the first two come from `scripts/coa/parts/works.py`; a machine without `file` is built in code. `tests/computer-works.test.js` checks them. Look at one alone with `?lab=carry-wheels`.
+
+A lab that shows a thing beside something else (two machines side by side, a graphics card beside a chip) uses `ThingStage`
+of `live/Thing.tsx`: only the thing, to turn and pull apart, without steps and names.

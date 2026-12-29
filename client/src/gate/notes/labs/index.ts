@@ -59,6 +59,8 @@ export const LABS = {
   'module-parts': lazy(() => import('@/motion/computer/live/Thing').then((m) => ({ default: m.Module }))),
   'pull-a-drive': lazy(() => import('@/motion/computer/beyond/safe/DrivesLab')),
   'whose-memory': lazy(() => import('@/motion/computer/beyond/cpu/WhoseMemory')),
+  'hard-disk': lazy(() => import('@/motion/computer/disk/DiskLab')),
+  'dram-cells': lazy(() => import('@/motion/computer/memory/DramLab')),
   'inside-the-computer': lazy(() => import('@/motion/computer/live/Explorer')),
 } as const
 

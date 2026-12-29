@@ -26,7 +26,7 @@
 .td-doc mark { background: #2f5fa8; color: #fff; border-radius: 6px; }
 .tm-pics { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
 .tm-pics figure { margin: 0; }
-.tm-pics img { display: block; width: 100%; height: auto; margin: 0; border-radius: var(--r-md); }
+.tm-apart { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 12px; color: var(--text-2); font-size: var(--t-sm); }
 .tm-pics figcaption { margin-top: 6px; color: var(--text-2); font-size: var(--t-sm); }
 .tm-pics figcaption b { display: block; color: var(--text); font-weight: 600; font-size: var(--t-ui); }
 .tm-table { display: grid; gap: 10px; margin-top: 14px; font-size: var(--t-sm); }
@@ -38,6 +38,7 @@
 .tm-table > div > div:first-child i { margin-left: auto; }
 @container (max-width: 560px) {
   .td-two { grid-template-columns: minmax(0, 1fr); }
+  .tm-pics figcaption b { font-size: 13px; }
   .td-strip button { font-size: 0; }
   .tm-table > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .tm-table span { grid-column: 1 / -1; grid-row: 1; text-align: left; }
