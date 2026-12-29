@@ -2,7 +2,8 @@
 """Run the GATE Notes verification scripts.
 
 Every content/gate-notes/_checks/<subject>/*.py is run in its own
-interpreter (python -B, cwd = the repo root). A check passes by exiting 0; an
+interpreter (python -B, cwd = the repo root), one for each processor core at a
+time: one after another they came to the CI job's ten minutes. A check passes by exiting 0; an
 AssertionError, any other exception or a non-zero exit fails it. Checks verify
 the maths behind lessons and practice answers (sympy is available).
 
@@ -14,6 +15,7 @@ Exit status: 0 when every check passes, 1 otherwise.
 import os
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 CHECKS = os.path.join(ROOT, "content", "gate-notes", "_checks")
@@ -34,16 +36,23 @@ def main(argv):
         print("no checks found")
         return 1
 
+    def run(path):
+        try:
+            r = subprocess.run([sys.executable, "-B", path], cwd=ROOT, capture_output=True, text=True, timeout=300)
+            return r.returncode, r.stdout + r.stderr
+        except subprocess.TimeoutExpired:
+            return 1, "no answer after 300 seconds"
+
     failed = 0
-    for path in scripts:
+    pool = ThreadPoolExecutor(os.cpu_count() or 1)
+    for path, (code, said) in zip(scripts, pool.map(run, scripts)):
         name = os.path.relpath(path, ROOT)
-        r = subprocess.run([sys.executable, "-B", path], cwd=ROOT, capture_output=True, text=True, timeout=300)
-        if r.returncode == 0:
-            print(f"  ✓ {name}")
+        if code == 0:
+            print(f"  ✓ {name}", flush=True)
             continue
         failed += 1
         print(f"  ✗ {name}")
-        for line in (r.stdout + r.stderr).strip().splitlines()[-15:]:
+        for line in said.strip().splitlines()[-15:]:
             print(f"      {line}")
     print(f"\n{len(scripts) - failed}/{len(scripts)} checks passed")
     return 1 if failed else 0

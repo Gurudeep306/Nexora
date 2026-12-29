@@ -71,7 +71,7 @@ lock, files, the disk. The recall sheet of the whole subject stands beside it.
 
 ## Order of work
 
-Chapter 2 first, because it makes the cards, the places and the clock. Then 3, 6, 5, 4, 1, 7, and the finale last. One chapter is one pull request, live as soon as it is whole. Built: 2 and 3.
+Chapter 2 first, because it makes the cards, the places and the clock. Then 3, 6, 5, 4, 1, 7, and the finale last. One chapter is one pull request, live as soon as it is whole. Built: 2, 3 and 6.
 
 **Drawn live, 2D or 3D (owner, 2026-12-29).** A figure must not feel like a ready-made video: the reader works in the drawing itself, looks closer and sees what is inside.
 
@@ -89,12 +89,14 @@ Chapter 2 first, because it makes the cards, the places and the clock. Then 3, 6
 | `picks` | Answers the reader can tap; each plays the run that proves it |
 | `graph` | Boxes with arrows, a label on an arrow; turns on a phone. For precedence, resource allocation, process trees |
 | `round` | The philosophers' table |
+| `frames` | A memory module with its frames, the disk beside it, pages that move between the two, and marks (R, D, a clock hand) |
 
 - The scheduler is `client/src/gate/notes/labs/schedLogic.ts`, held to `_checks/os/schedlib.py` on its vectors. Do not write another.
 - A rule has a second engine in `_checks/os/` and a test that compares both (`tests/system-*.test.js`).
 - Programs of threads are text (`rules/threads.ts`): `start S = 1`, then `A: P(S); x = x + 1; V(S)`. The rule tries every order, so "possible" and "never" are found, not
   typed. The second engine is `_checks/os/_threads.py`.
 - A tap in the drawing may add a move: it sets a control to `tap:<program>:<order>`, and the view gives `at`, the step the figure goes on from. It then moves on and does
-  not start again.
+  not start again. With `on: true` it also plays on from there, for a figure where one choice leads to the next (choosing the victims in `os-06-replace`).
+- A cell of a table may carry a `tap`, so a page table is worked in directly.
 - Up to 40 steps are allowed here, because the reader may give own processes; a figure's first run stays under 16.
 - Look at a figure: `/viz-lab?machine=os/os-02-fcfs`. A new file needs a new start of the dev server.
