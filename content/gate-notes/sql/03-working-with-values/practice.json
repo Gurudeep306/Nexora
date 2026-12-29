@@ -155,5 +155,187 @@
       "ex-boxes"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-02-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "What does `substr('database', 5, 3)` give?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`bas`"
+      },
+      {
+        "l": "B",
+        "t": "`ase`"
+      },
+      {
+        "l": "C",
+        "t": "`base`"
+      },
+      {
+        "l": "D",
+        "t": "`tab`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Count from 1: d1 a2 t3 a4 b5 a6 s7 e8.",
+      "From letter 5, three letters: b, a, s."
+    ],
+    "concept": "Positions start at 1; the last number is a length.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That counts from 0, as in Python or Java."
+      },
+      {
+        "answer": "C",
+        "why": "The 3 is how many letters, not where to stop."
+      }
+    ],
+    "blocks": [
+      "fig-letters",
+      "trick-number"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-02-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "`middle` is `NULL` for Asha Verma. What does `first || ' ' || middle || ' ' || last` give?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`Asha Verma`"
+      },
+      {
+        "l": "B",
+        "t": "`Asha  Verma` with two blanks"
+      },
+      {
+        "l": "C",
+        "t": "`NULL`"
+      },
+      {
+        "l": "D",
+        "t": "an error"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Joining with NULL gives NULL, and so does every further ||.",
+      "`concat_ws(' ', first, middle, last)` leaves the missing part out, and its blank too."
+    ],
+    "concept": "|| with NULL is NULL.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "That is `concat(first, ' ', middle, ' ', last)`."
+      },
+      {
+        "answer": "A",
+        "why": "That is `concat_ws`."
+      }
+    ],
+    "blocks": [
+      "ex-join"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-02-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "What is `length(trim('  a b  ')) + position('b' IN 'abcb')`?",
+    "answer": 5,
+    "solution": [
+      "trim removes blanks only at the two ends: `a b` has 3 letters.",
+      "position gives the first place: 2. Together 5."
+    ],
+    "concept": "trim leaves blanks in the middle; position finds the first.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "The blank in the middle stays and counts."
+      },
+      {
+        "answer": 7,
+        "why": "position gives the first b, not the last."
+      }
+    ],
+    "blocks": [
+      "fig-clean",
+      "fig-letters"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-02-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A column holds `Pune`, `pune`, `Pune ` (with a blank), `PUNE` and `NULL`. How many rows does `SELECT DISTINCT lower(trim(city))` give?",
+    "answer": 2,
+    "solution": [
+      "The four texts all become `pune`.",
+      "A function of NULL is NULL, and DISTINCT keeps one NULL row. 2 rows."
+    ],
+    "concept": "NULL stays NULL through text functions.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "DISTINCT prints a row for NULL too."
+      },
+      {
+        "answer": 5,
+        "why": "trim and lower make the four texts equal."
+      }
+    ],
+    "blocks": [
+      "fig-clean"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-03-02-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A group has the values `b`, `NULL`, `a`, `b`. What does `string_agg(DISTINCT x, '-')` give?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`a-b`"
+      },
+      {
+        "l": "B",
+        "t": "`b--a-b`"
+      },
+      {
+        "l": "C",
+        "t": "`a-b-`"
+      },
+      {
+        "l": "D",
+        "t": "`NULL`"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "NULL is left out, and with it its separator.",
+      "DISTINCT keeps one b. PostgreSQL sorts to find equal values: a-b."
+    ],
+    "concept": "string_agg skips NULL.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "Only || is lost through NULL. Aggregates pass over it."
+      }
+    ],
+    "blocks": [
+      "fig-agg"
+    ],
+    "source": "nexora"
   }
 ]

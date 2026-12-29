@@ -1,0 +1,28 @@
+{
+  "kind": "sql",
+  "view": "rows/choices",
+  "title": "Five people typed the same city",
+  "hint": "A dot at the edge stands for a blank. How many cities are left?",
+  "wide": true,
+  "data": {
+    "db": "empty",
+    "choices": [
+      {
+        "label": "Clean with",
+        "options": [
+          "as typed",
+          "trim",
+          "lower",
+          "replace"
+        ]
+      }
+    ],
+    "runs": {
+      "0": "SELECT city AS clean,\n  count(*) AS n\nFROM typed\nGROUP BY city",
+      "1": "SELECT trim(city) AS clean,\n  count(*) AS n\nFROM typed\nGROUP BY trim(city)",
+      "2": "SELECT lower(trim(city)) AS clean,\n  count(*) AS n\nFROM typed\nGROUP BY lower(trim(city))",
+      "3": "SELECT replace(lower(trim(city)), ',', '') AS clean,\n  count(*) AS n\nFROM typed\nGROUP BY replace(lower(trim(city)), ',', '')"
+    },
+    "setup": "CREATE TABLE typed (id integer PRIMARY KEY, city text); INSERT INTO typed VALUES (1, 'Jaipur'), (2, ' Jaipur'), (3, 'JAIPUR'), (4, 'jaipur '), (5, 'Jaipur,');"
+  }
+}

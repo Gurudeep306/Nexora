@@ -20,7 +20,8 @@ const BOW = 46
 const SIZE = 12.5
 const colId = (c: RelCol) => c.id ?? c.name
 const value = (c: RelCell): { v: string | null; tone?: string; from?: string } => (c !== null && typeof c === 'object' ? c : { v: c })
-const shown = (v: string | null) => (v === null ? 'NULL' : v === '' ? '’’' : v)
+/** A blank at the end of a text would not be seen: it is drawn as a dot. */
+const shown = (v: string | null) => (v === null ? 'NULL' : v === '' ? '’’' : v.replace(/^ +| +$/g, (x) => '·'.repeat(x.length)))
 /** Digits are drawn all as wide as 0 (tabular-nums), so they are measured so. */
 const wide = (t: string, head = false) => textWidth(t.replace(/\d/g, '0'), head ? 12 : SIZE, false, head ? 500 : 600)
 

@@ -22,6 +22,8 @@ const clip = (t: string, n: number) => {
   const s = t.replace(/\s+/g, ' ').trim()
   return s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s
 }
+/** An aggregate with several arguments is too long for the head of a column: string_agg(…). */
+const head = (t: string) => (t.length > 26 && /^\w+\(/.test(t) ? `${/^\w+/.exec(t)![0]}(…)` : clip(t, 26))
 const rowsOf = (n: number) => (n === 1 ? '1 row' : `${n === 0 ? 'no' : n} rows`)
 const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`)
 const plain = (x: string) => x.replace(/"/g, '').toLowerCase()
@@ -215,7 +217,7 @@ export function lens(t: Trace, o: LensOptions = {}) {
         const v = table('w', { cols: now.cols.map((c, i) => ({ ...c, tone: at.includes(i) ? 'seen' : undefined, soft: at.includes(i) ? false : c.soft })), rows: order }, (r) => ({ group: String((r as Row & { g: number }).g) }))
         step(`GROUP BY ${keys.join(', ')}: equal values together`, `Rows with the same ${list(keys)} form one group.${s.groups.some((g) => g.key.includes(null)) ? ' All NULLs go into one group.' : ''} Nothing is lost yet, the rows only stand together.`, s.at, [v], { result: `${s.groups.length} group${s.groups.length === 1 ? '' : 's'}` })
       }
-      const cols: RelCol[] = [...s.keys.map((k, i): RelCol => ({ id: at[i] >= 0 ? now.cols[at[i]].id : `key${i}`, name: at[i] >= 0 ? now.cols[at[i]].name : clip(k, 22) })), ...s.aggs.map((a): RelCol => ({ id: `agg:${a.text}`, name: clip(a.text, 26) }))]
+      const cols: RelCol[] = [...s.keys.map((k, i): RelCol => ({ id: at[i] >= 0 ? now.cols[at[i]].id : `key${i}`, name: at[i] >= 0 ? now.cols[at[i]].name : clip(k, 22) })), ...s.aggs.map((a): RelCol => ({ id: `agg:${a.text}`, name: head(a.text) }))]
       const old = now
       now = { cols: cols.length ? cols : [{ id: 'one', name: 'group' }], rows: s.groups.map((g, k) => ({ id: `g${k}`, cells: cols.length ? [...g.key, ...s.aggs.map((a) => a.values[k])] : ['all rows'] })) }
       const v = table('w', now)
@@ -227,7 +229,7 @@ export function lens(t: Trace, o: LensOptions = {}) {
       const first = s.aggs[0]
       const does = first && (/\(\s*\*\s*\)/.test(first.text) ? 'counts the rows' : (WORDS[/^\w+/.exec(first.text)![0].toLowerCase()] ?? 'works on the values'))
       const nulls = s.aggs.find((a) => !/\(\s*\*\s*\)|^(array|jsonb?)_/i.test(a.text))
-      step(s.keys.length ? 'Each group becomes one row' : 'All rows together become one row', `${first ? `${clip(first.text, 40)} ${does} of ${s.keys.length ? 'one group' : 'the whole table'}.` : ''} ${nulls ? `${nulls === first ? 'It' : clip(nulls.text, 40)} passes over NULL.` : ''} The single rows can no longer be seen.`.trim(), s.at, [v], { result: rowsOf(now.rows.length) })
+      step(s.keys.length ? 'Each group becomes one row' : 'All rows together become one row', `${first ? `${clip(first.text, 50)} ${does} of ${s.keys.length ? 'one group' : 'the whole table'}.` : ''} ${nulls ? `${nulls === first ? 'It' : clip(nulls.text, 40)} passes over NULL.` : ''} The single rows can no longer be seen.`.trim(), s.at, [v], { result: rowsOf(now.rows.length) })
       grouped = true
     },
     having: (s) => {

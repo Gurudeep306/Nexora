@@ -1,0 +1,27 @@
+{
+  "kind": "sql",
+  "view": "rows/choices",
+  "title": "One line for each train",
+  "hint": "Two bookings have no seat.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "choices": [
+      {
+        "label": "List of",
+        "options": [
+          "seats in order",
+          "seats, last first",
+          "status",
+          "status, once each"
+        ]
+      }
+    ],
+    "runs": {
+      "0": "SELECT train_no,\n  string_agg(seat_no, ', '\n    ORDER BY seat_no) AS list\nFROM booking\nWHERE day = '2027-01-16'\nGROUP BY train_no",
+      "1": "SELECT train_no,\n  string_agg(seat_no, ', '\n    ORDER BY seat_no DESC) AS list\nFROM booking\nWHERE day = '2027-01-16'\nGROUP BY train_no",
+      "2": "SELECT train_no,\n  string_agg(status, ', '\n    ORDER BY status) AS list\nFROM booking\nWHERE day = '2027-01-16'\nGROUP BY train_no",
+      "3": "SELECT train_no,\n  string_agg(DISTINCT status, ', ') AS list\nFROM booking\nWHERE day = '2027-01-16'\nGROUP BY train_no"
+    }
+  }
+}

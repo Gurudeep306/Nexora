@@ -160,5 +160,156 @@
         "sql": "UPDATE fare SET amount = amount - 7;"
       }
     ]
+  },
+  {
+    "id": "nx-sql-03-02-s01",
+    "title": "Coach and place",
+    "level": "easy",
+    "db": "railway",
+    "tags": [
+      "split_part"
+    ],
+    "ask": "Print `pnr`, the coach (the part before the dash) and the place (behind it) of all bookings that have a seat. `C1-12` gives `C1` and `12`.",
+    "hints": [
+      "`split_part(text, '-', 1)` is the first piece.",
+      "No seat means `seat_no` is `NULL`."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT pnr, split_part(seat_no, '-', 1) AS coach, split_part(seat_no, '-', 2) AS place\nFROM booking\nWHERE seat_no IS NOT NULL;"
+      },
+      {
+        "sql": "SELECT pnr, left(seat_no, position('-' IN seat_no) - 1), substr(seat_no, position('-' IN seat_no) + 1)\nFROM booking\nWHERE seat_no IS NOT NULL;",
+        "name": "With position"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT pnr, left(seat_no, 2), substr(seat_no, 4) FROM booking WHERE seat_no IS NOT NULL",
+        "why": "Fixed numbers fail for a coach such as `C10`."
+      },
+      {
+        "sql": "SELECT pnr, split_part(seat_no, '-', 1), split_part(seat_no, '-', 2) FROM booking",
+        "why": "Bookings without a seat are in the answer too."
+      }
+    ],
+    "cases": [
+      {
+        "name": "coach C10",
+        "sql": "INSERT INTO seat VALUES (29101, 'C10-3', 'CC'); INSERT INTO booking VALUES (4120, 8, 29101, '2027-01-16', 'C10-3', 'CNF');"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-03-02-s02",
+    "title": "One city, many spellings",
+    "level": "easy",
+    "db": "empty",
+    "setup": "CREATE TABLE signup (id integer PRIMARY KEY, city text); INSERT INTO signup VALUES (1, 'Pune'), (2, ' pune'), (3, 'DELHI'), (4, 'PUNE '), (5, 'Delhi'), (6, NULL);",
+    "tags": [
+      "trim",
+      "lower"
+    ],
+    "ask": "`signup(id, city)`. People typed blanks around the city, and large or small letters as they liked. Print each city **once, in small letters**, and how many sign-ups it has. Leave out people without a city.",
+    "hints": [
+      "Clean first, then group by the clean value.",
+      "`lower(trim(city))` in both places."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT lower(trim(city)) AS city, count(*) AS n\nFROM signup\nWHERE city IS NOT NULL\nGROUP BY lower(trim(city));"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT lower(city), count(*) FROM signup WHERE city IS NOT NULL GROUP BY lower(city)",
+        "why": "The blanks at the ends still make different cities."
+      },
+      {
+        "sql": "SELECT trim(city), count(*) FROM signup WHERE city IS NOT NULL GROUP BY trim(city)",
+        "why": "`Pune` and `PUNE` are still two cities."
+      },
+      {
+        "sql": "SELECT lower(trim(city)), count(*) FROM signup GROUP BY lower(trim(city))",
+        "why": "The person without a city makes a group of their own."
+      }
+    ],
+    "cases": [
+      {
+        "name": "one more",
+        "sql": "INSERT INTO signup VALUES (7, 'dElHi  '), (8, ' Goa ');"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-03-02-s03",
+    "title": "Everyone in one line",
+    "level": "medium",
+    "db": "railway",
+    "tags": [
+      "string_agg"
+    ],
+    "ask": "For each `city` in `passenger`, print the city and the names of its passengers in **one text**, in alphabetical order, separated by a comma and a blank.",
+    "hints": [
+      "One row for each city: `GROUP BY city`.",
+      "`string_agg(name, ', ' ORDER BY name)`"
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT city, string_agg(name, ', ' ORDER BY name) AS names\nFROM passenger\nGROUP BY city;"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT city, string_agg(name, ', ' ORDER BY name DESC) FROM passenger GROUP BY city",
+        "why": "The names run from Z to A."
+      },
+      {
+        "sql": "SELECT city, string_agg(name, ',' ORDER BY name) FROM passenger GROUP BY city",
+        "why": "The blank behind the comma is missing."
+      }
+    ],
+    "cases": [
+      {
+        "name": "a new one at the end",
+        "sql": "INSERT INTO passenger VALUES (9, 'Anil Das', NULL, 'Delhi');"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-03-02-s04",
+    "title": "Initials",
+    "level": "medium",
+    "db": "railway",
+    "tags": [
+      "left",
+      "||"
+    ],
+    "ask": "Print `pid` and the initials of every passenger: the first letter of both names, each with a dot. `Asha Verma` gives `A.V.` Every name has exactly two parts.",
+    "hints": [
+      "Cut the name at the blank first.",
+      "`left(split_part(name, ' ', 2), 1)` is the second letter."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT pid, left(name, 1) || '.' || left(split_part(name, ' ', 2), 1) || '.' AS initials\nFROM passenger;"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT pid, left(name, 2) FROM passenger",
+        "why": "These are the first two letters of the first name."
+      },
+      {
+        "sql": "SELECT pid, left(name, 1) || '.' || left(split_part(name, ' ', 2), 1) FROM passenger",
+        "why": "The last dot is missing."
+      }
+    ],
+    "cases": [
+      {
+        "name": "a short name",
+        "sql": "INSERT INTO passenger VALUES (9, 'Bo Li', NULL, 'Delhi');"
+      }
+    ]
   }
 ]

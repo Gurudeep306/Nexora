@@ -1,0 +1,82 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "From one line back to rows",
+  "hint": "Each piece gets a row of its own.",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE post (id integer PRIMARY KEY, tags text); INSERT INTO post VALUES (1, 'sql,joins'), (2, 'java'), (3, 'sql,index,b-tree');",
+    "asks": {
+      "post": "SELECT id, tags FROM post ORDER BY id",
+      "out": "SELECT id, tag FROM post, string_to_table(tags, ',') AS tag ORDER BY id, tag"
+    },
+    "keys": {
+      "out": [
+        "id",
+        "tag"
+      ]
+    },
+    "steps": [
+      {
+        "title": "Three posts",
+        "text": "The tags stand in one text, with commas between them.",
+        "show": [
+          "post"
+        ],
+        "sql": "SELECT id, tag\nFROM post,\n  string_to_table(tags, ',') AS tag"
+      },
+      {
+        "title": "Cut at each comma",
+        "text": "Every piece becomes a row. The id of the post is repeated for each of them.",
+        "show": [
+          "post",
+          "out"
+        ],
+        "sql": "SELECT id, tag\nFROM post,\n  string_to_table(tags, ',') AS tag",
+        "lit": [
+          "string_to_table(tags, ',')"
+        ],
+        "links": [
+          [
+            "post:1",
+            "out:1/joins"
+          ],
+          [
+            "post:1",
+            "out:1/sql"
+          ],
+          [
+            "post:2",
+            "out:2/java"
+          ],
+          [
+            "post:3",
+            "out:3/sql"
+          ],
+          [
+            "post:3",
+            "out:3/index"
+          ],
+          [
+            "post:3",
+            "out:3/b-tree"
+          ]
+        ]
+      },
+      {
+        "title": "Now they can be counted",
+        "text": "Tags as rows can be grouped, joined and searched like any other value.",
+        "show": [
+          {
+            "of": "out",
+            "lit": {
+              "1/sql": "now",
+              "3/sql": "now"
+            }
+          }
+        ],
+        "result": "sql stands in 2 posts"
+      }
+    ]
+  }
+}

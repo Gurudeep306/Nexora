@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "One missing piece",
+  "hint": "Imran Khan has no phone number.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "||",
+      "concat"
+    ],
+    "asks": {
+      "a": "SELECT pid,\n  pid || ': ' || phone AS line\nFROM passenger\nWHERE pid <= 4\nORDER BY pid",
+      "b": "SELECT pid,\n  concat(pid, ': ', phone) AS line\nFROM passenger\nWHERE pid <= 4\nORDER BY pid"
+    },
+    "lit": [
+      [
+        "pid || ': ' || phone"
+      ],
+      [
+        "concat(pid, ': ', phone)"
+      ]
+    ],
+    "say": [
+      "Something joined with NULL is NULL. The whole line of passenger 4 is lost.",
+      "concat leaves NULL out and joins the rest.",
+      "Which one is right depends on the question. But choose it, do not let it happen."
+    ]
+  }
+}
