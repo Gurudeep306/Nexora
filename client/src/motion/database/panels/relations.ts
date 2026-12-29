@@ -47,7 +47,13 @@ function measure(steps: RelationsPanel[], width: number, icons: boolean, types: 
   const sum = (a: number[]) => a.reduce((x, y) => x + y, 0)
   // Room at the right for arrows that go down to a table below.
   const side = arrows ? 16 : 0
-  const pads = (id: string, pad: number) => size.get(id)!.least.map((w) => w + pad * 2)
+  /** The widths of the columns. A table is never narrower than its name: the columns share what is missing. */
+  const pads = (id: string, pad: number) => {
+    const { least, name } = size.get(id)!
+    const ws = least.map((w) => w + pad * 2)
+    const more = Math.max(0, name + 4 - sum(ws)) / Math.max(1, ws.length)
+    return ws.map((w) => w + more)
+  }
   const wide = (id: string, pad: number) => Math.max(sum(pads(id, pad)), size.get(id)!.name + 4)
   const need = Math.max(...ids.map((id) => wide(id, 4))) + side
   const pad = [10, 8, 6, 5].find((p) => ids.every((id) => wide(id, p) + side <= width)) ?? 4
