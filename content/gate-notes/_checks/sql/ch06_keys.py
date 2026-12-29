@@ -291,6 +291,32 @@ key(own("03-q06"), sorted(fits))
 q = db(supply=(["s", "item"], [r.split() for r in "S1 a,S1 b,S2 a,S3 b,S3 c,S3 d,S4 c,S4 d".split(",")]), cheap=one("item", "a", "b", "c"))
 key(own("03-q07"), sum(repeated(q(f"SELECT p.s FROM supply p JOIN cheap c ON c.item = p.item WHERE p.s = '{s}'")) for s in ("S1", "S2", "S3", "S4")))
 
+# ------------------------------------------------------------ lesson 4
+t = printed("cse-2022-cs-46")
+q = db(Student=t[0], Dept=t[1], Course=t[2], Register=t[3])
+key("cse-2022-cs-46", len(q("SELECT * FROM Student AS S WHERE NOT EXISTS (SELECT cNo FROM Course WHERE dNo = 'D01' EXCEPT SELECT cNo FROM Register WHERE sNo = S.sNo)")))
+
+need, has = {"a", "b"}, {1: "ab", 2: "abc", 3: "b", 4: "c", 5: "bad", 6: ""}
+key(own("04-q01"), sum(need <= set(h) for h in has.values()))
+key(own("04-q06"), sum(set(h) <= need for h in has.values()))
+red, blue = {1, 2}, {3}
+sailors = {i: set(c) for i, c in enumerate(itertools.chain.from_iterable(itertools.combinations((1, 2, 3), k) for k in range(4)))}
+q = db(sailor=one("sid", *sailors), boat=(["bid", "colour"], [[1, "red"], [2, "red"], [3, "blue"]]), reserves=(["sid", "bid"], [[i, b] for i, c in sailors.items() for b in c]))
+for name, inner, says in (("04-q02", "NOT EXISTS", {"A": lambda h: red <= h, "B": lambda h: bool(red & h), "C": lambda h: h <= red, "D": lambda h: not red & h}),
+                          ("04-q03", "EXISTS", {"A": lambda h: red <= h, "B": lambda h: bool(red & h), "C": lambda h: not red <= h, "D": lambda h: not red & h})):
+    got = {r[0] for r in q(f"SELECT s.sid FROM sailor s WHERE NOT EXISTS (SELECT * FROM boat b WHERE b.colour = 'red' AND {inner} (SELECT * FROM reserves r WHERE r.sid = s.sid AND r.bid = b.bid))")}
+    key(own(name), [o for o, f in says.items() if {i for i, h in sailors.items() if f(h)} == got])
+q = db(need=one("y", "p", "q"), visit=(["x", "y", "day"], [v.split() for v in "1 p 1,1 p 2,2 p 1,2 q 1,3 p 1,3 q 1,3 q 2,4 r 1,4 r 2".split(",")]))
+key(own("04-q04"), len(q("SELECT x FROM visit WHERE y IN (SELECT y FROM need) GROUP BY x HAVING count(*) = (SELECT count(*) FROM need)")))
+fits = set("ABCD")
+for n in (["a"], ["a", "b"]):
+    for h in itertools.chain.from_iterable(itertools.combinations_with_replacement("abc", k) for k in range(4)):
+        hits = [y for y in h if y in n]
+        for o, v in {"A": all(y in h for y in n), "B": len(set(hits)) == len(n), "C": len(hits) == len(n), "D": not set(h) - set(n)}.items():
+            if v != (set(n) <= set(h)):
+                fits.discard(o)
+key(own("04-q05"), sorted(fits))
+
 # ------------------------------------------------------------ nothing forgotten
 CHECKED_BY_HAND = {"cse-2001-b-69-b"}  # a query to write; PostgreSQL runs it in the lesson
 missing = set(MINE) - done

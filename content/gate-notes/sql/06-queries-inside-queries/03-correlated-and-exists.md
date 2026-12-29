@@ -220,7 +220,7 @@ No row for 1. False.
 Go down the **outer** table. For each row look for one partner that fits, and tick at the first one.
 
 - **Works when:** a column of the outer row stands inside. The number of rows is then at most the number of outer rows.
-- **Fails when:** nothing ties the two queries. Then every outer row gets the same answer.
+- **Fails when:** the two queries are not tied. Then every outer row gets the same answer.
 - **Example:** Reservations in class AC: 0, 1, 5, 3. Older than 65 and known: 1 and 3.
 :::
 

@@ -278,12 +278,12 @@ const division = view<Division>({
       told.add(r.id)
       f.step(
         pass(r.id) ? `${name}: nothing is left over` : l.length ? `${name}: ${l.join(', ')} ${l.length === 1 ? 'is' : 'are'} left over` : `${name}: ${e.join(', ')} is too much`,
-        `${has.get(r.id)!.length ? `${name} has ${has.get(r.id)!.join(', ')}.` : `${name} has nothing, so nothing is crossed off.`} ${pass(r.id) ? 'Every line of the list is crossed off, so there is none without a tick.' : l.length ? 'A line without a tick is enough to fail.' : 'The whole list is there, and something else as well.'}`,
+        !ids.length && pass(r.id) ? 'The list has no line. Nothing can be missing.' : `${has.get(r.id)!.length ? `${name} has ${has.get(r.id)!.join(', ')}.` : `${name} has nothing, so nothing is crossed off.`} ${pass(r.id) ? 'Every line of the list is crossed off, so there is none without a tick.' : l.length ? 'A line without a tick is enough to fail.' : 'The whole list is there, and something else as well.'}`,
         [...q(1), rel([left(r.id), right(r.id)])],
         { result: pass(r.id) ? 'passes' : 'does not pass' },
       )
     }
-    f.step(`An empty rest means: every one`, d.end, [...q(), rel([left(), right()])], { result: `${rows(g.answer.rows.length)}` })
+    f.step(d.only ? 'Nothing left over on either side: the same set' : 'An empty rest means: every one', d.end, [...q(), rel([left(), right()])], { result: `${rows(g.answer.rows.length)}` })
     return f.done()
   },
 })

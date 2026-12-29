@@ -3524,6 +3524,7 @@
         "number": 2,
         "matchesKey": true
       },
+      "shortcut": "The first inner query is a fixed list: the courses of D01, **C11 and C12**. `NOT EXISTS` with `EXCEPT` keeps the students who have both. In Register only S01 and S04 do: **2**.\n\n- **Works when:** the needed list does not use the outer row, so one list serves all.\n- **Fails when:** the two sides of `EXCEPT` are swapped. Then it would mean “only courses of D01”.",
       "pitfalls": [
         "Filtering on the student's own department (dNo) — the query never compares it."
       ],

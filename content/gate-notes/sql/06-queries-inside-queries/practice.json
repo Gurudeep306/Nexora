@@ -764,5 +764,238 @@
    "ex-supply"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-04-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`need(y)` holds a, b. `has(x, y)` holds (1, a), (1, b), (2, a), (2, b), (2, c), (3, b), (4, c), (5, b), (5, a), (5, d). `t(x)` holds 1 to 6. How many rows does this query print?\n\n```sql\nSELECT t.x FROM t\nWHERE NOT EXISTS (\n  SELECT need.y FROM need\n  EXCEPT\n  SELECT has.y FROM has\n  WHERE has.x = t.x);\n```",
+  "answer": 3,
+  "solution": [
+   "1: a and b are there. Nothing is left.",
+   "2 and 5 have a and b and something else. Nothing is left either.",
+   "3 lacks a. 4 and 6 lack both. So **3 rows**: 1, 2, 5."
+  ],
+  "concept": "The rest must be empty; extra values do no harm.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "That is “exactly a and b”. Here more is allowed."
+   },
+   {
+    "answer": 4,
+    "why": "3 has only b. One open line is enough to fail."
+   }
+  ],
+  "blocks": [
+   "fig-without",
+   "ex-walk"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-04-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "`sailor(sid, sname)`, `boat(bid, colour)`, `reserves(sid, bid)`. What does this query print?\n\n```sql\nSELECT s.sname FROM sailor s\nWHERE NOT EXISTS (\n  SELECT * FROM boat b\n  WHERE b.colour = 'red'\n    AND NOT EXISTS (\n      SELECT *\n      FROM reserves r\n      WHERE r.sid = s.sid\n        AND r.bid = b.bid));\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "Sailors who have reserved every red boat"
+   },
+   {
+    "l": "B",
+    "t": "Sailors who have reserved at least one red boat"
+   },
+   {
+    "l": "C",
+    "t": "Sailors who have reserved only red boats"
+   },
+   {
+    "l": "D",
+    "t": "Sailors who have reserved no red boat"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "The needed list: the red boats.",
+   "Inside: there is no reservation of this boat by this sailor.",
+   "Together: there is no red boat that `s` has not reserved. So `s` has reserved every red boat, and perhaps others."
+  ],
+  "concept": "None without = every one; nothing is said about other boats.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "The colour stands in the needed list, not in what the sailor has. A blue boat besides does no harm."
+   },
+   {
+    "answer": "D",
+    "why": "That is one `NOT EXISTS` with a join. Two of them cancel each other to “every”."
+   }
+  ],
+  "blocks": [
+   "fig-without"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-04-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "In the query of the sailors somebody forgets the **inner** `NOT`:\n\n```sql\nSELECT s.sname FROM sailor s\nWHERE NOT EXISTS (\n  SELECT * FROM boat b\n  WHERE b.colour = 'red'\n    AND EXISTS (\n      SELECT *\n      FROM reserves r\n      WHERE r.sid = s.sid\n        AND r.bid = b.bid));\n```\n\nWhat does it print now?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Sailors who have reserved every red boat"
+   },
+   {
+    "l": "B",
+    "t": "Sailors who have reserved at least one red boat"
+   },
+   {
+    "l": "C",
+    "t": "Sailors who have not reserved every red boat"
+   },
+   {
+    "l": "D",
+    "t": "Sailors who have reserved no red boat"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "The inner part now finds a red boat that `s` **has** reserved.",
+   "`NOT EXISTS`: there is no such boat.",
+   "So these sailors have reserved no red boat."
+  ],
+  "concept": "One negation: none. Two negations: every one.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That needs both negations."
+   },
+   {
+    "answer": "B",
+    "why": "That is the outer `NOT` removed too: `EXISTS` with `EXISTS`."
+   }
+  ],
+  "blocks": [
+   "fig-without"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-04-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`need(y)` holds p, q. `visit(x, y, day)` holds (1, p, 1), (1, p, 2), (2, p, 1), (2, q, 1), (3, p, 1), (3, q, 1), (3, q, 2), (4, r, 1), (4, r, 2). How many rows does this query print?\n\n```sql\nSELECT x FROM visit\nWHERE y IN (SELECT y FROM need)\nGROUP BY x\nHAVING count(*) =\n  (SELECT count(*) FROM need);\n```",
+  "answer": 2,
+  "solution": [
+   "The filter removes both rows of 4.",
+   "`count(*)`: 1 has 2 rows, 2 has 2 rows, 3 has 3 rows.",
+   "Equal to 2: 1 and 2. **2 rows**. But 1 was only at p, and 3 is missing: the query is wrong for “every”."
+  ],
+  "concept": "count(*) counts repeats; it can let somebody in and keep somebody out.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "3 rows is not equal to 2, so 3 is lost, but 1 comes in by the repeat."
+   },
+   {
+    "answer": 3,
+    "why": "4 visited only r, and the filter removes r."
+   }
+  ],
+  "blocks": [
+   "ex-twice",
+   "fig-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-04-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "`need(y)` has at least one row and no repeats. `has(x, y)` may hold the same pair twice. There is no `NULL`. Which conditions keep exactly the `x` of `t(x)` that have **every** needed `y`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`NOT EXISTS (SELECT * FROM need n WHERE NOT EXISTS (SELECT * FROM has h WHERE h.x = t.x AND h.y = n.y))`"
+   },
+   {
+    "l": "B",
+    "t": "`(SELECT count(DISTINCT h.y) FROM has h JOIN need n ON n.y = h.y WHERE h.x = t.x) = (SELECT count(*) FROM need)`"
+   },
+   {
+    "l": "C",
+    "t": "`(SELECT count(*) FROM has h JOIN need n ON n.y = h.y WHERE h.x = t.x) = (SELECT count(*) FROM need)`"
+   },
+   {
+    "l": "D",
+    "t": "`NOT EXISTS (SELECT h.y FROM has h WHERE h.x = t.x EXCEPT SELECT n.y FROM need n)`"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "A: there is no needed `y` without a row. That is it.",
+   "B: only needed ones, each counted once.",
+   "C lets somebody in who has the needed `a` twice in place of a and b.",
+   "D turns the sides: it keeps those who have **only** needed ones."
+  ],
+  "concept": "The filter, DISTINCT, and the right side first.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "Pairs can repeat, so `count(*)` counts too much."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "D"
+    ],
+    "why": "In D what stands first is what `x` has. It must be the needed list."
+   }
+  ],
+  "blocks": [
+   "fig-count",
+   "ex-twice",
+   "ex-all-only"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-04-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`need(y)` holds a, b. `has(x, y)` holds (1, a), (1, b), (2, a), (2, b), (2, c), (3, b), (4, c), (5, b), (5, a), (5, d). `t(x)` holds 1 to 6. For how many `x` does **only** needed `y` stand in `has`, by this query?\n\n```sql\nSELECT t.x FROM t\nWHERE NOT EXISTS (\n  SELECT has.y FROM has\n  WHERE has.x = t.x\n  EXCEPT\n  SELECT need.y FROM need);\n```",
+  "answer": 3,
+  "solution": [
+   "1 has a, b: nothing extra. 3 has b: nothing extra.",
+   "2 has c, 4 has c, 5 has d: extra.",
+   "6 has no row at all, so nothing extra. **3**: 1, 3 and 6."
+  ],
+  "concept": "“Only” lets somebody pass who has nothing.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "6 is forgotten: an empty list minus anything is empty."
+   },
+   {
+    "answer": 1,
+    "why": "That is “exactly”. 3 lacks a, but the query does not ask for it."
+   }
+  ],
+  "blocks": [
+   "fig-same",
+   "ex-all-only"
+  ],
+  "source": "nexora"
  }
 ]

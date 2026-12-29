@@ -1,0 +1,24 @@
+{
+  "kind": "sql",
+  "view": "nested/sets",
+  "title": "Needed, minus what Ravi has",
+  "hint": "What stays is what is missing. Then try INTERSECT.",
+  "data": {
+    "db": "railway",
+    "asks": {
+      "a": "SELECT t.train_no FROM train t WHERE t.from_code = 'NDLS' ORDER BY 1",
+      "b": "SELECT DISTINCT train_no FROM booking WHERE pid = 2 ORDER BY 1",
+      "EXCEPT": "SELECT train_no FROM train WHERE from_code = 'NDLS' EXCEPT SELECT train_no FROM booking WHERE pid = 2 ORDER BY 1",
+      "INTERSECT": "SELECT train_no FROM train WHERE from_code = 'NDLS' INTERSECT SELECT train_no FROM booking WHERE pid = 2 ORDER BY 1"
+    },
+    "names": [
+      "needed",
+      "ravi"
+    ],
+    "op": "EXCEPT",
+    "end": {
+      "EXCEPT": "Two trains are left: Ravi has not booked them. For somebody who has booked all, nothing is left.",
+      "INTERSECT": "What Ravi has of the list. This says nothing about what is missing."
+    }
+  }
+}
