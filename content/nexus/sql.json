@@ -523,7 +523,9 @@
       ],
       "xpReward": 50,
       "lessons": [
-        "dialects"
+        "dialects",
+        "json-and-arrays",
+        "text-search"
       ]
     },
     {
