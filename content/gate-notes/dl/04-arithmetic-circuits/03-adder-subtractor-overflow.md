@@ -124,6 +124,15 @@ The animation sets $K$ to 0 and then 1, watches the XOR row invert $B$, and runs
 carries into and out of the sign stage disagree and $V$ lights; $5 - 6$ and $3 - 5$ are fine; $-8 - 1$
 overflows again.
 
+**Try it: turn + into −.** Keep both numbers and flip only K. Watch the XOR row and the carry in.
+
+:::machine{#fig-addsub spec="dl-04-addsub" depth="quick"}
+:::
+
+- **K = 1:** the XOR row flips every bit of B, and the same wire brings the +1 into the first adder.
+- **5 + 6:** the last two carries differ, V lights up, and the lamps show −5 instead of 11.
+- **5 − 6:** the same two numbers, but now the answer −1 fits.
+
 :::note{#recap-addsub title="Recap" depth="quick"}
 $y_i = b_i \oplus K$, $c_0 = K$: $K = 0$ adds, $K = 1$ subtracts ($A + \bar B + 1$). Cost: $n$ XORs on top of the
 adder.
@@ -228,6 +237,14 @@ $A + 1$ (increment $A$) is **not** among them for arbitrary $B$: it would need t
 which $K$ and $C_0$ cannot force. It is produced only if $B = 0$ is applied at the inputs (or by extra
 gating of $B$, which a real ALU has, but GATE 2003's figure does not).
 :::
+
+**Try it: use K and $C_0$ as two switches.** A = 9 and B = 4 stay, only the control lines change.
+
+:::machine{#fig-control spec="dl-04-control" depth="quick"}
+:::
+
+- The four settings give 13, 14, 4 and 5: that is $A + B$, $A + B + 1$, $A - B - 1$ and $A - B$.
+- Look for $A + 1 = 10$. No setting gives it, unless you also set B to 0.
 
 :::trap{#trap-a-plus-1 title="'Set C0 = 1 and you get A + 1'" depth="standard"}
 GATE 2003 asks which of $A + B$, $A - B$, $A + 1$ the ALU performs "by suitably setting the
@@ -599,6 +616,16 @@ $Z = 1010$ (10): $Z_3Z_1 = 1$ ✓; $C_4\,Z = 1\,0010$ (18): $C_4 = 1$ ✓.
 
 :::viz{#bcd-viz spec="bcd-adder-hw" mode="animate" depth="standard"}
 :::
+
+**Try it: watch the repair.** The two ANDs and the OR look at the first sum. If it is more than 9, they send 0110 into the second
+adder.
+
+:::machine{#fig-bcd spec="dl-04-bcd" depth="quick"}
+:::
+
+- **4 + 3:** 7 is a proper digit, so the second adder adds 0.
+- **7 + 5:** the first adder gives 1100. $Z_3Z_2 = 1$ finds it, and 12 becomes carry 1 and digit 2.
+- **8 + 8:** the first adder gives 1 0000. Both ANDs are 0, and only the wire $C_4$ saves the answer.
 
 :::definition{#bcd-cascade term="Multi-digit BCD adders" depth="standard"}
 For $d$ decimal digits, chain $d$ one-digit BCD adders: digit $i$'s $C_{out}$ is digit $i+1$'s

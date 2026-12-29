@@ -13,7 +13,6 @@
     "db-00-blocks",
     "db-00-closure",
     "db-00-field",
-    "db-00-ring",
-    "db-00-cube"
+    "db-00-ring"
   ]
 }

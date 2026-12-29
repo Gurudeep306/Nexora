@@ -36,8 +36,12 @@ const PLACES: Record<string, { asks: string; at: string }> = {
   transactions: { asks: 'Two people change the same row at once. When is the result still right?', at: 'engine' },
   'concurrency-control': { asks: 'Who must wait for whom, and what if both wait?', at: 'engine' },
   recovery: { asks: 'The power fails in the middle of a transfer. Which half is still true?', at: 'log' },
-  'beyond-relational': { asks: 'What if one machine is not enough, or the data does not fit into rows?', at: 'data' },
-  'whole-database': { asks: 'One query and one update, from the keyboard to the disk, with every chapter in its place.', at: 'engine' },
+  revision: { asks: 'Every formula, every trick, and three timed tests.', at: 'people' },
+  'inside-postgresql': { asks: 'Extra. One query runs in a real database: who works on it, one after the other?', at: 'plan' },
+  'slow-queries': { asks: 'Extra. A query is slow. What does the plan say, and what makes it fast?', at: 'plan' },
+  'crashes-many-users': { asks: 'Extra. How does a real database let many people read and write, and survive a crash?', at: 'log' },
+  'many-machines': { asks: 'Extra. One machine is not enough. What do more machines cost?', at: 'data' },
+  'sql-or-nosql': { asks: 'Extra. When do keys, documents, graphs or vectors serve better than tables?', at: 'data' },
 }
 const slug = (id: string) => id.replace(/^\d\d-/, '')
 export const placed = (id: string) => slug(id) in PLACES
@@ -47,12 +51,12 @@ export const views: Views = {
     problems: (d) => (d.chapters.some((c) => placed(c.id)) ? [] : ['no chapter has a place on the map']),
     make: (d) => {
       const n = db('Where each chapter works')
-      // The stage takes 14 steps: the chapters on each step are those the page has, two that share a place may share a step.
+      // The stage takes 14 steps: the chapters on each step are those the page has, neighbours that share a place may share a step.
       const here = d.chapters.filter((c) => placed(c.id))
       const steps: (typeof here)[] = []
       for (const c of here) {
         const last = steps.at(-1)
-        if (last && here.length > 14 && last.length === 1 && PLACES[slug(last[0].id)].at === PLACES[slug(c.id)].at) last.push(c)
+        if (last && here.length > 14 && last.length < 3 && PLACES[slug(last[0].id)].at === PLACES[slug(c.id)].at) last.push(c)
         else steps.push([c])
       }
       for (const group of steps) {

@@ -1,0 +1,34 @@
+{
+  "kind": "chip",
+  "title": "A 4 × 4 array multiplier.",
+  "hint": "Each row adds A once more, one place further left. Tap a cell to go inside.",
+  "circuits": [
+    {
+      "name": "Array",
+      "board": "array4",
+      "start": "01010011"
+    }
+  ],
+  "tries": [
+    {
+      "name": "5 × 3",
+      "bits": "01010011"
+    },
+    {
+      "name": "6 × 10",
+      "bits": "01101010"
+    },
+    {
+      "name": "15 × 1",
+      "bits": "11110001"
+    },
+    {
+      "name": "15 × 15",
+      "bits": "11111111"
+    },
+    {
+      "name": "13 × 11",
+      "bits": "11011011"
+    }
+  ]
+}

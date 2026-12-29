@@ -34,17 +34,17 @@ The tricks of the SQL chapter are here too.
 
 ## When a trick fails
 
-**Picture it:** a question looks like one that you have solved ten times. One word is new: “the file is **not** sorted by this column”, or “**view** serializable”. The habit reads over it.
+**Picture it:** a question looks like one that you have solved ten times. One word is new, such as “**not** sorted by this column”. The habit reads over it.
 
-Here is the table from above, next to one where the trick works. Each dependency tries to pass a gate:
+The table from above, next to one where the trick works:
 
 :::machine{#fig-fails spec="dbms-15-sheet-fails" depth="quick"}
 :::
 
-- **One key:** $B \to C$ passes neither gate. The table is not even in 3NF, so 3NF and BCNF give the same answer.
-- **Two keys:** $C \to B$ passes the 3NF gate only, because $B$ is part of the key $AB$. Here the two forms part.
+- **One key:** $B \to C$ passes neither gate, so 3NF and BCNF give the same answer.
+- **Two keys:** $C \to B$ passes the 3NF gate only, because $B$ is part of the key $AB$.
 
-**Rule:** say the condition of a trick before you use it. If the question breaks it, go back to the rule that the trick came from.
+**Rule:** say the condition of a trick before you use it. If the question breaks it, use the rule behind the trick.
 
 ::::example{#ex-condition level="medium" title="Count the keys first" depth="quick"}
 $R(A, B, C)$ with $AB \to C$ and $C \to B$ is in 3NF. Is it in BCNF as well?
@@ -65,11 +65,11 @@ $C^+ = CB$: $C$ is no superkey.
 **Spot it:** a question that you know, with one more dependency, one other word, or one more column.
 
 :::trick{#trick-condition title="A new word? Say the condition again" depth="quick"}
-Mark the word that the last question of this kind did not have. Ask whether the trick still allows it.
+Mark the new word. Does the trick still allow it?
 
 - **Works when:** you know the condition of the trick, not only its result.
-- **Fails when:** the new word changes nothing, such as the size of a record in a question about B-tree keys with record pointers. Then the trick stands.
-- **Example:** “**left outer** join on a key”: the rows without a partner stay, so the answer is the number of rows on the left.
+- **Fails when:** the new word changes nothing, such as the record size in a question about B-tree keys. Then the trick stands.
+- **Example:** “**left outer** join on a key”: rows without a partner stay.
 :::
 
 ::::example{#ex-lonely view="row" level="easy" title="A customer who is nowhere" adds="no foreign key is promised" depth="quick"}

@@ -7,7 +7,7 @@ import { indiaToday } from '@/gate/examSchedule'
 import type { StatsResponse } from '@/components/hub/types'
 import type { WebCluster, WebNode } from '@/components/nexus/types'
 import { progressOf } from '@/components/nexus/SubjectsHub'
-import { subjectHref } from '@/components/nexus/course'
+import { namedLesson, subjectHref } from '@/components/nexus/course'
 import { DSA_TOPICS } from '@/learn/content/dsa/syllabus'
 import { isDone, type ItemState } from '@/learn/progress'
 
@@ -100,7 +100,7 @@ export function findContinue(items: Record<string, ItemState>, clusters: WebClus
     if (!nx) continue
     if (!nexusPick || days < nexusPick.days) {
       // A skill with written notes opens them in the full reader.
-      const lesson = c.gate?.notes && nx.ls?.length ? `/courses/${c.gate.notes}/${nx.ls[0]}` : null
+      const lesson = c.gate?.notes && nx.ls?.length ? namedLesson(c.gate.notes, nx.ls[0]) : null
       nexusPick = { subject: c.name, subjectId: c.id, stream: c.stream, title: nx.n, to: lesson ?? subjectHref(c, nx.id), figure: figureFor(c), pct: progressOf(c), days }
     }
   }
@@ -130,7 +130,7 @@ export function alsoInProgress(items: Record<string, ItemState>, clusters: WebCl
     if (c.engine === 'dsa' || progressOf(c) === 0) continue
     const nx = nextNode(c)
     if (!nx) continue
-    const lesson = c.gate?.notes && nx.ls?.length ? `/courses/${c.gate.notes}/${nx.ls[0]}` : null
+    const lesson = c.gate?.notes && nx.ls?.length ? namedLesson(c.gate.notes, nx.ls[0]) : null
     out.push({ subject: c.name, title: nx.n, to: lesson ?? subjectHref(c, nx.id), figure: figureFor(c), pct: progressOf(c), days: lastStudied(c) })
   }
   return out.filter((x) => x.to !== cont?.to && !(cont && x.subject === cont.subject && x.subject !== 'Data Structures & Algorithms')).sort((a, b) => a.days - b.days)

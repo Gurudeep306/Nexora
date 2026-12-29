@@ -3,12 +3,15 @@
   (docs/ui/chip-figures.md), and how a file and the reader's choices become
   one circuit. No React here: the build loads it in Node.
 */
-import { canonical, depth, MOST_INS, read, table, transistors, type Bit, type Circuit, type Form, type Op } from './net.ts'
+import { canonical, count, depth, MOST_INS, read, table, transistors, type Bit, type Circuit, type Form, type Op } from './net.ts'
+import { BOARDS } from './parts.ts'
 
 export interface Choice {
   name: string
   /** Formulas, separated by ";". The last names that nothing uses are the lamps. */
-  made: string
+  made?: string
+  /** Instead: a board of blocks (parts.ts). */
+  board?: string
   /** How the switches stand at first: "101". */
   start?: string
 }
@@ -34,14 +37,23 @@ export interface ChipSpec {
   delays?: Partial<Record<Op, number>>
   /** Which switches move while the figure plays by itself: "A" flips only A. All rows when left out. */
   plays?: string
+  /** Settings to choose from, one bit for every switch; the figure plays them one after another. */
+  tries?: { name: string; bits: string }[]
+  /** The first two circuits get every change at the same moment, and the times of their lamps are compared. */
+  race?: boolean
 }
 export type Pick = { which: number; own: string | null; form: string; ones: number[] }
 
 export const formsOf = (s: ChipSpec): string[] => (s.rows ? ['sop', 'pos'] : (s.forms ?? ['plain']))
 export const FORM: Record<string, string> = { plain: 'as written', nand: 'only NAND', nor: 'only NOR', sop: 'products of the 1s', pos: 'sums of the 0s' }
 
-export const formulaOf = (s: ChipSpec, p: Pick): string => (s.rows ? canonical([...s.rows.vars], p.ones, p.form as 'sop') : (p.own ?? s.circuits[p.which].made))
+export const formulaOf = (s: ChipSpec, p: Pick): string => (s.rows ? canonical([...s.rows.vars], p.ones, p.form as 'sop') : (p.own ?? s.circuits[p.which].made ?? ''))
 export function circuitOf(s: ChipSpec, p: Pick): Circuit {
+  const board = !s.rows && p.own === null ? s.circuits[p.which].board : undefined
+  if (board !== undefined) {
+    if (!Object.hasOwn(BOARDS, board)) throw new Error(`there is no board “${board}”`)
+    return BOARDS[board]
+  }
   const c = read(formulaOf(s, p), s.rows ? 'plain' : (p.form as Form), s.apart)
   if (s.same && c.outs.length !== 2) throw new Error('Two formulas are compared here, such as F = A(B+C); G = AB+AC')
   // A table keeps all its switches, also those that a constant function ignores.
@@ -52,11 +64,11 @@ export function startOf(s: ChipSpec, p: Pick, c: Circuit): Record<string, Bit> {
   return Object.fromEntries(c.ins.map((n, i) => [n, start[i] === '1' ? 1 : 0]))
 }
 export const firstPick = (s: ChipSpec): Pick => ({ which: 0, own: null, form: formsOf(s)[0], ones: s.rows?.ones ?? [] })
-export const sizeOf = (c: Circuit) => ({ gates: c.gates.length, transistors: transistors(c), depth: depth(c) })
+export const sizeOf = (c: Circuit) => ({ gates: count(c), transistors: transistors(c), depth: depth(c) })
 /** Rows in which all lamps agree. */
 export const agree = (c: Circuit) => table(c).filter((r) => new Set(r).size === 1).length
 
-const KEYS = new Set(['kind', 'title', 'hint', 'wide', 'circuits', 'own', 'forms', 'rows', 'same', 'apart', 'wave', 'delays', 'plays'])
+const KEYS = new Set(['kind', 'title', 'hint', 'wide', 'circuits', 'own', 'forms', 'rows', 'same', 'apart', 'wave', 'delays', 'plays', 'tries', 'race'])
 export function chipProblems(v: unknown): string[] {
   const s = v as ChipSpec
   const out: string[] = []
@@ -73,12 +85,18 @@ export function chipProblems(v: unknown): string[] {
     try {
       const c = circuitOf(s, { ...firstPick(s), which, form })
       const { start } = x as Choice
-      if (start !== undefined && (start.length !== c.ins.length || /[^01]/.test(start))) out.push(`${x.name}: start needs ${c.ins.length} bits, for ${c.ins.join('')}`)
+      if (start !== undefined && (start.length !== c.ins.length || /[^01]/.test(start))) out.push(`${x.name}: start needs ${c.ins.length} bits, for ${c.ins.join(' ')}`)
       if (s.plays && [...s.plays].some((n) => !c.ins.includes(n))) out.push(`${x.name}: plays names a switch that is not there`)
-      if (c.ins.length > MOST_INS) out.push(`${x.name}: too many switches`)
+      for (const t of s.tries ?? []) if (t.bits.length !== c.ins.length || /[^01]/.test(t.bits)) out.push(`${x.name}: ${t.name} needs ${c.ins.length} bits, for ${c.ins.join(' ')}`)
+      if (c.board && (s.wave || s.own || s.same || s.plays || s.forms)) out.push(`${x.name}: a board has no wave, own, same, plays or forms`)
+      if (!c.board && c.ins.length > MOST_INS) out.push(`${x.name}: too many switches`)
     } catch (e) {
       out.push(`${x.name}: ${(e as Error).message}`)
     }
+  }
+  if (s.race && !out.length) {
+    const two = s.circuits.slice(0, 2).map((_, which) => circuitOf(s, { ...firstPick(s), which }))
+    if (two.length < 2 || two[0].ins.join() !== two[1].ins.join() || two[0].outs.map((o) => o.name).join() !== two[1].outs.map((o) => o.name).join()) out.push('race: two circuits with the same switches and the same lamps')
   }
   return out
 }

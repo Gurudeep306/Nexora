@@ -3,23 +3,28 @@
   every gate one column after the last thing it waits for, wires with corners at
   right angles in the lanes between the columns. Units, not pixels.
 */
-import type { Circuit, Op } from './net.ts'
+import type { Circuit, Kind } from './net.ts'
 
 export type Pt = [number, number]
 export interface Node {
   id: string
   kind: 'in' | 'const' | 'gate' | 'out'
   name: string
-  op?: Op
+  op?: Kind
   x: number; y: number; w: number; h: number
   /** Where its inputs arrive, from the top; `from` names the net of each. */
   pins: Pt[]
   from: string[]
   /** Where its result leaves. */
   tip: Pt
+  /** A block has several, one for each net it makes. */
+  tips?: { net: string; at: Pt }[]
+  /** It looks to the left: what goes in comes from the right. */
+  flip?: boolean
 }
 export interface Wire { net: string; /** One way for each place it goes to, from its source. */ ways: Pt[][]; dots: Pt[]; long: number }
-export interface Laid { w: number; h: number; nodes: Node[]; wires: Wire[] }
+/** `board`: made of parts at fixed places; its edge is the edge of the tile it is in. */
+export interface Laid { w: number; h: number; nodes: Node[]; wires: Wire[]; board?: boolean; tags?: [string, number, number][] }
 
 const TILE = 6.4
 const GAP = 1.5
@@ -36,7 +41,7 @@ export function place(c: Circuit): Laid {
   }
   for (const o of c.outs) if (!col.has(o.from)) col.set(o.from, 0)
   const last = 1 + Math.max(...col.values())
-  const make = (id: string, kind: Node['kind'], name: string, from: string[], op?: Op): Node => ({ id, kind, name, op, from: [...from], x: 0, y: 0, w: kind === 'gate' ? TILE : 3, h: kind === 'gate' ? tileH(from.length) : 3, pins: [], tip: [0, 0] })
+  const make = (id: string, kind: Node['kind'], name: string, from: string[], op?: Kind): Node => ({ id, kind, name, op, from: [...from], x: 0, y: 0, w: kind === 'gate' ? TILE : 3, h: kind === 'gate' ? tileH(from.length) : 3, pins: [], tip: [0, 0] })
   const cols: Cell[][] = Array.from({ length: last + 1 }, () => [])
   const put = (k: number, node: Node) => cols[k].push({ node, net: node.id, h: node.h, y: 0 })
   for (const i of c.ins) put(0, make(i, 'in', i, []))
@@ -177,7 +182,7 @@ export function place(c: Circuit): Laid {
 export const length = (way: Pt[]) => way.reduce((s, p, i) => (i ? s + Math.abs(p[0] - way[i - 1][0]) + Math.abs(p[1] - way[i - 1][1]) : 0), 0)
 
 /** Where three pieces of one net meet. */
-function forks(ways: Pt[][]): Pt[] {
+export function forks(ways: Pt[][]): Pt[] {
   const spots = new Map<string, Pt>()
   const key = (p: Pt) => p.map((v) => v.toFixed(2)).join()
   for (const w of ways) for (const p of w.slice(1, -1)) spots.set(key(p), p)

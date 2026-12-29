@@ -1,5 +1,0 @@
-{
-  "kind": "database",
-  "view": "example/cube",
-  "title": "A cube of numbers"
-}

@@ -103,7 +103,7 @@ test('in time: every gate answers one unit later, at every depth, and all comes 
 
 test('the drawing: nothing overlaps, and no two signals share a piece of the way', async () => {
   const S = await load('scene.ts');
-  const own = files().flatMap(([, s]) => s.circuits.map((x) => ({ text: x.made })));
+  const own = files().flatMap(([, s]) => s.circuits.filter((x) => x.made).map((x) => ({ text: x.made })));
   const N = await load('net.ts');
   const all = [...own.map((x) => ({ ...x, c: N.read(x.text) })), ...(await circuits(500))];
   for (const { text, c } of all) {
@@ -146,7 +146,7 @@ test('every place inside every figure can be reached, and there is something tru
         assert.ok(here.box.x >= over.x - 1e-6 && here.box.y >= over.y - 1e-6 && here.box.x + here.box.w <= over.x + over.w + 1e-6 && here.box.y + here.box.h <= over.y + over.h + 1e-6, `${name}: ${p} sticks out`);
         const { title, text } = W.say(plan, at, p);
         assert.ok(title && !/undefined|NaN/.test(title + text), `${name} ${p}: ${title} ${text}`);
-        if (p && !here.fet) assert.ok(title.includes(`${N.gate(here.node.op, W.inputsAt(plan.circuit, at, plan, p))} comes out`), title);
+        if (p && !here.fet && !here.node.tips) assert.ok(title.includes(`${N.gate(here.node.op, W.inputsAt(plan.circuit, at, plan, p))} comes out`), title);
         for (const n of here.within?.laid.nodes ?? []) if (n.kind === 'gate') visit((p ? `${p}/` : '') + n.id);
         if (here.cmos && !here.fet) for (const f of here.cmos.fets) visit(`${p}#${f.id}`);
       };
@@ -155,6 +155,78 @@ test('every place inside every figure can be reached, and there is something tru
   }
   assert.ok(P.chipProblems({ kind: 'chip', title: 'x', circuits: [{ name: 'a', made: 'A+' }] }).length);
   assert.ok(P.chipProblems({ kind: 'chip', title: 'x', circuits: [{ name: 'a', made: 'AB', start: '1' }] }).length);
+});
+
+test('boards of blocks: the right lamps for every setting, and the right moment for every gate', async () => {
+  const [N, K, B] = await Promise.all(['net.ts', 'clock.ts', 'parts.ts'].map(load));
+  const boards = Object.entries(B.BOARDS);
+  const theirs = python(boards.map(([name, c]) => ({ kind: 'board', name, ins: c.ins.length })));
+  boards.forEach(([name, c], i) => N.table(c).forEach((r, at) => { if (theirs[i][at] !== null) assert.equal(r.join(''), theirs[i][at], `${name}, row ${at}`); }));
+  // In time: gate by gate against the second engine, and every block at rest shows what its own circuit gives.
+  const runs = boards.flatMap(([name, c]) => many(4, () => {
+    const [was, now] = [0, 1].map(() => Object.fromEntries(c.ins.map((n) => [n, rnd(2)])));
+    return { name, c, was, now };
+  }));
+  const until = 20;
+  const films = python(runs.map(({ c, was, now }) => ({ kind: 'film', gates: N.flat(c).gates, was: { ...was, 0: 0, 1: 1 }, flips: c.ins.map((n) => [0, n, now[n]]), until })));
+  runs.forEach(({ name, c, was, now }, i) => {
+    const k = new K.Clock(c, was);
+    for (const n of c.ins) k.set(n, now[n]);
+    const seen = Object.fromEntries(N.flat(c).gates.map((g) => [g.id, []]));
+    for (let t = 0; t < until; t++) {
+      k.run(0.5);
+      for (const id in seen) seen[id].push(k.value(id));
+      k.run(0.5);
+    }
+    assert.deepEqual(seen, films[i], name);
+    assert.ok(k.still, name);
+    const visit = (s, v) => {
+      for (const [n, seen] of s.nets) if (v.has(n)) assert.equal(k.see(seen), v.get(n), `${name}: ${s.path}${n}`);
+      for (const [n, seen] of s.nets) assert.ok(s.till.get(n) > seen.late, `${name}: ${s.path}${n} takes no time`);
+      for (const g of s.circuit.gates) {
+        const deep = s.inner.get(g.id);
+        if (deep) visit(deep, N.settle(deep.circuit, Object.fromEntries(deep.circuit.ins.map((x, j) => [x, v.get(g.in[j])]))));
+      }
+    };
+    visit(k.top, N.settle(c, now));
+  });
+});
+
+test('the drawing of a board: every wire goes from its maker to all that need it, through nothing and along nothing', async () => {
+  const [S, B] = await Promise.all(['scene.ts', 'parts.ts'].map(load));
+  const all = Object.entries(B.BOARDS).map(([name, c]) => [name, S.plan(c)]);
+  for (const [name, p] of Object.entries(B.PARTS)) for (const flip of [false, true]) all.push([`${name} ${flip}`, S.innerPlan({ op: name, from: p.circuit.ins, flip })]);
+  for (const [name, { laid, circuit }] of all) {
+    const solid = laid.nodes.filter((n) => n.w);
+    solid.forEach((a, i) => {
+      assert.ok(a.x > 0 && a.y > 0 && a.x + a.w < laid.w && a.y + a.h < laid.h, `${name}: ${a.id} is outside`);
+      for (const b of solid.slice(i + 1)) assert.ok(a.x + a.w < b.x || b.x + b.w < a.x || a.y + a.h < b.y || b.y + b.h < a.y, `${name}: ${a.id} touches ${b.id}`);
+    });
+    const tips = new Map(laid.nodes.filter((n) => n.kind !== 'out').flatMap((n) => (n.tips ? n.tips.map((t) => [t.net, t.at]) : [[n.id, n.tip]])));
+    const ends = laid.nodes.flatMap((n) => n.pins.map((at, i) => ({ net: n.from[i], at }))).filter((e) => e.net !== '0' && e.net !== '1');
+    const flat = new Map(), tall = new Map(), corner = new Map();
+    const mine = (map, key, net, what) => { assert.ok((map.get(key) ?? net) === net, `${name}: ${net} and ${map.get(key)} ${what} at ${key}`); map.set(key, net); };
+    for (const w of laid.wires) {
+      const need = ends.filter((e) => e.net === w.net).map((e) => String(e.at)).sort();
+      assert.deepEqual(w.ways.map((q) => String(q.at(-1))).sort(), need, `${name}: ${w.net}`);
+      for (const q of w.ways) {
+        assert.equal(String(q[0]), String(tips.get(w.net)), `${name}: ${w.net}`);
+        q.forEach((p) => mine(corner, String(p), w.net, 'touch'));
+        q.slice(1).forEach((b, i) => {
+          const a = q[i];
+          assert.ok((a[0] === b[0]) !== (a[1] === b[1]), `${name}: ${w.net} runs askew`);
+          const n = Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]);
+          const [dx, dy] = [Math.sign(b[0] - a[0]), Math.sign(b[1] - a[1])];
+          for (let t = 0; t < n; t++) mine(dx ? flat : tall, String([Math.min(a[0] + dx * t, a[0] + dx * (t + 1)), Math.min(a[1] + dy * t, a[1] + dy * (t + 1))]), w.net, 'share a way');
+          for (const s of solid) assert.ok(Math.max(a[0], b[0]) <= s.x || Math.min(a[0], b[0]) >= s.x + s.w || Math.max(a[1], b[1]) <= s.y || Math.min(a[1], b[1]) >= s.y + s.h, `${name}: ${w.net} runs through ${s.id}`);
+        });
+      }
+    }
+    assert.equal(new Set(laid.wires.map((w) => w.net)).size, new Set(ends.map((e) => e.net)).size, name);
+    // A corner of one net on the way of another would look like a joint.
+    for (const map of [flat, tall]) for (const [key, net] of map) if (corner.has(key)) assert.equal(corner.get(key), net, `${name}: ${net} passes a corner of ${corner.get(key)} at ${key}`);
+    assert.ok(circuit.gates.length);
+  }
 });
 
 test('what the lessons say about the figures is so', async () => {
@@ -187,4 +259,27 @@ test('what the lessons say about the figures is so', async () => {
     return k.history(c.outs[0].from).slice(1).map(([t, v]) => `${v}@${t}`).join(' ');
   };
   assert.deepEqual([[0, 0], [0, 1], [1, 0], [1, 1], [2, 1], [2, 0], [3, 1], [3, 0], [4, 0], [4, 1]].map((x) => film(...x)), ['1@1 0@2', '', '', '0@1 1@2', '0@2 1@3', '', '', '', '1@1 0@2', '1@1 0@2']);
+  // Chapter 4. [board, numbers and switches before, after] → when the last lamp moved.
+  const W = await load('say.ts');
+  const B = await load('parts.ts');
+  const word = (c, w) => Object.fromEntries(c.ins.map((n, i) => [n, +w[i]]));
+  const w = (a, b, ...x) => [a, b].map((v) => (v & 15).toString(2).padStart(4, '0')).join('') + x.join('');
+  const last = (board, from, to) => {
+    const c = B.BOARDS[board];
+    const k = new K.Clock(c, word(c, from));
+    for (const n of c.ins) k.set(n, word(c, to)[n]);
+    k.finish();
+    return Math.max(...c.outs.map((o) => k.history(k.top.nets.get(o.from).net)).map((h) => (h.length > 1 ? +h.at(-1)[0].toFixed(6) : 0)));
+  };
+  assert.deepEqual(['ripple4', 'cla4'].flatMap((b) => [last(b, w(0, 0, 0), w(15, 0, 1)), last(b, w(0, 0, 0), w(9, 4, 0))]), [9, 2, 4, 2]);
+  assert.equal(last('ripple4', w(0, 0, 0), w(5, 2, 0)), 2);
+  assert.deepEqual(['ripple4', 'cla4', 'array4'].map((b) => [N.count(B.BOARDS[b]), N.depth(B.BOARDS[b])]), [[20, 9], [26, 4], [76, 18]]);
+  assert.deepEqual(['and', 'or'].map((op) => B.PARTS.cla.circuit.gates.filter((g) => g.op === op).length), [10, 4]);
+  assert.equal(Math.max(...B.PARTS.cla.circuit.gates.map((g) => g.in.length)), 5);
+  const read = (b, bits) => W.reader(B.BOARDS[b], word(B.BOARDS[b], bits));
+  assert.ok([0, 1, 2, 3, 4, 5, 6, 7].every((r) => { const v = read('full-adder', r.toString(2).padStart(3, '0')); return !(v('g') && v('t')); }));
+  assert.deepEqual([[0, 0], [0, 1], [1, 0], [1, 1]].map((x) => read('control4', w(9, 4, ...x))('S')), [13, 14, 4, 5]);
+  assert.deepEqual([[5, 6, 0], [5, 6, 1]].map((x) => { const v = read('addsub4', w(...x)); return [v('S'), v('V')]; }), [[11, 1], [15, 0]]);
+  assert.deepEqual([[4, 3, 0], [7, 5, 0], [8, 8, 0]].map((x) => { const v = read('bcd', w(...x)); return ['C4', 'x', 'y', 'Cout', 'S'].map(v); }), [[0, 0, 0, 0, 7], [0, 1, 0, 1, 2], [1, 0, 0, 1, 6]]);
+  assert.deepEqual([[15, 1], [6, 10], [15, 15]].map((x) => read('array4', w(...x))('P')), [15, 60, 225]);
 });

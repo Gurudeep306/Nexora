@@ -354,14 +354,6 @@ export interface RingPanel extends Base {
   arcs?: { id: string; from: number; to: number; tone?: Tone }[]
 }
 
-/** A cube of numbers: columns, rows, and a slab for each value of the third dimension, the first one in front. */
-export interface CubePanel extends Base {
-  kind: 'cube'
-  cols: { name: string; values: string[] }
-  rows: { name: string; values: string[] }
-  slabs: { id: string; name: string; cells: (string | number)[][]; tones?: (Tone | undefined)[][]; tone?: Tone; /** Drawn out to the front. */ out?: boolean }[]
-}
-
 export type DbPanel =
   | RelationsPanel
   | ErPanel
@@ -377,7 +369,6 @@ export type DbPanel =
   | HardwarePanel
   | GridPanel
   | RingPanel
-  | CubePanel
 export type AnyPanel = DbPanel | Panel
 
 /**

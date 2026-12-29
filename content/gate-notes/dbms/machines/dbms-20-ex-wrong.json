@@ -1,0 +1,9 @@
+{
+  "kind": "database",
+  "view": "beyond/shapes",
+  "title": "Asked across the shape",
+  "data": {
+    "shape": "documents",
+    "fixed": true
+  }
+}

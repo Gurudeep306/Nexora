@@ -16,11 +16,16 @@ export function subjectHref(subject: Pick<WebCluster, 'id' | 'engine'>, nodeId?:
 /** Where a skill's lesson lives: its bloomed lesson on the subject page. */
 export const courseHref = subjectHref
 
+/** The address of a lesson that a concept names: of the course itself, or "sql/having", a lesson of another one that it shows. */
+export function namedLesson(course: string, l: string): string {
+  return l.includes('/') ? `/courses/${l}?in=${course}` : `/courses/${course}/${l}`
+}
+
 /** A GATE subject's own place for a concept, when it has one (else null). */
 export function gateTarget(subject: Pick<WebCluster, 'gate'>, node?: { ls?: string[] } | null): { kind: 'notes'; href: string } | { kind: 'pyq'; subject: string } | null {
   const g = subject.gate
   if (!g) return null
-  if (g.notes) return { kind: 'notes', href: node?.ls?.length ? `/courses/${g.notes}/${node.ls[0]}` : `/courses/${g.notes}` }
+  if (g.notes) return { kind: 'notes', href: node?.ls?.length ? namedLesson(g.notes, node.ls[0]) : `/courses/${g.notes}` }
   if (g.pyq) return { kind: 'pyq', subject: g.pyq }
   return null
 }
