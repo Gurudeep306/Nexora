@@ -3125,8 +3125,8 @@
     1756,
     344
    ],
-   "lessons": 104,
-   "pyqs": 274,
+   "lessons": 105,
+   "pyqs": 275,
    "written": 19,
    "size": {
     "w": 4088,
@@ -4207,6 +4207,16 @@
        "title": "Foreign keys and what a delete does",
        "href": "/courses/sql/foreign-keys?in=dbms",
        "minutes": 50,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "insert-update-delete",
+       "title": "INSERT, UPDATE, DELETE, MERGE",
+       "href": "/courses/sql/insert-update-delete?in=dbms",
+       "minutes": 55,
        "pyq": [
         "db/sql"
        ],

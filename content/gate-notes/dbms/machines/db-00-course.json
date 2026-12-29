@@ -1,0 +1,25 @@
+{
+  "kind": "database",
+  "view": "course/map",
+  "title": "Where each chapter works",
+  "data": {
+    "chapters": [
+      { "id": "01-why-databases", "n": 1, "title": "Why databases?" },
+      { "id": "02-er-model", "n": 2, "title": "The ER model" },
+      { "id": "03-relational-model", "n": 3, "title": "The relational model" },
+      { "id": "04-relational-algebra", "n": 4, "title": "Relational algebra" },
+      { "id": "05-relational-calculus", "n": 5, "title": "Relational calculus" },
+      { "id": "06-sql", "n": 6, "title": "SQL" },
+      { "id": "07-functional-dependencies", "n": 7, "title": "Functional dependencies" },
+      { "id": "08-normal-forms", "n": 8, "title": "Normal forms" },
+      { "id": "09-storage", "n": 9, "title": "Storage" },
+      { "id": "10-indexing", "n": 10, "title": "Indexing" },
+      { "id": "11-query-processing", "n": 11, "title": "Query processing" },
+      { "id": "12-transactions", "n": 12, "title": "Transactions" },
+      { "id": "13-concurrency-control", "n": 13, "title": "Concurrency control" },
+      { "id": "14-recovery", "n": 14, "title": "Recovery" },
+      { "id": "15-beyond-relational", "n": 15, "title": "Beyond relational" },
+      { "id": "16-whole-database", "n": 16, "title": "The whole database" }
+    ]
+  }
+}

@@ -152,12 +152,5 @@ add("ex-which-range", "index/which", "14 to 21 in both indexes", start="range", 
 add("ex-depth-alone", "index/extendible", "One bucket splits alone", fixed=True, depth=1, size=2, tries=["4 7 12 1 2 5"])
 add("ex-depth-same", "index/extendible", "Three keys, sixteen entries", fixed=True, depth=1, size=2, tries=["4 20 12"])
 
-# ── choosing-indexes ────────────────────────────────────────────────────────
-ENROLLED = [[r[0], r[1], r[2] if r[2] is not None else "–"] for r in COLLEGE["enrolled"]]
-add("composite", "index/composite", "Sorted by two columns", "Now ask for a course alone.", cols=["roll", "course_id"], rows=[r[:2] for r in ENROLLED], asks=[dict(name="roll = 1", first=1), dict(name="roll = 5 AND course_id = 'C2'", first=5, second=["C2", "C2"]), dict(name="course_id = 'C1'", second=["C1", "C1"])])
-add("cover", "index/cover", "Is the file needed at all?", "Ask for the name.", rows=[[r[0], r[1], r[3], r[4]] for r in ROWS], cols=["roll", "name", "year", "cgpa"], keep=[2, 3], id=0, first=2, per=2, asks=[dict(name="cgpa", inside=True), dict(name="name", inside=False)])
-MAPS = [dict(id="cs", name="dept CS", bits="11001000"), dict(id="ee", name="dept EE", bits="00100100"), dict(id="me", name="dept ME", bits="00010010"), dict(id="y1", name="year 1", bits="00010001"), dict(id="y2", name="year 2", bits="11000100"), dict(id="y3", name="year 3", bits="00101010")]
-add("bitmap", "index/bitmap", "Conditions as rows of bits", "The number over a column is the roll number.", names=[str(r[0]) for r in ROWS], maps=MAPS, asks=[dict(name="CS and year 2", a="cs", op="and", b="y2"), dict(name="EE or ME", a="ee", op="or", b="me"), dict(name="not year 3", a="y3", op="not")])
-
 if __name__ == "__main__":
     FIGS.write()
