@@ -1,0 +1,30 @@
+{
+  "kind": "database",
+  "view": "beyond/place",
+  "title": "Every new booking on one machine",
+  "data": {
+    "keys": [
+      4114,
+      4115,
+      4116,
+      4117,
+      4118,
+      4119
+    ],
+    "ends": [
+      4104,
+      4108
+    ],
+    "more": [
+      4104,
+      4108,
+      4116
+    ],
+    "range": [
+      4117,
+      4119
+    ],
+    "rule": "range",
+    "fixed": true
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "database",
+  "view": "beyond/ask",
+  "title": "Three questions, three machines",
+  "hint": "Choose the column that names the machine.",
+  "wide": true,
+  "data": {
+    "machines": 3,
+    "keys": [
+      "pid",
+      "train_no",
+      "day"
+    ]
+  }
+}

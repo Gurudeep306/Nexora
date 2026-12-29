@@ -1,0 +1,552 @@
+[
+ {
+  "id": "nx-dbms-19-01-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A leader has two followers with a lag of 40 ms and of 150 ms. A booking is committed at the moment 0. Reads arrive: at 30 ms at follower 1, at 100 ms at follower 1, at 100 ms at follower 2, at 160 ms at follower 2, and at 10 ms at the leader. How many of the five reads do **not** see the booking?",
+  "answer": 2,
+  "solution": [
+   "Follower 1 has it from 40 ms on: the read at 30 ms is old, the one at 100 ms is new.",
+   "Follower 2 has it from 150 ms on: the read at 100 ms is old, the one at 160 ms is new.",
+   "The leader has it at once.",
+   "Two reads are old."
+  ],
+  "concept": "A read is old if it comes sooner than the lag of the machine it asks.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "The leader made the change itself, so its read at 10 ms is new."
+   },
+   {
+    "answer": 1,
+    "why": "Both followers have one read that comes too soon."
+   }
+  ],
+  "blocks": [
+   "rule-lag",
+   "ex-page"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-19-01-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A follower is repaired for 20 minutes. All this time the leader writes 3 MB of log each second, and it goes on writing at this rate. The follower can repeat 15 MB each second. After how many **seconds** of repeating is the follower level with the leader?",
+  "answer": 300,
+  "solution": [
+   "Missing at the start: $20 \\cdot 60 \\cdot 3 = 3600$ MB.",
+   "Each second it repeats 15 MB, but 3 MB are added: it gains 12 MB.",
+   "$3600 / 12 = 300$ seconds."
+  ],
+  "concept": "The lag shrinks by the difference of the two rates.",
+  "common_wrong": [
+   {
+    "answer": 240,
+    "why": "This forgets that the leader goes on writing while the follower catches up."
+   },
+   {
+    "answer": 200,
+    "why": "The rates were added. The new log makes the way longer, not shorter."
+   }
+  ],
+  "blocks": [
+   "ex-bytes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-19-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A leader confirms each booking at once and sends its log to one follower. The way takes 35 ms. Bookings are written at 0, 10, 20, 30, 40 and 50 ms. The leader dies at 60 ms and never comes back. How many confirmed bookings are lost?",
+  "answer": 3,
+  "solution": [
+   "All six were confirmed before 60 ms.",
+   "They arrive at 35, 45, 55, 65, 75 and 85 ms. What was still on its way at 60 ms is lost.",
+   "The last three are lost."
+  ],
+  "concept": "Lost: told before the crash, arrival after it.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "The first three had already arrived."
+   },
+   {
+    "answer": 2,
+    "why": "The booking of 30 ms would arrive at 65 ms, after the crash."
+   }
+  ],
+  "blocks": [
+   "trick-told",
+   "ex-none"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-19-01-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A commit takes 4 ms on the leader. Three followers are 2 ms, 9 ms and 20 ms away, one way. The leader confirms as soon as **any two** of them have answered. After how many ms is the booking confirmed?",
+  "answer": 22,
+  "solution": [
+   "The answers come after 4, 18 and 40 ms, there and back.",
+   "The second answer comes after 18 ms.",
+   "$4 + 18 = 22$"
+  ],
+  "concept": "Waiting for k followers takes as long as the way there and back to the k-th quickest.",
+  "common_wrong": [
+   {
+    "answer": 13,
+    "why": "The message must come back as well: 18 ms, not 9."
+   },
+   {
+    "answer": 26,
+    "why": "The messages go out at the same time, so the two ways are not added."
+   }
+  ],
+  "blocks": [
+   "rule-failover",
+   "ex-choice"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-19-01-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about a leader with followers are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "With five followers, about five times as many bookings can be written each second."
+   },
+   {
+    "l": "B",
+    "t": "A follower protects against a DELETE without a WHERE."
+   },
+   {
+    "l": "C",
+    "t": "If more than half of the machines must agree on a new leader, a cut network cannot give two leaders."
+   },
+   {
+    "l": "D",
+    "t": "With a synchronous follower, a booking can survive although its passenger was never told."
+   }
+  ],
+  "answer": [
+   "C",
+   "D"
+  ],
+  "solution": [
+   "Every machine must make every change, so writing gets no faster.",
+   "The DELETE is in the log, so the follower repeats it.",
+   "If more than half must agree, two groups cannot both decide.",
+   "Both confirm late, and the crash can come between arrival and confirmation."
+  ],
+  "concept": "What copies are good for, and what not.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "Followers take reads away from the leader. The changes stay."
+   },
+   {
+    "answer": [
+     "C"
+    ],
+    "why": "The entry can have arrived although the leader died before it could tell anybody."
+   }
+  ],
+  "blocks": [
+   "fig-log",
+   "fig-wipe",
+   "trick-two-leaders",
+   "ex-all"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-19-02-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The passengers 1 to 20 stand on 4 machines. A passenger is on the machine with the number *pid mod 4*. A fifth machine comes, and the rule becomes *pid mod 5*. How many of the 20 must move?",
+  "answer": 16,
+  "solution": [
+   "A key stays when both rests are equal.",
+   "That is so for 1, 2 and 3, and for 20 with the rests 0 and 0.",
+   "$20 - 4 = 16$"
+  ],
+  "concept": "With the rest of a division, only one key in m + 1 stays.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "That is how many stay."
+   },
+   {
+    "answer": 5,
+    "why": "A quarter would move only if the old machines kept their keys apart from those for the new one."
+   }
+  ],
+  "blocks": [
+   "rule-move",
+   "trick-stay"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-19-02-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "On a circle with the places 0 to 99 there are three machines: M1 at 10, M2 at 40, M3 at 75. A key belongs to the next machine clockwise. The keys are at 3, 22, 35, 48, 60, 71 and 88. Now M3 breaks. How many keys does M1 have afterwards?",
+  "answer": 5,
+  "solution": [
+   "M1 has the stretch after 75 round to 10: the keys 88 and 3.",
+   "M3 had 48, 60 and 71.",
+   "The next machine clockwise after 75 is M1, so it takes all three: $2 + 3 = 5$."
+  ],
+  "concept": "Only the next machine takes over the keys of a broken one.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "These are the new ones only. M1 had two before."
+   },
+   {
+    "answer": 2,
+    "why": "M1 is the next machine clockwise, so the keys of M3 come to it, and not to M2."
+   }
+  ],
+  "blocks": [
+   "fig-circle",
+   "ex-ring"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-19-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A table of bookings is spread by pid over 8 machines. Each second 900 questions name the passenger, and 100 ask for the list of a train. The passengers are evenly spread. How many questions reach **one** machine each second?",
+  "answer": [
+   212,
+   213
+  ],
+  "solution": [
+   "A question with the pid goes to one machine: $900 / 8 = 112.5$ for each.",
+   "A question without it goes to all: each machine gets all 100.",
+   "$112.5 + 100 = 212.5$"
+  ],
+  "concept": "a / m + b: only the questions with the shard key are shared out.",
+  "common_wrong": [
+   {
+    "answer": 125,
+    "why": "Then the 100 lists would be shared out as well. But every machine must be asked for them."
+   },
+   {
+    "answer": 1700,
+    "why": "That is the sum over all 8 machines."
+   }
+  ],
+  "blocks": [
+   "rule-ask",
+   "ex-load"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-19-02-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Bookings are spread over 20 machines. Nearly all questions are “the bookings of this passenger”. Which shard key fits best?",
+  "options": [
+   {
+    "l": "A",
+    "t": "day"
+   },
+   {
+    "l": "B",
+    "t": "status"
+   },
+   {
+    "l": "C",
+    "t": "pid"
+   },
+   {
+    "l": "D",
+    "t": "pnr"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The day is not in the question, and all tickets for a holiday would go to one machine.",
+   "The status has three values, so at most 3 of the 20 machines would have rows.",
+   "The passenger is in the question, there are very many of them, and new bookings come from all of them.",
+   "The pnr spreads well, but the question does not name it. All 20 would be asked."
+  ],
+  "concept": "In most questions, many values, new rows spread.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "It passes two of the three tests, but it is not in the question."
+   },
+   {
+    "answer": "A",
+    "why": "It is not in the question, and it makes a hot spot."
+   }
+  ],
+  "blocks": [
+   "trick-key",
+   "rule-ask"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-19-02-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Spread by a hash of train_no, all bookings of one train stand on one machine."
+   },
+   {
+    "l": "B",
+    "t": "Spread by a hash of the day, a question for all days between two dates goes to all machines."
+   },
+   {
+    "l": "C",
+    "t": "When a machine joins the circle, every other machine gives it some keys."
+   },
+   {
+    "l": "D",
+    "t": "If one of ten shards without copies breaks, all rows can still be read."
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "All bookings of one train have the same key, so they stand on one machine.",
+   "A hash scatters neighbours, so days between two dates can be anywhere.",
+   "The new machine takes over a stretch from the next one only.",
+   "Without a copy, the rows of a broken shard cannot be read."
+  ],
+  "concept": "What each way of placing rows promises.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "Only the next machine clockwise gives something away."
+   },
+   {
+    "answer": [
+     "A"
+    ],
+    "why": "With ranges it would be few machines. With a hash it is all of them."
+   }
+  ],
+  "blocks": [
+   "fig-circle",
+   "fig-place",
+   "trick-inside",
+   "fig-split"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-19-03-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In a two-phase commit, machine B has voted yes. Its log ends with “ready”. The coordinator does not answer any more, and nobody else is known to have heard a decision. What must B do?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Commit, because it voted yes"
+   },
+   {
+    "l": "B",
+    "t": "Abort after a certain time"
+   },
+   {
+    "l": "C",
+    "t": "Keep its locks and ask until it hears the decision"
+   },
+   {
+    "l": "D",
+    "t": "Give up its locks and vote again"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "B has promised that it can commit, so the others may count on it.",
+   "The decision may be commit, and it may be abort. B cannot know.",
+   "So it keeps its locks and goes on asking."
+  ],
+  "concept": "After a yes, a machine may no longer decide alone.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Another machine may have voted no."
+   },
+   {
+    "answer": "B",
+    "why": "The coordinator may have written “commit” before it died."
+   }
+  ],
+  "blocks": [
+   "rule-commit",
+   "trick-last-line"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-19-03-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A transaction has changed rows on 6 machines. A separate coordinator runs a two-phase commit. All vote yes, and nothing is lost. How many messages are sent, with the “done” at the end?",
+  "answer": 24,
+  "solution": [
+   "Question and vote: $2 \\cdot 6 = 12$ messages.",
+   "Decision and “done”: 12 more.",
+   "$12 + 12 = 24$"
+  ],
+  "concept": "Four messages for each machine beside the coordinator.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "That is the first phase only."
+   },
+   {
+    "answer": 18,
+    "why": "The “done” of each machine is counted as well."
+   }
+  ],
+  "blocks": [
+   "rule-commit",
+   "trick-four"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-19-03-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "There are 7 copies of each row. A write waits for 3 of them. The number of copies that a read asks is the **smallest** one with which it always meets the last write. How many machines may be down, whichever they are, so that both reading and writing still work?",
+  "answer": 2,
+  "solution": [
+   "$r + 3 > 7$, so $r = 5$.",
+   "Reading needs 5 of 7: 2 may be down.",
+   "Writing needs 3 of 7: 4 may be down.",
+   "Both must work, so the smaller number counts: 2."
+  ],
+  "concept": "First the overlap, then the copies that may be missing.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "Then only 3 copies are left, and a read needs 5."
+   },
+   {
+    "answer": 3,
+    "why": "With $r = 4$ a read could miss the write: $4 + 3 = 7$."
+   }
+  ],
+  "blocks": [
+   "rule-quorum",
+   "ex-cheapest"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-19-03-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about data on many machines are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A machine that voted yes keeps its locks until it knows the decision."
+   },
+   {
+    "l": "B",
+    "t": "With 4 copies, $w = 2$ and $r = 2$, a read always sees the last write."
+   },
+   {
+    "l": "C",
+    "t": "A system that never gives an old value must refuse some requests while the network is cut."
+   },
+   {
+    "l": "D",
+    "t": "In a two-phase commit, the machines that voted yes commit even if one other votes no."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "It has promised that it can commit. Without its locks, others could change the rows.",
+   "$2 + 2 = 4$ is not more than 4: the two groups can miss each other.",
+   "Without the cable it cannot know what is new on the other side, so it must refuse.",
+   "One no is enough for an abort everywhere."
+  ],
+  "concept": "What each rule promises, and what it does not.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "The sum must be larger than n, not equal to it."
+   },
+   {
+    "answer": [
+     "C"
+    ],
+    "why": "After a yes the locks are part of the promise."
+   }
+  ],
+  "blocks": [
+   "rule-commit",
+   "rule-cap",
+   "rule-quorum"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-19-03-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Seven copies of a row stand in three cities: 3 in Delhi, 2 in Mumbai and 2 in Jaipur. $w = 4$ and $r = 4$. The network is cut so that Delhi can reach nobody, while Mumbai and Jaipur still reach each other. On how many of the 7 machines can a passenger still book?",
+  "answer": 4,
+  "solution": [
+   "Delhi has 3 copies and needs 4: it must refuse.",
+   "Mumbai and Jaipur have $2 + 2 = 4$ copies together: enough for reading and writing.",
+   "So the 4 machines there go on."
+  ],
+  "concept": "The side with a quorum goes on, the other one refuses.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "Delhi is the largest city, but 3 copies are not enough."
+   },
+   {
+    "answer": 0,
+    "why": "The two smaller cities reach each other, and together they have 4."
+   }
+  ],
+  "blocks": [
+   "ex-side",
+   "rule-quorum"
+  ],
+  "source": "nexora"
+ }
+]

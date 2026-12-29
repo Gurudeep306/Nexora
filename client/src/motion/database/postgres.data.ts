@@ -1605,5 +1605,281 @@ export const POSTGRES = {
     "write": 3
    }
   ]
+ },
+ "stores": {
+  "docs": [
+   {
+    "pnr": 4101,
+    "doc": {
+     "day": "2027-01-15",
+     "pnr": 4101,
+     "paid": [
+      540
+     ],
+     "seat": "C1-12",
+     "train": "Aravalli Express",
+     "passenger": {
+      "name": "Asha Verma",
+      "phone": "90000 11001"
+     }
+    }
+   },
+   {
+    "pnr": 4102,
+    "doc": {
+     "day": "2027-01-16",
+     "pnr": 4102,
+     "paid": [
+      1180
+     ],
+     "seat": "B2-17",
+     "train": "Sabarmati Mail",
+     "passenger": {
+      "name": "Asha Verma",
+      "phone": "90000 11001"
+     }
+    }
+   },
+   {
+    "pnr": 4103,
+    "doc": {
+     "day": "2027-01-20",
+     "pnr": 4103,
+     "paid": [
+      2150
+     ],
+     "seat": "A1-5",
+     "train": "Western Night",
+     "passenger": {
+      "name": "Asha Verma",
+      "phone": "90000 11001"
+     }
+    }
+   },
+   {
+    "pnr": 4111,
+    "doc": {
+     "day": "2027-01-15",
+     "pnr": 4111,
+     "paid": [
+      540
+     ],
+     "seat": null,
+     "train": "Aravalli Express",
+     "passenger": {
+      "name": "Ravi Kumar",
+      "phone": "90000 11006"
+     }
+    }
+   }
+  ],
+  "phone": [
+   {
+    "sql": "UPDATE more.ticket SET doc = jsonb_set(doc, '{passenger,phone}', '\"90000 11099\"') WHERE doc->'passenger'->>'phone' = '90000 11001'",
+    "rows": 3
+   },
+   {
+    "sql": "UPDATE passenger SET phone = '90000 11099' WHERE pid = 1",
+    "rows": 1
+   },
+   {
+    "sql": "INSERT INTO more.ticket VALUES (4114, '{\"pnr\": 4114, \"passenger\": {\"name\": \"Zoya Sheikh\", \"fone\": \"90000 11008\"}}')",
+    "rows": 1
+   },
+   {
+    "sql": "SELECT pnr FROM more.ticket WHERE doc->'passenger'->>'phone' = '90000 11008'",
+    "rows": 0
+   },
+   {
+    "sql": "INSERT INTO passenger (pid, name, fone, city) VALUES (9, 'Zoya Sheikh', '90000 11009', 'Bhopal')",
+    "error": "column \"fone\" of relation \"passenger\" does not exist"
+   }
+  ],
+  "routes": {
+   "NDLS": [
+    {
+     "code": "NDLS",
+     "trains": 0,
+     "path": [
+      "NDLS"
+     ]
+    },
+    {
+     "code": "ADI",
+     "trains": 1,
+     "path": [
+      "NDLS",
+      "ADI"
+     ]
+    },
+    {
+     "code": "JP",
+     "trains": 1,
+     "path": [
+      "NDLS",
+      "JP"
+     ]
+    },
+    {
+     "code": "MMCT",
+     "trains": 1,
+     "path": [
+      "NDLS",
+      "MMCT"
+     ]
+    },
+    {
+     "code": "ADI",
+     "trains": 2,
+     "path": [
+      "NDLS",
+      "MMCT",
+      "ADI"
+     ]
+    }
+   ],
+   "JP": [
+    {
+     "code": "JP",
+     "trains": 0,
+     "path": [
+      "JP"
+     ]
+    },
+    {
+     "code": "NDLS",
+     "trains": 1,
+     "path": [
+      "JP",
+      "NDLS"
+     ]
+    },
+    {
+     "code": "ADI",
+     "trains": 2,
+     "path": [
+      "JP",
+      "NDLS",
+      "ADI"
+     ]
+    },
+    {
+     "code": "MMCT",
+     "trains": 2,
+     "path": [
+      "JP",
+      "NDLS",
+      "MMCT"
+     ]
+    },
+    {
+     "code": "ADI",
+     "trains": 3,
+     "path": [
+      "JP",
+      "NDLS",
+      "MMCT",
+      "ADI"
+     ]
+    }
+   ],
+   "ADI": [
+    {
+     "code": "ADI",
+     "trains": 0,
+     "path": [
+      "ADI"
+     ]
+    },
+    {
+     "code": "NDLS",
+     "trains": 1,
+     "path": [
+      "ADI",
+      "NDLS"
+     ]
+    },
+    {
+     "code": "JP",
+     "trains": 2,
+     "path": [
+      "ADI",
+      "NDLS",
+      "JP"
+     ]
+    },
+    {
+     "code": "MMCT",
+     "trains": 2,
+     "path": [
+      "ADI",
+      "NDLS",
+      "MMCT"
+     ]
+    }
+   ],
+   "MMCT": [
+    {
+     "code": "MMCT",
+     "trains": 0,
+     "path": [
+      "MMCT"
+     ]
+    },
+    {
+     "code": "ADI",
+     "trains": 1,
+     "path": [
+      "MMCT",
+      "ADI"
+     ]
+    },
+    {
+     "code": "NDLS",
+     "trains": 2,
+     "path": [
+      "MMCT",
+      "ADI",
+      "NDLS"
+     ]
+    },
+    {
+     "code": "JP",
+     "trains": 3,
+     "path": [
+      "MMCT",
+      "ADI",
+      "NDLS",
+      "JP"
+     ]
+    }
+   ],
+   "BPL": [
+    {
+     "code": "BPL",
+     "trains": 0,
+     "path": [
+      "BPL"
+     ]
+    }
+   ]
+  },
+  "hold": [
+   {
+    "pid": 1,
+    "min": 0,
+    "rows": 1
+   },
+   {
+    "pid": 2,
+    "min": 9,
+    "rows": 0
+   },
+   {
+    "pid": 2,
+    "min": 10,
+    "rows": 1
+   }
+  ]
  }
 }

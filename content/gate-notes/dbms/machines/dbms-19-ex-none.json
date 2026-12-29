@@ -1,0 +1,20 @@
+{
+  "kind": "database",
+  "view": "beyond/failover",
+  "title": "Told too early",
+  "data": {
+    "first": 4114,
+    "commits": [
+      0,
+      20,
+      40
+    ],
+    "away": [
+      25,
+      30
+    ],
+    "crash": 50,
+    "waits": "none",
+    "fixed": true
+  }
+}

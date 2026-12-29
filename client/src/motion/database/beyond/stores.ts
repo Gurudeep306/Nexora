@@ -1,7 +1,7 @@
-/* How bytes are laid down: changes gathered in memory and merged later (LSM trees), and tables kept column by column. */
-import { view, type Views } from '../../compiler/view.ts'
-import { db, type AnyPanel, type Page, type Tone, type Value } from '../picture.ts'
-import { columnBlocks, find, lsm, rowBlocks, runLength, type Lsm } from '../rules/beyond.ts'
+/* Key-value stores: a key with a time limit, and changes that gather in memory and are merged later (LSM trees). The answers of `hold` are those of Redis 7 and PostgreSQL (postgres.data.ts). */
+import { view, type Goal, type Views } from '../../compiler/view.ts'
+import { db, type AnyPanel, type Page, type Tone } from '../picture.ts'
+import { find, lsm, type Lsm } from '../rules/beyond.ts'
 
 const say = (x: number) => x.toLocaleString('en-US')
 const plural = (n: number, w: string) => `${say(n)} ${w}${n === 1 ? '' : 's'}`
@@ -39,7 +39,7 @@ export const views: Views = {
       }
       const blocks = new Set(d.keys.map(of)).size
       const ends = Math.ceil(d.keys.length / d.per)
-      n.step(`${d.keys.length} rows change`, `The rows ${d.keys.join(', ')} get new values, in this order. They stand far from each other, as orders of customers do.`, show(0))
+      n.step(`${d.keys.length} rows change`, `The rows ${d.keys.join(', ')} get new values, in this order. They stand far from each other, as the seats of many trains do.`, show(0))
       if (home) {
         n.step('The first one', `Its block is read, one value is changed, and the whole block is written back. ${plural(d.per - 1, 'row')} beside it ${d.per === 2 ? 'was' : 'were'} written for nothing.`, show(1), { result: '1 block written' })
         n.step('All of them', 'The head jumps to a new place nearly every time. This is what a B+ tree does with changes at random places.', show(d.keys.length), { result: `${plural(blocks, 'block')} written, each at another place` })
@@ -95,65 +95,28 @@ export const views: Views = {
       return n.done()
     },
   }),
-  /** One small table, laid down row by row and column by column; one sum and one whole row. */
-  layout: view<{ cols: string[]; rows: Value[][]; sum: string; per: number; ask: number }>({
-    problems: (d) => (d.rows.every((r) => r.length === d.cols.length) ? [] : ['every row has a value for each column']),
-    controls: () => [{ kind: 'choice', key: 'way', label: 'Stored', options: [['rows', 'row by row'], ['columns', 'column by column']] }],
+  /** A seat is held for ten minutes: one key with a time limit, or a row in a table. */
+  hold: view<{ key: string; limit: number; again: number; way?: 'key' | 'row'; fixed?: boolean }>({
+    controls: (d) => (d.fixed ? [] : [{ kind: 'choice', key: 'way', label: 'Kept as', options: [['key', 'a key'], ['row', 'a row of a table']], value: d.way ?? 'key' }, { kind: 'number', key: 'again', label: 'Ravi tries after (minutes)', min: 1, max: 15, value: d.again }]),
+    goals: (d): Goal[] => (d.fixed ? [] : [
+      { ask: `Find the first minute at which Ravi gets the seat.`, why: `The limit is ${d.limit} minutes. The key is gone at that moment, without anybody deleting it.`, solution: { again: `${d.limit}` }, met: (i) => Number(i.again) === d.limit },
+    ]),
     make: (d, input) => {
-      const byCol = input.way === 'columns'
-      const at = d.cols.indexOf(d.sum)
-      const order = byCol ? d.cols.flatMap((_, c) => d.rows.map((_, r) => [r, c])) : d.rows.flatMap((_, r) => d.cols.map((_, c) => [r, c]))
-      // In a column store every column begins its own block.
-      const chunks: number[][][] = []
-      for (const [r, c] of order) {
-        const last = chunks.at(-1)
-        if (!last || last.length === d.per || (byCol && last[0][1] !== c)) chunks.push([[r, c]])
-        else last.push([r, c])
-      }
-      const n = db(byCol ? 'Column by column' : 'Row by row')
-      const show = (want?: (r: number, c: number) => boolean): AnyPanel[] => [{ id: 'p', kind: 'pages', size: d.per, places: [{ id: 'd', name: 'Blocks on the disk', pages: chunks.map((ch, i) => ({
-        id: `b${i}`, name: byCol ? d.cols[ch[0][1]] : undefined, tone: want && ch.some(([r, c]) => want(r, c)) ? 'seen' as const : undefined, cells: ch.map(([r, c]) => ({ id: `r${r}c${c}`, v: d.rows[r][c], tone: want?.(r, c) ? 'now' as const : undefined })),
-      })) }] }]
-      const reads = (want: (r: number, c: number) => boolean) => chunks.filter((ch) => ch.some(([r, c]) => want(r, c))).length
-      const [a, b] = [(_: number, c: number) => c === at, (r: number) => r === d.ask]
-      n.step(byCol ? 'One column after the other' : 'One row after the other', byCol ? `First all values of ${d.cols[0]}, then all values of ${d.cols[1]}, and so on. The third value of each column belongs to the third row.` : `The values of one sale stand side by side: ${d.cols.join(', ')}.`, show(), { result: `${chunks.length} blocks` })
-      n.step(`The sum of ${d.sum}`, byCol ? `Only the blocks of ${d.sum} are read, and every value in them is needed.` : `Every block must be read, because each holds some values of ${d.sum}. The other values come along for nothing.`, show(a), { result: `${reads(a)} of ${chunks.length} blocks` })
-      n.step(`Sale ${d.rows[d.ask][0]}, complete`, byCol ? 'Its values are spread over all columns: a block for each of them. To add a sale, just as many must be changed.' : 'It stands in one block. To add a sale is just as cheap.', show(b), { result: `${plural(reads(b), 'block')} read` })
-      return n.done()
-    },
-  }),
-  /** Equal neighbours are written once with a number. */
-  runs: view<{ column: string; values: string[] }>({
-    controls: () => [{ kind: 'choice', key: 'order', label: 'Order', options: [['came', 'as they came'], ['sorted', 'sorted']] }],
-    make: (d, input) => {
-      const xs = input.order === 'sorted' ? d.values.toSorted() : d.values
-      const rs = runLength(xs)
-      const n = db('Runs of equal values')
-      const show = (k: number): AnyPanel[] => {
-        const upTo = rs.slice(0, k).reduce((a, r) => a + r[1], 0)
-        const last = k ? upTo - rs[k - 1][1] : 0
-        return [
-          { id: 'b', kind: 'bits', wrap: 6, rows: [{ id: 'v', name: d.column, cells: xs.map((v, i) => ({ v, tone: i < last ? 'done' : i < upTo ? 'now' : undefined })) }] },
-          { id: 't', kind: 'table', cols: ['Value', 'How often'], rows: rs.slice(0, k).map(([v, c], i) => ({ id: `r${i}`, cells: [v, String(c)], tone: i === k - 1 ? 'now' : undefined })) },
-        ]
-      }
-      n.step(`${xs.length} values of one column`, 'All are of one kind, and many are equal. In a row store, other columns would stand between them.', show(0))
-      n.step('The first run', `${rs[0][0]} stands here ${rs[0][1] === 1 ? 'once' : `${rs[0][1]} times in a row`}. It is written once, with the number beside it.`, show(1), { result: '1 pair' })
-      n.step('To the end', rs.length * 2 < xs.length ? `${xs.length} values became ${rs.length} pairs. Counting them no longer needs the values at all: just add the numbers.` : `${rs.length} pairs for ${xs.length} values: nothing was won, because equal values do not stand together. Sort the table by this column.`, show(rs.length), { result: `${xs.length} values, ${rs.length} pairs` })
-      return n.done()
-    },
-  }),
-  /** Blocks for some of the columns: a flat line for rows, a climbing one for columns. */
-  scan: view<{ rows: number; cols: number; width: number; block: number; want: number }>({
-    controls: (d) => [{ kind: 'number', key: 'c', label: 'Columns that are read', min: 1, max: d.cols, value: d.want }],
-    make: (d, input) => {
-      const c = Number(input.c ?? d.want)
-      const [row, col] = [rowBlocks(d.rows, Array(d.cols).fill(d.width), d.block), (k: number) => columnBlocks(d.rows, Array(k).fill(d.width), d.block)]
-      const n = db('Rows or columns?')
-      const show = (two: boolean, point: boolean): AnyPanel[] => [{ id: 'p', kind: 'plot', x: { label: 'columns read', min: 0, max: d.cols }, y: { label: 'blocks', min: 0, max: row * 1.25 }, lines: [{ id: 'r', name: 'rows', points: [[0, row], [d.cols, row]], tone: two ? 'seen' : 'now' }, ...(two ? [{ id: 'c', name: 'columns', points: [[0, 0], [d.cols, col(d.cols)]] as [number, number][], tone: 'now' as const }] : [])], points: point ? [{ id: 'x', x: c, y: col(c), label: say(col(c)), tone: 'now', drag: 'c' }] : [] }]
-      n.step('A row store reads everything', `${say(d.rows)} rows with ${d.cols} columns of ${d.width} bytes. ${Math.floor(d.block / (d.cols * d.width))} rows fit into a block of ${d.block} bytes. All blocks are read, for one column or for all.`, show(false, false), { result: `${say(row)} blocks` })
-      n.step('A column store reads what is asked for', `${Math.floor(d.block / d.width)} values of one column fit into a block, so each column costs ${say(col(1))} blocks.`, show(true, false), { result: `${say(col(1))} blocks for each column` })
-      n.step(`${plural(c, 'column')} of ${d.cols}`, `${say(col(c))} blocks against ${say(row)}. ${c * 2 <= d.cols ? 'And this is before the columns are compressed.' : 'The more columns are read, the smaller the gain.'}`, show(true, true), { result: `${say(col(c))} against ${say(row)}` })
+      const key = (input.way ?? d.way ?? 'key') === 'key'
+      const at = Number(input.again ?? d.again)
+      const free = at >= d.limit
+      const n = db(key ? 'One key with a time limit' : 'The same as a row')
+      const did: [string, string, string][] = key
+        ? [['0', `SET ${d.key} 1 NX EX ${d.limit * 60}`, 'OK'], [`${at}`, `SET ${d.key} 2 NX EX ${d.limit * 60}`, free ? 'OK' : 'nil']]
+        : [['0', 'INSERT … ON CONFLICT … WHERE until <= now()', '1 row'], [`${at}`, 'the same for passenger 2', free ? '1 row' : '0 rows']]
+      const show = (k: number, now: number, who?: number, stale?: boolean): AnyPanel[] => [
+        { id: 'c', kind: 'table', title: 'What was sent', cols: ['Min', key ? 'Command' : 'Statement', 'Answer'], rows: did.slice(0, k).map((c, i) => ({ id: `c${i}`, cells: c, tone: i === k - 1 ? 'now' as const : undefined })) },
+        { id: 's', kind: 'relations', title: `After ${now} minutes`, tables: [{ id: 'h', name: key ? 'The store' : 'hold', cols: key ? ['key', 'value', 'min left'] : [{ name: 'seat', mark: 'key' }, 'pid', 'until'], rows: who === undefined ? [] : [{ id: d.key, cells: [d.key, who, key ? (who === 1 ? d.limit - now : d.limit) : `10:${String((who === 1 ? 0 : at) + d.limit).padStart(2, '0')}`], tone: stale ? 'bad' as const : 'now' as const }] }] },
+      ]
+      n.step('Nobody has the seat', key ? 'The store knows keys and values. It does not know what a seat is.' : 'A table has a primary key, so one seat cannot stand there twice.', show(0, 0))
+      n.step('Asha holds it at 10:00', key ? `NX: only if the key does not exist. EX: throw it away after ${d.limit * 60} seconds. Both in one step, so nobody can come in between.` : 'The insert must say what happens if the row is there: replace it, but only if its time is over.', show(1, 0, 1), { result: `held for ${d.limit} minutes` })
+      n.step(`Ravi tries at 10:${String(at).padStart(2, '0')}`, free ? (key ? 'The key went away by itself. For the store, it is as if it had never been there.' : 'The old row is still there, but its time is over. So it is replaced.') : key ? 'The key exists, so nothing is changed. “nil” means: not done.' : 'The row is there, and its time is not over. No row is changed.', show(2, at, free ? 2 : 1), { result: free ? 'Ravi has the seat' : 'refused' })
+      n.step('What is the difference?', key ? 'One key in, one answer out, and nothing to tidy up. But the store cannot say which seats Asha holds, and after a power cut a hold may be missing.' : 'The same rule needs more words, and rows whose time is over stay until somebody deletes them. In return, any question can be asked, and a booking can take the hold in the same transaction.', show(2, at, free ? 2 : 1), { result: key ? 'simple and fast' : 'more work, more questions' })
       return n.done()
     },
   }),

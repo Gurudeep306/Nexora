@@ -1,0 +1,120 @@
+{
+  "kind": "database",
+  "view": "beyond/similar",
+  "title": "Which complaint is like this one?",
+  "hint": "Try both searches with each new complaint.",
+  "wide": true,
+  "data": {
+    "points": [
+      {
+        "name": "Refund has not come",
+        "at": [
+          8.6,
+          1.6
+        ]
+      },
+      {
+        "name": "Money taken twice",
+        "at": [
+          9.2,
+          3.2
+        ]
+      },
+      {
+        "name": "Wrong fare",
+        "at": [
+          7.2,
+          2.8
+        ]
+      },
+      {
+        "name": "Paid, no ticket",
+        "at": [
+          6.2,
+          1
+        ]
+      },
+      {
+        "name": "Two hours late",
+        "at": [
+          1.2,
+          2
+        ]
+      },
+      {
+        "name": "Missed my next train",
+        "at": [
+          2.4,
+          1
+        ]
+      },
+      {
+        "name": "Nobody told us why",
+        "at": [
+          1.6,
+          3.6
+        ]
+      },
+      {
+        "name": "Seat is broken",
+        "at": [
+          2,
+          8
+        ]
+      },
+      {
+        "name": "Dirty coach",
+        "at": [
+          3.4,
+          9
+        ]
+      },
+      {
+        "name": "Fan does not work",
+        "at": [
+          3.4,
+          7
+        ]
+      },
+      {
+        "name": "Somebody in my seat",
+        "at": [
+          4.8,
+          5.8
+        ]
+      },
+      {
+        "name": "Paid 2A, sat in 3A",
+        "at": [
+          7,
+          6.2
+        ]
+      }
+    ],
+    "asks": [
+      {
+        "name": "Where is my money?",
+        "at": [
+          8,
+          2
+        ]
+      },
+      {
+        "name": "The backrest is loose",
+        "at": [
+          2.4,
+          7.6
+        ]
+      },
+      {
+        "name": "We arrived after midnight",
+        "at": [
+          1.2,
+          1.4
+        ]
+      }
+    ],
+    "entry": 11,
+    "links": 2
+  }
+}

@@ -1,10 +1,11 @@
-"""Many machines, copies, files of an LSM tree, columns and cubes, worked out by trying every case.
+"""Many machines, copies, a leader that dies, files of an LSM tree and near points, worked out by trying every case.
 
 Written apart from client/src/motion/database/rules/beyond.ts; tests/database-processing.test.js compares the two.
 """
 import collections
 import itertools
 import json
+import math
 import sys
 
 
@@ -73,26 +74,52 @@ class Lsm:
         return (None if got == "×" else got) == (None if want == "×" else want)
 
 
-def blocks_for(rows, widths, block):
-    """Packs whole records into blocks, one after another."""
-    size, used, blocks = sum(widths), 0, 1
-    for _ in range(rows):
-        if used + size > block:
-            blocks, used = blocks + 1, 0
-        used += size
-    return blocks
+def failover(commits, copies, waits, crash):
+    """Plays the messages one after another. copies: (up, ms one way). Returns the bookings that were told, what each copy has, the new leader, and what is lost."""
+    has = [[] for _ in copies]
+    told, answers = [], collections.Counter()
+    need = dict(none=0, one=1, all=len(copies))[waits]
+    events = [(at, 0, "commit", i, None) for i, at in enumerate(commits)]
+    while events:
+        events.sort(key=lambda e: e[:2])
+        at, _, what, i, c = events.pop(0)
+        if at > crash:
+            break
+        if what == "commit":
+            if need == 0:
+                told.append(i)
+            events += [(at + away, 1, "arrives", i, k) for k, (up, away) in enumerate(copies) if up]
+        elif what == "arrives":
+            has[c].append(i)
+            events.append((at + copies[c][1], 2, "answer", i, c))
+        else:
+            answers[i] += 1
+            if answers[i] == need:
+                told.append(i)
+    leader = max(range(len(copies)), key=lambda k: (len(has[k]), -k))
+    return dict(told=sorted(told), has=has, next=leader, lost=sorted(set(told) - set(has[leader])))
 
 
-def cube(facts, dims):
-    """Every grouping of the dimensions, and all its rows."""
-    out = {}
-    for k in range(dims + 1):
-        for keep in itertools.combinations(range(dims), k):
-            sums = collections.Counter()
-            for d, n in facts:
-                sums[tuple(d[i] for i in keep)] += n
-            out[keep] = dict(sums)
-    return out
+def nearest(ps, q):
+    return sorted(range(len(ps)), key=lambda i: (math.dist(ps[i], q), i))[0]
+
+
+def near(ps, k):
+    """Links between points where one is among the k nearest of the other."""
+    first = [sorted((j for j in range(len(ps)) if j != i), key=lambda j: (math.dist(ps[i], ps[j]), j))[:k] for i in range(len(ps))]
+    return [[j for j in range(len(ps)) if j != i and (j in first[i] or i in first[j])] for i in range(len(ps))]
+
+
+def walk(ps, links, entry, q):
+    """The points stood on, and how many were compared with q."""
+    path, seen = [entry], {entry}
+    while True:
+        here = path[-1]
+        seen |= set(links[here])
+        best = min([here, *links[here]], key=lambda j: math.dist(ps[j], q))
+        if best == here:
+            return path, len(seen)
+        path.append(best)
 
 
 if __name__ == "__main__" and "--json" in sys.argv:
@@ -101,12 +128,10 @@ if __name__ == "__main__" and "--json" in sys.argv:
         t = Lsm(c["size"], c["files"])
         for k, v in c["writes"]:
             t.put(k, v)
-        facts = [(tuple(d), n) for d, n in c["facts"]]
         out.append({
             "ring": [owner_on_ring(a, c["ring"], 100) for a in c["keys"]],
             "fresh": reads_see_writes(*c["nrw"]), "oneWriter": writes_meet(c["nrw"][0], c["nrw"][2]), "readsSurvive": quorum_survives(c["nrw"][0], c["nrw"][1]),
             "finds": [t.get(k) for k in range(12)], "right": all(t.right(k) for k in range(12)), "written": t.written, "flushes": t.flushes, "merges": t.merges,
-            "row": blocks_for(c["rows"], c["widths"], 256), "col": sum(blocks_for(c["rows"], [w], 256) for w in c["widths"]),
-            "cube": sum(len(g) for g in cube(facts, 3).values()), "sums": {"|".join(k): v for k, v in cube(facts, 3)[(0, 2)].items()},
+            "failover": failover(*c["failover"]), "nearest": nearest(c["points"], c["q"]), "near": near(c["points"], 2), "walk": walk(c["points"], near(c["points"], 2), 0, c["q"]),
         })
     print(json.dumps(out))

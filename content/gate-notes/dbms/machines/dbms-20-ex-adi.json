@@ -1,0 +1,9 @@
+{
+  "kind": "database",
+  "view": "beyond/routes",
+  "title": "From Ahmedabad",
+  "data": {
+    "start": "ADI",
+    "only": true
+  }
+}

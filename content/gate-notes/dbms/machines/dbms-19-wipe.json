@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "beyond/wipe",
+  "title": "A copy is not a backup",
+  "hint": "Then choose the backup.",
+  "wide": true,
+  "data": {
+    "copy": "follower"
+  }
+}
