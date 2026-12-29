@@ -1,0 +1,85 @@
+{
+  "kind": "sql",
+  "view": "schema/enter",
+  "title": "A booking arrives",
+  "hint": "Choose 42, then NULL. One is refused, the other is not.",
+  "wide": true,
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE passenger (\n  pid integer PRIMARY KEY,\n  name text\n);\nINSERT INTO passenger VALUES (1, 'Asha'), (5, 'Divya');\nCREATE TABLE booking (\n  pnr integer PRIMARY KEY,\n  pid integer REFERENCES passenger,\n  train_no integer\n);\nINSERT INTO booking VALUES (4101, 1, 29101), (4108, 5, 29101), (4110, 5, 29417);",
+    "of": "booking",
+    "watch": {
+      "booking": "SELECT * FROM booking ORDER BY pnr",
+      "passenger": "SELECT * FROM passenger ORDER BY pid"
+    },
+    "choices": [
+      {
+        "col": "pnr",
+        "label": "pnr",
+        "options": [
+          [
+            "4120",
+            "4120"
+          ],
+          [
+            "4101",
+            "4101"
+          ]
+        ]
+      },
+      {
+        "col": "pid",
+        "label": "pid",
+        "options": [
+          [
+            "5",
+            "5"
+          ],
+          [
+            "42",
+            "42"
+          ],
+          [
+            "pid NULL",
+            "NULL"
+          ]
+        ]
+      }
+    ],
+    "script": [
+      "INSERT INTO booking VALUES (4120, 5, 29205)",
+      "DELETE FROM booking WHERE pnr = 4120",
+      "INSERT INTO booking VALUES (4120, 42, 29205)",
+      "DELETE FROM booking WHERE pnr = 4120",
+      "INSERT INTO booking VALUES (4120, NULL, 29205)",
+      "DELETE FROM booking WHERE pnr = 4120",
+      "INSERT INTO booking VALUES (4101, 5, 29205)",
+      "DELETE FROM booking WHERE pnr = 4120",
+      "INSERT INTO booking VALUES (4101, 42, 29205)",
+      "DELETE FROM booking WHERE pnr = 4120",
+      "INSERT INTO booking VALUES (4101, NULL, 29205)",
+      "DELETE FROM booking WHERE pnr = 4120"
+    ],
+    "start": "Put a booking together. pid must lead to a row of passenger: REFERENCES says so.",
+    "rules": [
+      {
+        "error": "booking_pkey",
+        "line": "PRIMARY KEY",
+        "cell": "pnr",
+        "ok": "The number is new.",
+        "no": "PNR 4101 is taken. So nobody even looks for the passenger."
+      },
+      {
+        "error": "booking_pid_fkey",
+        "line": "REFERENCES passenger",
+        "cell": "pid",
+        "ok": "The database looks into passenger. Either the number is there, or pid is NULL: then there is nothing to look for.",
+        "no": "The database looks down the key of passenger: 1, 5. There is no 42, so the arrow would end nowhere."
+      }
+    ],
+    "pass": [
+      "The booking is in",
+      "A number leads to its passenger. NULL leads to nobody, and that is allowed: it says that the passenger is not known."
+    ]
+  }
+}

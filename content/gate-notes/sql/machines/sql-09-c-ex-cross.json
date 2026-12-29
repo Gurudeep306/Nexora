@@ -1,0 +1,44 @@
+{
+  "kind": "sql",
+  "view": "schema/gate",
+  "title": "A seat exactly when it is confirmed",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE b (\n  pnr integer PRIMARY KEY,\n  status text NOT NULL,\n  seat_no text,\n  CHECK ((status = 'CNF')\n    = (seat_no IS NOT NULL))\n);",
+    "of": "b",
+    "script": [
+      "INSERT INTO b VALUES (1, 'CNF', 'C1-12')",
+      "INSERT INTO b VALUES (2, 'WL', NULL)",
+      "INSERT INTO b VALUES (3, 'CNF', NULL)",
+      "INSERT INTO b VALUES (4, 'WL', 'C1-13')"
+    ],
+    "watch": {
+      "b": "SELECT * FROM b ORDER BY pnr"
+    },
+    "start": "CNF is confirmed, WL is the waiting list. The rule compares two answers: is it confirmed, and is there a seat?",
+    "say": [
+      {
+        "title": "true = true",
+        "why": "Confirmed, with a seat: true.",
+        "rule": "(status = 'CNF')"
+      },
+      {
+        "title": "false = false",
+        "why": "Waiting, without a seat. Two times no is also equal, so the test is true.",
+        "rule": "(seat_no IS NOT NULL)"
+      },
+      {
+        "title": "true = false",
+        "why": "Confirmed without a seat: refused.",
+        "rule": "(seat_no IS NOT NULL)",
+        "cell": "seat_no"
+      },
+      {
+        "title": "false = true",
+        "why": "A seat for somebody on the waiting list: refused.",
+        "rule": "(status = 'CNF')",
+        "cell": "status"
+      }
+    ]
+  }
+}

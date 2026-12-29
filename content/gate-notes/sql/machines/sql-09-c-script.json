@@ -1,0 +1,44 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "One bad row, and the whole statement",
+  "hint": "Before a refused statement and after it, the table is the same.",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE ticket (\n  pnr integer PRIMARY KEY,\n  amount integer CHECK (amount > 0)\n);\nINSERT INTO ticket VALUES (4101, 540), (4102, 1180);",
+    "script": [
+      "INSERT INTO ticket VALUES (4103, 310), (4104, 540), (4101, 2150)",
+      "INSERT INTO ticket VALUES (4103, 310), (4104, 540)",
+      "UPDATE ticket SET amount = amount - 540",
+      "DELETE FROM ticket WHERE amount = 540"
+    ],
+    "watch": {
+      "ticket": "SELECT * FROM ticket ORDER BY pnr"
+    },
+    "start": "Two rows, two rules. Four statements come one after another.",
+    "say": [
+      {
+        "title": "Three rows, one of them bad",
+        "why": "4103 and 4104 would be fine. The third row has a number that is taken, so none of the three goes in.",
+        "lit": [
+          "(4101, 2150)"
+        ]
+      },
+      {
+        "title": "The two good ones alone",
+        "why": "Now nothing breaks a rule."
+      },
+      {
+        "title": "An UPDATE is asked too",
+        "why": "540 - 540 is 0, and 0 > 0 is false. No row at all is changed, not even 4102, where the result would be 640.",
+        "lit": [
+          "amount - 540"
+        ]
+      },
+      {
+        "title": "A DELETE",
+        "why": "Taking a row away cannot break NOT NULL, UNIQUE or CHECK. Only a foreign key can say no here: that is the next lesson."
+      }
+    ]
+  }
+}

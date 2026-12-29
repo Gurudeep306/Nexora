@@ -1,0 +1,46 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "A table that takes everything",
+  "hint": "Every row here was accepted without a word.",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE ticket (pnr integer, name text, seat_no text, amount integer);\nINSERT INTO ticket VALUES (4101, 'Asha', 'C1-12', 540);",
+    "script": [
+      "INSERT INTO ticket VALUES (4102, 'Imran', 'C1-12', 540)",
+      "INSERT INTO ticket VALUES (4103, NULL, 'C1-13', 540)",
+      "INSERT INTO ticket VALUES (4101, 'Meera', 'C1-14', -540)"
+    ],
+    "watch": {
+      "ticket": "SELECT * FROM ticket ORDER BY pnr, name"
+    },
+    "keys": {
+      "ticket": [
+        "pnr",
+        "name"
+      ]
+    },
+    "start": "One ticket is sold: seat C1-12, to Asha. The table has columns and types, but no rules.",
+    "say": [
+      {
+        "title": "The same seat again",
+        "why": "The second counter cannot see the first one. The table takes the row, and seat C1-12 has two owners.",
+        "links": [
+          [
+            "ticket:4101/Asha",
+            "ticket:4102/Imran",
+            "bad"
+          ]
+        ]
+      },
+      {
+        "title": "A ticket for nobody",
+        "why": "The name was forgotten. The conductor will read an empty line."
+      },
+      {
+        "title": "An old number, and money below zero",
+        "why": "PNR 4101 belongs to two people now, and the day's income is wrong. No message was given at any time."
+      }
+    ]
+  }
+}

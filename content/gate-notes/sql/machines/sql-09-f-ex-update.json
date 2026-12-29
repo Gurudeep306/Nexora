@@ -1,0 +1,49 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "The number of a train changes",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE train (no integer PRIMARY KEY, name text);\nINSERT INTO train VALUES (29101, 'Aravalli'), (29205, 'Sabarmati');\nCREATE TABLE fare (no integer REFERENCES train ON UPDATE CASCADE, class text, PRIMARY KEY (no, class));\nINSERT INTO fare VALUES (29101, 'CC'), (29205, '3A');",
+    "script": [
+      "UPDATE train SET no = 22901 WHERE no = 29101",
+      "DELETE FROM train WHERE no = 22901"
+    ],
+    "watch": {
+      "train": "SELECT * FROM train ORDER BY name",
+      "fare": "SELECT * FROM fare ORDER BY class DESC"
+    },
+    "keys": {
+      "train": [
+        "name"
+      ],
+      "fare": [
+        "class"
+      ]
+    },
+    "start": "fare.no REFERENCES train ON UPDATE CASCADE. Nothing is said about deleting.",
+    "say": [
+      {
+        "title": "The new number runs along the arrow",
+        "why": "The key changes in train, and fare follows by itself.",
+        "links": [
+          [
+            "fare:CC",
+            "train:Aravalli"
+          ]
+        ]
+      },
+      {
+        "title": "A delete is another question",
+        "why": "ON UPDATE says nothing about DELETE. There it is NO ACTION, so the fare holds the train.",
+        "links": [
+          [
+            "fare:CC",
+            "train:Aravalli",
+            "bad"
+          ]
+        ]
+      }
+    ]
+  }
+}
