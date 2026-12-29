@@ -8,6 +8,7 @@ import { api } from '@/lib/api'
 import { PlatformBadge } from '@/components/shared/PlatformBadge'
 import { cn } from '@/lib/utils'
 import { Icon } from '@/components/icon/Icon'
+import { namedLesson } from './course'
 import { nodeIcon } from './icons'
 import type React from 'react'
 import type { CrossLink, NexusNode, NexusPyqsResponse, SkillProblemsResponse } from './types'
@@ -380,7 +381,7 @@ export function NodePanel({
                 {m.lessons.ids.map((l) => (
                   <li key={l}>
                     <Link
-                      to={`/courses/${m.lessons!.subject}/${l}`}
+                      to={namedLesson(m.lessons!.subject, l)}
                       className="inline-flex cursor-pointer items-center gap-1.5 text-xs text-info transition-colors hover:text-cyan hover:underline"
                     >
                       <BookOpen className="size-3" aria-hidden="true" />

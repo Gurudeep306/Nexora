@@ -1,0 +1,21 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "At least two, but not three",
+  "data": {
+    "tables": {
+      "two": {
+        "ask": "π[a.train_no](ρ[a](booking) ⋈[a.train_no = b.train_no ∧ a.pnr < b.pnr] ρ[b](booking))"
+      },
+      "three": {
+        "ask": "π[a.train_no](ρ[a](booking) ⋈[a.train_no = b.train_no ∧ a.pnr < b.pnr] ρ[b](booking) ⋈[b.train_no = c.train_no ∧ b.pnr < c.pnr] ρ[c](booking))"
+      }
+    },
+    "ask": [
+      {
+        "name": "exactly two",
+        "expr": "two − three"
+      }
+    ]
+  }
+}

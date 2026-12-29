@@ -1,0 +1,30 @@
+{
+  "kind": "database",
+  "view": "locking/manager",
+  "title": "Two bookings at once",
+  "hint": "Choose “Rigorous 2PL”: now each one locks S and keeps it.",
+  "wide": true,
+  "data": {
+    "protocol": [
+      "none",
+      "rigorous"
+    ],
+    "show": [
+      "values",
+      "locks"
+    ],
+    "run": "r1(S) r2(S) w1(S) w2(S) c1 c2",
+    "money": {
+      "start": {
+        "S": 2
+      },
+      "add": {
+        "w1S": -1,
+        "w2S": -1
+      }
+    },
+    "names": {
+      "S": "seats left"
+    }
+  }
+}

@@ -346,6 +346,8 @@ class Tracer {
     }
     const U = UID.length
     const tail = UID.map((x) => `, ${x}`).join('')
+    // Beside the reader's own columns the addresses need names of their own: (k)::text would be called k, and ORDER BY k ambiguous.
+    const named = UID.map((x, i) => `, ${x} AS lens_u${i}`).join('')
 
     /* windows */
     const name = UID.length ? `concat_ws('|', ${UID.map((x) => `coalesce(${x}, '~')`).join(', ')})` : `''`
@@ -387,7 +389,7 @@ class Tracer {
     for (const x of s.list) await subs(x.expr, 'select', s.listAt)
     const LIST = s.list.map((x) => x.text).join(', ')
     if (!LIST) throw new No('the SELECT list is empty')
-    const out = await this.table(`SELECT ${LIST}${tail}${TAIL}${cut}`)
+    const out = await this.table(`SELECT ${LIST}${named}${TAIL}${cut}`)
     const w = out.cols.length - U
     const lines = out.rows.map((y) => ({ cells: y.slice(0, w), of: U ? unit(y.slice(w)) : 0 })).sort((a, b) => a.of - b.of)
     const done: Rows = { cols: out.cols.slice(0, w), rows: lines.map((l) => l.cells) }
@@ -403,13 +405,13 @@ class Tracer {
     }
     if (s.distinct) {
       const on = s.distinct.on
-      const r = await this.table(`SELECT DISTINCT ON (${on}) ${LIST}${tail}${TAIL}${cut}${ORDER}`)
+      const r = await this.table(`SELECT DISTINCT ON (${on}) ${LIST}${named}${TAIL}${cut}${ORDER}`)
       now = r.rows.map((y) => byUnit.get(unit(y.slice(w)))!)
       this.stages.push({ op: 'distinct', at: s.listAt, on, keep: [...now].sort((a, b) => a - b) })
       if (q.order) this.stages.push({ op: 'order', at: q.order.at, keys: q.order.items, rows: now })
     } else if (q.order) {
       const ties = grouped ? UID.join(', ') : order
-      const r = await this.table(`SELECT ${LIST}${tail}${TAIL}${cut}${ORDER}${ties ? `, ${ties}` : ''}`)
+      const r = await this.table(`SELECT ${LIST}${named}${TAIL}${cut}${ORDER}${ties ? `, ${ties}` : ''}`)
       now = U ? r.rows.map((y) => byUnit.get(unit(y.slice(w)))!) : now
       this.stages.push({ op: 'order', at: q.order.at, keys: q.order.items, rows: now })
     }

@@ -1,0 +1,148 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "A foreign key of two columns",
+  "data": {
+    "steps": [
+      {
+        "title": "The key of a room is a pair",
+        "why": "Room 101 is in both hostels, so only (hostel, room) names one.",
+        "tables": [
+          {
+            "name": "room",
+            "cols": [
+              "hostel",
+              "room",
+              "beds"
+            ],
+            "rows": [
+              [
+                "Ganga",
+                101,
+                2
+              ],
+              [
+                "Yamuna",
+                101,
+                3
+              ]
+            ],
+            "ids": [
+              "g",
+              "y"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "A student points with both",
+        "why": "The two values together must be in one row of room.",
+        "result": "legal",
+        "tables": [
+          {
+            "name": "room",
+            "cols": [
+              "hostel",
+              "room",
+              "beds"
+            ],
+            "rows": [
+              [
+                "Ganga",
+                101,
+                2
+              ],
+              [
+                "Yamuna",
+                101,
+                3
+              ]
+            ],
+            "ids": [
+              "g",
+              "y"
+            ],
+            "done": [
+              "y"
+            ]
+          },
+          {
+            "name": "student",
+            "cols": [
+              "roll",
+              "hostel",
+              "room"
+            ],
+            "rows": [
+              [
+                1,
+                "Yamuna",
+                101
+              ]
+            ],
+            "now": [
+              "1"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Each value alone is not enough",
+        "why": "Ganga is there and 102 is a number like any other, but no row has both.",
+        "result": "refused",
+        "tables": [
+          {
+            "name": "room",
+            "cols": [
+              "hostel",
+              "room",
+              "beds"
+            ],
+            "rows": [
+              [
+                "Ganga",
+                101,
+                2
+              ],
+              [
+                "Yamuna",
+                101,
+                3
+              ]
+            ],
+            "ids": [
+              "g",
+              "y"
+            ],
+            "seen": [
+              "g.hostel"
+            ]
+          },
+          {
+            "name": "student",
+            "cols": [
+              "roll",
+              "hostel",
+              "room"
+            ],
+            "rows": [
+              [
+                1,
+                "Yamuna",
+                101
+              ],
+              [
+                2,
+                "Ganga",
+                102
+              ]
+            ],
+            "bad": [
+              "2"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

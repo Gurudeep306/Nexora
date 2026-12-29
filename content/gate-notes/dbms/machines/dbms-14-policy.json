@@ -1,0 +1,21 @@
+{
+  "kind": "database",
+  "view": "recovery/policy",
+  "title": "Four worlds, one crash",
+  "hint": "Try all four. Which of them needs nothing?",
+  "wide": true,
+  "data": {
+    "start": {
+      "X": 5,
+      "Y": 6
+    },
+    "one": {
+      "x": "X",
+      "new": 8
+    },
+    "two": {
+      "x": "Y",
+      "new": 9
+    }
+  }
+}

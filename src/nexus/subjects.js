@@ -459,7 +459,9 @@ function nodePools(reg, bank, notes) {
     for (const n of s.doc.nodes) {
       const ids = new Set();
       for (const l of n.lessons || []) {
-        for (const q of notesSubj?.lessons.get(l)?.lesson?.pyqs || []) ids.add(q);
+        const [sub, lid] = l.includes("/") ? l.split("/") : [null, l];
+        const book = sub ? notes?.subjects?.get(sub) : notesSubj;
+        for (const q of book?.lessons.get(lid)?.lesson?.pyqs || []) ids.add(q);
       }
       for (const q of n.pyqs || []) ids.add(q);
       if (!ids.size) {
@@ -531,9 +533,11 @@ function computeSubjects(reg, dsaNodes, state, bank, notes) {
       // Lessons count only where the reader can open them (a notes subject
       // still in staff preview is hidden from members).
       const notesOk = s.meta.notesSubject && (!state.notesVisible || state.notesVisible.has(s.meta.notesSubject));
+      // "sql/having" is a lesson of another subject that this course shows as its own.
+      const keyOf = (l) => (l.includes("/") ? l : `${s.meta.notesSubject}/${l}`);
       const lessons = notesOk ? n.lessons || [] : [];
-      const lessonsDone = lessons.filter((l) => state.lessons.has(`${s.meta.notesSubject}/${l}`)).length;
-      for (const l of lessons) touched = Math.max(touched, state.lessonsAt?.get(`${s.meta.notesSubject}/${l}`) || 0);
+      const lessonsDone = lessons.filter((l) => state.lessons.has(keyOf(l))).length;
+      for (const l of lessons) touched = Math.max(touched, state.lessonsAt?.get(keyOf(l)) || 0);
       const parts = [];
       if (target) parts.push(Math.min(1, correct / target));
       if (lessons.length) parts.push(lessonsDone / lessons.length);

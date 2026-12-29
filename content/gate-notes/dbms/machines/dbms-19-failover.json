@@ -1,0 +1,21 @@
+{
+  "kind": "database",
+  "view": "beyond/failover",
+  "title": "The leader dies",
+  "hint": "Which bookings survive?",
+  "wide": true,
+  "data": {
+    "first": 4114,
+    "commits": [
+      0,
+      40,
+      80,
+      120
+    ],
+    "away": [
+      10,
+      45
+    ],
+    "crash": 125
+  }
+}

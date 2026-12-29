@@ -1,0 +1,160 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "Where does dept_id point?",
+  "hint": "Follow one line. It starts at a value and ends at the row that has this value as its key.",
+  "wide": true,
+  "data": {
+    "db": "college",
+    "asks": {
+      "student": "SELECT roll, name, dept_id FROM student ORDER BY roll",
+      "department": "SELECT dept_id, name FROM department ORDER BY dept_id"
+    },
+    "steps": [
+      {
+        "title": "Two tables, and one name in both",
+        "text": "dept_id is the key of department. In student it stands beside a name. What does it do there?",
+        "show": [
+          {
+            "of": "student",
+            "lit": {
+              "dept_id": "now"
+            }
+          },
+          {
+            "of": "department",
+            "lit": {
+              "dept_id": "seen"
+            }
+          }
+        ]
+      },
+      {
+        "title": "A value that points",
+        "text": "In Asha’s row stands CS. It means: the department whose key is CS. Nothing else about the department is copied.",
+        "show": [
+          {
+            "of": "student",
+            "lit": {
+              "1.dept_id": "now"
+            }
+          },
+          {
+            "of": "department",
+            "lit": {
+              "CS": "now"
+            }
+          }
+        ],
+        "links": [
+          [
+            "student:1",
+            "department:CS"
+          ]
+        ]
+      },
+      {
+        "title": "Many may point at one",
+        "text": "Asha, Ravi and Divya all lead to the row CS. The key stands once, the pointing value as often as needed.",
+        "show": [
+          {
+            "of": "student",
+            "lit": {
+              "1.dept_id": "now",
+              "2.dept_id": "now",
+              "5.dept_id": "now"
+            }
+          },
+          {
+            "of": "department",
+            "lit": {
+              "CS": "now"
+            }
+          }
+        ],
+        "links": [
+          [
+            "student:1",
+            "department:CS"
+          ],
+          [
+            "student:2",
+            "department:CS"
+          ],
+          [
+            "student:5",
+            "department:CS"
+          ]
+        ]
+      },
+      {
+        "title": "Every student at once",
+        "text": "Each line ends at exactly one department. Nobody points at Chemistry, and that is allowed.",
+        "show": [
+          {
+            "of": "student"
+          },
+          {
+            "of": "department",
+            "lit": {
+              "CH": "gone"
+            }
+          }
+        ],
+        "links": [
+          [
+            "student:1",
+            "department:CS",
+            "seen"
+          ],
+          [
+            "student:2",
+            "department:CS",
+            "seen"
+          ],
+          [
+            "student:3",
+            "department:EE",
+            "seen"
+          ],
+          [
+            "student:4",
+            "department:ME",
+            "seen"
+          ],
+          [
+            "student:5",
+            "department:CS",
+            "seen"
+          ],
+          [
+            "student:6",
+            "department:EE",
+            "seen"
+          ],
+          [
+            "student:7",
+            "department:ME",
+            "seen"
+          ]
+        ]
+      },
+      {
+        "title": "A row that points nowhere",
+        "text": "Zoya has no department yet: NULL. No line starts here. This is allowed as well.",
+        "show": [
+          {
+            "of": "student",
+            "lit": {
+              "8": "now"
+            }
+          },
+          {
+            "of": "department"
+          }
+        ],
+        "result": "7 lines from 8 students"
+      }
+    ]
+  }
+}

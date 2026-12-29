@@ -1,0 +1,24 @@
+{
+  "kind": "sql",
+  "view": "nested/sets",
+  "title": "The same lists, with the train number beside it",
+  "hint": "Is any row on both sides now?",
+  "data": {
+    "db": "railway",
+    "asks": {
+      "a": "SELECT pid, train_no FROM booking WHERE train_no = 29101 ORDER BY 1, 2",
+      "b": "SELECT pid, train_no FROM booking WHERE train_no = 29205 ORDER BY 1, 2",
+      "UNION": "(SELECT pid, train_no FROM booking WHERE train_no = 29101) UNION (SELECT pid, train_no FROM booking WHERE train_no = 29205) ORDER BY 1, 2",
+      "INTERSECT": "(SELECT pid, train_no FROM booking WHERE train_no = 29101) INTERSECT (SELECT pid, train_no FROM booking WHERE train_no = 29205) ORDER BY 1, 2",
+      "EXCEPT": "(SELECT pid, train_no FROM booking WHERE train_no = 29101) EXCEPT (SELECT pid, train_no FROM booking WHERE train_no = 29205) ORDER BY 1, 2"
+    },
+    "names": [
+      "train_29101",
+      "train_29205"
+    ],
+    "op": "UNION",
+    "end": {
+      "UNION": "(1, 29101) and (1, 29205) are two different rows. Nothing falls together: 4 + 3 = 7."
+    }
+  }
+}

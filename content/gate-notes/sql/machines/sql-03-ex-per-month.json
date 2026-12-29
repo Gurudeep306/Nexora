@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Orders in each month",
+  "hint": "The cut date is the value to group by.",
+  "data": {
+    "db": "shop",
+    "sql": "SELECT date_trunc('month', ordered)::date AS m,\n  count(*) AS n\nFROM orders\nGROUP BY date_trunc('month', ordered)::date\nORDER BY m"
+  }
+}

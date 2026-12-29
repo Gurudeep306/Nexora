@@ -1,0 +1,117 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "One table, read twice",
+  "hint": "The number at the end of a line is looked up in the same list again.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "asks": {
+      "go": "SELECT train_no, return_no FROM train ORDER BY train_no",
+      "back": "SELECT train_no, departs::text AS departs FROM train ORDER BY train_no",
+      "out": "SELECT t.train_no, t.departs::text AS leaves, b.train_no AS back, b.departs::text AS back_at FROM train t JOIN train b ON b.train_no = t.return_no ORDER BY t.train_no"
+    },
+    "steps": [
+      {
+        "title": "The question stands in one table",
+        "text": "Each train names its return train in return_no. When does that one leave? The time is in the same table, in another row.",
+        "show": [
+          {
+            "of": "go",
+            "name": "train",
+            "lit": {
+              "return_no": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Print the list a second time",
+        "text": "Put a second copy beside the first. The left one asks, the right one answers. Nothing is stored twice, the table is only read twice.",
+        "show": [
+          {
+            "of": "go",
+            "name": "train t"
+          },
+          {
+            "of": "back",
+            "name": "train b"
+          }
+        ]
+      },
+      {
+        "title": "29101 comes back as 29102",
+        "text": "Take the number from the left, and find it in the first column on the right. That row holds the time: 17:45.",
+        "show": [
+          {
+            "of": "go",
+            "name": "train t",
+            "lit": {
+              "29101": "now"
+            }
+          },
+          {
+            "of": "back",
+            "name": "train b",
+            "lit": {
+              "29102": "now"
+            }
+          }
+        ],
+        "links": [
+          [
+            "go:29101",
+            "back:29102"
+          ]
+        ]
+      },
+      {
+        "title": "The same for every train",
+        "text": "29311 and 29417 have no return train. NULL finds nobody, so these two get no line.",
+        "show": [
+          {
+            "of": "go",
+            "name": "train t",
+            "lit": {
+              "29311": "gone",
+              "29417": "gone"
+            }
+          },
+          {
+            "of": "back",
+            "name": "train b"
+          }
+        ],
+        "links": [
+          [
+            "go:29101",
+            "back:29102"
+          ],
+          [
+            "go:29102",
+            "back:29101"
+          ],
+          [
+            "go:29205",
+            "back:29206"
+          ],
+          [
+            "go:29206",
+            "back:29205"
+          ]
+        ]
+      },
+      {
+        "title": "Two rows of one table in one line",
+        "text": "The left half is about the train, the right half about its return train.",
+        "show": [
+          {
+            "of": "out",
+            "name": "answer"
+          }
+        ],
+        "result": "4 rows"
+      }
+    ]
+  }
+}

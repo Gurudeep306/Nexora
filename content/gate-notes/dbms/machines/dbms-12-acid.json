@@ -1,0 +1,9 @@
+{
+  "kind": "database",
+  "view": "schedules/letters",
+  "title": "Take one letter away",
+  "hint": "Choose the letter that is missing. Which part of the system brings it back?",
+  "data": {
+    "first": "A"
+  }
+}

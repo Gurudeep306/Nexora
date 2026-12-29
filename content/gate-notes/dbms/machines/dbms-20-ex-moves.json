@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "beyond/embed",
+  "title": "A day with many changes",
+  "data": {
+    "reads": 40,
+    "changes": 30,
+    "way": "inside",
+    "fixed": true
+  }
+}

@@ -924,7 +924,8 @@
           "reason": "Correct: projection with bag (duplicate-retaining) semantics."
         }
       ],
-      "verification": "`SELECT DISTINCT` is the exact equivalent of $\\pi$, confirming plain SELECT keeps duplicates."
+      "verification": "`SELECT DISTINCT` is the exact equivalent of $\\pi$, confirming plain SELECT keeps duplicates.",
+      "shortcut": "Two questions settle it. Does `SELECT a` choose columns or rows? Columns: projection, so (C) or (D). Are equal rows kept? Yes: (D).\n\n- **Works when:** the plain `SELECT` list is meant.\n- **Fails when:** `SELECT DISTINCT` is asked. That is exactly the projection of algebra, and the answer would be (C)."
     },
     "cse-2015-1-cs-8": {
       "approach": "An address field exists to **name** an operand. So ask which of S1, S2, S3 is something that has to be named; an *implied* operand, by definition, is not.",
@@ -1828,7 +1829,8 @@
           "reason": "Unclustered is the opposite: the record order is unrelated to the index order."
         }
       ],
-      "verification": "This is the wording of Ramakrishnan and Gehrke’s definition of a clustered index."
+      "verification": "This is the wording of Ramakrishnan and Gehrke’s definition of a clustered index.",
+      "shortcut": "Read only one phrase: the **file** has the same order as the index. That is the meaning of clustered: C. Dense and sparse speak about the number of entries, not about the order.\n\n- **Works when:** the question compares the order of the records with the order of the entries.\n- **Fails when:** it speaks of “an entry for every value”. Then it is about dense and sparse."
     },
     "cse-2015-1-cs-25": {
       "approach": "Height $h$ is counted in edges. The maximum is a complete binary tree with $2^{h+1}-1$ nodes, and the minimum is a single path with $h+1$ nodes.",
@@ -1948,7 +1950,8 @@
       "pitfalls": [
         "Answering 3 by grouping on students (roll numbers) instead of on names."
       ],
-      "verification": "Distinct Student_Name values in Student = {Raj, Rohit}, and each has at least one Performance row, so there are 2 groups."
+      "verification": "Distinct Student_Name values in Student = {Raj, Rohit}, and each has at least one Performance row, so there are 2 groups.",
+      "shortcut": "Do not add any marks. Underline the column after GROUP BY and count its different values in the joined rows: Raj, Rohit. That is 2.\n\n- **Works when:** only the number of rows is asked and there is no HAVING.\n- **Fails when:** two different people share a name and you count people. The group looks at the name only."
     },
     "cse-2015-1-cs-28": {
       "approach": "Concept tested: **identifying an operator from its table** and testing its properties. The table 0, 1, 1, 0 is XOR.",
@@ -3120,7 +3123,8 @@
         "Creating a separate table for the 1:n relationship (gives 5).",
         "Trying to merge the m:n relationship into an entity — it would repeat entity data and break 3NF."
       ],
-      "verification": "The minimum is forced: three entities need three relations, and an m:n relationship always needs its own."
+      "verification": "The minimum is forced: three entities need three relations, and an m:n relationship always needs its own.",
+      "shortcut": "Add the stiff pieces: 3 entity sets and one m:n relationship. The 1:n folds into $E_3$. No attribute is multivalued. $3 + 1 = 4$.\n\n- **Works when:** all attributes depend only on the keys, so 3NF asks for nothing more.\n- **Fails when:** a 1:1 relationship with two total sides is there. Then two boxes melt into one."
     },
     "cse-2015-1-cs-42": {
       "approach": "For a single-entry single-exit program, cyclomatic complexity = number of binary decision points + 1.",

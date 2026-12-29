@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "recovery/run",
+  "title": "A stolen page",
+  "data": {
+    "start": {
+      "X": 5,
+      "Y": 6
+    },
+    "do": "start T1; start T2; T1 X 5 8; T2 Y 6 9; page Y; page X; commit T1",
+    "crash": 7
+  }
+}

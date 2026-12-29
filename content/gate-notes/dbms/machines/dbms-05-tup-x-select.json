@@ -1,0 +1,34 @@
+{
+  "kind": "database",
+  "view": "calculus/mirror",
+  "title": "σ and π together",
+  "data": {
+    "tables": {
+      "r": {
+        "cols": "A B",
+        "rows": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            5
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "σ and π",
+        "algebra": "π[A](σ[B = 5](r))",
+        "calculus": "{ t.A | t ∈ r ∧ t.B = 5 }",
+        "why": "σ stands behind the bar, π in front of it."
+      }
+    ]
+  }
+}

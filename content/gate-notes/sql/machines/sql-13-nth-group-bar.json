@@ -1,0 +1,9 @@
+{
+ "kind": "sql",
+ "view": "lens/steps",
+ "title": "The top of the department beside each row",
+ "data": {
+  "db": "company",
+  "sql": "SELECT name, salary, top\nFROM (\n  SELECT name, salary,\n    max(salary) OVER (PARTITION BY dept_id) AS top\n  FROM emp\n  WHERE dept_id IN (10, 20)\n) t\nWHERE 2 * salary < top"
+ }
+}

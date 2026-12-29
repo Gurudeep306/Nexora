@@ -1,0 +1,37 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "A new column that disappears again",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer); INSERT INTO account VALUES (1, 'Asha', 500), (2, 'Ravi', 300);",
+  "script": [
+   "BEGIN",
+   "ALTER TABLE account ADD COLUMN city text",
+   "UPDATE account SET city = 'Pune'",
+   "ROLLBACK"
+  ],
+  "watch": {
+   "account": "SELECT * FROM account ORDER BY id"
+  },
+  "start": "Not only rows can be taken back. Here the shape of the table changes too.",
+  "say": [
+   [
+    "Open the transaction",
+    "A change of the tables is planned as one step."
+   ],
+   [
+    "The column is there",
+    "Inside the transaction the table has a new column."
+   ],
+   [
+    "It is filled",
+    "So far everything works."
+   ],
+   [
+    "All of it goes back",
+    "The values and the column itself are gone. PostgreSQL undoes CREATE, ALTER and DROP like any other change."
+   ]
+  ]
+ }
+}

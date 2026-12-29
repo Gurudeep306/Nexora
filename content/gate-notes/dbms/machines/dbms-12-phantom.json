@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "view": "schedules/phantom",
+  "title": "The fourth trouble: a phantom",
+  "hint": "All rows that were counted stay as they are. Still the count changes.",
+  "data": {
+    "train": 29205,
+    "day": "16 Jan",
+    "pnr": 4114,
+    "pid": 8
+  }
+}

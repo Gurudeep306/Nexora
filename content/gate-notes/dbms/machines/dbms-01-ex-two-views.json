@@ -1,0 +1,188 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "Two views of one table",
+  "data": {
+    "steps": [
+      {
+        "title": "One table is stored",
+        "why": "To keep the picture small, it has the name and the money in it.",
+        "tables": [
+          {
+            "name": "sold",
+            "cols": [
+              "pnr",
+              "train_no",
+              "name",
+              "paid"
+            ],
+            "rows": [
+              [
+                4101,
+                29101,
+                "Asha",
+                540
+              ],
+              [
+                4102,
+                29205,
+                "Asha",
+                1180
+              ],
+              [
+                4104,
+                29101,
+                "Ravi",
+                540
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The conductor’s view",
+        "why": "Only train 29101, and no money. The rows are taken from the table when somebody asks.",
+        "tables": [
+          {
+            "name": "sold",
+            "cols": [
+              "pnr",
+              "train_no",
+              "name",
+              "paid"
+            ],
+            "rows": [
+              [
+                4101,
+                29101,
+                "Asha",
+                540
+              ],
+              [
+                4102,
+                29205,
+                "Asha",
+                1180
+              ],
+              [
+                4104,
+                29101,
+                "Ravi",
+                540
+              ]
+            ],
+            "seen": [
+              "4101",
+              "4104"
+            ]
+          },
+          {
+            "name": "conductor",
+            "cols": [
+              "pnr",
+              "name"
+            ],
+            "rows": [
+              [
+                4101,
+                "Asha"
+              ],
+              [
+                4104,
+                "Ravi"
+              ]
+            ],
+            "now": [
+              "4101",
+              "4104"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "The cashier’s view",
+        "why": "Another window on the same table: all trains, but no names.",
+        "result": "2 external schemas, 1 conceptual",
+        "tables": [
+          {
+            "name": "sold",
+            "cols": [
+              "pnr",
+              "train_no",
+              "name",
+              "paid"
+            ],
+            "rows": [
+              [
+                4101,
+                29101,
+                "Asha",
+                540
+              ],
+              [
+                4102,
+                29205,
+                "Asha",
+                1180
+              ],
+              [
+                4104,
+                29101,
+                "Ravi",
+                540
+              ]
+            ],
+            "seen": [
+              "4101",
+              "4102",
+              "4104"
+            ]
+          },
+          {
+            "name": "conductor",
+            "cols": [
+              "pnr",
+              "name"
+            ],
+            "rows": [
+              [
+                4101,
+                "Asha"
+              ],
+              [
+                4104,
+                "Ravi"
+              ]
+            ]
+          },
+          {
+            "name": "cashier",
+            "cols": [
+              "pnr",
+              "paid"
+            ],
+            "rows": [
+              [
+                4101,
+                540
+              ],
+              [
+                4102,
+                1180
+              ],
+              [
+                4104,
+                540
+              ]
+            ],
+            "now": [
+              "4101",
+              "4102",
+              "4104"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

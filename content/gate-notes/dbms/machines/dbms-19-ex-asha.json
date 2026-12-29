@@ -1,0 +1,16 @@
+{
+  "kind": "database",
+  "view": "beyond/ask",
+  "title": "Asha looks at her bookings",
+  "data": {
+    "key": "train_no",
+    "only": 0,
+    "fixed": true,
+    "machines": 3,
+    "keys": [
+      "pid",
+      "train_no",
+      "day"
+    ]
+  }
+}

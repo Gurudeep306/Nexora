@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Two ways to forget about capitals",
+  "hint": "Look for names that begin with r, in any size.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "ILIKE",
+      "lower( )"
+    ],
+    "asks": {
+      "a": "SELECT pid, name\nFROM passenger\nWHERE name ILIKE 'r%'\nORDER BY pid",
+      "b": "SELECT pid, name\nFROM passenger\nWHERE lower(name) LIKE 'r%'\nORDER BY pid"
+    },
+    "lit": [
+      [
+        "ILIKE 'r%'"
+      ],
+      [
+        "lower(name) LIKE 'r%'"
+      ]
+    ],
+    "say": [
+      "ILIKE belongs to PostgreSQL. It treats r and R as equal.",
+      "lower() makes the name small first. This works in every database.",
+      "The pattern beside lower() must be small as well, or nothing is found."
+    ]
+  }
+}

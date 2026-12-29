@@ -1,0 +1,43 @@
+{
+  "kind": "database",
+  "view": "processing/tree",
+  "title": "The same join, before or after the filter",
+  "hint": "The optimiser must know these numbers before anything has run.",
+  "wide": true,
+  "data": {
+    "steps": [
+      {
+        "title": "Filter on the city",
+        "why": "Before the join, {rows} passengers are left. But the optimiser may not run the filter to find that out.",
+        "plan": [
+          "join",
+          "pid",
+          [
+            "select",
+            "city = Delhi",
+            "passenger"
+          ],
+          "booking"
+        ],
+        "now": "σ city = Delhi",
+        "result": "kept: {rows} of 8"
+      },
+      {
+        "title": "Filter on the status",
+        "why": "Another first step leaves {rows} rows. Which one is better can only be said with numbers for both.",
+        "plan": [
+          "join",
+          "pid",
+          [
+            "select",
+            "status = WL",
+            "booking"
+          ],
+          "passenger"
+        ],
+        "now": "σ status = WL",
+        "result": "kept: {rows} of 13"
+      }
+    ]
+  }
+}

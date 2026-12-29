@@ -1,0 +1,34 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "The forgotten condition",
+  "data": {
+    "tables": {
+      "train": {
+        "of": "train",
+        "cols": "train_no from_code",
+        "keep": [
+          "29101",
+          "29205",
+          "29311"
+        ]
+      },
+      "station": {
+        "of": "station",
+        "cols": "code city",
+        "keep": [
+          "NDLS",
+          "MMCT"
+        ]
+      }
+    },
+    "tree": false,
+    "ask": [
+      {
+        "name": "no join condition",
+        "expr": "π[train_no](σ[city = 'Delhi'](train × station))",
+        "end": "29311 is here, although it leaves from Mumbai."
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "view": "schedules/mixes",
+  "title": "One step, three places",
+  "hint": "T2 has one step. Where can it go?",
+  "data": {
+    "programs": [
+      "r1(X) w1(X)",
+      "w2(X)"
+    ]
+  }
+}

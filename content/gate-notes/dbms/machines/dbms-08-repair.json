@@ -1,0 +1,85 @@
+{
+  "kind": "database",
+  "view": "dependencies/split",
+  "title": "The half gets its own table",
+  "hint": "The column that both tables share joins them again.",
+  "wide": true,
+  "data": {
+    "table": {
+      "name": "seat",
+      "cols": [
+        "train_no",
+        "seat_no",
+        "tname",
+        "class"
+      ],
+      "key": [
+        "train_no",
+        "seat_no"
+      ],
+      "rows": [
+        [
+          29101,
+          "C1-12",
+          "Aravalli Express",
+          "CC"
+        ],
+        [
+          29205,
+          "B2-17",
+          "Sabarmati Mail",
+          "3A"
+        ],
+        [
+          29417,
+          "A1-5",
+          "Western Night",
+          "2A"
+        ],
+        [
+          29101,
+          "C1-13",
+          "Aravalli Express",
+          "CC"
+        ],
+        [
+          29205,
+          "B2-18",
+          "Sabarmati Mail",
+          "3A"
+        ],
+        [
+          29206,
+          "B2-17",
+          "Sabarmati Mail",
+          "3A"
+        ]
+      ]
+    },
+    "parts": [
+      {
+        "name": "seat",
+        "cols": [
+          "train_no",
+          "seat_no",
+          "class"
+        ],
+        "key": [
+          "train_no",
+          "seat_no"
+        ]
+      },
+      {
+        "name": "train",
+        "cols": [
+          "train_no",
+          "tname"
+        ],
+        "key": [
+          "train_no"
+        ]
+      }
+    ],
+    "end": "The name hangs on the whole key of its own table. Both tables are in 2NF."
+  }
+}

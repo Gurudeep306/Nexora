@@ -1,0 +1,17 @@
+{
+  "kind": "database",
+  "view": "beyond/lag",
+  "title": "Who knows of the booking?",
+  "hint": "Change the machine and the moment of your read.",
+  "wide": true,
+  "data": {
+    "at": 60,
+    "on": 2,
+    "delays": [
+      20,
+      120
+    ],
+    "from": "2 seats",
+    "to": "1 seat"
+  }
+}

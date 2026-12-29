@@ -1,0 +1,27 @@
+{
+  "kind": "database",
+  "view": "locking/phases",
+  "title": "The locks of one transaction",
+  "hint": "Compare the four transactions. Which hill has two tops?",
+  "wide": true,
+  "data": {
+    "runs": [
+      {
+        "name": "Two phases",
+        "run": "x1(A) w1(A) x1(B) u1(A) w1(B) u1(B) c1"
+      },
+      {
+        "name": "A lock too late",
+        "run": "x1(A) w1(A) u1(A) x1(B) w1(B) u1(B) c1"
+      },
+      {
+        "name": "Strict",
+        "run": "s1(A) r1(A) x1(B) u1(A) w1(B) c1 u1(B)"
+      },
+      {
+        "name": "Rigorous",
+        "run": "s1(A) r1(A) x1(B) w1(B) c1 u1(A) u1(B)"
+      }
+    ]
+  }
+}

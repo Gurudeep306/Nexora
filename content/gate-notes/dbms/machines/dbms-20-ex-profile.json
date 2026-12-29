@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "beyond/embed",
+  "title": "A quiet day",
+  "data": {
+    "reads": 40,
+    "changes": 2,
+    "way": "apart",
+    "fixed": true
+  }
+}

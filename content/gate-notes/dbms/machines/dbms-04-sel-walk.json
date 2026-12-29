@@ -1,0 +1,30 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "Who lives in Delhi?",
+  "hint": "Then ask the second question, about two columns at once.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name city"
+      }
+    },
+    "label": "σ asks",
+    "ask": [
+      {
+        "name": "city = 'Delhi'",
+        "expr": "σ[city = 'Delhi'](passenger)"
+      },
+      {
+        "name": "city = 'Delhi' ∧ pid > 4",
+        "expr": "σ[city = 'Delhi' ∧ pid > 4](passenger)"
+      },
+      {
+        "name": "city = 'Jaipur' ∨ pid = 8",
+        "expr": "σ[city = 'Jaipur' ∨ pid = 8](passenger)"
+      }
+    ]
+  }
+}

@@ -60,6 +60,11 @@ Now the same on a real disk. Make it turn faster, and see which of the three pie
 
 A faster motor helps the waiting and the reading. It does not help the arm.
 
+What helps the arm is to leave it where it is. Read six sectors in a row, then six scattered ones, and compare the strip of time.
+
+:::lab{lab="hard-disk"}
+:::
+
 :::world{#world}
 - **Opening a program:** It reads hundreds of small files. On a hard disk you can hear the arm.
 - **Copying a film:** One file in a row runs at full speed. A folder with a thousand small photos crawls.

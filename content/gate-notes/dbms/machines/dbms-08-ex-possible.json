@@ -1,0 +1,27 @@
+{
+  "kind": "database",
+  "view": "forms/tried",
+  "title": "Here all three are possible",
+  "wide": true,
+  "data": {
+    "schema": "ABC",
+    "fds": "A -> B; B -> C",
+    "splits": [
+      [
+        "ABC"
+      ],
+      [
+        "AB",
+        "AC"
+      ],
+      [
+        "AB",
+        "BC"
+      ],
+      [
+        "AC",
+        "BC"
+      ]
+    ]
+  }
+}

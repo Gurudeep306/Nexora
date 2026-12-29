@@ -1,0 +1,33 @@
+{
+  "kind": "sql",
+  "view": "change/script",
+  "title": "A view on a view",
+  "hint": "small stands on cheap. Whose condition counts?",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE fare (train_no integer, amount integer); INSERT INTO fare VALUES (29101, 540), (29311, 310);\nCREATE VIEW cheap AS SELECT * FROM fare WHERE amount < 600;\nCREATE VIEW small AS SELECT * FROM cheap WHERE amount > 200 WITH CHECK OPTION;",
+    "script": [
+      "UPDATE small SET amount = 590 WHERE train_no = 29101",
+      "UPDATE small SET amount = 100 WHERE train_no = 29101",
+      "UPDATE small SET amount = 900 WHERE train_no = 29101"
+    ],
+    "watch": {
+      "small": "SELECT * FROM small ORDER BY train_no"
+    },
+    "start": "cheap: below 600. small: from those, above 200, with a check option.",
+    "say": [
+      [
+        "Both conditions hold",
+        "590 is below 600 and above 200."
+      ],
+      [
+        "Its own condition",
+        "100 is not above 200."
+      ],
+      [
+        "And the one below it",
+        "900 breaks the condition of cheap. The check looks through all views below."
+      ]
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "kind": "database",
+  "view": "er/tables",
+  "title": "Two diamonds between two boxes",
+  "data": {
+    "model": {
+      "entities": [
+        {
+          "name": "Teacher",
+          "key": [
+            "tid"
+          ],
+          "attrs": [
+            "tname"
+          ]
+        },
+        {
+          "name": "Course",
+          "key": [
+            "cid"
+          ],
+          "attrs": [
+            "title"
+          ]
+        }
+      ],
+      "rels": [
+        {
+          "name": "teaches",
+          "ends": [
+            {
+              "e": "Teacher",
+              "max": "1"
+            },
+            {
+              "e": "Course",
+              "max": "N"
+            }
+          ]
+        },
+        {
+          "name": "likes",
+          "ends": [
+            {
+              "e": "Teacher",
+              "max": "N"
+            },
+            {
+              "e": "Course",
+              "max": "N"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

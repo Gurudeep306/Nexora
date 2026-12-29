@@ -1,0 +1,62 @@
+{
+ "kind": "sql",
+ "view": "sessions/run",
+ "title": "Does a new row appear?",
+ "data": {
+  "setup": "CREATE TABLE seat (id integer PRIMARY KEY, taken_by text); INSERT INTO seat VALUES (1, 'Meera'), (2, 'Omar');",
+  "who": [
+   "Report",
+   "Clerk"
+  ],
+  "watch": "SELECT * FROM seat ORDER BY id",
+  "start": "The report counts the taken seats twice. In between, the clerk adds a row that did not exist before.",
+  "levels": [
+   "read committed",
+   "repeatable read"
+  ],
+  "steps": [
+   {
+    "by": 0,
+    "sql": "BEGIN",
+    "title": "The report begins",
+    "why": "Choose the level above the picture."
+   },
+   {
+    "by": 0,
+    "sql": "SELECT count(*) FROM seat",
+    "title": "The first count",
+    "why": "2."
+   },
+   {
+    "by": 1,
+    "sql": "INSERT INTO seat VALUES (3, 'Zoya')",
+    "title": "The clerk adds a seat",
+    "why": "Committed at once."
+   },
+   {
+    "by": 0,
+    "sql": "SELECT count(*) FROM seat",
+    "title": "The second count",
+    "why": "3: a row has appeared that was not there before, a phantom.",
+    "at": {
+     "repeatable read": {
+      "title": "The second count",
+      "why": "Still 2. In PostgreSQL the picture leaves out new rows too."
+     }
+    }
+   },
+   {
+    "by": 0,
+    "sql": "COMMIT",
+    "title": "The report ends",
+    "why": "At Read Committed phantoms are normal.",
+    "at": {
+     "repeatable read": {
+      "title": "The report ends",
+      "why": "The SQL standard would allow a phantom at this level. PostgreSQL is stricter."
+     }
+    }
+   }
+  ]
+ }
+}

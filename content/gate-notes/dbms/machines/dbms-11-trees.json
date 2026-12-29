@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "processing/trees",
+  "title": "How many trees are there?",
+  "hint": "Raise the number of tables one by one.",
+  "wide": true,
+  "data": {
+    "max": 7
+  }
+}

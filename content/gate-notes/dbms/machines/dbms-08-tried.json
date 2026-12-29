@@ -1,0 +1,28 @@
+{
+  "kind": "database",
+  "view": "forms/tried",
+  "title": "All ways to cut one table",
+  "hint": "No row will have three times yes.",
+  "wide": true,
+  "data": {
+    "schema": "ABC",
+    "fds": "AB -> C; C -> B",
+    "splits": [
+      [
+        "ABC"
+      ],
+      [
+        "AB",
+        "AC"
+      ],
+      [
+        "AB",
+        "BC"
+      ],
+      [
+        "AC",
+        "BC"
+      ]
+    ]
+  }
+}

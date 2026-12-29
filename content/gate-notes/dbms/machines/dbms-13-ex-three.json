@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "locking/manager",
+  "title": "A circle of three",
+  "wide": true,
+  "data": {
+    "run": "w1(A) w2(B) w3(C) w1(B) w2(C) w3(A) c1 c2 c3",
+    "protocol": "rigorous",
+    "show": [
+      "waits"
+    ]
+  }
+}

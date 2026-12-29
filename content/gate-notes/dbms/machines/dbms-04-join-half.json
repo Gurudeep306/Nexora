@@ -1,0 +1,82 @@
+{
+  "kind": "database",
+  "view": "algebra/same",
+  "title": "Close Q, then join?",
+  "hint": "Look at the second case.",
+  "wide": true,
+  "data": {
+    "a": "π[P](R ⋈ S)",
+    "b": "π[P](R) ⋈ π[P](S)",
+    "names": [
+      "join first",
+      "π first"
+    ],
+    "cases": [
+      {
+        "name": "same P and Q",
+        "tables": {
+          "R": {
+            "cols": "P* Q* X",
+            "rows": [
+              [
+                1,
+                "a",
+                5
+              ],
+              [
+                2,
+                "b",
+                6
+              ]
+            ]
+          },
+          "S": {
+            "cols": "P* Q* Y",
+            "rows": [
+              [
+                1,
+                "a",
+                7
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "name": "same P, other Q",
+        "tables": {
+          "R": {
+            "cols": "P* Q* X",
+            "rows": [
+              [
+                1,
+                "a",
+                5
+              ],
+              [
+                2,
+                "b",
+                6
+              ]
+            ]
+          },
+          "S": {
+            "cols": "P* Q* Y",
+            "rows": [
+              [
+                1,
+                "a",
+                7
+              ],
+              [
+                2,
+                "c",
+                8
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

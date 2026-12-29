@@ -97,18 +97,6 @@ export const cells: Views = {
       return c.done()
     },
   }),
-  /** DRAM cut open, a photograph. */
-  inside: view({
-    make: () => {
-      const c = computer('A piece of a DRAM chip')
-      const p = (marks: PhotoMark[]): Panel[] => [{ id: 'x', kind: 'photo', src: 'memory/cells', size: [1300, 880], marks, max: 400 }]
-      c.step('28 bits', 'Each tall column keeps one bit. In a real chip they are some hundred times thinner than a hair, and billions of them stand side by side.', p([{ id: 'one', shape: 'box', at: [372, 235, 104, 400], tone: 'now', label: 'one bit', labelAt: [424, 200] }]))
-      c.step('The column is a capacitor', 'It holds electric charge as a glass holds water. It is built high because there is no room to make it wide.', p([{ id: 'one', shape: 'box', at: [372, 235, 104, 400], tone: 'now', label: 'capacitor', labelAt: [424, 200] }]))
-      c.step('Under it: one transistor, on a word line', 'The golden bar is the word line. When it is switched on, it opens all the cells above it at the same time: a whole row.', p([{ id: 'word', shape: 'line', pts: [[205, 548], [460, 760]], tone: 'now', label: 'word line', labelAt: [250, 700] }]))
-      c.step('The copper wire is the bit line', 'It leads the charge out of the cell, or into it. Each bit line serves many rows, but only one row may be open at a time.', p([{ id: 'word', shape: 'line', pts: [[205, 548], [460, 760]], label: 'word line', labelAt: [250, 700] }, { id: 'bit', shape: 'line', pts: [[376, 694], [1086, 474]], tone: 'now', label: 'bit line', labelAt: [1010, 560] }]), { result: 'A row is opened, its bits leave on the bit lines' })
-      return c.done()
-    },
-  }),
   /** Write, wait, read: once with a loop of two gates, once with a capacitor. */
   cell: view<{ kind?: 'dram' | 'sram' }>({
     controls: (d) => [

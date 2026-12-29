@@ -1,0 +1,20 @@
+{
+  "kind": "database",
+  "view": "beyond/failover",
+  "title": "Waiting for both",
+  "data": {
+    "first": 4114,
+    "commits": [
+      0,
+      40,
+      80
+    ],
+    "away": [
+      10,
+      45
+    ],
+    "crash": 100,
+    "waits": "all",
+    "fixed": true
+  }
+}

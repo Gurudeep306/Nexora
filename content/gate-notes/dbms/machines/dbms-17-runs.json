@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "view": "slow/explain",
+  "title": "One line, 24,000 runs",
+  "hint": "The nested loop, forced on PostgreSQL.",
+  "wide": true,
+  "data": {
+    "cases": [
+      "nestloop"
+    ]
+  }
+}

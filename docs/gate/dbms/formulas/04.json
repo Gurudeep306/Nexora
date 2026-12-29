@@ -1,0 +1,212 @@
+[
+  {
+    "id": "size-of-projection",
+    "name": "Sizes of a selection and a projection",
+    "tex": "0 \\le |\\sigma_\\theta(r)| \\le |r| \\qquad 1 \\le |\\pi_X(r)| \\le |r|",
+    "when": "r has at least one row; π keeps all |r| rows when X contains a key",
+    "wrong": "taking |π_X(r)| = |r| without a key in X: equal rows become one",
+    "lesson": "select-project",
+    "derive": "fig-sel-close",
+    "example": "ex-chain"
+  },
+  {
+    "id": "select-project-swap",
+    "name": "When σ and π change places",
+    "tex": "\\pi_{X}(\\sigma_{F}(r)) = \\sigma_{F}(\\pi_{X}(r))",
+    "when": "F uses only columns of X",
+    "wrong": "swapping when F reads a column that π closes",
+    "lesson": "select-project",
+    "derive": "fig-sel-swap",
+    "example": "ex-swap"
+  },
+  {
+    "id": "intersection-from-difference",
+    "name": "Intersection with two differences",
+    "tex": "r \\cap s = r - (r - s) = s - (s - r)",
+    "when": "r and s have the same shape",
+    "wrong": "(r ∪ s) − (r − s), which is s",
+    "lesson": "set-operations",
+    "derive": "fig-set-twice",
+    "example": "ex-both-lists"
+  },
+  {
+    "id": "set-sizes",
+    "name": "Sizes of union and difference",
+    "tex": "|r \\cup s| = |r| + |s| - |r \\cap s| \\qquad |r - s| = |r| - |r \\cap s|",
+    "when": "r and s have the same shape",
+    "wrong": "|r − s| = |r| − |s|: rows of s that are not in r take nothing away",
+    "lesson": "set-operations",
+    "derive": "fig-set-walk",
+    "example": "ex-set-bounds"
+  },
+  {
+    "id": "at-least-k",
+    "name": "Products for “at least k”",
+    "tex": "k \\text{ copies of the table} \\;\\Rightarrow\\; k - 1 \\text{ products}",
+    "when": "only σ, π, ρ and × are allowed and all rows stand in one table",
+    "wrong": "giving the number of copies instead of the products between them",
+    "lesson": "set-operations",
+    "derive": "fig-set-fingers",
+    "example": "ex-two-bookings"
+  },
+  {
+    "id": "join-count",
+    "name": "Tuples of a natural join",
+    "tex": "|r \\bowtie s| = \\sum_{v} r_v \\cdot s_v",
+    "when": "r_v and s_v count the rows with the value v in all common columns",
+    "wrong": "adding the matching rows of both sides instead of multiplying them",
+    "lesson": "joins",
+    "derive": "fig-join-groups",
+    "example": "ex-heaps"
+  },
+  {
+    "id": "project-before-join",
+    "name": "Projection before a join",
+    "tex": "\\pi_{X}(r \\bowtie s) \\subseteq \\pi_{X}(r) \\bowtie \\pi_{X}(s)",
+    "when": "X holds common columns; equal for sure when X holds all of them",
+    "wrong": "closing a common column before the join and expecting the same rows",
+    "lesson": "joins",
+    "derive": "fig-join-half",
+    "example": "ex-pairs-or-halves"
+  },
+  {
+    "id": "push-selection",
+    "name": "Selection through a join",
+    "tex": "\\sigma_{F}(r \\bowtie s) = \\sigma_{F}(r) \\bowtie s",
+    "when": "F uses only columns of r",
+    "wrong": "splitting an “or” over two tables",
+    "lesson": "joins",
+    "derive": "fig-join-push",
+    "example": "ex-where-to"
+  },
+  {
+    "id": "join-bounds",
+    "name": "Largest and smallest join",
+    "tex": "0 \\le |R \\bowtie S| \\le m \\cdot n",
+    "when": "there is a common column and no key or foreign key is known; without a common column the size is always m · n",
+    "wrong": "m + n as the maximum: rows are paired, not added",
+    "lesson": "join-sizes",
+    "derive": "fig-size-free",
+    "example": "ex-three-four"
+  },
+  {
+    "id": "join-with-key",
+    "name": "A join with a key on one side",
+    "tex": "|R \\bowtie S| \\le |S|",
+    "when": "the common columns contain a key of R; equal when S refers to it without NULLs",
+    "wrong": "taking the size of the table that has the key",
+    "lesson": "join-sizes",
+    "derive": "fig-size-key",
+    "example": "ex-hidden"
+  },
+  {
+    "id": "outer-join-size",
+    "name": "Sizes of outer joins",
+    "tex": "|r ⟗ s| = |r \\bowtie s| + |r ▷ s| + |s ▷ r|",
+    "when": "the left outer join adds only |r ▷ s|, the right one only |s ▷ r|",
+    "wrong": "padding rows that already have a partner",
+    "lesson": "outer-joins",
+    "derive": "fig-outer-sides",
+    "example": "ex-pad"
+  },
+  {
+    "id": "outer-join-filter",
+    "name": "A test after an outer join",
+    "tex": "\\sigma_{G}(r ⟕ s) = r \\bowtie \\sigma_{G}(s)",
+    "when": "G compares columns of s only; a test on r may move inside: σ_F(r) ⟕ s",
+    "wrong": "writing r ⟕ σ_G(s), which keeps every row of r",
+    "lesson": "outer-joins",
+    "derive": "fig-outer-filter",
+    "example": "ex-three-places"
+  },
+  {
+    "id": "division",
+    "name": "Division",
+    "tex": "x \\in r \\div s \\iff \\{x\\} \\times s \\subseteq r",
+    "when": "the columns of s all stand in r; an empty s gives every candidate",
+    "wrong": "dividing by a list that lacks entries nobody has",
+    "lesson": "division",
+    "derive": "fig-div-list",
+    "example": "ex-by-list"
+  },
+  {
+    "id": "division-basic",
+    "name": "Division with the basic operators",
+    "tex": "r \\div s = \\pi_{X}(r) - \\pi_{X}((\\pi_{X}(r) \\times s) - r)",
+    "when": "X are the columns of r that are not in s",
+    "wrong": "stopping after the first minus, which gives those who miss something",
+    "lesson": "division",
+    "derive": "fig-div-missing",
+    "example": "ex-holes"
+  },
+  {
+    "id": "not-as-minus",
+    "name": "“Not” is a difference",
+    "tex": "\\text{without } P = \\text{everybody} - \\text{with } P",
+    "when": "the left side lists every candidate, also those without a row",
+    "wrong": "a σ with ≠, which finds a row and does not exclude a person",
+    "lesson": "writing-queries",
+    "derive": "fig-write-not",
+    "example": "ex-not-booked"
+  },
+  {
+    "id": "both",
+    "name": "Has a and has b",
+    "tex": "\\pi_{K}(\\sigma_{y = a}(r)) \\cap \\pi_{K}(\\sigma_{y = b}(r))",
+    "when": "K is a key of the person; the two values stand in two rows",
+    "wrong": "one σ with ∧ on one column, or ∩ on names",
+    "lesson": "writing-queries",
+    "derive": "fig-write-both",
+    "example": "ex-namesakes"
+  },
+  {
+    "id": "max-by-minus",
+    "name": "The largest value without MAX",
+    "tex": "\\pi_{a}(r) - \\pi_{r.a}(r \\bowtie_{r.a < b.a} \\rho_{b}(r))",
+    "when": "ties are all kept when a key is projected; turn the sign for the smallest",
+    "wrong": "reading < as “the smallest”: it names those who are thrown out",
+    "lesson": "reading-queries",
+    "derive": "fig-read-none",
+    "example": "ex-not-min"
+  },
+  {
+    "id": "none-is-all-not",
+    "name": "None is: all are not",
+    "tex": "\\pi_{K}(r) - \\pi_{K}(r \\bowtie_{\\theta} s) = \\{k \\mid \\theta \\text{ false with every row of } s\\}",
+    "when": "somebody without partners stays in",
+    "wrong": "leaving the sign as it is, or saying “some”",
+    "lesson": "reading-queries",
+    "derive": "fig-read-own",
+    "example": "ex-boys-girls"
+  },
+  {
+    "id": "path-joins",
+    "name": "Paths and joins",
+    "tex": "\\text{a path of } n \\text{ arrows} \\Rightarrow n - 1 \\text{ joins of } E \\text{ with itself}",
+    "when": "the length n is fixed in advance",
+    "wrong": "taking it for reachability, which has no fixed n",
+    "lesson": "extended-algebra",
+    "derive": "fig-ext-reach",
+    "example": "ex-joins-needed"
+  },
+  {
+    "id": "sql-as-algebra",
+    "name": "A plain query in algebra",
+    "tex": "\\pi_{a}(\\sigma_{P}(r_1 \\times r_2 \\times \\dots \\times r_m))",
+    "when": "SELECT DISTINCT a FROM r₁, …, rₘ WHERE P",
+    "wrong": "a natural join for the comma, which adds conditions",
+    "lesson": "extended-algebra",
+    "derive": "fig-ext-sql",
+    "example": "ex-to-algebra"
+  },
+  {
+    "id": "group-count",
+    "name": "Rows after grouping",
+    "tex": "\\max(V_A, V_B) \\le |\\gamma_{A, B}(r)| \\le \\min(|r|, V_A \\cdot V_B)",
+    "when": "V counts the different values that stand in r",
+    "wrong": "multiplying the numbers of values and forgetting that r has fewer rows",
+    "lesson": "extended-algebra",
+    "derive": "fig-ext-piles",
+    "example": "ex-group-sizes"
+  }
+]

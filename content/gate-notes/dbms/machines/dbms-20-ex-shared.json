@@ -1,0 +1,96 @@
+{
+  "kind": "database",
+  "view": "beyond/hops",
+  "title": "Who was on a train with Asha?",
+  "data": {
+    "start": "Asha",
+    "asks": "From passenger to run and back",
+    "nodes": [
+      {
+        "id": "Asha",
+        "at": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "r1",
+        "name": "29101/15",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "r2",
+        "name": "29205/16",
+        "at": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": "Ravi",
+        "at": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": "Meera",
+        "at": [
+          2,
+          1
+        ]
+      },
+      {
+        "id": "Divya",
+        "at": [
+          2,
+          2
+        ]
+      },
+      {
+        "id": "r3",
+        "name": "29101/16",
+        "at": [
+          1,
+          2.6
+        ]
+      },
+      {
+        "id": "Zoya",
+        "at": [
+          0,
+          2
+        ]
+      }
+    ],
+    "edges": [
+      [
+        "Asha",
+        "r1"
+      ],
+      [
+        "Asha",
+        "r2"
+      ],
+      [
+        "Ravi",
+        "r1"
+      ],
+      [
+        "Meera",
+        "r2"
+      ],
+      [
+        "Divya",
+        "r2"
+      ],
+      [
+        "Divya",
+        "r3"
+      ]
+    ]
+  }
+}

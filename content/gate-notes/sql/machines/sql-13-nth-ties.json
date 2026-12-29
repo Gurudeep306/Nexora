@@ -1,0 +1,77 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "Three numberings of 9, 9, 8, 8, 7",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE g (id integer, v integer); INSERT INTO g VALUES (1, 9), (2, 9), (3, 8), (4, 8), (5, 7);",
+  "asks": {
+   "a": "SELECT id, v, row_number() OVER (ORDER BY v DESC, id) AS row_no, rank() OVER (ORDER BY v DESC) AS rank, dense_rank() OVER (ORDER BY v DESC) AS dense FROM g ORDER BY id"
+  },
+  "steps": [
+   {
+    "title": "ROW_NUMBER: 2 rows",
+    "text": "Every row has its own number. The filter <= 2 stops in the middle of nothing: it takes the two rows with 9.",
+    "show": [
+     {
+      "of": "a",
+      "name": "",
+      "marks": {
+       "1": "yes",
+       "2": "yes",
+       "3": "no",
+       "4": "no",
+       "5": "no"
+      },
+      "lit": {
+       "row_no": "now"
+      }
+     }
+    ],
+    "result": "2 rows"
+   },
+   {
+    "title": "RANK: 2 rows",
+    "text": "The two 9 share place 1. Two people are ahead of the 8, so it gets place 3, and the filter shuts it out.",
+    "show": [
+     {
+      "of": "a",
+      "name": "",
+      "marks": {
+       "1": "yes",
+       "2": "yes",
+       "3": "no",
+       "4": "no",
+       "5": "no"
+      },
+      "lit": {
+       "rank": "now"
+      }
+     }
+    ],
+    "result": "2 rows"
+   },
+   {
+    "title": "DENSE_RANK: 4 rows",
+    "text": "It numbers the values, so 8 is number 2. Everybody with a 9 or an 8 comes in.",
+    "show": [
+     {
+      "of": "a",
+      "name": "",
+      "marks": {
+       "1": "yes",
+       "2": "yes",
+       "3": "yes",
+       "4": "yes",
+       "5": "no"
+      },
+      "lit": {
+       "dense": "now"
+      }
+     }
+    ],
+    "result": "4 rows"
+   }
+  ]
+ }
+}

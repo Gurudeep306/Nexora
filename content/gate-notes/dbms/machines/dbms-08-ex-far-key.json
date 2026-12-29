@@ -1,0 +1,18 @@
+{
+  "kind": "database",
+  "view": "forms/lamps",
+  "title": "The key is seen by closure",
+  "data": {
+    "splits": [
+      {
+        "name": "R",
+        "schema": "ABCDE",
+        "fds": "C -> D; D -> E; AB -> C",
+        "parts": [
+          "ABC",
+          "CDE"
+        ]
+      }
+    ]
+  }
+}

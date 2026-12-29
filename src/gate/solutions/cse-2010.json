@@ -1681,7 +1681,8 @@
       "pitfalls": [
         "Mixing up minimum children ($\\lceil p/2\\rceil$) and minimum keys ($\\lceil p/2\\rceil-1$)."
       ],
-      "verification": "Splitting an overfull internal node (6 keys) pushes one key up and leaves 2 and 3 keys — so 2 is the guaranteed minimum."
+      "verification": "Splitting an overfull internal node (6 keys) pushes one key up and leaves 2 and 3 keys — so 2 is the guaranteed minimum.",
+      "shortcut": "Turn keys into children: at most 6, at least 3, so at least $3 - 1 = 2$ keys, B.\n\n- **Works when:** the node is an inner node. **Any** non-root node includes these, so 2 is the smallest.\n- **Fails when:** only leaves are meant. A leaf with 5 places needs 3 pairs, which is option C, the trap."
     },
     "cse-2010-cs-19": {
       "approach": "The correlated EXISTS keeps a Reservation row when its pid belongs to a passenger older than 65. Filter rows with class = 'AC' and check each pid.",
@@ -1811,6 +1812,7 @@
           "reason": "pid 5 has no Passenger row, so EXISTS is false."
         }
       ],
+      "shortcut": "First cross out what is not AC. Left are the pids 0, 1, 5, 3. Passenger 0 is 65, not above 65. Passenger 5 is not in the table. **1 and 3**, option C.\n\n- **Works when:** `EXISTS` is tied to the row by `pid`: one yes or no for each reservation.\n- **Fails when:** you read `>` as `>=`. Then 0 would stay.",
       "verification": "Equivalent join: Reservation ⋈ Passenger on pid with class = 'AC' and age > 65 → pids 1, 3.",
       "animation": {
         "kind": "table",
@@ -1897,7 +1899,8 @@
       "pitfalls": [
         "Conservative (static) 2PL is deadlock-free, but \"2-phase locking\" here means basic 2PL."
       ],
-      "verification": "Standard result (Silberschatz/Navathe)."
+      "verification": "Standard result (Silberschatz/Navathe).",
+      "shortcut": "Both fix an order, so both give conflict serializability. The only question left is: who **waits**? 2PL waits, so a deadlock is possible. Timestamp ordering sends back and never waits. II only, option B.\n\n- **Works when:** 2PL means basic, strict or rigorous.\n- **Fails when:** conservative 2PL is meant. It takes all locks first and has no deadlock."
     },
     "cse-2010-cs-21": {
       "approach": "Use $V=E-N+2$ per connected flow graph. Each module alone has $E_i-N_i+2=10$. Joining A's exit to B's entry adds one edge and keeps one connected component.",
@@ -3607,7 +3610,8 @@
           }
         ],
         "edgeTones": {}
-      }
+      },
+      "shortcut": "Who has no arrow coming in? $T_1$: Read(X) and Write(X) stand before all other writes of $X$, and nothing conflicts with it from before. Only A starts with $T_1$.\n\n- **Works when:** exactly one transaction is free at the start.\n- **Fails when:** two are free. Then options with different starts may both be right."
     },
     "cse-2010-cs-43": {
       "approach": "B → A and A → C make B a key of R, so each S tuple matches at most one R tuple on B.",
@@ -3662,7 +3666,8 @@
           "reason": "Product-like counts need duplicate B values in R."
         }
       ],
-      "verification": "Example: R has B = 1..200, S has B = 1..100 → exactly 100 joined tuples."
+      "verification": "Example: R has B = 1..200, S has B = 1..100 → exactly 100 joined tuples.",
+      "shortcut": "The common column is $B$. $B \\to A \\to C$ makes it a key of $R$, so each of the 100 tuples of $S$ has at most one partner: **100**, option **A**. The 200 is only there to mislead.\n\n- **Works when:** the common columns determine all of one table.\n- **Fails when:** only $A \\to C$ were given. Then $B$ could repeat, and the bound would be $200 \\cdot 100$ pairs."
     },
     "cse-2010-cs-44": {
       "approach": "Map each statement to the condition that reaches it, then pick a suite that covers all four.",

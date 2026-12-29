@@ -1,0 +1,588 @@
+[
+ {
+  "id": "nx-dbms-20-01-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "After signing in, a visitor gets a long random code. With each click the server looks up who belongs to this code. After an hour the entry is thrown away. Nobody ever searches in any other way. Which store fits best?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A graph store"
+   },
+   {
+    "l": "B",
+    "t": "A key-value store"
+   },
+   {
+    "l": "C",
+    "t": "A vector store"
+   },
+   {
+    "l": "D",
+    "t": "Tables with foreign keys"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The question is always the same: the value for **one** key.",
+   "The inside is never searched, and entries do not refer to each other.",
+   "So the simplest store is enough, and it is the easiest one to spread."
+  ],
+  "concept": "One key and a closed value: key-value.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "No path is followed here, only one step from a code to its entry."
+   },
+   {
+    "answer": "D",
+    "why": "It would work, but nothing of what tables can do is needed."
+   }
+  ],
+  "blocks": [
+   "rule-key",
+   "trick-main"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-20-01-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A question takes 120 ms in the database. A cache is asked first and answers in 2 ms. It has the result in 95% of the cases. If not, the database must be asked as well. How many ms does a question take on average?",
+  "answer": 8,
+  "solution": [
+   "The cache is asked every time: 2 ms.",
+   "In 5% of the cases 120 ms are added: $0.05 \\cdot 120 = 6$ ms.",
+   "$2 + 6 = 8$"
+  ],
+  "concept": "Always the cache, sometimes the database too.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "The 2 ms of the cache are paid in every case."
+   },
+   {
+    "answer": 61,
+    "why": "That is the middle of the two times. But hits are far more common than misses."
+   }
+  ],
+  "blocks": [
+   "ex-cache"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-20-01-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The memory of an LSM tree holds 2 entries. Written are, in this order: 3, 7, 5, 3, 8, 1, 6. Files are never merged, and there are no filters. How many files are opened to find 7?",
+  "answer": 3,
+  "solution": [
+   "Files, the newest first: (1, 8), (3, 5), (3, 7). 6 is still in memory.",
+   "7 is not in memory, not in the first file and not in the second.",
+   "It stands in the third one."
+  ],
+  "concept": "Memory first, then the files from the newest to the oldest.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "That would be the way from the oldest file. A newer entry could then be missed."
+   },
+   {
+    "answer": 4,
+    "why": "Memory is not a file."
+   }
+  ],
+  "blocks": [
+   "rule-lsm",
+   "trick-newest"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-20-01-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The memory of an LSM tree holds 2 entries. As soon as there are 4 files, all are merged into one. Written are, in this order: 1, 2, 3, 1, 4, 5, 2, 6. How many entries are written to the disk in all, without the log?",
+  "answer": 14,
+  "solution": [
+   "Memory is full four times: $4 \\cdot 2 = 8$ entries.",
+   "The merge keeps one entry for each key: 1 to 6, so 6 entries.",
+   "$8 + 6 = 14$"
+  ],
+  "concept": "Each file counts, and the merged file counts again.",
+  "common_wrong": [
+   {
+    "answer": 16,
+    "why": "1 and 2 were written twice. The merge keeps only the newer entry."
+   },
+   {
+    "answer": 8,
+    "why": "The merge writes a new file as well."
+   }
+  ],
+  "blocks": [
+   "fig-lsm",
+   "trick-rewrites"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-20-01-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements about key-value stores and LSM trees are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A key-value store finds all held seats of one passenger without reading every value."
+   },
+   {
+    "l": "B",
+    "t": "In an LSM tree, deleting a key writes a new entry."
+   },
+   {
+    "l": "C",
+    "t": "Without filters, a search for a key that does not exist opens all files."
+   },
+   {
+    "l": "D",
+    "t": "A Bloom filter can say “surely not here” although the key is in the file."
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "The store does not look inside the values, so it would have to hand out all of them.",
+   "The old entry cannot be changed, so a tombstone is written.",
+   "If the key does not exist, every file could hold it. Only a filter spares opening them.",
+   "It can be wrong only in the other direction: “perhaps here”, and then the key is not there."
+  ],
+  "concept": "What such a store makes cheap, and who pays for it.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "Only the key is known to the store."
+   },
+   {
+    "answer": [
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "“Surely not here” is always right. Otherwise values would be lost."
+   }
+  ],
+  "blocks": [
+   "rule-key",
+   "rule-lsm",
+   "ex-tomb"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-20-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Each ticket is a document with the phone of its passenger **inside**. Three passengers with 6, 10 and 4 tickets change their number, and all their tickets must show the new one. How many **more** writes is this than with the phone in a document of its own for each passenger?",
+  "answer": 17,
+  "solution": [
+   "Inside: each ticket is written, $6 + 10 + 4 = 20$.",
+   "Apart: one write for each passenger, 3.",
+   "$20 - 3 = 17$"
+  ],
+  "concept": "Inside means one write for each copy.",
+  "common_wrong": [
+   {
+    "answer": 20,
+    "why": "The 3 writes of the other way must be taken away."
+   },
+   {
+    "answer": 3,
+    "why": "That is the number of writes with the phone apart."
+   }
+  ],
+  "blocks": [
+   "fig-embed",
+   "ex-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-20-02-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In a day 600 tickets are shown, one read each if the phone is inside, two if it is apart. Every passenger has 4 tickets. What is the smallest number of changed phones in a day with which “apart” needs fewer reads and writes in all?",
+  "answer": 201,
+  "solution": [
+   "Inside: $600 + 4c$. Apart: $1200 + c$.",
+   "Apart is cheaper when $3c > 600$, so $c > 200$.",
+   "The smallest whole number is 201."
+  ],
+  "concept": "The turning point is at c (k − 1) = r.",
+  "common_wrong": [
+   {
+    "answer": 200,
+    "why": "With 200 both ways need 1400."
+   },
+   {
+    "answer": 151,
+    "why": "$600 / 4$ forgets that apart needs one write for each change too."
+   }
+  ],
+  "blocks": [
+   "rule-embed",
+   "ex-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-20-02-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Two documents of one collection may have different fields."
+   },
+   {
+    "l": "B",
+    "t": "Without a schema, a document store reports a misspelled field at once."
+   },
+   {
+    "l": "C",
+    "t": "If the store checks no schema, the program must be ready for missing fields."
+   },
+   {
+    "l": "D",
+    "t": "A document store can keep an index on a field inside its documents."
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "Each document carries the names of its own fields.",
+   "It takes the document, and a later search finds nothing.",
+   "Old documents may lack a field that new ones have, and nobody else checks it.",
+   "It knows the fields. That is the difference from a key-value store."
+  ],
+  "concept": "What the store knows about its data, and what it leaves to the program.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "Nobody checks the name of the field, unless you switch such a check on."
+   },
+   {
+    "answer": [
+     "A",
+     "D"
+    ],
+    "why": "The agreement about the fields has not gone away. It has moved into the program."
+   }
+  ],
+  "blocks": [
+   "fig-gather",
+   "fig-drift",
+   "ex-half"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-20-02-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A train is stored as a document. Which of these should **not** stand inside it as a list?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Its stops"
+   },
+   {
+    "l": "B",
+    "t": "Its classes"
+   },
+   {
+    "l": "C",
+    "t": "The names of its coaches"
+   },
+   {
+    "l": "D",
+    "t": "Its bookings"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "The stops are few, they belong to this train alone, and they are shown with it.",
+   "The classes and the names of the coaches are short lists too.",
+   "The bookings grow every day and have no end. Each booking is also asked for alone."
+  ],
+  "concept": "Short lists of its own go inside, endless ones do not.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "A train has a few dozen stops at most, and they are always shown with it."
+   },
+   {
+    "answer": "B",
+    "why": "Three or four classes: a short list."
+   }
+  ],
+  "blocks": [
+   "trick-grows",
+   "trick-truth"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-20-02-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A bank moves money between accounts. Both sides must change together or not at all, and every month somebody asks for a new kind of report. What is the best start?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Tables with transactions"
+   },
+   {
+    "l": "B",
+    "t": "One document for each customer, with all payments inside"
+   },
+   {
+    "l": "C",
+    "t": "Keys and values, with the account number as key"
+   },
+   {
+    "l": "D",
+    "t": "A graph of all payments"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Two rows change together: that is a transaction.",
+   "New questions every month: no shape is prepared for all of them.",
+   "Tables answer questions that were not planned."
+  ],
+  "concept": "Many kinds of questions and strict rules: tables.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "A document is good for one planned question. The next report would need a new shape."
+   },
+   {
+    "answer": "C",
+    "why": "Then the program must do every sum and every check by itself."
+   }
+  ],
+  "blocks": [
+   "ex-half",
+   "trick-truth"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-20-03-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "These pairs are friends: A–B, A–C, B–D, C–D, D–E, E–F, F–G. How many people besides A can be reached from A in **at most 3** steps?",
+  "answer": 4,
+  "solution": [
+   "Step 1: B and C.",
+   "Step 2: D, reached from both, but it is one person.",
+   "Step 3: E.",
+   "$2 + 1 + 1 = 4$"
+  ],
+  "concept": "Each step goes one ring further, and nobody is counted twice.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "D is reached on two ways and was counted twice."
+   },
+   {
+    "answer": 1,
+    "why": "That is only the ring of exactly 3 steps."
+   }
+  ],
+  "blocks": [
+   "rule-path",
+   "ex-adi"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-20-03-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Trains go from P to Q, from Q to R, from R to P, and from R to S. A recursive query starts in P and keeps each station only **once**. In round 1 it finds Q. The query ends with the first round that finds nothing new. Which number has this round?",
+  "answer": 4,
+  "solution": [
+   "Round 1: Q. Round 2: R.",
+   "Round 3: S. The train to P leads to a station that is there already.",
+   "Round 4: no train leaves S, so nothing new comes."
+  ],
+  "concept": "The query needs one empty round to know that it is finished.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "In round 3 it still finds S."
+   },
+   {
+    "answer": 5,
+    "why": "P is not visited again, so the circle is not followed a second time."
+   }
+  ],
+  "blocks": [
+   "rule-path",
+   "fig-routes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-20-03-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Half a million texts have a vector of 384 numbers each, with 4 bytes for a number. A question is compared with all of them. How many **MB** are read? (1 MB = 1,000,000 bytes)",
+  "answer": 768,
+  "solution": [
+   "One vector: $384 \\cdot 4 = 1536$ bytes.",
+   "$500{,}000 \\cdot 1536 = 768{,}000{,}000$ bytes.",
+   "That is 768 MB."
+  ],
+  "concept": "Texts times numbers times bytes.",
+  "common_wrong": [
+   {
+    "answer": 192,
+    "why": "Each number takes 4 bytes."
+   },
+   {
+    "answer": 1536,
+    "why": "That is the size of one vector in bytes, or of a million vectors in MB."
+   }
+  ],
+  "blocks": [
+   "ex-scan"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-20-03-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A company keeps its staff in PostgreSQL, each with the number of the manager. Once a week somebody needs everybody above a certain person, up to the top. Which way is best?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Copy the staff into a graph store"
+   },
+   {
+    "l": "B",
+    "t": "A recursive query"
+   },
+   {
+    "l": "C",
+    "t": "Three joins of the table with itself"
+   },
+   {
+    "l": "D",
+    "t": "Vectors of all persons, and the nearest ones"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The number of steps is not known, so a fixed number of joins can be too few.",
+   "A recursive query goes on until nothing new comes.",
+   "For one question a week, a second database is not worth its care."
+  ],
+  "concept": "Unknown length: recursive. Rare: stay with the database that is there.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "It would do the work, but the staff would have to be kept in two places."
+   },
+   {
+    "answer": "C",
+    "why": "The boss of the boss has a boss too: nobody knows where it ends."
+   }
+  ],
+  "blocks": [
+   "trick-steps",
+   "ex-second"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-20-03-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "An index that walks through links can miss the nearest vector."
+   },
+   {
+    "l": "B",
+    "t": "Vectors are the right way to find booking 4107 by its number."
+   },
+   {
+    "l": "C",
+    "t": "In a graph store, one step from a point costs only the lines of this point."
+   },
+   {
+    "l": "D",
+    "t": "A site that needs keys, tables and vectors needs three different database systems."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A walk through links can stop at a point whose neighbours are all farther away.",
+   "Similar numbers are different bookings. An exact index is needed.",
+   "The lines stand with the point, so nothing has to be searched for the next step.",
+   "Several shapes can live in one database, for example as columns and extensions of PostgreSQL."
+  ],
+  "concept": "What each shape is good for, and what not.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "4107 and 4108 look alike, but belong to different people."
+   },
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "Tables, jsonb and vectors can stand side by side in PostgreSQL."
+   }
+  ],
+  "blocks": [
+   "rule-near",
+   "trick-equal",
+   "rule-store",
+   "ex-session"
+  ],
+  "source": "nexora"
+ }
+]

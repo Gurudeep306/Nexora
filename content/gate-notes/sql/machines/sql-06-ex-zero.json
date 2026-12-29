@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "A list without a line, twice",
+  "hint": "Who has booked every train from Bhopal?",
+  "data": {
+    "db": "railway",
+    "names": [
+      "NOT EXISTS",
+      "Counting"
+    ],
+    "asks": {
+      "a": "SELECT p.pid\nFROM passenger p\nWHERE NOT EXISTS (\n  SELECT * FROM train t\n  WHERE t.from_code = 'BPL'\n    AND NOT EXISTS (\n      SELECT * FROM booking b\n      WHERE b.pid = p.pid\n        AND b.train_no = t.train_no))",
+      "b": "SELECT b.pid\nFROM booking b\nJOIN train t ON t.train_no = b.train_no\nWHERE t.from_code = 'BPL'\nGROUP BY b.pid\nHAVING count(DISTINCT b.train_no) =\n  (SELECT count(*) FROM train\n   WHERE from_code = 'BPL')"
+    },
+    "say": [
+      "No train is needed, so nobody lacks one. All eight pass.",
+      "No booking is left after WHERE. Without rows there are no groups, and nobody can pass.",
+      "On an empty list the two ways disagree. Decide what the question wants, and say it."
+    ],
+    "lit": [
+      [
+        "'BPL'"
+      ],
+      [
+        "'BPL'"
+      ]
+    ]
+  }
+}

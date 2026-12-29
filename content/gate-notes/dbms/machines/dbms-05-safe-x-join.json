@@ -1,0 +1,47 @@
+{
+  "kind": "database",
+  "view": "calculus/mirror",
+  "title": "Which operator is it?",
+  "data": {
+    "tables": {
+      "r": {
+        "cols": "A B",
+        "rows": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            5
+          ]
+        ]
+      },
+      "s": {
+        "cols": "B C",
+        "rows": [
+          [
+            5,
+            8
+          ],
+          [
+            7,
+            9
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "▷",
+        "algebra": "r ▷ s",
+        "calculus": "{ t | t ∈ r ∧ ¬∃u ∈ s (u.B = t.B) }",
+        "why": "No partner: no witness."
+      }
+    ]
+  }
+}

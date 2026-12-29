@@ -1,0 +1,32 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Two ways to say “in January”",
+  "hint": "Same rows, different work.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "A function",
+      "A range"
+    ],
+    "asks": {
+      "a": "SELECT train_no, day\nFROM run\nWHERE extract(year FROM day) = 2027\n  AND extract(month FROM day) = 1\n  AND train_no = 29101\nORDER BY day",
+      "b": "SELECT train_no, day\nFROM run\nWHERE day >= '2027-01-01'\n  AND day < '2027-02-01'\n  AND train_no = 29101\nORDER BY day"
+    },
+    "lit": [
+      [
+        "extract(year FROM day)",
+        "extract(month FROM day)"
+      ],
+      [
+        "day >= '2027-01-01'",
+        "day < '2027-02-01'"
+      ]
+    ],
+    "say": [
+      "Two functions run on every row before anything can be compared.",
+      "The column stands alone, so an index on day can jump to the first of January.",
+      "Leave the column alone, and put the calculation on the other side."
+    ]
+  }
+}

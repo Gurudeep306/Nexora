@@ -1,0 +1,32 @@
+{
+  "kind": "database",
+  "view": "calculus/letters",
+  "title": "One letter twice in one table",
+  "data": {
+    "tables": {
+      "R": {
+        "cols": "P Q",
+        "rows": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "equal",
+        "query": "{ ⟨u⟩ | ⟨u, u⟩ ∈ R }"
+      }
+    ]
+  }
+}

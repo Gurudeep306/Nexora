@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "index/node",
+  "title": "Two pairs in a leaf",
+  "hint": "42 bytes are 2 pairs and one link.",
+  "data": {
+    "form": "leaf",
+    "block": 42,
+    "key": 10,
+    "ptr": 6,
+    "rec": 8
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "kind": "sql",
+  "view": "joins/path",
+  "title": "From the city to the product",
+  "hint": "The money and the number of pieces stand in different tables too.",
+  "data": {
+    "db": "shop",
+    "places": {
+      "customer": [
+        0,
+        0
+      ],
+      "orders": [
+        1,
+        0
+      ],
+      "item": [
+        1,
+        1
+      ],
+      "product": [
+        0,
+        1
+      ]
+    },
+    "asks": {
+      "keys": "SELECT r.relname, a.attname, f.relname, b.attname\nFROM pg_constraint c\nJOIN pg_class r ON r.oid = c.conrelid\nJOIN pg_class f ON f.oid = c.confrelid\nJOIN pg_attribute a ON a.attrelid = r.oid AND a.attnum = c.conkey[1]\nJOIN pg_attribute b ON b.attrelid = f.oid AND b.attnum = c.confkey[1]\nWHERE c.contype = 'f'\nORDER BY 1, 2",
+      "a": "SELECT DISTINCT p.name\nFROM customer c\nJOIN orders o ON o.customer_id = c.customer_id\nJOIN item i ON i.order_id = o.order_id\nJOIN product p ON p.product_id = i.product_id\nWHERE c.city = 'Delhi'"
+    },
+    "questions": [
+      {
+        "name": "What was ordered from Delhi?",
+        "of": "a",
+        "path": [
+          "customer",
+          "orders",
+          "item",
+          "product"
+        ],
+        "say": [
+          "The city is in customer, the name of the product in product. Between them lie the order and its lines.",
+          "Four tables, three joins, and one line for each arrow."
+        ]
+      }
+    ]
+  }
+}

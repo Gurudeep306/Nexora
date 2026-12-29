@@ -1,0 +1,7 @@
+{
+  "kind": "database",
+  "view": "storage/flash",
+  "title": "An SSD reads one page",
+  "hint": "What is missing here, compared with the hard disk?",
+  "data": {}
+}

@@ -1,0 +1,133 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "One passenger, two spellings",
+  "data": {
+    "steps": [
+      {
+        "title": "Two files, two typists",
+        "why": "The booking counter wrote Ravi Kumar, the refund desk wrote R. Kumar. It is one passenger.",
+        "tables": [
+          {
+            "name": "booking",
+            "cols": [
+              "name",
+              "pnr"
+            ],
+            "rows": [
+              [
+                "Ravi Kumar",
+                4113
+              ]
+            ],
+            "ids": [
+              "R"
+            ]
+          },
+          {
+            "name": "refund",
+            "cols": [
+              "name",
+              "amount"
+            ],
+            "rows": [
+              [
+                "R. Kumar",
+                310
+              ]
+            ],
+            "ids": [
+              "R"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Was the money sent back?",
+        "why": "The program looks for Ravi Kumar in the refund file and finds nobody.",
+        "result": "no refund? wrong",
+        "tables": [
+          {
+            "name": "booking",
+            "cols": [
+              "name",
+              "pnr"
+            ],
+            "rows": [
+              [
+                "Ravi Kumar",
+                4113
+              ]
+            ],
+            "ids": [
+              "R"
+            ],
+            "now": [
+              "R"
+            ]
+          },
+          {
+            "name": "refund",
+            "cols": [
+              "name",
+              "amount"
+            ],
+            "rows": [
+              [
+                "R. Kumar",
+                310
+              ]
+            ],
+            "ids": [
+              "R"
+            ],
+            "bad": [
+              "R.name"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "One name, and a number",
+        "why": "The name stands once. The other tables hold only the number, which nobody spells in two ways.",
+        "result": "310 sent back",
+        "tables": [
+          {
+            "name": "passenger",
+            "cols": [
+              "pid",
+              "name"
+            ],
+            "rows": [
+              [
+                2,
+                "Ravi Kumar"
+              ]
+            ],
+            "id": "booking",
+            "now": [
+              "2.pid"
+            ]
+          },
+          {
+            "name": "payment",
+            "cols": [
+              "pid",
+              "amount"
+            ],
+            "rows": [
+              [
+                2,
+                -310
+              ]
+            ],
+            "id": "refund",
+            "now": [
+              "2.pid"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "kind": "sql",
+  "view": "rows/sort",
+  "title": "First key, then second key",
+  "hint": "Choose the keys, and follow one fare.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "key": [
+      "train_no",
+      "class"
+    ],
+    "sql": "SELECT train_no, class, amount\nFROM fare",
+    "asks": {
+      "start": "SELECT train_no, class, amount FROM fare",
+      "0a": "SELECT train_no, class, amount FROM fare ORDER BY class, ctid",
+      "1a": "SELECT train_no, class, amount FROM fare ORDER BY class, ctid",
+      "2a": "SELECT train_no, class, amount FROM fare ORDER BY amount DESC, ctid",
+      "0b": "SELECT train_no, class, amount FROM fare ORDER BY class, amount, ctid",
+      "1b": "SELECT train_no, class, amount FROM fare ORDER BY class, amount DESC, ctid",
+      "2b": "SELECT train_no, class, amount FROM fare ORDER BY amount DESC, train_no, ctid"
+    },
+    "variants": [
+      {
+        "name": "class, amount",
+        "by": [
+          "class",
+          "amount"
+        ],
+        "one": "Equal classes stand together now. Inside a frame, chance decides.",
+        "two": "Inside each frame the cheaper fare goes up. No row leaves its frame."
+      },
+      {
+        "name": "class, amount DESC",
+        "by": [
+          "class",
+          "amount"
+        ],
+        "one": "Equal classes stand together now. Inside a frame, chance decides.",
+        "two": "DESC belongs only to amount: the dearest first, inside each frame."
+      },
+      {
+        "name": "amount DESC, train_no",
+        "by": [
+          "amount",
+          "train_no"
+        ],
+        "one": "The dearest first. Equal prices make a frame.",
+        "two": "Only the two frames with two rows have something left to decide."
+      }
+    ]
+  }
+}

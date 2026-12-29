@@ -1,0 +1,19 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "Not from this number",
+  "data": {
+    "tables": {
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid phone"
+      }
+    },
+    "ask": [
+      {
+        "name": "phone ≠ …",
+        "expr": "σ[phone ≠ '90000 11001'](passenger)"
+      }
+    ]
+  }
+}

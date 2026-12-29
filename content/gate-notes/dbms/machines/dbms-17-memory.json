@@ -1,0 +1,8 @@
+{
+  "kind": "database",
+  "view": "slow/sorts",
+  "title": "One sort, three sizes of memory",
+  "hint": "All 24,000 bookings, sorted by day.",
+  "wide": true,
+  "data": {}
+}

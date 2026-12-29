@@ -3072,6 +3072,7 @@
           "body": "PART also has a city, but the question does not ask about it. DISTINCT prints each result once."
         }
       ],
+      "shortcut": "`SPPR` is the table in between: begin there and add one bridge for each fact, `SCODE` to the supplier's city and `PRCODE` to the project's city. `PART` is a decoy.\n\n- **Works when:** each city of the question belongs to its own table.\n- **Fails when:** both cities come from one table, such as two suppliers. Then that table is needed twice, under two names.",
       "answer": {
         "value": "(i) `SELECT DISTINCT X.PCODE FROM SPPR X, SUPPLIER S, PROJECTS P WHERE X.SCODE = S.SCODE AND X.PRCODE = P.PRCODE AND S.CITY = 'DELHI' AND P.CITY = 'DELHI'`; (ii) `SELECT DISTINCT S.CITY, X.PCODE, P.CITY FROM SPPR X, SUPPLIER S, PROJECTS P WHERE X.SCODE = S.SCODE AND X.PRCODE = P.PRCODE AND S.CITY <> P.CITY`",
         "matchesKey": true
@@ -3116,7 +3117,8 @@
         "Natural-joining SUPPLIER-SPPR with PROJECTS without renaming CITY (forces equal cities).",
         "Using a single selection PRCODE='PR1' AND PRCODE='PR2' on SPPR, which is always empty."
       ],
-      "verification": "After renaming, the only common attributes are SCODE (SUPPLIER–SPPR) and PRCODE (SPPR–PROJECTS), so the join keeps every supply triple with both cities available."
+      "verification": "After renaming, the only common attributes are SCODE (SUPPLIER–SPPR) and PRCODE (SPPR–PROJECTS), so the join keeps every supply triple with both cities available.",
+      "shortcut": "(i) PR1 and PR2 stand in two rows, so two answers and $\\cap$. (ii) “At least one supplier not in the same city” is a join with $\\ne$, but only after the two $CITY$ columns have different names.\n\n- **Works when:** in (ii) one supplier in another city is enough.\n- **Fails when:** the sentence were “no supplier in the same city”. Then a minus is needed."
     },
     "cse-1991-b-13": {
       "approach": "Insert the numbers into a balanced BST (AVL/red–black) of distinct keys with counters: the tree never exceeds k nodes, so each of the n operations costs $O(\\log k)$; an in-order walk then prints each key count times. This matches the $\\Omega(n \\log k)$ comparison lower bound.",

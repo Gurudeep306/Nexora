@@ -1,0 +1,18 @@
+{
+  "kind": "sql",
+  "view": "windows/slide",
+  "title": "Who has no department?",
+  "hint": "NULL values form one part of their own.",
+  "data": {
+    "db": "company",
+    "windows": [
+      "people"
+    ],
+    "key": "name",
+    "lit": [
+      "PARTITION BY dept_id"
+    ],
+    "setup": "INSERT INTO emp VALUES (11, 'Kala', NULL, 1, 65000, '2024-05-02');",
+    "sql": "SELECT name, dept_id,\n  count(*) OVER (PARTITION BY dept_id)\n    AS people\nFROM emp\nWHERE dept_id = 30 OR dept_id IS NULL"
+  }
+}

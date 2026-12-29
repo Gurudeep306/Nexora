@@ -1,0 +1,9 @@
+{
+  "kind": "database",
+  "view": "dependencies/reasons",
+  "title": "Your turn: give the reasons",
+  "data": {
+    "given": "A -> B; BC -> D",
+    "goal": "AC -> BD"
+  }
+}

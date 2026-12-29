@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "forms/synthesis",
+  "title": "A key table is added",
+  "data": {
+    "tables": [
+      {
+        "name": "R",
+        "schema": "ABCD",
+        "fds": "A -> C; B -> D"
+      }
+    ]
+  }
+}

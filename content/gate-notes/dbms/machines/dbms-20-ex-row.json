@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "view": "beyond/hold",
+  "title": "The same rule in a table",
+  "data": {
+    "key": "C1-13",
+    "limit": 10,
+    "again": 3,
+    "way": "row",
+    "fixed": true
+  }
+}

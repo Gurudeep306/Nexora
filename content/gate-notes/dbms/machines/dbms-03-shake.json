@@ -1,0 +1,22 @@
+{
+  "kind": "database",
+  "view": "relations/set",
+  "title": "Shake the table",
+  "hint": "What changes when the rows trade places? What when a row is written twice?",
+  "data": {
+    "rail": {
+      "table": "passenger",
+      "cols": [
+        "pid",
+        "name",
+        "city"
+      ],
+      "rows": [
+        "1",
+        "2",
+        "3",
+        "5"
+      ]
+    }
+  }
+}

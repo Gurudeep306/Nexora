@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "schedules/ask",
+  "title": "Your turn: which order?",
+  "data": {
+    "schedule": "r2(X) r1(Y) w1(X) w3(Y) r3(X)",
+    "what": "order",
+    "ask": "To which serial order is this schedule equivalent?"
+  }
+}

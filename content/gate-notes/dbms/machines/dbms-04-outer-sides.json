@@ -1,0 +1,56 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "Who is kept, and what is missing?",
+  "hint": "Try all three.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "R": {
+        "cols": "A B",
+        "rows": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ]
+        ]
+      },
+      "S": {
+        "cols": "A C",
+        "rows": [
+          [
+            2,
+            8
+          ],
+          [
+            3,
+            9
+          ]
+        ]
+      }
+    },
+    "label": "Keeps",
+    "ask": [
+      {
+        "name": "⟕ left",
+        "expr": "R ⟕ S"
+      },
+      {
+        "name": "⟖ right",
+        "expr": "R ⟖ S"
+      },
+      {
+        "name": "⟗ both",
+        "expr": "R ⟗ S"
+      }
+    ]
+  }
+}

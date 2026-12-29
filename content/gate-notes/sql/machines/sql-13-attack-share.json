@@ -1,0 +1,10 @@
+{
+ "kind": "sql",
+ "view": "lens/steps",
+ "title": "Each department beside the whole",
+ "hint": "The table total has one row, so nothing is repeated.",
+ "data": {
+  "db": "company",
+  "sql": "WITH dept_sum AS (\n  SELECT dept_id, sum(salary) AS paid FROM emp\n  WHERE dept_id IS NOT NULL GROUP BY dept_id\n), total AS (\n  SELECT sum(paid) AS everything FROM dept_sum\n)\nSELECT dept_id, round(100.0 * paid / everything, 1) AS percent\nFROM dept_sum CROSS JOIN total\nORDER BY dept_id"
+ }
+}

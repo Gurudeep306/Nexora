@@ -1,0 +1,22 @@
+{
+  "kind": "database",
+  "view": "schedules/run",
+  "title": "Undo destroys a write",
+  "hint": "An abort puts the old value back. Whose value is that?",
+  "data": {
+    "start": {
+      "A": 2150
+    },
+    "about": "A is the 2A fare of train 29417. T1 and T2 set it to a new value, without reading it.",
+    "runs": [
+      {
+        "name": "Write over it",
+        "script": "w1(A) = 2000; w2(A) = 2300; c2; a1"
+      },
+      {
+        "name": "Wait for T1",
+        "script": "w1(A) = 2000; a1; w2(A) = 2300; c2"
+      }
+    ]
+  }
+}

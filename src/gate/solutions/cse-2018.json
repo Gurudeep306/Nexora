@@ -1159,7 +1159,8 @@
           "reason": "Same pigeonhole argument: some E2 entity has more than one E1 partner."
         }
       ],
-      "verification": "Example: E1 = {a, b, c}, E2 = {x, y}, R = {(a,x), (b,x), (c,y)} satisfies everything; A holds, B, C, D fail."
+      "verification": "Example: E1 = {a, b, c}, E2 = {x, y}, R = {(a,x), (b,x), (c,y)} satisfies everything; A holds, B, C, D fail.",
+      "shortcut": "Many-to-one: an E1 has **at most** one partner. Total: it has **at least** one. Together exactly one: A. More E1 than E2 only says that some E2 is shared, which strikes C and D.\n\n- **Works when:** the statement is about the many side, and that side is total.\n- **Fails when:** E1 were partial. Then some E1 may have no partner, and “exactly one” is false."
     },
     "cse-2018-cs-12": {
       "approach": "A full outer join returns the matched pairs plus the unmatched rows of both sides (padded with NULLs), so it contains the rows of the inner, left and right joins.",
@@ -1189,6 +1190,7 @@
           "body": "Query 4 always contains the results of the other three: option (D)."
         }
       ],
+      "shortcut": "Take the smallest tables: one book without stock, one stock row without a book. The four queries give 0, 1, 1 and 2 rows, so only Query 4 can contain the others.\n\n- **Works when:** you want the kind that keeps the most rows for the **same** condition.\n- **Fails when:** a foreign key forbids stock without a book. Then LEFT and FULL give the same rows, though FULL is still certain.",
       "answer": {
         "value": "Query 4",
         "choice": [
@@ -3214,7 +3216,8 @@
       "pitfalls": [
         "Forgetting that filtering the right operand of a left outer join creates dangling left tuples."
       ],
-      "verification": "Counter-example: r = {(1,7)}, s = {(7,x)}. Q is empty; C returns (1,7,NULL)."
+      "verification": "Counter-example: r = {(1,7)}, s = {(7,x)}. Q is empty; C returns (1,7,NULL).",
+      "shortcut": "Send one row with $B \\ge 5$ through the options. In A, B and D it fails the test on the way. In **C** only $s$ is filtered: the row finds no partner and comes out with NULL.\n\n- **Works when:** the foreign key promises a partner in the unfiltered $s$, so LOJ adds nothing in B and D.\n- **Fails when:** there is no foreign key. Then D can also differ: a row with $B < 5$ and no partner would be padded."
     },
     "cse-2018-cs-42": {
       "approach": "For each schema find the candidate keys, then test every FD X → A: BCNF needs X to be a superkey; 3NF also accepts A being a prime attribute.",
@@ -3270,7 +3273,8 @@
       "pitfalls": [
         "Missing the second candidate key {email, courseid} in Schema II, which is what makes rollno prime."
       ],
-      "verification": "Closure: {email, courseid}+ = {email, rollno, courseid}, confirming it is a key and rollno is prime."
+      "verification": "Closure: {email, courseid}+ = {email, rollno, courseid}, confirming it is a key and rollno is prime.",
+      "shortcut": "“In 3NF, not in BCNF” means: some left side is no key, and what it gives is **in** a key. Only one table has a non-key that gives a key column.\n\n- **Works when:** the primary key and all arrows of each table are given.\n- **Fails when:** a table has a second key that is not marked. Work it out first."
     },
     "cse-2018-cs-43": {
       "approach": "A permutation of 100 numbers has 99 adjacent positions to swap, giving the degree; adjacent swaps (bubble-sort moves) can turn any permutation into any other, so the graph is connected.",

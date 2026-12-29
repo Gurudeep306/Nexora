@@ -1,0 +1,29 @@
+{
+  "kind": "database",
+  "view": "forms/preserved",
+  "title": "Ask the parts in turn",
+  "hint": "The set may go from one part to the next and back.",
+  "data": {
+    "splits": [
+      {
+        "name": "Kept",
+        "schema": "ABCD",
+        "fds": "A -> B; B -> C; C -> D; D -> A",
+        "parts": [
+          "AB",
+          "BC",
+          "CD"
+        ]
+      },
+      {
+        "name": "Lost",
+        "schema": "ABCD",
+        "fds": "AB -> CD; D -> B",
+        "parts": [
+          "ACD",
+          "BD"
+        ]
+      }
+    ]
+  }
+}

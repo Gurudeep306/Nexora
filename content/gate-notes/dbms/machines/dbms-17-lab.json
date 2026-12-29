@@ -1,0 +1,8 @@
+{
+  "kind": "database",
+  "view": "slow/lab",
+  "title": "Choose one index",
+  "hint": "Three queries, and one index at a time.",
+  "wide": true,
+  "data": {}
+}

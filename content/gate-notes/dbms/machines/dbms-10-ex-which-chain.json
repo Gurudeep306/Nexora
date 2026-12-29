@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "index/fixed",
+  "title": "All in one bucket",
+  "data": {
+    "fixed": true,
+    "buckets": 4,
+    "size": 2,
+    "tries": [
+      "4 8 12 16 20"
+    ],
+    "find": 20
+  }
+}

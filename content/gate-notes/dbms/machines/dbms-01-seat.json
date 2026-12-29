@@ -1,0 +1,8 @@
+{
+  "kind": "database",
+  "view": "intro/seat",
+  "title": "One seat, two counters",
+  "hint": "Read from top to bottom: what stands higher happened earlier.",
+  "wide": true,
+  "data": {}
+}

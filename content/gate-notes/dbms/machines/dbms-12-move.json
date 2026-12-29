@@ -1,0 +1,48 @@
+{
+  "kind": "database",
+  "view": "schedules/reorder",
+  "title": "Lab: mix two changes of fare",
+  "hint": "Move the steps, and watch the values in the last table.",
+  "wide": true,
+  "data": {
+    "start": {
+      "A": 2150,
+      "B": 1490
+    },
+    "about": "A is the 2A fare of train 29417, B the 3A fare. T1 takes 100 rupees off both, T2 adds 40 rupees for a meal to both.",
+    "programs": [
+      "r1(A); w1(A) = A - 100; r1(B); w1(B) = B - 100",
+      "r2(A); w2(A) = A + 40; r2(B); w2(B) = B + 40"
+    ],
+    "tries": [
+      {
+        "name": "T1, then T2",
+        "schedule": "r1(A) w1(A) r1(B) w1(B) r2(A) w2(A) r2(B) w2(B)"
+      },
+      {
+        "name": "T2, then T1",
+        "schedule": "r2(A) w2(A) r2(B) w2(B) r1(A) w1(A) r1(B) w1(B)"
+      }
+    ],
+    "goals": [
+      {
+        "ask": "Lose an update: one change must vanish from a fare.",
+        "want": "lost update",
+        "schedule": "r1(A) r2(A) w1(A) w2(A) r1(B) w1(B) r2(B) w2(B)",
+        "why": "Both read the same fare, so the second write knows nothing of the first one. That change is gone."
+      },
+      {
+        "ask": "Make a dirty read: read a fare whose writer is still running.",
+        "want": "dirty read",
+        "schedule": "r1(A) w1(A) r2(A) w2(A) r1(B) w1(B) r2(B) w2(B)",
+        "why": "The writer still had work to do. If it fails now, the reader has worked with a fare that never counted."
+      },
+      {
+        "ask": "Mix the two so that both fares end right.",
+        "want": "mixed, right values",
+        "schedule": "r1(A) w1(A) r2(A) w2(A) r1(B) w1(B) r2(B) w2(B)",
+        "why": "On each fare, one transaction has read and written before the other one reads. So the end is that of a serial run."
+      }
+    ]
+  }
+}

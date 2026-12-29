@@ -1,0 +1,43 @@
+{
+  "kind": "sql",
+  "view": "change/script",
+  "title": "Three ways to empty a table",
+  "hint": "What is left after each of them?",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE report (no integer GENERATED ALWAYS AS IDENTITY, what text); INSERT INTO report (what) VALUES ('Umbrella'), ('Phone'), ('Bag');",
+    "script": [
+      "DELETE FROM report WHERE no > 1",
+      "TRUNCATE report",
+      "INSERT INTO report (what) VALUES ('Watch')",
+      "TRUNCATE report RESTART IDENTITY",
+      "INSERT INTO report (what) VALUES ('Watch')"
+    ],
+    "watch": {
+      "report": "TABLE report"
+    },
+    "start": "Three reports.",
+    "say": [
+      [
+        "DELETE can choose",
+        "Row by row, and only those that the WHERE names."
+      ],
+      [
+        "TRUNCATE takes all",
+        "No WHERE is possible. The table and its columns stay."
+      ],
+      [
+        "The counter goes on",
+        "It had given out 3, so this is 4."
+      ],
+      [
+        "Empty, and the counter too",
+        "RESTART IDENTITY sets it back."
+      ],
+      [
+        "It begins at 1 again",
+        "DROP TABLE would have removed the table itself."
+      ]
+    ]
+  }
+}

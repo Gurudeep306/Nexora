@@ -1,0 +1,45 @@
+{
+  "kind": "database",
+  "view": "algebra/missing",
+  "title": "A hole in the row of a course",
+  "data": {
+    "tables": {
+      "took": {
+        "cols": "course girl",
+        "rows": [
+          [
+            "c1",
+            "f1"
+          ],
+          [
+            "c1",
+            "f2"
+          ],
+          [
+            "c2",
+            "f1"
+          ],
+          [
+            "c3",
+            "f2"
+          ]
+        ]
+      },
+      "girls": {
+        "cols": "girl",
+        "rows": [
+          [
+            "f1"
+          ],
+          [
+            "f2"
+          ]
+        ]
+      }
+    },
+    "have": "took",
+    "need": "girls",
+    "ask": "Which course lacks a girl?",
+    "end": "Step 5 is the answer of the question: c2 and c3."
+  }
+}

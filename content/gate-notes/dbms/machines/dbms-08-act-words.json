@@ -1,0 +1,56 @@
+{
+  "kind": "database",
+  "view": "forms/describe",
+  "title": "Sentences become arrows",
+  "wide": true,
+  "data": {
+    "attrs": [
+      "pnr",
+      "day",
+      "seat_no",
+      "pid",
+      "pname",
+      "phone",
+      "train_no",
+      "tname",
+      "class",
+      "amount"
+    ],
+    "sentences": [
+      {
+        "text": "A ticket names a passenger, a train, a day and a seat",
+        "why": "The number of the ticket gives all the others.",
+        "fd": "pnr -> pid, train_no, day, seat_no"
+      },
+      {
+        "text": "On one day a seat of a train is sold once",
+        "why": "So these three together name the ticket: a second way to a row.",
+        "fd": "train_no, day, seat_no -> pnr"
+      },
+      {
+        "text": "A passenger has a name and a phone",
+        "why": "The number of the passenger gives both.",
+        "fd": "pid -> pname, phone"
+      },
+      {
+        "text": "Two passengers may share a name",
+        "why": "So the name does not give the passenger. A sentence can forbid an arrow."
+      },
+      {
+        "text": "A train has one name",
+        "why": "The number gives the name. The way back carries the same name, so there is no arrow back.",
+        "fd": "train_no -> tname"
+      },
+      {
+        "text": "A seat of a train belongs to one class",
+        "why": "The seat number alone is not enough: every train has its own seats.",
+        "fd": "train_no, seat_no -> class"
+      },
+      {
+        "text": "In a train, each class has one fare",
+        "why": "Not the ticket decides the fare, but the train and the class.",
+        "fd": "train_no, class -> amount"
+      }
+    ]
+  }
+}

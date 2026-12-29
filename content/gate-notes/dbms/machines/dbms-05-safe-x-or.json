@@ -1,0 +1,42 @@
+{
+  "kind": "database",
+  "view": "calculus/grows",
+  "title": "An “or” with one loose side",
+  "data": {
+    "tables": {
+      "r": {
+        "cols": "A",
+        "rows": [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "s": {
+        "cols": "A",
+        "rows": [
+          [
+            2
+          ],
+          [
+            5
+          ]
+        ]
+      }
+    },
+    "more": [
+      7,
+      8
+    ],
+    "ask": [
+      {
+        "name": "or",
+        "query": "{ t | t ∈ r ∨ ¬(t ∈ s) }",
+        "safe": "The left side ties t, the right side does not. One loose side is enough."
+      }
+    ]
+  }
+}

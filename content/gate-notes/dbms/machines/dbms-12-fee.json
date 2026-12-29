@@ -1,0 +1,120 @@
+{
+  "kind": "database",
+  "view": "schedules/sessions",
+  "title": "The refund that never came",
+  "hint": "The old way first: separate statements, with nothing that ties them together.",
+  "data": {
+    "about": "Asha cancels ticket 4101 for train 29101 on 15 January. Three rows have to change, and each statement is saved for itself.",
+    "who": {
+      "T1": "Asha cancels"
+    },
+    "start": {
+      "T": 0,
+      "S": 0,
+      "P": 0
+    },
+    "places": {
+      "T": {
+        "table": "booking",
+        "row": "4101",
+        "name": "Ticket 4101",
+        "words": [
+          "CNF",
+          "CAN"
+        ],
+        "states": [
+          {
+            "status": "CNF",
+            "seat_no": "C1-12"
+          },
+          {
+            "status": "CAN",
+            "seat_no": null
+          }
+        ],
+        "sql": "UPDATE booking SET status = 'CAN', seat_no = NULL WHERE …",
+        "did": "cancels ticket 4101",
+        "why": "Asha gives seat C1-12 back. The row of the booking stays, with status CAN."
+      },
+      "S": {
+        "table": "run",
+        "row": "29101-15Jan",
+        "col": "seats_left",
+        "name": "seats_left",
+        "sql": "UPDATE run SET seats_left = {v} WHERE …"
+      },
+      "P": {
+        "table": "payment",
+        "row": "14",
+        "name": "Refund",
+        "words": [
+          "none",
+          "540"
+        ],
+        "states": [
+          null,
+          {
+            "pay_id": 14,
+            "pnr": 4101,
+            "amount": -540,
+            "method": "UPI"
+          }
+        ],
+        "sql": "INSERT INTO payment VALUES (14, 4101, -540, 'UPI')",
+        "did": "pays 540 back",
+        "why": "Money that goes back is a payment below zero."
+      }
+    },
+    "show": [
+      {
+        "table": "booking",
+        "cols": [
+          "pnr",
+          "seat_no",
+          "status"
+        ],
+        "rows": [
+          "4101"
+        ]
+      },
+      {
+        "table": "run",
+        "cols": [
+          "train_no",
+          "day",
+          "seats_left"
+        ],
+        "rows": [
+          "29101-15Jan"
+        ]
+      },
+      {
+        "table": "payment",
+        "cols": [
+          "pay_id",
+          "pnr",
+          "amount"
+        ],
+        "rows": [
+          "1",
+          "14"
+        ]
+      }
+    ],
+    "runs": [
+      {
+        "name": "Without a transaction",
+        "script": "w1(T) = 1; r1(S); w1(S) = S + 1"
+      }
+    ],
+    "cut": {
+      "title": "The power fails",
+      "why": "The next statement was INSERT INTO payment. It was only an intention, and it is written down nowhere.",
+      "result": "540 rupees are missing",
+      "need": [
+        "What the database needs",
+        "A way to say: these statements belong together. Make all of them, or none. And once you have said yes, never forget it."
+      ]
+    }
+  }
+}

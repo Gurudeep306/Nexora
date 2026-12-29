@@ -12,7 +12,8 @@
   "rankTitle": "Query Sage",
   "gate": {
     "pyqSubject": "db",
-    "notesSubject": null
+    "notesSubject": "dbms",
+    "syllabus": "gate-cs"
   },
   "zones": [
     {
@@ -57,7 +58,18 @@
       "pyqTopics": [
         "db/er"
       ],
-      "xpReward": 50
+      "xpReward": 50,
+      "syllabus": [
+        "gate-cs:db.er-model"
+      ],
+      "lessons": [
+        "files-to-databases",
+        "three-levels",
+        "entities-attributes",
+        "relationships",
+        "weak-entities",
+        "extended-er"
+      ]
     },
     {
       "id": "er-to-relational",
@@ -89,7 +101,14 @@
         "many-to-many",
         "multivalued"
       ],
-      "xpReward": 50
+      "xpReward": 50,
+      "syllabus": [
+        "gate-cs:db.er-model"
+      ],
+      "lessons": [
+        "er-to-tables",
+        "fewest-tables"
+      ]
     },
     {
       "id": "relational-model",
@@ -120,7 +139,16 @@
         "referential",
         "schema"
       ],
-      "xpReward": 50
+      "xpReward": 50,
+      "syllabus": [
+        "gate-cs:db.relational-model-relational-algebra-tupl",
+        "gate-cs:db.integrity-constraints"
+      ],
+      "lessons": [
+        "relations",
+        "foreign-keys",
+        "referential-actions"
+      ]
     },
     {
       "id": "keys",
@@ -148,7 +176,13 @@
         "superkey",
         "keys"
       ],
-      "xpReward": 50
+      "xpReward": 50,
+      "syllabus": [
+        "gate-cs:db.integrity-constraints"
+      ],
+      "lessons": [
+        "keys"
+      ]
     },
     {
       "id": "relational-algebra",
@@ -171,7 +205,19 @@
       "pyqTopics": [
         "db/ra"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "syllabus": [
+        "gate-cs:db.relational-model-relational-algebra-tupl"
+      ],
+      "lessons": [
+        "select-project",
+        "set-operations",
+        "writing-queries",
+        "reading-queries",
+        "extended-algebra",
+        "estimating-sizes",
+        "optimisation"
+      ]
     },
     {
       "id": "joins-division",
@@ -199,7 +245,17 @@
         "division",
         "cardinality"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "syllabus": [
+        "gate-cs:db.relational-model-relational-algebra-tupl"
+      ],
+      "lessons": [
+        "joins",
+        "join-sizes",
+        "outer-joins",
+        "division",
+        "nested-loop-joins"
+      ]
     },
     {
       "id": "relational-calculus",
@@ -227,7 +283,15 @@
         "calculus",
         "expressive"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "syllabus": [
+        "gate-cs:db.relational-model-relational-algebra-tupl"
+      ],
+      "lessons": [
+        "tuple-calculus",
+        "for-all",
+        "safe-queries"
+      ]
     },
     {
       "id": "sql",
@@ -251,7 +315,20 @@
       "pyqTopics": [
         "db/sql"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "syllabus": [
+        "gate-cs:db.relational-model-relational-algebra-tupl"
+      ],
+      "lessons": [
+        "sql/how-a-query-runs",
+        "sql/null-logic",
+        "sql/inner-join",
+        "sql/outer-joins",
+        "sql/algebra-to-sql",
+        "sql/constraints",
+        "sql/foreign-keys",
+        "sql/insert-update-delete"
+      ]
     },
     {
       "id": "sql-aggregation",
@@ -279,7 +356,14 @@
         "group",
         "having"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "syllabus": [
+        "gate-cs:db.relational-model-relational-algebra-tupl"
+      ],
+      "lessons": [
+        "sql/group-by",
+        "sql/having"
+      ]
     },
     {
       "id": "nested-queries",
@@ -310,7 +394,18 @@
         "correlated",
         "view"
       ],
-      "xpReward": 80
+      "xpReward": 80,
+      "syllabus": [
+        "gate-cs:db.relational-model-relational-algebra-tupl"
+      ],
+      "lessons": [
+        "sql/scalar-subqueries",
+        "sql/in-any-all",
+        "sql/correlated-and-exists",
+        "sql/for-all",
+        "sql/set-operations",
+        "sql/with-queries"
+      ]
     },
     {
       "id": "functional-dependencies",
@@ -338,7 +433,17 @@
         "armstrong",
         "closure"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "lessons": [
+        "why-redundancy-hurts",
+        "dependencies",
+        "armstrong",
+        "closure",
+        "minimal-cover"
+      ],
+      "syllabus": [
+        "gate-cs:db.normal-forms"
+      ]
     },
     {
       "id": "candidate-keys",
@@ -366,7 +471,14 @@
         "superkey",
         "attribute-closure"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "syllabus": [
+        "gate-cs:db.normal-forms"
+      ],
+      "lessons": [
+        "candidate-keys",
+        "counting-superkeys"
+      ]
     },
     {
       "id": "normalization",
@@ -389,7 +501,13 @@
       "pyqTopics": [
         "db/normalization"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "syllabus": [
+        "gate-cs:db.normal-forms"
+      ],
+      "lessons": [
+        "first-second-form"
+      ]
     },
     {
       "id": "normal-forms",
@@ -421,7 +539,16 @@
         "1nf",
         "normal"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "syllabus": [
+        "gate-cs:db.normal-forms"
+      ],
+      "lessons": [
+        "third-form",
+        "bcnf",
+        "highest-form",
+        "multivalued"
+      ]
     },
     {
       "id": "decomposition",
@@ -448,7 +575,15 @@
         "lossless",
         "dependency-preservation"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "syllabus": [
+        "gate-cs:db.normal-forms"
+      ],
+      "lessons": [
+        "lossless-join",
+        "dependency-preservation",
+        "decomposition"
+      ]
     },
     {
       "id": "transactions",
@@ -471,7 +606,14 @@
       "pyqTopics": [
         "db/transactions"
       ],
-      "xpReward": 140
+      "xpReward": 140,
+      "syllabus": [
+        "gate-cs:db.transactions-and-concurrency-control"
+      ],
+      "lessons": [
+        "acid",
+        "anomalies"
+      ]
     },
     {
       "id": "serializability",
@@ -499,7 +641,16 @@
         "precedence",
         "schedule"
       ],
-      "xpReward": 140
+      "xpReward": 140,
+      "syllabus": [
+        "gate-cs:db.transactions-and-concurrency-control"
+      ],
+      "lessons": [
+        "conflicts",
+        "conflict-serializability",
+        "counting-schedules",
+        "view-serializability"
+      ]
     },
     {
       "id": "recoverability",
@@ -528,7 +679,13 @@
         "cascad",
         "strict"
       ],
-      "xpReward": 140
+      "xpReward": 140,
+      "syllabus": [
+        "gate-cs:db.transactions-and-concurrency-control"
+      ],
+      "lessons": [
+        "recoverability"
+      ]
     },
     {
       "id": "concurrency-control",
@@ -561,7 +718,16 @@
         "wound",
         "deadlock"
       ],
-      "xpReward": 140
+      "xpReward": 140,
+      "syllabus": [
+        "gate-cs:db.transactions-and-concurrency-control"
+      ],
+      "lessons": [
+        "locks",
+        "two-phase-locking",
+        "deadlocks",
+        "timestamp-ordering"
+      ]
     },
     {
       "id": "recovery",
@@ -591,7 +757,15 @@
         "durability",
         "recovery"
       ],
-      "xpReward": 140
+      "xpReward": 140,
+      "syllabus": [
+        "gate-cs:db.transactions-and-concurrency-control"
+      ],
+      "lessons": [
+        "write-ahead-log",
+        "undo-redo",
+        "checkpoints"
+      ]
     },
     {
       "id": "file-organization",
@@ -623,7 +797,18 @@
         "multilevel",
         "disk"
       ],
-      "xpReward": 170
+      "xpReward": 170,
+      "syllabus": [
+        "gate-cs:db.file-organization-indexing-e-g-b-and-b-t"
+      ],
+      "lessons": [
+        "disks-and-pages",
+        "records-in-blocks",
+        "file-organisations",
+        "index-kinds",
+        "index-sizes",
+        "hash-indexes"
+      ]
     },
     {
       "id": "b-trees",
@@ -651,7 +836,14 @@
         "b-tree",
         "B-tree"
       ],
-      "xpReward": 170
+      "xpReward": 170,
+      "syllabus": [
+        "gate-cs:db.file-organization-indexing-e-g-b-and-b-t"
+      ],
+      "lessons": [
+        "b-trees",
+        "b-tree-deletion"
+      ]
     },
     {
       "id": "bplus-trees",
@@ -681,7 +873,16 @@
         "B+",
         "b+"
       ],
-      "xpReward": 170
+      "xpReward": 170,
+      "syllabus": [
+        "gate-cs:db.file-organization-indexing-e-g-b-and-b-t"
+      ],
+      "lessons": [
+        "bplus-trees",
+        "bplus-search",
+        "bplus-insertion",
+        "bplus-deletion"
+      ]
     }
   ]
 }

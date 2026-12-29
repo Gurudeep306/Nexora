@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Names that stand there twice",
+  "hint": "A group with more than one row is a repeated value.",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT name, count(*)\nFROM passenger\nGROUP BY name\nHAVING count(*) > 1"
+  }
+}

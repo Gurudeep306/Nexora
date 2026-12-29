@@ -9,7 +9,7 @@ import { layoutRun, measureFrames, textWidth, union } from '../layout.ts'
 import type { Lesson } from '../model.ts'
 import { layoutRecords } from './records/layout.ts'
 import { isRecords } from './records/picture.ts'
-import { offered, type CompilerSpec, type View, type Views } from './view.ts'
+import { firstInput, offered, type CompilerSpec, type View, type Views } from './view.ts'
 import { views as pipeline } from './views/pipeline.ts'
 import { views as lexer } from './views/lexer.ts'
 import { views as repair } from './views/repair.ts'
@@ -118,7 +118,14 @@ export function viewProblems(view: View, data: Record<string, unknown>, check: (
           if (x?.show) out.push(...check(x.show))
         }
     }
-    if (view.make) for (const i of offered(view.controls?.(data) ?? [])) out.push(...check(view.make(data, i)).map((p) => `${JSON.stringify(i)}: ${p}`))
+    const controls = view.controls?.(data) ?? []
+    const goals = view.goals?.(data) ?? []
+    if (goals.length > 4) out.push(`${goals.length} goals; at most 4`)
+    for (const g of goals) {
+      if (g.met(firstInput(controls))) out.push(`the goal “${g.ask}” is reached before the reader has done anything`)
+      if (!g.met(g.solution)) out.push(`the goal “${g.ask}” is not reached by its own solution`)
+    }
+    if (view.make) for (const i of [...offered(controls), ...goals.map((g) => g.solution)]) out.push(...check(view.make(data, i)).map((p) => `${JSON.stringify(i)}: ${p}`))
   } catch (e) {
     out.push((e as Error).message)
   }

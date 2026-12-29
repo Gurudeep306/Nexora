@@ -104,3 +104,42 @@ test('the laptop has a screen to paint on, and each key that can be tapped lies 
   for (const l of LETTERS) { const k = keySpot(l); assert.ok(Math.abs(k.x) + k.w / 2 < 6.15 && k.y > -0.6 && k.y < 4.1, l); }
   assert.equal(keySpot('é'), null);
 });
+
+test('the hard disk: the head meets the start of the sector exactly when the wait is over', async () => {
+  const { plan, spent, row, next, at: radius, LAB, TURN, seekTime } = await load('rules/reads.ts');
+  const { headAt, numberOf, placeOf } = await load('rules/disk.ts');
+  const mod = (a) => ((a % 360) + 360) % 360;
+  for (const from of [0, 3, 7]) for (const turned of [0, 41.5, 300]) for (let n = 0; n < 512; n += 37) {
+    const [c, h, s] = placeOf(n, LAB);
+    const [leg] = plan([{ c, h, s }], from, turned);
+    const under = headAt(radius(c)) + turned + (360 * (leg.seek + leg.wait)) / TURN;
+    const off = mod(under - s * 45 + 180) - 180;
+    assert.ok(Math.abs(off) < 1e-6, `${n}: ${off}`);
+    assert.ok(leg.wait >= 0 && leg.wait < TURN);
+    assert.equal(leg.seek, seekTime(from, c));
+    const after = next({ c, h, s });
+    assert.equal(numberOf([after.c, after.h, after.s], LAB), (n + 1) % 512);
+  }
+  // In a row: one seek, one wait, and nothing between the sectors, also when the head changes.
+  const legs = plan(row({ c: 3, h: 0, s: 5 }, 6), 0, 12);
+  assert.deepEqual(legs.map((l) => l.h), [0, 0, 0, 1, 1, 1]);
+  for (const l of legs.slice(1)) assert.ok(l.seek + l.wait < 1e-9);
+  assert.ok(Math.abs(spent(legs) - (legs[0].seek + legs[0].wait + (6 * TURN) / 8)) < 1e-9);
+});
+
+test('the cells of a DRAM: refreshed in time nothing is lost, and what is lost stays lost', async () => {
+  const { fresh, pass, lost, open, HALF_MS, PERIOD_MS } = await load('rules/dram.ts');
+  const bits = [[1, 0, 1], [0, 1, 1], [1, 1, 0], [0, 0, 1]];
+  let c = fresh(bits);
+  for (let t = 0; t < 1000; t += 13) { c = pass(c, 13, true); assert.equal(lost(c).length, 0, `${t}`); assert.ok(Math.min(...c.full.flat().filter(Boolean)) >= 0.5 ** ((PERIOD_MS + 13) / HALF_MS)); }
+  assert.ok(Math.abs(c.time - 1001) < 1e-6);
+  assert.equal(lost(pass(fresh(bits), HALF_MS - 1, false)).length, 0);
+  c = pass(fresh(bits), HALF_MS + 1, false);
+  assert.equal(lost(c).length, 7);
+  assert.equal(lost(pass(c, 200, true)).length, 7);
+  // A read gives the bits and fills them up; writing one bit keeps the others of the row.
+  const r = open(pass(fresh(bits), 50, false), 1);
+  assert.deepEqual([r.bits, r.cells.full[1]], [[0, 1, 1], [0, 1, 1]]);
+  const w = open(r.cells, 1, { 0: 1 });
+  assert.deepEqual([w.bits, w.cells.meant[1], lost(w.cells)], [[1, 1, 1], [1, 1, 1], []]);
+});

@@ -1,0 +1,54 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "Bookings of nobody",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE passenger (\n  pid integer PRIMARY KEY,\n  name text\n);\nINSERT INTO passenger VALUES (1, 'Asha'), (5, 'Divya');\nCREATE TABLE booking (pnr integer PRIMARY KEY, pid integer);\nINSERT INTO booking VALUES (4101, 1), (4108, 5);",
+    "script": [
+      "INSERT INTO booking VALUES (4121, 42)",
+      "DELETE FROM passenger WHERE pid = 5"
+    ],
+    "watch": {
+      "passenger": "SELECT * FROM passenger ORDER BY pid",
+      "booking": "SELECT * FROM booking ORDER BY pnr"
+    },
+    "start": "pid says who has booked. Passenger 5 is Divya: the arrow is in your head, and not in the database.",
+    "say": [
+      {
+        "title": "Passenger 42",
+        "why": "A slip of the finger. There is no passenger 42, and the table takes the row all the same.",
+        "marks": {
+          "booking:4121": "no"
+        },
+        "links": [
+          [
+            "booking:4101",
+            "passenger:1",
+            "seen"
+          ],
+          [
+            "booking:4108",
+            "passenger:5",
+            "seen"
+          ]
+        ]
+      },
+      {
+        "title": "Divya closes her account",
+        "why": "Her row goes, her booking stays. The number 5 leads nowhere now. Such a row is called an orphan.",
+        "marks": {
+          "booking:4108": "no",
+          "booking:4121": "no"
+        },
+        "links": [
+          [
+            "booking:4101",
+            "passenger:1",
+            "seen"
+          ]
+        ]
+      }
+    ]
+  }
+}

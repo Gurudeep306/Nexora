@@ -1,0 +1,18 @@
+{
+  "kind": "database",
+  "view": "dependencies/overlap",
+  "title": "One set, counted twice",
+  "hint": "Which set holds both keys?",
+  "data": {
+    "tables": [
+      {
+        "name": "t",
+        "schema": "ABC",
+        "keys": [
+          "A",
+          "B"
+        ]
+      }
+    ]
+  }
+}

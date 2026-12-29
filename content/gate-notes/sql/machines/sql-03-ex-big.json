@@ -1,0 +1,22 @@
+{
+  "kind": "sql",
+  "view": "rows/errors",
+  "title": "Where integer ends",
+  "hint": "integer goes to 2,147,483,647.",
+  "data": {
+    "db": "railway",
+    "broken": [
+      {
+        "name": "views",
+        "means": "integer times integer must be an integer again, and this one is too large.",
+        "say": "bigint has room for 19 digits. One side is enough."
+      }
+    ],
+    "script": [
+      "SELECT 2000000 * 2000 AS views"
+    ],
+    "asks": {
+      "0": "SELECT 2000000::bigint * 2000 AS views"
+    }
+  }
+}

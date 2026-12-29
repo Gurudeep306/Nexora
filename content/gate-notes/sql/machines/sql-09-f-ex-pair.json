@@ -1,0 +1,48 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "An arrow of two columns",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE seat (train_no integer, seat_no text, PRIMARY KEY (train_no, seat_no));\nINSERT INTO seat VALUES (29101, 'C1-12'), (29205, 'B2-17');\nCREATE TABLE b (pnr integer PRIMARY KEY, train_no integer, seat_no text, FOREIGN KEY (train_no, seat_no) REFERENCES seat);",
+    "script": [
+      "INSERT INTO b VALUES (1, 29101, 'C1-12')",
+      "INSERT INTO b VALUES (2, 29101, 'B2-17')",
+      "INSERT INTO b VALUES (3, 77777, NULL)"
+    ],
+    "watch": {
+      "seat": "SELECT * FROM seat ORDER BY train_no",
+      "b": "SELECT * FROM b ORDER BY pnr"
+    },
+    "keys": {
+      "seat": [
+        "train_no",
+        "seat_no"
+      ]
+    },
+    "start": "FOREIGN KEY (train_no, seat_no) REFERENCES seat: the pair must be there.",
+    "say": [
+      {
+        "title": "The pair is there",
+        "why": "Both values stand in one row of seat.",
+        "links": [
+          [
+            "b:1",
+            "seat:29101/C1-12"
+          ]
+        ]
+      },
+      {
+        "title": "Each value is there, the pair is not",
+        "why": "29101 stands in one row and B2-17 in another. Refused."
+      },
+      {
+        "title": "One part is NULL",
+        "why": "Then nothing is looked up, and even train 77777 gets in. That is why train_no needs an arrow of its own.",
+        "marks": {
+          "b:3": "unknown"
+        }
+      }
+    ]
+  }
+}

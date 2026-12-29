@@ -1,0 +1,5 @@
+{
+  "title": "Window functions",
+  "summary": "Keep every row and still see its group: totals beside rows, ranks, the row before, running totals and moving averages.",
+  "flow": true
+}

@@ -49,7 +49,8 @@ A part may split or join lessons inside its own chapters when its plan is better
 
 ## Branches
 
-- **The shared branch is `claude/project-thread-bsfq9u`** until its pull request is merged, `main` after that. Start yours from it.
+- **The shared branch is `claude/project-thread-bsfq9u`.** Start yours from it. The base (pull request 856) went live on 2026-12-26; the branch stays the place
+  where the parts meet, and the base keeps it level with `main`.
 - Push after every finished lesson. Unpushed work is lost when a session stops.
 - **Parts do not merge to `main`** and open no pull request there: report the branch and what is finished. The base merges it in, builds the shared files and
   releases. The subject is `hidden` (staff only) until all parts are in.
@@ -60,6 +61,9 @@ A part may split or join lessons inside its own chapters when its plan is better
 - DBMS teaches: relational model, algebra, normal forms, storage and indexes as structures, the theory of schedules, locks, MVCC and recovery, how an optimiser works.
 - SQL teaches: every statement, reading a real plan, choosing an index for a query, transaction commands and isolation levels tried in two sessions.
 - Say in one line where the other half is. Do not teach it twice.
+- **DBMS chapter 6 is SQL lessons**, shown there through `shared` (`README.md` §2), never copied: how-a-query-runs, null-logic, inner-join, outer-joins, group-by,
+  having, scalar-subqueries, in-any-all, correlated-and-exists, for-all, set-operations, with-queries, algebra-to-sql, constraints, foreign-keys, insert-update-delete. Their
+  main example is the train bookings (`client/src/sql/data/railway.sql`). Keep these slugs.
 
 **Two sessions (part G).** PostgreSQL in the browser has one connection, so it cannot show two people at once. Use the repo's own database, NexoraDB
 (`client/src/engineering/engines/db/`, its README): it runs two sessions with locks and MVCC, step by step. Say in the lesson that this is our model, and check

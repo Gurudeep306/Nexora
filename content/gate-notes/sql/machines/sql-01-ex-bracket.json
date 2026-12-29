@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Brackets do not help",
+  "hint": "The brackets belong to dept_id, not to DISTINCT.",
+  "data": {
+    "db": "college",
+    "names": [
+      "With brackets",
+      "Without them"
+    ],
+    "asks": {
+      "a": "SELECT DISTINCT (dept_id), name\nFROM student\nORDER BY dept_id, name",
+      "b": "SELECT DISTINCT dept_id, name\nFROM student\nORDER BY dept_id, name"
+    },
+    "lit": [
+      [
+        "DISTINCT (dept_id), name"
+      ],
+      [
+        "DISTINCT dept_id, name"
+      ]
+    ],
+    "say": [
+      "It looks as if only dept_id must be different. It is not so: CS comes three times.",
+      "The same answer. (dept_id) is just dept_id in brackets, as (5) is 5.",
+      "DISTINCT is not a function. It stands behind SELECT and compares all columns of the answer."
+    ]
+  }
+}

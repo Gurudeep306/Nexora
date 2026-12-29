@@ -1,0 +1,54 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "Changing numbers on both sides",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE passenger (\n  pid integer PRIMARY KEY,\n  name text\n);\nINSERT INTO passenger VALUES (1, 'Asha'), (5, 'Divya');\nCREATE TABLE booking (\n  pnr integer PRIMARY KEY,\n  pid integer REFERENCES passenger,\n  train_no integer\n);\nINSERT INTO booking VALUES (4101, 1, 29101), (4108, 5, 29101), (4110, 5, 29417);",
+    "script": [
+      "UPDATE booking SET pid = 1 WHERE pnr = 4110",
+      "UPDATE booking SET pid = 7 WHERE pnr = 4101",
+      "UPDATE passenger SET pid = 9 WHERE pid = 5"
+    ],
+    "watch": {
+      "passenger": "SELECT * FROM passenger ORDER BY pid",
+      "booking": "SELECT * FROM booking ORDER BY pnr"
+    },
+    "soft": {
+      "booking": [
+        "train_no"
+      ]
+    },
+    "start": "Three updates: two of the arrow, one of its end.",
+    "say": [
+      {
+        "title": "To another passenger",
+        "why": "1 exists. The arrow of 4110 now ends at Asha.",
+        "links": [
+          [
+            "booking:4110",
+            "passenger:1"
+          ]
+        ]
+      },
+      {
+        "title": "To nobody",
+        "why": "7 does not exist: refused, just as at an INSERT.",
+        "lit": [
+          "pid = 7"
+        ]
+      },
+      {
+        "title": "The end of an arrow moves away",
+        "why": "4108 points at 5. If 5 became 9, it would point at nothing: refused, just as at a DELETE.",
+        "links": [
+          [
+            "booking:4108",
+            "passenger:5",
+            "bad"
+          ]
+        ]
+      }
+    ]
+  }
+}

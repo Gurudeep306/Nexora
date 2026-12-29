@@ -2272,7 +2272,7 @@
           "reason": "Several attributes can share one domain (e.g. two INTEGER columns), so the number of distinct domains can be smaller than the degree."
         }
       ],
-      "shortcut": "Degree ↔ columns, cardinality ↔ rows.",
+      "shortcut": "Cover the rows. The columns of the heading remain: degree, or arity, is the number of attributes. B is the cardinality, and C (all cells) has no name.\n\n- **Works when:** a size of a **relation** is asked.\n- **Fails when:** the question is about the degree of a **relationship** in an ER diagram: there it is the number of entity sets.",
       "pitfalls": [
         "Swapping degree and cardinality.",
         "Thinking domains, not attributes, define arity — two attributes may share the same domain."
@@ -9591,7 +9591,7 @@
         "number": 2,
         "matchesKey": true
       },
-      "shortcut": "Scan for F rows with marks strictly above 65: 70 and 80 → 2.",
+      "shortcut": "Start with the test that is quickest to see. Three rows have F: marks 70, 80 and 65. Then look at the limit: 65 is **not** more than 65, so this row goes. 2 rows stay. The name Aliya comes twice, and both rows count.\n\n- **Works when:** the tests are joined with `AND`. Each one only has to look at the rows that are left.\n- **Fails when:** they are joined with `OR`. A row that fails the first test may pass the second.",
       "pitfalls": [
         "Reading $>$ as $\\ge$ and including Swati (65): gives 3.",
         "Treating the two \"Aliya\" rows as duplicates: SELECT * returns both (and they differ in rollNum and marks)."
@@ -9687,7 +9687,7 @@
         "number": 6,
         "matchesKey": true
       },
-      "shortcut": "$2500$ data blocks $/\\ 51$ entries per index block $\\approx50$ index blocks → $\\lceil\\log_2 50\\rceil=6$.",
+      "shortcut": "10 records in a block: 2500 file blocks, 2500 entries of 20 bytes. $\\lfloor 1024/20 \\rfloor = 51$, $\\lceil 2500/51 \\rceil = 50$ blocks. $2^5 < 50 \\le 2^6$: **6**.\n\n- **Works when:** the question asks which block **may contain** the record.\n- **Fails when:** the record itself must be retrieved. Then it is 7.",
       "pitfalls": [
         "Indexing every record (dense): $\\lceil25000/51\\rceil=491$ blocks → 9. A primary index on an ordered file has one entry per block.",
         "Adding 1 for reading the data block: that gives 7, but the question stops at *identifying* the block.",

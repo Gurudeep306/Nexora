@@ -1599,7 +1599,8 @@
       "pitfalls": [
         "Reading “one-to-many” from B’s side; the relation is read from A to B as written."
       ],
-      "verification": "This matches the textbook rule: for a 1:N relationship, put the key of the “1” side into the table of the “N” side, preferring the side with total participation."
+      "verification": "This matches the textbook rule: for a 1:N relationship, put the key of the “1” side into the table of the “N” side, preferring the side with total participation.",
+      "shortcut": "Put one free cell at the end of a row of A. It is enough only if an A has at most one B: many-to-one. That leaves C and D. With total participation the cell is always filled, so C is the clean case.\n\n- **Works when:** the ratio is read from A to B.\n- **Fails when:** NULLs are allowed. Then a partial many-to-one (D) can be merged too. The question wants the case without NULLs."
     },
     "cse-2017-2-cs-18": {
       "approach": "A connected UDP socket fixes one default peer address; calling connect again just replaces (or clears) that address.",
@@ -1693,7 +1694,8 @@
       "pitfalls": [
         "Assuming that deleting $\\langle 3, 8\\rangle$ cascades to T2 row $R = 8$ and then to T1 rows with $Q = 8$; the cascade direction is from the referenced table to the referencing table, and T2's action is SET NULL."
       ],
-      "verification": "Q = 8 in T1 refers to R = 8 in T2; deleting the T1 row (a referencing row) never deletes the T2 row it points to."
+      "verification": "Q = 8 in T1 refers to R = 8 in T2; deleting the T1 row (a referencing row) never deletes the T2 row it points to.",
+      "shortcut": "Who points at T1? Only T2.S, and that arrow says **set null** on delete. No row of T2 goes, so nothing can come back to T1: **0** more.\n\n- **Works when:** only the first arrow matters, because the wave ends there.\n- **Fails when:** S were on delete cascade. Then (8, 3) of T2 goes, and with it all T1 rows with Q = 8."
     },
     "cse-2017-2-cs-20": {
       "approach": "IPv4 options take at most 40 bytes; the record route option spends 3 bytes on type, length and pointer, and each address takes 4 bytes.",
@@ -3606,7 +3608,8 @@
         "Forgetting the serial schedule $T_1 T_2$.",
         "Counting only the two serial schedules."
       ],
-      "verification": "Complement: non-serializable schedules have $r_1(Y)$ before $w_2(Y)$ and $r_2(Y)$ before $w_1(Y)$; $70 - 54 = 16$ of them."
+      "verification": "Complement: non-serializable schedules have $r_1(Y)$ before $w_2(Y)$ and $r_2(Y)$ before $w_1(Y)$; $70 - 54 = 16$ of them.",
+      "shortcut": "Only $Y$ is shared. $T_1$ first: $w_1(Y)$ is the last step of $T_1$ and $r_2(Y)$ the first of $T_2$, so 1 schedule. $T_2$ first: $w_2(Y)$ before $r_1(Y)$, with 0, 1 or 2 steps of $T_1$ in front: $15 + 20 + 18 = 53$. Together 54.\n\n- **Works when:** there is one shared item, so one condition for each direction.\n- **Fails when:** a second item is shared. Then both conditions must hold at once, and you fill the grid instead."
     },
     "cse-2017-2-cs-45": {
       "approach": "Compute the average read time separately for instruction fetches (I-cache → L2 → memory) and operand fetches (D-cache → L2 → memory) using the hierarchical formula $T = t_1 + (1-h_1)(t_2 + (1-h_2)t_m)$, then weight them 60 : 40.",
@@ -3671,7 +3674,7 @@
         "number": 7,
         "matchesKey": true
       },
-      "shortcut": "`> ANY` ≡ `> MIN`, `> ALL` ≡ `> MAX` (and `> ALL` of an empty set is always true).",
+      "shortcut": "No row for Spain: `> ALL` of nothing is true, cross it out. Germany's smallest is 10: `> ANY` means more than 10. Thirteen rows, six of them with exactly 10: $13 - 6 = 7$.\n\n- **Works when:** the list for `ANY` has a value and no `NULL`: use its minimum.\n- **Fails when:** you put `max` in place of `ALL` on the empty list. `max` gives `NULL`, and the answer would be 0.",
       "pitfalls": [
         "Treating `> ALL (empty)` as false (that would give 0).",
         "Using `>=` and counting the 10-goal players."
@@ -3774,7 +3777,8 @@
       "pitfalls": [
         "Dividing 512 by (8 + 2) = 51.2 → 51, which forgets that an internal node has one more pointer than keys."
       ],
-      "verification": "$p = 52$: $52\\cdot2 + 51\\cdot8 = 104 + 408 = 512$ fits exactly; $p = 53$ needs $106 + 416 = 522 > 512$."
+      "verification": "$p = 52$: $52\\cdot2 + 51\\cdot8 = 104 + 408 = 512$ fits exactly; $p = 53$ needs $106 + 416 = 522 > 512$.",
+      "shortcut": "Lend one key to the block and divide by a pointer and a key: $(512 + 8)/(2 + 8) = 520/10 = 52$. It divides without a rest, so the block is filled exactly.\n\n- **Works when:** order means the most children of an inner node.\n- **Fails when:** you divide 512 by 10. That gives 51 and forgets the last pointer."
     },
     "cse-2017-2-cs-50": {
       "approach": "Build the Huffman tree by repeatedly merging the two smallest probabilities, read off each code length (depth), and compute $100 \\times \\sum p_i \\ell_i$.",

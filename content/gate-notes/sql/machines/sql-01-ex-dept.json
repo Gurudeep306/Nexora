@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "One value for every row",
+  "hint": "8 students, so 8 values. CS stands there three times.",
+  "data": {
+    "db": "college",
+    "sql": "SELECT dept_id\nFROM student"
+  }
+}

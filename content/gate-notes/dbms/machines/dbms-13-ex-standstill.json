@@ -1,0 +1,9 @@
+{
+  "kind": "database",
+  "view": "locking/manager",
+  "title": "Two phases, and nobody moves",
+  "data": {
+    "run": "w1(A) w2(B) w1(B) w2(A) c1 c2",
+    "protocol": "rigorous"
+  }
+}

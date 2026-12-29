@@ -1,0 +1,16 @@
+{
+  "kind": "database",
+  "view": "beyond/lag",
+  "title": "Both followers are quick",
+  "data": {
+    "delays": [
+      10,
+      40
+    ],
+    "from": "1 seat",
+    "to": "0 seats",
+    "at": 60,
+    "on": 2,
+    "fixed": true
+  }
+}

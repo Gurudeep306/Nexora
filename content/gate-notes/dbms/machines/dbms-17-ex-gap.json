@@ -1,0 +1,9 @@
+{
+  "kind": "database",
+  "view": "slow/one",
+  "title": "The day alone, with an index that begins with the train",
+  "data": {
+    "query": 1,
+    "index": "train_no, day"
+  }
+}

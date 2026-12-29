@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "DISTINCT inside the brackets, or outside",
+  "hint": "Seven students have a department, and there are three departments.",
+  "data": {
+    "db": "college",
+    "names": [
+      "Outside",
+      "Inside"
+    ],
+    "asks": {
+      "a": "SELECT DISTINCT count(dept_id)\nFROM student",
+      "b": "SELECT count(DISTINCT dept_id)\nFROM student"
+    },
+    "lit": [
+      [
+        "DISTINCT"
+      ],
+      [
+        "DISTINCT"
+      ]
+    ],
+    "say": [
+      "First everything is counted: 7. Then DISTINCT removes repeated rows of the answer, and one row has no copy.",
+      "Now repeated values are left out before the counting. CS, EE and ME remain.",
+      "Both run without an error. Only the place of one word is different."
+    ]
+  }
+}

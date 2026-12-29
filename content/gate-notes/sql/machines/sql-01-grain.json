@@ -1,0 +1,145 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "What one row of enrolled says",
+  "hint": "Finish the sentence “One row is …” before you count anything.",
+  "data": {
+    "db": "college",
+    "keys": {
+      "enrolled": [
+        "roll",
+        "course_id"
+      ]
+    },
+    "asks": {
+      "student": "SELECT roll, name FROM student WHERE roll <= 3 ORDER BY roll",
+      "enrolled": "SELECT roll, course_id, marks FROM enrolled WHERE roll <= 3 AND course_id IN ('C1', 'C3') ORDER BY roll, course_id",
+      "course": "SELECT course_id, title FROM course WHERE course_id IN ('C1', 'C3') ORDER BY course_id"
+    },
+    "steps": [
+      {
+        "title": "A table with a dry name",
+        "text": "Five rows. Are these five students? Count the names: there are only three.",
+        "show": [
+          "enrolled"
+        ]
+      },
+      {
+        "title": "Read one row aloud",
+        "text": "“Student 1, in course C1, has 88 marks.” The row needs a student and a course to make sense.",
+        "show": [
+          {
+            "of": "student",
+            "lit": {
+              "1": "seen"
+            }
+          },
+          {
+            "of": "enrolled",
+            "lit": {
+              "1/C1": "now"
+            }
+          },
+          {
+            "of": "course",
+            "lit": {
+              "C1": "seen"
+            }
+          }
+        ],
+        "links": [
+          [
+            "student:1",
+            "enrolled:1/C1"
+          ],
+          [
+            "enrolled:1/C1",
+            "course:C1"
+          ]
+        ]
+      },
+      {
+        "title": "The next row: the same student",
+        "text": "Student 1 again, but in C3. So a row is not a student.",
+        "show": [
+          {
+            "of": "student",
+            "lit": {
+              "1": "seen"
+            }
+          },
+          {
+            "of": "enrolled",
+            "lit": {
+              "1/C3": "now"
+            }
+          },
+          {
+            "of": "course",
+            "lit": {
+              "C3": "seen"
+            }
+          }
+        ],
+        "links": [
+          [
+            "student:1",
+            "enrolled:1/C3"
+          ],
+          [
+            "enrolled:1/C3",
+            "course:C3"
+          ]
+        ]
+      },
+      {
+        "title": "And another: the same course",
+        "text": "C1 again, but for student 2. So a row is not a course either.",
+        "show": [
+          {
+            "of": "student",
+            "lit": {
+              "2": "seen"
+            }
+          },
+          {
+            "of": "enrolled",
+            "lit": {
+              "2/C1": "now"
+            }
+          },
+          {
+            "of": "course",
+            "lit": {
+              "C1": "seen"
+            }
+          }
+        ],
+        "links": [
+          [
+            "student:2",
+            "enrolled:2/C1"
+          ],
+          [
+            "enrolled:2/C1",
+            "course:C1"
+          ]
+        ]
+      },
+      {
+        "title": "Now say the sentence",
+        "text": "One row is one student in one course. Counting rows counts these pairs, not people.",
+        "show": [
+          {
+            "of": "enrolled",
+            "lit": {
+              "roll": "now",
+              "course_id": "now"
+            }
+          }
+        ],
+        "result": "one row = one student in one course"
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "Two columns change places",
+  "hint": "Read the old row, then write the new one. The order of the assignments does not matter.",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE trip (id integer PRIMARY KEY, a text, b text);\nINSERT INTO trip VALUES (1, 'NDLS', 'JP'), (2, 'ADI', 'MMCT');",
+    "script": [
+      "UPDATE trip\nSET a = b, b = a"
+    ],
+    "watch": {
+      "trip": "SELECT * FROM trip ORDER BY id"
+    },
+    "start": "Start and end were typed the wrong way round. In most programming languages a swap needs a third variable.",
+    "say": [
+      {
+        "title": "Everything is written at once",
+        "why": "Each new value goes into its place. No third variable: the old row is still there while the new one is made.",
+        "read": {
+          "title": "All right sides are read first",
+          "why": "Both b and a are taken from the old row, before anything is written.",
+          "cells": [
+            "trip:1:a",
+            "trip:1:b",
+            "trip:2:a",
+            "trip:2:b"
+          ],
+          "lit": [
+            "= b",
+            "= a"
+          ]
+        },
+        "from": {
+          "trip:1:a": "trip:1:b",
+          "trip:1:b": "trip:1:a",
+          "trip:2:a": "trip:2:b",
+          "trip:2:b": "trip:2:a"
+        }
+      }
+    ]
+  }
+}

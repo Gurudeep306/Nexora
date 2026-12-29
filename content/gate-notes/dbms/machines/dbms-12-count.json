@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "schedules/ask",
+  "title": "Your turn: count them",
+  "data": {
+    "schedule": "r1(X) w2(X) r3(X) w1(Y) r2(Y)",
+    "what": "conflicts",
+    "ask": "How many pairs of steps conflict?"
+  }
+}

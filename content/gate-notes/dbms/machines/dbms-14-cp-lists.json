@@ -1,0 +1,21 @@
+{
+  "kind": "database",
+  "view": "recovery/pick",
+  "title": "Your turn: with a checkpoint",
+  "data": {
+    "log": "start T1; T1 X 5 8; start T2; commit T1; checkpoint; T2 Y 6 9; start T3; T3 X 8 1; commit T3",
+    "ask": "The crash comes now. Which transactions are in which list?",
+    "undo": [
+      "T2",
+      "T1, T2",
+      "T2, T3",
+      "none"
+    ],
+    "redo": [
+      "T3",
+      "T1, T3",
+      "T1",
+      "none"
+    ]
+  }
+}

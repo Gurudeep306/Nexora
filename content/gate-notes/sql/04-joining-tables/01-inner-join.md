@@ -16,7 +16,7 @@ sources:
 updated: "2026-12-25"
 ---
 
-It is the evening before the exam. The notice must say where each student sits: “Asha, Block A”. One table knows the names. Another knows the buildings.
+The Aravalli Express leaves at 06:10. The chart at the coach door must say who sits where: “C1-12, Asha Verma”. One table knows the seats. Another knows the names.
 **No table knows both.** Who puts them together?
 
 So far every answer came out of a single table. From here on, one question may need two.
@@ -24,9 +24,9 @@ So far every answer came out of a single table. From here on, one question may n
 Scope: **GATE 2027**, and the most asked topic in SQL interviews.
 
 :::why{#why}
-- **The problem:** 2,000 students must be told their building. The name stands in `student`, the building in `department`.
-- **The obvious way:** Write the building into the row of every student. Then one table is enough.
-- **Where it hurts:** “Block A” now stands in 600 rows. The department moves, 599 rows are changed, one is forgotten. From that day the database says two different things.
+- **The problem:** The chart needs seats with names. The seat stands in `booking`, the name in `passenger`.
+- **The obvious way:** Write name and phone of the passenger into every booking. Then one table is enough.
+- **Where it hurts:** Somebody with 40 bookings gets a new phone number. 39 rows are changed, one is forgotten. From that day the database says two different things.
 - **The idea:** Keep each fact in one place only. Put the tables together when a question is asked, just for that question. This is a **join**.
 :::
 
@@ -35,46 +35,46 @@ Scope: **GATE 2027**, and the most asked topic in SQL interviews.
 - **Pair:** One row of the first table beside one row of the second.
 - **Condition:** The test that says which pairs belong together. It stands after the word `ON`.
 - **Partner:** A row of the other table with which the condition is true.
-- **Foreign key:** A column whose value names a row of another table, as `student.dept_id` names a department.
-- **Alias:** A short name for a table inside one query: `student s`.
+- **Foreign key:** A column whose value names a row of another table, as `booking.pid` names a passenger.
+- **Alias:** A short name for a table inside one query: `booking b`.
 :::
 
 ## One wide table, and the day it goes wrong
 
-Take the obvious way for a moment. Each row carries the name of the student **and** the building. Then Computer Science moves to Block E.
+Take the obvious way for a moment. Each booking carries the name **and** the phone of the passenger. Then Asha gets a new number.
 
 :::machine{#fig-wide spec="sql-04-wide" depth="quick"}
 :::
 
-- The clerk changed the row of one student. Nothing in the table stopped this.
-- Now nobody can say where Computer Science is. Both answers stand in the database.
-- The cure is to write the building **once**, in the row of the department.
+- The clerk changed one booking. Nothing in the table stopped this.
+- Now nobody can say which number is right. Both stand in the database.
+- The cure is to write the phone **once**, in the row of the passenger.
 
-But then the student's row holds only `CS`. How do we get back to “Block A”?
+But then the booking holds only a number, `pid`. How do we get back to “Asha Verma”?
 
 ## Follow the value, by hand
 
-Do it on paper first. You want the building of Asha, and you have two lists.
+Do it on paper first. You want the name for booking 4101, and you have two lists.
 
 :::machine{#fig-by-hand spec="sql-04-by-hand" depth="quick"}
 :::
 
-1. Read the value in Asha's row that points away: `CS`.
+1. Read the value in the booking that points away: `pid` is 1.
 2. Look in the other table for the row that has this value.
-3. Put the two rows beside each other. Now name and building stand in one line.
-4. Do the same for the next student.
+3. Put the two rows beside each other. Now seat and name stand in one line.
+4. Do the same for the next booking.
 
 That is the whole join. In SQL you say only **what** belongs together, and the database finds the rows:
 
-:::sql{#sql-first db="college" title="Each student with the building"}
+:::sql{#sql-first db="railway" title="Each booking with the name"}
 ```sql
-SELECT s.name, d.building
-FROM student s
-JOIN department d ON d.dept_id = s.dept_id;
+SELECT b.pnr, p.name, b.train_no, b.seat_no
+FROM booking b
+JOIN passenger p ON p.pid = b.pid;
 ```
 :::
 
-There are 8 students, but only 7 rows. Zoya has no department yet, so she has no partner, and she is not on the notice. Keep this in mind: it is the most common surprise of a join.
+13 bookings, 13 rows. Asha stands in three of them. But of the 8 passengers one is missing: Zoya has never booked, so Zoya has no partner here. Keep this in mind: it is the most common surprise of a join.
 
 :::intuition{#picture title="Keep this picture" depth="quick"}
 Think of all possible pairs, then cross out the wrong ones. A database is cleverer than that and does not write them all down. But **the answer is always the same as if it had**.
@@ -197,22 +197,22 @@ Left are 1 and 2.
 What stands after `ON` is nearly always *foreign key = key*. A `NULL` in the foreign key is equal to nothing, so that row never finds a partner.
 
 ::::example{#ex-on level="easy" title="From the question to the query" depth="quick"}
-Print the title of each course with the name of its teacher.
+Print the number of each train with the city where it arrives.
 
 :::step{why="First find the tables. Each fact of the answer stands in exactly one."}
-The title is in `course`, the name in `teacher`.
+The number is in `train`, the city in `station`.
 :::
 
-:::step{why="Then the bridge: which column of one names a row of the other?"}
-`course.teacher_id` names a row of `teacher`.
+:::step{why="Then the bridge: which column of one names a row of the other? Here two columns could."}
+`from_code` and `to_code` both name a station. The question says **arrives**, so it is `to_code`.
 :::
 
 :::step{why="Now write it: tables, bridge, columns. SELECT is written first, but thought of last."}
-`FROM course c JOIN teacher t ON t.teacher_id = c.teacher_id`, then `SELECT c.title, t.name`.
+`FROM train t JOIN station s ON s.code = t.to_code`, then `SELECT t.train_no, s.city`.
 :::
 
 :::answer
-**5 rows.** There are 6 courses, but Robotics has no teacher yet.
+**6 rows**, one for each train: `to_code` is never `NULL`, so every train has a partner. Check: no train ends in Bhopal, and Bhopal is not in the answer.
 :::
 ::::
 
@@ -223,26 +223,26 @@ Underline the facts in the question and write the table beside each. Then write 
 
 - **Works when:** each fact stands in one table and a foreign key connects them.
 - **Fails when:** the tables do not touch. Then a third table lies between them, and its two bridges are needed.
-- **Example:** “names in Block A”: `student` and `department`, bridge `dept_id`, filter `building`.
+- **Example:** “names on train 29311”: `passenger` and `booking`, bridge `pid`, filter `train_no`.
 :::
 
-::::example{#ex-courses view="row" level="easy" title="A course without a teacher" adds="a NULL finds no partner" depth="quick"}
-Watch the query from above run. Which course is missing, and why?
+::::example{#ex-no-seat view="row" level="easy" title="A booking without a seat" adds="a NULL finds no partner" depth="quick"}
+Four bookings of one train are joined to its seats: `ON s.seat_no = b.seat_no`. Which booking is missing, and why?
 
-:::step{why="The join looks for a teacher whose id equals the value in the course."}
-Robotics has `NULL` there. `NULL = 'T1'` is not true, and neither is any other comparison.
+:::step{why="The join looks for a seat whose number equals the value in the booking."}
+4111 is on the waiting list and has `NULL` there. `NULL = 'C1-12'` is not true, and neither is any other comparison.
 :::
 
 :::answer
-**Robotics.** An inner join drops it without any message.
+**4111.** An inner join drops it without any message.
 :::
 
-:::machine{#fig-ex-courses spec="sql-04-ex-courses" depth="quick"}
+:::machine{#fig-ex-no-seat spec="sql-04-ex-no-seat" depth="quick"}
 :::
 ::::
 
 ::::example{#ex-comma view="row" level="medium" title="The old way: a comma and WHERE" adds="ON and WHERE give the same rows in an inner join" depth="quick"}
-Books and exams often write `FROM student s, department d WHERE s.dept_id = d.dept_id`. Is this another query?
+Books and exams often write `FROM train t, station s WHERE s.code = t.to_code`. Is this another query?
 
 :::step{why="The comma makes all pairs, and WHERE throws the wrong ones away."}
 What stays are the pairs for which the condition is true, exactly as with `ON`.
@@ -257,18 +257,18 @@ What stays are the pairs for which the condition is true, exactly as with `ON`.
 ::::
 
 ::::example{#ex-forgotten view="row" level="gate" title="The bridge is forgotten" adds="a wrong query whose answer looks right" depth="quick"}
-“Names of students in Block A with a cgpa above 8.5.” Somebody writes both filters, but not `s.dept_id = d.dept_id`. What comes out?
+“Passengers from Mumbai with a confirmed seat on train 29311.” Somebody writes all the filters, but not `b.pid = p.pid`. What comes out?
 
-:::step{why="Without the bridge every student meets every department in Block A."}
-Only one department is there, so nobody is repeated. The answer looks clean.
+:::step{why="Without the bridge every passenger from Mumbai meets every confirmed booking of the train."}
+There is only one such booking, so nobody is repeated. The answer looks clean.
 :::
 
-:::step{why="But nobody asked whether the student belongs to it."}
-Zoya has 8.8 and no department at all. She is on the list.
+:::step{why="But nobody asked whether the booking belongs to the passenger."}
+Meera has no booking on this train, and is on the list.
 :::
 
 :::answer
-**Asha, Divya and Zoya.** Zoya is wrong. In an exam, look for the bridge before you look at the filters.
+**Imran and Meera.** Meera is wrong. In an exam, look for the bridge before you look at the filters.
 :::
 
 :::machine{#fig-ex-forgotten spec="sql-04-ex-forgotten" depth="quick"}
@@ -340,14 +340,14 @@ Write the different values in a column. Beside each: how often left, how often r
 :::
 
 ::::example{#ex-key view="row" level="easy" title="A foreign key meets its key" adds="against a key, no row can be repeated" depth="quick"}
-8 students, one of them without a department. 4 departments, one of them without students. How many rows has the join on `dept_id`?
+13 bookings, 8 passengers. One passenger has never booked, and Asha has three bookings. How many rows has the join on `pid`?
 
-:::step{why="dept_id is the key of department, so a student has at most one partner."}
-Each of the 7 students with a department gives one row.
+:::step{why="pid is the key of passenger, so a booking has at most one partner. It is never NULL, so it has exactly one."}
+Each of the 13 bookings gives one row.
 :::
 
 :::answer
-**7 rows.** The number of departments does not matter.
+**13 rows.** The number of passengers does not matter.
 :::
 
 :::machine{#fig-ex-key spec="sql-04-ex-key" depth="quick"}
@@ -355,14 +355,14 @@ Each of the 7 students with a department gives one row.
 ::::
 
 ::::example{#ex-both view="row" level="medium" title="Repeated on both sides" adds="joining on a column that is a key on neither side" depth="quick"}
-Every student may choose a guide among the teachers of the own department. CS has 3 students and 3 teachers, EE 2 and 1, ME 2 and 1. How many rows has the list of all choices?
+Somebody wants the price beside each booking and joins `booking` to `fare` on `train_no` alone. Train 29417 has 2 bookings and 2 fares, one for each class. The other 11 bookings are on trains with a single fare. How many rows?
 
-:::step{why="dept_id is repeated in both tables, so multiply department by department."}
-$3 \cdot 3 + 2 \cdot 1 + 2 \cdot 1$.
+:::step{why="train_no is repeated in both tables, so multiply train by train."}
+$2 \cdot 2 = 4$ for 29417, and $11 \cdot 1 = 11$ for the others.
 :::
 
 :::answer
-**13 rows**, from 8 students and 5 teachers. Here this is wanted. In a sum of money it would be a mistake.
+**15 rows** for 13 bookings. Two of them now stand there with a second, wrong price, and a sum of money would be too high. The key of `fare` is (`train_no`, `class`), so the class must be in the condition as well.
 :::
 
 :::machine{#fig-ex-both spec="sql-04-ex-both" depth="quick"}

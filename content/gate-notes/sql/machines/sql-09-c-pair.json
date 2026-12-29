@@ -1,0 +1,46 @@
+{
+  "kind": "sql",
+  "view": "schema/gate",
+  "title": "One seat, once a day",
+  "hint": "The two values are compared together, as if they were one word.",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE sale (\n  pnr integer PRIMARY KEY,\n  day text,\n  seat_no text,\n  UNIQUE (day, seat_no)\n);\nINSERT INTO sale VALUES (4101, '15 Jan', 'C1-12');",
+    "of": "sale",
+    "script": [
+      "INSERT INTO sale VALUES (4102, '15 Jan', 'C1-13')",
+      "INSERT INTO sale VALUES (4103, '16 Jan', 'C1-12')",
+      "INSERT INTO sale VALUES (4104, '15 Jan', 'C1-12')",
+      "INSERT INTO sale VALUES (4105, '15 Jan', NULL), (4106, '15 Jan', NULL)"
+    ],
+    "watch": {
+      "sale": "SELECT * FROM sale ORDER BY pnr"
+    },
+    "start": "Seat C1-12 is sold for 15 January. The rule names two columns in one bracket.",
+    "say": [
+      {
+        "title": "The same day, another seat",
+        "why": "The pair (15 Jan, C1-13) is new.",
+        "rule": "UNIQUE (day, seat_no)"
+      },
+      {
+        "title": "The same seat, another day",
+        "why": "The pair (16 Jan, C1-12) is new. Both values were there before, but not together.",
+        "think": "C1-12 is in the table already. Is the row refused?",
+        "rule": "UNIQUE (day, seat_no)"
+      },
+      {
+        "title": "The same pair",
+        "why": "Both columns agree with the row of 4101. Now the rule says no.",
+        "rule": "UNIQUE (day, seat_no)",
+        "cell": "seat_no"
+      },
+      {
+        "title": "Two on the waiting list",
+        "why": "A pair with a NULL in it is never equal to another pair. The waiting list may be as long as it likes.",
+        "rule": "UNIQUE (day, seat_no)",
+        "cell": "seat_no"
+      }
+    ]
+  }
+}

@@ -2173,7 +2173,8 @@
           "reason": "Wrong projection and wrong connective."
         }
       ],
-      "verification": "Both are standard equivalences (cascade of σ and cascade of π)."
+      "verification": "Both are standard equivalences (cascade of σ and cascade of π).",
+      "shortcut": "Strike the inner $\\pi_{A2}$: the outer one decides, so C and D are out. Two tests one after the other are $\\wedge$, so B is out. **A** is left.\n\n- **Works when:** only $\\sigma$ and $\\pi$ stand in the chain and $A1 \\subset A2$.\n- **Fails when:** the two $\\sigma$ stand side by side with $\\cup$ between them. Then the tests join with $\\vee$."
     },
     "cse-2014-3-cs-22": {
       "approach": "By definition, an attribute is prime if it belongs to at least one candidate key.",
@@ -2224,7 +2225,8 @@
           "reason": "Attributes of other candidate keys are prime too."
         }
       ],
-      "verification": "Matches the textbook definition used for 2NF and 3NF."
+      "verification": "Matches the textbook definition used for 2NF and 3NF.",
+      "shortcut": "Take a table with the keys $AB$ and $AC$. $B$ is prime and not in every key: A is out. The primary key may be $AC$: D is out. So B, in **some** candidate key.\n\n- **Works when:** a definition is asked: test each option on one table with two keys.\n- **Fails when:** your example has a single key. Then A, B and D say the same."
     },
     "cse-2014-3-cs-23": {
       "approach": "Bit synchronisation (keeping the sender's and receiver's bit timing aligned) is a physical-layer function, not a data link layer one.",
@@ -2703,7 +2705,8 @@
           }
         ],
         "title": "Precedence graph"
-      }
+      },
+      "shortcut": "$S_2$: on $Z$, $w_2$ stands between $r_1$ and $w_1$. Circle at once. $S_1$: $T_2$ is before $T_3$ on $Y$, $T_3$ before $T_1$ on $X$, $T_2$ before $T_1$ on $Z$. All point forward in $T_2, T_3, T_1$.\n\n- **Works when:** one schedule breaks at a single item.\n- **Fails when:** no item is split. Then only the full graph can say yes."
     },
     "cse-2014-3-cs-30": {
       "approach": "The subtracted part collects employees who have at least one of their own dependents as old as or older than them. Removing these leaves employees older than every one of their dependents.",
@@ -2759,7 +2762,8 @@
           "reason": "Correct."
         }
       ],
-      "verification": "Example: an employee aged 40 with dependents aged 10 and 45 appears in the join (45 ≥ 40) and is removed; one with dependents aged 10 and 12 remains."
+      "verification": "Example: an employee aged 40 with dependents aged 10 and 45 appears in the join (45 ≥ 40) and is removed; one with dependents aged 10 and 12 remains.",
+      "shortcut": "Behind the minus stands $empAge \\le depAge$. Turn it: $>$, and say “all”. The equality $empId = eId$ makes it their **own** dependents. So D.\n\n- **Works when:** every employee has a dependent, as the question promises.\n- **Fails when:** you miss the equality. Then B looks the same as D."
     },
     "cse-2014-3-cs-31": {
       "approach": "Deadlock is possible only if every program can hold one unit less than it needs with nothing left. Give each program $3 - 1$ units and add one more.",
@@ -4347,6 +4351,7 @@
           "reason": "Correct — no non-GOOD customer ⇔ all customers GOOD."
         }
       ],
+      "shortcut": "Name what the inner query looks for: “a customer of this employee who is **not** GOOD”. There is none: **all** are GOOD, option **D**.\n\n- **Works when:** everybody has at least one customer, as the question says.\n- **Fails when:** an employee has no customer. The query prints this one too, although no customer is GOOD.",
       "pitfalls": [
         "Missing the double negation (NOT EXISTS + `<>`) that turns into \"all\".",
         "NULL ratings: `NULL <> 'GOOD'` is unknown, so such customers do not block the employee; the options ignore this edge case."

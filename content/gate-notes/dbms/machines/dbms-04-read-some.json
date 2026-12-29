@@ -1,0 +1,35 @@
+{
+  "kind": "database",
+  "view": "algebra/partners",
+  "title": "What does the join leave?",
+  "hint": "Who has no partner at all?",
+  "wide": true,
+  "data": {
+    "tables": {
+      "fare": {
+        "of": "fare",
+        "cols": "train_no amount",
+        "keep": [
+          "29101-CC",
+          "29102-CC",
+          "29205-3A",
+          "29417-3A"
+        ]
+      }
+    },
+    "outer": "fare",
+    "inner": "fare",
+    "test": "i.amount < o.amount",
+    "keep": "some",
+    "words": [
+      "cheaper",
+      "not cheaper"
+    ],
+    "called": "train_no",
+    "open": [
+      "Pairs with a cheaper train",
+      "The join puts each train beside every train that is cheaper. π then keeps the train, however many partners there are."
+    ],
+    "end": "One partner is enough to be here. Only the trains with the lowest price have none."
+  }
+}

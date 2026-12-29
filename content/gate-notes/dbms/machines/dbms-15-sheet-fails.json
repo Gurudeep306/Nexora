@@ -1,0 +1,20 @@
+{
+  "kind": "database",
+  "view": "forms/gates",
+  "title": "One key, two keys",
+  "hint": "Take the second table. Which gate lets C → B pass?",
+  "data": {
+    "tables": [
+      {
+        "name": "One key",
+        "schema": "ABC",
+        "fds": "A -> B; B -> C"
+      },
+      {
+        "name": "Two keys",
+        "schema": "ABC",
+        "fds": "AB -> C; C -> B"
+      }
+    ]
+  }
+}

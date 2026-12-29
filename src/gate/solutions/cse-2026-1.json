@@ -3570,7 +3570,7 @@
           "reason": "Augmentation: adding attributes to the left side of a valid FD keeps it valid, so $PQ \\to R$."
         }
       ],
-      "shortcut": "Adding attributes on the **left** never breaks an FD (C, D true); removing attributes from the left can (A, B false).",
+      "shortcut": "Adding letters on the left is safe, so D is true, and in C both arrows fire from $PQ$. A and B take letters away on the left. Two rows with $Q = 0$ and different $P$, $R$ break A. So C and D.\n\n- **Works when:** the claim makes a left side larger or fires given arrows.\n- **Fails when:** the dropped letter is given by the rest: with $P \\to Q$ and $PQ \\to R$ you may drop $Q$.",
       "pitfalls": [
         "Treating $PQ \\to R$ like a logical OR and splitting it into $P \\to R$ or $Q \\to R$.",
         "Using the decomposition rule on the left side — decomposition only splits the **right** side."
@@ -3675,7 +3675,7 @@
           "reason": "3NF ⊂ 2NF, so the always-available dependency-preserving 3NF decomposition is also a 2NF one."
         }
       ],
-      "shortcut": "Only BCNF can force losing an FD. So every \"always possible\" claim for 1NF/2NF/3NF is true and every \"not always possible\" claim for them is false; for BCNF it is the reverse.",
+      "shortcut": "3NF always keeps all dependencies, and the weaker forms 1NF and 2NF contain it. Only BCNF may lose one. So “always” is right for 1NF to 3NF, “not always” only for BCNF.\n\n- **Works when:** the statements speak about what is possible for **every** table.\n- **Fails when:** lossless alone is asked. That is always possible, also for BCNF.",
       "pitfalls": [
         "Reading (C) and (D) as positive claims — both are phrased \"*not* always possible\".",
         "Thinking a stronger form (2NF) is easier than 3NF to preserve — it is weaker, so any 3NF solution works."
@@ -5410,7 +5410,7 @@
           "reason": "Equates $v$ with $S.Y$, i.e. requires $\\langle w, v\\rangle \\in S$, which reverses the tuple of $S$."
         }
       ],
-      "shortcut": "Spot the variable that occurs in both atoms ($v$): its positions ($R$ 2nd, $S$ 1st) are the join attributes $R.Q, S.X$. Only option (B) uses that pair.",
+      "shortcut": "Find the letter that stands in both atoms: $v$. It is second in $R(P, Q)$ and first in $S(X, Y)$, so the condition is $R.Q = S.X$. Only B has it. The order of the two tables does not matter.\n\n- **Works when:** exactly one letter is shared.\n- **Fails when:** you go by the look of the options: A and B both begin with $\\Pi_P$.",
       "pitfalls": [
         "Matching by attribute names or by \"first attribute with first attribute\" instead of by the shared variable.",
         "Being thrown by the operand order $S \\bowtie R$: join is commutative."
@@ -8498,7 +8498,7 @@
         "number": 6,
         "matchesKey": true
       },
-      "shortcut": "Every superkey contains $A$ (both keys do): $2^3 = 8$ sets containing $A$, minus those with neither $B$ nor $C$ ($A$, $AD$): $8 - 2 = 6$.",
+      "shortcut": "$A$ is in both keys: fix it. Of $B$, $C$, $D$ any choice works that has $B$ or $C$. Of 8 choices only the empty one and $D$ alone fail: $8 - 2 = 6$.\n\n- **Works when:** a letter is in every key.\n- **Fails when:** the keys share no letter. For $AB$ and $CD$ use $4 + 4 - 1 = 7$.",
       "pitfalls": [
         "Adding 4 + 4 = 8 and double-counting ABC and ABCD.",
         "Forgetting that the candidate keys themselves are superkeys."

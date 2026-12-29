@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Three lists, one inside the other",
+  "hint": "Read it from the innermost list outwards.",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT name\nFROM passenger\nWHERE pid IN (\n  SELECT pid FROM booking\n  WHERE train_no IN (\n    SELECT train_no FROM train\n    WHERE to_code = 'MMCT'))"
+  }
+}

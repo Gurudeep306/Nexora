@@ -1,0 +1,40 @@
+{
+  "kind": "database",
+  "view": "relations/refute",
+  "title": "Three names, all different",
+  "hint": "Would you make name the key?",
+  "data": {
+    "rail": {
+      "table": "passenger",
+      "cols": [
+        "pid",
+        "name",
+        "city"
+      ],
+      "rows": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    "claim": "name",
+    "more": [
+      {
+        "cells": [
+          5,
+          "Divya Rao",
+          "Delhi"
+        ],
+        "why": "Divya joins. The names still differ, and we feel safer, without a reason."
+      },
+      {
+        "cells": [
+          6,
+          "Ravi Kumar",
+          "Delhi"
+        ],
+        "why": "A second Ravi Kumar joins. Nobody can forbid that: two people may share a name."
+      }
+    ]
+  }
+}

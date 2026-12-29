@@ -1,0 +1,36 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "Two passenger lists",
+  "hint": "Then turn the difference round.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "aravalli": {
+        "ask": "π[pid, name](σ[train_no = 29101](booking ⋈ passenger))"
+      },
+      "sabarmati": {
+        "ask": "π[pid, name](σ[train_no = 29205](booking ⋈ passenger))"
+      }
+    },
+    "label": "Operator",
+    "ask": [
+      {
+        "name": "∪",
+        "expr": "aravalli ∪ sabarmati"
+      },
+      {
+        "name": "∩",
+        "expr": "aravalli ∩ sabarmati"
+      },
+      {
+        "name": "−",
+        "expr": "aravalli − sabarmati"
+      },
+      {
+        "name": "− turned round",
+        "expr": "sabarmati − aravalli"
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "index/node",
+  "title": "A B-tree node in 4096 bytes",
+  "data": {
+    "fixed": true,
+    "form": "b",
+    "block": 4096,
+    "key": 8,
+    "ptr": 8,
+    "rec": 8
+  }
+}

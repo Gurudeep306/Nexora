@@ -1,0 +1,54 @@
+{
+  "kind": "sql",
+  "view": "groups/build",
+  "title": "Put each condition in its place",
+  "hint": "",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "ask": "“Leave out payments of 1000 rupees or less. Show the ways to pay with more than two payments left.” The answer is this one:",
+    "clue": "Which of the two sentences speaks about a single payment?",
+    "asks": {
+      "rows": "SELECT pay_id, method, amount FROM payment ORDER BY pay_id",
+      "check": "SELECT method, count(*) FROM payment WHERE amount > 1000 GROUP BY method HAVING count(*) > 2"
+    },
+    "table": "payment",
+    "where": [
+      null,
+      [
+        "amount",
+        ">",
+        "0"
+      ],
+      [
+        "amount",
+        ">",
+        "1000"
+      ]
+    ],
+    "keys": [
+      "method"
+    ],
+    "having": [
+      null,
+      [
+        "avg(amount)",
+        ">",
+        "1000"
+      ],
+      [
+        "count(*)",
+        ">",
+        "2"
+      ]
+    ],
+    "show": [
+      "count(*)"
+    ],
+    "open": [
+      2,
+      0,
+      2
+    ]
+  }
+}

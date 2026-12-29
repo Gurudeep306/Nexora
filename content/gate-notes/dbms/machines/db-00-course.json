@@ -1,0 +1,29 @@
+{
+  "kind": "database",
+  "view": "course/map",
+  "title": "Where each chapter works",
+  "data": {
+    "chapters": [
+      { "id": "01-why-databases", "n": 1, "title": "What a database is for" },
+      { "id": "02-er-model", "n": 2, "title": "The ER model" },
+      { "id": "03-relational-model", "n": 3, "title": "The relational model" },
+      { "id": "04-relational-algebra", "n": 4, "title": "Relational algebra" },
+      { "id": "05-relational-calculus", "n": 5, "title": "Relational calculus" },
+      { "id": "06-sql", "n": 6, "title": "SQL" },
+      { "id": "07-functional-dependencies", "n": 7, "title": "Functional dependencies" },
+      { "id": "08-normal-forms", "n": 8, "title": "Normal forms" },
+      { "id": "09-storage", "n": 9, "title": "Files on the disk" },
+      { "id": "10-indexing", "n": 10, "title": "Indexes" },
+      { "id": "11-query-processing", "n": 11, "title": "What a query costs" },
+      { "id": "12-transactions", "n": 12, "title": "Transactions and schedules" },
+      { "id": "13-concurrency-control", "n": 13, "title": "Concurrency control" },
+      { "id": "14-recovery", "n": 14, "title": "Recovery" },
+      { "id": "15-revision", "n": 15, "title": "Revision" },
+      { "id": "16-inside-postgresql", "n": 16, "title": "Extra: inside PostgreSQL" },
+      { "id": "17-slow-queries", "n": 17, "title": "Extra: slow queries" },
+      { "id": "18-crashes-many-users", "n": 18, "title": "Extra: crashes and many users" },
+      { "id": "19-many-machines", "n": 19, "title": "Extra: more than one machine" },
+      { "id": "20-sql-or-nosql", "n": 20, "title": "Extra: SQL or NoSQL" }
+    ]
+  }
+}

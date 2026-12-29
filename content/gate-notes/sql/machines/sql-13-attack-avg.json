@@ -1,0 +1,10 @@
+{
+ "kind": "sql",
+ "view": "lens/steps",
+ "title": "Counting and adding nobody",
+ "hint": "avg, min and max give NULL here too, as sum does.",
+ "data": {
+  "db": "company",
+  "sql": "SELECT count(*), sum(salary)\nFROM emp\nWHERE dept_id = 40"
+ }
+}

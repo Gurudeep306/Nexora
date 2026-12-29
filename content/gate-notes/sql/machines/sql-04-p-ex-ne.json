@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Different, or smaller",
+  "hint": "The teachers of Computer Science: Meera, Arun and Kabir.",
+  "data": {
+    "db": "college",
+    "names": [
+      "with <>",
+      "with <"
+    ],
+    "asks": {
+      "a": "SELECT a.name, b.name AS other\nFROM teacher a\nJOIN teacher b ON b.dept_id = a.dept_id\nWHERE a.teacher_id <> b.teacher_id",
+      "b": "SELECT a.name, b.name AS other\nFROM teacher a\nJOIN teacher b ON b.dept_id = a.dept_id\nWHERE a.teacher_id < b.teacher_id"
+    },
+    "lit": [
+      [
+        "a.teacher_id <> b.teacher_id"
+      ],
+      [
+        "a.teacher_id < b.teacher_id"
+      ]
+    ],
+    "say": [
+      "Nobody is paired with themselves. But Meera with Arun and Arun with Meera are both there.",
+      "Of two different keys one is smaller. So of the two mirrored rows exactly one stays.",
+      "The rows of the first list that are missing in the second are the mirrored ones."
+    ]
+  }
+}

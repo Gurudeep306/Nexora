@@ -1,0 +1,31 @@
+{
+  "kind": "database",
+  "view": "dependencies/rule",
+  "title": "Attack a rule with two rows",
+  "hint": "0 is the same value in both rows, 1 is another one.",
+  "wide": true,
+  "data": {
+    "rules": [
+      {
+        "name": "shrink the left",
+        "given": "AB -> C",
+        "goal": "A -> C"
+      },
+      {
+        "name": "grow the left",
+        "given": "A -> C",
+        "goal": "AB -> C"
+      },
+      {
+        "name": "turn it round",
+        "given": "A -> B",
+        "goal": "B -> A"
+      },
+      {
+        "name": "put side by side",
+        "given": "A -> C; B -> D",
+        "goal": "AB -> CD"
+      }
+    ]
+  }
+}

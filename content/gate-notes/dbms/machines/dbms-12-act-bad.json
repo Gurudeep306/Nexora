@@ -1,0 +1,19 @@
+{
+  "kind": "database",
+  "view": "schedules/run",
+  "title": "Two at the same time",
+  "data": {
+    "start": {
+      "A": 2150,
+      "B": 1490
+    },
+    "quiet": true,
+    "about": "T1 takes 100 off both fares, T2 raises both by 10%.",
+    "runs": [
+      {
+        "name": "Mixed badly",
+        "script": "r1(A); w1(A) = A - 100; r2(A); w2(A) = A * 1.1; r2(B); w2(B) = B * 1.1; r1(B); w1(B) = B - 100"
+      }
+    ]
+  }
+}

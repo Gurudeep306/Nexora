@@ -1,0 +1,28 @@
+{
+  "kind": "sql",
+  "view": "rows/choices",
+  "title": "Thirteen, ten, seven or eight?",
+  "hint": "Choose what is counted. The table is always the same.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "choices": [
+      {
+        "label": "After SELECT",
+        "options": [
+          "count(*)",
+          "count(seat_no)",
+          "count(DISTINCT seat_no)",
+          "DISTINCT seat_no"
+        ]
+      }
+    ],
+    "runs": {
+      "0": "SELECT count(*)\nFROM booking",
+      "1": "SELECT count(seat_no)\nFROM booking",
+      "2": "SELECT count(DISTINCT seat_no)\nFROM booking",
+      "3": "SELECT DISTINCT seat_no\nFROM booking"
+    },
+    "rows": 13
+  }
+}

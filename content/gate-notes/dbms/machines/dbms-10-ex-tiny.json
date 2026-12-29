@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "index/node",
+  "title": "A tiny block",
+  "data": {
+    "fixed": true,
+    "form": "b",
+    "block": 64,
+    "key": 4,
+    "ptr": 4,
+    "rec": 4
+  }
+}

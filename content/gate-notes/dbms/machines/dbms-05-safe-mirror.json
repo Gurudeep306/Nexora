@@ -1,0 +1,73 @@
+{
+  "kind": "database",
+  "view": "calculus/mirror",
+  "title": "Each operator has its formula",
+  "hint": "Go through all five.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "r": {
+        "cols": "A B",
+        "rows": [
+          [
+            1,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            5
+          ]
+        ]
+      },
+      "s": {
+        "cols": "A B",
+        "rows": [
+          [
+            2,
+            6
+          ],
+          [
+            4,
+            7
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "σ",
+        "algebra": "σ[B = 5](r)",
+        "calculus": "{ t | t ∈ r ∧ t.B = 5 }",
+        "why": "A condition is one more part behind ∧."
+      },
+      {
+        "name": "π",
+        "algebra": "π[A](r)",
+        "calculus": "{ t.A | t ∈ r }",
+        "why": "Only the wanted column stands in front of the bar."
+      },
+      {
+        "name": "∪",
+        "algebra": "r ∪ s",
+        "calculus": "{ t | t ∈ r ∨ t ∈ s }",
+        "why": "In one or in the other: ∨."
+      },
+      {
+        "name": "−",
+        "algebra": "r − s",
+        "calculus": "{ t | t ∈ r ∧ ¬(t ∈ s) }",
+        "why": "In the first and not in the second. t ∈ r keeps the answer finite."
+      },
+      {
+        "name": "⋈",
+        "algebra": "π[r.A](r ⋈[r.B = s.B] s)",
+        "calculus": "{ t.A | t ∈ r ∧ ∃u ∈ s (u.B = t.B) }",
+        "why": "A partner is a witness: ∃."
+      }
+    ]
+  }
+}

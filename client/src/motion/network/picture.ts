@@ -42,7 +42,7 @@ export interface Seg {
 
 /* ------------------------------------------------------------------- map */
 
-export type Part = 'laptop' | 'phone' | 'host' | 'server' | 'dns' | 'router' | 'switch' | 'hub' | 'bridge' | 'access' | 'cloud' | 'person' | 'house' | 'post' | 'shop' | 'tower' | 'satellite' | 'gate'
+export type Part = 'laptop' | 'phone' | 'host' | 'server' | 'dns' | 'router' | 'switch' | 'hub' | 'bridge' | 'access' | 'cloud' | 'person' | 'house' | 'post' | 'shop' | 'tower' | 'satellite' | 'gate' | 'database' | 'file'
 export interface MapNode {
   id: string
   part: Part
@@ -150,6 +150,8 @@ export interface TimePanel extends Base {
   shared?: boolean
   /** A line across: the present moment. Nothing below it has happened, so it is not drawn yet: give all sends at once and move `now`. */
   now?: number
+  /** false: no number at that line, for a story in which only the order counts. */
+  clock?: false
 }
 
 /* ------------------------------------------------- headers, bits, units */

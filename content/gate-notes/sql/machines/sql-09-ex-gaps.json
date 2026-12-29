@@ -1,0 +1,28 @@
+{
+  "kind": "sql",
+  "view": "change/script",
+  "title": "A number is used up",
+  "hint": "Which number does the bag get?",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE report (no integer GENERATED ALWAYS AS IDENTITY, what text NOT NULL); INSERT INTO report (what) VALUES ('Umbrella');",
+    "script": [
+      "INSERT INTO report (what) VALUES (NULL)",
+      "INSERT INTO report (what) VALUES ('Bag')"
+    ],
+    "watch": {
+      "report": "TABLE report"
+    },
+    "start": "One report, number 1.",
+    "say": [
+      [
+        "Refused",
+        "The number 2 was already taken from the counter when the rule said no."
+      ],
+      [
+        "The bag gets 3",
+        "The counter does not go back. A gap means nothing."
+      ]
+    ]
+  }
+}

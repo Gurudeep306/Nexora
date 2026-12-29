@@ -1,26 +1,26 @@
 {
   "kind": "sql",
   "view": "change/script",
-  "title": "One wide table: the building stands in every row",
-  "hint": "Three rows say CS. After the first change they do not agree about its building.",
+  "title": "One wide table: the phone number stands in every booking",
+  "hint": "Three rows belong to Asha. After the first change they do not agree about the phone.",
   "data": {
-    "setup": "CREATE TABLE wide (name text, dept_id text, building text);\nINSERT INTO wide VALUES ('Asha', 'CS', 'Block A'), ('Ravi', 'CS', 'Block A'), ('Nisha', 'EE', 'Block B'), ('Divya', 'CS', 'Block A');",
+    "setup": "CREATE TABLE wide (pnr integer, name text, phone text);\nINSERT INTO wide VALUES (4101, 'Asha Verma', '90000 11001'), (4102, 'Asha Verma', '90000 11001'), (4103, 'Asha Verma', '90000 11001'), (4105, 'Meera Nair', '90000 11003');",
     "script": [
-      "UPDATE wide SET building = 'Block E'\nWHERE name = 'Asha';",
-      "UPDATE wide SET building = 'Block E'\nWHERE dept_id = 'CS';"
+      "UPDATE wide SET phone = '90000 22007'\nWHERE pnr = 4101;",
+      "UPDATE wide SET phone = '90000 22007'\nWHERE name = 'Asha Verma';"
     ],
     "watch": {
-      "wide": "SELECT * FROM wide ORDER BY CASE name WHEN 'Asha' THEN 1 WHEN 'Ravi' THEN 2 WHEN 'Nisha' THEN 3 ELSE 4 END"
+      "wide": "SELECT * FROM wide ORDER BY pnr"
     },
-    "start": "The building of CS is written three times, once for each of its students.",
+    "start": "The phone of Asha is written three times, once in each of the bookings.",
     "say": [
       [
         "Only one row is changed",
-        "Now CS is in Block E and in Block A. The database keeps both, and no query can tell which is true."
+        "Now Asha has two numbers. The database keeps both, and no query can tell which is true."
       ],
       [
         "The repair must reach every copy",
-        "It works, but each later change must find all copies again. With 600 students that is 600 rows for one fact."
+        "It works, but each later change must find all copies again. And it trusts the name: a second Asha Verma would get this number too."
       ]
     ]
   }

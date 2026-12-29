@@ -1,0 +1,44 @@
+{
+  "kind": "sql",
+  "view": "groups/lights",
+  "title": "Each booking finds its box",
+  "hint": "The train chooses the line, the status chooses the column.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "asks": {
+      "rows": "SELECT pnr, train_no, status FROM booking WHERE day <= '2027-01-16' ORDER BY pnr",
+      "answer": "SELECT train_no, count(CASE WHEN status = 'CNF' THEN 1 END), count(CASE WHEN status = 'WL' THEN 1 END), count(CASE WHEN status = 'CAN' THEN 1 END) FROM booking WHERE day <= '2027-01-16' GROUP BY train_no ORDER BY train_no"
+    },
+    "table": "booking",
+    "by": "train_no",
+    "sql": "SELECT train_no,\n  count(CASE WHEN status = 'CNF' THEN 1 END) AS cnf,\n  count(CASE WHEN status = 'WL' THEN 1 END) AS wl,\n  count(CASE WHEN status = 'CAN' THEN 1 END) AS can\nFROM booking\nWHERE day <= '2027-01-16'\nGROUP BY train_no",
+    "counters": [
+      {
+        "name": "cnf",
+        "when": [
+          "status",
+          "=",
+          "CNF"
+        ]
+      },
+      {
+        "name": "wl",
+        "when": [
+          "status",
+          "=",
+          "WL"
+        ]
+      },
+      {
+        "name": "can",
+        "when": [
+          "status",
+          "=",
+          "CAN"
+        ]
+      }
+    ],
+    "never": "0"
+  }
+}

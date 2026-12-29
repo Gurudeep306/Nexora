@@ -1,0 +1,106 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "The averages, copied back by hand",
+  "hint": "Every row has to find its own average again.",
+  "data": {
+    "db": "company",
+    "asks": {
+      "emp": "SELECT emp_id, name, dept_id, salary FROM emp WHERE dept_id IN (20, 30) ORDER BY dept_id, emp_id",
+      "averages": "SELECT dept_id, round(avg(salary)) AS average FROM emp WHERE dept_id IN (20, 30) GROUP BY dept_id ORDER BY dept_id",
+      "both": "SELECT emp_id, name, salary, round(avg(salary) OVER (PARTITION BY dept_id)) AS average FROM emp WHERE dept_id IN (20, 30) ORDER BY dept_id, emp_id"
+    },
+    "steps": [
+      {
+        "title": "The list, and what is missing",
+        "text": "Is 90000 good pay in Sales? The row of Farhan alone cannot say. The average of the department is needed beside it.",
+        "show": [
+          {
+            "of": "emp",
+            "cols": [
+              "name",
+              "dept_id",
+              "salary"
+            ],
+            "lit": {
+              "6": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "GROUP BY gives the averages, without names",
+        "text": "Five rows became two. The averages are right, but there is no place left for a name.",
+        "show": [
+          {
+            "of": "averages",
+            "lit": {
+              "average": "now"
+            }
+          }
+        ],
+        "result": "2 rows"
+      },
+      {
+        "title": "So both lists are needed",
+        "text": "Each employee looks up the average of the own department. This is a join back to the table we came from.",
+        "show": [
+          {
+            "of": "emp",
+            "cols": [
+              "name",
+              "dept_id",
+              "salary"
+            ],
+            "soft": [
+              "salary"
+            ]
+          },
+          "averages"
+        ],
+        "links": [
+          [
+            "emp:3",
+            "averages:20"
+          ],
+          [
+            "emp:6",
+            "averages:20"
+          ],
+          [
+            "emp:7",
+            "averages:20"
+          ],
+          [
+            "emp:8",
+            "averages:30"
+          ],
+          [
+            "emp:9",
+            "averages:30"
+          ]
+        ]
+      },
+      {
+        "title": "Now the row can be judged",
+        "text": "Farhan earns less than the average of Sales. It took two queries over one table, and a join between them.",
+        "show": [
+          {
+            "of": "both",
+            "name": "the list we wanted",
+            "cols": [
+              "name",
+              "salary",
+              "average"
+            ],
+            "lit": {
+              "average": "seen",
+              "6": "now"
+            }
+          }
+        ],
+        "result": "5 rows again"
+      }
+    ]
+  }
+}

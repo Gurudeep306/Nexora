@@ -1,0 +1,24 @@
+{
+  "kind": "database",
+  "view": "processing/merge",
+  "title": "Inside one merge",
+  "hint": "Grey: in memory. Everything else is still on the disk.",
+  "wide": true,
+  "data": {
+    "runs": [
+      [
+        3,
+        12,
+        28,
+        55
+      ],
+      [
+        7,
+        9,
+        41,
+        90
+      ]
+    ],
+    "per": 2
+  }
+}

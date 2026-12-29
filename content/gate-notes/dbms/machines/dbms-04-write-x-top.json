@@ -1,0 +1,36 @@
+{
+  "kind": "database",
+  "view": "algebra/run",
+  "title": "Somebody on the waiting list",
+  "data": {
+    "tables": {
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name",
+        "keep": [
+          "1",
+          "5",
+          "6",
+          "8"
+        ]
+      },
+      "booking": {
+        "of": "booking",
+        "cols": "pnr pid status",
+        "keep": [
+          "4101",
+          "4108",
+          "4109",
+          "4111"
+        ]
+      }
+    },
+    "tree": false,
+    "ask": [
+      {
+        "name": "waiting",
+        "expr": "π[name](passenger ⋈ σ[status = 'WL'](booking))"
+      }
+    ]
+  }
+}

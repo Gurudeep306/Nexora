@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "At least as much as every fare",
+  "hint": "The dearest fare is compared with itself too.",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT train_no, class, amount\nFROM fare\nWHERE amount >= ALL (SELECT amount\n                     FROM fare)"
+  }
+}

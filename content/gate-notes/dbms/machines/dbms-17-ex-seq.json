@@ -1,0 +1,9 @@
+{
+  "kind": "database",
+  "view": "slow/one",
+  "title": "Four rows out of 24,000",
+  "data": {
+    "query": 0,
+    "index": ""
+  }
+}

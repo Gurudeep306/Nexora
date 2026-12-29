@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "view": "schedules/mixes",
+  "title": "All six mixes",
+  "hint": "Which mixes have a circle?",
+  "data": {
+    "programs": [
+      "r1(P) w1(Q)",
+      "r2(Q) w2(P)"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "kind": "database",
+  "view": "relations/keys",
+  "title": "All keys of five rows",
+  "data": {
+    "tries": [
+      {
+        "name": "The rows of the example",
+        "lines": [
+          "1 a p 7",
+          "2 a q 7",
+          "3 b p 8",
+          "4 b q 8",
+          "5 a r 8"
+        ]
+      }
+    ]
+  }
+}

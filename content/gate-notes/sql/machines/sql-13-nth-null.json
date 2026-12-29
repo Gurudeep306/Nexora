@@ -1,0 +1,30 @@
+{
+ "kind": "sql",
+ "view": "compare/two",
+ "title": "No row, or one row with NULL",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE emp (name text, salary integer); INSERT INTO emp VALUES ('Mina', 50000), ('Neel', 50000);",
+  "names": [
+   "Alone",
+   "Inside a SELECT"
+  ],
+  "asks": {
+   "a": "SELECT DISTINCT salary AS second\nFROM emp\nORDER BY salary DESC\nLIMIT 1 OFFSET 1",
+   "b": "SELECT (\n  SELECT DISTINCT salary FROM emp\n  ORDER BY salary DESC\n  LIMIT 1 OFFSET 1) AS second"
+  },
+  "lit": [
+   [
+    "OFFSET 1"
+   ],
+   [
+    "SELECT ("
+   ]
+  ],
+  "say": [
+   "There is only one different salary. After passing over it nothing is left.",
+   "The outer SELECT has no FROM, so it always prints one row. Its value is what the brackets find, and that is NULL.",
+   "A question that says “print NULL if there is none” wants the second form."
+  ]
+ }
+}

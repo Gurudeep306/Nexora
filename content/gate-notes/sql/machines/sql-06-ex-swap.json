@@ -1,0 +1,27 @@
+{
+  "kind": "sql",
+  "view": "nested/division",
+  "title": "Which train has everybody from Delhi booked?",
+  "hint": "Now the passengers are the list, and the trains are tested.",
+  "data": {
+    "db": "railway",
+    "asks": {
+      "need": "SELECT pid FROM passenger WHERE city = 'Delhi' ORDER BY 1",
+      "who": "SELECT train_no, name FROM train ORDER BY 1",
+      "have": "SELECT DISTINCT train_no, pid FROM booking ORDER BY 1, 2",
+      "answer": "SELECT t.train_no, t.name\nFROM train t\nWHERE NOT EXISTS (\n  SELECT * FROM passenger p\n  WHERE p.city = 'Delhi'\n    AND NOT EXISTS (\n      SELECT * FROM booking b\n      WHERE b.pid = p.pid\n        AND b.train_no = t.train_no)) ORDER BY 1"
+    },
+    "names": [
+      "needed",
+      "train"
+    ],
+    "called": "train_no",
+    "query": "SELECT t.train_no, t.name\nFROM train t\nWHERE NOT EXISTS (\n  SELECT * FROM passenger p\n  WHERE p.city = 'Delhi'\n    AND NOT EXISTS (\n      SELECT * FROM booking b\n      WHERE b.pid = p.pid\n        AND b.train_no = t.train_no))",
+    "lit": [
+      "SELECT * FROM passenger p\n  WHERE p.city = 'Delhi'",
+      "SELECT * FROM booking b\n      WHERE b.pid = p.pid\n        AND b.train_no = t.train_no"
+    ],
+    "start": "Three passengers live in Delhi. A train passes when none of them is missing.",
+    "end": "Only 29101. What stands after “every” makes the list. What you want printed is tested against it."
+  }
+}

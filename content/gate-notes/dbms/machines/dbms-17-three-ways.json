@@ -1,0 +1,8 @@
+{
+  "kind": "database",
+  "view": "slow/joins",
+  "title": "One join, three ways",
+  "hint": "6000 passengers and their 24,000 bookings.",
+  "wide": true,
+  "data": {}
+}

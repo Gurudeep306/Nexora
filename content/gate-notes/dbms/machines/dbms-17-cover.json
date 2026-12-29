@@ -1,0 +1,75 @@
+{
+  "kind": "database",
+  "view": "index/cover",
+  "title": "Is the table needed at all?",
+  "hint": "Ask for the day.",
+  "data": {
+    "rows": [
+      [
+        4105,
+        3,
+        "16 Jan",
+        "CNF"
+      ],
+      [
+        4106,
+        3,
+        "18 Jan",
+        "CNF"
+      ],
+      [
+        4107,
+        4,
+        "16 Jan",
+        "CNF"
+      ],
+      [
+        4108,
+        5,
+        "16 Jan",
+        "CNF"
+      ],
+      [
+        4109,
+        5,
+        "16 Jan",
+        "WL"
+      ],
+      [
+        4110,
+        5,
+        "20 Jan",
+        "CNF"
+      ],
+      [
+        4111,
+        6,
+        "15 Jan",
+        "WL"
+      ]
+    ],
+    "cols": [
+      "pnr",
+      "pid",
+      "day",
+      "status"
+    ],
+    "keep": [
+      1,
+      3
+    ],
+    "id": 0,
+    "first": 5,
+    "per": 2,
+    "asks": [
+      {
+        "name": "status",
+        "inside": true
+      },
+      {
+        "name": "day",
+        "inside": false
+      }
+    ]
+  }
+}

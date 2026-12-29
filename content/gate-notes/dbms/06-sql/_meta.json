@@ -1,0 +1,23 @@
+{
+  "title": "SQL",
+  "summary": "The order in which a query really runs, with the table after every clause: joins, groups, NULLs, queries inside queries, and the constraints that guard a table.",
+  "flow": true,
+  "shared": [
+    "sql/how-a-query-runs",
+    "sql/null-logic",
+    "sql/inner-join",
+    "sql/outer-joins",
+    "sql/group-by",
+    "sql/having",
+    "sql/scalar-subqueries",
+    "sql/in-any-all",
+    "sql/correlated-and-exists",
+    "sql/for-all",
+    "sql/set-operations",
+    "sql/with-queries",
+    "sql/algebra-to-sql",
+    "sql/constraints",
+    "sql/foreign-keys",
+    "sql/insert-update-delete"
+  ]
+}

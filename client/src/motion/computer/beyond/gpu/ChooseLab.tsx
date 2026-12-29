@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react'
 import { Pick } from '../kit/Controls.tsx'
 import { OnChip } from '../kit/OnChip.tsx'
 import { DOERS, timeOn, type DoerId } from '../rules/gpu.ts'
+import { ThingStage } from '../../live/Thing.tsx'
 import './rivals.css'
 import './choose.css'
 
@@ -47,7 +48,7 @@ export default function ChooseLab() {
           <p>One chip, one memory for all</p>
         </div>
         <div data-on={best.id === 'card' || undefined}>
-          <div className="lx-chip"><img src="/coa/gpu/card.webp" width={1440} height={1080} alt="A graphics card without its cooler: a large chip with eight memory chips round it." /></div>
+          <ThingStage id="card" />
           <p>A card with a memory of its own</p>
         </div>
       </div>

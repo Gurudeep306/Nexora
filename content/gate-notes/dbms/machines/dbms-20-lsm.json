@@ -1,0 +1,49 @@
+{
+  "kind": "database",
+  "view": "beyond/lsm",
+  "title": "Where does a write go?",
+  "hint": "Seat 3 is written twice. Follow it.",
+  "wide": true,
+  "data": {
+    "writes": [
+      [
+        7,
+        "A"
+      ],
+      [
+        3,
+        "R"
+      ],
+      [
+        9,
+        "M"
+      ],
+      [
+        3,
+        "D"
+      ],
+      [
+        5,
+        "I"
+      ],
+      [
+        8,
+        "J"
+      ],
+      [
+        9,
+        "×"
+      ],
+      [
+        1,
+        "Z"
+      ],
+      [
+        5,
+        "A"
+      ]
+    ],
+    "size": 3,
+    "files": 2
+  }
+}

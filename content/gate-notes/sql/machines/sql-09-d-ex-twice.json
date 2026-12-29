@@ -1,0 +1,27 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "The same rises in two statements",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE emp (id integer PRIMARY KEY, pay integer);\nINSERT INTO emp VALUES (1, 300), (2, 450), (3, 700);",
+    "script": [
+      "UPDATE emp SET pay = pay + 200\nWHERE pay < 500",
+      "UPDATE emp SET pay = pay + 50\nWHERE pay >= 500"
+    ],
+    "watch": {
+      "emp": "SELECT * FROM emp ORDER BY id"
+    },
+    "start": "Somebody writes one UPDATE for each group.",
+    "say": [
+      {
+        "title": "The first group",
+        "why": "300 becomes 500, and 450 becomes 650."
+      },
+      {
+        "title": "The second one sees the new table",
+        "why": "Now all three have 500 or more, so employees 1 and 2 get a second rise. In the other order it would have been right here."
+      }
+    ]
+  }
+}

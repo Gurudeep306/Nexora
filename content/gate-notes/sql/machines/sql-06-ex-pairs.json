@@ -1,0 +1,29 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "One list of pairs, or two lists",
+  "data": {
+    "db": "railway",
+    "names": [
+      "Pairs",
+      "Two lists"
+    ],
+    "asks": {
+      "a": "SELECT pnr, pid, day\nFROM booking\nWHERE pid <= 3\n  AND (pid, day) IN (SELECT pid, max(day) FROM booking GROUP BY pid)",
+      "b": "SELECT pnr, pid, day\nFROM booking\nWHERE pid <= 3\n  AND day IN (SELECT max(day) FROM booking GROUP BY pid)"
+    },
+    "say": [
+      "Passenger and day must stand together in one row of the list. Each passenger gets the own last day.",
+      "Here only the day is looked up. 15 and 16 January are the last days of other passengers, so older bookings come in as well.",
+      "The second query gives four rows too many. A maximum belongs to its group, so carry the group with it."
+    ],
+    "lit": [
+      [
+        "(pid, day) IN"
+      ],
+      [
+        "day IN"
+      ]
+    ]
+  }
+}

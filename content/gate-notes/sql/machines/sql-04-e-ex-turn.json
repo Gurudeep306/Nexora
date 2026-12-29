@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "The same two columns, the other way round",
+  "hint": "Read the second list aloud: “Meera is under Arun.” Wrong.",
+  "data": {
+    "db": "college",
+    "names": [
+      "right way",
+      "wrong way"
+    ],
+    "asks": {
+      "a": "SELECT t.name, h.name AS head\nFROM teacher t\nJOIN teacher h ON h.teacher_id = t.head_id",
+      "b": "SELECT t.name, h.name AS head\nFROM teacher t\nJOIN teacher h ON h.head_id = t.teacher_id"
+    },
+    "lit": [
+      [
+        "h.teacher_id = t.head_id"
+      ],
+      [
+        "h.head_id = t.teacher_id"
+      ]
+    ],
+    "say": [
+      "My head's number is that person's number. h is the head.",
+      "That person's head is me. So h is somebody below t, although the column is called head.",
+      "Both run, and both give two rows. Only the meaning is turned round."
+    ]
+  }
+}

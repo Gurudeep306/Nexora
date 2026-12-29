@@ -1,0 +1,20 @@
+{
+  "kind": "database",
+  "view": "dependencies/prime",
+  "title": "Lay the keys over each other",
+  "hint": "One key is not enough to say what is prime.",
+  "data": {
+    "tables": [
+      {
+        "name": "Two keys",
+        "schema": "ABCD",
+        "fds": "AB -> CD; D -> A"
+      },
+      {
+        "name": "One key",
+        "schema": "ABCD",
+        "fds": "A -> B; A -> C; C -> D"
+      }
+    ]
+  }
+}

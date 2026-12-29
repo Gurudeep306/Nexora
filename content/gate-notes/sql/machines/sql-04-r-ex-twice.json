@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "department, read twice under two names",
+  "hint": "ds is the department of the student, dc that of the course.",
+  "data": {
+    "db": "college",
+    "sql": "SELECT s.name, ds.building AS home, dc.building AS class\nFROM enrolled e\nJOIN student s ON s.roll = e.roll\nJOIN course c ON c.course_id = e.course_id\nJOIN department ds ON ds.dept_id = s.dept_id\nJOIN department dc ON dc.dept_id = c.dept_id\nWHERE ds.building <> dc.building"
+  }
+}

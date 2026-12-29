@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Without ELSE",
+  "hint": "The class SL is in no branch.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "No ELSE",
+      "With ELSE"
+    ],
+    "asks": {
+      "a": "SELECT train_no, class,\n  CASE class\n    WHEN '2A' THEN 'AC'\n    WHEN '3A' THEN 'AC'\n  END AS kind\nFROM fare\nWHERE train_no >= 29311\nORDER BY train_no, class",
+      "b": "SELECT train_no, class,\n  CASE class\n    WHEN '2A' THEN 'AC'\n    WHEN '3A' THEN 'AC'\n    ELSE 'no AC'\n  END AS kind\nFROM fare\nWHERE train_no >= 29311\nORDER BY train_no, class"
+    },
+    "lit": [
+      [
+        "END AS kind"
+      ],
+      [
+        "ELSE 'no AC'"
+      ]
+    ],
+    "say": [
+      "No branch fits SL, and nothing is said about the rest. The answer is NULL.",
+      "Now every row has a label.",
+      "Write ELSE every time, even if you think that it cannot happen."
+    ]
+  }
+}

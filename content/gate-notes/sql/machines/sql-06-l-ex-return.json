@@ -1,0 +1,29 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Minus, written with NOT IN",
+  "data": {
+    "db": "railway",
+    "asks": {
+      "a": "SELECT train_no\nFROM train\nWHERE train_no NOT IN (\n  SELECT return_no FROM train)",
+      "b": "SELECT train_no FROM train\nEXCEPT\nSELECT return_no FROM train\nORDER BY 1"
+    },
+    "names": [
+      "NOT IN",
+      "EXCEPT"
+    ],
+    "say": [
+      "The list holds two NULLs. A train that is not found could still be equal to one of them, so the test is never true.",
+      "EXCEPT compares whole rows and treats NULL as a value. This is the minus of algebra.",
+      "The two trains without a way back to them are lost by NOT IN."
+    ],
+    "lit": [
+      [
+        "NOT IN#2"
+      ],
+      [
+        "EXCEPT#2"
+      ]
+    ]
+  }
+}

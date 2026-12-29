@@ -1,0 +1,35 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "One partner for each row",
+  "data": {
+    "tables": {
+      "booking": {
+        "of": "booking",
+        "cols": "pnr pid",
+        "keep": [
+          "4101",
+          "4102",
+          "4104",
+          "4105"
+        ]
+      },
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name",
+        "keep": [
+          "1",
+          "2",
+          "3",
+          "8"
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "booking ⋈ passenger",
+        "expr": "booking ⋈ passenger"
+      }
+    ]
+  }
+}
