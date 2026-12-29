@@ -8,6 +8,7 @@ prerequisites: [write-ahead-log, b-trees]
 pyq_topics: []
 est_minutes: 34
 difficulty: core
+scope: beyond
 status: published
 needs_review: false
 sources:
