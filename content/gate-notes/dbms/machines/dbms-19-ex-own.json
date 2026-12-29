@@ -1,0 +1,16 @@
+{
+  "kind": "database",
+  "view": "beyond/lag",
+  "title": "Where is my booking?",
+  "data": {
+    "delays": [
+      30,
+      90
+    ],
+    "from": "nothing",
+    "to": "4114",
+    "at": 50,
+    "on": 2,
+    "fixed": true
+  }
+}

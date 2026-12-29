@@ -180,6 +180,16 @@ and child share the same entries — and therefore the same offsets**.
 :::viz{#open-viz spec="os-file-system-interface-open" mode="animate" depth="standard"}
 :::
 
+**Try it: everything that leads to one file.** You act for the process P and its child C. Tap a descriptor to read 10 bytes through it.
+
+:::machine{#fig-open spec="os-07-open" depth="quick"}
+:::
+
+- **After `fork()`:** the child reads through 3, and the place moves for P as well. Both descriptors lead to one entry.
+- **After a second `open()`:** the new entry begins at 0. The other one stays where it is.
+- **`ln`:** the inode counts 2 names. No byte is copied. You meet links again further below.
+- **Open, then `rm`:** the name is gone, but the file can still be read. It is freed with the last close.
+
 Here is the interface in C — small and complete. The program writes a file, then opens it twice and
 reads from both fds; each open has its own offset:
 

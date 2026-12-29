@@ -1,5 +1,0 @@
-{
-  "title": "Beyond one relational server",
-  "summary": "When one machine or one shape is not enough: data on many machines, five kinds of stores, files that only grow, tables kept by column, and warehouses for questions over years.",
-  "flow": true
-}

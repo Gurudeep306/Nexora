@@ -61,14 +61,14 @@ const same = (a: Item, b: Item): boolean => {
   if (a.k !== b.k) return false
   if (a.k === 'text' && b.k === 'text') return a.t === b.t && a.anchor === b.anchor
   if (a.k === 'tex' && b.k === 'tex') return a.tex === b.tex && a.w === b.w
-  if (a.k === 'img' && b.k === 'img') return a.href === b.href && a.w === b.w
+  if (a.k === 'img' && b.k === 'img') return a.href === b.href
   if (a.k === 'part' && b.k === 'part') return a.part === b.part
   if (a.k === 'path' && b.k === 'path') return a.d === b.d || shape(a.d) === shape(b.d) || b.d.startsWith(a.d)
   return true
 }
 const place = (it: Item): Pt => (it.k === 'path' ? [0, 0] : [it.x, it.y])
 const pose = (it: Item, o = 1): Pose => (it.spin ? { ...bare(it, o), spin: it.spin } : bare(it, o))
-const bare = (it: Item, o: number): Pose => (it.k === 'path' ? { x: 0, y: 0, d: it.d, o } : it.k === 'rect' || it.k === 'window' ? { x: it.x, y: it.y, w: it.w, h: it.h, o } : { x: it.x, y: it.y, o })
+const bare = (it: Item, o: number): Pose => (it.k === 'path' ? { x: 0, y: 0, d: it.d, o } : it.k === 'rect' || it.k === 'window' || it.k === 'img' ? { x: it.x, y: it.y, w: it.w, h: it.h, o } : { x: it.x, y: it.y, o })
 
 function along(pts: Pt[]) {
   const ls = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]))
@@ -108,8 +108,8 @@ export function change(prev: Item[], next: Item[]): Change {
     if (way.total > 1) ways.set(it.id, way)
   }
   const far = Math.max(0, ...[...ways.values()].map((w) => w.total))
-  // A clock runs at the same time as what travels on the map, and exactly as long.
-  const clock = next.some((it) => { const a = before.get(it.id); return a && same(a, it) && it.k === 'window' && a.k === 'window' && a.h !== it.h })
+  // A clock runs at the same time as what travels on the map, and exactly as long. A window named "spot" is light on a part, not a clock.
+  const clock = next.some((it) => { const a = before.get(it.id); return a && same(a, it) && it.k === 'window' && !it.id.endsWith('.spot') && a.k === 'window' && a.h !== it.h })
   const go = far || clock ? Math.max(clock ? 1000 : 520, Math.min(1700, 460 + far * 2.1)) : 0
   const start = gone.some((it) => !after.has(it.id)) && (far || clock) ? 100 : 0
   const land = go ? start + go * 0.86 : 0
@@ -150,7 +150,7 @@ export function change(prev: Item[], next: Item[]): Change {
         if (a && stays.has(it.id)) {
           // The line of the clock goes with the window it uncovers.
           const t = (it.k === 'window' || (it.k === 'path' && it.cls === 'nt-now')) && go ? clamp((now - start) / go) : turn > 1 ? travel(clamp(now / glide)) : ease(clamp(now / glide))
-          const spin: Pose['spin'] = end.spin && [mix(a.spin?.[0] ?? end.spin[0], end.spin[0], t), end.spin[1], end.spin[2], end.spin[3]]
+          const spin: Pose['spin'] = end.spin && [...[0, 1, 2].map((i) => mix(a.spin?.[i] ?? end.spin![i]!, end.spin![i]!, t)), end.spin[3]] as unknown as Pose['spin']
           if (it.k === 'path' && a.k === 'path') {
             if (a.d === it.d || shape(a.d) === shape(it.d)) out.set(it.id, { ...end, d: pathMix(a.d, it.d, t), spin })
             else out.set(it.id, { ...end, drawn: mix(lengthOf(a.d) / (lengthOf(it.d) || 1), 1, t) })

@@ -1,0 +1,23 @@
+{
+  "kind": "system",
+  "view": "whole/run",
+  "title": "You tap an app’s icon",
+  "wide": true,
+  "hint": "Tap a part of the computer to look inside, at any step. Write your own program for the app and run it.",
+  "data": {
+    "apps": [
+      { "name": "Photo app", "lines": ["work(2);", "use(1);", "lock(sound);", "work(3);", "unlock(sound);", "read(photo);", "print(hello);"] },
+      { "name": "Same file twice", "lines": ["read(photo);", "print(one);", "read(photo);", "print(two);"] },
+      { "name": "Two processes", "lines": ["fork();", "work(2);", "print(hi);", "wait();", "print(end);"] },
+      { "name": "Big app", "lines": ["use(1);", "use(2);", "use(3);", "use(4);", "use(1);"] }
+    ],
+    "music": [
+      { "id": "long", "name": "Music holds its lock long", "lines": ["work(2);", "lock(sound);", "work(6);", "unlock(sound);"] },
+      { "id": "short", "name": "Short", "lines": ["work(7);", "lock(sound);", "work(1);", "unlock(sound);"] },
+      { "id": "never", "name": "Never gives it back", "lines": ["work(2);", "lock(sound);", "work(6);"] }
+    ],
+    "frames": 4,
+    "turn": 3,
+    "disk": 8
+  }
+}

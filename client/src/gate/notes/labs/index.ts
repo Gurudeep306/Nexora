@@ -59,7 +59,7 @@ export const LABS = {
   'module-parts': lazy(() => import('@/motion/computer/beyond/photo/PhotoParts').then((m) => ({ default: m.ModuleParts }))),
   'pull-a-drive': lazy(() => import('@/motion/computer/beyond/safe/DrivesLab')),
   'whose-memory': lazy(() => import('@/motion/computer/beyond/cpu/WhoseMemory')),
-  'laptop-zoom': lazy(() => import('@/motion/computer/beyond/zoom/ZoomExplorer')),
+  'inside-the-computer': lazy(() => import('@/motion/computer/live/Explorer')),
 } as const
 
 export type LabName = keyof typeof LABS

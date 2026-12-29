@@ -41,7 +41,7 @@ export const views: Views = {
     make: (d, input) => {
       const keys = numbers(input.keys ?? d.tries[0], 14)
       const n = db(`${d.buckets} buckets`)
-      const at = (k: number[], now?: number, lit: number[] = now === undefined ? [] : [now]): AnyPanel[] => [{ id: 'h', kind: 'blocks', ...buckets(fixed(k, d.buckets).map((b, i) => ({ id: `${i}`, name: `rest ${i}`, keys: b, tone: now !== undefined && now % d.buckets === i ? 'now' : undefined })), d.size, lit) }]
+      const at = (k: number[], now?: number, lit: number[] = now === undefined ? [] : [now]): AnyPanel[] => [{ id: 'h', kind: 'blockset', ...buckets(fixed(k, d.buckets).map((b, i) => ({ id: `${i}`, name: `rest ${i}`, keys: b, tone: now !== undefined && now % d.buckets === i ? 'now' : undefined })), d.size, lit) }]
       n.step('Empty buckets', `The hash function is key mod ${d.buckets}. Its value is the number of the bucket. A block holds ${d.size} entries.`, at([]))
       const cut = Math.max(0, keys.length - (MOST - 3))
       keys.forEach((v, i) => {
@@ -88,7 +88,7 @@ export const views: Views = {
       const at = (t: Extendible, o: { now?: string; bad?: string; key?: number; entry?: number } = {}): AnyPanel[] => {
         const order = [...new Set(t.dir)]
         return [{
-          id: 'h', kind: 'blocks',
+          id: 'h', kind: 'blockset',
           cols: [
             { id: 'd', name: `Directory, ${more(t.depth, 'bit')}`, blocks: [{ id: 'd', rows: t.dir.map((_, i) => ({ id: `e${i}`, cells: [bits(i, t.depth) || '·'], tone: i === o.entry ? 'now' as const : undefined })) }] },
             { id: 'b', name: 'Buckets', blocks: order.map((id): Block => ({ id, size: t.size, note: `${more(t.buckets[id].depth, 'bit')} used`, tone: id === o.bad ? 'bad' : id === o.now ? 'now' : undefined, rows: t.buckets[id].keys.map((v) => ({ id: `${v}`, cells: [v, bits(v, Math.max(t.depth, 3))], tone: v === o.key ? 'now' as const : undefined })) })) },

@@ -8,6 +8,7 @@ prerequisites: [life-of-a-query, estimating-sizes]
 pyq_topics: []
 est_minutes: 30
 difficulty: core
+scope: beyond
 status: published
 needs_review: false
 sources:

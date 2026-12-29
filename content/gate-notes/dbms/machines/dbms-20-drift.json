@@ -1,0 +1,8 @@
+{
+  "kind": "database",
+  "view": "beyond/drift",
+  "title": "One letter wrong",
+  "hint": "Then write the same into a table.",
+  "wide": true,
+  "data": {}
+}

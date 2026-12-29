@@ -8,6 +8,7 @@ prerequisites: [life-of-a-query]
 pyq_topics: []
 est_minutes: 28
 difficulty: core
+scope: beyond
 status: published
 needs_review: false
 sources:

@@ -72,37 +72,5 @@ add("ex-reorder", "intro/rows", "The rows are stored in another order", steps=[
     step("The same table", "A table has no order. “Which bookings are for 29101?” has the same answer as before.", sheet("file", FC, BYTRAIN), sheet("answer", FC, [r for r in FILE if r[1] == 29101], done="4101 4104"), result="only the internal schema changed"),
 ])
 
-# ── journey: no lesson of this chapter uses it; it waits for “the life of a query” in the extra chapters ───────────────────────────────────────────────────────────
-def stop(at, title, why, carry, notes=None, via=None, result=None):
-    return {"at": at, "title": title, "why": why, "carry": carry, **({"notes": notes} if notes else {}), **({"via": via} if via else {}), **({"result": result} if result else {})}
-
-
-QUERY = dict(name="A question", stops=[
-    stop("user", "You ask", "Which students are in CS? You say what you want, not how to find it.", "SQL"),
-    stop("parser", "Is it a sentence?", "The parser checks the grammar and cuts the text into a tree.", "SQL"),
-    stop("catalog", "Do the names exist?", "The catalog is the table about the tables: names, columns, types, indexes, rights.", "names?", {"catalog": "student: yes"}),
-    stop("opt", "Many ways, one answer", "Read all rows, or use an index? The optimiser estimates each way and takes the cheapest.", "plan", {"opt": "by index"}, via=["parser"]),
-    stop("exec", "The plan runs", "The executor asks for one row after another. It never touches the disk itself.", "next row"),
-    stop("buffer", "Is the block in memory?", "The buffer manager looks among the blocks it holds. This one is missing.", "block 0?", {"buffer": "missing"}),
-    stop("disk", "One block is read", "The slowest step of the whole way. A block comes with all its rows.", "block 0", {"buffer": ""}),
-    stop("user", "The answer", "Block to buffer, rows to the executor, result to you. Ask again, and the block is there already.", "rows", {"buffer": "block 0"}, via=["buffer", "exec", "opt", "parser"], result="Asha, Ravi, Divya"),
-])
-UPDATE = dict(name="A change", stops=[
-    stop("user", "You change a mark", "Roll 4 gets 58 in place of 55.", "SQL"),
-    stop("exec", "The same way in", "Parser, catalog and optimiser work as before. A change has to find its row too.", "plan", via=["parser", "opt"]),
-    stop("locks", "First a lock", "Nobody else may write this row until the change is finished.", "lock row 4", {"locks": "row 4: yours"}),
-    stop("buffer", "The block in memory", "The block is read if needed. Then the mark changes, in memory only.", "58", {"buffer": "58"}, via=["exec"]),
-    stop("log", "Written down first", "The old and the new value go to the log before the block may go to the disk.", "55 → 58", {"log": "55 → 58"}),
-    stop("user", "Done", "You get your answer as soon as the log is safe. The block itself is written later.", "done", {"locks": ""}, via=["buffer", "exec", "opt", "parser"], result="committed"),
-])
-CRASH = dict(name="A crash", stops=[
-    stop("buffer", "58 is only in memory", "The change is committed, but the block on the disk still says 55.", "58", {"buffer": "58", "log": "55 → 58", "disk": "55"}),
-    stop("disk", "The power fails", "Memory is empty after the restart. The disk has the old mark.", "?", {"buffer": "", "disk": "55"}, result="is 58 lost?"),
-    stop("log", "The log remembers", "It was written before you got your answer. It names the old and the new value.", "55 → 58", via=["buffer"]),
-    stop("buffer", "Done again", "The block is read and the logged change is repeated.", "58", {"buffer": "58"}),
-    stop("disk", "Nothing is missing", "A committed change survives, because the log came first.", "58", {"disk": "58"}, result="58"),
-])
-add("journey", "intro/journey", "Three trips through a DBMS", "Follow the question first. Then change something, then pull the plug.", wide=True, trips=[QUERY, UPDATE, CRASH])
-
 if __name__ == "__main__":
     FIGS.write()

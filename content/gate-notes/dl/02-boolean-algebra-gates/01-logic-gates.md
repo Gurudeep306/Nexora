@@ -261,6 +261,16 @@ Read the finished strips as a vocabulary: **0001 is AND, 0111 is OR, 1110 is NAN
 0110 is XOR, 1001 is XNOR.** Notice the pairs: NAND is AND upside down (every bit flipped), NOR
 is OR flipped, XNOR is XOR flipped.
 
+**Try it: go inside a gate.** Pick a gate, tap the switches, then tap the gate itself. It opens, and you can go on
+until you see the silicon.
+
+:::machine{#fig-gates spec="dl-02-gates" depth="quick"}
+:::
+
+- **NOT, NAND, NOR:** these are made of transistors directly. The upper transistors join the output to the supply (1), the lower ones to the ground (0), and never both at once.
+- **AND, OR:** a NAND or a NOR with a NOT behind it. That is why an inverting gate is the cheaper one: 4 transistors for NAND, 6 for AND.
+- **XOR:** four NAND gates, so 16 transistors here. Real chips also use smaller circuits for it.
+
 Notice also that AND and OR have a single "odd one out" row (the row that differs from the rest),
 while XOR and XNOR are balanced: two 1s and two 0s.
 
@@ -841,6 +851,15 @@ expression and substitute.
 
 :::viz{#read-viz spec="circuit-read" mode="animate" depth="standard"}
 :::
+
+**Try it: work the circuit.** Tap a switch and follow the change from gate to gate. You can also write your own formula: letters,
+`+` for OR, `'` for NOT, `^` for XOR.
+
+:::machine{#fig-read spec="dl-02-read" depth="quick"}
+:::
+
+- **NOR, then XOR:** A goes into both gates. F is 0 only on the row 01.
+- **A(A + B):** flip B as often as you like. The lamp never changes, so this circuit is just A.
 
 The animation shows two habits worth copying. A signal that feeds two gates (here $B$) is used
 twice, once by each gate. And a gate cannot be evaluated until all of its inputs are known; that is

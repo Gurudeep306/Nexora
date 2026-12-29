@@ -1,0 +1,8 @@
+{
+  "kind": "database",
+  "view": "beyond/half",
+  "title": "Half a booking",
+  "hint": "Then commit the money first.",
+  "wide": true,
+  "data": {}
+}

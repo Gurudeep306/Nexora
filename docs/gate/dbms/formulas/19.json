@@ -1,0 +1,92 @@
+[
+  {
+    "id": "stale-read",
+    "name": "A read of a follower is old",
+    "tex": "t < \\text{lag}",
+    "when": "t is the time since the change was committed on the leader",
+    "wrong": "taking the lag of the quickest follower instead of the one that is asked",
+    "lesson": "replication",
+    "derive": "fig-lag",
+    "example": "ex-page"
+  },
+  {
+    "id": "catch-up",
+    "name": "Time to catch up",
+    "tex": "\\frac{\\text{missing log}}{\\text{repeated per s} - \\text{written per s}}",
+    "when": "the leader goes on writing while the follower repeats",
+    "wrong": "dividing by the rate of repeating alone",
+    "lesson": "replication",
+    "derive": "fig-lag",
+    "example": "ex-bytes"
+  },
+  {
+    "id": "sync-commit",
+    "name": "Commit that waits for followers",
+    "tex": "t_{\\text{commit}} + 2\\,t_{\\text{way}}",
+    "when": "the way to the k-th quickest follower, if k of them must answer",
+    "wrong": "counting only one way, or adding the ways to several followers",
+    "lesson": "replication",
+    "derive": "fig-failover",
+    "example": "ex-choice"
+  },
+  {
+    "id": "mod-moves",
+    "name": "Keys that move, rest of a division",
+    "tex": "\\frac{m}{m+1}",
+    "when": "one machine is added to m, and the keys are spread evenly",
+    "wrong": "taking 1/(m + 1), which is the share that stays",
+    "lesson": "sharding",
+    "derive": "fig-place",
+    "example": "ex-move"
+  },
+  {
+    "id": "ring-moves",
+    "name": "Keys that move on a circle",
+    "tex": "\\approx \\frac{1}{m+1}",
+    "when": "one machine is added to m; an average over many places on the circle",
+    "wrong": "thinking that every machine gives something: only one neighbour does",
+    "lesson": "sharding",
+    "derive": "fig-circle",
+    "example": "ex-ring"
+  },
+  {
+    "id": "shard-load",
+    "name": "Questions for each machine",
+    "tex": "\\frac{a}{m} + b",
+    "when": "a questions name the shard key, b do not; m machines, evenly spread",
+    "wrong": "sharing out the b questions as well",
+    "lesson": "sharding",
+    "derive": "fig-ask",
+    "example": "ex-load"
+  },
+  {
+    "id": "2pc-messages",
+    "name": "Messages of a two-phase commit",
+    "tex": "4n",
+    "when": "n machines beside the coordinator, all vote yes, nothing is lost; question, vote, decision, done",
+    "wrong": "leaving out the last “done”, or counting the coordinator as one of the n",
+    "lesson": "consistency",
+    "derive": "fig-commit",
+    "example": "ex-logged"
+  },
+  {
+    "id": "quorum-read",
+    "name": "A read meets the last write",
+    "tex": "r + w > n",
+    "when": "n copies with version numbers, the reader takes the highest",
+    "wrong": "r + w = n, where the two groups can miss each other",
+    "lesson": "consistency",
+    "derive": "fig-quorum",
+    "example": "ex-side"
+  },
+  {
+    "id": "quorum-write",
+    "name": "Two writes meet each other",
+    "tex": "2w > n",
+    "when": "n copies, each write waits for w of them",
+    "wrong": "trusting r + w > n alone: two writes could still be made side by side",
+    "lesson": "consistency",
+    "derive": "fig-quorum",
+    "example": "ex-two-two"
+  }
+]

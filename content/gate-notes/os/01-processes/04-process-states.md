@@ -128,6 +128,16 @@ So the six-arrow list is the whole rule, and every other pair is impossible.
 :::viz{#transitions-viz spec="os-process-states-transitions" mode="animate" depth="standard"}
 :::
 
+**Try it: lead P through its life.** Tap the state it should go to next. If there is no such arrow, the figure says why.
+
+:::machine{#fig-states spec="os-01-states" depth="quick"}
+:::
+
+- **Try waiting → running:** refused. When its data comes, P stands in the ready queue first.
+- **Try ready → waiting:** refused. To ask for something, P has to execute an instruction, and for that it must be running.
+- **Watch Q:** whenever P leaves the processor, Q gets it. That is why the states exist.
+- **Memory is short:** two more states and five more arrows. You meet them in the seven-state model below.
+
 The table lights up row by row: "yes" where a transition exists, "no" where it cannot. Two of the "no" cells are GATE favourites: **waiting → running** (a blocked process must wake to ready first — GATE 2020 statement III, GATE 2024 option B) and **ready → waiting** (only a running process can request I/O — GATE 2024 option C).
 
 ::::example{#ex-notpossible-1 level="medium" title="Spot the impossible transitions" depth="standard"}

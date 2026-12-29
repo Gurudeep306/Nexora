@@ -8,6 +8,7 @@ prerequisites: [index-kinds, reading-explain]
 pyq_topics: []
 est_minutes: 34
 difficulty: core
+scope: beyond
 status: published
 needs_review: false
 sources:

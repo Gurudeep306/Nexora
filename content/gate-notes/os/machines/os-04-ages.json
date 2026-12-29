@@ -1,0 +1,56 @@
+{
+ "kind": "system",
+ "view": "deadlock/ask",
+ "title": "Age decides",
+ "wide": true,
+ "hint": "Choose a rule. Then tap a process and the box it wants. Twice on a process: it ends.",
+ "data": {
+  "ages": true,
+  "processes": [
+   {
+    "name": "T1"
+   },
+   {
+    "name": "T2"
+   },
+   {
+    "name": "T3"
+   }
+  ],
+  "ways": [
+   {
+    "id": "die",
+    "name": "wait-die",
+    "rule": "wait-die",
+    "kinds": [
+     1,
+     1,
+     1
+    ],
+    "go": "1a2b3c1b2c3a"
+   },
+   {
+    "id": "wound",
+    "name": "wound-wait",
+    "rule": "wound-wait",
+    "kinds": [
+     1,
+     1,
+     1
+    ],
+    "go": "1a2b3c3b2a1b"
+   },
+   {
+    "id": "none",
+    "name": "no rule",
+    "rule": "wait",
+    "kinds": [
+     1,
+     1,
+     1
+    ],
+    "go": "1a2b3c1b2c3a"
+   }
+  ]
+ }
+}

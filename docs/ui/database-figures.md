@@ -41,10 +41,11 @@ Steps, titles and reasons have the limits of the network figures: at most 14 ste
 | `plan` | Operator trees | `note` over a node: rows or blocks that come out; `flow` 1 to 4 makes the line above it thicker. A node keeps its id when it moves |
 | `net` | Precedence and wait-for graphs, any small graph | On a ring, or `at` a column and row |
 | `schedule` | Transactions as columns, time running down | At most 14 operations. A swap is seen as a swap. `arrows` for conflicts |
+| `sessions` | Two or more programs side by side, line by line, as in two terminals | A line: `who`, `does`, `says` (the answer of the database), `from` (where a value came from: it flies in), `wait` (this program stands still), `at` (lines with the same number stand side by side). Under it goes a `relations` panel with the live values |
 | `lattice` | All ways to mix two programs, as ways through a grid | At most 5 steps on a side. `walls` are pairs that conflict, `corners` carry the number of ways that lead there, `path` is one way |
 | `pages` | Blocks on a disk, frames of a buffer, buckets, sorted runs | `size`: records in a page. `frames` draws empty places. `from: 'disk.b2'` copies a page |
 | `hardware` | A real hard disk, SSD or flash chip, rendered in 3D from code (`scripts/dbms/parts/storage.py`, pictures in `client/public/dbms/`) | `of: 'disk'`: `head` is the track under the head, 0 is the outermost of 5; `away`: degrees until the lit sector is under it (200, then 0; below 0 once it has passed). `marks`: a track with a `sector`, `pages` of a flash block, a `chip`, each with a name at `at` and a line to `to`, in cm of the model |
-| `blocks` | Columns of blocks and arrows between them: an index and its file, levels, a directory and its buckets, overflow chains | A row's id is `column.block.row`. `arrows` go from a row or a block to a later column, or to the next block of the same column. `size` draws the free places. `from` lets a new row fly out of another one |
+| `blockset` | Columns of blocks and arrows between them: an index and its file, levels, a directory and its buckets, overflow chains | A row's id is `column.block.row`. `arrows` go from a row or a block to a later column, or to the next block of the same column. `size` draws the free places. `from` lets a new row fly out of another one |
 | `fds` | Attributes and dependency arrows under them | At most 7 dependencies. `groups` are brackets over some attributes: a key, a part of a decomposition |
 | `grid` | A field of all pairs of two lists, with rectangles painted on it | Shares of rows, blocks against blocks, bars. An area's `tag` stands in where its `label` has no room |
 | `ring` | Machines and keys at places on a circle | Consistent hashing. `arcs` run clockwise |
@@ -68,6 +69,8 @@ A figure of chapters 4 and 5 holds a query and names its tables; the rows of eve
 In `relations`, a place may show one table after another (`result 1`, then `result 2`, under one id). Each name has columns of its own, in the middle of the place.
 
 ## A new panel kind
+
+All courses that use the network stage share one list of kinds, so a name may be taken only once: `addPanels` throws when two courses use the same one.
 
 Its type in `picture.ts`, a file in `panels/` (numbers in, shapes out, no React), one line in `panels/register.ts`, an example in `views/example.ts`, a row here. A commit of its own.
 

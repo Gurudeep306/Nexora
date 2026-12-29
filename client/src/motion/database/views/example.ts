@@ -179,7 +179,7 @@ export const views: Views = {
       const row = (id: number, tone?: 'now' | 'seen') => ({ id: `r${id}`, cells: [id, `S${id}`], tone })
       const file = (lit?: number) => [0, 1].map((b) => ({ id: `b${b}`, name: `Block ${b}`, rows: [1, 2].map((i) => row(b * 2 + i, b === lit ? (i === 1 ? 'now' : 'seen') : undefined)) }))
       const at = (n: number, lit?: number): AnyPanel[] => [{
-        id: 'x', kind: 'blocks',
+        id: 'x', kind: 'blockset',
         cols: [
           { id: 'index', name: 'Index', blocks: [{ id: 'i', size: 2, rows: [1, 3].slice(0, n).map((k, i) => ({ id: `k${k}`, cells: [k], tone: i === lit ? 'now' as const : undefined, from: `file.b${i}.r${k}` })) }] },
           { id: 'file', name: 'File', blocks: file(lit) },

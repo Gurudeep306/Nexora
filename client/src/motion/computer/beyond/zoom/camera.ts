@@ -1,9 +1,9 @@
 /*
-  The camera of the zoom: where it rests, how it travels, and where a point of a stop lies in its picture. The pictures
-  are made with exactly these numbers (scripts/coa/parts/zoom.py reads them through scripts/coa/stops.mjs), so a name or
-  an outline sits on the part it means. Plates are 10 wide here; x to the right, y away from the reader, z up.
+  The camera of the zoom: where it rests, how it travels, and where a point of a stop lies in its picture. The still
+  pictures are made with exactly these numbers (scripts/coa/parts/zoom.py reads them through scripts/coa/stops.mjs), so a
+  name sits on the part it means. Plates are 10 wide here; x to the right, y away from the reader, z up.
 */
-import { STOPS, type Box, type Part } from './stops.ts'
+import { STOPS, type Part } from './stops.ts'
 
 export type P3 = [x: number, y: number, z: number]
 export interface Cam { at: P3; far: number; /** Degrees round the upright axis, and above the table. */ turn: number; tip: number; /** Of the lamps; only the pictures use it. */ power: number }
@@ -78,22 +78,3 @@ export function point(stop: number, part: Part | null, x: number, up: number, z:
   if (part?.deck) p = onDeck(p, open)
   return p.map((v) => v * k) as P3
 }
-
-const corners = (b: Box): P3[] => [-1, 1].flatMap((i) => [-1, 1].flatMap((j) => [0, 1].map((h): P3 => [b.x + (i * b.w) / 2, b.y + h * b.h, b.z + (j * b.d) / 2])))
-
-/** The outline of a part in the picture: the hull of its box. */
-export function outline(stop: number, part: Part, cam: Cam, open: number): [number, number][] {
-  const pts = corners(part).map(([x, y, z]) => seen(cam, point(stop, part, x, y, z, open))).map((p): [number, number] => [p.x, p.y]).sort((a, b) => a[0] - b[0] || a[1] - b[1])
-  const half = (list: [number, number][]) => {
-    const out: [number, number][] = []
-    for (const p of list) {
-      while (out.length > 1 && (out[out.length - 1][0] - out[out.length - 2][0]) * (p[1] - out[out.length - 2][1]) - (out[out.length - 1][1] - out[out.length - 2][1]) * (p[0] - out[out.length - 2][0]) <= 0) out.pop()
-      out.push(p)
-    }
-    return out.slice(0, -1)
-  }
-  return [...half(pts), ...half(pts.reverse())]
-}
-
-export const holds = (poly: [number, number][], x: number, y: number) => poly.reduce((inside, [x1, y1], i) => { const [x2, y2] = poly[(i + 1) % poly.length]; return y1 > y !== y2 > y && x < ((x2 - x1) * (y - y1)) / (y2 - y1) + x1 ? !inside : inside }, false)
-export const area = (poly: [number, number][]) => Math.abs(poly.reduce((n, [x, y], i) => { const [u, v] = poly[(i + 1) % poly.length]; return n + x * v - u * y }, 0)) / 2

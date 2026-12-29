@@ -43,6 +43,7 @@ export const layout: Layout<TablePanel> = (steps, width) => {
     h: headH + total,
     steps: steps.map((s) => {
       const out: Item[] = []
+      const taps: Item[] = []
       const words = (t: string, c: number, y: number, h: number, id: string, cls: string, tone?: TablePanel['rows'][number]['tone']) => {
         const ls = cells(t, c)
         ls.forEach((w, i) => { if (w) out.push({ k: 'text', id: `${id}.${i}`, cls, x: xs[c] + PAD, y: y + h / 2 + (i - (ls.length - 1) / 2) * LINE, t: w, tone }) })
@@ -58,9 +59,10 @@ export const layout: Layout<TablePanel> = (steps, width) => {
           if (tone) out.push({ k: 'rect', id: `${r.id}.${c}.box`, cls: 'nt-td', x: xs[c] + 2, y: y + 2.5, w: ws[c] - 4, h: h - 5, r: 5, tone })
           words(t, c, y, h, `${r.id}.${c}`, 'nt-td-t', tone ?? r.tone)
         })
+        if (r.tap) taps.push({ k: 'tap', id: `${r.id}.tap`, x: left, y, w: sum(ws), h, label: r.tap.label, set: r.tap.set })
         y += h
       }
-      return out
+      return [...out, ...taps]
     }),
   }
 }

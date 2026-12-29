@@ -1,0 +1,22 @@
+{
+ "kind": "system",
+ "view": "address/pages",
+ "title": "Flip the bits of an address",
+ "wide": true,
+ "hint": "Tap a bit, or a page of the table. Then change how large a page is.",
+ "data": {
+  "bits": 16,
+  "offset": 10,
+  "frames": [
+   5,
+   2,
+   7,
+   0,
+   3,
+   1,
+   6,
+   4
+  ],
+  "address": 5900
+ }
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "database",
+  "view": "beyond/split",
+  "title": "Copy it, or cut it",
+  "hint": "Only one of the two makes writing faster.",
+  "wide": true,
+  "data": {
+    "cols": [
+      "pnr",
+      "pid",
+      "train_no"
+    ],
+    "rows": 6
+  }
+}

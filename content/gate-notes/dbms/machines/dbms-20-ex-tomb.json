@@ -1,0 +1,30 @@
+{
+  "kind": "database",
+  "view": "beyond/lookup",
+  "title": "A released seat",
+  "data": {
+    "key": 5,
+    "from": 1,
+    "to": 9,
+    "writes": [
+      [
+        5,
+        "A"
+      ],
+      [
+        2,
+        "R"
+      ],
+      [
+        5,
+        "×"
+      ],
+      [
+        8,
+        "M"
+      ]
+    ],
+    "size": 2,
+    "files": 3
+  }
+}

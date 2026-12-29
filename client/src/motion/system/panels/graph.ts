@@ -15,21 +15,30 @@ export const layout: Layout<GraphPanel> = (steps, width) => {
   const g = steps[0]
   const tags = new Map<string, number>()
   for (const s of steps) for (const e of s.edges) if (e.label) tags.set(e.id, Math.max(tags.get(e.id) ?? 0, tag(e.label)))
-  const wide = Math.max(...g.nodes.map((n) => name(n.name)))
-  const label = Math.max(0, ...tags.values())
   const plan = (turned: boolean) => {
+    const says = (n: GraphPanel['nodes'][number]) => (turned ? n.short ?? n.name : n.name)
+    const w = new Map(g.nodes.map((n) => [n.id, name(says(n))]))
     const at = g.nodes.map((n): Pt => (turned ? [n.at[1], n.at[0]] : n.at))
     const [cols, rows] = [0, 1].map((k) => Math.max(...at.map((p) => p[k])) + 1)
-    const least = wide + (turned ? Math.max(14, label + 6) : label + 34)
-    const need = wide + least * (cols - 1) + 8
-    const px = cols > 1 ? Math.min(150, Math.max(least, (width - wide - 8) / (cols - 1))) : 0
-    const py = turned ? H + 50 : H + (tags.size ? 52 : 36)
-    const x0 = Math.max(wide / 2 + 4, (width - px * (cols - 1)) / 2)
-    return { need, h: py * (rows - 1) + H + 28, spots: new Map(g.nodes.map((n, i): [string, Pt] => [n.id, [x0 + at[i][0] * px, 14 + H / 2 + at[i][1] * py]])) }
+    // Neighbours in a row need room for both and for the word on the arrow between them.
+    const word = (a: string, b: string) => Math.max(0, ...steps.flatMap((s) => s.edges).filter((e) => (e.a === a && e.b === b) || (e.a === b && e.b === a)).map((e) => tags.get(e.id) ?? 0))
+    const least = Math.max(0, ...g.nodes.flatMap((n, i) => g.nodes.flatMap((m, k) => {
+      if (at[i][1] !== at[k][1] || at[k][0] <= at[i][0] || at.some((p) => p[1] === at[i][1] && p[0] > at[i][0] && p[0] < at[k][0])) return []
+      const l = word(n.id, m.id)
+      return [((w.get(n.id)! + w.get(m.id)!) / 2 + (turned ? Math.max(14, l + 6) : l + 34)) / (at[k][0] - at[i][0])]
+    })))
+    const end = (c: number) => Math.max(...g.nodes.filter((_, i) => at[i][0] === c).map((n) => w.get(n.id)!), 38) / 2
+    const [l, r] = [end(0), end(cols - 1)]
+    const need = l + r + least * (cols - 1) + 8
+    const px = cols > 1 ? Math.max(least, Math.min(150, (width - l - r - 8) / (cols - 1))) : 0
+    const both = steps.some((s) => s.edges.some((e) => s.edges.some((x) => x.a === e.b && x.b === e.a && (e.label || x.label))))
+    const py = turned ? H + (both ? 74 : 50) : H + (tags.size ? 52 : 36)
+    const x0 = Math.max(l + 4, (width - px * (cols - 1) + l - r) / 2)
+    return { need, h: py * (rows - 1) + H + 28, w, says, spots: new Map(g.nodes.map((n, i): [string, Pt] => [n.id, [x0 + at[i][0] * px, 14 + H / 2 + at[i][1] * py]])) }
   }
   const flat = plan(false)
-  const { need, h, spots } = flat.need <= width ? flat : plan(true)
-  const half = (id: string) => name(g.nodes.find((n) => n.id === id)!.name) / 2
+  const { need, h, w: sizes, says, spots } = flat.need <= width ? flat : plan(true)
+  const half = (id: string) => sizes.get(id)! / 2
   const hits = (p: Pt, but: string[], pad: number) => g.nodes.some((n) => !but.includes(n.id) && Math.abs(spots.get(n.id)![0] - p[0]) < half(n.id) + pad && Math.abs(spots.get(n.id)![1] - p[1]) < H / 2 + pad)
   const taken: { x: number; y: number; w: number }[] = []
   // Every arrow once for the whole run, so that nothing shifts from step to step.
@@ -38,7 +47,9 @@ export const layout: Layout<GraphPanel> = (steps, width) => {
     const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1
     const [nx, ny] = [-(b[1] - a[1]) / len, (b[0] - a[0]) / len]
     // Straight if it can be, else the smallest bend that passes everything.
-    const bend = [0, 22, -22, 40, -40, 60, -60, 84, -84].find((k) => {
+    // Two arrows between the same two things, one each way, keep apart.
+    const pair = steps.some((s) => s.edges.some((x) => x.a === e.b && x.b === e.a))
+    const bend = [...(pair ? [9] : [0]), 22, -22, 40, -40, 60, -60, 84, -84].find((k) => {
       const c: Pt = [(a[0] + b[0]) / 2 + nx * k * 2, (a[1] + b[1]) / 2 + ny * k * 2]
       return Array.from({ length: 21 }, (_, i) => on(a, c, b, i / 20)).every((p) => !hits(p, [e.a, e.b], 5) && p[1] > 0 && p[1] < h && p[0] > 0 && p[0] < width)
     }) ?? 0
@@ -57,7 +68,7 @@ export const layout: Layout<GraphPanel> = (steps, width) => {
     let m = on(a, c, b, 0.5)
     if (w) {
       const cost = (p: Pt) => taken.filter((q) => Math.abs(q.x - p[0]) < (q.w + w) / 2 + 3 && Math.abs(q.y - p[1]) < TAG + 3).length * 2 + Number(hits(p, [], w / 2 - 4)) * 3
-      m = [0.45, 0.36, 0.55, 0.28, 0.64, 0.2, 0.72].map((t) => on(a, c, b, mix(t0, t1, t))).reduce((x, p) => (cost(p) < cost(x) ? p : x))
+      m = (pair ? [0.26, 0.4, 0.2] : [0.45, 0.36, 0.55, 0.28, 0.64, 0.2, 0.72]).map((t) => on(a, c, b, mix(t0, t1, t))).reduce((x, p) => (cost(p) < cost(x) ? p : x))
       m = [Math.max(w / 2 + 1, Math.min(width - w / 2 - 1, m[0])), m[1]]
       taken.push({ x: m[0], y: m[1], w })
     }
@@ -73,9 +84,9 @@ export const layout: Layout<GraphPanel> = (steps, width) => {
       }
       for (const n of s.nodes) {
         const [x, y] = spots.get(n.id)!
-        const w = name(n.name)
+        const w = sizes.get(n.id)!
         out.push({ k: 'rect', id: `n.${n.id}`, cls: 'sy-node', x: x - w / 2, y: y - H / 2, w, h: H, r: 9, tone: n.tone })
-        out.push({ k: 'text', id: `n.${n.id}.t`, cls: 'sy-node-n', x, y: y + 0.5, t: n.name, anchor: 'middle', tone: n.tone })
+        out.push({ k: 'text', id: `n.${n.id}.t`, cls: 'sy-node-n', x, y: y + 0.5, t: says(n), anchor: 'middle', tone: n.tone })
       }
       for (const e of s.edges) {
         const { m, w } = ways.get(e.id)!
@@ -85,7 +96,7 @@ export const layout: Layout<GraphPanel> = (steps, width) => {
       }
       for (const n of s.nodes) if (n.tap) {
         const [x, y] = spots.get(n.id)!
-        const w = name(n.name) + 10
+        const w = sizes.get(n.id)! + 10
         out.push({ k: 'tap', id: `t.${n.id}`, x: x - w / 2, y: y - H / 2 - 5, w, h: H + 10, label: n.tap.label, set: n.tap.set })
       }
       return out
