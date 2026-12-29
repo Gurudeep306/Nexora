@@ -1,33 +1,33 @@
 {
   "kind": "sql",
   "view": "nested/each",
-  "title": "Each department asks its own question",
-  "hint": "Every row gets a number, Chemistry too.",
+  "title": "Each station asks its own question",
+  "hint": "Every row gets a number, Bhopal too.",
   "data": {
-    "db": "college",
+    "db": "railway",
     "soft": [
       "name"
     ],
     "asks": {
-      "outer": "SELECT dept_id FROM department ORDER BY dept_id",
-      "inner": "SELECT roll, name, dept_id FROM student ORDER BY roll",
-      "pairs": "SELECT d.dept_id, s.roll FROM department d JOIN student s ON s.dept_id = d.dept_id ORDER BY 1, 2",
-      "answer": "SELECT d.dept_id, (SELECT count(*) FROM student s WHERE s.dept_id = d.dept_id) FROM department d ORDER BY 1"
+      "outer": "SELECT code, city FROM station ORDER BY code",
+      "inner": "SELECT pid, name, city FROM passenger ORDER BY pid",
+      "pairs": "SELECT s.code, p.pid FROM station s JOIN passenger p ON p.city = s.city ORDER BY 1, 2",
+      "answer": "SELECT s.code, (SELECT count(*) FROM passenger p WHERE p.city = s.city) FROM station s ORDER BY 1"
     },
     "names": [
-      "department d",
-      "student s"
+      "station s",
+      "passenger p"
     ],
-    "query": "SELECT d.dept_id,\n  (SELECT count(*) FROM student s\n   WHERE s.dept_id = d.dept_id) AS n\nFROM department d",
-    "borrow": "d.dept_id",
+    "query": "SELECT s.code, s.city,\n  (SELECT count(*) FROM passenger p\n   WHERE p.city = s.city) AS n\nFROM station s",
+    "borrow": "s.city",
     "lend": [
-      "dept_id",
-      "dept_id"
+      "city",
+      "city"
     ],
     "back": "n",
-    "say": "In the inner query d.dept_id now means {dept_id}. {n} of student fit, and count makes one value of them.",
-    "none": "No student has {dept_id}. count(*) still gives one value: {back}. So the department keeps its row.",
-    "start": "It uses d.dept_id, a value of the outer row. It has to wait until a department lends it one.",
-    "end": "Four departments went in, four rows came out. A subquery in SELECT adds a column. It never adds or removes rows."
+    "say": "In the inner query s.city now means {city}. {n} of passenger fit, and count makes one value of them.",
+    "none": "Nobody lives in {city}. count(*) still gives one value: {back}. So the station keeps its row.",
+    "start": "It uses s.city, a value of the outer row. It has to wait until a station lends it one.",
+    "end": "Five stations went in, five rows came out. A subquery in SELECT adds a column. It never adds or removes rows."
   }
 }

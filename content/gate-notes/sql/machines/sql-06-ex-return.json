@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "A column that may be empty",
+  "hint": "Which trains are not the return of another one?",
+  "data": {
+    "db": "railway",
+    "names": [
+      "The list as it is",
+      "Without NULL"
+    ],
+    "asks": {
+      "a": "SELECT train_no, name\nFROM train\nWHERE train_no NOT IN (SELECT return_no\n                       FROM train)",
+      "b": "SELECT train_no, name\nFROM train\nWHERE train_no NOT IN (SELECT return_no\n                       FROM train\n                       WHERE return_no IS NOT NULL)"
+    },
+    "say": [
+      "Two trains have no return train. Their return_no is NULL, and both NULLs are on the list.",
+      "Four numbers are left on the list, all known.",
+      "The first query gives no row on any day on which one train has no return."
+    ],
+    "lit": [
+      [
+        "return_no"
+      ],
+      [
+        "return_no IS NOT NULL"
+      ]
+    ]
+  }
+}

@@ -16,7 +16,7 @@ sources:
 updated: "2026-12-28"
 ---
 
-A scholarship goes to every student **above the average**. The office opens the student table. Asha has 9.1, Kiran has 7.5. Who gets it?
+The railway plans an offer: 5% off every fare **above the average fare**. The office opens the fare table. The night train to Mumbai costs 1490 in 3A, the train to Jaipur 540. Which fares get the offer?
 
 No row can say. The average is not written in any row: it must be worked out first. So one question hides another inside it.
 
@@ -25,9 +25,9 @@ You can already filter, join and group. This chapter is about questions that nee
 Scope: **GATE 2027**, and part of nearly every SQL interview.
 
 :::why{#why}
-- **The problem:** 2,000 students, and the list must hold everybody above the average. `WHERE` looks at one row at a time, and no row knows the average.
-- **The obvious way:** Ask for the average, read 8.15 on the screen, and type 8.15 into a second query.
-- **Where it hurts:** Tomorrow one mark is corrected. The average moves, the typed 8.15 does not. The list is wrong, and nothing warns you.
+- **The problem:** Thousands of fares, and the list must hold all above the average. `WHERE` looks at one row at a time, and no row knows the average.
+- **The obvious way:** Ask for the average, read 1056 on the screen, and type 1056 into a second query.
+- **Where it hurts:** Tomorrow one fare goes up. The average moves, the typed 1056 does not. The list is wrong, and nothing warns you.
 - **The idea:** Do not type the number. Put the **question** in its place, in brackets. The database answers it first and goes on with what it found.
 :::
 
@@ -50,17 +50,20 @@ Scope: **GATE 2027**, and part of nearly every SQL interview.
 
 ## By hand, from the inside out
 
-You want the names above the average. Do it as the database does:
+You want the fares above the average. Do it as the database does:
 
-1. Read the brackets first: `SELECT avg(cgpa) FROM student`. Add the eight values and divide by 8: 8.15.
-2. Write 8.15 where the brackets stood: `WHERE cgpa > 8.15`.
-3. Go down the table. Asha 9.1 stays, Omar 6.9 goes, and so on.
+1. Read the brackets first: `SELECT avg(amount) FROM fare`. The seven amounts add up to 7390, and 7390 / 7 is about 1056.
+2. Write 1056 where the brackets stood: `WHERE amount > 1056`.
+3. Go down the table. 540 goes, 1180 stays, and so on.
 
-:::sql{#sql-first db="college" title="Everybody above the average" guess="How many of the eight students stay?"}
+Run it. Then change `>` to `<`, or `avg` to `max`, and press **How it runs** to see each step.
+
+:::sql{#sql-first db="railway" title="Every fare above the average" guess="How many of the seven fares stay?"}
 ```sql
-SELECT name, cgpa
-FROM student
-WHERE cgpa > (SELECT avg(cgpa) FROM student);
+SELECT train_no, class, amount
+FROM fare
+WHERE amount > (SELECT avg(amount) FROM fare)
+ORDER BY amount;
 ```
 :::
 
@@ -69,7 +72,7 @@ A subquery is a note that says “ask this first and write the answer here”. R
 :::
 
 :::world{#world}
-- **A shop:** “Products that cost more than the average of the shop”, on a page that must be right after each change of a price.
+- **A shop:** “Products that cost more than the average”, on a page that must be right after each change of a price.
 - **A bank:** The newest balance of an account is the amount in the row with the latest date. The latest date is a subquery.
 - **Reports:** “Average number of orders for each customer” is an average of counts, so the counts must first stand in a table.
 - **When not to use it:** If a plain join gives the columns, write the join. It is easier to read, and one step less.
@@ -77,32 +80,32 @@ A subquery is a note that says “ask this first and write the answer here”. R
 
 ## Compare with one value
 
-**Picture it:** at the fair you must be “taller than the bar” to ride. First somebody sets the bar. Then each child stands beside it, one after the other. The bar is set **once**, not again for every child.
+**Picture it:** a barrier at a car park lets in only cars lower than 2 metres. The height is set **once**. Then every car is held against the same mark, one after the other.
 
 :::machine{#fig-above spec="sql-06-above" depth="quick"}
 :::
 
 **Rule:** a subquery with **one row and one column** may stand where a value may stand. **No row** counts as `NULL`. **More than one row** is an error.
 
-Why not simply `WHERE cgpa > avg(cgpa)`? `WHERE` runs row by row, before anything is added up. An aggregate has no place there, and PostgreSQL refuses it.
+Why not simply `WHERE amount > avg(amount)`? `WHERE` runs row by row, before anything is added up. An aggregate has no place there, and PostgreSQL refuses it.
 
 ::::example{#ex-second level="medium" title="From the question to the query" depth="quick"}
-What is the **second highest** salary of the teachers?
+What is the **second highest** fare?
 
 :::step{why="“Second” is hard to say. Look for words that a condition can say."}
-It is the highest salary among those below the highest.
+It is the highest amount among those below the highest.
 :::
 
 :::step{why="“The highest” is one value that no single row knows."}
-`(SELECT max(salary) FROM teacher)` gives 90000.
+`(SELECT max(amount) FROM fare)` gives 2150.
 :::
 
 :::step{why="Now the outer query: keep what is below, and take the highest of it."}
-`SELECT max(salary) FROM teacher WHERE salary < (…)`.
+`SELECT max(amount) FROM fare WHERE amount < (…)`.
 :::
 
 :::answer
-**80000.** Leela earns it. If two people shared 90000, the answer would still be 80000.
+**1490**, the 3A fare of train 29417. If two fares shared 2150, the answer would still be 1490.
 :::
 ::::
 
@@ -115,6 +118,8 @@ Before you write `=` or `>` in front of a subquery, say why it cannot give two r
 - **Fails when:** it gives one row only today, like “the salary in EE”. A second teacher there stops the query.
 - **Example:** `(SELECT max(salary) FROM teacher WHERE dept_id = 'CS')` is safe. Without `max` it is not.
 :::
+
+The next examples use the college you know from the chapters before.
 
 ::::example{#ex-top view="row" level="easy" title="Who gets the lowest pay in CS?" adds="the row that holds the smallest value, with ties" depth="quick"}
 `min` gives the amount, but the question wants names. How do you get them?
@@ -209,7 +214,7 @@ Which departments have an average cgpa above the average of **all** students?
 
 ## A query in FROM
 
-**Picture it:** to find the average size of a class, you first count each class and write the counts on a new sheet. Then you put the register away and work only with **the new sheet**.
+**Picture it:** how many passengers does a city have on average? You count each city and write the counts on a new sheet. Then you put the passenger list away and work only with **the new sheet**.
 
 - `avg(count(*))` would say both at once. PostgreSQL refuses it: aggregates cannot stand inside each other.
 - So the counts become a table first, and the second query reads that table.
@@ -222,18 +227,18 @@ Which departments have an average cgpa above the average of **all** students?
 Give it a name: `(…) t`. MySQL and SQL Server demand one. PostgreSQL has let you leave it out since version 16.
 
 ::::example{#ex-levels level="medium" title="Two levels, two steps" depth="quick"}
-What is the **highest average** cgpa that any department has?
+What is the **highest average fare** that any class has?
 
 :::step{why="“Highest” of what? Of averages. So the averages must exist first."}
-Inside: `SELECT dept_id, avg(cgpa) AS mean FROM student GROUP BY dept_id`.
+Inside: `SELECT class, avg(amount) AS mean FROM fare GROUP BY class`.
 :::
 
-:::step{why="The new table has one row for each department. Now one value is wanted from it."}
+:::step{why="The new table has one row for each class. Now one value is wanted from it."}
 Outside: `SELECT max(mean) FROM (…) t`.
 :::
 
 :::answer
-**8.9**, the average of CS. Each level of “of the” in the sentence became one query.
+**2150**, the average of 2A, which has only one fare. Each level of “of the” in the sentence became one query.
 :::
 ::::
 
@@ -282,18 +287,18 @@ Join `t` to `student` on `dept_id`, then keep `s.cgpa > t.mean`.
 ::::
 
 ::::example{#ex-zeros view="row" level="gate" title="The average that forgets the zeros" adds="a group that does not exist cannot count as 0" depth="quick"}
-The figure gave 7 / 3 = 2.33 students for each department. But the college has **four** departments. What is the average over all four, and why did the query not say so?
+The figure gave 8 / 4 = 2 passengers for each city. But the trains know **five** cities. What is the average over all five, and why did the query not say so?
 
-:::step{why="GROUP BY makes groups out of rows. Chemistry has no row in student."}
-Chemistry was not counted as 0. It was not there at all.
+:::step{why="GROUP BY makes groups out of rows. Bhopal has no row in passenger."}
+Bhopal was not counted as 0. It was not there at all.
 :::
 
-:::step{why="Start from the table that knows all departments."}
-`FROM department d LEFT JOIN student s …`, then `count(s.roll)`: 3, 2, 2, 0.
+:::step{why="Start from the table that knows all cities."}
+`FROM station s LEFT JOIN passenger p ON p.city = s.city`, then `count(p.pid)`: 3, 2, 2, 1, 0.
 :::
 
 :::answer
-**7 / 4 = 1.75.** Ask each time: may something have none, and must it count?
+**8 / 5 = 1.6.** Ask each time: may something have none, and must it count?
 :::
 ::::
 
@@ -306,32 +311,32 @@ Chemistry was not counted as 0. It was not there at all.
 
 ## A value beside every row
 
-**Picture it:** a teacher goes through the list of departments with a phone. For each one the teacher calls the office: “How many students has **this** one?” and writes the number beside it. Four departments, four calls, four numbers.
+**Picture it:** you go down the list of stations with a pencil. At each one you look through the passengers: how many live in **this** city? You write the number beside it. Five stations, five numbers.
 
 :::machine{#fig-select spec="sql-06-select" depth="quick"}
 :::
 
 **Rule:** a subquery in `SELECT` must give **at most one row and one column** for each outer row. It fills a column. The number of rows stays what `FROM` and `WHERE` have made it.
 
-This subquery **borrows** `d.dept_id`, so it is asked again for every row. The lesson after the next is about nothing else.
+This subquery **borrows** `s.city`, so it is asked again for every row. The lesson after the next is about nothing else.
 
 ::::example{#ex-count-or-join level="medium" title="The same answer with a join" depth="quick"}
-Print each department with its number of students. Write it without a subquery.
+Print each station with the number of passengers of its city. Write it without a subquery.
 
-:::step{why="Chemistry must stay, so an inner join is not enough."}
-`FROM department d LEFT JOIN student s ON s.dept_id = d.dept_id`
+:::step{why="Bhopal must stay, so an inner join is not enough."}
+`FROM station s LEFT JOIN passenger p ON p.city = s.city`
 :::
 
-:::step{why="Many rows for each department, one is wanted."}
-`GROUP BY d.dept_id`, then `count(s.roll)`.
+:::step{why="Many rows for each station, one is wanted."}
+`GROUP BY s.code`, then `count(p.pid)`.
 :::
 
 :::answer
-**CS 3, EE 2, ME 2, CH 0**, as before. `count(*)` would give Chemistry a 1, because it also counts the row that `LEFT JOIN` filled with `NULL`.
+**Delhi 3, Jaipur 2, Mumbai 2, Ahmedabad 1, Bhopal 0**, as before. `count(*)` would give Bhopal a 1, because it also counts the row that `LEFT JOIN` filled with `NULL`.
 :::
 ::::
 
-**Spot it:** “for **each** department its name **and** the number of …”, or a percentage of the total beside every row.
+**Spot it:** “for **each** station its name **and** the number of …”, or a percentage of the total beside every row.
 
 :::trick{#trick-rows-stay title="Count the rows without the subquery" depth="quick"}
 Asked for the number of rows? Cover every subquery in the `SELECT` list and count what is left.

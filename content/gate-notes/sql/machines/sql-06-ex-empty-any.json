@@ -1,0 +1,24 @@
+{
+  "kind": "sql",
+  "view": "nested/line",
+  "title": "ANY of an empty list",
+  "hint": "Then change ANY to ALL.",
+  "data": {
+    "lists": [
+      {
+        "name": "no row",
+        "of": []
+      },
+      {
+        "name": "one row",
+        "of": [
+          1180
+        ]
+      }
+    ],
+    "x": 1300,
+    "max": 2500,
+    "op": ">",
+    "all": false
+  }
+}

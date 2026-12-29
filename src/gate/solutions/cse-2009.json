@@ -4784,6 +4784,7 @@
           "reason": "Includes suppliers with both blue and non-blue parts, who are excluded by the query."
         }
       ],
+      "shortcut": "Name the lists from the inside: “parts not blue”, then “suppliers of a part outside that list”, so of a **blue** part. The query prints everybody else: suppliers of **no blue part**. No option says exactly this; A, the accepted key, is nearest.\n\n- **Works when:** each list gets a name in words.\n- **Fails when:** you trust the option. A supplier of a red and a blue part fits A, but the query leaves this one out.",
       "pitfalls": [
         "Losing track of the double NOT IN: NOT IN (non-blue) = blue."
       ],

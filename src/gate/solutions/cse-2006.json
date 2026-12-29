@@ -4833,6 +4833,7 @@
           "reason": "A read-only query cannot violate an integrity constraint (and none are declared)."
         }
       ],
+      "shortcut": "Ask which table each query walks through. Query2 and Query4 walk through `paid`: one row for each student. Query1 and Query3 give one row for each **course**. So **B**.\n\n- **Works when:** `student` is the key of `paid`, and there are no `NULL`s.\n- **Fails when:** every student has only one course. Then all four look equal, so test with two courses.",
       "verification": "Example: enrolled = {(s1,c1),(s1,c2)}, paid = {(s1,100)}: Q1 = Q3 = 2 rows, Q2 = Q4 = 1 row."
     },
     "cse-2006-cs-69": {

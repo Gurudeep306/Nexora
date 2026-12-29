@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "The same people, a different number of rows",
+  "hint": "Who is booked on the night trains 29205 and 29417?",
+  "data": {
+    "db": "railway",
+    "names": [
+      "IN",
+      "JOIN"
+    ],
+    "asks": {
+      "a": "SELECT p.pid, p.name\nFROM passenger p\nWHERE p.pid IN (SELECT b.pid FROM booking b\n                WHERE b.train_no IN (29205, 29417))",
+      "b": "SELECT p.pid, p.name\nFROM passenger p\nJOIN booking b ON b.pid = p.pid\nWHERE b.train_no IN (29205, 29417)"
+    },
+    "say": [
+      "Each passenger is asked once: are you on the list? Yes or no, one row at most.",
+      "Each passenger is printed once for every booking that fits. Asha and Divya have two.",
+      "The same people, but five rows in place of three. Every count or sum behind it would be wrong."
+    ],
+    "lit": [
+      [
+        "p.pid IN"
+      ],
+      [
+        "JOIN booking b ON b.pid = p.pid"
+      ]
+    ]
+  }
+}
