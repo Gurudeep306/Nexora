@@ -17,13 +17,13 @@ sources:
 updated: "2026-12-26"
 ---
 
-“Which passengers have paid more than 600 on **every** trip?” You look at Omar, who has never booked anything. Is Omar in the answer? Your feeling says no, logic says yes. The marks in questions with $\forall$ are lost exactly here.
+“Whose bookings are **all** confirmed?” You look at Zoya, who has never booked anything. Is Zoya in the answer? Your feeling says no, logic says yes. The marks in questions with $\forall$ are lost exactly here.
 
 :::why{#why}
 - **The problem:** “Every”, “only” and “no one except” are sentences about all rows, and $\exists$ finds only one.
 - **The obvious way:** Write $\forall b$, and behind it everything that should be true, joined with $\wedge$.
 - **Where it hurts:** Then every booking in the table would have to belong to this one passenger.
-- **The idea:** Say **if** it is theirs, **then** it costs more. And check it by looking for one case that breaks it.
+- **The idea:** Say **if** it is theirs, **then** it is confirmed. And check it by looking for one case that breaks it.
 :::
 
 :::terms{#terms}
@@ -35,7 +35,7 @@ updated: "2026-12-26"
 
 ## One counterexample is enough
 
-“All fares are at least 400” and “no fare is under 400” are two ways to say one thing. Whoever checks them reads the same rows and stops at the same one.
+“All trains cost at least 400” and “no train costs less than 400” are two ways to say one thing. Whoever checks them reads the same rows and stops at the same one.
 
 :::machine{#fig-all-stop spec="dbms-05-all-stop" depth="quick"}
 :::
@@ -83,23 +83,23 @@ The range $t \in r$ stays as it is. Only the test gets the $\neg$.
 :::
 
 ::::example{#ex-push level="medium" title="Move the ¬ inside" depth="quick"}
-Write $\neg\exists b \in booking\,(b.pid = p.pid \wedge b.fare \le 600)$ with $\forall$.
+Write $\neg\exists b \in booking\,(b.pid = p.pid \wedge b.status \ne CNF)$ with $\forall$.
 
 
 :::step{why="$\neg\exists$ becomes $\forall$, and the $\neg$ moves inside."}
-$\forall b\,(\neg(b.pid = p.pid \wedge b.fare \le 600))$
+$\forall b\,(\neg(b.pid = p.pid \wedge b.status \ne CNF))$
 :::
 
 :::step{why="De Morgan: $\neg$ turns $\wedge$ into $\vee$."}
-$b.pid \ne p.pid \vee b.fare > 600$
+$b.pid \ne p.pid \vee b.status = CNF$
 :::
 
 :::step{why="$\neg P \vee Q$ is “if $P$, then $Q$”."}
-$b.pid = p.pid \Rightarrow b.fare > 600$
+$b.pid = p.pid \Rightarrow b.status = CNF$
 :::
 
 :::answer
-$\forall b \in booking\,(b.pid = p.pid \Rightarrow b.fare > 600)$
+$\forall b \in booking\,(b.pid = p.pid \Rightarrow b.status = CNF)$
 :::
 ::::
 
@@ -124,15 +124,15 @@ Behind $\forall$ the condition for the rows stands in front of a $\Rightarrow$. 
 :::
 
 ::::example{#ex-not-all view="row" level="easy" title="“Not all”" adds="¬∀ needs one counterexample" depth="quick"}
-Asha paid 940 and 610, Ravi 480, Omar has no booking. For whom is $\neg\forall y \in b\,(y.pid = x.pid \Rightarrow y.fare > 600)$ true?
+Asha has one booking, confirmed. Ravi has a confirmed and a cancelled one, Zoya none. For whom is $\neg\forall b \in booking\,(b.pid = p.pid \Rightarrow b.status = CNF)$ true?
 
 
 :::step{why="“Not all” means that a counterexample exists."}
-Ravi’s 480 is one.
+Ravi’s cancelled booking is one.
 :::
 
-:::step{why="Omar has no row, so no counterexample."}
-Omar is not in.
+:::step{why="Zoya has no row, so no counterexample."}
+Zoya is not in.
 :::
 
 :::answer
@@ -144,14 +144,14 @@ Omar is not in.
 ::::
 
 ::::example{#ex-false-both view="row" level="medium" title="Neither all nor nobody" adds="the two sentences can both be false" depth="quick"}
-$r$ has the fares 500 and 700. Are “all are under 600” and “none is under 600” true?
+Two trains cost 540 and 1180. Are “all are under 600” and “none is under 600” true?
 
 
-:::step{why="700 is a counterexample."}
+:::step{why="1180 is a counterexample."}
 “All” is false.
 :::
 
-:::step{why="500 is under 600."}
+:::step{why="540 is under 600."}
 “None” is false.
 :::
 
@@ -188,7 +188,7 @@ $\exists c\,\forall e\,(\neg P)$: “for some course, no enrolment fits”.
 
 ## What does this ∀ query say?
 
-**Picture it:** three passengers, two trains. “On every train” means: point at any train, and I show you a booking, each time another one if I like. If I had to choose **first**, one ticket would have to fit both trains.
+**Picture it:** four passengers, three trains from Delhi. “On every train” means: point at any, and I show you a booking, each time another one if I like. If I had to choose **first**, one ticket would have to fit all three trains.
 
 :::machine{#fig-all-every spec="dbms-05-all-every" depth="quick"}
 :::
@@ -252,16 +252,16 @@ No direct subordinate is male.
 :::
 ::::
 
-::::example{#ex-with-division view="row" level="medium" title="The candidates differ" adds="÷ takes them from r, calculus from p" depth="quick"}
-Nobody has booked anything, and the list of trains is **empty** too. What do $b \div train$ and the calculus query with $x \in p$ return?
+::::example{#ex-with-division view="row" level="medium" title="The candidates differ" adds="÷ takes them from booking, calculus from passenger" depth="quick"}
+Nobody has booked anything, and the list of trains is **empty** too. What do $booking \div train$ and the calculus query with $p \in passenger$ return?
 
 
-:::step{why="$\div$ takes its candidates from $b$, and $b$ has no rows."}
+:::step{why="$\div$ takes its candidates from $booking$, and that has no rows."}
 The quotient is empty.
 :::
 
 :::step{why="“For every train” is true when there is no train."}
-Each $x$ in $p$ passes.
+Each passenger passes.
 :::
 
 :::answer
@@ -343,7 +343,7 @@ Write “passengers with bookings on at least two trains” without a count.
 
 
 :::step{why="Two rows of the same passenger with different trains."}
-$\exists y\,\exists z\,(y.pid = x.pid \wedge z.pid = x.pid \wedge y.train \ne z.train)$
+$\exists b\,\exists c\,(b.pid = p.pid \wedge c.pid = p.pid \wedge b.train\_no \ne c.train\_no)$
 :::
 
 :::answer

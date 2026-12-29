@@ -56,7 +56,7 @@ export const pictures = {
       n.step('Three sentences about one table', `The first two mean the same, the third is the trap: it says that no row has ${P}.`, at(0, {}))
       const tone: Record<string, Tone> = {}
       for (const [i, r] of rel.rows.entries()) {
-        n.step(`${values(r)} ${fit[i] ? 'passes' : 'fails'}`, fit[i] ? `${P} is true. No counterexample yet.` : `One row is enough: “all” is false, and somebody who fails exists.`, at(i + 1, { ...tone, [r.id]: fit[i] ? 'now' : 'bad' }))
+        n.step(`${values(r)} ${fit[i] ? 'passes' : 'fails'}`, fit[i] ? `${P} is true. No counterexample yet.` : `One row is enough: “all” is false, and a row that fails exists.`, at(i + 1, { ...tone, [r.id]: fit[i] ? 'now' : 'bad' }))
         if (!fit[i]) break
         tone[r.id] = 'done'
       }

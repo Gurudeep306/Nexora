@@ -153,7 +153,7 @@
     "id": "nx-dbms-05-01-q04",
     "type": "NAT",
     "marks": 1,
-    "text": "$passenger(pid, name)$ is $\\{(1, Asha), (2, Ravi), (3, Asha)\\}$ and $booking(pid, train)$ is $\\{(1, 7), (1, 8), (3, 7), (2, 8)\\}$. By how many rows is the result of `SELECT name FROM passenger p, booking b WHERE p.pid = b.pid` larger than $\\{\\, p.name \\mid p \\in passenger \\wedge \\exists b \\in booking\\,(b.pid = p.pid) \\,\\}$?",
+    "text": "$passenger(pid, name)$ is $\\{(1, Asha), (2, Ravi), (3, Asha)\\}$ and $booking(pid, train\\_no)$ is $\\{(1, 7), (1, 8), (3, 7), (2, 8)\\}$. By how many rows is the result of `SELECT name FROM passenger p, booking b WHERE p.pid = b.pid` larger than $\\{\\, p.name \\mid p \\in passenger \\wedge \\exists b \\in booking\\,(b.pid = p.pid) \\,\\}$?",
     "answer": 2,
     "solution": [
       "SQL returns one row for each pair: 4 rows.",
@@ -404,18 +404,18 @@
     "id": "nx-dbms-05-02-q05",
     "type": "NAT",
     "marks": 2,
-    "text": "$passenger(pid) = \\{1, 2, 3, 4, 5\\}$ and $booking(pid, fare)$ is $\\{(1, 900), (1, 300), (2, 700), (3, 800), (3, 650), (4, 200)\\}$. How many tuples has the result?\n\n$$\\{\\, p \\mid p \\in passenger \\wedge \\forall b \\in booking\\,(b.pid = p.pid \\Rightarrow b.fare > 600) \\,\\}$$",
+    "text": "$passenger(pid) = \\{1, 2, 3, 4, 5\\}$ and $trip(pid, paid)$ is $\\{(1, 900), (1, 300), (2, 700), (3, 800), (3, 650), (4, 200)\\}$. How many tuples has the result?\n\n$$\\{\\, p \\mid p \\in passenger \\wedge \\forall b \\in trip\\,(b.pid = p.pid \\Rightarrow b.paid > 600) \\,\\}$$",
     "answer": 3,
     "solution": [
       "Counterexamples are $(1, 300)$ and $(4, 200)$. Passengers 1 and 4 go.",
-      "2 and 3 have only fares over 600.",
-      "5 has no booking and therefore no counterexample."
+      "2 and 3 paid over 600 each time.",
+      "5 has no trip and therefore no counterexample."
     ],
     "concept": "Look for the counterexamples and count who is left.",
     "common_wrong": [
       {
         "answer": 2,
-        "why": "Passenger 5 has no booking and passes."
+        "why": "Passenger 5 has no trip and passes."
       },
       {
         "answer": 4,

@@ -92,13 +92,12 @@ def two_tests_on_one_row():
 @proves("ex-nobody", "ex-free-two")
 def none_and_two():
     """¬∃ is the antijoin; two free variables without a tie are a product, with the tie the join."""
-    assert shown("tup-x-none") == {("Omar",)}
+    assert shown("tup-x-none") == {("Zoya Sheikh",)} and shown("tup-x-none", 1) == {("Ravi Kumar",), ("Zoya Sheikh",)}
     schema = {"p": "pid name", "b": "pid train"}
     assert differ("{ x | x ∈ p ∧ ¬∃y ∈ b (y.pid = x.pid) }", "p ▷ b", schema) is None
-    db = of_figure(FIGS["tup-walk"]["tables"]) | {"booking": of_figure(FIGS["tup-lab"]["tables"])["booking"]}
-    pairs = {(p[1], b[1]) for p in db["passenger"][1] for b in db["booking"][1]}
-    assert len(pairs) == 8 == len(names(db["passenger"][1] and [(p[1],) for p in db["passenger"][1]])) * len({b[1] for b in db["booking"][1]})
-    assert len(ask("π[name, train](passenger × π[train](booking))", db=db)) == 8
+    db = of_figure(FIGS["tup-lab"]["tables"])
+    assert (len(names(run("π[name](passenger)", db))), len(names(run("π[train_no](booking)", db)))) == (4, 5)
+    assert len(ask("π[name, train_no](passenger × π[train_no](booking))", db=db)) == 20
 
 
 @proves("trick-checklist", "cse-2013-cs-35")
@@ -120,8 +119,8 @@ def four_languages():
 
 @proves("trick-distinct")
 def copies():
-    """Two passengers called Asha: 2 rows in SQL, 1 in calculus. With a key shown there are no copies."""
-    db = {"p": ("pid name", [(1, "Asha"), (2, "Asha")])}
+    """Two passengers called Ravi Kumar: 2 rows in SQL, 1 in calculus. With a key shown there are no copies."""
+    db = {"p": ("pid name", [(2, "Ravi Kumar"), (6, "Ravi Kumar")])}
     assert len(in_sql("select name from p", db)) == 2 and len(rc.answer("{ x.name | x ∈ p }", db=db)) == 1
     assert len(in_sql("select pid from p", db)) == len(rc.answer("{ x.pid | x ∈ p }", db=db))
 
@@ -151,8 +150,8 @@ def one_not_or_two():
             right -= {k for k, v in truth.items() if v != all(passes(t) for t in rows)}
             assert (not all(passes(t) for t in rows)) == any(not passes(t) for t in rows)
     key("cse-2008-cs-15", {("III",): "C", ("I",): "A", ("II",): "B", ("III", "IV"): "D"}[tuple(sorted(right))])
-    fares = [r[1] for r in of_figure(FIGS["all-x-outside"]["ask"][0]["tables"])["r"][1]]
-    assert fares == [500, 700] and not all(f < 600 for f in fares) and any(f < 600 for f in fares)
+    fares = [r[1] for r in of_figure(FIGS["all-x-outside"]["ask"][0]["tables"])["fare"][1]]
+    assert fares == [540, 1180] and not all(f < 600 for f in fares) and any(f < 600 for f in fares)
 
 
 @proves("trick-wedge", "ex-not-all", "ex-two-levels")
@@ -163,7 +162,7 @@ def if_then():
     assert differ(good, "{ x | x ∈ p ∧ ¬∃y ∈ b (y.pid = x.pid ∧ ¬(y.fare > 2)) }", s) is None and differ(good, bad, s)
     db = differ(good, bad, s, only=lambda d: d["b"][1] and len(d["p"][1]) > 1 and len({y[0] for y in d["b"][1]}) > 1)
     assert run(bad, db) == set()  # nobody owns every booking
-    assert shown("all-x-not") == {("Ravi",)}
+    assert shown("all-x-not") == {("Ravi Kumar",)}
     assert differ("{ x | x ∈ p ∧ ¬∀y ∈ b (∃z ∈ c (z.k = y.fare ∧ y.pid = x.pid)) }", "{ x | x ∈ p ∧ ∃y ∈ b (∀z ∈ c (¬(z.k = y.fare ∧ y.pid = x.pid))) }", s | {"c": "k"}) is None
 
 

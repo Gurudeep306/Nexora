@@ -4,28 +4,20 @@
   "title": "Counting with γ",
   "data": {
     "tables": {
-      "b": {
-        "cols": "pid train",
-        "rows": [
-          [
-            1,
-            12627
-          ],
-          [
-            1,
-            12951
-          ],
-          [
-            2,
-            12627
-          ]
+      "booking": {
+        "of": "booking",
+        "cols": "pid train_no",
+        "keep": [
+          "4101",
+          "4102",
+          "4107"
         ]
       }
     },
     "ask": [
       {
         "name": "γ",
-        "expr": "γ[pid; count(*) → n](b)"
+        "expr": "γ[pid; count(*) → n](booking)"
       }
     ]
   }

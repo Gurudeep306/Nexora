@@ -17,7 +17,7 @@ sources:
 updated: "2026-12-26"
 ---
 
-With algebra you wrote a recipe: first select, then join, then project. A railway clerk is asked in another way: “the names of all passengers who have a booking on train 12951”. You describe **who** is in the answer, and the clerk finds the way. Calculus is this sentence, written so precisely that a machine can check it.
+With algebra you wrote a recipe: first select, then join, then project. A railway clerk is asked in another way: “the names of all passengers who have a booking on train 29205”. You describe **who** is in the answer, and the clerk finds the way. Calculus is this sentence, written so precisely that a machine can check it.
 
 :::why{#why}
 - **The problem:** A recipe fixes the order of the steps, although the question has no order.
@@ -45,7 +45,7 @@ Read it aloud: “the names of $p$, **such that** $p$ is a passenger and lives i
 
 - **In front of the bar** stands what is shown. It is the $\pi$ of algebra.
 - **Behind the bar** stands the test. It is asked once for each row.
-- The answer is a **set**: Delhi comes once, although two passengers live there.
+- The answer is a **set**: Delhi comes once, although three passengers live there.
 
 ## Free or bound?
 
@@ -53,7 +53,7 @@ A helper variable must be introduced by $\exists$ or $\forall$, and it lives onl
 
 - $p$ in front of the bar is free: each of its rows may become an answer.
 - $b$ in $\exists b \in booking\ (\dots)$ is bound: it helps to decide and never leaves the brackets.
-- So nothing of $b$ can stand in front of the bar. If you want to show the fare, $b$ must be free as well.
+- So nothing of $b$ can stand in front of the bar. If you want to show the train, $b$ must be free as well.
 
 Write your own query, and watch it being decided row by row.
 
@@ -72,7 +72,7 @@ A ticket inspector with a list of passengers. For each name the inspector looks 
 
 ## What does the query return?
 
-**Picture it:** you look for passengers on train 12951. For Asha you search the bookings and find one: a witness. For Omar there is none. Now leave out the words “their own”. Suddenly any booking of anybody on that train is a witness for everyone.
+**Picture it:** you look for passengers on train 29205. For Asha you search the bookings and find one: a witness. For Zoya there is none. Now leave out the words “their own”. Suddenly any booking of anybody on that train is a witness for everyone.
 
 :::machine{#fig-tup-witness spec="dbms-05-tup-witness" depth="quick"}
 :::
@@ -86,19 +86,19 @@ $$\{\, p.c \mid p \in r \wedge \exists b \in s\,(b.k = p.k \wedge P(b)) \,\} = \
 :::
 
 ::::example{#ex-no-tie level="medium" title="The tie is missing" depth="quick"}
-What does $\{\, p.name \mid p \in passenger \wedge \exists b \in booking\,(b.train = 12951) \,\}$ return for the tables of the figure?
+What does $\{\, p.name \mid p \in passenger \wedge \exists b \in booking\,(b.train\_no = 29205) \,\}$ return for the tables of the figure?
 
 
 :::step{why="Inside the brackets nothing is said about $p$."}
-The test is the same for all four passengers.
+The test is the same for all five passengers.
 :::
 
-:::step{why="Asha’s booking on 12951 makes it true."}
+:::step{why="Asha’s booking on 29205 makes it true."}
 It is true for each $p$.
 :::
 
 :::answer
-**All four names.** With no booking on 12951 it would be nobody. All or nothing is the mark of a missing tie.
+**Every name**: four, since two passengers are called Ravi Kumar. With no booking on 29205 it would be nobody. All or nothing is the mark of a missing tie.
 :::
 ::::
 
@@ -143,19 +143,19 @@ $\{(10, 20)\}$ and all of $r$.
 ::::
 
 ::::example{#ex-nobody view="row" level="medium" title="No booking at all" adds="¬∃ looks for a witness and hopes for none" depth="quick"}
-$p = \{Asha, Ravi, Omar\}$. Asha has bookings on 12627 and 12951, Ravi on 12627. Who is in $\{\, x.name \mid x \in p \wedge \neg\exists y \in b\,(y.pid = x.pid) \,\}$?
+Asha has bookings on 29101 and 29205, Ravi on 29101, Zoya has none. Who is in $\{\, p.name \mid p \in passenger \wedge \neg\exists b \in booking\,(b.pid = p.pid) \,\}$?
 
 
-:::step{why="Both have a row in $b$."}
-Asha and Ravi have a witness and go.
+:::step{why="Asha and Ravi have a row in $booking$."}
+Each has a witness and goes.
 :::
 
-:::step{why="No row of $b$ has Omar’s $pid$."}
-Omar stays.
+:::step{why="No row has Zoya’s $pid$."}
+Zoya stays.
 :::
 
 :::answer
-**Omar.** $\neg\exists$ is the minus of algebra, or ▷.
+**Zoya.** $\neg\exists$ is the minus of algebra, or ▷.
 :::
 
 :::machine{#fig-tup-x-none spec="dbms-05-tup-x-none" depth="quick"}
@@ -163,7 +163,7 @@ Omar stays.
 ::::
 
 ::::example{#ex-free-two view="row" level="gate" title="Two free variables" adds="without a tie between them you get a product" depth="quick"}
-How many tuples has $\{\, p.name, b.train \mid p \in passenger \wedge b \in booking \,\}$ with 4 different names and 2 different trains?
+How many tuples has $\{\, p.name, b.train\_no \mid p \in passenger \wedge b \in booking \,\}$ with 4 different names and 5 different trains?
 
 
 :::step{why="Both variables are free and nothing ties them."}
@@ -171,11 +171,11 @@ Every passenger meets every booking.
 :::
 
 :::step{why="The answer is a set of pairs (name, train)."}
-$4 \cdot 2 = 8$
+$4 \cdot 5 = 20$
 :::
 
 :::answer
-**8.** With $b.pid = p.pid$ it would be the join.
+**20.** With $b.pid = p.pid$ it would be the join.
 :::
 ::::
 
@@ -191,7 +191,7 @@ $4 \cdot 2 = 8$
 
 ## The same question in four languages
 
-**Picture it:** four people ask for the names of passengers who paid more than 900 on train 12627. One gives a recipe, one describes a row, one gives every column a letter, one writes SQL. All four must say the same four things.
+**Picture it:** four people ask for the names of passengers with a confirmed seat on train 29101. One gives a recipe, one describes a row, one gives every column a letter, one writes SQL. All four must say the same four things.
 
 :::machine{#fig-tup-four spec="dbms-05-tup-four" depth="quick"}
 :::
@@ -204,7 +204,7 @@ $4 \cdot 2 = 8$
 :::
 
 ::::example{#ex-which-same level="medium" title="Two of three" depth="quick"}
-Wanted: names of passengers with a fare over 900. (1) $\pi_{name}(passenger \bowtie \sigma_{fare > 900}(booking))$. (2) $\{ p.name \mid p \in passenger \wedge \exists b \in booking\,(b.fare > 900) \}$. (3) `SELECT DISTINCT name FROM passenger p, booking b WHERE p.pid = b.pid AND fare > 900`. Which are right?
+Wanted: names of passengers on a waiting list (status WL). (1) $\pi_{name}(passenger \bowtie \sigma_{status = WL}(booking))$. (2) $\{ p.name \mid p \in passenger \wedge \exists b \in booking\,(b.status = WL) \}$. (3) `SELECT DISTINCT name FROM passenger p, booking b WHERE p.pid = b.pid AND status = 'WL'`. Which are right?
 
 
 :::step{why="(1) ties the tables by $pid$, the only common name."}
@@ -241,7 +241,7 @@ Algebra and calculus return sets. SQL keeps copies unless DISTINCT is there.
 
 - **Works when:** the question says “distinct names”, or asks for the number of rows.
 - **Fails when:** the shown column is a key and each row comes once. Then DISTINCT changes nothing.
-- **Example:** Two passengers called Asha: 2 rows in SQL, 1 in calculus.
+- **Example:** Two passengers called Ravi Kumar: 2 rows in SQL, 1 in calculus.
 :::
 
 ::::example{#ex-to-calculus view="row" level="easy" title="σ and π in calculus" adds="the test goes behind the bar" depth="quick"}

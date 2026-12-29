@@ -7,22 +7,17 @@
       {
         "name": "two rows",
         "tables": {
-          "r": {
-            "cols": "id* fare",
-            "rows": [
-              [
-                1,
-                500
-              ],
-              [
-                2,
-                700
-              ]
+          "fare": {
+            "of": "fare",
+            "cols": "train_no amount",
+            "keep": [
+              "29101-CC",
+              "29205-3A"
             ]
           }
         },
-        "table": "r",
-        "test": "t.fare < 600"
+        "table": "fare",
+        "test": "t.amount < 600"
       }
     ]
   }

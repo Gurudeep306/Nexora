@@ -7,28 +7,14 @@
   "data": {
     "tables": {
       "passenger": {
-        "cols": "pid* name city",
-        "rows": [
-          [
-            1,
-            "Asha",
-            "Delhi"
-          ],
-          [
-            2,
-            "Ravi",
-            "Pune"
-          ],
-          [
-            3,
-            "Nisha",
-            "Delhi"
-          ],
-          [
-            4,
-            "Omar",
-            "Surat"
-          ]
+        "of": "passenger",
+        "cols": "pid name city",
+        "keep": [
+          "1",
+          "2",
+          "3",
+          "6",
+          "8"
         ]
       }
     },

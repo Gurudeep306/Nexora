@@ -4,38 +4,22 @@
   "title": "Not all of them",
   "data": {
     "tables": {
-      "p": {
-        "cols": "pid* name",
-        "rows": [
-          [
-            1,
-            "Asha"
-          ],
-          [
-            2,
-            "Ravi"
-          ],
-          [
-            3,
-            "Omar"
-          ]
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name",
+        "keep": [
+          "1",
+          "2",
+          "8"
         ]
       },
-      "b": {
-        "cols": "pid fare",
-        "rows": [
-          [
-            1,
-            940
-          ],
-          [
-            1,
-            610
-          ],
-          [
-            2,
-            480
-          ]
+      "booking": {
+        "of": "booking",
+        "cols": "pid status",
+        "keep": [
+          "4101",
+          "4104",
+          "4113"
         ]
       }
     },
@@ -43,8 +27,8 @@
     "ask": [
       {
         "name": "¬∀",
-        "query": "{ x.name | x ∈ p ∧ ¬∀y ∈ b (y.pid = x.pid ⇒ y.fare > 600) }",
-        "end": "“Not all” needs a counterexample. Without a row there is none, so Omar is not in."
+        "query": "{ p.name | p ∈ passenger ∧ ¬∀b ∈ booking (b.pid = p.pid ⇒ b.status = 'CNF') }",
+        "end": "“Not all” needs a counterexample. Without a row there is none, so Zoya is not in."
       }
     ]
   }

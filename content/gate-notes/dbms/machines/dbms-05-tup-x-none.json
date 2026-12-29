@@ -4,38 +4,22 @@
   "title": "Nobody may be a witness",
   "data": {
     "tables": {
-      "p": {
-        "cols": "pid* name",
-        "rows": [
-          [
-            1,
-            "Asha"
-          ],
-          [
-            2,
-            "Ravi"
-          ],
-          [
-            3,
-            "Omar"
-          ]
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name",
+        "keep": [
+          "1",
+          "2",
+          "8"
         ]
       },
-      "b": {
-        "cols": "pid train",
-        "rows": [
-          [
-            1,
-            12627
-          ],
-          [
-            1,
-            12951
-          ],
-          [
-            2,
-            12627
-          ]
+      "booking": {
+        "of": "booking",
+        "cols": "pid train_no",
+        "keep": [
+          "4101",
+          "4102",
+          "4104"
         ]
       }
     },
@@ -43,11 +27,11 @@
     "ask": [
       {
         "name": "no booking",
-        "query": "{ x.name | x ∈ p ∧ ¬∃y ∈ b (y.pid = x.pid) }"
+        "query": "{ p.name | p ∈ passenger ∧ ¬∃b ∈ booking (b.pid = p.pid) }"
       },
       {
-        "name": "not on 12951",
-        "query": "{ x.name | x ∈ p ∧ ¬∃y ∈ b (y.pid = x.pid ∧ y.train = 12951) }"
+        "name": "not on 29205",
+        "query": "{ p.name | p ∈ passenger ∧ ¬∃b ∈ booking (b.pid = p.pid ∧ b.train_no = 29205) }"
       }
     ]
   }

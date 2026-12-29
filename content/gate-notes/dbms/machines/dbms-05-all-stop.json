@@ -8,67 +8,51 @@
     "label": "Table",
     "ask": [
       {
-        "name": "one fails",
+        "name": "five fares",
         "tables": {
-          "r": {
-            "cols": "id* fare",
-            "rows": [
-              [
-                1,
-                700
-              ],
-              [
-                2,
-                550
-              ],
-              [
-                3,
-                300
-              ],
-              [
-                4,
-                800
-              ]
+          "fare": {
+            "of": "fare",
+            "cols": "train_no amount",
+            "keep": [
+              "29101-CC",
+              "29205-3A",
+              "29206-3A",
+              "29311-SL",
+              "29417-2A"
             ]
           }
         },
-        "table": "r",
-        "test": "t.fare ≥ 400"
+        "table": "fare",
+        "test": "t.amount ≥ 400"
       },
       {
-        "name": "all pass",
+        "name": "from Delhi only",
         "tables": {
-          "r": {
-            "cols": "id* fare",
-            "rows": [
-              [
-                1,
-                700
-              ],
-              [
-                2,
-                550
-              ],
-              [
-                3,
-                800
-              ]
+          "fare": {
+            "of": "fare",
+            "cols": "train_no amount",
+            "keep": [
+              "29101-CC",
+              "29205-3A",
+              "29417-2A",
+              "29417-3A"
             ]
           }
         },
-        "table": "r",
-        "test": "t.fare ≥ 400"
+        "table": "fare",
+        "test": "t.amount ≥ 400"
       },
       {
         "name": "no row",
         "tables": {
-          "r": {
-            "cols": "id* fare",
-            "rows": []
+          "fare": {
+            "of": "fare",
+            "cols": "train_no amount",
+            "keep": []
           }
         },
-        "table": "r",
-        "test": "t.fare ≥ 400"
+        "table": "fare",
+        "test": "t.amount ≥ 400"
       }
     ]
   }

@@ -49,8 +49,8 @@ got = "select shop from sale where amount > 1 group by shop having count(*) >= 2
 says = {"A": "select distinct shop from sale where amount > 1 group by shop, month having count(*) >= 2", "B": "select shop from (select * from sale where amount > 1) group by shop having count(*) >= 2",
         "C": "select shop from sale where amount > 1 group by shop having count(distinct month) >= 2", "D": "select shop from sale group by shop having sum(amount) > 2"}
 answer("nx-dbms-05-02-q04", "".join(o for o, x in says.items() if differ(got, x, S, n=500, most=6) is None))
-answer("nx-dbms-05-02-q05", len(rc.answer("{ p | p ∈ passenger ∧ ∀b ∈ booking (b.pid = p.pid ⇒ b.fare > 600) }",
-    passenger=("pid", [(i,) for i in range(1, 6)]), booking=("pid fare", [(1, 900), (1, 300), (2, 700), (3, 800), (3, 650), (4, 200)]))))
+answer("nx-dbms-05-02-q05", len(rc.answer("{ p | p ∈ passenger ∧ ∀b ∈ trip (b.pid = p.pid ⇒ b.paid > 600) }",
+    passenger=("pid", [(i,) for i in range(1, 6)]), trip=("pid paid", [(1, 900), (1, 300), (2, 700), (3, 800), (3, 650), (4, 200)]))))
 
 # ── safe-queries ────────────────────────────────────────────────────────────
 AB = {"A": "k m", "B": "m n"}
