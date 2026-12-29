@@ -1,0 +1,17 @@
+{
+  "kind": "database",
+  "view": "processing/bars",
+  "title": "The status of 24,000 bookings",
+  "data": {
+    "column": "status",
+    "labels": [
+      "CNF",
+      "WL"
+    ],
+    "counts": [
+      23428,
+      572
+    ],
+    "ask": 1
+  }
+}

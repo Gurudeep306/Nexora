@@ -1,4 +1,4 @@
-"""The figures of chapter 11 (what a query costs), and those that moved with their lessons to the extra chapter 17. Run `python3 content/gate-notes/_checks/dbms/_figs11.py` after a change."""
+"""The figures of chapter 11 (what a query costs). Run `python3 content/gate-notes/_checks/dbms/_figs11.py` after a change."""
 from _figs import Figures
 
 FIGS = Figures("11")
@@ -27,14 +27,6 @@ add("match", "processing/match", "Equal values meet in rectangles", "Give the tw
 add("ex-fk", "processing/match", "The other side is a key", r="booking", s="train", on="train_no", nr=60, ns=6, vr=6, vs=6)
 add("ex-more-values", "processing/match", "Values without a partner", r="r", s="s", on="C", nr=80, ns=70, vr=4, vs=7)
 
-# ── external-sorting ────────────────────────────────────────────────────────
-add("sort", "processing/sort", "Eight blocks, three frames", "Then give it four frames: which pass disappears?", wide=True, blocks=[[41, 7], [28, 63], [12, 90], [55, 3], [77, 34], [9, 60], [88, 21], [46, 15]], m=[3, 4])
-add("merge", "processing/merge", "Inside one merge", "Grey: in memory. Everything else is still on the disk.", wide=True, runs=[[3, 12, 28, 55], [7, 9, 41, 90]], per=2)
-add("passes", "processing/passes", "Counting passes and blocks", "Take your own numbers.", wide=True, b=100, m=5, maxB=2000, maxM=60)
-add("ex-fits", "processing/sort", "It fits", blocks=[[8, 5], [2, 9], [7, 1]], m=3)
-add("ex-three-way", "processing/merge", "Three runs at once", runs=[[4, 9, 30], [6, 7, 25], [1, 18, 40]], per=1)
-add("ex-one-more", "processing/passes", "A little more memory", b=240, m=16, maxB=480, maxM=40)
-
 # ── nested-loop-joins ───────────────────────────────────────────────────────
 R, S = dict(name="r", n=6, b=3), dict(name="s", n=20, b=5)
 add("rows", "processing/nested", "The whole file again, for every row", "Every cell is one block that is read. Then put s outside.", wide=True, r=R, s=S, way="row", fixed=True)
@@ -47,15 +39,6 @@ add("probe", "processing/probe", "One dive for each row", "Zoya has booked nothi
 add("cross", "processing/cross", "When is the index worth it?", "Pull the point along the line.", wide=True, outer=PASSENGER, inner=BOOKING, probe=4, m=22, max=1000, step=50)
 add("ex-dive", "processing/probe", "Two bookings, two dives", outer="booking", cols=["pnr", "status"], rows=["4109", "4113"], inner="payment", on="pnr")
 add("ex-turn", "processing/cross", "Where the index loses", outer=dict(name="r", n=4000, b=100), inner=dict(name="s", n=9000, b=300), probe=5, m=32, max=400, step=20)
-
-# ── sort-hash-joins ─────────────────────────────────────────────────────────
-add("fingers", "processing/fingers", "Two fingers", "Watch the value 4: it stands twice on one side.", wide=True, r="r", s="s", on="B", left=[1, 4, 4, 7, 9], right=[2, 4, 7, 8])
-add("buckets", "processing/buckets", "Partners in the same bucket", "Change the number of buckets.", wide=True, r="r", s="s", left=[14, 3, 8, 21, 10, 5], right=[8, 27, 5, 16, 14, 9], parts=3, per=2)
-add("parts", "processing/parts", "Counting a hash join", "Lower the frames until a second split is needed.", wide=True, r=PASSENGER, s=BOOKING, m=22)
-add("race", "processing/race", "Three joins and their memory", "Move the frames. Which join is the lowest?", wide=True, r=PASSENGER, s=BOOKING, m=22, max=180)
-add("ex-equal", "processing/fingers", "Equal values on both sides", r="r", s="s", on="B", left=[2, 5, 5], right=[5, 5, 5, 6])
-add("ex-tiny", "processing/race", "A small table", r=dict(name="r", n=400, b=10), s=dict(name="s", n=9000, b=300), m=14, max=30)
-add("ex-twice", "processing/parts", "Too few frames", r=dict(name="r", n=3000, b=100), s=dict(name="s", n=9000, b=300), m=8)
 
 # ── optimisation ────────────────────────────────────────────────────────────
 SEAT, FROM = "seat_no = C1-12", "from_code = NDLS"

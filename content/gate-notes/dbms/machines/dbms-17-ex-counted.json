@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "slow/explain",
+  "title": "After ANALYZE",
+  "data": {
+    "cases": [
+      "february, new statistics"
+    ]
+  }
+}

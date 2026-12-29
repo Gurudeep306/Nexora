@@ -1,5 +1,25 @@
 [
   {
+    "id": "scan-cost",
+    "name": "Cost of a sequential scan in PostgreSQL",
+    "tex": "b + 0.01\\,n + 0.0025\\,n",
+    "when": "b pages, n rows, one simple condition, standard settings",
+    "wrong": "taking the result for milliseconds",
+    "lesson": "reading-explain",
+    "derive": "fig-explain",
+    "example": "ex-cost"
+  },
+  {
+    "id": "independent-guess",
+    "name": "Rows guessed for two conditions",
+    "tex": "n \\cdot p_1 \\cdot p_2",
+    "when": "the planner knows only the columns one by one",
+    "wrong": "trusting it when the columns depend on each other",
+    "lesson": "reading-explain",
+    "derive": "fig-stale",
+    "example": "ex-holiday"
+  },
+  {
     "id": "sort-passes",
     "name": "Passes of an external merge sort",
     "tex": "1 + \\lceil \\log_{M-1} \\lceil b / M \\rceil \\rceil",
@@ -38,5 +58,15 @@
     "lesson": "sort-hash-joins",
     "derive": "fig-parts",
     "example": "ex-three"
+  },
+  {
+    "id": "stored-copy",
+    "name": "When a stored copy saves pages",
+    "tex": "r \\cdot (\\text{count} - \\text{read}) > w \\cdot \\text{update}",
+    "when": "r questions and w changes in the same time",
+    "wrong": "comparing only the two ways to read",
+    "lesson": "choosing-indexes",
+    "derive": "fig-copy",
+    "example": "ex-two-counts"
   }
 ]

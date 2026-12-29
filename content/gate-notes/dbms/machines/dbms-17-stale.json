@@ -1,0 +1,13 @@
+{
+  "kind": "database",
+  "view": "slow/explain",
+  "title": "4000 new bookings",
+  "hint": "Nobody has counted the table since they came. Then run ANALYZE.",
+  "wide": true,
+  "data": {
+    "cases": [
+      "february",
+      "february, new statistics"
+    ]
+  }
+}

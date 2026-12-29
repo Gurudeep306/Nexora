@@ -11,13 +11,14 @@ difficulty: core
 status: published
 needs_review: false
 sources:
-  - "Nexora's own text, examples and figures. Every number of blocks is counted by running the joins in _checks/dbms/_lib_cost.py."
-  - "The algorithms and their costs checked against Silberschatz, Korth and Sudarshan, Database System Concepts (merge join, hash join, recursive partitioning)."
-updated: "2026-12-26"
+  - "Nexora's own text, examples and figures. Every number of blocks is counted by running the joins in _checks/dbms/_lib_cost.py. The three plans of one join were run by a real PostgreSQL 19 (scripts/gate-notes/postgres.mjs)."
+  - "The algorithms and their costs checked against Silberschatz, Korth and Sudarshan, Database System Concepts (merge join, hash join, recursive partitioning), and the PostgreSQL documentation, Planner/Optimizer: https://www.postgresql.org/docs/current/planner-optimizer.html"
+updated: "2026-12-29"
 ---
 
-Two teachers return 300 exam papers to 300 students in the yard. The first calls one name after the other and waits until somebody shouts. The second says: “All names from A to F to this wall, G to L to that
-one.” After two minutes everybody has their paper.
+Every one of 24,000 bookings must find its passenger. With an index, PostgreSQL would touch 72,153 pages. It takes another way and touches 203. What does it do?
+
+This lesson is **beyond the GATE syllabus**, but GATE has asked about these joins before.
 
 :::why{#why}
 - **The problem:** Nested loops compare every row with every row. Nearly all of these pairs do not match, and the work is thrown away.
@@ -27,7 +28,7 @@ one.” After two minutes everybody has their paper.
 :::
 
 :::terms{#terms}
-- **Join column:** The column that must be equal on both sides, such as `roll`.
+- **Join column:** The column that must be equal on both sides, such as `pid`.
 - **Bucket:** All rows for which a hash function gives the same number. Also called a partition.
 - **Build:** To put the rows of one bucket into a table in memory where a value is found at once.
 - **Probe:** To look up one row of the other side in that table.
@@ -42,7 +43,7 @@ Put both tables in order of the join column. Then lay a finger on the first row 
 2. **One value is smaller:** its partner cannot come later, because the other list only gets larger. Move that finger on.
 3. **A value stands on both sides several times:** each row of the one group meets each row of the other.
 
-:::machine{#fig-fingers spec="dbms-11-fingers" depth="quick"}
+:::machine{#fig-fingers spec="dbms-17-fingers" depth="quick"}
 :::
 
 - No finger goes back to the start. So each sorted table is read **once**: $b_r + b_s$.
@@ -55,8 +56,17 @@ Sorting puts rows into a full order. The join does not need that much. It needs 
 - **Split:** send every row through the same hash function, on both sides. Each side falls into buckets.
 - **Join bucket by bucket:** bucket 0 of $r$ can only match bucket 0 of $s$. All other pairs of buckets are never looked at.
 
-:::machine{#fig-buckets spec="dbms-11-buckets" depth="quick"}
+:::machine{#fig-buckets spec="dbms-17-buckets" depth="quick"}
 :::
+
+## Three real plans
+
+PostgreSQL can be told to leave out a method. So the same join was run in three ways:
+
+:::machine{#fig-three-ways spec="dbms-17-three-ways" depth="quick"}
+:::
+
+The planner chooses the hash join by itself. The merge join touches few pages too, but it must sort 24,000 rows.
 
 :::intuition{#picture title="Keep this picture" depth="quick"}
 Two piles of socks must be paired. Either you lay both piles in order of colour and walk along. Or you throw red into the red box and blue into the blue box, from **both** piles, and then
@@ -64,7 +74,7 @@ pair up one box at a time.
 :::
 
 :::world{#world}
-- **PostgreSQL:** A plan says “Hash Join” or “Merge Join”. Large tables without an index are most often joined by hashing.
+- **PostgreSQL:** The [documentation](https://www.postgresql.org/docs/current/planner-optimizer.html) names the same three joins. When the hash table does not fit, the plan shows more than one “batch”.
 - **Data in many machines:** Rows are sent to machines by the hash of the join column. Every machine then joins its own bucket.
 - **Your own program:** To match two lists, put one into a dictionary and look up the other. That is a hash join with one bucket.
 :::
@@ -79,7 +89,7 @@ pair up one box at a time.
 
 Where does the price of a hash join come from?
 
-:::machine{#fig-parts spec="dbms-11-parts" depth="quick"}
+:::machine{#fig-parts spec="dbms-17-parts" depth="quick"}
 :::
 
 :::note{#rule-merge title="Rule: sort-merge join" depth="quick"}
@@ -101,14 +111,14 @@ $b$ is the **smaller** table: only its bucket must fit into memory. Each block i
 
 Move the frames and watch who is the lowest:
 
-:::machine{#fig-race spec="dbms-11-race" depth="quick"}
+:::machine{#fig-race spec="dbms-17-race" depth="quick"}
 :::
 
 ::::example{#ex-three level="medium" title="Three prices for one join" depth="quick"}
-`student` has 200 blocks and `enrolled` has 400. There are 22 frames, and nothing is sorted. What do the three joins cost?
+`passenger` has 200 blocks and `booking` has 400. There are 22 frames, and nothing is sorted. What do the three joins cost?
 
 
-:::step{why="20 blocks of student at a time: 10 loads."}
+:::step{why="20 blocks of passenger at a time: 10 loads."}
 Loops: $200 + 10 \cdot 400 = 4200$
 :::
 
@@ -142,7 +152,7 @@ Strike the sorting term of each table that comes in order. If both do, the join 
 
 - **Works when:** the table is stored in the order of the **join column**.
 - **Fails when:** it is sorted by another column. That order is worth nothing here.
-- **Example:** `enrolled` sorted by `roll`: 3000 falls to 1400.
+- **Example:** `booking` sorted by `pid`: 3000 falls to 1400.
 :::
 
 ::::example{#ex-equal view="row" level="easy" title="Equal values on both sides" adds="a group on each side: multiply" depth="quick"}
@@ -161,7 +171,7 @@ $2 \cdot 3$
 **6 rows.** Here the finger on $s$ must go back to the first five of the group, for the second five of $r$.
 :::
 
-:::machine{#fig-x-equal spec="dbms-11-ex-equal" depth="quick"}
+:::machine{#fig-x-equal spec="dbms-17-ex-equal" depth="quick"}
 :::
 ::::
 
@@ -181,15 +191,15 @@ $10 + 300$
 **310 blocks**, with loops and with hashing. Sorting $s$ would be a waste.
 :::
 
-:::machine{#fig-x-tiny spec="dbms-11-ex-tiny" depth="quick"}
+:::machine{#fig-x-tiny spec="dbms-17-ex-tiny" depth="quick"}
 :::
 ::::
 
 ::::example{#ex-one-sorted view="row" level="medium" title="One side is in order" adds="only one of the two tables has to be sorted" depth="quick"}
-200 blocks of `student`, unsorted, and 400 blocks of `enrolled`, stored in the order of `roll`. There are 22 frames. Merge or hash?
+200 blocks of `passenger`, unsorted, and 400 blocks of `booking`, stored in the order of `pid`. There are 22 frames. Merge or hash?
 
 
-:::step{why="Only student is sorted, in 2 passes."}
+:::step{why="Only passenger is sorted, in 2 passes."}
 Merge: $2 \cdot 2 \cdot 200 + 600 = 1400$
 :::
 
@@ -222,7 +232,7 @@ $2 \cdot 2 \cdot 400 + 400$
 **2000 blocks.**
 :::
 
-:::machine{#fig-x-twice spec="dbms-11-ex-twice" depth="quick"}
+:::machine{#fig-x-twice spec="dbms-17-ex-twice" depth="quick"}
 :::
 ::::
 
@@ -271,4 +281,4 @@ Three things decide against the hash join, even when it is cheap:
 - Look first for a table that is sorted already, or fits into memory.
 :::
 
-Next: the same query as many trees, and how the lightest one is found.
+Next: which index makes a slow query fast, and which one nobody needs.

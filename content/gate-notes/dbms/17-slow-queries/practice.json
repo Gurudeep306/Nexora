@@ -1,5 +1,172 @@
 [
  {
+  "id": "nx-dbms-17-01-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Below a nested loop, `EXPLAIN ANALYZE` shows an index scan with `rows=2 loops=350`. How many rows did this step give in all?",
+  "answer": 700,
+  "solution": [
+   "`rows` is counted for one run.",
+   "The step ran 350 times: $2 \\cdot 350 = 700$."
+  ],
+  "concept": "Rows of one run, times the runs.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "That is one run only."
+   },
+   {
+    "answer": 175,
+    "why": "The runs are multiplied, not divided."
+   }
+  ],
+  "blocks": [
+   "rule-own",
+   "ex-loops"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-17-01-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In a plan with `BUFFERS`, a hash join shows 5000 pages. Its two children show 4700 and 250 pages. How many pages did the hash join touch itself?",
+  "answer": 50,
+  "solution": [
+   "The number of a step contains the steps below it.",
+   "$5000 - 4700 - 250 = 50$",
+   "So the time is not lost here but in the child with 4700."
+  ],
+  "concept": "Take away what the children read.",
+  "common_wrong": [
+   {
+    "answer": 5000,
+    "why": "This number contains both children."
+   },
+   {
+    "answer": 300,
+    "why": "Both children must be taken away."
+   }
+  ],
+  "blocks": [
+   "rule-own",
+   "ex-merge"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-17-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A table has 500 pages and 40,000 rows. PostgreSQL uses its standard settings: 1 for a page, 0.01 for a row, 0.0025 for a test. What is the cost of a sequential scan with one condition?",
+  "answer": 1000,
+  "solution": [
+   "500 pages cost 500.",
+   "Each row costs $0.01 + 0.0025 = 0.0125$.",
+   "$500 + 40{,}000 \\cdot 0.0125 = 1000$"
+  ],
+  "concept": "Pages, plus a little for each row.",
+  "common_wrong": [
+   {
+    "answer": 900,
+    "why": "The test of the condition is missing."
+   },
+   {
+    "answer": 500,
+    "why": "The rows cost something too."
+   }
+  ],
+  "blocks": [
+   "rule-own",
+   "ex-cost"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-17-01-q04",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements about `EXPLAIN` in PostgreSQL are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The cost is a number of milliseconds."
+   },
+   {
+    "l": "B",
+    "t": "The `rows` that stand beside the cost are a guess."
+   },
+   {
+    "l": "C",
+    "t": "`EXPLAIN` without `ANALYZE` runs the query."
+   },
+   {
+    "l": "D",
+    "t": "`EXPLAIN ANALYZE` of a `DELETE` deletes the rows."
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "The cost is counted in units of one page read in order, so A is wrong.",
+   "The rows beside the cost are the planner's guess: B.",
+   "Without `ANALYZE` only the plan is made, so C is wrong.",
+   "With `ANALYZE` the statement really runs, so rows are really deleted: D."
+  ],
+  "concept": "EXPLAIN plans. EXPLAIN ANALYZE runs.",
+  "common_wrong": [
+   {
+    "answer": [
+     "B"
+    ],
+    "why": "`EXPLAIN ANALYZE` runs every statement, a `DELETE` too. Put it into a transaction and roll back."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "D"
+    ],
+    "why": "The cost has its own unit. It is not a time."
+   }
+  ],
+  "blocks": [
+   "terms",
+   "rule-own"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-17-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A table has 60,000 addresses. One address in 20 is in Delhi, and one in 400 has a certain pin code. This pin code lies in Delhi. The planner treats the two conditions as independent. By which factor is its guess too small?",
+  "answer": 20,
+  "solution": [
+   "Guess: $60{,}000 \\cdot \\frac{1}{20} \\cdot \\frac{1}{400} = 7.5$ rows.",
+   "Every address with this pin code is in Delhi, so $60{,}000 / 400 = 150$ rows come.",
+   "$150 / 7.5 = 20$"
+  ],
+  "concept": "The second condition says nothing new, but it was counted.",
+  "common_wrong": [
+   {
+    "answer": 400,
+    "why": "The pin code really cuts the rows down. The city does not."
+   },
+   {
+    "answer": 1,
+    "why": "This would be right if the planner knew that the two belong together."
+   }
+  ],
+  "blocks": [
+   "rule-repair",
+   "ex-holiday"
+  ],
+  "source": "nexora"
+ },
+ {
   "id": "nx-dbms-17-02-q01",
   "type": "NAT",
   "marks": 1,
@@ -352,6 +519,220 @@
   "blocks": [
    "ex-frames",
    "rule-hash"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-17-04-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A table `payment` has an index on (method, day). Which condition can use one single stretch of this index?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`day = '2027-01-15'`"
+   },
+   {
+    "l": "B",
+    "t": "`method = 'UPI' AND day > '2027-01-15'`"
+   },
+   {
+    "l": "C",
+    "t": "`method = 'UPI' OR day = '2027-01-15'`"
+   },
+   {
+    "l": "D",
+    "t": "`method <> 'UPI' AND day = '2027-01-15'`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The index is sorted by `method` first.",
+   "B knows the method, and inside it the days are in order: one stretch.",
+   "A and D say nothing useful about the method. The days stand in every part.",
+   "C asks for two methods with OR another day: two different places at least."
+  ],
+  "concept": "Equality on the first column, then a range on the second.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The day is the second column. It is sorted only inside one method."
+   },
+   {
+    "answer": "D",
+    "why": "“Not equal” leaves all other methods: no single stretch."
+   }
+  ],
+  "blocks": [
+   "rule-order",
+   "trick-prefix"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-17-04-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "There are 50 trains and 60 days, and 20 bookings for each train and day. A query asks for one train and 7 days in a row. How many entries lie in the stretch that it reads in an index on (train_no, day)?",
+  "answer": 140,
+  "solution": [
+   "Inside one train, the days are in order.",
+   "7 days with 20 bookings each: $7 \\cdot 20 = 140$."
+  ],
+  "concept": "Equality first gives one short stretch.",
+  "common_wrong": [
+   {
+    "answer": 7000,
+    "why": "This is the stretch in an index on (day, train_no): all 50 trains lie between."
+   },
+   {
+    "answer": 1200,
+    "why": "These are all days of the train. The range on the day makes it shorter."
+   }
+  ],
+  "blocks": [
+   "ex-range",
+   "rule-order"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-17-04-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "`booking` has an index on (pid, status, day). Which queries can be answered from the index alone, without the table?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Show `day` where `pid = 5`"
+   },
+   {
+    "l": "B",
+    "t": "Show `seat_no` where `pid = 5`"
+   },
+   {
+    "l": "C",
+    "t": "Count the rows where `pid = 5` and `status = 'WL'`"
+   },
+   {
+    "l": "D",
+    "t": "Count the rows where `pid = 5` and `train_no = 29101`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A needs pid and day: both are in the index.",
+   "B shows `seat_no`, which is not in it.",
+   "C needs pid and status: both are in it.",
+   "D has a condition on `train_no`, so each row must be looked up."
+  ],
+  "concept": "Every column of the query must stand in the index, the conditions too.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A"
+    ],
+    "why": "A count of rows needs no other column. C is answered from the index as well."
+   },
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "`train_no` is needed for the condition, even if it is not shown."
+   }
+  ],
+  "blocks": [
+   "fig-cover",
+   "terms"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-17-04-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A count reads 90 pages. Its stored copy is read with 2 pages, and an update of the copy costs 4 pages. There are 440 bookings a day. What is the smallest number of questions a day for which the copy saves pages?",
+  "answer": 21,
+  "solution": [
+   "The updates cost $440 \\cdot 4 = 1760$ pages.",
+   "Each question saves $90 - 2 = 88$ pages.",
+   "$1760 / 88 = 20$: with 20 questions both are equal. So 21."
+  ],
+  "concept": "The savings must be larger than the updates.",
+  "common_wrong": [
+   {
+    "answer": 20,
+    "why": "With 20 questions both ways cost the same."
+   },
+   {
+    "answer": 5,
+    "why": "This compares the bookings with 88 only and forgets that an update costs 4 pages."
+   }
+  ],
+  "blocks": [
+   "rule-copy",
+   "ex-even"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-17-04-q05",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Each index makes every insert dearer."
+   },
+   {
+    "l": "B",
+    "t": "An index on a column is used by every query with a condition on this column."
+   },
+   {
+    "l": "C",
+    "t": "A stored count can never differ from the counted one."
+   },
+   {
+    "l": "D",
+    "t": "A counter that is changed in the same transaction as the booking survives a crash with the right value."
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "Every insert writes an entry into every index: A.",
+   "Reading all of a small table can be cheaper than an index, so the planner may leave an index unused: B is wrong.",
+   "A copy is a second place for one fact, so it can become wrong: C is wrong.",
+   "If the counter changes in the same transaction, both changes are kept or none: D."
+  ],
+  "concept": "Indexes are paid at every change. Copies must be kept right.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A"
+    ],
+    "why": "One transaction is what keeps the counter right after a crash."
+   },
+   {
+    "answer": [
+     "A",
+     "B",
+     "D"
+    ],
+    "why": "The planner compares costs. An index is used only when it is cheaper."
+   }
+  ],
+  "blocks": [
+   "fig-lab",
+   "ex-wrong"
   ],
   "source": "nexora"
  }
