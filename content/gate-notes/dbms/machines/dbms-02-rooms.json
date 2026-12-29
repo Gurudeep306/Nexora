@@ -1,32 +1,36 @@
 {
   "kind": "database",
   "view": "intro/rows",
-  "title": "Room 101 in two hostels",
+  "title": "Seat C1-12 in two trains",
   "data": {
     "steps": [
       {
-        "title": "Two rooms with one number",
-        "why": "Each hostel counts its own rooms from 101.",
-        "result": "number is no key",
+        "title": "Two seats with one number",
+        "why": "Each train counts its own seats. The number alone finds two of them.",
+        "result": "seat_no is no key",
         "tables": [
           {
-            "name": "room",
+            "name": "seat",
             "cols": [
-              "number",
-              "beds"
+              "train_no",
+              "seat_no",
+              "class"
             ],
             "rows": [
               [
-                101,
-                2
+                29101,
+                "C1-12",
+                "CC"
               ],
               [
-                101,
-                3
+                29102,
+                "C1-12",
+                "CC"
               ],
               [
-                102,
-                2
+                29102,
+                "C1-13",
+                "CC"
               ]
             ],
             "ids": [
@@ -35,39 +39,39 @@
               "c"
             ],
             "bad": [
-              "a.number",
-              "b.number"
+              "a.seat_no",
+              "b.seat_no"
             ]
           }
         ]
       },
       {
-        "title": "Say the hostel too",
-        "why": "Ganga 101 and Yamuna 101 are different. The hostel’s key and the number together find one room.",
-        "result": "key: hostel, number",
+        "title": "Say the train too",
+        "why": "C1-12 of 29101 and C1-12 of 29102 are different seats. The train’s key and the seat number together find one.",
+        "result": "key: train_no, seat_no",
         "tables": [
           {
-            "name": "room",
+            "name": "seat",
             "cols": [
-              "hostel",
-              "number",
-              "beds"
+              "train_no",
+              "seat_no",
+              "class"
             ],
             "rows": [
               [
-                "Ganga",
-                101,
-                2
+                29101,
+                "C1-12",
+                "CC"
               ],
               [
-                "Yamuna",
-                101,
-                3
+                29102,
+                "C1-12",
+                "CC"
               ],
               [
-                "Yamuna",
-                102,
-                2
+                29102,
+                "C1-13",
+                "CC"
               ]
             ],
             "ids": [
@@ -76,10 +80,10 @@
               "c"
             ],
             "now": [
-              "a.hostel",
-              "a.number",
-              "b.hostel",
-              "b.number"
+              "a.train_no",
+              "a.seat_no",
+              "b.train_no",
+              "b.seat_no"
             ]
           }
         ]

@@ -9,31 +9,31 @@
     "part": "left",
     "pairs": [
       [
-        "Meera",
-        "CS"
+        "4101",
+        "Asha"
       ],
       [
-        "Arun",
-        "CS"
+        "4102",
+        "Asha"
       ],
       [
-        "Leela",
-        "EE"
+        "4104",
+        "Ravi"
       ]
     ],
     "left": [
-      "Meera",
-      "Arun",
-      "Leela"
+      "4101",
+      "4102",
+      "4104"
     ],
     "right": [
-      "CS",
-      "EE",
-      "ME"
+      "Asha",
+      "Ravi",
+      "Zoya"
     ],
     "names": [
-      "teacher",
-      "department"
+      "booking",
+      "passenger"
     ]
   }
 }

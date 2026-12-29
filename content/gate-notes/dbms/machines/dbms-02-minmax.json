@@ -6,35 +6,35 @@
   "data": {
     "pairs": [
       [
-        "Meera",
-        "CS"
+        "4101",
+        "Asha"
       ],
       [
-        "Arun",
-        "CS"
+        "4102",
+        "Asha"
       ],
       [
-        "Leela",
-        "EE"
+        "4104",
+        "Ravi"
       ]
     ],
     "tries": [
-      "Meera-CS, Arun-CS, Arun-EE",
-      "Meera-CS, Arun-EE, Leela-ME"
+      "4101-Asha, 4102-Asha, 4102-Ravi",
+      "4101-Asha, 4102-Ravi, 4104-Zoya"
     ],
     "left": [
-      "Meera",
-      "Arun",
-      "Leela"
+      "4101",
+      "4102",
+      "4104"
     ],
     "right": [
-      "CS",
-      "EE",
-      "ME"
+      "Asha",
+      "Ravi",
+      "Zoya"
     ],
     "names": [
-      "teacher",
-      "department"
+      "booking",
+      "passenger"
     ]
   }
 }

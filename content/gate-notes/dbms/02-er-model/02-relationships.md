@@ -17,20 +17,20 @@ sources:
 updated: "2026-12-26"
 ---
 
-A diamond joins Teacher and Department. That is all it says. May Meera work in two departments? May a department be empty?
+A diamond joins Booking and Passenger. That is all it says. May one booking belong to two passengers? May a passenger have no booking at all?
 
-The head of the college knows the answers at once. The diagram does not say them, and the first wrong row
-is already on its way.
+The booking office knows the answers at once. The diagram does not say them, and
+the first wrong row is already on its way.
 
 :::why{#why}
-- **The problem:** “Teachers work in departments” does not say how many, and does not say who must.
+- **The problem:** “Passengers make bookings” does not say how many, and does not say who must.
 - **The obvious way:** Write the rule beside the diagram as a sentence.
-- **Where it hurts:** “A teacher works in one department.” At most one? Exactly one? Two readers build two different databases.
+- **Where it hurts:** “A booking has one passenger.” At most one? Exactly one? Two readers build two different databases.
 - **The idea:** Two marks on each line. One says **at most how many**, the other says **at least one or not**.
 :::
 
 :::terms{#terms}
-- **Relationship set:** The set of all pairs that belong together now, such as (Meera, CS), (Arun, CS).
+- **Relationship set:** The set of all pairs that belong together now, such as (4101, Asha), (4102, Asha).
 - **Cardinality ratio:** At most how many partners: 1:1, 1:N, N:1, M:N.
 - **Total participation:** Every entity has **at least one** partner. A double line.
 - **Partial participation:** Some entities may have none. A single line.
@@ -47,19 +47,19 @@ You can draw boxes, ovals and diamonds. Now look **inside** a diamond: there is 
 
 - The **fewest** lines at a dot answer the question “who must?”.
 - The **most** lines answer “how many?”.
-- One day proves nothing about the rule. Today CS has two teachers, and the rule may allow a hundred.
+- One day proves nothing about the rule. Today Asha has two lines, and the rule may allow a hundred.
 
 ## One rule, four notations
 
 Say the rule as two full sentences before you draw anything:
 
-1. One **teacher** has how many departments, at least and at most? One, and one.
-2. One **department** has how many teachers? None or more, and no upper limit.
+1. One **booking** has how many passengers, at least and at most? One, and one.
+2. One **passenger** has how many bookings? None or more, and no upper limit.
 
 :::machine{#fig-notations spec="dbms-02-notations" depth="quick"}
 :::
 
-Now the trap. In Chen’s diagram the **1** of “one department” stands at the **Department** end. In (min, max) the same fact is written at the **Teacher** end, because the pair counts the lines of a teacher.
+Now the trap. In Chen’s diagram the **1** of “one passenger” stands at the **Passenger** end. In (min, max) the same fact is written at the **Booking** end, because the pair counts the lines of a booking.
 
 - Letters and arrows: read **across** to the other side.
 - (min, max): read **here**, at the box.
@@ -77,7 +77,7 @@ Two groups of people, and strings between them. The cardinality says how many st
 
 ## What does many-to-one allow?
 
-**Picture it:** you read “R is many-to-one from Teacher to Department”, and four options tell you what must follow. Some of them speak of “at most”, some of “exactly”, some have the direction the wrong way
+**Picture it:** you read “R is many-to-one from Booking to Passenger”, and four options tell you what must follow. Some of them speak of “at most”, some of “exactly”, some have the direction the wrong way
 round. You check them with dots and lines.
 
 :::machine{#fig-ratio spec="dbms-02-ratio" depth="quick"}
@@ -187,10 +187,10 @@ Some room has two teachers.
 
 ## Total or partial? (min, max)
 
-**Picture it:** a new department opens on 1 July, and its first teacher comes on 1 August. Is the database allowed to hold it in between?
+**Picture it:** Zoya signs up today, and books a train next week. May the database hold Zoya in between?
 
-If the line at Department is double, the answer is no: nobody can enter a department without a teacher.
-So a double line is a promise you must be able to keep on every day.
+If the line at Passenger is double, the answer is no: nobody can sign up without booking.
+So a double line is a promise that you must be able to keep on every day.
 
 :::machine{#fig-part spec="dbms-02-part" depth="quick"}
 :::
@@ -204,6 +204,11 @@ Next to each box stands (min, max): how many lines **one** entity of this box ha
 | (1, 1) | exactly one | **double** line at E, 1 on the other side |
 | (0, N) | any number | single line at E, N on the other side |
 | (1, N) | at least one | **double** line at E, N on the other side |
+:::
+
+Now set the letters and lines yourself. The diagram is read back to you, in full sentences.
+
+:::machine{#fig-own-lines spec="dbms-02-own-lines" depth="quick"}
 :::
 
 ::::example{#ex-write-pairs level="medium" title="From sentences to pairs" depth="quick"}
@@ -299,7 +304,7 @@ In both, a department has any number of employees.
 
 ## Where does the attribute belong?
 
-**Picture it:** Asha has 88 marks. “In what?”, you ask. You see that 88 is not a fact about Asha alone, and not a fact about a course alone.
+**Picture it:** Asha has seat C1-12. “In which train?”, you ask. You see that the seat is not a fact about Asha alone, and not a fact about a train alone.
 
 If you write it at one of the two boxes, sooner or later one value overwrites another.
 Try all three places.

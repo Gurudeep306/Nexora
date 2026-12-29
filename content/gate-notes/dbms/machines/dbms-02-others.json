@@ -11,21 +11,21 @@
         "model": {
           "entities": [
             {
-              "name": "Hostel",
+              "name": "Train",
               "key": [
-                "hname"
+                "train_no"
               ],
               "attrs": [
-                "warden"
+                "name"
               ]
             },
             {
-              "name": "Room",
+              "name": "Seat",
               "key": [
-                "number"
+                "seat_no"
               ],
               "attrs": [
-                "beds"
+                "class"
               ]
             }
           ],
@@ -34,16 +34,16 @@
               "name": "has",
               "ends": [
                 {
-                  "e": "Hostel",
+                  "e": "Train",
                   "max": "1"
                 },
                 {
-                  "e": "Room",
+                  "e": "Seat",
                   "max": "N",
                   "total": true
                 }
               ],
-              "weak": "Room"
+              "weak": "Seat"
             }
           ]
         }

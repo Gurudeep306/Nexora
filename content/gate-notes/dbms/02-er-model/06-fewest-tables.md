@@ -41,6 +41,8 @@ You can turn every symbol into tables. Now start with one table for **each** sym
 - An M:N diamond does **not** fold. One cell cannot hold many partners.
 - A double oval does not fold either.
 
+The booking office had 8 boxes and 11 diamonds, each with a “one” on some side. All 11 fold, and 8 tables are left. No smaller number is possible there: no two of its boxes are joined 1:1.
+
 ## Can two boxes become one?
 
 This is the only place where the count can fall below the number of boxes. Try it with persons and passports.

@@ -17,39 +17,39 @@ sources:
 updated: "2026-12-26"
 ---
 
-A parcel arrives at the college: “For room 101”. The guard looks up. There are five hostels, and each of them has a room 101. The number on the parcel is right, and it still finds nobody.
+A passenger looks for seat C1-12. The station is full, and three trains stand at the platforms. Two of them have a seat C1-12. The number on the ticket is right, and it still finds no seat.
 
 :::why{#why}
-- **The problem:** Some things have a number that is only good inside something else: room 101 of a hostel, line 3 of a bill.
+- **The problem:** Some things have a number that is only good inside something else: seat C1-12 of a train, line 3 of a bill.
 - **The obvious way:** Take the number as the key.
-- **Where it hurts:** The number comes back in every hostel. Two rooms, one key: the second one cannot be stored.
-- **The idea:** Borrow the key of the thing around it. Hostel **and** number together find one room.
+- **Where it hurts:** The number comes back in the next train. Two seats, one key: the second one cannot be stored.
+- **The idea:** Borrow the key of the thing around it. Train **and** seat number together find one seat.
 :::
 
 :::terms{#terms}
-- **Strong entity set:** It has a key of its own: Hostel, with its name.
-- **Weak entity set:** Its own attributes are not enough for a key: Room.
+- **Strong entity set:** It has a key of its own: Train, with its number.
+- **Weak entity set:** Its own attributes are not enough for a key: Seat.
 - **Owner:** The entity set that lends its key.
 - **Identifying relationship:** The relationship that leads to the owner. Some books say **supporting** relationship.
-- **Partial key (discriminator):** The attribute that tells apart the weak entities of **one** owner: the room number.
+- **Partial key (discriminator):** The attribute that tells apart the weak entities of **one** owner: the seat number.
 :::
 
-## Room 101 in two hostels
+## Seat C1-12 in two trains
 
-You know that a key must tell all entities of a set apart. Test it on rooms.
+You know that a key must tell all entities of a set apart. Test it on seats.
 
 :::machine{#fig-rooms spec="dbms-02-rooms" depth="quick"}
 :::
 
-- `number` alone fails: 101 is there twice.
-- `hostel` alone fails too: a hostel has many rooms.
-- Together they find one room. So the full key is **the owner’s key and the partial key**.
+- `seat_no` alone fails: C1-12 is there twice.
+- `train_no` alone fails too: a train has many seats.
+- Together they find one seat. So the full key is **the owner’s key and the partial key**.
 
 ## Could you avoid it?
 
-1. **Invent a number for every room of the college.** It works, and then Room is strong. *But:* nobody knows it. On the door stands 101.
-2. **Write the hostel name as a normal attribute of Room.** *Fails:* the connection to Hostel is hidden in a word. A spelling mistake makes a hostel that does not exist.
-3. **Draw the connection, and mark that it lends a key.** Now everybody sees that a room makes no sense without its hostel.
+1. **Invent a number for every seat of the railway.** It works, and then Seat is strong. *But:* nobody knows it. On the seat stands C1-12.
+2. **Write the train’s name as a normal attribute of Seat.** *Fails:* the connection to Train is hidden in a word. A spelling mistake makes a train that does not exist.
+3. **Draw the connection, and mark that it lends a key.** Now everybody sees that a seat makes no sense without its train.
 
 :::intuition{#picture title="Keep this picture" depth="quick"}
 A first name in a family. “Ravi” finds one person at home and hundreds in a city. The family name is the owner’s key, the first name is the partial key.
@@ -57,15 +57,28 @@ A first name in a family. “Ravi” finds one person at home and hundreds in a 
 
 :::world{#world}
 - **A bill:** Line 1, line 2, line 3. The next bill starts again with line 1.
-- **A seat in a train:** Seat 24 exists in every coach. Coach, train and day come before it.
+- **A room in a hostel:** Five hostels, and each has a room 101. The hostel’s name comes before it.
 - **Files on a disk:** Two files may both be called `notes.txt`, in two folders. The path is the full key.
 - **IP addresses at home:** Your laptop may be 192.168.1.5, and so may your neighbour’s. The number is only good inside one network.
 :::
 
+## The whole booking office
+
+Now you have every symbol that the booking office needs. These are its rules, one sentence each. Cover the drawing, and try the next symbol yourself.
+
+:::machine{#fig-system spec="dbms-02-system" depth="quick"}
+:::
+
+- **Three weak boxes:** Fare, Seat and Run all borrow the number of the train.
+- **Booking is a box**, not a diamond. It has a number and a status, and payments point at it.
+- **One rule has no symbol:** a seat is sold only once for the same day. Write it beside the drawing. The tables will need it.
+
 ## Which side must take part?
 
-**Picture it:** the options sound alike: the weak side must participate totally, the owner must, both must, neither must. Do not guess. Pull down a hostel and see what is left of its rooms. Then build a new hostel
-that has no room yet.
+**Picture it:** the options sound alike: the weak side must participate totally, the owner must, both must, neither must. Do not guess.
+
+Take a train out of service and see what is left of its seats. Then add a new train
+that has no seat yet.
 
 :::machine{#fig-orphans spec="dbms-02-orphans" depth="quick"}
 :::
@@ -74,11 +87,11 @@ that has no room yet.
 $$\text{key of } W = \text{key of the owner} \;\cup\; \text{partial key of } W$$
 
 - The **weak** side participates **totally**. Without an owner it has only half a key.
-- The **owner** side is free: a hostel may have no room.
+- The **owner** side is free: a train may have no seat.
 - One weak entity has **one** owner entity. The relationship is **1:N** from owner to weak, or 1:1.
 :::
 
-::::example{#ex-train level="medium" title="A seat in a train" depth="quick"}
+::::example{#ex-train level="medium" title="A coach in a train" depth="quick"}
 `Train(tno, name)` has coaches, and `Coach(cno, class)` is weak: S1 exists in many trains. Give the key of Coach, and say what a double line and a single line mean here.
 
 :::step{why="It tells the coaches of one train apart."}
@@ -243,18 +256,18 @@ Only **contains**.
 :::
 ::::
 
-::::example{#ex-symbol-sort view="row" level="medium" title="A hostel, drawn step by step" adds="all four marks come together" depth="quick"}
-Someone draws Room with a double rectangle, but leaves `has` single and the line single. What is missing, and why?
+::::example{#ex-symbol-sort view="row" level="medium" title="A seat, drawn step by step" adds="all four marks come together" depth="quick"}
+Someone draws Seat with a double rectangle, but leaves `has` single and the line single. What is missing, and why?
 
-:::step{why="Room borrows a key, and the diamond must show from where."}
+:::step{why="Seat borrows a key, and the diamond must show from where."}
 The diamond becomes double.
 :::
 
-:::step{why="A room without a hostel has no name."}
-The line at Room becomes double.
+:::step{why="A seat without a train has no name."}
+The line at Seat becomes double.
 :::
 
-:::step{why="`number` is only half a key."}
+:::step{why="`seat_no` is only half a key."}
 It gets a dashed underline.
 :::
 

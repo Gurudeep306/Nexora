@@ -8,117 +8,122 @@
     "model": {
       "entities": [
         {
-          "name": "Author",
+          "name": "Passenger",
           "key": [
-            "aid"
+            "pid"
+          ],
+          "attrs": [
+            "name"
+          ],
+          "multi": [
+            "phone"
+          ]
+        },
+        {
+          "name": "Train",
+          "key": [
+            "train_no"
           ],
           "attrs": [
             "name"
           ]
         },
         {
-          "name": "Book",
+          "name": "Station",
           "key": [
-            "isbn"
+            "code"
           ],
           "attrs": [
-            "title"
-          ]
-        },
-        {
-          "name": "Member",
-          "key": [
-            "mid"
-          ],
-          "multi": [
-            "phone"
+            "city"
           ]
         }
       ],
       "rels": [
         {
-          "name": "writes",
+          "name": "books",
           "ends": [
             {
-              "e": "Author",
+              "e": "Passenger",
               "max": "N"
             },
             {
-              "e": "Book",
-              "max": "N"
-            }
-          ]
-        },
-        {
-          "name": "borrows",
-          "ends": [
-            {
-              "e": "Book",
-              "max": "N"
-            },
-            {
-              "e": "Member",
+              "e": "Train",
               "max": "N"
             }
           ],
           "attrs": [
             "day"
           ]
+        },
+        {
+          "name": "starts_at",
+          "ends": [
+            {
+              "e": "Train",
+              "max": "N",
+              "total": true
+            },
+            {
+              "e": "Station",
+              "max": "1"
+            }
+          ]
         }
       ]
     },
     "lines": [
-      "Authors write books.",
-      "Members borrow books, each on a certain day.",
-      "A book has a title, a member has phones."
+      "Passengers book trains, each for a day.",
+      "A train starts at a station.",
+      "A passenger has a name and phones."
     ],
     "steps": [
       {
         "title": "Two nouns",
-        "why": "Authors and books: we want to store something about each of them, and each can be told apart.",
+        "why": "Passengers and trains: we want to store something about each of them, and each can be told apart.",
         "read": 0,
         "add": [
-          "Author",
-          "Book",
-          "Author-aid",
-          "Author-name",
-          "Book-isbn"
+          "Passenger",
+          "Train",
+          "Passenger-pid",
+          "Train-train-no",
+          "Train-name"
         ]
       },
       {
         "title": "The verb between them",
-        "why": "“Write” joins two boxes, so it is a diamond. It has no box of its own.",
+        "why": "“Book” joins two boxes, so it is a diamond.",
         "read": 0,
         "add": [
-          "writes"
+          "books"
+        ]
+      },
+      {
+        "title": "For a certain day",
+        "why": "The day belongs to the booking, not to the passenger and not to the train. So its oval hangs on the diamond.",
+        "read": 0,
+        "add": [
+          "books-day"
         ]
       },
       {
         "title": "A new noun and a verb",
-        "why": "Members are new. Books are there already: one box, however often the word is used.",
+        "why": "The station is new. The train is there already: one box, however often the word is used.",
         "read": 1,
         "add": [
-          "Member",
-          "Member-mid",
-          "borrows"
-        ]
-      },
-      {
-        "title": "On a certain day",
-        "why": "The day belongs to the borrowing, not to the book and not to the member. So its oval hangs on the diamond.",
-        "read": 1,
-        "add": [
-          "borrows-day"
+          "Station",
+          "Station-code",
+          "Station-city",
+          "starts-at"
         ]
       },
       {
         "title": "Nouns that are only a value",
-        "why": "Nobody stores facts about a title. It describes a book, so it is an oval. So is a phone, with a double border.",
+        "why": "Nobody stores facts about a name. It describes a passenger, so it is an oval. So is a phone, with a double border.",
         "result": "3 entity sets, 2 relationship sets",
         "read": 2,
         "add": [
-          "Book-title",
-          "Member-phone"
+          "Passenger-name",
+          "Passenger-phone"
         ]
       }
     ]

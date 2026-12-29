@@ -1,54 +1,54 @@
 {
   "kind": "database",
   "view": "intro/rows",
-  "title": "A hostel is pulled down",
-  "hint": "Try to name each room before and after.",
+  "title": "A train is taken out of service",
+  "hint": "Try to name each seat before and after.",
   "wide": true,
   "data": {
     "steps": [
       {
-        "title": "Rooms have borrowed names",
-        "why": "To name a room you say the hostel and the number.",
+        "title": "Seats have borrowed names",
+        "why": "To name a seat you say the train and the seat number.",
         "tables": [
           {
-            "name": "hostel",
+            "name": "train",
             "cols": [
-              "hname",
-              "warden"
+              "train_no",
+              "name"
             ],
             "rows": [
               [
-                "Ganga",
-                "Leela"
+                29101,
+                "Aravalli Express"
               ],
               [
-                "Yamuna",
-                "John"
+                29102,
+                "Aravalli Express"
               ]
             ]
           },
           {
-            "name": "room",
+            "name": "seat",
             "cols": [
-              "hname",
-              "number",
-              "beds"
+              "train_no",
+              "seat_no",
+              "class"
             ],
             "rows": [
               [
-                "Ganga",
-                101,
-                2
+                29101,
+                "C1-12",
+                "CC"
               ],
               [
-                "Yamuna",
-                101,
-                3
+                29102,
+                "C1-12",
+                "CC"
               ],
               [
-                "Yamuna",
-                102,
-                2
+                29102,
+                "C1-13",
+                "CC"
               ]
             ],
             "ids": [
@@ -57,59 +57,59 @@
               "c"
             ],
             "seen": [
-              "a.hname",
-              "b.hname",
-              "c.hname"
+              "a.train_no",
+              "b.train_no",
+              "c.train_no"
             ]
           }
         ]
       },
       {
-        "title": "Yamuna is pulled down",
-        "why": "Its row goes. Two rooms have lost the first half of their name.",
+        "title": "Train 29102 goes",
+        "why": "Its row is deleted. Two seats have lost the first half of their name.",
         "tables": [
           {
-            "name": "hostel",
+            "name": "train",
             "cols": [
-              "hname",
-              "warden"
+              "train_no",
+              "name"
             ],
             "rows": [
               [
-                "Ganga",
-                "Leela"
+                29101,
+                "Aravalli Express"
               ],
               [
-                "Yamuna",
-                "John"
+                29102,
+                "Aravalli Express"
               ]
             ],
             "gone": [
-              "Yamuna"
+              "29102"
             ]
           },
           {
-            "name": "room",
+            "name": "seat",
             "cols": [
-              "hname",
-              "number",
-              "beds"
+              "train_no",
+              "seat_no",
+              "class"
             ],
             "rows": [
               [
-                "Ganga",
-                101,
-                2
+                29101,
+                "C1-12",
+                "CC"
               ],
               [
-                "Yamuna",
-                101,
-                3
+                29102,
+                "C1-12",
+                "CC"
               ],
               [
-                "Yamuna",
-                102,
-                2
+                29102,
+                "C1-13",
+                "CC"
               ]
             ],
             "ids": [
@@ -118,42 +118,42 @@
               "c"
             ],
             "bad": [
-              "b.hname",
-              "c.hname"
+              "b.train_no",
+              "c.train_no"
             ]
           }
         ]
       },
       {
-        "title": "The rooms go with it",
-        "why": "Without an owner nothing can say which 101 is meant. So a room must always have a hostel: total participation.",
+        "title": "Its seats go with it",
+        "why": "Without a train nothing can say which C1-12 is meant. So a seat must always have a train: total participation.",
         "result": "the weak side is total",
         "tables": [
           {
-            "name": "hostel",
+            "name": "train",
             "cols": [
-              "hname",
-              "warden"
+              "train_no",
+              "name"
             ],
             "rows": [
               [
-                "Ganga",
-                "Leela"
+                29101,
+                "Aravalli Express"
               ]
             ]
           },
           {
-            "name": "room",
+            "name": "seat",
             "cols": [
-              "hname",
-              "number",
-              "beds"
+              "train_no",
+              "seat_no",
+              "class"
             ],
             "rows": [
               [
-                "Ganga",
-                101,
-                2
+                29101,
+                "C1-12",
+                "CC"
               ]
             ],
             "ids": [
@@ -166,42 +166,42 @@
         ]
       },
       {
-        "title": "A hostel without rooms",
-        "why": "Kaveri is new and has no room yet. It has its own name, so nothing is wrong: the owner may be partial.",
+        "title": "A train without seats",
+        "why": "Train 29500 is new, and its coaches are not chosen yet. It has its own number, so nothing is wrong: the owner may be partial.",
         "result": "the owner side is free",
         "tables": [
           {
-            "name": "hostel",
+            "name": "train",
             "cols": [
-              "hname",
-              "warden"
+              "train_no",
+              "name"
             ],
             "rows": [
               [
-                "Ganga",
-                "Leela"
+                29101,
+                "Aravalli Express"
               ],
               [
-                "Kaveri",
-                "Arun"
+                29500,
+                "City Circular"
               ]
             ],
             "now": [
-              "Kaveri"
+              "29500"
             ]
           },
           {
-            "name": "room",
+            "name": "seat",
             "cols": [
-              "hname",
-              "number",
-              "beds"
+              "train_no",
+              "seat_no",
+              "class"
             ],
             "rows": [
               [
-                "Ganga",
-                101,
-                2
+                29101,
+                "C1-12",
+                "CC"
               ]
             ],
             "ids": [

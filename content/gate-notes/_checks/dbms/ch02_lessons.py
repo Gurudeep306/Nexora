@@ -1,14 +1,15 @@
 """Chapter 2: what the figures and the open examples say, with the definitions of _lib_er.py."""
-from _figs02 import FIGS, FOLD, MIX, SHOP
+from _figs02 import FIGS, FOLD, MIX, SHOP, SYSTEM
 from _lib_er import ent, fewest, key, model, rejoin, rel, states, tables
-from college import rows
+from railway import DB, rows as railway
 
 FIGS.check()
-# relationships: the lines of the figures are the college's own.
-works = [[t["name"], t["dept_id"]] for t in rows("teacher") if t["name"] in ("Meera", "Arun", "Leela")]
-assert works == FIGS["minmax"]["pairs"] == FIGS["part"]["pairs"]
-marks = [(r["roll"], r["course_id"], r["marks"]) for r in rows("enrolled")]
-assert all(((1 if a == "Asha" else 2), c, m) in marks for a, c, m in FIGS["attach"]["facts"])
+# relationships: the lines of the figures are bookings of the railway.
+first = {p["pid"]: p["name"].split()[0] for p in railway("passenger")}
+booked = [(first[b["pid"]], b["train_no"], b["seat_no"]) for b in railway("booking")]
+made = {str(b["pnr"]): first[b["pid"]] for b in railway("booking")}
+assert FIGS["minmax"]["pairs"] == FIGS["part"]["pairs"] == [[b, made[b]] for b in ("4101", "4102", "4104")] and "Zoya" not in made.values()
+assert all(tuple(f) in booked for f in FIGS["attach"]["facts"])
 extra = lambda facts: sorted(set(rejoin(facts)) - set(map(tuple, facts)))  # noqa: E731
 assert [extra(c["facts"]) for c in FIGS["ternary"]["cases"]] == [[("Meera", "DB", "Blue")], []]
 assert extra([("Rao", "Asha", "pills"), ("Rao", "Omar", "drops"), ("Sen", "Asha", "drops")]) == [("Rao", "Asha", "drops")]
@@ -58,4 +59,7 @@ def rule(m):
 
 for m in (train, college, hotel, factory, by_hand, FOLD, MIX, SHOP):
     assert rule(m) == fewest(m)
+# The whole booking office becomes the eight tables of the course, column for column (their names and roles: tests/database-foundations.test.js).
+assert fewest(SYSTEM) == rule(SYSTEM) == len(DB) == 8 and len(SYSTEM["rels"]) == 11
+assert sorted(n for _, n in tables(SYSTEM)) == sorted(len(t["cols"]) for t in DB.values())
 print("chapter 2: figures and open examples agree with the definitions")

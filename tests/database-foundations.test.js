@@ -162,3 +162,12 @@ test('the constraint that stops a row is the one that PostgreSQL names', async (
   assert.throws(() => C.read('delete booking 9'), /no booking 9/);
   assert.throws(() => C.read('ticket: 1'), /no table ticket/);
 });
+
+test('the diagram of the booking office becomes exactly the tables of railway.sql', async () => {
+  const { tablesOf } = await load('rules/er.ts');
+  const { RAILWAY } = await load('railway.data.ts');
+  const { data } = require('../content/gate-notes/dbms/machines/dbms-02-eight.json');
+  const lines = (cols) => cols.map((c) => `${c.name}${c.key ? ' key' : ''}${c.foreign ? ' foreign' : ''}`).toSorted();
+  const drawn = Object.fromEntries(tablesOf(data.model).map((t) => [t.name.toLowerCase(), lines(t.cols.map((c) => ({ ...c, foreign: !!c.ref })))]));
+  assert.deepEqual(drawn, Object.fromEntries(Object.entries(RAILWAY).map(([name, t]) => [name, lines(t.cols)])));
+});

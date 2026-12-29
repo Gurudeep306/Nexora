@@ -1,0 +1,56 @@
+{
+  "kind": "database",
+  "view": "er/build",
+  "title": "Your own diagram, read aloud",
+  "hint": "* marks the key, + several values, ? worked out. Close to the drawing: Train N = starts_at - 1 Station.",
+  "wide": true,
+  "data": {
+    "only": "diagram",
+    "tries": [
+      {
+        "name": "Passenger",
+        "lines": [
+          "Passenger: pid*, name"
+        ]
+      },
+      {
+        "name": "A train and its stations",
+        "lines": [
+          "Train: train_no*, name",
+          "Station: code*, city",
+          "Train N = starts_at - 1 Station"
+        ]
+      }
+    ],
+    "goals": [
+      {
+        "ask": "Give Passenger two phones and an age that is worked out.",
+        "has": [
+          "Passenger.phone+",
+          "Passenger.age?"
+        ],
+        "why": "Several values: a double oval. Worked out from the date of birth: a dashed one.",
+        "solution": {
+          "diagram": [
+            "Passenger: pid*, name, phone+, age?"
+          ]
+        }
+      },
+      {
+        "ask": "The office now wants the platforms of each station. Write platforms where it belongs.",
+        "has": [
+          "Station.platforms",
+          "Train"
+        ],
+        "why": "It is a fact about a station, so it hangs there, and not on the train that stops at it.",
+        "solution": {
+          "diagram": [
+            "Train: train_no*, name",
+            "Station: code*, city, platforms",
+            "Train N = starts_at - 1 Station"
+          ]
+        }
+      }
+    ]
+  }
+}

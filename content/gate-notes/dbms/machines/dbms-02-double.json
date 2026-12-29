@@ -7,21 +7,21 @@
     "model": {
       "entities": [
         {
-          "name": "Hostel",
+          "name": "Train",
           "key": [
-            "hname"
+            "train_no"
           ],
           "attrs": [
-            "warden"
+            "name"
           ]
         },
         {
-          "name": "Room",
+          "name": "Seat",
           "key": [
-            "number"
+            "seat_no"
           ],
           "attrs": [
-            "beds"
+            "class"
           ]
         }
       ],
@@ -30,32 +30,32 @@
           "name": "has",
           "ends": [
             {
-              "e": "Hostel",
+              "e": "Train",
               "max": "1"
             },
             {
-              "e": "Room",
+              "e": "Seat",
               "max": "N",
               "total": true
             }
           ],
-          "weak": "Room"
+          "weak": "Seat"
         }
       ]
     },
     "steps": [
       {
         "title": "As if both were strong",
-        "why": "Hostel has the key hname. Room has number, underlined, as if it were a key.",
+        "why": "Train has the key train_no. Seat has seat_no, underlined, as if it were a key.",
         "now": [
-          "Hostel",
-          "Room"
+          "Train",
+          "Seat"
         ],
         "nodes": {
-          "Room": {
+          "Seat": {
             "part": "entity"
           },
-          "Room-number": {
+          "Seat-seat-no": {
             "part": "key"
           },
           "has": {
@@ -63,31 +63,31 @@
           }
         },
         "links": {
-          "Room>has": {
+          "Seat>has": {
             "total": false
           }
         }
       },
       {
         "title": "The number is only half a key",
-        "why": "101 is there twice. It gets a dashed underline: partial key, or discriminator.",
+        "why": "C1-12 is there twice. It gets a dashed underline: partial key, or discriminator.",
         "now": [
-          "Room-number"
+          "Seat-seat-no"
         ],
         "nodes": {
-          "Room-number": {
+          "Seat-seat-no": {
             "part": "partial"
           }
         }
       },
       {
         "title": "So the box is weak",
-        "why": "Room has no key of its own. Double rectangle.",
+        "why": "Seat has no key of its own. Double rectangle.",
         "now": [
-          "Room"
+          "Seat"
         ],
         "nodes": {
-          "Room": {
+          "Seat": {
             "part": "weak"
           }
         }
@@ -105,14 +105,14 @@
         }
       },
       {
-        "title": "Every room needs it",
-        "why": "Total participation: a double line on the side of Room. At Hostel the line stays single.",
-        "result": "key of Room: hname, number",
+        "title": "Every seat needs it",
+        "why": "Total participation: a double line on the side of Seat. At Train the line stays single.",
+        "result": "key of Seat: train_no, seat_no",
         "now": [
-          "Room"
+          "Seat"
         ],
         "links": {
-          "Room>has": {
+          "Seat>has": {
             "total": true
           }
         }
