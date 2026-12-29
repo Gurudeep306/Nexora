@@ -30,15 +30,15 @@ export function age(d: Stream, input: Input): NetLesson {
   const parts = pieces(ticks, () => true)
   const has = ends.L !== undefined
   const at = ticks.find((k) => k.on === 'L')?.t
-  const line = (to: number): [number, number][] => ticks.filter((k) => k.t <= to && k.now.L !== undefined).map((k) => [k.t, k.now.L])
+  const line = (to: number): [number, number][] => ticks.filter((k) => k.t <= to && k.now.L !== undefined).flatMap((k): [number, number][] => [[k.t, k.now.L], [k.t + 1, k.now.L]])
   const show = (p: (typeof parts)[number]): [PlacesPanel, LanesPanel, PlotPanel] => {
     const k = ticks[p.to - 1]
     const card = (n: string, where: string, slot: number): Job => ({ id: n, name: n, at: where, slot, left: k.left[n] - (n === k.on ? 1 : 0), total: 2, sub: `prio ${k.now[n]}`, tone: n === k.on ? 'now' : n === 'L' ? 'seen' : undefined })
-    const bars: LaneBar[] = parts.map((q) => ({ id: `c${q.from}`, row: 'cpu', from: q.from, to: q.to, name: q.first.on ?? '', tone: q.first.on === 'L' ? 'now' : 'done' }))
+    const bars: LaneBar[] = parts.map((q) => ({ id: `c${q.from}`, row: 'cpu', from: q.from, to: q.to, name: q.first.on ?? '', tone: q === p ? 'now' : 'done' }))
     return [
       { id: 'os', kind: 'places', places: [{ id: 'ready', name: 'Ready queue', slots: 3 }, { id: 'cpu', name: 'Processor', slots: 1, look: 'cpu' }], wide: [['ready', 'cpu']], narrow: [['ready'], ['cpu']], jobs: [...[...k.ready].sort((a, b) => k.now[a] - k.now[b]).map((n, i) => card(n, 'ready', i)), ...(k.on ? [card(k.on, 'cpu', 0)] : [])] },
       { id: 'clock', kind: 'lanes', span: d.until, rows: [{ id: 'cpu', name: 'CPU' }], bars, now: p.to },
-      { id: 'num', kind: 'plot', x: { label: 'time', min: 0, max: d.until }, y: { label: 'priority number of L', min: 0, max: start, ticks: Array.from({ length: start + 1 }, (_, i) => i) }, lines: [{ id: 'l', points: line(p.to - 1), tone: 'now' }], marks: [{ id: 'one', axis: 'y', at: 1, label: 'the others: 1' }] },
+      { id: 'num', kind: 'plot', x: { label: 'time', min: 0, max: d.until }, y: { label: 'priority number of L', min: 0, max: start, ticks: Array.from({ length: start + 1 }, (_, i) => i) }, lines: [{ id: 'l', points: line(p.to - 1), tone: 'now' }], marks: [{ id: 'one', axis: 'y', at: 1, label: 'a new one: 1' }] },
     ]
   }
   parts.forEach((p) => {
@@ -101,10 +101,10 @@ export function sink(_: Queued, input: Input): NetLesson {
     const lifted = boost > 0 && p.from > 0 && p.from % boost === 0
     const fell = prev?.first.on && prev.first.on !== x && ends[prev.first.on] !== p.from ? prev.first.on : null
     const cut = fell && !lifted && p.first.level[fell] === prev.first.level[fell]
-    let why = lifted ? `Time ${p.from}: everybody goes back to Q0 with a fresh allotment. Whoever had sunk is heard again.` : cut ? `${x} is new and enters at the top. Q0 goes before Q${p.first.level[fell!]}, so ${fell} must stop. It keeps its place at the front of its own queue.` : fell ? `${fell} has used up what Q${prev.first.level[fell]} gives, so it moves down to Q${p.first.level[fell]}. The highest queue that is not empty is Q${lv}.` : prev?.first.on === x ? `It has used up what Q${prev.first.level[x]} gives and moves down. Nobody stands above it, so it goes on at once.` : `Nobody has to say how long ${x} is. It starts at the top, as if it were short.`
+    let why = lifted ? `Time ${p.from}: everybody goes back to Q0 with a fresh allotment. Whoever had sunk is heard again.` : cut ? `${x} is new and enters at the top. Q0 goes before Q${p.first.level[fell!]}, so ${fell} must stop. It keeps its place at the front of its own queue.` : fell ? `${fell} has used up what Q${prev.first.level[fell]} gives, so it moves down to Q${p.first.level[fell]}. The highest queue that is not empty is Q${lv}.` : prev?.first.on === x ? `${x} has used up what Q${prev.first.level[x]} gives and moves down. Nobody stands above it, so it goes on at once.` : `Nobody has to say how long ${x} is. It starts at the top, as if it were short.`
     if (!fell && prev && prev.first.on !== x && !lifted) why = `${prev.first.on ?? 'The gap'} is over. The highest queue that is not empty is Q${lv}.`
     const end = ends[x] === p.to
-    c.step(`${x} runs from Q${lv}, ${p.from} to ${p.to}`, `${why}${end ? ` It finishes at ${p.to}.` : ''}`, show(p), { result: end ? `${x} needed ${need.get(x)} and finished in Q${lv}` : undefined })
+    c.step(`${x} runs from Q${lv}, ${p.from} to ${p.to}`, `${why}${end ? ` ${x} finishes at ${p.to}.` : ''}`, show(p), { result: end ? `${x} needed ${need.get(x)} and finished in Q${lv}` : undefined })
   })
   const long = jobs.reduce((a, b) => (b.need > a.need ? b : a)).name
   const quick = jobs.filter((j) => j.need <= quanta[0]!).map((j) => j.name)

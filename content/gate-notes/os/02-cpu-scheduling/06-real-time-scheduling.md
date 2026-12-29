@@ -19,7 +19,7 @@ sources:
   - "Arpaci-Dusseau, Operating Systems: Three Easy Pieces, Chapter 9 (proportional share: lottery and stride scheduling)."
   - "Liu and Layland, Scheduling algorithms for multiprogramming in a hard-real-time environment, JACM 20(1), 1973 (utilisation bound, critical instant, optimality); POSIX sched(7) and pthread_attr_setschedpolicy(3) man pages."
   - "PYQs: src/gate/questions.json (cse-2015-1-cs-46, cse-2007-cs-16) with the verified solutions in src/gate/solutions; the 2015 key is re-derived by simulation in ch2_l06_real_time.py."
-updated: "2026-12-03"
+updated: "2026-12-29"
 ---
 
 A car brakes hard on a wet road. Every few milliseconds a small computer must read the wheel sensors and adjust the brakes, so that the wheels do not lock. If its answer is correct but comes half a second late, the car is already in the ditch.
@@ -810,6 +810,15 @@ over its whole hyperperiod $\operatorname{lcm}(5, 7) = 35$.
 
 :::viz{#edf-viz spec="os-rt-edf" mode="animate" depth="standard"}
 :::
+
+Now both rules on one set of tasks. Each dashed box is a period, and the work must fit inside it.
+
+:::machine{#fig-deadlines spec="os-02-deadlines" depth="quick"}
+:::
+
+- **Two tasks, almost full** is Set B. With the shortest period first, T2 misses its deadline at 7. Switch to the nearest deadline first, and every deadline is met up to 35.
+- **Too much work:** $U$ is above 1, so both rules fail. No order can make time that is not there.
+- **Write your own** tasks, guess from $U$ first, and then let it run.
 
 :::theorem{#edf-bound name="EDF is schedulable exactly when U ≤ 1" depth="standard"}
 A set of independent periodic tasks with implicit deadlines on one CPU is schedulable by preemptive EDF

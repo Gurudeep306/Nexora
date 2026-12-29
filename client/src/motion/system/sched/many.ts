@@ -35,9 +35,9 @@ export function share(_: Shared, input: Input): NetLesson {
   const c = system('One list, several cores')
   const show = (n: number): [PlacesPanel, LanesPanel] => [
     { id: 'os', kind: 'places', places: [{ id: 'list', name: 'Still in the list', slots: jobs.length }], wide: [['list']], narrow: [['list']], jobs: got.slice(n + 1).map((g, i) => ({ id: g.name, name: g.name, at: 'list', slot: i, v: String(g.need), tone: i ? undefined : 'seen' })) },
-    { id: 'clock', kind: 'lanes', span: end, rows: Array.from({ length: cores }, (_, i) => ({ id: `c${i}`, name: `Core ${i + 1}`, tone: got[n]?.core === i ? 'now' : undefined })), bars: got.slice(0, n + 1).map((g, i): LaneBar => ({ id: g.name, row: `c${g.core}`, from: g.from, to: g.to, name: `${g.name} ${g.need}`, short: g.name, tone: i === n ? 'now' : 'done' })) },
+    { id: 'clock', kind: 'lanes', span: end, rows: Array.from({ length: cores }, (_, i) => ({ id: `c${i}`, name: `Core ${i}`, tone: got[n]?.core === i ? 'now' : undefined })), bars: got.slice(0, n + 1).map((g, i): LaneBar => ({ id: g.name, row: `c${g.core}`, from: g.from, to: g.to, name: `${g.name} ${g.need}`, short: g.name, tone: i === n ? 'now' : 'done' })) },
   ]
-  got.forEach((g, i) => c.step(`${g.name} goes to core ${g.core + 1}`, g.from ? `Core ${g.core + 1} is free first, at ${g.from}. ${g.name} runs there from ${g.from} to ${g.to}. The rule looks at who is free, never at what is still to come.` : `Core ${g.core + 1} has nothing to do yet, so ${g.name} starts at once and runs until ${g.to}.`, show(i)))
+  got.forEach((g, i) => c.step(`${g.name} goes to core ${g.core}`, g.from ? `Core ${g.core} is free first, at ${g.from}. ${g.name} runs there from ${g.from} to ${g.to}. The rule looks at who is free, never at what is still to come.` : `Core ${g.core} has nothing to do yet, so ${g.name} starts at once and runs until ${g.to}.`, show(i)))
   const big = Math.max(...jobs.map((j) => j.need))
   c.step(end === least ? `The last one ends at ${end}, and nothing can beat that` : `The last one ends at ${end}`, `All the work is ${sum}, shared by ${cores}: at least ${Math.ceil(sum / cores)}. The longest job alone needs ${big}. So no order at all can end before ${least}.${end > least ? ` This one is ${end - least} above that. Try another order.` : ''}`, show(got.length), { result: `Mean finish ${Math.round((got.reduce((a, g) => a + g.to, 0) / got.length) * 100) / 100}` })
   return c.done()
@@ -67,11 +67,13 @@ export function timed(_: Timed, input: Input): NetLesson {
   const c = system('Periodic tasks with deadlines')
   const r3 = (x: number) => Math.round(x * 1000) / 1000
   const sum: FormulaPanel = { id: 'u', kind: 'formula', lines: [{ id: 'u', tex: String.raw`U = ${ts.map((t) => String.raw`\tfrac{${t.need}}{${t.period}}`).join(' + ')} = ${r3(U)}` }, { id: 'b', tex: policy === 'rm' ? String.raw`${r3(U)} ${U <= max + 1e-9 ? String.raw`\le` : '>'} ${ts.length}(2^{1/${ts.length}} - 1) = ${r3(max)}` : String.raw`${r3(U)} ${U <= 1 + 1e-9 ? String.raw`\le` : '>'} 1` }] }
+  // After a miss there is nothing more to see, so the clock ends there.
+  const span = missed ? Math.min(all, missed.at + 1) : all
   const show = (now: number, live?: string | null): [LanesPanel, FormulaPanel] => [
     {
-      id: 'clock', kind: 'lanes', span: all, now, rows: [{ id: 'cpu', name: 'CPU' }, ...ts.map((t) => ({ id: t.name, name: `${t.name} (${t.period}, ${t.need})`, tone: t.name === live ? ('now' as const) : undefined }))],
+      id: 'clock', kind: 'lanes', span, now, rows: [{ id: 'cpu', name: 'CPU' }, ...ts.map((t) => ({ id: t.name, name: `${t.name} (${t.period}, ${t.need})`, tone: t.name === live ? ('now' as const) : undefined }))],
       bars: [
-        ...ts.flatMap((t) => Array.from({ length: all / t.period }, (_, k): LaneBar => ({ id: `${t.name}.w${k}`, row: t.name, from: k * t.period, to: (k + 1) * t.period, tone: missed && missed.task === t.name && missed.job === k + 1 && now >= missed.at ? 'bad' : 'gone' }))),
+        ...ts.flatMap((t) => Array.from({ length: Math.ceil(span / t.period) }, (_, k): LaneBar => ({ id: `${t.name}.w${k}`, row: t.name, from: k * t.period, to: (k + 1) * t.period, ...(missed && missed.task === t.name && missed.job === k + 1 && now >= missed.at ? { hatch: true, tone: 'bad' as const } : { tone: 'gone' as const }) }))),
         ...joined.filter((p) => p.task).flatMap((p): LaneBar[] => { const tone = p.to === now && live ? 'now' : 'done'; return [{ id: `cpu.${p.from}`, row: 'cpu', from: p.from, to: p.to, name: p.task!, tone }, { id: `${p.task}.r${p.from}`, row: p.task!, from: p.from, to: p.to, name: String(p.to - p.from), tone }] }),
       ],
     },

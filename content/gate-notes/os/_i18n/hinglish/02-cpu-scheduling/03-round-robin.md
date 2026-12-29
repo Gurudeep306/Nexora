@@ -1,6 +1,6 @@
 ---
 title: "Round robin aur time quantum"
-source: "54a8de3715e140cfe26ddf275e727de88321391b"
+source: "b0025ef5a0958b454e8d45a5ad9e5d39536cb904"
 ---
 
 Tees students apne doubts lekar teacher ke darwaze par khade hain. Ek ko bees minute chahiye. Ek ko sirf das second. Teacher pehle se nahi jaan sakti ki kisko kitna time lagega, kyunki students khud bhi nahi bata sakte.
@@ -103,6 +103,15 @@ Lesson 1 ke FCFS se compare karo: wahan averages the turnaround 10, waiting 5.5 
  turnaround aur waiting par **bura** hai (11.5 aur 7) aur response par **bahut behtar** (1.75). Yeh round
  robin ka character ek line mein hai: har ko jaldi pehla turn milta hai, lekin jobs baad mein khatam hote
  hain, kyunki har job har doosre ke saath interleave hota hai.
+
+**Khud karke dekho: quantum ko ghatao aur badhao.** Ab timer aapke haath mein hai. Card par bani patti batati hai ki us process ka kitna kaam abhi baaki hai.
+
+:::machine{#fig-robin spec="os-02-robin" depth="quick"}
+:::
+
+- **Quantum 1:** mean response time sirf 0.75 hai, lekin switches sabse zyada hote hain.
+- **Quantum 8:** ab kisi ko beech mein nahi roka jaata. Yeh phir se FCFS hai.
+- **A switch costs 1:** dhaaridaar hisse woh time hain jismein kisi ka koi kaam nahi hota.
 
 :::note{#rr-gate-note title="GATE mein iska kya matlab hai" depth="quick"}
 GATE 2012 aur 2020 round robin ke neeche completion order aur average-turnaround ke difference poochhte hain —
@@ -483,6 +492,13 @@ Turnaround upar jata hai, neeche, phir upar, phir neeche. Asli wajah yeh hai ki 
 
 - $q = 5$ par P1 (burst 5) apne pehle turn mein hi khatam ho jata hai; use end mein wapas nahi aana padta.
 - $q = 6$ par koi naya process ek turn mein fit nahi hota, magar ab P3, P4 se pehle 6 units chalta hai, jisse P4 aur peeche chala jata hai.
+
+Ab point ko khud kheencho. Har quantum ke liye chart phir se banta hai.
+
+:::machine{#fig-sweep spec="os-02-sweep" depth="quick"}
+:::
+
+**Two long, two short** bhi try karo, aur woh jagah dhoondo jahan curve neeche girta hai: wahan ek aur process ek hi turn mein poora ho jaata hai.
 
 General lesson, jo Silberschatz mein bhi hai: average turnaround tab accha hota hai jab **zyadatar processes apna burst ek quantum ke andar khatam kar lein**. Un points ke beech woh kisi bhi taraf ja sakta hai.
 

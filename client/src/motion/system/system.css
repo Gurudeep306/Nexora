@@ -23,3 +23,4 @@
 .sy-fill { fill: #7ef0c0; }
 .sy-track[data-tone='now'] { fill: rgb(0 0 0 / 0.2); }
 .sy-fill[data-tone='now'] { fill: #14181a; }
+.cu-desk .nt-hatch[data-tone='bad'] { stroke: var(--err); stroke-width: 2px; }

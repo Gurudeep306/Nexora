@@ -1,4 +1,4 @@
-{ "kind": "system", "view": "sched/compare", "title": "One set of processes, four orders", "wide": true, "hint": "Put in your own processes. The filled cells of the last step are the best of each column.",
+{ "kind": "system", "view": "sched/compare", "title": "One set of processes, four orders", "wide": true, "hint": "Put in your own processes. The marked cells of the last step are the best of each column.",
   "data": { "policies": ["fcfs", "sjf", "srtf", "rr"], "quantum": { "min": 1, "max": 8, "value": 2 }, "programs": [
     { "name": "Four processes", "lines": ["P1 0 5", "P2 1 3", "P3 2 8", "P4 4 2"] },
     { "name": "Long one first", "lines": ["P1 0 12", "P2 1 2", "P3 2 2", "P4 3 1"] },

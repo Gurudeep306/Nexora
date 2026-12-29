@@ -92,3 +92,39 @@ test('what the places panel must not do is refused', async () => {
   assert.match(said({ jobs: [{ id: 'a', name: 'A', at: 'q', slot: 0 }, { id: 'b', name: 'B', at: 'q', slot: 0 }] }), /one slot/);
   assert.match(said({ narrow: [['q']] }), /every place once/);
 });
+
+test('the numbers a lesson tells about a live figure are the numbers the figure shows', async () => {
+  const [{ views }] = await Promise.all(['system/views/sched.ts'].map(load));
+  const all = new Map(files());
+  const lesson = (n) => fs.readdirSync(path.join(root, 'content/gate-notes/os/02-cpu-scheduling')).filter((f) => f.startsWith(n)).map((f) => fs.readFileSync(path.join(root, 'content/gate-notes/os/02-cpu-scheduling', f), 'utf8'))[0];
+  const last = (name, input) => {
+    const { view, data } = all.get(name);
+    const v = views[view.split('/')[1]];
+    const base = Object.fromEntries(v.controls(data).map((c) => [c.key, c.kind === 'lines' ? c.tries[0].lines.join('\n') : c.kind === 'choice' ? c.value ?? c.options[0][0] : c.kind === 'text' ? c.tries[0] : String(c.value)]));
+    const program = data.programs?.find((p) => p.name === input.program);
+    const s = v.make(data, { ...base, ...(program ? { jobs: program.lines.join('\n'), tasks: program.lines.join('\n') } : {}), ...input });
+    return JSON.stringify(s);
+  };
+  for (const [n, name, input, shown, told] of [
+    ['01', 'os-02-fcfs', { program: 'Long one first' }, 'Mean waiting time 10.5', 'mean waiting time is 10.5'],
+    ['01', 'os-02-fcfs', { program: 'Long one last' }, 'Mean waiting time 2.75', 'falls to 2.75'],
+    ['02', 'os-02-shortest', {}, 'Mean waiting time 3"', 'Mean waiting time: 3.'],
+    ['02', 'os-02-shortest', { policy: 'sjf' }, 'Mean waiting time 4"', 'The mean rises to 4.'],
+    ['02', 'os-02-guess', { bursts: '3 3 3 12 12 12 12', alpha: '0.2' }, 'Burst 7 takes 12; the next guess is 9.362', 'still only about 9.4'],
+    ['02', 'os-02-guess', { bursts: '3 3 3 12 12 12 12', alpha: '0.9' }, 'Burst 4 takes 12; the next guess is 11.101', 'jumps to 11.1'],
+    ['04', 'os-02-priority', {}, 'Mean waiting time 3.5', 'Mean waiting time: 3.5'],
+    ['04', 'os-02-priority', { policy: 'prio' }, 'Mean waiting time 4.75', 'rises to 4.75'],
+    ['04', 'os-02-aging', { every: '2' }, 'At 8, L runs at last', 'reaches 1 at time 8'],
+    ['04', 'os-02-aging', { every: '4' }, 'At 16, L runs at last', 'but only at 16'],
+    ['05', 'os-02-cores', {}, 'The last one ends at 11', 'the last one ends at 11'],
+    ['05', 'os-02-cores', { order: 'lpt' }, 'The last one ends at 9', 'longest first it ends at 9'],
+    ['05', 'os-02-cores', { program: 'Longest first is not best' }, 'The last one ends at 9', 'the given order ends at 9'],
+    ['05', 'os-02-cores', { program: 'Longest first is not best', order: 'lpt' }, 'The last one ends at 11', 'longest first only at 11'],
+    ['06', 'os-02-deadlines', {}, 'T2 misses its deadline at 7', 'T2 misses its deadline at 7'],
+    ['06', 'os-02-deadlines', { policy: 'edf' }, 'Every deadline is met up to 35', 'every deadline is met up to 35'],
+  ]) {
+    const got = last(name, input);
+    assert.ok(got.includes(shown), `${name} ${JSON.stringify(input)} does not show “${shown}”`);
+    assert.ok(lesson(n).includes(told), `lesson ${n} does not say “${told}”`);
+  }
+});

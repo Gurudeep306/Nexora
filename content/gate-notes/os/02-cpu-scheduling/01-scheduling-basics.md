@@ -17,7 +17,7 @@ sources:
   - "Stallings, Operating Systems: Internals and Design Principles, 9th ed., Chapter 9 (types of scheduling, scheduling criteria, FCFS)."
   - "Arpaci-Dusseau, Operating Systems: Three Easy Pieces, Chapter 7 (scheduling metrics, FIFO and the convoy effect, incorporating I/O)."
   - "PYQs: src/gate/questions.json (cse-1995-a-15, cse-2003-cs-77, cse-2021-2-cs-14, cse-2026-1-cs-54) with the verified solutions in src/gate/solutions; numeric keys re-derived in ch2_l01_basics.py."
-updated: "2026-12-02"
+updated: "2026-12-29"
 ---
 
 You start a big video export on your laptop. It will take an hour. In the meantime you want to write a message. Will the laptop show each letter as you type it, or will it make you wait an hour?
@@ -498,6 +498,15 @@ per-process times are read off.
 Throughput is 4 processes in 18 time units and utilisation is 100 %: the CPU never idled. But look at P4.
 It needs only 2 units of CPU, yet it waits 12, six times its own burst, because it arrived behind P3's long
 burst. That is the first sign of FCFS's weakness.
+
+**Try it: your own queue.** Now it is your scheduler. Each card is a process, and the bars below show who works and who waits.
+
+:::machine{#fig-fcfs spec="os-02-fcfs" depth="quick"}
+:::
+
+- **Long one first:** one process of 12 units stands at the front. The mean waiting time is 10.5.
+- **Long one last:** the same amount of work, turned round. The mean falls to 2.75. Nothing got faster, only the order changed.
+- **Write your own:** put in the processes of a question and check your chart against it.
 
 ### Worked examples: FCFS
 
