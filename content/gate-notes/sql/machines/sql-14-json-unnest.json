@@ -1,0 +1,65 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "One row becomes three",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE photo (id integer PRIMARY KEY, tags text[]); INSERT INTO photo VALUES (1, '{sea,summer}'), (2, '{city}'), (3, '{summer,sea,night}');",
+  "asks": {
+   "p": "SELECT id, tags FROM photo ORDER BY id",
+   "u": "SELECT id, tag FROM photo CROSS JOIN unnest(tags) AS t(tag) ORDER BY id, array_position(tags, tag)",
+   "g": "SELECT tag, count(*) FROM photo CROSS JOIN unnest(tags) AS t(tag) GROUP BY tag ORDER BY 2 DESC, 1"
+  },
+  "steps": [
+   {
+    "title": "A list in one column",
+    "text": "Three photos, three values. For GROUP BY the lists of photo 1 and photo 3 are simply two different values.",
+    "sql": "SELECT id, tags\nFROM photo",
+    "show": [
+     {
+      "of": "p",
+      "as": "a",
+      "name": "photo"
+     }
+    ]
+   },
+   {
+    "title": "unnest: one row for each element",
+    "text": "The number of the photo is repeated beside each tag. Photo 3 became three rows.",
+    "sql": "SELECT id, tag\nFROM photo\nCROSS JOIN unnest(tags) AS t(tag)",
+    "lit": [
+     "unnest(tags) AS t(tag)"
+    ],
+    "show": [
+     {
+      "of": "u",
+      "as": "a",
+      "name": "unnested",
+      "lit": {
+       "3": "now",
+       "3+1": "now",
+       "3+2": "now"
+      }
+     }
+    ],
+    "result": "6 rows"
+   },
+   {
+    "title": "Now count as always",
+    "text": "Each tag is a value in a row, so GROUP BY can work with it.",
+    "sql": "SELECT tag, count(*)\nFROM photo\nCROSS JOIN unnest(tags) AS t(tag)\nGROUP BY tag",
+    "lit": [
+     "GROUP BY tag"
+    ],
+    "show": [
+     {
+      "of": "g",
+      "as": "a",
+      "name": "counted"
+     }
+    ],
+    "result": "4 tags"
+   }
+  ]
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "The same facts in two forms",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE photo (id integer PRIMARY KEY, tags text[]); INSERT INTO photo VALUES (1, '{sea,summer}'), (2, '{city}'), (3, '{summer,sea,night}');",
+  "asks": {
+   "p": "SELECT id, tags FROM photo ORDER BY id",
+   "u": "SELECT id AS photo_id, tag FROM photo CROSS JOIN unnest(tags) AS t(tag) ORDER BY id, tag"
+  },
+  "steps": [
+   {
+    "title": "A list in the row",
+    "text": "Short, and read in one go. But no key guards the words, and a tag cannot carry facts of its own.",
+    "show": [
+     {
+      "of": "p",
+      "as": "p",
+      "name": "photo",
+      "lit": {
+       "tags": "now"
+      }
+     },
+     {
+      "of": "u",
+      "as": "u",
+      "name": "photo_tag"
+     }
+    ]
+   },
+   {
+    "title": "A table between",
+    "text": "Each pair is a row. A foreign key can check the tag, and joins and counts need no unnest.",
+    "show": [
+     {
+      "of": "p",
+      "as": "p",
+      "name": "photo"
+     },
+     {
+      "of": "u",
+      "as": "u",
+      "name": "photo_tag",
+      "lit": {
+       "tag": "now"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

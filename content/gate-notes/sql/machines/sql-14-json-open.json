@@ -1,0 +1,97 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "A document opens into rows",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE message (id integer PRIMARY KEY, doc jsonb); INSERT INTO message VALUES (1, '{\"customer\": {\"name\": \"Asha\", \"city\": \"Pune\"}, \"items\": [{\"name\": \"Pen\", \"qty\": 10}, {\"name\": \"Lamp\", \"qty\": 1}]}'), (2, '{\"customer\": {\"name\": \"Ravi\"}, \"items\": [{\"name\": \"Mug\", \"qty\": 2}]}'), (3, '{\"customer\": {\"name\": \"Zoya\", \"city\": null}, \"items\": []}');",
+  "asks": {
+   "d": "SELECT E'{\\n  \"customer\": {\\n    \"name\": \"Asha\",\\n    \"city\": \"Pune\" },\\n  \"items\": [\\n    { \"name\": \"Pen\", \"qty\": 10 },\\n    { \"name\": \"Lamp\", \"qty\": 1 } ]\\n}'",
+   "a": "SELECT 'doc' AS step, 'jsonb' AS type",
+   "b": "SELECT 'doc -> ''customer''' AS step, 'jsonb' AS type",
+   "c": "SELECT doc -> 'customer' ->> 'name' AS name FROM message WHERE id = 1",
+   "i": "SELECT x ->> 'name' AS name, x ->> 'qty' AS qty FROM message CROSS JOIN jsonb_array_elements(doc -> 'items') AS i(x) WHERE id = 1"
+  },
+  "steps": [
+   {
+    "title": "One value in one column",
+    "text": "The whole order is one value. Inside lie an object, customer, and a list, items.",
+    "doc": {
+     "of": "d"
+    },
+    "show": [
+     {
+      "of": "a",
+      "as": "a",
+      "name": "you hold"
+     }
+    ]
+   },
+   {
+    "title": "One arrow: the next box",
+    "text": "doc -> 'customer' gives the object with name and city. It is still JSON, so you can go on.",
+    "doc": {
+     "of": "d",
+     "lit": [
+      "\"customer\"",
+      "\"name\": \"Asha\"",
+      "\"city\": \"Pune\""
+     ]
+    },
+    "show": [
+     {
+      "of": "b",
+      "as": "a",
+      "name": "you hold",
+      "lit": {
+       "type": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Two heads: open it",
+    "text": "-> 'customer' ->> 'name' gives Asha as text, without quotation marks.",
+    "doc": {
+     "of": "d",
+     "lit": [
+      "\"name\": \"Asha\""
+     ]
+    },
+    "show": [
+     {
+      "of": "c",
+      "as": "a",
+      "name": "you hold",
+      "lit": {
+       "Asha": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "A list becomes rows",
+    "text": "jsonb_array_elements lays the two objects of the list under each other. Then ->> takes the fields.",
+    "doc": {
+     "of": "d",
+     "lit": [
+      "\"name\": \"Pen\", \"qty\": 10",
+      "\"name\": \"Lamp\", \"qty\": 1"
+     ]
+    },
+    "show": [
+     {
+      "of": "i",
+      "as": "a",
+      "name": "you hold",
+      "lit": {
+       "Pen": "now",
+       "Lamp": "now"
+      }
+     }
+    ],
+    "result": "2 rows"
+   }
+  ]
+ }
+}

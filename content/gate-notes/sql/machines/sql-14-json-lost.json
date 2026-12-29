@@ -1,0 +1,31 @@
+{
+ "kind": "sql",
+ "view": "compare/two",
+ "title": "Order 3 has an empty list",
+ "data": {
+  "db": "empty",
+  "names": [
+   "Cross join",
+   "Left join"
+  ],
+  "setup": "CREATE TABLE message (id integer PRIMARY KEY, doc jsonb); INSERT INTO message VALUES (1, '{\"customer\": {\"name\": \"Asha\", \"city\": \"Pune\"}, \"items\": [{\"name\": \"Pen\", \"qty\": 10}, {\"name\": \"Lamp\", \"qty\": 1}]}'), (2, '{\"customer\": {\"name\": \"Ravi\"}, \"items\": [{\"name\": \"Mug\", \"qty\": 2}]}'), (3, '{\"customer\": {\"name\": \"Zoya\", \"city\": null}, \"items\": []}');",
+  "asks": {
+   "a": "SELECT id, count(x) AS things\nFROM message\nCROSS JOIN jsonb_array_elements(\n  doc -> 'items') AS i(x)\nGROUP BY id\nORDER BY id",
+   "b": "SELECT id, count(x) AS things\nFROM message\nLEFT JOIN LATERAL jsonb_array_elements(\n  doc -> 'items') AS i(x) ON true\nGROUP BY id\nORDER BY id"
+  },
+  "lit": [
+   [
+    "CROSS JOIN"
+   ],
+   [
+    "LEFT JOIN LATERAL",
+    "ON true"
+   ]
+  ],
+  "say": [
+   "The empty list gives no row, so order 3 has no partner and is gone.",
+   "The left join keeps order 3 with NULL in x. count(x) does not count the NULL.",
+   "One order more, and it has a true 0."
+  ]
+ }
+}

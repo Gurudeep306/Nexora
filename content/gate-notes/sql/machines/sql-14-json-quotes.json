@@ -1,0 +1,30 @@
+{
+ "kind": "sql",
+ "view": "compare/two",
+ "title": "With and without quotation marks",
+ "data": {
+  "db": "empty",
+  "names": [
+   "One head",
+   "Two heads"
+  ],
+  "setup": "CREATE TABLE message (id integer PRIMARY KEY, doc jsonb); INSERT INTO message VALUES (1, '{\"customer\": {\"name\": \"Asha\", \"city\": \"Pune\"}, \"items\": [{\"name\": \"Pen\", \"qty\": 10}, {\"name\": \"Lamp\", \"qty\": 1}]}'), (2, '{\"customer\": {\"name\": \"Ravi\"}, \"items\": [{\"name\": \"Mug\", \"qty\": 2}]}'), (3, '{\"customer\": {\"name\": \"Zoya\", \"city\": null}, \"items\": []}');",
+  "asks": {
+   "a": "SELECT id, doc -> 'customer' -> 'name'\n  AS name\nFROM message\nORDER BY id",
+   "b": "SELECT id, doc -> 'customer' ->> 'name'\n  AS name\nFROM message\nORDER BY id"
+  },
+  "lit": [
+   [
+    "-> 'name'"
+   ],
+   [
+    "->> 'name'"
+   ]
+  ],
+  "say": [
+   "The last step is one head, so the value is still JSON. A text in JSON stands in quotation marks.",
+   "The last step has two heads. Now it is an ordinary text that can be compared and joined.",
+   "They look nearly the same, but a comparison with the word Asha is true only for the second one."
+  ]
+ }
+}

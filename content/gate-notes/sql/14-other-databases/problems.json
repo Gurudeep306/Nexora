@@ -215,5 +215,266 @@
     "sql": "INSERT INTO customer VALUES (7, 'Gita', 'Chennai', '2025-12-01');"
    }
   ]
+ },
+ {
+  "id": "nx-sql-14-02-s01",
+  "title": "Names and cities from a document",
+  "level": "easy",
+  "db": "empty",
+  "setup": "CREATE TABLE message (id integer PRIMARY KEY, doc jsonb); INSERT INTO message VALUES (1, '{\"customer\": {\"name\": \"Asha\", \"city\": \"Pune\"}, \"items\": [{\"name\": \"Pen\", \"qty\": 10}, {\"name\": \"Lamp\", \"qty\": 1}]}'), (2, '{\"customer\": {\"name\": \"Ravi\"}, \"items\": [{\"name\": \"Mug\", \"qty\": 2}]}'), (3, '{\"customer\": {\"name\": \"Zoya\", \"city\": null}, \"items\": []}');",
+  "tags": [
+   "JSON"
+  ],
+  "ask": "`message(id, doc)`, `doc` is a `jsonb` such as `{\"customer\": {\"name\": \"Asha\", \"city\": \"Pune\"}, \"items\": […]}`. Print `id`, `name` and `city` of the customer as plain text. If there is no city, print a question mark.",
+  "hints": [
+   "Down with `->`, the last step with `->>`.",
+   "A missing key and a JSON `null` both become `NULL` with `->>`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT id,\n       doc -> 'customer' ->> 'name' AS name,\n       coalesce(doc -> 'customer' ->> 'city', '?') AS city\nFROM message;"
+   },
+   {
+    "name": "A path",
+    "sql": "SELECT id,\n       doc #>> '{customer,name}' AS name,\n       coalesce(doc #>> '{customer,city}', '?') AS city\nFROM message;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT id, doc -> 'customer' -> 'name', coalesce((doc -> 'customer' -> 'city')::text, '?') FROM message",
+    "why": "`->` gives JSON, with quotation marks. Take the last step with `->>`."
+   },
+   {
+    "sql": "SELECT id, doc -> 'customer' ->> 'name', doc -> 'customer' ->> 'city' FROM message",
+    "why": "A missing city should be printed as a question mark."
+   }
+  ],
+  "cases": [
+   {
+    "name": "no customer at all",
+    "sql": "INSERT INTO message VALUES (4, '{\"items\": []}');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-14-02-s02",
+  "title": "The value of each order",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE message (id integer PRIMARY KEY, doc jsonb); INSERT INTO message VALUES (1, '{\"name\": \"Asha\", \"items\": [{\"name\": \"Pen\", \"qty\": 10, \"price\": 20}, {\"name\": \"Lamp\", \"qty\": 1, \"price\": 750}]}'), (2, '{\"name\": \"Ravi\", \"items\": [{\"name\": \"Mug\", \"qty\": 2, \"price\": 250.5}]}'), (3, '{\"name\": \"Zoya\", \"items\": []}');",
+  "tags": [
+   "JSON",
+   "Lists"
+  ],
+  "ask": "Each document has a list `items` with objects such as `{\"name\": \"Pen\", \"qty\": 10, \"price\": 20}`. Print `id` and `total`, the sum of `qty` times `price`, for **every** order. An order with an empty list has the total 0.",
+  "hints": [
+   "`jsonb_array_elements(doc -> 'items')` makes rows. Cast what `->>` gives.",
+   "To keep an order with an empty list: `LEFT JOIN LATERAL … ON true`, and `coalesce(…, 0)`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT m.id,\n       coalesce(sum((x ->> 'qty')::integer * (x ->> 'price')::numeric), 0) AS total\nFROM message m\nLEFT JOIN LATERAL jsonb_array_elements(m.doc -> 'items') AS i(x) ON true\nGROUP BY m.id;"
+   },
+   {
+    "name": "A table from the document",
+    "note": "`jsonb_to_recordset` gives names and types to all fields at once.",
+    "sql": "SELECT m.id,\n       (SELECT coalesce(sum(qty * price), 0)\n        FROM jsonb_to_recordset(m.doc -> 'items') AS i(qty integer, price numeric)) AS total\nFROM message m;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT m.id, sum((x ->> 'qty')::integer * (x ->> 'price')::numeric) FROM message m CROSS JOIN jsonb_array_elements(m.doc -> 'items') AS i(x) GROUP BY m.id",
+    "why": "Order 3 has an empty list and disappears. The question asks for every order."
+   },
+   {
+    "sql": "SELECT m.id, coalesce(sum((x ->> 'price')::numeric), 0) FROM message m LEFT JOIN LATERAL jsonb_array_elements(m.doc -> 'items') AS i(x) ON true GROUP BY m.id",
+    "why": "Ten pens cost ten times the price: multiply by `qty`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the same thing twice",
+    "sql": "UPDATE message SET doc = jsonb_set(doc, '{items}', '[{\"name\": \"Pen\", \"qty\": 1, \"price\": 20}, {\"name\": \"Pen\", \"qty\": 1, \"price\": 20}]') WHERE id = 3;"
+   },
+   {
+    "name": "all lists empty",
+    "sql": "UPDATE message SET doc = jsonb_set(doc, '{items}', '[]');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-14-02-s03",
+  "title": "Orders with a pen",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE message (id integer PRIMARY KEY, doc jsonb); INSERT INTO message VALUES (1, '{\"name\": \"Asha\", \"items\": [{\"name\": \"Pen\", \"qty\": 10}, {\"name\": \"Lamp\", \"qty\": 1}]}'), (2, '{\"name\": \"Pen\", \"items\": [{\"name\": \"Mug\", \"qty\": 2}]}'), (3, '{\"name\": \"Zoya\", \"items\": []}'), (4, '{\"name\": \"Ravi\", \"items\": [{\"name\": \"Mug\", \"qty\": 1}, {\"name\": \"Pen\", \"qty\": 2}, {\"name\": \"Pen\", \"qty\": 3}]}');",
+  "tags": [
+   "JSON",
+   "Contains"
+  ],
+  "ask": "Print the `id` of every order that has a thing with the name `Pen` in its list `items`, each order **once**.",
+  "hints": [
+   "`doc @> '{\"items\": [{\"name\": \"Pen\"}]}'` asks whether the document contains this part.",
+   "Or `EXISTS` over `jsonb_array_elements`."
+  ],
+  "solutions": [
+   {
+    "name": "Contains",
+    "sql": "SELECT id\nFROM message\nWHERE doc @> '{\"items\": [{\"name\": \"Pen\"}]}';"
+   },
+   {
+    "name": "EXISTS",
+    "sql": "SELECT id\nFROM message m\nWHERE EXISTS (\n  SELECT 1 FROM jsonb_array_elements(m.doc -> 'items') AS i(x)\n  WHERE x ->> 'name' = 'Pen'\n);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT id FROM message WHERE doc::text LIKE '%\"Pen\"%'",
+    "why": "The customer of order 2 is called Pen. Text does not know where the word stands."
+   },
+   {
+    "sql": "SELECT id FROM message WHERE doc -> 'items' -> 0 ->> 'name' = 'Pen'",
+    "why": "This looks at the first thing only. In order 4 the pen comes later."
+   },
+   {
+    "sql": "SELECT m.id FROM message m CROSS JOIN jsonb_array_elements(m.doc -> 'items') AS i(x) WHERE x ->> 'name' = 'Pen'",
+    "why": "Order 4 has two entries with a pen, so it comes twice."
+   }
+  ],
+  "cases": [
+   {
+    "name": "nobody buys a pen",
+    "sql": "DELETE FROM message WHERE id IN (1, 4);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-14-02-s04",
+  "title": "One document for each customer",
+  "level": "hard",
+  "db": "shop",
+  "tags": [
+   "Build JSON"
+  ],
+  "ask": "Print for **every** customer one `jsonb` value in a column `doc`, with two keys: `name`, and `orders`, the list of the order numbers from small to large. A customer without orders has an empty list: `{\"name\": \"Elsa\", \"orders\": []}`.",
+  "hints": [
+   "`jsonb_build_object('name', …, 'orders', …)`, and `jsonb_agg` for the list.",
+   "`FILTER (WHERE o.order_id IS NOT NULL)` and `coalesce(…, '[]')` for customers without orders."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT jsonb_build_object(\n         'name', c.name,\n         'orders', coalesce(jsonb_agg(o.order_id ORDER BY o.order_id)\n                              FILTER (WHERE o.order_id IS NOT NULL), '[]')) AS doc\nFROM customer c\nLEFT JOIN orders o ON o.customer_id = c.customer_id\nGROUP BY c.customer_id, c.name;"
+   },
+   {
+    "name": "A subquery for the list",
+    "sql": "SELECT jsonb_build_object(\n         'name', c.name,\n         'orders', (SELECT coalesce(jsonb_agg(o.order_id ORDER BY o.order_id), '[]')\n                    FROM orders o\n                    WHERE o.customer_id = c.customer_id)) AS doc\nFROM customer c;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT jsonb_build_object('name', c.name, 'orders', jsonb_agg(o.order_id ORDER BY o.order_id)) FROM customer c LEFT JOIN orders o ON o.customer_id = c.customer_id GROUP BY c.customer_id, c.name",
+    "why": "Elsa gets `[null]`: the outer join gave one row with `NULL`."
+   },
+   {
+    "sql": "SELECT jsonb_build_object('name', c.name, 'orders', jsonb_agg(o.order_id ORDER BY o.order_id)) FROM customer c JOIN orders o ON o.customer_id = c.customer_id GROUP BY c.customer_id, c.name",
+    "why": "Customers without orders are lost."
+   },
+   {
+    "sql": "SELECT jsonb_build_object('name', c.name, 'orders', coalesce(string_agg(o.order_id::text, ',' ORDER BY o.order_id), '')) FROM customer c LEFT JOIN orders o ON o.customer_id = c.customer_id GROUP BY c.customer_id, c.name",
+    "why": "`orders` must be a list of numbers, not one text."
+   }
+  ],
+  "cases": [
+   {
+    "name": "nobody has ordered",
+    "sql": "DELETE FROM item; DELETE FROM orders;"
+   },
+   {
+    "name": "two customers with one name",
+    "sql": "INSERT INTO customer VALUES (6, 'Aman', 'Goa', '2026-03-10');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-14-02-s05",
+  "title": "How often is each tag used?",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE photo (id integer PRIMARY KEY, tags text[]); INSERT INTO photo VALUES (1, '{sea,summer}'), (2, '{city}'), (3, '{summer,sea,night}'), (4, '{}'), (5, NULL), (6, '{sea,sea}');",
+  "tags": [
+   "Arrays"
+  ],
+  "ask": "`photo(id, tags)`, `tags` is an array of texts. Print each `tag` and `photos`, the number of **photos** that have it. If a photo has a tag twice, it counts once.",
+  "hints": [
+   "`CROSS JOIN unnest(tags) AS t(tag)`",
+   "`count(DISTINCT id)`"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT tag, count(DISTINCT id) AS photos\nFROM photo\nCROSS JOIN unnest(tags) AS t(tag)\nGROUP BY tag;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT tag, count(*) FROM photo CROSS JOIN unnest(tags) AS t(tag) GROUP BY tag",
+    "why": "Photo 6 has `sea` twice and is counted twice."
+   },
+   {
+    "sql": "SELECT tags[1], count(*) FROM photo WHERE tags[1] IS NOT NULL GROUP BY tags[1]",
+    "why": "This counts only the first tag of each photo."
+   }
+  ],
+  "cases": [
+   {
+    "name": "no tags anywhere",
+    "sql": "UPDATE photo SET tags = '{}';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-14-02-s06",
+  "title": "With this tag, without that one",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE photo (id integer PRIMARY KEY, tags text[]); INSERT INTO photo VALUES (1, '{sea,summer}'), (2, '{city}'), (3, '{summer,sea,night}'), (4, '{}'), (5, '{sea}'), (6, '{seaside,boat}');",
+  "tags": [
+   "Arrays",
+   "ANY and ALL"
+  ],
+  "ask": "Print the `id` of every photo that has the tag `sea` and does **not** have the tag `night`.",
+  "hints": [
+   "`'sea' = ANY (tags)`",
+   "“None of them is night”: `'night' <> ALL (tags)`."
+  ],
+  "solutions": [
+   {
+    "name": "ANY and ALL",
+    "sql": "SELECT id\nFROM photo\nWHERE 'sea' = ANY (tags) AND 'night' <> ALL (tags);"
+   },
+   {
+    "name": "Contains",
+    "sql": "SELECT id\nFROM photo\nWHERE tags @> '{sea}' AND NOT tags @> '{night}';"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT id FROM photo WHERE 'sea' = ANY (tags) AND 'night' <> ANY (tags)",
+    "why": "`<> ANY` is true as soon as **one** tag is not `night`. Use `<> ALL`."
+   },
+   {
+    "sql": "SELECT id FROM photo WHERE tags::text LIKE '%sea%' AND tags::text NOT LIKE '%night%'",
+    "why": "The text search also finds `seaside`."
+   },
+   {
+    "sql": "SELECT id FROM photo WHERE tags = '{sea}'",
+    "why": "This is true only for photos with exactly this one tag."
+   }
+  ],
+  "cases": [
+   {
+    "name": "night comes first",
+    "sql": "INSERT INTO photo VALUES (7, '{night,sea}'), (8, '{summer,sea}');"
+   }
+  ]
  }
 ]

@@ -1,0 +1,30 @@
+{
+ "kind": "sql",
+ "view": "compare/two",
+ "title": "Two questions about two tags",
+ "data": {
+  "db": "empty",
+  "names": [
+   "All of them",
+   "At least one"
+  ],
+  "setup": "CREATE TABLE photo (id integer PRIMARY KEY, tags text[]); INSERT INTO photo VALUES (1, '{sea,summer}'), (2, '{city}'), (3, '{summer,sea,night}');",
+  "asks": {
+   "a": "SELECT id, tags\nFROM photo\nWHERE tags @> '{sea,night}'\nORDER BY id",
+   "b": "SELECT id, tags\nFROM photo\nWHERE tags && '{sea,city}'\nORDER BY id"
+  },
+  "lit": [
+   [
+    "@>"
+   ],
+   [
+    "&&"
+   ]
+  ],
+  "say": [
+   "The left list must contain both, sea and night. Only photo 3 has them, in another order.",
+   "One common element is enough. Photos 1 and 3 have sea, photo 2 has city.",
+   "The two signs are easily mixed up. Read the first as contains, the second as overlaps."
+  ]
+ }
+}
