@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "One line under the list",
+  "hint": "The money by method, and a line for all.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "GROUP BY",
+      "ROLLUP"
+    ],
+    "asks": {
+      "a": "SELECT method, sum(amount) AS total\nFROM payment\nGROUP BY method\nORDER BY method NULLS LAST",
+      "b": "SELECT method, sum(amount) AS total\nFROM payment\nGROUP BY ROLLUP (method)\nORDER BY method NULLS LAST"
+    },
+    "lit": [
+      [
+        "GROUP BY method"
+      ],
+      [
+        "ROLLUP (method)"
+      ]
+    ],
+    "say": [
+      "One row for each method. For the total you would need a second query.",
+      "The same rows, and one more: nothing is left in the key, so all payments are one group.",
+      "ROLLUP adds rows. It changes none of the old ones."
+    ]
+  }
+}

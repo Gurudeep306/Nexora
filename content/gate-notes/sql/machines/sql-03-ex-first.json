@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "The first name",
+  "hint": "Cut at the blank, take piece 1.",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT name,\n  split_part(name, ' ', 1) AS first\nFROM passenger\nWHERE city = 'Delhi'"
+  }
+}

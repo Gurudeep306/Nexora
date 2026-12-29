@@ -1,0 +1,21 @@
+{
+ "kind": "system",
+ "view": "address/reverse",
+ "title": "One line for each frame",
+ "wide": true,
+ "hint": "Tap a page to look for it, first line by line, then with a hash.",
+ "data": {
+  "frames": [
+   "A5",
+   "B2",
+   "A9",
+   "C1",
+   "B5",
+   "A2",
+   "C7",
+   "B8"
+  ],
+  "ask": "B5",
+  "buckets": 4
+ }
+}

@@ -132,6 +132,15 @@ The lesson's running example is one process with five segments:
 | 4 | lib | 12288 | 768 | r-x |
 :::
 
+**Try it: one access.** Tap a part of the program. Then choose the offset, and what the program does there.
+
+:::machine{#fig-segments spec="os-05-segments" depth="quick"}
+:::
+
+- **Read ⟨1, 100⟩:** 100 is below 256, reading is allowed, and the byte lies at 8292.
+- **Raise the offset to 300:** the data has only 256 bytes. The access stops at the first check, and no sum is made.
+- **Write into the code:** the offset is fine, but the rights say r-x. The access stops at the second check.
+
 Note the bases are scattered (2048, 8192, 15360, 4096, 12288): segments need not be adjacent, and segment 3 (heap) even sits *below* segment 0. That is the freedom segmentation buys.
 
 :::theorem{#seg-translation name="Segmentation translation is correct and bounded" depth="standard"}

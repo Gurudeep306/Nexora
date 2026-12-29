@@ -585,5 +585,172 @@
         "sql": "INSERT INTO feedback VALUES (4107, NULL);"
       }
     ]
+  },
+  {
+    "id": "nx-sql-02-04-s01",
+    "title": "A price list",
+    "level": "easy",
+    "db": "railway",
+    "tags": [
+      "ORDER BY"
+    ],
+    "ask": "Print `class`, `amount` and `train_no` of all fares: by `class` from A to Z, inside a class the **dearest first**, and equal prices by `train_no`.",
+    "ordered": true,
+    "hints": [
+      "Three keys with commas between them.",
+      "`DESC` belongs only behind `amount`."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT class, amount, train_no\nFROM fare\nORDER BY class, amount DESC, train_no;"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT class, amount, train_no FROM fare ORDER BY class, amount, train_no",
+        "why": "Inside a class the cheapest comes first here. Add `DESC` to `amount`."
+      },
+      {
+        "sql": "SELECT class, amount, train_no FROM fare ORDER BY amount DESC, class, train_no",
+        "why": "The first key decides most. Here that is the price, not the class."
+      }
+    ],
+    "cases": [
+      {
+        "name": "equal prices in two classes",
+        "sql": "INSERT INTO fare VALUES (29311, '3A', 1490), (29101, '3A', 1490), (29101, 'SL', 2150), (29311, '2A', 310);"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-02-04-s02",
+    "title": "The three largest payments",
+    "level": "easy",
+    "db": "railway",
+    "tags": [
+      "LIMIT"
+    ],
+    "ask": "Print `pay_id` and `amount` of the three largest payments, the largest first. When amounts are equal, the smaller `pay_id` comes first.",
+    "ordered": true,
+    "hints": [
+      "Sort first, then cut.",
+      "The second key makes the answer the same every time."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT pay_id, amount\nFROM payment\nORDER BY amount DESC, pay_id\nLIMIT 3;"
+      },
+      {
+        "sql": "SELECT pay_id, amount\nFROM payment\nORDER BY amount DESC, pay_id\nFETCH FIRST 3 ROWS ONLY;",
+        "name": "FETCH FIRST",
+        "note": "The words of the SQL standard."
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT pay_id, amount FROM payment ORDER BY amount, pay_id LIMIT 3",
+        "why": "These are the three smallest."
+      },
+      {
+        "sql": "SELECT pay_id, amount FROM payment ORDER BY amount DESC, pay_id DESC LIMIT 3",
+        "why": "Among equal amounts the smaller `pay_id` should come first."
+      }
+    ],
+    "cases": [
+      {
+        "name": "all amounts equal",
+        "sql": "UPDATE payment SET amount = 100;"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-02-04-s03",
+    "title": "The second highest fare",
+    "level": "medium",
+    "db": "railway",
+    "tags": [
+      "DISTINCT",
+      "OFFSET"
+    ],
+    "ask": "Print the second highest **different** `amount` in `fare`. If two fares share the first place, that is one amount.",
+    "hints": [
+      "Repeated amounts must count once.",
+      "Pass over one row, take one."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT DISTINCT amount\nFROM fare\nORDER BY amount DESC\nLIMIT 1 OFFSET 1;",
+        "name": "OFFSET"
+      },
+      {
+        "sql": "SELECT max(amount)\nFROM fare\nWHERE amount < (SELECT max(amount) FROM fare);",
+        "name": "max below max",
+        "note": "With only one amount this prints NULL, the other prints no row."
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT amount FROM fare ORDER BY amount DESC LIMIT 1 OFFSET 1",
+        "why": "When two fares share the first place, this prints the highest again."
+      },
+      {
+        "sql": "SELECT DISTINCT amount FROM fare ORDER BY amount DESC LIMIT 2",
+        "why": "That prints the first and the second."
+      },
+      {
+        "sql": "SELECT DISTINCT amount FROM fare ORDER BY amount LIMIT 1 OFFSET 1",
+        "why": "This is the second **lowest**."
+      }
+    ],
+    "cases": [
+      {
+        "name": "two on the first place",
+        "sql": "INSERT INTO fare VALUES (29311, '2A', 2150);"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-02-04-s04",
+    "title": "Page three",
+    "level": "medium",
+    "db": "railway",
+    "tags": [
+      "Keyset"
+    ],
+    "ask": "A list of bookings is sorted by `day`, then `pnr`. The last row that you have seen is `2027-01-16`, `4107`. Print `day` and `pnr` of the **next three** rows, without `OFFSET`.",
+    "ordered": true,
+    "avoid": [
+      "offset"
+    ],
+    "hints": [
+      "Which rows stand behind it? Those with a later day, and those of the same day with a larger pnr.",
+      "PostgreSQL compares pairs: `(day, pnr) > (…, …)`."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT day, pnr\nFROM booking\nWHERE (day, pnr) > ('2027-01-16', 4107)\nORDER BY day, pnr\nLIMIT 3;",
+        "name": "Pairs"
+      },
+      {
+        "sql": "SELECT day, pnr\nFROM booking\nWHERE day > '2027-01-16'\n   OR (day = '2027-01-16' AND pnr > 4107)\nORDER BY day, pnr\nLIMIT 3;",
+        "name": "Spelt out"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT day, pnr FROM booking WHERE day > '2027-01-16' AND pnr > 4107 ORDER BY day, pnr LIMIT 3",
+        "why": "The rows of the same day are lost, and a later day with a small `pnr` too."
+      },
+      {
+        "sql": "SELECT day, pnr FROM booking WHERE pnr > 4107 ORDER BY day, pnr LIMIT 3",
+        "why": "Rows of earlier days with a large `pnr` come back. The day must be looked at first."
+      }
+    ],
+    "cases": [
+      {
+        "name": "one day for all",
+        "sql": "UPDATE payment SET pnr = pnr; UPDATE booking SET status = 'WL', seat_no = NULL; INSERT INTO run VALUES (29101, '2027-02-01', 5); UPDATE booking SET train_no = 29101, day = '2027-02-01';"
+      }
+    ]
   }
 ]

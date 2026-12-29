@@ -1914,7 +1914,8 @@
           "reason": "Both statements fail."
         }
       ],
-      "verification": "SQL requires the referenced columns to be a PRIMARY KEY/UNIQUE with matching arity; this matches the official key (D)."
+      "verification": "SQL requires the referenced columns to be a PRIMARY KEY/UNIQUE with matching arity; this matches the official key (D).",
+      "shortcut": "For each statement look for **one** case that breaks it. S1 says “always”: a foreign key with `ON DELETE CASCADE` changes rows, a `CHECK` never does. S2: count the columns, one against a key of two.\n\n- **Works when:** a statement says “always” or “is valid”. One counterexample is enough.\n- **Fails when:** the statement says “can”. Then one example that works makes it true."
     },
     "cse-2014-1-cs-23": {
       "approach": "Link state floods the topology and runs Dijkstra at every router; distance vector exchanges vectors with neighbours only. Use that to judge overhead, loops and convergence.",

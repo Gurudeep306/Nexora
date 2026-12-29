@@ -66,12 +66,14 @@ So the scheduler of chapter 2, the semaphore of chapter 3 and the page fault of 
 | raid-journaling | a disk that dies; the moment the power fails | parity rebuilt; the journal replayed |
 | protection-and-security | who, what, which right | the check, and where the rule is stored |
 
-**The finale** (after chapter 7): *You press an app's icon.* One system, acts of all seven chapters: interrupt, `fork` and `exec`, page faults, the scheduler, a
-lock, files, the disk. The recall sheet of the whole subject stands beside it.
+**The finale** (chapter 8, "The whole system"): *You tap an app's icon.* One opened computer runs the reader's own program for the app (rule `rules/whole.ts`, second
+engine `_checks/os/_whole.py`): interrupt, `fork` and `exec`, page faults, turns, a lock, files, the disk. Tabs and taps go into the processor, the memory, the disk and the
+kernel's lists; the pictures come from `scripts/coa/parts/system.py`. Then: where the 53 ms go and what one change is worth, and which chapter a question asks about. The
+second lesson collects every trick of the subject (`:::tricks{#all}`), with the case where it fails.
 
 ## Order of work
 
-Chapter 2 first, because it makes the cards, the places and the clock. Then 3, 6, 5, 4, 1, 7, and the finale last. One chapter is one pull request, live as soon as it is whole. Built: 2, 3 and 6.
+Chapter 2 first, because it makes the cards, the places and the clock. Then 3, 6, 5, 4, 1, 7, and the finale last. One chapter is one pull request, live as soon as it is whole. Built: 1 to 7 and the finale.
 
 **Drawn live, 2D or 3D (owner, 2026-12-29).** A figure must not feel like a ready-made video: the reader works in the drawing itself, looks closer and sees what is inside.
 
@@ -89,6 +91,11 @@ Chapter 2 first, because it makes the cards, the places and the clock. Then 3, 6
 | `picks` | Answers the reader can tap; each plays the run that proves it |
 | `graph` | Boxes with arrows, a label on an arrow; turns on a phone. For precedence, resource allocation, process trees |
 | `round` | The philosophers' table |
+| `grants` | Who holds and who waits: processes above, boxes with a socket for each piece below; solid arrows for "has", dashed for "wants", dotted for "may ask one day" |
+| `family` | Processes under their parents, as an exam draws them, or as a list where there is no room; a place is kept from the start for each one that is born later |
+| `chain` | Cards in columns with arrows from one to the next: descriptors, open files, inode, names; the lists between an inode and a block |
+| `blocks` | The blocks of a disk in a grid with arrows, the drives of an array side by side, or a table whose fields can be tapped |
+| `strips` | Memory standing upright and to scale: blocks, holes that can be tapped, one address, something waiting outside, and bands from one strip to the next |
 | `frames` | A memory module with its frames, the disk beside it, pages that move between the two, and marks (R, D, a clock hand) |
 
 - The scheduler is `client/src/gate/notes/labs/schedLogic.ts`, held to `_checks/os/schedlib.py` on its vectors. Do not write another.
@@ -97,6 +104,8 @@ Chapter 2 first, because it makes the cards, the places and the clock. Then 3, 6
   typed. The second engine is `_checks/os/_threads.py`.
 - A tap in the drawing may add a move: it sets a control to `tap:<program>:<order>`, and the view gives `at`, the step the figure goes on from. It then moves on and does
   not start again. With `on: true` it also plays on from there, for a figure where one choice leads to the next (choosing the victims in `os-06-replace`).
-- A cell of a table may carry a `tap`, so a page table is worked in directly.
+- A cell of a table may carry a `tap`, so a page table is worked in directly; in a `table` panel a whole row may.
+- C with `fork` is read by `rules/fork.ts` (fork, wait, exit, exec, printf, if, while, for, whole numbers). A new word of C belongs there and in the test's random programs.
+- The drive with its arm is `drive()` of `client/src/motion/computer/disk/drive.ts`; `radius(share)` turns a track into a place on the platter.
 - Up to 40 steps are allowed here, because the reader may give own processes; a figure's first run stays under 16.
 - Look at a figure: `/viz-lab?machine=os/os-02-fcfs`. A new file needs a new start of the dev server.

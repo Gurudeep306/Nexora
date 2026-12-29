@@ -1,0 +1,24 @@
+{
+  "kind": "database",
+  "view": "dependencies/switches",
+  "title": "Two columns, or three?",
+  "hint": "Two columns: both versions give 2. Take the case with three.",
+  "data": {
+    "tables": [
+      {
+        "name": "Two columns",
+        "schema": "AB",
+        "keys": [
+          "A"
+        ]
+      },
+      {
+        "name": "Three columns",
+        "schema": "ABC",
+        "keys": [
+          "A"
+        ]
+      }
+    ]
+  }
+}

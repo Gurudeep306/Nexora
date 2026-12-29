@@ -1,0 +1,46 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "Is the key there or not?",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE seen (day text PRIMARY KEY, n integer NOT NULL);\nINSERT INTO seen VALUES ('15 Jan', 7);",
+    "script": [
+      "INSERT INTO seen VALUES ('15 Jan', 1)",
+      "INSERT INTO seen VALUES ('15 Jan', 1)\nON CONFLICT (day)\nDO UPDATE SET n = seen.n + 1",
+      "INSERT INTO seen VALUES ('16 Jan', 1)\nON CONFLICT (day)\nDO UPDATE SET n = seen.n + 1",
+      "INSERT INTO seen VALUES ('16 Jan', 1)\nON CONFLICT (day)\nDO UPDATE SET n = seen.n + 1"
+    ],
+    "watch": {
+      "seen": "SELECT * FROM seen ORDER BY day"
+    },
+    "start": "A page counts its visitors: one row for each day.",
+    "say": [
+      {
+        "title": "A plain INSERT",
+        "why": "The day is there already: refused."
+      },
+      {
+        "title": "The key is there",
+        "why": "So the second half runs: 7 becomes 8.",
+        "lit": [
+          "DO UPDATE SET n = seen.n + 1"
+        ]
+      },
+      {
+        "title": "The key is not there",
+        "why": "A new day: the INSERT works, and the second half is not needed.",
+        "lit": [
+          "VALUES ('16 Jan', 1)"
+        ]
+      },
+      {
+        "title": "The next visitor of that day",
+        "why": "Now the key is there, and 1 becomes 2.",
+        "lit": [
+          "DO UPDATE SET n = seen.n + 1"
+        ]
+      }
+    ]
+  }
+}

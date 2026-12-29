@@ -1,0 +1,27 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "A table poured into itself",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE t (v integer);\nINSERT INTO t VALUES (1), (2);",
+    "script": [
+      "INSERT INTO t SELECT * FROM t",
+      "INSERT INTO t SELECT * FROM t"
+    ],
+    "watch": {
+      "t": "SELECT v FROM t ORDER BY v"
+    },
+    "start": "2 rows, and no key.",
+    "say": [
+      {
+        "title": "It does not run for ever",
+        "why": "The SELECT reads the table as it was before the statement: 2 rows. So 2 come in."
+      },
+      {
+        "title": "Doubled again",
+        "why": "Now it reads 4 rows. After n times there are 2 · 2^n."
+      }
+    ]
+  }
+}

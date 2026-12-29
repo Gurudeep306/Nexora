@@ -1,29 +1,31 @@
 {
   "kind": "sql",
   "view": "groups/levels",
-  "title": "Five sales, folded again and again",
+  "title": "Six payments, folded again and again",
   "hint": "Compare ROLLUP with CUBE: which level does ROLLUP leave out?",
   "wide": true,
   "data": {
-    "setup": "CREATE TABLE sales (city text, item text, amount integer);\nINSERT INTO sales VALUES ('Delhi', 'Pen', 20), ('Delhi', 'Mug', 50), ('Delhi', 'Pen', 30), ('Pune', 'Pen', 40), ('Pune', 'Mug', 25);",
+    "db": "railway",
+    "setup": "CREATE VIEW money AS\n  SELECT train_no, method, amount\n  FROM booking JOIN payment USING (pnr)\n  WHERE train_no IN (29101, 29417);",
+    "table": "money",
     "asks": {
-      "base": "SELECT * FROM sales",
-      "rollup": "SELECT city, item, sum(amount), grouping(city, item) AS g FROM sales GROUP BY ROLLUP (city, item) ORDER BY g, city, item",
-      "cube": "SELECT city, item, sum(amount), grouping(city, item) AS g FROM sales GROUP BY CUBE (city, item) ORDER BY g, city, item",
-      "sets": "SELECT city, item, sum(amount), grouping(city, item) AS g FROM sales GROUP BY GROUPING SETS ((city), (item)) ORDER BY g, city, item"
+      "base": "SELECT * FROM money ORDER BY train_no, method, amount",
+      "rollup": "SELECT train_no, method, sum(amount), grouping(train_no, method) AS g FROM money GROUP BY ROLLUP (train_no, method) ORDER BY g, train_no, method",
+      "cube": "SELECT train_no, method, sum(amount), grouping(train_no, method) AS g FROM money GROUP BY CUBE (train_no, method) ORDER BY g, train_no, method",
+      "sets": "SELECT train_no, method, sum(amount), grouping(train_no, method) AS g FROM money GROUP BY GROUPING SETS ((train_no), (method)) ORDER BY g, train_no, method"
     },
     "ways": [
       [
         "rollup",
-        "ROLLUP (city, item)"
+        "ROLLUP (train_no, method)"
       ],
       [
         "cube",
-        "CUBE (city, item)"
+        "CUBE (train_no, method)"
       ],
       [
         "sets",
-        "GROUPING SETS ((city), (item))"
+        "GROUPING SETS ((train_no), (method))"
       ]
     ],
     "value": "amount"

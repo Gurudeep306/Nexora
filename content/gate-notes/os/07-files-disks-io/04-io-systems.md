@@ -422,6 +422,16 @@ GATE 2001-b-56-d asks for exactly these 8.2 %. "Maximum percentage" means: assum
 :::viz{#compare-viz spec="os-io-systems-compare" mode="animate" depth="standard"}
 :::
 
+**Try it: who waits for the device?** Four pieces are wanted. Change how fast the device is, and what an interruption costs.
+
+:::machine{#fig-device spec="os-07-device" depth="quick"}
+:::
+
+- **The device needs 8, an interruption costs 3:** polling takes the CPU 100 % of the time, interrupts 33.3 %, DMA 23.7 %.
+- **A fast device:** set it to 2 and the interruption to 6. Now interrupts take 28 units of CPU time, and polling only 12.
+- **More pieces:** with DMA there is still only one interrupt. With interrupts there is one for each piece.
+- **The thin marks in the DMA line** are the stolen cycles: the controller uses the memory, and the CPU waits for a moment.
+
 :::table{#io-techniques title="The three techniques compared" depth="standard"}
 | | Polling (programmed I/O) | Interrupt-driven | DMA |
 |:--|:--|:--|:--|

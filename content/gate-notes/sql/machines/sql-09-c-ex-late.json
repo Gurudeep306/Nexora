@@ -1,0 +1,32 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "A rule for a table that is full",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE ticket (pnr integer PRIMARY KEY, amount integer);\nINSERT INTO ticket VALUES (4101, 540), (4102, 0), (4103, NULL);",
+    "script": [
+      "ALTER TABLE ticket\nADD CHECK (amount > 0)",
+      "UPDATE ticket SET amount = 1180\nWHERE pnr = 4102",
+      "ALTER TABLE ticket\nADD CHECK (amount > 0)"
+    ],
+    "watch": {
+      "ticket": "SELECT * FROM ticket ORDER BY pnr"
+    },
+    "start": "The table was made without a rule. Now one is wanted.",
+    "say": [
+      {
+        "title": "The old rows are asked first",
+        "why": "0 > 0 is false in row 4102. The rule is not added."
+      },
+      {
+        "title": "Repair the row",
+        "why": "Look the right amount up; do not invent it."
+      },
+      {
+        "title": "Now the rule fits",
+        "why": "True, true and unknown: no row says false. The row without an amount may stay."
+      }
+    ]
+  }
+}

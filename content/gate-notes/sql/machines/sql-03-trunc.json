@@ -1,0 +1,57 @@
+{
+  "kind": "sql",
+  "view": "rows/move",
+  "title": "Eight orders go to the start of their period",
+  "hint": "Which orders meet at one place?",
+  "wide": true,
+  "data": {
+    "db": "shop",
+    "label": "Cut to the",
+    "asks": {
+      "points": "SELECT order_id::text AS \"order\", ordered - date '2026-01-01' AS at, ordered FROM orders ORDER BY order_id",
+      "0": "SELECT order_id::text, (date_trunc('month', ordered))::date - date '2026-01-01', (date_trunc('month', ordered))::date::text AS result FROM orders ORDER BY order_id",
+      "1": "SELECT order_id::text, (date_trunc('week', ordered))::date - date '2026-01-01', (date_trunc('week', ordered))::date::text AS result FROM orders ORDER BY order_id",
+      "2": "SELECT order_id::text, (date_trunc('quarter', ordered))::date - date '2026-01-01', (date_trunc('quarter', ordered))::date::text AS result FROM orders ORDER BY order_id"
+    },
+    "from": 0,
+    "to": 90,
+    "ticks": [
+      [
+        0,
+        "1 Jan"
+      ],
+      [
+        31,
+        "1 Feb"
+      ],
+      [
+        59,
+        "1 Mar"
+      ]
+    ],
+    "start": "Orders of three months, each on its own day.",
+    "variants": [
+      {
+        "name": "month",
+        "title": "Back to the start of the month",
+        "sql": "SELECT order_id, ordered,\n  date_trunc('month', ordered)::date\nFROM orders",
+        "why": "Each order goes left, to the first day of its month.",
+        "end": "Equal values now, so GROUP BY can put them together: 3, 3 and 2 orders."
+      },
+      {
+        "name": "week",
+        "title": "Back to the start of the week",
+        "sql": "SELECT order_id, ordered,\n  date_trunc('week', ordered)::date\nFROM orders",
+        "why": "A week begins on Monday. Each order goes to the Monday before it, or stays.",
+        "end": "Orders 1, 2 and 3 are in different weeks. No two orders share one."
+      },
+      {
+        "name": "quarter",
+        "title": "Back to the start of the quarter",
+        "sql": "SELECT order_id, ordered,\n  date_trunc('quarter', ordered)::date\nFROM orders",
+        "why": "January, February and March are one quarter.",
+        "end": "All meet on 1 January."
+      }
+    ]
+  }
+}

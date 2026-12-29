@@ -2490,7 +2490,8 @@
       "pitfalls": [
         "Off-by-one: confusing $X=7$ with the 7th insertion (which creates $X=8$)."
       ],
-      "verification": "Table built row by row matches the closed form."
+      "verification": "Table built row by row matches the closed form.",
+      "shortcut": "Write the first three rows: Y is 1, 3, 7. That is $2^X - 1$, so $X = 7$ gives 127.\n\n- **Works when:** the new value is twice the old one plus 1, starting at 1.\n- **Fails when:** the first row has another Y. With $Y = 2$ the rows are 2, 5, 11: always write three rows before you take the formula."
     },
     "cse-2011-cs-33": {
       "approach": "A positive linear map $y=ax+b$ preserves order and positions, shifts the mean by $a\\mu+b$, but scales the standard deviation by $a$ only — $b$ does not affect spread.",

@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Take three, then sort again",
+  "hint": "The inner query chooses, the outer one arranges.",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT train_no, class\nFROM (SELECT * FROM fare\n      ORDER BY amount DESC, train_no\n      LIMIT 3) top3\nORDER BY train_no, class"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "kind": "sql",
+  "view": "rows/errors",
+  "title": "A division by zero",
+  "hint": "Ad 2 was never shown.",
+  "data": {
+    "db": "empty",
+    "broken": [
+      {
+        "name": "rate",
+        "means": "One row with 0 views is enough: the whole query stops.",
+        "say": "nullif(views, 0) turns 0 into NULL. A division by NULL is NULL: not known, which is true."
+      }
+    ],
+    "script": [
+      "SELECT id,\n  100.0 * clicks / views AS rate\nFROM ad\nORDER BY id"
+    ],
+    "asks": {
+      "0": "SELECT id,\n  100.0 * clicks / nullif(views, 0) AS rate\nFROM ad\nORDER BY id"
+    },
+    "setup": "CREATE TABLE ad (id integer PRIMARY KEY, clicks integer, views integer); INSERT INTO ad VALUES (1, 6, 200), (2, 0, 0), (3, 5, 40);"
+  }
+}

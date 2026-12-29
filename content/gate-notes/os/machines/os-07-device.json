@@ -1,0 +1,12 @@
+{
+  "kind": "system",
+  "view": "files/device",
+  "title": "Who waits for the device?",
+  "wide": true,
+  "hint": "Tap a way, and change how fast the device is and what an interruption costs.",
+  "data": {
+    "d": 8,
+    "h": 3,
+    "n": 4
+  }
+}

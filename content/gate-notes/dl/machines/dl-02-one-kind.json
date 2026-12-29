@@ -1,0 +1,47 @@
+{
+ "kind": "chip",
+ "title": "The same function from one kind of gate.",
+ "hint": "Every gate is translated by itself; two NOTs in a row are left out.",
+ "forms": [
+  "plain",
+  "nand",
+  "nor"
+ ],
+ "own": true,
+ "circuits": [
+  {
+   "name": "NOT",
+   "made": "F = not(A)"
+  },
+  {
+   "name": "AND",
+   "made": "F = AB",
+   "start": "11"
+  },
+  {
+   "name": "OR",
+   "made": "F = A + B",
+   "start": "10"
+  },
+  {
+   "name": "XOR",
+   "made": "F = A ^ B",
+   "start": "10"
+  },
+  {
+   "name": "XNOR",
+   "made": "F = A ~ B",
+   "start": "11"
+  },
+  {
+   "name": "AB + CD",
+   "made": "F = AB + CD",
+   "start": "1100"
+  },
+  {
+   "name": "AB + C",
+   "made": "F = AB + C",
+   "start": "001"
+  }
+ ]
+}

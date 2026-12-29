@@ -1,0 +1,55 @@
+{
+  "kind": "sql",
+  "view": "rows/branches",
+  "title": "Each fare falls to its label",
+  "hint": "Follow the fare of 310 in both orders.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "asks": {
+      "0": "SELECT train_no || ' ' || class AS fare, amount, CASE WHEN amount < 500 THEN 1 WHEN amount < 1500 THEN 2 ELSE 3 END AS hit, CASE WHEN amount < 500 THEN 'low' WHEN amount < 1500 THEN 'middle' ELSE 'high' END AS label FROM fare WHERE train_no >= 29206 ORDER BY train_no, class",
+      "1": "SELECT train_no || ' ' || class AS fare, amount, CASE WHEN amount < 1500 THEN 1 WHEN amount < 500 THEN 2 ELSE 3 END AS hit, CASE WHEN amount < 1500 THEN 'middle' WHEN amount < 500 THEN 'low' ELSE 'high' END AS label FROM fare WHERE train_no >= 29206 ORDER BY train_no, class"
+    },
+    "tested": [
+      "amount"
+    ],
+    "variants": [
+      {
+        "name": "small first",
+        "branches": [
+          [
+            "amount < 500",
+            "'low'"
+          ],
+          [
+            "amount < 1500",
+            "'middle'"
+          ],
+          [
+            "ELSE",
+            "'high'"
+          ]
+        ],
+        "end": "310 is also below 1500, but it has stopped at the first branch already."
+      },
+      {
+        "name": "large first",
+        "branches": [
+          [
+            "amount < 1500",
+            "'middle'"
+          ],
+          [
+            "amount < 500",
+            "'low'"
+          ],
+          [
+            "ELSE",
+            "'high'"
+          ]
+        ],
+        "end": "Nobody is low any more. The first branch takes 310 before the second is asked."
+      }
+    ]
+  }
+}

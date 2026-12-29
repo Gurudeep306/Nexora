@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "The last 7 days",
+  "hint": "Today is 22 January 2027, and today counts.",
+  "data": {
+    "db": "railway",
+    "names": [
+      ">= today - 7",
+      "> today - 7"
+    ],
+    "asks": {
+      "a": "SELECT train_no, day\nFROM run\nWHERE day >= date '2027-01-22' - 7\nORDER BY day, train_no",
+      "b": "SELECT train_no, day\nFROM run\nWHERE day > date '2027-01-22' - 7\nORDER BY day, train_no"
+    },
+    "lit": [
+      [
+        "day >="
+      ],
+      [
+        "day >"
+      ]
+    ],
+    "say": [
+      "From the 15th to the 22nd. Count them: that is 8 days.",
+      "From the 16th to the 22nd: 7 days.",
+      "The run of the 15th is one day too old."
+    ]
+  }
+}

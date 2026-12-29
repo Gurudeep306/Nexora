@@ -291,7 +291,7 @@ export interface Block {
  * index, a directory and its buckets, a bucket and its overflow blocks.
  */
 export interface BlocksPanel extends Base {
-  kind: 'blocks'
+  kind: 'blockset'
   cols: { id: string; name?: string; blocks: Block[] }[]
   /** From a row ("index.b0.CS") or a block ("bucket.b0") to a block or a row of a later column, or to the next block of the same column. */
   arrows?: { from: string; to: string; tone?: Tone }[]

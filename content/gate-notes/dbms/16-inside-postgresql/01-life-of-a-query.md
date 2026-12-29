@@ -8,6 +8,7 @@ prerequisites: [select-project]
 pyq_topics: []
 est_minutes: 26
 difficulty: core
+scope: beyond
 status: published
 needs_review: false
 sources:

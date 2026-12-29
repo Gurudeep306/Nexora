@@ -1,0 +1,13 @@
+{
+  "kind": "system",
+  "view": "process/fork",
+  "title": "Two forks, and who reaches the second",
+  "wide": true,
+  "hint": "Tap one process to move it alone. Then change the program, for example && into a plain second line.",
+  "data": {
+    "programs": [
+      { "name": "With and", "lines": ["fork() && fork();", "printf(\"hello\");"] },
+      { "name": "Two lines", "lines": ["fork();", "fork();", "printf(\"hello\");"] }
+    ]
+  }
+}

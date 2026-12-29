@@ -1,0 +1,13 @@
+{
+  "kind": "system",
+  "view": "process/call",
+  "title": "Into the kernel and back",
+  "wide": true,
+  "hint": "Tap what should happen next, and count the changes of mode.",
+  "data": {
+    "first": [
+      "read",
+      "timer"
+    ]
+  }
+}

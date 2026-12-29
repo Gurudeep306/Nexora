@@ -695,6 +695,16 @@ can do both: locals go on the trays, `malloc` claims lockers.
 :::viz{#stack-heap-viz spec="os-the-process-stack-heap" mode="animate" depth="standard"}
 :::
 
+**Try it: you are the program.** Call, return, ask for memory. A tap on a block of the heap frees it, a tap on the lowest frame returns. The sizes are small, so that you can see them.
+
+:::machine{#fig-image spec="os-01-image" depth="quick"}
+:::
+
+- **A few calls:** when f() and g() have returned, their frames are gone. What `malloc` gave is still there.
+- **A hole in the heap:** p2 is freed in the middle, so the heap keeps its size. The next `malloc` gets the same place.
+- **Calls without end:** stack and heap come closer until the next frame has no room: stack overflow.
+- **Never freed:** each call asks for 80 bytes and forgets them. The stack goes back each time, the heap never does. This is a memory leak.
+
 ::::example{#ex-stack-heap level="medium" title="Tracing one function call" depth="standard"}
 Trace `sq(4)` where `sq` computes `int y = x*x; int *p = malloc(8); *p = y+1; return *p;`. Where do `y` and the
 8 bytes live, and what happens to sp on entry and return?

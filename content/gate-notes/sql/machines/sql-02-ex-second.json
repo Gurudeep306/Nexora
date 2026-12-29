@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "The second highest price",
+  "hint": "DISTINCT first, or two equal rows would count as first and second.",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT DISTINCT amount\nFROM fare\nORDER BY amount DESC\nLIMIT 1 OFFSET 1"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "kind": "sql",
+  "view": "rows/choices",
+  "title": "Three people share one fare",
+  "hint": "Change only the calculation.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "choices": [
+      {
+        "label": "Calculation",
+        "options": [
+          "/ 3",
+          "/ 3.0",
+          "rounded",
+          "% 3"
+        ]
+      }
+    ],
+    "runs": {
+      "0": "SELECT train_no, amount,\n  amount / 3 AS share\nFROM fare\nWHERE amount > 1000",
+      "1": "SELECT train_no, amount,\n  amount / 3.0 AS share\nFROM fare\nWHERE amount > 1000",
+      "2": "SELECT train_no, amount,\n  round(amount / 3.0, 2) AS share\nFROM fare\nWHERE amount > 1000",
+      "3": "SELECT train_no, amount,\n  amount % 3 AS share\nFROM fare\nWHERE amount > 1000"
+    }
+  }
+}

@@ -606,6 +606,16 @@ that is the whole point of C-LOOK.
 :::viz{#compare-viz spec="os-disk-scheduling-compare" mode="animate" depth="standard"}
 :::
 
+**Try it: your own requests on a real drive.** Tap a rule and watch the arm. For your own question, write the track of the head, a colon, and the requests.
+
+:::machine{#fig-arm spec="os-07-arm" depth="quick"}
+:::
+
+- **Head at 53, eight requests:** FCFS 640 tracks, SSTF 236, SCAN 331, C-SCAN 382, LOOK 299, C-LOOK 322.
+- **SCAN and LOOK differ by 32:** from the last request at 183 to the end at 199, and back.
+- **Head at 55, five requests:** here SSTF and LOOK are equal with 85. FCFS needs 204.
+- **Let the arm start downwards:** FCFS and SSTF do not change, the other four do.
+
 :::derivation{#prop-compare of="sched-model-def" depth="standard"}
 What do the numbers say on one queue?
 

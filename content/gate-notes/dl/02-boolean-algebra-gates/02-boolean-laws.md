@@ -276,6 +276,15 @@ other values. For two or three variables this is often the fastest proof of all.
 :::viz{#truth-viz spec="truth-fill" mode="animate" depth="standard"}
 :::
 
+**Try it: test a law.** Both sides stand on the same switches. If the two lamps agree on every row, the law is proved.
+
+:::machine{#fig-laws spec="dl-02-laws" depth="quick"}
+:::
+
+- **Absorption:** two gates on the left, only a wire on the right. That is what "simplify" means in hardware.
+- **Not a law:** $x \oplus xy$ looks like absorption, but row 11 is red. One red row is enough to disprove it.
+- **Your own:** write both sides, such as `F = A(B+C); G = AB+AC`.
+
 :::trick{#trick-absorb-scan title="Scan for absorption before expanding" depth="standard"}
 Before multiplying anything out, scan the expression for two patterns: a term that contains another
 whole term (absorb it: $x + xy = x$), and a literal whose complement stands alone (delete it:
@@ -636,6 +645,14 @@ The half $xyz$ is absorbed by $xy$, and the half $x'yz$ by $x'z$.
 
 :::viz{#consensus-viz spec="consensus-cells" mode="animate" depth="standard"}
 :::
+
+**Try it: look for a row that needs $yz$.** Here $x$, $y$ and $z$ are the switches A, B and C.
+
+:::machine{#fig-consensus spec="dl-02-consensus" depth="quick"}
+:::
+
+- Set B = C = 1, so that the third term is 1. Then flip A: one of the two old terms is always 1 as well.
+- The circuit without BC has one gate less, and both lamps agree in all 8 rows.
 
 :::definition{#consensus-dual term="The dual form of consensus" depth="quick"}
 $$

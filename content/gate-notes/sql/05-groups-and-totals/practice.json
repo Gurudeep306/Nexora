@@ -662,5 +662,548 @@
    "ex-judge"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-04-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Column `x` of `t` holds 3, 8, 5, 8, 1. What does this print?\n\n```sql\nSELECT count(CASE WHEN x > 4 THEN 1 ELSE 0 END)\n     + sum(CASE WHEN x > 4 THEN 1 ELSE 0 END)\nFROM t\n```",
+  "answer": 8,
+  "solution": [
+   "`count` counts every value, also the zeros: 5.",
+   "`sum` adds the ones: 8, 5 and 8 pass, so 3. Together 8."
+  ],
+  "concept": "ELSE 0 is right for sum and wrong for count.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "You took 3 twice. The first is `count`, and it counts the zeros too."
+   }
+  ],
+  "blocks": [
+   "ex-else",
+   "trick-null-zero"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-04-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "`grade` can be A, B or `NULL`. Which expressions give the number of rows with `grade = 'A'` on **every** table that has at least one row?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`count(CASE WHEN grade = 'A' THEN 'yes' END)`"
+   },
+   {
+    "l": "B",
+    "t": "`count(grade = 'A')`"
+   },
+   {
+    "l": "C",
+    "t": "`sum(CASE WHEN grade = 'A' THEN 1 ELSE 0 END)`"
+   },
+   {
+    "l": "D",
+    "t": "`count(CASE WHEN grade = 'A' THEN 1 ELSE NULL END)`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "In (A) any value will do, since `count` only looks whether there is one. (D) writes out what happens without `ELSE`.",
+   "(B) counts true **and** false. Both are known values."
+  ],
+  "concept": "count counts known values, and false is one.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`grade = 'A'` is false for a B, and `count` counts false. Only the `NULL` grades are left out."
+   }
+  ],
+  "blocks": [
+   "trick-null-zero",
+   "ex-else"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-04-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`sales(item, month, amount)` has the rows (Pen, Jan, 5), (Pen, Feb, 7), (Mug, Feb, 9), (Cup, Mar, 4), (Pen, Jan, 2). A pivot has one line for each `item` and the columns `jan`, `feb`, `mar`, each `sum(CASE WHEN month = … THEN amount END)`. How many of its boxes are `NULL`?",
+  "answer": 5,
+  "solution": [
+   "Three lines and three columns: 9 boxes.",
+   "Filled are Pen/Jan, Pen/Feb, Mug/Feb and Cup/Mar: 4. So 5 are `NULL`."
+  ],
+  "concept": "A box that no row reaches is NULL.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "That is the number of filled boxes. Two rows fall into the same one, Pen/Jan."
+   }
+  ],
+  "blocks": [
+   "fig-pivot",
+   "ex-gap"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-04-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In a group 3 of 8 trains are late. `late` and `total` are integers. Which expression prints 37.5 in PostgreSQL?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`late / total * 100.0`"
+   },
+   {
+    "l": "B",
+    "t": "`100 * late / total`"
+   },
+   {
+    "l": "C",
+    "t": "`100.0 * late / total`"
+   },
+   {
+    "l": "D",
+    "t": "`round(late / total, 3) * 100`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "100.0 × 3 is the decimal 300.0, and 300.0 / 8 is 37.5.",
+   "In (A) and (D) the integers are divided first: 3 / 8 is 0. In (B) all are integers: 300 / 8 is 37."
+  ],
+  "concept": "The decimal must be there before the division.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "It reads from the left: `3 / 8` is 0, and 0 × 100.0 is 0."
+   },
+   {
+    "answer": "B",
+    "why": "37: the part after the point is cut off."
+   }
+  ],
+  "blocks": [
+   "fig-share",
+   "trick-parts"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-04-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`ok` is `true` in 6 rows, `false` in 2 rows and `NULL` in 2 rows. What does `avg(CASE WHEN ok THEN 1.0 ELSE 0 END)` give?",
+  "answer": 0.6,
+  "solution": [
+   "`CASE` takes the first branch only if the test is true. False and unknown both go to `ELSE`.",
+   "Ten values: six ones, four zeros. $6 / 10$."
+  ],
+  "concept": "ELSE also catches the unknown.",
+  "common_wrong": [
+   {
+    "answer": 0.75,
+    "why": "That is 6 of the 8 known rows. Here `ELSE 0` turns the unknown ones into “no”. For 0.75 you would leave the `NULL` rows out."
+   }
+  ],
+  "blocks": [
+   "ex-avg"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-05-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Order 1 has three rows in `item` with the amounts 100, 200, 300, and two rows in `paid` with the amounts 400, 200. What does this print?\n\n```sql\nSELECT sum(p.amount)\nFROM item i JOIN paid p ON p.order_id = i.order_id\nWHERE i.order_id = 1\n```",
+  "answer": 1800,
+  "solution": [
+   "3 items and 2 payments make 6 rows.",
+   "Each payment stands there 3 times: $3 \\times (400 + 200) = 1800$."
+  ],
+  "concept": "A value is repeated as often as the other list is long.",
+  "common_wrong": [
+   {
+    "answer": 600,
+    "why": "That was really paid. But the join shows each payment to three items."
+   },
+   {
+    "answer": 1200,
+    "why": "Twice is how often each **item** is repeated. A payment meets three items."
+   }
+  ],
+  "blocks": [
+   "fig-fan"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-05-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "After a join, **every** row of table `t(id, x)` stands in the result exactly twice. `id` is the key, `x` is never `NULL`, and `t` holds different positive values. Which give the same number as before the join?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`avg(x)`"
+   },
+   {
+    "l": "B",
+    "t": "`sum(x)`"
+   },
+   {
+    "l": "C",
+    "t": "`max(x)`"
+   },
+   {
+    "l": "D",
+    "t": "`count(DISTINCT id)`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "The sum and the number of rows both double, so their quotient `avg` stays.",
+   "`max` sees no new value, and `DISTINCT` on the key takes the copies away. `sum` doubles."
+  ],
+  "concept": "avg survives when every row is repeated equally often.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Each value is added twice, and all are positive. So the sum is twice as large."
+   }
+  ],
+  "blocks": [
+   "ex-extremes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-05-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`r(k)` holds 1, 1, 2, 3, 3, 3 and `s(k)` holds 1, 2, 2, 4. What does this print?\n\n```sql\nWITH a AS (SELECT k, count(*) AS n FROM r GROUP BY k),\n     b AS (SELECT k, count(*) AS n FROM s GROUP BY k)\nSELECT count(*) FROM a JOIN b ON a.k = b.k\n```",
+  "answer": 2,
+  "solution": [
+   "`a` has the keys 1, 2, 3 and `b` the keys 1, 2, 4, each once.",
+   "Both have 1 and 2: 2 rows."
+  ],
+  "concept": "After folding a key meets a key.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "So many rows give `r` and `s` without folding: 2 for the key 1 and 2 for the key 2."
+   }
+  ],
+  "blocks": [
+   "fig-fold-first"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-05-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(g, x)` holds (a, 4), (a, 6), (b, 2), (c, 9), (c, 3). What does this print?\n\n```sql\nSELECT avg(s)\nFROM (SELECT g, sum(x) AS s FROM t GROUP BY g) AS u\n```",
+  "answer": 8,
+  "solution": [
+   "The sums are 10, 2 and 12.",
+   "Their average is $24 / 3 = 8$."
+  ],
+  "concept": "The outer avg divides by the number of groups.",
+  "common_wrong": [
+   {
+    "answer": 4.8,
+    "why": "That is 24 / 5, the average of the five rows. The outer query sees three rows."
+   }
+  ],
+  "blocks": [
+   "fig-two-floors",
+   "trick-rows-groups"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-05-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`dept(d)` holds 1, 2, 3, 4. `emp(id, d)` has 3 people in department 1, 2 in department 2, 1 in department 3 and nobody in department 4. What does this print?\n\n```sql\nSELECT avg(n)\nFROM (SELECT dept.d, count(emp.id) AS n\n      FROM dept LEFT JOIN emp ON emp.d = dept.d\n      GROUP BY dept.d) AS t\n```",
+  "answer": 1.5,
+  "solution": [
+   "The counts are 3, 2, 1 and 0: `count(emp.id)` passes over the `NULL` of department 4.",
+   "$6 / 4 = 1.5$."
+  ],
+  "concept": "With LEFT JOIN the group of size 0 is there.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "That is 6 / 3, the answer with `JOIN`. Here department 4 is there with a 0."
+   },
+   {
+    "answer": 1.75,
+    "why": "That is the answer with `count(*)`, which counts the empty row of department 4 as 1."
+   }
+  ],
+  "blocks": [
+   "trick-rows-groups",
+   "ex-nobody"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-05-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which query prints the size of the largest group of `t` by `g`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`SELECT max(count(*)) FROM t GROUP BY g`"
+   },
+   {
+    "l": "B",
+    "t": "`SELECT max(n) FROM (SELECT count(*) AS n FROM t GROUP BY g) AS u`"
+   },
+   {
+    "l": "C",
+    "t": "`SELECT max(n) FROM (SELECT count(*) AS n FROM t) AS u`"
+   },
+   {
+    "l": "D",
+    "t": "`SELECT count(max(g)) FROM t GROUP BY g`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The inner query gives one count for each group, the outer one takes the largest."
+  ],
+  "concept": "Two totals, two SELECTs.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "One aggregate inside another is refused in PostgreSQL."
+   },
+   {
+    "answer": "C",
+    "why": "Without `GROUP BY` the inner query counts the whole table. Its one number is the largest of one."
+   },
+   {
+    "answer": "D",
+    "why": "Refused as well, and the order is turned around."
+   }
+  ],
+  "blocks": [
+   "ex-nested"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-06-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`t(a, b)` holds (1, p), (1, q), (1, p), (2, p), (3, q), (3, q). How many rows does `SELECT a, b, count(*) FROM t GROUP BY ROLLUP (a, b)` give?",
+  "answer": 8,
+  "solution": [
+   "The pairs that occur: (1, p), (1, q), (2, p), (3, q). That is 4.",
+   "Then one row for each `a`: 3, and one for all: 1. Together 8."
+  ],
+  "concept": "Pairs that occur, then the first column, then all.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "That is 3 × 2 pairs + 3 + 1. The pairs (2, q) and (3, p) do not occur, so they have no row."
+   },
+   {
+    "answer": 7,
+    "why": "The grand total is missing."
+   }
+  ],
+  "blocks": [
+   "fig-levels",
+   "trick-levels"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-06-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(a, b)` holds (1, p), (1, q), (1, p), (2, p), (3, q), (3, q). How many rows does `SELECT a, b, count(*) FROM t GROUP BY CUBE (a, b)` give?",
+  "answer": 10,
+  "solution": [
+   "4 pairs, 3 values of `a`, 2 values of `b`, 1 for all."
+  ],
+  "concept": "CUBE also has the totals of the second column alone.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "That is `ROLLUP`. `CUBE` also has a row for p and one for q."
+   },
+   {
+    "answer": 12,
+    "why": "(3 + 1) × (2 + 1) is right only if all six pairs occur."
+   }
+  ],
+  "blocks": [
+   "fig-levels",
+   "trick-levels"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-06-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which give the same rows as `SELECT a, b, sum(x) FROM t GROUP BY ROLLUP (a, b)`? The tables are not empty.",
+  "options": [
+   {
+    "l": "A",
+    "t": "`… GROUP BY GROUPING SETS ((a, b), (a), ())`"
+   },
+   {
+    "l": "B",
+    "t": "`… GROUP BY GROUPING SETS ((a, b), (b), ())`"
+   },
+   {
+    "l": "C",
+    "t": "`GROUP BY a, b`, `GROUP BY a` and no `GROUP BY`, glued with `UNION ALL`, with `NULL` for the missing columns"
+   },
+   {
+    "l": "D",
+    "t": "`… GROUP BY CUBE (a, b)`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "`ROLLUP` drops the last column first: `(a, b)`, `(a)`, `()`. (A) writes this list, (C) writes it as three queries."
+  ],
+  "concept": "ROLLUP is a short name for one list of grouping sets.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`b` is dropped first, not `a`. This is `ROLLUP (b, a)`."
+   },
+   {
+    "answer": "D",
+    "why": "It has the totals for each `b` as well."
+   }
+  ],
+  "blocks": [
+   "fig-glued",
+   "ex-order"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-06-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(a, x)` holds (1, 10), (1, 5), (2, 15). What does this print?\n\n```sql\nSELECT sum(s)\nFROM (SELECT a, sum(x) AS s FROM t GROUP BY ROLLUP (a)) AS r\n```",
+  "answer": 60,
+  "solution": [
+   "The inner query gives 15, 15 and the grand total 30.",
+   "The outer one adds all three: 60."
+  ],
+  "concept": "A report with a total in it must not be added up again.",
+  "common_wrong": [
+   {
+    "answer": 30,
+    "why": "That is the sum of `x`. Here the grand total is one of the rows that are added."
+   }
+  ],
+  "blocks": [
+   "ex-total"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-06-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Column `c` can be `NULL`. The query has `GROUP BY ROLLUP (c)`. Which `HAVING` always keeps exactly the line for all rows?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`HAVING c IS NULL`"
+   },
+   {
+    "l": "B",
+    "t": "`HAVING grouping(c) = 1`"
+   },
+   {
+    "l": "C",
+    "t": "`HAVING count(c) = 0`"
+   },
+   {
+    "l": "D",
+    "t": "`HAVING grouping(c) = 0`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "`grouping(c)` is 1 only where `ROLLUP` has dropped `c`."
+  ],
+  "concept": "The value cannot say where it comes from.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The group of rows whose `c` is `NULL` stays as well."
+   },
+   {
+    "answer": "C",
+    "why": "`count(c)` is 0 for the group of real `NULL`s, and that is not the total."
+   },
+   {
+    "answer": "D",
+    "why": "These are the ordinary groups."
+   }
+  ],
+  "blocks": [
+   "fig-which-null",
+   "trick-grouping"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-06-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What does `grouping(a, b)` give for a row of `GROUP BY CUBE (a, b)` that is the total of one value of `b`?",
+  "answer": 2,
+  "solution": [
+   "`a` was dropped: 1. `b` was kept: 0.",
+   "Read `10` in binary: 2."
+  ],
+  "concept": "Dropped is 1, and the first column counts most.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "That is `01`: `b` was dropped and `a` kept."
+   },
+   {
+    "answer": 3,
+    "why": "`11` is the grand total, where both are dropped."
+   }
+  ],
+  "blocks": [
+   "ex-bits"
+  ],
+  "source": "nexora"
  }
 ]

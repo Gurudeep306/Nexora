@@ -1,0 +1,190 @@
+{
+  "kind": "sql",
+  "view": "schema/enter",
+  "title": "Which rule stops your row?",
+  "hint": "Change one value at a time. The rules are asked in this order, and the first no ends it.",
+  "wide": true,
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE ticket (\n  pnr integer PRIMARY KEY,\n  name text NOT NULL,\n  seat_no text UNIQUE,\n  amount integer CHECK (amount > 0)\n);\nINSERT INTO ticket VALUES (4101, 'Asha', 'C1-12', 540), (4104, 'Ravi', 'C1-13', 540);",
+    "of": "ticket",
+    "watch": {
+      "ticket": "SELECT * FROM ticket ORDER BY pnr, name"
+    },
+    "choices": [
+      {
+        "col": "pnr",
+        "label": "pnr",
+        "options": [
+          [
+            "4105",
+            "4105"
+          ],
+          [
+            "4101",
+            "4101"
+          ]
+        ]
+      },
+      {
+        "col": "name",
+        "label": "name",
+        "options": [
+          [
+            "Meera",
+            "'Meera'"
+          ],
+          [
+            "name NULL",
+            "NULL"
+          ]
+        ]
+      },
+      {
+        "col": "seat_no",
+        "label": "seat_no",
+        "options": [
+          [
+            "C1-12",
+            "'C1-12'"
+          ],
+          [
+            "C1-14",
+            "'C1-14'"
+          ],
+          [
+            "seat NULL",
+            "NULL"
+          ]
+        ]
+      },
+      {
+        "col": "amount",
+        "label": "amount",
+        "options": [
+          [
+            "540",
+            "540"
+          ],
+          [
+            "0",
+            "0"
+          ],
+          [
+            "amount NULL",
+            "NULL"
+          ]
+        ]
+      }
+    ],
+    "script": [
+      "INSERT INTO ticket VALUES (4105, 'Meera', 'C1-12', 540)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4105, 'Meera', 'C1-12', 0)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4105, 'Meera', 'C1-12', NULL)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4105, 'Meera', 'C1-14', 540)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4105, 'Meera', 'C1-14', 0)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4105, 'Meera', 'C1-14', NULL)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4105, 'Meera', NULL, 540)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4105, 'Meera', NULL, 0)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4105, 'Meera', NULL, NULL)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4105, NULL, 'C1-12', 540)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4105, NULL, 'C1-12', 0)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4105, NULL, 'C1-12', NULL)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4105, NULL, 'C1-14', 540)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4105, NULL, 'C1-14', 0)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4105, NULL, 'C1-14', NULL)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4105, NULL, NULL, 540)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4105, NULL, NULL, 0)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4105, NULL, NULL, NULL)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4101, 'Meera', 'C1-12', 540)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4101, 'Meera', 'C1-12', 0)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4101, 'Meera', 'C1-12', NULL)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4101, 'Meera', 'C1-14', 540)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4101, 'Meera', 'C1-14', 0)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4101, 'Meera', 'C1-14', NULL)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4101, 'Meera', NULL, 540)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4101, 'Meera', NULL, 0)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4101, 'Meera', NULL, NULL)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4101, NULL, 'C1-12', 540)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4101, NULL, 'C1-12', 0)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4101, NULL, 'C1-12', NULL)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4101, NULL, 'C1-14', 540)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4101, NULL, 'C1-14', 0)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4101, NULL, 'C1-14', NULL)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4101, NULL, NULL, 540)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4101, NULL, NULL, 0)",
+      "DELETE FROM ticket WHERE pnr = 4105",
+      "INSERT INTO ticket VALUES (4101, NULL, NULL, NULL)",
+      "DELETE FROM ticket WHERE pnr = 4105"
+    ],
+    "start": "Two tickets are sold. Put your own row together: choose each value, and see which rule looks at it.",
+    "rules": [
+      {
+        "error": "not-null",
+        "line": "NOT NULL",
+        "cell": "name",
+        "ok": "There is a name. NOT NULL asks for nothing more.",
+        "no": "NOT NULL: the name is missing, so the row stays outside. The other rules are not even asked."
+      },
+      {
+        "error": "ticket_amount_check",
+        "line": "CHECK (amount > 0)",
+        "cell": "amount",
+        "ok": "CHECK stops a row only when its test is false. True passes, and unknown passes too: that is the case with NULL.",
+        "no": "CHECK: 0 > 0 is false. Only false stops a row."
+      },
+      {
+        "error": "ticket_pkey",
+        "line": "PRIMARY KEY",
+        "cell": "pnr",
+        "ok": "The number is there, and no other row has it.",
+        "no": "PRIMARY KEY: number 4101 belongs to Asha. A key names one row only."
+      },
+      {
+        "error": "ticket_seat_no_key",
+        "line": "UNIQUE",
+        "cell": "seat_no",
+        "ok": "No other row has this seat. NULL is equal to nothing, so UNIQUE never stops it.",
+        "no": "UNIQUE: seat C1-12 is sold already."
+      }
+    ],
+    "pass": [
+      "The row is in",
+      "Every rule was asked, and none said no. Now set one value to NULL and look again: two of the four columns allow it."
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+ "kind": "system",
+ "view": "address/segments",
+ "title": "A pair, two checks, one sum",
+ "wide": true,
+ "hint": "Tap a part of the program, and choose the offset and what it does there.",
+ "data": {
+  "memory": 17408,
+  "segments": [
+   {
+    "name": "code",
+    "base": 2048,
+    "limit": 512,
+    "rights": "r-x"
+   },
+   {
+    "name": "data",
+    "base": 8192,
+    "limit": 256,
+    "rights": "rw-"
+   },
+   {
+    "name": "stack",
+    "base": 15360,
+    "limit": 1024,
+    "rights": "rw-"
+   },
+   {
+    "name": "heap",
+    "base": 4096,
+    "limit": 2048,
+    "rights": "rw-"
+   },
+   {
+    "name": "lib",
+    "base": 12288,
+    "limit": 768,
+    "rights": "r-x"
+   }
+  ],
+  "s": 1,
+  "d": 100
+ }
+}

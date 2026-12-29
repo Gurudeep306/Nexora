@@ -684,6 +684,16 @@ Each user-level thread maps to **one** kernel thread. It gives more concurrency:
 :::viz{#many-to-many-viz spec="os-threads-many-to-many" mode="animate" depth="standard"}
 :::
 
+**Try it: how many kernel threads?** A line like `T1 2,6,1` means: compute for 2, sleep in a blocking call for 6, compute for 1. A thread keeps its kernel thread while it sleeps.
+
+:::machine{#fig-threads spec="os-01-threads" depth="quick"}
+:::
+
+- **One kernel thread, two cores:** T1 sleeps from 2 to 8, and T2 and T3 sleep with it, although both cores are free. All have ended at 16.
+- **Two kernel threads:** T2 and T3 go on while T1 sleeps. All have ended at 9.
+- **More cores, still one kernel thread:** nothing changes. It stays at 16.
+- **Only computing, one core:** always 16, however many kernel threads there are. Threads do not make a processor faster.
+
 :::definition{#many-to-many term="Many-to-many model" depth="standard"}
 **Many** user-level threads run on a **smaller or equal** number of kernel threads (also called light-weight processes, LWPs).
 

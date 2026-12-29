@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "DESC belongs to one key",
+  "hint": "Where does the word DESC stand?",
+  "data": {
+    "db": "railway",
+    "names": [
+      "DESC once",
+      "DESC twice"
+    ],
+    "asks": {
+      "a": "SELECT class, amount\nFROM fare\nWHERE class IN ('2A', '3A')\nORDER BY class, amount DESC, train_no",
+      "b": "SELECT class, amount\nFROM fare\nWHERE class IN ('2A', '3A')\nORDER BY class DESC, amount DESC, train_no"
+    },
+    "lit": [
+      [
+        "class, amount DESC"
+      ],
+      [
+        "class DESC, amount DESC"
+      ]
+    ],
+    "say": [
+      "The classes go up: 2A, 3A. Only the amounts go down.",
+      "Now the classes go down as well: 3A, 2A.",
+      "The same rows in another order. Each key needs its own DESC."
+    ]
+  }
+}

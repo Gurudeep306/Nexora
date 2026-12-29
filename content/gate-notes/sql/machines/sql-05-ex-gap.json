@@ -1,0 +1,36 @@
+{
+  "kind": "sql",
+  "view": "groups/lights",
+  "title": "A month in which nothing was sold",
+  "hint": "No mug was sold in January. What stands in that box?",
+  "data": {
+    "setup": "CREATE TABLE sales (item text, month text, amount integer);\nINSERT INTO sales VALUES ('Pen', 'Jan', 20), ('Pen', 'Feb', 30), ('Mug', 'Feb', 250), ('Pen', 'Jan', 10);",
+    "asks": {
+      "rows": "SELECT * FROM sales ORDER BY ctid",
+      "answer": "SELECT item, sum(CASE WHEN month = 'Jan' THEN amount END), sum(CASE WHEN month = 'Feb' THEN amount END) FROM sales GROUP BY item ORDER BY item"
+    },
+    "table": "sales",
+    "by": "item",
+    "add": "amount",
+    "sql": "SELECT item,\n  sum(CASE WHEN month = 'Jan'\n    THEN amount END) AS jan,\n  sum(CASE WHEN month = 'Feb'\n    THEN amount END) AS feb\nFROM sales\nGROUP BY item",
+    "counters": [
+      {
+        "name": "jan",
+        "when": [
+          "month",
+          "=",
+          "Jan"
+        ]
+      },
+      {
+        "name": "feb",
+        "when": [
+          "month",
+          "=",
+          "Feb"
+        ]
+      }
+    ],
+    "never": "NULL"
+  }
+}

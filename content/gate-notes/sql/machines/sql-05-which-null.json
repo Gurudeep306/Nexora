@@ -1,0 +1,96 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "Two rows with NULL",
+  "hint": "Seven bookings. Two passengers are waiting and have no coach.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "keys": {
+      "r1": [
+        "n"
+      ],
+      "r2": [
+        "n"
+      ],
+      "r3": [
+        "n"
+      ]
+    },
+    "asks": {
+      "booking": "SELECT pnr, left(seat_no, 2) AS coach FROM booking WHERE day <= '2027-01-16' AND train_no < 29300 ORDER BY pnr",
+      "r1": "SELECT left(seat_no, 2) AS coach, count(*) AS n\nFROM booking\nWHERE day <= '2027-01-16'\n  AND train_no < 29300\nGROUP BY ROLLUP (left(seat_no, 2)) ORDER BY grouping(left(seat_no, 2)), coach NULLS LAST",
+      "r2": "SELECT left(seat_no, 2) AS coach, grouping(left(seat_no, 2)) AS g, count(*) AS n\nFROM booking\nWHERE day <= '2027-01-16'\n  AND train_no < 29300\nGROUP BY ROLLUP (left(seat_no, 2)) ORDER BY grouping(left(seat_no, 2)), coach NULLS LAST",
+      "r3": "SELECT CASE WHEN grouping(left(seat_no, 2)) = 1 THEN 'all' ELSE coalesce(left(seat_no, 2), 'no seat') END AS coach, count(*) AS n\nFROM booking\nWHERE day <= '2027-01-16'\n  AND train_no < 29300\nGROUP BY ROLLUP (left(seat_no, 2)) ORDER BY grouping(left(seat_no, 2)), left(seat_no, 2) NULLS LAST"
+    },
+    "steps": [
+      {
+        "title": "The data has NULLs of its own",
+        "text": "The coach is the first part of the seat. Who waits has no seat, so there is no coach.",
+        "show": [
+          {
+            "of": "booking",
+            "lit": {
+              "4109": "now",
+              "4111": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "ROLLUP adds a NULL as well",
+        "text": "Two lines without a name. One stands for the two people who wait, one for all seven. Nothing in the column coach tells them apart.",
+        "sql": "SELECT left(seat_no, 2) AS coach,\n  count(*) AS n\nFROM booking\nWHERE day <= '2027-01-16'\n  AND train_no < 29300\nGROUP BY ROLLUP (left(seat_no, 2))",
+        "lit": [
+          "ROLLUP (left(seat_no, 2))"
+        ],
+        "result": "2 rows with NULL",
+        "show": [
+          {
+            "of": "r1",
+            "name": "answer",
+            "lit": {
+              "2.coach": "now",
+              "7.coach": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Ask ROLLUP itself",
+        "text": "grouping() is 1 when ROLLUP has dropped the column, and 0 when the value comes from the rows.",
+        "sql": "SELECT left(seat_no, 2) AS coach,\n  grouping(left(seat_no, 2)) AS g,\n  count(*) AS n\nFROM booking\nWHERE day <= '2027-01-16'\n  AND train_no < 29300\nGROUP BY ROLLUP (left(seat_no, 2))",
+        "lit": [
+          "grouping(left(seat_no, 2))"
+        ],
+        "show": [
+          {
+            "of": "r2",
+            "name": "answer",
+            "lit": {
+              "g": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Now each line gets its own name",
+        "text": "First ask grouping(), then the value. The other way round both lines would get the same name.",
+        "sql": "SELECT CASE\n    WHEN grouping(left(seat_no, 2)) = 1 THEN 'all'\n    ELSE coalesce(left(seat_no, 2), 'no seat')\n  END AS coach,\n  count(*) AS n\nFROM booking\nWHERE day <= '2027-01-16'\n  AND train_no < 29300\nGROUP BY ROLLUP (left(seat_no, 2))",
+        "lit": [
+          "WHEN grouping(left(seat_no, 2)) = 1 THEN 'all'",
+          "coalesce(left(seat_no, 2), 'no seat')"
+        ],
+        "show": [
+          {
+            "of": "r3",
+            "name": "answer",
+            "lit": {
+              "coach": "seen"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

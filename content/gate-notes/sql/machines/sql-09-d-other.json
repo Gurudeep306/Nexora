@@ -1,0 +1,59 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "Fog in Delhi",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE train (no integer PRIMARY KEY, start text);\nINSERT INTO train VALUES (29101, 'NDLS'), (29311, 'MMCT');\nCREATE TABLE b (pnr integer PRIMARY KEY, train integer, status text);\nINSERT INTO b VALUES (4101, 29101, 'CNF'), (4107, 29311, 'CNF'), (4111, 29101, 'WL');",
+    "script": [
+      "UPDATE b\nSET status = 'CAN'\nFROM train t\nWHERE t.no = b.train\n  AND t.start = 'NDLS'",
+      "DELETE FROM b\nUSING train t\nWHERE t.no = b.train\n  AND t.start = 'NDLS'"
+    ],
+    "watch": {
+      "b": "SELECT * FROM b ORDER BY pnr",
+      "train": "SELECT * FROM train ORDER BY no"
+    },
+    "start": "All trains from New Delhi are cancelled. The status stands in b, but the start of the train stands in train.",
+    "say": [
+      {
+        "title": "Only b is changed",
+        "why": "The found bookings get the new status. FROM is for reading: train stays as it is.",
+        "read": {
+          "title": "The bridge finds the rows",
+          "why": "Each booking looks for its train. Two bookings lead to a train that starts in NDLS.",
+          "cells": [
+            "b:4101",
+            "b:4111",
+            "train:29101"
+          ],
+          "links": [
+            [
+              "b:4101",
+              "train:29101"
+            ],
+            [
+              "b:4111",
+              "train:29101"
+            ],
+            [
+              "b:4107",
+              "train:29311",
+              "seen"
+            ]
+          ],
+          "lit": [
+            "t.no = b.train",
+            "t.start = 'NDLS'"
+          ]
+        }
+      },
+      {
+        "title": "The same with DELETE",
+        "why": "Here the other table stands behind USING. The bridge is the same, and again only rows of b go.",
+        "lit": [
+          "USING train t"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,56 @@
+{
+ "kind": "system",
+ "view": "deadlock/ask",
+ "title": "Look ahead before saying yes",
+ "wide": true,
+ "hint": "Dotted: what a process may still ask for. Tap a process, then a box.",
+ "data": {
+  "processes": [
+   {
+    "name": "P1",
+    "may": [
+     0,
+     1
+    ]
+   },
+   {
+    "name": "P2",
+    "may": [
+     0,
+     1
+    ]
+   },
+   {
+    "name": "P3",
+    "may": [
+     1,
+     2
+    ]
+   }
+  ],
+  "ways": [
+   {
+    "id": "look",
+    "name": "look ahead",
+    "rule": "claims",
+    "kinds": [
+     1,
+     1,
+     1
+    ],
+    "go": "1a2b3c1b1-"
+   },
+   {
+    "id": "give",
+    "name": "give what is free",
+    "rule": "wait",
+    "kinds": [
+     1,
+     1,
+     1
+    ],
+    "go": "1a2b3c1b2a"
+   }
+  ]
+ }
+}

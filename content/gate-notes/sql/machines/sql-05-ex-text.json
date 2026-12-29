@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Text can turn as well",
+  "hint": "Each fact about a passenger stands in a row of its own.",
+  "data": {
+    "setup": "CREATE TABLE fact (pid integer, what text, val text);\nINSERT INTO fact VALUES (1, 'city', 'Delhi'), (1, 'meal', 'veg'), (2, 'city', 'Jaipur');",
+    "names": [
+      "Tall",
+      "Wide"
+    ],
+    "asks": {
+      "a": "SELECT pid, what, val\nFROM fact\nORDER BY pid, what",
+      "b": "SELECT pid,\n  max(CASE WHEN what = 'city'\n    THEN val END) AS city,\n  max(CASE WHEN what = 'meal'\n    THEN val END) AS meal\nFROM fact\nGROUP BY pid\nORDER BY pid"
+    },
+    "lit": [
+      [
+        "what, val"
+      ],
+      [
+        "max"
+      ]
+    ],
+    "say": [
+      "One row for each fact. Nobody can read this as a list of people.",
+      "In each group at most one row passes the test. max has one value to choose from, and takes it.",
+      "max is only the wrapper that turns a group into one value. min would do the same."
+    ]
+  }
+}

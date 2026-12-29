@@ -1,0 +1,32 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Which totals survive?",
+  "hint": "The same payments, once alone and once beside the fares.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "Alone",
+      "Beside the fares"
+    ],
+    "asks": {
+      "a": "SELECT max(y.amount) AS largest,\n  count(DISTINCT y.pay_id) AS payments,\n  sum(y.amount) AS total,\n  round(avg(y.amount), 1) AS average\nFROM booking b\nJOIN payment y USING (pnr)",
+      "b": "SELECT max(y.amount) AS largest,\n  count(DISTINCT y.pay_id) AS payments,\n  sum(y.amount) AS total,\n  round(avg(y.amount), 1) AS average\nFROM booking b\nJOIN payment y USING (pnr)\nJOIN fare f USING (train_no)"
+    },
+    "lit": [
+      [
+        "max",
+        "count(DISTINCT y.pay_id)"
+      ],
+      [
+        "sum",
+        "avg"
+      ]
+    ],
+    "say": [
+      "13 payments, each one once.",
+      "The payments of train 29417 stand there twice. They are large, so the average moves up as well.",
+      "max, min and count of a key do not mind repeated rows. sum and avg do."
+    ]
+  }
+}

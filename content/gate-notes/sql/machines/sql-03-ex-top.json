@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "The seats of each train",
+  "hint": "One order inside the list, another one for the lines.",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT train_no,\n  string_agg(seat_no, ', '\n    ORDER BY seat_no) AS seats\nFROM seat\nWHERE train_no >= 29205\nGROUP BY train_no\nORDER BY train_no DESC"
+  }
+}

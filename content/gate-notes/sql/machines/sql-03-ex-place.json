@@ -1,0 +1,31 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Before or after the sum?",
+  "hint": "Three marks. One is NULL.",
+  "data": {
+    "db": "empty",
+    "names": [
+      "avg(marks)",
+      "avg(coalesce(marks, 0))"
+    ],
+    "asks": {
+      "a": "SELECT avg(marks) AS average\nFROM test",
+      "b": "SELECT avg(coalesce(marks, 0)) AS average\nFROM test"
+    },
+    "lit": [
+      [
+        "avg(marks)"
+      ],
+      [
+        "coalesce(marks, 0)"
+      ]
+    ],
+    "say": [
+      "avg passes over NULL: (8 + 6) / 2 = 7.",
+      "NULL has become 0 before the average: (8 + 6 + 0) / 3.",
+      "Has the person missed the test, or written nothing right? You must know it. SQL does not."
+    ],
+    "setup": "CREATE TABLE test (id integer PRIMARY KEY, marks integer); INSERT INTO test VALUES (1, 8), (2, 6), (3, NULL);"
+  }
+}

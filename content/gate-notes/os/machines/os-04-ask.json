@@ -1,0 +1,44 @@
+{
+ "kind": "system",
+ "view": "deadlock/ask",
+ "title": "Who holds, who waits",
+ "wide": true,
+ "hint": "Tap a process, then the box it wants. Tap it twice, and it ends.",
+ "data": {
+  "processes": [
+   {
+    "name": "P1"
+   },
+   {
+    "name": "P2"
+   },
+   {
+    "name": "P3"
+   }
+  ],
+  "ways": [
+   {
+    "id": "one",
+    "name": "one of each",
+    "rule": "wait",
+    "kinds": [
+     1,
+     1,
+     1
+    ],
+    "go": "1a2b3c1b2c3a"
+   },
+   {
+    "id": "two",
+    "name": "two of R2",
+    "rule": "wait",
+    "kinds": [
+     1,
+     2,
+     1
+    ],
+    "go": "1a2b3b1b2a3-"
+   }
+  ]
+ }
+}

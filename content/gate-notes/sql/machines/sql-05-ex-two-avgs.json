@@ -1,0 +1,34 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "The average of averages",
+  "hint": "UPI was used 8 times, cash only twice.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "Of the averages",
+      "Of all payments"
+    ],
+    "asks": {
+      "m": "SELECT method, count(*) AS payments, round(avg(amount), 2) AS average FROM payment GROUP BY method ORDER BY method",
+      "a": "SELECT round(avg(a), 2) AS average\nFROM (\n  SELECT method, avg(amount) AS a\n  FROM payment\n  GROUP BY method\n) AS t",
+      "b": "SELECT round(avg(amount), 2) AS average\nFROM payment"
+    },
+    "first": [
+      "m"
+    ],
+    "lit": [
+      [
+        "avg(a)"
+      ],
+      [
+        "avg(amount)"
+      ]
+    ],
+    "say": [
+      "Three averages, each with the same weight. The two payments in cash count as much as the eight by UPI.",
+      "Each payment has the same weight.",
+      "Both are correct answers, to two different questions. Ask which one is meant."
+    ]
+  }
+}

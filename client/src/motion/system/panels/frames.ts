@@ -20,7 +20,7 @@ export const layout: Layout<FramesPanel> = (steps, width) => {
   const n = s0.frames.length
   const disk = s0.disk
   const marks = steps.some((s) => s.frames.some((f) => f.mark))
-  const least = Math.max(40, ...steps.flatMap((s) => [...s.pages.map((p) => Math.max(big(p.name) + 14, p.sub ? small(p.sub) + 8 : 0)), ...s.frames.map((f) => Math.max(small(f.name), f.mark ? small(f.mark) : 0) + 4)]))
+  const least = Math.max(30, ...steps.flatMap((s) => [...s.pages.map((p) => Math.max(big(p.name) + 14, p.sub ? small(p.sub) + 8 : 0)), ...s.frames.map((f) => Math.max(small(f.name), f.mark ? small(f.mark) : 0) + 4)]))
   const room = (w: number) => n * (w + GAP) - GAP + PAD * 2
   const side = !!disk && width >= 560
   const per = disk ? (side ? 2 : Math.min(8, Math.max(4, Math.ceil(disk.length / 2)))) : 1

@@ -1,0 +1,111 @@
+{
+  "kind": "sql",
+  "view": "schema/arrows",
+  "title": "One delete, three rules",
+  "hint": "Choose the rule. The statement is the same each time.",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE passenger (\n  pid integer PRIMARY KEY,\n  name text\n);\nINSERT INTO passenger VALUES (1, 'Asha'), (5, 'Divya');\nCREATE TABLE booking (\n  pnr integer PRIMARY KEY,\n  pid integer REFERENCES passenger\n);\nINSERT INTO booking VALUES (4101, 1), (4108, 5), (4110, 5);\nCREATE TABLE payment (pay_id integer PRIMARY KEY, pnr integer REFERENCES booking ON DELETE CASCADE);\nINSERT INTO payment VALUES (1, 4101), (8, 4108), (9, 4110);",
+    "script": [
+      "DELETE FROM passenger WHERE pid = 5",
+      "TRUNCATE payment, booking, passenger; ALTER TABLE booking DROP CONSTRAINT booking_pid_fkey; ALTER TABLE booking ADD FOREIGN KEY (pid) REFERENCES passenger ON DELETE CASCADE; INSERT INTO passenger VALUES (1, 'Asha'), (5, 'Divya'); INSERT INTO booking VALUES (4101, 1), (4108, 5), (4110, 5); INSERT INTO payment VALUES (1, 4101), (8, 4108), (9, 4110)",
+      "DELETE FROM passenger WHERE pid = 5",
+      "TRUNCATE payment, booking, passenger; ALTER TABLE booking DROP CONSTRAINT booking_pid_fkey; ALTER TABLE booking ADD FOREIGN KEY (pid) REFERENCES passenger ON DELETE SET NULL; INSERT INTO passenger VALUES (1, 'Asha'), (5, 'Divya'); INSERT INTO booking VALUES (4101, 1), (4108, 5), (4110, 5); INSERT INTO payment VALUES (1, 4101), (8, 4108), (9, 4110)",
+      "DELETE FROM passenger WHERE pid = 5"
+    ],
+    "watch": {
+      "passenger": "SELECT * FROM passenger ORDER BY pid",
+      "booking": "SELECT * FROM booking ORDER BY pnr",
+      "payment": "SELECT * FROM payment ORDER BY pay_id"
+    },
+    "refs": [
+      [
+        "booking",
+        "pid",
+        "passenger"
+      ],
+      [
+        "payment",
+        "pnr",
+        "booking"
+      ]
+    ],
+    "stories": [
+      {
+        "name": "CASCADE",
+        "line": "ON DELETE CASCADE",
+        "from": 2,
+        "to": 3,
+        "start": "booking.pid says ON DELETE CASCADE, and payment.pnr says it too.",
+        "say": [
+          {
+            "aim": [
+              "Row 5 shall go",
+              "Two bookings point at it, and a payment at each of them. What becomes of these depends on one line of CREATE TABLE."
+            ],
+            "waves": [
+              [
+                "The passenger goes",
+                "The statement itself takes row 5."
+              ],
+              [
+                "Her bookings go with her",
+                "CASCADE: whoever points at a deleted row is deleted too."
+              ],
+              [
+                "And then their payments",
+                "The payments pointed at the bookings. The wave runs on as long as an arrow says CASCADE."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": "SET NULL",
+        "line": "ON DELETE SET NULL",
+        "from": 4,
+        "to": 5,
+        "start": "booking.pid says ON DELETE SET NULL.",
+        "say": [
+          {
+            "aim": [
+              "Row 5 shall go",
+              "Two bookings point at it, and a payment at each of them. What becomes of these depends on one line of CREATE TABLE."
+            ],
+            "waves": [
+              [
+                "The passenger goes",
+                "The statement itself takes row 5."
+              ],
+              [
+                "The arrows are cut",
+                "SET NULL: the bookings stay, only their pid is empty. Their pnr has not changed, so the payments are not touched."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": "NO ACTION",
+        "line": "no rule written: NO ACTION",
+        "from": 0,
+        "to": 1,
+        "start": "booking.pid says REFERENCES passenger, and nothing about deleting. That means NO ACTION.",
+        "say": [
+          {
+            "aim": [
+              "Row 5 shall go",
+              "Two bookings point at it, and a payment at each of them. What becomes of these depends on one line of CREATE TABLE."
+            ],
+            "waves": [
+              [
+                "Refused",
+                "Two bookings would point at nothing. The passenger stays, and so does everything else."
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

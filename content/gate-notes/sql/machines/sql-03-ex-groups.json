@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Bookings with and without a seat",
+  "hint": "Label first, then count the labels.",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT CASE WHEN seat_no IS NULL\n    THEN 'no seat' ELSE 'seat'\n  END AS kind,\n  count(*) AS n\nFROM booking\nWHERE pnr > 4106\nGROUP BY kind"
+  }
+}
