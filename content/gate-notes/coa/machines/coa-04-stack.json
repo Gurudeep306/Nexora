@@ -1,0 +1,35 @@
+{
+ "kind": "computer",
+ "view": "modes/stack",
+ "title": "A pointer and a pile",
+ "hint": "Write your own list, and let the stack grow the other way.",
+ "wide": true,
+ "data": {
+  "sp": 500,
+  "order": {
+   "grows": "down",
+   "sp": "top"
+  },
+  "tries": [
+   {
+    "name": "Push and pop",
+    "lines": [
+     "PUSH 7",
+     "PUSH 3",
+     "POP",
+     "PUSH 9"
+    ]
+   },
+   {
+    "name": "2 + 3 × 4",
+    "lines": [
+     "PUSH 2",
+     "PUSH 3",
+     "PUSH 4",
+     "MUL",
+     "ADD"
+    ]
+   }
+  ]
+ }
+}

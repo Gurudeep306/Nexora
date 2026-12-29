@@ -1,0 +1,34 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "More than five bookings, or people",
+  "hint": "Divya has two bookings on the 16th.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "Bookings",
+      "People"
+    ],
+    "asks": {
+      "16 January": "SELECT pnr, pid FROM booking WHERE day = '2027-01-16' ORDER BY pnr",
+      "a": "SELECT day\nFROM booking\nGROUP BY day\nHAVING count(*) > 5",
+      "b": "SELECT day\nFROM booking\nGROUP BY day\nHAVING count(DISTINCT pid) > 5"
+    },
+    "first": [
+      "16 January"
+    ],
+    "lit": [
+      [
+        "count(*)"
+      ],
+      [
+        "count(DISTINCT pid)"
+      ]
+    ],
+    "say": [
+      "Six bookings, so the day passes.",
+      "Passenger 5 stands there twice. Five people are not more than five.",
+      "Ask what one row of the group is. Here it is a booking, not a person."
+    ]
+  }
+}

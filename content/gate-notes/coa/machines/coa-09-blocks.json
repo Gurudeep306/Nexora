@@ -1,0 +1,16 @@
+{
+ "kind": "computer",
+ "view": "cache/blocks",
+ "title": "One program, seven sizes of a block",
+ "hint": "The cache stays as large as it is. Only the size of its blocks changes.",
+ "wide": true,
+ "data": {
+  "size": 512,
+  "sizes": [
+   256,
+   512,
+   1024,
+   4096
+  ]
+ }
+}

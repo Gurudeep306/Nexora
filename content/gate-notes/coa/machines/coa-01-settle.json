@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "logic/settle",
+ "title": "Do not look too early",
+ "wide": true,
+ "hint": "Each row is one look at the lamps. Try the numbers that need no carry.",
+ "data": {
+  "ns": 2,
+  "tries": [
+   "0111 + 0001",
+   "0101 + 0010",
+   "1111 + 0001"
+  ]
+ }
+}

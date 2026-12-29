@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "alu/row",
+ "title": "3 − 5 in four bits",
+ "wide": true,
+ "data": {
+  "a": 3,
+  "b": 5,
+  "m": "1"
+ }
+}

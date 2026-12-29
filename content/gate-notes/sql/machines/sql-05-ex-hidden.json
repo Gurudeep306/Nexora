@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "The key decides, but it is not shown",
+  "hint": "Two trains have two bookings, and the answer says so without naming them.",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT count(*)\nFROM booking\nWHERE status = 'CNF'\nGROUP BY train_no\nHAVING count(*) > 1"
+  }
+}

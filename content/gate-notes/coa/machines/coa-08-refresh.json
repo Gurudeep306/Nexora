@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "memory/refresh",
+ "title": "Time lost for refreshing",
+ "hint": "Change the rows or the period.",
+ "wide": true,
+ "data": {
+  "rows": 8192,
+  "ns": 100,
+  "ms": 8
+ }
+}

@@ -1,0 +1,2 @@
+{ "kind": "system", "view": "sched/guess", "title": "Guessing the next burst", "wide": true, "hint": "Points: what really happened. Line: what was expected. Try α = 0.2 and α = 0.9 on a habit that changes.",
+  "data": { "tries": ["4 6 10 10 3 5", "3 3 3 12 12 12 12", "5 5 18 5 5 5"], "first": 8, "alpha": 0.5 } }

@@ -1,0 +1,37 @@
+{
+ "kind": "computer",
+ "view": "modes/trail",
+ "title": "A field of a struct",
+ "data": {
+  "regs": {
+   "R1": 1000
+  },
+  "mem": [
+   {
+    "a": 1000,
+    "v": 7,
+    "name": "id"
+   },
+   {
+    "a": 1080,
+    "v": 45,
+    "name": "age"
+   },
+   {
+    "a": 1084,
+    "v": 9,
+    "name": "city"
+   }
+  ],
+  "cases": [
+   {
+    "name": "Displacement",
+    "text": "LOAD R2, 80(R1)",
+    "mode": "displacement",
+    "a": 80,
+    "reg": "R1",
+    "c": "s.age"
+   }
+  ]
+ }
+}

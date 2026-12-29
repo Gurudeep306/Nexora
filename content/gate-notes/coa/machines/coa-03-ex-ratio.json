@@ -1,0 +1,137 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "Everything as a ratio",
+ "hint": "Would 1.5 · 0.75 make sense? Think of more cycles in the same time.",
+ "data": {
+  "steps": [
+   {
+    "title": "50 % more cycles",
+    "why": "Call the old value 1. Then the new one is 1.5.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "",
+       "old",
+       "new"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "cycles",
+         "1",
+         "1.5"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "time",
+         "",
+         ""
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "clock",
+         "",
+         ""
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "25 % less time",
+    "why": "What is left is 0.75, not 0.25.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "",
+       "old",
+       "new"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "cycles",
+         "1",
+         "1.5"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "time",
+         "1",
+         "0.75"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "clock",
+         "",
+         ""
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Clock = cycles ÷ time",
+    "why": "More cycles in less time need a faster clock: 1.5 ÷ 0.75 = 2.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "",
+       "old",
+       "new"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "cycles",
+         "1",
+         "1.5"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "time",
+         "1",
+         "0.75"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "clock",
+         "1",
+         "2"
+        ],
+        "tone": "now"
+       }
+      ]
+     }
+    ],
+    "result": "Twice the clock"
+   }
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "control/hardwired",
+ "title": "The whole controller",
+ "hint": "Choose another instruction. Watch when the gates begin to ask which one it is.",
+ "wide": true,
+ "data": {
+  "start": "BEQ"
+ }
+}

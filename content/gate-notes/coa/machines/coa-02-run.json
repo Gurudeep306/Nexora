@@ -1,0 +1,33 @@
+{
+ "kind": "computer",
+ "view": "cpu/program",
+ "title": "The same on the whole machine",
+ "wide": true,
+ "hint": "Write a program of your own. It may use the boxes 0 to 7.",
+ "data": {
+  "programs": [
+   {
+    "name": "Double and save",
+    "lines": [
+     "LOAD R1, 6",
+     "ADD R2, R1, R1",
+     "STORE R2, 7",
+     "OUT R2",
+     "HALT",
+     "0",
+     "21",
+     "0"
+    ]
+   },
+   {
+    "name": "Skip a line",
+    "lines": [
+     "LI R1, 4",
+     "BEQ R1, R0, 1",
+     "OUT R1",
+     "HALT"
+    ]
+   }
+  ]
+ }
+}

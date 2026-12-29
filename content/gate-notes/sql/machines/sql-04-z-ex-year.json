@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "First year students of each department",
+  "hint": "Three zeros, or three missing rows.",
+  "data": {
+    "db": "college",
+    "names": [
+      "year in ON",
+      "year in WHERE"
+    ],
+    "asks": {
+      "a": "SELECT d.dept_id, count(s.roll) AS n\nFROM department d\nLEFT JOIN student s\n  ON s.dept_id = d.dept_id\n  AND s.year = 1\nGROUP BY d.dept_id\nORDER BY d.dept_id",
+      "b": "SELECT d.dept_id, count(s.roll) AS n\nFROM department d\nLEFT JOIN student s\n  ON s.dept_id = d.dept_id\nWHERE s.year = 1\nGROUP BY d.dept_id\nORDER BY d.dept_id"
+    },
+    "lit": [
+      [
+        "AND s.year = 1"
+      ],
+      [
+        "WHERE s.year = 1"
+      ]
+    ],
+    "say": [
+      "Every department is there, also those with zero.",
+      "WHERE runs before the groups. A department without a first year student has no row left to form one.",
+      "A zero can only be counted if a row for it is still there."
+    ]
+  }
+}

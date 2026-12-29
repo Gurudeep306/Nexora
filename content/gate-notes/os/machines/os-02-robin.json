@@ -1,0 +1,5 @@
+{ "kind": "system", "view": "sched/run", "title": "Everybody gets a turn", "wide": true, "hint": "Change the quantum. At 8 nobody is interrupted any more, and it is first come, first served again.",
+  "data": { "policies": ["rr"], "quantum": { "min": 1, "max": 8, "value": 2 }, "cost": { "max": 2, "value": 0 }, "programs": [
+    { "name": "Four processes", "lines": ["P1 0 5", "P2 1 3", "P3 2 8", "P4 4 2"] },
+    { "name": "Arrives as a turn ends", "lines": ["P1 0 3", "P2 2 2"] },
+    { "name": "With I/O", "lines": ["P1 0 3,3,2", "P2 0 5", "P3 1 2"] } ] } }

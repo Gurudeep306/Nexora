@@ -1,0 +1,83 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "NOT IN inside NOT IN, from the inside out",
+  "hint": "Give each list a name in words.",
+  "data": {
+    "db": "railway",
+    "asks": {
+      "a": "SELECT train_no FROM train WHERE from_code = 'NDLS' ORDER BY 1",
+      "b": "SELECT DISTINCT pid FROM booking WHERE train_no NOT IN (SELECT train_no FROM train WHERE from_code = 'NDLS') ORDER BY 1",
+      "c": "SELECT pid, name FROM passenger\nWHERE pid NOT IN (\n  SELECT pid FROM booking\n  WHERE train_no NOT IN (\n    SELECT train_no FROM train\n    WHERE from_code = 'NDLS')) ORDER BY 1",
+      "p": "SELECT pid, name FROM passenger ORDER BY pid"
+    },
+    "steps": [
+      {
+        "title": "Innermost: trains that start in Delhi",
+        "text": "Give the list a name: “from Delhi”.",
+        "sql": "SELECT pid, name FROM passenger\nWHERE pid NOT IN (\n  SELECT pid FROM booking\n  WHERE train_no NOT IN (\n    SELECT train_no FROM train\n    WHERE from_code = 'NDLS'))",
+        "lit": [
+          "SELECT train_no FROM train\n    WHERE from_code = 'NDLS'"
+        ],
+        "show": [
+          {
+            "of": "a",
+            "name": "from Delhi"
+          }
+        ],
+        "result": "3 trains"
+      },
+      {
+        "title": "Middle: who has a booking not from Delhi?",
+        "text": "NOT IN “from Delhi” means a train that starts elsewhere. These passengers have at least one such booking.",
+        "sql": "SELECT pid, name FROM passenger\nWHERE pid NOT IN (\n  SELECT pid FROM booking\n  WHERE train_no NOT IN (\n    SELECT train_no FROM train\n    WHERE from_code = 'NDLS'))",
+        "lit": [
+          "SELECT pid FROM booking\n  WHERE train_no NOT IN"
+        ],
+        "show": [
+          {
+            "of": "a",
+            "name": "from Delhi"
+          },
+          {
+            "of": "b",
+            "name": "one from elsewhere",
+            "lit": {
+              "pid": "now"
+            }
+          }
+        ],
+        "result": "passengers 2, 3, 4, 7"
+      },
+      {
+        "title": "Outside: everybody who is not on that list",
+        "text": "They have no booking that starts elsewhere. Zoya stays too: no booking at all breaks no rule.",
+        "sql": "SELECT pid, name FROM passenger\nWHERE pid NOT IN (\n  SELECT pid FROM booking\n  WHERE train_no NOT IN (\n    SELECT train_no FROM train\n    WHERE from_code = 'NDLS'))",
+        "lit": [
+          "WHERE pid NOT IN"
+        ],
+        "show": [
+          {
+            "of": "p",
+            "name": "passenger",
+            "marks": {
+              "1": "yes",
+              "2": "no",
+              "3": "no",
+              "4": "no",
+              "5": "yes",
+              "6": "yes",
+              "7": "no",
+              "8": "yes"
+            }
+          },
+          {
+            "of": "b",
+            "name": "one from elsewhere"
+          }
+        ],
+        "result": "1, 5, 6 and 8"
+      }
+    ]
+  }
+}

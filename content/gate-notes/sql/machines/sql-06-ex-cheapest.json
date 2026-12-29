@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "The cheapest class of each train",
+  "hint": "Two columns come back at once. A scalar subquery can give only one.",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT t.train_no, c.class, c.amount\nFROM train t\nCROSS JOIN LATERAL (\n  SELECT f.class, f.amount FROM fare f\n  WHERE f.train_no = t.train_no\n  ORDER BY f.amount\n  LIMIT 1\n) c"
+  }
+}

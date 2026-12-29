@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "cpu/glyph",
+ "title": "Eight bytes are one letter",
+ "wide": true,
+ "hint": "Try your own first letter.",
+ "data": {
+  "tries": [
+   "A",
+   "g",
+   "R"
+  ],
+  "base": 600
+ }
+}

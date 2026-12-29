@@ -1,0 +1,36 @@
+{
+ "kind": "computer",
+ "view": "modes/swap",
+ "title": "Two numbers change places",
+ "hint": "The names at the left say what each register is made of.",
+ "wide": true,
+ "data": {
+  "a": 12,
+  "b": 5,
+  "programs": [
+   {
+    "name": "XOR three times",
+    "lines": [
+     "XOR R1, R2",
+     "XOR R2, R1",
+     "XOR R1, R2"
+    ]
+   },
+   {
+    "name": "Copy only",
+    "lines": [
+     "MOV R1, R2",
+     "MOV R2, R1"
+    ]
+   },
+   {
+    "name": "With a third register",
+    "lines": [
+     "MOV R3, R1",
+     "MOV R1, R2",
+     "MOV R2, R3"
+    ]
+   }
+  ]
+ }
+}

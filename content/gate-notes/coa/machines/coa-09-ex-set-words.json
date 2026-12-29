@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "cache/fields",
+ "title": "Sets counted in words",
+ "data": {
+  "bits": 18,
+  "size": 2048,
+  "block": 32,
+  "ways": 4,
+  "unit": "word"
+ }
+}

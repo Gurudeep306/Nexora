@@ -1,0 +1,11 @@
+{
+  "kind": "computer",
+  "view": "modern/cost",
+  "title": "What wrong guesses cost",
+  "wide": true,
+  "hint": "Change how good the guesses are.",
+  "data": {
+    "width": 4,
+    "share": 5
+  }
+}

@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "memory/select",
+ "title": "From fixed bits to a range",
+ "hint": "Change a fixed bit, or leave one out.",
+ "wide": true,
+ "data": {
+  "pattern": "101xxxxxxxxxxxxx",
+  "live": [
+   15,
+   14,
+   13
+  ]
+ }
+}

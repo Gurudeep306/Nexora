@@ -1,0 +1,31 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Three bookings, two trains",
+  "hint": "Passenger 6 now has two more bookings.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "count(*)",
+      "DISTINCT"
+    ],
+    "asks": {
+      "a": "SELECT b.pid\nFROM booking b\nJOIN train t ON t.train_no = b.train_no\nWHERE t.from_code = 'NDLS'\nGROUP BY b.pid\nHAVING count(*) = 3",
+      "b": "SELECT b.pid\nFROM booking b\nJOIN train t ON t.train_no = b.train_no\nWHERE t.from_code = 'NDLS'\nGROUP BY b.pid\nHAVING count(DISTINCT b.train_no) = 3"
+    },
+    "say": [
+      "Passenger 6 has booked 29101 on two days, and 29205. That makes three rows.",
+      "But only two different trains. 29417 is missing.",
+      "Without DISTINCT, two bookings on one train hide a train that is missing."
+    ],
+    "setup": "INSERT INTO booking VALUES (4190, 6, 29101, '2027-01-16', NULL, 'WL'), (4191, 6, 29205, '2027-01-16', NULL, 'WL');",
+    "lit": [
+      [
+        "count(*)#2"
+      ],
+      [
+        "count(DISTINCT b.train_no)"
+      ]
+    ]
+  }
+}

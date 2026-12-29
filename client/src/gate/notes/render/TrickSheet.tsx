@@ -18,7 +18,7 @@ const NONE: never[] = []
 export function TrickSheet({ node }: { node: DirectiveNode }) {
   const subject = useNotesContext()?.subject.id ?? ''
   return (
-    <Sheet id={node.id} block="tricks" subject={subject} chapters={node.tricks ?? NONE} keyOf={keyOf} find={find} placeholder="Window, checksum, subnet…" none="No trick or lesson has these words in its name.">
+    <Sheet id={node.id} block="tricks" subject={subject} chapters={node.tricks ?? NONE} keyOf={keyOf} find={find} placeholder="A word of the trick or its lesson…" none="No trick or lesson has these words in its name.">
       {(t, mark, onMark) => <Row key={keyOf(t)} t={t} subject={subject} mark={mark} onMark={onMark} />}
     </Sheet>
   )

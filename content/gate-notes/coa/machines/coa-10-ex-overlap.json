@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "disk/overlap",
+ "title": "How many ways make it safe?",
+ "hint": "Change the ways until nothing stands out.",
+ "data": {
+  "kb": 32,
+  "ways": 4,
+  "block": 64,
+  "page": 4096
+ }
+}

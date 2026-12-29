@@ -1,0 +1,26 @@
+{
+ "kind": "computer",
+ "view": "formats/promise",
+ "title": "A new program on an older machine",
+ "data": {
+  "program": [
+   "LI R6, 5",
+   "LI R2, 7",
+   "SLT R3, R6, R2",
+   "ADD R1, R6, R2",
+   "STORE R1, 7",
+   "HALT"
+  ],
+  "changes": [
+   {
+    "name": "one instruction less",
+    "of": "instructions",
+    "was": "16, with SLT",
+    "now": "15, no SLT",
+    "built": {
+     "without": "SLT"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,39 @@
+{
+  "kind": "sql",
+  "view": "nested/each",
+  "title": "The best student of each department",
+  "hint": "Each student asks: what is the best mark in my department?",
+  "data": {
+    "db": "college",
+    "soft": [
+      "name"
+    ],
+    "asks": {
+      "outer": "SELECT roll, name, dept_id, cgpa FROM student ORDER BY roll",
+      "inner": "SELECT roll, name, dept_id, cgpa FROM student ORDER BY roll",
+      "pairs": "SELECT s.roll, x.roll FROM student s JOIN student x ON x.dept_id = s.dept_id ORDER BY 1, 2",
+      "answer": "SELECT s.roll, (SELECT max(x.cgpa) FROM student x WHERE x.dept_id = s.dept_id), s.cgpa = (SELECT max(x.cgpa) FROM student x WHERE x.dept_id = s.dept_id) FROM student s ORDER BY 1"
+    },
+    "names": [
+      "student s",
+      "student x"
+    ],
+    "query": "SELECT s.roll, s.name, s.cgpa\nFROM student s\nWHERE s.cgpa = (SELECT max(x.cgpa)\n                FROM student x\n                WHERE x.dept_id = s.dept_id)",
+    "borrow": "s.dept_id",
+    "lend": [
+      "dept_id",
+      "dept_id"
+    ],
+    "back": "best",
+    "just": [
+      "1",
+      "3",
+      "5",
+      "8"
+    ],
+    "say": "{n} of x with the department {dept_id}. The best cgpa among them is {back}. Does {name} have just that?",
+    "none": "Zoya has no department, and NULL = NULL is not true: no partner, not even Zoya. max gives NULL, and the test is unknown.",
+    "start": "s and x are the same table under two names. x needs the department of one student.",
+    "end": "One student of each department stays. If two shared the best mark, both would stay."
+  }
+}

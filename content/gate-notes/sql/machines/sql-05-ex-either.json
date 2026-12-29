@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "A test on the key fits in both places",
+  "hint": "Only UPI and Card are wanted.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "WHERE",
+      "HAVING"
+    ],
+    "asks": {
+      "a": "SELECT method, count(*)\nFROM payment\nWHERE method <> 'Cash'\nGROUP BY method\nORDER BY method",
+      "b": "SELECT method, count(*)\nFROM payment\nGROUP BY method\nHAVING method <> 'Cash'\nORDER BY method"
+    },
+    "lit": [
+      [
+        "WHERE method <> 'Cash'"
+      ],
+      [
+        "HAVING method <> 'Cash'"
+      ]
+    ],
+    "say": [
+      "The cash rows go first, and no group is made for them.",
+      "All groups are made, then one is thrown away.",
+      "All rows of a group have the same key, so the test hits the whole group or none of it. WHERE has less work."
+    ]
+  }
+}

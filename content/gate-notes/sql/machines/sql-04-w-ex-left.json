@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "A condition on the table that is kept",
+  "hint": "Only third year students look for a building. The others stay, with NULL.",
+  "data": {
+    "db": "college",
+    "sql": "SELECT s.name, s.year, d.building\nFROM student s\nLEFT JOIN department d\n  ON d.dept_id = s.dept_id\n  AND s.year = 3"
+  }
+}

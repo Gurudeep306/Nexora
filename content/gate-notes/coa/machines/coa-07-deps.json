@@ -1,0 +1,28 @@
+{
+ "kind": "computer",
+ "view": "hazards/arrows",
+ "title": "Who depends on whom?",
+ "wide": true,
+ "hint": "Write your own lines, and guess the arrows before you press Play.",
+ "data": {
+  "programs": [
+   {
+    "name": "All three kinds",
+    "lines": [
+     "ADD R1, R2, R3",
+     "SUB R4, R1, R2",
+     "MUL R2, R5, R6",
+     "ADD R1, R5, R4"
+    ]
+   },
+   {
+    "name": "With memory",
+    "lines": [
+     "LOAD R1, 0(R2)",
+     "ADD R3, R1, R1",
+     "STORE R3, 4(R2)"
+    ]
+   }
+  ]
+ }
+}

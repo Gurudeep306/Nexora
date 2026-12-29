@@ -1,0 +1,8 @@
+{
+ "kind": "computer",
+ "view": "memory/deal",
+ "title": "Sixteen words, four banks",
+ "hint": "Choose the bank by the first bits instead.",
+ "wide": true,
+ "data": {}
+}

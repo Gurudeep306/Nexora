@@ -1,0 +1,16 @@
+{
+ "kind": "computer",
+ "view": "fpu/race",
+ "title": "Three multipliers on one ruler",
+ "hint": "Every gate counts 1.",
+ "wide": true,
+ "data": {
+  "n": 32,
+  "sizes": [
+   8,
+   16,
+   32,
+   64
+  ]
+ }
+}

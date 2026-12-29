@@ -1,0 +1,27 @@
+{
+  "kind": "sql",
+  "view": "change/script",
+  "title": "More than one row where one value must stand",
+  "hint": "The error comes when the query runs, not when it is written.",
+  "data": {
+    "db": "college",
+    "script": [
+      "SELECT name FROM teacher\nWHERE salary = (SELECT salary FROM teacher WHERE dept_id = 'EE')",
+      "SELECT name FROM teacher\nWHERE salary = (SELECT salary FROM teacher WHERE dept_id = 'CS')"
+    ],
+    "watch": {
+      "teacher": "SELECT teacher_id, name, dept_id, salary FROM teacher ORDER BY teacher_id"
+    },
+    "start": "Electrical has one teacher, Computer Science has three.",
+    "say": [
+      [
+        "One teacher in EE: one value",
+        "The inner query gives 80000. The comparison works, and the query runs."
+      ],
+      [
+        "Three teachers in CS: three values",
+        "A salary cannot be compared with three values at once. PostgreSQL stops."
+      ]
+    ]
+  }
+}

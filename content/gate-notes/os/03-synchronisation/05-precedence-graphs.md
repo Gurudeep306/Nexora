@@ -433,6 +433,16 @@ Before you count, delete every edge $u\to v$ for which a longer path from u to v
 Another one: in a chain S1→S2→S3→S4, three edges are enough, not one for each of the 6 pairs.
 :::
 
+**Try it: run your own graph.** Each arrow carries its semaphore. A green statement may run now: tap the statements in any order you like.
+
+:::machine{#fig-arrows spec="os-03-arrows" depth="quick"}
+:::
+
+- **GATE 1993:** 7 arrows, 7 semaphores. Of the 720 orders of six statements, 19 are left.
+- **One arrow too many:** S1→S4 is dashed, because the other arrows already say it. 4 semaphores are enough.
+- **A simple chain:** only one order is left. The semaphores have made the parallel program run one after the other.
+- **Write your own:** type the arrows of a question and compare the number of semaphores.
+
 ::::example{#ex-pg-min-sem level="medium" title="Minimum semaphores for a diamond plus a transitive edge" depth="standard"}
 Edges: S1→S2, S1→S3, S2→S4, S3→S4, S1→S4. Minimum semaphores?
 

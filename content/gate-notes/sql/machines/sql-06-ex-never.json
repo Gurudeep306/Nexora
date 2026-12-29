@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Who has booked nothing?",
+  "hint": "pid of booking is NOT NULL, so this list is safe.",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT pid, name\nFROM passenger\nWHERE pid NOT IN (SELECT pid\n                  FROM booking)"
+  }
+}

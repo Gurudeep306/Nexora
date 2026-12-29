@@ -1,0 +1,12 @@
+/* Two photos on one clock, and the last vector instruction in numbers. */
+.pl-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.pl-two figure { margin: 0; }
+.pl-two figure > div { position: relative; overflow: hidden; border-radius: var(--r-sm); background: #111; }
+.pl-two canvas { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; image-rendering: pixelated; }
+.pl-two figure > div > i { position: absolute; box-shadow: 0 0 0 2px #7cc4ff; }
+.pl-two figcaption { margin: 6px 0 0; color: var(--text-2); font: 400 var(--t-sm)/1.45 var(--font-ui); font-variant-numeric: tabular-nums; text-align: left; }
+.pl-two figcaption b { display: block; color: var(--text); font-weight: 600; }
+.pl-lanes { display: grid; gap: 3px; align-items: center; margin-top: 14px; font-size: 12px; }
+.pl-lanes span { padding-right: 8px; color: var(--text-2); white-space: nowrap; }
+.pl-lanes b { display: grid; place-items: center; min-height: 28px; border-radius: 4px; background: var(--surface-2); font: 500 12px/1 var(--font-code); }
+@container (max-width: 560px) { .pl-two { gap: 8px; } .pl-lanes { gap: 2px; } .pl-lanes b { font-size: 11px; letter-spacing: -.04em; } .pl-lanes:has(> :nth-child(40)) b { min-height: 24px; font-size: 0; } }

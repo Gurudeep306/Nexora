@@ -1,0 +1,12 @@
+{
+  "kind": "computer",
+  "view": "modern/neighbours",
+  "title": "Two cores, two counters",
+  "wide": true,
+  "hint": "Move the counters apart.",
+  "data": {
+    "rounds": 5,
+    "own": 1,
+    "far": 40
+  }
+}

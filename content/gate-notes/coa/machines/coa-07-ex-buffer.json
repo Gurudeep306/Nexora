@@ -1,0 +1,32 @@
+{
+ "kind": "computer",
+ "view": "pipeline/uneven",
+ "title": "Beside the stage, or in it",
+ "data": {
+  "machine": {
+   "stages": [
+    "S1",
+    "S2",
+    "S3"
+   ],
+   "read": "S1",
+   "work": "S3",
+   "mem": "",
+   "write": "S3",
+   "buffers": true
+  },
+  "programs": [
+   {
+    "name": "The table",
+    "lines": [
+     "I1: 1 2 1",
+     "I2: 1 1 1",
+     "I3: 2 1 1"
+    ]
+   }
+  ],
+  "toggles": [
+   "buffers"
+  ]
+ }
+}

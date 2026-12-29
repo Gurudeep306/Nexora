@@ -1,0 +1,11 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Who has booked every train from Delhi?",
+  "hint": "Three trains leave Delhi. Whose group has three different ones?",
+  "data": {
+    "db": "railway",
+    "rows": 6,
+    "sql": "SELECT b.pid\nFROM booking b\nJOIN train t ON t.train_no = b.train_no\nWHERE t.from_code = 'NDLS'\nGROUP BY b.pid\nHAVING count(DISTINCT b.train_no) = 3"
+  }
+}

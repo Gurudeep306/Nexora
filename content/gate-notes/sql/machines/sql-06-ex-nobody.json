@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Departments without a student",
+  "hint": "Zoya has no department. Does that disturb the test?",
+  "data": {
+    "db": "college",
+    "sql": "SELECT d.dept_id, d.name\nFROM department d\nWHERE NOT EXISTS (SELECT 1\n                  FROM student s\n                  WHERE s.dept_id = d.dept_id)"
+  }
+}

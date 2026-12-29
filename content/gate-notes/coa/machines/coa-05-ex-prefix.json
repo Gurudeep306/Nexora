@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "alu/divide",
+ "title": "14 ÷ 4",
+ "wide": true,
+ "data": {
+  "x": 14,
+  "d": 4,
+  "board": false,
+  "ways": false
+ }
+}

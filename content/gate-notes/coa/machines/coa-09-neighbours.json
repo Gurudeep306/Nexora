@@ -1,0 +1,18 @@
+{
+ "kind": "computer",
+ "view": "cache/run",
+ "title": "A miss brings the neighbours along",
+ "hint": "Tap a block in memory, or write your own words.",
+ "wide": true,
+ "data": {
+  "tries": [
+   "0, 1, 2, 3, 16, 17, 0, 1",
+   "0, 4, 8, 12, 16, 0",
+   "5, 5, 5, 6, 7, 8"
+  ],
+  "lines": 4,
+  "ways": 4,
+  "per": 4,
+  "memory": 8
+ }
+}

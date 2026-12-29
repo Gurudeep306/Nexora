@@ -1,0 +1,177 @@
+'use strict';
+// Operating Systems figures (docs/gate/os/LIVE.md): every figure is sound for everything it offers, stands
+// inside its stage at every width, and moves without a jump from step to step.
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { pathToFileURL } = require('node:url');
+const root = path.join(__dirname, '..');
+const dir = path.join(root, 'content/gate-notes/os/machines');
+const load = (f) => import(pathToFileURL(path.join(root, 'client/src/motion', f)).href);
+const files = () => fs.readdirSync(dir).map((f) => [f.replace('.json', ''), JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))]).filter(([, v]) => v.kind === 'system');
+
+/** The box of an item, near enough for "is it on the stage"; null for what has no box of its own. */
+const box = (it) => {
+  if (['rect', 'tex', 'window'].includes(it.k)) return [it.x, it.y, it.x + it.w, it.y + it.h];
+  if (it.k === 'part') return [it.x - 26, it.y - 20, it.x + 26, it.y + 20];
+  if (it.k === 'point') return [it.x - 5, it.y - 5, it.x + 5, it.y + 5];
+  if (it.k === 'path') {
+    const n = it.d.match(/-?\d+(\.\d+)?/g).map(Number);
+    const [x, y] = [n.filter((_, i) => i % 2 === 0), n.filter((_, i) => i % 2)];
+    return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)];
+  }
+  return null;
+};
+
+test('every figure and every scene is sound for everything it offers', async () => {
+  const [{ systemProblems }, { withScenes }] = await Promise.all(['system/spec.ts', 'network/spec.ts'].map(load));
+  const all = new Map(files());
+  assert.ok(all.size);
+  for (const [name, spec] of all) {
+    assert.deepEqual(systemProblems(spec), [], name);
+    assert.deepEqual(withScenes(spec, (n) => all.get(n)).problems, [], name);
+  }
+});
+
+// The words of a failure are made only when one happens: these checks run for every shape in every frame.
+const ok = (fine, say) => { if (!fine) assert.fail(say()); };
+
+test('nothing leaves the stage, no two things share an id, and every move is smooth', async () => {
+  const [C, S, V, P, L, B] = await Promise.all(['system/spec.ts', 'network/spec.ts', 'compiler/view.ts', 'network/picture.ts', 'network/panels/index.ts', 'network/between.ts'].map(load));
+  for (const [name, spec] of files()) {
+    if (!spec.view) continue;
+    const view = S.viewIn(C.MODULES, spec.view), data = spec.data ?? {};
+    if (!view.make) continue;
+    for (const input of V.offered(view.controls?.(data) ?? [])) {
+      const run = view.make(data, input);
+      if (!P.isNet(run)) continue;
+      for (const w of [spec.wide ? S.PHONE_WIDE : S.PHONE, 640, 860]) {
+        const lay = L.layoutNet(run.panels, w);
+        const at = (i) => `${name} ${JSON.stringify(input)} at ${w} px, step ${i + 1}`;
+        lay.steps.forEach((items, i) => {
+          ok(new Set(items.map((x) => x.id)).size === items.length, () => `${at(i)}: an id is used twice: ${items.map((x) => x.id).find((x, k, a) => a.indexOf(x) !== k)}`);
+          ok(items.length <= 320, () => `${at(i)}: ${items.length} shapes`);
+          for (const it of items) {
+            const b = box(it);
+            // Only the empty rim of a circuit board (RIM, 0.6 of a 10 px unit) may be cut off at the sides.
+            const side = it.id.endsWith('.bench') ? 6.1 : 3;
+            ok(!b || (b.every(Number.isFinite) && b[0] >= -side && b[1] >= -3 && b[2] <= w * 1.09 + side && b[3] <= lay.h + 4), () => `${at(i)}: ${it.id} is off the stage: ${b}`);
+          }
+          if (!i) return;
+          const move = B.change(lay.steps[i - 1], items);
+          ok(move.ms <= 2200, () => `${at(i)}: takes ${move.ms} ms`);
+          // Starts at the old picture, ends at the new one.
+          const [first, last] = [move.at(0), move.at(move.ms)];
+          const [was, will] = [B.still(lay.steps[i - 1]), B.still(items)];
+          for (const [id, p] of will) for (const k of ['x', 'y', 'w', 'h', 'o']) if (p[k] !== undefined) ok(Math.abs(last.get(id)[k] - p[k]) < 0.2, () => `${at(i)}: ${id} ends at the wrong ${k}`);
+          for (const [id, p] of was) if (first.get(id)?.o === 1) ok(Math.hypot(first.get(id).x - p.x, first.get(id).y - p.y) < 0.2, () => `${at(i)}: ${id} jumps when the step begins`);
+          // One frame of a 60 Hz screen never carries a visible thing further than this.
+          let old = first;
+          for (let ms = 16; ms <= move.ms; ms += 16) {
+            const now = move.at(ms);
+            for (const [id, p] of now) {
+              const q = old.get(id);
+              if (p.o > 0.3 && q.o > 0.3) ok(Math.hypot(p.x - q.x, p.y - q.y) < 40, () => `${at(i)}: ${id} jumps ${Math.round(Math.hypot(p.x - q.x, p.y - q.y))} px at ${ms} ms`);
+            }
+            old = now;
+          }
+        });
+      }
+    }
+  }
+});
+
+test('what the places panel must not do is refused', async () => {
+  const [S, P] = await Promise.all(['network/spec.ts', 'system/picture.ts', 'system/spec.ts'].map(load));
+  const places = [{ id: 'q', name: 'Queue', slots: 2 }, { id: 'c', name: 'Processor', slots: 1, look: 'cpu' }];
+  const said = (more) => { const s = P.system('x'); s.step('Title', 'Why.', [{ id: 'p', kind: 'places', places, wide: [['q', 'c']], narrow: [['q'], ['c']], jobs: [], ...more }]); return S.runProblems(s.done(), S.PHONE).join('\n'); };
+  assert.equal(said({ jobs: [{ id: 'a', name: 'A', at: 'q', slot: 0, left: 2, total: 4 }] }), '');
+  assert.match(said({ jobs: [{ id: 'a', name: 'A', at: 'z', slot: 0 }] }), /does not exist/);
+  assert.match(said({ jobs: [{ id: 'a', name: 'A', at: 'c', slot: 1 }] }), /room for 1/);
+  assert.match(said({ jobs: [{ id: 'a', name: 'A', at: 'q', slot: 0 }, { id: 'b', name: 'B', at: 'q', slot: 0 }] }), /one slot/);
+  assert.match(said({ narrow: [['q']] }), /every place once/);
+});
+
+test('the numbers a lesson tells about a live figure are the numbers the figure shows', async () => {
+  const [{ views }] = await Promise.all(['system/views/sched.ts'].map(load));
+  const all = new Map(files());
+  const lesson = (n) => fs.readdirSync(path.join(root, 'content/gate-notes/os/02-cpu-scheduling')).filter((f) => f.startsWith(n)).map((f) => fs.readFileSync(path.join(root, 'content/gate-notes/os/02-cpu-scheduling', f), 'utf8'))[0];
+  const last = (name, input) => {
+    const { view, data } = all.get(name);
+    const v = views[view.split('/')[1]];
+    const base = Object.fromEntries(v.controls(data).map((c) => [c.key, c.kind === 'lines' ? c.tries[0].lines.join('\n') : c.kind === 'choice' ? c.value ?? c.options[0][0] : c.kind === 'text' ? c.tries[0] : String(c.value)]));
+    const program = data.programs?.find((p) => p.name === input.program);
+    const s = v.make(data, { ...base, ...(program ? { jobs: program.lines.join('\n'), tasks: program.lines.join('\n') } : {}), ...input });
+    return JSON.stringify(s);
+  };
+  for (const [n, name, input, shown, told] of [
+    ['01', 'os-02-fcfs', { program: 'Long one first' }, 'Mean waiting time 10.5', 'mean waiting time is 10.5'],
+    ['01', 'os-02-fcfs', { program: 'Long one last' }, 'Mean waiting time 2.75', 'falls to 2.75'],
+    ['02', 'os-02-shortest', {}, 'Mean waiting time 3"', 'Mean waiting time: 3.'],
+    ['02', 'os-02-shortest', { policy: 'sjf' }, 'Mean waiting time 4"', 'The mean rises to 4.'],
+    ['02', 'os-02-guess', { bursts: '3 3 3 12 12 12 12', alpha: '0.2' }, 'Burst 7 takes 12; the next guess is 9.362', 'still only about 9.4'],
+    ['02', 'os-02-guess', { bursts: '3 3 3 12 12 12 12', alpha: '0.9' }, 'Burst 4 takes 12; the next guess is 11.101', 'jumps to 11.1'],
+    ['04', 'os-02-priority', {}, 'Mean waiting time 3.5', 'Mean waiting time: 3.5'],
+    ['04', 'os-02-priority', { policy: 'prio' }, 'Mean waiting time 4.75', 'rises to 4.75'],
+    ['04', 'os-02-aging', { every: '2' }, 'At 8, L runs at last', 'reaches 1 at time 8'],
+    ['04', 'os-02-aging', { every: '4' }, 'At 16, L runs at last', 'but only at 16'],
+    ['05', 'os-02-cores', {}, 'The last one ends at 11', 'the last one ends at 11'],
+    ['05', 'os-02-cores', { order: 'lpt' }, 'The last one ends at 9', 'longest first it ends at 9'],
+    ['05', 'os-02-cores', { program: 'Longest first is not best' }, 'The last one ends at 9', 'the given order ends at 9'],
+    ['05', 'os-02-cores', { program: 'Longest first is not best', order: 'lpt' }, 'The last one ends at 11', 'longest first only at 11'],
+    ['06', 'os-02-deadlines', {}, 'T2 misses its deadline at 7', 'T2 misses its deadline at 7'],
+    ['06', 'os-02-deadlines', { policy: 'edf' }, 'Every deadline is met up to 35', 'every deadline is met up to 35'],
+  ]) {
+    const got = last(name, input);
+    assert.ok(got.includes(shown), `${name} ${JSON.stringify(input)} does not show “${shown}”`);
+    assert.ok(lesson(n).includes(told), `lesson ${n} does not say “${told}”`);
+  }
+});
+
+test('threads: what the lessons tell is what the figures show, and a tap goes on from the picture on screen', async () => {
+  const { views } = await load('system/views/sync.ts');
+  const all = new Map(files());
+  const folder = path.join(root, 'content/gate-notes/os/03-synchronisation');
+  const lesson = (n) => fs.readFileSync(path.join(folder, fs.readdirSync(folder).find((f) => f.startsWith(n))), 'utf8');
+  const make = (name, program, more = {}) => {
+    const { view, data } = all.get(name);
+    const p = data.programs.find((x) => x.name === program).lines.join('\n');
+    return views[view.split('/')[1]].make(data, { program: p, arrows: p, order: '', ...more });
+  };
+  const rows = (run) => run.panels.at(-1).find((p) => p.kind === 'picks').rows.map((r) => `${r.name}: ${r.v}`);
+  for (const [n, name, program, shown, told] of [
+    ['01', 'os-03-race', 'Both add 1', 'x = 2: 2 of 20 orders', 'That is 2 of the 20 orders'],
+    ['02', 'os-03-locks', 'Taking turns', 'Progress: broken', '**Taking turns** breaks progress'],
+    ['02', 'os-03-locks', 'Flags only', 'Progress: broken', '**Flags only** breaks progress after four moves'],
+    ['02', 'os-03-locks', 'Two lines swapped', 'Mutual exclusion: broken', 'Both get in after six moves'],
+    ['02', 'os-03-locks', 'Test and set', 'Bounded waiting: broken', 'breaks only bounded waiting'],
+    ['03', 'os-03-semaphores', 'B, then C, then A', 'prints BCA: 28 of 28 orders', 'All 28 orders print BCA'],
+    ['03', 'os-03-semaphores', 'Opposite order', 'Stuck for ever: 4 of 18 orders', '4 of the 18 orders end in a deadlock'],
+    ['04', 'os-03-buffer', 'Lock first, then wait', 'Nobody waits for ever: broken', 'The cook sleeps with the mutex in its hand'],
+    ['04', 'os-03-buffer', 'No mutex', 'One hand at a time: broken', 'both have a hand on the shelf at once'],
+    ['05', 'os-03-arrows', 'GATE 1993', 'Orders still possible: 19', '19 are left'],
+    ['05', 'os-03-arrows', 'GATE 1993', 'Semaphores needed: 7', '7 arrows, 7 semaphores'],
+    ['05', 'os-03-arrows', 'One arrow too many', 'Semaphores needed: 4', '4 semaphores are enough'],
+  ]) {
+    assert.ok(rows(make(name, program)).includes(shown), `${name}, ${program}: ${rows(make(name, program)).join(' | ')}`);
+    assert.ok(lesson(n).includes(told), `lesson ${n} does not say “${told}”`);
+  }
+  assert.ok(rows(make('os-03-locks', 'Peterson')).every((r) => r.endsWith('holds')));
+  assert.equal(make('os-03-locks', 'Flags only').frames.length, 5);
+  assert.equal(make('os-03-locks', 'Two lines swapped').frames.length, 7);
+  // The key under a thread: one move more, everything before it as it was.
+  let run = make('os-03-race', 'Both add 1');
+  let order = '';
+  for (const i of [0, 1, 1, 0, 1, 0]) {
+    const at = run.at ?? 0;
+    order = run.panels[at].find((p) => p.kind === 'threads').cols[i].key.set.value;
+    const next = make('os-03-race', 'Both add 1', { order });
+    assert.equal(next.at, at + 1);
+    assert.deepEqual(next.panels[at].find((p) => p.kind === 'shared'), run.panels[at].find((p) => p.kind === 'shared'));
+    run = next;
+  }
+  assert.equal(run.frames.at(-1).note.title, 'A: x = R1');
+  // An order made for one program means nothing in another.
+  assert.equal(make('os-03-race', 'GATE 2015', { order }).at, undefined);
+});

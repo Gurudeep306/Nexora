@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "disk/spin",
+ "title": "A fast disk",
+ "hint": "Slow it down to 3600.",
+ "data": {
+  "rpm": 15000,
+  "seek": 3,
+  "sectors": 400,
+  "bytes": 512
+ }
+}

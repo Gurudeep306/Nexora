@@ -1,0 +1,21 @@
+{
+ "kind": "computer",
+ "view": "memory/lines",
+ "title": "Count the wires",
+ "hint": "Double the words, and one wire is added.",
+ "wide": true,
+ "data": {
+  "words": [
+   16384,
+   32768,
+   65536,
+   1048576,
+   1073741824
+  ],
+  "bits": [
+   8,
+   16,
+   32
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "One total for each way to pay",
+  "hint": "A refund is a negative amount. It is added like all others.",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT method, count(*), sum(amount)\nFROM payment\nGROUP BY method\nORDER BY method"
+  }
+}

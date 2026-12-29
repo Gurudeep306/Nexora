@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "speed/part",
+ "title": "Only one piece shrinks",
+ "wide": true,
+ "hint": "Go up to 20 times as fast. Which piece decides now?",
+ "data": {
+  "share": 60,
+  "by": 3,
+  "most": 20
+ }
+}

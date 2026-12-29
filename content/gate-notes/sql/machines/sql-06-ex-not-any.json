@@ -1,0 +1,21 @@
+{
+  "kind": "sql",
+  "view": "nested/line",
+  "title": "<> ANY is not the same as NOT IN",
+  "hint": "x = 1180 is on the list. Is it <> ANY of them?",
+  "data": {
+    "lists": [
+      {
+        "name": "1180 and 1490",
+        "of": [
+          1180,
+          1490
+        ]
+      }
+    ],
+    "x": 1180,
+    "max": 2500,
+    "op": "<>",
+    "all": false
+  }
+}

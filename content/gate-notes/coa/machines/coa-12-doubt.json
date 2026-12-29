@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "revision/doubt",
+ "title": "Which of the two is right?",
+ "wide": true,
+ "hint": "Try the tiny case on paper before you go on.",
+ "data": {
+  "about": [
+   "pipe",
+   "sets",
+   "average",
+   "amdahl"
+  ]
+ }
+}

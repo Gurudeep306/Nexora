@@ -28,6 +28,12 @@ export function courseOfTopic(id: string): { label: string; home: string; tree?:
   const c = isAiTopic(id) ? aiCourseOf(id) : null
   return c ? { label: c.title, home: `/learn/ai-courses/${c.id}` } : { label: 'DSA course', home: '/courses/dsa', tree: '/courses/dsa?view=contents' }
 }
+/** The breadcrumbs between "Courses" and a topic. */
+export function courseTrail(id: string): { label: string; to: string }[] {
+  if (isPlTopic(id)) return [{ label: 'Languages', to: '/learn/languages' }]
+  const c = isAiTopic(id) ? aiCourseOf(id) : null
+  return c ? [{ label: 'AI courses', to: '/learn/ai-courses' }, { label: c.title, to: `/learn/ai-courses/${c.id}` }] : [{ label: 'DSA', to: '/courses/dsa' }]
+}
 /** "Chapter n": the topic's place in its course (1-based). */
 export function chapterNumber(id: string): number {
   const pl = plPlace(id)

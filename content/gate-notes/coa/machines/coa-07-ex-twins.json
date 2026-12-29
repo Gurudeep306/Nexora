@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "pipeline/split",
+ "title": "Two slowest stages",
+ "data": {
+  "tries": [
+   "9 9 4"
+  ],
+  "latch": 0,
+  "cut": 1
+ }
+}

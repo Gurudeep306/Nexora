@@ -1,0 +1,20 @@
+{
+ "kind": "computer",
+ "view": "logic/names",
+ "title": "Seven days, three bits",
+ "rest": "last",
+ "hint": "With 2 bits four days have a code, and three have none.",
+ "data": {
+  "bits": 3,
+  "most": 3,
+  "things": [
+   "Monday",
+   "Tuesday",
+   "Wednesday",
+   "Thursday",
+   "Friday",
+   "Saturday",
+   "Sunday"
+  ]
+ }
+}

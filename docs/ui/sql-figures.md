@@ -9,6 +9,7 @@ PostgreSQL (PGlite, Apache-2.0) runs in the reader's browser, so what a lesson s
 | A story on tables: a first idea, a mistake, arrows between rows | a figure with `story/tell` | 3 |
 | Two queries that look alike | a figure with `compare/two` | 4 |
 | Statements that change tables, or fail | a figure with `change/script` | 5 |
+| Two people on one database: who sees what, who waits, a deadlock | a figure with `sessions/run` | 5b |
 | A query in the text with its result, to change and run | `:::sql` | 7 |
 | A problem the reader solves by writing SQL | `:::solve` and `problems.json` | 8 |
 
@@ -91,6 +92,23 @@ Rows that only one of them has are coloured by the build. `"first": ["r", "s"]` 
 
 New rows and changed cells are lit, rows that go turn grey once, and an error stands there in PostgreSQL's words.
 
+## 5b. Two sessions: `sessions/run`
+
+PostgreSQL in the browser has one connection, so NexoraDB runs these figures. What each session sees, waits for or is refused is worked out, never typed.
+
+```json
+{ "kind": "sql", "view": "sessions/run", "title": "Who has to wait?", "wide": true,
+  "data": { "setup": "CREATE TABLE …; INSERT …;", "who": ["Asha", "Ravi"], "watch": "SELECT * FROM account ORDER BY id",
+            "start": "What the reader sees first.", "locks": true,
+            "steps": [{ "by": 0, "sql": "BEGIN; UPDATE …", "title": "Asha changes row 1", "why": "One or two sentences." }] } }
+```
+
+- `by` is a place in `who`. Names have at most six letters, or they touch the clock on a phone. `"sql": "CRASH"` restarts the server.
+- `watch` reads one table, ordered by its first column, which names the rows.
+- `levels`: isolation levels the reader can choose. A step says something else at another level with `"at": { "repeatable read": { "title", "why" } }`.
+- `locks: true` adds a column with the holder of each row. `show: "circle"` draws who holds and who waits; it needs exactly two rows.
+- After a change run `python3 content/gate-notes/_checks/sql/ch10_sessions.py`: it plays every such figure in two connections of a real PostgreSQL server and compares each step.
+
 ## 6. A view of your own
 
 When none of the four fits (an index as a tree, two sessions side by side, a calendar), write a view in **your part's file**
@@ -117,6 +135,17 @@ When none of the four fits (an index as a tree, two sessions side by side, a cal
 | `rows/like` | types a LIKE pattern and sees which piece covers which letters | `asks.names`, `tries`, what each try finds in `asks` by its number |
 | `rows/sort` | picks two sort keys; frames for the first, the second sorts inside | `asks.start`, `"0a"` (first key), `"0b"` (both), `variants`: `[{ name, by, one, two }]` |
 | `rows/branches` | follows each row to the first true branch of a CASE | `asks` by number with the columns `hit` and `label`; `variants`: `[{ name, branches, end }]` |
+
+**Views for joins** (`views/joins.ts`; copy the example file and change the queries):
+
+| View | Shows | Example |
+|---|---|---|
+| `joins/path` | the tables as a map, the foreign keys as arrows, and the joins along the path of a question the reader picks | `sql-04-m-path` |
+| `joins/kinds` | one pair of tables under JOIN, LEFT, RIGHT and FULL | `sql-04-o-kinds` |
+| `joins/climb` | a tree (managers); each self join is one step up | `sql-04-e-climb` |
+| `joins/ways` | rows as arrows; the join as two-step ways, counted at each place in the middle | `sql-04-c-ways` |
+| `joins/bands` | a number that falls into one band, with `BETWEEN` or half-open | `sql-04-b-bands` |
+| `joins/overlap` | a new booking against the ones that are there | `sql-04-d-overlap` |
 
 **Limits, checked by the build:** 14 steps, 3 panels a step, title 60 letters, reason 260, hint 160. It must fit a stage of **238 px** (a folded example
 on a phone), or 328 px with `"wide": true` for a figure that is never folded. No text under 11 px.

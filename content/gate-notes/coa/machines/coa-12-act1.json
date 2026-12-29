@@ -1,0 +1,9 @@
+{
+ "kind": "computer",
+ "view": "revision/run",
+ "title": "The first instruction",
+ "wide": true,
+ "data": {
+  "act": 1
+ }
+}

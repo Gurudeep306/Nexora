@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Every booking finds its row",
+  "hint": "Two comparisons in ON. The rest is a join as you know it.",
+  "data": {
+    "setup": "CREATE TABLE cancelled (pnr integer, hours numeric);\nCREATE TABLE refund (from_h integer, to_h integer, percent integer);\nINSERT INTO cancelled VALUES (4107, 18), (4110, 60), (4113, 30);\nINSERT INTO refund VALUES (0, 12, 0), (12, 24, 50), (24, 48, 75), (48, 1000, 100);",
+    "sql": "SELECT c.pnr, r.percent\nFROM cancelled c\nJOIN refund r ON c.hours >= r.from_h\n             AND c.hours < r.to_h"
+  }
+}

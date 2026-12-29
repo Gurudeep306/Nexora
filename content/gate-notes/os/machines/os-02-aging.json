@@ -1,0 +1,2 @@
+{ "kind": "system", "view": "sched/age", "title": "One patient process, and a stream of important ones", "wide": true, "hint": "Set “Rises by 1 after waiting” to 0: L never gets the processor.",
+  "data": { "start": 5, "every": 2, "until": 20 } }

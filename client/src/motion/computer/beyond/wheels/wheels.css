@@ -1,0 +1,17 @@
+/* Number wheels of brass: the digit in the window is the one that counts. */
+.cw { container-type: inline-size; color: var(--text); font-family: var(--font-ui); }
+.cw-row { position: relative; aspect-ratio: 1560 / 600; max-width: 860px; margin: 0 auto 30px; border-radius: var(--r-md); background: #2b2016 center / 100% 100%; }
+.cw-wheel { position: absolute; top: 50%; width: 28.205%; padding: 0; border: 0; background: transparent; color: var(--text-2); font: 400 var(--t-sm) / 1.4 var(--font-ui); transform: translate(-50%, -50%); cursor: pointer; }
+.cw-wheel:nth-child(1) { left: 19.23%; }
+.cw-wheel:nth-child(2) { left: 50%; }
+.cw-wheel:nth-child(3) { left: 80.77%; }
+.cw-face { display: block; aspect-ratio: 1; background-size: 1000% 400%; /* only the wheel itself: the plate round it stays the one of the picture below */ mask-image: radial-gradient(circle closest-side, #000 91%, transparent 95%); } /* ink-allow gradient: a round mask, no colour */
+.cw-wheel > span:last-child { position: absolute; top: calc(100% + min(5.2cqw, 45px) + 5px); left: 0; right: 0; text-align: center; }
+.cw-wheel[data-carried] > span:last-child { color: var(--link); font-weight: 600; }
+.cw-wheel[data-carried]::after { content: ''; position: absolute; left: 41%; top: 6.5%; width: 18%; height: 22%; border-radius: 4px; box-shadow: 0 0 0 2px #5bb0ff, 0 0 14px 3px rgb(60 160 255 / .8); }
+.cw .cw-says { min-height: 3em; margin: 0; padding: 14px 0 8px; font-size: var(--t-ui); line-height: 1.5; text-align: left; }
+.cw-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+.cw-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 0; border-radius: var(--r-sm); background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--edge); color: var(--text); font: 500 var(--t-sm) var(--font-ui); cursor: pointer; }
+.cw button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+@media (pointer: coarse) { .cw-btn { min-height: 44px; } }
+@container (max-width: 420px) { .cw .cw-says { min-height: 6em; } }

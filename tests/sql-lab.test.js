@@ -86,3 +86,9 @@ test('an answer is judged by its rows, on every hidden table', async () => {
   assert.equal((await v('SELEC 1')).diff.kind, 'error');
   assert.equal((await v('')).ok, false);
 });
+
+test('each statement of a script says how many rows it changed itself', async () => {
+  await lab.open('CREATE TABLE t (x integer)');
+  const r = await lab.run('INSERT INTO t VALUES (1), (2); BEGIN; UPDATE t SET x = 5 WHERE x = 1; DELETE FROM t; COMMIT');
+  assert.deepEqual(r.outcomes.map((o) => o.changed), [2, 0, 1, 2, 0]);
+});

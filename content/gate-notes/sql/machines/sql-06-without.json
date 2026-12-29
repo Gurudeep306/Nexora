@@ -1,0 +1,27 @@
+{
+  "kind": "sql",
+  "view": "nested/division",
+  "title": "There is no train without a booking",
+  "hint": "Follow the open lines of the list.",
+  "data": {
+    "db": "railway",
+    "asks": {
+      "need": "SELECT t.train_no FROM train t WHERE t.from_code = 'NDLS' ORDER BY 1",
+      "who": "SELECT pid, name FROM passenger ORDER BY pid",
+      "have": "SELECT DISTINCT pid, train_no FROM booking ORDER BY 1, 2",
+      "answer": "SELECT p.pid, p.name\nFROM passenger p\nWHERE NOT EXISTS (\n  SELECT * FROM train t\n  WHERE t.from_code = 'NDLS'\n    AND NOT EXISTS (\n      SELECT * FROM booking b\n      WHERE b.pid = p.pid\n        AND b.train_no = t.train_no)) ORDER BY 1"
+    },
+    "names": [
+      "needed",
+      "passenger"
+    ],
+    "called": "name",
+    "query": "SELECT p.pid, p.name\nFROM passenger p\nWHERE NOT EXISTS (\n  SELECT * FROM train t\n  WHERE t.from_code = 'NDLS'\n    AND NOT EXISTS (\n      SELECT * FROM booking b\n      WHERE b.pid = p.pid\n        AND b.train_no = t.train_no))",
+    "lit": [
+      "SELECT * FROM train t\n  WHERE t.from_code = 'NDLS'",
+      "SELECT * FROM booking b\n      WHERE b.pid = p.pid\n        AND b.train_no = t.train_no"
+    ],
+    "start": "The first inner query makes this list. It is the same for every passenger: the trains from New Delhi.",
+    "end": "Asha and Divya pass. Read it from outside: there is no train from Delhi for which there is no booking of this passenger."
+  }
+}

@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "cache/run",
+ "title": "Every fourth word",
+ "hint": "Each step lands in a new block.",
+ "data": {
+  "tries": [
+   "0, 4, 8, 12, 16, 20",
+   "0, 2, 4, 6, 8, 10"
+  ],
+  "lines": 4,
+  "ways": 4,
+  "per": 4
+ }
+}

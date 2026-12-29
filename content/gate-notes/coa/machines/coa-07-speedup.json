@@ -1,0 +1,16 @@
+{
+ "kind": "computer",
+ "view": "pipeline/speedup",
+ "title": "Two machines, one ruler of time",
+ "wide": true,
+ "hint": "Uneven stages and a slow latch both eat the gain.",
+ "data": {
+  "tries": [
+   "5 6 11 8",
+   "10 10 10",
+   "2 2 9 2"
+  ],
+  "latch": 1,
+  "n": 100
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "kind": "computer",
+ "view": "cache/array",
+ "title": "Sixteen words, two sizes of a block",
+ "hint": "Choose 4 or 8 words in a block. The cache keeps its size.",
+ "data": {
+  "rows": 1,
+  "cols": 16,
+  "per": 4,
+  "perOf": [
+   4,
+   8
+  ],
+  "lines": 4
+ }
+}

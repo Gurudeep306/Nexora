@@ -1,0 +1,91 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "One message, two lists",
+  "hint": "Who stands on both?",
+  "data": {
+    "db": "railway",
+    "asks": {
+      "a": "SELECT p.pid, p.name\nFROM booking b\nJOIN passenger p ON p.pid = b.pid\nWHERE b.train_no = 29101 ORDER BY 1",
+      "b": "SELECT p.pid, p.name\nFROM booking b\nJOIN passenger p ON p.pid = b.pid\nWHERE b.train_no = 29205 ORDER BY 1",
+      "u": "SELECT p.pid, p.name\nFROM booking b\nJOIN passenger p ON p.pid = b.pid\nWHERE b.train_no = 29101 UNION SELECT p.pid, p.name\nFROM booking b\nJOIN passenger p ON p.pid = b.pid\nWHERE b.train_no = 29205 ORDER BY 1",
+      "i": "SELECT p.pid, p.name\nFROM booking b\nJOIN passenger p ON p.pid = b.pid\nWHERE b.train_no = 29101 INTERSECT SELECT p.pid, p.name\nFROM booking b\nJOIN passenger p ON p.pid = b.pid\nWHERE b.train_no = 29205 ORDER BY 1",
+      "e": "SELECT p.pid, p.name\nFROM booking b\nJOIN passenger p ON p.pid = b.pid\nWHERE b.train_no = 29101 EXCEPT SELECT p.pid, p.name\nFROM booking b\nJOIN passenger p ON p.pid = b.pid\nWHERE b.train_no = 29205 ORDER BY 1"
+    },
+    "steps": [
+      {
+        "title": "Two trains are late today",
+        "text": "The office has two lists: who booked 29101, and who booked 29205.",
+        "show": [
+          {
+            "of": "a",
+            "name": "train_29101"
+          },
+          {
+            "of": "b",
+            "name": "train_29205"
+          }
+        ]
+      },
+      {
+        "title": "Two people stand on both lists",
+        "text": "Asha and Divya have booked both trains. They should not get the same message twice.",
+        "show": [
+          {
+            "of": "a",
+            "name": "train_29101",
+            "lit": {
+              "1": "now",
+              "5": "now"
+            }
+          },
+          {
+            "of": "b",
+            "name": "train_29205",
+            "lit": {
+              "1": "now",
+              "5": "now"
+            }
+          }
+        ],
+        "links": [
+          [
+            "a:1",
+            "b:1"
+          ],
+          [
+            "a:5",
+            "b:5"
+          ]
+        ],
+        "result": "4 + 3 lines, 5 people"
+      },
+      {
+        "title": "On one list or on the other: UNION",
+        "text": "Everybody once. That is the list for the message.",
+        "show": [
+          {
+            "of": "u",
+            "name": "either"
+          }
+        ],
+        "result": "5 rows"
+      },
+      {
+        "title": "On both, or only on the first",
+        "text": "INTERSECT finds the people with two late trains. EXCEPT finds who has booked 29101 but not 29205.",
+        "show": [
+          {
+            "of": "i",
+            "name": "both"
+          },
+          {
+            "of": "e",
+            "name": "only the first"
+          }
+        ],
+        "result": "2 rows and 2 rows"
+      }
+    ]
+  }
+}

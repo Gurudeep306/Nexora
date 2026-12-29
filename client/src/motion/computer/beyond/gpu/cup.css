@@ -1,0 +1,12 @@
+/* The cup of lesson 15-01. */
+.cup-stage { overflow: hidden; border-radius: var(--r-md); background: #15171b; }
+.cup-stage canvas, .cup-stage img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; aspect-ratio: 4 / 3; cursor: grab; touch-action: pan-y; }
+.cup-stage canvas:active { cursor: grabbing; }
+.cup-stage[data-coarse] canvas { image-rendering: pixelated; }
+.cup-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-top: 10px; }
+.cup-tabs button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 6px; border: 0; border-radius: var(--r-sm); background: var(--surface-2); color: var(--text-2); font: 500 var(--t-sm) var(--font-ui); cursor: pointer; }
+.cup-tabs button b { font-weight: 500; opacity: .7; }
+.cup-tabs button[aria-pressed='true'] { background: var(--text); color: var(--bg); }
+.cup-turn { display: flex; align-items: center; gap: 12px; margin-top: 6px; color: var(--text-2); font-size: var(--t-sm); }
+.cup-turn input { flex: 1; max-width: 320px; accent-color: var(--text); }
+@container (max-width: 560px) { .cup-tabs { grid-template-columns: repeat(6, minmax(0, 1fr)); } .cup-tabs button { grid-column: span 2; min-height: 44px; } .cup-tabs button:nth-child(n + 4) { grid-column: span 3; } }

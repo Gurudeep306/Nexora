@@ -1,0 +1,70 @@
+{
+ "kind": "computer",
+ "view": "course/map",
+ "title": "Where each chapter lives",
+ "wide": true,
+ "data": {
+  "chapters": [
+   {
+    "id": "01-from-a-switch",
+    "n": 1,
+    "title": "From a switch to a memory"
+   },
+   {
+    "id": "02-the-whole-computer",
+    "n": 2,
+    "title": "The whole computer"
+   },
+   {
+    "id": "03-performance",
+    "n": 3,
+    "title": "How fast is it?"
+   },
+   {
+    "id": "04-instructions",
+    "n": 4,
+    "title": "Instructions"
+   },
+   {
+    "id": "05-alu-design",
+    "n": 5,
+    "title": "Building the ALU"
+   },
+   {
+    "id": "06-datapath-and-control",
+    "n": 6,
+    "title": "Data path and control"
+   },
+   {
+    "id": "07-pipelining",
+    "n": 7,
+    "title": "Pipelining"
+   },
+   {
+    "id": "08-main-memory",
+    "n": 8,
+    "title": "Main memory"
+   },
+   {
+    "id": "09-cache",
+    "n": 9,
+    "title": "Cache memory"
+   },
+   {
+    "id": "10-storage-and-virtual-memory",
+    "n": 10,
+    "title": "Disk and virtual memory"
+   },
+   {
+    "id": "11-input-output",
+    "n": 11,
+    "title": "Input and output"
+   },
+   {
+    "id": "12-revision",
+    "n": 12,
+    "title": "The whole machine"
+   }
+  ]
+ }
+}

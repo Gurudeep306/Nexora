@@ -1,0 +1,25 @@
+{
+ "kind": "computer",
+ "view": "cache/entry",
+ "title": "Tag, valid and dirty",
+ "data": {
+  "bits": 32,
+  "size": 16384,
+  "block": 64,
+  "ways": 2,
+  "extra": [
+   {
+    "name": "Valid",
+    "short": "V",
+    "bits": 1,
+    "why": "It says whether the line holds anything at all."
+   },
+   {
+    "name": "Dirty",
+    "short": "D",
+    "bits": 1,
+    "why": "Write back needs it: the line is newer than memory."
+   }
+  ]
+ }
+}

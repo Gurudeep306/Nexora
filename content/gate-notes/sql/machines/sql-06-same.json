@@ -1,0 +1,28 @@
+{
+  "kind": "sql",
+  "view": "nested/division",
+  "title": "Train 29101, and no other one",
+  "hint": "A plus sign means: too much.",
+  "data": {
+    "db": "railway",
+    "asks": {
+      "need": "SELECT train_no FROM train WHERE train_no = 29101",
+      "who": "SELECT pid, name FROM passenger ORDER BY pid",
+      "have": "SELECT DISTINCT pid, train_no FROM booking ORDER BY 1, 2",
+      "answer": "SELECT p.pid, p.name\nFROM passenger p\nWHERE EXISTS (\n  SELECT * FROM booking b\n  WHERE b.pid = p.pid\n    AND b.train_no = 29101)\nAND NOT EXISTS (\n  SELECT * FROM booking b\n  WHERE b.pid = p.pid\n    AND b.train_no <> 29101) ORDER BY 1"
+    },
+    "names": [
+      "needed",
+      "passenger"
+    ],
+    "called": "name",
+    "query": "SELECT p.pid, p.name\nFROM passenger p\nWHERE EXISTS (\n  SELECT * FROM booking b\n  WHERE b.pid = p.pid\n    AND b.train_no = 29101)\nAND NOT EXISTS (\n  SELECT * FROM booking b\n  WHERE b.pid = p.pid\n    AND b.train_no <> 29101)",
+    "lit": [
+      "b.train_no = 29101",
+      "b.train_no <> 29101"
+    ],
+    "start": "The list has one line. Now nothing may be missing, and nothing else may be there.",
+    "end": "Only passenger 6. Asha, Divya and the other Ravi have 29101 too, but not only this one.",
+    "only": true
+  }
+}

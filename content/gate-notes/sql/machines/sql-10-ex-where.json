@@ -1,0 +1,37 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "A DELETE without WHERE, taken back",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer); INSERT INTO account VALUES (1, 'Asha', 500), (2, 'Ravi', 300);",
+  "script": [
+   "BEGIN",
+   "DELETE FROM account",
+   "ROLLBACK",
+   "DELETE FROM account WHERE id = 2"
+  ],
+  "watch": {
+   "account": "SELECT * FROM account ORDER BY id"
+  },
+  "start": "Only Ravi's account should be closed.",
+  "say": [
+   [
+    "First open a transaction",
+    "A careful person types this before any DELETE by hand."
+   ],
+   [
+    "The WHERE is missing",
+    "The answer says DELETE 2, and only one row was meant. This number is the warning."
+   ],
+   [
+    "Take it back",
+    "Every change since BEGIN is undone. Both rows are there again, exactly as before."
+   ],
+   [
+    "Now the right one",
+    "DELETE 1: the number that was expected."
+   ]
+  ]
+ }
+}

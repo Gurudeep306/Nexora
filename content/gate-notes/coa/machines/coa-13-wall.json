@@ -1,0 +1,10 @@
+{
+  "kind": "computer",
+  "view": "evolution/wall",
+  "title": "What happens when everything shrinks",
+  "wide": true,
+  "hint": "Choose when the voltage stops falling, and what the clock does then.",
+  "data": {
+    "steps": 7
+  }
+}

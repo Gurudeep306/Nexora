@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "control/gcd",
+ "title": "A loop with a subtractor",
+ "wide": true,
+ "data": {
+  "tries": [
+   "18 12",
+   "21 15",
+   "9 9"
+  ]
+ }
+}

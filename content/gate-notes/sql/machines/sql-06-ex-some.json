@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "More than somebody in CS, but not from CS",
+  "hint": "CS pays 90000, 70000 and 70000.",
+  "data": {
+    "db": "college",
+    "sql": "SELECT name, dept_id, salary\nFROM teacher\nWHERE dept_id <> 'CS'\n  AND salary > ANY (SELECT salary\n                    FROM teacher\n                    WHERE dept_id = 'CS')"
+  }
+}

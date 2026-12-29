@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "logic/register",
+ "title": "Four cells, one word",
+ "wide": true,
+ "hint": "Set a number at the top, choose load, then tap “tick”.",
+ "data": {
+  "d": "1010",
+  "q": "0110",
+  "load": "1"
+ }
+}

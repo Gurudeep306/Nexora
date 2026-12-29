@@ -1,0 +1,9 @@
+{
+ "kind": "computer",
+ "view": "io/gain",
+ "title": "A faster device",
+ "data": {
+  "rate": 50,
+  "overhead": 5
+ }
+}

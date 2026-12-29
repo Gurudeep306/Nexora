@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "memory/tree",
+ "title": "Five decoders for 16 rows",
+ "hint": "Tap the address lines.",
+ "wide": true,
+ "data": {
+  "start": "0110"
+ }
+}

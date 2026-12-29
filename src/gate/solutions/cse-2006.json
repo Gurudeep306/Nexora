@@ -560,7 +560,8 @@
           "reason": "$400$ is not a multiple of 3."
         }
       ],
-      "verification": "$600=300+3\\times100$."
+      "verification": "$600=300+3\\times100$.",
+      "shortcut": "24 bits are 3 bytes. $600 - 300 = 300$ divides by 3; $100$, $200$ and $400$ do not.\n\n- **Works when:** every instruction has the same length and the length is in the units of an address.\n- **Fails when:** lengths differ. Then add up the instructions one by one."
     },
     "cse-2006-cs-10": {
       "approach": "In a max-heap the minimum must be a leaf, but heap order says nothing about which leaf, so all $\\lceil n/2\\rceil$ leaves must be scanned.",
@@ -2980,7 +2981,8 @@
       "pitfalls": [
         "Forgetting that each round needs its own decode time."
       ],
-      "verification": "$2 \\times (24/2 + 80) = 2 \\times 92 = 184$."
+      "verification": "$2 \\times (24/2 + 80) = 2 \\times 92 = 184$.",
+      "shortcut": "32 chunks from 24 banks: 2 rounds. Per round $k/2 = 12$ for decoding and 80 for the banks: $2 \\times 92 = 184$ ns, option (D).\n\n- **Works when:** every round pays decoding and bank time in full.\n- **Fails when:** the block fits into one round. Then 92 ns, option (A), would be right."
     },
     "cse-2006-cs-42": {
       "approach": "Each conditional branch blocks fetch until stage 3 resolves it, costing 2 stall cycles; add the stall cycles to the 1 cycle per instruction baseline.",
@@ -3062,7 +3064,8 @@
           }
         ],
         "upto": 8
-      }
+      },
+      "shortcut": "Third stage: $3 - 1 = 2$ lost cycles. CPI $1 + 0.2 \\cdot 2 = 1.4$ at 1 GHz: 1.4 s, option (C).\n\n- **Works when:** the fetch goes on right after the third stage.\n- **Fails when:** you take 3 lost cycles: that gives 1.6, option (D)."
     },
     "cse-2006-cs-43": {
       "approach": "To test a single bit with AND, the mask must have a 1 exactly at position `pos` and 0 elsewhere — that is `1 << pos`.",
@@ -3117,7 +3120,8 @@
           "reason": "Wrong: `0xf` always tests bits 0–3, independent of `pos`."
         }
       ],
-      "verification": "For `pos = 3`, `reg = 0b0001`: (A) gives 0 (correct, bit 3 clear); (B) and (D) give non-zero (wrong)."
+      "verification": "For `pos = 3`, `reg = 0b0001`: (A) gives 0 (correct, bit 3 clear); (B) and (D) give non-zero (wrong).",
+      "shortcut": "Take a register with bit pos = 0 and ones elsewhere. Only a mask with a **single** 1 at pos gives temp = 0: `0x1 << pos`, **A**.\n\n- **Works when:** pos may be any value from 0 to 31.\n- **Fails when:** pos is fixed. For one special pos another option can look right by chance."
     },
     "cse-2006-cs-44": {
       "shortcut": "Rate × round trip ÷ packet: $128$ kbps are 16 bytes in a ms, $16 \\times 80 = 1280$ bytes, $1280/32 = 40$.\n\n- **Works when:** the **round trip** is given. It is not doubled.\n- **Fails when:** the one-way propagation delay is given. Then double it and add one packet.",
@@ -4773,6 +4777,7 @@
           "reason": "Both 3 and 5 are false."
         }
       ],
+      "shortcut": "Test with two customers who both have 900. Query1 gives both rank 2: wrong. Query2 gives them no row: wrong. So statement 4 holds. On an empty table both give nothing: statement 1. Option **C**.\n\n- **Works when:** you try a tie on top, and the first customer alone.\n- **Fails when:** you test only different balances. Then Query1 looks right.",
       "pitfalls": [
         "Thinking Query2 is correct because $1+$(number strictly richer) is the right formula — the inner join loses the richest customers.",
         "Forgetting that $A$ pairs with itself in Query1 ($A.balance \\le A.balance$)."
@@ -4833,6 +4838,7 @@
           "reason": "A read-only query cannot violate an integrity constraint (and none are declared)."
         }
       ],
+      "shortcut": "Ask which table each query walks through. Query2 and Query4 walk through `paid`: one row for each student. Query1 and Query3 give one row for each **course**. So **B**.\n\n- **Works when:** `student` is the key of `paid`, and there are no `NULL`s.\n- **Fails when:** every student has only one course. Then all four look equal, so test with two courses.",
       "verification": "Example: enrolled = {(s1,c1),(s1,c2)}, paid = {(s1,100)}: Q1 = Q3 = 2 rows, Q2 = Q4 = 1 row."
     },
     "cse-2006-cs-69": {
@@ -5132,6 +5138,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "One way has 16 KB, 14 bits, so the tag has 18 bits: 1.8 ns. Then the multiplexer: $1.8 + 0.6 = 2.4$ ns, A. The two comparators work at the same time.\n\n- **Works when:** comparing comes first and choosing after it.\n- **Fails when:** you use the direct mapped tag of 17 bits: 2.3 ns is offered as B.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -5185,6 +5192,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Direct mapped: tag $= 32 - 15 = 17$ bits, so 1.7 ns: D. There is only one line to look at, so no multiplexer.\n\n- **Works when:** direct mapped, and only comparing is counted.\n- **Fails when:** you add the multiplexer out of habit: 2.3 ns is offered as B.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -5740,6 +5748,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "P1 runs along the rows: $128/8 = 16$ elements in a block, one miss for 16. $262144/16 = 16384$, C. The size of the cache is not needed.\n\n- **Works when:** `j` is the inner loop and the second index.\n- **Fails when:** the inner loop runs over the first index, as in P2.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -5791,6 +5800,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "A row has 4 KB, so only 8 rows find a place in 32 KB, but a column needs 512. P2 misses always, P1 once in 16: ratio $1/16$, B.\n\n- **Works when:** one block of every row does not fit.\n- **Fails when:** the cache could hold a block of all 512 rows. Then the ratio would be 1.",
       "optionAnalysis": [
         {
           "option": "A",

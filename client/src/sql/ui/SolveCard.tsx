@@ -40,7 +40,7 @@ export function SolveCard<N>({ p, draw, onTried, solved }: { p: SolveProblem<N>;
   return (
     <section className="sv" aria-label={p.title}>
       <header className="sv-head">
-        <h4 className="sv-title">{p.title}</h4>
+        <p className="sv-title">{p.title}</p>
         <p className="sv-meta">
           {LEVEL[p.level]}
           {p.tags?.map((t) => <span key={t}> · {t}</span>)}

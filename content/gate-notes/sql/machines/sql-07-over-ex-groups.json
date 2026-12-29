@@ -1,0 +1,16 @@
+{
+  "kind": "sql",
+  "view": "windows/slide",
+  "title": "A total of totals",
+  "hint": "The window works on the groups: they are the rows now.",
+  "data": {
+    "db": "company",
+    "windows": [
+      "company"
+    ],
+    "lit": [
+      "sum(sum(salary)) OVER ()"
+    ],
+    "sql": "SELECT dept_id, sum(salary) AS paid,\n  sum(sum(salary)) OVER () AS company\nFROM emp\nWHERE dept_id IS NOT NULL\nGROUP BY dept_id"
+  }
+}

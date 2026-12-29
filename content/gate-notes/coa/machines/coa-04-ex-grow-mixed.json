@@ -1,0 +1,55 @@
+{
+ "kind": "computer",
+ "view": "formats/grow",
+ "title": "Two kinds with the same operand bits",
+ "data": {
+  "width": 16,
+  "kinds": [
+   {
+    "name": "3 int",
+    "fields": [
+     {
+      "name": "reg",
+      "bits": 4
+     },
+     {
+      "name": "reg",
+      "bits": 4
+     },
+     {
+      "name": "reg",
+      "bits": 4
+     }
+    ],
+    "used": 5,
+    "min": 0,
+    "max": 8
+   },
+   {
+    "name": "2 float",
+    "fields": [
+     {
+      "name": "float",
+      "bits": 6
+     },
+     {
+      "name": "float",
+      "bits": 6
+     }
+    ],
+    "used": 6,
+    "min": 0,
+    "max": 11
+   },
+   {
+    "name": "1 float",
+    "fields": [
+     {
+      "name": "float",
+      "bits": 6
+     }
+    ]
+   }
+  ]
+ }
+}

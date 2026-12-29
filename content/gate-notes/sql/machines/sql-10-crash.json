@@ -1,0 +1,66 @@
+{
+ "kind": "sql",
+ "view": "sessions/run",
+ "title": "The same crash, inside a transaction",
+ "hint": "Watch the committed table: it jumps from the old state to the new one, with nothing in between.",
+ "wide": true,
+ "data": {
+  "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer); INSERT INTO account VALUES (1, 'Asha', 500), (2, 'Ravi', 300);",
+  "who": [
+   "Transfer",
+   "Report"
+  ],
+  "watch": "SELECT * FROM account ORDER BY id",
+  "start": "The same two statements. This time the program says first that they belong together.",
+  "steps": [
+   {
+    "by": 0,
+    "sql": "BEGIN",
+    "title": "Open the bracket",
+    "why": "From here on, nothing counts for others until COMMIT."
+   },
+   {
+    "by": 0,
+    "sql": "UPDATE account SET balance = balance - 100 WHERE id = 1",
+    "title": "Asha's money leaves",
+    "why": "Only the transfer sees 400. In the committed table Asha still has 500."
+   },
+   {
+    "by": 0,
+    "sql": "CRASH",
+    "title": "The power fails",
+    "why": "The bracket was never closed with COMMIT, so everything inside it is treated as if it had not happened."
+   },
+   {
+    "by": 1,
+    "sql": "SELECT sum(balance) FROM account",
+    "title": "The report adds up the accounts",
+    "why": "Still ₹800. The transfer has to be sent again, but no money is lost."
+   },
+   {
+    "by": 0,
+    "sql": "BEGIN",
+    "title": "The program tries again",
+    "why": "It starts from the beginning, because nothing of the first try is left."
+   },
+   {
+    "by": 0,
+    "sql": "UPDATE account SET balance = balance - 100 WHERE id = 1",
+    "title": "Asha's money leaves",
+    "why": "As before."
+   },
+   {
+    "by": 0,
+    "sql": "UPDATE account SET balance = balance + 100 WHERE id = 2",
+    "title": "Ravi's money arrives",
+    "why": "Now both halves are done, but only inside the bracket. The others still see the old balances."
+   },
+   {
+    "by": 0,
+    "sql": "COMMIT",
+    "title": "Close the bracket",
+    "why": "Both changes count at the same moment. Nobody ever saw one without the other, and from now on no crash can take them back."
+   }
+  ]
+ }
+}

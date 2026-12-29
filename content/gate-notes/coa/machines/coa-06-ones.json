@@ -1,0 +1,14 @@
+{
+ "kind": "computer",
+ "view": "control/ones",
+ "title": "Count the ones of a word",
+ "hint": "Type your own 8 bits. The control unit repeats one microinstruction.",
+ "wide": true,
+ "data": {
+  "tries": [
+   "10110010",
+   "11111111",
+   "00000001"
+  ]
+ }
+}

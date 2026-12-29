@@ -1,0 +1,12 @@
+{
+  "kind": "computer",
+  "view": "gpu/way",
+  "title": "Stay where you are",
+  "wide": true,
+  "hint": "Leave the numbers on the card.",
+  "data": {
+    "n": 100000000,
+    "sums": 10000,
+    "rounds": 4
+  }
+}

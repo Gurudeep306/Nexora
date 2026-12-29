@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "fpu/decimal",
+ "title": "Add 3250 m and 48 m with three digits",
+ "wide": true,
+ "data": {
+  "a": 325,
+  "b": 480,
+  "shift": 2,
+  "top": 3
+ }
+}

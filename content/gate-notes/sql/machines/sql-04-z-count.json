@@ -1,0 +1,11 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "count(*) and count of a column",
+  "hint": "Look at the group of Bhopal before it becomes one row.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "sql": "SELECT s.city, count(*) AS stars, count(t.train_no) AS trains\nFROM station s\nLEFT JOIN train t ON t.from_code = s.code\nGROUP BY s.city"
+  }
+}

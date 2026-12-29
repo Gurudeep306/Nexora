@@ -1,0 +1,25 @@
+{
+ "kind": "computer",
+ "view": "cache/back",
+ "title": "The tag without the size of a block",
+ "hint": "One way of the cache decides the tag.",
+ "wide": true,
+ "data": {
+  "find": "tag",
+  "bits": 36,
+  "size": 262144,
+  "ways": 4,
+  "waysOf": [
+   1,
+   2,
+   4,
+   8,
+   16
+  ],
+  "sizes": [
+   65536,
+   262144,
+   1048576
+  ]
+ }
+}

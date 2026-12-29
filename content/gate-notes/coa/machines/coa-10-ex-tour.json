@@ -1,0 +1,19 @@
+{
+ "kind": "computer",
+ "view": "disk/tour",
+ "title": "Three tracks, one after another",
+ "hint": "Visit them in rising order.",
+ "data": {
+  "start": 10,
+  "stops": [
+   25,
+   5,
+   15
+  ],
+  "step": 0.5,
+  "each": 4,
+  "rpm": 6000,
+  "sectors": 100,
+  "max": 30
+ }
+}

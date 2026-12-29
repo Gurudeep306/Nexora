@@ -1,0 +1,31 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "The trains of Meera Nair, by two roads",
+  "hint": "Meera lives in Mumbai. That does not say which trains Meera takes.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "Through booking",
+      "Through the city"
+    ],
+    "asks": {
+      "a": "SELECT t.train_no, t.name\nFROM passenger p\nJOIN booking b ON b.pid = p.pid\nJOIN train t ON t.train_no = b.train_no\nWHERE p.name = 'Meera Nair'",
+      "b": "SELECT t.train_no, t.name\nFROM passenger p\nJOIN station s ON s.city = p.city\nJOIN train t ON t.from_code = s.code\nWHERE p.name = 'Meera Nair'"
+    },
+    "lit": [
+      [
+        "b.pid = p.pid",
+        "t.train_no = b.train_no"
+      ],
+      [
+        "s.city = p.city"
+      ]
+    ],
+    "say": [
+      "The table booking says who takes which train. Meera has two rows in it.",
+      "passenger and station both have a city, so they can be joined. It runs without an error.",
+      "The second list holds every train that starts where Meera lives. Meera has booked none of them."
+    ]
+  }
+}

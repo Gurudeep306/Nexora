@@ -1,0 +1,5 @@
+{
+  "title": "Disk and virtual memory",
+  "summary": "Where data stands on a disk, how long it takes to reach it, and how the hardware turns a program's addresses into real ones.",
+  "flow": true
+}

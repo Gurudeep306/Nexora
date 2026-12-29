@@ -1,0 +1,33 @@
+{
+ "kind": "computer",
+ "view": "control/pairs",
+ "title": "Which pairs can reach the ALU?",
+ "hint": "Tap a source. Every pair you can set exists; any other does not.",
+ "data": {
+  "a": [
+   {
+    "name": "PC",
+    "value": 100
+   },
+   {
+    "name": "RA",
+    "value": 8
+   }
+  ],
+  "b": [
+   {
+    "name": "RB",
+    "value": 3
+   },
+   {
+    "name": "Imm",
+    "value": 20
+   }
+  ],
+  "out": "RZ",
+  "start": [
+   1,
+   1
+  ]
+ }
+}

@@ -1,0 +1,92 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "A view is a query with a name",
+  "hint": "Nothing is stored. The name opens into its query.",
+  "data": {
+    "db": "railway",
+    "setup": "CREATE VIEW income AS\n  SELECT b.train_no,\n         sum(y.amount) AS total\n  FROM booking b\n  JOIN payment y ON y.pnr = b.pnr\n  GROUP BY b.train_no;",
+    "asks": {
+      "cat": "SELECT table_name AS name, lower(table_type) AS kind FROM information_schema.tables WHERE table_name IN ('booking', 'payment', 'income') ORDER BY table_name = 'income', 1",
+      "inc": "SELECT * FROM income ORDER BY 1",
+      "ans": "SELECT train_no, total\nFROM income\nWHERE total > 2000 ORDER BY 1"
+    },
+    "steps": [
+      {
+        "title": "CREATE VIEW stores the text of a query",
+        "text": "No row is worked out yet. The database keeps the name and the query.",
+        "sql": "CREATE VIEW income AS\n  SELECT b.train_no,\n         sum(y.amount) AS total\n  FROM booking b\n  JOIN payment y ON y.pnr = b.pnr\n  GROUP BY b.train_no;",
+        "lit": [
+          "income"
+        ],
+        "show": [
+          {
+            "of": "cat",
+            "name": "what the database knows",
+            "lit": {
+              "income": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Now income can stand after FROM",
+        "text": "It looks like a table. Any later statement may use it, today or next month.",
+        "sql": "SELECT train_no, total\nFROM income\nWHERE total > 2000",
+        "lit": [
+          "FROM income"
+        ],
+        "show": [
+          {
+            "of": "cat",
+            "name": "what the database knows",
+            "lit": {
+              "income": "seen"
+            }
+          }
+        ]
+      },
+      {
+        "title": "The name opens into its query",
+        "text": "The database puts the stored text in the place of the name. That is an ordinary subquery in FROM.",
+        "sql": "SELECT train_no, total\nFROM (SELECT b.train_no,\n             sum(y.amount) AS total\n      FROM booking b\n      JOIN payment y ON y.pnr = b.pnr\n      GROUP BY b.train_no) income\nWHERE total > 2000",
+        "lit": [
+          "(SELECT b.train_no,\n             sum(y.amount) AS total\n      FROM booking b\n      JOIN payment y ON y.pnr = b.pnr\n      GROUP BY b.train_no)"
+        ],
+        "show": [
+          {
+            "of": "inc",
+            "name": "income, worked out now"
+          }
+        ]
+      },
+      {
+        "title": "Then the rest runs",
+        "text": "WHERE asks each total. The next time everything is worked out again, from the tables as they are then.",
+        "sql": "SELECT train_no, total\nFROM income\nWHERE total > 2000",
+        "lit": [
+          "WHERE total > 2000"
+        ],
+        "show": [
+          {
+            "of": "inc",
+            "name": "income",
+            "marks": {
+              "29101": "yes",
+              "29102": "no",
+              "29205": "yes",
+              "29206": "no",
+              "29311": "no",
+              "29417": "yes"
+            }
+          },
+          {
+            "of": "ans",
+            "name": "answer"
+          }
+        ],
+        "result": "3 rows"
+      }
+    ]
+  }
+}

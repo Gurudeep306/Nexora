@@ -1,0 +1,137 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "A loop inside a loop",
+ "hint": "The inner loop starts afresh each time.",
+ "data": {
+  "steps": [
+   {
+    "title": "First outer pass",
+    "why": "The inner loop sets its counter to 4 and runs down to 0. That is 4 passes.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "outer pass",
+       "inner passes",
+       "together"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "1",
+         "4",
+         "4"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "",
+         "",
+         ""
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "",
+         "",
+         ""
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Second outer pass",
+    "why": "The inner counter is set to 4 again. Without this line it would still be 0.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "outer pass",
+       "inner passes",
+       "together"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "1",
+         "4",
+         "4"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "2",
+         "4",
+         "8"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "",
+         "",
+         ""
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Third outer pass",
+    "why": "Again 4. Then the outer counter is 0 as well.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "outer pass",
+       "inner passes",
+       "together"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "1",
+         "4",
+         "4"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "2",
+         "4",
+         "8"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "3",
+         "4",
+         "12"
+        ],
+        "tone": "now"
+       }
+      ]
+     }
+    ],
+    "result": "3 × 4 = 12 passes"
+   }
+  ]
+ }
+}

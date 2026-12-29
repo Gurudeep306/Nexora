@@ -1,0 +1,14 @@
+{
+ "kind": "computer",
+ "view": "cache/run",
+ "title": "Two tables read in turn",
+ "hint": "A word from here, a word from there.",
+ "data": {
+  "tries": [
+   "0, 32, 1, 33, 2, 34, 3, 35, 4, 36"
+  ],
+  "lines": 4,
+  "ways": 4,
+  "per": 4
+ }
+}

@@ -1020,7 +1020,8 @@
       "pitfalls": [
         "Using the sum of latencies or the average stage delay instead of the maximum."
       ],
-      "verification": "Frequency $= 1/\\max(\\text{stage latency})$ for each processor."
+      "verification": "Frequency $= 1/\\max(\\text{stage latency})$ for each processor.",
+      "shortcut": "Look only at the largest number of each line: 2, 1.5, 1, 1.1. The smallest of these wins: P3, option (C). The number of stages does not matter.\n\n- **Works when:** the latches take no time, or the same time in all.\n- **Fails when:** the question asks for the time of one instruction. Then the number of stages counts."
     },
     "cse-2014-3-cs-10": {
       "approach": "The body swaps $A[i][j]$ and $A[j][i]$ (adding then subtracting $C$ cancels). Because both loops run over all $(i,j)$, each off-diagonal pair is swapped twice, restoring the original.",
@@ -3745,7 +3746,8 @@
             ]
           }
         ]
-      }
+      },
+      "shortcut": "Old: $T = 2.2$, EX is stage 3: $(1 + 0.2 \\cdot 2) \\cdot 2.2 = 3.08$. New: $T = 1$, EX2 is stage 6: $(1 + 0.2 \\cdot 5) \\cdot 1 = 2$. $3.08 / 2 = 1.54$.\n\n- **Works when:** latches cost nothing, as here.\n- **Fails when:** you count EX2 as stage 5: the three stages ID, RF1 and RF2 all lie before it."
     },
     "cse-2014-3-cs-44": {
       "approach": "Instruction fetches are reads. Compute the average read time and average write time with hit ratio 0.9, then take the weighted average over all 200 accesses.",
@@ -3773,6 +3775,7 @@
         "number": 1.68,
         "matchesKey": true
       },
+      "shortcut": "Reads: $100 + 60 = 160$, writes: 40. Average read $0.9 \\times 1 + 0.1 \\times 5 = 1.4$, average write $0.9 \\times 2 + 0.1 \\times 10 = 2.8$. Weighed 4 to 1: $(4 \\times 1.4 + 2.8)/5 = 1.68$ ns.\n\n- **Works when:** the hit rate is the same for all kinds, and the times are whole times.\n- **Fails when:** the 100 fetches are left out. They are reads as well.",
       "pitfalls": [
         "Leaving out the 100 instruction fetches (they are read operations)."
       ],
@@ -4344,6 +4347,7 @@
           "reason": "Correct — no non-GOOD customer ⇔ all customers GOOD."
         }
       ],
+      "shortcut": "Name what the inner query looks for: “a customer of this employee who is **not** GOOD”. There is none: **all** are GOOD, option **D**.\n\n- **Works when:** everybody has at least one customer, as the question says.\n- **Fails when:** an employee has no customer. The query prints this one too, although no customer is GOOD.",
       "pitfalls": [
         "Missing the double negation (NOT EXISTS + `<>`) that turns into \"all\".",
         "NULL ratings: `NULL <> 'GOOD'` is unknown, so such customers do not block the employee; the options ignore this edge case."

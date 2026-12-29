@@ -18,7 +18,7 @@ sources:
   - "Arpaci-Dusseau, Operating Systems: Three Easy Pieces, Chapter 7 (shortest job first, shortest time-to-completion first, the problem of unknown job lengths) and Chapter 8 (learning from history)."
   - "Optimality of shortest remaining processing time for mean flow time: L. Schrage, 'A proof of the optimality of the shortest remaining processing time discipline', Operations Research 16 (1968); here proved in our own words by an exchange argument."
   - "PYQs: src/gate/questions.json (22 questions, 1995–2026) with the verified solutions in src/gate/solutions; every key re-derived in ch2_l02_sjf_srtf.py."
-updated: "2026-12-02"
+updated: "2026-12-29"
 ---
 
 You stand at a supermarket till with one bottle of water. In front of you, somebody is unloading a full trolley. Often that person turns round and says: "Only one thing? Go ahead." You save ten minutes. They lose one.
@@ -458,6 +458,15 @@ The chart is P1 0–2, P3 2–5, P4 5–7, P1 7–11, P5 11–16, P2 16–24. Th
 - **At 4:** P4 needs 2, P3 still needs 1. No change.
 - **At 6:** P5 needs 5, P4 still needs 1. No change.
 
+**Try it: change only the rule.** Four processes, six rules. Keep the processes and switch the rule. Before each step, say who will go next.
+
+:::machine{#fig-shortest spec="os-02-shortest" depth="quick"}
+:::
+
+- **SRTF:** P1 is stopped at 2, because P2 needs 4 and P1 still needs 5. Mean waiting time: 3.
+- **SJF:** P1 is never stopped, so the short P3 must wait until 7. The mean rises to 4.
+- **LRTF:** everybody finishes near the end. It is the opposite of what the mean wants. LJF, LRTF and HRRN are explained later in this lesson.
+
 :::trap{#trap-srtf-waiting title="Under SRTF, waiting is not start minus arrival" depth="standard"}
 A preempted process waits more than once. P1 above starts at 0, so "start − arrival" says it waited 0. In fact it waited from 2 to 7, five units.
 
@@ -667,6 +676,14 @@ Now see the rules next to each other. The animation runs four policies on the sa
 | Running example, average WT | 8.6 | 5.6 | 5.2 | 6.4 |
 :::
 
+Now with your own processes. Every rule gets the same work, so only the order can differ.
+
+:::machine{#fig-compare spec="os-02-compare" depth="quick"}
+:::
+
+- Look at the last step: the best value of each column is marked, and the marks do not stand in one row.
+- Choose **All the same**. FCFS, SJF and SRTF now give one and the same chart: with equal bursts there is nothing to gain.
+
 :::table{#preempt-table title="Which policies preempt?" depth="standard"}
 | Policy | Preemptive? | Why |
 |:--|:--|:--|
@@ -733,6 +750,16 @@ weighted average: it always lies between the smallest and largest values it aver
 
 :::viz{#exp-avg-viz spec="os-exp-avg" mode="animate" depth="standard"}
 :::
+
+The points are what really happened, the line is what was expected. Change the weight and watch how fast the line follows.
+
+:::machine{#fig-guess spec="os-02-guess" depth="quick"}
+:::
+
+Take the bursts **3 3 3 12 12 12 12**: a habit that suddenly changes.
+
+- **α = 0.2:** the guess creeps up. After four long bursts it is still only about 9.4.
+- **α = 0.9:** one long burst is enough, and the guess jumps to 11.1. But a single odd burst would fool it just as quickly.
 
 ::::example{#ex-exp-avg level="easy" title="Six predictions with α = 1/2" depth="quick"}
 A process's first guess is $\tau_0 = 8$ and $\alpha = 0.5$. Its bursts turn out to be 4, 6, 10, 10, 3 and 5.

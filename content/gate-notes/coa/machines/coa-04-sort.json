@@ -1,0 +1,52 @@
+{
+ "kind": "computer",
+ "view": "formats/sort",
+ "title": "Promise or construction?",
+ "hint": "A wrong card is tried on the two machines.",
+ "wide": true,
+ "data": {
+  "program": [
+   "LI R6, 5",
+   "LI R2, 7",
+   "SLT R3, R6, R2",
+   "ADD R1, R6, R2",
+   "STORE R1, 7",
+   "HALT"
+  ],
+  "cards": [
+   {
+    "name": "Size of the cache",
+    "built": {
+     "trip": 3
+    }
+   },
+   {
+    "name": "Number of registers",
+    "built": {
+     "regs": 4
+    }
+   },
+   {
+    "name": "Clock rate",
+    "built": {
+     "ns": 0.5
+    }
+   },
+   {
+    "name": "Which bits mean ADD",
+    "built": {
+     "swap": [
+      "ADD",
+      "SUB"
+     ]
+    }
+   },
+   {
+    "name": "Stages of the pipeline",
+    "built": {
+     "ns": 0.4
+    }
+   }
+  ]
+ }
+}
