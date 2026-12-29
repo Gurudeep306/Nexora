@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Your own order",
+  "hint": "WL should stand first, then CNF, then CAN.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "By the alphabet",
+      "By CASE"
+    ],
+    "asks": {
+      "a": "SELECT pnr, status\nFROM booking\nWHERE pnr >= 4110\nORDER BY status, pnr",
+      "b": "SELECT pnr, status\nFROM booking\nWHERE pnr >= 4110\nORDER BY CASE status\n    WHEN 'WL' THEN 1\n    WHEN 'CNF' THEN 2\n    ELSE 3 END, pnr"
+    },
+    "lit": [
+      [
+        "ORDER BY status"
+      ],
+      [
+        "ORDER BY CASE status\n    WHEN 'WL' THEN 1\n    WHEN 'CNF' THEN 2\n    ELSE 3 END"
+      ]
+    ],
+    "say": [
+      "CAN, CNF, WL: the alphabet knows nothing about your work.",
+      "Each status gets a number, and the numbers are sorted. They are not printed.",
+      "The rows are the same. Only their order is yours now."
+    ]
+  }
+}

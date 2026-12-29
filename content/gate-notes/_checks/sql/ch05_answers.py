@@ -173,6 +173,66 @@ for rows in itertools.combinations_with_replacement(list(itertools.product((N, 2
 key("03-q05", sorted(fits))
 key("03-q06", ["A", "C"])  # tests/sql-groups.test.js asks PostgreSQL
 
+# Lesson 4: counting with a condition
+five = col(3, 8, 5, 8, 1)
+key("04-q01", ask("SELECT count(CASE WHEN x > 4 THEN 1 ELSE 0 END) + sum(CASE WHEN x > 4 THEN 1 ELSE 0 END) FROM t", t=five)[0][0])
+forms = {"A": "count(CASE WHEN grade = 'A' THEN 'yes' END)", "B": "count(grade = 'A')",
+         "C": "sum(CASE WHEN grade = 'A' THEN 1 ELSE 0 END)", "D": "count(CASE WHEN grade = 'A' THEN 1 ELSE NULL END)"}
+right = set(forms)
+for rows in itertools.product(("A", "B", None), repeat=3):
+    for k, f in forms.items():
+        if ask(f"SELECT {f} FROM t", t=("grade", [(r,) for r in rows]))[0][0] != rows.count("A"):
+            right.discard(k)
+key("04-q02", sorted(right))
+sold = [("Pen", "Jan", 5), ("Pen", "Feb", 7), ("Mug", "Feb", 9), ("Cup", "Mar", 4), ("Pen", "Jan", 2)]
+key("04-q03", len({r[0] for r in sold}) * 3 - len({r[:2] for r in sold}))
+shares = {"A": 3 // 8 * 100.0, "B": 100 * 3 // 8, "C": 100.0 * 3 / 8, "D": round(3 // 8, 3) * 100}
+key("04-q04", [next(k for k, v in shares.items() if v == 37.5)])
+key("04-q05", ask("SELECT avg(CASE WHEN x THEN 1.0 ELSE 0 END) FROM t", t=col(*[1] * 6, 0, 0, None, None))[0][0])
+
+# Lesson 5: totals after a join
+key("05-q01", ask("SELECT sum(p.amount) FROM item i JOIN paid p ON p.order_id = i.order_id WHERE i.order_id = 1",
+                  item=("order_id amount", [(1, 100), (1, 200), (1, 300)]), paid=("order_id amount", [(1, 400), (1, 200)]))[0][0])
+once = [(1, 3), (2, 8), (3, 10)]
+totals = ("avg(x)", "sum(x)", "max(x)", "count(DISTINCT id)")
+before, after = (ask(f"SELECT {', '.join(totals)} FROM t", t=("id x", r))[0] for r in (once, once * 2))
+key("05-q02", ["ABCD"[i] for i in range(4) if before[i] == after[i]])
+folded = "WITH a AS (SELECT k, count(*) AS n FROM r GROUP BY k), b AS (SELECT k, count(*) AS n FROM s GROUP BY k) SELECT count(*) FROM a JOIN b ON a.k = b.k"
+key("05-q03", ask(folded, r=("k", [(k,) for k in (1, 1, 2, 3, 3, 3)]), s=("k", [(k,) for k in (1, 2, 2, 4)]))[0][0])
+key("05-q04", ask("SELECT avg(s) FROM (SELECT g, sum(x) AS s FROM t GROUP BY g) AS u", t=("g x", [("a", 4), ("a", 6), ("b", 2), ("c", 9), ("c", 3)]))[0][0])
+key("05-q05", ask("SELECT avg(n) FROM (SELECT dept.d, count(emp.id) AS n FROM dept LEFT JOIN emp ON emp.d = dept.d GROUP BY dept.d) AS t",
+                  dept=("d", [(1,), (2,), (3,), (4,)]), emp=("id d", list(enumerate((1, 1, 1, 2, 2, 3)))))[0][0])
+sizes = {"B": "SELECT max(n) FROM (SELECT count(*) AS n FROM t GROUP BY g) AS u", "C": "SELECT max(n) FROM (SELECT count(*) AS n FROM t) AS u",
+         "A": "SELECT max(count(*)) FROM t GROUP BY g", "D": "SELECT count(max(g)) FROM t GROUP BY g"}
+
+
+def runs(sql):
+    try:
+        return ask(sql, t=("g", [("a",), ("a",), ("b",)]))[0][0]
+    except sqlite3.OperationalError:
+        return None
+
+
+key("05-q06", [k for k, s in sizes.items() if runs(s) == 2])
+
+# Lesson 6: subtotals. SQLite has no ROLLUP, so each grouping set is folded here by hand.
+def folded_by(rows, sets):
+    """The keys of the answer: one set of kept columns after the other; a dropped column is written as `*`."""
+    return [k for keep in sets for k in {tuple(r[i] if i in keep else "*" for i in range(len(r))) for r in rows}]
+
+
+ROLLUP, CUBE = [(0, 1), (0,), ()], [(0, 1), (0,), (1,), ()]
+six = [(1, "p"), (1, "q"), (1, "p"), (2, "p"), (3, "q"), (3, "q")]
+key("06-q01", len(folded_by(six, ROLLUP)))
+key("06-q02", len(folded_by(six, CUBE)))
+ways = {"A": [(0, 1), (0,), ()], "B": [(0, 1), (1,), ()], "C": [(0, 1), (0,), ()], "D": CUBE}
+key("06-q03", [k for k, sets in ways.items() if sorted(map(str, folded_by(six, sets))) == sorted(map(str, folded_by(six, ROLLUP)))])
+key("06-q04", ask("SELECT sum(s) FROM (SELECT a, sum(x) AS s FROM t GROUP BY a UNION ALL SELECT NULL, sum(x) FROM t) AS r", t=("a x", [(1, 10), (1, 5), (2, 15)]))[0][0])
+lines = [(c, 0, n) for c, n in ask("SELECT c, count(c) FROM t GROUP BY c", t=("c", [("p",), (N,), (N,)]))] + [(N, 1, 1)]
+tests = {"A": lambda c, g, n: c is N, "B": lambda c, g, n: g == 1, "C": lambda c, g, n: n == 0, "D": lambda c, g, n: g == 0}
+key("06-q05", [k for k, f in tests.items() if [r for r in lines if f(*r)] == [(N, 1, 1)]])
+key("06-q06", int("".join("0" if i in (1,) else "1" for i in range(2)), 2))
+
 left = sorted(set(MINE) - done)
 assert not left, f"not worked out: {left}"
 print(f"SQL chapter 5: {len(done)} answers agree")

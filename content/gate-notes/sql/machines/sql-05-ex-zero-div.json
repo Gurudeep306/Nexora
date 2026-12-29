@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Nobody in the group",
+  "hint": "No train stopped in Bhopal, so there is nothing to divide by.",
+  "data": {
+    "setup": "CREATE TABLE counted (station text, late integer, all_trains integer);\nINSERT INTO counted VALUES ('NDLS', 3, 12), ('BPL', 0, 0);",
+    "names": [
+      "The counts",
+      "With nullif"
+    ],
+    "asks": {
+      "a": "SELECT station, late, all_trains\nFROM counted\nORDER BY station",
+      "b": "SELECT station,\n  round(100.0 * late\n    / nullif(all_trains, 0), 1) AS percent\nFROM counted\nORDER BY station"
+    },
+    "lit": [
+      [
+        "all_trains"
+      ],
+      [
+        "nullif(all_trains, 0)"
+      ]
+    ],
+    "say": [
+      "For BPL the division would be 0 / 0. PostgreSQL stops the whole query with an error.",
+      "nullif turns 0 into NULL, and a number divided by NULL is NULL. The other stations get their answer.",
+      "NULL says it honestly: with no trains there is no share."
+    ]
+  }
+}

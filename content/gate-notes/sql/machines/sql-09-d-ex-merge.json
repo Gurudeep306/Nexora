@@ -1,0 +1,45 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "MERGE: three ways out",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE stock (item text PRIMARY KEY, n integer);\nINSERT INTO stock VALUES ('lamp', 4), ('pen', 9), ('tape', 2);\nCREATE TABLE truck (item text PRIMARY KEY, n integer);\nINSERT INTO truck VALUES ('ink', 5), ('pen', 20), ('tape', -2);",
+    "script": [
+      "MERGE INTO stock s\nUSING truck t ON t.item = s.item\nWHEN MATCHED AND s.n + t.n = 0\n  THEN DELETE\nWHEN MATCHED\n  THEN UPDATE SET n = s.n + t.n\nWHEN NOT MATCHED\n  THEN INSERT VALUES (t.item, t.n)"
+    ],
+    "watch": {
+      "stock": "SELECT * FROM stock ORDER BY item",
+      "truck": "SELECT * FROM truck ORDER BY item"
+    },
+    "start": "The truck brings ink and pens, and takes two rolls of tape away.",
+    "say": [
+      {
+        "title": "Each row takes the first branch that fits",
+        "why": "Tape: 2 − 2 = 0, deleted. Pens: 29. Ink has no partner, so it is inserted. The lamp has no partner in the truck and is not touched.",
+        "read": {
+          "title": "Who has a partner?",
+          "why": "ON pairs the rows, as in a join.",
+          "cells": [
+            "truck:ink",
+            "truck:pen",
+            "truck:tape"
+          ],
+          "links": [
+            [
+              "stock:pen",
+              "truck:pen"
+            ],
+            [
+              "stock:tape",
+              "truck:tape"
+            ]
+          ],
+          "lit": [
+            "ON t.item = s.item"
+          ]
+        }
+      }
+    ]
+  }
+}

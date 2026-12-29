@@ -1,0 +1,31 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "The order inside ROLLUP",
+  "hint": "Which column gets the subtotals?",
+  "data": {
+    "db": "railway",
+    "setup": "CREATE VIEW money AS\n  SELECT train_no, method, amount\n  FROM booking JOIN payment USING (pnr)\n  WHERE train_no IN (29101, 29417);",
+    "names": [
+      "Train first",
+      "Method first"
+    ],
+    "asks": {
+      "a": "SELECT train_no, method, sum(amount) AS total\nFROM money\nGROUP BY ROLLUP (train_no, method)\nORDER BY train_no NULLS LAST, method NULLS LAST",
+      "b": "SELECT train_no, method, sum(amount) AS total\nFROM money\nGROUP BY ROLLUP (method, train_no)\nORDER BY train_no NULLS LAST, method NULLS LAST"
+    },
+    "lit": [
+      [
+        "ROLLUP (train_no, method)"
+      ],
+      [
+        "ROLLUP (method, train_no)"
+      ]
+    ],
+    "say": [
+      "The last column is dropped first. So a total for each train is left.",
+      "Now the train is dropped first, and a total for each method is left.",
+      "Pairs and grand total are the same. Only the subtotals differ."
+    ]
+  }
+}

@@ -73,6 +73,7 @@
         "error": "booking_pid_fkey",
         "line": "REFERENCES passenger",
         "cell": "pid",
+        "to": "passenger",
         "ok": "The database looks into passenger. Either the number is there, or pid is NULL: then there is nothing to look for.",
         "no": "The database looks down the key of passenger: 1, 5. There is no 42, so the arrow would end nowhere."
       }

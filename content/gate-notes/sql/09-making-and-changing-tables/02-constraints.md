@@ -68,6 +68,11 @@ VALUES
 
 The message names the rule that said no. This is the sentence that a program shows as “This seat is taken”.
 
+The real table `booking` has more rules than these five steps. Put a booking together, and find a way to break each of them:
+
+:::machine{#fig-try spec="sql-09-try" depth="quick"}
+:::
+
 :::intuition{#picture title="Keep this picture" depth="quick"}
 A guard at the only door of the table. The programs come and go, and some are badly written. The guard has the list of rules, and everybody has to pass this one door.
 :::

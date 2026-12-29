@@ -1,0 +1,5 @@
+{
+  "title": "Working with values",
+  "summary": "Compute inside a query: numbers and rounding, cutting and cleaning text, dates and periods, and an if with CASE.",
+  "flow": true
+}

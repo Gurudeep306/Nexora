@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Is 0.1 + 0.2 the same as 0.3?",
+  "hint": "The same question for two types.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "float8",
+      "numeric"
+    ],
+    "asks": {
+      "a": "SELECT\n  0.1::float8 + 0.2::float8 AS total,\n  0.1::float8 + 0.2::float8\n    = 0.3::float8 AS same",
+      "b": "SELECT\n  0.1::numeric + 0.2::numeric AS total,\n  0.1::numeric + 0.2::numeric\n    = 0.3::numeric AS same"
+    },
+    "lit": [
+      [
+        "= 0.3::float8"
+      ],
+      [
+        "= 0.3::numeric"
+      ]
+    ],
+    "say": [
+      "A tiny rest is left at the end, so = says false.",
+      "Exactly 0.3.",
+      "Never test float8 values with =. Ask whether they are near: abs(a - b) < 0.000001."
+    ]
+  }
+}

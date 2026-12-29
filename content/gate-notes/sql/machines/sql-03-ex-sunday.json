@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Which trains run at the weekend?",
+  "hint": "isodow: Monday is 1, Sunday is 7.",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT train_no, day,\n  extract(isodow FROM day) AS d\nFROM run\nWHERE extract(isodow FROM day) >= 6"
+  }
+}

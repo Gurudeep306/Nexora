@@ -1,0 +1,44 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "New rows out of the old ones",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE t (x integer, y integer);\nINSERT INTO t VALUES (1, 3);",
+    "script": [
+      "INSERT INTO t\nSELECT max(x) + 1, 2 * max(y) - 1\nFROM t",
+      "INSERT INTO t\nSELECT max(x) + 1, 2 * max(y) - 1\nFROM t",
+      "INSERT INTO t\nSELECT max(x) + 1, 2 * max(y) - 1\nFROM t"
+    ],
+    "watch": {
+      "t": "SELECT * FROM t ORDER BY x"
+    },
+    "start": "One row: x = 1, y = 3. The same statement will run three times.",
+    "say": [
+      {
+        "title": "First the SELECT, on the old table",
+        "why": "max(x) is 1 and max(y) is 3. So the new row is (1 + 1, 2 · 3 − 1).",
+        "from": {
+          "t:2:x": "t:1:x",
+          "t:2:y": "t:1:y"
+        }
+      },
+      {
+        "title": "Now the largest values are others",
+        "why": "max(x) is 2 and max(y) is 5: (3, 9).",
+        "from": {
+          "t:3:x": "t:2:x",
+          "t:3:y": "t:2:y"
+        }
+      },
+      {
+        "title": "And once more",
+        "why": "(4, 17). Write y as 3, 5, 9, 17: it is one more than 2, 4, 8, 16, so y = 2^x + 1.",
+        "from": {
+          "t:4:x": "t:3:x",
+          "t:4:y": "t:3:y"
+        }
+      }
+    ]
+  }
+}

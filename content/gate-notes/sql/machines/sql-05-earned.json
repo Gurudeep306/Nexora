@@ -1,0 +1,35 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "What did each train earn?",
+  "hint": "Only one train has two classes. Find its line.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "names": [
+      "With the fares",
+      "Without them"
+    ],
+    "asks": {
+      "fare": "SELECT train_no, class, amount FROM fare WHERE train_no IN (29311, 29417) ORDER BY train_no, class",
+      "a": "SELECT train_no,\n  sum(y.amount) AS earned\nFROM booking b\nJOIN payment y USING (pnr)\nJOIN fare f USING (train_no)\nGROUP BY train_no\nORDER BY train_no",
+      "b": "SELECT train_no,\n  sum(y.amount) AS earned\nFROM booking b\nJOIN payment y USING (pnr)\nGROUP BY train_no\nORDER BY train_no"
+    },
+    "first": [
+      "fare"
+    ],
+    "lit": [
+      [
+        "JOIN fare f USING (train_no)"
+      ],
+      [
+        "sum(y.amount)"
+      ]
+    ],
+    "say": [
+      "29417 has two fares, so each of its payments meets two rows. It seems to earn 7280.",
+      "Now each payment stands in the table once. The true sum is 3640.",
+      "No error, no warning. Five of six trains are right, and that makes it hard to find."
+    ]
+  }
+}

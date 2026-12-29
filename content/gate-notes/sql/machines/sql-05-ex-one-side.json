@@ -1,0 +1,31 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "A join that repeats nothing",
+  "hint": "Each payment has one booking, and each booking one passenger.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "Payments alone",
+      "With the passengers"
+    ],
+    "asks": {
+      "a": "SELECT count(*) AS rows,\n  sum(amount) AS total\nFROM payment",
+      "b": "SELECT count(*) AS rows,\n  sum(y.amount) AS total\nFROM payment y\nJOIN booking b USING (pnr)\nJOIN passenger p USING (pid)"
+    },
+    "lit": [
+      [
+        "FROM payment"
+      ],
+      [
+        "JOIN booking b USING (pnr)",
+        "JOIN passenger p USING (pid)"
+      ]
+    ],
+    "say": [
+      "13 payments.",
+      "Each join looks for a key, so it finds exactly one row. Still 13.",
+      "Joining on the key of the other table adds columns, never rows. No folding is needed."
+    ]
+  }
+}
