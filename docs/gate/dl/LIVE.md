@@ -63,10 +63,10 @@ chapter's machine can be opened from the state diagram down to the silicon.
 | data-converters ✓ | the bits, the samples, the voltage | the copy of a swing; three converters racing (the Converter Bench has the ladder and the search) |
 | logic-families ✓ | the switch, the noise, the load | a weak 1 behind a transistor; bits lost in noise; how many inputs one output can drive |
 
-**The finale** (after chapter 6): *a door lock with a code.* A state machine, a counter for wrong tries, a decoder and a display on one board. The reader types the code, and
-opens every part down to a transistor.
+**The finale** ✓ (lesson `door-lock`, the last of chapter 7): *a door lock with a code.* Two multiplexers, a comparator, a counter of right digits, a counter of wrong tries and a
+display on one board (`lock.ts`). The reader types the code, and opens every part down to a transistor. The first design has a real false pulse on OPEN; the second cures it.
 
 ## Order of work
 
 Chapter 2 first, because it makes the circuit. Then 4 and 5, whose blocks open into chapter 2's gates. Then 6, which needs loops and a clock in `net.ts` and `clock.ts`. Then 3, 1
-and 7, and the finale last. One chapter is one pull request. Built: 1, 2, 3, 4, 5, 6, 7.
+and 7, and the finale last. One chapter is one pull request. Built: 1, 2, 3, 4, 5, 6, 7 and the finale.

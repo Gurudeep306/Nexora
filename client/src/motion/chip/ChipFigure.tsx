@@ -4,6 +4,7 @@
   when the camera comes near, down to the silicon of one transistor.
 */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { Keypad } from './Keypad.tsx'
 import { useInView } from '../inView.ts'
 import { usePrefersReduced } from '../MotionStage.tsx'
 import { useFigureNumber } from '../figureNumber.ts'
@@ -70,7 +71,7 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
   const way = pick.form as Way
   const listed = !cells && rows.length <= 16 && rows.length > 1 && !board?.face && circuit.outs.length < 8
   // A long chain runs faster, so that nobody waits half a minute for it.
-  const { clock: pulse, beat = 9, state } = board ?? {}
+  const { clock: pulse, beat = 9, state, pad } = board ?? {}
   const unit = pulse ? (path ? 330 : 125) : board ? Math.min(UNIT, 5200 / size.depth) : UNIT
   const racers = useMemo(() => (spec.race ? [0, 1].map((which) => ({ name: spec.circuits[which].name, circuit: circuitOf(spec, { ...firstPick(spec), which }) })) : null), [spec])
   const goal = useMemo(() => (racers ? Math.max(...racers.map((r) => sizeOf(r.circuit).depth)) + 1 : 0), [racers])
@@ -79,6 +80,9 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
   const [running, setRunning] = useState(false)
   /** The arrows of the state diagram that were taken, the last one at the end; and where the reader began. */
   const [walk, setWalk] = useState<string[]>([])
+  /** A key of the keypad that has its bits on the wires and still waits for its pulse; "clear" for the owner's. */
+  const [due, setDue] = useState<string | null>(null)
+  const [key, setKey] = useState<string | null>(null)
   const [passed, setPassed] = useState<{ seen: number[]; time: number } | null>(null)
   const [whole, setWhole] = useState(spec.map === 'whole')
   const ways = useMemo(() => (spec.map && state ? arrows(circuit) : []), [spec, state, circuit])
@@ -100,6 +104,8 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
     setWalk([])
     setPassed(null)
     setRested(null)
+    setDue(null)
+    setKey(null)
   }
 
   const stage = useRef<HTMLDivElement>(null)
@@ -110,7 +116,7 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
   const still = reduced || pausedAll
 
   /* ---- everything that changes with every picture lives outside React */
-  const live = useRef({ clock: null as Clock | null, cam: { x: 0, y: 0, k: 1 } as Camera, fly: null as null | { from: Camera; to: Camera; t0: number }, W: 0, H: 0, hits: [] as Hit[], other: null as Clock | null, t0: 0, asked: false, hover: null as string | null, raf: 0, before: 0, path: '', fitted: true, fall: null as number | null, onScreen: true, pulse: false, from: null as null | { state: string; x: string }, told: 0, rose: 0 })
+  const live = useRef({ clock: null as Clock | null, cam: { x: 0, y: 0, k: 1 } as Camera, fly: null as null | { from: Camera; to: Camera; t0: number }, W: 0, H: 0, hits: [] as Hit[], other: null as Clock | null, t0: 0, asked: false, hover: null as string | null, raf: 0, before: 0, path: '', fitted: true, fall: null as number | null, onScreen: true, pulse: false, from: null as null | { state: string; x: string }, told: 0, rose: 0, due: null as string | null })
   const waves = useMemo(() => {
     if (board?.show) return board.show.map((n) => ({ name: circuit.names?.[n] ?? circuit.outs.find((o) => o.from === n)?.name ?? n, net: n }))
     if (!spec.wave) return []
@@ -169,6 +175,14 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
     const { other } = l
     const busy = !clock.still || clock.now < clock.end + tail || (!!other && !other.still) || l.fall !== null
     if (busy) for (const c of [clock, other]) c?.run((dt / unit) * speed)
+    // The key's bits have reached everything: now the clock may look at them.
+    if (l.due && clock.still && l.fall === null) {
+      const clear = l.due === 'clear'
+      l.due = null
+      setDue(null)
+      if (clear) setAt((a) => ({ ...a, [pad!.clear.dip]: 1 }))
+      else { l.pulse = true; setAt((a) => ({ ...a, [pulse!]: 1 })) }
+    }
     if (l.fall !== null && clock.now >= l.fall && pulse) { l.fall = null; setAt((a) => ({ ...a, [pulse]: 0 })) }
     if (keeps && l.fall === null && l.told !== clock.end) {
       // At rest, or after long enough to know that it will not come to rest.
@@ -186,9 +200,9 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
       else paintWave(wave, wave.canvas.clientWidth, wave.canvas.clientHeight, clock, waves.map((w) => ({ name: w.name, net: clock.top.nets.get(w.net)!.net })), span, lampsOf(clock))
     }
     if (board && !busy && l.asked) setTook(Math.max(0, ...lampsOf(clock).map((n) => clock.history(n)).map((h) => (h.length > 1 ? h.at(-1)![0] - l.t0 : 0))))
-    if (l.fly || (busy && !(keeps && !l.onScreen && l.fall === null))) l.raf = requestAnimationFrame(step)
+    if (l.fly || l.due || (busy && !(keeps && !l.onScreen && l.fall === null))) l.raf = requestAnimationFrame(step)
     else l.before = 0
-  }, [plan, circuit, board, waves, span, speed, spec, unit, racers, goal, lines, fault, keeps, pulse, rest])
+  }, [plan, circuit, board, waves, span, speed, spec, unit, racers, goal, lines, fault, keeps, pulse, pad, rest])
   const wake = useCallback(() => {
     if (!live.current.raf) live.current.raf = requestAnimationFrame(frame)
   }, [frame])
@@ -257,6 +271,9 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
     if (still && other) { const by = clock.now - other.now; (by > 0 ? other : clock).run(Math.abs(by)) }
     wake()
   }, [at, circuit, still, wake, keeps, pulse, beat, state, rest])
+
+  // After the switches: only then does the clock know that something is on its way.
+  useEffect(() => { live.current.due = due; if (due) wake() }, [due, wake])
 
   useEffect(() => {
     const [box, el] = [stage.current!, canvas.current!]
@@ -334,18 +351,27 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
     l.pulse = true
     setAt((a) => ({ ...a, ...more, [pulse]: 1 }))
   }, [pulse])
+  const type = useCallback((name: string) => {
+    const l = live.current
+    if (!pad || l.due || l.fall !== null || l.pulse || !l.clock?.still) return
+    const set = pad.keys.find((k) => k.name === name)?.set
+    setKey(set ? name : null)
+    setAt((a) => ({ ...a, [pulse!]: 0, ...(set ?? { [pad.clear.dip]: 0 as Bit }) }))
+    setDue(set ? name : 'clear')
+  }, [pad, pulse])
   const beats = pulse && ((running && touched) || auto) && onScreen && !still
   useEffect(() => {
     if (!beats) return
     let n = 0
     const go = () => {
       if (document.hidden) return
+      if (pad) { type(pad.demo[n++ % pad.demo.length]); return }
       tick(touched ? undefined : Object.fromEntries(Object.entries(spec.feed ?? {}).filter(([k]) => circuit.ins.includes(k)).map(([k, bits]): [string, Bit] => [k, bits[n % bits.length] === '1' ? 1 : 0])))
       n++
     }
-    const id = window.setInterval(go, (2 * beat * unit + 500) / speed)
+    const id = window.setInterval(go, ((pad ? 4.6 : 2) * beat * unit + (pad ? 2200 : 500)) / speed)
     return () => window.clearInterval(id)
-  }, [beats, touched, tick, spec, circuit, beat, unit, speed])
+  }, [beats, touched, tick, type, pad, spec, circuit, beat, unit, speed])
   useEffect(() => {
     if (!auto || !circuit.ins.length || pulse || (cells && !spec.circuits[pick.which].loops)) return
     const names = spec.plays ? [...spec.plays] : circuit.ins
@@ -511,6 +537,7 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
     setRested({ clock: l.clock, t: 0, restless: false })
     wake()
   }
+  const lamp = (n: string) => rested?.clock.nets('').get(circuit.outs.find((o) => o.name === n)!.from) ?? 0
   const next = nextOf(spec, pick)
   const forms = formsOf(spec)
   const equal = spec.same ? agree(circuit) : 0
@@ -564,7 +591,8 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
             </div>
             {racers && <div className="chip-wave"><canvas ref={scope} data-race role="img" aria-label="How long both circuits need for the same change" /></div>}
             {(spec.wave || board?.show) && <div className="chip-wave"><canvas key={waves.length} ref={scope} style={{ height: waves.length * (board ? 26 : 30) }} role="img" aria-label="The signals over the last moments" /></div>}
-            <div className="chip-keys" role="group" aria-label="Switches">
+            {pad && <Keypad pad={pad} busy={due !== null || !!at[pulse!]} last={key} open={!!lamp('OPEN')} dead={!!lamp('STOP')} onKey={(name) => { setTouched(true); type(name) }} onClear={() => { setTouched(true); type('clear') }} code={pad.code.map((c) => c.bits.reduce((s, b) => s * 2 + (at[b] ?? 0), 0))} onCode={(bits) => step(bits, 1)} />}
+            {!pad && <div className="chip-keys" role="group" aria-label="Switches">
               {pulse && (
                 <div className="chip-pulse">
                   <button type="button" onClick={() => { setTouched(true); setRunning(false); tick() }}>One pulse</button>
@@ -583,7 +611,7 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
                 </div>
               ))}
               {loose.length > 0 && <div className="chip-loose">{loose.map((n) => <button key={n} type="button" aria-pressed={!!at[n]} onClick={() => press(n)}>{n} = {at[n] ?? 0}</button>)}</div>}
-            </div>
+            </div>}
             {lines.length > 0 && (
               <div className="chip-lines" role="group" aria-label="Break a line">
                 {lines.map((l) => (

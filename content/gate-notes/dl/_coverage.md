@@ -321,8 +321,9 @@ _None._
 
 _None._
 
-## Lessons with no PYQs (3)
+## Lessons with no PYQs (4)
 
 - comparators-parity
 - memory-devices
 - data-converters
+- door-lock
