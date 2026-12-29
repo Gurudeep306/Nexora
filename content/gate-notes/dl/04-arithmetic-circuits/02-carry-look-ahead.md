@@ -284,6 +284,16 @@ The animation stamps every carry of a 16-bit adder with the time it settles. The
 box every two units, from the right; the look-ahead row (the two-level 16-bit design of the next
 section) is complete by $t = 7$ and its sums by $t = 8$. The ripple adder needs 33.
 
+**Try it: let them race.** Both 4-bit adders get the same numbers at the same moment. Switch between the two circuits, and open the
+look-ahead unit to see its 10 ANDs and 4 ORs.
+
+:::machine{#fig-race spec="dl-04-race" depth="quick"}
+:::
+
+- **15 + 0 + 1, starting from 0 + 0:** the ripple adder needs 9 gate times, the look-ahead adder 4.
+- **9 + 4, starting from 0 + 0:** no carry is made, and both are done after 2. Look-ahead only helps where a carry has a long way to go.
+- **The price:** 26 gates instead of 20, and in the unit a gate with 5 inputs.
+
 :::note{#recap-cla4 title="Recap" depth="quick"}
 4-bit CLA = P/G layer + two-level carry unit + XOR layer: 4 levels (6 if XOR counts as two). The unit has
 $n(n+1)/2$ ANDs and $n$ ORs; the largest gate has fan-in $n + 1$.

@@ -13,8 +13,8 @@ import { ChevronRight, Maximize, Minus, Plus } from '@/components/icon/lucide'
 import { Dropdown } from '@/components/sc/dropdown'
 import { Clock } from './clock.ts'
 import { row, table, type Bit } from './net.ts'
-import { opened, paint, paintWave, type Camera, type Hit } from './paint.ts'
-import { formula, gateName, say } from './say.ts'
+import { opened, openedAt, paint, paintRace, paintWave, type Camera, type Hit } from './paint.ts'
+import { formula, gateName, reader, say, worth } from './say.ts'
 import { plan as planOf, spot, trail, up, type Box } from './scene.ts'
 import { agree, circuitOf, firstPick, FORM, formsOf, formulaOf, sizeOf, startOf, type ChipSpec, type Pick } from './spec.ts'
 import '../figure.css'
@@ -24,6 +24,10 @@ import './chip.css'
 const UNIT = 620
 const REST = 2600
 const FLY = 850
+/** The bits of a word, the first name first. */
+const bitsOf = (names: string[], bits: string) => Object.fromEntries(names.map((n, i): [string, Bit] => [n, bits[i] === '1' ? 1 : 0]))
+/** The nets that the lamps show, by the names the clock has for them. */
+const lampsOf = (c: Clock) => c.top.circuit.outs.map((o) => c.top.nets.get(o.from)!.net)
 const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2)
 
 export function ChipFigure({ spec }: { spec: ChipSpec }) {
@@ -36,11 +40,18 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
   const [wrong, setWrong] = useState('')
   const [touched, setTouched] = useState(false)
   const [path, setPath] = useState('')
+  /** How many gate times the last change took, on a board; null while it is on its way. */
+  const [took, setTook] = useState<number | null>()
 
   const plan = useMemo(() => planOf(circuitOf(spec, pick)), [spec, pick])
   const { circuit } = plan
   const rows = useMemo(() => table(circuit), [circuit])
   const size = useMemo(() => sizeOf(circuit), [circuit])
+  const { board } = circuit
+  // A long chain runs faster, so that nobody waits half a minute for it.
+  const unit = board ? Math.min(UNIT, 5200 / size.depth) : UNIT
+  const racers = useMemo(() => (spec.race ? [0, 1].map((which) => ({ name: spec.circuits[which].name, circuit: circuitOf(spec, { ...firstPick(spec), which }) })) : null), [spec])
+  const goal = useMemo(() => (racers ? Math.max(...racers.map((r) => sizeOf(r.circuit).depth)) + 1 : 0), [racers])
   const [at, setAt] = useState<Record<string, Bit>>(() => startOf(spec, pick, circuit))
   // Another circuit: the switches both have stay as they are.
   const [last, setLast] = useState(plan)
@@ -50,6 +61,7 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
     const kept = last.circuit.ins.join() === circuit.ins.join()
     setAt(kept ? at : start)
     setPath('')
+    setTook(undefined)
   }
 
   const stage = useRef<HTMLDivElement>(null)
@@ -60,7 +72,7 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
   const still = reduced || pausedAll
 
   /* ---- everything that changes with every picture lives outside React */
-  const live = useRef({ clock: null as Clock | null, cam: { x: 0, y: 0, k: 1 } as Camera, fly: null as null | { from: Camera; to: Camera; t0: number }, W: 0, H: 0, hits: [] as Hit[], hover: null as string | null, raf: 0, before: 0, path: '', fitted: true })
+  const live = useRef({ clock: null as Clock | null, cam: { x: 0, y: 0, k: 1 } as Camera, fly: null as null | { from: Camera; to: Camera; t0: number }, W: 0, H: 0, hits: [] as Hit[], other: null as Clock | null, t0: 0, asked: false, hover: null as string | null, raf: 0, before: 0, path: '', fitted: true })
   const waves = useMemo(() => {
     if (!spec.wave) return []
     const outs = new Set(circuit.outs.map((o) => o.from))
@@ -97,8 +109,9 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
       if (t === 1) l.fly = null
     }
     const tail = spec.wave ? 3 : 0
-    const busy = !clock.still || clock.now < clock.end + tail
-    if (busy) clock.run((dt / UNIT) * speed)
+    const { other } = l
+    const busy = !clock.still || clock.now < clock.end + tail || (!!other && !other.still)
+    if (busy) for (const c of [clock, other]) c?.run((dt / unit) * speed)
     const dpr = ctx.canvas.width / l.W
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
     l.hits = paint(ctx, l.W, l.H, plan, clock, l.cam, l.hover)
@@ -106,11 +119,13 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
     if (wave) {
       const r = wave.canvas.width / wave.canvas.clientWidth
       wave.setTransform(r, 0, 0, r, 0, 0)
-      paintWave(wave, wave.canvas.clientWidth, wave.canvas.clientHeight, clock, waves, span, circuit.outs.map((o) => o.from))
+      if (racers && other) paintRace(wave, wave.canvas.clientWidth, wave.canvas.clientHeight, racers.map((x) => ({ name: x.name, clock: x.circuit === circuit ? clock : other, lamps: lampsOf(x.circuit === circuit ? clock : other) })), l.t0, goal)
+      else paintWave(wave, wave.canvas.clientWidth, wave.canvas.clientHeight, clock, waves, span, circuit.outs.map((o) => o.from))
     }
+    if (board && !busy && l.asked) setTook(Math.max(0, ...lampsOf(clock).map((n) => clock.history(n)).map((h) => (h.length > 1 ? h.at(-1)![0] - l.t0 : 0))))
     if (l.fly || busy) l.raf = requestAnimationFrame(step)
     else l.before = 0
-  }, [plan, circuit, waves, span, speed, spec])
+  }, [plan, circuit, board, waves, span, speed, spec, unit, racers, goal])
   const wake = useCallback(() => {
     if (!live.current.raf) live.current.raf = requestAnimationFrame(frame)
   }, [frame])
@@ -124,6 +139,10 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
   useLayoutEffect(() => {
     const l = live.current
     l.clock = new Clock(circuit, at, spec.delays)
+    const rival = racers?.find((r) => r.circuit !== circuit)
+    l.other = rival ? new Clock(rival.circuit, at, spec.delays) : null
+    l.t0 = 0
+    l.asked = false
     l.fly = null
     l.path = ''
     l.fitted = true
@@ -133,8 +152,19 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
   useEffect(() => {
     const { clock } = live.current
     if (!clock) return
-    for (const n of circuit.ins) clock.set(n, at[n] ?? 0)
-    if (still) clock.finish()
+    const { other } = live.current
+    if (circuit.ins.some((n) => clock.value(n) !== (at[n] ?? 0))) {
+      live.current.t0 = clock.now
+      live.current.asked = true
+      setTook(null)
+    }
+    for (const c of [clock, other]) {
+      if (!c) continue
+      for (const n of circuit.ins) c.set(n, at[n] ?? 0)
+      if (still) c.finish()
+    }
+    // Both watches show the same time again.
+    if (still && other) { const by = clock.now - other.now; (by > 0 ? other : clock).run(Math.abs(by)) }
     wake()
   }, [at, circuit, still, wake])
 
@@ -178,8 +208,8 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
       const s = spot(plan, here)!
       const next = (s.within ? s.within.laid.nodes.filter((n) => n.kind === 'gate').map((n) => (here ? `${here}/` : '') + n.id) : s.cmos && !s.fet ? s.cmos.fets.map((f) => `${here}#${f.id}`) : [])
         .find((p) => {
-          const b = spot(plan, p)!.box
-          return opened(b.w * l.cam.k, l.W, l.H) > 0.6 && l.cam.x > b.x && l.cam.x < b.x + b.w && l.cam.y > b.y && l.cam.y < b.y + b.h
+          const { box: b, node, fet } = spot(plan, p)!
+          return (fet ? opened(b.w * l.cam.k, l.W, l.H) : openedAt(node!, b.w * l.cam.k, b.h * l.cam.k, l.W, l.H)) > 0.6 && l.cam.x > b.x && l.cam.x < b.x + b.w && l.cam.y > b.y && l.cam.y < b.y + b.h
         })
       if (!next) break
       here = next
@@ -205,18 +235,19 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
   const auto = seen && onScreen && !touched && !still
   useEffect(() => {
     if (!auto || !circuit.ins.length) return
-    const names = [...(spec.plays ?? circuit.ins)]
+    const names = spec.plays ? [...spec.plays] : circuit.ins
     let n = 0
     // As in a Gray code: one switch at a time, and every row comes.
     const id = window.setInterval(() => {
       if (document.hidden) return
       n++
+      if (spec.tries) { setAt(bitsOf(circuit.ins, spec.tries[n % spec.tries.length].bits)); return }
       let i = names.length - 1
       for (let q = n; q % 2 === 0 && i > 0; q /= 2) i--
       flip(names[i])
-    }, Math.max(REST, (size.depth + 2) * UNIT + (spec.wave ? 3 * UNIT : 0)) / speed)
+    }, Math.max(REST, (size.depth + 2) * unit + (spec.wave ? 3 * UNIT : 0) + (board ? 1500 : 0)) / speed)
     return () => window.clearInterval(id)
-  }, [auto, circuit, spec, flip, speed, size])
+  }, [auto, circuit, board, spec, flip, speed, size, unit])
 
   const press = (n: string) => { setTouched(true); flip(n) }
   const choose = (p: Partial<Pick>) => { setTouched(true); setWrong(''); setPick((was) => ({ ...was, ...p })) }
@@ -306,6 +337,15 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
   }
   // The gates one level down, for those who do not point: keyboard and screen reader.
   const below = here?.within ? here.within.laid.nodes.filter((n) => n.kind === 'gate').map((n) => (path ? `${path}/` : '') + n.id) : here?.cmos && !here.fet ? here.cmos.fets.map((f) => `${path}#${f.id}`) : []
+  const words = (board?.words ?? []).filter((w) => w.bits.every((b) => circuit.ins.includes(b)))
+  const loose = circuit.ins.filter((n) => !words.some((w) => w.bits.includes(n)))
+  const read = reader(circuit, at)
+  const step = (bits: string[], by: number) => {
+    const v = (bits.reduce((s, b) => s * 2 + (at[b] ?? 0), 0) + by + 2 ** bits.length) % 2 ** bits.length
+    setTouched(true)
+    setAt({ ...at, ...bitsOf(bits, v.toString(2).padStart(bits.length, '0')) })
+  }
+  const nowBits = circuit.ins.map((n) => at[n] ?? 0).join('')
   const nowRow = circuit.ins.reduce((r, n) => r * 2 + (at[n] ?? 0), 0)
   const forms = formsOf(spec)
   const equal = spec.same ? agree(circuit) : 0
@@ -354,13 +394,29 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
         </div>
         <div className="chip-body" data-table={rows.length <= 16 || undefined}>
           <div>
-            <div ref={stage} className="chip-stage" data-zoom-skip style={{ ['--tall' as string]: tall }}>
+            <div ref={stage} className="chip-stage" data-zoom-skip data-board={board ? '' : undefined} style={{ ['--tall' as string]: tall }}>
               <canvas ref={canvas} data-in={path ? '' : undefined} role="img" aria-label={`${said.title} ${said.text}`} onPointerDown={down} onPointerMove={move} onPointerUp={lift} onPointerCancel={lift} onPointerLeave={() => { if (live.current.hover) { live.current.hover = null; wake() } }} />
             </div>
+            {racers && <div className="chip-wave"><canvas ref={scope} data-race role="img" aria-label="How long both circuits need for the same change" /></div>}
             {spec.wave && <div className="chip-wave"><canvas ref={scope} style={{ height: waves.length * 30 }} role="img" aria-label="The signals over the last moments" /></div>}
             <div className="chip-keys" role="group" aria-label="Switches">
-              {circuit.ins.map((n) => <button key={n} type="button" aria-pressed={!!at[n]} onClick={() => press(n)}>{n} = {at[n] ?? 0}</button>)}
+              {words.map((w) => (
+                <div key={w.name} className="chip-word" role="group" aria-label={w.name}>
+                  <div>
+                    <button type="button" aria-label={`${w.name}: one less`} onClick={() => step(w.bits, -1)}><Icon icon={Minus} size={16} /></button>
+                    <output>{w.name} = {String(worth(w, read(w.name))).replace('-', '−')}</output>
+                    <button type="button" aria-label={`${w.name}: one more`} onClick={() => step(w.bits, 1)}><Icon icon={Plus} size={16} /></button>
+                  </div>
+                  <div>{w.bits.map((n) => <button key={n} type="button" aria-pressed={!!at[n]} aria-label={`${n} = ${at[n] ?? 0}`} onClick={() => press(n)}>{at[n] ?? 0}</button>)}</div>
+                </div>
+              ))}
+              {loose.length > 0 && <div className="chip-loose">{loose.map((n) => <button key={n} type="button" aria-pressed={!!at[n]} onClick={() => press(n)}>{n} = {at[n] ?? 0}</button>)}</div>}
             </div>
+            {spec.tries && (
+              <div className="chip-tries" role="group" aria-label="Examples">
+                {spec.tries.map((t) => <button key={t.name} type="button" aria-pressed={t.bits === nowBits} onClick={() => { setTouched(true); setAt(bitsOf(circuit.ins, t.bits)) }}>{t.name}</button>)}
+              </div>
+            )}
           </div>
           {rows.length <= 16 && rows.length > 1 && (
             <div className="chip-table">
@@ -397,7 +453,8 @@ export function ChipFigure({ spec }: { spec: ChipSpec }) {
       </figcaption>
       <p className="chip-say" aria-live={touched ? 'polite' : 'off'}><b>{said.title}</b> {said.text}</p>
       <p className="chip-size">
-        {spec.rows || pick.own !== null || spec.circuits.length > 0 ? <span className="chip-formula">{(spec.rows ? 'F = ' : '') + formulaOf(spec, pick).replace(/;\s*/g, ' ;  ')}</span> : null}
+        {board && !racers && took !== undefined && <span>{took === null ? 'The change is on its way' : took ? `The last lamp changed after ${+took.toFixed(1)} of at most ${size.depth} gate times` : 'No lamp changed'}</span>}
+        {board ? null : spec.rows || pick.own !== null || spec.circuits.length > 0 ? <span className="chip-formula">{(spec.rows ? 'F = ' : '') + formulaOf(spec, pick).replace(/;\s*/g, ' ;  ')}</span> : null}
         <span>{size.gates} {size.gates === 1 ? 'gate' : 'gates'}, {size.transistors} transistors, at most {size.depth} {size.depth === 1 ? 'gate' : 'gates'} in a row</span>
         {spec.rows && <span>Σ({pick.ones.join(', ')}) = Π({rows.flatMap((_, r) => (pick.ones.includes(r) ? [] : [r])).join(', ')})</span>}
         {spec.same && <span data-good={equal === rows.length || undefined}>{equal === rows.length ? `Equal in all ${rows.length} rows: the same function` : `Equal in ${equal} of ${rows.length} rows: not the same`}</span>}

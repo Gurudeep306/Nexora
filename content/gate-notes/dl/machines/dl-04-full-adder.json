@@ -1,0 +1,12 @@
+{
+  "kind": "chip",
+  "title": "A full adder at work: two half adders and an OR.",
+  "hint": "Tap a switch, or tap a block to go inside it.",
+  "circuits": [
+    {
+      "name": "Full adder",
+      "board": "full-adder",
+      "start": "110"
+    }
+  ]
+}
