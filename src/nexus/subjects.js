@@ -535,8 +535,7 @@ function computeSubjects(reg, dsaNodes, state, bank, notes) {
       const notesOk = s.meta.notesSubject && (!state.notesVisible || state.notesVisible.has(s.meta.notesSubject));
       // "sql/having" is a lesson of another subject that this course shows as its own.
       const keyOf = (l) => (l.includes("/") ? l : `${s.meta.notesSubject}/${l}`);
-      const seen = (l) => !l.includes("/") || !state.notesVisible || state.notesVisible.has(l.split("/")[0]);
-      const lessons = notesOk ? (n.lessons || []).filter(seen) : [];
+      const lessons = notesOk ? n.lessons || [] : [];
       const lessonsDone = lessons.filter((l) => state.lessons.has(keyOf(l))).length;
       for (const l of lessons) touched = Math.max(touched, state.lessonsAt?.get(keyOf(l)) || 0);
       const parts = [];
