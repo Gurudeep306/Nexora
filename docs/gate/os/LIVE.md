@@ -88,7 +88,7 @@ Chapter 2 first, because it makes the cards, the places and the clock. Then 3, 6
 | `shared` | Variables, semaphores with the line of those who sleep, a buffer, what was printed |
 | `picks` | Answers the reader can tap; each plays the run that proves it |
 | `graph` | Boxes with arrows, a label on an arrow; turns on a phone. For precedence, resource allocation, process trees |
-| `round` | The philosophers' table |
+| `round` | The philosophers' table: live in 3D (`live/Table3D.tsx`), flat until that draws and where there is no 3D |
 | `frames` | A memory module with its frames, the disk beside it, pages that move between the two, and marks (R, D, a clock hand) |
 
 - The scheduler is `client/src/gate/notes/labs/schedLogic.ts`, held to `_checks/os/schedlib.py` on its vectors. Do not write another.
@@ -99,4 +99,6 @@ Chapter 2 first, because it makes the cards, the places and the clock. Then 3, 6
   not start again. With `on: true` it also plays on from there, for a figure where one choice leads to the next (choosing the victims in `os-06-replace`).
 - A cell of a table may carry a `tap`, so a page table is worked in directly.
 - Up to 40 steps are allowed here, because the reader may give own processes; a figure's first run stays under 16.
+- **A panel in live 3D** ([`live-3d.md`](../../ui/live-3d.md)): its layout adds an item `k: 'live'` over its flat things, with the panel as `data`; `SystemFigure` says which component shows it
+  (`LIVE`), and `NetStage` leaves the flat things out once it has drawn. The component moves by itself from one step's panel to the next, and its names are real buttons.
 - Look at a figure: `/viz-lab?machine=os/os-02-fcfs`. A new file needs a new start of the dev server.
