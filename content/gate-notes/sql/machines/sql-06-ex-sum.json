@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Add up two lists of payments",
+  "hint": "How much was paid by UPI and by card?",
+  "data": {
+    "db": "railway",
+    "names": [
+      "UNION",
+      "UNION ALL"
+    ],
+    "asks": {
+      "a": "SELECT sum(amount) AS total\nFROM (SELECT amount FROM payment\n      WHERE method = 'UPI'\n      UNION\n      SELECT amount FROM payment\n      WHERE method = 'Card') t",
+      "b": "SELECT sum(amount) AS total\nFROM (SELECT amount FROM payment\n      WHERE method = 'UPI'\n      UNION ALL\n      SELECT amount FROM payment\n      WHERE method = 'Card') t"
+    },
+    "say": [
+      "Four payments of 540 are equal rows. UNION keeps one of them, and one of three with 1180.",
+      "Every payment counts. This is the money that came in.",
+      "No error, only a wrong sum. For numbers to add or count, take UNION ALL."
+    ],
+    "lit": [
+      [
+        "UNION#2"
+      ],
+      [
+        "UNION ALL#2"
+      ]
+    ]
+  }
+}

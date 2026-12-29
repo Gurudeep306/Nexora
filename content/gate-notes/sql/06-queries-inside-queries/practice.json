@@ -997,5 +997,269 @@
    "ex-all-only"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-05-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`A(x)` holds 1, 2, 3, `B(x)` holds 2, 3, 4 and `C(x)` holds 3, 4, 5. How many rows does this query print?\n\n```sql\nSELECT x FROM A\nUNION\nSELECT x FROM B\nINTERSECT\nSELECT x FROM C;\n```",
+  "answer": 4,
+  "solution": [
+   "`INTERSECT` comes first: {2, 3, 4} and {3, 4, 5} have {3, 4}.",
+   "`UNION` with {1, 2, 3} gives {1, 2, 3, 4}.",
+   "**4 rows.**"
+  ],
+  "concept": "INTERSECT binds more tightly than UNION.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "That is from top to bottom: {1, 2, 3, 4} and {3, 4, 5} have {3, 4}. It needs brackets."
+   },
+   {
+    "answer": 5,
+    "why": "3 stands in both parts and is kept once."
+   }
+  ],
+  "blocks": [
+   "ex-first"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-05-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "`R(x)` and `S(x)` may hold repeats and `NULL`. Which queries print **the same rows** as `SELECT x FROM R INTERSECT SELECT x FROM S` for **all** tables?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`SELECT x FROM R WHERE x IN (SELECT x FROM S)`"
+   },
+   {
+    "l": "B",
+    "t": "`SELECT R.x FROM R JOIN S ON R.x = S.x`"
+   },
+   {
+    "l": "C",
+    "t": "`SELECT DISTINCT x FROM R WHERE x IN (SELECT x FROM S)`"
+   },
+   {
+    "l": "D",
+    "t": "`SELECT x FROM R EXCEPT (SELECT x FROM R EXCEPT SELECT x FROM S)`"
+   }
+  ],
+  "answer": [
+   "D"
+  ],
+  "solution": [
+   "Take R = {1, 1}, S = {1}. `INTERSECT` prints one 1. A and B print two.",
+   "Take a `NULL` on both sides. `INTERSECT` treats them as the same and prints one `NULL`. The `=` in A, B and C is unknown there, so C loses it.",
+   "D: what is in R but not only in R. `EXCEPT` treats `NULL` in the same way."
+  ],
+  "concept": "INTERSECT removes repeats, and two NULLs count as equal.",
+  "common_wrong": [
+   {
+    "answer": [
+     "C",
+     "D"
+    ],
+    "why": "C is right without `NULL`. With a `NULL` on both sides the row is lost."
+   },
+   {
+    "answer": [
+     "A"
+    ],
+    "why": "`IN` keeps the repeats of R."
+   }
+  ],
+  "blocks": [
+   "fig-either",
+   "ex-null"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-05-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A sorted table has the keys 5, 8, 12, 20, 31. The keys 8 and 20 are looked up one after the other by linear search from the top, and the search stops at the hit. How many comparisons of keys are made?",
+  "answer": 6,
+  "solution": [
+   "8 is the second row: 2 comparisons.",
+   "20 is the fourth row: 4 comparisons.",
+   "Together **6**."
+  ],
+  "concept": "With linear search a hit costs its place in the table.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "A full scan for each key. The search stops at the hit, because a key is there only once."
+   },
+   {
+    "answer": 4,
+    "why": "One pass for both keys. The question says one after the other."
+   }
+  ],
+  "blocks": [
+   "fig-either"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-05-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`R(x)` holds 1, 1, 2, 2, 2, 3 and `S(x)` holds 1, 2, 2, 4, 4. How many rows does this query print?\n\n```sql\nSELECT x FROM R\nEXCEPT ALL\nSELECT x FROM S;\n```",
+  "answer": 3,
+  "solution": [
+   "1: 2 − 1 = 1 copy.",
+   "2: 3 − 2 = 1 copy. 3: 1 − 0 = 1 copy.",
+   "4: 0 − 2 is below 0, so none. Together **3**."
+  ],
+  "concept": "EXCEPT ALL: m − n copies, never below 0.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "That is `EXCEPT` without `ALL`: only 3 is not in S at all."
+   },
+   {
+    "answer": 5,
+    "why": "The two 4s are only in S. They do not come in, and they do not count as minus either."
+   }
+  ],
+  "blocks": [
+   "fig-copies",
+   "ex-six"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-05-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "`R(x)` holds 1, 1, 2, 2, 2, 3 and `S(x)` holds 1, 2, 2, 4, 4. Which numbers of rows are right?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`R UNION ALL S`: 11"
+   },
+   {
+    "l": "B",
+    "t": "`R UNION S`: 4"
+   },
+   {
+    "l": "C",
+    "t": "`R INTERSECT ALL S`: 2"
+   },
+   {
+    "l": "D",
+    "t": "`R INTERSECT S`: 2"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A: 6 + 5 = 11.",
+   "B: the values 1, 2, 3, 4.",
+   "C: the smaller of m and n: 1 for 1, 2 for 2. That makes 3, not 2.",
+   "D: the values on both sides are 1 and 2."
+  ],
+  "concept": "m + n, min(m, n), and without ALL one of each.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "With `ALL` the 2 comes twice, because both sides have it at least twice."
+   },
+   {
+    "answer": [
+     "A",
+     "D"
+    ],
+    "why": "`UNION` keeps one of each of the four values."
+   }
+  ],
+  "blocks": [
+   "ex-six"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-05-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which name can stand in the `ORDER BY`?\n\n```sql\nSELECT roll AS nr, name\nFROM student\nUNION\nSELECT teacher_id, title\nFROM teacher\nORDER BY ______;\n```\n\nAll four columns are texts.",
+  "options": [
+   {
+    "l": "A",
+    "t": "`nr`"
+   },
+   {
+    "l": "B",
+    "t": "`roll`"
+   },
+   {
+    "l": "C",
+    "t": "`teacher_id`"
+   },
+   {
+    "l": "D",
+    "t": "`title`"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "The first query names the columns of the answer: `nr` and `name`.",
+   "`ORDER BY` sorts the finished answer, so it knows only these two."
+  ],
+  "concept": "The first query gives the names, ORDER BY comes once at the end.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`roll` was renamed in the first query. The answer has no column `roll`."
+   },
+   {
+    "answer": "C",
+    "why": "The names of the second query are not used."
+   }
+  ],
+  "blocks": [
+   "fig-columns"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-05-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(a, b)` holds (1, 2), (2, 1), (1, 1), (2, 3). How many rows does this query print?\n\n```sql\nSELECT a, b FROM t\nUNION\nSELECT b, a FROM t;\n```",
+  "answer": 5,
+  "solution": [
+   "The second part gives (2, 1), (1, 2), (1, 1), (3, 2).",
+   "New is only (3, 2). The other three are there already.",
+   "4 + 1 = **5**."
+  ],
+  "concept": "Whole rows are compared, place by place.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "That is `UNION ALL`."
+   },
+   {
+    "answer": 4,
+    "why": "(2, 3) and (3, 2) are two different rows."
+   }
+  ],
+  "blocks": [
+   "ex-ways"
+  ],
+  "source": "nexora"
  }
 ]

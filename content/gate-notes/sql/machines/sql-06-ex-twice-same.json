@@ -21,7 +21,7 @@
     "setup": "INSERT INTO booking VALUES (4190, 6, 29101, '2027-01-16', NULL, 'WL'), (4191, 6, 29205, '2027-01-16', NULL, 'WL');",
     "lit": [
       [
-        "count(*)"
+        "count(*)#2"
       ],
       [
         "count(DISTINCT b.train_no)"

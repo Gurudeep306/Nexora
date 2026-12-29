@@ -1,0 +1,32 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "One Ravi Kumar, or two?",
+  "hint": "Who lives in Jaipur and in Delhi?",
+  "data": {
+    "db": "railway",
+    "names": [
+      "Names",
+      "Numbers"
+    ],
+    "asks": {
+      "a": "SELECT name FROM passenger\nWHERE city = 'Jaipur'\nINTERSECT\nSELECT name FROM passenger\nWHERE city = 'Delhi'",
+      "b": "SELECT pid FROM passenger\nWHERE city = 'Jaipur'\nINTERSECT\nSELECT pid FROM passenger\nWHERE city = 'Delhi'"
+    },
+    "say": [
+      "The name is on both sides. It looks as if one person lived in two cities.",
+      "Numbers 2 and 6 are two people. Nobody is on both lists.",
+      "Compare the key. Look up the name afterwards."
+    ],
+    "lit": [
+      [
+        "name",
+        "name#2"
+      ],
+      [
+        "pid",
+        "pid#2"
+      ]
+    ]
+  }
+}

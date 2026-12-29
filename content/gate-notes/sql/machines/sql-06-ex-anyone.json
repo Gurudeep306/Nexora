@@ -23,7 +23,7 @@
         "s.salary >= e.salary"
       ],
       [
-        "> ANY"
+        "> ANY#2"
       ]
     ]
   }
