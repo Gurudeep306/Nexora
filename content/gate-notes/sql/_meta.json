@@ -4,7 +4,6 @@
   "icon": "database",
   "color": "syntax-function",
   "description": "Write and run real SQL from the first query to interview questions. See each query run step by step on real rows, and have every answer checked.",
-  "hidden": true,
-  "status": "draft",
+  "status": "published",
   "pyq_scope": ["db/sql"]
 }

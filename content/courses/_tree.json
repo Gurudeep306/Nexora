@@ -3126,7 +3126,7 @@
     344
    ],
    "lessons": 104,
-   "pyqs": 275,
+   "pyqs": 278,
    "written": 20,
    "size": {
     "w": 4362,
@@ -3661,7 +3661,7 @@
        "pyq": [
         "db/sql"
        ],
-       "pyqs": 1
+       "pyqs": 4
       },
       {
        "id": "insert-update-delete",
@@ -10174,7 +10174,7 @@
     1004
    ],
    "lessons": 58,
-   "pyqs": 53,
+   "pyqs": 56,
    "written": 14,
    "size": {
     "w": 3814,
@@ -10689,7 +10689,7 @@
        "pyq": [
         "db/sql"
        ],
-       "pyqs": 1
+       "pyqs": 4
       },
       {
        "id": "insert-update-delete",
