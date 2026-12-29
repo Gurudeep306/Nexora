@@ -56,6 +56,11 @@ export const views: Views = {
       if (d.first?.length) f.step('The rows both queries read', 'Before you go on: do the two queries give the same rows?', [rel(d.first.map((x) => table(x, d.got![x], x)))])
       f.step(`${d.names[0]}: ${n(a.rows.length)}`, d.say[0], [q([0]), rel([t('a', 0)])], { result: n(a.rows.length) })
       f.step(`${d.names[1]}: ${n(b.rows.length)}`, d.say[1], [q([1]), rel([t('b', 1)])], { result: n(b.rows.length) })
+      // Answers of different width have no row in common: then nothing is marked.
+      if (a.cols.length !== b.cols.length) {
+        f.step('Side by side', d.say[2], [q([0, 1]), rel([t('a', 0), t('b', 1)])])
+        return f.done()
+      }
       const [x, y] = [alone(a.rows, b.rows), alone(b.rows, a.rows)]
       const same = !x.size && !y.size
       f.step(same ? 'The same rows' : 'Where they differ', d.say[2], [q([0, 1]), rel([t('a', 0, x), t('b', 1, y)])], { result: same ? 'same answer here' : `${n(x.size + y.size)} not in both` })
