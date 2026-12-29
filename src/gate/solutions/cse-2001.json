@@ -6117,7 +6117,8 @@
         "In a B+ tree a leaf split copies the separator up (it stays in the leaf); an internal split moves it up.",
         "Splitting [10, 50, 80] as [10] [50, 80] is the other convention — it gives different (equally valid) trees, so state your choice."
       ],
-      "verification": "All leaves are at the same depth, every node has at most 2 keys, and a left-to-right leaf scan gives 10, 30, 50, 70, 80, 90, 100."
+      "verification": "All leaves are at the same depth, every node has at most 2 keys, and a left-to-right leaf scan gives 10, 30, 50, 70, 80, 90, 100.",
+      "shortcut": "2 keys in each node. Every third key splits a leaf: 2 stay, 1 goes, and the first key of the new leaf is **copied**. When an inner node has 3 keys, its middle one is **moved**. The official papers accept any one split rule: say yours first.\n\n- **Works when:** you use the same rule for all seven keys.\n- **Fails when:** you change the rule in the middle. With the longer half on the right, the root after 10 is already 50, not 80."
     },
     "cse-2001-b-70-b": {
       "approach": "Minimum occupancy for fan-out 3: a leaf needs at least 1 key, an internal node at least 2 children. Deleting 30 is harmless; deleting 10 empties a leaf, forcing a merge whose parent then underflows and borrows through the root.",
@@ -6320,7 +6321,8 @@
         "Merging the two internal nodes is impossible here (it would need 4 children); redistribution is required.",
         "Separator keys may remain in internal nodes after their leaf entry is deleted; only structure changes need fixing."
       ],
-      "verification": "Leaf scan: 50, 70, 80, 90, 100; every leaf has ≥ 1 key, every internal node has 2–3 children, all leaves at depth 2."
+      "verification": "Leaf scan: 50, 70, 80, 90, 100; every leaf has ≥ 1 key, every internal node has 2–3 children, all leaves at depth 2.",
+      "shortcut": "30 leaves the leaf (10): one key is enough, finished. Then 10 goes, and its leaf is empty. (50) cannot lend: the leaves merge, and their signpost is dropped. The inner node has one child left. Its neighbour (80, 100) can lend **through the root**: 70 comes down, 80 goes up. Root 80, below it 70 and 100.\n\n- **Works when:** the tree of part (a) was built with the longer half on the left.\n- **Fails when:** you used another split rule. The steps are the same, but the tree looks different, and that is accepted."
     }
   }
 }

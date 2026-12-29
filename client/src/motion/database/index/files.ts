@@ -111,7 +111,7 @@ n.step(`Look for ${find}: take ${entry}`, kept.includes(find) ? `${find} is the 
   }),
   /** Entries poured into blocks, and an index of the index until one block is left. */
   pour: view<Sizes>({
-    controls: (d) => (d.fixed ? [] : [{ kind: 'number', key: 'records', label: 'Records', min: 1000, max: 1000000, step: 1000, value: d.records }, { kind: 'choice', key: 'kind', label: 'First level', options: [['sparse', 'sparse'], ['dense', 'dense']], value: d.kind }]),
+    controls: (d) => (d.fixed ? [] : [{ kind: 'number', key: 'records', label: 'Records', min: 1000, max: 100000000, step: 1000, value: d.records }, { kind: 'choice', key: 'kind', label: 'First level', options: [['sparse', 'sparse'], ['dense', 'dense']], value: d.kind }]),
     make: (d, input) => {
       const records = Number(input.records ?? d.records)
       const kind = (input.kind ?? d.kind) as 'dense' | 'sparse'
@@ -122,7 +122,7 @@ n.step(`Look for ${find}: take ${entry}`, kept.includes(find) ? `${find} is the 
       const n = db('Pour the entries into blocks')
       const rows = [['File', num(records), num(file)], ...levels.map((b, i) => [`Level ${i + 1}`, num(i ? levels[i - 1] : first), num(b)])]
       const at = (k: number, tex: [string, string][]): AnyPanel[] => [
-        { id: 't', kind: 'table', cols: ['', 'Records or entries', 'Blocks'], rows: rows.slice(0, k).map((cells, i) => ({ id: `l${i}`, cells, tone: i === k - 1 ? 'now' : undefined })) },
+        { id: 't', kind: 'table', cols: ['', 'Entries', 'Blocks'], rows: rows.slice(0, k).map((cells, i) => ({ id: `l${i}`, cells, tone: i === k - 1 ? 'now' : undefined })) },
         ...(tex.length ? [{ id: 'f', kind: 'formula' as const, lines: tex.map(([id, t]) => ({ id, tex: t })) }] : []),
       ]
       const bfr = perBlock(d.block, d.record)
@@ -130,7 +130,7 @@ n.step(`Look for ${find}: take ${entry}`, kept.includes(find) ? `${find} is the 
       n.step(`${fan} entries in a block`, `An entry has ${d.entry} bytes: a key and a pointer. ${kind === 'dense' ? 'Dense means one entry for each record.' : 'Sparse means one entry for each block of the file.'}`, at(1, [['b', T`\lfloor ${d.block} / ${d.entry} \rfloor = \now{${fan}}`]]), { result: `${num(first)} entries` })
       levels.forEach((b, i) => n.step(i ? `Level ${i + 1}: an index of level ${i}` : 'Level 1', i ? `Level ${i} is sorted, so one entry for each of its ${more(levels[i - 1], 'block')} is enough.` : `${num(first)} entries are poured into blocks of ${fan}.`, at(i + 2, [['b', T`\lceil ${i ? levels[i - 1] : first} / ${fan} \rceil = \now{${b}}`]]), { result: more(b, 'block') }))
       const sum = levels.reduce((a, b) => a + b, 0)
-      n.step('One block is left: stop', `The way to a record is one block on each level, and then the block of the file: ${levels.length} + 1.`, at(rows.length, [['s', T`${levels.join(' + ')} = \now{${sum}}\ \text{index blocks}`], ['w', T`${levels.length} + 1 = \now{${levels.length + 1}}\ \text{accesses}`]]), { result: more(levels.length + 1, 'access', 'accesses') })
+      n.step('One block is left: stop', `The way to a record is one block on each level, and then the block of the file: ${levels.length} + 1.`, at(rows.length, [['s', T`${levels.join(' + ')} = \now{${sum}}\ \text{blocks}`], ['w', T`${levels.length} + 1 = \now{${levels.length + 1}}\ \text{accesses}`]]), { result: more(levels.length + 1, 'access', 'accesses') })
       return n.done()
     },
   }),
@@ -173,7 +173,7 @@ n.step(`Look for ${find}: take ${entry}`, kept.includes(find) ? `${find} is the 
   }),
   /** The ways to one record, in block accesses. */
   ways: view<Omit<Sizes, 'kind'>>({
-    controls: (d) => (d.fixed ? [] : [{ kind: 'number', key: 'records', label: 'Records', min: 1000, max: 5000000, step: 1000, value: d.records }]),
+    controls: (d) => (d.fixed ? [] : [{ kind: 'number', key: 'records', label: 'Records', min: 1000, max: 100000000, step: 1000, value: d.records }]),
     make: (d, input) => {
       const records = Number(input.records ?? d.records)
       const file = blocksOf(records, d.record, d.block)

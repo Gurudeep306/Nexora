@@ -20,6 +20,14 @@ function pieces(form: Form, s: Sizes, groups: number): { id: string; name: strin
 const up = (n: number) => [...String(n)].map((c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(c)]).join('')
 const orderOf = (form: Form, s: Sizes) => ({ inner: innerOrder, leaf: leafOrder, b: btreeOrder })[form](s)
 
+/** Nodes on each level, the leaves first. */
+export function packed(records: number, leaf: number, fan: number, half = false): number[] {
+  const cut = half ? Math.floor : Math.ceil
+  const out = [Math.max(1, cut(records / leaf))]
+  while (out[out.length - 1] > 1) out.push(Math.max(1, cut(out[out.length - 1] / fan)))
+  return out
+}
+
 export const views: Views = {
   /** A node is filled until the next key does not fit: an inner node, a leaf, a B-tree node. */
   node: view<Sizes & { form: Form; pick?: boolean; fixed?: boolean }>({
@@ -113,6 +121,36 @@ export const views: Views = {
         n.step(h === 1 ? 'One leaf is the whole tree' : `${h} levels`, `${h === 1 ? `It holds ${d.leaf} keys.` : `Each node above the leaves points at ${d.fan} nodes, so there are ${d.fan} times as many leaves as before.`} ${reach >= records ? 'That is enough.' : 'Not enough yet.'}`, at(h === 1 ? T`${d.leaf}` : T`${d.fan}${h > 2 ? `^{${h - 1}}` : ''} \cdot ${d.leaf} = \now{${num(reach).replaceAll(',', '{,}')}}`), { result: reach >= records ? `${h} levels` : `${num(reach)} keys` })
       }
       n.step('The price of one search', `${more(rows.length, 'node')}, one on each level. One more access for the record itself. The root often stays in memory, and that saves one.`, at(T`${rows.length} + 1 = \now{${rows.length + 1}}\ \text{accesses with the record}`), { result: more(rows.length, 'level') })
+      return n.done()
+    },
+  }),
+  /** The other way round: keys are packed into leaves, leaves under nodes, until one node is left. Full nodes round up, half full nodes round down. */
+  pack: view<{ records: number; leaf: number; fan: number; how?: 'full' | 'half'; fixed?: boolean }>({
+    controls: (d) => (d.fixed ? [] : [
+      { kind: 'number', key: 'records', label: 'Keys', min: 1000, max: 100000000, step: 1000, value: d.records },
+      { kind: 'choice', key: 'how', label: 'Nodes', options: [['full', 'as full as possible'], ['half', 'as empty as allowed']], value: d.how ?? 'full' },
+    ]),
+    make: (d, input) => {
+      const records = Number(input.records ?? d.records)
+      const half = (input.how ?? d.how ?? 'full') === 'half'
+      const [q, p] = half ? [Math.ceil(d.leaf / 2), Math.ceil(d.fan / 2)] : [d.leaf, d.fan]
+      const n = db(`Pack ${num(records)} keys`)
+      const levels = packed(records, q, p, half)
+      const at = (upTo: number, tex: string): AnyPanel[] => [
+        // The root is on top, as in the drawing of a tree. Rows that are not known yet keep their place.
+        { id: 't', kind: 'table', cols: ['Level', half ? 'Fewest below a node' : 'Most below a node', 'Nodes'], rows: levels.map((c, i) => ({ id: `l${i}`, cells: [i === levels.length - 1 ? 'root' : i === 0 ? 'leaves' : `level ${levels.length - i}`, i > upTo ? '' : i === levels.length - 1 && half ? 'free' : `${i ? p : q}`, i > upTo ? '' : num(c)], tone: i === upTo ? 'now' as const : undefined })).reverse() },
+        { id: 'f', kind: 'formula', lines: [{ id: 'r', tex }] },
+      ]
+      const big = (x: number) => num(x).replaceAll(',', '{,}')
+      const [l, r] = half ? ['\\lfloor', '\\rfloor'] : ['\\lceil', '\\rceil']
+      levels.forEach((c, i) => {
+        const below = i ? levels[i - 1] : records
+        const per = i ? p : q
+        const free = i > 0 && i === levels.length - 1 && half && below < 2 * per
+        const why = free ? `${num(below)} nodes are too few for two parents with ${per} children each. The root may have fewer children, so it takes them all.` : half ? `Each ${i ? 'node takes only' : 'leaf holds only'} ${per}. Round down: a smaller group is not allowed, so the rest joins the others.` : `Each ${i ? 'node takes' : 'leaf holds'} up to ${per}. Round up: the rest needs a node too.`
+        n.step(i === 0 ? 'Keys into leaves' : c === 1 ? 'One node is left: the root' : i > 1 ? 'Nodes under nodes' : 'Leaves under nodes', why, at(i, free ? T`${big(below)} \to \now{1}` : T`\left${l} \tfrac{${big(below)}}{${per}} \right${r} = \now{${big(c)}}`), { result: more(c, i ? 'node' : 'leaf', i ? 'nodes' : 'leaves') })
+      })
+      n.step(`${more(levels.length, 'level')}`, `A search reads one node on each level. With the block of the record that is ${levels.length} + 1 = ${levels.length + 1}.`, at(levels.length - 1, T`${levels.length} + 1 = \now{${levels.length + 1}}\ \text{blocks for one record}`), { result: more(levels.length, 'level') })
       return n.done()
     },
   }),

@@ -786,11 +786,12 @@ queries, correlated queries and "for all", tables and constraints, one question 
 | Category | The animation | PYQs |
 |---|---|---|
 | What does the tree look like after the delete? | The leaf falls below its minimum, borrows or merges, and the parent's key is corrected | `cse-2001-b-70-b` |
+| Your own tree: what does each operation cost? | The lab: the reader's own keys and order, blocks read and written counted, four small tasks | — |
 
-### dbms-10-09-hash-indexes · Hash indexes: static, extendible, linear
+### dbms-10-09-hash-indexes · Hash indexes: static and extendible
 
 - Scope: GATE support
-- Goal: Run all three schemes, and say when hashing beats a tree.
+- Goal: Run both schemes, and say when hashing beats a tree.
 - Needs first: bplus-deletion
 - `pyq_topics`: db/indexing
 - Traps: Hashing answers "=" only.
@@ -799,8 +800,7 @@ queries, correlated queries and "for all", tables and constraints, one question 
 | Category | The animation | PYQs |
 |---|---|---|
 | Hash or tree for this query? | An equality and a range are sent to both; the hash scatters the range over all buckets | `cse-2011-cs-39` |
-| Extendible hashing | A bucket overflows, splits alone, and the directory doubles only when it must | — |
-| Linear hashing | The split pointer walks round, bucket by bucket, whoever overflowed | — |
+| When does the directory double? | A bucket overflows, splits alone, and the directory doubles only when it must | — |
 
 ## Chapter 11: What a query costs
 

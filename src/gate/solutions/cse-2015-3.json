@@ -3913,7 +3913,8 @@
       "pitfalls": [
         "Using the record pointer (10 B) in internal nodes — that is for leaves."
       ],
-      "verification": "With 51 keys we would need $52\\cdot8+51\\cdot12=416+612=1028>1024$, so 50 is the maximum."
+      "verification": "With 51 keys we would need $52\\cdot8+51\\cdot12=416+612=1028>1024$, so 50 is the maximum.",
+      "shortcut": "Strike out the record pointer: it is not in a non-leaf node. $(1024 + 12)/(8 + 12) = 51.8$, so 51 pointers. The question wants **keys**: one less, **50**.\n\n- **Works when:** a B⁺ tree, inner node.\n- **Fails when:** you stop at 51. Read again if children or keys are asked."
     },
     "cse-2015-3-cs-47": {
       "approach": "An anti-dependence (WAR) is a later instruction writing a register an earlier one reads. Scan the reads of $I_2$ against later writes.",

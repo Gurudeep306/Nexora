@@ -4067,7 +4067,8 @@
       "pitfalls": [
         "Using the record pointer (7 B) in internal nodes — that is only for leaves (leaf order: 16q + 6 ≤ 512 → q = 31)."
       ],
-      "verification": "p = 35: 210 + 306 = 516 > 512, so 34 is the maximum."
+      "verification": "p = 35: 210 + 306 = 516 > 512, so 34 is the maximum.",
+      "shortcut": "Strike out the record pointer. $(512 + 9)/(6 + 9) = 521/15 = 34.7$, so 34, C.\n\n- **Works when:** the order counts the children of an inner node of a B⁺ tree.\n- **Fails when:** it is a B-tree. Then the 7 bytes stay beside each key: $528/22 = 24$, which is option B, the trap."
     },
     "it-2006-cs-62": {
       "approach": "Read the XQuery clause by clause: the variable as holds every Score in the document, the loop runs over courses that have at least one evaluation, and the condition compares the course's minimum score with the overall average.",

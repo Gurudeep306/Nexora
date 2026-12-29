@@ -5935,7 +5935,7 @@
         "number": 33,
         "matchesKey": true
       },
-      "shortcut": "Both C and B are full, so both split. B's middle key (the copied-up 23 or 25) goes to the root, and the leaf with 25 lands under B's right half $(33, 44)$.",
+      "shortcut": "Both nodes on the path are full. The leaf becomes (20, 22) and (23, 25, 26), and 23 goes up. B is 7, 19, 23, 33, 44: the middle key 23 **moves on**. So the leaf with 25 is the first child of the right half (33, 44): **33**.\n\n- **Works when:** the middle key of B is the key that came from the leaf. Then its leaf hangs in the right half. Cut the leaf the other way and 25 rises: again 33.\n- **Fails when:** you leave a copy of 23 in the right half, as in a leaf.",
       "pitfalls": [
         "Copying the middle key up from an internal split (internal splits move it; only leaf splits copy).",
         "Answering 23: 23 moves up to the root and is no longer in the parent.",

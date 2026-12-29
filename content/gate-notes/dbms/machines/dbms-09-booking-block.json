@@ -1,11 +1,11 @@
 {
   "kind": "database",
   "view": "storage/fill",
-  "title": "Twenty students in a block",
-  "hint": "Each bar is one student.",
+  "title": "Twenty bookings in a block",
+  "hint": "Each bar is one booking.",
   "data": {
     "block": 4096,
     "record": 200,
-    "n": 20000
+    "n": 4000000
   }
 }

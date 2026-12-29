@@ -1,56 +1,48 @@
 {
   "kind": "database",
   "view": "index/entries",
-  "title": "The students of year 1",
+  "title": "The passengers from Delhi",
   "data": {
     "fixed": true,
     "rows": [
       [
         1,
-        "Asha",
-        2
+        "Delhi"
       ],
       [
         2,
-        "Ravi",
-        2
+        "Jaipur"
       ],
       [
         3,
-        "Nisha",
-        3
+        "Mumbai"
       ],
       [
         4,
-        "Omar",
-        1
+        "Mumbai"
       ],
       [
         5,
-        "Divya",
-        3
+        "Delhi"
       ],
       [
         6,
-        "Kiran",
-        2
+        "Delhi"
       ],
       [
         7,
-        "Ravi",
-        3
+        "Jaipur"
       ],
       [
         8,
-        "Zoya",
-        1
+        "Ahmedabad"
       ]
     ],
     "id": 0,
-    "by": 2,
-    "field": "year",
+    "by": 1,
+    "field": "city",
     "per": 2,
-    "want": 1,
+    "want": "Delhi",
     "sorted": true
   }
 }

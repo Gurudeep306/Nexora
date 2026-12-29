@@ -1,0 +1,17 @@
+{
+  "kind": "database",
+  "view": "index/insert",
+  "title": "Falling keys",
+  "data": {
+    "fixed": true,
+    "rules": {
+      "type": "b+",
+      "order": 3,
+      "leaf": 2
+    },
+    "brief": true,
+    "tries": [
+      "8 7 6 5 4 3 2 1"
+    ]
+  }
+}

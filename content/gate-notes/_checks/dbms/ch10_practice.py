@@ -1,7 +1,8 @@
 """The answers of chapter 10's own practice questions, worked out from the words of each question."""
 import math
 
-from _lib_btree import Tree, btree_order, build, drawn, inner_order, leaf_order
+from _lib_btree import Tree, btree_order, build, drawn, inner_order, leaf_order, sound, tower
+from _lib_hash import extendible
 from _lib_storage import lay, worst_halvings
 from _practice import all_answered, answer, choices, near
 
@@ -79,5 +80,79 @@ for k in range(1, 16):
 answer(P + "04-q04", most)
 old = {(30, 60), (10, 20), (40, 50), (70, 80)}
 answer(P + "04-q05", 3 + len({tuple(n) for level in merged for n in level} - old))
+
+# ── bplus-trees ─────────────────────────────────────────────────────────────
+answer(P + "05-q01", inner_order(2048, 14, 6))
+base = dict(block=2048, key=14, ptr=6, rec=10)
+order = lambda **new: (lambda s: inner_order(s["block"], s["key"], s["ptr"]))({**base, **new})
+same = [o for o, new in dict(A=dict(key=20), B=dict(block=4096), C=dict(rec=20), D=dict(ptr=4)).items() if order(**new) == order()]
+answer(P + "05-q02", same[0])
+assert len(same) == 1
+answer(P + "05-q03", leaf_order(1200, 14, 6, 10))
+t = build(range(10, 110, 10), 4, leaf=3)
+levels = drawn(t)
+assert len(levels) == 3
+in_leaves = {k for n in levels[-1] for k in n}
+answer(P + "05-q04", choices(A=in_leaves == set(range(10, 110, 10)), B=bool(in_leaves & {k for level in levels[:-1] for n in level for k in n}), C=False, D=True))
+assert inner_order(4096, 8, 8) > btree_order(4096, 8, 8, 8)
+answer(P + "05-q05", "A")
+answer(P + "05-q06", Tree(9, leaf=63).least([[]]))
+t = Tree(6, leaf=4)
+answer(P + "05-q07", choices(A=2 >= t.least([[], []]), B=1 >= t.least([[], []]), C=2 >= t.least([[]]), D=1 >= t.least([[]])))
+
+# ── bplus-search ────────────────────────────────────────────────────────────
+answer(P + "06-q01", len(tower(2_000_000, 100, 100)) + 1)
+answer(P + "06-q02", {200: "C", 2: "B", 200**3: "D"}[(200**3 * 50) // (200**2 * 50)])
+t = build(range(400), 5, leaf=4)
+i = drawn(t)
+assert len(i[-1]) - sum(len(n) for level in i[:-1] for n in level) == 1
+answer(P + "06-q03", 149 + 1)
+row, seen = [list(range(s, s + 20)) for s in range(0, 400, 20)], 0
+for leaf in row[3:]:
+    seen += 1
+    if leaf[-1] > 60 + 89:
+        break
+answer(P + "06-q04", 4 + seen - 1)
+answer(P + "06-q05", choices(A=False, B=True, C=True, D=True))
+
+# ── bplus-insertion ─────────────────────────────────────────────────────────
+def grown(start, order, leaf, k, **how):
+    t = Tree(order, leaf=leaf, **how)
+    t.root = start
+    return drawn(t.add(k))
+
+
+d = grown([[20, 40, 60], [[5, 10, 15]], [[20, 30]], [[40, 50]], [[60, 70, 80]]], 4, 3, 90)
+answer(P + "07-q01", {60: "A", 80: "B", 40: "C"}[d[0][0][0]])
+d = grown([[80], [[20, 40], [[10, 15]], [[30, 35]], [[40, 45]]], [[90], [[80, 85]], [[90, 95]]]], 3, 2, 32)
+assert d == [[[35, 80]], [[20], [40], [90]], [[10, 15], [30, 32], [35], [40, 45], [80, 85], [90, 95]]]
+answer(P + "07-q02", choices(A=any(35 in n for n in d[2]), B=any(35 in n for n in d[1]), C=35 in d[0][0], D=False))
+answer(P + "07-q03", build(range(1, 21), 5, leaf=4).splits["leaf"])
+answer(P + "07-q04", {(50,): "A", (60,): "B", (70,): "C", (50, 70): "D"}[tuple(grown([[50], [[10, 20, 30]], [[50, 60, 70, 80]]], 5, 4, 90, lend=True)[0][0])])
+answer(P + "07-q05", len(drawn(build(range(1, 901), 10, leaf=9, lend=True))[-1]))
+
+# ── bplus-deletion ──────────────────────────────────────────────────────────
+def fewer(start, k, order=4, leaf=3):
+    t = Tree(order, leaf=leaf)
+    t.root = start
+    return t.drop(k)
+
+
+t = fewer([[30], [[10, 20]], [[30, 40, 50]]], 30)
+stays = sound(t) and drawn(t)[0] == [[30]]
+answer(P + "08-q01", choices(A=stays, B=len(drawn(t)) == 2 and 30 not in drawn(t)[-1][1], C=not stays, D=35 in drawn(t.add(35))[-1][1]))
+answer(P + "08-q02", {(15, 40): "A", (20, 40): "B", (40,): "C", (10, 40): "D"}[tuple(drawn(fewer([[20, 40], [[5, 10, 15]], [[20, 30]], [[40, 50]]], 30))[0][0])])
+thin = lambda k: drawn(fewer([[50], [[30], [[10, 20]], [[30, 40]]], [[70], [[50, 60]], [[70, 80]]]], k))
+answer(P + "08-q03", sum(map(len, thin(80))))
+assert thin(80)[0] == [[30, 50]]
+answer(P + "08-q04", "A")
+answer(P + "08-q05", (4 + 1) + 3)
+
+# ── hash-indexes ────────────────────────────────────────────────────────────
+answer(P + "09-q01", choices(A=True, B=False, C=True, D=False))
+answer(P + "09-q02", math.ceil(400_000 / 1000 / 100))
+answer(P + "09-q03", 2**6 // 2**4)
+answer(P + "09-q04", "A" if 3 < 5 else "B")
+answer(P + "09-q05", 2 ** extendible([6, 2, 10, 14], 2)[0])
 
 all_answered(P)

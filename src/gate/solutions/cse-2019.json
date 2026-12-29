@@ -1317,7 +1317,8 @@
       "pitfalls": [
         "Confusing B+ trees with B trees, where internal nodes do carry record pointers."
       ],
-      "verification": "Standard B+ tree definition (Silberschatz/Korth): record pointers appear only in leaf nodes."
+      "verification": "Standard B+ tree definition (Silberschatz/Korth): record pointers appear only in leaf nodes.",
+      "shortcut": "One sentence decides it: in a B⁺ tree **records hang only on the leaves**. Option B gives them to the non-leaf nodes, so B is not correct.\n\n- **Works when:** the tree is a B⁺ tree.\n- **Fails when:** it is a B-tree. There every node points to records, and D would be the wrong statement."
     },
     "cse-2019-cs-15": {
       "approach": "A pumping length $p$ must make **every** string of length $\\ge p$ pumpable. The string $b^{10}$ cannot be pumped at all, so $p > 10$; then check that 24 works.",

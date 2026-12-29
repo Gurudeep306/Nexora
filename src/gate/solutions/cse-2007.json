@@ -4435,7 +4435,8 @@
       "pitfalls": [
         "Forgetting the sibling (next-leaf) block pointer, which gives 1024/16 = 64."
       ],
-      "verification": "63 fits with 10 bytes spare; 64 overflows by 6 bytes."
+      "verification": "63 fits with 10 bytes spare; 64 overflows by 6 bytes.",
+      "shortcut": "A leaf has one link. Take it away and divide by a pair: $(1024 - 6)/(9 + 7) = 63.6$, so 63, A.\n\n- **Works when:** each leaf points to the next leaf.\n- **Fails when:** you forget the link. $1024/16$ is exactly 64, option B: the sizes were chosen for this trap."
     },
     "cse-2007-cs-64": {
       "approach": "Draw the precedence graph of each schedule from conflicting pairs (same item, different transactions, at least one write); a cycle means not conflict serializable.",

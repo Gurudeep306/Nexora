@@ -3777,7 +3777,8 @@
       "pitfalls": [
         "Dividing 512 by (8 + 2) = 51.2 → 51, which forgets that an internal node has one more pointer than keys."
       ],
-      "verification": "$p = 52$: $52\\cdot2 + 51\\cdot8 = 104 + 408 = 512$ fits exactly; $p = 53$ needs $106 + 416 = 522 > 512$."
+      "verification": "$p = 52$: $52\\cdot2 + 51\\cdot8 = 104 + 408 = 512$ fits exactly; $p = 53$ needs $106 + 416 = 522 > 512$.",
+      "shortcut": "Lend one key to the block and divide by a pointer and a key: $(512 + 8)/(2 + 8) = 520/10 = 52$. It divides without a rest, so the block is filled exactly.\n\n- **Works when:** order means the most children of an inner node.\n- **Fails when:** you divide 512 by 10. That gives 51 and forgets the last pointer."
     },
     "cse-2017-2-cs-50": {
       "approach": "Build the Huffman tree by repeatedly merging the two smallest probabilities, read off each code length (depth), and compute $100 \\times \\sum p_i \\ell_i$.",

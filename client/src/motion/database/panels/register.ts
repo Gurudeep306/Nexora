@@ -3,11 +3,11 @@
 import { addPanels } from '../../network/panels/index.ts'
 import { blocksProblems, layout as blocks } from './blocks.ts'
 import { cubeProblems, layout as cube } from './cube.ts'
-import { diskProblems, layout as disk } from './disk.ts'
 import { layout as er, erProblems } from './er.ts'
 import { layout as fds, fdsProblems } from './fds.ts'
 import { layout as graph, graphProblems } from './graph.ts'
 import { gridProblems, layout as grid } from './grid.ts'
+import { hardwareProblems, layout as hardware } from './hardware.ts'
 import { keysProblems, layout as keys } from './keys.ts'
 import { latticeProblems, layout as lattice } from './lattice.ts'
 import { layout as pages, pagesProblems } from './pages.ts'
@@ -21,11 +21,11 @@ addPanels(
   {
     blocks,
     cube,
-    disk,
     er,
     fds,
     graph,
     grid,
+    hardware,
     keys,
     lattice,
     pages,
@@ -38,11 +38,11 @@ addPanels(
   {
     blocks: blocksProblems,
     cube: cubeProblems,
-    disk: diskProblems,
     er: erProblems,
     fds: fdsProblems,
     graph: graphProblems,
     grid: gridProblems,
+    hardware: hardwareProblems,
     keys: keysProblems,
     lattice: latticeProblems,
     pages: pagesProblems,

@@ -99,12 +99,12 @@ def slots():
     """A record fits only in one piece; pressing never changes a slot number."""
     s = FIGS["slotted"]
     p = Page(s["size"], s["head"], s["slot"])
-    for name, size in (("Asha", 70), ("Ravi", 60), ("Nisha", 80)):
+    for name, size in (("Asha", 70), ("Ravi", 60), ("Meera", 80)):
         p.add(name, size)
     p.drop(1)
-    assert p.middle() == 62 and p.add("Omar", 90) is None
+    assert p.middle() == 62 and p.add("Imran", 90) is None
     p.press()
-    assert p.slots == ["Asha", None, "Nisha"] and p.middle() == 122 and p.add("Omar", 90) == 1
+    assert p.slots == ["Asha", None, "Meera"] and p.middle() == 122 and p.add("Imran", 90) == 1
     q = Page(320, 24, 8)
     q.add("Asha", 60), q.add("Ravi", 60), q.drop(0)
     assert q.add("Divya", 50) == 0

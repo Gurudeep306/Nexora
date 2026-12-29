@@ -1,0 +1,22 @@
+{
+  "kind": "database",
+  "view": "index/signs",
+  "title": "An inner node splits",
+  "data": {
+    "rules": {
+      "type": "b+",
+      "order": 3,
+      "leaf": 2
+    },
+    "keys": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  }
+}

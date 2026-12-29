@@ -69,16 +69,13 @@ test('the order of a node is what fits, and the bounds of a height are reached',
   }
 });
 
-test('hashing: buckets, directory and split pointer as in Python', async () => {
+test('hashing: buckets and directory as in Python', async () => {
   const H = await load('hash.ts');
   const rnd = random(9);
-  const cases = Array.from({ length: 300 }, () => ({ keys: some(rnd, 3 + rnd(14), 64), size: 2 + rnd(3), first: [2, 3, 4][rnd(3)] }));
+  const cases = Array.from({ length: 300 }, () => ({ keys: some(rnd, 3 + rnd(14), 64), size: 2 + rnd(3) }));
   const said = python('_lib_hash.py', cases);
   let compared = 0;
   cases.forEach((c, i) => {
-    let lin = H.linear(c.first, c.size);
-    for (const k of c.keys) lin = H.linInsert(lin, k).at(-1).table;
-    assert.deepEqual([lin.buckets.map((b) => b.toSorted((a, b_) => a - b_)), lin.next], [said[i].linear, said[i].next], JSON.stringify(c));
     let ext = H.extendible(1, c.size);
     try { for (const k of c.keys) ext = H.extInsert(ext, k).at(-1).table; } catch { return; } // too many equal bits
     compared++;

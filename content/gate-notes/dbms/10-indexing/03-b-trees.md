@@ -17,7 +17,7 @@ updated: "2026-12-26"
 ---
 
 
-Our multilevel index is perfect on the day it is built. Then 500 new students arrive. In which block do their entries go, when every block is full? In 1970 two engineers gave an answer that nearly every database still uses: let a full block **split**, and let the tree grow at the **top**.
+Our multilevel index is perfect on the day it is built. Then 500 new bookings arrive. In which block do their entries go, when every block is full? In 1970 two engineers gave an answer that nearly every database still uses: let a full block **split**, and let the tree grow at the **top**.
 
 :::why{#why}
 - **The problem:** The blocks of a multilevel index are packed and sorted. A new entry in the middle finds no room.
@@ -37,7 +37,7 @@ Our multilevel index is perfect on the day it is built. Then 500 new students ar
 
 ## One node, many ways down
 
-A binary tree asks one question in each node. A node of a B-tree is a whole block, so it can hold many keys and lead to many children.
+A binary tree asks one question in each node. A node of a B-tree is a whole block, so it can hold many keys and lead to many children. The keys here are the last two digits of a PNR.
 
 :::machine{#fig-b-search spec="dbms-10-b-search" depth="quick"}
 :::

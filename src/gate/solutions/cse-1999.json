@@ -1657,7 +1657,8 @@
           "reason": "Height is about $\\log_m n$ — it depends on the number of records."
         }
       ],
-      "verification": "Standard DBMS textbook property of B+ tree leaf chaining."
+      "verification": "Standard DBMS textbook property of B+ tree leaf chaining.",
+      "shortcut": "Linked leaves mean fast ranges: B. The other three fall quickly: both trees are made for disks, both can be primary or secondary, and more records make any tree higher.\n\n- **Works when:** B-tree and B⁺ tree are compared.\n- **Fails when:** one single key is wanted. Then a B-tree can stop early."
     },
     "cse-1999-a-26": {
       "approach": "Check each statement with the inclusion–exclusion formula, the product test for independence and the conditional-probability definition.",

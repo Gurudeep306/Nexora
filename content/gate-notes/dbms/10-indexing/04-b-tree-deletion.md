@@ -197,7 +197,7 @@ Now it is your tree. Write `30` to insert, `-30` to delete and `?30` to find a k
 :::machine{#fig-b-lab spec="dbms-10-b-lab" depth="quick"}
 :::
 
-**Try this:** find a list of keys where the last insert writes 5 blocks or more. Then delete keys until the tree gets one level lower.
+The small tasks under the picture are ticked when your own keys reach them.
 
 :::note{#rule-cost title="Rule: count the nodes on the way" depth="quick"}
 $$\text{find: } h \text{ reads} \qquad \text{insert: } h \text{ reads}, \; 1 \text{ to } 2h + 1 \text{ writes}$$

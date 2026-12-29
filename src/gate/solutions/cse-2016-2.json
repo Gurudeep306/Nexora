@@ -1517,7 +1517,8 @@
           "reason": "Leaf occupancy can differ widely too (half-full to full)."
         }
       ],
-      "verification": "Insertion/deletion only change height at the root, so depths remain identical."
+      "verification": "Insertion/deletion only change height at the root, so depths remain identical.",
+      "shortcut": "Balanced here means one thing: **all leaves are on one level**. That is A.\n\n- **Works when:** the tree is a B-tree or a B⁺ tree.\n- **Fails when:** the tree is an AVL tree. There the heights may differ by 1, which is the idea behind option B."
     },
     "cse-2016-2-cs-22": {
       "approach": "An edge $T_i\\to T_j$ means $T_i$ must precede $T_j$; for an acyclic graph a topological order respects every such edge, giving an equivalent serial schedule.",
