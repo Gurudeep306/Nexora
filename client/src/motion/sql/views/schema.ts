@@ -271,6 +271,8 @@ interface Try extends Answered {
   fields: { key: string; label: string; options: { name: string; set: Record<string, string | null> }[] }[]
   /** Which columns name a row of a table in `asks`. */
   keysOf?: Keys
+  /** Columns that may go where the stage is narrow. */
+  soft?: Record<string, string[]>
   /** The columns of the new row in order; one that no field sets has its value here. */
   row: [col: string, value?: string][]
   start: string
@@ -278,7 +280,7 @@ interface Try extends Answered {
   stages: {
     title: string
     ok: string
-    /** `con`: the constraint, or the column of a NOT NULL. `lit`: its piece of the CREATE text. */
+    /** `con`: the constraint, or the column of a NOT NULL. `lit`: its piece of the CREATE text, "piece#2" for the second one. */
     rules: { con: string; lit: string; bad: string }[]
     /** The rows it looks at: a query of `asks`, and which of its columns must equal which of the new row. */
     look?: { of: string; match: Record<string, string>; /** Said when one of the values is NULL. */ skip?: string }
@@ -304,29 +306,31 @@ function runTry(d: Try, input: Input) {
   f.step('The row asks to come in', d.start, [statement('q', insert), rel([paper([])])])
   for (const s of d.stages) {
     const bad = s.rules.find((r) => r.con === con)
-    const tone: Tone = bad ? 'bad' : 'done'
-    const text = statement('q', create, s.rules.filter((r) => r !== bad).map((r) => r.lit), 'seen')
-    if (bad) text.lit!.push(...statement('q', create, [bad.lit], 'bad').lit!)
+    const tone: Tone = bad ? 'bad' : 'now'
+    // Only the lines of CREATE TABLE that hold these rules.
+    const own = create.split('\n').filter((l) => s.rules.some((r) => l.includes(r.lit.replace(/#\d+$/, '')))).map((l) => l.trim()).join('\n')
+    const text = statement('q', own, s.rules.filter((r) => r !== bad).map((r) => r.lit), bad ? 'seen' : 'now')
+    if (bad) text.lit!.push(...statement('q', own, [bad.lit], 'bad').lit!)
     const tables: RelTable[] = []
     const links: Line[] = []
     let why = bad ? bad.bad : s.ok
     if (s.look) {
       const mine = Object.values(s.look.match)
       const none = mine.some((c) => value(c) === null)
-      const t = table(s.look.of, d.got![s.look.of], s.look.of, d.keysOf?.[s.look.of])
+      const t = table(s.look.of, d.got![s.look.of], s.look.of, d.keysOf?.[s.look.of], d.soft?.[s.look.of])
       const at = Object.entries(s.look.match).map(([c, m]) => [t.cols.findIndex((x) => x.id === c), m] as const)
       if (at.some(([i]) => i < 0)) throw new Error(`${s.look.of} has not the columns ${Object.keys(s.look.match).join(', ')}`)
       const hit = none ? undefined : t.rows.find((r) => at.every(([i, m]) => r.cells[i] === value(m)))
       if (none && !bad && s.look.skip) why = s.look.skip
-      tables.push(paper(mine, none ? 'seen' : tone), { ...t, rows: t.rows.map((r) => ({ ...r, tone: r === hit ? tone : undefined })) })
+      tables.push(paper(mine, none ? 'seen' : tone), { ...t, rows: t.rows.map((r) => (r === hit ? { ...r, tone, mark: bad ? 'no' : 'yes' } : r)) })
       if (hit) mine.forEach((m) => links.push([`new:${m}`, `${s.look!.of}:${hit.id}`, tone]))
-    } else tables.push(paper(bad ? row.map((r) => r[0]).filter((c) => bad.lit.includes(c)) : row.map((r) => r[0]), tone))
+    } else tables.push(paper(row.map((r) => r[0]).filter((c) => !bad || c === bad.con || bad.lit.includes(c)), bad ? 'bad' : 'seen'))
     f.step(bad ? `${s.title}: stopped` : s.title, say(why), [text, rel(tables, links)], { result: bad ? `ERROR: ${msg}` : undefined })
     if (bad) return f.done()
   }
   if (con) throw new Error(`no stage has the rule ${con}`)
   const home = d.got![d.of]
-  const t = table(d.of, home, d.of, d.keysOf?.[d.of])
+  const t = table(d.of, home, d.of, d.keysOf?.[d.of], d.soft?.[d.of])
   f.step(d.taken[0], say(d.taken[1]), [statement('q', insert), rel([{ ...t, rows: [...t.rows, { id: 'fresh', tone: 'done', cells: home.cols.map((c): RelCell => value(c)) }] }])], { result: 'INSERT 1' })
   return f.done()
 }
