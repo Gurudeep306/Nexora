@@ -399,13 +399,13 @@ export const views: Views = {
         const hit = new Set(d.counters.flatMap((c, j) => (holds(r, row, c.when) ? [j] : [])))
         const names = [...hit].map((j) => d.counters[j].name)
         const adds = d.add ? show(row[colOf(r, d.add)]) : '1'
-        const title = hit.size ? `${show(row[0])}: ${adds} for ${d.by ? `${show(row[colOf(r, d.by)])}, ` : ''}${names.join(' and ')}` : `${show(row[0])} lights no counter`
+        const title = hit.size ? `${show(row[0])}: ${adds} for ${d.by ? `${show(row[colOf(r, d.by)])}, ` : ''}${names.join(', ').replace(/, ([^,]*)$/, ' and $1')}` : `${show(row[0])} lights no counter`
         const asked = d.counters.flatMap((c) => (c.when ? [{ w: c.when, v: row[colOf(r, c.when[0])], yes: holds(r, row, c.when) }] : [])).slice(0, 4)
         const lost = asked.some((a) => a.v === null)
         const why = lost ? 'Compared with NULL every condition is unknown. Unknown is not true, so only a counter without a condition moves.' : asked.length ? `${asked.map((a) => `${a.v} ${a.w[1]} ${a.w[2]} is ${a.yes}`).join(', ')}. ${asked.every((a) => !a.yes) ? 'No condition is true.' : ''}`.trim() : 'No counter asks a question, so all of them take the row.'
         f.step(clip(title), why, [q(), rel([source(k), target(k + 1, (a, b) => a === i && hit.has(b))], hit.size ? [{ a: `s:${k}`, b: `t:${i}`, tone: 'now' }] : [])])
       })
-      f.step('One pass gave all the numbers', `The table was read once, not ${d.counters.length} times. No WHERE was used: it would have taken rows away from every counter.`, [q(), rel([source(r.rows.length), { ...target(r.rows.length, () => false), tone: 'now' }])], { result: count(keys.length, 'row') })
+      f.step('One pass gave all the numbers', `The table was read once, not ${d.counters.length} times. No condition of a counter stands in WHERE: there it would take rows away from all of them.`, [q(), rel([source(r.rows.length), { ...target(r.rows.length, () => false), tone: 'now' }])], { result: count(keys.length, 'row') })
       return f.done()
     },
   }),

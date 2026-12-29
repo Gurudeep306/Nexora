@@ -662,5 +662,163 @@
    "ex-judge"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-04-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Column `x` of `t` holds 3, 8, 5, 8, 1. What does this print?\n\n```sql\nSELECT count(CASE WHEN x > 4 THEN 1 ELSE 0 END)\n     + sum(CASE WHEN x > 4 THEN 1 ELSE 0 END)\nFROM t\n```",
+  "answer": 8,
+  "solution": [
+   "`count` counts every value, also the zeros: 5.",
+   "`sum` adds the ones: 8, 5 and 8 pass, so 3. Together 8."
+  ],
+  "concept": "ELSE 0 is right for sum and wrong for count.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "You took 3 twice. The first is `count`, and it counts the zeros too."
+   }
+  ],
+  "blocks": [
+   "ex-else",
+   "trick-null-zero"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-04-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "`grade` can be A, B or `NULL`. Which expressions give the number of rows with `grade = 'A'` on **every** table that has at least one row?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`count(CASE WHEN grade = 'A' THEN 'yes' END)`"
+   },
+   {
+    "l": "B",
+    "t": "`count(grade = 'A')`"
+   },
+   {
+    "l": "C",
+    "t": "`sum(CASE WHEN grade = 'A' THEN 1 ELSE 0 END)`"
+   },
+   {
+    "l": "D",
+    "t": "`count(CASE WHEN grade = 'A' THEN 1 ELSE NULL END)`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "In (A) any value will do, since `count` only looks whether there is one. (D) writes out what happens without `ELSE`.",
+   "(B) counts true **and** false. Both are known values."
+  ],
+  "concept": "count counts known values, and false is one.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`grade = 'A'` is false for a B, and `count` counts false. Only the `NULL` grades are left out."
+   }
+  ],
+  "blocks": [
+   "trick-null-zero",
+   "ex-else"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-04-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`sales(item, month, amount)` has the rows (Pen, Jan, 5), (Pen, Feb, 7), (Mug, Feb, 9), (Cup, Mar, 4), (Pen, Jan, 2). A pivot has one line for each `item` and the columns `jan`, `feb`, `mar`, each `sum(CASE WHEN month = … THEN amount END)`. How many of its boxes are `NULL`?",
+  "answer": 5,
+  "solution": [
+   "Three lines and three columns: 9 boxes.",
+   "Filled are Pen/Jan, Pen/Feb, Mug/Feb and Cup/Mar: 4. So 5 are `NULL`."
+  ],
+  "concept": "A box that no row reaches is NULL.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "That is the number of filled boxes. Two rows fall into the same one, Pen/Jan."
+   }
+  ],
+  "blocks": [
+   "fig-pivot",
+   "ex-gap"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-04-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "In a group 3 of 8 trains are late. `late` and `total` are integers. Which expression prints 37.5 in PostgreSQL?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`late / total * 100.0`"
+   },
+   {
+    "l": "B",
+    "t": "`100 * late / total`"
+   },
+   {
+    "l": "C",
+    "t": "`100.0 * late / total`"
+   },
+   {
+    "l": "D",
+    "t": "`round(late / total, 3) * 100`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "100.0 × 3 is the decimal 300.0, and 300.0 / 8 is 37.5.",
+   "In (A) and (D) the integers are divided first: 3 / 8 is 0. In (B) all are integers: 300 / 8 is 37."
+  ],
+  "concept": "The decimal must be there before the division.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "It reads from the left: `3 / 8` is 0, and 0 × 100.0 is 0."
+   },
+   {
+    "answer": "B",
+    "why": "37: the part after the point is cut off."
+   }
+  ],
+  "blocks": [
+   "fig-share",
+   "trick-parts"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-05-04-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`ok` is `true` in 6 rows, `false` in 2 rows and `NULL` in 2 rows. What does `avg(CASE WHEN ok THEN 1.0 ELSE 0 END)` give?",
+  "answer": 0.6,
+  "solution": [
+   "`CASE` takes the first branch only if the test is true. False and unknown both go to `ELSE`.",
+   "Ten values: six ones, four zeros. $6 / 10$."
+  ],
+  "concept": "ELSE also catches the unknown.",
+  "common_wrong": [
+   {
+    "answer": 0.75,
+    "why": "That is 6 of the 8 known rows. Here `ELSE 0` turns the unknown ones into “no”. For 0.75 you would leave the `NULL` rows out."
+   }
+  ],
+  "blocks": [
+   "ex-avg"
+  ],
+  "source": "nexora"
  }
 ]

@@ -870,5 +870,288 @@
     "sql": "UPDATE payment SET method = 'UPI';"
    }
   ]
+ },
+ {
+  "id": "nx-sql-05-04-s01",
+  "title": "The report in one line",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "CASE",
+   "Aggregates"
+  ],
+  "ask": "Print **one row** about `booking`: `total` (all bookings), `confirmed` (status `CNF`) and `others` (every other status).",
+  "hints": [
+   "No `GROUP BY`: one row is wanted.",
+   "Each number is a `count`, two of them with a `CASE` inside."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT count(*) AS total,\n       count(CASE WHEN status = 'CNF' THEN 1 END) AS confirmed,\n       count(CASE WHEN status <> 'CNF' THEN 1 END) AS others\nFROM booking;",
+    "name": "CASE"
+   },
+   {
+    "sql": "SELECT count(*) AS total,\n       count(*) FILTER (WHERE status = 'CNF') AS confirmed,\n       count(*) FILTER (WHERE status <> 'CNF') AS others\nFROM booking;",
+    "name": "FILTER"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT count(*), count(CASE WHEN status = 'CNF' THEN 1 ELSE 0 END), count(CASE WHEN status <> 'CNF' THEN 1 ELSE 0 END) FROM booking",
+    "why": "`ELSE 0` gives every row a value, and `count` counts them all."
+   },
+   {
+    "sql": "SELECT count(*), count(CASE WHEN status = 'CNF' THEN 1 END), count(CASE WHEN status = 'WL' THEN 1 END) FROM booking",
+    "why": "Cancelled bookings belong to the others too."
+   },
+   {
+    "sql": "SELECT count(*), sum(CASE WHEN status = 'CNF' THEN 1 ELSE 0 END), sum(CASE WHEN status <> 'CNF' THEN 1 ELSE 0 END) FROM booking",
+    "why": "Right while there are bookings. In an empty table `sum` gives `NULL`, `count` gives 0."
+   }
+  ],
+  "cases": [
+   {
+    "name": "nothing was cancelled",
+    "sql": "DELETE FROM payment WHERE pnr = 4113; DELETE FROM booking WHERE status = 'CAN';"
+   },
+   {
+    "name": "no bookings at all",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-04-s02",
+  "title": "Money in, money out",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "CASE in sum"
+  ],
+  "ask": "Print one row about `payment`: `received`, the sum of all positive amounts, and `refunded`, the sum of all refunds as a **positive** number. If there is none, print 0.",
+  "hints": [
+   "The value after `THEN` is what is added.",
+   "A minus sign turns −310 into 310."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT coalesce(sum(CASE WHEN amount > 0 THEN amount END), 0) AS received,\n       coalesce(sum(CASE WHEN amount < 0 THEN -amount END), 0) AS refunded\nFROM payment;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT coalesce(sum(amount), 0), coalesce(sum(CASE WHEN amount < 0 THEN -amount END), 0) FROM payment",
+    "why": "The first sum still holds the refunds."
+   },
+   {
+    "sql": "SELECT coalesce(sum(CASE WHEN amount > 0 THEN amount END), 0), coalesce(sum(CASE WHEN amount < 0 THEN amount END), 0) FROM payment",
+    "why": "The refunds should be a positive number."
+   },
+   {
+    "sql": "SELECT sum(CASE WHEN amount > 0 THEN amount END), sum(CASE WHEN amount < 0 THEN -amount END) FROM payment",
+    "why": "Without any refund the sum is `NULL`, and 0 is asked."
+   }
+  ],
+  "cases": [
+   {
+    "name": "no refunds",
+    "sql": "DELETE FROM payment WHERE amount < 0;"
+   },
+   {
+    "name": "no payments",
+    "sql": "DELETE FROM payment;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-04-s03",
+  "title": "Trains against status",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Pivot"
+  ],
+  "ask": "For each train that has a booking print one line: `train_no`, `cnf`, `wl` and `can`, the number of its bookings with that status, 0 where there is none.",
+  "hints": [
+   "One line for each train: only the train is in the key.",
+   "Three headings, three `CASE`s."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT train_no,\n       count(CASE WHEN status = 'CNF' THEN 1 END) AS cnf,\n       count(CASE WHEN status = 'WL' THEN 1 END) AS wl,\n       count(CASE WHEN status = 'CAN' THEN 1 END) AS can\nFROM booking\nGROUP BY train_no;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT train_no, count(CASE WHEN status = 'CNF' THEN 1 END), count(CASE WHEN status = 'WL' THEN 1 END), count(CASE WHEN status = 'CAN' THEN 1 END) FROM booking GROUP BY train_no, status",
+    "why": "With `status` in the key a train is torn into several lines."
+   },
+   {
+    "sql": "SELECT train_no, max(CASE WHEN status = 'CNF' THEN 1 ELSE 0 END), max(CASE WHEN status = 'WL' THEN 1 ELSE 0 END), max(CASE WHEN status = 'CAN' THEN 1 ELSE 0 END) FROM booking GROUP BY train_no",
+    "why": "`max` only says whether there is one. Count them."
+   },
+   {
+    "sql": "SELECT train_no, sum(CASE WHEN status = 'CNF' THEN 1 END), sum(CASE WHEN status = 'WL' THEN 1 END), sum(CASE WHEN status = 'CAN' THEN 1 END) FROM booking GROUP BY train_no",
+    "why": "A box that no booking reaches is `NULL` with this `sum`. Use `count`, or `ELSE 0`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "many are cancelled",
+    "sql": "UPDATE booking SET status = 'CAN', seat_no = NULL WHERE train_no = 29101;"
+   },
+   {
+    "name": "no bookings at all",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-04-s04",
+  "title": "One line for each day",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Pivot",
+   "Join"
+  ],
+  "ask": "For each travel `day` with a payment print `day`, `upi`, `card` and `cash`: the money paid for bookings of that day by each `method`. Where nothing was paid, print 0. Refunds count.",
+  "hints": [
+   "The day stands in `booking`, the money in `payment`.",
+   "The day is the key. The three methods go into `CASE`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT b.day,\n       sum(CASE WHEN y.method = 'UPI' THEN y.amount ELSE 0 END) AS upi,\n       sum(CASE WHEN y.method = 'Card' THEN y.amount ELSE 0 END) AS card,\n       sum(CASE WHEN y.method = 'Cash' THEN y.amount ELSE 0 END) AS cash\nFROM payment y\nJOIN booking b ON b.pnr = y.pnr\nGROUP BY b.day;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT b.day, sum(CASE WHEN y.method = 'UPI' THEN y.amount END), sum(CASE WHEN y.method = 'Card' THEN y.amount END), sum(CASE WHEN y.method = 'Cash' THEN y.amount END) FROM payment y JOIN booking b ON b.pnr = y.pnr GROUP BY b.day",
+    "why": "Where nothing was paid stands `NULL`. Write `ELSE 0`."
+   },
+   {
+    "sql": "SELECT b.day, count(CASE WHEN y.method = 'UPI' THEN 1 END), count(CASE WHEN y.method = 'Card' THEN 1 END), count(CASE WHEN y.method = 'Cash' THEN 1 END) FROM payment y JOIN booking b ON b.pnr = y.pnr GROUP BY b.day",
+    "why": "This counts the payments. The money is asked."
+   },
+   {
+    "sql": "SELECT b.day, sum(CASE WHEN y.method = 'UPI' THEN y.amount ELSE 0 END), sum(CASE WHEN y.method = 'Card' THEN y.amount ELSE 0 END), sum(CASE WHEN y.method = 'Cash' THEN y.amount ELSE 0 END) FROM payment y JOIN booking b ON b.pnr = y.pnr WHERE y.amount > 0 GROUP BY b.day",
+    "why": "The refund on the 16th is missing."
+   }
+  ],
+  "cases": [
+   {
+    "name": "everything by card",
+    "sql": "UPDATE payment SET method = 'Card';"
+   },
+   {
+    "name": "no payments",
+    "sql": "DELETE FROM payment;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-04-s05",
+  "title": "How sure is a seat?",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Share"
+  ],
+  "ask": "For each train that has a booking print `train_no` and `percent`: how many percent of its bookings are confirmed (0 to 100). Do not round.",
+  "hints": [
+   "Part: the confirmed bookings of the train. Whole: all its bookings.",
+   "Two integers divide without a remainder. Where do you put the decimal?"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT train_no,\n       100.0 * count(CASE WHEN status = 'CNF' THEN 1 END) / count(*) AS percent\nFROM booking\nGROUP BY train_no;",
+    "name": "Part over whole"
+   },
+   {
+    "sql": "SELECT train_no,\n       avg(CASE WHEN status = 'CNF' THEN 100.0 ELSE 0 END) AS percent\nFROM booking\nGROUP BY train_no;",
+    "name": "The average of 100 and 0"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT train_no, 100 * count(CASE WHEN status = 'CNF' THEN 1 END) / count(*) FROM booking GROUP BY train_no",
+    "why": "All numbers are integers, so the part after the point is cut off: 66 in place of 66.67."
+   },
+   {
+    "sql": "SELECT train_no, count(CASE WHEN status = 'CNF' THEN 1 END) / count(*) * 100.0 FROM booking GROUP BY train_no",
+    "why": "The integers are divided first, and 3 / 4 is 0. Put `100.0 *` in front."
+   },
+   {
+    "sql": "SELECT train_no, avg(CASE WHEN status = 'CNF' THEN 100.0 END) FROM booking GROUP BY train_no",
+    "why": "Without `ELSE 0` the others are `NULL`, and the average is always 100."
+   },
+   {
+    "sql": "SELECT train_no, 100.0 * count(CASE WHEN status = 'CNF' THEN 1 END) / (SELECT count(*) FROM booking) FROM booking GROUP BY train_no",
+    "why": "This divides by the bookings of all trains."
+   }
+  ],
+  "cases": [
+   {
+    "name": "nobody is confirmed on one train",
+    "sql": "UPDATE booking SET status = 'WL', seat_no = NULL WHERE train_no = 29417;"
+   },
+   {
+    "name": "no bookings at all",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-04-s06",
+  "title": "Who can still hope?",
+  "level": "hard",
+  "db": "railway",
+  "tags": [
+   "Share",
+   "Division by zero",
+   "Interview"
+  ],
+  "ask": "For each train that has a booking print `train_no` and `waiting`: the waiting bookings as a **fraction** (0 to 1) of those that are **not cancelled**. If all are cancelled, print `NULL`.",
+  "hints": [
+   "Now the whole has a condition too.",
+   "It can be 0, and a division by 0 stops the query.",
+   "`nullif(x, 0)` is `NULL` when x is 0."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT train_no,\n       1.0 * count(CASE WHEN status = 'WL' THEN 1 END)\n         / nullif(count(CASE WHEN status <> 'CAN' THEN 1 END), 0) AS waiting\nFROM booking\nGROUP BY train_no;",
+    "name": "nullif"
+   },
+   {
+    "sql": "SELECT train_no,\n       avg(CASE status WHEN 'WL' THEN 1.0 WHEN 'CNF' THEN 0 END) AS waiting\nFROM booking\nGROUP BY train_no;",
+    "name": "Three-way CASE",
+    "note": "A cancelled booking gives `NULL` and is in neither part. An average of nothing is `NULL` by itself."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT train_no, 1.0 * count(CASE WHEN status = 'WL' THEN 1 END) / count(*) FROM booking GROUP BY train_no",
+    "why": "Cancelled bookings are still in the whole."
+   },
+   {
+    "sql": "SELECT train_no, 1.0 * count(CASE WHEN status = 'WL' THEN 1 END) / count(*) FROM booking WHERE status <> 'CAN' GROUP BY train_no",
+    "why": "`WHERE` removes trains on which all bookings are cancelled. They should be listed with `NULL`."
+   },
+   {
+    "sql": "SELECT train_no, coalesce(1.0 * count(CASE WHEN status = 'WL' THEN 1 END) / nullif(count(CASE WHEN status <> 'CAN' THEN 1 END), 0), 0) FROM booking GROUP BY train_no",
+    "why": "0 would mean that nobody waits. If all are cancelled, the fraction is not known."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a waiting and a cancelled booking on one train",
+    "sql": "INSERT INTO booking VALUES (4120, 5, 29311, '2027-01-16', NULL, 'WL');"
+   },
+   {
+    "name": "all bookings of a train are cancelled",
+    "sql": "INSERT INTO booking VALUES (4120, 5, 29311, '2027-01-16', NULL, 'WL'); UPDATE booking SET status = 'CAN', seat_no = NULL WHERE train_no = 29102;"
+   }
+  ]
  }
 ]

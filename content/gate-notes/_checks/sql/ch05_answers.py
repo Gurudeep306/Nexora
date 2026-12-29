@@ -173,6 +173,23 @@ for rows in itertools.combinations_with_replacement(list(itertools.product((N, 2
 key("03-q05", sorted(fits))
 key("03-q06", ["A", "C"])  # tests/sql-groups.test.js asks PostgreSQL
 
+# Lesson 4: counting with a condition
+five = col(3, 8, 5, 8, 1)
+key("04-q01", ask("SELECT count(CASE WHEN x > 4 THEN 1 ELSE 0 END) + sum(CASE WHEN x > 4 THEN 1 ELSE 0 END) FROM t", t=five)[0][0])
+forms = {"A": "count(CASE WHEN grade = 'A' THEN 'yes' END)", "B": "count(grade = 'A')",
+         "C": "sum(CASE WHEN grade = 'A' THEN 1 ELSE 0 END)", "D": "count(CASE WHEN grade = 'A' THEN 1 ELSE NULL END)"}
+right = set(forms)
+for rows in itertools.product(("A", "B", None), repeat=3):
+    for k, f in forms.items():
+        if ask(f"SELECT {f} FROM t", t=("grade", [(r,) for r in rows]))[0][0] != rows.count("A"):
+            right.discard(k)
+key("04-q02", sorted(right))
+sold = [("Pen", "Jan", 5), ("Pen", "Feb", 7), ("Mug", "Feb", 9), ("Cup", "Mar", 4), ("Pen", "Jan", 2)]
+key("04-q03", len({r[0] for r in sold}) * 3 - len({r[:2] for r in sold}))
+shares = {"A": 3 // 8 * 100.0, "B": 100 * 3 // 8, "C": 100.0 * 3 / 8, "D": round(3 // 8, 3) * 100}
+key("04-q04", [next(k for k, v in shares.items() if v == 37.5)])
+key("04-q05", ask("SELECT avg(CASE WHEN x THEN 1.0 ELSE 0 END) FROM t", t=col(*[1] * 6, 0, 0, None, None))[0][0])
+
 left = sorted(set(MINE) - done)
 assert not left, f"not worked out: {left}"
 print(f"SQL chapter 5: {len(done)} answers agree")

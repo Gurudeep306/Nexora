@@ -1,0 +1,33 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Two conditions that exclude each other",
+  "hint": "Confirmed and waiting, in one line. Which row can be both?",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "names": [
+      "Two tests in WHERE",
+      "A test in each count"
+    ],
+    "asks": {
+      "a": "SELECT count(*)\nFROM booking\nWHERE status = 'CNF'\n  AND status = 'WL'",
+      "b": "SELECT\n  count(CASE WHEN status = 'CNF' THEN 1 END)\n    AS confirmed,\n  count(CASE WHEN status = 'WL' THEN 1 END)\n    AS waiting\nFROM booking"
+    },
+    "lit": [
+      [
+        "status = 'CNF'",
+        "status = 'WL'"
+      ],
+      [
+        "CASE WHEN status = 'CNF' THEN 1 END",
+        "CASE WHEN status = 'WL' THEN 1 END"
+      ]
+    ],
+    "say": [
+      "WHERE decides for the whole query whether a row stays. No booking is confirmed and waiting at once.",
+      "All 13 rows stay. Each count has a test of its own and takes the rows that belong to it.",
+      "One query, one reading of the table, two numbers."
+    ]
+  }
+}
