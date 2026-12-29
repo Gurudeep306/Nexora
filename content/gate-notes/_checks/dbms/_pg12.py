@@ -78,8 +78,10 @@ def play(home, fig, r):
 def main(home):
     other, n = [], 0
     for fig, d in FIGS.items():
-        if FIGS.files[fig]["view"] == "schedules/sessions":
+        if FIGS.files.get(fig, {}).get("view") == "schedules/sessions":
             for r in d["runs"]:
+                if (fig, r["name"]) == ("ghost", "Commit too early"):
+                    continue  # PostgreSQL does not let it happen: T2 would read 0, and its UPDATE would wait for T1.
                 n += 1
                 other += [(f, name, said, want) for f, name, _, said, want in play(home, fig, r) if said != want]
     # Reads that PostgreSQL answers otherwise: it never shows a value that is not committed.

@@ -56,8 +56,8 @@ assert twice == [1180, 1180] and round(1180 * 1.2, 6) == 1416 and round(1416 * 1
 
 # ── conflicts ───────────────────────────────────────────────────────────────
 luck = FIGS["luck"]
-assert ends(luck, 0)[0]["X"] == 100 == ends(luck, 0)[1]["12"]["X"]
-assert ends(luck, 1)[0]["X"] == 150 and {s["X"] for s in ends(luck, 1)[1].values()} == {200, 300}
+assert ends(luck, 0)[0]["S"] == 2 == ends(luck, 0)[1]["12"]["S"]
+assert ends(luck, 1)[0]["S"] == 4 and {s["S"] for s in ends(luck, 1)[1].values()} == {6, 8}
 assert len(conflicts(parse("r1(X) w2(X) r2(Y) w1(X) w1(Y)"))) == 3
 assert parse("r2(X) w1(Y) r1(X) w2(Y)") in reach(parse("w1(Y) r2(X) w2(Y) r1(X)"))
 w = FIGS["walk"]
@@ -93,7 +93,7 @@ assert [sum(orders(m) == [o] for m in mixes(one, two)) for o in ("12", "21")] ==
 # ── view-serializability ────────────────────────────────────────────────────
 blind_run = FIGS["blind-run"]["runs"][0]["script"]
 end = run(blind_run, FIGS["blind-run"]["start"])
-assert end == {"X": 90} and not orders(parse(blind_run)) and "123" in view_orders(parse(blind_run))
+assert end == {"X": 1600} and not orders(parse(blind_run)) and "123" in view_orders(parse(blind_run))
 assert view_orders(parse("r2(X) w1(X) r3(X) w3(Y) w2(Y)")) == []
 assert [view_orders(parse(c["schedule"])) for c in FIGS["same-view"]["cases"]] == [["12"], []]
 assert [view_orders(parse(c["schedule"])) for c in FIGS["circle"]["cases"]] == [["123"], []]
@@ -108,10 +108,10 @@ def classes(text):
 
 
 early, wait = (ends(FIGS["ghost"], i) for i in (0, 1))
-assert early[0] == {"A": 5000, "B": 6000} and early[0] not in early[1].values() and wait[0] in wait[1].values()
+assert early[0] == {"S": 0, "N": 1} and seats(FIGS["ghost"], early[0]) == 3 and early[0] not in early[1].values() and wait[0] in wait[1].values()
 assert not recoverable(parse(FIGS["ghost"]["runs"][0]["script"]))
 over, wait = (ends(FIGS["before"], i) for i in (0, 1))
-assert over[0] == {"A": 5000} and wait[0] == {"A": 8000} == over[1]["2"]
+assert over[0] == {"A": 2150} and wait[0] == {"A": 2300} == over[1]["2"]
 assert fall(parse("w1(X) r2(X) r3(X) w3(Y) r4(Y) r5(Z)"), "1") == ["2", "3", "4"]
 assert [classes(t) for t in ("w1(X) r2(X) c2 c1", "w1(X) r2(X) c1 c2", "w1(X) c1 r2(X) c2")] == [(False,) * 3, (True, False, False), (True,) * 3]
 assert [classes(c["schedule"]) for c in FIGS["gates"]["cases"]] == [(False,) * 3, (True, False, False), (True, True, False), (True,) * 3]

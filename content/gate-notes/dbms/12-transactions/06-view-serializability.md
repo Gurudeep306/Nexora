@@ -14,11 +14,11 @@ sources:
   - "Nexora's own text, examples and figures. Every schedule, order and count is worked out by _checks/dbms/ch12_lessons.py, ch12_tricks.py and ch12_practice.py from the definitions, not from the rule that the lesson teaches."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch12_tricks.py."
   - "The definitions checked against Silberschatz, Korth and Sudarshan, Database System Concepts, and Elmasri and Navathe, Fundamentals of Database Systems (view equivalence, view serializability, blind writes)."
-updated: "2026-12-26"
+updated: "2026-12-29"
 ---
 
-Two painters work on the same wall. One paints it blue, the other green, and they argue who was first. Then a third one comes and paints everything white. Does it still matter who was first? For anybody who looks at
-the wall, it does not. But the precedence graph would go on arguing.
+Two clerks change the same fare. One sets it to 1500, the other to 1550, and they argue who was first. Then the head office sets it to 1600. Does it still matter who was first? For every passenger who looks at
+the fare, it does not. But the precedence graph would go on arguing.
 
 :::why{#why}
 - **The problem:** The precedence graph refuses some schedules that nobody could ever tell from a serial run.
@@ -37,13 +37,13 @@ the wall, it does not. But the precedence graph would go on arguing.
 
 ## The last one covers all
 
-$T_1$ adds 5 to $X$. $T_2$ and $T_3$ set $X$ to a fixed value without looking at it.
+$X$ is the 3A fare of train 29417. $T_1$ adds 40 rupees for a meal. $T_2$ and $T_3$ set a new fare without looking at the old one.
 
 :::machine{#fig-blind spec="dbms-12-blind-run" depth="quick"}
 :::
 
 - The write of $T_2$ stands between the read and the write of $T_1$. The graph has a circle, so it says no.
-- But $T_1$ read the first value, as if it had run first. And at the end stands the 90 of $T_3$, as if it had run last. Nobody has ever read the 60 of $T_2$.
+- But $T_1$ read the first value, as if it had run first. And at the end stands the 1600 of $T_3$, as if it had run last. Nobody has ever read the 1500 of $T_2$.
 
 ## What can be seen?
 

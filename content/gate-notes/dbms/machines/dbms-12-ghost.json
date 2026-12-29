@@ -1,22 +1,98 @@
 {
   "kind": "database",
-  "view": "schedules/run",
-  "title": "A value that never counted",
+  "view": "schedules/sessions",
+  "title": "A seat that never was free",
   "hint": "T2 has committed. T1 has not.",
+  "wide": true,
   "data": {
     "start": {
-      "A": 5000,
-      "B": 1000
+      "S": 0,
+      "N": 0
     },
-    "about": "T1 puts 1000 into A and then fails. T2 copies A into B.",
+    "who": {
+      "T1": "Asha cancels",
+      "T2": "Zoya books"
+    },
+    "about": "Train 29101 is full: 2 seats, 2 tickets. T1 gives a seat back and then fails. T2 sells that seat.",
+    "places": {
+      "S": {
+        "table": "run",
+        "row": "29101-15Jan",
+        "col": "seats_left",
+        "name": "seats_left",
+        "sql": "UPDATE run SET seats_left = {v} WHERE …"
+      },
+      "N": {
+        "table": "booking",
+        "row": "4114",
+        "name": "Booking 4114",
+        "words": [
+          "none",
+          "sold"
+        ],
+        "states": [
+          null,
+          {
+            "pnr": 4114,
+            "pid": 8,
+            "train_no": 29101,
+            "day": "2027-01-15",
+            "seat_no": "C1-12",
+            "status": "CNF"
+          }
+        ],
+        "sql": "INSERT INTO booking VALUES (…)",
+        "did": "adds booking 4114",
+        "why": "A new row for Zoya."
+      }
+    },
+    "show": [
+      {
+        "table": "run",
+        "cols": [
+          "train_no",
+          "day",
+          "seats_left"
+        ],
+        "rows": [
+          "29101-15Jan"
+        ]
+      },
+      {
+        "table": "booking",
+        "cols": [
+          "pnr",
+          "seat_no",
+          "status"
+        ],
+        "rows": [
+          "4101",
+          "4104",
+          "4114"
+        ]
+      }
+    ],
+    "rule": {
+      "name": "Free seats + tickets",
+      "expr": "S + N + 2",
+      "want": 2
+    },
     "runs": [
       {
         "name": "Commit too early",
-        "script": "r1(A); w1(A) = A + 1000; r2(A); w2(B) = A; c2; a1"
+        "script": "r1(S); w1(S) = S + 1; r2(S); w2(S) = S - 1; w2(N) = 1; c2; a1",
+        "end": [
+          "Three tickets for two seats",
+          "T2 has committed, so its ticket must stay. T1 has failed, so Asha keeps hers. Nobody can repair this any more."
+        ]
       },
       {
         "name": "Wait for T1",
-        "script": "r1(A); w1(A) = A + 1000; a1; r2(A); w2(B) = A; c2"
+        "script": "r1(S); w1(S) = S + 1; a1; r2(S); c2",
+        "end": [
+          "Zoya hears “full”",
+          "T2 has read only after T1 had ended. It sees 0 and sells nothing."
+        ]
       }
     ]
   }

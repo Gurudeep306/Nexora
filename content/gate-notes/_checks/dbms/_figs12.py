@@ -98,8 +98,8 @@ add("ex-adds", "schedules/run", "Two that only add", start={"X": 100}, about="T1
 
 # ── 3 conflicts ─────────────────────────────────────────────────────────────
 add("notation", "schedules/notation", "One schedule, written twice", schedule="r1(A) w1(A) r2(A) c1 w2(A) c2", wide=True)
-LUCK = "r1(X); r2(X); w1(X) = X * 2; w2(X) = X + 100"
-add("luck", "schedules/run", "Right by luck", "The same schedule twice. Only the first value of X is different.", start={"X": 0}, about="T1 doubles X. T2 adds 100. Each reads before the other one writes.", runs=[dict(name="X starts at 0", script=LUCK), dict(name="X starts at 50", script=LUCK, start={"X": 50})])
+LUCK = "r1(S); r2(S); w1(S) = S * 2; w2(S) = S + 2"
+add("luck", "schedules/run", "Right by luck", "The same schedule twice. Only the first value of S is different.", start={"S": 0}, about="S is seats_left. T1 doubles it, T2 adds 2. Each reads before the other one writes.", runs=[dict(name="Full train 29101", script=LUCK), dict(name="Train 29417, 2 free", script=LUCK, start={"S": 2})])
 add("pair", "schedules/pair", "May they change places?", "Try all pairs. For which ones is every number the same both ways?", first="w", second="r")
 add("ex-reads", "schedules/pair", "Two readers", first="r", second="r")
 add("ex-count", "schedules/list", "How many conflicts?", cases=one("", "r1(X) r2(X) w1(X) w2(X)"))
@@ -140,7 +140,7 @@ add("ex-two-items", "schedules/ways", "Two shared items", programs=["r1(X) w1(X)
 
 # ── 6 view-serializability ──────────────────────────────────────────────────
 BLIND = "r1(X) w2(X) w1(X) w3(X)"
-add("blind-run", "schedules/run", "The last one covers all", "T2 and T3 write without reading first.", start={"X": 50}, about="T1 adds 5 to X. T2 and T3 set X to a new value without looking at the old one.", runs=[dict(name="The last write stays", script="r1(X); w2(X) = 60; w1(X) = X + 5; w3(X) = 90")])
+add("blind-run", "schedules/run", "The last one covers all", "T2 and T3 write without reading first.", start={"X": 1490}, about="X is the 3A fare of train 29417. T1 adds 40 to it. T2 and T3 set it to a new value without looking at the old one.", runs=[dict(name="The last write stays", script="r1(X); w2(X) = 1500; w1(X) = X + 40; w3(X) = 1600")])
 add("sight", "schedules/sees", "What can be seen?", cases=one("What can be seen", "w1(X) r2(X) r1(Y) w2(Y)"))
 add("same-view", "schedules/sees", "The same view?", "Compare the two columns of the table line by line.", cases=[dict(name="First schedule", schedule="r1(X) r2(Y) w1(X) w2(Y) r2(X)"), dict(name="Second schedule", schedule="w1(X) r2(X) w2(Y) r1(Y) w1(Y)")])
 add("ex-initial", "schedules/sees", "Who reads the old value?", cases=one("The old value", "r1(X) w2(X)"))
@@ -152,8 +152,11 @@ add("ex-late-read", "schedules/sees", "A reader in between", cases=one("A reader
 add("kind", "schedules/which", "Your turn: which kind?", schedule="w2(X) r1(Y) w1(X) w2(Y) w3(X)", what="kind", ask="What kind of schedule is this?")
 
 # ── 7 recoverability ────────────────────────────────────────────────────────
-add("ghost", "schedules/run", "A value that never counted", "T2 has committed. T1 has not.", start={"A": 5000, "B": 1000}, about="T1 puts 1000 into A and then fails. T2 copies A into B.", runs=[dict(name="Commit too early", script="r1(A); w1(A) = A + 1000; r2(A); w2(B) = A; c2; a1"), dict(name="Wait for T1", script="r1(A); w1(A) = A + 1000; a1; r2(A); w2(B) = A; c2")])
-add("before", "schedules/run", "Undo destroys a write", "An abort puts the old value back. Whose value is that?", start={"A": 5000}, about="T1 and T2 set A to a new value, without reading it.", runs=[dict(name="Write over it", script="w1(A) = 7000; w2(A) = 8000; c2; a1"), dict(name="Wait for T1", script="w1(A) = 7000; a1; w2(A) = 8000; c2")])
+add("ghost", "schedules/sessions", "A seat that never was free", "T2 has committed. T1 has not.", wide=True, start={"S": 0, "N": 0}, who={"T1": "Asha cancels", "T2": "Zoya books"}, about="Train 29101 is full: 2 seats, 2 tickets. T1 gives a seat back and then fails. T2 sells that seat.",
+    places={"S": seats(JAN15), "N": {**new_booking(4114, 8, 29101, "2027-01-15", "Zoya", seat="C1-12"), "words": ["none", "sold"]}}, show=[SEATS(JAN15), TICKETS(4101, 4104, 4114)], rule=dict(name="Free seats + tickets", expr="S + N + 2", want=2),
+    runs=[dict(name="Commit too early", script="r1(S); w1(S) = S + 1; r2(S); w2(S) = S - 1; w2(N) = 1; c2; a1", end=["Three tickets for two seats", "T2 has committed, so its ticket must stay. T1 has failed, so Asha keeps hers. Nobody can repair this any more."]),
+          dict(name="Wait for T1", script="r1(S); w1(S) = S + 1; a1; r2(S); c2", end=["Zoya hears “full”", "T2 has read only after T1 had ended. It sees 0 and sells nothing."])])
+add("before", "schedules/run", "Undo destroys a write", "An abort puts the old value back. Whose value is that?", start={"A": 2150}, about="A is the 2A fare of train 29417. T1 and T2 set it to a new value, without reading it.", runs=[dict(name="Write over it", script="w1(A) = 2000; w2(A) = 2300; c2; a1"), dict(name="Wait for T1", script="w1(A) = 2000; a1; w2(A) = 2300; c2")])
 add("fall", "schedules/fall", "One falls, others follow", "Choose who fails.", schedule="r1(X) w1(X) r2(X) w2(Y) r3(Y) r3(Z)", fails=["T1", "T2", "T3"])
 add("ex-overwritten", "schedules/fall", "Written over in time", schedule="w1(X) w2(X) r3(X)", fails=["T1", "T2"])
 add("ex-only-read", "schedules/fall", "It only read", schedule="r1(X) r2(X) w2(X) w1(Y) r3(X)", fails=["T1"])
@@ -206,6 +209,10 @@ add("move-commit", "schedules/reorder", "Lab: when may they commit?", "Now the c
     dict(ask="Now cascadeless, but not strict.", want="cascadeless, not strict", schedule="r1(S) r2(S) w1(S) w2(S) c1 c2", why="Nobody reads a value that is not committed, but one writes over it. An undo would now destroy the newer value."),
     dict(ask="Mix the two so that the schedule is strict.", want="strict, mixed", schedule="r1(S) r2(S) w1(S) c1 w2(S) c2", why="Undo is easy now. Yet look at the table: one booking is lost. Strict protects the undo. It does not promise right values."),
 ])
+
+# Said well enough by the words of the example, or by the figure before it: the checks still use their schedules, but no figure is drawn.
+for name in ("undo", "ex-reads", "ex-one-item", "ex-chain", "ex-far", "ex-late-item", "ex-no-reader"):
+    del FIGS.files[name]
 
 if __name__ == "__main__":
     FIGS.write()
