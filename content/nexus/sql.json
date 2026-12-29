@@ -384,7 +384,8 @@
       "xpReward": 100,
       "lessons": [
         "with-queries",
-        "recursive-with"
+        "recursive-with",
+        "trees-and-graphs"
       ]
     },
     {
@@ -431,7 +432,12 @@
       "requires": [
         "dml"
       ],
-      "xpReward": 110
+      "xpReward": 110,
+      "lessons": [
+        "functions-and-procedures",
+        "triggers",
+        "users-and-injection"
+      ]
     },
     {
       "id": "indexes",

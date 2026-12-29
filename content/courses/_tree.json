@@ -10173,11 +10173,11 @@
     2412,
     1004
    ],
-   "lessons": 54,
+   "lessons": 58,
    "pyqs": 53,
-   "written": 13,
+   "written": 14,
    "size": {
-    "w": 3540,
+    "w": 3814,
     "h": 130
    },
    "links": [
@@ -10219,6 +10219,10 @@
     ],
     [
      "10-transactions-in-sql",
+     "11-programs-in-the-database"
+    ],
+    [
+     "11-programs-in-the-database",
      "13-interview-patterns"
     ],
     [
@@ -10638,6 +10642,15 @@
        "pyq": [
         "db/sql"
        ]
+      },
+      {
+       "id": "trees-and-graphs",
+       "title": "Trees, levels and routes",
+       "href": "/courses/sql/trees-and-graphs",
+       "minutes": 60,
+       "pyq": [
+        "db/sql"
+       ]
       }
      ],
      "at": [
@@ -10742,6 +10755,44 @@
      ]
     },
     {
+     "id": "11-programs-in-the-database",
+     "title": "Programs inside the database",
+     "written": true,
+     "lessons": [
+      {
+       "id": "functions-and-procedures",
+       "title": "Functions and procedures",
+       "href": "/courses/sql/functions-and-procedures",
+       "minutes": 60,
+       "pyq": [
+        "db/sql"
+       ]
+      },
+      {
+       "id": "triggers",
+       "title": "Triggers",
+       "href": "/courses/sql/triggers",
+       "minutes": 55,
+       "pyq": [
+        "db/sql"
+       ]
+      },
+      {
+       "id": "users-and-injection",
+       "title": "Users, rights and SQL injection",
+       "href": "/courses/sql/users-and-injection",
+       "minutes": 55,
+       "pyq": [
+        "db/sql"
+       ]
+      }
+     ],
+     "at": [
+      2866,
+      65
+     ]
+    },
+    {
      "id": "13-interview-patterns",
      "title": "Interview patterns",
      "written": true,
@@ -10802,7 +10853,7 @@
       }
      ],
      "at": [
-      2866,
+      3140,
       65
      ]
     },
@@ -10840,7 +10891,7 @@
       }
      ],
      "at": [
-      3140,
+      3414,
       65
      ]
     },
@@ -10872,7 +10923,7 @@
       }
      ],
      "at": [
-      3414,
+      3688,
       65
      ]
     }
