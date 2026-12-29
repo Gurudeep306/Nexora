@@ -83,8 +83,8 @@ DATA = json.load(open(os.environ.get('STOPS', '/tmp/coa-stops.json')))
 STOPS = {s['id']: s for s in DATA['stops']}
 
 
-def gather(root, path, ids, deck=None):
-    """Joins what belongs together, in the units of the stop, and writes the file."""
+def gather(root, path, ids, deck=None, tag=None):
+    """Joins what belongs together, in the units of the stop, and writes the file. tag: gives an object its part, or None to leave it out."""
     bpy.context.view_layer.update()
     base = root.matrix_world.inverted()
     dg = bpy.context.evaluated_depsgraph_get()
@@ -107,7 +107,9 @@ def gather(root, path, ids, deck=None):
             continue
         me.transform(base @ o.matrix_world)
         name = o.name.split('.')[0]
-        part = name if name in ids else ''
+        part = tag(o) if tag else name if name in ids else ''
+        if part is None:
+            continue
         for wide in ids:
             if not part and o.name.startswith(wide):
                 part = wide
@@ -125,7 +127,7 @@ def gather(root, path, ids, deck=None):
                 bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.material_index != k], context='FACES')
             for f in bm.faces:
                 f.material_index = 0
-            if not material.get('skin') and 'desktop' not in material.name:
+            if not material.get('skin') and not any(n.type == 'TEX_IMAGE' for n in material.node_tree.nodes):
                 for l in list(bm.loops.layers.uv):
                     bm.loops.layers.uv.remove(l)
             bm.to_mesh(q)
