@@ -150,7 +150,8 @@
           "lessons_status": {
             "memory-devices": "published+reviewed",
             "data-converters": "published+reviewed",
-            "logic-families": "published+reviewed"
+            "logic-families": "published+reviewed",
+            "door-lock": "published"
           },
           "live_lab": "Converter Bench (:::lab converter-bench: sar, dac)",
           "review": "2026-10-22: two independent examiner reviews (lessons 1-2 with the Converter Bench; lesson 3): 42 findings (2 errors, 8 misleading, 8 style gaps, 24 minor) all applied; 4/4 keys re-derived; cse-1998-a-15 flag cleared with the stated reading; Digital Logic coverage 304/304."

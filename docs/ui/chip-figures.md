@@ -121,6 +121,31 @@ A circuit with `cells` is built from the groups on a Karnaugh map (`kmap.ts`, `K
 
 The same questions are answered by a second engine, `content/gate-notes/_checks/dl/_numbers.py`, which uses exact fractions and the machine's own floats.
 
+## Memory chips, converters and voltages
+
+`"kind": "bench"` (`bench.ts` holds the rules, `BenchFigure.tsx` the views, `CellInside.tsx` one opened memory cell):
+
+| `show` | The reader | `start` |
+|---|---|---|
+| `cells` | chooses one of 64 cells by its address, changes the shape of the array, and opens the cell | `rowBits`, `address`, `open` (`sram` or `dram`: begin inside the cell) |
+| `leak` | sets how often a DRAM is refreshed | `period` in ms, 0 for never |
+| `banks` | slides an address through chips joined to a larger memory | `plan` (index in `PLANS`), `address` |
+| `map` | says which high address bits the chip select looks at | `want`, such as `1---` |
+| `race` | gives three ADCs the same voltage, clock by clock | `volts` |
+| `wave` | changes the bits and the samples of a recording | `bits`, `samples` |
+| `pass` | sends a 0 or a 1 through an NMOS, a PMOS or both | `switch`, `bit` |
+| `noise` | puts noise on a wire between two families | `from`, `to` (`ttl`, `cmos`), `noise` |
+| `loads` | hangs inputs on one output | `from`, `to` (`std`, `ls`), `inputs` |
+
+The second engine is `content/gate-notes/_checks/dl/_bench.py`.
+
+## The door lock
+
+`board: "lock"` and `"lock-held"` (`lock.ts`) are the closing scene: five blocks, two of them with flip-flops. In the first, OPEN comes from a gate and has a real false
+pulse when the count goes from 01 to 10; in the second it has its own flip-flop. A board with a `pad` gets keys and a door (`Keypad.tsx`) instead of its row of switches:
+`keys` (which inputs a key sets), `clear` (the input that dips to 0), `code` (words the reader changes by tapping) and `demo` (what is typed until somebody touches it).
+A key sets its bits, waits until the circuit is still, and only then gives one clock pulse. Second engine: `_checks/dl/_lock.py`, the lock described without a gate.
+
 ## How it works
 
 | File | Holds |

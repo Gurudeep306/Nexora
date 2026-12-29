@@ -704,3 +704,96 @@ test('what the lessons of chapter 1 say about their figures', async () => {
   assert.deepEqual([c('bcd'), c('xs3'), Z.column(8, 9, 0, 'bcd').sum], [[6, 6, 0], [3, 3, -3], 1]);
   assert.deepEqual(['01110', '01010', '11101'].map((q) => Z.recoded(q).filter(Boolean).length), [2, 4, 3]);
 });
+
+test('memory chips, converters and voltages: every rule against a second engine', async () => {
+  const B = await load('bench.ts');
+  const ask = [], got = [];
+  const put = (mine, ...q) => { got.push(mine); ask.push(q); };
+  for (const r of [2, 3, 4]) for (let a = 0; a < 64; a++) { const { row, col } = B.split(a, r); put([row, col], 'chosen', a, r); }
+  for (const period of [32, 64, 96, null]) for (const n of [1, 9, 20, 21, 40, 77]) { let s = B.dram(); for (let i = 0; i < n; i++) s = B.tick(s, period); put([s.lost, s.bits.map((b, i) => [s.t - s.at[i], b.filter(Boolean).length])], 'refresh', period, n); }
+  for (const p of B.PLANS) { const g = B.gridOf(p), c = B.chooser(p); put([g.rows, g.cols, c.bits, c.outputs], 'grid', p.words, p.width, p.chipWords, p.chipWidth); }
+  for (const a of '01-') for (const b of '01-') for (const c of '01-') for (const d of '01-') put(B.blocks(a + b + c + d), 'answers', a + b + c + d);
+  for (let v = 0; v < 160; v++) for (const clock of [0, 1, 2, 3, 4, 9, 15]) { const x = B.racers(v / 10, clock); put([x.answer, x.sar.lo, x.sar.hi, x.counter.at], 'convert', v, clock); if (clock >= 4) assert.equal(x.sar.code, x.answer); if (clock) assert.equal(x.flash.guards.filter(Boolean).length, x.answer); }
+  for (const kind of ['n', 'p', 'tg']) for (const bit of [0, 1]) for (const n of [1, 2, 3]) for (const drives of [false, true]) if (!drives || (kind === 'n' && bit) || (kind === 'p' && !bit)) put(B.passed(kind, bit, n, drives), 'through', kind, bit, n, drives);
+  for (const a of ['std', 'ls']) for (const b of ['std', 'ls']) { const f = B.fanOut(a, b); put([f.low, f.high], 'most', B.LOADS[a].OL, B.LOADS[a].OH, B.LOADS[b].IL, B.LOADS[b].IH); }
+  for (const bit of [0, 1]) put(B.shared(bit), 'share', bit);
+  for (let b = 1; b < 7; b++) for (let n = 4; n <= 64; n += 4) put(Math.round(B.recorded(b, n).worst * 1000), 'error', b, n);
+  assert.deepEqual(got, python(ask, '_bench'));
+  // A cell: after every action it is at rest again with the right bit, and only a DRAM read disturbs it on the way.
+  for (const kind of ['sram', 'dram']) for (const bit of [0, 1]) for (const act of ['read', 'write0', 'write1']) {
+    const f = B.cellFrames(kind, bit, act);
+    const want = act === 'read' ? bit : +act.at(-1);
+    assert.deepEqual([f[0].word, f[0].held, f.at(-1).word, f.at(-1).held], [0, bit, 0, want]);
+    for (const x of f) { if (x.held !== bit) assert.ok(x.word === 1 || x === f.at(-1)); if (act === 'read') assert.equal(x.held !== bit, kind === 'dram' && x === f[1]); }
+  }
+  for (const [kind, bit] of [['n', 1], ['n', 0], ['p', 1], ['p', 0], ['tg', 1]]) { const c = B.curve(kind, bit); for (let i = 1; i < c.length; i++) assert.ok(bit ? c[i] >= c[i - 1] && c[i] <= B.passed(kind, bit) : c[i] <= c[i - 1] && c[i] >= B.passed(kind, bit)); }
+});
+
+test('what the lessons of chapter 7 say about their figures', async () => {
+  const B = await load('bench.ts');
+  const { figureProblems } = await import(pathToFileURL(path.join(root, 'client/src/motion/figures.ts')).href);
+  for (const f of fs.readdirSync(dir).filter((x) => x.startsWith('dl-07-'))) assert.deepEqual(figureProblems(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))), [], f);
+  assert.deepEqual([3, 2, 4].map((r) => B.linesOf(r)), [16, 20, 20]);
+  assert.deepEqual(B.cellFrames('dram', 1, 'read').map((f) => [f.line, f.held]), [[0.5, 1], [0.55, 0.55], [1, 1], [1, 1]]);
+  const after = (period, ms) => { let s = B.dram(); while (s.t < ms) s = B.tick(s, period); return s; };
+  assert.deepEqual([after(64, 1000).lost, after(96, 80).lost, after(96, 1000).lost], [0, 0, 21]);
+  assert.equal(B.charge(after(null, 80), 0), 0.5);
+  const last = B.PLANS[3];
+  assert.deepEqual([B.where(last, 3071).row, B.where(last, 3072).row, B.gridOf(last).rows, B.chooser(last).outputs], [2, 3, 3, 4]);
+  assert.deepEqual(['1---', '10--', '100-', '1000'].map((w) => B.blocks(w).length), [8, 4, 2, 1]);
+  assert.deepEqual(B.blocks('1-00'), [8, 12]);
+  const pc = (v) => Math.round(v * 1000) / 10;
+  assert.deepEqual([[3, 16], [6, 16], [3, 64]].map(([b, n]) => { const r = B.recorded(b, n); return [pc(r.worst), pc(r.far)]; }).flat().filter((_, i) => [0, 1, 2, 5].includes(i)), [5.7, 31.4, 0.7, 12.3]);
+  assert.deepEqual(B.racers(11.3, 4).sar.tries.map((t) => t.trial), [8, 12, 10, 11]);
+  assert.deepEqual([11.3, 2.6, 2.9].map((v) => B.racers(v, 0).counter.clocks), [11, 2, 2]);
+  assert.deepEqual([1, 2, 3].map((n) => B.passed('n', 1, n, true)), [4.3, 3.6, 2.9]);
+  assert.equal(B.passed('n', 1, 3), 4.3);
+  const bad = (a, b, noise) => [...'10'].map((x) => B.heard(B.worst(a, x, noise), b));
+  assert.deepEqual([bad('ttl', 'ttl', 0.4), bad('ttl', 'ttl', 0.5), bad('cmos', 'cmos', 1.4), bad('ttl', 'cmos', 0)], [['1', '0'], ['?', '?'], ['1', '0'], ['?', '0']]);
+  assert.deepEqual([B.fanOut('std', 'std'), B.fanOut('ls', 'ls'), B.fanOut('ls', 'std')], [{ low: 10, high: 10 }, { low: 20, high: 20 }, { low: 5, high: 10 }]);
+});
+
+test('the door lock: random codes and keys against a second engine, and the spark that a flip-flop cures', async () => {
+  const [P, K, N] = [await load('parts.ts'), await load('clock.ts'), await load('net.ts')];
+  const ins = (code, k) => Object.fromEntries([...'ABC'].flatMap((n, i) => [[`${n}1`, code[i] >> 1], [`${n}0`, code[i] & 1]]).concat([['K1', k >> 1], ['K0', k & 1], ['CLK', 0], ["CLR'", 1]]));
+  const run = (board, code, keys) => {
+    const k = new K.Clock(P.BOARDS[board], ins(code, 0));
+    const v = (n) => k.nets('').get(n);
+    let sparks = 0;
+    const seen = keys.map((key) => {
+      const was = v('OPEN');
+      if (key === 'owner') { k.set("CLR'", 0); k.finish(); k.set("CLR'", 1); k.finish(); }
+      else {
+        k.set('K1', key >> 1); k.set('K0', key & 1); k.finish();
+        k.set('CLK', 1);
+        const from = k.now;
+        k.finish();
+        // OPEN may move once at an edge, never there and back.
+        const film = many(400, (i) => from + ((k.now - from) * i) / 399).map((t) => k.value(k.top.nets.get('OPEN').net, t));
+        if (was === v('OPEN') && film.some((x) => x !== was)) sparks++;
+        k.set('CLK', 0); k.finish();
+      }
+      return [v('S1') * 2 + v('S0'), v('W1') * 2 + v('W0'), v('OPEN'), v('STOP'), [...'abcdefg'].filter((x) => v(x)).join('')];
+    });
+    return { seen, sparks };
+  };
+  const ask = [], got = [];
+  for (const board of ['lock', 'lock-held']) for (let n = 0; n < 12; n++) {
+    const code = many(3, () => rnd(4));
+    // Half of the keys follow the code, so that the door does open.
+    let at = 0;
+    const keys = many(24, () => { if (!rnd(9)) { at = 0; return 'owner'; } const right = rnd(4) > 0; const k = right ? code[at % 3] : rnd(4); at = k === code[at % 3] ? at + 1 : 0; return k; });
+    const r = run(board, code, keys);
+    got.push(r.seen); ask.push(['play', code, keys]);
+    if (board === 'lock-held') assert.equal(r.sparks, 0, `${code} ${keys}`);
+  }
+  assert.ok(got.flat().some((x) => x[2]) && got.flat().some((x) => x[3]));
+  assert.deepEqual(got, python(ask, '_lock'));
+  // What the lesson says.
+  assert.deepEqual([run('lock', [3, 1, 2], [3, 1]).sparks, run('lock', [3, 1, 2], [3]).sparks, run('lock-held', [3, 1, 2], [3, 1]).sparks], [1, 0, 0]);
+  const t = run('lock', [3, 1, 2], [3, 1, 0, 3, 1, 2, 0]).seen;
+  assert.deepEqual([t.map((x) => x[0]), t.map((x) => x[1])], [[1, 2, 0, 1, 2, 3, 0], [0, 0, 1, 1, 1, 1, 0]]);
+  assert.equal(run('lock', [3, 1, 2], [3, 3, 1, 3, 1]).seen.at(-1)[1], 2);
+  assert.deepEqual(python([['states', [3, 1, 2]], ['states', [0, 0, 0]], ['thief']], '_lock'), [13, 13, 10]);
+  assert.deepEqual(['lock', 'lock-held'].map((b) => [N.count(P.BOARDS[b]), N.transistors(P.BOARDS[b])]), [[80, 438], [91, 484]]);
+});

@@ -1,0 +1,10 @@
+{
+  "kind": "bench",
+  "title": "Small chips joined to a larger memory",
+  "hint": "Slide the address and see who answers.",
+  "show": "banks",
+  "start": {
+    "plan": 0,
+    "address": 1447
+  }
+}

@@ -215,6 +215,16 @@ transistors (plus an inverter for $\overline{s}$).
 :::viz{#tg-viz spec="transmission-gate-levels" mode="animate" depth="standard"}
 :::
 
+**Try it: push a bit through a transistor.** Choose the switch and the bit. The curve shows how the voltage behind it settles.
+
+:::machine{#fig-pass spec="dl-07-pass" depth="quick"}
+:::
+
+- **NMOS and a 1:** the curve gets flatter and stops at 4.3 V. With a 0 it runs all the way down.
+- **Three in a row:** still 4.3 V. The loss is paid once.
+- **Each opens the next:** 4.3 V, then 3.6 V, then 2.9 V. A weak 1 must not drive the gate of another pass transistor.
+- **Both side by side:** a transmission gate loses nothing in either direction.
+
 ### Worked examples: switch networks
 
 ::::example{#ex-sw-easy level="easy" title="What one NMOS passes" depth="quick"}
@@ -774,6 +784,15 @@ Keep the numbers: input 1 from **2.0 V**, input 0 up to **0.8 V**, outputs 2.4 V
 :::viz{#ttl-viz spec="ttl-levels-map" mode="animate" depth="standard"}
 :::
 
+**Try it: send seven bits over a noisy wire.** Every bit starts at the worst voltage the sender promises. Turn up the noise.
+
+:::machine{#fig-noise spec="dl-07-noise" depth="quick"}
+:::
+
+- **TTL to TTL:** safe up to 0.4 V. At 0.5 V every bit can land in the grey zone, 1s and 0s alike.
+- **5 V CMOS to CMOS** stands 1.4 V.
+- **TTL to 5 V CMOS:** the 1s fail even without noise. 2.4 V leaves the sender, and the receiver wants 3.5 V.
+
 :::intuition{#fanout-intuition title="How many listeners one speaker can serve" depth="standard"}
 Every input attached to an output draws (or pushes) a little current. An output can supply only
 so much before its voltage sags out of its promised territory: a 1 drops below $V_{OH}$, or a 0
@@ -799,6 +818,15 @@ limited instead by the capacitance each input adds, which slows the edges.
 **Fan-in** is the number of inputs a gate has (a NAND3 has fan-in 3). Large fan-in in CMOS means a long
 series stack, so it is slow; designers keep fan-in at about 4 and build wider functions as trees.
 :::
+
+**Try it: hang inputs on one output.** The two bars show the current of all inputs together, for a 0 and for a 1.
+
+:::machine{#fig-loads spec="dl-07-loads" depth="quick"}
+:::
+
+- **Standard TTL:** both bars are full at 10 inputs.
+- **74LS to 74LS:** 20 inputs.
+- **74LS to standard TTL:** the bar for the 0 is full at 5 already, while the one for the 1 has room for 10. The smaller number counts.
 
 :::note{#erratum-fanin title="A misprint to avoid (fan-in)" depth="standard"}
 Some printed notes define fan-in as "the load an input presents, in standard loads". That quantity exists

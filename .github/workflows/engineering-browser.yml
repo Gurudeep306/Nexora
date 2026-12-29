@@ -86,6 +86,12 @@ jobs:
     name: Engineering in every browser (Chromium, Firefox, WebKit)
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    # The image holds the three browsers and their system packages. Installing those
+    # packages in the job took 14 minutes whenever Ubuntu's package server was slow
+    # (2026-12-29, two runs out of time).
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+      options: --user 1001
     steps:
       - if: needs.changes.outputs.engineering == 'true'
         uses: actions/checkout@v7
@@ -98,10 +104,8 @@ jobs:
       - if: needs.changes.outputs.engineering == 'true'
         run: npm ci --prefix client --no-audit --no-fund
       - if: needs.changes.outputs.engineering == 'true'
-        name: Playwright and its three browsers
-        run: |
-          npm install --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund playwright@1.65.1
-          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium firefox webkit
+        name: Playwright (the image's own version)
+        run: npm install --prefix "$RUNNER_TEMP/pw" --no-audit --no-fund playwright@1.65.1
       - if: needs.changes.outputs.engineering == 'true'
         name: Same seeds, same bytes in every browser
         env:

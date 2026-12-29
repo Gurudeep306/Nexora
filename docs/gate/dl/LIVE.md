@@ -21,16 +21,16 @@ chapter's machine can be opened from the state diagram down to the silicon.
 
 | Lesson | Change | What they see |
 |---|---|---|
-| place-value | digits and base | every wheel's worth; the wheels turning over |
-| power-of-two-bases | bits | groups of three and four closing over the same bits |
-| fractions-fixed-point | the point's place | the ruler of all numbers that fit |
-| signed-numbers | bits, the reading | one pattern under three readings, on the wheel |
-| floating-point-basics | exponent and fraction bits | range against the gaps between numbers |
-| ieee-754 | any of the 32 bits | the value, the special cases, the next number |
-| floating-point-arithmetic | two numbers | align, add, normalise, round |
-| codes | a digit, one wrong bit | BCD, excess-3, Gray; Hamming finds the bit |
-| code-arithmetic | two digits | when the +6 comes, and why |
-| multiplication-booth | two numbers | runs of 1s turned into one subtract and one add |
+| place-value ✓ | digits and base | every wheel's worth; the wheels turning over |
+| power-of-two-bases ✓ | bits | groups of three and four closing over the same bits |
+| fractions-fixed-point ✓ | the point's place | the ruler of all numbers that fit |
+| signed-numbers ✓ | bits, the reading | one pattern under three readings, on the wheel |
+| floating-point-basics ✓ | exponent and fraction bits | range against the gaps between numbers |
+| ieee-754 ✓ | any of the 32 bits | the value, the special cases, the next number |
+| floating-point-arithmetic ✓ | two numbers | align, add, normalise, round |
+| codes ✓ | a digit, one wrong bit | BCD, excess-3, Gray; Hamming finds the bit |
+| code-arithmetic ✓ | two digits | when the +6 comes, and why |
+| multiplication-booth ✓ | two numbers | runs of 1s turned into one subtract and one add |
 | logic-gates ✓ | switches, own circuit | a gate opened down to its silicon |
 | boolean-laws ✓ | both sides of a law | two circuits, equal in every row or red |
 | xor-and-operators ✓ | the form; any switch | what each form costs; parity flips every time |
@@ -59,14 +59,14 @@ chapter's machine can be opened from the state diagram down to the silicon.
 | shift-registers ✓ | the input, the feedback | bits marching; ring, Johnson, LFSR cycles |
 | finite-state-machines ✓ | the pattern to find | Mealy and Moore on the same input |
 | state-minimisation ✓ | own table | states that nobody can tell apart, merged |
-| memory-devices | address and word | one row opened; chips joined to more words or more bits |
-| data-converters | the bits, the voltage | the ladder's currents; the search halving |
-| logic-families | the load, the noise | how many gates one output can drive |
+| memory-devices ✓ | the address, the chip select, the time | one row speaking; a cell opened down to its transistors; charge leaking away; chips joined to more words or more bits |
+| data-converters ✓ | the bits, the samples, the voltage | the copy of a swing; three converters racing (the Converter Bench has the ladder and the search) |
+| logic-families ✓ | the switch, the noise, the load | a weak 1 behind a transistor; bits lost in noise; how many inputs one output can drive |
 
-**The finale** (after chapter 6): *a door lock with a code.* A state machine, a counter for wrong tries, a decoder and a display on one board. The reader types the code, and
-opens every part down to a transistor.
+**The finale** ✓ (lesson `door-lock`, the last of chapter 7): *a door lock with a code.* Two multiplexers, a comparator, a counter of right digits, a counter of wrong tries and a
+display on one board (`lock.ts`). The reader types the code, and opens every part down to a transistor. The first design has a real false pulse on OPEN; the second cures it.
 
 ## Order of work
 
 Chapter 2 first, because it makes the circuit. Then 4 and 5, whose blocks open into chapter 2's gates. Then 6, which needs loops and a clock in `net.ts` and `clock.ts`. Then 3, 1
-and 7, and the finale last. One chapter is one pull request. Built: 1, 2, 3, 4, 5, 6.
+and 7, and the finale last. One chapter is one pull request. Built: 1, 2, 3, 4, 5, 6, 7 and the finale.

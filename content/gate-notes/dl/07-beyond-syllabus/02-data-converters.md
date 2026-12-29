@@ -157,6 +157,15 @@ dividing $V_{FS}$ by $2^n$.
 - **What a converter cannot do:** bring back the lost rest. More bits make it smaller, never zero.
 :::
 
+**Try it: how many bits, how many samples?** The blue line is the voltage. The yellow line is what a DAC makes of the stored numbers.
+
+:::machine{#fig-wave spec="dl-07-wave" depth="quick"}
+:::
+
+- **More bits** put the steps closer together. From 3 to 6 bits, the error at the moment of measuring falls from 5.7% to 0.7%.
+- **More samples** shorten the waiting. With 3 bits, the largest error at any time falls from 31.4% at 16 samples to 12.3% at 64.
+- **One without the other:** 6 bits but only 4 samples miss most of the shape.
+
 ## The weighted-resistor DAC
 
 :::intuition{#weighted-intuition title="Every bit pours in its own share of current" depth="standard"}
@@ -793,6 +802,15 @@ the bit is kept and red when it is cleared.
 | Counter (ramp) | 1 (plus an $n$-bit DAC) | $D$, worst $2^n - 1$ | yes | simplest, slow |
 | Dual slope | 1 (plus an integrator) | $N_1 + N_2$, thousands | yes | precise, slow (meters) |
 :::
+
+**Try it: let three converters race.** All three get the same voltage. Go clock by clock.
+
+:::machine{#fig-race spec="dl-07-race" depth="quick"}
+:::
+
+- **Flash** is done after one clock, because its 15 comparators all look at once.
+- **Halving** is successive approximation. It asks 8, 12, 10, 11 here, and always needs 4 clocks.
+- **The counter** depends on the input: 11 clocks for 11.3 V, but only 2 for 2.6 V. Below 3 V it is faster than halving.
 
 :::trap{#trap-sar-time title="SAR time does not depend on the input" depth="standard"}
 "A larger input takes longer to convert" is true of the counter ADC and false of the SAR. A SAR
