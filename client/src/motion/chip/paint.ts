@@ -6,6 +6,7 @@
 import { conducts, FET, nodes, type Cmos, type Fet } from './cmos.ts'
 import type { Clock, Scope } from './clock.ts'
 import type { Bit, Op } from './net.ts'
+import { PARTS } from './parts.ts'
 import { innerCmos, innerPlan, fitIn, type Fit, type Plan } from './scene.ts'
 import { length, type Node, type Pt } from './place.ts'
 
@@ -17,7 +18,15 @@ const ON = '#ffc53d', OFF = '#6b7e88', INK = '#eef3f5', DIM = '#a9b7bd'
 const FONT = "Inter, system-ui, sans-serif"
 const clamp = (v: number) => Math.max(0, Math.min(1, v))
 /** 0: closed, only the symbol; 1: open. By the width of the tile on the screen. */
-export const opened = (px: number, W: number, H: number) => clamp((px - Math.min(210, W * 0.42, H * 0.7)) / Math.min(130, W * 0.25, H * 0.3))
+export const opened = (px: number, W: number, H: number, h = px) => Math.max(clamp((px - Math.min(210, W * 0.42, H * 0.7)) / Math.min(130, W * 0.25, H * 0.3)), clamp((h / H - 0.7) / 0.12))
+/** A block opens by the share of the view that it fills: it may be large and still only one part of many. */
+export function openedAt(node: Node, w: number, h: number, W: number, H: number) {
+  const part = PARTS[node.op!]
+  if (!part) return opened(w, W, H, h)
+  const [from, to] = part.opens ?? [0.48, 0.74]
+  // One with many gates opens as soon as they can be told apart.
+  return Math.max(clamp((Math.max(w / W, h / H) - from) / (to - from)), part.wide ? clamp((w - part.wide) / 60) : 0)
+}
 
 export function paint(g: CanvasRenderingContext2D, W: number, H: number, plan: Plan, clock: Clock, cam: Camera, hover: string | null): Hit[] {
   const hits: Hit[] = []
@@ -33,7 +42,7 @@ export function paint(g: CanvasRenderingContext2D, W: number, H: number, plan: P
 
   function scope(p: Plan, s: Scope, f: Fit, alpha: number, tile?: { node: Node; f: Fit }) {
     const P = ([x, y]: Pt): Pt => [f.x + x * f.s, f.y + y * f.s]
-    if (tile) {
+    if (tile && !p.laid.board) {
       // From the edge of the tile to where the wires of its inside begin.
       const T = ([x, y]: Pt): Pt => [tile.f.x + x * tile.f.s, tile.f.y + y * tile.f.s]
       p.laid.nodes.filter((n) => n.kind !== 'gate').forEach((n) => {
@@ -47,7 +56,7 @@ export function paint(g: CanvasRenderingContext2D, W: number, H: number, plan: P
     for (const w of p.laid.wires) {
       const net = s.nets.get(w.net)!
       const v = clock.see(net)
-      const gone = (clock.now - clock.since(net)) / s.wire
+      const gone = (clock.now - clock.since(net)) / Math.max(1e-6, s.till.get(w.net)! - net.late)
       const ways = w.ways.map((q) => q.map(P))
       const run = gone < 1
       for (const q of ways) wire(q, run ? ((1 - v) as Bit) : v, f.s, alpha)
@@ -56,6 +65,8 @@ export function paint(g: CanvasRenderingContext2D, W: number, H: number, plan: P
       g.fillStyle = v && !run ? ON : OFF
       for (const d of w.dots) { const [x, y] = P(d); disc(x, y, Math.max(1.6, Math.min(f.s * 0.2, 5))) }
     }
+    const small = f.s * 1.7
+    if (small > 6.5) for (const [t, tx, ty] of p.laid.tags ?? []) { const [x, y] = P([tx, ty]); write(t, x, y, Math.min(small, 14), DIM, alpha) }
     for (const n of p.laid.nodes) {
       const [x, y] = P([n.x, n.y])
       const [w, h] = [n.w * f.s, n.h * f.s]
@@ -65,13 +76,14 @@ export function paint(g: CanvasRenderingContext2D, W: number, H: number, plan: P
         continue
       }
       if (tile) {
+        if (p.laid.board) { edgeName(n, f, P(n.tip), p, alpha); continue }
         const [tx, ty] = P(n.kind === 'out' ? n.pins[0] : n.tip)
         if (f.s > 6) write(n.kind === 'const' ? n.name : '', tx, ty - f.s * 0.9, f.s * 1.1, DIM, alpha)
         continue
       }
       if (n.kind === 'in') key(n, x, y, w, h, clock.value(n.id), alpha)
       else if (n.kind === 'const') plate(n.name, x, y, w, h, alpha)
-      else lamp(n, x, y, w, h, clock.see({ net: s.nets.get(n.from[0])!.net, late: s.wire }), alpha)
+      else lamp(n, x, y, w, h, clock.see({ net: s.nets.get(n.from[0])!.net, late: s.till.get(n.from[0])! }), alpha)
     }
   }
 
@@ -107,7 +119,8 @@ export function paint(g: CanvasRenderingContext2D, W: number, H: number, plan: P
 
   function gateTile(n: Node, s: Scope, f: Fit, alpha: number, x: number, y: number, w: number, h: number) {
     const path = s.path + n.id
-    const open = opened(w, W, H)
+    const open = openedAt(n, w, h, W, H)
+    const part = PARTS[n.op!]
     if (alpha > 0.5) hits.push({ path, x, y, w, h })
     g.globalAlpha = alpha
     const r = Math.min(w * 0.05, 14)
@@ -127,23 +140,35 @@ export function paint(g: CanvasRenderingContext2D, W: number, H: number, plan: P
     const from = s.arrive.get(n.id)!
     const out = s.nets.get(n.id)!
     g.fillStyle = '#c98f5a'
-    for (const [, py] of n.pins) g.fillRect(x - pad, f.y + py * f.s - pad, pad * 2, pad * 2)
-    g.fillRect(x + w - pad, y + h / 2 - pad, pad * 2, pad * 2)
-    if (open < 1) {
+    for (const [px, py] of [...n.pins, ...(n.tips?.map((t) => t.at) ?? [n.tip])]) g.fillRect(f.x + px * f.s - pad, f.y + py * f.s - pad, pad * 2, pad * 2)
+    // A pin that is tied to a fixed bit has no wire; the bit stands beside it.
+    n.from.forEach((net, i) => {
+      if (net !== '0' && net !== '1') return
+      const [px, py] = n.pins[i]
+      const [dx, dy] = [px <= n.x ? -1 : px >= n.x + n.w ? 1 : 0, py <= n.y ? -1 : py >= n.y + n.h ? 1 : 0]
+      write(net, f.x + (px + dx * 1.1) * f.s, f.y + (py + dy * 1.1) * f.s, Math.min(13, Math.max(7, f.s * 1.5)), DIM, alpha)
+    })
+    if (open < 1 && part) blockFace(n, part, f, alpha * (1 - open), x, y, w, h)
+    if (open < 1 && !part) {
       const a = alpha * (1 - open)
       const [sw, sh] = [f.s * 3.1, f.s * Math.max(2.7, (n.pins.length - 1) * 1.1 + 1.5)]
       const [sx, sy] = [x + w / 2 - sw / 2, y + h / 2 - sh / 2]
       const reach = n.pins.length > 1 ? Math.min(1, (sh * 0.8) / ((n.pins.at(-1)![1] - n.pins[0][1]) * f.s)) : 1
+      // One that looks to the left is the same drawing seen in a mirror.
+      const M = (q: Pt[]): Pt[] => (n.flip ? q.map(([a, b]) => [2 * x + w - a, b]) : q)
       n.pins.forEach(([, py], i) => {
         const [y0, y1] = [f.y + py * f.s, y + h / 2 + (f.y + py * f.s - y - h / 2) * reach]
         const m = x + f.s * 0.55
-        wire([[x, y0], [m, y0], [m, y1], [sx + sw * 0.2, y1]], clock.see(from[i]), f.s, a)
+        wire(M([[x, y0], [m, y0], [m, y1], [sx + sw * 0.2, y1]]), clock.see(from[i]), f.s, a)
       })
-      wire([[sx + sw, y + h / 2], [x + w, y + h / 2]], clock.see(out), f.s, a)
+      wire(M([[sx + sw, y + h / 2], [x + w, y + h / 2]]), clock.see(out), f.s, a)
       g.globalAlpha = a
-      symbol(n.op!, sx, sy, sw, sh)
+      g.save()
+      if (n.flip) { g.translate(2 * x + w, 0); g.scale(-1, 1) }
+      symbol(n.op as Op, sx, sy, sw, sh)
+      g.restore()
       const size = Math.min(13, f.s * 0.95)
-      if (size > 7.5) write(n.op!.toUpperCase(), sx + sw * (n.op === 'not' || n.op === 'buf' ? 0.31 : n.op!.length > 3 ? 0.42 : 0.45), y + h / 2, n.op === 'not' ? size * 0.85 : n.op!.length > 3 ? size * 0.82 : size, INK, a)
+      if (size > 7.5) write(n.op!.toUpperCase(), M([[sx + sw * (n.op === 'not' || n.op === 'buf' ? 0.31 : n.op!.length > 3 ? 0.42 : 0.45), 0]])[0][0], y + h / 2, n.op === 'not' ? size * 0.85 : n.op!.length > 3 ? size * 0.82 : size, INK, a)
     }
     if (open <= 0) return
     const deep = innerPlan(n)
@@ -156,6 +181,28 @@ export function paint(g: CanvasRenderingContext2D, W: number, H: number, plan: P
     if (deep) scope(deep, s.inner.get(n.id)!, inner, alpha * open, { node: n, f })
     else silicon(n, c as Cmos, path, s, inner, f, alpha * open)
     g.restore()
+  }
+
+  /** A closed block: its name, and its pins by name once there is room. */
+  function blockFace(n: Node, part: (typeof PARTS)[string], f: Fit, alpha: number, x: number, y: number, w: number, h: number) {
+    const size = Math.min(26, w / (part.short.length * 0.62 + 1), h * 0.34)
+    write(part.short, x + w / 2, y + h / 2, size, INK, alpha, 'center', 650)
+    const pin = Math.min(12, f.s * 1.1)
+    if (pin < 7) return
+    const all = [...n.pins.map((at, i) => ({ at, name: part.circuit.ins[i] })), ...n.tips!.map((t, i) => ({ at: t.at, name: part.circuit.outs[i].name }))]
+    for (const { at: [px, py], name } of all) {
+      const [sx, sy] = [f.x + px * f.s, f.y + py * f.s]
+      const side = px <= n.x + 1e-6 ? 1 : px >= n.x + n.w - 1e-6 ? -1 : 0
+      write(name, sx + side * f.s * 0.55, side ? sy : sy + (py <= n.y + 1e-6 ? 1 : -1) * f.s * 1.05, pin, DIM, alpha, side === 1 ? 'left' : side ? 'right' : 'center')
+    }
+  }
+  /** The name of a pin, seen from inside the block. */
+  function edgeName(n: Node, f: Fit, [x, y]: Pt, p: Plan, alpha: number) {
+    const [px, py] = n.tip
+    const side = px <= 0 ? 1 : px >= p.laid.w ? -1 : 0
+    const size = Math.min(14, f.s * 1.5)
+    if (side) write(n.name, x + side * f.s * 0.8, y - size * 0.8, size, DIM, alpha, side === 1 ? 'left' : 'right')
+    else write(n.name, x + size * 0.45, y + (py <= 0 ? 1 : -1) * f.s * 1.4, size, DIM, alpha, 'left')
   }
 
   /** The transistors of one gate. */
@@ -276,6 +323,7 @@ export function paint(g: CanvasRenderingContext2D, W: number, H: number, plan: P
     g.strokeStyle = hover === `in:${n.id}` ? '#fff' : v ? '#ffe7ae' : '#5a6b74'
     g.stroke()
     const size = Math.max(9, Math.min(17, h * 0.36))
+    if (h < 23) { write(n.name, x + w / 2, y + press + h * 0.52, Math.max(7, h * 0.5), v ? '#2c2005' : INK, alpha); return }
     write(n.name, x + w / 2, y + press + h * 0.31, size * 0.92, v ? '#4a3607' : DIM, alpha)
     write(String(v), x + w / 2, y + press + h * 0.69, size * 1.08, v ? '#1b1405' : INK, alpha, 'center', 700)
   }
@@ -290,7 +338,8 @@ export function paint(g: CanvasRenderingContext2D, W: number, H: number, plan: P
     g.fillStyle = c; g.fill()
     g.lineWidth = 1.2; g.strokeStyle = v ? '#ffe7ae' : '#5a6b74'; g.stroke()
     const size = Math.max(9, Math.min(17, h * 0.36))
-    write(n.name, cx, cy - h * 0.18, size * 0.92, v ? '#4a3607' : DIM, alpha)
+    if (h < 23) { write(n.name, cx, cy, Math.max(7, Math.min(h * 0.46, (w * 1.5) / n.name.length)), v ? '#2c2005' : INK, alpha); return }
+    write(n.name, cx, cy - h * 0.18, Math.min(size * 0.92, (w * 1.3) / n.name.length), v ? '#4a3607' : DIM, alpha)
     write(String(v), cx, cy + h * 0.2, size * 1.08, v ? '#1b1405' : INK, alpha, 'center', 700)
   }
   function plate(t: string, x: number, y: number, w: number, h: number, alpha: number) {
@@ -369,5 +418,35 @@ export function paintWave(g: CanvasRenderingContext2D, W: number, H: number, clo
     g.lineWidth = 2
     g.lineJoin = 'miter'
     g.stroke()
+  })
+}
+
+/** Two circuits that got the same change at the same moment: when each of their lamps moved, and when the last one did. */
+export interface Lane { name: string; clock: Clock; lamps: string[] }
+export function paintRace(g: CanvasRenderingContext2D, W: number, H: number, lanes: Lane[], t0: number, span: number) {
+  g.clearRect(0, 0, W, H)
+  const small = W < 420
+  const left = small ? 12 : 128
+  const X = (t: number) => left + (t / span) * (W - left - 16)
+  const high = (H - 22) / lanes.length
+  const T = (t: string, x: number, y: number, size: number, c: string, align: CanvasTextAlign = 'left', weight = 600) => { g.font = `${weight} ${size}px ${FONT}`; g.textAlign = align; g.textBaseline = 'middle'; g.fillStyle = c; g.fillText(t, x, y) }
+  for (let t = 0; t <= span; t++) {
+    g.fillStyle = 'rgb(255 255 255 / 0.08)'
+    g.fillRect(X(t), 0, 1, H - 20)
+    if (!small || t % 2 === 0) T(String(t), X(t), H - 9, 11.5, DIM, 'center', 500)
+  }
+  lanes.forEach((l, i) => {
+    const mid = high * i + high * (small ? 0.68 : 0.5)
+    const now = Math.max(0, Math.min(span, l.clock.now - t0))
+    const moves = l.lamps.flatMap((net) => { const h = l.clock.history(net).filter(([t], k) => k && t > t0 + 1e-6 && t <= l.clock.now); return h.length ? [h.at(-1)![0] - t0] : [] })
+    const done = l.clock.still
+    const last = Math.max(0, ...moves)
+    T(l.name, small ? left : 4, small ? high * i + 11 : mid - (done ? 8 : 0), 13, INK)
+    if (done) T(moves.length ? `done after ${+last.toFixed(1)}` : 'no lamp moved', small ? W - 12 : 4, small ? high * i + 11 : mid + 9, 12, ON, small ? 'right' : 'left')
+    g.fillStyle = 'rgb(255 255 255 / 0.07)'
+    g.beginPath(); g.roundRect(X(0), mid - 3, X(span) - X(0), 6, 3); g.fill()
+    const end = done ? last : now
+    if (end > 0) { g.fillStyle = done ? '#a8842f' : ON; g.beginPath(); g.roundRect(X(0), mid - 3, X(end) - X(0), 6, 3); g.fill() }
+    for (const t of moves) { g.fillStyle = '#fff1cc'; g.beginPath(); g.arc(X(t), mid, 4.5, 0, 7); g.fill() }
   })
 }

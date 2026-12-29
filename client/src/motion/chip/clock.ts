@@ -5,24 +5,24 @@
   Inside an opened gate the same happens on a smaller scale, within the time
   that the gate has.
 */
-import { gate, inside, settle, type Bit, type Circuit, type Op } from './net.ts'
+import { flat, gate, inside, maker, settle, type Bit, type Circuit, type Gate, type Kind, type Op } from './net.ts'
 
 /** The part of a gate's time that the wire before it takes. */
 export const WIRE = 0.6
 
-interface Seen { net: string; /** How much later a change is seen here. */ late: number }
+export interface Seen { net: string; /** How much later a change is seen here. */ late: number }
 export interface Scope {
   path: string
   circuit: Circuit
   /** Each net of this circuit: under which name the clock keeps it, and how much later its change enters. */
   nets: Map<string, Seen>
-  /** How long a change runs along a wire here. */
-  wire: number
+  /** When a change has reached the ends of a net's wires here. */
+  till: Map<string, number>
   inner: Map<string, Scope>
   /** For every gate: its inputs as they arrive at its edge. */
   arrive: Map<string, Seen[]>
 }
-interface Unit { out: string; op: Op; from: Seen[]; think: number }
+interface Unit { out: string; op: Kind; from: Seen[]; think: number }
 
 export class Clock {
   now = 0
@@ -34,27 +34,59 @@ export class Clock {
   /** The moment of the last thing that happens, as far as it is known. */
   end = 0
 
+  /** What one wire takes in this circuit, however many blocks it leads into. */
+  readonly wire: number
+  private delays: Partial<Record<Op, number>>
+
   constructor(c: Circuit, at: Record<string, Bit>, delays: Partial<Record<Op, number>> = {}) {
-    this.top = this.scope('', c, new Map([...c.ins, '0', '1'].map((n) => [n, { net: n, late: 0 }])), (op) => delays[op] ?? 1)
+    this.delays = delays
+    this.wire = WIRE * Math.min(1, ...flat(c).gates.map((g) => this.time(g.op)))
+    this.top = this.board('', c, new Map([...c.ins, '0', '1'].map((n) => [n, { net: n, late: 0 }])))
     this.reset(at)
   }
+  private time(op: Kind) { return this.delays[op as Op] ?? 1 }
 
-  private scope(path: string, c: Circuit, given: Map<string, Seen>, time: (op: Op) => number, own?: string): Scope {
+  /** A wire into a block or out of one is one wire: each piece of it gets half of the time that is left. */
+  private half(late: number) { return late + (this.wire - late) / 2 }
+  private leaves(path: string, g: Gate, k: number): Seen {
+    const c = inside(g.op, g.in.length)!
+    const net = c.outs[k].from
+    const by = c.gates.find((x) => x.out?.includes(net))
+    return { net: maker(g, `${path}${g.id}/`, net), late: this.half(by ? this.leaves(`${path}${g.id}/`, by, by.out!.indexOf(net)).late : 0) }
+  }
+  /** The whole circuit, or the inside of a block: every gate in it takes its full time. */
+  private board(path: string, c: Circuit, given: Map<string, Seen>): Scope {
     const nets = new Map(given)
-    // The last gate inside writes to the net of the gate it is in.
-    for (const g of c.gates) nets.set(g.id, { net: g.id === c.outs[0].from && own ? own : path + g.id, late: 0 })
-    const wire = WIRE * Math.min(1, ...c.gates.map((g) => time(g.op)))
-    const s: Scope = { path, circuit: c, nets, wire, inner: new Map(), arrive: new Map() }
+    for (const g of c.gates) if (g.out) g.out.forEach((n, k) => nets.set(n, this.leaves(path, g, k)))
+    else nets.set(g.id, { net: path + g.id, late: 0 })
+    const on = new Set(c.gates.filter((g) => g.out).flatMap((g) => g.in).concat(path ? c.outs.map((o) => o.from) : []))
+    const till = new Map([...nets].map(([n, { late }]) => [n, on.has(n) ? this.half(late) : this.wire]))
+    const s: Scope = { path, circuit: c, nets, till, inner: new Map(), arrive: new Map() }
     for (const g of c.gates) {
-      const from = g.in.map((n) => { const { net, late } = nets.get(n)!; return { net, late: late + wire } })
-      const think = time(g.op) - wire
+      const from = g.in.map((n) => ({ net: nets.get(n)!.net, late: till.get(n)! }))
+      s.arrive.set(g.id, from)
+      const deep = inside(g.op, g.in.length)
+      if (g.out) { s.inner.set(g.id, this.board(`${path}${g.id}/`, deep!, new Map([['0', { net: '0', late: 0 }], ['1', { net: '1', late: 0 }], ...deep!.ins.map((n, i): [string, Seen] => [n, from[i]])]))); continue }
+      const due = from.map((f) => ({ net: f.net, late: this.wire }))
+      const think = this.time(g.op) - this.wire
+      this.add({ out: path + g.id, op: g.op, from: due, think })
+      if (deep) s.inner.set(g.id, this.scope(`${path}${g.id}/`, deep, new Map(deep.ins.map((n, i) => [n, due[i]])), think / levels(deep), path + g.id))
+    }
+    return s
+  }
+  /** Inside a gate everything is faster, and its last gate writes to the net of the gate it is in. */
+  private scope(path: string, c: Circuit, given: Map<string, Seen>, time: number, own: string): Scope {
+    const nets = new Map(given)
+    for (const g of c.gates) nets.set(g.id, { net: g.id === c.outs[0].from ? own : path + g.id, late: 0 })
+    const wire = WIRE * time
+    const s: Scope = { path, circuit: c, nets, till: new Map([...nets].map(([n, { late }]) => [n, late + wire])), inner: new Map(), arrive: new Map() }
+    for (const g of c.gates) {
+      const from = g.in.map((n) => ({ net: nets.get(n)!.net, late: s.till.get(n)! }))
       const net = nets.get(g.id)!.net
       s.arrive.set(g.id, from)
-      if (net !== own) this.add({ out: net, op: g.op, from, think })
+      if (net !== own) this.add({ out: net, op: g.op, from, think: time - wire })
       const deep = inside(g.op, g.in.length)
-      if (!deep) continue
-      const steps = levels(deep)
-      s.inner.set(g.id, this.scope(`${path}${g.id}/`, deep, new Map(deep.ins.map((n, i) => [n, from[i]])), () => think / steps, net))
+      if (deep) s.inner.set(g.id, this.scope(`${path}${g.id}/`, deep, new Map(deep.ins.map((n, i) => [n, from[i]])), (time - wire) / levels(deep), net))
     }
     return s
   }

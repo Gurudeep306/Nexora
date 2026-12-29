@@ -7,7 +7,7 @@
 import type { Bit } from './net.ts'
 import type { Pt } from './place.ts'
 
-export interface Fet { id: string; type: 'n' | 'p'; /** Which input works it. */ by: number; /** The nodes at its upper and lower end. */ ends: [string, string]; x: number; y: number }
+export interface Fet { id: string; type: 'n' | 'p'; /** Which input works it. */ by: number; /** The nodes at its upper and lower end. */ ends: [string, string]; x: number; y: number; /** Its plate is at the right. */ flip?: boolean }
 export interface Cmos { w: number; h: number; fets: Fet[]; pins: Pt[]; tip: Pt; /** Wires of the ways the current can take. `node`: vdd, gnd, out, m1, … */ rails: { node: string; pts: Pt[] }[]; /** From each input to its two gates. */ leads: { by: number; ways: Pt[][]; dot: Pt }[] }
 export const FET = 3.2
 

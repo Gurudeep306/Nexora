@@ -124,6 +124,15 @@ The animation first makes all partial products (one AND level), then follows the
 by carries, down to row 2 by a sum, along row 2, down, along row 3, and out as $P_7$. Each cell is stamped with
 the time the path leaves it. Twelve cells exist, but the path visits only eight, and that number grows like $n$.
 
+**Try it: multiply.** Set two numbers from 0 to 15. Tap a cell to see its AND gate and its full adder.
+
+:::machine{#fig-array spec="dl-04-array" depth="quick"}
+:::
+
+- **15 × 1:** only the first row holds a number. The other rows add 0 and pass it down.
+- **6 × 10:** B is 1010, so two rows count: 12 + 48 = 60.
+- **15 × 15:** every AND gate gives 1. The answer is 1110 0001, which is 225.
+
 :::note{#recap-array title="Recap" depth="quick"}
 Partial products = $n^2$ ANDs; $n - 1$ rows of $n$-bit adders add them in a staircase. Carries go left, sums go
 down. 4 × 4: 16 AND + 12 cells.

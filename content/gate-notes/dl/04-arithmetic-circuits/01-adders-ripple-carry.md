@@ -242,6 +242,16 @@ built from them.
 :::viz{#fa-from-ha-viz spec="full-adder-from-has" mode="animate" depth="standard"}
 :::
 
+**Try it: open the full adder.** Tap the three inputs and see which half adder makes the carry. Then tap a block and go inside,
+as deep as you like.
+
+:::machine{#fig-full-adder spec="dl-04-full-adder" depth="quick"}
+:::
+
+- **A = B = 1:** the first half adder makes the carry ($g = 1$). $C_{in}$ only changes the sum.
+- **A = 1, B = 0:** the first half adder makes no carry. Now the carry out is simply a copy of $C_{in}$.
+- **Try to get $g = t = 1$.** You will not find a row for it, and the next theorem says why.
+
 :::theorem{#or-not-xor name="The two half-adder carries are never both 1" depth="standard"}
 In the full adder built from two half adders, $g = AB$ and $t = (A \oplus B)\,C_{in}$ are never 1 at the
 same time. Hence $g + t = g \oplus t$, and the final OR may be replaced by an XOR (or by any gate
@@ -704,6 +714,16 @@ carry (both bits 1); stages 1 and 2 only propagate it.
 Watch the sum bits: $s_1$ and $s_2$ first become 1 (their own $a_i \oplus b_i$) and then flip
 back to 0 when the carry arrives. Those temporary values are why a ripple adder's outputs are not
 usable until the carry has finished travelling.
+
+**Try it: send a carry through.** Set two numbers and watch the carry move from adder to adder. Every full adder opens: half
+adders, gates, transistors.
+
+:::machine{#fig-ripple spec="dl-04-ripple" depth="quick"}
+:::
+
+- **7 + 1:** the carry starts in column 0 and is passed on by columns 1 and 2.
+- **5 + 2:** no column makes a carry, so all sum bits are there after 2 gate times.
+- **15 + 0 + 1:** the longest way. The carry in crosses all four adders, and $C_4$ comes after 9 gate times, which is $2n + 1$.
 
 :::intuition{#signed-intuition title="One adder for unsigned and signed numbers" depth="standard"}
 The ripple adder adds bit patterns and does not know whether they are unsigned or two's complement; the same

@@ -1,0 +1,34 @@
+{
+  "kind": "chip",
+  "title": "Four full adders in a row.",
+  "hint": "Choose two numbers and watch the carry run to the left. Tap an adder to open it.",
+  "circuits": [
+    {
+      "name": "Ripple adder",
+      "board": "ripple4",
+      "start": "011100000"
+    }
+  ],
+  "tries": [
+    {
+      "name": "7 + 1",
+      "bits": "011100010"
+    },
+    {
+      "name": "5 + 2",
+      "bits": "010100100"
+    },
+    {
+      "name": "11 + 6",
+      "bits": "101101100"
+    },
+    {
+      "name": "15 + 1",
+      "bits": "111100010"
+    },
+    {
+      "name": "15 + 0 + 1",
+      "bits": "111100001"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "kind": "chip",
+  "title": "A BCD adder: add, look, and repair with 6.",
+  "hint": "Choose two decimal digits.",
+  "circuits": [
+    {
+      "name": "BCD adder",
+      "board": "bcd",
+      "start": "010000110"
+    }
+  ],
+  "tries": [
+    {
+      "name": "4 + 3",
+      "bits": "010000110"
+    },
+    {
+      "name": "7 + 5",
+      "bits": "011101010"
+    },
+    {
+      "name": "8 + 8",
+      "bits": "100010000"
+    },
+    {
+      "name": "9 + 0 + 1",
+      "bits": "100100001"
+    },
+    {
+      "name": "9 + 9 + 1",
+      "bits": "100110011"
+    }
+  ]
+}
