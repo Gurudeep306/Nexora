@@ -1,0 +1,30 @@
+{
+ "kind": "sql",
+ "view": "compare/two",
+ "title": "Two words, two questions",
+ "data": {
+  "db": "empty",
+  "names": [
+   "Both somewhere",
+   "One behind the other"
+  ],
+  "setup": "CREATE TABLE notice (id text PRIMARY KEY, body text); INSERT INTO notice VALUES ('A', 'late train to Pune'), ('B', 'the train is late');",
+  "asks": {
+   "a": "SELECT id, body\nFROM notice\nWHERE to_tsvector('english', body) @@\n  websearch_to_tsquery('english',\n    'late train')\nORDER BY id",
+   "b": "SELECT id, body\nFROM notice\nWHERE to_tsvector('english', body) @@\n  websearch_to_tsquery('english',\n    '\"late train\"')\nORDER BY id"
+  },
+  "lit": [
+   [
+    "'late train'"
+   ],
+   [
+    "'\"late train\"'"
+   ]
+  ],
+  "say": [
+   "Both stems are in both notices. Their order is not asked.",
+   "The quotation marks ask for train at the place directly after late. In B train comes first.",
+   "The places on the list decide it. No text was read again."
+  ]
+ }
+}

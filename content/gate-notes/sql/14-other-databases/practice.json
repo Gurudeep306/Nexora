@@ -190,5 +190,358 @@
    }
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-14-02-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`doc` is the `jsonb` value `{\"a\": {\"b\": 5}}`. Which expression gives the **number** 6?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`(doc -> 'a' ->> 'b')::integer + 1`"
+   },
+   {
+    "l": "B",
+    "t": "`doc -> 'a' -> 'b' + 1`"
+   },
+   {
+    "l": "C",
+    "t": "`(doc ->> 'a' -> 'b')::integer + 1`"
+   },
+   {
+    "l": "D",
+    "t": "`doc ->> 'a.b' + 1`"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Down with `->`, the last step with `->>`, then cast the text to a number.",
+   "(B) adds a number to JSON: no such operator. (C) goes on after `->>`, but text has no parts. (D) looks for a key with the name `a.b`."
+  ],
+  "concept": "Down with ->, end with ->>, then cast.",
+  "blocks": [
+   "trick-arrow",
+   "fig-open"
+  ],
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "`->>` belongs to the last step only."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-14-02-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(doc)` holds these `jsonb` values: `{\"x\": 1}`, `{\"x\": null}`, `{\"y\": 2}`, `{\"x\": \"\"}`. What does `SELECT count(doc ->> 'x') FROM t` give?",
+  "answer": 2,
+  "solution": [
+   "`->>` gives `'1'`, `NULL` (JSON null), `NULL` (no such key), and `''`.",
+   "`count` counts values that are not `NULL`: `'1'` and the empty text. That is 2."
+  ],
+  "concept": "->> turns JSON null and a missing key into NULL.",
+  "blocks": [
+   "fig-open"
+  ],
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "With `->` in place of `->>` the JSON `null` would be a value, and the count is 3."
+   },
+   {
+    "answer": 1,
+    "why": "An empty text is a value too."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-14-02-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`emp` has 10 people in 3 departments, and 2 people without a department. How many rows does `SELECT dept_id, jsonb_agg(name) FROM emp GROUP BY dept_id` give?",
+  "answer": 4,
+  "solution": [
+   "`jsonb_agg` is an aggregate: one list for each group.",
+   "Three departments and one group for `NULL`: 4 rows."
+  ],
+  "concept": "jsonb_agg gives one value for each group.",
+  "blocks": [
+   "fig-build"
+  ],
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "Without grouping there would be a value for each row, but `jsonb_agg` folds the rows of a group."
+   },
+   {
+    "answer": 3,
+    "why": "`GROUP BY` makes one group of all `NULL`s."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-14-02-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which conditions are **true**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`3 = ANY ('{1,3}')`"
+   },
+   {
+    "l": "B",
+    "t": "`3 <> ANY ('{1,3}')`"
+   },
+   {
+    "l": "C",
+    "t": "`3 <> ALL ('{1,3}')`"
+   },
+   {
+    "l": "D",
+    "t": "`3 <> ALL ('{}')`"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "(A) one element is equal. (B) 1 is different from 3, and one is enough for `ANY`.",
+   "(C) fails at the element 3. (D) in an empty list nothing can fail, so `ALL` is true."
+  ],
+  "concept": "ANY needs one, ALL needs every one.",
+  "blocks": [
+   "trick-any"
+  ],
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "“None of them is 3” is false, because 3 is there."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-14-02-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(id, a)` holds (1, `{5,6}`), (2, `{}`), (3, `NULL`), (4, `{7,7,8}`). How many rows does `SELECT * FROM t LEFT JOIN LATERAL unnest(a) AS u(v) ON true` give?",
+  "answer": 7,
+  "solution": [
+   "Row 1 gives 2, row 4 gives 3.",
+   "Rows 2 and 3 give nothing to `unnest`, but the left join keeps each with `NULL`: 1 + 1. Together $2 + 3 + 1 + 1 = 7$."
+  ],
+  "concept": "An empty list or NULL makes no row, a left join keeps the left side.",
+  "blocks": [
+   "fig-unnest",
+   "ex-lost"
+  ],
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "That is `CROSS JOIN`: rows 2 and 3 are lost."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-14-03-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "What is `to_tsvector('english', 'The trains and the train')`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`'train':2,5`"
+   },
+   {
+    "l": "B",
+    "t": "`'train':2 'trains':5`"
+   },
+   {
+    "l": "C",
+    "t": "`'the':1,4 'train':2,5`"
+   },
+   {
+    "l": "D",
+    "t": "`'train':1,2`"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "`the` and `and` are stop words and fall out.",
+   "`trains` and `train` have one stem. It stands once, with both places. The places count **all** words: 2 and 5."
+  ],
+  "concept": "One entry for each stem, with the places from the full text.",
+  "blocks": [
+   "fig-stems"
+  ],
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "The stop words are not on the list, but they are counted for the places."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-14-03-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "The text is “Red pens and a blue cup”, the language `english`. Which searches with `websearch_to_tsquery` match?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`pen`"
+   },
+   {
+    "l": "B",
+    "t": "`\"red pen\"`"
+   },
+   {
+    "l": "C",
+    "t": "`cup -blue`"
+   },
+   {
+    "l": "D",
+    "t": "`green or cups`"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "The stems are `red` 1, `pen` 2, `blue` 5, `cup` 6.",
+   "(A) `pens` has the stem `pen`. (B) `pen` stands directly behind `red`. (C) asks for a text without blue. (D) one of the two is enough, and `cups` becomes `cup`."
+  ],
+  "concept": "Quotation marks, minus and or are understood as in a search field.",
+  "blocks": [
+   "ex-phrase"
+  ],
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "The minus sign excludes texts that have blue."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-14-03-q03",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "For which tasks is `LIKE` the right tool, and not a search for stems?",
+  "options": [
+   {
+    "l": "A",
+    "t": "All tickets whose code begins with `IN-26`"
+   },
+   {
+    "l": "B",
+    "t": "All reviews about cooking, the best match first"
+   },
+   {
+    "l": "C",
+    "t": "All file names that contain `_old`"
+   },
+   {
+    "l": "D",
+    "t": "All articles that have a form of the word *invest*"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "(A) and (C) ask for characters in a code or a name.",
+   "(B) and (D) ask for words in all their forms, and (B) for a rank too."
+  ],
+  "concept": "LIKE for characters, stems for words.",
+  "blocks": [
+   "fig-letters"
+  ],
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "`LIKE '%invest%'` also finds investigate."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-14-03-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "An ordinary index that is sorted letter by letter exists on `name`. For which condition can the database go straight to the right place in it?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`name LIKE 'Ra%'`"
+   },
+   {
+    "l": "B",
+    "t": "`name LIKE '%ra%'`"
+   },
+   {
+    "l": "C",
+    "t": "`name LIKE '%vi'`"
+   },
+   {
+    "l": "D",
+    "t": "`name LIKE '_avi'`"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "The index is sorted from the first letter. Only in (A) the first letters are known.",
+   "In (D) the sign `_` stands for any first letter."
+  ],
+  "concept": "A known beginning can use a sorted index.",
+  "blocks": [
+   "trick-front"
+  ],
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "The first letter is unknown, so the place in the order is unknown."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-14-03-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Three texts: “red pen”, “The red pens”, “a pen and a red cup”. An index goes from each stem (language `english`) to the rows that have it. How many different stems does it hold?",
+  "answer": 3,
+  "solution": [
+   "Text 1: `red`, `pen`. Text 2: `red`, `pen`. Text 3: `pen`, `red`, `cup`.",
+   "Different stems: `red`, `pen`, `cup`, so 3."
+  ],
+  "concept": "Each stem stands once in the index, however many rows have it.",
+  "blocks": [
+   "fig-index"
+  ],
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "These are all pairs of stem and row."
+   },
+   {
+    "answer": 4,
+    "why": "`pens` has the same stem as `pen`."
+   }
+  ],
+  "source": "nexora"
  }
 ]

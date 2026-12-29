@@ -1,0 +1,31 @@
+{
+ "kind": "sql",
+ "view": "compare/two",
+ "title": "Elsa never ordered",
+ "data": {
+  "db": "shop",
+  "names": [
+   "Plain",
+   "Repaired"
+  ],
+  "asks": {
+   "a": "SELECT c.name, jsonb_agg(o.order_id\n  ORDER BY o.order_id) AS orders\nFROM customer c\nLEFT JOIN orders o USING (customer_id)\nGROUP BY c.customer_id, c.name\nORDER BY c.name",
+   "b": "SELECT c.name, coalesce(\n  jsonb_agg(o.order_id\n    ORDER BY o.order_id)\n  FILTER (WHERE o.order_id IS NOT NULL),\n  '[]') AS orders\nFROM customer c\nLEFT JOIN orders o USING (customer_id)\nGROUP BY c.customer_id, c.name\nORDER BY c.name"
+  },
+  "lit": [
+   [
+    "jsonb_agg(o.order_id"
+   ],
+   [
+    "coalesce(",
+    "FILTER (WHERE o.order_id IS NOT NULL)",
+    "'[]'"
+   ]
+  ],
+  "say": [
+   "The left join gave Elsa one row with NULL, and jsonb_agg put this NULL into the list.",
+   "FILTER leaves the NULL out. Then nothing remains to be collected, and coalesce writes the empty list.",
+   "A list with null in it has the length 1. A program would believe that Elsa has one order."
+  ]
+ }
+}

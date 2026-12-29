@@ -426,15 +426,15 @@
   "id": "nx-sql-13-02-q06",
   "type": "MCQ",
   "marks": 1,
-  "text": "`SELECT e.name FROM emp e LEFT JOIN emp m ON m.emp_id = e.manager_id WHERE e.salary > m.salary`. Anita has no manager. Is she printed?",
+  "text": "`SELECT e.name FROM emp e LEFT JOIN emp m ON m.emp_id = e.manager_id WHERE e.salary > m.salary`. Anita has no manager. Is Anita printed?",
   "options": [
    {
     "l": "A",
-    "t": "Yes, because `LEFT JOIN` keeps her"
+    "t": "Yes, because `LEFT JOIN` keeps every person"
    },
    {
     "l": "B",
-    "t": "No, because `LEFT JOIN` drops her"
+    "t": "No, because `LEFT JOIN` drops Anita"
    },
    {
     "l": "C",
@@ -448,7 +448,7 @@
   "answer": "C",
   "solution": [
    "`LEFT JOIN` keeps the row and puts `NULL` into the columns of `m`.",
-   "Then `WHERE` asks whether her salary is greater than `NULL`. This is unknown, so the row goes. The `LEFT JOIN` was for nothing."
+   "Then `WHERE` asks whether the salary is greater than `NULL`. This is unknown, so the row goes. The `LEFT JOIN` was for nothing."
   ],
   "concept": "A WHERE on the right table undoes a LEFT JOIN.",
   "blocks": [
@@ -458,7 +458,7 @@
   "common_wrong": [
    {
     "answer": "A",
-    "why": "The join keeps her, but `WHERE` comes after the join."
+    "why": "The join keeps the row, but `WHERE` comes after the join."
    }
   ],
   "source": "nexora"
