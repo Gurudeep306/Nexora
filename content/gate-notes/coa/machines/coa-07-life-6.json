@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "hazards/predictor",
+ "title": "A guess that learns",
+ "wide": true,
+ "data": {
+  "bits": 2,
+  "start": 0,
+  "tries": [
+   "TTTNTTTN"
+  ]
+ }
+}

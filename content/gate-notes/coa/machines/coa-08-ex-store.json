@@ -1,0 +1,22 @@
+{
+ "kind": "computer",
+ "view": "memory/burst",
+ "title": "Storing without a gap",
+ "hint": "With 2 banks the bus has to wait.",
+ "data": {
+  "words": 8,
+  "banks": 4,
+  "ask": 0,
+  "work": 30,
+  "send": 10,
+  "unit": "ns",
+  "store": true,
+  "try": {
+   "banks": [
+    2,
+    4,
+    8
+   ]
+  }
+ }
+}

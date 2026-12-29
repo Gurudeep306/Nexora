@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "alu/ripple",
+ "title": "Slices 0 to 5",
+ "wide": true,
+ "data": {
+  "n": 6,
+  "x": 1,
+  "g": 1
+ }
+}

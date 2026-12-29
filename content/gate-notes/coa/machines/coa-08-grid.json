@@ -1,0 +1,45 @@
+{
+ "kind": "computer",
+ "view": "memory/grid",
+ "title": "Chips in rows and columns",
+ "hint": "Tap a chip to ask its row.",
+ "wide": true,
+ "data": {
+  "memory": [
+   [
+    65536,
+    16
+   ],
+   [
+    32768,
+    16
+   ],
+   [
+    65536,
+    8
+   ],
+   [
+    32768,
+    8
+   ]
+  ],
+  "chip": [
+   [
+    16384,
+    8
+   ],
+   [
+    32768,
+    8
+   ],
+   [
+    16384,
+    4
+   ],
+   [
+    32768,
+    4
+   ]
+  ]
+ }
+}

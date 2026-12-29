@@ -1,0 +1,18 @@
+{
+ "kind": "computer",
+ "view": "memory/lines",
+ "title": "Every byte gets a number",
+ "hint": "A wider word: more bytes to number.",
+ "data": {
+  "words": [
+   262144,
+   1048576
+  ],
+  "bits": [
+   32,
+   16,
+   64
+  ],
+  "byte": true
+ }
+}

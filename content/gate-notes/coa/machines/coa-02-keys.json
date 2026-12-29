@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "cpu/keys",
+ "title": "Which key is down?",
+ "wide": true,
+ "hint": "Tap another key and follow the 1.",
+ "data": {
+  "rows": [
+   "QWER",
+   "ASDF",
+   "ZXCV"
+  ],
+  "key": "D"
+ }
+}

@@ -1,0 +1,16 @@
+/*
+  Nexora Motion, system: the check the notes build runs on every figure file
+  with "kind": "system". The rules are those of the network figures
+  (../network/spec.ts), with room for longer runs: readers bring their own processes.
+*/
+import './panels/register.ts'
+import type { Views } from '../compiler/view.ts'
+import { figureFileProblems } from '../network/spec.ts'
+import { views as sched } from './views/sched.ts'
+import { views as sync } from './views/sync.ts'
+
+/** One file per topic; SystemFigure.tsx loads only the one a figure needs. */
+export const MODULES: Record<string, Views> = { sched, sync }
+export const STEPS = 40
+
+export const systemProblems = (v: unknown): string[] => figureFileProblems(v, MODULES, STEPS)

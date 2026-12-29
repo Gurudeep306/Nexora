@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "fpu/number",
+ "title": "Eight bits, one number, live",
+ "hint": "Tap any bit. Try all ones in the exponent, or all zeros.",
+ "wide": true,
+ "data": {
+  "bits": "01001010"
+ }
+}

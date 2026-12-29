@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "fpu/multiply",
+ "title": "Add the exponents, multiply the digits",
+ "hint": "3.5 × 2.5 needs the extra step, 1.25 × 1.25 does not.",
+ "wide": true,
+ "data": {
+  "tries": [
+   "3.5 * 2.5",
+   "1.25 * 1.25",
+   "1.5 * 4",
+   "13 * 0.75"
+  ]
+ }
+}

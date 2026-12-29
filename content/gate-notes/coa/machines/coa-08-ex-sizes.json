@@ -1,0 +1,28 @@
+{
+ "kind": "computer",
+ "view": "memory/map",
+ "title": "Three sizes in one map",
+ "hint": "Which addresses belong to nobody?",
+ "data": {
+  "bits": 16,
+  "parts": [
+   {
+    "name": "RAM",
+    "size": 32768
+   },
+   {
+    "name": "ROM",
+    "size": 16384
+   },
+   {
+    "name": "I/O",
+    "size": 256
+   }
+  ],
+  "tries": [
+   "C010",
+   "9000",
+   "D000"
+  ]
+ }
+}

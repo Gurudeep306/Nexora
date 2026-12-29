@@ -1,0 +1,14 @@
+{
+ "kind": "computer",
+ "view": "memory/needed",
+ "title": "Which hit ratio is enough?",
+ "hint": "Pull the point onto the line.",
+ "wide": true,
+ "data": {
+  "fast": 10,
+  "slow": 100,
+  "want": 15,
+  "unit": "ns",
+  "hit": 80
+ }
+}

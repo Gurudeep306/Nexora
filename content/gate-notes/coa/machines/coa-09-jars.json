@@ -1,0 +1,35 @@
+{
+ "kind": "computer",
+ "view": "cache/run",
+ "title": "Room for three jars",
+ "hint": "The front of the queue goes back to the cupboard next.",
+ "wide": true,
+ "data": {
+  "tries": [
+   "Salt, Oil, Sugar, Salt, Tea, Oil"
+  ],
+  "lines": 3,
+  "ways": 3,
+  "queue": true,
+  "memory": 5,
+  "policies": [
+   "lru",
+   "fifo"
+  ],
+  "things": [
+   "Salt",
+   "Oil",
+   "Sugar",
+   "Tea",
+   "Rice"
+  ],
+  "names": {
+   "who": "Cook",
+   "cache": "Table",
+   "memory": "Cupboard",
+   "block": "jar",
+   "set": "place",
+   "ask": "needs"
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "kind": "computer",
+ "view": "memory/falls",
+ "title": "Three levels",
+ "hint": "Improve the first level.",
+ "data": {
+  "levels": [
+   {
+    "name": "L1",
+    "time": 1,
+    "hit": 0.9
+   },
+   {
+    "name": "L2",
+    "time": 10,
+    "hit": 0.8
+   },
+   {
+    "name": "Memory",
+    "time": 100,
+    "hit": 1
+   }
+  ],
+  "n": 1000,
+  "unit": "ns"
+ }
+}

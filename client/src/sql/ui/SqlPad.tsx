@@ -138,7 +138,8 @@ export function SqlPad({ db, setup, start = '', label = 'Your SQL', problem, onV
   return (
     <div className="sp" data-busy={busy || undefined}>
       <div className="sp-tables">
-        <span className="sp-db" title={set?.about}>{set?.title ?? 'Tables'}</span>
+        {/* The empty database with tables of the problem's own is not empty. */}
+        <span className="sp-db" title={setup && db === 'empty' ? undefined : set?.about}>{(!(setup && db === 'empty') && set?.title) || 'Tables'}</span>
         {names.map((t) => (
           <button key={t} type="button" className="sp-chip" aria-expanded={open === t} onClick={() => look(t)}>{t}</button>
         ))}

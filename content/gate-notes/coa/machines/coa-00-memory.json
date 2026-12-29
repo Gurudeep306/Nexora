@@ -1,0 +1,5 @@
+{
+ "kind": "computer",
+ "view": "example/memory",
+ "title": "A pointer in memory"
+}

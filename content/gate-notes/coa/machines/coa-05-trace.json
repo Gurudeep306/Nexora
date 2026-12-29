@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "alu/multiply",
+ "title": "Only the registers",
+ "hint": "Before each step: say what will be added, then look.",
+ "wide": true,
+ "data": {
+  "m": 10,
+  "q": 13,
+  "board": false
+ }
+}

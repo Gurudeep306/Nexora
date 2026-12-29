@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "disk/capacity",
+ "title": "The same product, one factor unknown",
+ "hint": "Take fewer surfaces: what happens to the total?",
+ "data": {
+  "surfaces": 16,
+  "tracks": 2048,
+  "sectors": 2048,
+  "bytes": 512
+ }
+}

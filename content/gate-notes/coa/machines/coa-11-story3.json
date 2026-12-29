@@ -1,0 +1,326 @@
+{
+ "kind": "computer",
+ "view": "story/board",
+ "title": "Three pupils, one teacher",
+ "hint": "Who called is one question. Who is first is another.",
+ "wide": true,
+ "data": {
+  "keep": false,
+  "wide": {
+   "cols": 62,
+   "rows": 41.85,
+   "plain": true,
+   "parts": [
+    {
+     "id": "t",
+     "shape": "photo",
+     "photo": "blackboard",
+     "name": "Teacher",
+     "at": [
+      0.4,
+      13.95,
+      13,
+      9.75
+     ]
+    },
+    {
+     "id": "a",
+     "shape": "photo",
+     "photo": "desk-asha",
+     "name": "Asha",
+     "at": [
+      48.6,
+      0,
+      13,
+      9.75
+     ]
+    },
+    {
+     "id": "b",
+     "shape": "photo",
+     "photo": "desk-bilal",
+     "name": "Bilal",
+     "at": [
+      48.6,
+      13.95,
+      13,
+      9.75
+     ]
+    },
+    {
+     "id": "c",
+     "shape": "photo",
+     "photo": "desk-chitra",
+     "name": "Chitra",
+     "at": [
+      48.6,
+      27.9,
+      13,
+      9.75
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "id": "w-a",
+     "pts": [
+      [
+       13.7,
+       16.42
+      ],
+      [
+       31.0,
+       16.42
+      ],
+      [
+       31.0,
+       4.88
+      ],
+      [
+       48.3,
+       4.88
+      ]
+     ]
+    },
+    {
+     "id": "w-b",
+     "pts": [
+      [
+       13.7,
+       18.82
+      ],
+      [
+       48.3,
+       18.82
+      ]
+     ]
+    },
+    {
+     "id": "w-c",
+     "pts": [
+      [
+       13.7,
+       21.22
+      ],
+      [
+       31.0,
+       21.22
+      ],
+      [
+       31.0,
+       32.77
+      ],
+      [
+       48.3,
+       32.77
+      ]
+     ]
+    }
+   ]
+  },
+  "narrow": {
+   "cols": 32.6,
+   "rows": 39.6,
+   "plain": true,
+   "parts": [
+    {
+     "id": "t",
+     "shape": "photo",
+     "photo": "blackboard",
+     "name": "Teacher",
+     "at": [
+      0.4,
+      13.2,
+      12,
+      9
+     ]
+    },
+    {
+     "id": "a",
+     "shape": "photo",
+     "photo": "desk-asha",
+     "name": "Asha",
+     "at": [
+      20.200000000000003,
+      0,
+      12,
+      9
+     ]
+    },
+    {
+     "id": "b",
+     "shape": "photo",
+     "photo": "desk-bilal",
+     "name": "Bilal",
+     "at": [
+      20.200000000000003,
+      13.2,
+      12,
+      9
+     ]
+    },
+    {
+     "id": "c",
+     "shape": "photo",
+     "photo": "desk-chitra",
+     "name": "Chitra",
+     "at": [
+      20.200000000000003,
+      26.4,
+      12,
+      9
+     ]
+    }
+   ],
+   "wires": [
+    {
+     "id": "w-a",
+     "pts": [
+      [
+       12.7,
+       15.3
+      ],
+      [
+       16.3,
+       15.3
+      ],
+      [
+       16.3,
+       4.5
+      ],
+      [
+       19.9,
+       4.5
+      ]
+     ]
+    },
+    {
+     "id": "w-b",
+     "pts": [
+      [
+       12.7,
+       17.7
+      ],
+      [
+       19.9,
+       17.7
+      ]
+     ]
+    },
+    {
+     "id": "w-c",
+     "pts": [
+      [
+       12.7,
+       20.1
+      ],
+      [
+       16.3,
+       20.1
+      ],
+      [
+       16.3,
+       30.9
+      ],
+      [
+       19.9,
+       30.9
+      ]
+     ]
+    }
+   ]
+  },
+  "steps": [
+   {
+    "title": "Somebody calls “Miss!”",
+    "why": "The teacher faces the board. She hears a voice, but not whose.",
+    "values": {
+     "t": "who?"
+    },
+    "tokens": [
+     {
+      "id": "m",
+      "name": "Miss!",
+      "via": [
+       "-w-c"
+      ],
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "“Asha, was it you? Bilal?”",
+    "why": "She asks one after the other. It works, but the last one in the row waits longest.",
+    "tones": {
+     "a": "seen"
+    },
+    "tokens": [
+     {
+      "id": "q",
+      "name": "you?",
+      "via": [
+       "w-b"
+      ],
+      "tone": "now"
+     }
+    ],
+    "result": "3 questions for Chitra"
+   },
+   {
+    "title": "“Miss, it is Chitra!”",
+    "why": "If the caller says a name, nobody has to be asked. This is the idea of the vector.",
+    "values": {
+     "t": "Chitra"
+    },
+    "tokens": [
+     {
+      "id": "n",
+      "name": "Chitra",
+      "via": [
+       "-w-c"
+      ],
+      "tone": "done"
+     }
+    ],
+    "result": "no question at all"
+   },
+   {
+    "title": "Asha and Chitra call together",
+    "why": "Names do not help here: both have one. Now a rule is needed who goes first.",
+    "values": {
+     "t": "both?"
+    },
+    "tokens": [
+     {
+      "id": "x",
+      "name": "Asha",
+      "via": [
+       "-w-a"
+      ],
+      "tone": "now"
+     },
+     {
+      "id": "y",
+      "name": "Chitra",
+      "via": [
+       "-w-c"
+      ],
+      "tone": "now"
+     }
+    ]
+   },
+   {
+    "title": "Chitra has cut her finger",
+    "why": "So she goes first, and Asha can wait. Whoever loses most by waiting should be served first.",
+    "values": {
+     "t": "Chitra first"
+    },
+    "tones": {
+     "c": "now",
+     "a": "seen"
+    },
+    "result": "priority"
+   }
+  ]
+ }
+}

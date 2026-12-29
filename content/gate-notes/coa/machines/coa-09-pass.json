@@ -1,0 +1,18 @@
+{
+ "kind": "computer",
+ "view": "cache/array",
+ "title": "One pass over an array",
+ "hint": "The first word of each block pays for all of it.",
+ "wide": true,
+ "data": {
+  "rows": 1,
+  "cols": 24,
+  "per": 4,
+  "lines": 4,
+  "linesOf": [
+   2,
+   4,
+   8
+  ]
+ }
+}

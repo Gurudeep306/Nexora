@@ -1,0 +1,988 @@
+[
+ {
+  "id": "nx-coa-02-01-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "One instruction has ended and the next one has not begun. Which of these parts hold something that is still needed?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The registers"
+   },
+   {
+    "l": "B",
+    "t": "The ALU"
+   },
+   {
+    "l": "C",
+    "t": "PC"
+   },
+   {
+    "l": "D",
+    "t": "The memory"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "Registers hold the results so far, memory holds program and data, and PC holds the address of the next instruction.",
+   "The ALU is made of gates. Its last result has already gone into a register, and it keeps nothing."
+  ],
+  "concept": "Who keeps, and who only calculates?",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The ALU forgets as soon as its inputs change."
+   }
+  ],
+  "blocks": [
+   "fig-grow",
+   "trick-four"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-01-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A processor has 20 address wires. Each address means a box of 16 bits. How many **KB** of memory can it use at most?",
+  "answer": 2048,
+  "solution": [
+   "$2^{20}$ boxes of 2 bytes are $2^{21}$ bytes.",
+   "$2^{21} \\div 2^{10} = 2^{11} = 2048$ KB."
+  ],
+  "concept": "Boxes times bytes in a box.",
+  "common_wrong": [
+   {
+    "answer": 1024,
+    "why": "That would be right for boxes of one byte."
+   },
+   {
+    "answer": 16384,
+    "why": "That is the number in Kbit. Divide by 8."
+   }
+  ],
+  "blocks": [
+   "ex-bus"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In an N16 the wire “read/write” is stuck at “read”, so a STORE changes nothing in memory. Box 6 holds 3. What does this program show?\n\n```text\nLI    R1, 8\nSTORE R1, 6\nLOAD  R2, 6\nADD   R3, R1, R2\nOUT   R3\nHALT\n```",
+  "answer": 11,
+  "solution": [
+   "LI puts 8 into R1. The STORE is not heard, so box 6 still holds 3.",
+   "LOAD brings 3 into R2.",
+   "$8 + 3 = 11$."
+  ],
+  "concept": "Only the STORE is lost. Everything else works.",
+  "common_wrong": [
+   {
+    "answer": 16,
+    "why": "That is the answer of a machine that works: 8 + 8."
+   },
+   {
+    "answer": 6,
+    "why": "R1 is not in memory. It keeps its 8."
+   }
+  ],
+  "blocks": [
+   "ex-stuck"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-01-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "An N16 instruction is cut like this: 4 bits operation code, 3 bits for the register, 9 bits for the number. LI has the operation code 7. Which decimal number is the word of LI R1, 10?",
+  "answer": 29194,
+  "solution": [
+   "0111 001 000001010",
+   "$7 \\cdot 4096 = 28672$, $1 \\cdot 512 = 512$, and 10.",
+   "$28672 + 512 + 10 = 29194$."
+  ],
+  "concept": "Every field counts with the worth of its last bit: 4096, 512 and 1.",
+  "common_wrong": [
+   {
+    "answer": 7110,
+    "why": "The digits were written one after the other. But the fields are cut in binary."
+   },
+   {
+    "answer": 28682,
+    "why": "The register field was forgotten: R1 adds 512."
+   }
+  ],
+  "blocks": [
+   "fig-word",
+   "ex-order"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In N16 the word 4681 means ADD R1, R1, R1. What does this program show? The number in front of each line is its address.\n\n```text\n0  LOAD  R1, 6\n1  STORE R1, 3\n2  LI    R1, 5\n3  HALT\n4  OUT   R1\n5  HALT\n6  4681\n```",
+  "answer": 10,
+  "solution": [
+   "LOAD brings 4681 into R1, and STORE writes it into box 3. The HALT there is gone.",
+   "LI makes R1 = 5. Then PC reaches box 3 and finds ADD R1, R1, R1: R1 = 10.",
+   "OUT shows 10."
+  ],
+  "concept": "Write down what stands in box 3 when PC gets there.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "Box 3 no longer holds HALT, but ADD. It runs before the OUT."
+   },
+   {
+    "answer": 9362,
+    "why": "LI has replaced the 4681 in R1 by 5."
+   }
+  ],
+  "blocks": [
+   "fig-change",
+   "trick-who"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-01-q06",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these are true of a computer with one memory for program and data?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A compiler can write a program into memory as data"
+   },
+   {
+    "l": "B",
+    "t": "Each word has a bit that marks it as an instruction"
+   },
+   {
+    "l": "C",
+    "t": "Words that were meant as data can never be carried out"
+   },
+   {
+    "l": "D",
+    "t": "Instruction and data cannot both be fetched over the same bus at the same moment"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "The same bus brings instructions and data, one after the other.",
+   "Nothing in a word says what it is; only the fetch decides.",
+   "So PC can also run into data, and a program can write another program as data."
+  ],
+  "concept": "Is there anything in the word itself that would tell?",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "No bit of the word is a mark. If one were, numbers would have one bit less."
+   },
+   {
+    "answer": "C",
+    "why": "If PC gets there, they are fetched and obeyed like any other word."
+   }
+  ],
+  "blocks": [
+   "trick-who",
+   "ex-forgot"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Memory is byte addressable and every instruction is 16 bits long. A program without jumps starts at address 200. What is the value of PC **while the 7th instruction is being executed**?",
+  "answer": 214,
+  "solution": [
+   "16 bits are 2 bytes, so PC moves on by 2 in every fetch.",
+   "Seven fetches are over: $200 + 7 \\times 2 = 214$.",
+   "This is the address of the 8th instruction."
+  ],
+  "concept": "While an instruction runs, PC points to the next one.",
+  "common_wrong": [
+   {
+    "answer": 212,
+    "why": "That is where the 7th instruction itself stands. Its fetch has moved PC on already."
+   },
+   {
+    "answer": 207,
+    "why": "That counts instructions, but an address names a byte."
+   }
+  ],
+  "blocks": [
+   "fig-pc",
+   "ex-stride"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-02-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Instructions are 48 bits long, memory is byte addressable, and a program starts at address 90. Which of these can be the content of PC?",
+  "options": [
+   {
+    "l": "A",
+    "t": "150"
+   },
+   {
+    "l": "B",
+    "t": "180"
+   },
+   {
+    "l": "C",
+    "t": "200"
+   },
+   {
+    "l": "D",
+    "t": "246"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "48 bits are 6 bytes, so PC is $90 + 6k$.",
+   "$150 - 90 = 60$, $180 - 90 = 90$ and $246 - 90 = 156$ are multiples of 6.",
+   "$200 - 90 = 110 = 18 \\times 6 + 2$ is not."
+  ],
+  "concept": "Subtract the start, then divide by the length.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "200 lies 110 bytes after the start, and 110 leaves a remainder when it is divided by 6."
+   }
+  ],
+  "blocks": [
+   "trick-stride",
+   "fig-pc"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Memory is **word addressable** and a word has 32 bits. A program starts at 500. Its instructions are 1, 2, 3, 1 and 2 words long, in this order. An interrupt comes while the 4th instruction runs. Which address must be saved so that the program can go on later?",
+  "answer": 507,
+  "solution": [
+   "An address names a word, so lengths are counted in words.",
+   "Four instructions have been fetched: $1 + 2 + 3 + 1 = 7$ words.",
+   "PC holds $500 + 7 = 507$, where the 5th instruction begins. This address is saved."
+  ],
+  "concept": "The saved address is that of the next instruction.",
+  "common_wrong": [
+   {
+    "answer": 506,
+    "why": "That is the 4th instruction itself. It would run twice."
+   },
+   {
+    "answer": 528,
+    "why": "That counts bytes, but here every address names a whole word."
+   }
+  ],
+  "blocks": [
+   "ex-mixed",
+   "trap-pc"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-02-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`MOV @A, R2` copies R2 into the memory word whose address is kept in the memory word A. The instruction is 2 words long, and one trip to memory moves one word. How many trips to memory does it make in all, with its fetch?",
+  "answer": 4,
+  "solution": [
+   "Fetch: 2 words, 2 trips.",
+   "The address is kept in A: 1 trip to read it.",
+   "The result goes to memory: 1 trip to write it. R2 needs none.",
+   "$2 + 1 + 1 = 4$."
+  ],
+  "concept": "An indirect destination costs a read before the write.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "The word A holds an address, not the place itself. Reading it is a trip of its own."
+   },
+   {
+    "answer": 5,
+    "why": "MOV does not read the old content of its destination. ADD would."
+   }
+  ],
+  "blocks": [
+   "trick-trips",
+   "fig-trips"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-02-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Which order of moves fetches an instruction correctly?\n\n1. IR ← MDR\n2. MAR ← PC\n3. MDR ← Memory[MAR]",
+  "options": [
+   {
+    "l": "A",
+    "t": "2, 3, 1"
+   },
+   {
+    "l": "B",
+    "t": "2, 1, 3"
+   },
+   {
+    "l": "C",
+    "t": "3, 2, 1"
+   },
+   {
+    "l": "D",
+    "t": "1, 2, 3"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Memory needs the address first: MAR ← PC.",
+   "Then the word comes: MDR ← Memory[MAR].",
+   "Only then is there something to copy into IR.",
+   "PC may count on at any time after move 2."
+  ],
+  "concept": "Address out, word back, word into IR.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Then IR would take what was left in MDR from the instruction before."
+   }
+  ],
+  "blocks": [
+   "fig-cycle"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-02-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "On N16 every instruction is one word long. How many trips to memory does this program make until it stops, with all fetches?\n\n```\n      LI    R1, 4\nloop: LOAD  R2, 20\n      ADD   R3, R3, R2\n      ADDI  R1, R1, -1\n      BNE   R1, R0, loop\n      STORE R3, 21\n      HALT\n```",
+  "answer": 24,
+  "solution": [
+   "The loop has 4 instructions and runs 4 times: 16 fetches.",
+   "`LI`, `STORE` and `HALT` are fetched once each: 3 more, so 19 fetches.",
+   "Data: `LOAD` runs 4 times, `STORE` once: 5 trips.",
+   "$19 + 5 = 24$."
+  ],
+  "concept": "Count every pass of a loop, and the fetches too.",
+  "common_wrong": [
+   {
+    "answer": 19,
+    "why": "Those are the fetches alone. The words that LOAD and STORE move cross the bus as well."
+   },
+   {
+    "answer": 9,
+    "why": "That counts each line once, but the loop runs four times."
+   }
+  ],
+  "blocks": [
+   "ex-loop",
+   "trick-trips"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-03-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "What does this program show?\n\n```text\nLI   R1, 7\nLI   R2, 12\nADD  R1, R1, R2\nSUB  R2, R1, R2\nSUB  R1, R1, R2\nSUB  R3, R1, R2\nOUT  R3\nHALT\n```",
+  "answer": 5,
+  "solution": [
+   "R1 = 7 + 12 = 19.",
+   "R2 = 19 − 12 = 7. R1 = 19 − 7 = 12.",
+   "R3 = 12 − 7 = 5."
+  ],
+  "concept": "The first three lines exchange R1 and R2 without a third register.",
+  "common_wrong": [
+   {
+    "answer": -5,
+    "why": "R1 and R2 have been exchanged: it is 12 − 7, not 7 − 12."
+   },
+   {
+    "answer": 19,
+    "why": "19 is only the value of R1 in between."
+   }
+  ],
+  "blocks": [
+   "fig-trace",
+   "ex-swap"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-03-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The boxes 5 to 8 of memory hold 40, 7, 9 and 21. What does this program show?\n\n```text\nLI   R1, 6\nLOAD R2, 0(R1)\nLOAD R3, 1(R2)\nOUT  R3\nHALT\n```",
+  "answer": 21,
+  "solution": [
+   "LOAD R2, 0(R1) reads box 6: R2 = 7.",
+   "LOAD R3, 1(R2) reads box 7 + 1 = 8: R3 = 21."
+  ],
+  "concept": "R2 is used as an address, not as a result.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "8 is the address. The word that stands there is asked for."
+   },
+   {
+    "answer": 9,
+    "why": "That is box 7. The 1 in front of the bracket was forgotten."
+   }
+  ],
+  "blocks": [
+   "ex-array"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-03-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "R1 and R2 hold two numbers that are not negative. What does this program show?\n\n```text\n      SLT  R3, R1, R2\n      BEQ  R3, R0, other\n      SUB  R3, R2, R1\n      JUMP out\nother: SUB  R3, R1, R2\nout:  OUT  R3\n      HALT\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "the larger of the two numbers"
+   },
+   {
+    "l": "B",
+    "t": "the smaller of the two numbers"
+   },
+   {
+    "l": "C",
+    "t": "the difference without its sign"
+   },
+   {
+    "l": "D",
+    "t": "1 if R1 < R2, otherwise 0"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "If R1 < R2, the first SUB runs: R2 − R1. Otherwise the second: R1 − R2.",
+   "In both cases the smaller number is taken from the larger one."
+  ],
+  "concept": "Try (2, 5) and (5, 2): both give 3.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The larger number itself is never copied to R3."
+   },
+   {
+    "answer": "D",
+    "why": "The 0 or 1 of SLT is replaced by a SUB in both branches."
+   }
+  ],
+  "blocks": [
+   "trick-two-inputs",
+   "ex-larger"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-03-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many instructions are carried out in this run, HALT included?\n\n```text\n      LI   R1, 10\n      LI   R2, 0\nloop: BEQ  R1, R0, end\n      ADD  R2, R2, R1\n      ADDI R1, R1, -1\n      JUMP loop\nend:  OUT  R2\n      HALT\n```",
+  "answer": 45,
+  "solution": [
+   "Before the loop: 2. One pass has 4 instructions, and there are 10 passes: 40.",
+   "The last BEQ: 1. Then OUT and HALT: 2.",
+   "$2 + 40 + 1 + 2 = 45$."
+  ],
+  "concept": "$4n + 5$ with n = 10.",
+  "common_wrong": [
+   {
+    "answer": 44,
+    "why": "The last BEQ, the one that jumps out, was forgotten."
+   },
+   {
+    "answer": 8,
+    "why": "8 lines are written. The question is how many are carried out."
+   }
+  ],
+  "blocks": [
+   "ex-count",
+   "fig-loop"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-03-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What does this program show?\n\n```text\n      LI   R1, 1\n      LI   R2, 0\n      LI   R3, 10\nloop: ADD  R2, R2, R1\n      ADDI R1, R1, 2\n      SLT  R4, R1, R3\n      BNE  R4, R0, loop\n      OUT  R2\n      HALT\n```",
+  "answer": 25,
+  "solution": [
+   "The body begins with R1 = 1, 3, 5, 7, 9. After that R1 = 11, and 11 < 10 is false.",
+   "$1 + 3 + 5 + 7 + 9 = 25$."
+  ],
+  "concept": "Write down the values with which the body begins.",
+  "common_wrong": [
+   {
+    "answer": 36,
+    "why": "11 is not added any more: the test stops the loop before."
+   },
+   {
+    "answer": 55,
+    "why": "R1 grows by 2, not by 1."
+   }
+  ],
+  "blocks": [
+   "trick-values",
+   "ex-over"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-03-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "What does this program show?\n\n```text\n       LI   R1, 3\n       LI   R3, 0\nouter: ADD  R2, R1, R0\ninner: ADDI R3, R3, 1\n       ADDI R2, R2, -1\n       BNE  R2, R0, inner\n       ADDI R1, R1, -1\n       BNE  R1, R0, outer\n       OUT  R3\n       HALT\n```",
+  "answer": 6,
+  "solution": [
+   "The inner loop runs R1 times, because R2 starts as a copy of R1.",
+   "R1 is 3, then 2, then 1: $3 + 2 + 1 = 6$ passes."
+  ],
+  "concept": "The inner number of passes changes, so add instead of multiplying.",
+  "common_wrong": [
+   {
+    "answer": 9,
+    "why": "3 × 3 would be right if the inner counter always started at 3."
+   }
+  ],
+  "blocks": [
+   "ex-nested",
+   "trick-values"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-04-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "All variables stand in memory. The ALU of a machine works on registers only, one operation per instruction, and there is no instruction with a constant. How many instructions, LOAD and STORE included, does `x = (a + b) - (c + d);` need at least?",
+  "answer": 8,
+  "solution": [
+   "Four LOAD for a, b, c and d.",
+   "Two ADD and one SUB.",
+   "One STORE for x: $4 + 3 + 1 = 8$."
+  ],
+  "concept": "Count the variables that are read, the operation signs and the variables that are written.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "These are the calculations only. The values must reach the registers first."
+   },
+   {
+    "answer": 7,
+    "why": "The STORE for x is missing."
+   }
+  ],
+  "blocks": [
+   "ex-count-words",
+   "fig-line"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-04-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "An assembler begins with the location counter at 200. The program:\n\n```text\n       LOAD  X      ; 3 bytes\nloop:  SUB   ONE    ; 3 bytes\n       JZ    end    ; 2 bytes\n       JMP   loop   ; 2 bytes\nend:   HALT         ; 1 byte\n```\n\nWhat is the sum of the addresses of `loop` and `end` in the symbol table?",
+  "answer": 413,
+  "solution": [
+   "loop: $200 + 3 = 203$.",
+   "end: $203 + 3 + 2 + 2 = 210$.",
+   "$203 + 210 = 413$."
+  ],
+  "concept": "Pass 1 only adds up lengths.",
+  "common_wrong": [
+   {
+    "answer": 405,
+    "why": "Each line was counted as one address: 201 and 204."
+   },
+   {
+    "answer": 414,
+    "why": "end is the address where HALT begins, not where it ends."
+   }
+  ],
+  "blocks": [
+   "ex-lengths",
+   "fig-two-pass"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-04-q03",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A two-pass assembler fills its symbol table in pass 2."
+   },
+   {
+    "l": "B",
+    "t": "The linker fills in addresses that the assembler had to leave open."
+   },
+   {
+    "l": "C",
+    "t": "The assembler decides which variables stand in registers."
+   },
+   {
+    "l": "D",
+    "t": "The loader puts the program into memory."
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A: the symbol table is filled in pass 1 and read in pass 2: false.",
+   "B: a call to another file stays open until the linker knows where that file goes: true.",
+   "C: that is the compiler: false.",
+   "D: the loader copies the program into memory and sets PC: true."
+  ],
+  "concept": "Ask each time which file goes in and which comes out.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "It is only read in pass 2."
+   },
+   {
+    "answer": "C",
+    "why": "The assembler turns one line of assembly language into one instruction."
+   }
+  ],
+  "blocks": [
+   "trick-first-pass",
+   "fig-link"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-04-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`short` is a 16-bit number, and the memory is byte-addressable. A loop does `a[i] = b[i] * 16;` with `short a[8], b[8];`. By how many places must the value be shifted to the left, and how much is added to each pointer after a pass?",
+  "options": [
+   {
+    "l": "A",
+    "t": "16 and 2"
+   },
+   {
+    "l": "B",
+    "t": "4 and 2"
+   },
+   {
+    "l": "C",
+    "t": "4 and 4"
+   },
+   {
+    "l": "D",
+    "t": "16 and 1"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "$16 = 2^4$: a shift by 4.",
+   "16 bits are 2 bytes: the pointers move by 2."
+  ],
+  "concept": "Settle the shift first: only two options are left.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "16 is the factor. The shift is 4."
+   },
+   {
+    "answer": "C",
+    "why": "A step of 4 would fit a 32-bit int."
+   }
+  ],
+  "blocks": [
+   "trick-one-gap",
+   "fig-walk"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-04-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "The program should show 5, 4, 3, 2, 1 and stop. Which instruction belongs in the gap?\n\n```text\n      LI   R1, 5\nloop: BEQ  R1, R0, end\nbody: OUT  R1\n      ADDI R1, R1, -1\n      ________\nend:  HALT\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "JUMP loop"
+   },
+   {
+    "l": "B",
+    "t": "JUMP body"
+   },
+   {
+    "l": "C",
+    "t": "BEQ R1, R0, loop"
+   },
+   {
+    "l": "D",
+    "t": "JUMP end"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "After each pass the test must be made again. It stands at `loop`.",
+   "From `body` on nobody asks any more: the program would show 0, −1, −2 and so on."
+  ],
+  "concept": "The jump goes to the test.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "It passes over the test, so the loop never ends."
+   },
+   {
+    "answer": "C",
+    "why": "This jumps when R1 is 0, so after the first pass the program stops."
+   }
+  ],
+  "blocks": [
+   "fig-gap",
+   "ex-sum"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-04-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`int m[10][6];` stands row by row in a byte-addressable memory, and an `int` has 4 bytes. A loop adds up column 2, that is m[0][2], m[1][2] and so on. How much is added to the pointer after each pass?",
+  "answer": 24,
+  "solution": [
+   "From one element of the column to the next lies one whole row.",
+   "A row has 6 elements of 4 bytes: $6 \\cdot 4 = 24$."
+  ],
+  "concept": "The step is the size of what lies in between, here a row.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "4 leads to the next element of the same row."
+   },
+   {
+    "answer": 40,
+    "why": "10 is the number of rows. A row has 6 elements."
+   }
+  ],
+  "blocks": [
+   "ex-records",
+   "fig-walk"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-05-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A key is pressed while a program is running. In which order does this happen?\n\n1. PC gets the address of the handler.\n2. The instruction at work is finished.\n3. The handler reads the number of the key.\n4. PC is saved.",
+  "options": [
+   {
+    "l": "A",
+    "t": "2, 1, 4, 3"
+   },
+   {
+    "l": "B",
+    "t": "4, 2, 1, 3"
+   },
+   {
+    "l": "C",
+    "t": "2, 4, 1, 3"
+   },
+   {
+    "l": "D",
+    "t": "2, 4, 3, 1"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The processor looks at the call after the instruction (2).",
+   "PC must be saved (4) before it is overwritten (1).",
+   "Only then does the handler run (3)."
+  ],
+  "concept": "First save, then overwrite.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "If PC is overwritten before it is saved, the way back is lost."
+   },
+   {
+    "answer": "D",
+    "why": "The handler can read only when it is running, so 1 comes before 3."
+   }
+  ],
+  "blocks": [
+   "fig-press",
+   "fig-bell"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-05-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "In ASCII, A is 65 and a is 97. Which number does the small k have?",
+  "answer": 107,
+  "solution": [
+   "k is 10 steps after a: b is 1, c is 2, and so on.",
+   "$97 + 10 = 107$."
+  ],
+  "concept": "Count the steps from a, not the places: a itself is 0 steps away.",
+  "common_wrong": [
+   {
+    "answer": 108,
+    "why": "k is the 11th letter, but only 10 steps after a."
+   },
+   {
+    "answer": 75,
+    "why": "That is the large K."
+   }
+  ],
+  "blocks": [
+   "trick-letters",
+   "ex-code"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-05-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The keys of a keyboard are placed at the crossings of row wires and column wires, one key at most on each crossing. What is the smallest number of wires for 96 keys?",
+  "answer": 20,
+  "solution": [
+   "r rows and c columns give at most $r \\cdot c$ crossings with $r + c$ wires.",
+   "With 19 wires the best is $9 \\cdot 10 = 90$: too few.",
+   "With 20 wires, for example $8 \\cdot 12 = 96$: enough."
+  ],
+  "concept": "For a given sum the product is largest when both are about the same.",
+  "common_wrong": [
+   {
+    "answer": 96,
+    "why": "One wire for each key: that is what the grid avoids."
+   },
+   {
+    "answer": 28,
+    "why": "4 rows and 24 columns work, but need more wires than necessary."
+   }
+  ],
+  "blocks": [
+   "ex-pad",
+   "fig-keys"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-05-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A font begins at address 2048. Each letter takes 16 bytes, and the font starts with number 0. At which address does the letter H (72) begin?",
+  "answer": 3200,
+  "solution": [
+   "72 letters stand before it: $72 \\cdot 16 = 1152$.",
+   "$2048 + 1152 = 3200$."
+  ],
+  "concept": "Beginning + number · size.",
+  "common_wrong": [
+   {
+    "answer": 3216,
+    "why": "That is the end of H, where I begins."
+   },
+   {
+    "answer": 2120,
+    "why": "72 was added without multiplying by the size."
+   }
+  ],
+  "blocks": [
+   "ex-font",
+   "fig-glyph"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-05-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A picture is 640 dots wide. Its rows stand behind each other from address 10000 on, and each dot takes 2 bytes. Rows and columns are counted from 0. What is the address of the dot in row 5, column 10?",
+  "answer": 16420,
+  "solution": [
+   "Dots before it: $5 \\cdot 640 + 10 = 3210$.",
+   "$10000 + 3210 \\cdot 2 = 16420$."
+  ],
+  "concept": "Whole rows first, then the rest, and the size at the end.",
+  "common_wrong": [
+   {
+    "answer": 13210,
+    "why": "The 2 bytes of each dot were forgotten."
+   },
+   {
+    "answer": 16410,
+    "why": "Only the rows were multiplied by 2, not the 10 dots of the last one."
+   }
+  ],
+  "blocks": [
+   "trick-rows",
+   "ex-dot"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-02-05-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A camera delivers 50 pictures a second, each 1280 by 720 dots with 3 bytes for each dot. How many million bytes ($10^6$) is that each second? Give two decimals.",
+  "answer": 138.24,
+  "solution": [
+   "One picture: $1280 \\cdot 720 \\cdot 3 = 2\\,764\\,800$ bytes.",
+   "$2\\,764\\,800 \\cdot 50 = 138\\,240\\,000$ bytes."
+  ],
+  "concept": "Dots, times bytes, times pictures.",
+  "common_wrong": [
+   {
+    "answer": 46.08,
+    "why": "These are the dots. Each one takes 3 bytes."
+   },
+   {
+    "answer": 2.76,
+    "why": "That is a single picture."
+   }
+  ],
+  "blocks": [
+   "ex-rate"
+  ],
+  "source": "nexora"
+ }
+]

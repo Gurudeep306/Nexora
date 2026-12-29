@@ -1,0 +1,870 @@
+[
+ {
+  "id": "nx-coa-08-01-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A row of DRAM has to be refreshed even if no program reads it"
+   },
+   {
+    "l": "B",
+    "t": "SRAM keeps its contents when the power is switched off"
+   },
+   {
+    "l": "C",
+    "t": "On the same area, SRAM holds more bits than DRAM"
+   },
+   {
+    "l": "D",
+    "t": "After a read, the bits of a DRAM row are written back"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "DRAM cells lose charge all the time, so they need a refresh even when nobody uses them. Reading pours the charge out, so the bit is written back.",
+   "SRAM needs no refresh, but it does need power. It takes six transistors for a bit, DRAM one."
+  ],
+  "concept": "Static means no refresh; it does not mean permanent.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "SRAM holds its bit with two gates, and gates need power."
+   },
+   {
+    "answer": "C",
+    "why": "It is the other way round: a DRAM cell is much smaller."
+   }
+  ],
+  "blocks": [
+   "trick-stores",
+   "ex-statements",
+   "trap-static"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-08-01-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A register file has 32 registers of 64 bits. It is built from SRAM cells with six transistors each. How many transistors do the cells need?",
+  "answer": 12288,
+  "solution": [
+   "There are $32 \\times 64 = 2048$ bits, and each bit is one cell.",
+   "$2048 \\times 6 = 12288$."
+  ],
+  "concept": "Every bit is one cell, and an SRAM cell has six transistors.",
+  "common_wrong": [
+   {
+    "answer": 2048,
+    "why": "These are the bits. Each of them takes six transistors."
+   },
+   {
+    "answer": 1536,
+    "why": "The width is 64 bits, not 8 bytes: count in bits."
+   }
+  ],
+  "blocks": [
+   "ex-cost",
+   "fig-ex-cost"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-08-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A DRAM chip has $2^{13}$ rows. Refreshing one row takes 125 ns, and every row must be refreshed within 16 ms. What percentage of the time is available for reading and writing? (Rounded to one decimal place)",
+  "answer": [
+   93.5,
+   93.7
+  ],
+  "solution": [
+   "One round takes $8192 \\times 125 = 1{,}024{,}000$ ns $= 1.024$ ms.",
+   "$1.024 / 16 = 6.4\\%$ is lost.",
+   "$100 - 6.4 = 93.6\\%$ is left."
+  ],
+  "concept": "All rows once in a period; what is left is available.",
+  "common_wrong": [
+   {
+    "answer": 6.4,
+    "why": "This is the share that is lost. The question asks for the rest."
+   }
+  ],
+  "blocks": [
+   "ex-refresh",
+   "trap-left",
+   "fig-refresh"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-08-01-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A DRAM with 4096 rows must refresh every row within 32 ms. The refreshes are spread evenly. How many microseconds lie between the starts of two refreshes? (Rounded to two decimal places)",
+  "answer": [
+   7.8,
+   7.82
+  ],
+  "solution": [
+   "The rows share the period equally.",
+   "$32\\ \\text{ms} / 4096 = 7.8125\\ \\mu\\text{s}$."
+  ],
+  "concept": "Spread evenly: period divided by rows.",
+  "common_wrong": [
+   {
+    "answer": 128,
+    "why": "This is 4096 divided by 32. Time stands on top: period by rows."
+   }
+  ],
+  "blocks": [
+   "ex-spread",
+   "fig-ex-spread"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-08-01-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A 64-bit wide memory of 2 GB is built from 256M × 8 chips. Each chip has $2^{14}$ rows, and one refresh takes 40 ns. How long does it take to refresh the whole memory once?",
+  "options": [
+   {
+    "l": "A",
+    "t": "40 ns"
+   },
+   {
+    "l": "B",
+    "t": "about 0.655 ms"
+   },
+   {
+    "l": "C",
+    "t": "about 5.24 ms"
+   },
+   {
+    "l": "D",
+    "t": "about 10.7 s"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "$2\\ \\text{GB} / 256\\ \\text{MB} = 8$ chips, side by side. They open the same row at the same time.",
+   "So only the rows of one chip count: $16384 \\times 40 = 655{,}360$ ns, about 0.655 ms."
+  ],
+  "concept": "All chips refresh the same row together.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "This multiplies by the 8 chips. They work at the same time."
+   },
+   {
+    "answer": "A",
+    "why": "One refresh renews one row, not the whole chip."
+   }
+  ],
+  "blocks": [
+   "trick-rows",
+   "ex-chips",
+   "trap-cells"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-08-02-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A memory has a capacity of 2M × 16. How many address lines and how many data lines does it have, if every word has an address?",
+  "options": [
+   {
+    "l": "A",
+    "t": "20 address, 16 data"
+   },
+   {
+    "l": "B",
+    "t": "16 address, 21 data"
+   },
+   {
+    "l": "C",
+    "t": "21 address, 16 data"
+   },
+   {
+    "l": "D",
+    "t": "22 address, 16 data"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "$2\\text{M} = 2^1 \\times 2^{20} = 2^{21}$ words, so 21 address lines.",
+   "A word has 16 bits, so 16 data lines."
+  ],
+  "concept": "Words give the address lines, the width gives the data lines.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "M is $2^{20}$, but there are 2M words: one line more."
+   },
+   {
+    "answer": "D",
+    "why": "This numbers the bytes. The question gives every word an address."
+   }
+  ],
+  "blocks": [
+   "trick-exponent",
+   "ex-lines",
+   "fig-lines"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-08-02-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A computer has a main memory of 64 GB. One address names 8 bytes. How many address lines are needed?",
+  "answer": 33,
+  "solution": [
+   "$64\\ \\text{GB} = 2^6 \\times 2^{30} = 2^{36}$ bytes.",
+   "One address names $2^3$ bytes: $36 - 3 = 33$."
+  ],
+  "concept": "Exponent of the size minus exponent of what one address names.",
+  "common_wrong": [
+   {
+    "answer": 36,
+    "why": "This numbers every byte."
+   },
+   {
+    "answer": 39,
+    "why": "Fewer things to number need fewer lines: subtract the 3."
+   }
+  ],
+  "blocks": [
+   "trick-exponent",
+   "ex-byte",
+   "ex-back"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-08-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A memory of 256K × 32 is built from chips of 64K × 4. How many chips are needed?",
+  "answer": 32,
+  "solution": [
+   "Width: $32/4 = 8$ chips in a row.",
+   "Depth: $256/64 = 4$ rows.",
+   "$8 \\times 4 = 32$."
+  ],
+  "concept": "Rows times chips in a row.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "This is one row only. It has just 64K words."
+   },
+   {
+    "answer": 4,
+    "why": "This is the number of rows."
+   }
+  ],
+  "blocks": [
+   "ex-count",
+   "trick-bits",
+   "fig-grid"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-08-02-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A memory of 128K × 8 is built from 4K × 8 chips. Only 2 × 4 decoders with an enable input are available. How many are needed to choose the chip? (An output that is not needed stays open.)",
+  "answer": 11,
+  "solution": [
+   "$128/4 = 32$ rows.",
+   "$32/4 = 8$ decoders at the end, $8/4 = 2$ in front of them, and $\\lceil 2/4 \\rceil = 1$ in front of those.",
+   "$8 + 2 + 1 = 11$."
+  ],
+  "concept": "Divide by the outputs until 1 is left, and add up.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "Eight decoders would all be awake at once. Somebody has to choose among them."
+   },
+   {
+    "answer": 10,
+    "why": "The two in the middle need an enable too."
+   }
+  ],
+  "blocks": [
+   "fig-tree",
+   "ex-tree",
+   "trap-first"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-08-02-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A memory of 1M × 8 is built from 128K × 8 chips. Of its 20 address lines, how many go into every chip, and how many to the decoder?",
+  "options": [
+   {
+    "l": "A",
+    "t": "17 and 3"
+   },
+   {
+    "l": "B",
+    "t": "17 and 8"
+   },
+   {
+    "l": "C",
+    "t": "3 and 17"
+   },
+   {
+    "l": "D",
+    "t": "20 and 3"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "$128\\text{K} = 2^{17}$: 17 lines into every chip.",
+   "$20 - 17 = 3$ lines choose one of 8 rows."
+  ],
+  "concept": "The chip takes the exponent of its own words, the rest chooses.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The decoder has 8 outputs, but only 3 inputs."
+   },
+   {
+    "answer": "C",
+    "why": "This is the wrong way round: the chip needs 17 lines to find a word."
+   }
+  ],
+  "blocks": [
+   "ex-count",
+   "fig-grid"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-08-03-q01",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A chip is selected when A15 = 0, A14 = 1, A13 = 1 and A12 = 1. The other twelve lines go into the chip. Which addresses does it have?",
+  "options": [
+   {
+    "l": "A",
+    "t": "E000 to EFFF"
+   },
+   {
+    "l": "B",
+    "t": "7000 to 7FFF"
+   },
+   {
+    "l": "C",
+    "t": "7000 to FFFF"
+   },
+   {
+    "l": "D",
+    "t": "7000 to 70FF"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The fixed bits 0111 are the digit 7.",
+   "Three free digits run from 000 to FFF: 7000 to 7FFF."
+  ],
+  "concept": "Fixed bits stay, free bits run from all 0 to all 1.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "E is 1110. The highest line A15 stands at the left."
+   },
+   {
+    "answer": "D",
+    "why": "Twelve free lines are three hex digits, not two."
+   }
+  ],
+  "blocks": [
+   "trick-digits",
+   "ex-range",
+   "fig-select"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-08-03-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A processor has 16 address lines. A chip of 2 KB gets 11 of them, and its select logic looks at 3 others. How many different addresses reach the same cell?",
+  "answer": 4,
+  "solution": [
+   "$11 + 3 = 14$ lines are used, so 2 are not looked at.",
+   "Each of them may be 0 or 1: $2^2 = 4$ addresses for one cell."
+  ],
+  "concept": "Every line that is left out doubles the addresses of a cell.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "Two lines are open. That makes $2^2$ addresses, not 2."
+   },
+   {
+    "answer": 1,
+    "why": "Only if all 16 lines were used."
+   }
+  ],
+  "blocks": [
+   "ex-twice",
+   "trap-open",
+   "fig-ex-twice"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-08-03-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A byte-addressable memory of 1 KB is made of four blocks of 256 bytes. Address lines A5 and A4 go to a 2 × 4 decoder (A5 is its high input) and choose block 0, 1, 2 or 3. All other lines go into the blocks. In which block is the byte with the decimal address 356?",
+  "answer": 2,
+  "solution": [
+   "$356 = 256 + 64 + 32 + 4$, in binary 01 0110 0100.",
+   "A5 A4 are the bits of weight 32 and 16: 1 and 0.",
+   "So it is block 2."
+  ],
+  "concept": "Read the two lines that go into the decoder, wherever they stand.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "$356/256$ is 1.39, but the two highest lines do not go into the decoder. A5 and A4 do."
+   }
+  ],
+  "blocks": [
+   "ex-middle",
+   "trap-order",
+   "fig-ex-middle"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-08-03-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A RAM of 32 KB begins at the hexadecimal address 10000. What is its last address?",
+  "options": [
+   {
+    "l": "A",
+    "t": "11FFF"
+   },
+   {
+    "l": "B",
+    "t": "1FFFF"
+   },
+   {
+    "l": "C",
+    "t": "18000"
+   },
+   {
+    "l": "D",
+    "t": "17FFF"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "32K is 8000 in hexadecimal.",
+   "$10000 + 8000 - 1 = 17\\text{FFF}$."
+  ],
+  "concept": "Last address = start + size − 1.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "18000 is the first address after the chip."
+   },
+   {
+    "answer": "A",
+    "why": "This adds 32K as if it were 2000 in hexadecimal. 2000 is 8K."
+   }
+  ],
+  "blocks": [
+   "trick-size",
+   "fig-map"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-08-03-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "The addresses 0000 to 2FFF are used. A chip of 16 KB is to be added so that its select logic has to compare only two address lines. What is the lowest address where it can begin?",
+  "options": [
+   {
+    "l": "A",
+    "t": "3000"
+   },
+   {
+    "l": "B",
+    "t": "2000"
+   },
+   {
+    "l": "C",
+    "t": "4000"
+   },
+   {
+    "l": "D",
+    "t": "8000"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "16K is 4000 in hexadecimal. With two compared lines, the chip begins at a multiple of 4000.",
+   "The first free multiple is 4000."
+  ],
+  "concept": "A chip begins at a multiple of its own size.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "From 3000 to 6FFF the first two bits change from 00 to 01."
+   },
+   {
+    "answer": "B",
+    "why": "From 2000 on, the first addresses are used already."
+   }
+  ],
+  "blocks": [
+   "ex-map",
+   "ex-aligned",
+   "trick-size"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-08-04-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A memory has 16 banks with low-order interleaving. In which bank, and at which place inside it, does word 100 stand?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Bank 4, place 6"
+   },
+   {
+    "l": "B",
+    "t": "Bank 6, place 4"
+   },
+   {
+    "l": "C",
+    "t": "Bank 0, place 100"
+   },
+   {
+    "l": "D",
+    "t": "Bank 5, place 6"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "$100 = 6 \\times 16 + 4$.",
+   "The remainder 4 is the bank, the quotient 6 the place."
+  ],
+  "concept": "Bank = remainder, place = quotient.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Bank and place are exchanged."
+   },
+   {
+    "answer": "D",
+    "why": "4 is the remainder already. Banks count from 0."
+   }
+  ],
+  "blocks": [
+   "ex-word",
+   "fig-stride"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-08-04-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A memory has 12 banks with low-order interleaving. A program reads every $k$-th word. For which $k$ does it use all 12 banks?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$k = 3$"
+   },
+   {
+    "l": "B",
+    "t": "$k = 5$"
+   },
+   {
+    "l": "C",
+    "t": "$k = 8$"
+   },
+   {
+    "l": "D",
+    "t": "$k = 13$"
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "The number of banks met is $12/\\gcd(k, 12)$, so the greatest common divisor must be 1.",
+   "$\\gcd(3,12) = 3$, $\\gcd(5,12) = 1$, $\\gcd(8,12) = 4$, $\\gcd(13,12) = 1$."
+  ],
+  "concept": "All banks are met only when step and banks have no common factor.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Step 3 meets the banks 0, 3, 6, 9 only."
+   },
+   {
+    "answer": "C",
+    "why": "Step 8 meets 0, 8, 4 and then 0 again."
+   }
+  ],
+  "blocks": [
+   "ex-stride",
+   "fig-stride",
+   "trick-low"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-08-04-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A block of 16 words is read from 8 banks. Sending the address takes 2 cycles. In every round all banks search for 10 cycles, then the bus carries one word per cycle. The next round begins when the last word has left. How many cycles does the block take?",
+  "answer": 38,
+  "solution": [
+   "$16/8 = 2$ rounds.",
+   "Address once: 2. Banks: $2 \\times 10 = 20$. Bus: 16 words, 16 cycles.",
+   "$2 + 20 + 16 = 38$."
+  ],
+  "concept": "Address once, banks once a round, bus for every word.",
+  "common_wrong": [
+   {
+    "answer": 28,
+    "why": "The banks have to search twice: 16 words, 8 banks."
+   },
+   {
+    "answer": 178,
+    "why": "The banks work side by side, so their time does not count for every word."
+   }
+  ],
+  "blocks": [
+   "trick-once",
+   "ex-rounds",
+   "fig-burst"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-08-04-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A memory with a 50 MHz clock needs 1 cycle for the address and 5 cycles to find all words of a block. Then it sends 4 words of 8 bytes, one per cycle. What is its bandwidth for a long series of such blocks, in $10^6$ bytes per second?",
+  "answer": 160,
+  "solution": [
+   "A block takes $1 + 5 + 4 = 10$ cycles of 20 ns: 200 ns.",
+   "It holds $4 \\times 8 = 32$ bytes.",
+   "$32 / 200\\ \\text{ns} = 160 \\times 10^6$ bytes per second."
+  ],
+  "concept": "Bandwidth = bytes of a block divided by the time for the whole block.",
+  "common_wrong": [
+   {
+    "answer": 400,
+    "why": "This is the speed of the bus alone, 8 bytes in 20 ns. Address and search cost time as well."
+   },
+   {
+    "answer": 20,
+    "why": "This counts one byte for each word."
+   }
+  ],
+  "blocks": [
+   "ex-block",
+   "trick-once"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-08-04-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A store occupies the bus for 20 ns. During this time and for 140 ns after it, the bank is busy. There are 4 banks, used in turn. How many stores can be started in 1.6 µs?",
+  "answer": 40,
+  "solution": [
+   "A bank is busy for $20 + 140 = 160$ ns. The bus would allow a store every 20 ns, but after 80 ns all four banks have work.",
+   "So the banks decide: 4 stores in 160 ns.",
+   "$1600/160 \\times 4 = 40$."
+  ],
+  "concept": "In a long stream the slowest part decides, here the banks.",
+  "common_wrong": [
+   {
+    "answer": 80,
+    "why": "The bus alone could do this. But with 4 banks the fifth store has to wait for the first bank."
+   },
+   {
+    "answer": 10,
+    "why": "This is one bank alone."
+   }
+  ],
+  "blocks": [
+   "ex-store",
+   "trick-once",
+   "fig-ex-store"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-08-05-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A loop adds up the numbers of a long array, one after another, once. Which property makes a cache with blocks of 64 bytes useful for the **array**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Temporal locality"
+   },
+   {
+    "l": "B",
+    "t": "Spatial locality"
+   },
+   {
+    "l": "C",
+    "t": "The instructions of the loop are used again"
+   },
+   {
+    "l": "D",
+    "t": "The cache is made of SRAM"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Each number is read only once, so nothing is used again.",
+   "But the next number stands beside it and came with the same block: spatial locality."
+  ],
+  "concept": "Used once, then the neighbour: spatial.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Temporal would mean that the same number is read again."
+   },
+   {
+    "answer": "C",
+    "why": "This is true, but it speaks of the instructions, not of the array."
+   }
+  ],
+  "blocks": [
+   "trick-again",
+   "ex-loop",
+   "fig-locality"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-08-05-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A cache with an access time of 4 ns has a hit ratio of 0.95. After a miss, main memory is asked, which takes 80 ns. What is the average access time in ns?",
+  "answer": 8,
+  "solution": [
+   "Everyone pays 4 ns. One in twenty pays 80 ns more.",
+   "$4 + 0.05 \\times 80 = 8$ ns."
+  ],
+  "concept": "Asked in turn: $t_1 + (1-h)\\,t_2$.",
+  "common_wrong": [
+   {
+    "answer": 7.8,
+    "why": "This is the formula for asking both at once. Here memory is asked only after the miss."
+   },
+   {
+    "answer": 42,
+    "why": "This is the plain average of the two times. Hits are far more frequent."
+   }
+  ],
+  "blocks": [
+   "ex-two",
+   "trick-thousand",
+   "trap-turn"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-08-05-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Cache and main memory are asked at the same moment. The cache takes 5 ns, memory 65 ns, the hit ratio is 0.9. What is the average access time in ns?",
+  "answer": 11,
+  "solution": [
+   "Hits: $0.9 \\times 5 = 4.5$. Misses: $0.1 \\times 65 = 6.5$.",
+   "Together 11 ns."
+  ],
+  "concept": "Asked at once: $h\\,t_1 + (1-h)\\,t_2$.",
+  "common_wrong": [
+   {
+    "answer": 11.5,
+    "why": "This adds the cache time to the misses. Both began at the same moment, so it does not count."
+   }
+  ],
+  "blocks": [
+   "ex-once",
+   "fig-ex-once",
+   "trap-turn"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-08-05-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Three levels are asked in turn: L1 with 2 ns and hit ratio 0.8, L2 with 15 ns and hit ratio 0.9 (of the requests that reach it), main memory with 150 ns. What is the average access time in ns?",
+  "answer": 8,
+  "solution": [
+   "A miss in L1 costs $15 + 0.1 \\times 150 = 30$ ns.",
+   "$2 + 0.2 \\times 30 = 8$ ns."
+  ],
+  "concept": "Work from the bottom up.",
+  "common_wrong": [
+   {
+    "answer": 20,
+    "why": "This lets every miss of L2 count for all requests: only 0.2 of 0.1 reach memory."
+   }
+  ],
+  "blocks": [
+   "ex-three",
+   "fig-ex-three",
+   "trap-local"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-08-05-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A cache takes 5 ns, main memory 200 ns, asked in turn. The average access time is 25 ns. What is the hit ratio of the cache, in percent?",
+  "answer": 90,
+  "solution": [
+   "$5 + (1 - h) \\times 200 = 25$, so $1 - h = 0.1$.",
+   "The hit ratio is 90%."
+  ],
+  "concept": "Leave the miss ratio alone on one side.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "This is the miss ratio."
+   }
+  ],
+  "blocks": [
+   "ex-needed",
+   "fig-ex-needed"
+  ],
+  "source": "nexora"
+ }
+]

@@ -1,0 +1,195 @@
+{
+ "kind": "computer",
+ "view": "story/board",
+ "title": "A kitchen, and the machine behind it",
+ "wide": true,
+ "hint": "Who reads, who keeps, who works?",
+ "data": {
+  "wide": {
+   "cols": 32.8,
+   "rows": 20.6,
+   "parts": [
+    {
+     "id": "book",
+     "shape": "box",
+     "name": "Recipe book",
+     "at": [
+      0.4,
+      0.6,
+      12.6,
+      5
+     ],
+     "hue": "memory"
+    },
+    {
+     "id": "shelf",
+     "shape": "box",
+     "name": "Shelf",
+     "at": [
+      0.4,
+      14.8,
+      12.6,
+      5
+     ],
+     "hue": "memory"
+    },
+    {
+     "id": "cook",
+     "shape": "box",
+     "name": "Cook",
+     "at": [
+      19.6,
+      0.6,
+      12.6,
+      5
+     ],
+     "hue": "control"
+    },
+    {
+     "id": "bowls",
+     "shape": "box",
+     "name": "Bowls",
+     "at": [
+      19.6,
+      7.7,
+      12.6,
+      5
+     ],
+     "hue": "register"
+    },
+    {
+     "id": "knife",
+     "shape": "box",
+     "name": "Knife and pan",
+     "at": [
+      19.6,
+      14.8,
+      12.6,
+      5
+     ],
+     "hue": "alu"
+    }
+   ],
+   "wires": [
+    {
+     "id": "r",
+     "pts": [
+      [
+       13,
+       3.1
+      ],
+      [
+       19.6,
+       3.1
+      ]
+     ],
+     "arrow": "end"
+    },
+    {
+     "id": "f",
+     "pts": [
+      [
+       13,
+       17.3
+      ],
+      [
+       16.2,
+       17.3
+      ],
+      [
+       16.2,
+       10.2
+      ],
+      [
+       19.6,
+       10.2
+      ]
+     ],
+     "arrow": "both"
+    },
+    {
+     "id": "o",
+     "pts": [
+      [
+       25.9,
+       5.6
+      ],
+      [
+       25.9,
+       7.7
+      ]
+     ],
+     "arrow": "end"
+    },
+    {
+     "id": "k",
+     "pts": [
+      [
+       25.9,
+       12.7
+      ],
+      [
+       25.9,
+       14.8
+      ]
+     ],
+     "arrow": "both"
+    }
+   ],
+   "plain": true
+  },
+  "steps": [
+   {
+    "title": "The cook reads one line of the recipe",
+    "why": "“Chop 200 g of onions.” The cook reads one line, understands it, and knows what to reach for. The book itself does nothing.",
+    "tones": {
+     "book": "now",
+     "cook": "now"
+    },
+    "bits": {
+     "r": 1
+    }
+   },
+   {
+    "title": "Things come from the shelf into bowls",
+    "why": "The shelf is large, but it is a walk away. What is needed now is put into bowls beside the stove. There is room for only a few.",
+    "tones": {
+     "shelf": "now",
+     "bowls": "now"
+    },
+    "bits": {
+     "r": 0,
+     "f": 1
+    }
+   },
+   {
+    "title": "The knife works, and knows nothing",
+    "why": "A knife does not know the recipe. It does what the hand tells it, on what lies in the bowl, and the result goes back into a bowl.",
+    "tones": {
+     "knife": "now",
+     "bowls": "seen"
+    },
+    "bits": {
+     "f": 0,
+     "k": 1
+    }
+   },
+   {
+    "title": "Now give the parts their real names",
+    "why": "The cook is the control unit, the bowls are registers, knife and pan are the ALU. Book and shelf are both memory: program and data.",
+    "tones": {},
+    "bits": {
+     "k": 0
+    },
+    "values": {
+     "book": "program",
+     "shelf": "data",
+     "cook": "control unit",
+     "bowls": "registers",
+     "knife": "ALU"
+    },
+    "result": "Read, fetch, work, put back"
+   }
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "kind": "computer",
+ "view": "memory/scale",
+ "title": "The levels at true size",
+ "hint": "Make one nanosecond last a second.",
+ "wide": true,
+ "data": {}
+}

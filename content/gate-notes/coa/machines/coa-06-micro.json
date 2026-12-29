@@ -1,0 +1,42 @@
+{
+ "kind": "computer",
+ "view": "control/micro",
+ "title": "Control from a memory, live",
+ "hint": "Change the microprogram: write Sub for Add, and ADD subtracts.",
+ "wide": true,
+ "data": {
+  "op": "ADD",
+  "line": "ADD R3, R1, R2",
+  "regs": {
+   "1": 9,
+   "2": 4,
+   "3": 0,
+   "4": 0
+  },
+  "tries": [
+   {
+    "name": "As built",
+    "lines": [
+     "RAout Yin",
+     "RBout SelectY Add Zin",
+     "Zout RDin"
+    ]
+   },
+   {
+    "name": "With Sub",
+    "lines": [
+     "RAout Yin",
+     "RBout SelectY Sub Zin",
+     "Zout RDin"
+    ]
+   },
+   {
+    "name": "Y forgotten",
+    "lines": [
+     "RBout Add Zin",
+     "Zout RDin"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "io/serial",
+ "title": "One letter on one wire",
+ "hint": "Type a letter of your own.",
+ "wide": true,
+ "data": {
+  "rate": 300
+ }
+}

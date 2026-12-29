@@ -1993,7 +1993,8 @@
           "reason": "Address translation is done by the MMU/TLB."
         }
       ],
-      "verification": "Tomasulo's algorithm uses reservation-station tags exactly for this renaming."
+      "verification": "Tomasulo's algorithm uses reservation-station tags exactly for this renaming.",
+      "shortcut": "Renaming removes WAR and WAW: “certain kinds of hazards”, option (C). RAW stays.\n\n- **Works when:** the options talk about the purpose of renaming.\n- **Fails when:** an option says **all** hazards."
     },
     "cse-2012-cs-21": {
       "approach": "$F(x) = P(X \\le x)$ includes the point itself, so the jump at each value is already counted.",
@@ -5199,6 +5200,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "One way has $256/4 = 64$ KB, 16 bits. Tag $= 32 - 16 = 16$: C. Valid, modified and replacement bits are kept beside the tag, they are not part of the address.\n\n- **Works when:** the tag **field of the address** is asked.\n- **Fails when:** the size of a directory entry is asked. Then add the 4 extra bits.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -5277,6 +5279,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "$256/32 = 8$ K lines. The tag has 16 bits, plus $2 + 1 + 1 = 4$: 20 bits. $8 \\times 20 = 160$ Kbits: A.\n\n- **Works when:** the extra bits are given for each entry, that is for each line.\n- **Fails when:** you count sets: 2 K × 20 = 40 Kbits is offered as C.",
       "optionAnalysis": [
         {
           "option": "A",

@@ -1,0 +1,8 @@
+{
+  "kind": "computer",
+  "view": "evolution/cell",
+  "title": "One bit: a switch and a little charge",
+  "wide": true,
+  "hint": "Store a 1 and leave out the refresh.",
+  "data": {}
+}

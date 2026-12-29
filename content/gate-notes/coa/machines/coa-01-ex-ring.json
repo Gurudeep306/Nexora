@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "logic/ways",
+ "title": "The switch with the ring",
+ "hint": "Tap A, and compare with the switch without a ring.",
+ "data": {
+  "placed": "one",
+  "types": [
+   "pfet"
+  ],
+  "start": {
+   "A": "0"
+  }
+ }
+}

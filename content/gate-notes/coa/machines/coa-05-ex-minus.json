@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "alu/shift",
+ "title": "−13, right by 2",
+ "wide": true,
+ "data": {
+  "n": 8,
+  "word": 243,
+  "by": 2,
+  "kind": "arith",
+  "kinds": [
+   "arith"
+  ]
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "kind": "computer",
+ "view": "modes/trace",
+ "title": "Shift and add",
+ "data": {
+  "programs": [
+   {
+    "name": "The question",
+    "lines": [
+     "MOV R3, #0",
+     "L: CMP R2, #0",
+     "JZ END",
+     "ADD R3, R1",
+     "DEC R2",
+     "JMP L",
+     "END: HALT"
+    ]
+   }
+  ],
+  "regs": {
+   "R1": 7,
+   "R2": 3,
+   "R3": 0
+  }
+ }
+}

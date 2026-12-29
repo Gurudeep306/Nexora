@@ -1,0 +1,14 @@
+{
+ "kind": "computer",
+ "view": "control/groups",
+ "title": "Groups fold into codes",
+ "hint": "Type the sizes of your own groups. Then allow “none”.",
+ "wide": true,
+ "data": {
+  "tries": [
+   "12 5 8 30",
+   "4 4 4 4",
+   "16 1 3"
+  ]
+ }
+}

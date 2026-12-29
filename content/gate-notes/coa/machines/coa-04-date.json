@@ -1,0 +1,126 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "Is 05-06 in May or in June?",
+ "hint": "The boxes are the same. Only the agreement differs.",
+ "data": {
+  "steps": [
+   {
+    "title": "Three boxes for a date",
+    "why": "A form has three boxes: day, month, year. You were born on 5 June 2007, so you write 05, 06, 07.",
+    "panels": [
+     {
+      "id": "d",
+      "kind": "bits",
+      "rows": [
+       {
+        "id": "r",
+        "cells": [
+         {
+          "v": "05",
+          "tone": "now"
+         },
+         {
+          "v": "06",
+          "tone": "now"
+         },
+         {
+          "v": "07",
+          "tone": "now"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "result": "05 06 07"
+   },
+   {
+    "title": "Somebody else reads it",
+    "why": "In another country the month comes first. They read 05, 06, 07 as May 6. Nobody wrote anything wrong.",
+    "panels": [
+     {
+      "id": "d",
+      "kind": "bits",
+      "rows": [
+       {
+        "id": "r",
+        "cells": [
+         {
+          "v": "05",
+          "tone": "bad"
+         },
+         {
+          "v": "06",
+          "tone": "bad"
+         },
+         {
+          "v": "07",
+          "tone": "bad"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "result": "6 May instead of 5 June"
+   },
+   {
+    "title": "The year may come first too",
+    "why": "A third office writes 07, 06, 05: the part that counts most stands first, as in a number. Read from your side it is 7 June 2005.",
+    "panels": [
+     {
+      "id": "d",
+      "kind": "bits",
+      "rows": [
+       {
+        "id": "r",
+        "cells": [
+         {
+          "v": "07",
+          "tone": "seen"
+         },
+         {
+          "v": "06",
+          "tone": "seen"
+         },
+         {
+          "v": "05",
+          "tone": "seen"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "result": "The same date, from the other end"
+   },
+   {
+    "title": "Memory has the same trouble",
+    "why": "A number of several bytes is laid into several boxes. The high byte may come first or last, and the boxes do not say which.",
+    "panels": [
+     {
+      "id": "d",
+      "kind": "bits",
+      "rows": [
+       {
+        "id": "r",
+        "cells": [
+         {
+          "v": "05"
+         },
+         {
+          "v": "06"
+         },
+         {
+          "v": "07"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

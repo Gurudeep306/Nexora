@@ -754,7 +754,8 @@
           "reason": "A TLB is a specialised cache, hence memory."
         }
       ],
-      "verification": "Each of A, B, D can store and return bits; C cannot."
+      "verification": "Each of A, B, D can store and return bits; C cannot.",
+      "shortcut": "Could I write something into it and read it later? Into a cache, a register and a TLB: yes. An opcode is part of what is written in them: option (C).\n\n- **Works when:** places and contents are mixed in the options.\n- **Fails when:** all options are places. Then ask for power, speed or refreshing."
     },
     "cse-2002-a-14": {
       "approach": "Concept tested: converting a decimal fraction to binary, and knowing which fractions are exact. $0.25 = 1/4$ has a power-of-2 denominator, so it terminates; repeated doubling gives its bits.",
@@ -1359,7 +1360,8 @@
           "reason": "That is implied (implicit) addressing."
         }
       ],
-      "verification": "8085 `LDA 2050H` is the textbook direct (absolute) example: the 16-bit address is part of the instruction."
+      "verification": "8085 `LDA 2050H` is the textbook direct (absolute) example: the 16-bit address is part of the instruction.",
+      "shortcut": "“Inside the instruction stands the **address** of the operand”: direct, or absolute. That is **B**.\n\n- **Works when:** the option names one thing inside the instruction.\n- **Fails when:** a register is added. That would be displacement."
     },
     "cse-2002-a-25": {
       "approach": "Without self loops (and parallel edges), each unordered pair of distinct vertices gives at most one edge.",
@@ -1910,7 +1912,8 @@
           "reason": "All three are valid reasons."
         }
       ],
-      "verification": "Matches the three standard sources of pipeline inefficiency (imbalance, data hazards, structural hazards)."
+      "verification": "Matches the three standard sources of pipeline inefficiency (imbalance, data hazards, structural hazards).",
+      "shortcut": "Test each option as a hazard: uneven stages slow the clock, a dependence is a value, a shared part is a structure. All three are real, so “all of the above”, option (D).\n\n- **Works when:** every option names something that can make an instruction wait or the clock longer.\n- **Fails when:** an option names something harmless, such as two instructions that only read the same register."
     },
     "cse-2002-a-32": {
       "approach": "Horizontal microcode dedicates one bit per control signal, so it needs no decoding but makes microinstructions wide.",
@@ -1965,7 +1968,8 @@
           "reason": "All three are properties of horizontal microprogramming."
         }
       ],
-      "verification": "Contrast: vertical microcode encodes signals in fields (needs decoders, shorter words)."
+      "verification": "Contrast: vertical microcode encodes signals in fields (needs decoders, shorter words).",
+      "shortcut": "Horizontal means one bit for each signal. From this follow both: a long word, and nothing to decode. So all three hold.\n\n- **Works when:** the pure form is meant.\n- **Fails when:** fields and single bits are mixed in one word."
     },
     "cse-2002-a-33": {
       "approach": "C stores arrays in row-major order: address = base + (i × columns + j) × element size.",
@@ -3729,6 +3733,7 @@
         "value": "None — the 8 KB array fits exactly in the 8 KB cache (blocks 0–511 map to distinct lines); $A[1..3]$ share $A[0]$’s block, so they do not conflict",
         "matchesKey": true
       },
+      "shortcut": "The array has $2048 \\times 4 = 8$ KB, exactly the size of the cache. So each block has a line of its own, and nothing conflicts with A[0]. A[1] to A[3] are in its block: friends, not rivals.\n\n- **Works when:** the array is not larger than one way and lies in one piece.\n- **Fails when:** the array is larger. Then the element one cache size further on is a rival.",
       "pitfalls": [
         "Calling $A[1..3]$ conflicts — same block means same tag, so they hit together.",
         "Mixing pages (virtual memory) with cache lines."
@@ -3760,6 +3765,7 @@
         "value": "512 misses (one compulsory miss per 16-byte block; no conflict misses)",
         "matchesKey": true
       },
+      "shortcut": "Blocks, not elements: $8192/16 = 512$ blocks, one miss each. Forwards or backwards makes no difference: **512**.\n\n- **Works when:** one pass over new data, neighbour by neighbour.\n- **Fails when:** the loop jumps by a block or more. Then every access misses.",
       "pitfalls": [
         "Answering 2048 — that ignores that a 16-byte line brings in 4 elements at once."
       ],

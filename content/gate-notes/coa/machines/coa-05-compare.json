@@ -1,0 +1,16 @@
+{
+ "kind": "computer",
+ "view": "alu/compare",
+ "title": "Subtract, then look at the flags",
+ "hint": "The same bits, read in two ways. Type your own.",
+ "wide": true,
+ "data": {
+  "n": 4,
+  "tries": [
+   "0111 1000",
+   "0011 0101",
+   "1110 0010",
+   "1001 1100"
+  ]
+ }
+}

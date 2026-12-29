@@ -1,0 +1,9 @@
+{
+ "kind": "computer",
+ "title": "From your finger to the screen",
+ "acts": [
+  "coa-02-keys",
+  "coa-02-press",
+  "coa-02-glyph"
+ ]
+}

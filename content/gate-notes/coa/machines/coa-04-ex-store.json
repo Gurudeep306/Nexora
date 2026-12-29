@@ -1,0 +1,26 @@
+{
+ "kind": "computer",
+ "view": "modes/trace",
+ "title": "An address that was calculated",
+ "data": {
+  "programs": [
+   {
+    "name": "The question",
+    "lines": [
+     "MOV R1, #2",
+     "MOV R2, 50(R1)",
+     "ADD R2, #50",
+     "MOV (R2), #9"
+    ]
+   }
+  ],
+  "regs": {
+   "R1": 0,
+   "R2": 0
+  },
+  "mem": {
+   "50": 8,
+   "52": 3
+  }
+ }
+}

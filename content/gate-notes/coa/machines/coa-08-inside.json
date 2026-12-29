@@ -1,0 +1,7 @@
+{
+ "kind": "computer",
+ "view": "memory/inside",
+ "title": "Inside a DRAM chip",
+ "hint": "Bits stand in rows, and a row is opened as a whole.",
+ "wide": true
+}

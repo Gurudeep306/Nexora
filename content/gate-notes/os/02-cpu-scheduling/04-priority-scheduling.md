@@ -18,7 +18,7 @@ sources:
   - "Stallings, Operating Systems: Internals and Design Principles, 9th ed., Chapter 9 (priority queuing and starvation, feedback scheduling with multiple queues and growing quanta) and Chapter 10 (multiprocessor scheduling)."
   - "Arpaci-Dusseau, Operating Systems: Three Easy Pieces, Chapter 8 (the multi-level feedback queue: its basic rules, demotion after using an allotment, the priority boost, better accounting against gaming, tuning)."
   - "PYQs: src/gate/questions.json (cse-2013-cs-10, cse-2017-2-cs-51, it-2005-cs-60, it-2006-cs-54, cse-2023-cs-17, cse-2025-1-cs-28) with the verified solutions in src/gate/solutions; every key re-derived in ch2_l04_priority.py."
-updated: "2026-12-03"
+updated: "2026-12-29"
 ---
 
 You are on a video call while your laptop makes a backup in the background. Both want the CPU. If the backup is ten milliseconds late, nobody will ever know. If the call is late, your voice breaks up.
@@ -265,6 +265,15 @@ faster; the job that happened to start first (P1) pays for it.
 
 :::viz{#prio-modes-viz spec="os-prio-modes" mode="animate" depth="standard"}
 :::
+
+**Try it: may the newcomer interrupt?** One switch in the figure decides it: the running process keeps the CPU, or it may be thrown out.
+
+:::machine{#fig-priority spec="os-02-priority" depth="quick"}
+:::
+
+- **May be thrown out:** P2 (priority 1) takes over the moment it arrives. Mean waiting time: 3.5.
+- **Keeps the CPU:** the same P2 has to wait until P1 is done at 6. The mean rises to 4.75.
+- **Equal priorities:** here both forms give one and the same chart. An equal newcomer never interrupts.
 
 :::trick{#prio-procedure title="Drawing a preemptive priority chart quickly" depth="standard"}
 1. Mark every **event time** on the axis: every arrival and, if there is I/O, every return from I/O.
@@ -542,6 +551,15 @@ waits.
 
 :::viz{#aging-viz spec="os-aging" mode="animate" depth="standard"}
 :::
+
+Now set the speed of aging yourself. The curve is the priority number of L.
+
+:::machine{#fig-aging spec="os-02-aging" depth="quick"}
+:::
+
+- **0:** the line stays flat for ever. This is starvation.
+- **2:** the line reaches 1 at time 8, and L runs at once. It came before the others, so it wins the tie.
+- **4:** aging still saves L, but only at 16. Slower aging means a longer wait, never an endless one.
 
 :::theorem{#aging-bound name="Aging bounds the wait for the best priority" depth="standard"}
 Suppose priority numbers are integers from 0 (best) upwards, and a waiting process's number drops by 1
@@ -954,6 +972,15 @@ The animation runs four jobs through three queues with quanta 2, 4 and FCFS. Wat
 
 :::viz{#mlfq-viz spec="os-mlfq" mode="animate" depth="standard"}
 :::
+
+Here the queues are yours. Change the quanta, or write other processes, and watch who sinks.
+
+:::machine{#fig-levels spec="os-02-levels" depth="quick"}
+:::
+
+- Nobody tells the scheduler that A is long. A gives itself away by using up its turns.
+- Choose **Short ones keep coming**. A stands in a low queue and moves on only when no short one is there.
+- Switch on **all back up every 10**. This is rule 5, the priority boost: whoever has sunk gets a fresh start.
 
 :::theorem{#mlfq-sjf name="Where a job finishes in an MLFQ" depth="standard"}
 Let the quanta be $q_0, q_1, \dots$ (the last queue FCFS), and let a job with total CPU need $b$ run with

@@ -1,0 +1,8 @@
+{
+ "kind": "computer",
+ "view": "memory/cell",
+ "title": "One bit, written, kept and read",
+ "hint": "Switch from SRAM to DRAM and compare the reading.",
+ "wide": true,
+ "data": {}
+}

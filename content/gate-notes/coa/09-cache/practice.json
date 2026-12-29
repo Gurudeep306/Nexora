@@ -1,0 +1,1497 @@
+[
+ {
+  "id": "nx-coa-09-01-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Memory is byte addressable. A block holds 32 bytes, and the cache is empty at first and large enough for everything. A program reads the bytes at 60, 64, 70, 90, 100, 63, 127. How many of these reads miss?",
+  "answer": 3,
+  "solution": [
+   "Divide by 32 and drop the remainder: blocks 1, 2, 2, 2, 3, 1, 3.",
+   "Block 1, block 2 and block 3 miss once each. Every other read hits."
+  ],
+  "concept": "Turn addresses into blocks, then count the new ones.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "The addresses are all different, but several share a block."
+   },
+   {
+    "answer": 4,
+    "why": "63 is in the same block as 60: both are between 32 and 63."
+   }
+  ],
+  "blocks": [
+   "fig-guess",
+   "ex-blocks"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-01-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "`for (i = 0; i < 1000; i++) sum = sum + a[i];` runs from memory, with a cache for instructions and data. Which of these are examples of **temporal** locality?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`sum` is read and written in every round"
+   },
+   {
+    "l": "B",
+    "t": "`a[i+1]` is read after `a[i]`"
+   },
+   {
+    "l": "C",
+    "t": "The instructions of the loop are fetched again in every round"
+   },
+   {
+    "l": "D",
+    "t": "The second instruction of the loop is fetched after the first one"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "Temporal means the same address again. `sum` and the instructions of the loop come back in every round.",
+   "`a[i+1]` stands beside `a[i]`, and one instruction beside the other: that is spatial."
+  ],
+  "concept": "The same address again is temporal, the one beside it is spatial.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Each element is read only once. What helps here is that the next one stands beside it."
+   },
+   {
+    "answer": "D",
+    "why": "The next instruction is a neighbour, not the same one again."
+   }
+  ],
+  "blocks": [
+   "trick-locality"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Three tables start at the words 0, 100 and 200. A program reads the first word of each, then the second word of each, and so on: 0, 100, 200, 1, 101, 201, …, up to the 20th word of each table. A block holds 4 words, a block may stand in any line, and the cache has 8 lines. How many of the 60 reads miss?",
+  "answer": 15,
+  "solution": [
+   "All three starts are multiples of 4, so each table fills whole blocks: $20/4 = 5$ blocks.",
+   "Three blocks are in use at a time, and there are 8 lines. Nothing is thrown out while it is in use.",
+   "$3 \\times 5 = 15$ misses."
+  ],
+  "concept": "Several runs can share a cache if each has a line for its block.",
+  "common_wrong": [
+   {
+    "answer": 60,
+    "why": "That would be right if the tables threw each other out. With 8 lines they do not."
+   },
+   {
+    "answer": 5,
+    "why": "That is one table. There are three."
+   }
+  ],
+  "blocks": [
+   "ex-two-runs",
+   "ex-blocks"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-01-q04",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "The size of a cache stays the same, but its blocks become twice as large. Which statements hold for **every** program?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The number of lines is halved"
+   },
+   {
+    "l": "B",
+    "t": "A miss brings more bytes from memory"
+   },
+   {
+    "l": "C",
+    "t": "The miss rate falls"
+   },
+   {
+    "l": "D",
+    "t": "The hit rate falls"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "Lines are the size of the cache divided by the size of a block, so half as many are left.",
+   "One miss fetches one block, and that is now twice as large.",
+   "The miss rate falls for a run of neighbours and rises when many places are in use. It depends on the program."
+  ],
+  "concept": "Lines and penalty follow from the sizes; the miss rate depends on the program.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "True for one pass over an array. A program that uses many places at once loses lines and may miss more."
+   },
+   {
+    "answer": "D",
+    "why": "It may fall or rise, depending on the program."
+   }
+  ],
+  "blocks": [
+   "fig-blocks",
+   "trick-block-size",
+   "ex-big-blocks"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A program reads 256 words in a row. The cache is empty at first. A trip to memory takes 60 ns to start and then 3 ns for every word of the block. How many **nanoseconds** do all the trips take together if a block has 16 words?",
+  "answer": 1728,
+  "solution": [
+   "$256/16 = 16$ blocks, so 16 misses.",
+   "One trip takes $60 + 16 \\times 3 = 108$ ns.",
+   "$16 \\times 108 = 1728$ ns."
+  ],
+  "concept": "Misses times penalty, and the penalty grows with the block.",
+  "common_wrong": [
+   {
+    "answer": 1008,
+    "why": "That is $16 \\times 63$: only one word is carried per trip. The whole block has to come."
+   },
+   {
+    "answer": 16128,
+    "why": "That is a trip of 63 ns for each of the 256 words, as if there were no cache."
+   }
+  ],
+  "blocks": [
+   "ex-penalty",
+   "ex-walk"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A byte addressable machine has 16 GB of main memory and a direct mapped cache of 256 KB with blocks of 128 bytes. How many bits does the tag have?",
+  "answer": 16,
+  "solution": [
+   "16 GB are $2^{34}$ bytes, so an address has 34 bits.",
+   "Offset 7 bits, $2^{18}/2^7 = 2^{11}$ lines: index 11 bits.",
+   "$34 - 11 - 7 = 16$. Shorter: $\\log_2(2^{34}/2^{18}) = 16$."
+  ],
+  "concept": "The tag is the address without index and offset.",
+  "common_wrong": [
+   {
+    "answer": 11,
+    "why": "That is the index."
+   },
+   {
+    "answer": 27,
+    "why": "The offset was taken away, but not the index."
+   }
+  ],
+  "blocks": [
+   "trick-tag",
+   "ex-fields"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-02-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A direct mapped cache of 2 KB has blocks of 32 bytes. Addresses have 16 bits and name bytes. To which line (in decimal) does the address `0x4B6D` go?",
+  "answer": 27,
+  "solution": [
+   "Offset 5 bits, $2^{11}/2^5 = 64$ lines: index 6 bits, tag 5 bits.",
+   "`0x4B6D` = 01001 011011 01101.",
+   "The middle is 011011 = 27."
+  ],
+  "concept": "Write the address in binary when a cut falls inside a hex digit.",
+  "common_wrong": [
+   {
+    "answer": 182,
+    "why": "That is `B6`, cut between the digits. The offset has 5 bits, not 4."
+   },
+   {
+    "answer": 603,
+    "why": "That is the number of the block. Take it mod 64."
+   }
+  ],
+  "blocks": [
+   "fig-split",
+   "ex-next"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-02-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A direct mapped cache keeps its size, but its blocks become four times as large. The memory stays the same. What happens?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The offset gets 2 bits longer"
+   },
+   {
+    "l": "B",
+    "t": "The index gets 2 bits shorter"
+   },
+   {
+    "l": "C",
+    "t": "The tag gets 2 bits shorter"
+   },
+   {
+    "l": "D",
+    "t": "The tag memory of the whole cache shrinks"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "Four times the bytes in a block: 2 more offset bits.",
+   "A quarter of the lines: 2 fewer index bits.",
+   "The tag is $\\log_2$(memory ÷ cache) and stays. There are four times fewer of them, so all tags together shrink."
+  ],
+  "concept": "Offset and index share the bits of the cache size; the tag does not move.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Offset and index change by the same 2 bits in opposite directions. Nothing is left for the tag."
+   }
+  ],
+  "blocks": [
+   "fig-fields",
+   "trick-tag"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-02-q04",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "A direct mapped cache has 16 lines. Which of these blocks go to the same line as block 37?",
+  "options": [
+   {
+    "l": "A",
+    "t": "5"
+   },
+   {
+    "l": "B",
+    "t": "21"
+   },
+   {
+    "l": "C",
+    "t": "42"
+   },
+   {
+    "l": "D",
+    "t": "101"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "$37 \\bmod 16 = 5$.",
+   "$5 \\bmod 16 = 5$, $21 \\bmod 16 = 5$, $42 \\bmod 16 = 10$, $101 \\bmod 16 = 5$."
+  ],
+  "concept": "Same remainder, same line.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "42 − 37 = 5 is not a multiple of 16."
+   }
+  ],
+  "blocks": [
+   "fig-wrap",
+   "ex-rivals"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-02-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A machine has 1 MB of byte addressable memory and a direct mapped cache with blocks of 32 bytes. The byte at `0x90598` goes to line 44. What is the largest possible size of the cache in KB?",
+  "answer": 64,
+  "solution": [
+   "`0x90598` = 1001 0000 0101 1001 1000. Cut off 5 bits for the offset: 1001 0000 0101 100.",
+   "44 is 101100. Above it stand five zeros, then a 1: 1001 **00000** 101100.",
+   "So the index has at most $6 + 5 = 11$ bits, and the cache $2^{11} \\times 2^5 = 2^{16}$ bytes."
+  ],
+  "concept": "An index may begin with zeros.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "That takes only the 6 bits of 44. Five zeros above it can belong to the index too."
+   },
+   {
+    "answer": 128,
+    "why": "With 12 index bits the line would be 2092, not 44."
+   }
+  ],
+  "blocks": [
+   "trick-zeros",
+   "ex-largest"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-03-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "An 8-way set associative cache holds 1 MB in blocks of 64 bytes. Addresses have 34 bits and name bytes. How many bits does the **index** have?",
+  "answer": 11,
+  "solution": [
+   "$2^{20}/2^6 = 2^{14}$ lines.",
+   "$2^{14}/8 = 2^{11}$ sets.",
+   "To name a set takes 11 bits."
+  ],
+  "concept": "The index names a set, so divide the lines by the ways.",
+  "common_wrong": [
+   {
+    "answer": 14,
+    "why": "That would name a line. The address names only the set."
+   },
+   {
+    "answer": 17,
+    "why": "That is the length of the tag, or of index and offset together."
+   }
+  ],
+  "blocks": [
+   "fig-sets",
+   "ex-sets"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-03-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A 4-way cache of 16 KB has blocks of 64 bytes and byte addresses. Which of these addresses go to the same set as `0x12C40`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`0x22C7F`"
+   },
+   {
+    "l": "B",
+    "t": "`0x12C80`"
+   },
+   {
+    "l": "C",
+    "t": "`0x00C5A`"
+   },
+   {
+    "l": "D",
+    "t": "`0x13C40`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "One way has 4 KB: the last 12 bits are index and offset, that is three hex digits.",
+   "`C40` = 110001 000000: set 49.",
+   "`C7F` and `C5A` also begin with 110001. `C80` begins with 110010: set 50. The digits in front are the tag."
+  ],
+  "concept": "Only the index bits decide the set.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`C80` is 64 bytes further: the next block, so the next set."
+   }
+  ],
+  "blocks": [
+   "trick-same-set",
+   "ex-set-split"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-03-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Addresses have 34 bits, a set associative cache holds 128 KB, and each tag has 20 bits. How many lines are in a set?",
+  "answer": 8,
+  "solution": [
+   "Index and offset together: $34 - 20 = 14$ bits, so one way has 16 KB.",
+   "$128 / 16 = 8$ ways."
+  ],
+  "concept": "The cache is as many times one way as it has ways.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "That is $\\log_2 8$, the number of extra tag bits."
+   }
+  ],
+  "blocks": [
+   "ex-back",
+   "trick-one-way"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-03-q04",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "A cache changes from 2 to 4 ways. Its capacity and its blocks stay the same. What is true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The tag is one bit longer"
+   },
+   {
+    "l": "B",
+    "t": "The index is one bit shorter"
+   },
+   {
+    "l": "C",
+    "t": "The offset is one bit shorter"
+   },
+   {
+    "l": "D",
+    "t": "Twice as many tags are compared for each access"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "Half as many sets: the index loses one bit, the tag gets it.",
+   "The offset depends on the block only.",
+   "All 4 tags of the set are compared instead of 2."
+  ],
+  "concept": "Doubling the ways moves one bit from the index to the tag.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "The block has not changed, so its bytes are named by as many bits as before."
+   }
+  ],
+  "blocks": [
+   "fig-fold",
+   "ex-unchanged"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-03-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A 4-way cache has 64 lines, numbered 0 to 63, set after set. What is the **smallest** number of a line that may hold block 100 of memory?",
+  "answer": 16,
+  "solution": [
+   "$64/4 = 16$ sets.",
+   "$100 \\bmod 16 = 4$, so set 4.",
+   "Its lines are $4 \\times 4 = 16$ to 19."
+  ],
+  "concept": "Set = block mod sets, and set s begins at line s · k.",
+  "common_wrong": [
+   {
+    "answer": 36,
+    "why": "That is $100 \\bmod 64$, as if the cache were direct mapped."
+   },
+   {
+    "answer": 4,
+    "why": "That is the set. Four sets with 4 lines each come before it."
+   }
+  ],
+  "blocks": [
+   "ex-which",
+   "fig-which"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-04-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A 2-way set associative cache has 8 lines, is empty at first and uses LRU. The blocks 5, 1, 5, 9, 1, 2, 6, 5, 2, 9 are read in this order. How many reads miss?",
+  "answer": 8,
+  "solution": [
+   "4 sets. Set 1 sees 5, 1, 5, 9, 1, 5, 9 and set 2 sees 2, 6, 2.",
+   "Set 1: 5 and 1 miss, 5 hits. 9 pushes out 1, 1 pushes out 5, 5 pushes out 9, 9 pushes out 1: 6 misses.",
+   "Set 2: 2 and 6 miss, 2 hits: 2 misses."
+  ],
+  "concept": "Split the list by sets, then run each set alone.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "That is FIFO: in set 1 block 5 would leave first, and 1 and 9 would hit later. The rule is LRU."
+   },
+   {
+    "answer": 5,
+    "why": "Only 5 different blocks are used, but some of them come back after they were pushed out."
+   }
+  ],
+  "blocks": [
+   "fig-leaves",
+   "ex-in-sets"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-04-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A fully associative cache has 3 lines and uses **FIFO**. How many of the reads 3, 1, 4, 3, 5, 3, 1, 4 miss?",
+  "answer": 7,
+  "solution": [
+   "3, 1, 4 miss, then 3 hits. The queue stays 3, 1, 4.",
+   "5 pushes out 3. Then 3 pushes out 1, 1 pushes out 4, and 4 pushes out 5.",
+   "$3 + 4 = 7$."
+  ],
+  "concept": "FIFO looks only at the arrival.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "That is LRU: there the hit on 3 saves it when 5 comes."
+   }
+  ],
+  "blocks": [
+   "fig-replace",
+   "trap-hit-moves"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-04-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A loop reads 12 different blocks in the same order and runs 100 times. The cache is fully associative and uses LRU. What is the smallest number of lines for a hit rate of 99%?",
+  "answer": 12,
+  "solution": [
+   "Between two uses of a block come the 11 others.",
+   "LRU hits if fewer different blocks came in between than there are lines: $11 < k$, so $k = 12$.",
+   "Then only the first round misses: $12/1200 = 1\\%$."
+  ],
+  "concept": "LRU needs room for the block itself and for all others in between.",
+  "common_wrong": [
+   {
+    "answer": 11,
+    "why": "With 11 lines each block has just been thrown out when it is needed: hit rate 0%."
+   }
+  ],
+  "blocks": [
+   "trick-between",
+   "ex-round"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-04-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A direct mapped cache has 16 lines and is empty at first. The reads 0, 16, 3 are repeated 8 times. How many **conflict** misses are there?",
+  "answer": 14,
+  "solution": [
+   "0 and 16 share line 0 and push each other out: both miss in all 8 rounds, 16 misses. Block 3 misses once.",
+   "17 misses in all. Three blocks fit into 16 lines, so there are no capacity misses.",
+   "$17 - 3 = 14$."
+  ],
+  "concept": "If everything would fit, conflict = misses − different blocks.",
+  "common_wrong": [
+   {
+    "answer": 16,
+    "why": "The first use of 0 and of 16 are first misses, not conflicts."
+   },
+   {
+    "answer": 17,
+    "why": "Those are all misses."
+   }
+  ],
+  "blocks": [
+   "trick-minus-first",
+   "ex-only-conflict"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-04-q05",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A direct mapped cache needs no replacement policy"
+   },
+   {
+    "l": "B",
+    "t": "A fully associative cache with LRU has no conflict misses"
+   },
+   {
+    "l": "C",
+    "t": "With LRU, a fully associative cache may miss more often after it gets more lines"
+   },
+   {
+    "l": "D",
+    "t": "A processor can use the optimal policy if it is fast enough"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "A: a block has one place, so there is nothing to choose.",
+   "B: conflict means that this very cache would hit.",
+   "C: that happens with FIFO. A larger LRU cache holds everything the smaller one holds.",
+   "D: the optimal policy needs the future reads, which nobody knows."
+  ],
+  "concept": "Know what each rule looks at.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Belady’s anomaly belongs to FIFO."
+   },
+   {
+    "answer": "D",
+    "why": "Speed does not help. The information is missing."
+   }
+  ],
+  "blocks": [
+   "ex-more-lines",
+   "fig-compare",
+   "ex-only-capacity"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-05-q01",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "In a write through cache a block can be thrown out without writing it to memory"
+   },
+   {
+    "l": "B",
+    "t": "In a write back cache a write miss can cause a write to memory"
+   },
+   {
+    "l": "C",
+    "t": "In a write back cache every block that leaves is written to memory"
+   },
+   {
+    "l": "D",
+    "t": "Write back must be used with write allocate"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "A: with write through memory has every write already.",
+   "B: the block that leaves may be dirty, and then it goes home first.",
+   "C: only dirty blocks do. A clean one is overwritten.",
+   "D: it is the usual pair, but other pairs work too."
+  ],
+  "concept": "Only a dirty block has to go home.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "The word “every” is wrong. A block that was only read is the same as in memory."
+   },
+   {
+    "answer": "D",
+    "why": "Usual is not the same as necessary."
+   }
+  ],
+  "blocks": [
+   "trick-dirty",
+   "fig-evict"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-05-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A direct mapped write back cache with write allocate has 4 lines and is empty. The program does W 1, R 5, W 5, W 2, R 1, R 6, R 5 (the numbers are blocks). How many blocks are written back to memory during these seven steps?",
+  "answer": 3,
+  "solution": [
+   "Line 1: W 1 makes block 1 dirty. R 5 pushes it out: written back (1). W 5 makes 5 dirty. R 1 pushes it out: written back (2). R 5 pushes out block 1, which is clean this time.",
+   "Line 2: W 2 makes 2 dirty. R 6 pushes it out: written back (3)."
+  ],
+  "concept": "Follow each line, and note whether its block was written.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "When R 5 pushes out block 1 at the end, block 1 was only read since it came back. It is clean."
+   },
+   {
+    "answer": 1,
+    "why": "Read misses push out dirty blocks too."
+   }
+  ],
+  "blocks": [
+   "fig-evict",
+   "ex-statement"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-05-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Beside data and tag, what does a line of a **direct mapped write through** cache need?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A valid bit"
+   },
+   {
+    "l": "B",
+    "t": "A valid bit and a dirty bit"
+   },
+   {
+    "l": "C",
+    "t": "A dirty bit and an LRU bit"
+   },
+   {
+    "l": "D",
+    "t": "A valid bit and an LRU bit"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "The valid bit is always needed: after switching on, the lines hold rubbish.",
+   "No dirty bit: with write through the line is never newer than memory.",
+   "No LRU bit: with one place there is nothing to choose."
+  ],
+  "concept": "Each extra bit belongs to one feature.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The dirty bit belongs to write back."
+   },
+   {
+    "answer": "D",
+    "why": "An order of use matters only if a set has several lines."
+   }
+  ],
+  "blocks": [
+   "trick-dirty"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-05-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A program makes 300 instruction fetches, 100 operand reads and 100 operand writes. A read takes 1 ns on a hit and 11 ns on a miss, a write 2 ns on a hit and 22 ns on a miss. The hit rate is 0.9 for everything. What is the average time of an access in ns?",
+  "answer": 2.4,
+  "solution": [
+   "Reads: $300 + 100 = 400$ of 500, that is 0.8. Their average is $0.9 \\times 1 + 0.1 \\times 11 = 2$ ns.",
+   "Writes: 0.2 of all, average $0.9 \\times 2 + 0.1 \\times 22 = 4$ ns.",
+   "$0.8 \\times 2 + 0.2 \\times 4 = 2.4$ ns."
+  ],
+  "concept": "Fetches are reads. One average for each kind, then weigh them.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "That weighs reads and writes equally. There are four times as many reads."
+   }
+  ],
+  "blocks": [
+   "trick-two-averages",
+   "ex-average"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-05-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A write back cache hits in 3 ns. A miss takes 80 ns more to fetch the block, and 80 ns more again if the block that leaves is dirty. 5% of all accesses miss, and a quarter of the blocks that leave are dirty. What is the average access time in ns?",
+  "answer": 8,
+  "solution": [
+   "A miss costs $80 + 0.25 \\times 80 = 100$ ns on average.",
+   "$3 + 0.05 \\times 100 = 8$ ns."
+  ],
+  "concept": "Put the dirty share into the penalty first.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "That leaves out the time to write dirty blocks back."
+   },
+   {
+    "answer": 11,
+    "why": "That writes back on every miss. Only a quarter of the blocks are dirty."
+   }
+  ],
+  "blocks": [
+   "ex-dirty-share"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-06-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A 4-way set associative write back cache holds 64 KB in blocks of 32 bytes. Addresses have 30 bits. Each line stores its tag, a valid bit, a dirty bit and 2 replacement bits. How large is the tag memory in **Kbits** (1 K = 1024)?",
+  "answer": 40,
+  "solution": [
+   "One way has 16 KB, 14 bits: the tag has $30 - 14 = 16$ bits.",
+   "One entry: $16 + 1 + 1 + 2 = 20$ bits.",
+   "$2^{16}/2^5 = 2$ K lines, so $2 \\times 20 = 40$ Kbits."
+  ],
+  "concept": "Lines times the bits of one entry.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "That is lines divided by 4: only one entry for each set."
+   },
+   {
+    "answer": 32,
+    "why": "The 4 extra bits are missing."
+   }
+  ],
+  "blocks": [
+   "trick-lines-entry",
+   "ex-entry"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-06-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A fully associative cache holds 4 KB in blocks of 64 bytes. Addresses have 32 bits. Which comparators does it need?",
+  "options": [
+   {
+    "l": "A",
+    "t": "1 comparator of 26 bits"
+   },
+   {
+    "l": "B",
+    "t": "64 comparators of 20 bits"
+   },
+   {
+    "l": "C",
+    "t": "64 comparators of 26 bits"
+   },
+   {
+    "l": "D",
+    "t": "26 comparators of 64 bits"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Every line may hold the block: $4096/64 = 64$ lines, 64 comparators.",
+   "No index, offset 6 bits: the tag has $32 - 6 = 26$ bits."
+  ],
+  "concept": "As many comparators as ways, each as wide as the tag.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "One comparator is enough only for a direct mapped cache."
+   },
+   {
+    "answer": "B",
+    "why": "20 bits would be the tag if the cache were direct mapped."
+   }
+  ],
+  "blocks": [
+   "fig-circuit",
+   "ex-directory"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-06-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A cache holds 32 KB in blocks of 64 bytes. Addresses have 32 bits. Each line stores the tag and a valid bit, and all of these together take 10 Kbits (1 K = 1024). How many ways does the cache have?",
+  "answer": 4,
+  "solution": [
+   "$2^{15}/2^6 = 512$ lines.",
+   "$10 \\times 1024 / 512 = 20$ bits for one line, so the tag has 19 bits.",
+   "One way has $2^{32-19} = 8$ KB. $32/8 = 4$ ways."
+  ],
+  "concept": "Divide the tag memory by the lines, then go back from the tag to one way.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "That takes 20 bits for the tag. One of them is the valid bit."
+   }
+  ],
+  "blocks": [
+   "fig-entry",
+   "ex-only-tags"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-06-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "An 8-way cache of 64 KB is used with 32 bit addresses. Comparing $k$ bits takes $k/20$ ns, and an 8-to-1 multiplexer takes 0.75 ns. Nothing else is counted, and the way is chosen after the tags were compared. What is the hit time in ns?",
+  "answer": 1.7,
+  "solution": [
+   "One way has 8 KB, 13 bits: the tag has 19 bits.",
+   "Comparing takes $19/20 = 0.95$ ns.",
+   "$0.95 + 0.75 = 1.7$ ns."
+  ],
+  "concept": "Eight comparators work side by side, so one counts.",
+  "common_wrong": [
+   {
+    "answer": 8.35,
+    "why": "That adds up eight comparisons. They happen at the same time."
+   },
+   {
+    "answer": 1.55,
+    "why": "16 tag bits would be right for a direct mapped cache."
+   }
+  ],
+  "blocks": [
+   "trick-delay",
+   "ex-four-delay"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-06-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "In a 2-way cache, reading a tag takes 0.6 ns and comparing it 1.4 ns more. **At the same time** the data of both ways is read, which takes 1.2 ns. When both are finished, a multiplexer takes 0.5 ns. What is the hit time in ns?",
+  "answer": 2.5,
+  "solution": [
+   "The tag side needs $0.6 + 1.4 = 2.0$ ns, the data side 1.2 ns.",
+   "Both run side by side: the longer one counts, 2.0 ns.",
+   "Then the multiplexer: $2.0 + 0.5 = 2.5$ ns."
+  ],
+  "concept": "Side by side: take the longer one. One after the other: add.",
+  "common_wrong": [
+   {
+    "answer": 3.7,
+    "why": "That adds the reading of the data, but it runs beside the tags."
+   }
+  ],
+  "blocks": [
+   "fig-delay",
+   "trick-delay"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-07-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`int a[1000]` (4 bytes for each element) begins at address `0x2020`. A block has 64 bytes. The array is read once from start to end, and the cache is empty at first. How many misses are there?",
+  "answer": 63,
+  "solution": [
+   "The array takes 4000 bytes. `0x2020` is 32 bytes behind the start of a block.",
+   "Counted from that block, the array fills the bytes 32 to 4031.",
+   "$4031/64 = 62.98$, so the last byte is in block 62. Blocks 0 to 62 are 63 blocks."
+  ],
+  "concept": "Count the blocks that are touched, from the first address to the last.",
+  "common_wrong": [
+   {
+    "answer": 1000,
+    "why": "That would be a miss for each element. A block holds 16 of them."
+   },
+   {
+    "answer": 62.5,
+    "why": "Size divided by block. A block is fetched as a whole, and the array begins in the middle of one."
+   }
+  ],
+  "blocks": [
+   "ex-pass",
+   "trap-start"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-07-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A direct mapped cache holds 2 KB in blocks of 64 bytes and is empty at first. An array of 2304 bytes begins at a block boundary. It is read **twice** from start to end, byte by byte. How many misses are there?",
+  "answer": 44,
+  "solution": [
+   "The array has $2304/64 = 36$ blocks, the cache 32 lines.",
+   "First pass: 36 misses. The last 4 blocks go round and take 4 lines.",
+   "Second pass: in these 4 lines both blocks come back, $2 \\times 4 = 8$ misses. Together 44."
+  ],
+  "concept": "Only the lines that are used twice miss again.",
+  "common_wrong": [
+   {
+    "answer": 72,
+    "why": "That is LRU with free choice. In a direct mapped cache 28 blocks are never disturbed."
+   },
+   {
+    "answer": 40,
+    "why": "In each of the 4 lines two blocks have to come back, not one."
+   }
+  ],
+  "blocks": [
+   "ex-overlap",
+   "fig-pass"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-07-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`int m[128][128]` has 4 bytes for each element and is stored row by row, aligned. The cache is direct mapped with 4 KB and blocks of 32 bytes. $M_1$ is the number of misses if it is read by rows, $M_2$ if it is read by columns, each time from an empty cache. What is $M_1/M_2$?",
+  "answer": 0.125,
+  "solution": [
+   "By rows: 8 elements in a block, so $16384/8 = 2048$ misses.",
+   "A row has 512 bytes, so $4096/512 = 8$ rows find a place. There are 128: by columns everything misses, 16384.",
+   "$2048/16384 = 1/8 = 0.125$."
+  ],
+  "concept": "If a column does not fit, the ratio is 1 ÷ elements in a block.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "That would need a line for one block of each of the 128 rows."
+   }
+  ],
+  "blocks": [
+   "trick-column-fits",
+   "ex-matrix"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-07-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A direct mapped cache holds 1 KB in blocks of 16 bytes and is empty at first. The bytes X = `0x1230`, Y = `0x1634` and Z = `0x123C` are read in the order X, Y, Z, and this is done 5 times. How many of the 15 reads miss?",
+  "answer": 11,
+  "solution": [
+   "Without the offset: X and Z are in block `123`, Y in block `163`.",
+   "64 lines: `123` and `163` differ by 64, so they share a line.",
+   "Round 1: three misses, because Y throws out the block before Z reads it.",
+   "From round 2 on, X hits (Z has just brought the block), Y and Z miss: $3 + 4 \\times 2 = 11$."
+  ],
+  "concept": "Find friends and rivals, then follow two rounds.",
+  "common_wrong": [
+   {
+    "answer": 15,
+    "why": "X profits from the round before: Z leaves the block in the cache."
+   },
+   {
+    "answer": 2,
+    "why": "Y and the block of X and Z share a line."
+   }
+  ],
+  "blocks": [
+   "ex-vars",
+   "trick-low-digits"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-07-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "`double A[64][64]` (8 bytes for each element) is stored row by row and begins at address 0. A direct mapped cache holds 4 KB in blocks of 32 bytes. Which elements go to the **same line** as `A[0][0]`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`A[0][3]`"
+   },
+   {
+    "l": "B",
+    "t": "`A[4][0]`"
+   },
+   {
+    "l": "C",
+    "t": "`A[8][0]`"
+   },
+   {
+    "l": "D",
+    "t": "`A[8][5]`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A block has 4 elements, so `A[0][3]` is in the same block as `A[0][0]`.",
+   "A row has 512 bytes. The cache is one way of 4096 bytes: 8 rows further the lines repeat, so `A[8][0]` is a rival.",
+   "`A[4][0]` is only 2048 bytes away, half way round. `A[8][5]` is one block behind `A[8][0]`: line 1."
+  ],
+  "concept": "Same line: the distance is a multiple of one way, give or take the offset.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "2048 bytes are half of the cache, so this is line 64."
+   },
+   {
+    "answer": "D",
+    "why": "Element 5 is in the second block of its row."
+   }
+  ],
+  "blocks": [
+   "fig-vars",
+   "ex-rivals"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-08-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A read takes 4 ns if it hits in the cache and 64 ns **in all** if it misses. The hit rate is 90%. What is the average read time in ns?",
+  "answer": 10,
+  "solution": [
+   "64 ns are the whole time, so a miss takes 60 ns more than a hit.",
+   "$4 + 0.1 \\times 60 = 10$ ns.",
+   "The other way: $0.9 \\times 4 + 0.1 \\times 64 = 3.6 + 6.4 = 10$."
+  ],
+  "concept": "Whole miss time: weigh the two times.",
+  "common_wrong": [
+   {
+    "answer": 10.4,
+    "why": "That adds the 4 ns to a time that contains them already."
+   }
+  ],
+  "blocks": [
+   "trick-look-first",
+   "ex-whole"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-08-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A cache with blocks of 128 bytes hits in 2 ns, with a hit rate of 95%. On a miss, the first word of the block arrives after 40 ns more, and each further word after 4 ns. A word has 64 bits. What is the average access time in ns, if the processor waits for the whole block?",
+  "answer": 7,
+  "solution": [
+   "$128/8 = 16$ words in a block.",
+   "Penalty: $40 + 15 \\times 4 = 100$ ns.",
+   "$2 + 0.05 \\times 100 = 7$ ns."
+  ],
+  "concept": "Build the penalty first: one first word, the rest follow.",
+  "common_wrong": [
+   {
+    "answer": 7.2,
+    "why": "That counts 16 further words. The first one is in the 40 ns."
+   },
+   {
+    "answer": 4,
+    "why": "That stops after the first word. The question says the whole block."
+   }
+  ],
+  "blocks": [
+   "ex-first-word",
+   "trap-first"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-08-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A processor has a CPI of 1.2 if nothing misses. 40% of the instructions load or store. 2% of the instruction fetches and 4% of the data accesses miss. Each miss costs 50 cycles. What is the CPI with misses?",
+  "answer": 3,
+  "solution": [
+   "Fetches: $1 \\times 0.02 \\times 50 = 1$ cycle for each instruction.",
+   "Data: $0.4 \\times 0.04 \\times 50 = 0.8$ cycles.",
+   "$1.2 + 1 + 0.8 = 3$."
+  ],
+  "concept": "Accesses per instruction × miss rate × penalty, for fetches and for data.",
+  "common_wrong": [
+   {
+    "answer": 4.2,
+    "why": "That lets every instruction go for data. Only 40% do."
+   },
+   {
+    "answer": 2,
+    "why": "The misses of the fetches are missing."
+   }
+  ],
+  "blocks": [
+   "ex-cpi"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-08-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A cache hits in 3 ns with a hit rate of 0.92, and a miss costs 50 ns more. A larger cache would hit in 5 ns, with the same penalty. What is the smallest hit rate for which the larger cache is **not slower** on average?",
+  "answer": 0.96,
+  "solution": [
+   "A hit takes 2 ns more. That must be saved by misses: $2/50 = 0.04$.",
+   "$0.92 + 0.04 = 0.96$. Check: $3 + 0.08 \\times 50 = 7$ and $5 + 0.04 \\times 50 = 7$."
+  ],
+  "concept": "Extra hit time ÷ penalty = how far the miss rate must fall.",
+  "common_wrong": [
+   {
+    "answer": 0.04,
+    "why": "That is the miss rate. The hit rate is asked."
+   }
+  ],
+  "blocks": [
+   "trick-budget",
+   "ex-target"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-08-q05",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A cache hits in 2 ns, the miss rate is 5% and the miss penalty 80 ns. Which single change makes the average access time shortest?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Hit time 1 ns instead of 2 ns"
+   },
+   {
+    "l": "B",
+    "t": "Miss rate 2.5% instead of 5%"
+   },
+   {
+    "l": "C",
+    "t": "Miss penalty 60 ns instead of 80 ns"
+   },
+   {
+    "l": "D",
+    "t": "Hit rate 96% instead of 95%"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Now: $2 + 0.05 \\times 80 = 6$ ns.",
+   "A: 5 ns. B: $2 + 0.025 \\times 80 = 4$ ns. C: $2 + 0.05 \\times 60 = 5$ ns. D: $2 + 0.04 \\times 80 = 5.2$ ns."
+  ],
+  "concept": "Look which part of the sum is largest, and what the change does to it.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Halving the hit time saves 1 ns, but misses cost 4 ns on average."
+   }
+  ],
+  "blocks": [
+   "fig-average",
+   "ex-max-penalty"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-09-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "An L1 cache takes 2 cycles and hits in 95% of the accesses. An L2 cache takes 8 cycles **more** and hits in 75% of the accesses that reach it. Memory takes 200 cycles more. What is the average access time in cycles?",
+  "answer": 4.9,
+  "solution": [
+   "A miss in L1 costs $8 + 0.25 \\times 200 = 58$ cycles on average.",
+   "$2 + 0.05 \\times 58 = 4.9$ cycles."
+  ],
+  "concept": "From the inside out: the average of L2 is the penalty of L1.",
+  "common_wrong": [
+   {
+    "answer": 52.4,
+    "why": "That takes the 25% of all accesses. Only 5% of them ever reach L2."
+   }
+  ],
+  "blocks": [
+   "trick-inside-out",
+   "ex-inside-out"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-09-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "75% of all memory accesses are instruction fetches, the rest are data accesses. The I-cache misses 2%, the D-cache 10%. Both take 1 ns. Both send their misses to one L2, which adds 10 ns and misses 20% of what it sees. Memory adds 100 ns. What is the average access time in ns?",
+  "answer": 2.2,
+  "solution": [
+   "Miss rate of the first level: $0.75 \\times 0.02 + 0.25 \\times 0.10 = 0.04$.",
+   "A miss there costs $10 + 0.2 \\times 100 = 30$ ns.",
+   "$1 + 0.04 \\times 30 = 2.2$ ns."
+  ],
+  "concept": "Mix the two miss rates first. The bracket is the same for both.",
+  "common_wrong": [
+   {
+    "answer": 2.8,
+    "why": "That takes the plain middle of 2% and 10%. Fetches are three times as many."
+   }
+  ],
+  "blocks": [
+   "trick-inside-out"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-09-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A program makes 1.6 memory accesses per instruction. L1 misses 5% of them. L2 has 6 misses per 1000 instructions. What is the local miss rate of L2 (up to 3 decimal places)?",
+  "answer": 0.075,
+  "solution": [
+   "For 1000 instructions: 1600 accesses.",
+   "$1600 \\times 0.05 = 80$ of them reach L2.",
+   "$6/80 = 0.075$."
+  ],
+  "concept": "Local miss rate: divide by what reaches the level.",
+  "common_wrong": [
+   {
+    "answer": 0.12,
+    "why": "That forgets the 1.6 accesses per instruction."
+   }
+  ],
+  "blocks": [
+   "trick-thousand",
+   "ex-local"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-09-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "For 1000 instructions, L1 has 30 misses. L2 misses 20% of the accesses that reach it. A look into L2 costs 12 cycles, and a trip to memory 150 cycles more. How many cycles does an instruction lose to misses on average?",
+  "answer": 1.26,
+  "solution": [
+   "All 30 misses ask L2: $30 \\times 12 = 360$ cycles.",
+   "$0.2 \\times 30 = 6$ go on to memory: $6 \\times 150 = 900$ cycles.",
+   "$(360 + 900)/1000 = 1.26$ cycles."
+  ],
+  "concept": "Every miss of L1 pays for L2. Only the misses of L2 pay for memory.",
+  "common_wrong": [
+   {
+    "answer": 1.188,
+    "why": "That charges the 12 cycles only to the 24 hits in L2. The 6 misses looked there as well."
+   }
+  ],
+  "blocks": [
+   "ex-stall"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-09-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Blocks have 8 words in L1 and 32 words in L2. The bus from memory to L2 carries 8 words, the bus from L2 to L1 carries 4. L1, L2 and memory take 2, 10 and 100 ns for one access. Each piece is read in one level and then written in the next, one piece after the other. An access misses in both caches. How many ns do the transfers take, first into L2 and then into L1?",
+  "answer": 464,
+  "solution": [
+   "Memory to L2: $32/8 = 4$ pieces, $4 \\times (100 + 10) = 440$ ns.",
+   "L2 to L1: $8/4 = 2$ pieces, $2 \\times (10 + 2) = 24$ ns.",
+   "$440 + 24 = 464$ ns."
+  ],
+  "concept": "Pieces × (read there + write here), once for each bus.",
+  "common_wrong": [
+   {
+    "answer": 134,
+    "why": "That brings only the 8 words that L1 needs. L2 takes its whole block."
+   },
+   {
+    "answer": 452,
+    "why": "The second move has two pieces, because its bus is only 4 words wide."
+   }
+  ],
+  "blocks": [
+   "trick-pieces",
+   "ex-both-ways"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-09-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "L2 is inclusive: it contains every block that is in L1. L1 is a write back cache, and L2 is larger than L1. Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A block that is not in L2 is not in L1 either."
+   },
+   {
+    "l": "B",
+    "t": "For every block in L1, L2 holds the same, newest contents."
+   },
+   {
+    "l": "C",
+    "t": "If L2 throws out a block that L1 holds, L1 must give it up too."
+   },
+   {
+    "l": "D",
+    "t": "Together, both can hold as many different blocks as L1 has lines plus L2 has lines."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A is the same rule read backwards: true.",
+   "B: after a write, only L1 has the new value. L2 is told later: false.",
+   "C: otherwise L1 would have a block that is not in L2: true.",
+   "D: the blocks of L1 are all in L2, so L2 alone sets the number: false."
+  ],
+  "concept": "Inclusion says which blocks are there, not whether their contents are new.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "This would need write through. With write back, the copy in L2 may be old."
+   }
+  ],
+  "blocks": [
+   "trick-there-or-new",
+   "ex-exclusive"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-09-09-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "L1 has 2 lines and L2 has 3 lines. In both, a block may stand in any line, and LRU chooses which block leaves. L2 only sees the accesses that miss in L1. L2 is inclusive: what it throws out, L1 drops as well. Both are empty. The program reads the blocks 1, 2, 1, 3, 1, 4, 1. How many of these reads go to memory?",
+  "answer": 5,
+  "solution": [
+   "1 and 2 come from memory. The next 1 hits in L1, and L2 does not see it.",
+   "3 comes from memory, and 1 hits in L1 again. In L2, block 1 is still the oldest.",
+   "4 comes from memory. L2 throws out 1, so L1 drops 1 too, although it was just used.",
+   "The last 1 comes from memory: 1, 2, 3, 4, 1 are 5 reads."
+  ],
+  "concept": "A block that is busy in L1 looks old to L2.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "That lets L1 keep block 1 after L2 has thrown it out."
+   }
+  ],
+  "blocks": [
+   "fig-two",
+   "ex-same-size"
+  ],
+  "source": "nexora"
+ }
+]

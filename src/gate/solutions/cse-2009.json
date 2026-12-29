@@ -449,7 +449,8 @@
       "pitfalls": [
         "Treating 256 K-bytes as 256 K-bits."
       ],
-      "verification": "Organisation: 8 chips in parallel make a 32K × 8 bank (32 KB); 256/32 = 8 banks; 8 × 8 = 64."
+      "verification": "Organisation: 8 chips in parallel make a 32K × 8 bank (32 KB); 256/32 = 8 banks; 8 × 8 = 64.",
+      "shortcut": "Bits by bits: $256\\text{K} \\cdot 8 / (32\\text{K} \\cdot 1) = 8 \\cdot 8 = 64$, option (C).\n\n- **Works when:** the chips fit without a rest in width and depth.\n- **Fails when:** decoders are asked. For them you need the 8 rows, not the 64 chips."
     },
     "cse-2009-cs-8": {
       "approach": "Interrupts are sampled at instruction boundaries so that the interrupted program can resume from a clean, precisely defined state.",
@@ -504,7 +505,8 @@
           "reason": "Checking at fixed time intervals describes polling with a timer, not interrupt handling."
         }
       ],
-      "verification": "Standard instruction-cycle flowchart: fetch → execute → check for interrupt."
+      "verification": "Standard instruction-cycle flowchart: fetch → execute → check for interrupt.",
+      "shortcut": "The instruction is never cut in half. So the only right moment is **after it is finished**: (C).\n\n- **Works when:** the question speaks of ordinary interrupts from devices.\n- **Fails when:** it is a page fault. That is raised in the middle of an instruction, which is then started again."
     },
     "cse-2009-cs-9": {
       "approach": "Belady's anomaly (more frames → more faults) can only happen for policies that are not stack algorithms; FIFO is the classic non-stack policy.",
@@ -2012,7 +2014,8 @@
         "The second-iteration I1 must wait for S4 to be free at 15 even though it finishes S3 at 12.",
         "The standard solution assumes buffers between stages, so an instance that finishes a stage early may wait without blocking that stage."
       ],
-      "verification": "S4 timeline is gap-free from cycle 8: 8 + (2+3+2) + (1+2+3+2) = 8 + 7 + 8 = 23."
+      "verification": "S4 timeline is gap-free from cycle 8: 8 + (2+3+2) + (1+2+3+2) = 8 + 7 + 8 = 23.",
+      "shortcut": "Eight rows, “left, up, larger, plus own”. The corner gives **23**, option (B). Twice the 15 of one round is 30, which is the trap (D).\n\n- **Works when:** a finished instruction waits beside its stage.\n- **Fails when:** it blocks the stage: that gives 25, which is no option."
     },
     "cse-2009-cs-29": {
       "approach": "With 16 blocks and 4 ways there are 4 sets; block b maps to set b mod 4. Simulate LRU per set; only sets that overflow matter.",
@@ -2337,6 +2340,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "4 sets, 4 ways. Test each option against the later blocks of its set (mod 4). 216 is in set 0, and after it come 8, 48, 32, 92: four different ones. So 216 is gone: D.\n\n- **Works when:** LRU, and you ask whether one block is still there.\n- **Fails when:** you count later blocks of other sets too. Only the same set matters.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -4553,7 +4557,8 @@
       "pitfalls": [
         "Using 10 surfaces instead of 20 — each platter has 2 recording surfaces."
       ],
-      "verification": "Reverse: $505037 = 400 \\cdot 1260 + 1037$; $1037 = 16 \\cdot 63 + 29$ ⇒ ⟨400,16,29⟩ ✓."
+      "verification": "Reverse: $505037 = 400 \\cdot 1260 + 1037$; $1037 = 16 \\cdot 63 + 29$ ⇒ ⟨400,16,29⟩ ✓.",
+      "shortcut": "Clock reading: $(400 \\times 20 + 16) \\times 63 + 29$. Last digits are enough: $8016 \\times 63$ ends in 8, plus 29 ends in 7. Only option (C).\n\n- **Works when:** the options have different last digits.\n- **Fails when:** sectors are numbered from 1. Then subtract 1 first."
     },
     "cse-2009-cs-52": {
       "approach": "Invert the mixed-radix numbering: divide by 1260 for the cylinder, then the remainder by 63 for the surface; the last remainder is the sector.",
@@ -4615,7 +4620,8 @@
       "pitfalls": [
         "Counting from 1: the 0th sector is ⟨0,0,0⟩, so the 1039th sector has number 1039."
       ],
-      "verification": "$0\\cdot1260 + 16\\cdot63 + 31 = 1039$ ✓."
+      "verification": "$0\\cdot1260 + 16\\cdot63 + 31 = 1039$ ✓.",
+      "shortcut": "$1039 = 16 \\times 63 + 31$: 16 full tracks and 31 sectors. 16 is less than 20 surfaces, so cylinder 0: option (C).\n\n- **Works when:** the number is smaller than one cylinder.\n- **Fails when:** the tracks reach 20. Then divide by the surfaces as well."
     },
     "cse-2009-cs-53": {
       "approach": "Standard LCS recurrence: if the last characters match, extend the LCS of both prefixes by 1; otherwise drop the last character of one sequence or the other and take the better result.",

@@ -1,0 +1,8 @@
+{
+  "kind": "computer",
+  "view": "today/banks",
+  "title": "While one opens, the others open too",
+  "wide": true,
+  "hint": "Give the chip more banks.",
+  "data": {}
+}

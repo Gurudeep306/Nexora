@@ -1,0 +1,181 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "How many letters fit?",
+ "data": {
+  "steps": [
+   {
+    "title": "One letter fills 10 bits",
+    "why": "Start, 8 data bits, stop.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 10,
+      "ticks": [
+       {
+        "at": 0,
+        "label": "0"
+       },
+       {
+        "at": 10,
+        "label": "10"
+       }
+      ],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "One letter on the line",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 0,
+          "to": 1,
+          "label": "S",
+          "tag": ""
+         },
+         {
+          "id": "b01",
+          "from": 1,
+          "to": 9,
+          "label": "8 data",
+          "tag": ""
+         },
+         {
+          "id": "b02",
+          "from": 9,
+          "to": 10,
+          "label": "E",
+          "tag": "",
+          "tone": "now"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Divide the line by the frame",
+    "why": "Whoever divides by 8 forgets that S and E take time as well.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 10,
+      "ticks": [
+       {
+        "at": 0,
+        "label": "0"
+       },
+       {
+        "at": 10,
+        "label": "10"
+       }
+      ],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "One letter on the line",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 0,
+          "to": 1,
+          "label": "S",
+          "tag": ""
+         },
+         {
+          "id": "b01",
+          "from": 1,
+          "to": 9,
+          "label": "8 data",
+          "tag": ""
+         },
+         {
+          "id": "b02",
+          "from": 9,
+          "to": 10,
+          "label": "E",
+          "tag": "",
+          "tone": "now"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "f",
+      "kind": "formula",
+      "lines": [
+       {
+        "id": "l0",
+        "tex": "9600 / 10 = \\now{960}"
+       }
+      ]
+     }
+    ],
+    "result": "960 letters a second"
+   },
+   {
+    "title": "How much of it is data?",
+    "why": "8 of 10 bits.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 10,
+      "ticks": [
+       {
+        "at": 0,
+        "label": "0"
+       },
+       {
+        "at": 10,
+        "label": "10"
+       }
+      ],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "One letter on the line",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 0,
+          "to": 1,
+          "label": "S",
+          "tag": ""
+         },
+         {
+          "id": "b01",
+          "from": 1,
+          "to": 9,
+          "label": "8 data",
+          "tag": "",
+          "tone": "now"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "f",
+      "kind": "formula",
+      "lines": [
+       {
+        "id": "l0",
+        "tex": "9600 / 10 = 960"
+       },
+       {
+        "id": "l1",
+        "tex": "8 / 10 = \\now{80\\%}"
+       }
+      ]
+     }
+    ],
+    "result": "80% is data"
+   }
+  ]
+ }
+}

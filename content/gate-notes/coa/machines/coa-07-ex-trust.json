@@ -1,0 +1,18 @@
+{
+ "kind": "computer",
+ "view": "hazards/branch",
+ "title": "Fetched on trust",
+ "data": {
+  "stages": [
+   "IF",
+   "ID",
+   "EX",
+   "ME",
+   "WB"
+  ],
+  "decide": "EX",
+  "policy": "guess",
+  "taken": false,
+  "share": 20
+ }
+}

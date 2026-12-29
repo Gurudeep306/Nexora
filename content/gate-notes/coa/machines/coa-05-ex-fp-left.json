@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "fpu/add",
+ "title": "A difference of neighbours",
+ "wide": true,
+ "data": {
+  "tries": [
+   "1.125 - 1"
+  ]
+ }
+}

@@ -1,0 +1,351 @@
+{
+ "kind": "computer",
+ "view": "story/board",
+ "title": "From a room to one chip",
+ "wide": true,
+ "hint": "Follow the same five parts. Only their walls change.",
+ "data": {
+  "wide": {
+   "cols": 42,
+   "rows": 22,
+   "parts": [
+    {
+     "id": "chip",
+     "shape": "group",
+     "at": [
+      0,
+      0,
+      42,
+      14
+     ],
+     "name": "One chip"
+    },
+    {
+     "id": "ctl",
+     "shape": "box",
+     "at": [
+      2,
+      3,
+      17,
+      4.5
+     ],
+     "name": "Control",
+     "hue": "control"
+    },
+    {
+     "id": "alu",
+     "shape": "box",
+     "at": [
+      23,
+      3,
+      17,
+      4.5
+     ],
+     "name": "Arithmetic",
+     "hue": "alu"
+    },
+    {
+     "id": "reg",
+     "shape": "box",
+     "at": [
+      23,
+      9,
+      17,
+      4
+     ],
+     "name": "Registers",
+     "hue": "register"
+    },
+    {
+     "id": "mem",
+     "shape": "box",
+     "at": [
+      2,
+      18,
+      17,
+      4
+     ],
+     "name": "Memory",
+     "hue": "memory"
+    },
+    {
+     "id": "io",
+     "shape": "box",
+     "at": [
+      23,
+      18,
+      17,
+      4
+     ],
+     "name": "Input, output",
+     "hue": "io"
+    }
+   ],
+   "wires": [
+    {
+     "id": "ctl-alu",
+     "pts": [
+      [
+       19,
+       5
+      ],
+      [
+       23,
+       5
+      ]
+     ],
+     "arrow": "end"
+    },
+    {
+     "id": "alu-reg",
+     "pts": [
+      [
+       31,
+       7.5
+      ],
+      [
+       31,
+       9
+      ]
+     ]
+    },
+    {
+     "id": "ctl-mem",
+     "pts": [
+      [
+       10,
+       7.5
+      ],
+      [
+       10,
+       18
+      ]
+     ],
+     "arrow": "both"
+    },
+    {
+     "id": "reg-io",
+     "pts": [
+      [
+       31,
+       13
+      ],
+      [
+       31,
+       18
+      ]
+     ],
+     "arrow": "both"
+    }
+   ]
+  },
+  "narrow": {
+   "cols": 32,
+   "rows": 25,
+   "parts": [
+    {
+     "id": "chip",
+     "shape": "group",
+     "at": [
+      0,
+      0,
+      32,
+      16
+     ],
+     "name": "One chip"
+    },
+    {
+     "id": "ctl",
+     "shape": "box",
+     "at": [
+      1,
+      3,
+      14,
+      4.5
+     ],
+     "name": "Control",
+     "hue": "control"
+    },
+    {
+     "id": "alu",
+     "shape": "box",
+     "at": [
+      17,
+      3,
+      14,
+      4.5
+     ],
+     "name": "Arithmetic",
+     "hue": "alu"
+    },
+    {
+     "id": "reg",
+     "shape": "box",
+     "at": [
+      17,
+      10,
+      14,
+      4
+     ],
+     "name": "Registers",
+     "hue": "register"
+    },
+    {
+     "id": "mem",
+     "shape": "box",
+     "at": [
+      1,
+      20,
+      14,
+      4
+     ],
+     "name": "Memory",
+     "hue": "memory"
+    },
+    {
+     "id": "io",
+     "shape": "box",
+     "at": [
+      17,
+      20,
+      14,
+      4
+     ],
+     "name": "Input, output",
+     "hue": "io"
+    }
+   ],
+   "wires": [
+    {
+     "id": "ctl-alu",
+     "pts": [
+      [
+       15,
+       5
+      ],
+      [
+       17,
+       5
+      ]
+     ],
+     "arrow": "end"
+    },
+    {
+     "id": "alu-reg",
+     "pts": [
+      [
+       24,
+       7.5
+      ],
+      [
+       24,
+       10
+      ]
+     ]
+    },
+    {
+     "id": "ctl-mem",
+     "pts": [
+      [
+       8,
+       7.5
+      ],
+      [
+       8,
+       20
+      ]
+     ],
+     "arrow": "both"
+    },
+    {
+     "id": "reg-io",
+     "pts": [
+      [
+       24,
+       14
+      ],
+      [
+       24,
+       20
+      ]
+     ],
+     "arrow": "both"
+    }
+   ]
+  },
+  "keep": false,
+  "steps": [
+   {
+    "title": "A room: every part in cabinets",
+    "why": "In the 1950s each part fills one or more steel cabinets. Thick cables join them.",
+    "values": {
+     "ctl": "a cabinet",
+     "alu": "a cabinet",
+     "reg": "a cabinet",
+     "mem": "a cabinet",
+     "io": "machines"
+    },
+    "hide": [
+     "chip"
+    ]
+   },
+   {
+    "title": "A cupboard: parts on circuit boards",
+    "why": "Transistors in small cases stand on boards. The parts are the same, and the way between them is shorter.",
+    "values": {
+     "ctl": "some boards",
+     "alu": "some boards",
+     "reg": "some boards",
+     "mem": "rings",
+     "io": "machines"
+    },
+    "hide": [
+     "chip"
+    ]
+   },
+   {
+    "title": "A box: a handful of chips each",
+    "why": "Integrated circuits put many transistors into one case. Now each part is a few of them.",
+    "values": {
+     "ctl": "a few chips",
+     "alu": "a few chips",
+     "reg": "a few chips",
+     "mem": "rings or chips",
+     "io": "machines"
+    },
+    "hide": [
+     "chip"
+    ]
+   },
+   {
+    "title": "1971: the middle fits on one chip",
+    "why": "Control, arithmetic and registers stand on a single piece of silicon: the 4004. That is what microprocessor means.",
+    "values": {
+     "ctl": "inside",
+     "alu": "inside",
+     "reg": "inside",
+     "mem": "other chips",
+     "io": "other chips"
+    },
+    "tones": {
+     "chip": "now"
+    },
+    "result": "One processor in 2,300 transistors"
+   },
+   {
+    "title": "Today: more and more moves in",
+    "why": "Cache, several cores, graphics and the control of the memory have moved onto the chip too. The five parts are still there.",
+    "values": {
+     "ctl": "many",
+     "alu": "many",
+     "reg": "many",
+     "mem": "cache is inside",
+     "io": "partly inside"
+    },
+    "tones": {
+     "chip": "done"
+    }
+   }
+  ]
+ }
+}

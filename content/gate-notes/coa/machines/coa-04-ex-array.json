@@ -1,0 +1,44 @@
+{
+ "kind": "computer",
+ "view": "modes/trail",
+ "title": "An index counted in items",
+ "data": {
+  "regs": {
+   "R1": 3000,
+   "R2": 3
+  },
+  "mem": [
+   {
+    "a": 3000,
+    "v": 5,
+    "name": "a[0]"
+   },
+   {
+    "a": 3008,
+    "v": 6,
+    "name": "a[1]"
+   },
+   {
+    "a": 3016,
+    "v": 7,
+    "name": "a[2]"
+   },
+   {
+    "a": 3024,
+    "v": 8,
+    "name": "a[3]"
+   }
+  ],
+  "cases": [
+   {
+    "name": "Base + index",
+    "text": "LOAD R3, (R1+R2)",
+    "mode": "base-index",
+    "reg": "R1",
+    "index": "R2",
+    "size": 8,
+    "c": "a[i]"
+   }
+  ]
+ }
+}

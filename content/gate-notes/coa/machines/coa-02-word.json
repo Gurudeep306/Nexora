@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "cpu/word",
+ "title": "One word, read in every way",
+ "wide": true,
+ "hint": "Type an instruction or a number. The bits do not tell which one it was.",
+ "data": {
+  "tries": [
+   "ADD R1, R1, R1",
+   "LI R2, 5",
+   "-2",
+   "4681"
+  ]
+ }
+}

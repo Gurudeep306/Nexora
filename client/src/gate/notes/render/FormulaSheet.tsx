@@ -44,7 +44,7 @@ export function FormulaSheet({ node }: { node: DirectiveNode }) {
       chapters={node.sheet ?? NONE}
       keyOf={keyOf}
       find={find}
-      placeholder="Efficiency, 2Tp, window…"
+      placeholder="A word of the formula or its lesson…"
       none="No formula has these words. Try its name, or one symbol."
       action={
         <button type="button" className="fs-btn" aria-pressed={testing} onClick={() => setTesting((t) => !t)}>

@@ -1,0 +1,39 @@
+{
+ "kind": "computer",
+ "view": "formats/grow",
+ "title": "A register with a constant",
+ "data": {
+  "width": 16,
+  "kinds": [
+   {
+    "name": "2 regs",
+    "fields": [
+     {
+      "name": "reg",
+      "bits": 5
+     },
+     {
+      "name": "reg",
+      "bits": 5
+     }
+    ],
+    "used": 50,
+    "min": 0,
+    "max": 60
+   },
+   {
+    "name": "reg + 3 bits",
+    "fields": [
+     {
+      "name": "reg",
+      "bits": 5
+     },
+     {
+      "name": "num",
+      "bits": 3
+     }
+    ]
+   }
+  ]
+ }
+}

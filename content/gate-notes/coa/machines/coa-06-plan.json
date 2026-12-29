@@ -1,0 +1,50 @@
+{
+ "kind": "computer",
+ "view": "control/equation",
+ "title": "When is the hall in use?",
+ "hint": "Read the timetable, then write one sentence with AND and OR.",
+ "wide": true,
+ "data": {
+  "head": "Day",
+  "ask": "Room",
+  "table": {
+   "Mon": [
+    [
+     "Hall"
+    ],
+    [
+     "Maths"
+    ],
+    [
+     "Lab"
+    ]
+   ],
+   "Tue": [
+    [
+     "Hall"
+    ],
+    [
+     "Hall"
+    ],
+    [
+     "Maths"
+    ]
+   ],
+   "Wed": [
+    [
+     "Hall"
+    ],
+    [
+     "Hall"
+    ],
+    [
+     "Lab"
+    ]
+   ]
+  },
+  "signals": [
+   "Hall",
+   "Lab"
+  ]
+ }
+}

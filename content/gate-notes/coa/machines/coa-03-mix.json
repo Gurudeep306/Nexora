@@ -1,0 +1,29 @@
+{
+ "kind": "computer",
+ "view": "speed/mix",
+ "title": "A program is a mix",
+ "wide": true,
+ "hint": "Make a load slower. How far does the average follow?",
+ "data": {
+  "kinds": [
+   {
+    "name": "calculate",
+    "short": "calc.",
+    "cpi": 1,
+    "count": 5
+   },
+   {
+    "name": "load",
+    "cpi": 4,
+    "count": 3
+   },
+   {
+    "name": "jump",
+    "cpi": 2,
+    "count": 2
+   }
+  ],
+  "change": 1,
+  "most": 8
+ }
+}

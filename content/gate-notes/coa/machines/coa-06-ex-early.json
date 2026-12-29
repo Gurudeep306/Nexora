@@ -1,0 +1,28 @@
+{
+ "kind": "computer",
+ "view": "control/order",
+ "title": "Y is read too early",
+ "wide": true,
+ "data": {
+  "line": "ADD R3, R1, R2",
+  "regs": {
+   "1": 5,
+   "2": 7,
+   "3": 0,
+   "4": 9
+  },
+  "steps": [
+   "PCout MARin Read",
+   "WMFC",
+   "MDRout IRin",
+   "RBout SelectY Add Zin",
+   "RAout Yin",
+   "Zout RDin"
+  ],
+  "tries": [
+   "1 2 3 4 5 6",
+   "1 2 3 5 4 6"
+  ],
+  "right": "R3 = 12"
+ }
+}

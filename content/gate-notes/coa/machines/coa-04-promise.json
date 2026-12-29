@@ -1,0 +1,67 @@
+{
+ "kind": "computer",
+ "view": "formats/promise",
+ "title": "One program, two machines",
+ "hint": "Choose what is different in machine B. Will the old program still run?",
+ "wide": true,
+ "data": {
+  "program": [
+   "LI R6, 5",
+   "LI R2, 7",
+   "SLT R3, R6, R2",
+   "ADD R1, R6, R2",
+   "STORE R1, 7",
+   "HALT"
+  ],
+  "changes": [
+   {
+    "name": "a bigger cache",
+    "of": "cache",
+    "was": "32 KB",
+    "now": "256 KB",
+    "built": {
+     "trip": 3
+    }
+   },
+   {
+    "name": "fewer registers",
+    "of": "registers",
+    "was": "8",
+    "now": "4",
+    "built": {
+     "regs": 4
+    }
+   },
+   {
+    "name": "a faster clock",
+    "of": "clock",
+    "was": "1 GHz",
+    "now": "2 GHz",
+    "built": {
+     "ns": 0.5
+    }
+   },
+   {
+    "name": "opcodes exchanged",
+    "of": "opcodes",
+    "was": "ADD 1, SUB 2",
+    "now": "ADD 2, SUB 1",
+    "built": {
+     "swap": [
+      "ADD",
+      "SUB"
+     ]
+    }
+   },
+   {
+    "name": "one instruction less",
+    "of": "instructions",
+    "was": "16, with SLT",
+    "now": "15, no SLT",
+    "built": {
+     "without": "SLT"
+    }
+   }
+  ]
+ }
+}

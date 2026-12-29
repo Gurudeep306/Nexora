@@ -1,0 +1,10 @@
+{
+  "kind": "computer",
+  "view": "modern/spectre",
+  "title": "A trace of something that never happened",
+  "wide": true,
+  "hint": "Watch the cache, not the registers.",
+  "data": {
+    "secret": 75
+  }
+}

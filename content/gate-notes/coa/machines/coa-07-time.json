@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "pipeline/time",
+ "title": "Time for n instructions",
+ "wide": true,
+ "hint": "Change the number of instructions: only the second term grows.",
+ "data": {
+  "tries": [
+   "5 6 11 8",
+   "20 25 15 20 20"
+  ],
+  "latch": 1,
+  "n": 100
+ }
+}

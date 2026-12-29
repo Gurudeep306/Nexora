@@ -1,0 +1,22 @@
+[
+ {
+  "id": "one-address",
+  "name": "One access through TLB, table and cache",
+  "tex": "t = t_{\\text{hit}} + (\\text{TLB miss} \\cdot L + \\text{cache miss}) \\times t_{\\text{memory}}",
+  "when": "the page is in memory, the table has L levels and is not kept in the cache; a miss counts as 1, a hit as 0",
+  "wrong": "only one trip when both miss: the table is a trip of its own",
+  "lesson": "whole-machine",
+  "derive": "fig-access",
+  "example": "ex-walk"
+ },
+ {
+  "id": "whole-cpi",
+  "name": "CPI with every reason to wait",
+  "tex": "\\text{CPI} = 1 + \\sum \\text{share of instructions} \\times \\text{cycles lost}",
+  "when": "a full pipeline finishes one instruction in a cycle; fetches miss for all instructions, data only for loads and stores",
+  "wrong": "0.3 accesses for each instruction: the fetch is forgotten",
+  "lesson": "whole-machine",
+  "derive": "fig-cost",
+  "example": "ex-cpi"
+ }
+]

@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "io/share",
+ "title": "Every 200 µs",
+ "data": {
+  "unit": "µs",
+  "period": 200,
+  "parts": [
+   {
+    "name": "Overhead",
+    "takes": 30
+   }
+  ]
+ }
+}

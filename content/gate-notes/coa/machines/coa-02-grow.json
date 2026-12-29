@@ -1,0 +1,19 @@
+{
+ "kind": "computer",
+ "view": "cpu/grow",
+ "title": "The computer grows, part by part",
+ "wide": true,
+ "hint": "Tap a part to go back to the moment when it was added.",
+ "data": {
+  "lines": [
+   "LOAD R1, 6",
+   "LOAD R2, 7",
+   "ADD R3, R1, R2",
+   "STORE R3, 5",
+   "HALT",
+   "0",
+   "30",
+   "12"
+  ]
+ }
+}
