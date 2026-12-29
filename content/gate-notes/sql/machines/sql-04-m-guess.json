@@ -1,31 +1,31 @@
 {
   "kind": "sql",
   "view": "compare/two",
-  "title": "The course list of Omar, by two roads",
-  "hint": "Nobody asked which courses the department owns. The second query answers exactly that.",
+  "title": "The trains of Meera Nair, by two roads",
+  "hint": "Meera lives in Mumbai. That does not say which trains Meera takes.",
   "data": {
-    "db": "college",
+    "db": "railway",
     "names": [
-      "Through enrolled",
-      "Through dept_id"
+      "Through booking",
+      "Through the city"
     ],
     "asks": {
-      "a": "SELECT s.name, c.title\nFROM student s\nJOIN enrolled e ON e.roll = s.roll\nJOIN course c ON c.course_id = e.course_id\nWHERE s.name = 'Omar'",
-      "b": "SELECT s.name, c.title\nFROM student s\nJOIN course c ON c.dept_id = s.dept_id\nWHERE s.name = 'Omar'"
+      "a": "SELECT t.train_no, t.name\nFROM passenger p\nJOIN booking b ON b.pid = p.pid\nJOIN train t ON t.train_no = b.train_no\nWHERE p.name = 'Meera Nair'",
+      "b": "SELECT t.train_no, t.name\nFROM passenger p\nJOIN station s ON s.city = p.city\nJOIN train t ON t.from_code = s.code\nWHERE p.name = 'Meera Nair'"
     },
     "lit": [
       [
-        "e.roll = s.roll",
-        "c.course_id = e.course_id"
+        "b.pid = p.pid",
+        "t.train_no = b.train_no"
       ],
       [
-        "c.dept_id = s.dept_id"
+        "s.city = p.city"
       ]
     ],
     "say": [
-      "The table enrolled says who takes what. Omar has one row in it.",
-      "student and course both have a dept_id, so they can be joined directly. It runs without an error.",
-      "The second list holds every course of his department. He never chose Robotics."
+      "The table booking says who takes which train. Meera has two rows in it.",
+      "passenger and station both have a city, so they can be joined. It runs without an error.",
+      "The second list holds every train that starts where Meera lives. Meera has booked none of them."
     ]
   }
 }

@@ -5,91 +5,93 @@
   "hint": "Choose another question. The tables stay where they are, the path changes.",
   "wide": true,
   "data": {
-    "db": "college",
+    "db": "railway",
     "places": {
-      "student": [
+      "passenger": [
         0,
         0
       ],
-      "enrolled": [
+      "booking": [
         1,
         0
       ],
-      "course": [
+      "run": [
         2,
         0
       ],
-      "department": [
+      "payment": [
+        0,
+        1
+      ],
+      "station": [
         1,
         1
       ],
-      "teacher": [
+      "train": [
         2,
         1
       ]
     },
-    "short": {
-      "department": "dept"
-    },
     "asks": {
       "keys": "SELECT r.relname, a.attname, f.relname, b.attname\nFROM pg_constraint c\nJOIN pg_class r ON r.oid = c.conrelid\nJOIN pg_class f ON f.oid = c.confrelid\nJOIN pg_attribute a ON a.attrelid = r.oid AND a.attnum = c.conkey[1]\nJOIN pg_attribute b ON b.attrelid = f.oid AND b.attnum = c.confkey[1]\nWHERE c.contype = 'f'\nORDER BY 1, 2",
-      "a": "SELECT s.name\nFROM student s\nJOIN enrolled e ON e.roll = s.roll\nJOIN course c ON c.course_id = e.course_id\nWHERE c.title = 'Databases'",
-      "b": "SELECT s.name, c.title\nFROM student s\nJOIN enrolled e ON e.roll = s.roll\nJOIN course c ON c.course_id = e.course_id\nJOIN teacher t ON t.teacher_id = c.teacher_id\nWHERE t.name = 'Meera'",
-      "c": "SELECT DISTINCT d.building\nFROM course c\nJOIN enrolled e ON e.course_id = c.course_id\nJOIN student s ON s.roll = e.roll\nJOIN department d ON d.dept_id = s.dept_id\nWHERE c.title = 'Databases'",
-      "d": "SELECT t.name, d.building\nFROM teacher t\nJOIN department d ON d.dept_id = t.dept_id"
+      "a": "SELECT p.name, r.seats_left\nFROM passenger p\nJOIN booking b ON b.pid = p.pid\nJOIN run r ON r.train_no = b.train_no AND r.day = b.day\nJOIN train t ON t.train_no = r.train_no\nWHERE t.name = 'Western Night'",
+      "b": "SELECT DISTINCT s.city\nFROM passenger p\nJOIN booking b ON b.pid = p.pid\nJOIN run r ON r.train_no = b.train_no AND r.day = b.day\nJOIN train t ON t.train_no = r.train_no\nJOIN station s ON s.code = t.from_code\nWHERE p.name = 'Meera Nair'",
+      "c": "SELECT p.name, m.amount\nFROM passenger p\nJOIN booking b ON b.pid = p.pid\nJOIN payment m ON m.pnr = b.pnr\nWHERE m.method = 'Cash'",
+      "d": "SELECT t.name, s.city\nFROM train t\nJOIN station s ON s.code = t.to_code"
     },
     "questions": [
       {
-        "name": "Who takes Databases?",
+        "name": "Who is on the Western Night?",
         "of": "a",
         "path": [
-          "student",
-          "enrolled",
-          "course"
+          "passenger",
+          "booking",
+          "run",
+          "train"
         ],
         "say": [
-          "The name is in student, the title in course. No arrow joins the two directly, so another table must lie between them.",
-          "Three tables, two joins. Only now come the filter on the title and the column to print."
+          "The passenger's name is in passenger, the train's name in train. Two tables lie between them.",
+          "Four tables, three joins. The run is one train on one day, so its join compares two columns."
         ]
       },
       {
-        "name": "Who learns from Meera?",
+        "name": "Where does Meera get on?",
         "of": "b",
         "path": [
-          "student",
-          "enrolled",
-          "course",
-          "teacher"
+          "passenger",
+          "booking",
+          "run",
+          "train",
+          "station"
         ],
         "say": [
-          "The student is in student, the name Meera in teacher. The path between them is long.",
-          "A student with two courses of Meera is written twice, once with each title."
+          "The name is in passenger, the city of departure in station. passenger has a city too, but that is where Meera lives.",
+          "Two arrows lead from train to station. The one from from_code is meant here."
         ]
       },
       {
-        "name": "Where do Databases students sit?",
+        "name": "Who paid in cash?",
         "of": "c",
         "path": [
-          "course",
-          "enrolled",
-          "student",
-          "department"
+          "passenger",
+          "booking",
+          "payment"
         ],
         "say": [
-          "The title is in course, the building in department. There is a direct arrow from course, but it leads to the department that owns the course.",
-          "The path goes through the students, because the question is about their building. DISTINCT writes each building once."
+          "The name is in passenger, the method in payment. Each payment belongs to a booking, and each booking to a passenger.",
+          "Three tables, two joins. The train is not asked for, so it stays out."
         ]
       },
       {
-        "name": "In which building is each teacher?",
+        "name": "Where does each train end?",
         "of": "d",
         "path": [
-          "teacher",
-          "department"
+          "train",
+          "station"
         ],
         "say": [
-          "The name is in teacher, the building in department. An arrow joins them directly.",
-          "One arrow, one join. No other table is needed."
+          "The name of the train is in train, the city in station. An arrow joins them directly.",
+          "One arrow, one join. to_code is the right one of the two."
         ]
       }
     ]

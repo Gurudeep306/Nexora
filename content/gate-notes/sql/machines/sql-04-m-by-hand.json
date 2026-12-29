@@ -1,147 +1,147 @@
 {
   "kind": "sql",
   "view": "story/tell",
-  "title": "Who takes Databases? Found by hand",
-  "hint": "Read the lines backwards: from the title to the number, from the number to the name.",
+  "title": "Who travels on the Western Night? By hand",
+  "hint": "Read the lines backwards: from the name to the number, from the number to the passenger.",
   "wide": true,
   "data": {
-    "db": "college",
+    "db": "railway",
     "keys": {
-      "enrolled": [
-        "roll",
-        "course_id"
+      "booking": [
+        "pid",
+        "train_no"
       ]
     },
     "asks": {
-      "student": "SELECT roll, name FROM student WHERE roll IN (1, 3, 4) ORDER BY roll",
-      "enrolled": "SELECT roll, course_id, marks FROM enrolled WHERE roll IN (1, 3, 4) ORDER BY roll, course_id",
-      "course": "SELECT course_id, title FROM course WHERE course_id IN ('C1', 'C2', 'C3', 'C4', 'C5') ORDER BY course_id",
-      "answer": "SELECT s.name, c.title, e.marks FROM enrolled e JOIN student s USING (roll) JOIN course c USING (course_id) WHERE c.title = 'Databases' AND s.roll IN (1, 3, 4) ORDER BY s.roll"
+      "passenger": "SELECT pid, name FROM passenger WHERE pid IN (1, 5, 7) ORDER BY pid",
+      "booking": "SELECT pid, train_no FROM booking WHERE pid IN (1, 5, 7) ORDER BY pid, train_no",
+      "train": "SELECT train_no, name FROM train WHERE train_no IN (29101, 29102, 29205, 29417) ORDER BY train_no",
+      "answer": "SELECT p.name, b.pnr, t.name AS train FROM booking b JOIN passenger p USING (pid) JOIN train t USING (train_no) WHERE t.name = 'Western Night' ORDER BY p.pid"
     },
     "steps": [
       {
         "title": "Two facts, far apart",
-        "text": "The question names a course title and wants names of students. Student and course share no value that says who takes what.",
+        "text": "The question gives the name of a train and wants names of passengers. The two outer tables share no value that says who takes what.",
         "show": [
           {
-            "of": "student",
+            "of": "passenger",
             "lit": {
               "name": "now"
             }
           },
           {
-            "of": "enrolled",
+            "of": "booking",
             "lit": {}
           },
           {
-            "of": "course",
+            "of": "train",
             "lit": {
-              "title": "now"
+              "name": "now"
             }
           }
         ]
       },
       {
         "title": "The table between them",
-        "text": "Look at the middle. Each row of enrolled holds one number of a student and one code of a course. It has no names, only values that point both ways.",
+        "text": "Look at the middle. Each row of booking holds the number of a passenger and the number of a train. No names, only values that point both ways.",
         "show": [
-          "student",
+          "passenger",
           {
-            "of": "enrolled",
+            "of": "booking",
             "lit": {
-              "roll": "now",
-              "course_id": "now"
+              "pid": "now",
+              "train_no": "now"
             }
           },
-          "course"
+          "train"
         ]
       },
       {
-        "title": "From the title to its code",
-        "text": "Databases has the code C1. Two of these rows of enrolled carry it.",
+        "title": "From the name to its number",
+        "text": "Western Night has the number 29417. Two of these bookings carry it.",
         "show": [
-          "student",
+          "passenger",
           {
-            "of": "enrolled",
+            "of": "booking",
             "lit": {
-              "1/C1": "now",
-              "3/C1": "now"
+              "1/29417": "now",
+              "5/29417": "now"
             }
           },
           {
-            "of": "course",
+            "of": "train",
             "lit": {
-              "C1": "now"
+              "29417": "now"
             }
           }
         ],
         "links": [
           [
-            "enrolled:1/C1",
-            "course:C1"
+            "booking:1/29417",
+            "train:29417"
           ],
           [
-            "enrolled:3/C1",
-            "course:C1"
+            "booking:5/29417",
+            "train:29417"
           ]
         ]
       },
       {
-        "title": "From the roll number to the name",
-        "text": "The same two rows carry the numbers 1 and 3. They name Asha and Nisha.",
+        "title": "From the number to the passenger",
+        "text": "The same two rows carry the numbers 1 and 5. These are Asha Verma and Divya Rao.",
         "show": [
           {
-            "of": "student",
+            "of": "passenger",
             "lit": {
               "1": "now",
-              "3": "now"
+              "5": "now"
             }
           },
           {
-            "of": "enrolled",
+            "of": "booking",
             "lit": {
-              "1/C1": "seen",
-              "3/C1": "seen"
+              "1/29417": "seen",
+              "5/29417": "seen"
             }
           },
           {
-            "of": "course",
+            "of": "train",
             "lit": {
-              "C1": "seen"
+              "29417": "seen"
             }
           }
         ],
         "links": [
           [
-            "student:1",
-            "enrolled:1/C1"
+            "passenger:1",
+            "booking:1/29417"
           ],
           [
-            "student:3",
-            "enrolled:3/C1"
+            "passenger:5",
+            "booking:5/29417"
           ],
           [
-            "enrolled:1/C1",
-            "course:C1",
+            "booking:1/29417",
+            "train:29417",
             "seen"
           ],
           [
-            "enrolled:3/C1",
-            "course:C1",
+            "booking:5/29417",
+            "train:29417",
             "seen"
           ]
         ]
       },
       {
         "title": "One long row for each",
-        "text": "Three short rows, one from each table, stand beside each other. Now name and title are in one line.",
-        "result": "2 students",
+        "text": "Three short rows, one from each table, stand beside each other. Now passenger and train are in one line.",
+        "result": "2 passengers",
         "show": [
           {
             "of": "answer",
             "lit": {
-              "Asha": "seen",
-              "Nisha": "seen"
+              "Asha Verma": "seen",
+              "Divya Rao": "seen"
             }
           }
         ]

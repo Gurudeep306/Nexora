@@ -85,10 +85,12 @@ const path = view<Path>({
         f.step(`Begin at ${t}`, `Each table of the path gets one line. ${q.path.length > 1 ? `${q.path.length} tables need ${q.path.length - 1} join${q.path.length > 2 ? 's' : ''}.` : 'All facts stand in one table, so there is nothing to join.'}`, [map([t]), sql(lines[0])], { result: '1 table' })
         return
       }
-      const k = keys.find((x) => (x.a === t && here.has(x.b)) || (x.b === t && here.has(x.a)))
+      const fit = keys.filter((x) => (x.a === t && here.has(x.b)) || (x.b === t && here.has(x.a)))
+      const line = text.slice(lines[i].from, lines[i].to)
+      const k = fit.find((x) => new RegExp(`\\b${x.ac}\\b`).test(line)) ?? fit[0]
       if (!k) throw new Error(`no foreign key leads from ${[...here].join(', ')} to ${t}`)
       here.add(t)
-      f.step(`Bring in ${t}`, `The arrow is a foreign key: ${k.a}.${k.ac} names a row of ${k.b}. Its two ends are the condition after ON.`, [map([t], `${k.a}>${k.b}`), sql(lines[i], i)], { result: `${i + 1} tables` })
+      f.step(`Bring in ${t}`, `The arrow is a foreign key: ${k.a}.${k.ac} names a row of ${k.b}${/\bAND\b/.test(line) ? ', together with the other columns of the key' : ''}. Its two ends are the condition after ON.`, [map([t], `${k.a}>${k.b}`), sql(lines[i], i)], { result: `${i + 1} tables` })
       used.add(`${k.a}>${k.b}`)
     })
     const got = d.got![q.of]
