@@ -112,6 +112,11 @@ When none of the four fits (an index as a tree, two sessions side by side, a cal
 | `rows/names` | picks the clause that uses an alias | `alias`, `means`, `places`: `[{ name, clause, sql, why }]`; those that run also in `asks` by their number, those that fail in `script` |
 | `rows/errors` | reads PostgreSQL's words on a broken query, then sees it repaired | `broken`: `[{ name, means, say }]`, `script`: the broken ones, `asks`: the repaired ones by number |
 | `rows/truth` | sets two sides of AND or OR to true, false or unknown | `asks.all`: nine rows p, q, p AND q, p OR q from PostgreSQL |
+| `rows/keep` | picks a statement; the rows it takes are lit in the whole list | `asks.all`, `name`, `start`, `variants`: `[{ name, sql, why, read? }]`, what each takes in `asks` by its number |
+| `rows/span` | picks a condition; it lies as a bar on a line of numbers or days | `asks.points` (row, place as a number, more columns), `from`, `to`, `ticks`, `variants`: `[{ name, sql, bars, why, end }]` |
+| `rows/like` | types a LIKE pattern and sees which piece covers which letters | `asks.names`, `tries`, what each try finds in `asks` by its number |
+| `rows/sort` | picks two sort keys; frames for the first, the second sorts inside | `asks.start`, `"0a"` (first key), `"0b"` (both), `variants`: `[{ name, by, one, two }]` |
+| `rows/branches` | follows each row to the first true branch of a CASE | `asks` by number with the columns `hit` and `label`; `variants`: `[{ name, branches, end }]` |
 
 **Limits, checked by the build:** 14 steps, 3 panels a step, title 60 letters, reason 260, hint 160. It must fit a stage of **238 px** (a folded example
 on a phone), or 328 px with `"wide": true` for a figure that is never folded. No text under 11 px.

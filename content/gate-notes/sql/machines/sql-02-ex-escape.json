@@ -1,0 +1,11 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "A sign that takes the magic away",
+  "hint": "Which codes end with a real %?",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE coupon (id integer PRIMARY KEY, code text);\nINSERT INTO coupon VALUES (1, 'SAVE50%'), (2, 'save50'), (3, 'Save_50'), (4, 'SAVE500'), (5, '50% off');",
+    "sql": "SELECT id, code\nFROM coupon\nWHERE code LIKE '%!%' ESCAPE '!'"
+  }
+}

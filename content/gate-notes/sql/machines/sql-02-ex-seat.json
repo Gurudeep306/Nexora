@@ -1,0 +1,11 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Is this a seat number?",
+  "hint": "One of capital A to C or S, a digit, a line, digits.",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE typed (id integer PRIMARY KEY, seat text);\nINSERT INTO typed VALUES (1, 'C1-12'), (2, 'c1-12'), (3, 'B2-7'), (4, 'S3-'), (5, 'A1-5 '), (6, 'D4-10');",
+    "sql": "SELECT id, seat\nFROM typed\nWHERE seat ~ '^[A-CS][0-9]-[0-9]+$'"
+  }
+}

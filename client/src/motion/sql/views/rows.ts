@@ -7,14 +7,19 @@
     names    which clause can use a name that SELECT gives with AS
     errors   broken queries, PostgreSQL's words, and the repaired query
     truth    AND, OR and NOT with an unknown side: try both and compare
+    keep     one list, and which of its rows a condition, a LIMIT or a page takes
+    span     a range on a line of numbers or days, and the rows inside it
+    like     a LIKE pattern laid over a text, piece by piece
+    sort     the first key makes frames, the second key sorts inside them
+    branches a row falls through the branches of a CASE to the first that is true
 */
 import type { Answered } from '../../../sql/fill.ts'
 import type { Rows } from '../../../sql/lens/trace.ts'
 import { view, type Views } from '../../compiler/view.ts'
-import { net, type Panel, type Tone } from '../../network/picture.ts'
+import { net, type LinePanel, type Panel, type Tone } from '../../network/picture.ts'
 import { lens } from '../lens.ts'
 import type { RelPanel, RelRow, RelTable, SqlPanel } from '../panels.ts'
-import { table, tidy } from '../tables.ts'
+import { statement, table, tidy } from '../tables.ts'
 
 const BLANK = '\u00a0'
 const rel = (...tables: RelTable[]): RelPanel => ({ id: 'rel', kind: 'rel', beside: true, tables })
@@ -202,4 +207,260 @@ const truth = view<Truths>({
   },
 })
 
-export const views: Views = { choices, names, errors, truth }
+/* ----------------------------------------------------------------- keep */
+
+/** asks.all: the whole list. asks "0", "1" …: what each statement takes; its first column (or `key`) names the rows of the list. */
+interface Keep extends Answered {
+  key?: string[]
+  /** Over the list, and the first step. */
+  name: string
+  start: string
+  soft?: string[]
+  variants: { name: string; sql: string; why: string; /** Rows that are read before the last one is found; the others are not touched. */ read?: number }[]
+  label: string
+}
+
+const keep = view<Keep>({
+  problems: (d) => [...(!d.got?.all ? ['data needs asks.all'] : []), ...(d.variants ?? []).flatMap((_, i) => (d.got?.[String(i)] ? [] : [`asks has no "${i}"`]))],
+  controls: (d) => (d.variants.length < 2 ? [] : [{ kind: 'choice', key: 'v', label: d.label, options: d.variants.map((v, i): [string, string] => [String(i), v.name]) }]),
+  make: (d, input) => {
+    const i = Number(input.v ?? 0)
+    const v = d.variants[i]
+    const f = net('Which rows are taken', 'SQL')
+    const all = table('all', d.got!.all, d.name, d.key, d.soft)
+    const took = new Set(table('t', d.got![String(i)], '', d.key?.filter((k) => d.got![String(i)].cols.includes(k))).rows.map((r) => r.id))
+    for (const k of took) if (!all.rows.some((r) => r.id === k)) throw new Error(`the row ${k} of "${v.name}" is not in the list`)
+    const q = statement('q', tidy(v.sql))
+    f.step(count(all.rows.length).replace(/^./, (x) => x.toUpperCase()), d.start, [q, rel(all)])
+    f.step(`${v.name}: ${count(took.size)}`.slice(0, 60), v.why, [q, rel({ ...all, rows: all.rows.map((r, n) => ({ ...r, tone: took.has(r.id) ? 'now' : v.read && n < v.read ? 'seen' : 'gone', mark: took.has(r.id) ? 'yes' : v.read && n >= v.read ? undefined : 'no' })) })], { result: v.read ? `${v.read} read, ${took.size} kept` : count(took.size) })
+    return f.done()
+  },
+})
+
+/* ----------------------------------------------------------------- span */
+
+/** asks.points: (name of a row, its place on the line as a number, more columns to show). asks "0", "1" …: the names each statement keeps. */
+interface Span extends Answered {
+  from: number
+  to: number
+  ticks: [at: number, label: string][]
+  start: string
+  label: string
+  /** What stands on the line. */
+  what: string
+  /** `bars`: the stretches the condition covers, from and to. */
+  variants: { name: string; sql: string; bars: [number, number][]; why: string; end: string }[]
+}
+
+const span = view<Span>({
+  problems: (d) => [...(!d.got?.points ? ['data needs asks.points'] : []), ...(d.variants ?? []).flatMap((_, i) => (d.got?.[String(i)] ? [] : [`asks has no "${i}"`]))],
+  controls: (d) => (d.variants.length < 2 ? [] : [{ kind: 'choice', key: 'v', label: d.label, options: d.variants.map((v, i): [string, string] => [String(i), v.name]) }]),
+  make: (d, input) => {
+    const i = Number(input.v ?? 0)
+    const v = d.variants[i]
+    const f = net('A range on a line', 'SQL')
+    const size = d.to - d.from
+    const { cols, rows } = d.got!.points
+    const kept = new Set(d.got![String(i)].rows.map((r) => r[0]))
+    const at = rows.map((r) => Number(r[1]))
+    const line = (bars: boolean, done: boolean): LinePanel => ({
+      id: 'l', kind: 'line', max: size, ticks: d.ticks.map(([x, label]) => ({ at: x - d.from, label })),
+      rows: [
+        { id: 'p', name: d.what, bars: rows.map((r, k) => ({ id: `p${r[0]}`, from: Math.max(0, at[k] - d.from - size * 0.005), to: Math.min(size, at[k] - d.from + size * 0.005), label: '', tone: !done ? undefined : kept.has(r[0]) ? 'now' : 'gone' })) },
+        { id: 'c', name: 'the condition', bars: bars ? v.bars.map(([a, b], k) => ({ id: `c${k}`, from: Math.max(0, a - d.from), to: Math.min(size, b - d.from), label: '', tone: 'seen' as const })) : [] },
+      ],
+    })
+    const list = (done: boolean): RelTable => {
+      const t = table('r', { cols: cols.filter((_, c) => c !== 1), rows: rows.map((r) => r.filter((_, c) => c !== 1)) })
+      return { ...t, rows: t.rows.map((r, k) => (done ? { ...r, tone: kept.has(rows[k][0]) ? undefined : 'gone', mark: kept.has(rows[k][0]) ? 'yes' : 'no' } : r)) }
+    }
+    const q = statement('q', tidy(v.sql))
+    f.step('Every row has its place on the line', d.start, [q, line(false, false), rel(list(false))])
+    f.step('The condition covers a part of it', v.why, [q, line(true, false), rel(list(false))])
+    f.step(`${count(kept.size)} inside`.replace(/^./, (x) => x.toUpperCase()), v.end, [q, line(true, true), rel(list(true))], { result: `${kept.size} of ${rows.length}` })
+    return f.done()
+  },
+})
+
+/* ----------------------------------------------------------------- like */
+
+/** The pieces of a pattern: %, a run of _, or letters. A backslash takes the meaning from the next sign. */
+export function pieces(pattern: string): { k: 'any' | 'one' | 'text'; v: string; n: number }[] {
+  const out: { k: 'any' | 'one' | 'text'; v: string; n: number }[] = []
+  for (let i = 0; i < pattern.length; i++) {
+    const c = pattern[i]
+    const last = out.at(-1)
+    if (c === '%') {
+      if (last?.k !== 'any') out.push({ k: 'any', v: '%', n: 0 })
+    } else if (c === '_') {
+      if (last?.k === 'one') Object.assign(last, { v: `${last.v}_`, n: last.n + 1 })
+      else out.push({ k: 'one', v: '_', n: 1 })
+    } else {
+      const t = c === '\\' ? pattern[++i] : c
+      if (t === undefined) throw new Error('A pattern cannot end with a backslash.')
+      if (last?.k === 'text') Object.assign(last, { v: last.v + t, n: last.n + 1 })
+      else out.push({ k: 'text', v: t, n: 1 })
+    }
+  }
+  return out
+}
+/** What each piece covers; when it does not fit, the pieces that did before the first that could not. */
+export function cover(ps: ReturnType<typeof pieces>, text: string): { ok: boolean; parts: string[] } {
+  let best: string[] = []
+  const go = (i: number, at: number, parts: string[]): string[] | undefined => {
+    if (parts.length > best.length) best = parts
+    if (i === ps.length) return at === text.length ? parts : undefined
+    const p = ps[i]
+    if (p.k === 'any') {
+      for (let to = at; to <= text.length; to++) {
+        const r = go(i + 1, to, [...parts, text.slice(at, to)])
+        if (r) return r
+      }
+      return undefined
+    }
+    const part = text.slice(at, at + p.n)
+    return part.length === p.n && (p.k === 'one' || part === p.v) ? go(i + 1, at + p.n, [...parts, part]) : undefined
+  }
+  const r = go(0, 0, [])
+  return r ? { ok: true, parts: r } : { ok: false, parts: best }
+}
+
+/** asks.names: the texts, one column. asks "0", "1" …: those each pattern of `tries` finds, by PostgreSQL. */
+interface Like extends Answered {
+  tries: string[]
+  column: string
+  /** The text to look at closely when the figure opens; the first when left out. */
+  look?: string
+}
+const seen = (t: string) => (t === '' ? 'nothing' : t.replace(/ /g, '·'))
+
+const like = view<Like>({
+  problems: (d) => {
+    if (!d.got?.names) return ['data needs asks.names']
+    const names = d.got.names.rows.map((r) => r[0])
+    return d.tries.flatMap((p, i) => {
+      const ours = names.filter((n) => n !== null && cover(pieces(p), n).ok)
+      const theirs = d.got![String(i)]?.rows.map((r) => r[0])
+      return !theirs ? [`asks has no "${i}"`] : ours.length === theirs.length && ours.every((n) => theirs.includes(n)) ? [] : [`PostgreSQL finds others with ${p}`]
+    })
+  },
+  controls: (d) => [
+    { kind: 'text', key: 'p', label: 'Pattern', tries: d.tries, max: 16, empty: 'an empty pattern' },
+    { kind: 'choice', key: 'n', label: 'Look at', options: d.got!.names.rows.map((r): [string, string] => [r[0]!, r[0]!]), value: d.look ?? d.got!.names.rows[0][0]! },
+  ],
+  make: (d, input) => {
+    const pattern = input.p ?? d.tries[0]
+    const text = input.n ?? d.look ?? d.got!.names.rows[0][0]!
+    const ps = pieces(pattern)
+    if (!ps.length) throw new Error('An empty pattern fits only an empty text.')
+    if (ps.length > 9) throw new Error('Please a pattern with fewer pieces.')
+    const c = cover(ps, text)
+    const f = net('A pattern laid over a text', 'SQL')
+    const names = d.got!.names.rows.map((r) => r[0]!)
+    const q: Panel = { id: 'q', kind: 'sql', text: `WHERE ${d.column} LIKE '${pattern.replace(/'/g, "''")}'` }
+    const board = (n: number, bad = false): RelTable => ({
+      id: 'b', name: seen(text),
+      cols: [{ id: 'p', name: 'piece' }, { id: 'm', name: 'wants' }, { id: 't', name: 'covers' }],
+      rows: ps.map((p, i): RelRow => ({
+        id: String(i),
+        tone: i === n - 1 ? (bad ? 'bad' : 'now') : undefined,
+        cells: [seen(p.v), p.k === 'any' ? 'any letters' : p.k === 'one' ? `${p.n} letter${p.n > 1 ? 's' : ''}` : 'these letters', i < n ? (bad && i === n - 1 ? 'no' : seen(c.parts[i])) : BLANK],
+      })),
+    })
+    f.step('Take the pattern apart', '% stands for any number of letters, also for none. One _ stands for exactly one letter. Every other sign stands for itself.', [q, rel(board(0))])
+    c.parts.forEach((part, i) => {
+      const p = ps[i]
+      f.step(p.k === 'any' ? `% covers ${part ? `“${seen(part)}”` : 'nothing'}`.slice(0, 60) : `${seen(p.v)} is found`, p.k === 'any' ? (i === ps.length - 1 ? 'It is the last piece, so it takes the whole rest.' : 'It takes as many letters as are needed for the pieces after it to fit.') : p.k === 'one' ? 'Any letter will do, a blank too. Only their number counts.' : 'The same letters stand there. Small and capital must agree as well.', [q, rel(board(i + 1))])
+    })
+    if (!c.ok) {
+      const over = c.parts.length === ps.length
+      f.step(over ? 'Letters are left over' : `${seen(ps[c.parts.length].v)} does not fit`, over ? 'The pattern is used up, the text is not. LIKE always wants the whole text.' : 'There is no way to lay the pieces so that this one fits as well.', [q, rel(over ? board(ps.length) : board(c.parts.length + 1, true))], { result: 'false' })
+    }
+    const hit = names.map((n) => cover(ps, n).ok)
+    f.step('The same for every row', c.ok ? 'The whole text is covered, so the row stays. Each of the others is judged in the same way.' : 'This row goes. Each of the others is judged in the same way.', [q, rel({ id: 'n', cols: [{ id: 'n', name: d.column }], rows: names.map((n, i): RelRow => ({ id: n, cells: [n], tone: n === text ? 'seen' : hit[i] ? undefined : 'gone', mark: hit[i] ? 'yes' : 'no' })) })], { result: `${hit.filter(Boolean).length} of ${count(names.length)}` })
+    return f.done()
+  },
+})
+
+/* ----------------------------------------------------------------- sort */
+
+/** asks: "start" the rows as stored; "0a", "1a" … sorted by the first key only; "0b" … by both. The first column names a row. */
+interface Sort extends Answered {
+  key?: string[]
+  soft?: string[]
+  variants: { name: string; /** The column of the first key, and of the second. */ by: [string, string]; one: string; two: string }[]
+  sql: string
+}
+
+const sort = view<Sort>({
+  problems: (d) => (d.got?.start ? (d.variants ?? []).flatMap((_, i) => ['a', 'b'].filter((x) => !d.got![`${i}${x}`]).map((x) => `asks has no "${i}${x}"`)) : ['data needs asks.start']),
+  controls: (d) => (d.variants.length < 2 ? [] : [{ kind: 'choice', key: 'v', label: 'ORDER BY', options: d.variants.map((v, i): [string, string] => [String(i), v.name]) }]),
+  make: (d, input) => {
+    const i = Number(input.v ?? 0)
+    const v = d.variants[i]
+    const g = d.got!
+    const f = net('Sorting by two keys', 'SQL')
+    const t = (r: Rows, lit: string[], framed: boolean): RelTable => {
+      const x = table('w', r, undefined, d.key, d.soft)
+      const at = r.cols.indexOf(v.by[0])
+      let n = 0
+      return {
+        ...x,
+        cols: x.cols.map((c) => ({ ...c, soft: v.by.includes(c.name) ? undefined : c.soft, tone: lit.includes(c.name) ? 'seen' : undefined })),
+        rows: x.rows.map((row, k) => { if (k && r.rows[k][at] !== r.rows[k - 1][at]) n++; return framed ? { ...row, group: String(n) } : row }),
+      }
+    }
+    const text = `${tidy(d.sql)}\nORDER BY ${v.name}`
+    const [one, two] = [v.name.split(', ')[0], v.name.split(', ')[1]]
+    f.step('As they are stored', 'No order is promised here. Another day the rows may stand in another order.', [{ id: 'q', kind: 'sql', text }, rel(t(g.start, [], false))])
+    f.step(`First key: ${one}`, v.one, [statement('q', text, [`ORDER BY ${one}`]), rel(t(g[`${i}a`], [v.by[0]], true))])
+    f.step(`Second key: ${two}`, v.two, [statement('q', text, [two]), rel(t(g[`${i}b`], [v.by[1]], true))])
+    f.step('The finished order', 'The first key decides. The second one speaks only where the first is equal.', [{ id: 'q', kind: 'sql', text }, rel(t(g[`${i}b`], [], false))], { result: count(g.start.rows.length) })
+    return f.done()
+  },
+})
+
+/* ------------------------------------------------------------- branches */
+
+/** asks "0", "1" …: for each row its columns, then `hit` (the number of the branch, from 1; one more than there are for ELSE) and `label`. */
+interface Branches extends Answered {
+  variants: { name: string; branches: [when: string, then: string][]; end: string }[]
+  /** The columns of the row that are tested. */
+  tested: string[]
+}
+
+const branches = view<Branches>({
+  problems: (d) => (d.variants ?? []).flatMap((_, i) => (!d.got?.[String(i)] ? [`asks has no "${i}"`] : ['hit', 'label'].filter((c) => !d.got![String(i)].cols.includes(c)).map((c) => `asks "${i}" has no column ${c}`))),
+  controls: (d) => (d.variants.length < 2 ? [] : [{ kind: 'choice', key: 'v', label: 'Branches', options: d.variants.map((v, i): [string, string] => [String(i), v.name]) }]),
+  make: (d, input) => {
+    const i = Number(input.v ?? 0)
+    const v = d.variants[i]
+    const r = d.got![String(i)]
+    const [hitAt, labelAt] = [r.cols.indexOf('hit'), r.cols.indexOf('label')]
+    const f = net('A row falls through the branches', 'SQL')
+    const plain: Rows = { cols: r.cols.filter((_, k) => k !== hitAt && k !== labelAt), rows: r.rows.map((x) => x.filter((_, k) => k !== hitAt && k !== labelAt)) }
+    const base = table('r', plain)
+    const left = (now: number): RelTable => ({
+      ...base,
+      cols: [...base.cols, { id: 'label', name: 'label' }],
+      rows: base.rows.map((x, k) => ({ ...x, tone: k === now ? 'seen' : undefined, cells: [...x.cells.map((c, j) => (k === now && d.tested.includes(plain.cols[j]) ? { v: c as string | null, tone: 'now' as const } : c)), k < now ? r.rows[k][labelAt] : k === now ? { v: r.rows[k][labelAt], tone: 'now' as const } : BLANK] })),
+    })
+    const right = (hit?: number): RelTable => ({
+      id: 'b',
+      cols: [{ id: 'w', name: 'WHEN' }, { id: 't', name: 'THEN' }],
+      rows: v.branches.map(([w, t], k): RelRow => ({ id: String(k), cells: [w, t], tone: hit === undefined || k > hit ? undefined : k === hit ? 'now' : 'gone', mark: hit === undefined || k > hit ? undefined : k === hit ? 'yes' : 'no' })),
+    })
+    f.step('Each row starts at the top', 'It asks one branch after the other and stops at the first that is true.', [rel(left(-1), right())])
+    base.rows.forEach((x, k) => {
+      const hit = Number(r.rows[k][hitAt]) - 1
+      const last = v.branches[hit]
+      if (!last) throw new Error(`the row ${x.id} reaches no branch; write the ELSE line as a branch`)
+      const elsewhere = /^ELSE/.test(last[0])
+      f.step(`${x.id}: ${r.rows[k][labelAt] ?? 'NULL'}`.slice(0, 60), elsewhere ? 'No branch is true, so the ELSE line gives the answer.' : hit ? `${hit === 1 ? 'The first branch is' : `The first ${hit} branches are`} not true, the next one is. Those below are not asked any more.` : 'The first branch is true already. The others are not asked.', [{ ...rel(left(k), right(hit)), links: [{ a: `r:${x.id}`, b: `b:${hit}`, tone: 'now' }] }])
+    })
+    f.step('One label for every row', v.end, [rel(left(base.rows.length), right())], { result: count(base.rows.length) })
+    return f.done()
+  },
+})
+
+export const views: Views = { choices, names, errors, truth, keep, span, like, sort, branches }
