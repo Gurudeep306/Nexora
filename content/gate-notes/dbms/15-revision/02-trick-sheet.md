@@ -53,7 +53,7 @@ $R(A, B, C)$ with $AB \to C$ and $C \to B$ is in 3NF. Is it in BCNF as well?
 $AB$ gives $C$. $AC$ gives $B$. Keys: $AB$ and $AC$.
 :::
 
-:::step{why="The condition does not hold, so test each dependency by the rule."}
+:::step{why="The condition fails, so use the rule."}
 $C^+ = CB$: $C$ is no superkey.
 :::
 
@@ -62,7 +62,7 @@ $C^+ = CB$: $C$ is no superkey.
 :::
 ::::
 
-**Spot it:** a question that you know, with one more dependency, one other word, or one more column.
+**Spot it:** a question that you know, with one word or column changed.
 
 :::trick{#trick-condition title="A new word? Say the condition again" depth="quick"}
 Mark the new word. Does the trick still allow it?
