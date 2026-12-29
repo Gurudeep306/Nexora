@@ -1,0 +1,72 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "There and back",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE train (\n  no integer PRIMARY KEY,\n  back integer REFERENCES train\n    DEFERRABLE\n);",
+    "script": [
+      "INSERT INTO train VALUES (29101, 29102)",
+      "INSERT INTO train VALUES (29101, 29102), (29102, 29101)",
+      "DELETE FROM train",
+      "BEGIN",
+      "SET CONSTRAINTS ALL DEFERRED",
+      "INSERT INTO train VALUES (29205, 29206)",
+      "INSERT INTO train VALUES (29206, 29205)",
+      "COMMIT"
+    ],
+    "watch": {
+      "train": "SELECT * FROM train ORDER BY no"
+    },
+    "start": "Each train names its return train, in the same table. back REFERENCES train DEFERRABLE. The table is empty.",
+    "say": [
+      {
+        "title": "One train alone",
+        "why": "29102 is not there yet. At the end of the statement the arrow ends nowhere: refused."
+      },
+      {
+        "title": "Both in one statement",
+        "why": "A foreign key is asked at the end of the statement. By then both rows are there.",
+        "links": [
+          [
+            "train:29101",
+            "train:29102"
+          ]
+        ]
+      },
+      {
+        "title": "Both leave together",
+        "why": "The same in the other direction: at the end no arrow is left."
+      },
+      {
+        "title": "Now as one transaction",
+        "why": "Sometimes one statement is not enough, because a program writes row after row."
+      },
+      {
+        "title": "Ask me at the end",
+        "why": "The key is DEFERRABLE, so its question can wait until COMMIT."
+      },
+      {
+        "title": "An arrow into nothing, for a moment",
+        "why": "29206 is missing, and nobody complains yet.",
+        "marks": {
+          "train:29205": "unknown"
+        }
+      },
+      {
+        "title": "The other end arrives",
+        "why": "Now both arrows have an end.",
+        "links": [
+          [
+            "train:29205",
+            "train:29206"
+          ]
+        ]
+      },
+      {
+        "title": "COMMIT asks",
+        "why": "Everything fits. If one end were missing now, the whole transaction would be taken back."
+      }
+    ]
+  }
+}

@@ -256,5 +256,490 @@
   "uses": [
    "alter"
   ]
+ },
+ {
+  "id": "nx-sql-09-02-s01",
+  "title": "A table that says no",
+  "level": "easy",
+  "db": "empty",
+  "tags": [
+   "CREATE TABLE"
+  ],
+  "ask": "Create the table `ticket` with four columns in this order: `pnr` (integer), `name` (text), `seat_no` (text), `amount` (integer).\n\n- `pnr` is the primary key.\n- `name` must always be there.\n- A `seat_no` may be missing, but no seat may stand there twice.\n- `amount`, when it is known, is above 0.\n\nThe rows in `arrivals` are then sent to your table, one after another. It must let the right ones in and refuse the others.",
+  "start": "CREATE TABLE ticket (\n  pnr integer PRIMARY KEY,\n  \n);",
+  "setup": "CREATE TABLE arrivals (n integer PRIMARY KEY, pnr integer, name text, seat_no text, amount integer);\nINSERT INTO arrivals VALUES\n  (1, 1, 'Asha', 'C1-12', 540),\n  (2, 1, 'Ravi', 'C1-13', 540),\n  (3, NULL, 'Ravi', 'C1-13', 540),\n  (4, 2, NULL, 'C1-13', 540),\n  (5, 3, 'Ravi', 'C1-12', 540),\n  (6, 4, 'Ravi', NULL, 540),\n  (7, 5, 'Zoya', NULL, 540),\n  (8, 6, 'Zoya', 'C1-14', 0),\n  (9, 7, 'Zoya', 'C1-15', NULL);",
+  "probe": "CREATE TEMP TABLE said (n integer, answer text);\nDO $$\nDECLARE r record;\nBEGIN\n  FOR r IN SELECT * FROM arrivals ORDER BY n LOOP\n    BEGIN\n      INSERT INTO ticket (pnr, name, seat_no, amount) VALUES (r.pnr, r.name, r.seat_no, r.amount);\n      INSERT INTO said VALUES (r.n, 'goes in');\n    EXCEPTION WHEN integrity_constraint_violation THEN\n      INSERT INTO said VALUES (r.n, 'refused');\n    END;\n  END LOOP;\nEND $$;\nSELECT a.*, s.answer FROM arrivals a JOIN said s ON s.n = a.n ORDER BY a.n",
+  "cases": [
+   {
+    "name": "the rows come in another order",
+    "sql": "UPDATE arrivals SET n = 100 - n;"
+   },
+   {
+    "name": "an amount below zero",
+    "sql": "INSERT INTO arrivals VALUES (10, 8, 'Imran', 'C1-16', -540);"
+   }
+  ],
+  "hints": [
+   "Each rule stands behind the type of its column.",
+   "`NOT NULL`, `UNIQUE` and `CHECK (…)`, one for each of the last three columns."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE TABLE ticket (\n  pnr integer PRIMARY KEY,\n  name text NOT NULL,\n  seat_no text UNIQUE,\n  amount integer CHECK (amount > 0)\n);"
+   },
+   {
+    "name": "The rules at the end",
+    "note": "A rule may also stand on a line of its own. With a name, the error message says which rule it was.",
+    "sql": "CREATE TABLE ticket (\n  pnr integer,\n  name text NOT NULL,\n  seat_no text,\n  amount integer,\n  PRIMARY KEY (pnr),\n  CONSTRAINT one_seat_once UNIQUE (seat_no),\n  CONSTRAINT amount_above_zero CHECK (amount > 0)\n);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE TABLE ticket (pnr integer PRIMARY KEY, name text, seat_no text UNIQUE, amount integer CHECK (amount > 0))",
+    "why": "A ticket without a name went in. `UNIQUE` or a type does not ask for a value; `NOT NULL` does."
+   },
+   {
+    "sql": "CREATE TABLE ticket (pnr integer PRIMARY KEY, name text NOT NULL, seat_no text NOT NULL UNIQUE, amount integer CHECK (amount > 0))",
+    "why": "A seat may be missing. With `NOT NULL` nobody can be on the waiting list."
+   },
+   {
+    "sql": "CREATE TABLE ticket (pnr integer PRIMARY KEY, name text NOT NULL, seat_no text UNIQUE, amount integer CHECK (amount >= 0))",
+    "why": "0 is not above 0. Write `>`."
+   },
+   {
+    "sql": "CREATE TABLE ticket (pnr integer PRIMARY KEY, name text NOT NULL, seat_no text UNIQUE, amount integer NOT NULL CHECK (amount > 0))",
+    "why": "The amount may be unknown. `CHECK` alone lets `NULL` pass, and that is wanted here."
+   },
+   {
+    "sql": "CREATE TABLE ticket (pnr integer UNIQUE, name text NOT NULL, seat_no text UNIQUE, amount integer CHECK (amount > 0))",
+    "why": "A ticket without a number went in. `UNIQUE` allows `NULL`; a primary key does not."
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-09-02-s02",
+  "title": "Which seats would break the rule?",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "GROUP BY",
+   "Before ALTER TABLE"
+  ],
+  "setup": "CREATE TABLE sale (pnr integer PRIMARY KEY, day date, seat_no text);\nINSERT INTO sale VALUES (1, '2027-01-15', 'C1-12'), (2, '2027-01-15', 'C1-13'), (3, '2027-01-15', 'C1-12'), (4, '2027-01-16', 'C1-12'), (5, '2027-01-16', NULL), (6, '2027-01-16', NULL);",
+  "ask": "Somebody wants to add `UNIQUE (day, seat_no)` to `sale`, and it is refused. Find the pairs that are in the way: print `day`, `seat_no` and how often the pair is there.\n\nRows without a day or without a seat are never in the way.",
+  "hints": [
+   "One group for each pair of a day and a seat.",
+   "Which groups break the rule? That is a question about a whole group: `HAVING`.",
+   "`GROUP BY` puts all `NULL`s together, but `UNIQUE` does not. Take them out first."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT day, seat_no, count(*)\nFROM sale\nWHERE day IS NOT NULL AND seat_no IS NOT NULL\nGROUP BY day, seat_no\nHAVING count(*) > 1;"
+   },
+   {
+    "name": "Count only the values",
+    "note": "`count(seat_no)` is 0 for the group without a seat.",
+    "sql": "SELECT day, seat_no, count(seat_no)\nFROM sale\nWHERE day IS NOT NULL\nGROUP BY day, seat_no\nHAVING count(seat_no) > 1;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT day, seat_no, count(*) FROM sale GROUP BY day, seat_no HAVING count(*) > 1",
+    "why": "The two waiting passengers of 16 January are in one group, but for `UNIQUE` they are not equal."
+   },
+   {
+    "sql": "SELECT min(day), seat_no, count(*) FROM sale WHERE seat_no IS NOT NULL GROUP BY seat_no HAVING count(*) > 1",
+    "why": "The same seat on another day is allowed. The day belongs to the group."
+   }
+  ],
+  "cases": [
+   {
+    "name": "no repeat at all",
+    "sql": "DELETE FROM sale WHERE pnr = 3;"
+   },
+   {
+    "name": "a pair three times, and a missing day",
+    "sql": "INSERT INTO sale VALUES (7, '2027-01-15', 'C1-12'), (8, NULL, 'C1-13'), (9, NULL, 'C1-13');"
+   },
+   {
+    "name": "an empty table",
+    "sql": "DELETE FROM sale;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-09-02-s03",
+  "title": "One seat, one train, one day",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "UNIQUE",
+   "Several columns"
+  ],
+  "setup": "CREATE TABLE sale (pnr integer PRIMARY KEY, train_no integer NOT NULL, day date NOT NULL, seat_no text);\nINSERT INTO sale VALUES (1, 29101, '2027-01-15', 'C1-12');\nCREATE TABLE arrivals (n integer PRIMARY KEY, pnr integer, train_no integer, day date, seat_no text);\nINSERT INTO arrivals VALUES\n  (1, 2, 29101, '2027-01-15', 'C1-12'),\n  (2, 3, 29101, '2027-01-16', 'C1-12'),\n  (3, 4, 29205, '2027-01-15', 'C1-12'),\n  (4, 5, 29101, '2027-01-15', 'C1-13'),\n  (5, 6, 29101, '2027-01-15', NULL),\n  (6, 7, 29101, '2027-01-15', NULL);",
+  "ask": "The table `sale` is there already. Add the rule: on one train and one day, no seat is sold twice. The rows in `arrivals` are then sent to it.",
+  "start": "ALTER TABLE sale\nADD ",
+  "probe": "CREATE TEMP TABLE said (n integer, answer text);\nDO $$\nDECLARE r record;\nBEGIN\n  FOR r IN SELECT * FROM arrivals ORDER BY n LOOP\n    BEGIN\n      INSERT INTO sale (pnr, train_no, day, seat_no) VALUES (r.pnr, r.train_no, r.day, r.seat_no);\n      INSERT INTO said VALUES (r.n, 'goes in');\n    EXCEPTION WHEN integrity_constraint_violation THEN\n      INSERT INTO said VALUES (r.n, 'refused');\n    END;\n  END LOOP;\nEND $$;\nSELECT a.*, s.answer FROM arrivals a JOIN said s ON s.n = a.n ORDER BY a.n",
+  "cases": [
+   {
+    "name": "another day and train",
+    "sql": "INSERT INTO arrivals VALUES (7, 8, 29205, '2027-01-15', 'C1-12'), (8, 9, 29205, '2027-01-17', 'C1-12');"
+   }
+  ],
+  "hints": [
+   "Which columns together must not repeat?",
+   "`ALTER TABLE sale ADD UNIQUE (…);` with three columns in one bracket."
+  ],
+  "solutions": [
+   {
+    "sql": "ALTER TABLE sale\nADD UNIQUE (train_no, day, seat_no);"
+   },
+   {
+    "name": "With a name",
+    "sql": "ALTER TABLE sale\nADD CONSTRAINT seat_sold_once UNIQUE (seat_no, day, train_no);",
+    "note": "The order of the columns changes nothing for the rule."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "ALTER TABLE sale ADD UNIQUE (seat_no)",
+    "why": "Now seat C1-12 can be sold once in its life, on one train. The rule must also name the train and the day."
+   },
+   {
+    "sql": "ALTER TABLE sale ADD UNIQUE (train_no, seat_no)",
+    "why": "The same seat on the next day is refused. The day is missing in the bracket."
+   },
+   {
+    "sql": "ALTER TABLE sale ADD UNIQUE (day, seat_no)",
+    "why": "Another train may have a seat C1-12 on the same day. The train is missing in the bracket."
+   },
+   {
+    "sql": "ALTER TABLE sale ADD UNIQUE (train_no, day)",
+    "why": "Now each train sells one seat a day."
+   },
+   {
+    "sql": "ALTER TABLE sale ADD UNIQUE NULLS NOT DISTINCT (train_no, day, seat_no)",
+    "why": "With `NULLS NOT DISTINCT` two missing seats count as equal, so only one person can wait."
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-09-02-s04",
+  "title": "Only a cancelled booking has a reason",
+  "level": "hard",
+  "db": "empty",
+  "tags": [
+   "CHECK",
+   "Several columns"
+  ],
+  "setup": "CREATE TABLE b (pnr integer PRIMARY KEY, status text NOT NULL CHECK (status IN ('CNF', 'CAN')), reason text);\nCREATE TABLE arrivals (n integer PRIMARY KEY, pnr integer, status text, reason text);\nINSERT INTO arrivals VALUES\n  (1, 1, 'CNF', NULL),\n  (2, 2, 'CAN', 'ill'),\n  (3, 3, 'CAN', NULL),\n  (4, 4, 'CNF', 'ill');",
+  "ask": "Add one `CHECK` to the table `b`: a cancelled booking (`CAN`) **must** have a `reason`, and a confirmed one (`CNF`) must **not** have one. The rows in `arrivals` are then sent to it.",
+  "start": "ALTER TABLE b\nADD CHECK ( );",
+  "probe": "CREATE TEMP TABLE said (n integer, answer text);\nDO $$\nDECLARE r record;\nBEGIN\n  FOR r IN SELECT * FROM arrivals ORDER BY n LOOP\n    BEGIN\n      INSERT INTO b (pnr, status, reason) VALUES (r.pnr, r.status, r.reason);\n      INSERT INTO said VALUES (r.n, 'goes in');\n    EXCEPTION WHEN integrity_constraint_violation THEN\n      INSERT INTO said VALUES (r.n, 'refused');\n    END;\n  END LOOP;\nEND $$;\nSELECT a.*, s.answer FROM arrivals a JOIN said s ON s.n = a.n ORDER BY a.n",
+  "cases": [
+   {
+    "name": "the rows come in another order",
+    "sql": "UPDATE arrivals SET n = 100 - n; INSERT INTO arrivals VALUES (5, 5, 'CAN', '');"
+   }
+  ],
+  "hints": [
+   "Two answers must be the same: is it cancelled? Is there a reason?",
+   "`reason IS NOT NULL` is always true or false, never unknown.",
+   "`(status = 'CAN') = (…)`"
+  ],
+  "solutions": [
+   {
+    "sql": "ALTER TABLE b\nADD CHECK ((status = 'CAN') = (reason IS NOT NULL));"
+   },
+   {
+    "name": "Both cases written out",
+    "sql": "ALTER TABLE b\nADD CHECK (\n  (status = 'CAN' AND reason IS NOT NULL)\n  OR (status = 'CNF' AND reason IS NULL)\n);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "ALTER TABLE b ADD CHECK (status <> 'CAN' OR reason IS NOT NULL)",
+    "why": "A confirmed booking with a reason went in. This is only one of the two directions."
+   },
+   {
+    "sql": "ALTER TABLE b ADD CHECK (status = 'CAN' OR reason IS NULL)",
+    "why": "A cancelled booking without a reason went in. The other direction is missing."
+   },
+   {
+    "sql": "ALTER TABLE b ADD CHECK (status = 'CAN' AND reason IS NOT NULL)",
+    "why": "Now no confirmed booking can go in at all."
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-09-02-s05",
+  "title": "Repair first, then the rule",
+  "level": "hard",
+  "db": "empty",
+  "tags": [
+   "ALTER TABLE",
+   "UPDATE"
+  ],
+  "setup": "CREATE TABLE fare (train_no integer, class text, amount integer);\nINSERT INTO fare VALUES (29101, 'CC', 540), (29205, '3A', NULL), (29311, 'SL', 310), (29417, NULL, 1490);",
+  "ask": "In the table `fare`, every missing `class` shall become `'SL'`, and after that `class` must always be there. An `amount` may stay unknown.\n\nWrite both statements.",
+  "probe": "CREATE TEMP TABLE said (what text, answer text);\nINSERT INTO said SELECT train_no || ' ' || coalesce(class, 'no class') || ' ' || coalesce(amount::text, 'no amount'), 'is there' FROM fare;\nDO $$\nBEGIN\n  BEGIN\n    INSERT INTO fare VALUES (1, NULL, 100);\n    INSERT INTO said VALUES ('a row without a class', 'goes in');\n  EXCEPTION WHEN integrity_constraint_violation THEN\n    INSERT INTO said VALUES ('a row without a class', 'refused');\n  END;\n  BEGIN\n    INSERT INTO fare VALUES (2, 'CC', NULL);\n    INSERT INTO said VALUES ('a row without an amount', 'goes in');\n  EXCEPTION WHEN integrity_constraint_violation THEN\n    INSERT INTO said VALUES ('a row without an amount', 'refused');\n  END;\nEND $$;\nSELECT * FROM said ORDER BY what",
+  "hints": [
+   "In the other order, the rule is refused: the old rows are asked first.",
+   "`UPDATE … SET class = 'SL' WHERE …`. A missing value is found with `IS NULL`.",
+   "`ALTER TABLE fare ALTER COLUMN class SET NOT NULL;`"
+  ],
+  "solutions": [
+   {
+    "sql": "UPDATE fare SET class = 'SL' WHERE class IS NULL;\nALTER TABLE fare ALTER COLUMN class SET NOT NULL;"
+   },
+   {
+    "name": "With CHECK",
+    "sql": "UPDATE fare SET class = coalesce(class, 'SL');\nALTER TABLE fare ADD CHECK (class IS NOT NULL);",
+    "note": "`IS NOT NULL` is never unknown, so this `CHECK` stops a `NULL`."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "UPDATE fare SET class = 'SL' WHERE class IS NULL",
+    "why": "The old rows are repaired, but the next row without a class goes in again. The rule is missing."
+   },
+   {
+    "sql": "UPDATE fare SET class = 'SL'; ALTER TABLE fare ALTER COLUMN class SET NOT NULL",
+    "why": "The `UPDATE` has no `WHERE`: every train became `SL`."
+   },
+   {
+    "sql": "DELETE FROM fare WHERE class IS NULL; ALTER TABLE fare ALTER COLUMN class SET NOT NULL",
+    "why": "You deleted the row of the train. Only its class was missing."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two missing classes",
+    "sql": "INSERT INTO fare VALUES (29500, NULL, 200);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-09-03-s01",
+  "title": "The arrow into the database",
+  "level": "easy",
+  "db": "empty",
+  "tags": [
+   "REFERENCES"
+  ],
+  "setup": "CREATE TABLE passenger (pid integer PRIMARY KEY, name text);\nINSERT INTO passenger VALUES (1, 'Asha'), (3, 'Meera'), (5, 'Divya');\nCREATE TABLE arrivals (n integer PRIMARY KEY, pnr integer, pid integer);\nINSERT INTO arrivals VALUES\n  (1, 4101, 1),\n  (2, 4121, 42),\n  (3, 4122, NULL),\n  (4, 4123, 5);",
+  "ask": "Create the table `booking` with `pnr` (integer, primary key) and `pid` (integer). Every `pid` that is written must be a passenger that exists. It may also be missing.\n\nThe rows in `arrivals` are then sent to it.",
+  "start": "CREATE TABLE booking (\n  \n);",
+  "probe": "CREATE TEMP TABLE said (n integer, answer text);\nDO $$\nDECLARE r record;\nBEGIN\n  FOR r IN SELECT * FROM arrivals ORDER BY n LOOP\n    BEGIN\n      INSERT INTO booking (pnr, pid) VALUES (r.pnr, r.pid);\n      INSERT INTO said VALUES (r.n, 'goes in');\n    EXCEPTION WHEN integrity_constraint_violation THEN\n      INSERT INTO said VALUES (r.n, 'refused');\n    END;\n  END LOOP;\nEND $$;\nSELECT a.*, s.answer FROM arrivals a JOIN said s ON s.n = a.n ORDER BY a.n",
+  "hints": [
+   "The rule stands behind the type of `pid`.",
+   "`REFERENCES passenger`"
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE TABLE booking (\n  pnr integer PRIMARY KEY,\n  pid integer REFERENCES passenger\n);"
+   },
+   {
+    "name": "On a line of its own",
+    "note": "This form is needed when the arrow has more than one column.",
+    "sql": "CREATE TABLE booking (\n  pnr integer PRIMARY KEY,\n  pid integer,\n  FOREIGN KEY (pid) REFERENCES passenger (pid)\n);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE TABLE booking (pnr integer PRIMARY KEY, pid integer)",
+    "why": "Passenger 42 does not exist, and the booking went in. The column needs `REFERENCES passenger`."
+   },
+   {
+    "sql": "CREATE TABLE booking (pnr integer PRIMARY KEY, pid integer NOT NULL REFERENCES passenger)",
+    "why": "A missing `pid` was allowed. `NOT NULL` forbids it."
+   },
+   {
+    "sql": "CREATE TABLE booking (pnr integer PRIMARY KEY, pid integer CHECK (pid IN (1, 3)))",
+    "why": "A list in a `CHECK` does not know the passengers. Divya (5) was refused, and tomorrow there are others."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one passenger more",
+    "sql": "INSERT INTO passenger VALUES (42, 'Zoya');"
+   },
+   {
+    "name": "a passenger twice in the arrivals",
+    "sql": "INSERT INTO arrivals VALUES (5, 4124, 5), (6, 4125, 7);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-09-03-s02",
+  "title": "Find the orphans",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "Before ALTER TABLE",
+   "NOT EXISTS"
+  ],
+  "setup": "CREATE TABLE passenger (pid integer PRIMARY KEY, name text);\nINSERT INTO passenger VALUES (1, 'Asha'), (3, 'Meera'), (5, 'Divya');\nCREATE TABLE booking (pnr integer PRIMARY KEY, pid integer);\nINSERT INTO booking VALUES (4101, 1), (4102, 42), (4103, NULL), (4104, 3), (4105, 7);",
+  "ask": "Somebody wants to add the foreign key from `booking.pid` to `passenger`, and it is refused. Print `pnr` and `pid` of the bookings that are in the way.\n\nA booking without a `pid` is not in the way.",
+  "hints": [
+   "Which bookings have no partner in `passenger`?",
+   "`NOT EXISTS` or a `LEFT JOIN` … `IS NULL`. Then take out the rows whose `pid` itself is `NULL`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT b.pnr, b.pid\nFROM booking b\nWHERE b.pid IS NOT NULL\n  AND NOT EXISTS (\n    SELECT 1 FROM passenger p\n    WHERE p.pid = b.pid\n  );"
+   },
+   {
+    "name": "LEFT JOIN",
+    "sql": "SELECT b.pnr, b.pid\nFROM booking b\nLEFT JOIN passenger p ON p.pid = b.pid\nWHERE p.pid IS NULL AND b.pid IS NOT NULL;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT b.pnr, b.pid FROM booking b LEFT JOIN passenger p ON p.pid = b.pid WHERE p.pid IS NULL",
+    "why": "A booking without a `pid` has no partner either, but it does not disturb a foreign key."
+   },
+   {
+    "sql": "SELECT b.pnr, b.pid FROM booking b JOIN passenger p ON p.pid <> b.pid",
+    "why": "This pairs each booking with every **other** passenger. “No partner” is `NOT EXISTS`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "no orphan",
+    "sql": "DELETE FROM booking WHERE pid IN (42, 7);"
+   },
+   {
+    "name": "no passenger at all",
+    "sql": "DELETE FROM passenger;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-09-03-s03",
+  "title": "What goes, and what stays?",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "ON DELETE"
+  ],
+  "setup": "CREATE TABLE passenger (pid integer PRIMARY KEY, name text);\nINSERT INTO passenger VALUES (1, 'Asha'), (3, 'Meera'), (5, 'Divya');\nCREATE TABLE booking (pnr integer PRIMARY KEY, pid integer);\nCREATE TABLE phone (pid integer, number text);\nINSERT INTO booking VALUES (4101, 1), (4108, 5), (4110, 5);\nINSERT INTO phone VALUES (1, '111'), (5, '555'), (5, '556');",
+  "ask": "Add two foreign keys to `passenger`:\n\n- When a passenger is deleted, the rows in `phone` go too.\n- The rows in `booking` stay, and their `pid` becomes empty.\n\nWe then delete passenger 5 and look at both tables.",
+  "start": "ALTER TABLE phone\nADD FOREIGN KEY (pid) …;\n\nALTER TABLE booking\nADD …;",
+  "probe": "DELETE FROM passenger WHERE pid = 5;\nSELECT 'phone' AS of, number AS what, pid FROM phone\nUNION ALL\nSELECT 'booking', pnr::text, pid FROM booking",
+  "hints": [
+   "`… REFERENCES passenger ON DELETE …`",
+   "`CASCADE` for the phones, `SET NULL` for the bookings."
+  ],
+  "solutions": [
+   {
+    "sql": "ALTER TABLE phone\nADD FOREIGN KEY (pid) REFERENCES passenger ON DELETE CASCADE;\n\nALTER TABLE booking\nADD FOREIGN KEY (pid) REFERENCES passenger ON DELETE SET NULL;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "ALTER TABLE phone ADD FOREIGN KEY (pid) REFERENCES passenger ON DELETE CASCADE; ALTER TABLE booking ADD FOREIGN KEY (pid) REFERENCES passenger ON DELETE CASCADE",
+    "why": "The bookings are gone as well. The office needs them for its accounts: `SET NULL`."
+   },
+   {
+    "sql": "ALTER TABLE phone ADD FOREIGN KEY (pid) REFERENCES passenger ON DELETE SET NULL; ALTER TABLE booking ADD FOREIGN KEY (pid) REFERENCES passenger ON DELETE CASCADE",
+    "why": "The two rules are exchanged: phone numbers of nobody stay, and the bookings are gone."
+   }
+  ],
+  "cases": [
+   {
+    "name": "passenger 5 has no booking",
+    "sql": "DELETE FROM booking WHERE pid = 5;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-09-03-s04",
+  "title": "Delete Divya, in the right order",
+  "level": "hard",
+  "db": "railway",
+  "tags": [
+   "DELETE",
+   "Order"
+  ],
+  "ask": "Delete passenger 5 with all her bookings and all payments for them. No foreign key here says `CASCADE`, so you need three statements in the right order.",
+  "probe": "SELECT 'passenger' AS of, pid AS id FROM passenger\nUNION ALL SELECT 'booking', pnr FROM booking\nUNION ALL SELECT 'payment', pay_id FROM payment",
+  "hints": [
+   "Begin at the end of the chain: which table does nobody point at?",
+   "`payment` does not know the passenger. It knows the `pnr`: `WHERE pnr IN (SELECT …)`.",
+   "payment, booking, passenger"
+  ],
+  "solutions": [
+   {
+    "sql": "DELETE FROM payment\nWHERE pnr IN (SELECT pnr FROM booking WHERE pid = 5);\n\nDELETE FROM booking WHERE pid = 5;\n\nDELETE FROM passenger WHERE pid = 5;"
+   },
+   {
+    "name": "With USING",
+    "note": "`USING` joins another table to a `DELETE`.",
+    "sql": "DELETE FROM payment p\nUSING booking b\nWHERE b.pnr = p.pnr AND b.pid = 5;\n\nDELETE FROM booking WHERE pid = 5;\nDELETE FROM passenger WHERE pid = 5;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "DELETE FROM payment; DELETE FROM booking WHERE pid = 5; DELETE FROM passenger WHERE pid = 5",
+    "why": "The payments of **everybody** are gone. The first `DELETE` needs a `WHERE`."
+   },
+   {
+    "sql": "DELETE FROM payment WHERE pnr IN (SELECT pnr FROM booking WHERE pid = 5); DELETE FROM booking WHERE pid = 5",
+    "why": "Payments and bookings are gone, but the passenger is still there. The parent comes last."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one booking more",
+    "sql": "INSERT INTO booking VALUES (4130, 5, 29417, '2027-01-21', NULL, 'WL'); INSERT INTO payment VALUES (14, 4130, 1490, 'UPI');"
+   },
+   {
+    "name": "no payment yet",
+    "sql": "DELETE FROM payment;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-09-03-s05",
+  "title": "A new pair of trains",
+  "level": "hard",
+  "db": "railway",
+  "tags": [
+   "Tables that point at each other"
+  ],
+  "ask": "Two new trains, `Malwa Express`: 29501 from `BPL` to `NDLS` at 08:00, and its return train 29502 from `NDLS` to `BPL` at 20:00. **Each** names the other one in `return_no`. Write them into `train`.\n\nThe foreign key of `return_no` is not deferrable.",
+  "start": "INSERT INTO train\n  (train_no, name, from_code, to_code, departs, return_no)\nVALUES\n  ",
+  "probe": "SELECT * FROM train",
+  "hints": [
+   "After the first row alone, 29502 does not exist yet.",
+   "The foreign key is asked at the end of the **statement**. So put both rows into one."
+  ],
+  "solutions": [
+   {
+    "sql": "INSERT INTO train\n  (train_no, name, from_code, to_code, departs, return_no)\nVALUES\n  (29501, 'Malwa Express', 'BPL', 'NDLS', '08:00', 29502),\n  (29502, 'Malwa Express', 'NDLS', 'BPL', '20:00', 29501);"
+   },
+   {
+    "name": "First without, then the arrow",
+    "note": "This is the way when the rows cannot come together.",
+    "sql": "INSERT INTO train VALUES (29501, 'Malwa Express', 'BPL', 'NDLS', '08:00', NULL);\nINSERT INTO train VALUES (29502, 'Malwa Express', 'NDLS', 'BPL', '20:00', 29501);\nUPDATE train SET return_no = 29502 WHERE train_no = 29501;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "INSERT INTO train VALUES (29501, 'Malwa Express', 'BPL', 'NDLS', '08:00', NULL), (29502, 'Malwa Express', 'NDLS', 'BPL', '20:00', 29501)",
+    "why": "Only one arrow is there: 29501 does not name its return train."
+   },
+   {
+    "sql": "INSERT INTO train VALUES (29501, 'Malwa Express', 'BPL', 'NDLS', '08:00', 29501), (29502, 'Malwa Express', 'NDLS', 'BPL', '20:00', 29502)",
+    "why": "Each train names itself. The foreign key allows that, but the return train is the **other** one."
+   }
+  ],
+  "cases": [
+   {
+    "name": "other trains are there",
+    "sql": "INSERT INTO train VALUES (29600, 'Night Mail', 'BPL', 'JP', '23:00', NULL);"
+   }
+  ]
  }
 ]

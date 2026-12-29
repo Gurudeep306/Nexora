@@ -227,5 +227,435 @@
    "ex-empty"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-09-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The table is empty. These five rows arrive, each with its own `INSERT`. How many are in the table at the end?\n\n```sql\nCREATE TABLE t (\n  a integer PRIMARY KEY,\n  b integer UNIQUE,\n  c integer CHECK (c > 10)\n);\n```\n\n`(1, 5, 20)`, `(2, NULL, 20)`, `(3, NULL, NULL)`, `(NULL, 6, 20)`, `(4, 5, 30)`",
+  "answer": 3,
+  "solution": [
+   "Row 1 is fine.",
+   "Row 2: `NULL` in a `UNIQUE` column is allowed.",
+   "Row 3: a second `NULL` is allowed too, and `NULL > 10` is unknown, which `CHECK` lets pass.",
+   "Row 4 has no key. Row 5 repeats `b = 5`. Both are refused. **3 rows.**"
+  ],
+  "concept": "UNIQUE lets NULLs in, CHECK lets unknown in, PRIMARY KEY does neither.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "That treats every `NULL` as forbidden. Only `NOT NULL` and `PRIMARY KEY` forbid it."
+   },
+   {
+    "answer": 2,
+    "why": "The third row passes too: `UNIQUE` allows more than one `NULL`, and unknown passes `CHECK`."
+   }
+  ],
+  "blocks": [
+   "fig-enter"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-09-02-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements about `PRIMARY KEY` and `UNIQUE` are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A table may have several `UNIQUE` rules, but only one primary key."
+   },
+   {
+    "l": "B",
+    "t": "A primary key may hold one `NULL`."
+   },
+   {
+    "l": "C",
+    "t": "`UNIQUE` together with `NOT NULL` refuses the same rows as `PRIMARY KEY`."
+   },
+   {
+    "l": "D",
+    "t": "A primary key is always one column."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "One key is chosen as the main name of a row; more columns can be unique besides it.",
+   "A key is never `NULL`.",
+   "`PRIMARY KEY` = `UNIQUE` and `NOT NULL`, plus the role of being the key that others point to.",
+   "`PRIMARY KEY (train_no, seat_no)` is one key of two columns."
+  ],
+  "concept": "A primary key is unique and never NULL.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "Not even one `NULL` is allowed in a primary key. You think of `UNIQUE`."
+   }
+  ],
+  "blocks": [
+   "fig-enter"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-09-02-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`slot(day, room, class)` has `PRIMARY KEY (day, room)`. There are 5 days and 4 rooms. What is the largest number of rows?",
+  "answer": 20,
+  "solution": [
+   "Every pair of a day and a room may stand there once.",
+   "$5 \\times 4 = 20$. What stands in `class` changes nothing."
+  ],
+  "concept": "A key of two columns limits the pairs, not each column.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "That would be right if `room` alone were unique."
+   },
+   {
+    "answer": 9,
+    "why": "Do not add the two numbers: each day goes with each room."
+   }
+  ],
+  "blocks": [
+   "fig-pair"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-09-02-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "“A train run never has more than 72 confirmed bookings.” Can this rule be written as a `CHECK` in the table `booking` of PostgreSQL?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Yes: `CHECK ((SELECT count(*) FROM booking) <= 72)`"
+   },
+   {
+    "l": "B",
+    "t": "Yes: `CHECK (count(*) <= 72)`"
+   },
+   {
+    "l": "C",
+    "t": "No: a `CHECK` looks only at the row that is written, not at other rows"
+   },
+   {
+    "l": "D",
+    "t": "No: `CHECK` compares texts only"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "A `CHECK` is asked with the values of one row.",
+   "PostgreSQL refuses a subquery and an aggregate in it.",
+   "Such a rule needs another way: a counter like `seats_left` with `CHECK (seats_left >= 0)`, a trigger, or a lock in the program."
+  ],
+  "concept": "CHECK sees one row.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "PostgreSQL answers: cannot use subquery in check constraint."
+   },
+   {
+    "answer": "B",
+    "why": "Aggregates are not allowed in a `CHECK` either."
+   }
+  ],
+  "blocks": [
+   "ex-cross"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-09-02-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(n integer PRIMARY KEY, x integer CHECK (x < 50))` holds `(1, 10)`, `(2, 30)`, `(3, 45)`. These run one after another, each on its own. What is `sum(x)` at the end?\n\n```sql\nUPDATE t SET x = x + 10;\nINSERT INTO t VALUES (4, 5), (2, 7);\nUPDATE t SET x = x + 10 WHERE x < 40;\n```",
+  "answer": 105,
+  "solution": [
+   "First: 45 + 10 = 55 breaks the rule. **No** row changes: 10, 30, 45.",
+   "Second: key 2 is taken. Row 4 does not go in either.",
+   "Third: 10 and 30 become 20 and 40. Both are below 50.",
+   "$20 + 40 + 45 = 105$."
+  ],
+  "concept": "A refused statement changes nothing at all.",
+  "common_wrong": [
+   {
+    "answer": 115,
+    "why": "The first `UPDATE` does not change the two rows that would have been fine. It fails as a whole."
+   },
+   {
+    "answer": 120,
+    "why": "Row 4 stands in the same `INSERT` as the bad row, so it is not there."
+   }
+  ],
+  "blocks": [
+   "fig-script"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-09-02-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A table with 1,000 rows gets `ALTER TABLE t ADD CHECK (price > 0)`. In 3 rows `price` is `NULL`, in all others it is above 0. What happens?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The rule is added, and all rows stay"
+   },
+   {
+    "l": "B",
+    "t": "The rule is refused because of the 3 rows"
+   },
+   {
+    "l": "C",
+    "t": "The 3 rows are deleted"
+   },
+   {
+    "l": "D",
+    "t": "The 3 prices become 0"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "The old rows are asked first.",
+   "997 times the test is true, 3 times unknown. It is never false.",
+   "So the rule is added. `ALTER TABLE` never deletes or repairs rows by itself."
+  ],
+  "concept": "Old rows must not break a new rule, and NULL does not break a CHECK.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "That would happen with `SET NOT NULL`. `CHECK` lets unknown pass."
+   }
+  ],
+  "blocks": [
+   "ex-late"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-09-03-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "`booking.pid` is a foreign key to `passenger(pid)`, with no word about deleting or updating. Which of these can be **refused because of this foreign key**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`INSERT INTO passenger …`"
+   },
+   {
+    "l": "B",
+    "t": "`DELETE FROM passenger …`"
+   },
+   {
+    "l": "C",
+    "t": "`INSERT INTO booking …`"
+   },
+   {
+    "l": "D",
+    "t": "`DELETE FROM booking …`"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "An arrow must end at a row. Two things can break that: a new arrow that ends nowhere, and an end that goes away.",
+   "The new arrow comes with an `INSERT` or `UPDATE` of `booking`. The end goes with a `DELETE` or `UPDATE` of `passenger`.",
+   "A new passenger and a deleted booking disturb no arrow."
+  ],
+  "concept": "New arrows and lost ends are checked, nothing else.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "C"
+    ],
+    "why": "A new passenger needs no booking. The arrow goes from booking to passenger only."
+   }
+  ],
+  "blocks": [
+   "fig-enter"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-09-03-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`p(id PRIMARY KEY)` holds 1, 2, 3. `c(id PRIMARY KEY, p REFERENCES p)` is empty. These run one after another, each on its own. How many rows do `p` and `c` have **together** at the end?\n\n```sql\nINSERT INTO c VALUES (1, 2);\nINSERT INTO c VALUES (2, NULL);\nINSERT INTO c VALUES (3, 4);\nDELETE FROM p WHERE id >= 2;\nDELETE FROM p WHERE id = 3;\n```",
+  "answer": 4,
+  "solution": [
+   "Rows 1 and 2 of `c` go in: 2 exists, and `NULL` points at nothing. Row 3 is refused.",
+   "The first `DELETE` wants 2 and 3. Row 1 of `c` holds 2, so **neither** goes.",
+   "The second one takes 3. `p` has 2 rows, `c` has 2 rows: **4**."
+  ],
+  "concept": "One held row, and the whole DELETE is refused.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "A `NULL` in the foreign key is allowed: row 2 of `c` is there."
+   },
+   {
+    "answer": 5,
+    "why": "The last `DELETE` works. Nothing points at 3."
+   }
+  ],
+  "blocks": [
+   "fig-enter",
+   "ex-order"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-09-03-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`R(a, b, c)` has the primary key `(a, b)` and no other rule. Which line is allowed in `CREATE TABLE s (x integer, y integer, …)`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`FOREIGN KEY (x) REFERENCES r (a)`"
+   },
+   {
+    "l": "B",
+    "t": "`FOREIGN KEY (x) REFERENCES r`"
+   },
+   {
+    "l": "C",
+    "t": "`FOREIGN KEY (x, y) REFERENCES r (a, b)`"
+   },
+   {
+    "l": "D",
+    "t": "`FOREIGN KEY (x, y) REFERENCES r (a, c)`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The end of an arrow must be **one** row. So the columns there must be a primary key or `UNIQUE`, together.",
+   "`a` alone may repeat, and `(a, c)` too. Without a list, the whole key `(a, b)` is meant: two columns, but `x` is only one."
+  ],
+  "concept": "A foreign key points at something unique, with the same number of columns.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "`a` is a part of the key. Two rows may have the same `a`."
+   },
+   {
+    "answer": "B",
+    "why": "Without a list the primary key is meant, and it has two columns."
+   }
+  ],
+  "blocks": [
+   "ex-pair"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-09-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`c.b` references `b(id)` and `b.a` references `a(id)`, both with `ON DELETE CASCADE`. `a` holds 1, 2. `b(id, a)` holds (10, 1), (11, 1), (12, 2). `c(id, b)` holds (100, 10), (101, 10), (102, 11), (103, 12). How many rows disappear **in all tables** with `DELETE FROM a WHERE id = 1`?",
+  "answer": 6,
+  "solution": [
+   "From `a`: 1 row.",
+   "In `b`, 10 and 11 point at it: 2 rows.",
+   "In `c`, 100 and 101 point at 10, 102 points at 11: 3 rows.",
+   "$1 + 2 + 3 = 6$."
+  ],
+  "concept": "Follow the arrows backwards, wave by wave.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "The wave runs on: the rows of `c` pointed at deleted rows of `b`."
+   },
+   {
+    "answer": 1,
+    "why": "PostgreSQL answers `DELETE 1`, for its own table only. The other rows go as well."
+   }
+  ],
+  "blocks": [
+   "fig-rules"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-09-03-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`item.order_id` references `orders`, and it is a part of the primary key of `item`. Which rule for deleting an order can **never** work, once the order has items?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`ON DELETE CASCADE`"
+   },
+   {
+    "l": "B",
+    "t": "`ON DELETE SET NULL`"
+   },
+   {
+    "l": "C",
+    "t": "`ON DELETE RESTRICT`"
+   },
+   {
+    "l": "D",
+    "t": "`NO ACTION`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "`SET NULL` would write `NULL` into a column of a primary key.",
+   "That breaks `NOT NULL`, so every such delete ends with an error. The other three do what they say."
+  ],
+  "concept": "SET NULL needs a column that may be NULL.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "`RESTRICT` works as meant: it refuses the delete."
+   }
+  ],
+  "blocks": [
+   "fig-rules"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-09-03-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`emp(id PRIMARY KEY, boss REFERENCES emp ON DELETE CASCADE)` holds (1, NULL), (2, 1), (3, 1), (4, 2), (5, 3), (6, 3), (7, 6). How many rows are left after `DELETE FROM emp WHERE id = 3`?",
+  "answer": 3,
+  "solution": [
+   "3 goes. 5 and 6 point at 3. 7 points at 6.",
+   "4 rows go: 3, 5, 6, 7. Left: 1, 2, 4. **3 rows.**"
+  ],
+  "concept": "With a table that points at itself, the whole branch goes.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "7 goes too: it points at 6, which has gone."
+   },
+   {
+    "answer": 6,
+    "why": "`CASCADE` takes everybody who points at a deleted row."
+   }
+  ],
+  "blocks": [
+   "ex-tree"
+  ],
+  "source": "nexora"
  }
 ]

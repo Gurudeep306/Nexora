@@ -1,0 +1,47 @@
+{
+  "kind": "sql",
+  "view": "schema/gate",
+  "title": "Two people without a phone",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE person (\n  id integer PRIMARY KEY,\n  phone text UNIQUE\n);",
+    "of": "person",
+    "script": [
+      "INSERT INTO person VALUES (1, '111')",
+      "INSERT INTO person VALUES (2, NULL)",
+      "INSERT INTO person VALUES (3, NULL)",
+      "INSERT INTO person VALUES (4, '111')"
+    ],
+    "watch": {
+      "person": "SELECT * FROM person ORDER BY id"
+    },
+    "start": "Every phone may stand here once.",
+    "say": [
+      {
+        "title": "The first number",
+        "why": "Nobody has it yet.",
+        "rule": "UNIQUE",
+        "cell": "phone"
+      },
+      {
+        "title": "No phone",
+        "why": "NULL means: not known. UNIQUE looks for an equal value, and nothing equals NULL.",
+        "rule": "UNIQUE",
+        "cell": "phone"
+      },
+      {
+        "title": "No phone again",
+        "why": "Two unknown phones are not two equal phones.",
+        "think": "There is already a row without a phone. Is this one refused?",
+        "rule": "UNIQUE",
+        "cell": "phone"
+      },
+      {
+        "title": "A number twice",
+        "why": "111 is there: refused.",
+        "rule": "UNIQUE",
+        "cell": "phone"
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "kind": "sql",
+  "view": "schema/gate",
+  "title": "A test with OR",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE pay (\n  id integer PRIMARY KEY,\n  amount integer,\n  kind text,\n  CHECK (amount > 0 OR kind = 'back')\n);",
+    "of": "pay",
+    "script": [
+      "INSERT INTO pay VALUES (1, -310, 'back')",
+      "INSERT INTO pay VALUES (2, 0, 'in')",
+      "INSERT INTO pay VALUES (3, NULL, 'in')",
+      "INSERT INTO pay VALUES (4, 0, NULL)"
+    ],
+    "watch": {
+      "pay": "SELECT * FROM pay ORDER BY id"
+    },
+    "start": "Money comes in, or goes back. Only money that goes back may be below zero.",
+    "say": [
+      {
+        "title": "false OR true",
+        "why": "It is true: the row goes in.",
+        "rule": "amount > 0 OR kind = 'back'"
+      },
+      {
+        "title": "false OR false",
+        "why": "It is false: refused.",
+        "rule": "amount > 0 OR kind = 'back'",
+        "cell": "amount"
+      },
+      {
+        "title": "unknown OR false",
+        "why": "It is unknown, and unknown passes.",
+        "think": "Work out both sides first.",
+        "rule": "amount > 0 OR kind = 'back'",
+        "cell": "amount"
+      },
+      {
+        "title": "false OR unknown",
+        "why": "Unknown again. An amount of 0 is in the table, because nobody said what kind it is.",
+        "think": "The amount is 0. Is the row stopped now?",
+        "rule": "amount > 0 OR kind = 'back'",
+        "cell": "kind"
+      }
+    ]
+  }
+}

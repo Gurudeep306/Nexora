@@ -4,6 +4,7 @@
 
     form       the answers on a paper form, and the line of CREATE TABLE each becomes
     blueprint  tables as lists of columns with types and keys, read from the catalogue
+    enter      the reader puts one row together; the rules look at it in PostgreSQL's order
     gate       rows arrive at a table one by one; the rule that stops one is lit
     arrows     a change runs along foreign keys, one table after another
     flow       a script, with the cells that new values are read from
@@ -126,6 +127,25 @@ interface Gate extends Answered {
   /** For each statement: the rule of CREATE TABLE it is about, the cell it looks at, a question first when there is time to think. */
   say: { title: string; why: string; rule?: string | string[]; cell?: string; think?: string }[]
 }
+
+/* ----------------------------------------------------------------- enter */
+
+interface Enter extends Answered {
+  setup: string
+  /** The table the row wants to enter; `watch` asks it, and the tables a rule looks into. */
+  of: string
+  watch: Record<string, string>
+  keys?: Keys
+  /** What the reader sets, column by column: the name on the button and the value as SQL writes it. */
+  choices: { col: string; label: string; options: [name: string, sql: string][] }[]
+  /** For every combination, the first choice turning slowest: the INSERT, then a statement that puts the table back. */
+  script: string[]
+  start: string
+  /** The rules in the order PostgreSQL looks at them. `error` is a piece of its message when this one says no; `line` is the rule in CREATE TABLE. */
+  rules: { error: string; line: string; cell?: string; ok: string; no: string }[]
+  pass: [title: string, why: string]
+}
+const placeOf = (d: Enter, input: Input) => d.choices.reduce((n, c) => n * c.options.length + Math.max(0, c.options.findIndex(([name]) => name === input[c.col])), 0)
 
 /* ---------------------------------------------------------------- arrows */
 
@@ -438,6 +458,39 @@ export const views: Views = {
         }
         f.step(say.title, say.why, [rules(say, st.error ? 'bad' : 'now'), rel([want(st.error ? 'bad' : 'done'), bare(t)])], { result: said(st) })
       })
+      return f.done()
+    },
+  }),
+
+  enter: view<Enter>({
+    problems: (d) => {
+      const n = d.choices?.reduce((x, c) => x * c.options.length, 1)
+      if (!d.states || !d.of || !d.rules?.length || !n || d.script.length !== 2 * n) return [`data needs "setup", "of", "watch", "choices", "rules" and a "script" with an INSERT and its way back for each of the ${n} combinations`]
+      return d.script.flatMap((sql, k) => {
+        const e = d.states![k + 1].error
+        if (k % 2) return e || JSON.stringify(d.states![k + 1].tables) !== JSON.stringify(d.states![0].tables) ? [`statement ${k + 1} does not put the table back`] : []
+        return e && !d.rules.some((r) => e.includes(r.error)) ? [`“${sql}”: no rule fits the error “${e}”`] : []
+      })
+    },
+    controls: (d) => d.choices.map((c) => ({ kind: 'choice', key: c.col, label: c.label, options: c.options.map(([n]) => [n, n]) })),
+    make: (d, input) => {
+      const f = net('One row, and the rules', 'SQL')
+      const k = 2 * placeOf(d, input)
+      const [was, st] = [d.states![0], d.states![k + 1]]
+      const create = tidy(createOf(d.setup, d.of))
+      const row = brought(d.script[k], was.tables[d.of].cols)
+      const others = Object.keys(d.watch).filter((w) => w !== d.of).map((w) => table(w, was.tables[w], w, d.keys?.[w]))
+      const want = (cell?: string, tone?: Tone): RelTable => ({ id: 'in', name: 'this wants in', cols: row.cols.map((c) => ({ name: c })), rows: row.rows.map((r) => ({ id: 'new', mark: tone === 'bad' ? 'no' : tone === 'done' ? 'yes' : undefined, cells: r.map((v, j) => (row.cols[j] === cell ? { v, tone: tone ?? 'now' } : v)) })) })
+      const base = () => table(d.of, was.tables[d.of], d.of, d.keys?.[d.of])
+      f.step('A row arrives', d.start, [statement('q', create), rel([want(), base(), ...others])])
+      for (const [i, r] of d.rules.entries()) {
+        const no = !!st.error?.includes(r.error)
+        f.step(no ? `Rule ${i + 1} says no` : `Rule ${i + 1} says yes`, no ? r.no : r.ok, [statement('q', create, [r.line], no ? 'bad' : 'now'), rel([want(r.cell, no ? 'bad' : 'now'), base(), ...others])], no ? { result: said(st) } : {})
+        if (no) return f.done()
+      }
+      const t = after(d.of, was.tables[d.of], st.tables[d.of], d.keys?.[d.of])
+      for (const r of t.rows) if (t.fresh.includes(r.id)) r.cells = r.cells.map((c, j) => (row.cols.includes(t.cols[j].id!) ? { v: plain(c), tone: 'now', from: `in:new:${t.cols[j].id}` } : c))
+      f.step(d.pass[0], d.pass[1], [statement('q', create), rel([want(undefined, 'done'), bare(t), ...others])], { result: said(st) })
       return f.done()
     },
   }),

@@ -1,5 +1,5 @@
 {
   "title": "Making and changing tables",
-  "summary": "Turn a description into tables, let the database keep the rules, and change rows without breaking them.",
+  "summary": "Build tables that refuse wrong rows by themselves, and change exactly the rows you mean.",
   "flow": true
 }

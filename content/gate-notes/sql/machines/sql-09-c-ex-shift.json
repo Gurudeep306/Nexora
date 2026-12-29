@@ -1,0 +1,28 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "Every number one higher",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE a (n integer UNIQUE);\nINSERT INTO a VALUES (1), (2), (3);\nCREATE TABLE b (n integer UNIQUE DEFERRABLE);\nINSERT INTO b VALUES (1), (2), (3);",
+    "script": [
+      "UPDATE a SET n = n + 1",
+      "UPDATE b SET n = n + 1"
+    ],
+    "watch": {
+      "a": "SELECT * FROM a ORDER BY n",
+      "b": "SELECT * FROM b ORDER BY n"
+    },
+    "start": "Table a says UNIQUE, table b says UNIQUE DEFERRABLE. In the end 2, 3, 4 would be fine in both.",
+    "say": [
+      {
+        "title": "PostgreSQL looks after each row",
+        "why": "1 becomes 2 while the old 2 is still there. That is enough for an error."
+      },
+      {
+        "title": "DEFERRABLE waits for the end",
+        "why": "The rule is asked when all rows are changed. 2, 3, 4 has no repeat."
+      }
+    ]
+  }
+}
