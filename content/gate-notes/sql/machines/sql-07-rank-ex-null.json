@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Who is first in Algorithms?",
+  "hint": "Ravi has not been marked yet.",
+  "data": {
+    "db": "college",
+    "names": [
+      "As written",
+      "Missing marks last"
+    ],
+    "asks": {
+      "a": "SELECT roll, marks, rank()\n  OVER (ORDER BY marks DESC) AS place\nFROM enrolled\nWHERE course_id = 'C3'",
+      "b": "SELECT roll, marks, rank()\n  OVER (ORDER BY marks DESC\n        NULLS LAST) AS place\nFROM enrolled\nWHERE course_id = 'C3'"
+    },
+    "lit": [
+      [
+        "marks DESC"
+      ],
+      [
+        "NULLS LAST) AS"
+      ]
+    ],
+    "say": [
+      "PostgreSQL sorts NULL as if it were larger than everything. So with DESC the missing mark comes first.",
+      "Now the known marks come first, and the missing one is at the end.",
+      "The first list calls an unmarked paper the best of the course."
+    ]
+  }
+}

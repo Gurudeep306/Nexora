@@ -1,0 +1,137 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "The same tie, three numberings",
+  "hint": "Look at the lines 3 to 6: two ties, one after the other.",
+  "data": {
+    "db": "railway",
+    "asks": {
+      "t": "SELECT row_number() OVER w AS row_no, amount, rank() OVER w AS rank, dense_rank() OVER w AS dense FROM fare WINDOW w AS (ORDER BY amount DESC) ORDER BY row_no"
+    },
+    "steps": [
+      {
+        "title": "One order for all three",
+        "text": "The window sorts the fares from dear to cheap. WINDOW gives this window a name, so it is written only once.",
+        "sql": "SELECT amount,\n  row_number() OVER w AS row_no,\n  rank() OVER w AS rank,\n  dense_rank() OVER w AS dense\nFROM fare\nWINDOW w AS\n  (ORDER BY amount DESC)",
+        "lit": [
+          "WINDOW w AS\n  (ORDER BY amount DESC)"
+        ],
+        "show": [
+          {
+            "of": "t",
+            "name": "",
+            "cols": [
+              "amount"
+            ],
+            "lit": {
+              "3": "seen",
+              "4": "seen",
+              "5": "seen",
+              "6": "seen"
+            }
+          }
+        ]
+      },
+      {
+        "title": "ROW_NUMBER just counts the lines",
+        "text": "1, 2, 3, 4 and so on. Two equal fares get different numbers. Which of them comes first is not said anywhere.",
+        "sql": "SELECT amount,\n  row_number() OVER w AS row_no,\n  rank() OVER w AS rank,\n  dense_rank() OVER w AS dense\nFROM fare\nWINDOW w AS\n  (ORDER BY amount DESC)",
+        "lit": [
+          "row_number() OVER w"
+        ],
+        "show": [
+          {
+            "of": "t",
+            "name": "",
+            "cols": [
+              "amount",
+              "row_no"
+            ],
+            "lit": {
+              "3.row_no": "now",
+              "4.row_no": "now",
+              "5.row_no": "now",
+              "6.row_no": "now"
+            }
+          }
+        ],
+        "result": "no number twice"
+      },
+      {
+        "title": "RANK: equal fares share the place",
+        "text": "Both are third. Four fares are then before 540, so its place is the fifth. Nobody is fourth.",
+        "sql": "SELECT amount,\n  row_number() OVER w AS row_no,\n  rank() OVER w AS rank,\n  dense_rank() OVER w AS dense\nFROM fare\nWINDOW w AS\n  (ORDER BY amount DESC)",
+        "lit": [
+          "rank() OVER w"
+        ],
+        "show": [
+          {
+            "of": "t",
+            "name": "",
+            "cols": [
+              "amount",
+              "row_no",
+              "rank"
+            ],
+            "lit": {
+              "3.rank": "now",
+              "4.rank": "now",
+              "5.rank": "now",
+              "6.rank": "now"
+            }
+          }
+        ],
+        "result": "1, 2, 3, 3, 5, 5, 7"
+      },
+      {
+        "title": "DENSE_RANK: no place is left out",
+        "text": "It counts the different values, not the rows. 540 is the fourth different fare.",
+        "sql": "SELECT amount,\n  row_number() OVER w AS row_no,\n  rank() OVER w AS rank,\n  dense_rank() OVER w AS dense\nFROM fare\nWINDOW w AS\n  (ORDER BY amount DESC)",
+        "lit": [
+          "dense_rank() OVER w"
+        ],
+        "show": [
+          {
+            "of": "t",
+            "name": "",
+            "cols": [
+              "amount",
+              "row_no",
+              "rank",
+              "dense"
+            ],
+            "lit": {
+              "3.dense": "now",
+              "4.dense": "now",
+              "5.dense": "now",
+              "6.dense": "now"
+            }
+          }
+        ],
+        "result": "1, 2, 3, 3, 4, 4, 5"
+      },
+      {
+        "title": "All three side by side",
+        "text": "Without ties the three columns would be equal. A tie shows which one you need.",
+        "sql": "SELECT amount,\n  row_number() OVER w AS row_no,\n  rank() OVER w AS rank,\n  dense_rank() OVER w AS dense\nFROM fare\nWINDOW w AS\n  (ORDER BY amount DESC)",
+        "show": [
+          {
+            "of": "t",
+            "name": "",
+            "cols": [
+              "amount",
+              "row_no",
+              "rank",
+              "dense"
+            ],
+            "lit": {
+              "5": "seen",
+              "6": "seen"
+            }
+          }
+        ],
+        "result": "540 is 5 or 6, 5, or 4"
+      }
+    ]
+  }
+}

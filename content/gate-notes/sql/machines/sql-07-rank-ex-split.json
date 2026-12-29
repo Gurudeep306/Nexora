@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Equal pay, different halves",
+  "hint": "Dev and Esha both earn 120000.",
+  "data": {
+    "db": "company",
+    "names": [
+      "By rows",
+      "By rank"
+    ],
+    "asks": {
+      "a": "SELECT name, salary, ntile(2) OVER\n    (ORDER BY salary DESC, emp_id)\n    AS half\nFROM emp\nWHERE salary BETWEEN 80000 AND 180000\n  AND emp_id <> 7\nORDER BY salary DESC, emp_id",
+      "b": "SELECT name, salary,\n  CASE WHEN rank() OVER\n    (ORDER BY salary DESC) <= 3\n    THEN 1 ELSE 2 END AS half\nFROM emp\nWHERE salary BETWEEN 80000 AND 180000\n  AND emp_id <> 7\nORDER BY salary DESC, emp_id"
+    },
+    "lit": [
+      [
+        "ntile(2)"
+      ],
+      [
+        "rank()"
+      ]
+    ],
+    "say": [
+      "NTILE cuts by the number of rows. The cut may fall between two equal salaries.",
+      "RANK gives both the same place, so both are on the same side.",
+      "The same pay should not be treated in two ways. With money or marks, cut by rank."
+    ]
+  }
+}

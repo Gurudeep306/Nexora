@@ -274,5 +274,295 @@
     "sql": "INSERT INTO emp VALUES (21, 'Mani', NULL, 1, 75000, '2024-01-01');"
    }
   ]
+ },
+ {
+  "id": "nx-sql-07-02-s01",
+  "title": "The fare board",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "rank"
+  ],
+  "ask": "Print `train_no`, `class`, `amount` and `place` for every fare. The dearest fare has place 1. Equal fares share a place, and the place after them is **left out** (1, 2, 2, 4).",
+  "hints": [
+   "Equal fares share a place: this is not `row_number`.",
+   "A place is left out after a tie: `rank`, not `dense_rank`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT train_no, class, amount,\n  rank() OVER (ORDER BY amount DESC) AS place\nFROM fare;",
+    "name": "With rank"
+   },
+   {
+    "sql": "SELECT train_no, class, amount,\n  1 + (SELECT count(*) FROM fare g WHERE g.amount > f.amount) AS place\nFROM fare f;",
+    "name": "Counted",
+    "note": "The place is one more than the number of dearer fares. It reads the table again for each row."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT train_no, class, amount, dense_rank() OVER (ORDER BY amount DESC) AS place FROM fare",
+    "why": "`dense_rank` leaves no place out: 1, 2, 2, 3."
+   },
+   {
+    "sql": "SELECT train_no, class, amount, rank() OVER (ORDER BY amount) AS place FROM fare",
+    "why": "Now the cheapest fare is first. The dearest needs `DESC`."
+   },
+   {
+    "sql": "SELECT train_no, class, amount, row_number() OVER (ORDER BY amount DESC, train_no) AS place FROM fare",
+    "why": "`row_number` gives equal fares different places."
+   }
+  ],
+  "cases": [
+   {
+    "name": "all fares are equal",
+    "sql": "UPDATE fare SET amount = 500;"
+   },
+   {
+    "name": "a tie at the top",
+    "sql": "UPDATE fare SET amount = 2150 WHERE train_no = 29205;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-02-s02",
+  "title": "The second highest salary",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "dense_rank"
+  ],
+  "ask": "Print `name` and `salary` of everybody who earns the **second highest different salary** of the company. If all earn the same, nothing is printed.",
+  "hints": [
+   "“Second highest different value”: which function counts different values?",
+   "Number in an inner query, filter outside."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT name, salary\nFROM (SELECT name, salary,\n        dense_rank() OVER (ORDER BY salary DESC) AS level\n      FROM emp) r\nWHERE level = 2;",
+    "name": "With dense_rank"
+   },
+   {
+    "sql": "SELECT name, salary\nFROM emp\nWHERE salary = (SELECT max(salary) FROM emp\n                WHERE salary < (SELECT max(salary) FROM emp));",
+    "name": "With max twice",
+    "note": "Fine for the second. For the fifth it becomes a tower."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT name, salary FROM (SELECT name, salary, row_number() OVER (ORDER BY salary DESC, emp_id) AS n FROM emp) r WHERE n = 2",
+    "why": "If two people share the highest salary, line 2 holds the highest again. Count different values."
+   },
+   {
+    "sql": "SELECT name, salary FROM (SELECT name, salary, rank() OVER (ORDER BY salary DESC) AS n FROM emp) r WHERE n = 2",
+    "why": "If two people share the highest salary, `rank` goes 1, 1, 3, and nobody has 2."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two at the top",
+    "sql": "UPDATE emp SET salary = 250000 WHERE emp_id = 2;"
+   },
+   {
+    "name": "three share the second place",
+    "sql": "UPDATE emp SET salary = 170000 WHERE emp_id IN (2, 3);"
+   },
+   {
+    "name": "all equal",
+    "sql": "UPDATE emp SET salary = 100000;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-02-s03",
+  "title": "The next journey of everybody",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Latest row"
+  ],
+  "ask": "For each passenger print the **first** confirmed journey: `name`, `day` and `train_no`. Only bookings with status `CNF` count. If two are on the same day, take the smaller `pnr`. Passengers without a confirmed booking are left out.",
+  "hints": [
+   "One row for each passenger: `row_number` with `PARTITION BY pid`.",
+   "Filter `CNF` before the numbers are given, that is, inside.",
+   "The order needs two keys: `day, pnr`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT p.name, b.day, b.train_no\nFROM (SELECT pid, day, train_no,\n        row_number() OVER (PARTITION BY pid ORDER BY day, pnr) AS n\n      FROM booking\n      WHERE status = 'CNF') b\nJOIN passenger p ON p.pid = b.pid\nWHERE b.n = 1;",
+    "name": "With row_number"
+   },
+   {
+    "sql": "SELECT p.name, b.day, b.train_no\nFROM (SELECT DISTINCT ON (pid) pid, day, train_no\n      FROM booking\n      WHERE status = 'CNF'\n      ORDER BY pid, day, pnr) b\nJOIN passenger p ON p.pid = b.pid;",
+    "name": "With DISTINCT ON",
+    "note": "Short, but only PostgreSQL and DuckDB know it."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT p.name, b.day, b.train_no FROM (SELECT pid, day, train_no, status, row_number() OVER (PARTITION BY pid ORDER BY day, pnr) AS n FROM booking) b JOIN passenger p ON p.pid = b.pid WHERE b.n = 1 AND b.status = 'CNF'",
+    "why": "You filtered after numbering. Whoever has a cancelled booking first loses the confirmed one behind it."
+   },
+   {
+    "sql": "SELECT p.name, b.day, b.train_no FROM (SELECT pid, day, train_no, rank() OVER (PARTITION BY pid ORDER BY day) AS n FROM booking WHERE status = 'CNF') b JOIN passenger p ON p.pid = b.pid WHERE b.n = 1",
+    "why": "`rank` keeps both bookings when two are on the first day. One is wanted: `row_number` with a second key."
+   },
+   {
+    "sql": "SELECT p.name, b.day, b.train_no FROM (SELECT p.name AS who, b.day, b.train_no, p.pid, row_number() OVER (PARTITION BY p.name ORDER BY b.day, b.pnr) AS n FROM booking b JOIN passenger p ON p.pid = b.pid WHERE b.status = 'CNF') b JOIN passenger p ON p.pid = b.pid WHERE b.n = 1",
+    "why": "Two passengers are called Ravi Kumar. `PARTITION BY` the key, not the name."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a waiting booking before the confirmed one",
+    "sql": "UPDATE booking SET status = 'WL', seat_no = NULL WHERE pnr = 4101;"
+   },
+   {
+    "name": "both called Ravi Kumar travel",
+    "sql": "UPDATE booking SET status = 'CAN', seat_no = NULL WHERE pnr = 4101; UPDATE booking SET status = 'CNF', seat_no = 'C1-12' WHERE pnr = 4111;"
+   },
+   {
+    "name": "two on one day",
+    "sql": "UPDATE booking SET day = '2027-01-16', train_no = 29101, seat_no = 'C1-13' WHERE pnr = 4101;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-02-s04",
+  "title": "Two best salaries of each department",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "Top N per group"
+  ],
+  "ask": "For each department print the people with one of its **two highest different salaries**: `dept` (the name of the department), `name`, `salary`. People without a department are left out.",
+  "hints": [
+   "Which rows belong together? `PARTITION BY dept_id`.",
+   "“Two highest different salaries”: `dense_rank`, and keep 1 and 2."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT d.name AS dept, r.name, r.salary\nFROM (SELECT name, salary, dept_id,\n        dense_rank() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS level\n      FROM emp) r\nJOIN dept d ON d.dept_id = r.dept_id\nWHERE r.level <= 2;",
+    "name": "With dense_rank"
+   },
+   {
+    "sql": "SELECT d.name AS dept, e.name, e.salary\nFROM emp e\nJOIN dept d ON d.dept_id = e.dept_id\nWHERE (SELECT count(DISTINCT x.salary) FROM emp x\n       WHERE x.dept_id = e.dept_id AND x.salary > e.salary) < 2;",
+    "name": "Counted",
+    "note": "Fewer than two different salaries lie above. The way before windows."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT d.name AS dept, r.name, r.salary FROM (SELECT name, salary, dept_id, row_number() OVER (PARTITION BY dept_id ORDER BY salary DESC, emp_id) AS level FROM emp) r JOIN dept d ON d.dept_id = r.dept_id WHERE r.level <= 2",
+    "why": "`row_number` stops after two people, and drops others with the same salary."
+   },
+   {
+    "sql": "SELECT d.name AS dept, r.name, r.salary FROM (SELECT name, salary, dept_id, rank() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS level FROM emp) r JOIN dept d ON d.dept_id = r.dept_id WHERE r.level <= 2",
+    "why": "With three people at the top `rank` goes 1, 1, 1, 4, and the second highest salary is lost."
+   },
+   {
+    "sql": "SELECT d.name AS dept, r.name, r.salary FROM (SELECT name, salary, dept_id, dense_rank() OVER (ORDER BY salary DESC) AS level FROM emp) r JOIN dept d ON d.dept_id = r.dept_id WHERE r.level <= 2",
+    "why": "This ranks the whole company. Each department needs its own numbering."
+   }
+  ],
+  "cases": [
+   {
+    "name": "three share the second salary",
+    "sql": "UPDATE emp SET salary = 120000 WHERE emp_id = 2;"
+   },
+   {
+    "name": "three at the top of Engineering",
+    "sql": "UPDATE emp SET salary = 250000 WHERE name IN ('Bala', 'Dev');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-02-s05",
+  "title": "Remove the double entries",
+  "level": "hard",
+  "db": "empty",
+  "tags": [
+   "Duplicates"
+  ],
+  "setup": "CREATE TABLE ticket (id integer PRIMARY KEY, pid integer NOT NULL, day date NOT NULL);\nINSERT INTO ticket VALUES (1, 1, '2027-01-15'), (2, 2, '2027-01-15'), (3, 1, '2027-01-15'), (4, 1, '2027-01-16'), (5, 2, '2027-01-15'), (6, 2, '2027-01-15');",
+  "ask": "The clerk pressed the button twice. Print the `id`s of the rows that must be **deleted**: rows with the same `pid` and `day` are copies, and the one with the smallest `id` stays.",
+  "hints": [
+   "Which rows are copies of each other? They agree in `pid` and `day`: that is the partition.",
+   "Number them by `id`. Number 1 stays."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT id\nFROM (SELECT id,\n        row_number() OVER (PARTITION BY pid, day ORDER BY id) AS n\n      FROM ticket) t\nWHERE n > 1;",
+    "name": "With row_number"
+   },
+   {
+    "sql": "SELECT t.id\nFROM ticket t\nWHERE EXISTS (SELECT 1 FROM ticket u\n              WHERE u.pid = t.pid AND u.day = t.day AND u.id < t.id);",
+    "name": "With EXISTS",
+    "note": "A row goes if an older copy exists."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT id FROM (SELECT id, count(*) OVER (PARTITION BY pid, day) AS n FROM ticket) t WHERE n > 1",
+    "why": "This lists every row that has a copy, also the one that must stay."
+   },
+   {
+    "sql": "SELECT id FROM (SELECT id, row_number() OVER (PARTITION BY pid ORDER BY id) AS n FROM ticket) t WHERE n > 1",
+    "why": "The same passenger on another day is no copy. `day` belongs into the partition too."
+   },
+   {
+    "sql": "SELECT max(id) AS id FROM ticket GROUP BY pid, day HAVING count(*) > 1",
+    "why": "That finds only one row in each group. With three copies, two must go."
+   }
+  ],
+  "cases": [
+   {
+    "name": "four copies",
+    "sql": "INSERT INTO ticket VALUES (20, 7, '2027-01-15'), (21, 7, '2027-01-15'), (22, 7, '2027-01-15'), (23, 7, '2027-01-15');"
+   },
+   {
+    "name": "nothing twice",
+    "sql": "DELETE FROM ticket WHERE id IN (3, 5, 6);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-02-s06",
+  "title": "Four steps of pay",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "ntile"
+  ],
+  "ask": "Deal all employees into **four** buckets of nearly equal size, the best paid in bucket 1. At equal salary the smaller `emp_id` comes first. For each bucket print `bucket`, `people`, and the lowest and the highest salary in it as `low` and `high`.",
+  "hints": [
+   "`ntile(4)` with a full order: `salary DESC, emp_id`.",
+   "The buckets are ready after the inner query. Group by them outside."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT bucket, count(*) AS people, min(salary) AS low, max(salary) AS high\nFROM (SELECT salary,\n        ntile(4) OVER (ORDER BY salary DESC, emp_id) AS bucket\n      FROM emp) t\nGROUP BY bucket;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT bucket, count(*) AS people, min(salary) AS low, max(salary) AS high FROM (SELECT salary, ntile(4) OVER (ORDER BY salary, emp_id) AS bucket FROM emp) t GROUP BY bucket",
+    "why": "Bucket 1 must hold the best paid: `ORDER BY salary DESC`."
+   },
+   {
+    "sql": "SELECT bucket, count(*) AS people, max(salary) AS low, min(salary) AS high FROM (SELECT salary, ntile(4) OVER (ORDER BY salary DESC, emp_id) AS bucket FROM emp) t GROUP BY bucket",
+    "why": "`low` and `high` are exchanged."
+   }
+  ],
+  "cases": [
+   {
+    "name": "eleven people",
+    "sql": "INSERT INTO emp VALUES (11, 'Kala', 10, 1, 130000, '2024-01-01');"
+   },
+   {
+    "name": "three people",
+    "sql": "DELETE FROM works_on; UPDATE emp SET manager_id = NULL; DELETE FROM emp WHERE emp_id > 3;"
+   }
+  ]
  }
 ]

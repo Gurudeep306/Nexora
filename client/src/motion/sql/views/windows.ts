@@ -55,7 +55,7 @@ const beside = view<Beside>({
       rows: groups.rows.map((r) => ({ id: g(r), tone, cells: r.map((v, i): RelCell => (v === null ? null : { v, from: `rows:${rows.rows.findIndex((x) => g(x) === g(r))}:${i ? rows.cols[last - 1] : rows.cols[0]}` })) })),
     })
     const [a, b] = [tidy(d.group), tidy(d.over)]
-    f.step('The rows, sorted into parts', 'Rows with an equal value in the first column stand in one frame. So far both ways are the same.', [rel([plain(false)])], { result: n(rows.rows.length) })
+    f.step('The rows, sorted into parts', 'Rows with an equal value in the first column stand in one frame. So far both ways are the same.', [statement('q', a), rel([plain(false)])], { result: n(rows.rows.length) })
     f.step('GROUP BY folds each part into one row', 'The total is there, but the single rows are gone. Nobody can print a name beside the total any more.', [statement('q', a, ['GROUP BY']), rel([plain(false, 'gone'), folded('now')])], { result: `${rows.rows.length} rows become ${groups.rows.length}` })
     f.step('OVER writes the total beside every row', 'The same totals are worked out. Then each row gets the total of its own part, and no row is lost.', [statement('q', b, ['OVER']), rel([plain(true), folded()])], { result: `${n(rows.rows.length)} stay ${rows.rows.length}` })
     return f.done()
@@ -73,9 +73,26 @@ interface Slide extends Answered {
   choose?: string[]
   /** The piece of the statement to light, for each window; the whole call when left out. */
   lit?: string[]
+  /** The column the function works on, when the statement does not name it plainly: sum(sum(x)). */
+  arg?: string
 }
 
 const PLACE = ['row_number', 'rank', 'dense_rank', 'ntile', 'percent_rank', 'cume_dist']
+
+/** Why a row gets its place, from the places of its part. */
+function place(fn: string, all: string[], at: number): string {
+  const [v, was] = [all[at], all[at - 1]]
+  const of = all.length
+  if (fn === 'row_number') return `It is row ${at + 1} in the order. Whether it is equal to its neighbour does not matter.`
+  if (fn === 'ntile') return `Bucket ${v} has room for ${n(all.filter((x) => x === v).length)}. This is number ${all.slice(0, at + 1).filter((x) => x === v).length} of them.`
+  const last = all.lastIndexOf(v) + 1
+  if (fn === 'cume_dist') return `${n(last)} of ${of} stand up to here${last > at + 1 ? ', its equals too' : ''}: ${last} / ${of}.`
+  if (at && v === was) return 'It is equal to the row before, so it gets the same.'
+  if (fn === 'percent_rank') return `${at || 'None'} of the other ${of - 1} stand${at === 1 ? 's' : ''} before it: ${at} / ${of - 1}.`
+  if (!at) return 'Nothing stands before it.'
+  if (fn === 'dense_rank') return `A new value, so the next number after ${was}.`
+  return Number(v) - Number(was) > 1 ? `${n(at)} stand before it, so its place is ${v}. The equal rows have used up the places between.` : `${n(at)} stand${at === 1 ? 's' : ''} before it, so its place is ${v}.`
+}
 
 const slide = view<Slide>({
   problems: (d) => {
@@ -102,7 +119,7 @@ const slide = view<Slide>({
     const order = w.parts.flatMap((p) => p.rows)
     const partOf = new Map(w.parts.flatMap((p) => p.rows.map((u) => [u, p.rows] as const)))
     const keyAt = d.key ? s.cols.indexOf(d.key) : shown[0].i
-    const arg = /^\w+\s*\(\s*(?:\w+\.)?(\w+)/.exec(w.text)?.[1]
+    const arg = d.arg ?? /^\w+\s*\(\s*(?:\w+\.)?(\w+)/.exec(w.text)?.[1]
     const argAt = arg ? s.cols.indexOf(arg) : -1
     const name = (u: number) => print(row.get(u)![keyAt])
     const text = tidy(d.sql!)
@@ -122,7 +139,7 @@ const slide = view<Slide>({
       }),
     })
     const sorted = w.order.length ? `ORDER BY puts ${w.partition.length ? 'each part' : 'the rows'} in order: ${clip(w.order.join(', '), 40)}.` : 'No order is written, so the order says nothing here.'
-    f.step(w.partition.length ? `Parts by ${clip(w.partition.join(', '), 30)}, then the order` : 'All rows are one part', `${w.partition.length ? 'No row ever looks into another part.' : 'There is no PARTITION BY, so every row may see all the others.'} ${sorted}`, [q, rel([table(new Set())])], { result: n(order.length) })
+    f.step(w.partition.length ? `Parts by ${clip(w.partition.join(', '), 30)}${w.order.length ? ', each in order' : ''}` : 'All rows are one part', `${w.partition.length ? 'No row ever looks into another part.' : 'There is no PARTITION BY, so every row may see all the others.'} ${sorted}`, [q, rel([table(new Set())])], { result: n(order.length) })
     const done = new Set<number>()
     for (const u of order) {
       const part = partOf.get(u)!
@@ -134,7 +151,7 @@ const slide = view<Slide>({
         const way = `${n(by)} ${w.fn === 'lag' ? 'back' : 'ahead'}`
         f.step(src === undefined ? `${name(u)}: there is no row ${way}` : `${name(u)}: reach ${way}, to ${name(src)}`, src === undefined ? `This is the ${w.fn === 'lag' ? 'beginning' : 'end'} of the part. ${v === 'NULL' ? 'The answer is NULL: not known.' : `The third argument stands in: ${v}.`}` : `The value ${v} is read there and written here. Both rows stay where they are.`, [q, rel([table(done, u, new Set(src === undefined ? [] : [src]), src)])], { result: v })
       } else if (PLACE.includes(w.fn)) {
-        f.step(`${name(u)} gets ${v}`, `It is number ${at + 1} of ${part.length} in ${w.partition.length ? 'its part' : 'the order'}.`, [q, rel([table(done, u, new Set(part.slice(0, at)))])], { result: v })
+        f.step(`${name(u)} gets ${v}`, place(w.fn, part.map((x) => print(row.get(x)![vCol])), at), [q, rel([table(done, u, new Set(part.slice(0, at)))])], { result: v })
       } else {
         const frame = w.frames[u]
         const vals = argAt >= 0 ? frame.map((x) => row.get(x)![argAt]) : []
@@ -156,7 +173,8 @@ const slide = view<Slide>({
                     : nums.length ? `Among ${nums.join(', ')} it is ${v}.` : `The value is ${v}.`
         const more = after && w.order.length && !asked ? ' A row that is equal in the order comes in at the same moment.' : !frame.includes(u) && frame.length ? ' The row itself is not in its frame.' : ''
         const src = w.fn === 'first_value' ? frame[0] : w.fn === 'last_value' ? frame.at(-1) : undefined
-        f.step(`${name(u)}: the frame holds ${n(frame.length)}`, clip(why + more, 260), [q, rel([table(done, u, new Set(frame), src)])], { result: `${names[k]} ${v}` })
+        const sees = w.order.length || w.frame ? `the frame holds ${n(frame.length)}` : w.partition.length ? `its part has ${n(frame.length)}` : `it sees all ${n(frame.length)}`
+        f.step(`${name(u)}: ${sees}`, clip(why + more, 260), [q, rel([table(done, u, new Set(frame), src)])], { result: `${names[k]} ${v}` })
       }
       done.add(u)
     }

@@ -219,5 +219,223 @@
    "fig-filter"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`t(x)` holds 50, 40, 40, 40, 30, 20. Which value does `rank() OVER (ORDER BY x DESC)` write beside 30?",
+  "answer": 5,
+  "solution": [
+   "Four rows are larger than 30: 50 and three times 40.",
+   "The rank is one more than that: 5."
+  ],
+  "concept": "rank is 1 + the number of rows that come before.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "That is `dense_rank`: 30 is the third different value."
+   },
+   {
+    "answer": 4,
+    "why": "Then only three rows would be before it. The three 40s are three rows."
+   }
+  ],
+  "blocks": [
+   "fig-three",
+   "trick-tally"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-02-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "A column has 9 rows, 5 different values and no `NULL`. All three functions use `OVER (ORDER BY x)`. What is certain about the **largest number** each one writes?",
+  "options": [
+   {
+    "l": "A",
+    "t": "row_number 9, rank 9, dense_rank 5"
+   },
+   {
+    "l": "B",
+    "t": "row_number 9, rank between 5 and 9, dense_rank 5"
+   },
+   {
+    "l": "C",
+    "t": "row_number 9, rank 5, dense_rank 5"
+   },
+   {
+    "l": "D",
+    "t": "All three reach 9"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "`row_number` counts rows, so it reaches 9. `dense_rank` counts values, so it reaches 5.",
+   "The last value may stand in several rows. Then its rank is smaller than 9: with 3 equal rows at the end it is 7."
+  ],
+  "concept": "row_number counts rows, dense_rank counts values, rank depends on the last tie.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The rank of the last row is 9 only when the last value stands there once."
+   },
+   {
+    "answer": "C",
+    "why": "5 is the number of different values. `rank` leaves gaps, so it is at least 5, but it need not be 5."
+   }
+  ],
+  "blocks": [
+   "fig-three",
+   "ex-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`sale(shop, amount)` holds (A, 90), (A, 90), (A, 70), (B, 60), (B, 50), (C, 40), (C, 40), (C, 40). An inner query adds `rank() OVER (PARTITION BY shop ORDER BY amount DESC) AS p`. How many rows have `p <= 2`?",
+  "answer": 7,
+  "solution": [
+   "Shop A: 1, 1, 3. Two rows.",
+   "Shop B: 1, 2. Two rows.",
+   "Shop C: 1, 1, 1. Three rows.",
+   "$2 + 2 + 3 = 7$."
+  ],
+  "concept": "rank keeps all rows of a tie and then leaves a gap.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "With `dense_rank` the 70 in shop A would have 2 and stay. With `rank` it has 3."
+   },
+   {
+    "answer": 6,
+    "why": "With `row_number` each shop gives two rows. Here ties stay together."
+   }
+  ],
+  "blocks": [
+   "fig-best",
+   "ex-one"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-02-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Which query always gives **exactly one** order for each customer, the newest one?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`rank() OVER (PARTITION BY cid ORDER BY day DESC)`, keep 1"
+   },
+   {
+    "l": "B",
+    "t": "`row_number() OVER (ORDER BY cid, day DESC, oid)`, keep 1"
+   },
+   {
+    "l": "C",
+    "t": "`row_number() OVER (PARTITION BY cid ORDER BY day DESC, oid DESC)`, keep 1"
+   },
+   {
+    "l": "D",
+    "t": "`dense_rank() OVER (PARTITION BY cid ORDER BY day DESC, oid)`, keep the largest"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Exactly one row means that no two rows of a part may share the number: `row_number`.",
+   "The newest must be first: `ORDER BY day DESC`. The key `oid` decides when two orders have the same day, so the answer is the same on every run."
+  ],
+  "concept": "row_number = 1 with a full order gives one fixed row for each part.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Two orders on the newest day both get rank 1, and both are printed."
+   },
+   {
+    "answer": "B",
+    "why": "Without `PARTITION BY` there is one numbering for all customers, and one row comes out in total."
+   }
+  ],
+  "blocks": [
+   "ex-latest",
+   "ex-one"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-02-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`ntile(4)` deals 14 rows into buckets. How many rows are in bucket 3?",
+  "answer": 3,
+  "solution": [
+   "$14 = 4 \\times 3 + 2$: every bucket gets 3, and 2 rows are left over.",
+   "The first two buckets take one more each: 4, 4, 3, 3."
+  ],
+  "concept": "The rows left over go to the first buckets, one each.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "Only the first two buckets get an extra row."
+   },
+   {
+    "answer": 2,
+    "why": "The buckets differ by at most one row. 4, 4, 4, 2 would differ by two."
+   }
+  ],
+  "blocks": [
+   "fig-ntile",
+   "trick-deal"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-02-q06",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Five runners need 10, 11, 11, 12 and 15 seconds. The window is `ORDER BY seconds`. Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The runner with 12 seconds has rank 4"
+   },
+   {
+    "l": "B",
+    "t": "The runner with 12 seconds has `percent_rank` 0.75"
+   },
+   {
+    "l": "C",
+    "t": "A runner with 11 seconds has `cume_dist` 0.4"
+   },
+   {
+    "l": "D",
+    "t": "The runner with 15 seconds has `dense_rank` 4"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "Ranks: 1, 2, 2, 4, 5. The runner with 12 has rank 4 and dense rank 3.",
+   "`percent_rank` for 12 is $(4 - 1) / (5 - 1) = 0.75$. `cume_dist` for 11 counts the rows up to its last equal: $3 / 5 = 0.6$."
+  ],
+  "concept": "percent_rank looks at rows before, cume_dist at rows up to here with the equals.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "The equal rows count too: 10, 11 and 11 are three rows of five."
+   }
+  ],
+  "blocks": [
+   "ex-percent",
+   "fig-three"
+  ],
+  "source": "nexora"
  }
 ]
