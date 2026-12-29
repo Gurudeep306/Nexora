@@ -627,5 +627,316 @@
    "trick-where"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-03-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`paid_at` is a `timestamp` with an index. Which condition finds **all** payments of May 2027 and can use the index?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`date_trunc('month', paid_at) = '2027-05-01'`"
+   },
+   {
+    "l": "B",
+    "t": "`paid_at BETWEEN '2027-05-01' AND '2027-05-31'`"
+   },
+   {
+    "l": "C",
+    "t": "`paid_at >= '2027-05-01' AND paid_at <= '2027-06-01'`"
+   },
+   {
+    "l": "D",
+    "t": "`paid_at >= '2027-05-01' AND paid_at < '2027-06-01'`"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "(A) hides the column in a function.",
+   "(B) `'2027-05-31'` is midnight at the beginning of the 31st: that day is missing.",
+   "(C) takes in a payment at midnight of the first of June.",
+   "(D) is exactly May."
+  ],
+  "concept": "From the first moment, up to but without the first moment after.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "A date without a time means 00:00. Only one instant of the 31st is in."
+   },
+   {
+    "answer": "C",
+    "why": "`<=` lets the first instant of June in. Write `<`."
+   }
+  ],
+  "blocks": [
+   "ex-month",
+   "fig-year"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-03-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`seat` is an integer with an index. `WHERE seat / 8 = 3` finds the seats of compartment 3 (whole numbers are divided, the rest is dropped). Which condition gives the same rows and uses the index?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`seat = 24`"
+   },
+   {
+    "l": "B",
+    "t": "`seat BETWEEN 24 AND 32`"
+   },
+   {
+    "l": "C",
+    "t": "`seat BETWEEN 24 AND 31`"
+   },
+   {
+    "l": "D",
+    "t": "`seat > 24 AND seat < 32`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "24 / 8 = 3 and 31 / 8 = 3, but 32 / 8 = 4.",
+   "So it is the range from 24 to 31."
+  ],
+  "concept": "Integer division turned round is a range.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "25 / 8 is 3 as well, because the rest is dropped."
+   },
+   {
+    "answer": "B",
+    "why": "32 / 8 is 4."
+   }
+  ],
+  "blocks": [
+   "trick-turn"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-03-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A page shows 50 orders. The program loads the list with one query. Then, for each order, it asks for the customer and, in a second query, for the driver. Each trip takes 3 ms. How many ms are spent on trips?",
+  "answer": 303,
+  "solution": [
+   "One for the list, two for each order: $1 + 2 \\times 50 = 101$ trips.",
+   "$101 \\times 3 = 303$ ms."
+  ],
+  "concept": "1 + k·N trips.",
+  "common_wrong": [
+   {
+    "answer": 153,
+    "why": "Two questions are asked for each order, not one."
+   },
+   {
+    "answer": 300,
+    "why": "The query for the list is a trip too."
+   }
+  ],
+  "blocks": [
+   "ex-trips",
+   "fig-nplus"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-03-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A program has 200 customer numbers from a file. In a loop it sends `SELECT name FROM customer WHERE id = $1`. What repairs it best?",
+  "options": [
+   {
+    "l": "A",
+    "t": "An index on `id`"
+   },
+   {
+    "l": "B",
+    "t": "`WHERE id = ANY ($1)` with the list"
+   },
+   {
+    "l": "C",
+    "t": "Load all customers and look in the program"
+   },
+   {
+    "l": "D",
+    "t": "Prepare the statement once"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The time goes into 200 trips.",
+   "One statement with the whole list makes one trip, and still uses the index on `id`."
+  ],
+  "concept": "Send the list, not the loop.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "`id` surely has an index. Each query is fast already; there are too many of them."
+   },
+   {
+    "answer": "C",
+    "why": "Then the whole table goes over the network, for 200 names."
+   }
+  ],
+  "blocks": [
+   "ex-any",
+   "trick-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-03-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "```sql\nSELECT * FROM post\nORDER BY id\nLIMIT 20 OFFSET 9980\n```\n\nThe rows come out of an index on `id`. How many rows does the index scan hand to the Limit?",
+  "answer": 10000,
+  "solution": [
+   "The 9980 rows to be skipped have to be produced as well.",
+   "$9980 + 20 = 10000$."
+  ],
+  "concept": "OFFSET reads what it skips.",
+  "common_wrong": [
+   {
+    "answer": 20,
+    "why": "That is what you get. The 9980 before were read and dropped."
+   }
+  ],
+  "blocks": [
+   "fig-offset"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-03-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A table of scores is shown with\n\n```sql\nORDER BY score DESC, id DESC\n```\n\nThe last row on the page has `score = 90` and `id = 17`. What gets the next page?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`(score, id) < (90, 17)`"
+   },
+   {
+    "l": "B",
+    "t": "`score < 90 AND id < 17`"
+   },
+   {
+    "l": "C",
+    "t": "`score < 90`"
+   },
+   {
+    "l": "D",
+    "t": "`(score, id) > (90, 17)`"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Both columns go down, so what follows is **smaller** as a pair.",
+   "(90, 12) comes after (90, 17), and (85, 99) as well."
+  ],
+  "concept": "DESC, DESC goes on with <.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "(85, 99) belongs on the next page. This condition drops it, because 99 is not below 17."
+   },
+   {
+    "answer": "C",
+    "why": "The other rows with 90 points would be skipped."
+   },
+   {
+    "answer": "D",
+    "why": "This goes back to the pages before."
+   }
+  ],
+  "blocks": [
+   "ex-pair",
+   "trick-last"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-03-q07",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which two always give the same rows as this query?\n\n```sql\nSELECT p.pid,\n  (SELECT count(*)\n   FROM booking b\n   WHERE b.pid = p.pid) AS n\nFROM passenger p\n```\n\nAll of them end with `GROUP BY p.pid` where needed.",
+  "options": [
+   {
+    "l": "A",
+    "t": "`JOIN booking b`, `count(*)`"
+   },
+   {
+    "l": "B",
+    "t": "`LEFT JOIN booking b`, `count(b.pnr)`"
+   },
+   {
+    "l": "C",
+    "t": "`LEFT JOIN booking b`, `count(*)`"
+   },
+   {
+    "l": "D",
+    "t": "`LEFT JOIN` a subquery with `pid, count(*) AS n`, then `coalesce(n, 0)`"
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "Passengers without bookings must stay, with 0.",
+   "(A) drops them. (C) counts the empty partner as 1.",
+   "(D) works out the numbers first and turns the missing one into 0."
+  ],
+  "concept": "LEFT JOIN and count(column), or coalesce.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The inner join drops passengers without a booking."
+   },
+   {
+    "answer": "C",
+    "why": "`count(*)` counts the row that `LEFT JOIN` made up: 1 in place of 0."
+   }
+  ],
+  "blocks": [
+   "ex-zero",
+   "ex-same"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-12-03-q08",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A query reads 10 pages for its 500 rows. For each row, a subquery reads 40 pages. Written again, it reads the 10 pages, and once the 40 pages. How many pages does that save?",
+  "answer": 19960,
+  "solution": [
+   "Before: $10 + 500 \\times 40 = 20010$.",
+   "After: $10 + 40 = 50$.",
+   "$20010 - 50 = 19960$."
+  ],
+  "concept": "Loops times pages, against once.",
+  "common_wrong": [
+   {
+    "answer": 20010,
+    "why": "That is the old number. The new query reads pages too."
+   },
+   {
+    "answer": 19500,
+    "why": "The new query reads the 40 pages once, not once for each row."
+   }
+  ],
+  "blocks": [
+   "fig-corr",
+   "trick-few"
+  ],
+  "source": "nexora"
  }
 ]

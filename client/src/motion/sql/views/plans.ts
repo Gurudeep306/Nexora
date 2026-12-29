@@ -58,10 +58,12 @@ const WHAT: Record<string, string> = {
   Memoize: 'It remembers the answers it has had, so that no question is asked twice.',
   Materialize: 'It keeps the rows for the next round.',
   Unique: 'It drops equal neighbours.',
+  Result: 'It hands out the answer.',
+  'CTE Scan': 'It goes through the rows that were kept for the name in WITH.',
   WindowAgg: 'It works out a value for each row from its neighbours.',
   'Incremental Sort': 'The rows arrive half sorted. It sorts one small piece after another.',
-  'Hash Semi Join': 'It keeps a row as soon as one partner is found.',
-  'Hash Anti Join': 'It keeps a row when no partner is found.',
+  'Hash Join Semi': 'It keeps a row as soon as one partner is found.',
+  'Hash Join Anti': 'It keeps a row when no partner is found.',
 }
 const flow = (n: number): 1 | 2 | 3 | 4 => (n < 50 ? 1 : n < 1000 ? 2 : n < 10000 ? 3 : 4)
 

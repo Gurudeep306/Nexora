@@ -662,5 +662,357 @@
    }
   ],
   "probe": "ANALYZE;\nSELECT (SELECT count(*) FROM made_in_march) AS bookings, (SELECT sum(pnr) FROM made_in_march) AS sum_of_pnr,\n       (SELECT bool_or(node = 'Seq Scan') FROM look('SELECT * FROM made_in_march')) AS reads_all"
+ },
+ {
+  "id": "nx-sql-12-03-s01",
+  "title": "Seven days before",
+  "level": "easy",
+  "db": "busy",
+  "tags": [
+   "View",
+   "Index"
+  ],
+  "setup": "CREATE INDEX ON booking (day);\nCREATE VIEW last_ones AS\nSELECT pnr, day FROM booking\nWHERE day - 7 >= '2026-12-20';",
+  "ask": "A reminder goes out from seven days before the journey. The view `last_ones` (`pnr`, `day`) finds the journeys whose reminder day is the 20th of December 2026 or later. It cannot use the index on `day`. Write it again with `CREATE OR REPLACE VIEW last_ones AS …`: same rows, no full read.",
+  "hints": [
+   "`day - 7 >= x` is the same as `day >= x + 7`.",
+   "The 20th plus seven days is the 27th."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE OR REPLACE VIEW last_ones AS\nSELECT pnr, day FROM booking\nWHERE day >= '2026-12-27';"
+   },
+   {
+    "sql": "CREATE OR REPLACE VIEW last_ones AS\nSELECT pnr, day FROM booking\nWHERE day >= date '2026-12-20' + 7;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE OR REPLACE VIEW last_ones AS SELECT pnr, day FROM booking WHERE day >= '2026-12-13';",
+    "why": "Turned the wrong way. The 7 was taken away from `day`, so it is **added** on the other side."
+   },
+   {
+    "sql": "CREATE OR REPLACE VIEW last_ones AS SELECT pnr, day FROM booking WHERE day > '2026-12-27';",
+    "why": "`>=` stays `>=`. The 27th itself is missing."
+   },
+   {
+    "sql": "CREATE OR REPLACE VIEW last_ones AS SELECT pnr, day FROM booking WHERE day - date '2026-12-20' >= 7;",
+    "why": "Right rows, but there is still a sum on the column."
+   }
+  ],
+  "cases": [
+   {
+    "name": "more at the end",
+    "sql": "UPDATE booking SET day = '2026-12-27' WHERE pnr IN (50, 51); UPDATE booking SET day = '2026-12-26' WHERE pnr = 52;"
+   }
+  ],
+  "probe": "ANALYZE;\nSELECT (SELECT count(*) FROM last_ones) AS found, (SELECT sum(pnr) FROM last_ones) AS sum_of_pnr,\n       (SELECT bool_or(node = 'Seq Scan') FROM look('SELECT * FROM last_ones')) AS reads_all"
+ },
+ {
+  "id": "nx-sql-12-03-s02",
+  "title": "The tax and the index",
+  "level": "medium",
+  "db": "busy",
+  "tags": [
+   "View",
+   "Types"
+  ],
+  "setup": "CREATE INDEX ON booking (amount);\nCREATE VIEW dear AS\nSELECT pnr, amount FROM booking\nWHERE amount * 1.18 > 2570;",
+  "ask": "The view `dear` (`pnr`, `amount`) finds the bookings that cost more than 2570 with 18% tax. `amount` is an integer and has an index, which the view cannot use. Write it again with `CREATE OR REPLACE VIEW dear AS …`: same rows, no full read.",
+  "hints": [
+   "2570 / 1.18 = 2177.97. Look at its type, too.",
+   "A whole number is above 2177.97 exactly when it is above 2177."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE OR REPLACE VIEW dear AS\nSELECT pnr, amount FROM booking\nWHERE amount > 2177;"
+   },
+   {
+    "sql": "CREATE OR REPLACE VIEW dear AS\nSELECT pnr, amount FROM booking\nWHERE amount > floor(2570 / 1.18)::integer;",
+    "name": "The sum stays visible",
+    "note": "The cast is on the value, not on the column."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE OR REPLACE VIEW dear AS SELECT pnr, amount FROM booking WHERE amount > 2570 / 1.18;",
+    "why": "The rows are right. But the value is a `numeric`, so every amount is cast. Look at the `Filter` line of the plan."
+   },
+   {
+    "sql": "CREATE OR REPLACE VIEW dear AS SELECT pnr, amount FROM booking WHERE amount > 2178;",
+    "why": "Rounded up. An amount of exactly 2178 costs 2570.04 with tax and belongs to it."
+   },
+   {
+    "sql": "CREATE OR REPLACE VIEW dear AS SELECT pnr, amount FROM booking WHERE amount > 2570;",
+    "why": "The tax is gone."
+   }
+  ],
+  "cases": [
+   {
+    "name": "just over and just under",
+    "sql": "UPDATE booking SET amount = 2178 WHERE pnr = 10; UPDATE booking SET amount = 2177 WHERE pnr = 11;"
+   }
+  ],
+  "probe": "ANALYZE;\nSELECT (SELECT count(*) FROM dear) AS found, (SELECT sum(pnr) FROM dear) AS sum_of_pnr,\n       (SELECT bool_or(node = 'Seq Scan') FROM look('SELECT * FROM dear')) AS reads_all"
+ },
+ {
+  "id": "nx-sql-12-03-s03",
+  "title": "Replace the loop",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "Join"
+  ],
+  "ask": "A program asks for the waiting bookings, and then, for each of them, for the name of the passenger and the name of the train. Write **one** query that gives `pnr`, `passenger` and `train` of all bookings with `status = 'WL'`, by `pnr`.",
+  "hints": [
+   "Two joins, one for each question of the loop.",
+   "Both names are called `name`, so give them new ones with `AS`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT b.pnr, p.name AS passenger, t.name AS train\nFROM booking b\nJOIN passenger p ON p.pid = b.pid\nJOIN train t ON t.train_no = b.train_no\nWHERE b.status = 'WL'\nORDER BY b.pnr;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT b.pnr, p.name AS passenger, t.name AS train FROM booking b JOIN passenger p ON p.pid = b.pid JOIN train t ON t.train_no = b.train_no ORDER BY b.pnr",
+    "why": "Only the waiting ones were asked for."
+   },
+   {
+    "sql": "SELECT b.pnr, p.name AS passenger, t.name AS train FROM booking b, passenger p, train t WHERE b.pid = p.pid AND b.status = 'WL' ORDER BY b.pnr",
+    "why": "The condition for `train` is missing: each booking is joined with every train."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one more is waiting",
+    "sql": "INSERT INTO booking VALUES (4120, 8, 29102, '2027-01-17', NULL, 'WL');"
+   }
+  ],
+  "ordered": true
+ },
+ {
+  "id": "nx-sql-12-03-s04",
+  "title": "The whole list at once",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Array",
+   "LEFT JOIN"
+  ],
+  "ask": "Another system sends the passenger numbers 5, 8, 2 and 99. Give `pid` and `bookings` (how many bookings, 0 if none) for each number of the list, also for numbers that do not exist, **in the order of the list**. One query.",
+  "hints": [
+   "`unnest(ARRAY[5, 8, 2, 99]) WITH ORDINALITY AS l(pid, place)` makes a table of the list.",
+   "Then `LEFT JOIN booking`, and count a column of `booking`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT l.pid, count(b.pnr) AS bookings\nFROM unnest(ARRAY[5, 8, 2, 99])\n     WITH ORDINALITY AS l(pid, place)\nLEFT JOIN booking b ON b.pid = l.pid\nGROUP BY l.pid, l.place\nORDER BY l.place;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT pid, count(*) AS bookings FROM booking WHERE pid = ANY (ARRAY[5, 8, 2, 99]) GROUP BY pid ORDER BY pid",
+    "why": "Numbers without a booking are missing, and the order is not that of the list."
+   },
+   {
+    "sql": "SELECT l.pid, count(*) AS bookings FROM unnest(ARRAY[5, 8, 2, 99]) WITH ORDINALITY AS l(pid, place) LEFT JOIN booking b ON b.pid = l.pid GROUP BY l.pid, l.place ORDER BY l.place",
+    "why": "`count(*)` counts the empty partner as 1. Count `b.pnr`."
+   },
+   {
+    "sql": "SELECT l.pid, count(b.pnr) AS bookings FROM unnest(ARRAY[5, 8, 2, 99]) AS l(pid) LEFT JOIN booking b ON b.pid = l.pid GROUP BY l.pid ORDER BY l.pid",
+    "why": "The numbers are right, the order is not. Keep the place in the list."
+   }
+  ],
+  "cases": [
+   {
+    "name": "8 books, 5 cancels all",
+    "sql": "INSERT INTO booking VALUES (4120, 8, 29102, '2027-01-17', NULL, 'WL'); DELETE FROM payment WHERE pnr IN (4108, 4109, 4110); DELETE FROM booking WHERE pid = 5;"
+   }
+  ],
+  "ordered": true
+ },
+ {
+  "id": "nx-sql-12-03-s05",
+  "title": "The next page",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Keyset"
+  ],
+  "ask": "The bookings are shown sorted by `day`, then `pnr`, four on a page. The last row of the page is `day = '2027-01-16'`, `pnr = 4107`. Show `day` and `pnr` of the **next four**, without `OFFSET`.",
+  "hints": [
+   "Compare the pair: `(day, pnr) > (…, …)`.",
+   "The same `ORDER BY`, and `LIMIT 4`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT day, pnr\nFROM booking\nWHERE (day, pnr) > ('2027-01-16', 4107)\nORDER BY day, pnr\nLIMIT 4;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT day, pnr FROM booking WHERE day >= '2027-01-16' AND pnr > 4107 ORDER BY day, pnr LIMIT 4",
+    "why": "A later day with a smaller number is lost: 4106 travels on the 18th."
+   },
+   {
+    "sql": "SELECT day, pnr FROM booking WHERE day > '2027-01-16' ORDER BY day, pnr LIMIT 4",
+    "why": "The rest of the 16th is skipped."
+   },
+   {
+    "sql": "SELECT day, pnr FROM booking WHERE pnr > 4107 ORDER BY day, pnr LIMIT 4",
+    "why": "The list is not sorted by `pnr` alone. Bookings from before that day come back."
+   }
+  ],
+  "cases": [
+   {
+    "name": "some are gone",
+    "sql": "DELETE FROM payment WHERE pnr IN (4108, 4109); DELETE FROM booking WHERE pnr IN (4108, 4109);"
+   }
+  ],
+  "avoid": [
+   "offset"
+  ],
+  "ordered": true
+ },
+ {
+  "id": "nx-sql-12-03-s06",
+  "title": "Yes or no, for each train",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "EXISTS"
+  ],
+  "ask": "Show `train_no` and `waiting` for every train: `true` if at least one of its bookings has the status `'WL'`, else `false`. By `train_no`. Do not count.",
+  "hints": [
+   "`EXISTS (…)` is a value and may stand in the `SELECT` list."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT t.train_no,\n       EXISTS (\n         SELECT 1 FROM booking b\n         WHERE b.train_no = t.train_no\n           AND b.status = 'WL'\n       ) AS waiting\nFROM train t\nORDER BY t.train_no;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT t.train_no, EXISTS (SELECT 1 FROM booking b WHERE b.status = 'WL') AS waiting FROM train t ORDER BY t.train_no",
+    "why": "The subquery does not look at the train outside. So it says the same for all of them."
+   },
+   {
+    "sql": "SELECT DISTINCT b.train_no, b.status = 'WL' AS waiting FROM booking b ORDER BY b.train_no",
+    "why": "Trains without a booking are missing, and a train with both kinds appears twice."
+   }
+  ],
+  "cases": [
+   {
+    "name": "nobody waits",
+    "sql": "UPDATE booking SET status = 'CAN' WHERE status = 'WL';"
+   }
+  ],
+  "avoid": [
+   "count"
+  ],
+  "uses": [
+   "exists"
+  ],
+  "ordered": true
+ },
+ {
+  "id": "nx-sql-12-03-s07",
+  "title": "Twelve averages are enough",
+  "level": "hard",
+  "db": "busy",
+  "tags": [
+   "View",
+   "GROUP BY"
+  ],
+  "setup": "CREATE VIEW above_usual AS\nSELECT b.pnr, b.train_no, b.amount\nFROM booking b\nWHERE b.pnr <= 40\n  AND b.amount > (SELECT avg(x.amount) FROM booking x\n                  WHERE x.train_no = b.train_no);",
+  "ask": "The view `above_usual` (`pnr`, `train_no`, `amount`) finds, among the bookings with `pnr <= 40`, those that cost more than the average of **all** bookings of their train. It touches 7000 pages. Write it again with `CREATE OR REPLACE VIEW above_usual AS …`: same rows, at most 400 pages.",
+  "hints": [
+   "The average depends only on the train. Work out twelve averages in a subquery with `GROUP BY train_no`.",
+   "Join them with `booking`.",
+   "The condition `pnr <= 40` belongs outside: the average is over all bookings."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE OR REPLACE VIEW above_usual AS\nSELECT b.pnr, b.train_no, b.amount\nFROM booking b\nJOIN (\n  SELECT train_no, avg(amount) AS usual\n  FROM booking\n  GROUP BY train_no\n) t ON t.train_no = b.train_no\nWHERE b.pnr <= 40\n  AND b.amount > t.usual;"
+   },
+   {
+    "sql": "CREATE OR REPLACE VIEW above_usual AS\nSELECT pnr, train_no, amount\nFROM (\n  SELECT pnr, train_no, amount,\n         avg(amount) OVER (PARTITION BY train_no) AS usual\n  FROM booking\n) t\nWHERE pnr <= 40\n  AND amount > usual;",
+    "name": "A window",
+    "note": "The filter stands outside, so that the window sees all rows."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE OR REPLACE VIEW above_usual AS SELECT pnr, train_no, amount FROM (SELECT pnr, train_no, amount, avg(amount) OVER (PARTITION BY train_no) AS usual FROM booking WHERE pnr <= 40) t WHERE amount > usual;",
+    "why": "The filter came too early: this is the average of the first 40 bookings only."
+   },
+   {
+    "sql": "CREATE OR REPLACE VIEW above_usual AS SELECT pnr, train_no, amount FROM booking WHERE pnr <= 40 AND amount > (SELECT avg(amount) FROM booking);",
+    "why": "One average for all trains. Each train has its own."
+   },
+   {
+    "sql": "CREATE OR REPLACE VIEW above_usual AS SELECT b.pnr, b.train_no, b.amount FROM booking b JOIN booking x ON x.train_no = b.train_no WHERE b.pnr <= 40 GROUP BY b.pnr HAVING b.amount >= avg(x.amount) - 200;",
+    "why": "This also lets in bookings below the average."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one train became dear",
+    "sql": "UPDATE booking SET amount = amount + 900 WHERE train_no = 29101 AND pnr > 40;"
+   }
+  ],
+  "probe": "ANALYZE;\nSELECT (SELECT count(*) FROM above_usual) AS found, (SELECT sum(pnr) FROM above_usual) AS sum_of_pnr,\n       (SELECT max(pages) <= 400 FROM look('SELECT * FROM above_usual')) AS few_pages"
+ },
+ {
+  "id": "nx-sql-12-03-s08",
+  "title": "The last journey, nobody lost",
+  "level": "hard",
+  "db": "railway",
+  "tags": [
+   "DISTINCT ON",
+   "LEFT JOIN"
+  ],
+  "ask": "Show for **every** passenger `pid`, `day` and `train_no` of the last journey that was not cancelled. Two on the same day: the higher `pnr` counts. Without a journey both are `NULL`. By `pid`, one row for each passenger.",
+  "hints": [
+   "`DISTINCT ON (p.pid)` keeps the first row of each passenger in the given order.",
+   "In PostgreSQL `NULL` comes first with `DESC`. Here a passenger has either journeys or one empty partner, so it does not matter.",
+   "`status <> 'CAN'` belongs into the `ON`. In the `WHERE` it would drop the empty partners."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT DISTINCT ON (p.pid)\n       p.pid, b.day, b.train_no\nFROM passenger p\nLEFT JOIN booking b\n       ON b.pid = p.pid AND b.status <> 'CAN'\nORDER BY p.pid, b.day DESC, b.pnr DESC;"
+   },
+   {
+    "sql": "SELECT p.pid, b.day, b.train_no\nFROM passenger p\nLEFT JOIN (\n  SELECT pid, day, train_no,\n         row_number() OVER (\n           PARTITION BY pid ORDER BY day DESC, pnr DESC) AS place\n  FROM booking\n  WHERE status <> 'CAN'\n) b ON b.pid = p.pid AND b.place = 1\nORDER BY p.pid;",
+    "name": "row_number",
+    "note": "Works in every database."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT DISTINCT ON (p.pid) p.pid, b.day, b.train_no FROM passenger p LEFT JOIN booking b ON b.pid = p.pid WHERE b.status <> 'CAN' ORDER BY p.pid, b.day DESC, b.pnr DESC",
+    "why": "`NULL <> 'CAN'` is not true: passengers without a journey are dropped by the `WHERE`."
+   },
+   {
+    "sql": "SELECT DISTINCT ON (p.pid) p.pid, b.day, b.train_no FROM passenger p LEFT JOIN booking b ON b.pid = p.pid ORDER BY p.pid, b.day DESC, b.pnr DESC",
+    "why": "Cancelled journeys count here as well."
+   },
+   {
+    "sql": "SELECT p.pid, b.day, b.train_no FROM passenger p LEFT JOIN booking b ON b.pid = p.pid AND b.status <> 'CAN' AND b.day = (SELECT max(day) FROM booking x WHERE x.pid = p.pid AND x.status <> 'CAN') ORDER BY p.pid",
+    "why": "With two journeys on the last day the passenger appears twice."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two on one day",
+    "sql": "INSERT INTO run VALUES (29311, '2027-01-20', 0); INSERT INTO booking VALUES (4120, 5, 29311, '2027-01-20', NULL, 'WL');"
+   },
+   {
+    "name": "the last one is cancelled",
+    "sql": "UPDATE booking SET status = 'CAN', seat_no = NULL WHERE pnr = 4103;"
+   }
+  ],
+  "ordered": true
  }
 ]

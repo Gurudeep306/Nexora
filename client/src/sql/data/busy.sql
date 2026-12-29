@@ -54,7 +54,7 @@ BEGIN
     SELECT 'p', j -> 0 -> 'Plan'
     UNION ALL
     SELECT t.id || (k.i - 1), k.x FROM t CROSS JOIN LATERAL json_array_elements(t.p -> 'Plans') WITH ORDINALITY k(x, i))
-  SELECT t.id, trim(concat_ws(' ', CASE p ->> 'Strategy' WHEN 'Hashed' THEN 'Hash' WHEN 'Sorted' THEN 'Group' END, p ->> 'Node Type')), p ->> 'Relation Name', p ->> 'Index Name',
+  SELECT t.id, trim(concat_ws(' ', CASE p ->> 'Strategy' WHEN 'Hashed' THEN 'Hash' WHEN 'Sorted' THEN 'Group' END, p ->> 'Node Type', substring(p ->> 'Join Type' FROM 'Semi|Anti'))), p ->> 'Relation Name', p ->> 'Index Name',
     concat_ws(' and ', p ->> 'Index Cond', p ->> 'Hash Cond', p ->> 'Merge Cond', p ->> 'Join Filter', p ->> 'Filter', (SELECT string_agg(v, ', ') FROM json_array_elements_text(p -> 'Sort Key') v), (SELECT string_agg(v, ', ') FROM json_array_elements_text(p -> 'Group Key') v)),
     (p ->> 'Plan Rows')::numeric::bigint, (p ->> 'Actual Rows')::numeric, (p ->> 'Actual Loops')::numeric::bigint, coalesce(p ->> 'Rows Removed by Filter', p ->> 'Rows Removed by Join Filter')::numeric::bigint,
     (p ->> 'Shared Hit Blocks')::bigint + (p ->> 'Shared Read Blocks')::bigint, concat_ws(' ', p ->> 'Sort Method', p ->> 'Subplan Name', p ->> 'Heap Fetches')
