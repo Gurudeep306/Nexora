@@ -1,0 +1,33 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "The number of free seats follows",
+ "data": {
+  "db": "railway",
+  "setup": "CREATE FUNCTION count_seats() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN\n  IF TG_OP IN ('INSERT', 'UPDATE') AND NEW.status = 'CNF' THEN UPDATE run SET seats_left = seats_left - 1 WHERE train_no = NEW.train_no AND day = NEW.day; END IF;\n  IF TG_OP IN ('DELETE', 'UPDATE') AND OLD.status = 'CNF' THEN UPDATE run SET seats_left = seats_left + 1 WHERE train_no = OLD.train_no AND day = OLD.day; END IF;\n  RETURN NULL;\nEND $$;\nCREATE TRIGGER seats AFTER INSERT OR UPDATE OR DELETE ON booking FOR EACH ROW EXECUTE FUNCTION count_seats();\nINSERT INTO seat VALUES (29101, 'C1-14', 'CC');",
+  "script": [
+   "INSERT INTO booking VALUES\n  (4114, 7, 29101, '2027-01-16', 'C1-13', 'CNF')",
+   "INSERT INTO booking VALUES\n  (4115, 8, 29101, '2027-01-16', 'C1-14', 'CNF')",
+   "UPDATE booking SET status = 'CAN', seat_no = NULL\nWHERE pnr = 4108"
+  ],
+  "watch": {
+   "booking": "SELECT pnr, seat_no, status FROM booking WHERE (train_no = 29101 AND day = '2027-01-16') OR pnr > 4113 ORDER BY pnr",
+   "run": "SELECT train_no, day, seats_left FROM run WHERE train_no = 29101 ORDER BY day"
+  },
+  "start": "Train 29101 on 16 January has 1 free seat. The trigger seats changes the table run.",
+  "say": [
+   [
+    "The last seat is sold",
+    "seats_left goes to 0 in the same transaction."
+   ],
+   [
+    "One more",
+    "The trigger would make it -1. CHECK (seats_left >= 0) refuses that, so the booking is refused too."
+   ],
+   [
+    "One is cancelled",
+    "OLD was CNF, NEW is not: the seat comes back."
+   ]
+  ]
+ }
+}

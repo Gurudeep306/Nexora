@@ -1,0 +1,28 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "The same trigger, too late",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE early (id integer PRIMARY KEY, city text);\nCREATE TABLE late (id integer PRIMARY KEY, city text);\nCREATE FUNCTION big() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN NEW.city := upper(NEW.city); RETURN NEW; END $$;\nCREATE TRIGGER t BEFORE INSERT ON early FOR EACH ROW EXECUTE FUNCTION big();\nCREATE TRIGGER t AFTER INSERT ON late FOR EACH ROW EXECUTE FUNCTION big();",
+  "script": [
+   "INSERT INTO early VALUES (1, 'delhi')",
+   "INSERT INTO late VALUES (1, 'delhi')"
+  ],
+  "watch": {
+   "early": "TABLE early",
+   "late": "TABLE late"
+  },
+  "start": "One function writes NEW.city in capitals. On early it runs BEFORE, on late it runs AFTER.",
+  "say": [
+   [
+    "BEFORE: it works",
+    "The changed NEW is what the table gets."
+   ],
+   [
+    "AFTER: nothing happens",
+    "The row was written before the trigger ran. Changing NEW now changes only a copy. There is no error."
+   ]
+  ]
+ }
+}

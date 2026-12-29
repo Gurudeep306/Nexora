@@ -1,0 +1,27 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "A procedure may commit, a function may not",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE step (n integer PRIMARY KEY);\nCREATE PROCEDURE fill() LANGUAGE plpgsql AS $$ BEGIN\n  INSERT INTO step VALUES (1);\n  COMMIT;\n  INSERT INTO step VALUES (2);\n  RAISE EXCEPTION 'broken';\nEND $$;\nCREATE FUNCTION fill_f() RETURNS void LANGUAGE plpgsql AS $$ BEGIN\n  INSERT INTO step VALUES (3);\n  COMMIT;\nEND $$;",
+  "script": [
+   "CALL fill()",
+   "SELECT fill_f()"
+  ],
+  "watch": {
+   "step": "TABLE step"
+  },
+  "start": "fill() writes 1, commits, writes 2, and then fails. fill_f() is a function that writes 3 and tries to commit.",
+  "say": [
+   [
+    "Call the procedure",
+    "The error takes back the 2. The 1 was committed inside, so it stays."
+   ],
+   [
+    "Call the function",
+    "COMMIT is refused in a function: it runs inside the statement that called it. The 3 is gone too."
+   ]
+  ]
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "The caller changes its mind",
+ "data": {
+  "db": "railway",
+  "setup": "CREATE FUNCTION cancel(p integer) RETURNS text LANGUAGE sql AS $$ UPDATE booking SET status = 'CAN', seat_no = NULL WHERE pnr = p RETURNING 'cancelled' $$;",
+  "script": [
+   "BEGIN",
+   "SELECT cancel(4107)",
+   "ROLLBACK"
+  ],
+  "watch": {
+   "booking": "SELECT pnr, seat_no, status FROM booking WHERE pnr IN (4107, 4108) ORDER BY pnr"
+  },
+  "start": "The function cancel(p) sets a booking to CAN and gives the seat back.",
+  "say": [
+   [
+    "The caller begins",
+    "Nothing has changed yet."
+   ],
+   [
+    "The function works",
+    "The booking is cancelled, in the transaction of the caller."
+   ],
+   [
+    "The caller takes it back",
+    "The change of the function goes as well. It never had a transaction of its own."
+   ]
+  ]
+ }
+}

@@ -9,9 +9,11 @@
 */
 import { createHash } from 'node:crypto'
 import fs from 'node:fs'
+import { availableParallelism } from 'node:os'
 import { createRequire } from 'node:module'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { Worker, isMainThread, workerData } from 'node:worker_threads'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const CLIENT = path.join(ROOT, 'client')
@@ -74,6 +76,17 @@ export async function run(jobs) {
   if (!jobs.length) return
   const version = engine()
   fs.mkdirSync(CACHE, { recursive: true })
+  const place = (job) => path.join(CACHE, `${createHash('sha256').update(version).update(job.kind).update(JSON.stringify(job.q)).digest('hex')}.json`)
+  // Many new questions (after a change of the database's own code, all of them): several databases answer them
+  // side by side into the cache, and the loop below reads it. What fails there is asked again here and reported.
+  const fresh = isMainThread ? jobs.filter((job) => !fs.existsSync(place(job))) : []
+  const hands = Math.min(4, availableParallelism(), Math.floor(fresh.length / 20))
+  if (hands > 1) {
+    await Promise.all(Array.from({ length: hands }, (_, k) => new Promise((done) => {
+      const part = fresh.filter((_, i) => i % hands === k).map(({ kind, q }) => ({ kind, q }))
+      new Worker(fileURLToPath(import.meta.url), { workerData: { answers: JSON.stringify(part) } }).on('error', done).on('exit', done)
+    })))
+  }
   const load = (f) => import(pathToFileURL(path.join(SQL, f)).href)
   let pg, lab, tools
   const start = async () => {
@@ -85,7 +98,7 @@ export async function run(jobs) {
   }
   try {
     for (const job of jobs) {
-      const file = path.join(CACHE, `${createHash('sha256').update(version).update(job.kind).update(JSON.stringify(job.q)).digest('hex')}.json`)
+      const file = place(job)
       if (fs.existsSync(file)) {
         job.put(JSON.parse(fs.readFileSync(file, 'utf8')))
         continue
@@ -105,3 +118,5 @@ export async function run(jobs) {
     await pg?.close()
   }
 }
+
+if (!isMainThread && workerData?.answers) await run(JSON.parse(workerData.answers).map((job) => ({ ...job, put() {}, fail() {} })))

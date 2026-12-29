@@ -1,0 +1,65 @@
+{
+ "kind": "sql",
+ "view": "story/tell",
+ "title": "The page shows what it should not",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE member (login text PRIMARY KEY, pin text, city text);\nINSERT INTO member VALUES ('asha', '4821', 'Delhi'), ('meera', '7745', 'Mumbai'), ('ravi', '1190', 'Jaipur');",
+  "keys": {
+   "out": [
+    "login"
+   ],
+   "member": [
+    "login"
+   ]
+  },
+  "asks": {
+   "member": "SELECT * FROM member ORDER BY login",
+   "out": "SELECT login, city FROM member\nWHERE login = 'x' UNION SELECT login, pin FROM member --' AND pin = '0000'"
+  },
+  "steps": [
+   {
+    "title": "The page shows login and city",
+    "text": "The first SELECT finds nobody: there is no login x.",
+    "sql": "SELECT login, city FROM member\nWHERE login = 'x' UNION SELECT login, pin FROM member --' AND pin = '0000'",
+    "lit": [
+     "login = 'x'"
+    ],
+    "show": [
+     "member"
+    ]
+   },
+   {
+    "title": "A second SELECT was typed in",
+    "text": "UNION puts its rows under the first ones. It has two columns too, so PostgreSQL is content.",
+    "sql": "SELECT login, city FROM member\nWHERE login = 'x' UNION SELECT login, pin FROM member --' AND pin = '0000'",
+    "lit": [
+     "UNION SELECT login, pin FROM member"
+    ],
+    "show": [
+     {
+      "of": "member",
+      "lit": {
+       "login": "now",
+       "pin": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "All PINs stand in the column city",
+    "text": "The page prints them like cities. This is how whole customer tables were stolen.",
+    "sql": "SELECT login, city FROM member\nWHERE login = 'x' UNION SELECT login, pin FROM member --' AND pin = '0000'",
+    "show": [
+     {
+      "of": "out",
+      "name": "on the page",
+      "lit": {
+       "city": "now"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

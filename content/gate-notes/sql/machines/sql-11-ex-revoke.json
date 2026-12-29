@@ -1,0 +1,39 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "A right is given and taken back",
+ "data": {
+  "db": "railway",
+  "setup": "CREATE ROLE counter;",
+  "script": [
+   "GRANT SELECT, INSERT ON booking TO counter",
+   "REVOKE INSERT ON booking FROM counter",
+   "REVOKE UPDATE ON booking FROM counter"
+  ],
+  "watch": {
+   "rights": "SELECT grantee AS who, table_name AS on_table, privilege_type AS may FROM information_schema.role_table_grants WHERE grantee IN ('counter', 'lead', 'trainee') ORDER BY 1, 2, 3"
+  },
+  "keys": {
+   "rights": [
+    "who",
+    "on_table",
+    "may"
+   ]
+  },
+  "start": "One role, no rights yet. PostgreSQL keeps every right as a row of a table.",
+  "say": [
+   [
+    "Two rights, two rows",
+    "For one table and one role."
+   ],
+   [
+    "One goes",
+    "SELECT is still there. REVOKE takes only what it names."
+   ],
+   [
+    "A right that was never there",
+    "No error, and no change. REVOKE is not a ban, it removes a row."
+   ]
+  ]
+ }
+}

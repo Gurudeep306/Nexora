@@ -62,7 +62,7 @@ export class Lab implements Db {
     const extra = await this.rows("SELECT nspname FROM pg_namespace WHERE nspname !~ '^pg_' AND nspname NOT IN ('information_schema', 'public')")
     const roles = await this.rows("SELECT rolname FROM pg_roles WHERE rolname !~ '^pg_' AND rolname <> current_user")
     const quote = (n: Cell) => `"${n!.replace(/"/g, '""')}"`
-    await this.exec(['DROP SCHEMA IF EXISTS public CASCADE', 'CREATE SCHEMA public', ...extra.rows.map((r) => `DROP SCHEMA ${quote(r[0])} CASCADE`), ...roles.rows.map((r) => `DROP OWNED BY ${quote(r[0])}; DROP ROLE ${quote(r[0])}`), 'SET client_min_messages = notice', "SET timezone = 'Asia/Kolkata'", data].join(';\n'))
+    await this.exec(['DROP SCHEMA IF EXISTS public CASCADE', 'CREATE SCHEMA public', 'GRANT USAGE ON SCHEMA public TO PUBLIC', ...extra.rows.map((r) => `DROP SCHEMA ${quote(r[0])} CASCADE`), ...roles.rows.map((r) => `DROP OWNED BY ${quote(r[0])}; DROP ROLE ${quote(r[0])}`), 'SET client_min_messages = notice', "SET timezone = 'Asia/Kolkata'", data].join(';\n'))
     // Statistics, so that plans do not change from one run to the next.
     if (!quick) await this.exec('ANALYZE')
     this.data = data

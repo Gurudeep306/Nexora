@@ -175,6 +175,13 @@ PostgreSQL gives for that part. `questions`: `[{ name, say, algebra, calculus, s
 | `windows/rounds` | `WITH RECURSIVE` round by round: the working table that is read, and the result that grows. `parts` names the pieces of the statement to light, `say` replaces the sentence of a round, `answer` adds the query after it | `sql-08-tree-ex-reach` |
 | `windows/tree` | the same rounds on a drawing: a tree places itself, a map with circles gets its places in `at`. `parts` adds the statement | `sql-08-tree-route` |
 
+Programs, users and injection (chapter 11):
+
+| View | Draws | Example |
+|---|---|---|
+| `engine/program` | a PL/pgSQL program line by line, with its variables, a cursor's finger and the rows it hands out. Written by `_checks/sql/ch11_programs.py --write`, which lets PostgreSQL note every line; never by hand | `sql-11-refund` |
+| `inject/login` | the reader types into a form; the text becomes part of a statement or a parameter, and NexoraDB runs it. Red letters are read as SQL. `tries` are answered by PostgreSQL as well (`asks.t0`, `t1` …), and both must agree | `sql-11-login` |
+
 **Limits, checked by the build:** 14 steps, 3 panels a step, title 60 letters, reason 260, hint 160. It must fit a stage of **238 px** (a folded example
 on a phone), or 328 px with `"wide": true` for a figure that is never folded. No text under 11 px.
 

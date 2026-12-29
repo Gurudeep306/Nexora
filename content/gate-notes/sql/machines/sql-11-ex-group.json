@@ -1,0 +1,40 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "Rights by way of a group",
+ "data": {
+  "db": "railway",
+  "setup": "CREATE ROLE counter;\nCREATE ROLE asha LOGIN;",
+  "script": [
+   "GRANT SELECT ON booking TO counter",
+   "GRANT counter TO asha",
+   "REVOKE counter FROM asha"
+  ],
+  "watch": {
+   "rights": "SELECT grantee AS who, table_name AS on_table, privilege_type AS may FROM information_schema.role_table_grants WHERE grantee IN ('counter', 'lead', 'trainee') ORDER BY 1, 2, 3",
+   "asha_may_read": "SELECT t.name AS table_name, has_table_privilege('asha', t.name, 'SELECT') AS yes FROM (VALUES ('booking'), ('payment')) t(name)"
+  },
+  "keys": {
+   "rights": [
+    "who",
+    "on_table",
+    "may"
+   ]
+  },
+  "start": "Asha starts at the counter. counter is a role that stands for the job. asha is a role with a login.",
+  "say": [
+   [
+    "A right for the job",
+    "Asha does not have it yet."
+   ],
+   [
+    "Asha takes the job",
+    "She may now do all that counter may."
+   ],
+   [
+    "She leaves",
+    "One statement, and all rights of the job are gone."
+   ]
+  ]
+ }
+}

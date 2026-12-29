@@ -1,0 +1,32 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "Two columns, not the third",
+ "data": {
+  "db": "railway",
+  "setup": "CREATE ROLE guide;\nGRANT SELECT (pid, name) ON passenger TO guide;",
+  "script": [
+   "SET ROLE guide;\nSELECT pid, name FROM passenger",
+   "SELECT phone FROM passenger",
+   "SELECT * FROM passenger"
+  ],
+  "watch": {
+   "passenger": "SELECT pid, name FROM passenger WHERE pid <= 3 ORDER BY pid"
+  },
+  "start": "guide has the right SELECT (pid, name) on passenger.",
+  "say": [
+   [
+    "The named columns",
+    "Allowed."
+   ],
+   [
+    "Another column",
+    "Refused."
+   ],
+   [
+    "The star",
+    "Refused too: * means all columns, and phone is one of them."
+   ]
+  ]
+ }
+}

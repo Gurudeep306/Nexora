@@ -1,0 +1,35 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "Every change leaves a line",
+ "hint": "Nobody has to remember to write the log.",
+ "wide": true,
+ "data": {
+  "db": "railway",
+  "setup": "CREATE TABLE fare_log (n integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, op text, class text, was integer, is_now integer);\nCREATE FUNCTION log_fare() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN\n  INSERT INTO fare_log (op, class, was, is_now) VALUES (TG_OP, coalesce(NEW.class, OLD.class), OLD.amount, NEW.amount);\n  RETURN NULL;\nEND $$;\nCREATE TRIGGER audit AFTER INSERT OR UPDATE OR DELETE ON fare FOR EACH ROW EXECUTE FUNCTION log_fare();",
+  "script": [
+   "INSERT INTO fare VALUES (29102, 'SL', 200)",
+   "UPDATE fare SET amount = 250\nWHERE train_no = 29102 AND class = 'SL'",
+   "DELETE FROM fare\nWHERE train_no = 29102 AND class = 'SL'"
+  ],
+  "watch": {
+   "fare": "SELECT class, amount FROM fare WHERE train_no = 29102 ORDER BY class",
+   "fare_log": "SELECT * FROM fare_log ORDER BY n"
+  },
+  "start": "The trigger audit is AFTER INSERT OR UPDATE OR DELETE on fare. Watch what is not known in each case.",
+  "say": [
+   [
+    "A new row",
+    "There was nothing before, so OLD is empty: was is NULL."
+   ],
+   [
+    "A changed row",
+    "Now both are known. TG_OP holds the kind of the statement."
+   ],
+   [
+    "A row goes",
+    "NEW is empty. The fare is gone from the table, but the log still knows it."
+   ]
+  ]
+ }
+}

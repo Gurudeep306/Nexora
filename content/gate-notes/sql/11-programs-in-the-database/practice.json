@@ -1,0 +1,943 @@
+[
+ {
+  "id": "nx-sql-11-01-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements are true in PostgreSQL?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A function that returns one value may stand in `WHERE`"
+   },
+   {
+    "l": "B",
+    "t": "A function may `COMMIT` when its work is long"
+   },
+   {
+    "l": "C",
+    "t": "If the caller rolls back, the changes of a function stay"
+   },
+   {
+    "l": "D",
+    "t": "A `STRICT` function called with a `NULL` returns `NULL`"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "(A) True: a call is an expression.",
+   "(B) False: `COMMIT` in a function is an error. A procedure may commit.",
+   "(C) False: it belongs to the transaction of the caller and goes with it.",
+   "(D) True: `STRICT` answers `NULL` without running the body."
+  ],
+  "concept": "A function lives inside the statement that calls it.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`COMMIT` is for procedures, called with `CALL`."
+   },
+   {
+    "answer": "C",
+    "why": "A function never has a transaction of its own."
+   }
+  ],
+  "blocks": [
+   "ex-caller",
+   "ex-procedure",
+   "ex-null"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-01-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`fare` has 7 rows. Two of them belong to train 29417.\n\n```sql\nCREATE FUNCTION\n  classes(train_no integer)\nRETURNS bigint\nLANGUAGE sql AS $$\n  SELECT count(*) FROM fare\n  WHERE train_no = train_no\n$$;\nSELECT classes(29417);\n```\n\nWhat is printed?",
+  "answer": 7,
+  "solution": [
+   "Inside the body a column wins over a parameter of the same name.",
+   "So `train_no = train_no` compares the column with itself. That is true for every row.",
+   "All 7 rows are counted."
+  ],
+  "concept": "Never give a parameter the name of a column.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "That was the intention. With the parameter called `t` it would be right."
+   },
+   {
+    "answer": 0,
+    "why": "The comparison is not refused. It is true for every row whose `train_no` is not `NULL`."
+   }
+  ],
+  "blocks": [
+   "trick-hole"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-01-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "```sql\nDECLARE\n  x integer := 40;\n  n integer := 0;\nBEGIN\n  WHILE x > 1 LOOP\n    IF x % 2 = 0 THEN\n      x := x / 2;\n    ELSE\n      x := x - 1;\n    END IF;\n    n := n + 1;\n  END LOOP;\n  RETURN n;\nEND;\n```\n\nWhat is returned?",
+  "answer": 6,
+  "solution": [
+   "x after each round: 20, 10, 5, 4, 2, 1.",
+   "That is 6 rounds. At x = 1 the condition is false."
+  ],
+  "concept": "One line on paper for each round.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "The step from 5 to 4 is a round of its own."
+   },
+   {
+    "answer": 7,
+    "why": "At x = 1 the condition is asked, but the body does not run."
+   }
+  ],
+  "blocks": [
+   "trick-sheet",
+   "ex-trace"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-01-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "```sql\nDECLARE s integer := 0;\nBEGIN\n  FOR i IN 1..4 LOOP\n    FOR j IN i..4 LOOP\n      s := s + j;\n    END LOOP;\n  END LOOP;\n  RETURN s;\nEND;\n```\n\nWhat is returned?",
+  "answer": 30,
+  "solution": [
+   "i = 1: $1 + 2 + 3 + 4 = 10$.",
+   "i = 2: $2 + 3 + 4 = 9$. i = 3: $3 + 4 = 7$. i = 4: 4.",
+   "$10 + 9 + 7 + 4 = 30$. In other words, each j is added j times: $1 + 4 + 9 + 16$."
+  ],
+  "concept": "The inner loop begins again for every i.",
+  "common_wrong": [
+   {
+    "answer": 40,
+    "why": "The inner loop starts at i, not at 1."
+   },
+   {
+    "answer": 10,
+    "why": "This is only the first round of the outer loop."
+   }
+  ],
+  "blocks": [
+   "trick-sheet"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-01-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "```sql\nBEGIN\n  BEGIN\n    PERFORM 1 / 0;\n  EXCEPTION\n  WHEN unique_violation THEN\n    RETURN 'A';\n  END;\n  RETURN 'B';\nEXCEPTION WHEN OTHERS THEN\n  RETURN 'C';\nEND;\n```\n\nWhat does the function return?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A"
+   },
+   {
+    "l": "B",
+    "t": "B"
+   },
+   {
+    "l": "C",
+    "t": "C"
+   },
+   {
+    "l": "D",
+    "t": "Nothing: the error reaches the caller"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The error is `division_by_zero`.",
+   "The inner block catches only `unique_violation`, so the error goes on to the outer block. `RETURN 'B'` is not reached.",
+   "`OTHERS` catches every error: C."
+  ],
+  "concept": "An error looks for the nearest guard that knows its name.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "`unique_violation` is another error."
+   },
+   {
+    "answer": "B",
+    "why": "After an error that is not caught inside, the rest of the outer block is skipped."
+   },
+   {
+    "answer": "D",
+    "why": "`WHEN OTHERS` in the outer block catches it."
+   }
+  ],
+  "blocks": [
+   "trick-jump"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-01-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(x)` is empty.\n\n```sql\nDECLARE n integer := 1;\nBEGIN\n  INSERT INTO t VALUES (1);\n  BEGIN\n    n := n * 5;\n    INSERT INTO t VALUES (2);\n    INSERT INTO t VALUES (1 / 0);\n  EXCEPTION WHEN OTHERS THEN\n    n := n + 2;\n  END;\n  RETURN n * 10 +\n    (SELECT count(*) FROM t);\nEND;\n```\n\nWhat is returned?",
+  "answer": 71,
+  "solution": [
+   "n: 1, then 5. The error does not take a variable back, so the guard makes it 7.",
+   "The inner block wrote the 2. It is taken back. The 1 of the outer block stays: 1 row.",
+   "$7 \\cdot 10 + 1 = 71$."
+  ],
+  "concept": "Variables stay, table changes of the block go.",
+  "common_wrong": [
+   {
+    "answer": 31,
+    "why": "n keeps the 5 from the inner block: 5 + 2, not 1 + 2."
+   },
+   {
+    "answer": 72,
+    "why": "The row with 2 was written by the block that failed, so it is gone."
+   }
+  ],
+  "blocks": [
+   "ex-undone"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-01-q07",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A cursor reads a query with 5 rows. The loop is `LOOP FETCH c INTO a; EXIT WHEN NOT FOUND; n := n + a; END LOOP;`. How many times does `FETCH` run?",
+  "answer": 6,
+  "solution": [
+   "Five times it finds a row.",
+   "The sixth `FETCH` finds nothing, and only that makes `FOUND` false."
+  ],
+  "concept": "The end is noticed by one FETCH too many.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "After the fifth row the program does not know yet that it was the last one."
+   }
+  ],
+  "blocks": [
+   "fig-cursor",
+   "ex-exit"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-01-q08",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which tasks can be done with **one** SQL statement and no loop?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Raise all fares under ₹500 by ten percent"
+   },
+   {
+    "l": "B",
+    "t": "Show the total paid up to each day"
+   },
+   {
+    "l": "C",
+    "t": "Pay waiting refunds in order while the money lasts, and skip each one that does not fit"
+   },
+   {
+    "l": "D",
+    "t": "Delete repeated rows and keep one of each"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "(A) An `UPDATE` with `WHERE`.",
+   "(B) A window: `sum(amount) OVER (ORDER BY day)`.",
+   "(C) Each decision depends on what was skipped before. An ordinary query cannot do this in one pass; a loop is the plain way.",
+   "(D) `DELETE` with `row_number()` or a comparison with the smallest id."
+  ],
+  "concept": "Does one row need the decision made for the row before it?",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "A running total also counts the refunds that were skipped, so it says “no” too early."
+   }
+  ],
+  "blocks": [
+   "trick-set",
+   "ex-for"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-02-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which are true for row triggers in PostgreSQL?",
+  "options": [
+   {
+    "l": "A",
+    "t": "In a `DELETE` trigger, `NEW` is `NULL`"
+   },
+   {
+    "l": "B",
+    "t": "In an `INSERT` trigger, `OLD` holds the default values"
+   },
+   {
+    "l": "C",
+    "t": "A `BEFORE UPDATE` trigger may give `NEW` another value"
+   },
+   {
+    "l": "D",
+    "t": "For a line in another table, `AFTER` is the usual choice"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "(A) True: there is no row after the deletion.",
+   "(B) False: in an `INSERT` trigger `OLD` is `NULL`. There was no row before.",
+   "(C) True, if `RETURN NEW` hands it back.",
+   "(D) True: the row is certain, and no later `BEFORE` trigger can change it any more."
+  ],
+  "concept": "What did not exist is `NULL`.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`INSERT` has only `NEW`."
+   }
+  ],
+  "blocks": [
+   "trick-new"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-02-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "```sql\n-- BEFORE INSERT, each row\nBEGIN\n  IF NEW.x > 10 THEN\n    RETURN NULL;\n  END IF;\n  NEW.x := NEW.x * 2;\n  RETURN NEW;\nEND;\n```\n\n`t` is empty and has this trigger.\n\n```sql\nINSERT INTO t\nVALUES (3), (12), (10), (6);\nSELECT sum(x) FROM t;\n```\n\nWhat is printed?",
+  "answer": 38,
+  "solution": [
+   "12 is larger than 10: `RETURN NULL` leaves the row out.",
+   "3, 10 and 6 are doubled: 6, 20, 12.",
+   "$6 + 20 + 12 = 38$. The 20 is not tested again."
+  ],
+  "concept": "The condition is asked once, before the doubling.",
+  "common_wrong": [
+   {
+    "answer": 62,
+    "why": "The 12 was doubled too. `RETURN NULL` has already ended the function."
+   },
+   {
+    "answer": 18,
+    "why": "The 10 is not larger than 10, so it stays."
+   }
+  ],
+  "blocks": [
+   "ex-skip"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-02-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`fare` has 7 rows, 3 of them above 1100. Two triggers write one line each time they run:\n\n- `AFTER UPDATE … FOR EACH ROW`\n- `AFTER UPDATE … FOR EACH STATEMENT`\n\n```sql\nUPDATE fare\nSET amount = amount + 0;\nUPDATE fare\nSET amount = amount + 1\nWHERE amount > 9000;\n```\n\nHow many lines are there at the end?",
+  "answer": 9,
+  "solution": [
+   "First statement: it writes all 7 rows, although no value is different. 7 row calls and 1 statement call.",
+   "Second statement: no row fits. 0 row calls, but still 1 statement call.",
+   "$7 + 1 + 0 + 1 = 9$."
+  ],
+  "concept": "A row that is written counts as changed, even with the same value.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "Adding 0 writes the row again. The row trigger does not compare values."
+   },
+   {
+    "answer": 8,
+    "why": "The second statement also fires its statement trigger."
+   }
+  ],
+  "blocks": [
+   "trick-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-02-q04",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which are true for a trigger `FOR EACH STATEMENT`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It can change `NEW.amount`"
+   },
+   {
+    "l": "B",
+    "t": "It runs even if no row was changed"
+   },
+   {
+    "l": "C",
+    "t": "An `AFTER` one can read all new rows as a table"
+   },
+   {
+    "l": "D",
+    "t": "With `RETURN NULL` it stops the statement"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "(A) False: it does not know which row. `OLD` and `NEW` are `NULL` there.",
+   "(B) True: it belongs to the statement.",
+   "(C) True: with `REFERENCING`.",
+   "(D) False: its return value is ignored. It can only stop the statement with an exception."
+  ],
+  "concept": "It sees the statement, or all rows as a table.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Single rows are for `FOR EACH ROW`."
+   },
+   {
+    "answer": "D",
+    "why": "Leaving rows out with `RETURN NULL` works only in a `BEFORE` row trigger."
+   }
+  ],
+  "blocks": [
+   "fig-rows",
+   "ex-transition"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-02-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`city_count` says: Delhi 3. A trigger does −1 for `OLD.city` and +1 for `NEW.city`. It is `AFTER INSERT OR UPDATE OR DELETE`, for each row. Passenger 1 lives in Delhi, passenger 2 in Jaipur.\n\n```sql\nUPDATE passenger\nSET city = 'Delhi'\nWHERE pid IN (1, 2);\nDELETE FROM passenger\nWHERE pid = 1;\nUPDATE passenger\nSET city = 'Agra'\nWHERE pid = 2;\n```\n\nWhat does `city_count` say for Delhi?",
+  "answer": 2,
+  "solution": [
+   "Passenger 1: Delhi to Delhi, −1 + 1 = 0. Passenger 2 arrives: 4.",
+   "The deletion: 3.",
+   "Passenger 2 leaves for Agra: 2."
+  ],
+  "concept": "Go row by row: `OLD` leaves, `NEW` arrives.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "Passenger 1 does not add one: the old value is taken off in the same call."
+   }
+  ],
+  "blocks": [
+   "trick-doors"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-02-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Table `a` has an `AFTER INSERT` trigger that inserts a row into `b`. Table `b` has an `AFTER INSERT` trigger that inserts a row into `a`. What does `INSERT INTO a VALUES (1)` do?",
+  "options": [
+   {
+    "l": "A",
+    "t": "One row in `a` and one in `b`"
+   },
+   {
+    "l": "B",
+    "t": "`CREATE TRIGGER` has already refused the second trigger"
+   },
+   {
+    "l": "C",
+    "t": "An error, and many rows in both tables"
+   },
+   {
+    "l": "D",
+    "t": "An error, and no new row anywhere"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "Each insert fires the other trigger, without an end.",
+   "PostgreSQL does not look for circles. It stops only when the stack is full.",
+   "The error takes back the whole statement, so nothing is stored at all."
+  ],
+  "concept": "Draw an arrow for each table a trigger writes into. A circle is a warning.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Nothing stops after the first round. The second table has a trigger too."
+   },
+   {
+    "answer": "B",
+    "why": "`CREATE TRIGGER` does not look into the function."
+   },
+   {
+    "answer": "C",
+    "why": "An error undoes everything the statement has done."
+   }
+  ],
+  "blocks": [
+   "ex-round"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-02-q07",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "“A fare may be lowered by at most half.” Which tool does it need?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A `CHECK`"
+   },
+   {
+    "l": "B",
+    "t": "A `UNIQUE` constraint"
+   },
+   {
+    "l": "C",
+    "t": "A `BEFORE UPDATE` trigger"
+   },
+   {
+    "l": "D",
+    "t": "A generated column"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The rule compares the new value with the old one.",
+   "A `CHECK` sees only the new row, a generated column too.",
+   "A trigger has `OLD` and `NEW`."
+  ],
+  "concept": "Does the rule need the row from before? Then it is a trigger.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "`CHECK` knows nothing about the earlier value."
+   },
+   {
+    "answer": "B",
+    "why": "`UNIQUE` compares rows with each other, not a row with its past."
+   },
+   {
+    "answer": "D",
+    "why": "A generated column works out a value. It refuses nothing."
+   }
+  ],
+  "blocks": [
+   "trick-ladder"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-02-q08",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Two sessions insert at the same moment, at READ COMMITTED. Which rules are still kept for certain?",
+  "options": [
+   {
+    "l": "A",
+    "t": "No seat twice: `UNIQUE (train_no, day, seat_no)`"
+   },
+   {
+    "l": "B",
+    "t": "Every booking has a passenger: `FOREIGN KEY`"
+   },
+   {
+    "l": "C",
+    "t": "At most 2 bookings: a trigger with `count(*)`"
+   },
+   {
+    "l": "D",
+    "t": "At most 2 bookings: a trigger that first locks the passenger's row with `FOR UPDATE`, then counts"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "(A) and (B): constraints. PostgreSQL lets the second session wait and then tests.",
+   "(C) Not safe: each session counts only committed rows and its own.",
+   "(D) Safe: the second session waits for the row lock, and its `count(*)` then sees the first booking."
+  ],
+  "concept": "A count in a trigger is a look, not a lock.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Both may count 1 and both insert, so there are 3."
+   }
+  ],
+  "blocks": [
+   "ex-race"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-03-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "A role shall run only this:\n\n```sql\nUPDATE run\nSET seats_left =\n  seats_left - 1\nWHERE train_no = 29101;\n```\n\nWhich rights does it need?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`UPDATE` on `run`"
+   },
+   {
+    "l": "B",
+    "t": "`SELECT` on `run`"
+   },
+   {
+    "l": "C",
+    "t": "`INSERT` on `run`"
+   },
+   {
+    "l": "D",
+    "t": "`DELETE` on `run`"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "`UPDATE` on `run`, because rows are changed.",
+   "`SELECT` on `run`, because `seats_left` and `train_no` are read.",
+   "No row is added or removed, so no `INSERT` and no `DELETE`."
+  ],
+  "concept": "What stands in `WHERE` or on the right of `=` is read.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "PostgreSQL keeps versions of rows inside, but the right that is asked for is `UPDATE`."
+   },
+   {
+    "answer": "D",
+    "why": "Nothing is removed."
+   }
+  ],
+  "blocks": [
+   "trick-verbs",
+   "ex-least"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-03-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "```sql\nGRANT SELECT ON booking\n  TO asha;\nGRANT SELECT ON booking\n  TO counter;\nGRANT counter TO asha;\nREVOKE SELECT ON booking\n  FROM asha;\n```\n\nMay `asha` still read `booking`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "No, `REVOKE` was the last word"
+   },
+   {
+    "l": "B",
+    "t": "Yes, as a member of `counter`"
+   },
+   {
+    "l": "C",
+    "t": "Only with `WITH GRANT OPTION`"
+   },
+   {
+    "l": "D",
+    "t": "The third statement gives an error"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The last line removes only the right that was given to `asha` herself.",
+   "`asha` is a member of `counter`, and `counter` still has the right."
+  ],
+  "concept": "`REVOKE` closes one way, not all ways.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "`REVOKE` is not a ban. The way over the group is still open."
+   },
+   {
+    "answer": "C",
+    "why": "No option is needed to use a right."
+   },
+   {
+    "answer": "D",
+    "why": "Several rights side by side are no error."
+   }
+  ],
+  "blocks": [
+   "ex-revoke",
+   "ex-group"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-03-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`boss` owns the table `pay` and the ordinary view `names` on it. `guide` has `SELECT` on `names` only. The owner then runs `REVOKE ALL ON pay FROM guide`. What does `SELECT * FROM names` give `guide`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "All rows of the view"
+   },
+   {
+    "l": "B",
+    "t": "Permission denied for `pay`"
+   },
+   {
+    "l": "C",
+    "t": "An empty table"
+   },
+   {
+    "l": "D",
+    "t": "It works only until `guide` logs in again"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "`guide` never had a right to `pay`, so nothing changes.",
+   "The view reads `pay` with the rights of `boss`, its owner."
+  ],
+  "concept": "The view asks with the rights of its owner.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "That would be so for a view with `security_invoker = true`."
+   },
+   {
+    "answer": "C",
+    "why": "A view does not hide rows by itself."
+   },
+   {
+    "answer": "D",
+    "why": "A right to a table and a right to a view are separate."
+   }
+  ],
+  "blocks": [
+   "fig-part",
+   "ex-invoker"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-03-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`trip` has 9 rows. 4 have `owner = 'ravi'`, 2 have `owner = NULL`, 3 belong to others. Row level security is enabled with\n\n```sql\nCREATE POLICY own ON trip\nUSING (owner = current_user);\n```\n\n`ravi` has `SELECT` on `trip` and is not its owner. How many rows does `SELECT * FROM trip` give `ravi`?",
+  "answer": 4,
+  "solution": [
+   "The condition is added like a `WHERE`.",
+   "`NULL = 'ravi'` is not true, so these 2 rows are left out.",
+   "4 rows."
+  ],
+  "concept": "A policy lets a row through only when the condition is true.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "Rows without an owner do not pass: the condition is not known there."
+   },
+   {
+    "answer": 9,
+    "why": "Without a policy it would be 9."
+   }
+  ],
+  "blocks": [
+   "ex-policy"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-03-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`member` has 5 rows. One of them is `login = 'ravi'`, `pin = '1190'`. The program sends\n\n```text\nSELECT * FROM member\nWHERE pin = '0000' AND login = '§'\n```\n\nand puts `x' OR login <> 'ravi` in the place of §. Nobody has the PIN 0000. How many rows come back?",
+  "answer": 4,
+  "solution": [
+   "It becomes `WHERE pin = '0000' AND login = 'x' OR login <> 'ravi'`.",
+   "`AND` comes first: `(pin = '0000' AND login = 'x') OR login <> 'ravi'`.",
+   "The first part is never true. The second holds for the 4 others."
+  ],
+  "concept": "Put the text in, then set the brackets: `AND` before `OR`.",
+  "common_wrong": [
+   {
+    "answer": 0,
+    "why": "The PIN belongs only to the part before `OR`."
+   },
+   {
+    "answer": 5,
+    "why": "`login <> 'ravi'` leaves Ravi out."
+   }
+  ],
+  "blocks": [
+   "ex-and"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-03-q06",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "`x` comes from a visitor. Which lines can be attacked?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`EXECUTE 'SELECT * FROM t WHERE a = ''' || x || ''''`"
+   },
+   {
+    "l": "B",
+    "t": "`EXECUTE 'SELECT * FROM t LIMIT ' || x`, where `x` is a text"
+   },
+   {
+    "l": "C",
+    "t": "`EXECUTE 'SELECT * FROM t WHERE a = $1' USING x`"
+   },
+   {
+    "l": "D",
+    "t": "`EXECUTE format('SELECT * FROM t WHERE a = %s', x)`"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "(A) and (B) glue `x` into the text. For the number no quote is needed.",
+   "(C) sends `x` as a value.",
+   "(D) `%s` puts the letters in as they are. `%I` or `%L` would add quotes."
+  ],
+  "concept": "Look for text that is put together, not for the word login.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "`USING` hands `x` over as a value, after the statement was read."
+   }
+  ],
+  "blocks": [
+   "trick-glue",
+   "ex-format"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-03-q07",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A page sorts trains. The visitor picks the column, and “up” or “down”. Which plan is right?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Both as parameters"
+   },
+   {
+    "l": "B",
+    "t": "Both with `%I`"
+   },
+   {
+    "l": "C",
+    "t": "The column with `%I`, the direction from a fixed list"
+   },
+   {
+    "l": "D",
+    "t": "Glue both, after removing all quotes"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "A column is a name: `%I`, or a fixed list.",
+   "“up” and “down” are words of SQL (`ASC`, `DESC`). They come from a fixed list in the program.",
+   "A parameter can stand only for a value."
+  ],
+  "concept": "Value: parameter. Name: `%I`. Word: list.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "`ORDER BY $1` sorts by one fixed text. The order does not change."
+   },
+   {
+    "answer": "B",
+    "why": "`\"DESC\"` in double quotes is the name of a column, not a direction."
+   },
+   {
+    "answer": "D",
+    "why": "Without quotes in it, `(SELECT …)` is still possible."
+   }
+  ],
+  "blocks": [
+   "trick-place"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-03-q08",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "A shop glues input into its queries. Its role has only `SELECT` on `product` and `INSERT` on `orders`. Which attacks still work?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Reading products that are hidden on the page"
+   },
+   {
+    "l": "B",
+    "t": "Deleting old orders"
+   },
+   {
+    "l": "C",
+    "t": "Reading the table `customer`"
+   },
+   {
+    "l": "D",
+    "t": "`DROP TABLE product`"
+   }
+  ],
+  "answer": [
+   "A"
+  ],
+  "solution": [
+   "(A) `UNION SELECT` or `OR 1=1` on `product` is within the rights.",
+   "(B), (C) and (D) need rights the role does not have. The second wall holds."
+  ],
+  "concept": "Few rights do not stop the injection. They make the damage small.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "No `DELETE` on any table."
+   },
+   {
+    "answer": "C",
+    "why": "No `SELECT` on `customer`."
+   },
+   {
+    "answer": "D",
+    "why": "Only the owner may drop a table."
+   }
+  ],
+  "blocks": [
+   "trick-verbs",
+   "trick-glue"
+  ],
+  "source": "nexora"
+ }
+]

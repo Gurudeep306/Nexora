@@ -1,0 +1,37 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "Everybody sees the own rows",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE trip (pnr integer PRIMARY KEY, owner text, train text);\nINSERT INTO trip VALUES (4101, 'asha', 'Aravalli'), (4104, 'ravi', 'Aravalli'), (4105, 'meera', 'Sabarmati'), (4113, 'ravi', 'Konkan');\nCREATE ROLE asha; CREATE ROLE ravi;\nGRANT SELECT, UPDATE ON trip TO asha, ravi;",
+  "script": [
+   "SET ROLE ravi",
+   "RESET ROLE;\nALTER TABLE trip ENABLE ROW LEVEL SECURITY;\nCREATE POLICY own ON trip\n  USING (owner = current_user);\nSET ROLE ravi",
+   "UPDATE trip SET train = 'none'",
+   "RESET ROLE"
+  ],
+  "watch": {
+   "what_is_seen": "SELECT * FROM trip ORDER BY pnr"
+  },
+  "start": "Four trips of three people. Ravi may read the table.",
+  "say": [
+   [
+    "Ravi looks into it",
+    "Without a rule for rows, the right to read means all rows."
+   ],
+   [
+    "A policy for the table",
+    "PostgreSQL now adds this condition to every query of Ravi by itself."
+   ],
+   [
+    "A careless UPDATE without WHERE",
+    "The policy holds here too. Only two rows were touched."
+   ],
+   [
+    "The owner of the table",
+    "Owners and superusers see everything, unless the table says FORCE."
+   ]
+  ]
+ }
+}

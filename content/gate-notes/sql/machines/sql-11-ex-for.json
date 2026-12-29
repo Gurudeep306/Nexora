@@ -1,0 +1,48 @@
+{
+ "kind": "sql",
+ "view": "engine/program",
+ "title": "Pay back while the money lasts",
+ "data": {
+  "db": "railway",
+  "setup": "CREATE FUNCTION pay_back(box integer) RETURNS integer LANGUAGE plpgsql AS $nx$\nDECLARE\n  p integer;\n  a integer;\nBEGIN\n  FOR p, a IN SELECT pnr, amount FROM payment WHERE pnr IN (4102, 4104, 4107) ORDER BY pnr LOOP\n    IF a <= box THEN\n      box := box - a;\n    END IF;\n  END LOOP;\n  RETURN box;\nEND;\n$nx$;\nCREATE FUNCTION pay_back_noted(box integer) RETURNS jsonb LANGUAGE plpgsql AS $nx$\nDECLARE\nnx jsonb := '[]'; nl integer; nb boolean; nr jsonb;\n  p integer;\n  a integer;\nBEGIN\nBEGIN\nnx := nx || jsonb_build_object('line', 0, 'vars', jsonb_build_object('p', p, 'a', a, 'box', box));\nBEGIN\n  FOR p, a IN SELECT pnr, amount FROM payment WHERE pnr IN (4102, 4104, 4107) ORDER BY pnr LOOP nl := 5; nx := nx || jsonb_build_object('line', 5, 'vars', jsonb_build_object('p', p, 'a', a, 'box', box));\nnl := 6; nb := a <= box; nx := nx || jsonb_build_object('line', 6, 'vars', jsonb_build_object('p', p, 'a', a, 'box', box), 'yes', nb); IF nb THEN\nnl := 7;       box := box - a; nx := nx || jsonb_build_object('line', 7, 'vars', jsonb_build_object('p', p, 'a', a, 'box', box));\nEND IF; \n  END LOOP;\nnl := 10; nx := nx || jsonb_build_object('line', 10, 'vars', jsonb_build_object('p', p, 'a', a, 'box', box), 'ret', box); RETURN nx;\nEND; RETURN nx; EXCEPTION WHEN OTHERS THEN nx := nx || jsonb_build_object('line', nl, 'vars', jsonb_build_object('p', p, 'a', a, 'box', box), 'error', SQLERRM); RETURN nx; END; END;\n$nx$;",
+  "asks": {
+   "notes": "SELECT pay_back_noted(1000)",
+   "rows": "SELECT pnr, amount FROM payment WHERE pnr IN (4102, 4104, 4107) ORDER BY pnr",
+   "real": "SELECT * FROM pay_back(1000)"
+  },
+  "program": "DECLARE\n  p integer;\n  a integer;\nBEGIN\n  FOR p, a IN SELECT pnr, amount FROM payment WHERE pnr IN (4102, 4104, 4107) ORDER BY pnr LOOP\n    IF a <= box THEN\n      box := box - a;\n    END IF;\n  END LOOP;\n  RETURN box;\nEND;",
+  "vars": [
+   "p",
+   "a",
+   "box"
+  ],
+  "call": "pay_back(1000)",
+  "start": "Three refunds are waiting, and ₹1000 is in the box. Whoever cannot be paid is skipped.",
+  "say": {
+   "5": [
+    "The next refund",
+    "FOR opens the query, fetches, and stops by itself after the last row."
+   ],
+   "6+": [
+    "Is there enough?",
+    "₹{a} from ₹{box}: yes."
+   ],
+   "6-": [
+    "Is there enough?",
+    "₹{a} from ₹{box}: no. Go on with the next one."
+   ],
+   "7": [
+    "Pay it",
+    "₹{box} is left. The next decision depends on this number."
+   ],
+   "10": [
+    "What is left",
+    "Each row needs the result of the rows before it. This is a good reason for a loop."
+   ]
+  },
+  "finger": {
+   "var": "p",
+   "name": "refunds"
+  }
+ }
+}

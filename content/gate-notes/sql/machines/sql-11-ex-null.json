@@ -1,0 +1,39 @@
+{
+ "kind": "sql",
+ "view": "engine/program",
+ "title": "The hours are not known",
+ "data": {
+  "db": "railway",
+  "setup": "CREATE FUNCTION refund(paid integer, hours integer) RETURNS integer LANGUAGE plpgsql AS $nx$\nDECLARE\n  fee integer;\nBEGIN\n  IF hours >= 48 THEN\n    fee := 60;\n  ELSIF hours >= 12 THEN\n    fee := paid / 4;\n  ELSE\n    fee := paid;\n  END IF;\n  RETURN paid - fee;\nEND;\n$nx$;\nCREATE FUNCTION refund_noted(paid integer, hours integer) RETURNS jsonb LANGUAGE plpgsql AS $nx$\nDECLARE\nnx jsonb := '[]'; nl integer; nb boolean; nr jsonb;\n  fee integer;\nBEGIN\nBEGIN\nnx := nx || jsonb_build_object('line', 0, 'vars', jsonb_build_object('paid', paid, 'hours', hours, 'fee', fee));\nBEGIN\nnl := 4; nb := hours >= 48; nx := nx || jsonb_build_object('line', 4, 'vars', jsonb_build_object('paid', paid, 'hours', hours, 'fee', fee), 'yes', nb); IF nb THEN\nnl := 5;     fee := 60; nx := nx || jsonb_build_object('line', 5, 'vars', jsonb_build_object('paid', paid, 'hours', hours, 'fee', fee));\nELSE nl := 6; nb := hours >= 12; nx := nx || jsonb_build_object('line', 6, 'vars', jsonb_build_object('paid', paid, 'hours', hours, 'fee', fee), 'yes', nb); IF nb THEN\nnl := 7;     fee := paid / 4; nx := nx || jsonb_build_object('line', 7, 'vars', jsonb_build_object('paid', paid, 'hours', hours, 'fee', fee));\n  ELSE\nnl := 9;     fee := paid; nx := nx || jsonb_build_object('line', 9, 'vars', jsonb_build_object('paid', paid, 'hours', hours, 'fee', fee));\nEND IF; END IF; \nnl := 11; nx := nx || jsonb_build_object('line', 11, 'vars', jsonb_build_object('paid', paid, 'hours', hours, 'fee', fee), 'ret', paid - fee); RETURN nx;\nEND; RETURN nx; EXCEPTION WHEN OTHERS THEN nx := nx || jsonb_build_object('line', nl, 'vars', jsonb_build_object('paid', paid, 'hours', hours, 'fee', fee), 'error', SQLERRM); RETURN nx; END; END;\n$nx$;",
+  "asks": {
+   "notes": "SELECT refund_noted(1180, NULL)",
+   "real": "SELECT * FROM refund(1180, NULL)"
+  },
+  "program": "DECLARE\n  fee integer;\nBEGIN\n  IF hours >= 48 THEN\n    fee := 60;\n  ELSIF hours >= 12 THEN\n    fee := paid / 4;\n  ELSE\n    fee := paid;\n  END IF;\n  RETURN paid - fee;\nEND;",
+  "vars": [
+   "paid",
+   "hours",
+   "fee"
+  ],
+  "call": "refund(1180, NULL)",
+  "start": "Nobody filled in when the train leaves, so hours is NULL. Which branch is taken?",
+  "say": {
+   "4-": [
+    "NULL >= 48",
+    "Not known. IF goes on only when the condition is true."
+   ],
+   "6-": [
+    "NULL >= 12",
+    "Not known either."
+   ],
+   "9": [
+    "ELSE takes everything else",
+    "Also what is not known. The whole fare is kept."
+   ],
+   "11": [
+    "Nothing is paid back",
+    "The program answers with full confidence. Nobody told it that a value was missing."
+   ]
+  }
+ }
+}
