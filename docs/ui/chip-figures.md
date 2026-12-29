@@ -100,6 +100,27 @@ A circuit with `cells` is built from the groups on a Karnaugh map (`kmap.ts`, `K
 `"kind": "tabular"` (`tabular.ts`, `TabularFigure.tsx`) is the tabular method by hand: rows merged two by two, and the chart in which rows are paid for. `lists` holds functions as
 `cells`, up to four variables; `chart: true` begins with the chart.
 
+## Numbers in bits
+
+`"kind": "number"` (`numbers.ts` holds the rules; `NumberFigure.tsx`, `FloatViews.tsx` and `CodeViews.tsx` the views; `bits.tsx` the keys and the ruler). `show` names the view,
+`start` what it begins with:
+
+| `show` | The reader | `start` |
+|---|---|---|
+| `wheels` | turns counting wheels in base 2, 3, 8, 10 or 16 | `base`, `value` |
+| `groups` | cuts bits into threes or fours, from the point outwards | `bits`, `after` (bits behind the point), `by` |
+| `point` | moves the point through six bits and sees every number on a ruler | `after`, `want` |
+| `signed` | reads four bits in five ways, and steps round the wheel over its seam | `bits`, `reading` |
+| `float` | shares six bits between exponent and fraction | `exponent`, `bits` |
+| `ieee` | taps the 32 bits of a float, or types a number | `word` (index in `WORDS`) |
+| `add` | adds or subtracts two floats: line up, add, normalise, round | `pair` (index in `PAIRS`) |
+| `disc` | turns a disc whose eyes are not in line, in binary or Gray code | `code`, `turn` |
+| `hamming` | spoils bits of a Hamming (7,4) word | `data` |
+| `digits` | adds decimal digits in BCD or excess-3 | `code`, `x`, `y` |
+| `booth` | follows Booth's method round by round | `m`, `q` (the same number of bits) |
+
+The same questions are answered by a second engine, `content/gate-notes/_checks/dl/_numbers.py`, which uses exact fractions and the machine's own floats.
+
 ## How it works
 
 | File | Holds |

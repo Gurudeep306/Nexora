@@ -448,6 +448,16 @@ binary $1011$, and indeed binary $1011$ gave Gray $1110$. ✓
 :::viz{#disc spec="gray-wheel" mode="static" depth="standard"}
 :::
 
+**Try it: read a turning disc.** Each ring is one bit, and a small eye reads it. In a real sensor the eyes are never exactly in line, so at a border
+some see the new sector and others still the old one.
+
+:::machine{#fig-disc spec="dl-01-disc" depth="quick"}
+:::
+
+- **Plain binary, from 7 to 8:** all four rings change there. On the way the disc reads 15, then 13, then 12.
+- **Gray code, the same border:** one ring changes, so the reading is 7 or 8 and nothing else.
+- **Turn it all the way round** in both codes and count the red readings. In Gray code there are none, also from 15 back to 0.
+
 :::trick{#trick-gray-shift title="Binary to Gray in one line" depth="standard"}
 Gray $= b \oplus (b \gg 1)$: XOR the number with itself shifted right by one. For $13 = 1101$:
 $1101 \oplus 0110 = 1011$. **Why it works:** bit $i$ of $b \gg 1$ is $b_{i+1}$, so the XOR gives
@@ -733,6 +743,16 @@ $m = 11$: $p = 4$ gives $16 \ge 16$ ✓, the (15,11) code.
 
 :::viz{#venn spec="hamming-74-venn" mode="animate" depth="standard"}
 :::
+
+**Try it: spoil a bit on the way.** Tap any arrived bit. Each check looks at four places and says whether their number of 1s is still even.
+
+:::machine{#fig-finder spec="dl-01-finder" depth="quick"}
+:::
+
+- **Bit 6:** checks 4 and 2 fail, and 4 + 2 = 6. The failed checks add up to the place.
+- **Spoil a check bit,** for example bit 4: only check 4 fails, so it points at itself.
+- **Spoil bits 1 and 2:** the checks point at bit 3, which was right. This code repairs one wrong bit, not two.
+- **Spoil 1, 2 and 3:** no check fails at all.
 
 ### Worked examples: parity and Hamming codes
 

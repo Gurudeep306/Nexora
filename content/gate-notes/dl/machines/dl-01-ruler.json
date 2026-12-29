@@ -1,0 +1,10 @@
+{
+  "kind": "number",
+  "title": "All numbers of six bits, for every place of the point",
+  "hint": "Move the point, or slide the number you want.",
+  "show": "point",
+  "start": {
+    "after": 2,
+    "want": 3.3
+  }
+}

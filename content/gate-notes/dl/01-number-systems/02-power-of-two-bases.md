@@ -148,6 +148,14 @@ two bases are both powers of 2, binary is the meeting point; whenever they are n
 Memorise the sixteen hex digits as bits, with their count of 1s. An octal digit is just the
 last three bits of the same row (0 to 7 only).
 
+**Try it: cut the bits.** Change between groups of three and of four. The bits never move, only the cuts do.
+
+:::machine{#fig-groups spec="dl-01-groups" depth="quick"}
+:::
+
+- **Tap the first bit:** in hexadecimal B becomes 3, in octal 5 becomes 1. All other digits stay as they are.
+- **Read without a table:** in a group of four the keys are worth 8, 4, 2 and 1. Check it on the 7.
+
 :::viz{#hex-table spec="hex-nibble-table" mode="static" depth="quick"}
 :::
 
@@ -461,6 +469,15 @@ exactly two base-4 digits, so hex → base 4 can be done digit by digit too: $B 
 
 :::viz{#bridge spec="octal-hex-bridge" mode="animate" depth="standard"}
 :::
+
+**Try it: start at the point.** Move the point and watch the groups form again on both sides of it.
+
+:::machine{#fig-point-groups spec="dl-01-point-groups" depth="quick"}
+:::
+
+- **Where the zeros go:** the pale zeros are added. In front of the point they stand in front, after the point behind.
+- **The usual mistake:** the last group here is 10. Filled behind it is 100, a 4. Filled in front it would be 010, a 2, and that is another number.
+- **One step left** halves the number, and most digits change. Compare the octal and the hexadecimal line under the figure.
 
 ### Worked examples: octal, hex and base 4
 

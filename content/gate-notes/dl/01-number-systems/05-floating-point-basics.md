@@ -900,6 +900,15 @@ Raise the exponent by one. The same $2^f$ values now cover a stretch twice as lo
 :::viz{#range-viz spec="range-ladder" mode="animate" depth="standard"}
 :::
 
+**Try it: see every number of a small format.** Six bits, no sign. Each mark is one number, and each shaded band is one binade.
+
+:::machine{#fig-gaps spec="dl-01-gaps" depth="quick"}
+:::
+
+- **Walk with "The next number"** from 1. The gap is 0.125, and from 2 on it is 0.25.
+- **Three ways to share six bits:** with 2 exponent bits the largest number is 3.875, with 3 it is 15, with 4 it is 224. The marks get coarser each time.
+- **All exponent bits 0:** the marks run evenly down to 0. All 1: no ordinary number, as the next lesson explains.
+
 :::derivation{#range-formulas of="the largest and smallest values of a format" depth="quick"}
 Let the exponent run over $E_{\min} \dots E_{\max}$ (after removing any reserved fields) and let
 the significand field have $f$ bits.
