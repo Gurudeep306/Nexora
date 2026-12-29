@@ -488,6 +488,18 @@ Ask two questions:
 :::viz{#noturn-viz spec="os-peterson-and-locks-noturn" mode="animate" depth="standard"}
 :::
 
+**Try it: break these locks.** Five locks, and three promises: mutual exclusion, progress, bounded waiting. For each lock, every order of the two processes has been tried. Tap a broken promise to see the shortest order that breaks it.
+
+:::machine{#fig-locks spec="os-03-locks" depth="quick"}
+:::
+
+- **Taking turns** breaks progress: P1 wants in a second time, but the turn belongs to P0, who is busy elsewhere.
+- **Flags only** breaks progress after four moves. Both raise the flag, and both wait for the other.
+- **Peterson** keeps all three.
+- **Two lines swapped** is Peterson with `turn` written before the flag. Both get in after six moves.
+- **Test and set** (it comes further down) breaks only bounded waiting: the same process may win again and again.
+- **Write your own:** put in the lock of a GATE question, and check your answer.
+
 ::::example{#ex-noturn level="gate" title="Why the order of two lines matters" depth="standard"}
 Swap the first two lines of Peterson's entry section (`turn = j; flag[i] = true; ...`). Show that
 mutual exclusion fails.

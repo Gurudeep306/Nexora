@@ -45,7 +45,7 @@ So the scheduler of chapter 2, the semaphore of chapter 3 and the page fault of 
 | critical-section | the interleaving, instruction by instruction | the lost update; every result that is possible |
 | peterson-and-locks | who moves next | which of the three demands breaks, and the state that breaks it |
 | semaphores | start value, order of `P` and `V` | the value, the waiting line, the threads inside |
-| classic-problems-and-monitors | buffer size, speeds, one line left out | the same threads running into a deadlock |
+| classic-problems-and-monitors | buffer size, one line left out; the rule for picking up forks | the same threads running into a deadlock; philosophers stuck in a ring |
 | precedence-graphs | the graph's arrows | semaphores put on the arrows; all orders that remain |
 | deadlock | who asks and who holds | the cycle appears; with two instances it may be harmless |
 | bankers-algorithm | the three tables, a request | the safe order row by row; granted or refused, and why |
@@ -82,8 +82,17 @@ Chapter 2 first, because it makes the cards, the places and the clock. Then 3, 6
 | Panel | Shows |
 |---|---|
 | `places` | Queues, the processor, a device, "finished", and the cards of the processes that move between them. `wide` and `narrow` say which places stand in one row |
+| `threads` | Code of several threads side by side, a bar at the line each one runs next, and a key that moves it. Named marks show many threads in one code |
+| `shared` | Variables, semaphores with the line of those who sleep, a buffer, what was printed |
+| `picks` | Answers the reader can tap; each plays the run that proves it |
+| `graph` | Boxes with arrows, a label on an arrow; turns on a phone. For precedence, resource allocation, process trees |
+| `round` | The philosophers' table |
 
 - The scheduler is `client/src/gate/notes/labs/schedLogic.ts`, held to `_checks/os/schedlib.py` on its vectors. Do not write another.
 - A rule has a second engine in `_checks/os/` and a test that compares both (`tests/system-*.test.js`).
+- Programs of threads are text (`rules/threads.ts`): `start S = 1`, then `A: P(S); x = x + 1; V(S)`. The rule tries every order, so "possible" and "never" are found, not
+  typed. The second engine is `_checks/os/_threads.py`.
+- A tap in the drawing may add a move: it sets a control to `tap:<program>:<order>`, and the view gives `at`, the step the figure goes on from. It then moves on and does
+  not start again.
 - Up to 40 steps are allowed here, because the reader may give own processes; a figure's first run stays under 16.
 - Look at a figure: `/viz-lab?machine=os/os-02-fcfs`. A new file needs a new start of the dev server.

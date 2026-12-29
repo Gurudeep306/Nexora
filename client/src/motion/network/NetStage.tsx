@@ -31,7 +31,8 @@ export const Desk = createContext<{ cls: string; grow: number }>({ cls: '', grow
 /** A picture is not made larger than this many px in height. */
 const TALL = 470
 
-export function NetStage({ panels, stage }: { panels: Panel[][]; stage: FigureStage }) {
+/** `from`: this run goes on from the one before it at that step (a tap in the drawing), so its picture moves on, too. */
+export function NetStage({ panels, stage, from }: { panels: Panel[][]; stage: FigureStage; from?: number }) {
   const [box, width] = useBox<HTMLDivElement>()
   const { cls, grow } = useContext(Desk)
   // Several figures stand on one page: their clips and patterns must not share a name.
@@ -52,8 +53,9 @@ export function NetStage({ panels, stage }: { panels: Panel[][]; stage: FigureSt
 
   const [was, setWas] = useState<{ step: number; lay: typeof lay; move: Change | null }>({ step, lay, move: null })
   if (was.step !== step || was.lay !== lay) {
-    const near = lay && was.lay === lay && step === was.step + 1 && !stage.paused && !reduced
-    setWas({ step, lay, move: near ? change(lay.steps[was.step], lay.steps[step]) : null })
+    const goesOn = was.lay === lay || (from === step && was.lay?.w === lay?.w && was.lay?.h === lay?.h)
+    const near = lay && was.lay && goesOn && step === was.step + 1 && !stage.paused && !reduced
+    setWas({ step, lay, move: near ? change(was.lay!.steps[was.step], lay.steps[step]) : null })
   }
   const { move } = was
   const [over, setOver] = useState<Change | null>(null)

@@ -349,6 +349,8 @@ export type PanelKind = Panel['kind']
 /** A lesson of the library whose steps are drawn as panels: one list for each frame. */
 export interface NetLesson extends Lesson {
   panels: Panel[][]
+  /** The reader made this step by tapping in the drawing: the figure goes on from here, it does not start again. */
+  at?: number
 }
 export const isNet = (l: Lesson): l is NetLesson => 'panels' in l
 

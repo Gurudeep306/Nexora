@@ -84,3 +84,90 @@ test('the table of a figure says what the schedule says, and a wrong line is exp
   assert.deepEqual(last.find((p) => p.id === 'sums').rows.at(-1).cells, ['Mean', '', '', '', '10', '5.5', '5.5']);
   for (const [jobs, say] of [['', /one line/], ['P1 0', /arrival and the CPU time/], ['P1 0 x', /whole numbers/], ['P1 0 5 3', /arrival and the CPU time/], ['Long 0 5', /too long/], ['P1 0 5\nP1 0 5', /twice/], ['P1 0 3,2', /CPU/], ['P1 0 90', /room for 40/]]) assert.throws(() => views.run.make(d, { jobs }), say);
 });
+
+const pick = (list) => list[rnd(list.length)];
+test('threads: every way to end, and how many orders end so', async () => {
+  const { readProgram, results } = await load('rules/threads.ts');
+  const st = ['x = x + 1', 'x = x * 2', 'x = 3', 'y = x', 'x = y', 'y = y - 1', 'x = x + x', 'c = x + 1', 'x = c', 'print A', 'print B'];
+  const locked = () => [pick(['P(S)', 'P(T)', 'V(S)']), pick(st), pick(['V(S)', 'V(T)'])].join('; ');
+  const cases = many(300, (i) => ({ kind: 'orders', cut: i % 2 === 0, text: [`start x = ${rnd(3)}, y = ${rnd(3)}, S = ${rnd(2)}, T = 1`, ...many(2 + (i % 4 === 3 ? 1 : 0), (k) => `${'ABC'[k]}: ${i % 4 > 1 ? locked() : many(1 + rnd(2), () => pick(st)).join('; ')}`)].join('\n') }));
+  // A start value nobody uses is refused, so it is left out.
+  for (const c of cases) c.text = c.text.replace(/^start (.*)$/m, (_, l) => { const on = l.split(', ').filter((x) => new RegExp(`\\b${x[0]}\\b`).test(c.text.slice(c.text.indexOf('\n')))); return on.length ? `start ${on.join(', ')}` : ''; });
+  let ends = 0;
+  python(cases).forEach((theirs, i) => {
+    const c = cases[i];
+    const p = readProgram(c.text, c.cut);
+    const shared = p.vars.filter((v) => v.own === undefined).map((v) => v.name).sort();
+    const ours = results(p, (s, stuck) => [...shared.map((v) => `${v}=${s.val[v]}`), s.out, stuck ? 'stuck' : ''].join(' ').trim());
+    ends += ours.length;
+    assert.deepEqual(Object.fromEntries(ours.map((r) => [r.text, Number(r.orders)]).sort()), Object.fromEntries(Object.entries(theirs).sort()), c.text);
+  });
+  assert.ok(ends > 400, `only ${ends} ways to end in all`);
+});
+
+test('locks: the three demands on a critical section, on known locks and on scrambled ones', async () => {
+  const { readProgram, checkAll } = await load('rules/threads.ts');
+  const lock = (i) => {
+    const [me, you] = [i, 1 - i];
+    const enter = [`flag[${me}] = 1`, `turn = ${you}`, `turn = ${me}`, `while (flag[${you}])`, `while (flag[${you}] && turn == ${you})`, `while (turn != ${me})`, 'while (TestAndSet(lock))', 'P(S)'];
+    const leave = [`flag[${me}] = 0`, `turn = ${you}`, 'lock = 0', 'V(S)'];
+    return [enter, leave];
+  };
+  const cases = many(260, () => {
+    const [n, m] = [1 + rnd(3), 1 + rnd(2)];
+    const [e, l] = [many(n, () => rnd(8)), many(m, () => rnd(4))];
+    const body = (i) => [...e.map((k) => lock(i)[0][k]), 'critical section', ...l.map((k) => lock(i)[1][k]), 'remainder section', 'repeat'].join('; ');
+    return { kind: 'demands', text: `${e.includes(7) || l.includes(3) ? 'start S = 1\n' : ''}P0: ${body(0)}\nP1: ${body(1)}` };
+    // A semaphore raised more often than it is lowered grows for ever.
+  }).filter((c) => (c.text.match(/V\(S\)/g) ?? []).length <= (c.text.match(/P\(S\)/g) ?? []).length);
+  const seen = {};
+  python(cases).forEach((theirs, i) => {
+    const got = checkAll(readProgram(cases[i].text));
+    const ours = { states: got.states, two: !!got.two, stuck: !!got.stuck, passed: !!got.passed, wrong: !!got.wrong };
+    for (const [k, v] of Object.entries(ours)) if (k !== 'states') seen[`${k} ${v}`] = (seen[`${k} ${v}`] ?? 0) + 1;
+    assert.deepEqual(ours, theirs, cases[i].text);
+  });
+  for (const k of ['two true', 'two false', 'stuck true', 'stuck false', 'passed true', 'passed false']) assert.ok(seen[k] > 15, `${k}: ${seen[k]}`);
+});
+
+test('arrows between statements: which are needed, and how many orders are left', async () => {
+  const { readArrows, orders } = await load('rules/arrows.ts');
+  const cases = many(250, () => {
+    const n = 3 + rnd(5);
+    const all = new Set(many(2 + rnd(9), () => { const [a, b] = [rnd(n), rnd(n)]; return rnd(12) ? [Math.min(a, b), Math.max(a, b)] : [a, b]; }).filter(([a, b]) => a !== b).map((e) => e.join()));
+    return { kind: 'arrows', edges: [...all].map((e) => e.split(',').map((x) => `S${x}`)) };
+  }).filter((c) => c.edges.length);
+  let round = 0;
+  python(cases).forEach((theirs, i) => {
+    const text = cases[i].edges.map((e) => e.join(' -> ')).join('\n');
+    if (!theirs) { round++; assert.throws(() => readArrows(text), /circle/, text); return; }
+    const g = readArrows(text);
+    assert.deepEqual({ needed: g.arrows.filter((_, k) => !g.spare[k]).map(([a, b]) => [g.names[a], g.names[b]]).sort(), orders: orders(g) }, theirs, text);
+  });
+  assert.ok(round > 3, 'no case with a circle was tried');
+});
+
+test('philosophers: which rules can end in a deadlock, and how many can eat', async () => {
+  const { program, look } = await load('sync/diners.ts');
+  const { play, canMove } = await load('rules/threads.ts');
+  const text = (p) => [`start ${p.sems.map((s) => `${s.name} = ${s.start}`).join(', ')}`, ...p.threads.map((t) => `${t.name}: ${t.lines.map((l) => l.text).join('; ')}; repeat`)].join('\n');
+  const cases = ['left', 'turned', 'fewer', 'both'].flatMap((rule) => [3, 4].map((n) => ({ rule, n })));
+  python(cases.map((c) => ({ kind: 'demands', text: text(program(c.rule, c.n)) }))).forEach((theirs, i) => {
+    const { rule, n } = cases[i];
+    const ours = look(rule, n);
+    assert.equal(ours.states, theirs.states, `${rule} ${n}`);
+    assert.equal(!!ours.dead, theirs.stuck, `${rule} ${n}`);
+    assert.equal(ours.most, Math.floor(n / 2));
+  });
+  const five = look('left', 5);
+  assert.ok(!program('left', 5).threads.some((_, i) => canMove(program('left', 5), play(program('left', 5), five.dead).at(-1).s, i)));
+  assert.equal(five.most, 2);
+  for (const rule of ['turned', 'fewer', 'both']) assert.equal(look(rule, 5).dead, null);
+});
+
+test('a program that cannot be read is refused in a plain sentence', async () => {
+  const { readProgram, checkAll } = await load('rules/threads.ts');
+  for (const [t, say] of [['x = 1', /name and a colon/], ['A: x = 1', /2 to 3 threads/], ['A: x = 1\nA: x = 2', /Two threads/], ['A: go\nB: x = 1', /not known here/], ['A: x = (1\nB: x = 1', /cannot be read/], ['A: x = 1 / 2\nB: x = 1', /sign/], ['start S = -1\nA: P(S)\nB: V(S)', /below 0/], ['A: P(S); S = 2\nB: V(S)', /only P\(S\)/], ['start q = 1\nA: x = 1\nB: x = 2', /no thread uses it/], ['A: repeat; x = 1\nB: x = 2', /last line/]]) assert.throws(() => readProgram(t), say, t);
+  assert.throws(() => readProgram('A: x = x + y\nB: y = x', true), /two shared variables/);
+  assert.throws(() => checkAll(readProgram('A: V(S); repeat\nB: P(S); repeat')), /more states/);
+});

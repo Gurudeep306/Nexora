@@ -29,9 +29,9 @@ const NetStage = lazy(() => import('../network/NetStage.tsx').then((m) => ({ def
 /** The library's figure; a lesson that carries record pictures or network panels is drawn by its own stage. */
 function Played(props: Omit<FigureProps, 'draw'>) {
   const { lesson } = props
-  const own = (s: FigureStage): ReactNode => (isNet(lesson) ? <NetStage panels={lesson.panels} stage={s} /> : isRecords(lesson) ? <RecordStage pictures={lesson.pictures} stage={s} /> : null)
+  const own = (s: FigureStage): ReactNode => (isNet(lesson) ? <NetStage panels={lesson.panels} stage={s} from={lesson.at} /> : isRecords(lesson) ? <RecordStage pictures={lesson.pictures} stage={s} /> : null)
   const draw: FigureProps['draw'] = (s) => <Suspense fallback={<div className="am-stage" style={{ minHeight: 160 }} />}>{own(s)}</Suspense>
-  return <Figure {...props} draw={isNet(lesson) || isRecords(lesson) ? draw : undefined} />
+  return <Figure {...props} from={isNet(lesson) ? lesson.at : undefined} draw={isNet(lesson) || isRecords(lesson) ? draw : undefined} />
 }
 
 export function CompilerFigure({ spec }: { spec: CompilerSpec }) {
