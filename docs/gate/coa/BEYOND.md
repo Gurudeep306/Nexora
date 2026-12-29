@@ -227,10 +227,10 @@ rendered with real light, and the reader works on the picture.
 
 | Lab | Lesson | Code in `client/src/motion/computer/beyond/` |
 |---|---|---|
-| `relay-parts`, `carry-wheels` | 13-01 | `photo/`, `wheels/` |
+| `relay-parts`, `carry-wheels` | 13-01 | `photo/`, `wheels/`, live 3D in `live/works/` |
 | `first-program` | 13-02 | `baby/` |
 | `three-switches` | 13-03 | `photo/` |
-| `core-plane` | 13-04 | `cores/` |
+| `core-plane` | 13-04 | `cores/`, live 3D in `live/works/` |
 | `core-wide`, `core-window` | 14-01, 14-02 | `cpu/CoreAtWork.tsx` |
 | `beat-the-predictor` | 14-03 | `cpu/BeatPredictor.tsx` |
 | `photo-lanes` | 14-04 | `cpu/PhotoLanes.tsx` |

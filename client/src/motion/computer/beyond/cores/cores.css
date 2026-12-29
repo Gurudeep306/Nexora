@@ -6,6 +6,7 @@
 .cp-jobs { display: inline-flex; flex-wrap: wrap; gap: 4px; }
 .cp-jobs button { min-height: 40px; padding: 0 14px; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--text-2); font: 500 var(--t-sm) var(--font-ui); cursor: pointer; }
 .cp-jobs button[aria-pressed='true'] { background: var(--surface-1); box-shadow: inset 0 0 0 1px var(--edge); color: var(--text); }
+.cp .wk { aspect-ratio: 1.2; max-width: 760px; margin: 0 auto; }
 .cp-plane { position: relative; max-width: 620px; margin: 0 auto; overflow: hidden; border-radius: var(--r-md); aspect-ratio: 1200 / 1110; background: #4a4c50; }
 .cp-plane img { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border-radius: 0; }
 .cp-light { opacity: 0; mix-blend-mode: plus-lighter; transition: opacity .3s; }
@@ -23,4 +24,5 @@
 .cp .cp-says { min-height: 4.5em; margin: 0; padding-top: 14px; font-size: var(--t-ui); line-height: 1.5; text-align: left; }
 .cp .cp-word { margin: 0; font-size: var(--t-sm); text-align: left; color: var(--text-2); }
 .cp-word b { color: var(--text); }
+@container (max-width: 480px) { .cp .wk { aspect-ratio: 1; } }
 @media (max-width: 480px) { .cp .cp-says { min-height: 9em; } }

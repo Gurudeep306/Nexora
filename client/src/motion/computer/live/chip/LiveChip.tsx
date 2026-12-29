@@ -4,7 +4,7 @@
 */
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
-import { CameraControls } from '@react-three/drei'
+import type { CameraControls } from '@react-three/drei'
 import { Vector3, type Group, type PerspectiveCamera } from 'three'
 import { Minus, Plus, RotateCcw } from '@/components/icon/lucide'
 import { useFiguresPaused } from '../../../figurePrefs.ts'
@@ -14,6 +14,7 @@ import { model } from '../../../three/models.ts'
 import { Stage3D, draws3D, light3D } from '../../../three/Stage3D.tsx'
 import type { ChipProps } from '../../beyond/kit/OnChip.tsx'
 import { SCENES, type Field, type Scene, type SceneId } from '../../beyond/kit/scenes.ts'
+import { Look } from '../Look.tsx'
 import { Die } from './Die.ts'
 import { eyeOf, guestOf, onPart, seats, under, type P } from './places.ts'
 import './chip.css'
@@ -29,36 +30,6 @@ const viewOf = (id: SceneId) => eyeOf(SCENES[id].cam, (SCENES[id] as Scene).near
 
 /** Where every word stands, before the parts move: worked out once for each change of the figure. */
 interface Word { key: string; at: P; on: string | null }
-
-function Look({ id, act, still, onTurned }: { id: SceneId; act: { n: number; by: number }; still: boolean; onTurned: (yes: boolean) => void }) {
-  const { gl, size } = useThree()
-  const [controls, setControls] = useState<CameraControls | null>(null)
-  const { at, eye } = viewOf(id)
-  const far = new Vector3(...eye).distanceTo(new Vector3(...at))
-  const back = Math.max(1, 4 / 3 / (size.width / size.height))
-  const key = [...at, ...eye, back].map((n) => n.toFixed(3)).join()
-  useEffect(() => {
-    void controls?.setLookAt(...(at.map((v, k) => v + (eye[k] - v) * back) as P), ...at, false)
-    onTurned(false)
-  }, [controls, key]) // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => {
-    if (!controls || !act.n) return
-    if (act.by) { void controls.dollyTo(Math.min(far * 1.3, Math.max(far * 0.22, controls.distance * act.by)), !still); onTurned(true) }
-    else { void controls.setLookAt(...(at.map((v, k) => v + (eye[k] - v) * back) as P), ...at, !still); onTurned(false) }
-  }, [act]) // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => {
-    if (!controls) return
-    const el = gl.domElement
-    // The bare wheel and a finger up or down scroll the page, as everywhere else in a lesson.
-    const wheel = (e: WheelEvent) => { controls.mouseButtons.wheel = e.ctrlKey || e.metaKey ? 8 : 0 }
-    const start = () => onTurned(true)
-    el.style.touchAction = 'pan-y'
-    el.addEventListener('wheel', wheel, { capture: true, passive: true })
-    controls.addEventListener('control', start)
-    return () => { el.removeEventListener('wheel', wheel, { capture: true }); controls.removeEventListener('control', start) }
-  }, [controls, gl, onTurned])
-  return <CameraControls ref={setControls} makeDefault minDistance={far * 0.2} maxDistance={far * 1.5} minPolarAngle={0.05} maxPolarAngle={1.42} smoothTime={still ? 0 : 0.3} draggingSmoothTime={still ? 0 : 0.08} />
-}
 
 interface InnerProps { scene: Scene; file: Group; guest?: Group; onDie: (d: Die | null) => void; onFrame: (d: Die, camera: PerspectiveCamera, w: number, h: number, dist: number) => void; onTap?: (id: string) => void }
 function Inner({ scene, file, guest, onDie, onFrame, onTap }: InnerProps) {
@@ -178,7 +149,7 @@ export default function LiveChip({ flat, ...props }: ChipProps & { /** The pictu
         <div className="lx-3d" ref={box} data-tap={onTap && ''}>
           <Stage3D label={alt} active={on} ground={GROUND} glow={0.55} fallback={<Gone onShow={() => setBroken(true)} />}>
             {file?.id === id && <Inner key={id} scene={scene} file={file.g} guest={file.guest} onDie={setDie} onFrame={onFrame} onTap={onTap} />}
-            <Look id={id} act={act} still={still} onTurned={setTurned} />
+            <Look key={id} {...view} act={act} still={still} onTurned={setTurned} />
           </Stage3D>
           {ready && <>
             {Object.entries(marks).map(([q, text]) => <span key={`m ${q}`} ref={keep(`m ${q}`)} className="lx-mark" aria-hidden="true">{text}</span>)}

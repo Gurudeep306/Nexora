@@ -60,7 +60,7 @@ The second one ran almost every computer for about twenty years, and the third o
 
 Try this:
 
-1. Read a ring that holds 1. Watch it turn over, and then turn back.
+1. Read a ring that holds 1. Watch the arrow on it turn over, a pulse leave along the thin sense wire, and the arrow turn back.
 2. Take away the tick at **Write back**, and read the same ring twice. The second answer is 0.
 
 **Rule:** reading a ring means pushing it to 0 and watching whether it moved. So a read **destroys** what it reads, and the machine has to write it back.
