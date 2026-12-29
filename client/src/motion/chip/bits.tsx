@@ -1,9 +1,9 @@
 /* A row of bits as keys, and what the number figures share. */
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import type { NumberSpec } from './numbers.ts'
+
 
 type Wide<T> = T extends number ? number : string
-export const from = <T extends string | number>(spec: NumberSpec, name: string, other: T) => (spec.start?.[name] ?? other) as Wide<T>
+export const from = <T extends string | number>(spec: { start?: Record<string, number | string> }, name: string, other: T) => (spec.start?.[name] ?? other) as Wide<T>
 export const flipAt = (bits: string, i: number) => bits.slice(0, i) + (bits[i] === '1' ? '0' : '1') + bits.slice(i + 1)
 export function Bits({ bits, label, onTap, tone, name }: { bits: string; label: string; onTap: (i: number) => void; tone?: string; /** What to call bit i, for those who listen. */ name?: (i: number) => string }) {
   return (

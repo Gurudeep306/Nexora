@@ -121,6 +121,24 @@ A circuit with `cells` is built from the groups on a Karnaugh map (`kmap.ts`, `K
 
 The same questions are answered by a second engine, `content/gate-notes/_checks/dl/_numbers.py`, which uses exact fractions and the machine's own floats.
 
+## Memory chips, converters and voltages
+
+`"kind": "bench"` (`bench.ts` holds the rules, `BenchFigure.tsx` the views, `CellInside.tsx` one opened memory cell):
+
+| `show` | The reader | `start` |
+|---|---|---|
+| `cells` | chooses one of 64 cells by its address, changes the shape of the array, and opens the cell | `rowBits`, `address`, `open` (`sram` or `dram`: begin inside the cell) |
+| `leak` | sets how often a DRAM is refreshed | `period` in ms, 0 for never |
+| `banks` | slides an address through chips joined to a larger memory | `plan` (index in `PLANS`), `address` |
+| `map` | says which high address bits the chip select looks at | `want`, such as `1---` |
+| `race` | gives three ADCs the same voltage, clock by clock | `volts` |
+| `wave` | changes the bits and the samples of a recording | `bits`, `samples` |
+| `pass` | sends a 0 or a 1 through an NMOS, a PMOS or both | `switch`, `bit` |
+| `noise` | puts noise on a wire between two families | `from`, `to` (`ttl`, `cmos`), `noise` |
+| `loads` | hangs inputs on one output | `from`, `to` (`std`, `ls`), `inputs` |
+
+The second engine is `content/gate-notes/_checks/dl/_bench.py`.
+
 ## How it works
 
 | File | Holds |
