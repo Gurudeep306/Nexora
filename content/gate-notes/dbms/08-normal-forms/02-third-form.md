@@ -17,13 +17,13 @@ sources:
 updated: "2026-12-25"
 ---
 
-The student table is in 2NF: its key is one single number, so nothing can hang on a half. And still “Block A” stands there three times. When the CS department moves, three rows must change. Which
-arrow does this, if no part of the key is to blame?
+The first test finds nothing here: the key of a booking is one single number, `pnr`, so nothing can hang on a half. And still Asha's phone stands there three times. When she gets a new number, three rows
+must change. Which arrow does this, if no part of the key is to blame?
 
 :::why{#why}
-- **The problem:** `roll → dept` and `dept → building`. Every CS student repeats where CS is.
+- **The problem:** `pnr → pid` and `pid → pname, phone`. Every booking of Asha repeats who she is.
 - **The obvious way:** Search for parts of the key again. There are none.
-- **Where it hurts:** `dept` is not a key, and not a part of one. Yet it gives something, and it stands in many rows.
+- **Where it hurts:** `pid` is not a key, and not a part of one. Yet it gives something, and it stands in many rows.
 - **The idea:** Ask each arrow: **who are you allowed to start from?** From a superkey, or else you may end only in a prime attribute.
 :::
 
@@ -36,13 +36,13 @@ arrow does this, if no part of the key is to blame?
 
 ## The copy without a half key
 
-Cover the building of Ravi. Can you tell what is under your hand?
+Cover the phone in the second booking. Can you tell what is under your hand?
 
 :::machine{#fig-chain spec="dbms-08-chain" depth="quick"}
 :::
 
-- Asha is in CS as well, and her row says Block A. So Ravi's cell tells nothing new.
-- The link is `dept`. It repeats, because it is **not a key** of this table.
+- The first booking has the same `pid`, and it shows the phone. So the covered cell tells nothing new.
+- The link is `pid`. It repeats, because it is **not a key** of this table.
 
 ## One question for every arrow
 
@@ -203,8 +203,9 @@ $ABC$
 
 ## What does 3NF still allow?
 
-**Picture it:** a student has one teacher in each subject, and each teacher one subject. Cover a subject in the table. If the teacher stands in another row as well, you can read
-the subject there. A copy, in a table that is in 3NF!
+The railway also plans its staff, in a small table outside our database. On a train one member does each duty, and each member is trained for one duty.
+
+**Picture it:** cover a duty in the table. If the member stands in another row as well, you can read it there. A copy, in a table that is in 3NF!
 
 :::machine{#fig-still spec="dbms-08-still" depth="quick"}
 :::

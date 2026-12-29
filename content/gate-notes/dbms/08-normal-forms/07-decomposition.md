@@ -36,6 +36,8 @@ without luck and without a sharp eye?
 
 ## Let every arrow have a table
 
+Five columns of the booking sheet, and three facts: a ticket, a passenger, a train.
+
 :::machine{#fig-groups spec="dbms-08-groups" depth="quick"}
 :::
 
@@ -44,6 +46,8 @@ without luck and without a sharp eye?
 - If no table holds a key of $R$, one more is added. This keeps the join exact.
 
 ## Or cut where it breaks
+
+The same five columns, from the other side.
 
 :::machine{#fig-tree spec="dbms-08-tree" depth="quick"}
 :::
@@ -64,7 +68,7 @@ Two ways to a good shelf. Buy one box for each kind of thing: this is synthesis.
 
 :::world{#world}
 - **Design tools:** Programs that suggest tables for a file use these two methods, with dependencies found in the data.
-- **By hand:** Good designers think in things: student, room, block. That is synthesis, for each thing is a left side.
+- **By hand:** Good designers think in things: passenger, train, booking. That is synthesis, for each thing is a left side.
 - **Usual aim:** Try BCNF. If an important rule gets lost on the way, stay in 3NF for that table.
 :::
 
@@ -245,9 +249,6 @@ finished
 :::answer
 **$CD$, $ABC$.**
 :::
-
-:::machine{#fig-x-one-cut spec="dbms-08-ex-one-cut" depth="quick"}
-:::
 ::::
 
 ::::example{#ex-two-cuts view="row" level="medium" title="Two cuts" adds="what is left over is a key table" depth="quick"}
@@ -422,16 +423,18 @@ lossless, BCNF
 :::practice{id="nx-dbms-08-07-q06" view="row" title="All three at once?" depth="quick"}
 :::
 
-## Build your own
+## Your own table, worked through
 
-:::machine{#fig-build-lab spec="dbms-08-build-lab" depth="quick"}
+Type the dependencies of any question, with letters or with names. Closures, keys, normal form and both sets of tables are worked out, each with its reason.
+
+:::machine{#fig-own-table spec="dbms-08-own-table" depth="quick"}
 :::
 
-**Task:** find a list for which the two methods end in **different** tables. Three letters are enough. Which rule did the second method lose?
+**Task:** meet the three goals under the figure. For the last one, look at both sets of tables. Which rule did the second method lose?
 
 ## One table, all the way
 
-You have every tool now. Here they work one after the other, from spoken sentences to the finished tables.
+You have every tool now. Here they work one after the other, from the sentences at the ticket desk to the tables of our railway database.
 
 :::machine{#fig-journey spec="dbms-08-journey" depth="quick"}
 :::

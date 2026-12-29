@@ -8,67 +8,67 @@
       {
         "name": "All pairs",
         "table": {
-          "name": "uses",
+          "name": "offers",
           "cols": [
-            "course",
-            "teacher",
-            "book"
+            "train",
+            "stop",
+            "meal"
           ],
           "rows": [
             [
-              "C1",
-              "Meera",
-              "Korth"
+              29205,
+              "Jaipur",
+              "Thali"
             ],
             [
-              "C1",
-              "Meera",
-              "Date"
+              29205,
+              "Jaipur",
+              "Biryani"
             ],
             [
-              "C1",
-              "Kabir",
-              "Korth"
+              29205,
+              "Ajmer",
+              "Thali"
             ],
             [
-              "C1",
-              "Kabir",
-              "Date"
+              29205,
+              "Ajmer",
+              "Biryani"
             ]
           ]
         },
-        "x": "course",
-        "y": "teacher"
+        "x": "train",
+        "y": "stop"
       },
       {
         "name": "One missing",
         "table": {
-          "name": "uses",
+          "name": "offers",
           "cols": [
-            "course",
-            "teacher",
-            "book"
+            "train",
+            "stop",
+            "meal"
           ],
           "rows": [
             [
-              "C1",
-              "Meera",
-              "Korth"
+              29205,
+              "Jaipur",
+              "Thali"
             ],
             [
-              "C1",
-              "Meera",
-              "Date"
+              29205,
+              "Jaipur",
+              "Biryani"
             ],
             [
-              "C1",
-              "Kabir",
-              "Korth"
+              29205,
+              "Ajmer",
+              "Thali"
             ]
           ]
         },
-        "x": "course",
-        "y": "teacher"
+        "x": "train",
+        "y": "stop"
       }
     ]
   }

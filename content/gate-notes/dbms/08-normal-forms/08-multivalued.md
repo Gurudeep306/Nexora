@@ -17,13 +17,13 @@ sources:
 updated: "2026-12-25"
 ---
 
-The table `uses(course, teacher, book)` is in BCNF. No column gives another one. Now a third book is bought for C1, and you must add two rows, one for each teacher. BCNF promised that nothing is
-copied. Did it lie?
+Train 29205 stops in Jaipur and Ajmer, and at each stop you can order every meal. The table `offers(train, stop, meal)` is in BCNF: no column gives another one. Now tea comes onto the menu, and you must add
+two rows, one for each stop. BCNF promised that nothing is copied. Did it lie?
 
 :::why{#why}
-- **The problem:** Teachers and books of a course have nothing to do with each other. One table must still write every pair.
-- **The obvious way:** Write each book only once, beside any teacher.
-- **Where it hurts:** Then the table claims that Meera uses Korth and Kabir uses Date. Nobody said that.
+- **The problem:** Stops and meals of a train have nothing to do with each other. One table must still write every pair.
+- **The obvious way:** Write each meal only once, beside any stop.
+- **Where it hurts:** Then the table claims that there is Thali only in Jaipur and Biryani only in Ajmer. Nobody said that.
 - **The idea:** Name this kind of rule: “these rows may swap their halves”. Then give each list its own table.
 :::
 
@@ -36,20 +36,20 @@ copied. Did it lie?
 
 ## Swap the halves
 
-Take two rows of one course. Let them exchange their teachers. Do the new rows stand in the table?
+Take two rows of one train. Let them exchange their stops. Do the new rows stand in the table?
 
 :::machine{#fig-swap spec="dbms-08-swap" depth="quick"}
 :::
 
-- All swapped rows are there: $\text{course} \twoheadrightarrow \text{teacher}$ holds.
+- All swapped rows are there: $\text{train} \twoheadrightarrow \text{stop}$ holds.
 - One is missing: the rule is broken, and the pair means something.
-- If it holds for the teacher, it holds for the book too. The rest swaps along.
+- If it holds for the stop, it holds for the meal too. The rest swaps along.
 
 ## Why does a functional dependency not see it?
 
-1. **Look for an arrow.** `course → teacher` *fails:* C1 has two teachers.
+1. **Look for an arrow.** `train → stop` *fails:* 29205 has two stops.
 2. **Call it a key problem.** *Fails:* the key is the whole row, and nothing is wrong with it.
-3. **Count.** With 3 teachers and 4 books the table has 12 rows for 7 facts. The rows multiply, the facts only add.
+3. **Count.** With 3 stops and 4 meals the table has 12 rows for 7 facts. The rows multiply, the facts only add.
 
 :::machine{#fig-product spec="dbms-08-product" depth="quick"}
 :::
@@ -94,7 +94,7 @@ In $R(A, B, C)$: (a) $A \to B$ gives $A \twoheadrightarrow C$. (b) $A \twoheadri
 holds
 :::
 
-:::step{why="(b) Two teachers, two books, all four pairs."}
+:::step{why="(b) Two stops, two meals, all four pairs."}
 $A \twoheadrightarrow B$ holds, neither arrow does.
 :::
 
@@ -154,11 +154,11 @@ $(1, 3, 7)$ is missing
 ::::
 
 ::::example{#ex-new-column view="row" level="gate" title="A new column" adds="an MVD can break when a column is added" depth="quick"}
-$\text{course} \twoheadrightarrow \text{teacher}$ holds in `uses(course, teacher, book)`. A column `room` is added, and each teacher has a room. Does it still hold?
+$\text{train} \twoheadrightarrow \text{stop}$ holds in `offers(train, stop, meal)`. A column `arrives` is added, and each stop has its time. Does it still hold?
 
 
-:::step{why="Now the teacher must swap with `book` **and** `room`."}
-Meera with Kabir's room
+:::step{why="Now the stop must swap with `meal` **and** `arrives`."}
+Ajmer with the time of Jaipur
 :::
 
 :::step{why="That row is false."}
@@ -166,7 +166,7 @@ broken
 :::
 
 :::answer
-**No.** But $\text{course} \twoheadrightarrow \text{teacher, room}$ holds.
+**No.** But $\text{train} \twoheadrightarrow \text{stop, arrives}$ holds.
 :::
 ::::
 
@@ -179,7 +179,7 @@ broken
 
 ## Is it in 4NF? In 5NF?
 
-**Picture it:** two lists for one course. In one table they form a rectangle, teachers down and books across. In two tables they are two short edges. 4NF keeps the edges. 5NF does the same for three lists that hang together in a ring.
+**Picture it:** two lists for one train. In one table they form a rectangle, stops down and meals across. In two tables they are two short edges. 4NF keeps the edges. 5NF does the same for three lists that hang together in a ring.
 
 :::machine{#fig-fifth spec="dbms-08-fifth" depth="quick"}
 :::
@@ -191,10 +191,10 @@ Repair: cut into $XY$ and $X \cup (R - Y)$. This is lossless. 4NF lies inside BC
 :::
 
 ::::example{#ex-fourth level="medium" title="From BCNF to 4NF" depth="quick"}
-Course C1 has 4 teachers and 5 books, C2 has 2 and 3, all independent. Rows in one table, rows in two?
+One train has 4 stops and 5 meals, another 2 and 3, all independent. Rows in one table, rows in two?
 
 
-:::step{why="One table: each teacher with each book."}
+:::step{why="One table: each stop with each meal."}
 $4 \cdot 5 + 2 \cdot 3 = 26$
 :::
 
@@ -202,7 +202,7 @@ $4 \cdot 5 + 2 \cdot 3 = 26$
 $(4 + 2) + (5 + 3) = 14$
 :::
 
-:::step{why="`course` is no superkey, and $\text{course} \twoheadrightarrow \text{teacher}$."}
+:::step{why="`train` is no superkey, and $\text{train} \twoheadrightarrow \text{stop}$."}
 not in 4NF
 :::
 
@@ -217,7 +217,7 @@ not in 4NF
 For each $X$: $m \cdot n$ rows in one table, $m + n$ rows in two.
 
 - **Works when:** both lists are independent and each is non-empty.
-- **Fails when:** the pairs mean something, such as “this teacher uses this book”. Then the pairs are the facts, and nothing may be cut.
+- **Fails when:** the pairs mean something, such as “this meal only at this stop”. Then the pairs are the facts, and nothing may be cut.
 - **Example:** 3 skills and 3 languages: 9 rows, or 6.
 :::
 

@@ -2,51 +2,51 @@
   "kind": "database",
   "view": "forms/hidden",
   "title": "In 3NF, and still a copy",
-  "hint": "Each teacher teaches one subject.",
+  "hint": "Each member of the staff has one duty.",
   "data": {
     "tables": [
       {
-        "name": "learns",
+        "name": "crew",
         "table": {
-          "name": "learns",
+          "name": "crew",
           "cols": [
-            "roll",
-            "subject",
-            "teacher"
+            "train_no",
+            "duty",
+            "member"
           ],
           "key": [
-            "roll",
-            "subject"
+            "train_no",
+            "duty"
           ],
           "rows": [
             [
-              1,
-              "DB",
-              "Meera"
+              29101,
+              "tickets",
+              "Sunil"
             ],
             [
-              2,
-              "DB",
-              "Meera"
+              29102,
+              "tickets",
+              "Sunil"
             ],
             [
-              3,
-              "DB",
-              "Kabir"
+              29205,
+              "tickets",
+              "Farah"
             ],
             [
-              1,
-              "CN",
-              "Arun"
+              29101,
+              "meals",
+              "Leela"
             ],
             [
-              2,
-              "CN",
-              "Arun"
+              29102,
+              "meals",
+              "Leela"
             ]
           ]
         },
-        "fds": "roll, subject -> teacher; teacher -> subject"
+        "fds": "train_no, duty -> member; member -> duty"
       }
     ]
   }

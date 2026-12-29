@@ -5,46 +5,46 @@
   "hint": "Watch the key when the rows appear.",
   "data": {
     "table": {
-      "name": "student",
+      "name": "passenger",
       "cols": [
-        "roll",
-        "name",
-        "course"
+        "pid",
+        "pname",
+        "train_no"
       ],
       "key": [
-        "roll"
+        "pid"
       ],
       "rows": [
         [
           1,
-          "Asha",
+          "Asha Verma",
           [
-            "C1",
-            "C2",
-            "C3"
+            29101,
+            29205,
+            29417
           ]
         ],
         [
           2,
-          "Ravi",
-          [
-            "C1",
-            "C3"
-          ]
+          "Ravi Kumar",
+          29101
         ],
         [
-          4,
-          "Omar",
-          "C5"
+          3,
+          "Meera Nair",
+          [
+            29205,
+            29206
+          ]
         ]
       ]
     },
-    "col": "course",
+    "col": "train_no",
     "key": [
-      "roll",
-      "course"
+      "pid",
+      "train_no"
     ],
-    "ask": "Who takes C3?",
-    "depends": "roll -> name"
+    "ask": "Who is on train 29205?",
+    "depends": "pid -> pname"
   }
 }

@@ -3,6 +3,7 @@ import itertools
 
 from _figs08 import FIGS
 from _lib_fd import as_fds, follows, keys, plus, superkeys, word
+from _lib_sheet import check
 from _lib_nf import level, level_of_part, lossless, lost, mvd, prime, says
 
 FIGS.check()
@@ -28,8 +29,10 @@ assert ks("FMTA", "FM -> TA; A -> F") == ["AM", "FM"] and "F" in prime("FMTA", "
 
 # ── bcnf ────────────────────────────────────────────────────────────────────
 assert ks("ABCD", "AB -> CD; C -> A") == ["AB", "BC"] and level("ABCD", "AB -> CD; C -> A") == 3
-learns = "RS -> T; T -> S"
-assert level("RST", learns) == 3 and three(["TS", "RT"], "RST", learns) == (True, False, True)
+crew = "TD -> M; M -> D"  # T train, D duty, M member
+assert level("TDM", crew) == 3 and three(["MD", "TM"], "TDM", crew) == (True, False, True)
+rows = [tuple(r) for r in FIGS["cut-seat"]["table"]["rows"]]
+assert says("TDM", rows, "TD", "M") and says("TDM", rows, "M", "D") and not says("TDM", rows, "D", "M")
 assert level("ABCD", "A -> BCD; BC -> AD") == 4 and level("IMN", "I -> MN") == 4
 
 # ── highest-form ────────────────────────────────────────────────────────────
@@ -55,4 +58,14 @@ assert ks("ABC", "A -> B; B -> C; C -> A") == ["A", "B", "C"]
 assert level("ABC", "AB -> C; C -> B") == 3 and level("ABC", "A -> C; C -> B") == 2
 assert three(["AB", "AC"], "ABC", "A -> B; B -> C")[:2] == (True, False) and three(["AB", "BC"], "ABC", "A -> B; B -> C")[:2] == (True, True)
 assert three(["ABC"], "ABC", "AB -> C; C -> B") == (True, True, False) and three(["AC", "BC"], "ABC", "AB -> C; C -> B") == (True, False, True)
+# ── the booking sheet ───────────────────────────────────────────────────────
+check()  # its dependencies hold on the rows, and its five parts are the tables of railway.sql
+# N pnr, D day, S seat, P passenger, A name, H phone, T train, U its name, C class, M amount
+flat, whole = "NDSPAHTUCM", "N -> PTDS; TDS -> N; P -> AH; T -> U; TS -> C; TC -> M"
+assert ks(flat, whole) == sorted(["N", word("DST")]) and level(flat, whole) == 1
+assert three(["NPTDS", "PAH", "TU", "TSC", "TCM"], flat, whole) == (True, True, True)
+assert level("TSUC", "TS -> C; T -> U") == 1 and level("NPAH", "N -> P; P -> AH") == 2  # seat with a train's name, booking with a phone
+assert level("TDSPHC", "TDS -> P; P -> H; TS -> C") == 1  # the ladder
+# the tasks of the lab have these answers
+assert len(ks("ABC", "A -> B; B -> C; C -> A")) == 3 and level("ABC", "A -> B; B -> C") == 2 and lost(["CB", "AC"], "ABC", "AB -> C; C -> B")
 print("chapter 8: figures and open examples agree with the definitions")

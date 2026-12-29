@@ -7,9 +7,9 @@
   "data": {
     "tables": [
       {
-        "name": "learns",
-        "schema": "roll, subject, teacher",
-        "fds": "roll, subject -> teacher; teacher -> subject"
+        "name": "crew",
+        "schema": "train_no, duty, member",
+        "fds": "train_no, duty -> member; member -> duty"
       }
     ],
     "forms": [
