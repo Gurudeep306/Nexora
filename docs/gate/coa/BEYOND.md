@@ -220,7 +220,7 @@ rendered with real light, and the reader works on the picture.
   (`models_gpu.py` and `models_mem.py` the same way, with `STOPS=/tmp/coa-stops.json` in front; `models_fab.py public/coa/fab` for chapter 17, `models_safe.py public/coa/safe` for 14-07 and 16-04, and `models_machines.py public/coa/today` for chapter 18 without it).
 - **On top of a picture:** `beyond/kit/OnChip.tsx` puts names, lights and moving tokens on the chip or on one core. It is live 3D (`live/chip/`, `docs/ui/live-3d.md`); the picture, taken by the same camera, stands in until the model has come.
   `beyond/kit/` also has the clock (`useSteps`) and the buttons (`Controls`) of every lab here. `live/Thing.tsx` shows a real thing in live 3D that can be turned, pulled apart and watched at work (`docs/ui/live-3d.md`); `beyond/photo/` is the picture with points that stands in without 3D.
-- `beyond/today/Laptop.tsx` is the rendered laptop with a live page on its screen and keys that can be pressed; `today/laptopGlass.ts` works out where they lie in the picture.
+- The laptop of 18-03 and 18-04 is live (`live/works/Notebook.ts`, docs/ui/live-3d.md). Without 3D `beyond/today/Laptop.tsx` stands in, the rendered laptop with a live page on its screen and keys that can be pressed; `today/laptopGlass.ts` works out where they lie in the picture.
 - Graphs, tables and time lines are not hardware. They stay in the look of the course.
 
 ## The labs
@@ -245,7 +245,7 @@ rendered with real light, and the reader works on the picture.
 | `one-read`, `line-walk` | 16-02 | `mem/OneReadLab.tsx`, `mem/WalkLab.tsx` |
 | `nand-parts`, `wear-out` | 16-03 | `photo/`, `mem/WearLab.tsx` |
 | `module-parts`, `pull-a-drive` | 16-04 | `photo/`, `safe/DrivesLab.tsx` |
-| `gate-shapes` | 17-01 | `fab/GateLab.tsx` (WebGL 2: `fab/gatePicture.ts`) |
+| `gate-shapes` | 17-01 | `fab/GateLab.tsx` (live: `live/works/Gate.ts`) |
 | `sand-parts`, `print-layers`, `euv-parts` | 17-02 | `fab/` |
 | `wafer-yield`, `chiplet-parts` | 17-03 | `fab/` |
 | `inside-the-computer` | 18-01 | `../live/` (docs/ui/live-3d.md) |

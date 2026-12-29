@@ -17,8 +17,10 @@ export abstract class Works {
   private key = new DirectionalLight(new Color(1, 0.96, 0.9), 2.2)
   private skins = new Map<string, MeshStandardMaterial>()
 
-  /** `half`: how far from the middle shadows fall. `floor`: the height of the table. */
-  constructor(world: Scene, file: Group, small: boolean, half: number, floor: number) {
+  private fill = new DirectionalLight(new Color(0.92, 0.96, 1), 0)
+
+  /** `half`: how far from the middle shadows fall. `floor`: the height of the table. `front`: light from behind the reader, for a thing whose front face says something. */
+  constructor(world: Scene, file: Group, small: boolean, half: number, floor: number, front = 0) {
     this.world = world
     this.file = file
     file.updateMatrixWorld(true)
@@ -34,7 +36,10 @@ export abstract class Works {
     this.key.shadow.bias = -0.0004
     const c = this.key.shadow.camera
     ;[c.left, c.right, c.top, c.bottom, c.near, c.far] = [-half, half, half, -half, 0.5, 40]
+    this.fill.position.set(-4, 5, 13)
+    this.fill.intensity = front
     world.add(this.root, this.key, this.key.target)
+    if (front) world.add(this.fill, this.fill.target)
   }
 
   /** One more of a kind of part. `own`: it lights up by itself, so it gets surfaces of its own, which are given back. */
@@ -75,7 +80,8 @@ export abstract class Works {
   abstract spot(key: string, to: Vector3): Vector3 | null
 
   dispose() {
-    this.world.remove(this.root, this.key, this.key.target)
+    this.world.remove(this.root, this.key, this.key.target, this.fill, this.fill.target)
+    this.fill.dispose()
     this.key.dispose()
     for (const j of this.junk) j.dispose()
   }

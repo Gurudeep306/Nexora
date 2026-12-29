@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useFrame, useThree } from '@react-three/fiber'
 import type { CameraControls } from '@react-three/drei'
-import { Vector3, type Camera, type Group, type Scene } from 'three'
+import { Group, Vector3, type Camera, type Scene } from 'three'
 import { Minus, Plus, RotateCcw } from '@/components/icon/lucide'
 import { useFiguresPaused } from '../../../figurePrefs.ts'
 import { useInView } from '../../../inView.ts'
@@ -28,12 +28,13 @@ export interface Word {
   tone?: 'lit' | 'one' | 'zero'
 }
 interface Props<W extends Works> extends Pick<LookProps, 'at' | 'eye' | 'wide'> {
-  /** The model in public/coa/parts. */
-  file: string
+  /** The model in public/coa; a machine that is built in code has none. */
+  file?: string
   alt: string
   make: (world: Scene, file: Group, small: boolean) => W
   onReady: (machine: W | null) => void
-  onTap: (part: string) => void
+  /** `which` is the number of one among many of the same part. */
+  onTap?: (part: string, which?: number) => void
   words: Word[]
   /** What stands there without 3D. */
   flat: ReactNode
@@ -57,9 +58,9 @@ function Inside<W extends Works>({ file, make, onReady, onTap, onFrame }: Pick<P
     if (machine.frame(Math.min(dt, 0.05), (controls as unknown as CameraControls | null)?.distance ?? 16)) invalidate()
     onFrame(machine, camera, size.width, size.height)
   })
-  const tap = (e: { delta: number; stopPropagation: () => void; object: { userData: { part?: string } } }) => {
+  const tap = (e: { delta: number; instanceId?: number; stopPropagation: () => void; object: { userData: { part?: string } } }) => {
     const id = e.object.userData.part
-    if (e.delta < 6 && id) { e.stopPropagation(); onTap(id) }
+    if (e.delta < 6 && id) { e.stopPropagation(); onTap?.(id, e.instanceId) }
   }
   return machine && <primitive object={machine.root} dispose={null} onClick={tap} />
 }
@@ -80,7 +81,8 @@ export function LiveWorks<W extends Works>({ file, alt, make, onReady, onTap, wo
   useEffect(() => {
     if (!load || broken) return
     let gone = false
-    model(`${import.meta.env?.BASE_URL ?? '/'}coa/parts/${file}.glb`).then((g) => { if (!gone) setGroup(g) }, () => { if (!gone) setBroken(true) })
+    const file3d = file ? model(`${import.meta.env?.BASE_URL ?? '/'}coa/${file}.glb`) : Promise.resolve(new Group())
+    file3d.then((g) => { if (!gone) setGroup(g) }, () => { if (!gone) setBroken(true) })
     return () => { gone = true }
   }, [load, broken, file])
   const ready = useCallback((w: W | null) => { setMachine(w); onReady(w) }, [onReady])

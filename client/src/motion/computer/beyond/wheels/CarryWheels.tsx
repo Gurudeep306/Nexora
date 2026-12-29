@@ -129,7 +129,7 @@ export default function CarryWheels() {
   return (
     <section className="cw" ref={root} aria-label="Three number wheels that carry">
       <LiveWorks<Wheels>
-        file="wheels" alt="Three brass number wheels in a wooden case. Under each wheel a finger pushes a small star that turns the next wheel." wide={1.5} {...EYES[open ? 'open' : 'shut']}
+        file="parts/wheels" alt="Three brass number wheels in a wooden case. Under each wheel a finger pushes a small star that turns the next wheel." wide={1.5} {...EYES[open ? 'open' : 'shut']}
         make={(world, file, small) => new Wheels(world, file, small, total)} onReady={setWorks} onTap={tap} words={words} flat={flat}
         tools={<button type="button" aria-pressed={open} onClick={() => { played.current = true; setOpen(!open) }}><Layers size={16} strokeWidth={1.75} aria-hidden="true" />{open ? 'Close the lid' : 'Look inside'}</button>}
       />

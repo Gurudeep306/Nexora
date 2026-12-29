@@ -101,7 +101,7 @@ export default function CorePlane() {
         <label><input type="checkbox" checked={back} onChange={(e) => setBack(e.target.checked)} /> Write back after a read</label>
       </div>
       <LiveWorks<Cores>
-        file="cores" alt="Sixteen dark magnetic rings, each where a wire across and a wire down cross, with one more wire running aslant through all of them." at={[0, -0.2, 0.2]} eye={[2.8, 15.4, 10.2]}
+        file="parts/cores" alt="Sixteen dark magnetic rings, each where a wire across and a wire down cross, with one more wire running aslant through all of them." at={[0, -0.2, 0.2]} eye={[2.8, 15.4, 10.2]}
         make={(world, file, small) => new Cores(world, file, small, plane)} onReady={setWorks} onTap={(p) => pick(Number(p[0]), Number(p[1]))} words={words} flat={flat}
       />
       <p className="cp-says" aria-live="polite">{said}</p>
