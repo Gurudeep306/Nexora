@@ -1,0 +1,26 @@
+{
+  "kind": "sql",
+  "view": "schema/refused",
+  "title": "Which ones go through?",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE ticket (\n  pnr integer PRIMARY KEY,\n  seat_no text UNIQUE,\n  amount integer NOT NULL\n    CHECK (amount > 0)\n);\nINSERT INTO ticket VALUES (1, 'C1-12', 540);",
+    "of": "ticket",
+    "script": [
+      "INSERT INTO ticket VALUES (2, NULL, 540)",
+      "INSERT INTO ticket VALUES (3, 'C1-13', NULL)",
+      "INSERT INTO ticket (seat_no, amount) VALUES ('C1-14', 540)",
+      "UPDATE ticket SET seat_no = 'C1-12' WHERE pnr = 2"
+    ],
+    "watch": {
+      "ticket": "SELECT * FROM ticket ORDER BY pnr"
+    },
+    "why": [
+      "A seat may be missing: UNIQUE does not stop NULL.",
+      "NULL > 0 is unknown and would pass the CHECK. NOT NULL stops it.",
+      "The key is not named, so it gets NULL. A primary key is never NULL.",
+      "Row 1 has this seat. UNIQUE is asked at an UPDATE too."
+    ],
+    "clue": "Ask for each statement: which columns does it write, and which rules stand on them?"
+  }
+}
