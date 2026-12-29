@@ -1,0 +1,101 @@
+/* Inside the computer: a dark stage with everything it needs laid on its edges, and the program under or beside it. */
+.lx { container-type: inline-size; margin: 2em auto; color: var(--text); font-family: var(--font-ui); }
+.lx p { margin: 0; text-align: left; hyphens: manual; }
+.lx-stage { position: relative; height: clamp(380px, 62cqi, 680px); overflow: hidden; border-radius: var(--r-md); background: #15181e; color: #f3f5f9; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.lx-stage:active { cursor: grabbing; }
+.lx-stage canvas { display: block; outline: none; }
+/* Words over the picture stand on a soft shade, whatever is under them. */
+.lx-stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(90% 60% at 0% 0%, rgb(8 10 14 / 0.72), transparent 70%), linear-gradient(to left, rgb(8 10 14 / 0.62), transparent 190px); }
+.lx-head, .lx-rail, .lx-go, .lx-load { z-index: 2; }
+.lx-name {
+  position: absolute; left: 0; top: 0; z-index: 1; padding: 4px 10px; border-radius: 7px; background: rgb(13 16 22 / 0.8); color: #f3f5f9; pointer-events: none;
+  font: 500 13px/1.4 var(--font-ui); font-variant-numeric: tabular-nums; white-space: nowrap; transition: opacity 0.18s; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+.lx-name::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--dot); vertical-align: 1px; }
+.lx-name[data-hot] { box-shadow: inset 0 0 0 1.5px var(--dot); }
+.lx-name[data-door] { background: #f4f6f9; color: #11141a; }
+.lx-name[data-on] { box-shadow: 0 0 0 2px #fff; }
+.lx-head { position: absolute; left: 18px; top: 16px; pointer-events: none; text-shadow: 0 1px 10px rgb(0 0 0 / 0.6); }
+.lx .lx-title { font: 600 var(--t-h3) / 1.25 var(--font-ui); letter-spacing: -0.012em; }
+.lx .lx-size { margin-top: 3px; color: #b4bccb; font-size: 14px; }
+.lx-size b { color: #f3f5f9; font-weight: 600; }
+.lx .lx-load { position: absolute; left: 18px; top: 74px; color: #b4bccb; font-size: 13px; }
+.lx-none { display: grid; place-items: center; height: 100%; padding: 24px; color: #cfd5e0; }
+.lx.lx .lx-rail.lx-rail { position: absolute; right: 12px; top: 50%; display: grid; margin: 0; padding: 0; transform: translateY(-50%); list-style: none; }
+.lx-rail li { margin: 0; }
+.lx-rail button { display: flex; align-items: center; justify-content: flex-end; flex-direction: row-reverse; gap: 10px; min-height: 32px; margin-left: auto; padding: 0 6px; border: 0; background: none; color: #aab2c2; font: 500 13px var(--font-ui); text-shadow: 0 1px 8px #000; cursor: pointer; }
+.lx-rail button { flex-direction: row; }
+.lx-rail i { order: 2; width: 8px; height: 8px; border-radius: 50%; background: #6d7688; transition: transform 0.2s, background 0.2s; }
+.lx-rail button:hover { color: #fff; }
+.lx-rail button[aria-current] { color: #fff; font-weight: 600; }
+.lx-rail button[aria-current] i { background: #fff; transform: scale(1.5); }
+.lx-rail button:disabled { opacity: 0.35; cursor: default; }
+.lx-go { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; pointer-events: none; }
+.lx-btn { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 14px; border: 0; border-radius: var(--r-sm); background: rgb(30 35 45 / 0.9); color: #f3f5f9; font: 500 14px var(--font-ui); cursor: pointer; pointer-events: auto; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), 0 6px 18px rgb(0 0 0 / 0.3); }
+.lx-btn:hover { background: rgb(44 50 63 / 0.95); }
+.lx-btn[data-main] { background: #f4f6f9; color: #11141a; }
+.lx-btn[data-main]:hover { background: #fff; }
+.lx-btn:disabled { opacity: 0.45; cursor: default; }
+.lx-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; margin-top: 14px; }
+.lx-code, .lx-now { padding: var(--card-pad, 20px); border-radius: var(--r-md); background: var(--surface-1, var(--surface-2)); box-shadow: var(--ui-solid); }
+.lx-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lx-cap { margin-right: auto; font-size: 14px; font-weight: 600; }
+.lx-edit { position: relative; margin-top: 12px; border-radius: var(--r-sm); background: #12151c; color: #e6e9f2; overflow: auto; max-height: 300px; }
+.lx-edit pre, .lx-edit textarea { margin: 0; padding: 12px 12px 12px 48px; border: 0; background: none; font: 500 16px/26px var(--font-code); tab-size: 2; white-space: pre; }
+.lx.lx .lx-edit pre { padding-left: 0; padding-right: 0; border-radius: 0; box-shadow: none; overflow: visible; min-width: max-content; color: transparent; }
+.lx-edit pre span { display: block; padding-left: 48px; }
+.lx-edit pre i { display: inline-block; width: 30px; margin-left: -48px; margin-right: 18px; color: #6f7788; font-style: normal; text-align: right; }
+.lx-edit pre span[data-now] { background: rgb(64 150 255 / 0.28); box-shadow: inset 3px 0 #4aa3ff; }
+.lx-edit pre span[data-bad] { background: rgb(255 90 90 / 0.24); box-shadow: inset 3px 0 #ff6b6b; }
+.lx-edit textarea { position: absolute; inset: 0; width: 100%; height: 100%; resize: none; color: #e6e9f2; caret-color: #fff; overflow: hidden; outline: none; }
+.lx-edit:focus-within { outline: 2px solid var(--link); outline-offset: 2px; }
+.lx .lx-wrong { margin-top: 10px; color: var(--danger-text, var(--state-error)); font-size: 14px; }
+.lx .lx-vars { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 12px; font-size: 14px; }
+.lx-vars span { color: var(--text-2); }
+.lx-vars b { font: 600 14px/1.6 var(--font-code); }
+.lx-vars em { color: var(--text-3); font-style: normal; }
+.lx-run, .lx-icon { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; border: 0; border-radius: var(--r-sm); font: 600 15px var(--font-ui); cursor: pointer; }
+.lx-run { min-width: 116px; padding: 0 18px; background: var(--primary); color: var(--on-primary); }
+.lx-icon { width: 42px; background: var(--surface-2); color: var(--text); }
+.lx-icon:disabled { opacity: 0.4; cursor: default; }
+.lx-speed { display: flex; margin-left: auto; padding: 3px; border-radius: var(--r-sm); background: var(--surface-2); }
+.lx-speed button { min-height: 34px; padding: 0 11px; border: 0; border-radius: 6px; background: none; color: var(--text-2); font: 500 13px var(--font-ui); cursor: pointer; }
+.lx-speed button[aria-pressed='true'] { background: var(--surface-1, var(--bg)); color: var(--text); box-shadow: var(--ui-solid); }
+.lx-now > input[type='range'] { display: block; width: 100%; height: 28px; margin: 10px 0 4px; accent-color: var(--text); }
+.lx.lx .lx-phases.lx-phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(78px, 1fr)); gap: 5px; margin: 0; padding: 0; list-style: none; }
+.lx-phases li { margin: 0; padding: 7px 4px; border-radius: 6px; background: var(--surface-2); color: var(--text-2); font-size: 13px; text-align: center; transition: background 0.15s, color 0.15s; }
+.lx-phases li[data-on] { background: #1668d9; color: #fff; font-weight: 600; }
+.lx .lx-instr { margin-top: 14px; color: var(--text-2); font-size: 14px; }
+.lx-instr b { margin-right: 8px; color: var(--text); font: 600 14px var(--font-code); }
+.lx .lx-says { min-height: 3em; margin-top: 4px; font-size: 17px; line-height: 1.5; }
+.lx .lx-place { margin-top: 6px; color: var(--text-2); font-size: 14px; line-height: 1.5; }
+.lx.lx .lx-key.lx-key { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 14px 0 0; padding: 0; list-style: none; color: var(--text-2); font-size: 13px; }
+.lx-key li { margin: 0; }
+.lx-key i { display: inline-block; width: 9px; height: 9px; margin-right: 7px; border-radius: 50%; }
+.lx :is(button, input):focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.lx-stage :is(button):focus-visible { outline-color: #8cc4ff; }
+@container (min-width: 760px) { .lx-panel { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+@container (max-width: 560px) {
+  .lx-stage { height: min(118cqi, 66svh); }
+  .lx-rail span { display: none; }
+  .lx-rail button { width: 40px; min-height: 30px; justify-content: center; }
+  .lx-rail.lx-rail { right: 0; }
+  .lx-rail button[aria-current] span { display: none; }
+  .lx-head { left: 14px; top: 12px; right: 44px; }
+  .lx-btn { padding: 0 11px; font-size: 13px; }
+  .lx-speed { margin-left: 0; }
+  .lx-name { font-size: 12px; padding: 3px 8px; }
+}
+/* On its own page it fills the window, and up and down turns it too. */
+.lx[data-page] { max-width: 1800px; margin: 0 auto; }
+.lx[data-page] .lx-stage { height: clamp(400px, 66svh, 860px); touch-action: none; }
+@media (prefers-reduced-motion: reduce) { .lx *, .lx *::before { transition: none; } }
+/* Wide enough: the program stands beside the machine, and both are always in view. */
+@container (min-width: 1020px) {
+  .lx[data-page] .lx-both { display: grid; grid-template-columns: 372px minmax(0, 1fr); gap: 12px; height: calc(100svh - 24px); min-height: 560px; }
+  .lx[data-page] .lx-stage { order: 2; height: 100%; }
+  .lx[data-page] .lx-panel { grid-template-columns: minmax(0, 1fr); grid-auto-rows: max-content; align-content: start; gap: 12px; margin: 0; overflow-y: auto; }
+  .lx[data-page] .lx-speed { margin-left: 0; width: 100%; }
+  .lx[data-page] .lx-speed button { flex: 1; }
+  .lx[data-page] .lx-phases.lx-phases { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
