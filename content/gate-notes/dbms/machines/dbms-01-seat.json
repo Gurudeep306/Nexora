@@ -1,0 +1,8 @@
+{
+  "kind": "database",
+  "view": "intro/seat",
+  "title": "One seat, two counters",
+  "hint": "Drag a step, or choose it and press Earlier or Later.",
+  "wide": true,
+  "data": {}
+}

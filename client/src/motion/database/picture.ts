@@ -188,13 +188,26 @@ export interface SchedulePanel extends Base {
   arrows?: { a: string; b: string; tone?: Tone }[]
 }
 
-/* ---------------------------------------------------------- sessions */
-/** Database clients side by side, time running down: the SQL each one sends, and what comes back. */
+/* ------------------------------------------- programs side by side */
+
+export interface SessionLine {
+  id: string
+  who: string
+  /** What is typed or done: "SELECT seats_left …", "read the file". */
+  does: string
+  /** What comes back. Left out while there is no answer yet. */
+  says?: string
+  /** The item this answer flies out of: "panel.table.row.column number". */
+  from?: string
+  /** `says` is a wait, not an answer. */
+  wait?: boolean
+  tone?: Tone
+}
+/** Two or three windows, each a program or a database session. The lines of all share one time, from top to bottom. */
 export interface SessionsPanel extends Base {
   kind: 'sessions'
-  ts: { id: string; name?: string; tone?: Tone }[]
-  /** `at`: the moment. Lines of different sessions with the same one stand side by side. */
-  lines: { id: string; t: string; at: number; sql: string; out?: string; tone?: Tone }[]
+  who: { id: string; name: string; /** At the right of its bar: "waiting". */ note?: string; tone?: Tone }[]
+  lines: SessionLine[]
 }
 
 /* ----------------------------------------------- ways through a grid */

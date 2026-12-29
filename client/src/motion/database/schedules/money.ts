@@ -141,10 +141,10 @@ export const money: Views = {
       const insert = `INSERT INTO booking VALUES (${d.pnr}, …);`
       const at = (k: 1 | 2 | 3): AnyPanel[] => [
         { id: 'r', kind: 'relations', tables: [{ ...base, rows: [...base.rows.map((r) => ({ ...r, tone: k === 2 ? undefined : 'done' as const })), ...(k > 1 ? [{ id: 'new', cells: [d.pnr, d.pid, 'WL'], tone: k === 2 ? 'now' as const : 'bad' as const }] : [])] }] },
-        { id: 's', kind: 'sessions', beside: true, ts: [{ id: 'T1', name: 'T1: a report', tone: k === 2 ? undefined : 'now' }, { id: 'T2', name: `T2: ${who}`, tone: k === 2 ? 'now' : undefined }], lines: [
-          { id: 'one', t: 'T1', at: 1, sql: ask, out: `→ ${count}`, tone: k === 1 ? 'now' : undefined },
-          ...(k > 1 ? [{ id: 'add', t: 'T2', at: 2, sql: `${insert} COMMIT;`, tone: k === 2 ? 'now' as const : 'seen' as const }] : []),
-          ...(k > 2 ? [{ id: 'two', t: 'T1', at: 3, sql: ask, out: `→ ${count + 1}`, tone: 'bad' as const }] : []),
+        { id: 's', kind: 'sessions', beside: true, who: [{ id: 'T1', name: 'T1: a report', tone: k === 2 ? undefined : 'now' }, { id: 'T2', name: `T2: ${who}`, tone: k === 2 ? 'now' : undefined }], lines: [
+          { id: 'one', who: 'T1', does: ask, says: `${count}`, tone: k === 1 ? 'now' : undefined },
+          ...(k > 1 ? [{ id: 'add', who: 'T2', does: `${insert} COMMIT;`, tone: k === 2 ? 'now' as const : 'seen' as const }] : []),
+          ...(k > 2 ? [{ id: 'two', who: 'T1', does: ask, says: `${count + 1}`, tone: 'bad' as const }] : []),
         ] },
       ]
       n.step('T1 counts the bookings', `T1 finds ${count} rows. It could lock exactly these rows, and nobody could change them.`, at(1), { result: `${count} bookings` })

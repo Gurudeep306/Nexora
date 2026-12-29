@@ -102,7 +102,7 @@ It gets its own table with both keys and `since`.
 :::
 
 :::answer
-`Student(`**`roll`**`, name, hid)`, `Hostel(`**`hid`**`, warden)`, `Club(`**`cid`**`, title)`, `joins(`**`roll, cid`**`, since)`: **4 tables**.
+Student(**roll**, name, hid), Hostel(**hid**, warden), Club(**cid**, title), joins(**roll, cid**, since): **4 tables**.
 :::
 ::::
 
@@ -136,7 +136,7 @@ Members borrow books, M:N, and each loan has a due date. Which columns has the t
 :::
 
 :::answer
-`borrows(`**`mid, isbn`**`, due)`.
+borrows(**mid, isbn**, due).
 :::
 
 :::machine{#fig-x-ticket spec="dbms-02-ex-ticket" depth="quick"}
@@ -155,7 +155,7 @@ The column is an `eid` under a new name.
 :::
 
 :::answer
-`Employee(`**`eid`**`, ename, …)` with a column for the boss’s `eid`. For the person at the top it is **NULL**.
+Employee(**eid**, ename, …) with a column for the boss’s `eid`. For the person at the top it is **NULL**.
 :::
 
 :::machine{#fig-x-boss spec="dbms-02-ex-boss" depth="quick"}
@@ -217,15 +217,15 @@ A triangle can be stored in three ways. Play all three with the same four people
 `Hotel(hno, name)` has several phones. `Room` is weak, with number `rno` and `beds`. A room has an address label made of floor and wing. Write the tables.
 
 :::step{why="It is a strong box."}
-`Hotel(`**`hno`**`, name)`
+Hotel(**hno**, name)
 :::
 
 :::step{why="`phone` is multivalued."}
-`Hotel_phone(`**`hno, phone`**`)`
+Hotel_phone(**hno, phone**)
 :::
 
 :::step{why="It is a weak box, and a composite attribute leaves only its parts."}
-`Room(`**`hno, rno`**`, beds, floor, wing)`
+Room(**hno, rno**, beds, floor, wing)
 :::
 
 :::answer
@@ -274,7 +274,7 @@ Line gets the column `ino`.
 :::
 
 :::answer
-`Line(`**`bno, lno`**`, count, ino)`. In all 3 tables.
+Line(**bno, lno**, count, ino). In all 3 tables.
 :::
 
 :::machine{#fig-x-weak-loan spec="dbms-02-ex-weak-loan" depth="quick"}

@@ -1,61 +1,67 @@
-/* Sessions of a database client side by side: what each one sends, what comes back, and time running down through all of them. */
-import type { SessionsPanel } from '../picture.ts'
-import { line, type Item, type Layout } from '../../network/panels/item.ts'
-import { missing, mono, sans, union } from './shape.ts'
+/* Programs or database sessions side by side, each in its own window, with one time for all: what stands higher happened earlier. */
+import type { SessionLine, SessionsPanel } from '../picture.ts'
+import type { Item, Layout } from '../../network/panels/item.ts'
+import { mono, missing, sans, union } from './shape.ts'
 
+const SIZE = 11
 const LINE = 15
-const PAD = 7
-const GAP = 8
-const HEAD = 26
-/** The widest one session gets: a statement reads best in two or three lines. */
-const MOST = 270
+const HEAD = 25
+const GAP = 10
+const PAD = 8
+/** Room for the prompt sign before an order. */
+const SIGN = 11
 
-/** Code broken between words; what does not fit a line alone keeps it. */
-const code = (t: string, max: number) => t.split(' ').reduce<string[]>((ls, w) => {
-  const more = `${ls.at(-1)} ${w}`
-  if (ls.length && mono(more, 11.5) <= max) ls[ls.length - 1] = more
-  else ls.push(w)
-  return ls
-}, [])
+/** Mono text broken into lines; a word longer than the line stays whole. */
+const wrap = (t: string, max: number) =>
+  t.split(' ').reduce<string[]>((ls, w) => {
+    const more = `${ls.at(-1)} ${w}`
+    if (ls.length && mono(more, SIZE) <= max) ls[ls.length - 1] = more
+    else ls.push(w)
+    return ls
+  }, [])
 
 export const layout: Layout<SessionsPanel> = (steps, width) => {
-  const ts = union(steps.map((s) => s.ts), (t) => t.id)
-  const all = steps.flatMap((s) => s.lines)
-  const word = Math.max(...all.flatMap((l) => [...l.sql.split(' '), l.out ?? ''].map((w) => mono(w, 11.5))), ...steps.flatMap((s) => s.ts.map((t) => sans(t.name ?? t.id, 12.5))))
-  const least = word + PAD * 2 + 4
-  const w = Math.min(MOST, Math.max(least, (width - GAP * (ts.length - 1)) / ts.length))
-  const left = Math.max(0, (width - w * ts.length - GAP * (ts.length - 1)) / 2)
-  const x = (t: string) => left + ts.indexOf(t) * (w + GAP)
-  // Lines of the same moment stand side by side; each moment is as high as its longest line.
-  const ats = [...new Set(all.map((l) => l.at))].sort((a, b) => a - b)
-  const deep = new Map(ats.map((at) => [at, Math.max(...all.filter((l) => l.at === at).map((l) => code(l.sql, w - PAD * 2 - 4).length + (l.out ? 1 : 0))) * LINE + 9]))
-  const top = new Map<number, number>()
-  let y = HEAD + 4
-  for (const at of ats) { top.set(at, y); y += deep.get(at)! + 2 }
-  const h = y + 4
+  const who = union(steps.map((s) => s.who), (w) => w.id)
+  const w = Math.min(360, (width - GAP * (who.length - 1)) / who.length)
+  const left = (width - w * who.length - GAP * (who.length - 1)) / 2
+  const x = (id: string) => left + who.indexOf(id) * (w + GAP)
+  const room = w - PAD * 2 - SIGN
+  const parts = (l: SessionLine) => ({ does: wrap(l.does, room), says: l.says ? wrap(l.says, room) : [] })
+  const high = (l: SessionLine) => { const p = parts(l); return (p.does.length + p.says.length) * LINE + 11 }
+  // An entry keeps its height while its answer is still missing, so nothing below it moves.
+  const most = new Map(union(steps.map((s) => s.lines), (l) => l.id).map((id) => [id, Math.max(...steps.flatMap((s) => s.lines.filter((l) => l.id === id).map(high)))]))
+  const h = HEAD + 6 + Math.max(...steps.map((s) => s.lines.reduce((a, l) => a + most.get(l.id)!, 0)))
+  const word = Math.max(...steps.flatMap((s) => s.lines.flatMap((l) => [l.does, l.says ?? ''].flatMap((t) => t.split(' ')).map((t) => mono(t, SIZE)))), 40)
   return {
-    need: least * ts.length + GAP * (ts.length - 1), h,
+    need: (word + PAD * 2 + SIGN) * who.length + GAP * (who.length - 1), h: h + 2,
     steps: steps.map((s) => {
       const out: Item[] = []
-      for (const t of s.ts) {
-        out.push({ k: 'rect', id: `t.${t.id}`, cls: 'db-session', x: x(t.id), y: 0.5, w, h: h - 1, r: 5 }, { k: 'path', id: `t.${t.id}.bar`, cls: 'db-lines', d: line([x(t.id), HEAD], [x(t.id) + w, HEAD]) })
-        out.push({ k: 'text', id: `t.${t.id}.name`, cls: 'db-tx', x: x(t.id) + PAD + 2, y: HEAD / 2, t: t.name ?? t.id, tone: t.tone })
+      const texts: Item[] = []
+      for (const p of s.who) {
+        out.push({ k: 'rect', id: `${p.id}.win`, cls: 'db-win', x: x(p.id), y: 0, w, h, r: 5, tone: p.tone })
+        out.push({ k: 'rect', id: `${p.id}.bar`, cls: 'db-headbar', x: x(p.id) + 0.5, y: 0.5, w: w - 1, h: HEAD - 1, r: 4 })
+        texts.push({ k: 'text', id: `${p.id}.name`, cls: 'db-table', x: x(p.id) + PAD, y: HEAD / 2, t: p.name, tone: p.tone })
+        if (p.note && sans(p.note, 11) + mono(p.name, 12) + PAD * 3 <= w) texts.push({ k: 'text', id: `${p.id}.note`, cls: 'db-said', x: x(p.id) + w - PAD, y: HEAD / 2, t: p.note, anchor: 'end' })
       }
+      let y = HEAD + 5
       for (const l of s.lines) {
-        const [lx, ly] = [x(l.t), top.get(l.at)!]
-        const ws = code(l.sql, w - PAD * 2 - 4)
-        const tall = (ws.length + (l.out ? 1 : 0)) * LINE + 8
-        if (l.tone) out.push({ k: 'rect', id: `${l.id}.box`, cls: 'db-said', x: lx + 3, y: ly, w: w - 6, h: tall, r: 4, tone: l.tone })
-        ws.forEach((t, i) => out.push({ k: 'text', id: `${l.id}.${i}`, cls: 'db-sql', x: lx + PAD + 2, y: ly + 4 + (i + 0.5) * LINE, t }))
-        if (l.out) out.push({ k: 'text', id: `${l.id}.out`, cls: 'db-out', x: lx + PAD + 2, y: ly + 4 + (ws.length + 0.5) * LINE, t: l.out, tone: l.tone })
+        const p = parts(l)
+        const x0 = x(l.who)
+        const all = most.get(l.id)!
+        if (l.tone) out.push({ k: 'rect', id: `${l.id}.lit`, cls: 'db-now', x: x0 + 1, y, w: w - 2, h: all - 3, r: 0, tone: l.tone })
+        texts.push({ k: 'text', id: `${l.id}.sign`, cls: 'db-sign', x: x0 + PAD, y: y + 4 + LINE / 2, t: '>' })
+        p.does.forEach((t, i) => texts.push({ k: 'text', id: `${l.id}.do.${i}`, cls: 'db-do', x: x0 + PAD + SIGN, y: y + 4 + (i + 0.5) * LINE, t }))
+        p.says.forEach((t, i) => texts.push({ k: 'text', id: `${l.id}.say.${i}`, cls: l.wait ? 'db-said db-wait' : 'db-said', x: x0 + PAD + SIGN, y: y + 4 + (p.does.length + i + 0.5) * LINE, t, tone: l.tone === 'bad' ? 'bad' : undefined, from: i ? undefined : l.from }))
+        y += all
       }
-      return out
+      return [...out, ...texts]
     }),
   }
 }
 
-export const sessionsProblems = (p: SessionsPanel): string[] => [
-  ...missing(p.lines.map((l) => l.t), p.ts.map((t) => t.id)).map((m) => `${p.id}: a line of ${m}, which has no session`),
-  ...(p.ts.length > 3 ? [`${p.id}: ${p.ts.length} sessions; at most 3`] : []),
-  ...(new Set(p.lines.map((l) => `${l.t}.${l.at}`)).size < p.lines.length ? [`${p.id}: two lines of one session at the same moment`] : []),
-]
+export function sessionsProblems(p: SessionsPanel): string[] {
+  const out = missing(p.lines.map((l) => l.who), p.who.map((w) => w.id)).map((m) => `${p.id}: a line of ${m}, which has no window`)
+  if (p.who.length > 3) out.push(`${p.id}: ${p.who.length} windows; at most 3`)
+  if (p.lines.length > 14) out.push(`${p.id}: ${p.lines.length} lines; at most 14`)
+  return out
+}
