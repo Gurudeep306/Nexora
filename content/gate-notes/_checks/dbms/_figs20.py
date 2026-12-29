@@ -31,7 +31,7 @@ add("routes", "beyond/routes", "Where can I get to?", "Choose another start.", w
 add("ex-adi", "beyond/routes", "From Ahmedabad", start="ADI", only=True)
 SHARED = dict(
     nodes=[dict(id="Asha", at=[0, 0]), dict(id="r1", name="29101/15", at=[1, 0]), dict(id="r2", name="29205/16", at=[1, 1]), dict(id="Ravi", at=[2, 0]), dict(id="Meera", at=[2, 1]), dict(id="Divya", at=[2, 2]), dict(id="r3", name="29101/16", at=[1, 2.6]), dict(id="Zoya", at=[0, 2])],
-    edges=[["Asha", "r1"], ["Asha", "r2"], ["r1", "Ravi"], ["r2", "Meera"], ["r2", "Divya"], ["Divya", "r3"]])
+    edges=[["Asha", "r1"], ["Asha", "r2"], ["Ravi", "r1"], ["Meera", "r2"], ["Divya", "r2"], ["Divya", "r3"]])
 add("ex-shared", "beyond/hops", "Who was on a train with Asha?", start="Asha", asks="From passenger to run and back", **SHARED)
 POINTS = [dict(name=n, at=a) for n, a in [
     ("Refund has not come", [8.6, 1.6]), ("Money taken twice", [9.2, 3.2]), ("Wrong fare", [7.2, 2.8]), ("Paid, no ticket", [6.2, 1]), ("Two hours late", [1.2, 2]), ("Missed my next train", [2.4, 1]),
@@ -60,6 +60,10 @@ add("fits", "beyond/choose", "Your turn: six jobs", wide=True, ask="Six jobs of 
         gap(4, "Find old answers for a complaint that uses other words", V, t="LIKE finds the same letters, not the same meaning.", d="It would hold the texts well, but it cannot compare meanings.", k="There is no key that you could ask for.", g="Nobody has drawn lines between the texts."),
         gap(5, "Next year the ministry asks for reports that nobody knows today", T, d="Good for planned questions. The others you join by hand.", k="Then only questions by key are possible.", g="Sums over all rows are not its strength.", v="Reports need exact sums."),
     ])
+
+add("ex-near", "beyond/similar", "The nearest of twelve", ask=0, way="all", fixed=True, **{**NEAR, "asks": [dict(name="My seat does not hold", at=[2, 7])]})
+add("ex-session", "beyond/shapes", "Bookings as tables", shape="tables", fixed=True)
+add("ex-wrong", "beyond/shapes", "Asked across the shape", shape="documents", fixed=True)
 
 if __name__ == "__main__":
     FIGS.write()

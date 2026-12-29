@@ -1,0 +1,9 @@
+{
+  "kind": "database",
+  "view": "beyond/shapes",
+  "title": "Bookings as tables",
+  "data": {
+    "shape": "tables",
+    "fixed": true
+  }
+}
