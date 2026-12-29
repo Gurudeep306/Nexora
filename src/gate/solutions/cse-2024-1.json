@@ -1659,7 +1659,7 @@
           "reason": "True: the vector identifies the ISR immediately, with no device polling."
         }
       ],
-      "shortcut": "\"Better CPU utilization\" and \"polling/busy-waiting\" never go together — programmed I/O is the least CPU-efficient of the three I/O methods (programmed < interrupt-driven < DMA).",
+      "shortcut": "Look for the sentence that praises **waiting**. Programmed I/O keeps the processor in a loop, so (C) is false.\n\n- **Works when:** the device is slower than the processor.\n- **Fails when:** the device is always ready. Then an interrupt for each word costs more than looking.",
       "pitfalls": [
         "Reading the question as \"which is TRUE\" — it asks for the FALSE statement.",
         "Mixing up throughput and CPU utilization in (B): burst mode stalls the CPU more, but its data throughput is higher."
@@ -2258,7 +2258,7 @@
           "reason": "Correct: four entity sets and the four binary relationships of the specification, each connecting the right pair."
         }
       ],
-      "shortcut": "Only (iii) and (iv) have Student as an entity linked to both Registration and Guides; between them, only (iv) puts Allocation between Course and Classroom.",
+      "shortcut": "Go sentence by sentence. “Students register for courses” needs a **box** Student: (i) and (ii) have none. “Courses are allocated classrooms” ties Allocation to Course and Classroom: only (iv) does.\n\n- **Works when:** each sentence has one verb and two nouns.\n- **Fails when:** you only count boxes and diamonds. Diagram (iii) has all the right names, but its Allocation hangs on Course alone.",
       "pitfalls": [
         "Looking only at the labels and not at the shapes: in (i) the words are all present but Student and Registration have the wrong shapes.",
         "Accepting a direct line between two entity sets (Course–Classroom in (iii)) as a relationship."
@@ -2406,7 +2406,7 @@
           "reason": "Wrong: leaf position plays no role in the occupancy rule."
         }
       ],
-      "shortcut": "B-tree and B+ tree: \"at least half full, except the root\".",
+      "shortcut": "Think of the moment when a root is born: a split leaves it with **one key and two children**. No other node is ever allowed to be that empty: A.\n\n- **Works when:** the tree is a B-tree or a B⁺ tree.\n- **Fails when:** the question asks what is typical. Most roots hold more than one key.",
       "pitfalls": [
         "Thinking leaves are exempt because they hold data pointers instead of child pointers — the half-full rule applies to leaves too."
       ],
@@ -2464,7 +2464,7 @@
           "reason": "False: any relation may have more than one candidate key."
         }
       ],
-      "shortcut": "1NF restricts **values** (atomicity), never **keys**: so the key statements B and D (\"cannot\") are false, A is true, and C is the atomicity rule itself.",
+      "shortcut": "Sort the statements: about **cells**, or about **keys**? 1NF only asks that each cell holds one value, so (A) and (C) follow and nothing about keys does.\n\n- **Works when:** the statements are general claims about what 1NF demands or allows.\n- **Fails when:** a statement is about 2NF or higher. There the keys decide.",
       "pitfalls": [
         "Confusing a composite **key** (several attributes forming a key — allowed) with a composite **attribute** (one attribute with sub-parts — not allowed)."
       ],
@@ -3315,7 +3315,8 @@
           }
         ],
         "caption": "sub needs r1 from add; and needs r6 from lw"
-      }
+      },
+      "shortcut": "(D) says “without extra hardware”: forwarding needs wires, multiplexers and comparators, so it is false. (C) is true because of LOAD and its user. Answer A, B, C.\n\n- **Works when:** an ordinary five-stage pipeline.\n- **Fails when:** you read (B) as “back in time”. MEM to EX works, one cycle later, after a stall."
     },
     "cse-2024-1-cs-21": {
       "approach": "Outgoing NAT replaces the private source address with the router's public address. Then ask which other header fields depend on that change: the header checksum does; the destination and the length do not.",
@@ -3992,7 +3993,8 @@
           ]
         ],
         "caption": "One row per R tuple"
-      }
+      },
+      "shortcut": "Write the common values with their heaps: $10: 1 \\cdot 1$, $30: 2 \\cdot 1$. The values 20, 50 and 40 stand on one side only. Now test $B < C$ on three rows: $20 < 90$ yes, $40 < 45$ yes, $50 < 45$ no. **2.**\n\n- **Works when:** the join asks for $=$, so rows meet only inside a heap.\n- **Fails when:** you test $B < C$ on rows that never met, for example $(20, 30)$ with $(10, 90)$."
     },
     "cse-2024-1-cs-26": {
       "approach": "Pipelined store-and-forward: chunks stream back-to-back, so the last chunk leaves P after $N$ transmission times and needs one more transmission time on Q–R. For $k$ equal links, $T = (N + k - 1)\\,t$.",
@@ -5394,7 +5396,7 @@
           "reason": "Transitivity is one of Armstrong's axioms."
         }
       ],
-      "shortcut": "Right sides may be split (B) and chained (D, C via augmentation); left sides may be enlarged but never shrunk — so only (A) is false.",
+      "shortcut": "Right sides may shrink: B. Chains are safe: D, and C, where $W$ stands in for the $Y$ that it gives. A drops $Y$ on the left without a reason. So B, C, D.\n\n- **Works when:** each option changes one side in one way.\n- **Fails when:** the dropped letter is given by the rest: with $X \\to Y$ option A would be true as well.",
       "pitfalls": [
         "Confusing decomposition of the right side (valid) with decomposition of the left side (invalid).",
         "Missing that (C) needs augmentation by $X$ before transitivity."
@@ -5648,7 +5650,7 @@
           "reason": "$T_3$ before $T_2$, with $T_1$ in between."
         }
       ],
-      "shortcut": "$T_1$ only touches $z$, which nobody else uses, so it floats freely. On $y$, $T_3$ finishes all its operations before $T_2$ touches $y$, so any order with $T_3$ before $T_2$ works.",
+      "shortcut": "Only $y$ is used by two transactions, and one writes it: $T_3$ stands before $T_2$. Strike the option with $T_2$ before $T_3$. $T_1$ meets nobody, so it may stand anywhere: B, C and D.\n\n- **Works when:** few items are shared, and the options are serial orders.\n- **Fails when:** you stop at the first conflict that fits. Another item may ask for the opposite order, and then no option fits.",
       "pitfalls": [
         "Treating $r_2(x)$ and $r_3(y)$ (different items) as a conflict.",
         "Assuming the serial order must follow the order in which transactions **start** ($T_1, T_2, T_3$)."
@@ -6567,7 +6569,7 @@
           "reason": "Write-through blocks are never dirty, so victims are never written back; typically the write miss does not even allocate a block."
         }
       ],
-      "shortcut": "Ask \"can a dirty block exist?\" — in WBC yes (so A fails, C holds), in WTC never (so B holds, D fails).",
+      "shortcut": "Write through has nothing to send home, so B is true and D is false. In write back a miss of any kind can push out a dirty block: A is false. A write hit turns the dirty bit from 0 to 1: C is true. Answer B, C.\n\n- **Works when:** statements compare the two write policies.\n- **Fails when:** the words “always” and “never” are read too quickly. One example against them is enough.",
       "pitfalls": [
         "Thinking write-back only happens on write misses — any miss (read or write) can evict a dirty victim.",
         "Reading \"can modify\" in (C) as \"always modifies\" — it is enough that a clean line becomes dirty.",
@@ -6645,7 +6647,7 @@
         "number": 4096,
         "matchesKey": true
       },
-      "shortcut": "Tracks per surface $= \\dfrac{2^{39}}{2^{5}\\cdot 2^{12}\\cdot 2^{10}} = 2^{12}$, and #cylinders = #tracks per surface.",
+      "shortcut": "Subtract exponents: 512 GB is $39$. $39 - 5 - 12 - 10 = 12$, so $2^{12} = 4096$ cylinders.\n\n- **Works when:** one of the four numbers is asked and the rest are powers of two.\n- **Fails when:** platters are given instead of surfaces. Then double them first.",
       "pitfalls": [
         "Forgetting the 32 surfaces and answering the total number of tracks $2^{17} = 131072$.",
         "Mixing decimal GB ($10^9$) with binary sizes — GATE disk questions use $1\\text{ GB} = 2^{30}$ B here, which gives an exact integer."
@@ -6748,7 +6750,7 @@
         "number": 3,
         "matchesKey": true
       },
-      "shortcut": "Minimise $\\dfrac{90}{n} + 10n$: by AM–GM it is smallest when $\\dfrac{90}{n} = 10n$, i.e. $n = 3$.",
+      "shortcut": "Parallel piece 90 ns, overhead 10 ns: $\\sqrt{90 \\div 10} = 3$ cores.\n\n- **Works when:** each additional core costs the same.\n- **Fails when:** the root is no whole number. Then compare the two whole numbers beside it.",
       "pitfalls": [
         "Charging the overhead for all $n$ cores instead of the $n-1$ additional ones (the minimiser is still 3 here, but the times are off by 10 ns).",
         "Applying plain Amdahl without overhead — time keeps falling as $n$ grows and there is no finite optimum.",
@@ -6807,7 +6809,7 @@
         "number": 3,
         "matchesKey": true
       },
-      "shortcut": "Stalls/instr $= 100(0.02 + 0.25 \\times 0.08) = 100 \\times 0.04 = 4$; CPI $= 6$; speedup $= 3$.",
+      "shortcut": "Take 100 instructions: 2 misses at the fetch and $25 \\cdot 0.08 = 2$ for data. That is $4 \\cdot 100 = 400$ cycles of waiting beside $200$ of work: $600 \\div 200 = 3$.\n\n- **Works when:** miss rates are given for each access.\n- **Fails when:** misses are given per instruction. Then the 25 % are already inside.",
       "pitfalls": [
         "Applying the 8% data miss rate to every instruction ($0.08 \\times 100 = 8$) instead of only the 25% loads/stores — gives CPI 12 and speedup 6.",
         "Forgetting the instruction-cache misses — gives CPI 4 and speedup 2.",

@@ -1,0 +1,8 @@
+{
+ "kind": "system",
+ "view": "memory/crowd",
+ "title": "One program more",
+ "wide": true,
+ "hint": "Pull the point to the right, past the best place.",
+ "data": { "frames": 48, "most": 12, "start": 3 }
+}

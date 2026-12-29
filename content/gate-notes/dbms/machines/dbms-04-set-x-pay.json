@@ -1,0 +1,24 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "Two trains, one price",
+  "data": {
+    "tables": {
+      "fare": {
+        "of": "fare",
+        "cols": "train_no amount",
+        "keep": [
+          "29101-CC",
+          "29102-CC",
+          "29205-3A"
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "pairs",
+        "expr": "ρ[a(t1, a1)](fare) ⋈[a1 = a2 ∧ t1 < t2] ρ[b(t2, a2)](fare)"
+      }
+    ]
+  }
+}

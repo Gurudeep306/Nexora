@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "cache/split",
+ "title": "Which set does it go to?",
+ "data": {
+  "tries": [
+   "0x4D2A6",
+   "0x5D2A6"
+  ],
+  "bits": 20,
+  "size": 16384,
+  "block": 32,
+  "ways": 4
+ }
+}

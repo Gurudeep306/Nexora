@@ -1,0 +1,205 @@
+{
+ "kind": "computer",
+ "view": "story/board",
+ "title": "From memory to the screen",
+ "hint": "How often does the word pass MDR?",
+ "data": {
+  "wide": {
+   "cols": 23.6,
+   "rows": 13,
+   "parts": [
+    {
+     "id": "mem",
+     "shape": "box",
+     "name": "Memory",
+     "at": [
+      0.2,
+      0.4,
+      9.4,
+      4.4
+     ],
+     "hue": "memory"
+    },
+    {
+     "id": "mdr",
+     "shape": "box",
+     "name": "MDR",
+     "at": [
+      14,
+      0.4,
+      9.4,
+      4.4
+     ],
+     "hue": "register"
+    },
+    {
+     "id": "r1",
+     "shape": "box",
+     "name": "R1",
+     "at": [
+      14,
+      8,
+      9.4,
+      4.4
+     ],
+     "hue": "register"
+    },
+    {
+     "id": "scr",
+     "shape": "box",
+     "name": "Screen",
+     "at": [
+      0.2,
+      8,
+      9.4,
+      4.4
+     ],
+     "hue": "io"
+    }
+   ],
+   "wires": [
+    {
+     "id": "a",
+     "pts": [
+      [
+       9.6,
+       2.6
+      ],
+      [
+       14,
+       2.6
+      ]
+     ],
+     "arrow": "end"
+    },
+    {
+     "id": "b",
+     "pts": [
+      [
+       20.6,
+       4.8
+      ],
+      [
+       20.6,
+       8
+      ]
+     ],
+     "arrow": "end"
+    },
+    {
+     "id": "c",
+     "pts": [
+      [
+       16.8,
+       8
+      ],
+      [
+       16.8,
+       4.8
+      ]
+     ],
+     "arrow": "end"
+    },
+    {
+     "id": "d",
+     "pts": [
+      [
+       14,
+       3.8
+      ],
+      [
+       11.8,
+       3.8
+      ],
+      [
+       11.8,
+       10.2
+      ],
+      [
+       9.6,
+       10.2
+      ]
+     ],
+     "arrow": "end"
+    }
+   ]
+  },
+  "steps": [
+   {
+    "title": "LOAD: memory to MDR",
+    "why": "Every word that comes from memory arrives in MDR first.",
+    "tokens": [
+     {
+      "id": "v",
+      "name": "42",
+      "via": [
+       "a"
+      ]
+     }
+    ],
+    "values": {
+     "mem": "42",
+     "mdr": "42"
+    },
+    "tones": {
+     "mdr": "now"
+    }
+   },
+   {
+    "title": "MDR to R1",
+    "why": "LOAD ends in a register. Now the word is inside the processor.",
+    "tokens": [
+     {
+      "id": "v",
+      "name": "42",
+      "via": [
+       "b"
+      ]
+     }
+    ],
+    "values": {
+     "r1": "42"
+    },
+    "tones": {
+     "r1": "now"
+    }
+   },
+   {
+    "title": "OUT: R1 back to MDR",
+    "why": "A new instruction. The word goes out by the same door through which it came in.",
+    "tokens": [
+     {
+      "id": "v",
+      "name": "42",
+      "via": [
+       "c"
+      ]
+     }
+    ],
+    "tones": {
+     "mdr": "now"
+    }
+   },
+   {
+    "title": "MDR to the screen",
+    "why": "On the data bus the screen takes the word, not the memory.",
+    "tokens": [
+     {
+      "id": "v",
+      "name": "42",
+      "via": [
+       "d"
+      ]
+     }
+    ],
+    "values": {
+     "scr": "42"
+    },
+    "tones": {
+     "scr": "now"
+    },
+    "result": "Four moves, two instructions"
+   }
+  ]
+ }
+}

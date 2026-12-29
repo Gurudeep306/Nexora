@@ -1,0 +1,40 @@
+{
+  "kind": "sql",
+  "view": "schema/gate",
+  "title": "Marks up to 100",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE exam (\n  roll integer PRIMARY KEY,\n  marks integer CHECK (marks <= 100)\n);",
+    "of": "exam",
+    "script": [
+      "INSERT INTO exam VALUES (1, 100)",
+      "INSERT INTO exam VALUES (2, 120)",
+      "INSERT INTO exam VALUES (3, NULL)"
+    ],
+    "watch": {
+      "exam": "SELECT * FROM exam ORDER BY roll"
+    },
+    "start": "The rule: at most 100.",
+    "say": [
+      {
+        "title": "100 is allowed",
+        "why": "100 <= 100 is true.",
+        "rule": "CHECK (marks <= 100)",
+        "cell": "marks"
+      },
+      {
+        "title": "120 is refused",
+        "why": "120 <= 100 is false.",
+        "rule": "CHECK (marks <= 100)",
+        "cell": "marks"
+      },
+      {
+        "title": "Unknown passes",
+        "why": "NULL <= 100 is unknown. CHECK stops only what is false. Whoever wants a value writes NOT NULL as well.",
+        "think": "Is NULL <= 100 true, false or unknown? And what does CHECK do with that?",
+        "rule": "CHECK (marks <= 100)",
+        "cell": "marks"
+      }
+    ]
+  }
+}

@@ -14,6 +14,8 @@ export interface Asked {
   setup?: string
   /** A SELECT to be taken apart. */
   sql?: string
+  /** SELECTs to be taken apart, by name: one for each choice the reader has. */
+  runs?: Record<string, string>
   /** Queries by name. */
   asks?: Record<string, string>
   /** Statements run one after another; after each of them `watch` is asked. */
@@ -22,16 +24,17 @@ export interface Asked {
 }
 export interface Answered extends Asked {
   trace?: Trace
+  traces?: Record<string, Trace>
   got?: Record<string, Rows>
   /** The state before the script, then after each statement. */
-  states?: { said?: string; error?: string; tables: Record<string, Rows> }[]
+  states?: { said?: string; error?: string; /** Where in the statement the error stands, and PostgreSQL's hint. */ at?: number; hint?: string; tables: Record<string, Rows> }[]
 }
 /** Fields only this file writes. */
-export const FILLED = ['trace', 'got', 'states'] as const
+export const FILLED = ['trace', 'traces', 'got', 'states'] as const
 
-export async function answer(lab: Lab, a: Asked, dataOf: (name: string) => string): Promise<Pick<Answered, 'trace' | 'got' | 'states'>> {
+export async function answer(lab: Lab, a: Asked, dataOf: (name: string) => string): Promise<Pick<Answered, (typeof FILLED)[number]>> {
   await lab.open(`${a.db ? dataOf(a.db) : ''}\n;${a.setup ?? ''}`)
-  const out: Pick<Answered, 'trace' | 'got' | 'states'> = {}
+  const out: Pick<Answered, (typeof FILLED)[number]> = {}
   const asked = async (qs: Record<string, string>) => {
     const got: Record<string, Rows> = {}
     for (const [k, q] of Object.entries(qs)) {
@@ -42,10 +45,15 @@ export async function answer(lab: Lab, a: Asked, dataOf: (name: string) => strin
     }
     return got
   }
-  if (a.sql) {
-    const t = await lab.trace(a.sql)
+  const apart = async (sql: string) => {
+    const t = await lab.trace(sql)
     if ('no' in t) throw new Error(`this query cannot be taken apart: ${t.no}`)
-    out.trace = t
+    return t
+  }
+  if (a.sql) out.trace = await apart(a.sql)
+  if (a.runs) {
+    out.traces = {}
+    for (const [k, q] of Object.entries(a.runs)) out.traces[k] = await apart(q)
   }
   if (a.asks) out.got = await asked(a.asks)
   if (a.script) {
@@ -54,7 +62,7 @@ export async function answer(lab: Lab, a: Asked, dataOf: (name: string) => strin
     for (const s of a.script) {
       const r = await lab.run(s)
       const last = r.outcomes.at(-1)
-      out.states.push({ said: last && (last.changed ? `${last.command} ${last.changed}` : last.command), error: r.error?.message, tables: r.open && r.error ? out.states.at(-1)!.tables : await asked(watch) })
+      out.states.push({ said: last && (last.changed ? `${last.command} ${last.changed}` : last.command), error: r.error?.message, at: r.error?.at, hint: r.error?.hint, tables: r.open && r.error ? out.states.at(-1)!.tables : await asked(watch) })
     }
   }
   return out

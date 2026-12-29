@@ -1,0 +1,21 @@
+{
+  "kind": "database",
+  "view": "forms/synthesis",
+  "title": "Tables grow out of the arrows",
+  "hint": "Watch the last step: is a key inside?",
+  "wide": true,
+  "data": {
+    "tables": [
+      {
+        "name": "ticket",
+        "schema": "pnr, pid, pname, train_no, tname",
+        "fds": "pnr -> pid, train_no; pid -> pname; train_no -> tname"
+      }
+    ],
+    "names": {
+      "pnr, pid, train_no": "booking",
+      "pid, pname": "passenger",
+      "train_no, tname": "train"
+    }
+  }
+}

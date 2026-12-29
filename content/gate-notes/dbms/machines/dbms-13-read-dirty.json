@@ -1,0 +1,18 @@
+{
+  "kind": "database",
+  "view": "locking/levels",
+  "title": "A value that never was",
+  "hint": "Raise the level by one.",
+  "wide": true,
+  "data": {
+    "run": "w1(S) r2(S) a1 c2",
+    "money": {
+      "start": {
+        "S": 2
+      },
+      "add": {
+        "w1S": -1
+      }
+    }
+  }
+}

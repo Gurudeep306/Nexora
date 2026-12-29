@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "A group compared with the whole table",
+  "hint": "The inner average is taken over all eight students.",
+  "data": {
+    "db": "college",
+    "sql": "SELECT dept_id, avg(cgpa)\nFROM student\nGROUP BY dept_id\nHAVING avg(cgpa) > (SELECT avg(cgpa) FROM student)"
+  }
+}

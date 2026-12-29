@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "cpu/counter",
+ "title": "PC counts on by the length of an instruction",
+ "hint": "Change the length: PC takes larger or smaller strides.",
+ "data": {
+  "start": 300,
+  "size": 3
+ }
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Somewhere, or at the beginning",
+  "hint": "One sign more.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "Anywhere",
+      "At the beginning"
+    ],
+    "asks": {
+      "a": "SELECT pid, name\nFROM passenger\nWHERE name ~ 'an'\nORDER BY pid",
+      "b": "SELECT pid, name\nFROM passenger\nWHERE name ~ '^An?s'\nORDER BY pid"
+    },
+    "lit": [
+      [
+        "~ 'an'"
+      ],
+      [
+        "~ '^An?s'"
+      ]
+    ],
+    "say": [
+      "an is found in the middle of Imran and at the end of Khan. LIKE would need %an%.",
+      "^ is the beginning of the text. n? means: one n or none. So it finds As and Ans.",
+      "No % is needed: a regular expression looks everywhere unless ^ and $ hold it."
+    ]
+  }
+}

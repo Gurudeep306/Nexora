@@ -1,0 +1,112 @@
+{
+  "kind": "database",
+  "view": "schedules/sessions",
+  "title": "Two cancel at the same moment",
+  "hint": "Watch which number each program works with.",
+  "wide": true,
+  "data": {
+    "about": "Asha and Ravi both cancel for the same train. Each program reads the free seats first.",
+    "start": {
+      "S": 0,
+      "T": 0,
+      "U": 0
+    },
+    "who": {
+      "T1": "Asha",
+      "T2": "Ravi"
+    },
+    "places": {
+      "S": {
+        "table": "run",
+        "row": "29101-15Jan",
+        "col": "seats_left",
+        "name": "seats_left",
+        "sql": "UPDATE run SET seats_left = {v} WHERE …"
+      },
+      "T": {
+        "table": "booking",
+        "row": "4101",
+        "name": "Ticket 4101",
+        "words": [
+          "CNF",
+          "CAN"
+        ],
+        "states": [
+          {
+            "status": "CNF",
+            "seat_no": "C1-12"
+          },
+          {
+            "status": "CAN",
+            "seat_no": null
+          }
+        ],
+        "sql": "UPDATE booking SET status = 'CAN', seat_no = NULL WHERE …",
+        "did": "cancels ticket 4101",
+        "why": "Asha gives seat C1-12 back. The row of the booking stays, with status CAN."
+      },
+      "U": {
+        "table": "booking",
+        "row": "4104",
+        "name": "Ticket 4104",
+        "words": [
+          "CNF",
+          "CAN"
+        ],
+        "states": [
+          {
+            "status": "CNF",
+            "seat_no": "C1-13"
+          },
+          {
+            "status": "CAN",
+            "seat_no": null
+          }
+        ],
+        "sql": "UPDATE booking SET status = 'CAN', seat_no = NULL WHERE …",
+        "did": "cancels ticket 4104",
+        "why": "Ravi gives seat C1-13 back. The row of the booking stays, with status CAN."
+      }
+    },
+    "show": [
+      {
+        "table": "run",
+        "cols": [
+          "train_no",
+          "day",
+          "seats_left"
+        ],
+        "rows": [
+          "29101-15Jan"
+        ]
+      },
+      {
+        "table": "booking",
+        "cols": [
+          "pnr",
+          "seat_no",
+          "status"
+        ],
+        "rows": [
+          "4101",
+          "4104"
+        ]
+      }
+    ],
+    "rule": {
+      "name": "Free seats + tickets",
+      "expr": "S - T - U + 2",
+      "want": 2
+    },
+    "runs": [
+      {
+        "name": "At the same moment",
+        "script": "r1(S); r2(S); w1(T) = 1; w1(S) = S + 1; c1; w2(U) = 1; w2(S) = S + 1; c2"
+      },
+      {
+        "name": "One after the other",
+        "script": "r1(S); w1(T) = 1; w1(S) = S + 1; c1; r2(S); w2(U) = 1; w2(S) = S + 1; c2"
+      }
+    ]
+  }
+}

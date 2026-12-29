@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "∪ and UNION ALL",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE r (a integer);\nCREATE TABLE s (a integer);\nINSERT INTO r VALUES (1), (2), (3);\nINSERT INTO s VALUES (2), (3), (4);",
+    "asks": {
+      "a": "SELECT a FROM r\nUNION ALL\nSELECT a FROM s\nORDER BY a",
+      "b": "SELECT a FROM r\nUNION\nSELECT a FROM s\nORDER BY a"
+    },
+    "names": [
+      "UNION ALL",
+      "r ∪ s"
+    ],
+    "say": [
+      "3 + 3 rows, one behind the other.",
+      "UNION throws repeats away, as ∪ does.",
+      "2 and 3 stand in both tables, so they come twice on the left."
+    ],
+    "lit": [
+      [
+        "UNION ALL#2"
+      ],
+      [
+        "UNION"
+      ]
+    ]
+  }
+}

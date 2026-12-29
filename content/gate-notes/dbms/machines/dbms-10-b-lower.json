@@ -1,0 +1,51 @@
+{
+  "kind": "database",
+  "view": "index/remove",
+  "title": "The merge runs up to the root",
+  "hint": "How many nodes are left?",
+  "data": {
+    "fixed": true,
+    "rules": {
+      "type": "b",
+      "order": 3
+    },
+    "start": [
+      [
+        40
+      ],
+      [
+        [
+          20
+        ],
+        [
+          [
+            10
+          ]
+        ],
+        [
+          [
+            30
+          ]
+        ]
+      ],
+      [
+        [
+          60
+        ],
+        [
+          [
+            50
+          ]
+        ],
+        [
+          [
+            70
+          ]
+        ]
+      ]
+    ],
+    "tries": [
+      "70"
+    ]
+  }
+}

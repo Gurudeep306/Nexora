@@ -1,0 +1,682 @@
+[
+  {
+    "id": "nx-dbms-14-01-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "The log in memory is $\\langle T_1, start\\rangle$, $\\langle T_1, X, 1, 2\\rangle$, $\\langle T_2, start\\rangle$, $\\langle T_2, Y, 3, 4\\rangle$, $\\langle T_2, commit\\rangle$, $\\langle T_1, commit\\rangle$. When the power fails, the first five records are on the disk. Which transactions are committed after the restart?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$T_1$ and $T_2$"
+      },
+      {
+        "l": "B",
+        "t": "only $T_1$"
+      },
+      {
+        "l": "C",
+        "t": "only $T_2$"
+      },
+      {
+        "l": "D",
+        "t": "none of them"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Draw a line after the fifth record. The sixth never happened.",
+      "Above the line stands one commit record, that of $T_2$."
+    ],
+    "concept": "Only commit records on the disk count.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The commit record of $T_1$ was only in memory and is lost."
+      },
+      {
+        "answer": "B",
+        "why": "$T_2$ committed before $T_1$, and its record is on the disk."
+      }
+    ],
+    "blocks": [
+      "rule-commit",
+      "trick-last-line"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-14-01-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "$X = 40$ on the disk. $T_1$ changes $X$ to 25, and page $X$ goes to the disk under write-ahead logging. $T_1$ then changes $X$ to 10. The power fails before $T_1$ commits. What is the value of $X$ after the restart?",
+    "answer": 40,
+    "solution": [
+      "The commit record of $T_1$ is not on the disk, so nothing of $T_1$ may stay.",
+      "The record $\\langle T_1, X, 40, 25\\rangle$ went to the disk before the page, so the old value is known.",
+      "$X$ is set back to 40."
+    ],
+    "concept": "A page that went out early is taken back with the old value of the log.",
+    "common_wrong": [
+      {
+        "answer": 25,
+        "why": "This is what the disk holds at the crash. It is work of a transaction that did not finish."
+      },
+      {
+        "answer": 10,
+        "why": "This value stood only in memory."
+      }
+    ],
+    "blocks": [
+      "ex-page-out",
+      "rule-commit"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-14-01-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "A database uses write-ahead logging. The power fails. Which statements can be true at the moment after the crash?",
+    "options": [
+      {
+        "l": "A",
+        "t": "A page on the disk holds a value of a transaction that did not commit."
+      },
+      {
+        "l": "B",
+        "t": "A page on the disk is old, although the transaction that changed it has committed."
+      },
+      {
+        "l": "C",
+        "t": "A page on the disk holds a change whose log record is not on the disk."
+      },
+      {
+        "l": "D",
+        "t": "The user was told “done”, but the commit record is not on the disk."
+      }
+    ],
+    "answer": [
+      "A",
+      "B"
+    ],
+    "solution": [
+      "A: a page may go out before the commit, as long as its log record goes first.",
+      "B: at a commit only the log has to be on the disk. The page may follow later.",
+      "C breaks the first line of the rule, D the second."
+    ],
+    "concept": "Pages may be too new or too old. The log is never behind them.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "The page of a committed transaction may still wait in memory, so B can happen as well."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "Write-ahead logging is there to prevent exactly C."
+      }
+    ],
+    "blocks": [
+      "rule-ahead",
+      "rule-commit"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-14-01-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "The tail of the log in memory is: 1 $\\langle T_1, start\\rangle$, 2 $\\langle T_1, P, 5, 6\\rangle$, 3 $\\langle T_2, start\\rangle$, 4 $\\langle T_2, Q, 1, 2\\rangle$, 5 $\\langle T_1, P, 6, 9\\rangle$, 6 $\\langle T_2, R, 3, 4\\rangle$, 7 $\\langle T_1, commit\\rangle$ (just written into memory). The buffer manager wants to write page $P$ only. How many of these records must be on the disk before it, at least?",
+    "answer": 5,
+    "solution": [
+      "The last change of $P$ is record 5.",
+      "The log is written from the front, so records 1 to 5 go out.",
+      "Records 6 and 7 are not about page $P$ and may wait."
+    ],
+    "concept": "The last change of this page decides.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "Record 2 is the first change of $P$. The page in memory already holds 9, from record 5."
+      },
+      {
+        "answer": 7,
+        "why": "All records up to the commit are needed before the user is told “done”, not before a page goes out."
+      }
+    ],
+    "blocks": [
+      "rule-ahead",
+      "ex-how-far"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-14-01-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$T$ changes $A$ and then $B$. L(A), L(B) and L(c) write the log records of the two changes and of the commit to the disk; P(A) and P(B) write the pages. Which order follows write-ahead logging?",
+    "options": [
+      {
+        "l": "A",
+        "t": "L(A), P(A), P(B), L(B), L(c)"
+      },
+      {
+        "l": "B",
+        "t": "L(A), L(B), P(B), L(c), P(A)"
+      },
+      {
+        "l": "C",
+        "t": "P(A), L(A), L(B), P(B), L(c)"
+      },
+      {
+        "l": "D",
+        "t": "L(A), P(A), L(c), L(B), P(B)"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Each P must stand after its own L, and L(c) after L(A) and L(B).",
+      "A: P(B) before L(B). C: P(A) before L(A). D: the commit record before L(B).",
+      "In B every page follows its record. That P(A) comes after the commit is allowed."
+    ],
+    "concept": "Log before page, all records before the commit.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "If the power fails after L(c), $T$ counts as committed, and its change of $B$ is known nowhere."
+      },
+      {
+        "answer": "A",
+        "why": "A crash between P(B) and L(B) leaves a new $B$ without its old value."
+      }
+    ],
+    "blocks": [
+      "rule-ahead",
+      "trick-last-change"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-14-01-q06",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$X = 7$. A system without write-ahead logging changes $X$ to 3 for a transaction, writes page $X$ to the disk, and crashes before any log record is written. What can the restart do?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Set $X$ to 7 from the log"
+      },
+      {
+        "l": "B",
+        "t": "Set $X$ to 3 from the log"
+      },
+      {
+        "l": "C",
+        "t": "Nothing: no record on the disk knows the value 7"
+      },
+      {
+        "l": "D",
+        "t": "Read 7 from memory"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The disk holds 3, and the only place that knew 7 was memory.",
+      "No log record is on the disk, so nobody can take the change back."
+    ],
+    "concept": "The old value must be on the disk before it is overwritten there.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The log on the disk is empty."
+      },
+      {
+        "answer": "D",
+        "why": "Memory is lost in a crash."
+      }
+    ],
+    "blocks": [
+      "rule-ahead",
+      "trick-last-change"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-14-02-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "The log after a crash is: $\\langle T_1, start\\rangle$, $\\langle T_1, X, 10, 20\\rangle$, $\\langle T_2, start\\rangle$, $\\langle T_2, Y, 5, 15\\rangle$, $\\langle T_1, commit\\rangle$, $\\langle T_2, X, 20, 30\\rangle$, $\\langle T_2, Y, 15, 25\\rangle$. There is no checkpoint. What is $X + Y$ after undo and redo?",
+    "answer": 25,
+    "solution": [
+      "$T_1$ is redone, $T_2$ is undone.",
+      "Undo from the end back: $Y$ gets 15, $X$ gets 20, $Y$ gets 5.",
+      "Redo: $X$ gets 20. So $X + Y = 20 + 5 = 25$."
+    ],
+    "concept": "The last committed new value, or the first old value.",
+    "common_wrong": [
+      {
+        "answer": 35,
+        "why": "This stops the undo of $Y$ at 15. Both changes of $Y$ must go, back to 5."
+      },
+      {
+        "answer": 55,
+        "why": "This keeps the values of $T_2$, which did not commit."
+      }
+    ],
+    "blocks": [
+      "rule-lists",
+      "trick-last-commit"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-14-02-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In the log stand: start $T_1$, start $T_2$, start $T_3$, abort $T_2$, commit $T_3$, crash. All three have changed items, and an abort writes nothing but its own record. Which transactions are undone at the restart?",
+    "options": [
+      {
+        "l": "A",
+        "t": "only $T_1$"
+      },
+      {
+        "l": "B",
+        "t": "$T_1$ and $T_2$"
+      },
+      {
+        "l": "C",
+        "t": "only $T_2$"
+      },
+      {
+        "l": "D",
+        "t": "$T_1$, $T_2$ and $T_3$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Undo takes every transaction without a commit record: $T_1$ and $T_2$.",
+      "The old values of $T_2$ were written back in memory. Nobody knows if those pages reached the disk."
+    ],
+    "concept": "No commit record, so undo.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "The disk may still hold a change of $T_2$, because its repaired page may not have gone out."
+      },
+      {
+        "answer": "D",
+        "why": "$T_3$ has a commit record."
+      }
+    ],
+    "blocks": [
+      "rule-lists",
+      "ex-abort"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-14-02-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "The log holds, in this order: start $T_1$, 3 changes of $T_1$, start $T_2$, 2 changes of $T_2$, commit $T_1$, 2 more changes of $T_2$, start $T_3$, 1 change of $T_3$, commit $T_3$, crash. The restart uses undo and redo without a checkpoint. How many values does it write to pages?",
+    "answer": 8,
+    "solution": [
+      "Undo $T_2$: $2 + 2 = 4$ values.",
+      "Redo $T_1$ and $T_3$: $3 + 1 = 4$ values.",
+      "Together 8."
+    ],
+    "concept": "Every change in the log has exactly one repair.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "Only the redo or only the undo was counted."
+      },
+      {
+        "answer": 12,
+        "why": "Start and commit records write nothing to a page."
+      }
+    ],
+    "blocks": [
+      "rule-lists",
+      "ex-twice"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-14-02-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A redo of the record “set $X$ to 9” is carried out three times, because the restart was interrupted twice. $X$ was 4 before the first time. What is $X$ in the end?",
+    "options": [
+      {
+        "l": "A",
+        "t": "4"
+      },
+      {
+        "l": "B",
+        "t": "9"
+      },
+      {
+        "l": "C",
+        "t": "19"
+      },
+      {
+        "l": "D",
+        "t": "It cannot be known"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The record names the value 9. Each time $X$ is set to 9."
+    ],
+    "concept": "Setting a value is idempotent.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Nothing is added. The record holds a value, not a difference."
+      },
+      {
+        "answer": "D",
+        "why": "The value does not depend on how often it is written."
+      }
+    ],
+    "blocks": [
+      "rule-again",
+      "ex-difference"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-14-02-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "A database without checkpoints crashes during its recovery and starts again. The recovery writes nothing into the log. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The second recovery reads the same log."
+      },
+      {
+        "l": "B",
+        "t": "A transaction that was already undone is undone once more."
+      },
+      {
+        "l": "C",
+        "t": "A transaction that was in the redo list can now be in the undo list."
+      },
+      {
+        "l": "D",
+        "t": "The values at the end are those that the first recovery would have reached."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "The log has not changed, so A is true, and the lists are the same: C is false.",
+      "Nothing says what has been done already, so all repairs are made again: B.",
+      "The repairs set values, so the end is the same: D."
+    ],
+    "concept": "Same log, same lists, same values.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "D"
+        ],
+        "why": "B is true as well: without a mark in the log finished repairs are repeated."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "The commit records decide about the lists, and they have not changed."
+      }
+    ],
+    "blocks": [
+      "rule-again",
+      "trick-what-changed"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-14-02-q06",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A buffer manager may write pages of unfinished transactions to the disk at any time. Before a commit record is written, all pages of that transaction are written. What does the restart need?",
+    "options": [
+      {
+        "l": "A",
+        "t": "undo and redo"
+      },
+      {
+        "l": "B",
+        "t": "undo only"
+      },
+      {
+        "l": "C",
+        "t": "redo only"
+      },
+      {
+        "l": "D",
+        "t": "neither"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Unfinished work may be on the disk (steal): undo is needed.",
+      "All finished work is on the disk before the commit (force): redo is not needed."
+    ],
+    "concept": "Steal needs undo, no-force needs redo.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Redo would be needed if a committed page could still be missing. Here it cannot."
+      },
+      {
+        "answer": "C",
+        "why": "This would fit no-steal and no-force."
+      }
+    ],
+    "blocks": [
+      "rule-policy",
+      "trick-two-questions"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-14-03-q01",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Log: start $T_1$, write($T_1$, $A$, 1, 2), start $T_2$, write($T_2$, $B$, 3, 4), commit $T_2$, checkpoint, write($T_1$, $C$, 5, 6), start $T_3$, write($T_3$, $B$, 4, 7), commit $T_3$, start $T_4$, write($T_4$, $D$, 8, 9), crash. Undo and redo are both used. Which lists are right?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Undo: $T_1, T_4$; Redo: $T_3$"
+      },
+      {
+        "l": "B",
+        "t": "Undo: $T_4$; Redo: $T_1, T_3$"
+      },
+      {
+        "l": "C",
+        "t": "Undo: $T_1, T_4$; Redo: $T_2, T_3$"
+      },
+      {
+        "l": "D",
+        "t": "Undo: $T_4, T_1$; Redo: none"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "$T_2$ ended before the checkpoint: nothing to do.",
+      "$T_3$ committed after it: redo.",
+      "$T_1$ and $T_4$ have no commit record: undo. That $T_1$ began before the checkpoint does not matter."
+    ],
+    "concept": "Commit after the line: redo. No commit: undo.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "$T_2$ committed before the checkpoint, so its pages were written then."
+      },
+      {
+        "answer": "B",
+        "why": "$T_1$ never committed. Its change of $A$ is even on the disk and must be taken back."
+      }
+    ],
+    "blocks": [
+      "rule-bars",
+      "trick-commits-only"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-14-03-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "8 transactions are in a log. 3 committed before the last checkpoint. At the checkpoint 2 were at work, and both committed before the crash. The other 3 started after the checkpoint, and 1 of them committed. How many transactions are redone?",
+    "answer": 3,
+    "solution": [
+      "Committed after the checkpoint: the 2 that were at work, and 1 of the later ones.",
+      "$2 + 1 = 3$. The 3 early ones need nothing, 2 are undone."
+    ],
+    "concept": "Only a commit after the checkpoint makes a redo.",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "The 3 that committed before the checkpoint need nothing."
+      },
+      {
+        "answer": 1,
+        "why": "The two that were at work at the checkpoint committed after it, so they are redone too."
+      }
+    ],
+    "blocks": [
+      "rule-bars",
+      "ex-across"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-14-03-q03",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "A simple checkpoint has written the tail of the log, all dirty pages and the mark. Which statements are true at this moment?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The disk may hold changes of transactions that have not committed."
+      },
+      {
+        "l": "B",
+        "t": "The disk holds every change made so far."
+      },
+      {
+        "l": "C",
+        "t": "Every transaction at work is committed by the checkpoint."
+      },
+      {
+        "l": "D",
+        "t": "A redo after a later crash never needs a record from before this checkpoint."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "All dirty pages were written, also those of unfinished transactions: A and B.",
+      "A checkpoint does not finish anything: C is false.",
+      "Every older change is on the disk, so redo starts after the mark: D."
+    ],
+    "concept": "A checkpoint writes everything and finishes nothing.",
+    "common_wrong": [
+      {
+        "answer": [
+          "B",
+          "D"
+        ],
+        "why": "“Everything” includes the pages of unfinished transactions, so A is true too."
+      },
+      {
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "Only a commit record commits."
+      }
+    ],
+    "blocks": [
+      "rule-bars",
+      "trick-commits-only"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-14-03-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "The records of a log are numbered from 1. The last checkpoint is record 120. At the crash $T_5$, $T_8$ and $T_9$ have no commit record. Their first changes are records 97, 140 and 64. $T_2$ committed in record 131, and its first change was record 40. What is the number of the oldest record that the restart needs?",
+    "answer": 64,
+    "solution": [
+      "Undone are $T_5$, $T_8$ and $T_9$. The oldest first change is record 64.",
+      "$\\min(120, 64) = 64$.",
+      "$T_2$ is redone. Its changes before record 120 are on the disk, so record 40 is not needed."
+    ],
+    "concept": "Only undone transactions pull the start back over the checkpoint.",
+    "common_wrong": [
+      {
+        "answer": 40,
+        "why": "$T_2$ is redone, and redo starts after the checkpoint."
+      },
+      {
+        "answer": 120,
+        "why": "$T_5$ and $T_9$ changed pages before the checkpoint, and these changes must be taken back."
+      }
+    ],
+    "blocks": [
+      "rule-range",
+      "trick-oldest-open"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-14-03-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A server writes 500 log records in a second. A restart redoes 5,000 records in a second. A checkpoint is taken every 10 minutes. How many seconds does the redo take in the worst case?",
+    "answer": 60,
+    "solution": [
+      "Just before the next checkpoint $600 \\times 500 = 300000$ records lie after the last one.",
+      "$300000 / 5000 = 60$ seconds."
+    ],
+    "concept": "The distance of the checkpoints bounds the redo.",
+    "common_wrong": [
+      {
+        "answer": 600,
+        "why": "The restart is ten times faster than the normal work."
+      },
+      {
+        "answer": 30,
+        "why": "This is the average. The worst case comes just before the next checkpoint."
+      }
+    ],
+    "blocks": [
+      "ex-time",
+      "rule-range"
+    ],
+    "source": "nexora"
+  }
+]

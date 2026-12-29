@@ -1,0 +1,50 @@
+{
+  "kind": "database",
+  "view": "forms/atomic",
+  "title": "A list in one cell",
+  "hint": "Watch the key when the rows appear.",
+  "data": {
+    "table": {
+      "name": "passenger",
+      "cols": [
+        "pid",
+        "pname",
+        "train_no"
+      ],
+      "key": [
+        "pid"
+      ],
+      "rows": [
+        [
+          1,
+          "Asha Verma",
+          [
+            29101,
+            29205,
+            29417
+          ]
+        ],
+        [
+          2,
+          "Ravi Kumar",
+          29101
+        ],
+        [
+          3,
+          "Meera Nair",
+          [
+            29205,
+            29206
+          ]
+        ]
+      ]
+    },
+    "col": "train_no",
+    "key": [
+      "pid",
+      "train_no"
+    ],
+    "ask": "Who is on train 29205?",
+    "depends": "pid -> pname"
+  }
+}

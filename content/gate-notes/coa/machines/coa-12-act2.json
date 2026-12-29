@@ -1,0 +1,9 @@
+{
+ "kind": "computer",
+ "view": "revision/run",
+ "title": "The pipeline fills",
+ "wide": true,
+ "data": {
+  "act": 2
+ }
+}

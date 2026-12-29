@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "cache/mix",
+ "title": "Half reads, half writes",
+ "data": {
+  "reads": 50,
+  "hit": 90,
+  "times": {
+   "rh": 1,
+   "rm": 11,
+   "wh": 1,
+   "wm": 21
+  }
+ }
+}

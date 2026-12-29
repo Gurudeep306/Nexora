@@ -1,0 +1,50 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "Which one goes first?",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE passenger (\n  pid integer PRIMARY KEY,\n  name text\n);\nINSERT INTO passenger VALUES (1, 'Asha'), (5, 'Divya');\nCREATE TABLE booking (\n  pnr integer PRIMARY KEY,\n  pid integer REFERENCES passenger,\n  train_no integer\n);\nINSERT INTO booking VALUES (4101, 1, 29101), (4108, 5, 29101), (4110, 5, 29417);",
+    "script": [
+      "DELETE FROM passenger WHERE pid = 5",
+      "DELETE FROM booking WHERE pid = 5",
+      "DELETE FROM passenger WHERE pid = 5"
+    ],
+    "watch": {
+      "passenger": "SELECT * FROM passenger ORDER BY pid",
+      "booking": "SELECT * FROM booking ORDER BY pnr"
+    },
+    "soft": {
+      "booking": [
+        "train_no"
+      ]
+    },
+    "start": "Divya wants everything about her deleted.",
+    "say": [
+      {
+        "title": "First the passenger?",
+        "why": "Two bookings point at row 5. Without it they would point at nothing: refused.",
+        "links": [
+          [
+            "booking:4108",
+            "passenger:5",
+            "bad"
+          ],
+          [
+            "booking:4110",
+            "passenger:5",
+            "bad"
+          ]
+        ]
+      },
+      {
+        "title": "The bookings first",
+        "why": "Deleting a row that points somewhere hurts nobody."
+      },
+      {
+        "title": "Now the passenger",
+        "why": "No arrow ends at row 5 any more."
+      }
+    ]
+  }
+}

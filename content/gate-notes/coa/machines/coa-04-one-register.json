@@ -1,0 +1,23 @@
+{
+ "kind": "computer",
+ "view": "formats/statement",
+ "title": "One register is enough, or not",
+ "hint": "Watch for a STORE before the last line: there a value had to be put aside.",
+ "wide": true,
+ "data": {
+  "tries": [
+   "Z = X * Y * W + V",
+   "Z = X * Y * W ^ V",
+   "Z = X + Y * W"
+  ],
+  "machines": [
+   "1"
+  ],
+  "values": {
+   "X": 2,
+   "Y": 3,
+   "W": 2,
+   "V": 2
+  }
+ }
+}

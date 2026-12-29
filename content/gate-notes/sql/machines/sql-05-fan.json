@@ -1,0 +1,26 @@
+{
+  "kind": "sql",
+  "view": "groups/fan",
+  "title": "One booking, two seats, two payments",
+  "hint": "The seats cost 1000, and 1000 was paid. Change the number of rows and watch the sums.",
+  "wide": true,
+  "data": {
+    "setup": "CREATE TABLE place (seat text, amount integer);\nCREATE TABLE paid (way text, amount integer);\nINSERT INTO place VALUES ('C1-12', 750), ('C1-13', 250), ('C1-14', 100);\nINSERT INTO paid VALUES ('Card', 600), ('UPI', 400), ('Cash', 100);",
+    "asks": {
+      "a": "SELECT * FROM place ORDER BY amount DESC",
+      "b": "SELECT * FROM paid ORDER BY amount DESC",
+      "check": "SELECT sum(i.amount), sum(p.amount) FROM (SELECT * FROM place ORDER BY amount DESC LIMIT 2) i CROSS JOIN (SELECT * FROM paid ORDER BY amount DESC LIMIT 2) p"
+    },
+    "one": "one booking",
+    "names": [
+      "place",
+      "paid"
+    ],
+    "open": [
+      2,
+      2
+    ],
+    "wrong": "SELECT sum(s.amount), sum(p.amount)\nFROM booking b\nJOIN place s USING (pnr)\nJOIN paid p USING (pnr)\nWHERE b.pnr = 5001",
+    "right": "WITH s AS (\n  SELECT pnr, sum(amount) AS total\n  FROM place GROUP BY pnr\n), p AS (\n  SELECT pnr, sum(amount) AS total\n  FROM paid GROUP BY pnr\n)\nSELECT s.total, p.total\nFROM s JOIN p USING (pnr)"
+  }
+}

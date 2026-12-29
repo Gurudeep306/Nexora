@@ -1,0 +1,164 @@
+{
+  "kind": "database",
+  "view": "algebra/build",
+  "title": "Build it from the inside out",
+  "hint": "Which part cannot work before another one?",
+  "wide": true,
+  "data": {
+    "tables": {
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name city"
+      },
+      "booking": {
+        "of": "booking",
+        "cols": "pid train_no status"
+      }
+    },
+    "parts": [
+      {
+        "key": "t",
+        "label": "Table",
+        "options": [
+          [
+            "passenger",
+            "passenger"
+          ],
+          [
+            "booking",
+            "booking"
+          ]
+        ]
+      },
+      {
+        "key": "a",
+        "label": "then ask",
+        "options": [
+          [
+            "σ[city = 'Delhi']({})",
+            "σ from Delhi"
+          ],
+          [
+            "",
+            "nothing"
+          ],
+          [
+            "σ[train_no = 29101]({})",
+            "σ train 29101"
+          ],
+          [
+            "σ[status = 'CNF']({})",
+            "σ confirmed"
+          ]
+        ]
+      },
+      {
+        "key": "j",
+        "label": "then join",
+        "options": [
+          [
+            "",
+            "nothing"
+          ],
+          [
+            "({}) ⋈ booking",
+            "⋈ booking"
+          ],
+          [
+            "({}) ⋈ passenger",
+            "⋈ passenger"
+          ]
+        ]
+      },
+      {
+        "key": "b",
+        "label": "then ask",
+        "options": [
+          [
+            "",
+            "nothing"
+          ],
+          [
+            "σ[city = 'Delhi']({})",
+            "σ from Delhi"
+          ],
+          [
+            "σ[train_no = 29101]({})",
+            "σ train 29101"
+          ],
+          [
+            "σ[status = 'CNF']({})",
+            "σ confirmed"
+          ]
+        ]
+      },
+      {
+        "key": "p",
+        "label": "then keep",
+        "options": [
+          [
+            "",
+            "all columns"
+          ],
+          [
+            "π[name]({})",
+            "π name"
+          ],
+          [
+            "π[pid]({})",
+            "π pid"
+          ]
+        ]
+      },
+      {
+        "key": "m",
+        "label": "at the end",
+        "options": [
+          [
+            "",
+            "nothing"
+          ],
+          [
+            "π[pid](passenger) − ({})",
+            "all pid − this"
+          ]
+        ]
+      }
+    ],
+    "goals": [
+      {
+        "ask": "The names of the passengers from Delhi.",
+        "expr": "π[name](σ[city = 'Delhi'](passenger))",
+        "with": {
+          "t": "passenger",
+          "a": "σ[city = 'Delhi']({})",
+          "p": "π[name]({})"
+        },
+        "why": "Both facts stand in one table, so σ and π are enough."
+      },
+      {
+        "ask": "The names of those with a confirmed seat on train 29101.",
+        "expr": "π[name](σ[status = 'CNF' ∧ train_no = 29101](booking) ⋈ passenger)",
+        "with": {
+          "t": "booking",
+          "a": "σ[train_no = 29101]({})",
+          "j": "({}) ⋈ passenger",
+          "b": "σ[status = 'CNF']({})",
+          "p": "π[name]({})"
+        },
+        "why": "The tests are in booking and the name is in passenger. pid ties the two."
+      },
+      {
+        "ask": "The numbers of all passengers without a confirmed seat.",
+        "expr": "π[pid](passenger) − π[pid](σ[status = 'CNF'](booking))",
+        "with": {
+          "t": "booking",
+          "a": "σ[status = 'CNF']({})",
+          "p": "π[pid]({})",
+          "m": "π[pid](passenger) − ({})"
+        },
+        "why": "“Without” is a minus: first find those who have one, then take them away. Ravi Kumar (6) is only waiting, and Zoya booked nothing."
+      }
+    ]
+  }
+}

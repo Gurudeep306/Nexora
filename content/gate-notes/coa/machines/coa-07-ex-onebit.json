@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "hazards/predictor",
+ "title": "One bit",
+ "data": {
+  "bits": 1,
+  "start": 1,
+  "tries": [
+   "TTTNTTTN"
+  ]
+ }
+}

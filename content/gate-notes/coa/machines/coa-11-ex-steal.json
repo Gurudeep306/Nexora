@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "io/steal",
+ "title": "From cycles to bits",
+ "wide": true,
+ "data": {
+  "mhz": 8,
+  "percent": 0.5,
+  "bytes": 4
+ }
+}

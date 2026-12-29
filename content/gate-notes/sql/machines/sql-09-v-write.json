@@ -1,0 +1,147 @@
+{
+  "kind": "sql",
+  "view": "schema/arrows",
+  "title": "Write to the view, and watch the table",
+  "hint": "Each row of the view leads to one row of the table.",
+  "wide": true,
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE booking (pnr integer PRIMARY KEY, pid integer NOT NULL, train_no integer NOT NULL, status text NOT NULL);\nINSERT INTO booking VALUES (4102, 1, 29205, 'CNF'), (4104, 2, 29101, 'CNF'), (4109, 5, 29205, 'WL'), (4111, 6, 29101, 'WL');\nCREATE OR REPLACE VIEW waiting AS SELECT pnr, pid, train_no, status FROM booking WHERE status = 'WL';",
+    "script": [
+      "BEGIN",
+      "UPDATE waiting SET pid = 8 WHERE pnr = 4109",
+      "ROLLBACK",
+      "BEGIN",
+      "UPDATE waiting SET status = 'CAN'\nWHERE pnr = 4109",
+      "ROLLBACK",
+      "BEGIN",
+      "INSERT INTO waiting\nVALUES (4120, 8, 29205, 'WL')",
+      "ROLLBACK",
+      "CREATE OR REPLACE VIEW waiting AS SELECT pnr, pid, train_no, status FROM booking WHERE status = 'WL' WITH CHECK OPTION",
+      "BEGIN",
+      "UPDATE waiting SET status = 'CAN'\nWHERE pnr = 4109",
+      "ROLLBACK"
+    ],
+    "watch": {
+      "waiting": "SELECT pnr, pid, status FROM waiting ORDER BY pnr",
+      "booking": "SELECT * FROM booking ORDER BY pnr"
+    },
+    "soft": {
+      "booking": [
+        "train_no"
+      ]
+    },
+    "refs": [
+      [
+        "waiting",
+        "pnr",
+        "booking"
+      ]
+    ],
+    "stories": [
+      {
+        "name": "change a passenger",
+        "from": 1,
+        "to": 2,
+        "start": "The view shows two rows. Behind each of them stands exactly one row of booking.",
+        "say": [
+          {
+            "aim": [
+              "Which row is meant?",
+              "4109 in the view is 4109 in the table. There is no doubt."
+            ],
+            "hit": [
+              "booking:4109"
+            ],
+            "waves": [
+              [
+                "The table is changed",
+                "The view has no rows of its own, so the new value goes into booking."
+              ],
+              [
+                "The view shows it",
+                "It is the same row, seen through the view."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": "cancel it",
+        "from": 4,
+        "to": 5,
+        "start": "The view holds only rows with status WL.",
+        "say": [
+          {
+            "aim": [
+              "Which row is meant?",
+              "4109 again. This time we change the column that the view filters by."
+            ],
+            "hit": [
+              "booking:4109"
+            ],
+            "waves": [
+              [
+                "The table is changed",
+                "Nothing forbids it: the row is in order."
+              ],
+              [
+                "And the row leaves the view",
+                "CAN is not WL. The row we have just written is no longer to be seen."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": "add a row",
+        "from": 7,
+        "to": 8,
+        "start": "Can a row go in through the view?",
+        "say": [
+          {
+            "aim": [
+              "A new row",
+              "The view has all columns that booking demands."
+            ],
+            "waves": [
+              [
+                "It goes into the table",
+                "INSERT INTO waiting is an INSERT INTO booking."
+              ],
+              [
+                "The view shows it",
+                "Its status is WL, so it belongs to the view."
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "name": "with check option",
+        "line": "the view now says WITH CHECK OPTION",
+        "from": 10,
+        "to": 11,
+        "start": "The same view, with three more words at its end.",
+        "say": [
+          {
+            "aim": [
+              "Cancel it once more",
+              "After the change the row would not belong to the view."
+            ],
+            "hit": [
+              "waiting:4109",
+              "booking:4109"
+            ],
+            "waves": [
+              [
+                "Refused",
+                "WITH CHECK OPTION: nobody may write a row through this view that the view would not show."
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

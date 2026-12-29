@@ -1,0 +1,21 @@
+{
+  "kind": "database",
+  "view": "beyond/updates",
+  "title": "Eight changes on the disk",
+  "hint": "Then write them at the end.",
+  "wide": true,
+  "data": {
+    "blocks": 8,
+    "per": 4,
+    "keys": [
+      21,
+      2,
+      30,
+      9,
+      13,
+      26,
+      5,
+      18
+    ]
+  }
+}

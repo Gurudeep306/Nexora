@@ -701,7 +701,8 @@
         "No data is sent during retrace, so exclude it.",
         "The reprint's \"50 characters/line\" gives 5 Mbps (not an option); the original paper has 80."
       ],
-      "verification": "1 bit every 80 µs / 640 = 0.125 µs, i.e. 8 MHz."
+      "verification": "1 bit every 80 µs / 640 = 0.125 µs, i.e. 8 MHz.",
+      "shortcut": "Bits per line over the time in which they are **shown**: $80 \\times 8 = 640$ bits in $100 - 20 = 80$ µs, which is 8 Mbps.\n\n- **Works when:** the retrace is included in the time that is given.\n- **Fails when:** the average over the whole time is wanted: $640/100 = 6.4$ Mbps, which is the trap (B)."
     },
     "it-2004-it-12": {
       "approach": "Hierarchical access: an L1 miss goes to L2, and an L2 miss goes to memory. Weight each path's time by its probability.",
@@ -727,6 +728,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "“Ignoring the search time” means: count only the level where the access ends. $0.8 \\times 1 + 0.2 \\times 0.9 \\times 10 + 0.02 \\times 500 = 0.8 + 1.8 + 10 = 12.6$ ns.\n\n- **Works when:** the times of the levels above are left out, as said here.\n- **Fails when:** each level is searched first and its time adds up. Then it is $1 + 0.2 \\times (10 + 0.1 \\times 500) = 13$, option A.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -1180,7 +1182,8 @@
           "reason": "The granularities differ, so the concurrency differs."
         }
       ],
-      "verification": "Two transactions updating different rows of the same page can both proceed only with row locks."
+      "verification": "Two transactions updating different rows of the same page can both proceed only with row locks.",
+      "shortcut": "The more concurrency, the smaller the object under one lock. Order the list by size: row, page, table. Take the smallest: **row**, option C.\n\n- **Works when:** the question asks for concurrency in general.\n- **Fails when:** it asks for the least locking overhead. Then the largest object wins."
     },
     "it-2004-it-22": {
       "approach": "In packet switching, packets queue at routers, so delay varies (jitter). A circuit has fixed reserved capacity and roughly constant delay. So B is false.",
@@ -2730,7 +2733,8 @@
       "pitfalls": [
         "Choosing C because it keeps the store — it still fails to give R2 the value of R1."
       ],
-      "verification": "Tracked the final values of R2, R3 and M[100] for every option; only D (corrected) gives all three equal to R1."
+      "verification": "Tracked the final values of R2, R3 and M[100] for every option; only D (corrected) gives all three equal to R1.",
+      "shortcut": "At the end R2, R3 and M must hold the value of R1, with one trip to memory. (A) and (B) never bring R1 into M, (C) gives R3 the old R2. Left: (D), whose first move must read R1 → R2.\n\n- **Works when:** you compare all places at the end.\n- **Fails when:** you take the misprint in (D) word for word. Then no option would be right."
     },
     "it-2004-it-47": {
       "approach": "Simulate the pipeline: an instruction enters stage $S_k$ only when it has left $S_{k-1}$ and the previous instruction has left $S_k$. So start$(I,S_k)=\\max(\\text{end}(I,S_{k-1}),\\ \\text{end}(I_{prev},S_k))$. The 5th instruction (I1 of i = 2) finishes $S_4$ at 13 ns.",
@@ -2932,7 +2936,8 @@
         "upto": 6,
         "cursor": 6,
         "caption": "I1' = I1 of iteration i = 2"
-      }
+      },
+      "shortcut": "You need only five rows: I1 to I4 and I1 once more. They end in S4 at 6, 7, 9, 11 and **13**. Option (C).\n\n- **Works when:** the loop goes on without a break.\n- **Fails when:** the question asks for the end of all rounds. Then go on with all rows."
     },
     "it-2004-it-48": {
       "approach": "Simulate LRU on the 8 blocks, filling empty blocks 0–7 in order, and track the last-use time of each resident memory block. When 7 arrives, the least-recently used resident is 6, which sits in cache block 5.",
@@ -2970,6 +2975,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "7 takes the line of the block unused for longest. Go back from 7 until 8 different blocks are found: 25, 16, 3, 8, 22, 45, 35, **6**. So 6 leaves. It came in as the sixth block (4, 3, 25, 8, 19, 6), so it stands in line 5: B.\n\n- **Works when:** the victim has never been thrown out before, and empty lines are filled in order.\n- **Fails when:** the victim had come in twice. Then follow the lines forwards.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -3069,7 +3075,8 @@
           "reason": "Wrongly asserts Ain in I2 at T1/T2 and misses T2·I3, T4·I3."
         }
       ],
-      "verification": "Checked each of the 15 (step, instruction) cells: Ain is listed in exactly 6, all produced by option A and no others."
+      "verification": "Checked each of the 15 (step, instruction) cells: Ain is listed in exactly 6, all produced by option A and no others.",
+      "shortcut": "Look at T3: all three rows have Ain, so $T_3$ stands alone. In T1 only I1 has it, in T2 and T4 only I3. That is A.\n\n- **Works when:** the options have the same form, so one place in the table rejects one of them.\n- **Fails when:** they are written differently but mean the same."
     },
     "it-2004-it-50": {
       "approach": "Use the speedup formula $\\text{old time}/\\text{new time}$ with operation counts weighted by their times. Only the reading floating : fixed = 2 : 3 gives an offered value (1.155).",
@@ -3123,7 +3130,8 @@
       "pitfalls": [
         "The overall speedup can never exceed the larger unit speedup (1.2), which rules out C and D immediately."
       ],
-      "verification": "Speedup lies between 1.1 and 1.2 as it must; 1.155 is closer to 1.2 because floating ops dominate the time (4t of 7t)."
+      "verification": "Speedup lies between 1.1 and 1.2 as it must; 1.155 is closer to 1.2 because floating ops dominate the time (4t of 7t).",
+      "shortcut": "Old time 7: two floating operations of 2 and three fixed ones of 1. New time: $4 \\div 1.2 + 3 \\div 1.1 = 6.06$. So $7 \\div 6.06 = 1.155$. It must lie between 1.1 and 1.2, which leaves only (A) and (B).\n\n- **Works when:** each count is multiplied by its time first.\n- **Fails when:** you take the ratio as fixed to floating. That gives 1.173, which is no option."
     },
     "it-2004-it-51": {
       "approach": "Maximum density is reached on the innermost track, which fixes bits per track; times rotation rate gives the transfer rate. One memory cycle is stolen per 64-bit word.",
@@ -3177,7 +3185,8 @@
       "pitfalls": [
         "Using the outer diameter (20 cm) — the 1400 bits/cm limit applies at the innermost track, and every track holds the same bits."
       ],
-      "verification": "Bytes per second ≈ 385 KB/s; at 8 bytes per word that is ≈48K words/s, i.e. 48K of the 10^6 memory cycles per second ≈ 4.8%."
+      "verification": "Bytes per second ≈ 385 KB/s; at 8 bytes per word that is ≈48K words/s, i.e. 48K of the 10^6 memory cycles per second ≈ 4.8%.",
+      "shortcut": "Inner track: $\\pi \\cdot 10 \\cdot 1400 \\approx 44{,}000$ bits, 70 turns a second: about 3 million bits a second. A word of 64 bits every 21 µs, one cycle of 1 µs: about 5%, option (C).\n\n- **Works when:** one word is moved in each stolen cycle.\n- **Fails when:** the outer track is taken. Maximum density belongs to the inner one."
     },
     "it-2004-it-52": {
       "approach": "In a stack permutation, once an element is popped, every element pushed before it that is still on the stack must come out in reverse push order. Check each string against that.",
@@ -4512,7 +4521,8 @@
       "pitfalls": [
         "A 1:m relationship without attributes needs no table of its own."
       ],
-      "verification": "E1: $A11\\to A12,A13$; E2: $A21\\to A22,A11$; E2_A23 is all-key — every table is in 3NF."
+      "verification": "E1: $A11\\to A12,A13$; E2: $A21\\to A22,A11$; E2_A23 is all-key — every table is in 3NF.",
+      "shortcut": "Two boxes, a 1:m that folds into E2, and one double oval A23 that needs its own table: $2 + 0 + 1 = 3$.\n\n- **Works when:** multivalued attributes are named in the question.\n- **Fails when:** you skip the double oval. A row of E2 cannot hold several values of A23."
     },
     "it-2004-it-74": {
       "approach": "A comma-separated FROM list with no WHERE clause is a Cartesian product: rows multiply, columns add.",
@@ -4619,7 +4629,8 @@
       "pitfalls": [
         "{street, city, state} and pincode are not keys — they don't determine empcode or name."
       ],
-      "verification": "$pincode^+=\\{pincode, city, state\\}$ — not a superkey, and the RHS is non-prime ⇒ 3NF violation."
+      "verification": "$pincode^+=\\{pincode, city, state\\}$ — not a superkey, and the RHS is non-prime ⇒ 3NF violation.",
+      "shortcut": "Key: `empcode`. The pin code gives city and state, and it is no key: 2NF, not 3NF. Now see which option names exactly this.\n\n- **Works when:** the key is a single attribute, so 2NF is certain.\n- **Fails when:** the key has several attributes. Then test the halves first."
     },
     "it-2004-it-76": {
       "approach": "Arithmetic on NULL stays NULL, and AVG ignores NULLs in both the sum and the count.",
@@ -4669,7 +4680,8 @@
       "pitfalls": [
         "COUNT(*) counts NULL rows, but AVG uses only the non-NULL values."
       ],
-      "verification": "The old average over non-NULL rows is 20; adding 5 to each gives 25."
+      "verification": "The old average over non-NULL rows is 20; adding 5 to each gives 25.",
+      "shortcut": "Cross out the NULL row before you do anything: it stays NULL after + 5, and avg does not see it. The other three have the average 20, and adding 5 to every value adds 5 to the average: 25.\n\n- **Works when:** the update adds the same number to every known value.\n- **Fails when:** the update writes a value in place of the NULL, as `coalesce(marks, 0) + 5` would. Then four rows count."
     },
     "it-2004-it-77": {
       "approach": "Build the precedence graph from conflicting pairs. A cycle rules out conflict serializability; a quick view check (who reads what, final writers) confirms that neither serial order is equivalent.",
@@ -4772,7 +4784,8 @@
         ],
         "edges": [],
         "caption": "Precedence graph of S"
-      }
+      },
+      "shortcut": "Forget the calculations. On $A$, Write(A) of $T_2$ stands between Read(A) and Write(A) of $T_1$. That is a circle at once, so neither order fits.\n\n- **Works when:** a foreign write stands between two steps on one item.\n- **Fails when:** the question asks for **view** serializability. Then a third transaction that writes last could still save such a schedule."
     },
     "it-2004-it-78": {
       "approach": "A foreign-key column may be NULL (unless declared NOT NULL); a primary-key column may never be NULL.",
@@ -4824,7 +4837,8 @@
       "pitfalls": [
         "Referential integrity checks only non-NULL foreign-key values."
       ],
-      "verification": "Entity integrity: no primary-key attribute is NULL; referential integrity: every non-NULL foreign key matches a primary key."
+      "verification": "Entity integrity: no primary-key attribute is NULL; referential integrity: every non-NULL foreign key matches a primary key.",
+      "shortcut": "(i) sets a **foreign** key to NULL: allowed. (ii) sets a **primary** key to NULL: refused, whoever points at it. So (i) succeeds and (ii) fails.\n\n- **Works when:** the column is not declared NOT NULL.\n- **Fails when:** Student.Dept_id were NOT NULL, or part of the primary key. Then (i) fails as well."
     },
     "it-2004-it-79": {
       "approach": "A B-tree node of order p holds p block pointers, $p-1$ keys and $p-1$ data pointers; make the total fit in 512 bytes.",
@@ -4874,7 +4888,8 @@
       "pitfalls": [
         "In a B-tree (unlike a B$^+$-tree) every key in a node carries a data pointer."
       ],
-      "verification": "$p=23$: 511 bytes; $p=24$: $120+414=534>512$."
+      "verification": "$p=23$: 511 bytes; $p=24$: $120+414=534>512$.",
+      "shortcut": "Lend one key and one data pointer to the block: $512 + 18 = 530$. One group has $10 + 8 + 5 = 23$ bytes. $530/23 = 23.04$, so **23**, C.\n\n- **Works when:** $p$ is the most tree pointers and every key has a data pointer.\n- **Fails when:** it is an inner node of a B⁺ tree. Then there is no data pointer: $522/15 = 34$."
     },
     "it-2004-it-80": {
       "shortcut": "The flag has three 1s, so a 0 goes in after every two. Put it in even when the next bit is a 0: `011 0 1 011 0 0`.\n\n- **Works when:** the flag is a 0 with a run of 1s. The limit is one fewer than the run.\n- **Fails when:** you use the five of `01111110` here. No run in the data is that long, and nothing would be stuffed.",

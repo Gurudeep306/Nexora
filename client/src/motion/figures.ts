@@ -19,6 +19,9 @@ import { compilerProblems } from './compiler/spec.ts'
 import type { CompilerSpec } from './compiler/view.ts'
 import { networkProblems } from './network/spec.ts'
 import type { NetworkSpec } from './network/view.ts'
+import { databaseProblems } from './database/spec.ts'
+import { computerProblems } from './computer/spec.ts'
+import { systemProblems } from './system/spec.ts'
 import { sqlFigureProblems } from './sql/spec.ts'
 import type { SqlFigureSpec } from './sql/view.ts'
 import { CONSTRUCT_KINDS, constructProblems, type ConstructSpec } from './nfa/spec.ts'
@@ -35,6 +38,12 @@ const CHECKS: Record<string, (v: unknown) => string[]> = {
   compiler: compilerProblems,
   // Computer Networks: panels and big scenes (docs/ui/network-figures.md).
   network: networkProblems,
+  // Databases: the same shell with panels of its own (docs/ui/database-figures.md).
+  database: databaseProblems,
+  // Computer Organisation: the same shell with panels of its own (docs/ui/computer-figures.md).
+  computer: computerProblems,
+  // Operating Systems: the same shell and desk, processes that move (docs/gate/os/LIVE.md).
+  system: systemProblems,
   // SQL: queries and tables, answered by PostgreSQL when the notes are built (docs/ui/sql-figures.md).
   sql: sqlFigureProblems,
   // NFAs, products and minimising: many kinds, one folder (docs/ui/constructions.md).

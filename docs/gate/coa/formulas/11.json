@@ -1,0 +1,152 @@
+[
+  {
+    "id": "serial-rate",
+    "name": "Bits a second on a serial line",
+    "tex": "\\text{letters/s} \\times (1 + \\text{data} + \\text{parity} + \\text{stop})",
+    "when": "every letter has a frame of its own; the 1 is the start bit",
+    "wrong": "without the start bit: 11 instead of 12",
+    "lesson": "talking-to-devices",
+    "derive": "fig-serial",
+    "example": "ex-frame"
+  },
+  {
+    "id": "polling-cost",
+    "name": "Processor time for polling",
+    "tex": "\\frac{1}{\\text{interval}} \\times t_{\\text{look}} + \\text{events} \\times t_{\\text{work}}",
+    "when": "over one second; the looks are paid without any event too",
+    "wrong": "counting only the looks that found something",
+    "lesson": "talking-to-devices",
+    "derive": "fig-polling",
+    "example": "ex-poll"
+  },
+  {
+    "id": "saved-address",
+    "name": "Address saved by an interrupt",
+    "tex": "\\text{start} + \\text{words up to and with this one} \\times \\text{addresses in a word}",
+    "when": "the interrupted instruction does not jump",
+    "wrong": "the address of the interrupted instruction itself",
+    "lesson": "interrupts",
+    "derive": "fig-saved",
+    "example": "ex-saved"
+  },
+  {
+    "id": "average-search",
+    "name": "Questions until the caller is found",
+    "tex": "\\frac{n + 1}{2}",
+    "when": "n devices are asked in a fixed order and call equally often",
+    "wrong": "n / 2, or the same number for unequal callers",
+    "lesson": "interrupt-priority",
+    "derive": "fig-ex-average",
+    "example": "ex-average"
+  },
+  {
+    "id": "interrupt-share",
+    "name": "Share of time lost to interrupts",
+    "tex": "\\frac{\\text{overhead}}{\\text{period}}",
+    "when": "the calls come evenly; overhead is save, handler and restore",
+    "wrong": "only the handler, without the way there and back",
+    "lesson": "cost-of-io",
+    "derive": "fig-share",
+    "example": "ex-period"
+  },
+  {
+    "id": "interrupt-gain",
+    "name": "Gain of interrupts over a waiting loop",
+    "tex": "\\frac{1 / \\text{rate}}{\\text{overhead}}",
+    "when": "one interrupt for each item; multiply by the items when it brings several",
+    "wrong": "overhead / item time: upside down",
+    "lesson": "cost-of-io",
+    "derive": "fig-gain",
+    "example": "ex-gain"
+  },
+  {
+    "id": "loop-time",
+    "name": "Cycles of a transfer loop",
+    "tex": "\\text{before} + n \\times \\text{cycles of one turn}",
+    "when": "one item in each turn",
+    "wrong": "repeating the part before the loop in every turn",
+    "lesson": "cost-of-io",
+    "derive": "fig-move",
+    "example": "ex-turn"
+  },
+  {
+    "id": "dma-share",
+    "name": "Share of the processor for DMA",
+    "tex": "\\frac{(\\text{start} + \\text{end}) / f}{\\text{block} / \\text{rate}}",
+    "when": "the device is always busy",
+    "wrong": "a cost for every byte: DMA pays for the block",
+    "lesson": "dma",
+    "derive": "fig-dma-share",
+    "example": "ex-dma"
+  },
+  {
+    "id": "stolen-rate",
+    "name": "Data rate from stolen cycles",
+    "tex": "f \\times \\text{share} \\times \\text{bytes in a cycle}",
+    "when": "times 8 for bits a second",
+    "wrong": "bytes given where bits are asked",
+    "lesson": "dma",
+    "derive": "fig-steal",
+    "example": "ex-steal"
+  },
+  {
+    "id": "blocked-share",
+    "name": "Share of time the processor is blocked",
+    "tex": "\\frac{\\text{memory cycle}}{\\text{time until the next word}}",
+    "when": "one memory cycle for each word; it is an upper limit",
+    "wrong": "the time of a byte instead of a word",
+    "lesson": "dma",
+    "derive": "fig-ex-blocked",
+    "example": "ex-blocked"
+  },
+  {
+    "id": "dma-starts",
+    "name": "Times the count register is filled",
+    "tex": "\\left\\lceil \\frac{\\text{units}}{2^b - 1} \\right\\rceil",
+    "when": "b bits; a unit is what one count stands for",
+    "wrong": "2^b: one too few for exact multiples",
+    "lesson": "dma",
+    "derive": "fig-count",
+    "example": "ex-times"
+  },
+  {
+    "id": "chain-time",
+    "name": "Worst time of a grant in a chain",
+    "tex": "n \\times t_{\\text{one master}}",
+    "when": "the grant passes every master up to the last",
+    "wrong": "taking it as the same for all",
+    "lesson": "who-gets-the-bus",
+    "derive": "fig-chain",
+    "example": "ex-chain"
+  },
+  {
+    "id": "arbiter-wires",
+    "name": "Wires for arbitration",
+    "tex": "3,\\ \\lceil \\log_2 n \\rceil + 2,\\ 2n + 1",
+    "when": "chain, counter, a pair for each; busy counted once",
+    "wrong": "leaving out request and busy",
+    "lesson": "who-gets-the-bus",
+    "derive": "fig-wires",
+    "example": "ex-wires"
+  },
+  {
+    "id": "turn-wait",
+    "name": "Longest wait in turn",
+    "tex": "(n - 1) \\times T_{\\text{trip}}",
+    "when": "round robin; no limit exists with a fixed order",
+    "wrong": "using it for a chain",
+    "lesson": "who-gets-the-bus",
+    "derive": "fig-fair",
+    "example": "ex-turn"
+  },
+  {
+    "id": "block-rate",
+    "name": "Data rate of blocks on a synchronous bus",
+    "tex": "\\frac{k \\times \\text{bytes}}{(1 + w + k) \\times T}",
+    "when": "k words, w waiting cycles, one address cycle",
+    "wrong": "leaving out address and waiting",
+    "lesson": "who-gets-the-bus",
+    "derive": "fig-block",
+    "example": "ex-block"
+  }
+]

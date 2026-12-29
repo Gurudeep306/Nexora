@@ -1,0 +1,225 @@
+{
+  "kind": "sql",
+  "view": "languages/steps",
+  "title": "One question, three languages",
+  "hint": "Choose the next question, and look for the same three parts.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "asks": {
+      "wl": "SELECT pnr, pid, status FROM booking WHERE status = 'WL' ORDER BY pnr",
+      "tie": "SELECT p.pid, p.name, b.pnr FROM passenger p JOIN booking b ON b.pid = p.pid WHERE b.status = 'WL' ORDER BY 1",
+      "all": "SELECT pid FROM passenger ORDER BY pid",
+      "booked": "SELECT DISTINCT pid FROM booking ORDER BY pid",
+      "need": "SELECT train_no FROM train WHERE from_code = 'NDLS' ORDER BY 1",
+      "have": "SELECT DISTINCT pid, train_no FROM booking WHERE train_no IN (29101, 29205, 29417) ORDER BY 1, 2",
+      "q1": "SELECT DISTINCT p.name\nFROM passenger p\nJOIN booking b ON b.pid = p.pid\nWHERE b.status = 'WL' ORDER BY 1",
+      "q2": "SELECT p.pid\nFROM passenger p\nWHERE NOT EXISTS (\n  SELECT * FROM booking b\n  WHERE b.pid = p.pid) ORDER BY 1",
+      "q3": "SELECT p.pid\nFROM passenger p\nWHERE NOT EXISTS (\n  SELECT * FROM train t\n  WHERE t.from_code = 'NDLS'\n  AND NOT EXISTS (\n    SELECT * FROM booking b\n    WHERE b.pid = p.pid\n    AND b.train_no = t.train_no)) ORDER BY 1"
+    },
+    "names": {
+      "wl": "waiting",
+      "tie": "tied",
+      "all": "all",
+      "booked": "booked",
+      "need": "needed",
+      "have": "pairs"
+    },
+    "questions": [
+      {
+        "name": "On a waiting list",
+        "say": "Who is on a waiting list? Names are wanted. Two tables are needed: booking knows the status, passenger the name.",
+        "algebra": "π[name](passenger ⋈ σ[status = 'WL'](booking))",
+        "calculus": "{ p.name | p ∈ passenger ∧ ∃b ∈ booking (b.pid = p.pid ∧ b.status = 'WL') }",
+        "sql": "SELECT DISTINCT p.name\nFROM passenger p\nJOIN booking b ON b.pid = p.pid\nWHERE b.status = 'WL'",
+        "steps": [
+          {
+            "title": "The condition",
+            "why": "σ, a comparison behind ∧, and WHERE say the same. Two bookings are left.",
+            "lit": [
+              [
+                "σ[status = 'WL'](booking)"
+              ],
+              [
+                "b.status = 'WL'"
+              ],
+              [
+                "WHERE b.status = 'WL'"
+              ]
+            ],
+            "show": [
+              "wl"
+            ]
+          },
+          {
+            "title": "The tie",
+            "why": "⋈ ties equal pids by itself. Calculus and SQL write the equality down.",
+            "lit": [
+              [
+                "passenger ⋈"
+              ],
+              [
+                "b.pid = p.pid"
+              ],
+              [
+                "JOIN booking b ON b.pid = p.pid"
+              ]
+            ],
+            "show": [
+              "tie"
+            ]
+          },
+          {
+            "title": "What is shown",
+            "why": "π stands outside in algebra, in front of the bar in calculus, and at the top in SQL. SQL needs DISTINCT to be a set.",
+            "lit": [
+              [
+                "π[name]"
+              ],
+              [
+                "p.name"
+              ],
+              [
+                "SELECT DISTINCT p.name"
+              ]
+            ],
+            "show": [
+              "q1"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Never booked",
+        "say": "Which passengers have no booking at all? “Not” is in the question.",
+        "algebra": "π[pid](passenger) − π[pid](booking)",
+        "calculus": "{ p.pid | p ∈ passenger ∧ ¬∃b ∈ booking (b.pid = p.pid) }",
+        "sql": "SELECT p.pid\nFROM passenger p\nWHERE NOT EXISTS (\n  SELECT * FROM booking b\n  WHERE b.pid = p.pid)",
+        "steps": [
+          {
+            "title": "All of them",
+            "why": "Start with everybody who could be in the answer.",
+            "lit": [
+              [
+                "π[pid](passenger)"
+              ],
+              [
+                "p.pid",
+                "p ∈ passenger"
+              ],
+              [
+                "SELECT p.pid\nFROM passenger p"
+              ]
+            ],
+            "show": [
+              "all"
+            ]
+          },
+          {
+            "title": "Those with a booking",
+            "why": "These must go. Algebra makes a list of them, and the other two look for one booking for each p.",
+            "lit": [
+              [
+                "π[pid](booking)"
+              ],
+              [
+                "b ∈ booking (b.pid = p.pid)"
+              ],
+              [
+                "SELECT * FROM booking b\n  WHERE b.pid = p.pid"
+              ]
+            ],
+            "show": [
+              "all",
+              "booked"
+            ]
+          },
+          {
+            "title": "Take away",
+            "why": "−, ¬∃ and NOT EXISTS. Only 8 is left, Zoya.",
+            "lit": [
+              [
+                "−"
+              ],
+              [
+                "¬∃"
+              ],
+              [
+                "NOT EXISTS"
+              ]
+            ],
+            "show": [
+              "q2"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "On every train from Delhi",
+        "say": "Who has a booking on every train that starts at NDLS? “Every” is a division.",
+        "algebra": "π[pid, train_no](booking) ÷ π[train_no](σ[from_code = 'NDLS'](train))",
+        "calculus": "{ p.pid | p ∈ passenger ∧ ∀t ∈ train (t.from_code = 'NDLS' ⇒ ∃b ∈ booking (b.pid = p.pid ∧ b.train_no = t.train_no)) }",
+        "sql": "SELECT p.pid\nFROM passenger p\nWHERE NOT EXISTS (\n  SELECT * FROM train t\n  WHERE t.from_code = 'NDLS'\n  AND NOT EXISTS (\n    SELECT * FROM booking b\n    WHERE b.pid = p.pid\n    AND b.train_no = t.train_no))",
+        "steps": [
+          {
+            "title": "The list that must be complete",
+            "why": "Three trains start at NDLS.",
+            "lit": [
+              [
+                "π[train_no](σ[from_code = 'NDLS'](train))"
+              ],
+              [
+                "t ∈ train (t.from_code = 'NDLS'"
+              ],
+              [
+                "SELECT * FROM train t\n  WHERE t.from_code = 'NDLS'"
+              ]
+            ],
+            "show": [
+              "need"
+            ]
+          },
+          {
+            "title": "Who has what?",
+            "why": "Pairs of passenger and train. Shown are only those three trains.",
+            "lit": [
+              [
+                "π[pid, train_no](booking)"
+              ],
+              [
+                "b.pid = p.pid ∧ b.train_no = t.train_no"
+              ],
+              [
+                "SELECT * FROM booking b\n    WHERE b.pid = p.pid\n    AND b.train_no = t.train_no"
+              ]
+            ],
+            "show": [
+              "need",
+              "have"
+            ]
+          },
+          {
+            "title": "Every",
+            "why": "SQL has no ÷ and no ∀. It says: there is no such train that is missing. That is ¬∃ ¬∃.",
+            "lit": [
+              [
+                "÷"
+              ],
+              [
+                "∀t",
+                "⇒ ∃b"
+              ],
+              [
+                "NOT EXISTS#1",
+                "NOT EXISTS#2"
+              ]
+            ],
+            "show": [
+              "q3"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

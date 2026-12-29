@@ -1,0 +1,151 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "Fold both sides, then join",
+  "hint": "Before the last step: how often does each train stand on the left, how often on the right?",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "keys": {
+      "seat": [
+        "train_no",
+        "seat_no"
+      ],
+      "money": [
+        "train_no",
+        "pay_id"
+      ]
+    },
+    "asks": {
+      "seat": "SELECT train_no, seat_no FROM seat WHERE train_no IN (29311, 29417) ORDER BY train_no, seat_no",
+      "money": "SELECT train_no, pay_id, y.amount FROM booking JOIN payment y USING (pnr) WHERE train_no IN (29311, 29417) ORDER BY train_no, pay_id",
+      "s": "SELECT train_no, count(*) AS seats FROM seat WHERE train_no IN (29311, 29417) GROUP BY train_no ORDER BY train_no",
+      "m": "SELECT train_no, sum(y.amount) AS earned FROM booking JOIN payment y USING (pnr) WHERE train_no IN (29311, 29417) GROUP BY train_no ORDER BY train_no",
+      "answer": "WITH s AS (SELECT train_no, count(*) AS seats FROM seat GROUP BY train_no), m AS (SELECT train_no, sum(y.amount) AS earned FROM booking JOIN payment y USING (pnr) GROUP BY train_no) SELECT train_no, seats, earned FROM s JOIN m USING (train_no) WHERE train_no IN (29311, 29417) ORDER BY train_no"
+    },
+    "steps": [
+      {
+        "title": "Two lists hang on one train",
+        "text": "Train 29311 has two seats and three payments. Joined as they are, they would make 2 × 3 = 6 rows.",
+        "sql": "WITH s AS (\n  SELECT train_no, count(*) AS seats\n  FROM seat GROUP BY train_no\n), m AS (\n  SELECT train_no, sum(y.amount) AS earned\n  FROM booking JOIN payment y USING (pnr)\n  GROUP BY train_no\n)\nSELECT train_no, seats, earned\nFROM s JOIN m USING (train_no)",
+        "show": [
+          {
+            "of": "seat",
+            "name": "seat",
+            "lit": {
+              "29311/S3-41": "now",
+              "29311/S3-42": "now"
+            }
+          },
+          {
+            "of": "money",
+            "name": "payments of each train",
+            "soft": [
+              "pay_id"
+            ],
+            "lit": {
+              "29311/7": "now",
+              "29311/12": "now",
+              "29311/13": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Fold the seats",
+        "text": "GROUP BY train_no leaves one row for each train. The number of seats is safe now.",
+        "sql": "WITH s AS (\n  SELECT train_no, count(*) AS seats\n  FROM seat GROUP BY train_no\n), m AS (\n  SELECT train_no, sum(y.amount) AS earned\n  FROM booking JOIN payment y USING (pnr)\n  GROUP BY train_no\n)\nSELECT train_no, seats, earned\nFROM s JOIN m USING (train_no)",
+        "lit": [
+          "count(*) AS seats",
+          "GROUP BY train_no"
+        ],
+        "result": "4 rows become 2",
+        "show": [
+          {
+            "of": "s",
+            "name": "s",
+            "lit": {
+              "seats": "now"
+            }
+          },
+          {
+            "of": "money",
+            "name": "payments of each train",
+            "soft": [
+              "pay_id"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Fold the payments",
+        "text": "The same on the other side: 310 + 310 - 310 is 310. The refund is counted once, as it should be.",
+        "sql": "WITH s AS (\n  SELECT train_no, count(*) AS seats\n  FROM seat GROUP BY train_no\n), m AS (\n  SELECT train_no, sum(y.amount) AS earned\n  FROM booking JOIN payment y USING (pnr)\n  GROUP BY train_no\n)\nSELECT train_no, seats, earned\nFROM s JOIN m USING (train_no)",
+        "lit": [
+          "sum(y.amount) AS earned",
+          "GROUP BY train_no#2"
+        ],
+        "result": "5 rows become 2",
+        "show": [
+          {
+            "of": "s",
+            "name": "s"
+          },
+          {
+            "of": "m",
+            "name": "m",
+            "lit": {
+              "earned": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "One row meets one row",
+        "text": "On both sides a train stands once. So the join repeats nothing, and both numbers stay as they were.",
+        "sql": "WITH s AS (\n  SELECT train_no, count(*) AS seats\n  FROM seat GROUP BY train_no\n), m AS (\n  SELECT train_no, sum(y.amount) AS earned\n  FROM booking JOIN payment y USING (pnr)\n  GROUP BY train_no\n)\nSELECT train_no, seats, earned\nFROM s JOIN m USING (train_no)",
+        "lit": [
+          "FROM s JOIN m USING (train_no)"
+        ],
+        "show": [
+          {
+            "of": "s",
+            "name": "s"
+          },
+          {
+            "of": "m",
+            "name": "m"
+          }
+        ],
+        "links": [
+          [
+            "s:29311",
+            "m:29311"
+          ],
+          [
+            "s:29417",
+            "m:29417"
+          ]
+        ]
+      },
+      {
+        "title": "Both totals in one line",
+        "text": "The outer query adds nothing any more. It only puts finished numbers beside each other.",
+        "sql": "WITH s AS (\n  SELECT train_no, count(*) AS seats\n  FROM seat GROUP BY train_no\n), m AS (\n  SELECT train_no, sum(y.amount) AS earned\n  FROM booking JOIN payment y USING (pnr)\n  GROUP BY train_no\n)\nSELECT train_no, seats, earned\nFROM s JOIN m USING (train_no)",
+        "lit": [
+          "SELECT train_no, seats, earned"
+        ],
+        "result": "2 rows",
+        "show": [
+          {
+            "of": "answer",
+            "lit": {
+              "seats": "seen",
+              "earned": "seen"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

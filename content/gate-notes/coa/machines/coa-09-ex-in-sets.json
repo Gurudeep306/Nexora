@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "cache/run",
+ "title": "Each set has a queue of its own",
+ "data": {
+  "tries": [
+   "0, 2, 4, 0, 1, 6, 0"
+  ],
+  "lines": 4,
+  "ways": 2
+ }
+}

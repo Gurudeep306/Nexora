@@ -1,0 +1,43 @@
+{
+  "kind": "database",
+  "view": "processing/tree",
+  "title": "One condition for each side",
+  "data": {
+    "steps": [
+      {
+        "title": "Above the join",
+        "why": "{rows} rows are made first.",
+        "plan": [
+          "select",
+          "city = Mumbai and status = CNF",
+          [
+            "join",
+            "pid",
+            "passenger",
+            "booking"
+          ]
+        ],
+        "now": "⋈ pid"
+      },
+      {
+        "title": "One for each side",
+        "why": "city stands in passenger and status in booking. The join now makes {rows} rows.",
+        "plan": [
+          "join",
+          "pid",
+          [
+            "select",
+            "city = Mumbai",
+            "passenger"
+          ],
+          [
+            "select",
+            "status = CNF",
+            "booking"
+          ]
+        ],
+        "now": "⋈ pid"
+      }
+    ]
+  }
+}

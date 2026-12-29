@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "cache/writes",
+ "title": "A clean block just goes",
+ "data": {
+  "tries": [
+   "R 0, R 4, R 0"
+  ],
+  "lines": 4
+ }
+}

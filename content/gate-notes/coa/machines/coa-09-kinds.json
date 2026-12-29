@@ -1,0 +1,21 @@
+{
+ "kind": "computer",
+ "view": "cache/kinds",
+ "title": "Whose fault is a miss?",
+ "hint": "Change the lines in a set. Which kind of miss disappears?",
+ "wide": true,
+ "data": {
+  "tries": [
+   "0, 4, 0, 4, 1, 2, 3, 5, 0, 1",
+   "0, 1, 2, 3, 4, 0, 1",
+   "0, 8, 0, 8, 0"
+  ],
+  "lines": 4,
+  "ways": 1,
+  "waysOf": [
+   1,
+   2,
+   4
+  ]
+ }
+}

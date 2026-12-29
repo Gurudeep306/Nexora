@@ -1,0 +1,16 @@
+{
+  "kind": "database",
+  "view": "forms/ladder",
+  "title": "Each arrow climbs a ladder",
+  "hint": "The lowest rung that is taken is the answer.",
+  "wide": true,
+  "data": {
+    "tables": [
+      {
+        "name": "ticket",
+        "schema": "train_no, day, seat_no, pid, phone, class",
+        "fds": "train_no, day, seat_no -> pid; pid -> phone; train_no, seat_no -> class"
+      }
+    ]
+  }
+}

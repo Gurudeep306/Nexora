@@ -1,0 +1,19 @@
+{
+  "kind": "database",
+  "view": "locking/levels",
+  "title": "Two reads, two answers",
+  "hint": "Which level is the first to stop it?",
+  "wide": true,
+  "data": {
+    "start": "read committed",
+    "run": "r1(S) w2(S) c2 r1(S) c1",
+    "money": {
+      "start": {
+        "S": 2
+      },
+      "add": {
+        "w2S": -1
+      }
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "Two bookmarks, one inside the other",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE t (x integer);",
+  "script": [
+   "BEGIN; INSERT INTO t VALUES (1)",
+   "SAVEPOINT a; INSERT INTO t VALUES (2)",
+   "SAVEPOINT b; INSERT INTO t VALUES (3)",
+   "ROLLBACK TO a",
+   "INSERT INTO t VALUES (4)",
+   "ROLLBACK TO a",
+   "INSERT INTO t VALUES (5); COMMIT"
+  ],
+  "watch": {
+   "t": "SELECT x FROM t ORDER BY x"
+  },
+  "start": "Which numbers are in the table at the end? Decide before you press Play.",
+  "say": [
+   [
+    "1 is written",
+    "Before any bookmark."
+   ],
+   [
+    "Bookmark a, then 2",
+    "2 stands behind a."
+   ],
+   [
+    "Bookmark b, then 3",
+    "3 stands behind a and behind b."
+   ],
+   [
+    "Back to a",
+    "2 and 3 go. Bookmark b was set after a, so b is gone too."
+   ],
+   [
+    "4 is written",
+    "The transaction goes on behind a."
+   ],
+   [
+    "Back to a once more",
+    "Going back does not use the bookmark up. It is still there, and now 4 goes."
+   ],
+   [
+    "5, and the end",
+    "1 and 5 count."
+   ]
+  ]
+ }
+}

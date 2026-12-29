@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "alu/dial",
+ "title": "Going back is going forward",
+ "hint": "Choose other numbers. Both ways end at the same place.",
+ "data": {
+  "size": 12,
+  "a": 5,
+  "b": 3
+ }
+}

@@ -1,0 +1,44 @@
+{
+  "kind": "database",
+  "view": "dependencies/axioms",
+  "title": "Three rules on two rows",
+  "hint": "A question mark is a value that nothing has fixed yet.",
+  "data": {
+    "rules": {
+      "reflexivity": {
+        "cols": [
+          "train_no",
+          "seat_no"
+        ],
+        "row": [
+          29101,
+          "C1-12"
+        ]
+      },
+      "augmentation": {
+        "cols": [
+          "train_no",
+          "tname",
+          "day"
+        ],
+        "row": [
+          29101,
+          "Aravalli Express",
+          "15 Jan"
+        ]
+      },
+      "transitivity": {
+        "cols": [
+          "train_no",
+          "from_code",
+          "station"
+        ],
+        "row": [
+          29205,
+          "NDLS",
+          "New Delhi"
+        ]
+      }
+    }
+  }
+}

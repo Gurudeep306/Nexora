@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "logic/ripple",
+ "title": "Two adders",
+ "hint": "Tap the bits. When is the last carry 1?",
+ "data": {
+  "a": "11",
+  "b": "01"
+ }
+}

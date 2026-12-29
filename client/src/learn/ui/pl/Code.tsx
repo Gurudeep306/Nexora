@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { useReducedMotion } from 'motion/react'
 import { highlight, SHIKI_LANG, type ShikiToken } from '@/lib/shiki'
 import { tokenize } from '../../engine/code'
@@ -28,10 +28,55 @@ export function useTokens(code: string, lang: PlLang): ShikiToken[][] | null {
   return got?.key === key ? got.lines : null
 }
 
+const LONG_WORD = 20
+
+/** Where a narrow box may break inside a word too long for a row: after `::`, `(`, `<` or `.`, and never between a line's indent and its first word. */
+export function softBreaks(line: string): Map<number, 'keep' | 'cut'> {
+  const at = new Map<number, 'keep' | 'cut'>()
+  for (const word of line.matchAll(/\S+/g)) {
+    if (word[0].length < LONG_WORD || /["'`]/.test(word[0])) continue
+    for (const m of word[0].matchAll(/::|[(<.](?=\w)/g)) at.set(word.index + m.index + m[0].length, 'cut')
+  }
+  const indent = line.length - line.trimStart().length
+  if (indent && indent < line.length) at.set(indent, 'keep')
+  return at
+}
+
+/** A piece of a line that starts at character `from`, with empty marks at its soft breaks: they hold no text, so copied code stays as it is. */
+export function Soft({ text, from, breaks }: { text: string; from: number; breaks: Map<number, 'keep' | 'cut'> }) {
+  const cuts = [...breaks].filter(([p]) => p >= from && p < from + text.length).sort((a, b) => a[0] - b[0])
+  if (!cuts.length) return <>{text}</>
+  return (
+    <>
+      {text.slice(0, cuts[0][0] - from)}
+      {cuts.map(([p, kind], i) => (
+        <Fragment key={p}>
+          <span className="pl-soft" data-soft={kind} />
+          {text.slice(p - from, cuts[i + 1] ? cuts[i + 1][0] - from : undefined)}
+        </Fragment>
+      ))}
+    </>
+  )
+}
+
 /** One stretch of a line, from character `from` to `to`, in its colours. */
 export function Span({ text, tokens, lang, from = 0, to = text.length }: { text: string; tokens?: ShikiToken[]; lang: PlLang; from?: number; to?: number }) {
-  if (!tokens) return <>{tokenize(text.slice(from, to), lang).map((t, i) => <span key={i} data-tok={t.k}>{t.t}</span>)}</>
-  let at = 0
+  const breaks = softBreaks(text)
+  let at = tokens ? 0 : from
+  if (!tokens)
+    return (
+      <>
+        {tokenize(text.slice(from, to), lang).map((t, i) => {
+          const start = at
+          at += t.t.length
+          return (
+            <span key={i} data-tok={t.k}>
+              <Soft text={t.t} from={start} breaks={breaks} />
+            </span>
+          )
+        })}
+      </>
+    )
   return (
     <>
       {tokens.map((t, i) => {
@@ -41,13 +86,16 @@ export function Span({ text, tokens, lang, from = 0, to = text.length }: { text:
         at += t.t.length
         return s && a < b ? (
           <span key={i} data-sk="" style={t.s}>
-            {s}
+            <Soft text={s} from={a} breaks={breaks} />
           </span>
         ) : null
       })}
     </>
   )
 }
+
+/** How far a line is set in, for its wrapped rows on a narrow screen (pl-ink.css, lab-ink.css). */
+export const setIn = (line: string) => ({ '--in': (line.match(/^\s*/)?.[0] ?? '').replace(/\t/g, '    ').length }) as CSSProperties
 
 export function CodeText({ code: source, lang, numbers = true }: { code: string; lang: PlLang; numbers?: boolean }) {
   const code = source.trimEnd()
@@ -56,7 +104,7 @@ export function CodeText({ code: source, lang, numbers = true }: { code: string;
     <pre className="plb-code" data-numbers={numbers || undefined} tabIndex={0} aria-label={`${plInfo(lang).label} code`}>
       <code>
         {code.split('\n').map((l, i) => (
-          <span key={i} className="plb-line">
+          <span key={i} className="plb-line" style={setIn(l)}>
             <Span text={l} tokens={tokens?.[i]} lang={lang} />
             {'\n'}
           </span>
@@ -65,6 +113,9 @@ export function CodeText({ code: source, lang, numbers = true }: { code: string;
     </pre>
   )
 }
+
+/** Boxes narrower than this wrap long lines; the same width as in pl-ink.css and lab-ink.css. */
+const WRAP_BELOW = 560
 
 /** The highlighter's tokens in the mover's shape. */
 async function keyed(source: string, lang: PlLang) {
@@ -96,7 +147,8 @@ export function CodeMorph({ code, lang }: { code: string; lang: PlLang }) {
     const was = shown.current
     if (was.code === code && was.lang === lang) return
     shown.current = { code, lang }
-    if (still) return
+    // In a narrow find-the-fault box long lines wrap, and the mover knows only whole lines.
+    if (still || (box.current?.closest('.plb-gutter')?.clientWidth ?? WRAP_BELOW) < WRAP_BELOW) return
     let live = true
     const run = async () => {
       const [{ MagicMoveRenderer }, { syncTokenKeys }, a, b] = await Promise.all([import('@shikijs/magic-move/renderer'), import('@shikijs/magic-move/core'), keyed(was.code, was.lang), keyed(code, lang)])

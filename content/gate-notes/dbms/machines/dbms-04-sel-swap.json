@@ -1,0 +1,25 @@
+{
+  "kind": "database",
+  "view": "algebra/swap",
+  "title": "σ first or π first?",
+  "hint": "Let π keep only name, and ask about the city.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name city"
+      }
+    },
+    "table": "passenger",
+    "cols": [
+      "name, city",
+      "name",
+      "pid, name"
+    ],
+    "conds": [
+      "city = 'Delhi'",
+      "pid > 4"
+    ]
+  }
+}

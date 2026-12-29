@@ -1,0 +1,33 @@
+{
+  "kind": "sql",
+  "view": "change/script",
+  "title": "Refresh while others read",
+  "hint": "What must be there before CONCURRENTLY works?",
+  "data": {
+    "db": "railway",
+    "setup": "CREATE MATERIALIZED VIEW stored AS SELECT train_no, max(amount) AS dearest FROM fare WHERE train_no > 29300 GROUP BY train_no; UPDATE fare SET amount = 2300 WHERE amount = 2150;",
+    "script": [
+      "REFRESH MATERIALIZED VIEW CONCURRENTLY stored",
+      "CREATE UNIQUE INDEX ON stored (train_no)",
+      "REFRESH MATERIALIZED VIEW CONCURRENTLY stored"
+    ],
+    "watch": {
+      "stored": "SELECT * FROM stored ORDER BY train_no"
+    },
+    "start": "The highest fare has gone up from 2150 to 2300. The stored rows are old.",
+    "say": [
+      [
+        "Refused",
+        "Without a unique index the old and the new rows cannot be matched."
+      ],
+      [
+        "One index",
+        "Each train is there once, so train_no can tell the rows apart."
+      ],
+      [
+        "Only the difference is written",
+        "One row changes. Whoever reads meanwhile sees the old rows."
+      ]
+    ]
+  }
+}

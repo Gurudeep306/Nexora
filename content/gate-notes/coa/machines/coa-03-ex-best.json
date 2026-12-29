@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "speed/cores",
+ "title": "The best number",
+ "hint": "Try one core more and one less than the best.",
+ "data": {
+  "alone": 20,
+  "shared": 125,
+  "extra": 5,
+  "n": 5,
+  "most": 8
+ }
+}

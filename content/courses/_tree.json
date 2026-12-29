@@ -1462,170 +1462,619 @@
    "short": "COA",
    "stream": "core-cs",
    "color": "#0ea5e9",
+   "gate": true,
    "at": [
     1452,
     334
    ],
-   "lessons": 22,
-   "written": 0,
+   "lessons": 99,
+   "pyqs": 272,
+   "written": 18,
    "size": {
-    "w": 800,
-    "h": 240
+    "w": 3266,
+    "h": 260
    },
    "links": [
     [
-     "z1",
-     "z2"
+     "01-from-a-switch",
+     "02-the-whole-computer"
     ],
     [
-     "z1",
-     "z4"
+     "01-from-a-switch",
+     "08-main-memory"
     ],
     [
-     "z2",
-     "z3"
+     "02-the-whole-computer",
+     "03-performance"
     ],
     [
-     "z4",
-     "z5"
+     "03-performance",
+     "04-instructions"
+    ],
+    [
+     "04-instructions",
+     "05-alu-design"
+    ],
+    [
+     "04-instructions",
+     "11-input-output"
+    ],
+    [
+     "05-alu-design",
+     "06-datapath-and-control"
+    ],
+    [
+     "06-datapath-and-control",
+     "07-pipelining"
+    ],
+    [
+     "08-main-memory",
+     "09-cache"
+    ],
+    [
+     "09-cache",
+     "10-storage-and-virtual-memory"
+    ],
+    [
+     "10-storage-and-virtual-memory",
+     "11-input-output"
+    ],
+    [
+     "11-input-output",
+     "12-revision"
+    ],
+    [
+     "12-revision",
+     "13-how-computers-evolved"
+    ],
+    [
+     "13-how-computers-evolved",
+     "14-inside-todays-cpu"
+    ],
+    [
+     "14-inside-todays-cpu",
+     "15-inside-a-gpu"
+    ],
+    [
+     "15-inside-a-gpu",
+     "16-memory-today"
+    ],
+    [
+     "16-memory-today",
+     "17-how-a-chip-is-made"
+    ],
+    [
+     "17-how-a-chip-is-made",
+     "18-todays-computer"
     ]
    ],
    "chapters": [
     {
-     "id": "z1",
-     "title": "Instructions & performance",
-     "written": false,
+     "id": "01-from-a-switch",
+     "title": "From a switch to a memory",
+     "written": true,
      "lessons": [
       {
-       "id": "isa",
-       "title": "Instruction sets",
-       "href": "/courses/coa/skill/isa"
+       "id": "bit-from-a-switch",
+       "title": "A bit is a switch",
+       "href": "/courses/coa/bit-from-a-switch",
+       "minutes": 30,
+       "pyq": [
+        "coa/isa"
+       ]
       },
       {
-       "id": "instruction-formats",
-       "title": "Instruction formats",
-       "href": "/courses/coa/skill/instruction-formats"
+       "id": "gates-from-switches",
+       "title": "Gates out of switches",
+       "href": "/courses/coa/gates-from-switches",
+       "minutes": 35,
+       "pyq": [
+        "coa/isa"
+       ]
       },
       {
-       "id": "addressing-modes",
-       "title": "Addressing modes",
-       "href": "/courses/coa/skill/addressing-modes"
+       "id": "adding-with-gates",
+       "title": "Gates that add",
+       "href": "/courses/coa/adding-with-gates",
+       "minutes": 35,
+       "pyq": [
+        "coa/isa"
+       ]
       },
       {
-       "id": "assembly-programs",
-       "title": "Assembly programs",
-       "href": "/courses/coa/skill/assembly-programs"
+       "id": "circuit-that-remembers",
+       "title": "A circuit that remembers",
+       "href": "/courses/coa/circuit-that-remembers",
+       "minutes": 45,
+       "pyq": [
+        "coa/isa"
+       ]
       },
       {
-       "id": "performance",
-       "title": "CPU performance",
-       "href": "/courses/coa/skill/performance"
+       "id": "memory-from-boxes",
+       "title": "A row of numbered boxes",
+       "href": "/courses/coa/memory-from-boxes",
+       "minutes": 35,
+       "pyq": [
+        "coa/isa"
+       ]
+      }
+     ],
+     "zone": 4,
+     "at": [
+      126,
+      130
+     ]
+    },
+    {
+     "id": "02-the-whole-computer",
+     "title": "The whole computer",
+     "written": true,
+     "lessons": [
+      {
+       "id": "first-machine",
+       "title": "The parts of a computer",
+       "href": "/courses/coa/first-machine",
+       "minutes": 35,
+       "pyq": [
+        "coa/isa"
+       ]
+      },
+      {
+       "id": "instruction-cycle",
+       "title": "How one instruction runs",
+       "href": "/courses/coa/instruction-cycle",
+       "minutes": 40,
+       "pyq": [
+        "coa/isa"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "program-runs",
+       "title": "A program runs",
+       "href": "/courses/coa/program-runs",
+       "minutes": 45,
+       "pyq": [
+        "coa/isa"
+       ]
+      },
+      {
+       "id": "from-c-to-machine-code",
+       "title": "From C to machine code",
+       "href": "/courses/coa/from-c-to-machine-code",
+       "minutes": 45,
+       "pyq": [
+        "coa/isa"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "whole-computer-at-work",
+       "title": "One key press, from finger to screen",
+       "href": "/courses/coa/whole-computer-at-work",
+       "minutes": 40,
+       "pyq": [
+        "coa/isa"
+       ]
       }
      ],
      "zone": 1,
      "at": [
-      126,
-      120
+      400,
+      185
      ]
     },
     {
-     "id": "z2",
-     "title": "Datapath & control",
-     "written": false,
+     "id": "03-performance",
+     "title": "How fast is it?",
+     "written": true,
      "lessons": [
       {
-       "id": "datapath",
-       "title": "Datapath",
-       "href": "/courses/coa/skill/datapath"
+       "id": "clock-and-cpi",
+       "title": "Clock, CPI and time",
+       "href": "/courses/coa/clock-and-cpi",
+       "minutes": 55,
+       "pyq": [
+        "coa/perf"
+       ],
+       "pyqs": 4
       },
       {
-       "id": "register-transfer",
-       "title": "Register transfers",
-       "href": "/courses/coa/skill/register-transfer"
+       "id": "amdahls-law",
+       "title": "Amdahl's law",
+       "href": "/courses/coa/amdahls-law",
+       "minutes": 45,
+       "pyq": [
+        "coa/perf"
+       ],
+       "pyqs": 3
+      }
+     ],
+     "zone": 1,
+     "at": [
+      674,
+      185
+     ]
+    },
+    {
+     "id": "04-instructions",
+     "title": "Instructions",
+     "written": true,
+     "lessons": [
+      {
+       "id": "what-an-isa-is",
+       "title": "What a processor promises",
+       "href": "/courses/coa/what-an-isa-is",
+       "minutes": 35,
+       "pyq": [
+        "coa/isa"
+       ],
+       "pyqs": 4
       },
       {
-       "id": "hardwired-control",
-       "title": "Hardwired control",
-       "href": "/courses/coa/skill/hardwired-control"
+       "id": "instruction-formats",
+       "title": "The bits of an instruction",
+       "href": "/courses/coa/instruction-formats",
+       "minutes": 45,
+       "pyq": [
+        "coa/isa"
+       ],
+       "pyqs": 7
       },
       {
-       "id": "microprogramming",
-       "title": "Microprogramming",
-       "href": "/courses/coa/skill/microprogramming"
+       "id": "expanding-opcodes",
+       "title": "Expanding opcodes",
+       "href": "/courses/coa/expanding-opcodes",
+       "minutes": 40,
+       "pyq": [
+        "coa/isa"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "addressing-modes",
+       "title": "Where is the operand?",
+       "href": "/courses/coa/addressing-modes",
+       "minutes": 60,
+       "pyq": [
+        "coa/isa"
+       ],
+       "pyqs": 14
+      },
+      {
+       "id": "branches-and-offsets",
+       "title": "Branches and distances",
+       "href": "/courses/coa/branches-and-offsets",
+       "minutes": 30,
+       "pyq": [
+        "coa/isa"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "bytes-and-words",
+       "title": "Bytes, words and addresses",
+       "href": "/courses/coa/bytes-and-words",
+       "minutes": 35,
+       "pyq": [
+        "coa/isa"
+       ],
+       "pyqs": 3
+      },
+      {
+       "id": "stack-and-calls",
+       "title": "The stack and calls",
+       "href": "/courses/coa/stack-and-calls",
+       "minutes": 45,
+       "pyq": [
+        "coa/isa"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "trace-a-program",
+       "title": "Trace a program",
+       "href": "/courses/coa/trace-a-program",
+       "minutes": 50,
+       "pyq": [
+        "coa/isa"
+       ],
+       "pyqs": 9
+      }
+     ],
+     "zone": 1,
+     "at": [
+      948,
+      185
+     ]
+    },
+    {
+     "id": "05-alu-design",
+     "title": "Building the ALU",
+     "written": true,
+     "lessons": [
+      {
+       "id": "one-bit-alu",
+       "title": "One bit of an ALU",
+       "href": "/courses/coa/one-bit-alu",
+       "minutes": 30,
+       "pyq": [
+        "coa/datapath"
+       ]
+      },
+      {
+       "id": "whole-alu",
+       "title": "Add, subtract, compare",
+       "href": "/courses/coa/whole-alu",
+       "minutes": 40,
+       "pyq": [
+        "coa/datapath"
+       ]
+      },
+      {
+       "id": "faster-carry",
+       "title": "Faster than the ripple",
+       "href": "/courses/coa/faster-carry",
+       "minutes": 40,
+       "pyq": [
+        "coa/datapath"
+       ]
+      },
+      {
+       "id": "multiply-and-divide",
+       "title": "Multiply and divide with one adder",
+       "href": "/courses/coa/multiply-and-divide",
+       "minutes": 40,
+       "pyq": [
+        "coa/datapath"
+       ]
+      },
+      {
+       "id": "floating-point-unit",
+       "title": "Numbers with a point, and products at once",
+       "href": "/courses/coa/floating-point-unit",
+       "minutes": 45,
+       "pyq": [
+        "coa/datapath"
+       ]
       }
      ],
      "zone": 2,
      "at": [
-      400,
-      175
+      1222,
+      195
      ]
     },
     {
-     "id": "z3",
-     "title": "Pipelining",
-     "written": false,
+     "id": "06-datapath-and-control",
+     "title": "Data path and control",
+     "written": true,
      "lessons": [
       {
-       "id": "pipelining",
-       "title": "Pipelining",
-       "href": "/courses/coa/skill/pipelining"
+       "id": "register-transfer",
+       "title": "Moves between registers",
+       "href": "/courses/coa/register-transfer",
+       "minutes": 35,
+       "pyq": [
+        "coa/datapath"
+       ],
+       "pyqs": 2
       },
       {
-       "id": "pipeline-speedup",
-       "title": "Pipeline speedup",
-       "href": "/courses/coa/skill/pipeline-speedup"
+       "id": "one-bus",
+       "title": "A data path with one bus",
+       "href": "/courses/coa/one-bus",
+       "minutes": 45,
+       "pyq": [
+        "coa/datapath"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "more-buses",
+       "title": "Two and three buses",
+       "href": "/courses/coa/more-buses",
+       "minutes": 40,
+       "pyq": [
+        "coa/datapath"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "hardwired-control",
+       "title": "Control from gates",
+       "href": "/courses/coa/hardwired-control",
+       "minutes": 35,
+       "pyq": [
+        "coa/datapath"
+       ],
+       "pyqs": 3
+      },
+      {
+       "id": "microprogrammed-control",
+       "title": "Control from a memory",
+       "href": "/courses/coa/microprogrammed-control",
+       "minutes": 40,
+       "pyq": [
+        "coa/datapath"
+       ],
+       "pyqs": 3
+      },
+      {
+       "id": "horizontal-and-vertical",
+       "title": "Wide or coded microinstructions",
+       "href": "/courses/coa/horizontal-and-vertical",
+       "minutes": 35,
+       "pyq": [
+        "coa/datapath"
+       ],
+       "pyqs": 4
+      }
+     ],
+     "zone": 2,
+     "at": [
+      1496,
+      195
+     ]
+    },
+    {
+     "id": "07-pipelining",
+     "title": "Pipelining",
+     "written": true,
+     "lessons": [
+      {
+       "id": "why-overlap",
+       "title": "Why instructions overlap",
+       "href": "/courses/coa/why-overlap",
+       "minutes": 35,
+       "pyq": [
+        "coa/pipeline"
+       ],
+       "pyqs": 3
+      },
+      {
+       "id": "five-stages",
+       "title": "The five stages",
+       "href": "/courses/coa/five-stages",
+       "minutes": 40,
+       "pyq": [
+        "coa/pipeline"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "pipeline-clock",
+       "title": "The clock of a pipeline",
+       "href": "/courses/coa/pipeline-clock",
+       "minutes": 60,
+       "pyq": [
+        "coa/pipeline"
+       ],
+       "pyqs": 13
+      },
+      {
+       "id": "uneven-stages",
+       "title": "When a stage takes several cycles",
+       "href": "/courses/coa/uneven-stages",
+       "minutes": 50,
+       "pyq": [
+        "coa/pipeline"
+       ],
+       "pyqs": 7
+      },
+      {
+       "id": "sharing-units",
+       "title": "When two want the same part",
+       "href": "/courses/coa/sharing-units",
+       "minutes": 50,
+       "pyq": [
+        "coa/pipeline"
+       ],
+       "pyqs": 3
       },
       {
        "id": "data-hazards",
-       "title": "Data hazards",
-       "href": "/courses/coa/skill/data-hazards"
+       "title": "When a value is not ready yet",
+       "href": "/courses/coa/data-hazards",
+       "minutes": 55,
+       "pyq": [
+        "coa/pipeline"
+       ],
+       "pyqs": 9
       },
       {
-       "id": "control-hazards",
-       "title": "Control hazards",
-       "href": "/courses/coa/skill/control-hazards"
+       "id": "forwarding",
+       "title": "Hand the value over",
+       "href": "/courses/coa/forwarding",
+       "minutes": 50,
+       "pyq": [
+        "coa/pipeline"
+       ],
+       "pyqs": 7
+      },
+      {
+       "id": "branch-hazards",
+       "title": "Which way does it go?",
+       "href": "/courses/coa/branch-hazards",
+       "minutes": 55,
+       "pyq": [
+        "coa/pipeline"
+       ],
+       "pyqs": 8
+      },
+      {
+       "id": "stalls-and-speedup",
+       "title": "Stalls and the real speedup",
+       "href": "/courses/coa/stalls-and-speedup",
+       "minutes": 45,
+       "pyq": [
+        "coa/pipeline"
+       ],
+       "pyqs": 5
       }
      ],
      "zone": 3,
      "at": [
-      674,
-      175
+      1770,
+      195
      ]
     },
     {
-     "id": "z4",
-     "title": "Memory hierarchy",
-     "written": false,
+     "id": "08-main-memory",
+     "title": "Main memory",
+     "written": true,
      "lessons": [
       {
+       "id": "memory-cells",
+       "title": "Cells that keep a bit",
+       "href": "/courses/coa/memory-cells",
+       "minutes": 35,
+       "pyq": [
+        "coa/memory"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "memory-from-chips",
+       "title": "A large memory from small chips",
+       "href": "/courses/coa/memory-from-chips",
+       "minutes": 40,
+       "pyq": [
+        "coa/memory"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "address-decoding",
+       "title": "Which chip answers?",
+       "href": "/courses/coa/address-decoding",
+       "minutes": 35,
+       "pyq": [
+        "coa/memory"
+       ],
+       "pyqs": 3
+      },
+      {
+       "id": "interleaving",
+       "title": "Several banks at once",
+       "href": "/courses/coa/interleaving",
+       "minutes": 40,
+       "pyq": [
+        "coa/memory"
+       ],
+       "pyqs": 5
+      },
+      {
        "id": "memory-hierarchy",
-       "title": "Memory hierarchy",
-       "href": "/courses/coa/skill/memory-hierarchy"
-      },
-      {
-       "id": "cache",
-       "title": "Cache memory",
-       "href": "/courses/coa/skill/cache"
-      },
-      {
-       "id": "cache-mapping",
-       "title": "Cache mapping",
-       "href": "/courses/coa/skill/cache-mapping"
-      },
-      {
-       "id": "cache-performance",
-       "title": "Cache performance",
-       "href": "/courses/coa/skill/cache-performance"
-      },
-      {
-       "id": "cache-policies",
-       "title": "Cache policies",
-       "href": "/courses/coa/skill/cache-policies"
-      },
-      {
-       "id": "main-memory",
-       "title": "Main memory",
-       "href": "/courses/coa/skill/main-memory"
+       "title": "Small and fast, large and slow",
+       "href": "/courses/coa/memory-hierarchy",
+       "minutes": 35,
+       "pyq": [
+        "coa/memory",
+        "coa/cache"
+       ],
+       "pyqs": 4
       }
      ],
      "zone": 4,
@@ -1635,30 +2084,514 @@
      ]
     },
     {
-     "id": "z5",
-     "title": "Input / output",
-     "written": false,
+     "id": "09-cache",
+     "title": "Cache memory",
+     "written": true,
      "lessons": [
       {
-       "id": "io-interrupts",
-       "title": "Interrupts",
-       "href": "/courses/coa/skill/io-interrupts"
+       "id": "why-a-cache",
+       "title": "Why a cache works",
+       "href": "/courses/coa/why-a-cache",
+       "minutes": 35,
+       "pyq": [
+        "coa/cache"
+       ],
+       "pyqs": 2
       },
       {
-       "id": "programmed-io",
-       "title": "Programmed I/O",
-       "href": "/courses/coa/skill/programmed-io"
+       "id": "direct-mapped",
+       "title": "Direct mapping: one place for each block",
+       "href": "/courses/coa/direct-mapped",
+       "minutes": 45,
+       "pyq": [
+        "coa/cache"
+       ],
+       "pyqs": 6
+      },
+      {
+       "id": "set-associative",
+       "title": "Sets: a choice of places",
+       "href": "/courses/coa/set-associative",
+       "minutes": 55,
+       "pyq": [
+        "coa/cache"
+       ],
+       "pyqs": 19
+      },
+      {
+       "id": "replacement",
+       "title": "Who has to leave?",
+       "href": "/courses/coa/replacement",
+       "minutes": 55,
+       "pyq": [
+        "coa/cache"
+       ],
+       "pyqs": 7
+      },
+      {
+       "id": "cache-writes",
+       "title": "Writing: when does memory hear of it?",
+       "href": "/courses/coa/cache-writes",
+       "minutes": 40,
+       "pyq": [
+        "coa/cache"
+       ],
+       "pyqs": 3
+      },
+      {
+       "id": "cache-hardware",
+       "title": "Inside the cache",
+       "href": "/courses/coa/cache-hardware",
+       "minutes": 45,
+       "pyq": [
+        "coa/cache"
+       ],
+       "pyqs": 9
+      },
+      {
+       "id": "arrays-and-the-cache",
+       "title": "How a program meets the cache",
+       "href": "/courses/coa/arrays-and-the-cache",
+       "minutes": 60,
+       "pyq": [
+        "coa/cache"
+       ],
+       "pyqs": 10
+      },
+      {
+       "id": "average-access-time",
+       "title": "What a miss costs on average",
+       "href": "/courses/coa/average-access-time",
+       "minutes": 40,
+       "pyq": [
+        "coa/cache"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "two-level-caches",
+       "title": "A cache behind the cache",
+       "href": "/courses/coa/two-level-caches",
+       "minutes": 60,
+       "pyq": [
+        "coa/cache"
+       ],
+       "pyqs": 11
+      }
+     ],
+     "zone": 4,
+     "at": [
+      674,
+      65
+     ]
+    },
+    {
+     "id": "10-storage-and-virtual-memory",
+     "title": "Disk and virtual memory",
+     "written": true,
+     "lessons": [
+      {
+       "id": "disk-geometry",
+       "title": "Where data stands on a disk",
+       "href": "/courses/coa/disk-geometry",
+       "minutes": 40,
+       "pyq": [
+        "coa/memory",
+        "coa/io"
+       ],
+       "pyqs": 7
+      },
+      {
+       "id": "disk-time",
+       "title": "How long a disk takes",
+       "href": "/courses/coa/disk-time",
+       "minutes": 40,
+       "pyq": [
+        "coa/memory",
+        "coa/io"
+       ],
+       "pyqs": 6
+      },
+      {
+       "id": "virtual-memory-in-hardware",
+       "title": "The TLB and the cache",
+       "href": "/courses/coa/virtual-memory-in-hardware",
+       "minutes": 45,
+       "pyq": [
+        "coa/memory",
+        "coa/cache"
+       ],
+       "pyqs": 2
+      }
+     ],
+     "zone": 4,
+     "at": [
+      948,
+      65
+     ]
+    },
+    {
+     "id": "11-input-output",
+     "title": "Input and output",
+     "written": true,
+     "lessons": [
+      {
+       "id": "talking-to-devices",
+       "title": "Talking to a device",
+       "href": "/courses/coa/talking-to-devices",
+       "minutes": 40,
+       "pyq": [
+        "coa/io"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "interrupts",
+       "title": "The device calls",
+       "href": "/courses/coa/interrupts",
+       "minutes": 40,
+       "pyq": [
+        "coa/io"
+       ],
+       "pyqs": 6
+      },
+      {
+       "id": "interrupt-priority",
+       "title": "Who is served first?",
+       "href": "/courses/coa/interrupt-priority",
+       "minutes": 40,
+       "pyq": [
+        "coa/io"
+       ],
+       "pyqs": 8
+      },
+      {
+       "id": "cost-of-io",
+       "title": "What a transfer costs",
+       "href": "/courses/coa/cost-of-io",
+       "minutes": 30,
+       "pyq": [
+        "coa/io"
+       ],
+       "pyqs": 3
       },
       {
        "id": "dma",
-       "title": "DMA",
-       "href": "/courses/coa/skill/dma"
+       "title": "The transfer without the processor",
+       "href": "/courses/coa/dma",
+       "minutes": 40,
+       "pyq": [
+        "coa/io"
+       ],
+       "pyqs": 10
+      },
+      {
+       "id": "who-gets-the-bus",
+       "title": "Who may use the bus?",
+       "href": "/courses/coa/who-gets-the-bus",
+       "minutes": 35,
+       "pyq": [
+        "coa/io"
+       ]
       }
      ],
      "zone": 5,
      "at": [
-      674,
-      65
+      1222,
+      75
+     ]
+    },
+    {
+     "id": "12-revision",
+     "title": "The whole machine",
+     "written": true,
+     "lessons": [
+      {
+       "id": "whole-machine",
+       "title": "The whole machine in one picture",
+       "href": "/courses/coa/whole-machine",
+       "minutes": 60
+      },
+      {
+       "id": "formula-sheet",
+       "title": "Every formula, with its picture",
+       "href": "/courses/coa/formula-sheet",
+       "minutes": 45
+      },
+      {
+       "id": "trick-sheet",
+       "title": "Every trick, and when it fails",
+       "href": "/courses/coa/trick-sheet",
+       "minutes": 45
+      },
+      {
+       "id": "mock-tests",
+       "title": "Three timed tests",
+       "href": "/courses/coa/mock-tests",
+       "minutes": 90
+      }
+     ],
+     "at": [
+      1496,
+      75
+     ]
+    },
+    {
+     "id": "13-how-computers-evolved",
+     "title": "Extra: the evolution",
+     "written": true,
+     "lessons": [
+      {
+       "id": "gears-to-switches",
+       "title": "From gears to switches",
+       "href": "/courses/coa/gears-to-switches",
+       "minutes": 25
+      },
+      {
+       "id": "stored-program",
+       "title": "The program moves into memory",
+       "href": "/courses/coa/stored-program",
+       "minutes": 30
+      },
+      {
+       "id": "valve-to-chip",
+       "title": "From the valve to the chip",
+       "href": "/courses/coa/valve-to-chip",
+       "minutes": 25
+      },
+      {
+       "id": "memory-evolves",
+       "title": "How memory learned to keep up",
+       "href": "/courses/coa/memory-evolves",
+       "minutes": 25
+      },
+      {
+       "id": "cpu-on-a-chip",
+       "title": "A whole processor on one chip",
+       "href": "/courses/coa/cpu-on-a-chip",
+       "minutes": 25
+      },
+      {
+       "id": "the-power-wall",
+       "title": "Why clocks stopped rising",
+       "href": "/courses/coa/the-power-wall",
+       "minutes": 25
+      }
+     ],
+     "at": [
+      1770,
+      75
+     ]
+    },
+    {
+     "id": "14-inside-todays-cpu",
+     "title": "Extra: today's CPU",
+     "written": true,
+     "lessons": [
+      {
+       "id": "many-at-once",
+       "title": "Several instructions in one cycle",
+       "href": "/courses/coa/many-at-once",
+       "minutes": 25
+      },
+      {
+       "id": "out-of-order",
+       "title": "Overtaking inside the core",
+       "href": "/courses/coa/out-of-order",
+       "minutes": 25
+      },
+      {
+       "id": "guessing-ahead",
+       "title": "Guessing the way",
+       "href": "/courses/coa/guessing-ahead",
+       "minutes": 25
+      },
+      {
+       "id": "vectors",
+       "title": "One instruction, many numbers",
+       "href": "/courses/coa/vectors",
+       "minutes": 20
+      },
+      {
+       "id": "many-cores",
+       "title": "Many cores, one memory",
+       "href": "/courses/coa/many-cores",
+       "minutes": 25
+      },
+      {
+       "id": "big-and-small-cores",
+       "title": "Large cores and small ones",
+       "href": "/courses/coa/big-and-small-cores",
+       "minutes": 20
+      },
+      {
+       "id": "many-kinds-of-parallel",
+       "title": "The many kinds of parallel",
+       "href": "/courses/coa/many-kinds-of-parallel",
+       "minutes": 25
+      }
+     ],
+     "at": [
+      2044,
+      75
+     ]
+    },
+    {
+     "id": "15-inside-a-gpu",
+     "title": "Extra: the GPU",
+     "written": true,
+     "lessons": [
+      {
+       "id": "triangle-to-pixels",
+       "title": "From a triangle to a picture",
+       "href": "/courses/coa/triangle-to-pixels",
+       "minutes": 25
+      },
+      {
+       "id": "fixed-to-programmable",
+       "title": "From fixed circuits to small programs",
+       "href": "/courses/coa/fixed-to-programmable",
+       "minutes": 20
+      },
+      {
+       "id": "lanes-and-warps",
+       "title": "Thousands of lanes, one voice",
+       "href": "/courses/coa/lanes-and-warps",
+       "minutes": 25
+      },
+      {
+       "id": "when-lanes-disagree",
+       "title": "When the lanes disagree",
+       "href": "/courses/coa/when-lanes-disagree",
+       "minutes": 20
+      },
+      {
+       "id": "ai-and-matrices",
+       "title": "Matrices, and a grid that eats them",
+       "href": "/courses/coa/ai-and-matrices",
+       "minutes": 25
+      },
+      {
+       "id": "cpu-gpu-or-npu",
+       "title": "CPU, GPU or NPU?",
+       "href": "/courses/coa/cpu-gpu-or-npu",
+       "minutes": 20
+      }
+     ],
+     "at": [
+      2318,
+      75
+     ]
+    },
+    {
+     "id": "16-memory-today",
+     "title": "Extra: memory today",
+     "written": true,
+     "lessons": [
+      {
+       "id": "dram-today",
+       "title": "Inside a memory chip",
+       "href": "/courses/coa/dram-today",
+       "minutes": 25
+      },
+      {
+       "id": "the-cost-of-moving",
+       "title": "Adding is cheap, fetching is not",
+       "href": "/courses/coa/the-cost-of-moving",
+       "minutes": 20
+      },
+      {
+       "id": "flash-and-ssd",
+       "title": "The memory that stays, and wears out",
+       "href": "/courses/coa/flash-and-ssd",
+       "minutes": 25
+      },
+      {
+       "id": "when-memory-fails",
+       "title": "When memory fails",
+       "href": "/courses/coa/when-memory-fails",
+       "minutes": 30
+      }
+     ],
+     "at": [
+      2592,
+      75
+     ]
+    },
+    {
+     "id": "17-how-a-chip-is-made",
+     "title": "Extra: making chips",
+     "written": true,
+     "lessons": [
+      {
+       "id": "transistor-today",
+       "title": "The transistor today",
+       "href": "/courses/coa/transistor-today",
+       "minutes": 20
+      },
+      {
+       "id": "sand-to-chip",
+       "title": "From sand to chip",
+       "href": "/courses/coa/sand-to-chip",
+       "minutes": 25
+      },
+      {
+       "id": "chiplets",
+       "title": "One processor, several chips",
+       "href": "/courses/coa/chiplets",
+       "minutes": 20
+      }
+     ],
+     "at": [
+      2866,
+      75
+     ]
+    },
+    {
+     "id": "18-todays-computer",
+     "title": "Extra: today's computer",
+     "written": true,
+     "lessons": [
+      {
+       "id": "open-a-laptop",
+       "title": "From a laptop to one transistor",
+       "href": "/courses/coa/open-a-laptop",
+       "minutes": 25
+      },
+      {
+       "id": "system-on-a-chip",
+       "title": "What an app wakes on the chip",
+       "href": "/courses/coa/system-on-a-chip",
+       "minutes": 25
+      },
+      {
+       "id": "power-button",
+       "title": "What happens after the power button",
+       "href": "/courses/coa/power-button",
+       "minutes": 25
+      },
+      {
+       "id": "key-to-pixel",
+       "title": "From a key to a letter on the screen",
+       "href": "/courses/coa/key-to-pixel",
+       "minutes": 25
+      },
+      {
+       "id": "phone-to-supercomputer",
+       "title": "From your wrist to a hall of computers",
+       "href": "/courses/coa/phone-to-supercomputer",
+       "minutes": 25
+      },
+      {
+       "id": "the-whole-story",
+       "title": "The whole story",
+       "href": "/courses/coa/the-whole-story",
+       "minutes": 25
+      }
+     ],
+     "at": [
+      3140,
+      75
      ]
     }
    ]
@@ -2160,59 +3093,121 @@
    "short": "DBMS",
    "stream": "core-cs",
    "color": "#22c55e",
+   "gate": true,
    "at": [
     1756,
     344
    ],
-   "lessons": 23,
-   "written": 0,
+   "lessons": 105,
+   "pyqs": 275,
+   "written": 19,
    "size": {
-    "w": 800,
+    "w": 4088,
     "h": 350
    },
    "links": [
     [
-     "z1",
-     "z2"
+     "01-why-databases",
+     "02-er-model"
     ],
     [
-     "z1",
+     "02-er-model",
+     "03-relational-model"
+    ],
+    [
+     "03-relational-model",
+     "04-relational-algebra"
+    ],
+    [
+     "04-relational-algebra",
+     "05-relational-calculus"
+    ],
+    [
+     "05-relational-calculus",
+     "07-functional-dependencies"
+    ],
+    [
+     "06-sql",
+     "15-beyond-relational"
+    ],
+    [
+     "07-functional-dependencies",
+     "08-normal-forms"
+    ],
+    [
+     "08-normal-forms",
+     "09-storage"
+    ],
+    [
+     "08-normal-forms",
+     "11-query-processing"
+    ],
+    [
+     "08-normal-forms",
      "z3"
     ],
     [
-     "z1",
-     "z5"
+     "09-storage",
+     "10-indexing"
     ],
     [
-     "z2",
-     "z4"
+     "10-indexing",
+     "06-sql"
+    ],
+    [
+     "11-query-processing",
+     "12-transactions"
+    ],
+    [
+     "12-transactions",
+     "13-concurrency-control"
+    ],
+    [
+     "13-concurrency-control",
+     "14-recovery"
+    ],
+    [
+     "15-beyond-relational",
+     "15-revision"
+    ],
+    [
+     "15-revision",
+     "16-inside-postgresql"
+    ],
+    [
+     "16-inside-postgresql",
+     "17-slow-queries"
+    ],
+    [
+     "17-slow-queries",
+     "18-crashes-many-users"
     ]
    ],
    "chapters": [
     {
-     "id": "z1",
-     "title": "Data models",
-     "written": false,
+     "id": "01-why-databases",
+     "title": "What a database is for",
+     "written": true,
      "lessons": [
       {
-       "id": "er-model",
-       "title": "ER model",
-       "href": "/courses/dbms/skill/er-model"
+       "id": "files-to-databases",
+       "title": "From files to a database",
+       "href": "/courses/dbms/files-to-databases",
+       "minutes": 30,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 1
       },
       {
-       "id": "er-to-relational",
-       "title": "ER to tables",
-       "href": "/courses/dbms/skill/er-to-relational"
-      },
-      {
-       "id": "relational-model",
-       "title": "Relational model",
-       "href": "/courses/dbms/skill/relational-model"
-      },
-      {
-       "id": "keys",
-       "title": "Keys",
-       "href": "/courses/dbms/skill/keys"
+       "id": "three-levels",
+       "title": "Three levels and data independence",
+       "href": "/courses/dbms/three-levels",
+       "minutes": 28,
+       "pyq": [
+        "db/er"
+       ],
+       "pyqs": 2
       }
      ],
      "zone": 1,
@@ -2222,45 +3217,484 @@
      ]
     },
     {
-     "id": "z2",
-     "title": "Query languages",
-     "written": false,
+     "id": "02-er-model",
+     "title": "The ER model",
+     "written": true,
      "lessons": [
       {
-       "id": "relational-algebra",
-       "title": "Relational algebra",
-       "href": "/courses/dbms/skill/relational-algebra"
+       "id": "entities-attributes",
+       "title": "Entities and attributes",
+       "href": "/courses/dbms/entities-attributes",
+       "minutes": 30,
+       "pyq": [
+        "db/er"
+       ],
+       "pyqs": 2
       },
       {
-       "id": "joins-division",
-       "title": "Joins & division",
-       "href": "/courses/dbms/skill/joins-division"
+       "id": "relationships",
+       "title": "Relationships: how many, and who must",
+       "href": "/courses/dbms/relationships",
+       "minutes": 45,
+       "pyq": [
+        "db/er"
+       ],
+       "pyqs": 2
       },
       {
-       "id": "relational-calculus",
-       "title": "Relational calculus",
-       "href": "/courses/dbms/skill/relational-calculus"
+       "id": "weak-entities",
+       "title": "Weak entity sets",
+       "href": "/courses/dbms/weak-entities",
+       "minutes": 28,
+       "pyq": [
+        "db/er"
+       ],
+       "pyqs": 2
       },
       {
-       "id": "sql",
-       "title": "SQL",
-       "href": "/courses/dbms/skill/sql"
+       "id": "extended-er",
+       "title": "Kinds of things: ISA and aggregation",
+       "href": "/courses/dbms/extended-er",
+       "minutes": 28
       },
       {
-       "id": "sql-aggregation",
-       "title": "Aggregation & grouping",
-       "href": "/courses/dbms/skill/sql-aggregation"
+       "id": "er-to-tables",
+       "title": "From the diagram to tables",
+       "href": "/courses/dbms/er-to-tables",
+       "minutes": 36,
+       "pyq": [
+        "db/er"
+       ],
+       "pyqs": 1
       },
       {
-       "id": "nested-queries",
-       "title": "Nested queries",
-       "href": "/courses/dbms/skill/nested-queries"
+       "id": "fewest-tables",
+       "title": "The fewest tables",
+       "href": "/courses/dbms/fewest-tables",
+       "minutes": 34,
+       "pyq": [
+        "db/er"
+       ],
+       "pyqs": 5
+      }
+     ],
+     "zone": 1,
+     "at": [
+      400,
+      175
+     ]
+    },
+    {
+     "id": "03-relational-model",
+     "title": "The relational model",
+     "written": true,
+     "lessons": [
+      {
+       "id": "relations",
+       "title": "Relations, rows and NULL",
+       "href": "/courses/dbms/relations",
+       "minutes": 28,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "keys",
+       "title": "Keys: how to name a row",
+       "href": "/courses/dbms/keys",
+       "minutes": 28,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 3
+      },
+      {
+       "id": "foreign-keys",
+       "title": "Foreign keys and integrity",
+       "href": "/courses/dbms/foreign-keys",
+       "minutes": 34,
+       "pyq": [
+        "db/er",
+        "db/ra",
+        "db/sql"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "referential-actions",
+       "title": "Referential actions: cascade and set null",
+       "href": "/courses/dbms/referential-actions",
+       "minutes": 26,
+       "pyq": [
+        "db/ra",
+        "db/sql"
+       ],
+       "pyqs": 3
+      }
+     ],
+     "zone": 1,
+     "at": [
+      674,
+      175
+     ]
+    },
+    {
+     "id": "04-relational-algebra",
+     "title": "Relational algebra",
+     "written": true,
+     "lessons": [
+      {
+       "id": "select-project",
+       "title": "Selection and projection",
+       "href": "/courses/dbms/select-project",
+       "minutes": 30,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 3
+      },
+      {
+       "id": "set-operations",
+       "title": "Union, difference, intersection and rename",
+       "href": "/courses/dbms/set-operations",
+       "minutes": 32,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "joins",
+       "title": "Products and joins",
+       "href": "/courses/dbms/joins",
+       "minutes": 38,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "join-sizes",
+       "title": "How large can a join be?",
+       "href": "/courses/dbms/join-sizes",
+       "minutes": 26,
+       "pyq": [
+        "db/normalization",
+        "db/ra"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "outer-joins",
+       "title": "Outer joins",
+       "href": "/courses/dbms/outer-joins",
+       "minutes": 28,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "division",
+       "title": "Division: “for all”",
+       "href": "/courses/dbms/division",
+       "minutes": 30,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "writing-queries",
+       "title": "From English to algebra",
+       "href": "/courses/dbms/writing-queries",
+       "minutes": 36,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 9
+      },
+      {
+       "id": "reading-queries",
+       "title": "From algebra to English",
+       "href": "/courses/dbms/reading-queries",
+       "minutes": 28,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "extended-algebra",
+       "title": "Grouping, and what algebra cannot say",
+       "href": "/courses/dbms/extended-algebra",
+       "minutes": 28,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 3
+      }
+     ],
+     "zone": 1,
+     "at": [
+      948,
+      175
+     ]
+    },
+    {
+     "id": "05-relational-calculus",
+     "title": "Relational calculus",
+     "written": true,
+     "lessons": [
+      {
+       "id": "tuple-calculus",
+       "title": "Tuple relational calculus",
+       "href": "/courses/dbms/tuple-calculus",
+       "minutes": 30,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 3
+      },
+      {
+       "id": "for-all",
+       "title": "“For all” in calculus",
+       "href": "/courses/dbms/for-all",
+       "minutes": 28,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 3
+      },
+      {
+       "id": "safe-queries",
+       "title": "Domain calculus and safe queries",
+       "href": "/courses/dbms/safe-queries",
+       "minutes": 30,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 5
+      }
+     ],
+     "zone": 1,
+     "at": [
+      1222,
+      175
+     ]
+    },
+    {
+     "id": "07-functional-dependencies",
+     "title": "Functional dependencies",
+     "written": true,
+     "lessons": [
+      {
+       "id": "why-redundancy-hurts",
+       "title": "Redundancy and its three anomalies",
+       "href": "/courses/dbms/why-redundancy-hurts",
+       "minutes": 24
+      },
+      {
+       "id": "dependencies",
+       "title": "Functional dependencies",
+       "href": "/courses/dbms/dependencies",
+       "minutes": 30,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "armstrong",
+       "title": "Armstrong's axioms",
+       "href": "/courses/dbms/armstrong",
+       "minutes": 32,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 3
+      },
+      {
+       "id": "closure",
+       "title": "The closure of a set of attributes",
+       "href": "/courses/dbms/closure",
+       "minutes": 34,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 6
+      },
+      {
+       "id": "candidate-keys",
+       "title": "All candidate keys",
+       "href": "/courses/dbms/candidate-keys",
+       "minutes": 34,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "counting-superkeys",
+       "title": "Counting superkeys",
+       "href": "/courses/dbms/counting-superkeys",
+       "minutes": 26,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "minimal-cover",
+       "title": "Equivalent sets and the minimal cover",
+       "href": "/courses/dbms/minimal-cover",
+       "minutes": 30,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 1
+      }
+     ],
+     "zone": 1,
+     "at": [
+      1496,
+      175
+     ]
+    },
+    {
+     "id": "08-normal-forms",
+     "title": "Normal forms",
+     "written": true,
+     "lessons": [
+      {
+       "id": "first-second-form",
+       "title": "First and second normal form",
+       "href": "/courses/dbms/first-second-form",
+       "minutes": 32,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 7
+      },
+      {
+       "id": "third-form",
+       "title": "Third normal form",
+       "href": "/courses/dbms/third-form",
+       "minutes": 30,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "bcnf",
+       "title": "Boyce-Codd normal form",
+       "href": "/courses/dbms/bcnf",
+       "minutes": 28,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "highest-form",
+       "title": "The highest normal form of a table",
+       "href": "/courses/dbms/highest-form",
+       "minutes": 30,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 7
+      },
+      {
+       "id": "lossless-join",
+       "title": "Lossless decomposition",
+       "href": "/courses/dbms/lossless-join",
+       "minutes": 32,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "dependency-preservation",
+       "title": "Dependency preservation",
+       "href": "/courses/dbms/dependency-preservation",
+       "minutes": 28,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "decomposition",
+       "title": "Decomposing into 3NF and BCNF",
+       "href": "/courses/dbms/decomposition",
+       "minutes": 32,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 6
+      },
+      {
+       "id": "multivalued",
+       "title": "Multivalued dependencies, 4NF and 5NF",
+       "href": "/courses/dbms/multivalued",
+       "minutes": 30,
+       "pyq": [
+        "db/normalization"
+       ],
+       "pyqs": 1
+      }
+     ],
+     "zone": 1,
+     "at": [
+      1770,
+      175
+     ]
+    },
+    {
+     "id": "11-query-processing",
+     "title": "What a query costs",
+     "written": true,
+     "lessons": [
+      {
+       "id": "estimating-sizes",
+       "title": "Estimating sizes",
+       "href": "/courses/dbms/estimating-sizes",
+       "minutes": 34,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "nested-loop-joins",
+       "title": "Nested loop joins",
+       "href": "/courses/dbms/nested-loop-joins",
+       "minutes": 40,
+       "pyq": [
+        "db/ra",
+        "db/indexing"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "optimisation",
+       "title": "Better plans: rewriting the tree",
+       "href": "/courses/dbms/optimisation",
+       "minutes": 40,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 1
       }
      ],
      "zone": 2,
      "at": [
-      400,
-      285
+      2044,
+      175
      ]
     },
     {
@@ -2296,72 +3730,635 @@
      ],
      "zone": 3,
      "at": [
-      400,
-      175
+      2044,
+      65
      ]
     },
     {
-     "id": "z4",
-     "title": "Transactions",
-     "written": false,
+     "id": "12-transactions",
+     "title": "Transactions and schedules",
+     "written": true,
      "lessons": [
       {
-       "id": "transactions",
-       "title": "Transactions",
-       "href": "/courses/dbms/skill/transactions"
+       "id": "acid",
+       "title": "Transactions and ACID",
+       "href": "/courses/dbms/acid",
+       "minutes": 30,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 5
       },
       {
-       "id": "serializability",
-       "title": "Serializability",
-       "href": "/courses/dbms/skill/serializability"
+       "id": "anomalies",
+       "title": "What goes wrong when transactions mix",
+       "href": "/courses/dbms/anomalies",
+       "minutes": 28,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "conflicts",
+       "title": "Schedules and conflicts",
+       "href": "/courses/dbms/conflicts",
+       "minutes": 28,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "conflict-serializability",
+       "title": "The precedence graph",
+       "href": "/courses/dbms/conflict-serializability",
+       "minutes": 38,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 13
+      },
+      {
+       "id": "counting-schedules",
+       "title": "Counting schedules",
+       "href": "/courses/dbms/counting-schedules",
+       "minutes": 26,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "view-serializability",
+       "title": "View serializability",
+       "href": "/courses/dbms/view-serializability",
+       "minutes": 26
       },
       {
        "id": "recoverability",
-       "title": "Recoverable schedules",
-       "href": "/courses/dbms/skill/recoverability"
-      },
-      {
-       "id": "concurrency-control",
-       "title": "Concurrency control",
-       "href": "/courses/dbms/skill/concurrency-control"
-      },
-      {
-       "id": "recovery",
-       "title": "Logging & recovery",
-       "href": "/courses/dbms/skill/recovery"
+       "title": "Recoverable, cascadeless, strict",
+       "href": "/courses/dbms/recoverability",
+       "minutes": 34,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 6
       }
      ],
      "zone": 4,
      "at": [
-      674,
-      285
+      2318,
+      175
      ]
     },
     {
-     "id": "z5",
-     "title": "Storage & indexing",
-     "written": false,
+     "id": "13-concurrency-control",
+     "title": "Concurrency control",
+     "written": true,
      "lessons": [
       {
-       "id": "file-organization",
-       "title": "File organisation",
-       "href": "/courses/dbms/skill/file-organization"
+       "id": "locks",
+       "title": "Shared and exclusive locks",
+       "href": "/courses/dbms/locks",
+       "minutes": 34,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 1
       },
       {
-       "id": "b-trees",
-       "title": "B-trees",
-       "href": "/courses/dbms/skill/b-trees"
+       "id": "two-phase-locking",
+       "title": "Two-phase locking",
+       "href": "/courses/dbms/two-phase-locking",
+       "minutes": 38,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 2
       },
       {
-       "id": "bplus-trees",
-       "title": "B+ trees",
-       "href": "/courses/dbms/skill/bplus-trees"
+       "id": "deadlocks",
+       "title": "Deadlocks: detect, prevent, time out",
+       "href": "/courses/dbms/deadlocks",
+       "minutes": 40,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "timestamp-ordering",
+       "title": "Timestamp ordering and Thomas’ rule",
+       "href": "/courses/dbms/timestamp-ordering",
+       "minutes": 36,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 2
+      }
+     ],
+     "zone": 4,
+     "at": [
+      2592,
+      175
+     ]
+    },
+    {
+     "id": "14-recovery",
+     "title": "Recovery",
+     "written": true,
+     "lessons": [
+      {
+       "id": "write-ahead-log",
+       "title": "Failures and the write-ahead log",
+       "href": "/courses/dbms/write-ahead-log",
+       "minutes": 30
+      },
+      {
+       "id": "undo-redo",
+       "title": "Undo and redo",
+       "href": "/courses/dbms/undo-redo",
+       "minutes": 38,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "checkpoints",
+       "title": "Checkpoints",
+       "href": "/courses/dbms/checkpoints",
+       "minutes": 30,
+       "pyq": [
+        "db/transactions"
+       ],
+       "pyqs": 1
+      }
+     ],
+     "zone": 4,
+     "at": [
+      2866,
+      175
+     ]
+    },
+    {
+     "id": "09-storage",
+     "title": "Files on the disk",
+     "written": true,
+     "lessons": [
+      {
+       "id": "disks-and-pages",
+       "title": "Disks, SSDs and pages",
+       "href": "/courses/dbms/disks-and-pages",
+       "minutes": 30,
+       "pyq": [
+        "db/indexing"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "records-in-blocks",
+       "title": "Records in blocks",
+       "href": "/courses/dbms/records-in-blocks",
+       "minutes": 30
+      },
+      {
+       "id": "file-organisations",
+       "title": "Heap, sorted and hashed files",
+       "href": "/courses/dbms/file-organisations",
+       "minutes": 32,
+       "pyq": [
+        "db/indexing"
+       ],
+       "pyqs": 1
       }
      ],
      "zone": 5,
      "at": [
-      400,
-      65
+      2044,
+      285
+     ]
+    },
+    {
+     "id": "10-indexing",
+     "title": "Indexes",
+     "written": true,
+     "lessons": [
+      {
+       "id": "index-kinds",
+       "title": "Primary, clustered, secondary; dense and sparse",
+       "href": "/courses/dbms/index-kinds",
+       "minutes": 32,
+       "pyq": [
+        "db/indexing"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "index-sizes",
+       "title": "Index size and multilevel indexes",
+       "href": "/courses/dbms/index-sizes",
+       "minutes": 30,
+       "pyq": [
+        "db/indexing"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "b-trees",
+       "title": "B-trees",
+       "href": "/courses/dbms/b-trees",
+       "minutes": 44,
+       "pyq": [
+        "db/indexing"
+       ],
+       "pyqs": 5
+      },
+      {
+       "id": "b-tree-deletion",
+       "title": "Deleting from a B-tree",
+       "href": "/courses/dbms/b-tree-deletion",
+       "minutes": 34,
+       "pyq": [
+        "db/indexing"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "bplus-trees",
+       "title": "B+ tree structure and order",
+       "href": "/courses/dbms/bplus-trees",
+       "minutes": 48,
+       "pyq": [
+        "db/indexing"
+       ],
+       "pyqs": 13
+      },
+      {
+       "id": "bplus-search",
+       "title": "Searching a B+ tree",
+       "href": "/courses/dbms/bplus-search",
+       "minutes": 42,
+       "pyq": [
+        "db/indexing"
+       ],
+       "pyqs": 7
+      },
+      {
+       "id": "bplus-insertion",
+       "title": "Inserting into a B+ tree",
+       "href": "/courses/dbms/bplus-insertion",
+       "minutes": 44,
+       "pyq": [
+        "db/indexing"
+       ],
+       "pyqs": 10
+      },
+      {
+       "id": "bplus-deletion",
+       "title": "Deleting from a B+ tree",
+       "href": "/courses/dbms/bplus-deletion",
+       "minutes": 32,
+       "pyq": [
+        "db/indexing"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "hash-indexes",
+       "title": "Hash indexes",
+       "href": "/courses/dbms/hash-indexes",
+       "minutes": 30,
+       "pyq": [
+        "db/indexing"
+       ],
+       "pyqs": 1
+      }
+     ],
+     "zone": 5,
+     "at": [
+      2318,
+      285
+     ]
+    },
+    {
+     "id": "06-sql",
+     "title": "SQL",
+     "written": true,
+     "lessons": [
+      {
+       "id": "how-a-query-runs",
+       "title": "The order a query runs in",
+       "href": "/courses/sql/how-a-query-runs?in=dbms",
+       "minutes": 45,
+       "pyq": [
+        "db/sql"
+       ]
+      },
+      {
+       "id": "null-logic",
+       "title": "NULL, three answers and duplicates",
+       "href": "/courses/sql/null-logic?in=dbms",
+       "minutes": 50,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "inner-join",
+       "title": "Joining two tables",
+       "href": "/courses/sql/inner-join?in=dbms",
+       "minutes": 45,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 3
+      },
+      {
+       "id": "outer-joins",
+       "title": "LEFT, RIGHT and FULL JOIN",
+       "href": "/courses/sql/outer-joins?in=dbms",
+       "minutes": 50,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "group-by",
+       "title": "GROUP BY: one row for each value",
+       "href": "/courses/sql/group-by?in=dbms",
+       "minutes": 55,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "having",
+       "title": "HAVING against WHERE",
+       "href": "/courses/sql/having?in=dbms",
+       "minutes": 55,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "scalar-subqueries",
+       "title": "A query as one value or as a table",
+       "href": "/courses/sql/scalar-subqueries?in=dbms",
+       "minutes": 45,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "in-any-all",
+       "title": "IN, ANY and ALL",
+       "href": "/courses/sql/in-any-all?in=dbms",
+       "minutes": 60,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 10
+      },
+      {
+       "id": "correlated-and-exists",
+       "title": "Correlated subqueries and EXISTS",
+       "href": "/courses/sql/correlated-and-exists?in=dbms",
+       "minutes": 60,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 7
+      },
+      {
+       "id": "for-all",
+       "title": "“For all”: division in SQL",
+       "href": "/courses/sql/for-all?in=dbms",
+       "minutes": 50,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "set-operations",
+       "title": "UNION, INTERSECT and EXCEPT",
+       "href": "/courses/sql/set-operations?in=dbms",
+       "minutes": 50,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "with-queries",
+       "title": "WITH: a query in steps",
+       "href": "/courses/sql/with-queries?in=dbms",
+       "minutes": 55,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "algebra-to-sql",
+       "title": "One question in algebra, calculus and SQL",
+       "href": "/courses/sql/algebra-to-sql?in=dbms",
+       "minutes": 45,
+       "pyq": [
+        "db/sql"
+       ]
+      },
+      {
+       "id": "constraints",
+       "title": "Constraints: rules the table keeps",
+       "href": "/courses/sql/constraints?in=dbms",
+       "minutes": 45,
+       "pyq": [
+        "db/sql"
+       ]
+      },
+      {
+       "id": "foreign-keys",
+       "title": "Foreign keys and what a delete does",
+       "href": "/courses/sql/foreign-keys?in=dbms",
+       "minutes": 50,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "insert-update-delete",
+       "title": "INSERT, UPDATE, DELETE, MERGE",
+       "href": "/courses/sql/insert-update-delete?in=dbms",
+       "minutes": 55,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 1
+      }
+     ],
+     "at": [
+      2592,
+      285
+     ]
+    },
+    {
+     "id": "15-beyond-relational",
+     "title": "Beyond one relational server",
+     "written": true,
+     "lessons": [
+      {
+       "id": "distributed",
+       "title": "Many machines: partitions, copies, commit",
+       "href": "/courses/dbms/distributed",
+       "minutes": 45
+      },
+      {
+       "id": "nosql",
+       "title": "Key-value, document, wide-column, graph",
+       "href": "/courses/dbms/nosql",
+       "minutes": 30
+      },
+      {
+       "id": "lsm-and-columns",
+       "title": "LSM trees and column stores",
+       "href": "/courses/dbms/lsm-and-columns",
+       "minutes": 40
+      },
+      {
+       "id": "warehouses",
+       "title": "Data warehouses and cubes",
+       "href": "/courses/dbms/warehouses",
+       "minutes": 35
+      }
+     ],
+     "at": [
+      2866,
+      285
+     ]
+    },
+    {
+     "id": "15-revision",
+     "title": "Revision",
+     "written": true,
+     "lessons": [
+      {
+       "id": "timed-tests",
+       "title": "Timed tests with new questions",
+       "href": "/courses/dbms/timed-tests",
+       "minutes": 150
+      }
+     ],
+     "at": [
+      3140,
+      285
+     ]
+    },
+    {
+     "id": "16-inside-postgresql",
+     "title": "Extra: inside PostgreSQL",
+     "written": true,
+     "lessons": [
+      {
+       "id": "life-of-a-query",
+       "title": "The life of a query",
+       "href": "/courses/dbms/life-of-a-query",
+       "minutes": 26
+      },
+      {
+       "id": "buffer-manager",
+       "title": "The buffer manager",
+       "href": "/courses/dbms/buffer-manager",
+       "minutes": 28
+      }
+     ],
+     "at": [
+      3414,
+      285
+     ]
+    },
+    {
+     "id": "17-slow-queries",
+     "title": "Extra: slow queries",
+     "written": true,
+     "lessons": [
+      {
+       "id": "reading-explain",
+       "title": "Reading EXPLAIN",
+       "href": "/courses/dbms/reading-explain",
+       "minutes": 30
+      },
+      {
+       "id": "external-sorting",
+       "title": "External merge sort",
+       "href": "/courses/dbms/external-sorting",
+       "minutes": 28
+      },
+      {
+       "id": "sort-hash-joins",
+       "title": "Sort-merge and hash join",
+       "href": "/courses/dbms/sort-hash-joins",
+       "minutes": 35
+      },
+      {
+       "id": "choosing-indexes",
+       "title": "Choosing indexes",
+       "href": "/courses/dbms/choosing-indexes",
+       "minutes": 34
+      }
+     ],
+     "at": [
+      3688,
+      285
+     ]
+    },
+    {
+     "id": "18-crashes-many-users",
+     "title": "Extra: crashes and many users",
+     "written": true,
+     "lessons": [
+      {
+       "id": "mvcc",
+       "title": "Many versions: MVCC and snapshot isolation",
+       "href": "/courses/dbms/mvcc",
+       "minutes": 42
+      },
+      {
+       "id": "isolation-levels",
+       "title": "Isolation levels, phantoms and index locks",
+       "href": "/courses/dbms/isolation-levels",
+       "minutes": 40
+      },
+      {
+       "id": "granularity",
+       "title": "Multiple granularity and intention locks",
+       "href": "/courses/dbms/granularity",
+       "minutes": 30
+      },
+      {
+       "id": "aries",
+       "title": "ARIES in three passes",
+       "href": "/courses/dbms/aries",
+       "minutes": 36
+      },
+      {
+       "id": "backups",
+       "title": "Shadow paging, backups and disk loss",
+       "href": "/courses/dbms/backups",
+       "minutes": 30
+      }
+     ],
+     "at": [
+      3962,
+      285
      ]
     }
    ]

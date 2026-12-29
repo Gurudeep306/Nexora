@@ -1,0 +1,147 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "The free seat that nobody can see",
+  "hint": "S3-42 is free. Watch what one NULL does to it.",
+  "data": {
+    "db": "railway",
+    "asks": {
+      "s": "SELECT seat_no, class FROM seat WHERE train_no = 29311 ORDER BY seat_no",
+      "l": "SELECT seat_no, status FROM booking WHERE train_no = 29311 ORDER BY pnr",
+      "ok": "SELECT seat_no, status FROM booking WHERE train_no = 29311 AND seat_no IS NOT NULL ORDER BY pnr",
+      "none": "SELECT seat_no FROM seat\nWHERE train_no = 29311\n  AND seat_no NOT IN (\n    SELECT seat_no FROM booking\n    WHERE train_no = 29311)",
+      "one": "SELECT seat_no FROM seat\nWHERE train_no = 29311\n  AND seat_no NOT IN (\n    SELECT seat_no FROM booking\n    WHERE train_no = 29311\n      AND seat_no IS NOT NULL)"
+    },
+    "steps": [
+      {
+        "title": "Two seats, two bookings",
+        "text": "Which seat of train 29311 is free? The list holds S3-41, and a cancelled booking that has no seat: NULL.",
+        "sql": "SELECT seat_no FROM seat\nWHERE train_no = 29311\n  AND seat_no NOT IN (\n    SELECT seat_no FROM booking\n    WHERE train_no = 29311)",
+        "lit": [
+          "(\n    SELECT seat_no FROM booking\n    WHERE train_no = 29311)"
+        ],
+        "show": [
+          {
+            "of": "s",
+            "name": "seat"
+          },
+          {
+            "of": "l",
+            "name": "the list",
+            "lit": {
+              "seat_no": "seen"
+            }
+          }
+        ]
+      },
+      {
+        "title": "S3-41 is on the list",
+        "text": "The first comparison finds it. NOT IN is false, and the seat goes.",
+        "sql": "SELECT seat_no FROM seat\nWHERE train_no = 29311\n  AND seat_no NOT IN (\n    SELECT seat_no FROM booking\n    WHERE train_no = 29311)",
+        "lit": [
+          "NOT IN"
+        ],
+        "show": [
+          {
+            "of": "s",
+            "name": "seat",
+            "lit": {
+              "S3-41.seat_no": "now"
+            },
+            "marks": {
+              "S3-41": "no"
+            }
+          },
+          {
+            "of": "l",
+            "name": "the list",
+            "lit": {
+              "S3-41.seat_no": "now"
+            }
+          }
+        ],
+        "links": [
+          [
+            "s:S3-41",
+            "l:S3-41"
+          ]
+        ],
+        "result": "taken"
+      },
+      {
+        "title": "S3-42 is not S3-41. And NULL?",
+        "text": "NOT IN means: different from every value of the list. Different from S3-41: true. Different from NULL: not known.",
+        "sql": "SELECT seat_no FROM seat\nWHERE train_no = 29311\n  AND seat_no NOT IN (\n    SELECT seat_no FROM booking\n    WHERE train_no = 29311)",
+        "lit": [
+          "NOT IN"
+        ],
+        "show": [
+          {
+            "of": "s",
+            "name": "seat",
+            "lit": {
+              "S3-42.seat_no": "now"
+            },
+            "marks": {
+              "S3-41": "no",
+              "S3-42": "unknown"
+            }
+          },
+          {
+            "of": "l",
+            "name": "the list",
+            "lit": {
+              "NULL.seat_no": "bad"
+            }
+          }
+        ],
+        "links": [
+          [
+            "s:S3-42",
+            "l:NULL"
+          ]
+        ],
+        "result": "true AND unknown = unknown"
+      },
+      {
+        "title": "The answer is empty",
+        "text": "WHERE lets only true pass. One NULL on the list, and NOT IN gives nothing at all, without any message.",
+        "sql": "SELECT seat_no FROM seat\nWHERE train_no = 29311\n  AND seat_no NOT IN (\n    SELECT seat_no FROM booking\n    WHERE train_no = 29311)",
+        "show": [
+          {
+            "of": "none",
+            "name": "the answer"
+          }
+        ],
+        "result": "no free seat, although there is one"
+      },
+      {
+        "title": "Take the NULLs off the list",
+        "text": "Now every comparison is known, and S3-42 is found.",
+        "sql": "SELECT seat_no FROM seat\nWHERE train_no = 29311\n  AND seat_no NOT IN (\n    SELECT seat_no FROM booking\n    WHERE train_no = 29311\n      AND seat_no IS NOT NULL)",
+        "lit": [
+          "AND seat_no IS NOT NULL"
+        ],
+        "show": [
+          {
+            "of": "s",
+            "name": "seat",
+            "marks": {
+              "S3-41": "no",
+              "S3-42": "yes"
+            }
+          },
+          {
+            "of": "ok",
+            "name": "the list"
+          },
+          {
+            "of": "one",
+            "name": "the answer"
+          }
+        ],
+        "result": "S3-42"
+      }
+    ]
+  }
+}

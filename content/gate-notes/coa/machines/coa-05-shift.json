@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "alu/shift",
+ "title": "Shift by any number in three rows",
+ "hint": "Every distance takes the same time.",
+ "wide": true,
+ "data": {
+  "n": 8,
+  "word": 178,
+  "by": 5,
+  "kind": "right"
+ }
+}

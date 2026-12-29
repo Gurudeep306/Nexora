@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Out, and not straight back",
+  "hint": "Four of the ten ways end where they began.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "all ways",
+      "no way back"
+    ],
+    "asks": {
+      "a": "SELECT t1.from_code AS a,\n       t1.to_code AS via,\n       t2.to_code AS b\nFROM train t1\nJOIN train t2 ON t2.from_code = t1.to_code",
+      "b": "SELECT t1.from_code AS a,\n       t1.to_code AS via,\n       t2.to_code AS b\nFROM train t1\nJOIN train t2 ON t2.from_code = t1.to_code\nWHERE t2.to_code <> t1.from_code"
+    },
+    "lit": [
+      [
+        "t2.from_code = t1.to_code"
+      ],
+      [
+        "t2.to_code <> t1.from_code"
+      ]
+    ],
+    "say": [
+      "Only the place of the change is compared. Delhi to Jaipur to Delhi is a way too.",
+      "One more condition: the end is not the beginning.",
+      "The join does not know what a sensible journey is. You have to say it."
+    ]
+  }
+}

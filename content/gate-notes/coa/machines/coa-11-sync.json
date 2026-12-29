@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "arbiter/sync",
+ "title": "A trip with one clock for all",
+ "hint": "Make the memory faster or slower.",
+ "wide": true,
+ "data": {
+  "wait": 2
+ }
+}

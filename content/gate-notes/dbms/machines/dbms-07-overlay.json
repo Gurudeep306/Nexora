@@ -1,0 +1,34 @@
+{
+  "kind": "database",
+  "view": "dependencies/overlay",
+  "title": "Two rows, one promise",
+  "hint": "Watch which column is forced and which ones are free.",
+  "data": {
+    "cols": [
+      "pid",
+      "pname",
+      "train_no"
+    ],
+    "fd": "pid -> pname",
+    "one": [
+      2,
+      "Ravi Kumar",
+      29101
+    ],
+    "same": [
+      2,
+      "Ravi Kumar",
+      29311
+    ],
+    "not": [
+      2,
+      "Zoya Sheikh",
+      29311
+    ],
+    "other": [
+      6,
+      "Ravi Kumar",
+      29101
+    ]
+  }
+}

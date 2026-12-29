@@ -1,0 +1,20 @@
+{
+ "kind": "computer",
+ "view": "pipeline/cpi",
+ "title": "Two causes",
+ "data": {
+  "stages": 5,
+  "parts": [
+   {
+    "name": "LOAD, then use",
+    "share": 10,
+    "lost": 1
+   },
+   {
+    "name": "Branches",
+    "share": 20,
+    "lost": 2
+   }
+  ]
+ }
+}

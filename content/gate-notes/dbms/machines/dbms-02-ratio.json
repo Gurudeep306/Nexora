@@ -1,0 +1,47 @@
+{
+  "kind": "database",
+  "view": "er/ratio",
+  "title": "Which line breaks the rule?",
+  "hint": "Try all four ratios. Then type lines of your own, such as 4101-Asha.",
+  "wide": true,
+  "data": {
+    "ratio": "N:1",
+    "ask": "ratio",
+    "pairs": [
+      [
+        "4101",
+        "Asha"
+      ],
+      [
+        "4102",
+        "Asha"
+      ],
+      [
+        "4104",
+        "Ravi"
+      ],
+      [
+        "4102",
+        "Ravi"
+      ]
+    ],
+    "tries": [
+      "4101-Asha, 4102-Ravi, 4104-Zoya",
+      "4101-Asha, 4101-Ravi, 4101-Zoya"
+    ],
+    "left": [
+      "4101",
+      "4102",
+      "4104"
+    ],
+    "right": [
+      "Asha",
+      "Ravi",
+      "Zoya"
+    ],
+    "names": [
+      "booking",
+      "passenger"
+    ]
+  }
+}

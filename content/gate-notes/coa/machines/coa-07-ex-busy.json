@@ -1,0 +1,23 @@
+{
+ "kind": "computer",
+ "view": "pipeline/overlap",
+ "title": "Busy places",
+ "data": {
+  "item": "I",
+  "n": 4,
+  "stages": [
+   {
+    "v": "1",
+    "name": "1"
+   },
+   {
+    "v": "2",
+    "name": "2"
+   },
+   {
+    "v": "3",
+    "name": "3"
+   }
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "io/polling",
+ "title": "The loop that keeps looking",
+ "hint": "Press the key at another moment.",
+ "wide": true,
+ "data": {
+  "look": 40,
+  "work": 100
+ }
+}

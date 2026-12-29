@@ -1,0 +1,31 @@
+{
+ "kind": "computer",
+ "view": "cache/entry",
+ "title": "A full directory",
+ "data": {
+  "bits": 36,
+  "size": 131072,
+  "block": 32,
+  "ways": 8,
+  "extra": [
+   {
+    "name": "Valid",
+    "short": "V",
+    "bits": 1,
+    "why": "It says whether the line holds anything at all."
+   },
+   {
+    "name": "Dirty",
+    "short": "D",
+    "bits": 1,
+    "why": "Write back needs it: the line is newer than memory."
+   },
+   {
+    "name": "LRU",
+    "short": "R",
+    "bits": 3,
+    "why": "Three bits say which of 8 places in the queue the line has."
+   }
+  ]
+ }
+}

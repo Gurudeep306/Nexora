@@ -1,0 +1,42 @@
+{
+  "kind": "computer",
+  "view": "today/chain",
+  "title": "The last part of the start",
+  "wide": true,
+  "data": {
+    "jobs": [
+      {
+        "name": "Files",
+        "s": 2,
+        "needs": []
+      },
+      {
+        "name": "Sound",
+        "s": 1,
+        "needs": [
+          0
+        ]
+      },
+      {
+        "name": "Network",
+        "s": 3,
+        "needs": [
+          0
+        ]
+      },
+      {
+        "name": "Graphics",
+        "s": 1,
+        "needs": []
+      },
+      {
+        "name": "Windows",
+        "s": 2,
+        "needs": [
+          0,
+          3
+        ]
+      }
+    ]
+  }
+}

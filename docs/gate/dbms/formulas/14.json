@@ -1,0 +1,42 @@
+[
+  {
+    "id": "committed",
+    "name": "When a transaction counts after a crash",
+    "tex": "T \\text{ is committed} \\iff \\langle T, commit\\rangle \\text{ is on the disk}",
+    "when": "write-ahead logging is used; what its pages hold does not matter",
+    "wrong": "counting a commit record that was only in memory, or a page that is on the disk already",
+    "lesson": "write-ahead-log",
+    "derive": "fig-crash",
+    "example": "ex-paid"
+  },
+  {
+    "id": "write-ahead",
+    "name": "Write-ahead logging",
+    "tex": "\\text{log on the disk} \\ge \\text{last change of the page, before the page is written}",
+    "when": "before each write of a page; at a commit the log must reach the commit record",
+    "wrong": "asking for all records of the log before a page goes out",
+    "lesson": "write-ahead-log",
+    "derive": "fig-order",
+    "example": "ex-how-far"
+  },
+  {
+    "id": "idempotent-repair",
+    "name": "A restart may be repeated",
+    "tex": "redo(redo(r)) = redo(r) \\quad undo(undo(r)) = undo(r)",
+    "when": "a record holds values, not differences",
+    "wrong": "idempotent means that repairs may be done in any order",
+    "lesson": "undo-redo",
+    "derive": "fig-again",
+    "example": "ex-difference"
+  },
+  {
+    "id": "oldest-record",
+    "name": "The oldest log record that a restart needs",
+    "tex": "\\min(\\text{checkpoint},\\ \\text{first change of an undone transaction})",
+    "when": "the checkpoint wrote all dirty pages",
+    "wrong": "stopping at the checkpoint although an undone transaction wrote before it",
+    "lesson": "checkpoints",
+    "derive": "fig-range",
+    "example": "ex-oldest"
+  }
+]

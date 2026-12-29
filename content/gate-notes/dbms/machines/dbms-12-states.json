@@ -1,0 +1,9 @@
+{
+  "kind": "database",
+  "view": "schedules/states",
+  "title": "The life of a transaction",
+  "hint": "Choose what happens to it. From which state is there no way back?",
+  "data": {
+    "first": "good"
+  }
+}

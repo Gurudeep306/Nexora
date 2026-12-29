@@ -1,0 +1,34 @@
+{
+  "kind": "database",
+  "view": "beyond/place",
+  "title": "From four machines to five",
+  "data": {
+    "keys": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "ends": [
+      11,
+      13,
+      15
+    ],
+    "more": [
+      11,
+      13,
+      15,
+      16
+    ],
+    "range": [
+      12,
+      13
+    ],
+    "rule": "hash",
+    "fixed": true
+  }
+}

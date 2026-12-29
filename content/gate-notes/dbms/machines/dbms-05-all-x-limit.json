@@ -1,0 +1,43 @@
+{
+  "kind": "database",
+  "view": "calculus/share",
+  "title": "Exactly at the limit",
+  "data": {
+    "table": "e",
+    "by": "school",
+    "test": "x.marks > 35",
+    "over": 50,
+    "words": [
+      "passed",
+      "all"
+    ],
+    "tables": {
+      "e": {
+        "cols": "school marks",
+        "rows": [
+          [
+            "P",
+            80
+          ],
+          [
+            "P",
+            20
+          ],
+          [
+            "Q",
+            40
+          ],
+          [
+            "Q",
+            36
+          ],
+          [
+            "Q",
+            35
+          ]
+        ]
+      }
+    },
+    "end": "Half is not more than half."
+  }
+}

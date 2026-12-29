@@ -1,0 +1,21 @@
+{
+ "kind": "computer",
+ "view": "hazards/gaps",
+ "title": "Gaps from a table",
+ "data": {
+  "gaps": {
+   "alu alu": 2,
+   "load alu": 1
+  },
+  "programs": [
+   {
+    "name": "Three lines",
+    "lines": [
+     "LOAD R1, 0(R9)",
+     "ADD R2, R1, R3",
+     "SUB R4, R2, R1"
+    ]
+   }
+  ]
+ }
+}

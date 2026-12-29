@@ -1,0 +1,76 @@
+{
+ "kind": "sql",
+ "view": "sessions/run",
+ "title": "Two doctors want to go home",
+ "hint": "Neither changes what the other has written. Each changes what the other has read.",
+ "wide": true,
+ "data": {
+  "setup": "CREATE TABLE doctor (id integer PRIMARY KEY, name text, on_call boolean); INSERT INTO doctor VALUES (1, 'Asha', true), (2, 'Ravi', true);",
+  "who": [
+   "Asha",
+   "Ravi"
+  ],
+  "watch": "SELECT * FROM doctor ORDER BY id",
+  "start": "The rule of the hospital: at least one doctor is on call. Each of the two checks the rule, and then goes off duty.",
+  "levels": [
+   "repeatable read",
+   "serializable"
+  ],
+  "steps": [
+   {
+    "by": 0,
+    "sql": "BEGIN",
+    "title": "Asha's program begins",
+    "why": "It will check first and write after."
+   },
+   {
+    "by": 1,
+    "sql": "BEGIN",
+    "title": "Ravi's program begins",
+    "why": "At the same time."
+   },
+   {
+    "by": 0,
+    "sql": "SELECT count(*) FROM doctor WHERE on_call",
+    "title": "Asha counts",
+    "why": "2 are on call, so one may go."
+   },
+   {
+    "by": 1,
+    "sql": "SELECT count(*) FROM doctor WHERE on_call",
+    "title": "Ravi counts",
+    "why": "2 as well, so one may go."
+   },
+   {
+    "by": 0,
+    "sql": "UPDATE doctor SET on_call = false WHERE id = 1",
+    "title": "Asha goes off duty",
+    "why": "She changes only her own row."
+   },
+   {
+    "by": 1,
+    "sql": "UPDATE doctor SET on_call = false WHERE id = 2",
+    "title": "Ravi goes off duty",
+    "why": "He changes only his. Nobody waits, because the two rows are different."
+   },
+   {
+    "by": 0,
+    "sql": "COMMIT",
+    "title": "Asha commits",
+    "why": "Allowed: in her picture Ravi is still there."
+   },
+   {
+    "by": 1,
+    "sql": "COMMIT",
+    "title": "Ravi commits",
+    "why": "Allowed too. Now nobody is on call, although both programs checked the rule.",
+    "at": {
+     "serializable": {
+      "title": "Ravi is refused",
+      "why": "No order of the two, one after the other, could give this result: the second one would have counted 1. So PostgreSQL stops him. Asha has gone, Ravi stays."
+     }
+    }
+   }
+  ]
+ }
+}

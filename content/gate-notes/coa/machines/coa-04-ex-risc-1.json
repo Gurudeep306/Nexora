@@ -1,0 +1,9 @@
+{
+ "kind": "computer",
+ "view": "formats/risc",
+ "title": "One result",
+ "data": {
+  "uses": 1,
+  "most": 2
+ }
+}

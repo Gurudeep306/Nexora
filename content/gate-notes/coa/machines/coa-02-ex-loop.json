@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "cpu/loop",
+ "title": "The test at the bottom",
+ "hint": "Compare the number of tests with the number of passes.",
+ "data": {
+  "n": 4,
+  "where": "bottom"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "kind": "computer",
+ "view": "cache/fields",
+ "title": "Double the ways, watch the offset",
+ "hint": "Press through 1, 2, 4 and 8 ways.",
+ "data": {
+  "bits": 20,
+  "size": 4096,
+  "block": 32,
+  "ways": 2,
+  "waysOf": [
+   1,
+   2,
+   4,
+   8
+  ]
+ }
+}

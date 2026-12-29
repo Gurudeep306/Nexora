@@ -1,0 +1,49 @@
+{
+  "kind": "database",
+  "view": "schedules/sessions",
+  "title": "The last seat",
+  "wide": true,
+  "data": {
+    "start": {
+      "S": 1
+    },
+    "who": {
+      "T1": "Zoya",
+      "T2": "Imran"
+    },
+    "about": "Train 29101 has one free seat on 16 January. Each program first looks whether a seat is free.",
+    "places": {
+      "S": {
+        "table": "run",
+        "row": "29101-16Jan",
+        "col": "seats_left",
+        "name": "seats_left",
+        "sql": "UPDATE run SET seats_left = {v} WHERE …"
+      }
+    },
+    "show": [
+      {
+        "table": "run",
+        "cols": [
+          "train_no",
+          "day",
+          "seats_left"
+        ],
+        "rows": [
+          "29101-16Jan"
+        ]
+      }
+    ],
+    "quiet": true,
+    "runs": [
+      {
+        "name": "Two bookings",
+        "script": "r1(S); r2(S); w1(S) = S - 1; c1; w2(S) = S - 1; c2",
+        "end": [
+          "Two were told yes",
+          "The number 0 looks right. But one after the other, the second program reads 0 and says no."
+        ]
+      }
+    ]
+  }
+}

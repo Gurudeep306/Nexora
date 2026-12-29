@@ -1,0 +1,13 @@
+{
+  "kind": "computer",
+  "view": "today/awake",
+  "title": "Who is awake during a film?",
+  "wide": true,
+  "data": {
+    "frame": 16,
+    "block": 4,
+    "show": 4,
+    "ask": 1,
+    "soft": 10
+  }
+}

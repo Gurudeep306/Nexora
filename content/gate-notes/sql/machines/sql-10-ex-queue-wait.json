@@ -1,0 +1,41 @@
+{
+ "kind": "sql",
+ "view": "sessions/run",
+ "title": "The same queue without SKIP LOCKED",
+ "data": {
+  "setup": "CREATE TABLE job (id integer PRIMARY KEY, state text); INSERT INTO job VALUES (1, 'open'), (2, 'open'), (3, 'open');",
+  "who": [
+   "Anu",
+   "Bala"
+  ],
+  "watch": "SELECT * FROM job ORDER BY id",
+  "start": "The same workers. Only two words are missing from the query.",
+  "locks": true,
+  "steps": [
+   {
+    "by": 0,
+    "sql": "BEGIN; SELECT id FROM job WHERE state = 'open' ORDER BY id LIMIT 1 FOR UPDATE",
+    "title": "Anu takes job 1",
+    "why": "As before."
+   },
+   {
+    "by": 1,
+    "sql": "BEGIN; SELECT id FROM job WHERE state = 'open' ORDER BY id LIMIT 1 FOR UPDATE",
+    "title": "Bala also looks for the first open job",
+    "why": "That is job 1, and it is locked. Bala waits, although 2 and 3 are free."
+   },
+   {
+    "by": 0,
+    "sql": "UPDATE job SET state = 'done' WHERE id = 1; COMMIT",
+    "title": "Anu finishes",
+    "why": "Now Bala's query checks job 1 again. It is not open any more, so Bala gets job 2."
+   },
+   {
+    "by": 1,
+    "sql": "UPDATE job SET state = 'done' WHERE id = 2; COMMIT",
+    "title": "Bala finishes",
+    "why": "The result is right. But the two have worked one after the other, like a single worker."
+   }
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+{
+  "kind": "database",
+  "view": "postgres/sizes",
+  "title": "Same text, other plan",
+  "hint": "SELECT name FROM passenger WHERE pid = 4, first over 8 rows, then over 6000.",
+  "wide": true,
+  "data": {}
+}

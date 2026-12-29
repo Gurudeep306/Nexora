@@ -1,0 +1,38 @@
+{
+  "kind": "database",
+  "view": "forms/lamps",
+  "title": "Three questions, three answers",
+  "hint": "Change the split and see which answer changes.",
+  "wide": true,
+  "data": {
+    "splits": [
+      {
+        "name": "Through the class",
+        "schema": "train_no, seat_no, class, amount",
+        "fds": "train_no, seat_no -> class; train_no, class -> amount",
+        "parts": [
+          "train_no, seat_no, class",
+          "train_no, class, amount"
+        ]
+      },
+      {
+        "name": "Both with the seat",
+        "schema": "train_no, seat_no, class, amount",
+        "fds": "train_no, seat_no -> class; train_no, class -> amount",
+        "parts": [
+          "train_no, seat_no, class",
+          "train_no, seat_no, amount"
+        ]
+      },
+      {
+        "name": "Through the amount",
+        "schema": "train_no, seat_no, class, amount",
+        "fds": "train_no, seat_no -> class; train_no, class -> amount",
+        "parts": [
+          "train_no, seat_no, amount",
+          "train_no, class, amount"
+        ]
+      }
+    ]
+  }
+}

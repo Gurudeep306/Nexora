@@ -1,0 +1,15 @@
+{
+  "kind": "database",
+  "view": "dependencies/closure",
+  "title": "Does it give E?",
+  "hint": "Then try AB. Which arrow is missing there?",
+  "data": {
+    "schema": "ABCDE",
+    "fds": "D -> E; BC -> D; A -> B",
+    "from": [
+      "AC",
+      "AB"
+    ],
+    "want": "E"
+  }
+}

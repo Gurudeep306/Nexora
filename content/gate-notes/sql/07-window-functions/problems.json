@@ -1,0 +1,278 @@
+[
+ {
+  "id": "nx-sql-07-01-s01",
+  "title": "The share of each salary",
+  "level": "easy",
+  "db": "company",
+  "tags": [
+   "OVER ()"
+  ],
+  "ask": "Print `name`, `salary` and `percent`: how many percent of **all salaries together** this employee gets, rounded to one place after the point.",
+  "hints": [
+   "The sum of all salaries must stand beside every row.",
+   "`sum(salary) OVER ()` is that sum. The brackets stay empty.",
+   "Write `100.0`, so that the division keeps its decimals."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT name, salary,\n  round(100.0 * salary / sum(salary) OVER (), 1) AS percent\nFROM emp;",
+    "name": "With a window"
+   },
+   {
+    "sql": "SELECT name, salary,\n  round(100.0 * salary / (SELECT sum(salary) FROM emp), 1) AS percent\nFROM emp;",
+    "name": "With a query in SELECT",
+    "note": "The same rows. If there were a filter, it would have to be written twice."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT name, salary, round(100 * salary / sum(salary) OVER (), 1) AS percent FROM emp",
+    "why": "`100 * salary` divided by a whole sum is a whole division, and the decimals are lost before `round` sees them. Write `100.0`."
+   },
+   {
+    "sql": "SELECT name, salary, round(100.0 * salary / sum(salary) OVER (PARTITION BY dept_id), 1) AS percent FROM emp",
+    "why": "This is the share of the own department. The question asks for the share of all salaries: nothing stands in the brackets."
+   }
+  ],
+  "cases": [
+   {
+    "name": "only one employee",
+    "sql": "DELETE FROM works_on; DELETE FROM emp WHERE emp_id > 1;"
+   },
+   {
+    "name": "two equal rows",
+    "sql": "INSERT INTO emp VALUES (20, 'Dev', 10, 2, 120000, '2024-01-01');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-01-s02",
+  "title": "What each category brings in",
+  "level": "hard",
+  "db": "shop",
+  "tags": [
+   "Window over groups"
+  ],
+  "ask": "For each product `category`, print `category`, `revenue` (price times quantity over all its order lines) and `percent`: its share of the revenue of all categories, rounded to one place. Orders of every status count. A category that was never ordered is left out.",
+  "hints": [
+   "First make the groups: join `item` and `product`, and group by category.",
+   "After `GROUP BY`, a window sees the groups as its rows.",
+   "The total of the totals is `sum(sum(price * qty)) OVER ()`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT p.category, sum(p.price * i.qty) AS revenue,\n  round(100 * sum(p.price * i.qty) / sum(sum(p.price * i.qty)) OVER (), 1) AS percent\nFROM item i\nJOIN product p ON p.product_id = i.product_id\nGROUP BY p.category;",
+    "name": "A window over the groups"
+   },
+   {
+    "sql": "WITH g AS (\n  SELECT p.category, sum(p.price * i.qty) AS revenue\n  FROM item i\n  JOIN product p ON p.product_id = i.product_id\n  GROUP BY p.category\n)\nSELECT category, revenue,\n  round(100 * revenue / sum(revenue) OVER (), 1) AS percent\nFROM g;",
+    "name": "In two steps",
+    "note": "Easier to read: the groups get a name first."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT p.category, sum(p.price) AS revenue, round(100 * sum(p.price) / sum(sum(p.price)) OVER (), 1) AS percent FROM item i JOIN product p ON p.product_id = i.product_id GROUP BY p.category",
+    "why": "The quantity is missing. Ten pens are ten times the price of one."
+   },
+   {
+    "sql": "SELECT p.category, sum(p.price * i.qty) AS revenue, round(100 * sum(p.price * i.qty) / sum(sum(p.price * i.qty)) OVER (PARTITION BY p.category), 1) AS percent FROM item i JOIN product p ON p.product_id = i.product_id GROUP BY p.category",
+    "why": "Each part holds one category, so every share is 100. The window must see all groups."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a category without an order",
+    "sql": "INSERT INTO product VALUES (9, 'Globe', 'Toys', 400);"
+   },
+   {
+    "name": "only one order line",
+    "sql": "DELETE FROM item WHERE order_id > 2;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-01-s03",
+  "title": "Above or below the department",
+  "level": "easy",
+  "db": "company",
+  "tags": [
+   "PARTITION BY"
+  ],
+  "ask": "For every employee print `name`, `salary` and `diff`: the salary **minus the average salary of the own department**, rounded to a whole number. Employees without a department are left out.",
+  "hints": [
+   "Which rows belong into one part? Those with the same `dept_id`.",
+   "`WHERE dept_id IS NOT NULL` takes out the others."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT name, salary,\n  round(salary - avg(salary) OVER (PARTITION BY dept_id)) AS diff\nFROM emp\nWHERE dept_id IS NOT NULL;",
+    "name": "With a window"
+   },
+   {
+    "sql": "SELECT e.name, e.salary, round(e.salary - g.average) AS diff\nFROM emp e\nJOIN (SELECT dept_id, avg(salary) AS average FROM emp GROUP BY dept_id) g\n  ON g.dept_id = e.dept_id;",
+    "name": "Joined back",
+    "note": "The way before windows. The join drops `NULL` by itself."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT name, salary, round(salary - avg(salary) OVER ()) AS diff FROM emp WHERE dept_id IS NOT NULL",
+    "why": "You compare with the average of the whole company. `PARTITION BY dept_id` gives each department its own."
+   },
+   {
+    "sql": "SELECT name, salary, round(salary - avg(salary) OVER (PARTITION BY dept_id)) AS diff FROM emp",
+    "why": "Jai has no department and must be left out. `NULL` is a part like any other, so the window does not do it for you."
+   },
+   {
+    "sql": "SELECT name, salary, round(avg(salary) OVER (PARTITION BY dept_id) - salary) AS diff FROM emp WHERE dept_id IS NOT NULL",
+    "why": "The sign is turned round: it is the salary minus the average."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a department with one person",
+    "sql": "INSERT INTO emp VALUES (20, 'Lata', 40, 1, 99000, '2024-01-01');"
+   },
+   {
+    "name": "a second one without a department",
+    "sql": "INSERT INTO emp VALUES (21, 'Mani', NULL, 1, 50000, '2024-01-01');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-01-s04",
+  "title": "How many colleagues?",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "PARTITION BY"
+  ],
+  "ask": "For every employee with a department print `name`, `dept` (the **name** of the department) and `colleagues`: how many **other** people work in it.",
+  "hints": [
+   "The number of people in the part, less the employee: `count(*) OVER (…) - 1`.",
+   "Part by the key `dept_id`. Two departments could have the same name."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT e.name, d.name AS dept,\n  count(*) OVER (PARTITION BY e.dept_id) - 1 AS colleagues\nFROM emp e\nJOIN dept d ON d.dept_id = e.dept_id;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT e.name, d.name AS dept, count(*) OVER (PARTITION BY e.dept_id) AS colleagues FROM emp e JOIN dept d ON d.dept_id = e.dept_id",
+    "why": "That counts the employee too. Nobody is his own colleague: subtract 1."
+   },
+   {
+    "sql": "SELECT e.name, d.name AS dept, count(*) OVER (PARTITION BY d.name) - 1 AS colleagues FROM emp e JOIN dept d ON d.dept_id = e.dept_id",
+    "why": "Two departments may have the same name, and then they fall into one part. The key `dept_id` keeps them apart."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two departments called Sales",
+    "sql": "INSERT INTO dept VALUES (50, 'Sales', 'Goa'); UPDATE emp SET dept_id = 50 WHERE emp_id IN (8, 9);"
+   },
+   {
+    "name": "somebody alone",
+    "sql": "UPDATE emp SET dept_id = 40 WHERE emp_id = 10;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-01-s05",
+  "title": "Better paid than the average next door",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "Filter on a window"
+  ],
+  "ask": "Print `name` and `salary` of the employees who earn **more than the average of their own department**. Use a window function.",
+  "uses": [
+   "over"
+  ],
+  "hints": [
+   "`WHERE` cannot see the window. Which query could?",
+   "Put the window into a query in `FROM` or `WITH`, and give the average a name.",
+   "Then `WHERE salary > average` in the query around it."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT name, salary\nFROM (SELECT name, salary,\n        avg(salary) OVER (PARTITION BY dept_id) AS average\n      FROM emp) w\nWHERE salary > average;",
+    "name": "A query in FROM"
+   },
+   {
+    "sql": "WITH w AS (\n  SELECT name, salary, avg(salary) OVER (PARTITION BY dept_id) AS average\n  FROM emp\n)\nSELECT name, salary FROM w WHERE salary > average;",
+    "name": "With WITH"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT name, salary FROM (SELECT name, salary, avg(salary) OVER () AS average FROM emp) w WHERE salary > average",
+    "why": "This compares with the whole company. Add `PARTITION BY dept_id`."
+   },
+   {
+    "sql": "SELECT name, salary FROM (SELECT name, salary, avg(salary) OVER (PARTITION BY dept_id) AS average FROM emp) w WHERE salary >= average",
+    "why": "“More than” leaves out the one who earns exactly the average, such as somebody alone in a department."
+   }
+  ],
+  "cases": [
+   {
+    "name": "equal pay in one department",
+    "sql": "UPDATE emp SET salary = 100000 WHERE dept_id = 20;"
+   },
+   {
+    "name": "somebody without a department earns well",
+    "sql": "UPDATE emp SET salary = 400000 WHERE emp_id = 10;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-07-01-s06",
+  "title": "Big share of the budget",
+  "level": "hard",
+  "db": "company",
+  "tags": [
+   "Filter on a window"
+  ],
+  "ask": "Which employees get **more than 40 percent** of all salaries of their department, although they are **not alone** in it? Print `name`, `dept_id` and `percent`, rounded to a whole number. Employees without a department are left out.",
+  "hints": [
+   "Two windows over the same part: `sum(salary)` and `count(*)`.",
+   "Both are needed in `WHERE`, so both must be made in an inner query.",
+   "Compare the exact share with 40, and round only when you print."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT name, dept_id, round(share) AS percent\nFROM (SELECT name, dept_id,\n        100.0 * salary / sum(salary) OVER (PARTITION BY dept_id) AS share,\n        count(*) OVER (PARTITION BY dept_id) AS people\n      FROM emp\n      WHERE dept_id IS NOT NULL) w\nWHERE share > 40\n  AND people > 1;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT name, dept_id, round(share) AS percent FROM (SELECT name, dept_id, 100.0 * salary / sum(salary) OVER (PARTITION BY dept_id) AS share FROM emp WHERE dept_id IS NOT NULL) w WHERE share > 40",
+    "why": "Somebody alone has 100 percent. The question leaves such people out: count the rows of the part too."
+   },
+   {
+    "sql": "SELECT name, dept_id, percent FROM (SELECT name, dept_id, round(100.0 * salary / sum(salary) OVER (PARTITION BY dept_id)) AS percent, count(*) OVER (PARTITION BY dept_id) AS people FROM emp WHERE dept_id IS NOT NULL) w WHERE percent > 40 AND people > 1",
+    "why": "You rounded before you compared. A share of 40.3 became 40 and was lost."
+   },
+   {
+    "sql": "SELECT name, dept_id, round(share) AS percent FROM (SELECT name, dept_id, 100.0 * salary / sum(salary) OVER (PARTITION BY dept_id) AS share, count(*) OVER (PARTITION BY dept_id) AS people FROM emp) w WHERE share > 40 AND people > 1",
+    "why": "Employees without a department form a part too. Filter them out before the window."
+   }
+  ],
+  "cases": [
+   {
+    "name": "somebody alone",
+    "sql": "INSERT INTO emp VALUES (20, 'Lata', 40, 1, 99000, '2024-01-01');"
+   },
+   {
+    "name": "a share of 40.3",
+    "sql": "UPDATE emp SET salary = 403 WHERE emp_id = 3; UPDATE emp SET salary = 300 WHERE emp_id = 6; UPDATE emp SET salary = 297 WHERE emp_id = 7;"
+   },
+   {
+    "name": "two without a department",
+    "sql": "INSERT INTO emp VALUES (21, 'Mani', NULL, 1, 75000, '2024-01-01');"
+   }
+  ]
+ }
+]

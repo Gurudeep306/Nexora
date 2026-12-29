@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "schedules/walk",
+  "title": "One write in the way",
+  "data": {
+    "schedule": "r1(X) w2(X) r1(Y)",
+    "to": [
+      "w2(X) r1(X) r1(Y)"
+    ]
+  }
+}

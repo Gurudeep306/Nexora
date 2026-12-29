@@ -1,0 +1,45 @@
+{
+ "kind": "system",
+ "view": "sync/run",
+ "title": "Cook and waiter at one shelf",
+ "wide": true,
+ "hint": "Leave out a line, swap two lines or change the size, and see which rule breaks.",
+ "data": {
+  "ask": "buffer",
+  "first": "broken",
+  "programs": [
+   {
+    "name": "All in order",
+    "lines": [
+     "start empty = 3, full = 0, mutex = 1, buffer = 3",
+     "Cook: P(empty); P(mutex); put; V(mutex); V(full); repeat",
+     "Waiter: P(full); P(mutex); take; V(mutex); V(empty); repeat"
+    ]
+   },
+   {
+    "name": "Lock first, then wait",
+    "lines": [
+     "start empty = 1, full = 0, mutex = 1, buffer = 1",
+     "Cook: P(mutex); P(empty); put; V(mutex); V(full); repeat",
+     "Waiter: P(full); P(mutex); take; V(mutex); V(empty); repeat"
+    ]
+   },
+   {
+    "name": "No mutex",
+    "lines": [
+     "start empty = 3, full = 0, buffer = 3",
+     "Cook: P(empty); put; V(full); repeat",
+     "Waiter: P(full); take; V(empty); repeat"
+    ]
+   },
+   {
+    "name": "Nobody counts",
+    "lines": [
+     "start mutex = 1, buffer = 3",
+     "Cook: P(mutex); put; V(mutex); repeat",
+     "Waiter: P(mutex); take; V(mutex); repeat"
+    ]
+   }
+  ]
+ }
+}

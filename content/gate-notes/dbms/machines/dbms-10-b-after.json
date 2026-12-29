@@ -1,0 +1,54 @@
+{
+  "kind": "database",
+  "view": "index/insert",
+  "title": "Two inserts into a tree",
+  "hint": "Which nodes never change?",
+  "data": {
+    "rules": {
+      "type": "b",
+      "order": 3
+    },
+    "start": [
+      [
+        60
+      ],
+      [
+        [
+          30
+        ],
+        [
+          [
+            10,
+            20
+          ]
+        ],
+        [
+          [
+            40,
+            50
+          ]
+        ]
+      ],
+      [
+        [
+          80
+        ],
+        [
+          [
+            70
+          ]
+        ],
+        [
+          [
+            90
+          ]
+        ]
+      ]
+    ],
+    "tries": [
+      "45 25",
+      "95 65",
+      "5"
+    ]
+  }
+}

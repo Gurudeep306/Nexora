@@ -1,0 +1,22 @@
+{
+  "kind": "database",
+  "view": "index/lab",
+  "title": "Your B+ tree, your keys",
+  "hint": "Each node is one block. Which operation writes the most blocks?",
+  "wide": true,
+  "data": {
+    "type": "b+",
+    "order": 4,
+    "tries": [
+      "50 10 40 20 30 60 5 25",
+      "5 10 15 20 25 30 35 40",
+      "8 5 1 7 3 12 9 6 ?7"
+    ],
+    "tasks": [
+      "ghost",
+      "borrow",
+      "lower",
+      "many"
+    ]
+  }
+}

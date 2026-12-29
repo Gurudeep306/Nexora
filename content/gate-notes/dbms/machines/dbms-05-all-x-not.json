@@ -1,0 +1,35 @@
+{
+  "kind": "database",
+  "view": "calculus/walk",
+  "title": "Not all of them",
+  "data": {
+    "tables": {
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name",
+        "keep": [
+          "1",
+          "2",
+          "8"
+        ]
+      },
+      "booking": {
+        "of": "booking",
+        "cols": "pid status",
+        "keep": [
+          "4101",
+          "4104",
+          "4113"
+        ]
+      }
+    },
+    "called": "name",
+    "ask": [
+      {
+        "name": "¬∀",
+        "query": "{ p.name | p ∈ passenger ∧ ¬∀b ∈ booking (b.pid = p.pid ⇒ b.status = 'CNF') }",
+        "end": "“Not all” needs a counterexample. Without a row there is none, so Zoya is not in."
+      }
+    ]
+  }
+}

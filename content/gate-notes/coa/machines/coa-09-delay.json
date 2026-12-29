@@ -1,0 +1,22 @@
+{
+ "kind": "computer",
+ "view": "cache/delay",
+ "title": "How long does a hit take?",
+ "hint": "More lines in a set: a wider tag, and a choice at the end.",
+ "wide": true,
+ "data": {
+  "bits": 32,
+  "size": 16384,
+  "block": 32,
+  "ways": 2,
+  "waysOf": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "perBit": 0.1,
+  "mux": 0.5,
+  "read": 0.8
+ }
+}

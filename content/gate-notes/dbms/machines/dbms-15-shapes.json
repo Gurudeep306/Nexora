@@ -1,0 +1,8 @@
+{
+  "kind": "database",
+  "view": "beyond/shapes",
+  "title": "Two orders in five shapes",
+  "hint": "The same three questions for each shape.",
+  "wide": true,
+  "data": {}
+}

@@ -1006,7 +1006,8 @@
           "reason": "Correct."
         }
       ],
-      "verification": "SQL allows multiple `FOREIGN KEY` clauses per table and `REFERENCES` to the same table."
+      "verification": "SQL allows multiple `FOREIGN KEY` clauses per table and `REFERENCES` to the same table.",
+      "shortcut": "Kill both with one table: train(train_no, from_code, to_code, return_no) has three foreign keys, and return_no points at train itself. Both are false.\n\n- **Works when:** a statement says “at most one” or “cannot”.\n- **Fails when:** it speaks of the primary key. A relation has exactly one."
     },
     "cse-2021-2-cs-7": {
       "approach": "The second segment of the handshake is the SYN-ACK: Q announces its own ISN $Y$ (SYN = 1) and acknowledges P's SYN, which consumes one sequence number, so ACK number $= X+1$.",
@@ -2011,6 +2012,7 @@
         "number": 2,
         "matchesKey": true
       },
+      "shortcut": "The tag leaves $32 - 22 = 10$ bits: one way has 1 KB. The cache has 2 KB, so there are **2** ways.\n\n- **Works when:** tag, address and capacity are known. The 64 bytes are not needed.\n- **Fails when:** the tag entry is given with valid or dirty bits in it. Take those off first.",
       "animation": {
         "kind": "bits",
         "rows": [
@@ -2070,7 +2072,8 @@
       "pitfalls": [
         "Answering in bytes/s (10000) instead of bits/s."
       ],
-      "verification": "80000 b/s ÷ 8 = 10000 characters/s = 0.5% of 2 M cycles/s."
+      "verification": "80000 b/s ÷ 8 = 10000 characters/s = 0.5% of 2 M cycles/s.",
+      "shortcut": "Cycles, then bits: $2 \\times 10^6 \\times 0.005 = 10\\,000$ stolen cycles, each with 8 bits: $80\\,000$.\n\n- **Works when:** one stolen cycle moves one item.\n- **Fails when:** one item needs several cycles. Then divide by them."
     },
     "cse-2021-2-cs-21": {
       "approach": "The file is not sorted on ANum, so the index on ANum is a dense (secondary) index: one entry per record. Use an unspanned blocking factor.",
@@ -2102,7 +2105,8 @@
         "Treating it as a sparse index (one entry per data block) — that only works on the ordering key RollNo.",
         "Dividing total bytes without flooring the blocking factor."
       ],
-      "verification": "697 × 215 = 149855 < 150000 ≤ 698 × 215 = 150070."
+      "verification": "697 × 215 = 149855 < 150000 ≤ 698 × 215 = 150070.",
+      "shortcut": "The file is sorted on `RollNo`, the index is on `ANum`: every record needs an entry. $\\lfloor 4096/19 \\rfloor = 215$ entries in a block, and $1{,}50{,}000/215 = 697.7$, so **698**.\n\n- **Works when:** the index field is not the field that sorts the file.\n- **Fails when:** the index is on `RollNo`. Then one entry for each block would do, and the record size would be needed."
     },
     "cse-2021-2-cs-22": {
       "approach": "$X \\sim \\text{Binomial}(n=1000, p=0.4)$, so $\\sigma = \\sqrt{np(1-p)}$.",
@@ -2451,6 +2455,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "A write through L1 has no dirty lines, so nothing is written back: $S_1$ is true. $S_2$ says “must” for a mere habit, and has the usual pairs the wrong way round: false.\n\n- **Works when:** a statement says “must” about write policies: look for one machine that does it differently.\n- **Fails when:** the statement only says “usually”.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -2741,7 +2746,8 @@
           "reason": "Would need `where gender = \"female\"` inside the subquery."
         }
       ],
-      "verification": "The WHERE clause of the outer query does not affect the inner query’s rows."
+      "verification": "The WHERE clause of the outer query does not affect the inner query’s rows.",
+      "shortcut": "Read only the brackets: `select avg(salary) from emp`. No WHERE and no word about the outer query, so it is the average of all employees in the company.\n\n- **Works when:** the inner query mentions nothing from outside.\n- **Fails when:** it has its own `where gender = …` or compares `deptId` with the outer row. Then the average is of that part only."
     },
     "cse-2021-2-cs-32": {
       "approach": "Draw the precedence graph from conflicting pairs (P), then check whether any transaction reads a value written by an uncommitted transaction and commits first (Q).",
@@ -2883,7 +2889,8 @@
           }
         ],
         "edges": []
-      }
+      },
+      "shortcut": "For Q: $T_3$ reads the $X$ that $T_1$ wrote. If $T_3$ commits first, the reader's commit stands before the writer's. Q is false: A and C are out. For P draw the arrows: $T_1 \\to T_2 \\to T_3$ and $T_1 \\to T_3$, no circle.\n\n- **Works when:** a transaction reads a foreign value.\n- **Fails when:** no value is read from another transaction. Then any order of the commits is recoverable."
     },
     "cse-2021-2-cs-33": {
       "approach": "Show by induction that in this (Pólya) urn the probability of red on every trial stays $\\frac{r}{r+b}$: compute trial 2 explicitly and note the same algebra repeats.",
@@ -3358,7 +3365,8 @@
       "pitfalls": [
         "Accepting R → T by dropping S from RS → T — left sides cannot be shrunk."
       ],
-      "verification": "Counter-instance for B: tuples (r, s1, t1) and (r, s2, t2) with t1 ≠ t2 satisfy RS → T but violate R → T."
+      "verification": "Counter-instance for B: tuples (r, s1, t1) and (r, s2, t2) with t1 ≠ t2 satisfy RS → T but violate R → T.",
+      "shortcut": "Strike what the left side has already, then ask who gives the rest. $T$ comes only from $RS$: $P$ gives $R$, so $PS$ has both, while $R$ alone lacks $S$. $R$ and $Q$ come straight from $P$. So A, C and D.\n\n- **Works when:** few arrows end at each wanted letter.\n- **Fails when:** you drop a letter on the left: from $RS \\to T$ you do not get $R \\to T$."
     },
     "cse-2021-2-cs-41": {
       "approach": "Simplify each language first. Choosing $w$ or $x$ empty often collapses a language (C becomes $\\Sigma^*$, D becomes even palindromes). Only A forces crossing matches, which a single stack cannot check.",
@@ -3617,7 +3625,8 @@
       "pitfalls": [
         "Taking H − L = −1 by subtracting in the wrong direction."
       ],
-      "verification": "Direct decimal check for D: 256 − 1 = 255."
+      "verification": "Direct decimal check for D: 256 − 1 = 255.",
+      "shortcut": "$255\\,(H - L) = 255$ means $H = L + 1$. Compare the two bytes of each option: `66 65` yes, `00 01` no, `42 43` no, `01 00` yes. **A and D**.\n\n- **Works when:** the option is the value on the **little** endian computer.\n- **Fails when:** it is the value on the big endian one. Then B and C would be right."
     },
     "cse-2021-2-cs-45": {
       "approach": "Apply one Bellman–Ford update at R: for each destination, cost via each neighbour = link cost to the neighbour + that neighbour's advertised distance; keep the minimum and its neighbour as next hop.",
@@ -4767,7 +4776,8 @@
         ],
         "upto": 0,
         "caption": "ADD, MUL, ADD, MUL, ADD, MUL, ADD, MUL"
-      }
+      },
+      "shortcut": "With: EX works without a pause, $4 \\cdot 1 + 4 \\cdot 2 = 12$, plus 4 other stages: 16. Without: the user enters EX one cycle after WB of the producer, so each of the 7 pairs adds 2: $16 + 14 = 30$. $30 / 16 = 1.875$.\n\n- **Works when:** registers are read in EX, and only after the cycle of WB.\n- **Fails when:** registers are read in ID in the same cycle as WB. Test your count on one pair first."
     },
     "cse-2021-2-cs-54": {
       "shortcut": "A frame lasts 1 ms, and 1000 starts a second make $G = 1$. Each start survives with $e^{-2}$. So $1000 \\cdot 0.1353 = 135$.\n\n- **Works when:** the given rate counts all transmissions, as it does here.\n- **Fails when:** the channel is slotted. Then a start survives with $e^{-G}$, and 368 frames arrive.",

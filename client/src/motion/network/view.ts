@@ -4,7 +4,8 @@
   reader's controls, tasks and player are the same in both courses.
 */
 export interface NetworkFigure {
-  kind: 'network'
+  /** 'database' for Databases, 'computer' for Computer Organisation, 'system' for Operating Systems: the same file, other views (../database/, ../computer/, ../system/). */
+  kind: 'network' | 'database' | 'computer' | 'system'
   title: string
   /** One line under the drawing: how to read it, or what to notice. */
   hint?: string
@@ -19,7 +20,7 @@ export interface NetworkFigure {
 }
 /** A big scene: figures played one after another. */
 export interface NetworkScene {
-  kind: 'network'
+  kind: 'network' | 'database' | 'computer' | 'system'
   title: string
   hint?: string
   /** File names of figures in the same machines/ folder. */

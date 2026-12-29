@@ -1,0 +1,22 @@
+{
+  "kind": "database",
+  "view": "dependencies/coverLab",
+  "title": "Reduce your own list",
+  "hint": "One dependency on each line.",
+  "data": {
+    "tries": [
+      {
+        "name": "A shortcut",
+        "fds": "A -> B; B -> C; A -> C"
+      },
+      {
+        "name": "Too long",
+        "fds": "AB -> C; A -> B; C -> AD"
+      },
+      {
+        "name": "Already minimal",
+        "fds": "AB -> C; C -> A"
+      }
+    ]
+  }
+}

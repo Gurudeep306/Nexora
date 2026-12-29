@@ -1,0 +1,22 @@
+{
+  "kind": "sql",
+  "view": "change/script",
+  "title": "A raise by class",
+  "hint": "Which fares stay as they are?",
+  "data": {
+    "db": "railway",
+    "script": [
+      "UPDATE fare SET amount = CASE class\n  WHEN 'SL' THEN amount + 10\n  WHEN '3A' THEN amount + 50\n  ELSE amount END"
+    ],
+    "watch": {
+      "fare": "SELECT train_no, class, amount FROM fare WHERE train_no >= 29206 ORDER BY train_no, class"
+    },
+    "start": "Four fares before the raise.",
+    "say": [
+      [
+        "One pass over the table",
+        "Each fare finds its own branch. Without ELSE, 2A would become NULL, and the table refuses that."
+      ]
+    ]
+  }
+}

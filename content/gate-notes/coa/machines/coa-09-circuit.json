@@ -1,0 +1,56 @@
+{
+ "kind": "computer",
+ "view": "cache/circuit",
+ "title": "Two ways answer an address",
+ "hint": "Try an address that misses.",
+ "wide": true,
+ "data": {
+  "tries": [
+   "0x6A",
+   "0x9C",
+   "0x34",
+   "0xF1"
+  ],
+  "bits": 8,
+  "block": 4,
+  "holds": [
+   [
+    [
+     2,
+     "ink"
+    ],
+    [
+     11,
+     "sun"
+    ]
+   ],
+   [
+    [
+     9,
+     "cat"
+    ],
+    null
+   ],
+   [
+    [
+     6,
+     "tea"
+    ],
+    [
+     1,
+     "owl"
+    ]
+   ],
+   [
+    [
+     9,
+     "map"
+    ],
+    [
+     4,
+     "red"
+    ]
+   ]
+  ]
+ }
+}

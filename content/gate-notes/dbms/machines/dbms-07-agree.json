@@ -1,0 +1,32 @@
+{
+  "kind": "database",
+  "view": "dependencies/agree",
+  "title": "The same seat on two tickets",
+  "hint": "A question mark is a value that nothing has fixed yet.",
+  "wide": true,
+  "data": {
+    "cols": [
+      "train_no",
+      "seat_no",
+      "class",
+      "amount",
+      "pnr"
+    ],
+    "fds": "train_no, seat_no -> class; train_no, class -> amount",
+    "from": "train_no, seat_no",
+    "one": [
+      29101,
+      "C1-12",
+      "CC",
+      540,
+      4101
+    ],
+    "other": [
+      29101,
+      "C1-12",
+      "CC",
+      540,
+      4108
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "One earliest departure for each city",
+  "hint": "The answer needs a second table: the city stands in station.",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT s.city, min(t.departs)\nFROM train t\nJOIN station s ON s.code = t.from_code\nGROUP BY s.city\nORDER BY s.city"
+  }
+}

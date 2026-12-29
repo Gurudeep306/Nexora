@@ -1,0 +1,15 @@
+{
+  "kind": "database",
+  "view": "dependencies/proof",
+  "title": "Split a right side",
+  "data": {
+    "without": true,
+    "rules": [
+      {
+        "name": "Decomposition",
+        "given": "A -> BC",
+        "goal": "A -> B"
+      }
+    ]
+  }
+}

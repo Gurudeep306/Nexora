@@ -1,0 +1,5 @@
+{
+  "title": "Extra: inside PostgreSQL",
+  "summary": "What happens in a real database when one query runs: parser, planner, executor, and the pages it keeps in memory.",
+  "flow": true
+}

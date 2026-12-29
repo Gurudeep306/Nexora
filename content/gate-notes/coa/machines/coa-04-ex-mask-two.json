@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "modes/mask",
+ "title": "Bit 2 of a register",
+ "data": {
+  "value": "01001011",
+  "pos": 2,
+  "how": "one"
+ }
+}

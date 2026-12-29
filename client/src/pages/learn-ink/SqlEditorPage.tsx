@@ -13,7 +13,7 @@ import { DATASETS } from '@/sql/data'
 import { SqlPad } from '@/sql/ui/SqlPad'
 import { EXAMPLES } from '@/sql/examples'
 
-const NAMES: Record<string, string> = { college: 'College', company: 'Company', shop: 'Shop' }
+const NAMES: Record<string, string> = { railway: 'Train bookings', college: 'College', company: 'Company', shop: 'Shop' }
 
 export default function SqlEditorPage() {
   const [params, setParams] = useSearchParams()

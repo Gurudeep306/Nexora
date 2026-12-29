@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "alu/shift",
+ "title": "Round to the right by 3",
+ "wide": true,
+ "data": {
+  "n": 8,
+  "word": 150,
+  "by": 3,
+  "kind": "rotate",
+  "kinds": [
+   "rotate"
+  ]
+ }
+}

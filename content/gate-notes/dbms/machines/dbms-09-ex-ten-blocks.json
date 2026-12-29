@@ -1,0 +1,12 @@
+{
+  "kind": "database",
+  "view": "storage/sequential",
+  "title": "Ten blocks of 8 KB",
+  "data": {
+    "n": 10,
+    "seek": 6,
+    "rpm": 10000,
+    "rate": 160,
+    "block": 8192
+  }
+}

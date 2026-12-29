@@ -1,0 +1,71 @@
+{
+  "kind": "database",
+  "view": "dependencies/split",
+  "title": "The copy disappears",
+  "hint": "Two of the three rules are now easy to check. Which one is not?",
+  "data": {
+    "table": {
+      "name": "crew",
+      "cols": [
+        "train_no",
+        "duty",
+        "member"
+      ],
+      "key": [
+        "train_no",
+        "duty"
+      ],
+      "rows": [
+        [
+          29101,
+          "tickets",
+          "Sunil"
+        ],
+        [
+          29102,
+          "tickets",
+          "Sunil"
+        ],
+        [
+          29205,
+          "tickets",
+          "Farah"
+        ],
+        [
+          29101,
+          "meals",
+          "Leela"
+        ],
+        [
+          29102,
+          "meals",
+          "Leela"
+        ]
+      ]
+    },
+    "parts": [
+      {
+        "name": "trained",
+        "cols": [
+          "member",
+          "duty"
+        ],
+        "key": [
+          "member"
+        ]
+      },
+      {
+        "name": "on_board",
+        "cols": [
+          "train_no",
+          "member"
+        ],
+        "key": [
+          "train_no",
+          "member"
+        ]
+      }
+    ],
+    "end": "Each member's duty stands once. But “one member for a duty on a train” now needs both tables."
+  }
+}

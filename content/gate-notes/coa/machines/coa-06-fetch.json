@@ -1,0 +1,52 @@
+{
+ "kind": "computer",
+ "view": "control/list",
+ "title": "A fetch, written as moves",
+ "hint": "Change the list and run it: what if MDR is read too early?",
+ "wide": true,
+ "data": {
+  "regs": {
+   "PC": "4",
+   "MAR": "",
+   "MDR": "",
+   "IR": ""
+  },
+  "mem": {
+   "4": "ADD",
+   "5": "SUB"
+  },
+  "tries": [
+   {
+    "name": "In order",
+    "lines": [
+     "MAR <- PC",
+     "MDR <- M[MAR]; PC <- PC + 1",
+     "IR <- MDR"
+    ]
+   },
+   {
+    "name": "PC first",
+    "lines": [
+     "PC <- PC + 1",
+     "MAR <- PC",
+     "MDR <- M[MAR]",
+     "IR <- MDR"
+    ]
+   },
+   {
+    "name": "MDR too early",
+    "lines": [
+     "MAR <- PC",
+     "IR <- MDR",
+     "MDR <- M[MAR]"
+    ]
+   }
+  ],
+  "says": [
+   "Memory only listens to MAR. So the address has to go there first.",
+   "Two moves in one step: they use different ways, so they do not disturb each other.",
+   "The instruction goes where the control unit can see it. MDR is free for data."
+  ],
+  "ends": "IR holds the instruction, PC points to the next"
+ }
+}

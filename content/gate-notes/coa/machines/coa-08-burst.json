@@ -1,0 +1,22 @@
+{
+ "kind": "computer",
+ "view": "memory/burst",
+ "title": "Eight words over one bus",
+ "hint": "Take 4 banks, then 2.",
+ "wide": true,
+ "data": {
+  "words": 8,
+  "banks": 8,
+  "ask": 1,
+  "work": 6,
+  "send": 1,
+  "unit": "cycles",
+  "try": {
+   "banks": [
+    2,
+    4,
+    8
+   ]
+  }
+ }
+}

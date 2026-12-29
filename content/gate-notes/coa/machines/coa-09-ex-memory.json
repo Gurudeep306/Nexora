@@ -1,0 +1,16 @@
+{
+ "kind": "computer",
+ "view": "cache/back",
+ "title": "The size of memory from the tag",
+ "data": {
+  "find": "bits",
+  "bits": 22,
+  "size": 65536,
+  "ways": 1,
+  "tags": [
+   6,
+   4,
+   8
+  ]
+ }
+}

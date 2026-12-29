@@ -1,0 +1,34 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Does WHERE reach into the brackets?",
+  "hint": "The refund is left out. Of which average?",
+  "data": {
+    "db": "railway",
+    "names": [
+      "Outside only",
+      "Inside too"
+    ],
+    "asks": {
+      "averages": "SELECT round(avg(amount), 2) AS all_payments, round(avg(amount) FILTER (WHERE amount > 0), 2) AS without_refund FROM payment",
+      "a": "SELECT method\nFROM payment\nWHERE amount > 0\nGROUP BY method\nHAVING avg(amount) >\n  (SELECT avg(amount) FROM payment)\nORDER BY method",
+      "b": "SELECT method\nFROM payment\nWHERE amount > 0\nGROUP BY method\nHAVING avg(amount) >\n  (SELECT avg(amount) FROM payment\n   WHERE amount > 0)\nORDER BY method"
+    },
+    "first": [
+      "averages"
+    ],
+    "lit": [
+      [
+        "(SELECT avg(amount) FROM payment)"
+      ],
+      [
+        "WHERE amount > 0#2"
+      ]
+    ],
+    "say": [
+      "The brackets have their own FROM and no WHERE. They average all 13 payments, with the refund: 783.85.",
+      "Now the brackets leave the refund out as well, and their average is higher: 875.",
+      "UPI has 825.71 on average without the refund. It lies between the two."
+    ]
+  }
+}

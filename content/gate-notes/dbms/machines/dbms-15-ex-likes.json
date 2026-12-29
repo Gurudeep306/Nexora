@@ -1,0 +1,63 @@
+{
+  "kind": "database",
+  "view": "beyond/hops",
+  "title": "What else could Asha like?",
+  "data": {
+    "start": "Asha",
+    "nodes": [
+      {
+        "id": "Asha",
+        "at": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": "Lamp",
+        "at": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": "Pen",
+        "at": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": "Ravi",
+        "at": [
+          2,
+          1
+        ]
+      },
+      {
+        "id": "Cup",
+        "at": [
+          2,
+          2.2
+        ]
+      }
+    ],
+    "edges": [
+      [
+        "Asha",
+        "Lamp"
+      ],
+      [
+        "Asha",
+        "Pen"
+      ],
+      [
+        "Pen",
+        "Ravi"
+      ],
+      [
+        "Ravi",
+        "Cup"
+      ]
+    ]
+  }
+}

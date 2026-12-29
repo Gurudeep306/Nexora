@@ -1,0 +1,11 @@
+{
+  "kind": "computer",
+  "view": "chipmaking/split",
+  "title": "One large chip or four small ones",
+  "wide": true,
+  "hint": "Choose how clean the factory is.",
+  "data": {
+    "one": 777,
+    "four": 213
+  }
+}

@@ -1,0 +1,1370 @@
+[
+ {
+  "id": "nx-coa-04-01-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "A company brings out a new version of its processor. Which of these changes can force users to compile their old programs again?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The data cache grows from 32 KB to 64 KB."
+   },
+   {
+    "l": "B",
+    "t": "The number of general registers falls from 32 to 16."
+   },
+   {
+    "l": "C",
+    "t": "The pipeline gets 12 stages instead of 5."
+   },
+   {
+    "l": "D",
+    "t": "The opcodes of `AND` and `OR` are exchanged."
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A program holds opcodes and register numbers. It holds nothing about caches or clocks.",
+   "B takes away registers that old programs may name. D gives old bits a new meaning.",
+   "A and C change the time only."
+  ],
+  "concept": "Only what a compiled program names or relies on belongs to the promise.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "A larger cache brings the same words, only sooner. No instruction names it."
+   },
+   {
+    "answer": "C",
+    "why": "More pipeline stages change how instructions are carried out, not what they do."
+   }
+  ],
+  "blocks": [
+   "fig-promise",
+   "trick-twin"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-01-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Machines P and Q have the **same** instruction set architecture. P has one level of cache, Q has three. A program was compiled on P. Which statement is right?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It must be compiled again for Q."
+   },
+   {
+    "l": "B",
+    "t": "It runs on Q but may give another result."
+   },
+   {
+    "l": "C",
+    "t": "It runs on Q with the same result, and may need another time."
+   },
+   {
+    "l": "D",
+    "t": "It runs on Q with the same result in exactly the same time."
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Same ISA: every bit of the program means the same on Q.",
+   "Different organisation: the time can differ.",
+   "So it gives the same result without compiling, and may need another time."
+  ],
+  "concept": "The same ISA promises the same results, not the same time.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Compiling again is only needed when the ISA changes. Cache levels are not in it."
+   },
+   {
+    "answer": "D",
+    "why": "The ISA promises nothing about time."
+   }
+  ],
+  "blocks": [
+   "fig-promise",
+   "ex-clock"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-01-q03",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which of these are typical of a RISC processor?",
+  "options": [
+   {
+    "l": "A",
+    "t": "All instructions have the same length."
+   },
+   {
+    "l": "B",
+    "t": "One instruction copies a string of any length."
+   },
+   {
+    "l": "C",
+    "t": "Only load and store instructions access memory."
+   },
+   {
+    "l": "D",
+    "t": "`ADD` may have one operand in memory."
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "Simple to decode: one length (A). Simple to carry out: only LOAD and STORE use memory (C).",
+   "A string copy in one instruction does a lot at once: CISC (B).",
+   "Operands in memory for ADD: CISC (D)."
+  ],
+  "concept": "RISC keeps every single instruction simple.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "One instruction that copies a whole string is many steps in one. That is what CISC does."
+   },
+   {
+    "answer": "D",
+    "why": "If ADD may read memory, the machine is not a load-store machine."
+   }
+  ],
+  "blocks": [
+   "fig-risc",
+   "trick-simple"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-01-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "X and Y stand in memory. A program computes **five** different results from X and Y and stores each of them in memory. Machine C uses instructions that read both operands from memory and write the result to memory. Machine R is a load-store machine with enough registers. How many **data** trips to memory does R save?",
+  "answer": 8,
+  "solution": [
+   "C: every result needs 2 reads and 1 write, $5 \\times 3 = 15$.",
+   "R: X and Y are loaded once, five results are stored, $2 + 5 = 7$.",
+   "$15 - 7 = 8$."
+  ],
+  "concept": "Values that are used again stay in registers.",
+  "common_wrong": [
+   {
+    "answer": 0,
+    "why": "That would hold if R loaded X and Y again for every result."
+   },
+   {
+    "answer": 10,
+    "why": "That forgets that R has to load X and Y once: 2 trips."
+   }
+  ],
+  "blocks": [
+   "fig-risc",
+   "ex-cups"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-01-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A load-store machine writes the **destination first**. X, Y and Z are in memory. Which sequence computes `Z = X − Y`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`SUB R0, X, Y` ; `STORE Z, R0`"
+   },
+   {
+    "l": "B",
+    "t": "`LOAD R0, X` ; `LOAD R1, Y` ; `SUB R2, R0, R1` ; `STORE Z, R2`"
+   },
+   {
+    "l": "C",
+    "t": "`LOAD R0, X` ; `SUB R1, R0, Y` ; `STORE Z, R1`"
+   },
+   {
+    "l": "D",
+    "t": "`LOAD R0, Y` ; `LOAD R1, X` ; `SUB R2, R0, R1` ; `STORE Z, R2`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "A names X and Y in SUB: not allowed. C names Y in SUB: not allowed.",
+   "D is legal, but it computes R0 − R1 with Y in R0, so Y − X.",
+   "B loads both, subtracts Y from X and stores."
+  ],
+  "concept": "First look for memory in the arithmetic, then check the order.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "Every line is legal, but the order of the operands is wrong. It computes Y − X."
+   },
+   {
+    "answer": "C",
+    "why": "`SUB R1, R0, Y` reads Y from memory."
+   }
+  ],
+  "blocks": [
+   "fig-loadstore",
+   "trick-letters"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-01-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A, B, C, D and Z are in memory. A load-store machine has enough registers and instructions for `+`, `−` and `*` on registers. No value is loaded twice. How many instructions does `Z = (A + B) * (A − C) + D * B` need?",
+  "answer": 10,
+  "solution": [
+   "Different variables that are read: A, B, C, D, so 4 LOADs.",
+   "Operators: `+`, `−`, `*`, `*`, `+`, so 5.",
+   "One STORE: $4 + 5 + 1 = 10$."
+  ],
+  "concept": "One LOAD for each different variable, one instruction for each operator, one STORE.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "That loads A and B twice, once for each time they appear."
+   },
+   {
+    "answer": 9,
+    "why": "That forgets the STORE at the end."
+   }
+  ],
+  "blocks": [
+   "fig-loadstore",
+   "ex-general"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A processor has 32-bit instructions, 70 distinct instructions and 48 registers. One instruction format holds an opcode, a destination register, a source register and an unsigned constant. What is the **largest value** of the constant?",
+  "answer": 8191,
+  "solution": [
+   "Opcode: $2^6 = 64 < 70 \\le 128$, so 7 bits.",
+   "Registers: $2^5 = 32 < 48 \\le 64$, so 6 bits each.",
+   "$32 - 7 - 12 = 13$ bits, and $2^{13} - 1 = 8191$."
+  ],
+  "concept": "Round up each field, subtract, then take the range of the rest.",
+  "common_wrong": [
+   {
+    "answer": 8192,
+    "why": "That is the number of values. The largest one is one less, because they start at 0."
+   },
+   {
+    "answer": 16383,
+    "why": "That takes 6 bits for 70 instructions, but 6 bits give only 64 codes."
+   }
+  ],
+  "blocks": [
+   "fig-split",
+   "ex-fields"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-02-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "An instruction of 32 bits has an 8-bit opcode, **three** register fields, and a constant. The processor has 32 registers. The next version shall have 128 registers, with the same opcode and the same length. By how many bits does the constant shrink?",
+  "answer": 6,
+  "solution": [
+   "32 registers need 5 bits, 128 need 7.",
+   "Each of the three register fields grows by 2 bits.",
+   "The constant loses $3 \\times 2 = 6$ bits, from 9 to 3."
+  ],
+  "concept": "A wider register field is paid once for every register that is named.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "That counts one register field. The instruction names three."
+   },
+   {
+    "answer": 4,
+    "why": "Four times as many registers means 2 more bits, not 4, and that three times."
+   }
+  ],
+  "blocks": [
+   "fig-split",
+   "trick-share"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A processor has 20 distinct instructions and 32 registers. Each instruction holds an opcode, three register numbers and a constant of 10 bits, and is stored **byte-aligned**. How many **bytes** do 240 instructions take?",
+  "answer": 960,
+  "solution": [
+   "Opcode 5 bits, registers $3 \\times 5 = 15$, constant 10: 30 bits.",
+   "30 bits are rounded up to 32 bits, 4 bytes.",
+   "$240 \\times 4 = 960$."
+  ],
+  "concept": "Round up one instruction, then multiply.",
+  "common_wrong": [
+   {
+    "answer": 900,
+    "why": "That is $240 \\times 30 / 8$: rounding was forgotten."
+   },
+   {
+    "answer": 720,
+    "why": "3 bytes hold only 24 bits."
+   }
+  ],
+  "blocks": [
+   "fig-packed",
+   "trick-round"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-02-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Instructions are 40 bits long. Each must begin at an address that is a multiple of 4 bytes. How many bytes do 60 instructions take, if the last one is filled up too?",
+  "answer": 480,
+  "solution": [
+   "40 bits are 5 bytes.",
+   "The next multiple of 4 is 8, so each instruction takes 8 bytes.",
+   "$60 \\times 8 = 480$."
+  ],
+  "concept": "Round up to the unit at which instructions begin.",
+  "common_wrong": [
+   {
+    "answer": 300,
+    "why": "That is byte alignment: $60 \\times 5$."
+   }
+  ],
+  "blocks": [
+   "ex-packed-word",
+   "fig-packed"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-02-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`Z = (X + Y) * W` with X, Y, W and Z in memory. Opcodes take 1 byte, memory addresses 2 bytes. Machine S is a stack machine: only `PUSH` and `POP` have an address. Machine A has one address and an accumulator. By how many bytes is the program of S **longer** than that of A?",
+  "answer": 2,
+  "solution": [
+   "A: `LOAD X`, `ADD Y`, `MUL W`, `STORE Z`: $4 \\times 3 = 12$ bytes.",
+   "S: 3 PUSH and 1 POP with addresses, $4 \\times 3 = 12$ bytes, and ADD, MUL with 1 byte each: 14 bytes.",
+   "$14 - 12 = 2$."
+  ],
+  "concept": "Count each instruction with its own length.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "That gives ADD and MUL an address on the stack machine. They have none."
+   }
+  ],
+  "blocks": [
+   "fig-addresses",
+   "ex-codesize"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-03-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A processor has 16-bit instructions and 32 registers. There are 60 instructions that name **two** registers. What is the largest number of instructions that name **one** register?",
+  "answer": 128,
+  "solution": [
+   "Two registers take 10 bits: $2^6 = 64$ codes, 60 taken, 4 free.",
+   "One register gives 5 bits back: $4 \\times 2^5 = 128$.",
+   "Check in words: $60 \\cdot 2^{10} + 128 \\cdot 2^5 = 2^{16}$."
+  ],
+  "concept": "Free codes times two to the power of the bits given back.",
+  "common_wrong": [
+   {
+    "answer": 64,
+    "why": "Each free code opens by $2^5 = 32$, not by 16: a register has 5 bits here."
+   },
+   {
+    "answer": 1988,
+    "why": "That is $2^{11} - 60$. But each two-register instruction closes 32 codes of the longer length."
+   }
+  ],
+  "blocks": [
+   "fig-grow",
+   "trick-words"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-03-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Instructions are 14 bits long, an address has 5 bits. There are 12 two-address instructions and 100 one-address instructions. What is the largest number of zero-address instructions?",
+  "answer": 896,
+  "solution": [
+   "Two addresses: $2^4 = 16$ codes, 12 taken, 4 free.",
+   "One address: $4 \\times 32 = 128$ codes, 100 taken, 28 free.",
+   "No address: $28 \\times 32 = 896$."
+  ],
+  "concept": "Row by row, from the most operand bits to none.",
+  "common_wrong": [
+   {
+    "answer": 28,
+    "why": "The last step is missing: each free code opens once more, into 32."
+   },
+   {
+    "answer": 272,
+    "why": "That subtracts the 12 and the 100 as if each took one code of the full length."
+   }
+  ],
+  "blocks": [
+   "fig-grow",
+   "ex-back"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-03-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Instructions have 16 bits, registers are named with 4 bits. There are 30 instructions that name **two** registers. What is the largest number of instructions that name **three** registers?",
+  "answer": 14,
+  "solution": [
+   "30 two-register instructions need 30 codes of 8 bits.",
+   "One 4-bit code opens into 16 of them, so 2 short codes must stay free.",
+   "$16 - 2 = 14$. Two of the 32 longer codes remain unused."
+  ],
+  "concept": "When the larger kind is asked for, round down.",
+  "common_wrong": [
+   {
+    "answer": 15,
+    "why": "With one free short code there is room for only 16 two-register instructions."
+   },
+   {
+    "answer": 16,
+    "why": "Then no code would be free for the other kind."
+   }
+  ],
+  "blocks": [
+   "trick-words",
+   "fig-grow"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A machine has 7 instructions with two memory addresses and 100 with one. An address has 8 bits. All instructions have the same length. How many bits **shorter** is an instruction with an expanding opcode than with a fixed one?",
+  "answer": 4,
+  "solution": [
+   "Fixed: 107 instructions need 7 bits, two addresses 16: 23 bits.",
+   "Expanding: with 3 opcode bits there are 8 codes, 7 taken, 1 free.",
+   "The free one opens into $2^8 = 256 \\ge 100$. So $3 + 16 = 19$ bits, and $23 - 19 = 4$."
+  ],
+  "concept": "The kind with many operands gets the short codes.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "4 opcode bits are more than needed: 3 bits leave one code free, and that is enough."
+   },
+   {
+    "answer": 0,
+    "why": "The one-address kind has 8 bits to give back, so there is something to gain."
+   }
+  ],
+  "blocks": [
+   "fig-compared",
+   "ex-save"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-03-q05",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements about expanding opcodes are right?",
+  "options": [
+   {
+    "l": "A",
+    "t": "They use operand bits that a kind of instruction does not need."
+   },
+   {
+    "l": "B",
+    "t": "The opcode of one instruction may be the beginning of the opcode of another."
+   },
+   {
+    "l": "C",
+    "t": "They only work if instructions have different lengths."
+   },
+   {
+    "l": "D",
+    "t": "The decoder has to look at the opcode in steps."
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "A free short code opens into longer ones: A is right.",
+   "A taken code can begin no other, or the decoder could not tell them apart: B is wrong.",
+   "The instruction length can stay the same: C is wrong.",
+   "The decoder must first read the short part: D is right."
+  ],
+  "concept": "Free codes open, taken ones do not.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "If a taken code could go on, the decoder would not know where the opcode ends."
+   },
+   {
+    "answer": "C",
+    "why": "All examples of this lesson have one instruction length. Only the opcode grows."
+   }
+  ],
+  "blocks": [
+   "fig-grow",
+   "trick-look"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-04-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Memory is byte addressable, and numbers have 4 bytes. R1 holds 500. Memory holds 520 at address 500, 7 at 504, 11 at 508 and 13 at 520. These instructions run in order: `LOAD R2, (R1)+`, `LOAD R3, 4(R1)`, `ADD R2, R3`. What is in R2 at the end?",
+  "answer": 531,
+  "solution": [
+   "`(R1)+` reads at 500, so R2 = 520. Then R1 = 504.",
+   "`4(R1)` reads at $504 + 4 = 508$, so R3 = 11.",
+   "$520 + 11 = 531$."
+  ],
+  "concept": "The register is used first, and stepped by the size of the item.",
+  "common_wrong": [
+   {
+    "answer": 527,
+    "why": "That takes R1 as still 500 for the second load, and reads 7 at 504."
+   },
+   {
+    "answer": 24,
+    "why": "520 is the number that was loaded. Nothing says that it is used as an address."
+   }
+  ],
+  "blocks": [
+   "fig-trail",
+   "ex-auto"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-04-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`double` has 8 bytes. An array `double a[50]` begins at address 2048. What is the effective address of `a[17]`?",
+  "answer": 2184,
+  "solution": [
+   "17 items lie in front of `a[17]`, because counting starts at 0.",
+   "$17 \\times 8 = 136$.",
+   "$2048 + 136 = 2184$."
+  ],
+  "concept": "Start plus index times the size of an item.",
+  "common_wrong": [
+   {
+    "answer": 2065,
+    "why": "That adds the index without the size of an item."
+   },
+   {
+    "answer": 2176,
+    "why": "That counts 16 items. The index starts at 0, so 17 items lie in front."
+   }
+  ],
+  "blocks": [
+   "fig-data",
+   "ex-array"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-04-q03",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "R1 holds the address of a linked-list node `struct { int key; struct node *next; }`, with 4-byte `int` and 4-byte pointers. Which single instruction does `R1 = R1->next`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`LOAD R1, (R1)`"
+   },
+   {
+    "l": "B",
+    "t": "`LOAD R1, 4(R1)`"
+   },
+   {
+    "l": "C",
+    "t": "`LOAD R1, (R1)+`"
+   },
+   {
+    "l": "D",
+    "t": "`LOAD R1, #4`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "`next` lies 4 bytes behind the start of the node.",
+   "The start is in R1, the distance is a constant: displacement.",
+   "`LOAD R1, 4(R1)` reads the pointer and writes it into R1."
+  ],
+  "concept": "A field of a struct is register plus constant.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "`(R1)` is the first field, `key`."
+   },
+   {
+    "answer": "C",
+    "why": "This reads the key and moves R1 to the next bytes. The next node lies anywhere."
+   }
+  ],
+  "blocks": [
+   "fig-data",
+   "ex-field"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-04-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "A program with its data is copied from address 4000 to 7000 and started there. Nothing in the copied words is changed, but the operating system loads the **base register** with 7000. Which operands are found?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A number at 4100 by its absolute address"
+   },
+   {
+    "l": "B",
+    "t": "A number 96 bytes behind the next instruction, PC-relative"
+   },
+   {
+    "l": "C",
+    "t": "A number at distance 100 from the start, base register"
+   },
+   {
+    "l": "D",
+    "t": "A number whose address 4100 stands in a word of the program, indirect"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "A holds the absolute address 4100: the old place.",
+   "B: PC has moved by 3000, the distance is the same.",
+   "C: the base register was set to the new start.",
+   "D: the word at the new place was copied with the old address in it."
+  ],
+  "concept": "Distances survive a move, addresses do not.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "The pointer itself is found, but it still holds 4100."
+   },
+   {
+    "answer": "A",
+    "why": "The bits in the instruction are the old ones."
+   }
+  ],
+  "blocks": [
+   "fig-slide",
+   "trick-distance"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-04-q05",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "R1 holds 300, R2 holds 4. Every instruction has been fetched already. Which of these need **exactly one** more trip to memory to get the operand into R5?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`LOAD R5, (R1+R2)`"
+   },
+   {
+    "l": "B",
+    "t": "`LOAD R5, #300`"
+   },
+   {
+    "l": "C",
+    "t": "`LOAD R5, (R1)+`"
+   },
+   {
+    "l": "D",
+    "t": "`LOAD R5, @300`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: the address 304 is worked out inside the processor, then one trip.",
+   "B: `#300` is the operand itself, no trip.",
+   "C: R1 holds the address, one trip. Adding 1 to R1 is no trip.",
+   "D: one trip for the address at 300, one for the operand."
+  ],
+  "concept": "Only looking into memory is a trip. Adding is not.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "Memory at 300 holds an address, so memory is asked twice."
+   },
+   {
+    "answer": "B",
+    "why": "The constant came with the fetch."
+   }
+  ],
+  "blocks": [
+   "fig-trail",
+   "ex-same"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-05-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Every instruction is 4 bytes long. A PC-relative branch stands at address 3020, and its target at 3064. The offset is in bytes, relative to the **next** instruction. What is the offset?",
+  "answer": 40,
+  "solution": [
+   "The next instruction is at $3020 + 4 = 3024$.",
+   "$3064 - 3024 = 40$."
+  ],
+  "concept": "Target minus next address.",
+  "common_wrong": [
+   {
+    "answer": 44,
+    "why": "That measures from the branch itself."
+   },
+   {
+    "answer": 10,
+    "why": "That counts instructions. The question asks for bytes."
+   }
+  ],
+  "blocks": [
+   "fig-branch",
+   "ex-forward"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-05-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Memory is byte addressable and each instruction has 2 bytes. The branch at address 740 holds the offset −9, counted in **instructions** from the next one. What is the address of the target?",
+  "answer": 724,
+  "solution": [
+   "PC holds $740 + 2 = 742$.",
+   "$-9$ instructions are $-18$ bytes.",
+   "$742 - 18 = 724$."
+  ],
+  "concept": "PC is one instruction ahead, and the offset is scaled by the length.",
+  "common_wrong": [
+   {
+    "answer": 733,
+    "why": "That adds −9 bytes. The offset counts instructions of 2 bytes."
+   },
+   {
+    "answer": 722,
+    "why": "That starts from the branch at 740."
+   }
+  ],
+  "blocks": [
+   "fig-branch",
+   "ex-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-05-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "All instructions have 4 bytes, the offset counts **instructions** from the next one, in two's complement. A program needs branches up to 600 instructions back and up to 500 forward. How many bits must the offset have at least?",
+  "answer": 11,
+  "solution": [
+   "10 bits reach from −512 to 511: 600 back is too far.",
+   "11 bits reach from −1024 to 1023."
+  ],
+  "concept": "In two's complement $k$ bits reach from $-2^{k-1}$ to $2^{k-1} - 1$.",
+  "common_wrong": [
+   {
+    "answer": 10,
+    "why": "The 1024 values are shared by both directions, so the lowest one is −512."
+   },
+   {
+    "answer": 13,
+    "why": "The factor 4 is not stored, because the offset counts instructions."
+   }
+  ],
+  "blocks": [
+   "ex-reach",
+   "fig-branch"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-05-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A program shall branch if **at least one** of the bits 1 and 4 of an 8-bit register is 1. It uses `temp = reg AND mask`, then “branch if temp is not zero”. Which mask is right?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`0x05`"
+   },
+   {
+    "l": "B",
+    "t": "`0x14`"
+   },
+   {
+    "l": "C",
+    "t": "`0x12`"
+   },
+   {
+    "l": "D",
+    "t": "`0xED`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Bit 1 is $2^1 = 2$, bit 4 is $2^4 = 16$.",
+   "The mask has a 1 at both places: `0001 0010` = `0x12`.",
+   "temp is not zero as soon as one of the two bits is 1."
+  ],
+  "concept": "A mask has a 1 wherever you want to look.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "`0x05` has ones at places 0 and 2."
+   },
+   {
+    "answer": "D",
+    "why": "`0xED` is the inverted mask. It shows all bits except the two."
+   },
+   {
+    "answer": "B",
+    "why": "`0x14` has ones at places 2 and 4: counting began at 1."
+   }
+  ],
+  "blocks": [
+   "fig-mask",
+   "trick-bad-reg"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-05-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "reg = `0xB6` (8 bits), pos = 5, mask = `1 << pos`. What is the **decimal** value of `temp = reg AND mask`?",
+  "answer": 32,
+  "solution": [
+   "`0xB6` = `1011 0110`.",
+   "Bits 7, 5, 4, 2, 1 are 1, so bit 5 is set.",
+   "temp = $2^5 = 32$."
+  ],
+  "concept": "temp is 0 or $2^p$, and not 0 or 1.",
+  "common_wrong": [
+   {
+    "answer": 1,
+    "why": "The bit is not moved to the right. It stays at its place and is worth 32."
+   },
+   {
+    "answer": 0,
+    "why": "Bits are counted from 0 at the right end. Bit 5 of `1011 0110` is 1."
+   }
+  ],
+  "blocks": [
+   "fig-mask",
+   "ex-bit3"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-06-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A little-endian machine with byte-addressable memory stores the 4-byte integer `0x7E40B391` at address 1000. Which byte is at address 1003?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`0x7E`"
+   },
+   {
+    "l": "B",
+    "t": "`0xE7`"
+   },
+   {
+    "l": "C",
+    "t": "`0x40`"
+   },
+   {
+    "l": "D",
+    "t": "`0x91`"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Low byte first: 1000 holds 91, 1001 holds B3, 1002 holds 40, 1003 holds 7E."
+  ],
+  "concept": "In little endian the high byte has the highest address.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "`91` is the low byte and stands at 1000. That would be big endian."
+   },
+   {
+    "answer": "B",
+    "why": "`E7` turns the digits inside a byte. They keep their order."
+   }
+  ],
+  "blocks": [
+   "fig-endian",
+   "ex-end-four"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-06-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Two bytes stand in memory: `0x2C` at the lower address, `0x31` at the higher one. By how much is the unsigned number that a little-endian machine reads **larger** than the one a big-endian machine reads?",
+  "answer": 1275,
+  "solution": [
+   "Little endian: H = `0x31` = 49, L = `0x2C` = 44.",
+   "$255 \\times (49 - 44) = 255 \\times 5 = 1275$.",
+   "Check: `0x312C` = 12588, `0x2C31` = 11313."
+  ],
+  "concept": "Little minus big is 255 times the difference of the bytes.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "That is the difference of the bytes. Their places count 256 and 1."
+   },
+   {
+    "answer": 1280,
+    "why": "That multiplies by 256. The low bytes change as well, so it is 255."
+   }
+  ],
+  "blocks": [
+   "fig-endian",
+   "trick-255"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-06-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Memory is byte addressable, a word has 2 bytes. A program is loaded at 600. Its instructions have 2, 1, 3, 1 and 2 words. At which address does the **5th** instruction begin?",
+  "answer": 614,
+  "solution": [
+   "Words in front of it: $2 + 1 + 3 + 1 = 7$.",
+   "$7 \\times 2 = 14$ bytes, so $600 + 14 = 614$."
+  ],
+  "concept": "Add the words in front, multiply once.",
+  "common_wrong": [
+   {
+    "answer": 618,
+    "why": "That adds the 5th instruction as well: it is where the program ends."
+   },
+   {
+    "answer": 607,
+    "why": "That treats a word as one address."
+   }
+  ],
+  "blocks": [
+   "fig-layout",
+   "ex-shelf"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-06-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Memory is byte addressable, a word has 4 bytes, start address 2048. The instructions have 1, 2, 2, 1 words. An interrupt comes **during** the 3rd instruction and is served when it has ended. Which return address is saved?",
+  "answer": 2068,
+  "solution": [
+   "Three instructions have been fetched: $1 + 2 + 2 = 5$ words.",
+   "$5 \\times 4 = 20$ bytes, so $2048 + 20 = 2068$."
+  ],
+  "concept": "The saved address is where the next instruction begins.",
+  "common_wrong": [
+   {
+    "answer": 2060,
+    "why": "That is where the 3rd instruction itself begins. It would run a second time."
+   },
+   {
+    "answer": 2053,
+    "why": "Five words are 20 bytes in a byte-addressable memory."
+   }
+  ],
+  "blocks": [
+   "fig-layout",
+   "ex-lay-int"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-06-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "R3 = 400 at the start, and the places 400 to 412 all hold 20. A loop runs 12 times: `MOV R2, (R3)` · `ADD R2, #5` · `MOV (R3), R2` · `INC R3`. What is the **sum** of the contents of places 411 and 412 afterwards?",
+  "answer": 45,
+  "solution": [
+   "Round 1 writes 400, round 12 writes 411.",
+   "Place 411 holds 25, place 412 still 20: 45."
+  ],
+  "concept": "Twelve rounds from 400 end at 411.",
+  "common_wrong": [
+   {
+    "answer": 50,
+    "why": "Place 412 is not reached: the 12th round works on 411."
+   },
+   {
+    "answer": 40,
+    "why": "The 12th round does write place 411."
+   }
+  ],
+  "blocks": [
+   "trick-touched",
+   "fig-layout"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-07-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A stack in byte-addressable memory grows toward **lower** addresses. SP points to the top word, words have 4 bytes, SP = 8000. These run: PUSH, PUSH, PUSH, POP, PUSH, POP, PUSH. What is SP?",
+  "answer": 7988,
+  "solution": [
+   "5 pushes and 2 pops: 3 words more.",
+   "$3 \\times 4 = 12$ bytes, downward: $8000 - 12 = 7988$."
+  ],
+  "concept": "SP moves by size times pushes minus pops.",
+  "common_wrong": [
+   {
+    "answer": 8012,
+    "why": "The stack grows toward lower addresses, so SP becomes smaller."
+   },
+   {
+    "answer": 7997,
+    "why": "Each word has 4 bytes."
+   }
+  ],
+  "blocks": [
+   "fig-stack",
+   "ex-pushes"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-07-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "On a machine, PUSH X means: `M[SP] ← X`, then `SP ← SP − 1`. Which pair of moves is the matching **POP to R**?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`R ← M[SP]`, then `SP ← SP + 1`"
+   },
+   {
+    "l": "B",
+    "t": "`R ← M[SP]`, then `SP ← SP − 1`"
+   },
+   {
+    "l": "C",
+    "t": "`SP ← SP + 1`, then `R ← M[SP]`"
+   },
+   {
+    "l": "D",
+    "t": "`SP ← SP − 1`, then `R ← M[SP]`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Push writes first and then moves down, so SP points to the first **free** place.",
+   "Pop must first move back up, then read: `SP ← SP + 1`, then `R ← M[SP]`."
+  ],
+  "concept": "Pop is push backwards, each move turned round.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "It reads the free place, where there is no word of the stack."
+   },
+   {
+    "answer": "B",
+    "why": "It reads the free place and moves on, away from the stack."
+   }
+  ],
+  "blocks": [
+   "trick-pair",
+   "ex-free"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-07-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Memory is byte addressable. CALL has 3 bytes. A CALL pushes only PC. The main program calls routine A with a CALL at address 1500. A begins at 2000 and calls B with a CALL at 2040. B begins at 2600 and calls C with a CALL at 2610. **While C runs**, which address is the **second** one from the top of the stack?",
+  "answer": 2043,
+  "solution": [
+   "Pushed in this order: 1503, 2043, 2613.",
+   "On top lies 2613, the way back into B. Below it 2043, the way back into A."
+  ],
+  "concept": "Each return address is the one behind its CALL.",
+  "common_wrong": [
+   {
+    "answer": 2040,
+    "why": "That is the CALL itself. It would be carried out again."
+   },
+   {
+    "answer": 2613,
+    "why": "That is the top one, the way back from C to B."
+   }
+  ],
+  "blocks": [
+   "fig-call",
+   "ex-two-calls"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-07-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "PC has 4 bytes, PSW has 2 bytes, both are pushed by every CALL and popped by every RET. The stack grows toward **higher** addresses, SP = 3000 in the main program. After four CALLs and one RET, what is SP?",
+  "answer": 3018,
+  "solution": [
+   "Each CALL moves SP by $4 + 2 = 6$.",
+   "Three calls are still open: $3 \\times 6 = 18$.",
+   "$3000 + 18 = 3018$."
+  ],
+  "concept": "Open calls times the size of what each one pushes.",
+  "common_wrong": [
+   {
+    "answer": 2982,
+    "why": "The stack grows toward higher addresses."
+   },
+   {
+    "answer": 3012,
+    "why": "PSW is pushed as well."
+   }
+  ],
+  "blocks": [
+   "fig-call",
+   "trick-pushed"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-07-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A processor has 6 register windows in a ring. An instruction can name 32 registers: 8 global, 8 in, 8 local and 8 out. The out registers of one window are the in registers of the next. How many registers does the processor have?",
+  "answer": 104,
+  "solution": [
+   "Each window adds 8 local and 8 in registers: $6 \\times 16 = 96$.",
+   "With 8 global ones: 104."
+  ],
+  "concept": "Count every overlap once.",
+  "common_wrong": [
+   {
+    "answer": 152,
+    "why": "That counts the overlap twice: $8 + 6 \\times 24$."
+   },
+   {
+    "answer": 192,
+    "why": "That gives every window global registers of its own."
+   }
+  ],
+  "blocks": [
+   "fig-windows",
+   "ex-win-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-08-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "The first name is the destination. `MOV R1, #5` · `MOV R2, #1` · `L: ADD R2, R2` · `DEC R1` · `BNZ L` · `SUB R2, #3`. What is in R2 at the end?",
+  "answer": 29,
+  "solution": [
+   "`ADD R2, R2` doubles R2.",
+   "R1 counts 5 rounds: 2, 4, 8, 16, 32.",
+   "$32 - 3 = 29$."
+  ],
+  "concept": "Write one row for each round.",
+  "common_wrong": [
+   {
+    "answer": 13,
+    "why": "That counts four rounds. DEC and BNZ stand after the ADD, so R1 = 1 still gives a fifth."
+   },
+   {
+    "answer": 61,
+    "why": "That counts six rounds."
+   }
+  ],
+  "blocks": [
+   "fig-trace",
+   "ex-round"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-08-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "All data are in memory, one word each. M[700] = 8. `MOV R1, (700)` · `MOV R2, #100` · `MOV R3, #200` · `L: MOV R4, (R2)` · `MOV (R3), R4` · `INC R2` · `INC R3` · `DEC R1` · `BNZ L` · `MOV (701), R3`. How many memory references for **data** are made?",
+  "answer": 18,
+  "solution": [
+   "Before the loop: 1 read of 700. The `#` lines have no data trip.",
+   "Each of 8 rounds: 1 read, 1 write, so 16.",
+   "After the loop: 1 write of 701.",
+   "$1 + 16 + 1 = 18$."
+  ],
+  "concept": "Outside plus rounds times (reads plus writes).",
+  "common_wrong": [
+   {
+    "answer": 20,
+    "why": "`#100` and `#200` stand in the instructions. They cost no data trip."
+   },
+   {
+    "answer": 16,
+    "why": "The two trips outside the loop are missing."
+   }
+  ],
+  "blocks": [
+   "fig-trace",
+   "trick-three"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-08-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`MOV C, #0` · `L: CMP A, #0` · `JZ END` · `INC C` · `SHR A` · `JMP L` · `END: HALT`. A holds 200 at the start. What is in C at the end?",
+  "answer": 8,
+  "solution": [
+   "C grows in **every** round, whatever falls out.",
+   "200 = `1100 1000`, so A becomes 0 after 8 shifts.",
+   "C = 8, the number of binary digits of A."
+  ],
+  "concept": "Look at where the counter stands: inside a condition or not.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "That is the number of ones. Here INC is not skipped for a 0."
+   },
+   {
+    "answer": 7,
+    "why": "$200 \\ge 128 = 2^7$, so 200 has 8 binary digits."
+   }
+  ],
+  "blocks": [
+   "fig-bits",
+   "trick-small"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-08-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "All numbers are unsigned, and the first name is the destination. `MOV R3, #0` · `L: CMP R1, R2` · `JC END` · `SUB R1, R2` · `INC R3` · `JMP L` · `END: HALT`. `CMP x, y` sets the carry if x < y. R1 = n and R2 = d with d > 0. What do R3 and R1 hold at the end?",
+  "options": [
+   {
+    "l": "A",
+    "t": "R3 = n × d, R1 = 0"
+   },
+   {
+    "l": "B",
+    "t": "R3 = the remainder of n / d, R1 = the quotient"
+   },
+   {
+    "l": "C",
+    "t": "R3 = the quotient of n / d, R1 = 0"
+   },
+   {
+    "l": "D",
+    "t": "R3 = the quotient of n / d, R1 = the remainder"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "As long as R1 is not smaller than d, d is taken away and R3 counts it.",
+   "Try n = 7, d = 3: R1 goes 7, 4, 1, and R3 = 2.",
+   "7 / 3 = 2, remainder 1: quotient in R3, remainder in R1."
+  ],
+  "concept": "Taking away and counting is division.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Nothing is added up here. For 7 and 3, R3 is 2 and not 21."
+   },
+   {
+    "answer": "C",
+    "why": "The loop ends as soon as R1 < d. For 7 and 3 it ends with R1 = 1."
+   }
+  ],
+  "blocks": [
+   "trick-small",
+   "ex-times"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-coa-04-08-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "R1 = 25 and R2 = 14. The first name is the destination. After `XOR R1, R2` and `XOR R2, R1`, what is in **R1**, as a decimal number?",
+  "answer": 23,
+  "solution": [
+   "25 = `11001`, 14 = `01110`.",
+   "R1 = `10111` = 23.",
+   "The second line changes only R2, which becomes 25."
+  ],
+  "concept": "Between the steps, one register holds the mixture.",
+  "common_wrong": [
+   {
+    "answer": 14,
+    "why": "R1 becomes 14 only after the third XOR."
+   },
+   {
+    "answer": 39,
+    "why": "XOR is not a sum: there is no carry."
+   }
+  ],
+  "blocks": [
+   "fig-swap",
+   "ex-mix"
+  ],
+  "source": "nexora"
+ }
+]

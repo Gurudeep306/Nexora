@@ -1,0 +1,52 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "A table that is in use gets a new column",
+  "hint": "The two trains were there before the column was.",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE train (train_no integer PRIMARY KEY, name text NOT NULL); INSERT INTO train VALUES (29101, 'Aravalli Express'), (29205, 'Sabarmati Mail');",
+    "script": [
+      "ALTER TABLE train\nADD COLUMN coaches integer NOT NULL",
+      "ALTER TABLE train\nADD COLUMN coaches integer NOT NULL DEFAULT 12",
+      "UPDATE train SET coaches = 18\nWHERE train_no = 29205",
+      "ALTER TABLE train\nALTER COLUMN coaches DROP DEFAULT",
+      "INSERT INTO train (train_no, name)\nVALUES (29311, 'Konkan Superfast')"
+    ],
+    "watch": {
+      "train": "SELECT * FROM train ORDER BY train_no"
+    },
+    "start": "From now on each train must say how many coaches it has.",
+    "say": [
+      {
+        "title": "What should the old rows hold?",
+        "why": "They would get NULL, and NOT NULL forbids it. So the whole change is refused.",
+        "lit": [
+          "NOT NULL"
+        ]
+      },
+      {
+        "title": "Give the old rows a value",
+        "why": "With a default every row that exists gets 12 at once.",
+        "lit": [
+          "DEFAULT 12"
+        ]
+      },
+      {
+        "title": "Correct what is different",
+        "why": "The Sabarmati Mail is longer."
+      },
+      {
+        "title": "Take the default away",
+        "why": "The rows keep their numbers. The default was only a help for the change.",
+        "lit": [
+          "DROP DEFAULT"
+        ]
+      },
+      {
+        "title": "New trains must say it",
+        "why": "Nobody fills in 12 any more. A forgotten number is now noticed."
+      }
+    ]
+  }
+}

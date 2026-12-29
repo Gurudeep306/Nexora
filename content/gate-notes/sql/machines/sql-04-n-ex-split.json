@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Cut in two, and joined again",
+  "hint": "Asha and Divya took the same train on two different days.",
+  "data": {
+    "setup": "CREATE TABLE trip (who text, train text, day text);\nINSERT INTO trip VALUES ('Asha', '29101', '15 Jan'), ('Divya', '29101', '16 Jan'), ('Imran', '29311', '16 Jan');\nCREATE TABLE rides AS SELECT DISTINCT who, train FROM trip;\nCREATE TABLE runs AS SELECT DISTINCT train, day FROM trip;",
+    "names": [
+      "the table",
+      "its two parts"
+    ],
+    "asks": {
+      "a": "SELECT who, train, day\nFROM trip\nORDER BY who, day",
+      "b": "SELECT who, train, day\nFROM rides\nNATURAL JOIN runs\nORDER BY who, day"
+    },
+    "lit": [
+      [
+        "FROM trip"
+      ],
+      [
+        "NATURAL JOIN runs"
+      ]
+    ],
+    "say": [
+      "Three trips.",
+      "The parts share only train. 29101 stands twice on each side, so it makes 2 times 2 rows.",
+      "Nothing says any more who was there on which day. The parts were cut at the wrong place."
+    ]
+  }
+}

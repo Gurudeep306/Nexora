@@ -1,0 +1,38 @@
+{
+  "kind": "database",
+  "view": "beyond/circle",
+  "title": "Machines on a circle",
+  "hint": "One joins, or one breaks: who notices it?",
+  "wide": true,
+  "data": {
+    "machines": [
+      {
+        "id": "M1",
+        "at": 20
+      },
+      {
+        "id": "M2",
+        "at": 55
+      },
+      {
+        "id": "M3",
+        "at": 85
+      }
+    ],
+    "keys": [
+      5,
+      14,
+      28,
+      37,
+      49,
+      62,
+      74,
+      93
+    ],
+    "extra": {
+      "id": "M4",
+      "at": 40
+    },
+    "dies": "M2"
+  }
+}

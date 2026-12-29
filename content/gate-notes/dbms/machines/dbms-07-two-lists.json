@@ -1,0 +1,16 @@
+{
+  "kind": "database",
+  "view": "dependencies/equal",
+  "title": "Two lists for one table",
+  "hint": "Each line is tested with the arrows of the other list.",
+  "wide": true,
+  "data": {
+    "pairs": [
+      {
+        "name": "ticket",
+        "f": "pnr -> train_no, class; train_no, class -> amount; pnr -> amount",
+        "g": "pnr -> train_no; pnr -> class; train_no, class -> amount"
+      }
+    ]
+  }
+}

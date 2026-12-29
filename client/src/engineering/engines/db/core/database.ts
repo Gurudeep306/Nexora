@@ -30,7 +30,7 @@ import { catalog, type Table, type TableColumn } from './catalog.ts'
 import { parse, type Expr, type Statement } from './parser.ts'
 import { cast, compile, typeName, type Column, type Ctx, type ExprType } from './expr.ts'
 import { explainText, planSelect, planShape, type PlanContext, type PlanNode } from './planner.ts'
-import { compareKeys, SqlError } from './values.ts'
+import { compareForSort, compareKeys, SqlError } from './values.ts'
 import { transactions, type Isolation, type Snapshot, type Txn, type XidStatus } from './tx.ts'
 
 export interface DbEvent {
@@ -60,7 +60,7 @@ const err = (code: string, msg: string): never => {
   throw new SqlError(code, msg)
 }
 
-type Wait = { wait: number }
+type Wait = { wait: number; /** the row it is about, when it is about one */ row?: { rel: string; values: Value[] } }
 
 interface Session {
   id: number
@@ -70,6 +70,7 @@ interface Session {
   /** the statement that is waiting, paused */
   pending: Generator<Wait, Result[], unknown> | null
   waitingFor: number | null
+  waitingRow: Wait['row'] | null
   /** what the statement sees: set while it runs */
   ctx: { snap: Snapshot | null; txn: Txn | null }
   /** what the last script gave back (filled in when a paused script finishes) */
@@ -182,10 +183,19 @@ export function database(options: DatabaseOptions = {}) {
   function session(id: number): Session {
     let s = sessions.get(id)
     if (!s) {
-      s = { id, txn: null, inBlock: false, pending: null, waitingFor: null, ctx: { snap: null, txn: null }, outcome: null, results: [] }
+      s = { id, txn: null, inBlock: false, pending: null, waitingFor: null, waitingRow: null, ctx: { snap: null, txn: null }, outcome: null, results: [] }
       sessions.set(id, s)
     }
     return s
+  }
+
+  /** rows locked by SELECT … FOR UPDATE and not changed yet: which transaction holds each (PostgreSQL keeps this in the row's xmax) */
+  const rowLocks = new Map<string, number>()
+  const lockKey = (t: Table, tid: Tid) => `${t.name}:${tid.page}:${tid.slot}`
+  /** the running transaction that has locked or changed this version, other than `xid`; 0 for none */
+  function heldBy(t: Table, tid: Tid, xid: number): number {
+    for (const x of [t.heap.tuple(tid)!.xmax, rowLocks.get(lockKey(t, tid)) ?? 0]) if (x && x !== xid && txm.status(x) === 'in progress') return x
+    return 0
   }
 
   /** the transaction a session is waiting for, through each session's own wait: a circle back to `from` is a deadlock */
@@ -235,6 +245,7 @@ export function database(options: DatabaseOptions = {}) {
         continue
       }
       s.waitingFor = xid
+      s.waitingRow = r.value.row ?? null
       current = { snap: null, txn: null }
       emit({ kind: 'db.lock.wait', data: { session: s.id, xid: s.txn?.xid ?? 0, waitingFor: xid } })
       s.outcome = { status: 'waiting', for: xid }
@@ -273,13 +284,30 @@ export function database(options: DatabaseOptions = {}) {
       txm.end(t, 'committed')
       if (s.inBlock || t.xid) emit({ kind: 'db.commit', data: { session: s.id, xid: t.xid } })
     } else {
-      if (t.xid) log({ kind: 'abort', xid: t.xid })
-      txm.end(t, 'aborted')
+      if (!t.failed) abort(t)
       emit({ kind: 'db.rollback', data: { session: s.id, xid: t.xid } })
     }
     s.txn = null
     s.inBlock = false
+    if (!t.failed) release(t)
+  }
+
+  function abort(t: Txn) {
+    if (t.xid) log({ kind: 'abort', xid: t.xid })
+    txm.end(t, 'aborted')
+  }
+
+  /** a transaction is over: its row locks go, and whoever waited for it goes on */
+  function release(t: Txn) {
+    for (const [k, x] of rowLocks) if (x === t.xid) rowLocks.delete(k)
     if (t.xid) wake(t.xid)
+  }
+
+  /** an error inside a block: the transaction is over at once, as in PostgreSQL; only the block stays open until its ROLLBACK */
+  function fail(t: Txn) {
+    abort(t)
+    t.failed = true
+    release(t)
   }
 
   /** the snapshot a statement uses: a new one each statement in Read Committed, the transaction's first one otherwise */
@@ -399,14 +427,15 @@ export function database(options: DatabaseOptions = {}) {
     const xid = myXid(s)
     let tid = found
     for (;;) {
+      const held = heldBy(t, tid, xid)
+      if (held) {
+        yield { wait: held, row: { rel: t.name, values: t.heap.tuple(tid)!.values } }
+        current = s.ctx
+        continue
+      }
       const tup = t.heap.tuple(tid)!
       if (tup.xmax && tup.xmax !== xid) {
         const st = txm.status(tup.xmax)
-        if (st === 'in progress') {
-          yield { wait: tup.xmax }
-          current = s.ctx
-          continue
-        }
         if (st === 'committed') {
           if (s.txn!.isolation !== 'read committed') err('40001', 'could not serialize access due to concurrent update')
           // Read Committed: a deleted row is skipped; an updated one is followed to its newest version and checked again
@@ -447,6 +476,50 @@ export function database(options: DatabaseOptions = {}) {
     }
   }
 
+  /**
+    SELECT … FOR UPDATE on one table: the rows are found and sorted as the
+    snapshot sees them, then locked one after another until LIMIT is reached,
+    as PostgreSQL's LockRows node under Limit does. A row that another
+    transaction holds is waited for, skipped (SKIP LOCKED) or refused
+    (NOWAIT); after the wait Read Committed takes the newest version.
+  */
+  function* selectForUpdate(s: Session, st: Extract<Statement, { k: 'select' }>): Generator<Wait, Result, unknown> {
+    const f = st.from[0]
+    if (st.from.length !== 1 || f.k !== 'table' || st.distinct || st.groupBy.length || st.having || st.offset) return err('0A000', 'FOR UPDATE is supported for one table in this model')
+    if (s.txn!.readOnly) err('25006', 'cannot execute SELECT FOR UPDATE in a read-only transaction')
+    const t = table(f.name)
+    const xid = myXid(s)
+    const ctx = subplanCtx(t.cols.map((c) => ({ table: f.alias ?? t.name, name: c.name, type: c.type })))
+    const matches = whereFn(t, f.alias, st.where)
+    const keys = st.orderBy.map((o) => ({ c: compile(o.e, ctx), desc: o.desc, nullsFirst: o.nullsFirst ?? o.desc }))
+    const rows = found(t, f.alias, st.where, s.ctx.snap!).map((r) => ({ ...r, keys: keys.map((k) => k.c.eval({ row: r.values, outer: null })) }))
+    rows.sort((a, b) => keys.map((k, i) => compareForSort(a.keys[i], b.keys[i], k.desc, k.nullsFirst)).find((c) => c) ?? 0)
+    const most = st.limit ? Number(compile(st.limit, subplanCtx([])).eval({ row: [], outer: null }) ?? Infinity) : Infinity
+    const locked: Value[][] = []
+    for (const r of rows) {
+      if (locked.length >= most) break
+      let tid: Tid | null = r.tid
+      while (tid) {
+        const held = heldBy(t, tid, xid)
+        if (held && st.lock === 'skip locked') tid = null
+        else if (held && st.lock === 'nowait') err('55P03', `could not obtain lock on row in relation "${t.name}"`)
+        else if (held) {
+          yield { wait: held, row: { rel: t.name, values: t.heap.tuple(tid)!.values } }
+          current = s.ctx
+        } else {
+          const tup: HeapTuple = t.heap.tuple(tid)!
+          if (!tup.xmax || tup.xmax === xid || txm.status(tup.xmax) !== 'committed') break
+          if (s.txn!.isolation !== 'read committed') err('40001', 'could not serialize access due to concurrent update')
+          tid = tup.next && matches(t.heap.tuple(tup.next)!.values) ? tup.next : null
+        }
+      }
+      if (!tid) continue
+      rowLocks.set(lockKey(t, tid), xid)
+      locked.push(t.heap.tuple(tid)!.values)
+    }
+    return { command: `SELECT ${locked.length}`, ...returning(t, f.alias, st.items, locked) }
+  }
+
   /** the rows a statement's WHERE finds, as its snapshot sees them, through the planned scan */
   function found(t: Table, alias: string | null, where: Expr | null, snap: Snapshot): { tid: Tid; values: Value[] }[] {
     const planned = planSelect({ k: 'select', distinct: false, items: [{ e: { k: 'star', table: null }, alias: null }], from: [{ k: 'table', name: t.name, alias }], where, groupBy: [], having: null, orderBy: [], limit: null, offset: null }, null, pc())
@@ -485,6 +558,7 @@ export function database(options: DatabaseOptions = {}) {
     switch (st.k) {
       case 'select':
       case 'explain': {
+        if (st.k === 'select' && st.lock) return yield* selectForUpdate(s, st)
         const sel = st.k === 'select' ? st : st.stmt
         if (sel.k !== 'select') err('0A000', 'EXPLAIN is supported for SELECT in this model')
         const p = planSelect(sel as Extract<Statement, { k: 'select' }>, null, pc())
@@ -785,7 +859,7 @@ export function database(options: DatabaseOptions = {}) {
       s.ctx = { snap: null, txn: s.txn }
       if (s.txn === t) {
         if (auto) finish(s, 'rollback')
-        else t.failed = true
+        else fail(t)
       }
       throw e
     }
@@ -834,6 +908,7 @@ export function database(options: DatabaseOptions = {}) {
     emit({ kind: 'db.crash', data: { lostRecords: lost, running } })
     wal = wal.filter((r) => r.lsn <= flushed)
     sessions.clear()
+    rowLocks.clear()
     current = { snap: null, txn: null }
     // a fresh catalog from the checkpoint: its DDL, then its pages
     cat = catalog(pool, btreeEvents, { maxKeys: options.btreeMaxKeys }, hooks)
@@ -884,6 +959,16 @@ export function database(options: DatabaseOptions = {}) {
     txm,
     /** the outcome a session's last script ended with (after it waited and went on) */
     outcome: (id: number) => session(id).outcome,
+    /** who holds which rows now: the version everybody else still sees, and the session that locked or changed it */
+    locks: () =>
+      [...cat.tables.values()].flatMap((t) =>
+        [...t.heap.all()].flatMap(({ tid, tuple }) => {
+          const x = txm.status(tuple.xmin) === 'committed' ? heldBy(t, tid, 0) : 0
+          return x ? [{ rel: t.name, values: tuple.values, session: [...sessions.values()].find((s) => s.txn?.xid === x)!.id }] : []
+        }),
+      ),
+    /** who waits for whom now, and about which row */
+    waits: () => [...sessions.values()].filter((s) => s.pending && s.waitingFor !== null).map((s) => ({ session: s.id, on: [...sessions.values()].find((o) => o.txn?.xid === s.waitingFor)!.id, row: s.waitingRow })),
     explain: (sql: string) => query(`EXPLAIN ${sql}`)[0].rows.map((r) => r[0] as string),
     wal: () => wal.map((r) => ({ lsn: r.lsn, kind: r.kind, xid: r.xid, rel: r.rel ?? null })),
   }

@@ -9,6 +9,7 @@ PostgreSQL (PGlite, Apache-2.0) runs in the reader's browser, so what a lesson s
 | A story on tables: a first idea, a mistake, arrows between rows | a figure with `story/tell` | 3 |
 | Two queries that look alike | a figure with `compare/two` | 4 |
 | Statements that change tables, or fail | a figure with `change/script` | 5 |
+| Two people on one database: who sees what, who waits, a deadlock | a figure with `sessions/run` | 5b |
 | A query in the text with its result, to change and run | `:::sql` | 7 |
 | A problem the reader solves by writing SQL | `:::solve` and `problems.json` | 8 |
 
@@ -91,6 +92,23 @@ Rows that only one of them has are coloured by the build. `"first": ["r", "s"]` 
 
 New rows and changed cells are lit, rows that go turn grey once, and an error stands there in PostgreSQL's words.
 
+## 5b. Two sessions: `sessions/run`
+
+PostgreSQL in the browser has one connection, so NexoraDB runs these figures. What each session sees, waits for or is refused is worked out, never typed.
+
+```json
+{ "kind": "sql", "view": "sessions/run", "title": "Who has to wait?", "wide": true,
+  "data": { "setup": "CREATE TABLE …; INSERT …;", "who": ["Asha", "Ravi"], "watch": "SELECT * FROM account ORDER BY id",
+            "start": "What the reader sees first.", "locks": true,
+            "steps": [{ "by": 0, "sql": "BEGIN; UPDATE …", "title": "Asha changes row 1", "why": "One or two sentences." }] } }
+```
+
+- `by` is a place in `who`. Names have at most six letters, or they touch the clock on a phone. `"sql": "CRASH"` restarts the server.
+- `watch` reads one table, ordered by its first column, which names the rows.
+- `levels`: isolation levels the reader can choose. A step says something else at another level with `"at": { "repeatable read": { "title", "why" } }`.
+- `locks: true` adds a column with the holder of each row. `show: "circle"` draws who holds and who waits; it needs exactly two rows.
+- After a change run `python3 content/gate-notes/_checks/sql/ch10_sessions.py`: it plays every such figure in two connections of a real PostgreSQL server and compares each step.
+
 ## 6. A view of your own
 
 When none of the four fits (an index as a tree, two sessions side by side, a calendar), write a view in **your part's file**
@@ -103,6 +121,49 @@ When none of the four fits (an index as a tree, two sessions side by side, a cal
 - `controls` and `tasks` let the reader change something: see the network views.
 - Ask PostgreSQL through `asks`, `sql` or `script` and read `got`, `trace`, `states`. **Never write a result into the file.**
 - Whatever has the same id on two steps moves; a cell with `from` comes out of another one.
+
+**The views of `rows.ts`**, free to use in any lesson:
+
+| View | What the reader does | Data |
+|---|---|---|
+| `rows/choices` | changes a clause; the whole query is taken apart again (as `lens/steps`) | `choices`: `[{ label, options }]`; `runs`: one statement for each combination, `"0-2"` = first option of the first choice, third of the second |
+| `rows/names` | picks the clause that uses an alias | `alias`, `means`, `places`: `[{ name, clause, sql, why }]`; those that run also in `asks` by their number, those that fail in `script` |
+| `rows/errors` | reads PostgreSQL's words on a broken query, then sees it repaired | `broken`: `[{ name, means, say }]`, `script`: the broken ones, `asks`: the repaired ones by number |
+| `rows/truth` | sets two sides of AND or OR to true, false or unknown | `asks.all`: nine rows p, q, p AND q, p OR q from PostgreSQL |
+| `rows/keep` | picks a statement; the rows it takes are lit in the whole list | `asks.all`, `over` (its heading), `start`, `label`, `variants`: `[{ name, sql, why, read? }]`, what each takes in `asks` by its number |
+| `rows/span` | picks a condition; it lies as a bar on a line of numbers or days | `asks.points` (row, place as a number, more columns), `from`, `to`, `ticks`, `variants`: `[{ name, sql, bars, why, end }]` |
+| `rows/like` | types a LIKE pattern and sees which piece covers which letters | `asks.names`, `tries`, what each try finds in `asks` by its number |
+| `rows/sort` | picks two sort keys; frames for the first, the second sorts inside | `asks.start`, `"0a"` (first key), `"0b"` (both), `variants`: `[{ name, by, one, two }]` |
+| `rows/branches` | follows each row to the first true branch of a CASE | `asks` by number with the columns `hit` and `label`; `variants`: `[{ name, branches, end }]` |
+| `rows/move` | picks a function; each value goes to its new place on a line | `asks.points` (row, place as a number, more columns), in `asks` by number (row, new place, printed value), `from`, `to`, `ticks`, `variants`: `[{ name, sql, why, end }]` |
+| `rows/letters` | picks a function; the letters it takes are lit under their numbers | `asks` by number (text, first letter, how many, printed value), `column`, `start`, `label`, `variants`: `[{ name, sql, why, end }]` |
+
+**Views for joins** (`views/joins.ts`; copy the example file and change the queries):
+
+| View | Shows | Example |
+|---|---|---|
+| `joins/path` | the tables as a map, the foreign keys as arrows, and the joins along the path of a question the reader picks | `sql-04-m-path` |
+| `joins/kinds` | one pair of tables under JOIN, LEFT, RIGHT and FULL | `sql-04-o-kinds` |
+| `joins/climb` | a tree (managers); each self join is one step up | `sql-04-e-climb` |
+| `joins/ways` | rows as arrows; the join as two-step ways, counted at each place in the middle | `sql-04-c-ways` |
+| `joins/bands` | a number that falls into one band, with `BETWEEN` or half-open | `sql-04-b-bands` |
+| `joins/overlap` | a new booking against the ones that are there | `sql-04-d-overlap` |
+
+**Three languages** (`views/languages.ts`): `languages/steps` writes a question in algebra, calculus and SQL, lights one part in all three at once, and shows what
+PostgreSQL gives for that part. `questions`: `[{ name, say, algebra, calculus, sql, steps: [{ title, why, lit: [[…], […], […]], show }] }]`; `asks.q1`, `asks.q2` … are the
+`sql` of the questions, the other `asks` the parts. Example: `sql-06-l-steps`.
+
+**Views for tables, keys and rules** (`views/schema.ts`; a `script` runs for real, so a refused statement shows PostgreSQL's own words):
+
+| View | Shows | Example |
+|---|---|---|
+| `schema/form` | a paper form becomes a `CREATE TABLE`, field by field | (for “create table”) |
+| `schema/blueprint` | the plan of several tables, read from the catalogue | (for “create table”) |
+| `schema/gate` | rows arrive one by one; the rule that stops one is named | `sql-09-c-ex-cross` |
+| `schema/enter` | the reader puts a row together; the rules are asked in PostgreSQL's order. A rule with `to` draws a line to the row it finds. More fields are fine: `sql-09-form` has them | `sql-09-f-enter` |
+| `schema/arrows` | tables with foreign keys as lines, and what a delete does under each rule the reader picks (`stories`) | `sql-09-f-rules` |
+| `schema/flow` | a script, statement by statement: `read` lights the cells that are read, `from` lets a value travel from cell to cell, `links` draws the pairs | `sql-09-d-update` |
+| `schema/refused` | a task: which statements go through? | `sql-09-c-ex-task` |
 
 **Limits, checked by the build:** 14 steps, 3 panels a step, title 60 letters, reason 260, hint 160. It must fit a stage of **238 px** (a folded example
 on a phone), or 328 px with `"wide": true` for a figure that is never folded. No text under 11 px.

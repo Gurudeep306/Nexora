@@ -1,0 +1,408 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "The bell in the shop",
+ "wide": true,
+ "hint": "What would happen without the paper?",
+ "data": {
+  "steps": [
+   {
+    "title": "Counting screws, 37 so far",
+    "why": "Asha is alone in the shop and counts screws. Nobody can enter without the bell ringing, so she need not look at the door all the time.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "what happens",
+       "the number",
+       "where it is"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "counts screws",
+         "37",
+         "in the head"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "",
+         "",
+         ""
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "",
+         "",
+         ""
+        ]
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "",
+         "",
+         ""
+        ]
+       },
+       {
+        "id": "r4",
+        "cells": [
+         "",
+         "",
+         ""
+        ]
+       },
+       {
+        "id": "r5",
+        "cells": [
+         "",
+         "",
+         ""
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The bell rings",
+    "why": "She finishes with the screw in her hand. She does not run off in the middle of a movement.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "what happens",
+       "the number",
+       "where it is"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "counts screws",
+         "37",
+         "in the head"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "the bell rings",
+         "37",
+         "in the head"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "",
+         "",
+         ""
+        ]
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "",
+         "",
+         ""
+        ]
+       },
+       {
+        "id": "r4",
+        "cells": [
+         "",
+         "",
+         ""
+        ]
+       },
+       {
+        "id": "r5",
+        "cells": [
+         "",
+         "",
+         ""
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "First write down 37",
+    "why": "Whoever serves a customer forgets the number. On paper it is safe.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "what happens",
+       "the number",
+       "where it is"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "counts screws",
+         "37",
+         "in the head"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "the bell rings",
+         "37",
+         "in the head"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "writes it down",
+         "37",
+         "on paper"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "",
+         "",
+         ""
+        ]
+       },
+       {
+        "id": "r4",
+        "cells": [
+         "",
+         "",
+         ""
+        ]
+       },
+       {
+        "id": "r5",
+        "cells": [
+         "",
+         "",
+         ""
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Now the customer",
+    "why": "This is a different job with its own steps. It takes two minutes.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "what happens",
+       "the number",
+       "where it is"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "counts screws",
+         "37",
+         "in the head"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "the bell rings",
+         "37",
+         "in the head"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "writes it down",
+         "37",
+         "on paper"
+        ]
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "serves the customer",
+         "other things",
+         "on paper"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r4",
+        "cells": [
+         "",
+         "",
+         ""
+        ]
+       },
+       {
+        "id": "r5",
+        "cells": [
+         "",
+         "",
+         ""
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Back to the screws",
+    "why": "She reads 37 from the paper.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "what happens",
+       "the number",
+       "where it is"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "counts screws",
+         "37",
+         "in the head"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "the bell rings",
+         "37",
+         "in the head"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "writes it down",
+         "37",
+         "on paper"
+        ]
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "serves the customer",
+         "other things",
+         "on paper"
+        ]
+       },
+       {
+        "id": "r4",
+        "cells": [
+         "reads the paper",
+         "37",
+         "in the head"
+        ],
+        "tone": "now"
+       },
+       {
+        "id": "r5",
+        "cells": [
+         "",
+         "",
+         ""
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "38, 39, 40 …",
+    "why": "For the screws it is as if nobody had come.",
+    "panels": [
+     {
+      "id": "t",
+      "kind": "table",
+      "cols": [
+       "what happens",
+       "the number",
+       "where it is"
+      ],
+      "rows": [
+       {
+        "id": "r0",
+        "cells": [
+         "counts screws",
+         "37",
+         "in the head"
+        ]
+       },
+       {
+        "id": "r1",
+        "cells": [
+         "the bell rings",
+         "37",
+         "in the head"
+        ]
+       },
+       {
+        "id": "r2",
+        "cells": [
+         "writes it down",
+         "37",
+         "on paper"
+        ]
+       },
+       {
+        "id": "r3",
+        "cells": [
+         "serves the customer",
+         "other things",
+         "on paper"
+        ]
+       },
+       {
+        "id": "r4",
+        "cells": [
+         "reads the paper",
+         "37",
+         "in the head"
+        ]
+       },
+       {
+        "id": "r5",
+        "cells": [
+         "counts on",
+         "38",
+         "in the head"
+        ],
+        "tone": "now"
+       }
+      ]
+     }
+    ],
+    "result": "Put aside, serve, take up again"
+   }
+  ]
+ }
+}

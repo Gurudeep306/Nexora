@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "alu/row",
+ "title": "One row that adds and subtracts",
+ "hint": "Tap a bit, or M. Watch the carry walk to the left.",
+ "wide": true,
+ "data": {
+  "a": 5,
+  "b": 3,
+  "m": "1"
+ }
+}

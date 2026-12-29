@@ -1,0 +1,53 @@
+{
+  "kind": "sql",
+  "view": "rows/letters",
+  "title": "Coach and place inside one text",
+  "hint": "B12-9 has one letter more before the dash.",
+  "wide": true,
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE ticket (seat text); INSERT INTO ticket VALUES ('A1-5'), ('B12-9'), ('C1-12'), ('S3-41');",
+    "column": "seat",
+    "label": "Function",
+    "start": "The first letter is number 1, not 0. A dash or a blank counts as well.",
+    "asks": {
+      "0": "SELECT seat, 1, 1, (left(seat, 1))::text AS answer FROM ticket ORDER BY seat",
+      "1": "SELECT seat, 4, greatest(length(seat) - 3, 0), (substr(seat, 4))::text AS answer FROM ticket ORDER BY seat",
+      "2": "SELECT seat, position('-' IN seat), 1, (position('-' IN seat))::text AS answer FROM ticket ORDER BY seat",
+      "3": "SELECT seat, 1, position('-' IN seat) - 1, (split_part(seat, '-', 1))::text AS answer FROM ticket ORDER BY seat",
+      "4": "SELECT seat, position('-' IN seat) + 1, length(seat) - position('-' IN seat), (split_part(seat, '-', 2))::text AS answer FROM ticket ORDER BY seat"
+    },
+    "variants": [
+      {
+        "name": "left",
+        "sql": "SELECT seat, left(seat, 1)\nFROM ticket",
+        "why": "It takes 1 letter from the left end.",
+        "end": "The kind of coach. right(seat, 1) takes from the other end."
+      },
+      {
+        "name": "substr",
+        "sql": "SELECT seat, substr(seat, 4)\nFROM ticket",
+        "why": "It takes everything from letter 4 on.",
+        "end": "Right for three tickets, wrong for B12-9. A fixed number breaks as soon as a part gets longer."
+      },
+      {
+        "name": "position",
+        "sql": "SELECT seat, position('-' IN seat)\nFROM ticket",
+        "why": "It looks for the dash and gives its number.",
+        "end": "3, or 4 for B12-9. If there were no dash, the answer would be 0."
+      },
+      {
+        "name": "split_part 1",
+        "sql": "SELECT seat, split_part(seat, '-', 1)\nFROM ticket",
+        "why": "It cuts at every dash and takes piece 1.",
+        "end": "The coach, however long it is."
+      },
+      {
+        "name": "split_part 2",
+        "sql": "SELECT seat, split_part(seat, '-', 2)\nFROM ticket",
+        "why": "The same cut, and piece 2.",
+        "end": "The place in the coach. It is still a text: write ::integer to compute with it."
+      }
+    ]
+  }
+}

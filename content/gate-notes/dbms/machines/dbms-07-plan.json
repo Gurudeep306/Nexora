@@ -1,0 +1,17 @@
+{
+  "kind": "database",
+  "view": "dependencies/key",
+  "title": "Two keys for one ticket",
+  "hint": "Test all four. Two are keys, one has a spare part, one is too small.",
+  "wide": true,
+  "data": {
+    "from": [
+      "train_no, day, seat_no",
+      "pnr",
+      "pnr, day",
+      "train_no, seat_no"
+    ],
+    "schema": "pnr, train_no, day, seat_no, class",
+    "fds": "pnr -> train_no, day, seat_no; train_no, day, seat_no -> pnr; train_no, seat_no -> class"
+  }
+}

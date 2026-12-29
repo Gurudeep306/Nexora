@@ -17,7 +17,7 @@ import type { Lang } from './engine/types'
 function math(src: string, display: boolean) {
   try {
     // Long inline maths may wrap after a comma or a plus on narrow screens.
-    const body = display ? src : src.replace(/\\text\w*\{[^{}]*\}|(?<!\\)[,+]/g, (m) => (m.length > 1 ? m : `${m}\\allowbreak `))
+    const body = display ? src : src.replace(/\\text\w*\{[^{}]*\}|(?<!\\)(?:[,+]|\\;)/g, (m) => (m.startsWith('\\text') ? m : `${m}\\allowbreak `))
     return katex.renderToString(body, { displayMode: display, throwOnError: false, strict: false })
   } catch {
     return src.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')

@@ -1,0 +1,9 @@
+{
+ "kind": "computer",
+ "view": "revision/run",
+ "title": "Out to the screen",
+ "wide": true,
+ "data": {
+  "act": 7
+ }
+}

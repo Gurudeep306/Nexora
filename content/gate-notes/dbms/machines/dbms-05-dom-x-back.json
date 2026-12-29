@@ -1,0 +1,45 @@
+{
+  "kind": "database",
+  "view": "calculus/letters",
+  "title": "The letter in the other column",
+  "data": {
+    "tables": {
+      "R": {
+        "cols": "P Q",
+        "rows": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      "S": {
+        "cols": "X Y",
+        "rows": [
+          [
+            2,
+            9
+          ],
+          [
+            8,
+            4
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "v second and first",
+        "query": "{ ⟨u⟩ | ∃v, w (⟨u, v⟩ ∈ R ∧ ⟨v, w⟩ ∈ S) }"
+      },
+      {
+        "name": "v second twice",
+        "query": "{ ⟨u⟩ | ∃v, w (⟨u, v⟩ ∈ R ∧ ⟨w, v⟩ ∈ S) }"
+      }
+    ]
+  }
+}

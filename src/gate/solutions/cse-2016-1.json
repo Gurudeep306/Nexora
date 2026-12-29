@@ -848,7 +848,8 @@
       "pitfalls": [
         "Answering 32 by counting bytes in a word-addressable memory."
       ],
-      "verification": "$2^{31}$ words × 2 bytes $= 2^{32}$ bytes $= 4$ GB ✓."
+      "verification": "$2^{31}$ words × 2 bytes $= 2^{32}$ bytes $= 4$ GB ✓.",
+      "shortcut": "Add the exponents: 4 GB is $2 + 30 = 32$. One address names 2 bytes: $32 - 1 = 31$.\n\n- **Works when:** the size is in bytes and a power of two.\n- **Fails when:** you stop at 32. That would be right only if every byte had an address."
     },
     "cse-2016-1-cs-10": {
       "approach": "A circular array keeps front and rear indices that wrap around modulo the capacity, so neither operation moves elements.",
@@ -1557,7 +1558,8 @@
           "reason": "All attributes — trivially a superkey."
         }
       ],
-      "verification": "Only option B lacks an attribute of VY."
+      "verification": "Only option B lacks an attribute of VY.",
+      "shortcut": "The key is $VY$. Strike nothing but look for the option that lacks $V$ or $Y$: $VWXZ$ has no $Y$. That is B.\n\n- **Works when:** the given key is the only one.\n- **Fails when:** dependencies are listed too: with $X \\to Y$ the set $VWXZ$ would be a superkey."
     },
     "cse-2016-1-cs-22": {
       "approach": "ACID stands for Atomicity, Consistency, Isolation, Durability; deadlock-freedom is not one of them.",
@@ -1608,7 +1610,8 @@
           "reason": "Correct: the \"D\" is Durability, not deadlock-freedom."
         }
       ],
-      "verification": "Direct from the definition of ACID."
+      "verification": "Direct from the definition of ACID.",
+      "shortcut": "Say the four words behind the letters: atomicity, consistency, isolation, durability. The option that is none of them is the answer: deadlock-freedom.\n\n- **Works when:** the question asks what ACID stands for.\n- **Fails when:** it asks what a **method** gives. Two-phase locking gives isolation and still allows deadlocks, so there deadlock-freedom would be a fair question."
     },
     "cse-2016-1-cs-23": {
       "approach": "Find the weakest normal form the old schema violates: the partial dependency (VOLUME, NUMBER) → YEAR on a proper subset of the key breaks 2NF; the decomposition removes it.",
@@ -1663,7 +1666,8 @@
       "pitfalls": [
         "Picking BCNF because the new design is in BCNF; the question asks for the weakest separating form."
       ],
-      "verification": "Old schema: (VOLUME, NUMBER) → YEAR is a partial dependency, so it is not 2NF."
+      "verification": "Old schema: (VOLUME, NUMBER) → YEAR is a partial dependency, so it is not 2NF.",
+      "shortcut": "Only the old table needs a full test. (VOLUME, NUMBER) is a part of the key and gives YEAR: old is 1NF. The rung above is the answer: 2NF.\n\n- **Works when:** the question asks for the **weakest** form that is new.\n- **Fails when:** it asks for the highest form of the new design. That is BCNF here."
     },
     "cse-2016-1-cs-24": {
       "approach": "DNS, ARP and RARP translate one address form into another; DHCP assigns (leases) IP configuration to a host.",
@@ -2079,7 +2083,8 @@
         "Taking 1 KB = 1000 bytes.",
         "Rounding down to 455 — the remaining 0.53 block still needs one more grant."
       ],
-      "verification": "455 × 64 KB = 29120 KB < 29154 KB ≤ 456 × 64 KB = 29184 KB."
+      "verification": "455 × 64 KB = 29120 KB < 29154 KB ≤ 456 × 64 KB = 29184 KB.",
+      "shortcut": "One start moves at most $2^{16} - 1$ bytes, hardly less than 64 KB. $29154/64 = 455.5$, so 456.\n\n- **Works when:** the quotient is not close to a whole number.\n- **Fails when:** the file is an exact multiple of 64 KB. Then the missing byte of each start costs one more."
     },
     "cse-2016-1-cs-32": {
       "approach": "Pipeline clock = slowest stage delay, and throughput ∝ 1 / clock; compare the old and new maximum stage delays.",
@@ -2109,7 +2114,8 @@
       "pitfalls": [
         "Computing the drop in cycle time relative to the new value (200/800 = 25%) — that is the latency reduction, not throughput increase."
       ],
-      "verification": "Ratio of throughputs 800/600 = 1.333, i.e. +33.33%."
+      "verification": "Ratio of throughputs 800/600 = 1.333, i.e. +33.33%.",
+      "shortcut": "Two largest numbers: before 800, after 600. $800 / 600 - 1 = 33.3\\%$. The 350 and all others do not matter.\n\n- **Works when:** latches cost nothing.\n- **Fails when:** you take $1 - 600/800 = 25\\%$: that is the time saved, not the gain in throughput."
     },
     "cse-2016-1-cs-33": {
       "approach": "Concept tested: **CLA delay with bounded fan-in**. The two-level carry formula needs gates of fan-in up to $n + 1$; with fan-in at most two those become trees (or the adder becomes a multi-level CLA), giving $\\Theta(\\log n)$, which is also a lower bound for any adder.",
@@ -3452,7 +3458,8 @@
       "pitfalls": [
         "Remembering only that basic 2PL can deadlock — the fixed acquisition order removes that."
       ],
-      "verification": "Same argument as resource ordering for OS deadlock prevention: a total order on resources breaks the circular-wait condition."
+      "verification": "Same argument as resource ordering for OS deadlock prevention: a total order on resources breaks the circular-wait condition.",
+      "shortcut": "Two checks. All locks come before the first unlock: two phases, so serializable. All ask in **one common order** of addresses: no circle, so no deadlock. Option A.\n\n- **Works when:** every transaction uses the same order and X locks from the start.\n- **Fails when:** each one takes its locks in its own order. Then only serializability is left."
     },
     "cse-2016-1-cs-52": {
       "approach": "A digital signature is the digest encrypted with the **sender's private** key; anyone can verify it with the sender's public key.",

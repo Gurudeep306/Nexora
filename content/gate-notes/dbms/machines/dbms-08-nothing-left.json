@@ -1,0 +1,95 @@
+{
+  "kind": "database",
+  "view": "forms/hidden",
+  "title": "Search a table in BCNF",
+  "hint": "16 Jan stands there twice. Is that a copy?",
+  "data": {
+    "tables": [
+      {
+        "name": "BCNF",
+        "table": {
+          "name": "booking",
+          "cols": [
+            "pnr",
+            "train_no",
+            "day"
+          ],
+          "key": [
+            "pnr"
+          ],
+          "rows": [
+            [
+              4101,
+              29101,
+              "15 Jan"
+            ],
+            [
+              4102,
+              29205,
+              "16 Jan"
+            ],
+            [
+              4103,
+              29417,
+              "20 Jan"
+            ],
+            [
+              4104,
+              29101,
+              "15 Jan"
+            ],
+            [
+              4105,
+              29205,
+              "16 Jan"
+            ]
+          ]
+        },
+        "fds": "pnr -> train_no, day"
+      },
+      {
+        "name": "Only 3NF",
+        "table": {
+          "name": "crew",
+          "cols": [
+            "train_no",
+            "duty",
+            "member"
+          ],
+          "key": [
+            "train_no",
+            "duty"
+          ],
+          "rows": [
+            [
+              29101,
+              "tickets",
+              "Sunil"
+            ],
+            [
+              29102,
+              "tickets",
+              "Sunil"
+            ],
+            [
+              29205,
+              "tickets",
+              "Farah"
+            ],
+            [
+              29101,
+              "meals",
+              "Leela"
+            ],
+            [
+              29102,
+              "meals",
+              "Leela"
+            ]
+          ]
+        },
+        "fds": "train_no, duty -> member; member -> duty"
+      }
+    ]
+  }
+}

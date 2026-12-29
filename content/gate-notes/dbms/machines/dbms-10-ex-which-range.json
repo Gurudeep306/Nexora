@@ -1,0 +1,29 @@
+{
+  "kind": "database",
+  "view": "index/which",
+  "title": "14 to 21 in both indexes",
+  "data": {
+    "start": "range",
+    "keys": [
+      3,
+      8,
+      14,
+      17,
+      21,
+      26,
+      30,
+      35,
+      39,
+      44
+    ],
+    "buckets": 4,
+    "size": 4,
+    "order": 4,
+    "leaf": 3,
+    "find": 17,
+    "range": [
+      14,
+      21
+    ]
+  }
+}

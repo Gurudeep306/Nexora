@@ -1,0 +1,88 @@
+{
+  "kind": "sql",
+  "view": "rows/move",
+  "title": "Five numbers go to whole numbers",
+  "hint": "Look at 2.5 and at −2.5.",
+  "wide": true,
+  "data": {
+    "db": "empty",
+    "label": "Function",
+    "asks": {
+      "points": "SELECT x::text AS x, x AS at FROM (VALUES (1, 2.5), (2, 3.5), (3, -2.5), (4, 2.3), (5, -1.7)) AS t(id, x) ORDER BY id",
+      "0": "SELECT x::text, (round(x))::numeric, (round(x))::text AS result FROM (SELECT id, x::numeric AS x FROM (VALUES (1, 2.5), (2, 3.5), (3, -2.5), (4, 2.3), (5, -1.7)) AS t(id, x)) q ORDER BY id",
+      "1": "SELECT x::text, (round(x))::numeric, (round(x))::text AS result FROM (SELECT id, x::float8 AS x FROM (VALUES (1, 2.5), (2, 3.5), (3, -2.5), (4, 2.3), (5, -1.7)) AS t(id, x)) q ORDER BY id",
+      "2": "SELECT x::text, (trunc(x))::numeric, (trunc(x))::text AS result FROM (SELECT id, x::numeric AS x FROM (VALUES (1, 2.5), (2, 3.5), (3, -2.5), (4, 2.3), (5, -1.7)) AS t(id, x)) q ORDER BY id",
+      "3": "SELECT x::text, (floor(x))::numeric, (floor(x))::text AS result FROM (SELECT id, x::numeric AS x FROM (VALUES (1, 2.5), (2, 3.5), (3, -2.5), (4, 2.3), (5, -1.7)) AS t(id, x)) q ORDER BY id",
+      "4": "SELECT x::text, (ceil(x))::numeric, (ceil(x))::text AS result FROM (SELECT id, x::numeric AS x FROM (VALUES (1, 2.5), (2, 3.5), (3, -2.5), (4, 2.3), (5, -1.7)) AS t(id, x)) q ORDER BY id"
+    },
+    "from": -3.5,
+    "to": 4.5,
+    "ticks": [
+      [
+        -3,
+        "−3"
+      ],
+      [
+        -2,
+        "−2"
+      ],
+      [
+        -1,
+        "−1"
+      ],
+      [
+        0,
+        "0"
+      ],
+      [
+        1,
+        "1"
+      ],
+      [
+        2,
+        "2"
+      ],
+      [
+        3,
+        "3"
+      ],
+      [
+        4,
+        "4"
+      ]
+    ],
+    "start": "Between the whole numbers. Two lie exactly in the middle, and −2.5 as well.",
+    "variants": [
+      {
+        "name": "round",
+        "sql": "SELECT x, round(x) AS result\nFROM reading",
+        "why": "Each goes to the nearest whole number. From the middle, numeric goes away from zero.",
+        "end": "2.5 becomes 3, and −2.5 becomes −3."
+      },
+      {
+        "name": "round, float8",
+        "sql": "SELECT x, round(x::float8) AS result\nFROM reading",
+        "why": "The nearest again. But from the middle, float8 goes to the even neighbour.",
+        "end": "2.5 becomes 2, and 3.5 becomes 4. The type decides."
+      },
+      {
+        "name": "trunc",
+        "sql": "SELECT x, trunc(x) AS result\nFROM reading",
+        "why": "Everything behind the point is cut off: always towards zero.",
+        "end": "2.5 becomes 2, and −2.5 becomes −2."
+      },
+      {
+        "name": "floor",
+        "sql": "SELECT x, floor(x) AS result\nFROM reading",
+        "why": "Always down, to the left on the line.",
+        "end": "−1.7 becomes −2, not −1."
+      },
+      {
+        "name": "ceil",
+        "sql": "SELECT x, ceil(x) AS result\nFROM reading",
+        "why": "Always up, to the right on the line.",
+        "end": "2.3 becomes 3: three boxes for a bit more than two."
+      }
+    ]
+  }
+}

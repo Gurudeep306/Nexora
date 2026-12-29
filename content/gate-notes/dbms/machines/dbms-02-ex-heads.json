@@ -1,0 +1,30 @@
+{
+  "kind": "database",
+  "view": "er/count",
+  "title": "Heads of departments",
+  "data": {
+    "left": [
+      "Meera",
+      "Arun",
+      "Leela"
+    ],
+    "right": [
+      "CS",
+      "EE"
+    ],
+    "names": [
+      "teacher",
+      "department"
+    ],
+    "pairs": [
+      [
+        "Meera",
+        "CS"
+      ],
+      [
+        "Leela",
+        "EE"
+      ]
+    ]
+  }
+}

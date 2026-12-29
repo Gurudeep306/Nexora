@@ -1,0 +1,119 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "A list with ticks for each passenger",
+  "hint": "Whose list has no open line?",
+  "data": {
+    "db": "railway",
+    "keys": {
+      "b": [
+        "pid",
+        "train_no"
+      ]
+    },
+    "asks": {
+      "t": "SELECT train_no, to_code FROM train WHERE from_code = 'NDLS' ORDER BY train_no",
+      "b": "SELECT DISTINCT b.pid, p.name, b.train_no FROM booking b JOIN passenger p ON p.pid = b.pid WHERE b.pid IN (1, 2) ORDER BY 1, 3",
+      "ans": "SELECT p.pid, p.name FROM passenger p WHERE NOT EXISTS (SELECT * FROM train t WHERE t.from_code = 'NDLS' AND NOT EXISTS (SELECT * FROM booking b WHERE b.pid = p.pid AND b.train_no = t.train_no)) ORDER BY 1"
+    },
+    "steps": [
+      {
+        "title": "The list of what is needed",
+        "text": "Three trains start in New Delhi. A gift goes to everybody who has booked all three.",
+        "show": [
+          {
+            "of": "t",
+            "name": "needed"
+          },
+          {
+            "of": "b",
+            "name": "booked"
+          }
+        ]
+      },
+      {
+        "title": "Asha: a tick on every line",
+        "text": "Asha has booked all three trains. No line stays open.",
+        "show": [
+          {
+            "of": "t",
+            "name": "needed",
+            "marks": {
+              "29101": "yes",
+              "29205": "yes",
+              "29417": "yes"
+            }
+          },
+          {
+            "of": "b",
+            "name": "booked",
+            "lit": {
+              "1/29101": "now",
+              "1/29205": "now",
+              "1/29417": "now"
+            }
+          }
+        ],
+        "links": [
+          [
+            "t:29101",
+            "b:1/29101"
+          ],
+          [
+            "t:29205",
+            "b:1/29205"
+          ],
+          [
+            "t:29417",
+            "b:1/29417"
+          ]
+        ],
+        "result": "Asha gets the gift"
+      },
+      {
+        "title": "Ravi: two lines stay open",
+        "text": "29101 gets a tick. 29311 is on no line, it does not help. 29205 and 29417 are open.",
+        "show": [
+          {
+            "of": "t",
+            "name": "needed",
+            "marks": {
+              "29101": "yes",
+              "29205": "no",
+              "29417": "no"
+            },
+            "lit": {
+              "29205": "bad",
+              "29417": "bad"
+            }
+          },
+          {
+            "of": "b",
+            "name": "booked",
+            "lit": {
+              "2/29101": "now"
+            }
+          }
+        ],
+        "links": [
+          [
+            "t:29101",
+            "b:2/29101"
+          ]
+        ],
+        "result": "no gift"
+      },
+      {
+        "title": "Every one = no open line",
+        "text": "This is a sentence that SQL can say: there is no needed train without a booking of this passenger.",
+        "show": [
+          {
+            "of": "ans",
+            "name": "who gets the gift"
+          }
+        ],
+        "result": "Asha and Divya"
+      }
+    ]
+  }
+}

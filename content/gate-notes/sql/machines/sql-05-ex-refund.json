@@ -1,0 +1,32 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "How much of the money went back?",
+  "hint": "Two sums over the same payments.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "The two sums",
+      "As a share"
+    ],
+    "asks": {
+      "a": "SELECT method,\n  sum(CASE WHEN amount > 0\n    THEN amount ELSE 0 END) AS paid,\n  sum(CASE WHEN amount < 0\n    THEN -amount ELSE 0 END) AS back\nFROM payment\nGROUP BY method\nORDER BY method",
+      "b": "SELECT method,\n  round(100.0 * sum(CASE WHEN amount < 0\n      THEN -amount ELSE 0 END)\n    / sum(CASE WHEN amount > 0\n      THEN amount END), 1) AS percent\nFROM payment\nGROUP BY method\nORDER BY method"
+    },
+    "lit": [
+      [
+        "amount > 0",
+        "amount < 0"
+      ],
+      [
+        "100.0",
+        "/"
+      ]
+    ],
+    "say": [
+      "The refund is -310. The minus sign makes it a positive amount.",
+      "310 of 5780 rupees went back, all of it by UPI.",
+      "A share can be made of sums as well as of counts."
+    ]
+  }
+}

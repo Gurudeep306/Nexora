@@ -1,0 +1,3 @@
+[
+  { "id": "looping-scan", "name": "k scans of N pages with LRU", "tex": "N \\text{ if } N \\le M, \\text{ else } k \\cdot N", "when": "M frames, LRU or FIFO, the same order each time", "wrong": "N plus a few: when one page is missing, all requests miss", "lesson": "buffer-manager", "derive": "fig-loop", "example": "ex-loop" }
+]

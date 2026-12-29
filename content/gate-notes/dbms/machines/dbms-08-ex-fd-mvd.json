@@ -1,0 +1,39 @@
+{
+  "kind": "database",
+  "view": "forms/swap",
+  "title": "An FD leaves nothing to swap",
+  "data": {
+    "cases": [
+      {
+        "name": "r",
+        "table": {
+          "name": "r",
+          "cols": [
+            "A",
+            "B",
+            "C"
+          ],
+          "rows": [
+            [
+              1,
+              5,
+              1
+            ],
+            [
+              1,
+              5,
+              2
+            ],
+            [
+              2,
+              6,
+              1
+            ]
+          ]
+        },
+        "x": "A",
+        "y": "B"
+      }
+    ]
+  }
+}

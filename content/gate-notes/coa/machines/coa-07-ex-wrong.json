@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "pipeline/split",
+ "title": "The wrong stage",
+ "data": {
+  "tries": [
+   "8 5 4 3"
+  ],
+  "latch": 0,
+  "cut": 2
+ }
+}

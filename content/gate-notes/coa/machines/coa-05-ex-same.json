@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "alu/compare",
+ "title": "1100 and 1100",
+ "wide": true,
+ "data": {
+  "n": 4,
+  "tries": [
+   "1100 1100"
+  ]
+ }
+}

@@ -1,0 +1,93 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "Seat C1-12 in two trains",
+  "data": {
+    "steps": [
+      {
+        "title": "Two seats with one number",
+        "why": "Each train counts its own seats. The number alone finds two of them.",
+        "result": "seat_no is no key",
+        "tables": [
+          {
+            "name": "seat",
+            "cols": [
+              "train_no",
+              "seat_no",
+              "class"
+            ],
+            "rows": [
+              [
+                29101,
+                "C1-12",
+                "CC"
+              ],
+              [
+                29102,
+                "C1-12",
+                "CC"
+              ],
+              [
+                29102,
+                "C1-13",
+                "CC"
+              ]
+            ],
+            "ids": [
+              "a",
+              "b",
+              "c"
+            ],
+            "bad": [
+              "a.seat_no",
+              "b.seat_no"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Say the train too",
+        "why": "C1-12 of 29101 and C1-12 of 29102 are different seats. The train’s key and the seat number together find one.",
+        "result": "key: train_no, seat_no",
+        "tables": [
+          {
+            "name": "seat",
+            "cols": [
+              "train_no",
+              "seat_no",
+              "class"
+            ],
+            "rows": [
+              [
+                29101,
+                "C1-12",
+                "CC"
+              ],
+              [
+                29102,
+                "C1-12",
+                "CC"
+              ],
+              [
+                29102,
+                "C1-13",
+                "CC"
+              ]
+            ],
+            "ids": [
+              "a",
+              "b",
+              "c"
+            ],
+            "now": [
+              "a.train_no",
+              "a.seat_no",
+              "b.train_no",
+              "b.seat_no"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

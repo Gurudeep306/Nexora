@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "pipeline/cpi",
+ "title": "Rare, but expensive",
+ "data": {
+  "stages": 5,
+  "parts": [
+   {
+    "name": "Cache misses",
+    "share": 2,
+    "lost": 40
+   }
+  ]
+ }
+}

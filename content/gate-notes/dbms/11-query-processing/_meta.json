@@ -1,0 +1,5 @@
+{
+  "title": "What a query costs",
+  "summary": "Guess how many rows come out, count the blocks a join reads, and rewrite a query into a cheaper one with the same answer.",
+  "flow": true
+}

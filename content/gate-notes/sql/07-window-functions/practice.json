@@ -1,0 +1,223 @@
+[
+ {
+  "id": "nx-sql-07-01-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`pay(name, city, amount)` has 40 rows. 25 of them have `city = 'Pune'`, and these have 6 different names. How many rows does this query print?\n\n```sql\nSELECT name, sum(amount) OVER () FROM pay WHERE city = 'Pune'\n```",
+  "answer": 25,
+  "solution": [
+   "`WHERE` leaves 25 rows.",
+   "`OVER` adds a value to each of them. It never folds rows and never drops one: 25."
+  ],
+  "concept": "A window function does not change the number of rows.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "That is what `GROUP BY name` would give. `OVER` makes no groups."
+   },
+   {
+    "answer": 1,
+    "why": "`sum(amount)` without `OVER` gives one row. With `OVER` the rows stay."
+   }
+  ],
+  "blocks": [
+   "fig-share",
+   "trick-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-01-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "`t(x)` holds the integers 1, 2, 3, 4. What does `SELECT x * 100 / sum(x) OVER () FROM t` print?",
+  "options": [
+   {
+    "l": "A",
+    "t": "100, 66, 50, 40"
+   },
+   {
+    "l": "B",
+    "t": "10, 20, 30, 40"
+   },
+   {
+    "l": "C",
+    "t": "0, 0, 0, 0"
+   },
+   {
+    "l": "D",
+    "t": "One row with 100"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "`sum(x) OVER ()` is 10 in every row.",
+   "PostgreSQL gives the sum of integers as a whole number, so 100/10, 200/10, 300/10 and 400/10 are whole divisions: 10, 20, 30, 40."
+  ],
+  "concept": "The same total stands beside every row.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That is a running total. It would need an `ORDER BY` inside `OVER`."
+   },
+   {
+    "answer": "C",
+    "why": "`x / sum(x) * 100` would give this: there the division comes first and loses everything."
+   }
+  ],
+  "blocks": [
+   "fig-share",
+   "ex-divide"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(g, x)` holds (a, 4), (a, 6), (b, 5), (NULL, 1), (NULL, 9). What is the sum of the last column of `SELECT g, x, max(x) OVER (PARTITION BY g) FROM t`?",
+  "answer": 35,
+  "solution": [
+   "The part a has the maximum 6, and two rows show it: 12.",
+   "The part b has 5 once: 5.",
+   "The two rows with `NULL` form one part. Its maximum is 9, twice: 18.",
+   "$12 + 5 + 18 = 35$."
+  ],
+  "concept": "Every row of a part carries the value of the part, and NULLs are one part.",
+  "common_wrong": [
+   {
+    "answer": 20,
+    "why": "That adds each maximum once, as `GROUP BY` would print it. Here each row has it."
+   },
+   {
+    "answer": 27,
+    "why": "Then the two `NULL` rows would be two parts. For `PARTITION BY` they belong together."
+   }
+  ],
+  "blocks": [
+   "fig-parts",
+   "ex-null"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-01-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "`emp(name, dept, city, salary)`. Which columns may differ between two rows of the **same department** in this query?\n\n```sql\nSELECT name,\n  avg(salary) OVER (PARTITION BY dept) AS a,\n  avg(salary) OVER (PARTITION BY dept, city) AS b,\n  avg(salary) OVER () AS c\nFROM emp\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "name"
+   },
+   {
+    "l": "B",
+    "t": "a"
+   },
+   {
+    "l": "C",
+    "t": "b"
+   },
+   {
+    "l": "D",
+    "t": "c"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "`a` is one value for each department, so it is equal in both rows. `c` is one value for the whole table.",
+   "`b` has a part for each pair of department and city. Two rows of one department in different cities are in different parts.",
+   "The names differ anyway."
+  ],
+  "concept": "More columns in PARTITION BY make smaller parts.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "Two rows of one department are in one part of `a`, so they see the same average."
+   }
+  ],
+  "blocks": [
+   "ex-two",
+   "ex-pair"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-01-q05",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "In which places of a `SELECT` may a window function be written directly?",
+  "options": [
+   {
+    "l": "A",
+    "t": "In the `SELECT` list"
+   },
+   {
+    "l": "B",
+    "t": "In `WHERE`"
+   },
+   {
+    "l": "C",
+    "t": "In `HAVING`"
+   },
+   {
+    "l": "D",
+    "t": "In `ORDER BY`"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "Windows are worked out after `HAVING` and before `DISTINCT` and `ORDER BY`.",
+   "So the `SELECT` list and `ORDER BY` can use them. `WHERE`, `GROUP BY` and `HAVING` run too early."
+  ],
+  "concept": "Windows run after the groups and before the final order.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`WHERE` chooses the rows that the window will see, so it cannot wait for the window."
+   },
+   {
+    "answer": "C",
+    "why": "`HAVING` is also over before the first window is opened."
+   }
+  ],
+  "blocks": [
+   "fig-filter",
+   "trick-later"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-07-01-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(g)` holds a, a, a, b, b, c. How many rows does `SELECT DISTINCT count(*) OVER (PARTITION BY g) FROM t` print?",
+  "answer": 3,
+  "solution": [
+   "The window writes 3, 3, 3, 2, 2, 1 beside the six rows.",
+   "`DISTINCT` runs later and keeps 3, 2 and 1: three rows."
+  ],
+  "concept": "DISTINCT runs after the windows.",
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "The window gives 6 rows, but `DISTINCT` then removes the equal ones."
+   },
+   {
+    "answer": 1,
+    "why": "`DISTINCT` does not run before the window. Then `count(*)` would be 1 everywhere."
+   }
+  ],
+  "blocks": [
+   "ex-distinct",
+   "fig-filter"
+  ],
+  "source": "nexora"
+ }
+]

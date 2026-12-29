@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "LIMIT 2 for whom?",
+  "hint": "The same LIMIT, inside two different queries.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "LATERAL",
+      "Without"
+    ],
+    "asks": {
+      "a": "SELECT p.pid, b.pnr\nFROM passenger p\nCROSS JOIN LATERAL (\n  SELECT x.pnr\n  FROM booking x\n  WHERE x.pid = p.pid\n  ORDER BY x.day DESC, x.pnr DESC\n  LIMIT 2\n) b",
+      "b": "SELECT p.pid, b.pnr\nFROM passenger p\nJOIN (\n  SELECT x.pid, x.pnr\n  FROM booking x\n  ORDER BY x.day DESC, x.pnr DESC\n  LIMIT 2\n) b ON b.pid = p.pid"
+    },
+    "say": [
+      "Two for each passenger, where there are two.",
+      "Now the inner query runs once, for the whole table. Its two rows are the latest two of all.",
+      "A condition after the bracket comes too late: LIMIT has already cut."
+    ],
+    "lit": [
+      [
+        "LIMIT 2"
+      ],
+      [
+        "LIMIT 2"
+      ]
+    ]
+  }
+}

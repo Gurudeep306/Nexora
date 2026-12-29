@@ -112,7 +112,8 @@
           "reason": "Immediate addressing holds constants, not loops."
         }
       ],
-      "verification": "Only (C) gives immediate → constants and indirect → pointers together."
+      "verification": "Only (C) gives immediate → constants and indirect → pointers together.",
+      "shortcut": "Indirect – pointers (X–2), immediate – constants (Y–3). Only **C** has both; auto-decrement is left for loops.\n\n- **Works when:** each mode has one use in the list.\n- **Fails when:** two modes compete for “loops”. Then compare the step."
     },
     "cse-2000-a-1-11": {
       "approach": "Read the declarator: `[]` binds tighter than `*`, so `*s[10]` is an array of 10 pointers.",
@@ -909,7 +910,8 @@
           "reason": "Reliability is unrelated to index structure."
         }
       ],
-      "verification": "$\\log_{100} 10^6 = 3$ versus $\\log_2 10^6 \\approx 20$ block reads."
+      "verification": "$\\log_{100} 10^6 = 3$ versus $\\log_2 10^6 \\approx 20$ block reads.",
+      "shortcut": "Fewer levels save accesses, and that matters only because one access to a disk is **slow**: B.\n\n- **Works when:** disk and memory are compared for a tree index.\n- **Fails when:** you choose the transfer rate, C. A block is small, so nearly all the time goes into reaching it."
     },
     "cse-2000-a-1-23": {
       "approach": "Basic relational algebra can select, project, combine and join tuples, but it has no aggregate operator, so summing a column needs an extension.",
@@ -964,7 +966,8 @@
           "reason": "A selection on deptno and a projection give it."
         }
       ],
-      "verification": "Aggregation ($\\mathcal{G}$) is an extended operator outside the listed set."
+      "verification": "Aggregation ($\\mathcal{G}$) is an extended operator outside the listed set.",
+      "shortcut": "Look for a number that stands in no row. An address, a name, a department can be copied out of a table. A sum must be calculated: C.\n\n- **Works when:** only the basic operators are allowed.\n- **Fails when:** the option is “the highest salary”. That is possible with a self-join and a minus."
     },
     "cse-2000-a-1-3": {
       "approach": "Expand along the first row, which has a single non-zero entry, then again along the first column of the $3\\times3$ minor.",
@@ -1301,7 +1304,8 @@
       "pitfalls": [
         "Mixing up throughput (better with a pipeline) and single-instruction latency (not better)."
       ],
-      "verification": "Example: stages 1, 2, 3 ns with 0 latch delay give $T_2 = 6$ ns but $T_1 = 3 \\times 3 = 9$ ns."
+      "verification": "Example: stages 1, 2, 3 ns with 0 latch delay give $T_2 = 6$ ns but $T_1 = 3 \\times 3 = 9$ ns.",
+      "shortcut": "“A **single** instruction”, “identical” circuits: overlap cannot help it, and the latches can only add time. So T1 ≥ T2, option (B).\n\n- **Works when:** one instruction is timed, and both machines have the same circuits.\n- **Fails when:** the question asks for many instructions. Then the pipeline wins."
     },
     "cse-2000-a-1-9": {
       "approach": "The 8085 does not abandon an instruction midway; it samples its interrupt lines (including TRAP) near the end of every instruction and responds only after the current instruction completes.",
@@ -2545,7 +2549,8 @@
           "reason": "$XZ\\to Y$ fails: (1, 3) maps to Y = 5 and 6."
         }
       ],
-      "verification": "An instance can only refute an FD; (B) is the only option with no violating pair."
+      "verification": "An instance can only refute an FD; (B) is the only option with no violating pair.",
+      "shortcut": "$Y$ holds 4, 5, 6, 2: no value comes twice. So every arrow with $Y$ on the left is satisfied. Only B has $Y$ on both left sides.\n\n- **Works when:** one column has no repeated value.\n- **Fails when:** such a column stands on the **right**: $Z \\to Y$ breaks, because $Z = 3$ comes twice."
     },
     "cse-2000-a-2-25": {
       "approach": "The query projects the Cartesian product $r\\times s$ onto $r$’s columns and removes duplicates. This gives back $r$ exactly when $s$ contributes at least one row and $r$ has no duplicates to lose.",
@@ -2664,7 +2669,8 @@
       "pitfalls": [
         "Using SQL's real three-valued logic (where NOT UNKNOWN = UNKNOWN) — the question explicitly replaces UNKNOWN by false."
       ],
-      "verification": "Checked all three pairs on x = NULL, x = 5 and x = 7; only (C) disagrees, and only at NULL."
+      "verification": "Checked all three pairs on x = NULL, x = 5 and x = 7; only (C) disagrees, and only at NULL.",
+      "shortcut": "Only $x$ = NULL can separate a pair, so test nothing else. Write **false** for every comparison and look for a `not` on one side only: it turns this false into true. (A) has two on one side, so false stays false. (B) has none. (C) has one: the pair differs.\n\n- **Works when:** the question says that comparisons with NULL count as false.\n- **Fails when:** the real rule of SQL holds. There the comparison is unknown, `not` keeps it unknown, and `x <> 5` and `not (x = 5)` agree."
     },
     "cse-2000-a-2-3": {
       "approach": "Compare a sum of an increasing function with its integral: each term $f(i)$ dominates the strip $\\int_{i-1}^{i}f$, so the sum from 3 to 100 dominates the integral from 2 to 100.",
@@ -4251,7 +4257,8 @@
       "pitfalls": [
         "Adding 4 stall cycles on top of the full 5-cycle branch time — a branch costs 1 + 4 = 5 cycles, not 9."
       ],
-      "verification": "Equivalently CPI = 1 + 0.2 × 4 = 1.8 cycles × 2 ns = 3.6 ns."
+      "verification": "Equivalently CPI = 1 + 0.2 × 4 = 1.8 cycles × 2 ns = 3.6 ns.",
+      "shortcut": "Fetching waits until the branch is **completed**: $5 - 1 = 4$ lost cycles. $(1 + 0.2 \\cdot 4) \\cdot 2$ ns $= 3.6$ ns.\n\n- **Works when:** all branches wait.\n- **Fails when:** the decision comes in an earlier stage. Then it is that stage − 1."
     },
     "cse-2000-b-12-b": {
       "approach": "Only branches that are actually taken stall: all unconditional branches plus taken conditional branches. Not-taken conditionals overlap like ordinary instructions.",
@@ -4281,7 +4288,8 @@
       "pitfalls": [
         "Applying the 50% to all branches — unconditional branches (20% of branches) are always taken."
       ],
-      "verification": "CPI = 1 + 0.12 × 4 = 1.48 cycles × 2 ns = 2.96 ns."
+      "verification": "CPI = 1 + 0.12 × 4 = 1.48 cycles × 2 ns = 2.96 ns.",
+      "shortcut": "Who pays? The unconditional ones, $0.2 \\cdot 0.2 = 0.04$, and the taken conditional ones, $0.2 \\cdot 0.8 \\cdot 0.5 = 0.08$. $(1 + 0.12 \\cdot 4) \\cdot 2 = 2.96$ ns.\n\n- **Works when:** a branch that is not taken costs nothing.\n- **Fails when:** you forget the unconditional ones: they always jump."
     },
     "cse-2000-b-13-a": {
       "approach": "Keep the queue rear on the stack top so ENQUEUE is a single PUSH. The front is then at the bottom; REVERSE brings it to the top, POP removes it, and a second REVERSE restores the order.",
@@ -5219,7 +5227,8 @@
           ]
         },
         "caption": "after 5 insertions"
-      }
+      },
+      "shortcut": "Six keys cut into 3 and 3. The first key of the new leaf, 4, is copied up: root (4), leaves (1, 2, 3) and (4, 5, 6).\n\n- **Works when:** the number of keys is even. Then there is only one way to cut.\n- **Fails when:** you treat it as a B-tree. There 4 would leave the leaf."
     },
     "cse-2000-b-21-a-ii": {
       "approach": "Keys arrive in increasing order, so they always go to the rightmost leaf. Each time it reaches 6 keys it splits 3 + 3 and copies the separator into the root.",
@@ -5393,7 +5402,8 @@
           ]
         },
         "caption": "after 6"
-      }
+      },
+      "shortcut": "Rising keys: finished leaves keep 3 keys. So (1, 2, 3), (4, 5, 6), and the rest 7 to 10 fits in the last leaf. Signposts are the first keys: root (4, 7).\n\n- **Works when:** the keys rise and 6 keys split into 3 and 3.\n- **Fails when:** the last leaf is split too early. It has 4 keys, and 5 are allowed."
     },
     "cse-2000-b-21-b": {
       "approach": "Repeat the insertions, but when the target leaf is full first try to shift its smallest key into the left sibling (updating the separator); split only if there is no left sibling or it is full.",
@@ -5525,7 +5535,8 @@
           ]
         },
         "caption": "after 6"
-      }
+      },
+      "shortcut": "Until 6 it is the normal split: (1, 2, 3) and (4, 5, 6). 7 and 8 fill the right leaf. 9 finds it full, but the left leaf has room: 4 moves over, and the signpost becomes 5.\n\n- **Works when:** the left sibling has a free place.\n- **Fails when:** you forget the signpost. A search for 4 must go left now."
     },
     "cse-2000-b-21-c": {
       "approach": "With ascending inserts only the rightmost leaf ever receives keys. Each split of m + 1 keys leaves the left half with about (m+1)/2 keys, and that leaf is never touched again.",
@@ -5558,7 +5569,8 @@
       "pitfalls": [
         "Quoting the random-insertion average (≈ 69 % full, ln 2): the sequence here is sorted."
       ],
-      "verification": "From (a) with m = 5: completed leaves [1 2 3] and [4 5 6] each have 3 ≈ (5+1)/2 keys; from (b) the left leaf filled to 4 → 5."
+      "verification": "From (a) with m = 5: completed leaves [1 2 3] and [4 5 6] each have 3 ≈ (5+1)/2 keys; from (b) the left leaf filled to 4 → 5.",
+      "shortcut": "Rising keys never come back to a finished leaf. It keeps what the split left: about half, so **$m/2$**.\n\n- **Works when:** the keys rise and a full node splits at once.\n- **Fails when:** the keys come in random order. Then the leaves are about 69 % full."
     },
     "cse-2000-b-21-d": {
       "approach": "The keys arrive in increasing order, so only the rightmost leaf ever receives a new key. Watch how full a leaf is at the moment it stops being the rightmost one or its left neighbour.",
@@ -5592,7 +5604,8 @@
       "pitfalls": [
         "Giving $m/2$, which is the answer for ordinary splitting in increasing order (the previous part)."
       ],
-      "verification": "With $m = 5$ and keys $1, 2, 3, \\dots$: after the first split the left leaf has 3 keys. Keys are then shifted into it until it holds 5, and only then does the next split occur; it stays at $[1,2,3,4,5]$ for ever."
+      "verification": "With $m = 5$ and keys $1, 2, 3, \\dots$: after the first split the left leaf has 3 keys. Keys are then shifted into it until it holds 5, and only then does the next split occur; it stays at $[1,2,3,4,5]$ for ever.",
+      "shortcut": "A leaf stops changing only when it is full, because its right neighbour gives keys to it before it splits. So about **$m$**.\n\n- **Works when:** the keys rise and the left sibling is asked first.\n- **Fails when:** the keys fall. The first leaf has no left sibling, so it splits as before."
     },
     "cse-2000-b-22-a": {
       "approach": "Self-join transaction with itself on the account number, keep pairs with T2.date ≤ T1.date, and project acctno, T1.date and T2.amount.",
@@ -5618,6 +5631,7 @@
           "body": "For each day it lists all amounts up to that day. Their sum is the balance on this day, which part (b) needs."
         }
       ],
+      "shortcut": "“For every pair of transactions” means the table twice. Then translate each phrase: same account is `=`, “date of T2 ≤ date of T1” is `<=`. The columns are given.\n\n- **Works when:** the question names both copies, as T1 and T2 here.\n- **Fails when:** a row must not meet itself, as in “pairs of **different** accounts”. Then add a condition on the key.",
       "answer": {
         "value": "CREATE VIEW TP AS SELECT T1.acctno, T1.date, T2.amount FROM transaction T1, transaction T2 WHERE T1.acctno = T2.acctno AND T2.date <= T1.date;",
         "matchesKey": true
@@ -5656,6 +5670,7 @@
         "value": "CREATE VIEW V AS SELECT acctno, date, SUM(amount) AS balance FROM TP GROUP BY acctno, date; SELECT acctno, MIN(balance) FROM V GROUP BY acctno;",
         "matchesKey": true
       },
+      "shortcut": "“The lowest … ever reached” means two steps. Step V: a balance for each account and day, `SUM(amount)` with `GROUP BY acctno, date`. Last step: `MIN(balance)` with `GROUP BY acctno`.\n\n- **Works when:** TP already holds, for each day, all amounts up to this day.\n- **Fails when:** you take `MIN(amount)`. That is the largest single withdrawal.",
       "pitfalls": [
         "Taking MIN(amount) directly: that is the largest single withdrawal, not the lowest balance."
       ],

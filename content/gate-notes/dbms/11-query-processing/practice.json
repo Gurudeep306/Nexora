@@ -1,0 +1,561 @@
+[
+ {
+  "id": "nx-dbms-11-01-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "500 bookings are made 1 to 10 days ahead, for 1 to 4 people. `days` and `people` are whole numbers, evenly spread and independent. How many rows has $\\sigma_{\\text{days} \\ge 9 \\,\\lor\\, \\text{people} = 4}$, as an estimate?",
+  "answer": 200,
+  "solution": [
+   "`days` fails with 1 to 8: $\\tfrac{8}{10}$.",
+   "`people` fails with 1 to 3: $\\tfrac34$.",
+   "Both fail in $\\tfrac{8}{10} \\cdot \\tfrac34 = \\tfrac{6}{10}$ of the rows.",
+   "$500 \\cdot \\tfrac{4}{10} = 200$"
+  ],
+  "concept": "For OR, count the rows that fail everything.",
+  "common_wrong": [
+   {
+    "answer": 225,
+    "why": "$100 + 125$ counts the crossing twice."
+   },
+   {
+    "answer": 25,
+    "why": "That is the crossing: the answer for AND."
+   }
+  ],
+  "blocks": [
+   "rule-share",
+   "trick-losers"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-11-01-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$r(A)$ has 750 rows. $A$ takes the whole numbers from 11 to 35, evenly. How many rows does $\\sigma_{A = 12 \\,\\lor\\, A \\ge 30}(r)$ keep, as an estimate?",
+  "answer": 210,
+  "solution": [
+   "From 11 to 35 there are $35 - 11 + 1 = 25$ values.",
+   "12 passes, and 30 to 35: that is $1 + 6 = 7$ values. No value is in both.",
+   "$750 \\cdot \\tfrac{7}{25} = 210$"
+  ],
+  "concept": "Two conditions on one column are not independent: count the values.",
+  "common_wrong": [
+   {
+    "answer": 202.8,
+    "why": "This takes away an overlap $\\tfrac{1}{25} \\cdot \\tfrac{6}{25}$, but a value cannot be 12 and above 29."
+   },
+   {
+    "answer": 180,
+    "why": "30 to 35 are 6 values, and 12 is one more."
+   }
+  ],
+  "blocks": [
+   "trick-fence",
+   "trick-losers"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-11-01-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Two independent conditions keep the shares $p$ and $q$ of a table. The usual rules for estimates are used. Which statements are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Both conditions together keep the share $p \\cdot q$."
+   },
+   {
+    "l": "B",
+    "t": "“One or the other” keeps at most $p + q$."
+   },
+   {
+    "l": "C",
+    "t": "The estimated size of $r \\bowtie s$ grows when $s$ has more distinct values in the join column."
+   },
+   {
+    "l": "D",
+    "t": "If $r$ refers to the key of $s$ and is never empty there, $r \\bowtie s$ has exactly $n_r$ rows."
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "AND multiplies the shares.",
+   "OR gives $p + q - pq$, and $pq$ is never negative.",
+   "The size of a join is divided by the **larger** number of values. More values never make it larger.",
+   "Every row of $r$ meets exactly one row of $s$."
+  ],
+  "concept": "What each rule assumes, and in which direction it moves.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C",
+     "D"
+    ],
+    "why": "More values mean fewer rows for each value, so fewer pairs."
+   },
+   {
+    "answer": [
+     "A",
+     "D"
+    ],
+    "why": "Taking away the crossing makes the sum smaller, never larger."
+   }
+  ],
+  "blocks": [
+   "rule-share",
+   "rule-join"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-11-01-q04",
+  "type": "NAT",
+  "marks": 1,
+  "text": "$r(A, B)$ has 2000 rows with 40 values of $B$. $s(B, C)$ has 500 rows with 50 values of $B$. The values are spread evenly, and those of $r$ all occur in $s$. How many rows has $r \\bowtie s$?",
+  "answer": 20000,
+  "solution": [
+   "One value has $\\tfrac{2000}{40} = 50$ rows in $r$ and $\\tfrac{500}{50} = 10$ rows in $s$.",
+   "That makes 500 pairs for one value.",
+   "40 values stand on both sides: $40 \\cdot 500 = 20{,}000$.",
+   "The same as $\\tfrac{2000 \\cdot 500}{50}$."
+  ],
+  "concept": "Divide all pairs by the larger number of values.",
+  "common_wrong": [
+   {
+    "answer": 25000,
+    "why": "This divides by 40, the smaller number."
+   },
+   {
+    "answer": 1000000,
+    "why": "That is the product, without any condition."
+   }
+  ],
+  "blocks": [
+   "rule-join",
+   "fig-match"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-11-01-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`passenger` has 400 rows with 25 cities, spread evenly. `booking` has 8000 rows, and each refers to one passenger. How many rows has $\\sigma_{\\text{city} = \\text{Pune}}(\\text{passenger}) \\bowtie \\text{booking}$, as an estimate?",
+  "answer": 320,
+  "solution": [
+   "$\\tfrac{400}{25} = 16$ passengers live in Pune.",
+   "A passenger has $\\tfrac{8000}{400} = 20$ bookings.",
+   "$16 \\cdot 20 = 320$, which is just $\\tfrac{8000}{25}$."
+  ],
+  "concept": "Behind a foreign key, the share of the filter goes straight to the join.",
+  "common_wrong": [
+   {
+    "answer": 8000,
+    "why": "That is the join without the filter."
+   },
+   {
+    "answer": 16,
+    "why": "These are the passengers. Each has 20 bookings."
+   }
+  ],
+  "blocks": [
+   "trick-key-side",
+   "ex-filter-join"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-11-02-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`booking` has 300 blocks and `passenger` has 40. There are 12 frames, one of them for the result. The block nested loop join fills all the others as well as it can. How many blocks does it read with the better table outside?",
+  "answer": 1240,
+  "solution": [
+   "One frame is for the inner table, one for the result: 10 are left for the outer one.",
+   "`passenger` outside: 4 loads, $40 + 4 \\cdot 300 = 1240$.",
+   "`booking` outside: 30 loads, $300 + 30 \\cdot 40 = 1500$."
+  ],
+  "concept": "Loads of $M - 2$ blocks, and both orders worked out.",
+  "common_wrong": [
+   {
+    "answer": 1500,
+    "why": "That is `booking` outside."
+   },
+   {
+    "answer": 12040,
+    "why": "This loads one block of `passenger` at a time."
+   }
+  ],
+  "blocks": [
+   "rule-loops",
+   "ex-loops"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-11-02-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "$T$ has 900 rows in 30 blocks and $U$ has 600 rows in 15 blocks. Memory holds one block of each. The nested loop join reads the inner table once for **each row** of the outer one. How many blocks are read with the better choice?",
+  "options": [
+   {
+    "l": "A",
+    "t": "465"
+   },
+   {
+    "l": "B",
+    "t": "13,530"
+   },
+   {
+    "l": "C",
+    "t": "18,015"
+   },
+   {
+    "l": "D",
+    "t": "540,000"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "$T$ has 30 rows in a block, $U$ has 40. The table with fewer goes outside: $T$.",
+   "$30 + 900 \\cdot 15 = 13{,}530$",
+   "Check the other way: $15 + 600 \\cdot 30 = 18{,}015$."
+  ],
+  "concept": "Row by row, the rows in a block decide.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "$U$ has fewer rows and fewer blocks, and is still the wrong one to put outside."
+   },
+   {
+    "answer": "A",
+    "why": "That is block by block: $15 + 15 \\cdot 30$."
+   }
+  ],
+  "blocks": [
+   "trick-dense",
+   "ex-swap"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-11-02-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "$r$ has 60 blocks and is the outer table of a block nested loop join. $s$ shall be read at most 5 times. How many frames are needed at least, with one for the result?",
+  "answer": 14,
+  "solution": [
+   "5 loads for 60 blocks: 12 blocks in a load.",
+   "One frame more for $s$ and one for the result: $12 + 2 = 14$."
+  ],
+  "concept": "Two frames never belong to the outer table.",
+  "common_wrong": [
+   {
+    "answer": 12,
+    "why": "$s$ and the result need a frame each."
+   },
+   {
+    "answer": 13,
+    "why": "With 11 blocks in a load there are 6 loads."
+   }
+  ],
+  "blocks": [
+   "rule-loops",
+   "fig-loads"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-11-02-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "$R$ has 100 rows in 10 blocks. $S$ has 5000 rows in 250 blocks, and an index on the join column of $S$ finds the matches of one value with 4 block accesses. $R$ has no index, and there are 3 frames. Which way reads the fewest blocks?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$R$ outside, with a dive into the index for each row"
+   },
+   {
+    "l": "B",
+    "t": "$R$ outside, block by block"
+   },
+   {
+    "l": "C",
+    "t": "$S$ outside, block by block"
+   },
+   {
+    "l": "D",
+    "t": "$R$ sorted first, then outside, block by block"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Dives: $10 + 100 \\cdot 4 = 410$.",
+   "$R$ outside, block by block: $10 + 10 \\cdot 250 = 2510$.",
+   "$S$ outside, block by block: $250 + 250 \\cdot 10 = 2750$.",
+   "Sorting $R$ changes nothing about how often $S$ is read."
+  ],
+  "concept": "The table with the index goes inside.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The index of $S$ would lie unused."
+   },
+   {
+    "answer": "C",
+    "why": "Then all 250 blocks are read, and the index is of no use either."
+   }
+  ],
+  "blocks": [
+   "rule-index",
+   "ex-index"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-11-02-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "After a filter, $n$ rows of $r$ are left. Finding them reads 50 blocks. A dive into the index of $s$ costs 6 blocks for each row. A hash join would cost 2000 blocks in all. What is the largest $n$ for which the index is **cheaper**?",
+  "answer": 324,
+  "solution": [
+   "The index costs $50 + 6n$.",
+   "$50 + 6n < 2000$ means $n < 325$.",
+   "At 325 both cost the same, so 324 is the last one."
+  ],
+  "concept": "Set the costs equal, then look at the border itself.",
+  "common_wrong": [
+   {
+    "answer": 325,
+    "why": "There both cost 2000: not cheaper."
+   },
+   {
+    "answer": 333,
+    "why": "The 50 blocks of $r$ are forgotten."
+   }
+  ],
+  "blocks": [
+   "trick-turn",
+   "fig-cross"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-11-03-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "$r(A, B)$ and $s(B, C)$ are given. Which expression always gives the same rows as $\\sigma_{A = 1 \\,\\wedge\\, C = 2}(r \\bowtie s)$?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\sigma_{A = 1}(r) \\bowtie \\sigma_{C = 2}(s)$"
+   },
+   {
+    "l": "B",
+    "t": "$\\sigma_{C = 2}(r) \\bowtie \\sigma_{A = 1}(s)$"
+   },
+   {
+    "l": "C",
+    "t": "$\\sigma_{A = 1}(r) \\bowtie s$"
+   },
+   {
+    "l": "D",
+    "t": "$\\sigma_{A = 1}(r) \\times \\sigma_{C = 2}(s)$"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "$A$ is a column of $r$, so this half goes to $r$.",
+   "$C$ is a column of $s$, so the other half goes to $s$.",
+   "The join on $B$ must stay."
+  ],
+  "concept": "Each condition goes to the table that has its column.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "$r$ has no $C$ and $s$ has no $A$."
+   },
+   {
+    "answer": "C",
+    "why": "The condition on $C$ is lost."
+   },
+   {
+    "answer": "D",
+    "why": "A product also pairs rows with different $B$."
+   }
+  ],
+  "blocks": [
+   "rule-push",
+   "trick-own-columns"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-11-03-q02",
+  "type": "NAT",
+  "marks": 2,
+  "text": "$r(A, B)$ has 6000 rows with 30 values of $A$. $B$ refers to the key $B$ of $s(B, C)$, which has 2000 rows with 10 values of $C$. Everything is spread evenly and independently. For $\\sigma_{A = 7 \\,\\wedge\\, C = 3}(r \\bowtie s)$ both conditions are pushed down. How many rows does the join then make, as an estimate?",
+  "answer": 20,
+  "solution": [
+   "$\\tfrac{6000}{30} = 200$ rows of $r$ are left.",
+   "$\\tfrac{2000}{10} = 200$ rows of $s$ are left.",
+   "A row of $r$ finds its partner among them in $\\tfrac{200}{2000}$ of the cases: $200 \\cdot \\tfrac{1}{10} = 20$."
+  ],
+  "concept": "Pushed down, the join makes only the rows of the result.",
+  "common_wrong": [
+   {
+    "answer": 6000,
+    "why": "That is the join before pushing down."
+   },
+   {
+    "answer": 200,
+    "why": "Nine of ten partners were thrown away by the condition on $C$."
+   }
+  ],
+  "blocks": [
+   "ex-saved",
+   "rule-push"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-11-03-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "Which of these hold for **all** tables? $p$ is a condition, and in (C) and (D) it reads only the columns that are named there.",
+  "options": [
+   {
+    "l": "A",
+    "t": "$\\sigma_p(r \\cup s) = \\sigma_p(r) \\cup \\sigma_p(s)$"
+   },
+   {
+    "l": "B",
+    "t": "$\\pi_A(r - s) = \\pi_A(r) - \\pi_A(s)$"
+   },
+   {
+    "l": "C",
+    "t": "$\\sigma_p(r \\bowtie s) = \\sigma_p(r) \\bowtie s$, with $p$ on columns of $r$ only"
+   },
+   {
+    "l": "D",
+    "t": "$\\sigma_p(r ⟕ s) = r ⟕ \\sigma_p(s)$, with $p$ on columns of $s$ that are not in $r$"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "(A) A row passes $p$ or not, no matter from which table it came.",
+   "(B) $r = \\{(1, 2)\\}$, $s = \\{(1, 3)\\}$: the left side gives 1, the right side nothing.",
+   "(C) This is pushing down.",
+   "(D) On the right side every row of $r$ comes out, some with NULL. On the left, $p$ throws those away."
+  ],
+  "concept": "A condition may go down when it decides about a row in the same way there.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "Two different rows can have the same $A$, and then the right side takes too much away."
+   },
+   {
+    "answer": [
+     "A",
+     "C",
+     "D"
+    ],
+    "why": "Below an outer join a condition removes partners, not rows of $r$."
+   }
+  ],
+  "blocks": [
+   "trick-own-columns",
+   "fig-lower"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-11-03-q04",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "$X$, $Y$ and $Z$ have 1000, 500 and 20 rows. Each row of $X$ refers to one row of $Y$, and each row of $Y$ refers to one row of $Z$. $X$ and $Z$ have no common column. Which pair is joined first, if the middle result shall be small?",
+  "options": [
+   {
+    "l": "A",
+    "t": "$X$ and $Y$"
+   },
+   {
+    "l": "B",
+    "t": "$Y$ and $Z$"
+   },
+   {
+    "l": "C",
+    "t": "$X$ and $Z$"
+   },
+   {
+    "l": "D",
+    "t": "It makes no difference"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "$X \\bowtie Y$: every row of $X$ finds one partner, 1000 rows.",
+   "$Y \\bowtie Z$: every row of $Y$ finds one partner, 500 rows.",
+   "$X \\times Z$: $1000 \\cdot 20 = 20{,}000$ rows."
+  ],
+  "concept": "Work out the size of each pair and start with the smallest.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "The smallest table does not help without a condition."
+   },
+   {
+    "answer": "D",
+    "why": "The **final** result is the same, the middle one is not."
+   }
+  ],
+  "blocks": [
+   "trick-smallest-pair",
+   "ex-order"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-dbms-11-03-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Four tables are joined. Left and right are told apart. How many of all possible join trees are **not** left-deep?",
+  "answer": 96,
+  "solution": [
+   "All trees: $\\tfrac{6!}{3!} = 120$.",
+   "Left-deep trees: $4! = 24$.",
+   "$120 - 24 = 96$"
+  ],
+  "concept": "Two formulas, one difference.",
+  "common_wrong": [
+   {
+    "answer": 120,
+    "why": "The 24 left-deep ones are in it."
+   },
+   {
+    "answer": 24,
+    "why": "These are the left-deep ones."
+   }
+  ],
+  "blocks": [
+   "rule-trees",
+   "fig-trees"
+  ],
+  "source": "nexora"
+ }
+]

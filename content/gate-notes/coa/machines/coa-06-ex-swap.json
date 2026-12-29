@@ -1,0 +1,27 @@
+{
+ "kind": "computer",
+ "view": "control/list",
+ "title": "Both at once",
+ "wide": true,
+ "data": {
+  "regs": {
+   "A": "5",
+   "B": "9"
+  },
+  "tries": [
+   {
+    "name": "One step",
+    "lines": [
+     "A <- B; B <- A"
+    ]
+   },
+   {
+    "name": "Two steps",
+    "lines": [
+     "A <- B",
+     "B <- A"
+    ]
+   }
+  ]
+ }
+}

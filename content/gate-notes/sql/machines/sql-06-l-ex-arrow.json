@@ -1,0 +1,62 @@
+{
+  "kind": "sql",
+  "view": "languages/steps",
+  "title": "An arrow turned into SQL",
+  "data": {
+    "db": "railway",
+    "asks": {
+      "b": "SELECT pid, status FROM booking WHERE status <> 'CNF' ORDER BY 1",
+      "q1": "SELECT p.pid\nFROM passenger p\nWHERE NOT EXISTS (\n  SELECT * FROM booking b\n  WHERE b.pid = p.pid\n  AND b.status <> 'CNF') ORDER BY 1"
+    },
+    "names": {
+      "b": "not CNF"
+    },
+    "questions": [
+      {
+        "name": "Only confirmed bookings",
+        "say": "Passengers for whom each booking is confirmed.",
+        "algebra": "π[pid](passenger) − π[pid](σ[status ≠ 'CNF'](booking))",
+        "calculus": "{ p.pid | p ∈ passenger ∧ ∀b ∈ booking (b.pid = p.pid ⇒ b.status = 'CNF') }",
+        "sql": "SELECT p.pid\nFROM passenger p\nWHERE NOT EXISTS (\n  SELECT * FROM booking b\n  WHERE b.pid = p.pid\n  AND b.status <> 'CNF')",
+        "steps": [
+          {
+            "title": "What would break it?",
+            "why": "An own booking with another status. The part behind ⇒ is turned round.",
+            "lit": [
+              [
+                "σ[status ≠ 'CNF'](booking)"
+              ],
+              [
+                "b.status = 'CNF'"
+              ],
+              [
+                "b.status <> 'CNF'"
+              ]
+            ],
+            "show": [
+              "b"
+            ]
+          },
+          {
+            "title": "There is none",
+            "why": "∀ becomes NOT EXISTS. Passenger 8 has no booking, so nothing breaks the rule, and 8 is in the answer.",
+            "lit": [
+              [
+                "−"
+              ],
+              [
+                "∀b"
+              ],
+              [
+                "NOT EXISTS"
+              ]
+            ],
+            "show": [
+              "q1"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1340,7 +1340,8 @@
         "Thinking the first recovery leaves a record of its progress. That is what a checkpoint would do, and the question rules it out.",
         "Mixing up \"it is harmless to repeat\" (true) with \"it is not repeated\" (false)."
       ],
-      "verification": "Example: T1 committed with x: 5 → 8, T2 not committed with y: 3 → 9. Every recovery run sets x = 8 and y = 3, however many times it is interrupted and restarted."
+      "verification": "Example: T1 committed with x: 5 → 8, T2 not committed with y: 3 → 9. Every recovery run sets x = 8 and y = 3, however many times it is interrupted and restarted.",
+      "shortcut": "Ask what the second crash has changed in the log: nothing. The same log gives the same lists, so A. The repairs set fixed values, so doing them again is harmless: B and D fall. They are done again: C falls.\n\n- **Works when:** no checkpoint is taken during the recovery.\n- **Fails when:** a checkpoint is written after the repairs. Then finished transactions leave the lists."
     },
     "cse-2021-1-cs-14": {
       "approach": "A library call always enters the kernel only if its job inherently needs a kernel service every time; check each function for a path that stays in user space.",
@@ -1868,11 +1869,12 @@
         "number": 17,
         "matchesKey": true
       },
-      "shortcut": "Tag $= \\log_2(\\text{memory}/\\text{cache}) = \\log_2(2^{32}/2^{15}) = 17$.",
+      "shortcut": "Memory divided by cache: $2^{32}/2^{15} = 2^{17}$, so 17 tag bits. The block of 64 bytes is not needed.\n\n- **Works when:** the cache is direct mapped.\n- **Fails when:** a set has $K$ lines: then add $\\log_2 K$ bits.",
       "verification": "$17 + 9 + 6 = 32$ ✓."
     },
     "cse-2021-1-cs-23": {
       "approach": "With uniform, independent attributes, estimate the selectivity of the OR with inclusion–exclusion: $P(X \\lor Y) = P(X) + P(Y) - P(X)P(Y)$.",
+      "shortcut": "Count who is **left out**: neither condition holds. $\\tfrac{5}{15} \\cdot \\tfrac{19}{20} \\cdot 1200 = 380$ are out, so 820 are in.\n\n- **Works when:** the conditions are joined by OR and are independent. No overlap has to be subtracted.\n- **Fails when:** they are joined by AND. Then multiply the two shares directly: $\\tfrac{10}{15} \\cdot \\tfrac{1}{20} \\cdot 1200 = 40$.",
       "concepts": [
         "Selectivity estimation",
         "Inclusion–exclusion",
@@ -2112,7 +2114,8 @@
           "reason": "Minimum-age employees are precisely the ones that never join."
         }
       ],
-      "verification": "Ages {20, 20, 30, 40}: output = employees aged 30 and 40 — all but the minimum-age ones."
+      "verification": "Ages {20, 20, 30, 40}: output = employees aged 30 and 40 — all but the minimum-age ones.",
+      "shortcut": "Ask who can never satisfy $age > age1$: the youngest. They alone are missing, so the result is everybody whose age is not the minimum. Check with 20, 30, 40: $\\{30, 40\\}$, which rules out A, B and D.\n\n- **Works when:** the table is compared with its own copy.\n- **Fails when:** you see $>$ and think “maximum”. The oldest are only some of those who are in."
     },
     "cse-2021-1-cs-28": {
       "approach": "Concept tested: **tracing a synchronous T counter**. Each T input says which bit flips; compute all three from the present state, then flip them together.",
@@ -2571,7 +2574,8 @@
           "reason": "S2 is conflict serializable (≡ T2 T1)."
         }
       ],
-      "verification": "Serial T2 T1 keeps every conflicting pair of S2 in the same order: w2(y) < r1(y) and r2(x) < w1(x) ✓."
+      "verification": "Serial T2 T1 keeps every conflicting pair of S2 in the same order: w2(y) < r1(y) and r2(x) < w1(x) ✓.",
+      "shortcut": "Two transactions: who is first on each item? $S_1$: on $y$ it is $T_1$, on $x$ it is $T_2$. Circle. $S_2$: on both it is $T_2$. Right.\n\n- **Works when:** only two transactions take part.\n- **Fails when:** there are three. Each two can agree, and the circle still runs through all of them."
     },
     "cse-2021-1-cs-33": {
       "approach": "Join the fragments step by step; each join is lossless when the common attributes are a key (via the FDs) of one side. A fragment sharing no attributes with the rest makes the decomposition lossy.",
@@ -2627,7 +2631,8 @@
           "reason": "D1 is lossless."
         }
       ],
-      "verification": "Chase test for D1: the row of (P,Q,S,T) becomes all-distinguished after applying Q → Y, Y → ZW and P → X ✓."
+      "verification": "Chase test for D1: the row of (P,Q,S,T) becomes all-distinguished after applying Q → Y, Y → ZW and P → X ✓.",
+      "shortcut": "The key is $PQST$. $D_1$ has it as a part. In $D_2$ no part holds it: lossy at once. For $D_1$ merge over $PT$, $Q$ and $Y$, each a key of the part that comes in.\n\n- **Works when:** no part holds a candidate key. That alone proves “lossy”.\n- **Fails when:** a part does hold a key. Then lossless still has to be shown."
     },
     "cse-2021-1-cs-34": {
       "approach": "By Lagrange, a proper non-trivial subgroup of a group of order 6 has order 2 or 3 — prime, hence cyclic; G itself can be the non-abelian S3.",
@@ -3841,7 +3846,8 @@
       "pitfalls": [
         "Adding stage delays (720 ns) per instruction, or forgetting the 5 ns latch delay."
       ],
-      "verification": "$104 \\times 165 = 104 \\times 160 + 104 \\times 5 = 16640 + 520 = 17160$."
+      "verification": "$104 \\times 165 = 104 \\times 160 + 104 \\times 5 = 16640 + 520 = 17160$.",
+      "shortcut": "One line: $(100 + 5 - 1) \\times (160 + 5) = 104 \\times 165 = 17160$ ns.\n\n- **Works when:** the instructions are independent.\n- **Fails when:** there are stalls: add them inside the first bracket."
     },
     "cse-2021-1-cs-54": {
       "approach": "Bayes' theorem: $P(H_s \\mid H_r) = \\dfrac{P(H_s)P(H_r\\mid H_s)}{P(H_r)}$, with $P(H_r)$ from total probability.",
@@ -3993,7 +3999,8 @@
       "pitfalls": [
         "Assuming the loop runs 11 times or that R3 is used before being incremented on the last pass."
       ],
-      "verification": "Stores happen at R3 = 3000 + k for k = 0..9 only; 3010 is untouched."
+      "verification": "Stores happen at R3 = 3000 + k for k = 0..9 only; 3010 is untouched.",
+      "shortcut": "10 rounds, first address 3000, last address 3009. Place 3010 is not written: **50**.\n\n- **Works when:** INC comes after the store and moves by 1, as here.\n- **Fails when:** R3 grows before it is used. Then 3010 would be the last place written."
     }
   }
 }

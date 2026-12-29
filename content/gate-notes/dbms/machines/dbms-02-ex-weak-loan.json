@@ -1,0 +1,69 @@
+{
+  "kind": "database",
+  "view": "er/tables",
+  "title": "A weak box with two relationships",
+  "data": {
+    "model": {
+      "entities": [
+        {
+          "name": "Bill",
+          "key": [
+            "bno"
+          ],
+          "attrs": [
+            "day"
+          ]
+        },
+        {
+          "name": "Line",
+          "key": [
+            "lno"
+          ],
+          "attrs": [
+            "count"
+          ]
+        },
+        {
+          "name": "Item",
+          "key": [
+            "ino"
+          ],
+          "attrs": [
+            "price"
+          ]
+        }
+      ],
+      "rels": [
+        {
+          "name": "contains",
+          "ends": [
+            {
+              "e": "Bill",
+              "max": "1"
+            },
+            {
+              "e": "Line",
+              "max": "N",
+              "total": true
+            }
+          ],
+          "weak": "Line"
+        },
+        {
+          "name": "of",
+          "ends": [
+            {
+              "e": "Line",
+              "max": "N",
+              "total": true
+            },
+            {
+              "e": "Item",
+              "max": "1"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

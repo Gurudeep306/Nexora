@@ -1,0 +1,28 @@
+{
+  "kind": "sql",
+  "view": "rows/choices",
+  "title": "Five coupon codes, small and capital",
+  "hint": "Two of them hold a real % and one holds a real _.",
+  "wide": true,
+  "data": {
+    "db": "empty",
+    "choices": [
+      {
+        "label": "Condition",
+        "options": [
+          "code LIKE 'save%'",
+          "code ILIKE 'save%'",
+          "code LIKE '%\\%%'",
+          "code LIKE '%\\_%'"
+        ]
+      }
+    ],
+    "runs": {
+      "0": "SELECT id, code\nFROM coupon\nWHERE code LIKE 'save%'",
+      "1": "SELECT id, code\nFROM coupon\nWHERE code ILIKE 'save%'",
+      "2": "SELECT id, code\nFROM coupon\nWHERE code LIKE '%\\%%'",
+      "3": "SELECT id, code\nFROM coupon\nWHERE code LIKE '%\\_%'"
+    },
+    "setup": "CREATE TABLE coupon (id integer PRIMARY KEY, code text);\nINSERT INTO coupon VALUES (1, 'SAVE50%'), (2, 'save50'), (3, 'Save_50'), (4, 'SAVE500'), (5, '50% off');"
+  }
+}

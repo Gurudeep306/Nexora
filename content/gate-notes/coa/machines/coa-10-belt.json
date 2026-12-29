@@ -1,0 +1,10 @@
+{
+ "kind": "computer",
+ "view": "disk/belt",
+ "title": "A bag on the belt",
+ "hint": "Be lucky, or unlucky.",
+ "wide": true,
+ "data": {
+  "at": 180
+ }
+}

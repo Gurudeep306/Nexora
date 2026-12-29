@@ -1,0 +1,11 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "The whole table is one group",
+  "hint": "No GROUP BY is written, and still HAVING has a group to ask.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "sql": "SELECT count(*), sum(amount)\nFROM payment\nHAVING count(*) > 10"
+  }
+}

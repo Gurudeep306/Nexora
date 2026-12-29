@@ -1,0 +1,95 @@
+{
+  "kind": "sql",
+  "view": "rows/span",
+  "title": "The last days of March",
+  "hint": "Which sales belong to March? Look at sale 4 and sale 5.",
+  "wide": true,
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE sale (id integer PRIMARY KEY, sold timestamp NOT NULL); INSERT INTO sale VALUES (1, '2027-03-28 10:00'), (2, '2027-03-29 14:20'), (3, '2027-03-31 00:00'), (4, '2027-03-31 18:30'), (5, '2027-04-01 00:00');",
+    "label": "Condition",
+    "what": "sales",
+    "asks": {
+      "points": "SELECT id::text AS id, extract(epoch FROM sold - '2027-03-28')/86400 AS at, to_char(sold, 'DD Mon HH24:MI') AS sold FROM sale ORDER BY id",
+      "0": "SELECT id::text FROM sale WHERE sold BETWEEN '2027-03-01'\n  AND '2027-03-31' ORDER BY id",
+      "1": "SELECT id::text FROM sale WHERE sold >= '2027-03-01'\n  AND sold < '2027-04-01' ORDER BY id",
+      "2": "SELECT id::text FROM sale WHERE sold BETWEEN '2027-03-01'\n  AND '2027-04-01' ORDER BY id",
+      "3": "SELECT id::text FROM sale WHERE sold::date BETWEEN\n  '2027-03-01' AND '2027-03-31' ORDER BY id"
+    },
+    "from": 0,
+    "to": 5,
+    "ticks": [
+      [
+        0,
+        "28"
+      ],
+      [
+        1,
+        "29"
+      ],
+      [
+        2,
+        "30"
+      ],
+      [
+        3,
+        "31"
+      ],
+      [
+        4,
+        "1 Apr"
+      ]
+    ],
+    "start": "Five sales. Each mark on the line is 00:00 of that day.",
+    "variants": [
+      {
+        "name": "to 31 March",
+        "sql": "SELECT id, sold\nFROM sale\nWHERE sold BETWEEN '2027-03-01'\n  AND '2027-03-31'",
+        "bars": [
+          [
+            0,
+            3
+          ]
+        ],
+        "why": "A day without a time means 00:00. So the bar ends when the 31st begins.",
+        "end": "Sale 4, at 18:30 on the last day, is lost. No error tells you."
+      },
+      {
+        "name": "before 1 April",
+        "sql": "SELECT id, sold\nFROM sale\nWHERE sold >= '2027-03-01'\n  AND sold < '2027-04-01'",
+        "bars": [
+          [
+            0,
+            3.98
+          ]
+        ],
+        "why": "The first day belongs to it, the end does not. It covers the whole 31st, to the last moment.",
+        "end": "All of March and nothing else."
+      },
+      {
+        "name": "to 1 April",
+        "sql": "SELECT id, sold\nFROM sale\nWHERE sold BETWEEN '2027-03-01'\n  AND '2027-04-01'",
+        "bars": [
+          [
+            0,
+            4
+          ]
+        ],
+        "why": "BETWEEN includes its end, so 1 April 00:00 is inside.",
+        "end": "Sale 5 is counted for March, and in the report for April once more."
+      },
+      {
+        "name": "without the time",
+        "sql": "SELECT id, sold\nFROM sale\nWHERE sold::date BETWEEN\n  '2027-03-01' AND '2027-03-31'",
+        "bars": [
+          [
+            0,
+            3.98
+          ]
+        ],
+        "why": "The time is cut off first. Then only days are compared.",
+        "end": "Right as well. But an ordinary index on sold does not help here."
+      }
+    ]
+  }
+}

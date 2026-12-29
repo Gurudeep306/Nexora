@@ -1,0 +1,21 @@
+{
+ "kind": "computer",
+ "view": "pipeline/cpi",
+ "title": "Add up the losses",
+ "wide": true,
+ "data": {
+  "stages": 5,
+  "parts": [
+   {
+    "name": "LOAD, then use",
+    "share": 25,
+    "lost": 1
+   },
+   {
+    "name": "Wrong guesses",
+    "share": 5,
+    "lost": 2
+   }
+  ]
+ }
+}

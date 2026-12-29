@@ -1156,7 +1156,8 @@
       "pitfalls": [
         "Ranking purely by device speed (disk) and ignoring that the temperature alarm protects the machine."
       ],
-      "verification": "Real systems route thermal alerts through high-priority machine-check/NMI-class mechanisms."
+      "verification": "Real systems route thermal alerts through high-priority machine-check/NMI-class mechanisms.",
+      "shortcut": "Ask what waiting destroys. Mouse, key, disk: a short delay. Too hot: the processor itself. (D).\n\n- **Works when:** a source stands for danger.\n- **Fails when:** only ordinary devices are listed. Then the fastest one goes first, here the disk."
     },
     "cse-2011-cs-12": {
       "approach": "A candidate key must uniquely identify each row. Check each attribute against the given semantics; joint accounts mean two students can share the same primary account number.",
@@ -1223,7 +1224,8 @@
       "pitfalls": [
         "Reading \"unique account number at the bank\" as uniqueness across students — uniqueness of the account does not mean each account belongs to one student."
       ],
-      "verification": "Counter-example: students X and Y share joint account 123 as primary ⇒ two rows with BankAccount_Num = 123."
+      "verification": "Counter-example: students X and Y share joint account 123 as primary ⇒ two rows with BankAccount_Num = 123.",
+      "shortcut": "Ask “can two students share it?” Two students can hold a joint account and both give it as their primary account. So A is the incorrect one. In D, a superkey with one more attribute stays a superkey.\n\n- **Works when:** the meaning of each attribute is written in the question.\n- **Fails when:** you read “unique account number” as unique for each student."
     },
     "cse-2011-cs-13": {
       "approach": "Concept tested: **XOR/XNOR in circuits**. Write each circuit's function using $\\bar{X} \\oplus Y = X \\oplus \\bar{Y} = \\overline{X \\oplus Y}$ and $\\bar{X} \\oplus \\bar{Y} = X \\oplus Y$; simplify the AND/OR network of option D.",
@@ -1775,7 +1777,8 @@
       "pitfalls": [
         "Calling it immediate because a constant appears in the instruction."
       ],
-      "verification": "This is the MIPS `lw` base + offset format, generally classed as base/displacement addressing."
+      "verification": "This is the MIPS `lw` base + offset format, generally classed as base/displacement addressing.",
+      "shortcut": "Two things are added, a register and a constant. Immediate, register and register-indirect use only one. So **D**, whatever the name says.\n\n- **Works when:** exactly one option means “register plus constant”.\n- **Fails when:** the list holds both “displacement” and “base indexed”. Then displacement is the better name."
     },
     "cse-2011-cs-22": {
       "approach": "Evaluate the pointer arithmetic using character codes: `p[3]` is `'E'` and `p[1]` is `'A'`, which differ by 4, so the string is printed from index 4.",
@@ -2260,7 +2263,8 @@
       "pitfalls": [
         "Treating load/store as 1 cycle (gives 2502/1020 ≈ 2.45)."
       ],
-      "verification": "$1020\\times3.4=3468\\approx3502$."
+      "verification": "$1020\\times3.4=3468\\approx3502$.",
+      "shortcut": "One turn: $2 + 2 + 1 + 1 + 1 = 7$. $(2 + 500 \\times 7) / (20 + 500 \\times 2) = 3502/1020 = 3.4$, (A). For a quick check: just under $7/2$.\n\n- **Works when:** many bytes are moved, so that the start hardly counts.\n- **Fails when:** only a few bytes are moved. Then the 20 cycles of the start decide."
     },
     "cse-2011-cs-29": {
       "approach": "An in-order traversal of a BST lists keys in sorted order; the tree shape fixes the in-order position of every node, so the assignment is unique.",
@@ -2486,7 +2490,8 @@
       "pitfalls": [
         "Off-by-one: confusing $X=7$ with the 7th insertion (which creates $X=8$)."
       ],
-      "verification": "Table built row by row matches the closed form."
+      "verification": "Table built row by row matches the closed form.",
+      "shortcut": "Write the first three rows: Y is 1, 3, 7. That is $2^X - 1$, so $X = 7$ gives 127.\n\n- **Works when:** the new value is twice the old one plus 1, starting at 1.\n- **Fails when:** the first row has another Y. With $Y = 2$ the rows are 2, 5, 11: always write three rows before you take the formula."
     },
     "cse-2011-cs-33": {
       "approach": "A positive linear map $y=ax+b$ preserves order and positions, shifts the mean by $a\\mu+b$, but scales the standard deviation by $a$ only — $b$ does not affect spread.",
@@ -3205,7 +3210,8 @@
       "pitfalls": [
         "Assuming hashing is always faster."
       ],
-      "verification": "Standard textbook trade-off (Silberschatz, ordered vs hash indices)."
+      "verification": "Standard textbook trade-off (Silberschatz, ordered vs hash indices).",
+      "shortcut": "Look only at the comparison. Q1 has $=$: hashing reads one bucket. Q2 has a range: neighbours are scattered, so the ordered index wins. That is C. The projection does not matter.\n\n- **Works when:** the condition is on the indexed attribute $A_p$.\n- **Fails when:** an option says “always” and the case is special, for example a tree that is completely in memory. The question means the usual case."
     },
     "cse-2011-cs-40": {
       "approach": "The matrix is upper triangular, so its eigenvalues are the diagonal entries.",
@@ -3312,7 +3318,8 @@
       "pitfalls": [
         "Adding register delays to the non-pipelined time (it has no pipeline registers)."
       ],
-      "verification": "Even including 1 ns in the non-pipelined path gives $31/12\\approx2.6$, still closest to 2.5."
+      "verification": "Even including 1 ns in the non-pipelined path gives $31/12\\approx2.6$, still closest to 2.5.",
+      "shortcut": "Old: $5 + 6 + 11 + 8 = 30$ ns, without registers. New: $11 + 1 = 12$ ns. $30 / 12 = 2.5$, option (B).\n\n- **Works when:** steady state, and the old machine is pure combinational circuit.\n- **Fails when:** you add the registers to the old time: 34 / 12 = 2.8 leads to option (D)."
     },
     "cse-2011-cs-42": {
       "approach": "L is the set of non-empty strings whose length is a multiple of n: track length mod n, plus a separate start state because ε is not accepted.",
@@ -3401,6 +3408,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Direct mapped: tag $= 32 - 13 = 19$, entry $19 + 2 = 21$ bits. $8\\text{ KB}/32 = 256$ lines. $256 \\times 21 = 5376$: D. Quick test: the answer must be a multiple of 21.\n\n- **Works when:** valid and modified bit are the only extra bits.\n- **Fails when:** the two extra bits are forgotten: $256 \\times 19 = 4864$ is offered as A.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -3480,7 +3488,8 @@
       "pitfalls": [
         "Using a full rotation (10 ms) instead of half for average latency (gives 2.0 s)."
       ],
-      "verification": "$100\\times(10+5)\\text{ ms}=1.5$ s."
+      "verification": "$100\\times(10+5)\\text{ ms}=1.5$ s.",
+      "shortcut": "6000 RPM: half a turn is 5 ms. $100 \\times (10 + 5) = 1500$ ms, option (B).\n\n- **Works when:** every library stands at a random place.\n- **Fails when:** they stand in a row. Then seek and wait are paid once."
     },
     "cse-2011-cs-45": {
       "approach": "Read off the language of $D$, then minimise it by partition refinement: merge equivalent states and keep the ones a suffix can tell apart. Compare the result with each option, rejecting wrong ones with a single counter-example string.",
@@ -3712,6 +3721,7 @@
           "body": "$4 + 1 = 5$, option (C). More rows than in the table: also wrong pairs appear, such as Ramesh with $7000$. The split is lossy."
         }
       ],
+      "shortcut": "The only common column is `Bank_Manager`. Sunderajan stands twice on each side, Ramgopal once: $2 \\cdot 2 + 1 \\cdot 1 = 5$.\n\n- **Works when:** the two parts share exactly the columns you tally.\n- **Fails when:** both parts also keep `Borrower`. Then that column must agree too, and only 3 rows are left.",
       "answer": {
         "value": "5",
         "choice": [

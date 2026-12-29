@@ -628,7 +628,8 @@
       "pitfalls": [
         "Swapping the two definitions: physical = storage-level changes, logical = conceptual-schema changes."
       ],
-      "verification": "Standard textbook statement (Elmasri–Navathe, Silberschatz): physical independence is easier and more common."
+      "verification": "Standard textbook statement (Elmasri–Navathe, Silberschatz): physical independence is easier and more common.",
+      "shortcut": "Ask what the change is hidden from. A new index hides behind the tables. A changed table must be hidden from every program that knows its columns, and a deleted column cannot be hidden at all. So the logical kind is harder: False.\n\n- **Works when:** the two kinds are compared.\n- **Fails when:** you name the kind after the part that stays. Physical independence keeps the **logical** schema unchanged."
     },
     "cse-1994-a-3-12": {
       "approach": "Use $A^{-1}=\\dfrac{\\operatorname{adj}A}{\\det A}$: compute the determinant, the cofactors, transpose, divide, and check $AA^{-1}=I$.",
@@ -775,7 +776,8 @@
       "pitfalls": [
         "Assuming 'fewer instructions' (reduced set) implies opcode tricks."
       ],
-      "verification": "MIPS/SPARC: 32-bit fixed instructions with a fixed 6-bit primary opcode field."
+      "verification": "MIPS/SPARC: 32-bit fixed instructions with a fixed 6-bit primary opcode field.",
+      "shortcut": "The decoder of a RISC machine shall look once, at a fixed place. An opcode that grows makes it look in steps. So **false**.\n\n- **Works when:** “commonly” is asked, the usual style.\n- **Fails when:** a single machine is meant: RISC-V has short forms with other opcode bits."
     },
     "cse-1994-a-3-3": {
       "approach": "Feed the two numbers serially, least-significant digit pair first; the only thing to remember between steps is the carry (0 or 1) — a finite amount of state.",
@@ -916,7 +918,8 @@
       "pitfalls": [
         "Confusing with 3NF, which always has a lossless and dependency-preserving decomposition."
       ],
-      "verification": "Classic example: Street–City–Zip with $\\{Street, City\\}\\to Zip$, $Zip \\to City$."
+      "verification": "Classic example: Street–City–Zip with $\\{Street, City\\}\\to Zip$, $Zip \\to City$.",
+      "shortcut": "One table is enough: $AB \\to C$, $C \\to B$. It must be cut at $C \\to B$, and then no part holds $A$, $B$ and $C$. So: false.\n\n- **Works when:** the statement promises both properties for every table.\n- **Fails when:** the statement is about 3NF. For 3NF it is true."
     },
     "cse-1994-a-3-7": {
       "approach": "Keys are properties of the schema (all legal instances), not of one instance; one instance can only refute a key, never prove it.",
@@ -949,7 +952,8 @@
       "pitfalls": [
         "Inferring constraints from sample data."
       ],
-      "verification": "The converse does hold: a repeated $A$ value in an instance proves $A$ is *not* a key."
+      "verification": "The converse does hold: a repeated $A$ value in an instance proves $A$ is *not* a key.",
+      "shortcut": "Rows can only say no. Distinct values in one instance do not bind the next one: **No**.\n\n- **Works when:** the claim is about the schema R.\n- **Fails when:** the question asks for a key of **this instance**. Then distinct values are enough."
     },
     "cse-1994-a-3-8": {
       "approach": "Remove from $R$ everything that is not in $S$; what remains is exactly $R\\cap S$.",
@@ -978,7 +982,8 @@
       "pitfalls": [
         "Writing $(R\\cup S) - (R - S) - (S - R)$ — correct but uses more operators."
       ],
-      "verification": "$R=\\{1,2,3\\}$, $S=\\{2,3,4\\}$: $R-S=\\{1\\}$, $R-\\{1\\}=\\{2,3\\}=R\\cap S$ ✔"
+      "verification": "$R=\\{1,2,3\\}$, $S=\\{2,3,4\\}$: $R-S=\\{1\\}$, $R-\\{1\\}=\\{2,3\\}=R\\cap S$ ✔",
+      "shortcut": "In both means: in $R$, and not only in $R$. Only in $R$ is $R - S$, so $R \\cap S = R - (R - S)$, two operators. One operator gives $R \\cup S$, $R - S$ or $S - R$, and none of them is $\\cap$.\n\n- **Works when:** $R$ and $S$ have the same shape.\n- **Fails when:** you start with $R \\cup S$ and take $R - S$ away. That leaves all of $S$."
     },
     "cse-1994-a-3-9": {
       "approach": "Restrict the injection that witnesses countability of the set to the subset.",
@@ -2964,7 +2969,8 @@
       "pitfalls": [
         "Mixing up source and destination: here the second operand $R_j$ is the destination."
       ],
-      "verification": "Checked with $a=1010_2, b=0110_2$: after the three steps $R_1=0110$, $R_2=1010$."
+      "verification": "Checked with $a=1010_2, b=0110_2$: after the three steps $R_1=0110$, $R_2=1010$.",
+      "shortcut": "Here the **second** register is written. Three XORs, the target alternating: `XOR R1, R2`, `XOR R2, R1`, `XOR R1, R2`.\n\n- **Works when:** the two registers are different.\n- **Fails when:** both operands are the same register: it becomes 0."
     },
     "cse-1994-b-35-b": {
       "approach": "Concept tested: **finding a test vector for a stuck-at fault**. A test must **activate** the fault (drive line $p$ to the opposite of its stuck value in the good circuit) and **propagate** it (set the side input of every gate between $p$ and the output to its non-controlling value), so that the good and faulty outputs differ.",
@@ -3088,7 +3094,8 @@
       "pitfalls": [
         "Using $\\sigma_{cno\\ne322}$ instead of set difference."
       ],
-      "verification": "Small instance: S1 in {322, 101}, S2 in {101}, S3 in none → result {S2, S3}, as required."
+      "verification": "Small instance: S1 in {322, 101}, S2 in {101}, S3 in none → result {S2, S3}, as required.",
+      "shortcut": "Cross out the “not”: $\\pi_{rollno}(\\sigma_{cno = 322}(REGISTERED\\_FOR))$. Take it from everybody: $\\pi_{rollno}(STUDENTS) - \\dots$\n\n- **Works when:** the candidates come from $STUDENTS$, so that those without any course are in.\n- **Fails when:** you write $\\sigma_{cno \\ne 322}$. It keeps students who have 322 and another course."
     },
     "cse-1994-b-36-b": {
       "approach": "Group STUDENTS by year and take MIN(age) in each group.",
@@ -3121,7 +3128,8 @@
       "pitfalls": [
         "Selecting a non-grouped column such as sname without aggregation is invalid SQL."
       ],
-      "verification": "Only grouped or aggregated columns appear in the SELECT list."
+      "verification": "Only grouped or aggregated columns appear in the SELECT list.",
+      "shortcut": "Read “in each year” as `GROUP BY year` and “youngest” as `MIN(age)`. Everything after “each” is grouped, everything measured is an aggregate.\n\n- **Works when:** the answer needs only the key of the group and numbers about the group.\n- **Fails when:** the name of the youngest student is asked too. `sname` is neither grouped nor aggregated, so a subquery is needed."
     },
     "cse-1994-b-37-a": {
       "approach": "Read the occupancy from Fig. 7: leaves hold 2–4 keys, so $d=2$; the root already has $2d=4$ keys and the last leaf is full. An insertion into a full leaf splits it, the separator overflows the root, and the root splits, adding a level.",
@@ -3152,7 +3160,8 @@
       "pitfalls": [
         "Copying vs moving: leaf splits copy the separator, internal splits move it."
       ],
-      "verification": "The exact key values cannot be read from the scan; the structural result follows from the occupancies alone."
+      "verification": "The exact key values cannot be read from the scan; the structural result follows from the occupancies alone.",
+      "shortcut": "The key values cannot be read in the print, but the full nodes can be counted. The last leaf has 4 keys and so has the root: both are full with $d = 2$. Two splits, a new root, 3 levels.\n\n- **Works when:** 100 is larger than all keys, so it goes to the last leaf.\n- **Fails when:** 100 belongs to a leaf with room. Then nothing splits."
     },
     "cse-1994-b-37-b": {
       "approach": "A search visits one node per level; every non-root node has at least $d+1$ children, so the height is logarithmic base $d$ in the number of leaves.",
@@ -3178,7 +3187,8 @@
         "value": "$O(\\log_d n)$",
         "matchesKey": true
       },
-      "verification": "Bases $d$ and $d+1$ differ only by a constant factor for $d\\ge2$."
+      "verification": "Bases $d$ and $d+1$ differ only by a constant factor for $d\\ge2$.",
+      "shortcut": "One node on each level, and each level has at least about $d$ times as many nodes as the one above. So $n$ leaves need about $\\log_d n$ levels: $O(\\log_d n)$.\n\n- **Works when:** the order of growth is asked. $d$, $d + 1$ or $2d$ as the base changes only a constant factor.\n- **Fails when:** an exact number of nodes is asked. Then count the levels."
     },
     "cse-1994-b-37-c": {
       "approach": "Proof without words: going from a $k\\times k$ square to a $(k+1)\\times(k+1)$ square adds an L-shaped border of $2k+1$ dots, so stacking borders $k=0,\\dots,n-1$ builds an $n\\times n$ square.",
@@ -3321,7 +3331,8 @@
       "pitfalls": [
         "Thinking the MOT is used only in pass 2 for code generation — pass 1 needs instruction lengths from it."
       ],
-      "verification": "Standard (Donovan/IBM 360) two-pass design: pass 1 tables = MOT (lengths), POT, ST, LT; pass 2 = MOT (opcodes), POT, ST, BT."
+      "verification": "Standard (Donovan/IBM 360) two-pass design: pass 1 tables = MOT (lengths), POT, ST, LT; pass 2 = MOT (opcodes), POT, ST, BT.",
+      "shortcut": "To give a label its address, pass 1 must know how long every line before it is. Lengths stand in the opcode table, so it is used in pass 1: **True**.\n\n- **Works when:** instructions have different lengths, as in the classical two-pass design.\n- **Fails when:** the question asks for the bits of the operation code. Those are written in pass 2."
     },
     "cse-1994-b-40-a": {
       "approach": "A macro is expanded at assembly time and can generate different code for different arguments; a subroutine is one fixed piece of code executed at run time. Find a macro use that a run-time call cannot reproduce.",

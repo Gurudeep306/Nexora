@@ -1,0 +1,12 @@
+{
+ "kind": "computer",
+ "view": "alu/codes",
+ "title": "Three wires choose the operation",
+ "hint": "Tap S1, S0 and c. Try to find the code for A − 1.",
+ "wide": true,
+ "data": {
+  "a": 5,
+  "b": 3,
+  "code": "010"
+ }
+}

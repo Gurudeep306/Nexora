@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "locking/old",
+  "title": "Old meets young",
+  "hint": "Try all four cases.",
+  "wide": true,
+  "data": {
+    "old": 2,
+    "young": 7
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "kind": "database",
+  "view": "er/story",
+  "title": "A strong diagram turns weak",
+  "hint": "Three symbols get a second border or a second line. Say why.",
+  "data": {
+    "model": {
+      "entities": [
+        {
+          "name": "Train",
+          "key": [
+            "train_no"
+          ],
+          "attrs": [
+            "name"
+          ]
+        },
+        {
+          "name": "Seat",
+          "key": [
+            "seat_no"
+          ],
+          "attrs": [
+            "class"
+          ]
+        }
+      ],
+      "rels": [
+        {
+          "name": "has",
+          "ends": [
+            {
+              "e": "Train",
+              "max": "1"
+            },
+            {
+              "e": "Seat",
+              "max": "N",
+              "total": true
+            }
+          ],
+          "weak": "Seat"
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": "As if both were strong",
+        "why": "Train has the key train_no. Seat has seat_no, underlined, as if it were a key.",
+        "now": [
+          "Train",
+          "Seat"
+        ],
+        "nodes": {
+          "Seat": {
+            "part": "entity"
+          },
+          "Seat-seat-no": {
+            "part": "key"
+          },
+          "has": {
+            "part": "rel"
+          }
+        },
+        "links": {
+          "Seat>has": {
+            "total": false
+          }
+        }
+      },
+      {
+        "title": "The number is only half a key",
+        "why": "C1-12 is there twice. It gets a dashed underline: partial key, or discriminator.",
+        "now": [
+          "Seat-seat-no"
+        ],
+        "nodes": {
+          "Seat-seat-no": {
+            "part": "partial"
+          }
+        }
+      },
+      {
+        "title": "So the box is weak",
+        "why": "Seat has no key of its own. Double rectangle.",
+        "now": [
+          "Seat"
+        ],
+        "nodes": {
+          "Seat": {
+            "part": "weak"
+          }
+        }
+      },
+      {
+        "title": "The diamond lends the key",
+        "why": "“has” leads to the owner whose key is borrowed: the identifying relationship. Double diamond.",
+        "now": [
+          "has"
+        ],
+        "nodes": {
+          "has": {
+            "part": "idrel"
+          }
+        }
+      },
+      {
+        "title": "Every seat needs it",
+        "why": "Total participation: a double line on the side of Seat. At Train the line stays single.",
+        "result": "key of Seat: train_no, seat_no",
+        "now": [
+          "Seat"
+        ],
+        "links": {
+          "Seat>has": {
+            "total": true
+          }
+        }
+      }
+    ]
+  }
+}

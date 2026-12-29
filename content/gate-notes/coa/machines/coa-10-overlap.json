@@ -1,0 +1,13 @@
+{
+ "kind": "computer",
+ "view": "disk/overlap",
+ "title": "The cache beside the page",
+ "hint": "Double the ways, and one bit is safe.",
+ "wide": true,
+ "data": {
+  "kb": 64,
+  "ways": 2,
+  "block": 64,
+  "page": 4096
+ }
+}

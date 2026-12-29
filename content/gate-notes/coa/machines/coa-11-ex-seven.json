@@ -1,0 +1,204 @@
+{
+ "kind": "computer",
+ "view": "story/panels",
+ "title": "Seven bits, one stop bit",
+ "data": {
+  "steps": [
+   {
+    "title": "The start bit",
+    "why": "It says when to begin counting. The question did not name it.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 9,
+      "ticks": [
+       {
+        "at": 0,
+        "label": "0"
+       },
+       {
+        "at": 9,
+        "label": "9"
+       }
+      ],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "One letter on the line",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 0,
+          "to": 1,
+          "label": "S",
+          "tag": "",
+          "tone": "now"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "Seven bits of data",
+    "why": "This is the letter itself.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 9,
+      "ticks": [
+       {
+        "at": 0,
+        "label": "0"
+       },
+       {
+        "at": 9,
+        "label": "9"
+       }
+      ],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "One letter on the line",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 0,
+          "to": 1,
+          "label": "S",
+          "tag": ""
+         },
+         {
+          "id": "b01",
+          "from": 1,
+          "to": 8,
+          "label": "7 data",
+          "tag": "",
+          "tone": "now"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "title": "The stop bit",
+    "why": "The line rests for one bit, so that the next start can be seen.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 9,
+      "ticks": [
+       {
+        "at": 0,
+        "label": "0"
+       },
+       {
+        "at": 9,
+        "label": "9"
+       }
+      ],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "One letter on the line",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 0,
+          "to": 1,
+          "label": "S",
+          "tag": ""
+         },
+         {
+          "id": "b01",
+          "from": 1,
+          "to": 8,
+          "label": "7 data",
+          "tag": ""
+         },
+         {
+          "id": "b02",
+          "from": 8,
+          "to": 9,
+          "label": "E",
+          "tag": "",
+          "tone": "now"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "result": "9 bits for one letter"
+   },
+   {
+    "title": "100 letters a second",
+    "why": "Each of them has its own frame.",
+    "panels": [
+     {
+      "id": "l",
+      "kind": "line",
+      "max": 9,
+      "ticks": [
+       {
+        "at": 0,
+        "label": "0"
+       },
+       {
+        "at": 9,
+        "label": "9"
+       }
+      ],
+      "rows": [
+       {
+        "id": "w0",
+        "name": "One letter on the line",
+        "bars": [
+         {
+          "id": "b00",
+          "from": 0,
+          "to": 1,
+          "label": "S",
+          "tag": ""
+         },
+         {
+          "id": "b01",
+          "from": 1,
+          "to": 8,
+          "label": "7 data",
+          "tag": ""
+         },
+         {
+          "id": "b02",
+          "from": 8,
+          "to": 9,
+          "label": "E",
+          "tag": "",
+          "tone": "now"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "id": "f",
+      "kind": "formula",
+      "lines": [
+       {
+        "id": "l0",
+        "tex": "100 \\times 9 = \\now{900}"
+       }
+      ]
+     }
+    ],
+    "result": "900 bits a second"
+   }
+  ]
+ }
+}

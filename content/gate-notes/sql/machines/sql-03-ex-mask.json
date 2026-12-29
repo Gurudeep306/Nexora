@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Show only the last four digits",
+  "hint": "lpad fills up from the left.",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT pid,\n  lpad(right(phone, 4), 9, '*') AS shown\nFROM passenger\nWHERE pid <= 4"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Before the groups, or after them",
+  "hint": "Look at the row Cash.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "WHERE: single payments",
+      "HAVING: whole groups"
+    ],
+    "asks": {
+      "a": "SELECT method, sum(amount) AS total\nFROM payment\nWHERE amount > 500\nGROUP BY method\nORDER BY method",
+      "b": "SELECT method, sum(amount) AS total\nFROM payment\nGROUP BY method\nHAVING sum(amount) > 500\nORDER BY method"
+    },
+    "lit": [
+      [
+        "WHERE amount > 500"
+      ],
+      [
+        "HAVING sum(amount) > 500"
+      ]
+    ],
+    "say": [
+      "The small payments go first. Then the rest is added up. Cash has only 540 left.",
+      "All payments are added up first. Then each sum is tested. Cash has 540 + 310.",
+      "The number 500 is the same, but one clause tests a payment and the other tests a sum."
+    ]
+  }
+}

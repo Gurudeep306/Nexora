@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "OR IS NULL is not the same as ON",
+  "hint": "Omar and Kiran take other courses, so they are not NULL.",
+  "data": {
+    "db": "college",
+    "names": [
+      "in ON",
+      "WHERE … OR IS NULL"
+    ],
+    "asks": {
+      "a": "SELECT s.name, e.marks\nFROM student s\nLEFT JOIN enrolled e\n  ON e.roll = s.roll\n  AND e.course_id = 'C1'\nORDER BY s.roll",
+      "b": "SELECT s.name, e.marks\nFROM student s\nLEFT JOIN enrolled e\n  ON e.roll = s.roll\nWHERE e.course_id = 'C1'\n   OR e.course_id IS NULL\nORDER BY s.roll"
+    },
+    "lit": [
+      [
+        "AND e.course_id = 'C1'"
+      ],
+      [
+        "OR e.course_id IS NULL"
+      ]
+    ],
+    "say": [
+      "All eight students are here, half of them without marks.",
+      "This keeps those in C1 and those who take nothing at all.",
+      "A student who takes only other courses has real rows. None of them is C1, and none is NULL."
+    ]
+  }
+}

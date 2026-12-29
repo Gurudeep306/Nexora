@@ -1,0 +1,31 @@
+{
+  "kind": "database",
+  "view": "index/search",
+  "title": "Early in one tree, late in the other",
+  "hint": "Change the tree. Where does the search stop?",
+  "data": {
+    "rules": {
+      "type": "b",
+      "order": 4
+    },
+    "keys": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100,
+      110,
+      120,
+      130,
+      140,
+      150
+    ],
+    "find": 60,
+    "types": true
+  }
+}

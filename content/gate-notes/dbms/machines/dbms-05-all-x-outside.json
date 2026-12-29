@@ -1,0 +1,24 @@
+{
+  "kind": "database",
+  "view": "calculus/all",
+  "title": "A quantifier over a small table",
+  "data": {
+    "ask": [
+      {
+        "name": "two rows",
+        "tables": {
+          "fare": {
+            "of": "fare",
+            "cols": "train_no amount",
+            "keep": [
+              "29101-CC",
+              "29205-3A"
+            ]
+          }
+        },
+        "table": "fare",
+        "test": "t.amount < 600"
+      }
+    ]
+  }
+}

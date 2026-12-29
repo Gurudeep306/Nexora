@@ -1,0 +1,69 @@
+{
+  "kind": "database",
+  "view": "index/bitmap",
+  "title": "Conditions as rows of bits",
+  "hint": "The number over a column is the roll number.",
+  "data": {
+    "names": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "maps": [
+      {
+        "id": "cs",
+        "name": "dept CS",
+        "bits": "11001000"
+      },
+      {
+        "id": "ee",
+        "name": "dept EE",
+        "bits": "00100100"
+      },
+      {
+        "id": "me",
+        "name": "dept ME",
+        "bits": "00010010"
+      },
+      {
+        "id": "y1",
+        "name": "year 1",
+        "bits": "00010001"
+      },
+      {
+        "id": "y2",
+        "name": "year 2",
+        "bits": "11000100"
+      },
+      {
+        "id": "y3",
+        "name": "year 3",
+        "bits": "00101010"
+      }
+    ],
+    "asks": [
+      {
+        "name": "CS and year 2",
+        "a": "cs",
+        "op": "and",
+        "b": "y2"
+      },
+      {
+        "name": "EE or ME",
+        "a": "ee",
+        "op": "or",
+        "b": "me"
+      },
+      {
+        "name": "not year 3",
+        "a": "y3",
+        "op": "not"
+      }
+    ]
+  }
+}

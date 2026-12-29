@@ -1,0 +1,124 @@
+/* Nexora Motion, system: trays, cards and the chip of the Operating Systems figures (panels/places.ts), on the desk of computer.css. */
+.cu-desk text.nt-cell-v[data-tone='gone'] { fill: var(--text-2); }
+.nt text.sy-place-n { font-size: 12px; font-weight: 600; fill: var(--fig-line); }
+.nt text.sy-place-n[data-tone='now'] { fill: var(--fig-accent); }
+.sy-tray { fill: rgb(0 0 0 / 0.24); stroke: #35434b; stroke-width: 1px; }
+.sy-tray[data-tone='now'] { stroke: var(--fig-accent); }
+.sy-tray[data-tone='bad'] { stroke: var(--err); stroke-width: 2px; }
+.sy-chip { opacity: 0.85; }
+.sy-chip-edge { fill: none; stroke: #4d5d66; stroke-width: 1.5px; }
+.sy-chip-edge[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2px; }
+.sy-chip-edge[data-tone='bad'] { stroke: var(--err); stroke-width: 2px; }
+.sy-way { fill: none; stroke: #64767f; stroke-width: 1.5px; stroke-linecap: round; stroke-linejoin: round; }
+.sy-card { fill: var(--nt-key); stroke: #64767f; stroke-width: 1px; }
+.sy-card[data-tone='now'] { fill: var(--nt-lit); stroke: #ffe3a0; }
+.sy-card[data-tone='seen'] { stroke: #c9d2d6; stroke-width: 1.5px; }
+.sy-card[data-tone='done'] { fill: #c9d2d6; stroke: #f3f6f7; }
+.sy-card[data-tone='bad'] { stroke: var(--err); stroke-width: 2.25px; }
+.nt text.sy-card-n { font: 600 12.5px var(--fig-mono); }
+.nt text.sy-card-v { font: 600 11px var(--fig-mono); fill: var(--text-2); }
+.nt text.sy-card-s { font-size: 11px; fill: var(--text-2); }
+.nt text:is(.sy-card-n, .sy-card-v, .sy-card-s):is([data-tone='now'], [data-tone='done']) { fill: var(--fig-on-ink); }
+.sy-track { fill: rgb(255 255 255 / 0.14); }
+.sy-fill { fill: #7ef0c0; }
+.sy-track[data-tone='now'] { fill: rgb(0 0 0 / 0.2); }
+.sy-fill[data-tone='now'] { fill: #14181a; }
+.cu-desk .nt-hatch[data-tone='bad'] { stroke: var(--err); stroke-width: 2px; }
+
+/* threads: code, what they share, and results to tap (panels/threads.ts, shared.ts, picks.ts) */
+.sy-code-box { fill: rgb(0 0 0 / 0.26); stroke: #35434b; stroke-width: 1px; }
+.sy-code-box[data-tone='now'] { stroke: #7d8d95; }
+.sy-code-box[data-tone='bad'] { stroke: var(--err); stroke-width: 2px; }
+.sy-line { fill: #33414a; }
+.sy-line[data-tone='now'] { fill: var(--nt-lit); }
+.sy-line[data-tone='bad'] { fill: #6b2329; stroke: var(--err); stroke-width: 1.5px; }
+.sy-line[data-tone='seen'] { fill: #1d3a31; stroke: #3fae7f; stroke-width: 1.25px; }
+.sy-line[data-tone='gone'] { fill: none; stroke: #64767f; stroke-width: 1.25px; stroke-dasharray: 4 3; }
+.nt text.sy-code { font: 500 12px var(--fig-mono); fill: #dfe6e9; }
+.nt text.sy-code[data-tone='now'] { fill: var(--fig-on-ink); font-weight: 600; }
+.nt text.sy-code[data-tone='gone'] { fill: var(--text-2); }
+.nt text.sy-tag-t { font: 600 11px var(--fig-mono); }
+.nt text.sy-tag-t:is([data-tone='now'], [data-tone='done']) { fill: var(--fig-on-ink); }
+.sy-key { fill: var(--nt-key); stroke: #64767f; stroke-width: 1px; }
+.sy-key[data-tone='gone'] { fill: none; stroke: #35434b; }
+.nt text.sy-key-t { font-weight: 600; }
+.nt text.sy-key-t[data-tone='gone'] { fill: var(--text-2); font-weight: 500; }
+.nt text.sy-shared-n { font: 600 12px var(--fig-mono); }
+.nt text.sy-own-n { font: 500 12px var(--fig-mono); fill: var(--text-2); }
+.nt text.sy-shared-n[data-tone='bad'] { fill: var(--err); }
+.sy-var { fill: var(--nt-key); stroke: #7d8d95; stroke-width: 1.25px; }
+.sy-own { fill: none; stroke: #4d5d66; stroke-width: 1.25px; }
+:is(.sy-var, .sy-own)[data-tone='now'] { fill: var(--nt-lit); stroke: #ffe3a0; }
+:is(.sy-var, .sy-own)[data-tone='seen'] { stroke: #c9d2d6; stroke-width: 1.75px; }
+:is(.sy-var, .sy-own)[data-tone='bad'] { stroke: var(--err); stroke-width: 2.25px; }
+.nt text.sy-var-v { font: 600 16px var(--fig-mono); }
+.nt text.sy-var-v[data-tone='now'] { fill: var(--fig-on-ink); }
+.sy-slot { fill: none; stroke: #35434b; stroke-width: 1px; stroke-dasharray: 3 3; }
+.sy-pick { fill: rgb(255 255 255 / 0.045); stroke: #35434b; stroke-width: 1px; }
+.sy-pick[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 1.75px; }
+.sy-pick[data-tone='bad'] { stroke: #b8434b; }
+.sy-share { fill: #64767f; }
+.sy-share[data-tone='now'] { fill: var(--fig-accent); }
+.nt text.sy-pick-n { font-size: 12.5px; font-weight: 600; }
+.nt text.sy-pick-t { font-size: 11.5px; fill: var(--text-2); }
+.nt text.sy-pick-v { font: 600 11.5px var(--fig-mono); fill: #dfe6e9; }
+.nt text.sy-pick-v[data-tone='bad'] { fill: #ff9d9d; }
+.nt text.sy-pick-v[data-tone='done'] { fill: #7ef0c0; }
+
+/* the dinner table (panels/round.ts), rendered in public/coa/table */
+.nt text.sy-fork-n { font: 600 11px var(--fig-mono); fill: #f3e6da; paint-order: stroke; stroke: rgb(20 10 5 / 0.65); stroke-width: 3px; }
+.sy-ring { fill: none; stroke: transparent; stroke-width: 2.5px; }
+.sy-ring[data-tone='now'] { stroke: var(--fig-accent); }
+.sy-ring[data-tone='seen'] { stroke: #3fae7f; }
+.sy-ring[data-tone='bad'] { stroke: var(--err); }
+.sy-card[data-tone='gone'] { stroke-dasharray: 3 3; }
+.nt text.sy-tag-t[data-tone='gone'] { fill: #c9d2d6; }
+
+/* a graph (panels/graph.ts) */
+.sy-node { fill: var(--nt-key); stroke: #7d8d95; stroke-width: 1.25px; }
+.sy-node[data-tone='now'] { fill: var(--nt-lit); stroke: #ffe3a0; }
+.sy-node[data-tone='done'] { fill: #c9d2d6; stroke: #f3f6f7; }
+.sy-node[data-tone='seen'] { stroke: #7ef0c0; stroke-width: 2px; }
+.sy-node[data-tone='bad'] { stroke: var(--err); stroke-width: 2.25px; }
+.nt text.sy-node-n { font: 600 13px var(--fig-mono); }
+.nt text.sy-node-n:is([data-tone='now'], [data-tone='done']) { fill: var(--fig-on-ink); }
+.sy-edge { fill: none; stroke: #8b9ba3; stroke-width: 1.6px; }
+.sy-edge-head { fill: #8b9ba3; }
+.sy-edge[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2.25px; }
+.sy-edge-head[data-tone='now'] { fill: var(--fig-accent); }
+.sy-edge[data-tone='done'] { stroke: #566570; }
+.sy-edge-head[data-tone='done'] { fill: #566570; }
+.sy-edge[data-tone='gone'] { stroke: #64767f; stroke-dasharray: 4 4; }
+.sy-edge-head[data-tone='gone'] { fill: #64767f; }
+.sy-edge[data-tone='bad'] { stroke: var(--err); stroke-width: 2.25px; }
+.sy-edge-head[data-tone='bad'] { fill: var(--err); }
+.sy-mark { fill: #1b242a; stroke: #64767f; stroke-width: 1px; }
+.sy-mark[data-tone='now'] { fill: var(--nt-lit); stroke: #ffe3a0; }
+.sy-mark[data-tone='done'] { stroke: #3a474f; }
+.nt text.sy-mark-t { font: 600 11px var(--fig-mono); }
+.nt text.sy-mark-t[data-tone='now'] { fill: var(--fig-on-ink); }
+.nt text.sy-mark-t[data-tone='done'] { fill: var(--text-2); }
+
+/* memory and the disk (panels/frames.ts); the module and the drive are the rendered ones of public/coa/memory */
+.sy-pcb { fill: #14242a; stroke: #35525a; stroke-width: 1px; }
+.sy-gold { opacity: 0.92; }
+.sy-disk { opacity: 0.6; }
+.sy-frame { fill: #0c1216; stroke: #4d6068; stroke-width: 1.25px; }
+.sy-frame[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2px; }
+.sy-frame[data-tone='bad'] { stroke: var(--err); stroke-width: 2px; }
+.sy-frame[data-tone='seen'] { stroke: #c9d2d6; }
+.nt text.sy-frame-n { font: 500 11px var(--fig-mono); fill: #9fb0b7; }
+.nt text.sy-mark-r { font: 600 11px var(--fig-mono); fill: #dfe6e9; }
+.sy-page { fill: var(--nt-key); stroke: #7d8d95; stroke-width: 1px; }
+.sy-page[data-tone='now'] { fill: var(--nt-lit); stroke: #ffe3a0; }
+.sy-page[data-tone='seen'] { stroke: #7ef0c0; stroke-width: 2px; }
+.sy-page[data-tone='bad'] { fill: #4a1d22; stroke: var(--err); }
+.sy-page[data-tone='gone'] { fill: #1b242a; stroke: #7d8d95; stroke-dasharray: 3 3; }
+.nt text.sy-page-n { font: 600 17px var(--fig-mono); }
+.nt text.sy-page-s { font-size: 11px; font-weight: 500; fill: #c9d2d6; }
+.nt text:is(.sy-page-n, .sy-page-s)[data-tone='now'] { fill: var(--fig-on-ink); }
+.sy-dirty { fill: #ff7d6b; }
+.sy-hand { fill: var(--fig-accent); }
+.sy-stored { fill: rgb(18 26 32 / 0.92); stroke: #8b9ba3; stroke-width: 1px; }
+.sy-stored[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2px; }
+.nt text.sy-stored-n { font: 600 13px var(--fig-mono); fill: #eef2f4; }

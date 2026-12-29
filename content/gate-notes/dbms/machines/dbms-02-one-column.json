@@ -1,0 +1,172 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "One more column",
+  "hint": "Each booking has one passenger. Where can it be written?",
+  "data": {
+    "steps": [
+      {
+        "title": "Two boxes, two tables",
+        "why": "Each entity set gives a table. The diamond is not stored yet.",
+        "tables": [
+          {
+            "name": "Booking",
+            "cols": [
+              "pnr",
+              "status"
+            ],
+            "rows": [
+              [
+                4101,
+                "CNF"
+              ],
+              [
+                4102,
+                "CNF"
+              ],
+              [
+                4104,
+                "CNF"
+              ]
+            ]
+          },
+          {
+            "name": "Passenger",
+            "cols": [
+              "pid",
+              "name"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha"
+              ],
+              [
+                2,
+                "Ravi"
+              ],
+              [
+                8,
+                "Zoya"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Try the passenger’s table",
+        "why": "Asha has two bookings. Two values do not fit into one cell.",
+        "result": "does not fit",
+        "tables": [
+          {
+            "name": "Booking",
+            "cols": [
+              "pnr",
+              "status"
+            ],
+            "rows": [
+              [
+                4101,
+                "CNF"
+              ],
+              [
+                4102,
+                "CNF"
+              ],
+              [
+                4104,
+                "CNF"
+              ]
+            ]
+          },
+          {
+            "name": "Passenger",
+            "cols": [
+              "pid",
+              "name",
+              "pnr"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha",
+                "4101, 4102"
+              ],
+              [
+                2,
+                "Ravi",
+                4104
+              ],
+              [
+                8,
+                "Zoya",
+                null
+              ]
+            ],
+            "bad": [
+              "1.pnr"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Try the booking’s table",
+        "why": "Every booking has one passenger: one value for each cell. The key of the one side travels to the many side.",
+        "result": "a foreign key",
+        "tables": [
+          {
+            "name": "Booking",
+            "cols": [
+              "pnr",
+              "status",
+              "pid"
+            ],
+            "rows": [
+              [
+                4101,
+                "CNF",
+                1
+              ],
+              [
+                4102,
+                "CNF",
+                1
+              ],
+              [
+                4104,
+                "CNF",
+                2
+              ]
+            ],
+            "now": [
+              "4101.pid",
+              "4102.pid",
+              "4104.pid"
+            ]
+          },
+          {
+            "name": "Passenger",
+            "cols": [
+              "pid",
+              "name"
+            ],
+            "rows": [
+              [
+                1,
+                "Asha"
+              ],
+              [
+                2,
+                "Ravi"
+              ],
+              [
+                8,
+                "Zoya"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

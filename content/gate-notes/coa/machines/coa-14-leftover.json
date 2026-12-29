@@ -1,0 +1,8 @@
+{
+  "kind": "computer",
+  "view": "modern/leftover",
+  "title": "One instruction, many sums",
+  "wide": true,
+  "hint": "Choose how many numbers there are.",
+  "data": {}
+}

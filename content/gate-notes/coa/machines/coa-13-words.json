@@ -1,0 +1,10 @@
+{
+  "kind": "computer",
+  "view": "evolution/words",
+  "title": "The same change, made in memory",
+  "hint": "Choose the numbers and the new operation.",
+  "data": {
+    "a": 25,
+    "b": 17
+  }
+}

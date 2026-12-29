@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Who can come to a meeting?",
+  "hint": "Watch the last join: a line needs the same student and the same day.",
+  "data": {
+    "setup": "CREATE TABLE in_club (student text, club text);\nCREATE TABLE meets (club text, day text);\nCREATE TABLE free (student text, day text);\nINSERT INTO in_club VALUES ('Asha', 'Chess'), ('Asha', 'Music'), ('Ravi', 'Chess'), ('Omar', 'Drama');\nINSERT INTO meets VALUES ('Chess', 'Mon'), ('Chess', 'Thu'), ('Music', 'Tue'), ('Drama', 'Fri');\nINSERT INTO free VALUES ('Asha', 'Thu'), ('Asha', 'Tue'), ('Ravi', 'Fri'), ('Omar', 'Mon');",
+    "sql": "SELECT i.student, i.club, m.day\nFROM in_club i\nJOIN meets m ON m.club = i.club\nJOIN free f ON f.day = m.day\n           AND f.student = i.student"
+  }
+}

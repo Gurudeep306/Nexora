@@ -1,0 +1,20 @@
+{
+  "kind": "database",
+  "view": "algebra/atleast",
+  "title": "Cities with at least three passengers",
+  "hint": "Change the number of copies.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name city"
+      }
+    },
+    "table": "passenger",
+    "key": "pid",
+    "by": "city",
+    "one": "city",
+    "many": "passengers"
+  }
+}

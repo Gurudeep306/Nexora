@@ -1,0 +1,74 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "One question, two answers",
+  "hint": "Both offices asked the same table on the same morning.",
+  "data": {
+    "db": "railway",
+    "setup": "CREATE VIEW open_booking AS SELECT * FROM booking WHERE status <> 'CAN';",
+    "asks": {
+      "booking": "SELECT status, count(*) AS bookings FROM booking GROUP BY status ORDER BY status",
+      "a": "SELECT count(*) AS open FROM booking WHERE status <> 'CAN'",
+      "b": "SELECT count(*) AS open FROM booking WHERE status = 'CNF'",
+      "c": "SELECT count(*) AS open FROM open_booking"
+    },
+    "steps": [
+      {
+        "title": "How many bookings are open?",
+        "text": "The table has three kinds. Nobody wrote down which of them count as open.",
+        "show": [
+          "booking"
+        ]
+      },
+      {
+        "title": "Delhi says: all that are not cancelled",
+        "text": "The waiting people still want to travel, so they are counted.",
+        "sql": "SELECT count(*) AS open\nFROM booking\nWHERE status <> 'CAN'",
+        "lit": [
+          "status <> 'CAN'"
+        ],
+        "show": [
+          {
+            "of": "a",
+            "name": "Delhi"
+          }
+        ]
+      },
+      {
+        "title": "Mumbai says: those with a seat",
+        "text": "The same word, another condition. Both queries run without an error, and the report shows two numbers.",
+        "sql": "SELECT count(*) AS open\nFROM booking\nWHERE status = 'CNF'",
+        "lit": [
+          "status = 'CNF'"
+        ],
+        "show": [
+          {
+            "of": "a",
+            "name": "Delhi"
+          },
+          {
+            "of": "b",
+            "name": "Mumbai",
+            "lit": {
+              "10.open": "bad"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Write the meaning down once",
+        "text": "The condition now has a name. Both offices ask open_booking, and nobody can write it differently.",
+        "sql": "CREATE VIEW open_booking AS\nSELECT * FROM booking\nWHERE status <> 'CAN'",
+        "lit": [
+          "VIEW open_booking"
+        ],
+        "show": [
+          {
+            "of": "c",
+            "name": "both offices"
+          }
+        ]
+      }
+    ]
+  }
+}

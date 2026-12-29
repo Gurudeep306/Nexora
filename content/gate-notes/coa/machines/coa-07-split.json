@@ -1,0 +1,15 @@
+{
+ "kind": "computer",
+ "view": "pipeline/split",
+ "title": "Cut the slowest stage",
+ "wide": true,
+ "hint": "Try to cut another stage, or to cut into three pieces.",
+ "data": {
+  "tries": [
+   "8 5 4 3",
+   "6 6 4 2"
+  ],
+  "latch": 0,
+  "cut": 1
+ }
+}

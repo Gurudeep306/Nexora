@@ -1,0 +1,50 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "FROM without a bridge",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE train (no integer PRIMARY KEY, start text);\nINSERT INTO train VALUES (29101, 'NDLS'), (29311, 'MMCT');\nCREATE TABLE b (pnr integer PRIMARY KEY, train integer, status text);\nINSERT INTO b VALUES (4101, 29101, 'CNF'), (4107, 29311, 'CNF'), (4111, 29101, 'WL');",
+    "script": [
+      "UPDATE b\nSET status = 'CAN'\nFROM train t\nWHERE t.start = 'NDLS'"
+    ],
+    "watch": {
+      "b": "SELECT * FROM b ORDER BY pnr",
+      "train": "SELECT * FROM train ORDER BY no"
+    },
+    "start": "The line t.no = b.train was forgotten.",
+    "say": [
+      {
+        "title": "Every booking is cancelled",
+        "why": "Each booking pairs with every train, as in a join without a condition. One pair with NDLS is enough, and there always is one.",
+        "read": {
+          "title": "No bridge",
+          "why": "For each row of b, train 29101 is a partner that passes the test.",
+          "cells": [
+            "train:29101"
+          ],
+          "links": [
+            [
+              "b:4101",
+              "train:29101",
+              "bad"
+            ],
+            [
+              "b:4107",
+              "train:29101",
+              "bad"
+            ],
+            [
+              "b:4111",
+              "train:29101",
+              "bad"
+            ]
+          ],
+          "lit": [
+            "t.start = 'NDLS'"
+          ]
+        }
+      }
+    ]
+  }
+}

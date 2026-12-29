@@ -1,0 +1,71 @@
+{
+  "kind": "database",
+  "view": "er/tables",
+  "title": "A clinic with everything",
+  "data": {
+    "model": {
+      "entities": [
+        {
+          "name": "Doctor",
+          "key": [
+            "did"
+          ],
+          "attrs": [
+            "dname"
+          ],
+          "multi": [
+            "degree"
+          ]
+        },
+        {
+          "name": "Patient",
+          "key": [
+            "pid"
+          ],
+          "attrs": [
+            "pname"
+          ]
+        },
+        {
+          "name": "Visit",
+          "key": [
+            "no"
+          ],
+          "attrs": [
+            "day"
+          ]
+        }
+      ],
+      "rels": [
+        {
+          "name": "treats",
+          "ends": [
+            {
+              "e": "Doctor",
+              "max": "N"
+            },
+            {
+              "e": "Patient",
+              "max": "N"
+            }
+          ]
+        },
+        {
+          "name": "makes",
+          "ends": [
+            {
+              "e": "Patient",
+              "max": "1"
+            },
+            {
+              "e": "Visit",
+              "max": "N",
+              "total": true
+            }
+          ],
+          "weak": "Visit"
+        }
+      ]
+    }
+  }
+}

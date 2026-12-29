@@ -1,0 +1,11 @@
+{
+  "kind": "database",
+  "view": "slow/copy",
+  "title": "Count, or store the number?",
+  "hint": "Start with the seats of one train. Then take all tickets.",
+  "wide": true,
+  "data": {
+    "reads": 20,
+    "writes": 200
+  }
+}

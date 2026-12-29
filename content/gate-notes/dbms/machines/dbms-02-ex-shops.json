@@ -1,0 +1,39 @@
+{
+  "kind": "database",
+  "view": "er/ternary",
+  "title": "Who delivers what where?",
+  "data": {
+    "names": [
+      "seller",
+      "part",
+      "site"
+    ],
+    "cases": [
+      {
+        "name": "Deliveries",
+        "facts": [
+          [
+            "S1",
+            "nut",
+            "X"
+          ],
+          [
+            "S1",
+            "bolt",
+            "Y"
+          ],
+          [
+            "S2",
+            "nut",
+            "Y"
+          ],
+          [
+            "S1",
+            "nut",
+            "Y"
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+ "kind": "computer",
+ "view": "pipeline/speedup",
+ "title": "One instruction, with and without a pipeline",
+ "wide": true,
+ "hint": "Even stages and a latch of 0: only then are both the same.",
+ "data": {
+  "tries": [
+   "4 6 5 5",
+   "5 5 5 5",
+   "2 9 2"
+  ],
+  "latch": 1,
+  "n": 1
+ }
+}

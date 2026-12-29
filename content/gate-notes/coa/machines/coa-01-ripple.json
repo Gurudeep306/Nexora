@@ -1,0 +1,11 @@
+{
+ "kind": "computer",
+ "view": "logic/ripple",
+ "title": "Four adders, and a carry that runs",
+ "wide": true,
+ "hint": "Tap the bits. Make a carry that runs through all four.",
+ "data": {
+  "a": "0110",
+  "b": "0011"
+ }
+}

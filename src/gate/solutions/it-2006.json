@@ -530,7 +530,8 @@
           "reason": "Polling adds device-identification overhead."
         }
       ],
-      "verification": "Standard textbook ranking (Hamacher): burst > cycle stealing > transparent; vectored faster than polled."
+      "verification": "Standard textbook ranking (Hamacher): burst > cycle stealing > transparent; vectored faster than polled.",
+      "shortcut": "Choose the fastest of each kind: block transfer does not give the bus back, a vector needs no asking. (C).\n\n- **Works when:** only bandwidth is wanted.\n- **Fails when:** the processor should be disturbed as little as possible. Then transparent DMA wins."
     },
     "it-2006-cs-9": {
       "approach": "In any binary tree, leaves = (nodes of degree 2) + 1; degree-1 nodes do not matter.",
@@ -811,7 +812,8 @@
           "reason": "No basis."
         }
       ],
-      "verification": "Example: $r_2$ holds R = 1..2500, every $r_1$ tuple has R in 1..2500 ⇒ 2000 rows."
+      "verification": "Example: $r_2$ holds R = 1..2500, every $r_1$ tuple has R in 1..2500 ⇒ 2000 rows.",
+      "shortcut": "The common column is $R$, the key of $r_2$. A row of $r_1$ has at most one partner there, so at most $|r_1| = 2000$: option **A**. From the other side nothing helps, because $R$ is no key of $r_1$.\n\n- **Works when:** the common column is a whole key on one side.\n- **Fails when:** you take the size of the table with the key. The bound is the size of the **other** table."
     },
     "it-2006-cs-15": {
       "approach": "Codd's theorem: relational algebra, safe tuple calculus and safe domain calculus are equally expressive.",
@@ -861,7 +863,8 @@
       "pitfalls": [
         "Unrestricted (unsafe) calculus is more expressive (can give infinite answers); safety is what makes them equal."
       ],
-      "verification": "Korth/Silberschatz, Database System Concepts, ch. on relational calculus."
+      "verification": "Korth/Silberschatz, Database System Concepts, ch. on relational calculus.",
+      "shortcut": "Look for the word “safe”. It stands at both calculi, so all three are equal by Codd’s theorem: D.\n\n- **Works when:** “restricted to safe expressions” is written there.\n- **Fails when:** the word is missing. Then the calculi say more than algebra."
     },
     "it-2006-cs-16": {
       "approach": "Cyclomatic complexity = number of linearly independent paths; a basis-path test set of that size is sufficient (never more needed) for executing every statement at least once.",
@@ -2314,7 +2317,8 @@
           "reason": "FALSE (the answer): it needs an extra addition."
         }
       ],
-      "verification": "Absolute addressing has zero address arithmetic; any computed mode is at best equal."
+      "verification": "Absolute addressing has zero address arithmetic; any computed mode is at best equal.",
+      "shortcut": "Relative means one more addition than absolute, so it cannot be faster: **D** is false. Short offsets, moving code and an index in the register are all possible.\n\n- **Works when:** the machine has to add before it can go to memory.\n- **Fails when:** an address is long and must be fetched in an extra word. Then relative may win in total."
     },
     "it-2006-cs-40": {
       "approach": "Trace the four instructions, carefully separating register values from memory contents.",
@@ -2439,7 +2443,8 @@
       "pitfalls": [
         "Using $M[1000] = 18$ in LOAD and forgetting the index register."
       ],
-      "verification": "Final state: $R_s=1$, $R_d=1001$, $M[1001]=20$; $M[1000]=18$, $M[1020]=16$ unchanged."
+      "verification": "Final state: $R_s=1$, $R_d=1001$, $M[1001]=20$; $M[1000]=18$, $M[1020]=16$ unchanged.",
+      "shortcut": "Follow only the address: Rs = 1, so Rd = M[1001] = 1. Then Rd = 1001, and `0(Rd)` is place 1001. It gets 20: **C**.\n\n- **Works when:** each line feeds the next one.\n- **Fails when:** the values in memory differ. With M[1001] = 20 the target would be 1020."
     },
     "it-2006-cs-41": {
       "approach": "The counter must hold the largest possible count of 1s, and the shifts must bring every bit that can be 1 into the MSB position. An even number has LSB 0, so at most 31 ones and only 31 bits need checking.",
@@ -2491,7 +2496,8 @@
           "reason": "Correct."
         }
       ],
-      "verification": "Worst case all bits 31..1 set: count 31 fits in 5 bits (11111)."
+      "verification": "Worst case all bits 31..1 set: count 31 fits in 5 bits (11111).",
+      "shortcut": "An even number ends in 0, so 31 bits are left: 31 words. Up to 31 ones need 5 bits. The repeated word only shifts: 010.\n\n- **Works when:** the number of rounds is the same for every input.\n- **Fails when:** the loop stops as soon as the register is 0."
     },
     "it-2006-cs-42": {
       "approach": "Fetch time = latency + transfer time, and transfer time = line size ÷ bandwidth.",
@@ -2539,7 +2545,8 @@
           "reason": "Counts the latency twice ($64 + 64$)."
         }
       ],
-      "verification": "Units: bytes ÷ (bytes/ns) = ns."
+      "verification": "Units: bytes ÷ (bytes/ns) = ns.",
+      "shortcut": "Once: 32 ns. Per byte: 1 ns, since 1 GB/s is one byte in a nanosecond. $32 + 64 = 96$ ns, option (C).\n\n- **Works when:** one line is fetched by itself.\n- **Fails when:** many lines follow each other without a pause. Then only the 64 ns count for each."
     },
     "it-2006-cs-43": {
       "approach": "For each cache: lines = capacity ÷ block, sets = lines ÷ ways, tag = 30 − index − offset. Tag memory has one entry per line.",
@@ -2570,6 +2577,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "One way of each cache: 4 K, 2 K and 16 K words, so 12, 11 and 14 bits below the tag. Tags: 18, 19 and 16 bits. Only option A has these.\n\n- **Works when:** the address counts words, as the sizes do.\n- **Fails when:** the address counts bytes. Then the bits of the byte in a word come off as well.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -4009,7 +4017,8 @@
       "pitfalls": [
         "Choosing a superkey (VWXY) instead of a minimal key."
       ],
-      "verification": "$\\{X,Y,Z\\}^+$: $ZY\\to V$, $VY\\to W$ → also a key, but it is not among the options; VXY is."
+      "verification": "$\\{X,Y,Z\\}^+$: $ZY\\to V$, $VY\\to W$ → also a key, but it is not among the options; VXY is.",
+      "shortcut": "No arrow ends at $X$ or $Y$: that strikes A. The other three all contain $VXY$. It gives $W$, then $Z$, so it reaches everything, and the larger ones have something to spare: B.\n\n- **Works when:** a candidate key is asked, and one option lies inside the others.\n- **Fails when:** you stop at $XY$: alone they give nothing more."
     },
     "it-2006-cs-61": {
       "approach": "A non-leaf B+ tree node of order p holds p block pointers and p − 1 keys; it must fit in one block.",
@@ -4058,7 +4067,8 @@
       "pitfalls": [
         "Using the record pointer (7 B) in internal nodes — that is only for leaves (leaf order: 16q + 6 ≤ 512 → q = 31)."
       ],
-      "verification": "p = 35: 210 + 306 = 516 > 512, so 34 is the maximum."
+      "verification": "p = 35: 210 + 306 = 516 > 512, so 34 is the maximum.",
+      "shortcut": "Strike out the record pointer. $(512 + 9)/(6 + 9) = 521/15 = 34.7$, so 34, C.\n\n- **Works when:** the order counts the children of an inner node of a B⁺ tree.\n- **Fails when:** it is a B-tree. Then the 7 bytes stay beside each key: $528/22 = 24$, which is option B, the trap."
     },
     "it-2006-cs-62": {
       "approach": "Read the XQuery clause by clause: the variable as holds every Score in the document, the loop runs over courses that have at least one evaluation, and the condition compares the course's minimum score with the overall average.",
@@ -4967,7 +4977,8 @@
       "pitfalls": [
         "STORE R6, X reads R6 (it writes memory, not a register)."
       ],
-      "verification": "Writes: R5 by I1, I3; R6 by I2, I4. Reads: R5 by I2, I4; R6 by I3, I5 — each read pairs with the nearest earlier write."
+      "verification": "Writes: R5 by I1, I3; R6 by I2, I4. Reads: R5 by I2, I4; R6 by I3, I5 — each read pairs with the nearest earlier write.",
+      "shortcut": "Follow R5: W1 R2 W3 R4. Follow R6: W2 R3 W4 R5. Each gives RAW 2, WAR 1, WAW 1. Together 4, 2, 2: option (C).\n\n- **Works when:** each register is treated alone.\n- **Fails when:** a register is written once only. Then it has no WAR and no WAW with itself, but perhaps a WAR with an earlier read."
     },
     "it-2006-cs-79": {
       "approach": "Draw the space–time diagram. With EX→ID forwarding a dependent instruction can enter EX in the cycle right after its producer finishes EX; MUL and DIV occupy EX for 3 cycles, and stalls in ID/IF block the instructions behind.",
@@ -5172,7 +5183,8 @@
         ],
         "upto": 4,
         "caption": "ADD completes EX in cycle 3"
-      }
+      },
+      "shortcut": "All work is done in EX and forwarded: $1 + 3 + 1 + 3 + 1 = 9$, other stages 3. **12**, option (B).\n\n- **Works when:** LOAD and STORE do their work in EX.\n- **Fails when:** there is an own memory stage behind EX."
     },
     "it-2006-cs-80": {
       "approach": "prefix, suffix and half are all closed for regular languages; only repeat can escape: $repeat((a+b)^*) = \\{ww\\}$ is not regular. So only I.",
@@ -5504,6 +5516,7 @@
           "reason": "Schumacher (58) and Senna (71) have no reservations."
         }
       ],
+      "shortcut": "Mark the ids beside the cars. Red is 102 or 104: 22, 31, 64. Green is 103: 22, 31, 74. On both lists are **22 and 31**: Karthikeyan and Boris, option A.\n\n- **Works when:** you compare ids and look up the names at the end.\n- **Fails when:** you compare names. Sachin is 64 (red only) and 74 (green only), two people.",
       "pitfalls": [
         "There are two drivers named Sachin (64 and 74): each reserved only one colour."
       ],
@@ -5625,6 +5638,7 @@
           "reason": "100–104 is roughly a full nested-loop (Reserves × Cars per sub-query plus Drivers scans) — far from optimal."
         }
       ],
+      "shortcut": "Add four parts. Cars, once for each colour: 4 + 4. Reserves against two red ids: 17, against one green id: 10. The two id lists: 6. Finding 22 and 31 in Drivers: 1 + 3. Together **45**, option B.\n\n- **Works when:** a search stops at the first hit.\n- **Fails when:** you need the exact number. Other ways of counting give 48, still in 44 to 48.",
       "pitfalls": [
         "The exact count depends on the counting convention; the published range 44–48 is kept (needsReview stays set)."
       ],

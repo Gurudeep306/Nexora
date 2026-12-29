@@ -1,0 +1,5 @@
+{
+  "title": "Extra: slow queries",
+  "summary": "Read a real plan, find the step that costs the time, and repair it: sorting, the fast joins, and the right index.",
+  "flow": true
+}

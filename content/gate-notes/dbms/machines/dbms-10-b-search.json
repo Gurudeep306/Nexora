@@ -1,0 +1,54 @@
+{
+  "kind": "database",
+  "view": "index/search",
+  "title": "One key in a B-tree",
+  "hint": "Look for 40, then for 45.",
+  "data": {
+    "rules": {
+      "type": "b",
+      "order": 4
+    },
+    "start": [
+      [
+        40
+      ],
+      [
+        [
+          20
+        ],
+        [
+          [
+            10
+          ]
+        ],
+        [
+          [
+            30
+          ]
+        ]
+      ],
+      [
+        [
+          60,
+          80
+        ],
+        [
+          [
+            50
+          ]
+        ],
+        [
+          [
+            70
+          ]
+        ],
+        [
+          [
+            90
+          ]
+        ]
+      ]
+    ],
+    "find": 70
+  }
+}

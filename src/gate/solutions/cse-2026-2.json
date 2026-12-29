@@ -1548,7 +1548,7 @@
           "reason": "Gets logical ↔ relations right but swaps the other two: views are external, file organization is physical."
         }
       ],
-      "shortcut": "Physical = how it is stored (files, indexes); external = what users see (views); the remaining level, logical, is the relations.",
+      "shortcut": "Place the two ends first: files and indexes are physical (II with M), views are external (III with L). The relations are left for the logical schema (I with N). That is option C.\n\n- **Works when:** every level stands once on each side.\n- **Fails when:** you read “logical” as “what the user sees”. Users see the external schema.",
       "pitfalls": [
         "Thinking \"logical schema\" means views because views are logical constructs; views form the **external** level."
       ],
@@ -1848,7 +1848,7 @@
           "reason": "Swaps both truth values."
         }
       ],
-      "shortcut": "Three ways to identify the source: software polling (CPU asks each device), daisy chain (hardware, INTA passes along the chain), vectored (device supplies the address). S2 attributes the first to the second.",
+      "shortcut": "Ask who does the searching. Non-vectored: the program, so it is slower (S1 true). Daisy chain: the grant wire, not the processor (S2 false). (C).\n\n- **Works when:** the chain is made of hardware.\n- **Fails when:** the text says “software poll”. There the program does ask one device after the other.",
       "pitfalls": [
         "Calling a daisy chain \"hardware polling\" and then accepting S2 — the statement explicitly says the **CPU polls all devices individually**, which is software polling."
       ],
@@ -2085,7 +2085,7 @@
           "reason": "Write–write conflict: the final value of $A$ depends on which write is last (lost update)."
         }
       ],
-      "shortcut": "Conflict ⇔ same item + different transactions + at least one write. No write ⇒ no conflict.",
+      "shortcut": "No write, no conflict. Three of the options hold a write on $A$. Only “both read” has none.\n\n- **Works when:** both steps are on the same item.\n- **Fails when:** an item is named only once. Steps on **different** items never conflict, even if both write.",
       "pitfalls": [
         "Thinking only write–write is a conflict; read–write pairs conflict too."
       ],
@@ -5062,7 +5062,7 @@
           "reason": "$X\\to Y \\Rightarrow X \\to XY$; $X \\to Z \\Rightarrow XY \\to YZ$; transitivity gives $X \\to YZ$. Each of the two rules is indispensable."
         }
       ],
-      "shortcut": "Union needs (1) a rule that combines two FDs — only transitivity takes two premises — and (2) a rule that enlarges a right-hand side — only augmentation does. Reflexivity just produces trivial FDs, which this proof does not need.",
+      "shortcut": "Compare the goal $X \\to YZ$ with what is given. The right side is larger than any given one: augmentation. Two arrows work together: transitivity. No letter is dropped, so reflexivity is not needed: D.\n\n- **Works when:** you compare whole sides of the goal with the given arrows.\n- **Fails when:** letters must go: decomposition, $X \\to YZ$ to $X \\to Y$, needs reflexivity.",
       "pitfalls": [
         "Answering \"all three\" because Armstrong's axioms are usually quoted together — the question asks for a set that is both *necessary* and sufficient.",
         "Thinking reflexivity is needed to get $X \\to X$; augmenting $X \\to Y$ with $X$ already gives $X \\to XY$ directly."
@@ -5380,7 +5380,7 @@
           "reason": "16 would follow from treating the leftover as 2 free 4-bit prefixes or from $2^4$; with 7 R-opcodes only one 4-bit prefix remains."
         }
       ],
-      "shortcut": "Encoding space: $2^{16} - 2\\cdot2^{14} - 7\\cdot2^{12} = 2^{12}$, and $2^{12}/2^{10} = 4$.",
+      "shortcut": "Operand bits: M has $8 + 6 = 14$, R has 12, C has $4 + 6 = 10$. In words: $2^{16} - 2 \\cdot 2^{14} - 7 \\cdot 2^{12} = 4096$, and $4096 / 2^{10} = 4$: **B**.\n\n- **Works when:** C has the fewest operand bits of all.\n- **Fails when:** the kind with the most operand bits is asked for. Then round down.",
       "pitfalls": [
         "Using 16 bits per register (the register *count*) instead of $\\log_2 16 = 4$ bits.",
         "Forgetting that every leftover opcode pattern multiplies by $2^{\\Delta}$ when the opcode grows by $\\Delta$ bits."
@@ -5710,7 +5710,7 @@
           "reason": "S1 is true: a hash index cannot locate a key that has no entry, so it cannot be sparse."
         }
       ],
-      "shortcut": "Sparse needs order. B$^+$ tree = ordered → *can* be sparse; hash = unordered → *must* be dense.",
+      "shortcut": "S1: neighbours in value lie in different buckets, so a key without an entry can never be found: a hash index is dense. S2: the leaves of a B⁺ tree are sorted. If the file has the same order, one entry for each block is enough. Both true: A.\n\n- **Works when:** the statement says **can** be sparse.\n- **Fails when:** the B⁺ tree is a secondary index. Then it must be dense.",
       "pitfalls": [
         "Reading S2 as \"a B$^+$ tree index must be sparse\" — the word is *can*.",
         "Thinking a hash index could be sparse because buckets hold several keys — a bucket still needs an entry for each key it holds."
@@ -6698,7 +6698,7 @@
           "reason": "P's miss reloads tag 845 into line B3 before every S, so S misses all 10 times."
         }
       ],
-      "shortcut": "Hex digits map straight onto the split (12 + 8 + 4 bits = 3 + 2 + 1 hex digits). P, R, S share line B3; P and R share the block; S has another tag → P and S always miss, R always hits, Q misses once.",
+      "shortcut": "Take the last three hex digits, the last of them is the offset. P: line B3, Q: B2, R: B3, S: B3 with another tag. S throws out P and R. P misses, then brings R: A and B are true. Q is alone: C is false. S misses always: D is false.\n\n- **Works when:** cache and block are powers of 16, so the cut lies between digits.\n- **Fails when:** the order of the accesses changes. In S, R, P it would be R that misses.",
       "pitfalls": [
         "Calling R a miss because S just evicted the line — P's access in between reloads the block that also contains R.",
         "Using word addressing tricks: here 1 word = 1 byte, so the offset is simply the last hex digit."
@@ -7388,7 +7388,7 @@
         "number": 128,
         "matchesKey": true
       },
-      "shortcut": "Spot `1011 0000` in `0xA2C28` = `1010 0010 1100 0010 1000`: it sits right above the low 6 bits; leading zeros above it run up to bit 16 → $11 + 6 = 17$ bits → $2^{17}$ B $= 128$ KB.",
+      "shortcut": "`A2C28` = 101 **000 10110000** 101000. The line number 176 = 10110000 fits in one place only, with 6 bits behind it. The three zeros above it may belong to the index: 11 bits. Cache $= 2^{11+6} = 2^{17}$ bytes = 128 KB.\n\n- **Works when:** the pattern occurs once and the largest size is asked.\n- **Fails when:** the pattern occurs several times, or the smallest size is asked: then leave the zeros out.",
       "pitfalls": [
         "Assuming the index is exactly 8 bits (gives $2^{14}$ B = 16 KB) — leading zero bits can also belong to the index.",
         "Extending the index over bit 17 (a 1) — the block number would become $2048 + 176$.",
@@ -7448,7 +7448,7 @@
         "number": 2.34,
         "matchesKey": true
       },
-      "shortcut": "$S = \\dfrac{5 \\times 1.2}{1.6 \\times 1.6} = \\dfrac{6}{2.56} \\approx 2.34$.",
+      "shortcut": "Old: $5 / 1.6 = 3.125$ ns. New: CPI $1 + 0.3 \\cdot 2 = 1.6$, so $1.6 / 1.2 = 1.333$ ns. $S = 2.34$.\n\n- **Works when:** cycles by GHz on both sides.\n- **Fails when:** you divide 5 by 1.6 cycles: 3.13 forgets that the clock fell to 1.2 GHz.",
       "pitfalls": [
         "Ignoring the clock change: $5/1.6 = 3.125$ (CPI ratio only).",
         "Ignoring the stalls: $3.125/(1/1.2) = 3.75$."

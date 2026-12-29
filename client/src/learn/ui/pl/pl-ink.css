@@ -142,6 +142,17 @@
 :root[data-ui='ink'] .plb-tap[data-state='other'] { background: none; box-shadow: inset 3px 0 0 var(--text-3); }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb-gutter .plb-code { padding-inline-start: calc(2ch + var(--s2) + var(--s3)); }
 
+/* In a narrow box a long line goes on in the next row, set in two more than its first; the number stays with the first. */
+:root[data-ui='ink'] :is(.plb-taps, .plb-gutter, .plb-arrange) { container-type: inline-size; }
+@container (max-width: 559.98px) {
+  :root[data-ui='ink'] .plb-taps > div { inline-size: 100%; }
+  :root[data-ui='ink'] .plb-tap-code { flex: 1; min-inline-size: 0; }
+  :root[data-ui='ink'] :is(.plb-tap-code, :is(.plb-gutter, .plb-arrange) .plb-line) { white-space: pre-wrap; overflow-wrap: anywhere; padding-inline-start: calc((var(--in, 0) + 2) * 1ch); text-indent: calc((var(--in, 0) + 2) * -1ch); }
+  :root[data-ui='ink'] :is(.plb-gutter, .plb-arrange) .plb-line { display: block; }
+  :root[data-ui='ink'] :is(.plb-tap-code, :is(.plb-gutter, .plb-arrange) .plb-line) .pl-soft[data-soft='keep']::before { content: '\2060' / ''; }
+  :root[data-ui='ink'] :is(.plb-tap-code, :is(.plb-gutter, .plb-arrange) .plb-line) .pl-soft[data-soft='cut']::before { content: '\200B' / ''; }
+}
+
 /* ── Arrange ── */
 :root[data-ui='ink'] :is(.rf-prose, body) .plb-lines { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s1); margin: 0; padding: 0; list-style: none; }
 :root[data-ui='ink'] :is(.rf-prose, body) .plb-aline {

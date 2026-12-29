@@ -1,0 +1,11 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Minutes into hours and minutes",
+  "hint": "/ gives the full hours, % what is left.",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE trip (id integer PRIMARY KEY, minutes integer); INSERT INTO trip VALUES (1, 135), (2, 60), (3, 47);",
+    "sql": "SELECT id, minutes / 60 AS h,\n  minutes % 60 AS m\nFROM trip"
+  }
+}

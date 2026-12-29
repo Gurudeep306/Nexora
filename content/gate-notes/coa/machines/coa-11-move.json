@@ -1,0 +1,34 @@
+{
+ "kind": "computer",
+ "view": "io/move",
+ "title": "The same bytes, moved in two ways",
+ "hint": "Change the number of bytes.",
+ "wide": true,
+ "data": {
+  "before": 2,
+  "loop": [
+   {
+    "line": "Load a byte from the device",
+    "takes": 2
+   },
+   {
+    "line": "Store it in memory",
+    "takes": 2
+   },
+   {
+    "line": "Move the address on",
+    "takes": 1
+   },
+   {
+    "line": "Count down",
+    "takes": 1
+   },
+   {
+    "line": "Back, if not done",
+    "takes": 1
+   }
+  ],
+  "setup": 30,
+  "each": 2
+ }
+}

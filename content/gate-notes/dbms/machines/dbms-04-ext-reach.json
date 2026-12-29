@@ -1,0 +1,59 @@
+{
+  "kind": "database",
+  "view": "algebra/reach",
+  "title": "How far does an expression see?",
+  "hint": "Add joins until everything is reached. Then think of a longer chain.",
+  "wide": true,
+  "data": {
+    "edges": [
+      [
+        "a",
+        "b"
+      ],
+      [
+        "b",
+        "c"
+      ],
+      [
+        "c",
+        "d"
+      ],
+      [
+        "d",
+        "e"
+      ],
+      [
+        "a",
+        "f"
+      ]
+    ],
+    "at": {
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        1,
+        0
+      ],
+      "c": [
+        2,
+        0
+      ],
+      "d": [
+        2,
+        1
+      ],
+      "e": [
+        1,
+        1
+      ],
+      "f": [
+        0,
+        1
+      ]
+    },
+    "from": "a",
+    "what": "An arrow is one row of the table Adj. Which places can be reached? One σ sees only the arrows that leave a."
+  }
+}

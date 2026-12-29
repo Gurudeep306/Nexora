@@ -449,7 +449,8 @@
       "pitfalls": [
         "Treating 256 K-bytes as 256 K-bits."
       ],
-      "verification": "Organisation: 8 chips in parallel make a 32K × 8 bank (32 KB); 256/32 = 8 banks; 8 × 8 = 64."
+      "verification": "Organisation: 8 chips in parallel make a 32K × 8 bank (32 KB); 256/32 = 8 banks; 8 × 8 = 64.",
+      "shortcut": "Bits by bits: $256\\text{K} \\cdot 8 / (32\\text{K} \\cdot 1) = 8 \\cdot 8 = 64$, option (C).\n\n- **Works when:** the chips fit without a rest in width and depth.\n- **Fails when:** decoders are asked. For them you need the 8 rows, not the 64 chips."
     },
     "cse-2009-cs-8": {
       "approach": "Interrupts are sampled at instruction boundaries so that the interrupted program can resume from a clean, precisely defined state.",
@@ -504,7 +505,8 @@
           "reason": "Checking at fixed time intervals describes polling with a timer, not interrupt handling."
         }
       ],
-      "verification": "Standard instruction-cycle flowchart: fetch → execute → check for interrupt."
+      "verification": "Standard instruction-cycle flowchart: fetch → execute → check for interrupt.",
+      "shortcut": "The instruction is never cut in half. So the only right moment is **after it is finished**: (C).\n\n- **Works when:** the question speaks of ordinary interrupts from devices.\n- **Fails when:** it is a page fault. That is raised in the middle of an instruction, which is then started again."
     },
     "cse-2009-cs-9": {
       "approach": "Belady's anomaly (more frames → more faults) can only happen for policies that are not stack algorithms; FIFO is the classic non-stack policy.",
@@ -2012,7 +2014,8 @@
         "The second-iteration I1 must wait for S4 to be free at 15 even though it finishes S3 at 12.",
         "The standard solution assumes buffers between stages, so an instance that finishes a stage early may wait without blocking that stage."
       ],
-      "verification": "S4 timeline is gap-free from cycle 8: 8 + (2+3+2) + (1+2+3+2) = 8 + 7 + 8 = 23."
+      "verification": "S4 timeline is gap-free from cycle 8: 8 + (2+3+2) + (1+2+3+2) = 8 + 7 + 8 = 23.",
+      "shortcut": "Eight rows, “left, up, larger, plus own”. The corner gives **23**, option (B). Twice the 15 of one round is 30, which is the trap (D).\n\n- **Works when:** a finished instruction waits beside its stage.\n- **Fails when:** it blocks the stage: that gives 25, which is no option."
     },
     "cse-2009-cs-29": {
       "approach": "With 16 blocks and 4 ways there are 4 sets; block b maps to set b mod 4. Simulate LRU per set; only sets that overflow matter.",
@@ -2337,6 +2340,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "4 sets, 4 ways. Test each option against the later blocks of its set (mod 4). 216 is in set 0, and after it come 8, 48, 32, 92: four different ones. So 216 is gone: D.\n\n- **Works when:** LRU, and you ask whether one block is still there.\n- **Fails when:** you count later blocks of other sets too. Only the same set matters.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -3882,7 +3886,8 @@
       "pitfalls": [
         "Counting $R_1[x]$ vs $R_2[x]$ as a conflict — two reads never conflict."
       ],
-      "verification": "Swapping non-conflicting operations turns $S_2$ into $R_2[x]R_2[y]W_2[y]R_1[x]W_1[x]W_1[y]$ = serial $T_2T_1$, and $S_3$ into serial $T_1T_2$."
+      "verification": "Swapping non-conflicting operations turns $S_2$ into $R_2[x]R_2[y]W_2[y]R_1[x]W_1[x]W_1[y]$ = serial $T_2T_1$, and $S_3$ into serial $T_1T_2$.",
+      "shortcut": "$T_2$ only reads $x$, so look at $r_2(x)$ and $w_1(x)$, and at $y$. $S_1$ and $S_4$: $T_2$ is first on $x$, but $w_1(y)$ stands before $w_2(y)$ and after $r_2(y)$. Out. In $S_2$ $T_2$ is first everywhere, in $S_3$ $T_1$.\n\n- **Works when:** only two transactions take part.\n- **Fails when:** three take part. Then “who is first” can agree for each two, and there is still a circle."
     },
     "cse-2009-cs-44": {
       "approach": "Simulate the insertions. A leaf holds at most 2 keys, so a third key forces a split. Taking the split that keeps leaves full on the left (2 keys left, 1 right, separator = largest key of the left leaf, keys ≤ separator go left) maximises the splits and gives 4.",
@@ -4150,7 +4155,8 @@
         "Counting the internal (root) split as a leaf split — the question asks only about leaves.",
         "The count depends on the split/separator convention (3, 4 or 5 are all obtainable); the accepted key is 4."
       ],
-      "verification": "Final tree: root $[4]$; $[2,3] \\to [1,2],[3],[4]$; $[6] \\to [6],[8,10]$ — all 7 keys present in sorted leaf order, every leaf ≤ 2 keys, every internal node ≤ 3 pointers."
+      "verification": "Final tree: root $[4]$; $[2,3] \\to [1,2],[3],[4]$; $[6] \\to [6],[8,10]$ — all 7 keys present in sorted leaf order, every leaf ≤ 2 keys, every internal node ≤ 3 pointers.",
+      "shortcut": "Count the leaves at the end and subtract 1. The key is **C, 4**: the longer half stays on the left, and the last key of the left leaf goes up.\n\n- **Works when:** you use that rule. With the longer half on the right you get 3.\n- **Fails when:** the first key of the new leaf goes up, and the longer half stays left. Then there are 5 splits, which is option D. The question should have named the rule."
     },
     "cse-2009-cs-45": {
       "approach": "Recognise relational division $r \\div s$: tuples $t$ over $R-S=\\{a,b\\}$ that appear with **every** $c$ in $s$. Check which queries express \"for all $u$ in $s$, $(t,u) \\in r$\".",
@@ -4205,7 +4211,8 @@
       "pitfalls": [
         "Confusing \"some matching $c$\" (join) with \"every $c$\" (division)."
       ],
-      "verification": "$r=\\{(1,1,x),(1,1,y),(2,2,x)\\}$, $s=\\{x,y\\}$: I and II give $\\{(1,1)\\}$, IV gives $\\{(1,1),(2,2)\\}$, III gives $\\varnothing$."
+      "verification": "$r=\\{(1,1,x),(1,1,y),(2,2,x)\\}$, $s=\\{x,y\\}$: I and II give $\\{(1,1)\\}$, IV gives $\\{(1,1),(2,2)\\}$, III gives $\\varnothing$.",
+      "shortcut": "I has two minus signs with a $\\times$ inside: division, “beside **every** $c$ of $s$”. II says the same with $\\forall u \\in s$. III has $\\forall v \\in r$, the wrong table. IV is a join: **some** $c$ is enough. So I and II, option **A**.\n\n- **Works when:** each query is read as “every” or “some”, and over which table.\n- **Fails when:** $s$ has a single row. Then “every” and “some” are the same, and IV would look right as well."
     },
     "cse-2009-cs-46": {
       "approach": "Recall RSA: encryption and decryption are exponentiation modulo $n$, and the exponents are inverses modulo $\\phi(n)$ so that $M^{ed} \\equiv M \\pmod n$ by Euler's theorem.",
@@ -4553,7 +4560,8 @@
       "pitfalls": [
         "Using 10 surfaces instead of 20 — each platter has 2 recording surfaces."
       ],
-      "verification": "Reverse: $505037 = 400 \\cdot 1260 + 1037$; $1037 = 16 \\cdot 63 + 29$ ⇒ ⟨400,16,29⟩ ✓."
+      "verification": "Reverse: $505037 = 400 \\cdot 1260 + 1037$; $1037 = 16 \\cdot 63 + 29$ ⇒ ⟨400,16,29⟩ ✓.",
+      "shortcut": "Clock reading: $(400 \\times 20 + 16) \\times 63 + 29$. Last digits are enough: $8016 \\times 63$ ends in 8, plus 29 ends in 7. Only option (C).\n\n- **Works when:** the options have different last digits.\n- **Fails when:** sectors are numbered from 1. Then subtract 1 first."
     },
     "cse-2009-cs-52": {
       "approach": "Invert the mixed-radix numbering: divide by 1260 for the cylinder, then the remainder by 63 for the surface; the last remainder is the sector.",
@@ -4615,7 +4623,8 @@
       "pitfalls": [
         "Counting from 1: the 0th sector is ⟨0,0,0⟩, so the 1039th sector has number 1039."
       ],
-      "verification": "$0\\cdot1260 + 16\\cdot63 + 31 = 1039$ ✓."
+      "verification": "$0\\cdot1260 + 16\\cdot63 + 31 = 1039$ ✓.",
+      "shortcut": "$1039 = 16 \\times 63 + 31$: 16 full tracks and 31 sectors. 16 is less than 20 surfaces, so cylinder 0: option (C).\n\n- **Works when:** the number is smaller than one cylinder.\n- **Fails when:** the tracks reach 20. Then divide by the surfaces as well."
     },
     "cse-2009-cs-53": {
       "approach": "Standard LCS recurrence: if the last characters match, extend the LCS of both prefixes by 1; otherwise drop the last character of one sequence or the other and take the better result.",
@@ -4784,6 +4793,7 @@
           "reason": "Includes suppliers with both blue and non-blue parts, who are excluded by the query."
         }
       ],
+      "shortcut": "Name the lists from the inside: “parts not blue”, then “suppliers of a part outside that list”, so of a **blue** part. The query prints everybody else: suppliers of **no blue part**. No option says exactly this; A, the accepted key, is nearest.\n\n- **Works when:** each list gets a name in words.\n- **Fails when:** you trust the option. A supplier of a red and a blue part fits A, but the query leaves this one out.",
       "pitfalls": [
         "Losing track of the double NOT IN: NOT IN (non-blue) = blue."
       ],
@@ -4850,7 +4860,8 @@
       "pitfalls": [
         "Inventing $\\text{street} \\to \\text{city}$ from \"unique street names\" — the question says no other FDs hold."
       ],
-      "verification": "With only key-based FDs, every relation is in BCNF by definition."
+      "verification": "With only key-based FDs, every relation is in BCNF by definition.",
+      "shortcut": "Write the keys: `sid` and (`sname`, `city`); `pid`; (`sid`, `pid`). No other arrow exists, so every left side is a key: BCNF.\n\n- **Works when:** the text says that only the keys give something.\n- **Fails when:** a further arrow is stated, such as `pincode → city`. Then test it."
     },
     "cse-2009-cs-57": {
       "shortcut": "Frames on the link: $T_p/T_t = 25$. The next power of two is $32 = 2^5$.\n\n- **Works when:** the question asks for the frames **in transit within the link**.\n- **Fails when:** full utilization is asked. Then it is $1 + 2a = 51$ frames and 6 bits, and that is no option here.",

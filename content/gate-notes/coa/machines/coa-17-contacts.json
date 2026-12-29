@@ -1,0 +1,24 @@
+{
+  "kind": "computer",
+  "view": "chipmaking/contacts",
+  "title": "How close can two chips come?",
+  "wide": true,
+  "hint": "Step through the three ways.",
+  "data": {
+    "area": 36,
+    "ways": [
+      {
+        "name": "Solder balls",
+        "pitch": 100
+      },
+      {
+        "name": "Copper posts",
+        "pitch": 50
+      },
+      {
+        "name": "Copper on copper",
+        "pitch": 12.5
+      }
+    ]
+  }
+}

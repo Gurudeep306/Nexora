@@ -477,7 +477,8 @@
       "pitfalls": [
         "Using the 64 ns cycle time — it does not affect the refresh fraction."
       ],
-      "verification": "Units: $10^4$ ns / $10^6$ ns $=10^{-2}$."
+      "verification": "Units: $10^4$ ns / $10^6$ ns $=10^{-2}$.",
+      "shortcut": "Refreshes times time of one: $100 \\times 100$ ns $= 10\\ \\mu$s in every 1000 $\\mu$s, so 1%, option (C). The 64 ns are not needed.\n\n- **Works when:** the refreshes in a stretch of time are given.\n- **Fails when:** only rows and a period are given. Then the rows are the refreshes in one period."
     },
     "it-2005-cs-10": {
       "approach": "Concept tested: **switch networks (staircase circuit)**. Trace the loop: from pivot $a$ of S1, current must reach pivot $a$ of S2. The only paths are the b–b wire (both ON) or the c–c wire (both OFF), so the bulb lights iff S1 = S2.",
@@ -1296,7 +1297,8 @@
           "reason": "Lodging is the right place."
         }
       ],
-      "verification": "For M:N relationships, attributes cannot migrate to either entity without losing information."
+      "verification": "For M:N relationships, attributes cannot migrate to either entity without losing information.",
+      "shortcut": "Say “900 rupees” and ask of which person, and for which room. Both are needed, and the relationship is many-to-many. So the rent belongs to the diamond, Lodging.\n\n- **Works when:** one value belongs to a pair of an M:N relationship.\n- **Fails when:** each person had only one room (N:1). Then Person would be a possible place as well."
     },
     "it-2005-cs-22": {
       "approach": "Find the key, then look for partial dependencies (a non-prime attribute depending on part of the key).",
@@ -1344,7 +1346,8 @@
           "reason": "The table (atomic fields) is in 1NF."
         }
       ],
-      "verification": "Decomposing into (F1,F3), (F2,F4), (F1,F2,F5) would be needed for 2NF."
+      "verification": "Decomposing into (F1,F3), (F2,F4), (F1,F2,F5) would be needed for 2NF.",
+      "shortcut": "$F_1$ and $F_2$ stand on no right side and reach everything: the only key is $F_1F_2$. $F_1 \\to F_3$ starts from half of it. Not in 2NF, stop.\n\n- **Works when:** the core alone is a key, so it is the only one.\n- **Fails when:** the core does not reach everything. Then find the other keys first."
     },
     "it-2005-cs-23": {
       "approach": "Worst case: the insertion causes a split at every level (each split creates one new node), and the root split also creates a new root.",
@@ -1394,7 +1397,8 @@
       "pitfalls": [
         "Forgetting the new root node."
       ],
-      "verification": "Each split adds exactly one node; the root split adds two (sibling + new root)."
+      "verification": "Each split adds exactly one node; the root split adds two (sibling + new root).",
+      "shortcut": "Each split makes one new node, and it can run through all levels: 4. The root had to split, so a new root comes on top: $4 + 1 = 5$, A.\n\n- **Works when:** nodes on the whole path are full.\n- **Fails when:** the question asks for splits, not for new nodes. Then it is 4."
     },
     "it-2005-cs-24": {
       "approach": "Recall the definition of durability: once a transaction commits, its effects must survive every later failure; logging and stable storage exist precisely for this.",
@@ -1442,7 +1446,8 @@
           "reason": "Correct: committed changes persist regardless of the failure type."
         }
       ],
-      "verification": "Matches the standard definition (Silberschatz: changes persist even if there are system failures)."
+      "verification": "Matches the standard definition (Silberschatz: changes persist even if there are system failures).",
+      "shortcut": "“Durable” knows no exception. Strike every option that starts with “except”: an operating system crash, a disk crash and a power failure are the very things it is for.\n\n- **Works when:** the definition of durability is asked.\n- **Fails when:** the question is how a system **reaches** it. The log alone survives a power failure, but a broken disk also needs a copy on another disk."
     },
     "it-2005-cs-25": {
       "approach": "Match each command to the protocol whose command set contains it: PROMPT is an FTP client command, HEAD an HTTP method, RCPT (RCPT TO) an SMTP command.",
@@ -2559,7 +2564,8 @@
           "reason": "Negative saving would mean D2 is slower; it is faster."
         }
       ],
-      "verification": "$416 - 214 = 202$."
+      "verification": "$416 - 214 = 202$.",
+      "shortcut": "D1: $(5 + 99) \\times 4 = 416$. D2: $(8 + 99) \\times 2 = 214$. Difference 202 ns, option (B). Option (A) is only the time of D2.\n\n- **Works when:** no latch delay is given and nobody waits.\n- **Fails when:** the question asks for a ratio. Then divide."
     },
     "it-2005-cs-45": {
       "approach": "Read the column of the table for each signal: list every (instruction, step) where it appears, then group by step.",
@@ -2610,7 +2616,8 @@
           "reason": "Correct."
         }
       ],
-      "verification": "Counted S10 occurrences in the table: 7 (I1T4, I2T2, I2T5, I3T2, I3T4, I4T3, I4T5) — all covered by D’s terms."
+      "verification": "Counted S10 occurrences in the table: 7 (I1T4, I2T2, I2T5, I3T2, I3T4, I4T3, I4T5) — all covered by D’s terms.",
+      "shortcut": "All options agree on T4 and T5, so look only at S10 in T2 and T3. T2: I2 and I3, not I4. T3: I4. Only D has both.\n\n- **Works when:** the options differ in few terms.\n- **Fails when:** two options are equal after some algebra. Then compare them term by term."
     },
     "it-2005-cs-46": {
       "approach": "Concept tested: **counting multiple stuck-at faults**. In a multiple fault every line is in one of **three** states (fault-free, s-a-0, s-a-1), and at least one line must be faulty. Count all assignments of states and remove the all-fault-free one.",
@@ -2947,7 +2954,8 @@
         "Giving the vertical width (22) as the answer.",
         "Adding an extra \"no-op\" code per group: that gives 23 bits and a saving of 102, which is not an option."
       ],
-      "verification": "$2^5 = 32 \\ge 20$, $2^7 = 128 \\ge 70$, $2^1 = 2$, $2^4 = 16 \\ge 10$, $2^5 = 32 \\ge 23$, and each width is the smallest that fits."
+      "verification": "$2^5 = 32 \\ge 20$, $2^7 = 128 \\ge 70$, $2^1 = 2$, $2^4 = 16 \\ge 10$, $2^5 = 32 \\ge 23$, and each width is the smallest that fits.",
+      "shortcut": "Next power of two for each group: 32, 128, 2, 16, 32, so $5 + 7 + 1 + 4 + 5 = 22$. Saved: $125 - 22 = 103$.\n\n- **Works when:** exactly one signal of each group is on.\n- **Fails when:** a group may have none on. Then add one code to each group first."
     },
     "it-2005-cs-50": {
       "approach": "Build the sparsest tree of height h. Put a minimum tree of height h−1 on one side and as few nodes as the balance rule allows on the other, then solve the recurrence.",
@@ -4308,6 +4316,7 @@
         ],
         "matchesKey": true
       },
+      "shortcut": "Read backwards and keep two for each set (mod 4). 55: set 3. 16: set 0. 0: set 0. 7: set 3. 9: set 1. 3: set 3 is full, so it is gone. 5: set 1. Left are 0, 5, 7, 9, 16, 55: C.\n\n- **Works when:** LRU, and the content at the end is asked.\n- **Fails when:** FIFO is used, or misses are counted.",
       "optionAnalysis": [
         {
           "option": "A",
@@ -4627,7 +4636,7 @@
       "verification": "This agrees with Pressman's transaction-mapping steps: a transaction controller over the incoming path and the dispatch branch."
     },
     "it-2005-cs-67": {
-      "approach": "Each update moves salaries upward, which can push a row into a higher slab. Run the highest slab first, so a row raised by a later script never meets a script that has not run yet.",
+      "approach": "Each update raises commissions, which can push a row into a higher slab. Run the highest slab first, so a row raised by a later script never meets a script that has not run yet.",
       "concepts": [
         "Transaction ordering",
         "Update anomalies",
@@ -4659,7 +4668,7 @@
         {
           "option": "B",
           "correct": false,
-          "reason": "T1 running concurrently can raise a row that T2 or T3 then picks up again."
+          "reason": "T2 before T3 already raises a row twice, even without T1: 99,000 becomes 102,960 in T2, and T3 raises it again. T1 running at the same time can add the same mistake one slab lower."
         },
         {
           "option": "C",
@@ -4675,7 +4684,8 @@
       "pitfalls": [
         "Assuming separate transactions are automatically isolated from slab migration. The problem is the order, not atomicity."
       ],
-      "verification": "Values 49,500, 99,000 and 150,000 each get exactly one enhancement under order D."
+      "verification": "Values 49,500, 99,000 and 150,000 each get exactly one enhancement under order D.",
+      "shortcut": "Commissions only rise, so a row can climb into a higher slab. Close the highest slab first: $T_3$, then $T_2$, then $T_1$.\n\n- **Works when:** every update makes the value larger.\n- **Fails when:** values are cut. Then rows fall into a lower slab, and the lowest one must run first."
     },
     "it-2005-cs-68": {
       "approach": "Count the joined rows for the SQL query (bag semantics, so duplicates stay) and the distinct hostels for the relational-algebra projection (set semantics), then subtract.",
@@ -4731,6 +4741,7 @@
           "reason": "0 assumes both use the same (bag or set) semantics."
         }
       ],
+      "shortcut": "SQL keeps repeats, algebra does not. So the difference is rows of the join minus different hostels. Hobbies of the six students: $1+1+2+1+1+1 = 7$. Hostels: 5, 6, 7. $7 - 3 = 4$, option **B**.\n\n- **Works when:** the SQL query has no `DISTINCT`.\n- **Fails when:** a student has no hobby: then this student gives no row at all.",
       "pitfalls": [
         "Forgetting that student 2643 has two hobbies.",
         "Treating the SQL result as a set."
@@ -4783,6 +4794,7 @@
           "reason": "Correct."
         }
       ],
+      "shortcut": "The inner query prints the supplier's own id, once for each item kept in Nagpur. `NOT UNIQUE` means this id comes at least twice: **two or more items**, option D.\n\n- **Works when:** (itemcode, warehouse) is a key of Inventory, so an item counts once.\n- **Fails when:** the inner query prints the item code. Then no value repeats, and nobody is found.",
       "pitfalls": [
         "Reading NOT UNIQUE as NOT EXISTS."
       ],
@@ -4834,7 +4846,7 @@
           "reason": "$A\\to B$ gives $AC\\to BC$ by augmentation."
         }
       ],
-      "shortcut": "Only B and D can come from {B, D}; no FD starts from B or D alone except B → D, so C is unreachable.",
+      "shortcut": "Strike what the left side has already. $BD \\to CD$ asks only for $C$, and $C$ comes only from $A$. From $B$ and $D$ no arrow leads to $A$. So B is not implied.\n\n- **Works when:** you want the one option that fails: look for a letter that cannot come in.\n- **Fails when:** the letter is reached in several steps: $CD$ gives $A$ by way of $E$.",
       "pitfalls": [
         "Forgetting to chain FDs (e.g. CD → E → A → B) when computing a closure."
       ],
@@ -5486,7 +5498,8 @@
       "pitfalls": [
         "Swapping the meanings: CAV keeps sectors per track constant, so outer tracks waste density."
       ],
-      "verification": "Outer/inner circumference ratio = 8, so the outer CLV track holds 80 MB; the sum 10 + 20 + … + 80 = 360."
+      "verification": "Outer/inner circumference ratio = 8, so the outer CLV track holds 80 MB; the sum 10 + 20 + … + 80 = 360.",
+      "shortcut": "8 tracks at 1, 2, …, 8 times the inner radius. Linear: $10 \\times 36 = 360$. Angular: $10 \\times 8 = 80$. Option (D).\n\n- **Works when:** the radii are whole multiples of the first one.\n- **Fails when:** the tracks begin further outside. Then add the real radii."
     },
     "it-2005-cs-81-2": {
       "approach": "Time = seek (inner → outer track) + rotational wait until sector 4 starts + transfer of the sectors holding 1 MB; the platter keeps rotating during the seek.",
@@ -5548,10 +5561,12 @@
         "Forgetting that the platter rotates during the seek.",
         "Using CLV capacities: the drive here is CAV, so every sector holds 0.5 MB."
       ],
-      "verification": "Elapsed 10 ms is exactly one revolution: the head ends at the end of sector 5 again, which is the end of the second sector read (4, 5). Consistent."
+      "verification": "Elapsed 10 ms is exactly one revolution: the head ends at the end of sector 5 again, which is the end of the second sector read (4, 5). Consistent.",
+      "shortcut": "One sector passes in 0.5 ms, so count in sectors. Seek 7, from the end of 12 to the start of 4: 11, read 2. Together $20 \\times 0.5 = 10$ ms, option (B).\n\n- **Works when:** it is said where the disk stands at the start.\n- **Fails when:** you take the average wait of half a turn: $3.5 + 5 + 1 = 9.5$ ms is option (C), and wrong."
     },
     "it-2005-cs-82-1": {
       "approach": "In (record-at-a-time) nested-loop join the inner table is scanned once per outer record: cost = b_outer + n_outer × b_inner. Try both orders.",
+      "shortcut": "Rows in a block: T1 has 25, T2 has 20. Fewer goes outside, so only one sum is needed: $20 + 400 \\cdot 80 = 32020$, option (C).\n\n- **Works when:** the inner table is read once for each **row** of the outer one.\n- **Fails when:** the loop runs block by block. Then the table with fewer blocks goes outside.",
       "concepts": [
         "Nested-loop join",
         "Block accesses"
@@ -5606,6 +5621,7 @@
     },
     "it-2005-cs-82-2": {
       "approach": "Block nested-loop join scans the inner table once per outer block: cost = b_outer + b_outer × b_inner. Subtract from the 32020 found in 82.1.",
+      "shortcut": "$20 + 20 \\cdot 80 = 1620$ block by block. Before, it was 32020. The difference is 30400: option (B). With T2 outside both times, it is just $(400 - 20) \\cdot 80$.\n\n- **Works when:** the same table is outside in both joins.\n- **Fails when:** the best outer table changes. Then subtract the two best sums.",
       "concepts": [
         "Block nested-loop join",
         "Block accesses"

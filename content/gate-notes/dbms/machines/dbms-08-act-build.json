@@ -1,0 +1,22 @@
+{
+  "kind": "database",
+  "view": "forms/synthesis",
+  "title": "Five tables",
+  "wide": true,
+  "data": {
+    "tables": [
+      {
+        "name": "booking_sheet",
+        "schema": "pnr, day, seat_no, pid, pname, phone, train_no, tname, class, amount",
+        "fds": "pnr -> pid, train_no, day, seat_no; train_no, day, seat_no -> pnr; pid -> pname, phone; train_no -> tname; train_no, seat_no -> class; train_no, class -> amount"
+      }
+    ],
+    "names": {
+      "pnr, pid, train_no, day, seat_no": "booking",
+      "pid, pname, phone": "passenger",
+      "train_no, tname": "train",
+      "train_no, seat_no, class": "seat",
+      "train_no, class, amount": "fare"
+    }
+  }
+}

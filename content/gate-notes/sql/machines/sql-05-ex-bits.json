@@ -1,0 +1,31 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "One number for the level",
+  "hint": "grouping() with two columns.",
+  "data": {
+    "db": "railway",
+    "setup": "CREATE VIEW money AS\n  SELECT train_no, method, amount\n  FROM booking JOIN payment USING (pnr)\n  WHERE train_no IN (29101, 29417);",
+    "names": [
+      "ROLLUP",
+      "CUBE"
+    ],
+    "asks": {
+      "a": "SELECT train_no, method,\n  grouping(train_no, method) AS g\nFROM money\nGROUP BY ROLLUP (train_no, method)\nORDER BY g, train_no, method",
+      "b": "SELECT train_no, method,\n  grouping(train_no, method) AS g\nFROM money\nGROUP BY CUBE (train_no, method)\nORDER BY g, train_no, method"
+    },
+    "lit": [
+      [
+        "grouping(train_no, method)"
+      ],
+      [
+        "CUBE (train_no, method)"
+      ]
+    ],
+    "say": [
+      "0 is a pair. 1 means that method is dropped, 3 means both are.",
+      "2 is new: the train is dropped and the method stays.",
+      "Read g in binary: the train counts 2, the method counts 1."
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "kind": "database",
+  "view": "algebra/missing",
+  "title": "Look for the holes",
+  "hint": "Follow one passenger with a hole.",
+  "wide": true,
+  "data": {
+    "tables": {
+      "went": {
+        "ask": "π[pid, train_no](booking)"
+      },
+      "delhi": {
+        "ask": "π[train_no](σ[from_code = 'NDLS'](train))"
+      }
+    },
+    "have": "went",
+    "need": "delhi",
+    "ask": "Who has booked every train from Delhi?",
+    "end": "This is went ÷ delhi, made of ×, − and π."
+  }
+}

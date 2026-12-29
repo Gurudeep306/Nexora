@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Two sort keys, one place",
+  "hint": "Behind the row (2027-01-16, 4105).",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT day, pnr\nFROM booking\nWHERE (day, pnr) > ('2027-01-16', 4105)\nORDER BY day, pnr\nLIMIT 3"
+  }
+}

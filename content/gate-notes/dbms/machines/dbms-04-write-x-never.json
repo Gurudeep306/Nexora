@@ -1,0 +1,46 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "No row in the other table",
+  "data": {
+    "tables": {
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid",
+        "keep": [
+          "1",
+          "2",
+          "3",
+          "8"
+        ]
+      },
+      "went": {
+        "cols": "pid* train_no*",
+        "rows": [
+          [
+            1,
+            29101
+          ],
+          [
+            1,
+            29205
+          ],
+          [
+            2,
+            29101
+          ],
+          [
+            3,
+            29205
+          ]
+        ]
+      }
+    },
+    "ask": [
+      {
+        "name": "passenger ▷ went",
+        "expr": "passenger ▷ went"
+      }
+    ]
+  }
+}

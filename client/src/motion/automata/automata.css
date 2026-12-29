@@ -5,6 +5,8 @@
 */
 .am { container-type: inline-size; display: grid; gap: 14px; min-width: 0; font-family: var(--fig-sans); color: var(--text); }
 .am .fig.fig { margin: 0; max-width: none; }
+/* A lesson's own space around a figure would come a second time inside its frame, as an empty band under the controls. */
+:root[data-ui='ink'] .am .fig.fig.fig.fig { margin-block: 0; }
 .am-stage { display: grid; justify-items: center; gap: 18px; min-width: 0; padding: 4px 0 8px; }
 .am-svg { display: block; max-width: 100%; height: auto; overflow: visible; }
 

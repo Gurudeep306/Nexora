@@ -1,0 +1,46 @@
+{
+ "kind": "computer",
+ "view": "control/equation",
+ "title": "The signal In",
+ "wide": true,
+ "data": {
+  "table": {
+   "I1": [
+    [
+     "In"
+    ],
+    [
+     "Out"
+    ],
+    [
+     "In"
+    ]
+   ],
+   "I2": [
+    [
+     "In"
+    ],
+    [
+     "In"
+    ],
+    [
+     "Out"
+    ]
+   ],
+   "I3": [
+    [
+     "In"
+    ],
+    [
+     "In"
+    ],
+    [
+     "End"
+    ]
+   ]
+  },
+  "signals": [
+   "In"
+  ]
+ }
+}

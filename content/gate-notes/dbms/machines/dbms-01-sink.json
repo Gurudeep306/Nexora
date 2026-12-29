@@ -1,0 +1,8 @@
+{
+  "kind": "database",
+  "view": "intro/sink",
+  "title": "One question on three levels",
+  "hint": "The conductor of train 29101 wants to know who sits in C1-13.",
+  "wide": true,
+  "data": {}
+}

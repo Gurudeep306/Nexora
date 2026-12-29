@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "coalesce names both lines",
+  "hint": "Three bookings have no seat.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "coalesce",
+      "grouping"
+    ],
+    "asks": {
+      "a": "SELECT coalesce(left(seat_no, 2), 'all') AS coach,\n  count(*) AS n\nFROM booking\nGROUP BY ROLLUP (left(seat_no, 2))\nORDER BY grouping(left(seat_no, 2)), left(seat_no, 2)",
+      "b": "SELECT CASE WHEN grouping(left(seat_no, 2)) = 1 THEN 'all'\n    ELSE left(seat_no, 2) END AS coach,\n  count(*) AS n\nFROM booking\nGROUP BY ROLLUP (left(seat_no, 2))\nORDER BY grouping(left(seat_no, 2)), left(seat_no, 2)"
+    },
+    "lit": [
+      [
+        "coalesce"
+      ],
+      [
+        "grouping(left(seat_no, 2))"
+      ]
+    ],
+    "say": [
+      "Two lines are called “all”: 3 and 13. The first one is wrong.",
+      "Only the line made by ROLLUP is called “all”. The NULL of the data stays as it is.",
+      "coalesce looks at the value. grouping looks at where it comes from."
+    ]
+  }
+}

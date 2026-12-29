@@ -1,0 +1,23 @@
+{
+  "kind": "computer",
+  "view": "today/drain",
+  "title": "The same battery, other work",
+  "wide": true,
+  "data": {
+    "wh": 14.3,
+    "uses": [
+      {
+        "name": "A film",
+        "watt": 0.48
+      },
+      {
+        "name": "A call with video",
+        "watt": 2.5
+      },
+      {
+        "name": "A heavy game",
+        "watt": 5
+      }
+    ]
+  }
+}

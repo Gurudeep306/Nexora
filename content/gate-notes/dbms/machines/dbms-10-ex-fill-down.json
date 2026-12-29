@@ -1,0 +1,17 @@
+{
+  "kind": "database",
+  "view": "index/insert",
+  "title": "Falling keys find no neighbour",
+  "data": {
+    "fixed": true,
+    "rules": {
+      "type": "b+",
+      "order": 4,
+      "leaf": 3,
+      "lend": true
+    },
+    "tries": [
+      "80 70 60 50 40 30 20 10"
+    ]
+  }
+}

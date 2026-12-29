@@ -1,0 +1,8 @@
+{
+  "kind": "computer",
+  "view": "today/levels",
+  "title": "More bits in the same cell",
+  "wide": true,
+  "hint": "Put more bits into one cell.",
+  "data": {}
+}

@@ -1,0 +1,57 @@
+{
+ "kind": "computer",
+ "view": "control/buses",
+ "title": "One, two and three buses",
+ "hint": "F is fetch, + the ALU, M waiting for memory, and an arrow a copy.",
+ "wide": true,
+ "data": {
+  "tries": [
+   {
+    "name": "ADD",
+    "line": "ADD R3, R1, R2",
+    "regs": {
+     "1": 5,
+     "2": 7
+    }
+   },
+   {
+    "name": "LOAD",
+    "line": "LOAD R3, 2(R1)",
+    "regs": {
+     "1": 5
+    },
+    "mem": {
+     "7": 42
+    }
+   },
+   {
+    "name": "STORE",
+    "line": "STORE R2, 2(R1)",
+    "regs": {
+     "1": 5,
+     "2": 7
+    }
+   },
+   {
+    "name": "BEQ, equal",
+    "line": "BEQ R1, R2, 6",
+    "regs": {
+     "1": 5,
+     "2": 5
+    }
+   },
+   {
+    "name": "BEQ, not equal",
+    "line": "BEQ R1, R2, 6",
+    "regs": {
+     "1": 5,
+     "2": 7
+    }
+   },
+   {
+    "name": "JUMP",
+    "line": "JUMP 9"
+   }
+  ]
+ }
+}

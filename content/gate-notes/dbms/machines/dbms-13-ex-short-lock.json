@@ -1,0 +1,9 @@
+{
+  "kind": "database",
+  "view": "locking/levels",
+  "title": "The reader waits a moment",
+  "data": {
+    "start": "read committed",
+    "run": "w1(A) r2(A) c1 c2"
+  }
+}

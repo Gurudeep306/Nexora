@@ -1,0 +1,54 @@
+{
+  "kind": "database",
+  "view": "calculus/imply",
+  "title": "Another “then”",
+  "data": {
+    "tables": {
+      "emp": {
+        "cols": "name* sex boss",
+        "rows": [
+          [
+            "Asha",
+            "f",
+            "Ravi"
+          ],
+          [
+            "Ravi",
+            "m",
+            "Zoya"
+          ],
+          [
+            "Omar",
+            "m",
+            "Zoya"
+          ],
+          [
+            "Zoya",
+            "f",
+            null
+          ],
+          [
+            "Kiran",
+            "m",
+            "Ravi"
+          ]
+        ]
+      }
+    },
+    "outer": "emp",
+    "inner": "emp",
+    "called": "name",
+    "who": [
+      "Zoya",
+      "Ravi"
+    ],
+    "if": "x.boss = e.name",
+    "then": "x.sex = 'f'",
+    "words": [
+      "boss is e?",
+      "female?"
+    ],
+    "yes": "Nobody directly below them is a man.",
+    "no": "Somebody directly below them is a man."
+  }
+}

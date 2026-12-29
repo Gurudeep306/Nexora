@@ -1,0 +1,1468 @@
+[
+  {
+    "id": "nx-dbms-12-01-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "A booking program takes 800 rupees from an account and then writes a ticket. The system crashes after the first of the two writes. After the restart, the 800 rupees are back in the account and there is no ticket. Which property did the system show here?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Durability"
+      },
+      {
+        "l": "B",
+        "t": "Atomicity"
+      },
+      {
+        "l": "C",
+        "t": "Isolation"
+      },
+      {
+        "l": "D",
+        "t": "None: the ticket is lost"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The transaction was cut off before its commit.",
+      "Its one finished write was taken back, so nothing of it is left.",
+      "All or nothing: this is atomicity."
+    ],
+    "concept": "A crash before the commit is a matter of atomicity.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Durability keeps what was committed. This transaction never committed."
+      },
+      {
+        "answer": "C",
+        "why": "Nobody else was running, so nobody had to be kept away."
+      }
+    ],
+    "blocks": [
+      "rule-acid",
+      "trick-told-done"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-01-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which of these statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "If every transaction is correct when it runs alone, then atomicity and isolation keep the database consistent."
+      },
+      {
+        "l": "B",
+        "t": "Durability means that at the commit all changed table pages have reached the disk."
+      },
+      {
+        "l": "C",
+        "t": "Isolation means that two transactions never run at the same time."
+      },
+      {
+        "l": "D",
+        "t": "Atomicity can be provided by keeping the old values in a log."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "solution": [
+      "A is true: correct programs, run as if one after the other, each complete or not at all, lead from one correct state to the next.",
+      "B is false: the log must be on the disk. The changed table pages may follow later.",
+      "C is false: they may run at the same time. Only the result must be as if they had not.",
+      "D is true: the log keeps the old values, and undo writes them back."
+    ],
+    "concept": "Isolation is about the result, durability is about the log.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "At the commit the log is safe. The tables themselves are often written later."
+      },
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "Running one after the other is one way to get isolation, but a slow one."
+      }
+    ],
+    "blocks": [
+      "rule-acid",
+      "ex-guards"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-01-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "An account holds 2000 rupees. $T_1$ takes out 300 and $T_2$ takes out 500. Both read 2000, then $T_2$ writes its result, then $T_1$ writes its result, and both commit. How many rupees too high is the balance now?",
+    "answer": 500,
+    "solution": [
+      "$T_2$ writes $2000 - 500 = 1500$.",
+      "$T_1$ worked with its own copy and writes $2000 - 300 = 1700$.",
+      "One after the other gives $2000 - 300 - 500 = 1200$.",
+      "$1700 - 1200 = 500$: the change of $T_2$ is lost."
+    ],
+    "concept": "The last writer covers the change of the other one.",
+    "common_wrong": [
+      {
+        "answer": 300,
+        "why": "This is the change of $T_1$, and that one is still there. The first writer is lost."
+      },
+      {
+        "answer": 0,
+        "why": "It would be right only if $T_1$ had read the balance after $T_2$ wrote it."
+      }
+    ],
+    "blocks": [
+      "ex-shared",
+      "trick-alone"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-01-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "One transaction raises the salaries of 100 teachers. It crashes after 30 rows, before its commit. After the restart, 30 teachers have the new salary and 70 the old one. No other transaction was running, and no rule links the salaries of two teachers. Which properties are certain to be violated?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Atomicity"
+      },
+      {
+        "l": "B",
+        "t": "Consistency"
+      },
+      {
+        "l": "C",
+        "t": "Isolation"
+      },
+      {
+        "l": "D",
+        "t": "Durability"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "solution": [
+      "The transaction never committed, but 30 of its writes are still there: atomicity is broken.",
+      "No rule of the data is broken, because none speaks about two salaries.",
+      "Nobody else was running: isolation has nothing to do with it.",
+      "Durability speaks only about committed changes."
+    ],
+    "concept": "“Certain” asks only for what the facts force.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "A half-done raise is ugly, but consistency needs a rule that is broken. The question says that there is none."
+      },
+      {
+        "answer": [
+          "A",
+          "D"
+        ],
+        "why": "Nothing was committed, so nothing committed is lost."
+      }
+    ],
+    "blocks": [
+      "rule-story",
+      "ex-crashes"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-01-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Which sequence of states can one single transaction pass through?",
+    "options": [
+      {
+        "l": "A",
+        "t": "active, partially committed, committed, aborted"
+      },
+      {
+        "l": "B",
+        "t": "active, failed, committed"
+      },
+      {
+        "l": "C",
+        "t": "active, partially committed, failed, aborted"
+      },
+      {
+        "l": "D",
+        "t": "active, partially committed, active, committed"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "A goes on after committed, which is an end.",
+      "B leaves failed for committed, but failed leads only to aborted.",
+      "D goes back from partially committed to active. No arrow does that.",
+      "C is a crash after the last step, before the commit is safe."
+    ],
+    "concept": "Committed and aborted are ends; failed leads only to aborted.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "A committed transaction can never be aborted."
+      },
+      {
+        "answer": "D",
+        "why": "After the last step there is no way back to work."
+      }
+    ],
+    "blocks": [
+      "rule-states",
+      "trick-two-ends"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-01-q06",
+    "type": "NAT",
+    "marks": 1,
+    "text": "In the picture of the five states, how many different ways lead from active to one of the two ends?",
+    "answer": 3,
+    "solution": [
+      "Active, partially committed, committed.",
+      "Active, partially committed, failed, aborted.",
+      "Active, failed, aborted.",
+      "That makes 3 ways: one to committed, two to aborted."
+    ],
+    "concept": "A transaction can fail before its last step or after it.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "There are 2 ends, but aborted can be reached in two ways."
+      }
+    ],
+    "blocks": [
+      "rule-states",
+      "ex-late"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-02-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "$w_1(X)\\; r_2(X)\\; w_2(Y)\\; a_1\\; c_2$. Here $a_1$ means that $T_1$ aborts, and $c_2$ that $T_2$ commits. Which problem occurs?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Lost update"
+      },
+      {
+        "l": "B",
+        "t": "Unrepeatable read"
+      },
+      {
+        "l": "C",
+        "t": "Dirty read"
+      },
+      {
+        "l": "D",
+        "t": "Phantom"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "$T_1$ writes $X$ and has not ended.",
+      "$T_2$ reads this value, uses it for $Y$ and commits.",
+      "Then $T_1$ takes its value back. $T_2$ has used a value that never counted: a dirty read."
+    ],
+    "concept": "Reading a value before its writer has committed is a dirty read.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Nobody writes over the change of another transaction here."
+      },
+      {
+        "answer": "B",
+        "why": "$T_2$ reads $X$ only once."
+      }
+    ],
+    "blocks": [
+      "rule-anomalies",
+      "ex-mark"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-02-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$X = 100$. $T_1$ reads $X$ and writes $X + 20$. $T_2$ reads $X$ and writes $3X$. The four steps may be mixed in any way. How many different final values of $X$ are possible?",
+    "answer": 4,
+    "solution": [
+      "$T_1$ completely first: $(100 + 20) \\cdot 3 = 360$.",
+      "$T_2$ completely first: $100 \\cdot 3 + 20 = 320$.",
+      "Both read 100, and $T_1$ writes last: 120. Both read 100, and $T_2$ writes last: 300.",
+      "360, 320, 120 and 300: 4 values. The last two are lost updates."
+    ],
+    "concept": "If both read first, only the last writer counts.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "These are the two serial ends. Mixed runs are allowed here as well."
+      },
+      {
+        "answer": 6,
+        "why": "There are 6 ways to mix the steps, but some of them end with the same value."
+      }
+    ],
+    "blocks": [
+      "trick-middle",
+      "ex-double"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-02-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$T_1$ counts the students of the second year. Then $T_2$ moves one student from the third to the second year and commits. Then $T_1$ counts again, and commits. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$T_1$ meets a phantom."
+      },
+      {
+        "l": "B",
+        "t": "Locks on all rows that $T_1$ counted first would have prevented it."
+      },
+      {
+        "l": "C",
+        "t": "Every row of the first count is unchanged at the second count."
+      },
+      {
+        "l": "D",
+        "t": "$T_1$ makes a dirty read."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "The second count is higher by one: a row has come into the set. This is a phantom, so A is true.",
+      "That student was not in the second year at the first count. So no lock on a counted row is in the way, and B is false.",
+      "The rows that were counted first have not changed: C is true.",
+      "$T_2$ had committed before $T_1$ read again, so D is false."
+    ],
+    "concept": "A phantom is a change in the set of rows, not in a row that was read.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "A lock can only sit on rows that belong to the answer. This one came later."
+      },
+      {
+        "answer": [
+          "C",
+          "D"
+        ],
+        "why": "A dirty read needs a writer that has not committed."
+      }
+    ],
+    "blocks": [
+      "trick-value-or-rows",
+      "rule-anomalies"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-02-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Fees up to 1000 are raised by 20%, fees above 1000 by 10%. The script for the lower group runs first, then the one for the higher group. The fees are 500, 850, 900, 1000 and 1200. How many of them are raised twice?",
+    "answer": 3,
+    "solution": [
+      "The first script gives 600, 1020, 1080 and 1200. The fee of 1200 is not touched yet.",
+      "1020, 1080 and 1200 are above 1000 now, so the second script raises them again.",
+      "600 stays below the limit. The old 1200 is raised once.",
+      "So 3 fees are raised twice."
+    ],
+    "concept": "A row that climbs over the limit is found again by the next script.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "The fee of 500 only climbs to 600."
+      },
+      {
+        "answer": 2,
+        "why": "The fee of exactly 1000 belongs to the lower group and climbs to 1200."
+      }
+    ],
+    "blocks": [
+      "ex-john",
+      "trick-edge"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-02-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$T_1$ cuts prices up to 500 by 10%. $T_2$ cuts prices above 500 and up to 1000 by 20%. $T_3$ cuts prices above 1000 by 30%. They run one after the other. Which order cuts every price exactly once?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$T_1$, $T_2$, $T_3$"
+      },
+      {
+        "l": "B",
+        "t": "$T_3$, $T_2$, $T_1$"
+      },
+      {
+        "l": "C",
+        "t": "$T_2$, $T_1$, $T_3$"
+      },
+      {
+        "l": "D",
+        "t": "$T_1$, $T_3$, $T_2$"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "Cut prices fall, so a row can only move into a lower range.",
+      "The lower range must be finished before a row arrives there.",
+      "So the lowest range runs first: $T_1$, $T_2$, $T_3$.",
+      "Test 1100: $T_3$ makes it 770. If $T_2$ still came, it would be cut again."
+    ],
+    "concept": "Values that fall: start with the lowest range.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "This is the order for raises. Here 1100 becomes 770, then 616."
+      },
+      {
+        "answer": "D",
+        "why": "$T_3$ comes before $T_2$, so 1100 becomes 770 and is cut again."
+      }
+    ],
+    "blocks": [
+      "trick-top-down",
+      "ex-sale"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-03-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "How many pairs of steps conflict in $w_1(X)\\; r_2(X)\\; w_2(Y)\\; r_1(Y)\\; w_1(Y)\\; r_3(X)$?",
+    "answer": 4,
+    "solution": [
+      "On $X$: $w_1$ with $r_2$, and $w_1$ with $r_3$. The two reads do not conflict.",
+      "On $Y$: $w_2$ with $r_1$, and $w_2$ with $w_1$.",
+      "$2 + 2 = 4$"
+    ],
+    "concept": "Compare each step with all later steps on its item.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "$w_1(X)$ also conflicts with $r_3(X)$, although many steps stand between them."
+      },
+      {
+        "answer": 5,
+        "why": "$r_1(Y)$ and $w_1(Y)$ belong to the same transaction."
+      }
+    ],
+    "blocks": [
+      "rule-conflict",
+      "ex-three"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-03-q02",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of these pairs of steps conflict?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$r_1(X)$ and $r_2(X)$"
+      },
+      {
+        "l": "B",
+        "t": "$r_1(X)$ and $w_2(X)$"
+      },
+      {
+        "l": "C",
+        "t": "$w_1(X)$ and $w_2(Y)$"
+      },
+      {
+        "l": "D",
+        "t": "$w_1(X)$ and $w_2(X)$"
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A: two reads never conflict.",
+      "B: the same item, two transactions, one write. They conflict.",
+      "C: different items.",
+      "D: two writes of the same item. The last one stays, so the order can be seen."
+    ],
+    "concept": "Three things must hold together: two transactions, one item, a write.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "The two reads see the same value in either order."
+      },
+      {
+        "answer": [
+          "B"
+        ],
+        "why": "Two writes conflict too: the order decides what stays."
+      }
+    ],
+    "blocks": [
+      "rule-conflict",
+      "trick-no-write"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-03-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$S = r_1(X)\\; w_2(Y)\\; w_1(X)\\; r_2(X)\\; w_1(Y)$. Which schedule is conflict equivalent to $S$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$r_1(X)\\; w_1(X)\\; w_1(Y)\\; w_2(Y)\\; r_2(X)$"
+      },
+      {
+        "l": "B",
+        "t": "$w_2(Y)\\; r_1(X)\\; w_1(X)\\; w_1(Y)\\; r_2(X)$"
+      },
+      {
+        "l": "C",
+        "t": "$w_2(Y)\\; r_2(X)\\; r_1(X)\\; w_1(X)\\; w_1(Y)$"
+      },
+      {
+        "l": "D",
+        "t": "$r_1(X)\\; w_1(X)\\; r_2(X)\\; w_2(Y)\\; w_1(Y)$"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "The conflicts of $S$: $w_1(X)$ before $r_2(X)$, and $w_2(Y)$ before $w_1(Y)$.",
+      "A turns the conflict on $Y$ round. C turns the one on $X$ round.",
+      "D keeps both, but $T_2$ now reads $X$ before it writes $Y$. That is not the program of $T_2$.",
+      "B keeps both conflicts and both programs."
+    ],
+    "concept": "Keep every conflict, and the order inside each transaction.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "The conflicts fit, but the two steps of $T_2$ have changed places. A transaction always keeps its own order."
+      },
+      {
+        "answer": "A",
+        "why": "Here $w_1(Y)$ stands before $w_2(Y)$."
+      }
+    ],
+    "blocks": [
+      "rule-equivalent",
+      "trick-one-turned"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-03-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "At least how many swaps of neighbours turn $r_2(X)\\; r_1(Y)\\; w_2(X)\\; w_1(Y)$ into the serial schedule $T_1$ then $T_2$?",
+    "answer": 3,
+    "solution": [
+      "There is no conflict, so every swap is allowed.",
+      "Each step of $T_2$ must pass every step of $T_1$ that stands behind it.",
+      "$r_2(X)$ passes $r_1(Y)$ and $w_1(Y)$, and $w_2(X)$ passes $w_1(Y)$.",
+      "One swap turns exactly one pair: $2 + 1 = 3$."
+    ],
+    "concept": "One swap turns round exactly one pair.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "It looks as if only two steps must move, but $r_2(X)$ has to pass two steps."
+      },
+      {
+        "answer": 4,
+        "why": "$w_2(X)$ stands behind $r_1(Y)$ already."
+      }
+    ],
+    "blocks": [
+      "ex-far",
+      "fig-walk"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-03-q05",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Two conflict equivalent schedules leave the same values, from every start."
+      },
+      {
+        "l": "B",
+        "t": "Two schedules that leave the same values from one start are conflict equivalent."
+      },
+      {
+        "l": "C",
+        "t": "Two neighbouring reads of the same item may change places."
+      },
+      {
+        "l": "D",
+        "t": "Two neighbouring steps of the same transaction may change places if their items differ."
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "A is true: a swap without a conflict changes neither a read value nor what stays.",
+      "B is false: from one start the numbers may agree by luck.",
+      "C is true: two reads never conflict.",
+      "D is false: the steps of one transaction always keep their order."
+    ],
+    "concept": "Conflict equivalence holds for all values, luck for one.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "The first figure of the lesson shows a schedule that is right from 0 and wrong from 50."
+      },
+      {
+        "answer": [
+          "A",
+          "C",
+          "D"
+        ],
+        "why": "Even on different items the program's own order must stay."
+      }
+    ],
+    "blocks": [
+      "rule-equivalent",
+      "fig-luck"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-04-q01",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "Which of these schedules is conflict serializable?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$r_1(X)\\; w_2(X)\\; w_1(X)\\; r_2(Y)$"
+      },
+      {
+        "l": "B",
+        "t": "$r_1(X)\\; r_2(Y)\\; w_1(Y)\\; w_2(X)$"
+      },
+      {
+        "l": "C",
+        "t": "$r_2(X)\\; w_1(X)\\; r_2(Y)\\; w_1(Y)$"
+      },
+      {
+        "l": "D",
+        "t": "$w_1(X)\\; r_2(X)\\; w_2(Y)\\; r_1(Y)$"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "A: $w_2(X)$ stands between $r_1(X)$ and $w_1(X)$. That is a circle at once.",
+      "B: $T_1$ is first on $X$, $T_2$ is first on $Y$. Circle.",
+      "D: $T_1$ is first on $X$, $T_2$ is first on $Y$. Circle.",
+      "C: $T_2$ is first on $X$ and on $Y$. Only $T_2 \\to T_1$."
+    ],
+    "concept": "With two transactions, the same one must be first on every shared item.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The two conflicts sit on different items, but they still point against each other."
+      },
+      {
+        "answer": "D",
+        "why": "$r_1(Y)$ comes after $w_2(Y)$, so $T_2$ must be first, while $X$ asks for $T_1$."
+      }
+    ],
+    "blocks": [
+      "trick-two-first",
+      "trick-sandwich"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-04-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "How many arrows does the precedence graph of $r_1(X)\\; w_2(X)\\; r_3(X)\\; w_3(Y)\\; r_4(Y)\\; w_1(Z)\\; r_4(Z)$ have?",
+    "answer": 4,
+    "solution": [
+      "$X$: $T_1 \\to T_2$ and $T_2 \\to T_3$. $r_1(X)$ and $r_3(X)$ both read.",
+      "$Y$: $T_3 \\to T_4$.",
+      "$Z$: $T_1 \\to T_4$.",
+      "4 arrows, and no circle."
+    ],
+    "concept": "Go item by item, and pass over pairs of reads.",
+    "common_wrong": [
+      {
+        "answer": 5,
+        "why": "$r_1(X)$ and $r_3(X)$ make no arrow: nobody writes."
+      },
+      {
+        "answer": 3,
+        "why": "The arrow from $Z$ joins $T_1$ and $T_4$, which stand far apart."
+      }
+    ],
+    "blocks": [
+      "rule-graph",
+      "ex-draw"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-04-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$S = w_1(X)\\; r_2(X)\\; r_3(X)\\; w_3(Y)\\; r_4(Y)$. Which serial schedules are conflict equivalent to $S$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$T_1, T_4, T_3, T_2$"
+      },
+      {
+        "l": "B",
+        "t": "$T_1, T_2, T_3, T_4$"
+      },
+      {
+        "l": "C",
+        "t": "$T_3, T_1, T_2, T_4$"
+      },
+      {
+        "l": "D",
+        "t": "$T_1, T_3, T_4, T_2$"
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "solution": [
+      "$X$: $T_1 \\to T_2$ and $T_1 \\to T_3$. $Y$: $T_3 \\to T_4$.",
+      "$T_1$ must be first, so C is out.",
+      "$T_3$ must stand before $T_4$, so A is out.",
+      "B and D keep all three arrows. $T_2$ is free after $T_1$."
+    ],
+    "concept": "All arrows must point forward in the line.",
+    "common_wrong": [
+      {
+        "answer": [
+          "B"
+        ],
+        "why": "$T_2$ has no arrow to $T_3$ or $T_4$, so it may also stand at the end."
+      },
+      {
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "$T_3$ reads the $X$ that $T_1$ wrote. It cannot be first."
+      }
+    ],
+    "blocks": [
+      "rule-order",
+      "ex-free"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-04-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "To how many serial schedules is $r_1(X)\\; w_3(X)\\; r_2(Y)\\; w_3(Y)\\; r_4(Z)$ conflict equivalent?",
+    "answer": 8,
+    "solution": [
+      "The arrows: $T_1 \\to T_3$ and $T_2 \\to T_3$.",
+      "$T_1$, $T_2$, $T_3$ alone: $T_3$ is last, and $T_1$, $T_2$ may stand either way. 2 orders.",
+      "$T_4$ has no arrow. It fits into 4 places of each order.",
+      "$2 \\cdot 4 = 8$"
+    ],
+    "concept": "A transaction without arrows may stand anywhere.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "$T_4$ belongs to the schedule too, and it can stand in 4 places."
+      },
+      {
+        "answer": 24,
+        "why": "That would be all $4!$ orders, but $T_3$ must come after $T_1$ and $T_2$."
+      }
+    ],
+    "blocks": [
+      "ex-free",
+      "rule-order"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-04-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$T_1$: $r_1(X)\\; w_1(Y)$ and $T_2$: $r_2(X)\\; w_2(Y)$. How many of the 6 ways to mix them are conflict serializable?",
+    "answer": 6,
+    "solution": [
+      "$X$ is only read, so it gives no conflict.",
+      "On $Y$ there is one conflict: $w_1(Y)$ and $w_2(Y)$.",
+      "One conflict is one arrow, and one arrow is never a circle.",
+      "All 6 are right."
+    ],
+    "concept": "A circle needs at least two conflicts.",
+    "common_wrong": [
+      {
+        "answer": 4,
+        "why": "This is the answer when both items are written. Here $X$ is only read."
+      },
+      {
+        "answer": 2,
+        "why": "The first steps conflict with nothing, so mixed runs are right too."
+      }
+    ],
+    "blocks": [
+      "ex-writers",
+      "trick-ends"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-05-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "$T_1$ has 2 steps and $T_2$ has 5. How many schedules of the two are there?",
+    "answer": 21,
+    "solution": [
+      "There are 7 places in the schedule.",
+      "Choose the 2 places for $T_1$: $\\binom{7}{2} = \\frac{7 \\cdot 6}{2} = 21$."
+    ],
+    "concept": "A schedule is fixed by the places of one transaction.",
+    "common_wrong": [
+      {
+        "answer": 10,
+        "why": "This multiplies the lengths. The steps choose places among all 7."
+      },
+      {
+        "answer": 5040,
+        "why": "$7!$ would let the steps of one program change their order."
+      }
+    ],
+    "blocks": [
+      "rule-all",
+      "trick-places"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-05-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "Three transactions have 1, 2 and 2 steps. How many of their schedules are not serial?",
+    "answer": 24,
+    "solution": [
+      "All: $\\frac{5!}{1!\\;2!\\;2!} = \\frac{120}{4} = 30$.",
+      "Serial: $3! = 6$.",
+      "$30 - 6 = 24$"
+    ],
+    "concept": "All schedules minus $k!$ serial ones.",
+    "common_wrong": [
+      {
+        "answer": 30,
+        "why": "The serial schedules are still in this number."
+      },
+      {
+        "answer": 28,
+        "why": "With three transactions there are 6 serial orders, not 2."
+      }
+    ],
+    "blocks": [
+      "ex-three-of-two",
+      "trick-minus-serial"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-05-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$T_1$: $r_1(X)\\; w_1(X)\\; r_1(Z)$ and $T_2$: $r_2(X)\\; w_2(X)$. How many schedules are conflict serializable?",
+    "answer": 4,
+    "solution": [
+      "$T_1$ first on $X$: $w_1(X)$ before $r_2(X)$. Only $r_1(Z)$ is free, and it has 3 places among the steps of $T_2$.",
+      "$T_2$ first on $X$: $w_2(X)$ before $r_1(X)$. That is the serial run, 1 schedule.",
+      "$3 + 1 = 4$ of 10."
+    ],
+    "concept": "Count both directions, and look for free steps.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "These are the serial ones. $r_1(Z)$ can still move without a conflict."
+      },
+      {
+        "answer": 6,
+        "why": "With $T_2$ first, nothing is free: $r_1(X)$ starts $T_1$ and $w_2(X)$ ends $T_2$."
+      }
+    ],
+    "blocks": [
+      "ex-wall",
+      "trick-last-first"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-05-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$T_1$: $r_1(A)\\; w_1(A)\\; r_1(B)\\; w_1(B)$ and $T_2$: $r_2(C)\\; r_2(B)\\; w_2(B)$. How many schedules are conflict serializable?",
+    "answer": 15,
+    "solution": [
+      "Only $B$ is shared.",
+      "$T_1$ first: $w_1(B)$ before $r_2(B)$. All of $T_1$ stands before $r_2(B)$, and $r_2(C)$ is free: 5 places.",
+      "$T_2$ first: $w_2(B)$ before $r_1(B)$. All of $T_2$ stands before $r_1(B)$, and it mixes freely with $r_1(A)\\; w_1(A)$: $\\binom{5}{2} = 10$.",
+      "$5 + 10 = 15$ of 35."
+    ],
+    "concept": "One shared item gives one condition for each direction.",
+    "common_wrong": [
+      {
+        "answer": 11,
+        "why": "With $T_1$ first there is more than one schedule, because $r_2(C)$ stands before the conflict and is free."
+      },
+      {
+        "answer": 35,
+        "why": "This is the number of all schedules."
+      }
+    ],
+    "blocks": [
+      "ex-corner",
+      "trick-sort"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-05-q05",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Two transactions with at least two steps each are given. Which statements are true for **every** two such programs?",
+    "options": [
+      {
+        "l": "A",
+        "t": "If they share no item, every schedule is conflict serializable."
+      },
+      {
+        "l": "B",
+        "t": "Every schedule that is not serial is not conflict serializable."
+      },
+      {
+        "l": "C",
+        "t": "If they share exactly one item, every schedule is conflict serializable."
+      },
+      {
+        "l": "D",
+        "t": "At least two of their schedules are conflict serializable."
+      }
+    ],
+    "answer": [
+      "A",
+      "D"
+    ],
+    "solution": [
+      "A is true: without a shared item there is no conflict, so no circle.",
+      "B is false: with free steps, mixed schedules can be right as well.",
+      "C is false: $r_1(X)\\; w_2(X)\\; w_1(X)\\; r_2(X)$ uses one item only, and it has a circle.",
+      "D is true: the two serial schedules are always right."
+    ],
+    "concept": "Serial schedules are always serializable; mixed ones may be.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A",
+          "B",
+          "D"
+        ],
+        "why": "Look at the figure with the walls: 8 are right, and only 2 of them are serial."
+      },
+      {
+        "answer": [
+          "D"
+        ],
+        "why": "Without a common item nothing can go wrong, so every mix is right."
+      }
+    ],
+    "blocks": [
+      "rule-count",
+      "ex-late-item"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-06-q01",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "$S = w_1(X)\\; r_2(X)\\; w_2(X)\\; r_3(X)$. To which serial order is $S$ view equivalent?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$T_1, T_3, T_2$"
+      },
+      {
+        "l": "B",
+        "t": "$T_1, T_2, T_3$"
+      },
+      {
+        "l": "C",
+        "t": "$T_3, T_1, T_2$"
+      },
+      {
+        "l": "D",
+        "t": "to none"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Look back from each read: $T_2$ reads from $T_1$, and $T_3$ reads from $T_2$.",
+      "The final write of $X$ belongs to $T_2$.",
+      "Only $T_1, T_2, T_3$ gives the same.",
+      "With $T_1, T_3, T_2$, $T_3$ would read from $T_1$."
+    ],
+    "concept": "Every read must get its value from the same write.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Here $T_3$ would read the value of $T_1$, not of $T_2$."
+      },
+      {
+        "answer": "D",
+        "why": "$S$ is itself the serial order $T_1, T_2, T_3$."
+      }
+    ],
+    "blocks": [
+      "rule-view",
+      "trick-look-back"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-06-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "To how many serial orders is $r_1(X)\\; w_2(X)\\; w_3(X)\\; w_4(X)$ view equivalent?",
+    "answer": 2,
+    "solution": [
+      "$T_1$ gets the first value, so it stands before all writers: first place.",
+      "The final write belongs to $T_4$: last place.",
+      "Nobody reads the values of $T_2$ and $T_3$, so these two may stand either way.",
+      "2 orders. Only one of them is conflict equivalent."
+    ],
+    "concept": "Covered writes that nobody reads have no fixed order.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "This is the number of conflict equivalent orders. The order of $T_2$ and $T_3$ cannot be seen."
+      },
+      {
+        "answer": 6,
+        "why": "$T_4$ must stay last, because its value stays."
+      }
+    ],
+    "blocks": [
+      "trick-fix-ends",
+      "ex-circle"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-06-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "What is true for $S = r_1(X)\\; w_2(X)\\; w_1(X)$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It is conflict serializable and view serializable."
+      },
+      {
+        "l": "B",
+        "t": "It is conflict serializable, but not view serializable."
+      },
+      {
+        "l": "C",
+        "t": "It is view serializable, but not conflict serializable."
+      },
+      {
+        "l": "D",
+        "t": "It is neither of the two."
+      }
+    ],
+    "answer": "D",
+    "solution": [
+      "$w_2(X)$ stands between two steps of $T_1$: a circle, so A and B are out.",
+      "There is a blind write, $w_2(X)$, so the view must be checked.",
+      "$T_1$ gets the first value: $T_1$ before $T_2$. The final write belongs to $T_1$: $T_1$ after $T_2$.",
+      "No order fits, so it is neither."
+    ],
+    "concept": "A blind write makes a harmless circle possible, not certain.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "This would need a third transaction whose write covers the other two."
+      },
+      {
+        "answer": "B",
+        "why": "That does not exist: conflict serializable is always view serializable."
+      }
+    ],
+    "blocks": [
+      "trick-blind",
+      "ex-circle"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-06-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Every conflict serializable schedule is view serializable."
+      },
+      {
+        "l": "B",
+        "t": "Every view serializable schedule is conflict serializable."
+      },
+      {
+        "l": "C",
+        "t": "If every transaction reads an item before it writes it, the two properties are the same."
+      },
+      {
+        "l": "D",
+        "t": "A schedule that is view but not conflict serializable has a blind write."
+      }
+    ],
+    "answer": [
+      "A",
+      "C",
+      "D"
+    ],
+    "solution": [
+      "A is true: swaps without a conflict change nothing that can be seen.",
+      "B is false: $r_1(X)\\; w_2(X)\\; w_1(X)\\; w_3(X)$ is the counterexample.",
+      "C is true: without blind writes the view fixes the order of all conflicts.",
+      "D is true: it says the same as C from the other side."
+    ],
+    "concept": "Conflict serializable lies inside view serializable, and blind writes fill the gap.",
+    "common_wrong": [
+      {
+        "answer": [
+          "A"
+        ],
+        "why": "C and D say the same thing in two ways, and both hold."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "The other direction fails when a blind write covers a circle."
+      }
+    ],
+    "blocks": [
+      "rule-inside",
+      "trick-blind"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-06-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$T_1$: $r_1(X)\\; w_1(X)$ and $T_2$: $w_2(X)$ are mixed in any way. After them, $T_3$: $w_3(X)$ runs. How many of the 3 schedules are view serializable?",
+    "answer": 3,
+    "solution": [
+      "$w_2$ before $r_1$: the serial order $T_2, T_1, T_3$.",
+      "$w_2$ after $w_1$: the serial order $T_1, T_2, T_3$.",
+      "$w_2$ between $r_1$ and $w_1$: a circle, but $T_1$ got the first value, and $w_3$ covers the rest. View equivalent to $T_1, T_2, T_3$.",
+      "All 3."
+    ],
+    "concept": "A last blind write hides the order of the writes before it.",
+    "common_wrong": [
+      {
+        "answer": 2,
+        "why": "This counts the conflict serializable ones. The third schedule is still view serializable."
+      }
+    ],
+    "blocks": [
+      "ex-circle",
+      "trick-covered"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-07-q01",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$w_1(A)\\; r_2(A)\\; w_2(B)\\; w_3(B)\\; r_4(B)\\; r_5(A)$. All five are still running, and $T_1$ aborts. How many **other** transactions must be rolled back?",
+    "answer": 2,
+    "solution": [
+      "$T_1$ has written $A$. $T_2$ and $T_5$ have read it.",
+      "$T_2$ has written $B$, but $T_3$ wrote over it before $T_4$ read.",
+      "So $T_4$ has the value of $T_3$ and is safe.",
+      "$T_2$ and $T_5$: 2."
+    ],
+    "concept": "The nearest write before a read decides from whom it comes.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "$T_4$ reads $B$ from $T_3$, not from $T_2$."
+      },
+      {
+        "answer": 1,
+        "why": "$T_5$ reads $A$ late, but still from $T_1$."
+      }
+    ],
+    "blocks": [
+      "rule-fall",
+      "ex-overwritten"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-07-q02",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "$w_1(X)\\; r_2(X)\\; w_2(Y)\\; r_3(Y)\\; w_3(Z)\\; r_4(Z)\\; r_5(X)$. All are still running, and $T_2$ aborts. Which others must be rolled back?",
+    "options": [
+      {
+        "l": "A",
+        "t": "$T_1$"
+      },
+      {
+        "l": "B",
+        "t": "$T_3$"
+      },
+      {
+        "l": "C",
+        "t": "$T_4$"
+      },
+      {
+        "l": "D",
+        "t": "$T_5$"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "solution": [
+      "$T_2$ has written $Y$, and $T_3$ has read it.",
+      "$T_3$ has written $Z$, and $T_4$ has read it.",
+      "$T_5$ has read the $X$ of $T_1$, and $T_1$ is well.",
+      "$T_1$ has read nothing. So $T_3$ and $T_4$."
+    ],
+    "concept": "The abort spreads forward along the reads, never backward.",
+    "common_wrong": [
+      {
+        "answer": [
+          "B"
+        ],
+        "why": "$T_4$ depends on $T_2$ through $T_3$."
+      },
+      {
+        "answer": [
+          "A",
+          "B",
+          "C"
+        ],
+        "why": "$T_1$ gave a value to $T_2$, it did not take one."
+      }
+    ],
+    "blocks": [
+      "rule-fall",
+      "ex-long-chain"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-07-q03",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "What is $r_1(X)\\; w_1(X)\\; r_2(X)\\; w_2(Y)\\; c_1\\; c_2$?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Strict"
+      },
+      {
+        "l": "B",
+        "t": "Cascadeless, but not strict"
+      },
+      {
+        "l": "C",
+        "t": "Recoverable, but not cascadeless"
+      },
+      {
+        "l": "D",
+        "t": "Not recoverable"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "$T_2$ reads the $X$ of $T_1$.",
+      "$c_1$ stands behind this read: not cascadeless, so not strict.",
+      "$c_1$ stands before $c_2$: recoverable."
+    ],
+    "concept": "Find the writer's commit: before the read, after it, or after the reader's commit.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "The read is dirty: $T_1$ has not committed when $T_2$ reads."
+      },
+      {
+        "answer": "D",
+        "why": "The commits stand in the right order."
+      }
+    ],
+    "blocks": [
+      "rule-classes",
+      "trick-three-places"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-07-q04",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "In every schedule, each transaction ends with its commit. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Every conflict serializable schedule is recoverable."
+      },
+      {
+        "l": "B",
+        "t": "Every serial schedule is strict."
+      },
+      {
+        "l": "C",
+        "t": "Every strict schedule is cascadeless."
+      },
+      {
+        "l": "D",
+        "t": "Every strict schedule is conflict serializable."
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "solution": [
+      "A is false: $w_1(X)\\; r_2(X)\\; c_2\\; w_1(Y)\\; c_1$ has no circle, and $T_2$ commits too early.",
+      "B is true: in a serial schedule, every writer has ended before the next transaction begins.",
+      "C is true: strict forbids dirty reads, and cascadeless asks for no more than that.",
+      "D is false: $r_1(X)\\; r_2(Y)\\; w_2(X)\\; c_2\\; w_1(Y)\\; c_1$ is strict and has a circle."
+    ],
+    "concept": "The three classes lie inside each other; serializable stands apart.",
+    "common_wrong": [
+      {
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "Strict looks at commits, not at the order of the conflicts."
+      },
+      {
+        "answer": [
+          "C"
+        ],
+        "why": "One after the other, nothing dirty can ever be touched."
+      }
+    ],
+    "blocks": [
+      "rule-classes",
+      "ex-circle-strict"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-12-07-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "$w_1(X)\\; r_2(X)\\; r_3(X)\\; w_4(Y)$ is followed by the four commits. In how many orders can the commits stand so that the schedule is recoverable?",
+    "answer": 8,
+    "solution": [
+      "$T_2$ and $T_3$ have read from $T_1$: $c_1$ stands before $c_2$ and before $c_3$.",
+      "For $c_1$, $c_2$, $c_3$ that leaves 2 orders.",
+      "$c_4$ depends on nobody and fits into 4 places of each.",
+      "$2 \\cdot 4 = 8$"
+    ],
+    "concept": "Only a read of a foreign value orders two commits.",
+    "common_wrong": [
+      {
+        "answer": 24,
+        "why": "All $4!$ orders would be allowed only if nobody had read a foreign value."
+      },
+      {
+        "answer": 2,
+        "why": "$T_4$ commits as well, and it may do so at any moment."
+      }
+    ],
+    "blocks": [
+      "ex-commit-orders",
+      "rule-late"
+    ],
+    "source": "nexora"
+  }
+]

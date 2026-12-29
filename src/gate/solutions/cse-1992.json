@@ -178,7 +178,8 @@
       "pitfalls": [
         "A taken branch flushes the buffer, so the gain is not perfect."
       ],
-      "verification": "Matches the BIU/EU split of the 8086, the classic example of instruction prefetch."
+      "verification": "Matches the BIU/EU split of the 8086, the classic example of instruction prefetch.",
+      "shortcut": "A buffer filled ahead means: fetch and execute at the same time, as two stages. Write “fetching overlaps with execution”.\n\n- **Works when:** the question asks why it is faster at all.\n- **Fails when:** a jump comes. Then the prefetched instructions are thrown away and nothing is saved."
     },
     "cse-1992-a-1-ix": {
       "approach": "With edges already sorted, Kruskal is just $m$ union-find operations; with union by rank and path compression this is near-linear.",
@@ -245,7 +246,8 @@
       "pitfalls": [
         "Strobe-only (one-way) control gives no confirmation, which is the problem handshaking solves."
       ],
-      "verification": "Standard two-wire (request/acknowledge) handshake as in parallel I/O interfaces."
+      "verification": "Standard two-wire (request/acknowledge) handshake as in parallel I/O interfaces.",
+      "shortcut": "Two signals, two directions: whoever sends waits for an **answer** before the next item. “Acknowledgement” is the word to write.\n\n- **Works when:** there are wires or messages in both directions.\n- **Fails when:** there is only one wire one way, as with start and stop bits. There nobody can answer."
     },
     "cse-1992-a-1-vi": {
       "approach": "Expanding opcodes: unused opcode patterns at each level are extended with the next address field. Count leftover patterns level by level.",
@@ -275,7 +277,8 @@
       "pitfalls": [
         "The paper prints \"32 two-address\" twice; 32 two-address instructions are impossible with 8 patterns, so it must be 32 one-address instructions."
       ],
-      "verification": "Total check: $5\\cdot2^8+32\\cdot2^4+256=1280+512+256=2048=2^{11}$."
+      "verification": "Total check: $5\\cdot2^8+32\\cdot2^4+256=1280+512+256=2048=2^{11}$.",
+      "shortcut": "Read it as 5 two-address and 32 **one**-address instructions, the usual reading of the misprint. $2^{11} - 5 \\cdot 2^8 - 32 \\cdot 2^4 = 256$.\n\n- **Works when:** the second kind has one address of 4 bits.\n- **Fails when:** both kinds really had two addresses: 37 would not fit into 8 codes."
     },
     "cse-1992-a-1-vii": {
       "approach": "Pass one must know the size of every statement to assign addresses; macro calls only reveal their size once expanded.",
@@ -1992,7 +1995,8 @@
       "pitfalls": [
         "If a read miss is charged as cache look-up + memory ($550$ ns), $t_r = 45 + 55 = 100$ and $t_{avg} = 80 + 100 = 180$ ns — state the assumption."
       ],
-      "verification": "Bounds: all-cache would be 50 ns, all-memory 500 ns; $176$ lies between and is pulled up by the 20% writes ($100$ ns of it)."
+      "verification": "Bounds: all-cache would be 50 ns, all-memory 500 ns; $176$ lies between and is pulled up by the 20% writes ($100$ ns of it).",
+      "shortcut": "Send 1000 requests: 720 read hits of 50, 80 read misses of 500, 200 writes of 500. $36000 + 40000 + 100000 = 176000$, so 176 ns.\n\n- **Works when:** a write always takes the time of memory (write-through).\n- **Fails when:** a read miss pays for the cache as well. Then it costs 550, and the average is 180 ns."
     },
     "cse-1992-b-5-b": {
       "approach": "Connect the highest-priority device to the highest-priority line (A→INTR1, B→INTR2, C→INTR3). Gate each request with a bit of the interrupt mask register, then let a priority network pass only the highest unmasked request and raise INT to the CPU.",
@@ -2152,7 +2156,8 @@
       "pitfalls": [
         "A daisy chain uses one shared request line and no mask register — not what the question describes."
       ],
-      "verification": "Checked all three single-request cases: each sets only its own grant; with two requests the higher-priority grant wins."
+      "verification": "Checked all three single-request cases: each sets only its own grant; with two requests the higher-priority grant wins.",
+      "shortcut": "Three layers: mask each request, block it by every stronger one that is left, OR all for INT. $G_C = \\overline{I_1}\\,\\overline{I_2}\\,I_3$.\n\n- **Works when:** the priorities are fixed.\n- **Fails when:** priorities rotate. Then the blocking terms must change with the last device served."
     },
     "cse-1992-b-6-a": {
       "approach": "Split the 1 MB space into four 256 KB quadrants with $A_{19}A_{18}$ — each big device (256 KB EPROM, 256 KB RAM) then needs exactly one decoder output, and the small EERAM and I/O share one quadrant with partial decoding. This minimises decoding logic.",
@@ -2193,7 +2198,8 @@
         "Fully decoding the 1 KB EERAM and 16 I/O addresses on all 20 lines — legal but needs far more logic than the question wants.",
         "Taking the RAM chip literally as 6 K × 8."
       ],
-      "verification": "Sizes check: quadrant 01 holds $4\\times 2^{16} = 2^{18}$ bytes = 256 KB; EERAM $4\\times 2^{8} = 2^{10}$ = 1 KB; I/O $2^4 = 16$ ports; no two chip selects can be active at once because each is gated by a distinct decoder output."
+      "verification": "Sizes check: quadrant 01 holds $4\\times 2^{16} = 2^{18}$ bytes = 256 KB; EERAM $4\\times 2^{8} = 2^{10}$ = 1 KB; I/O $2^4 = 16$ ports; no two chip selects can be active at once because each is gated by a distinct decoder output.",
+      "shortcut": "Sizes in hex: 256K is 40000. So the first two bits cut 1 MB into four parts: EPROM, RAM, and the third part for the small things. Every chip begins at a multiple of its size.\n\n- **Works when:** all sizes are powers of two.\n- **Fails when:** a chip must stand at a given address. Then this one goes first."
     },
     "cse-1992-b-6-b": {
       "approach": "Compare the access time the CPU gives (two clock cycles) with the EERAM read and write times, then stretch only EERAM cycles by pulling the 8085-style READY line low for the required number of wait states, counted by a small counter.",
@@ -2885,7 +2891,8 @@
         "value": "(i) virtual records / logical parent–child pointers instead of duplicate segments; (ii) each record stored once and shared through owner–member set links (pointers); (iii) normalization (decomposition into normal forms)",
         "matchesKey": true
       },
-      "verification": "Each answer names the mechanism by which a single fact is stored in exactly one place in that model."
+      "verification": "Each answer names the mechanism by which a single fact is stored in exactly one place in that model.",
+      "shortcut": "Ask for each model what stands in the place of the second copy: a pointer in the tree (virtual record), one shared record with several owners in the network, and in tables a split with equal values (normalization).\n\n- **Works when:** the question asks how a model avoids storing a fact twice.\n- **Fails when:** it asks how a model finds related data. Then the network answer is still links, but the relational answer is a join."
     },
     "cse-1992-b-13-b": {
       "approach": "Select Rama's liked snacks from LIKES, keep only the SNACKS column, join with SERVES on SNACKS, and project HOTEL. FREQUENTS is not needed.",
@@ -2919,7 +2926,8 @@
       "pitfalls": [
         "Joining LIKES directly without projecting away CUSTOMER first is still correct here, but joining FREQUENTS would wrongly restrict to hotels Rama visits."
       ],
-      "verification": "Each output hotel h has a tuple (h, s) in SERVES with (Rama, s) in LIKES, and every such h appears — exactly the query."
+      "verification": "Each output hotel h has a tuple (h, s) in SERVES with (Rama, s) in LIKES, and every such h appears — exactly the query.",
+      "shortcut": "Shown: $HOTEL$ in $SERVES$. Known: Rama in $LIKES$. They touch at $SNACKS$: $\\pi_{HOTEL}(SERVES \\bowtie \\sigma_{CUSTOMER = Rama}(LIKES))$. $FREQUENTS$ is a trap.\n\n- **Works when:** you ask which tables lie **between** the two ends.\n- **Fails when:** you join $FREQUENTS$ too. Then only hotels that Rama visits would be left."
     },
     "cse-1992-b-14-a": {
       "approach": "Pair every element with its inverse. Elements that are not self-inverse come in pairs, so the number of self-inverse elements has the same parity as $|G|$, i.e. even; since $e$ is one of them, there is another.",

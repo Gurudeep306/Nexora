@@ -1,0 +1,59 @@
+{
+  "kind": "database",
+  "view": "calculus/all",
+  "title": "All pass, or nobody fails",
+  "hint": "What is true when the table is empty?",
+  "wide": true,
+  "data": {
+    "label": "Table",
+    "ask": [
+      {
+        "name": "five fares",
+        "tables": {
+          "fare": {
+            "of": "fare",
+            "cols": "train_no amount",
+            "keep": [
+              "29101-CC",
+              "29205-3A",
+              "29206-3A",
+              "29311-SL",
+              "29417-2A"
+            ]
+          }
+        },
+        "table": "fare",
+        "test": "t.amount ≥ 400"
+      },
+      {
+        "name": "from Delhi only",
+        "tables": {
+          "fare": {
+            "of": "fare",
+            "cols": "train_no amount",
+            "keep": [
+              "29101-CC",
+              "29205-3A",
+              "29417-2A",
+              "29417-3A"
+            ]
+          }
+        },
+        "table": "fare",
+        "test": "t.amount ≥ 400"
+      },
+      {
+        "name": "no row",
+        "tables": {
+          "fare": {
+            "of": "fare",
+            "cols": "train_no amount",
+            "keep": []
+          }
+        },
+        "table": "fare",
+        "test": "t.amount ≥ 400"
+      }
+    ]
+  }
+}

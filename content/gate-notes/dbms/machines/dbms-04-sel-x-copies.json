@@ -1,0 +1,19 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "How many different prices?",
+  "data": {
+    "tables": {
+      "fare": {
+        "of": "fare",
+        "cols": "train_no amount"
+      }
+    },
+    "ask": [
+      {
+        "name": "amount",
+        "expr": "π[amount](fare)"
+      }
+    ]
+  }
+}

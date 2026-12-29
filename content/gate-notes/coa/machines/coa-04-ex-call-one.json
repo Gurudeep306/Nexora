@@ -1,0 +1,26 @@
+{
+ "kind": "computer",
+ "view": "modes/call",
+ "title": "SP after one call",
+ "data": {
+  "start": {
+   "pc": 800,
+   "sp": 6000
+  },
+  "order": {
+   "grows": "down",
+   "sp": "top"
+  },
+  "call": 4,
+  "pc": 2,
+  "psw": 2,
+  "tries": [
+   {
+    "name": "one call",
+    "todo": [
+     "1200"
+    ]
+   }
+  ]
+ }
+}

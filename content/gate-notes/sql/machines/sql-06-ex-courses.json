@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Every course of CS, by counting",
+  "hint": "(roll, course_id) is the key, so nobody is counted twice for a course.",
+  "data": {
+    "db": "college",
+    "sql": "SELECT roll\nFROM enrolled\nWHERE course_id IN ('C1', 'C2', 'C3')\nGROUP BY roll\nHAVING count(*) = 3"
+  }
+}

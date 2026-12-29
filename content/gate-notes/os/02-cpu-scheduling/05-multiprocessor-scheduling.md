@@ -20,7 +20,7 @@ sources:
   - "Graham, Bounds for certain multiprocessing anomalies, Bell System Tech. J. 45 (1966); Bounds on multiprocessing timing anomalies, SIAM J. Appl. Math. 17 (1969): 2 − 1/m bound for list scheduling and the 4/3 − 1/(3m) bound for LPT."
   - "Ousterhout, Scheduling techniques for concurrent systems, ICDCS 1982 (coscheduling, the slot matrix)."
   - "PYQs: src/gate/questions.json (cse-2007-cs-16) with the verified solution in src/gate/solutions/cse-2007.json; key re-derived in ch2_l05_multiprocessor.py."
-updated: "2026-12-03"
+updated: "2026-12-29"
 ---
 
 Your phone probably has eight cores. So it can really run eight things at the same instant. With one CPU, the scheduler asked one question: **who** is next? Now there is a second one: **where**?
@@ -981,6 +981,15 @@ schedule cannot end before that job's length.
 
 :::viz{#lpt-viz spec="os-mp-lpt" mode="animate" depth="standard"}
 :::
+
+Now give out the jobs yourself. Change the order of the list, the number of cores, or the jobs.
+
+:::machine{#fig-cores spec="os-02-cores" depth="quick"}
+:::
+
+- **Six jobs:** in the given order the last one ends at 11. With the longest first it ends at 9.
+- **Longest first is not best:** here the given order ends at 9, and the longest first only at 11. LPT is a good rule, not a perfect one.
+- **One giant:** a fourth core does not help. The longest job alone needs 12.
 
 ::::example{#ex-list level="easy" title="List scheduling in the given order" depth="standard"}
 Three CPUs and six jobs, listed J1 2, J2 3, J3 4, J4 6, J5 2, J6 7. Apply list scheduling in the given

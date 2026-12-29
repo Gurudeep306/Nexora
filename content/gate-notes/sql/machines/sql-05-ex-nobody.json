@@ -1,0 +1,31 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "The passenger who paid nothing",
+  "hint": "Zoya Sheikh has no booking.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "JOIN",
+      "LEFT JOIN"
+    ],
+    "asks": {
+      "a": "SELECT name, paid\nFROM passenger\n  JOIN (\n    SELECT b.pid, sum(y.amount) AS paid\n    FROM booking b JOIN payment y USING (pnr)\n    GROUP BY b.pid\n  ) AS m USING (pid)\nWHERE pid >= 6\nORDER BY pid",
+      "b": "SELECT name, coalesce(paid, 0) AS paid\nFROM passenger\n  LEFT JOIN (\n    SELECT b.pid, sum(y.amount) AS paid\n    FROM booking b JOIN payment y USING (pnr)\n    GROUP BY b.pid\n  ) AS m USING (pid)\nWHERE pid >= 6\nORDER BY pid"
+    },
+    "lit": [
+      [
+        "JOIN"
+      ],
+      [
+        "LEFT JOIN",
+        "coalesce(paid, 0)"
+      ]
+    ],
+    "say": [
+      "The folded table has no row for Zoya: a group without rows does not exist.",
+      "LEFT JOIN keeps every passenger. coalesce writes 0 for the missing total.",
+      "Put the table that must stay complete on the left."
+    ]
+  }
+}

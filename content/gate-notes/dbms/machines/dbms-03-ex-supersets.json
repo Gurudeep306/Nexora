@@ -1,0 +1,114 @@
+{
+  "kind": "database",
+  "view": "intro/rows",
+  "title": "Every superset of the key",
+  "data": {
+    "steps": [
+      {
+        "title": "K is the only candidate key",
+        "why": "R(K, X, Y). A superkey must hold K. X and Y may join or stay away.",
+        "tables": [
+          {
+            "name": "superkeys",
+            "cols": [
+              "set",
+              "K",
+              "X",
+              "Y"
+            ],
+            "rows": [
+              [
+                "K",
+                "in",
+                "–",
+                "–"
+              ]
+            ],
+            "now": [
+              "K"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "X joins or not",
+        "why": "Two ways so far.",
+        "result": "2",
+        "tables": [
+          {
+            "name": "superkeys",
+            "cols": [
+              "set",
+              "K",
+              "X",
+              "Y"
+            ],
+            "rows": [
+              [
+                "K",
+                "in",
+                "–",
+                "–"
+              ],
+              [
+                "KX",
+                "in",
+                "in",
+                "–"
+              ]
+            ],
+            "now": [
+              "KX"
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Y joins or not",
+        "why": "Each of the two ways splits again.",
+        "result": "2 · 2 = 4 superkeys",
+        "tables": [
+          {
+            "name": "superkeys",
+            "cols": [
+              "set",
+              "K",
+              "X",
+              "Y"
+            ],
+            "rows": [
+              [
+                "K",
+                "in",
+                "–",
+                "–"
+              ],
+              [
+                "KX",
+                "in",
+                "in",
+                "–"
+              ],
+              [
+                "KY",
+                "in",
+                "–",
+                "in"
+              ],
+              [
+                "KXY",
+                "in",
+                "in",
+                "in"
+              ]
+            ],
+            "now": [
+              "KY",
+              "KXY"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

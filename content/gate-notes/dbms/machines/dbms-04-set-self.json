@@ -1,0 +1,38 @@
+{
+  "kind": "database",
+  "view": "algebra/rows",
+  "title": "A table meets its own copy",
+  "hint": "Leave the second test out: who pairs with whom then?",
+  "wide": true,
+  "data": {
+    "tables": {
+      "passenger": {
+        "of": "passenger",
+        "cols": "pid name",
+        "keep": [
+          "1",
+          "2",
+          "3",
+          "6"
+        ]
+      }
+    },
+    "label": "Pairs with",
+    "ask": [
+      {
+        "name": "same name, other pid",
+        "expr": "ρ[p1](passenger) ⋈[p1.name = p2.name ∧ p1.pid ≠ p2.pid] ρ[p2](passenger)"
+      },
+      {
+        "name": "same name only",
+        "expr": "ρ[p1](passenger) ⋈[p1.name = p2.name] ρ[p2](passenger)",
+        "end": "Every row has met itself, so every name is here."
+      },
+      {
+        "name": "same name, smaller pid",
+        "expr": "ρ[p1](passenger) ⋈[p1.name = p2.name ∧ p1.pid < p2.pid] ρ[p2](passenger)",
+        "end": "Each pair stands here once."
+      }
+    ]
+  }
+}

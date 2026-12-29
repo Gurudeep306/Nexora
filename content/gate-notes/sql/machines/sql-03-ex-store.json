@@ -1,0 +1,33 @@
+{
+  "kind": "sql",
+  "view": "change/script",
+  "title": "What fits into numeric(6, 2)?",
+  "hint": "6 digits in all, 2 of them behind the point.",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE price (id integer PRIMARY KEY, amount numeric(6, 2)); INSERT INTO price VALUES (1, 99.5);",
+    "script": [
+      "INSERT INTO price VALUES (2, 12.345)",
+      "INSERT INTO price VALUES (3, 9999.99)",
+      "INSERT INTO price VALUES (4, 10000)"
+    ],
+    "watch": {
+      "price": "SELECT * FROM price ORDER BY id"
+    },
+    "start": "One price. It is shown with two digits behind the point.",
+    "say": [
+      [
+        "One digit too many behind the point",
+        "It is rounded, without a word."
+      ],
+      [
+        "The largest price",
+        "Four digits before the point and two behind it."
+      ],
+      [
+        "One digit too many in front",
+        "This would change the number, so PostgreSQL refuses."
+      ]
+    ]
+  }
+}

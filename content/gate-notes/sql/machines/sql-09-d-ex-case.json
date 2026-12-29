@@ -1,0 +1,33 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "Two rises in one statement",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE emp (id integer PRIMARY KEY, pay integer);\nINSERT INTO emp VALUES (1, 300), (2, 450), (3, 700);",
+    "script": [
+      "UPDATE emp\nSET pay = CASE\n  WHEN pay < 500 THEN pay + 200\n  ELSE pay + 50\nEND"
+    ],
+    "watch": {
+      "emp": "SELECT * FROM emp ORDER BY id"
+    },
+    "start": "Under 500 there is 200 more, for all others 50.",
+    "say": [
+      {
+        "title": "Each row takes one branch",
+        "why": "CASE looks at the old pay. 450 becomes 650 and is not asked again.",
+        "read": {
+          "title": "Which branch?",
+          "why": "300 and 450 are under 500. 700 is not.",
+          "cells": [
+            "emp:1:pay",
+            "emp:2:pay"
+          ],
+          "lit": [
+            "pay < 500"
+          ]
+        }
+      }
+    ]
+  }
+}

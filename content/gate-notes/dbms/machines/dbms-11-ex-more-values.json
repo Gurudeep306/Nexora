@@ -1,0 +1,14 @@
+{
+  "kind": "database",
+  "view": "processing/match",
+  "title": "Values without a partner",
+  "data": {
+    "r": "r",
+    "s": "s",
+    "on": "C",
+    "nr": 80,
+    "ns": 70,
+    "vr": 4,
+    "vs": 7
+  }
+}
