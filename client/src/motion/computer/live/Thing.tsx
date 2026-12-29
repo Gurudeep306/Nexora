@@ -97,22 +97,10 @@ function roomy(spots: Spot[], wide: (id: string) => number, first: (id: string) 
   return kept
 }
 
-export function ThingView({ id }: { id: ThingId }) {
-  const thing = THINGS[id]
-  const parts = useMemo(() => partsOf(thing), [thing])
-  const ids = useMemo(() => parts.map((p) => p.id), [parts])
-  const root = useRef<HTMLElement>(null)
-  const { on } = useInView(root)
+/** The model, fetched when the thing first comes on screen. `flat`: there is no 3D here. */
+function useFile(thing: Thing, on: boolean) {
   const [flat, setFlat] = useState(() => !draws3D())
   const [file, setFile] = useState<Group | null>(null)
-  const [bench, setBench] = useState<Bench | null>(null)
-  const [picked, setPicked] = useState<string | null>(null)
-  const [apart, setApart] = useState(false)
-  const [turned, setTurned] = useState(false)
-  const [reset, setReset] = useState(0)
-  const quiet = useFiguresPaused()
-  const reduced = usePrefersReduced()
-  const still = quiet || reduced
   const [load, setLoad] = useState(false)
   useEffect(() => { if (on) setLoad(true) }, [on])
   useEffect(() => {
@@ -121,6 +109,56 @@ export function ThingView({ id }: { id: ThingId }) {
     model(`${import.meta.env?.BASE_URL ?? '/'}coa/parts/${thing.file}.glb`).then((g) => { if (!gone) setFile(g) }, () => { if (!gone) setFlat(true) })
     return () => { gone = true }
   }, [load, flat, thing])
+  return { load, file, flat, setFlat }
+}
+
+const REST: Step = { says: '', lit: [] }
+const nothing = () => {}
+/** Only the thing itself, to turn and pull apart: for a lab that shows it beside something else. Give it `key={id}`. */
+export function ThingStage({ id, apart = false }: { id: ThingId; apart?: boolean }) {
+  const thing = THINGS[id]
+  const root = useRef<HTMLDivElement>(null)
+  const { on } = useInView(root)
+  const { load, file, flat, setFlat } = useFile(thing, on)
+  const [bench, setBench] = useState<Bench | null>(null)
+  const quiet = useFiguresPaused()
+  const reduced = usePrefersReduced()
+  const still = quiet || reduced
+  useEffect(() => { if (bench) { bench.still = still; bench.show(REST, apart, null) } }, [bench, apart, still])
+  const picture = <img src={thing.photo.src} width={1440} height={1080} alt={thing.photo.alt} />
+  if (flat) return <div className="th-alone" ref={root}>{picture}</div>
+  return (
+    <div className="th-alone" data-zoom-skip="" data-live={bench ? '' : undefined} ref={root}>
+      {load && (
+        <Stage3D label={thing.photo.alt} active={on} ground={GROUND} glow={0.6} fallback={<Flat onShow={() => setFlat(true)} />}>
+          {file && (
+            <Scene thing={thing} file={file} onBench={setBench} onPick={nothing} onSpots={nothing} ids={NONE}>
+              {bench && <Eye thing={thing} bench={bench} near={null} apart={apart} reset={0} still={still} onTurned={nothing} />}
+            </Scene>
+          )}
+        </Stage3D>
+      )}
+      {!bench && picture}
+    </div>
+  )
+}
+const NONE: string[] = []
+
+export function ThingView({ id }: { id: ThingId }) {
+  const thing = THINGS[id]
+  const parts = useMemo(() => partsOf(thing), [thing])
+  const ids = useMemo(() => parts.map((p) => p.id), [parts])
+  const root = useRef<HTMLElement>(null)
+  const { on } = useInView(root)
+  const { load, file, flat, setFlat } = useFile(thing, on)
+  const [bench, setBench] = useState<Bench | null>(null)
+  const [picked, setPicked] = useState<string | null>(null)
+  const [apart, setApart] = useState(false)
+  const [turned, setTurned] = useState(false)
+  const [reset, setReset] = useState(0)
+  const quiet = useFiguresPaused()
+  const reduced = usePrefersReduced()
+  const still = quiet || reduced
 
   const last = thing.steps.length - 1
   // Before the model is there nothing runs, or the first steps would pass unseen.

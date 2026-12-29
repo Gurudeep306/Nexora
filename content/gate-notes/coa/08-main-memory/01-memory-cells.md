@@ -64,10 +64,14 @@ Here are both kinds of cell. Run the SRAM cell first, then switch to DRAM. Compa
 - **SRAM** pushes its bit onto the wires. The bit stays where it is.
 - **DRAM** pours its charge out. So every read has to be followed by a write of the same bit.
 
-And this is how DRAM is built. Go through the four steps, and look for the row and the column.
+And this is how DRAM is built, with the parts far apart so that you can look between them. Turn it, come nearer, and tap a cell.
 
-:::machine{#fig-inside spec="coa-08-inside" depth="quick"}
+:::lab{lab="dram-cells"}
 :::
+
+1. Open a row. **All** of its cells pour out, not only the one you want.
+2. Tap one of the bits that were read. The new bit is written, and with it the whole row.
+3. Stop the refresh and wait. Which cells go wrong first: those with a 1, or those with a 0?
 
 :::intuition{#picture title="Keep this picture" depth="quick"}
 A DRAM chip is a **table of glasses**. You cannot look into one glass alone. The word line always opens a whole row, and every glass in it is read and filled up again. That is why refreshing is counted in **rows**.

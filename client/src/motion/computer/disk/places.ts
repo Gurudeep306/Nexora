@@ -27,18 +27,6 @@ export const places: Views = {
       return c.done()
     },
   }),
-  /** Platters pulled apart: surfaces, heads, a cylinder. */
-  stack: view({
-    controls: () => [{ kind: 'choice', key: 'track', label: 'Arm', options: [['0', 'outside'], ['1', 'in the middle'], ['2', 'inside']] }],
-    make: (_, input) => {
-      const p = (marks: PhotoMark[]): Panel => ({ id: 'x', kind: 'photo', src: `memory/stack-${input.track}`, size: [15, 10.5], max: 420, marks })
-      const c = computer('Platters, heads, cylinders')
-      c.step('4 platters, 8 surfaces', 'The platters turn together on one axle. Both sides of each are coated, so the number of surfaces is twice the number of platters.', [p([{ id: 'top', shape: 'name', label: 'surface 0', labelAt: [3.2, 1.55], tone: 'now' }, { id: 'under', shape: 'name', label: 'surface 1, below', labelAt: [3.2, 4.0] }])], { result: '4 × 2 = 8 surfaces' })
-      c.step('One comb of arms', 'Every surface has a head of its own. But all arms hang on the same axis, so they can only move together.', [p([{ id: 'comb', shape: 'box', at: [6.6, 3.3, 5.6, 6.3], tone: 'now', label: '8 heads, one movement', labelAt: [9.6, 3.0] }])])
-      c.step('The lit circles: one cylinder', 'Where the arm stands now, every head has its own track under it. These 8 tracks can be read without moving the arm. Together they are called a cylinder.', [p([{ id: 'cyl', shape: 'name', label: 'one cylinder: 8 tracks', labelAt: [6.2, 9.9], tone: 'now' }])], { result: 'As many cylinders as tracks on one surface' })
-      return c.done()
-    },
-  }),
   /** Multiplied up from one sector. */
   capacity: view<{ surfaces: number; tracks: number; sectors: number; bytes: number }>({
     controls: (d) => [
