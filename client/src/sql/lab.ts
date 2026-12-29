@@ -77,10 +77,13 @@ export class Lab implements Db {
     let error: SqlError | undefined
     const onNotice = (n: { message?: string; severity?: string }) => void notices.push(`${n.severity ?? 'NOTICE'}: ${n.message ?? ''}`)
     try {
+      // PGlite counts the changed rows of a script on and on; each statement says its own.
+      let before = 0
       for (const r of await this.pg.exec(sql, { rowMode: 'array', parsers: PARSERS, onNotice: onNotice as never })) {
         const table = cells(r)
         const more = r as unknown as { command?: string }
-        outcomes.push({ ...table, rows: table.rows.slice(0, limit), total: table.rows.length > limit ? table.rows.length : undefined, command: more.command ?? '', changed: r.affectedRows, types: r.fields.map((f) => KIND[f.dataTypeID] ?? 'other') })
+        outcomes.push({ ...table, rows: table.rows.slice(0, limit), total: table.rows.length > limit ? table.rows.length : undefined, command: more.command ?? '', changed: (r.affectedRows ?? 0) - before, types: r.fields.map((f) => KIND[f.dataTypeID] ?? 'other') })
+        before = r.affectedRows ?? 0
       }
     } catch (e) {
       error = await explainError(e, sql, this)
