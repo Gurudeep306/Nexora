@@ -964,5 +964,342 @@
     "sql": "DELETE FROM payment; DELETE FROM booking;"
    }
   ]
+ },
+ {
+  "id": "nx-sql-04-04-s01",
+  "title": "There and back",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "One table twice"
+  ],
+  "ask": "For every train that has a return train print `train_no`, `departs`, and the departure of the return train as `back_at`.",
+  "hints": [
+   "`return_no` names a row of the same table.",
+   "`FROM train t JOIN train b ON …`. Which column belongs to `t`, which to `b`?"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT t.train_no, t.departs, b.departs AS back_at\nFROM train t\nJOIN train b ON b.train_no = t.return_no;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT t.train_no, t.departs, b.departs AS back_at FROM train t LEFT JOIN train b ON b.train_no = t.return_no",
+    "why": "Trains without a return train are in your list. The question asks only for those that have one."
+   },
+   {
+    "sql": "SELECT t.train_no, t.departs, b.departs AS back_at FROM train t JOIN train b ON b.from_code = t.to_code AND b.to_code = t.from_code",
+    "why": "A train that goes the other way need not be the return train. That one is named by `return_no`."
+   },
+   {
+    "sql": "SELECT t.train_no, t.departs, b.departs AS back_at FROM train t JOIN train b ON b.return_no = t.train_no",
+    "why": "That finds the train whose return train is `t`. The two trains need not name each other."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a train back from Mumbai that is nobody's return train",
+    "sql": "INSERT INTO train VALUES (29418, 'Western Day', 'MMCT', 'NDLS', '09:00', NULL);"
+   },
+   {
+    "name": "only one direction names the other",
+    "sql": "UPDATE train SET return_no = NULL WHERE train_no = 29102;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-04-s02",
+  "title": "More than the manager",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "Employee and manager"
+  ],
+  "ask": "Print `name` and `salary` of every employee who earns **more** than the own manager.",
+  "hints": [
+   "The two salaries stand in two rows of `emp`.",
+   "First put each employee beside the manager, then compare."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT e.name, e.salary\nFROM emp e\nJOIN emp m ON m.emp_id = e.manager_id\nWHERE e.salary > m.salary;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT m.name, m.salary FROM emp e JOIN emp m ON m.emp_id = e.manager_id WHERE e.salary > m.salary",
+    "why": "You print the manager. The question asks for the employee."
+   },
+   {
+    "sql": "SELECT e.name, e.salary FROM emp e JOIN emp m ON m.manager_id = e.emp_id WHERE e.salary > m.salary",
+    "why": "The roles are turned round: here `m` is somebody **below** `e`."
+   },
+   {
+    "sql": "SELECT e.name, e.salary FROM emp e JOIN emp m ON m.emp_id = e.manager_id WHERE e.salary >= m.salary",
+    "why": "Whoever earns the same does not earn more."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the same salary as the manager",
+    "sql": "UPDATE emp SET salary = 180000 WHERE emp_id = 4;"
+   },
+   {
+    "name": "nobody earns more",
+    "sql": "UPDATE emp SET salary = 100000 WHERE emp_id = 7;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-04-s03",
+  "title": "The manager's manager",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "Employee and manager",
+   "LEFT JOIN"
+  ],
+  "ask": "Print the `name` of **every** employee and the name of the manager's manager as `second`. If there is none, print `NULL`.",
+  "hints": [
+   "Two steps up: how often is `emp` read?",
+   "Whoever has no manager must stay in the list after both joins."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT e.name, g.name AS second\nFROM emp e\nLEFT JOIN emp m ON m.emp_id = e.manager_id\nLEFT JOIN emp g ON g.emp_id = m.manager_id;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT e.name, g.name AS second FROM emp e JOIN emp m ON m.emp_id = e.manager_id JOIN emp g ON g.emp_id = m.manager_id",
+    "why": "Everybody without a second manager is missing."
+   },
+   {
+    "sql": "SELECT e.name, g.name AS second FROM emp e LEFT JOIN emp m ON m.emp_id = e.manager_id LEFT JOIN emp g ON g.emp_id = e.manager_id",
+    "why": "`g` is again the first manager. Go on from `m`, not from `e`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a longer chain",
+    "sql": "INSERT INTO emp VALUES (11, 'Kavya', 30, 9, 50000, '2024-01-02');"
+   },
+   {
+    "name": "nobody has a manager",
+    "sql": "UPDATE emp SET manager_id = NULL;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-04-s04",
+  "title": "From the same city",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "Pairs"
+  ],
+  "ask": "Print the names of all pairs of **different** passengers from the same city: `a`, `b` and `city`. Each pair comes once, the passenger with the smaller `pid` as `a`.",
+  "hints": [
+   "`FROM passenger a JOIN passenger b ON …`",
+   "Which condition keeps one of the two mirrored rows, and no row with itself?"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT a.name AS a, b.name AS b, a.city\nFROM passenger a\nJOIN passenger b ON b.city = a.city\n                AND a.pid < b.pid;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT a.name AS a, b.name AS b, a.city FROM passenger a JOIN passenger b ON b.city = a.city AND a.pid <> b.pid",
+    "why": "Every pair is there twice, once in each order."
+   },
+   {
+    "sql": "SELECT a.name AS a, b.name AS b, a.city FROM passenger a JOIN passenger b ON b.city = a.city AND a.name < b.name",
+    "why": "Two people can have the same name, and the order is not that of `pid`. Compare the keys."
+   },
+   {
+    "sql": "SELECT a.name AS a, b.name AS b, a.city FROM passenger a JOIN passenger b ON b.city = a.city",
+    "why": "Everybody is also paired with themselves."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two people with one name in one city",
+    "sql": "UPDATE passenger SET city = 'Delhi' WHERE pid = 2;"
+   },
+   {
+    "name": "everybody lives somewhere else",
+    "sql": "DELETE FROM payment; DELETE FROM booking; DELETE FROM passenger WHERE pid IN (2, 4, 5, 6);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-04-s05",
+  "title": "The same salary",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "Pairs"
+  ],
+  "ask": "Find all pairs of employees of the **same department** with the **same salary**. Print `first`, `second` and `salary`, the smaller `emp_id` first.",
+  "hints": [
+   "Two things must be equal, and one must be smaller."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT a.name AS first, b.name AS second, a.salary\nFROM emp a\nJOIN emp b ON b.dept_id = a.dept_id\n          AND b.salary = a.salary\n          AND a.emp_id < b.emp_id;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT a.name AS first, b.name AS second, a.salary FROM emp a JOIN emp b ON b.salary = a.salary AND a.emp_id < b.emp_id",
+    "why": "The department must be the same too."
+   },
+   {
+    "sql": "SELECT a.name AS first, b.name AS second, a.salary FROM emp a JOIN emp b ON b.dept_id = a.dept_id AND b.salary = a.salary AND a.emp_id <> b.emp_id",
+    "why": "Each pair is there in both orders."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the same salary in two departments",
+    "sql": "UPDATE emp SET salary = 120000 WHERE emp_id = 9;"
+   },
+   {
+    "name": "three with one salary",
+    "sql": "UPDATE emp SET salary = 120000 WHERE emp_id = 2;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-04-s06",
+  "title": "Best paid, without max",
+  "level": "hard",
+  "db": "company",
+  "tags": [
+   "Pairs",
+   "Who has none"
+  ],
+  "ask": "Print `dept_id`, `name` and `salary` of the best paid employees of each department. Do not use `max`, only joins. If two share the first place, print both. Leave out employees without a department.",
+  "hints": [
+   "Look for colleagues of the same department who earn **more**.",
+   "Whoever finds nobody is the best. That is a `LEFT JOIN` with `IS NULL`.",
+   "An employee without a department finds nobody either."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT a.dept_id, a.name, a.salary\nFROM emp a\nLEFT JOIN emp b ON b.dept_id = a.dept_id\n               AND b.salary > a.salary\nWHERE b.emp_id IS NULL\n  AND a.dept_id IS NOT NULL;",
+    "name": "LEFT JOIN"
+   },
+   {
+    "sql": "SELECT dept_id, name, salary\nFROM (SELECT dept_id, name, salary,\n             rank() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS place\n      FROM emp\n      WHERE dept_id IS NOT NULL) x\nWHERE place = 1;",
+    "name": "rank()",
+    "note": "A window function. It has a chapter of its own."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT a.dept_id, a.name, a.salary FROM emp a LEFT JOIN emp b ON b.dept_id = a.dept_id AND b.salary > a.salary WHERE b.emp_id IS NULL",
+    "why": "An employee without a department has no colleagues, and lands in your list."
+   },
+   {
+    "sql": "SELECT a.dept_id, a.name, a.salary FROM emp a LEFT JOIN emp b ON b.dept_id = a.dept_id AND b.salary >= a.salary WHERE b.emp_id IS NULL AND a.dept_id IS NOT NULL",
+    "why": "With `>=` everybody finds at least themselves. Nobody is left."
+   },
+   {
+    "sql": "SELECT a.dept_id, a.name, a.salary FROM emp a LEFT JOIN emp b ON b.salary > a.salary WHERE b.emp_id IS NULL AND a.dept_id IS NOT NULL",
+    "why": "You compared with the whole company, not with the own department."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two share the first place",
+    "sql": "UPDATE emp SET salary = 250000 WHERE emp_id = 2;"
+   },
+   {
+    "name": "a department with one employee",
+    "sql": "INSERT INTO emp VALUES (12, 'Lata', 40, 1, 70000, '2025-01-01');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-04-s07",
+  "title": "With one change",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Chains"
+  ],
+  "ask": "Print the connections with one change: `first` (number of the first train), `second` (number of the second) and `via` (code of the station of the change). Leave out ways that end where they began.",
+  "hints": [
+   "The second train starts where the first one ends.",
+   "`first` and `second` are two rows of `train`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT t1.train_no AS first, t2.train_no AS second, t1.to_code AS via\nFROM train t1\nJOIN train t2 ON t2.from_code = t1.to_code\nWHERE t2.to_code <> t1.from_code;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT t1.train_no AS first, t2.train_no AS second, t1.to_code AS via FROM train t1 JOIN train t2 ON t2.from_code = t1.to_code",
+    "why": "Ways straight back to the beginning are still there."
+   },
+   {
+    "sql": "SELECT t1.train_no AS first, t2.train_no AS second, t1.to_code AS via FROM train t1 JOIN train t2 ON t2.from_code = t1.to_code WHERE t2.train_no <> t1.return_no",
+    "why": "Another train can go back too, and `return_no` is `NULL` for some. Compare the stations."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a second train back to Delhi",
+    "sql": "INSERT INTO train VALUES (29111, 'Pink City Mail', 'JP', 'NDLS', '22:00', NULL);"
+   },
+   {
+    "name": "a train from Bhopal",
+    "sql": "INSERT INTO train VALUES (29501, 'Lake Express', 'BPL', 'NDLS', '08:00', NULL);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-04-s08",
+  "title": "Two courses before",
+  "level": "hard",
+  "db": "college",
+  "tags": [
+   "Chains",
+   "Five tables"
+  ],
+  "ask": "`prereq(course_id, needs_id)` says that a course needs another one first. Print the `title` of each course and, as `earlier`, the title of the course needed **two** steps before it.",
+  "hints": [
+   "Join `prereq` with itself for the two steps.",
+   "Each code then needs its title: `course` is read twice."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT c.title, e.title AS earlier\nFROM prereq p1\nJOIN prereq p2 ON p2.course_id = p1.needs_id\nJOIN course c ON c.course_id = p1.course_id\nJOIN course e ON e.course_id = p2.needs_id;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT c.title, e.title AS earlier FROM prereq p1 JOIN course c ON c.course_id = p1.course_id JOIN course e ON e.course_id = p1.needs_id",
+    "why": "That is one step only."
+   },
+   {
+    "sql": "SELECT c.title, e.title AS earlier FROM prereq p1 JOIN prereq p2 ON p2.needs_id = p1.needs_id JOIN course c ON c.course_id = p1.course_id JOIN course e ON e.course_id = p2.course_id",
+    "why": "This finds courses that need the same course. The second step begins where the first one ends."
+   }
+  ],
+  "cases": [
+   {
+    "name": "Algorithms needs something too",
+    "sql": "INSERT INTO prereq VALUES ('C3', 'C4');"
+   },
+   {
+    "name": "no prerequisites",
+    "sql": "DELETE FROM prereq;"
+   }
+  ]
  }
 ]
