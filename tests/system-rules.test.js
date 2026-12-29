@@ -331,3 +331,127 @@ test('the banker on random tables, and how many pieces are always enough', async
   });
   for (const [t, say] of [['P0: 1 / 2\nP1: 1 / 2', /what is free/], ['free: 1\nP0: 1 / 2', /2 to 6/], ['free: 1\nP0: 3 / 2\nP1: 1 / 1', /more than it said/], ['free: 1 1\nP0: 1 / 2\nP1: 1 / 1', /2 numbers/], ['free: x\nP0: 1 / 2', /whole numbers/], ['free: 1\nP0: 1 / 2\nP1: 1 / 1\nP7 asks 1', /no line/]]) assert.throws(() => readBank(t), say, t);
 });
+
+/** A random program with forks, as a tree for the second engine and as C for the figure. */
+function program(deep = 0) {
+  const vars = ['x', 'y'];
+  const num = () => (rnd(2) ? rnd(4) : vars[rnd(2)]);
+  const calc = () => (rnd(3) ? num() : [['+', '-'][rnd(2)], num(), num()]);
+  const test = (d = 0) => {
+    const k = rnd(d ? 4 : 6);
+    if (k < 2) return 'fork';
+    if (k === 2) return ['==', ['%', vars[rnd(2)], 2], 0];
+    if (k === 3) return ['<', num(), num()];
+    return k === 4 ? [['&&', '||'][rnd(2)], test(1), test(1)] : ['!', test(1)];
+  };
+  const one = (d) => {
+    const k = rnd(d > 1 ? 5 : 9);
+    if (k < 1) return ['fork'];
+    if (k < 3) return rnd(2) ? ['print', calc(), null] : ['print', null, ['a', 'b'][rnd(2)]];
+    if (k === 3) return ['set', vars[rnd(2)], calc()];
+    if (k === 4) return rnd(3) ? ['wait'] : ['exit'];
+    if (k < 8) return ['if', test(), block(d + 1), rnd(2) ? block(d + 1) : ['all', []]];
+    return ['for', `i${d}`, 1 + rnd(2), block(d + 1)];
+  };
+  const block = (d) => ['all', many(1 + rnd(d ? 2 : 4), () => one(d))];
+  return block(deep);
+}
+const inC = (e) => (Array.isArray(e) ? (e[0] === '!' ? `!(${inC(e[1])})` : `(${inC(e[1])} ${e[0]} ${inC(e[2])})`) : e === 'fork' ? 'fork()' : String(e));
+function cOf(s) {
+  switch (s[0]) {
+    case 'all': return `{ ${s[1].map(cOf).join(' ')} }`;
+    case 'fork': return 'fork();';
+    case 'print': return s[1] === null ? `printf("${s[2]}\\n");` : `printf("%d\\n", ${inC(s[1])});`;
+    case 'set': return `${s[1]} = ${inC(s[2])};`;
+    case 'wait': return 'wait(NULL);';
+    case 'exit': return 'exit(0);';
+    case 'if': return `if (${inC(s[1])}) ${cOf(s[2])}${s[3][1].length ? ` else ${cOf(s[3])}` : ''}`;
+    default: return `for (${s[1]} = 0; ${s[1]} < ${s[2]}; ${s[1]}++) ${cOf(s[3])}`;
+  }
+}
+
+test('fork: random programs make the same processes and print the same, in any order', async () => {
+  const f = await load('rules/fork.ts');
+  const cases = many(700, () => ({ kind: 'fork', vars: ['x', 'y'], program: program() }));
+  let big = 0;
+  python(cases).forEach((theirs, n) => {
+    if (theirs.processes > 60) return;
+    const text = `int x, y, i0, i1, i2;\n${cOf(cases[n].program)}`;
+    const code = f.readC(text);
+    big += Number(theirs.processes > 3);
+    const say = (w) => ({ processes: w.procs.length, printed: w.out.map((o) => o.text).sort() });
+    let w = f.begin(code);
+    while (!f.over(w)) w = f.round(code, w, 100).w;
+    assert.deepEqual(say(w), theirs, text);
+    // One at a time, in a random order: other numbers for the processes, the same result.
+    w = f.begin(code);
+    while (!f.over(w)) { const can = w.procs.filter((p) => p.st === 'run'); w = f.move(code, w, can[rnd(can.length)].id, 100).w; }
+    assert.deepEqual(say(w), theirs, text);
+    assert.ok(w.procs.every((p) => p.st === 'gone'), `somebody is left over: ${text}`);
+  });
+  assert.ok(big > 150, 'too few programs with a family');
+  const run = (text) => { const c = f.readC(text); let w = f.begin(c); const seen = [w]; while (!f.over(w)) { w = f.round(c, w, 40).w; seen.push(w); } return { w, seen }; };
+  // wait: a zombie is fetched, a sleeper is woken, an orphan goes to process 1.
+  assert.equal(run('int s;\nif (fork() == 0) exit(42);\nwait(&s);\nprintf("%d", WEXITSTATUS(s));').w.out[0].text, '42');
+  assert.ok(run('if (fork() == 0) exit(0);\nprintf("a");\nprintf("b");').seen.some((w) => w.procs[1]?.st === 'zombie'));
+  assert.ok(run('if (fork() == 0) { printf("a"); printf("b"); printf("%d", getppid()); }').w.out.some((o) => o.text === '1'));
+  assert.deepEqual(run('if (fork() == 0) { execlp("ls", "ls", NULL); printf("never"); }\nwait(NULL);\nprintf("done");').w.out.map((o) => o.text), ['done']);
+  // GATE 2019 and 2026: only some turns fork; the parent leaves the loop.
+  assert.equal(f.total(f.readC('int i;\nfor (i = 0; i < 10; i++)\n  if (i % 2 == 0) fork();')), 32);
+  assert.equal(run('int i;\nfor (i = 0; i < 3; i++) {\n  if (fork() == 0) continue;\n  break;\n}\nprintf("H");').w.out.length, 4);
+  for (const [t, say] of [['', /few lines/], ['fork()', /“;” is missing/], ['x = 3;', /before it has a value/], ['foo();', /not known here/], ['while (1) ;', /for ever/], ['printf("%s", 3);', /Only %d/], ['if (fork() == 0) {', /never closed/], ['break;', /outside/]]) assert.throws(() => f.begin(f.readC(t)), say, t);
+});
+
+test('the kernel, the states, the memory of a process', async () => {
+  const k = await load('rules/kernel.ts');
+  const rows = many(300, () => { let s = k.start(); const events = []; for (let i = 0; i < 12; i++) { const e = k.EVENTS[rnd(8)].id; if (k.can(s, e)) { events.push(e); s = k.after(s, e); } } return { kind: 'modes', events, mine: [s.on, s.other, s.flips, s.switches] }; });
+  python(rows).forEach((r, i) => assert.deepEqual(rows[i].mine, r, rows[i].events.join()));
+
+  const st = await load('rules/states.ts');
+  for (const seven of [false, true]) {
+    const all = seven ? st.SEVEN : st.FIVE;
+    const pairs = all.flatMap((a) => all.filter((b) => b !== a).map((b) => [a, b]));
+    const [ok] = python([{ kind: 'moves', seven, pairs }]);
+    assert.deepEqual(pairs.map(([a, b]) => !!st.move(a, b, seven)), ok);
+    assert.equal(ok.filter(Boolean).length, seven ? 11 : 6);
+    pairs.forEach(([a, b], i) => { if (!ok[i]) assert.ok(st.never(a, b).length > 20); });
+  }
+
+  const m = await load('rules/image.ts');
+  const lives = many(300, () => ({ kind: 'image', moves: many(24, () => ['c', 'c', 'r', 'm', 'm', 'm', String(1 + rnd(9))][rnd(7)]) }));
+  python(lives).forEach((theirs, i) => {
+    let x = m.start();
+    lives[i].moves.forEach((a, j) => {
+      x = (a === 'c' ? m.call(x) : a === 'r' ? m.back(x) : a === 'm' ? m.malloc(x) : m.free(x, Number(a))).m;
+      assert.deepEqual([x.top, x.heap, x.blocks.filter((b) => !b.free).map((b) => b.id)], theirs[j], lives[i].moves.slice(0, j + 1).join(''));
+    });
+  });
+});
+
+test('jobs in memory, threads on cores, a pipe', async () => {
+  const d = await load('rules/degree.ts');
+  const work = (n, most) => many(n, (i) => ({ name: `T${i}`, bursts: many([1, 3, 5][rnd(3)], () => 1 + rnd(most)) }));
+  const plans = many(400, () => { const jobs = work(1 + rnd(4), 30); return { kind: 'degree', jobs: jobs.map((j) => [j.name, j.bursts]), n: 1 + rnd(jobs.length), own: jobs }; });
+  const ends = (p) => Object.fromEntries(Object.entries(p.lives).map(([n, l]) => [n, l.at(-1).to]));
+  python(plans).forEach((theirs, i) => { const p = d.run(plans[i].own, plans[i].n); assert.deepEqual([p.end, p.busy, ends(p)], theirs, JSON.stringify(plans[i])); });
+
+  const l = await load('rules/lwp.ts');
+  const maps = many(500, () => { const own = work(1 + rnd(4), 6); return { kind: 'lwp', threads: own.map((j) => [j.name, j.bursts]), k: 1 + rnd(own.length), cores: 1 + rnd(4), own }; });
+  python(maps).forEach((theirs, i) => {
+    const p = l.run(maps[i].own, maps[i].k, maps[i].cores);
+    assert.deepEqual(ends(p), theirs, JSON.stringify(maps[i]));
+    for (let t = 0; t < p.end; t++) assert.ok(Object.values(p.lives).filter((x) => x.some((s) => s.kind === 'run' && s.from <= t && t < s.to)).length <= Math.min(maps[i].k, maps[i].cores));
+  });
+
+  const p = await load('rules/pipe.ts');
+  const tubes = many(125, (i) => ({ kind: 'pipe', room: 1 + (i % 5), make: 1 + (Math.floor(i / 5) % 5), use: 1 + Math.floor(i / 25) }));
+  python(tubes).forEach((theirs, i) => {
+    const { room, make, use } = tubes[i];
+    const at = (all, what) => all.filter((e) => e.what === what).map((e) => e.t);
+    const all = p.run(room, make, use, 'close');
+    assert.deepEqual({ in: at(all, 'write'), out: at(all, 'read'), eof: at(all, 'eof')[0] }, theirs, JSON.stringify(tubes[i]));
+    assert.equal(p.run(room, make, use, 'forget').at(-1).what, 'hang');
+    const early = p.run(room, make, use, 'leave');
+    assert.equal(early.at(-1).what, at(early, 'write').length === 6 ? 'left' : 'broken');
+  });
+});

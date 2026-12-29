@@ -75,7 +75,7 @@ export const layout: Layout<ThreadsPanel> = (steps, width) => {
         }
         c.lines.forEach((_, l) => {
           const here = c.marks.find((m) => m.line === l && !m.name)
-          text[i][l].forEach((t, r) => out.push({ k: 'text', id: `t.${c.id}.${l}.${r}`, cls: 'sy-code', x: x + PAD + 2 + (r ? 14 : 0), y: tops[i][l] + r * ROW + ROW / 2, t: t.trim(), tone: here?.tone }))
+          text[i][l].forEach((t, r) => out.push({ k: 'text', id: `t.${c.id}.${l}.${r}`, cls: 'sy-code', x: x + PAD + 2 + (r ? 14 : 0), y: tops[i][l] + r * ROW + ROW / 2, t: r ? t.trim() : t, tone: here?.tone }))
           let tx = x + w - 6
           for (const m of c.marks.filter((k) => k.name && k.line === l).reverse()) {
             const tw = tag(m.name!)

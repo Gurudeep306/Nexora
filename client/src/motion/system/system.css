@@ -155,3 +155,8 @@
 .sy-wish[data-tone='gone'] { stroke: #52626a; stroke-width: 1.25px; stroke-dasharray: 1.5 4.5; stroke-linecap: round; }
 .nt text.sy-node-s { font-size: 11px; font-weight: 500; fill: #aebcc2; }
 .nt text.sy-node-s:is([data-tone='now'], [data-tone='done']) { fill: #3a3423; }
+.sy-kin { fill: none; stroke: #8b9ba3; stroke-width: 1.5px; }
+.sy-kin[data-tone='now'] { stroke: var(--fig-accent); stroke-width: 2px; }
+.sy-kin[data-tone='gone'] { stroke: #64767f; stroke-dasharray: 3 4; }
+.nt text.sy-pick-n[data-tone='gone'] { fill: var(--text-2); }
+.sy-pick[data-tone='gone'] { opacity: 0.55; }
