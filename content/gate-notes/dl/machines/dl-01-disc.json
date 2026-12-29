@@ -1,0 +1,10 @@
+{
+  "kind": "number",
+  "title": "A disc read by four eyes that are not quite in line",
+  "hint": "Turn the disc slowly over a border. Then change the code.",
+  "show": "disc",
+  "start": {
+    "code": "binary",
+    "turn": 7.7
+  }
+}

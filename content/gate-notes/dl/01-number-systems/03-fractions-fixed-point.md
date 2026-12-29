@@ -617,6 +617,16 @@ exactly**. The animation below moves the point through a 4-bit word.
 :::viz{#ruler spec="fixed-point-ruler" mode="animate" depth="standard"}
 :::
 
+**Try it: six bits, seven rulers.** The green part is what the format reaches, each mark is one number it can hold. The red arrow is the number
+you want.
+
+:::machine{#fig-ruler spec="dl-01-ruler" depth="quick"}
+:::
+
+- **From 4.2 to 3.3:** the marks stand twice as close, 0.125 instead of 0.25, and the reach falls from 15.75 to 7.875.
+- **3.3 is on no ruler.** The format 2.4 comes closest, with an error of 0.0125. With 1.5 the number is out of reach.
+- **Slide the arrow:** the error never gets larger than half a step, as long as the number is in the green part.
+
 :::derivation{#choose-format of="choosing i and f for a required range and resolution" depth="standard"}
 Suppose values from $0$ up to $M$ must be stored with a step no coarser than $r$.
 

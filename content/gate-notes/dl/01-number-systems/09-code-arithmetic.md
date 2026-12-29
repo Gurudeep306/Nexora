@@ -690,6 +690,15 @@ applied. So 6 = 16 − 10, the number of unused patterns.
 :::viz{#bcd-viz spec="bcd-plus-six" mode="animate" depth="standard"}
 :::
 
+**Try it: add digit by digit.** Each column is one 4-bit adder. Tap a digit to change it, then press "Next digit".
+
+:::machine{#fig-six spec="dl-01-six" depth="quick"}
+:::
+
+- **278 + 159:** the ones and the tens go past 9 and get the extra 6. The hundreds, 2 + 1 + 1, fit.
+- **Look at 8 + 9:** the adder gives 0001 with a carry, which looks like 11. Only the added 6 makes it 17.
+- **Excess-3:** here every column is put right. A carry means 3 more, no carry means 3 less.
+
 :::definition{#bcd-sub term="BCD subtraction with the 9's or 10's complement" depth="quick"}
 To compute $A - B$ in BCD: replace $B$ by its 10's complement (9's complement of every digit, plus 1),
 add digit by digit **with the BCD correction**, and treat the final decimal carry as in complement

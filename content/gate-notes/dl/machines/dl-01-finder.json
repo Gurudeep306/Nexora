@@ -1,0 +1,9 @@
+{
+  "kind": "number",
+  "title": "A word that finds its own wrong bit",
+  "hint": "Tap an arrived bit to spoil it.",
+  "show": "hamming",
+  "start": {
+    "data": "1011"
+  }
+}

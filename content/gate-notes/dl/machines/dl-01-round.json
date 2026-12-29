@@ -1,0 +1,9 @@
+{
+  "kind": "number",
+  "title": "A tie, and where it goes",
+  "hint": "Change one fraction bit and the rounding goes the other way.",
+  "show": "add",
+  "start": {
+    "pair": 3
+  }
+}

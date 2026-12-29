@@ -1,0 +1,9 @@
+{
+  "kind": "number",
+  "title": "The ends of the format",
+  "hint": "Go one pattern on from the largest number.",
+  "show": "ieee",
+  "start": {
+    "word": 3
+  }
+}

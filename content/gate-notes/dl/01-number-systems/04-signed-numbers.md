@@ -148,6 +148,16 @@ $$
 :::viz{#weights spec="msb-weight-bar" mode="static" depth="standard"}
 :::
 
+**Try it: one pattern, five readings.** Tap the bits or a place on the wheel. The list shows what each rule makes of the same four bits.
+
+:::machine{#fig-signed spec="dl-01-signed" depth="quick"}
+:::
+
+- **1011** is 11, −3, −4, −5 or 3. Nothing in the bits says which.
+- **With a 0 in front** the first four readings agree. They differ only about the negative half.
+- **Sign and size:** go round the wheel. In the left half the numbers run the other way, and there are two zeros.
+- **Flip all, add 1** jumps to the mirror place. Try it on 1000: −8 comes back as −8.
+
 :::theorem{#twos-value name="Why the −2^(n−1) weight and the 2^n − x rule agree" depth="standard"}
 For an $n$-bit pattern $p$ with unsigned value $U$, its 2's-complement value is $U$ if the top bit
 is 0 and $U - 2^n$ if the top bit is 1. In both cases the signed value $\equiv U \pmod{2^n}$.
@@ -812,6 +822,15 @@ bits warns you.
 
 :::viz{#overflow spec="overflow-wheel" mode="animate" depth="standard"}
 :::
+
+**Try it: cross the seam.** Press +1 three times from 5. The red line is the only place where one step goes wrong.
+
+:::machine{#fig-seam spec="dl-01-seam" depth="quick"}
+:::
+
+- **2's complement:** the seam lies between 7 and −8.
+- **No sign:** the same circuit, the same patterns, but now the seam lies between 15 and 0. That is why a processor keeps two flags, one for each reading.
+- **1's complement** has two bad places: from 7 to −7, and from −0 to 0, where a step changes nothing.
 
 :::aside{#overflow-preview title="Overflow, in short" depth="standard"}
 - A 2's-complement sum overflows exactly when two operands of the **same sign** give a result of

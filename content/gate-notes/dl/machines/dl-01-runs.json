@@ -1,0 +1,10 @@
+{
+  "kind": "number",
+  "title": "Runs of 1s, each for one subtraction and one addition",
+  "hint": "Tap bits of M and Q.",
+  "show": "booth",
+  "start": {
+    "m": "00101",
+    "q": "01110"
+  }
+}

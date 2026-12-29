@@ -1,0 +1,10 @@
+{
+  "kind": "number",
+  "title": "Counting wheels in any base",
+  "hint": "Turn a wheel, or count on and back.",
+  "show": "wheels",
+  "start": {
+    "base": 3,
+    "value": 46
+  }
+}
