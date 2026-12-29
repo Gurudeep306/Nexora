@@ -1,85 +1,152 @@
 {
   "kind": "database",
-  "view": "dependencies/anomaly",
-  "title": "Change, add, delete",
-  "hint": "Try all three. Each one goes wrong in its own way.",
+  "view": "dependencies/change",
+  "title": "Your turn at the ticket desk",
+  "hint": "Do each of the five and read the last step.",
   "wide": true,
   "data": {
     "table": {
-      "name": "college",
+      "name": "booking_sheet",
       "cols": [
-        "roll",
-        "course_id",
-        "title",
-        "teacher",
-        "marks"
+        "pnr",
+        "train_no",
+        "pid",
+        "pname",
+        "phone"
       ],
       "key": [
-        "roll",
-        "course_id"
+        "pnr"
       ],
       "rows": [
         [
+          4101,
+          29101,
           1,
-          "C1",
-          "Databases",
-          "Meera",
-          88
+          "Asha Verma",
+          "90000 11001"
         ],
         [
+          4102,
+          29205,
           1,
-          "C2",
-          "Networks",
-          "Arun",
-          75
+          "Asha Verma",
+          "90000 11001"
         ],
         [
+          4103,
+          29417,
+          1,
+          "Asha Verma",
+          "90000 11001"
+        ],
+        [
+          4104,
+          29101,
           2,
-          "C1",
-          "Databases",
-          "Meera",
-          64
+          "Ravi Kumar",
+          "90000 11002"
         ],
         [
+          4105,
+          29205,
+          3,
+          "Meera Nair",
+          "90000 11003"
+        ],
+        [
+          4106,
+          29206,
+          3,
+          "Meera Nair",
+          "90000 11003"
+        ],
+        [
+          4107,
+          29311,
           4,
-          "C5",
-          "Machines",
-          "John",
-          55
+          "Imran Khan",
+          null
         ],
         [
+          4108,
+          29101,
           5,
-          "C1",
-          "Databases",
-          "Meera",
-          95
+          "Divya Rao",
+          "90000 11005"
         ],
         [
+          4110,
+          29417,
           5,
-          "C2",
-          "Networks",
-          "Arun",
-          89
+          "Divya Rao",
+          "90000 11005"
+        ],
+        [
+          4112,
+          29102,
+          7,
+          "John Mathew",
+          "90000 11007"
         ]
       ]
     },
-    "fd": "course_id -> title, teacher",
-    "update": {
-      "value": "C1",
-      "col": "teacher",
-      "to": "Arun",
-      "why": "Arun takes over course C1"
-    },
-    "insert": {
-      "cells": {
-        "course_id": "C6",
-        "title": "Robotics"
+    "fd": "pid -> pname, phone",
+    "acts": [
+      {
+        "name": "New phone, all rows",
+        "why": "Asha, passenger 1, has a new phone number",
+        "change": {
+          "value": 1,
+          "col": "phone",
+          "to": "90000 22001"
+        }
       },
-      "why": "A new course is planned"
-    },
-    "remove": {
-      "row": 3,
-      "why": "Omar, roll 4, drops his course"
-    }
+      {
+        "name": "New phone, 1 row",
+        "why": "Asha, passenger 1, has a new phone number",
+        "change": {
+          "value": 1,
+          "col": "phone",
+          "to": "90000 22001",
+          "rows": 1
+        }
+      },
+      {
+        "name": "Register Zoya",
+        "why": "Zoya registers and has no ticket yet",
+        "add": {
+          "pid": 8,
+          "pname": "Zoya Sheikh",
+          "phone": "90000 11008"
+        }
+      },
+      {
+        "name": "Cancel 4101",
+        "why": "Asha cancels ticket 4101",
+        "remove": 0
+      },
+      {
+        "name": "Cancel 4112",
+        "why": "John cancels ticket 4112",
+        "remove": 9
+      }
+    ],
+    "goals": [
+      {
+        "ask": "Make the sheet give two answers to one question.",
+        "why": "One copy was changed and two were not: an update anomaly.",
+        "act": 1
+      },
+      {
+        "ask": "Find a true fact that the sheet refuses.",
+        "why": "A passenger without a ticket has no row to stand in: an insertion anomaly.",
+        "act": 2
+      },
+      {
+        "ask": "Cancel a ticket so that a person disappears.",
+        "why": "It was the only row about John: a deletion anomaly.",
+        "act": 4
+      }
+    ]
   }
 }

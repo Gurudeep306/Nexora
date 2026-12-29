@@ -14,16 +14,16 @@ sources:
   - "Nexora's own text, examples and figures, worked out from the definitions by _checks/dbms/ch07_lessons.py, ch07_tricks.py and ch07_practice.py."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch07_tricks.py."
   - "The definitions checked against Silberschatz, Korth and Sudarshan, Database System Concepts, and Elmasri and Navathe, Fundamentals of Database Systems."
-updated: "2026-12-25"
+updated: "2026-12-29"
 ---
 
-A clerk looks at a list of four students and says: “Every name here has one department. So the name tells us the department.” Next morning a second Ravi enrols, in another
-department. The clerk could not have seen it coming. Or could they?
+A clerk looks at a list of four passengers and says: “Every name here has one city. So the name tells us the city.” Next morning a second Ravi Kumar registers, from another
+city. The clerk could not have seen it coming. Or could they?
 
 :::why{#why}
 - **The problem:** We want to store each fact once. For that we must know which column tells which other one, and it has to stay true for years.
 - **The obvious way:** Look at the rows of today and see which columns go together.
-- **Where it hurts:** In four rows almost everything goes together by luck. Eight students of our college already hold two Ravis, one in CS and one in ME.
+- **Where it hurts:** In four rows almost everything goes together by luck. Among the eight passengers of our railway there are already two called Ravi Kumar, one in Jaipur and one in Delhi.
 - **The idea:** Take the rule from the **meaning** of the data, write it as an arrow, and use rows only to catch a wrong arrow.
 :::
 
@@ -37,22 +37,22 @@ department. The clerk could not have seen it coming. Or could they?
 
 ## A promise about two rows
 
-A dependency never speaks about one row. It speaks about **two**: if they are equal here, they are equal there. Lay two rows over each other and see what `roll → name` asks for.
+A dependency never speaks about one row. It speaks about **two**: if they are equal here, they are equal there. Lay two rows over each other and see what `pid → pname` asks for. The rows are tickets.
 
 :::machine{#fig-overlay spec="dbms-07-overlay" depth="quick"}
 :::
 
-- It says nothing about rows with different roll numbers.
-- It has a direction. A roll number has one name, and a name may have many roll numbers.
+- It says nothing about rows with different `pid`.
+- It has a direction. A passenger number has one name, and a name may belong to many passenger numbers.
 - With several columns on the left, the rows must agree in **all** of them before anything is asked.
 
 ## Where does the arrow come from?
 
 Build it up. Each source of rules fails until the last one.
 
-1. **From the rows of today.** The names are all different, so `name → dept_id` seems to hold. *Fails:* the next student breaks it.
+1. **From the rows of today.** The names are all different, so `name → city` seems to hold. *Fails:* the next passenger breaks it.
 2. **From more rows.** Take a thousand rows without a contradiction. *Fails:* it is still only what has happened so far.
-3. **From the meaning.** “A roll number is given to one student.” This is a decision of the college. It holds for every row that will ever come.
+3. **From the meaning.** “A passenger number is given to one person.” This is a decision of the railway. It holds for every row that will ever come.
 
 :::machine{#fig-tomorrow spec="dbms-07-tomorrow" depth="quick"}
 :::

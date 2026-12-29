@@ -1,17 +1,17 @@
 {
   "kind": "database",
   "view": "dependencies/key",
-  "title": "Three keys for one timetable",
-  "hint": "Test all three. Then try course and teacher.",
+  "title": "Two keys for one ticket",
+  "hint": "Test all four. Two are keys, one has a spare part, one is too small.",
   "wide": true,
   "data": {
     "from": [
-      "room, slot",
-      "teacher, slot",
-      "course, slot",
-      "course, teacher"
+      "train_no, day, seat_no",
+      "pnr",
+      "pnr, day",
+      "train_no, seat_no"
     ],
-    "schema": "room, slot, teacher, course",
-    "fds": "room, slot -> course; course -> teacher; teacher, slot -> room"
+    "schema": "pnr, train_no, day, seat_no, class",
+    "fds": "pnr -> train_no, day, seat_no; train_no, day, seat_no -> pnr; train_no, seat_no -> class"
   }
 }

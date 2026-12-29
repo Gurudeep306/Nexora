@@ -5,30 +5,30 @@
   "hint": "Watch which column is forced and which ones are free.",
   "data": {
     "cols": [
-      "roll",
-      "name",
-      "course_id"
+      "pid",
+      "pname",
+      "train_no"
     ],
-    "fd": "roll -> name",
+    "fd": "pid -> pname",
     "one": [
-      1,
-      "Asha",
-      "C1"
+      2,
+      "Ravi Kumar",
+      29101
     ],
     "same": [
-      1,
-      "Asha",
-      "C2"
+      2,
+      "Ravi Kumar",
+      29311
     ],
     "not": [
-      1,
-      "Zoya",
-      "C2"
+      2,
+      "Zoya Sheikh",
+      29311
     ],
     "other": [
-      9,
-      "Asha",
-      "C2"
+      6,
+      "Ravi Kumar",
+      29101
     ]
   }
 }

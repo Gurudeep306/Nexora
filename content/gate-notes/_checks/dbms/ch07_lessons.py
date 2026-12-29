@@ -1,8 +1,9 @@
 """Chapter 7: what the lessons and figures say, worked out from the definition of a dependency (_lib_fd.py)."""
+import _lib_sheet
 from _figs07 import FIGS
 from _lib_fd import as_fds, follows, keys, plus, superkeys, word
 from _lib_nf import legal, says
-from college import rows
+from railway import rows
 
 FIGS.check()
 
@@ -17,14 +18,19 @@ def letters(table, text):
 # ── closure ─────────────────────────────────────────────────────────────────
 schema, fs, code = letters(FIGS["form"]["schema"], FIGS["form"]["fds"])
 short = lambda *names: "".join(code[n] for n in names)  # noqa: E731
-assert follows(short("roll"), short("building"), schema, fs) and "roll -> building" not in FIGS["form"]["fds"]
-assert plus(short("roll", "course"), schema, fs) == set(schema)
-assert plus(short("dept"), schema, fs) == set(short("dept", "building"))
-assert plus(short("roll"), schema, fs) == set(short("roll", "name", "dept", "building"))
-# The two rows of the second figure are a legal table, and they differ exactly where the closure of roll ends.
+assert follows(short("pnr"), short("amount"), schema, fs) and "pnr -> amount" not in FIGS["form"]["fds"]
+assert plus(short("pnr"), schema, fs) == set(schema)
+assert plus(short("train_no"), schema, fs) == set(short("train_no", "tname"))
+seat = plus(short("train_no", "seat_no"), schema, fs)
+assert seat == set(schema) - set(short("pnr"))
+# The two rows of the second figure are two tickets of the sheet, and they differ exactly where the closure of the seat ends.
 a = FIGS["agree"]
-same = {code[c] for c, x, y in zip(a["cols"], a["one"], a["other"]) if x == y}
-assert same == plus(short("roll"), schema, fs)
+assert {code[c] for c, x, y in zip(a["cols"], a["one"], a["other"]) if x == y} == seat - set(short("tname"))
+# Every dependency that a figure of the chapter takes for granted is one of the sheet, or follows from them.
+big, all_, names = letters(", ".join(_lib_sheet.COLS), _lib_sheet.FDS)
+for text in (FIGS["form"]["fds"], FIGS["plan"]["fds"], FIGS["two-lists"]["pairs"][0]["f"], FIGS["two-lists"]["pairs"][0]["g"], "pid -> pname, phone; train_no -> tname"):
+    for x, y in (f.split("->") for f in text.split(";")):
+        assert follows("".join(names[c.strip()] for c in x.split(",")), "".join(names[c.strip()] for c in y.split(",")), big, all_), (x, y)
 assert (2**6) ** 2 == 4096
 
 f = FIGS["follow"]
@@ -37,17 +43,21 @@ assert list(map(word, keys(k["schema"], k["fds"]))) == ["AB"] and set("ABC") in 
 assert sorted(map(word, keys("PQST", "PQ -> S; S -> T; T -> P"))) == ["PQ", "QS", "QT"]
 
 # ── why-redundancy-hurts ────────────────────────────────────────────────────
-assert len(rows("enrolled")) == 12 and sum(r["course_id"] == "C1" for r in rows("enrolled")) == 4
-w = FIGS["wide"]["table"]
-assert [r[1] for r in w["rows"]].count("C1") == 3 and (len(w["rows"]) - len({r[1] for r in w["rows"]})) * 2 == 6
-assert sum(r[1] == "C5" for r in w["rows"]) == 1 and w["rows"][FIGS["anomalies"]["remove"]["row"]][1] == "C5"
-assert not any(r["course_id"] == "C6" for r in rows("enrolled"))
+_lib_sheet.check()
+t = [r[2] for r in FIGS["anomalies"]["table"]["rows"]]
+assert len(t) == 10 and sorted(t.count(i) for i in set(t)) == [1, 1, 1, 2, 2, 3] and t.count(1) == 3  # Asha has 3 tickets, and 6 passengers have one
+assert (len(t) - len(set(t))) * 2 == 8 and 10 * 5 - (10 * 3 + 6 * 3) == 2
+a = FIGS["anomalies"]["acts"]
+gone = lambda i: t.count(t[a[i]["remove"]])  # noqa: E731
+assert gone(3) == 3 and gone(4) == 1 and a[2]["add"]["pid"] not in t
 
 # ── dependencies ────────────────────────────────────────────────────────────
 t = FIGS["tomorrow"]
 old = [tuple(r) for r in t["table"]["rows"]]
-assert says("RNDY", old, "N", "D") and not says("RNDY", old + [tuple(t["next"])], "N", "D")
-assert [r["dept_id"] for r in rows("student") if r["name"] == "Ravi"] == ["CS", "ME"]
+assert says("PNC", old, "N", "C") and not says("PNC", old + [tuple(t["next"])], "N", "C")
+assert [r["city"] for r in rows("passenger") if r["name"] == "Ravi Kumar"] == ["Jaipur", "Delhi"] and len(rows("passenger")) == 8
+o = FIGS["overlay"]  # three of the four rows are real bookings
+assert {(2, 29101), (2, 29311), (6, 29101)} <= {(b["pid"], b["train_no"]) for b in rows("booking")} and o["other"][1] == o["one"][1]
 abc = [tuple(r) for r in FIGS["instance"]["table"]["rows"]]
 assert abc == [(1, 5, 7), (1, 5, 8), (2, 5, 9), (3, 6, 7)] and [says("ABC", abc, x, y) for x, y in ("AB", "BA", "CB")] == [True, False, False]
 assert 3**3 - 2**4 + 1 == 12
@@ -58,7 +68,7 @@ assert [follows(*g, "ABCD", f) for f, g in (("AB -> C", ("A", "C")), ("A -> C", 
 
 # ── candidate-keys ──────────────────────────────────────────────────────────
 short_keys = lambda s, f: sorted(map(word, keys(s, f)))  # noqa: E731
-assert short_keys("RSTC", "RS -> C; C -> T; TS -> R") == ["CS", "RS", "ST"]
+assert short_keys("TDSPC", FIGS["exchange"]["tables"][0]["fds"]) == ["DST", "P"] and plus("TDP", "TDSPC", FIGS["exchange"]["tables"][0]["fds"]) == set("TDSPC")
 assert short_keys("ABCDE", "AB -> C; C -> D") == ["ABE"]
 assert short_keys("ABCD", "AB -> CD; D -> A") == ["AB", "BD"]
 assert short_keys("ABCDE", "AB -> C; C -> A; C -> D") == ["ABE", "BCE"]
@@ -77,6 +87,7 @@ g = as_fds(G)
 assert not any(same(G, g[:i] + g[i + 1:], "ABCDE") for i in range(4)) and not any(follows(x, "E", "ABCDE", F) for x in "CD")
 for i, p in enumerate(FIGS["equal"]["pairs"]):
     assert same(p["f"], p["g"], "ABCDE") == (i == 0)
-s_, f_, _ = letters("roll, name, dept, building", FIGS["two-lists"]["pairs"][0]["f"])
-assert same(f_, letters("roll, name, dept, building", FIGS["two-lists"]["pairs"][0]["g"])[1], s_)
+two = FIGS["two-lists"]["pairs"][0]
+s_, f_, _ = letters("pnr, train_no, class, amount", two["f"])
+assert same(f_, letters("pnr, train_no, class, amount", two["g"])[1], s_)
 print("chapter 7: figures and open examples agree with the definition")

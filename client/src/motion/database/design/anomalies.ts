@@ -1,5 +1,5 @@
 /* One wide table and what goes wrong in it, and the same rows cut into tables that say each fact once. */
-import { view, type Views } from '../../compiler/view.ts'
+import { view, type Goal, type Views } from '../../compiler/view.ts'
 import { db, type AnyPanel, type Value } from '../picture.ts'
 import { fd, show, showFd } from '../rules/fd.ts'
 import { copies, cut } from '../rules/rows.ts'
@@ -19,7 +19,69 @@ interface Wide {
 const NAMES = { update: 'Change', insert: 'Add', remove: 'Delete' } as const
 type Kind = keyof typeof NAMES
 
+/** One thing that the reader can do to the wide table. */
+interface Act {
+  name: string
+  why: string
+  /** The fact about `value` gets a new `col`, in the first `rows` of the rows that say it; in all of them when left out. */
+  change?: { value: Value; col: string; to: Value; rows?: number }
+  /** What is known of a new row. */
+  add?: Record<string, Value>
+  /** The number of the row that goes. */
+  remove?: number
+}
+
 export const views: Views = {
+  /** The reader changes the table and asks it afterwards: one answer, two answers, or none. */
+  change: view<{ table: Given; fd: string; acts: Act[]; goals: { ask: string; why: string; act: number }[] }>({
+    problems: (d) => d.goals.filter((g) => !g.act || !d.acts[g.act]).map((g) => `“${g.ask}” needs an act that is not the first one`),
+    controls: (d) => [{ kind: 'choice', key: 'act', label: 'Do this', options: d.acts.map((a, i): [string, string] => [String(i), a.name]) }],
+    goals: (d) => d.goals.map((g): Goal => ({ ask: g.ask, why: g.why, solution: { act: String(g.act) }, met: (i) => i.act === String(g.act) })),
+    make: (d, input) => {
+      const t = d.table
+      const f = fd(d.fd)
+      const act = d.acts[Number(input.act ?? 0)] ?? d.acts[0]
+      const who = f.left[0]
+      const at = (c: string) => t.cols.indexOf(c)
+      const n = db(act.name)
+      /** What the table says about one value: each different answer once, flying out of its rows. */
+      const ask = (tab: Given, value: Value, col: string) => {
+        const rows = tab.rows.flatMap((r, i) => (r[at(who)] === value ? [i] : []))
+        const all = [...new Set(rows.map((i) => tab.rows[i][at(col)]))]
+        return { rows, all, panel: relation('ask', { name: 'answer', cols: [who, col], rows: all.map((v) => [value, v]) }, { row: (k) => ({ tone: all.length > 1 ? 'bad' : 'done', from: rows.filter((i) => tab.rows[i][at(col)] === all[k]).map((i) => `t.r${i}`) }) }) }
+      }
+      if (act.change) {
+        const { value, col, to } = act.change
+        const { rows } = ask(t, value, col)
+        const hit = rows.slice(0, act.change.rows ?? rows.length)
+        const after = { ...t, rows: t.rows.map((r, i) => (hit.includes(i) ? r.map((v, k) => (k === at(col) ? to : v)) : r)) }
+        const seen = (tab: Given, tone: (i: number) => 'now' | 'seen' | 'bad' | 'done' | undefined) => relation('t', tab, { cell: (i, k) => (!rows.includes(i) ? undefined : k === who ? 'seen' : k === col ? tone(i) : undefined) })
+        n.step(act.why, `The sheet says it in ${many(rows.length, 'row')}. Each of them holds the old ${col}.`, [{ id: 't', kind: 'relations', tables: [seen(t, () => 'now')] }], { result: many(rows.length, 'copy', 'copies') })
+        n.step(hit.length < rows.length ? `You change ${hit.length} of ${rows.length}` : `You change all ${rows.length}`, hit.length < rows.length ? 'The database does not complain. It does not know that the rows speak about one person.' : `One new fact, and ${rows.length} rows had to be written.`, [{ id: 't', kind: 'relations', tables: [seen(after, (i) => (hit.includes(i) ? 'now' : undefined))] }], { result: `${many(hit.length, 'row')} written` })
+        const got = ask(after, value, col)
+        n.step(`Now ask: ${col} of ${who} ${value}?`, got.all.length > 1 ? `${got.all.length} answers to one question. Nobody can tell from the sheet which one is right.` : `One answer. It went well because you found every copy. Next time there may be more.`, [{ id: 't', kind: 'relations', tables: [seen(after, () => (got.all.length > 1 ? 'bad' : 'done')), got.panel] }], { result: got.all.length > 1 ? 'update anomaly' : 'no contradiction' })
+      } else if (act.add) {
+        const add = act.add
+        const last = t.rows.length
+        const more = { ...t, rows: [...t.rows, t.cols.map((c) => add[c] ?? null)] }
+        const miss = (t.key ?? []).filter((k) => add[k] === undefined)
+        const put = (o: Parameters<typeof relation>[2]) => [{ id: 't', kind: 'relations' as const, tables: [relation('t', more, o)] }]
+        n.step(act.why, `You know ${list(Object.keys(add))}. For the rest of the row there is nothing to write.`, put({ row: (i) => (i === last ? { tone: 'now' } : undefined) }))
+        n.step(`Without ${list(miss)} it is no row`, `${list(miss)} is the key of this sheet: it names the row, so it may never be empty.`, put({ cell: (i, c) => (i === last && miss.includes(c) ? 'bad' : undefined) }))
+        n.step('The sheet refuses it', `The fact is true, and it has no place here. An invented ${list(miss)} would be worse: the sheet would then show a ticket that nobody bought.`, put({ row: (i) => (i === last ? { tone: 'gone' } : undefined) }), { result: 'insertion anomaly' })
+      } else {
+        const row = act.remove ?? 0
+        const value = t.rows[row][at(who)]
+        const rest = t.rows.flatMap((r, i) => (i !== row && r[at(who)] === value ? [i] : []))
+        const told = [...f.left, ...f.right]
+        const word = f.right.map((c) => String(t.rows[row][at(c)])).join(', ')
+        n.step(act.why, 'The ticket is one row, so the whole row has to go.', [{ id: 't', kind: 'relations', tables: [relation('t', t, { row: (i) => (i === row ? { tone: 'now' } : undefined) })] }])
+        n.step('The row leaves as a whole', `With the ticket go ${word}. The sheet cannot keep one half of a row.`, [{ id: 't', kind: 'relations', tables: [relation('t', t, { row: (i) => (i === row ? { tone: 'gone' } : undefined) })] }])
+        n.step(rest.length ? `${who} ${value} is still known` : `Nobody knows ${who} ${value} any more`, rest.length ? `${rest.length === 1 ? 'Another row says' : `${rest.length} other rows say`} the same about ${who} ${value}. This time a copy saved you.` : `That was the only row with ${word}. You wanted to delete a ticket, and you deleted a person.`, [{ id: 't', kind: 'relations', tables: [relation('t', t, { only: t.rows.map((_, i) => i).filter((i) => i !== row), cell: (i, c) => (rest.includes(i) && told.includes(c) ? 'done' : undefined) })] }], { result: rest.length ? 'nothing lost, by luck' : 'deletion anomaly' })
+      }
+      return n.done()
+    },
+  }),
   /** How often is a fact written down? */
   repeats: view<{ table: Given; fds: string[] }>({
     controls: (d) => (d.fds.length > 1 ? [{ kind: 'choice', key: 'fd', label: 'The fact', options: d.fds.map((f): [string, string] => [f, showFd(fd(f))]) }] : []),
@@ -29,7 +91,7 @@ export const views: Views = {
       const n = db(`How often is ${showFd(f)} written?`)
       const first = cut(t, f.left)
       const twice = copies(t, [f]).filter(([, c]) => f.right.includes(c))
-      const at = (now: number[], old: number[]): AnyPanel[] => [{ id: 't', kind: 'relations', tables: [relation('t', t, { cell: (i, c) => (![...f.left, ...f.right].includes(c) ? undefined : now.includes(i) ? 'now' : old.includes(i) ? (first.of.some((g) => g[0] === i) ? 'done' : 'bad') : undefined) })] }]
+      const at = (now: number[], old: number[]): AnyPanel[] => [{ id: 't', kind: 'relations', tables: [relation('t', t, { cell: (i, c) => (![...f.left, ...f.right].includes(c) ? undefined : now.includes(i) ? 'now' : old.includes(i) ? (first.of.some((g) => g[0] === i) ? 'done' : f.right.includes(c) ? 'bad' : 'seen') : undefined) })] }]
       n.step('One table for everything', `Each row says something of its own. It also repeats what ${show(f.left)} tells: ${list(f.right)}.`, at([], []), { result: many(t.rows.length, 'row') })
       const old: number[] = []
       first.of.forEach((g, i) => {

@@ -1,70 +1,98 @@
 {
   "kind": "database",
   "view": "dependencies/repeats",
-  "title": "One table for everything",
-  "hint": "Count how often the same course is described.",
+  "title": "One sheet for every ticket",
+  "hint": "Choose a fact and count how often it is written.",
   "wide": true,
   "data": {
     "table": {
-      "name": "college",
+      "name": "booking_sheet",
       "cols": [
-        "roll",
-        "course_id",
-        "title",
-        "teacher",
-        "marks"
+        "pnr",
+        "train_no",
+        "tname",
+        "pid",
+        "pname"
       ],
       "key": [
-        "roll",
-        "course_id"
+        "pnr"
       ],
       "rows": [
         [
+          4101,
+          29101,
+          "Aravalli Express",
           1,
-          "C1",
-          "Databases",
-          "Meera",
-          88
+          "Asha Verma"
         ],
         [
+          4102,
+          29205,
+          "Sabarmati Mail",
           1,
-          "C2",
-          "Networks",
-          "Arun",
-          75
+          "Asha Verma"
         ],
         [
+          4103,
+          29417,
+          "Western Night",
+          1,
+          "Asha Verma"
+        ],
+        [
+          4104,
+          29101,
+          "Aravalli Express",
           2,
-          "C1",
-          "Databases",
-          "Meera",
-          64
+          "Ravi Kumar"
         ],
         [
+          4105,
+          29205,
+          "Sabarmati Mail",
+          3,
+          "Meera Nair"
+        ],
+        [
+          4106,
+          29206,
+          "Sabarmati Mail",
+          3,
+          "Meera Nair"
+        ],
+        [
+          4107,
+          29311,
+          "Konkan Superfast",
           4,
-          "C5",
-          "Machines",
-          "John",
-          55
+          "Imran Khan"
         ],
         [
+          4108,
+          29101,
+          "Aravalli Express",
           5,
-          "C1",
-          "Databases",
-          "Meera",
-          95
+          "Divya Rao"
         ],
         [
+          4110,
+          29417,
+          "Western Night",
           5,
-          "C2",
-          "Networks",
-          "Arun",
-          89
+          "Divya Rao"
+        ],
+        [
+          4112,
+          29102,
+          "Aravalli Express",
+          7,
+          "John Mathew"
         ]
       ]
     },
     "fds": [
-      "course_id -> title, teacher"
+      "train_no -> tname",
+      "pid -> pname"
     ]
   }
 }

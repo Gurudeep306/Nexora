@@ -14,10 +14,10 @@ sources:
   - "Nexora's own text, examples and figures. Every closure, key and count is worked out from the definition by _checks/dbms/ch07_lessons.py, ch07_tricks.py and ch07_practice.py."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch07_tricks.py."
   - "The definitions checked against Silberschatz, Korth and Sudarshan, Database System Concepts, and Elmasri and Navathe, Fundamentals of Database Systems (functional dependencies, attribute closure)."
-updated: "2026-12-25"
+updated: "2026-12-29"
 ---
 
-You type a roll number into the college's website, and the name, the department and the building appear by themselves. You did not
+You type a ticket number into the railway's website, and the train, the seat, the class and the fare appear by themselves. You did not
 type them. How did the program know which boxes it may fill, and which ones it must ask you for?
 
 :::why{#why}
@@ -30,7 +30,7 @@ type them. How did the program know which boxes it may fill, and which ones it m
 :::
 
 :::terms{#terms}
-- **Attribute:** A column of a table, such as `roll`. In exam questions it is one letter.
+- **Attribute:** A column of a table, such as `train_no`. In exam questions it is one letter.
 - **Functional dependency $X \to Y$:** Two rows that agree in $X$ always agree in $Y$ too. We say “$X$ gives $Y$”.
 - **Closure $X^+$:** Everything that $X$ gives, directly or in several steps. $X$ itself is part of it.
 - **Superkey:** A set of attributes that gives every column of the table.
@@ -39,26 +39,27 @@ type them. How did the program know which boxes it may fill, and which ones it m
 
 ## A form that fills itself
 
-The college knows three facts about its data:
+The railway knows four facts about its tickets:
 
-- `roll → name, dept`: a student has one name and one department.
-- `dept → building`: a department sits in one building.
-- `roll, course → marks`: a student has one mark in each course.
+- `pnr → train_no, seat_no`: a ticket is for one seat in one train.
+- `train_no → tname`: a train has one name.
+- `train_no, seat_no → class`: a seat of a train belongs to one class.
+- `train_no, class → amount`: in one train, a class has one fare.
 
-Watch what the program can fill in when you give it `roll` and `course`. Then give it only the department.
+Watch what the program can fill in when you give it a ticket number. Then give it less.
 
 :::machine{#fig-form spec="dbms-07-form" depth="quick"}
 :::
 
-- No fact says `roll → building`. The program still knows the building, because it goes **two steps**: first the department, then its building.
-- The department alone fills one more box and then stops. Many students share it, so it cannot tell which one you mean.
+- No fact says `pnr → amount`. The program still knows the fare, because it goes **step by step**: first the train and the seat, then the class, then the fare.
+- The train alone fills one more box and then stops. It has many seats, so it cannot tell which class you mean.
 
 ## From one arrow to the full bag
 
 Build the method yourself. Each try fails at one place, and the repair is the next try.
 
-1. **Look into the list.** Is `roll → building` written there? *Fails:* it is not, and it is true all the same.
-2. **Follow one arrow after the other.** `roll` gives `dept`, and `dept` gives `building`. *Fails:* `marks` needs `roll` **and** `course`. Following single arrows, you lose
+1. **Look into the list.** Is `pnr → amount` written there? *Fails:* it is not, and it is true all the same.
+2. **Follow one arrow after the other.** `pnr` gives `seat_no`. Go on from there. *Fails:* `class` needs `train_no` **and** `seat_no`. Following single arrows, you lose
    what you had before.
 3. **Keep everything you have found in a bag.** An arrow fires when its **whole** left side is in the bag. *Fails:* an arrow that you skipped may fire later, after
    something new came in.
@@ -257,7 +258,7 @@ Option D of the 2006 question is false as printed as well: $(AB)^+$ is $ABCDG$, 
 
 ## Is this set a key?
 
-**Picture it:** at the exam office you give your roll number **and** your name. The clerk smiles: the roll number alone would have done. Both together find you, but one of them
+**Picture it:** at the ticket desk you give your ticket number **and** your name. The clerk smiles: the ticket number alone would have done. Both together find you, but one of them
 is not needed. A key must do two things:
 
 - **It reaches everything.** One value of it leads to one full row.

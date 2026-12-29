@@ -14,10 +14,10 @@ sources:
   - "Nexora's own text, examples and figures, worked out from the definitions by _checks/dbms/ch07_lessons.py, ch07_tricks.py and ch07_practice.py."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch07_tricks.py."
   - "The definitions checked against Silberschatz, Korth and Sudarshan, Database System Concepts, and Elmasri and Navathe, Fundamentals of Database Systems."
-updated: "2026-12-25"
+updated: "2026-12-29"
 ---
 
-A library card has 5 fields, and the card number alone finds the reader. So does card number and name. So does card number, name and city. How many such combinations are there, and
+A ticket has 5 fields, and the ticket number alone finds it. So does ticket number and day. So does ticket number, day and train. How many such combinations are there, and
 why would you write down 16 of them when you can count them in one line?
 
 :::why{#why}
@@ -36,18 +36,18 @@ why would you write down 16 of them when you can count them in one line?
 
 ## Every set that holds the key
 
-Three attributes make 8 sets. The key is $A$. Watch how the superkeys grow out of it: each further attribute is either in or out.
+A passenger has a number $P$, a name $N$ and a city $C$. The key is $P$. Three attributes make 8 sets. Watch how the superkeys grow out of it: each further attribute is either in or out.
 
 :::machine{#fig-small spec="dbms-07-small" depth="quick"}
 :::
 
-- Start with one superkey, $A$.
+- Start with one superkey, $P$.
 - Each free attribute **doubles** the number: every old set, once without it and once with it.
-- The other half of the grid lacks $A$. No size helps there: $BC$ is larger than $A$ and is no superkey.
+- The other half of the grid lacks $P$. No size helps there: $NC$ is larger than $P$ and is no superkey. Two people called Ravi Kumar may live in one city.
 
 ## One set, counted twice
 
-Now let both $A$ and $B$ be keys. Try to count.
+Now a table $R(A, B, C)$ in which both $A$ and $B$ are keys. Try to count.
 
 1. **Add the two counts.** 4 sets hold $A$, and 4 hold $B$, so 8. *Fails:* that would be all 8 sets, and $C$ alone is no superkey.
 2. **Look for the mistake.** $AB$ and $ABC$ hold both keys. Each was counted for $A$ and again for $B$.
