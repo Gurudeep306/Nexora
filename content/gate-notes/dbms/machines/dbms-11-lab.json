@@ -1,0 +1,28 @@
+{
+  "kind": "database",
+  "view": "processing/lab",
+  "title": "Make the cheapest plan",
+  "hint": "The question: which bookings belong to passengers from one city? Start with the frames.",
+  "wide": true,
+  "data": {
+    "r": {
+      "name": "passenger",
+      "n": 6000,
+      "b": 200
+    },
+    "s": {
+      "name": "booking",
+      "n": 24000,
+      "b": 400
+    },
+    "on": "pid",
+    "column": "city",
+    "value": "Delhi",
+    "probe": {
+      "r": 3,
+      "s": 4
+    },
+    "values": 20,
+    "m": 3
+  }
+}

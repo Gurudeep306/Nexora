@@ -6,17 +6,16 @@ import re
 from fractions import Fraction as F
 
 from _figs11 import FIGS
-from _lib_cost import all_trees, best_middle, block_loop, even, external_sort, hash_join, index_loop, join_count, merge_join, middle, select_count, size_of, tables_in, tuple_loop
+from _lib_cost import all_trees, best_middle, block_loop, even, external_sort, index_loop, join_count, middle, select_count, size_of, tables_in, tuple_loop
 from _tricks import finish, proves
-from college import rows
-from dbmslib import BANK, key, options, pick
+from railway import rows
+from dbmslib import BANK, options, pick
 
 rnd = random.Random(11)
 one = lambda b: [[0]] * b  # noqa: E731  a file of b blocks with one record in each
 runs = lambda b, m: external_sort(one(b), m)[0]  # noqa: E731
 file = lambda n, b: [[0] * (n // b)] * b  # noqa: E731  n rows in b full blocks
-E, S, C = rows("enrolled"), rows("student"), rows("course")
-marks = lambda test: [e for e in E if e["marks"] is not None and test(e["marks"])]  # noqa: E731
+B, P, PAID = rows("booking"), rows("passenger"), rows("payment")
 
 
 def said(qid, *parts):
@@ -24,44 +23,6 @@ def said(qid, *parts):
     text = BANK[qid]["text"].replace(" ", "")
     for p in parts:
         assert p.replace(" ", "") in text, f"{qid}: {p} is not in the question"
-
-
-# ────────────────────────────────────────────────────────────────── 1  life-of-a-query
-KNOWS = [("parser", {"grammar"}), ("catalog", {"grammar", "names"}), ("optimiser", {"grammar", "names", "sizes"}), ("executor", {"grammar", "names", "sizes", "rows"})]
-
-
-@proves("trick-needs")
-def the_first_part_that_knows():
-    """The first part that has what is needed finds the mistake; a value written in the text needs no row."""
-    first = lambda need: next(part for part, has in KNOWS if need <= has)  # noqa: E731
-    need = [{"grammar"}, {"names"}, {"rows"}]
-    assert [first(n) for n in need] == [g["answer"] for g in FIGS["who"]["gaps"]] and first({"sizes"}) == "optimiser"
-    assert first(set()) != "executor"  # 1 / 0
-
-
-def read_until(data, test, wanted=1, sort=None):
-    """Rows read until `wanted` rows came out, without and with a sort in the plan."""
-    if sort:
-        return len(data)
-    got = 0
-    for i, x in enumerate(data, 1):
-        got += bool(test(x))
-        if got == wanted:
-            return i
-    return len(data)
-
-
-@proves("trick-last-row", "ex-first-row", "ex-blocking", "ex-limit")
-def last_row():
-    """The smallest value can move to the last row and change the first answer; a filter's first answer cannot change that way."""
-    cg = [s["cgpa"] for s in S]
-    assert min(cg[:-1]) != min(cg[:-1] + [0]) and next(x for x in cg if x > 8) == next(x for x in cg + [10] if x > 8)
-    assert min(sorted(cg)) == sorted(cg)[0]  # sorted already: the first row is the answer
-    assert read_until(E, lambda e: e["course_id"] == "C3") == 3 and len(E) == 12
-    cs = sorted((s for s in S if s["dept_id"] == "CS"), key=lambda s: s["cgpa"])
-    assert (cs[0]["name"], cs[0]["cgpa"], len(cs)) == ("Ravi", 8.2, 3) and read_until(S, None, sort="cgpa") == 8
-    high = lambda e: e["marks"] is not None and e["marks"] > 90  # noqa: E731
-    assert [i for i, e in enumerate(E, 1) if high(e)] == [3, 9] and read_until(E, high, 2) == 9 and read_until(E, high, 2, sort="marks") == 12
 
 
 # ────────────────────────────────────────────────────────────────── 2  estimating-sizes
@@ -110,37 +71,9 @@ def key_side():
     for n, k in ((60, 6), (120, 12), (35, 7)):
         assert join_count(n, k, k, k) == n
     assert join_count(60, 6, 6, 6) == 60 and join_count(80, 70, 4, 7) == 800 == 80 * 70 // 7
-    dept, course = even(200, 4), even(24_000, 200)
-    assert sum(dept[c] == 0 for c in course) == 6000 and dept.count(0) == 50 and course.count(0) == 120
-    assert sum(c < 100 for c in course) == 12_000  # half of the courses are left: half of the rows find one
-
-
-# ────────────────────────────────────────────────────────────────── 3  external-sorting
-@proves("trick-divide", "ex-fits", "ex-no-write")
-def divide():
-    """The numbers after each division are the runs after each pass; dividing by M every time can lose a pass."""
-    for _ in range(200):
-        b, m = rnd.randint(1, 400), rnd.randint(3, 25)
-        n = [math.ceil(b / m)]
-        while n[-1] > 1:
-            n.append(math.ceil(n[-1] / (m - 1)))
-        assert n == runs(b, m)
-    assert runs(90, 4) == [23, 8, 3, 1]
-    assert runs(500, 11) == [46, 5, 1] and external_sort(one(500), 11)[1] - 500 == 2500
-    assert external_sort(FIGS["ex-fits"]["blocks"], 3)[1] == 6
-
-
-@proves("trick-two-passes", "ex-three-way", "ex-one-more", "ex-backwards")
-def two_passes():
-    """Two passes reach exactly M(M − 1) blocks, three reach M(M − 1)²."""
-    for m in range(3, 9):
-        for p, most in ((2, m * (m - 1)), (3, m * (m - 1) ** 2)):
-            assert len(runs(most, m)) == p and len(runs(most + 1, m)) == p + 1
-    assert 31 * 30 == 930
-    assert next(m for m in range(3, 40) if len(runs(900, m)) == 2) == 31 and 30 * 29 == 870
-    assert min(m for m in range(3, 9) if len(runs(3 * m, m)) == 2) == 4
-    assert [runs(240, m) for m in (16, 17, 60, 15)] == [[15, 1], [15, 1], [4, 1], [16, 2, 1]]
-    assert [external_sort(one(240), m)[1] for m in (16, 17, 60, 15)] == [960, 960, 960, 1440]
+    start, train = even(200, 4), even(24_000, 200)
+    assert sum(start[t] == 0 for t in train) == 6000 and start.count(0) == 50 and train.count(0) == 120
+    assert sum(t < 100 for t in train) == 12_000  # half of the trains are left: half of the rows find one
 
 
 # ────────────────────────────────────────────────────────────────── 4  nested-loop-joins
@@ -190,7 +123,7 @@ def turn():
         cost = lambda n: b + index_loop([[0] * n], c) - 1  # noqa: E731,B023  n rows are left, and b blocks were read to find them
         assert cost(t) == other and cost(t - 1) < other < cost(t + 1)
     assert (1800 - 200) // 4 == 400 and (1200 - 100) // 5 == 220
-    assert len([e for e in E if e["course_id"] == "C2"]) == 2 and not [e for e in E if e["course_id"] == "C6"]
+    assert len([x for x in PAID if x["pnr"] == 4113]) == 2 and not [x for x in PAID if x["pnr"] == 4109]
     assert 1 + 3 + 2 == 6
     matches = join_count(500, 10_000, 500, 500) // 500
     assert matches == 20 and index_loop(file(500, 20), 3 + matches) == 11_520 and index_loop(file(500, 20), 3 + 1) == 2020
@@ -228,31 +161,6 @@ def filter_before_or_after():
     pick("cse-2006-cs-69", {"A": False, "B": True, "C": False, "D": False})
 
 
-# ────────────────────────────────────────────────────────────────── 5  sort-hash-joins
-@proves("trick-three", "ex-tiny", "ex-twice", "ex-frames")
-def three_times():
-    """3(b_r + b_s) while the smaller table has at most (M − 1)(M − 2) blocks and does not fit as a whole."""
-    for m in range(3, 25):
-        for b in range(1, (m - 1) * (m - 2) + 9):
-            got = hash_join(b, 700, m) / (b + 700)
-            assert got == 1 if b <= m - 2 else got == 3 if b <= (m - 1) * (m - 2) else got > 3
-    assert 200 <= 21 * 20 and hash_join(200, 400, 22) == 1800
-    assert hash_join(10, 300, 14) == block_loop(10, 300, 14) == 310 < merge_join(10, 300, 14)
-    assert hash_join(100, 300, 8) == 2000 and (math.ceil(100 / 7), math.ceil(15 / 7)) == (15, 3)
-    assert {next(m for m in range(3, 99) if hash_join(200, big, m) == 3 * (200 + big)) for big in (200, 400, 9000)} == {16}
-
-
-@proves("trick-sorted", "ex-equal", "ex-one-sorted")
-def sorted_already():
-    """Each sorted table strikes its own term."""
-    assert merge_join(200, 400, 22, True, True) == 600 and merge_join(200, 400, 22) == 3000
-    assert merge_join(200, 400, 22, s_sorted=True) == 1400 < hash_join(200, 400, 22) == 1800
-    by_name = sorted([(3, "a"), (1, "b"), (2, "c")], key=lambda t: t[1])
-    assert [t[0] for t in by_name] != sorted(t[0] for t in by_name)  # an order by another column is no order here
-    d = FIGS["ex-equal"]
-    assert sum(x == y for x in d["left"] for y in d["right"]) == 6
-
-
 # ────────────────────────────────────────────────────────────────── 6  optimisation
 def outer(a, b, on):
     """a ⟕ b"""
@@ -267,18 +175,21 @@ def outer(a, b, on):
 def own_columns():
     """A condition may sink below a join to the table with its columns, but not to the inner side of an outer join."""
     inner = lambda a, b, on: [{**y, **x} for x in a for y in b if x[on] == y[on]]  # noqa: E731
-    second = [s for s in S if s["year"] == 2]
-    above = [x for x in inner(S, E, "roll") if x["year"] == 2 and x["marks"] is not None and x["marks"] > 70]
-    assert inner(second, marks(lambda m: m > 70), "roll") == above
-    assert (len(S), len(second), len(marks(lambda m: m > 70)), len(above), len(inner(S, E, "roll"))) == (8, 3, 8, 3, 12)
-    top = {x["roll"] for x in outer(S, E, "roll") if x["marks"] is not None and x["marks"] > 80}
-    low = {x["roll"] for x in outer(S, marks(lambda m: m > 80), "roll")}
-    assert (len(top), len(low)) == (3, 8)
-    assert "roll" not in {"name"} and len(inner(S, marks(lambda m: m > 85), "roll")) == 5
-    # 10,000 students in 20 departments, 50,000 enrolments, every tenth above 90 marks
-    cs = {s for s, d in enumerate(even(10_000, 20)) if d == 0}
-    made = sum(1 for i in range(50_000) if (i // 10_000 * 2 + i // 20) % 10 == 0 and i % 10_000 in cs)
-    assert len(cs) == 500 and made == 250 == 500 * 5000 // 10_000
+    mumbai, sure, waiting = [p for p in P if p["city"] == "Mumbai"], [b for b in B if b["status"] == "CNF"], [b for b in B if b["status"] == "WL"]
+    above = [x for x in inner(P, B, "pid") if x["city"] == "Mumbai" and x["status"] == "CNF"]
+    assert inner(mumbai, sure, "pid") == above
+    assert (len(P), len(mumbai), len(sure), len(above), len(inner(P, B, "pid"))) == (8, 2, 10, 3, 13)
+    top = {x["pid"] for x in outer(P, B, "pid") if x["status"] == "WL"}
+    low = {x["pid"] for x in outer(P, waiting, "pid")}
+    assert (len(top), len(low)) == (2, 8)
+    # The condition with OR reads both tables: neither of its halves may go down alone.
+    both = lambda x: x["amount"] < 0 or x["status"] == "CAN"  # noqa: E731
+    right = [x for x in inner(B, PAID, "pnr") if both(x)]
+    assert len(right) == 2 and len(inner(B, [x for x in PAID if x["amount"] < 0], "pnr")) == 1
+    # 10,000 passengers from 20 cities, 50,000 bookings, every tenth waiting
+    delhi = {p for p, c in enumerate(even(10_000, 20)) if c == 0}
+    made = sum(1 for i in range(50_000) if (i // 10_000 * 2 + i // 20) % 10 == 0 and i % 10_000 in delhi)
+    assert len(delhi) == 500 and made == 250 == 500 * 5000 // 10_000
 
 
 @proves("trick-strike-first", "it-2007-cs-68")

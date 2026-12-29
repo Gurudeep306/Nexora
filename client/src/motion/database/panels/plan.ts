@@ -66,7 +66,7 @@ export const layout: Layout<PlanPanel> = (steps, width) => {
         for (const c of n.children ?? []) {
           const q = spots.get(c)!
           const up = s.nodes.find((m) => m.id === c)!
-          const [x0, y0, x1, y1] = [left + q.x + q.w / 2, q.y - (up.note ? 15 : 0), left + at.x + at.w / 2, at.y + at.h]
+          const [x0, y0, x1, y1] = [left + q.x + q.w / 2, q.y - (up.note ? 15 + 1.5 * (up.flow ?? 0) : 0), left + at.x + at.w / 2, at.y + at.h]
           const m = (y0 - y1) / 2
           out.push({ k: 'path', id: `e.${c}`, cls: up.flow ? `db-arrow db-flow${up.flow}` : 'db-arrow', tone: up.tone === 'now' ? 'now' : undefined, d: curve([x0, y0], [x0, y0 - m], [x1, y1 + m], [x1, y1]) })
         }

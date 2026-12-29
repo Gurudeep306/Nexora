@@ -56,6 +56,20 @@ test('a share of values is what counting them gives', async () => {
   }
 });
 
+test('the bill of the cost lab is what running each plan reads', async () => {
+  const C = await load('rules/cost.ts');
+  const cases = Array.from({ length: 200 }, () => {
+    const per = rnd(1, 6), rb = rnd(1, 30), values = rnd(1, 12), n = per * rb;
+    return { r: [n, rb], s: [n * rnd(1, 4), rnd(1, 40)], probe: [rnd(1, 4), rnd(1, 6)], values, push: !!rnd(0, 1), outer: rnd(0, 1) ? 'r' : 's', way: rnd(0, 1) ? 'loop' : 'index', m: rnd(3, 9) };
+  });
+  count('_lib_cost.py', cases.map((c) => ({ plan: [c.r, c.s, c.probe, c.values, c.push, c.outer, c.way, c.m] }))).forEach(([blocks, joined], i) => {
+    const c = cases[i];
+    const b = C.bill({ n: c.r[0], b: c.r[1] }, { n: c.s[0], b: c.s[1] }, { r: c.probe[0], s: c.probe[1] }, c);
+    assert.equal(b.total, blocks, JSON.stringify(c));
+    if (c.r[0] % c.values === 0) assert.equal(b.joined, joined, JSON.stringify(c));
+  });
+});
+
 test('operator trees give the same rows after every allowed rewrite', async () => {
   const P = await load('rules/plans.ts');
   const rows = (p) => P.run(p).rows.map((r) => r.join('|')).toSorted();
@@ -101,4 +115,8 @@ test('machines, copies, files and cubes are what trying every case gives', async
   assert.deepEqual(B.runLength(['a', 'a', 'b', 'a']), [['a', 2], ['b', 1], ['a', 1]]);
   assert.deepEqual(B.commit2([true, false], 'none'), { end: 'abort', blocked: [] });
   assert.deepEqual(B.commit2([true, true], 'coordinator').blocked, [0, 1]);
+});
+
+test('the figures about PostgreSQL show what it answers today', () => {
+  execFileSync(process.execPath, [path.join(root, 'scripts/gate-notes/postgres.mjs'), '--check'], { encoding: 'utf8' });
 });

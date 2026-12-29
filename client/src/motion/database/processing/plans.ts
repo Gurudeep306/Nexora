@@ -1,9 +1,8 @@
 /* Operator trees of chapter 11: a query becomes a tree, the tree is rewritten, rows are pulled through it, and join orders are compared. */
 import { view, type Views } from '../../compiler/view.ts'
-import { COLLEGE, table, type TableName } from '../college.ts'
 import { db, type AnyPanel, type PlanNode, type Row } from '../picture.ts'
 import { bestOrders, leftDeep, rowsOf, treesOf, type JoinGraph } from '../rules/cost.ts'
-import { apply, childrenOf, middle, nodesOf, run, type Plan, type Rows } from '../rules/plans.ts'
+import { apply, childrenOf, middle, nodesOf, run, sheet, tableOf, type Plan, type Rows } from '../rules/plans.ts'
 
 const rows = (n: number) => `${n.toLocaleString('en-US')} ${n === 1 ? 'row' : 'rows'}`
 const flow = (n: number) => (n > 12 ? 4 : n > 4 ? 3 : n > 1 ? 2 : 1)
@@ -33,14 +32,6 @@ const over = (p: Plan, leaf: string, some: Rows): Rows => (p === leaf ? some : a
 /** Below a sort, all rows must be read before the first one can leave. */
 const waits = (p: Plan): boolean => typeof p !== 'string' && (p[0] === 'sort' || waits(childrenOf(p)[0]))
 
-interface Life {
-  sql: string
-  /** As it is written, rewritten, and with an algorithm for each operator. */
-  written: Plan
-  better: Plan
-  ways: { [label: string]: string }
-}
-
 export const views: Views = {
   /** A tree, step by step: the author gives the trees, the rows are counted. */
   tree: view<{ steps: Beat[] }>({
@@ -50,41 +41,15 @@ export const views: Views = {
       return n.done()
     },
   }),
-  /** From the text of a query to its rows, one part of the system after another. */
-  life: view<Life>({
-    make: (d) => {
-      const n = db('The life of a query')
-      const done: { id: string; cells: string[] }[] = []
-      const at = (part: string, gives: string, root: string, nodes: PlanNode[]): AnyPanel[] => {
-        done.push({ id: `s${done.length}`, cells: [part, gives] })
-        return [
-          { id: 'plan', kind: 'plan', root, nodes },
-          { id: 'parts', kind: 'table', beside: true, cols: ['Part', 'What it hands on'], rows: done.map((r, i) => ({ ...r, tone: i === done.length - 1 ? 'now' : undefined })) },
-        ]
-      }
-      const text: PlanNode[] = [{ id: 'sql', label: d.sql, tone: 'now' }]
-      n.step('A line of text', 'This is all that the database gets. It says what is wanted, and nothing about how to find it.', at('You', 'a text', 'sql', text))
-      const names = [...new Set(nodesOf(d.written).nodes.filter((x) => !x.children).map((x) => x.label))]
-      n.step('Are the words right?', `The parser checks the grammar. Then every name is looked up in the catalog: is there a table ${names.join(' and a table ')}, and do they have these columns?`, at('Parser', 'a text that makes sense', 'sql', text))
-      const [w, b] = [nodesOf(d.written), nodesOf(d.better)]
-      const tree = (x: typeof w, names_ = false): PlanNode[] => x.nodes.map((o) => ({ id: o.id, label: names_ ? (d.ways[o.label] ?? o.label) : o.label, children: o.children, note: rows(o.rows) }))
-      n.step('The text becomes a tree', 'Tables stand at the bottom, and rows flow upwards. This is relational algebra: now the steps have an order.', at('Translator', 'a tree of operators', w.root, tree(w)), { result: `${middle(d.written)} rows made on the way` })
-      n.step('The tree is rewritten', 'The optimiser looks for a tree with the same answer and less work. Here the condition goes down to the table it reads.', at('Optimiser', 'an equal, cheaper tree', b.root, tree(b)), { result: `${middle(d.better)} rows made on the way` })
-      n.step('Every operator gets an algorithm', 'A join can be done in several ways, and a table can be read in several ways. The cheapest ones are written down: this is the plan.', at('Optimiser', 'a plan', b.root, tree(b, true)))
-      const out = run(d.better)
-      n.step('The plan runs', 'The executor pulls rows through the plan. Nobody reads the text again.', at('Executor', `${rows(out.rows.length)}: ${out.rows.map((r) => r.join(', ')).join('; ')}`, b.root, tree(b, true).map((x) => ({ ...x, tone: x.id === b.root ? 'now' : undefined }))))
-      return n.done()
-    },
-  }),
   /** Rows are pulled from the root: how much is read before the first answer? */
   pull: view<Pull>({
     controls: (d) => (d.plans.length > 1 ? [{ kind: 'choice', key: 'plan', label: 'Plan', options: d.plans.map((p): [string, string] => [p.name, p.name]) }] : []),
     make: (d, input) => {
       const p = (d.plans.find((x) => x.name === input.plan) ?? d.plans[0]).plan
       const leaf = first(p)
-      const t = COLLEGE[leaf as TableName]
+      const t = tableOf(leaf)
       const cols = t.cols.map((c) => c.name)
-      const source = table(leaf as TableName)
+      const source = sheet(leaf)
       const n = db('Rows on demand')
       const { root, nodes } = nodesOf(p)
       const blocked = waits(p)
@@ -176,7 +141,7 @@ export const views: Views = {
       const n = db('How many trees?')
       const ns = Array.from({ length: k - 1 }, (_x, i) => i + 2)
       ns.forEach((x, i) => n.step(`${x} tables`, x === 2 ? 'Two tables: either of them may stand on the left.' : `One more table can go to every place of every smaller tree. That is why the number does not grow, it explodes.`,
-        [{ id: 't', kind: 'table', cols: ['Tables', 'Left-deep trees', 'All trees'], rows: ns.slice(0, i + 1).map((y) => ({ id: `n${y}`, cells: [String(y), leftDeep(y).toLocaleString('en-US'), treesOf(y).toLocaleString('en-IN')], tone: y === x ? 'now' : undefined })) },
+        [{ id: 't', kind: 'table', cols: ['Tables', 'Left-deep trees', 'All trees'], rows: ns.slice(0, i + 1).map((y) => ({ id: `n${y}`, cells: [String(y), leftDeep(y).toLocaleString('en-US'), treesOf(y).toLocaleString('en-US')], tone: y === x ? 'now' : undefined })) },
           { id: 'f', kind: 'formula', lines: [{ id: 'l', tex: String.raw`\text{left-deep} = ${x}! = ${leftDeep(x)}` }, { id: 'a', tex: String.raw`\text{all} = \frac{(2 \cdot ${x} - 2)!}{(${x} - 1)!} = ${treesOf(x)}` }] }]))
       return n.done()
     },

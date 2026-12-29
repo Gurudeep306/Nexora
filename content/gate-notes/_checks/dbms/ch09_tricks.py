@@ -3,7 +3,7 @@ import math
 import random
 
 from _figs09 import FIGS, FILE
-from _lib_storage import Page, clock, faults, lay, look, pool, worst_halvings
+from _lib_storage import Page, lay, look, worst_halvings
 from _tricks import finish, proves
 from dbmslib import BANK, key
 
@@ -186,63 +186,6 @@ def powers():
 def tail():
     """Blocks that hold the range, one of them read by the search."""
     assert worst_halvings(1000) == 10 and 10 + 300 // 20 - 1 == 24 and 10 + 100 // 20 - 1 == 14
-
-
-# ───────────────────────────────────────────────────────── 4  buffer-manager
-@proves("trick-look-back", "ex-fifo")
-def look_back():
-    """LRU has a hit exactly when fewer than M different pages were asked for since; FIFO does not follow this."""
-    differs = False
-    for _ in range(400):
-        pages, m = [rnd.choice("ABCDEF") for _ in range(20)], rnd.randint(2, 5)
-        misses = 0
-        for i, p in enumerate(pages):
-            last = next((j for j in range(i - 1, -1, -1) if pages[j] == p), None)
-            misses += last is None or len(set(pages[last + 1:i])) >= m
-        assert faults(pages, m, "LRU") == misses
-        differs |= faults(pages, m, "FIFO") != misses
-    assert differs and faults("A B B C A".split(), 3, "LRU") == 3
-    f = FIGS["ex-fifo"]["asks"].split()
-    assert faults(f, 3, "FIFO") == 5 and faults(f, 3, "LRU") == 4
-
-
-@proves("trick-writes-last", "ex-stuck")
-def writes():
-    """Dirty pages that leave are written; those that stay are not, until the end."""
-    r, w, _ = pool(["change A", "change B", "change C", "read D", "read E", "read F", "read G", "read H"], 3)
-    assert (r, w) == (8, 3) and r + w == 11
-    assert pool(["change A", "read B"], 2)[1] == 0
-    assert pool(["pin A", "pin B", "read C"], 2) == (2, 0, 1) and pool(["pin A", "pin B", "free A", "read C"], 2) == (3, 0, 0)
-
-
-@proves("ex-clock")
-def clock_hand():
-    """All six are read."""
-    assert clock(FIGS["ex-clock"]["asks"].split(), 3) == 6
-
-
-@proves("ex-hit-rate")
-def hit_rate():
-    """Means over 1000 requests."""
-    a, b = ((h * 0.0001 + (1000 - h) * 12) / 1000 for h in (950, 990))
-    assert round(a, 2) == 0.6 and round(b, 2) == 0.12 and round(a / b) == 5 and 950 * 0.0001 < 0.1
-
-
-@proves("trick-fits-or-not", "trick-loop-mru", "ex-loop-fits", "ex-loop-mru", "ex-nested")
-def loops():
-    """A circle that does not fit has no hit with LRU; back and forth it has some; MRU saves pages in a circle and loses with favourites."""
-    assert faults(list(range(5)) * 10, 5, "LRU") == 5 and faults(list(range(5)) * 10, 4, "LRU") == 50
-    back = [1, 2, 3, 4, 5, 4, 3, 2, 1]
-    assert faults(back, 4, "LRU") < len(back)
-    for n in range(3, 9):
-        for m in range(2, n):
-            assert faults(list(range(n)) * 5, m, "MRU") < faults(list(range(n)) * 5, m, "LRU")
-    favourite = [x for i in range(20) for x in ("A", f"p{i}")]
-    assert faults(favourite, 3, "MRU") > faults(favourite, 3, "LRU")
-    assert faults(FIGS["ex-loop-fits"]["asks"].split(), 3, "LRU") == 3
-    m = FIGS["ex-loop-mru"]["asks"].split()
-    assert faults(m, 4, "MRU") == 6 and faults(m, 4, "LRU") == 10
-    assert faults(list(range(10)) * 200, 10, "LRU") == 10 and faults(list(range(10)) * 200, 9, "LRU") == 2000
 
 
 if __name__ == "__main__":

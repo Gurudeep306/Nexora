@@ -104,6 +104,31 @@ def hash_join(rb, sb, m):
     return d.total
 
 
+def one_plan(r, s, probe, values, push, outer, way, m):
+    """sigma(r) join s, by running it on blocks. r and s are (rows, blocks), probe = (dive into r, dive into s).
+    The condition is on r and keeps the rows whose number divides by `values`. Returns blocks read and rows made by the join."""
+    d = Disk()
+    per = r[0] // r[1]
+    passes = [i for i in range(r[0]) if i % values == 0] if push else list(range(r[0]))
+    if outer == "r":
+        waiting = blocks_of(passes, per)
+        d.reads += r[1]
+        if way == "index":
+            d.reads += sum(probe[1] for _ in passes)
+        else:
+            for _load in blocks_of(waiting, m - 2):
+                d.reads += s[1]
+    else:
+        d.reads += s[1]
+        if way == "index":
+            d.reads += sum(probe[0] for _ in range(s[0]))
+        else:
+            for _load in blocks_of(range(s[1]), m - 2):
+                d.reads += r[1]
+    keep = set(passes)
+    return d.reads, sum(1 for i in range(s[0]) if i % r[0] in keep)
+
+
 def select_count(lo, hi, test):
     """How many whole numbers from lo to hi pass."""
     return sum(1 for x in range(lo, hi + 1) if test(x)), hi - lo + 1
@@ -160,6 +185,9 @@ def best_middle(rows, share):
 if __name__ == "__main__" and "--json" in sys.argv:
     out = []
     for c in json.load(sys.stdin):
+        if "plan" in c:
+            out.append(one_plan(*c["plan"]))
+            continue
         r, s, m = c["r"], c["s"], c["m"]
         rb, sb = [[0] * r["per"]] * r["b"], [[0] * s["per"]] * s["b"]
         counts, moved, got = external_sort(c["file"], m)

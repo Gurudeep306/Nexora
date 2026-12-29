@@ -8,32 +8,32 @@
     "steps": [
       {
         "title": "Everything with everything",
-        "why": "6 courses and 12 enrolments give {rows} pairs. Nearly all of them say nothing.",
+        "why": "13 bookings and 6 trains give {rows} pairs. Nearly all of them say nothing.",
         "plan": [
           "project",
-          "title",
+          "name",
           [
             "product",
-            "course",
-            "enrolled"
+            "booking",
+            "train"
           ]
         ],
         "now": "×"
       },
       {
         "title": "Only pairs that belong together",
-        "why": "The same two tables, joined on course_id: {rows} rows. A product followed by its condition is a join, so take the join at once.",
+        "why": "The same two tables, joined on train_no: {rows} rows. A product followed by its condition is a join, so take the join at once.",
         "plan": [
           "project",
-          "title",
+          "name",
           [
             "join",
-            "course_id",
-            "enrolled",
-            "course"
+            "train_no",
+            "booking",
+            "train"
           ]
         ],
-        "now": "⋈ course_id"
+        "now": "⋈ train_no"
       }
     ]
   }

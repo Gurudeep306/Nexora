@@ -6,45 +6,45 @@
     "steps": [
       {
         "title": "Right: keep the join column",
-        "why": "roll is not wanted in the answer, but the join above needs it.",
+        "why": "pid is not wanted in the answer, but the join above needs it.",
         "plan": [
           "project",
           "name",
           [
             "join",
-            "roll",
+            "pid",
             [
               "project",
-              "roll, name",
-              "student"
+              "pid, name",
+              "passenger"
             ],
             [
               "select",
-              "marks > 85",
-              "enrolled"
+              "train_no = 29101",
+              "booking"
             ]
           ]
         ],
-        "now": "π roll, name"
+        "now": "π pid, name"
       },
       {
         "title": "Too early: only at the top",
-        "why": "The last step drops roll, after its last use. {rows} rows come out, and one name can stand there twice.",
+        "why": "The last step drops pid, after its last use. {rows} rows come out. Ravi Kumar stands there twice: these are two people.",
         "plan": [
           "project",
           "name",
           [
             "join",
-            "roll",
+            "pid",
             [
               "project",
-              "roll, name",
-              "student"
+              "pid, name",
+              "passenger"
             ],
             [
               "select",
-              "marks > 85",
-              "enrolled"
+              "train_no = 29101",
+              "booking"
             ]
           ]
         ],

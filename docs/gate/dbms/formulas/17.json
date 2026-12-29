@@ -1,0 +1,42 @@
+[
+  {
+    "id": "sort-passes",
+    "name": "Passes of an external merge sort",
+    "tex": "1 + \\lceil \\log_{M-1} \\lceil b / M \\rceil \\rceil",
+    "when": "M frames, one of them for the output of each merge",
+    "wrong": "a logarithm to the base M: only pass 0 uses all frames",
+    "lesson": "external-sorting",
+    "derive": "fig-passes",
+    "example": "ex-passes"
+  },
+  {
+    "id": "sort-transfers",
+    "name": "Block transfers of an external merge sort",
+    "tex": "2 \\cdot b \\cdot P",
+    "when": "the result is written to the disk; without the last writing it is 2bP − b",
+    "wrong": "b · P: each pass reads and writes",
+    "lesson": "external-sorting",
+    "derive": "fig-passes",
+    "example": "ex-passes"
+  },
+  {
+    "id": "merge-join",
+    "name": "Sort-merge join",
+    "tex": "2 b_r P_r + 2 b_s P_s + b_r + b_s",
+    "when": "P = 0 for a table that is sorted already; a group of equal values fits into memory",
+    "wrong": "forgetting that both tables are read once more after sorting",
+    "lesson": "sort-hash-joins",
+    "derive": "fig-fingers",
+    "example": "ex-three"
+  },
+  {
+    "id": "hash-join",
+    "name": "Hash join",
+    "tex": "3 (b_r + b_s)",
+    "when": "equality only, and a bucket of the smaller table fits: ⌈b / (M − 1)⌉ ≤ M − 2",
+    "wrong": "testing the bucket of the larger table, or using it for <",
+    "lesson": "sort-hash-joins",
+    "derive": "fig-parts",
+    "example": "ex-three"
+  }
+]

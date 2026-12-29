@@ -132,3 +132,22 @@ export function bestOrders(g: JoinGraph): { set: string[]; rows: number; best: O
 /** Trees that join n tables, left and right counted apart: (2(n−1))! / (n−1)!. */
 export const treesOf = (n: number) => { let x = 1; for (let i = n; i <= 2 * (n - 1); i++) x *= i; return x }
 export const leftDeep = (n: number) => { let x = 1; for (let i = 2; i <= n; i++) x *= i; return x }
+
+/* ------------------------------------------------ one query, all its choices */
+
+/** σ (r) ⋈ s: the condition is on r and keeps one row of `values`. */
+export interface Choice { values: number; push: boolean; outer: 'r' | 's'; way: 'loop' | 'index'; m: number }
+export interface Bill { first: number; again: number; total: number; /** Rows and blocks of r that go into the join. */ kept: Size; joined: number }
+/**
+ * Blocks read by one plan. `first`: the outer table, read once. `again`: everything that is read for the inner one.
+ * Rows that pass the condition stay in memory, packed into as few blocks as they need. A condition on the inner table of a
+ * loop saves no reads: the table runs past in full.
+ */
+export function bill(r: Size, s: Size, probe: { r: number; s: number }, c: Choice): Bill {
+  const kept = c.push ? { n: up(r.n, c.values), b: up(r.b, c.values) } : r
+  const joined = c.push ? up(s.n, c.values) : s.n
+  const [first, again] = c.outer === 'r'
+    ? [r.b, c.way === 'index' ? kept.n * probe.s : up(kept.b, c.m - 2) * s.b]
+    : [s.b, c.way === 'index' ? s.n * probe.r : up(s.b, c.m - 2) * r.b]
+  return { first, again, total: first + again, kept, joined }
+}

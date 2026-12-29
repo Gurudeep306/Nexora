@@ -3,22 +3,22 @@ id: optimisation
 subject: dbms
 chapter: query-processing
 title: "Better plans: rewriting the tree"
-order: 6
-prerequisites: [sort-hash-joins]
+order: 3
+prerequisites: [nested-loop-joins]
 pyq_topics: [db/ra]
 est_minutes: 40
 difficulty: core
 status: published
 needs_review: false
 sources:
-  - "Nexora's own text, examples and figures. Every tree is run on the college's rows, and every order of joins is tried in _checks/dbms/_lib_cost.py."
+  - "Nexora's own text, examples and figures. Every tree is run on the rows of the train bookings, and every order of joins is tried in _checks/dbms/_lib_cost.py."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch11_tricks.py."
   - "The equivalence rules and the search for join orders checked against Silberschatz, Korth and Sudarshan, Database System Concepts (query optimization)."
-updated: "2026-12-26"
+updated: "2026-12-29"
 ---
 
-A friend asks for the names of all second-year students who scored above 70. You could copy all lists into one huge table and then cross out rows. Or you cross out first, on each list, and copy the few
-that are left. The answer is the same. The evening is not.
+Who from Mumbai has a confirmed seat? You could write every passenger beside every booking of theirs and then cross out rows. Or you cross out first, on each list, and join the few
+that are left. The answer is the same. The work is not.
 
 :::why{#why}
 - **The problem:** SQL says **what** is wanted. It leaves open in which order the work is done.
@@ -58,7 +58,7 @@ Which moves are allowed? Follow one row. If it would be thrown away later in any
 :::
 
 :::intuition{#picture title="Keep this picture" depth="quick"}
-Packing for a journey: throw things away **before** you carry the bag upstairs, not after. And whoever packs must know what will be used on top.
+Packing for a journey: throw things out **before** you carry the bag to the train, not after. And whoever packs must know what will be used on the way.
 :::
 
 :::world{#world}
@@ -86,23 +86,23 @@ This holds when $a$ reads only columns of $r$, and $b$ reads only columns of $s$
 :::
 
 ::::example{#ex-push level="medium" title="Where does each condition go?" depth="quick"}
-$J = \text{student} \bowtie (\text{enrolled} \bowtie \text{course})$ is filtered by three conditions: $\text{year} = 2$, $\text{credits} = 4$ and $\text{marks} > 20 \cdot \text{credits}$. Push each one as low as it goes.
+$J = \text{passenger} \bowtie (\text{booking} \bowtie \text{payment})$ is filtered by three conditions: $\text{city} = \text{Delhi}$, $\text{method} = \text{UPI}$ and $(\text{amount} < 0 \,\lor\, \text{status} = \text{CAN})$. Push each one as low as it goes.
 
 
-:::step{why="year is a column of student only."}
-$\sigma_{\text{year}=2}(\text{student})$
+:::step{why="city is a column of passenger only."}
+$\sigma_{\text{city}=\text{Delhi}}(\text{passenger})$
 :::
 
-:::step{why="credits is a column of course only."}
-$\sigma_{\text{credits}=4}(\text{course})$
+:::step{why="method is a column of payment only."}
+$\sigma_{\text{method}=\text{UPI}}(\text{payment})$
 :::
 
-:::step{why="It reads marks from enrolled and credits from course."}
-The third part stays right above $\text{enrolled} \bowtie \text{course}$.
+:::step{why="It reads amount from payment and status from booking, and an OR cannot be cut in two."}
+The third one stays right above $\text{booking} \bowtie \text{payment}$.
 :::
 
 :::answer
-$\sigma_{\text{year}=2}(\text{student}) \bowtie \sigma_{\text{marks}>20\cdot\text{credits}}(\text{enrolled} \bowtie \sigma_{\text{credits}=4}(\text{course}))$
+$\sigma_{\text{city}=\text{Delhi}}(\text{passenger}) \bowtie \sigma_{\text{amount}<0 \lor \text{status}=\text{CAN}}(\text{booking} \bowtie \sigma_{\text{method}=\text{UPI}}(\text{payment}))$
 :::
 ::::
 
@@ -114,7 +114,7 @@ Write the table under each column of the condition. All from one table: it goes 
 
 - **Works when:** the operators above are $\times$, $\bowtie$, $\sigma$ and $\pi$.
 - **Fails when:** an **outer** join is there. Below it, the condition only removes partners, and the row comes back with NULL.
-- **Example:** $\sigma_{\text{marks}>80}$ above `student` ⟕ `enrolled` keeps 3 students. Pushed down, all 8 come out.
+- **Example:** $\sigma_{\text{status}=\text{WL}}$ above `passenger` ⟕ `booking` keeps 2 passengers. Pushed down, all 8 come out.
 :::
 
 :::trick{#trick-strike-first title="Strike first, then compare" depth="quick"}
@@ -127,15 +127,15 @@ A $\sigma$ on a column that the table lacks strikes the option. Among the rest, 
 :::
 
 ::::example{#ex-both-sides view="row" level="easy" title="One condition for each side" adds="a condition of two parts goes to two tables" depth="quick"}
-$\sigma_{\text{year}=2 \,\wedge\, \text{marks}>70}(\text{student} \bowtie \text{enrolled})$ makes 12 rows and keeps 3. How many does the join make after pushing down?
+$\sigma_{\text{city}=\text{Mumbai} \,\wedge\, \text{status}=\text{CNF}}(\text{passenger} \bowtie \text{booking})$ makes 13 rows and keeps 3. How many does the join make after pushing down?
 
 
-:::step{why="year belongs to student."}
-3 of 8 students stay.
+:::step{why="city belongs to passenger."}
+2 of 8 passengers stay.
 :::
 
-:::step{why="marks belongs to enrolled."}
-8 of 12 enrolments stay.
+:::step{why="status belongs to booking."}
+10 of 13 bookings stay.
 :::
 
 :::answer
@@ -147,15 +147,15 @@ $\sigma_{\text{year}=2 \,\wedge\, \text{marks}>70}(\text{student} \bowtie \text{
 ::::
 
 ::::example{#ex-too-narrow view="row" level="medium" title="A projection that takes too much" adds="a pushed projection keeps the join column" depth="quick"}
-Wanted is $\pi_{\text{name}}(\text{student} \bowtie \sigma_{\text{marks}>85}(\text{enrolled}))$. May $\pi_{\text{name}}$ go down to `student`?
+Wanted is $\pi_{\text{name}}(\text{passenger} \bowtie \sigma_{\text{train\_no}=29101}(\text{booking}))$. May $\pi_{\text{name}}$ go down to `passenger`?
 
 
-:::step{why="The join compares roll."}
-$\pi_{\text{name}}(\text{student})$ has no `roll`. Nothing would be left to join on.
+:::step{why="The join compares pid."}
+$\pi_{\text{name}}(\text{passenger})$ has no `pid`. Nothing would be left to join on, and the two people called Ravi Kumar could not be told apart.
 :::
 
 :::answer
-**Only as $\pi_{\text{roll, name}}(\text{student})$.** $\pi_{\text{name}}$ stays at the top as well.
+**Only as $\pi_{\text{pid, name}}(\text{passenger})$.** $\pi_{\text{name}}$ stays at the top as well.
 :::
 
 :::machine{#fig-x-narrow spec="dbms-11-ex-too-narrow" depth="quick"}
@@ -163,10 +163,10 @@ $\pi_{\text{name}}(\text{student})$ has no `roll`. Nothing would be left to join
 ::::
 
 ::::example{#ex-saved view="row" level="gate" title="How many rows are saved?" adds="the gain as a number, with estimated sizes" depth="quick"}
-`student`: 10,000 rows in 20 departments. `enrolled`: 50,000 rows, a tenth of them above 90 marks. Each enrolment has one student. How many rows does the join make for $\sigma_{\text{dept}=\text{CS} \wedge \text{marks}>90}$, before and after pushing down?
+`passenger`: 10,000 rows from 20 cities. `booking`: 50,000 rows, a tenth of them waiting. Each booking has one passenger. How many rows does the join make for $\sigma_{\text{city}=\text{Delhi} \wedge \text{status}=\text{WL}}$, before and after pushing down?
 
 
-:::step{why="Every enrolment finds its student."}
+:::step{why="Every booking finds its passenger."}
 Before: 50,000
 :::
 
@@ -186,17 +186,17 @@ The list of answers we started from named C. We could not find an official key. 
 :::pyq{id="it-2007-cs-68" view="row" title="Accounts in Agra with nothing in them" tests="trick-strike-first" depth="quick"}
 :::
 
-:::practice{id="nx-dbms-11-06-q01" view="row" title="Which rewrite keeps the answer?" depth="quick"}
+:::practice{id="nx-dbms-11-03-q01" view="row" title="Which rewrite keeps the answer?" depth="quick"}
 :::
-:::practice{id="nx-dbms-11-06-q02" view="row" title="Rows after pushing down" depth="quick"}
+:::practice{id="nx-dbms-11-03-q02" view="row" title="Rows after pushing down" depth="quick"}
 :::
-:::practice{id="nx-dbms-11-06-q03" view="row" title="True about rewriting" depth="quick"}
+:::practice{id="nx-dbms-11-03-q03" view="row" title="True about rewriting" depth="quick"}
 :::
 
 ## In which order to join?
 
-**Picture it:** three friends must be introduced to each other, two at a time, and you carry the notes between the meetings. The last meeting always ends with the same notes. Only the notes **in between**
-depend on whom you put together first.
+**Picture it:** passengers, bookings and trains lie in three piles, and you may join only two piles at a time. The last join always gives the same list. Only the pile **in between**
+depends on which two you take first.
 
 - The final result is the same for each order. So compare the **middle results**.
 - Two tables without a common condition make a product. That is rarely a good start.
@@ -218,23 +218,23 @@ Left and right are told apart. For $n = 4$: 24 and 120. With dynamic programming
 :::
 
 ::::example{#ex-order level="medium" title="Three tables, three beginnings" depth="quick"}
-$S$: 100 students. $E$: 1000 enrolments. $C$: 2 courses that are left of 20. Each enrolment has one student and one course. Which pair comes first?
+$P$: 100 passengers. $B$: 1000 bookings. $T$: 2 trains that are left of 20. Each booking has one passenger and one train. Which pair comes first?
 
 
-:::step{why="Every enrolment finds its student."}
-$S \bowtie E$: $1000$ rows
+:::step{why="Every booking finds its passenger."}
+$P \bowtie B$: $1000$ rows
 :::
 
-:::step{why="2 of 20 courses, evenly spread."}
-$C \bowtie E$: $1000 \cdot \tfrac{2}{20} = 100$ rows
+:::step{why="2 of 20 trains, evenly spread."}
+$T \bowtie B$: $1000 \cdot \tfrac{2}{20} = 100$ rows
 :::
 
 :::step{why="No common column."}
-$S \times C$: $100 \cdot 2 = 200$ rows
+$P \times T$: $100 \cdot 2 = 200$ rows
 :::
 
 :::answer
-**$C \bowtie E$ first**, then $S$. The middle result has 100 rows and not 1000.
+**$T \bowtie B$ first**, then $P$. The middle result has 100 rows and not 1000.
 :::
 ::::
 
@@ -319,17 +319,20 @@ $BC$, then $BCD$: $10 + 10 = 20$. $AB$ and $CD$: $100 + 50 = 150$
 :::
 ::::
 
-:::practice{id="nx-dbms-11-06-q04" view="row" title="Which pair first?" depth="quick"}
+:::practice{id="nx-dbms-11-03-q04" view="row" title="Which pair first?" depth="quick"}
 :::
-:::practice{id="nx-dbms-11-06-q05" view="row" title="Counting join trees" depth="quick"}
+:::practice{id="nx-dbms-11-03-q05" view="row" title="Counting join trees" depth="quick"}
 :::
 
-## The whole way once more
+## Your turn: make the cheapest plan
 
-One query through the whole chapter: the steps, the tree, the guess, the join and the rows. Change a number in one act, and think about what it would do to the next.
+Now you are the optimiser. `passenger` has 6000 rows in 200 blocks, `booking` has 24,000 rows in 400. Make the choices, read the bill in the last step, and solve the three tasks.
 
-:::machine{#fig-scene spec="dbms-11-scene" depth="quick"}
+:::machine{#fig-lab spec="dbms-11-lab" depth="quick"}
 :::
+
+- A condition on the **inner** table of a loop saves no reading: the table runs past in full.
+- More memory can win more than a clever tree. And a clever tree needs less memory.
 
 :::summary{#summary title="On one screen" depth="quick"}
 - Equivalent trees give the same rows. The best one carries the fewest.

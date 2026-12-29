@@ -1,7 +1,7 @@
 /* Joins of chapter 11: nested loops seen block by block, probes into an index, two sorted lists, buckets, and the race between them. */
-import { view, type Views } from '../../compiler/view.ts'
-import { table, type TableName } from '../college.ts'
+import { view, type Goal, type Input, type Views } from '../../compiler/view.ts'
 import { db, type AnyPanel, type GridPanel, type KeysPanel, type Page, type Relation, type Value } from '../picture.ts'
+import { sheet } from '../rules/plans.ts'
 import { blockLoop, hashJoin, indexLoop, mergeJoin, sortCost, splits, tupleLoop, ways, type Size } from '../rules/cost.ts'
 
 const say = (x: number) => x.toLocaleString('en-US')
@@ -51,6 +51,13 @@ export const views: Views = {
   }),
   /** The formulas with the reader's own numbers, both ways round. */
   costs: view<{ r: Named; s: Named; m: number }>({
+    goals: (d): Goal[] => {
+      const at = (i: Input) => ({ r: { n: Number(i.nr ?? d.r.n), b: Number(i.br ?? d.r.b) }, s: { n: Number(i.ns ?? d.s.n), b: Number(i.bs ?? d.s.b) }, m: Number(i.m ?? d.m) })
+      return [
+        { ask: 'Row by row, let the table with more blocks be the better one outside.', why: 'Row by row, only the rows in a block decide. Many blocks with few rows in each belong outside.', solution: { br: '500' }, met: (i) => { const { r, s } = at(i); const [a, b] = [tupleLoop(r, s), tupleLoop(s, r)]; return a !== b && (a < b ? r.b > s.b : s.b > r.b) } },
+        { ask: 'Give the last line so much room that each table is read only once.', why: 'The smaller table fits into the frames as a whole, so there is a single load.', solution: { br: '100', m: '102' }, met: (i) => { const { r, s, m } = at(i); return Math.min(blockLoop(r, s, m), blockLoop(s, r, m)) === r.b + s.b } },
+      ]
+    },
     controls: (d) => [
       { kind: 'number', key: 'nr', label: `Rows of ${d.r.name}`, min: 100, max: 50000, step: 100, value: d.r.n },
       { kind: 'number', key: 'br', label: `Blocks of ${d.r.name}`, min: 10, max: 1000, step: 10, value: d.r.b },
@@ -81,13 +88,14 @@ export const views: Views = {
     },
   }),
   /** One dive into a tree for every row of the outer table. */
-  probe: view<{ outer: TableName; cols: string[]; inner: TableName; on: string; rows?: string[] }>({
+  probe: view<{ outer: string; cols: string[]; inner: string; on: string; rows?: string[] }>({
     make: (d) => {
-      const O = table(d.outer, { cols: d.cols, rows: d.rows })
-      const I = table(d.inner)
+      const O = sheet(d.outer, { cols: d.cols, rows: d.rows })
+      const I = sheet(d.inner)
       const at = I.cols.findIndex((c) => (typeof c === 'string' ? c : c.name) === d.on)
       const ks = [...new Set(I.rows.map((r) => r.cells[at]))].filter((v): v is number | string => v !== null).toSorted((a, b) => (a < b ? -1 : 1))
-      const leaves = Array.from({ length: up(ks.length, 2) }, (_, i) => ks.slice(i * 2, i * 2 + 2))
+      const per = ks.length > 8 ? 4 : 2
+      const leaves = Array.from({ length: up(ks.length, per) }, (_, i) => ks.slice(i * per, (i + 1) * per))
       const tree: KeysPanel['nodes'] = [
         { id: 'r', keys: leaves.slice(1).map((l, i) => ({ id: `up${i}`, v: l[0] })), children: leaves.map((_, i) => `l${i}`) },
         ...leaves.map((l, i) => ({ id: `l${i}`, keys: l.map((v) => ({ v })), next: i < leaves.length - 1 ? `l${i + 1}` : undefined })),
@@ -97,7 +105,7 @@ export const views: Views = {
       let [reads, found] = [1, 0]
       const show = (k?: number, leaf?: number, hit?: Value): AnyPanel[] => [
         { id: 'o', kind: 'relations', tables: [{ ...O, rows: O.rows.map((r, i) => ({ ...r, tone: i === k ? 'now' : k !== undefined && i < k ? 'seen' : undefined })) }] },
-        { id: 'tree', kind: 'keys', beside: true, title: `Index on ${d.inner}(${d.on})`, slots: Math.max(2, leaves.length - 1), root: 'r', path: leaf === undefined ? undefined : [`r>l${leaf}`], nodes: tree.map((t) => ({ ...t, tone: t.id === `l${leaf}` ? 'seen' : undefined, keys: t.keys.map((key) => ({ ...key, tone: t.id === `l${leaf}` && key.v === hit ? 'now' : undefined })) })) },
+        { id: 'tree', kind: 'keys', beside: true, title: `Index on ${d.inner}(${d.on})`, slots: Math.max(per, leaves.length - 1), root: 'r', path: leaf === undefined ? undefined : [`r>l${leaf}`], nodes: tree.map((t) => ({ ...t, tone: t.id === `l${leaf}` ? 'seen' : undefined, keys: t.keys.map((key) => ({ ...key, tone: t.id === `l${leaf}` && key.v === hit ? 'now' : undefined })) })) },
       ]
       n.step(`One block of ${d.outer}`, `It is read once. ${d.inner} is never read as a whole: its index says where the partners of a row stand.`, show(), { result: '1 block read' })
       O.rows.forEach((r, i) => {

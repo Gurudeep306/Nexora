@@ -2,7 +2,7 @@
 import math
 
 from _figs09 import BLOCK, DISK, FIGS, FILE, RECORD, BOOKINGS
-from _lib_storage import Page, clock, faults, lay, look, pool, worst_halvings
+from _lib_storage import Page, lay, look, worst_halvings
 
 FIGS.check()
 
@@ -64,19 +64,4 @@ assert max(len(look(file, k)[0]) for k in range(file[-1][-1] + 2)) == worst_halv
 full = [[2 * i, 2 * i + 1] for i in range(16)]  # a power of 2: one look more than the formula, for a key behind the end
 assert max(len(look(full, k)[0]) for k in range(-1, 33)) == worst_halvings(16) + 1
 
-# ── buffer-manager ──────────────────────────────────────────────────────────
-d = FIGS["desk"]["asks"].split()
-assert d.count("A") == 4 and faults(d, 3, "LRU") == 4
-assert pool(["pin A", "change B", "read C", "read D", "free A", "read E"], 3) == (5, 1, 0)
-assert faults("P Q P R S Q".split(), 3, "LRU") == 5
-q = FIGS["ask-reads"]
-assert str(faults(q["data"]["asks"].split(), q["data"]["frames"], "LRU")) == "6" and "6" in q["options"]
-loop = FIGS["loop"]["asks"].split()
-assert (faults(loop, 3, "LRU"), faults(loop, 3, "MRU")) == (12, 6)
-for k in range(1, 5):
-    for n in range(1, 7):
-        for m in range(1, 8):
-            for how in ("LRU", "FIFO"):
-                assert faults(list(range(n)) * k, m, how) == (n if n <= m else k * n)
-assert faults(list(range(50)) * 20, 50, "LRU") == 50 and faults(list(range(50)) * 20, 49, "LRU") == 1000
 print("chapter 9: figures and open examples worked out again")

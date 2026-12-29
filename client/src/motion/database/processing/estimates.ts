@@ -1,5 +1,5 @@
 /* Estimates of chapter 11: the share of rows that a condition keeps, seen as an area, and the pairs that a join keeps. */
-import { view, type Views } from '../../compiler/view.ts'
+import { view, type Input, type Views } from '../../compiler/view.ts'
 import { db, type AnyPanel, type GridPanel, type Tone } from '../picture.ts'
 import { both, either, joinRows, kept, passes, share, values, type Range } from '../rules/cost.ts'
 
@@ -26,7 +26,11 @@ const axis = (c: Cond) => {
 const cond = (c: Cond) => `${c.name} ${c.op} ${c.v}`
 const frac = (c: Range) => String.raw`\tfrac{${kept(c)}}{${values(c)}}`
 
-interface Two { n: number; a: Cond; b: Cond; how: 'and' | 'or' }
+interface Two { n: number; a: Cond; b: Cond; how: 'and' | 'or'; /** Two small tasks for the reader. */ goals?: { ask: string; why: string; solution: Input; least: number; most: number }[] }
+const inside = (d: Two, i: Input) => {
+  const [p, q] = [share({ ...d.a, v: Number(i.a ?? d.a.v) }), share(d.b)]
+  return d.n * ((i.how ?? d.how) === 'or' ? either(p, q) : both(p, q))
+}
 export const views: Views = {
   /** All pairs of values as a field. Each condition paints its share; the part painted twice counts once. */
   share: view<Two>({
@@ -34,6 +38,7 @@ export const views: Views = {
       { kind: 'choice', key: 'how', label: 'The two conditions', options: [['or', 'OR'], ['and', 'AND']], value: d.how },
       { kind: 'number', key: 'a', label: `${d.a.name} ${d.a.op}`, min: d.a.min, max: d.a.max - 1, value: d.a.v },
     ],
+    goals: (d) => (d.goals ?? []).map((g) => ({ ask: g.ask, why: g.why, solution: g.solution, met: (i) => { const x = Math.round(inside(d, i)); return x >= g.least && x <= g.most } })),
     make: (d, input) => {
       const a: Cond = { ...d.a, v: Number(input.a ?? d.a.v) }
       const b = d.b

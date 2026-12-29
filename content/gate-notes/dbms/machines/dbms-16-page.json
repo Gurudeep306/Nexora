@@ -1,0 +1,10 @@
+{
+  "kind": "database",
+  "view": "postgres/page",
+  "title": "Page 0 of booking",
+  "hint": "Asha cancels booking 4102. Which bytes change?",
+  "wide": true,
+  "data": {
+    "pnr": 4102
+  }
+}

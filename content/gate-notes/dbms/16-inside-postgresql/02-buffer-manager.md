@@ -1,29 +1,31 @@
 ---
 id: buffer-manager
 subject: dbms
-chapter: storage
+chapter: inside-postgresql
 title: The buffer manager
-order: 4
-prerequisites: [file-organisations]
+order: 2
+prerequisites: [life-of-a-query, file-organisations]
 pyq_topics: []
 est_minutes: 28
 difficulty: core
 status: published
 needs_review: false
 sources:
-  - "Nexora's own text, examples and figures. Every number is worked out by _checks/dbms/ch09_lessons.py, ch09_tricks.py and ch09_practice.py."
-  - "Pins, dirty pages, clock and LRU checked against Ramakrishnan and Gehrke, Database Management Systems (buffer manager). Facts about shared buffers, the clock sweep and the small ring for large scans from the PostgreSQL documentation and source notes."
-updated: "2026-12-26"
+  - "Nexora's own text, examples and figures. Every number is worked out by _checks/dbms/ch16_lessons.py, ch16_tricks.py and ch16_practice.py. The bytes of the page and the two scans were read out of a real PostgreSQL 19 (scripts/gate-notes/postgres.mjs)."
+  - "PostgreSQL documentation, Database Page Layout: https://www.postgresql.org/docs/current/storage-page-layout.html, and the notes of the buffer manager in its source: https://github.com/postgres/postgres/blob/master/src/backend/storage/buffer/README"
+  - "Stonebraker, Operating System Support for Database Management, 1981 (why a database keeps its own buffer). Pins, clock and LRU checked against Ramakrishnan and Gehrke, Database Management Systems."
+updated: "2026-12-29"
 ---
 
 
-You cook with a small table. The flour is in the cellar, like everything else. After the third walk you keep what you need often on the table. But the table has room for only
-three things. The fourth one comes. **What goes back?**
+A thousand people look at the same train this morning. The rows of its bookings lie in one place on the disk. Must the disk bring them a thousand times?
+
+This lesson is **beyond the GATE syllabus**. It shows how PostgreSQL keeps pages in memory, and which one has to go.
 
 :::why{#why}
 - **The problem:** A page can be used only while it stands in memory. The table has 1000 blocks, but memory has room for 100 pages.
 - **The obvious way:** Read a page when it is needed, and forget it at once.
-- **Where it hurts:** The same few pages are needed again and again: the first page of an index, the newest orders. Each time, 13 ms are paid for a page we just had.
+- **Where it hurts:** The same few pages are needed again and again: the first page of an index, the trains of today. Each time, 13 ms are paid for a page we just had.
 - **The idea:** Keep pages in memory as long as there is room. When it is full, let the page go that will probably be missed the least.
 :::
 
@@ -36,11 +38,21 @@ three things. The fourth one comes. **What goes back?**
 - **Replacement policy:** The rule that chooses the page that leaves. Two of them: **LRU**, the page whose last use is longest ago, and **FIFO**, the page that came first.
 :::
 
-## Three places on the table
+## A page of 8 KB
 
-Three frames, all empty. Seven requests come. Watch which ones reach the disk.
+PostgreSQL never reads one row. It reads a **page** of 8192 bytes. These are the real bytes of the page with our 13 bookings.
 
-:::machine{#fig-desk spec="dbms-09-desk" depth="quick"}
+:::machine{#fig-page spec="dbms-16-page" depth="quick"}
+:::
+
+- A cancelled booking is not written over. The new version is added, and the old one waits for `VACUUM`.
+- An index points at a page and a **slot**. So a row can move inside its page, and no index has to change.
+
+## Three frames
+
+Now take a tiny buffer with three frames. A, B, C, D are pages of the train bookings. Seven requests come. Which ones reach the disk?
+
+:::machine{#fig-desk spec="dbms-16-desk" depth="quick"}
 :::
 
 - Page A is asked for four times and read **once**.
@@ -55,7 +67,7 @@ Before the policy chooses, two questions must be answered for each page.
 1. **Is somebody using it?** A page that is being read must not vanish under the reader. The reader **pins** it, and gives the pin back at the end. A pinned page stays.
 2. **Is it changed?** The disk still has the old version. A **dirty** page must be written before its frame is given away. A clean one can simply be forgotten.
 
-:::machine{#fig-pins spec="dbms-09-pins" depth="quick"}
+:::machine{#fig-pins spec="dbms-16-pins" depth="quick"}
 :::
 
 So a miss can cost **two** accesses: one write for the old page, one read for the new one.
@@ -65,9 +77,9 @@ A cloakroom with a few hooks. A coat that somebody is just putting on is not mov
 :::
 
 :::world{#world}
-- **PostgreSQL:** The setting `shared_buffers` is this buffer. It has 128 MB unless you change it. Pages leave by a clock that counts uses.
+- **PostgreSQL:** The setting `shared_buffers` is this buffer. It has 128 MB unless you change it. Pages leave by a clock that counts uses, as its [source notes](https://github.com/postgres/postgres/blob/master/src/backend/storage/buffer/README) explain.
 - **MySQL:** InnoDB calls it the buffer pool, usually the largest part of the memory of the server.
-- **Why not the operating system?** It has a file cache too. But only the database knows which page comes next, which one is pinned, and which log entry must reach the disk first.
+- **Why not the operating system?** It has a file cache too. But only the database knows which page comes next, which one is pinned, and which log entry must reach the disk first. [Stonebraker wrote this down in 1981](https://doi.org/10.1145/358699.358703).
 :::
 
 ## Hit or miss?
@@ -78,7 +90,7 @@ A cloakroom with a few hooks. A coat that somebody is just putting on is not mov
 - **FIFO** moves the one that has been there longest, even if it was used a moment ago.
 - **Clock** is a cheap version of LRU. Each page has one bit, set at each use. A hand goes round. It clears bits that are 1, and takes the first page whose bit is 0.
 
-:::machine{#fig-buffer spec="dbms-09-buffer" depth="quick"}
+:::machine{#fig-buffer spec="dbms-16-buffer" depth="quick"}
 :::
 
 :::note{#rule-miss title="Rule: what one request costs" depth="quick"}
@@ -116,7 +128,7 @@ Three frames, LRU. The requests are `P Q P R S Q`, all only for reading. How man
 
 Now you.
 
-:::machine{#fig-ask-reads spec="dbms-09-ask-reads" depth="quick"}
+:::machine{#fig-ask-reads spec="dbms-16-ask-reads" depth="quick"}
 :::
 
 **Spot it:** a list of page numbers with a number of frames, “LRU”, “clock”, “pin count”, “dirty”, “how many disk I/Os”.
@@ -160,7 +172,7 @@ Three frames, FIFO, requests `A B C A D A`. How many reads?
 :::
 
 
-:::machine{#fig-ex-fifo spec="dbms-09-ex-fifo" depth="quick"}
+:::machine{#fig-ex-fifo spec="dbms-16-ex-fifo" depth="quick"}
 :::
 ::::
 
@@ -189,7 +201,7 @@ Three frames with the clock, requests `A B C D A B`. How many reads?
 :::
 
 
-:::machine{#fig-ex-clock spec="dbms-09-ex-clock" depth="quick"}
+:::machine{#fig-ex-clock spec="dbms-16-ex-clock" depth="quick"}
 :::
 ::::
 
@@ -210,7 +222,7 @@ The request **waits** until A or B is given back. Then C takes its frame.
 :::
 
 
-:::machine{#fig-ex-stuck spec="dbms-09-ex-stuck" depth="quick"}
+:::machine{#fig-ex-stuck spec="dbms-16-ex-stuck" depth="quick"}
 :::
 ::::
 
@@ -231,11 +243,11 @@ $0.12$ ms on average
 :::
 ::::
 
-:::practice{id="nx-dbms-09-04-q01" view="row" title="LRU with four frames" depth="quick"}
+:::practice{id="nx-dbms-16-02-q01" view="row" title="LRU with four frames" depth="quick"}
 :::
-:::practice{id="nx-dbms-09-04-q02" view="row" title="Reads and writes together" depth="quick"}
+:::practice{id="nx-dbms-16-02-q02" view="row" title="Reads and writes together" depth="quick"}
 :::
-:::practice{id="nx-dbms-09-04-q03" view="row" title="Which pages may leave?" depth="quick"}
+:::practice{id="nx-dbms-16-02-q03" view="row" title="Which pages may leave?" depth="quick"}
 :::
 
 ## A scan that is one page too long
@@ -244,12 +256,12 @@ $0.12$ ms on average
 
 This happens in databases every day: a small table is read again for each row of another table. LRU is a good guess in most cases, and the worst possible one here.
 
-:::machine{#fig-loop spec="dbms-09-loop" depth="quick"}
+:::machine{#fig-loop spec="dbms-16-loop" depth="quick"}
 :::
 
 And how does it depend on the number of frames?
 
-:::machine{#fig-policies spec="dbms-09-policies" depth="quick"}
+:::machine{#fig-policies spec="dbms-16-policies" depth="quick"}
 :::
 
 :::note{#rule-loop title="Rule: k scans of N pages, M frames, LRU" depth="quick"}
@@ -312,7 +324,7 @@ The page just used is needed again last. So MRU, which lets the **most** recentl
 :::
 
 
-:::machine{#fig-ex-loop-fits spec="dbms-09-ex-loop-fits" depth="quick"}
+:::machine{#fig-ex-loop-fits spec="dbms-16-ex-loop-fits" depth="quick"}
 :::
 ::::
 
@@ -337,7 +349,7 @@ a hit
 :::
 
 
-:::machine{#fig-ex-loop-mru spec="dbms-09-ex-loop-mru" depth="quick"}
+:::machine{#fig-ex-loop-mru spec="dbms-16-ex-loop-mru" depth="quick"}
 :::
 ::::
 
@@ -358,15 +370,20 @@ $200 \times 10$
 :::
 ::::
 
-:::practice{id="nx-dbms-09-04-q04" view="row" title="Ten scans, one frame short" depth="quick"}
+:::practice{id="nx-dbms-16-02-q04" view="row" title="Ten scans, one frame short" depth="quick"}
 :::
-:::practice{id="nx-dbms-09-04-q05" view="row" title="True about LRU and scans" depth="quick"}
+:::practice{id="nx-dbms-16-02-q05" view="row" title="True about LRU and scans" depth="quick"}
 :::
 
-One request for a row passes through everything in this chapter. Here is the whole way in one scene.
+## What PostgreSQL does about it
 
-:::machine{#fig-scene spec="dbms-09-scene" depth="quick"}
+One long report could push out the pages of everybody else. PostgreSQL guards against it: a table larger than a quarter of the buffer gets only a **few frames**, used in a ring. Here are two real scans.
+
+:::machine{#fig-scans spec="dbms-16-scans" depth="quick"}
 :::
+
+- The small table stays in memory as a whole.
+- Of the large one, 6016 pages were read and 98 stayed. The scan itself is no slower, and all other pages are still there.
 
 :::summary{#summary title="On one screen" depth="quick"}
 - Hit: no access. Miss: one read, plus one write if the page that leaves is dirty.
@@ -374,7 +391,7 @@ One request for a row passes through everything in this chapter. Here is the who
 - LRU looks at the last use, FIFO at the arrival. The clock is a cheap LRU with one bit.
 - LRU hit: fewer than $M$ different pages since the last use of this page.
 - A repeated scan of $N$ pages: $N$ reads if it fits, all requests if it does not.
-- For such scans, MRU is better than LRU.
+- For such scans, MRU is better than LRU. PostgreSQL gives large scans a small ring of frames.
 :::
 
-Next: how a small extra file finds a row without searching the table.
+Next: read a real plan, and find the step that makes a query slow.

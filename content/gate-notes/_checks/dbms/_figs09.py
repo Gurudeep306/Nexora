@@ -51,20 +51,5 @@ add("binary", "storage/binary", "Searching a sorted file", "Type a key that is n
 add("ex-fifteen", "storage/binary", "Fifteen blocks", blocks=15, per=2, step=5, key=60)
 add("ex-missing", "storage/binary", "A key that is not there", blocks=12, per=3, step=4, key=50)
 
-# ── buffer-manager ──────────────────────────────────────────────────────────
-add("desk", "storage/buffer", "Three frames of memory", "How often is the disk asked?", asks="A B A C A D A", frames=3, policy="LRU")
-add("pins", "storage/buffer", "Pinned and dirty pages", "* means changed, ! means still in use, ~ means given back.", asks="A! B* C D ~A E", frames=3, policy="LRU")
-add("buffer", "storage/buffer", "Hit or miss?", "Change who leaves. Which policy reads least here?", asks=["A B C A D A B E", "A B C D A B E A B C", "A B* C! D E ~C F"], frames=3, policy="LRU", policies=["LRU", "FIFO", "CLOCK", "MRU"])
-add("ex-fifo", "storage/buffer", "The oldest leaves", asks="A B C A D A", frames=3, policy="FIFO")
-add("ex-clock", "storage/buffer", "One turn of the hand", asks="A B C D A B", frames=3, policy="CLOCK")
-add("ex-stuck", "storage/buffer", "Everything is pinned", asks="A! B! C ~A C", frames=2, policy="LRU")
-add("loop", "storage/buffer", "A scan that is one page too long", "Now let the page that was used last leave: MRU.", asks="A B C D A B C D A B C D", frames=3, policy="LRU", policies=["LRU", "MRU"])
-add("policies", "storage/policies", "From 2 to 5 frames", "Where does the column of LRU fall?", asks=["A B C D A B C D A B C D", "A B A C A B A C A B", "A B C D A B E A B C D E"], **{"from": 2}, to=5, policies=["LRU", "FIFO", "MRU"])
-add("ex-loop-fits", "storage/buffer", "The scan fits", asks="A B C A B C A B C", frames=3, policy="LRU")
-add("ex-loop-mru", "storage/buffer", "The last one leaves", asks="A B C D E A B C D E", frames=4, policy="MRU")
-add("ask-reads", "storage/ask", "Your turn: count the reads", ask="Four frames, LRU, all empty. Pages are asked for in the order A B C D A E B. How many are read from disk?", clue="Before E comes, which page was used longest ago?",
-    label="Reads", options=["4", "5", "6", "7"], what="reads", run="buffer", data=dict(asks="A B C D A E B", frames=4, policy="LRU"))
-FIGS.scene("scene", "One request, down to the disk and back", ["access", "sequential", "fill", "files", "binary", "buffer"], "Six acts. Each one answers what the one before leaves open.")
-
 if __name__ == "__main__":
     FIGS.write()

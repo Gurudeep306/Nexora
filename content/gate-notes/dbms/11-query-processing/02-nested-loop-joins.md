@@ -3,7 +3,7 @@ id: nested-loop-joins
 subject: dbms
 chapter: query-processing
 title: Nested loop joins
-order: 4
+order: 2
 prerequisites: [estimating-sizes]
 pyq_topics: [db/ra, db/indexing]
 est_minutes: 40
@@ -14,16 +14,16 @@ sources:
   - "Nexora's own text, examples and figures. Every number of blocks is counted by running the loops in _checks/dbms/_lib_cost.py."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch11_tricks.py."
   - "The algorithms and their costs checked against Silberschatz, Korth and Sudarshan, Database System Concepts (nested-loop join, block nested-loop join, indexed nested-loop join)."
-updated: "2026-12-26"
+updated: "2026-12-29"
 ---
 
-Two lists on paper: 200 pages of students and 400 pages of enrolments. You shall write each student next to their enrolments. You take the first student and look through all 400
-pages. Then the second student, and all 400 pages again. After ten students you start to think.
+Two lists on paper: 200 pages of passengers and 400 pages of bookings. You shall write each passenger next to their bookings. You take the first passenger and look through all 400
+pages. Then the second one, and all 400 pages again. After ten passengers you start to think.
 
 :::why{#why}
 - **The problem:** A join must find all pairs of rows that belong together. The tables lie on the disk, in blocks, and only a few blocks fit into memory.
 - **The obvious way:** For each row of the first table, read the whole second table. Two loops, one inside the other.
-- **Where it hurts:** 6000 students, each with 400 blocks to read: 2,400,000 blocks. At a tenth of a millisecond for each, that is four minutes.
+- **Where it hurts:** 6000 passengers, each with 400 blocks to read: 2,400,000 blocks. At a tenth of a millisecond for each, that is four minutes.
 - **The idea:** A block brings many rows at once. Compare **all of them** while the second table runs past. Then it runs past 200 times and not 6000 times.
 :::
 
@@ -58,7 +58,7 @@ What if all rows in memory look at $s$ together?
 :::
 
 :::intuition{#picture title="Keep this picture" depth="quick"}
-A parade walks past a stand. The parade is the inner table, and the stand is memory. The parade must walk by once for each new group of people on the stand. A bigger stand means fewer parades.
+A long train passes a platform. The train is the inner table, and the platform is memory. The whole train must pass once for each new group of people on the platform. A longer platform means fewer passes.
 :::
 
 :::world{#world}
@@ -93,11 +93,11 @@ Put in your own numbers, and see all three ways with both orders:
 :::machine{#fig-costs spec="dbms-11-costs" depth="quick"}
 :::
 
-::::example{#ex-loops level="medium" title="Students and enrolments" depth="quick"}
-`student`: 6000 rows in 200 blocks. `enrolled`: 24,000 rows in 400 blocks. `student` is outside. How many blocks are read (a) for each row, (b) for each block, (c) with 22 frames?
+::::example{#ex-loops level="medium" title="Passengers and bookings" depth="quick"}
+`passenger`: 6000 rows in 200 blocks. `booking`: 24,000 rows in 400 blocks. `passenger` is outside. How many blocks are read (a) for each row, (b) for each block, (c) with 22 frames?
 
 
-:::step{why="enrolled runs past for each of 6000 rows."}
+:::step{why="booking runs past for each of 6000 rows."}
 (a) $200 + 6000 \cdot 400 = 2{,}400{,}200$
 :::
 
@@ -198,16 +198,16 @@ $s$ outside: $8 + 2 \cdot 7 = 22$
 :::pyq{id="it-2005-cs-82-2" view="row" title="How much does the block form save?" tests="trick-product" depth="quick"}
 :::
 
-:::practice{id="nx-dbms-11-04-q01" view="row" title="Orders and customers, block by block" depth="quick"}
+:::practice{id="nx-dbms-11-02-q01" view="row" title="Bookings and passengers, by blocks" depth="quick"}
 :::
-:::practice{id="nx-dbms-11-04-q02" view="row" title="Which table outside, row by row?" depth="quick"}
+:::practice{id="nx-dbms-11-02-q02" view="row" title="Which table outside, row by row?" depth="quick"}
 :::
-:::practice{id="nx-dbms-11-04-q03" view="row" title="How many frames to read s 5 times?" depth="quick"}
+:::practice{id="nx-dbms-11-02-q03" view="row" title="How many frames to read s 5 times?" depth="quick"}
 :::
 
 ## With an index on the inner table
 
-**Picture it:** the enrolments have a register at the back, sorted by roll number. For one student you no longer turn all 400 pages. You open the register, and it sends you to the right page. The
+**Picture it:** the bookings have a register at the back, sorted by passenger. For one passenger you no longer turn all 400 pages. You open the register, and it sends you to the right page. The
 inner loop is now a **dive** into a tree.
 
 - One dive costs a few blocks: one for each level of the index, and the blocks with the rows.
@@ -223,14 +223,14 @@ $c$ is the cost of one dive: the levels of the index, and the blocks of the rows
 :::
 
 ::::example{#ex-index level="medium" title="6000 dives" depth="quick"}
-`student` has 6000 rows in 200 blocks. `enrolled` is stored in the order of `roll`, with an index of 3 levels on it. The rows of one student stand in one block. How many blocks does the join read?
+`passenger` has 6000 rows in 200 blocks. `booking` is stored in the order of `pid`, with an index of 3 levels on it. The rows of one passenger stand in one block. How many blocks does the join read?
 
 
 :::step{why="Three levels, and the block with the rows."}
 $c = 3 + 1 = 4$
 :::
 
-:::step{why="Each of 6000 students is looked up."}
+:::step{why="Each of 6000 passengers is looked up."}
 $200 + 6000 \cdot 4$
 :::
 
@@ -255,20 +255,20 @@ Set $b_r + n \cdot c$ equal to the cost of the other plan: $n = (\text{other} - 
 - **Example:** other plan 1800, $b_r = 200$, $c = 4$: up to 400 rows.
 :::
 
-::::example{#ex-dive view="row" level="easy" title="Two courses, two dives" adds="a dive that finds nothing is paid as well" depth="quick"}
-The two courses C2 and C6 stand in one block. Nobody takes C6. An index with 2 levels finds the enrolments of a course, and those of C2 stand in one block. How many blocks are read?
+::::example{#ex-dive view="row" level="easy" title="Two bookings, two dives" adds="a dive that finds nothing is paid as well" depth="quick"}
+The bookings 4109 and 4113 stand in one block. 4109 has not been paid. 4113 was paid and paid back: two rows in one block of `payment`. An index with 2 levels finds the payments of a booking. How many blocks are read?
 
 
-:::step{why="Both courses are in it."}
-1 block of `course`
+:::step{why="Both bookings are in it."}
+1 block of `booking`
 :::
 
 :::step{why="Root, leaf, data block."}
-C2: 3 blocks
+4113: 3 blocks
 :::
 
 :::step{why="Root and leaf. There the search ends."}
-C6: 2 blocks
+4109: 2 blocks
 :::
 
 :::answer
@@ -315,9 +315,9 @@ $20 + 500 \cdot 23 = $ **11,520 blocks**. Stored in order, with the 20 matches i
 :::pyq{id="cse-2006-cs-69" view="row" title="Filter before or after the index join" tests="rule-index" depth="quick"}
 :::
 
-:::practice{id="nx-dbms-11-04-q04" view="row" title="Which outer table with an index?" depth="quick"}
+:::practice{id="nx-dbms-11-02-q04" view="row" title="Which outer table with an index?" depth="quick"}
 :::
-:::practice{id="nx-dbms-11-04-q05" view="row" title="Up to how many rows?" depth="quick"}
+:::practice{id="nx-dbms-11-02-q05" view="row" title="Up to how many rows?" depth="quick"}
 :::
 
 :::summary{#summary title="On one screen" depth="quick"}
@@ -329,4 +329,4 @@ $20 + 500 \cdot 23 = $ **11,520 blocks**. Stored in order, with the 20 matches i
 - How many rows match does not change what the loops read.
 :::
 
-Next: two joins that read each table only a few times, by sorting and by hashing.
+Next: how to turn a query into a cheaper one with the same answer. (Two faster joins, by sorting and by hashing, wait in the extra chapter on slow queries.)

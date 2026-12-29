@@ -3,9 +3,9 @@
   "view": "processing/match",
   "title": "The other side is a key",
   "data": {
-    "r": "enrolled",
-    "s": "course",
-    "on": "course_id",
+    "r": "booking",
+    "s": "train",
+    "on": "train_no",
     "nr": 60,
     "ns": 6,
     "vr": 6,

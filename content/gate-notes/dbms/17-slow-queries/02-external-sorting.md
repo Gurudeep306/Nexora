@@ -1,9 +1,9 @@
 ---
 id: external-sorting
 subject: dbms
-chapter: query-processing
+chapter: slow-queries
 title: External merge sort
-order: 3
+order: 2
 prerequisites: [life-of-a-query]
 pyq_topics: []
 est_minutes: 28
@@ -218,15 +218,15 @@ $2 \cdot 500 \cdot 3 - 500$
 :::
 ::::
 
-:::practice{id="nx-dbms-11-03-q01" view="row" title="Runs after pass 0" depth="quick"}
+:::practice{id="nx-dbms-17-02-q01" view="row" title="Runs after pass 0" depth="quick"}
 :::
-:::practice{id="nx-dbms-11-03-q02" view="row" title="Transfers with 7 frames" depth="quick"}
+:::practice{id="nx-dbms-17-02-q02" view="row" title="Transfers with 7 frames" depth="quick"}
 :::
-:::practice{id="nx-dbms-11-03-q03" view="row" title="The largest file for two passes" depth="quick"}
+:::practice{id="nx-dbms-17-02-q03" view="row" title="The largest file for two passes" depth="quick"}
 :::
-:::practice{id="nx-dbms-11-03-q04" view="row" title="True about external sorting" depth="quick"}
+:::practice{id="nx-dbms-17-02-q04" view="row" title="True about external sorting" depth="quick"}
 :::
-:::practice{id="nx-dbms-11-03-q05" view="row" title="How much memory saves a pass?" depth="quick"}
+:::practice{id="nx-dbms-17-02-q05" view="row" title="How much memory saves a pass?" depth="quick"}
 :::
 
 :::summary{#summary title="On one screen" depth="quick"}

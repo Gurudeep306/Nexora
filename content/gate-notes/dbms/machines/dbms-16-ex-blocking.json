@@ -8,14 +8,14 @@
         "name": "sort",
         "plan": [
           "project",
-          "name",
+          "pnr",
           [
             "sort",
-            "cgpa",
+            "amount",
             [
               "select",
-              "dept_id = CS",
-              "student"
+              "method = Card",
+              "payment"
             ]
           ]
         ]
