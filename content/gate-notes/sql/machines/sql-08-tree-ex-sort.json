@@ -1,0 +1,78 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "Sort by level, or sort by path",
+  "hint": "The same eight rows, in two orders.",
+  "data": {
+    "db": "company",
+    "keys": {
+      "a": [
+        "path"
+      ],
+      "b": [
+        "path"
+      ],
+      "c": [
+        "who"
+      ]
+    },
+    "asks": {
+      "a": "WITH RECURSIVE t AS (\n  SELECT emp_id, name, 0 AS level,\n    name AS path\n  FROM emp WHERE manager_id = 1\n    AND dept_id IS NOT NULL\n  UNION ALL\n  SELECT e.emp_id, e.name, level + 1,\n    path || '>' || e.name\n  FROM t JOIN emp e\n    ON e.manager_id = t.emp_id\n)\nSELECT level, path FROM t ORDER BY level, path",
+      "b": "WITH RECURSIVE t AS (\n  SELECT emp_id, name, 0 AS level,\n    name AS path\n  FROM emp WHERE manager_id = 1\n    AND dept_id IS NOT NULL\n  UNION ALL\n  SELECT e.emp_id, e.name, level + 1,\n    path || '>' || e.name\n  FROM t JOIN emp e\n    ON e.manager_id = t.emp_id\n)\nSELECT level, path FROM t ORDER BY path",
+      "c": "WITH RECURSIVE t AS (\n  SELECT emp_id, name, 0 AS level,\n    name AS path\n  FROM emp WHERE manager_id = 1\n    AND dept_id IS NOT NULL\n  UNION ALL\n  SELECT e.emp_id, e.name, level + 1,\n    path || '>' || e.name\n  FROM t JOIN emp e\n    ON e.manager_id = t.emp_id\n)\nSELECT repeat('. . ', level) || name AS who FROM t ORDER BY path"
+    },
+    "steps": [
+      {
+        "title": "ORDER BY level",
+        "text": "First all of level 0, then all of level 1. This is how the recursion finds them: level by level.",
+        "sql": "SELECT level, path FROM t\nORDER BY level, path",
+        "lit": [
+          "ORDER BY level, path"
+        ],
+        "show": [
+          {
+            "of": "a",
+            "as": "t",
+            "name": "",
+            "lit": {
+              "level": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "ORDER BY path",
+        "text": "The path of a child begins with the path of its parent. So the child stands right below it.",
+        "sql": "SELECT level, path FROM t\nORDER BY path",
+        "lit": [
+          "ORDER BY path"
+        ],
+        "show": [
+          {
+            "of": "b",
+            "as": "t",
+            "name": "",
+            "lit": {
+              "path": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Push the names to the right",
+        "text": "repeat writes the dots once for each level. Now the output looks like the tree.",
+        "sql": "SELECT\n  repeat('. . ', level) || name AS who\nFROM t ORDER BY path",
+        "lit": [
+          "repeat('. . ', level)"
+        ],
+        "show": [
+          {
+            "of": "c",
+            "as": "v",
+            "name": ""
+          }
+        ]
+      }
+    ]
+  }
+}

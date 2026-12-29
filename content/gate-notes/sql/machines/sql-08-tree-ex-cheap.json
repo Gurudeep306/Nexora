@@ -1,0 +1,66 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "The cheapest way from Jaipur",
+  "hint": "Roads between four towns, with their tolls.",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE road (a text, b text, toll integer);\nINSERT INTO road VALUES ('J', 'A', 90), ('J', 'D', 30), ('D', 'A', 40), ('D', 'M', 80), ('A', 'M', 20), ('M', 'J', 10);",
+    "keys": {
+      "a": [
+        "way"
+      ],
+      "b": [
+        "stop"
+      ]
+    },
+    "asks": {
+      "a": "WITH RECURSIVE r AS (SELECT 'J' AS stop, 'J' AS way, 0 AS cost UNION ALL SELECT b, way || b, cost + toll FROM r JOIN road ON a = stop WHERE strpos(way, b) = 0) SELECT stop, way, cost FROM r ORDER BY stop, cost",
+      "b": "WITH RECURSIVE r AS (SELECT 'J' AS stop, 'J' AS way, 0 AS cost UNION ALL SELECT b, way || b, cost + toll FROM r JOIN road ON a = stop WHERE strpos(way, b) = 0) SELECT DISTINCT ON (stop) stop, way, cost FROM r ORDER BY stop, cost"
+    },
+    "steps": [
+      {
+        "title": "All ways without a repeat",
+        "text": "cost + toll is carried along, just like the way. Several ways lead to the same town.",
+        "show": [
+          {
+            "of": "a",
+            "as": "t",
+            "name": "r"
+          }
+        ]
+      },
+      {
+        "title": "The direct road is not the cheapest",
+        "text": "To A: 90 directly, but only 70 over D. The recursion cannot know that before it has seen both.",
+        "show": [
+          {
+            "of": "a",
+            "as": "t",
+            "name": "r",
+            "lit": {
+              "JA": "seen",
+              "JDA": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Afterwards: the best for each town",
+        "text": "One row for each group, the cheapest. That is ROW_NUMBER or DISTINCT ON from the lesson on ranking.",
+        "sql": "SELECT DISTINCT ON (stop)\n  stop, way, cost\nFROM r\nORDER BY stop, cost",
+        "lit": [
+          "DISTINCT ON (stop)"
+        ],
+        "show": [
+          {
+            "of": "b",
+            "as": "t",
+            "name": ""
+          }
+        ],
+        "result": "M: 90, over D and A"
+      }
+    ]
+  }
+}

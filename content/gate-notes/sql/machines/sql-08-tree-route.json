@@ -1,0 +1,56 @@
+{
+  "kind": "sql",
+  "view": "windows/tree",
+  "title": "Never into a station twice",
+  "hint": "NDLS and JP have a train each way: a circle.",
+  "data": {
+    "db": "railway",
+    "sql": "WITH RECURSIVE r AS (\n  SELECT 'NDLS' AS stop,\n    ARRAY['NDLS'] AS way\n  UNION ALL\n  SELECT t.to_code,\n    way || t.to_code\n  FROM r JOIN train t\n    ON t.from_code = r.stop\n  WHERE t.to_code <> ALL (way)\n)\nSELECT stop, way FROM r",
+    "asks": {
+      "edges": "SELECT from_code, to_code FROM train ORDER BY train_no"
+    },
+    "node": "stop",
+    "at": {
+      "NDLS": [
+        1,
+        0
+      ],
+      "JP": [
+        0,
+        1
+      ],
+      "ADI": [
+        1,
+        2
+      ],
+      "MMCT": [
+        2,
+        1
+      ],
+      "BPL": [
+        3,
+        2
+      ]
+    },
+    "short": {
+      "NDLS": "NDL",
+      "MMCT": "MMC",
+      "BPL": "BPL",
+      "ADI": "ADI",
+      "JP": "JP"
+    },
+    "cols": [
+      "way"
+    ],
+    "parts": [
+      "SELECT 'NDLS' AS stop,\n    ARRAY['NDLS'] AS way",
+      "SELECT t.to_code,\n    way || t.to_code\n  FROM r JOIN train t\n    ON t.from_code = r.stop\n  WHERE t.to_code <> ALL (way)"
+    ],
+    "say": {
+      "0": "The way is a list of stations. So far it holds only New Delhi.",
+      "1": "Three trains leave New Delhi. Each way gets one more station.",
+      "2": "From JP and ADI the trains go back to NDLS, but NDLS is already in the way. Only MMCT has a new neighbour: ADI.",
+      "stop": "Every train would lead back into its own way. BPL was never reached: no train goes there."
+    }
+  }
+}

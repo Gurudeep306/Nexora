@@ -1,0 +1,31 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Four screws are missing",
+  "hint": "Two equal rows, and both are needed.",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE part (whole text, piece text, qty integer);\nINSERT INTO part VALUES ('bike', 'wheel', 2), ('bike', 'brake', 2), ('wheel', 'spoke', 32), ('wheel', 'screw', 2), ('brake', 'screw', 2);",
+    "names": [
+      "With UNION",
+      "With UNION ALL"
+    ],
+    "asks": {
+      "a": "WITH RECURSIVE r AS (\n  SELECT 'bike' AS piece, 1 AS qty\n  UNION\n  SELECT p.piece, r.qty * p.qty\n  FROM r JOIN part p\n    ON p.whole = r.piece\n)\nSELECT piece, sum(qty) AS qty\nFROM r GROUP BY piece\nORDER BY piece",
+      "b": "WITH RECURSIVE r AS (\n  SELECT 'bike' AS piece, 1 AS qty\n  UNION ALL\n  SELECT p.piece, r.qty * p.qty\n  FROM r JOIN part p\n    ON p.whole = r.piece\n)\nSELECT piece, sum(qty) AS qty\nFROM r GROUP BY piece\nORDER BY piece"
+    },
+    "lit": [
+      [
+        "UNION"
+      ],
+      [
+        "UNION ALL"
+      ]
+    ],
+    "say": [
+      "The wheels and the brakes both give the row (screw, 4). UNION keeps only one of them.",
+      "UNION ALL keeps both rows, and the sum is 8.",
+      "UNION is good for “which ones?”. For “how many?” an equal row is not a repeat."
+    ]
+  }
+}

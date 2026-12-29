@@ -1,0 +1,11 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "What do the parts of a wheel cost?",
+  "hint": "Only pieces that have no parts are bought.",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE need (piece text, qty integer);\nINSERT INTO need VALUES ('wheel', 2), ('spoke', 64), ('screw', 8), ('brake', 2);\nCREATE TABLE price (piece text, rupees integer);\nINSERT INTO price VALUES ('spoke', 5), ('screw', 2);",
+    "sql": "SELECT n.piece, n.qty, p.rupees,\n  n.qty * p.rupees AS cost\nFROM need n\nJOIN price p ON p.piece = n.piece"
+  }
+}
