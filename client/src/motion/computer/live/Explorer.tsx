@@ -219,7 +219,7 @@ export default function Explorer({ start = 0, code: first = EXAMPLES[0].code, pa
   const apartable = !flat && (stop < 5 || stop === 8)
 
   return (
-    <section className="lx" data-page={page || undefined} ref={root} aria-label="Inside the computer">
+    <section className="lx" data-zoom-skip="" data-page={page || undefined} ref={root} aria-label="Inside the computer">
       <div className="lx-both">
       <div className="lx-stage" ref={stage} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
         {load && (
