@@ -54,9 +54,9 @@ A hard disk does the same two things. Its circles are only much thinner, and it 
 
 ## Look inside
 
-Here the platters are pulled apart so that you can look between them. Move the arm to another place.
+This disk works in your hands. Turn it, come nearer, and tap a sector on the uppermost platter to read it. Then pull the platters apart and choose another head.
 
-:::machine{#fig-stack spec="coa-10-stack" depth="quick"}
+:::lab{lab="hard-disk"}
 :::
 
 - 4 platters have **8 surfaces** and 8 heads.
