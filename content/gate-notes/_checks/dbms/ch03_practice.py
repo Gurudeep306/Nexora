@@ -22,6 +22,9 @@ answer("nx-dbms-03-01-q03", sum(no(None if b is None else b > 1000) is True for 
 got = both(some(None, True), no(same(None, 3)))
 answer("nx-dbms-03-01-q04", letter("nx-dbms-03-01-q04", {True: "true", False: "false", None: "unknown"}[got]))
 answer("nx-dbms-03-01-q05", letter("nx-dbms-03-01-q05", "none of the three"))
+positive = lambda v, least: None if v is None else v >= least  # noqa: E731
+taken = lambda ino, price, stock: ino is not None and positive(price, 1) is not False and positive(stock, 0) is not False  # noqa: E731
+answer("nx-dbms-03-01-q06", choices(A=taken(1, None, 0), B=taken(2, 0, 5), C=taken(3, 80, None), D=taken(None, 80, 5)))
 
 # ── keys ────────────────────────────────────────────────────────────────────
 keys = row_keys("ABC", [(1, 1, 2), (1, 2, 1), (2, 1, 1), (2, 2, 2), (3, 1, 3), (3, 3, 1)])

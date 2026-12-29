@@ -39,6 +39,42 @@
         ],
         "del": 3
       }
+    ],
+    "goals": [
+      {
+        "ask": "Write 5 rows so that deleting 1 with cascade empties the table.",
+        "why": "Every row points at 1, directly or through others, so the wave reaches all of them.",
+        "rows": 5,
+        "gone": 4,
+        "act": "cascade",
+        "solution": {
+          "rows": [
+            "1 NULL",
+            "2 1",
+            "3 2",
+            "4 3",
+            "5 4"
+          ],
+          "del": "1"
+        }
+      },
+      {
+        "ask": "Keep these rows, and delete 1 so that no other row goes.",
+        "why": "Set null ends the wave at once: the rows that pointed at 1 stay, with an empty cell.",
+        "rows": 5,
+        "gone": 0,
+        "act": "set null",
+        "solution": {
+          "rows": [
+            "1 NULL",
+            "2 1",
+            "3 2",
+            "4 3",
+            "5 4"
+          ],
+          "del": "1"
+        }
+      }
     ]
   }
 }

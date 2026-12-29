@@ -17,9 +17,7 @@ sources:
 updated: "2026-12-26"
 ---
 
-You close your account in a shop. Your address goes. And your open cart? It should go too. Your paid invoices?
-
-The tax office wants them for years, so they must stay. The reviews that you wrote? They may stay, without your name. One delete, three foreign keys, three different wishes.
+A passenger closes the account. The saved cards go too. The payments must stay: the tax office wants them for years. The reviews of old trips may stay, without a name. One delete, three foreign keys, three different wishes.
 
 :::why{#why}
 - **The problem:** A row shall go, but other rows point at it.
@@ -43,8 +41,8 @@ Choose an action and delete the same row again.
 :::machine{#fig-three spec="dbms-03-three" depth="quick"}
 :::
 
-- **Cascade** can go on: a deleted student is pointed at by rows of `enrolled`.
-- **Set null** stops at once. The row stays with its key, so nobody behind it notices anything.
+- **Cascade** can go on: a deleted booking is pointed at by rows of `payment`. Here five rows vanish with one passenger, money included.
+- **Set null** stops at once. The row stays with its key, so nobody behind it notices anything. The column must allow NULL for it.
 - **Restrict** changes nothing at all if anyone points at the row.
 
 ## The action belongs to the arrow
@@ -68,7 +66,7 @@ A row of people, each with a hand on the shoulder of another. With cascade, whoe
 
 :::world{#world}
 - **Cascade is quick and dangerous:** One wrong delete of a customer can remove years of orders. Many teams allow it only for parts that mean nothing alone, such as lines of an order.
-- **Weak entity sets** want cascade: a room without its hostel has no name.
+- **Weak entity sets** want cascade: a seat without its train has no name. In the train bookings `seat` is the only table that cascades.
 - **SQL:** The actions are written behind the foreign key as `on delete` and `on update`. The SQL lesson on creating tables has them.
 :::
 

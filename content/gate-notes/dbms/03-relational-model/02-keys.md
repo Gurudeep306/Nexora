@@ -17,7 +17,7 @@ sources:
 updated: "2026-12-26"
 ---
 
-“Please change Ravi’s department to EE.” The clerk looks, and there are two students called Ravi. Which one?
+“Please send Ravi Kumar’s ticket again.” The clerk looks, and there are two passengers called Ravi Kumar. Which one?
 
 A table has no first or third row, so there is only one way to point at a row: say enough of its values that no other row fits.
 
@@ -44,9 +44,9 @@ Here is the test for a key, done by hand. Cover all columns except the ones you 
 :::machine{#fig-cover spec="dbms-03-cover" depth="quick"}
 :::
 
-- `name` fails: there are two called Ravi.
-- `roll` works, and one column has nothing to leave out. It is a candidate key.
-- `{roll, name}` works too, but `name` does nothing. It is a superkey, not a candidate key.
+- `name` fails: there are two called Ravi Kumar.
+- `pid` works, and one column has nothing to leave out. It is a candidate key.
+- `{pid, name}` works too, but `name` does nothing. It is a superkey, not a candidate key.
 
 ## From many to one
 
@@ -68,9 +68,9 @@ Ways to call somebody out of a crowd. “The tall one with the red bag and glass
 :::
 
 :::world{#world}
-- **Invented keys:** Roll number, PNR, order number. They mean nothing, so nothing ever makes them change.
+- **Invented keys:** The passenger’s pid, the PNR of a booking, an order number. They mean nothing, so nothing ever makes them change.
 - **Real properties as keys:** Email addresses look unique, but people change them and families share them. Many systems store them as an alternate key only.
-- **Pairs:** In a seat booking, (show, seat) is the key. It is this key that stops two people from getting one seat.
+- **Pairs:** In booking, (train_no, day, seat_no) is unique. This is what stops two people from getting one seat.
 :::
 
 ## Which sets are keys here?
@@ -115,7 +115,7 @@ To test a pair (P, Q), first mark the rows with the same P. Only among them can 
 
 - **Works when:** rows are given.
 - **Fails when:** P has a different value everywhere. Then no partner exists, and P alone is a key already.
-- **Example:** names Asha, Ravi, Ravi: compare the ages of the two Ravis, and nobody else.
+- **Example:** names Asha, Ravi, Ravi: compare the cities of the two Ravis, and nobody else.
 :::
 
 :::trick{#trick-shared-thing title="“Can two rows share it?”" depth="quick"}

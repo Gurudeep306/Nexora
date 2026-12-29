@@ -1,6 +1,6 @@
 """The figures of chapter 3. Run `python3 content/gate-notes/_checks/dbms/_figs03.py` after a change."""
 from _figs import Figures
-from college import COLUMNS, ROWS
+from railway import rows as rows_of
 
 FIGS = Figures("03")
 add = FIGS.add
@@ -19,10 +19,17 @@ def tab(name, cols, key, rows):
     return {"name": name, "cols": cols.split(), "key": key, "rows": [list(r) for r in rows]}
 
 
+MONTHS = "Jan Feb Mar".split()
+
+
+def shown(v):
+    """2027-01-15 is written 15 Jan, as in every figure."""
+    return f"{int(v[8:])} {MONTHS[int(v[5:7]) - 1]}" if isinstance(v, str) and len(v) == 10 and v[4] == v[7] == "-" else v
+
+
 def cut(name, cols, keep):
-    """Rows of the college with these keys, and only these columns."""
-    at = [COLUMNS[name].index(c) for c in cols.split()]
-    return [[r[i] for i in at] for k in keep for r in ROWS[name] if r[0] == k]
+    """Rows of the train bookings with these keys (the first column), and only these columns."""
+    return [[shown(r[c]) for c in cols.split()] for k in keep for r in rows_of(name) if next(iter(r.values())) == k]
 
 
 def ref(from_, col, to, delete=None, update=None):
@@ -42,21 +49,21 @@ def edit(name, table, key, col, value):
 
 
 # ── relations ───────────────────────────────────────────────────────────────
-STU = cut("student", "roll name dept_id year", [1, 2, 3, 4])
-C4 = "roll name dept_id year"
+PAS = cut("passenger", "pid name phone city", [1, 2, 3, 5])
+C4 = "pid name phone city"
 add("words", "intro/rows", "The table and its proper words", "Each step points at one part. Say its name before you read it.", steps=[
-    step("The heading", "The name of the table with the names of its columns is the relation schema: student(roll, name, dept_id, year). It changes almost never.", sheet("student", C4, []), result="schema"),
-    step("The rows of today", "All rows at one moment are the instance, or state. It changes with every insert and delete.", sheet("student", C4, STU, now="1 2 3 4"), result="instance"),
-    step("One row", "A row is a tuple: one value for each attribute.", sheet("student", C4, STU, now="3"), result="tuple"),
-    step("One column", "A column is an attribute. The values that may stand in it are its domain: for year the numbers 1 to 4.", sheet("student", C4, STU, now="1.year 2.year 3.year 4.year"), result="attribute, domain"),
-    step("One cell", "A cell holds one value that is not taken apart. Such a value is called atomic. Two phones in one cell are not allowed.", sheet("student", C4, STU, now="2.dept_id"), result="atomic value"),
+    step("The heading", "The name of the table with the names of its columns is the relation schema: passenger(pid, name, phone, city). It changes almost never.", sheet("passenger", C4, []), result="schema"),
+    step("The rows of today", "All rows at one moment are the instance, or state. It changes with every insert and delete.", sheet("passenger", C4, PAS, now="1 2 3 5"), result="instance"),
+    step("One row", "A row is a tuple: one value for each attribute.", sheet("passenger", C4, PAS, now="3"), result="tuple"),
+    step("One column", "A column is an attribute. The values that may stand in it are its domain: for pid the whole numbers.", sheet("passenger", C4, PAS, now="1.pid 2.pid 3.pid 5.pid"), result="attribute, domain"),
+    step("One cell", "A cell holds one value that is not taken apart. Such a value is called atomic. Two phones in one cell are not allowed.", sheet("passenger", C4, PAS, now="2.phone"), result="atomic value"),
 ])
-add("shake", "relations/set", "Shake the table", "What changes when the rows trade places? What when a row is written twice?", college={"table": "student", "cols": C4.split(), "rows": ["1", "2", "3", "4"]})
+add("shake", "relations/set", "Shake the table", "What changes when the rows trade places? What when a row is written twice?", rail={"table": "passenger", "cols": ["pid", "name", "city"], "rows": ["1", "2", "3", "5"]})
 add("schema-or-state", "intro/sort", "Your turn: heading or rows?", ask="Does it belong to the schema or to today’s instance?", options=["schema", "instance"], items=[
     {"name": "The degree", "is": "schema", "why": "it counts the columns, and they stand in the heading."},
-    {"name": "The cardinality", "is": "instance", "why": "it counts the rows, and a new student changes it."},
-    {"name": "The domain of year", "is": "schema", "why": "it says which values are allowed, not which are there."},
-    {"name": "Asha is in year 2", "is": "instance", "why": "it is a fact of today. Next year it is another."},
+    {"name": "The cardinality", "is": "instance", "why": "it counts the rows, and a new booking changes it."},
+    {"name": "The domain of seat_no", "is": "schema", "why": "it says which values are allowed, not which are there."},
+    {"name": "One seat is left on 16 Jan", "is": "instance", "why": "it is a fact of this minute. The next booking changes it."},
 ])
 add("empty", "relations/empty", "A question to an empty place", "Before each step say: true, false or unknown?")
 add("ex-count", "intro/rows", "Count twice, along and down", steps=[
@@ -84,8 +91,8 @@ add("ex-both-halves", "intro/rows", "A question and its opposite", steps=[
 ])
 
 # ── keys ────────────────────────────────────────────────────────────────────
-ALL = {"table": "student", "cols": ["roll", "name", "dept_id", "year"], "rows": ["1", "2", "3", "5", "7"]}
-add("cover", "relations/unique", "Cover columns, compare rows", "Choose what stays open. Can you still tell every row?", college=ALL, from_=["name", "name, year", "roll", "roll, name"])
+ALL = {"table": "passenger", "cols": ["pid", "name", "city"], "rows": ["1", "2", "3", "5", "6"]}
+add("cover", "relations/unique", "Cover columns, compare rows", "Choose what stays open. Can you still tell every row?", rail=ALL, from_=["name", "name, city", "pid", "pid, name"])
 add("ladder", "intro/sort", "Your turn: which name fits best?", ask="Vehicle(plate, engine_no, owner). Plate and engine number are unique, and the office works with the plate. What is each set?", options=["primary key", "other candidate key", "only a superkey", "no key"], items=[
     {"name": "{plate}", "is": "primary key", "why": "it is unique, one column, and the office chose it."},
     {"name": "{engine_no}", "is": "other candidate key", "why": "it is just as unique, but it was not chosen. It is an alternate key."},
@@ -97,10 +104,13 @@ add("lab", "relations/keys", "Your rows, all their keys", "Write rows of your ow
     {"name": "Only a pair", "lines": ["1 x p", "1 y p", "2 x p"]},
     {"name": "Four columns", "lines": ["1 a 5 u", "2 a 6 u", "3 b 5 v", "4 b 6 v"]},
     {"name": "A double row", "lines": ["1 x 5", "1 x 5"]},
+], goals=[
+    {"ask": "Write rows in which AB is the only key.", "why": "A repeats, B repeats and C is useless, but no pair of A and B comes twice.", "keys": ["AB"], "solution": ["1 x 5", "1 y 5", "2 x 5"]},
+    {"ask": "Write at least 3 rows in which every single column is a key.", "why": "No column repeats a value. A set of rows can have as many keys as columns, and more.", "keys": ["A", "B", "C"], "rows": 3, "solution": ["1 x 5", "2 y 6", "3 z 7"]},
 ])
-add("promise", "relations/refute", "Four names, all different", "Would you make name the key?", college={"table": "student", "cols": ["roll", "name", "year"], "rows": ["1", "2", "3", "4"]}, claim="name", more=[
-    {"cells": [5, "Divya", 3], "why": "Divya joins. The names still differ, and we feel safer, without a reason."},
-    {"cells": [7, "Ravi", 3], "why": "A second Ravi joins. Nobody can forbid that: two people may share a name."},
+add("promise", "relations/refute", "Three names, all different", "Would you make name the key?", rail={"table": "passenger", "cols": ["pid", "name", "city"], "rows": ["1", "2", "3"]}, claim="name", more=[
+    {"cells": cut("passenger", "pid name city", [5])[0], "why": "Divya joins. The names still differ, and we feel safer, without a reason."},
+    {"cells": cut("passenger", "pid name city", [6])[0], "why": "A second Ravi Kumar joins. Nobody can forbid that: two people may share a name."},
 ])
 add("ex-room-hour", "relations/unique", "A room at an hour", cols=["room", "hour", "teacher"], rows=[["R1", 9, "Meera"], ["R1", 10, "Arun"], ["R2", 9, "Arun"], ["R2", 10, "Meera"]], from_=["room", "room, hour", "teacher, hour", "room, hour, teacher"])
 add("ex-by-hand", "relations/keys", "All keys of five rows", tries=[{"name": "The rows of the example", "lines": ["1 a p 7", "2 a q 7", "3 b p 8", "4 b q 8", "5 a r 8"]}])
@@ -114,32 +124,29 @@ add("ex-shared-phone", "relations/refute", "A phone for each customer", cols=["c
 add("ex-one-row", "relations/keys", "A table with one row", tries=[{"name": "One row", "lines": ["1 x 5"]}, {"name": "And one more", "lines": ["1 x 5", "2 x 5"]}])
 
 # ── foreign-keys ────────────────────────────────────────────────────────────
-DEPT = tab("department", "dept_id name", "dept_id", cut("department", "dept_id name", ["CS", "EE", "ME"]))
-STUD = tab("student", "roll name dept_id", "roll", cut("student", "roll name dept_id", [1, 3, 8]))
-OWN = [ref("student", "dept_id", "department")]
-add("map", "relations/schema", "Our college, drawn with arrows", "Each arrow starts at a foreign key and ends at the key it points at.", wide=True, tables=[
-    {"name": "enrolled", "cols": ["roll", "course_id", "marks"], "key": ["roll", "course_id"]},
-    {"name": "student", "cols": ["roll", "name", "dept_id"], "key": ["roll"]},
-    {"name": "department", "cols": ["dept_id", "name"], "key": ["dept_id"]},
-    {"name": "teacher", "cols": ["teacher_id", "dept_id", "head_id"], "key": ["teacher_id"]},
+PASS = tab("passenger", "pid name", "pid", cut("passenger", "pid name", [1, 2, 8]))
+BOOK = tab("booking", "pnr pid seat_no", "pnr", cut("booking", "pnr pid seat_no", [4101, 4104, 4113]))
+OWN = [ref("booking", "pid", "passenger")]
+add("map", "relations/schema", "The train bookings, drawn with arrows", "Each arrow starts at a foreign key and ends at the key it points at.", wide=True, tables=[
+    {"name": "passenger", "cols": ["pid", "name"], "key": ["pid"]},
+    {"name": "booking", "cols": ["pnr", "pid", "train_no", "day"], "key": ["pnr"]},
+    {"name": "run", "cols": ["train_no", "day", "seats_left"], "key": ["train_no", "day"]},
+    {"name": "train", "cols": ["train_no", "name", "return_no"], "key": ["train_no"]},
 ], refs=[
-    {"from": "student", "col": "dept_id", "to": "department", "why": "A student belongs to a department that exists, or to none yet."},
-    {"from": "enrolled", "col": "roll", "to": "student", "why": "A column can be part of the key and a foreign key at once. course_id points at the table course in the same way; that table is left out here."},
-    {"from": "teacher", "col": "dept_id", "to": "department", "why": "Two tables may point at the same one."},
-    {"from": "teacher", "col": "head_id", "to": "teacher", "why": "The head of a teacher is a teacher, so the arrow comes back to its own table. And one table may have many foreign keys."},
+    {"from": "booking", "col": "pid", "to": "passenger", "why": "Every booking belongs to a passenger who is there."},
+    {"from": "booking", "col": "train_no", "to": "run", "why": "The key of run has two columns, so train_no and day point there together. One table may have many foreign keys."},
+    {"from": "run", "col": "train_no", "to": "train", "why": "A column can be part of the key and a foreign key at once."},
+    {"from": "train", "col": "return_no", "to": "train", "why": "The return train is a train, so the arrow comes back to its own table."},
 ])
-add("four", "relations/change", "Which change is refused?", "Guess first: which of the changes are refused?", tables=[STUD, DEPT], refs=OWN, ops=[
-    put("Insert a student in CS", "student", [9, "Vik", "CS"]), put("Insert a student in LAW", "student", [9, "Vik", "LAW"]), drop("Delete student 1", "student", 1),
-    put("Insert department CH", "department", ["CH", "Chemistry"]), drop("Delete department EE", "department", "EE"), drop("Delete department ME", "department", "ME"),
-])
-add("null-key", "relations/change", "NULL in a key and in a foreign key", "One of the first two is refused.", tables=[STUD, DEPT], refs=OWN, ops=[
-    edit("Student 1 leaves the department", "student", 1, "dept_id", None), edit("Department CS loses its key", "department", "CS", "dept_id", None), put("A student without a roll number", "student", [None, "Vik", "CS"]), put("A second student 3", "student", [3, "Vik", "CS"]),
+add("four", "relations/change", "Which change is refused?", "Guess first: which of the changes are refused?", tables=[BOOK, PASS], refs=OWN, ops=[
+    put("A booking for passenger 8", "booking", [4114, 8, "C1-13"]), put("A booking for passenger 9", "booking", [4114, 9, "C1-13"]), drop("Delete booking 4104", "booking", 4104),
+    put("A new passenger 9", "passenger", [9, "Nila Das"]), drop("Delete passenger 2", "passenger", 2), drop("Delete passenger 8", "passenger", 8),
 ])
 add("inside", "relations/inside", "One difference is always empty", "Which of the two can you promise for every legal state?", wide=True,
-    a={"name": "student", "cols": ["roll", "dept_id"], "col": "dept_id", "rows": [[1, "CS"], [2, "CS"], [3, "EE"]]}, b={"name": "department", "cols": ["dept_id", "name"], "col": "dept_id", "rows": [["CS", "Computer"], ["EE", "Electrical"], ["ME", "Mechanical"]]}, more=[4, "ME"])
-HEADS = tab("teacher", "teacher_id name head_id", "teacher_id", cut("teacher", "teacher_id name head_id", ["T1", "T2", "T5"]))
-add("self", "relations/change", "A table that points at itself", "May somebody be their own head? May the head be missing?", tables=[HEADS], refs=[ref("teacher", "head_id", "teacher")], ops=[
-    put("A new teacher under T2", "teacher", ["T6", "Leela", "T2"]), put("A teacher who is their own head", "teacher", ["T6", "Leela", "T6"]), put("A head who is not there", "teacher", ["T6", "Leela", "T9"]), drop("Delete T1", "teacher", "T1"),
+    a={"name": "booking", "cols": ["pnr", "pid"], "col": "pid", "rows": cut("booking", "pnr pid", [4101, 4102, 4104])}, b={"name": "passenger", "cols": ["pid", "name"], "col": "pid", "rows": cut("passenger", "pid name", [1, 2, 8])}, more=[4114, 8])
+TRAINS = tab("train", "train_no departs return_no", "train_no", cut("train", "train_no departs return_no", [29101, 29102, 29311]))
+add("self", "relations/change", "A table that points at itself", "May a train be its own return? May the return be missing?", tables=[TRAINS], refs=[ref("train", "return_no", "train")], ops=[
+    put("29312, the return of 29311", "train", [29312, "21:40", 29311]), put("A ring train: its own return", "train", [29500, "06:00", 29500]), put("A return that is not there", "train", [29500, "06:00", 29999]), drop("Delete 29101", "train", 29101),
 ])
 SHELF = tab("shelf", "sno room", "sno", [["S1", "A"], ["S2", "B"]])
 BOOKS = tab("book", "bno title sno", "bno", [[1, "Sets", "S1"], [2, "Maps", "S1"], [3, "Trees", None]])
@@ -160,17 +167,19 @@ add("ex-room-pair", "intro/rows", "A foreign key of two columns", steps=[
 ])
 
 # ── referential-actions ─────────────────────────────────────────────────────
-ENR = tab("enrolled", "eno roll", "eno", [["e1", 1], ["e2", 1], ["e3", 3]])
-STU2 = tab("student", "roll dept_id", "roll", [[1, "CS"], [3, "EE"], [5, "CS"]])
-DEP2 = tab("department", "dept_id", "dept_id", [["CS"], ["EE"], ["ME"]])
-TWO = [ref("student", "dept_id", "department"), ref("enrolled", "roll", "student")]
-add("three", "relations/change", "One delete, three answers", "Choose what shall happen to the rows that point at the deleted one.", wide=True, tables=[ENR, STU2, DEP2], refs=TWO, ops=[drop("Delete department CS", "department", "CS"), drop("Delete student 3", "student", 3), drop("Delete department ME", "department", "ME")], choose=["cascade", "set null", "restrict"])
+PAY = tab("payment", "pay_id pnr", "pay_id", cut("payment", "pay_id pnr", [1, 4, 12, 13]))
+BOOK2 = tab("booking", "pnr pid", "pnr", cut("booking", "pnr pid", [4101, 4104, 4113]))
+TWO = [ref("booking", "pid", "passenger"), ref("payment", "pnr", "booking")]
+add("three", "relations/change", "One delete, three answers", "Choose what shall happen to the rows that point at the deleted one.", wide=True, tables=[PAY, BOOK2, PASS], refs=TWO, ops=[drop("Delete passenger 2", "passenger", 2), drop("Delete booking 4101", "booking", 4101), drop("Delete passenger 8", "passenger", 8)], choose=["cascade", "set null", "restrict"])
 CHAINS = [
     {"name": "A long chain", "lines": ["1 1", "2 1", "3 2", "4 3", "5 1"], "del": 2},
     {"name": "A ring", "lines": ["1 3", "2 1", "3 2", "4 4"], "del": 1},
     {"name": "Nobody points", "lines": ["1 NULL", "2 1", "3 1"], "del": 3},
 ]
-add("wave", "relations/cascade", "Follow the wave", "Type rows of your own. Write down the rows that go before you press play.", cols=["K", "F"], tries=CHAINS)
+add("wave", "relations/cascade", "Follow the wave", "Type rows of your own. Write down the rows that go before you press play.", cols=["K", "F"], tries=CHAINS, goals=[
+    {"ask": "Write 5 rows so that deleting 1 with cascade empties the table.", "why": "Every row points at 1, directly or through others, so the wave reaches all of them.", "rows": 5, "gone": 4, "act": "cascade", "solution": {"rows": ["1 NULL", "2 1", "3 2", "4 3", "5 4"], "del": "1"}},
+    {"ask": "Keep these rows, and delete 1 so that no other row goes.", "why": "Set null ends the wave at once: the rows that pointed at 1 stay, with an empty cell.", "rows": 5, "gone": 0, "act": "set null", "solution": {"rows": ["1 NULL", "2 1", "3 2", "4 3", "5 4"], "del": "1"}},
+])
 PRO = tab("project", "pno lead", "pno", [["P1", 10], ["P2", 11], ["P3", None]])
 EMP = tab("employee", "pno eno", "eno", [["P2", 10], ["P1", 11], ["P1", 12]])
 add("mixed", "relations/change", "Two tables that point at each other", "One arrow cascades, the other empties the value. Follow each one.", tables=[PRO, EMP], refs=[ref("project", "lead", "employee", "set null", "cascade"), ref("employee", "pno", "project", "cascade", "cascade")], ops=[
@@ -181,6 +190,37 @@ add("ex-stopped", "relations/change", "A restrict behind a cascade", tables=[tab
 add("ex-new-key", "relations/change", "The key itself changes", tables=[tab("club", "cno roll", "cno", [["k1", 1]]), tab("student", "roll dept_id", "roll", [[1, "CS"], [2, "CS"], [3, "EE"]]), tab("department", "dept_id", "dept_id", [["CS"], ["EE"]])], refs=[ref("student", "dept_id", "department", "restrict", "cascade"), ref("club", "roll", "student", "cascade", "cascade")], ops=[edit("CS becomes CSE", "department", "CS", "dept_id", "CSE"), edit("Student 1 becomes 9", "student", 1, "roll", 9)])
 
 FIGS.scene("scene", "Tables that keep their word", ["shake", "cover", "four", "wave"], "Four acts: a set, a key, an arrow, and a delete that runs along the arrows.")
+
+# ── one row and its own limits ────────────────────────────────────────────────
+add("limits", "relations/tester", "Will run take this row?", "run(train_no, day, seats_left). Train 29101 runs on 15 and 16 Jan.", wide=True,
+    tries=[{"name": n, "line": x} for n, x in [
+        ("A new run", "run: 29101, 20 Jan, 2"), ("30 February", "run: 29101, 30 Feb, 2"), ("Seats unknown", "run: 29101, 20 Jan, NULL"), ("Minus one seat", "run: 29101, 20 Jan, -1"), ("One seat fewer", "run 29101, 16 Jan: seats_left = 0")]],
+    goals=[
+        {"ask": "Take one seat more from the full run of 29101 on 15 Jan.", "gets": "run_seats_left_check", "table": "run", "kind": "update",
+         "why": "0 seats are left. The CHECK is asked on every change, so the number can never fall below 0.", "solution": "run 29101, 15 Jan: seats_left = -1"},
+        {"ask": "fare(train_no, class, amount): offer class 1A on train 29417.", "gets": "fare_class_check", "table": "fare",
+         "why": "1A is a good text, so the domain has nothing against it. The CHECK lists the four classes that are sold.", "solution": "fare: 29417, 1A, 3900"},
+    ])
+add("ex-fares", "relations/tester", "Three fares for train 29311", tries=[{"name": n, "line": x} for n, x in [("3A for 700", "fare: 29311, 3A, 700"), ("2A for 0", "fare: 29311, 2A, 0"), ("1A for 900", "fare: 29311, 1A, 900")]])
+add("ex-two-columns", "relations/tester", "A status and a seat", tries=[{"name": n, "line": f"booking: 4114, 8, 29101, 16 Jan, {x}"} for n, x in [("CNF, no seat", "NULL, CNF"), ("WL, no seat", "NULL, WL"), ("CAN with a seat", "C1-13, CAN"), ("CNF with a seat", "C1-13, CNF")]])
+
+# ── a row against every constraint, on the train bookings ─────────────────────
+GOOD = "booking: 4114, 8, 29101, 16 Jan, C1-13, CNF"
+add("tester", "relations/tester", "Will the database take this row?", "Pick a row or write your own. pid 1 to 8 are passengers; train 29101 runs on 15 and 16 Jan.", wide=True,
+    tries=[{"name": n, "line": x} for n, x in [
+        ("A good booking", GOOD), ("A letter in the number", "booking: 41x4, 8, 29101, 16 Jan, C1-13, CNF"), ("No passenger", "booking: 4114, NULL, 29101, 16 Jan, C1-13, CNF"),
+        ("Status OK", "booking: 4114, 8, 29101, 16 Jan, C1-13, OK"), ("Number 4101 again", "booking: 4101, 8, 29101, 16 Jan, C1-13, CNF"),
+        ("The same seat twice", "booking: 4114, 8, 29101, 16 Jan, C1-12, CNF"), ("Passenger 9", "booking: 4114, 9, 29101, 16 Jan, C1-13, CNF"), ("Delete train 29101", "delete train 29101")]],
+    goals=[
+        {"ask": "Let Zoya (8) book a train on a day when it does not run.", "gets": "booking_train_no_day_fkey", "table": "booking", "with": {"pid": 8},
+         "why": "The key of run is the train and the day together. Both values exist, but no row of run has this pair.", "solution": "booking: 4114, 8, 29101, 20 Jan, C1-13, CNF"},
+        {"ask": "Zoya has no seat yet. Store a booking without a seat.", "gets": "stored", "table": "booking", "kind": "insert", "with": {"pid": 8, "seat_no": None},
+         "why": "Only a waiting (WL) or cancelled (CAN) booking may have no seat. The empty foreign key points nowhere, and that is allowed.", "solution": "booking: 4114, 8, 29101, 16 Jan, NULL, WL"},
+        {"ask": "Move booking 4108 to the free seat C1-13.", "gets": "stored", "table": "booking", "kind": "update", "with": {"pnr": 4108, "seat_no": "C1-13"},
+         "why": "A change is checked like a new row. Nobody has this seat on 16 Jan, so it is stored.", "solution": "booking 4108: seat_no = C1-13"},
+        {"ask": "One passenger can be deleted. Which one?", "gets": "stored", "table": "passenger", "kind": "delete",
+         "why": "Passenger 8 has booked nothing. All others are still named in a booking.", "solution": "delete passenger 8"},
+    ])
 
 if __name__ == "__main__":
     FIGS.write()

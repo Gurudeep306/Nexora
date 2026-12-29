@@ -1,80 +1,81 @@
 {
   "kind": "database",
   "view": "relations/schema",
-  "title": "Our college, drawn with arrows",
+  "title": "The train bookings, drawn with arrows",
   "hint": "Each arrow starts at a foreign key and ends at the key it points at.",
   "wide": true,
   "data": {
     "tables": [
       {
-        "name": "enrolled",
+        "name": "passenger",
         "cols": [
-          "roll",
-          "course_id",
-          "marks"
-        ],
-        "key": [
-          "roll",
-          "course_id"
-        ]
-      },
-      {
-        "name": "student",
-        "cols": [
-          "roll",
-          "name",
-          "dept_id"
-        ],
-        "key": [
-          "roll"
-        ]
-      },
-      {
-        "name": "department",
-        "cols": [
-          "dept_id",
+          "pid",
           "name"
         ],
         "key": [
-          "dept_id"
+          "pid"
         ]
       },
       {
-        "name": "teacher",
+        "name": "booking",
         "cols": [
-          "teacher_id",
-          "dept_id",
-          "head_id"
+          "pnr",
+          "pid",
+          "train_no",
+          "day"
         ],
         "key": [
-          "teacher_id"
+          "pnr"
+        ]
+      },
+      {
+        "name": "run",
+        "cols": [
+          "train_no",
+          "day",
+          "seats_left"
+        ],
+        "key": [
+          "train_no",
+          "day"
+        ]
+      },
+      {
+        "name": "train",
+        "cols": [
+          "train_no",
+          "name",
+          "return_no"
+        ],
+        "key": [
+          "train_no"
         ]
       }
     ],
     "refs": [
       {
-        "from": "student",
-        "col": "dept_id",
-        "to": "department",
-        "why": "A student belongs to a department that exists, or to none yet."
+        "from": "booking",
+        "col": "pid",
+        "to": "passenger",
+        "why": "Every booking belongs to a passenger who is there."
       },
       {
-        "from": "enrolled",
-        "col": "roll",
-        "to": "student",
-        "why": "A column can be part of the key and a foreign key at once. course_id points at the table course in the same way; that table is left out here."
+        "from": "booking",
+        "col": "train_no",
+        "to": "run",
+        "why": "The key of run has two columns, so train_no and day point there together. One table may have many foreign keys."
       },
       {
-        "from": "teacher",
-        "col": "dept_id",
-        "to": "department",
-        "why": "Two tables may point at the same one."
+        "from": "run",
+        "col": "train_no",
+        "to": "train",
+        "why": "A column can be part of the key and a foreign key at once."
       },
       {
-        "from": "teacher",
-        "col": "head_id",
-        "to": "teacher",
-        "why": "The head of a teacher is a teacher, so the arrow comes back to its own table. And one table may have many foreign keys."
+        "from": "train",
+        "col": "return_no",
+        "to": "train",
+        "why": "The return train is a train, so the arrow comes back to its own table."
       }
     ]
   }

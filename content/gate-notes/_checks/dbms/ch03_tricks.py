@@ -42,6 +42,17 @@ def unknown():
     assert found(some) == ["Ravi", "Omar", "Zoya"] and found(both) == []
 
 
+@proves("trick-only-false-stops", "ex-fares", "ex-two-columns", "ex-slips-through")
+def only_false_stops():
+    """The conditions with three answers: a row is refused only for false."""
+    above = lambda a, b: None if a is None or b is None else a > b  # noqa: E731
+    assert [above(*r) is not False for r in ((5, 3), (3, 5), (None, 3), (None, None))] == [True, False, True, True]
+    fares = [("3A", 700), ("2A", 0), ("1A", 900)]
+    assert [c for c, a in fares if a > 0 and c in ("SL", "3A", "2A", "CC")] == ["3A"]
+    pairs = [("CNF", None), ("WL", None), ("CAN", "C1-13"), ("CNF", "C1-13")]
+    assert [p for p in pairs if (p[0] == "CNF") == (p[1] is not None)] == [("WL", None), ("CNF", "C1-13")]
+
+
 # ── keys ────────────────────────────────────────────────────────────────────
 @proves("trick-only-equal-partner", "ex-by-hand", "cse-2014-2-cs-22")
 def only_equal_partners():
@@ -102,7 +113,7 @@ def new_thread_or_lost_post():
     bad = {n for n, b in breaks.items() if b}
     pick("cse-1997-a-50", {"A": not bad, "B": bad == {1, 2, 3, 4}, "C": bad == {1, 4}, "D": bad == {2, 3}})
     own = allowed("self")
-    assert not own["A head who is not there"] and not own["Delete T1"]
+    assert not own["A return that is not there"] and not own["Delete 29101"]
 
 
 @proves("trick-user-minus-owner", "ex-with-null", "ex-chain", "ex-join-size", "cse-2012-cs-43", "cse-2004-cs-13")
@@ -120,13 +131,14 @@ def pointer_minus_target():
     assert all(sum(x == d for x in b for d in c) == len(b) for b, c in states)
 
 
-@proves("trick-kill-with-college", "ex-match", "ex-first-boss", "ex-room-pair", "cse-2021-2-cs-6")
+@proves("trick-kill-with-train", "ex-match", "ex-first-boss", "ex-room-pair", "cse-2021-2-cs-6")
 def one_table_kills_both():
-    """Our teacher table has two foreign keys, one to itself, and an empty one."""
-    from college import FOREIGN, rows
-    mine = [f for f in FOREIGN if f[0] == "teacher"]
-    s1, s2 = len(mine) <= 1, all(f[2] != "teacher" for f in mine)
-    assert any(r["head_id"] is None for r in rows("teacher"))
+    """The table train has three foreign keys, one to itself, and an empty one."""
+    from railway import rows
+    mine = {"from_code": "station", "to_code": "station", "return_no": "train"}
+    assert all(r[c] is None or r[c] in {next(iter(x.values())) for x in rows(t)} for c, t in mine.items() for r in rows("train"))
+    s1, s2 = len(mine) <= 1, "train" not in mine.values()
+    assert next(r for r in rows("train") if r["train_no"] == 29311)["return_no"] is None
     pick("cse-2021-2-cs-6", {"A": s1 and s2, "B": s1 and not s2, "C": s2 and not s1, "D": not s1 and not s2})
     assert [r["to"] for r in FIGS["ex-match"]["refs"]] == ["team", "team"]
     empty = {"tables": [{"name": "emp", "cols": ["eno", "boss"], "key": "eno", "rows": []}], "refs": [{"from": "emp", "col": "boss", "to": "emp"}]}

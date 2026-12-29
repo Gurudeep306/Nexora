@@ -17,17 +17,17 @@
       {
         "name": "The cardinality",
         "is": "instance",
-        "why": "it counts the rows, and a new student changes it."
+        "why": "it counts the rows, and a new booking changes it."
       },
       {
-        "name": "The domain of year",
+        "name": "The domain of seat_no",
         "is": "schema",
         "why": "it says which values are allowed, not which are there."
       },
       {
-        "name": "Asha is in year 2",
+        "name": "One seat is left on 16 Jan",
         "is": "instance",
-        "why": "it is a fact of today. Next year it is another."
+        "why": "it is a fact of this minute. The next booking changes it."
       }
     ]
   }

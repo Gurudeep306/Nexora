@@ -6,108 +6,108 @@
   "data": {
     "tables": [
       {
-        "name": "student",
+        "name": "booking",
         "cols": [
-          "roll",
-          "name",
-          "dept_id"
+          "pnr",
+          "pid",
+          "seat_no"
         ],
-        "key": "roll",
+        "key": "pnr",
         "rows": [
           [
+            4101,
             1,
-            "Asha",
-            "CS"
+            "C1-12"
           ],
           [
-            3,
-            "Nisha",
-            "EE"
+            4104,
+            2,
+            "C1-13"
           ],
           [
-            8,
-            "Zoya",
+            4113,
+            2,
             null
           ]
         ]
       },
       {
-        "name": "department",
+        "name": "passenger",
         "cols": [
-          "dept_id",
+          "pid",
           "name"
         ],
-        "key": "dept_id",
+        "key": "pid",
         "rows": [
           [
-            "CS",
-            "Computer Science"
+            1,
+            "Asha Verma"
           ],
           [
-            "EE",
-            "Electrical"
+            2,
+            "Ravi Kumar"
           ],
           [
-            "ME",
-            "Mechanical"
+            8,
+            "Zoya Sheikh"
           ]
         ]
       }
     ],
     "refs": [
       {
-        "from": "student",
-        "col": "dept_id",
-        "to": "department"
+        "from": "booking",
+        "col": "pid",
+        "to": "passenger"
       }
     ],
     "ops": [
       {
-        "name": "Insert a student in CS",
+        "name": "A booking for passenger 8",
         "kind": "insert",
-        "table": "student",
+        "table": "booking",
+        "row": [
+          4114,
+          8,
+          "C1-13"
+        ]
+      },
+      {
+        "name": "A booking for passenger 9",
+        "kind": "insert",
+        "table": "booking",
+        "row": [
+          4114,
+          9,
+          "C1-13"
+        ]
+      },
+      {
+        "name": "Delete booking 4104",
+        "kind": "delete",
+        "table": "booking",
+        "key": 4104
+      },
+      {
+        "name": "A new passenger 9",
+        "kind": "insert",
+        "table": "passenger",
         "row": [
           9,
-          "Vik",
-          "CS"
+          "Nila Das"
         ]
       },
       {
-        "name": "Insert a student in LAW",
-        "kind": "insert",
-        "table": "student",
-        "row": [
-          9,
-          "Vik",
-          "LAW"
-        ]
-      },
-      {
-        "name": "Delete student 1",
+        "name": "Delete passenger 2",
         "kind": "delete",
-        "table": "student",
-        "key": 1
+        "table": "passenger",
+        "key": 2
       },
       {
-        "name": "Insert department CH",
-        "kind": "insert",
-        "table": "department",
-        "row": [
-          "CH",
-          "Chemistry"
-        ]
-      },
-      {
-        "name": "Delete department EE",
+        "name": "Delete passenger 8",
         "kind": "delete",
-        "table": "department",
-        "key": "EE"
-      },
-      {
-        "name": "Delete department ME",
-        "kind": "delete",
-        "table": "department",
-        "key": "ME"
+        "table": "passenger",
+        "key": 8
       }
     ]
   }

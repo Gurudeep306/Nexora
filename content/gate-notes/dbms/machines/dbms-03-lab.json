@@ -37,6 +37,35 @@
           "1 x 5"
         ]
       }
+    ],
+    "goals": [
+      {
+        "ask": "Write rows in which AB is the only key.",
+        "why": "A repeats, B repeats and C is useless, but no pair of A and B comes twice.",
+        "keys": [
+          "AB"
+        ],
+        "solution": [
+          "1 x 5",
+          "1 y 5",
+          "2 x 5"
+        ]
+      },
+      {
+        "ask": "Write at least 3 rows in which every single column is a key.",
+        "why": "No column repeats a value. A set of rows can have as many keys as columns, and more.",
+        "keys": [
+          "A",
+          "B",
+          "C"
+        ],
+        "rows": 3,
+        "solution": [
+          "1 x 5",
+          "2 y 6",
+          "3 z 7"
+        ]
+      }
     ]
   }
 }

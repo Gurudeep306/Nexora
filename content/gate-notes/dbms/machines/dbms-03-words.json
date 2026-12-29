@@ -7,16 +7,16 @@
     "steps": [
       {
         "title": "The heading",
-        "why": "The name of the table with the names of its columns is the relation schema: student(roll, name, dept_id, year). It changes almost never.",
+        "why": "The name of the table with the names of its columns is the relation schema: passenger(pid, name, phone, city). It changes almost never.",
         "result": "schema",
         "tables": [
           {
-            "name": "student",
+            "name": "passenger",
             "cols": [
-              "roll",
+              "pid",
               "name",
-              "dept_id",
-              "year"
+              "phone",
+              "city"
             ],
             "rows": []
           }
@@ -28,44 +28,44 @@
         "result": "instance",
         "tables": [
           {
-            "name": "student",
+            "name": "passenger",
             "cols": [
-              "roll",
+              "pid",
               "name",
-              "dept_id",
-              "year"
+              "phone",
+              "city"
             ],
             "rows": [
               [
                 1,
-                "Asha",
-                "CS",
-                2
+                "Asha Verma",
+                "90000 11001",
+                "Delhi"
               ],
               [
                 2,
-                "Ravi",
-                "CS",
-                2
+                "Ravi Kumar",
+                "90000 11002",
+                "Jaipur"
               ],
               [
                 3,
-                "Nisha",
-                "EE",
-                3
+                "Meera Nair",
+                "90000 11003",
+                "Mumbai"
               ],
               [
-                4,
-                "Omar",
-                "ME",
-                1
+                5,
+                "Divya Rao",
+                "90000 11005",
+                "Delhi"
               ]
             ],
             "now": [
               "1",
               "2",
               "3",
-              "4"
+              "5"
             ]
           }
         ]
@@ -76,37 +76,37 @@
         "result": "tuple",
         "tables": [
           {
-            "name": "student",
+            "name": "passenger",
             "cols": [
-              "roll",
+              "pid",
               "name",
-              "dept_id",
-              "year"
+              "phone",
+              "city"
             ],
             "rows": [
               [
                 1,
-                "Asha",
-                "CS",
-                2
+                "Asha Verma",
+                "90000 11001",
+                "Delhi"
               ],
               [
                 2,
-                "Ravi",
-                "CS",
-                2
+                "Ravi Kumar",
+                "90000 11002",
+                "Jaipur"
               ],
               [
                 3,
-                "Nisha",
-                "EE",
-                3
+                "Meera Nair",
+                "90000 11003",
+                "Mumbai"
               ],
               [
-                4,
-                "Omar",
-                "ME",
-                1
+                5,
+                "Divya Rao",
+                "90000 11005",
+                "Delhi"
               ]
             ],
             "now": [
@@ -117,48 +117,48 @@
       },
       {
         "title": "One column",
-        "why": "A column is an attribute. The values that may stand in it are its domain: for year the numbers 1 to 4.",
+        "why": "A column is an attribute. The values that may stand in it are its domain: for pid the whole numbers.",
         "result": "attribute, domain",
         "tables": [
           {
-            "name": "student",
+            "name": "passenger",
             "cols": [
-              "roll",
+              "pid",
               "name",
-              "dept_id",
-              "year"
+              "phone",
+              "city"
             ],
             "rows": [
               [
                 1,
-                "Asha",
-                "CS",
-                2
+                "Asha Verma",
+                "90000 11001",
+                "Delhi"
               ],
               [
                 2,
-                "Ravi",
-                "CS",
-                2
+                "Ravi Kumar",
+                "90000 11002",
+                "Jaipur"
               ],
               [
                 3,
-                "Nisha",
-                "EE",
-                3
+                "Meera Nair",
+                "90000 11003",
+                "Mumbai"
               ],
               [
-                4,
-                "Omar",
-                "ME",
-                1
+                5,
+                "Divya Rao",
+                "90000 11005",
+                "Delhi"
               ]
             ],
             "now": [
-              "1.year",
-              "2.year",
-              "3.year",
-              "4.year"
+              "1.pid",
+              "2.pid",
+              "3.pid",
+              "5.pid"
             ]
           }
         ]
@@ -169,41 +169,41 @@
         "result": "atomic value",
         "tables": [
           {
-            "name": "student",
+            "name": "passenger",
             "cols": [
-              "roll",
+              "pid",
               "name",
-              "dept_id",
-              "year"
+              "phone",
+              "city"
             ],
             "rows": [
               [
                 1,
-                "Asha",
-                "CS",
-                2
+                "Asha Verma",
+                "90000 11001",
+                "Delhi"
               ],
               [
                 2,
-                "Ravi",
-                "CS",
-                2
+                "Ravi Kumar",
+                "90000 11002",
+                "Jaipur"
               ],
               [
                 3,
-                "Nisha",
-                "EE",
-                3
+                "Meera Nair",
+                "90000 11003",
+                "Mumbai"
               ],
               [
-                4,
-                "Omar",
-                "ME",
-                1
+                5,
+                "Divya Rao",
+                "90000 11005",
+                "Delhi"
               ]
             ],
             "now": [
-              "2.dept_id"
+              "2.phone"
             ]
           }
         ]

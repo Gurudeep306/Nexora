@@ -17,7 +17,7 @@ sources:
 updated: "2026-12-26"
 ---
 
-Print the student list. Now cut it into strips, one for each student, and drop them on the floor. You pick them up in any order and glue them again.
+Print the passenger list of a train. Now cut it into strips, one for each passenger, and drop them on the floor. You pick them up in any order and glue them again.
 
 Is it still the same list? If you say yes, you have understood the relational model: it cares about what is there, not where.
 
@@ -33,7 +33,7 @@ Is it still the same list? If you say yes, you have understood the relational mo
 - **Tuple:** One row: one value for each attribute.
 - **Attribute:** One named column.
 - **Domain:** The set of values that an attribute may take.
-- **Schema:** The name with its attributes: student(roll, name, dept_id, year).
+- **Schema:** The name with its attributes: passenger(pid, name, phone, city).
 - **Instance (state):** The rows that are there at one moment.
 :::
 
@@ -50,12 +50,12 @@ From here on the exact words are used. You know the things already; only the nam
 
 ## Why a set?
 
-Edgar Codd had this idea in 1970. A set gives three promises at once. Watch them, one by one.
+A set gives three promises at once. Watch them, one by one.
 
 :::machine{#fig-shake spec="dbms-03-shake" depth="quick"}
 :::
 
-1. **Rows have no order.** “The first student” means nothing. “The student with roll 1” does.
+1. **Rows have no order.** “The first passenger” means nothing. “The passenger with pid 1” does.
 2. **Columns have no order**, because each value is found by the name of its column.
 3. **No row is there twice.** Saying a fact again adds no fact.
 
@@ -206,8 +206,8 @@ Perhaps the field does not fit at all, like “maiden name” for a company. The
 | otherwise one unknown makes it unknown | otherwise one unknown makes it unknown | |
 :::
 
-::::example{#ex-zoya level="medium" title="One row, three questions" depth="quick"}
-Zoya has year 1 and no department. Is the row found by (a) dept_id = CS, (b) dept_id ≠ CS, (c) dept_id = CS or dept_id ≠ CS?
+::::example{#ex-waiting level="medium" title="One row, three questions" depth="quick"}
+Booking 4111 is waiting, so its seat_no is empty. Is it found by (a) seat_no = C1-12, (b) seat_no ≠ C1-12, (c) seat_no = C1-12 or seat_no ≠ C1-12?
 
 :::step{why="An empty place is compared."}
 (a) is unknown.
@@ -222,7 +222,7 @@ Zoya has year 1 and no department. Is the row found by (a) dept_id = CS, (b) dep
 :::
 
 :::answer
-**By none of them.** Only the test “dept_id is empty” finds this row.
+**By none of them.** Only the test “seat_no is empty” finds this row.
 :::
 ::::
 
@@ -302,12 +302,132 @@ Vik: unknown or false is unknown.
 :::
 
 
+## What a column accepts
+
+**Picture it:** a clerk types fast: 30 February as a day, −1 seats left, a run without its number of seats. You see each mistake at once, without looking at another row.
+
+If every program had to check this, one would forget it. So the table itself says which rows it takes.
+
+:::machine{#fig-limits spec="dbms-03-limits" depth="quick"}
+:::
+
+:::note{#rule-limits title="Rule: three limits on one row" depth="quick"}
+- **Domain:** each value fits the type of its column.
+- **NOT NULL:** the cell must hold a value.
+- **CHECK:** a condition on the values of **one row**, such as seats_left ≥ 0.
+- A CHECK stops a row only when it is **false**. Unknown passes, so NULL slips through unless the column is NOT NULL.
+:::
+
+::::example{#ex-run-rows level="medium" title="Three rows for one run" depth="quick"}
+In run(train_no, day, seats_left) every column is NOT NULL, and a CHECK says seats_left ≥ 0. Which limit stops (29101, 30 Feb, 2), (29101, 20 Jan, NULL) and (29101, 20 Jan, −1)?
+
+:::step{why="February has no 30th day, so this is no date."}
+The **domain** stops the first row.
+:::
+
+:::step{why="The number of seats is missing."}
+**NOT NULL** stops the second row.
+:::
+
+:::step{why="All three values fit their types, but −1 ≥ 0 is false."}
+The **CHECK** stops the third row.
+:::
+
+:::answer
+Domain, NOT NULL, CHECK: **none of the three is stored.**
+:::
+::::
+
+**Spot it:** “domain constraint”, “CHECK (…)”, “which rows are accepted?”.
+
+:::trick{#trick-only-false-stops title="Only false stops" depth="quick"}
+Put the values of the row into the condition. A CHECK refuses the row only for **false**. A search is stricter: it keeps only true.
+
+- **Works when:** one row and one CHECK are given.
+- **Fails when:** the column is NOT NULL as well. Then the empty cell is refused before the CHECK is asked.
+- **Example:** CHECK (age ≥ 18) accepts a row whose age is NULL.
+:::
+
+::::example{#ex-fares view="row" level="easy" title="Which fares are stored?" adds="the type comes before the condition" depth="quick"}
+fare(train_no, class, amount) has amount > 0 and class one of SL, 3A, 2A, CC. Train 29311 has only class SL so far. Which are stored: (29311, 3A, 700), (29311, 2A, 0), (29311, 1A, 900)?
+
+:::step{why="3A is in the list, and 700 > 0."}
+The first is stored.
+:::
+
+:::step{why="0 > 0 is false."}
+The second is refused.
+:::
+
+:::step{why="1A is not in the list."}
+The third is refused.
+:::
+
+:::answer
+Only **(29311, 3A, 700)**.
+:::
+
+:::machine{#fig-x-fares spec="dbms-03-ex-fares" depth="quick"}
+:::
+::::
+
+::::example{#ex-two-columns view="row" level="medium" title="A condition on two columns" adds="a CHECK may compare cells of one row" depth="quick"}
+A booking is confirmed (CNF) exactly when it has a seat. Which pairs (status, seat_no) pass: (CNF, NULL), (WL, NULL), (CAN, C1-13), (CNF, C1-13)?
+
+:::step{why="Confirmed, but no seat."}
+(CNF, NULL) is refused.
+:::
+
+:::step{why="Waiting, and no seat."}
+(WL, NULL) passes.
+:::
+
+:::step{why="Cancelled, and still a seat."}
+(CAN, C1-13) is refused.
+:::
+
+:::step{why="Confirmed, with a seat."}
+(CNF, C1-13) passes.
+:::
+
+:::answer
+**(WL, NULL) and (CNF, C1-13).**
+:::
+
+:::machine{#fig-x-two-columns spec="dbms-03-ex-two-columns" depth="quick"}
+:::
+::::
+
+::::example{#ex-slips-through view="row" level="gate" title="NULL and a CHECK" adds="unknown is not false" depth="quick"}
+r(a, b) has CHECK (a > b) and nothing else. How many of these rows are accepted: (5, 3), (3, 5), (NULL, 3), (NULL, NULL)?
+
+:::step{why="5 > 3 is true."}
+(5, 3) is accepted.
+:::
+
+:::step{why="3 > 5 is false."}
+(3, 5) is refused.
+:::
+
+:::step{why="Both comparisons with NULL are unknown, and unknown is not false."}
+The two rows with NULL are accepted.
+:::
+
+:::answer
+**3 rows.** A search with the same condition would find only (5, 3).
+:::
+::::
+
+:::practice{id="nx-dbms-03-01-q06" view="row" title="Accepted rows" depth="quick"}
+:::
+
 :::summary{#summary title="On one screen"}
 - A relation is a set of tuples: no order of rows or columns, no copies.
 - Degree = attributes (schema). Cardinality = tuples (instance).
 - At most $d_1 \cdots d_n$ tuples, and $2^{d_1 \cdots d_n}$ instances.
-- NULL is no value. Every comparison with it is unknown, even NULL = NULL.
-- One false decides “and”, one true decides “or”, and only true rows are found.
+- Every comparison with NULL is unknown. One false decides “and”, one true decides “or”.
+- A search keeps only true. A CHECK stops only false.
+- Domain, NOT NULL and CHECK look at one row alone.
 :::
 
 Next: a set has no two equal rows. So all columns together tell the rows apart. How few columns are enough?
