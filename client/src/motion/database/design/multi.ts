@@ -63,7 +63,7 @@ export const views: Views = {
       const ks = keys(d.attrs, fs)
       n.step(`${ks.length > 1 ? 'Keys' : 'Key'}: ${list(ks.map(setOf))}`, `${ks.length > 1 ? 'Each of them reaches' : 'It reaches'} every field. All the arrows whose left side is smaller will become tables of their own.`, at(k, (a) => (ks[0].includes(a) ? 'now' : 'done'), true))
       const { tables, groups } = synthesis(d.attrs, fs)
-      n.step(`${tables.length} tables`, 'One table for each left side, and one for the key if no table holds it.', [tablePanel('t', ['table', 'key'], tables.map((t, i) => { const g = groups.find((x) => x.left.every((a) => t.includes(a)) && t.length === new Set([...x.left, ...x.right]).size); const key = show(g?.left ?? t); return { id: `t${i}`, cells: [show(t), key], tone: 'done' as const } }))], { result: many(tables.length, 'table') })
+      n.step(`${tables.length} tables`, 'One table for each left side, and one for the key if no table holds it.', [...at(k, () => undefined, true), tablePanel('t', ['table', 'key'], tables.map((t, i) => { const g = groups.find((x) => x.left.every((a) => t.includes(a)) && t.length === new Set([...x.left, ...x.right]).size); const key = show(g?.left ?? t); return { id: `t${i}`, cells: [show(t), key], tone: 'done' as const } }))], { result: many(tables.length, 'table') })
       return n.done()
     },
   }),

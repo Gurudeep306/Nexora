@@ -6,9 +6,9 @@
   "data": {
     "tables": [
       {
-        "name": "college",
-        "schema": "roll, name, course_id, title, teacher, marks",
-        "fds": "roll -> name; course_id -> title, teacher; roll, course_id -> marks"
+        "name": "booking_sheet",
+        "schema": "pnr, day, seat_no, pid, pname, phone, train_no, tname, class, amount",
+        "fds": "pnr -> pid, train_no, day, seat_no; train_no, day, seat_no -> pnr; pid -> pname, phone; train_no -> tname; train_no, seat_no -> class; train_no, class -> amount"
       }
     ]
   }

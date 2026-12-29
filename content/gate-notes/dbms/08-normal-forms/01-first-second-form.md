@@ -17,18 +17,18 @@ sources:
 updated: "2026-12-25"
 ---
 
-Asha studies three subjects. The clerk writes `C1, C2, C3` into one cell, because there is one line for each student. It looks tidy. Then someone asks: who takes C3? The table
-holds the answer, and the database cannot find it.
+Asha Verma travels on three trains. The clerk writes `29101, 29205, 29417` into one cell, because there is one line for each passenger. It looks tidy. Then the platform asks: who is on train 29205? The
+table holds the answer, and the database cannot find it.
 
 :::why{#why}
-- **The problem:** One cell holds a list. The database sees one long text, not three courses.
-- **The obvious way:** Search inside the text for `C3`. That also finds `C30`, and it reads every row.
-- **Where it hurts:** Give each course its own row, and Asha's name is written three times. A cure for one trouble has made another.
+- **The problem:** One cell holds a list. The database sees one long text, not three trains.
+- **The obvious way:** Search inside the text for `29205`. That reads every row, and no key and no foreign key can guard what stands in there.
+- **Where it hurts:** Give each train its own row, and Asha's name is written three times. A cure for one trouble has made another.
 - **The idea:** Two tests, one after the other. **1NF** looks into the cells. **2NF** looks at what hangs on only a part of the key.
 :::
 
 :::terms{#terms}
-- **Atomic:** One value, which the table never takes apart. `C1` is atomic, `C1, C2` is not.
+- **Atomic:** One value, which the table never takes apart. `29101` is atomic, `29101, 29205` is not.
 - **1NF:** Every cell is atomic: no lists, no groups of fields inside a cell.
 - **Partial dependency:** A **part** of a candidate key alone gives a non-prime attribute.
 - **2NF:** In 1NF, and no partial dependency.
@@ -42,17 +42,19 @@ Give every value its own row. Then ask again what names a row.
 :::machine{#fig-list spec="dbms-08-list" depth="quick"}
 :::
 
-- **Before:** `roll` was the key, one row for each student.
-- **After:** `roll, course` is the key. A longer key is the price of single values.
-- **Now visible:** `name` hangs on `roll` alone. It is copied into each of Asha's rows.
+- **Before:** `pid` was the key, one row for each passenger.
+- **After:** `pid, train_no` is the key. A longer key is the price of single values.
+- **Now visible:** `pname` hangs on `pid` alone. It is copied into each of Asha's rows.
 
 ## What hangs on half a key?
 
 You want to know which columns make copies. You try to find a test that needs no rows.
 
-1. **Look for repeated values.** *Fails:* a repeated value may be chance. Two people can both be 19.
+1. **Look for repeated values.** *Fails:* a repeated value may be chance. Two passengers are called Ravi Kumar.
 2. **Ask what the whole key gives.** *Fails:* a key gives everything. That tells you nothing.
 3. **Ask what a part of the key gives.** A part can stand in many rows. Whatever hangs on it is written again in each of them. That is the test.
+
+Try it on the seats of our trains. A seat has a class, and its train has a name.
 
 :::machine{#fig-half spec="dbms-08-half" depth="quick"}
 :::
@@ -250,9 +252,6 @@ partial
 
 :::answer
 **No**, 1NF only.
-:::
-
-:::machine{#fig-x-half spec="dbms-08-ex-half" depth="quick"}
 :::
 ::::
 

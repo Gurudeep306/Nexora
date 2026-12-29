@@ -2,89 +2,93 @@
   "kind": "database",
   "view": "forms/hidden",
   "title": "Search a table in BCNF",
-  "hint": "Meera stands there twice. Is that a copy?",
-  "wide": true,
+  "hint": "16 Jan stands there twice. Is that a copy?",
   "data": {
     "tables": [
       {
         "name": "BCNF",
         "table": {
-          "name": "course",
+          "name": "booking",
           "cols": [
-            "course_id",
-            "title",
-            "teacher"
+            "pnr",
+            "train_no",
+            "day"
           ],
           "key": [
-            "course_id"
+            "pnr"
           ],
           "rows": [
             [
-              "C1",
-              "Databases",
-              "Meera"
+              4101,
+              29101,
+              "15 Jan"
             ],
             [
-              "C2",
-              "Networks",
-              "Arun"
+              4102,
+              29205,
+              "16 Jan"
             ],
             [
-              "C3",
-              "Algorithms",
-              "Meera"
+              4103,
+              29417,
+              "20 Jan"
             ],
             [
-              "C4",
-              "Circuits",
-              "Leela"
+              4104,
+              29101,
+              "15 Jan"
+            ],
+            [
+              4105,
+              29205,
+              "16 Jan"
             ]
           ]
         },
-        "fds": "course_id -> title, teacher"
+        "fds": "pnr -> train_no, day"
       },
       {
         "name": "Only 3NF",
         "table": {
-          "name": "learns",
+          "name": "crew",
           "cols": [
-            "roll",
-            "subject",
-            "teacher"
+            "train_no",
+            "duty",
+            "member"
           ],
           "key": [
-            "roll",
-            "subject"
+            "train_no",
+            "duty"
           ],
           "rows": [
             [
-              1,
-              "DB",
-              "Meera"
+              29101,
+              "tickets",
+              "Sunil"
             ],
             [
-              2,
-              "DB",
-              "Meera"
+              29102,
+              "tickets",
+              "Sunil"
             ],
             [
-              3,
-              "DB",
-              "Kabir"
+              29205,
+              "tickets",
+              "Farah"
             ],
             [
-              1,
-              "CN",
-              "Arun"
+              29101,
+              "meals",
+              "Leela"
             ],
             [
-              2,
-              "CN",
-              "Arun"
+              29102,
+              "meals",
+              "Leela"
             ]
           ]
         },
-        "fds": "roll, subject -> teacher; teacher -> subject"
+        "fds": "train_no, duty -> member; member -> duty"
       }
     ]
   }

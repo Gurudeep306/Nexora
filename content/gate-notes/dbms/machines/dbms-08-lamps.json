@@ -2,34 +2,35 @@
   "kind": "database",
   "view": "forms/lamps",
   "title": "Three questions, three answers",
-  "hint": "Move one attribute and see which answer changes.",
+  "hint": "Change the split and see which answer changes.",
+  "wide": true,
   "data": {
     "splits": [
       {
-        "name": "AB, BC",
-        "schema": "ABC",
-        "fds": "A -> B; B -> C",
+        "name": "Through the class",
+        "schema": "train_no, seat_no, class, amount",
+        "fds": "train_no, seat_no -> class; train_no, class -> amount",
         "parts": [
-          "AB",
-          "BC"
+          "train_no, seat_no, class",
+          "train_no, class, amount"
         ]
       },
       {
-        "name": "AB, AC",
-        "schema": "ABC",
-        "fds": "A -> B; B -> C",
+        "name": "Both with the seat",
+        "schema": "train_no, seat_no, class, amount",
+        "fds": "train_no, seat_no -> class; train_no, class -> amount",
         "parts": [
-          "AB",
-          "AC"
+          "train_no, seat_no, class",
+          "train_no, seat_no, amount"
         ]
       },
       {
-        "name": "AC, BC",
-        "schema": "ABC",
-        "fds": "A -> B; B -> C",
+        "name": "Through the amount",
+        "schema": "train_no, seat_no, class, amount",
+        "fds": "train_no, seat_no -> class; train_no, class -> amount",
         "parts": [
-          "AC",
-          "BC"
+          "train_no, seat_no, amount",
+          "train_no, class, amount"
         ]
       }
     ]

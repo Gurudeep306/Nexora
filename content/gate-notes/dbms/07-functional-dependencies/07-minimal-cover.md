@@ -142,9 +142,6 @@ Both stay.
 :::answer
 $\{A \to B,\; B \to C\}$.
 :::
-
-:::machine{#fig-x-shortcut spec="dbms-07-ex-shortcut" depth="quick"}
-:::
 ::::
 
 ::::example{#ex-spare-left view="row" level="medium" title="A letter too many on the left" adds="the arrow itself may help to shorten its left side" depth="quick"}

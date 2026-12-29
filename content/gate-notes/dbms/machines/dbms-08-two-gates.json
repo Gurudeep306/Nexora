@@ -7,9 +7,9 @@
   "data": {
     "tables": [
       {
-        "name": "student",
-        "schema": "roll, name, dept, building",
-        "fds": "roll -> name, dept; dept -> building"
+        "name": "booking",
+        "schema": "pnr, pid, pname, phone",
+        "fds": "pnr -> pid; pid -> pname, phone"
       }
     ]
   }

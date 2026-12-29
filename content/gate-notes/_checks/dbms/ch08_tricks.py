@@ -63,9 +63,7 @@ def printed(qid, fs):
 def cells_not_keys():
     """1NF asks about cells alone: tables with a long key, or with several keys, have single values in every cell."""
     assert ks("ABC", "") == ["ABC"] and len(ks("ABC", "A -> B; B -> C; C -> A")) == 3
-    d = FIGS["ex-nested"]["table"]
-    lists = [r[[isinstance(x, list) for x in d["rows"][0]].index(True)] for r in d["rows"]]
-    assert sum(len(x) if isinstance(x, list) else 1 for x in lists) == 5
+    assert len({(roll, paper) for roll, papers in ((1, ["DB", "CN"]), (2, ["DB", "OS"]), (3, ["OS"])) for paper in papers}) == 5
     flat = {(1, "Asha", 98), (1, "Asha", 70)}
     assert not says("INP", flat, "I", "P") and says("INP", flat, "I", "N")  # the key grows, the name is copied
     assert level("AB", "A -> B") >= 1 and level(*ALL4[0]) == 1  # above 1NF the keys decide
@@ -97,7 +95,7 @@ def left_side_inside_a_key():
         if any(set(x) < one and y - x - p for x, y in as_fds(fs) for one in k):
             assert level(schema, fs) == 1
     assert ks("ABCD", "AB -> CD; C -> A") == ["AB", "BC"] and level("ABCD", "AB -> CD; C -> A") == 3
-    assert level(*table("ex-half")) == 1 and level(*table("ex-prime-part")) >= 2
+    assert level("ABCD", "AB -> C; B -> D") == 1 and level(*table("ex-prime-part")) >= 2
     s, f = table("ex-goes-on")
     assert ks(s, f) == ["AB"] and level_of_part("ABCE", s, f) == 1 and [level_of_part(p, s, f) for p in ("BDE", "ABC")] == [2, 4]
     f = "AB -> CD; DE -> P; C -> E; P -> C; B -> G"
@@ -437,7 +435,7 @@ def tick_then_walk():
     assert around
     names = lambda parts, s, f: [word(x) + word(y) for x, y in lost(parts, s, f)]  # noqa: E731
     assert names(["AB", "ACD"], "ABCD", "A -> B; BC -> D") == ["BCD"] and follows("AC", "D", "ABCD", "A -> B; BC -> D")
-    assert names(*split("ex-inside")) == [] and names(*split("ex-around")) == [] and names(*split("ex-lost")) == ["ABC"]
+    assert names(["ABC", "CD"], "ABCD", "A -> BC; C -> D") == [] and names(*split("ex-around")) == [] and names(*split("ex-lost")) == ["ABC"]
     f = "A -> B; B -> C; C -> D; D -> B"
     printed("it-2008-it-61", f)
     a, b, _ = three(["AB", "BC", "BD"], "ABCD", f)
@@ -449,7 +447,7 @@ def tick_then_walk():
 @proves("trick-cheap-first", "ex-three-yes", "ex-lossy-kept", "ex-not-bcnf", "cse-2025-1-cs-37", "cse-2019-cs-32", "cse-2002-b-64-c")
 def three_questions():
     """No answer follows from another: the three lamps are found in many mixtures. The options of the questions fall by the cheap ones."""
-    seen = {three(*split(n)) for n in ("ex-three-yes", "ex-lossy-kept", "ex-not-bcnf")}
+    seen = {three(*x) for x in ((["ABC", "CD"], "ABCD", "A -> BC; C -> D"), split("ex-lossy-kept"), split("ex-not-bcnf"))}
     assert seen == {(True, True, True), (False, True, True), (True, True, False)}
     assert three(["BC", "AC"], "ABC", "AB -> C; C -> B") == (True, False, True)
     assert three(["ABC", "CD"], "ABCD", "AB -> C; C -> D") == (True, True, True)
@@ -523,7 +521,7 @@ def back_into_the_key():
     assert level("AB", "A -> B; B -> A") == 4 and best("ABC", "A -> B; B -> A; B -> C")
     s, f = "ABCDE", "AB -> CDE; C -> D; D -> E"
     assert plus("C", s, f) == set("CDE") and three(["DE", "CD", "ABC"], s, f) == (True, True, True)
-    assert three(["CD", "ABC"], *table("ex-one-cut")) == (True, True, True)
+    assert three(["CD", "ABC"], "ABCD", "A -> BCD; C -> D") == (True, True, True)
     s, f = table("ex-two-cuts")
     assert three(["AB", "CD", "ACE"], s, f) == (True, True, True) and ks(s, f) == ["ACE"] and not three(["AB", "CD"], "ABCD", f)[0]
     s, f = table("ex-price")

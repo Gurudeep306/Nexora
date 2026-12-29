@@ -167,7 +167,7 @@ export const views: Views = {
         const less = t.rows.length - p.rows.length
         n.step(`${p.name}: ${show(p.cols)}`, less ? `Take these columns and write equal rows once: ${t.rows.length} rows become ${p.rows.length}.` : `These columns are different in every row, so all ${t.rows.length} rows stay.`, at(i), { result: `${cells} cells so far` })
       })
-      n.step('Every fact once', d.end ?? `A change now touches one row. The shared columns join the tables again when the whole picture is needed.`, at(parts.length), { result: `${cells} cells in place of ${t.rows.length * t.cols.length}` })
+      n.step('Every fact once', d.end ?? `A change now touches one row. The shared columns join the tables again when the whole picture is needed.`, at(parts.length), cells < t.rows.length * t.cols.length ? { result: `${cells} cells in place of ${t.rows.length * t.cols.length}` } : {})
       return n.done()
     },
   }),

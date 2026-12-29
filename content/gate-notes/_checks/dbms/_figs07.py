@@ -1,7 +1,6 @@
 """The figures of chapter 7. Run `python3 content/gate-notes/_checks/dbms/_figs07.py` after a change."""
 from _figs import Figures
 from _lib_sheet import people, sheet
-from college import rows
 from railway import rows as stations
 
 FIGS = Figures("07")
@@ -30,9 +29,6 @@ for t in FIGS["lab"]["tries"]:
     t["from"] = t.pop("from_")
     del t["schema"]
 
-TITLE = {r["course_id"]: (r["title"], next((t["name"] for t in rows("teacher") if t["teacher_id"] == r["teacher_id"]), None)) for r in rows("course")}
-WIDE = dict(name="college", cols=["roll", "course_id", "title", "teacher", "marks"], key=["roll", "course_id"],
-            rows=[[r["roll"], r["course_id"], *TITLE[r["course_id"]], r["marks"]] for r in rows("enrolled") if (r["roll"], r["course_id"]) in ((1, "C1"), (1, "C2"), (2, "C1"), (4, "C5"), (5, "C1"), (5, "C2"))])
 # ── why-redundancy-hurts ────────────────────────────────────────────────────
 add("wide", "dependencies/repeats", "One sheet for every ticket", "Choose a fact and count how often it is written.", wide=True, table=sheet("pnr", "train_no", "tname", "pid", "pname"), fds=["train_no -> tname", "pid -> pname"])
 TICKETS = sheet("pnr", "train_no", "pid", "pname", "phone")
@@ -74,8 +70,8 @@ add("ex-two-columns", "dependencies/instance", "Two columns on the left", table=
 add("trivial", "dependencies/trivial", "Strike what is on both sides", "Try each one. When is nothing left?", schema="ABCD", fds=["AB -> BC", "ABC -> AC", "AB -> CD"])
 add("howmany", "dependencies/howmany", "Count all dependencies", "Change the number of attributes. The second count checks the first.", n=4)
 add("ex-two-letters", "dependencies/trivial", "Two attributes", schema="AB", fds=["AB -> A", "A -> AB"])
-add("ex-trivial-count", "dependencies/howmany", "Count the trivial ones", n=3, kinds=["trivial"])
 
+add("ex-trivial-count", "dependencies/howmany", "Count the trivial ones", n=3, kinds=["trivial"])
 # ── armstrong ───────────────────────────────────────────────────────────────
 START = {t["train_no"]: [t["train_no"], t["from_code"], next(x["name"] for x in stations("station") if x["code"] == t["from_code"])] for t in stations("train")}
 add("axioms", "dependencies/axioms", "Three rules on two rows", "A question mark is a value that nothing has fixed yet.", rules=dict(
@@ -123,7 +119,6 @@ add("ex-three-keys", "dependencies/overlap", "Three keys", tables=[dict(name="t"
 add("two-lists", "dependencies/equal", "Two lists for one table", "Each line is tested with the arrows of the other list.", wide=True, pairs=[dict(name="ticket", f="pnr -> train_no, class; train_no, class -> amount; pnr -> amount", g="pnr -> train_no; pnr -> class; train_no, class -> amount")])
 add("shorter", "dependencies/cover", "Strike what the others say", "Read the test beside the lit line.", lists=[dict(name="t", fds="A -> BC; B -> C; AB -> D")])
 add("cover", "dependencies/cover", "Three passes to a minimal cover", "The passes go in this order: right sides, left sides, whole lines.", lists=[dict(name="First list", fds="A -> BC; CD -> E; AC -> E; B -> C"), dict(name="Left sides shrink", fds="ABC -> D; A -> B; B -> C; D -> C")])
-add("ex-shortcut", "dependencies/cover", "A chain and its shortcut", lists=[dict(name="t", fds="A -> B; B -> C; A -> C")])
 add("ex-spare-left", "dependencies/cover", "A spare letter on the left", lists=[dict(name="t", fds="P -> Q; PQ -> R; Q -> S")])
 add("ex-two-covers", "dependencies/cover", "The order decides", lists=[dict(name="Written so", fds="A -> BC; B -> AC; C -> AB"), dict(name="Other order", fds="C -> AB; B -> AC; A -> BC")])
 add("equal", "dependencies/equal", "Each list proves the other", "Then look at the second pair: one line fails.", wide=True, pairs=[dict(name="Equal", f="A -> C; AC -> D; E -> AD", g="A -> CD; E -> A"), dict(name="Not equal", f="A -> B; B -> C", g="A -> B; A -> C")])
