@@ -4,16 +4,16 @@
   of problems.json (docs/ui/sql-figures.md). The database is the one the reader
   gets in the browser (client/src/sql/lab.ts).
 
-  loadSubject collects jobs; run() answers them together. Answers are kept in
+  loadSubject collects jobs; run() answers them, on up to four databases at once. Answers are kept in
   node_modules/.cache by the question and by the code that answers it.
 */
 import { createHash } from 'node:crypto'
 import fs from 'node:fs'
-import { availableParallelism } from 'node:os'
 import { createRequire } from 'node:module'
+import { availableParallelism } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { Worker, isMainThread, workerData } from 'node:worker_threads'
+import { isMainThread, parentPort, threadId, Worker, workerData } from 'node:worker_threads'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const CLIENT = path.join(ROOT, 'client')
@@ -71,52 +71,65 @@ const KINDS = {
   },
 }
 
+/** One database answering jobs one after the other; an answer is kept in a file, or is { fail }. */
+async function worker(port) {
+  const load = (f) => import(pathToFileURL(path.join(SQL, f)).href)
+  const { PGlite } = await import(pathToFileURL(createRequire(path.join(CLIENT, 'package.json')).resolve('@electric-sql/pglite')).href)
+  const [{ Lab }, { answer }, { judge }] = await Promise.all([load('lab.ts'), load('fill.ts'), load('judge.ts')])
+  const pg = await PGlite.create()
+  const lab = new Lab(pg)
+  const tools = { answer, judge }
+  port.on('message', async (job) => {
+    if (!job) {
+      await pg.close()
+      return port.close()
+    }
+    let fail
+    try {
+      // Twice: an answer that changes (now(), random(), an unordered plan) cannot be printed in a lesson.
+      const a = JSON.stringify(await KINDS[job.kind](lab, tools, job.q))
+      if (a !== JSON.stringify(await KINDS[job.kind](lab, tools, job.q))) throw new Error('it answers something else each time it runs')
+      // Written beside and moved, so nobody reads half a file.
+      fs.writeFileSync(`${job.file}.${threadId}`, a)
+      fs.renameSync(`${job.file}.${threadId}`, job.file)
+    } catch (e) {
+      fail = e.message
+    }
+    port.postMessage({ file: job.file, fail })
+  })
+  port.postMessage({})
+}
+
+/** Runs the open jobs on several databases at once; gives what went wrong, by file. */
+function answerAll(open) {
+  const failed = new Map()
+  const next = [...open]
+  const one = () => new Promise((done, stop) => {
+    const w = new Worker(fileURLToPath(import.meta.url), { workerData: { sqlJobs: true } })
+    w.on('message', ({ file, fail }) => {
+      if (fail !== undefined) failed.set(file, fail)
+      w.postMessage(next.shift() ?? null)
+    })
+    w.on('error', stop)
+    w.on('exit', (code) => (code ? stop(new Error(`the SQL worker stopped with ${code}`)) : done()))
+  })
+  const many = Math.min(4, availableParallelism(), open.length)
+  return Promise.all(Array.from({ length: many }, one)).then(() => failed)
+}
+
 /** Answers every job: { kind, q, put(answer), fail(message) }. */
 export async function run(jobs) {
   if (!jobs.length) return
   const version = engine()
   fs.mkdirSync(CACHE, { recursive: true })
-  const place = (job) => path.join(CACHE, `${createHash('sha256').update(version).update(job.kind).update(JSON.stringify(job.q)).digest('hex')}.json`)
-  // Many new questions (after a change of the database's own code, all of them): several databases answer them
-  // side by side into the cache, and the loop below reads it. What fails there is asked again here and reported.
-  const fresh = isMainThread ? jobs.filter((job) => !fs.existsSync(place(job))) : []
-  const hands = Math.min(4, availableParallelism(), Math.floor(fresh.length / 20))
-  if (hands > 1) {
-    await Promise.all(Array.from({ length: hands }, (_, k) => new Promise((done) => {
-      const part = fresh.filter((_, i) => i % hands === k).map(({ kind, q }) => ({ kind, q }))
-      new Worker(fileURLToPath(import.meta.url), { workerData: { answers: JSON.stringify(part) } }).on('error', done).on('exit', done)
-    })))
-  }
-  const load = (f) => import(pathToFileURL(path.join(SQL, f)).href)
-  let pg, lab, tools
-  const start = async () => {
-    const { PGlite } = await import(pathToFileURL(createRequire(path.join(CLIENT, 'package.json')).resolve('@electric-sql/pglite')).href)
-    const [{ Lab }, { answer }, { judge }] = await Promise.all([load('lab.ts'), load('fill.ts'), load('judge.ts')])
-    pg = await PGlite.create()
-    lab = new Lab(pg)
-    tools = { answer, judge }
-  }
-  try {
-    for (const job of jobs) {
-      const file = place(job)
-      if (fs.existsSync(file)) {
-        job.put(JSON.parse(fs.readFileSync(file, 'utf8')))
-        continue
-      }
-      if (!pg) await start()
-      try {
-        // Twice: an answer that changes (now(), random(), an unordered plan) cannot be printed in a lesson.
-        const a = JSON.stringify(await KINDS[job.kind](lab, tools, job.q))
-        if (a !== JSON.stringify(await KINDS[job.kind](lab, tools, job.q))) throw new Error('it answers something else each time it runs')
-        fs.writeFileSync(file, a)
-        job.put(JSON.parse(a))
-      } catch (e) {
-        job.fail(e.message)
-      }
-    }
-  } finally {
-    await pg?.close()
-  }
+  const files = jobs.map((job) => path.join(CACHE, `${createHash('sha256').update(version).update(job.kind).update(JSON.stringify(job.q)).digest('hex')}.json`))
+  const open = new Map()
+  jobs.forEach(({ kind, q }, i) => { if (!fs.existsSync(files[i])) open.set(files[i], { kind, q, file: files[i] }) })
+  const failed = open.size ? await answerAll([...open.values()]) : new Map()
+  jobs.forEach((job, i) => {
+    if (failed.has(files[i])) job.fail(failed.get(files[i]))
+    else job.put(JSON.parse(fs.readFileSync(files[i], 'utf8')))
+  })
 }
 
-if (!isMainThread && workerData?.answers) await run(JSON.parse(workerData.answers).map((job) => ({ ...job, put() {}, fail() {} })))
+if (!isMainThread && workerData?.sqlJobs) await worker(parentPort)
