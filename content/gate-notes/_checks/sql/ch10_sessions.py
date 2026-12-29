@@ -33,8 +33,8 @@ data = os.path.join(home, 'data')
 # The later of two waiting sessions finds the deadlock, as in the model: its check runs when the circle is there.
 OPTS = f"-k {home} -c listen_addresses='' -c deadlock_timeout=80ms -c fsync=on"
 
-# Seconds for a statement that has to end. A busy build machine once took more than 5 for the first write.
-PATIENCE = 60
+# Seconds for a statement that has to end.
+PATIENCE = 20
 
 
 def pg(*args):
@@ -47,7 +47,7 @@ def start():
 
 class Session:
     def __init__(self):
-        self.p = subprocess.Popen([*AS, os.path.join(BIN, 'psql'), '-XAt', '-h', home, '-d', 'postgres', '-v', 'VERBOSITY=sqlstate'], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1, cwd=home)
+        self.p = subprocess.Popen([*AS, os.path.join(BIN, 'psql'), '-XAt', '-h', home, '-U', 'postgres', '-d', 'postgres', '-v', 'VERBOSITY=sqlstate'], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1, cwd=home)
         self.q = queue.Queue()
         threading.Thread(target=lambda: [self.q.put(x.rstrip('\n')) for x in self.p.stdout], daemon=True).start()
         self.lines = []
@@ -77,7 +77,7 @@ class Session:
 
     def ask(self, sql):
         self.send(sql)
-        assert self.look(PATIENCE), sql
+        assert self.look(PATIENCE), (sql, self.lines)
         return self.said()['lines']
 
 
