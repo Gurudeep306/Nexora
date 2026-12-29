@@ -1,0 +1,20 @@
+{
+ "kind": "chip",
+ "title": "The last bit comes back: three wires, three cycles.",
+ "hint": "Tap a state to start from there. Count the pulses until it returns.",
+ "map": "whole",
+ "circuits": [
+  {
+   "name": "Ring",
+   "board": "shift-ring"
+  },
+  {
+   "name": "Johnson",
+   "board": "shift-johnson"
+  },
+  {
+   "name": "LFSR",
+   "board": "shift-lfsr"
+  }
+ ]
+}

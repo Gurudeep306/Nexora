@@ -1,0 +1,29 @@
+{
+ "kind": "chip",
+ "title": "Two gates that hold each other.",
+ "hint": "Set it, let go, reset it, let go. Then press both and let both go.",
+ "circuits": [
+  {
+   "name": "NOR latch",
+   "board": "nor-latch"
+  }
+ ],
+ "tries": [
+  {
+   "name": "Set",
+   "bits": "10"
+  },
+  {
+   "name": "Let go",
+   "bits": "00"
+  },
+  {
+   "name": "Reset",
+   "bits": "01"
+  },
+  {
+   "name": "Both",
+   "bits": "11"
+  }
+ ]
+}

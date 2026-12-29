@@ -834,9 +834,9 @@ from a range, since test files run in parallel and a clash fails the run.
   2026-12). Plan, order of work and how a figure is made: `docs/gate/os/LIVE.md`. Figures are kind `"system"` (`client/src/motion/system/`): a rule in `rules/` with a second
   engine in `content/gate-notes/_checks/os/`, and one views file per topic. The recorded animations, questions and text stay. Lesson `round-robin` also has Hindi and Hinglish copies
   in `_i18n/`, which must keep the same blocks in the same order.
-- **GATE Digital Logic** (`content/gate-notes/dl/`) is getting live circuits that the reader works and zooms into: circuit, gate, smaller gates, transistors, silicon (chapters 2, 4 and 5
+- **GATE Digital Logic** (`content/gate-notes/dl/`) is getting live circuits that the reader works and zooms into: circuit, gate, smaller gates, transistors, silicon (chapters 2, 4, 5 and 6
   are done; 2026-12). Plan for all 41 lessons and the order of work: `docs/gate/dl/LIVE.md`. Figures are kind `"chip"` (`client/src/motion/chip/`, guide `docs/ui/chip-figures.md`): a file
-  gives only a formula, a truth table or the name of a board of blocks (`parts.ts`), and the logic, the wires, the delays and the inside of every gate are worked out. ROM, PLA and PAL are kind `"planes"` in the same folder. The recorded animations, questions and text stay.
+  gives only a formula, a truth table or the name of a board of blocks (`parts.ts`), and the logic, the wires, the delays and the inside of every gate are worked out. ROM, PLA and PAL are kind `"planes"` in the same folder; pattern finders, equal states and the clock edge are `"detector"`, `"twins"` and `"edge"`. The recorded animations, questions and text stay.
 - In TypeScript template strings, escape math backslashes (`\\infty`).
 
 ## Hive (moved out)

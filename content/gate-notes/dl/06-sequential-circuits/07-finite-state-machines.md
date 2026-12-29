@@ -642,6 +642,16 @@ The animation feeds 1101011 to the overlapping 101 Mealy detector. Watch the sec
 :::viz{#sequence-detector-viz spec="sequence-detector" mode="animate" depth="standard"}
 :::
 
+**Try it: be the stream.** Send bits and watch how much of the pattern the machine holds. When a bit does not fit, the text under the figure
+strikes letters from the left until a beginning of the pattern is left.
+
+:::machine{#fig-detector spec="dl-06-detector" depth="quick"}
+:::
+
+- **101, overlapping:** send 1 0 1 0 1. It is found twice. Choose "not overlapping" and it is found once.
+- **Moore:** one state more, and the 1 stands one column later, because the state shows it.
+- **A pattern of your own:** try 0110 and send 0 1 1 0 1 1 0. The last 0 of the first find begins the second.
+
 :::trap{#trap-overlap title="Overlapping or not: one arc decides" depth="standard"}
 The overlapping and non-overlapping 101 Mealy detectors differ in **one** arc: the completing arc
 $S_2 \xrightarrow{1/1}$ goes to $S_1$ when overlapping (the final 1 may start the next 101) and
@@ -1143,6 +1153,16 @@ The animation runs the whole procedure for the 2001 machine with the first assig
 
 :::viz{#fsm-to-circuit-viz spec="fsm-to-circuit" mode="animate" depth="standard"}
 :::
+
+**Try it: the machine as gates.** The first circuit is the 101 finder with the codes 00 (nothing), 01 ("1") and 10 ("10"). The second is the 2001
+machine with the assignment above, built with D flip-flops.
+
+:::machine{#fig-fsm spec="dl-06-fsm" depth="quick"}
+:::
+
+- **Finder of 101:** $Q_0$ takes over X: it says "the last bit was 1". Set X to 1 while the state is 10 and Z lights before the pulse comes, as in every Mealy machine.
+- **The code 11 is not used.** Tap it: after one pulse the machine is back among the others.
+- **GATE 2001:** $z = x \oplus Q_1$. While $Q_1 = 0$ the lamp copies X, while $Q_1 = 1$ it shows the opposite.
 
 :::note{#recap-circuit title="Recap" depth="quick"}
 Assign codes, write the encoded table with the input as a variable, take each flip-flop's input column from its excitation table, minimise, check on the example.

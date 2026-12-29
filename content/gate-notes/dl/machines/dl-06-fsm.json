@@ -1,0 +1,22 @@
+{
+  "kind": "chip",
+  "title": "Two state machines as circuits.",
+  "hint": "Set the input, then give one pulse.",
+  "wide": true,
+  "map": "whole",
+  "feed": {
+    "X": "1101011"
+  },
+  "circuits": [
+    {
+      "name": "Finder of 101",
+      "regs": "Q1 = Q0X' ; Q0 = X ; Z = Q1X",
+      "holds": "00"
+    },
+    {
+      "name": "GATE 2001",
+      "regs": "Q1 = Q1'Q0X' + Q1(Q0X)' ; Q0 = Q0'(Q1X + Q1'X') ; Z = X ^ Q1",
+      "holds": "00"
+    }
+  ]
+}

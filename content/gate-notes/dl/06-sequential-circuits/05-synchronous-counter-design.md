@@ -164,6 +164,16 @@ through 010 and 000 on the way.
 The synchronous counter is not free, though: its T inputs come from gates, and those gates must
 settle before the **next** edge. That is the speed limit GATE asks about.
 
+**Try it: all at once, or one after another.** Bring both circuits to 7 and give one more pulse.
+
+:::machine{#fig-together spec="dl-06-together" depth="quick"}
+:::
+
+- **All on one clock:** the three bits fall together, and 7 becomes 0 with nothing in between.
+- **One after another:** 7 → 6 → 4 → 0. Every further bit would add one more false number.
+- **From 3 to 4** the synchronous counter shows 7 for a single gate time, because this flip-flop rises a little faster than it falls. That time does not
+  grow with the number of bits.
+
 :::derivation{#sync-max-freq of="the maximum clock frequency of a synchronous counter" depth="standard"}
 Let every flip-flop have clock-to-output delay $t_{cq}$ (GATE often calls it the flip-flop's propagation delay) and setup
 time $t_{su}$, and let the slowest path from a flip-flop output through the gates to a flip-flop input have delay
@@ -423,6 +433,17 @@ Notice what the K-maps show. Each T column has its two 1s on a **diagonal**, and
 adjacent, so no grouping is possible: the functions are XNOR and XOR, $T_2 = \overline{Q_2 \oplus Q_1}$ and $T_1 = Q_2 \oplus Q_1$. Both are
 "single gate" answers even though the K-map looked unhelpful; recognising the checkerboard pattern of XOR
 ([Chapter 2](lesson:xor-and-operators)) saves time.
+
+**Try it: write the table, get the counter.** The small table holds the next state of every state. Tap a bit to change it to 0, 1 or × (it does
+not matter). The figure finds the smallest equations for D flip-flops and builds the circuit.
+
+:::machine{#fig-design spec="dl-06-design" depth="quick"}
+:::
+
+- **0 to 5:** the states 6 and 7 are left open. The diagram shows where the gates send them anyway: 7 → 4 and 6 → 7, so both come back.
+- **0, 3, 5, 6:** the four open states form a loop of their own, 1 → 7 → 4 → 2 → 1. Start in one of them and the counter never comes home. The section on
+  lock-out below is about this.
+- **The same, made safe:** the four × became 000. More gates, but every state comes home after one pulse.
 
 Now the same procedure for each flip-flop type, stated once so the examples can refer to it.
 

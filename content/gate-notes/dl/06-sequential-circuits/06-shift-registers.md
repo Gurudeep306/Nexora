@@ -179,6 +179,14 @@ Watch clock 4 in the animation. The parallel outputs read **1011**, the whole wo
 first bit, the 1 that entered at clock 1, is sitting at $Q_4$, the serial output. A receiver reading in parallel
 is done; a receiver reading serially has seen only one bit, and needs clocks 5, 6 and 7 for the other three.
 
+**Try it: send a word.** Set X, give one pulse, set the next X. The bit moves from $Q_3$ at the left to $Q_0$ at the right.
+
+:::machine{#fig-shift spec="dl-06-shift" depth="quick"}
+:::
+
+- **Four pulses** and the word stands in the register. The first bit you sent is at $Q_0$, the last at $Q_3$.
+- **All flip-flops share one clock.** Each takes what its neighbour held before the edge, so no bit runs through two of them at once.
+
 :::trick{#trick-shift-table title="Write the register as a row and slide it" depth="standard"}
 To trace any shift register, write its contents as a row of bits in the order of the chain, write
 the incoming bits as a queue on the input side, and at each clock **slide the whole row one
@@ -1049,6 +1057,16 @@ The animation runs the GATE 2001 circuit: three D flip-flops in a chain $Q_0 \to
 
 :::viz{#lfsr-feedback-viz spec="lfsr-feedback" mode="animate" depth="standard"}
 :::
+
+**Try it: three ways to bring the last bit back.** The register is the same in all three; only what goes into the first flip-flop differs. Tap a
+state to start there.
+
+:::machine{#fig-feedback spec="dl-06-feedback" depth="quick"}
+:::
+
+- **Ring:** 1000 comes back after 4 pulses. The 16 states fall into six loops, and only one of them carries a single 1.
+- **Johnson:** two loops of 8. From 0000 you never reach 1010, and from there you never get back.
+- **LFSR:** one loop with all 15 states except 0000, which stays where it is.
 
 :::trap{#trap-lfsr-zero title="An LFSR at 0…0 is stuck" depth="standard"}
 Every state of a maximal LFSR is on its one big cycle **except 0…0**, which is a cycle of length

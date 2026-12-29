@@ -51,14 +51,14 @@ chapter's machine can be opened from the state diagram down to the silicon.
 | comparators-parity ✓ | two words, a flipped bit | the first place that decides; the error seen |
 | rom-pla-pal ✓ | the dots of the planes | the same functions in three kinds of array |
 | faults-testing ✓ | where a wire is stuck | which inputs show it, and which never can |
-| latches | S and R, in any order | the loop holding a bit; the state that is not allowed |
-| flip-flops | D and the clock | master and slave passing the bit at the edge; setup and hold |
-| sequential-analysis | the clock, step by step | state table and diagram written by the circuit itself |
-| ripple-counters | the clock | the late bits, and the false counts between |
-| synchronous-counter-design | own sequence of states | the flip-flop inputs, the maps, the counter running |
-| shift-registers | the input, the feedback | bits marching; ring, Johnson, LFSR cycles |
-| finite-state-machines | the pattern to find | Mealy and Moore on the same input |
-| state-minimisation | own table | states that nobody can tell apart, merged |
+| latches ✓ | S and R, in any order | the loop holding a bit; the state that is not allowed |
+| flip-flops ✓ | D and the clock | master and slave passing the bit at the edge; setup and hold |
+| sequential-analysis ✓ | the clock, step by step | state table and diagram written by the circuit itself |
+| ripple-counters ✓ | the clock | the late bits, and the false counts between |
+| synchronous-counter-design ✓ | own sequence of states | the flip-flop inputs, the maps, the counter running |
+| shift-registers ✓ | the input, the feedback | bits marching; ring, Johnson, LFSR cycles |
+| finite-state-machines ✓ | the pattern to find | Mealy and Moore on the same input |
+| state-minimisation ✓ | own table | states that nobody can tell apart, merged |
 | memory-devices | address and word | one row opened; chips joined to more words or more bits |
 | data-converters | the bits, the voltage | the ladder's currents; the search halving |
 | logic-families | the load, the noise | how many gates one output can drive |
@@ -69,4 +69,4 @@ opens every part down to a transistor.
 ## Order of work
 
 Chapter 2 first, because it makes the circuit. Then 4 and 5, whose blocks open into chapter 2's gates. Then 6, which needs loops and a clock in `net.ts` and `clock.ts`. Then 3, 1
-and 7, and the finale last. One chapter is one pull request. Built: 2, 4, 5.
+and 7, and the finale last. One chapter is one pull request. Built: 2, 4, 5, 6.

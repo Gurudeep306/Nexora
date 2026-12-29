@@ -327,6 +327,16 @@ Notice the shape that appears in the last frames: four states form a loop, and t
 it: 001, 101 and 111 in one step, 110 in two (via 001). None leads back out. Every autonomous circuit has this shape
 (loops with trees hanging off them), and we will prove it in the section on reachability.
 
+**Try it: let the circuit draw its diagram.** This is the circuit of 2011, with $Q_2Q_1Q_0$ for $PQR$. Give it pulses. Each pulse adds one
+arrow to the diagram.
+
+:::machine{#fig-analyse spec="dl-06-analyse" depth="quick"}
+:::
+
+- **Four pulses from 000** bring you back: 000 → 010 → 011 → 100 → 000. That is the loop.
+- **Tap "Show every state"**, then tap 110. It needs two pulses to reach the loop, through 001.
+- **With an input:** every state now has two arrows, one for X = 0 and one for X = 1. Set X first, then give the pulse.
+
 :::note{#recap-procedure title="Recap" depth="quick"}
 Name and order the state bits; input equations from the gates; state equations by substituting into
 $Q^+ = D$, $T \oplus Q$, $J\overline{Q} + \overline{K}Q$; tabulate every state × input; draw the diagram.
