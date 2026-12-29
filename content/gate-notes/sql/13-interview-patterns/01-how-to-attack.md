@@ -106,7 +106,7 @@ Underline it, write “one row = one …” above your query, and count how many
 One row is one customer, so Bina may stand there only once.
 :::
 
-:::step{why="A join would write her once for each order. EXISTS only asks yes or no."}
+:::step{why="A join would print a customer once for each order. EXISTS only asks yes or no."}
 `FROM customer c WHERE EXISTS (…)` keeps the grain.
 :::
 
@@ -215,7 +215,7 @@ You join `emp` (10 rows) with `dept` to add the city. Before you run it: how man
 At most 10.
 :::
 
-:::step{why="Jai has no department, so he has no partner."}
+:::step{why="Jai has no department, so the join finds no partner."}
 Exactly 9.
 :::
 
@@ -275,7 +275,7 @@ Keep the months whose count equals the maximum.
 
 ## Test it like the interviewer
 
-**Picture it:** you hand over a chair. The buyer does not look at it, he sits down, leans back and rocks. The interviewer does this with your query: an empty table, two equal salaries, a missing value.
+**Picture it:** you hand over a chair. The buyer does not only look at it, but sits down, leans back and rocks. The interviewer does this with your query: an empty table, two equal salaries, a missing value.
 
 - Do it first yourself, aloud. This is what separates a good answer from a finished one.
 - You do not need many rows. One awkward row is enough for each test.

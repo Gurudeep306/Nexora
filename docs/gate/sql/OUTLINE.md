@@ -760,6 +760,7 @@ are in [`docs/ui/sql-figures.md`](../../ui/sql-figures.md).
 | Category | The animation | PYQs |
 |---|---|---|
 | Words, stems and ranks | A sentence becomes a list of stems | — |
+| Search without reading everything | From the word to the rows: the index of stems | — |
 
 ## Chapter 15: Mastery
 

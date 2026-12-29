@@ -1,0 +1,55 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "Endings are cut, nothing more",
+ "data": {
+  "db": "empty",
+  "asks": {
+   "s": "SELECT w AS word, (ts_lexize('english_stem', w))[1] AS stem, to_tsvector('english', w) @@ to_tsquery('english', 'run') AS found FROM unnest(ARRAY['runs', 'running', 'ran', 'runner']) WITH ORDINALITY t(w, n) ORDER BY n",
+   "r": "SELECT w AS word, (ts_lexize('english_stem', w))[1] AS stem, to_tsvector('english', w) @@ to_tsquery('english', 'train') AS found FROM unnest(ARRAY['trains', 'training', 'trained']) WITH ORDINALITY t(w, n) ORDER BY n"
+  },
+  "steps": [
+   {
+    "title": "A search for run",
+    "text": "Two words lose their ending and meet in run. The other two keep their form and are not found.",
+    "show": [
+     {
+      "of": "s",
+      "as": "s",
+      "name": "search run",
+      "lit": {
+       "runs": "now",
+       "running": "now"
+      }
+     },
+     {
+      "of": "r",
+      "as": "r",
+      "name": "search train"
+     }
+    ]
+   },
+   {
+    "title": "A search for train",
+    "text": "Here all three meet, although training is not about trains. A stem can be too narrow and too wide.",
+    "show": [
+     {
+      "of": "s",
+      "as": "s",
+      "name": "search run"
+     },
+     {
+      "of": "r",
+      "as": "r",
+      "name": "search train",
+      "lit": {
+       "trains": "now",
+       "training": "now",
+       "trained": "now"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "From the word to the rows",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE notice (id integer PRIMARY KEY, body text); INSERT INTO notice VALUES (1, 'Trains running late'), (2, 'Train runs on Monday'), (3, 'Brunch on board'), (4, 'Training on Monday');",
+  "asks": {
+   "n": "SELECT id, body FROM notice ORDER BY id",
+   "g": "SELECT lexeme AS stem, string_agg(id::text, ', ' ORDER BY id) AS rows FROM notice CROSS JOIN unnest(to_tsvector('english', body)) GROUP BY lexeme ORDER BY lexeme",
+   "r": "SELECT id, body FROM notice WHERE to_tsvector('english', body) @@ to_tsquery('english', 'run & monday') ORDER BY id"
+  },
+  "steps": [
+   {
+    "title": "The table: from the row to the words",
+    "text": "To find a word in here you must read every notice.",
+    "show": [
+     {
+      "of": "n",
+      "as": "n",
+      "name": "notice"
+     }
+    ]
+   },
+   {
+    "title": "The index: from the word to the rows",
+    "text": "Each stem stands once, in order, with the numbers of all notices that have it.",
+    "show": [
+     {
+      "of": "g",
+      "as": "g",
+      "name": "index"
+     }
+    ],
+    "result": "each stem once"
+   },
+   {
+    "title": "Search run and monday",
+    "text": "Look up two entries: run is in 1 and 2, monday in 2 and 4. Only 2 is in both lists.",
+    "show": [
+     {
+      "of": "g",
+      "as": "g",
+      "name": "index",
+      "lit": {
+       "run": "now",
+       "monday": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Fetch only this row",
+    "text": "One notice was read, not four. With a million notices it is still a handful.",
+    "show": [
+     {
+      "of": "g",
+      "as": "g",
+      "name": "index",
+      "lit": {
+       "run": "seen",
+       "monday": "seen"
+      }
+     },
+     {
+      "of": "r",
+      "as": "r",
+      "name": "found",
+      "lit": {
+       "2": "now"
+      }
+     }
+    ],
+    "result": "1 row"
+   }
+  ]
+ }
+}

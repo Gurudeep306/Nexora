@@ -1,0 +1,30 @@
+{
+ "kind": "sql",
+ "view": "compare/two",
+ "title": "Search for run",
+ "data": {
+  "db": "empty",
+  "names": [
+   "Letters",
+   "Words"
+  ],
+  "setup": "CREATE TABLE notice (id integer PRIMARY KEY, body text); INSERT INTO notice VALUES (1, 'Trains running late'), (2, 'Train runs on Monday'), (3, 'Brunch on board'), (4, 'Training on Monday');",
+  "asks": {
+   "a": "SELECT id, body\nFROM notice\nWHERE body ILIKE '%run%'\nORDER BY id",
+   "b": "SELECT id, body\nFROM notice\nWHERE to_tsvector('english', body)\n  @@ to_tsquery('english', 'run')\nORDER BY id"
+  },
+  "lit": [
+   [
+    "ILIKE '%run%'"
+   ],
+   [
+    "@@"
+   ]
+  ],
+  "say": [
+   "The letters r, u, n stand in running, in runs, and in the middle of brunch.",
+   "Running and runs both have the stem run. Brunch is a word of its own.",
+   "One answer less, and it was the wrong one."
+  ]
+ }
+}

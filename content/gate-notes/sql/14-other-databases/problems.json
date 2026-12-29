@@ -476,5 +476,221 @@
     "sql": "INSERT INTO photo VALUES (7, '{night,sea}'), (8, '{summer,sea}');"
    }
   ]
+ },
+ {
+  "id": "nx-sql-14-03-s01",
+  "title": "Every form of run",
+  "level": "easy",
+  "db": "empty",
+  "setup": "CREATE TABLE notice (id integer PRIMARY KEY, body text); INSERT INTO notice VALUES (1, 'Trains running late'), (2, 'Train runs on Monday'), (3, 'Brunch on board'), (4, 'Training on Monday');",
+  "tags": [
+   "Words"
+  ],
+  "ask": "`notice(id, body)`. Print the `id` of all notices that have a form of the word **run** (such as runs, running), in any capital or small letters. Use the language `english`.",
+  "hints": [
+   "`to_tsvector('english', body)` makes the list of stems.",
+   "Compare with `@@` and `to_tsquery('english', 'run')`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT id\nFROM notice\nWHERE to_tsvector('english', body) @@ to_tsquery('english', 'run');"
+   },
+   {
+    "name": "What people type",
+    "sql": "SELECT id\nFROM notice\nWHERE to_tsvector('english', body) @@ websearch_to_tsquery('english', 'running');"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT id FROM notice WHERE body ILIKE '%run%'",
+    "why": "The letters are also in the word brunch."
+   },
+   {
+    "sql": "SELECT id FROM notice WHERE to_tsvector('simple', body) @@ to_tsquery('simple', 'run')",
+    "why": "`simple` cuts no endings, so `runs` and `running` are not found."
+   }
+  ],
+  "cases": [
+   {
+    "name": "other forms and other words",
+    "sql": "INSERT INTO notice VALUES (5, 'RUN to platform two'), (6, 'The runway is closed'), (7, NULL);"
+   },
+   {
+    "name": "nothing to find",
+    "sql": "DELETE FROM notice WHERE id < 3;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-14-03-s02",
+  "title": "The best answer first",
+  "level": "medium",
+  "db": "empty",
+  "ordered": true,
+  "setup": "CREATE TABLE notice (id integer PRIMARY KEY, body text); INSERT INTO notice VALUES (1, 'A signal is broken near Pune'), (2, 'Signal work: new signal, old signal removed'), (3, 'Water on platform two'), (4, 'The signal is green, all signals are green');",
+  "tags": [
+   "Rank"
+  ],
+  "ask": "Print the `id` of all notices with a form of the word **signal**, the highest `ts_rank` first. If two have the same rank, the smaller `id` comes first. Use the language `english`.",
+  "hints": [
+   "`ts_rank(to_tsvector('english', body), to_tsquery('english', 'signal'))`",
+   "Highest first: `DESC`, then `id`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT id\nFROM notice\nWHERE to_tsvector('english', body) @@ to_tsquery('english', 'signal')\nORDER BY ts_rank(to_tsvector('english', body), to_tsquery('english', 'signal')) DESC, id;"
+   },
+   {
+    "name": "Write both only once",
+    "sql": "SELECT n.id\nFROM notice n\nCROSS JOIN to_tsquery('english', 'signal') AS q\nCROSS JOIN LATERAL to_tsvector('english', n.body) AS v\nWHERE v @@ q\nORDER BY ts_rank(v, q) DESC, n.id;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT id FROM notice WHERE to_tsvector('english', body) @@ to_tsquery('english', 'signal') ORDER BY id",
+    "why": "The best answer must come first, not the smallest number."
+   },
+   {
+    "sql": "SELECT id FROM notice ORDER BY ts_rank(to_tsvector('english', body), to_tsquery('english', 'signal')) DESC, id",
+    "why": "A notice without the word has the rank 0, but it is still printed. The match belongs in `WHERE`."
+   },
+   {
+    "sql": "SELECT id FROM notice WHERE to_tsvector('english', body) @@ to_tsquery('english', 'signal') ORDER BY ts_rank(to_tsvector('english', body), to_tsquery('english', 'signal')), id",
+    "why": "Without `DESC` the weakest answer comes first."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two with the same rank",
+    "sql": "INSERT INTO notice VALUES (5, 'signal signal signal'), (0, 'signal signal signal');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-14-03-s03",
+  "title": "Late train, but nothing about Pune",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE notice (id integer PRIMARY KEY, body text); INSERT INTO notice VALUES (1, 'Late train to Pune'), (2, 'Late trains to Goa'), (3, 'The train is late'), (4, 'Late in the evening a train leaves'), (5, 'A very late train');",
+  "tags": [
+   "Phrase"
+  ],
+  "ask": "Print the `id` of all notices in which a form of **train** stands directly behind **late**, and which do **not** have the word **Pune**. Use the language `english`.",
+  "hints": [
+   "`websearch_to_tsquery` understands quotation marks and the minus sign.",
+   "`'\"late train\" -pune'`"
+  ],
+  "solutions": [
+   {
+    "name": "What people type",
+    "sql": "SELECT id\nFROM notice\nWHERE to_tsvector('english', body)\n   @@ websearch_to_tsquery('english', '\"late train\" -pune');"
+   },
+   {
+    "name": "Signs",
+    "sql": "SELECT id\nFROM notice\nWHERE to_tsvector('english', body)\n   @@ to_tsquery('english', '(late <-> train) & !pune');"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT id FROM notice WHERE to_tsvector('english', body) @@ websearch_to_tsquery('english', 'late train -pune')",
+    "why": "Without quotation marks the two words may stand anywhere."
+   },
+   {
+    "sql": "SELECT id FROM notice WHERE to_tsvector('english', body) @@ websearch_to_tsquery('english', '\"late train\"')",
+    "why": "Notice 1 speaks about Pune."
+   },
+   {
+    "sql": "SELECT id FROM notice WHERE body ILIKE '%late train %' AND body NOT ILIKE '%pune%'",
+    "why": "Letters miss `Late trains`, and a train at the end of the text."
+   }
+  ],
+  "cases": [
+   {
+    "name": "more notices",
+    "sql": "INSERT INTO notice VALUES (6, 'LATE TRAIN'), (7, 'Pune: late train');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-14-03-s04",
+  "title": "Search in title and text",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE notice (id integer PRIMARY KEY, title text, body text); INSERT INTO notice VALUES (1, 'Delay', 'The signal is broken'), (2, NULL, 'Signals repaired'), (3, 'Signal work', NULL), (4, 'Water', 'Platform two is closed'), (5, NULL, NULL);",
+  "tags": [
+   "Words",
+   "Missing values"
+  ],
+  "ask": "`notice(id, title, body)`. The title or the body may be missing. Print the `id` of all notices with a form of the word **signal** in the title or in the body. Use the language `english`.",
+  "hints": [
+   "`NULL || 'text'` is `NULL`.",
+   "`coalesce(title, '')`, or `concat_ws(' ', title, body)`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT id\nFROM notice\nWHERE to_tsvector('english', concat_ws(' ', title, body)) @@ to_tsquery('english', 'signal');"
+   },
+   {
+    "name": "Two matches",
+    "sql": "SELECT id\nFROM notice\nWHERE to_tsvector('english', title) @@ to_tsquery('english', 'signal')\n   OR to_tsvector('english', body) @@ to_tsquery('english', 'signal');"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT id FROM notice WHERE to_tsvector('english', title || ' ' || body) @@ to_tsquery('english', 'signal')",
+    "why": "One missing part makes the whole text `NULL`. Notices 2 and 3 are lost."
+   },
+   {
+    "sql": "SELECT id FROM notice WHERE to_tsvector('english', body) @@ to_tsquery('english', 'signal')",
+    "why": "The title is not searched."
+   }
+  ],
+  "cases": [
+   {
+    "name": "only titles",
+    "sql": "UPDATE notice SET body = NULL;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-14-03-s05",
+  "title": "A percent sign in the text",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE offer (id integer PRIMARY KEY, body text); INSERT INTO offer VALUES (1, 'Save 10% on tickets'), (2, 'Platform 10 is closed'), (3, 'Up to 100 seats'), (4, 'Get 10% back'), (5, 'Now 110% bigger');",
+  "tags": [
+   "Letters"
+  ],
+  "ask": "Here letters are right, not words. `offer(id, body)`: print the `id` of all offers that contain the characters `10%`, with the percent sign, anywhere in the text.",
+  "hints": [
+   "In a pattern `%` means “anything”. A real percent sign needs a backslash before it.",
+   "`LIKE '%10\\%%'`, or `position('10%' IN body) > 0`."
+  ],
+  "solutions": [
+   {
+    "name": "Escape",
+    "sql": "SELECT id\nFROM offer\nWHERE body LIKE '%10\\%%';"
+   },
+   {
+    "name": "No pattern at all",
+    "sql": "SELECT id\nFROM offer\nWHERE position('10%' IN body) > 0;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT id FROM offer WHERE body LIKE '%10%%'",
+    "why": "Both `%` mean “anything”, so every text with a 10 is found."
+   },
+   {
+    "sql": "SELECT id FROM offer WHERE to_tsvector('english', body) @@ to_tsquery('english', '10')",
+    "why": "Signs such as `%` are thrown away when a text is cut into words."
+   }
+  ],
+  "cases": [
+   {
+    "name": "at the end of the text",
+    "sql": "INSERT INTO offer VALUES (6, 'Only 10%');"
+   }
+  ]
  }
 ]

@@ -1,0 +1,58 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "Two queries, one index, 5000 notices",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE notice (id integer PRIMARY KEY, body text); INSERT INTO notice SELECT i, 'notice' || i || ' about platform' || (i % 50) FROM generate_series(1, 5000) i; CREATE INDEX notice_words ON notice USING gin (to_tsvector('english', body)); ANALYZE notice; CREATE FUNCTION way(q text) RETURNS text LANGUAGE plpgsql AS $$ DECLARE r record; s text := ''; BEGIN FOR r IN EXECUTE 'EXPLAIN (COSTS OFF) ' || q LOOP IF r.\"QUERY PLAN\" ~ 'Scan' THEN s := s || E'\\n' || replace(r.\"QUERY PLAN\", '->  ', ''); END IF; END LOOP; RETURN trim(E'\\n' from s); END $$;",
+  "asks": {
+   "a": "SELECT way('SELECT id FROM notice WHERE to_tsvector(body) @@ to_tsquery(''english'', ''platform7'')') AS plan",
+   "b": "SELECT way('SELECT id FROM notice WHERE to_tsvector(''english'', body) @@ to_tsquery(''english'', ''platform7'')') AS plan",
+   "ca": "SELECT count(*) AS found FROM notice WHERE to_tsvector('english', body) @@ to_tsquery('english', 'platform7')"
+  },
+  "steps": [
+   {
+    "title": "Without the language",
+    "text": "Seq Scan: every notice is read and cut into words, 5000 times.",
+    "sql": "SELECT id FROM notice\nWHERE to_tsvector(body)\n  @@ to_tsquery('english', 'platform7')",
+    "lit": [
+     "to_tsvector(body)"
+    ],
+    "doc": {
+     "of": "a",
+     "lit": [
+      "Seq Scan"
+     ]
+    },
+    "show": [
+     {
+      "of": "ca",
+      "as": "c",
+      "name": "rows"
+     }
+    ]
+   },
+   {
+    "title": "The same expression as in the index",
+    "text": "Now the index notice_words is used. Only the notices it names are read.",
+    "sql": "SELECT id FROM notice\nWHERE to_tsvector('english', body)\n  @@ to_tsquery('english', 'platform7')",
+    "lit": [
+     "to_tsvector('english', body)"
+    ],
+    "doc": {
+     "of": "b",
+     "lit": [
+      "Bitmap Index Scan"
+     ]
+    },
+    "show": [
+     {
+      "of": "ca",
+      "as": "c",
+      "name": "rows"
+     }
+    ]
+   }
+  ]
+ }
+}
