@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "One value drops into the condition",
+  "hint": "The inner query runs once. Then WHERE compares every row with 8.15.",
+  "data": {
+    "db": "college",
+    "sql": "SELECT name, cgpa\nFROM student\nWHERE cgpa > (SELECT avg(cgpa) FROM student)"
+  }
+}

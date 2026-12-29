@@ -1,0 +1,123 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "A number written on paper gets old",
+  "hint": "Watch the list after Kiran's marks change.",
+  "data": {
+    "db": "college",
+    "script": [
+      "UPDATE student SET cgpa = 9.5 WHERE roll = 6"
+    ],
+    "watch": {
+      "student": "SELECT roll, name, cgpa FROM student ORDER BY roll",
+      "average": "SELECT round(avg(cgpa), 2) AS average FROM student",
+      "typed": "SELECT roll, name FROM student WHERE cgpa > 8.15 ORDER BY roll",
+      "asked": "SELECT roll, name FROM student WHERE cgpa > (SELECT avg(cgpa) FROM student) ORDER BY roll"
+    },
+    "steps": [
+      {
+        "title": "First trip: ask for the average",
+        "text": "The office asks the database and gets 8.15. Somebody writes the number on paper.",
+        "sql": "SELECT avg(cgpa) FROM student",
+        "show": [
+          {
+            "of": "student",
+            "at": 0
+          },
+          {
+            "of": "average",
+            "at": 0,
+            "lit": {
+              "8.15": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "Second trip: type the number in",
+        "text": "The number is copied into a second query. The list is right, today.",
+        "sql": "SELECT name FROM student WHERE cgpa > 8.15",
+        "lit": [
+          "8.15"
+        ],
+        "show": [
+          {
+            "of": "student",
+            "at": 0
+          },
+          {
+            "of": "typed",
+            "at": 0,
+            "name": "on the list"
+          }
+        ],
+        "result": "5 names"
+      },
+      {
+        "title": "Kiran's marks are corrected",
+        "text": "7.5 becomes 9.5. One value has changed, and the average has moved with it.",
+        "sql": "UPDATE student SET cgpa = 9.5 WHERE roll = 6",
+        "show": [
+          {
+            "of": "student",
+            "at": 1,
+            "lit": {
+              "6.cgpa": "now"
+            }
+          },
+          {
+            "of": "average",
+            "at": 1,
+            "lit": {
+              "8.40": "now"
+            }
+          }
+        ]
+      },
+      {
+        "title": "The typed number is old",
+        "text": "The query still says 8.15. Ravi and Nisha have 8.2, below the new average of 8.4, and stay on the list.",
+        "sql": "SELECT name FROM student WHERE cgpa > 8.15",
+        "lit": [
+          "8.15"
+        ],
+        "show": [
+          {
+            "of": "student",
+            "at": 1
+          },
+          {
+            "of": "typed",
+            "at": 1,
+            "name": "on the list",
+            "lit": {
+              "2": "bad",
+              "3": "bad"
+            }
+          }
+        ],
+        "result": "2 wrong names"
+      },
+      {
+        "title": "Put the question there, not the number",
+        "text": "Now the average is worked out each time the list is made. It cannot be old.",
+        "sql": "SELECT name\nFROM student\nWHERE cgpa > (SELECT avg(cgpa) FROM student)",
+        "lit": [
+          "(SELECT avg(cgpa) FROM student)"
+        ],
+        "show": [
+          {
+            "of": "student",
+            "at": 1
+          },
+          {
+            "of": "asked",
+            "at": 1,
+            "name": "on the list"
+          }
+        ],
+        "result": "4 names, all right"
+      }
+    ]
+  }
+}

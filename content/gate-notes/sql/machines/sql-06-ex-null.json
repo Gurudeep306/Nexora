@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "count gives 0, max gives NULL",
+  "hint": "Look at Chemistry in the last step.",
+  "data": {
+    "db": "college",
+    "sql": "SELECT d.name,\n  (SELECT count(*) FROM student s\n   WHERE s.dept_id = d.dept_id) AS n,\n  (SELECT max(cgpa) FROM student s\n   WHERE s.dept_id = d.dept_id) AS best\nFROM department d"
+  }
+}

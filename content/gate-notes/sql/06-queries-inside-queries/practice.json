@@ -1,0 +1,189 @@
+[
+ {
+  "id": "nx-sql-06-01-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`exam(roll, marks)` holds the marks 40, 50, 60, 70 and `NULL`. How many rows does this query print?\n\n```sql\nSELECT roll FROM exam\nWHERE marks >=\n  (SELECT avg(marks) FROM exam);\n```",
+  "answer": 2,
+  "solution": [
+   "`avg` passes over `NULL`: $(40 + 50 + 60 + 70) / 4 = 55$.",
+   "60 and 70 are at least 55.",
+   "`NULL >= 55` is unknown, so that row goes. **2 rows** are left."
+  ],
+  "concept": "The inner query gives one value; every row is then compared with it.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "That divides by 5 and gets the average 44. `avg` leaves `NULL` out of the count too."
+   }
+  ],
+  "blocks": [
+   "fig-above"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-01-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`dept_id = 'X'` is found in no row of `emp`. What does this query give?\n\n```sql\nSELECT name FROM emp\nWHERE salary >\n  (SELECT salary FROM emp\n   WHERE dept_id = 'X');\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "All names"
+   },
+   {
+    "l": "B",
+    "t": "The names of everybody who earns more than 0"
+   },
+   {
+    "l": "C",
+    "t": "No row"
+   },
+   {
+    "l": "D",
+    "t": "An error"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The inner query gives no row. In the place of one value this counts as `NULL`.",
+   "`salary > NULL` is unknown for every row, and `WHERE` keeps only true.",
+   "So no row is printed, and there is no error."
+  ],
+  "concept": "No row in the place of a value is NULL.",
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "The error comes for more than one row. No row at all is allowed."
+   },
+   {
+    "answer": "A",
+    "why": "That would be right for `> ALL`, where an empty list is always passed."
+   }
+  ],
+  "blocks": [
+   "ex-none"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-01-q03",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "`emp(emp_id, name, dept_id, salary)` has the key `emp_id`. Which conditions can **never** stop with “more than one row returned by a subquery”?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`salary > (SELECT avg(salary) FROM emp)`"
+   },
+   {
+    "l": "B",
+    "t": "`salary > (SELECT salary FROM emp WHERE emp_id = 7)`"
+   },
+   {
+    "l": "C",
+    "t": "`salary > (SELECT salary FROM emp WHERE dept_id = 5)`"
+   },
+   {
+    "l": "D",
+    "t": "`salary > (SELECT salary FROM emp ORDER BY salary LIMIT 1)`"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "A: without `GROUP BY` an aggregate gives exactly one row.",
+   "B: `emp_id` is the key, so at most one row fits.",
+   "C: several people may work in department 5. This one can fail.",
+   "D: `LIMIT 1` cuts the answer to at most one row."
+  ],
+  "concept": "One value is certain with an aggregate without GROUP BY, a key, or LIMIT 1.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "D"
+    ],
+    "why": "A comparison with the whole key gives at most one row as well."
+   }
+  ],
+  "blocks": [
+   "ex-many",
+   "trick-one-row"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-01-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`sale(shop, amount)` holds (P, 10), (P, 30), (Q, 50), (R, 20), (R, 20), (R, 20). What does this query print?\n\n```sql\nSELECT max(t.s) - min(t.s)\nFROM (SELECT shop,\n             sum(amount) AS s\n      FROM sale\n      GROUP BY shop) t;\n```",
+  "answer": 20,
+  "solution": [
+   "The inner query makes one row for each shop: P 40, Q 50, R 60.",
+   "The outer query sees only these three rows.",
+   "$60 - 40 = 20$."
+  ],
+  "concept": "A query in FROM is finished before the outer one begins.",
+  "common_wrong": [
+   {
+    "answer": 40,
+    "why": "That is $50 - 10$, taken from the single sales. The outer query cannot see them any more."
+   }
+  ],
+  "blocks": [
+   "fig-from"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-01-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`dept` has 6 rows and `emp` has 40. Two departments have no employee. How many rows does this query print?\n\n```sql\nSELECT d.name,\n  (SELECT max(e.salary)\n   FROM emp e\n   WHERE e.dept_id = d.dept_id)\nFROM dept d;\n```",
+  "options": [
+   {
+    "l": "A",
+    "t": "4"
+   },
+   {
+    "l": "B",
+    "t": "6"
+   },
+   {
+    "l": "C",
+    "t": "40"
+   },
+   {
+    "l": "D",
+    "t": "240"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The subquery stands in `SELECT`. It fills a column and touches no row.",
+   "The two departments without employees get `NULL` there.",
+   "So there are as many rows as in `dept`: **6**."
+  ],
+  "concept": "A subquery in SELECT never changes the number of rows.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "An inner join would drop the two departments. A subquery in `SELECT` does not."
+   },
+   {
+    "answer": "C",
+    "why": "Each department asks its own question, and gets one value back, not one for each employee."
+   }
+  ],
+  "blocks": [
+   "fig-select",
+   "ex-null"
+  ],
+  "source": "nexora"
+ }
+]

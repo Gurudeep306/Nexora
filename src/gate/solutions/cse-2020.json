@@ -1579,6 +1579,7 @@
           "reason": "2 is the number of distinct suppliers; SELECT without DISTINCT keeps duplicate rows."
         }
       ],
+      "shortcut": "Work out the inner number first: the P4 rows cost 200 and 250, so 225. Now cross out every catalogue row up to 225. Left are 250, 250, 300, 250: **4**. Each has exactly one supplier, so the join changes nothing.\n\n- **Works when:** the join goes from a foreign key to a key, and there is no `DISTINCT`.\n- **Fails when:** the query says `SELECT DISTINCT s.sno, s.sname`. Then S3 counts once and the answer is 2.",
       "pitfalls": [
         "Applying DISTINCT mentally and answering 2.",
         "Using the average of all costs instead of P4 only."

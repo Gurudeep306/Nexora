@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "The lowest pay in CS, and everybody who gets it",
+  "hint": "Two teachers share it, and both are printed.",
+  "data": {
+    "db": "college",
+    "sql": "SELECT name, salary\nFROM teacher\nWHERE dept_id = 'CS'\n  AND salary = (SELECT min(salary)\n                FROM teacher\n                WHERE dept_id = 'CS')"
+  }
+}

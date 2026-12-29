@@ -1,0 +1,33 @@
+{
+  "kind": "sql",
+  "view": "nested/each",
+  "title": "Each department asks its own question",
+  "hint": "Every row gets a number, Chemistry too.",
+  "data": {
+    "db": "college",
+    "soft": [
+      "name"
+    ],
+    "asks": {
+      "outer": "SELECT dept_id FROM department ORDER BY dept_id",
+      "inner": "SELECT roll, name, dept_id FROM student ORDER BY roll",
+      "pairs": "SELECT d.dept_id, s.roll FROM department d JOIN student s ON s.dept_id = d.dept_id ORDER BY 1, 2",
+      "answer": "SELECT d.dept_id, (SELECT count(*) FROM student s WHERE s.dept_id = d.dept_id) FROM department d ORDER BY 1"
+    },
+    "names": [
+      "department d",
+      "student s"
+    ],
+    "query": "SELECT d.dept_id,\n  (SELECT count(*) FROM student s\n   WHERE s.dept_id = d.dept_id) AS n\nFROM department d",
+    "borrow": "d.dept_id",
+    "lend": [
+      "dept_id",
+      "dept_id"
+    ],
+    "back": "n",
+    "say": "In the inner query d.dept_id now means {dept_id}. {n} of student fit, and count makes one value of them.",
+    "none": "No student has {dept_id}. count(*) still gives one value: {back}. So the department keeps its row.",
+    "start": "It uses d.dept_id, a value of the outer row. It has to wait until a department lends it one.",
+    "end": "Four departments went in, four rows came out. A subquery in SELECT adds a column. It never adds or removes rows."
+  }
+}
