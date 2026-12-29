@@ -1,0 +1,39 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "Two that hold each other",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE train (\n  no integer PRIMARY KEY,\n  back integer REFERENCES train\n);\nINSERT INTO train VALUES (29101, 29102), (29102, 29101), (29311, NULL);",
+    "script": [
+      "DELETE FROM train WHERE no = 29101",
+      "UPDATE train SET back = NULL WHERE no = 29102",
+      "DELETE FROM train WHERE no = 29101"
+    ],
+    "watch": {
+      "train": "SELECT * FROM train ORDER BY no"
+    },
+    "start": "29101 and 29102 point at each other.",
+    "say": [
+      {
+        "title": "29102 still points here",
+        "why": "Its arrow would end nowhere.",
+        "links": [
+          [
+            "train:29102",
+            "train:29101",
+            "bad"
+          ]
+        ]
+      },
+      {
+        "title": "Cut one arrow",
+        "why": "29102 says that it has no return train."
+      },
+      {
+        "title": "Now it works",
+        "why": "The arrow of 29101 itself disturbs nobody. It goes with its row."
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "kind": "sql",
+  "view": "schema/gate",
+  "title": "Two rules in place of one",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE sale (\n  pnr integer PRIMARY KEY,\n  day text UNIQUE,\n  seat_no text UNIQUE\n);\nINSERT INTO sale VALUES (4101, '15 Jan', 'C1-12');",
+    "of": "sale",
+    "script": [
+      "INSERT INTO sale VALUES (4102, '15 Jan', 'C1-13')",
+      "INSERT INTO sale VALUES (4103, '16 Jan', 'C1-12')",
+      "INSERT INTO sale VALUES (4104, '16 Jan', 'C1-13')"
+    ],
+    "watch": {
+      "sale": "SELECT * FROM sale ORDER BY pnr"
+    },
+    "start": "Now each column has a UNIQUE of its own.",
+    "say": [
+      {
+        "title": "The day is taken",
+        "why": "15 Jan stands there already. The free seat does not help.",
+        "rule": "UNIQUE",
+        "cell": "day"
+      },
+      {
+        "title": "The seat is taken",
+        "why": "C1-12 stands there already, for another day.",
+        "rule": "UNIQUE#2",
+        "cell": "seat_no"
+      },
+      {
+        "title": "Both are new",
+        "why": "So this table sells one seat a day, and every seat once in its life.",
+        "rule": [
+          "UNIQUE",
+          "UNIQUE#2"
+        ]
+      }
+    ]
+  }
+}
