@@ -1,0 +1,223 @@
+[
+ {
+  "id": "nx-sql-08-01-s01",
+  "title": "Squares",
+  "level": "easy",
+  "db": "empty",
+  "tags": [
+   "Counting up"
+  ],
+  "ask": "Print the numbers from 1 to 12 as `n` and their squares as `square`. Do not type the numbers one by one.",
+  "hints": [
+   "Start with 1.",
+   "The next row is `n + 1`, as long as `n < 12`."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH RECURSIVE r AS (\n  SELECT 1 AS n\n  UNION ALL\n  SELECT n + 1 FROM r WHERE n < 12\n)\nSELECT n, n * n AS square FROM r;",
+    "name": "With recursion"
+   },
+   {
+    "sql": "SELECT n, n * n AS square FROM generate_series(1, 12) AS g(n);",
+    "name": "With generate_series",
+    "note": "PostgreSQL has this function ready."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "WITH RECURSIVE r AS (SELECT 1 AS n UNION ALL SELECT n + 1 FROM r WHERE n <= 12) SELECT n, n * n AS square FROM r",
+    "why": "From 12 the row 13 is still made: `WHERE` tests the old row."
+   },
+   {
+    "sql": "WITH RECURSIVE r AS (SELECT 1 AS n, 1 AS square UNION ALL SELECT n + 1, square * 2 FROM r WHERE n < 12) SELECT n, square FROM r",
+    "why": "That doubles. The square of 3 is 9."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the same again",
+    "sql": "SELECT 1;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-08-01-s02",
+  "title": "Every day has a line",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Missing days"
+  ],
+  "ask": "From the **first** to the **last** day of travel in `booking`, print every calendar day as `day` and the number of its bookings with status `CNF` as `sure`. Days without one show 0.",
+  "hints": [
+   "Begin the recursion with `SELECT min(day)`.",
+   "The end is `(SELECT max(day) FROM booking)`.",
+   "The status belongs into `ON`."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH RECURSIVE c AS (\n  SELECT min(day) AS day FROM booking\n  UNION ALL\n  SELECT day + 1 FROM c\n  WHERE day < (SELECT max(day) FROM booking)\n)\nSELECT c.day, count(b.pnr) AS sure\nFROM c\nLEFT JOIN booking b ON b.day = c.day AND b.status = 'CNF'\nGROUP BY c.day;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT day, count(*) FILTER (WHERE status = 'CNF') AS sure FROM booking GROUP BY day",
+    "why": "Days without any booking have no group. You need a calendar."
+   },
+   {
+    "sql": "WITH RECURSIVE c AS (SELECT min(day) AS day FROM booking UNION ALL SELECT day + 1 FROM c WHERE day < (SELECT max(day) FROM booking)) SELECT c.day, count(*) AS sure FROM c LEFT JOIN booking b ON b.day = c.day AND b.status = 'CNF' GROUP BY c.day",
+    "why": "`count(*)` counts the empty partner as 1."
+   },
+   {
+    "sql": "WITH RECURSIVE c AS (SELECT min(day) AS day FROM booking UNION ALL SELECT day + 1 FROM c WHERE day < (SELECT max(day) FROM booking)) SELECT c.day, count(b.pnr) AS sure FROM c LEFT JOIN booking b ON b.day = c.day GROUP BY c.day",
+    "why": "Waiting and cancelled bookings are counted too."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a day with only waiting bookings",
+    "sql": "UPDATE booking SET status = 'WL', seat_no = NULL WHERE day = '2027-01-17';"
+   },
+   {
+    "name": "one day",
+    "sql": "DELETE FROM payment; DELETE FROM booking WHERE day <> '2027-01-16';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-08-01-s03",
+  "title": "The missing numbers",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "Gaps"
+  ],
+  "setup": "CREATE TABLE ticket (no integer PRIMARY KEY);\nINSERT INTO ticket VALUES (101), (102), (104), (107), (108), (110);",
+  "ask": "`ticket(no)` should count up without holes from its smallest to its largest number. Print every **missing** number as `no`.",
+  "hints": [
+   "Make all numbers from the smallest to the largest.",
+   "Keep those that have no partner in `ticket`."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH RECURSIVE r AS (\n  SELECT min(no) AS no FROM ticket\n  UNION ALL\n  SELECT no + 1 FROM r WHERE no < (SELECT max(no) FROM ticket)\n)\nSELECT no FROM r\nWHERE NOT EXISTS (SELECT 1 FROM ticket t WHERE t.no = r.no);",
+    "name": "With NOT EXISTS"
+   },
+   {
+    "sql": "WITH RECURSIVE r AS (\n  SELECT min(no) AS no FROM ticket\n  UNION ALL\n  SELECT no + 1 FROM r WHERE no < (SELECT max(no) FROM ticket)\n)\nSELECT no FROM r\nEXCEPT\nSELECT no FROM ticket;",
+    "name": "With EXCEPT"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT no + 1 AS no FROM ticket t WHERE NOT EXISTS (SELECT 1 FROM ticket x WHERE x.no = t.no + 1) AND no < (SELECT max(no) FROM ticket)",
+    "why": "That finds only the first number of each hole."
+   },
+   {
+    "sql": "WITH RECURSIVE r AS (SELECT 1 AS no UNION ALL SELECT no + 1 FROM r WHERE no < (SELECT max(no) FROM ticket)) SELECT no FROM r EXCEPT SELECT no FROM ticket",
+    "why": "Begin with the smallest number that is there, not with 1."
+   }
+  ],
+  "cases": [
+   {
+    "name": "no holes",
+    "sql": "DELETE FROM ticket WHERE no > 102;"
+   },
+   {
+    "name": "one large hole",
+    "sql": "DELETE FROM ticket WHERE no NOT IN (101, 110);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-08-01-s04",
+  "title": "Paying back a loan",
+  "level": "hard",
+  "db": "empty",
+  "tags": [
+   "Row by row"
+  ],
+  "setup": "CREATE TABLE loan (amount numeric NOT NULL, rate numeric NOT NULL, pay numeric NOT NULL);\nINSERT INTO loan VALUES (10000, 1.00, 2000);",
+  "ask": "`loan` has one row: `amount`, `rate` (percent a month) and `pay` (paid each month). In every month the rest grows by the interest, then `pay` is taken off. Round the new rest to **two** digits, and never let it fall below 0. Print `month` and `rest`, from month 0 (the full amount) to the month in which the rest is 0.",
+  "hints": [
+   "The first row is month 0 with the amount.",
+   "New rest: `rest * (1 + rate / 100) - pay`.",
+   "`greatest(…, 0)` keeps it from falling below 0. Go on while `rest > 0`."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH RECURSIVE r AS (\n  SELECT 0 AS month, amount AS rest FROM loan\n  UNION ALL\n  SELECT r.month + 1,\n    greatest(round(r.rest * (1 + l.rate / 100) - l.pay, 2), 0)\n  FROM r CROSS JOIN loan l\n  WHERE r.rest > 0\n)\nSELECT month, rest FROM r;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "WITH RECURSIVE r AS (SELECT 0 AS month, amount AS rest FROM loan UNION ALL SELECT r.month + 1, greatest(r.rest - l.pay, 0) FROM r CROSS JOIN loan l WHERE r.rest > 0) SELECT month, rest FROM r",
+    "why": "The interest is missing."
+   },
+   {
+    "sql": "WITH RECURSIVE r AS (SELECT 0 AS month, amount AS rest FROM loan UNION ALL SELECT r.month + 1, greatest(round((r.rest - l.pay) * (1 + l.rate / 100), 2), 0) FROM r CROSS JOIN loan l WHERE r.rest > 0) SELECT month, rest FROM r",
+    "why": "First the interest, then the payment."
+   },
+   {
+    "sql": "WITH RECURSIVE r AS (SELECT 0 AS month, amount AS rest FROM loan UNION ALL SELECT r.month + 1, round(r.rest * (1 + l.rate / 100) - l.pay, 2) FROM r CROSS JOIN loan l WHERE r.rest > 0) SELECT month, rest FROM r",
+    "why": "The last rest is below 0. Use `greatest(…, 0)`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a small loan",
+    "sql": "UPDATE loan SET amount = 1000, pay = 3000;"
+   },
+   {
+    "name": "a high rate",
+    "sql": "UPDATE loan SET rate = 5.00;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-08-01-s05",
+  "title": "Words out of a list",
+  "level": "hard",
+  "db": "empty",
+  "tags": [
+   "Splitting text"
+  ],
+  "setup": "CREATE TABLE film (id integer PRIMARY KEY, tags text NOT NULL);\nINSERT INTO film VALUES (1, 'space,robots,comedy'), (2, 'drama'), (3, ''), (4, 'comedy,music');",
+  "ask": "`film(id, tags)` keeps several words in one text, separated by commas. Print one row for each word: `id` and `tag`. A film whose text is empty gives no row.",
+  "hints": [
+   "Keep two things in each row: the word just found, and the rest.",
+   "A comma added at the end makes every word look alike."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH RECURSIVE s AS (\n  SELECT id, '' AS tag, tags || ',' AS rest FROM film WHERE tags <> ''\n  UNION ALL\n  SELECT id, split_part(rest, ',', 1), substr(rest, strpos(rest, ',') + 1)\n  FROM s\n  WHERE rest <> ''\n)\nSELECT id, tag FROM s WHERE tag <> '';",
+    "name": "With recursion"
+   },
+   {
+    "sql": "SELECT id, tag FROM film CROSS JOIN LATERAL string_to_table(tags, ',') AS t(tag);",
+    "name": "With string_to_table",
+    "note": "PostgreSQL has a function for it."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT id, split_part(tags, ',', 1) AS tag FROM film WHERE tags <> ''",
+    "why": "That is only the first word of each film."
+   },
+   {
+    "sql": "WITH RECURSIVE s AS (SELECT id, split_part(tags, ',', 1) AS tag, substr(tags, strpos(tags, ',') + 1) AS rest FROM film WHERE tags <> '' UNION ALL SELECT id, split_part(rest, ',', 1), substr(rest, strpos(rest, ',') + 1) FROM s WHERE strpos(rest, ',') > 0) SELECT id, tag FROM s",
+    "why": "The last word has no comma behind it, and it is lost."
+   }
+  ],
+  "cases": [
+   {
+    "name": "only single words",
+    "sql": "UPDATE film SET tags = 'drama';"
+   },
+   {
+    "name": "a long list",
+    "sql": "UPDATE film SET tags = 'a,b,c,d,e' WHERE id = 1;"
+   }
+  ]
+ }
+]

@@ -1,0 +1,5 @@
+{
+  "title": "Recursive queries",
+  "summary": "A query that feeds itself: count up, fill missing days, walk a family of managers, and find a way through a network with circles.",
+  "flow": true
+}

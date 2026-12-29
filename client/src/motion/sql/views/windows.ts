@@ -232,6 +232,8 @@ interface Rounds extends Answered {
   /** Show what the query after the recursion makes of the result. */
   answer?: boolean
 }
+/** A few rows as words: (2, 4) and (3, 8). */
+const words = (rows: Cell[][]) => rows.map((r) => (r.length > 1 ? `(${r.map(print).join(', ')})` : print(r[0]))).join(' and ')
 const loose = (id: string, r: Rows, name: string, tone: (i: number) => Tone | undefined = () => undefined, from?: (i: number, c: string) => string | undefined): RelTable => ({
   id,
   name,
@@ -260,7 +262,7 @@ const rounds = view<Rounds>({
       const read = k ? s.rounds[k - 1] : []
       f.step(
         k ? `Round ${k}: read ${n(read.length)}, find ${n(r.length)}` : `The start gives ${n(r.length)}`,
-        d.say?.[k] ?? (k ? 'The part after UNION reads the working table, never the whole result. What it finds goes into the result, and is the next working table.' : 'The part before UNION runs once. Its rows go into the result, and they are the first working table.'),
+        d.say?.[k] ?? (k > 1 && words([...read, ...r]).length < 90 ? `It reads only what was new: ${words(read)}. From that comes ${words(r)}.` : k ? 'The part after UNION reads the working table, never the whole result. What it finds goes into the result, and is the next working table.' : 'The part before UNION runs once. Its rows go into the result, and they are the first working table.'),
         [q(k ? 1 : 0), show(read, r)],
         { result: `${n(all.length)} so far` },
       )
@@ -288,6 +290,8 @@ interface Tree extends Answered {
   say?: Record<string, string>
   /** What a round is called: "Level". */
   round?: string
+  /** The first query and the part that repeats, to show the statement and light them. */
+  parts?: [start: string, repeat: string]
 }
 
 /** Children under the middle of their parent; whole columns, so that the panel can place them. */
@@ -338,6 +342,7 @@ const tree = view<Tree>({
       for (const h of hot) used.add(h)
       return p
     }
+    const q = (k: number) => (d.parts ? [statement('q', tidy(d.sql!), [d.parts[k]])] : [])
     const list = (from: number) => rel([loose('all', { cols, rows: all.map((r) => pick.map((i) => r[i])) }, s.name, (i) => (i >= from ? 'now' : undefined))])
     let before = new Set<string>()
     s.rounds.forEach((r, k) => {
@@ -345,11 +350,11 @@ const tree = view<Tree>({
       const from = all.length
       all = [...all, ...r]
       const names = [...fresh]
-      f.step(k ? `${round} ${k}: ${clip(names.join(', '), 40)}` : `Start at ${clip(names.join(', '), 40)}`, d.say?.[k] ?? (k ? 'One step on from the rows that were new in the last round, and from no others.' : 'The first query finds the place where the walk begins.'), [draw(fresh, before), list(from)], { result: `${n(all.length)} so far` })
+      f.step(k ? `${round} ${k}: ${clip(names.join(', '), 40)}` : `Start at ${clip(names.join(', '), 40)}`, d.say?.[k] ?? (k ? 'One step on from the rows that were new in the last round, and from no others.' : 'The first query finds the place where the walk begins.'), [...q(k ? 1 : 0), draw(fresh, before), list(from)], { result: `${n(all.length)} so far` })
       for (const x of fresh) been.add(x)
       before = fresh
     })
-    f.step('Nothing new: the walk is over', d.say?.stop ?? 'No row of the last round leads any further, so the working table is empty.', [draw(new Set(), before), list(all.length)], { result: n(all.length) })
+    f.step('Nothing new: the walk is over', d.say?.stop ?? 'No row of the last round leads any further, so the working table is empty.', [...q(1), draw(new Set(), before), list(all.length)], { result: n(all.length) })
     return f.done()
   },
 })

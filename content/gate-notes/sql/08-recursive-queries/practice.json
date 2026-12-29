@@ -1,0 +1,216 @@
+[
+ {
+  "id": "nx-sql-08-01-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "How many rows does this give?\n\n`WITH RECURSIVE r AS (SELECT 2 AS x UNION ALL SELECT x * 3 FROM r WHERE x < 50) SELECT * FROM r`",
+  "answer": 4,
+  "solution": [
+   "2, 6, 18, 54.",
+   "54 is made from 18, and 18 < 50. From 54 nothing is made, because 54 < 50 is not true."
+  ],
+  "concept": "WHERE tests the old row, so one value may pass the limit.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "`WHERE` tests the row that is read, not the row that is made. So 54 still comes in."
+   },
+   {
+    "answer": 5,
+    "why": "162 would need 54 < 50."
+   }
+  ],
+  "blocks": [
+   "fig-count",
+   "trick-table"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-08-01-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "Each query begins with `SELECT 1 AS i`. Which one **never** ends?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`UNION ALL SELECT i + 1 FROM r WHERE i < 10`"
+   },
+   {
+    "l": "B",
+    "t": "`UNION ALL SELECT (i + 1) % 5 FROM r`"
+   },
+   {
+    "l": "C",
+    "t": "`UNION SELECT (i + 1) % 5 FROM r`"
+   },
+   {
+    "l": "D",
+    "t": "`UNION ALL SELECT i * 2 FROM r WHERE i < 100`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "`(i + 1) % 5` runs through 1, 2, 3, 4, 0, 1, …",
+   "`UNION ALL` keeps repeated rows, so there is always a row to read."
+  ],
+  "concept": "Without a limit only UNION can stop a circle of equal rows.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "`UNION` throws the second 1 away, and the working table is empty."
+   },
+   {
+    "answer": "D",
+    "why": "64, then 128. 128 < 100 is not true."
+   }
+  ],
+  "blocks": [
+   "ex-clock"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-08-01-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`WITH RECURSIVE r AS (SELECT 1 AS a, 5 AS b UNION ALL SELECT a + 1, b - 1 FROM r WHERE a < b) SELECT sum(a * b) FROM r` prints which number?",
+  "answer": 22,
+  "solution": [
+   "The rows are (1, 5), (2, 4), (3, 3). From (3, 3) nothing comes, because 3 < 3 is not true.",
+   "$5 + 8 + 9 = 22$."
+  ],
+  "concept": "Write one row for each round, and test the old row.",
+  "common_wrong": [
+   {
+    "answer": 13,
+    "why": "The row (3, 3) belongs to it: it is made from (2, 4), and 2 < 4."
+   },
+   {
+    "answer": 30,
+    "why": "You added (4, 2). It would need 3 < 3."
+   }
+  ],
+  "blocks": [
+   "ex-fib",
+   "trick-table"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-08-01-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "What does the name of the recursion stand for inside the part after `UNION ALL`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "All rows found so far"
+   },
+   {
+    "l": "B",
+    "t": "The rows of the first query"
+   },
+   {
+    "l": "C",
+    "t": "The rows that were new in the last round"
+   },
+   {
+    "l": "D",
+    "t": "The rows of the finished result"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The working table is replaced in each round.",
+   "It holds only what the last round has found."
+  ],
+  "concept": "The recursive part reads the working table, not the whole result.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Then every row would be made again in every round."
+   },
+   {
+    "answer": "B",
+    "why": "The first rows are read only in round 1."
+   }
+  ],
+  "blocks": [
+   "fig-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-08-01-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "A calendar `c` is joined with `LEFT JOIN booking b ON b.day = c.day` and grouped by `c.day`. Which count prints 0 on a day without bookings?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`count(*)`"
+   },
+   {
+    "l": "B",
+    "t": "`count(c.day)`"
+   },
+   {
+    "l": "C",
+    "t": "`count(1)`"
+   },
+   {
+    "l": "D",
+    "t": "`count(b.pnr)`"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "On such a day there is one row: the day, and `NULL` in all columns of `b`.",
+   "`count(b.pnr)` counts values that are known: none."
+  ],
+  "concept": "count(*) counts the empty partner too.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "There is one row for the day, so it prints 1."
+   },
+   {
+    "answer": "B",
+    "why": "The day itself is known: 1."
+   }
+  ],
+  "blocks": [
+   "fig-days",
+   "trick-calendar"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-08-01-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A calendar has 7 days. There are 5 bookings, and they lie on 3 different days of it. How many rows does `calendar LEFT JOIN booking` have before grouping?",
+  "answer": 9,
+  "solution": [
+   "The 3 days with bookings give 5 rows.",
+   "The other 4 days give one row each, filled with `NULL`.",
+   "$5 + 4 = 9$."
+  ],
+  "concept": "A LEFT JOIN gives all pairs, plus one row for every left row without a partner.",
+  "common_wrong": [
+   {
+    "answer": 7,
+    "why": "That is the number after `GROUP BY`."
+   },
+   {
+    "answer": 5,
+    "why": "That is the plain join. The empty days are missing."
+   }
+  ],
+  "blocks": [
+   "fig-days"
+  ],
+  "source": "nexora"
+ }
+]

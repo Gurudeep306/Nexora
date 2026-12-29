@@ -1,0 +1,20 @@
+{
+  "kind": "sql",
+  "view": "windows/rounds",
+  "title": "A calendar, then the bookings beside it",
+  "hint": "The recursion makes the days. The LEFT JOIN keeps them.",
+  "data": {
+    "db": "railway",
+    "sql": "WITH RECURSIVE c AS (\n  SELECT date '2027-01-15' AS day\n  UNION ALL\n  SELECT day + 1 FROM c\n  WHERE day < '2027-01-20'\n)\nSELECT c.day, count(b.pnr) AS booked\nFROM c\nLEFT JOIN booking b ON b.day = c.day\nGROUP BY c.day\nORDER BY c.day",
+    "parts": [
+      "SELECT date '2027-01-15' AS day",
+      "SELECT day + 1 FROM c\n  WHERE day < '2027-01-20'",
+      "LEFT JOIN booking b ON b.day = c.day"
+    ],
+    "answer": true,
+    "say": {
+      "stop": "The 20th is not before the 20th. The calendar is complete.",
+      "answer": "Every day of the calendar keeps its row. The 19th finds no booking, and count(b.pnr) counts no NULL: 0."
+    }
+  }
+}
