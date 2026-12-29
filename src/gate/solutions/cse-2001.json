@@ -6306,7 +6306,8 @@
         "Merging the two internal nodes is impossible here (it would need 4 children); redistribution is required.",
         "Separator keys may remain in internal nodes after their leaf entry is deleted; only structure changes need fixing."
       ],
-      "verification": "Leaf scan: 50, 70, 80, 90, 100; every leaf has ≥ 1 key, every internal node has 2–3 children, all leaves at depth 2."
+      "verification": "Leaf scan: 50, 70, 80, 90, 100; every leaf has ≥ 1 key, every internal node has 2–3 children, all leaves at depth 2.",
+      "shortcut": "30 leaves the leaf (10): one key is enough, finished. Then 10 goes, and its leaf is empty. (50) cannot lend: the leaves merge, and their signpost is dropped. The inner node has one child left. Its neighbour (80, 100) can lend **through the root**: 70 comes down, 80 goes up. Root 80, below it 70 and 100.\n\n- **Works when:** the tree of part (a) was built with the longer half on the left.\n- **Fails when:** you used another split rule. The steps are the same, but the tree looks different, and that is accepted."
     }
   }
 }

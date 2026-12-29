@@ -132,3 +132,18 @@ assert drawn(t)[:2] == [[[70]], [[30, 50], [90]]]
 assert drawn(build([5, 10, 15, 20, 25], 4, leaf=3)) == [[[15]], [[5, 10], [15, 20, 25]]]
 assert build(range(1, 11), 4, leaf=3).splits["leaf"] == 4 and drawn(build(range(1, 11), 4, leaf=3))[-1][0] == [1, 2]
 assert [len(drawn(build(range(1000), 50, leaf=10, lend=x))[-1]) for x in (False, True)] == [166, 100]
+
+# ── bplus-deletion ──────────────────────────────────────────────────────────
+def rest(name, *keys):
+    t = grown(FIGS[name]["start"], 4, [], leaf=3)
+    for k in keys:
+        t.drop(k)
+        sound(t)
+    return drawn(t)
+
+
+assert rest("bp-ghost", 45)[0] == [[45]] and [50, 55] in rest("bp-ghost", 45)[-1]
+assert rest("bp-lend", 40)[1][0] == [15, 25] and rest("bp-lend", 40)[-1][1:3] == [[15, 20], [25, 30]]
+assert rest("remove", 70)[-1][-2:] == [[45, 50], [55, 60]] and rest("remove", 70)[1][1] == [55]
+heights = [len(rest("remove", *map(int, tries.split()))) for tries in FIGS["remove"]["tries"]]
+assert 2 in heights and 3 in heights, heights

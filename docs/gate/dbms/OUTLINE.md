@@ -33,7 +33,7 @@ Chapters 1 to 15 are the GATE course, 16 to 20 the extra part. The owner's brief
 | 7 | Functional dependencies | `07-functional-dependencies` | C | 7 | 14 | 22 | 9 |
 | 8 | Normal forms | `08-normal-forms` | C | 8 | 19 | 40 | 10 |
 | 9 | Files on the disk | `09-storage` | D | 3 | 6 | 2 | 1 |
-| 10 | Indexes | `10-indexing` | D | 9 | 26 | 47 | 10 |
+| 10 | Indexes | `10-indexing` | D | 9 | 27 | 47 | 10 |
 | 11 | What a query costs | `11-query-processing` | E | 3 | 6 | 7 | 1 |
 | 12 | Transactions and schedules | `12-transactions` | F | 7 | 17 | 30 | 14 |
 | 13 | Concurrency control | `13-concurrency-control` | G | 4 | 9 | 7 | 4 |
@@ -44,7 +44,7 @@ Chapters 1 to 15 are the GATE course, 16 to 20 the extra part. The owner's brief
 | 18 | Extra: crashes and many users | `18-crashes-many-users` | G | 5 | 10 | 0 | 0 |
 | 19 | Extra: more than one machine | `19-many-machines` | E | 3 | 6 | 0 | 0 |
 | 20 | Extra: SQL or NoSQL | `20-sql-or-nosql` | E | 3 | 6 | 0 | 0 |
-| | **Total here** | | | **89** | **192** | **236** | **69** |
+| | **Total here** | | | **89** | **193** | **236** | **69** |
 
 ## Chapter 1: What a database is for
 
@@ -798,6 +798,7 @@ queries, correlated queries and "for all", tables and constraints, one question 
 | Category | The animation | PYQs |
 |---|---|---|
 | What does the tree look like after the delete? | The leaf falls below its minimum, borrows or merges, and the parent's key is corrected | `cse-2001-b-70-b` |
+| Your own tree: what does each operation cost? | The lab: the reader's own keys and order, blocks read and written counted, four small tasks | — |
 
 ### dbms-10-09-hash-indexes · Hash indexes: static, extendible, linear
 

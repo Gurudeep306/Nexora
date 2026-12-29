@@ -1,7 +1,7 @@
 """The answers of chapter 10's own practice questions, worked out from the words of each question."""
 import math
 
-from _lib_btree import Tree, btree_order, build, drawn, inner_order, leaf_order, tower
+from _lib_btree import Tree, btree_order, build, drawn, inner_order, leaf_order, sound, tower
 from _lib_storage import lay, worst_halvings
 from _practice import all_answered, answer, choices, near
 
@@ -129,5 +129,22 @@ answer(P + "07-q02", choices(A=any(35 in n for n in d[2]), B=any(35 in n for n i
 answer(P + "07-q03", build(range(1, 21), 5, leaf=4).splits["leaf"])
 answer(P + "07-q04", {(50,): "A", (60,): "B", (70,): "C", (50, 70): "D"}[tuple(grown([[50], [[10, 20, 30]], [[50, 60, 70, 80]]], 5, 4, 90, lend=True)[0][0])])
 answer(P + "07-q05", len(drawn(build(range(1, 901), 10, leaf=9, lend=True))[-1]))
+
+# ── bplus-deletion ──────────────────────────────────────────────────────────
+def fewer(start, k, order=4, leaf=3):
+    t = Tree(order, leaf=leaf)
+    t.root = start
+    return t.drop(k)
+
+
+t = fewer([[30], [[10, 20]], [[30, 40, 50]]], 30)
+stays = sound(t) and drawn(t)[0] == [[30]]
+answer(P + "08-q01", choices(A=stays, B=len(drawn(t)) == 2 and 30 not in drawn(t)[-1][1], C=not stays, D=35 in drawn(t.add(35))[-1][1]))
+answer(P + "08-q02", {(15, 40): "A", (20, 40): "B", (40,): "C", (10, 40): "D"}[tuple(drawn(fewer([[20, 40], [[5, 10, 15]], [[20, 30]], [[40, 50]]], 30))[0][0])])
+thin = lambda k: drawn(fewer([[50], [[30], [[10, 20]], [[30, 40]]], [[70], [[50, 60]], [[70, 80]]]], k))
+answer(P + "08-q03", sum(map(len, thin(80))))
+assert thin(80)[0] == [[30, 50]]
+answer(P + "08-q04", "A")
+answer(P + "08-q05", (4 + 1) + 3)
 
 all_answered(P)

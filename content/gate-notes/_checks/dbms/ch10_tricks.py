@@ -231,9 +231,9 @@ def bounds():
 # ──────────────────────────────────────────────────────── 4  b-tree-deletion
 def written(before, after):
     """Blocks written: every node of the new tree that was not there before, key for key."""
-    old = [tuple(n) for level in before for n in level]
-    new = [tuple(n) for level in after for n in level]
-    for n in old:
+    level = lambda t: [(up, tuple(n)) for up, row in enumerate(reversed(t)) for n in row]
+    new = level(after)
+    for n in level(before):
         if n in new:
             new.remove(n)
     return len(new)
@@ -581,6 +581,75 @@ def fuller():
     down = range(80, 0, -10)
     assert drawn(build(down, 4, leaf=3, lend=True)) == drawn(build(down, 4, leaf=3))
     assert drawn(build(range(1, 10), 6, leaf=5, lend=True)) == [[[5]], [[1, 2, 3, 4], [5, 6, 7, 8, 9]]]
+
+
+# ───────────────────────────────────────────────────────── 8  bplus-deletion
+def less(name, *keys, order=4, leaf=3, **how):
+    t = grown(FIGS[name]["start"], order, [], leaf=leaf, **how)
+    before = shot(t)
+    for k in keys:
+        t.drop(k)
+        sound(t)
+    return before, shot(t)
+
+
+@proves("trick-down-or-gone", "ex-del-easy", "ex-del-merge", "ex-del-lower", "cse-2001-b-70-b")
+def after_deletes():
+    """Keys are neither lost nor doubled in the leaves; signposts stay one less than the leaves; the exam's two deletes."""
+    for _ in range(200):
+        order, leaf = rnd.randint(3, 6), rnd.randint(2, 5)
+        keys = rnd.sample(range(200), 40)
+        t = build(keys, order, leaf=leaf)
+        for i, k in enumerate(keys[:30]):
+            t.drop(k)
+            sound(t)
+            d = drawn(t)
+            assert [x for n in d[-1] for x in n] == sorted(keys[i + 1:]) and sum(len(n) for level in d[:-1] for n in level) == len(d[-1]) - 1
+    before, now = less("ex-del-easy", 20)
+    assert written(before, now) == 1 and [15, 25] in now[-1]
+    assert less("ex-del-merge", 40)[1] == [[[50]], [[10, 20, 30], [50, 60]]]
+    assert less("ex-del-lower", 10)[1] == [[[50, 70]], [[20, 30, 40], [50, 60], [70, 80]]]
+    t = Tree(4, leaf=3)
+    t.root = [[30], [[10, 20]], [[30, 40]]]
+    assert drawn(t.drop(40)) == [[[10, 20, 30]]]
+    t = Tree(4, type="b")
+    t.root = [[30], [[10]], [[40]]]
+    assert drawn(t.drop(40)) == [[[10, 30]]]
+    t = build([80, 50, 10, 70, 30, 100, 90], 3, leaf=2)
+    assert shot(t.drop(30)) == [[[70]], [[50], [80, 100]], [[10], [50], [70], [80, 90], [100]]]
+    assert shot(t.drop(10)) == [[[80]], [[70], [100]], [[50], [70], [80, 90], [100]]]
+
+
+@proves("trick-count-changed", "ex-cost-insert", "ex-cost-lend", "ex-cost-many")
+def changed():
+    """Nodes that differ, for every kind of operation on random trees; writes of a long rising sequence."""
+    for _ in range(150):
+        order, leaf = rnd.randint(3, 6), rnd.randint(2, 5)
+        keys = rnd.sample(range(300), 50)
+        t = Tree(order, leaf=leaf)
+        for k in keys:
+            before, s = shot(t), total(t)
+            t.add(k)
+            # With 2 places, a split leaf can keep exactly its old keys. Only its link changes then, which `written` cannot see.
+            missing = 2 * (total(t) - s) + 1 - written(before, shot(t))
+            assert missing == 0 or (leaf == 2 and total(t) > s and missing == 1)
+        for k in keys[:35]:
+            before = shot(t)
+            home = next(n for n in before[-1] if k in n)
+            t.drop(k)
+            now = shot(t)
+            gone = sum(map(len, before)) - sum(map(len, now))
+            if len(before) > 1 and gone == 0:
+                assert written(before, now) == (1 if len(home) - 1 >= t.least([[]]) else 3)
+            if gone == 1 and len(now) == len(before) and [len(level) for level in before[:-1]] == [len(level) for level in now[:-1]] and sum(a != b for a, b in zip(before[-2], now[-2])) == 1 and before[:-2] == now[:-2]:
+                assert written(before, now) == 2 or t.least([[]]) == 1  # an empty leaf and (20) give (20) again
+    a, b = (build(range(10, 10 * n + 1, 10), 4) for n in (4, 5))
+    assert len(drawn(a)) == 2 and written(shot(a), shot(b)) == 1
+    before = shot(b)
+    assert written(before, shot(b.drop(10))) == 3 and drawn(b) == [[[40]], [[20, 30], [40, 50]]]
+    n = 51 * 40
+    t = build(range(n), 10**6, leaf=100)
+    assert len(drawn(t)[-1][0]) == 51 and abs((n + 2 * t.splits["leaf"]) / n - 1.04) < 0.005
 
 
 finish("10-indexing")

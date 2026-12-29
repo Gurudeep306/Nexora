@@ -1535,5 +1535,205 @@
       "trick-finished-leaves"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-08-q01",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "In a B⁺ tree, a leaf (30, 40, 50) hangs to the right of the signpost 30. The key 30 is deleted. The leaf still has enough keys. Which statements are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "The tree is still correct if the signpost 30 stays."
+      },
+      {
+        "l": "B",
+        "t": "A search for 30 reads as many nodes as before, and finds nothing."
+      },
+      {
+        "l": "C",
+        "t": "The signpost must be changed to 40."
+      },
+      {
+        "l": "D",
+        "t": "If 35 is inserted next, it goes to the same leaf."
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "The signpost separates smaller keys from keys of 30 and more. That stays true: A holds, C does not.",
+      "Every search goes to a leaf: B holds.",
+      "35 is not smaller than 30, so it goes right: D holds."
+    ],
+    "concept": "A signpost shows the way. It is not a record.",
+    "common_wrong": [
+      {
+        "answer": [
+          "B",
+          "C",
+          "D"
+        ],
+        "why": "The signpost may stay. Changing it would cost one more write."
+      },
+      {
+        "answer": [
+          "A",
+          "B"
+        ],
+        "why": "35 lies right of 30, exactly where the leaf hangs."
+      }
+    ],
+    "blocks": [
+      "rule-delete"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-08-q02",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "A leaf of a B⁺ tree holds 2 or 3 keys. The root is (20, 40), and the leaves are (5, 10, 15), (20, 30) and (40, 50). The key 30 is deleted. A neighbour lends if it can. What is the root afterwards?",
+    "options": [
+      {
+        "l": "A",
+        "t": "(15, 40)"
+      },
+      {
+        "l": "B",
+        "t": "(20, 40)"
+      },
+      {
+        "l": "C",
+        "t": "(40)"
+      },
+      {
+        "l": "D",
+        "t": "(10, 40)"
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "20 is alone. The left neighbour has 3 keys and gives its largest one, 15.",
+      "The middle leaf is (15, 20) now, so its signpost is 15."
+    ],
+    "concept": "The signpost is the first key of the leaf on its right.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "15 stands in the middle leaf now. A search for 15 would go left and miss it."
+      },
+      {
+        "answer": "C",
+        "why": "A merge happens only if nobody can lend."
+      }
+    ],
+    "blocks": [
+      "rule-delete",
+      "ex-delete"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-08-q03",
+    "type": "NAT",
+    "marks": 2,
+    "text": "In a B⁺ tree, inner nodes have 2 to 4 children and leaves hold 2 or 3 keys. The root is (50). Its children are (30) and (70), and the leaves are (10, 20), (30, 40), (50, 60) and (70, 80). The key 80 is deleted. How many nodes does the tree have afterwards?",
+    "answer": 4,
+    "solution": [
+      "(70) alone merges with (50, 60): 3 leaves are left.",
+      "The inner node on the right has a single child. Its neighbour (30) cannot lend: they merge with 50 to (30, 50).",
+      "The old root is empty and disappears. 3 leaves and 1 root."
+    ],
+    "concept": "One delete can remove a node on every level.",
+    "common_wrong": [
+      {
+        "answer": 6,
+        "why": "Only the leaf was merged here. The inner node has too few children as well."
+      },
+      {
+        "answer": 5,
+        "why": "The empty root does not stay."
+      }
+    ],
+    "blocks": [
+      "rule-delete",
+      "ex-del-lower"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-08-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "Two **inner** nodes of a B⁺ tree merge. What happens to the key that stands between them in the parent?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It comes down into the merged node."
+      },
+      {
+        "l": "B",
+        "t": "It is deleted, because it was a copy."
+      },
+      {
+        "l": "C",
+        "t": "It moves to a leaf."
+      },
+      {
+        "l": "D",
+        "t": "It stays in the parent."
+      }
+    ],
+    "answer": "A",
+    "solution": [
+      "The merged node has the children of both nodes. Between the two groups a signpost is needed.",
+      "The key between them in the parent does exactly this job, so it comes down."
+    ],
+    "concept": "Leaves drop the signpost, inner nodes pull it down.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "This is right for two leaves."
+      },
+      {
+        "answer": "D",
+        "why": "The parent has one child less, so it needs one key less."
+      }
+    ],
+    "blocks": [
+      "trick-down-or-gone"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-dbms-10-08-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "A B⁺ tree has 4 levels, and nothing is in memory. A key is deleted. Its leaf, the first one of its parent, gets too empty, and the direct neighbour lends a key. Every changed node is written once. How many blocks are read and written **together**?",
+    "answer": 8,
+    "solution": [
+      "Read: 4 nodes on the way down, and the neighbour. 5 blocks.",
+      "Written: the leaf, the neighbour, and the parent with the new signpost. 3 blocks."
+    ],
+    "concept": "A loan changes three nodes.",
+    "common_wrong": [
+      {
+        "answer": 7,
+        "why": "The neighbour must be read before it can lend."
+      },
+      {
+        "answer": 6,
+        "why": "The leaf that receives the key and the parent both change."
+      }
+    ],
+    "blocks": [
+      "rule-cost",
+      "ex-cost-lend"
+    ],
+    "source": "nexora"
   }
 ]

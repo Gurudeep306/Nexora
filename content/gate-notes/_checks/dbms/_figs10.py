@@ -64,7 +64,7 @@ add("ex-head", "index/node", "480 bytes for keys and pointers", fixed=True, form
 add("ex-two-levels", "index/bounds", "Order 4, two levels", fixed=True, order=4, high=2)
 add("ex-hundred", "index/bounds", "Order 100, four levels", fixed=True, order=100, high=4)
 
-add("b-lab", "index/lab", "Your tree, your keys", "The last operation is shown in every detail. Each node is one block on the disk.", wide=True, type="b", order=4, tries=["50 20 80 10 30 60 90 70 40 -20", "1 2 3 4 5 6 7 8 9 10 11", "10 20 30 40 50 60 -10 -20", "5 15 25 35 45 55 ?45"])
+add("b-lab", "index/lab", "Your tree, your keys", "The last operation is shown in every detail. Each node is one block on the disk.", wide=True, type="b", order=4, tries=["50 20 80 10 30 60 90 70 40 -20", "10 20 30 40 50 60 70 80", "5 15 25 35 45 55 ?45"], tasks=["many", "borrow", "lower"])
 
 # ── b-tree-deletion ─────────────────────────────────────────────────────────
 add("b-remove", "index/remove", "Borrow or merge?", "Follow the key that comes down and the one that goes up.", fixed=True, rules=B4, start=[[40], [[20], [[10]], [[30, 35]]], [[60, 80], [[50]], [[70]], [[90]]]], tries=["10"])
@@ -128,8 +128,15 @@ LENDS = yn("b+", 4, leaf=3, lend=True)
 add("ex-fill-small", "index/insert", "The left neighbour takes a key", fixed=True, rules=LENDS, start=[[30], [[10, 20]], [[30, 40, 50]]], tries=["60"])
 add("ex-fill-down", "index/insert", "Falling keys find no neighbour", fixed=True, rules=LENDS, tries=["80 70 60 50 40 30 20 10"])
 add("lend", "index/insert", "A full leaf asks its neighbour", "Switch the rule and compare how full the leaves are.", rules=P43, tries=["10 20 30 40 5 50 60 70"], fixed=True, compare=dict(key="rule", label="A full leaf", options=[["split", "splits at once", {}], ["lend", "asks its left neighbour", dict(lend=True)]]))
-add("bplus-lab", "index/lab", "Your B+ tree, your keys", "Each node is one block. Which operation writes the most blocks?", wide=True, type="b+", order=4, tries=["5 10 15 20 25 30 35 40 45 50", "10 20 30 40 50 60 -10 -20 -30", "8 5 1 7 3 12 9 6 ?7", "50 10 40 20 30 60 5 25 -40"])
-add("remove", "index/remove", "Borrow or merge?", "Delete 45. What happens to the signpost 45?", rules=P43, start=FULL, tries=["10 5", "45", "70 60", "30 40"])
+add("bplus-lab", "index/lab", "Your B+ tree, your keys", "Each node is one block. Which operation writes the most blocks?", wide=True, type="b+", order=4, tries=["50 10 40 20 30 60 5 25", "5 10 15 20 25 30 35 40", "8 5 1 7 3 12 9 6 ?7"], tasks=["ghost", "borrow", "lower", "many"])
+add("bp-ghost", "index/remove", "The signpost 45 stays", fixed=True, rules=P43, start=FULL, tries=["45"])
+add("bp-lend", "index/remove", "The neighbour lends 25", fixed=True, rules=P43, start=FULL, tries=["40"])
+add("ex-del-easy", "index/remove", "Enough keys are left", fixed=True, rules=P43, start=FULL, tries=["20"])
+add("ex-del-merge", "index/remove", "Two leaves become one", fixed=True, rules=P43, start=[[30, 50], [[10, 20]], [[30, 40]], [[50, 60]]], tries=["40"])
+add("ex-del-lower", "index/remove", "A merge on two levels", fixed=True, rules=P43, start=[[50], [[30], [[10, 20]], [[30, 40]]], [[70], [[50, 60]], [[70, 80]]]], tries=["10"])
+add("ex-cost-insert", "index/lab", "An insert with room", fixed=True, type="b+", order=4, tries=["10 20 30 40 50"])
+add("ex-cost-lend", "index/lab", "A delete with a loan", fixed=True, type="b+", order=4, tries=["10 20 30 40 50 -10"])
+add("remove", "index/remove", "Borrow or merge?", "Try each list. Which one makes the tree lower?", rules=P43, start=FULL, tries=["10 5", "70 60", "30 40", "60 70 55 50"])
 
 # ── hash-indexes ────────────────────────────────────────────────────────────
 add("fixed", "index/fixed", "Buckets and overflow blocks", "Try the second list. Is this still fast?", buckets=4, size=2, tries=["12 7 21 9 30 5 17", "4 8 12 16 20 24 28"], find=17)
