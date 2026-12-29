@@ -1261,5 +1261,222 @@
    "ex-ways"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-06-q01",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`sale(shop, amount)` holds (P, 10), (P, 30), (Q, 20), (R, 50), (R, 10), (S, 5), (S, 15). How many rows does this query print?\n\n```sql\nWITH t AS (\n  SELECT shop,\n         sum(amount) AS s\n  FROM sale\n  GROUP BY shop\n), m AS (\n  SELECT avg(s) AS a FROM t\n)\nSELECT shop FROM t, m\nWHERE t.s >= m.a;\n```",
+  "answer": 2,
+  "solution": [
+   "`t`: P 40, Q 20, R 60, S 20.",
+   "`m`: (40 + 20 + 60 + 20) / 4 = 35.",
+   "At least 35: P and R. **2 rows**."
+  ],
+  "concept": "Work out each named table once, in order.",
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "140 / 7 = 20 is the average of the seven rows. `m` reads `t`, which has four."
+   },
+   {
+    "answer": 1,
+    "why": "Only R is above 40. The average is 35."
+   }
+  ],
+  "blocks": [
+   "fig-chain",
+   "ex-average"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-06-q02",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements about `WITH x AS (…) SELECT …` are true?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The name `x` can be used only inside this statement"
+   },
+   {
+    "l": "B",
+    "t": "The next statement can read `x` too"
+   },
+   {
+    "l": "C",
+    "t": "A second part `y` of the same `WITH` may read `x`"
+   },
+   {
+    "l": "D",
+    "t": "`x` may stand only once after `FROM`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "A: the names live as long as the statement.",
+   "B: the next statement does not know `x`. A view does that.",
+   "C: a later part may read the parts before it.",
+   "D: `FROM x a, x b` is allowed: the same rows under two aliases."
+  ],
+  "concept": "A WITH name belongs to one statement and can be read many times.",
+  "common_wrong": [
+   {
+    "answer": [
+     "A",
+     "B",
+     "C"
+    ],
+    "why": "After the semicolon the name is gone."
+   },
+   {
+    "answer": [
+     "A"
+    ],
+    "why": "Otherwise steps could not build on each other."
+   }
+  ],
+  "blocks": [
+   "fig-chain",
+   "ex-twice-used"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-06-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(a)` holds 1, 2, 3, 4. What does the last query print?\n\n```sql\nCREATE VIEW big AS\n  SELECT a FROM t\n  WHERE a > 2;\n\nINSERT INTO t VALUES (5), (0);\nUPDATE t SET a = 1\nWHERE a = 3;\n\nSELECT count(*) FROM big;\n```",
+  "answer": 2,
+  "solution": [
+   "The view stores the query, not the rows.",
+   "`t` at the end: 1, 2, 1, 4, 5, 0.",
+   "Above 2: 4 and 5. **2**."
+  ],
+  "concept": "A view is worked out when it is read.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "5 comes in, but the 3 has become 1 and is out."
+   },
+   {
+    "answer": 1,
+    "why": "4 stays, and the new 5 is seen as well."
+   }
+  ],
+  "blocks": [
+   "fig-view",
+   "ex-live"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-06-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`v(acct, day, amount)` holds (A, 1, 40), (A, 2, 40), (A, 2, −30), (A, 3, 40), (A, 3, −30), (A, 3, 25): for each day, **all** amounts up to this day. What is the smallest balance that this query prints for A?\n\n```sql\nWITH b AS (\n  SELECT acct, day,\n         sum(amount) AS bal\n  FROM v\n  GROUP BY acct, day\n)\nSELECT acct, min(bal)\nFROM b\nGROUP BY acct;\n```",
+  "answer": 10,
+  "solution": [
+   "Day 1: 40. Day 2: 40 − 30 = 10. Day 3: 40 − 30 + 25 = 35.",
+   "The smallest is **10**."
+  ],
+  "concept": "First the sum for each day, then the minimum of the sums.",
+  "common_wrong": [
+   {
+    "answer": -30,
+    "why": "This is the smallest amount, `min(amount)`, not a balance."
+   },
+   {
+    "answer": 35,
+    "why": "This is the last balance, not the lowest."
+   }
+  ],
+  "blocks": [
+   "ex-lowest"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-06-q05",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`dept(d)` holds 1, 2, 3, 4. `emp(name, d, sal)` holds 5 people in department 1, 2 in department 2, 3 in department 3 and nobody in 4. How many rows does this query print?\n\n```sql\nSELECT d.d, e.name\nFROM dept d\nLEFT JOIN LATERAL (\n  SELECT name FROM emp\n  WHERE emp.d = d.d\n  ORDER BY sal DESC\n  LIMIT 3\n) e ON true;\n```",
+  "answer": 9,
+  "solution": [
+   "At most 3 for each department: 3, 2, 3.",
+   "Department 4 gets an empty table. `LEFT JOIN` keeps it with `NULL`: 1 row.",
+   "3 + 2 + 3 + 1 = **9**."
+  ],
+  "concept": "LIMIT works for each outer row; LEFT JOIN keeps rows without a partner.",
+  "common_wrong": [
+   {
+    "answer": 8,
+    "why": "That is `CROSS JOIN LATERAL`. `LEFT JOIN` keeps department 4."
+   },
+   {
+    "answer": 3,
+    "why": "`LIMIT 3` counts anew for each department."
+   },
+   {
+    "answer": 11,
+    "why": "Department 1 has 5 people, but only 3 come back."
+   }
+  ],
+  "blocks": [
+   "fig-lateral",
+   "ex-left"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-06-06-q06",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "`orders(id, cust, day)` is to give the latest order of **every** customer in `cust(c)` who has one. Which `FROM` part does it?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`cust c JOIN (SELECT * FROM orders ORDER BY day DESC LIMIT 1) o ON o.cust = c.c`"
+   },
+   {
+    "l": "B",
+    "t": "`cust c CROSS JOIN LATERAL (SELECT * FROM orders WHERE cust = c.c ORDER BY day DESC LIMIT 1) o`"
+   },
+   {
+    "l": "C",
+    "t": "`cust c CROSS JOIN (SELECT * FROM orders WHERE cust = c.c ORDER BY day DESC LIMIT 1) o`"
+   },
+   {
+    "l": "D",
+    "t": "`cust c JOIN orders o ON o.cust = c.c`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The inner query must know the customer: `LATERAL`, with the condition inside.",
+   "A runs the inner query once and keeps the latest order of all.",
+   "C: without `LATERAL` the inner query cannot see `c.c`. PostgreSQL gives an error.",
+   "D has every order of a customer. Nothing is cut."
+  ],
+  "concept": "The condition must stand inside, before LIMIT.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "`LIMIT 1` cuts before the join. Only one customer is left."
+   },
+   {
+    "answer": "C",
+    "why": "A subquery in `FROM` cannot see its neighbour unless `LATERAL` stands there."
+   }
+  ],
+  "blocks": [
+   "ex-limit",
+   "fig-lateral"
+  ],
+  "source": "nexora"
  }
 ]

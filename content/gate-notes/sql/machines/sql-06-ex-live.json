@@ -1,0 +1,24 @@
+{
+  "kind": "sql",
+  "view": "change/script",
+  "title": "A view follows its table, a copy does not",
+  "hint": "Watch the two on the right.",
+  "data": {
+    "db": "railway",
+    "setup": "CREATE VIEW cheap AS SELECT train_no, class, amount FROM fare WHERE amount < 600; CREATE TABLE copy AS SELECT * FROM cheap;",
+    "script": [
+      "UPDATE fare SET amount = 640 WHERE train_no = 29102"
+    ],
+    "watch": {
+      "cheap": "SELECT train_no, amount FROM cheap ORDER BY 1",
+      "copy": "SELECT train_no, amount FROM copy ORDER BY 1"
+    },
+    "start": "cheap is a view: the fares below 600. copy is a table that was filled from it once. Today both show the same.",
+    "say": [
+      [
+        "One fare goes up to 640",
+        "The view is worked out again, and 29102 is no longer cheap. The copy still shows yesterday."
+      ]
+    ]
+  }
+}

@@ -367,8 +367,44 @@ key(own("05-q06"), [o for o, n in {"A": "nr", "B": "roll", "C": "teacher_id", "D
 q = db(t=(["a", "b"], [[1, 2], [2, 1], [1, 1], [2, 3]]))
 key(own("05-q07"), len(q("SELECT a, b FROM t UNION SELECT b, a FROM t")))
 
+# ------------------------------------------------------------ lesson 6
+t = printed("cse-2016-2-cs-52")[0]
+q = db(water_schemes=t)
+key("cse-2016-2-cs-52", len(q("WITH total(name, capacity) AS (SELECT district_name, sum(capacity) FROM water_schemes GROUP BY district_name), total_avg(capacity) AS (SELECT avg(capacity) FROM total) SELECT name FROM total, total_avg WHERE total.capacity >= total_avg.capacity")))
+
+# 2000: a query to write. The two steps give the true lowest balance, for every order of payments.
+for pays in itertools.product((50, -20, -70), repeat=3):
+    q = db(tr=(["acctno", "date", "amount"], [[1, i, a] for i, a in enumerate(pays)] + [[2, 0, 5]]))
+    got = q("WITH tp AS (SELECT a.acctno, a.date, b.amount FROM tr a, tr b WHERE a.acctno = b.acctno AND a.date >= b.date), v AS (SELECT acctno, date, sum(amount) AS balance FROM tp GROUP BY acctno, date) SELECT acctno, min(balance) FROM v GROUP BY acctno ORDER BY 1")
+    assert got == [(1, min(itertools.accumulate(pays))), (2, 5)]
+
+q = db(sale=(["shop", "amount"], [["P", 10], ["P", 30], ["Q", 20], ["R", 50], ["R", 10], ["S", 5], ["S", 15]]))
+key(own("06-q01"), len(q("WITH t AS (SELECT shop, sum(amount) AS s FROM sale GROUP BY shop), m AS (SELECT avg(s) AS a FROM t) SELECT shop FROM t, m WHERE t.s >= m.a")))
+
+
+def runs(sql):
+    try:
+        db(t=one("a", 1))(sql)
+        return True
+    except sqlite3.OperationalError:
+        return False
+
+
+true = [o for o, ok in {"A": runs("WITH x AS (SELECT a FROM t) SELECT * FROM x") and not runs("SELECT * FROM x"), "B": runs("SELECT * FROM x"), "C": runs("WITH x AS (SELECT a FROM t), y AS (SELECT a FROM x) SELECT * FROM y"), "D": not runs("WITH x AS (SELECT a FROM t) SELECT * FROM x a, x b")}.items() if ok]
+key(own("06-q02"), true)
+key(own("06-q03"), sum(a > 2 for a in (1, 2, 1, 4, 5, 0)))
+q = db(v=(["acct", "day", "amount"], [["A", 1, 40], ["A", 2, 40], ["A", 2, -30], ["A", 3, 40], ["A", 3, -30], ["A", 3, 25]]))
+key(own("06-q04"), q("WITH b AS (SELECT acct, day, sum(amount) AS bal FROM v GROUP BY acct, day) SELECT min(bal) FROM b GROUP BY acct")[0][0])
+key(own("06-q05"), sum(max(1, min(3, n)) for n in (5, 2, 3, 0)))
+orders = [(1, "x", 1), (2, "x", 5), (3, "y", 2)]
+want = {("x", 2), ("y", 3)}
+latest = max(orders, key=lambda o: o[2])
+# C cannot run: without LATERAL a subquery in FROM does not see its neighbour.
+forms = {"A": {(latest[1], latest[0])}, "B": {(c, max((o for o in orders if o[1] == c), key=lambda o: o[2])[0]) for c in "xyz" if any(o[1] == c for o in orders)}, "C": None, "D": {(o[1], o[0]) for o in orders}}
+key(own("06-q06"), [o for o, f in forms.items() if f == want])
+
 # ------------------------------------------------------------ nothing forgotten
-CHECKED_BY_HAND = {"cse-2001-b-69-b"}  # a query to write; PostgreSQL runs it in the lesson
+CHECKED_BY_HAND = {"cse-2001-b-69-b", "cse-2000-b-22-b"}  # queries to write; PostgreSQL runs them in the lessons
 missing = set(MINE) - done
 assert not missing, f"not worked out again: {sorted(missing)}"
 used = set()
