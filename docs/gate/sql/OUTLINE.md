@@ -16,14 +16,14 @@ are in [`docs/ui/sql-figures.md`](../../ui/sql-figures.md).
 | # | Chapter | Folder | Part | Lessons | Categories | PYQs | 2016 or later |
 |---|---|---|---|---|---|---|---|
 | 1 | First queries | `01-first-queries` | A | 3 | 9 | 2 | 0 |
-| 2 | Choosing rows | `02-choosing-rows` | A | 4 | 13 | 2 | 1 |
+| 2 | Choosing rows | `02-choosing-rows` | A | 4 | 14 | 2 | 1 |
 | 3 | Working with values | `03-working-with-values` | A | 4 | 12 | 0 | 0 |
 | 4 | Joining tables | `04-joining-tables` | B | 5 | 17 | 13 | 1 |
 | 5 | Groups and totals | `05-groups-and-totals` | C | 6 | 18 | 10 | 3 |
 | 6 | Queries inside queries | `06-queries-inside-queries` | D | 6 | 21 | 24 | 6 |
 | 7 | Window functions | `07-window-functions` | E | 4 | 12 | 0 | 0 |
 | 8 | Recursive queries | `08-recursive-queries` | E | 2 | 6 | 0 | 0 |
-| 9 | Making and changing tables | `09-making-and-changing-tables` | F | 5 | 15 | 2 | 0 |
+| 9 | Making and changing tables | `09-making-and-changing-tables` | F, Base | 5 | 16 | 2 | 0 |
 | 10 | Transactions | `10-transactions-in-sql` | G | 3 | 8 | 0 | 0 |
 | 11 | Programs inside the database | `11-programs-in-the-database` | G | 3 | 8 | 0 | 0 |
 | 12 | Fast queries | `12-fast-queries` | G | 3 | 9 | 0 | 0 |
@@ -485,7 +485,8 @@ are in [`docs/ui/sql-figures.md`](../../ui/sql-figures.md).
 
 | Category | The animation | PYQs |
 |---|---|---|
-| NOT NULL, UNIQUE, CHECK, PRIMARY KEY | Rows arrive at the gate one by one; the rule that stops one is named | — |
+| NOT NULL, UNIQUE, CHECK, PRIMARY KEY | The reader builds a row; the rules look at it one after another | — |
+| Rules over several columns | Pairs at the gate: new together, or there already | — |
 | Which statement is refused? | A script runs line by line with its real errors | — |
 
 ### sql-09-03-foreign-keys · Foreign keys and what a delete does

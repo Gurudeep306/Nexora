@@ -1,0 +1,28 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "The forgotten line",
+  "hint": "The number behind UPDATE is the only warning you get.",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE fare (train_no integer, class text, amount integer, PRIMARY KEY (train_no, class));\nINSERT INTO fare VALUES (29101, 'CC', 540), (29205, '3A', 1180), (29311, 'SL', 310), (29417, '3A', 1490);",
+    "script": [
+      "UPDATE fare\nSET amount = 560\nWHERE train_no = 29101",
+      "UPDATE fare\nSET amount = 560"
+    ],
+    "watch": {
+      "fare": "SELECT * FROM fare ORDER BY train_no"
+    },
+    "start": "The fare of train 29101 goes up to 560. The other trains keep theirs.",
+    "say": [
+      {
+        "title": "With WHERE",
+        "why": "One row passes the test, and one cell changes."
+      },
+      {
+        "title": "Without WHERE",
+        "why": "Then every row passes. All trains cost 560 now, and the old fares are nowhere any more. PostgreSQL says only: UPDATE 4."
+      }
+    ]
+  }
+}

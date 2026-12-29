@@ -1,0 +1,32 @@
+{
+  "kind": "sql",
+  "view": "schema/flow",
+  "title": "Columns that are not named",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE p (\n  id integer GENERATED ALWAYS AS IDENTITY,\n  name text,\n  city text DEFAULT 'Delhi',\n  phone text\n);",
+    "script": [
+      "INSERT INTO p (name) VALUES ('Asha')",
+      "INSERT INTO p (city, name) VALUES ('Jaipur', 'Ravi')",
+      "INSERT INTO p (name, city) VALUES ('Meera', NULL)"
+    ],
+    "watch": {
+      "p": "SELECT * FROM p ORDER BY id"
+    },
+    "start": "id counts by itself, city has the default 'Delhi', phone has none.",
+    "say": [
+      {
+        "title": "Only the name",
+        "why": "id gets the next number, city its default. phone has no default, so it is NULL."
+      },
+      {
+        "title": "In another order",
+        "why": "Values go to the columns in the order of your list, not of the table."
+      },
+      {
+        "title": "NULL written out",
+        "why": "Now the default is not used: you said NULL yourself."
+      }
+    ]
+  }
+}

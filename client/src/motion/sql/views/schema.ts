@@ -454,15 +454,15 @@ export const views: Views = {
         const end = v && others.find((t) => t.id === r.to)?.rows.find((x) => x.id === v)
         return end ? [['in:new', `${r.to}:${end.id}`]] : []
       }
-      f.step('A row arrives', d.start, [statement('q', create), rel([want(), base(), ...others])])
+      f.step('A row arrives', d.start, [statement('q', create), rel([want(), ...others, base()])])
       for (const [i, r] of d.rules.entries()) {
         const no = !!st.error?.includes(r.error)
-        f.step(no ? `Rule ${i + 1} says no` : `Rule ${i + 1} says yes`, no ? r.no : r.ok, [statement('q', create, [r.line], no ? 'bad' : 'now'), rel([want(r.cell, no ? 'bad' : 'now'), base(), ...others], found(r))], no ? { result: said(st) } : {})
+        f.step(no ? `Rule ${i + 1} says no` : `Rule ${i + 1} says yes`, no ? r.no : r.ok, [statement('q', create, [r.line], no ? 'bad' : 'now'), rel([want(r.cell, no ? 'bad' : 'now'), ...others, base()], found(r))], no ? { result: said(st) } : {})
         if (no) return f.done()
       }
       const t = after(d.of, was.tables[d.of], st.tables[d.of], d.keys?.[d.of])
       for (const r of t.rows) if (t.fresh.includes(r.id)) r.cells = r.cells.map((c, j) => (row.cols.includes(t.cols[j].id!) ? { v: plain(c), tone: 'now', from: `in:new:${t.cols[j].id}` } : c))
-      f.step(d.pass[0], d.pass[1], [statement('q', create), rel([want(undefined, 'done'), bare(t), ...others])], { result: said(st) })
+      f.step(d.pass[0], d.pass[1], [statement('q', create), rel([want(undefined, 'done'), ...others, bare(t)])], { result: said(st) })
       return f.done()
     },
   }),
