@@ -1,0 +1,38 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "% at the end, % in front",
+ "data": {
+  "db": "busy",
+  "asks": {
+   "v": "VACUUM ANALYZE",
+   "x00": "CREATE INDEX ON passenger (name text_pattern_ops)",
+   "x01": "VACUUM ANALYZE",
+   "r0": "SELECT * FROM look($q$SELECT pid, name FROM passenger\nWHERE name LIKE 'Kiran R%'$q$)",
+   "r1": "SELECT * FROM look($q$SELECT pid, name FROM passenger\nWHERE name LIKE '%Reddy'$q$)"
+  },
+  "start": "The index on name is sorted from the first letter on.",
+  "show": "pages",
+  "plans": [
+   {
+    "name": "'Kiran R%'",
+    "ask": "r0",
+    "sql": "SELECT pid, name FROM passenger\nWHERE name LIKE 'Kiran R%'",
+    "end": [
+     "The beginning is known",
+     "All names with this beginning stand together."
+    ]
+   },
+   {
+    "name": "'%Reddy'",
+    "ask": "r1",
+    "sql": "SELECT pid, name FROM passenger\nWHERE name LIKE '%Reddy'",
+    "end": [
+     "The beginning is missing",
+     "Like looking in a phone book for everybody whose name ends in dy. The index cannot help."
+    ]
+   }
+  ],
+  "label": "LIKE"
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "The first nine days of March",
+ "data": {
+  "db": "busy",
+  "asks": {
+   "x00": "CREATE INDEX ON booking (day)",
+   "x01": "VACUUM ANALYZE",
+   "r0": "SELECT * FROM look($q$SELECT * FROM booking\nWHERE day::text\n      LIKE '2026-03-0%'$q$)",
+   "r1": "SELECT * FROM look($q$SELECT * FROM booking\nWHERE day >= '2026-03-01'\n  AND day <  '2026-03-10'$q$)"
+  },
+  "start": "Somebody has made a text out of the date, to look at its beginning.",
+  "show": "pages",
+  "plans": [
+   {
+    "name": "as text",
+    "ask": "r0",
+    "sql": "SELECT * FROM booking\nWHERE day::text\n      LIKE '2026-03-0%'",
+    "end": [
+     "The index knows dates, not texts",
+     "So all 24,000 dates were turned into text."
+    ]
+   },
+   {
+    "name": "as dates",
+    "ask": "r1",
+    "sql": "SELECT * FROM booking\nWHERE day >= '2026-03-01'\n  AND day <  '2026-03-10'",
+    "end": [
+     "The same 302 rows",
+     "Compare dates with dates."
+    ]
+   }
+  ],
+  "label": "Compared"
+ }
+}

@@ -19,7 +19,7 @@ test.before(async () => {
 });
 test.after(() => pg?.close());
 
-test('every sample database loads, and every example of the editor runs and can be shown step by step', async () => {
+test('every sample database loads, and every example of the editor runs and can be shown step by step, or shows a plan', async () => {
   const [{ EXAMPLES }, { lens }] = await Promise.all([load('sql/examples.ts'), load('motion/sql/lens.ts')]);
   for (const [db, list] of Object.entries(EXAMPLES)) {
     await lab.open(data(db));
@@ -27,6 +27,11 @@ test('every sample database loads, and every example of the editor runs and can 
       const ran = await lab.run(e.sql);
       assert.equal(ran.error, undefined, `${db}, ${e.name}`);
       assert.ok(ran.outcomes[0].rows.length, `${db}, ${e.name}: no rows`);
+      // A plan is the answer itself; there is no SELECT to draw.
+      if (e.sql.startsWith('EXPLAIN')) {
+        assert.match(ran.outcomes.at(-1).rows.flat().join('\n'), /Scan/, `${db}, ${e.name}: no plan`);
+        continue;
+      }
       const t = await lab.trace(e.sql.replace(/;\s*$/, ''));
       assert.ok(!('no' in t), `${db}, ${e.name}: ${t.no}`);
       assert.ok(lens(t).panels.length >= 2, `${db}, ${e.name}`);

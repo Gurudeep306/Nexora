@@ -1,0 +1,70 @@
+{
+ "kind": "sql",
+ "view": "plans/pages",
+ "title": "Used and not used",
+ "hint": "How many rows are wanted?",
+ "wide": true,
+ "data": {
+  "db": "busy",
+  "asks": {
+   "v": "VACUUM ANALYZE",
+   "size": "SELECT pg_relation_size('booking') / 8192 AS pages",
+   "x00": "CREATE INDEX ON booking (pid)",
+   "x01": "CREATE INDEX ON booking (status)",
+   "x02": "VACUUM ANALYZE",
+   "p0": "SELECT * FROM look($q$SELECT * FROM booking\nWHERE pid = 1234$q$)",
+   "r0": "SELECT DISTINCT (ctid::text::point)[0]::int AS page FROM booking WHERE pid = 1234 ORDER BY 1",
+   "p1": "SELECT * FROM look($q$SELECT * FROM booking\nWHERE status = 'WL'$q$)",
+   "r1": "SELECT DISTINCT (ctid::text::point)[0]::int AS page FROM booking WHERE status = 'WL' ORDER BY 1",
+   "p2": "SELECT * FROM look($q$SELECT * FROM booking\nWHERE status = 'CNF'$q$)",
+   "r2": "SELECT DISTINCT (ctid::text::point)[0]::int AS page FROM booking ORDER BY 1"
+  },
+  "start": "There is an index on pid and one on status. Three queries want 6, 480 and 22,560 rows.",
+  "table": "booking",
+  "plans": [
+   {
+    "name": "6 rows",
+    "sql": "SELECT * FROM booking\nWHERE pid = 1234",
+    "plan": "p0",
+    "read": "r0",
+    "say": [
+     "The index leads to six pages",
+     "Everything else stays closed. This is what an index is for."
+    ],
+    "end": [
+     "A good index",
+     "Eight pages in place of 177."
+    ]
+   },
+   {
+    "name": "480 rows",
+    "sql": "SELECT * FROM booking\nWHERE status = 'WL'",
+    "plan": "p1",
+    "read": "r1",
+    "say": [
+     "The index leads nearly everywhere",
+     "One row in fifty is waiting, and a page holds about 136 rows. So nearly each page holds one."
+    ],
+    "end": [
+     "Nothing is saved",
+     "The planner takes the index, but the whole table is read all the same."
+    ]
+   },
+   {
+    "name": "22,560 rows",
+    "sql": "SELECT * FROM booking\nWHERE status = 'CNF'",
+    "plan": "p2",
+    "read": "r2",
+    "say": [
+     "The index is left aside",
+     "Nearly all rows are wanted. By way of the index each page would be opened again and again."
+    ],
+    "end": [
+     "Seq Scan, and rightly",
+     "Reading once from front to back is the cheapest way."
+    ]
+   }
+  ],
+  "label": "Wanted"
+ }
+}

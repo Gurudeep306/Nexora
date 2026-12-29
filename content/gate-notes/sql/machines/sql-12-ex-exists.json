@@ -1,0 +1,35 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "Is anybody waiting?",
+ "data": {
+  "db": "busy",
+  "asks": {
+   "r0": "SELECT * FROM look($q$SELECT count(*) > 0\nFROM booking\nWHERE status = 'WL'$q$)",
+   "r1": "SELECT * FROM look($q$SELECT EXISTS (\n  SELECT 1 FROM booking\n  WHERE status = 'WL')$q$)"
+  },
+  "start": "We only want yes or no. There is no index on status.",
+  "show": "pages",
+  "plans": [
+   {
+    "name": "count(*) > 0",
+    "ask": "r0",
+    "sql": "SELECT count(*) > 0\nFROM booking\nWHERE status = 'WL'",
+    "end": [
+     "All were counted",
+     "480 are waiting. But the question was only: any?"
+    ]
+   },
+   {
+    "name": "EXISTS",
+    "ask": "r1",
+    "sql": "SELECT EXISTS (\n  SELECT 1 FROM booking\n  WHERE status = 'WL')",
+    "end": [
+     "Stopped at the first one",
+     "The scan ends as soon as one row is found."
+    ]
+   }
+  ],
+  "label": "Asked with"
+ }
+}

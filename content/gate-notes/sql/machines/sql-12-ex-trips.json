@@ -1,0 +1,43 @@
+{
+ "kind": "sql",
+ "view": "story/tell",
+ "title": "2 milliseconds for each trip",
+ "data": {
+  "db": "empty",
+  "asks": {
+   "t": "SELECT n AS rows, (n + 1) AS trips, (n + 1) * 2 AS loop_ms, 2 AS join_ms FROM (VALUES (4), (100), (1000)) x(n) ORDER BY n"
+  },
+  "steps": [
+   {
+    "title": "On your own computer",
+    "text": "Four test rows: nobody can feel ten milliseconds.",
+    "show": [
+     {
+      "of": "t",
+      "name": "time on the way",
+      "rows": [
+       "4"
+      ],
+      "lit": {
+       "4": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "With real data",
+    "text": "A hundred rows are a noticeable wait. A thousand are two seconds, and no single query was slow.",
+    "show": [
+     {
+      "of": "t",
+      "name": "time on the way",
+      "lit": {
+       "100.loop_ms": "now",
+       "1000.loop_ms": "bad"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

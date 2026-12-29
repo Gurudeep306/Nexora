@@ -31,4 +31,10 @@ export const EXAMPLES: Record<string, { name: string; sql: string }[]> = {
     { name: 'Orders so far (running count)', sql: 'SELECT order_id, ordered,\n       count(*) OVER (ORDER BY ordered) AS so_far\nFROM orders;' },
     { name: 'Days since the last order', sql: 'SELECT customer_id, ordered,\n       ordered - lag(ordered) OVER (PARTITION BY customer_id ORDER BY ordered) AS days\nFROM orders;' },
   ],
+  busy: [
+    { name: 'The plan of a query (EXPLAIN)', sql: "EXPLAIN (ANALYZE, BUFFERS)\nSELECT pnr, amount\nFROM booking\nWHERE day = '2026-03-01'\nORDER BY amount DESC\nLIMIT 5;" },
+    { name: 'A search before and after an index', sql: 'EXPLAIN ANALYZE\nSELECT * FROM booking WHERE pid = 1234;\n\nCREATE INDEX ON booking (pid);\n\nEXPLAIN ANALYZE\nSELECT * FROM booking WHERE pid = 1234;' },
+    { name: 'A wrong guess: a function on the column', sql: 'EXPLAIN ANALYZE\nSELECT count(*)\nFROM booking\nWHERE EXTRACT(year FROM day) = 2026;' },
+    { name: 'Trains from Delhi and what goes back', sql: "SELECT a.train_no, a.name, a.to_city, b.train_no AS back\nFROM train a\nJOIN train b ON b.from_city = a.to_city\n            AND b.to_city = a.from_city\nWHERE a.from_city = 'Delhi'\nORDER BY a.train_no;" },
+  ],
 }

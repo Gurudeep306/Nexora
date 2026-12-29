@@ -315,9 +315,13 @@ Exactly those that were typed, the quote included.
 
 ```python
 # wrong
-db.execute("… WHERE login = '" + name + "'")
+db.execute(
+  "… WHERE login = '"
+  + name + "'")
 # right
-db.execute("… WHERE login = %s", (name,))
+db.execute(
+  "… WHERE login = %s",
+  (name,))
 ```
 
 ::::example{#ex-clean level="medium" title="Is doubling the quotes enough?" depth="quick"}

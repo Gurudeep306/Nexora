@@ -1,0 +1,37 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "The last journey of each passenger",
+ "data": {
+  "db": "busy",
+  "asks": {
+   "x00": "CREATE INDEX ON booking (pid)",
+   "x01": "VACUUM ANALYZE",
+   "r0": "SELECT * FROM look($q$SELECT pid, pnr FROM booking b\nWHERE pid <= 20 AND day = (\n  SELECT max(day)\n  FROM booking x\n  WHERE x.pid = b.pid)$q$)",
+   "r1": "SELECT * FROM look($q$SELECT DISTINCT ON (pid)\n       pid, pnr\nFROM booking\nWHERE pid <= 20\nORDER BY pid, day DESC$q$)"
+  },
+  "start": "20 passengers, six bookings each. There is an index on pid.",
+  "show": "pages",
+  "plans": [
+   {
+    "name": "max(day) for each row",
+    "ask": "r0",
+    "sql": "SELECT pid, pnr FROM booking b\nWHERE pid <= 20 AND day = (\n  SELECT max(day)\n  FROM booking x\n  WHERE x.pid = b.pid)",
+    "end": [
+     "120 small searches",
+     "For each of the 120 bookings the six bookings of the passenger were looked up again."
+    ]
+   },
+   {
+    "name": "DISTINCT ON",
+    "ask": "r1",
+    "sql": "SELECT DISTINCT ON (pid)\n       pid, pnr\nFROM booking\nWHERE pid <= 20\nORDER BY pid, day DESC",
+    "end": [
+     "Each booking was read once",
+     "Sorted by passenger, newest first. DISTINCT ON keeps the first of each."
+    ]
+   }
+  ],
+  "label": "Written as"
+ }
+}

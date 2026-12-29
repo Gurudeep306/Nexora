@@ -1,0 +1,1018 @@
+[
+ {
+  "id": "nx-sql-12-01-s01",
+  "title": "Read for nothing",
+  "level": "easy",
+  "db": "empty",
+  "tags": [
+   "Plan"
+  ],
+  "setup": "CREATE TABLE step (id text PRIMARY KEY, parent text, node text, guess integer, came integer, loops integer, ms integer, removed integer);\nINSERT INTO step VALUES\n  ('p',    NULL,  'Sort',                    2, 40,  1, 912, 0),\n  ('p0',   'p',   'Nested Loop',             2, 40,  1, 910, 0),\n  ('p00',  'p0',  'Index Scan on passenger', 2, 40,  1,  10, 0),\n  ('p01',  'p0',  'Aggregate',               1,  1, 40,  22, 0),\n  ('p010', 'p01', 'Seq Scan on booking',     6,  6, 40,  20, 23994);",
+  "ask": "A plan is stored in `step`, one row for each step. `parent` is the step above. `guess`, `came`, `removed` and `ms` are for **one round**, `ms` contains the steps below. Show `id`, `node` and `removed` of the steps that threw away at least ten times as many rows as they gave (`came`). Most removed first.",
+  "hints": [
+   "Compare the two columns of the same row: `removed >= 10 * came`.",
+   "A step that removed nothing must not appear, even if `came` is 0."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT id, node, removed\nFROM step\nWHERE removed >= 10 * came\n  AND removed > 0\nORDER BY removed DESC;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT id, node, removed FROM step WHERE removed > 0 ORDER BY removed DESC",
+    "why": "Each filter throws something away. The question is how much more than it keeps."
+   },
+   {
+    "sql": "SELECT id, node, removed FROM step WHERE removed >= 10 * came ORDER BY removed DESC",
+    "why": "A step with 0 rows and nothing removed also passes: 0 >= 0."
+   },
+   {
+    "sql": "SELECT id, node, removed FROM step WHERE came > 0 AND removed >= 10 * came ORDER BY removed DESC",
+    "why": "A step that read a lot and kept nothing is the worst of all. It must appear."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a small filter",
+    "sql": "UPDATE step SET removed = 50 WHERE id = 'p00';"
+   },
+   {
+    "name": "no row at all",
+    "sql": "UPDATE step SET came = 0, removed = 24000 WHERE id = 'p010'; UPDATE step SET came = 0 WHERE id = 'p01';"
+   }
+  ],
+  "ordered": true
+ },
+ {
+  "id": "nx-sql-12-01-s02",
+  "title": "Which tables are big?",
+  "level": "easy",
+  "db": "busy",
+  "tags": [
+   "pg_class"
+  ],
+  "setup": "ANALYZE;",
+  "ask": "Before you look at plans, find the big tables. PostgreSQL lists everything that has pages in `pg_class`. Show `relname` and `relpages` of all **tables** in the schema `public` with more than 10 pages, the biggest first.",
+  "hints": [
+   "Indexes stand in `pg_class` too. For a table `relkind` is `'r'`.",
+   "The schema: `relnamespace = 'public'::regnamespace`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT relname, relpages\nFROM pg_class\nWHERE relkind = 'r'\n  AND relnamespace = 'public'::regnamespace\n  AND relpages > 10\nORDER BY relpages DESC;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT relname, relpages FROM pg_class WHERE relnamespace = 'public'::regnamespace AND relpages > 10 ORDER BY relpages DESC",
+    "why": "`booking_pkey` is an index, not a table."
+   },
+   {
+    "sql": "SELECT relname, relpages FROM pg_class WHERE relkind = 'r' AND relpages > 10 ORDER BY relpages DESC",
+    "why": "PostgreSQL’s own tables, such as `pg_proc`, are in the list. Look only at `public`."
+   },
+   {
+    "sql": "SELECT relname, relpages FROM pg_class WHERE relkind = 'r' AND relnamespace = 'public'::regnamespace ORDER BY relpages DESC",
+    "why": "`train` has one page. More than 10 were asked for."
+   }
+  ],
+  "cases": [
+   {
+    "name": "without the bookings",
+    "sql": "DROP TABLE booking;"
+   }
+  ],
+  "ordered": true
+ },
+ {
+  "id": "nx-sql-12-01-s03",
+  "title": "Be the planner",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "CASE"
+  ],
+  "setup": "CREATE TABLE wish (id integer PRIMARY KEY, few integer, many integer, has_index boolean);\nINSERT INTO wish VALUES (1, 5, 4000, true), (2, 24000, 4000, true), (3, 100, 1000, false), (4, 1, 900, false), (5, 500, 1000, true);",
+  "ask": "`wish (id, few, many, has_index)` holds joins: `few` rows on the outside, `many` inside, and whether an index leads to the inside. A nested loop with an index costs `3 * few`. A hash join costs `few + many`. Without an index the loop costs `few * many`. Show `id`, `way` (`'loop'` or `'hash'`) and the smaller `cost`, by `id`. If both cost the same, take `'loop'`.",
+  "hints": [
+   "First work out both costs, in a subquery or a CTE.",
+   "`least(a, b)` gives the smaller one."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH c AS (\n  SELECT id,\n         CASE WHEN has_index THEN 3 * few\n              ELSE few * many END AS loop,\n         few + many AS hash\n  FROM wish\n)\nSELECT id,\n       CASE WHEN loop <= hash THEN 'loop' ELSE 'hash' END AS way,\n       least(loop, hash) AS cost\nFROM c\nORDER BY id;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT id, CASE WHEN has_index THEN 'loop' ELSE 'hash' END AS way, CASE WHEN has_index THEN 3 * few ELSE few + many END AS cost FROM wish ORDER BY id",
+    "why": "An index alone does not decide. With 24,000 rows outside, the many searches cost more than a hash table."
+   },
+   {
+    "sql": "SELECT id, CASE WHEN 3 * few <= few + many THEN 'loop' ELSE 'hash' END AS way, least(3 * few, few + many) AS cost FROM wish ORDER BY id",
+    "why": "Where there is no index, the loop goes through all rows: `few * many`."
+   },
+   {
+    "sql": "WITH c AS (SELECT id, CASE WHEN has_index THEN 3 * few ELSE few * many END AS loop, few + many AS hash FROM wish) SELECT id, CASE WHEN loop < hash THEN 'loop' ELSE 'hash' END AS way, least(loop, hash) AS cost FROM c ORDER BY id",
+    "why": "If both cost the same, the loop was asked for."
+   }
+  ],
+  "cases": [
+   {
+    "name": "other wishes",
+    "sql": "DELETE FROM wish; INSERT INTO wish VALUES (1, 1, 50, false), (2, 2, 2, false), (3, 2, 3, false), (4, 1000, 100, true);"
+   }
+  ],
+  "ordered": true
+ },
+ {
+  "id": "nx-sql-12-01-s04",
+  "title": "How many rows will the join give?",
+  "level": "hard",
+  "db": "empty",
+  "tags": [
+   "Join",
+   "GROUP BY"
+  ],
+  "setup": "CREATE TABLE a (k integer);\nCREATE TABLE b (k integer);\nINSERT INTO a VALUES (1), (1), (2), (3), (NULL);\nINSERT INTO b VALUES (1), (1), (1), (2), (4), (NULL);",
+  "ask": "Tables `a(k)` and `b(k)` hold the same key several times. Work out how many rows `a JOIN b USING (k)` gives, **without** joining row by row: count each key in both tables first, then multiply. One number, called `n`. If nothing fits, it is 0.",
+  "hints": [
+   "Key 1 stands twice in `a` and three times in `b`: 2 × 3 rows.",
+   "Group each table, join the groups, and add up the products.",
+   "`sum` over no rows is `NULL`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT coalesce(sum(x.n * y.n), 0) AS n\nFROM (SELECT k, count(*) AS n FROM a GROUP BY k) x\nJOIN (SELECT k, count(*) AS n FROM b GROUP BY k) y\n  USING (k);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT (SELECT count(*) FROM a) * (SELECT count(*) FROM b) AS n",
+    "why": "That is the cross join: each row with each row."
+   },
+   {
+    "sql": "SELECT count(*) AS n FROM (SELECT DISTINCT k FROM a) x JOIN (SELECT DISTINCT k FROM b) y USING (k)",
+    "why": "This counts the keys that fit. A key that stands 2 and 3 times gives 6 rows."
+   },
+   {
+    "sql": "SELECT sum(x.n * y.n) AS n FROM (SELECT k, count(*) AS n FROM a GROUP BY k) x JOIN (SELECT k, count(*) AS n FROM b GROUP BY k) y USING (k)",
+    "why": "If no key fits, this gives `NULL`, not 0."
+   }
+  ],
+  "cases": [
+   {
+    "name": "nothing fits",
+    "sql": "DELETE FROM b WHERE k < 4;"
+   },
+   {
+    "name": "more of the same",
+    "sql": "INSERT INTO a VALUES (4), (4); INSERT INTO b VALUES (4);"
+   }
+  ],
+  "uses": [
+   "group"
+  ]
+ },
+ {
+  "id": "nx-sql-12-01-s05",
+  "title": "Guess like PostgreSQL",
+  "level": "medium",
+  "db": "busy",
+  "tags": [
+   "Statistics"
+  ],
+  "ask": "If PostgreSQL only knew how many different values `status` has, it would expect the same number of bookings for each of them. Show `status`, this `expected` number (all rows divided by the number of different values, as `integer`) and the real number `came`. Most first.",
+  "hints": [
+   "Two numbers for the whole table: `count(*)` and `count(DISTINCT status)`.",
+   "They can come from a subquery without an outer column. It runs once."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT status,\n       (SELECT count(*) / count(DISTINCT status)\n        FROM booking)::integer AS expected,\n       count(*) AS came\nFROM booking\nGROUP BY status\nORDER BY came DESC;"
+   },
+   {
+    "sql": "WITH g AS (\n  SELECT status, count(*) AS came\n  FROM booking\n  GROUP BY status\n)\nSELECT status,\n       (sum(came) OVER () / count(*) OVER ())::integer AS expected,\n       came\nFROM g\nORDER BY came DESC;",
+    "name": "The table is read once",
+    "note": "The window works on the three groups only."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT status, (count(*) / count(DISTINCT status))::integer AS expected, count(*) AS came FROM booking GROUP BY status ORDER BY came DESC",
+    "why": "Inside `GROUP BY` both counts see only their own group. So `expected` is the same as `came`."
+   },
+   {
+    "sql": "SELECT status, (SELECT count(*) FROM booking)::integer AS expected, count(*) AS came FROM booking GROUP BY status ORDER BY came DESC",
+    "why": "Divide by the number of different values."
+   }
+  ],
+  "cases": [
+   {
+    "name": "only two values",
+    "sql": "DELETE FROM booking WHERE status = 'WL';"
+   }
+  ],
+  "ordered": true
+ },
+ {
+  "id": "nx-sql-12-01-s06",
+  "title": "Find the first wrong guess",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "Plan"
+  ],
+  "setup": "CREATE TABLE step (id text PRIMARY KEY, parent text, node text, guess integer, came integer, loops integer, ms integer, removed integer);\nINSERT INTO step VALUES\n  ('p',    NULL,  'Sort',                    2, 40,  1, 912, 0),\n  ('p0',   'p',   'Nested Loop',             2, 40,  1, 910, 0),\n  ('p00',  'p0',  'Index Scan on passenger', 2, 40,  1,  10, 0),\n  ('p01',  'p0',  'Aggregate',               1,  1, 40,  22, 0),\n  ('p010', 'p01', 'Seq Scan on booking',     6,  6, 40,  20, 23994);",
+  "ask": "A plan is stored in `step`, one row for each step. `parent` is the step above. `guess`, `came`, `removed` and `ms` are for **one round**, `ms` contains the steps below. Find the **deepest** step (the longest `id`) whose guess is off by ten times or more, too high or too low. Count a 0 as 1. Show `id`, `node`, `guess` and `came` of this one step. If two are equally deep, take the smaller `id`.",
+  "hints": [
+   "`greatest(guess, came)` against `least(guess, came)`.",
+   "`ORDER BY length(id) DESC, id LIMIT 1`"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT id, node, guess, came\nFROM step\nWHERE greatest(guess, came, 1)\n      >= 10 * greatest(least(guess, came), 1)\nORDER BY length(id) DESC, id\nLIMIT 1;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT id, node, guess, came FROM step WHERE greatest(guess, came, 1) >= 10 * greatest(least(guess, came), 1) ORDER BY id LIMIT 1",
+    "why": "This is the top step. Its guess is wrong because one below was wrong."
+   },
+   {
+    "sql": "SELECT id, node, guess, came FROM step WHERE came >= 10 * guess ORDER BY length(id) DESC, id LIMIT 1",
+    "why": "A guess can also be ten times too **high**."
+   },
+   {
+    "sql": "SELECT id, node, guess, came FROM step ORDER BY length(id) DESC, id LIMIT 1",
+    "why": "The deepest step need not be wrong."
+   }
+  ],
+  "cases": [
+   {
+    "name": "too high",
+    "sql": "UPDATE step SET guess = 600, came = 5 WHERE id = 'p010';"
+   },
+   {
+    "name": "nothing came",
+    "sql": "UPDATE step SET guess = 12, came = 0 WHERE id = 'p01';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-12-01-s07",
+  "title": "All rounds together",
+  "level": "easy",
+  "db": "empty",
+  "tags": [
+   "Plan"
+  ],
+  "setup": "CREATE TABLE step (id text PRIMARY KEY, parent text, node text, guess integer, came integer, loops integer, ms integer, removed integer);\nINSERT INTO step VALUES\n  ('p',    NULL,  'Sort',                    2, 40,  1, 912, 0),\n  ('p0',   'p',   'Nested Loop',             2, 40,  1, 910, 0),\n  ('p00',  'p0',  'Index Scan on passenger', 2, 40,  1,  10, 0),\n  ('p01',  'p0',  'Aggregate',               1,  1, 40,  22, 0),\n  ('p010', 'p01', 'Seq Scan on booking',     6,  6, 40,  20, 23994);",
+  "ask": "A plan is stored in `step`, one row for each step. `parent` is the step above. `guess`, `came`, `removed` and `ms` are for **one round**, `ms` contains the steps below. Show for each step `id`, `node`, `rows_in_all` and `ms_in_all`: the numbers for all its rounds. The step with the most milliseconds first, equal ones by `id`.",
+  "hints": [
+   "Multiply by `loops`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT id, node,\n       came * loops AS rows_in_all,\n       ms * loops AS ms_in_all\nFROM step\nORDER BY ms_in_all DESC, id;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT id, node, came AS rows_in_all, ms AS ms_in_all FROM step ORDER BY ms_in_all DESC, id",
+    "why": "These are the numbers of one round."
+   },
+   {
+    "sql": "SELECT id, node, came AS rows_in_all, ms * loops AS ms_in_all FROM step ORDER BY ms_in_all DESC, id",
+    "why": "The rows are for one round as well."
+   }
+  ],
+  "cases": [
+   {
+    "name": "more rounds",
+    "sql": "UPDATE step SET loops = 41 WHERE id IN ('p01', 'p010');"
+   },
+   {
+    "name": "two are equal",
+    "sql": "UPDATE step SET ms = 910 WHERE id = 'p';"
+   }
+  ],
+  "ordered": true
+ },
+ {
+  "id": "nx-sql-12-01-s08",
+  "title": "Who really needs the time?",
+  "level": "hard",
+  "db": "empty",
+  "tags": [
+   "Plan",
+   "LEFT JOIN"
+  ],
+  "setup": "CREATE TABLE step (id text PRIMARY KEY, parent text, node text, guess integer, came integer, loops integer, ms integer, removed integer);\nINSERT INTO step VALUES\n  ('p',    NULL,  'Sort',                    2, 40,  1, 912, 0),\n  ('p0',   'p',   'Nested Loop',             2, 40,  1, 910, 0),\n  ('p00',  'p0',  'Index Scan on passenger', 2, 40,  1,  10, 0),\n  ('p01',  'p0',  'Aggregate',               1,  1, 40,  22, 0),\n  ('p010', 'p01', 'Seq Scan on booking',     6,  6, 40,  20, 23994);",
+  "ask": "A plan is stored in `step`, one row for each step. `parent` is the step above. `guess`, `came`, `removed` and `ms` are for **one round**, `ms` contains the steps below. The time of a step holds that of the steps **directly** below it. Show `id`, `node` and `own_ms`: all rounds of the step, minus all rounds of its children. The biggest first, equal ones by `id`.",
+  "hints": [
+   "Join `step` with itself: the child’s `parent` is the `id` of the step.",
+   "A step without children must stay: `LEFT JOIN`, and `coalesce` for the missing sum.",
+   "A step with two children gives two rows, so `GROUP BY`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT s.id, s.node,\n       s.ms * s.loops\n         - coalesce(sum(c.ms * c.loops), 0) AS own_ms\nFROM step s\nLEFT JOIN step c ON c.parent = s.id\nGROUP BY s.id\nORDER BY own_ms DESC, s.id;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT s.id, s.node, s.ms * s.loops - sum(c.ms * c.loops) AS own_ms FROM step s JOIN step c ON c.parent = s.id GROUP BY s.id ORDER BY own_ms DESC, s.id",
+    "why": "The steps without children are gone, and one of them is the slow one."
+   },
+   {
+    "sql": "SELECT s.id, s.node, s.ms * s.loops - coalesce(sum(c.ms), 0) AS own_ms FROM step s LEFT JOIN step c ON c.parent = s.id GROUP BY s.id ORDER BY own_ms DESC, s.id",
+    "why": "The children have rounds of their own."
+   },
+   {
+    "sql": "SELECT s.id, s.node, s.ms * s.loops - coalesce(sum(c.ms * c.loops), 0) AS own_ms FROM step s LEFT JOIN step c ON c.id LIKE s.id || '_%' GROUP BY s.id ORDER BY own_ms DESC, s.id",
+    "why": "Grandchildren are taken away twice: their time is in the children already."
+   }
+  ],
+  "cases": [
+   {
+    "name": "three children",
+    "sql": "INSERT INTO step VALUES ('p02', 'p0', 'Index Scan on train', 1, 1, 40, 1, 0); UPDATE step SET ms = 960 WHERE id = 'p0'; UPDATE step SET ms = 970 WHERE id = 'p';"
+   }
+  ],
+  "ordered": true
+ },
+ {
+  "id": "nx-sql-12-02-s01",
+  "title": "Make “My journeys” fast",
+  "level": "easy",
+  "db": "busy",
+  "tags": [
+   "CREATE INDEX"
+  ],
+  "ask": "Members look at their own journeys: `SELECT day, train_no FROM booking WHERE pid = …`. Today each look reads all 177 pages. Make one index so that at most 12 pages are touched.",
+  "hints": [
+   "Which column stands in the `WHERE`?",
+   "`CREATE INDEX ON table (column);`"
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE INDEX ON booking (pid);"
+   },
+   {
+    "sql": "CREATE INDEX ON booking (pid)\n  INCLUDE (day, train_no);",
+    "name": "Covering",
+    "note": "The two columns that are shown ride along. After a `VACUUM` the table need not be opened."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE INDEX ON booking (day, train_no);",
+    "why": "These columns are shown. But PostgreSQL has to **search** by `pid`."
+   },
+   {
+    "sql": "CREATE INDEX ON booking (day, pid);",
+    "why": "`pid` stands second. The bookings of one passenger are scattered over all days."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a passenger with many bookings",
+    "sql": "UPDATE booking SET pid = 77 WHERE pnr IN (11, 12, 13);"
+   }
+  ],
+  "probe": "ANALYZE;\nSELECT query, bool_or(node = 'Seq Scan') AS reads_all, max(pages) <= 12 AS few_pages FROM (SELECT 1 AS query, x.* FROM look($q$SELECT day, train_no FROM booking WHERE pid = 1234$q$) x UNION ALL SELECT 2 AS query, x.* FROM look($q$SELECT day, train_no FROM booking WHERE pid = 77$q$) x) p GROUP BY query ORDER BY query"
+ },
+ {
+  "id": "nx-sql-12-02-s02",
+  "title": "Foreign keys without an index",
+  "level": "hard",
+  "db": "railway",
+  "tags": [
+   "Catalog"
+  ],
+  "ask": "Find the foreign keys that nobody has given an index. Show `table_name` and `column_name` of each foreign key of **one** column in the schema `public` whose column is not the **first** column of any index of its table. Sort by both.",
+  "hints": [
+   "`pg_constraint` holds the foreign keys: `contype = 'f'`, `conrelid` is the table and `conkey` the list of its column numbers.",
+   "`pg_index` holds the indexes: `indrelid` is the table, `indkey[0]` the number of the first column.",
+   "The name of a column is in `pg_attribute`: `attrelid`, `attnum`, `attname`. `conrelid::regclass::text` is the name of the table."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT c.conrelid::regclass::text AS table_name,\n       a.attname::text AS column_name\nFROM pg_constraint c\nJOIN pg_attribute a ON a.attrelid = c.conrelid\n                   AND a.attnum = c.conkey[1]\nWHERE c.contype = 'f'\n  AND c.connamespace = 'public'::regnamespace\n  AND cardinality(c.conkey) = 1\n  AND NOT EXISTS (\n    SELECT 1 FROM pg_index i\n    WHERE i.indrelid = c.conrelid\n      AND i.indkey[0] = c.conkey[1]\n  )\nORDER BY 1, 2;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT c.conrelid::regclass::text AS table_name, a.attname::text AS column_name FROM pg_constraint c JOIN pg_attribute a ON a.attrelid = c.conrelid AND a.attnum = c.conkey[1] WHERE c.contype = 'f' AND c.connamespace = 'public'::regnamespace AND cardinality(c.conkey) = 1 ORDER BY 1, 2",
+    "why": "Some of these columns are the first column of the primary key. They have an index."
+   },
+   {
+    "sql": "SELECT c.conrelid::regclass::text AS table_name, a.attname::text AS column_name FROM pg_constraint c JOIN pg_attribute a ON a.attrelid = c.conrelid AND a.attnum = c.conkey[1] WHERE c.contype = 'f' AND c.connamespace = 'public'::regnamespace AND cardinality(c.conkey) = 1 AND NOT EXISTS (SELECT 1 FROM pg_index i WHERE i.indrelid = c.conrelid AND c.conkey[1] = ANY (i.indkey::int2[])) ORDER BY 1, 2",
+    "why": "A column in second place of an index is not served by it: think of the phone book."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one is repaired",
+    "sql": "CREATE INDEX ON booking (pid);"
+   },
+   {
+    "name": "only in second place",
+    "sql": "CREATE INDEX ON booking (seat_no, pid);"
+   }
+  ],
+  "ordered": true
+ },
+ {
+  "id": "nx-sql-12-02-s03",
+  "title": "One index for two conditions",
+  "level": "medium",
+  "db": "busy",
+  "tags": [
+   "Composite index"
+  ],
+  "ask": "The station asks for `count(*)` of the bookings of **one** train in a span of days: `WHERE train_no = … AND day >= … AND day < …`. Make **one** index whose entries for such a question stand in one block.",
+  "hints": [
+   "Which of the two columns is compared with `=`?",
+   "`CREATE INDEX ON booking (first, second);`"
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE INDEX ON booking (train_no, day);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE INDEX ON booking (day, train_no);",
+    "why": "The range stands first. Between the entries you want stand those of eleven other trains."
+   },
+   {
+    "sql": "CREATE INDEX ON booking (train_no);",
+    "why": "This finds all 2000 bookings of the train. The days must then be looked up in the table."
+   },
+   {
+    "sql": "CREATE INDEX ON booking (day);",
+    "why": "Now the days are found, but for all trains."
+   }
+  ],
+  "cases": [
+   {
+    "name": "no waiting list",
+    "sql": "DELETE FROM booking WHERE status = 'WL';"
+   }
+  ],
+  "probe": "SELECT count(*) FILTER (WHERE a1.attname = 'train_no' AND a2.attname = 'day') > 0 AS one_block,\n       string_agg(concat_ws(', ', a1.attname, a2.attname), '; ') AS sorted_by\nFROM pg_index i\nLEFT JOIN pg_attribute a1 ON a1.attrelid = i.indrelid AND a1.attnum = i.indkey[0]\nLEFT JOIN pg_attribute a2 ON a2.attrelid = i.indrelid AND i.indnkeyatts > 1 AND a2.attnum = i.indkey[1]\nWHERE i.indrelid = 'booking'::regclass AND NOT i.indisprimary"
+ },
+ {
+  "id": "nx-sql-12-02-s04",
+  "title": "Without sorting",
+  "level": "medium",
+  "db": "busy",
+  "tags": [
+   "ORDER BY",
+   "LIMIT"
+  ],
+  "ask": "A page shows the five **dearest** bookings of a train: `WHERE train_no = … ORDER BY amount DESC LIMIT 5`. Make one index so that the plan has no `Sort` and touches at most 12 pages.",
+  "hints": [
+   "The rows must come out of the index already sorted, within one train.",
+   "An index can be read backwards. So `DESC` need not be written."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE INDEX ON booking (train_no, amount);"
+   },
+   {
+    "sql": "CREATE INDEX ON booking (train_no, amount DESC);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE INDEX ON booking (train_no);",
+    "why": "It finds the 2000 bookings of the train. They still have to be sorted."
+   },
+   {
+    "sql": "CREATE INDEX ON booking (amount);",
+    "why": "Sorted, but over all trains: many others must be passed over until five are found."
+   }
+  ],
+  "cases": [
+   {
+    "name": "some are cancelled",
+    "sql": "DELETE FROM booking WHERE status = 'CAN';"
+   }
+  ],
+  "probe": "ANALYZE;\nSELECT query, bool_or(node LIKE '%Sort') AS sorts, max(pages) <= 12 AS few_pages FROM (SELECT 1 AS query, x.* FROM look($q$SELECT * FROM booking WHERE train_no = 29101 ORDER BY amount DESC LIMIT 5$q$) x UNION ALL SELECT 2 AS query, x.* FROM look($q$SELECT * FROM booking WHERE train_no = 29632 ORDER BY amount DESC LIMIT 5$q$) x) p GROUP BY query ORDER BY query"
+ },
+ {
+  "id": "nx-sql-12-02-s05",
+  "title": "The answer is in the index",
+  "level": "medium",
+  "db": "busy",
+  "tags": [
+   "INCLUDE"
+  ],
+  "ask": "`SELECT sum(amount) FROM booking WHERE pid = …` runs all day. Make one index on `booking` that finds the passenger **and** holds everything the query needs, so that the table need not be opened.",
+  "hints": [
+   "Search column first.",
+   "`CREATE INDEX ON … (…) INCLUDE (…);`"
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE INDEX ON booking (pid) INCLUDE (amount);"
+   },
+   {
+    "sql": "CREATE INDEX ON booking (pid, amount);",
+    "name": "As a second column",
+    "note": "It covers the query as well, and is also sorted by amount."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE INDEX ON booking (pid);",
+    "why": "It finds the rows. For the amount the table must be opened."
+   },
+   {
+    "sql": "CREATE INDEX ON booking (amount) INCLUDE (pid);",
+    "why": "It holds both, but is sorted by `amount`. The passenger cannot be found in it."
+   }
+  ],
+  "cases": [
+   {
+    "name": "fewer bookings",
+    "sql": "DELETE FROM booking WHERE pnr > 20000;"
+   }
+  ],
+  "probe": "SELECT bool_or(f.attname = 'pid') AS finds_passenger,\n       bool_or(f.attname = 'pid' AND EXISTS (SELECT 1 FROM pg_attribute x WHERE x.attrelid = i.indrelid AND x.attname = 'amount' AND x.attnum = ANY (i.indkey::int2[]))) AS covers\nFROM pg_index i\nJOIN pg_attribute f ON f.attrelid = i.indrelid AND f.attnum = i.indkey[0]\nWHERE i.indrelid = 'booking'::regclass AND i.indpred IS NULL"
+ },
+ {
+  "id": "nx-sql-12-02-s06",
+  "title": "At most one open order",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "Partial index",
+   "UNIQUE"
+  ],
+  "setup": "CREATE TABLE orders (id integer PRIMARY KEY, pid integer NOT NULL, paid boolean NOT NULL);\nINSERT INTO orders VALUES (1, 7, true), (2, 7, false), (3, 8, true);",
+  "ask": "In `orders (id, pid, paid)` a passenger may have any number of paid orders, but at most **one** that is not paid. Make one index that enforces this rule.",
+  "hints": [
+   "A unique index compares only the rows it holds.",
+   "`CREATE UNIQUE INDEX ON … (…) WHERE …;`"
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE UNIQUE INDEX ON orders (pid)\n  WHERE NOT paid;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE UNIQUE INDEX ON orders (pid, paid);",
+    "why": "Now a passenger may have only one **paid** order as well."
+   },
+   {
+    "sql": "CREATE INDEX ON orders (pid) WHERE NOT paid;",
+    "why": "Without `UNIQUE` it is fast, but forbids nothing."
+   }
+  ],
+  "cases": [
+   {
+    "name": "more passengers",
+    "sql": "INSERT INTO orders VALUES (4, 9, false);"
+   }
+  ],
+  "probe": "CREATE FUNCTION tries(s text) RETURNS text LANGUAGE plpgsql AS $$ BEGIN EXECUTE s; RETURN 'allowed'; EXCEPTION WHEN unique_violation THEN RETURN 'refused'; END $$;\nCREATE TEMP TABLE r AS SELECT 1 AS n, 'a second paid order of 7' AS what, tries('INSERT INTO orders VALUES (11, 7, true)') AS result;\nINSERT INTO r SELECT 2, 'a second open order of 7', tries('INSERT INTO orders VALUES (12, 7, false)');\nINSERT INTO r SELECT 3, 'a first open order of 8', tries('INSERT INTO orders VALUES (13, 8, false)');\nINSERT INTO r SELECT 4, 'two more paid orders of 8', tries('INSERT INTO orders VALUES (14, 8, true), (15, 8, true)');\nSELECT * FROM r ORDER BY n"
+ },
+ {
+  "id": "nx-sql-12-02-s07",
+  "title": "Same address, other capitals",
+  "level": "medium",
+  "db": "busy",
+  "tags": [
+   "Expression index",
+   "UNIQUE"
+  ],
+  "ask": "Two addresses that differ only in capital letters belong to the same person. Make **one** index on `passenger` that forbids such a second address and also makes the login fast: `WHERE lower(email) = …`.",
+  "hints": [
+   "The index should hold what the query compares.",
+   "`CREATE UNIQUE INDEX ON … (lower(…));`"
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE UNIQUE INDEX ON passenger (lower(email));"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE UNIQUE INDEX ON passenger (email);",
+    "why": "`Asha@…` and `asha@…` are two different texts for this index. And the login does not use it."
+   },
+   {
+    "sql": "CREATE INDEX ON passenger (lower(email));",
+    "why": "The login is fast. But a second address is still accepted."
+   }
+  ],
+  "cases": [
+   {
+    "name": "fewer passengers",
+    "sql": "DELETE FROM booking WHERE pid > 3000; DELETE FROM passenger WHERE pid > 3000;"
+   }
+  ],
+  "probe": "ANALYZE;\nCREATE FUNCTION tries(s text) RETURNS text LANGUAGE plpgsql AS $$ BEGIN EXECUTE s; RETURN 'allowed'; EXCEPTION WHEN unique_violation THEN RETURN 'refused'; END $$;\nSELECT (SELECT bool_or(node = 'Seq Scan') FROM look($q$SELECT pid FROM passenger WHERE lower(email) = 'kabir.verma7@mail.example'$q$)) AS login_reads_all,\n       tries($q$INSERT INTO passenger VALUES (5001, 'Kabir Verma', 'KABIR.verma7@mail.example', 'Delhi')$q$) AS same_address,\n       tries($q$INSERT INTO passenger VALUES (5002, 'New Person', 'new@mail.example', 'Delhi')$q$) AS new_address"
+ },
+ {
+  "id": "nx-sql-12-02-s08",
+  "title": "Let the index work",
+  "level": "medium",
+  "db": "busy",
+  "tags": [
+   "View",
+   "Range"
+  ],
+  "setup": "CREATE INDEX ON booking (booked_at);\nCREATE VIEW made_in_march AS\nSELECT pnr, booked_at FROM booking\nWHERE to_char(booked_at, 'YYYY-MM') = '2026-03';",
+  "ask": "There is an index on `booking (booked_at)`, but the view `made_in_march` cannot use it. Write the view again with `CREATE OR REPLACE VIEW made_in_march AS …`: the same rows (`pnr`, `booked_at` of all bookings **made** in March 2026), and no full read of the table.",
+  "hints": [
+   "The bare column must stand alone.",
+   "From the first of March, and **before** the first of April."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE OR REPLACE VIEW made_in_march AS\nSELECT pnr, booked_at\nFROM booking\nWHERE booked_at >= '2026-03-01'\n  AND booked_at < '2026-04-01';"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE OR REPLACE VIEW made_in_march AS SELECT pnr, booked_at FROM booking WHERE booked_at BETWEEN '2026-03-01' AND '2026-03-31';",
+    "why": "`'2026-03-31'` means midnight at the **beginning** of that day. The last day is missing."
+   },
+   {
+    "sql": "CREATE OR REPLACE VIEW made_in_march AS SELECT pnr, booked_at FROM booking WHERE date_trunc('month', booked_at) = '2026-03-01';",
+    "why": "Right rows, but again a function around the column."
+   },
+   {
+    "sql": "CREATE OR REPLACE VIEW made_in_march AS SELECT pnr, booked_at FROM booking WHERE booked_at >= '2026-03-01' AND booked_at <= '2026-04-01';",
+    "why": "A booking made exactly at midnight on the first of April gets in."
+   }
+  ],
+  "cases": [
+   {
+    "name": "exactly at midnight",
+    "sql": "UPDATE booking SET booked_at = '2026-04-01 00:00' WHERE pnr = 14000; UPDATE booking SET booked_at = '2026-03-01 00:00' WHERE pnr = 14001;"
+   }
+  ],
+  "probe": "ANALYZE;\nSELECT (SELECT count(*) FROM made_in_march) AS bookings, (SELECT sum(pnr) FROM made_in_march) AS sum_of_pnr,\n       (SELECT bool_or(node = 'Seq Scan') FROM look('SELECT * FROM made_in_march')) AS reads_all"
+ },
+ {
+  "id": "nx-sql-12-03-s01",
+  "title": "Seven days before",
+  "level": "easy",
+  "db": "busy",
+  "tags": [
+   "View",
+   "Index"
+  ],
+  "setup": "CREATE INDEX ON booking (day);\nCREATE VIEW last_ones AS\nSELECT pnr, day FROM booking\nWHERE day - 7 >= '2026-12-20';",
+  "ask": "A reminder goes out from seven days before the journey. The view `last_ones` (`pnr`, `day`) finds the journeys whose reminder day is the 20th of December 2026 or later. It cannot use the index on `day`. Write it again with `CREATE OR REPLACE VIEW last_ones AS …`: same rows, no full read.",
+  "hints": [
+   "`day - 7 >= x` is the same as `day >= x + 7`.",
+   "The 20th plus seven days is the 27th."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE OR REPLACE VIEW last_ones AS\nSELECT pnr, day FROM booking\nWHERE day >= '2026-12-27';"
+   },
+   {
+    "sql": "CREATE OR REPLACE VIEW last_ones AS\nSELECT pnr, day FROM booking\nWHERE day >= date '2026-12-20' + 7;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE OR REPLACE VIEW last_ones AS SELECT pnr, day FROM booking WHERE day >= '2026-12-13';",
+    "why": "Turned the wrong way. The 7 was taken away from `day`, so it is **added** on the other side."
+   },
+   {
+    "sql": "CREATE OR REPLACE VIEW last_ones AS SELECT pnr, day FROM booking WHERE day > '2026-12-27';",
+    "why": "`>=` stays `>=`. The 27th itself is missing."
+   },
+   {
+    "sql": "CREATE OR REPLACE VIEW last_ones AS SELECT pnr, day FROM booking WHERE day - date '2026-12-20' >= 7;",
+    "why": "Right rows, but there is still a sum on the column."
+   }
+  ],
+  "cases": [
+   {
+    "name": "more at the end",
+    "sql": "UPDATE booking SET day = '2026-12-27' WHERE pnr IN (50, 51); UPDATE booking SET day = '2026-12-26' WHERE pnr = 52;"
+   }
+  ],
+  "probe": "ANALYZE;\nSELECT (SELECT count(*) FROM last_ones) AS found, (SELECT sum(pnr) FROM last_ones) AS sum_of_pnr,\n       (SELECT bool_or(node = 'Seq Scan') FROM look('SELECT * FROM last_ones')) AS reads_all"
+ },
+ {
+  "id": "nx-sql-12-03-s02",
+  "title": "The tax and the index",
+  "level": "medium",
+  "db": "busy",
+  "tags": [
+   "View",
+   "Types"
+  ],
+  "setup": "CREATE INDEX ON booking (amount);\nCREATE VIEW dear AS\nSELECT pnr, amount FROM booking\nWHERE amount * 1.18 > 2570;",
+  "ask": "The view `dear` (`pnr`, `amount`) finds the bookings that cost more than 2570 with 18% tax. `amount` is an integer and has an index, which the view cannot use. Write it again with `CREATE OR REPLACE VIEW dear AS …`: same rows, no full read.",
+  "hints": [
+   "2570 / 1.18 = 2177.97. Look at its type, too.",
+   "A whole number is above 2177.97 exactly when it is above 2177."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE OR REPLACE VIEW dear AS\nSELECT pnr, amount FROM booking\nWHERE amount > 2177;"
+   },
+   {
+    "sql": "CREATE OR REPLACE VIEW dear AS\nSELECT pnr, amount FROM booking\nWHERE amount > floor(2570 / 1.18)::integer;",
+    "name": "The sum stays visible",
+    "note": "The cast is on the value, not on the column."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE OR REPLACE VIEW dear AS SELECT pnr, amount FROM booking WHERE amount > 2570 / 1.18;",
+    "why": "The rows are right. But the value is a `numeric`, so every amount is cast. Look at the `Filter` line of the plan."
+   },
+   {
+    "sql": "CREATE OR REPLACE VIEW dear AS SELECT pnr, amount FROM booking WHERE amount > 2178;",
+    "why": "Rounded up. An amount of exactly 2178 costs 2570.04 with tax and belongs to it."
+   },
+   {
+    "sql": "CREATE OR REPLACE VIEW dear AS SELECT pnr, amount FROM booking WHERE amount > 2570;",
+    "why": "The tax is gone."
+   }
+  ],
+  "cases": [
+   {
+    "name": "just over and just under",
+    "sql": "UPDATE booking SET amount = 2178 WHERE pnr = 10; UPDATE booking SET amount = 2177 WHERE pnr = 11;"
+   }
+  ],
+  "probe": "ANALYZE;\nSELECT (SELECT count(*) FROM dear) AS found, (SELECT sum(pnr) FROM dear) AS sum_of_pnr,\n       (SELECT bool_or(node = 'Seq Scan') FROM look('SELECT * FROM dear')) AS reads_all"
+ },
+ {
+  "id": "nx-sql-12-03-s03",
+  "title": "Replace the loop",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "Join"
+  ],
+  "ask": "A program asks for the waiting bookings, and then, for each of them, for the name of the passenger and the name of the train. Write **one** query that gives `pnr`, `passenger` and `train` of all bookings with `status = 'WL'`, by `pnr`.",
+  "hints": [
+   "Two joins, one for each question of the loop.",
+   "Both names are called `name`, so give them new ones with `AS`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT b.pnr, p.name AS passenger, t.name AS train\nFROM booking b\nJOIN passenger p ON p.pid = b.pid\nJOIN train t ON t.train_no = b.train_no\nWHERE b.status = 'WL'\nORDER BY b.pnr;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT b.pnr, p.name AS passenger, t.name AS train FROM booking b JOIN passenger p ON p.pid = b.pid JOIN train t ON t.train_no = b.train_no ORDER BY b.pnr",
+    "why": "Only the waiting ones were asked for."
+   },
+   {
+    "sql": "SELECT b.pnr, p.name AS passenger, t.name AS train FROM booking b, passenger p, train t WHERE b.pid = p.pid AND b.status = 'WL' ORDER BY b.pnr",
+    "why": "The condition for `train` is missing: each booking is joined with every train."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one more is waiting",
+    "sql": "INSERT INTO booking VALUES (4120, 8, 29102, '2027-01-17', NULL, 'WL');"
+   }
+  ],
+  "ordered": true
+ },
+ {
+  "id": "nx-sql-12-03-s04",
+  "title": "The whole list at once",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Array",
+   "LEFT JOIN"
+  ],
+  "ask": "Another system sends the passenger numbers 5, 8, 2 and 99. Give `pid` and `bookings` (how many bookings, 0 if none) for each number of the list, also for numbers that do not exist, **in the order of the list**. One query.",
+  "hints": [
+   "`unnest(ARRAY[5, 8, 2, 99]) WITH ORDINALITY AS l(pid, place)` makes a table of the list.",
+   "Then `LEFT JOIN booking`, and count a column of `booking`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT l.pid, count(b.pnr) AS bookings\nFROM unnest(ARRAY[5, 8, 2, 99])\n     WITH ORDINALITY AS l(pid, place)\nLEFT JOIN booking b ON b.pid = l.pid\nGROUP BY l.pid, l.place\nORDER BY l.place;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT pid, count(*) AS bookings FROM booking WHERE pid = ANY (ARRAY[5, 8, 2, 99]) GROUP BY pid ORDER BY pid",
+    "why": "Numbers without a booking are missing, and the order is not that of the list."
+   },
+   {
+    "sql": "SELECT l.pid, count(*) AS bookings FROM unnest(ARRAY[5, 8, 2, 99]) WITH ORDINALITY AS l(pid, place) LEFT JOIN booking b ON b.pid = l.pid GROUP BY l.pid, l.place ORDER BY l.place",
+    "why": "`count(*)` counts the empty partner as 1. Count `b.pnr`."
+   },
+   {
+    "sql": "SELECT l.pid, count(b.pnr) AS bookings FROM unnest(ARRAY[5, 8, 2, 99]) AS l(pid) LEFT JOIN booking b ON b.pid = l.pid GROUP BY l.pid ORDER BY l.pid",
+    "why": "The numbers are right, the order is not. Keep the place in the list."
+   }
+  ],
+  "cases": [
+   {
+    "name": "8 books, 5 cancels all",
+    "sql": "INSERT INTO booking VALUES (4120, 8, 29102, '2027-01-17', NULL, 'WL'); DELETE FROM payment WHERE pnr IN (4108, 4109, 4110); DELETE FROM booking WHERE pid = 5;"
+   }
+  ],
+  "ordered": true
+ },
+ {
+  "id": "nx-sql-12-03-s05",
+  "title": "The next page",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Keyset"
+  ],
+  "ask": "The bookings are shown sorted by `day`, then `pnr`, four on a page. The last row of the page is `day = '2027-01-16'`, `pnr = 4107`. Show `day` and `pnr` of the **next four**, without `OFFSET`.",
+  "hints": [
+   "Compare the pair: `(day, pnr) > (…, …)`.",
+   "The same `ORDER BY`, and `LIMIT 4`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT day, pnr\nFROM booking\nWHERE (day, pnr) > ('2027-01-16', 4107)\nORDER BY day, pnr\nLIMIT 4;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT day, pnr FROM booking WHERE day >= '2027-01-16' AND pnr > 4107 ORDER BY day, pnr LIMIT 4",
+    "why": "A later day with a smaller number is lost: 4106 travels on the 18th."
+   },
+   {
+    "sql": "SELECT day, pnr FROM booking WHERE day > '2027-01-16' ORDER BY day, pnr LIMIT 4",
+    "why": "The rest of the 16th is skipped."
+   },
+   {
+    "sql": "SELECT day, pnr FROM booking WHERE pnr > 4107 ORDER BY day, pnr LIMIT 4",
+    "why": "The list is not sorted by `pnr` alone. Bookings from before that day come back."
+   }
+  ],
+  "cases": [
+   {
+    "name": "some are gone",
+    "sql": "DELETE FROM payment WHERE pnr IN (4108, 4109); DELETE FROM booking WHERE pnr IN (4108, 4109);"
+   }
+  ],
+  "avoid": [
+   "offset"
+  ],
+  "ordered": true
+ },
+ {
+  "id": "nx-sql-12-03-s06",
+  "title": "Yes or no, for each train",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "EXISTS"
+  ],
+  "ask": "Show `train_no` and `waiting` for every train: `true` if at least one of its bookings has the status `'WL'`, else `false`. By `train_no`. Do not count.",
+  "hints": [
+   "`EXISTS (…)` is a value and may stand in the `SELECT` list."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT t.train_no,\n       EXISTS (\n         SELECT 1 FROM booking b\n         WHERE b.train_no = t.train_no\n           AND b.status = 'WL'\n       ) AS waiting\nFROM train t\nORDER BY t.train_no;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT t.train_no, EXISTS (SELECT 1 FROM booking b WHERE b.status = 'WL') AS waiting FROM train t ORDER BY t.train_no",
+    "why": "The subquery does not look at the train outside. So it says the same for all of them."
+   },
+   {
+    "sql": "SELECT DISTINCT b.train_no, b.status = 'WL' AS waiting FROM booking b ORDER BY b.train_no",
+    "why": "Trains without a booking are missing, and a train with both kinds appears twice."
+   }
+  ],
+  "cases": [
+   {
+    "name": "nobody waits",
+    "sql": "UPDATE booking SET status = 'CAN' WHERE status = 'WL';"
+   }
+  ],
+  "avoid": [
+   "count"
+  ],
+  "uses": [
+   "exists"
+  ],
+  "ordered": true
+ },
+ {
+  "id": "nx-sql-12-03-s07",
+  "title": "Twelve averages are enough",
+  "level": "hard",
+  "db": "busy",
+  "tags": [
+   "View",
+   "GROUP BY"
+  ],
+  "setup": "CREATE VIEW above_usual AS\nSELECT b.pnr, b.train_no, b.amount\nFROM booking b\nWHERE b.pnr <= 40\n  AND b.amount > (SELECT avg(x.amount) FROM booking x\n                  WHERE x.train_no = b.train_no);",
+  "ask": "The view `above_usual` (`pnr`, `train_no`, `amount`) finds, among the bookings with `pnr <= 40`, those that cost more than the average of **all** bookings of their train. It touches 7000 pages. Write it again with `CREATE OR REPLACE VIEW above_usual AS …`: same rows, at most 400 pages.",
+  "hints": [
+   "The average depends only on the train. Work out twelve averages in a subquery with `GROUP BY train_no`.",
+   "Join them with `booking`.",
+   "The condition `pnr <= 40` belongs outside: the average is over all bookings."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE OR REPLACE VIEW above_usual AS\nSELECT b.pnr, b.train_no, b.amount\nFROM booking b\nJOIN (\n  SELECT train_no, avg(amount) AS usual\n  FROM booking\n  GROUP BY train_no\n) t ON t.train_no = b.train_no\nWHERE b.pnr <= 40\n  AND b.amount > t.usual;"
+   },
+   {
+    "sql": "CREATE OR REPLACE VIEW above_usual AS\nSELECT pnr, train_no, amount\nFROM (\n  SELECT pnr, train_no, amount,\n         avg(amount) OVER (PARTITION BY train_no) AS usual\n  FROM booking\n) t\nWHERE pnr <= 40\n  AND amount > usual;",
+    "name": "A window",
+    "note": "The filter stands outside, so that the window sees all rows."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE OR REPLACE VIEW above_usual AS SELECT pnr, train_no, amount FROM (SELECT pnr, train_no, amount, avg(amount) OVER (PARTITION BY train_no) AS usual FROM booking WHERE pnr <= 40) t WHERE amount > usual;",
+    "why": "The filter came too early: this is the average of the first 40 bookings only."
+   },
+   {
+    "sql": "CREATE OR REPLACE VIEW above_usual AS SELECT pnr, train_no, amount FROM booking WHERE pnr <= 40 AND amount > (SELECT avg(amount) FROM booking);",
+    "why": "One average for all trains. Each train has its own."
+   },
+   {
+    "sql": "CREATE OR REPLACE VIEW above_usual AS SELECT b.pnr, b.train_no, b.amount FROM booking b JOIN booking x ON x.train_no = b.train_no WHERE b.pnr <= 40 GROUP BY b.pnr HAVING b.amount >= avg(x.amount) - 200;",
+    "why": "This also lets in bookings below the average."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one train became dear",
+    "sql": "UPDATE booking SET amount = amount + 900 WHERE train_no = 29101 AND pnr > 40;"
+   }
+  ],
+  "probe": "ANALYZE;\nSELECT (SELECT count(*) FROM above_usual) AS found, (SELECT sum(pnr) FROM above_usual) AS sum_of_pnr,\n       (SELECT max(pages) <= 400 FROM look('SELECT * FROM above_usual')) AS few_pages"
+ },
+ {
+  "id": "nx-sql-12-03-s08",
+  "title": "The last journey, nobody lost",
+  "level": "hard",
+  "db": "railway",
+  "tags": [
+   "DISTINCT ON",
+   "LEFT JOIN"
+  ],
+  "ask": "Show for **every** passenger `pid`, `day` and `train_no` of the last journey that was not cancelled. Two on the same day: the higher `pnr` counts. Without a journey both are `NULL`. By `pid`, one row for each passenger.",
+  "hints": [
+   "`DISTINCT ON (p.pid)` keeps the first row of each passenger in the given order.",
+   "In PostgreSQL `NULL` comes first with `DESC`. Here a passenger has either journeys or one empty partner, so it does not matter.",
+   "`status <> 'CAN'` belongs into the `ON`. In the `WHERE` it would drop the empty partners."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT DISTINCT ON (p.pid)\n       p.pid, b.day, b.train_no\nFROM passenger p\nLEFT JOIN booking b\n       ON b.pid = p.pid AND b.status <> 'CAN'\nORDER BY p.pid, b.day DESC, b.pnr DESC;"
+   },
+   {
+    "sql": "SELECT p.pid, b.day, b.train_no\nFROM passenger p\nLEFT JOIN (\n  SELECT pid, day, train_no,\n         row_number() OVER (\n           PARTITION BY pid ORDER BY day DESC, pnr DESC) AS place\n  FROM booking\n  WHERE status <> 'CAN'\n) b ON b.pid = p.pid AND b.place = 1\nORDER BY p.pid;",
+    "name": "row_number",
+    "note": "Works in every database."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT DISTINCT ON (p.pid) p.pid, b.day, b.train_no FROM passenger p LEFT JOIN booking b ON b.pid = p.pid WHERE b.status <> 'CAN' ORDER BY p.pid, b.day DESC, b.pnr DESC",
+    "why": "`NULL <> 'CAN'` is not true: passengers without a journey are dropped by the `WHERE`."
+   },
+   {
+    "sql": "SELECT DISTINCT ON (p.pid) p.pid, b.day, b.train_no FROM passenger p LEFT JOIN booking b ON b.pid = p.pid ORDER BY p.pid, b.day DESC, b.pnr DESC",
+    "why": "Cancelled journeys count here as well."
+   },
+   {
+    "sql": "SELECT p.pid, b.day, b.train_no FROM passenger p LEFT JOIN booking b ON b.pid = p.pid AND b.status <> 'CAN' AND b.day = (SELECT max(day) FROM booking x WHERE x.pid = p.pid AND x.status <> 'CAN') ORDER BY p.pid",
+    "why": "With two journeys on the last day the passenger appears twice."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two on one day",
+    "sql": "INSERT INTO run VALUES (29311, '2027-01-20', 0); INSERT INTO booking VALUES (4120, 5, 29311, '2027-01-20', NULL, 'WL');"
+   },
+   {
+    "name": "the last one is cancelled",
+    "sql": "UPDATE booking SET status = 'CAN', seat_no = NULL WHERE pnr = 4103;"
+   }
+  ],
+  "ordered": true
+ }
+]

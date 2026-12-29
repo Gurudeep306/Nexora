@@ -1,0 +1,32 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "One seat, one valid booking",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE seat (pnr integer PRIMARY KEY, train text, no integer, status text);\nINSERT INTO seat VALUES (1, 'A', 12, 'CAN'), (2, 'A', 13, 'CNF');",
+  "script": [
+   "CREATE UNIQUE INDEX ON seat (train, no)\nWHERE status = 'CNF'",
+   "INSERT INTO seat VALUES (3, 'A', 12, 'CNF')",
+   "INSERT INTO seat VALUES (4, 'A', 12, 'CNF')"
+  ],
+  "watch": {
+   "seat": "SELECT * FROM seat ORDER BY pnr"
+  },
+  "start": "A seat may be cancelled many times, but only one booking of it may be valid.",
+  "say": [
+   [
+    "A rule for some of the rows",
+    "Cancelled bookings are not in the index, so they do not count."
+   ],
+   [
+    "Seat 12 again",
+    "The first booking of it was cancelled. This is allowed."
+   ],
+   [
+    "And once more",
+    "Refused, also if two people press the button at the same moment."
+   ]
+  ]
+ }
+}

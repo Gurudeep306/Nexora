@@ -1,0 +1,35 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "Made many, then made one again",
+ "data": {
+  "db": "busy",
+  "asks": {
+   "r0": "SELECT * FROM look($q$SELECT DISTINCT p.pid, p.name\nFROM passenger p\nJOIN booking b USING (pid)$q$)",
+   "r1": "SELECT * FROM look($q$SELECT p.pid, p.name\nFROM passenger p\nWHERE EXISTS (\n  SELECT 1 FROM booking b\n  WHERE b.pid = p.pid)$q$)"
+  },
+  "start": "Who has ever booked? Each passenger once.",
+  "show": "rows",
+  "plans": [
+   {
+    "name": "JOIN and DISTINCT",
+    "ask": "r0",
+    "sql": "SELECT DISTINCT p.pid, p.name\nFROM passenger p\nJOIN booking b USING (pid)",
+    "end": [
+     "24,000 rows for 4000 names",
+     "The join makes six rows for each passenger. DISTINCT throws five of them away."
+    ]
+   },
+   {
+    "name": "EXISTS",
+    "ask": "r1",
+    "sql": "SELECT p.pid, p.name\nFROM passenger p\nWHERE EXISTS (\n  SELECT 1 FROM booking b\n  WHERE b.pid = p.pid)",
+    "end": [
+     "No doubles were made",
+     "The passenger numbers are made unique first, then joined: 4000 rows, not 24,000. The query also says better what is meant."
+    ]
+   }
+  ],
+  "label": "Written as"
+ }
+}

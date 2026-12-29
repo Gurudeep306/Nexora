@@ -1,0 +1,38 @@
+{
+ "kind": "sql",
+ "view": "plans/tree",
+ "title": "Numbers from yesterday",
+ "data": {
+  "db": "busy",
+  "setup": "CREATE TABLE import AS SELECT * FROM booking WHERE pnr <= 100;",
+  "asks": {
+   "load": "INSERT INTO import SELECT * FROM booking WHERE pnr > 100",
+   "r0": "SELECT * FROM look($q$SELECT * FROM import WHERE day >= '2026-01-01'$q$)",
+   "v": "ANALYZE import",
+   "r1": "SELECT * FROM look($q$SELECT * FROM import WHERE day >= '2026-01-01'$q$)"
+  },
+  "start": "The table import had 100 rows when its numbers were collected. Then 23,900 rows were loaded.",
+  "show": "guess",
+  "label": "When",
+  "plans": [
+   {
+    "name": "after loading",
+    "ask": "r0",
+    "sql": "SELECT * FROM import\nWHERE day >= '2026-01-01'",
+    "end": [
+     "The picture is old",
+     "PostgreSQL sees that the file has grown, but not what the new rows hold."
+    ]
+   },
+   {
+    "name": "after ANALYZE",
+    "ask": "r1",
+    "sql": "ANALYZE import;\n\nSELECT * FROM import\nWHERE day >= '2026-01-01'",
+    "end": [
+     "Fresh numbers, a good guess",
+     "PostgreSQL does this by itself after a while. After a big load, do it at once."
+    ]
+   }
+  ]
+ }
+}

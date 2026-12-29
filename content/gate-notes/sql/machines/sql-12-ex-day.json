@@ -1,0 +1,52 @@
+{
+ "kind": "sql",
+ "view": "plans/pages",
+ "title": "The bookings of one day",
+ "data": {
+  "db": "busy",
+  "asks": {
+   "v": "VACUUM ANALYZE",
+   "size": "SELECT pg_relation_size('booking') / 8192 AS pages",
+   "p0": "SELECT * FROM look($q$SELECT * FROM booking\nWHERE day = '2026-03-01'$q$)",
+   "r0": "SELECT DISTINCT (ctid::text::point)[0]::int AS page FROM booking ORDER BY 1",
+   "u0": "SELECT DISTINCT (ctid::text::point)[0]::int AS page FROM booking WHERE day = '2026-03-01' ORDER BY 1",
+   "x10": "CREATE INDEX ON booking (day)",
+   "p1": "SELECT * FROM look($q$SELECT * FROM booking\nWHERE day = '2026-03-01'$q$)",
+   "r1": "SELECT DISTINCT (ctid::text::point)[0]::int AS page FROM booking WHERE day = '2026-03-01' ORDER BY 1"
+  },
+  "start": "34 of the 24,000 bookings are for the first of March.",
+  "table": "booking",
+  "plans": [
+   {
+    "name": "no index",
+    "sql": "SELECT * FROM booking\nWHERE day = '2026-03-01'",
+    "plan": "p0",
+    "read": "r0",
+    "use": "u0",
+    "say": [
+     "Open every page",
+     "The order of the table is the order of booking, not of travelling."
+    ],
+    "end": [
+     "177 pages",
+     "34 rows were kept."
+    ]
+   },
+   {
+    "name": "index on day",
+    "sql": "CREATE INDEX\n  ON booking (day);\n\nSELECT * FROM booking\nWHERE day = '2026-03-01'",
+    "plan": "p1",
+    "read": "r1",
+    "say": [
+     "Go to the pages with a row",
+     "People book up to 30 days ahead. So the rows of one day lie near each other."
+    ],
+    "end": [
+     "Few pages for 34 rows",
+     "Neighbours in one page cost only one page. Rows spread over the whole table would cost more."
+    ]
+   }
+  ],
+  "label": "The table"
+ }
+}

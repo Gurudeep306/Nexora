@@ -24,6 +24,7 @@ The lesson to copy from: `content/gate-notes/sql/04-joining-tables/` and its fig
 | `college` | department, teacher, student, course, enrolled, prereq | lessons of chapters 1 to 6, and the DBMS course |
 | `company` | dept, emp, project, works_on | managers, equal salaries, interview questions |
 | `shop` | customer, product, orders, item | dates, money, running totals |
+| `busy` | train (12), passenger (4000), booking (24,000), no index but the primary keys; `look('SELECT …')` gives the plan of a query as rows | plans, indexes, slow queries (chapter 12) |
 | `empty` | nothing | tables of your own, made in `setup` |
 
 - Some facts are missing on purpose: Zoya has no department, Chemistry has no student, Robotics has no teacher.
@@ -188,6 +189,9 @@ Programs, users and injection (chapter 11):
 |---|---|---|
 | `engine/program` | a PL/pgSQL program line by line, with its variables, a cursor's finger and the rows it hands out. Written by `_checks/sql/ch11_programs.py --write`, which lets PostgreSQL note every line; never by hand | `sql-11-refund` |
 | `inject/login` | the reader types into a form; the text becomes part of a statement or a parameter, and NexoraDB runs it. Red letters are read as SQL. `tries` are answered by PostgreSQL as well (`asks.t0`, `t1` …), and both must agree | `sql-11-login` |
+| `plans/tree` | a plan from the inside out, rows flowing up. `plans` lists one or more to choose from: `name`, `ask` (a name in `asks`, always `SELECT * FROM look($q$…$q$)`), `sql` (what stands on the stage), `end`, and in `say` your own words for a step by its id (`p` the top, `p0`, `p00` …). `show`: `rows`, `guess` (expected against real) or `pages` | `sql-12-loops` |
+| `plans/pages` | the pages of a table as squares and those a query touches: `read` and `use` name asks that give page numbers | `sql-12-ex-scans` |
+| `plans/looks` | nested loop, hash and merge join on two small tables, looks counted | `sql-12-joins` |
 
 **Limits, checked by the build:** 14 steps, 3 panels a step, title 60 letters, reason 260, hint 160. It must fit a stage of **238 px** (a folded example
 on a phone), or 328 px with `"wide": true` for a figure that is never folded. No text under 11 px.
