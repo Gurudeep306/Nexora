@@ -11,22 +11,22 @@
     ],
     "items": [
       {
-        "name": "A view with name and building",
+        "name": "The conductor’s list of seats",
         "is": "external",
-        "why": "it is what one kind of user sees."
+        "why": "it is a view: what one kind of user sees."
       },
       {
-        "name": "The table student and its key",
+        "name": "The table booking and its key",
         "is": "conceptual",
         "why": "it says what is stored, not how."
       },
       {
-        "name": "An index on roll",
+        "name": "An index on pnr",
         "is": "internal",
         "why": "it only makes finding faster. No answer changes."
       },
       {
-        "name": "A rule: marks from 0 to 100",
+        "name": "A rule: every fare is above 0",
         "is": "conceptual",
         "why": "it is about the data itself, for all users."
       },

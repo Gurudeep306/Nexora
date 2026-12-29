@@ -45,34 +45,34 @@ add("ex-tree", "intro/rows", "Counting the records of a tree", steps=[
     step("Only three are different", "C1 stands three times, C2 and C3 twice. All beyond the first are copies.", sheet("roots", "student", [[s] for s in TAKES]), sheet("children", "under course", LINKS, ids=[s + c for s, c in LINKS], bad=" ".join(s + c for i, (s, c) in enumerate(LINKS) if c in [x for _, x in LINKS[:i]])), result="7 − 3 = 4 copies"),
 ])
 # ── three-levels ────────────────────────────────────────────────────────────
-add("sink", "intro/sink", "One question on three levels", "The guard at the gate wants to know where Nisha’s building is.", wide=True)
+add("sink", "intro/sink", "One question on three levels", "The conductor of train 29101 wants to know who sits in C1-13.", wide=True)
 add("place", "intro/sort", "Your turn: put them on their level", ask="On which level does each of these live?", options=["external", "conceptual", "internal"], items=[
-    {"name": "A view with name and building", "is": "external", "why": "it is what one kind of user sees."},
-    {"name": "The table student and its key", "is": "conceptual", "why": "it says what is stored, not how."},
-    {"name": "An index on roll", "is": "internal", "why": "it only makes finding faster. No answer changes."},
-    {"name": "A rule: marks from 0 to 100", "is": "conceptual", "why": "it is about the data itself, for all users."},
+    {"name": "The conductor’s list of seats", "is": "external", "why": "it is a view: what one kind of user sees."},
+    {"name": "The table booking and its key", "is": "conceptual", "why": "it says what is stored, not how."},
+    {"name": "An index on pnr", "is": "internal", "why": "it only makes finding faster. No answer changes."},
+    {"name": "A rule: every fare is above 0", "is": "conceptual", "why": "it is about the data itself, for all users."},
     {"name": "Block 1 holds the rows 3 and 4", "is": "internal", "why": "it says where rows lie on the disk."},
 ])
-INDEX = dict(name="A new index", level=2, before="one plain file", after="file and an index", map="It now knows a second way to the rows.", still="The tables have the same columns and rows, so views and programs are untouched. Only the speed changes.")
-SPLIT = dict(name="A table is split", level=1, before="student with address", after="student, address", map="The view now joins the two new tables. Its columns stay the same.", still="Programs that read the view notice nothing.")
-DROP = dict(name="A column is dropped", level=1, before="student with phone", after="student, no phone", map="", still="", breaks="The phone is gone. No rewritten mapping can bring it back, so each program that shows it must change.")
-add("shift", "intro/shift", "A change, and how far it is felt", "Choose a change. See which mapping is rewritten.", shifts=[INDEX, SPLIT, DROP])
+add("change", "intro/change", "A change on Friday, the same list on Monday?", "Say which mapping must be rewritten before you go on.", wide=True, goals=[
+    {"ask": "Find a change of the tables that the conductor never notices.", "wants": "both", "why": "Splitting loses nothing: a join gives the old rows back, so one new rule for the view is enough."},
+    {"ask": "Find the change that no mapping can hide.", "wants": "break", "why": "A view shows stored facts in another form. What is deleted cannot be shown."}])
 add("ex-new-disk", "intro/shift", "The files move to a faster disk", shifts=[dict(name="Files on a new disk", level=2, before="files on disk 1", after="files on disk 2", map="It is told the new place of each file.", still="No table changed, and no program ever knew the disk.")])
 add("ex-rename", "intro/shift", "A column gets a new name", shifts=[dict(name="cgpa becomes grade", level=1, before="student(…, cgpa)", after="student(…, grade)", map="The view says: show grade under the name cgpa.", still="Programs that ask the view still ask for cgpa, and get it.")])
-B = "roll name dept"
-STUD = [[1, "Asha", "CS"], [2, "Ravi", "CS"], [3, "Nisha", "EE"]]
+BOOK, BC = [[4101, 29101, "Asha", 540], [4102, 29205, "Asha", 1180], [4104, 29101, "Ravi", 540]], "pnr train_no name paid"
 add("ex-two-views", "intro/rows", "Two views of one table", steps=[
-    step("One table is stored", "It stands on the conceptual level, once.", sheet("student", "roll name dept cgpa", [[1, "Asha", "CS", 9.1], [3, "Nisha", "EE", 8.2]])),
-    step("The library’s view", "Three columns and no marks. The rows are taken from the table when somebody asks.", sheet("student", "roll name dept cgpa", [[1, "Asha", "CS", 9.1], [3, "Nisha", "EE", 8.2]], seen="1 3"), sheet("library", B, [[1, "Asha", "CS"], [3, "Nisha", "EE"]], now="1 3")),
-    step("The CS office’s view", "Another window on the same rows: only CS, but with marks.", sheet("student", "roll name dept cgpa", [[1, "Asha", "CS", 9.1], [3, "Nisha", "EE", 8.2]], seen="1"), sheet("library", B, [[1, "Asha", "CS"], [3, "Nisha", "EE"]]), sheet("cs", "roll name cgpa", [[1, "Asha", 9.1]], now="1"), result="2 external schemas, 1 conceptual"),
+    step("One table is stored", "To keep the picture small, it has the name and the money in it.", sheet("sold", BC, BOOK)),
+    step("The conductor’s view", "Only train 29101, and no money. The rows are taken from the table when somebody asks.", sheet("sold", BC, BOOK, seen="4101 4104"), sheet("conductor", "pnr name", [[4101, "Asha"], [4104, "Ravi"]], now="4101 4104")),
+    step("The cashier’s view", "Another window on the same table: all trains, but no names.", sheet("sold", BC, BOOK, seen="4101 4102 4104"), sheet("conductor", "pnr name", [[4101, "Asha"], [4104, "Ravi"]]), sheet("cashier", "pnr paid", [[4101, 540], [4102, 1180], [4104, 540]], now="4101 4102 4104"), result="2 external schemas, 1 conceptual"),
 ])
+FILE, FC = [[4101, 29101, "CNF"], [4102, 29205, "CNF"], [4104, 29101, "CNF"]], "pnr train_no status"
+BYTRAIN = sorted(FILE, key=lambda r: r[1])
 add("ex-reorder", "intro/rows", "The rows are stored in another order", steps=[
-    step("Sorted by roll", "This is how the file lies on the disk.", sheet("file", B, STUD)),
-    step("Grouped by department", "The administrator changes the file, because most questions ask for one department.", sheet("file", B, sorted(STUD, key=lambda r: (r[2], r[1]), reverse=True), now="3")),
-    step("The same table", "A table has no order. The question “which students are in CS?” has the same answer as before.", sheet("file", B, sorted(STUD, key=lambda r: (r[2], r[1]), reverse=True)), sheet("answer", B, [r for r in STUD if r[2] == "CS"], done="1 2"), result="only the internal schema changed"),
+    step("Sorted by pnr", "This is how the file lies on the disk.", sheet("file", FC, FILE)),
+    step("Grouped by train", "The administrator changes the file, because most questions ask for one train.", sheet("file", FC, BYTRAIN, now="4104")),
+    step("The same table", "A table has no order. “Which bookings are for 29101?” has the same answer as before.", sheet("file", FC, BYTRAIN), sheet("answer", FC, [r for r in FILE if r[1] == 29101], done="4101 4104"), result="only the internal schema changed"),
 ])
 
-# ── inside-a-dbms ───────────────────────────────────────────────────────────
+# ── journey: no lesson of this chapter uses it; it waits for “the life of a query” in the extra chapters ───────────────────────────────────────────────────────────
 def stop(at, title, why, carry, notes=None, via=None, result=None):
     return {"at": at, "title": title, "why": why, "carry": carry, **({"notes": notes} if notes else {}), **({"via": via} if via else {}), **({"result": result} if result else {})}
 
@@ -103,42 +103,6 @@ CRASH = dict(name="A crash", stops=[
     stop("disk", "Nothing is missing", "A committed change survives, because the log came first.", "58", {"disk": "58"}, result="58"),
 ])
 add("journey", "intro/journey", "Three trips through a DBMS", "Follow the question first. Then change something, then pull the plug.", wide=True, trips=[QUERY, UPDATE, CRASH])
-add("ex-typo", "intro/journey", "A wrong column name", trips=[dict(name="A wrong name", stops=[
-    stop("user", "A typing mistake", "The question asks for the column rol of student.", "rol"),
-    stop("parser", "The grammar is fine", "It is a well-formed sentence: the parser can cut it up.", "rol"),
-    stop("catalog", "No such column", "The catalog lists roll, name, dept_id, year and cgpa. There is no rol.", "rol?", {"catalog": "no rol"}),
-    stop("user", "An error comes back", "The optimiser, the executor and the disk never heard of it.", "error", via=["parser"], result="0 blocks read"),
-])])
-add("ex-twice", "intro/journey", "The same question twice", trips=[dict(name="Twice", stops=[
-    stop("exec", "First time", "The executor wants a row of block 0.", "row 1"),
-    stop("disk", "Not in memory", "The buffer manager fetches the block.", "block 0", via=["buffer"], result="1 disk read"),
-    stop("exec", "The row goes back", "The block stays in the buffer.", "row 1", {"buffer": "block 0"}, via=["buffer"]),
-    stop("buffer", "Second time", "The same block is wanted, and it is there.", "row 1"),
-    stop("exec", "No disk at all", "This is why the second run of a question is often much faster.", "row 1", result="still 1 disk read"),
-])])
-add("kinds", "intro/kinds", "What does the order change?", "Look at the database afterwards, not at the words.", orders=[
-    dict(text="make a table for clubs", kind="DDL", where="catalog", why="A new table is a new entry in the catalog. No row of data exists yet."),
-    dict(text="add the chess club", kind="DML", where="data", why="One more row. The catalog is as before."),
-    dict(text="list all clubs", kind="query", where="nothing", why="Reading belongs to the DML too, although nothing is different afterwards."),
-    dict(text="let the clerk read clubs", kind="DCL", where="rights", why="Who may do what is stored as well, beside the tables."),
-    dict(text="add a column for the fee", kind="DDL", where="catalog", why="The form of the table changes, so its entry in the catalog does."),
-])
-add("jobs", "intro/sort", "Your turn: who does it?", ask="Which part does this job?", options=["optimiser", "buffer manager", "log", "catalog"], items=[
-    {"name": "Choose between two indexes", "is": "optimiser", "why": "a choice between ways is a plan."},
-    {"name": "Keep a block for the next reader", "is": "buffer manager", "why": "blocks in memory are its business."},
-    {"name": "Know the type of a column", "is": "catalog", "why": "data about tables is in the catalog."},
-    {"name": "Take back half a transfer", "is": "log", "why": "only the log still knows the old value."},
-])
-add("ex-empty", "intro/kinds", "Three ways to lose the clubs", orders=[
-    dict(text="delete the chess club", kind="DML", where="data", why="One row goes."),
-    dict(text="delete all rows", kind="DML", where="data", why="The table is empty, but it is still there, with its columns."),
-    dict(text="remove the table", kind="DDL", where="catalog", why="Now the entry in the catalog is gone too, and with it all rows."),
-])
-add("ex-who", "intro/sort", "Who gives this order?", ask="Who usually does this?", options=["end user", "programmer", "administrator"], items=[
-    {"name": "Pay a bill on the phone", "is": "end user", "why": "somebody who only uses a finished program."},
-    {"name": "Write the program behind the button", "is": "programmer", "why": "an application programmer puts queries into programs."},
-    {"name": "Give the clerk a right", "is": "administrator", "why": "rights and storage are the work of the DBA."},
-])
 
 if __name__ == "__main__":
     FIGS.write()

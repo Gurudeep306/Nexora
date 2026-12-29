@@ -28,18 +28,18 @@ def step(title, why, *tables, result=None):
 
 
 # ── entities-attributes ─────────────────────────────────────────────────────
-add("first", "er/story", "From four students to one box", model=model(ent("Student", "roll", "name year")), steps=[
-    beat("One box for all of them", "Asha, Ravi, Nisha and Omar are four entities. The rectangle stands for the kind of thing: the entity set.", add="Student"),
-    beat("What do we know about each?", "Every student has a name and is in some year. An oval holds the name of such a property, not a value.", add="Student-name Student-year"),
-    beat("What tells them apart?", "Two students may be called Ravi. No two have the same roll number, so it is the key, and it is underlined.", add="Student-roll", result="key: roll"),
+add("first", "er/story", "From eight passengers to one box", model=model(ent("Passenger", "pid", "name city")), steps=[
+    beat("One box for all of them", "Asha, Ravi, Meera and the others are entities. The rectangle stands for the kind of thing: the entity set.", add="Passenger"),
+    beat("What do we know about each?", "Every passenger has a name and lives in a city. An oval holds the name of such a property, not a value.", add="Passenger-name Passenger-city"),
+    beat("What tells them apart?", "Two passengers are called Ravi Kumar. No two have the same number pid, so it is the key, and it is underlined.", add="Passenger-pid", result="key: pid"),
 ])
-CARD = [node("s", "entity", "Student", (2, 1), (1, 2)), node("roll", "key", "roll", (0.8, 1), (0, 2)), node("name", "attr", "name", (1.4, 0), (0.45, 1)), node("first", "attr", "first", (0.7, -1), (0, 0)), node("last", "attr", "last", (1.7, -1), (0.95, 0)),
+CARD = [node("s", "entity", "Passenger", (2, 1), (1, 2)), node("pid", "key", "pid", (0.8, 1), (0, 2)), node("name", "attr", "name", (1.4, 0), (0.45, 1)), node("first", "attr", "first", (0.7, -1), (0, 0)), node("last", "attr", "last", (1.7, -1), (0.95, 0)),
         node("phone", "multi", "phone", (3, 0), (1.75, 1)), node("born", "attr", "born", (3.2, 1), (2, 2)), node("age", "derived", "age", (2, 2), (1, 3))]
-CLINES = [line("s", x) for x in ("roll", "name", "phone", "born", "age")] + [line("name", "first"), line("name", "last")]
-add("card", "er/story", "A student card, taken apart", "Four kinds of ovals. Say the reason before you go on.", nodes=CARD, links=CLINES, steps=[
-    beat("One value, no parts", "A roll number is one number for each student: simple and single-valued. It is also the key.", add="s roll"),
+CLINES = [line("s", x) for x in ("pid", "name", "phone", "born", "age")] + [line("name", "first"), line("name", "last")]
+add("card", "er/story", "A passenger’s form, taken apart", "Four kinds of ovals. Say the reason before you go on.", nodes=CARD, links=CLINES, steps=[
+    beat("One value, no parts", "The number pid is one value for each passenger: simple and single-valued. It is also the key.", add="s pid"),
     beat("One value with parts", "The name splits into first and last name. The big oval holds the smaller ones: a composite attribute.", add="name first last"),
-    beat("Several values", "Asha has two phones. The double oval says that one student may have many values: multivalued.", add="phone"),
+    beat("Several values", "Asha has two phones. The double oval says that one passenger may have many values: multivalued.", add="phone"),
     beat("Stored or worked out?", "The date of birth is stored. The age follows from it and from today’s date: a derived attribute, drawn dashed.", add="born age", result="age is not stored"),
 ])
 add("kind", "intro/sort", "Your turn: which oval is it?", ask="Which kind of attribute is it for a car?", options=["simple", "composite", "multivalued", "derived"], items=[
@@ -63,15 +63,22 @@ add("ex-one-cell", "intro/rows", "Two phones in one cell", steps=[
     step("Whose phone is 98?", "The program compares 98 with the text “94, 98”. They are not equal.", sheet("student", "roll name phone", [[1, "Asha", "94, 98"], [2, "Ravi", "77"]], bad="1.phone"), result="nobody? wrong"),
     step("One value in each cell", "A table of its own holds one row for each phone. This is what the relational model asks for.", sheet("student", "roll name", [[1, "Asha"], [2, "Ravi"]]), sheet("phone", "roll phone", [[1, "94"], [1, "98"], [2, "77"]], ids=["a", "b", "c"], now="b"), result="roll 1"),
 ])
-LIB = model(ent("Author", "aid", "name"), ent("Book", "isbn", "title"), ent("Member", "mid", multi=["phone"]), rel("writes", "Author", "Book", "M:N"), rel("borrows", "Book", "Member", "M:N", attrs=["day"]))
-add("words", "er/story", "Sentences become a diagram", "Nouns that we keep facts about become boxes, verbs between them become diamonds.", wide=True, model=LIB,
-    lines=["Authors write books.", "Members borrow books, each on a certain day.", "A book has a title, a member has phones."], steps=[
-    beat("Two nouns", "Authors and books: we want to store something about each of them, and each can be told apart.", read=0, add="Author Book Author-aid Author-name Book-isbn"),
-    beat("The verb between them", "“Write” joins two boxes, so it is a diamond. It has no box of its own.", read=0, add="writes"),
-    beat("A new noun and a verb", "Members are new. Books are there already: one box, however often the word is used.", read=1, add="Member Member-mid borrows"),
-    beat("On a certain day", "The day belongs to the borrowing, not to the book and not to the member. So its oval hangs on the diamond.", read=1, add="borrows-day"),
-    beat("Nouns that are only a value", "Nobody stores facts about a title. It describes a book, so it is an oval. So is a phone, with a double border.", read=2, add="Book-title Member-phone", result="3 entity sets, 2 relationship sets"),
+TRIP = model(ent("Passenger", "pid", "name", multi=["phone"]), ent("Train", "train_no", "name"), ent("Station", "code", "city"), rel("books", "Passenger", "Train", "M:N", attrs=["day"]), rel("starts_at", "Train", "Station", "N:1", total="a"))
+add("words", "er/story", "Sentences become a diagram", "Nouns that we keep facts about become boxes, verbs between them become diamonds.", wide=True, model=TRIP,
+    lines=["Passengers book trains, each for a day.", "A train starts at a station.", "A passenger has a name and phones."], steps=[
+    beat("Two nouns", "Passengers and trains: we want to store something about each of them, and each can be told apart.", read=0, add="Passenger Train Passenger-pid Train-train-no Train-name"),
+    beat("The verb between them", "“Book” joins two boxes, so it is a diamond.", read=0, add="books"),
+    beat("For a certain day", "The day belongs to the booking, not to the passenger and not to the train. So its oval hangs on the diamond.", read=0, add="books-day"),
+    beat("A new noun and a verb", "The station is new. The train is there already: one box, however often the word is used.", read=1, add="Station Station-code Station-city starts-at"),
+    beat("Nouns that are only a value", "Nobody stores facts about a name. It describes a passenger, so it is an oval. So is a phone, with a double border.", read=2, add="Passenger-name Passenger-phone", result="3 entity sets, 2 relationship sets"),
 ])
+HOW = "* marks the key, + several values, ? worked out. Close to the drawing: Train N = starts_at - 1 Station."
+add("own", "er/build", "Your own diagram, read aloud", HOW, wide=True, only="diagram", tries=[
+    {"name": "Passenger", "lines": ["Passenger: pid*, name"]}, {"name": "A train and its stations", "lines": ["Train: train_no*, name", "Station: code*, city", "Train N = starts_at - 1 Station"]}],
+    goals=[
+        {"ask": "Give Passenger two phones and an age that is worked out.", "has": ["Passenger.phone+", "Passenger.age?"], "why": "Several values: a double oval. Worked out from the date of birth: a dashed one.", "solution": {"diagram": ["Passenger: pid*, name, phone+, age?"]}},
+        {"ask": "The office now wants the platforms of each station. Write platforms where it belongs.", "has": ["Station.platforms", "Train"], "why": "It is a fact about a station, so it hangs there, and not on the train that stops at it.", "solution": {"diagram": ["Train: train_no*, name", "Station: code*, city, platforms", "Train N = starts_at - 1 Station"]}},
+    ])
 add("ex-city", "er/story", "The city gets facts of its own", model=model(ent("Student", "roll", "name city"), ent("City", "cname", "state pin"), rel("lives_in", "Student", "City", "N:1")), steps=[
     beat("A city as an oval", "As long as only its name is needed, the city is a property of the student.", add="Student Student-roll Student-name Student-city"),
     beat("Now its state is needed", "The state is a fact about the city, not about the student. An oval cannot have a property of another thing.", now="Student-city", bad="Student-city"),
@@ -84,22 +91,29 @@ add("ex-check", "er/story", "A diagram against its text", nodes=[node("d", "enti
 ])
 
 # ── relationships ───────────────────────────────────────────────────────────
-WORKS = [node("t", "entity", "Teacher", (0, 0), (0, 0)), node("w", "rel", "works in", (1.5, 0), (0, 1)), node("d", "entity", "Department", (3, 0), (0, 2))]
-add("notations", "er/story", "One rule, four ways to write it", "A teacher works in exactly one department. A department may have many teachers, or none yet.", nodes=WORKS, links=[line("t", "w"), line("d", "w"), line("t", "d", hidden=True, feet=["0..N", "1..1"])], steps=[
-    beat("Chen: letters and double lines", "N teachers, 1 department. The double line at Teacher says: every teacher takes part.", add="t w d", links={"t>w": {"label": "N", "total": True}, "d>w": {"label": "1"}}),
-    beat("Arrows", "The arrowhead points at the “one” side. Exam papers often draw it like this.", links={"t>w": {"label": "", "total": True}, "d>w": {"label": "", "arrow": True}}),
-    beat("(min, max)", "Now the pair stands next to the thing it counts: each teacher is in 1 to 1, each department in 0 to N.", links={"t>w": {"label": "(1,1)", "total": False}, "d>w": {"label": "(0,N)", "arrow": False}}, result="the numbers changed sides"),
-    beat("Crow’s feet", "The diamond is gone. At each end the outer mark is the most, the inner one the least: many or none here, exactly one there.", drop="w", links={"t>d": {"hidden": False}}, result="as in most design tools"),
+MAKES = [node("b", "entity", "Booking", (0, 0), (0, 0)), node("m", "rel", "made by", (1.5, 0), (0, 1)), node("p", "entity", "Passenger", (3, 0), (0, 2))]
+add("notations", "er/story", "One rule, four ways to write it", "A booking has exactly one passenger. A passenger may have many bookings, or none yet.", nodes=MAKES, links=[line("b", "m"), line("p", "m"), line("b", "p", hidden=True, feet=["0..N", "1..1"])], steps=[
+    beat("Chen: letters and double lines", "N bookings, 1 passenger. The double line at Booking says: every booking takes part.", add="b m p", links={"b>m": {"label": "N", "total": True}, "p>m": {"label": "1"}}),
+    beat("Arrows", "The arrowhead points at the “one” side. Exam papers often draw it like this.", links={"b>m": {"label": "", "total": True}, "p>m": {"label": "", "arrow": True}}),
+    beat("(min, max)", "Now the pair stands next to the thing it counts: each booking is in 1 to 1, each passenger in 0 to N.", links={"b>m": {"label": "(1,1)", "total": False}, "p>m": {"label": "(0,N)", "arrow": False}}, result="the numbers changed sides"),
+    beat("Crow’s feet", "The diamond is gone. At each end the outer mark is the most, the inner one the least: many or none here, exactly one there.", drop="m", links={"b>p": {"hidden": False}}, result="as in most design tools"),
 ])
-TD = dict(left=["Meera", "Arun", "Leela"], right=["CS", "EE", "ME"], names=["teacher", "department"])
-add("ratio", "er/ratio", "Which line breaks the rule?", "Try all four ratios. Then type lines of your own, such as Meera-CS.", wide=True, ratio="N:1", ask="ratio", pairs=[["Meera", "CS"], ["Arun", "CS"], ["Leela", "EE"], ["Arun", "EE"]], tries=["Meera-CS, Arun-EE, Leela-ME", "Meera-CS, Meera-EE, Meera-ME"], **TD)
-add("part", "er/ratio", "Who must have a line?", "The lines stay the same. Switch on who must take part.", ratio="N:1", ask="part", part="left", pairs=[["Meera", "CS"], ["Arun", "CS"], ["Leela", "EE"]], **TD)
-add("minmax", "er/count", "Read (min, max) from the lines", "Count at every dot. Then change the lines.", pairs=[["Meera", "CS"], ["Arun", "CS"], ["Leela", "EE"]], tries=["Meera-CS, Arun-CS, Arun-EE", "Meera-CS, Arun-EE, Leela-ME"], **TD)
+BP = dict(left=["4101", "4102", "4104"], right=["Asha", "Ravi", "Zoya"], names=["booking", "passenger"])
+MADE = [["4101", "Asha"], ["4102", "Asha"], ["4104", "Ravi"]]
+add("ratio", "er/ratio", "Which line breaks the rule?", "Try all four ratios. Then type lines of your own, such as 4101-Asha.", wide=True, ratio="N:1", ask="ratio", pairs=[*MADE, ["4102", "Ravi"]], tries=["4101-Asha, 4102-Ravi, 4104-Zoya", "4101-Asha, 4101-Ravi, 4101-Zoya"], **BP)
+add("part", "er/ratio", "Who must have a line?", "The lines stay the same. Switch on who must take part.", ratio="N:1", ask="part", part="left", pairs=MADE, **BP)
+add("minmax", "er/count", "Read (min, max) from the lines", "Count at every dot. Then change the lines.", pairs=MADE, tries=["4101-Asha, 4102-Asha, 4102-Ravi", "4101-Asha, 4102-Ravi, 4104-Zoya"], **BP)
+add("own-lines", "er/build", "Set the letters, and hear the rule", "- is a single line, = a double line: everybody at this end takes part.", wide=True, only="diagram", tries=[
+    {"name": "Bookings", "lines": ["Passenger: pid*, name", "Booking: pnr*, status", "Payment: pay_id*, amount", "Passenger N - makes - N Booking", "Booking 1 - pays - 1 Payment"]}],
+    goals=[
+        {"ask": "Every booking has exactly one passenger.", "has": ["Passenger 1 - makes = N Booking"], "why": "At most one: the 1 at Passenger. At least one: the double line at Booking.", "solution": {"diagram": ["Passenger: pid*, name", "Booking: pnr*, status", "Passenger 1 - makes = N Booking"]}},
+        {"ask": "A booking can have several payments, even a refund, but no payment exists without a booking.", "has": ["Booking 1 - pays = N Payment"], "why": "The N stands at Payment, and so does the double line. A waiting booking may have no payment yet.", "solution": {"diagram": ["Booking: pnr*, status", "Payment: pay_id*, amount", "Booking 1 - pays = N Payment"]}},
+    ])
 add("ex-most", "er/ratio", "As many lines as possible", ratio="N:1", ask="ratio", left=["s1", "s2", "s3", "s4"], right=["h1", "h2"], names=["student", "hostel"], pairs=[["s1", "h1"], ["s2", "h1"], ["s3", "h2"], ["s4", "h2"]])
 add("ex-crowd", "er/count", "More teachers than rooms", left=["t1", "t2", "t3", "t4"], right=["r1", "r2", "r3"], names=["teacher", "room"], pairs=[["t1", "r1"], ["t2", "r2"], ["t3", "r3"], ["t4", "r1"]])
 add("ex-heads", "er/count", "Heads of departments", left=["Meera", "Arun", "Leela"], right=["CS", "EE"], names=["teacher", "department"], pairs=[["Meera", "CS"], ["Leela", "EE"]])
 add("ex-day-one", "er/ratio", "A new department", ratio="N:1", ask="part", part="right", left=["Meera", "Arun"], right=["CS", "CH"], names=["teacher", "department"], pairs=[["Meera", "CS"], ["Arun", "CS"]])
-add("attach", "er/attach", "Where do the marks belong?", "Store the marks with the student, then with the course, then with the relationship.", wide=True, sides=["student", "course"], value="marks", facts=[["Asha", "C1", 88], ["Asha", "C2", 75], ["Ravi", "C1", 64]])
+add("attach", "er/attach", "Where does the seat belong?", "Store the seat with the passenger, then with the train, then with the relationship.", wide=True, sides=["passenger", "train"], value="seat", facts=[["Asha", 29101, "C1-12"], ["Asha", 29205, "B2-17"], ["Ravi", 29101, "C1-13"]])
 add("ex-since", "er/attach", "Since when?", sides=["teacher", "dept"], value="since", facts=[["Meera", "CS", 2015], ["Arun", "CS", 2019], ["Leela", "EE", 2017]])
 add("ex-again", "intro/rows", "The same guest comes back", steps=[
     step("One stay, one row", "The pair (guest, room) is the key of the relationship.", sheet("stays", "guest room rent", [["Zoya", 12, 900]], ids=["a"], now="a")),
@@ -114,24 +128,65 @@ add("ex-shops", "er/ternary", "Who delivers what where?", names=["seller", "part
 add("ex-slot", "er/ternary", "A free slot that is not free", names=["teacher", "room", "hour"], cases=[{"name": "Timetable", "facts": [["Arun", "R1", 9], ["Arun", "R2", 10], ["Leela", "R1", 10]]}])
 
 # ── weak-entities ───────────────────────────────────────────────────────────
-add("rooms", "intro/rows", "Room 101 in two hostels", steps=[
-    step("Two rooms with one number", "Each hostel counts its own rooms from 101.", sheet("room", "number beds", [[101, 2], [101, 3], [102, 2]], ids=["a", "b", "c"], bad="a.number b.number"), result="number is no key"),
-    step("Say the hostel too", "Ganga 101 and Yamuna 101 are different. The hostel’s key and the number together find one room.", sheet("room", "hostel number beds", [["Ganga", 101, 2], ["Yamuna", 101, 3], ["Yamuna", 102, 2]], ids=["a", "b", "c"], now="a.hostel a.number b.hostel b.number"), result="key: hostel, number"),
+add("rooms", "intro/rows", "Seat C1-12 in two trains", steps=[
+    step("Two seats with one number", "Each train counts its own seats. The number alone finds two of them.", sheet("seat", "train_no seat_no class", [[29101, "C1-12", "CC"], [29102, "C1-12", "CC"], [29102, "C1-13", "CC"]], ids=["a", "b", "c"], bad="a.seat_no b.seat_no"), result="seat_no is no key"),
+    step("Say the train too", "C1-12 of 29101 and C1-12 of 29102 are different seats. The train’s key and the seat number together find one.", sheet("seat", "train_no seat_no class", [[29101, "C1-12", "CC"], [29102, "C1-12", "CC"], [29102, "C1-13", "CC"]], ids=["a", "b", "c"], now="a.train_no a.seat_no b.train_no b.seat_no"), result="key: train_no, seat_no"),
 ])
-HR = model(ent("Hostel", "hname", "warden"), ent("Room", "number", "beds"), rel("has", "Hostel", "Room", "1:N", total="b", weak="Room"))
-add("orphans", "intro/rows", "A hostel is pulled down", "Try to name each room before and after.", wide=True, steps=[
-    step("Rooms have borrowed names", "To name a room you say the hostel and the number.", sheet("hostel", "hname warden", [["Ganga", "Leela"], ["Yamuna", "John"]]), sheet("room", "hname number beds", [["Ganga", 101, 2], ["Yamuna", 101, 3], ["Yamuna", 102, 2]], ids=["a", "b", "c"], seen="a.hname b.hname c.hname")),
-    step("Yamuna is pulled down", "Its row goes. Two rooms have lost the first half of their name.", sheet("hostel", "hname warden", [["Ganga", "Leela"], ["Yamuna", "John"]], gone="Yamuna"), sheet("room", "hname number beds", [["Ganga", 101, 2], ["Yamuna", 101, 3], ["Yamuna", 102, 2]], ids=["a", "b", "c"], bad="b.hname c.hname")),
-    step("The rooms go with it", "Without an owner nothing can say which 101 is meant. So a room must always have a hostel: total participation.", sheet("hostel", "hname warden", [["Ganga", "Leela"]]), sheet("room", "hname number beds", [["Ganga", 101, 2]], ids=["a"], done="a"), result="the weak side is total"),
-    step("A hostel without rooms", "Kaveri is new and has no room yet. It has its own name, so nothing is wrong: the owner may be partial.", sheet("hostel", "hname warden", [["Ganga", "Leela"], ["Kaveri", "Arun"]], now="Kaveri"), sheet("room", "hname number beds", [["Ganga", 101, 2]], ids=["a"]), result="the owner side is free"),
+HR = model(ent("Train", "train_no", "name"), ent("Seat", "seat_no", "class"), rel("has", "Train", "Seat", "1:N", total="b", weak="Seat"))
+add("orphans", "intro/rows", "A train is taken out of service", "Try to name each seat before and after.", wide=True, steps=[
+    step("Seats have borrowed names", "To name a seat you say the train and the seat number.", sheet("train", "train_no name", [[29101, "Aravalli Express"], [29102, "Aravalli Express"]]), sheet("seat", "train_no seat_no class", [[29101, "C1-12", "CC"], [29102, "C1-12", "CC"], [29102, "C1-13", "CC"]], ids=["a", "b", "c"], seen="a.train_no b.train_no c.train_no")),
+    step("Train 29102 goes", "Its row is deleted. Two seats have lost the first half of their name.", sheet("train", "train_no name", [[29101, "Aravalli Express"], [29102, "Aravalli Express"]], gone="29102"), sheet("seat", "train_no seat_no class", [[29101, "C1-12", "CC"], [29102, "C1-12", "CC"], [29102, "C1-13", "CC"]], ids=["a", "b", "c"], bad="b.train_no c.train_no")),
+    step("Its seats go with it", "Without a train nothing can say which C1-12 is meant. So a seat must always have a train: total participation.", sheet("train", "train_no name", [[29101, "Aravalli Express"]]), sheet("seat", "train_no seat_no class", [[29101, "C1-12", "CC"]], ids=["a"], done="a"), result="the weak side is total"),
+    step("A train without seats", "Train 29500 is new, and its coaches are not chosen yet. It has its own number, so nothing is wrong: the owner may be partial.", sheet("train", "train_no name", [[29101, "Aravalli Express"], [29500, "City Circular"]], now="29500"), sheet("seat", "train_no seat_no class", [[29101, "C1-12", "CC"]], ids=["a"]), result="the owner side is free"),
 ])
 add("double", "er/story", "A strong diagram turns weak", "Three symbols get a second border or a second line. Say why.", model=HR, steps=[
-    beat("As if both were strong", "Hostel has the key hname. Room has number, underlined, as if it were a key.", now="Hostel Room", nodes={"Room": {"part": "entity"}, "Room-number": {"part": "key"}, "has": {"part": "rel"}}, links={"Room>has": {"total": False}}),
-    beat("The number is only half a key", "101 is there twice. It gets a dashed underline: partial key, or discriminator.", now="Room-number", nodes={"Room-number": {"part": "partial"}}),
-    beat("So the box is weak", "Room has no key of its own. Double rectangle.", now="Room", nodes={"Room": {"part": "weak"}}),
+    beat("As if both were strong", "Train has the key train_no. Seat has seat_no, underlined, as if it were a key.", now="Train Seat", nodes={"Seat": {"part": "entity"}, "Seat-seat-no": {"part": "key"}, "has": {"part": "rel"}}, links={"Seat>has": {"total": False}}),
+    beat("The number is only half a key", "C1-12 is there twice. It gets a dashed underline: partial key, or discriminator.", now="Seat-seat-no", nodes={"Seat-seat-no": {"part": "partial"}}),
+    beat("So the box is weak", "Seat has no key of its own. Double rectangle.", now="Seat", nodes={"Seat": {"part": "weak"}}),
     beat("The diamond lends the key", "“has” leads to the owner whose key is borrowed: the identifying relationship. Double diamond.", now="has", nodes={"has": {"part": "idrel"}}),
-    beat("Every room needs it", "Total participation: a double line on the side of Room. At Hostel the line stays single.", now="Room", links={"Room>has": {"total": True}}, result="key of Room: hname, number"),
+    beat("Every seat needs it", "Total participation: a double line on the side of Seat. At Train the line stays single.", now="Seat", links={"Seat>has": {"total": True}}, result="key of Seat: train_no, seat_no"),
 ])
+
+# ── the whole booking system: its diagram, and the tables of client/src/sql/data/railway.sql ──
+SYSTEM = model(
+    ent("Station", "code", "name city"), ent("Train", "train_no", "name departs"), ent("Passenger", "pid", "name phone city"), ent("Booking", "pnr", "status"), ent("Payment", "pay_id", "amount method"),
+    ent("Fare", "class", "amount"), ent("Seat", "seat_no"), ent("Run", "day", "seats_left"),
+    rel("sells", "Train", "Fare", "1:N", total="b", weak="Fare"), rel("has", "Train", "Seat", "1:N", total="b", weak="Seat"), rel("runs", "Train", "Run", "1:N", total="b", weak="Run"),
+    rel("from", "Train", "Station", "N:1", total="a", **{"as": "from_code"}), rel("to", "Train", "Station", "N:1", total="a", **{"as": "to_code"}), rel("return", "Train", "Train", "N:1", **{"as": "return_no"}),
+    rel("of class", "Seat", "Fare", "N:1", total="a", share=True), rel("made by", "Booking", "Passenger", "N:1", total="a"), rel("for", "Booking", "Run", "N:1", total="a", share=True),
+    rel("sits in", "Booking", "Seat", "N:1", share=True), rel("pays", "Payment", "Booking", "N:1", total="a"))
+PLACES = {  # symbol: its place on a wide stage, and on a phone
+    "Station": ((0, 2), (1, 0)), "from": ((1, 1), (0, 1)), "to": ((1, 3), (2, 1)), "Train": ((2, 2), (1, 2)), "return": ((2, 4), (2, 2)),
+    "sells": ((3, 0), (0, 3)), "has": ((3, 2), (1, 3)), "runs": ((3, 3), (2, 3)), "Fare": ((4, 0), (0, 4)), "Seat": ((4, 2), (1, 5)), "Run": ((4, 3), (2, 4)),
+    "of class": ((4, 1), (0, 5)), "sits in": ((5, 2), (1, 6)), "for": ((5, 3), (2, 6)), "Booking": ((6, 2), (1, 7)),
+    "made by": ((6, 1), (0, 8)), "Passenger": ((6, 0), (0, 9)), "pays": ((6, 3), (2, 8)), "Payment": ((6, 4), (2, 9))}
+
+
+def system():
+    weak = {r["weak"]: r["name"] for r in SYSTEM["rels"] if r.get("weak")}
+    slug = lambda x: x.replace(" ", "-")  # noqa: E731
+    boxes = [node(e["name"], "weak" if e["name"] in weak else "entity", e["name"], *PLACES[e["name"]]) for e in SYSTEM["entities"]]
+    diamonds = [node(slug(r["name"]), "idrel" if r.get("weak") else "rel", r["name"], *PLACES[r["name"]]) for r in SYSTEM["rels"]]
+    lines = [line(x["e"], slug(r["name"]), x["max"], **({"total": True} if x.get("total") else {}), **({"bend": -26 if k else 26} if r["name"] == "return" else {})) for r in SYSTEM["rels"] for k, x in enumerate(r["ends"])]
+    return boxes + diamonds, lines
+
+
+SN, SL = system()
+add("system", "er/story", "The booking office, sentence by sentence", "Read each sentence first, and say which symbol it will add.", wide=True, nodes=SN, links=SL,
+    lines=["A train goes from one station to another.", "Some trains have a return train.", "A train sells classes, each at its fare.", "Seat C1-12 is there in many trains.", "Each seat belongs to one class.", "A train runs on many days.", "A passenger makes bookings for a run.", "A booking gets a seat, or waits for one.", "A booking is paid, and may be refunded."], steps=[
+    beat("Two boxes, two diamonds", "Station has a code, a name and a city, Train has a number, a name and a time. The same two boxes are joined twice, in two roles.", read=0, add="Station from to Train"),
+    beat("A train and a train", "The return is a train as well, so both lines go to one box. It has at most one return, and some have none: single lines.", read=1, add="return"),
+    beat("A class belongs to a train", "3A costs 1180 in one train and 1490 in another. So the class alone names no fare: Fare is weak.", read=2, add="sells Fare", result="key: train_no, class"),
+    beat("A seat needs its train", "The number is the same in many trains. Seat is weak, too.", read=3, add="has Seat", result="key: train_no, seat_no"),
+    beat("What a seat costs", "The price is not a fact about the seat. The seat has a class, and the class has the fare.", read=4, add="of-class"),
+    beat("A train on one day", "The seats left are counted for each day. So the train on a day is a thing of its own, named by both.", read=5, add="runs Run", result="key: train_no, day"),
+    beat("Is a booking a box?", "It has a number and a status, and payments will point at it. A diamond could not carry that, so Booking is a box.", read=6, add="Passenger made-by Booking for", result="key: pnr"),
+    beat("The seat may be missing", "The line at Booking is single: a waiting booking has no seat yet.", read=7, add="sits-in"),
+    beat("Several payments", "The fare, and later perhaps money back. Each payment belongs to exactly one booking.", read=8, add="pays Payment", result="8 entity sets, 11 relationship sets"),
+])
+add("eight", "er/system", "From the diagram to eight tables", "Say “table”, “column” or “nothing” before each step.", wide=True, model=SYSTEM, nodes=SN, links=SL, together=[
+    {"symbols": ["Station", "Train", "Passenger", "Booking", "Payment"], "title": "Five strong boxes, five tables", "why": "Each has a key of its own. One row for each thing, one column for each property."},
+    {"symbols": ["from", "to"], "title": "from and to: two columns", "why": "Each train has exactly one of both. Two diamonds go to one table, so the columns need two names: from_code and to_code."}])
 add("symbols", "intro/sort", "Your turn: what does it stand for?", ask="What does the symbol stand for?", options=["weak entity set", "identifying relationship", "multivalued attribute", "partial key"], items=[
     {"name": "double diamond", "is": "identifying relationship", "why": "a diamond is a relationship, and double means that it lends a key."},
     {"name": "double oval", "is": "multivalued attribute", "why": "an oval is an attribute."},
@@ -188,15 +243,16 @@ add("ex-frame-table", "er/story", "The frame has a key", nodes=GUIDE, links=GLIN
 ])
 
 # ── er-to-tables ────────────────────────────────────────────────────────────
+B, P_ = ent("Booking", "pnr", "status"), ent("Passenger", "pid", "name")
 T, D, S, C = ent("Teacher", "tid", "tname"), ent("Dept", "did", "building"), ent("Student", "roll", "name"), ent("Course", "cid", "title")
-add("one-column", "intro/rows", "One more column", "Each teacher has one department. Where can it be written?", steps=[
-    step("Two boxes, two tables", "Each entity set gives a table. The diamond is not stored yet.", sheet("Teacher", "tid tname", [["T1", "Meera"], ["T2", "Arun"], ["T3", "Leela"]]), sheet("Dept", "did building", [["CS", "Block A"], ["EE", "Block B"]])),
-    step("Try the department’s table", "CS has two teachers. Two values do not fit into one cell.", sheet("Teacher", "tid tname", [["T1", "Meera"], ["T2", "Arun"], ["T3", "Leela"]]), sheet("Dept", "did building tid", [["CS", "Block A", "T1, T2"], ["EE", "Block B", "T3"]], bad="CS.tid"), result="more than one value"),
-    step("Try the teacher’s table", "Every teacher has one department: one value for each cell. The key of the one side travels to the many side.", sheet("Teacher", "tid tname did", [["T1", "Meera", "CS"], ["T2", "Arun", "CS"], ["T3", "Leela", "EE"]], now="T1.did T2.did T3.did"), sheet("Dept", "did building", [["CS", "Block A"], ["EE", "Block B"]]), result="2 tables, nothing lost"),
+add("one-column", "intro/rows", "One more column", "Each booking has one passenger. Where can it be written?", steps=[
+    step("Two boxes, two tables", "Each entity set gives a table. The diamond is not stored yet.", sheet("Booking", "pnr status", [[4101, "CNF"], [4102, "CNF"], [4104, "CNF"]]), sheet("Passenger", "pid name", [[1, "Asha"], [2, "Ravi"], [8, "Zoya"]])),
+    step("Try the passenger’s table", "Asha has two bookings. Two values do not fit into one cell.", sheet("Booking", "pnr status", [[4101, "CNF"], [4102, "CNF"], [4104, "CNF"]]), sheet("Passenger", "pid name pnr", [[1, "Asha", "4101, 4102"], [2, "Ravi", 4104], [8, "Zoya", None]], bad="1.pnr"), result="does not fit"),
+    step("Try the booking’s table", "Every booking has one passenger: one value for each cell. The key of the one side travels to the many side.", sheet("Booking", "pnr status pid", [[4101, "CNF", 1], [4102, "CNF", 1], [4104, "CNF", 2]], now="4101.pid 4102.pid 4104.pid"), sheet("Passenger", "pid name", [[1, "Asha"], [2, "Ravi"], [8, "Zoya"]]), result="a foreign key"),
 ])
 add("place", "er/tables", "Where does the diamond go?", "Choose a ratio. Watch the diamond become a column or a table.", wide=True, cases=[
-    {"name": "N : 1", "model": model(T, D, rel("works_in", "Teacher", "Dept", "N:1", total="a"))},
-    {"name": "M : N", "model": model(S, C, rel("takes", "Student", "Course", "M:N", attrs=["marks"]))},
+    {"name": "N : 1", "model": model(B, P_, rel("made_by", "Booking", "Passenger", "N:1", total="a"))},
+    {"name": "M : N", "model": model(P_, ent("Train", "train_no", "departs"), rel("books", "Passenger", "Train", "M:N", attrs=["day"]))},
     {"name": "1 : 1", "model": model(T, D, rel("heads", "Teacher", "Dept", "1:1", total="b"))},
 ])
 E = ent("Employee", "eid", "ename")
@@ -214,7 +270,23 @@ add("ex-phones", "er/tables", "Phones and an address", model=model(ent("Clinic",
 add("ex-weak-loan", "er/tables", "A weak box with two relationships", model=model(ent("Bill", "bno", "day"), ent("Line", "lno", "count"), ent("Item", "ino", "price"), rel("contains", "Bill", "Line", "1:N", total="b", weak="Line"), rel("of", "Line", "Item", "N:1", total="a")))
 
 # ── fewest-tables ───────────────────────────────────────────────────────────
-add("lab", "er/lab", "Your own diagram, counted", "Set the ratio and the double lines. Watch the number of tables.", wide=True, a="A", b="B", rel="R")
+P, TR = "Passenger: pid*, name, phone", "Train: train_no*, name"
+BOOKS = [P, TR, "Passenger M - books - N Train: day"]
+SEATS = [TR, "weak Seat: seat_no*, class", "Train 1 - has = N Seat"]
+PAIR = ["Ticket: pnr*, class", "Payment: pay_id*, amount", "Ticket 1 - pays = 1 Payment"]
+add("lab", "er/build", "Your own diagram, turned into tables", "* marks the key, + several values, - a single and = a double line. The 1 and N stand as in the drawing.", wide=True,
+    tries=[{"name": "A booking", "lines": BOOKS}, {"name": "Seats of a train", "lines": SEATS}, {"name": "Ticket and payment", "lines": PAIR}, {"name": "Station, train, run", "lines": [
+        "Station: code*, city", TR, "weak Run: day*, seats_left", "Train N = starts_at - 1 Station", "Train 1 - runs = N Run"]}],
+    goals=[
+        {"ask": "“A booking” has 3 tables. A passenger may now book only one train. Change one letter, and 2 tables are enough.", "tables": 2, "entities": ["Passenger", "Train"], "rel": "books",
+         "why": "Each passenger has at most one train, so the train number and the day fit into the passenger’s row.", "solution": {"diagram": [P, TR, "Passenger N - books - 1 Train: day"]}},
+        {"ask": "A passenger has several phones. Mark phone, and see its table.", "table": {"name": "Passenger_phone", "key": ["pid", "phone"]},
+         "why": "One cell holds one value. So each number gets a row, beside the passenger’s key.", "solution": {"diagram": [P + "+", TR, "Passenger M - books - N Train: day"]}},
+        {"ask": "Every payment needs a ticket, but not every ticket is paid. Get 1 table out of the two.", "tables": 1, "entities": ["Ticket", "Payment"],
+         "why": "Each payment fits into the row of its ticket. An unpaid ticket keeps empty cells there, so they must be allowed.", "solution": {"diagram": PAIR, "nulls": True}},
+        {"ask": "Give a train coaches: Coach is weak, and its key has two columns.", "table": {"name": "Coach", "key": ["train_no", "coach_no"]},
+         "why": "Coach B2 exists in many trains. Only with the train number does it name one coach.", "solution": {"diagram": [TR, "weak Coach: coach_no*, class", "Train 1 - has = N Coach"]}},
+    ])
 add("merge", "intro/rows", "Two tables folded into one", steps=[
     step("Each person has one passport", "And each passport one person: 1:1, both sides total.", sheet("person", "pid name", [[1, "Asha"], [2, "Omar"]]), sheet("passport", "pno until pid", [["Z7", 2030, 1], ["Z9", 2031, 2]])),
     step("Every row has exactly one partner", "So the two rows fit into one, and no cell is empty.", sheet("person", "pid name pno until", [[1, "Asha", "Z7", 2030], [2, "Omar", "Z9", 2031]], now="1 2"), result="1 table"),

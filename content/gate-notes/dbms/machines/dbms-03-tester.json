@@ -1,0 +1,87 @@
+{
+  "kind": "database",
+  "view": "relations/tester",
+  "title": "Will the database take this row?",
+  "hint": "Pick a row or write your own. pid 1 to 8 are passengers; train 29101 runs on 15 and 16 Jan.",
+  "wide": true,
+  "data": {
+    "tries": [
+      {
+        "name": "A good booking",
+        "line": "booking: 4114, 8, 29101, 16 Jan, C1-13, CNF"
+      },
+      {
+        "name": "A letter in the number",
+        "line": "booking: 41x4, 8, 29101, 16 Jan, C1-13, CNF"
+      },
+      {
+        "name": "No passenger",
+        "line": "booking: 4114, NULL, 29101, 16 Jan, C1-13, CNF"
+      },
+      {
+        "name": "Status OK",
+        "line": "booking: 4114, 8, 29101, 16 Jan, C1-13, OK"
+      },
+      {
+        "name": "Number 4101 again",
+        "line": "booking: 4101, 8, 29101, 16 Jan, C1-13, CNF"
+      },
+      {
+        "name": "The same seat twice",
+        "line": "booking: 4114, 8, 29101, 16 Jan, C1-12, CNF"
+      },
+      {
+        "name": "Passenger 9",
+        "line": "booking: 4114, 9, 29101, 16 Jan, C1-13, CNF"
+      },
+      {
+        "name": "Delete train 29101",
+        "line": "delete train 29101"
+      }
+    ],
+    "goals": [
+      {
+        "ask": "Let Zoya (8) book a train on a day when it does not run.",
+        "gets": "booking_train_no_day_fkey",
+        "table": "booking",
+        "with": {
+          "pid": 8
+        },
+        "why": "The key of run is the train and the day together. Both values exist, but no row of run has this pair.",
+        "solution": "booking: 4114, 8, 29101, 20 Jan, C1-13, CNF"
+      },
+      {
+        "ask": "Zoya has no seat yet. Store a booking without a seat.",
+        "gets": "stored",
+        "table": "booking",
+        "kind": "insert",
+        "with": {
+          "pid": 8,
+          "seat_no": null
+        },
+        "why": "Only a waiting (WL) or cancelled (CAN) booking may have no seat. The empty foreign key points nowhere, and that is allowed.",
+        "solution": "booking: 4114, 8, 29101, 16 Jan, NULL, WL"
+      },
+      {
+        "ask": "Move booking 4108 to the free seat C1-13.",
+        "gets": "stored",
+        "table": "booking",
+        "kind": "update",
+        "with": {
+          "pnr": 4108,
+          "seat_no": "C1-13"
+        },
+        "why": "A change is checked like a new row. Nobody has this seat on 16 Jan, so it is stored.",
+        "solution": "booking 4108: seat_no = C1-13"
+      },
+      {
+        "ask": "One passenger can be deleted. Which one?",
+        "gets": "stored",
+        "table": "passenger",
+        "kind": "delete",
+        "why": "Passenger 8 has booked nothing. All others are still named in a booking.",
+        "solution": "delete passenger 8"
+      }
+    ]
+  }
+}

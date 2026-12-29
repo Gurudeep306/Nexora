@@ -7,98 +7,106 @@
   "data": {
     "tables": [
       {
-        "name": "enrolled",
+        "name": "payment",
         "cols": [
-          "eno",
-          "roll"
+          "pay_id",
+          "pnr"
         ],
-        "key": "eno",
-        "rows": [
-          [
-            "e1",
-            1
-          ],
-          [
-            "e2",
-            1
-          ],
-          [
-            "e3",
-            3
-          ]
-        ]
-      },
-      {
-        "name": "student",
-        "cols": [
-          "roll",
-          "dept_id"
-        ],
-        "key": "roll",
+        "key": "pay_id",
         "rows": [
           [
             1,
-            "CS"
+            4101
           ],
           [
-            3,
-            "EE"
+            4,
+            4104
           ],
           [
-            5,
-            "CS"
+            12,
+            4113
+          ],
+          [
+            13,
+            4113
           ]
         ]
       },
       {
-        "name": "department",
+        "name": "booking",
         "cols": [
-          "dept_id"
+          "pnr",
+          "pid"
         ],
-        "key": "dept_id",
+        "key": "pnr",
         "rows": [
           [
-            "CS"
+            4101,
+            1
           ],
           [
-            "EE"
+            4104,
+            2
           ],
           [
-            "ME"
+            4113,
+            2
+          ]
+        ]
+      },
+      {
+        "name": "passenger",
+        "cols": [
+          "pid",
+          "name"
+        ],
+        "key": "pid",
+        "rows": [
+          [
+            1,
+            "Asha Verma"
+          ],
+          [
+            2,
+            "Ravi Kumar"
+          ],
+          [
+            8,
+            "Zoya Sheikh"
           ]
         ]
       }
     ],
     "refs": [
       {
-        "from": "student",
-        "col": "dept_id",
-        "to": "department"
+        "from": "booking",
+        "col": "pid",
+        "to": "passenger"
       },
       {
-        "from": "enrolled",
-        "col": "roll",
-        "to": "student"
+        "from": "payment",
+        "col": "pnr",
+        "to": "booking"
       }
     ],
     "ops": [
       {
-        "name": "Delete department CS",
+        "name": "Delete passenger 2",
         "kind": "delete",
-        "table": "department",
-        "key": "CS"
+        "table": "passenger",
+        "key": 2
       },
       {
-        "name": "Delete student 3",
+        "name": "Delete booking 4101",
         "kind": "delete",
-        "table": "student",
-        "key": 3
+        "table": "booking",
+        "key": 4101
       },
       {
-        "name": "Delete department ME",
+        "name": "Delete passenger 8",
         "kind": "delete",
-        "table": "department",
-        "key": "ME"
+        "table": "passenger",
+        "key": 8
       }
     ],
     "choose": [

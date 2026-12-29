@@ -1,7 +1,7 @@
 """Chapter 3: what the figures and the open examples say, with the definitions of _lib_integrity.py."""
 import itertools
 
-from _figs03 import FIGS, HEADS, OWN, STUD, DEPT
+from _figs03 import FIGS, cut
 from _lib_integrity import dangling, delete, may_insert, may_update, row_keys, superkey
 
 FIGS.check()
@@ -48,14 +48,18 @@ no = lambda a: None if a is None else not a  # noqa: E731
 both = lambda a, b: False if a is False or b is False else None if a is None or b is None else True  # noqa: E731
 some = lambda a, b: no(both(no(a), no(b)))  # noqa: E731
 same = lambda a, b: None if a is None or b is None else a == b  # noqa: E731
-zoya = same(None, "CS")
-assert zoya is None and no(zoya) is None and some(zoya, no(zoya)) is None and same(None, None) is None
+waiting = same(None, "C1-12")
+assert waiting is None and no(waiting) is None and some(waiting, no(waiting)) is None and same(None, None) is None
+# A CHECK refuses a row only for false.
+above = lambda a, b: None if a is None or b is None else a > b  # noqa: E731
+accepted = [r for r in [(5, 3), (3, 5), (None, 3), (None, None)] if above(*r) is not False]
+assert len(accepted) == 3 and [r for r in accepted if above(*r)] == [(5, 3)]
 
 # keys
 assert row_keys("ABC", [(1, "x", 5), (2, "x", 6), (3, "y", 5)]) == ["A", "BC"]
-people = [[1, "Asha", 2], [2, "Ravi", 2], [3, "Nisha", 3], [4, "Omar", 1]]
+people = cut("passenger", "pid name city", [1, 2, 3])
 later = people + [m["cells"] for m in FIGS["promise"]["more"]]
-assert superkey(["roll", "name", "year"], people, ["name"]) and superkey(["roll", "name", "year"], later[:5], ["name"]) and not superkey(["roll", "name", "year"], later, ["name"])
+assert superkey(["pid", "name", "city"], people, ["name"]) and superkey(["pid", "name", "city"], later[:4], ["name"]) and not superkey(["pid", "name", "city"], later, ["name"])
 
 # foreign-keys: which operation can break it, tried on every small state
 seen = {"new thread": set(), "lost post": set()}
@@ -71,7 +75,6 @@ for ks in itertools.product((False, True), repeat=2):
             assert may_update(s, "R", p[0], "a", 7) == free == (delete(s, "R", p[0]) is not None)
 assert seen == {"new thread": {True, False}, "lost post": {True, False}}
 assert list(allowed("four").values()) == [True, False, True, True, False, True]
-assert list(allowed("null-key").values()) == [True, False, False, False]
 assert list(allowed("self").values()) == [True, True, False, False]
 sizes = {len(set(b)) for b in itertools.product(range(5), repeat=8)}
 assert sizes == {1, 2, 3, 4, 5} and max(len(set(b)) for b in itertools.product(range(5), repeat=3)) == 3
@@ -84,8 +87,8 @@ assert [sorted(k for _, k in delete(*lines("wave", i)[:1], "R", lines("wave", i)
 mixed = delete(store("mixed"), "project", "P1")
 assert mixed[0] == [("employee", 11), ("employee", 12)] and mixed[1]["tables"][0]["rows"] == [["P2", None], ["P3", None]]
 assert delete(store("mixed"), "employee", 10)[0] == []
-for action, gone in (("cascade", 4), ("set null", 0), ("restrict", None)):
+for action, gone in (("cascade", 5), ("set null", 0), ("restrict", None)):
     s = store("three")
-    got = delete({**s, "refs": [{**r, "onDelete": action} for r in s["refs"]]}, "department", "CS")
+    got = delete({**s, "refs": [{**r, "onDelete": action} for r in s["refs"]]}, "passenger", 2)
     assert (got and len(got[0])) == gone or (got is not None and len(got[0]) == gone)
 print("chapter 3: figures and open examples agree with the definitions")

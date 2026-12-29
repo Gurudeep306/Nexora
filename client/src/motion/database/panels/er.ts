@@ -144,7 +144,8 @@ export const layout: Layout<ErPanel> = (steps, width) => {
           const w = sans(l.label)
           const far = Math.min(len / 2, 9 + Math.abs(ux) * (w / 2))
           const off = 10 + Math.abs(uy) * (w / 2 - 3)
-          const c: Pt = [p[0] + ux * far - Math.abs(uy) * -off, p[1] + uy * far - Math.abs(ux) * 10]
+          // Square to the line, on its right side: above a level line, right of an upright one.
+          const c: Pt = [p[0] + ux * far - Math.abs(uy) * -off, p[1] + uy * far + (uy ? -ux * Math.sign(uy) : -Math.abs(ux)) * 10]
           out.push({ k: 'text', id: `${id}.label`, cls: 'db-card', tone: l.tone, x: Math.min(width - w / 2, c[0]), y: c[1], t: l.label, anchor: 'middle' })
         }
       }

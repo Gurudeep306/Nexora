@@ -13,8 +13,8 @@ needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every statement with a number, every example and every trick is worked out by _checks/dbms/ch02_lessons.py, ch02_tricks.py and ch02_practice.py."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch02_tricks.py."
-  - "The rules for merging tables checked against Silberschatz, Korth and Sudarshan, Database System Concepts (combination of schemas), and Elmasri and Navathe, Fundamentals of Database Systems (mapping of 1:1, 1:N and M:N relationships)."
-updated: "2026-12-26"
+  - "The rules for merging tables after Silberschatz, Korth and Sudarshan, Database System Concepts, the authors’ slides of chapter 6 (https://cse.iitkgp.ac.in/~ksrao/pdf/dbms-22/ch6.pdf)."
+updated: "2026-12-29"
 ---
 
 “The minimum number of tables is ___.” Three students look at the same diagram. One says 5, because there are five symbols. One says 2, because there are two boxes. One counts twelve seconds, writes 3, and is right.
@@ -40,6 +40,8 @@ You can turn every symbol into tables. Now start with one table for **each** sym
 - A double diamond folds away: the weak table holds the owner’s key.
 - An M:N diamond does **not** fold. One cell cannot hold many partners.
 - A double oval does not fold either.
+
+The booking office had 8 boxes and 11 diamonds, each with a “one” on some side. All 11 fold, and 8 tables are left. No smaller number is possible there: no two of its boxes are joined 1:1.
 
 ## Can two boxes become one?
 

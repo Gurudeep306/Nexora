@@ -12,8 +12,8 @@ status: published
 needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every statement with a number, every example and every trick is worked out by _checks/dbms/ch02_lessons.py, ch02_tricks.py and ch02_practice.py."
-  - "Specialisation, generalisation, their constraints and aggregation checked against Silberschatz, Korth and Sudarshan, Database System Concepts (extended E-R features), and Elmasri and Navathe, Fundamentals of Database Systems (the enhanced ER model)."
-updated: "2026-12-26"
+  - "Specialisation, generalisation, their constraints and aggregation after Silberschatz, Korth and Sudarshan, Database System Concepts, the authors’ slides of chapter 6 (https://cse.iitkgp.ac.in/~ksrao/pdf/dbms-22/ch6.pdf)."
+updated: "2026-12-29"
 ---
 
 Asha studies in the fourth year and teaches the first year. She is in the list of students and in the list of teachers, with one phone number in each. On Monday the number changes. On Friday the office calls the wrong one.

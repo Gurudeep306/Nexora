@@ -1,0 +1,52 @@
+{
+  "kind": "database",
+  "view": "er/build",
+  "title": "Set the letters, and hear the rule",
+  "hint": "- is a single line, = a double line: everybody at this end takes part.",
+  "wide": true,
+  "data": {
+    "only": "diagram",
+    "tries": [
+      {
+        "name": "Bookings",
+        "lines": [
+          "Passenger: pid*, name",
+          "Booking: pnr*, status",
+          "Payment: pay_id*, amount",
+          "Passenger N - makes - N Booking",
+          "Booking 1 - pays - 1 Payment"
+        ]
+      }
+    ],
+    "goals": [
+      {
+        "ask": "Every booking has exactly one passenger.",
+        "has": [
+          "Passenger 1 - makes = N Booking"
+        ],
+        "why": "At most one: the 1 at Passenger. At least one: the double line at Booking.",
+        "solution": {
+          "diagram": [
+            "Passenger: pid*, name",
+            "Booking: pnr*, status",
+            "Passenger 1 - makes = N Booking"
+          ]
+        }
+      },
+      {
+        "ask": "A booking can have several payments, even a refund, but no payment exists without a booking.",
+        "has": [
+          "Booking 1 - pays = N Payment"
+        ],
+        "why": "The N stands at Payment, and so does the double line. A waiting booking may have no payment yet.",
+        "solution": {
+          "diagram": [
+            "Booking: pnr*, status",
+            "Payment: pay_id*, amount",
+            "Booking 1 - pays = N Payment"
+          ]
+        }
+      }
+    ]
+  }
+}

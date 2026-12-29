@@ -48,6 +48,26 @@ test('diagrams become as many tables, with as many columns, as the definition al
   });
 });
 
+test('a diagram written as text is the same diagram, and text that is none is refused with a sentence', async () => {
+  const W = await load('er/write.ts');
+  const E = await load('rules/er.ts');
+  let read = 0;
+  for (let i = 0; i < 300; i++) {
+    const m = diagram();
+    if (m.rels.some((r) => r.ends.length > 2)) continue;
+    for (const e of m.entities) delete e.parts;
+    let back;
+    // The drawing holds fewer things than a model may have; it then says which one is too many.
+    try { back = W.parse(W.write(m)); } catch (e) { assert.match(e.message, /fit here|has room for/, W.write(m)); continue; }
+    read++;
+    const plain = (x) => E.tablesOf(x).map((t) => `${t.name}(${t.cols.map((c) => (c.key ? `*${c.name}` : c.name)).toSorted()})`).toSorted();
+    assert.deepEqual(plain(back), plain(m), W.write(m));
+  }
+  assert.ok(read > 150, `${read} diagrams were read`);
+  for (const [text, says] of [['', /at least one entity/], ['Train: name', /no key/], ['Train: no*\nTrain 1 - has - N Seat', /no line describes Seat/], ['weak Seat: no*', /needs an owner/], ['Train no', /cannot read/],
+    ['A: a*\nB: b*\nC: c*\nA 1 - x - 1 B\nB 1 - y - 1 C\nC 1 - z - 1 A', /ring/], ['weak A: a*\nweak B: b*\nA 1 - x = N B\nB 1 - y = N A', /lend each other/], ['A: a*, a', /twice/]]) assert.throws(() => W.parse(text), says, text);
+});
+
 test('lines between two sets are refused exactly when they break the ratio', async () => {
   const E = await load('rules/er.ts');
   const [L, R] = [['a', 'b', 'c'], ['x', 'y']];
@@ -90,4 +110,64 @@ test('keys of rows and the effect of a delete are those of the definition', asyn
     assert.equal(I.change(c.store, { kind: 'insert', table: 'S', row: c.insert[1] }).ok, said[i].insert, at);
   });
   assert.ok(refused > 40 && refused < 360, `${refused} of ${cases.length} were refused`);
+});
+
+test('the constraint that stops a row is the one that PostgreSQL names', async () => {
+  const C = await load('rules/railcheck.ts');
+  const fs = require('node:fs');
+  const { createRequire } = require('node:module');
+  const client = path.join(root, 'client');
+  const { PGlite } = await import(pathToFileURL(createRequire(path.join(client, 'package.json')).resolve('@electric-sql/pglite')).href);
+  const pg = await PGlite.create();
+  await pg.exec(fs.readFileSync(path.join(client, 'src/sql/data/railway.sql'), 'utf8'));
+  // Every constraint is known here by its name, and no other.
+  const real = (await pg.query("SELECT conname FROM pg_constraint WHERE contype IN ('p','u','f','c') AND conrelid::regclass::text = ANY($1)", [C.TABLES])).rows.map((r) => r.conname).toSorted();
+  assert.deepEqual(C.TABLES.flatMap((t) => [...C.RULES[t].checks, ...C.RULES[t].unique, ...C.RULES[t].foreign].map((x) => x.name)).toSorted(), real);
+
+  const lit = (v) => (v === null ? 'NULL' : typeof v === 'number' ? String(v) : `'${v}'`);
+  const where = (t, key) => C.RULES[t].unique[0].cols.map((c, i) => `${c} = ${lit(key[i])}`).join(' AND ');
+  const sql = (c) => (c.kind === 'insert' ? `INSERT INTO ${c.table} VALUES (${c.row.map(lit)})` : c.kind === 'delete' ? `DELETE FROM ${c.table} WHERE ${where(c.table, c.key)}` : `UPDATE ${c.table} SET ${Object.entries(c.set).map(([k, v]) => `${k} = ${lit(v)}`)} WHERE ${where(c.table, c.key)}`);
+  const data = C.fresh();
+  const odd = { int: ['x1', 0, -5, 99999], text: ['XX', 'CNF', 'WL', 'UPI', 'CC', 'NDLS', 'C1-13'], date: ['2027-01-16', '2027-02-30', '2027-03-01'], time: ['10:00', '25:10'] };
+  /** A value near the data: from a row of the table, or one that is new or wrong. */
+  const value = (t, i) => (some(8) ? null : some(75) ? pick(data[t])[i] : pick(odd[C.colsOf(t)[i].type]));
+  const seen = {};
+  for (let k = 0; k < 1500; k++) {
+    const t = pick(C.TABLES);
+    const cols = C.colsOf(t);
+    const old = pick(data[t]);
+    const how = rnd(5);
+    const i = rnd(cols.length);
+    const change = how === 0 ? { kind: 'delete', table: t, key: C.keyOf(t, old) } : how < 3 ? { kind: 'update', table: t, key: C.keyOf(t, old), set: { [cols[i].name]: value(t, i) } } : { kind: 'insert', table: t, row: old.map((v, j) => (some(45) || j === 0 ? (j === 0 && some(70) && typeof v === 'number' ? v + 5000 : value(t, j)) : v)) };
+    const bad = [];
+    const typed = (v, j) => { if (v !== null && C.valued(cols[j].type, String(v)).bad) bad.push(cols[j].name); };
+    if (change.kind === 'insert') change.row.forEach(typed);
+    if (change.kind === 'update') typed(Object.values(change.set)[0], i);
+    const said = C.judge({ change, bad });
+    let got = 'stored';
+    await pg.exec('BEGIN');
+    try { await pg.exec(sql(change)); } catch (e) { got = e.code === '23502' ? `not null ${e.column}` : /^22/.test(e.code) ? 'type' : e.constraint; }
+    const at = `${sql(change)}: ${got}`;
+    const s = said.stop;
+    assert.equal(s ? (s.kind === 'type' ? 'type' : s.kind === 'not null' ? `not null ${s.col}` : s.name) : 'stored', got, at);
+    if (!s) for (const x of C.TABLES) assert.equal(said.after[x].length, (await pg.query(`SELECT count(*)::int AS n FROM ${x}`)).rows[0].n, `${x} after ${at}`);
+    await pg.exec('ROLLBACK');
+    seen[s?.kind ?? 'stored'] = (seen[s?.kind ?? 'stored'] ?? 0) + 1;
+  }
+  for (const k of ['stored', 'type', 'not null', 'check', 'unique', 'foreign', 'in use']) assert.ok(seen[k] > 20, `${k}: ${seen[k]} times`);
+  await pg.close();
+  // What the reader types.
+  assert.deepEqual(C.read('booking: 4114, 8, 29101, 16 Jan, C1-13, CNF').change.row, [4114, 8, 29101, '2027-01-16', 'C1-13', 'CNF']);
+  assert.throws(() => C.read('booking: 4114, 8'), /6 columns/);
+  assert.throws(() => C.read('delete booking 9'), /no booking 9/);
+  assert.throws(() => C.read('ticket: 1'), /no table ticket/);
+});
+
+test('the diagram of the booking office becomes exactly the tables of railway.sql', async () => {
+  const { tablesOf } = await load('rules/er.ts');
+  const { RAILWAY } = await load('railway.data.ts');
+  const { data } = require('../content/gate-notes/dbms/machines/dbms-02-eight.json');
+  const lines = (cols) => cols.map((c) => `${c.name}${c.key ? ' key' : ''}${c.foreign ? ' foreign' : ''}`).toSorted();
+  const drawn = Object.fromEntries(tablesOf(data.model).map((t) => [t.name.toLowerCase(), lines(t.cols.map((c) => ({ ...c, foreign: !!c.ref })))]));
+  assert.deepEqual(drawn, Object.fromEntries(Object.entries(RAILWAY).map(([name, t]) => [name, lines(t.cols)])));
 });

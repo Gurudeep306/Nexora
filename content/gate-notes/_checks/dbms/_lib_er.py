@@ -65,11 +65,19 @@ def key(model, name):
 def tables(model, nulls=False):
     """Fewest tables: one list of (kind, number of columns) for each table."""
     group = {e["name"]: {e["name"]} for e in model["entities"]}
-    size = {}
+    size, known = {}, {}
     for e in model["entities"]:
         simple = [p for a in e.get("attrs") or [] for p in (e.get("parts") or {}).get(a, [a])]
         size[e["name"]] = len(key(model, e["name"])) + len(simple)
+        known[e["name"]] = set(key(model, e["name"])) | set(simple)
     extra = []
+
+    def give(to, other, r):
+        """The key of the other side becomes columns of `to`. With "share", a column of the same name is there already and means the same."""
+        k = key(model, other)
+        size[to] += len([c for c in k if not (r.get("share") and c in known[to])]) + len(r.get("attrs") or [])
+        known[to] |= set(k)
+
     for r in model["rels"]:
         own = len(r.get("attrs") or [])
         if r.get("weak"):
@@ -88,11 +96,11 @@ def tables(model, nulls=False):
                 group[x] = both
             size[a["e"]] += own
         elif f["left_one"] and (f["left_is_one"] or not f["right_is_one"]):
-            size[a["e"]] += len(key(model, b["e"])) + own
+            give(a["e"], b["e"], r)
         elif f["right_one"]:
-            size[b["e"]] += len(key(model, a["e"])) + own
+            give(b["e"], a["e"], r)
         elif f["left_one"]:
-            size[a["e"]] += len(key(model, b["e"])) + own
+            give(a["e"], b["e"], r)
         else:
             extra.append(("relationship", len(key(model, a["e"])) + len(key(model, b["e"])) + own))
     for e in model["entities"]:

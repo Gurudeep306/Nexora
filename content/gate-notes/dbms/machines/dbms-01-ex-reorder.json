@@ -5,122 +5,122 @@
   "data": {
     "steps": [
       {
-        "title": "Sorted by roll",
+        "title": "Sorted by pnr",
         "why": "This is how the file lies on the disk.",
         "tables": [
           {
             "name": "file",
             "cols": [
-              "roll",
-              "name",
-              "dept"
+              "pnr",
+              "train_no",
+              "status"
             ],
             "rows": [
               [
-                1,
-                "Asha",
-                "CS"
+                4101,
+                29101,
+                "CNF"
               ],
               [
-                2,
-                "Ravi",
-                "CS"
+                4102,
+                29205,
+                "CNF"
               ],
               [
-                3,
-                "Nisha",
-                "EE"
+                4104,
+                29101,
+                "CNF"
               ]
             ]
           }
         ]
       },
       {
-        "title": "Grouped by department",
-        "why": "The administrator changes the file, because most questions ask for one department.",
+        "title": "Grouped by train",
+        "why": "The administrator changes the file, because most questions ask for one train.",
         "tables": [
           {
             "name": "file",
             "cols": [
-              "roll",
-              "name",
-              "dept"
+              "pnr",
+              "train_no",
+              "status"
             ],
             "rows": [
               [
-                3,
-                "Nisha",
-                "EE"
+                4101,
+                29101,
+                "CNF"
               ],
               [
-                2,
-                "Ravi",
-                "CS"
+                4104,
+                29101,
+                "CNF"
               ],
               [
-                1,
-                "Asha",
-                "CS"
+                4102,
+                29205,
+                "CNF"
               ]
             ],
             "now": [
-              "3"
+              "4104"
             ]
           }
         ]
       },
       {
         "title": "The same table",
-        "why": "A table has no order. The question “which students are in CS?” has the same answer as before.",
+        "why": "A table has no order. “Which bookings are for 29101?” has the same answer as before.",
         "result": "only the internal schema changed",
         "tables": [
           {
             "name": "file",
             "cols": [
-              "roll",
-              "name",
-              "dept"
+              "pnr",
+              "train_no",
+              "status"
             ],
             "rows": [
               [
-                3,
-                "Nisha",
-                "EE"
+                4101,
+                29101,
+                "CNF"
               ],
               [
-                2,
-                "Ravi",
-                "CS"
+                4104,
+                29101,
+                "CNF"
               ],
               [
-                1,
-                "Asha",
-                "CS"
+                4102,
+                29205,
+                "CNF"
               ]
             ]
           },
           {
             "name": "answer",
             "cols": [
-              "roll",
-              "name",
-              "dept"
+              "pnr",
+              "train_no",
+              "status"
             ],
             "rows": [
               [
-                1,
-                "Asha",
-                "CS"
+                4101,
+                29101,
+                "CNF"
               ],
               [
-                2,
-                "Ravi",
-                "CS"
+                4104,
+                29101,
+                "CNF"
               ]
             ],
             "done": [
-              "1",
-              "2"
+              "4101",
+              "4104"
             ]
           }
         ]

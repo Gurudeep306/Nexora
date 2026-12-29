@@ -11,35 +11,35 @@
         "model": {
           "entities": [
             {
-              "name": "Teacher",
+              "name": "Booking",
               "key": [
-                "tid"
+                "pnr"
               ],
               "attrs": [
-                "tname"
+                "status"
               ]
             },
             {
-              "name": "Dept",
+              "name": "Passenger",
               "key": [
-                "did"
+                "pid"
               ],
               "attrs": [
-                "building"
+                "name"
               ]
             }
           ],
           "rels": [
             {
-              "name": "works_in",
+              "name": "made_by",
               "ends": [
                 {
-                  "e": "Teacher",
+                  "e": "Booking",
                   "max": "N",
                   "total": true
                 },
                 {
-                  "e": "Dept",
+                  "e": "Passenger",
                   "max": "1"
                 }
               ]
@@ -52,39 +52,39 @@
         "model": {
           "entities": [
             {
-              "name": "Student",
+              "name": "Passenger",
               "key": [
-                "roll"
+                "pid"
               ],
               "attrs": [
                 "name"
               ]
             },
             {
-              "name": "Course",
+              "name": "Train",
               "key": [
-                "cid"
+                "train_no"
               ],
               "attrs": [
-                "title"
+                "departs"
               ]
             }
           ],
           "rels": [
             {
-              "name": "takes",
+              "name": "books",
               "ends": [
                 {
-                  "e": "Student",
+                  "e": "Passenger",
                   "max": "N"
                 },
                 {
-                  "e": "Course",
+                  "e": "Train",
                   "max": "N"
                 }
               ],
               "attrs": [
-                "marks"
+                "day"
               ]
             }
           ]

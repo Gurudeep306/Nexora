@@ -1,18 +1,18 @@
 {
   "kind": "database",
   "view": "er/story",
-  "title": "From four students to one box",
+  "title": "From eight passengers to one box",
   "data": {
     "model": {
       "entities": [
         {
-          "name": "Student",
+          "name": "Passenger",
           "key": [
-            "roll"
+            "pid"
           ],
           "attrs": [
             "name",
-            "year"
+            "city"
           ]
         }
       ],
@@ -21,25 +21,25 @@
     "steps": [
       {
         "title": "One box for all of them",
-        "why": "Asha, Ravi, Nisha and Omar are four entities. The rectangle stands for the kind of thing: the entity set.",
+        "why": "Asha, Ravi, Meera and the others are entities. The rectangle stands for the kind of thing: the entity set.",
         "add": [
-          "Student"
+          "Passenger"
         ]
       },
       {
         "title": "What do we know about each?",
-        "why": "Every student has a name and is in some year. An oval holds the name of such a property, not a value.",
+        "why": "Every passenger has a name and lives in a city. An oval holds the name of such a property, not a value.",
         "add": [
-          "Student-name",
-          "Student-year"
+          "Passenger-name",
+          "Passenger-city"
         ]
       },
       {
         "title": "What tells them apart?",
-        "why": "Two students may be called Ravi. No two have the same roll number, so it is the key, and it is underlined.",
-        "result": "key: roll",
+        "why": "Two passengers are called Ravi Kumar. No two have the same number pid, so it is the key, and it is underlined.",
+        "result": "key: pid",
         "add": [
-          "Student-roll"
+          "Passenger-pid"
         ]
       }
     ]

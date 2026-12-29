@@ -2,13 +2,13 @@
   "kind": "database",
   "view": "er/story",
   "title": "One rule, four ways to write it",
-  "hint": "A teacher works in exactly one department. A department may have many teachers, or none yet.",
+  "hint": "A booking has exactly one passenger. A passenger may have many bookings, or none yet.",
   "data": {
     "nodes": [
       {
-        "id": "t",
+        "id": "b",
         "part": "entity",
-        "name": "Teacher",
+        "name": "Booking",
         "at": [
           0,
           0
@@ -19,9 +19,9 @@
         ]
       },
       {
-        "id": "w",
+        "id": "m",
         "part": "rel",
-        "name": "works in",
+        "name": "made by",
         "at": [
           1.5,
           0
@@ -32,9 +32,9 @@
         ]
       },
       {
-        "id": "d",
+        "id": "p",
         "part": "entity",
-        "name": "Department",
+        "name": "Passenger",
         "at": [
           3,
           0
@@ -47,16 +47,16 @@
     ],
     "links": [
       {
-        "a": "t",
-        "b": "w"
+        "a": "b",
+        "b": "m"
       },
       {
-        "a": "d",
-        "b": "w"
+        "a": "p",
+        "b": "m"
       },
       {
-        "a": "t",
-        "b": "d",
+        "a": "b",
+        "b": "p",
         "hidden": true,
         "feet": [
           "0..N",
@@ -67,18 +67,18 @@
     "steps": [
       {
         "title": "Chen: letters and double lines",
-        "why": "N teachers, 1 department. The double line at Teacher says: every teacher takes part.",
+        "why": "N bookings, 1 passenger. The double line at Booking says: every booking takes part.",
         "add": [
-          "t",
-          "w",
-          "d"
+          "b",
+          "m",
+          "p"
         ],
         "links": {
-          "t>w": {
+          "b>m": {
             "label": "N",
             "total": true
           },
-          "d>w": {
+          "p>m": {
             "label": "1"
           }
         }
@@ -87,11 +87,11 @@
         "title": "Arrows",
         "why": "The arrowhead points at the “one” side. Exam papers often draw it like this.",
         "links": {
-          "t>w": {
+          "b>m": {
             "label": "",
             "total": true
           },
-          "d>w": {
+          "p>m": {
             "label": "",
             "arrow": true
           }
@@ -99,14 +99,14 @@
       },
       {
         "title": "(min, max)",
-        "why": "Now the pair stands next to the thing it counts: each teacher is in 1 to 1, each department in 0 to N.",
+        "why": "Now the pair stands next to the thing it counts: each booking is in 1 to 1, each passenger in 0 to N.",
         "result": "the numbers changed sides",
         "links": {
-          "t>w": {
+          "b>m": {
             "label": "(1,1)",
             "total": false
           },
-          "d>w": {
+          "p>m": {
             "label": "(0,N)",
             "arrow": false
           }
@@ -117,10 +117,10 @@
         "why": "The diamond is gone. At each end the outer mark is the most, the inner one the least: many or none here, exactly one there.",
         "result": "as in most design tools",
         "drop": [
-          "w"
+          "m"
         ],
         "links": {
-          "t>d": {
+          "b>p": {
             "hidden": false
           }
         }

@@ -1,21 +1,20 @@
 {
   "kind": "database",
   "view": "relations/refute",
-  "title": "Four names, all different",
+  "title": "Three names, all different",
   "hint": "Would you make name the key?",
   "data": {
-    "college": {
-      "table": "student",
+    "rail": {
+      "table": "passenger",
       "cols": [
-        "roll",
+        "pid",
         "name",
-        "year"
+        "city"
       ],
       "rows": [
         "1",
         "2",
-        "3",
-        "4"
+        "3"
       ]
     },
     "claim": "name",
@@ -23,18 +22,18 @@
       {
         "cells": [
           5,
-          "Divya",
-          3
+          "Divya Rao",
+          "Delhi"
         ],
         "why": "Divya joins. The names still differ, and we feel safer, without a reason."
       },
       {
         "cells": [
-          7,
-          "Ravi",
-          3
+          6,
+          "Ravi Kumar",
+          "Delhi"
         ],
-        "why": "A second Ravi joins. Nobody can forbid that: two people may share a name."
+        "why": "A second Ravi Kumar joins. Nobody can forbid that: two people may share a name."
       }
     ]
   }

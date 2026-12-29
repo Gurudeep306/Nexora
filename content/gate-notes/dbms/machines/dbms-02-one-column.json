@@ -2,7 +2,7 @@
   "kind": "database",
   "view": "intro/rows",
   "title": "One more column",
-  "hint": "Each teacher has one department. Where can it be written?",
+  "hint": "Each booking has one passenger. Where can it be written?",
   "data": {
     "steps": [
       {
@@ -10,145 +10,158 @@
         "why": "Each entity set gives a table. The diamond is not stored yet.",
         "tables": [
           {
-            "name": "Teacher",
+            "name": "Booking",
             "cols": [
-              "tid",
-              "tname"
+              "pnr",
+              "status"
             ],
             "rows": [
               [
-                "T1",
-                "Meera"
+                4101,
+                "CNF"
               ],
               [
-                "T2",
-                "Arun"
+                4102,
+                "CNF"
               ],
               [
-                "T3",
-                "Leela"
+                4104,
+                "CNF"
               ]
             ]
           },
           {
-            "name": "Dept",
+            "name": "Passenger",
             "cols": [
-              "did",
-              "building"
+              "pid",
+              "name"
             ],
             "rows": [
               [
-                "CS",
-                "Block A"
+                1,
+                "Asha"
               ],
               [
-                "EE",
-                "Block B"
+                2,
+                "Ravi"
+              ],
+              [
+                8,
+                "Zoya"
               ]
             ]
           }
         ]
       },
       {
-        "title": "Try the department’s table",
-        "why": "CS has two teachers. Two values do not fit into one cell.",
-        "result": "more than one value",
+        "title": "Try the passenger’s table",
+        "why": "Asha has two bookings. Two values do not fit into one cell.",
+        "result": "does not fit",
         "tables": [
           {
-            "name": "Teacher",
+            "name": "Booking",
             "cols": [
-              "tid",
-              "tname"
+              "pnr",
+              "status"
             ],
             "rows": [
               [
-                "T1",
-                "Meera"
+                4101,
+                "CNF"
               ],
               [
-                "T2",
-                "Arun"
+                4102,
+                "CNF"
               ],
               [
-                "T3",
-                "Leela"
+                4104,
+                "CNF"
               ]
             ]
           },
           {
-            "name": "Dept",
+            "name": "Passenger",
             "cols": [
-              "did",
-              "building",
-              "tid"
+              "pid",
+              "name",
+              "pnr"
             ],
             "rows": [
               [
-                "CS",
-                "Block A",
-                "T1, T2"
+                1,
+                "Asha",
+                "4101, 4102"
               ],
               [
-                "EE",
-                "Block B",
-                "T3"
+                2,
+                "Ravi",
+                4104
+              ],
+              [
+                8,
+                "Zoya",
+                null
               ]
             ],
             "bad": [
-              "CS.tid"
+              "1.pnr"
             ]
           }
         ]
       },
       {
-        "title": "Try the teacher’s table",
-        "why": "Every teacher has one department: one value for each cell. The key of the one side travels to the many side.",
-        "result": "2 tables, nothing lost",
+        "title": "Try the booking’s table",
+        "why": "Every booking has one passenger: one value for each cell. The key of the one side travels to the many side.",
+        "result": "a foreign key",
         "tables": [
           {
-            "name": "Teacher",
+            "name": "Booking",
             "cols": [
-              "tid",
-              "tname",
-              "did"
+              "pnr",
+              "status",
+              "pid"
             ],
             "rows": [
               [
-                "T1",
-                "Meera",
-                "CS"
+                4101,
+                "CNF",
+                1
               ],
               [
-                "T2",
-                "Arun",
-                "CS"
+                4102,
+                "CNF",
+                1
               ],
               [
-                "T3",
-                "Leela",
-                "EE"
+                4104,
+                "CNF",
+                2
               ]
             ],
             "now": [
-              "T1.did",
-              "T2.did",
-              "T3.did"
+              "4101.pid",
+              "4102.pid",
+              "4104.pid"
             ]
           },
           {
-            "name": "Dept",
+            "name": "Passenger",
             "cols": [
-              "did",
-              "building"
+              "pid",
+              "name"
             ],
             "rows": [
               [
-                "CS",
-                "Block A"
+                1,
+                "Asha"
               ],
               [
-                "EE",
-                "Block B"
+                2,
+                "Ravi"
+              ],
+              [
+                8,
+                "Zoya"
               ]
             ]
           }

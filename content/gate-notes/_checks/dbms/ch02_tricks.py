@@ -141,7 +141,7 @@ def shape_and_border():
     """One option has the shape of a relationship; the four marks of weakness come in the figure one by one; a key of its own takes them away."""
     pick("cse-2020-cs-14", {o: SHAPE["relationship"] in t.lower() for o, t in options("cse-2020-cs-14").items()})
     steps = FIGS["double"]["steps"]
-    assert [list(s.get("nodes", s.get("links"))) for s in steps[1:]] == [["Room-number"], ["Room"], ["has"], ["Room>has"]]
+    assert [list(s.get("nodes", s.get("links"))) for s in steps[1:]] == [["Seat-seat-no"], ["Seat"], ["has"], ["Seat>has"]]
     copies = FIGS["ex-copy"]["steps"][-1]["tables"][0]["rows"]
     assert len({r[0] for r in copies}) == len(copies) == 3 and len({r[2] for r in copies}) < 3
     line = FIGS["ex-weak-loan"]["model"]
