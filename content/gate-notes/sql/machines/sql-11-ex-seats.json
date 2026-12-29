@@ -4,10 +4,10 @@
  "title": "The number of free seats follows",
  "data": {
   "db": "railway",
-  "setup": "CREATE FUNCTION count_seats() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN\n  IF TG_OP IN ('INSERT', 'UPDATE') AND NEW.status = 'CNF' THEN UPDATE run SET seats_left = seats_left - 1 WHERE train_no = NEW.train_no AND day = NEW.day; END IF;\n  IF TG_OP IN ('DELETE', 'UPDATE') AND OLD.status = 'CNF' THEN UPDATE run SET seats_left = seats_left + 1 WHERE train_no = OLD.train_no AND day = OLD.day; END IF;\n  RETURN NULL;\nEND $$;\nCREATE TRIGGER seats AFTER INSERT OR UPDATE OR DELETE ON booking FOR EACH ROW EXECUTE FUNCTION count_seats();",
+  "setup": "CREATE FUNCTION count_seats() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN\n  IF TG_OP IN ('INSERT', 'UPDATE') AND NEW.status = 'CNF' THEN UPDATE run SET seats_left = seats_left - 1 WHERE train_no = NEW.train_no AND day = NEW.day; END IF;\n  IF TG_OP IN ('DELETE', 'UPDATE') AND OLD.status = 'CNF' THEN UPDATE run SET seats_left = seats_left + 1 WHERE train_no = OLD.train_no AND day = OLD.day; END IF;\n  RETURN NULL;\nEND $$;\nCREATE TRIGGER seats AFTER INSERT OR UPDATE OR DELETE ON booking FOR EACH ROW EXECUTE FUNCTION count_seats();\nINSERT INTO seat VALUES (29101, 'C1-14', 'CC');",
   "script": [
    "INSERT INTO booking VALUES\n  (4114, 7, 29101, '2027-01-16', 'C1-13', 'CNF')",
-   "INSERT INTO booking VALUES\n  (4115, 8, 29101, '2027-01-16', NULL, 'CNF')",
+   "INSERT INTO booking VALUES\n  (4115, 8, 29101, '2027-01-16', 'C1-14', 'CNF')",
    "UPDATE booking SET status = 'CAN', seat_no = NULL\nWHERE pnr = 4108"
   ],
   "watch": {

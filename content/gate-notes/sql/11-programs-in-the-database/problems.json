@@ -365,5 +365,343 @@
    }
   ],
   "probe": "SELECT * FROM pay_back(1000)"
+ },
+ {
+  "id": "nx-sql-11-02-s01",
+  "title": "Phones without blanks",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "BEFORE"
+  ],
+  "ask": "Phone numbers shall be stored without blanks. Write a trigger on `passenger` that takes all blanks out of `phone` at every `INSERT` and every `UPDATE`. `replace(text, ' ', '')` does it for one value.",
+  "start": "CREATE FUNCTION tidy() RETURNS trigger\nLANGUAGE plpgsql AS $$\nBEGIN\n  -- change NEW here\n  RETURN NEW;\nEND $$;\n\n-- CREATE TRIGGER …\n",
+  "hints": [
+   "Two statements: a function `RETURNS trigger`, and `CREATE TRIGGER … EXECUTE FUNCTION …`.",
+   "The row itself changes, so: `BEFORE`, `NEW.phone := …`, `RETURN NEW`."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE FUNCTION tidy() RETURNS trigger\nLANGUAGE plpgsql AS $$\nBEGIN\n  NEW.phone := replace(NEW.phone, ' ', '');\n  RETURN NEW;\nEND $$;\n\nCREATE TRIGGER tidy\nBEFORE INSERT OR UPDATE ON passenger\nFOR EACH ROW EXECUTE FUNCTION tidy();"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE FUNCTION tidy() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN NEW.phone := replace(NEW.phone, ' ', ''); RETURN NEW; END $$; CREATE TRIGGER tidy AFTER INSERT OR UPDATE ON passenger FOR EACH ROW EXECUTE FUNCTION tidy();",
+    "why": "`AFTER` comes too late: the row is already written."
+   },
+   {
+    "sql": "CREATE FUNCTION tidy() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN NEW.phone := replace(NEW.phone, ' ', ''); RETURN NEW; END $$; CREATE TRIGGER tidy BEFORE INSERT ON passenger FOR EACH ROW EXECUTE FUNCTION tidy();",
+    "why": "An `UPDATE` still brings blanks into the table."
+   },
+   {
+    "sql": "CREATE FUNCTION tidy() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN NEW.phone := replace(NEW.phone, ' ', ''); RETURN NEW; END $$; CREATE TRIGGER tidy BEFORE UPDATE ON passenger FOR EACH ROW EXECUTE FUNCTION tidy();",
+    "why": "A new passenger still comes in with blanks."
+   },
+   {
+    "sql": "CREATE FUNCTION tidy() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN NEW.phone := replace(NEW.phone, ' ', ''); RETURN NEW; END $$; CREATE TRIGGER tidy BEFORE INSERT OR UPDATE OF city ON passenger FOR EACH ROW EXECUTE FUNCTION tidy();",
+    "why": "With `UPDATE OF city` a change of the phone does not call the trigger."
+   }
+  ],
+  "cases": [
+   {
+    "name": "others",
+    "sql": "UPDATE passenger SET phone = NULL WHERE pid = 3;"
+   }
+  ],
+  "probe": "INSERT INTO passenger VALUES (20, 'Kabir', '91 22 333', 'Delhi'), (21, 'Nisha', NULL, 'Delhi');\nUPDATE passenger SET phone = '80 00' WHERE pid = 2;\nUPDATE passenger SET city = 'Agra' WHERE pid = 1;\nSELECT pid, phone FROM passenger ORDER BY pid"
+ },
+ {
+  "id": "nx-sql-11-02-s02",
+  "title": "Fares do not halve",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "OLD and NEW"
+  ],
+  "setup": "CREATE FUNCTION try(statement text) RETURNS text LANGUAGE plpgsql AS $$\nBEGIN\n  EXECUTE statement;\n  RETURN 'accepted';\nEXCEPTION WHEN OTHERS THEN\n  RETURN 'refused';\nEND $$;",
+  "ask": "Write a trigger on `fare` that raises an exception when an `UPDATE` makes a fare **smaller than half** of what it was. Exactly half is allowed. Everything else goes through.",
+  "hints": [
+   "`IF NEW.amount * 2 < OLD.amount THEN RAISE EXCEPTION '…'; END IF;`",
+   "Do not forget `RETURN NEW;`"
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE FUNCTION not_half() RETURNS trigger\nLANGUAGE plpgsql AS $$\nBEGIN\n  IF NEW.amount * 2 < OLD.amount THEN\n    RAISE EXCEPTION 'fare falls from % to %', OLD.amount, NEW.amount;\n  END IF;\n  RETURN NEW;\nEND $$;\n\nCREATE TRIGGER not_half\nBEFORE UPDATE ON fare\nFOR EACH ROW EXECUTE FUNCTION not_half();"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE FUNCTION h() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.amount * 2 < OLD.amount THEN RETURN NULL; END IF; RETURN NEW; END $$; CREATE TRIGGER h BEFORE UPDATE ON fare FOR EACH ROW EXECUTE FUNCTION h();",
+    "why": "The change is left out **quietly**. The caller believes that it worked. Raise an exception."
+   },
+   {
+    "sql": "CREATE FUNCTION h() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.amount < OLD.amount / 2 THEN RAISE EXCEPTION 'no'; END IF; RETURN NEW; END $$; CREATE TRIGGER h BEFORE UPDATE ON fare FOR EACH ROW EXECUTE FUNCTION h();",
+    "why": "Whole numbers: half of 1181 is 590 here, so 590 slips through, although it is less than half. Multiply the new value by 2 instead."
+   },
+   {
+    "sql": "CREATE FUNCTION h() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF NEW.amount * 2 <= OLD.amount THEN RAISE EXCEPTION 'no'; END IF; RETURN NEW; END $$; CREATE TRIGGER h BEFORE UPDATE ON fare FOR EACH ROW EXECUTE FUNCTION h();",
+    "why": "Exactly half is allowed."
+   }
+  ],
+  "cases": [
+   {
+    "name": "odd fares",
+    "sql": "UPDATE fare SET amount = amount + 1;"
+   }
+  ],
+  "probe": "SELECT try('UPDATE fare SET amount = amount / 2 WHERE train_no = 29205') AS half,\n  try('UPDATE fare SET amount = 100 WHERE train_no = 29101') AS far_less,\n  try('UPDATE fare SET amount = 9000 WHERE train_no = 29311') AS more,\n  try('UPDATE fare SET amount = 590 WHERE train_no = 29206') AS close_one,\n  (SELECT sum(amount) FROM fare) AS all_fares"
+ },
+ {
+  "id": "nx-sql-11-02-s03",
+  "title": "A diary of fares",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "AFTER"
+  ],
+  "setup": "CREATE TABLE fare_log (train_no integer, class text, was integer, is_now integer);",
+  "ask": "`fare_log (train_no, class, was, is_now)` is empty. Write a trigger that adds one line for each fare that an `UPDATE` has **really changed**. The same value written again gives no line.",
+  "hints": [
+   "`AFTER UPDATE … FOR EACH ROW`, and an `INSERT` with `OLD` and `NEW`.",
+   "`WHEN (OLD.amount <> NEW.amount)` stands between `FOR EACH ROW` and `EXECUTE FUNCTION`."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE FUNCTION log_fare() RETURNS trigger\nLANGUAGE plpgsql AS $$\nBEGIN\n  INSERT INTO fare_log VALUES (OLD.train_no, OLD.class, OLD.amount, NEW.amount);\n  RETURN NULL;\nEND $$;\n\nCREATE TRIGGER log_fare\nAFTER UPDATE ON fare\nFOR EACH ROW\nWHEN (OLD.amount <> NEW.amount)\nEXECUTE FUNCTION log_fare();"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE FUNCTION log_fare() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN INSERT INTO fare_log VALUES (OLD.train_no, OLD.class, OLD.amount, NEW.amount); RETURN NULL; END $$; CREATE TRIGGER l AFTER UPDATE OF amount ON fare FOR EACH ROW EXECUTE FUNCTION log_fare();",
+    "why": "Train 29311 got the same fare again, and still there is a line. `UPDATE OF amount` looks only at whether the column stands in the `SET`, not at the value."
+   },
+   {
+    "sql": "CREATE FUNCTION l() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF OLD.amount <> NEW.amount THEN INSERT INTO fare_log VALUES (OLD.train_no, OLD.class, NEW.amount, OLD.amount); END IF; RETURN NULL; END $$; CREATE TRIGGER l AFTER UPDATE ON fare FOR EACH ROW EXECUTE FUNCTION l();",
+    "why": "`was` and `is_now` have changed places."
+   }
+  ],
+  "cases": [
+   {
+    "name": "other fares",
+    "sql": "UPDATE fare SET amount = 500 WHERE train_no = 29101;"
+   }
+  ],
+  "probe": "UPDATE fare SET amount = amount + 10 WHERE train_no = 29417;\nUPDATE fare SET amount = amount WHERE train_no = 29311;\nUPDATE fare SET amount = 500 WHERE train_no = 29101;\nSELECT * FROM fare_log ORDER BY train_no, class, is_now"
+ },
+ {
+  "id": "nx-sql-11-02-s04",
+  "title": "One line for a million rows",
+  "level": "hard",
+  "db": "railway",
+  "tags": [
+   "Transition table"
+  ],
+  "setup": "CREATE TABLE summary (changed integer);",
+  "ask": "`summary (changed)` is empty. After each `UPDATE` on `fare`, **one** line with the number of changed rows shall be added to `summary`, also when the number is 0. Use a statement trigger.",
+  "hints": [
+   "`AFTER UPDATE ON fare REFERENCING NEW TABLE AS new_rows FOR EACH STATEMENT …`",
+   "In the function: `INSERT INTO summary SELECT count(*) FROM new_rows;`"
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE FUNCTION sum_up() RETURNS trigger\nLANGUAGE plpgsql AS $$\nBEGIN\n  INSERT INTO summary SELECT count(*) FROM new_rows;\n  RETURN NULL;\nEND $$;\n\nCREATE TRIGGER sum_up\nAFTER UPDATE ON fare\nREFERENCING NEW TABLE AS new_rows\nFOR EACH STATEMENT EXECUTE FUNCTION sum_up();"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE FUNCTION sum_up() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN INSERT INTO summary SELECT count(*) FROM new_rows; RETURN NULL; END $$; CREATE TRIGGER s AFTER UPDATE ON fare REFERENCING NEW TABLE AS new_rows FOR EACH ROW EXECUTE FUNCTION sum_up();",
+    "why": "The trigger runs for each row, so there is a line for each row, and none when no row changes."
+   },
+   {
+    "sql": "CREATE FUNCTION s() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN INSERT INTO summary SELECT count(*) FROM fare; RETURN NULL; END $$; CREATE TRIGGER s AFTER UPDATE ON fare FOR EACH STATEMENT EXECUTE FUNCTION s();",
+    "why": "You count the whole table, not the changed rows."
+   },
+   {
+    "sql": "CREATE FUNCTION s() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN INSERT INTO summary VALUES (1); RETURN NULL; END $$; CREATE TRIGGER s AFTER UPDATE ON fare FOR EACH ROW EXECUTE FUNCTION s();",
+    "why": "A 1 for each row is not one line with the number."
+   }
+  ],
+  "cases": [
+   {
+    "name": "fewer fares",
+    "sql": "DELETE FROM fare WHERE train_no = 29417 AND NOT EXISTS (SELECT 1 FROM seat s WHERE s.train_no = 29417 AND s.class = fare.class); INSERT INTO fare VALUES (29101, 'SL', 100);"
+   }
+  ],
+  "probe": "UPDATE fare SET amount = amount + 1;\nUPDATE fare SET amount = amount + 1 WHERE amount > 1000;\nUPDATE fare SET amount = 1 WHERE train_no = 0;\nSELECT changed, count(*) AS lines FROM summary GROUP BY changed ORDER BY changed"
+ },
+ {
+  "id": "nx-sql-11-02-s05",
+  "title": "How many people in each city?",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Total"
+  ],
+  "setup": "CREATE TABLE city_count (city text PRIMARY KEY, n integer NOT NULL);\nINSERT INTO city_count VALUES ('Delhi', 3), ('Jaipur', 2), ('Mumbai', 2), ('Ahmedabad', 1);",
+  "ask": "`city_count (city, n)` holds the number of passengers in each city and is right at this moment. Write **one** trigger on `passenger` that keeps it right for `INSERT`, `DELETE` and `UPDATE`. All cities stand in `city_count` already.",
+  "hints": [
+   "`OLD` leaves: −1. `NEW` arrives: +1.",
+   "In an `INSERT` trigger `OLD` is `NULL`. `WHERE city = OLD.city` then finds no row, and that is what you want."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE FUNCTION count_city() RETURNS trigger\nLANGUAGE plpgsql AS $$\nBEGIN\n  UPDATE city_count SET n = n - 1 WHERE city = OLD.city;\n  UPDATE city_count SET n = n + 1 WHERE city = NEW.city;\n  RETURN NULL;\nEND $$;\n\nCREATE TRIGGER count_city\nAFTER INSERT OR UPDATE OR DELETE ON passenger\nFOR EACH ROW EXECUTE FUNCTION count_city();"
+   },
+   {
+    "sql": "CREATE FUNCTION count_city() RETURNS trigger\nLANGUAGE plpgsql AS $$\nBEGIN\n  UPDATE city_count c\n  SET n = (SELECT count(*) FROM passenger p WHERE p.city = c.city);\n  RETURN NULL;\nEND $$;\n\nCREATE TRIGGER count_city\nAFTER INSERT OR UPDATE OR DELETE ON passenger\nFOR EACH STATEMENT EXECUTE FUNCTION count_city();",
+    "name": "Count again",
+    "note": "Always right and easy to read, but each small change counts all passengers. Good for small tables."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE FUNCTION count_city() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF TG_OP = 'INSERT' THEN UPDATE city_count SET n = n + 1 WHERE city = NEW.city; ELSIF TG_OP = 'DELETE' THEN UPDATE city_count SET n = n - 1 WHERE city = OLD.city; END IF; RETURN NULL; END $$; CREATE TRIGGER c AFTER INSERT OR UPDATE OR DELETE ON passenger FOR EACH ROW EXECUTE FUNCTION count_city();",
+    "why": "Somebody moved to another city, and no number has changed. An `UPDATE` is a leaving and an arriving."
+   },
+   {
+    "sql": "CREATE FUNCTION count_city() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN IF TG_OP = 'DELETE' THEN UPDATE city_count SET n = n - 1 WHERE city = OLD.city; ELSE UPDATE city_count SET n = n + 1 WHERE city = NEW.city; END IF; RETURN NULL; END $$; CREATE TRIGGER c AFTER INSERT OR UPDATE OR DELETE ON passenger FOR EACH ROW EXECUTE FUNCTION count_city();",
+    "why": "With an `UPDATE` the new city gets one more, but the old one keeps its number."
+   },
+   {
+    "sql": "CREATE FUNCTION count_city() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN UPDATE city_count SET n = n - 1 WHERE city = OLD.city; UPDATE city_count SET n = n + 1 WHERE city = NEW.city; RETURN NULL; END $$; CREATE TRIGGER c AFTER INSERT OR UPDATE OR DELETE ON passenger FOR EACH STATEMENT EXECUTE FUNCTION count_city();",
+    "why": "`FOR EACH STATEMENT` has no `OLD` and no `NEW`, so nothing is counted."
+   }
+  ],
+  "cases": [
+   {
+    "name": "other cities",
+    "sql": "UPDATE passenger SET city = 'Jaipur' WHERE pid = 1; UPDATE city_count c SET n = (SELECT count(*) FROM passenger p WHERE p.city = c.city);"
+   }
+  ],
+  "probe": "INSERT INTO passenger VALUES (9, 'Kabir', NULL, 'Delhi'), (10, 'Nisha', NULL, 'Delhi');\nUPDATE passenger SET city = 'Ahmedabad' WHERE pid IN (2, 3, 8);\nDELETE FROM passenger WHERE pid = 10;\nSELECT * FROM city_count ORDER BY city"
+ },
+ {
+  "id": "nx-sql-11-02-s06",
+  "title": "Count the edits, without a circle",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "BEFORE"
+  ],
+  "setup": "CREATE TABLE note (id integer PRIMARY KEY, body text, edits integer NOT NULL DEFAULT 0);\nINSERT INTO note VALUES (1, 'milk', 0), (2, 'bread', 4);\nINSERT INTO note VALUES (3, NULL, 0);",
+  "ask": "`note (id, body, edits)`: with each `UPDATE` that changes `body`, `edits` shall go up by 1. If somebody else changes only `edits` or writes the same `body` again, nothing is added.",
+  "hints": [
+   "An `AFTER` trigger with an `UPDATE` on the same table calls itself.",
+   "`BEFORE UPDATE`: `NEW.edits := OLD.edits + 1;` The condition belongs into `WHEN`."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE FUNCTION count_edit() RETURNS trigger\nLANGUAGE plpgsql AS $$\nBEGIN\n  NEW.edits := OLD.edits + 1;\n  RETURN NEW;\nEND $$;\n\nCREATE TRIGGER count_edit\nBEFORE UPDATE ON note\nFOR EACH ROW\nWHEN (NEW.body IS DISTINCT FROM OLD.body)\nEXECUTE FUNCTION count_edit();"
+   },
+   {
+    "sql": "CREATE FUNCTION count_edit() RETURNS trigger\nLANGUAGE plpgsql AS $$\nBEGIN\n  UPDATE note SET edits = edits + 1 WHERE id = NEW.id;\n  RETURN NULL;\nEND $$;\n\nCREATE TRIGGER count_edit\nAFTER UPDATE ON note\nFOR EACH ROW\nWHEN (NEW.body IS DISTINCT FROM OLD.body)\nEXECUTE FUNCTION count_edit();",
+    "name": "AFTER, with a brake",
+    "note": "The second `UPDATE` does not change `body`, so `WHEN` stops the circle. It works, but writes each row twice."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE FUNCTION c() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN NEW.edits := OLD.edits + 1; RETURN NEW; END $$; CREATE TRIGGER c BEFORE UPDATE ON note FOR EACH ROW EXECUTE FUNCTION c();",
+    "why": "The same text written again is not an edit. Compare `NEW.body` with `OLD.body`."
+   },
+   {
+    "sql": "CREATE FUNCTION c() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN NEW.edits := OLD.edits + 1; RETURN NEW; END $$; CREATE TRIGGER c BEFORE UPDATE ON note FOR EACH ROW WHEN (NEW.body <> OLD.body) EXECUTE FUNCTION c();",
+    "why": "From `NULL` to a text is a change too, but `NEW.body <> OLD.body` is then not known. `IS DISTINCT FROM` treats `NULL` like a value."
+   },
+   {
+    "sql": "CREATE FUNCTION c() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN NEW.edits := NEW.edits + 1; RETURN NEW; END $$; CREATE TRIGGER c AFTER UPDATE ON note FOR EACH ROW WHEN (NEW.body IS DISTINCT FROM OLD.body) EXECUTE FUNCTION c();",
+    "why": "In an `AFTER` trigger a change of `NEW` does nothing."
+   }
+  ],
+  "cases": [
+   {
+    "name": "empty notes",
+    "sql": "UPDATE note SET body = NULL;"
+   }
+  ],
+  "probe": "UPDATE note SET body = 'tea' WHERE id = 1;\nUPDATE note SET body = 'tea';\nUPDATE note SET edits = 10 WHERE id = 2;\nSELECT * FROM note ORDER BY id"
+ },
+ {
+  "id": "nx-sql-11-02-s07",
+  "title": "Without a trigger",
+  "level": "easy",
+  "db": "empty",
+  "tags": [
+   "Constraints"
+  ],
+  "setup": "CREATE FUNCTION try(statement text) RETURNS text LANGUAGE plpgsql AS $$\nBEGIN\n  EXECUTE statement;\n  RETURN 'accepted';\nEXCEPTION WHEN OTHERS THEN\n  RETURN 'refused';\nEND $$;\nCREATE TABLE trial (n integer PRIMARY KEY, statement text);\nINSERT INTO trial VALUES\n  (1, 'INSERT INTO ticket (id, fare) VALUES (1, 540)'),\n  (2, 'INSERT INTO ticket (id, fare, discount) VALUES (2, 1180, 200)'),\n  (3, 'INSERT INTO ticket (id, fare, discount) VALUES (3, 100, 101)'),\n  (4, 'INSERT INTO ticket (id, fare, discount) VALUES (4, 100, -1)'),\n  (5, 'INSERT INTO ticket (id) VALUES (5)');",
+  "ask": "Create the table `ticket (id, fare, discount, to_pay)` so that **no trigger** is needed: `id` is the primary key; `fare` is an integer and must be given; `discount` is an integer, 0 when nobody gives one, never negative and never above `fare`; `to_pay` is always `fare - discount`, by itself.",
+  "hints": [
+   "`DEFAULT 0` and a `CHECK` with two parts.",
+   "`to_pay integer GENERATED ALWAYS AS (…) STORED`"
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE TABLE ticket (\n  id       integer PRIMARY KEY,\n  fare     integer NOT NULL,\n  discount integer NOT NULL DEFAULT 0,\n  to_pay   integer GENERATED ALWAYS AS (fare - discount) STORED,\n  CHECK (discount >= 0 AND discount <= fare)\n);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE TABLE ticket (id integer PRIMARY KEY, fare integer NOT NULL, discount integer NOT NULL DEFAULT 0 CHECK (discount >= 0), to_pay integer GENERATED ALWAYS AS (fare - discount) STORED);",
+    "why": "A discount above the fare is accepted, and `to_pay` becomes negative."
+   },
+   {
+    "sql": "CREATE TABLE ticket (id integer PRIMARY KEY, fare integer NOT NULL, discount integer CHECK (discount >= 0 AND discount <= fare), to_pay integer GENERATED ALWAYS AS (fare - discount) STORED);",
+    "why": "Without a discount, `discount` is `NULL`, and `to_pay` is `NULL` as well. Add `DEFAULT 0`."
+   },
+   {
+    "sql": "CREATE TABLE ticket (id integer PRIMARY KEY, fare integer NOT NULL, discount integer NOT NULL DEFAULT 0, to_pay integer, CHECK (discount >= 0 AND discount <= fare));",
+    "why": "`to_pay` stays empty. Let the table work it out: `GENERATED ALWAYS AS`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "more tickets",
+    "sql": "INSERT INTO trial VALUES (6, 'INSERT INTO ticket (id, fare, discount) VALUES (6, 100, 100)'), (7, 'INSERT INTO ticket (id, fare, discount) VALUES (7, 100, NULL)'), (8, 'INSERT INTO ticket (id, fare) VALUES (1, 80)');"
+   }
+  ],
+  "probe": "CREATE TABLE result AS SELECT n, try(statement) AS answer FROM trial;\nUPDATE ticket SET fare = 600 WHERE id = 1;\nSELECT r.n, r.answer, t.fare, t.discount, t.to_pay FROM result r LEFT JOIN ticket t ON t.id = r.n ORDER BY r.n"
+ },
+ {
+  "id": "nx-sql-11-02-s08",
+  "title": "Cancel through the view",
+  "level": "hard",
+  "db": "railway",
+  "tags": [
+   "INSTEAD OF"
+  ],
+  "setup": "CREATE VIEW traveller AS\n  SELECT b.pnr, p.name, b.status\n  FROM booking b JOIN passenger p ON p.pid = b.pid;",
+  "ask": "The view `traveller (pnr, name, status)` joins `booking` with `passenger`. Write a trigger so that `DELETE FROM traveller …` deletes nothing but sets the booking to `CAN` and gives the seat back (`seat_no` becomes `NULL`).",
+  "hints": [
+   "`CREATE TRIGGER … INSTEAD OF DELETE ON traveller FOR EACH ROW …`",
+   "In the function: `UPDATE booking SET … WHERE pnr = OLD.pnr;` and at the end `RETURN OLD;`"
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE FUNCTION cancel_it() RETURNS trigger\nLANGUAGE plpgsql AS $$\nBEGIN\n  UPDATE booking\n  SET status = 'CAN', seat_no = NULL\n  WHERE pnr = OLD.pnr;\n  RETURN OLD;\nEND $$;\n\nCREATE TRIGGER cancel_it\nINSTEAD OF DELETE ON traveller\nFOR EACH ROW EXECUTE FUNCTION cancel_it();"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE FUNCTION c() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN UPDATE booking SET status = 'CAN', seat_no = NULL; RETURN OLD; END $$; CREATE TRIGGER c INSTEAD OF DELETE ON traveller FOR EACH ROW EXECUTE FUNCTION c();",
+    "why": "Without `WHERE` every booking is cancelled. `OLD.pnr` says which one is meant."
+   },
+   {
+    "sql": "CREATE FUNCTION c() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN UPDATE booking b SET status = 'CAN', seat_no = NULL FROM passenger p WHERE p.pid = b.pid AND p.name = OLD.name; RETURN OLD; END $$; CREATE TRIGGER c INSTEAD OF DELETE ON traveller FOR EACH ROW EXECUTE FUNCTION c();",
+    "why": "All bookings of this name were cancelled, even of another person with the same name. The key of a ticket is `pnr`."
+   },
+   {
+    "sql": "CREATE FUNCTION c() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN DELETE FROM payment WHERE pnr = OLD.pnr; DELETE FROM booking WHERE pnr = OLD.pnr; RETURN OLD; END $$; CREATE TRIGGER c INSTEAD OF DELETE ON traveller FOR EACH ROW EXECUTE FUNCTION c();",
+    "why": "The booking is gone. It shall stay, with the status `CAN`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "everybody moves",
+    "sql": "UPDATE booking SET pid = 2 WHERE pid = 6;"
+   }
+  ],
+  "probe": "DELETE FROM traveller WHERE pnr IN (4104, 4107);\nSELECT pnr, seat_no, status FROM booking ORDER BY pnr"
  }
 ]

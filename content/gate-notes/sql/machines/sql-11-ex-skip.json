@@ -14,7 +14,7 @@
   "start": "A BEFORE trigger sets the booking to CAN and then returns NULL.",
   "say": [
    [
-    "The answer is DELETE 0",
+    "No row was deleted",
     "RETURN NULL in a BEFORE row trigger means: leave this row out. The deletion does not take place, and nobody gets an error."
    ]
   ]

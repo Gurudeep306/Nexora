@@ -276,5 +276,321 @@
    "ex-for"
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-02-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which are true for row triggers in PostgreSQL?",
+  "options": [
+   {
+    "l": "A",
+    "t": "In a `DELETE` trigger, `NEW` is `NULL`"
+   },
+   {
+    "l": "B",
+    "t": "In an `INSERT` trigger, `OLD` holds the default values"
+   },
+   {
+    "l": "C",
+    "t": "A `BEFORE UPDATE` trigger may give `NEW` another value"
+   },
+   {
+    "l": "D",
+    "t": "For a line in another table, `AFTER` is the usual choice"
+   }
+  ],
+  "answer": [
+   "A",
+   "C",
+   "D"
+  ],
+  "solution": [
+   "(A) True: there is no row after the deletion.",
+   "(B) False: in an `INSERT` trigger `OLD` is `NULL`. There was no row before.",
+   "(C) True, if `RETURN NEW` hands it back.",
+   "(D) True: the row is certain, and no later `BEFORE` trigger can change it any more."
+  ],
+  "concept": "What did not exist is `NULL`.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`INSERT` has only `NEW`."
+   }
+  ],
+  "blocks": [
+   "trick-new"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-02-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "```sql\n-- BEFORE INSERT, each row\nBEGIN\n  IF NEW.x > 10 THEN\n    RETURN NULL;\n  END IF;\n  NEW.x := NEW.x * 2;\n  RETURN NEW;\nEND;\n```\n\n`t` is empty and has this trigger.\n\n```sql\nINSERT INTO t\nVALUES (3), (12), (10), (6);\nSELECT sum(x) FROM t;\n```\n\nWhat is printed?",
+  "answer": 38,
+  "solution": [
+   "12 is larger than 10: `RETURN NULL` leaves the row out.",
+   "3, 10 and 6 are doubled: 6, 20, 12.",
+   "$6 + 20 + 12 = 38$. The 20 is not tested again."
+  ],
+  "concept": "The condition is asked once, before the doubling.",
+  "common_wrong": [
+   {
+    "answer": 62,
+    "why": "The 12 was doubled too. `RETURN NULL` has already ended the function."
+   },
+   {
+    "answer": 18,
+    "why": "The 10 is not larger than 10, so it stays."
+   }
+  ],
+  "blocks": [
+   "ex-skip"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-02-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`fare` has 7 rows, 3 of them above 1100. Two triggers write one line each time they run:\n\n- `AFTER UPDATE … FOR EACH ROW`\n- `AFTER UPDATE … FOR EACH STATEMENT`\n\n```sql\nUPDATE fare\nSET amount = amount + 0;\nUPDATE fare\nSET amount = amount + 1\nWHERE amount > 9000;\n```\n\nHow many lines are there at the end?",
+  "answer": 9,
+  "solution": [
+   "First statement: it writes all 7 rows, although no value is different. 7 row calls and 1 statement call.",
+   "Second statement: no row fits. 0 row calls, but still 1 statement call.",
+   "$7 + 1 + 0 + 1 = 9$."
+  ],
+  "concept": "A row that is written counts as changed, even with the same value.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "Adding 0 writes the row again. The row trigger does not compare values."
+   },
+   {
+    "answer": 8,
+    "why": "The second statement also fires its statement trigger."
+   }
+  ],
+  "blocks": [
+   "trick-count"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-02-q04",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which are true for a trigger `FOR EACH STATEMENT`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "It can change `NEW.amount`"
+   },
+   {
+    "l": "B",
+    "t": "It runs even if no row was changed"
+   },
+   {
+    "l": "C",
+    "t": "An `AFTER` one can read all new rows as a table"
+   },
+   {
+    "l": "D",
+    "t": "With `RETURN NULL` it stops the statement"
+   }
+  ],
+  "answer": [
+   "B",
+   "C"
+  ],
+  "solution": [
+   "(A) False: it does not know which row. `OLD` and `NEW` are `NULL` there.",
+   "(B) True: it belongs to the statement.",
+   "(C) True: with `REFERENCING`.",
+   "(D) False: its return value is ignored. It can only stop the statement with an exception."
+  ],
+  "concept": "It sees the statement, or all rows as a table.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Single rows are for `FOR EACH ROW`."
+   },
+   {
+    "answer": "D",
+    "why": "Leaving rows out with `RETURN NULL` works only in a `BEFORE` row trigger."
+   }
+  ],
+  "blocks": [
+   "fig-rows",
+   "ex-transition"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-02-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`city_count` says: Delhi 3. A trigger does −1 for `OLD.city` and +1 for `NEW.city`. It is `AFTER INSERT OR UPDATE OR DELETE`, for each row. Passenger 1 lives in Delhi, passenger 2 in Jaipur.\n\n```sql\nUPDATE passenger\nSET city = 'Delhi'\nWHERE pid IN (1, 2);\nDELETE FROM passenger\nWHERE pid = 1;\nUPDATE passenger\nSET city = 'Agra'\nWHERE pid = 2;\n```\n\nWhat does `city_count` say for Delhi?",
+  "answer": 2,
+  "solution": [
+   "Passenger 1: Delhi to Delhi, −1 + 1 = 0. Passenger 2 arrives: 4.",
+   "The deletion: 3.",
+   "Passenger 2 leaves for Agra: 2."
+  ],
+  "concept": "Go row by row: `OLD` leaves, `NEW` arrives.",
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "Passenger 1 does not add one: the old value is taken off in the same call."
+   }
+  ],
+  "blocks": [
+   "trick-doors"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-02-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "Table `a` has an `AFTER INSERT` trigger that inserts a row into `b`. Table `b` has an `AFTER INSERT` trigger that inserts a row into `a`. What does `INSERT INTO a VALUES (1)` do?",
+  "options": [
+   {
+    "l": "A",
+    "t": "One row in `a` and one in `b`"
+   },
+   {
+    "l": "B",
+    "t": "`CREATE TRIGGER` has already refused the second trigger"
+   },
+   {
+    "l": "C",
+    "t": "An error, and many rows in both tables"
+   },
+   {
+    "l": "D",
+    "t": "An error, and no new row anywhere"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "Each insert fires the other trigger, without an end.",
+   "PostgreSQL does not look for circles. It stops only when the stack is full.",
+   "The error takes back the whole statement, so nothing is stored at all."
+  ],
+  "concept": "Draw an arrow for each table a trigger writes into. A circle is a warning.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Nothing stops after the first round. The second table has a trigger too."
+   },
+   {
+    "answer": "B",
+    "why": "`CREATE TRIGGER` does not look into the function."
+   },
+   {
+    "answer": "C",
+    "why": "An error undoes everything the statement has done."
+   }
+  ],
+  "blocks": [
+   "ex-round"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-02-q07",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "“A fare may be lowered by at most half.” Which tool does it need?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A `CHECK`"
+   },
+   {
+    "l": "B",
+    "t": "A `UNIQUE` constraint"
+   },
+   {
+    "l": "C",
+    "t": "A `BEFORE UPDATE` trigger"
+   },
+   {
+    "l": "D",
+    "t": "A generated column"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The rule compares the new value with the old one.",
+   "A `CHECK` sees only the new row, a generated column too.",
+   "A trigger has `OLD` and `NEW`."
+  ],
+  "concept": "Does the rule need the row from before? Then it is a trigger.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "`CHECK` knows nothing about the earlier value."
+   },
+   {
+    "answer": "B",
+    "why": "`UNIQUE` compares rows with each other, not a row with its past."
+   },
+   {
+    "answer": "D",
+    "why": "A generated column works out a value. It refuses nothing."
+   }
+  ],
+  "blocks": [
+   "trick-ladder"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-02-q08",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Two sessions insert at the same moment, at READ COMMITTED. Which rules are still kept for certain?",
+  "options": [
+   {
+    "l": "A",
+    "t": "No seat twice: `UNIQUE (train_no, day, seat_no)`"
+   },
+   {
+    "l": "B",
+    "t": "Every booking has a passenger: `FOREIGN KEY`"
+   },
+   {
+    "l": "C",
+    "t": "At most 2 bookings: a trigger with `count(*)`"
+   },
+   {
+    "l": "D",
+    "t": "At most 2 bookings: a trigger that first locks the passenger's row with `FOR UPDATE`, then counts"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "(A) and (B): constraints. PostgreSQL lets the second session wait and then tests.",
+   "(C) Not safe: each session counts only committed rows and its own.",
+   "(D) Safe: the second session waits for the row lock, and its `count(*)` then sees the first booking."
+  ],
+  "concept": "A count in a trigger is a look, not a lock.",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Both may count 1 and both insert, so there are 3."
+   }
+  ],
+  "blocks": [
+   "ex-race"
+  ],
+  "source": "nexora"
  }
 ]
