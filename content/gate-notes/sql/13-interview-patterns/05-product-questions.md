@@ -401,7 +401,7 @@ MySQL 8.4 has no median function. How do you find it with `row_number`?
 The places in the middle are `(c + 1) / 2` and `(c + 2) / 2`, both as whole numbers. For an odd number they are equal.
 
 - **Works when:** `NULL`s are removed first. They would be counted in `c`.
-- **Fails when:** the database divides with a remainder, as MySQL and Oracle do. Use `DIV` or `trunc`.
+- **Fails when:** the database keeps the decimals, as MySQL and Oracle do. Use `DIV` or `trunc`.
 - **Example:** c = 7 → 4 and 4. c = 8 → 4 and 5.
 :::
 

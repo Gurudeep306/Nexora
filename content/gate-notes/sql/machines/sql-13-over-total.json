@@ -1,0 +1,87 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "Added up, or painted once",
+ "hint": "Hours after nine o'clock.",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE meeting (id integer PRIMARY KEY, starts time, ends time); INSERT INTO meeting VALUES (1, '09:00', '10:00'), (2, '09:30', '11:00'), (3, '10:00', '10:30'), (4, '10:30', '12:00'), (5, '13:00', '14:00');",
+  "asks": {
+   "bars": "SELECT 'no. ' || id AS lane, id::text AS id, extract(epoch FROM starts) / 3600 - 9 AS a, extract(epoch FROM ends) / 3600 - 9 AS b FROM meeting UNION ALL SELECT 'busy', 'busy' || extract(hour FROM lower(r)), extract(epoch FROM lower(r)) / 3600 - 9, extract(epoch FROM upper(r)) / 3600 - 9 FROM (SELECT unnest(range_agg(tsrange('1970-01-01'::date + starts, '1970-01-01'::date + ends))) AS r FROM meeting) t ORDER BY id",
+   "t": "SELECT 'sum of all' AS what, trim_scale(sum(extract(epoch FROM ends - starts)) / 3600) AS hours FROM meeting UNION ALL SELECT 'merged', trim_scale(sum(extract(epoch FROM upper(r) - lower(r))) / 3600) FROM (SELECT unnest(range_agg(tsrange('1970-01-01'::date + starts, '1970-01-01'::date + ends))) AS r FROM meeting) t"
+  },
+  "steps": [
+   {
+    "title": "Five lengths added up",
+    "text": "Where two bars lie one above the other, the same hour is counted twice.",
+    "bars": {
+     "of": "bars",
+     "span": 5.2,
+     "unit": "h",
+     "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "only": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "lit": {
+      "2": "bad"
+     }
+    },
+    "show": [
+     {
+      "of": "t",
+      "as": "t",
+      "name": "hours",
+      "only": [
+       "sum of all"
+      ],
+      "lit": {
+       "sum of all": "bad"
+      }
+     }
+    ],
+    "result": "5.5 hours"
+   },
+   {
+    "title": "Merge first",
+    "text": "Two pieces remain, three hours and one hour. Now nothing is counted twice.",
+    "bars": {
+     "of": "bars",
+     "span": 5.2,
+     "unit": "h",
+     "ticks": [
+      0,
+      1,
+      2,
+      3,
+      4
+     ],
+     "lit": {
+      "busy9": "now",
+      "busy13": "now"
+     }
+    },
+    "show": [
+     {
+      "of": "t",
+      "as": "t",
+      "name": "hours",
+      "lit": {
+       "merged": "now"
+      }
+     }
+    ],
+    "result": "4 hours"
+   }
+  ]
+ }
+}

@@ -2037,5 +2037,448 @@
     "sql": "UPDATE emp SET dept_id = 30 WHERE dept_id IS NULL;"
    }
   ]
+ },
+ {
+  "id": "nx-sql-13-06-s01",
+  "title": "Who is in my way?",
+  "level": "easy",
+  "db": "empty",
+  "setup": "CREATE TABLE booking (id integer PRIMARY KEY, room text, starts time, ends time); INSERT INTO booking VALUES (1, 'Blue', '09:00', '10:00'), (2, 'Green', '09:30', '11:00'), (3, 'Blue', '10:00', '10:30'), (4, 'Blue', '10:30', '12:00'), (5, 'Green', '13:00', '14:00');",
+  "tags": [
+   "Overlap"
+  ],
+  "ask": "`booking(id, room, starts, ends)`: print `id`, `room`, `starts` and `ends` of every booking that shares some time with **10:00 to 11:00**. A booking that only touches this period is not in the way.",
+  "hints": [
+   "Each must begin before the other ends.",
+   "`starts < '11:00'` and `ends > '10:00'`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT id, room, starts, ends\nFROM booking\nWHERE starts < '11:00' AND ends > '10:00';"
+   },
+   {
+    "name": "OVERLAPS",
+    "sql": "SELECT id, room, starts, ends\nFROM booking\nWHERE (starts, ends) OVERLAPS (TIME '10:00', TIME '11:00');"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT id, room, starts, ends FROM booking WHERE starts >= '10:00' AND starts < '11:00'",
+    "why": "A booking that began earlier and still runs is missed."
+   },
+   {
+    "sql": "SELECT id, room, starts, ends FROM booking WHERE starts <= '11:00' AND ends >= '10:00'",
+    "why": "With `<=` and `>=` a booking that only touches is found as well."
+   },
+   {
+    "sql": "SELECT id, room, starts, ends FROM booking WHERE starts >= '10:00' AND ends <= '11:00'",
+    "why": "These lie wholly inside the hour. A booking may also stick out on one side."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one covers the whole hour",
+    "sql": "DELETE FROM booking WHERE id <> 5; UPDATE booking SET starts = '08:00', ends = '14:00';"
+   },
+   {
+    "name": "they only touch",
+    "sql": "DELETE FROM booking WHERE id IN (2, 3, 4); INSERT INTO booking VALUES (6, 'Red', '11:00', '12:00');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-06-s02",
+  "title": "Which rooms are free?",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE room (name text PRIMARY KEY, seats integer); INSERT INTO room VALUES ('Blue', 6), ('Green', 10), ('Red', 4), ('White', 12); CREATE TABLE booking (id integer PRIMARY KEY, room text, starts time, ends time); INSERT INTO booking VALUES (1, 'Blue', '09:00', '10:00'), (2, 'Green', '09:30', '11:00'), (3, 'Blue', '10:00', '10:30'), (4, 'White', '10:30', '12:00'), (5, 'Green', '13:00', '14:00'), (6, 'White', '09:00', '10:00');",
+  "tags": [
+   "Overlap",
+   "NOT EXISTS"
+  ],
+  "ask": "Print the `name` and `seats` of every room that is free for the **whole** time from **11:00 to 13:30**. A room without any booking is free.",
+  "hints": [
+   "Free means: there is no booking of this room that overlaps.",
+   "`NOT EXISTS`, with the overlap rule inside."
+  ],
+  "solutions": [
+   {
+    "name": "NOT EXISTS",
+    "sql": "SELECT r.name, r.seats\nFROM room r\nWHERE NOT EXISTS (\n  SELECT 1 FROM booking b\n  WHERE b.room = r.name AND b.starts < '13:30' AND b.ends > '11:00'\n);"
+   },
+   {
+    "name": "LEFT JOIN",
+    "sql": "SELECT r.name, r.seats\nFROM room r\nLEFT JOIN booking b ON b.room = r.name\n                   AND b.starts < '13:30' AND b.ends > '11:00'\nWHERE b.id IS NULL;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT DISTINCT r.name, r.seats FROM room r JOIN booking b ON b.room = r.name WHERE NOT (b.starts < '13:30' AND b.ends > '11:00')",
+    "why": "This finds rooms with **some** harmless booking. Another booking of the same room can be in the way, and a room without bookings is missing."
+   },
+   {
+    "sql": "SELECT r.name, r.seats FROM room r WHERE NOT EXISTS (SELECT 1 FROM booking b WHERE b.room = r.name AND b.starts >= '11:00' AND b.starts < '13:30')",
+    "why": "The booking of White began at 10:30 and still runs."
+   },
+   {
+    "sql": "SELECT r.name, r.seats FROM room r WHERE NOT EXISTS (SELECT 1 FROM booking b WHERE b.room = r.name AND b.starts <= '13:30' AND b.ends >= '11:00' AND b.id <> 5)",
+    "why": "Only touching is allowed: use `<` and `>`. And no booking may be left out."
+   }
+  ],
+  "cases": [
+   {
+    "name": "no bookings",
+    "sql": "DELETE FROM booking;"
+   },
+   {
+    "name": "one booking ends at eleven",
+    "sql": "UPDATE booking SET starts = '10:00', ends = '11:00' WHERE id = 1;"
+   },
+   {
+    "name": "all day",
+    "sql": "UPDATE booking SET starts = '08:00', ends = '18:00' WHERE id = 1;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-06-s03",
+  "title": "Booked twice",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE booking (id integer PRIMARY KEY, room text, starts time, ends time); INSERT INTO booking VALUES (1, 'Blue', '09:00', '10:30'), (2, 'Blue', '10:00', '11:00'), (3, 'Blue', '11:00', '12:00'), (4, 'Red', '10:00', '11:30');",
+  "tags": [
+   "Overlap",
+   "Self join"
+  ],
+  "ask": "Print each pair of bookings of the **same room** that overlap: `first` (the smaller `id`), `second` (the larger one), and the shared time as `from_time` and `to_time`. Each pair once.",
+  "hints": [
+   "Join `booking` with itself: same room, `a.id < b.id`, and the overlap rule.",
+   "The shared time goes from the later start to the earlier end: `greatest` and `least`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT a.id AS first, b.id AS second,\n       greatest(a.starts, b.starts) AS from_time,\n       least(a.ends, b.ends) AS to_time\nFROM booking a\nJOIN booking b ON b.room = a.room\n              AND a.id < b.id\n              AND a.starts < b.ends\n              AND b.starts < a.ends;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT a.id, b.id, greatest(a.starts, b.starts), least(a.ends, b.ends) FROM booking a JOIN booking b ON a.id < b.id AND a.starts < b.ends AND b.starts < a.ends",
+    "why": "Two rooms can be used at the same time. Compare only bookings of one room."
+   },
+   {
+    "sql": "SELECT a.id, b.id, greatest(a.starts, b.starts), least(a.ends, b.ends) FROM booking a JOIN booking b ON b.room = a.room AND a.id <> b.id AND a.starts < b.ends AND b.starts < a.ends",
+    "why": "With `<>` each pair comes twice, once in each direction."
+   },
+   {
+    "sql": "SELECT a.id, b.id, b.starts, a.ends FROM booking a JOIN booking b ON b.room = a.room AND a.id < b.id AND a.starts < b.ends AND b.starts < a.ends",
+    "why": "The smaller `id` need not begin first, and one can lie inside the other. Take the later start and the earlier end."
+   },
+   {
+    "sql": "SELECT a.id, b.id, greatest(a.starts, b.starts), least(a.ends, b.ends) FROM booking a JOIN booking b ON b.room = a.room AND a.id < b.id AND a.starts <= b.ends AND b.starts <= a.ends",
+    "why": "Bookings 2 and 3 only touch. Use `<`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one inside the other",
+    "sql": "INSERT INTO booking VALUES (5, 'Red', '10:15', '10:45');"
+   },
+   {
+    "name": "the later one has the smaller id",
+    "sql": "INSERT INTO booking VALUES (0, 'Red', '11:00', '12:00');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-06-s04",
+  "title": "How many rooms are needed?",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE meeting (id integer PRIMARY KEY, starts time, ends time); INSERT INTO meeting VALUES (1, '09:00', '10:00'), (2, '09:30', '11:00'), (3, '10:00', '10:30'), (4, '10:30', '12:00'), (5, '13:00', '14:00');",
+  "tags": [
+   "At once",
+   "Running sum"
+  ],
+  "ask": "`meeting(id, starts, ends)`: print one number `rooms`, the smallest number of rooms for all meetings. A room that becomes free at 10:00 can be used again at 10:00.",
+  "hints": [
+   "Two rows for each meeting: +1 at the start, −1 at the end.",
+   "Running sum in the order of time. At the same time first the −1: `ORDER BY at, d`."
+  ],
+  "solutions": [
+   {
+    "name": "Events",
+    "sql": "SELECT max(n) AS rooms\nFROM (\n  SELECT sum(d) OVER (ORDER BY at, d ROWS UNBOUNDED PRECEDING) AS n\n  FROM (\n    SELECT starts AS at, 1 AS d FROM meeting\n    UNION ALL\n    SELECT ends, -1 FROM meeting\n  ) e\n) t;"
+   },
+   {
+    "name": "Count at each start",
+    "note": "The largest number is always reached at some start. This compares every meeting with every other, so it is slow for many.",
+    "sql": "SELECT max(n) AS rooms\nFROM (\n  SELECT count(*) AS n\n  FROM meeting a\n  JOIN meeting b ON b.starts <= a.starts AND a.starts < b.ends\n  GROUP BY a.id\n) t;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT max(n) FROM (SELECT sum(d) OVER (ORDER BY at, d DESC ROWS UNBOUNDED PRECEDING) AS n FROM (SELECT starts AS at, 1 AS d FROM meeting UNION ALL SELECT ends, -1 FROM meeting) e) t",
+    "why": "At 10:00 the new meeting is counted before the old one has gone. Put the −1 first: `ORDER BY at, d`."
+   },
+   {
+    "sql": "SELECT max(n) FROM (SELECT count(*) AS n FROM meeting a JOIN meeting b ON a.starts < b.ends AND b.starts < a.ends GROUP BY a.id) t",
+    "why": "This counts everything that overlaps with one meeting. Those need not run at the same time as each other."
+   },
+   {
+    "sql": "SELECT count(*) FROM meeting",
+    "why": "Meetings one after the other can share a room."
+   }
+  ],
+  "cases": [
+   {
+    "name": "all at the same time",
+    "sql": "UPDATE meeting SET starts = '09:00', ends = '10:00';"
+   },
+   {
+    "name": "one after the other",
+    "sql": "UPDATE meeting SET starts = make_time(8 + id, 0, 0), ends = make_time(9 + id, 0, 0);"
+   },
+   {
+    "name": "one long meeting over all",
+    "sql": "INSERT INTO meeting VALUES (6, '08:00', '18:00');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-06-s05",
+  "title": "The busiest time",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE visit (id integer PRIMARY KEY, comes time, goes time); INSERT INTO visit VALUES (1, '09:00', '09:50'), (2, '09:20', '10:40'), (3, '09:30', '09:40'), (4, '10:00', '11:00'), (5, '10:30', '11:30'), (6, '14:00', '15:00');",
+  "tags": [
+   "At once",
+   "lead"
+  ],
+  "ask": "`visit(id, comes, goes)` of a museum. Print every stretch of time in which the **largest number** of visitors was there: `from_time`, `to_time` and `people`. Leave out stretches without length.",
+  "hints": [
+   "Events +1 and −1, running sum `n`.",
+   "Each number holds until the next event: `lead(at)` in the same order.",
+   "Keep the rows with the largest `n` and `at < until`."
+  ],
+  "solutions": [
+   {
+    "sql": "WITH e AS (\n  SELECT comes AS at, 1 AS d FROM visit\n  UNION ALL\n  SELECT goes, -1 FROM visit\n), t AS (\n  SELECT at, lead(at) OVER (ORDER BY at, d) AS until,\n         sum(d) OVER (ORDER BY at, d ROWS UNBOUNDED PRECEDING) AS n\n  FROM e\n)\nSELECT at AS from_time, until AS to_time, n AS people\nFROM t\nWHERE n = (SELECT max(n) FROM t) AND at < until;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "WITH e AS (SELECT comes AS at, 1 AS d FROM visit UNION ALL SELECT goes, -1 FROM visit), t AS (SELECT at, lead(at) OVER (ORDER BY at, d) AS until, sum(d) OVER (ORDER BY at, d ROWS UNBOUNDED PRECEDING) AS n FROM e) SELECT at, until, n FROM t ORDER BY n DESC, at LIMIT 1",
+    "why": "The largest number can be reached several times. Keep all of these stretches."
+   },
+   {
+    "sql": "WITH e AS (SELECT comes AS at, 1 AS d FROM visit UNION ALL SELECT goes, -1 FROM visit), t AS (SELECT at, lead(at) OVER (ORDER BY at) AS until, d FROM e) SELECT at, until, (SELECT count(*) FROM visit) FROM t WHERE d = 1",
+    "why": "`people` is the number at that time, not the number of all visitors. Use the running sum."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one stretch only",
+    "sql": "DELETE FROM visit WHERE id = 5;"
+   },
+   {
+    "name": "one goes, one comes",
+    "sql": "INSERT INTO visit VALUES (7, '09:40', '09:45');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-06-s06",
+  "title": "Guests in each night",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE stay (guest text, arrives date, leaves date); INSERT INTO stay VALUES ('Asha', '2026-03-01', '2026-03-04'), ('Ravi', '2026-03-02', '2026-03-03'), ('Divya', '2026-03-04', '2026-03-06'), ('Omar', '2026-03-03', NULL);",
+  "tags": [
+   "At once",
+   "Calendar"
+  ],
+  "ask": "`stay(guest, arrives, leaves)`: a guest sleeps in the hotel from the night of `arrives` until the night **before** `leaves`. If `leaves` is `NULL`, the guest is still there. Print for each night from 2026-03-01 to 2026-03-07 `night` (a date) and `guests`.",
+  "hints": [
+   "The nights come from `generate_series`.",
+   "Join: `arrives <= night` and `night < leaves`. An open end needs `coalesce(leaves, 'infinity')`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT n.night::date AS night, count(s.guest) AS guests\nFROM generate_series(DATE '2026-03-01', DATE '2026-03-07',\n                     INTERVAL '1 day') AS n(night)\nLEFT JOIN stay s ON s.arrives <= n.night::date\n                AND n.night::date < coalesce(s.leaves, 'infinity')\nGROUP BY n.night;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT n.night::date, count(s.guest) FROM generate_series(DATE '2026-03-01', DATE '2026-03-07', INTERVAL '1 day') AS n(night) LEFT JOIN stay s ON n.night::date BETWEEN s.arrives AND coalesce(s.leaves, 'infinity') GROUP BY n.night",
+    "why": "`BETWEEN` counts the day of leaving as a night. Use `night < leaves`."
+   },
+   {
+    "sql": "SELECT n.night::date, count(s.guest) FROM generate_series(DATE '2026-03-01', DATE '2026-03-07', INTERVAL '1 day') AS n(night) LEFT JOIN stay s ON s.arrives <= n.night::date AND n.night::date < s.leaves GROUP BY n.night",
+    "why": "Omar has not left. `night < NULL` is unknown, so Omar is never counted."
+   },
+   {
+    "sql": "SELECT n.night::date, count(*) FROM generate_series(DATE '2026-03-01', DATE '2026-03-07', INTERVAL '1 day') AS n(night) LEFT JOIN stay s ON s.arrives <= n.night::date AND n.night::date < coalesce(s.leaves, 'infinity') GROUP BY n.night",
+    "why": "In an empty night `count(*)` counts the row of the calendar. Count `s.guest`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "an empty house",
+    "sql": "DELETE FROM stay;"
+   },
+   {
+    "name": "all have left",
+    "sql": "UPDATE stay SET leaves = '2026-03-05' WHERE leaves IS NULL;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-06-s07",
+  "title": "Merge the periods",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE shift (id integer PRIMARY KEY, starts time, ends time); INSERT INTO shift VALUES (1, '09:00', '12:00'), (2, '09:30', '10:00'), (3, '11:00', '13:00'), (4, '13:00', '14:00'), (5, '15:00', '16:00'), (6, '15:30', '17:00');",
+  "tags": [
+   "Merge"
+  ],
+  "ask": "Merge all periods of `shift(id, starts, ends)` that overlap **or touch**. Print `from_time` and `to_time` of each merged period.",
+  "hints": [
+   "Sort by the start and remember the largest end so far.",
+   "`max(ends) OVER (ORDER BY starts, id ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING)`",
+   "A 1 where `starts` lies after it, then a running sum, then `GROUP BY`."
+  ],
+  "solutions": [
+   {
+    "name": "Largest end so far",
+    "sql": "SELECT min(starts) AS from_time, max(ends) AS to_time\nFROM (\n  SELECT starts, ends, sum(new) OVER (ORDER BY starts, id) AS piece\n  FROM (\n    SELECT id, starts, ends,\n           CASE WHEN starts <= max(ends) OVER (ORDER BY starts, id\n                     ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING)\n                THEN 0 ELSE 1 END AS new\n    FROM shift\n  ) a\n) b\nGROUP BY piece;"
+   },
+   {
+    "name": "range_agg",
+    "note": "Only in PostgreSQL. There is no range type for `time`, so a day is added.",
+    "sql": "SELECT lower(r)::time AS from_time, upper(r)::time AS to_time\nFROM (\n  SELECT unnest(range_agg(tsrange(DATE '2026-01-01' + starts,\n                                  DATE '2026-01-01' + ends))) AS r\n  FROM shift\n) t;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT min(starts), max(ends) FROM (SELECT starts, ends, sum(new) OVER (ORDER BY starts, id) AS piece FROM (SELECT id, starts, ends, CASE WHEN starts <= lag(ends) OVER (ORDER BY starts, id) THEN 0 ELSE 1 END AS new FROM shift) a) b GROUP BY piece",
+    "why": "`lag(ends)` sees only the row before. The long period 1 still runs when 3 begins."
+   },
+   {
+    "sql": "SELECT min(starts), max(ends) FROM (SELECT starts, ends, sum(new) OVER (ORDER BY starts, id) AS piece FROM (SELECT id, starts, ends, CASE WHEN starts < max(ends) OVER (ORDER BY starts, id ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) THEN 0 ELSE 1 END AS new FROM shift) a) b GROUP BY piece",
+    "why": "Periods that touch should be merged too: use `<=`."
+   },
+   {
+    "sql": "SELECT min(starts), max(ends) FROM shift",
+    "why": "This is one period from the first start to the last end. The free time between is swallowed."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one covers all others",
+    "sql": "INSERT INTO shift VALUES (7, '08:00', '18:00');"
+   },
+   {
+    "name": "nothing overlaps",
+    "sql": "DELETE FROM shift WHERE id IN (2, 3, 4, 6);"
+   },
+   {
+    "name": "the same period twice",
+    "sql": "INSERT INTO shift VALUES (7, '15:00', '16:00');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-06-s08",
+  "title": "Busy hours of each person",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE shift (who text, starts time, ends time); INSERT INTO shift VALUES ('Asha', '09:00', '12:00'), ('Asha', '09:30', '10:00'), ('Asha', '11:00', '13:00'), ('Asha', '15:00', '16:00'), ('Ravi', '09:00', '10:00'), ('Ravi', '10:00', '11:30');",
+  "tags": [
+   "Merge"
+  ],
+  "ask": "Print for each person `who` and `minutes`: the time in minutes in which **at least one** of their shifts ran. Time in two shifts counts once.",
+  "hints": [
+   "Only the part of a shift after the largest end so far is new time.",
+   "New time: `ends − greatest(starts, reached)`, but never less than 0.",
+   "Or merge the shifts of each person first."
+  ],
+  "solutions": [
+   {
+    "name": "Only the new time",
+    "sql": "SELECT who,\n       sum(greatest(0, extract(epoch FROM\n             ends - greatest(starts, coalesce(reached, starts))) / 60))::int AS minutes\nFROM (\n  SELECT who, starts, ends,\n         max(ends) OVER (PARTITION BY who ORDER BY starts, ends\n                         ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS reached\n  FROM shift\n) t\nGROUP BY who;"
+   },
+   {
+    "name": "Merge first",
+    "sql": "WITH a AS (\n  SELECT who, starts, ends,\n         CASE WHEN starts <= max(ends) OVER (PARTITION BY who ORDER BY starts, ends\n                   ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING)\n              THEN 0 ELSE 1 END AS new\n  FROM shift\n), b AS (\n  SELECT who, starts, ends,\n         sum(new) OVER (PARTITION BY who ORDER BY starts, ends\n                        ROWS UNBOUNDED PRECEDING) AS piece\n  FROM a\n), m AS (\n  SELECT who, max(ends) - min(starts) AS len\n  FROM b\n  GROUP BY who, piece\n)\nSELECT who, (extract(epoch FROM sum(len)) / 60)::int AS minutes\nFROM m\nGROUP BY who;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT who, (extract(epoch FROM sum(ends - starts)) / 60)::int FROM shift GROUP BY who",
+    "why": "Time in two shifts is counted twice."
+   },
+   {
+    "sql": "SELECT who, (extract(epoch FROM max(ends) - min(starts)) / 60)::int FROM shift GROUP BY who",
+    "why": "This counts the free time from 13:00 to 15:00 as well."
+   },
+   {
+    "sql": "SELECT who, sum(greatest(0, extract(epoch FROM ends - greatest(starts, coalesce(reached, starts))) / 60))::int FROM (SELECT who, starts, ends, lag(ends) OVER (PARTITION BY who ORDER BY starts, ends) AS reached FROM shift) t GROUP BY who",
+    "why": "`lag` sees only the shift directly before. Take the largest end so far."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a shift inside another",
+    "sql": "INSERT INTO shift VALUES ('Ravi', '09:15', '09:45');"
+   },
+   {
+    "name": "the same shift twice",
+    "sql": "INSERT INTO shift VALUES ('Ravi', '09:00', '10:00');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-13-06-s09",
+  "title": "The free times of the day",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE meeting (id integer PRIMARY KEY, starts time, ends time); INSERT INTO meeting VALUES (1, '09:00', '10:00'), (2, '09:30', '11:00'), (3, '10:00', '10:30'), (4, '10:30', '12:00'), (5, '13:00', '14:00');",
+  "tags": [
+   "Gaps",
+   "Merge"
+  ],
+  "ask": "The office is open from **09:00 to 18:00**, and all meetings lie in this time. Print every stretch in which no meeting runs: `from_time` and `to_time`.",
+  "hints": [
+   "Between the largest end so far and the next start lies free time.",
+   "Add two empty periods, `('09:00', '09:00')` and `('18:00', '18:00')`, for the borders of the day."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT reached AS from_time, starts AS to_time\nFROM (\n  SELECT starts, max(ends) OVER (ORDER BY starts, ends\n                   ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS reached\n  FROM (\n    SELECT starts, ends FROM meeting\n    UNION ALL\n    VALUES (TIME '09:00', TIME '09:00'), (TIME '18:00', TIME '18:00')\n  ) p\n) t\nWHERE reached < starts;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT reached, starts FROM (SELECT starts, max(ends) OVER (ORDER BY starts, ends ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING) AS reached FROM meeting) t WHERE reached < starts",
+    "why": "The time after the last meeting is free too. The end of the day is missing in the list."
+   },
+   {
+    "sql": "SELECT l, starts FROM (SELECT starts, lag(ends) OVER (ORDER BY starts, ends) AS l FROM (SELECT starts, ends FROM meeting UNION ALL VALUES (TIME '09:00', TIME '09:00'), (TIME '18:00', TIME '18:00')) p) t WHERE l < starts",
+    "why": "When a long meeting covers a short one, `lag` sees the end of the short one, and time in the long meeting looks free."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a free morning",
+    "sql": "DELETE FROM meeting WHERE id < 4;"
+   },
+   {
+    "name": "a short one inside a long one",
+    "sql": "UPDATE meeting SET ends = '12:30' WHERE id = 1;"
+   },
+   {
+    "name": "no meeting at all",
+    "sql": "DELETE FROM meeting;"
+   }
+  ]
  }
 ]

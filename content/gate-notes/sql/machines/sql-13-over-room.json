@@ -1,0 +1,30 @@
+{
+ "kind": "sql",
+ "view": "compare/two",
+ "title": "Which rooms are free from 10 to 11?",
+ "data": {
+  "db": "empty",
+  "names": [
+   "Join",
+   "Not exists"
+  ],
+  "setup": "CREATE TABLE booking (id integer PRIMARY KEY, room text, starts time, ends time); INSERT INTO booking VALUES (1, 'Blue', '09:00', '10:00'), (2, 'Green', '09:30', '11:00'), (3, 'Blue', '10:00', '10:30'), (4, 'Blue', '10:30', '12:00'), (5, 'Green', '13:00', '14:00'); CREATE TABLE room (name text PRIMARY KEY); INSERT INTO room VALUES ('Blue'), ('Green'), ('Red');",
+  "asks": {
+   "a": "SELECT DISTINCT r.name\nFROM room r\nJOIN booking b ON b.room = r.name\nWHERE NOT (b.starts < '11:00'\n       AND b.ends > '10:00')\nORDER BY r.name",
+   "b": "SELECT r.name\nFROM room r\nWHERE NOT EXISTS (\n  SELECT 1 FROM booking b\n  WHERE b.room = r.name\n    AND b.starts < '11:00'\n    AND b.ends > '10:00')\nORDER BY r.name"
+  },
+  "lit": [
+   [
+    "WHERE NOT"
+   ],
+   [
+    "WHERE NOT EXISTS"
+   ]
+  ],
+  "say": [
+   "Blue and Green each have one booking that is not in the way. That does not make them free.",
+   "A room is free when not a single colliding booking exists. Red has no booking at all.",
+   "The two answers share no room. The first query would send you into two taken rooms."
+  ]
+ }
+}
