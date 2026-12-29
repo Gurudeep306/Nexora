@@ -44,13 +44,13 @@ The table from above, next to one where the trick works:
 - **One key:** $B \to C$ passes neither gate, so 3NF and BCNF give the same answer.
 - **Two keys:** $C \to B$ passes the 3NF gate only, because $B$ is part of the key $AB$.
 
-**Rule:** say the condition of a trick before you use it. If the question breaks it, use the rule behind the trick.
+**Rule:** say the condition of a trick before you use it. If it fails, use the rule itself.
 
 ::::example{#ex-condition level="medium" title="Count the keys first" depth="quick"}
 $R(A, B, C)$ with $AB \to C$ and $C \to B$ is in 3NF. Is it in BCNF as well?
 
 :::step{why="The trick needs exactly one candidate key. So look for the keys."}
-$AB$ gives $C$. $AC$ gives $B$. Two keys: $AB$ and $AC$.
+$AB$ gives $C$. $AC$ gives $B$. Keys: $AB$ and $AC$.
 :::
 
 :::step{why="The condition does not hold, so test each dependency by the rule."}
