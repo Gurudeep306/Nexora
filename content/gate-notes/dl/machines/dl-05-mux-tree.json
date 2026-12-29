@@ -1,0 +1,17 @@
+{
+  "kind": "chip",
+  "title": "Eight inputs from smaller multiplexers, and an adder from two.",
+  "hint": "Go into a multiplexer to see which way is open.",
+  "circuits": [
+    {
+      "name": "8:1",
+      "board": "mux8",
+      "start": "01001100101"
+    },
+    {
+      "name": "Full adder",
+      "board": "mux-adder",
+      "start": "101"
+    }
+  ]
+}

@@ -45,12 +45,12 @@ chapter's machine can be opened from the state diagram down to the silicon.
 | carry-look-ahead ✓ | two numbers, which circuit | both adders racing on the same numbers |
 | adder-subtractor-overflow ✓ | two numbers, the mode; two decimal digits | one XOR row turning + into −; the two last carries; the BCD repair |
 | multipliers-booth ✓ | two numbers | the array filling; its longest way |
-| combinational-design | the table of a small task | from words to a circuit that does it |
-| multiplexers | the select lines, the data inputs | one way open; any function from a table on its inputs |
-| decoders-encoders | the code | one line alive; several asking at once |
-| comparators-parity | two words, a flipped bit | the first place that decides; the error seen |
-| rom-pla-pal | the dots of the planes | the same functions in three kinds of array |
-| faults-testing | where a wire is stuck | which inputs show it, and which never can |
+| combinational-design ✓ | the table of a small task | from words to a circuit that does it |
+| multiplexers ✓ | the select lines, the data inputs | one way open; any function from a table on its inputs |
+| decoders-encoders ✓ | the code | one line alive; several asking at once |
+| comparators-parity ✓ | two words, a flipped bit | the first place that decides; the error seen |
+| rom-pla-pal ✓ | the dots of the planes | the same functions in three kinds of array |
+| faults-testing ✓ | where a wire is stuck | which inputs show it, and which never can |
 | latches | S and R, in any order | the loop holding a bit; the state that is not allowed |
 | flip-flops | D and the clock | master and slave passing the bit at the edge; setup and hold |
 | sequential-analysis | the clock, step by step | state table and diagram written by the circuit itself |
@@ -69,4 +69,4 @@ opens every part down to a transistor.
 ## Order of work
 
 Chapter 2 first, because it makes the circuit. Then 4 and 5, whose blocks open into chapter 2's gates. Then 6, which needs loops and a clock in `net.ts` and `clock.ts`. Then 3, 1
-and 7, and the finale last. One chapter is one pull request. Built: 2, 4.
+and 7, and the finale last. One chapter is one pull request. Built: 2, 4, 5.

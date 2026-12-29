@@ -1,0 +1,23 @@
+{
+  "kind": "chip",
+  "title": "Find every fault with as few inputs as you can.",
+  "hint": "Set an input and keep it as a test. The ticks are the faults it finds.",
+  "faults": true,
+  "circuits": [
+    {
+      "name": "One AND gate",
+      "made": "F = AB",
+      "start": "00"
+    },
+    {
+      "name": "GATE 1994",
+      "made": "P = nand(A,B); F = nand(P,C)",
+      "start": "000"
+    },
+    {
+      "name": "Two XOR gates",
+      "made": "P = A^B; F = P^C",
+      "start": "000"
+    }
+  ]
+}

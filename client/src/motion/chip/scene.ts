@@ -56,7 +56,7 @@ function board(c: Circuit, part?: Part): Plan {
   }
   const nets: Net[] = [...to].map(([net, ends]) => ({ net, from: from.get(net)!, to: ends }))
   const wires = route(nets, nodes.filter((n) => n.w), b.w, b.h)
-  const got: Plan = { circuit: c, laid: { w: b.w, h: b.h, nodes, wires, board: true, tags: b.tags } }
+  const got: Plan = { circuit: c, laid: { w: b.w, h: b.h, nodes, wires, board: true, tags: b.tags, face: b.face } }
   boards.set(c, got)
   return got
 }

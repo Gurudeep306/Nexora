@@ -229,6 +229,58 @@ test('the drawing of a board: every wire goes from its maker to all that need it
   }
 });
 
+test('a broken line: the inputs that show it, and a circuit in time that comes to rest with the same mistake', async () => {
+  const [N, F, K, S] = await Promise.all(['net.ts', 'fault.ts', 'clock.ts', 'scene.ts'].map(load));
+  const own = files().filter(([, s]) => s.faults).flatMap(([, s]) => s.circuits.map((x) => N.read(x.made)));
+  const all = [...own, ...(await circuits(60)).map((x) => x.c)].map((c) => S.plan(c).circuit).filter((c) => c.gates.length);
+  const cases = all.flatMap((c) => F.faults(c).map((f) => ({ c, f })));
+  const theirs = python(cases.map(({ c, f }) => ({ kind: 'stuck', gates: c.gates, ins: c.ins, outs: c.outs.map((o) => o.from), line: f.line.id, bit: f.v })));
+  cases.forEach(({ c, f }, i) => {
+    assert.deepEqual(F.tests(c).get(F.faultId(f)), theirs[i], F.faultId(f));
+    const [was, now] = [0, 1].map(() => Object.fromEntries(c.ins.map((n) => [n, rnd(2)])));
+    const k = new K.Clock(c, was, {}, f);
+    for (const n of c.ins) k.set(n, now[n]);
+    k.finish();
+    const v = F.broken(c, now, f);
+    for (const n of [...c.ins, ...c.gates.map((g) => g.id)]) assert.equal(k.value(n), v.get(n), `${F.faultId(f)}: ${n}`);
+    for (const n of c.ins) assert.equal(k.key(n), now[n]);
+    const said = F.sayFault(c, now, f);
+    assert.ok(!/undefined|NaN|  /.test(said.title + said.text), said.text);
+    assert.equal(said.title.includes('The lamp shows it'), theirs[i].includes(c.ins.reduce((r, n) => r * 2 + now[n], 0)), said.text);
+  });
+  for (const c of all) assert.equal(new Set(F.lines(c).map((l) => l.name)).size, F.lines(c).length, 'two lines with one name');
+});
+
+test('ROM, PLA and PAL: every program gives the table that was asked for, and only what is free can be set', async () => {
+  const A = await load('array.ts');
+  const all = fs.readdirSync(dir).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))).filter((s) => s.kind === 'planes');
+  assert.equal(all.length, 2);
+  for (const s of all) {
+    assert.deepEqual(A.arrayProblems(s), []);
+    for (const t of s.types) {
+      const p = A.programOf(s, t);
+      const texts = p.and.map((r) => A.termOf(s, r));
+      const theirs = python(texts.map((text) => ({ kind: 'table', text, ins: [...s.ins] })));
+      for (let at = 0; at < 2 ** s.ins.length; at++) {
+        const { rows, outs } = A.run(s, p, at);
+        assert.deepEqual(rows, theirs.map((x) => x[at]), `${t} ${at}`);
+        assert.deepEqual(outs, s.want.map((w) => +w.includes(at)), `${t} ${at}`);
+        const said = [A.sayArray(s, t, p, at), ...['and', 'or'].flatMap((plane) => p[plane].flatMap((r, row) => r.map((_, col) => A.sayCross(s, t, p, at, { plane, row, col }))))];
+        for (const { title, text } of said) assert.ok(title && !/undefined|NaN/.test(title + text), title + text);
+      }
+      const none = A.blank(s, t);
+      assert.equal(none.and.flat().some(Boolean), t === 'rom');
+      assert.equal(none.or.flat().some(Boolean), t === 'pal');
+    }
+  }
+  const [square, three] = [all.find((s) => s.number), all.find((s) => !s.number)];
+  assert.deepEqual(three.types.map((t) => [A.crossings(three, t), A.programOf(three, t).and.length]), [[16, 8], [24, 3], [24, 4]]);
+  assert.equal(A.crossings(square, 'rom'), 32);
+  for (let x = 0; x < 8; x++) assert.match(A.sayArray(square, 'rom', A.programOf(square, 'rom'), x).text, new RegExp(`which is ${x * x}\\.$`));
+  assert.match(A.sayArray(square, 'rom', A.programOf(square, 'rom'), 5).title, /0110/);
+  assert.match(A.arrayProblems({ ...three, want: [[0], [1]] }).join(), /wrong in rows/);
+});
+
 test('what the lessons say about the figures is so', async () => {
   const [P, N, K] = await Promise.all(['spec.ts', 'net.ts', 'clock.ts'].map(load));
   const all = new Map(files());
@@ -282,4 +334,28 @@ test('what the lessons say about the figures is so', async () => {
   assert.deepEqual([[5, 6, 0], [5, 6, 1]].map((x) => { const v = read('addsub4', w(...x)); return [v('S'), v('V')]; }), [[11, 1], [15, 0]]);
   assert.deepEqual([[4, 3, 0], [7, 5, 0], [8, 8, 0]].map((x) => { const v = read('bcd', w(...x)); return ['C4', 'x', 'y', 'Cout', 'S'].map(v); }), [[0, 0, 0, 0, 7], [0, 1, 0, 1, 2], [1, 0, 0, 1, 6]]);
   assert.deepEqual([[15, 1], [6, 10], [15, 15]].map((x) => read('array4', w(...x))('P')), [15, 60, 225]);
+  // Chapter 5.
+  const F = await load('fault.ts');
+  const ones = (c) => N.table(c).flatMap((r, i) => (r[0] ? [i] : []));
+  assert.deepEqual(ones(get('dl-05-words', 0)), [3, 5, 6, 7]);
+  for (const i of [1, 2]) assert.deepEqual(ones(get('dl-05-words', i)), [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
+  assert.deepEqual([1, 2].map((i) => { const c = get('dl-05-words', i); return [c.gates.length, N.transistors(c), N.depth(c)]; }), [[3, 20, 2], [3, 18, 3]]);
+  const seg = (n) => { const v = read('seven', n.toString(2).padStart(4, '0')); return [...'abcdefg'].filter((x) => v(x)).join(''); };
+  assert.deepEqual([2, 3, 8].map(seg), ['abdeg', 'abcdg', 'abcdefg']);
+  assert.ok(seg(12));
+  assert.match(B.BOARDS['mux-table'].board.tell(read('mux-table', '001010')).title, /AB'/);
+  assert.deepEqual(['encoder4', 'priority4'].map((b) => read(b, '0110')('X')), [3, 2]);
+  assert.deepEqual(['0000', '0001'].map((x) => [read('encoder4', x)('X'), read('priority4', x)('X'), read('priority4', x)('V')]), [[0, 0, 0], [0, 0, 1]]);
+  assert.match(B.BOARDS.compare4.board.tell(read('compare4', w(9, 6))).text, /^Place 3/);
+  assert.match(B.BOARDS.compare4.board.tell(read('compare4', w(6, 7))).text, /^Place 0/);
+  const found = (file, which) => F.tests(get(file, which));
+  const caught = (t, rows) => [...t.values()].filter((r) => r.some((x) => rows.includes(x))).length;
+  const [nand, it, spare, and, exor] = [['dl-05-faults', 0], ['dl-05-never', 0], ['dl-05-never', 1], ['dl-05-test-set', 0], ['dl-05-test-set', 2]].map((x) => found(...x));
+  const id = (file, which, name, v) => `${F.lines(get(file, which)).find((l) => l.name === name).id}=${v}`;
+  assert.deepEqual(nand.get(id('dl-05-faults', 0, 'P', 1)), [7]);
+  assert.deepEqual(it.get(id('dl-05-never', 0, 'T', 0)), []);
+  assert.deepEqual(['R', 'B2', 'C2'].map((l) => spare.get(id('dl-05-never', 1, l, 0)).length), [0, 0, 0]);
+  assert.deepEqual([nand.size, it.size, spare.size, and.size, exor.size], [10, 24, 28, 6, 10]);
+  assert.deepEqual([caught(and, [1, 2, 3]), caught(and, [0]), caught(nand, [0, 3, 5, 7]), caught(exor, [0, 7]), caught(exor, [0, 7, 2])], [6, 1, 10, 9, 10]);
+  assert.ok(many(8, (a) => a).every((a) => many(8, (b) => b).every((b) => many(8, (c) => c).every((c) => caught(nand, [a, b, c]) < 10))));
 });

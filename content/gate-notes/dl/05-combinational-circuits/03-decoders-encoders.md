@@ -157,6 +157,16 @@ too: where an active-high decoder needs an OR ("is any of my lamps lit?"), an ac
 needs a NAND ("is any of my lamps dark?"). The rest of this block makes that precise.
 :::
 
+**Try it: one line for each code.** Step the code from 0 to 3, then switch E off.
+
+:::machine{#fig-decoder spec="dl-05-decoder" depth="quick"}
+:::
+
+- Each AND gate has its own mix of $A_1$, $A_1'$, $A_0$ and $A_0'$. That mix is 1 for one code only.
+- **E = 0:** every gate loses one input, and all lines go off together.
+- **3:8 from two:** the same $A_1A_0$ goes to both halves, and $A_2$ only decides which half is enabled. You will need this again under
+  "Bigger decoders".
+
 :::definition{#active-low term="Active-low decoders: the outputs are maxterms" depth="standard"}
 Real decoder chips usually have active-low outputs, because a NAND gate is cheaper than an AND gate. The
 selected output goes to 0 and the rest stay at 1. By the theorem above, with the enable on,
@@ -266,6 +276,16 @@ form gives 0 while the NOR form gives 1: the two forms agree only while the deco
 
 :::viz{#decoder-function-viz spec="decoder-function" mode="animate" depth="standard"}
 :::
+
+**Try it: add with a decoder.** This is a full adder without a single XOR gate. The decoder finds the row, and the OR gates know which
+rows give 1.
+
+:::machine{#fig-decoder-sum spec="dl-05-decoder-sum" depth="quick"}
+:::
+
+- **Sum:** the OR gate listens to $D_1, D_2, D_4, D_7$, the rows with an odd number of 1s.
+- **Carry:** the other listens to $D_3, D_5, D_6, D_7$. Only row 7 is heard by both.
+- **Row 0:** $D_0$ is on, but its wire goes nowhere. That is how a 0 is stored.
 
 :::trick{#trick-short-list title="OR the 1s or NOR the 0s, whichever list is shorter" depth="standard"}
 Count the 1-rows of $f$. If more than half the rows are 1s, wire the 0-rows into a NOR instead of the
@@ -866,6 +886,15 @@ Five rows cover all 16 input patterns (1 + 1 + 2 + 4 + 8). With no input active 
 (many chips output 00); $V = 0$ tells the receiver to ignore it. Priority encoders sit in front of a
 processor's interrupt lines: when several devices ask at once, the most urgent is served first.
 :::
+
+**Try it: two ask at once.** Switch between the two encoders and leave the inputs as they are.
+
+:::machine{#fig-priority spec="dl-05-priority" depth="quick"}
+:::
+
+- **D1 and D2 on the plain encoder:** the code is 11. That is device 3, and it did not ask.
+- **The same on the priority encoder:** the code is 10. The NOT gate on $D_2$ keeps $D_1$ out of the way.
+- **Nobody:** both show 00, the code of $D_0$. Only $V$ tells the difference.
 
 :::derivation{#priority-equations of="the 4:2 priority-encoder equations" depth="standard"}
 Read each output as "the winner is one of these inputs", where input $i$ wins when $D_i = 1$ and every

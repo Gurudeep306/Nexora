@@ -420,6 +420,15 @@ so $t$ is a test iff activation holds and at least one of these Boolean differen
 :::viz{#fault-viz spec="fault-injection" mode="animate" depth="standard"}
 :::
 
+**Try it: follow the mistake.** Hold line P at 1 and set $ABC = 110$. P is wrong now, and the red seam shows how far the mistake gets.
+
+:::machine{#fig-faults spec="dl-05-faults" depth="quick"}
+:::
+
+- **110:** the mistake stops at the second gate, because $C = 0$ decides alone. The lamp is right, and the fault stays hidden.
+- **111:** now C lets it through, and the lamp shows 0 instead of 1. This is the only test for P stuck at 1.
+- **001:** P should be 1 anyway, so nothing goes wrong. The fault is not activated.
+
 :::trick{#trick-activate-propagate title="Activate, then propagate, then justify" depth="standard"}
 To find a test by hand: (1) write the value the faulty line must have in the good circuit (the opposite of
 the stuck value); (2) walk from the line to the output and write the non-controlling value on every side
@@ -753,6 +762,15 @@ opens the fault and closes the only path out.
 :::viz{#fault-blocked-viz spec="fault-blocked" mode="animate" depth="standard"}
 :::
 
+**Try it: look for a test that does not exist.** Hold T at 0 and try all inputs. No row of the table turns red.
+
+:::machine{#fig-never spec="dl-05-never" depth="quick"}
+:::
+
+- **1111:** T is wrong, but the same $D = 1$ also sets the OR gate to 1, and the NOR stays at 0. (A, B, C, D stand for $X_1$ to $X_4$.)
+- **With a spare term:** the next example. R, the output of the $BC$ gate, can stay at 0 for ever, and so can the two branches into
+  that gate.
+
 ::::example{#ex-und-edge level="gate" title="Edge case: the consensus term added for a hazard" depth="standard"}
 $f = AB + \overline{A}C + BC$ is built as three AND gates into one OR gate (the term $BC$ was added to remove a
 static-1 hazard). Can the output of the $BC$ gate stuck at 0 be detected? And stuck at 1?
@@ -862,6 +880,16 @@ So whenever you catch the input fault you catch the output fault for free, while
 has other tests too. The output fault rides along: test for the input fault, and the output fault
 comes with it.
 :::
+
+**Try it: collect a test set.** Keep an input, and every fault it finds gets a tick. Try to tick them all with few inputs.
+
+:::machine{#fig-test-set spec="dl-05-test-set" depth="quick"}
+:::
+
+- **One AND gate:** 01, 10 and 11 find all six faults. Keep 00 first, and you will see how little it finds.
+- **GATE 1994:** four inputs are needed. Three are forced, because some faults have only one test.
+- **Two XOR gates:** 000 and 111 find 9 of 10 faults. The wire between the gates is 0 both times, so nobody sees that it is stuck at 0.
+  A third input, such as 010, catches it.
 
 :::definition{#fault-dominance term="Fault dominance" depth="standard"}
 Fault $\alpha$ **dominates** fault $\beta$ if every test for $\beta$ also detects $\alpha$:
