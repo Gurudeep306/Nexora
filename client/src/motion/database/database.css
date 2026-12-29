@@ -11,6 +11,18 @@
 .nt :is(.db-attr, .db-opn, .db-round)[data-tone='done'] { fill: var(--fig-line); stroke: var(--fig-line); }
 .nt text:is(.db-attr-t, .db-opn-t, .db-round-t)[data-tone='done'] { fill: var(--fig-on-ink); }
 
+/* programs and sessions, each in its window */
+.nt .db-win { fill: var(--fig-paper); stroke: color-mix(in oklab, var(--fig-line) 55%, var(--fig-paper)); stroke-width: 1px; }
+.nt .db-win[data-tone='seen'] { fill: var(--fig-wash); }
+.nt .db-now { fill: color-mix(in oklab, var(--fig-line) 8%, var(--fig-paper)); stroke: none; }
+.nt .db-now[data-tone='now'] { fill: color-mix(in oklab, var(--fig-accent) 17%, var(--fig-paper)); }
+.nt .db-now[data-tone='bad'] { fill: color-mix(in oklab, var(--err) 15%, var(--fig-paper)); }
+.nt text.db-sign { font: 600 11px var(--fig-mono); fill: var(--fig-index); }
+.nt text.db-do { font: 600 11px var(--fig-mono); }
+.nt text.db-said { font: 500 11px var(--fig-mono); fill: var(--text-2); }
+.nt text.db-said[data-tone='bad'] { fill: var(--err); }
+.nt text.db-wait { fill: var(--fig-accent); }
+
 /* tables as a database client shows them, with rows that move */
 .nt text.db-table { font: 600 12px var(--fig-mono); }
 .nt text.db-table[data-tone='now'] { fill: var(--fig-accent); }

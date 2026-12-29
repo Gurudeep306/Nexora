@@ -15,28 +15,21 @@ def step(title, why, *tables, result=None, arrows=None):
 
 
 # ── files-to-databases ──────────────────────────────────────────────────────
-add("middle", "intro/middle", "From three files to one keeper", "Look at step 2 and step 3: two different kinds of trouble.")
-add("files", "intro/files", "Four ways to lose a fact", "Choose what happens. The last step always shows the same moment in a database.", wide=True)
+add("seat", "intro/seat", "One seat, two counters", "Drag a step, or choose it and press Earlier or Later.", wide=True)
+add("files", "intro/files", "Three more ways to lose a fact", "Choose what happens. The last step always shows the same moment in a database.", wide=True)
 add("models", "intro/models", "The same facts in three models", "Ask both questions in each model.", wide=True)
 
-F, L = "name class", "name books"
-add("ex-spelling", "intro/rows", "One student, two spellings", steps=[
-    step("Two files, two typists", "The office wrote S. Kumar, the library wrote Suresh Kumar. It is one student.", sheet("office", F, [["S. Kumar", "CS-2"]], ids=["S"]), sheet("library", L, [["Suresh Kumar", 3]], ids=["S"])),
-    step("Who may graduate?", "The program looks for S. Kumar in the library file and finds nobody.", sheet("office", F, [["S. Kumar", "CS-2"]], ids=["S"], now="S"), sheet("library", L, [["Suresh Kumar", 3]], ids=["S"], bad="S.name"), result="0 books? wrong"),
-    step("One name, and a number", "The name stands once. The library stores only the roll number, which nobody spells in two ways.", sheet("student", "roll name", [[7, "Suresh Kumar"]], id="office", now="7.roll"), sheet("loans", "roll books", [[7, 3]], id="library", now="7.roll"), result="3 books"),
+add("ex-spelling", "intro/rows", "One passenger, two spellings", steps=[
+    step("Two files, two typists", "The booking counter wrote Ravi Kumar, the refund desk wrote R. Kumar. It is one passenger.", sheet("booking", "name pnr", [["Ravi Kumar", 4113]], ids=["R"]), sheet("refund", "name amount", [["R. Kumar", 310]], ids=["R"])),
+    step("Was the money sent back?", "The program looks for Ravi Kumar in the refund file and finds nobody.", sheet("booking", "name pnr", [["Ravi Kumar", 4113]], ids=["R"], now="R"), sheet("refund", "name amount", [["R. Kumar", 310]], ids=["R"], bad="R.name"), result="no refund? wrong"),
+    step("One name, and a number", "The name stands once. The other tables hold only the number, which nobody spells in two ways.", sheet("passenger", "pid name", [[2, "Ravi Kumar"]], id="booking", now="2.pid"), sheet("payment", "pid amount", [[2, -310]], id="refund", now="2.pid"), result="310 sent back"),
 ])
-add("ex-seat", "intro/rows", "The last seat", steps=[
-    step("One seat is left", "Two students open the page at the same moment.", sheet("course", "title free", [["Robotics", 1]]), sheet("screens", "who sees", [["Asha", "?"], ["Omar", "?"]])),
-    step("Both read", "Both programs read the same number: 1 is more than 0, so go on.", sheet("course", "title free", [["Robotics", 1]], seen="Robotics.free"), sheet("screens", "who sees", [["Asha", 1], ["Omar", 1]], now="Asha.sees Omar.sees")),
-    step("Asha books", "1 − 1 = 0 is written, and a mail confirms the seat.", sheet("course", "title free", [["Robotics", 0]], now="Robotics.free"), sheet("screens", "who sees", [["Asha", "booked"], ["Omar", 1]], done="Asha")),
-    step("Omar books too", "Omar’s program does not look again. It also writes 1 − 1 = 0.", sheet("course", "title free", [["Robotics", 0]], bad="Robotics.free"), sheet("screens", "who sees", [["Asha", "booked"], ["Omar", "booked"]], bad="Omar"), result="2 people on 1 seat"),
-])
-OLD, NEW = ["Asha", "Pune", 500], ["Asha", "98450", "Pune", 500]
+OLD, NEW = ["Asha", "Delhi", 540], ["Asha", "90000", "Delhi", 540]
 add("ex-layout", "intro/rows", "A new field in the file", steps=[
-    step("The program knows the places", "It was written for this file: the third field is the money that is due.", sheet("file", "f1 f2 f3", [OLD], ids=["r"], now="r.f3"), result="due = 500"),
+    step("The program knows the places", "It was written for this file: the third field is the amount to pay.", sheet("file", "f1 f2 f3", [OLD], ids=["r"], now="r.f3"), result="amount = 540"),
     step("Someone adds the phone", "The new field goes in after the name. All fields behind it move by one.", sheet("file", "f1 f2 f3 f4", [NEW], ids=["r"], now="r.f2")),
-    step("The old program runs", "It still reads the third field, and gets a city where it wants money.", sheet("file", "f1 f2 f3 f4", [NEW], ids=["r"], bad="r.f3"), result="due = Pune"),
-    step("With a DBMS", "The program asks for due by its name. Where due is stored is looked up at that moment.", sheet("student", "name phone city due", [NEW], id="file", ids=["r"], now="r.due"), result="due = 500"),
+    step("The old program runs", "It still reads the third field, and gets a city where it wants money.", sheet("file", "f1 f2 f3 f4", [NEW], ids=["r"], bad="r.f3"), result="amount = Delhi"),
+    step("With a DBMS", "The program asks for amount by its name. Where amount is stored is looked up at that moment.", sheet("booking", "name phone city amount", [NEW], id="file", ids=["r"], now="r.amount"), result="amount = 540"),
 ])
 add("ex-folders", "intro/rows", "One report, two folders", steps=[
     step("A tree of folders", "The report belongs to the project and to the course. In a tree it can hang in one folder only.", sheet("project", "file size", [["report", "v1"]]), sheet("course", "file size", [])),

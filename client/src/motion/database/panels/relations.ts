@@ -50,6 +50,12 @@ function measure(steps: RelationsPanel[], width: number, icons: boolean, types: 
   const pads = (id: string, pad: number) => size.get(id)!.least.map((w) => w + pad * 2)
   const wide = (id: string, pad: number) => Math.max(sum(pads(id, pad)), size.get(id)!.name + 4)
   const need = Math.max(...ids.map((id) => wide(id, 4))) + side
+  /** The columns a table has on this step; the last one is widened where the name on the bar is longer than all of them. */
+  const own = (t: Relation, all: number[]) => {
+    const ws = all.slice(0, t.cols.length)
+    const short = (t.name ? mono(t.name, 12) + 16 : 0) - sum(ws)
+    return short > 0 ? ws.map((w, i) => (i === ws.length - 1 ? w + short : w)) : ws
+  }
   const pad = [10, 8, 6, 5].find((p) => ids.every((id) => wide(id, p) + side <= width)) ?? 4
 
   const place = new Map<string, { x: number; y: number; ws: number[] }>()
@@ -91,7 +97,8 @@ function measure(steps: RelationsPanel[], width: number, icons: boolean, types: 
       const spot = new Map<string, { x0: number; x1: number; y: number; cells: [number, number][]; names: string[] }>()
       const texts: Item[] = []
       for (const t of s.tables) {
-        const { x, y: y0, ws } = place.get(t.id)!
+        const { x, y: y0 } = place.get(t.id)!
+        const ws = own(t, place.get(t.id)!.ws)
         const w = sum(ws)
         const top = y0 + (size.get(t.id)!.named ? NAME : 0)
         const xs = ws.map((_, c) => x + sum(ws.slice(0, c)))
@@ -128,7 +135,8 @@ function measure(steps: RelationsPanel[], width: number, icons: boolean, types: 
       }
       // The lines between columns lie over the rows, so that a marked row keeps its grid.
       for (const t of s.tables) {
-        const { x, y: y0, ws } = place.get(t.id)!
+        const { x, y: y0 } = place.get(t.id)!
+        const ws = own(t, place.get(t.id)!.ws)
         const top = y0 + (size.get(t.id)!.named ? NAME : 0)
         const d = ws.slice(1).map((_, c) => line([x + sum(ws.slice(0, c + 1)), top], [x + sum(ws.slice(0, c + 1)), top + HEAD + t.rows.length * ROW])).join('')
         if (d) out.push({ k: 'path', id: `${t.id}.lines`, cls: 'db-lines', d })
