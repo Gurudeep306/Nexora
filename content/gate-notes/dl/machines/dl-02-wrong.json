@@ -1,0 +1,25 @@
+{
+ "kind": "chip",
+ "title": "What was planned, and what was built.",
+ "hint": "F is the plan, G has the wrong gate. The red rows find the mistake.",
+ "same": true,
+ "apart": true,
+ "own": true,
+ "circuits": [
+  {
+   "name": "NAND for AND",
+   "made": "F = AB + C; G = nand(A,B) + C",
+   "start": "110"
+  },
+  {
+   "name": "NOR for OR",
+   "made": "F = (A+B)C; G = nor(A,B)C",
+   "start": "101"
+  },
+  {
+   "name": "OR for XOR",
+   "made": "F = (A^B)C; G = (A+B)C",
+   "start": "101"
+  }
+ ]
+}

@@ -834,6 +834,9 @@ from a range, since test files run in parallel and a clash fails the run.
   2026-12). Plan, order of work and how a figure is made: `docs/gate/os/LIVE.md`. Figures are kind `"system"` (`client/src/motion/system/`): a rule in `rules/` with a second
   engine in `content/gate-notes/_checks/os/`, and one views file per topic. The recorded animations, questions and text stay. Lesson `round-robin` also has Hindi and Hinglish copies
   in `_i18n/`, which must keep the same blocks in the same order.
+- **GATE Digital Logic** (`content/gate-notes/dl/`) is getting live circuits that the reader works and zooms into: circuit, gate, smaller gates, transistors, silicon (chapter 2 is
+  done; 2026-12). Plan for all 41 lessons and the order of work: `docs/gate/dl/LIVE.md`. Figures are kind `"chip"` (`client/src/motion/chip/`, guide `docs/ui/chip-figures.md`): a file
+  gives only a formula or a truth table, and the logic, the layout, the delays and the inside of every gate are worked out. The recorded animations, questions and text stay.
 - In TypeScript template strings, escape math backslashes (`\\infty`).
 
 ## Hive (moved out)
