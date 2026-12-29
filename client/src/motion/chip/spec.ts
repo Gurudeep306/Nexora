@@ -5,6 +5,7 @@
 */
 import { canonical, count, depth, MOST_INS, read, table, transistors, type Bit, type Circuit, type Form, type Op } from './net.ts'
 import { BOARDS } from './parts.ts'
+import { designed, sequential } from './seq.ts'
 
 export interface Choice {
   name: string
@@ -12,6 +13,14 @@ export interface Choice {
   made?: string
   /** Instead: a board of blocks (parts.ts). */
   board?: string
+  /** Instead: a synchronous circuit, as equations (seq.ts): "Q0 = Q0'". A name with Q is a flip-flop. */
+  regs?: string
+  /** Instead: the next state of every state, "001 010 01X …". The reader may change every bit, and the equations follow. */
+  next?: string
+  /** What the state is called when it is read as a number. */
+  word?: string
+  /** What the flip-flops hold at first: "001". */
+  holds?: string
   /** How the switches stand at first: "101". */
   start?: string
 }
@@ -43,14 +52,23 @@ export interface ChipSpec {
   race?: boolean
   /** Every line can be broken, and inputs are collected until they show every fault. */
   faults?: boolean
+  /** The state diagram beside the circuit: `drawn` as the reader walks through it, or `whole` from the start. */
+  map?: 'drawn' | 'whole'
+  /** What the switches bring at each pulse while the figure plays by itself: { "X": "1101" }. */
+  feed?: Record<string, string>
 }
-export type Pick = { which: number; own: string | null; form: string; ones: number[] }
+export type Pick = { which: number; own: string | null; form: string; ones: number[]; /** The next states as the reader has set them. */ next?: string[] }
+export const nextOf = (s: ChipSpec, p: Pick): string[] | null => p.next ?? s.circuits[p.which]?.next?.split(' ') ?? null
 
 export const formsOf = (s: ChipSpec): string[] => (s.rows ? ['sop', 'pos'] : (s.forms ?? ['plain']))
 export const FORM: Record<string, string> = { plain: 'as written', nand: 'only NAND', nor: 'only NOR', sop: 'products of the 1s', pos: 'sums of the 0s' }
 
-export const formulaOf = (s: ChipSpec, p: Pick): string => (s.rows ? canonical([...s.rows.vars], p.ones, p.form as 'sop') : (p.own ?? s.circuits[p.which].made ?? ''))
+export const formulaOf = (s: ChipSpec, p: Pick): string => (s.rows ? canonical([...s.rows.vars], p.ones, p.form as 'sop') : (p.own ?? s.circuits[p.which].made ?? s.circuits[p.which].regs ?? (nextOf(s, p) ? designed(nextOf(s, p)!) : '')))
 export function circuitOf(s: ChipSpec, p: Pick): Circuit {
+  const x = s.circuits[p.which]
+  const next = nextOf(s, p)
+  if (next) return sequential(designed(next), x.holds, x.word)
+  if (x?.regs !== undefined) return sequential(x.regs, x.holds, x.word)
   const board = !s.rows && p.own === null ? s.circuits[p.which].board : undefined
   if (board !== undefined) {
     if (!Object.hasOwn(BOARDS, board)) throw new Error(`there is no board “${board}”`)
@@ -70,7 +88,7 @@ export const sizeOf = (c: Circuit) => ({ gates: count(c), transistors: transisto
 /** Rows in which all lamps agree. */
 export const agree = (c: Circuit) => table(c).filter((r) => new Set(r).size === 1).length
 
-const KEYS = new Set(['kind', 'title', 'hint', 'wide', 'circuits', 'own', 'forms', 'rows', 'same', 'apart', 'wave', 'delays', 'plays', 'tries', 'race', 'faults'])
+const KEYS = new Set(['kind', 'title', 'hint', 'wide', 'circuits', 'own', 'forms', 'rows', 'same', 'apart', 'wave', 'delays', 'plays', 'tries', 'race', 'faults', 'map', 'feed'])
 export function chipProblems(v: unknown): string[] {
   const s = v as ChipSpec
   const out: string[] = []
@@ -91,6 +109,8 @@ export function chipProblems(v: unknown): string[] {
       if (s.plays && [...s.plays].some((n) => !c.ins.includes(n))) out.push(`${x.name}: plays names a switch that is not there`)
       for (const t of s.tries ?? []) if (t.bits.length !== c.ins.length || /[^01]/.test(t.bits)) out.push(`${x.name}: ${t.name} needs ${c.ins.length} bits, for ${c.ins.join(' ')}`)
       if (c.board && (s.wave || s.own || s.same || s.plays || s.forms || s.faults)) out.push(`${x.name}: a board has no wave, own, same, plays, forms or faults`)
+      if (s.map && !c.board?.state) out.push(`${x.name}: it has no state to draw a map of`)
+      for (const [n, bits] of Object.entries(s.feed ?? {})) if (!/^[01]+$/.test(bits)) out.push(`feed: ${n} needs bits`)
       if (!c.board && c.ins.length > MOST_INS) out.push(`${x.name}: too many switches`)
     } catch (e) {
       out.push(`${x.name}: ${(e as Error).message}`)

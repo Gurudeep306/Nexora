@@ -1,0 +1,15 @@
+{
+ "kind": "chip",
+ "title": "Every flip-flop is the clock of the next one.",
+ "hint": "Watch the bits fall one after another, and the false numbers in between.",
+ "circuits": [
+  {
+   "name": "Up",
+   "board": "ripple-up"
+  },
+  {
+   "name": "Down",
+   "board": "ripple-down"
+  }
+ ]
+}

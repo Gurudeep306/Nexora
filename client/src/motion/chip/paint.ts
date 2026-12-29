@@ -488,7 +488,7 @@ export function paintWave(g: CanvasRenderingContext2D, W: number, H: number, clo
   const X = (t: number) => W - 8 - (clock.now - t) * ((W - left - 8) / span)
   g.strokeStyle = 'rgb(255 255 255 / 0.07)'
   g.lineWidth = 1
-  for (let t = Math.ceil(clock.now - span); t <= clock.now; t++) { g.beginPath(); g.moveTo(X(t), 0); g.lineTo(X(t), H); g.stroke() }
+  for (let t = Math.ceil(clock.now - span), every = span > 40 ? 9 : 1; t <= clock.now; t += t % every ? 1 : every) if (!(t % every)) { g.beginPath(); g.moveTo(X(t), 0); g.lineTo(X(t), H); g.stroke() }
   rows.forEach((r, i) => {
     const [top, low] = [high * i + high * 0.22, high * i + high * 0.78]
     const y = (v: Bit) => (v ? top : low)

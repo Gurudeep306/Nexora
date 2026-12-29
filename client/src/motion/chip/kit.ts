@@ -14,6 +14,13 @@ export interface Board {
   words?: Word[]
   /** A display of seven segments beside the lamps a to g: its corner and its width. */
   face?: [x: number, y: number, w: number]
+  /** The switch that is a clock; the reader gets a button that gives one pulse. `beat`: how long each half of it lasts, in gate times. */
+  clock?: string
+  beat?: number
+  /** What the circuit holds, the highest bit first, and the switches that decide with it where it goes: enough to draw its state diagram. */
+  state?: { bits: string[]; ins?: string[]; /** One lamp that is written into every state or beside every arrow. */ out?: string }
+  /** The lines whose values over time stand under the drawing. */
+  show?: string[]
   /** What has just been worked out, in a sentence. */
   tell?: (v: (name: string) => number) => { title: string; text: string }
 }

@@ -133,6 +133,18 @@ Notice two things. When D changes in the **middle** of a high phase, the latch o
 flip-flop output does not. And a change of D that is undone before the next rising edge never reaches the
 flip-flop at all, a GATE trap we meet again at the end of the lesson.
 
+**Try it: a window and a camera.** Both get the same D and the same clock. Switch CLK on and flip D a few times.
+
+:::machine{#fig-camera spec="dl-06-camera" depth="quick"}
+:::
+
+- **The latch** (above) follows every flip while CLK = 1.
+- **The flip-flop** (below) took over the D that was there when CLK rose, and waits for the next rise.
+- **Go into the flip-flop.** Inside are two latches. The first is open while CLK = 0, the second while CLK = 1, so there is never a way through
+  from D to Q.
+- **Which edge?** This one works on the rising edge; with the inverter moved to the second latch it would work on the falling edge, as the
+  master–slave flip-flop of the next section does.
+
 :::trap{#trap-level-vs-edge title="Reading a flip-flop as if it were a latch" depth="standard"}
 The most common error in a timing-diagram question is to let a flip-flop's output follow its
 input during the clock's high phase, as a latch would.
@@ -546,6 +558,14 @@ at the falling edge.
 
 :::viz{#race-around-viz spec="race-around" mode="animate" depth="standard"}
 :::
+
+**Try it: one pulse, how many turns?** J and K are both 1. Switch CLK on in both circuits.
+
+:::machine{#fig-race spec="dl-06-race" depth="quick"}
+:::
+
+- **Clock as a level:** Q turns over again and again until you switch CLK off. Where it stops depends on the moment you do it.
+- **Clock as an edge:** Q turns over once. The new Q comes back to the gates, but the flip-flop does not look again before the next edge.
 
 :::note{#erratum-x5 title="Which way round is the race-around condition?" depth="standard"}
 Some notes state the race-around condition backwards, as if it occurred when the propagation
@@ -1043,6 +1063,16 @@ that changes inside it, and one that changes after the hold time.
 
 :::viz{#setup-hold-viz spec="setup-hold" mode="animate" depth="standard"}
 :::
+
+**Try it: how close may D come?** Move the moment at which D comes nearer to the edge, half a gate time at a time. The flip-flop is the one
+from the camera above, gate by gate.
+
+:::machine{#fig-edge spec="dl-06-edge" depth="quick"}
+:::
+
+- **2 gate times before** is enough. Any later, the first latch may still be busy when the edge shuts it.
+- **After the edge** D must stay for 1 gate time more when it brings a 0, because the inverter that shuts the first latch needs that long.
+- **Inside the window** the two gates of the latch chase each other and Q does not settle: metastability, in slow motion.
 
 Between two flip-flops, setup and hold become two inequalities about the whole path.
 

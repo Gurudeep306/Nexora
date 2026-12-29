@@ -6,12 +6,14 @@
 */
 import type { Circuit, Gate } from './net.ts'
 import { CHOOSE_BOARDS, CHOOSE_PARTS } from './choose.ts'
+import { MEMORY_BOARDS, MEMORY_PARTS } from './memory.ts'
 import { bin, bits, four, g, num, outs, type Board, type Part } from './kit.ts'
 
 export type { Board, Part, Word } from './kit.ts'
 
 export const PARTS: Record<string, Part> = {
   ...CHOOSE_PARTS,
+  ...MEMORY_PARTS,
   ha: {
     name: 'Half adder', short: 'HA', size: [8, 6], scale: 4,
     pins: { A: ['l', 2], B: ['l', 4], C: ['r', 2], S: ['r', 4] },
@@ -178,6 +180,7 @@ const array = (): Circuit => {
 
 export const BOARDS: Record<string, Circuit> = {
   ...CHOOSE_BOARDS,
+  ...MEMORY_BOARDS,
   'full-adder': {
     ins: ['A', 'B', 'Cin'],
     gates: [g('ha1', 'ha', 'A B', 'p g'), g('ha2', 'ha', 'p Cin', 'S t'), g('Cout', 'or', 'g t')],

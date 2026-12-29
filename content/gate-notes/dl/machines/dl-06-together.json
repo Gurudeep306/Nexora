@@ -1,0 +1,16 @@
+{
+ "kind": "chip",
+ "title": "One clock for all: the bits move together.",
+ "hint": "Compare the two on the pulse after 7.",
+ "circuits": [
+  {
+   "name": "All on one clock",
+   "regs": "Q2 = Q2 ^ (Q1Q0) ; Q1 = Q1 ^ Q0 ; Q0 = Q0'",
+   "word": "N"
+  },
+  {
+   "name": "One after another",
+   "board": "ripple-up"
+  }
+ ]
+}

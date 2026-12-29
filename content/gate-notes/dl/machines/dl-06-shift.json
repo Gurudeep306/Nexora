@@ -1,0 +1,14 @@
+{
+ "kind": "chip",
+ "title": "Four flip-flops, and every bit moves one place.",
+ "hint": "Set X, give a pulse, and follow the bit to the right.",
+ "feed": {
+  "X": "1011000"
+ },
+ "circuits": [
+  {
+   "name": "Shift register",
+   "board": "shift"
+  }
+ ]
+}

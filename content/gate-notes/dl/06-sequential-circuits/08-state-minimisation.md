@@ -286,6 +286,17 @@ rows do most of the sorting, and a single round of "which block do the next stat
 :::viz{#partition-refinement-viz spec="partition-refinement" mode="animate" depth="standard"}
 :::
 
+**Try it: split until nothing splits.** Go through the rounds. The small number after each next state is its block. Where the numbers inside
+one block differ they turn yellow, and that block splits in the next round.
+
+:::machine{#fig-merge spec="dl-06-merge" depth="quick"}
+:::
+
+- **GATE 1996:** B and C have different rows, but the same numbers. They stay together to the end, and 4 states become 3.
+- **GATE 2025:** 4 blocks by the outputs, 5 after one round.
+- **Finder of 1011:** each round takes off a single state. It needs three rounds only to show that nothing can be merged.
+- **Tap two states** to see the shortest input that tells them apart, and tap any cell to change the machine: one bit may undo a merge.
+
 :::trick{#trick-output-rows title="Let the output rows do the first sort" depth="standard"}
 Before anything else, write each state's output row as a short code (00, 10, 11, …) next to the
 table and group identical codes. In most exam tables this $P_0$ already isolates several states

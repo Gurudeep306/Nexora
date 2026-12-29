@@ -375,6 +375,15 @@ can react to a rising or a falling edge, and the previous stage offers two outpu
 A rising edge of $\overline{Q}$ happens exactly when $Q$ falls, so the four combinations reduce to two
 behaviours.
 
+**Try it: watch the carry walk.** These flip-flops work on the rising edge, so the up counter takes its clock from Q' (Q' rises when Q falls). Give
+pulses until the counter goes from 3 to 4.
+
+:::machine{#fig-ripple spec="dl-06-ripple" depth="quick"}
+:::
+
+- **From 3 to 4** the line under the figure says: 3 → 2 → 0 → 4. Two of these numbers were never meant.
+- **Down:** the clock now comes from Q itself. The longest way is from 0 to 7, and it shows 1 and 3 in between.
+
 :::theorem{#ripple-rule name="Which wiring counts up and which counts down" depth="standard"}
 In a ripple counter of toggling stages (T = 1), let stage $i$ be clocked by a signal $c_i$ taken from
 stage $i - 1$.
@@ -929,6 +938,15 @@ The animation builds a mod-6 counter from a 3-bit ripple counter with one AND ga
 
 :::viz{#mod-n-clear-viz spec="mod-n-clear" mode="animate" depth="standard"}
 :::
+
+**Try it: the 6 that nobody should see.** The clear input here works with 0, so the gate is a NAND. Count to 5, then give one more pulse and
+read what the counter showed on the way.
+
+:::machine{#fig-mod6 spec="dl-06-mod6" depth="quick"}
+:::
+
+- **5 → 4 → 6 → 0.** The 4 is the ordinary ripple. The 6 is real too: it has to appear, because only the 6 wakes the gate that clears it.
+- **The gate wakes, and puts itself to sleep:** when $Q_2$ and $Q_1$ fall, its output goes back to 1.
 
 The gate in the animation has only two inputs, although 6 is a 3-bit number. That is not an accident.
 

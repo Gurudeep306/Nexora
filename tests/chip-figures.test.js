@@ -132,21 +132,22 @@ test('the drawing: nothing overlaps, and no two signals share a piece of the way
 });
 
 test('every place inside every figure can be reached, and there is something true to say about it', async () => {
-  const [P, S, W, N] = await Promise.all(['spec.ts', 'scene.ts', 'say.ts', 'net.ts'].map(load));
+  const [P, S, W, N, K] = await Promise.all(['spec.ts', 'scene.ts', 'say.ts', 'net.ts', 'clock.ts'].map(load));
   for (const [name, spec] of files()) {
     assert.deepEqual(P.chipProblems(spec), [], name);
     for (const form of P.formsOf(spec)) for (const which of spec.rows ? [0] : spec.circuits.keys()) {
       const pick = { ...P.firstPick(spec), which, form };
       const plan = S.plan(P.circuitOf(spec, pick));
       const at = P.startOf(spec, pick, plan.circuit);
+      const clock = N.loops(plan.circuit) ? new K.Clock(plan.circuit, at) : undefined;
       const visit = (p) => {
         const here = S.spot(plan, p);
         assert.ok(here && here.box.w > 0, `${name}: ${p}`);
         const over = S.spot(plan, S.up(p)).box;
         assert.ok(here.box.x >= over.x - 1e-6 && here.box.y >= over.y - 1e-6 && here.box.x + here.box.w <= over.x + over.w + 1e-6 && here.box.y + here.box.h <= over.y + over.h + 1e-6, `${name}: ${p} sticks out`);
-        const { title, text } = W.say(plan, at, p);
+        const { title, text } = W.say(plan, at, p, clock);
         assert.ok(title && !/undefined|NaN/.test(title + text), `${name} ${p}: ${title} ${text}`);
-        if (p && !here.fet && !here.node.tips) assert.ok(title.includes(`${N.gate(here.node.op, W.inputsAt(plan.circuit, at, plan, p))} comes out`), title);
+        if (p && !here.fet && !here.node.tips) assert.ok(title.includes(`${N.gate(here.node.op, W.inputsAt(plan.circuit, at, plan, p, clock))} comes out`), title);
         for (const n of here.within?.laid.nodes ?? []) if (n.kind === 'gate') visit((p ? `${p}/` : '') + n.id);
         if (here.cmos && !here.fet) for (const f of here.cmos.fets) visit(`${p}#${f.id}`);
       };
@@ -159,7 +160,7 @@ test('every place inside every figure can be reached, and there is something tru
 
 test('boards of blocks: the right lamps for every setting, and the right moment for every gate', async () => {
   const [N, K, B] = await Promise.all(['net.ts', 'clock.ts', 'parts.ts'].map(load));
-  const boards = Object.entries(B.BOARDS);
+  const boards = Object.entries(B.BOARDS).filter(([, c]) => !N.loops(c));
   const theirs = python(boards.map(([name, c]) => ({ kind: 'board', name, ins: c.ins.length })));
   boards.forEach(([name, c], i) => N.table(c).forEach((r, at) => { if (theirs[i][at] !== null) assert.equal(r.join(''), theirs[i][at], `${name}, row ${at}`); }));
   // In time: gate by gate against the second engine, and every block at rest shows what its own circuit gives.
@@ -192,9 +193,122 @@ test('boards of blocks: the right lamps for every setting, and the right moment 
   });
 });
 
+/** The equations of every synchronous circuit in the figures. */
+const regs = (Q) => files().flatMap(([, s]) => s.circuits.flatMap((x) => (x.regs ? [x.regs] : x.next ? [Q.designed(x.next.split(' '))] : [])));
+/** The gates of a circuit as a second engine needs them, with what each one shows now. */
+const filmOf = (N, k, c, flips, until) => { const { gates } = N.flat(c); return { kind: 'film', gates, was: { 0: 0, 1: 1, ...Object.fromEntries([...c.ins, ...gates.map((g) => g.id)].map((n) => [n, k.value(n)])) }, flips, until }; };
+
+test('circuits that remember: the next state of every state, by hand, at once and in time', async () => {
+  const [N, K, B, Q] = await Promise.all(['net.ts', 'clock.ts', 'parts.ts', 'seq.ts'].map(load));
+  const all = [
+    ...[...regs(Q), "Q3 = Q2Q1Q0 + Q3Q0' ; Q2 = Q2 ^ (Q1Q0) ; Q1 = Q3'(Q1 ^ Q0) ; Q0 = Q0'"].map((text) => ({ name: text, c: Q.sequential(text), ask: { kind: 'after', text } })),
+    ...Object.entries(B.BOARDS).filter(([, c]) => c.board.state).map(([name, c]) => ({ name, c, ask: { kind: 'edge', name } })),
+  ];
+  assert.ok(all.length > 14);
+  const ways = all.map(({ c }) => Q.arrows(c));
+  const theirs = python(all.map(({ ask }, i) => ({ ...ask, asks: ways[i].map((a) => [a.from, +(a.x || 0)]) })));
+  const films = [];
+  all.forEach(({ name, c, ask }, i) => ways[i].forEach((a, r) => {
+    const [to, out] = ask.kind === 'after' ? theirs[i][r] : [theirs[i][r], ''];
+    if (to === null) return;
+    assert.equal(a.to, to, `${name}: ${a.from} with ${a.x}`);
+    if (a.out) assert.equal(a.out, out, `${name}: ${a.from} with ${a.x}`);
+    const { bits, ins = [] } = c.board.state;
+    const k = new K.Clock(c, { ...Object.fromEntries(ins.map((n, j) => [n, +a.x[j]])), CLK: 0 }, {}, null, Object.fromEntries(bits.map((b, j) => [b, +a.from[j]])));
+    const now = () => bits.map((b) => k.nets('').get(b)).join('');
+    assert.equal(now(), a.from, name);
+    const film = filmOf(N, k, c, [[0, 'CLK', 1], [c.board.beat, 'CLK', 0]], 24);
+    const seen = Object.fromEntries(film.gates.map((g) => [g.id, []]));
+    k.set('CLK', 1);
+    for (let t = 0; t < 24; t++) {
+      if (t === c.board.beat) { assert.ok(k.still && now() === to, `${name}: ${a.from} is not at ${to} when the clock falls`); k.set('CLK', 0); }
+      k.run(0.5);
+      for (const id in seen) seen[id].push(k.value(id));
+      k.run(0.5);
+    }
+    assert.ok(k.still && now() === to, `${name}: the falling edge changed ${to}`);
+    films.push([`${name} from ${a.from}`, film, seen]);
+  }));
+  const again = python(films.map((x) => x[1]));
+  films.forEach(([name, , seen], i) => assert.deepEqual(seen, again[i], name));
+  assert.throws(() => Q.sequential('Q1 = A ; Q0 = B ; Q2 = C ; Q3 = A ; Q4 = B'), /One to four/);
+});
+
+test('latches and flip-flops: every setting after every other gives what the definition says', async () => {
+  const [K, B] = await Promise.all(['clock.ts', 'parts.ts'].map(load));
+  const walks = ['or-loop', 'majority', 'nor-latch', 'nand-latch', 'd-latch', 'camera', 'jk-level', 'jk-edge'].flatMap((name) => many(6, () => {
+    const n = B.BOARDS[name].ins.length;
+    const start = name === 'nand-latch' ? [1, 1] : many(n, () => 0);
+    let v = start;
+    // One switch at a time; a level clock with J = K = 1 never rests and is looked at below.
+    const steps = many(40, () => { for (;;) { const i = rnd(n); const w = v.map((x, j) => (j === i ? 1 - x : x)); if (name !== 'jk-level' || !w.every(Boolean)) return (v = w); } });
+    return { kind: 'walk', name, start, steps };
+  }));
+  const theirs = python(walks);
+  walks.forEach(({ name, start, steps }, i) => {
+    const c = B.BOARDS[name];
+    const at = (v) => Object.fromEntries(c.ins.map((n, j) => [n, v[j]]));
+    const k = new K.Clock(c, at(start));
+    [start, ...steps].forEach((v, s) => {
+      for (const n of c.ins) k.set(n, at(v)[n]);
+      k.finish();
+      assert.ok(k.still, name);
+      assert.deepEqual(c.outs.map((o) => k.nets('').get(o.from)), theirs[i][s], `${name}, step ${s}`);
+    });
+  });
+});
+
+test('the state diagram: no state lies on another, and all fit in the picture', async () => {
+  const [M, Q, X, B] = await Promise.all(['places.ts', 'seq.ts', 'machine.ts', 'parts.ts'].map(load));
+  const maps = [...regs(Q).map((t) => Q.sequential(t)), ...Object.values(B.BOARDS).filter((c) => c.board.state)].map((c) => { const all = Q.arrows(c); return { all, states: [...new Set(all.map((a) => a.from))] }; });
+  for (const p of ['101', '01101', '11']) for (const moore of [false, true]) { const d = X.detector(p, moore, true); maps.push({ all: X.ways(d), states: d.states }); }
+  for (let k = 0; k < 200; k++) { const states = many(8, (i) => i.toString(2).padStart(3, '0')); maps.push({ states, all: states.map((from) => ({ from, to: states[rnd(8)], x: '', out: '' })) }); }
+  for (const { all, states } of maps) for (const first of [states[0], states.at(-1)]) {
+    const { at, r, w, h } = M.layout(states, all, first);
+    states.forEach((s, i) => {
+      const [x, y] = at[s];
+      assert.ok(x >= r && y >= r && x <= w - r && y <= h - r, `${s} is outside`);
+      for (const q of states.slice(i + 1)) assert.ok(Math.hypot(at[q][0] - x, at[q][1] - y) > 2 * r + 4, `${s} touches ${q} in ${all.map((a) => `${a.from}>${a.to}`)}`);
+    });
+  }
+});
+
+test('finding a pattern, and which states are the same: against the whole tape and against marked pairs', async () => {
+  const X = await load('machine.ts');
+  const asks = many(300, (i) => ({ kind: 'detect', pattern: many(2 + rnd(4), () => rnd(2)).join(''), moore: !!(i & 1), overlap: !!(i & 2), tape: many(40, () => rnd(2)).join('') }));
+  python(asks).forEach(([hits, held], i) => {
+    const { pattern, moore, overlap, tape } = asks[i];
+    const d = X.detector(pattern, moore, overlap);
+    const got = X.run(d, tape);
+    assert.deepEqual([got.hits, got.states.slice(1).map((s) => (s === X.NONE ? '' : s))], [hits, held], JSON.stringify(asks[i]));
+    assert.equal(d.states.length, pattern.length + (moore ? 1 : 0));
+    assert.ok(X.ways(d).every((a) => d.states.includes(a.to)));
+    for (const s of d.states) for (const x of '01') { const { tried, to } = X.step(d, s, x); assert.equal(tried.at(-1) || X.NONE, to); }
+  });
+  const own = fs.readdirSync(dir).map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))).filter((s) => ['twins', 'detector'].includes(s.kind));
+  assert.equal(own.length, 2);
+  for (const s of own) assert.deepEqual((s.kind === 'twins' ? X.mergeProblems : X.detectorProblems)(s), []);
+  const tables = [...own.find((s) => s.kind === 'twins').machines.map((m) => X.tableOf(m.rows)), ...many(200, (i) => { const n = 2 + rnd(7); return { moore: !!(i % 2), names: [...'ABCDEFGH'].slice(0, n), to: many(n, () => [rnd(n), rnd(n)]), out: many(n, () => (i % 2 ? '01'[rnd(2)] : ['00', '01'][rnd(2)])) }; })];
+  python(tables.map(({ to, out }) => ({ kind: 'same', to, out }))).forEach((far, i) => {
+    const t = tables[i];
+    const last = X.rounds(t).at(-1);
+    t.names.forEach((_, a) => t.names.forEach((_, b) => {
+      const word = X.apart(t, a, b);
+      assert.equal(word === null ? null : word.length, far[a][b]);
+      assert.equal(last[a] === last[b], word === null);
+      if (word !== null) { const [p, q] = [a, b].map((s) => X.answers(t, s, word)); assert.ok(p !== q && p.slice(0, -1) === q.slice(0, -1)); }
+    }));
+    const small = X.merged(t);
+    assert.equal(small.names.length, new Set(last).size);
+    assert.equal(X.rounds(small).at(-1).length, new Set(X.rounds(small).at(-1)).size, 'the merged machine can be merged again');
+  });
+});
+
 test('the drawing of a board: every wire goes from its maker to all that need it, through nothing and along nothing', async () => {
   const [S, B] = await Promise.all(['scene.ts', 'parts.ts'].map(load));
   const all = Object.entries(B.BOARDS).map(([name, c]) => [name, S.plan(c)]);
+  const Q = await load('seq.ts');
+  for (const text of [...regs(Q), ...many(60, () => Q.designed(many(8, () => many(3, () => '01X'[rnd(3)]).join(''))))]) all.push([text, S.plan(Q.sequential(text))]);
   for (const [name, p] of Object.entries(B.PARTS)) for (const flip of [false, true]) all.push([`${name} ${flip}`, S.innerPlan({ op: name, from: p.circuit.ins, flip })]);
   for (const [name, { laid, circuit }] of all) {
     const solid = laid.nodes.filter((n) => n.w);
@@ -358,4 +472,59 @@ test('what the lessons say about the figures is so', async () => {
   assert.deepEqual([nand.size, it.size, spare.size, and.size, exor.size], [10, 24, 28, 6, 10]);
   assert.deepEqual([caught(and, [1, 2, 3]), caught(and, [0]), caught(nand, [0, 3, 5, 7]), caught(exor, [0, 7]), caught(exor, [0, 7, 2])], [6, 1, 10, 9, 10]);
   assert.ok(many(8, (a) => a).every((a) => many(8, (b) => b).every((b) => many(8, (c) => c).every((c) => caught(nand, [a, b, c]) < 10))));
+  // Chapter 6. The states a counter shows after one edge, from the old one on.
+  const Q = await load('seq.ts');
+  const shows = (c, from) => {
+    const { bits } = c.board.state;
+    const k = new K.Clock(c, Object.fromEntries(c.ins.map((n) => [n, 0])), {}, null, Object.fromEntries(bits.map((b, i) => [b, +from[i]])));
+    k.set('CLK', 1);
+    k.finish();
+    const nets = bits.map((b) => k.top.nets.get(b).net);
+    const times = [...new Set(nets.flatMap((n) => k.history(n).slice(1).map(([t]) => t)))].sort((a, b) => a - b);
+    return { way: [parseInt(from, 2), ...times.map((t) => parseInt(nets.map((n) => k.value(n, t)).join(''), 2))].join(' '), time: +(times.at(-1) - times[0]).toFixed(6) };
+  };
+  assert.deepEqual([['dl-06-ripple', 0, '011'], ['dl-06-ripple', 1, '000'], ['dl-06-mod6', 0, '101'], ['dl-06-together', 0, '111'], ['dl-06-together', 1, '111'], ['dl-06-together', 0, '011']].map(([f, i, s]) => shows(get(f, i), s).way), ['3 2 0 4', '0 1 3 7', '5 4 6 0', '7 0', '7 6 4 0', '3 7 4']);
+  assert.equal(shows(get('dl-06-together', 0), '011').time, 1);
+  // Every loop of a state diagram without inputs, as numbers, from its smallest state on.
+  const loops = (c) => {
+    const to = new Map(Q.arrows(c).map((a) => [parseInt(a.from, 2), parseInt(a.to, 2)]));
+    const found = new Set();
+    for (let s of to.keys()) { for (let i = 0; i < 16; i++) s = to.get(s); const ring = [s]; while (to.get(ring.at(-1)) !== s) ring.push(to.get(ring.at(-1))); const i = ring.indexOf(Math.min(...ring)); found.add([...ring.slice(i), ...ring.slice(0, i)].join(' ')); }
+    return [...found].sort();
+  };
+  const goes = (c) => Object.fromEntries(Q.arrows(c).map((a) => [a.from + a.x, a.to]));
+  assert.deepEqual(loops(get('dl-06-analyse', 0)), ['0 2 3 4']);
+  assert.deepEqual([goes(get('dl-06-analyse', 0))['110'], goes(get('dl-06-analyse', 0))['001']], ['001', '100']);
+  assert.deepEqual([goes(get('dl-06-design', 0))['111'], goes(get('dl-06-design', 0))['110']], ['100', '111']);
+  assert.deepEqual([2, 3].map((i) => loops(get('dl-06-design', i))), [['0 3 5 6', '1 7 4 2'], ['0 3 5 6']]);
+  for (const s of ['001', '010', '100', '111']) assert.equal(goes(get('dl-06-design', 3))[s], '000');
+  assert.deepEqual([0, 1, 2].map((i) => loops(get('dl-06-feedback', i)).map((l) => l.split(' ').length).sort((a, b) => a - b)), [[1, 1, 2, 4, 4, 4], [8, 8], [1, 15]]);
+  assert.ok(!loops(get('dl-06-feedback', 1)).find((l) => l.startsWith('0 ')).split(' ').includes('10'));
+  assert.ok(Q.arrows(get('dl-06-fsm', 0)).filter((a) => a.from === '11').every((a) => a.to !== '11'));
+  assert.ok(Q.arrows(get('dl-06-fsm', 1)).every((a) => +a.out === (+a.x ^ +a.from[0])));
+  // The loops of lesson 1, and one pulse for J = K = 1.
+  const play = (board, start, ...sets) => { const k = new K.Clock(B.BOARDS[board], start); for (const s of sets) { for (const n in s) k.set(n, s[n]); k.run(30); } return k; };
+  const turns = (k, net, from) => k.history(k.top.nets.get(net).net).map(([t]) => t).filter((t) => t > from);
+  const ring = turns(play('ring', { E: 0 }, { E: 1 }), 'q', 6);
+  assert.ok(ring.slice(1).every((t, i) => Math.abs(t - ring[i] - 3) < 1e-6));
+  assert.ok(!play('nor-latch', { S: 0, R: 0 }, { S: 1, R: 1 }, { S: 0, R: 0 }).still);
+  assert.deepEqual([play('nor-latch', { S: 0, R: 0 }, { S: 1, R: 1 }), play('nand-latch', { "S'": 1, "R'": 1 }, { "S'": 0, "R'": 0 })].map((k) => [k.nets('').get('q'), k.nets('').get('qn')]), [[0, 0], [1, 1]]);
+  assert.ok(turns(play('jk-level', { J: 1, K: 1, CLK: 0 }, { CLK: 1 }), 'q', 0).length > 5);
+  assert.equal(turns(play('jk-edge', { J: 1, K: 1, CLK: 0 }, { CLK: 1 }), 'Q', 0).length, 1);
+  // The window around the edge: with setup and hold kept, both values arrive; just outside, one of them does not.
+  const E = await load('edge.ts');
+  for (const v of [0, 1]) {
+    for (let a = E.NEEDS.before; a <= 7; a += 0.5) for (let b = E.NEEDS.after; b <= 7; b += 0.5) assert.equal(E.shoot(v, a, b).got, v, `${v}, ${a} before, ${b} after`);
+    for (let a = -4; a <= -E.NEEDS.after; a += 0.5) assert.equal(E.shoot(v, a, 7).got, 1 - v);
+  }
+  assert.notEqual(E.shoot(0, E.NEEDS.before - 0.5, 5).got, 0);
+  assert.notEqual(E.shoot(0, 5, E.NEEDS.after - 0.5).got, 0);
+  assert.equal(E.shoot(1, 5, 0).got, 1);
+  assert.equal(E.shoot(1, 0, 5).got, null);
+  // Lessons 7 and 8.
+  const X = await load('machine.ts');
+  const hits = (p, moore, overlap, tape) => X.run(X.detector(p, moore, overlap), tape).hits;
+  assert.deepEqual([hits('101', false, true, '10101'), hits('101', false, false, '10101'), hits('0110', false, true, '0110110')], [[2, 4], [2], [3, 6]]);
+  const twins = JSON.parse(fs.readFileSync(path.join(dir, 'dl-06-merge.json'), 'utf8')).machines.map((m) => X.rounds(X.tableOf(m.rows)).map((p) => new Set(p).size));
+  assert.deepEqual(twins, [[2, 3], [4, 5], [2, 3, 4], [2, 3, 4, 5]]);
 });
