@@ -9,6 +9,7 @@
     arrows     a change runs along foreign keys, one table after another
     flow       a script, with the cells that new values are read from
     refused    a task: which of these statements does PostgreSQL refuse?
+    try        the reader puts a row together, and sees which rule stops it
 
   Every row, every refusal and every order of events comes from PostgreSQL's answers.
 */
@@ -280,6 +281,80 @@ interface Refused extends Answered {
   why: string[]
   clue?: string
 }
+/* ------------------------------------------------------------------- try */
+
+interface Try extends Answered {
+  /** The CREATE TABLE whose rules are read, and the table. */
+  create: string
+  of: string
+  /** What the reader chooses: each option sets the values of some columns. */
+  fields: { key: string; label: string; options: { name: string; set: Record<string, string | null> }[] }[]
+  /** Which columns name a row of a table in `asks`. */
+  keysOf?: Keys
+  /** Columns that may go where the stage is narrow. */
+  soft?: Record<string, string[]>
+  /** The columns of the new row in order; one that no field sets has its value here. */
+  row: [col: string, value?: string][]
+  start: string
+  /** The rules in the order PostgreSQL asks them. A word in braces, as {pid}, is the value of that column. */
+  stages: {
+    title: string
+    ok: string
+    /** `con`: the constraint, or the column of a NOT NULL. `lit`: its piece of the CREATE text, "piece#2" for the second one. */
+    rules: { con: string; lit: string; bad: string }[]
+    /** The rows it looks at: a query of `asks`, and which of its columns must equal which of the new row. */
+    look?: { of: string; match: Record<string, string>; /** Said when one of the values is NULL. */ skip?: string }
+  }[]
+  taken: [title: string, why: string]
+  /** `verdicts` gives k (the names of the options, joined by |), con and msg, in the reader's place. */
+  asks: { verdicts: string } & Record<string, string>
+}
+
+function runTry(d: Try, input: Input) {
+  const picked = d.fields.map((x) => x.options.find((o) => o.name === input[x.key]) ?? x.options[0])
+  const set: Record<string, string | null> = Object.assign({}, ...picked.map((o) => o.set))
+  const row = d.row.map(([col, v]): [string, string | null] => [col, col in set ? set[col] : (v ?? null)])
+  const value = (c: string) => row.find((r) => r[0] === c)?.[1] ?? null
+  const say = (t: string) => t.replace(/\{(\w+)\}/g, (_, c) => value(c) ?? 'NULL')
+  const verdict = d.got!.verdicts.rows.find((r) => r[0] === picked.map((o) => o.name).join('|'))
+  if (!verdict) throw new Error(`PostgreSQL was not asked about ${picked.map((o) => o.name).join(', ')}`)
+  const [, con, msg] = verdict
+  const create = tidy(d.create)
+  const insert = `INSERT INTO ${d.of}\nVALUES (${row.map(([, v]) => (v === null ? 'NULL' : /^\d+$/.test(v) ? v : `'${v}'`)).join(', ')})`
+  const f = net('One row, and every rule', 'SQL')
+  const paper = (cols: string[], tone?: Tone): RelTable => ({ id: 'new', name: 'the new row', cols: [{ id: 'c', name: 'column' }, { id: 'v', name: 'value' }], rows: row.map(([c, v]) => ({ id: c, cells: [c, cols.includes(c) ? { v, tone } : v] })) })
+  f.step('The row asks to come in', d.start, [statement('q', insert), rel([paper([])])])
+  for (const s of d.stages) {
+    const bad = s.rules.find((r) => r.con === con)
+    const tone: Tone = bad ? 'bad' : 'now'
+    // Only the lines of CREATE TABLE that hold these rules.
+    const own = create.split('\n').filter((l) => s.rules.some((r) => l.includes(r.lit.replace(/#\d+$/, '')))).map((l) => l.trim()).join('\n')
+    const text = statement('q', own, s.rules.filter((r) => r !== bad).map((r) => r.lit), bad ? 'seen' : 'now')
+    if (bad) text.lit!.push(...statement('q', own, [bad.lit], 'bad').lit!)
+    const tables: RelTable[] = []
+    const links: Line[] = []
+    let why = bad ? bad.bad : s.ok
+    if (s.look) {
+      const mine = Object.values(s.look.match)
+      const none = mine.some((c) => value(c) === null)
+      const t = table(s.look.of, d.got![s.look.of], s.look.of, d.keysOf?.[s.look.of], d.soft?.[s.look.of])
+      const at = Object.entries(s.look.match).map(([c, m]) => [t.cols.findIndex((x) => x.id === c), m] as const)
+      if (at.some(([i]) => i < 0)) throw new Error(`${s.look.of} has not the columns ${Object.keys(s.look.match).join(', ')}`)
+      const hit = none ? undefined : t.rows.find((r) => at.every(([i, m]) => r.cells[i] === value(m)))
+      if (none && !bad && s.look.skip) why = s.look.skip
+      tables.push(paper(mine, none ? 'seen' : tone), { ...t, rows: t.rows.map((r) => (r === hit ? { ...r, tone, mark: bad ? 'no' : 'yes' } : r)) })
+      if (hit) mine.forEach((m) => links.push([`new:${m}`, `${s.look!.of}:${hit.id}`, tone]))
+    } else tables.push(paper(row.map((r) => r[0]).filter((c) => !bad || c === bad.con || bad.lit.includes(c)), bad ? 'bad' : 'seen'))
+    f.step(bad ? `${s.title}: stopped` : s.title, say(why), [text, rel(tables, links)], { result: bad ? `ERROR: ${msg}` : undefined })
+    if (bad) return f.done()
+  }
+  if (con) throw new Error(`no stage has the rule ${con}`)
+  const home = d.got![d.of]
+  const t = table(d.of, home, d.of, d.keysOf?.[d.of], d.soft?.[d.of])
+  f.step(d.taken[0], say(d.taken[1]), [statement('q', insert), rel([{ ...t, rows: [...t.rows, { id: 'fresh', tone: 'done', cells: home.cols.map((c): RelCell => value(c)) }] }])], { result: 'INSERT 1' })
+  return f.done()
+}
+
 const TAKEN = 'goes through'
 const REFUSED = 'refused'
 
@@ -436,6 +511,12 @@ export const views: Views = {
       })
       return f.done()
     },
+  }),
+
+  try: view<Try>({
+    problems: (d) => (d.got?.verdicts?.cols.join() === 'k,con,msg' && d.got[d.of] && d.fields?.length && d.stages?.length ? [] : ['data needs "create", "of", "fields", "row", "stages", and asks.verdicts (k, con, msg) and the table itself in "asks"']),
+    controls: (d) => d.fields.map((x) => ({ kind: 'choice', key: x.key, label: x.label, options: x.options.map((o) => [o.name, o.name]) })),
+    make: runTry,
   }),
 
   refused: view<Refused>({
