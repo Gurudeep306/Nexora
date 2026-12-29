@@ -9,7 +9,7 @@
 */
 import type { Answered } from '../../../sql/fill.ts'
 import type { Cell, Rows } from '../../../sql/lens/trace.ts'
-import { view, type Control, type Views } from '../../compiler/view.ts'
+import { view, type Control, type Input, type Views } from '../../compiler/view.ts'
 import { net } from '../../network/picture.ts'
 import type { RelPanel, RelRow, RelTable } from '../panels.ts'
 import { statement } from '../tables.ts'
@@ -105,7 +105,13 @@ const valueOf = (r: Rows, a: Agg, rows: number[]) => total(a, rows.map((i) => (a
 
 /* ------------------------------------------------ lights: CASE and pivot */
 
-type When = [col: string, op: '=' | '>=' | '<' | '<>', value: string]
+type When = [col: string, op: '=' | '>=' | '>' | '<' | '<=' | '<>', value: string]
+/** Numbers as numbers, everything else (names, dates written 2027-01-16) as text. */
+function compares(v: string, op: When[1], to: string): boolean {
+  const n = v.trim() !== '' && to.trim() !== '' && !Number.isNaN(Number(v)) && !Number.isNaN(Number(to))
+  const c = n ? Math.sign(Number(v) - Number(to)) : v < to ? -1 : v > to ? 1 : 0
+  return op === '=' ? c === 0 : op === '<>' ? c !== 0 : op === '>' ? c > 0 : op === '>=' ? c >= 0 : op === '<' ? c < 0 : c <= 0
+}
 interface Lights extends Answered {
   /** rows: the table. answer: the finished table, ordered by its first column. */
   asks: { rows: string; answer: string }
@@ -123,8 +129,7 @@ interface Lights extends Answered {
 const holds = (r: Rows, row: Cell[], w?: When) => {
   if (!w) return true
   const v = row[colOf(r, w[0])]
-  if (v === null) return false
-  return w[1] === '=' ? v === w[2] : w[1] === '<>' ? v !== w[2] : w[1] === '<' ? Number(v) < Number(w[2]) : Number(v) >= Number(w[2])
+  return v !== null && compares(v, w[1], w[2])
 }
 const lightKeys = (d: Lights): Cell[] => (d.by ? [...new Set(column(d.got!.rows, d.by))].sort((a, b) => String(a).localeCompare(String(b))) : ['all'])
 function lit(d: Lights, upTo: number): (number | null)[][] {
@@ -136,23 +141,107 @@ function lit(d: Lights, upTo: number): (number | null)[][] {
   }))
 }
 
-/* --------------------------------------------- tests: WHERE, then HAVING */
+/* ------------------------------ query: the clauses in the order they run */
 
-interface Tests extends Answered {
-  /** rows: a name, the key, the value. check: key and average for the numbers the figure opens with. */
+interface Query extends Answered {
+  /** rows: the table that FROM gives. check: what PostgreSQL answers to the query the figure opens with. */
   asks: { rows: string; check: string }
   table: string
-  where: { value: number; max: number; step: number }
-  having: { value: number; max: number; step: number }
+  /** Choices for WHERE, GROUP BY and HAVING; null is "without it". A HAVING names an aggregate in place of a column. */
+  where?: (When | null)[]
+  keys: string[]
+  having?: (When | null)[]
+  show: string[]
+  /** The choices it opens with: places in where, keys and having. */
+  open?: [number, number, number]
+  /** Columns that may go on a phone. */
+  soft?: string[]
 }
-function tested(d: Tests, w: number, h: number) {
+interface Build extends Query {
+  ask: string
+  clue?: string
+}
+const literal = (v: string) => (/^-?\d+(\.\d+)?$/.test(v) ? v : `'${v}'`)
+const condition = (w: When) => `${w[0]} ${w[1]} ${literal(w[2])}`
+const pickOf = (d: Query, input: Input) => {
+  const at = (k: string, i: number) => Number(input[k] ?? d.open?.[i] ?? 0)
+  return { where: d.where?.[at('where', 0)] ?? undefined, key: d.keys[at('key', 1)], having: d.having?.[at('having', 2)] ?? undefined }
+}
+/** The query for one choice, one clause on a line. Exported: the tests ask PostgreSQL every one of them. */
+export function queryText(d: Query, input: Input = {}): string {
+  const { where, key, having } = pickOf(d, input)
+  return [`SELECT ${[key, ...d.show].join(', ')}`, `FROM ${d.table}`, where && `WHERE ${condition(where)}`, `GROUP BY ${key}`, having && `HAVING ${condition(having)}`].filter(Boolean).join('\n')
+}
+/** What each clause leaves: the rows after WHERE, the groups, and which of them HAVING keeps. */
+export function queryStages(d: Query, input: Input = {}) {
+  const { where, key, having } = pickOf(d, input)
   const r = d.got!.rows
-  const keep = r.rows.map((x) => (x[2] === null ? ('unknown' as const) : Number(x[2]) > w ? ('yes' as const) : ('no' as const)))
-  const left: Rows = { cols: r.cols, rows: r.rows.filter((_, i) => keep[i] === 'yes') }
-  const avg = agg(`avg(${r.cols[2]})`)
-  const groups = pilesOf(left, r.cols[1]).map((p) => ({ ...p, avg: valueOf(left, avg, p.rows)! }))
-  return { r, keep, left, groups: groups.map((g) => ({ ...g, ok: g.avg > h })) }
+  const mark = r.rows.map((row) => (!where ? ('yes' as const) : row[colOf(r, where[0])] === null ? ('unknown' as const) : holds(r, row, where) ? ('yes' as const) : ('no' as const)))
+  const left: Rows = { cols: r.cols, rows: r.rows.filter((_, i) => mark[i] === 'yes') }
+  const groups = pilesOf(left, key).map((p) => {
+    const test = having ? valueOf(left, agg(having[0]), p.rows) : null
+    return { ...p, values: d.show.map((t) => valueOf(left, agg(t), p.rows)), test, ok: !having || (test !== null && compares(String(test), having[1], having[2])) }
+  })
+  return { where, key, having, r, mark, left, groups }
 }
+/** The finished rows as one text each, in a fixed order: to compare two answers. */
+const answerOf = (d: Query, input: Input) => queryStages(d, input).groups.filter((g) => g.ok).map((g) => [...g.key, ...g.values.map((v) => (v === null ? null : String(round(v))))])
+const flat = (rows: Cell[][]) => rows.map((r) => JSON.stringify(r)).sort().join('|')
+
+function queryLesson(d: Query, input: Input) {
+  const { where, key, having, r, mark, left, groups } = queryStages(d, input)
+  const names = split(key)
+  const text = queryText(d, input)
+  const f = net('The clauses in the order they run', 'SQL')
+  const q = (...on: string[]) => statement('q', text, on)
+  const cols = r.cols.map((c) => ({ name: c, soft: d.soft?.includes(c) && !names.includes(c) && c !== where?.[0] ? true : undefined }))
+  const lit = (on: string[]) => cols.map((c) => (on.includes(c.name) ? { ...c, tone: 'seen' as const } : c))
+  const whole = (extra: Partial<RelTable> = {}): RelTable => ({ id: 'w', name: d.table, cols, rows: r.rows.map((cells, i) => ({ id: String(i), cells })), ...extra })
+  const ids = r.rows.flatMap((_, i) => (mark[i] === 'yes' ? [String(i)] : []))
+  f.step(`FROM: the whole table ${d.table}`, 'SELECT is written first, but it does not run first. The query begins with all rows of its table.', [q(`FROM ${d.table}`), rel([whole()])], { result: count(r.rows.length, 'row') })
+  if (where) {
+    const gone = r.rows.length - ids.length
+    const dunno = mark.filter((m) => m === 'unknown').length
+    f.step('WHERE asks every single row', `There are no groups yet, so only the values of the row itself can be asked. ${gone ? `${count(gone, 'row')} go${gone === 1 ? 'es' : ''} now and will be in no total.` : 'Every row passes.'}${dunno ? ' NULL makes the test unknown, and unknown does not pass.' : ''}`, [q(`WHERE ${condition(where)}`), rel([whole({ cols: lit([where[0]]), rows: r.rows.map((cells, i) => ({ id: String(i), cells, mark: mark[i], tone: mark[i] === 'yes' ? undefined : 'gone' })) })])], { result: `${ids.length} of ${count(r.rows.length, 'row')}` })
+  }
+  if (!groups.length) {
+    f.step('No row is left, so there is no group', 'GROUP BY opens a group only for a value it meets. The answer has no rows at all.', [q(`GROUP BY ${key}`), rel([whole({ rows: [] })])], { result: 'no rows' })
+    return f.done()
+  }
+  const big = Math.max(...groups.map((g) => g.rows.length))
+  f.step(`GROUP BY: ${count(groups.length, 'different value')} of ${names.join(' and ')}`.slice(0, 60), `Rows with equal ${names.join(' and equal ')} come together in one frame. The largest group has ${count(big, 'row')}. Nothing is counted yet.`, [q(`GROUP BY ${key}`), rel([whole({ name: 'in groups', cols: lit(names), rows: groups.flatMap((g) => g.rows.map((i) => ({ id: ids[i], cells: left.rows[i], group: g.id }))) })])], { result: count(groups.length, 'group') })
+  const extra = having && !d.show.includes(having[0]) ? having[0] : undefined
+  const heads = [...d.show, ...(extra ? [extra] : [])]
+  const table = (rows: typeof groups, o: { marks?: boolean; from?: boolean; all?: boolean }): RelTable => ({
+    id: 'g',
+    name: o.all ? 'one row for each group' : 'answer',
+    cols: [...names.map((c) => ({ name: c })), ...(o.all ? heads : d.show).map((c) => ({ name: c, tone: o.marks && c === having?.[0] ? ('seen' as const) : undefined }))],
+    rows: rows.map((g) => ({
+      id: g.id,
+      cells: [
+        ...g.key.map((v, i): RelRow['cells'][number] => (o.from ? { v, from: `w:${ids[g.rows[0]]}:${names[i]}` } : v)),
+        ...[...g.values, ...(extra && o.all ? [g.test] : [])].map((v): RelRow['cells'][number] => (o.from ? { v: print(v), tone: 'now' } : print(v))),
+      ],
+      ...(o.marks ? { mark: g.ok ? ('yes' as const) : ('no' as const), tone: g.ok ? undefined : ('gone' as const) } : {}),
+    })),
+  })
+  f.step('Each group is folded to one row', `${heads.join(' and ')} ${heads.length > 1 ? 'are' : 'is'} worked out inside each frame. After this the single rows are gone: a group has its key and its totals, nothing else.`, [q(...d.show, ...(extra ? [extra] : [])), rel([table(groups, { from: true, all: true })])], { result: `${count(ids.length, 'row')}, ${count(groups.length, 'group')}` })
+  const stay = groups.filter((g) => g.ok)
+  if (having) f.step('HAVING asks every group', `Now a group is one row and its total exists, so it can be tested. ${stay.length === groups.length ? 'Every group passes.' : `${count(groups.length - stay.length, 'group')} go${groups.length - stay.length === 1 ? 'es' : ''}, with all rows inside.`}`, [q(`HAVING ${condition(having)}`), rel([table(groups, { marks: true, all: true })])], { result: `${stay.length} of ${count(groups.length, 'group')}` })
+  f.step(stay.length ? 'SELECT writes the columns of the answer' : 'No group passed: the answer is empty', `${count(r.rows.length, 'row')} at the start${where ? `, ${ids.length} after WHERE` : ''}, ${count(groups.length, 'group')}${having ? `, ${stay.length} after HAVING` : ''}.${extra ? ` ${extra} was needed for the test only.` : ''} Change a clause and watch which step becomes different.`, [q(`SELECT ${[key, ...d.show].join(', ')}`), rel([{ ...table(stay, {}), tone: 'done' }])], { result: count(stay.length, 'row') })
+  return f.done()
+}
+const queryProblems = (d: Query) => {
+  if (!d.got?.rows || !d.got.check || !d.keys?.length || !d.show?.length || !d.table) return ['data needs asks.rows, asks.check, "table", "keys" and "show"']
+  const [have, want] = [answerOf(d, {}), d.got.check.rows.map((r) => r.map((v, i) => (v === null || i < r.length - d.show.length ? v : String(round(Number(v))))))]
+  return flat(have) === flat(want) ? [] : [`the figure finds ${flat(have)}, but PostgreSQL gives ${flat(want)}`]
+}
+/** A clause and its choices, for the buttons and for the gaps of a task. */
+const clauses = (d: Query) => [
+  { key: 'where', label: 'WHERE', of: d.where?.map((w) => (w ? condition(w) : 'none')) },
+  { key: 'key', label: 'GROUP BY', of: d.keys },
+  { key: 'having', label: 'HAVING', of: d.having?.map((w) => (w ? condition(w) : 'none')) },
+].flatMap((c, i) => (c.of && c.of.length > 1 ? [{ key: c.key, label: c.label, of: c.of, open: d.open?.[i] ?? 0 }] : []))
 
 /* -------------------------------------------------------- fan: a fan trap */
 
@@ -319,41 +408,36 @@ export const views: Views = {
     },
   }),
 
-  /** The same rows, a test before and a test after the groups. The reader moves both numbers. */
-  tests: view<Tests>({
-    problems: (d) => {
-      if (!d.got?.rows || !d.got.check || !d.where || !d.having) return ['data needs asks.rows, asks.check, "table", "where" and "having"']
-      const have = tested(d, d.where.value, d.having.value).groups.filter((g) => g.ok)
-      const want = d.got.check.rows
-      return have.length === want.length && want.every((w) => have.some((g) => g.key[0] === w[0] && equal(g.avg, w[1]))) ? [] : [`the groups that stay differ from PostgreSQL: ${JSON.stringify(want)}`]
-    },
-    controls: (d): Control[] => [
-      { kind: 'number', key: 'where', label: `WHERE ${d.got!.rows.cols[2]} >`, min: 0, ...d.where },
-      { kind: 'number', key: 'having', label: `HAVING avg(${d.got!.rows.cols[2]}) >`, min: 0, ...d.having },
-    ],
-    make: (d, input) => {
-      const [w, h] = [Number(input.where), Number(input.having)]
-      const { r, keep, left, groups } = tested(d, w, h)
-      const [, key, val] = r.cols
-      const [WHERE, HAVING] = [`WHERE ${val} > ${w}`, `HAVING avg(${val}) > ${h}`]
-      const text = `SELECT ${key}, avg(${val})\nFROM ${d.table}\n${WHERE}\nGROUP BY ${key}\n${HAVING}`
-      const f = net('A test before, and a test after', 'SQL')
-      const q = (x: string) => statement('q', text, [x])
-      const cols = r.cols.map((c) => ({ name: c }))
-      const id = new Map(left.rows.map((x) => [x, String(r.rows.indexOf(x))]))
-      const passed = keep.filter((k) => k === 'yes').length
-      f.step('All rows', 'Nothing has been tested and nothing has been grouped.', [q(`FROM ${d.table}`), rel([{ id: 'w', cols, rows: r.rows.map((cells, i) => ({ id: String(i), cells })) }])], { result: count(r.rows.length, 'row') })
-      f.step(`WHERE asks each row: more than ${w}?`, 'There are no groups yet, so only the values of the row itself can be asked. What goes now is in no average later.', [q(WHERE), rel([{ id: 'w', cols, rows: r.rows.map((cells, i) => ({ id: String(i), cells, mark: keep[i], tone: keep[i] === 'yes' ? undefined : 'gone' })) }])], { result: `${passed} of ${count(r.rows.length, 'row')}` })
-      if (!groups.length) {
-        f.step('No row is left, so there is no group', 'GROUP BY makes a group only for a value that it meets. HAVING has nothing to ask.', [q(`GROUP BY ${key}`), rel([{ id: 'w', cols, rows: [] }])], { result: 'no rows' })
-        return f.done()
+  /** One query, clause by clause in the order it runs, with the table after each. The reader chooses the clauses. */
+  query: view<Query>({
+    problems: queryProblems,
+    controls: (d) => clauses(d).map((c) => ({ kind: 'choice', key: c.key, label: c.label, options: c.of.map((t, i): [string, string] => [String(i), t]), value: String(c.open) })),
+    make: queryLesson,
+  }),
+
+  /** The answer is given, the clauses are missing. A wrong choice is run, so the reader sees where it goes another way. */
+  build: view<Build>({
+    problems: queryProblems,
+    task: (d) => {
+      const cs = clauses(d)
+      const place = (given: Input): Input => Object.fromEntries(cs.map((c) => [c.key, String(c.of.indexOf(given[c.key]))]))
+      const want = answerOf(d, {})
+      const heads = [...split(pickOf(d, {}).key), ...d.show]
+      const wide = heads.map((h, i) => Math.max(h.length, ...want.map((r) => show(r[i]).length)))
+      const line = (r: Cell[]) => r.map((v, i) => show(v).padEnd(wide[i])).join('  ').trimEnd()
+      return {
+        ask: d.ask,
+        clue: d.clue,
+        lines: [line(heads), ...want.map(line)],
+        gaps: cs.map((c) => ({ key: c.key, label: c.label, options: c.of })),
+        answer: Object.fromEntries(cs.map((c) => [c.key, c.of[c.open]])),
+        check: (given) => {
+          const have = answerOf(d, place(given))
+          if (flat(have) === flat(want)) return { ok: true, say: `Yes. PostgreSQL gives the same ${count(want.length, 'row')}.`, show: queryLesson(d, place(given)) }
+          const same = have.length === want.length
+          return { ok: false, say: `Not this one: it gives ${count(have.length, 'row')}${same ? ' too, but with other values' : `, and ${want.length} ${want.length === 1 ? 'is' : 'are'} wanted`}. Watch it run and find the step.`, show: queryLesson(d, place(given)) }
+        },
       }
-      f.step(`The rows that stay form ${count(groups.length, 'group')}`, `Equal values of ${key} stand together. A group is made only of rows that passed the first test.`, [q(`GROUP BY ${key}`), rel([{ id: 'w', cols: cols.map((c, i) => (i === 1 ? { ...c, tone: 'seen' } : c)), rows: groups.flatMap((g) => g.rows.map((i) => ({ id: id.get(left.rows[i])!, cells: left.rows[i], group: g.id }))) }])], { result: count(groups.length, 'group') })
-      const gt = (rows: typeof groups, marks: boolean): RelTable => ({ id: 'g', cols: [{ name: key }, { name: `avg(${val})` }], rows: rows.map((g) => ({ id: g.id, cells: [g.key[0], print(g.avg)], ...(marks ? { mark: g.ok ? ('yes' as const) : ('no' as const), tone: g.ok ? undefined : ('gone' as const) } : {}) })) })
-      const stay = groups.filter((g) => g.ok)
-      f.step(`HAVING asks each group: more than ${h}?`, 'Now a group is one row, and its average exists. The test takes the whole group or leaves it. No single row can be taken out any more.', [q(HAVING), rel([gt(groups, true)])], { result: `${stay.length} of ${count(groups.length, 'group')}` })
-      f.step('The answer', `${count(r.rows.length - passed, 'row')} went before the groups, ${count(groups.length - stay.length, 'group')} after. Move one of the two numbers, and watch which step changes.`, [q(`SELECT ${key}, avg(${val})`), rel([gt(stay, false)])], { result: count(stay.length, 'row') })
-      return f.done()
     },
   }),
 
