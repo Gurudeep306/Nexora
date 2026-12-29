@@ -14,8 +14,8 @@ const files = () => fs.readdirSync(dir).map((f) => [f.replace('.json', ''), JSON
 let seed = 5;
 const rnd = (n) => (seed = (seed * 48271) % 2147483647) % n;
 const many = (n, f) => Array.from({ length: n }, (_, i) => f(i));
-const python = (cases) => {
-  const py = spawnSync('python3', ['content/gate-notes/_checks/dl/_chip_vectors.py'], { cwd: root, input: JSON.stringify(cases), encoding: 'utf8', maxBuffer: 1e9 });
+const python = (cases, engine = '_chip_vectors') => {
+  const py = spawnSync('python3', [`content/gate-notes/_checks/dl/${engine}.py`], { cwd: root, input: JSON.stringify(cases), encoding: 'utf8', maxBuffer: 1e9 });
   assert.equal(py.status, 0, py.stderr);
   return JSON.parse(py.stdout);
 };
@@ -627,4 +627,80 @@ test('what the lessons say about the figures is so', async () => {
   assert.deepEqual([dip(0).length, dip(1).length, +(dip(1)[1] - dip(1)[0]).toFixed(6)], [0, 2, 1]);
   assert.deepEqual([cost('shared', 0), cost('shared', 1)], [[8, 40], [7, 36]]);
   assert.deepEqual([0, 1].map((i) => N.table(get('dl-03-shared', i)))[0], N.table(get('dl-03-shared', 1)));
+});
+
+const frac = (x) => { let d = 1; while (!Number.isInteger(x)) { x *= 2; d *= 2; } return `${x}/${d}`; };
+test('numbers in bits: groups, signs, floats, sums, codes and Booth, against a second engine', async () => {
+  const Z = await load('numbers.ts');
+  const ask = [], got = [];
+  const put = (mine, ...c) => { ask.push(c); got.push(mine); };
+  for (const k of [3, 4]) for (let i = 0; i < 300; i++) { const n = 1 + rnd(14), after = rnd(n), b = Z.bitsOf(rnd(2 ** n), n); put(Z.written(Z.groups(b, after, k)), 'group', b, after, k); }
+  for (const n of [3, 4, 5]) for (let v = 0; v < 2 ** n; v++) for (const how of Object.keys(Z.READINGS)) put(Z.reading(Z.bitsOf(v, n), how) + 0, 'signed', Z.bitsOf(v, n), how);
+  for (let a = 16; a < 32; a++) for (let b = 16; b < 32; b++) for (let i = 0; i < 6; i++) {
+    const [E, F, minus] = [rnd(7), rnd(7), i % 2 === 1];
+    const s = Z.addition({ m: a, E }, { m: b, E: F }, minus);
+    put([frac(s.exact), frac(s.value)], 'add', a, E, b, F, minus);
+  }
+  for (let v = 0; v < 128; v++) put([16, Z.syndrome(Z.bitsOf(v, 7))], 'hamming', Z.bitsOf(v, 7));
+  for (const how of ['binary', 'gray']) for (let t = 0; t < 160; t++) { const s = Z.seen(t / 10, how); put([s.bits, s.sector], 'disc', t / 10, Z.AHEAD, how); }
+  assert.deepEqual(got, python(ask, '_numbers'));
+  // The 32 bits: the same number, and the next pattern is the next number.
+  const words = many(400, () => Z.bitsOf(rnd(2 ** 16), 16) + Z.bitsOf(rnd(2 ** 16), 16));
+  const told = python(words.map((w) => ['word', w]), '_numbers');
+  words.forEach((w, i) => {
+    const mine = Z.ofBits(w);
+    if (told[i] === 'nan') { assert.ok(Number.isNaN(mine.value), w); return; }
+    assert.ok(Object.is(mine.value, Number(told[i].replace('inf', 'Infinity'))), w);
+    assert.equal(Z.toBits(mine.value), w);
+    if (mine.what !== 'infinite') assert.equal(Math.abs(Z.ofBits(w[0] + Z.bitsOf(Z.valueOf(w.slice(1)) + 1, 31)).value), Math.abs(mine.value) + mine.gap, w);
+  });
+  for (let v = 0; v < 16; v++) { const w = Z.hamming(Z.bitsOf(v, 4)); assert.equal(Z.syndrome(w), 0); assert.equal(w[2] + w.slice(4), Z.bitsOf(v, 4)); }
+  for (let m = 0; m < 32; m++) for (let q = 0; q < 32; q++) {
+    const [M, Q] = [Z.bitsOf(m, 5), Z.bitsOf(q, 5)];
+    assert.equal(Z.product(Z.booth(M, Q).at(-1)) + 0, Z.reading(M, 'twos') * Z.reading(Q, 'twos') + 0);
+    assert.equal(Z.recoded(Q).reduce((s, d, i) => s + d * 2 ** (4 - i), 0), Z.reading(Q, 'twos'));
+  }
+  for (let x = 0; x < 1000; x++) for (const y of [x, 999 - x, 7, 199]) for (const code of ['bcd', 'xs3']) {
+    const c = Z.columnsOf(x, y, 3, code);
+    assert.equal(c.reduce((s, k, i) => s + k.digit * 10 ** i, c[2].out * 1000), x + y);
+    for (const k of c) assert.equal(k.code, k.digit + (code === 'bcd' ? 0 : 3));
+  }
+  for (const base of [2, 3, 8, 10, 16]) { let ds = Z.digits(0, base, 3); for (let v = 1; v <= base ** 3; v++) { ds = Z.count(ds, base, 1).ds; assert.equal(Z.worthOf(ds, base), v % base ** 3); assert.equal(Z.worthOf(Z.count(ds, base, -1).ds, base), v - 1); } }
+});
+
+test('what the lessons of chapter 1 say about their figures', async () => {
+  const Z = await load('numbers.ts');
+  const { figureProblems } = await import(pathToFileURL(path.join(root, 'client/src/motion/figures.ts')).href);
+  for (const f of fs.readdirSync(dir).filter((x) => x.startsWith('dl-01-'))) assert.deepEqual(figureProblems(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))), [], f);
+  const at = (f) => JSON.parse(fs.readFileSync(path.join(dir, `dl-01-${f}.json`), 'utf8')).start;
+  const w = at('wheels');
+  assert.deepEqual([2, 3, 8, 10, 16].map((b) => Z.digits(w.value, b, 6).map((d) => Z.GLYPH[d]).join('').replace(/^0+/, '')), ['101110', '1201', '56', '46', '2E']);
+  assert.deepEqual([47, 48].map((v) => Z.digits(v, 3, 4).join('')), ['1202', '1210']);
+  const g = at('groups').bits, h = '0' + g.slice(1);
+  assert.deepEqual([[g, 4], [h, 4], [g, 3], [h, 3]].map(([b, k]) => Z.written(Z.groups(b, 0, k))), ['B76', '376', '5566', '1566']);
+  const p = at('point-groups');
+  assert.deepEqual([Z.groups(p.bits, p.after, 3).part.at(-1).bits, Z.written(Z.groups(p.bits, p.after, 3))], ['100', '133.54']);
+  assert.deepEqual([2, 3].map((a) => Z.reach(6, a)), [{ step: 0.25, max: 15.75 }, { step: 0.125, max: 7.875 }]);
+  const miss = many(7, (a) => Math.abs(Z.fits(3.3, 6, a) / 2 ** a - 3.3));
+  assert.equal(miss.indexOf(Math.min(...miss)), 4); assert.ok(Math.abs(miss[4] - 0.0125) < 1e-9 && Z.reach(6, 5).max < 3.3);
+  assert.deepEqual(['unsigned', 'size', 'ones', 'twos', 'excess'].map((r) => Z.reading('1011', r)), [11, -3, -4, -5, 3]);
+  assert.deepEqual([Z.reading('0111', 'ones'), Z.reading('1000', 'ones'), Z.reading('1111', 'ones')], [7, -7, -0]);
+  assert.deepEqual([2, 3, 4].map((e) => Z.every(e, 6 - e).at(-1)), [3.875, 15, 224]);
+  assert.deepEqual([Z.tiny('0011000', 3, 3), Z.tiny('0100000', 3, 3)].map((t) => [t.value, t.gap]), [[1, 0.125], [2, 0.25]]);
+  const six = Z.toBits(-6.5);
+  assert.deepEqual([Z.valueOf(six.slice(1, 9)), Z.ofBits(six.slice(0, 8) + '0' + six.slice(9)).value, String(Z.ofBits(Z.toBits(0.1)).value)], [129, -3.25, '0.10000000149011612']);
+  const top = Z.valueOf('0' + '11111110' + '1'.repeat(23));
+  assert.deepEqual([top, top + 1, top + 2].map((v) => Z.ofBits(Z.bitsOf(v, 32)).what), ['normal', 'infinite', 'nan']);
+  const sum = (a, E, b, F, minus = false) => Z.addition({ m: a, E }, { m: b, E: F }, minus);
+  assert.deepEqual([[17, 24], [16, 24], [17, 25]].map(([a, b]) => { const s = sum(a, 4, b, 0); return [s.exact, s.tie, s.value]; }), [[18.5, true, 18], [17.5, true, 18], [18.5625, false, 19]]);
+  const first = sum(26, 3, 22, 1);
+  assert.deepEqual([first.exact, first.d, first.tie, first.value, sum(26, 1, 22, 1).d, sum(26, 1, 22, 1).shift], [15.75, 2, true, 16, 0, 1]);
+  assert.deepEqual([sum(16, 2, 31, 1, true).exact, sum(16, 2, 31, 1, true).shift, sum(25, 5, 19, 0).lost, sum(25, 5, 19, 0).small % 2], [0.125, -5, true, 1]);
+  assert.deepEqual([7.6, 7.7, 7.8, 7.9, 8].map((t) => Z.seen(t, 'binary').sector), [7, 15, 13, 12, 8]);
+  for (let t = 0; t < 160; t++) assert.ok(Z.seen(t / 10, 'gray').far < 2);
+  const spoil = (...ps) => Z.syndrome([...Z.hamming('1011')].map((b, i) => (ps.includes(i + 1) ? 1 - b : b)).join(''));
+  assert.deepEqual([spoil(6), spoil(4), spoil(1, 2), spoil(1, 2, 3)], [6, 4, 3, 0]);
+  const c = (code) => Z.columnsOf(278, 159, 3, code).map((k) => k.fix);
+  assert.deepEqual([c('bcd'), c('xs3'), Z.column(8, 9, 0, 'bcd').sum], [[6, 6, 0], [3, 3, -3], 1]);
+  assert.deepEqual(['01110', '01010', '11101'].map((q) => Z.recoded(q).filter(Boolean).length), [2, 4, 3]);
 });

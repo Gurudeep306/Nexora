@@ -1,0 +1,9 @@
+{
+  "kind": "number",
+  "title": "The 32 bits of a float",
+  "hint": "Tap any bit, or type a number.",
+  "show": "ieee",
+  "start": {
+    "word": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "kind": "number",
+  "title": "One pattern, five readings",
+  "hint": "Tap a bit or a place on the wheel, then change the reading.",
+  "show": "signed",
+  "start": {
+    "bits": "0101",
+    "reading": "twos"
+  }
+}

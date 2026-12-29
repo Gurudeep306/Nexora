@@ -69,4 +69,4 @@ opens every part down to a transistor.
 ## Order of work
 
 Chapter 2 first, because it makes the circuit. Then 4 and 5, whose blocks open into chapter 2's gates. Then 6, which needs loops and a clock in `net.ts` and `clock.ts`. Then 3, 1
-and 7, and the finale last. One chapter is one pull request. Built: 2, 3, 4, 5, 6.
+and 7, and the finale last. One chapter is one pull request. Built: 1, 2, 3, 4, 5, 6.

@@ -1,0 +1,10 @@
+{
+  "kind": "number",
+  "title": "Bits read three or four at a time",
+  "hint": "Tap a bit. Change the size of a group.",
+  "show": "groups",
+  "start": {
+    "bits": "101101110110",
+    "by": 4
+  }
+}
