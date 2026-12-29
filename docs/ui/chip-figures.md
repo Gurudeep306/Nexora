@@ -88,7 +88,7 @@ Three figures of their own stand beside them, with rules in `machine.ts` and `ed
 
 ## Groups that are gates
 
-A circuit with `cells` is built from the groups on a Karnaugh map (`kmap.ts`, `Kmap.tsx`): one gate for each group, in the colour of the group, and one that brings them together.
+A circuit with `cells` is built from the groups on a Karnaugh map (`kmap.ts`, `KmapView.tsx`): one gate for each group, in the colour of the group, and one that brings them together.
 
 - **Tapping.** The first tap begins a group. Every further tap makes it the smallest group that holds all tapped cells, as long as no wrong cell gets into it; else the text names
   the cells in the way and a new group begins.
