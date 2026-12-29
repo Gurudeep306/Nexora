@@ -4,6 +4,7 @@ import math
 from _figs12 import FIGS
 from _lib_run import run, serial_ends
 from _lib_schedule import cascadeless, conflicts, fall, is_serial, mixes, orders, parse, reach, recoverable, strict, view_orders
+from railway import rows
 
 FIGS.check()
 
@@ -16,22 +17,41 @@ def ends(d, i=0):
 
 
 # ── acid ────────────────────────────────────────────────────────────────────
+def seats(d, store):
+    """The rule under the rows: free seats + tickets. An S that no ticket goes with is not asked for one."""
+    return eval(d["rule"]["expr"], {"__builtins__": {}}, dict(store))  # noqa: S307  our own expressions
+
+
+for fig, table, col in (("alone", "run", "seats_left"), ("which", "run", "seats_left"), ("ex-seat", "run", "seats_left"), ("ex-order", "run", "seats_left")):
+    row = FIGS[fig]["places"]["S"]["row"]
+    train, day = row.split("-")
+    assert [r["seats_left"] for r in rows("run") if r["train_no"] == int(train) and f"{int(r['day'][8:])}Jan" == day] == [FIGS[fig]["start"]["S"]], fig
+full = [r for r in rows("booking") if r["train_no"] == 29101 and r["day"] == "2027-01-15" and r["status"] == "CNF"]
+assert sorted(r["pnr"] for r in full) == [4101, 4104] and len([s for s in rows("seat") if s["train_no"] == 29101]) == 2
+assert [p["amount"] for p in rows("payment") if p["pnr"] == 4101] == [540]
 d = FIGS["alone"]
-sums = [s["A"] + s["B"] for s in run(d["runs"][0]["script"], d["start"], trace=True)]
-assert sum(d["start"].values()) == 6000 and sums[-1] == 6000 and min(sums) == 5000
-end, serial = ends(FIGS["joint"])
-assert end == {"A": 4000, "B": 3000} and serial == {"12": {"A": 3000, "B": 3000}, "21": {"A": 3000, "B": 3000}}
-assert sum(end.values()) == 7000 and ends(FIGS["joint"], 1)[0] == serial["12"]
+assert [seats(d, s) for s in run(d["runs"][0]["script"], d["start"], trace=True)] == [1, 1, 2, 2] and seats(d, d["start"]) == 2
+d = FIGS["joint"]
+end, serial = ends(d)
+assert end == {"S": 1, "T": 1, "U": 1} and set(map(str, serial.values())) == {str({"S": 2, "T": 1, "U": 1})}
+assert seats(d, end) == 1 and ends(d, 1)[0] == serial["12"] and seats(d, serial["12"]) == 2
 
 # ── anomalies ───────────────────────────────────────────────────────────────
 o = FIGS["overlap"]
 assert o["n"] * (o["cpu"] + o["disk"]) == 24 and o["n"] * o["cpu"] + o["disk"] == 12
 r = FIGS["right"]
 one, two, good, bad = (ends(r, i)[0] for i in range(4))
-assert one == {"A": 4400, "B": 2200} and two == {"A": 4500, "B": 2100} and sum(one.values()) == sum(two.values()) == 6600
-assert good == one and bad == {"A": 4400, "B": 2100} and bad not in ends(r, 3)[1].values()
-assert ends(FIGS["which"])[0] == {"A": 5500}
-assert round(60000 * 1.2) == 72000 and round(72000 * 1.1) == 79200
+assert one == {"A": 2255, "B": 1529} and two == {"A": 2265, "B": 1539}
+assert good == one and bad == {"A": 2255, "B": 1539} and bad not in ends(r, 3)[1].values()
+assert [f["amount"] for f in rows("fare") if f["train_no"] == 29417] == list(r["start"].values())
+w = FIGS["which"]
+assert ends(w, 0)[0] == {"S": 1} and {s["S"] for s in ends(w, 0)[1].values()} == {0}, "two seats sold, one counted"
+assert ends(w, 1)[0] == {"S": 2} and run(w["runs"][1]["script"], w["start"], trace=True)[1] == {"S": 0}, "2 was right, 0 was seen"
+p = FIGS["phantom"]
+assert len([b for b in rows("booking") if b["train_no"] == p["train"] and b["day"] == "2027-01-16"]) == 3 and not [b for b in rows("booking") if b["pnr"] == p["pnr"]]
+up = FIGS["raise"]
+twice = [f["amount"] for f in rows("fare") if f["amount"] <= up["limit"] < f["amount"] * up["low"]]
+assert twice == [1180, 1180] and round(1180 * 1.2, 6) == 1416 and round(1416 * 1.1, 6) == 1557.6
 
 
 # ── conflicts ───────────────────────────────────────────────────────────────

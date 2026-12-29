@@ -188,6 +188,15 @@ export interface SchedulePanel extends Base {
   arrows?: { a: string; b: string; tone?: Tone }[]
 }
 
+/* ---------------------------------------------------------- sessions */
+/** Database clients side by side, time running down: the SQL each one sends, and what comes back. */
+export interface SessionsPanel extends Base {
+  kind: 'sessions'
+  ts: { id: string; name?: string; tone?: Tone }[]
+  /** `at`: the moment. Lines of different sessions with the same one stand side by side. */
+  lines: { id: string; t: string; at: number; sql: string; out?: string; tone?: Tone }[]
+}
+
 /* ----------------------------------------------- ways through a grid */
 
 /** Two programs as the sides of a grid; a way from the first corner to the last is one way to mix them. */
@@ -327,6 +336,7 @@ export type DbPanel =
   | PlanPanel
   | GraphPanel
   | SchedulePanel
+  | SessionsPanel
   | LatticePanel
   | PagesPanel
   | FdsPanel

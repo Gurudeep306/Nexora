@@ -4,13 +4,14 @@ from _figs import Figures
 FIGS = Figures("12")
 add = FIGS.add
 
-# The two transactions of the whole chapter: T1 moves 1000 rupees from A to B, T2 adds 10% interest to both.
-START = {"A": 5000, "B": 1000}
-MOVE = ["r1(A)", "w1(A) = A - 1000", "r1(B)", "w1(B) = B + 1000"]
-GROW = ["r2(A)", "w2(A) = A * 1.1", "r2(B)", "w2(B) = B * 1.1"]
+# The two transactions of the whole chapter work on the two fares of train 29417: A is the 2A fare, B the 3A fare.
+# T1 takes 100 rupees off both, T2 raises both by 10%.
+START = {"A": 2150, "B": 1490}
+OFF = ["r1(A)", "w1(A) = A - 100", "r1(B)", "w1(B) = B - 100"]
+RISE = ["r2(A)", "w2(A) = A * 1.1", "r2(B)", "w2(B) = B * 1.1"]
 
 
-def mix(order, one=MOVE, two=GROW):
+def mix(order, one=OFF, two=RISE):
     """'1122…' says who does the next step."""
     left = {"1": list(one), "2": list(two)}
     return "; ".join(left[c].pop(0) for c in order)
@@ -27,46 +28,71 @@ def one(name, schedule):
 
 GOOD, BAD = mix("11221122"), mix("11222211")
 
+# ── the rows of the train bookings that the first two lessons change ────────
+def ticket(pnr, seat, who):
+    """A confirmed booking: 0 is CNF, 1 is CAN."""
+    return dict(table="booking", row=str(pnr), name=f"Ticket {pnr}", words=["CNF", "CAN"], states=[dict(status="CNF", seat_no=seat), dict(status="CAN", seat_no=None)],
+                sql="UPDATE booking SET status = 'CAN', seat_no = NULL WHERE\u00a0…", did=f"cancels ticket {pnr}", why=f"{who} gives seat {seat} back. The row of the booking stays, with status CAN.")
+
+
+def new_booking(pnr, pid, train, day, who, status="CNF", seat="B1-9"):
+    """A booking that is not there yet: 0 is no row, 1 the new row."""
+    return dict(table="booking", row=str(pnr), name=f"Booking {pnr}", words=["no", "yes"], states=[None, dict(pnr=pnr, pid=pid, train_no=train, day=day, seat_no=seat if status == "CNF" else None, status=status)],
+                sql="INSERT INTO booking VALUES (…)", did=f"adds booking {pnr}", why=f"A new row for {who}.")
+
+
+def seats(row):
+    return dict(table="run", row=row, col="seats_left", name="seats_left", sql="UPDATE run SET seats_left = {v} WHERE\u00a0…")
+
+
+JAN15, JAN21 = "29101-15Jan", "29417-21Jan"
+SEATS = lambda row: dict(table="run", cols=["train_no", "day", "seats_left"], rows=[row])  # noqa: E731
+TICKETS = lambda *pnr: dict(table="booking", cols=["pnr", "seat_no", "status"], rows=[str(p) for p in pnr])  # noqa: E731
+REFUND = dict(table="payment", row="14", name="Refund", words=["none", "540"], states=[None, dict(pay_id=14, pnr=4101, amount=-540, method="UPI")], sql="INSERT INTO payment VALUES (14, 4101, -540, 'UPI')", did="pays 540 back", why="Money that goes back is a payment below zero.")
+PAID = dict(table="payment", cols=["pay_id", "pnr", "amount"], rows=["1", "14"])
+FULL = dict(name="Free seats + tickets", expr="S - T + 2", want=2)
+
 # ── 1 acid ──────────────────────────────────────────────────────────────────
-add("fee", "story/tell", "The fee that stopped half-way", "The old way first: two separate changes, with nothing that ties them together.",
-    nodes=[dict(id="asha", part="phone", name="Asha", at=[0, 0]), dict(id="bank", part="server", name="Bank", at=[1, 0]), dict(id="a", part="database", name="Account A", at=[2, 0]), dict(id="b", part="database", name="Account B", at=[2, 1])],
-    links=[dict(a="asha", b="bank"), dict(a="bank", b="a"), dict(a="bank", b="b")],
-    steps=[
-        dict(title="Asha pays 1000 rupees", why="Her money is in account A, and the college has account B. One payment, she thinks.", notes=dict(a="5000", b="1000"), packets=[dict(id="p", at=["asha", "bank", 0.6], name="1000", tone="now")]),
-        dict(title="The bank takes 1000 from A", why="For the bank it is two changes, and it can only make one after the other.", notes=dict(a="4000"), tones=dict(a="now"), packets=[dict(id="p", at="a", via=["bank"], name="− 1000", tone="now")]),
-        dict(title="The power fails", why="It happens between the two changes. The second one was only an intention, and nobody has written it down.", tones=dict(bank="bad"), notes=dict(bank="off")),
-        dict(title="The lights come back", why="The disks have kept what was written: A has lost 1000, and B has received nothing. Asha has paid, and the college says she has not.", tones=dict(a="bad", b="bad"), notes=dict(bank="on again"), result="1000 rupees are nowhere"),
-        dict(title="What the bank needs", why="A way to say: these two changes belong together. Make both, or neither, and once you have said yes, never forget it.", tones=dict(a="done", b="done"), notes=dict(a="4000 or 5000", b="2000 or 1000")),
-    ])
-add("alone", "schedules/run", "One transfer, alone", "Watch the sum: it is wrong for a moment in the middle.", start=START, sum=True, about="T1 moves 1000 from A to B. It reads a value, works with its own copy, and writes the result back.", runs=[dict(name="The transfer", script="; ".join(MOVE + ["c1"]))])
-add("acid", "schedules/acid", "Take one letter away", "Choose the letter that is missing. Which part of the system brings it back?", start=START, amount=1000)
-add("ex-order", "schedules/run", "An order is cancelled", start={"Stock": 8, "Orders": 40}, about="T1 sells one book: one less in stock, one more order. Then the payment is refused.",
-    runs=[dict(name="The refused order", script="r1(Stock); w1(Stock) = Stock - 1; r1(Orders); w1(Orders) = Orders + 1; a1")])
-add("ex-report", "schedules/run", "A report in the middle", start={**START, "S": 0}, quiet=True, about="T1 moves 1000 from A to B. T2 writes the sum of both accounts into S.",
-    runs=[dict(name="The report", script="r1(A); w1(A) = A - 1000; r2(A); r2(B); w2(S) = A + B; r1(B); w1(B) = B + 1000")])
-TWICE = mix("12121122", MOVE, [s.replace("1(", "2(") for s in MOVE])
-add("joint", "schedules/run", "Two transfers at the same moment", "Watch what each one believes about A.", start=START, sum=True, about="Two owners of account A send 1000 each to B, at the same moment.", runs=[dict(name="At the same moment", script=TWICE), dict(name="One after the other", script=mix("11112222", MOVE, [s.replace("1(", "2(") for s in MOVE]))])
-add("ex-seat", "schedules/run", "The last seat", start={"Seats": 1}, about="Two students book the last seat of a workshop. Each program first looks whether a seat is free.", runs=[dict(name="Two bookings", script="r1(Seats); r2(Seats); w1(Seats) = Seats - 1; w2(Seats) = Seats - 1; c1; c2")])
-add("ex-lonely", "schedules/run", "A wrong program, alone", start=START, sum=True, about="T1 should move 1000. Its programmer has mistyped one number.", runs=[dict(name="The mistyped transfer", script="r1(A); w1(A) = A - 1000; r1(B); w1(B) = B + 100; c1")])
+CANCEL = "w1(T) = 1; r1(S); w1(S) = S + 1; w1(P) = 1"
+add("fee", "schedules/sessions", "The refund that never came", "The old way first: separate statements, with nothing that ties them together.",
+    about="Asha cancels ticket 4101 for train 29101 on 15 January. Three rows have to change, and each statement is saved for itself.", who={"T1": "Asha cancels"}, start={"T": 0, "S": 0, "P": 0},
+    places={"T": ticket(4101, "C1-12", "Asha"), "S": seats(JAN15), "P": REFUND}, show=[TICKETS(4101), SEATS(JAN15), PAID], runs=[dict(name="Without a transaction", script="w1(T) = 1; r1(S); w1(S) = S + 1")],
+    cut=dict(title="The power fails", why="The next statement was INSERT INTO payment. It was only an intention, and it is written down nowhere.", result="540 rupees are missing", need=["What the database needs", "A way to say: these statements belong together. Make all of them, or none. And once you have said yes, never forget it."]))
+add("alone", "schedules/sessions", "One cancellation, alone", "Watch the rule under the rows: it is broken for a moment in the middle.", start={"T": 0, "S": 0}, who={"T1": "Asha cancels"}, rule=FULL,
+    about="Train 29101 has two seats in our small database. So free seats and confirmed tickets always make 2.", places={"T": ticket(4101, "C1-12", "Asha"), "S": seats(JAN15)}, show=[TICKETS(4101, 4104), SEATS(JAN15)], runs=[dict(name="The cancellation", script="w1(T) = 1; r1(S); w1(S) = S + 1; c1")])
+add("acid", "schedules/letters", "Take one letter away", "Choose the letter that is missing. Which part of the system brings it back?", first="A")
+add("ex-order", "schedules/sessions", "A card is refused", start={"S": 2, "N": 0}, who={"T1": "Zoya books"}, about="Zoya books seat B1-9 on train 29417. Then her card is refused.",
+    places={"S": seats(JAN21), "N": new_booking(4114, 8, 29417, "2027-01-21", "Zoya")}, show=[SEATS(JAN21), dict(table="booking", cols=["pnr", "pid", "status"], rows=["4110", "4114"])], runs=[dict(name="The refused card", script="r1(S); w1(S) = S - 1; w1(N) = 1; a1")])
+add("ex-report", "schedules/sessions", "A report in the middle", wide=True, start={"S": 0, "T": 0}, who={"T1": "Asha cancels", "T2": "a report"}, about="T2 counts free seats and tickets while T1 is at work.",
+    places={"S": seats(JAN15), "T": {**ticket(4101, "C1-12", "Asha"), "col": "status"}}, show=[SEATS(JAN15), TICKETS(4101, 4104)], quiet=True, runs=[dict(name="The report", script="w1(T) = 1; r2(S); r2(T); r1(S); w1(S) = S + 1; c1; c2", end=["The report counts one seat", "T2 has seen 0 free seats and one ticket. The rows are right now, but the report has gone out with 1 seat instead of 2."])])
+TWICE = "r1(S); r2(S); w1(T) = 1; w1(S) = S + 1; c1; w2(U) = 1; w2(S) = S + 1; c2"
+TWO = dict(start={"S": 0, "T": 0, "U": 0}, who={"T1": "Asha", "T2": "Ravi"}, places={"S": seats(JAN15), "T": ticket(4101, "C1-12", "Asha"), "U": ticket(4104, "C1-13", "Ravi")}, show=[SEATS(JAN15), TICKETS(4101, 4104)], rule=dict(name="Free seats + tickets", expr="S - T - U + 2", want=2))
+add("joint", "schedules/sessions", "Two cancel at the same moment", "Watch which number each program works with.", wide=True, about="Asha and Ravi both cancel for the same train. Each program reads the free seats first.", **TWO,
+    runs=[dict(name="At the same moment", script=TWICE), dict(name="One after the other", script="r1(S); w1(T) = 1; w1(S) = S + 1; c1; r2(S); w2(U) = 1; w2(S) = S + 1; c2")])
+add("ex-seat", "schedules/sessions", "The last seat", wide=True, start={"S": 1}, who={"T1": "Zoya", "T2": "Imran"}, about="Train 29101 has one free seat on 16 January. Each program first looks whether a seat is free.", places={"S": seats("29101-16Jan")}, show=[SEATS("29101-16Jan")], quiet=True,
+    runs=[dict(name="Two bookings", script="r1(S); r2(S); w1(S) = S - 1; c1; w2(S) = S - 1; c2", end=["Two were told yes", "The number 0 looks right. But one after the other, the second program reads 0 and says no."])])
+add("ex-lonely", "schedules/sessions", "A wrong program, alone", start={"T": 0, "S": 0}, who={"T1": "Asha cancels"}, rule=FULL, about="The program should give one seat back. Its programmer has typed 2.", places={"T": ticket(4101, "C1-12", "Asha"), "S": seats(JAN15)}, show=[TICKETS(4101, 4104), SEATS(JAN15)],
+    runs=[dict(name="The mistyped program", script="w1(T) = 1; r1(S); w1(S) = S + 2; c1", end=["The rule is broken for good", "Nobody disturbed it and nothing crashed. The mistake stands in the program."])])
 add("states", "schedules/states", "The life of a transaction", "Choose what happens to it. From which state is there no way back?", first="good")
 add("ex-late", "schedules/states", "A crash after the last step", first="late")
-add("ex-refused", "schedules/states", "The balance is too small", first="stop")
+add("ex-refused", "schedules/states", "No seat is left", first="stop")
 
 # ── 2 anomalies ─────────────────────────────────────────────────────────────
 add("overlap", "schedules/overlap", "Why mix them at all?", "Add transactions, and compare the two times again.", n=3, cpu=2, disk=6)
-add("right", "schedules/run", "Which results are right?", "Even the two runs that go one after the other do not agree. Both are right.", start=START, sum=True, quiet=True, about="T1 moves 1000 from A to B. T2 adds 10% interest to both accounts.",
+LOST = "r1(S); r2(S); w1(S) = S - 1; c1; w2(S) = S - 1; c2"
+DIRTY = "r1(S); w1(S) = S - 2; r2(S); a1; c2"
+AGAIN = "r1(S); r2(S); w2(S) = S - 1; c2; r1(S); c1"
+add("which", "schedules/sessions", "Three troubles on one row", "Choose one, and stop at the red step.", wide=True, start={"S": 2}, who={"T1": "Zoya", "T2": "Imran"}, about="Train 29417 has 2 free seats on 21 January. Two people sit in front of the same row.",
+    places={"S": seats(JAN21)}, show=[SEATS(JAN21)], runs=[dict(name="Lost update", script=LOST), dict(name="Dirty read", script=DIRTY), dict(name="Unrepeatable read", script=AGAIN)])
+add("right", "schedules/run", "Which results are right?", "Even the two runs that go one after the other do not agree. Both are right.", start=START, quiet=True, about="T1 takes 100 rupees off both fares of train 29417. T2 raises both by 10%. A is the 2A fare, B the 3A fare.",
     runs=[dict(name="T1, then T2", script=mix("11112222")), dict(name="T2, then T1", script=mix("22221111")), dict(name="Mixed", script=GOOD), dict(name="Mixed badly", script=BAD)])
-LOST = "r1(A); r2(A); w1(A) = A - 1000; w2(A) = A * 1.1; c1; c2"
-DIRTY = "r1(A); w1(A) = A - 1000; r2(A); w2(A) = A * 1.1; c2; a1"
-AGAIN = "r1(A); r2(A); w2(A) = A * 1.1; c2; r1(A); c1"
-add("which", "schedules/run", "Three troubles", "Choose one, and stop at the red step.", start={"A": 5000}, about="T1 and T2 both work on account A.", runs=[dict(name="Lost update", script=LOST), dict(name="Dirty read", script="r1(A); w1(A) = A - 1000; r2(A); a1; c2"), dict(name="Unrepeatable read", script=AGAIN)])
-add("phantom", "schedules/phantom", "The fourth trouble: a phantom", "All rows that were counted stay as they are. Still the count changes.", dept="CS", roll="8")
-add("spot", "schedules/spot", "Your turn: what went wrong?", start={"A": 5000}, script="r2(A); r1(A); w1(A) = A - 1000; c1; w2(A) = A * 1.1; c2", ask="T1 takes 1000 from A, T2 adds 10%. What is this?")
-add("ex-mark", "schedules/run", "A mark that is taken back", start={"Mark": 64}, about="T1 corrects a mark and then cancels the correction. T2 reads the mark for a certificate.", runs=[dict(name="The certificate", script="r1(Mark); w1(Mark) = Mark + 20; r2(Mark); a1; c2")])
-add("ex-price", "schedules/run", "A price changes while you look", start={"Price": 400}, about="T1 looks at a price, and looks again before it pays. T2 raises the price in between.", runs=[dict(name="Two looks", script="r1(Price); r2(Price); w2(Price) = Price + 50; c2; r1(Price); c1")])
-add("ex-skew", "schedules/run", "A sum that never existed", start={**START, "S": 0}, about="T2 writes the sum of both accounts into S. A whole transfer runs between its two reads.",
-    runs=[dict(name="The sum", script="r2(A); r1(A); w1(A) = A - 1000; r1(B); w1(B) = B + 1000; c1; r2(B); w2(S) = A + B; c2")])
-add("raise", "schedules/raise", "Who gets two raises?", "Watch the rows that stand near the limit.", limit=70000, low=1.2, high=1.1)
+add("phantom", "schedules/phantom", "The fourth trouble: a phantom", "All rows that were counted stay as they are. Still the count changes.", train=29205, day="16 Jan", pnr=4114, pid=8)
+add("spot", "schedules/spot", "Your turn: what went wrong?", start={"A": 2150}, script="r2(A); r1(A); w1(A) = A - 100; c1; w2(A) = A * 1.1; c2", ask="A is a fare. T1 takes 100 off, T2 adds 10%. What is this?")
+add("ex-skew", "schedules/sessions", "A count that never existed", wide=True, start={"S": 0, "T": 0}, who={"T1": "Asha cancels", "T2": "a report"}, about="T2 counts the free seats, and then looks at the tickets. A whole cancellation runs between its two reads.",
+    places={"S": seats(JAN15), "T": {**ticket(4101, "C1-12", "Asha"), "col": "status"}}, show=[SEATS(JAN15), TICKETS(4101, 4104)], runs=[dict(name="The report", script="r2(S); w1(T) = 1; r1(S); w1(S) = S + 1; c1; r2(T); c2", end=["The report counts one seat", "T2 has seen 0 free seats, and only ticket 4104 is left: 1 seat of 2. One after the other, it sees 0 and two tickets, or 1 and one ticket."])])
+add("ex-one", "schedules/sessions", "One statement instead of two", wide=True, start={"S": 2}, who={"T1": "Zoya", "T2": "Imran"}, about="The same two bookings. Now the database itself takes one seat away from the number that stands in the row.", places={"S": seats(JAN21)}, show=[SEATS(JAN21)],
+    runs=[dict(name="Subtract in the database", script="r1(S); w1(S) = S - 1; c1; r2(S); w2(S) = S - 1; c2", one=True)])
+add("raise", "schedules/raise", "Which fares go up twice?", "Watch the rows that stand near the limit.", limit=1200, low=1.2, high=1.1)
 add("ex-double", "schedules/run", "Add, then double", start={"X": 100}, about="T1 adds 50 to X. T2 doubles X.", runs=[dict(name="T1, then T2", script="r1(X); w1(X) = X + 50; r2(X); w2(X) = X * 2"), dict(name="T2, then T1", script="r2(X); w2(X) = X * 2; r1(X); w1(X) = X + 50")])
 add("ex-adds", "schedules/run", "Two that only add", start={"X": 100}, about="T1 adds 50 to X. T2 adds 20.", runs=[dict(name="T1, then T2", script="r1(X); w1(X) = X + 50; r2(X); w2(X) = X + 20"), dict(name="T2, then T1", script="r2(X); w2(X) = X + 20; r1(X); w1(X) = X + 50")])
 
@@ -145,35 +171,36 @@ add("ex-second-hand", "schedules/fall", "Second hand", schedule="w1(X) r2(X) w2(
 add("check", "schedules/check", "Your own schedule at the gates", "Type steps like w1(X), r2(X), c1 and a2, with at most 3 transactions.", tries=["w1(X) r2(X) c1 c2", "w1(X) w2(X) c1 c2", "w1(X) r2(X) c2 c1"])
 
 # ── the whole chapter in one scene ──────────────────────────────────────────
-add("act-half", "schedules/acid", "A transfer is cut off", start=START, amount=1000, first="A")
-add("act-bad", "schedules/run", "Two at the same time", start=START, sum=True, quiet=True, about="T1 moves 1000 from A to B. T2 adds 10% interest to both. The sum should become 6600.", runs=[dict(name="Mixed badly", script=BAD)])
+add("act-half", "schedules/letters", "A cancellation is cut off", first="A")
+add("act-bad", "schedules/run", "Two at the same time", start=START, quiet=True, about="T1 takes 100 off both fares, T2 raises both by 10%.", runs=[dict(name="Mixed badly", script=BAD)])
 add("act-circle", "schedules/graph", "The graph finds it", cases=one("The graph finds it", plain(BAD)))
-add("act-good", "schedules/run", "A better mix", start=START, sum=True, quiet=True, about="The same two programs. T2 stays behind T1 on both accounts.", runs=[dict(name="A better mix", script=GOOD)])
+add("act-good", "schedules/run", "A better mix", start=START, quiet=True, about="The same two programs. T2 stays behind T1 on both fares.", runs=[dict(name="A better mix", script=GOOD)])
 add("act-order", "schedules/graph", "One order fits", cases=one("One order fits", plain(GOOD)))
 add("act-fall", "schedules/fall", "T1 fails", schedule=plain(GOOD), fails=["T1"])
 add("act-gates", "schedules/gates", "When to commit", cases=one("When to commit", "r1(A) w1(A) r2(A) w2(A) r1(B) w1(B) c1 r2(B) w2(B) c2"))
-FIGS.scene("whole", "One transfer, one day of interest", ["act-half", "act-bad", "act-circle", "act-good", "act-order", "act-fall", "act-gates"], "Play it once from the start. Then open single acts and change them in their lessons.")
+FIGS.scene("whole", "One cancelled ticket, two changes of fare", ["act-half", "act-bad", "act-circle", "act-good", "act-order", "act-fall", "act-gates"], "Play it once from the start. Then open single acts and change them in their lessons.")
 
-# The schedule lab: two bookings on one train. S: free seats, B: booked seats.
-BOOK = ["r1(S); w1(S) = S - 2; r1(B); w1(B) = B + 2", "r2(S); w2(S) = S - 3; r2(B); w2(B) = B + 3"]
-IN_TURN = "r1(S) w1(S) r1(B) w1(B) r2(S) w2(S) r2(B) w2(B)"
-OTHER_TURN = "r2(S) w2(S) r2(B) w2(B) r1(S) w1(S) r1(B) w1(B)"
-BEHIND = "r1(S) w1(S) r2(S) w2(S) r1(B) w1(B) r2(B) w2(B)"
-CROSSED = "r1(S) w1(S) r2(S) w2(S) r2(B) w2(B) r1(B) w1(B)"
+# The schedule lab: the two fares of train 29417 once more. T1 takes 100 off both, T2 adds a meal for 40.
+PRICES = ["r1(A); w1(A) = A - 100; r1(B); w1(B) = B - 100", "r2(A); w2(A) = A + 40; r2(B); w2(B) = B + 40"]
+IN_TURN = "r1(A) w1(A) r1(B) w1(B) r2(A) w2(A) r2(B) w2(B)"
+OTHER_TURN = "r2(A) w2(A) r2(B) w2(B) r1(A) w1(A) r1(B) w1(B)"
+BEHIND = "r1(A) w1(A) r2(A) w2(A) r1(B) w1(B) r2(B) w2(B)"
+CROSSED = "r1(A) w1(A) r2(A) w2(A) r2(B) w2(B) r1(B) w1(B)"
+LOSE = "r1(A) r2(A) w1(A) w2(A) r1(B) w1(B) r2(B) w2(B)"
 TURNS = [dict(name="T1, then T2", schedule=IN_TURN), dict(name="T2, then T1", schedule=OTHER_TURN)]
-BOOKING = "A train has 10 free seats. T1 books 2 of them, T2 books 3. S counts the free seats, B the booked ones."
-add("move", "schedules/reorder", "Lab: mix two bookings", "Move the steps, and watch the values in the last table.", wide=True, start={"S": 10, "B": 0}, about=BOOKING, programs=BOOK, tries=TURNS, goals=[
-    dict(ask="Lose an update: one booking must vanish from a counter.", want="lost update", schedule="r1(S) r2(S) w1(S) w2(S) r1(B) w1(B) r2(B) w2(B)", why="Both read the same number, so the second write knows nothing of the first one. That booking is gone from the counter."),
-    dict(ask="Make a dirty read: read a value whose writer is still running.", want="dirty read", schedule=BEHIND, why="The writer still had work to do. If it fails now, the reader has worked with a number that never counted."),
-    dict(ask="Mix the two so that both counters end right.", want="mixed, right values", schedule=BEHIND, why="On each counter, one booking has read and written before the other one reads. So the end is that of a serial run."),
+MEAL = "A is the 2A fare of train 29417, B the 3A fare. T1 takes 100 rupees off both, T2 adds 40 rupees for a meal to both."
+add("move", "schedules/reorder", "Lab: mix two changes of fare", "Move the steps, and watch the values in the last table.", wide=True, start=START, about=MEAL, programs=PRICES, tries=TURNS, goals=[
+    dict(ask="Lose an update: one change must vanish from a fare.", want="lost update", schedule=LOSE, why="Both read the same fare, so the second write knows nothing of the first one. That change is gone."),
+    dict(ask="Make a dirty read: read a fare whose writer is still running.", want="dirty read", schedule=BEHIND, why="The writer still had work to do. If it fails now, the reader has worked with a fare that never counted."),
+    dict(ask="Mix the two so that both fares end right.", want="mixed, right values", schedule=BEHIND, why="On each fare, one transaction has read and written before the other one reads. So the end is that of a serial run."),
 ])
-add("move-graph", "schedules/reorder", "Lab: move a step, move an arrow", "Every move draws the graph again.", wide=True, graph=True, start={"S": 10, "B": 0}, about=BOOKING, programs=BOOK, tries=TURNS, goals=[
-    dict(ask="Mix the steps without making a circle.", want="mixed, no circle", schedule=BEHIND, why="The same transaction is first on S and on B. All arrows point one way, so there is a serial order."),
-    dict(ask="Now close a circle.", want="circle", schedule="r1(S) r2(S) w1(S) w2(S) r1(B) w1(B) r2(B) w2(B)", why="One conflict says T1 before T2, another one says T2 before T1. No serial order can keep both."),
-    dict(ask="Make a circle whose values are right all the same.", want="circle, right values", schedule=CROSSED, why="T1 is first on one counter and T2 on the other. Adding works in any order, so the numbers are right. The graph does not know what is computed, so it refuses this mix to be safe."),
+add("move-graph", "schedules/reorder", "Lab: move a step, move an arrow", "Every move draws the graph again.", wide=True, graph=True, start=START, about=MEAL, programs=PRICES, tries=TURNS, goals=[
+    dict(ask="Mix the steps without making a circle.", want="mixed, no circle", schedule=BEHIND, why="The same transaction is first on A and on B. All arrows point one way, so there is a serial order."),
+    dict(ask="Now close a circle.", want="circle", schedule=LOSE, why="One conflict says T1 before T2, another one says T2 before T1. No serial order can keep both."),
+    dict(ask="Make a circle whose values are right all the same.", want="circle, right values", schedule=CROSSED, why="T1 is first on one fare and T2 on the other. Adding works in any order, so the numbers are right. The graph does not know what is computed, so it refuses this mix to be safe."),
 ])
-add("move-commit", "schedules/reorder", "Lab: when may they commit?", "Now the commits are steps too. The last step names the class.", wide=True, classes=True, start={"S": 10}, about="A train has 10 free seats. T1 books 2 of them, T2 books 3. S counts the free seats.",
-    programs=["r1(S); w1(S) = S - 2; c1", "r2(S); w2(S) = S - 3; c2"], tries=[dict(name="T1, then T2", schedule="r1(S) w1(S) c1 r2(S) w2(S) c2"), dict(name="T2, then T1", schedule="r2(S) w2(S) c2 r1(S) w1(S) c1")], goals=[
+add("move-commit", "schedules/reorder", "Lab: when may they commit?", "Now the commits are steps too. The last step names the class.", wide=True, classes=True, start={"S": 2}, about="Train 29417 has 2 free seats on 21 January. S is seats_left. T1 books one seat, and so does T2.",
+    programs=["r1(S); w1(S) = S - 1; c1", "r2(S); w2(S) = S - 1; c2"], tries=[dict(name="T1, then T2", schedule="r1(S) w1(S) c1 r2(S) w2(S) c2"), dict(name="T2, then T1", schedule="r2(S) w2(S) c2 r1(S) w1(S) c1")], goals=[
     dict(ask="Make a schedule that is not recoverable.", want="not recoverable", schedule="r1(S) w1(S) r2(S) w2(S) c2 c1", why="The reader committed before the writer. If the writer fails now, the reader cannot be taken back any more."),
     dict(ask="Repair it with one move: recoverable, but not cascadeless.", want="recoverable, not cascadeless", schedule="r1(S) w1(S) r2(S) w2(S) c1 c2", why="The writer commits first now. The reader still used the value too early, so an abort would have taken it along."),
     dict(ask="Now cascadeless, but not strict.", want="cascadeless, not strict", schedule="r1(S) r2(S) w1(S) w2(S) c1 c2", why="Nobody reads a value that is not committed, but one writes over it. An undo would now destroy the newer value."),

@@ -15,6 +15,7 @@ import { layout as plan, planProblems } from './plan.ts'
 import { layout as relations, relationsProblems } from './relations.ts'
 import { layout as ring, ringProblems } from './ring.ts'
 import { layout as schedule, scheduleProblems } from './schedule.ts'
+import { layout as sessions, sessionsProblems } from './sessions.ts'
 
 addPanels(
   {
@@ -32,6 +33,7 @@ addPanels(
     relations,
     ring,
     schedule,
+    sessions,
   },
   {
     blocks: blocksProblems,
@@ -48,5 +50,6 @@ addPanels(
     relations: relationsProblems,
     ring: ringProblems,
     schedule: scheduleProblems,
+    sessions: sessionsProblems,
   },
 )

@@ -98,6 +98,16 @@
 .nt text.db-tx[data-tone='bad'] { fill: var(--err); }
 .nt text.db-opn-t { font: 600 12px var(--fig-mono); }
 
+/* sessions of a database client */
+.nt .db-session { fill: var(--fig-paper); stroke: color-mix(in oklab, var(--fig-line) 55%, var(--fig-paper)); stroke-width: 1px; }
+.nt text.db-sql { font: 500 11.5px var(--fig-mono); }
+.nt text.db-out { font: 600 11.5px var(--fig-mono); fill: var(--text-2); }
+.nt text.db-out[data-tone='now'] { fill: var(--fig-accent); }
+.nt text.db-out[data-tone='bad'] { fill: var(--err); }
+.nt .db-said { fill: color-mix(in oklab, var(--fig-accent) 12%, var(--fig-paper)); }
+.nt .db-said[data-tone='bad'] { fill: color-mix(in oklab, var(--err) 14%, var(--fig-paper)); }
+.nt .db-said[data-tone='seen'] { fill: color-mix(in oklab, var(--fig-line) 14%, var(--fig-paper)); }
+
 /* ways through a grid */
 .nt .db-wall { fill: color-mix(in oklab, var(--fig-line) 22%, var(--fig-paper)); }
 .nt .db-wall[data-tone='now'] { fill: color-mix(in oklab, var(--fig-accent) 26%, var(--fig-paper)); }

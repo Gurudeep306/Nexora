@@ -12,19 +12,20 @@ status: published
 needs_review: false
 sources:
   - "Nexora's own text, examples and figures. Every value in every run is worked out by _checks/dbms/ch12_lessons.py, ch12_tricks.py and ch12_practice.py."
+  - "The session figures were run statement by statement on PostgreSQL 16 (_checks/dbms/_pg12.py). It never shows the dirty read; the figure shows what a system without that protection does."
   - "GATE past questions with their official or proved keys, checked by _checks/dbms/ch12_tricks.py."
   - "The definitions checked against Silberschatz, Korth and Sudarshan, Database System Concepts, and Elmasri and Navathe, Fundamentals of Database Systems (transactions, ACID properties, transaction states)."
-updated: "2026-12-25"
+updated: "2026-12-29"
 ---
 
-Asha pays her college fee by phone. The screen turns for three seconds, and then the power fails at the bank. Next morning 1000 rupees are
-missing from her account, and the college says that nothing has arrived. Every single program did what it was told. So where is the money?
+Asha cancels her train ticket on her phone. The screen turns for three seconds, and then the power fails in the computer centre. Next morning
+her ticket is cancelled, and the 540 rupees have not come back. Every single program did what it was told. So where is the money?
 
 :::why{#why}
-- **The problem:** One payment changes two rows: hers goes down, the college's goes up. A computer can only change one after the other.
-- **The obvious way:** Send the two changes to the database, one by one, and hope that nothing happens in between.
-- **Where it hurts:** A power cut, a refused card or a second program can come in at any moment. Then one change stands there without the other.
-- **The idea:** Put both changes into one parcel with a clear end. Until the end is reached, everything can be taken back. After it, nothing is ever lost.
+- **The problem:** One cancellation changes three rows: the ticket, the free seats of the train, and the refund. A computer can only change one after the other.
+- **The obvious way:** Send the three changes to the database, one by one, and hope that nothing happens in between.
+- **Where it hurts:** A power cut, a refused card or a second program can come in at any moment. Then one change stands there without the others.
+- **The idea:** Put all changes into one parcel with a clear end. Until the end is reached, everything can be taken back. After it, nothing is ever lost.
 :::
 
 :::terms{#terms}
@@ -32,28 +33,29 @@ missing from her account, and the college says that nothing has arrived. Every s
 - **Commit:** The transaction says “I am done”, and the database says “yes, kept”.
 - **Abort:** The transaction is given up, and all its writes are taken back. **Rollback** is another word for it.
 - **Log:** A file in which the database first notes every change: the old value and the new one.
-- **Constraint:** A rule about the data that must always hold, such as “no balance below zero”.
+- **Constraint:** A rule about the data that must always hold, such as “`seats_left` is never below zero”.
 :::
 
-## A payment is two writes
+## A cancellation is three writes
 
-Watch what the bank does for Asha, and what is left when the lights come back.
+Watch the rows of Asha's ticket, and what is left when the lights come back.
 
 :::machine{#fig-fee spec="dbms-12-fee" depth="quick"}
 :::
 
-- The bank did not make a wrong calculation. It was stopped **between** two right ones.
-- Nobody can promise that the power never fails. So the promise must be another one: a half-done payment is never left behind.
+- No statement was wrong. The program was stopped **between** two right ones.
+- Nobody can promise that the power never fails. So the promise must be another one: a half-done cancellation is never left behind.
+
+In SQL this is one word before and one word after. `BEGIN` opens the parcel, `COMMIT` closes it, and `ROLLBACK` throws it away.
 
 ## Even a good transaction is wrong for a moment
 
-Look at the same payment more closely. A transaction does not work in the database itself. It **reads** a value, works with its own copy, and
-**writes** the result back.
+Look at two of the changes more closely. A program often **reads** a value, works with its own copy, and **writes** the result back.
 
 :::machine{#fig-alone spec="dbms-12-alone" depth="quick"}
 :::
 
-The sum is 6000 at the start and at the end, but 5000 in the middle. This cannot be avoided, and four promises keep it harmless:
+The train has two seats, so free seats and tickets always make 2. In the middle they make 1. This cannot be avoided, and four promises keep it harmless:
 
 1. If we stop in the middle, the start comes back. This is **atomicity**.
 2. If the start obeyed all rules, the end does too. This is **consistency**.
@@ -76,7 +78,7 @@ receipt in your hand, it can no longer be lost.
 
 ## Which property is it?
 
-**Picture it:** three things go wrong at the bank on one day. A transfer stops half-way. Two transfers at the same moment spoil each other. A finished transfer is gone
+**Picture it:** three things go wrong at the railway on one day. A cancellation stops half-way. Two cancellations at the same moment spoil each other. A finished one is gone
 after a crash.
 
 For each one, your boss asks: which promise was broken, and who should have kept it?
@@ -94,17 +96,17 @@ For each one, your boss asks: which promise was broken, and who should have kept
 - **Durability:** what is committed stays. Danger: a crash **after** the commit. Guard: the log writes it again (redo).
 :::
 
-::::example{#ex-four level="medium" title="Four sentences from a bank" depth="quick"}
+::::example{#ex-four level="medium" title="Four sentences from the railway" depth="quick"}
 Which property does each sentence speak of?
 
-(a) After the crash, the unfinished transfers were taken back. (b) The balance on your receipt will still be there tomorrow. (c) While I count the accounts, no half transfer
-shows up. (d) No transfer may change the sum of all accounts.
+(a) After the crash, unfinished cancellations were taken back. (b) A ticket that you hold will still be in the database tomorrow. (c) While I count the seats, no half cancellation
+shows up. (d) No cancellation may change the number of seats of a train.
 
 :::step{why="Unfinished means before the commit."}
 (a) is atomicity.
 :::
 
-:::step{why="A receipt means after the commit."}
+:::step{why="A ticket in your hand means after the commit."}
 (b) is durability.
 :::
 
@@ -135,16 +137,16 @@ Not yet said: the changes must go, and atomicity is meant. Already said: they mu
 - **Example:** “The user was told that it is complete, then the system crashed.” It was said, so: durability.
 :::
 
-::::example{#ex-order view="row" level="easy" title="An order is cancelled" adds="an abort needs no crash" depth="quick"}
-A shop has 8 books in stock and 40 orders. $T_1$ takes one book out and adds one order. Then the payment is refused, and $T_1$ aborts. What stands in the database, and which property
+::::example{#ex-order view="row" level="easy" title="A card is refused" adds="an abort needs no crash" depth="quick"}
+Train 29417 has 2 free seats. $T_1$ takes one seat for Zoya and adds her booking. Then her card is refused, and $T_1$ aborts. What stands in the database, and which property
 is at work?
 
 :::step{why="All writes of an aborted transaction are taken back."}
-Stock goes from 7 back to 8, and orders from 41 back to 40.
+`seats_left` goes from 1 back to 2, and the new booking is gone.
 :::
 
 :::answer
-**8 and 40: atomicity.** Nothing crashed. A transaction may also give up by itself.
+**2 free seats and no booking: atomicity.** Nothing crashed. A transaction may also give up by itself.
 :::
 
 :::machine{#fig-x-order spec="dbms-12-ex-order" depth="quick"}
@@ -152,18 +154,19 @@ Stock goes from 7 back to 8, and orders from 41 back to 40.
 ::::
 
 ::::example{#ex-report view="row" level="medium" title="A report in the middle" adds="a wrong result without any crash or wrong program" depth="quick"}
-$T_1$ moves 1000 from $A$ to $B$. Between its two writes, $T_2$ adds up both accounts. They held 5000 and 1000. What does the report say?
+Train 29101 is full: 0 free seats, 2 tickets. $T_1$ cancels one ticket, and then raises `seats_left`. Between its two writes, $T_2$ counts free seats and tickets. What does the
+report say?
 
-:::step{why="$A$ has been changed already, $B$ not yet."}
-$4000 + 1000 = 5000$
+:::step{why="The ticket is cancelled already, the seat is not free yet."}
+$0 + 1 = 1$
 :::
 
 :::step{why="One after the other, the report would say this."}
-$5000 + 1000 = 4000 + 2000 = 6000$
+$0 + 2 = 1 + 1 = 2$
 :::
 
 :::answer
-**5000**, and 1000 is missing. Both programs are right. The middle was seen: **isolation** is broken.
+**1 seat**, and one is missing. Both programs are right. The middle was seen: **isolation** is broken.
 :::
 
 :::machine{#fig-x-report spec="dbms-12-ex-report" depth="quick"}
@@ -171,7 +174,7 @@ $5000 + 1000 = 4000 + 2000 = 6000$
 ::::
 
 ::::example{#ex-guards view="row" level="gate" title="Match the guards" adds="which part of the system stands behind each letter" depth="quick"}
-Match: (1) undo with the log, (2) redo with the log, (3) locks, (4) a check that no balance is below zero.
+Match: (1) undo with the log, (2) redo with the log, (3) locks, (4) `CHECK (seats_left >= 0)`.
 
 :::step{why="Undo is for what did not finish, redo for what did."}
 1 is atomicity, 2 is durability.
@@ -205,8 +208,8 @@ Match: (1) undo with the log, (2) redo with the log, (3) locks, (4) a check that
 
 ## What went wrong in this story?
 
-**Picture it:** two people share one account with 5000 rupees. At the same moment, each sends 1000 from it. Both phones say “done”. In the evening the account holds 4000, not 3000, and the
-bank has to find out which promises it has broken.
+**Picture it:** Asha and Ravi hold the two tickets of a full train, and both cancel at the same moment. Both phones say “done”. In the evening `seats_left` is 1, not 2. A seat stays empty
+on 15 January, and nobody can buy it. What was broken?
 
 - No crash is in the story, so the question is what two programs did to each other.
 - Two tests answer it: compare the result with one run after the other, and check the rule about the data.
@@ -221,23 +224,23 @@ Read it as: if no run “one after the other” gives this result, isolation is 
 “Certain to be violated” asks only for what the facts force.
 :::
 
-::::example{#ex-shared level="medium" title="The shared account" depth="quick"}
-$A = 5000$ and $B = 1000$. Two transfers of 1000 from $A$ to $B$ both read $A = 5000$. $B$ gets 1000 twice. Which properties are broken for certain?
+::::example{#ex-shared level="medium" title="Two cancel at once" depth="quick"}
+`seats_left` is 0, and there are 2 tickets. Two cancellations both read 0. Both tickets become `CAN`. Which properties are broken for certain?
 
-:::step{why="Each works with its own copy of $A$."}
-Both write $5000 - 1000 = 4000$. The end is $A = 4000$, $B = 3000$.
+:::step{why="Each works with its own copy of `seats_left`."}
+Both write $0 + 1 = 1$. The end is 1 free seat and 0 tickets.
 :::
 
 :::step{why="Either order of the two gives the same end."}
-One after the other: $A = 3000$, $B = 3000$. So isolation is broken.
+One after the other: 2 free seats and 0 tickets. So isolation is broken.
 :::
 
-:::step{why="The rule: a transfer keeps the sum."}
-Before 6000, after 7000. So consistency is broken.
+:::step{why="The rule: free seats and tickets make 2."}
+Before $0 + 2 = 2$, after $1 + 0 = 1$. So consistency is broken.
 :::
 
 :::answer
-**Isolation and consistency.** Both transfers finished, and their changes stayed: nothing shows a broken atomicity or durability.
+**Isolation and consistency.** Both cancellations finished, and their changes stayed: nothing shows a broken atomicity or durability.
 :::
 ::::
 
@@ -260,14 +263,14 @@ Work out both orders. If the story ends like neither of them, the two have distu
 :::
 
 ::::example{#ex-seat view="row" level="easy" title="The last seat" adds="two may both be told yes" depth="quick"}
-One seat is left. Two bookings both read `Seats = 1`, both write 0, and both students get a ticket. Which property failed?
+Train 29101 has one free seat on 16 January. Two bookings both read `seats_left = 1`, both write 0, and both passengers are told “booked”. Which property failed?
 
 :::step{why="One after the other, the second one reads 0."}
 Then it gets no ticket.
 :::
 
 :::answer
-**Isolation.** The number 0 looks right. That two tickets were given for one seat is what no serial run can do.
+**Isolation.** The number 0 looks right. That two people were told yes for one seat is what no serial run can do.
 :::
 
 :::machine{#fig-x-seat spec="dbms-12-ex-seat" depth="quick"}
@@ -275,14 +278,14 @@ Then it gets no ticket.
 ::::
 
 ::::example{#ex-lonely view="row" level="medium" title="A wrong program, alone" adds="isolation cannot repair a wrong program" depth="quick"}
-$T_1$ should move 1000 from $A$ to $B$. Its programmer typed `B + 100`. It runs alone and commits. Which property is broken?
+A cancellation should give 1 seat back. Its programmer typed `seats_left + 2`. It runs alone and commits. Which property is broken?
 
 :::step{why="Nobody else is there, and no crash happened."}
 Atomicity, isolation and durability hold.
 :::
 
-:::step{why="Add up."}
-$5000 + 1000 = 6000$ before, $4000 + 1100 = 5100$ after.
+:::step{why="Free seats and tickets must make 2."}
+$0 + 2 = 2$ before, $2 + 1 = 3$ after.
 :::
 
 :::answer
@@ -293,15 +296,15 @@ $5000 + 1000 = 6000$ before, $4000 + 1100 = 5100$ after.
 :::
 ::::
 
-::::example{#ex-crashes view="row" level="gate" title="Two crashes" adds="the same wrong balance can have two causes" depth="quick"}
-A transfer of 1000 from $A$ to $B$ runs alone. After a crash and a restart, a clerk finds: (a) $A$ is 1000 lower, $B$ is as before, and the transfer had not committed. (b) Both are as before, and the
-customer had been told “done”.
+::::example{#ex-crashes view="row" level="gate" title="Two crashes" adds="the same accident can break different promises" depth="quick"}
+A cancellation runs alone. After a crash and a restart, a clerk finds: (a) The ticket is cancelled, `seats_left` is as before, and the transaction had not committed. (b) Both are as before, and the
+passenger had been told “done”.
 
 :::step{why="(a): a half is left of something that never committed."}
-Atomicity is broken. The sum is wrong too, so consistency as well.
+Atomicity is broken. Free seats and tickets make 1, so consistency as well.
 :::
 
-:::step{why="(b): the sum is right, but a finished transfer is gone."}
+:::step{why="(b): the rule holds, but a finished cancellation is gone."}
 Durability is broken, and only that.
 :::
 
@@ -319,7 +322,7 @@ Durability is broken, and only that.
 
 ## The states of a transaction
 
-**Picture it:** you phone the bank and ask: “Is my transfer through?” There are five honest answers: it is working, it has done its last step but is not safe yet, it is
+**Picture it:** you phone the railway and ask: “Is my ticket cancelled?” There are five honest answers: it is working, it has done its last step but is not safe yet, it is
 safe, it has a problem, or it has been taken back.
 
 - These five answers are the **states** of a transaction. Arrows show which one may follow which.
@@ -361,8 +364,8 @@ Strike every sequence in which something follows “committed” or “aborted�
 - **Example:** active, committed, aborted: struck at once.
 :::
 
-::::example{#ex-refused view="row" level="easy" title="The balance is too small" adds="failing is a normal way to end" depth="quick"}
-A transfer reads the balance, sees 300, and needs 1000. Which states does it pass?
+::::example{#ex-refused view="row" level="easy" title="No seat is left" adds="failing is a normal way to end" depth="quick"}
+A booking reads `seats_left`, sees 0, and needs 1. Which states does it pass?
 
 :::step{why="It cannot go on. It has not run its last step."}
 From active to failed.
@@ -373,7 +376,7 @@ From failed to aborted.
 :::
 
 :::answer
-**Active, failed, aborted.** Starting it again would not help: the balance is still too small.
+**Active, failed, aborted.** Starting it again at once would not help: the train is still full.
 :::
 
 :::machine{#fig-x-refused spec="dbms-12-ex-refused" depth="quick"}
@@ -400,7 +403,7 @@ Then to aborted, with all old values.
 ::::
 
 ::::example{#ex-statements view="row" level="gate" title="Which are possible?" adds="undoing a committed change needs a new transaction" depth="quick"}
-Which are possible for one transaction? (a) partially committed, then failed. (b) failed, then active. (c) committed, then aborted because the customer changed their mind.
+Which are possible for one transaction? (a) partially committed, then failed. (b) failed, then active. (c) committed, then aborted because the passenger wants the ticket back.
 
 :::step{why="The commit record may never reach the disk."}
 (a) is possible.
@@ -410,7 +413,7 @@ Which are possible for one transaction? (a) partially committed, then failed. (b
 (b) is not.
 :::
 
-:::step{why="No arrow leaves committed. The bank must send the money back with a second transfer."}
+:::step{why="No arrow leaves committed. The railway must sell the ticket again with a new booking."}
 (c) is not.
 :::
 
@@ -429,7 +432,7 @@ Which are possible for one transaction? (a) partially committed, then failed. (b
 - **A:** all or nothing. **C:** the rules hold. **I:** as if one after the other. **D:** committed stays.
 - A crash before the commit is a matter of atomicity, after it of durability.
 - Consistency also depends on the program being right.
-- A story: compare with both serial runs, and add up before and after.
+- A story: compare with both serial runs, and check the rule before and after.
 - Committed and aborted are ends. Nothing follows them.
 :::
 

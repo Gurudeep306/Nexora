@@ -1,0 +1,45 @@
+{
+  "kind": "database",
+  "view": "schedules/sessions",
+  "title": "One statement instead of two",
+  "wide": true,
+  "data": {
+    "start": {
+      "S": 2
+    },
+    "who": {
+      "T1": "Zoya",
+      "T2": "Imran"
+    },
+    "about": "The same two bookings. Now the database itself takes one seat away from the number that stands in the row.",
+    "places": {
+      "S": {
+        "table": "run",
+        "row": "29417-21Jan",
+        "col": "seats_left",
+        "name": "seats_left",
+        "sql": "UPDATE run SET seats_left = {v} WHERE …"
+      }
+    },
+    "show": [
+      {
+        "table": "run",
+        "cols": [
+          "train_no",
+          "day",
+          "seats_left"
+        ],
+        "rows": [
+          "29417-21Jan"
+        ]
+      }
+    ],
+    "runs": [
+      {
+        "name": "Subtract in the database",
+        "script": "r1(S); w1(S) = S - 1; c1; r2(S); w2(S) = S - 1; c2",
+        "one": true
+      }
+    ]
+  }
+}

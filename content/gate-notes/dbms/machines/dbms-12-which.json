@@ -1,25 +1,52 @@
 {
   "kind": "database",
-  "view": "schedules/run",
-  "title": "Three troubles",
+  "view": "schedules/sessions",
+  "title": "Three troubles on one row",
   "hint": "Choose one, and stop at the red step.",
+  "wide": true,
   "data": {
     "start": {
-      "A": 5000
+      "S": 2
     },
-    "about": "T1 and T2 both work on account A.",
+    "who": {
+      "T1": "Zoya",
+      "T2": "Imran"
+    },
+    "about": "Train 29417 has 2 free seats on 21 January. Two people sit in front of the same row.",
+    "places": {
+      "S": {
+        "table": "run",
+        "row": "29417-21Jan",
+        "col": "seats_left",
+        "name": "seats_left",
+        "sql": "UPDATE run SET seats_left = {v} WHERE …"
+      }
+    },
+    "show": [
+      {
+        "table": "run",
+        "cols": [
+          "train_no",
+          "day",
+          "seats_left"
+        ],
+        "rows": [
+          "29417-21Jan"
+        ]
+      }
+    ],
     "runs": [
       {
         "name": "Lost update",
-        "script": "r1(A); r2(A); w1(A) = A - 1000; w2(A) = A * 1.1; c1; c2"
+        "script": "r1(S); r2(S); w1(S) = S - 1; c1; w2(S) = S - 1; c2"
       },
       {
         "name": "Dirty read",
-        "script": "r1(A); w1(A) = A - 1000; r2(A); a1; c2"
+        "script": "r1(S); w1(S) = S - 2; r2(S); a1; c2"
       },
       {
         "name": "Unrepeatable read",
-        "script": "r1(A); r2(A); w2(A) = A * 1.1; c2; r1(A); c1"
+        "script": "r1(S); r2(S); w2(S) = S - 1; c2; r1(S); c1"
       }
     ]
   }

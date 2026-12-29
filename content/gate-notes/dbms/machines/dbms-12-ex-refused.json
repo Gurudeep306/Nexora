@@ -1,7 +1,7 @@
 {
   "kind": "database",
   "view": "schedules/states",
-  "title": "The balance is too small",
+  "title": "No seat is left",
   "data": {
     "first": "stop"
   }

@@ -1,19 +1,82 @@
 {
   "kind": "database",
-  "view": "schedules/run",
-  "title": "One transfer, alone",
-  "hint": "Watch the sum: it is wrong for a moment in the middle.",
+  "view": "schedules/sessions",
+  "title": "One cancellation, alone",
+  "hint": "Watch the rule under the rows: it is broken for a moment in the middle.",
   "data": {
     "start": {
-      "A": 5000,
-      "B": 1000
+      "T": 0,
+      "S": 0
     },
-    "sum": true,
-    "about": "T1 moves 1000 from A to B. It reads a value, works with its own copy, and writes the result back.",
+    "who": {
+      "T1": "Asha cancels"
+    },
+    "rule": {
+      "name": "Free seats + tickets",
+      "expr": "S - T + 2",
+      "want": 2
+    },
+    "about": "Train 29101 has two seats in our small database. So free seats and confirmed tickets always make 2.",
+    "places": {
+      "T": {
+        "table": "booking",
+        "row": "4101",
+        "name": "Ticket 4101",
+        "words": [
+          "CNF",
+          "CAN"
+        ],
+        "states": [
+          {
+            "status": "CNF",
+            "seat_no": "C1-12"
+          },
+          {
+            "status": "CAN",
+            "seat_no": null
+          }
+        ],
+        "sql": "UPDATE booking SET status = 'CAN', seat_no = NULL WHERE …",
+        "did": "cancels ticket 4101",
+        "why": "Asha gives seat C1-12 back. The row of the booking stays, with status CAN."
+      },
+      "S": {
+        "table": "run",
+        "row": "29101-15Jan",
+        "col": "seats_left",
+        "name": "seats_left",
+        "sql": "UPDATE run SET seats_left = {v} WHERE …"
+      }
+    },
+    "show": [
+      {
+        "table": "booking",
+        "cols": [
+          "pnr",
+          "seat_no",
+          "status"
+        ],
+        "rows": [
+          "4101",
+          "4104"
+        ]
+      },
+      {
+        "table": "run",
+        "cols": [
+          "train_no",
+          "day",
+          "seats_left"
+        ],
+        "rows": [
+          "29101-15Jan"
+        ]
+      }
+    ],
     "runs": [
       {
-        "name": "The transfer",
-        "script": "r1(A); w1(A) = A - 1000; r1(B); w1(B) = B + 1000; c1"
+        "name": "The cancellation",
+        "script": "w1(T) = 1; r1(S); w1(S) = S + 1; c1"
       }
     ]
   }
