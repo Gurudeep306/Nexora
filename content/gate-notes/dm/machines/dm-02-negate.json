@@ -1,0 +1,76 @@
+{
+ "kind": "world",
+ "title": "Say no to “all”",
+ "hint": "The opposite of a sentence is true exactly where the sentence is false.",
+ "scenes": [
+  {
+   "name": "Not all cubes are big",
+   "pieces": [
+    "a big red cube 1,2",
+    "b big blue cube 3,3",
+    "c small white ball 5,2"
+   ],
+   "says": [
+    "∀x (Cube(x) → Big(x))",
+    "∃x (Cube(x) ∧ ¬Big(x))",
+    "∀x (Cube(x) → ¬Big(x))"
+   ],
+   "want": [
+    false,
+    true,
+    false
+   ],
+   "answer": {
+    "pieces": [
+     "a small red cube 1,2",
+     "b big blue cube 3,3",
+     "c small white ball 5,2"
+    ]
+   },
+   "task": "Make the first and the third both false: the third is not the opposite."
+  },
+  {
+   "name": "Can they agree?",
+   "pieces": [
+    "a big red cube 1,2",
+    "b small blue cube 3,3",
+    "c small white ball 5,2"
+   ],
+   "says": [
+    "∀x (Cube(x) → Big(x))",
+    "∃x (Cube(x) ∧ ¬Big(x))"
+   ],
+   "want": [
+    true,
+    true
+   ],
+   "answer": "never",
+   "task": "Make both sentences true.",
+   "why": "The second says that some cube is not big. That cube breaks the first sentence. And if no cube breaks it, the second has nobody to point at."
+  },
+  {
+   "name": "No ball is red",
+   "pieces": [
+    "a big red ball 1,2",
+    "b small blue ball 3,3",
+    "c small red cone 5,2"
+   ],
+   "says": [
+    "¬∃x (Ball(x) ∧ Red(x))",
+    "∀x (Ball(x) → ¬Red(x))"
+   ],
+   "want": [
+    true,
+    true
+   ],
+   "answer": {
+    "pieces": [
+     "a big white ball 1,2",
+     "b small blue ball 3,3",
+     "c small red cone 5,2"
+    ]
+   },
+   "task": "Make both true. They always change together."
+  }
+ ]
+}

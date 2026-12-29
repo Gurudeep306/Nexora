@@ -1,0 +1,80 @@
+{
+ "kind": "logic",
+ "view": "argue",
+ "title": "Two rules and their false twins",
+ "hint": "The red world is the counterexample.",
+ "items": [
+  {
+   "name": "Modus ponens",
+   "premises": [
+    [
+     "p → q",
+     "If the disk is full, saving fails."
+    ],
+    [
+     "p",
+     "The disk is full."
+    ]
+   ],
+   "then": "q",
+   "means": {
+    "p": "disk full",
+    "q": "saving fails"
+   }
+  },
+  {
+   "name": "Affirming q",
+   "premises": [
+    [
+     "p → q",
+     "If the disk is full, saving fails."
+    ],
+    [
+     "q",
+     "Saving failed."
+    ]
+   ],
+   "then": "p",
+   "means": {
+    "p": "disk full",
+    "q": "saving fails"
+   }
+  },
+  {
+   "name": "Modus tollens",
+   "premises": [
+    [
+     "p → q",
+     "If the disk is full, saving fails."
+    ],
+    [
+     "¬q",
+     "Saving worked."
+    ]
+   ],
+   "then": "¬p",
+   "means": {
+    "p": "disk full",
+    "q": "saving fails"
+   }
+  },
+  {
+   "name": "Denying p",
+   "premises": [
+    [
+     "p → q",
+     "If the disk is full, saving fails."
+    ],
+    [
+     "¬p",
+     "The disk is not full."
+    ]
+   ],
+   "then": "¬q",
+   "means": {
+    "p": "disk full",
+    "q": "saving fails"
+   }
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "kind": "logic",
+ "view": "same",
+ "title": "Four promises, two truths",
+ "hint": "B is the contrapositive, C the converse, D the inverse of A.",
+ "items": [
+  {
+   "name": "The four",
+   "all": [
+    "p → q",
+    "¬q → ¬p",
+    "q → p",
+    "¬p → ¬q"
+   ]
+  },
+  {
+   "name": "Converse and inverse",
+   "all": [
+    "q → p",
+    "¬p → ¬q"
+   ]
+  }
+ ]
+}

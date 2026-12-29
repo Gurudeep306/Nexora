@@ -1,0 +1,57 @@
+{
+ "kind": "logic",
+ "view": "resolve",
+ "title": "Resolve until nothing is left",
+ "hint": "Tap a card; the ones it can be resolved with light up.",
+ "items": [
+  {
+   "name": "Modus ponens",
+   "clauses": [
+    "¬p ∨ q",
+    "p",
+    "¬q"
+   ],
+   "about": "p → q, p, and the opposite of what we want to prove: ¬q."
+  },
+  {
+   "name": "A chain",
+   "clauses": [
+    "¬p ∨ q",
+    "¬q ∨ r",
+    "¬r ∨ s",
+    "p",
+    "¬s"
+   ],
+   "about": "p → q → r → s as cards, with p, and against s."
+  },
+  {
+   "name": "By cases",
+   "clauses": [
+    "p ∨ q",
+    "¬p ∨ r",
+    "¬q ∨ r",
+    "¬r"
+   ],
+   "about": "p or q, and r follows from each. Against r."
+  },
+  {
+   "name": "No way to □",
+   "clauses": [
+    "p ∨ q",
+    "¬p ∨ r",
+    "¬q ∨ ¬r"
+   ],
+   "about": "These cards look as if they clash. Do they?"
+  },
+  {
+   "name": "All four corners",
+   "clauses": [
+    "p ∨ q",
+    "p ∨ ¬q",
+    "¬p ∨ q",
+    "¬p ∨ ¬q"
+   ],
+   "about": "Every pair of values of p and q breaks one of the cards."
+  }
+ ]
+}

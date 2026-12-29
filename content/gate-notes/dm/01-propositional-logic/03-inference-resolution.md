@@ -110,6 +110,15 @@ valid; test 2 agrees, since $(p \wedge \neg p) \to q$ has a false hypothesis on 
 :::viz{#critical-viz spec="critical-rows" mode="animate" depth="standard"}
 :::
 
+**Try it: sieve the worlds.** Every premise throws out the worlds in which it is false. The argument is valid if the conclusion holds in all that are left.
+
+:::machine{#fig-argue spec="dm-01-argue" depth="quick"}
+:::
+
+- **One premise too few:** a red world is left, and it is the counterexample.
+- **At odds with itself:** nothing is left, so nothing can be a counterexample. The argument is valid and useless.
+- **Switch a premise off** in the valid one and see which world comes back.
+
 :::trick{#trick-falsify-conclusion title="Assume the conclusion is false and try to make every premise true" depth="standard"}
 You rarely need all $2^n$ rows. Start from the only rows that can hurt you: set the conclusion **false**,
 which usually fixes one or two variables, then try to make the premises true one by one. Every forced
@@ -610,6 +619,15 @@ the row "no rain, sprinkler on": the promise is kept, the ground is wet, and it 
 :::viz{#fallacy-viz spec="fallacy-rows" mode="animate" depth="standard"}
 :::
 
+**Try it: the rule and its false twin.** All four start from the same promise. Only the second premise changes.
+
+:::machine{#fig-fallacy spec="dm-01-fallacy" depth="quick"}
+:::
+
+- **Affirming $q$:** saving can fail for another reason, and that is the red world.
+- **Denying $p$** fails in the very same world.
+- **The two rules** leave exactly one world, and the conclusion holds in it.
+
 :::trap{#trap-fallacy-true-conclusion title="A fallacy with a true conclusion is still a fallacy" depth="quick"}
 "If $n$ is divisible by $4$, $n$ is even; $8$ is even; so $8$ is divisible by $4$." The conclusion is
 true, but the argument is affirming the consequent, so it is **not a correct inference**; with $6$ in place
@@ -929,6 +947,15 @@ universally quantified clause is true when the clause is.
 
 :::viz{#resolution-viz spec="resolution-tree" mode="animate" depth="standard"}
 :::
+
+**Try it: get to the empty card.** Tap a card. The cards it clashes with about one letter get a yellow edge. Tap one of them.
+
+:::machine{#fig-resolve spec="dm-01-resolve" depth="quick"}
+:::
+
+- **By cases:** first remove $p$ and $q$ with the two promises, or use ¬r first. Both ways end at □.
+- **No way to □:** new cards come, but never the empty one. A world that keeps all the cards shows why.
+- **All four corners:** resolving on two letters at once is not allowed, so it takes three steps.
 
 :::trap{#trap-double-resolve title="Never cancel two pairs at once" depth="quick"}
 $\{p, q\}$ and $\{\neg p, \neg q\}$ clash on two letters. Cancelling both gives $\square$, a false
@@ -1259,6 +1286,14 @@ false; "I am truthful" is F for him, so "heads ↔ F" must be false, so heads is
 
 :::viz{#knights-viz spec="knights-grid" mode="animate" depth="standard"}
 :::
+
+**Try it: who can be who?** Each statement is a biconditional: the speaker tells the truth exactly when the statement is true. Switch them on.
+
+:::machine{#fig-island spec="dm-01-island" depth="quick"}
+:::
+
+- **Is there gold?** Two worlds are left. We never learn what A is, but there is gold in both.
+- **Nobody says this:** no world is left. Neither a truth-teller nor a liar can say “I am a liar”.
 
 :::trick{#trick-knights-iff title="Tabulate type × fact, keep the consistent cells" depth="standard"}
 For one speaker and one unknown fact, draw a $2 \times 2$ grid: rows for the type, columns for the fact.

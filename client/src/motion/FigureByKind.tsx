@@ -26,6 +26,8 @@ const KINDS: Record<string, ComponentType<{ spec: never }>> = {
   tabular: lazy(() => import('./chip/TabularFigure.tsx').then((m) => ({ default: m.TabularFigure }))),
   number: lazy(() => import('./chip/NumberFigure.tsx').then((m) => ({ default: m.NumberFigure }))),
   bench: lazy(() => import('./chip/BenchFigure.tsx').then((m) => ({ default: m.BenchFigure }))),
+  logic: lazy(() => import('./logic/LogicFigure.tsx').then((m) => ({ default: m.LogicFigure }))),
+  world: lazy(() => import('./logic/WorldFigure.tsx').then((m) => ({ default: m.WorldFigure }))),
   grammar: lazy(() => import('./grammars/GrammarFigure.tsx').then((m) => ({ default: m.GrammarFigure }))),
 }
 

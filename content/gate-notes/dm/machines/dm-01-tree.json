@@ -1,0 +1,32 @@
+{
+ "kind": "logic",
+ "view": "tree",
+ "title": "A formula is a tree of switches",
+ "hint": "Tap a letter to switch it, or a sign to look at that part alone.",
+ "items": [
+  {
+   "name": "¬p ∨ q → r",
+   "text": "¬p ∨ q → r"
+  },
+  {
+   "name": "¬(p ∨ q → r)",
+   "text": "¬(p ∨ q → r)"
+  },
+  {
+   "name": "¬p ∧ q",
+   "text": "¬p ∧ q"
+  },
+  {
+   "name": "¬(p ∧ q)",
+   "text": "¬(p ∧ q)"
+  },
+  {
+   "name": "p → q → r",
+   "text": "p → q → r"
+  },
+  {
+   "name": "(p → q) → r",
+   "text": "(p → q) → r"
+  }
+ ]
+}

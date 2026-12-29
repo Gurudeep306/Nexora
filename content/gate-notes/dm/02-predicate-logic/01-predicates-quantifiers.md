@@ -114,6 +114,14 @@ $$\forall x\, \varphi(x) \equiv \varphi(d_1) \wedge \cdots \wedge \varphi(d_n), 
 :::viz{#exists-viz spec="exists-big-or" mode="animate" depth="standard"}
 :::
 
+**Try it: build a world.** Drag a piece, or tap it and change it. Tap a sentence to see how it is checked, piece by piece.
+
+:::machine{#fig-first spec="dm-02-first" depth="quick"}
+:::
+
+- **∀** stops at the first piece that fails, **∃** at the first that fits.
+- **All but not some?** Try it. The domain is never empty, so you will not manage.
+
 :::definition{#nonempty-convention term="Domains are non-empty" depth="standard"}
 Throughout this subject, and in every GATE question, the domain is **non-empty**. This matters for
 exactly one family of facts. On a non-empty domain $\forall x\, P(x) \to \exists x\, P(x)$ is always
@@ -328,6 +336,15 @@ B(\text{cat})$ is F → … = T, so $\exists x\, (A \to B)$ is true, witnessed b
 :::viz{#some-wrong-viz spec="some-are-wrong" mode="animate" depth="standard"}
 :::
 
+**Try it: tell right from wrong.** Two sentences that look alike. Change the world until one is true and the other false.
+
+:::machine{#fig-forms-world spec="dm-02-forms" depth="quick"}
+:::
+
+- **All cubes are big:** put in one thing that is no cube. The right sentence does not mind, the wrong one breaks.
+- **Some cube is red:** any piece that is no cube makes the wrong sentence true.
+- **No cubes at all:** then “all cubes are big” is true. Nobody breaks the promise.
+
 :::trap{#trap-forall-and title="∀ with ∧ claims that everything is an A" depth="quick"}
 "All rainy days are cold" is **not** $\forall d\, (\text{Rainy}(d) \wedge \text{Cold}(d))$; that says
 every day is rainy and cold. A single sunny day makes it false, although the English sentence says
@@ -516,6 +533,15 @@ Quantifiers of **different kinds** do not, in general, commute.
 
 :::viz{#grid-viz spec="forall-exists-grid" mode="animate" depth="standard"}
 :::
+
+**Try it: arrows between pieces.** $R(x, y)$ means that an arrow runs from $x$ to $y$. Press “Draw arrows”, then tap two pieces. The same piece twice makes a loop.
+
+:::machine{#fig-order spec="dm-02-order" depth="quick"}
+:::
+
+- **Everyone, someone:** three arrows in a ring do it. Each piece has a partner, but no piece is everybody's partner.
+- **One for all:** the chosen $y$ needs an arrow from every piece, itself included.
+- **On the board:** the piece furthest to the right has nothing on its right, so $\forall x \exists y$ always fails here.
 
 :::theorem{#ea-implies-ae name="∃∀ implies ∀∃, not conversely" depth="standard"}
 For every formula $\varphi(x, y)$ and every domain,
@@ -746,6 +772,14 @@ $\equiv \exists x\, \forall y\, \neg(P(x) \to Q(x, y))$ $\equiv \exists x\, \for
 :::viz{#neg-viz spec="negation-ladder" mode="animate" depth="standard"}
 :::
 
+**Try it: deny it.** Which sentence is the opposite of “all cubes are big”? Two sentences are opposites if exactly one of them is true in every world.
+
+:::machine{#fig-negate spec="dm-02-negate" depth="quick"}
+:::
+
+- **The third sentence** says that no cube is big. With one big and one small cube it is false, and so is the first.
+- **Can they agree?** Never. That is what makes the second sentence the negation.
+
 :::trap{#trap-half-push title="Flipping the quantifier but not the inside (or the reverse)" depth="quick"}
 $\neg\forall x\, (G(x) \to C(x))$ is $\exists x\, (G(x) \wedge \neg C(x))$, "some graph is not connected".
 It is **not** $\forall x\, (G(x) \to \neg C(x))$, "no graph is connected": that keeps the $\forall$ and
@@ -905,6 +939,14 @@ $\neg\exists z\, (z \ne x \wedge \varphi(z))$.
 
 :::viz{#unique-viz spec="exists-unique" mode="animate" depth="standard"}
 :::
+
+**Try it: count to one.** Paint pieces red and watch the two halves of “exactly one”.
+
+:::machine{#fig-one spec="dm-02-one" depth="quick"}
+:::
+
+- **No red piece:** “at most one” is true, “at least one” is not.
+- **At least two:** without $x \neq y$ both variables may point at the same piece.
 
 :::table{#counting-table title="Counting with quantifiers and equality" depth="standard"}
 | English | Formula |

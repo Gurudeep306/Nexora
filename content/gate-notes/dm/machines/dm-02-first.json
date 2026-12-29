@@ -1,0 +1,86 @@
+{
+ "kind": "world",
+ "title": "Sentences about a small world",
+ "hint": "Drag the pieces, change them, add some. Each sentence is checked at once.",
+ "scenes": [
+  {
+   "name": "Look around",
+   "pieces": [
+    "a big red cube 1,2",
+    "b small blue ball 3,3",
+    "c big white cone 5,2"
+   ],
+   "says": [
+    "∀x Big(x)",
+    "∃x Big(x)",
+    "∃x (Red(x) ∧ Cube(x))"
+   ]
+  },
+  {
+   "name": "Every one",
+   "pieces": [
+    "a big red cube 1,2",
+    "b small blue ball 3,3",
+    "c big white cone 5,2"
+   ],
+   "says": [
+    "∀x Big(x)",
+    "∃x Ball(x)"
+   ],
+   "want": [
+    true,
+    true
+   ],
+   "answer": {
+    "pieces": [
+     "a big red cube 1,2",
+     "b big blue ball 3,3",
+     "c big white cone 5,2"
+    ]
+   },
+   "task": "Make both sentences true."
+  },
+  {
+   "name": "Not one",
+   "pieces": [
+    "a big red cube 1,2",
+    "b small red ball 3,3",
+    "c big blue cone 5,2"
+   ],
+   "says": [
+    "∃x Red(x)",
+    "∀x Cone(x)"
+   ],
+   "want": [
+    false,
+    true
+   ],
+   "answer": {
+    "pieces": [
+     "a big white cone 1,2",
+     "b small blue cone 3,3",
+     "c big blue cone 5,2"
+    ]
+   },
+   "task": "Make the first false and the second true."
+  },
+  {
+   "name": "All but not some?",
+   "pieces": [
+    "a big red cube 1,2",
+    "b small blue ball 3,3"
+   ],
+   "says": [
+    "∀x Red(x)",
+    "∃x Red(x)"
+   ],
+   "want": [
+    true,
+    false
+   ],
+   "answer": "never",
+   "task": "Make the first true and the second false.",
+   "why": "If every piece is red, then any piece you point at is a red one, and there is always at least one piece. So ∀x Red(x) brings ∃x Red(x) with it."
+  }
+ ]
+}

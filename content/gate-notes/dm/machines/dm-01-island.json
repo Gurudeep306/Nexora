@@ -1,0 +1,81 @@
+{
+ "kind": "logic",
+ "view": "argue",
+ "title": "Who tells the truth?",
+ "hint": "Truth-tellers only say true things, liars only false ones. Switch on what they say.",
+ "items": [
+  {
+   "name": "Two islanders",
+   "premises": [
+    [
+     "a ↔ ¬b",
+     "A: “B is a liar.”"
+    ],
+    [
+     "b ↔ (a ↔ b)",
+     "B: “A and I are the same kind.”"
+    ]
+   ],
+   "means": {
+    "a": "A tells the truth",
+    "b": "B tells the truth"
+   }
+  },
+  {
+   "name": "One of us",
+   "premises": [
+    [
+     "a ↔ (¬a ∨ ¬b)",
+     "A: “At least one of us is a liar.”"
+    ]
+   ],
+   "means": {
+    "a": "A tells the truth",
+    "b": "B tells the truth"
+   }
+  },
+  {
+   "name": "Three islanders",
+   "premises": [
+    [
+     "a ↔ ¬a ∧ ¬b ∧ ¬c",
+     "A: “All three of us are liars.”"
+    ],
+    [
+     "b ↔ (a ⊕ b ⊕ c) ∧ ¬(a ∧ b ∧ c)",
+     "B: “Exactly one of us tells the truth.”"
+    ]
+   ],
+   "means": {
+    "a": "A tells the truth",
+    "b": "B tells the truth",
+    "c": "C tells the truth"
+   }
+  },
+  {
+   "name": "Is there gold?",
+   "premises": [
+    [
+     "a ↔ (a ↔ g)",
+     "A: “I tell the truth if and only if there is gold here.”"
+    ]
+   ],
+   "means": {
+    "a": "A tells the truth",
+    "g": "there is gold"
+   }
+  },
+  {
+   "name": "Nobody says this",
+   "premises": [
+    [
+     "a ↔ ¬a",
+     "A: “I am a liar.”"
+    ]
+   ],
+   "means": {
+    "a": "A tells the truth"
+   }
+  }
+ ]
+}

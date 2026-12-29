@@ -1,0 +1,91 @@
+{
+ "kind": "world",
+ "title": "Build the world that breaks a wrong law",
+ "hint": "One world is enough. Which laws survive?",
+ "scenes": [
+  {
+   "name": "∀ over ∨",
+   "pieces": [
+    "a big red cube 2,2",
+    "b big red ball 4,2"
+   ],
+   "says": [
+    "∀x (Red(x) ∨ Blue(x))",
+    "∀x Red(x) ∨ ∀x Blue(x)"
+   ],
+   "want": [
+    true,
+    false
+   ],
+   "answer": {
+    "pieces": [
+     "a big red cube 2,2",
+     "b big blue ball 4,2"
+    ]
+   },
+   "task": "Make the first true and the second false."
+  },
+  {
+   "name": "∃ over ∧",
+   "pieces": [
+    "a big red ball 2,2",
+    "b big blue cube 4,2"
+   ],
+   "says": [
+    "∃x Red(x) ∧ ∃x Ball(x)",
+    "∃x (Red(x) ∧ Ball(x))"
+   ],
+   "want": [
+    true,
+    false
+   ],
+   "answer": {
+    "pieces": [
+     "a big red cube 2,2",
+     "b big blue ball 4,2"
+    ]
+   },
+   "task": "Make the first true and the second false."
+  },
+  {
+   "name": "∀ over →",
+   "pieces": [
+    "a big red cube 2,2",
+    "b small red cube 4,2"
+   ],
+   "says": [
+    "∀x Cube(x) → ∀x Big(x)",
+    "∀x (Cube(x) → Big(x))"
+   ],
+   "want": [
+    true,
+    false
+   ],
+   "answer": {
+    "pieces": [
+     "a big red ball 2,2",
+     "b small red cube 4,2"
+    ]
+   },
+   "task": "Make the first true and the second false."
+  },
+  {
+   "name": "∀ over ∧",
+   "pieces": [
+    "a big red cube 2,2",
+    "b big blue ball 4,2"
+   ],
+   "says": [
+    "∀x (Red(x) ∧ Big(x))",
+    "∀x Red(x) ∧ ∀x Big(x)"
+   ],
+   "want": [
+    true,
+    false
+   ],
+   "answer": "never",
+   "task": "Make the first true and the second false.",
+   "why": "Both say the same thing about each piece: it is red and it is big. You may ask piece by piece or property by property, the answers are the same. This law holds."
+  }
+ ]
+}
