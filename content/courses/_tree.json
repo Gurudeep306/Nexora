@@ -928,7 +928,7 @@
     1148,
     334
    ],
-   "lessons": 41,
+   "lessons": 42,
    "pyqs": 304,
    "written": 7,
    "size": {
@@ -1447,6 +1447,12 @@
         "dl/gates"
        ],
        "pyqs": 4
+      },
+      {
+       "id": "door-lock",
+       "title": "Everything together: a door lock",
+       "href": "/courses/dl/door-lock",
+       "minutes": 25
       }
      ],
      "at": [

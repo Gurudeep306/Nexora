@@ -32,8 +32,8 @@ questions.json `subject/topic` keys.
 | 4 | Arithmetic circuits (hardware) | `04-arithmetic-circuits` | 4 | 14 | 2 h 50 min |
 | 5 | Combinational building blocks | `05-combinational-circuits` | 6 | 38 | 4 h 10 min |
 | 6 | Sequential circuits | `06-sequential-circuits` | 8 | 59 | 6 h 55 min |
-| 7 | Beyond the core syllabus | `07-beyond-syllabus` | 3 | 4 | 1 h 20 min |
-| | **Total** | | **41** | **304** | **33 h 45 min** |
+| 7 | Beyond the core syllabus | `07-beyond-syllabus` | 4 | 4 | 1 h 45 min |
+| | **Total** | | **42** | **304** | **34 h 10 min** |
 
 Foundation-first order: number representations (Ch 1: bases, fixed point, complements, then
 floating point and IEEE-754, which need only biased exponents and binary fractions, then codes,
@@ -648,13 +648,22 @@ R-2R DAC staircase (small, and it reuses the Number Lab's base functions).
 - Diagrams/animations: CMOS inverter switch animation; pass-transistor path tracing
 - Gaps: **GAP** (pre-2000 PYQs only)
 
+### dl-07-04-door-lock · Everything together: a door lock
+- Prerequisites: dl-05-02, dl-05-03, dl-05-04, dl-06-07
+- Sub-topics: one machine from the parts of all chapters; reachable states; an output with a false pulse and its cure; what feedback tells a thief
+- Sets: none, our own closing lesson
+- pyq_topics: none
+- PYQs: none
+- Time: 25 min
+- Diagrams/animations: the live lock (`dl-07-lock`), typed on and opened down to its transistors
+
 ---
 
 ## PYQ assignment check
 - dl PYQs in `src/gate/questions.json`: **304** (sequential 59, combinational 42, number 40, minimization 40, boolean 36, gates 33, arithmetic 29, floating 25).
 - Assigned to a lesson: **304**; each id has exactly one *primary* lesson (secondary links are listed in chapter plans).
 - **Unassigned: 0** (none)
-- Lessons with no PYQ: `dl-05-04`, `dl-07-01`, `dl-07-02` (kept: set coverage, building blocks or optional).
+- Lessons with no PYQ: `dl-05-04`, `dl-07-01`, `dl-07-02`, `dl-07-04` (kept: set coverage, building blocks or optional).
 - Enforced by `content/gate-notes/_checks/dl/outline_pyq_assignment.py` (runs in CI via `scripts/gate-notes/run_checks.py`). Once lessons exist, `npm run notes:build` coverage takes over.
 
 ## Gaps summary (write from textbooks)

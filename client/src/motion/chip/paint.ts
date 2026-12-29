@@ -243,8 +243,12 @@ export function paint(g: CanvasRenderingContext2D, W: number, H: number, plan: P
 
   /** A closed block: its name, and its pins by name once there is room. */
   function blockFace(n: Node, part: (typeof PARTS)[string], f: Fit, alpha: number, x: number, y: number, w: number, h: number) {
-    const size = Math.min(26, w / (part.short.length * 0.62 + 1), h * 0.34)
-    write(part.short, x + w / 2, y + h / 2, size, INK, alpha, 'center', 650)
+    // A name of two words takes two lines where one would be too small to read.
+    const fits = (rows: string[]) => Math.min(26, w / (Math.max(...rows.map((r) => r.length)) * 0.62 + 1), (h * 0.34) / (rows.length > 1 ? 0.85 : 1))
+    const words = part.short.split(' ')
+    const rows = words.length === 2 && fits([part.short]) < 8 ? words : [part.short]
+    const size = Math.min(fits(rows), rows.length > 1 ? 13 : 26)
+    rows.forEach((r, i) => write(r, x + w / 2, y + h / 2 + (i - (rows.length - 1) / 2) * size * 1.12, size, INK, alpha, 'center', 650))
     const pin = Math.min(12, f.s * 1.1)
     if (pin < 7) return
     const all = [...n.pins.map((at, i) => ({ at, name: part.circuit.ins[i] })), ...n.tips!.map((t, i) => ({ at: t.at, name: part.circuit.outs[i].name }))]
@@ -381,6 +385,8 @@ export function paint(g: CanvasRenderingContext2D, W: number, H: number, plan: P
     g.strokeStyle = hover === `in:${n.id}` ? '#fff' : v ? '#ffe7ae' : '#5a6b74'
     g.stroke()
     const size = Math.max(9, Math.min(17, h * 0.36))
+    // A longer name does not fit into a small switch: it stands above.
+    if (h < 34 && n.name.length > 2) { write(n.name, x + w / 2, y - 7, h < 16 ? 9.5 : 11, INK, alpha); return }
     if (h < 23) { write(n.name, x + w / 2, y + press + h * 0.52, Math.max(7, h * 0.5), v ? '#2c2005' : INK, alpha); return }
     write(n.name, x + w / 2, y + press + h * 0.31, size * 0.92, v ? '#4a3607' : DIM, alpha)
     write(String(v), x + w / 2, y + press + h * 0.69, size * 1.08, v ? '#1b1405' : INK, alpha, 'center', 700)
@@ -396,6 +402,7 @@ export function paint(g: CanvasRenderingContext2D, W: number, H: number, plan: P
     g.fillStyle = c; g.fill()
     g.lineWidth = 1.2; g.strokeStyle = v ? '#ffe7ae' : '#5a6b74'; g.stroke()
     const size = Math.max(9, Math.min(17, h * 0.36))
+    if (h < 34 && n.name.length > 2) { write(n.name, cx, y - 7, h < 16 ? 9.5 : 11, INK, alpha); return }
     if (h < 23) { write(n.name, cx, cy, Math.max(7, Math.min(h * 0.46, (w * 1.5) / n.name.length)), v ? '#2c2005' : INK, alpha); return }
     write(n.name, cx, cy - h * 0.18, Math.min(size * 0.92, (w * 1.3) / n.name.length), v ? '#4a3607' : DIM, alpha)
     write(String(v), cx, cy + h * 0.2, size * 1.08, v ? '#1b1405' : INK, alpha, 'center', 700)
@@ -409,6 +416,7 @@ export function paint(g: CanvasRenderingContext2D, W: number, H: number, plan: P
     const [l, r, t, m, b, d] = [x + w * 0.24, x + w * 0.76, y + h * 0.15, y + h * 0.5, y + h * 0.85, w * 0.055]
     const bars: Record<string, [Pt, Pt]> = { a: [[l, t], [r, t]], b: [[r, t], [r, m]], c: [[r, m], [r, b]], d: [[l, b], [r, b]], e: [[l, m], [l, b]], f: [[l, t], [l, m]], g: [[l, m], [r, m]] }
     for (const o of p.circuit.outs) {
+      if (!bars[o.name]) continue
       const [[x0, y0], [x1, y1]] = bars[o.name]
       const v = clock.see({ net: s.nets.get(o.from)!.net, late: s.till.get(o.from)! })
       const flat = y0 === y1
