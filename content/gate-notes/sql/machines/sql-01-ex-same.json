@@ -1,0 +1,47 @@
+{
+  "kind": "sql",
+  "view": "story/tell",
+  "title": "Two columns called name",
+  "hint": "The answer may hold a name twice. A table may not.",
+  "data": {
+    "db": "college",
+    "asks": {
+      "both": "SELECT name, dept_id AS name FROM student WHERE roll <= 3 ORDER BY roll"
+    },
+    "steps": [
+      {
+        "title": "Two headings, one word",
+        "text": "An answer is only shown, so PostgreSQL does not mind.",
+        "show": [
+          {
+            "of": "both",
+            "name": "the answer",
+            "lit": {
+              "name": "now",
+              "name+1": "now"
+            }
+          }
+        ],
+        "sql": "SELECT name, dept_id AS name\nFROM student\nWHERE roll <= 3",
+        "lit": [
+          "name",
+          "AS name"
+        ]
+      },
+      {
+        "title": "But who is meant by “name”?",
+        "text": "A program that reads the answer by its headings gets one of the two. Give each column a name of its own.",
+        "show": [
+          {
+            "of": "both",
+            "name": "the answer",
+            "lit": {
+              "name": "now",
+              "name+1": "bad"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,446 @@
+[
+  {
+    "id": "nx-sql-01-01-s01",
+    "title": "Look at a table",
+    "level": "easy",
+    "db": "college",
+    "tags": [
+      "Whole table"
+    ],
+    "ask": "Print the whole table `department`: every column and every row.",
+    "start": "SELECT *\nFROM student;",
+    "hints": [
+      "The star means “all columns”. Which word says from which table?",
+      "Change only the name after `FROM`."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT *\nFROM department;",
+        "name": "With SELECT"
+      },
+      {
+        "sql": "TABLE department;",
+        "name": "The short form",
+        "note": "PostgreSQL and MySQL 8 also know `TABLE name`. It means the same."
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT * FROM student",
+        "why": "This prints the students. The name after `FROM` says which table is read."
+      },
+      {
+        "sql": "SELECT dept_id, name FROM department",
+        "why": "One column is missing. `*` takes them all."
+      }
+    ],
+    "cases": [
+      {
+        "name": "a new department",
+        "sql": "INSERT INTO department VALUES ('AR', 'Architecture', 'Block F');"
+      },
+      {
+        "name": "a building with two departments",
+        "sql": "UPDATE department SET building = 'Block A' WHERE dept_id = 'EE';"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-01-01-s02",
+    "title": "Can the name be the key?",
+    "level": "easy",
+    "db": "college",
+    "tags": [
+      "Keys"
+    ],
+    "ask": "Compare the number of rows of `student` with the number of **different** names. Print both in one row: `count(*)`, then `count(DISTINCT name)`.\n\nIf the second number is smaller, the name cannot be a key.",
+    "start": "SELECT count(*), count(DISTINCT roll)\nFROM student;",
+    "hints": [
+      "The query in the editor already does this, for another column.",
+      "Change `roll` to `name`."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT count(*), count(DISTINCT name)\nFROM student;"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT count(*), count(DISTINCT roll) FROM student",
+        "why": "This tests `roll`. The two numbers are equal, because `roll` is the key."
+      },
+      {
+        "sql": "SELECT count(DISTINCT name), count(*) FROM student",
+        "why": "The numbers are right, but in the other order."
+      }
+    ],
+    "cases": [
+      {
+        "name": "a third Ravi",
+        "sql": "INSERT INTO student VALUES (20, 'Ravi', 'CS', 1, 7.0);"
+      },
+      {
+        "name": "all names different",
+        "sql": "UPDATE student SET name = 'Rahul' WHERE roll = 7;"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-01-01-s03",
+    "title": "Test a pair of columns",
+    "level": "medium",
+    "db": "college",
+    "tags": [
+      "Keys"
+    ],
+    "ask": "Is one column enough to name a row of `enrolled`? Print four numbers in one row: the number of rows, the number of different `roll`, the number of different `course_id`, and the number of different pairs `(roll, course_id)`.",
+    "hints": [
+      "Three of them have the form `count(DISTINCT …)`.",
+      "PostgreSQL counts pairs when both columns stand in brackets: `count(DISTINCT (a, b))`."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT count(*),\n       count(DISTINCT roll),\n       count(DISTINCT course_id),\n       count(DISTINCT (roll, course_id))\nFROM enrolled;"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT count(*), count(roll), count(course_id), count(*) FROM enrolled",
+        "why": "`count(roll)` counts all rows in which `roll` is not `NULL`. Repeated values are left out only with `DISTINCT`."
+      },
+      {
+        "sql": "SELECT count(*), count(DISTINCT roll), count(DISTINCT course_id), count(DISTINCT roll) * count(DISTINCT course_id) FROM enrolled",
+        "why": "The product counts all pairs that are possible, not those that stand in the table."
+      }
+    ],
+    "cases": [
+      {
+        "name": "one more course for student 7",
+        "sql": "INSERT INTO enrolled VALUES (7, 'C1', 60);"
+      },
+      {
+        "name": "nobody is enrolled",
+        "sql": "DELETE FROM enrolled;"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-01-01-s04",
+    "title": "A new course",
+    "level": "medium",
+    "db": "college",
+    "tags": [
+      "Foreign keys"
+    ],
+    "ask": "Add one row to `course`: the course `C7`, with the title `Compilers`, of the department `CS`, with 4 credits. Nobody teaches it yet.",
+    "start": "INSERT INTO course (course_id, title, dept_id, credits, teacher_id)\nVALUES ('C7', 'Compilers', …);",
+    "probe": "SELECT * FROM course ORDER BY course_id",
+    "hints": [
+      "The values stand in the same order as the columns. Texts are in single quotes, numbers are not.",
+      "“Nobody yet” is not a text. Which word means “not known”?"
+    ],
+    "solutions": [
+      {
+        "sql": "INSERT INTO course (course_id, title, dept_id, credits, teacher_id)\nVALUES ('C7', 'Compilers', 'CS', 4, NULL);",
+        "name": "NULL written out"
+      },
+      {
+        "sql": "INSERT INTO course (course_id, title, dept_id, credits)\nVALUES ('C7', 'Compilers', 'CS', 4);",
+        "name": "The column left out",
+        "note": "A column that is not named gets its default value, here `NULL`."
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "INSERT INTO course (course_id, title, dept_id, credits, teacher_id) VALUES ('C7', 'Compilers', 'CS', 4, 'T1')",
+        "why": "This says that Meera (T1) teaches the course. Nobody does yet: use `NULL`."
+      },
+      {
+        "sql": "INSERT INTO course (course_id, title, dept_id, credits, teacher_id) VALUES ('C7', 'Compilers', 'EE', 4, NULL)",
+        "why": "The course belongs to `CS`."
+      }
+    ],
+    "cases": [
+      {
+        "name": "another new course stands there already",
+        "sql": "INSERT INTO course VALUES ('C8', 'Graphics', 'CS', 3, 'T2');"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-01-01-s05",
+    "title": "Which column still can be a key?",
+    "level": "hard",
+    "db": "company",
+    "tags": [
+      "Keys"
+    ],
+    "ask": "For the table `emp`, print one row with five answers, each `true` or `false`: are all values **different** in `emp_id`, `name`, `salary`, `hired`, and in the pair `(dept_id, name)`?",
+    "hints": [
+      "A test is a value too: `SELECT 2 = 2` prints true.",
+      "All values are different when the number of rows equals the number of different values.",
+      "Write `count(*) = count(DISTINCT emp_id)`, and so on for the others."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT count(*) = count(DISTINCT emp_id),\n       count(*) = count(DISTINCT name),\n       count(*) = count(DISTINCT salary),\n       count(*) = count(DISTINCT hired),\n       count(*) = count(DISTINCT (dept_id, name))\nFROM emp;"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT count(*) = count(emp_id), count(*) = count(name), count(*) = count(salary), count(*) = count(hired), count(*) = count(name) FROM emp",
+        "why": "Without `DISTINCT` you only learn that no value is missing. Equal salaries are not noticed."
+      },
+      {
+        "sql": "SELECT count(*) = count(DISTINCT emp_id), count(*) = count(DISTINCT name), count(*) = count(DISTINCT salary), count(*) = count(DISTINCT hired), count(*) = count(DISTINCT dept_id) FROM emp",
+        "why": "The last test needs the pair: `(dept_id, name)` in brackets."
+      }
+    ],
+    "cases": [
+      {
+        "name": "a second Dev, in another department",
+        "sql": "INSERT INTO emp VALUES (11, 'Dev', 20, 3, 70000, '2024-01-01');"
+      },
+      {
+        "name": "a second Dev in the same department",
+        "sql": "INSERT INTO emp VALUES (12, 'Dev', 10, 1, 71000, '2024-01-02');"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-01-02-s01",
+    "title": "The phone list of the canteen",
+    "level": "easy",
+    "db": "company",
+    "tags": [
+      "Columns"
+    ],
+    "ask": "Print `name` and `dept_id` of every employee, in this order. Nothing else may leave the table.",
+    "hints": [
+      "Write the two columns after `SELECT`, with a comma between them."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT name, dept_id\nFROM emp;"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT * FROM emp",
+        "why": "The star also prints the salary. Name the two columns."
+      },
+      {
+        "sql": "SELECT dept_id, name FROM emp",
+        "why": "The columns come in the order in which you write them: first `name`."
+      },
+      {
+        "sql": "SELECT DISTINCT name, dept_id FROM emp",
+        "why": "Two people of one department may have the same name. `DISTINCT` makes one line of them."
+      }
+    ],
+    "cases": [
+      {
+        "name": "two people called Dev in one department",
+        "sql": "INSERT INTO emp VALUES (11, 'Dev', 10, 2, 50000, '2024-01-01');"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-01-02-s02",
+    "title": "Two raises",
+    "level": "easy",
+    "db": "company",
+    "tags": [
+      "Computed columns"
+    ],
+    "ask": "Every salary goes up by 10 percent, and then everybody gets 500 more. Print `name` and the new salary with the heading `new_salary`.",
+    "hints": [
+      "10 percent more is the salary times 1.1.",
+      "First multiply, then add: `salary * 1.1 + 500`."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT name, salary * 1.1 + 500 AS new_salary\nFROM emp;"
+      },
+      {
+        "sql": "SELECT name, salary + salary * 0.1 + 500 AS new_salary\nFROM emp;",
+        "name": "The raise as a sum"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT name, (salary + 500) * 1.1 AS new_salary FROM emp",
+        "why": "Here the 500 also grow by 10 percent. They are added at the end."
+      },
+      {
+        "sql": "SELECT name, salary + 10 + 500 AS new_salary FROM emp",
+        "why": "That adds 10 rupees, not 10 percent."
+      }
+    ],
+    "cases": [
+      {
+        "name": "a salary of 0",
+        "sql": "UPDATE emp SET salary = 0 WHERE emp_id = 10;"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-01-02-s03",
+    "title": "Where are our departments?",
+    "level": "easy",
+    "db": "company",
+    "tags": [
+      "DISTINCT"
+    ],
+    "ask": "Print each `city` in which the company has a department, once.",
+    "hints": [
+      "Pune stands twice in `dept`.",
+      "One word after `SELECT` removes repeated rows."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT DISTINCT city\nFROM dept;"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT city FROM dept",
+        "why": "Two departments are in Pune, so Pune comes twice."
+      },
+      {
+        "sql": "SELECT DISTINCT name, city FROM dept",
+        "why": "`DISTINCT` compares the whole row. With the name in it, no two rows are equal."
+      }
+    ],
+    "cases": [
+      {
+        "name": "all departments in one city",
+        "sql": "UPDATE dept SET city = 'Pune';"
+      },
+      {
+        "name": "no departments",
+        "sql": "DELETE FROM works_on; DELETE FROM project; DELETE FROM emp; DELETE FROM dept;"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-01-02-s04",
+    "title": "Which year sits in which department?",
+    "level": "medium",
+    "db": "college",
+    "tags": [
+      "DISTINCT"
+    ],
+    "ask": "Print all **different** combinations of `dept_id` and `year` of the students. A missing department counts as a value of its own.",
+    "hints": [
+      "Two columns, and each pair once."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT DISTINCT dept_id, year\nFROM student;"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT dept_id, year FROM student",
+        "why": "Asha and Ravi are both in CS and in year 2, so this pair comes twice."
+      },
+      {
+        "sql": "SELECT DISTINCT dept_id, year FROM student WHERE dept_id IS NOT NULL",
+        "why": "Zoya has no department, but the question wants this combination as well."
+      },
+      {
+        "sql": "SELECT DISTINCT dept_id, year, name FROM student",
+        "why": "One column too many: with the name, the pairs are no longer compared alone."
+      }
+    ],
+    "cases": [
+      {
+        "name": "two students without a department in one year",
+        "sql": "INSERT INTO student VALUES (20, 'Meena', NULL, 1, 7.0);"
+      },
+      {
+        "name": "everybody in one year and department",
+        "sql": "UPDATE student SET dept_id = 'CS', year = 1;"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-01-02-s05",
+    "title": "A sentence for each course",
+    "level": "medium",
+    "db": "college",
+    "tags": [
+      "Text"
+    ],
+    "ask": "Print one text for each course, like `Databases (4 credits)`, under the heading `line`.",
+    "hints": [
+      "`||` puts two texts together.",
+      "A fixed piece of text stands in single quotes: `' ('`.",
+      "Four pieces: the title, `' ('`, the credits, `' credits)'`."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT title || ' (' || credits || ' credits)' AS line\nFROM course;",
+        "name": "With ||"
+      },
+      {
+        "sql": "SELECT concat(title, ' (', credits, ' credits)') AS line\nFROM course;",
+        "name": "With concat",
+        "note": "In MySQL only this one works by default: there `||` means OR."
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT title || '(' || credits || ' credits)' AS line FROM course",
+        "why": "The space before the bracket is missing. In a text every space counts."
+      },
+      {
+        "sql": "SELECT title, credits FROM course",
+        "why": "The question wants one column with one text, not two columns."
+      }
+    ],
+    "cases": [
+      {
+        "name": "a new course",
+        "sql": "INSERT INTO course VALUES ('C9', 'Logic', 'CS', 1, NULL);"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-01-02-s06",
+    "title": "Hours in days",
+    "level": "hard",
+    "db": "company",
+    "tags": [
+      "Computed columns",
+      "DISTINCT"
+    ],
+    "ask": "A working day has 8 hours. Print, each once, the **different** values that `hours / 8` can have in `works_on`, **with the part after the point**, under the heading `days`.",
+    "hints": [
+      "Try `SELECT 20 / 8` first. What happened to the half?",
+      "If one of the two numbers has a point, the part after it is kept: `hours / 8.0`."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT DISTINCT hours / 8.0 AS days\nFROM works_on;"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT DISTINCT hours / 8 AS days FROM works_on",
+        "why": "Two whole numbers give a whole number in PostgreSQL: 20 / 8 is 2. Write `8.0`."
+      },
+      {
+        "sql": "SELECT hours / 8.0 AS days FROM works_on",
+        "why": "20 and 30 hours stand there several times. The question wants each value once."
+      }
+    ],
+    "cases": [
+      {
+        "name": "everybody works 20 hours",
+        "sql": "UPDATE works_on SET hours = 20;"
+      }
+    ]
+  }
+]

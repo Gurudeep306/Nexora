@@ -1,0 +1,437 @@
+[
+  {
+    "id": "nx-sql-01-01-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "`result(roll, subject, exam, marks)` keeps the marks of each student in each subject, for the mid-term and for the final exam. What is one row?",
+    "options": [
+      {
+        "l": "A",
+        "t": "One student"
+      },
+      {
+        "l": "B",
+        "t": "One student in one subject"
+      },
+      {
+        "l": "C",
+        "t": "One student in one subject in one exam"
+      },
+      {
+        "l": "D",
+        "t": "One exam"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "Read a row aloud: “roll 5, in Maths, in the mid-term, has 71 marks.” Take one part away and the marks could mean two things.",
+      "Student 5 has a row for each subject and each exam, so (A) and (B) would have several rows for one thing."
+    ],
+    "concept": "One row is the smallest thing its facts are about.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "A student in one subject has two rows: the mid-term and the final exam."
+      }
+    ],
+    "blocks": [
+      "fig-grain",
+      "trick-aloud"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-01-01-q02",
+    "type": "NAT",
+    "marks": 1,
+    "text": "40 students each take 5 subjects. `result(roll, subject, exam, marks)` has one row for each student, subject and exam. There are 2 exams and nobody was absent. How many rows are there?",
+    "answer": 400,
+    "solution": [
+      "One row stands for one student in one subject in one exam.",
+      "$40 \\times 5 \\times 2 = 400$."
+    ],
+    "concept": "Rows = the number of things one row stands for.",
+    "common_wrong": [
+      {
+        "answer": 200,
+        "why": "That forgets the second exam. Each student and subject has two rows."
+      }
+    ],
+    "blocks": [
+      "ex-grain",
+      "ex-count-rows"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-01-01-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "In the rows of a table `t` you see that all values of the column `x` are different. What follows **for certain**?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`x` is the key of `t`"
+      },
+      {
+        "l": "B",
+        "t": "`x` has not been ruled out as a key"
+      },
+      {
+        "l": "C",
+        "t": "No later row can repeat a value of `x`"
+      },
+      {
+        "l": "D",
+        "t": "The rows seen today do not break the rule “`x` is a key”"
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "solution": [
+      "A key is a rule about all rows, also those that come tomorrow. The rows of today can break the rule, but they cannot prove it.",
+      "So (B) and (D) are right. (A) and (C) would need the rule to be declared, as with `PRIMARY KEY`."
+    ],
+    "concept": "Rows can disprove a key, never prove it.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Two people with one name may arrive tomorrow. Then `x` was never a key."
+      }
+    ],
+    "blocks": [
+      "fig-key",
+      "ex-cand"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-01-01-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`r(a, b, c)` holds the rows (1, 1, 4), (1, 2, 4), (2, 1, 5), (2, 2, 5). How many of the sets {a}, {b}, {c}, {a, b}, {a, c}, {b, c} can still be a key?",
+    "answer": 2,
+    "solution": [
+      "One column: a, b and c each repeat a value.",
+      "(a, b): 1·1, 1·2, 2·1, 2·2, all different. (b, c): 1·4, 2·4, 1·5, 2·5, all different.",
+      "(a, c): 1·4 comes twice. So 2 sets are left."
+    ],
+    "concept": "Test each set: do two rows agree in all its columns?",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "(a, c) fails: the first two rows both hold 1 and 4."
+      }
+    ],
+    "blocks": [
+      "ex-cand",
+      "trick-different"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-01-01-q05",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "`student.dept_id` is a foreign key to `department.dept_id`. Which row can **not** be in `student`?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Two students with `dept_id` CS"
+      },
+      {
+        "l": "B",
+        "t": "A student with `dept_id` NULL"
+      },
+      {
+        "l": "C",
+        "t": "A student with `dept_id` XX, when `department` has no XX"
+      },
+      {
+        "l": "D",
+        "t": "The only student of ME"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "A foreign key value must exist as a key in the other table, or be `NULL`.",
+      "XX exists nowhere, so (C) is refused. Many rows may hold the same value, so (A) is fine."
+    ],
+    "concept": "A foreign key holds an existing key, or NULL.",
+    "common_wrong": [
+      {
+        "answer": "B",
+        "why": "`NULL` is allowed unless the column is also declared `NOT NULL`."
+      }
+    ],
+    "blocks": [
+      "fig-point",
+      "ex-refuse"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-01-01-q06",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "`emp(eid PRIMARY KEY, name, boss REFERENCES emp)`. `emp` holds (1, Anu, NULL), (2, Ben, 1), (3, Cho, 2). Which statements are refused?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`DELETE FROM emp WHERE eid = 3`"
+      },
+      {
+        "l": "B",
+        "t": "`DELETE FROM emp WHERE eid = 2`"
+      },
+      {
+        "l": "C",
+        "t": "`INSERT INTO emp VALUES (4, 'Dia', 3)`"
+      },
+      {
+        "l": "D",
+        "t": "`INSERT INTO emp VALUES (3, 'Dia', 1)`"
+      }
+    ],
+    "answer": [
+      "B",
+      "D"
+    ],
+    "solution": [
+      "(A): nobody has boss 3, so Cho may go. (B): Cho points at 2, so this is refused.",
+      "(C): 4 is new and 3 exists. (D): the key 3 is taken."
+    ],
+    "concept": "A row may go only when nothing points at it; a key may be used only once.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "3 is a key of the same table, and that is all a foreign key asks for."
+      }
+    ],
+    "blocks": [
+      "ex-self",
+      "ex-refuse"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-01-02-q01",
+    "type": "NAT",
+    "marks": 1,
+    "text": "`t(a, b, c)` has 50 rows; `a` is the key. How many **values** (rows × columns) does `SELECT b, c, b + c FROM t` print?",
+    "answer": 150,
+    "solution": [
+      "SELECT does not remove rows: 50 come out, also when some are equal.",
+      "Three columns are asked for: `b`, `c` and the sum. $50 \\times 3 = 150$."
+    ],
+    "concept": "SELECT sets the columns, FROM the rows.",
+    "common_wrong": [
+      {
+        "answer": 100,
+        "why": "The sum is a column too, although the table does not have it."
+      }
+    ],
+    "blocks": [
+      "fig-compute",
+      "trick-wide"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-01-02-q02",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "What does `SELECT name city FROM customer` print?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Two columns, `name` and `city`"
+      },
+      {
+        "l": "B",
+        "t": "One column with the names, called `city`"
+      },
+      {
+        "l": "C",
+        "t": "One column with the cities, called `name`"
+      },
+      {
+        "l": "D",
+        "t": "An error, because the comma is missing"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "Between two words without a comma stands an invisible `AS`.",
+      "So the column `name` is printed under the heading `city`."
+    ],
+    "concept": "A missing comma makes an alias.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "The query is correct SQL. That is why the mistake is so hard to see."
+      }
+    ],
+    "blocks": [
+      "ex-comma"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-01-02-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Which statements about `SELECT DISTINCT x, y FROM r` are true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "Two rows of the answer may have the same `x`"
+      },
+      {
+        "l": "B",
+        "t": "It has at least as many rows as `SELECT DISTINCT x FROM r`"
+      },
+      {
+        "l": "C",
+        "t": "It has fewer rows than `r`"
+      },
+      {
+        "l": "D",
+        "t": "If `x` is the key of `r`, `DISTINCT` changes nothing"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "DISTINCT compares the pairs. (1, 5) and (1, 6) both stay, so (A) is true.",
+      "Each `x` stands in at least one pair, so (B) is true.",
+      "If all pairs are different, no row goes: (C) is false. A key makes all pairs different: (D) is true."
+    ],
+    "concept": "DISTINCT compares whole rows of the answer.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "When nothing is repeated, the answer has exactly as many rows as `r`."
+      }
+    ],
+    "blocks": [
+      "ex-two",
+      "fig-distinct"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-01-02-q04",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`r(x, y)` holds (1, 1), (1, 2), (1, 2), (NULL, 2), (NULL, 2), (2, NULL). How many rows has `SELECT DISTINCT x, y FROM r`?",
+    "answer": 4,
+    "solution": [
+      "Different pairs: (1, 1), (1, 2), (NULL, 2), (2, NULL).",
+      "For DISTINCT two NULLs are alike, so (NULL, 2) stays once."
+    ],
+    "concept": "DISTINCT treats NULLs as the same.",
+    "common_wrong": [
+      {
+        "answer": 5,
+        "why": "That keeps (NULL, 2) twice, as if the two NULLs were different. DISTINCT puts them together."
+      }
+    ],
+    "blocks": [
+      "fig-distinct",
+      "ex-count-distinct"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-01-02-q05",
+    "type": "MCQ",
+    "marks": 2,
+    "text": "`emp` has 6 rows. How many rows has `SELECT 'x' FROM emp`, and how many `SELECT DISTINCT 'x' FROM emp`?",
+    "options": [
+      {
+        "l": "A",
+        "t": "1 and 1"
+      },
+      {
+        "l": "B",
+        "t": "6 and 1"
+      },
+      {
+        "l": "C",
+        "t": "6 and 6"
+      },
+      {
+        "l": "D",
+        "t": "An error: no column is named"
+      }
+    ],
+    "answer": "B",
+    "solution": [
+      "FROM hands over 6 rows. For each of them the text `x` is printed: 6 rows.",
+      "All six are equal, so DISTINCT leaves 1."
+    ],
+    "concept": "One output row for each input row, whatever SELECT prints.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "Without DISTINCT, equal rows stay. Nothing puts the six together."
+      }
+    ],
+    "blocks": [
+      "ex-const",
+      "fig-distinct"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-01-02-q06",
+    "type": "MSQ",
+    "marks": 1,
+    "text": "Which of these run without an error?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`SELECT 3 + 4`"
+      },
+      {
+        "l": "B",
+        "t": "`SELECT name AS \"full name\" FROM student`"
+      },
+      {
+        "l": "C",
+        "t": "`SELECT name AS full name FROM student`"
+      },
+      {
+        "l": "D",
+        "t": "`SELECT name, name FROM student`"
+      }
+    ],
+    "answer": [
+      "A",
+      "B",
+      "D"
+    ],
+    "solution": [
+      "(A): without FROM there is one row. (B): a name with a space stands in double quotes.",
+      "(C): after `full` the word `name` makes no sense. (D): the same column may be printed twice."
+    ],
+    "concept": "A heading with a space needs double quotes.",
+    "common_wrong": [
+      {
+        "answer": "C",
+        "why": "Without quotes the heading ends at the space, and the next word is a syntax error."
+      }
+    ],
+    "blocks": [
+      "ex-quotes",
+      "ex-same"
+    ],
+    "source": "nexora"
+  }
+]

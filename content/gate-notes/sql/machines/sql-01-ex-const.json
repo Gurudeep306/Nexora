@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "A constant for each row",
+  "hint": "No column of teacher is named, and still the number of rows is that of teacher.",
+  "data": {
+    "db": "college",
+    "sql": "SELECT 1 AS one, 'hello' AS word\nFROM teacher"
+  }
+}

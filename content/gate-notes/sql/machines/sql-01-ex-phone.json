@@ -1,0 +1,27 @@
+{
+  "kind": "sql",
+  "view": "change/script",
+  "title": "One phone in the family",
+  "hint": "The rule that looked right on Monday stops a real customer on Tuesday.",
+  "data": {
+    "setup": "CREATE TABLE customer (phone text PRIMARY KEY, name text);\nINSERT INTO customer VALUES ('98400', 'Aman'), ('98411', 'Bina');",
+    "script": [
+      "INSERT INTO customer\nVALUES ('98400', 'Ravi');",
+      "UPDATE customer SET phone = '98777'\nWHERE name = 'Aman';"
+    ],
+    "watch": {
+      "customer": "SELECT * FROM customer ORDER BY name"
+    },
+    "start": "The shop uses the phone number as the key. So far all numbers are different.",
+    "say": [
+      [
+        "Aman’s son wants an account",
+        "He has the same phone at home. The key says no, although he is a new customer."
+      ],
+      [
+        "And numbers change",
+        "Aman has a new number. Every old bill that says 98400 now points at nobody."
+      ]
+    ]
+  }
+}

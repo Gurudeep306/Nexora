@@ -3325,7 +3325,8 @@
           "reason": "A, B and C are all false."
         }
       ],
-      "verification": "`CREATE TABLE t(x int, x int)` is rejected by SQL engines. `SELECT x FROM t` returns duplicate values."
+      "verification": "`CREATE TABLE t(x int, x int)` is rejected by SQL engines. `SELECT x FROM t` returns duplicate values.",
+      "shortcut": "Look for one case that breaks each claim. `SELECT dept` over two people of one department prints it twice, so (A) is false. A new table has no index and can be read, so (B) is false. `CREATE TABLE t (x int, x int)` is refused, so (C) is false.\n\n- **Works when:** a claim says “always”, “never” or “not without”.\n- **Fails when:** (C) speaks of the **answer** of a query. There two columns may share a name."
     },
     "cse-1999-b-51-1": {
       "approach": "Look for a hidden assumption. To get $xRx$ the proof needs some $y$ with $xRy$, and nothing guarantees that such a $y$ exists.",
