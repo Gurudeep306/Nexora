@@ -18,6 +18,7 @@ const KINDS: Record<string, ComponentType<{ spec: never }>> = {
   computer: lazy(() => import('./computer/ComputerFigure.tsx').then((m) => ({ default: m.ComputerFigure }))),
   system: lazy(() => import('./system/SystemFigure.tsx').then((m) => ({ default: m.SystemFigure }))),
   sql: lazy(() => import('./sql/SqlFigure.tsx').then((m) => ({ default: m.SqlFigure }))),
+  chip: lazy(() => import('./chip/ChipFigure.tsx').then((m) => ({ default: m.ChipFigure }))),
   grammar: lazy(() => import('./grammars/GrammarFigure.tsx').then((m) => ({ default: m.GrammarFigure }))),
 }
 

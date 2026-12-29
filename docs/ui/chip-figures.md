@@ -1,0 +1,58 @@
+# Digital Logic figures: circuits you can go into
+
+One live circuit. The reader taps switches, follows each change along the wires, and zooms in: the circuit, a gate, the smaller gates in it, its transistors, the
+silicon of one transistor. Nothing is recorded. Code: `client/src/motion/chip/`. The plan of the course: [`docs/gate/dl/LIVE.md`](../gate/dl/LIVE.md).
+
+**Look first:** `npm run client:dev`, then `/viz-lab?machine=dl/dl-02-gates` and `/viz-lab?machine=dl/dl-02-glitch`. A **new** figure file shows up only after the dev
+server is started again.
+
+## A figure file
+
+```json
+{ "kind": "chip", "title": "A circuit that you can work.", "hint": "Tap a gate to go inside.", "own": true,
+  "circuits": [{ "name": "AB + C'", "made": "F = AB + C'", "start": "101" }] }
+```
+
+It lies in `content/gate-notes/dl/machines/dl-NN-name.json` and is shown with `:::machine{#fig-name spec="dl-NN-name" depth="quick"}`. The file holds **no** positions,
+no truth tables and no counts: they are worked out from the formula. The notes build refuses a file with a formula that cannot be read.
+
+| Field | Does |
+|---|---|
+| `circuits` | The choices: `name`, `made` (the formula), `start` (the switches at first, in the order of the letters) |
+| `own: true` | The reader may write a formula |
+| `forms` | `plain`, `nand`, `nor`: the same function from one kind of gate, translated gate by gate |
+| `rows` | Instead of circuits: `{ "vars": "ABC", "ones": [2, 3] }`. The reader taps the column F, and the circuit follows as products of the 1s or sums of the 0s |
+| `same: true` | Two lamps are compared in every row. Rows that differ are red |
+| `apart: true` | The two circuits share no gate, even where they could |
+| `wave` | `{ "span": 12 }`: every signal over time, under the circuit |
+| `delays` | Gate times other than 1, such as `{ "xor": 2 }` |
+| `plays` | The switches that move while the figure plays by itself. Without it: all rows in turn |
+
+**Formulas:** letters side by side for AND, `+` OR, `'` NOT, `^` XOR, `~` XNOR, and `and( ) or( ) nand( ) nor( ) xor( ) xnor( ) not( ) buf( )` for one gate exactly as
+written. Several, separated by `;`, may use each other; the names that nothing uses are the lamps. At most 5 switches, 8 inputs to a gate and 28 gates.
+
+## How it works
+
+| File | Holds |
+|---|---|
+| `net.ts` | Formula to gates, other forms, truth table, what is inside a gate |
+| `clock.ts` | The circuit in time. A gate takes one unit, wire included; the gates inside it share that unit. Glitches come out by themselves |
+| `place.ts` | Columns of gates and square wires on tracks. Two signals never share a piece of the way |
+| `cmos.ts` | The transistors of NOT, NAND and NOR up to 4 inputs. All other gates are made of these |
+| `scene.ts` | Which place lies where, at any depth. A path such as `g2/g1#n0` is transistor `n0` in gate `g1` of gate `g2` |
+| `say.ts` | The sentence for what is in view |
+| `paint.ts` | The drawing on a canvas. A gate opens as soon as it is large enough on the screen |
+| `ChipFigure.tsx` | Switches, table, path, gestures, keyboard |
+
+- **A new block** (adder, multiplexer, flip-flop) is a gate with something `inside`. Teach it to `net.ts`, and zooming, timing and the sentence follow.
+- Colour means one thing: yellow is 1, grey is 0. Copper pads are where wires are soldered on. Do not add others.
+- The drawing is always dark, in light mode too, as in the COA and OS courses.
+- On a phone: one finger scrolls the page while the whole circuit is in view and moves the drawing when it is zoomed in; two fingers zoom. Every place can also be
+  reached with the keyboard, through the buttons that a screen reader finds.
+- XOR is drawn as four NAND gates, 16 transistors. Real chips also use smaller ones, so the text says "here".
+
+**Checks** (`tests/chip-figures.test.js`): 600 random formulas in three forms, and circuits in time, against a second engine (`content/gate-notes/_checks/dl/_chip_vectors.py`);
+every gate against its inside down to the transistors; 500 layouts for overlaps; every place in every figure; and what the lessons say about the figures. When a lesson
+makes a new claim about a figure, add it to the last test.
+
+Drawn after the common symbols of IEEE 91 (the distinctive shapes) and the standard static CMOS gates. No code or picture was taken from elsewhere.

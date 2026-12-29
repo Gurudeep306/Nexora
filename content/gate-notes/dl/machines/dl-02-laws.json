@@ -1,0 +1,35 @@
+{
+ "kind": "chip",
+ "title": "Both sides of a law, built and compared.",
+ "hint": "F is the left side, G the right side. They share the switches.",
+ "same": true,
+ "apart": true,
+ "own": true,
+ "circuits": [
+  {
+   "name": "Absorption",
+   "made": "F = A + AB; G = A",
+   "start": "01"
+  },
+  {
+   "name": "Redundant literal",
+   "made": "F = A + A'B; G = A + B",
+   "start": "01"
+  },
+  {
+   "name": "Distributive",
+   "made": "F = A + BC; G = (A+B)(A+C)",
+   "start": "011"
+  },
+  {
+   "name": "De Morgan",
+   "made": "F = (A+B)'; G = A'B'",
+   "start": "00"
+  },
+  {
+   "name": "Not a law",
+   "made": "F = A ^ AB; G = A",
+   "start": "11"
+  }
+ ]
+}
