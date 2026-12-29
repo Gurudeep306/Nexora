@@ -920,6 +920,20 @@ async function build(opts = {}) {
   // Every lesson of every subject, for links and prerequisites.
   const lessonIndex = new Map(); // "subject/lesson" → lesson
   for (const s of subjects) for (const l of s.lessons) lessonIndex.set(`${s.id}/${l.fm.id}`, l);
+  for (const s of subjects) {
+    const seen = new Set();
+    for (const ch of s.chapters) {
+      if (ch.shared && s.lessons.some((l) => l.chapterId === ch.id)) report.error(ch.shared[0]?.file ?? s.dir, 1, "a chapter holds its own lessons or shared ones, not both");
+      ch.shared = ch.shared?.filter(({ ref, file, line }) => {
+        if (seen.has(ref)) report.error(file, line, `"${ref}" is shared twice in this subject`);
+        else if (ref.startsWith(`${s.id}/`)) report.error(file, line, `"${ref}" is this subject's own lesson`);
+        else if (lessonIndex.has(ref)) return seen.add(ref);
+        // While the subject is being written, a lesson that another thread still writes is left out.
+        else (s.meta.status === "published" ? report.error : report.warn).call(report, file, line, `shared lesson "${ref}" does not exist`);
+        return false;
+      });
+    }
+  }
   const practiceIndex = new Map(); // question id → { subject, q }
   for (const s of subjects) for (const q of s.practice) practiceIndex.set(q.id, { subject: s, q });
   const solveIndex = new Map(subjects.flatMap((s) => s.problems.map((p) => [p.id, s])));
@@ -1191,6 +1205,7 @@ async function build(opts = {}) {
         title: ch.title,
         ...(ch.summary ? { summary: ch.summary } : {}),
         lessons: s.lessons.filter((l) => l.chapterId === ch.id).map((l) => l.fm.id),
+        ...(ch.shared?.length ? { shared: ch.shared.map((x) => x.ref) } : {}),
       })),
       lessons,
       practice,
@@ -1404,7 +1419,12 @@ function loadSubject(dir, id, ctx) {
     if (fs.existsSync(chMetaFile)) {
       const j = readJson(chMetaFile, report);
       if (j) {
-        for (const k of Object.keys(j.value || {})) if (!["title", "summary", "flow"].includes(k)) report.error(chMetaFile, lineOf(j.raw, new RegExp(`"${k}"`)), `${k} is not a known field (title, summary, flow)`);
+        for (const k of Object.keys(j.value || {})) if (!["title", "summary", "flow", "shared"].includes(k)) report.error(chMetaFile, lineOf(j.raw, new RegExp(`"${k}"`)), `${k} is not a known field (title, summary, flow, shared)`);
+        // Lessons of another subject shown as this chapter's: read at their own address, with one progress.
+        if (j.value.shared !== undefined) {
+          if (strList(j.value.shared, 60, 100) && j.value.shared.every((r) => /^[a-z0-9-]+\/[a-z0-9-]+$/.test(r))) chapter.shared = j.value.shared.map((ref) => ({ ref, file: chMetaFile, line: lineOf(j.raw, new RegExp(`"${ref}"`)) }));
+          else report.error(chMetaFile, lineOf(j.raw, /"shared"/), 'shared must be a list of "subject/lesson"');
+        }
         if (j.value.title !== undefined) {
           if (isStr(j.value.title, 80)) chapter.title = j.value.title;
           else report.error(chMetaFile, lineOf(j.raw, /"title"/), "title must be a string");
