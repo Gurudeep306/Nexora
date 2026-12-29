@@ -1,0 +1,8 @@
+{
+ "kind": "system",
+ "view": "virtual/trap",
+ "title": "Who really carries it out?",
+ "wide": true,
+ "hint": "Choose what the guest does, and follow the yellow bar.",
+ "data": {}
+}

@@ -179,6 +179,8 @@ export interface Cell {
   id?: string
   v: string
   tone?: Tone
+  /** The reader can tap it: it sets this control. */
+  tap?: { label: string; set: { key: string; value: string } }
 }
 export interface BitRow {
   id: string

@@ -171,3 +171,35 @@ test('a program that cannot be read is refused in a plain sentence', async () =>
   assert.throws(() => readProgram('A: x = x + y\nB: y = x', true), /two shared variables/);
   assert.throws(() => checkAll(readProgram('A: V(S); repeat\nB: P(S); repeat')), /more states/);
 });
+
+test('page replacement under every rule', async () => {
+  const { run } = await load('rules/pages.ts');
+  const rules = ['fifo', 'lru', 'opt', 'clock', 'enh', 'lfu', 'mfu', 'mru', 'lifo'];
+  const cases = many(900, (i) => {
+    const kinds = 3 + rnd(5);
+    const refs = many(6 + rnd(18), () => rnd(kinds));
+    return { kind: 'replace', refs, n: 1 + rnd(5), rule: rules[i % 9], dirty: many(kinds, (p) => p).filter(() => rnd(2)) };
+  });
+  python(cases).forEach((theirs, i) => {
+    const c = cases[i];
+    const ours = run(c.refs.map((page) => ({ page, write: c.dirty.includes(page) })), c.n, c.rule).seen;
+    assert.deepEqual(ours.map((s) => [s.hit, s.victim ?? null, s.frames.map((f) => f.page)]), theirs, JSON.stringify(c));
+  });
+});
+
+test('working sets, copy on write and thrashing', async () => {
+  const [{ sets }, { start, fork, write }, { simulate, LONG }] = await Promise.all(['rules/window.ts', 'rules/cow.ts', 'rules/crowd.ts'].map(load));
+  const windows = many(150, () => ({ kind: 'window', refs: many(4 + rnd(16), () => rnd(6)), size: 1 + rnd(8) }));
+  python(windows).forEach((theirs, i) => assert.deepEqual(sets(windows[i].refs, windows[i].size).map((g) => [g.set, g.fault]), theirs));
+  const forks = many(150, () => { const n = 1 + rnd(5); return { kind: 'cow', n, moves: many(1 + rnd(9), () => [rnd(2) ? 'p' : 'c', rnd(n)]) }; });
+  python(forks).forEach((theirs, i) => {
+    let s = fork(start(forks[i].n));
+    const said = forks[i].moves.map(([who, page]) => { const r = write(s, who, page); s = r.now; return r.what; });
+    assert.deepEqual({ said, p: s.p.map((e) => e.frame), c: s.c.map((e) => e.frame), frames: s.frames.length }, theirs, JSON.stringify(forks[i]));
+  });
+  const crowds = [4, 7, 8, 12].flatMap((w) => many(12, (k) => ({ kind: 'crowd', n: k + 1, frames: 48, w })));
+  python(crowds).forEach((theirs, i) => {
+    const r = simulate(crowds[i].n, 48, crowds[i].w);
+    assert.deepEqual([r.share, Math.round(r.busy * LONG), Math.round(r.disk * LONG), r.faults], theirs, JSON.stringify(crowds[i]));
+  });
+});
