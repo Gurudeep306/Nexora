@@ -65,7 +65,6 @@
       "lessons": [
         "files-to-databases",
         "three-levels",
-        "inside-a-dbms",
         "entities-attributes",
         "relationships",
         "weak-entities",
@@ -144,6 +143,11 @@
       "syllabus": [
         "gate-cs:db.relational-model-relational-algebra-tupl",
         "gate-cs:db.integrity-constraints"
+      ],
+      "lessons": [
+        "relations",
+        "foreign-keys",
+        "referential-actions"
       ]
     },
     {
@@ -175,6 +179,9 @@
       "xpReward": 50,
       "syllabus": [
         "gate-cs:db.integrity-constraints"
+      ],
+      "lessons": [
+        "keys"
       ]
     },
     {
@@ -201,6 +208,15 @@
       "xpReward": 80,
       "syllabus": [
         "gate-cs:db.relational-model-relational-algebra-tupl"
+      ],
+      "lessons": [
+        "select-project",
+        "set-operations",
+        "writing-queries",
+        "reading-queries",
+        "extended-algebra",
+        "estimating-sizes",
+        "optimisation"
       ]
     },
     {
@@ -232,6 +248,14 @@
       "xpReward": 80,
       "syllabus": [
         "gate-cs:db.relational-model-relational-algebra-tupl"
+      ],
+      "lessons": [
+        "joins",
+        "join-sizes",
+        "outer-joins",
+        "division",
+        "nested-loop-joins",
+        "sort-hash-joins"
       ]
     },
     {
@@ -263,6 +287,11 @@
       "xpReward": 80,
       "syllabus": [
         "gate-cs:db.relational-model-relational-algebra-tupl"
+      ],
+      "lessons": [
+        "tuple-calculus",
+        "for-all",
+        "safe-queries"
       ]
     },
     {
@@ -290,6 +319,10 @@
       "xpReward": 80,
       "syllabus": [
         "gate-cs:db.relational-model-relational-algebra-tupl"
+      ],
+      "lessons": [
+        "life-of-a-query",
+        "reading-explain"
       ]
     },
     {
@@ -454,6 +487,9 @@
       "xpReward": 110,
       "syllabus": [
         "gate-cs:db.normal-forms"
+      ],
+      "lessons": [
+        "first-second-form"
       ]
     },
     {
@@ -489,6 +525,12 @@
       "xpReward": 110,
       "syllabus": [
         "gate-cs:db.normal-forms"
+      ],
+      "lessons": [
+        "third-form",
+        "bcnf",
+        "highest-form",
+        "multivalued"
       ]
     },
     {
@@ -519,6 +561,11 @@
       "xpReward": 110,
       "syllabus": [
         "gate-cs:db.normal-forms"
+      ],
+      "lessons": [
+        "lossless-join",
+        "dependency-preservation",
+        "decomposition"
       ]
     },
     {
@@ -657,6 +704,18 @@
       "xpReward": 140,
       "syllabus": [
         "gate-cs:db.transactions-and-concurrency-control"
+      ],
+      "lessons": [
+        "locks",
+        "two-phase-locking",
+        "deadlocks",
+        "timestamp-ordering",
+        "granularity",
+        "mvcc",
+        "isolation-levels",
+        "replication",
+        "sharding",
+        "consistency"
       ]
     },
     {
@@ -737,7 +796,12 @@
         "disks-and-pages",
         "records-in-blocks",
         "file-organisations",
-        "buffer-manager"
+        "buffer-manager",
+        "external-sorting",
+        "index-kinds",
+        "index-sizes",
+        "hash-indexes",
+        "choosing-indexes"
       ]
     },
     {
@@ -769,6 +833,10 @@
       "xpReward": 170,
       "syllabus": [
         "gate-cs:db.file-organization-indexing-e-g-b-and-b-t"
+      ],
+      "lessons": [
+        "b-trees",
+        "b-tree-deletion"
       ]
     },
     {
@@ -802,6 +870,12 @@
       "xpReward": 170,
       "syllabus": [
         "gate-cs:db.file-organization-indexing-e-g-b-and-b-t"
+      ],
+      "lessons": [
+        "bplus-trees",
+        "bplus-search",
+        "bplus-insertion",
+        "bplus-deletion"
       ]
     }
   ]

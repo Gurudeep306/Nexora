@@ -817,10 +817,10 @@ from a range, since test files run in parallel and a clash fails the run.
   ledger `docs/gate/cn/formulas/NN.json` with its derivation and a worked example (`_checks/cn/formulas.py`). `:::formulas{#id}` and
   `:::tricks{#id}` draw the sheets of a whole subject from the lessons, so nothing is typed twice. The last chapter's
   scene runs the whole syllabus as 23 acts on one network; the course home's map is view `course/map` (step = chapter number).
-- **GATE Databases** (`content/gate-notes/dbms/`; being written, 2026-12; 80 GATE lessons in 15 chapters, 17 extra ones in 5) follows the CN course's bar. The owner's brief, parts and shared-file
-  rules `docs/gate/notes-pipeline/dbms.md`, outline `docs/gate/dbms/OUTLINE.md`, model lesson `closure`. Figures are views in `client/src/motion/database/` on the network stage
+- **GATE Databases** (`content/gate-notes/dbms/`; 2026-12; 87 GATE lessons in 15 chapters, 16 of them shared from SQL; extra chapters 16 up, `scope: beyond`) follows the CN course's bar. The owner's brief, parts and shared-file
+  rules `docs/gate/notes-pipeline/dbms.md`, outline `docs/gate/dbms/OUTLINE.md`, model lesson `files-to-databases`. Figures are views in `client/src/motion/database/` on the network stage
   (`docs/ui/database-figures.md`): rows that move, ER, B+ trees, operator trees, schedules, dependencies. One train booking database for every example
-  (`client/src/sql/data/railway.sql`, run by `scripts/gate-notes/railway.mjs`). SQL is not written there: chapter 6 is the subject `sql`.
+  (`client/src/sql/data/railway.sql`, run by `scripts/gate-notes/railway.mjs`). SQL is not written there: chapter 6 is the subject `sql`. Panel names are shared by all courses on the network stage: pick a free one.
 - **SQL course and editor** (`content/gate-notes/sql/`; being written, hidden until all parts are in). Job book and parts
   `docs/gate/notes-pipeline/sql.md`, outline `docs/gate/sql/OUTLINE.md`, figures, live queries and problems `docs/ui/sql-figures.md`.
   **Never type a result**: PostgreSQL (PGlite, in `client/src/sql/`) answers every figure (`kind: "sql"`), every `:::sql` query and every problem
