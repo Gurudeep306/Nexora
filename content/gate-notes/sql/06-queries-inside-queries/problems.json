@@ -1660,5 +1660,197 @@
     "sql": "UPDATE emp SET dept_id = NULL;"
    }
   ]
+ },
+ {
+  "id": "nx-sql-06-07-s01",
+  "title": "From algebra: one table",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "σ and π"
+  ],
+  "ask": "Write in SQL: $\\pi_{name, city}(\\sigma_{city \\ne \\text{'Mumbai'}}(passenger))$. The result is a **set**: no row twice.",
+  "hints": [
+   "σ is `WHERE`, π is `SELECT`.",
+   "Two passengers may have the same name and live in the same city."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT DISTINCT name, city\nFROM passenger\nWHERE city <> 'Mumbai';"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT name, city FROM passenger WHERE city <> 'Mumbai'",
+    "why": "A second Ravi Kumar from Delhi would give the same row twice. π has no repeats: add `DISTINCT`."
+   },
+   {
+    "sql": "SELECT DISTINCT name, city FROM passenger WHERE city = 'Mumbai'",
+    "why": "≠ is `<>` in SQL."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two people with one name in one city",
+    "sql": "INSERT INTO passenger VALUES (9, 'Ravi Kumar', NULL, 'Delhi');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-06-07-s02",
+  "title": "From calculus: there is",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "∃"
+  ],
+  "ask": "Write in SQL: $\\{p.pid, p.name \\mid p \\in passenger \\wedge \\exists b \\in booking\\,(b.pid = p.pid \\wedge b.train\\_no = 29205)\\}$.",
+  "hints": [
+   "∃ is `EXISTS`.",
+   "`WHERE EXISTS (SELECT * FROM booking b WHERE …)`"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT p.pid, p.name\nFROM passenger p\nWHERE EXISTS (\n  SELECT * FROM booking b\n  WHERE b.pid = p.pid\n    AND b.train_no = 29205\n);"
+   },
+   {
+    "name": "As a join",
+    "sql": "SELECT DISTINCT p.pid, p.name\nFROM passenger p\nJOIN booking b ON b.pid = p.pid\nWHERE b.train_no = 29205;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT p.pid, p.name FROM passenger p JOIN booking b ON b.pid = p.pid WHERE b.train_no = 29205",
+    "why": "Somebody with two bookings on this train comes twice. Add `DISTINCT`, or use `EXISTS`."
+   },
+   {
+    "sql": "SELECT p.pid, p.name FROM passenger p WHERE EXISTS (SELECT * FROM booking b WHERE b.train_no = 29205)",
+    "why": "The tie `b.pid = p.pid` is missing. Anybody's booking makes it true for everyone."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two bookings on the same train",
+    "sql": "INSERT INTO booking VALUES (4140, 1, 29205, '2027-01-16', NULL, 'WL');"
+   },
+   {
+    "name": "nobody on this train",
+    "sql": "DELETE FROM payment; DELETE FROM booking WHERE train_no = 29205;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-06-07-s03",
+  "title": "From algebra: minus",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "−"
+  ],
+  "ask": "Write in SQL: $\\pi_{pid}(booking) - \\pi_{pid}(\\sigma_{status = \\text{'CNF'}}(booking))$.",
+  "hints": [
+   "In words: who has booked, but has no confirmed booking?",
+   "`EXCEPT` is the minus. It also removes repeats."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT pid FROM booking\nEXCEPT\nSELECT pid FROM booking WHERE status = 'CNF';"
+   },
+   {
+    "name": "NOT EXISTS",
+    "sql": "SELECT DISTINCT b.pid\nFROM booking b\nWHERE NOT EXISTS (\n  SELECT * FROM booking c\n  WHERE c.pid = b.pid AND c.status = 'CNF'\n);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT DISTINCT pid FROM booking WHERE status <> 'CNF'",
+    "why": "Ravi (2) has a cancelled booking, but a confirmed one too. The minus takes him out."
+   },
+   {
+    "sql": "SELECT pid FROM passenger EXCEPT SELECT pid FROM booking WHERE status = 'CNF'",
+    "why": "Zoya has no booking at all, so she is not in $\\pi_{pid}(booking)$."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two waiting bookings, none confirmed",
+    "sql": "INSERT INTO booking VALUES (4140, 6, 29311, '2027-01-16', NULL, 'WL');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-06-07-s04",
+  "title": "From calculus: for all",
+  "level": "hard",
+  "db": "railway",
+  "tags": [
+   "∀",
+   "⇒"
+  ],
+  "ask": "Write in SQL: $\\{t.train\\_no \\mid t \\in train \\wedge \\forall b \\in booking\\,(b.train\\_no = t.train\\_no \\Rightarrow b.status = \\text{'CNF'})\\}$.",
+  "hints": [
+   "∀ becomes `NOT EXISTS`, and what stands behind ⇒ is turned round.",
+   "A train without any booking belongs to the answer."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT t.train_no\nFROM train t\nWHERE NOT EXISTS (\n  SELECT * FROM booking b\n  WHERE b.train_no = t.train_no\n    AND b.status <> 'CNF'\n);"
+   },
+   {
+    "name": "With EXCEPT",
+    "sql": "SELECT train_no FROM train\nEXCEPT\nSELECT train_no FROM booking WHERE status <> 'CNF';"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT DISTINCT train_no FROM booking WHERE status = 'CNF'",
+    "why": "One confirmed booking is not enough. **Every** booking of the train must be confirmed."
+   },
+   {
+    "sql": "SELECT train_no FROM booking GROUP BY train_no HAVING bool_and(status = 'CNF')",
+    "why": "A train without a booking is missing. Nothing breaks its rule, so ∀ is true for it."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a train that nobody has booked",
+    "sql": "INSERT INTO train VALUES (29500, 'New Train', 'BPL', 'JP', '08:00', NULL);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-06-07-s05",
+  "title": "From algebra: division",
+  "level": "hard",
+  "db": "railway",
+  "tags": [
+   "÷"
+  ],
+  "ask": "Write in SQL: $\\pi_{pid, train\\_no}(booking) \\div \\pi_{train\\_no}(\\sigma_{class = \\text{'3A'}}(fare))$. In words: the `pid` of all who have a booking on **every** train with a 3A.",
+  "hints": [
+   "There is no train with a 3A on which this passenger has no booking.",
+   "Two `NOT EXISTS`, one inside the other."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT DISTINCT x.pid\nFROM booking x\nWHERE NOT EXISTS (\n  SELECT * FROM fare f\n  WHERE f.class = '3A'\n    AND NOT EXISTS (\n      SELECT * FROM booking b\n      WHERE b.pid = x.pid\n        AND b.train_no = f.train_no\n    )\n);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT DISTINCT b.pid FROM booking b JOIN fare f ON f.train_no = b.train_no WHERE f.class = '3A'",
+    "why": "These have a booking on **some** train with a 3A. All of them are asked for."
+   },
+   {
+    "sql": "SELECT b.pid FROM booking b JOIN fare f ON f.train_no = b.train_no WHERE f.class = '3A' GROUP BY b.pid HAVING count(*) = (SELECT count(*) FROM fare WHERE class = '3A')",
+    "why": "Three bookings on one train count as three trains. Write `count(DISTINCT b.train_no)`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "somebody has all three",
+    "sql": "INSERT INTO booking VALUES (4140, 1, 29206, '2027-01-18', NULL, 'WL'), (4141, 3, 29205, '2027-01-16', NULL, 'WL');"
+   }
+  ]
  }
 ]

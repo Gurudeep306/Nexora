@@ -149,6 +149,10 @@ When none of the four fits (an index as a tree, two sessions side by side, a cal
 | `joins/bands` | a number that falls into one band, with `BETWEEN` or half-open | `sql-04-b-bands` |
 | `joins/overlap` | a new booking against the ones that are there | `sql-04-d-overlap` |
 
+**Three languages** (`views/languages.ts`): `languages/steps` writes a question in algebra, calculus and SQL, lights one part in all three at once, and shows what
+PostgreSQL gives for that part. `questions`: `[{ name, say, algebra, calculus, sql, steps: [{ title, why, lit: [[…], […], […]], show }] }]`; `asks.q1`, `asks.q2` … are the
+`sql` of the questions, the other `asks` the parts. Example: `sql-06-l-steps`.
+
 **Views for tables, keys and rules** (`views/schema.ts`; a `script` runs for real, so a refused statement shows PostgreSQL's own words):
 
 | View | Shows | Example |

@@ -62,7 +62,7 @@ A part may split or join lessons inside its own chapters when its plan is better
 - SQL teaches: every statement, reading a real plan, choosing an index for a query, transaction commands and isolation levels tried in two sessions.
 - Say in one line where the other half is. Do not teach it twice.
 - **DBMS chapter 6 is SQL lessons**, shown there through `shared` (`README.md` §2), never copied: how-a-query-runs, null-logic, inner-join, outer-joins, group-by,
-  having, scalar-subqueries, in-any-all, correlated-and-exists, for-all, set-operations, with-queries, constraints, foreign-keys, insert-update-delete. Their
+  having, scalar-subqueries, in-any-all, correlated-and-exists, for-all, set-operations, with-queries, algebra-to-sql, constraints, foreign-keys, insert-update-delete. Their
   main example is the train bookings (`client/src/sql/data/railway.sql`). Keep these slugs.
 
 **Two sessions (part G).** PostgreSQL in the browser has one connection, so it cannot show two people at once. Use the repo's own database, NexoraDB

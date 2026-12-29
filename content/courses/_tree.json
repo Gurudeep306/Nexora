@@ -3098,8 +3098,8 @@
     1756,
     344
    ],
-   "lessons": 101,
-   "pyqs": 273,
+   "lessons": 105,
+   "pyqs": 275,
    "written": 19,
    "size": {
     "w": 4088,
@@ -4165,6 +4165,44 @@
         "db/sql"
        ],
        "pyqs": 2
+      },
+      {
+       "id": "algebra-to-sql",
+       "title": "One question in algebra, calculus and SQL",
+       "href": "/courses/sql/algebra-to-sql?in=dbms",
+       "minutes": 45,
+       "pyq": [
+        "db/sql"
+       ]
+      },
+      {
+       "id": "constraints",
+       "title": "Constraints: rules the table keeps",
+       "href": "/courses/sql/constraints?in=dbms",
+       "minutes": 45,
+       "pyq": [
+        "db/sql"
+       ]
+      },
+      {
+       "id": "foreign-keys",
+       "title": "Foreign keys and what a delete does",
+       "href": "/courses/sql/foreign-keys?in=dbms",
+       "minutes": 50,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "insert-update-delete",
+       "title": "INSERT, UPDATE, DELETE, MERGE",
+       "href": "/courses/sql/insert-update-delete?in=dbms",
+       "minutes": 55,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 1
       }
      ],
      "at": [

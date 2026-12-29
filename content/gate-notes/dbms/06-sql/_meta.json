@@ -15,6 +15,7 @@
     "sql/for-all",
     "sql/set-operations",
     "sql/with-queries",
+    "sql/algebra-to-sql",
     "sql/constraints",
     "sql/foreign-keys",
     "sql/insert-update-delete"
