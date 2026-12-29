@@ -1,0 +1,7 @@
+{
+  "kind": "bench",
+  "title": "One memory cell, opened",
+  "hint": "Read it, write it, and compare the two kinds.",
+  "show": "cells",
+  "start": { "open": "dram", "address": 0 }
+}

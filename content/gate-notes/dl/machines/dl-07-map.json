@@ -1,0 +1,9 @@
+{
+  "kind": "bench",
+  "title": "Where a chip answers on a 16-bit address bus",
+  "hint": "Tap an address bit: 1, 0, or not looked at.",
+  "show": "map",
+  "start": {
+    "want": "1---"
+  }
+}

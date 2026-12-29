@@ -236,6 +236,15 @@ $k = 10$ the unbalanced split $r = 2$ gives $4 + 256 = 260$, against the balance
 in the coincident-decoding aside of [Chapter 5, Lesson 3](lesson:decoders-encoders).
 :::
 
+**Try it: find one bit among 64.** Tap a cell and watch the two halves of its address. Then open the cell.
+
+:::machine{#fig-cells spec="dl-07-cells" depth="quick"}
+:::
+
+- **One row at a time:** all cells of the yellow row speak. The column bits only choose who is heard.
+- **Three shapes, the same 64 cells:** 8 rows of 8 need 16 decoder lines. 4 rows of 16, or 16 rows of 4, need 20.
+- **Write 1, then come back** to the cell later: it still holds what you wrote.
+
 :::intuition{#cell-intuition title="A bit kept by a tug of war, or by a leaking bucket" depth="standard"}
 There are two ways to keep one bit in a cell. The first is the latch of
 [Chapter 6](lesson:latches): two inverters in a loop, each holding the other in place.
@@ -270,6 +279,15 @@ work is counted in rows: with $R$ rows and a refresh period $T$, one row must be
 $T / R$ on average.
 :::
 
+**Try it: read and write one cell.** Green means that a transistor lets current through. Switch between the two kinds and do the same thing in both.
+
+:::machine{#fig-inside spec="dl-07-inside" depth="quick"}
+:::
+
+- **Read the DRAM cell** step by step. The line moves only from 50% to 55%, and the cell is left with 55% as well. The third step gives the cell its value back.
+- **Read the SRAM cell:** its two inverters never let go, so nothing has to be written back.
+- **Write into the SRAM cell:** the two bit lines are stronger than the loop and push it over. After that it holds by itself.
+
 :::derivation{#refresh-derivation of="the refresh interval and the refresh overhead" depth="standard"}
 Every one of the $R$ rows must be refreshed once in each period $T$. Spreading the refreshes evenly
 ("distributed refresh"), the controller refreshes one row every
@@ -301,6 +319,15 @@ Computer Organisation questions (for example cse-2010-cs-7 and cse-2018-cs-23) b
 from many chips precisely to test this point: the naive product "chips × rows × $t_{RC}$" is
 their favourite distractor.
 :::
+
+**Try it: keep the bits alive.** In this small model a full cell sinks to half its charge in 80 ms. Below half, a 1 reads as 0.
+
+:::machine{#fig-leak spec="dl-07-leak" depth="quick"}
+:::
+
+- **Every 64 ms** is soon enough: 8 rows, so one row every 8 ms, and no cell comes near the mark.
+- **Every 96 ms** is too late. The first refresh after 80 ms reads a 0 where a 1 was, and writes that 0 back.
+- **Never:** the cells sink together. "Fill all again" helps only as long as the bits can still be read.
 
 :::note{#erratum-sram title="A loose claim to avoid (what SRAM needs)" depth="standard"}
 Some printed notes describe SRAM as having "high power consumption" because its "transistors do
@@ -546,6 +573,15 @@ every address and reads them all back.
 :::viz{#chip-array-viz spec="chip-array-expansion" mode="animate" depth="standard"}
 :::
 
+**Try it: slide through the addresses.** The yellow bits choose the row, the blue bits go to every chip. Z means that a chip leaves the data lines alone.
+
+:::machine{#fig-banks spec="dl-07-banks" depth="quick"}
+:::
+
+- **"Same word, next row"** changes only the yellow bits. Inside the chips the word number stays the same.
+- **1K × 8 from 1K × 4:** no yellow bits at all. Both chips answer every time, each with one half of the word.
+- **3K × 8:** slide to the last quarter. The decoder raises an output that goes nowhere, and no chip answers.
+
 :::trap{#trap-decoder-width title="A decoder for width expansion" depth="standard"}
 For $1\text{K} \times 8$ from two $1\text{K} \times 4$ chips the expected wrong answer is "a 1 :
 2 decoder picks the chip". Both chips must answer **every** access, one with the high nibble and
@@ -766,6 +802,15 @@ gates that drive a chip select, what range of addresses enables the chip?
 Read off the high bits the gates force to 0 or 1, let every bit the gates do not see run through
 all its values, and let the chip's own address bits run from all 0s to all 1s.
 :::
+
+**Try it: ignore address bits.** Each box is 4K addresses. Tap A15 to A12 to say what the chip select asks for.
+
+:::machine{#fig-map spec="dl-07-map" depth="quick"}
+:::
+
+- **Only A15:** eight green boxes, one chip. Its first word answers at 8000 and at seven more addresses.
+- **Each bit you check** halves the number of boxes: 8, 4, 2, 1.
+- **Ignore A14 but check A12:** the boxes need not lie side by side.
 
 ### Worked examples: address maps
 
