@@ -16,21 +16,23 @@ TROUBLE = {(2, 1, False): "inconsistency", (1, 2, False): "concurrent access", (
 def the_name_of_the_trouble():
     """Copies, writers and an unfinished change tell the four troubles apart; the open story has three of them at once."""
     assert len(set(TROUBLE.values())) == 4 and TROUBLE[1, 1, False] == "integrity"
-    office, library = {"S. Kumar"}, {"Suresh Kumar": 3}
-    assert not office & set(library) and last("ex-spelling")["tables"][1]["rows"] == [[7, 3]]
-    free, seen = 1, []
-    for _ in "ab":
-        seen.append(free)
-    booked = sum(s > 0 for s in seen)
-    assert booked == 2 > free and last("ex-seat")["result"] == "2 people on 1 seat"
-    assert 0 <= 46 <= 100 and 0 <= 64 <= 100 and not 0 <= 640 <= 100
+    booking, refund = {"Ravi Kumar"}, {"R. Kumar": 310}
+    assert not booking & set(refund) and last("ex-spelling")["tables"][1]["rows"] == [[2, -310]]
+    # Two seats, three counters: all read, then all save.
+    free = 2
+    seen = [free for _ in range(3)]
+    tickets = sum(s > 0 for s in seen)
+    for s in seen:
+        free = s - 1
+    assert (tickets, free) == (3, 1)
+    assert 450 > 0 and 540 > 0 and not -1180 > 0  # the constraint on a fare
 
 
 @proves("ex-layout")
 def the_layout_moves():
     """A program that counts fields reads the wrong one after a field is put in; one that names the column does not."""
-    old, new = ["Asha", "Pune", 500], ["Asha", "98450", "Pune", 500]
-    assert old[2] == 500 and new[2] == "Pune" and dict(zip(("name", "phone", "city", "due"), new))["due"] == 500
+    old, new = ["Asha", "Delhi", 540], ["Asha", "90000", "Delhi", 540]
+    assert old[2] == 540 and new[2] == "Delhi" and dict(zip(("name", "phone", "city", "amount"), new))["amount"] == 540
 
 
 @proves("trick-owners", "ex-folders", "ex-tree-count", "ex-turned", "cse-1992-b-13-a")
