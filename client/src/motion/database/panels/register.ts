@@ -19,7 +19,7 @@ import { layout as sessions, sessionsProblems } from './sessions.ts'
 
 addPanels(
   {
-    blocks,
+    blockset: blocks,
     cube,
     er,
     fds,
@@ -36,7 +36,7 @@ addPanels(
     sessions,
   },
   {
-    blocks: blocksProblems,
+    blockset: blocksProblems,
     cube: cubeProblems,
     er: erProblems,
     fds: fdsProblems,

@@ -1,5 +1,0 @@
-{
-  "kind": "database",
-  "view": "example/join",
-  "title": "A join, row by row"
-}

@@ -253,20 +253,16 @@ _None._
 
 _None._
 
-## Lessons with no PYQs (23)
+## Lessons with no PYQs (22)
 
 - extended-er
 - why-redundancy-hurts
 - records-in-blocks
 - view-serializability
 - write-ahead-log
-- distributed
 - formula-sheet
-- nosql
 - trick-sheet
-- lsm-and-columns
 - timed-tests
-- warehouses
 - life-of-a-query
 - buffer-manager
 - reading-explain
@@ -278,3 +274,6 @@ _None._
 - granularity
 - aries
 - backups
+- replication
+- sharding
+- consistency

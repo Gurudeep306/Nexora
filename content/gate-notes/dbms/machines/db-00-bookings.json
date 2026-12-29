@@ -1,7 +1,0 @@
-{
-  "kind": "database",
-  "view": "example/bookings",
-  "title": "Who is on train 29101?",
-  "hint": "The train bookings, the database of the whole course.",
-  "wide": true
-}

@@ -3125,8 +3125,8 @@
     1756,
     344
    ],
-   "lessons": 103,
-   "pyqs": 273,
+   "lessons": 104,
+   "pyqs": 274,
    "written": 19,
    "size": {
     "w": 4088,
@@ -3155,7 +3155,7 @@
     ],
     [
      "06-sql",
-     "15-beyond-relational"
+     "15-revision"
     ],
     [
      "07-functional-dependencies",
@@ -3194,10 +3194,6 @@
      "14-recovery"
     ],
     [
-     "15-beyond-relational",
-     "15-revision"
-    ],
-    [
      "15-revision",
      "16-inside-postgresql"
     ],
@@ -3208,6 +3204,10 @@
     [
      "17-slow-queries",
      "18-crashes-many-users"
+    ],
+    [
+     "18-crashes-many-users",
+     "19-many-machines"
     ]
    ],
    "chapters": [
@@ -4192,45 +4192,29 @@
         "db/sql"
        ],
        "pyqs": 2
+      },
+      {
+       "id": "constraints",
+       "title": "Constraints: rules the table keeps",
+       "href": "/courses/sql/constraints?in=dbms",
+       "minutes": 45,
+       "pyq": [
+        "db/sql"
+       ]
+      },
+      {
+       "id": "foreign-keys",
+       "title": "Foreign keys and what a delete does",
+       "href": "/courses/sql/foreign-keys?in=dbms",
+       "minutes": 50,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 1
       }
      ],
      "at": [
       2592,
-      285
-     ]
-    },
-    {
-     "id": "15-beyond-relational",
-     "title": "Beyond one relational server",
-     "written": true,
-     "lessons": [
-      {
-       "id": "distributed",
-       "title": "Many machines: partitions, copies, commit",
-       "href": "/courses/dbms/distributed",
-       "minutes": 45
-      },
-      {
-       "id": "nosql",
-       "title": "Key-value, document, wide-column, graph",
-       "href": "/courses/dbms/nosql",
-       "minutes": 30
-      },
-      {
-       "id": "lsm-and-columns",
-       "title": "LSM trees and column stores",
-       "href": "/courses/dbms/lsm-and-columns",
-       "minutes": 40
-      },
-      {
-       "id": "warehouses",
-       "title": "Data warehouses and cubes",
-       "href": "/courses/dbms/warehouses",
-       "minutes": 35
-      }
-     ],
-     "at": [
-      2866,
       285
      ]
     },
@@ -4259,7 +4243,7 @@
       }
      ],
      "at": [
-      3140,
+      2866,
       285
      ]
     },
@@ -4282,7 +4266,7 @@
       }
      ],
      "at": [
-      3414,
+      3140,
       285
      ]
     },
@@ -4317,7 +4301,7 @@
       }
      ],
      "at": [
-      3688,
+      3414,
       285
      ]
     },
@@ -4355,6 +4339,35 @@
        "title": "Shadow paging, backups and disk loss",
        "href": "/courses/dbms/backups",
        "minutes": 30
+      }
+     ],
+     "at": [
+      3688,
+      285
+     ]
+    },
+    {
+     "id": "19-many-machines",
+     "title": "Extra: more than one machine",
+     "written": true,
+     "lessons": [
+      {
+       "id": "replication",
+       "title": "Copies on other machines",
+       "href": "/courses/dbms/replication",
+       "minutes": 30
+      },
+      {
+       "id": "sharding",
+       "title": "Rows spread over machines",
+       "href": "/courses/dbms/sharding",
+       "minutes": 32
+      },
+      {
+       "id": "consistency",
+       "title": "One answer from many machines",
+       "href": "/courses/dbms/consistency",
+       "minutes": 34
       }
      ],
      "at": [

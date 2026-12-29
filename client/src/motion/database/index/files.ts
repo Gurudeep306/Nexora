@@ -43,7 +43,7 @@ export const views: Views = {
       const at = (stage: 0 | 1 | 2): AnyPanel[] => {
         const lit = (r: Value[]): Tone | undefined => (stage === 2 && hit(r) ? 'now' : undefined)
         const p: BlocksPanel = {
-          id: 'x', kind: 'blocks',
+          id: 'x', kind: 'blockset',
           cols: [
             { id: 'i', name: `Index on ${d.field}`, blocks: chunk(entries, entries.length).map((b): Block => ({ id: 'b', size: entries.length, rows: stage ? b.map((r) => ({ id: String(r[d.id]), cells: [r[d.by]], tone: lit(r), from: `f.b${where.get(r[d.id])}.${r[d.id]}` })) : [] })) },
             { id: 'f', name: 'File', blocks: file.map((b, i): Block => ({ id: `b${i}`, name: `Block ${i + 1}`, tone: stage === 2 && blocks.includes(i) ? 'now' : undefined, rows: b.map((r) => ({ id: String(r[d.id]), cells: r, tone: lit(r) })) })) },
@@ -70,7 +70,7 @@ export const views: Views = {
       const kept = file.map((b) => b[0]).sort((a, b) => a - b)
       const n = db('From dense to sparse')
       const at = (o: { gone?: number[]; only?: boolean; entry?: number; block?: number; hit?: boolean }): AnyPanel[] => [{
-        id: 'x', kind: 'blocks',
+        id: 'x', kind: 'blockset',
         cols: [
           { id: 'i', name: 'Index', blocks: [{ id: 'b', size: all.length, rows: (o.only ? kept : all).map((k) => ({ id: `${k}`, cells: [k], tone: k === o.entry ? 'now' as const : o.gone?.includes(k) ? 'gone' as const : undefined })) }] },
           { id: 'f', name: 'File', blocks: file.map((b, i) => ({ id: `b${i}`, name: `Block ${i + 1}`, tone: i === o.block ? 'now' as const : undefined, rows: b.map((k) => ({ id: `${k}`, cells: [k], tone: o.hit && k === find ? 'now' as const : undefined })) })) },
@@ -144,7 +144,7 @@ n.step(`Look for ${find}: take ${entry}`, kept.includes(find) ? `${find} is the 
       const two = one.map((b) => b[0])
       const n = db('An index of the index')
       const at = (made: number, o: { top?: number; mid?: number; file?: number; hit?: boolean } = {}): AnyPanel[] => [{
-        id: 'x', kind: 'blocks',
+        id: 'x', kind: 'blockset',
         cols: [
           { id: 't', name: 'Level 2', blocks: [{ id: 'b0', size: two.length, tone: o.top !== undefined ? 'now' : undefined, rows: made > 1 ? two.map((k, i) => ({ id: `${k}`, cells: [k], tone: i === o.top ? 'now' as const : undefined, from: `m.b${i}.${k}` })) : [] }] },
           { id: 'm', name: 'Level 1', blocks: one.map((b, i) => ({ id: `b${i}`, size: d.fan, tone: i === o.top && o.mid !== undefined ? 'now' as const : undefined, rows: made ? b.map((k, j) => ({ id: `${k}`, cells: [k], tone: i * d.fan + j === o.mid ? 'now' as const : undefined, from: `f.b${i * d.fan + j}.${k}` })) : [] })) },
@@ -224,7 +224,7 @@ n.step(`Look for ${find}: take ${entry}`, kept.includes(find) ? `${find} is the 
       const blocks = [...new Set(entries.filter(hit).map(home))]
       const n = db(`SELECT ${ask.name}`)
       const at = (stage: 0 | 1 | 2): AnyPanel[] => [{
-        id: 'x', kind: 'blocks',
+        id: 'x', kind: 'blockset',
         cols: [
           { id: 'i', name: `(${d.cols[a]}, ${d.cols[b]})`, blocks: [{ id: 'b', rows: entries.map((r) => ({ id: String(r[d.id]), cells: [r[a], r[b]], tone: stage && hit(r) ? 'now' as const : undefined })) }] },
           { id: 'f', name: 'File', blocks: file.map((x, i) => ({ id: `b${i}`, name: `Block ${i + 1}`, tone: stage === 2 && !ask.inside && blocks.includes(i) ? 'now' as const : undefined, rows: x.map((r) => ({ id: String(r[d.id]), cells: r, tone: stage === 2 && !ask.inside && hit(r) ? 'now' as const : undefined })) })) },
