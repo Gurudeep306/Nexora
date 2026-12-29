@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Two sevens meet three sevens",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE r (a integer);\nCREATE TABLE s (a integer, n integer);\nINSERT INTO r VALUES (7), (7), (8);\nINSERT INTO s VALUES (7, 1), (7, 2), (7, 3), (9, 4);",
+    "sql": "SELECT r.a, s.n\nFROM r\nJOIN s ON s.a = r.a"
+  }
+}

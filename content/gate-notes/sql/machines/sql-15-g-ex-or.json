@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "One OR, or a UNION",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE r (a integer, b integer);\nINSERT INTO r VALUES (1, 5), (1, 7), (2, 5), (3, 8);",
+    "asks": {
+      "a": "SELECT b FROM r\nWHERE a = 1 OR b = 5",
+      "b": "SELECT b FROM r\nWHERE a = 1\nUNION\nSELECT b FROM r\nWHERE b = 5"
+    },
+    "names": [
+      "OR",
+      "UNION"
+    ],
+    "say": [
+      "Three rows pass, each once.",
+      "UNION throws repeats away, and two rows with b = 5 become one.",
+      "With UNION ALL the row (1, 5) would come twice. Neither of the two is the OR."
+    ],
+    "lit": [
+      [
+        "OR#2"
+      ],
+      [
+        "UNION#2"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "sql",
+  "view": "nested/each",
+  "title": "No other one from the same city",
+  "hint": "Say each part in words before you look at the result.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "asks": {
+      "outer": "SELECT pid, name, city FROM passenger ORDER BY pid",
+      "inner": "SELECT pid, city FROM passenger ORDER BY pid",
+      "pairs": "SELECT p.pid AS p, q.pid AS q FROM passenger p JOIN passenger q ON q.city = p.city AND q.pid <> p.pid ORDER BY 1, 2",
+      "answer": "SELECT p.pid, NOT EXISTS (SELECT * FROM passenger q WHERE q.city = p.city AND q.pid <> p.pid), NOT EXISTS (SELECT * FROM passenger q WHERE q.city = p.city AND q.pid <> p.pid) FROM passenger p ORDER BY 1"
+    },
+    "names": [
+      "passenger p",
+      "passenger q"
+    ],
+    "query": "SELECT p.pid, p.name\nFROM passenger p\nWHERE NOT EXISTS (\n  SELECT * FROM passenger q\n  WHERE q.city = p.city\n    AND q.pid <> p.pid)",
+    "borrow": "p.city",
+    "lend": [
+      "city",
+      "city"
+    ],
+    "back": "NOT EXISTS",
+    "just": [
+      "1",
+      "4",
+      "8"
+    ],
+    "say": "There is somebody else from the city of {name}. One is enough to fail.",
+    "none": "Nobody else is from the city of {name}. The test is passed.",
+    "start": "Take one row p. Say the inside with this row in mind: another passenger from the same city.",
+    "end": "In words: passengers who are the only ones from their city. The key was the pair: city equal, pid different."
+  }
+}

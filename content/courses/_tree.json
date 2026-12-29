@@ -3125,7 +3125,7 @@
     1756,
     344
    ],
-   "lessons": 105,
+   "lessons": 106,
    "pyqs": 275,
    "written": 19,
    "size": {
@@ -4192,6 +4192,15 @@
         "db/sql"
        ],
        "pyqs": 2
+      },
+      {
+       "id": "algebra-to-sql",
+       "title": "One question in algebra, calculus and SQL",
+       "href": "/courses/sql/algebra-to-sql?in=dbms",
+       "minutes": 45,
+       "pyq": [
+        "db/sql"
+       ]
       },
       {
        "id": "constraints",

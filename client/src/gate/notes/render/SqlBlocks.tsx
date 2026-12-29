@@ -9,6 +9,8 @@ import { Results } from '@/sql/ui/Results'
 import { SqlText } from '@/sql/ui/SqlText'
 import type { DirectiveNode, Node } from '../types'
 import { markChecked } from '../progress'
+import { useTest } from './testContext'
+import { SOLVED, TRIED } from './testRules'
 import { Nodes, QuestionRow, useDomId, useNotesContext } from './NotesContent'
 
 const SqlPad = lazy(() => import('@/sql/ui/SqlPad').then((m) => ({ default: m.SqlPad })))
@@ -58,20 +60,28 @@ export function SolveSlot({ node }: { node: DirectiveNode }) {
   const ctx = useNotesContext()
   const did = useDomId()
   const p = ctx?.solves?.[node.attrs.id!]
+  const test = useTest()
   if (!p) return <p className="nb-missing">This problem is not available.</p>
   const card = (
     <Suspense fallback={<div className="nb-loading" aria-busy="true" />}>
       <SolveCard
         p={p}
+        // Under the clock of a timed test there is no help; afterwards the solution stands ready.
+        alone={test?.phase === 'running'}
+        solved={test?.phase !== 'open' && test?.answers[p.id] === SOLVED}
         draw={(n) => <Nodes nodes={n} />}
         // An answer, right or wrong, counts towards finishing the lesson.
-        onTried={() => ctx && !ctx.idPrefix && ctx.lessonId && markChecked(ctx.subject.id, ctx.lessonId, p.id)}
+        onTried={(ok) => {
+          if (test?.phase === 'running' && test.answers[p.id] !== SOLVED) test.record(p.id, ok ? SOLVED : TRIED)
+          if (ctx && !ctx.idPrefix && ctx.lessonId) markChecked(ctx.subject.id, ctx.lessonId, p.id)
+        }}
       />
     </Suspense>
   )
+  const kept = test && test.phase !== 'open' ? test.answers[p.id] : undefined
   if (node.attrs.view === 'row')
     return (
-      <QuestionRow node={{ ...node, attrs: { ...node.attrs, title: p.title } }} tag="Write SQL" facts={[LEVEL[p.level], ...(p.tags ?? []).slice(0, 1)].join(' · ')}>
+      <QuestionRow node={{ ...node, attrs: { ...node.attrs, title: p.title } }} tag={kept === SOLVED ? 'Solved' : kept === TRIED ? 'Tried' : test?.phase === 'done' ? 'Not tried' : 'Write SQL'} facts={[LEVEL[p.level], ...(p.tags ?? []).slice(0, 1)].join(' · ')}>
         {card}
       </QuestionRow>
     )

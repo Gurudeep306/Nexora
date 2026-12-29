@@ -30,6 +30,8 @@ A set of the lesson's own practice questions with a clock and GATE's marking:
 ::::
 ```
 
+- A test may hold `:::solve` problems in place of questions (SQL, company style): the reader may run and check at any time, hints and solutions open at the end, and the
+  result says how many are solved. A problem in `problems.json` takes `"revise"` too.
 - Works in every notes subject. No verdict shows until the reader finishes or the time is up.
 - A wrong MCQ costs a third of its marks. MSQ and NAT have no negative marks (`testRules.ts`).
 - Give each question in `practice.json` a `"revise": "<lesson id>"`; the result lists the lessons to open again.

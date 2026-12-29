@@ -591,7 +591,7 @@ class Compiler {
 
     if (name === "mock") {
       if (!/^[1-9]\d{0,2}$/.test(attrs.minutes || "")) this.err(n, ":::mock: minutes must be a whole number");
-      if (c.length < 2 || c.some((x) => x.t !== "block" || x.name !== "practice" || x.attrs.view !== "row")) this.err(n, ':::mock holds only :::practice{view="row"} questions, at least two');
+      if (c.length < 2 || c.some((x) => x.t !== "block" || !["practice", "solve"].includes(x.name) || x.attrs.view !== "row")) this.err(n, ':::mock holds only :::practice and :::solve with view="row", at least two');
     }
 
     const node = { t: "block", name, id, depth, attrs, ...(label ? { label } : {}), c, line };
@@ -764,7 +764,7 @@ function compilePractice(file, raw, list, ctx) {
 
 /* ── SQL problems ────────────────────────────────────────────────────── */
 
-const PROBLEM_KEYS = new Set(["id", "title", "level", "db", "setup", "ask", "start", "hints", "solutions", "wrong", "cases", "ordered", "probe", "uses", "avoid", "tags"]);
+const PROBLEM_KEYS = new Set(["id", "title", "level", "db", "setup", "ask", "start", "hints", "solutions", "wrong", "cases", "ordered", "probe", "uses", "avoid", "tags", "revise"]);
 
 /** The problems of a chapter. Their queries are run, and checked against each other, by scripts/gate-notes/sql.mjs. */
 function compileProblems(file, raw, list, ctx) {
@@ -805,6 +805,7 @@ function compileProblems(file, raw, list, ctx) {
     const wrong = all(p.wrong, "wrong ({ sql, why }: answers people really give)", 1, (w) => isObj(w) && isStr(w.sql, 4000) && isStr(w.why, 800));
     const cases = all(p.cases, "cases ({ name, sql }: tables on which a careless answer fails)", 1, (c) => isObj(c) && isStr(c.name, 120) && isStr(c.sql, 6000));
     for (const k of ["uses", "avoid", "tags"]) if (p[k] !== undefined && !strList(p[k], 8, 40)) err(`${k} must be a list of words`);
+    if (p.revise !== undefined && !isStr(p.revise, 60)) err("revise must be the id of the lesson to open again");
     if (!good) return;
     const { ask, title, level, db, setup, start, ordered, probe, uses, avoid, tags, id } = p;
     const compiled = {
@@ -815,7 +816,7 @@ function compileProblems(file, raw, list, ctx) {
       wrong: wrong.map((w, k) => ({ sql: w.sql, why: md(w.why, `wrong[${k}].why`) })),
       cases: cases.map(({ name, sql }) => ({ name, sql })),
     };
-    out.push({ id, lessonNum: m[2], line, compiled });
+    out.push({ id, file, revise: p.revise, lessonNum: m[2], line, compiled });
     ctx.later.push({
       kind: "problem",
       q: { db, setup, ordered, probe, uses, avoid, solutions: compiled.solutions.map(({ sql }) => ({ sql })), wrong: wrong.map(({ sql }) => ({ sql })), cases: compiled.cases },
@@ -1047,11 +1048,13 @@ async function build(opts = {}) {
         continue;
       }
       for (const b of q.blocks) if (!lesson.c.ids.has(b)) report.error(q.file, q.line, `${q.id}: block "${b}" is not in ${lesson.fm.id}`);
-      if (q.revise) {
-        const again = s.lessons.find((l) => l.fm.id === q.revise);
-        if (again) q.compiled.revise = { id: again.fm.id, title: again.fm.title };
-        else report.error(q.file, q.line, `${q.id}: revise "${q.revise}" is not a lesson of ${s.id}`);
-      }
+    }
+    // What a timed test says to open again.
+    for (const q of [...s.practice, ...s.problems]) {
+      if (!q.revise) continue;
+      const again = s.lessons.find((l) => l.fm.id === q.revise);
+      if (again) q.compiled.revise = { id: again.fm.id, title: again.fm.title };
+      else report.error(q.file, q.line, `${q.id}: revise "${q.revise}" is not a lesson of ${s.id}`);
     }
     for (const name of s.viz.keys()) if (!s.vizUsed.has(name)) report.warn(path.join(s.dir, "viz", `${name}.json`), 1, "viz spec is not used by any lesson");
     for (const name of s.regex.keys()) if (!s.regexUsed.has(name)) report.warn(path.join(s.dir, "regex", `${name}.json`), 1, "regex figure is not used by any lesson");

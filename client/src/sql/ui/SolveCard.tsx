@@ -27,11 +27,14 @@ export interface SolveProblem<N> extends Omit<Problem, 'solutions' | 'wrong'> {
   tags?: string[]
   /** What the right answer gives on the tables of the lesson. */
   expected?: Rows
+  /** The lesson to open again when this problem of a timed test is not solved. */
+  revise?: { id: string; title: string }
 }
 
 const LEVEL = { easy: 'Easy', medium: 'Medium', hard: 'Hard' }
 
-export function SolveCard<N>({ p, draw, onTried, solved }: { p: SolveProblem<N>; draw: (n: N) => ReactNode; onTried?: (ok: boolean) => void; solved?: boolean }) {
+/** `alone`: a timed test is running, so no hints, no solution and no word on what the mistake is. */
+export function SolveCard<N>({ p, draw, onTried, solved, alone }: { p: SolveProblem<N>; draw: (n: N) => ReactNode; onTried?: (ok: boolean) => void; solved?: boolean; alone?: boolean }) {
   const [hints, setHints] = useState(0)
   const [answer, setAnswer] = useState(false)
   const [want, setWant] = useState(false)
@@ -65,17 +68,17 @@ export function SolveCard<N>({ p, draw, onTried, solved }: { p: SolveProblem<N>;
           if (v.ok) setDone(true)
           onTried?.(v.ok)
         }}
-        verdict={(v) => <Said v={v} why={v.known === undefined ? undefined : p.wrong?.[v.known]?.why} draw={draw} />}
+        verdict={(v) => <Said v={v} why={alone || v.known === undefined ? undefined : p.wrong?.[v.known]?.why} draw={draw} />}
       />
       {hints > 0 && (
         <ol className="sv-hints">
           {all.slice(0, hints).map((h, i) => <li key={i}>{draw(h)}</li>)}
         </ol>
       )}
-      <div className="sp-bar">
+      {!alone && <div className="sp-bar">
         {hints < all.length && <Button size="sm" variant="ghost" onClick={() => setHints(hints + 1)}>{hints ? 'Next hint' : 'Hint'} ({hints + 1} of {all.length})</Button>}
         <Button size="sm" variant="ghost" aria-expanded={answer} onClick={() => setAnswer(!answer)}>{answer ? 'Hide solution' : 'Show solution'}</Button>
-      </div>
+      </div>}
       {answer && (
         <div className="sv-answer">
           {p.solutions.map((s, i) => (
