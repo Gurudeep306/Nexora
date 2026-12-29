@@ -17,7 +17,8 @@ const TYPES = 11
 const show = (v: Value) => (v === null ? 'NULL' : String(v))
 const col = (c: string | Column): Column => (typeof c === 'string' ? { name: c } : c)
 const colW = (t: string) => sans(t, 12, 500)
-const cellW = (v: Value) => (v === null ? sans('NULL', 11, 500) : sans(show(v), 12.5))
+// Many digits in a row (a phone number) run wider in a marked cell than the measure says.
+const cellW = (v: Value) => (v === null ? sans('NULL', 11, 500) : sans(show(v), 12.5) + (/\d.*\d{6}|\d{5} \d/.test(show(v)) ? 6 : 0))
 /** "S.dept_id" and "dept_id" are the same column of a source. */
 const bare = (n: string) => n.split('.').at(-1)!
 

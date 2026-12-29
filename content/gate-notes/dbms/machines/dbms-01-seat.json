@@ -2,7 +2,7 @@
   "kind": "database",
   "view": "intro/seat",
   "title": "One seat, two counters",
-  "hint": "Drag a step, or choose it and press Earlier or Later.",
+  "hint": "Read from top to bottom: what stands higher happened earlier.",
   "wide": true,
   "data": {}
 }

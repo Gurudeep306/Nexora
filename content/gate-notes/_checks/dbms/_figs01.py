@@ -15,7 +15,7 @@ def step(title, why, *tables, result=None, arrows=None):
 
 
 # ── files-to-databases ──────────────────────────────────────────────────────
-add("seat", "intro/seat", "One seat, two counters", "Drag a step, or choose it and press Earlier or Later.", wide=True)
+add("seat", "intro/seat", "One seat, two counters", "Read from top to bottom: what stands higher happened earlier.", wide=True)
 add("files", "intro/files", "Three more ways to lose a fact", "Choose what happens. The last step always shows the same moment in a database.", wide=True)
 add("models", "intro/models", "The same facts in three models", "Ask both questions in each model.", wide=True)
 

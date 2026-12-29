@@ -93,10 +93,10 @@ You have seen the first trouble, two writers at once. Here are the other three. 
 :::note{#rule-trouble title="Rule: four troubles, four repairs" depth="quick"}
 | What you see | Its name | What helps |
 |---|---|---|
-| two copies say different things | redundancy, then inconsistency | each fact stored **once** |
-| two people write, one change is lost | concurrent access anomaly | the **lock manager** |
-| half of a change is stored | atomicity problem | the **log** |
-| an impossible value is stored | integrity problem | **constraints**, stored with the data |
+| two copies differ | inconsistency, from redundancy | store it **once** |
+| a change is lost | concurrent access anomaly | **locks** |
+| half a change | atomicity problem | the **log** |
+| a value that cannot be | integrity problem | **constraints** |
 :::
 
 ::::example{#ex-exam-hall level="medium" title="Name the trouble" depth="quick"}

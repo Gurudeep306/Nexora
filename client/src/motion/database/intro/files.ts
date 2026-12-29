@@ -131,14 +131,14 @@ export const fileViews: Views = {
     make: (_, input) => {
       const n = db('Three more ways')
       const person = RAILWAY.passenger.rows.find((r) => r[0] === 1)!
-      const [name, old, fresh] = [String(person[1]), String(person[2]), '98111 20001']
+      const [name, old, fresh] = [String(person[1]).split(' ')[0], String(person[2]), '98111 20001']
       if ((input.case ?? 'copy') === 'copy') {
         const trains = RAILWAY.booking.rows.filter((r) => r[1] === 1)
         const list = (phone: string, tone?: Tone) => T('book', 'booking file', ['pnr', 'name', 'phone', 'train_no'], trains.map((r) => ({ id: String(r[0]), cells: [r[0], name, phone, r[2]], tones: [undefined, undefined, tone] })))
         const refund = (phone: string, tone?: Tone) => T('refund', 'refund file', ['name', 'phone'], [{ id: 'r', cells: [name, phone], tones: [undefined, tone] }])
         n.step('Two programs, two files', 'The booking program needs the phone number, and so does the refund program. Each stores its own.', show(list(old), refund(old)), { result: `1 number, ${trains.length + 1} places` })
-        n.step(`${name.split(' ')[0]} has a new number`, 'The booking counter changes it in every line of its file. It does not know of the other file.', show(list(fresh, 'now'), refund(old)))
-        n.step(`Which number is ${name.split(' ')[0]}’s?`, 'The two files disagree, and nothing says which one is right. The message about the refund goes to the old phone.', show(list(fresh, 'bad'), refund(old, 'bad')), { result: '2 answers to 1 question' })
+        n.step(`${name} has a new number`, 'The booking counter changes it in every line of its file. It does not know of the other file.', show(list(fresh, 'now'), refund(old)))
+        n.step(`Which number is ${name}’s?`, 'The two files disagree, and nothing says which one is right. The message about the refund goes to the old phone.', show(list(fresh, 'bad'), refund(old, 'bad')), { result: '2 answers to 1 question' })
         const pid = (id: string) => ({ id, cells: [Number(id), 1, trains.find((r) => String(r[0]) === id)![2]] })
         n.step('In a database', 'The number stands once. A booking says only that it belongs to passenger 1, and every program finds the phone there.', show(T('book', 'booking', ['pnr', 'pid', 'train_no'], trains.map((r) => pid(String(r[0])))), T('refund', 'passenger', ['pid', 'name', 'phone'], [{ id: 'r', cells: [1, name, fresh], tones: [undefined, undefined, 'now'] }])), { result: 'one fact, one place' })
         return n.done()
