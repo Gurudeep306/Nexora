@@ -1,0 +1,29 @@
+{
+ "kind": "sql",
+ "view": "compare/two",
+ "title": "Not equal to an empty text",
+ "data": {
+  "db": "shop",
+  "names": [
+   "PostgreSQL",
+   "As in Oracle"
+  ],
+  "asks": {
+   "a": "SELECT name, city\nFROM customer\nWHERE city <> ''\nORDER BY name",
+   "b": "SELECT name, city\nFROM customer\nWHERE city <> NULL\nORDER BY name"
+  },
+  "lit": [
+   [
+    "city <> ''"
+   ],
+   [
+    "city <> NULL"
+   ]
+  ],
+  "say": [
+   "Four cities are not empty. Deep has no city, so the comparison is unknown and the row goes.",
+   "Oracle reads the empty text as NULL. The comparison is unknown for every row, and nothing comes out.",
+   "No error, no warning, only an empty list. In Oracle the right condition is city IS NOT NULL."
+  ]
+ }
+}

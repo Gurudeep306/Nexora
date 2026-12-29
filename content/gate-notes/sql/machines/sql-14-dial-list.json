@@ -1,0 +1,47 @@
+{
+ "kind": "sql",
+ "view": "patterns/dialects",
+ "title": "Names of a city in one line",
+ "data": {
+  "does": "names in one text, sorted",
+  "each": [
+   {
+    "name": "PostgreSQL",
+    "sql": "SELECT city, string_agg(name, ', '\n         ORDER BY name)\nFROM customer\nGROUP BY city",
+    "lit": [
+     "string_agg",
+     "ORDER BY name"
+    ],
+    "say": "The order stands inside the brackets, after the separator."
+   },
+   {
+    "name": "MySQL",
+    "sql": "SELECT city, GROUP_CONCAT(name\n  ORDER BY name\n  SEPARATOR ', ')\nFROM customer\nGROUP BY city",
+    "lit": [
+     "GROUP_CONCAT",
+     "ORDER BY name",
+     "SEPARATOR ', '"
+    ],
+    "say": "The separator has a word of its own. Without it a comma is taken."
+   },
+   {
+    "name": "Oracle",
+    "sql": "SELECT city, LISTAGG(name, ', ')\n  WITHIN GROUP (ORDER BY name)\nFROM customer\nGROUP BY city",
+    "lit": [
+     "LISTAGG",
+     "WITHIN GROUP (ORDER BY name)"
+    ],
+    "say": "The order stands behind the brackets, in WITHIN GROUP."
+   },
+   {
+    "name": "SQL Server",
+    "sql": "SELECT city, STRING_AGG(name, ', ')\n  WITHIN GROUP (ORDER BY name)\nFROM customer\nGROUP BY city",
+    "lit": [
+     "STRING_AGG",
+     "WITHIN GROUP (ORDER BY name)"
+    ],
+    "say": "The name as in PostgreSQL, the order as in Oracle. Since SQL Server 2017."
+   }
+  ]
+ }
+}

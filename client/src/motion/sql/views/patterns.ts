@@ -179,7 +179,7 @@ export const views: Views = {
       const f = net('One question, several databases', 'SQL')
       const home = d.each.find((x) => x.name === input.home) ?? d.each[0]
       for (const x of [home, ...d.each.filter((y) => y !== home)]) {
-        f.step(x === home ? `${x.name}: ${d.does}` : `The same in ${x.name}`, x.say, [statement('q', tidy(x.sql), x.lit)])
+        f.step(x === home ? `${x.name}: ${d.does}` : `The same in ${x.name}`, x.say, [statement('q', `-- ${x.name}\n${tidy(x.sql)}`, x.lit)])
       }
       return f.done()
     },
