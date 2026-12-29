@@ -302,4 +302,4 @@ No error.
 - A stored copy: only for numbers made of very many rows, in the same transaction.
 :::
 
-Next: what happens when the machine fails in the middle of all this.
+Next: how many people read and write the same rows without waiting for each other.

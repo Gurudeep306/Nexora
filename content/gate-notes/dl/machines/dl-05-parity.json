@@ -1,0 +1,34 @@
+{
+  "kind": "chip",
+  "title": "A word goes over a wire, and one extra bit guards it.",
+  "hint": "The X switches flip a bit on the way.",
+  "circuits": [
+    {
+      "name": "Parity",
+      "board": "parity",
+      "start": "101100000"
+    }
+  ],
+  "tries": [
+    {
+      "name": "No flip",
+      "bits": "101100000"
+    },
+    {
+      "name": "One flip",
+      "bits": "101101000"
+    },
+    {
+      "name": "Two flips",
+      "bits": "101101010"
+    },
+    {
+      "name": "Three flips",
+      "bits": "101101011"
+    },
+    {
+      "name": "P itself flipped",
+      "bits": "101100001"
+    }
+  ]
+}

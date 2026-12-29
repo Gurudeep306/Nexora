@@ -219,9 +219,9 @@ export default function Explorer({ start = 0, code: first = EXAMPLES[0].code, pa
   const apartable = !flat && (stop < 5 || stop === 8)
 
   return (
-    <section className="lx" data-zoom-skip="" data-page={page || undefined} ref={root} aria-label="Inside the computer">
-      <div className="lx-both">
-      <div className="lx-stage" ref={stage} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
+    <section className="exl" data-zoom-skip="" data-page={page || undefined} ref={root} aria-label="Inside the computer">
+      <div className="exl-both">
+      <div className="exl-stage" ref={stage} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
         {load && (
           <Stage3D label={`${now.title}. ${now.says}`} active={on} pool={world?.pool} fallback={<Still stop={stop} onShow={noStage} />}>
             <Eye hold={camera} />
@@ -229,55 +229,55 @@ export default function Explorer({ start = 0, code: first = EXAMPLES[0].code, pa
           </Stage3D>
         )}
         {now.parts.filter((p) => !p.quiet).map((p) => (
-          <span key={`${now.id}${p.id}`} ref={(el) => { if (el) names.current.set(p.id, el); else names.current.delete(p.id) }} className="lx-name" data-door={p.id === now.door || undefined} data-on={p.id === picked || undefined} data-hot={sig.hot.has(p.id) || undefined} style={{ '--dot': TONE[p.role], opacity: 0 } as React.CSSProperties}>{label(p.id)}</span>
+          <span key={`${now.id}${p.id}`} ref={(el) => { if (el) names.current.set(p.id, el); else names.current.delete(p.id) }} className="exl-name" data-door={p.id === now.door || undefined} data-on={p.id === picked || undefined} data-hot={sig.hot.has(p.id) || undefined} style={{ '--dot': TONE[p.role], opacity: 0 } as React.CSSProperties}>{label(p.id)}</span>
         ))}
-        <header className="lx-head">
-          <p className="lx-title">{now.title}</p>
-          <p className="lx-size"><b>{length(now.size)}</b> wide, {now.about}</p>
+        <header className="exl-head">
+          <p className="exl-title">{now.title}</p>
+          <p className="exl-size"><b>{length(now.size)}</b> wide, {now.about}</p>
         </header>
-        {share < 1 && <p className="lx-load" role="status">{share ? `The inside is loading: ${Math.round(share * 100)}%` : 'The computer is loading'}</p>}
-        <ol className="lx-rail" aria-label="How deep you are">
+        {share < 1 && <p className="exl-load" role="status">{share ? `The inside is loading: ${Math.round(share * 100)}%` : 'The computer is loading'}</p>}
+        <ol className="exl-rail" aria-label="How deep you are">
           {STOPS.map((s, i) => (
             <li key={s.id}><button type="button" aria-current={i === stop ? 'step' : undefined} disabled={(i + 1) / STOPS.length > share + 0.001} onClick={() => go(i)}><i aria-hidden="true" /><span>{s.name}</span></button></li>
           ))}
         </ol>
-        <div className="lx-go">
-          <button type="button" className="lx-btn" disabled={stop === 0} onClick={() => go(stop - 1)}><ArrowUp size={16} strokeWidth={1.75} aria-hidden="true" />Out</button>
-          <button type="button" className="lx-btn" data-main="" disabled={!door || (stop + 2) / STOPS.length > share + 0.001} onClick={() => go(stop + 1)}><ArrowDown size={16} strokeWidth={1.75} aria-hidden="true" />{door ? 'Go inside' : 'The smallest part'}</button>
-          {apartable && <button type="button" className="lx-btn" aria-pressed={apart} onClick={() => setApart(!apart)}><Layers size={16} strokeWidth={1.75} aria-hidden="true" />{apart ? 'Put together' : 'Pull apart'}</button>}
-          {turned && <button type="button" className="lx-btn" onClick={() => world?.straight()}><RotateCcw size={16} strokeWidth={1.75} aria-hidden="true" />Reset view</button>}
+        <div className="exl-go">
+          <button type="button" className="exl-btn" disabled={stop === 0} onClick={() => go(stop - 1)}><ArrowUp size={16} strokeWidth={1.75} aria-hidden="true" />Out</button>
+          <button type="button" className="exl-btn" data-main="" disabled={!door || (stop + 2) / STOPS.length > share + 0.001} onClick={() => go(stop + 1)}><ArrowDown size={16} strokeWidth={1.75} aria-hidden="true" />{door ? 'Go inside' : 'The smallest part'}</button>
+          {apartable && <button type="button" className="exl-btn" aria-pressed={apart} onClick={() => setApart(!apart)}><Layers size={16} strokeWidth={1.75} aria-hidden="true" />{apart ? 'Put together' : 'Pull apart'}</button>}
+          {turned && <button type="button" className="exl-btn" onClick={() => world?.straight()}><RotateCcw size={16} strokeWidth={1.75} aria-hidden="true" />Reset view</button>}
         </div>
       </div>
 
-      <div className="lx-panel">
-        <div className="lx-code">
-          <div className="lx-row">
-            <Code2 size={16} strokeWidth={1.75} aria-hidden="true" /><span className="lx-cap">Your program</span>
+      <div className="exl-panel">
+        <div className="exl-code">
+          <div className="exl-row">
+            <Code2 size={16} strokeWidth={1.75} aria-hidden="true" /><span className="exl-cap">Your program</span>
             <Dropdown aria-label="Example programs" value={EXAMPLES.find((e) => e.code === code)?.name ?? ''} placeholder="Your own" onChange={(e) => write(EXAMPLES.find((x) => x.name === e.target.value)!.code)}>
               {EXAMPLES.map((e) => <option key={e.name} value={e.name}>{e.name}</option>)}
             </Dropdown>
           </div>
-          <div className="lx-edit">
+          <div className="exl-edit">
             <pre aria-hidden="true">{code.split('\n').map((l, i) => <span key={i} data-now={(ran && !done && m?.line === i + 1) || undefined} data-bad={wrong?.line === i + 1 || undefined}><i>{i + 1}</i>{l || ' '}{'\n'}</span>)}</pre>
             <textarea aria-label="Program" spellCheck={false} autoCapitalize="off" autoCorrect="off" value={code} rows={Math.max(6, code.split('\n').length)} onChange={(e) => write(e.target.value)} />
           </div>
-          {wrong && <p className="lx-wrong" role="alert">{wrong.says}</p>}
-          {m && <p className="lx-vars"><span>Memory</span>{Object.entries(m.vars).map(([k, v]) => <b key={k}>{k} = {v}</b>)}{!Object.keys(m.vars).length && <em>no variables yet</em>}<span>Output</span>{m.out.length ? <b>{m.out.join('  ')}</b> : <em>nothing yet</em>}</p>}
+          {wrong && <p className="exl-wrong" role="alert">{wrong.says}</p>}
+          {m && <p className="exl-vars"><span>Memory</span>{Object.entries(m.vars).map(([k, v]) => <b key={k}>{k} = {v}</b>)}{!Object.keys(m.vars).length && <em>no variables yet</em>}<span>Output</span>{m.out.length ? <b>{m.out.join('  ')}</b> : <em>nothing yet</em>}</p>}
         </div>
-        <div className="lx-now">
-          <div className="lx-row lx-play">
-            <button type="button" className="lx-run" onClick={() => (ran && !done ? setPlaying(!playing) : run())}>{playing ? <Pause size={18} strokeWidth={1.75} /> : <Play size={18} strokeWidth={1.75} />}{playing ? 'Pause' : ran && !done ? 'Go on' : done ? 'Run again' : 'Run'}</button>
-            <button type="button" className="lx-icon" aria-label="One step back" disabled={!ran || at === 0} onClick={() => hop(-1)}><SkipBack size={18} strokeWidth={1.75} /></button>
-            <button type="button" className="lx-icon" aria-label="One step on" disabled={!ran || done} onClick={() => hop(1)}><SkipForward size={18} strokeWidth={1.75} /></button>
-            <div className="lx-speed" role="group" aria-label="Speed">{SPEEDS.map((s, i) => <button key={s.name} type="button" aria-pressed={speed === i} onClick={() => setSpeed(i)}>{s.name}</button>)}</div>
+        <div className="exl-now">
+          <div className="exl-row exl-play">
+            <button type="button" className="exl-run" onClick={() => (ran && !done ? setPlaying(!playing) : run())}>{playing ? <Pause size={18} strokeWidth={1.75} /> : <Play size={18} strokeWidth={1.75} />}{playing ? 'Pause' : ran && !done ? 'Go on' : done ? 'Run again' : 'Run'}</button>
+            <button type="button" className="exl-icon" aria-label="One step back" disabled={!ran || at === 0} onClick={() => hop(-1)}><SkipBack size={18} strokeWidth={1.75} /></button>
+            <button type="button" className="exl-icon" aria-label="One step on" disabled={!ran || done} onClick={() => hop(1)}><SkipForward size={18} strokeWidth={1.75} /></button>
+            <div className="exl-speed" role="group" aria-label="Speed">{SPEEDS.map((s, i) => <button key={s.name} type="button" aria-pressed={speed === i} onClick={() => setSpeed(i)}>{s.name}</button>)}</div>
           </div>
           <input type="range" aria-label="Moment of the run" min={0} max={Math.max(1, (ran?.list.length ?? 1) - 1)} value={at} disabled={!ran} onChange={(e) => { setPlaying(false); setAt(Number(e.target.value)) }} />
-          <ol className="lx-phases" aria-label="Steps of one instruction">{STEPS.map(([k, n]) => <li key={k} data-on={(m?.phase === k || (k === 'write' && m?.phase === 'show')) || undefined}>{n}</li>)}</ol>
-          <p className="lx-instr">{m?.instr ? <><b>{m.instr}</b> one of the machine’s own instructions for line {m.line}</> : <>&nbsp;</>}</p>
-          <p className="lx-says" aria-live={playing ? 'off' : 'polite'}>{part ? <><b>{part.name}.</b> {part.says}{part.id === now.door && ' Tap it once more to go inside.'}</> : caption}</p>
-          {!part && <p className="lx-place">{now.says}</p>}
-          {ran?.endless && done && <p className="lx-wrong">Stopped after 400 instructions: this program never ends by itself.</p>}
-          <ul className="lx-key" aria-label="Colours">{stop < 5 ? roles.map((r) => <li key={r}><i style={{ background: TONE[r] }} />{ROLES[r]}</li>) : <li><i style={{ background: '#4fb4ff' }} />Lit: a 1, or a switch that is closed</li>}</ul>
+          <ol className="exl-phases" aria-label="Steps of one instruction">{STEPS.map(([k, n]) => <li key={k} data-on={(m?.phase === k || (k === 'write' && m?.phase === 'show')) || undefined}>{n}</li>)}</ol>
+          <p className="exl-instr">{m?.instr ? <><b>{m.instr}</b> one of the machine’s own instructions for line {m.line}</> : <>&nbsp;</>}</p>
+          <p className="exl-says" aria-live={playing ? 'off' : 'polite'}>{part ? <><b>{part.name}.</b> {part.says}{part.id === now.door && ' Tap it once more to go inside.'}</> : caption}</p>
+          {!part && <p className="exl-place">{now.says}</p>}
+          {ran?.endless && done && <p className="exl-wrong">Stopped after 400 instructions: this program never ends by itself.</p>}
+          <ul className="exl-key" aria-label="Colours">{stop < 5 ? roles.map((r) => <li key={r}><i style={{ background: TONE[r] }} />{ROLES[r]}</li>) : <li><i style={{ background: '#4fb4ff' }} />Lit: a 1, or a switch that is closed</li>}</ul>
         </div>
       </div>
       </div>
@@ -288,7 +288,7 @@ export default function Explorer({ start = 0, code: first = EXAMPLES[0].code, pa
 /** Without 3D: a still picture of each stop. The program, the steps and the words are the same. */
 function Still({ stop, onShow }: { stop: number; onShow: () => void }) {
   useEffect(onShow, [onShow])
-  return <img className="lx-still" src={`${import.meta.env?.BASE_URL ?? '/'}coa/zoom/rest-${stop}.webp`} alt={STOPS[stop].says} draggable={false} />
+  return <img className="exl-still" src={`${import.meta.env?.BASE_URL ?? '/'}coa/zoom/rest-${stop}.webp`} alt={STOPS[stop].says} draggable={false} />
 }
 
 function Eye({ hold }: { hold: React.RefObject<PerspectiveCamera | null> }) {

@@ -140,6 +140,15 @@ alignment shift was at most one place, so no bits were lost to begin with.)
 :::viz{#rne-viz spec="round-nearest-even" mode="animate" depth="standard"}
 :::
 
+**Try it: a sum that ends half way.** 17 + 1.5 = 18.5, but with four fraction bits the marks here are 1 apart. Go through the steps.
+
+:::machine{#fig-round spec="dl-01-round" depth="quick"}
+:::
+
+- **18.5** lies half way between 18 and 19. 18 ends in an even bit, so it goes down.
+- **Tap the last fraction bit of X:** 16 + 1.5 = 17.5. Again half way, and now it goes up, to 18.
+- **Tap the last fraction bit of Y:** a little more than half, and there is no tie any more.
+
 :::definition{#relative-error term="Absolute, relative and percentage error" depth="quick"}
 A tailor who is wrong by 1 cm on a 200 cm curtain has done good work. The same 1 cm on a shirt
 collar ruins it. So an error is judged against the size of the thing measured.
@@ -300,6 +309,16 @@ sum $1.1101 \times 2^3 = 14.5 = 12 + 2.5$.
 
 :::viz{#add-viz spec="fp-align-add" mode="animate" depth="standard"}
 :::
+
+**Try it: line up, add, normalise, round.** Change the bits and the powers, then follow the four steps.
+
+:::machine{#fig-sum spec="dl-01-sum" depth="quick"}
+:::
+
+- **13 + 2.75 = 15.75:** Y moves two places. The sum is half way between two marks, and rounding up gives 16.
+- **Lower the power of X to 1:** nothing has to move, and the sum has two digits before the point.
+- **Another pair, 4 − 3.875:** almost everything cancels. The result moves five places to the left.
+- **The third pair** has powers 5 apart: a 1 falls out behind S, and S stays 1 to remember it.
 
 :::viz{#mul-viz spec="fp-mul-fields" mode="animate" depth="standard"}
 :::

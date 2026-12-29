@@ -39,6 +39,8 @@ export type Item = Common &
     | { k: 'point'; x: number; y: number; drag?: { key: string; x0: number; x1: number; min: number; max: number; value: number; label: string } }
     /** Nothing to see: a place the reader can tap, to set a control or to go to a step (0-based). */
     | { k: 'tap'; x: number; y: number; w: number; h: number; label: string; set?: { key: string; value: string }; step?: number; pressed?: boolean }
+    /** A live 3D picture of this panel, laid over its flat one once it draws (`Desk.live`). */
+    | { k: 'live'; x: number; y: number; w: number; h: number; show: string; data: unknown }
     /** KaTeX in a box; x, y is the top left corner. */
     | { k: 'tex'; x: number; y: number; w: number; h: number; tex: string }
   )

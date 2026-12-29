@@ -249,6 +249,16 @@ a gate and must be counted.
 :::viz{#nand-viz spec="nand-nand-from-kmap" mode="animate" depth="standard"}
 :::
 
+**Try it: the same map, four circuits.** Change the form and compare the gates and the transistors. A gate is counted with all that is inside it.
+
+:::machine{#fig-levels spec="dl-03-levels" depth="quick"}
+:::
+
+- **AB + CD:** AND-OR and NAND-NAND have the same 3 gates in the same places. But an AND is a NAND with a NOT behind it, so 18 transistors become 12.
+- **Go into an AND gate** of the first form and look for the NOT. The two that cancel each other are the ones you save.
+- **Four 0 pairs:** here the 0s are cheaper. OR-AND takes 3 gates, and as NOR-NOR 12 transistors.
+- **One 0 row:** $A'$ is a term alone. In NAND-NAND it enters the last gate as plain $A$, so even the inverter is gone.
+
 :::definition{#min-gate-count term="Method: the fewest 2-input NAND or NOR gates" depth="standard"}
 1. Find the minimal SOP (for NAND) or POS (for NOR); a two-level form gives an upper bound: one
    gate per two-literal term plus one output gate.
@@ -420,6 +430,16 @@ between two loops where 1s touch.
 :::viz{#hazard-viz spec="hazard-glitch" mode="animate" depth="standard"}
 :::
 
+**Try it: see the dip, then close the gap.** B and C are 1, and A goes up and down. The red mark on the map shows where two groups only touch.
+
+:::machine{#fig-flicker spec="dl-03-flicker" depth="quick"}
+:::
+
+- **A falls:** AB is off at once, but A'C has to wait for the inverter. For one gate time both are 0, and F dips.
+- **A rises:** AB comes on before A'C goes off, so nothing is seen. In this model one direction is safe; with other delays it could be the other one.
+- **Close the gap:** tap $m_3$ and $m_7$. The new group BC does not hear A at all, and F stays at 1.
+- **Four inputs:** the lamp may flicker in two places, between $m_5$ and $m_7$ and between $m_1$ and $m_9$ (round the edge). One pair for each closes them.
+
 :::definition{#static-0 term="Static-0 hazards in POS circuits" depth="standard"}
 Dually, a two-level OR–AND circuit is free of static-0 hazards iff every pair of adjacent 0-cells lies in
 one sum term. The fix is the dual consensus: $(x + y)(x' + z)$ gets the extra factor $(y + z)$.
@@ -553,6 +573,15 @@ least two literals, counted once) and gate inputs (AND inputs plus OR inputs).
 
 :::viz{#multi-viz spec="multi-output-sharing" mode="animate" depth="standard"}
 :::
+
+**Try it: one AND gate for two lamps.** Compare the two circuits. Both give the same F and the same G.
+
+:::machine{#fig-shared spec="dl-03-shared" depth="quick"}
+:::
+
+- **Each lamp alone:** four products with two literals each. Nothing is shared.
+- **With a shared gate:** $ABC$ is larger than either lamp needs, but both use it. 8 gates become 7, and 40 transistors become 36.
+- **Set A = B = C = 1:** the shared gate lights both lamps.
 
 ### Worked examples: multiple outputs
 

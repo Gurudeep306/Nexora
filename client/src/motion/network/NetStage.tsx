@@ -7,10 +7,12 @@
 */
 import katex from 'katex'
 import 'katex/dist/katex.min.css'
-import { createContext, useContext, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
+import { createContext, Suspense, useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ComponentType, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
 import { useBox } from '../automata/MachineStage.tsx'
 import { SetInput } from '../compiler/setInput.ts'
 import type { FigureStage } from '../Figure.tsx'
+import { useFiguresPaused } from '../figurePrefs.ts'
+import { useInView } from '../inView.ts'
 import { usePrefersReduced } from '../MotionStage.tsx'
 import { change, still, type Change, type Pose } from './between.ts'
 import { Machine } from './Machine.tsx'
@@ -22,6 +24,22 @@ import './network.css'
 type Point = Extract<Item, { k: 'point' }>
 type Tap = Extract<Item, { k: 'tap' }>
 type Tex = Extract<Item, { k: 'tex' }>
+type Solid = Extract<Item, { k: 'live' }>
+
+/** What a live 3D picture of a panel is given. It moves by itself from one step's panel to the next. */
+export interface LiveProps<P = unknown> {
+  panel: P
+  w: number
+  h: number
+  /** Jump to the end state. */
+  still: boolean
+  /** Off while it is not on screen. */
+  active: boolean
+  /** It draws, so the flat picture can go; or it does not any more. */
+  ready: (on: boolean) => void
+  set: (key: string, value: string) => void
+}
+export type Live = ComponentType<LiveProps>
 
 const about = ({ spin }: Pose) => {
   if (!spin) return ''
@@ -30,15 +48,18 @@ const about = ({ spin }: Pose) => {
 }
 const at = (p: Pose, turn?: number) => `${about(p)}translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})${turn ? ` rotate(${turn})` : ''}`
 
-/** What a course adds to the stage: a class for its surface, and how much a small picture may grow where there is room. */
-export const Desk = createContext<{ cls: string; grow: number }>({ cls: '', grow: 1 })
+/** What a course adds to the stage: a class for its surface, how much a small picture may grow where there is room, and its live 3D pictures. */
+export const Desk = createContext<{ cls: string; grow: number; live?: Record<string, Live> }>({ cls: '', grow: 1 })
 /** A picture is not made larger than this many px in height. */
 const TALL = 470
 
 /** `from`: this run goes on from the one before it at that step (a tap in the drawing), so its picture moves on, too. */
 export function NetStage({ panels, stage, from }: { panels: Panel[][]; stage: FigureStage; from?: number }) {
   const [box, width] = useBox<HTMLDivElement>()
-  const { cls, grow } = useContext(Desk)
+  const { cls, grow, live } = useContext(Desk)
+  /** The panels whose 3D picture draws: their flat things are left out. */
+  const [solid, setSolid] = useState<string[]>([])
+  const ready = useCallback((panel: string, on: boolean) => setSolid((old) => (old.includes(panel) === on ? old : on ? [...old, panel] : old.filter((p) => p !== panel))), [])
   // Several figures stand on one page: their clips and patterns must not share a name.
   const mine = useId().replace(/[^\w-]/g, '')
   const reduced = usePrefersReduced()
@@ -89,7 +110,7 @@ export function NetStage({ panels, stage, from }: { panels: Panel[][]; stage: Fi
       else el?.removeAttribute('data-tone')
     }
     // A step that was left before its packet landed still wears older tones, and React does not know.
-    items.forEach((it) => it.k !== 'window' && it.k !== 'tap' && tone(it, it.tone))
+    items.forEach((it) => it.k !== 'window' && it.k !== 'tap' && it.k !== 'live' && tone(it, it.tone))
     if (!move || over === move) {
       put(still(lay.steps[step]))
       if (!move) now.current.stage.onSettled()
@@ -133,6 +154,7 @@ export function NetStage({ panels, stage, from }: { panels: Panel[][]; stage: Fi
   // A picture with a handle to pull is a group: inside an image nothing could be reached.
   const handles = useMemo(() => lay?.steps.some((its) => its.some((it) => (it.k === 'point' && it.drag) || it.k === 'tap')), [lay])
   const tex = items.filter((it): it is Tex => it.k === 'tex')
+  const solids = !lay || !live ? [] : lay.steps[step].filter((it): it is Solid => it.k === 'live' && it.show in live)
   return (
     <div className={cls ? `nt ${cls}` : 'nt'}>
       <div ref={box}>
@@ -159,7 +181,7 @@ export function NetStage({ panels, stage, from }: { panels: Panel[][]; stage: Fi
                 )}
               </defs>
               {items.map((it) => {
-                if (it.k === 'tex' || it.k === 'window') return null
+                if (it.k === 'tex' || it.k === 'window' || it.k === 'live' || solid.some((p) => it.id.startsWith(p))) return null
                 if (it.k === 'tap') return <Tapped key={it.id} it={it} keep={keep(it.id)} go={stage.go} />
                 const shape = it.k === 'point' ? <Handle key={it.id} it={it} keep={keep(it.id)} /> : <Shape key={it.id} it={it} keep={keep(it.id)} />
                 return it.clip ? (
@@ -173,6 +195,9 @@ export function NetStage({ panels, stage, from }: { panels: Panel[][]; stage: Fi
             </svg>
             {tex.map((it) => (
               <Formula key={it.id} it={it} keep={keep(it.id)} />
+            ))}
+            {solids.map((it) => (
+              <Overlay key={it.id} it={it} show={live![it.show]} ready={ready} />
             ))}
           </div>
         </div>
@@ -214,7 +239,7 @@ function write(el: SVGElement | HTMLElement, it: Item, p: Pose) {
 
 type Keep = (el: SVGElement | HTMLElement | null) => void
 
-function Shape({ it, keep }: { it: Exclude<Item, Point | Tap | Tex | { k: 'window' }>; keep: Keep }) {
+function Shape({ it, keep }: { it: Exclude<Item, Point | Tap | Tex | { k: 'window' | 'live' }>; keep: Keep }) {
   const look = { 'data-tone': it.tone, 'data-layer': it.layer, ref: keep as (el: SVGElement | null) => void }
   if (it.k === 'path') return <path className={it.cls} {...look} d={it.d} />
   if (it.k === 'rect') return <rect className={it.cls} {...look} width={it.w} height={it.h} rx={it.r} />
@@ -274,6 +299,28 @@ function Tapped({ it, keep, go }: { it: Tap; keep: Keep; go: (step: number) => v
         press()
       }}
     />
+  )
+}
+
+/** A live 3D picture over the flat one. It is fetched when the figure first comes on screen. */
+function Overlay({ it, show: Show, ready }: { it: Solid; show: Live; ready: (panel: string, on: boolean) => void }) {
+  const set = useContext(SetInput)
+  const box = useRef<HTMLDivElement>(null)
+  const { on } = useInView(box)
+  const [met, setMet] = useState(false)
+  if (on && !met) setMet(true)
+  const still = [useFiguresPaused(), usePrefersReduced()].some(Boolean)
+  const panel = it.id.slice(0, it.id.lastIndexOf('.') + 1)
+  const tell = useCallback((is: boolean) => ready(panel, is), [ready, panel])
+  useEffect(() => () => tell(false), [tell])
+  return (
+    <div ref={box} className="nt-live" data-zoom-skip="" style={{ left: it.x, top: it.y, width: it.w, height: it.h }}>
+      {met && (
+        <Suspense fallback={null}>
+          <Show panel={it.data} w={it.w} h={it.h} still={still} active={on} ready={tell} set={set.put} />
+        </Suspense>
+      )}
+    </div>
   )
 }
 

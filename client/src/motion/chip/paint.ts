@@ -5,6 +5,7 @@
 */
 import { conducts, FET, nodes, type Cmos, type Fet } from './cmos.ts'
 import type { Clock, Scope } from './clock.ts'
+import type { Line } from './fault.ts'
 import type { Bit, Op } from './net.ts'
 import { PARTS } from './parts.ts'
 import { innerCmos, innerPlan, fitIn, type Fit, type Plan } from './scene.ts'
@@ -12,9 +13,14 @@ import { length, type Node, type Pt } from './place.ts'
 
 export interface Camera { x: number; y: number; k: number }
 /** Something on the screen that can be tapped. */
-export interface Hit { path: string; input?: string; x: number; y: number; w: number; h: number }
+export interface Hit { path: string; input?: string; line?: string; x: number; y: number; w: number; h: number }
 
 const ON = '#ffc53d', OFF = '#6b7e88', INK = '#eef3f5', DIM = '#a9b7bd'
+const WRONG = '#ff6b6b'
+/** The colours of the groups on a map, and of their gates. */
+export const TONES = ['#5fb8ff', '#6fd6a8', '#ff9f6b', '#c79bff', '#ff86ad', '#7fd6dc', '#c3d56a', '#a7aefc']
+/** The names of the lines, and the same circuit without the fault. */
+export interface Test { lines: Line[]; good: Clock | null }
 const FONT = "Inter, system-ui, sans-serif"
 const clamp = (v: number) => Math.max(0, Math.min(1, v))
 /** 0: closed, only the symbol; 1: open. By the width of the tile on the screen. */
@@ -28,14 +34,16 @@ export function openedAt(node: Node, w: number, h: number, W: number, H: number)
   return Math.max(clamp((Math.max(w / W, h / H) - from) / (to - from)), part.wide ? clamp((w - part.wide) / 60) : 0)
 }
 
-export function paint(g: CanvasRenderingContext2D, W: number, H: number, plan: Plan, clock: Clock, cam: Camera, hover: string | null): Hit[] {
+export function paint(g: CanvasRenderingContext2D, W: number, H: number, plan: Plan, clock: Clock, cam: Camera, hover: string | null, test?: Test): Hit[] {
   const hits: Hit[] = []
   g.clearRect(0, 0, W, H)
   g.lineJoin = 'round'
   g.lineCap = 'round'
   grid(g, W, H, cam)
   const at: Fit = { x: W / 2 - cam.x * cam.k, y: H / 2 - cam.y * cam.k, s: cam.k }
+  if (test?.good) astray(plan, test.good, at)
   scope(plan, clock.top, at, 1)
+  if (test) names(plan, test, at)
   return hits
 
   function seen(x: number, y: number, w: number, h: number) { return x < W + 20 && y < H + 20 && x + w > -20 && y + h > -20 }
@@ -67,6 +75,7 @@ export function paint(g: CanvasRenderingContext2D, W: number, H: number, plan: P
     }
     const small = f.s * 1.7
     if (small > 6.5) for (const [t, tx, ty] of p.laid.tags ?? []) { const [x, y] = P([tx, ty]); write(t, x, y, Math.min(small, 14), DIM, alpha) }
+    if (p.laid.face) face(p, s, P(p.laid.face as unknown as Pt), p.laid.face[2] * f.s, alpha)
     for (const n of p.laid.nodes) {
       const [x, y] = P([n.x, n.y])
       const [w, h] = [n.w * f.s, n.h * f.s]
@@ -81,12 +90,59 @@ export function paint(g: CanvasRenderingContext2D, W: number, H: number, plan: P
         if (f.s > 6) write(n.kind === 'const' ? n.name : '', tx, ty - f.s * 0.9, f.s * 1.1, DIM, alpha)
         continue
       }
-      if (n.kind === 'in') key(n, x, y, w, h, clock.value(n.id), alpha)
+      if (n.kind === 'in') key(n, x, y, w, h, clock.key(n.id), alpha)
       else if (n.kind === 'const') plate(n.name, x, y, w, h, alpha)
       else lamp(n, x, y, w, h, clock.see({ net: s.nets.get(n.from[0])!.net, late: s.till.get(n.from[0])! }), alpha)
     }
   }
 
+  /** Under every wire that is not as it should be: a red seam. */
+  function astray(p: Plan, good: Clock, f: Fit) {
+    const wrong = (net: string) => clock.see(clock.top.nets.get(net)!) !== good.see(good.top.nets.get(net)!)
+    const { fault } = clock
+    g.globalAlpha = 0.85
+    g.strokeStyle = WRONG
+    for (const w of p.laid.wires) for (const [i, q] of w.ways.entries()) {
+      const branch = fault?.line.at && fault.line.net === w.net && good.see(good.top.nets.get(w.net)!) !== fault.v && endsAt(p, fault.line, q)
+      if (!wrong(w.net) && !branch) continue
+      // A broken branch is wrong only from where it leaves the others.
+      const own = branch && !wrong(w.net) ? leaves(q, w.ways.filter((_, k) => k !== i)) : q
+      g.lineWidth = Math.max(4, Math.min(f.s * 0.62, 11))
+      trace(own.map(([x, y]) => [f.x + x * f.s, f.y + y * f.s]))
+      g.stroke()
+    }
+  }
+  /** Is there nothing in this box around a point: no wire, no switch, no gate? */
+  function clear(p: Plan, f: Fit, [x, y]: Pt, w: number, h: number) {
+    const [l, r, t, b] = [(x - w - f.x) / f.s, (x + w - f.x) / f.s, (y - h - f.y) / f.s, (y + h - f.y) / f.s]
+    const meets = ([a, c]: Pt, [d, e]: Pt) => Math.min(a, d) < r && Math.max(a, d) > l && Math.min(c, e) < b && Math.max(c, e) > t
+    return !p.laid.nodes.some((n) => meets([n.x, n.y], [n.x + n.w, n.y + n.h])) && !p.laid.wires.some((k) => k.ways.some((q) => q.some((z, i) => i > 0 && meets(q[i - 1], z))))
+  }
+  /** Each line with its name, to be tapped; the broken one with the bit it is held at. */
+  function names(p: Plan, t: Test, f: Fit) {
+    if (f.s < 5.5) return
+    for (const l of t.lines) {
+      const node = p.laid.nodes.find((n) => n.id === (l.at?.gate ?? l.net))!
+      const tip = l.at ? node.pins[l.at.pin] : node.tip
+      const lamp = !l.at && p.laid.nodes.find((n) => n.kind === 'out' && n.from[0] === l.net)
+      const size = Math.max(9, Math.min(15, f.s * 0.95))
+      const held = clock.fault?.line.id === l.id
+      // A result: beside the end of its line, on the first spot that no wire crosses. A branch: just inside its gate, where only its own wire is.
+      const spots = [[1.15, -0.95], [1.15, 0.95], [1.15, -1.5], [1.15, 1.5], [2, -0.95], [2, 0.95]].map(([a, b]): Pt => [f.x + tip[0] * f.s + size * a, f.y + tip[1] * f.s + size * b])
+      const [x, y] = l.at ? [f.x + tip[0] * f.s + size * 0.95, f.y + tip[1] * f.s - size * 0.72] : spots.find((c) => clear(p, f, c, size * (l.name.length * 0.33 + 0.1), size * 0.5)) ?? spots[0]
+      if (held) {
+        const text = `${l.name} = ${clock.fault!.v}`
+        const w = size * (text.length * 0.56 + 0.9)
+          // On a small screen there is only a switch to the left of a branch: the name goes over the gate.
+        const back = l.at && f.s > 8
+        const [cx, cy] = [back ? x - w / 2 + size * 0.7 : x + w / 2 + (l.at ? size * 1.3 : -size * 0.7), y - size * 0.2]
+        g.globalAlpha = 1
+        round(cx - w / 2, cy - size * 0.75, w, size * 1.5, size * 0.4); g.fillStyle = WRONG; g.fill()
+        write(text, cx, cy, size, '#2a0808', 1, 'center', 700)
+      } else if (f.s > 8 && l.net !== l.name && !lamp) write(l.name, x, y, l.at ? size * 0.8 : size, INK, 0.85)
+      if (f.s > 8 && !lamp && l.net !== l.name) hits.push({ path: '', line: l.id, x: x - 13, y: y - 13, w: 26, h: 22 })
+    }
+  }
   function wire(q: Pt[], v: Bit, s: number, alpha: number) {
     const w = Math.max(1.1, Math.min(s * 0.17, 4))
     trace(q)
@@ -134,6 +190,8 @@ export function paint(g: CanvasRenderingContext2D, W: number, H: number, plan: P
     g.strokeStyle = path === hover ? '#e8eef0' : '#4a5a63'
     g.stroke()
     if (h > 26) { g.globalAlpha = alpha * 0.5; g.strokeStyle = 'rgb(255 255 255 / 0.16)'; g.lineWidth = 1; trace([[x + r, y + 1.5], [x + w - r, y + 1.5]]); g.stroke() }
+    const mark = s.path ? undefined : plan.circuit.marks?.[n.id]
+    if (mark !== undefined) { g.globalAlpha = alpha; g.fillStyle = TONES[mark % TONES.length]; const t = Math.max(3, Math.min(f.s * 0.45, 9)); round(x + r, y + t * 0.5, w - 2 * r, t, t / 2); g.fill() }
     // Pads at the edge, where the wires are soldered on.
     g.globalAlpha = alpha
     const pad = Math.max(1.6, Math.min(f.s * 0.26, 6))
@@ -342,6 +400,29 @@ export function paint(g: CanvasRenderingContext2D, W: number, H: number, plan: P
     write(n.name, cx, cy - h * 0.18, Math.min(size * 0.92, (w * 1.3) / n.name.length), v ? '#4a3607' : DIM, alpha)
     write(String(v), cx, cy + h * 0.2, size * 1.08, v ? '#1b1405' : INK, alpha, 'center', 700)
   }
+  /** A display of seven segments, joined to the lamps a to g. */
+  function face(p: Plan, s: Scope, [x, y]: Pt, w: number, alpha: number) {
+    const h = w * 1.75
+    g.globalAlpha = alpha
+    round(x, y, w, h, w * 0.1); g.fillStyle = '#0b1013'; g.fill()
+    g.strokeStyle = '#4a5a63'; g.lineWidth = 1; g.stroke()
+    const [l, r, t, m, b, d] = [x + w * 0.24, x + w * 0.76, y + h * 0.15, y + h * 0.5, y + h * 0.85, w * 0.055]
+    const bars: Record<string, [Pt, Pt]> = { a: [[l, t], [r, t]], b: [[r, t], [r, m]], c: [[r, m], [r, b]], d: [[l, b], [r, b]], e: [[l, m], [l, b]], f: [[l, t], [l, m]], g: [[l, m], [r, m]] }
+    for (const o of p.circuit.outs) {
+      const [[x0, y0], [x1, y1]] = bars[o.name]
+      const v = clock.see({ net: s.nets.get(o.from)!.net, late: s.till.get(o.from)! })
+      const flat = y0 === y1
+      const q: Pt[] = flat ? [[x0 + d, y0], [x0 + 2 * d, y0 - d], [x1 - 2 * d, y0 - d], [x1 - d, y0], [x1 - 2 * d, y0 + d], [x0 + 2 * d, y0 + d]] : [[x0, y0 + d], [x0 + d, y0 + 2 * d], [x0 + d, y1 - 2 * d], [x0, y1 - d], [x0 - d, y1 - 2 * d], [x0 - d, y0 + 2 * d]]
+      trace(q)
+      g.closePath()
+      g.fillStyle = v ? ON : '#1f292f'
+      if (v) { g.strokeStyle = ON; g.globalAlpha = alpha * 0.22; g.lineWidth = d * 1.6; g.stroke(); g.globalAlpha = alpha }
+      g.fill()
+      const size = Math.min(15, w * 0.085)
+      if (size > 6.5) write(o.name, (x0 + x1) / 2 + (flat ? 0 : (x0 === l ? -1 : 1) * d * 2.4), (y0 + y1) / 2 + (flat ? (o.name === 'd' ? 1 : -1) * d * 2.4 : 0), size, DIM, alpha)
+      g.globalAlpha = alpha
+    }
+  }
   function plate(t: string, x: number, y: number, w: number, h: number, alpha: number) {
     g.globalAlpha = alpha
     round(x, y, w, h, 3); g.strokeStyle = '#5a6b74'; g.setLineDash([3, 3]); g.lineWidth = 1; g.stroke(); g.setLineDash([])
@@ -382,6 +463,19 @@ export function paint(g: CanvasRenderingContext2D, W: number, H: number, plan: P
   function round(x: number, y: number, w: number, h: number, r: number) { g.beginPath(); g.roundRect(x, y, w, h, r) }
 }
 
+const endsAt = (p: Plan, l: Line, q: Pt[]) => { const [x, y] = p.laid.nodes.find((n) => n.id === l.at!.gate)!.pins[l.at!.pin]; const e = q.at(-1)!; return Math.abs(e[0] - x) < 1e-6 && Math.abs(e[1] - y) < 1e-6 }
+/** The end of a way from the last point that it shares with another. */
+function leaves(q: Pt[], others: Pt[][]): Pt[] {
+  const on = ([x, y]: Pt) => others.some((o) => o.some((b, i) => { if (!i) return false; const a = o[i - 1]; return x >= Math.min(a[0], b[0]) - 1e-6 && x <= Math.max(a[0], b[0]) + 1e-6 && y >= Math.min(a[1], b[1]) - 1e-6 && y <= Math.max(a[1], b[1]) + 1e-6 }))
+  for (let i = q.length - 1; i > 0; i--) if (on(q[i - 1])) {
+    // The two may still run together for a part of this piece.
+    let [low, high] = [0, 1]
+    const at = (t: number): Pt => [q[i - 1][0] + (q[i][0] - q[i - 1][0]) * t, q[i - 1][1] + (q[i][1] - q[i - 1][1]) * t]
+    for (let k = 0; k < 20; k++) { const m = (low + high) / 2; if (on(at(m))) low = m; else high = m }
+    return [at(low), ...q.slice(i)]
+  }
+  return q
+}
 /** Holes of a board, a little brighter where the eye is; it says how far the camera has moved. */
 function grid(g: CanvasRenderingContext2D, W: number, H: number, cam: Camera) {
   const step = 2 * 4 ** Math.round(Math.log(26 / (2 * cam.k)) / Math.log(4)) * cam.k
@@ -398,7 +492,7 @@ export function paintWave(g: CanvasRenderingContext2D, W: number, H: number, clo
   const X = (t: number) => W - 8 - (clock.now - t) * ((W - left - 8) / span)
   g.strokeStyle = 'rgb(255 255 255 / 0.07)'
   g.lineWidth = 1
-  for (let t = Math.ceil(clock.now - span); t <= clock.now; t++) { g.beginPath(); g.moveTo(X(t), 0); g.lineTo(X(t), H); g.stroke() }
+  for (let t = Math.ceil(clock.now - span), every = span > 40 ? 9 : 1; t <= clock.now; t += t % every ? 1 : every) if (!(t % every)) { g.beginPath(); g.moveTo(X(t), 0); g.lineTo(X(t), H); g.stroke() }
   rows.forEach((r, i) => {
     const [top, low] = [high * i + high * 0.22, high * i + high * 0.78]
     const y = (v: Bit) => (v ? top : low)

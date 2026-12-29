@@ -4,43 +4,16 @@
   `size` and `pins` are the closed tile; the board inside is the same tile seen
   `scale` times as large, so its wires begin exactly where the pins are.
 */
-import type { Bit, Circuit, Gate, Kind } from './net.ts'
-import type { Side } from './route.ts'
+import type { Circuit, Gate } from './net.ts'
+import { CHOOSE_BOARDS, CHOOSE_PARTS } from './choose.ts'
+import { MEMORY_BOARDS, MEMORY_PARTS } from './memory.ts'
+import { bin, bits, four, g, num, outs, type Board, type Part } from './kit.ts'
 
-export interface Board {
-  w: number; h: number
-  /** Corner of every gate, switch and lamp ("out:S0"); 'flip' for a gate that looks to the left. */
-  at: Record<string, [x: number, y: number, flip?: 'flip']>
-  /** Where the wire of a switch leaves or that of a lamp arrives; below and above when it is not said. */
-  sides?: Record<string, Side>
-  /** Names beside a wire. */
-  tags?: [text: string, x: number, y: number][]
-  /** Bits that are read together, the highest first. */
-  words?: Word[]
-  /** What has just been worked out, in a sentence. */
-  tell?: (v: (name: string) => number) => { title: string; text: string }
-}
-export interface Word { name: string; bits: string[]; signed?: boolean }
-export interface Part {
-  name: string
-  /** On the closed tile, when the name does not fit. */
-  short: string
-  size: [number, number]
-  pins: Record<string, [Side, number]>
-  scale: number
-  circuit: Circuit
-  /** The share of the view that it must fill before it opens. */
-  opens?: [number, number]
-  /** Or the width in pixels from which on it is open anyway. */
-  wide?: number
-  tell: (i: Bit[], o: Bit[]) => string
-}
-
-const g = (id: string, op: Kind, inn: string, out?: string): Gate => ({ id, op, in: inn.split(' '), ...(out ? { out: out.split(' ') } : {}) })
-const outs = (s: string) => s.split(' ').map((x) => { const [name, from] = x.split('='); return { name, from: from ?? name } })
-const num = (b: Bit[]) => b.reduce<number>((s, x) => s * 2 + x, 0)
+export type { Board, Part, Word } from './kit.ts'
 
 export const PARTS: Record<string, Part> = {
+  ...CHOOSE_PARTS,
+  ...MEMORY_PARTS,
   ha: {
     name: 'Half adder', short: 'HA', size: [8, 6], scale: 4,
     pins: { A: ['l', 2], B: ['l', 4], C: ['r', 2], S: ['r', 4] },
@@ -122,9 +95,6 @@ export const PARTS: Record<string, Part> = {
 
 /* ------------------------------------------------------------ whole boards */
 
-const four = [3, 2, 1, 0]
-const bits = (n: string, list = four) => list.map((k) => n + k)
-const bin = (v: number, n = 4) => v.toString(2).padStart(n, '0')
 const signed = (v: number, n = 4) => (v >= 2 ** (n - 1) ? v - 2 ** n : v)
 const neg = (v: number) => (v < 0 ? `−${-v}` : String(v))
 const each = <T>(f: (k: number) => [string, T]) => Object.fromEntries(four.map(f)) as Record<string, T>
@@ -209,6 +179,8 @@ const array = (): Circuit => {
 }
 
 export const BOARDS: Record<string, Circuit> = {
+  ...CHOOSE_BOARDS,
+  ...MEMORY_BOARDS,
   'full-adder': {
     ins: ['A', 'B', 'Cin'],
     gates: [g('ha1', 'ha', 'A B', 'p g'), g('ha2', 'ha', 'p Cin', 'S t'), g('Cout', 'or', 'g t')],

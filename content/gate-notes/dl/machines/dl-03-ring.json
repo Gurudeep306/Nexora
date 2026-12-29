@@ -1,0 +1,16 @@
+{
+  "kind": "chip",
+  "title": "A ring in which nothing is forced.",
+  "hint": "Take every other prime implicant, then the ones between them.",
+  "primes": true,
+  "circuits": [
+    {
+      "name": "Three inputs",
+      "cells": "01111110"
+    },
+    {
+      "name": "Four inputs",
+      "cells": "1100010010001100"
+    }
+  ]
+}

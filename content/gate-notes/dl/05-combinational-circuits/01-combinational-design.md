@@ -559,6 +559,16 @@ and one "AND-OR" box. Count every box in the drawn circuit, inverters included, 
 factoring.
 :::
 
+**Try it: from a sentence to a circuit.** Each circuit below carries out one sentence. Read the table row by row and check it against
+the sentence, before you look at the gates.
+
+:::machine{#fig-words spec="dl-05-words" depth="quick"}
+:::
+
+- **Two of three judges:** four rows give 1. In three of them exactly one AND gate is on, in the last one all three.
+- **Digit is 5 or more:** rows 10 to 15 give 1 too. No digit ever sends them, so nobody minds, and the circuit got smaller.
+- **Factored:** also three gates, with two transistors less. But now three gates stand in a row, so it answers later.
+
 ### Worked examples: design procedure and detectors
 
 ::::example{#ex-det-easy level="easy" title="A three-judge majority voter" depth="quick"}
@@ -1055,6 +1065,16 @@ count, an OR for an XOR, but it is wrong on 12–15). $G_3 = A$, $G_1 = B \oplus
 versions.
 :::
 ::::
+
+**Try it: a digit from a code.** Seven circuits share the same four inputs, one for each segment. Step through the digits, and
+follow a lit segment back to the AND gate that lit it.
+
+:::machine{#fig-seven spec="dl-05-seven" depth="quick"}
+:::
+
+- **2 and 3:** both need segments a, b, d and g. Only the lower two uprights change places: e for 2, c for 3.
+- **8:** every segment is on, so all seven OR gates have something to say.
+- **12:** not a digit. The lamps show some pattern, because these rows were used as don't-cares.
 
 :::aside{#seven-segment title="A seven-segment decoder" depth="deep"}
 A seven-segment display shows a digit by lighting segments a–g (a on top, then clockwise b, c, d,

@@ -1,0 +1,41 @@
+{
+  "kind": "planes",
+  "title": "A ROM that knows the squares of 0 to 7.",
+  "hint": "Set a number with A, B and C and read the word. Tap a crossing to change what is stored.",
+  "types": [
+    "rom"
+  ],
+  "ins": "ABC",
+  "outs": [
+    "S5",
+    "S4",
+    "S3",
+    "S2"
+  ],
+  "want": [
+    [
+      6,
+      7
+    ],
+    [
+      4,
+      5,
+      7
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      2,
+      6
+    ]
+  ],
+  "number": {
+    "name": "the square",
+    "low": [
+      "0",
+      "C"
+    ]
+  }
+}

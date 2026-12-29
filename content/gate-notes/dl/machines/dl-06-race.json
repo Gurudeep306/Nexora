@@ -1,0 +1,27 @@
+{
+ "kind": "chip",
+ "title": "J = K = 1: turn over once, or for ever.",
+ "hint": "Switch CLK on in both circuits and compare.",
+ "circuits": [
+  {
+   "name": "Clock as a level",
+   "board": "jk-level",
+   "start": "110"
+  },
+  {
+   "name": "Clock as an edge",
+   "board": "jk-edge",
+   "start": "110"
+  }
+ ],
+ "tries": [
+  {
+   "name": "Clock on",
+   "bits": "111"
+  },
+  {
+   "name": "Clock off",
+   "bits": "110"
+  }
+ ]
+}

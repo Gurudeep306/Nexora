@@ -1,0 +1,19 @@
+{
+ "kind": "chip",
+ "title": "Three loops: one catches, one votes, one never rests.",
+ "hint": "Work the switches and watch what comes back round.",
+ "circuits": [
+  {
+   "name": "An OR that hears itself",
+   "board": "or-loop"
+  },
+  {
+   "name": "GATE 1991",
+   "board": "majority"
+  },
+  {
+   "name": "Ring of three",
+   "board": "ring"
+  }
+ ]
+}

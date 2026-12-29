@@ -14,7 +14,7 @@ export type Kind = Op | (string & {})
 /** Goes in: an input of the circuit, another gate, or the constant "0" or "1". A gate's result has the gate's id; a block names each of its results in `out`. */
 export interface Gate { id: string; op: Kind; in: string[]; out?: string[] }
 /** `board`: where everything stands, when it is not worked out by place.ts. */
-export interface Circuit { ins: string[]; gates: Gate[]; outs: { name: string; from: string }[]; board?: Board }
+export interface Circuit { ins: string[]; gates: Gate[]; outs: { name: string; from: string }[]; board?: Board; /** The names that a formula gave to its gates. */ names?: Record<string, string>; /** Which group of a Karnaugh map a gate stands for. */ marks?: Record<string, number>; /** It has loops, so it remembers. What these nets hold at first; a flip-flop is told by its Q alone. */ loop?: Record<string, Bit> }
 export type Form = 'plain' | 'nand' | 'nor'
 
 export const NAME: Record<Op, string> = { not: 'NOT', buf: 'Buffer', and: 'AND', or: 'OR', nand: 'NAND', nor: 'NOR', xor: 'XOR', xnor: 'XNOR' }
@@ -114,7 +114,7 @@ function only(op: 'nand' | 'nor', t: Tree): Tree {
 }
 
 /** Formulas, separated by ";", to gates. A letter that is not defined is an input. The same gate is never built twice. */
-export function read(text: string, form: Form = 'plain', apart = false, most = MOST_INS): Circuit {
+export function read(text: string, form: Form = 'plain', apart = false, most = MOST_INS, names: string[] = []): Circuit {
   const gates: Gate[] = []
   const known = new Map<string, string>()
   const seen = new Map<string, string>()
@@ -141,7 +141,7 @@ export function read(text: string, form: Form = 'plain', apart = false, most = M
   for (const line of text.split(';').map((l) => l.trim()).filter(Boolean)) {
     const [, name, body] = /^([A-Za-z]\w*)\s*=(.*)$/s.exec(line) ?? [null, 'F', line]
     if (known.has(name)) throw new Error(`${name} is defined twice.`)
-    const tree = parse(body, new Set(known.keys()))
+    const tree = parse(body, new Set([...known.keys(), ...names]))
     const id = build(form === 'plain' ? tree : only(form, tree))
     if (ins.has(name)) throw new Error(`${name} cannot be made from itself here.`)
     known.set(name, id)
@@ -151,7 +151,7 @@ export function read(text: string, form: Form = 'plain', apart = false, most = M
   if (!outs.length) throw new Error('Write a formula, such as AB + C’.')
   if (ins.size > most) throw new Error(`At most ${most} different letters, please.`)
   if (gates.length > MOST_GATES) throw new Error(`That needs ${gates.length} gates; at most ${MOST_GATES} fit here.`)
-  return { ins: [...ins].sort(), gates, outs: outs.filter((o) => !used.has(o.name)) }
+  return { ins: [...ins].sort(), gates, outs: outs.filter((o) => !used.has(o.name)), names: Object.fromEntries(outs.map((o) => [o.from, o.name])) }
 }
 
 /** A truth table to its formula: a product for every 1, or a sum for every 0. */
@@ -168,6 +168,7 @@ export function canonical(vars: string[], ones: number[], form: 'sop' | 'pos'): 
 /** All nets, once everything has settled. */
 export function settle(c: Circuit, at: Record<string, Bit>): Map<string, Bit> {
   const v = new Map<string, Bit>([['0', 0], ['1', 1], ...c.ins.map((i): [string, Bit] => [i, at[i] ?? 0])])
+  if (loops(c)) return rest(c, at, begin(c, at)).nets
   if (!c.gates.some((g) => g.out)) {
     for (const g of c.gates) v.set(g.id, gate(g.op, g.in.map((n) => v.get(n)!)))
     return v
@@ -176,6 +177,44 @@ export function settle(c: Circuit, at: Record<string, Bit>): Map<string, Bit> {
   const { gates, names } = flat(c)
   for (const g of gates) v.set(g.id, gate(g.op, g.in.map((n) => v.get(n)!)))
   return new Map([...v].filter(([n]) => n === '0' || n === '1' || c.ins.includes(n)).concat([...names].map(([n, id]) => [n, v.get(id)!])))
+}
+/** Is there a way from a gate back to itself? */
+export const loops = (c: Circuit): boolean => !!c.loop || c.gates.some((g) => g.out && loops(inside(g.op, g.in.length)!))
+/** The starting values of a circuit with loops, by the names that `flat` gives. */
+export function begin(c: Circuit, at: Record<string, Bit>, held: Record<string, Bit> = c.loop!): Map<string, Bit> {
+  const { gates, names } = flat(c)
+  const v = new Map<string, Bit>([['0', 0], ['1', 1], ...gates.map((g): [string, Bit] => [g.id, 0])])
+  const told = new Set<string>()
+  const tell = (id: string, bit: Bit) => { v.set(id, bit); told.add(id) }
+  for (const [net, bit] of Object.entries(held)) {
+    const id = names.get(net)!
+    const block = id.includes('/') ? id.slice(0, id.indexOf('/') + 1) : ''
+    tell(id, bit)
+    // Both latches of a flip-flop hold the same bit.
+    if (block) for (const g of gates) if (g.id.startsWith(block)) { if (g.id.endsWith('/q')) tell(g.id, bit); else if (g.id.endsWith('/qn')) tell(g.id, bit ? 0 : 1) }
+  }
+  for (const n of c.ins) v.set(n, at[n] ?? 0)
+  // First all other gates answer to what is held; only then may the latches move.
+  for (let n = 0, calm = false; n < 60 && !calm; n++) {
+    calm = true
+    for (const g of gates) if (!told.has(g.id)) { const b = gate(g.op, g.in.map((x) => v.get(x)!)); if (b !== v.get(g.id)) { v.set(g.id, b); calm = false } }
+  }
+  return v
+}
+/** Gate after gate until nothing changes any more. `calm` is false when that never happens. */
+export function rest(c: Circuit, at: Record<string, Bit>, was: Map<string, Bit>): { all: Map<string, Bit>; nets: Map<string, Bit>; calm: boolean } {
+  const { gates, names } = flat(c)
+  const all = new Map(was)
+  all.set('0', 0).set('1', 1)
+  for (const n of c.ins) all.set(n, at[n] ?? 0)
+  let calm = false
+  for (let n = 0; n < 90 && !calm; n++) {
+    // All gates at the same moment, as in clock.ts: a counter whose flip-flops wake each other needs the order.
+    const news = gates.map((g): [string, Bit] => [g.id, gate(g.op, g.in.map((x) => all.get(x)!))]).filter(([id, b]) => b !== all.get(id))
+    for (const [id, b] of news) all.set(id, b)
+    calm = !news.length
+  }
+  return { all, calm, nets: new Map([...['0', '1', ...c.ins].map((n): [string, Bit] => [n, all.get(n)!]), ...[...names].map(([n, id]): [string, Bit] => [n, all.get(id)!])]) }
 }
 const flats = new WeakMap<Circuit, { gates: Gate[]; names: Map<string, string> }>()
 /** The same circuit from gates only, each after all that it waits for; and which gate makes each net of `c`. */
@@ -198,8 +237,10 @@ export function flat(c: Circuit): { gates: Gate[]; names: Map<string, string> } 
   const by = new Map(all.map((g) => [g.id, g]))
   const done = new Set<string>()
   const gates: Gate[] = []
+  const round = loops(c)
   const visit = (g: Gate, trail: Set<string>) => {
     if (done.has(g.id)) return
+    if (trail.has(g.id) && round) return
     if (trail.has(g.id)) throw new Error(`${g.id} waits for itself.`)
     trail.add(g.id)
     for (const n of g.in) if (by.has(n)) visit(by.get(n)!, trail)

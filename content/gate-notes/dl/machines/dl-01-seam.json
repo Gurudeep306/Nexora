@@ -1,0 +1,10 @@
+{
+  "kind": "number",
+  "title": "Where one step on the wheel goes wrong",
+  "hint": "Count on until you cross the red line.",
+  "show": "signed",
+  "start": {
+    "bits": "0101",
+    "reading": "twos"
+  }
+}

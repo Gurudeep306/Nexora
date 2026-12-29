@@ -1,0 +1,37 @@
+{
+ "kind": "chip",
+ "title": "A window and a camera on the same wires.",
+ "hint": "Switch CLK on, then flip D a few times. Go into the flip-flop to see its two latches.",
+ "circuits": [
+  {
+   "name": "Latch and flip-flop",
+   "board": "camera"
+  }
+ ],
+ "tries": [
+  {
+   "name": "D = 1 waits",
+   "bits": "10"
+  },
+  {
+   "name": "Edge",
+   "bits": "11"
+  },
+  {
+   "name": "D falls",
+   "bits": "01"
+  },
+  {
+   "name": "D rises",
+   "bits": "11"
+  },
+  {
+   "name": "D falls again",
+   "bits": "01"
+  },
+  {
+   "name": "Clock off",
+   "bits": "00"
+  }
+ ]
+}

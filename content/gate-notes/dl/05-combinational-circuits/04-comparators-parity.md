@@ -224,6 +224,16 @@ which is why an OR of them never double-counts.
 :::viz{#magnitude-viz spec="comparator-cascade" mode="animate" depth="standard"}
 :::
 
+**Try it: where is it decided?** Set two numbers. The question "still equal?" enters at the left and runs to the right, until two bits
+differ.
+
+:::machine{#fig-compare spec="dl-05-compare" depth="quick"}
+:::
+
+- **9 and 6:** the first place differs, 1 against 0. The other three are never asked.
+- **6 and 7:** three places are equal, so the last one decides.
+- **5 and 5:** the question comes out at the right end, and that is $E = 1$.
+
 :::derivation{#comparator-count of="the number of rows on which G, E and L are 1" depth="standard"}
 A comparator of two $n$-bit numbers has $2n$ inputs, so $4^n$ rows.
 
@@ -844,6 +854,16 @@ check bits, as in the Hamming code of [Chapter 1, Lesson 8](lesson:codes).
 
 :::viz{#parity-viz spec="parity-tree" mode="animate" depth="standard"}
 :::
+
+**Try it: disturb the wire.** The data goes out at the left with its parity bit. Each X switch flips one bit on the way, and the XOR
+tree at the right checks what arrives.
+
+:::machine{#fig-parity spec="dl-05-parity" depth="quick"}
+:::
+
+- **One flip:** F lights up. It does not matter which of the five bits it was, the parity bit included.
+- **Two flips:** F is dark again, although two bits are wrong. This is the limit of a single parity bit.
+- **Three flips:** seen again, but F cannot tell three from one.
 
 :::trick{#trick-parity-popcount title="Parity is the count of 1s mod 2" depth="standard"}
 Do not draw the XOR gates in your head: count the 1s. The XOR of any bits is (number of 1s) mod 2. An

@@ -24,7 +24,7 @@ export interface Node {
 }
 export interface Wire { net: string; /** One way for each place it goes to, from its source. */ ways: Pt[][]; dots: Pt[]; long: number }
 /** `board`: made of parts at fixed places; its edge is the edge of the tile it is in. */
-export interface Laid { w: number; h: number; nodes: Node[]; wires: Wire[]; board?: boolean; tags?: [string, number, number][] }
+export interface Laid { w: number; h: number; nodes: Node[]; wires: Wire[]; board?: boolean; tags?: [string, number, number][]; face?: [number, number, number] }
 
 const TILE = 6.4
 const GAP = 1.5

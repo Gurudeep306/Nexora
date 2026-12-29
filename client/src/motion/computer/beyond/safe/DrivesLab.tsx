@@ -74,7 +74,7 @@ export default function DrivesLab() {
   return (
     <section className="lx" ref={root} aria-label="Four drives that work as one">
       <div className="lx-asks"><Pick label="RAID" value={level} onPick={again} options={LEVELS} /></div>
-      <OnChip scene="bay" names={{}} lit={w && w.byte !== null ? [...(bay.inside[w.d] ? [`d${w.d}r${w.r}`] : []), ...(w.worked ? (level === 1 ? [`d${w.d ^ 1}r${w.r}`] : ALL.filter((d) => bay.good[d]).map((d) => `d${d}r${w.r}`)) : [])] : []} warm={w ? [] : sums} marks={marks}
+      <OnChip scene="bay" names={{}} lit={w && w.byte !== null ? [...(bay.inside[w.d] ? [`d${w.d}r${w.r}`] : []), ...(w.worked ? (level === 1 ? [`d${w.d ^ 1}r${w.r}`] : ALL.filter((d) => bay.good[d]).map((d) => `d${d}r${w.r}`)) : [])] : []} warm={w ? [] : sums} marks={marks} out={out.map((d) => `d${d}`)}
         onTap={(id) => { setTouched(true); touch(Number(id[1])) }} alt={`A metal case with four drives, each with four chips. ${out.length ? `Pulled out: ${list(out)}.` : 'All are pushed in.'}`}>
         {ALL.map((d) => <img key={d} className="sf-out" src="/coa/safe/bay-out.webp" alt="" style={{ clipPath: STRIPS[d], opacity: bay.inside[d] ? 0 : 1 }} />)}
       </OnChip>

@@ -437,6 +437,17 @@ implicants*) and what to do when no 1 is forced.
 :::viz{#grouping-viz spec="kmap-grouping" mode="animate" depth="standard"}
 :::
 
+**Try it: draw a group, get a gate.** Tap a 1, then the 1s beside it. The group grows and the circuit next to the map is built again. A gate
+carries the colour of its group.
+
+:::machine{#fig-groups spec="dl-03-groups" depth="quick"}
+:::
+
+- **The stair lamp** (A is the switch, B says "dark", C says "someone moves"): the four 1s with A = 1 need no gate at all, only a wire. Two gates are left of the five detectors.
+- **Round the edges:** press Clear and build it yourself. Start with $m_0$ and tap $m_2$, $m_4$, $m_6$: the group goes round the edge and still is one block of four.
+- **A spare middle** starts with the greedy answer. The text under the figure names the spare group. Take it out: the lamp stays right, and one gate is gone.
+- **Change cells** gives you a function of your own.
+
 :::trap{#trap-greedy title="Biggest loop first can leave a useless loop" depth="standard"}
 "Always grab the biggest group first" sounds safe, but consider
 $\Sigma m(1, 5, 6, 7, 11, 12, 13, 15)$. The centre quad $m_5, m_7, m_{13}, m_{15}$ ($BD$) is the
@@ -586,6 +597,15 @@ factor must evaluate to 0 there.
 
 :::viz{#pos-viz spec="kmap-pos-zeros" mode="animate" depth="standard"}
 :::
+
+**Try it: from the 1s or from the 0s?** Every map can be built both ways. Change between the two and look at the number of gates.
+
+:::machine{#fig-zeros spec="dl-03-zeros" depth="quick"}
+:::
+
+- **Three 0s:** $A + BC$ takes 2 gates, $(A + B)(A + C)$ takes 3.
+- **Shorter from the 0s:** four groups of 1s, but only two groups of 0s. 5 gates become 3.
+- **Tap a 0 of the map:** in the form with sums, one of them is 0 there, and that alone puts the lamp out.
 
 :::trap{#trap-pos-literals title="A loop of 0s read as a product gives f′, not f" depth="quick"}
 Looping the 0s and writing products (as for SOP) gives a minimal SOP of $f'$, not of $f$. The GATE
@@ -744,6 +764,14 @@ larger group) exists, and each 1 must be its own term. There are $2^{n-1}$ odd-p
 
 :::viz{#checkerboard-viz spec="kmap-checkerboard" mode="animate" depth="standard"}
 :::
+
+**Try it: a map that cannot shrink.** Tap a 1 and then any other 1. No group of two is allowed, whichever pair you take.
+
+:::machine{#fig-checker spec="dl-03-checker" depth="quick"}
+:::
+
+- **Four inputs:** eight groups of one cell each, 13 gates. The same function as three XOR gates in a row is far smaller, and no map shows that.
+- **Change one 0 into a 1:** suddenly it has four neighbours, and the groups can grow.
 
 :::definition{#xor-patterns term="XOR and XNOR patterns on a map" depth="standard"}
 - **Full checkerboard:** $f$ is the XOR (or XNOR) of all variables. The SOP is long; the XOR form is short.

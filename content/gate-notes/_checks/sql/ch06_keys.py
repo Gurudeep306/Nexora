@@ -403,6 +403,44 @@ latest = max(orders, key=lambda o: o[2])
 forms = {"A": {(latest[1], latest[0])}, "B": {(c, max((o for o in orders if o[1] == c), key=lambda o: o[2])[0]) for c in "xyz" if any(o[1] == c for o in orders)}, "C": None, "D": {(o[1], o[0]) for o in orders}}
 key(own("06-q06"), [o for o, f in forms.items() if f == want])
 
+# ------------------------------------------------------------ one question in algebra, calculus and SQL
+def small(cols, values, most):
+    """Every small table with these columns, rows may repeat."""
+    rows = list(itertools.product(values, repeat=cols))
+    return [list(t) for n in range(most + 1) for t in itertools.combinations_with_replacement(rows, n)]
+
+
+def fits(options, tables, want, same=sorted):
+    """The options that give what is wanted on every one of the tables."""
+    return [o for o, f in options.items() if all(f(t) is not None and same(f(t)) == same(want(t)) for t in tables)]
+
+
+ask = lambda sql: lambda t: db(r=(["a", "b"], t))(sql)
+# D is refused by PostgreSQL: b is neither grouped nor inside an aggregate.
+forms = {"A": ask("SELECT a FROM r WHERE b = 5"), "B": ask("SELECT DISTINCT a FROM r WHERE b = 5"), "C": ask("SELECT DISTINCT * FROM r WHERE b = 5"), "D": lambda t: None}
+key(own("07-q01"), fits(forms, small(2, (1, 5), 3), lambda t: {(a,) for a, b in t if b == 5}))
+r, s = [1, 2, 3, 4], [5, 6, 7]
+key(own("07-q02"), len(db(r=(["a"], [[x] for x in r]), s=(["b"], [[x] for x in s]))("SELECT r.a FROM r, s")) - len({a for a, _ in itertools.product(r, s)}))
+q = db(t=(["a"], [[1], [2], [None]]))
+true = (len(q("SELECT a FROM t WHERE a = 1 OR a <> 1")) == 3, not q("SELECT a FROM t EXCEPT SELECT a FROM t"), not q("SELECT a FROM t WHERE a NOT IN (SELECT a FROM t)"))
+key(own("07-q03"), {(True, True, False): "A", (False, True, True): "B", (False, True, False): "C", (True, True, True): "D"}[true])
+P = 1  # the passenger; b runs over bookings (pid, status), and every status is known
+forms = {
+    "A": lambda t: any(p == P and x == "CNF" for p, x in t),
+    "B": lambda t: not any(p == P and x != "CNF" for p, x in t),
+    "C": lambda t: not any(p != P and x == "CNF" for p, x in t),
+    "D": lambda t: not any(p == P and x == "CNF" for p, x in t),
+}
+key(own("07-q04"), fits(forms, small(2, (1, "CNF", "WL"), 2), lambda t: all(p != P or x == "CNF" for p, x in t), same=bool))
+q = db(r=(["a", "b"], [(1, 1), (1, 2), (2, 2), (2, 3), (3, 3)]))
+key(own("07-q05"), q("SELECT sum(a) FROM r")[0][0] - q("SELECT sum(a) FROM (SELECT DISTINCT a FROM r) x")[0][0])
+forms = {"A": "SELECT id, name FROM emp", "B": "SELECT id, dname FROM emp JOIN dept ON dept = d", "C": "SELECT d, dname FROM emp JOIN dept ON dept = d", "D": "SELECT id FROM emp WHERE dept IN (SELECT d FROM dept)"}
+twice = set()
+for emp in itertools.product(itertools.product("xy", (1, 2, None)), repeat=2):
+    q = db(emp=(["id", "name", "dept"], [(i, *e) for i, e in enumerate(emp)]), dept=(["d", "dname"], [(1, "u"), (2, "u")]))
+    twice |= {o for o, sql in forms.items() if len(q(sql)) != len(set(q(sql)))}
+key(own("07-q06"), sorted(twice))
+
 # ------------------------------------------------------------ nothing forgotten
 CHECKED_BY_HAND = {"cse-2001-b-69-b", "cse-2000-b-22-b"}  # queries to write; PostgreSQL runs them in the lessons
 missing = set(MINE) - done

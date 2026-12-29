@@ -1,9 +1,9 @@
 /*
-  One picture of a real thing, and what its parts are for (docs/gate/coa/BEYOND.md). The pictures are our own models
+  One picture of a real thing, and what its parts are for, where the live 3D one (../../live/Thing.tsx) cannot be drawn. The pictures are our own models
   (scripts/coa/parts/). Tap a point or a name: the picture keeps its light there, and the words stand below.
 */
 import { useState } from 'react'
-import { PHOTOS, type Photo } from './photos.ts'
+import type { Photo } from './photos.ts'
 import './photo.css'
 
 export function PhotoParts({ photo }: { photo: Photo }) {
@@ -24,10 +24,3 @@ export function PhotoParts({ photo }: { photo: Photo }) {
     </section>
   )
 }
-
-export const RelayParts = () => <PhotoParts photo={PHOTOS.relay} />
-export const ThreeSwitches = () => <PhotoParts photo={PHOTOS.switches} />
-export const CardParts = () => <PhotoParts photo={PHOTOS.card} />
-export const StackParts = () => <PhotoParts photo={PHOTOS.stack} />
-export const NandParts = () => <PhotoParts photo={PHOTOS.nand} />
-export const ModuleParts = () => <PhotoParts photo={PHOTOS.module} />

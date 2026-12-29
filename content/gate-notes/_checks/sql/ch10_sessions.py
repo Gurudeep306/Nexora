@@ -33,6 +33,9 @@ data = os.path.join(home, 'data')
 # The later of two waiting sessions finds the deadlock, as in the model: its check runs when the circle is there.
 OPTS = f"-k {home} -c listen_addresses='' -c deadlock_timeout=80ms -c fsync=on"
 
+# Seconds for a statement that has to end. A busy build machine once took more than 5 for the first write.
+PATIENCE = 60
+
 
 def pg(*args):
     subprocess.run([*AS, os.path.join(BIN, args[0]), *args[1:]], check=True, capture_output=True, cwd=home)
@@ -74,7 +77,7 @@ class Session:
 
     def ask(self, sql):
         self.send(sql)
-        assert self.look(5), sql
+        assert self.look(PATIENCE), sql
         return self.said()['lines']
 
 
@@ -108,11 +111,11 @@ try:
                 me = two[t['by']]
                 waiting = [s for s in two if s.busy]
                 me.send(t['sql'])
-                ended = me.look(0.4 if t['waits'] else 5)
+                ended = me.look(0.4 if t['waits'] else PATIENCE)
                 same(f'{where} (does it wait?)', not ended, t['waits'])
                 if ended:
                     same(where, me.said(), {'error': t['error'], 'lines': t['lines']})
-                woke = [s for s in waiting if s.look(0.4 if not any(two[w['by']] is s for w in t['woke']) else 5)]
+                woke = [s for s in waiting if s.look(0.4 if not any(two[w['by']] is s for w in t['woke']) else PATIENCE)]
                 same(f'{where} (who goes on?)', [two.index(s) for s in woke], [w['by'] for w in t['woke']])
                 for s, w in zip(woke, t['woke']):
                     same(f'{where} (after the wait)', s.said(), {'error': w['error'], 'lines': w['lines']})

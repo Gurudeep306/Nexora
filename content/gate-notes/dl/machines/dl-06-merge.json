@@ -1,0 +1,50 @@
+{
+  "kind": "twins",
+  "title": "Which states are the same?",
+  "hint": "Tap a cell to change the machine, or two states to compare them.",
+  "machines": [
+    {
+      "name": "GATE 1996",
+      "rows": [
+        "A D0 B1",
+        "B A0 C1",
+        "C A0 B1",
+        "D A1 C1"
+      ]
+    },
+    {
+      "name": "GATE 2025",
+      "rows": [
+        "A F0 B0",
+        "B D0 C0",
+        "C F0 E0",
+        "D G1 A0",
+        "E D0 C0",
+        "F F1 B1",
+        "G G0 H1",
+        "H G1 A0"
+      ]
+    },
+    {
+      "name": "A Moore machine",
+      "rows": [
+        "A1 B E",
+        "B1 D E",
+        "C0 C E",
+        "D1 C B",
+        "E0 F F",
+        "F0 E F"
+      ]
+    },
+    {
+      "name": "Finder of 1011",
+      "rows": [
+        "A0 A B",
+        "B0 C B",
+        "C0 A D",
+        "D0 C E",
+        "E1 C B"
+      ]
+    }
+  ]
+}
