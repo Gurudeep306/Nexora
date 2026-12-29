@@ -1,0 +1,27 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "The amount fills itself in",
+ "data": {
+  "db": "railway",
+  "setup": "CREATE FUNCTION fill_amount() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN\n  IF NEW.amount IS NULL THEN\n    SELECT f.amount INTO NEW.amount FROM booking b JOIN seat s USING (train_no, seat_no) JOIN fare f USING (train_no, class) WHERE b.pnr = NEW.pnr;\n  END IF;\n  RETURN NEW;\nEND $$;\nCREATE TRIGGER fill BEFORE INSERT ON payment FOR EACH ROW EXECUTE FUNCTION fill_amount();\nDELETE FROM payment WHERE pay_id > 11;",
+  "script": [
+   "INSERT INTO payment (pay_id, pnr, method)\nVALUES (12, 4102, 'UPI')",
+   "INSERT INTO payment\nVALUES (13, 4101, 40, 'Cash')"
+  ],
+  "watch": {
+   "payment": "SELECT * FROM payment WHERE pay_id > 9 ORDER BY pay_id"
+  },
+  "start": "amount is NOT NULL. A BEFORE trigger looks up the fare when nobody typed an amount.",
+  "say": [
+   [
+    "No amount was given",
+    "The trigger put 1180 into NEW.amount. NOT NULL is tested after that, so the row is fine."
+   ],
+   [
+    "An amount was given",
+    "NEW.amount is not NULL, so the trigger leaves it alone."
+   ]
+  ]
+ }
+}

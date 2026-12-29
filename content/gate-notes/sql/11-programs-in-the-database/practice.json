@@ -1,0 +1,280 @@
+[
+ {
+  "id": "nx-sql-11-01-q01",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which statements are true in PostgreSQL?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A function that returns one value may stand in `WHERE`"
+   },
+   {
+    "l": "B",
+    "t": "A function may `COMMIT` when its work is long"
+   },
+   {
+    "l": "C",
+    "t": "If the caller rolls back, the changes of a function stay"
+   },
+   {
+    "l": "D",
+    "t": "A `STRICT` function called with a `NULL` returns `NULL`"
+   }
+  ],
+  "answer": [
+   "A",
+   "D"
+  ],
+  "solution": [
+   "(A) True: a call is an expression.",
+   "(B) False: `COMMIT` in a function is an error. A procedure may commit.",
+   "(C) False: it belongs to the transaction of the caller and goes with it.",
+   "(D) True: `STRICT` answers `NULL` without running the body."
+  ],
+  "concept": "A function lives inside the statement that calls it.",
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "`COMMIT` is for procedures, called with `CALL`."
+   },
+   {
+    "answer": "C",
+    "why": "A function never has a transaction of its own."
+   }
+  ],
+  "blocks": [
+   "ex-caller",
+   "ex-procedure",
+   "ex-null"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-01-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`fare` has 7 rows. Two of them belong to train 29417.\n\n```sql\nCREATE FUNCTION\n  classes(train_no integer)\nRETURNS bigint\nLANGUAGE sql AS $$\n  SELECT count(*) FROM fare\n  WHERE train_no = train_no\n$$;\nSELECT classes(29417);\n```\n\nWhat is printed?",
+  "answer": 7,
+  "solution": [
+   "Inside the body a column wins over a parameter of the same name.",
+   "So `train_no = train_no` compares the column with itself. That is true for every row.",
+   "All 7 rows are counted."
+  ],
+  "concept": "Never give a parameter the name of a column.",
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "That was the intention. With the parameter called `t` it would be right."
+   },
+   {
+    "answer": 0,
+    "why": "The comparison is not refused. It is true for every row whose `train_no` is not `NULL`."
+   }
+  ],
+  "blocks": [
+   "trick-hole"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-01-q03",
+  "type": "NAT",
+  "marks": 1,
+  "text": "```sql\nDECLARE\n  x integer := 40;\n  n integer := 0;\nBEGIN\n  WHILE x > 1 LOOP\n    IF x % 2 = 0 THEN\n      x := x / 2;\n    ELSE\n      x := x - 1;\n    END IF;\n    n := n + 1;\n  END LOOP;\n  RETURN n;\nEND;\n```\n\nWhat is returned?",
+  "answer": 6,
+  "solution": [
+   "x after each round: 20, 10, 5, 4, 2, 1.",
+   "That is 6 rounds. At x = 1 the condition is false."
+  ],
+  "concept": "One line on paper for each round.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "The step from 5 to 4 is a round of its own."
+   },
+   {
+    "answer": 7,
+    "why": "At x = 1 the condition is asked, but the body does not run."
+   }
+  ],
+  "blocks": [
+   "trick-sheet",
+   "ex-trace"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-01-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "```sql\nDECLARE s integer := 0;\nBEGIN\n  FOR i IN 1..4 LOOP\n    FOR j IN i..4 LOOP\n      s := s + j;\n    END LOOP;\n  END LOOP;\n  RETURN s;\nEND;\n```\n\nWhat is returned?",
+  "answer": 30,
+  "solution": [
+   "i = 1: $1 + 2 + 3 + 4 = 10$.",
+   "i = 2: $2 + 3 + 4 = 9$. i = 3: $3 + 4 = 7$. i = 4: 4.",
+   "$10 + 9 + 7 + 4 = 30$. In other words, each j is added j times: $1 + 4 + 9 + 16$."
+  ],
+  "concept": "The inner loop begins again for every i.",
+  "common_wrong": [
+   {
+    "answer": 40,
+    "why": "The inner loop starts at i, not at 1."
+   },
+   {
+    "answer": 10,
+    "why": "This is only the first round of the outer loop."
+   }
+  ],
+  "blocks": [
+   "trick-sheet"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-01-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "```sql\nBEGIN\n  BEGIN\n    PERFORM 1 / 0;\n  EXCEPTION\n  WHEN unique_violation THEN\n    RETURN 'A';\n  END;\n  RETURN 'B';\nEXCEPTION WHEN OTHERS THEN\n  RETURN 'C';\nEND;\n```\n\nWhat does the function return?",
+  "options": [
+   {
+    "l": "A",
+    "t": "A"
+   },
+   {
+    "l": "B",
+    "t": "B"
+   },
+   {
+    "l": "C",
+    "t": "C"
+   },
+   {
+    "l": "D",
+    "t": "Nothing: the error reaches the caller"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The error is `division_by_zero`.",
+   "The inner block catches only `unique_violation`, so the error goes on to the outer block. `RETURN 'B'` is not reached.",
+   "`OTHERS` catches every error: C."
+  ],
+  "concept": "An error looks for the nearest guard that knows its name.",
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "`unique_violation` is another error."
+   },
+   {
+    "answer": "B",
+    "why": "After an error that is not caught inside, the rest of the outer block is skipped."
+   },
+   {
+    "answer": "D",
+    "why": "`WHEN OTHERS` in the outer block catches it."
+   }
+  ],
+  "blocks": [
+   "trick-jump"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-01-q06",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(x)` is empty.\n\n```sql\nDECLARE n integer := 1;\nBEGIN\n  INSERT INTO t VALUES (1);\n  BEGIN\n    n := n * 5;\n    INSERT INTO t VALUES (2);\n    INSERT INTO t VALUES (1 / 0);\n  EXCEPTION WHEN OTHERS THEN\n    n := n + 2;\n  END;\n  RETURN n * 10 +\n    (SELECT count(*) FROM t);\nEND;\n```\n\nWhat is returned?",
+  "answer": 71,
+  "solution": [
+   "n: 1, then 5. The error does not take a variable back, so the guard makes it 7.",
+   "The inner block wrote the 2. It is taken back. The 1 of the outer block stays: 1 row.",
+   "$7 \\cdot 10 + 1 = 71$."
+  ],
+  "concept": "Variables stay, table changes of the block go.",
+  "common_wrong": [
+   {
+    "answer": 31,
+    "why": "n keeps the 5 from the inner block: 5 + 2, not 1 + 2."
+   },
+   {
+    "answer": 72,
+    "why": "The row with 2 was written by the block that failed, so it is gone."
+   }
+  ],
+  "blocks": [
+   "ex-undone"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-01-q07",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A cursor reads a query with 5 rows. The loop is `LOOP FETCH c INTO a; EXIT WHEN NOT FOUND; n := n + a; END LOOP;`. How many times does `FETCH` run?",
+  "answer": 6,
+  "solution": [
+   "Five times it finds a row.",
+   "The sixth `FETCH` finds nothing, and only that makes `FOUND` false."
+  ],
+  "concept": "The end is noticed by one FETCH too many.",
+  "common_wrong": [
+   {
+    "answer": 5,
+    "why": "After the fifth row the program does not know yet that it was the last one."
+   }
+  ],
+  "blocks": [
+   "fig-cursor",
+   "ex-exit"
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-11-01-q08",
+  "type": "MSQ",
+  "marks": 1,
+  "text": "Which tasks can be done with **one** SQL statement and no loop?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Raise all fares under ₹500 by ten percent"
+   },
+   {
+    "l": "B",
+    "t": "Show the total paid up to each day"
+   },
+   {
+    "l": "C",
+    "t": "Pay waiting refunds in order while the money lasts, and skip each one that does not fit"
+   },
+   {
+    "l": "D",
+    "t": "Delete repeated rows and keep one of each"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "(A) An `UPDATE` with `WHERE`.",
+   "(B) A window: `sum(amount) OVER (ORDER BY day)`.",
+   "(C) Each decision depends on what was skipped before. An ordinary query cannot do this in one pass; a loop is the plain way.",
+   "(D) `DELETE` with `row_number()` or a comparison with the smallest id."
+  ],
+  "concept": "Does one row need the decision made for the row before it?",
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "A running total also counts the refunds that were skipped, so it says “no” too early."
+   }
+  ],
+  "blocks": [
+   "trick-set",
+   "ex-for"
+  ],
+  "source": "nexora"
+ }
+]

@@ -1,0 +1,34 @@
+{
+ "kind": "sql",
+ "view": "engine/program",
+ "title": "A cancelled ticket every day",
+ "data": {
+  "db": "railway",
+  "setup": "CREATE FUNCTION refunds(n integer) RETURNS integer LANGUAGE plpgsql AS $nx$\nDECLARE\n  total integer := 0;\nBEGIN\n  FOR i IN 1..n LOOP\n    total := total + 100 * i;\n  END LOOP;\n  RETURN total;\nEND;\n$nx$;\nCREATE FUNCTION refunds_noted(n integer) RETURNS jsonb LANGUAGE plpgsql AS $nx$\nDECLARE\nnx jsonb := '[]'; nl integer; nb boolean; nr jsonb;\n  total integer := 0;\nBEGIN\nBEGIN\nnx := nx || jsonb_build_object('line', 0, 'vars', jsonb_build_object('n', n, 'total', total));\nBEGIN\n  FOR i IN 1..n LOOP nl := 4; nx := nx || jsonb_build_object('line', 4, 'vars', jsonb_build_object('n', n, 'total', total));\nnl := 5;     total := total + 100 * i; nx := nx || jsonb_build_object('line', 5, 'vars', jsonb_build_object('n', n, 'total', total));\n  END LOOP;\nnl := 7; nx := nx || jsonb_build_object('line', 7, 'vars', jsonb_build_object('n', n, 'total', total), 'ret', total); RETURN nx;\nEND; RETURN nx; EXCEPTION WHEN OTHERS THEN nx := nx || jsonb_build_object('line', nl, 'vars', jsonb_build_object('n', n, 'total', total), 'error', SQLERRM); RETURN nx; END; END;\n$nx$;",
+  "asks": {
+   "notes": "SELECT refunds_noted(3)",
+   "real": "SELECT * FROM refunds(3)"
+  },
+  "program": "DECLARE\n  total integer := 0;\nBEGIN\n  FOR i IN 1..n LOOP\n    total := total + 100 * i;\n  END LOOP;\n  RETURN total;\nEND;",
+  "vars": [
+   "n",
+   "total"
+  ],
+  "call": "refunds(3)",
+  "start": "On day i the counter pays back i times ₹100. How much is it after 3 days?",
+  "say": {
+   "4": [
+    "Once more round the loop",
+    "The loop counts by itself. i does not have to be declared."
+   ],
+   "5": [
+    "Add this day",
+    "total is now {total}."
+   ],
+   "7": [
+    "The loop has ended",
+    "After i = 3 the program goes on below END LOOP."
+   ]
+  }
+ }
+}

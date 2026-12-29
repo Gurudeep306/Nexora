@@ -1,0 +1,54 @@
+{
+ "kind": "sql",
+ "view": "story/tell",
+ "title": "A function in the place of a table",
+ "data": {
+  "db": "railway",
+  "setup": "CREATE FUNCTION trips_of(p integer) RETURNS TABLE (train text, day date) LANGUAGE sql AS $$ SELECT t.name, b.day FROM booking b JOIN train t USING (train_no) WHERE b.pid = p ORDER BY b.day $$;",
+  "keys": {
+   "trips": [
+    "day"
+   ]
+  },
+  "asks": {
+   "trips": "SELECT * FROM trips_of(3)",
+   "joined": "SELECT p.name, t.train FROM passenger p CROSS JOIN LATERAL trips_of(p.pid) t WHERE p.pid IN (3, 4) ORDER BY t.day DESC",
+   "people": "SELECT pid, name FROM passenger WHERE pid IN (3, 4) ORDER BY pid"
+  },
+  "steps": [
+   {
+    "title": "It returns rows",
+    "text": "RETURNS TABLE says which columns come out. The call stands after FROM, like the name of a table.",
+    "sql": "SELECT *\nFROM trips_of(3)",
+    "lit": [
+     "trips_of(3)"
+    ],
+    "show": [
+     {
+      "of": "trips"
+     }
+    ]
+   },
+   {
+    "title": "Once for each passenger",
+    "text": "The number can come from the row at the left. LATERAL allows that.",
+    "sql": "SELECT p.name, t.train\nFROM passenger p\nCROSS JOIN LATERAL\n  trips_of(p.pid) t",
+    "lit": [
+     "p.pid"
+    ],
+    "show": [
+     {
+      "of": "people",
+      "lit": {
+       "pid": "now"
+      }
+     },
+     {
+      "of": "joined",
+      "name": ""
+     }
+    ]
+   }
+  ]
+ }
+}

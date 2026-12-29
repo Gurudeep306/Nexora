@@ -1,0 +1,22 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "DELETE, and the row is still there",
+ "data": {
+  "db": "railway",
+  "setup": "CREATE FUNCTION keep_it() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN\n  UPDATE booking SET status = 'CAN', seat_no = NULL WHERE pnr = OLD.pnr;\n  RETURN NULL;\nEND $$;\nCREATE TRIGGER keep BEFORE DELETE ON booking FOR EACH ROW EXECUTE FUNCTION keep_it();",
+  "script": [
+   "DELETE FROM booking WHERE pnr = 4108"
+  ],
+  "watch": {
+   "booking": "SELECT pnr, seat_no, status FROM booking WHERE pnr BETWEEN 4107 AND 4109 ORDER BY pnr"
+  },
+  "start": "A BEFORE trigger sets the booking to CAN and then returns NULL.",
+  "say": [
+   [
+    "The answer is DELETE 0",
+    "RETURN NULL in a BEFORE row trigger means: leave this row out. The deletion does not take place, and nobody gets an error."
+   ]
+  ]
+ }
+}

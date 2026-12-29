@@ -1,0 +1,159 @@
+{
+ "kind": "sql",
+ "view": "story/tell",
+ "title": "One UPDATE, and who touches the row on its way",
+ "hint": "The row travels: typed, cleaned, written, noted.",
+ "wide": true,
+ "data": {
+  "db": "empty",
+  "setup": "CREATE FUNCTION clean_phone() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN\n  INSERT INTO seen VALUES (1, OLD.pid, OLD.phone), (2, NEW.pid, NEW.phone);\n  NEW.phone := regexp_replace(NEW.phone, '[^0-9]', '', 'g');\n  INSERT INTO seen VALUES (3, NEW.pid, NEW.phone);\n  RETURN NEW;\nEND $$;\nCREATE FUNCTION log_phone() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN\n  INSERT INTO phone_log VALUES (OLD.pid, OLD.phone, NEW.phone);\n  RETURN NULL;\nEND $$;\nCREATE TABLE seen (n integer, pid integer, phone text);\nCREATE TABLE phone_log (pid integer, was text, is_now text);\nCREATE TABLE people (pid integer PRIMARY KEY, phone text);\nINSERT INTO people VALUES (1, '9000011001'), (2, '9000011002');\nCREATE TABLE was AS TABLE people;\nCREATE TRIGGER clean BEFORE UPDATE ON people FOR EACH ROW EXECUTE FUNCTION clean_phone();\nCREATE TRIGGER note AFTER UPDATE ON people FOR EACH ROW EXECUTE FUNCTION log_phone();\nUPDATE people SET phone = '90000-11 099' WHERE pid = 1;",
+  "keys": {
+   "passenger": [
+    "pid"
+   ],
+   "after": [
+    "pid"
+   ],
+   "old": [
+    "pid"
+   ],
+   "typed": [
+    "pid"
+   ],
+   "clean": [
+    "pid"
+   ],
+   "log": [
+    "pid"
+   ]
+  },
+  "asks": {
+   "passenger": "SELECT pid, phone FROM was ORDER BY pid",
+   "after": "SELECT pid, phone FROM people ORDER BY pid",
+   "old": "SELECT pid, phone FROM seen WHERE n = 1",
+   "typed": "SELECT pid, phone FROM seen WHERE n = 2",
+   "clean": "SELECT pid, phone FROM seen WHERE n = 3",
+   "log": "SELECT pid, was, is_now FROM phone_log"
+  },
+  "steps": [
+   {
+    "title": "Asha has a new number",
+    "text": "Somebody types it with a dash and a blank. The table should hold digits only.",
+    "sql": "UPDATE passenger\nSET phone = '90000-11 099'\nWHERE pid = 1",
+    "lit": [
+     "'90000-11 099'"
+    ],
+    "show": [
+     {
+      "of": "passenger",
+      "lit": {
+       "1": "now"
+      }
+     }
+    ]
+   },
+   {
+    "title": "Two versions of one row",
+    "text": "The row is found but not yet changed. The database holds it as it was, OLD, and as it shall be, NEW.",
+    "sql": "UPDATE passenger\nSET phone = '90000-11 099'\nWHERE pid = 1",
+    "show": [
+     {
+      "of": "old",
+      "name": "OLD"
+     },
+     {
+      "of": "typed",
+      "name": "NEW",
+      "lit": {
+       "1.phone": "now"
+      }
+     }
+    ],
+    "links": [
+     [
+      "old:1",
+      "typed:1"
+     ]
+    ]
+   },
+   {
+    "title": "BEFORE: the trigger may still change NEW",
+    "text": "It keeps only the digits and hands the row back. Nothing is in the table yet.",
+    "sql": "NEW.phone :=\n  regexp_replace(NEW.phone,\n    '[^0-9]', '', 'g');\nRETURN NEW;",
+    "lit": [
+     "NEW.phone :="
+    ],
+    "show": [
+     {
+      "of": "typed",
+      "name": "NEW, as typed"
+     },
+     {
+      "of": "clean",
+      "name": "NEW, cleaned",
+      "lit": {
+       "1.phone": "now"
+      }
+     }
+    ],
+    "links": [
+     [
+      "typed:1",
+      "clean:1"
+     ]
+    ]
+   },
+   {
+    "title": "Now the row is written",
+    "text": "The table gets what the trigger returned, not what was typed.",
+    "sql": "UPDATE passenger\nSET phone = '90000-11 099'\nWHERE pid = 1",
+    "show": [
+     {
+      "of": "clean",
+      "name": "NEW"
+     },
+     {
+      "of": "after",
+      "name": "passenger",
+      "lit": {
+       "1.phone": "now"
+      }
+     }
+    ],
+    "links": [
+     [
+      "clean:1",
+      "after:1"
+     ]
+    ]
+   },
+   {
+    "title": "AFTER: the row is in the table",
+    "text": "This trigger writes a line into another table. It sees OLD and NEW, but it cannot change the row any more.",
+    "sql": "INSERT INTO phone_log\nVALUES (OLD.pid,\n  OLD.phone, NEW.phone);",
+    "lit": [
+     "OLD.phone, NEW.phone"
+    ],
+    "show": [
+     {
+      "of": "after",
+      "name": "passenger"
+     },
+     {
+      "of": "log",
+      "name": "phone_log",
+      "lit": {
+       "1": "now"
+      }
+     }
+    ],
+    "links": [
+     [
+      "after:1",
+      "log:1"
+     ]
+    ]
+   }
+  ]
+ }
+}

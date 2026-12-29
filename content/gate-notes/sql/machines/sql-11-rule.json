@@ -1,0 +1,30 @@
+{
+ "kind": "sql",
+ "view": "compare/two",
+ "title": "One rule, written twice",
+ "wide": true,
+ "data": {
+  "db": "railway",
+  "names": [
+   "The counter",
+   "The app"
+  ],
+  "asks": {
+   "a": "SELECT pnr, amount,\n  amount * 75 / 100 AS refund\nFROM payment\nWHERE pay_id IN (7, 8, 9)\nORDER BY pay_id",
+   "b": "SELECT pnr, amount,\n  amount - amount / 4 AS refund\nFROM payment\nWHERE pay_id IN (7, 8, 9)\nORDER BY pay_id"
+  },
+  "lit": [
+   [
+    "amount * 75 / 100"
+   ],
+   [
+    "amount - amount / 4"
+   ]
+  ],
+  "say": [
+   "Three quarters come back. The program at the counter multiplies first.",
+   "The app takes away a quarter. That sounds like the same thing.",
+   "One rupee more in two of three cases. Both divide whole numbers, and each loses the rest at another place. Which one is right? Nobody has written it down."
+  ]
+ }
+}

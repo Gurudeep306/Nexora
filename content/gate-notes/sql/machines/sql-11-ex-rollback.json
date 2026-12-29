@@ -1,0 +1,33 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "The line goes back as well",
+ "data": {
+  "db": "railway",
+  "setup": "CREATE TABLE fare_log (n integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY, op text, class text, was integer, is_now integer);\nCREATE FUNCTION log_fare() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN\n  INSERT INTO fare_log (op, class, was, is_now) VALUES (TG_OP, coalesce(NEW.class, OLD.class), OLD.amount, NEW.amount);\n  RETURN NULL;\nEND $$;\nCREATE TRIGGER audit AFTER INSERT OR UPDATE OR DELETE ON fare FOR EACH ROW EXECUTE FUNCTION log_fare();",
+  "script": [
+   "BEGIN",
+   "UPDATE fare SET amount = 5400 WHERE train_no = 29102",
+   "ROLLBACK"
+  ],
+  "watch": {
+   "fare": "SELECT class, amount FROM fare WHERE train_no = 29102 ORDER BY class",
+   "fare_log": "SELECT * FROM fare_log ORDER BY n"
+  },
+  "start": "The same trigger. Somebody changes a fare inside a transaction.",
+  "say": [
+   [
+    "It begins",
+    "Nothing has changed yet."
+   ],
+   [
+    "A typing mistake",
+    "The fare is changed, and the line is written, both in this transaction."
+   ],
+   [
+    "Take it back",
+    "Both go together. The log tells only what was committed."
+   ]
+  ]
+ }
+}

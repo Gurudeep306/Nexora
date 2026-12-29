@@ -1,0 +1,369 @@
+[
+ {
+  "id": "nx-sql-11-01-s01",
+  "title": "The free seats of a run",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "Function"
+  ],
+  "ask": "Write a function `free_seats(t integer, d date)` that returns the number of free seats of train `t` on day `d`, from the table `run`.",
+  "start": "CREATE FUNCTION free_seats(t integer, d date)\nRETURNS integer\nLANGUAGE sql\nAS $$\n  -- your query\n$$;\n",
+  "hints": [
+   "The ordinary query first: `SELECT seats_left FROM run WHERE …`",
+   "`CREATE FUNCTION free_seats(t integer, d date) RETURNS integer LANGUAGE sql AS $$ … $$;`"
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE FUNCTION free_seats(t integer, d date)\nRETURNS integer\nLANGUAGE sql\nAS $$\n  SELECT seats_left FROM run\n  WHERE train_no = t AND day = d\n$$;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE FUNCTION free_seats(t integer, d date) RETURNS integer LANGUAGE sql AS $$ SELECT seats_left FROM run WHERE train_no = 29101 AND day = '2027-01-16' $$;",
+    "why": "The body still holds the values of your test. Use the parameters `t` and `d`."
+   },
+   {
+    "sql": "CREATE FUNCTION free_seats(t integer, d date) RETURNS integer LANGUAGE sql AS $$ SELECT seats_left FROM run WHERE train_no = t ORDER BY day $$;",
+    "why": "The day is not looked at: you always get the first day of the train."
+   }
+  ],
+  "cases": [
+   {
+    "name": "other numbers",
+    "sql": "UPDATE run SET seats_left = seats_left + 5;"
+   }
+  ],
+  "probe": "SELECT train_no, day, free_seats(train_no, day) AS free FROM run ORDER BY train_no, day"
+ },
+ {
+  "id": "nx-sql-11-01-s02",
+  "title": "Who is on board?",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "RETURNS TABLE"
+  ],
+  "ask": "Write a function `on_board(t integer, d date)` that returns a **table** with the columns `passenger text` and `seat text`: everybody with a confirmed booking (`CNF`) for train `t` on day `d`.",
+  "hints": [
+   "`RETURNS TABLE (passenger text, seat text)`",
+   "Join `booking` with `passenger`. The trap is the `status`."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE FUNCTION on_board(t integer, d date)\nRETURNS TABLE (passenger text, seat text)\nLANGUAGE sql\nAS $$\n  SELECT p.name, b.seat_no\n  FROM booking b\n  JOIN passenger p ON p.pid = b.pid\n  WHERE b.train_no = t AND b.day = d AND b.status = 'CNF'\n$$;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE FUNCTION on_board(t integer, d date) RETURNS TABLE (passenger text, seat text) LANGUAGE sql AS $$ SELECT p.name, b.seat_no FROM booking b JOIN passenger p ON p.pid = b.pid WHERE b.train_no = t AND b.day = d $$;",
+    "why": "Waiting and cancelled passengers are not on board. Keep only `CNF`."
+   },
+   {
+    "sql": "CREATE FUNCTION on_board(t integer, d date) RETURNS TABLE (passenger text, seat text) LANGUAGE sql AS $$ SELECT p.name, b.seat_no FROM booking b JOIN passenger p ON p.pid = b.pid WHERE b.train_no = t AND b.status = 'CNF' $$;",
+    "why": "All days of this train are in the answer. Compare the `day` as well."
+   },
+   {
+    "sql": "CREATE FUNCTION on_board(t integer, d date) RETURNS TABLE (passenger text, seat text) LANGUAGE sql AS $$ SELECT p.name, b.seat_no FROM booking b JOIN passenger p ON p.pid = b.pid WHERE b.train_no = t AND b.day = d AND b.status = 'CNF' LIMIT 1 $$;",
+    "why": "Only one passenger comes back. The function may return many rows."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the waiting list moves up",
+    "sql": "UPDATE booking SET status = 'CNF', seat_no = 'C1-13' WHERE pnr = 4108;"
+   }
+  ],
+  "probe": "SELECT r.train_no, r.day, o.* FROM run r CROSS JOIN LATERAL on_board(r.train_no, r.day) o"
+ },
+ {
+  "id": "nx-sql-11-01-s03",
+  "title": "The fare of a child",
+  "level": "easy",
+  "db": "empty",
+  "tags": [
+   "IF"
+  ],
+  "setup": "CREATE TABLE test (age integer, fare integer);\nINSERT INTO test VALUES (3, 540), (4, 540), (5, 540), (11, 1180), (12, 1180), (40, 310);",
+  "ask": "Write a PL/pgSQL function `child_fare(age integer, full_fare integer)`: under 5 years **0**, from 5 to 11 years **half** (`full_fare / 2`), from 12 years on the full fare.",
+  "start": "CREATE FUNCTION child_fare(age integer, full_fare integer)\nRETURNS integer\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  -- your lines\nEND;\n$$;\n",
+  "hints": [
+   "Three branches: `IF … THEN … ELSIF … THEN … ELSE … END IF;`",
+   "The second branch is reached only when the first one was false, so `age < 12` is enough there."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE FUNCTION child_fare(age integer, full_fare integer)\nRETURNS integer\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  IF age < 5 THEN\n    RETURN 0;\n  ELSIF age < 12 THEN\n    RETURN full_fare / 2;\n  ELSE\n    RETURN full_fare;\n  END IF;\nEND;\n$$;"
+   },
+   {
+    "sql": "CREATE FUNCTION child_fare(age integer, full_fare integer)\nRETURNS integer\nLANGUAGE sql\nAS $$\n  SELECT CASE WHEN age < 5 THEN 0\n              WHEN age < 12 THEN full_fare / 2\n              ELSE full_fare END\n$$;",
+    "name": "With CASE",
+    "note": "One expression is enough here, so no program is needed."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE FUNCTION child_fare(age integer, full_fare integer) RETURNS integer LANGUAGE plpgsql AS $$ BEGIN IF age <= 5 THEN RETURN 0; ELSIF age < 12 THEN RETURN full_fare / 2; ELSE RETURN full_fare; END IF; END; $$;",
+    "why": "A child of exactly 5 pays half. Test the borders: 4, 5, 11, 12."
+   },
+   {
+    "sql": "CREATE FUNCTION child_fare(age integer, full_fare integer) RETURNS integer LANGUAGE plpgsql AS $$ BEGIN IF age < 5 THEN RETURN 0; ELSIF age <= 12 THEN RETURN full_fare / 2; ELSE RETURN full_fare; END IF; END; $$;",
+    "why": "With 12 years the full fare begins."
+   },
+   {
+    "sql": "CREATE FUNCTION child_fare(age integer, full_fare integer) RETURNS integer LANGUAGE plpgsql AS $$ DECLARE f integer := full_fare; BEGIN IF age < 5 THEN f := 0; END IF; IF age < 12 THEN f := full_fare / 2; END IF; RETURN f; END; $$;",
+    "why": "Two separate `IF`s: a baby gets 0 and then half. `ELSIF` asks only when the first answer was no."
+   }
+  ],
+  "cases": [
+   {
+    "name": "other people",
+    "sql": "DELETE FROM test; INSERT INTO test VALUES (0, 99), (5, 1), (11, 700), (12, 700);"
+   }
+  ],
+  "probe": "SELECT age, fare, child_fare(age, fare) FROM test ORDER BY age, fare"
+ },
+ {
+  "id": "nx-sql-11-01-s04",
+  "title": "How many years?",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "Loop"
+  ],
+  "setup": "CREATE TABLE test (amount integer, goal integer);\nINSERT INTO test VALUES (100, 200), (100, 110), (100, 100), (500, 80);",
+  "ask": "Money in the bank grows by a tenth each year: `amount := amount + amount / 10`, in whole rupees. Write `years_to(amount integer, goal integer)` that returns after how many years `amount` is **at least** `goal`. If it is there already, the answer is 0. Every `amount` is 10 or more.",
+  "start": "CREATE FUNCTION years_to(amount integer, goal integer)\nRETURNS integer\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  -- your lines\nEND;\n$$;\n",
+  "hints": [
+   "You do not know the number of rounds in advance: `WHILE`.",
+   "A parameter can be changed inside the function like a variable. Count the rounds in a second one."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE FUNCTION years_to(amount integer, goal integer)\nRETURNS integer\nLANGUAGE plpgsql\nAS $$\nDECLARE\n  years integer := 0;\nBEGIN\n  WHILE amount < goal LOOP\n    amount := amount + amount / 10;\n    years := years + 1;\n  END LOOP;\n  RETURN years;\nEND;\n$$;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE FUNCTION years_to(amount integer, goal integer) RETURNS integer LANGUAGE plpgsql AS $$ DECLARE years integer := 0; BEGIN WHILE amount <= goal LOOP amount := amount + amount / 10; years := years + 1; END LOOP; RETURN years; END; $$;",
+    "why": "“At least” is reached when they are equal, too. Go on only while `amount < goal`."
+   },
+   {
+    "sql": "CREATE FUNCTION years_to(amount integer, goal integer) RETURNS integer LANGUAGE plpgsql AS $$ DECLARE years integer := 0; BEGIN LOOP amount := amount + amount / 10; years := years + 1; EXIT WHEN amount >= goal; END LOOP; RETURN years; END; $$;",
+    "why": "The test comes after the first round, so the answer is never 0. Ask before you work."
+   },
+   {
+    "sql": "CREATE FUNCTION years_to(amount integer, goal integer) RETURNS integer LANGUAGE plpgsql AS $$ DECLARE years integer := 0; a integer := amount; BEGIN WHILE a < goal LOOP a := a + amount / 10; years := years + 1; END LOOP; RETURN years; END; $$;",
+    "why": "You add a tenth of the **first** amount every year. The tenth grows with the money."
+   }
+  ],
+  "cases": [
+   {
+    "name": "far goals",
+    "sql": "INSERT INTO test VALUES (10, 1000), (1000, 1100), (1000, 1101);"
+   }
+  ],
+  "probe": "SELECT amount, goal, years_to(amount, goal) FROM test ORDER BY amount, goal"
+ },
+ {
+  "id": "nx-sql-11-01-s05",
+  "title": "Refuse it with a message",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "RAISE EXCEPTION"
+  ],
+  "setup": "CREATE FUNCTION outcome(statement text) RETURNS text LANGUAGE plpgsql AS $$\nDECLARE r text;\nBEGIN\n  EXECUTE statement INTO r;\n  RETURN r;\nEXCEPTION WHEN OTHERS THEN\n  RETURN 'refused';\nEND $$;",
+  "ask": "Write `take_seat(t integer, d date)`: it lowers `seats_left` of that run by 1 and returns the new number. If no seat is left, **or if there is no such run**, it raises an exception.",
+  "start": "CREATE FUNCTION take_seat(t integer, d date)\nRETURNS integer\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  -- your lines\nEND;\n$$;\n",
+  "hints": [
+   "`UPDATE … SET seats_left = seats_left - 1 WHERE … AND seats_left > 0 RETURNING seats_left INTO left_over;`",
+   "`FOUND` says whether the `UPDATE` has changed a row."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE FUNCTION take_seat(t integer, d date)\nRETURNS integer\nLANGUAGE plpgsql\nAS $$\nDECLARE\n  left_over integer;\nBEGIN\n  UPDATE run SET seats_left = seats_left - 1\n  WHERE train_no = t AND day = d AND seats_left > 0\n  RETURNING seats_left INTO left_over;\n  IF NOT FOUND THEN\n    RAISE EXCEPTION 'no seat on % in train %', d, t;\n  END IF;\n  RETURN left_over;\nEND;\n$$;"
+   },
+   {
+    "sql": "CREATE FUNCTION take_seat(t integer, d date)\nRETURNS integer\nLANGUAGE plpgsql\nAS $$\nDECLARE\n  left_over integer;\nBEGIN\n  SELECT seats_left INTO left_over FROM run\n  WHERE train_no = t AND day = d\n  FOR UPDATE;\n  IF left_over IS NULL OR left_over = 0 THEN\n    RAISE EXCEPTION 'no seat on % in train %', d, t;\n  END IF;\n  UPDATE run SET seats_left = seats_left - 1\n  WHERE train_no = t AND day = d;\n  RETURN left_over - 1;\nEND;\n$$;",
+    "name": "Look first, under a lock",
+    "note": "`FOR UPDATE` holds the row, so nobody can take the seat between the look and the change."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE FUNCTION take_seat(t integer, d date) RETURNS integer LANGUAGE plpgsql AS $$ DECLARE n integer; BEGIN SELECT seats_left INTO n FROM run WHERE train_no = t AND day = d; IF n = 0 THEN RAISE EXCEPTION 'no seat'; END IF; UPDATE run SET seats_left = seats_left - 1 WHERE train_no = t AND day = d; RETURN n - 1; END; $$;",
+    "why": "For a train that does not run, `n` is `NULL`. `NULL = 0` is not true, so no exception is raised."
+   },
+   {
+    "sql": "CREATE FUNCTION take_seat(t integer, d date) RETURNS integer LANGUAGE plpgsql AS $$ DECLARE n integer; BEGIN UPDATE run SET seats_left = seats_left - 1 WHERE train_no = t AND day = d AND seats_left > 0 RETURNING seats_left INTO n; RETURN n; END; $$;",
+    "why": "Without a seat the function returns `NULL` quietly. The caller could believe that all is well. Raise an exception."
+   },
+   {
+    "sql": "CREATE FUNCTION take_seat(t integer, d date) RETURNS integer LANGUAGE plpgsql AS $$ DECLARE n integer; BEGIN UPDATE run SET seats_left = seats_left - 1 WHERE train_no = t AND day = d AND seats_left > 1 RETURNING seats_left INTO n; IF NOT FOUND THEN RAISE EXCEPTION 'no seat'; END IF; RETURN n; END; $$;",
+    "why": "The last seat can be sold as well: `seats_left > 0`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "more seats",
+    "sql": "UPDATE run SET seats_left = 3;"
+   }
+  ],
+  "probe": "SELECT c.t, c.d, outcome(format('SELECT take_seat(%s, %L)', c.t, c.d)) AS answer FROM (VALUES (29101, '2027-01-16'), (29101, '2027-01-15'), (29417, '2027-01-21'), (29999, '2027-01-15')) c(t, d)"
+ },
+ {
+  "id": "nx-sql-11-01-s06",
+  "title": "A number, or nothing",
+  "level": "medium",
+  "db": "empty",
+  "tags": [
+   "EXCEPTION"
+  ],
+  "setup": "CREATE FUNCTION outcome(statement text) RETURNS text LANGUAGE plpgsql AS $$\nDECLARE r text;\nBEGIN\n  EXECUTE statement INTO r;\n  RETURN r;\nEXCEPTION WHEN OTHERS THEN\n  RETURN 'refused';\nEND $$;\nCREATE TABLE form (id integer PRIMARY KEY, typed text);\nINSERT INTO form VALUES (1, '34'), (2, 'thirty'), (3, ' 7 '), (4, '99999999999'), (5, ''), (6, '-2'), (7, NULL);",
+  "ask": "People type their age into a text field. Write `to_number_or_null(t text)` that returns the text as an `integer`. If that is not possible, **for whatever reason**, it returns `NULL` instead of an error.",
+  "start": "CREATE FUNCTION to_number_or_null(t text)\nRETURNS integer\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  -- your lines\nEND;\n$$;\n",
+  "hints": [
+   "Try `t::integer` and catch what goes wrong.",
+   "Letters and too large numbers are two different errors. `WHEN OTHERS` catches both."
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE FUNCTION to_number_or_null(t text)\nRETURNS integer\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  RETURN t::integer;\nEXCEPTION\n  WHEN invalid_text_representation OR numeric_value_out_of_range THEN\n    RETURN NULL;\nEND;\n$$;"
+   },
+   {
+    "sql": "CREATE FUNCTION to_number_or_null(t text)\nRETURNS integer\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  RETURN t::integer;\nEXCEPTION\n  WHEN OTHERS THEN\n    RETURN NULL;\nEND;\n$$;",
+    "name": "WHEN OTHERS",
+    "note": "Short, but it also hides errors you did not think of. Name the errors when you know them."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE FUNCTION to_number_or_null(t text) RETURNS integer LANGUAGE plpgsql AS $$ BEGIN IF t ~ '^[0-9]+$' THEN RETURN t::integer; END IF; RETURN NULL; END; $$;",
+    "why": "A minus sign or a blank around the number is fine for PostgreSQL, but not for your pattern. And a very long number still fails. Let the cast decide, and catch its error."
+   },
+   {
+    "sql": "CREATE FUNCTION to_number_or_null(t text) RETURNS integer LANGUAGE plpgsql AS $$ BEGIN RETURN t::integer; EXCEPTION WHEN invalid_text_representation THEN RETURN NULL; END; $$;",
+    "why": "`99999999999` is a number, but too large for an `integer`. That is another error: `numeric_value_out_of_range`."
+   },
+   {
+    "sql": "CREATE FUNCTION to_number_or_null(t text) RETURNS integer LANGUAGE plpgsql AS $$ BEGIN RETURN t::integer; EXCEPTION WHEN OTHERS THEN RETURN 0; END; $$;",
+    "why": "0 is an age. “Not possible” should be `NULL`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "no number at all",
+    "sql": "DELETE FROM form; INSERT INTO form VALUES (1, 'x1'), (2, '1.5');"
+   },
+   {
+    "name": "only good ones",
+    "sql": "DELETE FROM form WHERE id IN (2, 4, 5);"
+   }
+  ],
+  "probe": "SELECT id, typed, outcome(format('SELECT to_number_or_null(%L)', typed)) AS n FROM form ORDER BY id"
+ },
+ {
+  "id": "nx-sql-11-01-s07",
+  "title": "Throw the loop away",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Set-based"
+  ],
+  "ask": "The program in the editor walks over all fares with a loop. Do the same with **one** statement, without a function: every fare of a train that has at least one booking goes up by 50. A train with several bookings still goes up only once.",
+  "start": "-- DO $$\n-- DECLARE t integer;\n-- BEGIN\n--   FOR t IN SELECT DISTINCT train_no FROM booking LOOP\n--     UPDATE fare SET amount = amount + 50 WHERE train_no = t;\n--   END LOOP;\n-- END $$;\n\n",
+  "hints": [
+   "What does the loop change? Rows of `fare`. For which trains?",
+   "`WHERE train_no IN (SELECT …)` or `EXISTS`"
+  ],
+  "solutions": [
+   {
+    "sql": "UPDATE fare\nSET amount = amount + 50\nWHERE train_no IN (SELECT train_no FROM booking);"
+   },
+   {
+    "sql": "UPDATE fare f\nSET amount = amount + 50\nWHERE EXISTS (\n  SELECT * FROM booking b\n  WHERE b.train_no = f.train_no);",
+    "name": "With EXISTS"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "UPDATE fare SET amount = amount + 50",
+    "why": "Trains without a booking went up too."
+   },
+   {
+    "sql": "UPDATE fare SET amount = amount + 50 * (SELECT count(*) FROM booking b WHERE b.train_no = fare.train_no)",
+    "why": "A train with three bookings went up by 150. Ask only whether there is one."
+   },
+   {
+    "sql": "UPDATE fare SET amount = amount + 50 WHERE train_no IN (SELECT train_no FROM booking WHERE status = 'CNF')",
+    "why": "The loop does not look at the status. A train with only cancelled bookings counts as well."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a train without bookings",
+    "sql": "DELETE FROM payment WHERE pnr = 4112; DELETE FROM booking WHERE pnr = 4112;"
+   },
+   {
+    "name": "a train with a cancelled booking only",
+    "sql": "DELETE FROM payment; DELETE FROM booking WHERE pnr = 4107;"
+   }
+  ],
+  "probe": "SELECT * FROM fare ORDER BY train_no, class",
+  "avoid": [
+   "loop"
+  ]
+ },
+ {
+  "id": "nx-sql-11-01-s08",
+  "title": "Pay while the money lasts",
+  "level": "hard",
+  "db": "empty",
+  "tags": [
+   "Loop",
+   "Cursor"
+  ],
+  "setup": "CREATE TABLE refund (id integer PRIMARY KEY, amount integer);\nINSERT INTO refund VALUES (1, 540), (2, 1180), (3, 310), (4, 150), (5, 100);",
+  "ask": "`refund (id, amount)` holds waiting refunds. Write `pay_back(box integer)`, which returns a **table** `(id integer)` of the refunds that are paid: go through them by `id`; if the amount fits into what is left in the box, pay it; if not, skip it and go on.",
+  "hints": [
+   "A running total does not work here, because a skipped refund must not count.",
+   "`FOR r IN SELECT … ORDER BY … LOOP`, an `IF`, and `RETURN NEXT`.",
+   "In a function with `RETURNS TABLE (id integer)`, set `id := r.id;` and write `RETURN NEXT;`"
+  ],
+  "solutions": [
+   {
+    "sql": "CREATE FUNCTION pay_back(box integer)\nRETURNS TABLE (id integer)\nLANGUAGE plpgsql\nAS $$\nDECLARE\n  r record;\nBEGIN\n  FOR r IN SELECT f.id, f.amount FROM refund f ORDER BY f.id LOOP\n    IF r.amount <= box THEN\n      box := box - r.amount;\n      id := r.id;\n      RETURN NEXT;\n    END IF;\n  END LOOP;\nEND;\n$$;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "CREATE FUNCTION pay_back(box integer) RETURNS TABLE (id integer) LANGUAGE sql AS $$ SELECT s.id FROM (SELECT f.id, sum(f.amount) OVER (ORDER BY f.id) AS so_far FROM refund f) s WHERE s.so_far <= box ORDER BY s.id $$;",
+    "why": "The running total also counts refunds that were skipped, so it stops too early."
+   },
+   {
+    "sql": "CREATE FUNCTION pay_back(box integer) RETURNS TABLE (id integer) LANGUAGE plpgsql AS $$ DECLARE r record; BEGIN FOR r IN SELECT f.id, f.amount FROM refund f ORDER BY f.amount LOOP IF r.amount <= box THEN box := box - r.amount; id := r.id; RETURN NEXT; END IF; END LOOP; END; $$;",
+    "why": "You begin with the smallest amount. The order is the `id`: who waits longest comes first."
+   },
+   {
+    "sql": "CREATE FUNCTION pay_back(box integer) RETURNS TABLE (id integer) LANGUAGE sql AS $$ SELECT f.id FROM refund f WHERE f.amount <= box ORDER BY f.id $$;",
+    "why": "Each refund fits by itself, but the box gets emptier with each payment."
+   }
+  ],
+  "cases": [
+   {
+    "name": "exactly enough",
+    "sql": "DELETE FROM refund; INSERT INTO refund VALUES (1, 600), (2, 400), (3, 1);"
+   },
+   {
+    "name": "nobody waits",
+    "sql": "DELETE FROM refund;"
+   },
+   {
+    "name": "the first one is too large",
+    "sql": "UPDATE refund SET amount = 5000 WHERE id = 1;"
+   }
+  ],
+  "probe": "SELECT * FROM pay_back(1000)"
+ }
+]

@@ -1,0 +1,37 @@
+{
+ "kind": "sql",
+ "view": "engine/program",
+ "title": "A seat that does not exist",
+ "hint": "Two lines are never reached.",
+ "wide": true,
+ "data": {
+  "db": "railway",
+  "setup": "CREATE FUNCTION take_seat(t integer, d date) RETURNS integer LANGUAGE plpgsql AS $nx$\nDECLARE\n  free integer;\nBEGIN\n  SELECT seats_left INTO free FROM run WHERE train_no = t AND day = d;\n  IF free = 0 THEN\n    RAISE EXCEPTION 'no seat left on %', d;\n  END IF;\n  UPDATE run SET seats_left = free - 1 WHERE train_no = t AND day = d;\n  RETURN free - 1;\nEND;\n$nx$;\nCREATE FUNCTION take_seat_noted(t integer, d date) RETURNS jsonb LANGUAGE plpgsql AS $nx$\nDECLARE\nnx jsonb := '[]'; nl integer; nb boolean; nr jsonb;\n  free integer;\nBEGIN\nBEGIN\nnx := nx || jsonb_build_object('line', 0, 'vars', jsonb_build_object('t', t, 'd', d, 'free', free));\nBEGIN\nnl := 4;   SELECT seats_left INTO free FROM run WHERE train_no = t AND day = d; nx := nx || jsonb_build_object('line', 4, 'vars', jsonb_build_object('t', t, 'd', d, 'free', free));\nnl := 5; nb := free = 0; nx := nx || jsonb_build_object('line', 5, 'vars', jsonb_build_object('t', t, 'd', d, 'free', free), 'yes', nb); IF nb THEN\nnl := 6;     RAISE EXCEPTION 'no seat left on %', d;\nEND IF; \nnl := 8;   UPDATE run SET seats_left = free - 1 WHERE train_no = t AND day = d; nx := nx || jsonb_build_object('line', 8, 'vars', jsonb_build_object('t', t, 'd', d, 'free', free));\nnl := 9; nx := nx || jsonb_build_object('line', 9, 'vars', jsonb_build_object('t', t, 'd', d, 'free', free), 'ret', free - 1); RETURN nx;\nEND; RETURN nx; EXCEPTION WHEN OTHERS THEN nx := nx || jsonb_build_object('line', nl, 'vars', jsonb_build_object('t', t, 'd', d, 'free', free), 'error', SQLERRM); RETURN nx; END; END;\n$nx$;\nCREATE FUNCTION take_seat_error() RETURNS text LANGUAGE plpgsql AS $nx$ BEGIN PERFORM * FROM take_seat(29101, '2027-01-15'); RETURN 'no error'; EXCEPTION WHEN OTHERS THEN RETURN SQLERRM; END $nx$;",
+  "asks": {
+   "notes": "SELECT take_seat_noted(29101, '2027-01-15')",
+   "real": "SELECT take_seat_error()"
+  },
+  "program": "DECLARE\n  free integer;\nBEGIN\n  SELECT seats_left INTO free FROM run WHERE train_no = t AND day = d;\n  IF free = 0 THEN\n    RAISE EXCEPTION 'no seat left on %', d;\n  END IF;\n  UPDATE run SET seats_left = free - 1 WHERE train_no = t AND day = d;\n  RETURN free - 1;\nEND;",
+  "vars": [
+   "t",
+   "d",
+   "free"
+  ],
+  "call": "take_seat(29101, '2027-01-15')",
+  "start": "Somebody wants a seat in train 29101 on 15 January.",
+  "say": {
+   "4": [
+    "Read the free seats",
+    "SELECT … INTO puts the answer into the variable: {free}."
+   ],
+   "5+": [
+    "Is there none left?",
+    "True. The branch is taken."
+   ],
+   "6!": [
+    "The function stops here",
+    "RAISE EXCEPTION ends the program. No value comes back, the UPDATE is never reached, and the caller gets this error."
+   ]
+  }
+ }
+}

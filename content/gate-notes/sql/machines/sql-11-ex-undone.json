@@ -1,0 +1,55 @@
+{
+ "kind": "sql",
+ "view": "engine/program",
+ "title": "What the inner block leaves behind",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE note (id integer GENERATED ALWAYS AS IDENTITY, what text);\nCREATE FUNCTION try_it() RETURNS integer LANGUAGE plpgsql AS $nx$\nDECLARE\n  n integer := 0;\nBEGIN\n  INSERT INTO note (what) VALUES ('before');\n  BEGIN\n    n := n + 1;\n    INSERT INTO note (what) VALUES ('inside');\n    PERFORM 1 / 0;\n  EXCEPTION\n    WHEN division_by_zero THEN\n      n := n + 10;\n  END;\n  INSERT INTO note (what) VALUES ('after');\n  RETURN n;\nEND;\n$nx$;\nCREATE FUNCTION try_it_noted() RETURNS jsonb LANGUAGE plpgsql AS $nx$\nDECLARE\nnx jsonb := '[]'; nl integer; nb boolean; nr jsonb;\n  n integer := 0;\nBEGIN\nBEGIN\nnx := nx || jsonb_build_object('line', 0, 'vars', jsonb_build_object('n', n));\nBEGIN\nnl := 4;   INSERT INTO note (what) VALUES ('before'); nx := nx || jsonb_build_object('line', 4, 'vars', jsonb_build_object('n', n));\n  BEGIN\nnl := 6;     n := n + 1; nx := nx || jsonb_build_object('line', 6, 'vars', jsonb_build_object('n', n));\nnl := 7;     INSERT INTO note (what) VALUES ('inside'); nx := nx || jsonb_build_object('line', 7, 'vars', jsonb_build_object('n', n));\nnl := 8;     PERFORM 1 / 0; nx := nx || jsonb_build_object('line', 8, 'vars', jsonb_build_object('n', n));\n  EXCEPTION\n    WHEN division_by_zero THEN nx := nx || jsonb_build_object('line', nl, 'vars', jsonb_build_object('n', n), 'error', SQLERRM); nx := nx || jsonb_build_object('line', 10, 'vars', jsonb_build_object('n', n), 'error', 'caught');\nnl := 11;       n := n + 10; nx := nx || jsonb_build_object('line', 11, 'vars', jsonb_build_object('n', n));\n  END;\nnl := 13;   INSERT INTO note (what) VALUES ('after'); nx := nx || jsonb_build_object('line', 13, 'vars', jsonb_build_object('n', n));\nnl := 14; nx := nx || jsonb_build_object('line', 14, 'vars', jsonb_build_object('n', n), 'ret', n); RETURN nx;\nEND; RETURN nx; EXCEPTION WHEN OTHERS THEN nx := nx || jsonb_build_object('line', nl, 'vars', jsonb_build_object('n', n), 'error', SQLERRM); RETURN nx; END; END;\n$nx$;",
+  "asks": {
+   "notes": "SELECT try_it_noted()",
+   "real": "SELECT * FROM try_it()",
+   "after": "SELECT what FROM note GROUP BY what ORDER BY min(id)"
+  },
+  "program": "DECLARE\n  n integer := 0;\nBEGIN\n  INSERT INTO note (what) VALUES ('before');\n  BEGIN\n    n := n + 1;\n    INSERT INTO note (what) VALUES ('inside');\n    PERFORM 1 / 0;\n  EXCEPTION\n    WHEN division_by_zero THEN\n      n := n + 10;\n  END;\n  INSERT INTO note (what) VALUES ('after');\n  RETURN n;\nEND;",
+  "vars": [
+   "n"
+  ],
+  "call": "try_it()",
+  "start": "A block inside a block. The inner one fails after it has changed a variable and a table.",
+  "say": {
+   "4": [
+    "Write “before”",
+    "This is the outer block."
+   ],
+   "6": [
+    "The variable changes",
+    "n is {n}."
+   ],
+   "7": [
+    "Write “inside”",
+    "The row is in the table, for now."
+   ],
+   "8!": [
+    "The error",
+    "All that the inner block wrote to tables is taken back. Variables keep their value."
+   ],
+   "10": [
+    "Caught",
+    "The transaction is healthy, so the program can go on."
+   ],
+   "11": [
+    "Repair",
+    "n was 1 and is now {n}."
+   ],
+   "13": [
+    "Write “after”",
+    "The outer block goes on as if nothing had happened."
+   ],
+   "14": [
+    "What is left",
+    "“before” and “after” are in the table, “inside” is not. But n remembers the inner block."
+   ]
+  },
+  "after": "note"
+ }
+}
