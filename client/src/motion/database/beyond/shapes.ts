@@ -36,7 +36,7 @@ const wide = (lit: Lit): AnyPanel[] => {
 }
 const graph = (lit: Lit): AnyPanel[] => {
   const p: GraphPanel = {
-    id: 'g', kind: 'graph',
+    id: 'g', kind: 'net',
     nodes: [...CUSTOMER.map(([, n], i) => ({ id: n, at: [0, i * 2] as [number, number], tone: lit(n) })), ...ORDER.map(([o], i) => ({ id: o, at: [1.5, i * 2] as [number, number], tone: lit(o) })), ...['Lamp', 'Pen'].map((x, i) => ({ id: x, at: [3, i * 2] as [number, number], tone: lit(x) }))],
     edges: [...ORDER.map(([o]) => ({ a: nameOf(o), b: o, tone: lit(`${nameOf(o)}>${o}`) })), ...LINE.map(([o, x]) => ({ a: o, b: x, tone: lit(`${o}>${x}`) }))],
   }
@@ -124,7 +124,7 @@ export const views: Views = {
     make: (d) => {
       const n = db('Friends of friends')
       const next = (xs: string[]) => [...new Set(d.edges.flatMap(([a, b]) => (xs.includes(a) ? [b] : xs.includes(b) ? [a] : [])))]
-      const show = (now: string[], old: string[]): AnyPanel[] => [{ id: 'g', kind: 'graph', nodes: d.nodes.map((x) => ({ ...x, tone: now.includes(x.id) ? 'now' : old.includes(x.id) ? 'done' : undefined })), edges: d.edges.map(([a, b]) => ({ a, b, tone: (now.includes(a) && old.includes(b)) || (now.includes(b) && old.includes(a)) ? 'now' : undefined })) }]
+      const show = (now: string[], old: string[]): AnyPanel[] => [{ id: 'g', kind: 'net', nodes: d.nodes.map((x) => ({ ...x, tone: now.includes(x.id) ? 'now' : old.includes(x.id) ? 'done' : undefined })), edges: d.edges.map(([a, b]) => ({ a, b, tone: (now.includes(a) && old.includes(b)) || (now.includes(b) && old.includes(a)) ? 'now' : undefined })) }]
       let [seen, front, hop] = [[] as string[], [d.start], 0]
       n.step(`Start at ${d.start}`, 'The lines of a point are stored with it. No table is searched.', show(front, []))
       for (;;) {

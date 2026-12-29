@@ -129,7 +129,7 @@ export const views: Views = {
         const tone = n === 2 ? 'bad' as const : 'now' as const
         return [
           { id: 's', kind: 'schedule', ts: [{ id: 'T1' }, { id: 'T2' }], ops: ops.map((o) => ({ ...o, tone: o.id === now?.a || o.id === now?.b ? 'now' : undefined })), arrows: all.map(({ a, b }) => ({ a, b, tone: a === now?.a ? 'now' as const : undefined })) },
-          { id: 'g', kind: 'graph', beside: true, title: 'Who must come first', nodes: [{ id: 'T1' }, { id: 'T2' }], edges: all.map((c) => ({ ...c.edge, tone: n === 2 || c === now ? tone : undefined })) },
+          { id: 'g', kind: 'net', beside: true, title: 'Who must come first', nodes: [{ id: 'T1' }, { id: 'T2' }], edges: all.map((c) => ({ ...c.edge, tone: n === 2 || c === now ? tone : undefined })) },
         ]
       }
       d.step('Two transactions', 'Time runs down. Both touch X and Y, and one of them writes.', at(0))

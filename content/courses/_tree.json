@@ -3098,11 +3098,11 @@
     1756,
     344
    ],
-   "lessons": 79,
-   "pyqs": 193,
-   "written": 13,
+   "lessons": 101,
+   "pyqs": 273,
+   "written": 19,
    "size": {
-    "w": 2718,
+    "w": 4088,
     "h": 350
    },
    "links": [
@@ -3120,7 +3120,15 @@
     ],
     [
      "04-relational-algebra",
+     "05-relational-calculus"
+    ],
+    [
+     "05-relational-calculus",
      "07-functional-dependencies"
+    ],
+    [
+     "06-sql",
+     "15-beyond-relational"
     ],
     [
      "07-functional-dependencies",
@@ -3144,7 +3152,7 @@
     ],
     [
      "10-indexing",
-     "15-beyond-relational"
+     "06-sql"
     ],
     [
      "11-query-processing",
@@ -3157,6 +3165,22 @@
     [
      "13-concurrency-control",
      "14-recovery"
+    ],
+    [
+     "15-beyond-relational",
+     "15-revision"
+    ],
+    [
+     "15-revision",
+     "16-inside-postgresql"
+    ],
+    [
+     "16-inside-postgresql",
+     "17-slow-queries"
+    ],
+    [
+     "17-slow-queries",
+     "18-crashes-many-users"
     ]
    ],
    "chapters": [
@@ -3184,12 +3208,6 @@
         "db/er"
        ],
        "pyqs": 2
-      },
-      {
-       "id": "inside-a-dbms",
-       "title": "Inside a database system",
-       "href": "/courses/dbms/inside-a-dbms",
-       "minutes": 30
       }
      ],
      "zone": 1,
@@ -3425,6 +3443,48 @@
      ]
     },
     {
+     "id": "05-relational-calculus",
+     "title": "Relational calculus",
+     "written": true,
+     "lessons": [
+      {
+       "id": "tuple-calculus",
+       "title": "Tuple relational calculus",
+       "href": "/courses/dbms/tuple-calculus",
+       "minutes": 30,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 3
+      },
+      {
+       "id": "for-all",
+       "title": "“For all” in calculus",
+       "href": "/courses/dbms/for-all",
+       "minutes": 28,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 3
+      },
+      {
+       "id": "safe-queries",
+       "title": "Domain calculus and safe queries",
+       "href": "/courses/dbms/safe-queries",
+       "minutes": 30,
+       "pyq": [
+        "db/ra"
+       ],
+       "pyqs": 5
+      }
+     ],
+     "zone": 1,
+     "at": [
+      1222,
+      175
+     ]
+    },
+    {
      "id": "07-functional-dependencies",
      "title": "Functional dependencies",
      "written": true,
@@ -3498,7 +3558,7 @@
      ],
      "zone": 1,
      "at": [
-      1222,
+      1496,
       175
      ]
     },
@@ -3590,21 +3650,15 @@
      ],
      "zone": 1,
      "at": [
-      1496,
+      1770,
       175
      ]
     },
     {
      "id": "11-query-processing",
-     "title": "Query processing",
+     "title": "What a query costs",
      "written": true,
      "lessons": [
-      {
-       "id": "life-of-a-query",
-       "title": "The life of a query",
-       "href": "/courses/dbms/life-of-a-query",
-       "minutes": 26
-      },
       {
        "id": "estimating-sizes",
        "title": "Estimating sizes",
@@ -3616,12 +3670,6 @@
        "pyqs": 2
       },
       {
-       "id": "external-sorting",
-       "title": "External merge sort",
-       "href": "/courses/dbms/external-sorting",
-       "minutes": 28
-      },
-      {
        "id": "nested-loop-joins",
        "title": "Nested loop joins",
        "href": "/courses/dbms/nested-loop-joins",
@@ -3631,12 +3679,6 @@
         "db/indexing"
        ],
        "pyqs": 4
-      },
-      {
-       "id": "sort-hash-joins",
-       "title": "Sort-merge and hash join",
-       "href": "/courses/dbms/sort-hash-joins",
-       "minutes": 35
       },
       {
        "id": "optimisation",
@@ -3651,7 +3693,7 @@
      ],
      "zone": 2,
      "at": [
-      1770,
+      2044,
       175
      ]
     },
@@ -3688,7 +3730,7 @@
      ],
      "zone": 3,
      "at": [
-      1770,
+      2044,
       65
      ]
     },
@@ -3766,7 +3808,7 @@
      ],
      "zone": 4,
      "at": [
-      2044,
+      2318,
       175
      ]
     },
@@ -3806,12 +3848,6 @@
        "pyqs": 2
       },
       {
-       "id": "granularity",
-       "title": "Multiple granularity and intention locks",
-       "href": "/courses/dbms/granularity",
-       "minutes": 30
-      },
-      {
        "id": "timestamp-ordering",
        "title": "Timestamp ordering and Thomas’ rule",
        "href": "/courses/dbms/timestamp-ordering",
@@ -3820,23 +3856,11 @@
         "db/transactions"
        ],
        "pyqs": 2
-      },
-      {
-       "id": "mvcc",
-       "title": "Many versions: MVCC and snapshot isolation",
-       "href": "/courses/dbms/mvcc",
-       "minutes": 42
-      },
-      {
-       "id": "isolation-levels",
-       "title": "Isolation levels, phantoms and index locks",
-       "href": "/courses/dbms/isolation-levels",
-       "minutes": 40
       }
      ],
      "zone": 4,
      "at": [
-      2318,
+      2592,
       175
      ]
     },
@@ -3870,29 +3894,17 @@
         "db/transactions"
        ],
        "pyqs": 1
-      },
-      {
-       "id": "aries",
-       "title": "ARIES in three passes",
-       "href": "/courses/dbms/aries",
-       "minutes": 36
-      },
-      {
-       "id": "backups",
-       "title": "Shadow paging, backups and disk loss",
-       "href": "/courses/dbms/backups",
-       "minutes": 30
       }
      ],
      "zone": 4,
      "at": [
-      2592,
+      2866,
       175
      ]
     },
     {
      "id": "09-storage",
-     "title": "Storage and files",
+     "title": "Files on the disk",
      "written": true,
      "lessons": [
       {
@@ -3920,17 +3932,11 @@
         "db/indexing"
        ],
        "pyqs": 1
-      },
-      {
-       "id": "buffer-manager",
-       "title": "The buffer manager",
-       "href": "/courses/dbms/buffer-manager",
-       "minutes": 28
       }
      ],
      "zone": 5,
      "at": [
-      1770,
+      2044,
       285
      ]
     },
@@ -3978,11 +3984,191 @@
         "db/indexing"
        ],
        "pyqs": 1
+      },
+      {
+       "id": "bplus-trees",
+       "title": "B+ tree structure and order",
+       "href": "/courses/dbms/bplus-trees",
+       "minutes": 48,
+       "pyq": [
+        "db/indexing"
+       ],
+       "pyqs": 13
+      },
+      {
+       "id": "bplus-search",
+       "title": "Searching a B+ tree",
+       "href": "/courses/dbms/bplus-search",
+       "minutes": 42,
+       "pyq": [
+        "db/indexing"
+       ],
+       "pyqs": 7
+      },
+      {
+       "id": "bplus-insertion",
+       "title": "Inserting into a B+ tree",
+       "href": "/courses/dbms/bplus-insertion",
+       "minutes": 44,
+       "pyq": [
+        "db/indexing"
+       ],
+       "pyqs": 10
+      },
+      {
+       "id": "bplus-deletion",
+       "title": "Deleting from a B+ tree",
+       "href": "/courses/dbms/bplus-deletion",
+       "minutes": 32,
+       "pyq": [
+        "db/indexing"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "hash-indexes",
+       "title": "Hash indexes",
+       "href": "/courses/dbms/hash-indexes",
+       "minutes": 30,
+       "pyq": [
+        "db/indexing"
+       ],
+       "pyqs": 1
       }
      ],
      "zone": 5,
      "at": [
-      2044,
+      2318,
+      285
+     ]
+    },
+    {
+     "id": "06-sql",
+     "title": "SQL",
+     "written": true,
+     "lessons": [
+      {
+       "id": "how-a-query-runs",
+       "title": "The order a query runs in",
+       "href": "/courses/sql/how-a-query-runs?in=dbms",
+       "minutes": 45,
+       "pyq": [
+        "db/sql"
+       ]
+      },
+      {
+       "id": "null-logic",
+       "title": "NULL, three answers and duplicates",
+       "href": "/courses/sql/null-logic?in=dbms",
+       "minutes": 50,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "inner-join",
+       "title": "Joining two tables",
+       "href": "/courses/sql/inner-join?in=dbms",
+       "minutes": 45,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 3
+      },
+      {
+       "id": "outer-joins",
+       "title": "LEFT, RIGHT and FULL JOIN",
+       "href": "/courses/sql/outer-joins?in=dbms",
+       "minutes": 50,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "group-by",
+       "title": "GROUP BY: one row for each value",
+       "href": "/courses/sql/group-by?in=dbms",
+       "minutes": 55,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "having",
+       "title": "HAVING against WHERE",
+       "href": "/courses/sql/having?in=dbms",
+       "minutes": 55,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 4
+      },
+      {
+       "id": "scalar-subqueries",
+       "title": "A query as one value or as a table",
+       "href": "/courses/sql/scalar-subqueries?in=dbms",
+       "minutes": 45,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "in-any-all",
+       "title": "IN, ANY and ALL",
+       "href": "/courses/sql/in-any-all?in=dbms",
+       "minutes": 60,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 10
+      },
+      {
+       "id": "correlated-and-exists",
+       "title": "Correlated subqueries and EXISTS",
+       "href": "/courses/sql/correlated-and-exists?in=dbms",
+       "minutes": 60,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 7
+      },
+      {
+       "id": "for-all",
+       "title": "“For all”: division in SQL",
+       "href": "/courses/sql/for-all?in=dbms",
+       "minutes": 50,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "set-operations",
+       "title": "UNION, INTERSECT and EXCEPT",
+       "href": "/courses/sql/set-operations?in=dbms",
+       "minutes": 50,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "with-queries",
+       "title": "WITH: a query in steps",
+       "href": "/courses/sql/with-queries?in=dbms",
+       "minutes": 55,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 2
+      }
+     ],
+     "at": [
+      2592,
       285
      ]
     },
@@ -4017,7 +4203,123 @@
       }
      ],
      "at": [
-      2318,
+      2866,
+      285
+     ]
+    },
+    {
+     "id": "15-revision",
+     "title": "Revision",
+     "written": true,
+     "lessons": [
+      {
+       "id": "timed-tests",
+       "title": "Timed tests with new questions",
+       "href": "/courses/dbms/timed-tests",
+       "minutes": 150
+      }
+     ],
+     "at": [
+      3140,
+      285
+     ]
+    },
+    {
+     "id": "16-inside-postgresql",
+     "title": "Extra: inside PostgreSQL",
+     "written": true,
+     "lessons": [
+      {
+       "id": "life-of-a-query",
+       "title": "The life of a query",
+       "href": "/courses/dbms/life-of-a-query",
+       "minutes": 26
+      },
+      {
+       "id": "buffer-manager",
+       "title": "The buffer manager",
+       "href": "/courses/dbms/buffer-manager",
+       "minutes": 28
+      }
+     ],
+     "at": [
+      3414,
+      285
+     ]
+    },
+    {
+     "id": "17-slow-queries",
+     "title": "Extra: slow queries",
+     "written": true,
+     "lessons": [
+      {
+       "id": "reading-explain",
+       "title": "Reading EXPLAIN",
+       "href": "/courses/dbms/reading-explain",
+       "minutes": 30
+      },
+      {
+       "id": "external-sorting",
+       "title": "External merge sort",
+       "href": "/courses/dbms/external-sorting",
+       "minutes": 28
+      },
+      {
+       "id": "sort-hash-joins",
+       "title": "Sort-merge and hash join",
+       "href": "/courses/dbms/sort-hash-joins",
+       "minutes": 35
+      },
+      {
+       "id": "choosing-indexes",
+       "title": "Choosing indexes",
+       "href": "/courses/dbms/choosing-indexes",
+       "minutes": 34
+      }
+     ],
+     "at": [
+      3688,
+      285
+     ]
+    },
+    {
+     "id": "18-crashes-many-users",
+     "title": "Extra: crashes and many users",
+     "written": true,
+     "lessons": [
+      {
+       "id": "mvcc",
+       "title": "Many versions: MVCC and snapshot isolation",
+       "href": "/courses/dbms/mvcc",
+       "minutes": 42
+      },
+      {
+       "id": "isolation-levels",
+       "title": "Isolation levels, phantoms and index locks",
+       "href": "/courses/dbms/isolation-levels",
+       "minutes": 40
+      },
+      {
+       "id": "granularity",
+       "title": "Multiple granularity and intention locks",
+       "href": "/courses/dbms/granularity",
+       "minutes": 30
+      },
+      {
+       "id": "aries",
+       "title": "ARIES in three passes",
+       "href": "/courses/dbms/aries",
+       "minutes": 36
+      },
+      {
+       "id": "backups",
+       "title": "Shadow paging, backups and disk loss",
+       "href": "/courses/dbms/backups",
+       "minutes": 30
+      }
+     ],
+     "at": [
+      3962,
       285
      ]
     }

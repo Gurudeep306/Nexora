@@ -112,7 +112,7 @@ export const views: Views = {
       const edges = sets.flatMap((s) => sets.filter((t) => t.length === s.length - 1 && t.every((x) => s.includes(x))).map((t) => ({ a: id(s), b: id(t) })))
       const show = (k: number): AnyPanel[] => {
         const on = take.slice(0, k)
-        const g: GraphPanel = { id: 'g', kind: 'graph', nodes: sets.map((s, i) => ({ id: id(s), name: short(s), at: at[i], tone: i === on.at(-1) ? 'now' : on.includes(i) ? 'done' : undefined })), edges }
+        const g: GraphPanel = { id: 'g', kind: 'net', nodes: sets.map((s, i) => ({ id: id(s), name: short(s), at: at[i], tone: i === on.at(-1) ? 'now' : on.includes(i) ? 'done' : undefined })), edges }
         return [g, { id: 't', kind: 'table', beside: true, cols: ['Grouped by', 'Rows'], rows: on.map((i) => ({ id: `s${i}`, cells: [id(sets[i]), say(rows(sets[i]))], tone: i === on.at(-1) ? 'now' : undefined })) }]
       }
       const total = (k: number) => take.slice(0, k).reduce((x, i) => x + rows(sets[i]), 0)

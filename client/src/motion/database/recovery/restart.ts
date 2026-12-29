@@ -78,7 +78,7 @@ export const restart = view<Restart>({
 /** The reader's own log. */
 export const lab = view<{ tries: { name: string; log: string }[] }>({
   controls: (d) => [
-    { kind: 'lines', key: 'log', label: 'Log', tries: d.tries.map((t) => ({ name: t.name, lines: t.log.split(';').map((s) => s.trim()) })), max: 12 },
+    { kind: 'lines', key: 'log', label: 'Log', tries: d.tries.map((t) => ({ name: t.name, lines: t.log.split(';').map((s) => s.trim()) })), max: 400 },
     { kind: 'choice', key: 'disk', label: 'Before the crash', options: [['all', 'Every page went out'], ['none', 'No page went out']] },
   ],
   make: (_, input) => {

@@ -163,7 +163,7 @@ export interface PlanPanel extends Base {
 
 /** Transactions that precede or wait for each other; attributes and what they determine. */
 export interface GraphPanel extends Base {
-  kind: 'graph'
+  kind: 'net'
   /** On a ring in this order, or `at` a column and row. */
   nodes: { id: string; name?: string; at?: [col: number, row: number]; tone?: Tone }[]
   edges: { a: string; b: string; label?: string; tone?: Tone }[]

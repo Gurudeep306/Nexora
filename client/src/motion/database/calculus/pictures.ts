@@ -259,7 +259,7 @@ export const pictures = {
       let old: [string, string][] = []
       for (const s of d.steps) {
         const has = (a: [string, string]) => old.some((b) => b.join() === a.join())
-        n.step(s.title, s.why, [{ id: 'g', kind: 'graph', nodes: d.nodes.map((x) => ({ ...x, tone: s.out?.includes(x.id) ? 'bad' : s.now?.includes(x.id) ? 'now' : undefined })), edges: s.edges.map(([a, b]) => ({ a, b, tone: has([a, b]) ? undefined : 'now' })) }])
+        n.step(s.title, s.why, [{ id: 'g', kind: 'net', nodes: d.nodes.map((x) => ({ ...x, tone: s.out?.includes(x.id) ? 'bad' : s.now?.includes(x.id) ? 'now' : undefined })), edges: s.edges.map(([a, b]) => ({ a, b, tone: has([a, b]) ? undefined : 'now' })) }])
         old = s.edges
       }
       return n.done()

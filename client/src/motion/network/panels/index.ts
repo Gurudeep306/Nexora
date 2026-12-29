@@ -24,6 +24,9 @@ import { layout as unit } from './unit.ts'
 const KINDS = { map, time, ruler, line: numbers, header, bits, unit, table, formula, plot, states, lanes, sql, rel } as unknown as Partial<Record<PanelKind, Layout<Panel>>>
 /** Another course's own panels (../../computer/panels/): they are only loaded with its figures. */
 export function addPanels(kinds: Record<string, unknown>, checks: Record<string, (p: never) => string[]> = {}) {
+  // One reader opens figures of several courses, so a name may stand for one drawing only.
+  const taken = Object.keys(kinds).filter((k) => k in KINDS && KINDS[k as PanelKind] !== kinds[k])
+  if (taken.length) throw new Error(`panel kinds of two courses: ${taken.join(', ')}`)
   Object.assign(KINDS, kinds)
   Object.assign(CHECKS, checks)
 }

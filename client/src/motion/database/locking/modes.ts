@@ -103,7 +103,7 @@ export const old = view<{ old: number; young: number }>({
     const table = (all: boolean): TablePanel => ({ id: 't', kind: 'table', beside: true, cols: ['Rule', 'Older one asks', 'Younger one asks'], rows: (['wait-die', 'wound-wait'] as const).map((r) => ({ id: r, cells: [r === 'wait-die' ? 'Wait-die' : 'Wound-wait', ...(['old', 'young'] as const).map((a) => (all || (r === rule && a === asks && what_) ? cell(r, a) : '?'))], tones: [undefined, ...(['old', 'young'] as const).map((a) => (r === rule && a === asks ? 'now' as Tone : undefined))] })) })
     let what_ = false
     const nodes = (tones: Record<string, Tone | undefined>, held: string, edge: boolean): AnyPanel => ({
-      id: 'g', kind: 'graph', nodes: [{ id: `T${d.old}`, at: [0, 0], tone: tones[`T${d.old}`] }, { id: 'A', at: [1, 0], tone: 'seen' }, { id: `T${d.young}`, at: [2, 0], tone: tones[`T${d.young}`] }],
+      id: 'g', kind: 'net', nodes: [{ id: `T${d.old}`, at: [0, 0], tone: tones[`T${d.old}`] }, { id: 'A', at: [1, 0], tone: 'seen' }, { id: `T${d.young}`, at: [2, 0], tone: tones[`T${d.young}`] }],
       edges: [...(held ? [{ a: 'A', b: held, label: 'held' }] : []), ...(edge ? [{ a: T, b: 'A', label: 'asks', tone: 'now' as Tone }] : [])],
     })
     n.step(`${U} holds the lock on A`, `The number says who came first: T${d.old} is older than T${d.young}.`, [nodes({}, U, false), table(false)])

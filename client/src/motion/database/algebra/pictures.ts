@@ -150,7 +150,7 @@ export const pictures = {
       const near = (a: string, b: string) => path.some((t, i) => i > 0 && ((path[i - 1] === a && t === b) || (path[i - 1] === b && t === a)))
       const [wt, wc] = q.want.split('.')
       const map = (k: number): GraphPanel => ({
-        id: 'map', kind: 'graph',
+        id: 'map', kind: 'net',
         nodes: Object.entries(d.at).map(([id, at]) => ({ id, at, tone: k >= 1 && id === wt ? (k === 1 ? 'now' : 'done') : k >= 2 && id === q.where ? (k === 2 ? 'now' : 'done') : k >= 3 && path.includes(id) ? 'seen' : undefined })),
         edges: d.edges.map(([a, b, label]) => ({ a, b, label, tone: k >= 3 && near(a, b) ? (k === 3 ? 'now' : 'done') : undefined })),
       })
@@ -208,7 +208,7 @@ export const pictures = {
       const seen = new Set<string>()
       let front = new Set([d.from])
       const at = (lit: Set<string>, tone: Tone | undefined, bad: string[] = []): AnyPanel[] => [{
-        id: 'g', kind: 'graph', nodes: nodes.map((id) => ({ id, at: d.at[id], tone: bad.includes(id) ? 'bad' : lit.has(id) ? tone : seen.has(id) ? 'done' : id === d.from ? 'seen' : undefined })),
+        id: 'g', kind: 'net', nodes: nodes.map((id) => ({ id, at: d.at[id], tone: bad.includes(id) ? 'bad' : lit.has(id) ? tone : seen.has(id) ? 'done' : id === d.from ? 'seen' : undefined })),
         edges: d.edges.map(([a, b]) => ({ a, b, tone: seen.has(b) && (seen.has(a) || a === d.from) ? 'done' : undefined })),
       }]
       n.step(`Start at ${d.from}`, d.what, at(new Set(), undefined))

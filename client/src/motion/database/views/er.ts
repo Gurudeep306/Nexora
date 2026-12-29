@@ -122,7 +122,7 @@ const RATIO: [string, string][] = [['1:1', '1 : 1'], ['1:N', '1 : N'], ['N:1', '
 const ruleOf = (ratio: string, part = 'none'): Rule => ({ left: ratio[0] === '1' ? '1' : 'N', right: ratio.at(-1) === '1' ? '1' : 'N', leftTotal: part === 'left' || part === 'both', rightTotal: part === 'right' || part === 'both' })
 interface Dots { left: string[]; right: string[]; /** What one of them is called. */ names: [string, string]; pairs: Pair[]; ratio: string; part?: string; ask?: 'ratio' | 'part' | 'both'; tries?: string[] }
 const dots = (d: Dots, pairs: Pair[], tone: Record<string, Tone> = {}, lines: Record<number, Tone> = {}): GraphPanel => ({
-  id: 'dots', kind: 'graph',
+  id: 'dots', kind: 'net',
   nodes: [...d.left.map((x, i) => ({ id: `l-${x}`, name: x, at: [0, i] as [number, number], tone: tone[x] })), ...d.right.map((x, i) => ({ id: `r-${x}`, name: x, at: [2, i + Math.max(0, (d.left.length - d.right.length) / 2)] as [number, number], tone: tone[x] }))],
   edges: pairs.map((p, i) => ({ a: `l-${p[0]}`, b: `r-${p[1]}`, tone: lines[i] })),
 })

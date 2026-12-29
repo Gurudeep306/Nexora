@@ -18,7 +18,7 @@ export const lockTable = (xs: string[], m?: Moment, now?: string): TablePanel =>
 })
 /** Arrows from the one who waits to the one it waits for, or from the earlier to the later one of a conflict. */
 export const graph = (title: string, ts: string[], edges: { a: string; b: string }[], ring: string[] = []): GraphPanel => ({
-  id: 'g', kind: 'graph', title, beside: true, nodes: ts.map((t) => ({ id: t, tone: ring.includes(t) ? 'bad' : undefined })),
+  id: 'g', kind: 'net', title, beside: true, nodes: ts.map((t) => ({ id: t, tone: ring.includes(t) ? 'bad' : undefined })),
   edges: edges.map((e) => ({ a: e.a, b: e.b, tone: ring.length && ring[(ring.indexOf(e.a) + 1) % ring.length] === e.b && ring.includes(e.a) ? 'bad' : undefined })),
 })
 

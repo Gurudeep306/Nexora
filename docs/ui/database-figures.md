@@ -39,7 +39,7 @@ Steps, titles and reasons have the limits of the network figures: at most 14 ste
 | `er` | ER diagrams in Chen's notation | `part`: `entity`, `weak`, `rel`, `idrel`, `attr`, `key`, `partial`, `multi`, `derived`, `isa`. `at` is a column and a row, halves allowed; `small` is the place on a phone. A link's `label` stands at its `a` end, `total` draws a double line, `arrow` an arrowhead at `a` (at most one), `feet` crow's feet at both ends (`'0..N'`), `bend` a curve (an entity related to itself). `frames` draw a dashed box round nodes (aggregation) |
 | `keys` | B-trees and B+ trees | `slots`: most keys in a node. Keys glide when nodes split; a key **copied** up needs its own `id` and `from`. `next` links leaves, `path` lights arrows (`"r>b"`). One key too many stands outside the node. Lies on its side on a phone |
 | `plan` | Operator trees | `note` over a node: rows or blocks that come out; `flow` 1 to 4 makes the line above it thicker. A node keeps its id when it moves |
-| `graph` | Precedence and wait-for graphs, any small graph | On a ring, or `at` a column and row |
+| `net` | Precedence and wait-for graphs, any small graph | On a ring, or `at` a column and row |
 | `schedule` | Transactions as columns, time running down | At most 14 operations. A swap is seen as a swap. `arrows` for conflicts |
 | `lattice` | All ways to mix two programs, as ways through a grid | At most 5 steps on a side. `walls` are pairs that conflict, `corners` carry the number of ways that lead there, `path` is one way |
 | `pages` | Blocks on a disk, frames of a buffer, buckets, sorted runs | `size`: records in a page. `frames` draws empty places. `from: 'disk.b2'` copies a page |

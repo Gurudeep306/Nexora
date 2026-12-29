@@ -84,6 +84,13 @@ function measure(steps: RelationsPanel[], width: number, icons: boolean, types: 
   }
   flush()
 
+  /** The columns a table has on this step. Columns that come later leave the frame narrower until then; its left edge never moves. */
+  const own = (t: Relation, all: number[]) => {
+    const ws = all.slice(0, t.cols.length)
+    const short = (t.name ? mono(t.name, 12) + 16 : 0) - sum(ws)
+    if (short > 0 && ws.length) ws[ws.length - 1] += short
+    return ws
+  }
   /** Where a table stands: in the middle of its place, with the widths of its own columns. */
   const stand = (t: Relation) => {
     const { x, y, w } = place.get(t.id)!
