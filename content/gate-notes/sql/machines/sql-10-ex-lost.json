@@ -1,0 +1,41 @@
+{
+ "kind": "sql",
+ "view": "sessions/run",
+ "title": "Two people sell from the same number",
+ "hint": "The database did what it was told. The mistake is the old number in the program's memory.",
+ "data": {
+  "setup": "CREATE TABLE ticket (show_id integer PRIMARY KEY, left_over integer); INSERT INTO ticket VALUES (1, 10);",
+  "who": [
+   "Asha",
+   "Ravi"
+  ],
+  "watch": "SELECT * FROM ticket",
+  "start": "10 tickets are left. Asha sells 1, Ravi sells 2. Each program reads the number, subtracts in its own memory and writes the result.",
+  "steps": [
+   {
+    "by": 0,
+    "sql": "SELECT left_over FROM ticket WHERE show_id = 1",
+    "title": "Asha's program reads",
+    "why": "10. It keeps the number in its memory."
+   },
+   {
+    "by": 1,
+    "sql": "SELECT left_over FROM ticket WHERE show_id = 1",
+    "title": "Ravi's program reads",
+    "why": "10 as well."
+   },
+   {
+    "by": 0,
+    "sql": "UPDATE ticket SET left_over = 9 WHERE show_id = 1",
+    "title": "Asha's program writes 10 − 1",
+    "why": "9 is right, for now."
+   },
+   {
+    "by": 1,
+    "sql": "UPDATE ticket SET left_over = 8 WHERE show_id = 1",
+    "title": "Ravi's program writes 10 − 2",
+    "why": "8. Asha's sale is overwritten: 3 tickets are sold, but the number went down by 2."
+   }
+  ]
+ }
+}

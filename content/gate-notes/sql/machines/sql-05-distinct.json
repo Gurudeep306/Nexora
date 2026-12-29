@@ -1,0 +1,25 @@
+{
+  "kind": "sql",
+  "view": "groups/run",
+  "title": "Two teachers earn the same",
+  "hint": "70 comes twice. Try the empty table as well.",
+  "wide": true,
+  "data": {
+    "db": "college",
+    "asks": {
+      "rows": "SELECT salary / 1000 AS salary FROM teacher ORDER BY teacher_id",
+      "check": "SELECT count(salary), count(DISTINCT salary), sum(salary), sum(DISTINCT salary) FROM (SELECT salary / 1000 AS salary FROM teacher) t"
+    },
+    "col": "salary",
+    "show": [
+      "count(salary)",
+      "count(DISTINCT salary)",
+      "sum(salary)",
+      "sum(DISTINCT salary)"
+    ],
+    "tries": [
+      "",
+      "70, 70, NULL"
+    ]
+  }
+}

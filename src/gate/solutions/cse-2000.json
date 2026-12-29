@@ -2664,7 +2664,8 @@
       "pitfalls": [
         "Using SQL's real three-valued logic (where NOT UNKNOWN = UNKNOWN) — the question explicitly replaces UNKNOWN by false."
       ],
-      "verification": "Checked all three pairs on x = NULL, x = 5 and x = 7; only (C) disagrees, and only at NULL."
+      "verification": "Checked all three pairs on x = NULL, x = 5 and x = 7; only (C) disagrees, and only at NULL.",
+      "shortcut": "Only $x$ = NULL can separate a pair, so test nothing else. Write **false** for every comparison and look for a `not` on one side only: it turns this false into true. (A) has two on one side, so false stays false. (B) has none. (C) has one: the pair differs.\n\n- **Works when:** the question says that comparisons with NULL count as false.\n- **Fails when:** the real rule of SQL holds. There the comparison is unknown, `not` keeps it unknown, and `x <> 5` and `not (x = 5)` agree."
     },
     "cse-2000-a-2-3": {
       "approach": "Compare a sum of an increasing function with its integral: each term $f(i)$ dominates the strip $\\int_{i-1}^{i}f$, so the sum from 3 to 100 dominates the integral from 2 to 100.",
@@ -5618,6 +5619,7 @@
           "body": "For each day it lists all amounts up to that day. Their sum is the balance on this day, which part (b) needs."
         }
       ],
+      "shortcut": "“For every pair of transactions” means the table twice. Then translate each phrase: same account is `=`, “date of T2 ≤ date of T1” is `<=`. The columns are given.\n\n- **Works when:** the question names both copies, as T1 and T2 here.\n- **Fails when:** a row must not meet itself, as in “pairs of **different** accounts”. Then add a condition on the key.",
       "answer": {
         "value": "CREATE VIEW TP AS SELECT T1.acctno, T1.date, T2.amount FROM transaction T1, transaction T2 WHERE T1.acctno = T2.acctno AND T2.date <= T1.date;",
         "matchesKey": true

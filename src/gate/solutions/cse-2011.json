@@ -3712,6 +3712,7 @@
           "body": "$4 + 1 = 5$, option (C). More rows than in the table: also wrong pairs appear, such as Ramesh with $7000$. The split is lossy."
         }
       ],
+      "shortcut": "The only common column is `Bank_Manager`. Sunderajan stands twice on each side, Ramgopal once: $2 \\cdot 2 + 1 \\cdot 1 = 5$.\n\n- **Works when:** the two parts share exactly the columns you tally.\n- **Fails when:** both parts also keep `Borrower`. Then that column must agree too, and only 3 rows are left.",
       "answer": {
         "value": "5",
         "choice": [

@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "The filter inside, and outside",
+  "hint": "The same words in another place are another question.",
+  "data": {
+    "db": "company",
+    "names": [
+      "Filter inside",
+      "Filter outside"
+    ],
+    "asks": {
+      "a": "SELECT name, count(*) OVER () AS people\nFROM emp\nWHERE salary > 150000\nORDER BY name",
+      "b": "SELECT name, people\nFROM (SELECT name, salary,\n        count(*) OVER () AS people\n      FROM emp) w\nWHERE salary > 150000\nORDER BY name"
+    },
+    "lit": [
+      [
+        "WHERE salary > 150000"
+      ],
+      [
+        "WHERE salary > 150000"
+      ]
+    ],
+    "say": [
+      "WHERE runs first. The window counts only the four rows that are left.",
+      "The window counts all ten. Then the filter takes rows away, and the numbers stay as they are.",
+      "The same people, but 4 or 10 beside them. Ask which rows the total should be about."
+    ]
+  }
+}

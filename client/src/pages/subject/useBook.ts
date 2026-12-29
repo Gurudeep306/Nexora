@@ -5,12 +5,13 @@
   book (components/nexus/SubjectBook.tsx).
 */
 import { useMemo } from 'react'
-import { notesApi } from '@/gate/notes/api'
+import { borrows, lessonHref, notesApi } from '@/gate/notes/api'
 import { useApi } from '@/hooks/useApi'
 import { progressOf, useNotesProgress } from '@/gate/notes/progress'
 import { DSA_TOPICS, DSA_UNITS } from '@/learn/content/dsa/syllabus'
 import { isDone, useProgress } from '@/learn/progress'
 import { CHECKS_TO_FINISH } from '@/components/learn-kit'
+import { pagesRead } from '@/pages/learn-ink/topicProgress'
 import type { BookChapter } from './subjectData'
 
 export interface BookData {
@@ -24,18 +25,19 @@ export interface BookData {
 export function useBook(dsa: boolean, notesId: string | null): BookData {
   // The same cache key as useSubjectTree, so the old book and the reader share it; skipped for DSA.
   const tree = useApi(() => notesApi.tree(notesId!), [notesId], { cacheKey: `gate:notes:tree:${notesId}`, skip: dsa || !notesId })
-  const notes = useNotesProgress(notesId ?? undefined)
+  const notes = useNotesProgress(borrows(tree.data) ? '*' : (notesId ?? undefined))
   const { items } = useProgress()
 
   const chapters = useMemo<BookChapter[]>(() => {
     if (dsa) {
+      const doneKeys = Object.keys(items).filter((k) => isDone(items[k]))
       return DSA_UNITS.map((u, ui) => ({
         id: u.id,
         n: ui + 1,
         title: u.title,
         lessons: DSA_TOPICS.filter((t) => t.unit === u.id).map((t) => {
           const pages = t.pages ?? 0
-          const read = Object.entries(items).filter(([k, v]) => k.startsWith(`page:${t.id}/`) && isDone(v)).length
+          const read = pagesRead(doneKeys, t.id)
           return {
             id: t.id,
             title: t.title,
@@ -54,16 +56,16 @@ export function useBook(dsa: boolean, notesId: string | null): BookData {
       n: c.n,
       title: c.title,
       lessons: c.lessons.map((l) => {
-        const p = progressOf(notes, notesId, l.id)
+        const p = progressOf(notes, l.subject ?? notesId, l.id)
         return {
           id: l.id,
           title: l.title,
-          href: `/courses/${notesId}/${l.id}`,
+          href: lessonHref(notesId, l),
           minutes: l.est_minutes || undefined,
           // Done only when earned: read to the end and CHECKS_TO_FINISH checks answered (all when fewer).
           checks: Math.min(CHECKS_TO_FINISH, l.practiceCount ?? 0),
           done: p.completed,
-          started: p.scrollPct > 0,
+          started: p.scrollPct > 3, // as in the lesson sidebar: opening a lesson is not starting it
         }
       }),
     }))

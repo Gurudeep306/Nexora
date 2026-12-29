@@ -1,0 +1,11 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Who could share a taxi?",
+  "hint": "Four passengers. First every pair from one city, then each pair once.",
+  "wide": true,
+  "data": {
+    "setup": "CREATE TABLE passenger (pid integer, name text, city text);\nINSERT INTO passenger VALUES (1, 'Asha Verma', 'Delhi'), (4, 'Imran Khan', 'Mumbai'), (5, 'Divya Rao', 'Delhi'), (6, 'Ravi Kumar', 'Delhi');",
+    "sql": "SELECT a.name, b.name AS other\nFROM passenger a\nJOIN passenger b ON b.city = a.city\nWHERE a.pid < b.pid"
+  }
+}

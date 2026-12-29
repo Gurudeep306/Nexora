@@ -1,0 +1,31 @@
+{
+  "kind": "sql",
+  "view": "groups/levels",
+  "title": "Five sales, folded again and again",
+  "hint": "Compare ROLLUP with CUBE: which level does ROLLUP leave out?",
+  "wide": true,
+  "data": {
+    "setup": "CREATE TABLE sales (city text, item text, amount integer);\nINSERT INTO sales VALUES ('Delhi', 'Pen', 20), ('Delhi', 'Mug', 50), ('Delhi', 'Pen', 30), ('Pune', 'Pen', 40), ('Pune', 'Mug', 25);",
+    "asks": {
+      "base": "SELECT * FROM sales",
+      "rollup": "SELECT city, item, sum(amount), grouping(city, item) AS g FROM sales GROUP BY ROLLUP (city, item) ORDER BY g, city, item",
+      "cube": "SELECT city, item, sum(amount), grouping(city, item) AS g FROM sales GROUP BY CUBE (city, item) ORDER BY g, city, item",
+      "sets": "SELECT city, item, sum(amount), grouping(city, item) AS g FROM sales GROUP BY GROUPING SETS ((city), (item)) ORDER BY g, city, item"
+    },
+    "ways": [
+      [
+        "rollup",
+        "ROLLUP (city, item)"
+      ],
+      [
+        "cube",
+        "CUBE (city, item)"
+      ],
+      [
+        "sets",
+        "GROUPING SETS ((city), (item))"
+      ]
+    ],
+    "value": "amount"
+  }
+}

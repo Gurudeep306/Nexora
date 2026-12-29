@@ -5821,6 +5821,7 @@
           "body": "A centre may have several such examinees, but it should be listed once."
         }
       ],
+      "shortcut": "The score is in `examinee`, the centre in `appears`. Two tables, one bridge: `regno`. A centre has many examinees and its code is all you print, so add `DISTINCT`.\n\n- **Works when:** the question lists the things that have **some** fitting row.\n- **Fails when:** it asks for centres where **every** examinee scored above 80. One good row does not prove that.",
       "answer": {
         "value": "`SELECT DISTINCT a.centr_code FROM appears a, examinee e WHERE a.regno = e.regno AND e.score > 80;`",
         "matchesKey": true

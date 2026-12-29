@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "The bookings of one train with their seats",
+  "hint": "Booking 4111 is on the waiting list. It has NULL in place of a seat.",
+  "data": {
+    "setup": "CREATE TABLE booking (pnr integer, seat_no text);\nCREATE TABLE seat (seat_no text, class text);\nINSERT INTO booking VALUES (4101, 'C1-12'), (4104, 'C1-13'), (4108, 'C1-12'), (4111, NULL);\nINSERT INTO seat VALUES ('C1-12', 'CC'), ('C1-13', 'CC');",
+    "sql": "SELECT b.pnr, s.seat_no, s.class\nFROM booking b\nJOIN seat s ON s.seat_no = b.seat_no"
+  }
+}

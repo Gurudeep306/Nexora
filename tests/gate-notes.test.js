@@ -124,6 +124,33 @@ test('internal planning notes (_outline.md, _plan.md) are skipped; other stray f
   assert.match(e, /expected _meta\.json, viz\/ or NN-chapter-slug\/ directories only/);
 });
 
+test("a chapter can show another subject's lessons: listed with their subject, one address and one progress", async () => {
+  const content = scratch(LESSON);
+  const host = (shared, status) => {
+    fs.mkdirSync(path.join(content, 'hst', '01-borrowed'), { recursive: true });
+    fs.writeFileSync(path.join(content, 'hst', '_meta.json'), JSON.stringify({ title: 'Host', order: 2, icon: 'binary', color: 'info', description: 'Shows a lesson of tst.', status }));
+    fs.writeFileSync(path.join(content, 'hst', '01-borrowed', '_meta.json'), JSON.stringify({ title: 'Borrowed', shared }));
+    return build({ content });
+  };
+  const r = await host(['tst/alpha', 'tst/later'], 'draft');
+  assert.deepEqual(r.errors, []);
+  assert.ok(r.warnings.some((w) => /shared lesson "tst\/later" does not exist/.test(w)), 'a lesson still being written is left out with a warning');
+  const doc = JSON.parse(r.outputs.get('hst.json'));
+  assert.deepEqual(doc.chapters[0].shared, ['tst/alpha']);
+  assert.match((await host(['tst/alpha', 'tst/later'], 'published')).errors.join('\n'), /"tst\/later" does not exist/);
+  assert.match((await host(['tst/alpha', 'tst/alpha'], 'draft')).errors.join('\n'), /shared twice/);
+
+  const { shareLessons } = require('../src/routes/gate-notes');
+  const card = () => ({ lessonCount: 0, est_minutes: 0 });
+  const subjects = new Map([
+    ['tst', { card: card(), tree: { chapters: [{ id: '01-basics', lessons: [{ id: 'alpha', title: 'Alpha', est_minutes: 5 }] }] } }],
+    ['hst', { card: card(), tree: { chapters: [{ id: '01-borrowed', lessons: [], shared: ['tst/alpha'] }] } }],
+  ]);
+  assert.deepEqual([...shareLessons(subjects)], [['tst/alpha', ['hst']]]);
+  assert.deepEqual(subjects.get('hst').tree.chapters[0].lessons, [{ id: 'alpha', title: 'Alpha', est_minutes: 5, subject: 'tst' }]);
+  assert.deepEqual(subjects.get('hst').card, { lessonCount: 1, est_minutes: 5 });
+});
+
 test(':::lab embeds a known Live Lab; unknown labs, tabs and content are reported', async () => {
   const r = await build({ content: scratch(`${LESSON}\n:::lab{#lab-bench lab="gate-bench" tab="sets" depth="standard"}\n:::\n`) });
   assert.deepEqual(r.errors, []);
@@ -446,7 +473,7 @@ test('API', async (t) => {
     assert.equal(h.note, 'base');
     // Long fields are cut to size, not rejected.
     const long = await call('POST', `${base}/dl/place-value`, ana, { quote: 'q'.repeat(5000), prefix: 'p'.repeat(200) });
-    assert.equal(long.body.highlight.quote.length, 1000);
+    assert.equal(long.body.highlight.quote.length, 4000);
     assert.equal(long.body.highlight.prefix.length, 64);
 
     const mine = await call('GET', `${base}?subject=dl&lesson=place-value`, ana);
@@ -466,6 +493,30 @@ test('API', async (t) => {
     assert.equal((await call('DELETE', `${base}/${h.id}`, ana)).status, 200);
     assert.equal((await call('DELETE', `${base}/${h.id}`, ana)).status, 404);
     assert.equal((await call('GET', base, ana)).body.highlights.length, 1);
+  });
+
+  await t.test('highlights work in every course and on every page, with their own name and address', async () => {
+    const base = '/api/gate/me/highlights';
+    const learn = `${base}/${encodeURIComponent('learn:pl-loops')}/first-loop`;
+    const place = { courseTitle: 'Loops', lessonTitle: 'Your first loop', href: '/learn/languages/pl-loops/first-loop' };
+    const made = await call('POST', learn, ben, { quote: 'doubles every day', ...place });
+    assert.equal(made.status, 200);
+    assert.equal(made.body.highlight.href, place.href);
+    assert.equal((await call('POST', `${base}/eng/02-01`, ben, { quote: 'a refresh', courseTitle: 'How Software Works', lessonTitle: 'Refresh', href: '/engineering/02-01-refresh-warning' })).status, 200);
+    const page = `${base}/page/${encodeURIComponent('/gate/questions')}`;
+    assert.equal((await call('POST', page, ben, { quote: 'Consider a system', lessonTitle: 'Practice', href: '/gate/practice?ids=cse-2024-1-q37' })).status, 200);
+    // Back again on the next visit, only on their own page, only for their owner.
+    const mine = await call('GET', `${base}?subject=${encodeURIComponent('learn:pl-loops')}&lesson=first-loop`, ben);
+    assert.deepEqual(mine.body.highlights.map((h) => [h.quote, h.subjectTitle, h.lessonTitle]), [['doubles every day', 'Loops', 'Your first loop']]);
+    assert.equal((await call('GET', `${base}?subject=page&lesson=${encodeURIComponent('/gate/questions')}`, ben)).body.highlights.length, 1);
+    assert.equal((await call('GET', base, ben)).body.highlights.length, 3);
+    assert.equal((await call('GET', `${base}?subject=page`, ana)).body.highlights.length, 0);
+    // An address must be on this site; a lesson id must look like one.
+    for (const href of [undefined, '', 'https://evil.example', '//evil.example', '/\\\\evil.example', 'javascript:alert(1)', '/a b']) {
+      assert.equal((await call('POST', page, ben, { quote: 'x', href })).status, 400, String(href));
+    }
+    assert.equal((await call('POST', `${base}/eng/nope`, ben, { quote: 'x', href: '/engineering' })).status, 404);
+    assert.equal((await call('POST', `${base}/${encodeURIComponent('learn:No Good')}/p`, ben, { quote: 'x', href: '/learn' })).status, 404);
   });
 });
 

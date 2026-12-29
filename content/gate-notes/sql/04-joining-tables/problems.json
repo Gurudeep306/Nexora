@@ -1,85 +1,85 @@
 [
  {
   "id": "nx-sql-04-01-s01",
-  "title": "The exam notice",
+  "title": "Who travels when?",
   "level": "easy",
-  "db": "college",
+  "db": "railway",
   "tags": [
    "Two tables"
   ],
-  "ask": "Print the `name` of each student and the `building` of the student's department. A student without a department is left out.",
+  "ask": "Print the `name` of the passenger and the `day` for **every booking**, whatever its status.",
   "hints": [
-   "Which table holds the building? Which column of `student` leads there?",
-   "The bridge is `dept_id`: it stands in both tables."
+   "Which table holds the day? Which column of `booking` leads to the name?",
+   "The bridge is `pid`: it stands in both tables."
   ],
   "solutions": [
    {
-    "sql": "SELECT s.name, d.building\nFROM student s\nJOIN department d ON d.dept_id = s.dept_id;",
+    "sql": "SELECT p.name, b.day\nFROM booking b\nJOIN passenger p ON p.pid = b.pid;",
     "name": "JOIN … ON"
    },
    {
-    "sql": "SELECT s.name, d.building\nFROM student s, department d\nWHERE d.dept_id = s.dept_id;",
+    "sql": "SELECT p.name, b.day\nFROM booking b, passenger p\nWHERE p.pid = b.pid;",
     "name": "Comma and WHERE",
     "note": "The older way. It gives the same rows."
    }
   ],
   "wrong": [
    {
-    "sql": "SELECT s.name, d.building FROM student s, department d",
-    "why": "Nothing connects the two tables, so every student stands beside every building. Write the condition with `dept_id`."
+    "sql": "SELECT p.name, b.day FROM booking b, passenger p",
+    "why": "Nothing connects the two tables, so every booking stands beside every passenger. Write the condition with `pid`."
    },
    {
-    "sql": "SELECT s.name, building FROM student s NATURAL JOIN department",
-    "why": "`NATURAL JOIN` compares **every** column name that both tables have. Here that is `dept_id`, but also `name`: no student is called like a department."
+    "sql": "SELECT DISTINCT p.name, b.day FROM booking b JOIN passenger p ON p.pid = b.pid",
+    "why": "Two passengers are called Ravi Kumar, and both travel on 15 January. `DISTINCT` makes one line of them."
    },
    {
-    "sql": "SELECT DISTINCT s.name, d.building FROM student s JOIN department d ON d.dept_id = s.dept_id",
-    "why": "Two students of one department may have the same name. `DISTINCT` makes one line of them."
+    "sql": "SELECT p.name, b.day FROM booking b JOIN passenger p ON p.pid = b.pid WHERE b.status = 'CNF'",
+    "why": "The question asks for every booking. Yours leaves out the waiting and the cancelled ones."
    }
   ],
   "cases": [
    {
-    "name": "two students called Asha in one department",
-    "sql": "INSERT INTO student VALUES (20, 'Asha', 'CS', 1, 7.0);"
+    "name": "a passenger with two bookings on one day",
+    "sql": "INSERT INTO booking VALUES (4120, 3, 29311, '2027-01-16', NULL, 'WL');"
    },
    {
-    "name": "nobody has a department",
-    "sql": "UPDATE student SET dept_id = NULL;"
+    "name": "nobody has booked anything",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
    }
   ]
  },
  {
   "id": "nx-sql-04-01-s02",
-  "title": "Who teaches what?",
+  "title": "Where does the train go?",
   "level": "easy",
-  "db": "college",
+  "db": "railway",
   "tags": [
    "Two tables"
   ],
-  "ask": "Print the `title` of each course and the `name` of the teacher who gives it. Courses without a teacher are left out.",
+  "ask": "Print `train_no`, the `name` of the train and the `city` where it **arrives**.",
   "hints": [
-   "A course says who gives it. In which column?",
-   "`course.dept_id` is the department that owns the course. That is not the teacher."
+   "A train names two stations. Which column is the end of the journey?",
+   "`station.code` is the key. Compare it with `to_code`."
   ],
   "solutions": [
    {
-    "sql": "SELECT c.title, t.name\nFROM course c\nJOIN teacher t ON t.teacher_id = c.teacher_id;"
+    "sql": "SELECT t.train_no, t.name, s.city\nFROM train t\nJOIN station s ON s.code = t.to_code;"
    }
   ],
   "wrong": [
    {
-    "sql": "SELECT c.title, t.name FROM course c JOIN teacher t ON t.dept_id = c.dept_id",
-    "why": "You joined on `dept_id`. That finds every teacher of the department, not the one who gives the course."
+    "sql": "SELECT t.train_no, t.name, s.city FROM train t JOIN station s ON s.code = t.from_code",
+    "why": "You joined on `from_code`. That is the city where the train starts."
+   },
+   {
+    "sql": "SELECT t.train_no, s.name, s.city FROM train t JOIN station s ON s.code = t.to_code",
+    "why": "Both tables have a column `name`. You printed the name of the station."
    }
   ],
   "cases": [
    {
-    "name": "two teachers with one name",
-    "sql": "INSERT INTO teacher VALUES ('T9', 'Meera', 'EE', 50000, NULL); UPDATE course SET teacher_id = 'T9' WHERE course_id = 'C6';"
-   },
-   {
-    "name": "a teacher gives a course of another department",
-    "sql": "UPDATE course SET teacher_id = 'T3' WHERE course_id = 'C1';"
+    "name": "a train to Bhopal",
+    "sql": "INSERT INTO train VALUES (29500, 'Narmada Link', 'JP', 'BPL', '09:15', NULL);"
    }
   ]
  },
@@ -259,6 +259,1417 @@
    {
     "name": "an order on the day of joining",
     "sql": "INSERT INTO orders VALUES (21, 5, '2026-03-05', 'pending');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-02-s01",
+  "title": "The result sheet",
+  "level": "easy",
+  "db": "college",
+  "tags": [
+   "Three tables"
+  ],
+  "ask": "Print `name`, `title` and `marks` for every student in every course the student takes. Marks that are not known yet are printed as `NULL`.",
+  "hints": [
+   "Which table says who takes what?",
+   "Begin at `enrolled`. It has one arrow to `student` and one to `course`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT s.name, c.title, e.marks\nFROM enrolled e\nJOIN student s ON s.roll = e.roll\nJOIN course c ON c.course_id = e.course_id;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT s.name, c.title, e.marks FROM student s JOIN course c ON c.dept_id = s.dept_id JOIN enrolled e ON e.roll = s.roll",
+    "why": "You joined `student` and `course` on `dept_id`. That gives all courses of the department, not those the student takes."
+   },
+   {
+    "sql": "SELECT s.name, c.title, e.marks FROM student s JOIN enrolled e ON e.roll = s.roll JOIN course c ON c.course_id = e.course_id WHERE e.marks IS NOT NULL",
+    "why": "A row without marks belongs in the list too: the student takes the course."
+   },
+   {
+    "sql": "SELECT s.name, c.title, e.marks FROM student s JOIN enrolled e ON e.roll = s.roll, course c",
+    "why": "`course` is connected to nothing, so every line stands beside every title."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a student takes a course of another department",
+    "sql": "INSERT INTO enrolled VALUES (6, 'C1', 50);"
+   },
+   {
+    "name": "nobody is enrolled",
+    "sql": "DELETE FROM enrolled;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-02-s02",
+  "title": "What was in the parcel?",
+  "level": "medium",
+  "db": "shop",
+  "tags": [
+   "Four tables"
+  ],
+  "ask": "Print `name` of the customer, `product` (the name of the product) and `qty` for every line of every order that was **delivered**.",
+  "hints": [
+   "The status stands in `orders`, the pieces in `item`.",
+   "Path: `customer`, `orders`, `item`, `product`. That makes three conditions.",
+   "Two columns are called `name`. Give one another heading."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT c.name, p.name AS product, i.qty\nFROM customer c\nJOIN orders o ON o.customer_id = c.customer_id\nJOIN item i ON i.order_id = o.order_id\nJOIN product p ON p.product_id = i.product_id\nWHERE o.status = 'delivered';"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT c.name, p.name AS product, i.qty FROM customer c JOIN orders o ON o.customer_id = c.customer_id JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id",
+    "why": "Returned and pending orders are in your list as well. Filter on `status`."
+   },
+   {
+    "sql": "SELECT DISTINCT c.name, p.name AS product, i.qty FROM customer c JOIN orders o ON o.customer_id = c.customer_id JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id WHERE o.status = 'delivered'",
+    "why": "A customer may order the same thing twice in the same number. Each line of an order is asked for, so nothing may be merged."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the same line in two orders",
+    "sql": "INSERT INTO orders VALUES (30, 1, '2026-03-20', 'delivered'); INSERT INTO item VALUES (30, 1, 10);"
+   },
+   {
+    "name": "everything was returned",
+    "sql": "UPDATE orders SET status = 'returned';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-02-s03",
+  "title": "Taught in Block A",
+  "level": "medium",
+  "db": "college",
+  "tags": [
+   "Four tables",
+   "DISTINCT"
+  ],
+  "ask": "Print the `title` of each course whose **teacher** belongs to a department in **Block A**, together with the teacher's `name`.",
+  "hints": [
+   "The building belongs to a department. To whose department: that of the course, or that of the teacher?",
+   "Path: `course`, `teacher`, `department`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT c.title, t.name\nFROM course c\nJOIN teacher t ON t.teacher_id = c.teacher_id\nJOIN department d ON d.dept_id = t.dept_id\nWHERE d.building = 'Block A';"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT c.title, t.name FROM course c JOIN teacher t ON t.teacher_id = c.teacher_id JOIN department d ON d.dept_id = c.dept_id WHERE d.building = 'Block A'",
+    "why": "You took the department that owns the course. The question asks for the department of the teacher."
+   },
+   {
+    "sql": "SELECT c.title, t.name FROM course c JOIN teacher t ON t.dept_id = c.dept_id JOIN department d ON d.dept_id = t.dept_id WHERE d.building = 'Block A'",
+    "why": "`dept_id` finds all teachers of the department. The one who gives the course is named by `teacher_id`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a teacher gives a course of another department",
+    "sql": "UPDATE course SET teacher_id = 'T2' WHERE course_id = 'C4';"
+   },
+   {
+    "name": "the building is empty",
+    "sql": "UPDATE department SET building = 'Block E' WHERE dept_id = 'CS';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-02-s04",
+  "title": "Helping another department",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "Two roads"
+  ],
+  "ask": "Print `name` of the employee and `project` (the name of the project) for all work on a project that belongs to **another** department than the employee's own. Leave out employees and projects without a department.",
+  "hints": [
+   "The department stands at both ends of the path: in `emp` and in `project`.",
+   "Is a table `dept` needed at all? Compare the two numbers directly."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT e.name, p.name AS project\nFROM works_on w\nJOIN emp e ON e.emp_id = w.emp_id\nJOIN project p ON p.project_id = w.project_id\nWHERE p.dept_id <> e.dept_id;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT e.name, p.name AS project FROM works_on w JOIN emp e ON e.emp_id = w.emp_id JOIN project p ON p.dept_id <> e.dept_id",
+    "why": "The project is not tied to `works_on`. You pair each employee with every project of other departments, whether they work on it or not."
+   },
+   {
+    "sql": "SELECT e.name, p.name AS project FROM works_on w JOIN emp e ON e.emp_id = w.emp_id JOIN project p ON p.project_id = w.project_id WHERE p.dept_id = e.dept_id",
+    "why": "These are the projects of the own department. Turn the comparison round."
+   },
+   {
+    "sql": "SELECT e.name, p.name AS project FROM works_on w JOIN emp e ON e.emp_id = w.emp_id JOIN project p ON p.project_id = w.project_id WHERE p.dept_id IS DISTINCT FROM e.dept_id",
+    "why": "`IS DISTINCT FROM` also takes a missing department for another one. The question leaves those out."
+   }
+  ],
+  "cases": [
+   {
+    "name": "somebody without a department, and a project without one",
+    "sql": "INSERT INTO works_on VALUES (10, 100, 5), (2, 103, 5);"
+   },
+   {
+    "name": "everybody stays at home",
+    "sql": "DELETE FROM works_on WHERE emp_id = 8;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-02-s05",
+  "title": "Home and class",
+  "level": "hard",
+  "db": "college",
+  "tags": [
+   "One table twice"
+  ],
+  "ask": "For every student and course: print `name`, `home` (the building of the student's department) and `class` (the building of the department that owns the course), but only where the two buildings **differ**. One row for each enrolment.",
+  "hints": [
+   "Two buildings in one row: how often do you need `department`?",
+   "Write `department ds` and `department dc`, and tie each to its own owner."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT s.name, ds.building AS home, dc.building AS class\nFROM enrolled e\nJOIN student s ON s.roll = e.roll\nJOIN course c ON c.course_id = e.course_id\nJOIN department ds ON ds.dept_id = s.dept_id\nJOIN department dc ON dc.dept_id = c.dept_id\nWHERE ds.building <> dc.building;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT s.name, ds.building AS home, dc.building AS class FROM enrolled e JOIN student s ON s.roll = e.roll JOIN course c ON c.course_id = e.course_id JOIN department ds ON ds.dept_id = s.dept_id JOIN department dc ON dc.dept_id = c.dept_id WHERE s.dept_id <> c.dept_id",
+    "why": "Two departments can share a building. Compare the buildings, as the question says."
+   },
+   {
+    "sql": "SELECT DISTINCT s.name, ds.building AS home, dc.building AS class FROM enrolled e JOIN student s ON s.roll = e.roll JOIN course c ON c.course_id = e.course_id JOIN department ds ON ds.dept_id = s.dept_id JOIN department dc ON dc.dept_id = c.dept_id WHERE ds.building <> dc.building",
+    "why": "Two courses in the same building are two rows. `DISTINCT` makes one of them."
+   },
+   {
+    "sql": "SELECT s.name, d.building AS home, d.building AS class FROM enrolled e JOIN student s ON s.roll = e.roll JOIN course c ON c.course_id = e.course_id JOIN department d ON d.dept_id = s.dept_id OR d.dept_id = c.dept_id WHERE s.dept_id <> c.dept_id",
+    "why": "With one copy of `department` a row can hold one building only."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two departments in one building",
+    "sql": "UPDATE department SET building = 'Block A' WHERE dept_id = 'EE'; INSERT INTO enrolled VALUES (4, 'C1', 60);"
+   },
+   {
+    "name": "two courses in the same other building",
+    "sql": "INSERT INTO enrolled VALUES (3, 'C2', 66);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-02-s06",
+  "title": "Students of Meera",
+  "level": "medium",
+  "db": "college",
+  "tags": [
+   "DISTINCT"
+  ],
+  "ask": "Print `roll` and `name` of the students who take **at least one** course given by the teacher called **Meera**. Each student comes once.",
+  "hints": [
+   "Path: `student`, `enrolled`, `course`, `teacher`.",
+   "A student with two of these courses is in the join twice."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT DISTINCT s.roll, s.name\nFROM student s\nJOIN enrolled e ON e.roll = s.roll\nJOIN course c ON c.course_id = e.course_id\nJOIN teacher t ON t.teacher_id = c.teacher_id\nWHERE t.name = 'Meera';",
+    "name": "Join and DISTINCT"
+   },
+   {
+    "sql": "SELECT roll, name\nFROM student\nWHERE roll IN (SELECT e.roll\n               FROM enrolled e\n               JOIN course c ON c.course_id = e.course_id\n               JOIN teacher t ON t.teacher_id = c.teacher_id\n               WHERE t.name = 'Meera');",
+    "name": "With IN",
+    "note": "The outer query reads each student once, so nothing has to be tidied up. More on this in the chapter on queries inside queries."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT s.roll, s.name FROM student s JOIN enrolled e ON e.roll = s.roll JOIN course c ON c.course_id = e.course_id JOIN teacher t ON t.teacher_id = c.teacher_id WHERE t.name = 'Meera'",
+    "why": "A student with two courses of Meera is printed twice."
+   },
+   {
+    "sql": "SELECT DISTINCT s.roll, s.name FROM student s JOIN enrolled e ON e.roll = s.roll JOIN course c ON c.course_id = e.course_id JOIN teacher t ON t.dept_id = c.dept_id WHERE t.name = 'Meera'",
+    "why": "`dept_id` finds every course of Meera's department. The courses Meera gives are named by `teacher_id`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two students with one name",
+    "sql": "INSERT INTO enrolled VALUES (7, 'C1', 40);"
+   },
+   {
+    "name": "Meera gives no course",
+    "sql": "UPDATE course SET teacher_id = 'T2' WHERE teacher_id = 'T1';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-02-s07",
+  "title": "Cities that buy stationery",
+  "level": "hard",
+  "db": "shop",
+  "tags": [
+   "DISTINCT",
+   "NULL"
+  ],
+  "ask": "Print each `city` from which a product of the category **Stationery** was ordered and the order was **not returned**. Each city once. A customer without a city is left out.",
+  "hints": [
+   "Four tables: the city stands at one end of the path, the category at the other.",
+   "`DISTINCT` keeps one `NULL`. How do you remove it?"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT DISTINCT c.city\nFROM customer c\nJOIN orders o ON o.customer_id = c.customer_id\nJOIN item i ON i.order_id = o.order_id\nJOIN product p ON p.product_id = i.product_id\nWHERE p.category = 'Stationery'\n  AND o.status <> 'returned'\n  AND c.city IS NOT NULL;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT DISTINCT c.city FROM customer c JOIN orders o ON o.customer_id = c.customer_id JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id WHERE p.category = 'Stationery' AND o.status <> 'returned'",
+    "why": "For `DISTINCT` all `NULL`s are one value, and it stays in the list. Ask for `city IS NOT NULL`."
+   },
+   {
+    "sql": "SELECT c.city FROM customer c JOIN orders o ON o.customer_id = c.customer_id JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id WHERE p.category = 'Stationery' AND o.status <> 'returned' AND c.city IS NOT NULL",
+    "why": "A city comes once for each line of an order. Each city is asked for once."
+   },
+   {
+    "sql": "SELECT DISTINCT c.city FROM customer c JOIN orders o ON o.customer_id = c.customer_id JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id WHERE p.category = 'Stationery' AND o.status = 'delivered' AND c.city IS NOT NULL",
+    "why": "“Not returned” also holds for a pending order."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a customer without a city buys a pen",
+    "sql": "INSERT INTO item VALUES (7, 1, 1);"
+   },
+   {
+    "name": "a pending order from Chennai",
+    "sql": "INSERT INTO orders VALUES (31, 5, '2026-03-21', 'pending'); INSERT INTO item VALUES (31, 2, 1);"
+   },
+   {
+    "name": "a returned order from Chennai",
+    "sql": "INSERT INTO orders VALUES (32, 5, '2026-03-21', 'returned'); INSERT INTO item VALUES (32, 2, 1);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-03-s01",
+  "title": "Course list with gaps",
+  "level": "easy",
+  "db": "college",
+  "tags": [
+   "LEFT JOIN"
+  ],
+  "ask": "Print the `title` of **every** course and the name of its teacher as `teacher`. A course without a teacher gets `NULL`.",
+  "hints": [
+   "Which table must be complete? Put it first.",
+   "`FROM course c LEFT JOIN teacher t ON …`"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT c.title, t.name AS teacher\nFROM course c\nLEFT JOIN teacher t ON t.teacher_id = c.teacher_id;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT c.title, t.name AS teacher FROM course c JOIN teacher t ON t.teacher_id = c.teacher_id",
+    "why": "A course without a teacher is missing. An inner join writes only pairs."
+   },
+   {
+    "sql": "SELECT c.title, t.name AS teacher FROM course c RIGHT JOIN teacher t ON t.teacher_id = c.teacher_id",
+    "why": "You kept all teachers instead of all courses."
+   },
+   {
+    "sql": "SELECT c.title, t.name AS teacher FROM course c FULL JOIN teacher t ON t.teacher_id = c.teacher_id",
+    "why": "`FULL JOIN` also adds teachers without a course. The question asks for courses only."
+   }
+  ],
+  "cases": [
+   {
+    "name": "nobody teaches anything",
+    "sql": "UPDATE course SET teacher_id = NULL;"
+   },
+   {
+    "name": "every course has a teacher, one teacher has none",
+    "sql": "UPDATE course SET teacher_id = 'T4' WHERE course_id = 'C6';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-03-s02",
+  "title": "Departments and projects",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "FULL JOIN"
+  ],
+  "ask": "Print `dept` (name of the department) and `project` (name of the project). **Every** department and **every** project must be there, also those without a partner.",
+  "hints": [
+   "Two tables must be complete.",
+   "Both name columns are called `name`. Give them headings."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT d.name AS dept, p.name AS project\nFROM dept d\nFULL JOIN project p ON p.dept_id = d.dept_id;",
+    "name": "FULL JOIN"
+   },
+   {
+    "sql": "SELECT d.name AS dept, p.name AS project\nFROM dept d\nLEFT JOIN project p ON p.dept_id = d.dept_id\nUNION ALL\nSELECT NULL, p.name\nFROM project p\nLEFT JOIN dept d ON d.dept_id = p.dept_id\nWHERE d.dept_id IS NULL;",
+    "name": "LEFT JOIN and UNION ALL",
+    "note": "For MySQL, which has no `FULL JOIN`. The second half adds only the projects without a department, so no pair is written twice."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT d.name AS dept, p.name AS project FROM dept d LEFT JOIN project p ON p.dept_id = d.dept_id",
+    "why": "A project without a department is missing."
+   },
+   {
+    "sql": "SELECT d.name AS dept, p.name AS project FROM dept d RIGHT JOIN project p ON p.dept_id = d.dept_id",
+    "why": "Departments without a project are missing."
+   },
+   {
+    "sql": "SELECT d.name AS dept, p.name AS project FROM dept d LEFT JOIN project p ON p.dept_id = d.dept_id UNION SELECT d.name, p.name FROM dept d RIGHT JOIN project p ON p.dept_id = d.dept_id",
+    "why": "`UNION` merges equal rows. Two projects of a department with the same name become one."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two projects with the same name",
+    "sql": "INSERT INTO project VALUES (104, 'Search', 10);"
+   },
+   {
+    "name": "there are no projects",
+    "sql": "DELETE FROM works_on; DELETE FROM project;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-03-s03",
+  "title": "Customers who never ordered",
+  "level": "easy",
+  "db": "shop",
+  "tags": [
+   "Who has none"
+  ],
+  "ask": "Print the `name` of every customer who has **never** placed an order.",
+  "hints": [
+   "First make the list of all customers with their orders, if any.",
+   "Then keep the rows where nothing was found."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT c.name\nFROM customer c\nLEFT JOIN orders o ON o.customer_id = c.customer_id\nWHERE o.order_id IS NULL;",
+    "name": "LEFT JOIN"
+   },
+   {
+    "sql": "SELECT c.name\nFROM customer c\nWHERE NOT EXISTS (SELECT 1\n                  FROM orders o\n                  WHERE o.customer_id = c.customer_id);",
+    "name": "NOT EXISTS",
+    "note": "The same question in other words. More in the chapter on queries inside queries."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT c.name FROM customer c JOIN orders o ON o.customer_id = c.customer_id WHERE o.order_id IS NULL",
+    "why": "An inner join has no empty rows, so there is nothing to find."
+   },
+   {
+    "sql": "SELECT c.name FROM customer c LEFT JOIN orders o ON o.customer_id = c.customer_id AND o.status = 'delivered' WHERE o.order_id IS NULL",
+    "why": "A returned or pending order is an order too."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two customers without an order",
+    "sql": "INSERT INTO customer VALUES (6, 'Farah', 'Pune', '2026-03-20');"
+   },
+   {
+    "name": "everybody has ordered",
+    "sql": "INSERT INTO orders VALUES (30, 5, '2026-03-21', 'pending');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-03-s04",
+  "title": "No project, but a department",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "Who has none",
+   "Three tables"
+  ],
+  "ask": "Print `name` of the employee and `dept` (the name of the department) for all employees who work on **no** project. If the employee has no department, print `NULL`.",
+  "hints": [
+   "Two different things may be missing: the project, and the department.",
+   "Two `LEFT JOIN`s. Only one of them gets an `IS NULL`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT e.name, d.name AS dept\nFROM emp e\nLEFT JOIN dept d ON d.dept_id = e.dept_id\nLEFT JOIN works_on w ON w.emp_id = e.emp_id\nWHERE w.emp_id IS NULL;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT e.name, d.name AS dept FROM emp e JOIN dept d ON d.dept_id = e.dept_id LEFT JOIN works_on w ON w.emp_id = e.emp_id WHERE w.emp_id IS NULL",
+    "why": "An employee without a department is lost in the first join."
+   },
+   {
+    "sql": "SELECT e.name, d.name AS dept FROM emp e LEFT JOIN dept d ON d.dept_id = e.dept_id LEFT JOIN works_on w ON w.emp_id = e.emp_id",
+    "why": "This is the whole list, also with those who have a project."
+   },
+   {
+    "sql": "SELECT e.name, d.name AS dept FROM emp e LEFT JOIN dept d ON d.dept_id = e.dept_id LEFT JOIN project p ON p.dept_id = d.dept_id WHERE p.project_id IS NULL",
+    "why": "You looked for projects of the department. Who works on what stands in `works_on`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "nobody works",
+    "sql": "DELETE FROM works_on;"
+   },
+   {
+    "name": "the one without a department gets a project",
+    "sql": "INSERT INTO works_on VALUES (10, 103, 5);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-03-s05",
+  "title": "Everybody, with marks in Databases",
+  "level": "medium",
+  "db": "college",
+  "tags": [
+   "ON or WHERE"
+  ],
+  "ask": "Print `roll`, `name` and `marks` in course `C1` for **every** student. Whoever does not take `C1` gets `NULL`.",
+  "hints": [
+   "How many rows must the answer have?",
+   "Is “C1” about who is on the list, or about what stands beside the name?"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT s.roll, s.name, e.marks\nFROM student s\nLEFT JOIN enrolled e ON e.roll = s.roll\n                    AND e.course_id = 'C1';"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT s.roll, s.name, e.marks FROM student s LEFT JOIN enrolled e ON e.roll = s.roll WHERE e.course_id = 'C1'",
+    "why": "`WHERE` throws out the students who were kept with `NULL`."
+   },
+   {
+    "sql": "SELECT s.roll, s.name, e.marks FROM student s LEFT JOIN enrolled e ON e.roll = s.roll WHERE e.course_id = 'C1' OR e.course_id IS NULL",
+    "why": "A student who takes only other courses is neither `C1` nor `NULL`."
+   },
+   {
+    "sql": "SELECT s.roll, s.name, e.marks FROM student s LEFT JOIN enrolled e ON e.roll = s.roll",
+    "why": "Here everybody is listed with the marks in all courses."
+   }
+  ],
+  "cases": [
+   {
+    "name": "nobody takes C1",
+    "sql": "DELETE FROM enrolled WHERE course_id = 'C1';"
+   },
+   {
+    "name": "marks in C1 are not known yet",
+    "sql": "INSERT INTO enrolled VALUES (4, 'C1', NULL);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-03-s06",
+  "title": "Who does not take Databases?",
+  "level": "hard",
+  "db": "college",
+  "tags": [
+   "ON or WHERE",
+   "Who has none"
+  ],
+  "ask": "Print `roll` and `name` of the students who do **not** take the course with the title **Databases**. Do not write its code `C1` into the query.",
+  "hints": [
+   "`course_id <> 'C1'` is not the answer: a student can take Databases and something else.",
+   "Look for a partner who is exactly an enrolment in Databases. Then keep those who found none.",
+   "`LEFT JOIN (enrolled e JOIN course c ON …) ON …` joins the pair in brackets first."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT s.roll, s.name\nFROM student s\nLEFT JOIN (enrolled e\n           JOIN course c ON c.course_id = e.course_id\n                        AND c.title = 'Databases')\n       ON e.roll = s.roll\nWHERE e.roll IS NULL;",
+    "name": "A join in brackets"
+   },
+   {
+    "sql": "SELECT roll, name\nFROM student\nWHERE roll NOT IN (SELECT e.roll\n                   FROM enrolled e\n                   JOIN course c ON c.course_id = e.course_id\n                   WHERE c.title = 'Databases');",
+    "name": "NOT IN",
+    "note": "Safe here: `roll` is part of the key of `enrolled`, so the list holds no `NULL`."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT DISTINCT s.roll, s.name FROM student s JOIN enrolled e ON e.roll = s.roll JOIN course c ON c.course_id = e.course_id WHERE c.title <> 'Databases'",
+    "why": "This finds students who take **some other** course. They may take Databases as well, and those without any course are missing."
+   },
+   {
+    "sql": "SELECT s.roll, s.name FROM student s LEFT JOIN enrolled e ON e.roll = s.roll LEFT JOIN course c ON c.course_id = e.course_id AND c.title = 'Databases' WHERE c.course_id IS NULL",
+    "why": "Now every enrolment in another course is a row without Databases. Asha is printed for Networks, although Asha takes Databases too."
+   }
+  ],
+  "cases": [
+   {
+    "name": "everybody takes Databases",
+    "sql": "INSERT INTO enrolled VALUES (4, 'C1', 50), (6, 'C1', 50), (7, 'C1', 50), (8, 'C1', NULL);"
+   },
+   {
+    "name": "nobody takes a course",
+    "sql": "DELETE FROM enrolled;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-03-s07",
+  "title": "Students in each department",
+  "level": "medium",
+  "db": "college",
+  "tags": [
+   "Zero in a count"
+  ],
+  "ask": "Print the `name` of every department and the number of its students as `students`. A department without students gets `0`.",
+  "hints": [
+   "Keep the departments with `LEFT JOIN`.",
+   "What do you count: rows, or students?"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT d.name, count(s.roll) AS students\nFROM department d\nLEFT JOIN student s ON s.dept_id = d.dept_id\nGROUP BY d.dept_id, d.name;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT d.name, count(*) AS students FROM department d LEFT JOIN student s ON s.dept_id = d.dept_id GROUP BY d.name",
+    "why": "Chemistry gets 1. `count(*)` counts the empty row as well."
+   },
+   {
+    "sql": "SELECT d.name, count(s.roll) AS students FROM department d JOIN student s ON s.dept_id = d.dept_id GROUP BY d.name",
+    "why": "A department without students is missing. It should be there with 0."
+   }
+  ],
+  "cases": [
+   {
+    "name": "no students at all",
+    "sql": "DELETE FROM enrolled; DELETE FROM student;"
+   },
+   {
+    "name": "a new, empty department",
+    "sql": "INSERT INTO department VALUES ('CE', 'Civil', 'Block E');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-03-s08",
+  "title": "Pieces delivered",
+  "level": "hard",
+  "db": "shop",
+  "tags": [
+   "Zero in a count",
+   "ON or WHERE"
+  ],
+  "ask": "Print the `name` of every product and `pieces`, the number of pieces in orders with the status **delivered**. A product that was never delivered gets `0`.",
+  "hints": [
+   "The status is two joins away from the product.",
+   "Put `item` and `orders` in brackets, so that only delivered lines are partners at all.",
+   "The sum of nothing is `NULL`, not 0."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT p.name, coalesce(sum(i.qty), 0) AS pieces\nFROM product p\nLEFT JOIN (item i\n           JOIN orders o ON o.order_id = i.order_id\n                        AND o.status = 'delivered')\n       ON i.product_id = p.product_id\nGROUP BY p.product_id, p.name;",
+    "name": "A join in brackets"
+   },
+   {
+    "sql": "SELECT p.name,\n       coalesce(sum(CASE WHEN o.status = 'delivered' THEN i.qty END), 0) AS pieces\nFROM product p\nLEFT JOIN item i ON i.product_id = p.product_id\nLEFT JOIN orders o ON o.order_id = i.order_id\nGROUP BY p.product_id, p.name;",
+    "name": "CASE inside sum",
+    "note": "All lines are joined, and `CASE` hands only the delivered pieces to `sum`."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT p.name, coalesce(sum(i.qty), 0) AS pieces FROM product p LEFT JOIN item i ON i.product_id = p.product_id LEFT JOIN orders o ON o.order_id = i.order_id AND o.status = 'delivered' GROUP BY p.product_id, p.name",
+    "why": "The pieces stand in `item`, and `item` was joined without looking at the status. Returned pieces are in the sum."
+   },
+   {
+    "sql": "SELECT p.name, coalesce(sum(i.qty), 0) AS pieces FROM product p LEFT JOIN item i ON i.product_id = p.product_id LEFT JOIN orders o ON o.order_id = i.order_id WHERE o.status = 'delivered' GROUP BY p.product_id, p.name",
+    "why": "`WHERE` removes the products without a delivered order before they are counted. They should get 0."
+   },
+   {
+    "sql": "SELECT p.name, sum(i.qty) AS pieces FROM product p LEFT JOIN (item i JOIN orders o ON o.order_id = i.order_id AND o.status = 'delivered') ON i.product_id = p.product_id GROUP BY p.product_id, p.name",
+    "why": "For a product without a delivery the sum is `NULL`. The question asks for 0."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a product nobody bought",
+    "sql": "INSERT INTO product VALUES (6, 'Clock', 'Home', 400);"
+   },
+   {
+    "name": "everything was returned",
+    "sql": "UPDATE orders SET status = 'returned';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-03-s09",
+  "title": "Trains that run empty",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Who has none",
+   "Two columns in ON"
+  ],
+  "ask": "A run is one train on one day. Print `train_no` and `day` of every run for which there is **no** booking at all.",
+  "hints": [
+   "The key of `run` has two columns. A booking names both.",
+   "`LEFT JOIN booking b ON … AND …`, then keep the rows without a partner."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT r.train_no, r.day\nFROM run r\nLEFT JOIN booking b ON b.train_no = r.train_no\n                   AND b.day = r.day\nWHERE b.pnr IS NULL;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT r.train_no, r.day FROM run r LEFT JOIN booking b ON b.train_no = r.train_no WHERE b.pnr IS NULL",
+    "why": "You compared only the train. A booking for the same train on another day is no partner."
+   },
+   {
+    "sql": "SELECT r.train_no, r.day FROM run r LEFT JOIN booking b ON b.train_no = r.train_no AND b.day = r.day WHERE b.seat_no IS NULL",
+    "why": "A waiting or cancelled booking has no seat, but it is a booking. Test the key, `pnr`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a second empty run",
+    "sql": "INSERT INTO run VALUES (29205, '2027-01-20', 2);"
+   },
+   {
+    "name": "nobody has booked anything",
+    "sql": "DELETE FROM payment; DELETE FROM booking;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-04-s01",
+  "title": "There and back",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "One table twice"
+  ],
+  "ask": "For every train that has a return train print `train_no`, `departs`, and the departure of the return train as `back_at`.",
+  "hints": [
+   "`return_no` names a row of the same table.",
+   "`FROM train t JOIN train b ON …`. Which column belongs to `t`, which to `b`?"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT t.train_no, t.departs, b.departs AS back_at\nFROM train t\nJOIN train b ON b.train_no = t.return_no;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT t.train_no, t.departs, b.departs AS back_at FROM train t LEFT JOIN train b ON b.train_no = t.return_no",
+    "why": "Trains without a return train are in your list. The question asks only for those that have one."
+   },
+   {
+    "sql": "SELECT t.train_no, t.departs, b.departs AS back_at FROM train t JOIN train b ON b.from_code = t.to_code AND b.to_code = t.from_code",
+    "why": "A train that goes the other way need not be the return train. That one is named by `return_no`."
+   },
+   {
+    "sql": "SELECT t.train_no, t.departs, b.departs AS back_at FROM train t JOIN train b ON b.return_no = t.train_no",
+    "why": "That finds the train whose return train is `t`. The two trains need not name each other."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a train back from Mumbai that is nobody's return train",
+    "sql": "INSERT INTO train VALUES (29418, 'Western Day', 'MMCT', 'NDLS', '09:00', NULL);"
+   },
+   {
+    "name": "only one direction names the other",
+    "sql": "UPDATE train SET return_no = NULL WHERE train_no = 29102;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-04-s02",
+  "title": "More than the manager",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "Managers"
+  ],
+  "ask": "Print `name` and `salary` of every employee who earns **more** than their own manager.",
+  "hints": [
+   "The two salaries stand in two rows of `emp`.",
+   "First put each employee beside the manager, then compare."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT e.name, e.salary\nFROM emp e\nJOIN emp m ON m.emp_id = e.manager_id\nWHERE e.salary > m.salary;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT m.name, m.salary FROM emp e JOIN emp m ON m.emp_id = e.manager_id WHERE e.salary > m.salary",
+    "why": "You print the manager. The question asks for the employee."
+   },
+   {
+    "sql": "SELECT e.name, e.salary FROM emp e JOIN emp m ON m.manager_id = e.emp_id WHERE e.salary > m.salary",
+    "why": "The roles are turned round: here `m` is somebody **below** `e`."
+   },
+   {
+    "sql": "SELECT e.name, e.salary FROM emp e JOIN emp m ON m.emp_id = e.manager_id WHERE e.salary >= m.salary",
+    "why": "Whoever earns the same does not earn more."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the same salary as the manager",
+    "sql": "UPDATE emp SET salary = 180000 WHERE emp_id = 4;"
+   },
+   {
+    "name": "nobody earns more",
+    "sql": "UPDATE emp SET salary = 100000 WHERE emp_id = 7;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-04-s03",
+  "title": "The manager's manager",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "Managers",
+   "LEFT JOIN"
+  ],
+  "ask": "Print the `name` of **every** employee and the name of the manager's manager as `second`. If there is none, print `NULL`.",
+  "hints": [
+   "Two steps up: how often is `emp` read?",
+   "Whoever has no manager must stay in the list after both joins."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT e.name, g.name AS second\nFROM emp e\nLEFT JOIN emp m ON m.emp_id = e.manager_id\nLEFT JOIN emp g ON g.emp_id = m.manager_id;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT e.name, g.name AS second FROM emp e JOIN emp m ON m.emp_id = e.manager_id JOIN emp g ON g.emp_id = m.manager_id",
+    "why": "Everybody without a second manager is missing."
+   },
+   {
+    "sql": "SELECT e.name, g.name AS second FROM emp e LEFT JOIN emp m ON m.emp_id = e.manager_id LEFT JOIN emp g ON g.emp_id = e.manager_id",
+    "why": "`g` is again the first manager. Go on from `m`, not from `e`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a longer chain",
+    "sql": "INSERT INTO emp VALUES (11, 'Kavya', 30, 9, 50000, '2024-01-02');"
+   },
+   {
+    "name": "nobody has a manager",
+    "sql": "UPDATE emp SET manager_id = NULL;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-04-s04",
+  "title": "From the same city",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "Pairs"
+  ],
+  "ask": "Print the names of all pairs of **different** passengers from the same city: `a`, `b` and `city`. Each pair comes once, the passenger with the smaller `pid` as `a`.",
+  "hints": [
+   "`FROM passenger a JOIN passenger b ON …`",
+   "Which condition keeps one of the two mirrored rows, and no row with itself?"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT a.name AS a, b.name AS b, a.city\nFROM passenger a\nJOIN passenger b ON b.city = a.city\n                AND a.pid < b.pid;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT a.name AS a, b.name AS b, a.city FROM passenger a JOIN passenger b ON b.city = a.city AND a.pid <> b.pid",
+    "why": "Every pair is there twice, once in each order."
+   },
+   {
+    "sql": "SELECT a.name AS a, b.name AS b, a.city FROM passenger a JOIN passenger b ON b.city = a.city AND a.name < b.name",
+    "why": "Two people can have the same name, and the order is not that of `pid`. Compare the keys."
+   },
+   {
+    "sql": "SELECT a.name AS a, b.name AS b, a.city FROM passenger a JOIN passenger b ON b.city = a.city",
+    "why": "Everybody is also paired with themselves."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two people with one name in one city",
+    "sql": "UPDATE passenger SET city = 'Delhi' WHERE pid = 2;"
+   },
+   {
+    "name": "everybody lives somewhere else",
+    "sql": "DELETE FROM payment; DELETE FROM booking; DELETE FROM passenger WHERE pid IN (2, 4, 5, 6);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-04-s05",
+  "title": "The same salary",
+  "level": "medium",
+  "db": "company",
+  "tags": [
+   "Pairs"
+  ],
+  "ask": "Find all pairs of employees of the **same department** with the **same salary**. Print `first`, `second` and `salary`, the smaller `emp_id` first.",
+  "hints": [
+   "Two things must be equal, and one must be smaller."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT a.name AS first, b.name AS second, a.salary\nFROM emp a\nJOIN emp b ON b.dept_id = a.dept_id\n          AND b.salary = a.salary\n          AND a.emp_id < b.emp_id;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT a.name AS first, b.name AS second, a.salary FROM emp a JOIN emp b ON b.salary = a.salary AND a.emp_id < b.emp_id",
+    "why": "The department must be the same too."
+   },
+   {
+    "sql": "SELECT a.name AS first, b.name AS second, a.salary FROM emp a JOIN emp b ON b.dept_id = a.dept_id AND b.salary = a.salary AND a.emp_id <> b.emp_id",
+    "why": "Each pair is there in both orders."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the same salary in two departments",
+    "sql": "UPDATE emp SET salary = 120000 WHERE emp_id = 9;"
+   },
+   {
+    "name": "three with one salary",
+    "sql": "UPDATE emp SET salary = 120000 WHERE emp_id = 2;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-04-s06",
+  "title": "Best paid, without max",
+  "level": "hard",
+  "db": "company",
+  "tags": [
+   "Pairs",
+   "Who has none"
+  ],
+  "ask": "Print `dept_id`, `name` and `salary` of the best paid employees of each department. Do not use `max`, only joins. If two share the first place, print both. Leave out employees without a department.",
+  "avoid": [
+   "max"
+  ],
+  "hints": [
+   "Look for colleagues of the same department who earn **more**.",
+   "Whoever finds nobody is the best. That is a `LEFT JOIN` with `IS NULL`.",
+   "An employee without a department finds nobody either."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT a.dept_id, a.name, a.salary\nFROM emp a\nLEFT JOIN emp b ON b.dept_id = a.dept_id\n               AND b.salary > a.salary\nWHERE b.emp_id IS NULL\n  AND a.dept_id IS NOT NULL;",
+    "name": "LEFT JOIN"
+   },
+   {
+    "sql": "SELECT dept_id, name, salary\nFROM (SELECT dept_id, name, salary,\n             rank() OVER (PARTITION BY dept_id ORDER BY salary DESC) AS place\n      FROM emp\n      WHERE dept_id IS NOT NULL) x\nWHERE place = 1;",
+    "name": "rank()",
+    "note": "A window function. It has a chapter of its own."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT a.dept_id, a.name, a.salary FROM emp a LEFT JOIN emp b ON b.dept_id = a.dept_id AND b.salary > a.salary WHERE b.emp_id IS NULL",
+    "why": "An employee without a department has no colleagues, and lands in your list."
+   },
+   {
+    "sql": "SELECT a.dept_id, a.name, a.salary FROM emp a LEFT JOIN emp b ON b.dept_id = a.dept_id AND b.salary >= a.salary WHERE b.emp_id IS NULL AND a.dept_id IS NOT NULL",
+    "why": "With `>=` everybody finds at least themselves. Nobody is left."
+   },
+   {
+    "sql": "SELECT a.dept_id, a.name, a.salary FROM emp a LEFT JOIN emp b ON b.salary > a.salary WHERE b.emp_id IS NULL AND a.dept_id IS NOT NULL",
+    "why": "You compared with the whole company, not with the own department."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two share the first place",
+    "sql": "UPDATE emp SET salary = 250000 WHERE emp_id = 2;"
+   },
+   {
+    "name": "a department with one employee",
+    "sql": "INSERT INTO emp VALUES (12, 'Lata', 40, 1, 70000, '2025-01-01');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-04-s07",
+  "title": "With one change",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Chains"
+  ],
+  "ask": "Print the connections with one change: `first` (number of the first train), `second` (number of the second) and `via` (code of the station of the change). Leave out ways that end where they began.",
+  "hints": [
+   "The second train starts where the first one ends.",
+   "`first` and `second` are two rows of `train`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT t1.train_no AS first, t2.train_no AS second, t1.to_code AS via\nFROM train t1\nJOIN train t2 ON t2.from_code = t1.to_code\nWHERE t2.to_code <> t1.from_code;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT t1.train_no AS first, t2.train_no AS second, t1.to_code AS via FROM train t1 JOIN train t2 ON t2.from_code = t1.to_code",
+    "why": "Ways straight back to the beginning are still there."
+   },
+   {
+    "sql": "SELECT t1.train_no AS first, t2.train_no AS second, t1.to_code AS via FROM train t1 JOIN train t2 ON t2.from_code = t1.to_code WHERE t2.train_no <> t1.return_no",
+    "why": "Another train can go back too, and `return_no` is `NULL` for some. Compare the stations."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a second train back to Delhi",
+    "sql": "INSERT INTO train VALUES (29111, 'Pink City Mail', 'JP', 'NDLS', '22:00', NULL);"
+   },
+   {
+    "name": "a train from Bhopal",
+    "sql": "INSERT INTO train VALUES (29501, 'Lake Express', 'BPL', 'NDLS', '08:00', NULL);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-04-s08",
+  "title": "Two courses before",
+  "level": "hard",
+  "db": "college",
+  "tags": [
+   "Chains",
+   "Five tables"
+  ],
+  "ask": "`prereq(course_id, needs_id)` says that a course needs another one first. Print the `title` of each course and, as `earlier`, the title of the course needed **two** steps before it.",
+  "hints": [
+   "Join `prereq` with itself for the two steps.",
+   "Each code then needs its title: `course` is read twice."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT c.title, e.title AS earlier\nFROM prereq p1\nJOIN prereq p2 ON p2.course_id = p1.needs_id\nJOIN course c ON c.course_id = p1.course_id\nJOIN course e ON e.course_id = p2.needs_id;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT c.title, e.title AS earlier FROM prereq p1 JOIN course c ON c.course_id = p1.course_id JOIN course e ON e.course_id = p1.needs_id",
+    "why": "That is one step only."
+   },
+   {
+    "sql": "SELECT c.title, e.title AS earlier FROM prereq p1 JOIN prereq p2 ON p2.needs_id = p1.needs_id JOIN course c ON c.course_id = p1.course_id JOIN course e ON e.course_id = p2.course_id",
+    "why": "This finds courses that need the same course. The second step begins where the first one ends."
+   }
+  ],
+  "cases": [
+   {
+    "name": "Algorithms needs something too",
+    "sql": "INSERT INTO prereq VALUES ('C3', 'C4');"
+   },
+   {
+    "name": "no prerequisites",
+    "sql": "DELETE FROM prereq;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-05-s01",
+  "title": "The price of each seat",
+  "level": "easy",
+  "db": "railway",
+  "tags": [
+   "USING"
+  ],
+  "ask": "Print `train_no`, `seat_no`, `class` and the `amount` of the fare for every seat.",
+  "hints": [
+   "What does the fare depend on? Look at the key of `fare`.",
+   "`USING` can hold more than one column."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT train_no, seat_no, class, amount\nFROM seat\nJOIN fare USING (train_no, class);",
+    "name": "USING"
+   },
+   {
+    "sql": "SELECT train_no, seat_no, class, amount\nFROM seat NATURAL JOIN fare;",
+    "name": "NATURAL JOIN",
+    "note": "Right today. A new column with the same name in both tables would change it."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT train_no, seat_no, seat.class, amount FROM seat JOIN fare USING (train_no)",
+    "why": "A train with two classes has two fares. Each of its seats comes twice."
+   },
+   {
+    "sql": "SELECT seat.train_no, seat_no, class, amount FROM seat JOIN fare USING (class)",
+    "why": "The fare also depends on the train."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a second class on a train",
+    "sql": "INSERT INTO fare VALUES (29205, '2A', 1900); INSERT INTO seat VALUES (29205, 'A1-1', '2A');"
+   },
+   {
+    "name": "a class without seats",
+    "sql": "INSERT INTO fare VALUES (29311, '3A', 800);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-05-s02",
+  "title": "A station in your city",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Shared names"
+  ],
+  "ask": "Print the `name` of each passenger and the `code` of every station in their city.",
+  "hints": [
+   "Which column means the same in both tables? And which only has the same name?"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT p.name, s.code\nFROM passenger p\nJOIN station s USING (city);",
+    "name": "USING"
+   },
+   {
+    "sql": "SELECT p.name, s.code\nFROM passenger p\nJOIN station s ON s.city = p.city;",
+    "name": "ON"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT name, code FROM passenger NATURAL JOIN station",
+    "why": "`name` is shared too: the passenger would have to be called like the station."
+   },
+   {
+    "sql": "SELECT p.name, s.code FROM passenger p LEFT JOIN station s USING (city)",
+    "why": "Passengers from a city without a station are in your list, with `NULL`."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two stations in one city",
+    "sql": "INSERT INTO station VALUES ('NZM', 'Hazrat Nizamuddin', 'Delhi');"
+   },
+   {
+    "name": "a passenger from elsewhere",
+    "sql": "UPDATE passenger SET city = 'Pune' WHERE pid = 1;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-05-s03",
+  "title": "The refund",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE cancelled (\n  pnr   integer PRIMARY KEY,\n  hours numeric NOT NULL\n);\nCREATE TABLE refund (\n  from_h  integer NOT NULL,\n  to_h    integer,\n  percent integer NOT NULL\n);\nINSERT INTO cancelled VALUES (4107, 18), (4110, 60), (4113, 30), (4102, 12), (4104, 3.5);\nINSERT INTO refund VALUES (0, 12, 0), (12, 24, 50), (24, 48, 75), (48, NULL, 100);",
+  "tags": [
+   "Range join"
+  ],
+  "ask": "Print `pnr` and `percent` for every cancelled ticket. A row of `refund` holds from `from_h` up to, but not including, `to_h`. The last row has no upper end: its `to_h` is `NULL`.",
+  "hints": [
+   "`c.hours >= r.from_h AND …`",
+   "`60 < NULL` is not true. Allow the open end with `OR`, and mind the brackets."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT c.pnr, r.percent\nFROM cancelled c\nJOIN refund r\n  ON c.hours >= r.from_h\n  AND (c.hours < r.to_h OR r.to_h IS NULL);"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT c.pnr, r.percent FROM cancelled c JOIN refund r ON c.hours >= r.from_h AND c.hours < r.to_h",
+    "why": "The tickets of the last row are missing: nothing is less than `NULL`."
+   },
+   {
+    "sql": "SELECT c.pnr, r.percent FROM cancelled c JOIN refund r ON c.hours BETWEEN r.from_h AND coalesce(r.to_h, 1000)",
+    "why": "A ticket exactly on an end finds two rows."
+   },
+   {
+    "sql": "SELECT c.pnr, r.percent FROM cancelled c JOIN refund r ON c.hours >= r.from_h AND c.hours < r.to_h OR r.to_h IS NULL",
+    "why": "`AND` binds before `OR`. Without brackets every ticket also finds the last row."
+   }
+  ],
+  "cases": [
+   {
+    "name": "exactly on every end",
+    "sql": "UPDATE cancelled SET hours = 24 WHERE pnr = 4113; UPDATE cancelled SET hours = 48 WHERE pnr = 4110;"
+   },
+   {
+    "name": "very early",
+    "sql": "INSERT INTO cancelled VALUES (4199, 2000);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-05-s04",
+  "title": "The price at that time",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE price (\n  item     text NOT NULL,\n  amount   integer NOT NULL,\n  from_day date NOT NULL,\n  to_day   date NOT NULL\n);\nCREATE TABLE sale (\n  sale_id integer PRIMARY KEY,\n  item    text NOT NULL,\n  day     date NOT NULL\n);\nINSERT INTO price VALUES\n  ('Lamp', 700, '2026-01-01', '2026-03-01'), ('Lamp', 750, '2026-03-01', '2027-01-01'),\n  ('Mug', 250, '2026-01-01', '2027-01-01');\nINSERT INTO sale VALUES\n  (1, 'Lamp', '2026-02-10'), (2, 'Lamp', '2026-03-01'), (3, 'Mug', '2026-03-01'), (4, 'Lamp', '2026-05-20');",
+  "tags": [
+   "Range join"
+  ],
+  "ask": "Print `sale_id`, `item` and the `amount` that was valid on the day of the sale. A price holds from `from_day` up to, but not including, `to_day`.",
+  "hints": [
+   "The item must be the same, and the day must lie in between.",
+   "Test the sale of 1 March."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT s.sale_id, s.item, p.amount\nFROM sale s\nJOIN price p\n  ON p.item = s.item\n  AND s.day >= p.from_day\n  AND s.day < p.to_day;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT s.sale_id, s.item, p.amount FROM sale s JOIN price p ON p.item = s.item AND s.day BETWEEN p.from_day AND p.to_day",
+    "why": "On the day of the change a sale finds the old price and the new one."
+   },
+   {
+    "sql": "SELECT s.sale_id, s.item, p.amount FROM sale s JOIN price p ON p.item = s.item",
+    "why": "Every sale finds all prices the item ever had."
+   },
+   {
+    "sql": "SELECT s.sale_id, s.item, p.amount FROM sale s JOIN price p ON s.day >= p.from_day AND s.day < p.to_day",
+    "why": "You also find the prices of other items."
+   }
+  ],
+  "cases": [
+   {
+    "name": "three prices",
+    "sql": "UPDATE price SET to_day = '2026-04-01' WHERE amount = 750; INSERT INTO price VALUES ('Lamp', 800, '2026-04-01', '2027-01-01');"
+   },
+   {
+    "name": "a sale on the first day",
+    "sql": "INSERT INTO sale VALUES (5, 'Mug', '2026-01-01');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-05-s05",
+  "title": "The total so far",
+  "level": "medium",
+  "db": "railway",
+  "tags": [
+   "Running total"
+  ],
+  "ask": "Print `pay_id`, `amount` and `so_far` for every payment: the sum of all payments up to this one, in the order of `pay_id`.",
+  "hints": [
+   "Join each payment with all that are not later.",
+   "The rows of one payment `a` form a group."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT a.pay_id, a.amount, sum(b.amount) AS so_far\nFROM payment a\nJOIN payment b ON b.pay_id <= a.pay_id\nGROUP BY a.pay_id, a.amount;",
+    "name": "a self join"
+   },
+   {
+    "sql": "SELECT pay_id, amount,\n       sum(amount) OVER (ORDER BY pay_id) AS so_far\nFROM payment;",
+    "name": "a window function",
+    "note": "One pass over the table. It has a chapter of its own."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT a.pay_id, a.amount, sum(b.amount) AS so_far FROM payment a JOIN payment b ON b.pay_id < a.pay_id GROUP BY a.pay_id, a.amount",
+    "why": "The payment itself is missing in its total, and the first one is lost."
+   },
+   {
+    "sql": "SELECT a.pay_id, a.amount, sum(a.amount) AS so_far FROM payment a JOIN payment b ON b.pay_id <= a.pay_id GROUP BY a.pay_id, a.amount",
+    "why": "You add up `a`, the same amount again and again. The earlier payments are in `b`."
+   },
+   {
+    "sql": "SELECT a.pay_id, a.amount, sum(b.amount) AS so_far FROM payment a JOIN payment b ON b.pay_id >= a.pay_id GROUP BY a.pay_id, a.amount",
+    "why": "That is the total from this payment to the end."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a missing number",
+    "sql": "DELETE FROM payment WHERE pay_id = 5;"
+   },
+   {
+    "name": "one payment only",
+    "sql": "DELETE FROM payment WHERE pay_id > 1;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-05-s06",
+  "title": "First, second, third order",
+  "level": "hard",
+  "db": "shop",
+  "tags": [
+   "Running count"
+  ],
+  "ask": "Number the orders of each customer by date: print `order_id`, `customer_id` and `nth` (1 for the first). If a customer orders twice on one day, the smaller `order_id` comes first.",
+  "hints": [
+   "Count the orders of the same customer that are not later.",
+   "On the same day compare `order_id`. A pair can be compared at once: `(x, y) <= (u, v)`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT a.order_id, a.customer_id, count(*) AS nth\nFROM orders a\nJOIN orders b\n  ON b.customer_id = a.customer_id\n  AND (b.ordered, b.order_id) <= (a.ordered, a.order_id)\nGROUP BY a.order_id, a.customer_id;",
+    "name": "a self join"
+   },
+   {
+    "sql": "SELECT order_id, customer_id,\n       row_number() OVER (PARTITION BY customer_id\n                          ORDER BY ordered, order_id) AS nth\nFROM orders;",
+    "name": "row_number()",
+    "note": "A window function. It has a chapter of its own."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT a.order_id, a.customer_id, count(*) AS nth FROM orders a JOIN orders b ON b.customer_id = a.customer_id AND b.ordered <= a.ordered GROUP BY a.order_id, a.customer_id",
+    "why": "Two orders of one day get the same number."
+   },
+   {
+    "sql": "SELECT a.order_id, a.customer_id, count(*) AS nth FROM orders a JOIN orders b ON b.customer_id = a.customer_id AND b.order_id <= a.order_id GROUP BY a.order_id, a.customer_id",
+    "why": "The number of an order need not follow the date."
+   },
+   {
+    "sql": "SELECT a.order_id, a.customer_id, count(*) AS nth FROM orders a JOIN orders b ON (b.ordered, b.order_id) <= (a.ordered, a.order_id) GROUP BY a.order_id, a.customer_id",
+    "why": "You count the orders of all customers."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two orders on one day",
+    "sql": "INSERT INTO orders VALUES (9, 1, '2026-01-28', 'delivered');"
+   },
+   {
+    "name": "an old order written down late",
+    "sql": "INSERT INTO orders VALUES (10, 2, '2026-01-02', 'delivered');"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-05-s07",
+  "title": "Two trains, one platform",
+  "level": "medium",
+  "db": "empty",
+  "setup": "CREATE TABLE stay (\n  stay_id  integer PRIMARY KEY,\n  train_no integer NOT NULL,\n  platform integer NOT NULL,\n  arrives  time NOT NULL,\n  leaves   time NOT NULL\n);\nINSERT INTO stay VALUES\n  (1, 29102, 1, '10:40', '11:10'), (2, 29206, 1, '11:10', '11:40'), (3, 29311, 1, '11:30', '12:00'),\n  (4, 29417, 2, '10:50', '12:30'), (5, 29205, 2, '11:00', '11:20');",
+  "tags": [
+   "Overlap"
+  ],
+  "ask": "Find all pairs of stays that are on the **same platform at the same time**. Print `first` and `second` (the two `stay_id`, the smaller one first) and `platform`. One train may arrive in the minute in which another leaves.",
+  "hints": [
+   "Two rows of one table, each pair once.",
+   "Compare crosswise: my arrival with your departure, and the reverse."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT a.stay_id AS first, b.stay_id AS second, a.platform\nFROM stay a\nJOIN stay b\n  ON b.platform = a.platform\n  AND a.stay_id < b.stay_id\n  AND a.arrives < b.leaves\n  AND b.arrives < a.leaves;"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT a.stay_id AS first, b.stay_id AS second, a.platform FROM stay a JOIN stay b ON b.platform = a.platform AND a.stay_id < b.stay_id AND a.arrives <= b.leaves AND b.arrives <= a.leaves",
+    "why": "Trains that only touch are allowed."
+   },
+   {
+    "sql": "SELECT a.stay_id AS first, b.stay_id AS second, a.platform FROM stay a JOIN stay b ON b.platform = a.platform AND a.stay_id < b.stay_id AND b.arrives >= a.arrives AND b.arrives < a.leaves",
+    "why": "You miss pairs in which the stay with the larger number comes first."
+   },
+   {
+    "sql": "SELECT a.stay_id AS first, b.stay_id AS second, a.platform FROM stay a JOIN stay b ON a.stay_id < b.stay_id AND a.arrives < b.leaves AND b.arrives < a.leaves",
+    "why": "Two trains on different platforms are not in each other's way."
+   }
+  ],
+  "cases": [
+   {
+    "name": "the later number comes first",
+    "sql": "INSERT INTO stay VALUES (6, 29101, 1, '10:30', '10:50');"
+   },
+   {
+    "name": "no clash",
+    "sql": "DELETE FROM stay WHERE stay_id IN (3, 5);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-04-05-s08",
+  "title": "A free platform",
+  "level": "hard",
+  "db": "empty",
+  "setup": "CREATE TABLE platform (\n  no integer PRIMARY KEY\n);\nCREATE TABLE stay (\n  stay_id  integer PRIMARY KEY,\n  train_no integer NOT NULL,\n  platform integer NOT NULL,\n  arrives  time NOT NULL,\n  leaves   time NOT NULL\n);\nINSERT INTO platform VALUES (1), (2), (3), (4);\nINSERT INTO stay VALUES\n  (1, 29102, 1, '10:40', '11:10'), (2, 29206, 1, '11:10', '11:40'), (3, 29311, 1, '11:30', '12:00'),\n  (4, 29417, 2, '10:50', '12:30'), (5, 29205, 3, '09:30', '11:00');",
+  "tags": [
+   "Overlap",
+   "Who has none"
+  ],
+  "ask": "A train needs a platform from 11:00 to 11:30. Print the `no` of every platform that is free for the **whole** time. One train may arrive in the minute in which another leaves.",
+  "hints": [
+   "Which stays are in the way? Those that overlap 11:00 to 11:30.",
+   "Keep all platforms and look for those without such a stay. Where does the condition go, `ON` or `WHERE`?"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT p.no\nFROM platform p\nLEFT JOIN stay s\n  ON s.platform = p.no\n  AND s.arrives < '11:30'\n  AND s.leaves > '11:00'\nWHERE s.stay_id IS NULL;",
+    "name": "LEFT JOIN"
+   },
+   {
+    "sql": "SELECT p.no\nFROM platform p\nWHERE NOT EXISTS (\n  SELECT 1 FROM stay s\n  WHERE s.platform = p.no\n    AND s.arrives < '11:30'\n    AND s.leaves > '11:00');",
+    "name": "NOT EXISTS"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT DISTINCT p.no FROM platform p JOIN stay s ON s.platform = p.no WHERE NOT (s.arrives < '11:30' AND s.leaves > '11:00')",
+    "why": "One stay that is not in the way does not make a platform free. And a platform without any stay is missing."
+   },
+   {
+    "sql": "SELECT p.no FROM platform p LEFT JOIN stay s ON s.platform = p.no AND s.arrives >= '11:00' AND s.leaves <= '11:30' WHERE s.stay_id IS NULL",
+    "why": "You look only for stays that lie completely inside. A long one covers the time too."
+   },
+   {
+    "sql": "SELECT p.no FROM platform p LEFT JOIN stay s ON s.platform = p.no AND s.arrives <= '11:30' AND s.leaves >= '11:00' WHERE s.stay_id IS NULL",
+    "why": "A train that leaves at 11:00 is not in the way."
+   }
+  ],
+  "cases": [
+   {
+    "name": "one stay before and one after",
+    "sql": "INSERT INTO stay VALUES (6, 29101, 4, '10:00', '11:00'), (7, 29102, 4, '11:30', '12:00');"
+   },
+   {
+    "name": "everything is taken",
+    "sql": "INSERT INTO stay VALUES (8, 29101, 3, '11:05', '11:10'), (9, 29102, 4, '11:20', '13:00');"
    }
   ]
  }

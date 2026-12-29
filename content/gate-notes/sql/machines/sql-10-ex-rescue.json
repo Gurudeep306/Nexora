@@ -1,0 +1,52 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "A bookmark rescues a broken transaction",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE line (n integer PRIMARY KEY, what text, price integer);",
+  "script": [
+   "BEGIN",
+   "INSERT INTO line VALUES (1, 'Pen', 20)",
+   "SAVEPOINT next_line",
+   "INSERT INTO line VALUES (1, 'Mug', 250)",
+   "ROLLBACK TO next_line",
+   "INSERT INTO line VALUES (3, 'Lamp', 750)",
+   "COMMIT"
+  ],
+  "watch": {
+   "line": "SELECT * FROM line ORDER BY n"
+  },
+  "start": "Three lines come from a file. One of them has a number that is taken.",
+  "say": [
+   [
+    "Open the transaction",
+    "All good lines shall be kept, the bad one skipped."
+   ],
+   [
+    "Line 1",
+    "No problem."
+   ],
+   [
+    "A bookmark before the next line",
+    "If this line fails, only this line should go."
+   ],
+   [
+    "Line 2 has a number that is taken",
+    "The error breaks the transaction. Without a bookmark the pen would be lost too."
+   ],
+   [
+    "Back to the bookmark",
+    "The transaction is healthy again, and the pen is still there."
+   ],
+   [
+    "Line 3",
+    "Work goes on."
+   ],
+   [
+    "Two of three lines count",
+    "The bad line is left out, and nothing else."
+   ]
+  ]
+ }
+}

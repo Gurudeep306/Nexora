@@ -1,0 +1,672 @@
+[
+ {
+  "id": "nx-sql-13-01-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A shop has 40 customers, 12 of them have never ordered, and there are 95 orders. “Show **each customer** with the number of orders.” How many rows must the answer have?",
+  "answer": 40,
+  "solution": [
+   "“Each customer” names the grain: one row is one customer.",
+   "Those without an order are customers too, with the number 0. So 40 rows."
+  ],
+  "concept": "The word after “each” fixes the number of rows.",
+  "blocks": [
+   "fig-plan",
+   "trick-each"
+  ],
+  "common_wrong": [
+   {
+    "answer": 28,
+    "why": "That is what an inner join gives. The 12 customers without an order are lost."
+   },
+   {
+    "answer": 95,
+    "why": "That would be one row for each order."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-01-q02",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "“For each course, the number of students, also when there are none.” Tables: `course`, `student`, `enrolled(roll, course_id)`. Where should `FROM` begin?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`enrolled`, because the number is counted there"
+   },
+   {
+    "l": "B",
+    "t": "`course`, followed by `LEFT JOIN enrolled`"
+   },
+   {
+    "l": "C",
+    "t": "`student`, followed by `LEFT JOIN enrolled`"
+   },
+   {
+    "l": "D",
+    "t": "`enrolled JOIN course`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "One row is one course, and only `course` has all of them.",
+   "A course nobody takes is in no row of `enrolled`. So (A) and (D) lose it. (C) keeps all students, which nobody asked for."
+  ],
+  "concept": "Begin at the table that has every row of the answer.",
+  "blocks": [
+   "fig-plan",
+   "ex-grain"
+  ],
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The rows to count stand there, but not the courses without students."
+   },
+   {
+    "answer": "D",
+    "why": "An inner join drops a course without students."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-01-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "“Departments whose average salary is above the average salary of the company.”\n\n```sql\nWITH dept_avg AS (\n  SELECT dept_id, avg(salary) AS a FROM emp GROUP BY dept_id\n)\nSELECT dept_id FROM dept_avg\nWHERE a > (SELECT avg(a) FROM dept_avg)\n```\n\nWhat is wrong?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Nothing"
+   },
+   {
+    "l": "B",
+    "t": "`avg` cannot be used on an average"
+   },
+   {
+    "l": "C",
+    "t": "It compares with the average of the departments, not of the people"
+   },
+   {
+    "l": "D",
+    "t": "`WHERE` must be `HAVING`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "`avg(a)` gives a department of 2 people the same weight as one of 200.",
+   "The average of the company is `(SELECT avg(salary) FROM emp)`. Check with salaries 10 in one department and 20, 20, 20 in another: the average of averages is 15, the real one 17.5."
+  ],
+  "concept": "An average of averages is not the average of all.",
+  "blocks": [
+   "fig-build",
+   "ex-build"
+  ],
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Try departments of different size: the two averages differ."
+   },
+   {
+    "answer": "D",
+    "why": "The groups are finished in the step before. For the outer query, `a` is a normal column."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-01-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "A department has 5 people with a salary of 100 each, and 3 projects. `emp` and `project` are both joined to `dept`, and `sum(emp.salary)` is taken for the department. What does it print?",
+  "answer": 1500,
+  "solution": [
+   "Each person meets each project: $5 \\times 3 = 15$ rows.",
+   "Each row adds 100: the sum is 1500. The right one is 500."
+  ],
+  "concept": "Two one-to-many joins multiply each other.",
+  "blocks": [
+   "ex-two-facts",
+   "fig-ex-two"
+  ],
+  "common_wrong": [
+   {
+    "answer": 500,
+    "why": "That is the true sum. The join with `project` writes each salary three times."
+   },
+   {
+    "answer": 800,
+    "why": "Rows are multiplied by a join, not added."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-01-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "“Who has the highest marks?” is answered with\n\n```sql\nSELECT name FROM result ORDER BY marks DESC LIMIT 1\n```\n\nOn which tables does PostgreSQL give something wrong or incomplete?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Two students share the highest marks"
+   },
+   {
+    "l": "B",
+    "t": "One student has `NULL` marks (absent)"
+   },
+   {
+    "l": "C",
+    "t": "The table has exactly one student, with 40 marks"
+   },
+   {
+    "l": "D",
+    "t": "The highest marks are 0, and only one student has them"
+   }
+  ],
+  "answer": [
+   "A",
+   "B"
+  ],
+  "solution": [
+   "(A) Only one of the two is printed. (B) `DESC` puts `NULL` first in PostgreSQL, so the absent student is printed.",
+   "With one row (C), or with a single highest value of any size (D), the answer is right."
+  ],
+  "concept": "“Highest” calls for the tie test and the NULL test.",
+  "blocks": [
+   "fig-tests",
+   "ex-test"
+  ],
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "One row is the easy case here: it is the highest."
+   },
+   {
+    "answer": "D",
+    "why": "0 is a value like any other. It is `NULL` that breaks the order."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-01-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`emp` is empty. What does `SELECT count(*), sum(salary) FROM emp` print?",
+  "options": [
+   {
+    "l": "A",
+    "t": "No row"
+   },
+   {
+    "l": "B",
+    "t": "One row: 0 and 0"
+   },
+   {
+    "l": "C",
+    "t": "One row: 0 and `NULL`"
+   },
+   {
+    "l": "D",
+    "t": "One row: `NULL` and `NULL`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Without `GROUP BY` the whole table is one group, even an empty one. So exactly one row comes.",
+   "`count` of nothing is 0. `sum` of nothing is `NULL`."
+  ],
+  "concept": "Without GROUP BY an aggregate always gives one row.",
+  "blocks": [
+   "ex-avg",
+   "fig-ex-avg"
+  ],
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "This is so with `GROUP BY`: no rows, no groups."
+   },
+   {
+    "answer": "B",
+    "why": "Only `count` gives 0. All other aggregates give `NULL`."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-02-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "`t(v)` holds 40, 70, 70, 30, 60. What does `SELECT v FROM t ORDER BY v DESC LIMIT 1 OFFSET 1` print?",
+  "answer": 70,
+  "solution": [
+   "Sorted down: 70, 70, 60, 40, 30.",
+   "`OFFSET 1` passes over one **row**. The next row holds 70 again."
+  ],
+  "concept": "OFFSET counts rows, not values.",
+  "blocks": [
+   "fig-steps",
+   "fig-three"
+  ],
+  "common_wrong": [
+   {
+    "answer": 60,
+    "why": "That is the second value. You would need `SELECT DISTINCT v`."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-02-q02",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "`emp` has at least two different salaries, and several people may share one. Which queries always print the **second highest salary** (as a value, once or several times)?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`SELECT max(salary) FROM emp WHERE salary < (SELECT max(salary) FROM emp)`"
+   },
+   {
+    "l": "B",
+    "t": "`SELECT salary FROM emp e WHERE 1 = (SELECT count(DISTINCT salary) FROM emp x WHERE x.salary > e.salary)`"
+   },
+   {
+    "l": "C",
+    "t": "`SELECT salary FROM (SELECT salary, rank() OVER (ORDER BY salary DESC) r FROM emp) t WHERE r = 2`"
+   },
+   {
+    "l": "D",
+    "t": "`SELECT salary FROM (SELECT salary, dense_rank() OVER (ORDER BY salary DESC) r FROM emp) t WHERE r = 2`"
+   }
+  ],
+  "answer": [
+   "A",
+   "B",
+   "D"
+  ],
+  "solution": [
+   "(A) takes the largest value below the largest one. (B) finds the rows with exactly one different value above them. (D) numbers the values.",
+   "(C) fails when two people share the highest salary: `RANK` gives 1, 1, 3, and nobody has 2."
+  ],
+  "concept": "RANK leaves a gap after a tie.",
+  "blocks": [
+   "fig-three",
+   "trick-n-minus-one",
+   "ex-correlated"
+  ],
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Try 90, 90, 70. The ranks are 1, 1, 3, so `r = 2` finds nothing."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-02-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "Group A has the values 5, 5, 5, 4, 3, group B has 9, 8, 8, 7. How many rows does this give in all?\n\n```sql\nSELECT * FROM (\n  SELECT g, v, dense_rank() OVER (PARTITION BY g ORDER BY v DESC) AS place\n  FROM t) x\nWHERE place <= 2\n```",
+  "answer": 7,
+  "solution": [
+   "A: the values 5 and 4 have the places 1 and 2: $3 + 1 = 4$ rows.",
+   "B: the values 9 and 8: $1 + 2 = 3$ rows. Together 7."
+  ],
+  "concept": "DENSE_RANK keeps everybody with one of the N highest values.",
+  "blocks": [
+   "fig-groups",
+   "ex-ties"
+  ],
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "That is `ROW_NUMBER`: two rows for each group."
+   },
+   {
+    "answer": 6,
+    "why": "That is `RANK`: 4 in group A has rank 4, so only the three 5 stay, and three rows of B."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-02-q04",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "“Give a voucher to **exactly three** customers of each city: those with the most orders. The clerk must get the same list each time.” Which numbering fits?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`rank() OVER (PARTITION BY city ORDER BY orders DESC)`"
+   },
+   {
+    "l": "B",
+    "t": "`dense_rank() OVER (PARTITION BY city ORDER BY orders DESC)`"
+   },
+   {
+    "l": "C",
+    "t": "`row_number() OVER (PARTITION BY city ORDER BY orders DESC)`"
+   },
+   {
+    "l": "D",
+    "t": "`row_number() OVER (PARTITION BY city ORDER BY orders DESC, customer_id)`"
+   }
+  ],
+  "answer": "D",
+  "solution": [
+   "“Exactly three” needs a different number for each row: `ROW_NUMBER`.",
+   "In a tie (C) may number the rows differently each time. The key as second column makes the order complete."
+  ],
+  "concept": "Exactly N rows need ROW_NUMBER and a complete order.",
+  "blocks": [
+   "fig-groups",
+   "trick-pick"
+  ],
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "Right number of rows, but in a tie it is chance who comes third."
+   },
+   {
+    "answer": "B",
+    "why": "Everybody with one of the three highest numbers comes. That may be many."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-02-q05",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`emp(id, name, boss_id, pay)`. Which condition joins each person `p` to their own boss `b`?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`p.id = b.boss_id`"
+   },
+   {
+    "l": "B",
+    "t": "`p.boss_id = b.id`"
+   },
+   {
+    "l": "C",
+    "t": "`p.boss_id = b.boss_id`"
+   },
+   {
+    "l": "D",
+    "t": "`p.id = b.id`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "The pointer stands in the row of the person: `p.boss_id`. It names the key of the boss: `b.id`."
+  ],
+  "concept": "The pointer in the person equals the key of the boss.",
+  "blocks": [
+   "fig-bar",
+   "trick-roles",
+   "ex-turned"
+  ],
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "Here `b` points to `p`, so `p` would be the boss."
+   },
+   {
+    "answer": "C",
+    "why": "This pairs people who have the **same** boss."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-02-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`SELECT e.name FROM emp e LEFT JOIN emp m ON m.emp_id = e.manager_id WHERE e.salary > m.salary`. Anita has no manager. Is she printed?",
+  "options": [
+   {
+    "l": "A",
+    "t": "Yes, because `LEFT JOIN` keeps her"
+   },
+   {
+    "l": "B",
+    "t": "No, because `LEFT JOIN` drops her"
+   },
+   {
+    "l": "C",
+    "t": "No, because the comparison with `NULL` is not true"
+   },
+   {
+    "l": "D",
+    "t": "It is an error"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "`LEFT JOIN` keeps the row and puts `NULL` into the columns of `m`.",
+   "Then `WHERE` asks whether her salary is greater than `NULL`. This is unknown, so the row goes. The `LEFT JOIN` was for nothing."
+  ],
+  "concept": "A WHERE on the right table undoes a LEFT JOIN.",
+  "blocks": [
+   "fig-bar",
+   "ex-manager"
+  ],
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "The join keeps her, but `WHERE` comes after the join."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-03-q01",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "`visit(id, patient, doctor, day)`. A visit was entered twice when **patient, doctor and day** are equal. Which query finds these?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`GROUP BY id HAVING count(*) > 1`"
+   },
+   {
+    "l": "B",
+    "t": "`GROUP BY patient HAVING count(*) > 1`"
+   },
+   {
+    "l": "C",
+    "t": "`GROUP BY patient, doctor, day HAVING count(*) > 1`"
+   },
+   {
+    "l": "D",
+    "t": "`GROUP BY id, patient, doctor, day HAVING count(*) > 1`"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "The three columns are the business key, so they and nothing else stand in `GROUP BY`.",
+   "With `id` in it, (A) and (D), every group has one row. (B) finds patients who came more than once."
+  ],
+  "concept": "Group by the business key, never by the id.",
+  "blocks": [
+   "fig-find",
+   "trick-key"
+  ],
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "The `id` is different in each row, so no group has two rows."
+   },
+   {
+    "answer": "B",
+    "why": "Coming twice on two days is no mistake."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-03-q02",
+  "type": "NAT",
+  "marks": 1,
+  "text": "A table has 500 rows. `SELECT count(*) FROM (SELECT DISTINCT email FROM t) x` gives 430, and no email is missing. How many rows must be deleted to leave each email once?",
+  "answer": 70,
+  "solution": [
+   "Each of the 430 piles keeps one row.",
+   "$500 - 430 = 70$."
+  ],
+  "concept": "Rows too many = rows minus piles.",
+  "blocks": [
+   "ex-find"
+  ],
+  "common_wrong": [
+   {
+    "answer": 430,
+    "why": "That is the number of rows that **stay**."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-03-q03",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "`t` has the rows (id, k, v): (1, a, 5), (2, a, 9), (3, a, 9), (4, b, 2).\n\n```sql\nSELECT id FROM (\n  SELECT id, row_number() OVER (PARTITION BY k ORDER BY v DESC, id) AS n\n  FROM t) x\nWHERE n = 1\n```\n\nWhat is printed?",
+  "options": [
+   {
+    "l": "A",
+    "t": "1 and 4"
+   },
+   {
+    "l": "B",
+    "t": "2 and 4"
+   },
+   {
+    "l": "C",
+    "t": "3 and 4"
+   },
+   {
+    "l": "D",
+    "t": "2, 3 and 4"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "Pile a in the order `v DESC, id`: 2, 3, 1. So 2 gets number 1.",
+   "Pile b has only row 4."
+  ],
+  "concept": "ORDER BY in the window says who is kept.",
+  "blocks": [
+   "fig-delete",
+   "ex-delete"
+  ],
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "That would be `rank()` with `ORDER BY v DESC` alone: 2 and 3 are equal there."
+   },
+   {
+    "answer": "C",
+    "why": "At equal `v` the smaller `id` comes first here."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-03-q04",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`t(id, k)` holds (1, x), (2, x), (3, x), (4, y), (5, NULL), (6, NULL). How many rows are left after this?\n\n```sql\nDELETE FROM t a\nWHERE EXISTS (SELECT 1 FROM t b WHERE b.k = a.k AND b.id < a.id)\n```",
+  "answer": 4,
+  "solution": [
+   "x: rows 2 and 3 have an older twin and go. Row 1 stays. y: row 4 stays.",
+   "`NULL = NULL` is not true, so 5 and 6 have no twin, and both stay. Left: 1, 4, 5, 6."
+  ],
+  "concept": "With = two NULLs are no duplicates, in PARTITION BY they are.",
+  "blocks": [
+   "trick-exists",
+   "fig-delete"
+  ],
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "This is what `ROW_NUMBER` with `PARTITION BY k` leaves: it puts both `NULL`s on one pile."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-03-q05",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "`orders(id, cust, day)`, and no customer has two orders on one day. Which queries give the whole latest order of each customer?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`SELECT DISTINCT ON (cust) * FROM orders ORDER BY cust, day DESC`"
+   },
+   {
+    "l": "B",
+    "t": "`SELECT * FROM orders o WHERE day = (SELECT max(day) FROM orders)`"
+   },
+   {
+    "l": "C",
+    "t": "`SELECT * FROM orders o WHERE NOT EXISTS (SELECT 1 FROM orders x WHERE x.cust = o.cust AND x.day > o.day)`"
+   },
+   {
+    "l": "D",
+    "t": "`SELECT max(id), cust, max(day) FROM orders GROUP BY cust`"
+   }
+  ],
+  "answer": [
+   "A",
+   "C"
+  ],
+  "solution": [
+   "(A) keeps the first row of each customer in the sorted list, (C) the rows without a later one.",
+   "(B) compares with the last day of the **whole** table. (D) may put the `id` of one order beside the day of another."
+  ],
+  "concept": "The latest row of each has no later one with the same key.",
+  "blocks": [
+   "fig-latest",
+   "ex-mixed",
+   "ex-anti"
+  ],
+  "common_wrong": [
+   {
+    "answer": "B",
+    "why": "The inner query must be tied to the customer: `WHERE x.cust = o.cust`."
+   },
+   {
+    "answer": "D",
+    "why": "The largest `id` need not belong to the latest day."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-03-q06",
+  "type": "NAT",
+  "marks": 1,
+  "text": "Customer A has orders on 1, 5 and 5 March, customer B on 2 March. How many rows does `rank() OVER (PARTITION BY cust ORDER BY day DESC) = 1` leave (in an outer query)?",
+  "answer": 3,
+  "solution": [
+   "The two orders of 5 March share rank 1, and B has one. $2 + 1 = 3$."
+  ],
+  "concept": "RANK keeps every row of a tie.",
+  "blocks": [
+   "trick-tie-latest",
+   "fig-latest"
+  ],
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "That is `ROW_NUMBER`: exactly one for each customer."
+   }
+  ],
+  "source": "nexora"
+ }
+]

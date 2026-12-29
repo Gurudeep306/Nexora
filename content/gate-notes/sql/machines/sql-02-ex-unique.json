@@ -1,0 +1,27 @@
+{
+  "kind": "sql",
+  "view": "change/script",
+  "title": "UNIQUE allows many NULLs",
+  "hint": "phone is UNIQUE. One passenger has no phone yet.",
+  "data": {
+    "db": "railway",
+    "script": [
+      "INSERT INTO passenger VALUES (9, 'Tara Bose', NULL, 'Jaipur')",
+      "INSERT INTO passenger VALUES (10, 'Omar Ali', '90000 11001', 'Delhi')"
+    ],
+    "watch": {
+      "passenger": "SELECT pid, name, phone FROM passenger WHERE pid IN (1, 4) OR pid > 8 ORDER BY pid"
+    },
+    "start": "Asha has the number 90000 11001, Imran has none.",
+    "say": [
+      [
+        "A second NULL comes in",
+        "For UNIQUE, two unknown numbers are not equal. PostgreSQL lets any number of them in."
+      ],
+      [
+        "A second equal number does not",
+        "This number is known, and Asha has it. The rule stops the statement."
+      ]
+    ]
+  }
+}

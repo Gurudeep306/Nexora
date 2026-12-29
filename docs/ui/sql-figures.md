@@ -9,6 +9,7 @@ PostgreSQL (PGlite, Apache-2.0) runs in the reader's browser, so what a lesson s
 | A story on tables: a first idea, a mistake, arrows between rows | a figure with `story/tell` | 3 |
 | Two queries that look alike | a figure with `compare/two` | 4 |
 | Statements that change tables, or fail | a figure with `change/script` | 5 |
+| Two people on one database: who sees what, who waits, a deadlock | a figure with `sessions/run` | 5b |
 | A query in the text with its result, to change and run | `:::sql` | 7 |
 | A problem the reader solves by writing SQL | `:::solve` and `problems.json` | 8 |
 
@@ -91,6 +92,23 @@ Rows that only one of them has are coloured by the build. `"first": ["r", "s"]` 
 
 New rows and changed cells are lit, rows that go turn grey once, and an error stands there in PostgreSQL's words.
 
+## 5b. Two sessions: `sessions/run`
+
+PostgreSQL in the browser has one connection, so NexoraDB runs these figures. What each session sees, waits for or is refused is worked out, never typed.
+
+```json
+{ "kind": "sql", "view": "sessions/run", "title": "Who has to wait?", "wide": true,
+  "data": { "setup": "CREATE TABLE …; INSERT …;", "who": ["Asha", "Ravi"], "watch": "SELECT * FROM account ORDER BY id",
+            "start": "What the reader sees first.", "locks": true,
+            "steps": [{ "by": 0, "sql": "BEGIN; UPDATE …", "title": "Asha changes row 1", "why": "One or two sentences." }] } }
+```
+
+- `by` is a place in `who`. Names have at most six letters, or they touch the clock on a phone. `"sql": "CRASH"` restarts the server.
+- `watch` reads one table, ordered by its first column, which names the rows.
+- `levels`: isolation levels the reader can choose. A step says something else at another level with `"at": { "repeatable read": { "title", "why" } }`.
+- `locks: true` adds a column with the holder of each row. `show: "circle"` draws who holds and who waits; it needs exactly two rows.
+- After a change run `python3 content/gate-notes/_checks/sql/ch10_sessions.py`: it plays every such figure in two connections of a real PostgreSQL server and compares each step.
+
 ## 6. A view of your own
 
 When none of the four fits (an index as a tree, two sessions side by side, a calendar), write a view in **your part's file**
@@ -103,6 +121,15 @@ When none of the four fits (an index as a tree, two sessions side by side, a cal
 - `controls` and `tasks` let the reader change something: see the network views.
 - Ask PostgreSQL through `asks`, `sql` or `script` and read `got`, `trace`, `states`. **Never write a result into the file.**
 - Whatever has the same id on two steps moves; a cell with `from` comes out of another one.
+
+**The views of `rows.ts`**, free to use in any lesson:
+
+| View | What the reader does | Data |
+|---|---|---|
+| `rows/choices` | changes a clause; the whole query is taken apart again (as `lens/steps`) | `choices`: `[{ label, options }]`; `runs`: one statement for each combination, `"0-2"` = first option of the first choice, third of the second |
+| `rows/names` | picks the clause that uses an alias | `alias`, `means`, `places`: `[{ name, clause, sql, why }]`; those that run also in `asks` by their number, those that fail in `script` |
+| `rows/errors` | reads PostgreSQL's words on a broken query, then sees it repaired | `broken`: `[{ name, means, say }]`, `script`: the broken ones, `asks`: the repaired ones by number |
+| `rows/truth` | sets two sides of AND or OR to true, false or unknown | `asks.all`: nine rows p, q, p AND q, p OR q from PostgreSQL |
 
 **Limits, checked by the build:** 14 steps, 3 panels a step, title 60 letters, reason 260, hint 160. It must fit a stage of **238 px** (a folded example
 on a phone), or 328 px with `"wide": true` for a figure that is never folded. No text under 11 px.

@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Two repairs, one answer",
+  "hint": "Write it again, or let an inner query run first.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "Written again",
+      "Inner query"
+    ],
+    "asks": {
+      "a": "SELECT train_no, amount + 50 AS total\nFROM fare\nWHERE amount + 50 > 1000\nORDER BY train_no, total",
+      "b": "SELECT train_no, total\nFROM (SELECT train_no, amount + 50 AS total\n      FROM fare) f\nWHERE total > 1000\nORDER BY train_no, total"
+    },
+    "lit": [
+      [
+        "amount + 50 > 1000"
+      ],
+      [
+        "total > 1000"
+      ]
+    ],
+    "say": [
+      "WHERE may use every column of the table, so the calculation is written a second time.",
+      "The query in brackets is part of FROM, so it runs first, with its SELECT. For the outer WHERE, total is an ordinary column.",
+      "Both are correct. The second one pays when the calculation is long."
+    ]
+  }
+}

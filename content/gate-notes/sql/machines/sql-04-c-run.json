@@ -1,0 +1,11 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "The total so far",
+  "hint": "Row 3 is joined with rows 1, 2 and 3. Then each group is added up.",
+  "wide": true,
+  "data": {
+    "setup": "CREATE TABLE payment (pay_id integer, amount integer);\nINSERT INTO payment VALUES (1, 540), (2, 1180), (3, 2150), (4, 540);",
+    "sql": "SELECT a.pay_id, sum(b.amount) AS so_far\nFROM payment a\nJOIN payment b ON b.pay_id <= a.pay_id\nGROUP BY a.pay_id"
+  }
+}

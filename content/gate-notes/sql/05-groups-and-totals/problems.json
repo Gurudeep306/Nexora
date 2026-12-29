@@ -1,0 +1,301 @@
+[
+ {
+  "id": "nx-sql-05-01-s01",
+  "title": "One course in one line",
+  "level": "easy",
+  "db": "college",
+  "tags": [
+   "Aggregates"
+  ],
+  "ask": "For course `C1`, print one row with `lowest`, `highest` and `average`: the smallest, the largest and the average mark.",
+  "hints": [
+   "Which rows go in? Choose them with `WHERE` first.",
+   "Three aggregates may stand beside each other after `SELECT`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT min(marks) AS lowest, max(marks) AS highest, avg(marks) AS average\nFROM enrolled\nWHERE course_id = 'C1';"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT min(marks), max(marks), avg(marks) FROM enrolled",
+    "why": "The condition on the course is missing, so all courses are in the numbers."
+   },
+   {
+    "sql": "SELECT min(marks), max(marks), sum(marks) / count(marks) FROM enrolled WHERE course_id = 'C1'",
+    "why": "`sum / count` divides two integers, and the part after the point is cut off. Use `avg(marks)`."
+   },
+   {
+    "sql": "SELECT min(marks), max(marks), (min(marks) + max(marks)) / 2.0 FROM enrolled WHERE course_id = 'C1'",
+    "why": "The middle between the smallest and the largest is not the average. All marks must go in."
+   },
+   {
+    "sql": "SELECT min(marks), max(marks), avg(coalesce(marks, 0)) FROM enrolled WHERE course_id = 'C1'",
+    "why": "A mark that is not known is not a zero. `avg` passes over it by itself."
+   }
+  ],
+  "cases": [
+   {
+    "name": "a mark that is not known",
+    "sql": "UPDATE enrolled SET marks = NULL WHERE roll = 2 AND course_id = 'C1';"
+   },
+   {
+    "name": "marks whose average is no whole number",
+    "sql": "UPDATE enrolled SET marks = 70 WHERE roll = 2 AND course_id = 'C1';"
+   },
+   {
+    "name": "nobody takes the course",
+    "sql": "DELETE FROM enrolled WHERE course_id = 'C1';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-01-s02",
+  "title": "Pay of the older half",
+  "level": "easy",
+  "db": "company",
+  "tags": [
+   "Aggregates",
+   "Dates"
+  ],
+  "ask": "How many employees were hired **before 2019**, and how much do they earn together? Print one row: `people` and `total`.",
+  "hints": [
+   "“Before 2019” is a condition on one row.",
+   "A date is written as `'2019-01-01'`, or `DATE '2019-01-01'`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT count(*) AS people, sum(salary) AS total\nFROM emp\nWHERE hired < '2019-01-01';",
+    "name": "Compare the date"
+   },
+   {
+    "sql": "SELECT count(*) AS people, sum(salary) AS total\nFROM emp\nWHERE extract(year FROM hired) < 2019;",
+    "name": "Compare the year",
+    "note": "The same rows. An index on `hired` can help only with the first form."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT count(*), sum(salary) FROM emp WHERE hired <= '2019-01-01'",
+    "why": "Somebody hired on 1 January 2019 was not hired before 2019. Use `<`."
+   },
+   {
+    "sql": "SELECT count(DISTINCT salary), sum(DISTINCT salary) FROM emp WHERE hired < '2019-01-01'",
+    "why": "Two people may earn the same. `DISTINCT` leaves one of them out."
+   },
+   {
+    "sql": "SELECT count(*), sum(salary) FROM emp",
+    "why": "The condition on the date is missing."
+   }
+  ],
+  "cases": [
+   {
+    "name": "somebody hired on the first day of 2019",
+    "sql": "UPDATE emp SET hired = '2019-01-01' WHERE emp_id = 4;"
+   },
+   {
+    "name": "two of them earn the same",
+    "sql": "UPDATE emp SET salary = 160000 WHERE emp_id = 2;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-01-s03",
+  "title": "Which marks are missing?",
+  "level": "medium",
+  "db": "college",
+  "tags": [
+   "NULL"
+  ],
+  "ask": "The office wants one row about **all** entries of `enrolled`: `entries` (how many there are), `known` (how many have a mark) and `missing` (how many have none).",
+  "hints": [
+   "Two kinds of count: one looks at rows, one at a column.",
+   "What is missing is the difference of the two."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT count(*) AS entries, count(marks) AS known,\n       count(*) - count(marks) AS missing\nFROM enrolled;",
+    "name": "The difference"
+   },
+   {
+    "sql": "SELECT count(*) AS entries, count(marks) AS known,\n       count(CASE WHEN marks IS NULL THEN 1 END) AS missing\nFROM enrolled;",
+    "name": "Count with a condition",
+    "note": "`CASE` without `ELSE` gives `NULL` for the others, and `count` passes over it."
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT count(*), count(marks), count(marks IS NULL) FROM enrolled",
+    "why": "`marks IS NULL` is true or false, never `NULL`. So `count` counts it for every row."
+   },
+   {
+    "sql": "SELECT count(marks), count(marks), 0 FROM enrolled",
+    "why": "`count(marks)` passes over the entries without a mark. Count the rows with `count(*)`."
+   },
+   {
+    "sql": "SELECT count(*), count(DISTINCT marks), count(*) - count(DISTINCT marks) FROM enrolled",
+    "why": "`DISTINCT` counts equal marks once, so a repeated mark looks like a missing one."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two students with the same mark",
+    "sql": "UPDATE enrolled SET marks = 88 WHERE roll = 3;"
+   },
+   {
+    "name": "no mark at all",
+    "sql": "UPDATE enrolled SET marks = NULL;"
+   },
+   {
+    "name": "no entries",
+    "sql": "DELETE FROM enrolled;"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-01-s04",
+  "title": "Customers of the spring",
+  "level": "medium",
+  "db": "shop",
+  "tags": [
+   "DISTINCT"
+  ],
+  "ask": "How many **different customers** placed an order in February or March 2026? Print one number, `buyers`.",
+  "hints": [
+   "One customer may order several times.",
+   "`DISTINCT` goes inside the brackets of `count`."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT count(DISTINCT customer_id) AS buyers\nFROM orders\nWHERE ordered >= '2026-02-01' AND ordered < '2026-04-01';"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT count(customer_id) FROM orders WHERE ordered >= '2026-02-01' AND ordered < '2026-04-01'",
+    "why": "This counts orders. A customer with two orders is counted twice."
+   },
+   {
+    "sql": "SELECT count(DISTINCT customer_id) FROM orders",
+    "why": "The two months are missing: customers of all other months are counted too."
+   },
+   {
+    "sql": "SELECT count(DISTINCT customer_id) FROM orders WHERE ordered > '2026-02-01' AND ordered < '2026-03-31'",
+    "why": "The first and the last day belong to the time asked for. Write `>=` for the first of February, and `<` for the first of April."
+   }
+  ],
+  "cases": [
+   {
+    "name": "an order on the first and on the last day",
+    "sql": "INSERT INTO orders VALUES (30, 5, '2026-03-31', 'pending'); UPDATE orders SET ordered = '2026-02-01' WHERE order_id = 4;"
+   },
+   {
+    "name": "an order in April",
+    "sql": "DELETE FROM item WHERE order_id = 8; DELETE FROM orders WHERE order_id = 8; INSERT INTO orders VALUES (31, 5, '2026-04-01', 'pending');"
+   },
+   {
+    "name": "no order in this time",
+    "sql": "DELETE FROM orders WHERE ordered >= '2026-02-01';"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-01-s05",
+  "title": "Money that went back",
+  "level": "hard",
+  "db": "shop",
+  "tags": [
+   "Join and total",
+   "Empty answer"
+  ],
+  "ask": "What were all **returned** orders worth together? One item is worth `qty` × `price`. Print one number, `worth`. If nothing was returned, print **0**, not `NULL`.",
+  "hints": [
+   "Three tables: the status is in `orders`, the number in `item`, the price in `product`.",
+   "Multiply inside the sum: `sum(i.qty * p.price)`.",
+   "A sum of no rows is `NULL`. Which function puts a 0 in its place?"
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT coalesce(sum(i.qty * p.price), 0) AS worth\nFROM orders o\nJOIN item i ON i.order_id = o.order_id\nJOIN product p ON p.product_id = i.product_id\nWHERE o.status = 'returned';"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT sum(i.qty * p.price) FROM orders o JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id WHERE o.status = 'returned'",
+    "why": "Right while something was returned. Without returned orders the sum is `NULL`, and 0 is asked."
+   },
+   {
+    "sql": "SELECT coalesce(sum(p.price), 0) FROM orders o JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id WHERE o.status = 'returned'",
+    "why": "The number of pieces is missing: `qty * price`."
+   },
+   {
+    "sql": "SELECT coalesce(sum(i.qty) * sum(p.price), 0) FROM orders o JOIN item i ON i.order_id = o.order_id JOIN product p ON p.product_id = i.product_id WHERE o.status = 'returned'",
+    "why": "All pieces times all prices multiplies things that do not belong together. Multiply in each row, then add."
+   }
+  ],
+  "cases": [
+   {
+    "name": "nothing was returned",
+    "sql": "UPDATE orders SET status = 'delivered';"
+   },
+   {
+    "name": "two items in a returned order",
+    "sql": "UPDATE orders SET status = 'returned' WHERE order_id IN (5, 8);"
+   }
+  ]
+ },
+ {
+  "id": "nx-sql-05-01-s06",
+  "title": "Without the best and the worst",
+  "level": "hard",
+  "db": "college",
+  "tags": [
+   "Interview"
+  ],
+  "ask": "A jury leaves out **one** highest and **one** lowest mark and takes the average of the rest. Print this `fair` average for course `C1`. Marks that are `NULL` do not count. With fewer than three known marks print `NULL`.",
+  "hints": [
+   "You need no sorting: the sum, the largest and the smallest are enough.",
+   "Divide by the number of known marks minus 2.",
+   "Two integers divide without a rest: make one of them a decimal. And think of two marks: division by 0."
+  ],
+  "solutions": [
+   {
+    "sql": "SELECT CASE WHEN count(marks) > 2\n            THEN (sum(marks) - max(marks) - min(marks)) * 1.0 / (count(marks) - 2)\n       END AS fair\nFROM enrolled\nWHERE course_id = 'C1';",
+    "name": "Take them out of the sum"
+   }
+  ],
+  "wrong": [
+   {
+    "sql": "SELECT CASE WHEN count(marks) > 2 THEN (sum(marks) - max(marks) - min(marks)) / (count(marks) - 2) END FROM enrolled WHERE course_id = 'C1'",
+    "why": "Integer divided by integer: the part after the point is cut off. Multiply by 1.0 first."
+   },
+   {
+    "sql": "SELECT CASE WHEN count(*) > 2 THEN (sum(marks) - max(marks) - min(marks)) * 1.0 / nullif(count(*) - 2, 0) END FROM enrolled WHERE course_id = 'C1'",
+    "why": "`count(*)` also counts the student whose mark is not known."
+   },
+   {
+    "sql": "SELECT avg(marks) FROM enrolled WHERE course_id = 'C1' AND marks < (SELECT max(marks) FROM enrolled WHERE course_id = 'C1') AND marks > (SELECT min(marks) FROM enrolled WHERE course_id = 'C1')",
+    "why": "If two students share the highest mark, this drops both. Only one highest and one lowest may go."
+   }
+  ],
+  "cases": [
+   {
+    "name": "two students share the best mark",
+    "sql": "UPDATE enrolled SET marks = 95 WHERE roll = 1 AND course_id = 'C1';"
+   },
+   {
+    "name": "a mark is not known",
+    "sql": "UPDATE enrolled SET marks = NULL WHERE roll = 1 AND course_id = 'C1'; INSERT INTO enrolled VALUES (4, 'C1', 60);"
+   },
+   {
+    "name": "only two marks",
+    "sql": "DELETE FROM enrolled WHERE course_id = 'C1' AND roll IN (1, 2);"
+   },
+   {
+    "name": "only one mark",
+    "sql": "DELETE FROM enrolled WHERE course_id = 'C1' AND roll <> 1;"
+   }
+  ]
+ }
+]

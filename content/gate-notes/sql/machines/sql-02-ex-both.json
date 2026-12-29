@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "A test that should always be true",
+  "hint": "Every number is above 29200 or not above it. So why four rows?",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT train_no, return_no\nFROM train\nWHERE return_no > 29200 OR return_no <= 29200"
+  }
+}

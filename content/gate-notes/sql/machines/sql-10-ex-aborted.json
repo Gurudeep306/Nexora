@@ -1,0 +1,43 @@
+{
+ "kind": "sql",
+ "view": "change/script",
+ "title": "One error, and everything after it is refused",
+ "hint": "Read what COMMIT answers. A program that does not look believes the money was sent.",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE account (id integer PRIMARY KEY, owner text, balance integer CHECK (balance >= 0)); INSERT INTO account VALUES (1, 'Asha', 500), (2, 'Ravi', 300);",
+  "script": [
+   "BEGIN",
+   "UPDATE account SET balance = balance + 600 WHERE id = 2",
+   "UPDATE account SET balance = balance - 600 WHERE id = 1",
+   "SELECT balance FROM account WHERE id = 1",
+   "COMMIT"
+  ],
+  "watch": {
+   "account": "SELECT * FROM account ORDER BY id"
+  },
+  "start": "The table does not allow a balance below zero. Asha has 500 and tries to send 600.",
+  "say": [
+   [
+    "Open the transaction",
+    "The two statements shall count together or not at all."
+   ],
+   [
+    "Ravi's money arrives first",
+    "This order is allowed. Inside the transaction Ravi has 900."
+   ],
+   [
+    "The rule of the table says no",
+    "500 − 600 is below zero. The transaction is now broken: PostgreSQL will not let half of it through."
+   ],
+   [
+    "Even a harmless SELECT is refused",
+    "Every statement gets the same answer until the transaction has ended."
+   ],
+   [
+    "COMMIT answers ROLLBACK",
+    "A broken transaction cannot be committed. PostgreSQL ends it by undoing it, and says so."
+   ]
+  ]
+ }
+}

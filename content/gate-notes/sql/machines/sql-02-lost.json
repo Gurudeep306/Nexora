@@ -1,0 +1,26 @@
+{
+  "kind": "sql",
+  "view": "rows/choices",
+  "title": "Who does not sit in C1-12?",
+  "hint": "Three of the 13 bookings have no seat.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "choices": [
+      {
+        "label": "Condition",
+        "options": [
+          "seat_no <> 'C1-12'",
+          "seat_no = 'C1-12'",
+          "with OR IS NULL"
+        ]
+      }
+    ],
+    "runs": {
+      "0": "SELECT pnr, seat_no, status\nFROM booking\nWHERE seat_no <> 'C1-12'",
+      "1": "SELECT pnr, seat_no, status\nFROM booking\nWHERE seat_no = 'C1-12'",
+      "2": "SELECT pnr, seat_no, status\nFROM booking\nWHERE seat_no <> 'C1-12' OR seat_no IS NULL"
+    },
+    "rows": 13
+  }
+}
