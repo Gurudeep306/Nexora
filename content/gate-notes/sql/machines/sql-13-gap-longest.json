@@ -1,0 +1,91 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "First the runs, then the longest",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE login (who text, day date, PRIMARY KEY (who, day)); INSERT INTO login SELECT 'Asha', d FROM unnest(ARRAY['2026-03-01','2026-03-02','2026-03-03','2026-03-06','2026-03-07']::date[]) d; INSERT INTO login SELECT 'Ravi', d FROM unnest(ARRAY['2026-03-02','2026-03-04','2026-03-05','2026-03-06','2026-03-07']::date[]) d;",
+  "asks": {
+   "bars": "SELECT who AS lane, extract(day FROM day)::int AS a, extract(day FROM day)::int + 1 AS b, extract(day FROM day)::int AS label FROM login ORDER BY who, day",
+   "r": "SELECT who, count(*) AS days FROM (SELECT who, day, day - (row_number() OVER (PARTITION BY who ORDER BY day))::int AS label FROM login) t GROUP BY who, label ORDER BY who, min(day)",
+   "m": "SELECT who, max(days) AS longest FROM (SELECT who, count(*) AS days FROM (SELECT who, day, day - (row_number() OVER (PARTITION BY who ORDER BY day))::int AS label FROM login) t GROUP BY who, label) r GROUP BY who ORDER BY who"
+  },
+  "steps": [
+   {
+    "title": "One row for each run",
+    "text": "Each person has two runs. PARTITION BY who numbers the days of each person alone.",
+    "bars": {
+     "of": "bars",
+     "span": 9,
+     "unit": "March",
+     "ticks": [
+      1,
+      4,
+      7
+     ],
+     "lit": {
+      "Asha@1": "now",
+      "Asha@2": "now",
+      "Asha@3": "now",
+      "Asha@6": "seen",
+      "Asha@7": "seen",
+      "Ravi@2": "now",
+      "Ravi@4": "seen",
+      "Ravi@5": "seen",
+      "Ravi@6": "seen",
+      "Ravi@7": "seen"
+     }
+    },
+    "show": [
+     {
+      "of": "r",
+      "as": "r",
+      "name": "runs",
+      "lit": {
+       "Asha": "now",
+       "Asha+1": "seen",
+       "Ravi": "now",
+       "Ravi+1": "seen"
+      }
+     }
+    ],
+    "result": "4 runs"
+   },
+   {
+    "title": "The longest of each person",
+    "text": "A second GROUP BY, now by the person, takes the largest number of days.",
+    "bars": {
+     "of": "bars",
+     "span": 9,
+     "unit": "March",
+     "ticks": [
+      1,
+      4,
+      7
+     ],
+     "lit": {
+      "Asha@1": "now",
+      "Asha@2": "now",
+      "Asha@3": "now",
+      "Ravi@4": "now",
+      "Ravi@5": "now",
+      "Ravi@6": "now",
+      "Ravi@7": "now"
+     }
+    },
+    "show": [
+     {
+      "of": "m",
+      "as": "r",
+      "name": "longest",
+      "lit": {
+       "Asha": "now",
+       "Ravi": "now"
+      }
+     }
+    ],
+    "result": "2 rows"
+   }
+  ]
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "One row for each visit",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE click (who text, at timestamp, PRIMARY KEY (who, at)); INSERT INTO click VALUES ('Asha', '2026-03-01 10:00'), ('Asha', '2026-03-01 10:10'), ('Asha', '2026-03-01 10:25'), ('Asha', '2026-03-01 11:30'), ('Asha', '2026-03-01 11:40'), ('Ravi', '2026-03-01 10:05'), ('Ravi', '2026-03-01 10:35'), ('Ravi', '2026-03-01 11:20');",
+  "asks": {
+   "bars": "SELECT who AS lane, a, b FROM (SELECT who, (extract(epoch FROM min(at) - '2026-03-01 10:00') / 60)::int AS a, (extract(epoch FROM max(at) - '2026-03-01 10:00') / 60)::int + 4 AS b FROM (SELECT who, at, sum(new) OVER (PARTITION BY who ORDER BY at) AS visit FROM (SELECT who, at, CASE WHEN at - lag(at) OVER w <= INTERVAL '30 min' THEN 0 ELSE 1 END AS new FROM click WINDOW w AS (PARTITION BY who ORDER BY at)) t) u GROUP BY who, visit) v ORDER BY who, a",
+   "dots": "SELECT who AS lane, (extract(epoch FROM at - '2026-03-01 10:00') / 60)::int AS a, (extract(epoch FROM at - '2026-03-01 10:00') / 60)::int + 4 AS b FROM click ORDER BY who, at",
+   "v": "SELECT who, visit, to_char(min(u.at), 'HH24:MI') AS first, count(*) AS clicks, extract(epoch FROM max(u.at) - min(u.at))::int / 60 AS min FROM (SELECT who, t.at, sum(new) OVER (PARTITION BY who ORDER BY t.at) AS visit FROM (SELECT who, click.at, CASE WHEN click.at - lag(click.at) OVER w <= INTERVAL '30 min' THEN 0 ELSE 1 END AS new FROM click WINDOW w AS (PARTITION BY who ORDER BY click.at)) t) u GROUP BY who, visit ORDER BY who, visit"
+  },
+  "steps": [
+   {
+    "title": "Clicks with the number of the visit",
+    "text": "Each click has got its visit from the running sum. Equal person and equal number: one group.",
+    "bars": {
+     "of": "dots",
+     "span": 110,
+     "unit": "min",
+     "ticks": [
+      0,
+      30,
+      60,
+      90
+     ]
+    },
+    "show": [
+     {
+      "of": "v",
+      "as": "v",
+      "name": "visits",
+      "soft": [
+       "visit"
+      ],
+      "only": []
+     }
+    ]
+   },
+   {
+    "title": "From the first to the last click",
+    "text": "Each group becomes one row. The last visit of Ravi has one click, so its length is 0.",
+    "bars": {
+     "of": "bars",
+     "span": 110,
+     "unit": "min",
+     "ticks": [
+      0,
+      30,
+      60,
+      90
+     ],
+     "lit": {
+      "Asha@0": "now",
+      "Asha@90": "seen",
+      "Ravi@5": "now",
+      "Ravi@80": "seen"
+     }
+    },
+    "show": [
+     {
+      "of": "v",
+      "as": "v",
+      "name": "visits",
+      "soft": [
+       "visit"
+      ],
+      "lit": {
+       "Asha": "now",
+       "Asha+1": "seen",
+       "Ravi": "now",
+       "Ravi+1": "seen"
+      }
+     }
+    ],
+    "result": "4 visits"
+   }
+  ]
+ }
+}

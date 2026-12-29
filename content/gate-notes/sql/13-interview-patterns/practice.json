@@ -668,5 +668,290 @@
    }
   ],
   "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-04-q01",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The days in a table (each once): 3, 4, 7, 8, 9, 12 March. How many days between the first and the last are missing?",
+  "answer": 4,
+  "solution": [
+   "$12 - 3 + 1 = 10$ days from the first to the last. 6 are there.",
+   "$10 - 6 = 4$: 5, 6, 10 and 11 March."
+  ],
+  "concept": "Missing = max − min + 1 − count.",
+  "blocks": [
+   "trick-count-missing",
+   "fig-missing"
+  ],
+  "common_wrong": [
+   {
+    "answer": 3,
+    "why": "From 3 to 12 there are **10** days, both ends counted, not 9."
+   },
+   {
+    "answer": 2,
+    "why": "That is the number of **holes**, not of days."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-04-q02",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "`t(n)` holds 10, 11, 14, 20.\n\n```sql\nSELECT n + 1 AS a, nx - 1 AS b\nFROM (SELECT n, lead(n) OVER (ORDER BY n) AS nx FROM t) x\nWHERE nx > n + 1\n```\n\nWhat is printed?",
+  "options": [
+   {
+    "l": "A",
+    "t": "(12, 13) and (15, 19)"
+   },
+   {
+    "l": "B",
+    "t": "(11, 14) and (14, 20)"
+   },
+   {
+    "l": "C",
+    "t": "(12, 13), (15, 19) and (21, NULL)"
+   },
+   {
+    "l": "D",
+    "t": "(10, 11), (12, 13) and (15, 19)"
+   }
+  ],
+  "answer": "A",
+  "solution": [
+   "Pairs (n, nx): (10, 11), (11, 14), (14, 20), (20, NULL).",
+   "11 → 14 gives 12 to 13, 14 → 20 gives 15 to 19. `NULL > 21` is not true, so the last row goes."
+  ],
+  "concept": "A hole lies between a number and its next one.",
+  "blocks": [
+   "ex-ranges"
+  ],
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "In the last row `nx` is `NULL`. The comparison is unknown, and `WHERE` drops the row."
+   },
+   {
+    "answer": "B",
+    "why": "These are the neighbours of the hole. The missing numbers begin one later and end one earlier."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-04-q03",
+  "type": "NAT",
+  "marks": 2,
+  "text": "`login(day)` holds each day once: 2, 3, 4, 8, 10, 11 March. How many **different** values has `day - row_number() OVER (ORDER BY day)::int`?",
+  "answer": 3,
+  "solution": [
+   "Numbers 1 to 6. Differences: 1, 1, 1 (days 2, 3, 4), 8 − 4 = 4, 10 − 5 = 5, 11 − 6 = 5.",
+   "Different values: 1, 4, 5. That is one for each run."
+  ],
+  "concept": "One label for each island.",
+  "blocks": [
+   "fig-islands",
+   "trick-label"
+  ],
+  "common_wrong": [
+   {
+    "answer": 6,
+    "why": "The difference stays the same inside a run."
+   },
+   {
+    "answer": 2,
+    "why": "There are two **holes**, but three runs: the single day 8 is one too."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-04-q04",
+  "type": "MSQ",
+  "marks": 2,
+  "text": "`login(who, day)` can hold the same person and day **several times**. Which labels are equal for all rows of one run of days, and different for two runs of the same person?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`day - row_number() OVER (PARTITION BY who ORDER BY day)::int`"
+   },
+   {
+    "l": "B",
+    "t": "`day - dense_rank() OVER (PARTITION BY who ORDER BY day)::int`"
+   },
+   {
+    "l": "C",
+    "t": "`day - rank() OVER (PARTITION BY who ORDER BY day)::int`"
+   },
+   {
+    "l": "D",
+    "t": "`day - row_number() …` as in (A), but over `SELECT DISTINCT who, day FROM login`"
+   }
+  ],
+  "answer": [
+   "B",
+   "D"
+  ],
+  "solution": [
+   "The number must grow by exactly 1 from day to day. `dense_rank` does this also with equal days, and after `DISTINCT` there are no equal days.",
+   "`row_number` grows inside one day, and `rank` jumps after equal days."
+  ],
+  "concept": "Repeated days need dense_rank or DISTINCT.",
+  "blocks": [
+   "ex-twice",
+   "fig-ex-twice"
+  ],
+  "common_wrong": [
+   {
+    "answer": "C",
+    "why": "1, 2, 2, 3 March: `rank` gives 1, 2, 2, **4**, so 3 March gets another label."
+   },
+   {
+    "answer": "A",
+    "why": "Two rows of one day get two numbers, and the run breaks."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-04-q05",
+  "type": "NAT",
+  "marks": 1,
+  "text": "The runs of a person have the lengths 2, 5, 1, 4 days. In how many rows is `lag(day, 2) OVER (ORDER BY day) = day - 2` true? (Each day is there once.)",
+  "answer": 5,
+  "solution": [
+   "It is true from the third day of each run on.",
+   "A run of length $L$ gives $L - 2$ rows, if $L \\ge 3$: $5 - 2 = 3$ and $4 - 2 = 2$. Together 5."
+  ],
+  "concept": "Each row from the third on proves three days in a row.",
+  "blocks": [
+   "trick-look-back",
+   "ex-back"
+  ],
+  "common_wrong": [
+   {
+    "answer": 2,
+    "why": "Two runs are long enough, but each gives several rows. That is why `DISTINCT` is needed."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-04-q06",
+  "type": "MCQ",
+  "marks": 1,
+  "text": "What is `lag(num, 2) OVER (ORDER BY id)` in the second row of the table?",
+  "options": [
+   {
+    "l": "A",
+    "t": "The value of the first row"
+   },
+   {
+    "l": "B",
+    "t": "0"
+   },
+   {
+    "l": "C",
+    "t": "`NULL`"
+   },
+   {
+    "l": "D",
+    "t": "An error"
+   }
+  ],
+  "answer": "C",
+  "solution": [
+   "Two rows before the second row there is no row, so `lag` gives `NULL`.",
+   "`num = NULL` is not true, so such a row never passes the test. No extra condition is needed."
+  ],
+  "concept": "lag gives NULL when it looks past the edge.",
+  "blocks": [
+   "fig-three"
+  ],
+  "common_wrong": [
+   {
+    "answer": "A",
+    "why": "That would be `lag(num)` or `lag(num, 1)`."
+   },
+   {
+    "answer": "B",
+    "why": "Only if you ask for it: `lag(num, 2, 0)`."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-04-q07",
+  "type": "NAT",
+  "marks": 2,
+  "text": "One person clicks at 9:00, 9:20, 9:50, 10:21, 10:30, 12:00. A new visit begins after a pause of **more than 30 minutes**. How many visits?",
+  "answer": 3,
+  "solution": [
+   "Pauses: 20, 30, **31**, 9, **90** minutes.",
+   "Two are longer than 30. With the first click: $1 + 2 = 3$ visits."
+  ],
+  "concept": "Visits = 1 + number of long pauses.",
+  "blocks": [
+   "fig-sessions",
+   "ex-exact"
+  ],
+  "common_wrong": [
+   {
+    "answer": 4,
+    "why": "Exactly 30 minutes is not **more than** 30."
+   },
+   {
+    "answer": 2,
+    "why": "These are the long pauses. The first click begins a visit too."
+   }
+  ],
+  "source": "nexora"
+ },
+ {
+  "id": "nx-sql-13-04-q08",
+  "type": "MCQ",
+  "marks": 2,
+  "text": "`p` is the pause before a click (`NULL` for a person's first click). Which expression is 1 exactly when a visit begins (first click, or pause over 30 minutes)?",
+  "options": [
+   {
+    "l": "A",
+    "t": "`CASE WHEN p > INTERVAL '30 min' THEN 1 ELSE 0 END`"
+   },
+   {
+    "l": "B",
+    "t": "`CASE WHEN p <= INTERVAL '30 min' THEN 0 ELSE 1 END`"
+   },
+   {
+    "l": "C",
+    "t": "`CASE WHEN p <> INTERVAL '30 min' THEN 1 ELSE 0 END`"
+   },
+   {
+    "l": "D",
+    "t": "`CASE WHEN NOT (p <= INTERVAL '30 min') THEN 1 ELSE 0 END`"
+   }
+  ],
+  "answer": "B",
+  "solution": [
+   "For `p` = `NULL` each comparison is unknown, so `CASE` goes to `ELSE`.",
+   "In (B) `ELSE` is 1, right for the first click. In (A) and (D) it is 0."
+  ],
+  "concept": "With NULL, CASE falls into ELSE. Put the case for the first row there.",
+  "blocks": [
+   "ex-visits",
+   "trick-flag-sum"
+  ],
+  "common_wrong": [
+   {
+    "answer": "D",
+    "why": "`NOT` unknown is still unknown, so the first click gets 0."
+   },
+   {
+    "answer": "A",
+    "why": "The first click gets 0. The visits are then numbered from 0."
+   }
+  ],
+  "source": "nexora"
  }
 ]

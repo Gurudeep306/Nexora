@@ -1,0 +1,30 @@
+{
+ "kind": "sql",
+ "view": "compare/two",
+ "title": "The same day twice",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE login (id integer, day date); INSERT INTO login VALUES (1, '2026-03-01'), (2, '2026-03-02'), (3, '2026-03-02'), (4, '2026-03-03');",
+  "names": [
+   "row_number",
+   "dense_rank"
+  ],
+  "asks": {
+   "a": "SELECT day, day - row_number()\n  OVER (ORDER BY day)::int AS label\nFROM login\nORDER BY day",
+   "b": "SELECT day, day - dense_rank()\n  OVER (ORDER BY day)::int AS label\nFROM login\nORDER BY day"
+  },
+  "lit": [
+   [
+    "row_number()"
+   ],
+   [
+    "dense_rank()"
+   ]
+  ],
+  "say": [
+   "The numbers go 1, 2, 3, 4, but the days go 1, 2, 2, 3. So the label changes in the middle of the run.",
+   "Equal days get the same number, so the label stays the same for all four rows.",
+   "One run of three days, or two broken pieces. The second entry on 2 March makes the difference."
+  ]
+ }
+}

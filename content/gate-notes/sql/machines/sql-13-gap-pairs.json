@@ -1,0 +1,104 @@
+{
+ "kind": "sql",
+ "view": "patterns/tell",
+ "title": "Each day joined with the next day",
+ "data": {
+  "db": "empty",
+  "setup": "CREATE TABLE login (who text, day date, PRIMARY KEY (who, day)); INSERT INTO login SELECT 'Asha', d::date FROM unnest(ARRAY['2026-03-01','2026-03-02','2026-03-03','2026-03-06','2026-03-07','2026-03-09']::date[]) d;",
+  "asks": {
+   "bars": "SELECT who AS lane, extract(day FROM day)::int AS a, extract(day FROM day)::int + 1 AS b, extract(day FROM day)::int AS label, extract(day FROM day)::int AS id FROM login ORDER BY day",
+   "p": "SELECT to_char(a.day, 'FMDD Mon') AS day, to_char(b.day, 'FMDD Mon') AS next FROM login a JOIN login b ON b.day = a.day + 1 ORDER BY a.day"
+  },
+  "steps": [
+   {
+    "title": "Six days, three runs",
+    "text": "Your eye sees them at once: three days, two days, and one day alone. The database sees six rows.",
+    "sql": "SELECT a.day, b.day AS next\nFROM login a\nJOIN login b ON b.day = a.day + 1",
+    "bars": {
+     "of": "bars",
+     "span": 11,
+     "unit": "March",
+     "ticks": [
+      1,
+      3,
+      6,
+      9
+     ]
+    },
+    "show": [
+     {
+      "of": "p",
+      "as": "p",
+      "name": "pairs",
+      "only": []
+     }
+    ]
+   },
+   {
+    "title": "The join finds pairs",
+    "text": "Three days have a next day. The run of three days became two pairs, and nothing ties them together.",
+    "sql": "SELECT a.day, b.day AS next\nFROM login a\nJOIN login b ON b.day = a.day + 1",
+    "lit": [
+     "b.day = a.day + 1"
+    ],
+    "bars": {
+     "of": "bars",
+     "span": 11,
+     "unit": "March",
+     "ticks": [
+      1,
+      3,
+      6,
+      9
+     ],
+     "lit": {
+      "1": "now",
+      "2": "now",
+      "3": "now",
+      "6": "seen",
+      "7": "seen"
+     }
+    },
+    "show": [
+     {
+      "of": "p",
+      "as": "p",
+      "name": "pairs",
+      "lit": {
+       "1 Mar": "now",
+       "2 Mar": "now",
+       "6 Mar": "seen"
+      }
+     }
+    ],
+    "result": "3 pairs"
+   },
+   {
+    "title": "9 March is lost",
+    "text": "A day without a neighbour finds no partner. And the length of a run stands nowhere.",
+    "sql": "SELECT a.day, b.day AS next\nFROM login a\nJOIN login b ON b.day = a.day + 1",
+    "bars": {
+     "of": "bars",
+     "span": 11,
+     "unit": "March",
+     "ticks": [
+      1,
+      3,
+      6,
+      9
+     ],
+     "lit": {
+      "9": "bad"
+     }
+    },
+    "show": [
+     {
+      "of": "p",
+      "as": "p",
+      "name": "pairs"
+     }
+    ]
+   }
+  ]
+ }
+}
