@@ -433,5 +433,220 @@
       "ex-same"
     ],
     "source": "nexora"
+  },
+  {
+    "id": "nx-sql-01-03-q01",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "In which order does the meaning of a query say that these clauses run?",
+    "options": [
+      {
+        "l": "A",
+        "t": "SELECT, FROM, WHERE, GROUP BY, ORDER BY"
+      },
+      {
+        "l": "B",
+        "t": "FROM, SELECT, WHERE, GROUP BY, ORDER BY"
+      },
+      {
+        "l": "C",
+        "t": "FROM, WHERE, GROUP BY, SELECT, ORDER BY"
+      },
+      {
+        "l": "D",
+        "t": "WHERE, FROM, GROUP BY, ORDER BY, SELECT"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "FROM must bring the rows before anything can be tested.",
+      "WHERE tests rows, GROUP BY puts the rest together, SELECT works out the columns, ORDER BY sorts the finished rows."
+    ],
+    "concept": "The running order starts with FROM; SELECT comes late.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "That is the order in which the clauses are written, not the one in which they run."
+      }
+    ],
+    "blocks": [
+      "fig-run",
+      "trick-order"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-01-03-q02",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`r(g, v)` holds (a, 5), (a, 1), (b, 7), (b, 8), (c, 2), (c, 9), (d, 1). How many rows does `SELECT g, sum(v) FROM r WHERE v > 1 GROUP BY g HAVING count(*) >= 2` give?",
+    "answer": 2,
+    "solution": [
+      "WHERE first: (a, 1) and (d, 1) go. Left: one row of a, two of b, two of c.",
+      "Groups: a with 1 row, b with 2, c with 2. HAVING keeps b and c: 2 rows."
+    ],
+    "concept": "HAVING counts only the rows that WHERE has left.",
+    "common_wrong": [
+      {
+        "answer": 3,
+        "why": "That counts the two rows of a. But (a, 1) was gone before the groups were made."
+      }
+    ],
+    "blocks": [
+      "ex-track",
+      "fig-run"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-01-03-q03",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "Table `t(a, b)`. Which of these run in PostgreSQL?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`SELECT a + b AS s FROM t ORDER BY s`"
+      },
+      {
+        "l": "B",
+        "t": "`SELECT a + b AS s FROM t WHERE s > 5`"
+      },
+      {
+        "l": "C",
+        "t": "`SELECT a, sum(b) AS s FROM t GROUP BY a HAVING sum(b) > 5`"
+      },
+      {
+        "l": "D",
+        "t": "`SELECT a, sum(b) AS s FROM t GROUP BY a HAVING s > 5`"
+      }
+    ],
+    "answer": [
+      "A",
+      "C"
+    ],
+    "solution": [
+      "(A): ORDER BY runs after SELECT and knows `s`. (B): WHERE runs before SELECT, so `s` does not exist.",
+      "(C) repeats the expression, which is always allowed. (D): HAVING runs before SELECT too."
+    ],
+    "concept": "A name given with AS exists only after SELECT.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "MySQL accepts it, PostgreSQL and the SQL standard do not."
+      }
+    ],
+    "blocks": [
+      "fig-names",
+      "ex-five"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-01-03-q04",
+    "type": "MCQ",
+    "marks": 1,
+    "text": "`SELECT name, city, FROM passenger` stops with *syntax error at or near \"FROM\"*. What is wrong?",
+    "options": [
+      {
+        "l": "A",
+        "t": "`FROM` is spelt wrong"
+      },
+      {
+        "l": "B",
+        "t": "The table `passenger` does not exist"
+      },
+      {
+        "l": "C",
+        "t": "There is a comma too many"
+      },
+      {
+        "l": "D",
+        "t": "`city` is not a column"
+      }
+    ],
+    "answer": "C",
+    "solution": [
+      "The pointer shows the first word that does not fit. It is not always the wrong word.",
+      "After `city,` a column must follow, but `FROM` comes. The comma is one too many."
+    ],
+    "concept": "A syntax error points at the first word that cannot continue the statement.",
+    "common_wrong": [
+      {
+        "answer": "A",
+        "why": "`FROM` is right. PostgreSQL names it because it did not expect it after a comma."
+      }
+    ],
+    "blocks": [
+      "fig-errors",
+      "trick-before"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-01-03-q05",
+    "type": "NAT",
+    "marks": 2,
+    "text": "`t(x)` holds 3, 3, 3, 5, 5, 8, 9. How many rows does `SELECT DISTINCT x FROM t ORDER BY x LIMIT 3` give?",
+    "answer": 3,
+    "solution": [
+      "SELECT and DISTINCT first: 3, 5, 8, 9 remain.",
+      "Then the sort, and LIMIT takes three of these four: 3, 5, 8."
+    ],
+    "concept": "DISTINCT runs before LIMIT.",
+    "common_wrong": [
+      {
+        "answer": 1,
+        "why": "That takes the first three rows 3, 3, 3 and removes repeats after that. LIMIT is the last step."
+      }
+    ],
+    "blocks": [
+      "ex-distinct"
+    ],
+    "source": "nexora"
+  },
+  {
+    "id": "nx-sql-01-03-q06",
+    "type": "MSQ",
+    "marks": 2,
+    "text": "`SELECT city, count(*) FROM passenger WHERE pid > 100 GROUP BY city` runs on a table in which no `pid` is over 100. What is true?",
+    "options": [
+      {
+        "l": "A",
+        "t": "It is an error"
+      },
+      {
+        "l": "B",
+        "t": "It gives no row"
+      },
+      {
+        "l": "C",
+        "t": "With `GROUP BY city` removed, and `city` too, it gives one row with 0"
+      },
+      {
+        "l": "D",
+        "t": "It gives one row for each city with 0"
+      }
+    ],
+    "answer": [
+      "B",
+      "C"
+    ],
+    "solution": [
+      "WHERE leaves no row. Without rows there are no cities, so no groups: no row comes out.",
+      "Without GROUP BY all rows, here none, are one group. Its count is 0, so one row comes out."
+    ],
+    "concept": "GROUP BY makes groups only from rows that are there.",
+    "common_wrong": [
+      {
+        "answer": "D",
+        "why": "The cities of the rows that WHERE threw away are no longer known."
+      }
+    ],
+    "blocks": [
+      "ex-empty",
+      "fig-run"
+    ],
+    "source": "nexora"
   }
 ]

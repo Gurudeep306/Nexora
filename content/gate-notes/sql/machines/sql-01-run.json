@@ -1,0 +1,49 @@
+{
+  "kind": "sql",
+  "view": "rows/choices",
+  "title": "One query, clause by clause",
+  "hint": "Change a clause. Every step is worked out again.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "choices": [
+      {
+        "label": "WHERE",
+        "options": [
+          "status = 'CNF'",
+          "status <> 'CAN'",
+          "no WHERE"
+        ]
+      },
+      {
+        "label": "HAVING",
+        "options": [
+          "count(*) >= 2",
+          "no HAVING"
+        ]
+      },
+      {
+        "label": "LIMIT",
+        "options": [
+          "LIMIT 2",
+          "no LIMIT"
+        ]
+      }
+    ],
+    "runs": {
+      "0-0-0": "SELECT train_no, count(*) AS tickets\nFROM booking\nWHERE status = 'CNF'\nGROUP BY train_no\nHAVING count(*) >= 2\nORDER BY tickets DESC, train_no\nLIMIT 2",
+      "0-0-1": "SELECT train_no, count(*) AS tickets\nFROM booking\nWHERE status = 'CNF'\nGROUP BY train_no\nHAVING count(*) >= 2\nORDER BY tickets DESC, train_no",
+      "0-1-0": "SELECT train_no, count(*) AS tickets\nFROM booking\nWHERE status = 'CNF'\nGROUP BY train_no\nORDER BY tickets DESC, train_no\nLIMIT 2",
+      "0-1-1": "SELECT train_no, count(*) AS tickets\nFROM booking\nWHERE status = 'CNF'\nGROUP BY train_no\nORDER BY tickets DESC, train_no",
+      "1-0-0": "SELECT train_no, count(*) AS tickets\nFROM booking\nWHERE status <> 'CAN'\nGROUP BY train_no\nHAVING count(*) >= 2\nORDER BY tickets DESC, train_no\nLIMIT 2",
+      "1-0-1": "SELECT train_no, count(*) AS tickets\nFROM booking\nWHERE status <> 'CAN'\nGROUP BY train_no\nHAVING count(*) >= 2\nORDER BY tickets DESC, train_no",
+      "1-1-0": "SELECT train_no, count(*) AS tickets\nFROM booking\nWHERE status <> 'CAN'\nGROUP BY train_no\nORDER BY tickets DESC, train_no\nLIMIT 2",
+      "1-1-1": "SELECT train_no, count(*) AS tickets\nFROM booking\nWHERE status <> 'CAN'\nGROUP BY train_no\nORDER BY tickets DESC, train_no",
+      "2-0-0": "SELECT train_no, count(*) AS tickets\nFROM booking\nGROUP BY train_no\nHAVING count(*) >= 2\nORDER BY tickets DESC, train_no\nLIMIT 2",
+      "2-0-1": "SELECT train_no, count(*) AS tickets\nFROM booking\nGROUP BY train_no\nHAVING count(*) >= 2\nORDER BY tickets DESC, train_no",
+      "2-1-0": "SELECT train_no, count(*) AS tickets\nFROM booking\nGROUP BY train_no\nORDER BY tickets DESC, train_no\nLIMIT 2",
+      "2-1-1": "SELECT train_no, count(*) AS tickets\nFROM booking\nGROUP BY train_no\nORDER BY tickets DESC, train_no"
+    },
+    "rows": 13
+  }
+}

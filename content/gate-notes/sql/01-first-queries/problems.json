@@ -442,5 +442,220 @@
         "sql": "UPDATE works_on SET hours = 20;"
       }
     ]
+  },
+  {
+    "id": "nx-sql-01-03-s01",
+    "title": "Shuffled clauses",
+    "level": "easy",
+    "db": "railway",
+    "tags": [
+      "Order of clauses"
+    ],
+    "ask": "The four lines are in the wrong order. Put them right, so that `name` and `city` of the passengers with `pid` up to 5 appear, sorted by `name`.",
+    "start": "ORDER BY name\nFROM passenger\nSELECT name, city\nWHERE pid <= 5",
+    "ordered": true,
+    "hints": [
+      "A query is written in this order: SELECT, FROM, WHERE, ORDER BY."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT name, city\nFROM passenger\nWHERE pid <= 5\nORDER BY name;"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT name, city FROM passenger ORDER BY name",
+        "why": "Without `WHERE pid <= 5` all passengers appear."
+      },
+      {
+        "sql": "SELECT name, city FROM passenger WHERE pid <= 5",
+        "why": "The rows are right, but nobody has sorted them."
+      }
+    ],
+    "cases": [
+      {
+        "name": "names that sort the other way",
+        "sql": "UPDATE passenger SET name = 'Zara Ali' WHERE pid = 1;"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-01-03-s02",
+    "title": "The total that WHERE does not know",
+    "level": "easy",
+    "db": "railway",
+    "tags": [
+      "Alias"
+    ],
+    "ask": "A booking fee of 50 is added to every fare. Print `train_no`, `class` and `total` (fare plus 50) where the total is **more than 1000**. The query in the editor does not run. Repair it.",
+    "start": "SELECT train_no, class, amount + 50 AS total\nFROM fare\nWHERE total > 1000;",
+    "hints": [
+      "`WHERE` runs before `SELECT`, so `total` does not exist there.",
+      "Write the calculation again in `WHERE`, or put the query in brackets after `FROM`."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT train_no, class, amount + 50 AS total\nFROM fare\nWHERE amount + 50 > 1000;",
+        "name": "Written again"
+      },
+      {
+        "sql": "SELECT train_no, class, total\nFROM (SELECT train_no, class, amount + 50 AS total FROM fare) f\nWHERE total > 1000;",
+        "name": "Inner query"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT train_no, class, amount + 50 AS total FROM fare WHERE amount > 1000",
+        "why": "This tests the fare without the fee. A fare of 980 has a total of 1030."
+      },
+      {
+        "sql": "SELECT train_no, class, amount + 50 AS total FROM fare WHERE amount + 50 >= 1000",
+        "why": "“More than 1000” does not include 1000 itself."
+      }
+    ],
+    "cases": [
+      {
+        "name": "a fare of 980",
+        "sql": "INSERT INTO fare VALUES (29311, '3A', 980);"
+      },
+      {
+        "name": "a total of exactly 1000",
+        "sql": "INSERT INTO fare VALUES (29311, '2A', 950);"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-01-03-s03",
+    "title": "Who travels often?",
+    "level": "medium",
+    "db": "railway",
+    "tags": [
+      "GROUP BY",
+      "HAVING"
+    ],
+    "ask": "Print `pid` and the number of **confirmed** bookings (`status = 'CNF'`), called `tickets`, for each passenger with **at least two** of them.",
+    "hints": [
+      "Which rows are counted at all? That is `WHERE`.",
+      "One row for each passenger: `GROUP BY pid`.",
+      "A test on the count needs the finished groups: `HAVING count(*) >= 2`."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT pid, count(*) AS tickets\nFROM booking\nWHERE status = 'CNF'\nGROUP BY pid\nHAVING count(*) >= 2;"
+      },
+      {
+        "sql": "SELECT pid, tickets\nFROM (SELECT pid, count(*) AS tickets\n      FROM booking\n      WHERE status = 'CNF'\n      GROUP BY pid) t\nWHERE tickets >= 2;",
+        "name": "Without HAVING",
+        "note": "The inner query has made its groups, so the outer `WHERE` can test them."
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT pid, count(*) AS tickets FROM booking GROUP BY pid HAVING count(*) >= 2",
+        "why": "Waiting and cancelled bookings are counted too. Remove them with `WHERE` before the groups are made."
+      },
+      {
+        "sql": "SELECT pid, count(*) AS tickets FROM booking WHERE status = 'CNF' GROUP BY pid HAVING count(*) > 2",
+        "why": "“At least two” includes two: `>= 2`."
+      },
+      {
+        "sql": "SELECT pid, count(*) AS tickets FROM booking WHERE status = 'CNF' GROUP BY pid",
+        "why": "Passengers with one ticket are still there. The groups must be tested as well."
+      }
+    ],
+    "cases": [
+      {
+        "name": "nobody has a confirmed ticket",
+        "sql": "UPDATE booking SET status = 'CAN', seat_no = NULL;"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-01-03-s04",
+    "title": "One status too many",
+    "level": "medium",
+    "db": "railway",
+    "tags": [
+      "GROUP BY",
+      "Errors"
+    ],
+    "ask": "For each train **and** each status, print `train_no`, `status` and the number of bookings `n`. The query in the editor stops with an error. Read the message, then repair it.",
+    "start": "SELECT train_no, status, count(*) AS n\nFROM booking\nGROUP BY train_no;",
+    "hints": [
+      "The message names the column that has no single value in a group.",
+      "Two bookings belong to one group when train **and** status are the same."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT train_no, status, count(*) AS n\nFROM booking\nGROUP BY train_no, status;"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT train_no, min(status) AS status, count(*) AS n FROM booking GROUP BY train_no",
+        "why": "The error is gone, but now each train has one row, with a status picked by the alphabet."
+      },
+      {
+        "sql": "SELECT DISTINCT train_no, status, 1 AS n FROM booking",
+        "why": "The pairs are right, the numbers are not: nobody has counted."
+      }
+    ],
+    "cases": [
+      {
+        "name": "one train only",
+        "sql": "DELETE FROM payment; DELETE FROM booking WHERE train_no <> 29101;"
+      }
+    ]
+  },
+  {
+    "id": "nx-sql-01-03-s05",
+    "title": "The payments that matter",
+    "level": "hard",
+    "db": "railway",
+    "tags": [
+      "WHERE",
+      "HAVING",
+      "ORDER BY"
+    ],
+    "ask": "Take only payments of **more than 500**. Add them up for each `method`. Print `method` and `total` of the methods whose total is **more than 1000**, the largest total first.",
+    "ordered": true,
+    "hints": [
+      "Two tests: one on a single payment, one on a sum.",
+      "The first belongs into `WHERE`, the second into `HAVING`.",
+      "`ORDER BY` may use the name `total`, `HAVING` may not."
+    ],
+    "solutions": [
+      {
+        "sql": "SELECT method, sum(amount) AS total\nFROM payment\nWHERE amount > 500\nGROUP BY method\nHAVING sum(amount) > 1000\nORDER BY total DESC;"
+      }
+    ],
+    "wrong": [
+      {
+        "sql": "SELECT method, sum(amount) AS total FROM payment GROUP BY method HAVING sum(amount) > 1000 ORDER BY total DESC",
+        "why": "Payments of 500 and less are added up too. Remove them before the groups are made."
+      },
+      {
+        "sql": "SELECT method, sum(amount) AS total FROM payment WHERE amount > 1000 GROUP BY method ORDER BY total DESC",
+        "why": "This tests each payment against 1000. The question tests the sum."
+      },
+      {
+        "sql": "SELECT method, sum(amount) AS total FROM payment WHERE amount > 500 GROUP BY method HAVING sum(amount) > 1000 ORDER BY total",
+        "why": "Smallest first. The largest should lead: `DESC`."
+      },
+      {
+        "sql": "SELECT method, sum(amount) AS total FROM payment WHERE amount > 500 GROUP BY method ORDER BY total DESC",
+        "why": "Cash has a total of only 540, and it is still in the list."
+      }
+    ],
+    "cases": [
+      {
+        "name": "many small cash payments",
+        "sql": "INSERT INTO payment VALUES (20, 4107, 400, 'Cash'), (21, 4107, 400, 'Cash'), (22, 4107, 400, 'Cash');"
+      },
+      {
+        "name": "one method",
+        "sql": "UPDATE payment SET method = 'UPI';"
+      }
+    ]
   }
 ]

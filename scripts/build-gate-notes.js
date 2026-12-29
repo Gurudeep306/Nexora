@@ -1317,12 +1317,12 @@ function loadSubject(dir, id, ctx) {
     if (!j) continue;
     // The queries of an SQL figure are answered first; then it is checked like any other.
     if (j.value?.kind === "sql" && isObj(j.value.data)) {
-      const { trace, got, states, ...asked } = j.value.data;
-      const { db, setup, sql, asks, script, watch } = asked;
+      const { trace, traces, got, states, ...asked } = j.value.data;
+      const { db, setup, sql, runs, asks, script, watch } = asked;
       subject.machines.set(mm[1], j.value);
       ctx.later.push({
         kind: "figure",
-        q: { db, setup, sql, asks, script, watch },
+        q: { db, setup, sql, runs, asks, script, watch },
         put: (a) => {
           j.value.data = { ...asked, ...a };
           for (const p of ctx.figureProblems(j.value)) report.error(file, 1, `machine: ${p}`);
