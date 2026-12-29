@@ -3,10 +3,11 @@
   lights that run between them. Plain three.js; Thing.tsx owns it and asks for the next picture while something moves.
 */
 import {
-  AdditiveBlending, Box3, BoxGeometry, Color, DirectionalLight, DoubleSide, Group, InstancedMesh, MathUtils, Matrix4, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial,
+  AdditiveBlending, Box3, Color, DirectionalLight, DoubleSide, Group, InstancedMesh, MathUtils, Matrix4, Mesh, MeshBasicMaterial, MeshPhysicalMaterial, MeshStandardMaterial,
   SphereGeometry, Vector3, type BufferGeometry, type Camera, type Material, type Object3D, type Scene, type Texture,
 } from 'three'
 import { grainy } from '../../three/surface.ts'
+import { table } from '../../three/table.ts'
 import { isOf, type Pose, type Step, type Thing, type Tone, type Vec, type Way } from './things.ts'
 
 export const TONES: Record<Tone, string> = { signal: '#4fb4ff', heat: '#ffa24a', bad: '#ff5f57', good: '#5fd39a', light: '#b58cff' }
@@ -64,20 +65,9 @@ export class Bench {
     scene.add(this.root)
 
     if (thing.table !== false) {
-      // The table ends in the dark of the room, without an edge.
-      const m = new MeshStandardMaterial({ color: new Color(0.010, 0.011, 0.014), roughness: 0.66, envMapIntensity: 0.55, transparent: true, depthWrite: false })
-      const reach = (thing.view.far * 1.9).toFixed(1)
-      m.onBeforeCompile = (q) => {
-        q.vertexShader = q.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vFar;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvFar = position.xz;')
-        q.fragmentShader = q.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vFar;').replace('#include <opaque_fragment>', `diffuseColor.a *= 1.0 - smoothstep(${reach} * 0.35, ${reach}, length(vFar));\n#include <opaque_fragment>`)
-      }
-      m.customProgramCacheKey = () => `table ${reach}`
-      const g = new BoxGeometry(160, 0.02, 160)
-      const t = new Mesh(g, m)
+      const t = table(thing.view.far * 1.9)
+      this.junk.push(t.material, t.geometry)
       all.getCenter(t.position).y = all.min.y - 0.02
-      t.receiveShadow = true
-      t.renderOrder = -1
-      this.junk.push(m, g)
       this.root.add(t)
     }
     const size = all.getSize(new Vector3())

@@ -1,0 +1,9 @@
+{
+  "kind": "number",
+  "title": "Two floats added, step by step",
+  "hint": "Tap fraction bits, or change a power.",
+  "show": "add",
+  "start": {
+    "pair": 0
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "detector",
+  "title": "A machine that waits for a pattern.",
+  "hint": "Send bits, or give it a pattern of your own.",
+  "patterns": [
+    "101",
+    "110",
+    "111",
+    "1011",
+    "1001"
+  ],
+  "tape": "1101011"
+}

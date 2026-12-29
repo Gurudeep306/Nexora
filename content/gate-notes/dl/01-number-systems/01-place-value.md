@@ -109,6 +109,16 @@ Notice what the counter shows after three counts: **10**. In base 3, "10" means 
 three and nothing loose, which is three. That is why "10" means *the base itself* in every base:
 ten in decimal, two in binary, sixteen in hexadecimal.
 
+**Try it: turn the wheels.** Under each wheel stands what one step of it is worth, and in yellow what it gives now. The bar shows who gives most.
+
+:::machine{#fig-wheels spec="dl-01-wheels" depth="quick"}
+:::
+
+- **Count on twice from 1201:** at 1202 the last wheel has no digit left. The next count sends it to 0 and moves its neighbour.
+- **Turn the front wheel** one step: 27 more at once. The same step on the last wheel is 1.
+- **Change the base:** the number stays 46, and only the writing changes: 101110, 1201, 56, 46, 2E.
+- **Base 2:** every second count rolls a wheel over.
+
 :::definition{#place-value-def term="Positional numeral in base b" depth="quick"}
 Fix a whole number $b \ge 2$, the **base** (also called the **radix**). A base-$b$ numeral
 is a string of digits $d_k d_{k-1} \dots d_1 d_0$, optionally followed by a radix point and

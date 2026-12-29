@@ -1,0 +1,39 @@
+{
+  "kind": "chip",
+  "title": "One map, four ways to build it.",
+  "hint": "The two on the left group the 1s, the two on the right the 0s. Look at the number of transistors.",
+  "forms": [
+    "sop",
+    "nand",
+    "pos",
+    "nor"
+  ],
+  "circuits": [
+    {
+      "name": "AB + CD",
+      "cells": "0001000100011111",
+      "loops": [
+        "11--",
+        "--11"
+      ]
+    },
+    {
+      "name": "One 0 row",
+      "cells": "11110001",
+      "loops": [
+        "0--",
+        "-11"
+      ]
+    },
+    {
+      "name": "Four 0 pairs",
+      "cells": "0000011101110111",
+      "loops": [
+        "-1-1",
+        "-11-",
+        "1--1",
+        "1-1-"
+      ]
+    }
+  ]
+}

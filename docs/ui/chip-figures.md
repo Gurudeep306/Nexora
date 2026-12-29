@@ -29,6 +29,13 @@ no truth tables and no counts: they are worked out from the formula. The notes b
 | `wave` | `{ "span": 12 }`: every signal over time, under the circuit |
 | `faults: true` | Every line can be held at 0 or 1. Red is where the circuit goes wrong; the reader keeps inputs as tests, and each fault they find gets a tick. Only with formulas |
 | `delays` | Gate times other than 1, such as `{ "xor": 2 }` |
+| `regs`, `holds`, `word` | In a circuit, instead of `made`: a synchronous circuit from its equations, `"Q1 = X ^ Q1 ; Q0 = Q1' ; Z = Q1Q0"`; what the flip-flops hold at first; the name of the state when it is read as a number |
+| `next` | Instead of `regs`: the next state of every state, `"001 010 01X …"`. The reader changes the bits, and the smallest equations follow |
+| `cells`, `loops` | In a circuit, instead of `made`: a Karnaugh map as the value of every row (`"0110X…"`, 2 to 5 variables) and the groups at first (`"1-0-"`); without `loops` the smallest answer |
+| `forms` with `cells` | `sop`, `nand`, `pos`, `nor`: AND-OR, NAND-NAND, OR-AND, NOR-NOR. The last two group the 0s |
+| `primes: true` | On a map: all prime implicants are listed, forced ones marked, and the reader chooses among them |
+| `map` | `drawn`: the state diagram grows with every pulse. `whole`: it is there from the start |
+| `feed` | What the inputs bring at each pulse while the figure plays by itself: `{ "X": "1101" }` |
 | `plays` | The switches that move while the figure plays by itself. Without it: all rows in turn |
 
 **Formulas:** letters side by side for AND, `+` OR, `'` NOT, `^` XOR, `~` XNOR, and `and( ) or( ) nand( ) nor( ) xor( ) xnor( ) not( ) buf( )` for one gate exactly as
@@ -60,6 +67,60 @@ table at once. The file gives the functions (`want`, the rows that give 1) and t
 is a joined crossing that can be set, a dot is a fixed one, as in the lesson. From near, a crossing is a diode with its fuse, the way of the early fuse-programmed chips.
 `number` is for a ROM whose word is read as a number.
 
+## Circuits that remember
+
+A circuit with `loop` has wires that lead back, so its switches alone do not say what it shows. `loop` names what these nets hold at first; a flip-flop is told by its Q alone.
+
+- **Gate by gate, nothing assumed.** A flip-flop is two D latches of NAND gates and works on the **rising** edge. Races, false counts and a latch that never settles come out of
+  the gate times. The text must say so where a lesson uses falling edges.
+- `net.ts`: `begin` puts a circuit into a state, `rest` lets it settle, all gates at the same moment as in `clock.ts`.
+- `memory.ts` holds the parts (`dlatch`, `dff`, and both with a clear) and the boards of chapter 6. `seq.ts` builds any synchronous circuit from its equations and places it.
+- A board with `clock` gets the buttons One pulse, run and CLK; `state` names its flip-flops for the diagram; `show` lists the lines drawn over time.
+- `places.ts` places the states: rings with the ways that lead into them, or one ring when there are inputs. Tapping a state starts the circuit from there.
+
+Three figures of their own stand beside them, with rules in `machine.ts` and `edge.ts`:
+
+| Kind | The reader | File |
+|---|---|---|
+| `detector` | sends bits to a machine that finds a pattern, also one of their own; Mealy or Moore, overlapping or not | `patterns`, `tape` |
+| `twins` | splits the states of a machine into blocks, round by round, changes any cell, and asks for the shortest input that tells two states apart | `machines`, each with `rows` such as `"A D0 B1"` (Mealy) or `"A1 B E"` (Moore) |
+| `edge` | moves the two changes of D around the edge | only a title and a hint |
+
+## Groups that are gates
+
+A circuit with `cells` is built from the groups on a Karnaugh map (`kmap.ts`, `KmapView.tsx`): one gate for each group, in the colour of the group, and one that brings them together.
+
+- **Tapping.** The first tap begins a group. Every further tap makes it the smallest group that holds all tapped cells, as long as no wrong cell gets into it; else the text names
+  the cells in the way and a new group begins.
+- **The text** (`advice`) says one thing at a time: cells without a group, a group that can double, a spare group, a cheaper choice, or that it cannot get smaller. "Smallest" means
+  the fewest literals, then the fewest terms, as in the lessons.
+- **Flicker.** With `wave` the map marks every two neighbours that share no group (`gaps`). A dip on the line of F comes from the gate times alone.
+- The rules for prime implicants and smallest answers are those of the K-map lab (`gate/notes/labs/kmapLogic.ts`), checked against `minlib.py`.
+
+`"kind": "tabular"` (`tabular.ts`, `TabularFigure.tsx`) is the tabular method by hand: rows merged two by two, and the chart in which rows are paid for. `lists` holds functions as
+`cells`, up to four variables; `chart: true` begins with the chart.
+
+## Numbers in bits
+
+`"kind": "number"` (`numbers.ts` holds the rules; `NumberFigure.tsx`, `FloatViews.tsx` and `CodeViews.tsx` the views; `bits.tsx` the keys and the ruler). `show` names the view,
+`start` what it begins with:
+
+| `show` | The reader | `start` |
+|---|---|---|
+| `wheels` | turns counting wheels in base 2, 3, 8, 10 or 16 | `base`, `value` |
+| `groups` | cuts bits into threes or fours, from the point outwards | `bits`, `after` (bits behind the point), `by` |
+| `point` | moves the point through six bits and sees every number on a ruler | `after`, `want` |
+| `signed` | reads four bits in five ways, and steps round the wheel over its seam | `bits`, `reading` |
+| `float` | shares six bits between exponent and fraction | `exponent`, `bits` |
+| `ieee` | taps the 32 bits of a float, or types a number | `word` (index in `WORDS`) |
+| `add` | adds or subtracts two floats: line up, add, normalise, round | `pair` (index in `PAIRS`) |
+| `disc` | turns a disc whose eyes are not in line, in binary or Gray code | `code`, `turn` |
+| `hamming` | spoils bits of a Hamming (7,4) word | `data` |
+| `digits` | adds decimal digits in BCD or excess-3 | `code`, `x`, `y` |
+| `booth` | follows Booth's method round by round | `m`, `q` (the same number of bits) |
+
+The same questions are answered by a second engine, `content/gate-notes/_checks/dl/_numbers.py`, which uses exact fractions and the machine's own floats.
+
 ## How it works
 
 | File | Holds |
@@ -81,7 +142,7 @@ is a joined crossing that can be set, a dot is a fixed one, as in the lesson. Fr
   reached with the keyboard, through the buttons that a screen reader finds.
 - XOR is drawn as four NAND gates, 16 transistors. Real chips also use smaller ones, so the text says "here".
 
-**Checks** (`tests/chip-figures.test.js`): every fault of every figure and of 60 random circuits against a second engine; every program of the planes; 600 random formulas in three forms, and circuits in time, against a second engine (`content/gate-notes/_checks/dl/_chip_vectors.py`);
+**Checks** (`tests/chip-figures.test.js`): every state of every circuit with flip-flops, by its equations and gate by gate in time; latches under random switching; patterns against the whole tape, equal states against marked pairs; every fault of every figure and of 60 random circuits against a second engine; every program of the planes; 600 random formulas in three forms, and circuits in time, against a second engine (`content/gate-notes/_checks/dl/_chip_vectors.py`);
 every gate against its inside down to the transistors; 500 layouts for overlaps; every board against whole-number arithmetic for all its settings, and its wires piece by piece; every place in every figure; and what the lessons say about the figures. When a lesson
 makes a new claim about a figure, add it to the last test.
 

@@ -6,7 +6,7 @@
   that the gate has.
 */
 import { arrives, broken, type Fault } from './fault.ts'
-import { flat, gate, inside, maker, settle, type Bit, type Circuit, type Gate, type Kind, type Op } from './net.ts'
+import { begin, flat, gate, inside, loops, maker, rest, settle, type Bit, type Circuit, type Gate, type Kind, type Op } from './net.ts'
 
 /** The part of a gate's time that the wire before it takes. */
 export const WIRE = 0.6
@@ -43,12 +43,12 @@ export class Clock {
   /** What the switches ask for, also where a broken line does not follow. */
   private asked = new Map<string, Bit>()
 
-  constructor(c: Circuit, at: Record<string, Bit>, delays: Partial<Record<Op, number>> = {}, fault: Fault | null = null) {
+  constructor(c: Circuit, at: Record<string, Bit>, delays: Partial<Record<Op, number>> = {}, fault: Fault | null = null, held?: Record<string, Bit>) {
     this.delays = delays
     this.fault = fault
     this.wire = WIRE * Math.min(1, ...flat(c).gates.map((g) => this.time(g.op)))
     this.top = this.board('', c, new Map([...c.ins, '0', '1'].map((n) => [n, { net: n, late: 0 }])))
-    this.reset(at)
+    this.reset(at, held)
   }
   private time(op: Kind) { return this.delays[op as Op] ?? 1 }
 
@@ -100,8 +100,8 @@ export class Clock {
     for (const n of new Set(u.from.map((f) => f.net))) this.units.set(n, [...(this.units.get(n) ?? []), u])
   }
 
-  /** Everything at rest with these inputs. */
-  reset(at: Record<string, Bit>) {
+  /** Everything at rest with these inputs. `held`: what the flip-flops hold, when it is not what the circuit starts with. */
+  reset(at: Record<string, Bit>, held?: Record<string, Bit>) {
     this.queue = []
     this.due.clear()
     this.hist.clear()
@@ -113,6 +113,20 @@ export class Clock {
       }
     }
     this.asked = new Map(Object.entries(at))
+    if (loops(this.top.circuit)) {
+      const { all } = rest(this.top.circuit, at, begin(this.top.circuit, at, held))
+      const lay = (s: Scope) => {
+        const v = new Map([...s.nets].map(([n, { net }]) => [n, all.get(net)!]))
+        for (const { net } of s.nets.values()) this.hist.set(net, [[-1e6, all.get(net)!]])
+        for (const g of s.circuit.gates) {
+          const deep = s.inner.get(g.id)
+          if (g.out) lay(deep!)
+          else if (deep) fill(deep, settle(deep.circuit, Object.fromEntries(deep.circuit.ins.map((n, i) => [n, v.get(g.in[i])!]))))
+        }
+      }
+      lay(this.top)
+      return
+    }
     fill(this.top, broken(this.top.circuit, at, this.fault))
     // The last gate inside writes to the line that is broken: the line wins.
     if (this.fault && !this.fault.line.at) this.hist.set(this.fault.line.net, [[-1e6, this.fault.v]])
@@ -130,6 +144,11 @@ export class Clock {
     const h = this.hist.get(s.net)!
     for (let i = h.length - 1; i >= 0; i--) if (h[i][0] + s.late <= t) return h[i][0] + s.late
     return -1e6
+  }
+  /** The nets of the circuit at a place, as they are now. */
+  nets(path: string): Map<string, Bit> {
+    const s = path.split('/').filter(Boolean).reduce((x, id) => x.inner.get(id)!, this.top)
+    return new Map([...s.nets].map(([n, { net }]) => [n, this.value(net)]))
   }
   history(net: string) { return this.hist.get(net)! }
 
@@ -151,7 +170,7 @@ export class Clock {
     if (h.at(-1)![1] === v) return
     h.push([t, v])
     // Old enough to be seen nowhere any more.
-    while (h.length > 2 && h[1][0] < t - 60) h.shift()
+    while (h.length > 2 && h[1][0] < t - 120) h.shift()
     this.end = Math.max(this.end, t + WIRE)
     for (const unit of this.units.get(net) ?? []) for (const late of new Set(unit.from.filter((f) => f.net === net).map((f) => f.late))) this.push({ t: t + late, unit })
   }

@@ -1,0 +1,11 @@
+{
+  "kind": "number",
+  "title": "When the extra 6 comes",
+  "hint": "Tap a digit to change it.",
+  "show": "digits",
+  "start": {
+    "code": "bcd",
+    "x": 278,
+    "y": 159
+  }
+}

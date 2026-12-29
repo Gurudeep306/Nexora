@@ -1,0 +1,10 @@
+{
+  "kind": "number",
+  "title": "Six bits shared between exponent and fraction",
+  "hint": "Every mark is a number the format can hold.",
+  "show": "float",
+  "start": {
+    "exponent": 3,
+    "bits": "011000"
+  }
+}

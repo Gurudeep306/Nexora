@@ -1,0 +1,29 @@
+{
+ "kind": "chip",
+ "title": "One switch says what, the other says when.",
+ "hint": "With E = 1 the latch follows D. Switch E off and flip D.",
+ "circuits": [
+  {
+   "name": "D latch",
+   "board": "d-latch"
+  }
+ ],
+ "tries": [
+  {
+   "name": "Open, D = 1",
+   "bits": "11"
+  },
+  {
+   "name": "Shut",
+   "bits": "10"
+  },
+  {
+   "name": "Flip D",
+   "bits": "00"
+  },
+  {
+   "name": "Open again",
+   "bits": "01"
+  }
+ ]
+}

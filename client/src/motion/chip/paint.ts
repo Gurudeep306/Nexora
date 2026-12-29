@@ -17,6 +17,8 @@ export interface Hit { path: string; input?: string; line?: string; x: number; y
 
 const ON = '#ffc53d', OFF = '#6b7e88', INK = '#eef3f5', DIM = '#a9b7bd'
 const WRONG = '#ff6b6b'
+/** The colours of the groups on a map, and of their gates. */
+export const TONES = ['#5fb8ff', '#6fd6a8', '#ff9f6b', '#c79bff', '#ff86ad', '#7fd6dc', '#c3d56a', '#a7aefc']
 /** The names of the lines, and the same circuit without the fault. */
 export interface Test { lines: Line[]; good: Clock | null }
 const FONT = "Inter, system-ui, sans-serif"
@@ -188,6 +190,8 @@ export function paint(g: CanvasRenderingContext2D, W: number, H: number, plan: P
     g.strokeStyle = path === hover ? '#e8eef0' : '#4a5a63'
     g.stroke()
     if (h > 26) { g.globalAlpha = alpha * 0.5; g.strokeStyle = 'rgb(255 255 255 / 0.16)'; g.lineWidth = 1; trace([[x + r, y + 1.5], [x + w - r, y + 1.5]]); g.stroke() }
+    const mark = s.path ? undefined : plan.circuit.marks?.[n.id]
+    if (mark !== undefined) { g.globalAlpha = alpha; g.fillStyle = TONES[mark % TONES.length]; const t = Math.max(3, Math.min(f.s * 0.45, 9)); round(x + r, y + t * 0.5, w - 2 * r, t, t / 2); g.fill() }
     // Pads at the edge, where the wires are soldered on.
     g.globalAlpha = alpha
     const pad = Math.max(1.6, Math.min(f.s * 0.26, 6))
@@ -488,7 +492,7 @@ export function paintWave(g: CanvasRenderingContext2D, W: number, H: number, clo
   const X = (t: number) => W - 8 - (clock.now - t) * ((W - left - 8) / span)
   g.strokeStyle = 'rgb(255 255 255 / 0.07)'
   g.lineWidth = 1
-  for (let t = Math.ceil(clock.now - span); t <= clock.now; t++) { g.beginPath(); g.moveTo(X(t), 0); g.lineTo(X(t), H); g.stroke() }
+  for (let t = Math.ceil(clock.now - span), every = span > 40 ? 9 : 1; t <= clock.now; t += t % every ? 1 : every) if (!(t % every)) { g.beginPath(); g.moveTo(X(t), 0); g.lineTo(X(t), H); g.stroke() }
   rows.forEach((r, i) => {
     const [top, low] = [high * i + high * 0.22, high * i + high * 0.78]
     const y = (v: Bit) => (v ? top : low)

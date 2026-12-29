@@ -1,0 +1,17 @@
+{
+  "kind": "chip",
+  "title": "One gate, two customers.",
+  "hint": "The first circuit is the smallest for each lamp alone. The second has larger products, and still fewer gates.",
+  "circuits": [
+    {
+      "name": "Each lamp alone",
+      "made": "F = AB' + AC ; G = A'C + BC",
+      "start": "111"
+    },
+    {
+      "name": "With a shared gate",
+      "made": "F = AB' + ABC ; G = A'C + ABC",
+      "start": "111"
+    }
+  ]
+}

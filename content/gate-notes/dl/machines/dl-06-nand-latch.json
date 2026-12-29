@@ -1,0 +1,30 @@
+{
+ "kind": "chip",
+ "title": "The same pair from NAND gates: a 0 gives the order.",
+ "hint": "S' = 0 sets, R' = 0 resets, and both at 1 is rest.",
+ "circuits": [
+  {
+   "name": "NAND latch",
+   "board": "nand-latch",
+   "start": "11"
+  }
+ ],
+ "tries": [
+  {
+   "name": "Set",
+   "bits": "01"
+  },
+  {
+   "name": "Let go",
+   "bits": "11"
+  },
+  {
+   "name": "Reset",
+   "bits": "10"
+  },
+  {
+   "name": "Both",
+   "bits": "00"
+  }
+ ]
+}

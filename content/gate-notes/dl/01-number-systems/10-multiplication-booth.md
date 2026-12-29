@@ -248,6 +248,16 @@ when $M$ may be $-2^{n-1}$, whose negation does not fit in $n$ bits.)
 :::viz{#booth-viz spec="booth-scan" mode="animate" depth="standard"}
 :::
 
+**Try it: find the runs.** Under Q stands what each place costs: −1 where a run of 1s begins, seen from the right, and +1 just after it ends.
+
+:::machine{#fig-runs spec="dl-01-runs" depth="quick"}
+:::
+
+- **5 × 14:** three 1s in a row, but only two operations, because 14 = 16 − 2.
+- **Q = 01010** has no real runs: two 1s now cost four operations. Booth's method is worse here.
+- **Q = 11101** is −3. The run at the front never ends inside the word, so its +1 is missing, and that makes the number negative.
+- **Follow A and Q** in the table: what leaves A on the right enters Q on the left.
+
 :::world{#world-where-booth title="Where this is used" depth="quick"}
 - **Processor multipliers:** hardware multipliers commonly recode the multiplier in bit pairs, because half the partial products means less to add.
 - **Compilers:** for `x * 31` a compiler may write a shift and a subtraction, `(x << 5) - x`. That is Booth's trick on 11111.

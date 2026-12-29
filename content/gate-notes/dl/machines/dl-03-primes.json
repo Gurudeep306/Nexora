@@ -1,0 +1,20 @@
+{
+  "kind": "chip",
+  "title": "Which groups are forced, and which are a choice?",
+  "hint": "The small number in a 1 says how many prime implicants cover it. Tap a prime implicant to put it in or take it out.",
+  "primes": true,
+  "circuits": [
+    {
+      "name": "Three forced",
+      "cells": "0011110000000101"
+    },
+    {
+      "name": "Mixed",
+      "cells": "0101001100101110"
+    },
+    {
+      "name": "Spare middle",
+      "cells": "0100011100011101"
+    }
+  ]
+}

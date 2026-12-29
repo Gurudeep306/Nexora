@@ -1,0 +1,19 @@
+{
+  "kind": "tabular",
+  "title": "Two rows merge into one that is twice as large.",
+  "hint": "Tap one row, then its partner. Tap a number at the top to change the function.",
+  "lists": [
+    {
+      "name": "GATE 2015",
+      "cells": "1010111000100000"
+    },
+    {
+      "name": "Eight rows",
+      "cells": "1110000010110011"
+    },
+    {
+      "name": "With open rows",
+      "cells": "01010X110000000X"
+    }
+  ]
+}

@@ -203,6 +203,15 @@ output fed back. The block computes $aQ + ab + bQ$, which is the **majority** of
 :::viz{#feedback-stability-viz spec="feedback-stability" mode="animate" depth="standard"}
 :::
 
+**Try it: a wire that hears itself.** Three loops, one after another. Switch the inputs on and off again, and watch what stays.
+
+:::machine{#fig-loops spec="dl-06-loops" depth="quick"}
+:::
+
+- **An OR that hears itself:** switch X on, then off. Q stays 1, and no switch can bring it back. The loop has caught one 1 for ever.
+- **GATE 1991:** make A and B equal, then flip only one of them. Q stays where it was. With A and B different, the old Q decides.
+- **Ring of three:** with E = 1 there is no stable value. One round takes 3 gate times and turns the bit over, so Q repeats every 6.
+
 :::trick{#trick-cut-loop title="Cut, try 0, try 1" depth="standard"}
 For a one-wire loop you never need timing diagrams to find the stable states: cut the loop and
 evaluate the circuit twice per input row, once with $Q = 0$ and once with $Q = 1$. A value that
@@ -496,6 +505,15 @@ pair, and then the moment that pair is released.
 :::viz{#sr-latch-viz spec="sr-latch-feedback" mode="animate" depth="standard"}
 :::
 
+**Try it: set, let go, reset, let go.** The four buttons under the figure move both switches at once. Compare "Let go" after "Set" with "Let go" after "Reset".
+
+:::machine{#fig-nor-latch spec="dl-06-nor-latch" depth="quick"}
+:::
+
+- **The same switches, two answers.** S = R = 0 comes with Q = 1 or with Q = 0. Only the past tells them apart.
+- **Both, then Let go:** both gates leave 0 at the same moment, and then both see a 1 at the same moment. In the figure all gates are equally fast,
+  so Q and Q' chase each other. In a real latch one gate is a little faster and wins.
+
 :::definition{#forbidden term="The forbidden input" depth="standard"}
 For a NOR latch, $S = R = 1$ is called **forbidden** (or "not allowed", "invalid"). While it is
 applied, both gates see a controlling 1 and **both outputs are 0**, so $Q$ and $\overline{Q}$ are
@@ -649,6 +667,13 @@ the question to see whether the inputs are active low.
 
 :::viz{#nand-latch-viz spec="nand-latch" mode="animate" depth="standard"}
 :::
+
+**Try it: the same latch, with 0 as the order.** The switches rest at 1. Take one of them down to 0 and up again.
+
+:::machine{#fig-nand-latch spec="dl-06-nand-latch" depth="quick"}
+:::
+
+- **S' = 0** sets and **R' = 0** resets. With both at 0 both outputs are 1, not 0 as in the NOR latch.
 
 :::table{#nor-vs-nand title="NOR latch and NAND latch side by side" depth="standard"}
 | | NOR latch | NAND latch |
@@ -881,6 +906,14 @@ latches are often built inside FPGAs and standard-cell libraries, and it is the 
 
 :::viz{#mux-latch-viz spec="mux-latch" mode="animate" depth="standard"}
 :::
+
+**Try it: open and shut.** This is the D latch from four NAND gates and one inverter. Switch E on and flip D, then switch E off and flip D again.
+
+:::machine{#fig-d-latch spec="dl-06-d-latch" depth="quick"}
+:::
+
+- **E = 1:** every flip of D arrives at Q after a few gate times.
+- **E = 0:** the two gates in the middle both give 1. D may do what it likes, the pair on the right hears nothing of it.
 
 :::trap{#trap-dff-vs-latch title="A level-sensitive circuit is a latch, not a flip-flop" depth="standard"}
 GATE 2023 offered both "D flip-flop" and "D latch" for the MUX circuit. The MUX passes $D$ **for

@@ -1,0 +1,11 @@
+{
+  "kind": "number",
+  "title": "Groups on both sides of the point",
+  "hint": "Move the point and watch where the zeros go.",
+  "show": "groups",
+  "start": {
+    "bits": "101101110110",
+    "after": 5,
+    "by": 3
+  }
+}
