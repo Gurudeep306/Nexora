@@ -1,0 +1,17 @@
+{
+ "kind": "system",
+ "view": "address/tlb",
+ "title": "What the TLB remembers",
+ "wide": true,
+ "hint": "A1 means: process A touches its page 1. Write your own run.",
+ "data": {
+  "runs": [
+   "A1 A2 A1 A3 A2 A1 B1 B2 B1 A1 A2 A3",
+   "A1 A2 A3 A4 A1 A2 A3 A4",
+   "A1 A1 A2 A2 B1 A1 B1 A1"
+  ],
+  "lines": 4,
+  "tlb": 10,
+  "memory": 100
+ }
+}

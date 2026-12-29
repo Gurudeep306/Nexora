@@ -4,6 +4,7 @@
 // schedlib by tests/os-scheduler-lab.test.js.
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
@@ -202,4 +203,69 @@ test('working sets, copy on write and thrashing', async () => {
     const r = simulate(crowds[i].n, 48, crowds[i].w);
     assert.deepEqual([r.share, Math.round(r.busy * LONG), Math.round(r.disk * LONG), r.faults], theirs, JSON.stringify(crowds[i]));
   });
+});
+
+test('holes in memory under every rule, with and without compaction', async () => {
+  const { run, holes } = await load('rules/holes.ts');
+  const rules = ['first', 'best', 'worst', 'next'];
+  const cases = many(800, (i) => {
+    const events = [];
+    const here = [];
+    for (let k = 0; k < 12; k++) {
+      if (here.length > 1 && rnd(3) === 0) events.push([here.splice(rnd(here.length), 1)[0], null]);
+      else { const name = String.fromCharCode(65 + k); here.push(name); events.push([name, 40 + rnd(30) * 10]); }
+    }
+    return { kind: 'holes', events, total: 1000, rule: rules[i % 4], pack: i % 8 > 3 };
+  });
+  let packed = 0;
+  python(cases).forEach((theirs, i) => {
+    const c = cases[i];
+    const { seen } = run(c.events.map(([name, size]) => ({ name, size: size ?? undefined })), c.total, c.rule, { pack: c.pack });
+    packed += seen.filter((m) => m.packed).length;
+    const ours = seen.map((m) => { const h = holes(m.after, c.total).map((x) => x.size); return { blocks: m.after.map((b) => [b.name, b.at, b.size]), free: h.reduce((a, b) => a + b, 0), largest: Math.max(0, ...h) }; });
+    assert.deepEqual(ours, theirs, JSON.stringify(c));
+  });
+  assert.ok(packed > 50, 'compaction was hardly tried');
+});
+
+test('the TLB, page tables in levels, and tables that are searched', async () => {
+  const [tlb, { tables, search }] = await Promise.all(['rules/tlb.ts', 'rules/tables.ts'].map(load));
+  const runs = many(400, (i) => ({ kind: 'tlb', touches: many(4 + rnd(20), () => ['ABC'[rnd(3)], rnd(6)]), n: 1 + rnd(6), marked: i % 2 === 1 }));
+  python(runs).forEach((theirs, i) => {
+    const c = runs[i];
+    const ours = tlb.run(c.touches.map(([who, page]) => ({ who, page })), c.n, c.marked);
+    assert.deepEqual(ours.map((s) => [s.hit, s.lines.filter(Boolean).map((l) => [l.who, l.page]).sort()]), theirs, JSON.stringify(c));
+  });
+  const cuts = many(300, (i) => ({ kind: 'tables', pages: [...new Set(many(1 + rnd(9), () => rnd(64)))], bits: [[6], [3, 3], [2, 2, 2]][i % 3] }));
+  python(cuts).forEach((theirs, i) => assert.deepEqual(tables(cuts[i].pages, cuts[i].bits).map((t) => t.length), theirs, JSON.stringify(cuts[i])));
+  const looks = many(400, (i) => {
+    const frames = [...new Set(many(8, () => `${'ABC'[rnd(3)]}${rnd(10)}`))].map((t) => [t[0], Number(t[1])]);
+    const [who, page] = rnd(4) ? frames[rnd(frames.length)] : ['D', rnd(10)];
+    return { kind: 'search', frames, who, page, buckets: i % 2 ? 4 : 0 };
+  });
+  python(looks).forEach(([reads, frame], i) => {
+    const c = looks[i];
+    const ours = search(c.frames.map(([who, page]) => ({ who, page })), c.who, c.page, c.buckets || undefined);
+    assert.deepEqual([ours.found === undefined ? null : ours.reads.length, ours.found ?? null], [reads, frame], JSON.stringify(c));
+  });
+});
+
+test('an address through segments, through a page table, and how long it takes', async () => {
+  const [{ segments }, { pages }, { emat }] = await Promise.all(['address/segments.ts', 'address/pages.ts', 'address/average.ts'].map(load));
+  const figure = (n) => JSON.parse(fs.readFileSync(path.join(root, `content/gate-notes/os/machines/os-05-${n}.json`), 'utf8')).data;
+  const parts = figure('segments');
+  const paged = figure('pages');
+  const result = (l) => l.frames.at(-1).note.result ?? '';
+  const segs = many(300, () => ({ kind: 'segment', table: parts.segments.map((s) => [s.base, s.limit, s.rights]), s: rnd(5), d: rnd(42) * 50, how: 'rwx'[rnd(3)] }));
+  python(segs).forEach((theirs, i) => {
+    const { s, d, how } = segs[i];
+    assert.match(result(segments(parts, { s: String(s), d: String(d), how })), theirs === null ? /^A trap/ : new RegExp(`lies at ${theirs}$`), JSON.stringify(segs[i]));
+  });
+  const adds = many(300, () => { const p = 8 + rnd(5); return { kind: 'page', address: rnd(2) ? rnd(65536) : rnd(2 ** p * 8), size: 2 ** p, frames: paged.frames, p }; });
+  python(adds).forEach((theirs, i) => {
+    const c = adds[i];
+    assert.match(result(pages(paged, { p: String(c.p), va: String(c.address) })), theirs === null ? /^A trap/ : new RegExp(`^${c.address} lies at ${theirs}$`), JSON.stringify(c));
+  });
+  const means = many(100, () => ({ kind: 'emat', tlb: 1 + rnd(40), memory: 50 + rnd(200), hit: rnd(101), levels: 1 + rnd(4) }));
+  python(means).forEach((theirs, i) => assert.ok(Math.abs(emat(means[i], means[i].hit, means[i].levels) - theirs) < 1e-6, JSON.stringify(means[i])));
 });

@@ -1,0 +1,17 @@
+{
+ "kind": "system",
+ "view": "address/levels",
+ "title": "Which tables have to exist?",
+ "wide": true,
+ "hint": "Tap pages on and off. Then change the number of levels.",
+ "data": {
+  "used": [
+   0,
+   1,
+   2,
+   62,
+   63
+  ],
+  "most": 8
+ }
+}

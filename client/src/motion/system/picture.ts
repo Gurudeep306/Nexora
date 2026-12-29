@@ -126,7 +126,40 @@ export interface FramesPanel {
   disk?: { id: string; name: string; tone?: Tone; tap?: { label: string; set: { key: string; value: string } } }[]
   diskName?: string
 }
-export type SystemPanel = FramesPanel | PlacesPanel | ThreadsPanel | SharedPanel | PicksPanel | RoundPanel | GraphPanel
+/** Memory as an upright strip, true to scale, address 0 at the top; or two beside each other, with lines from a piece to where it lies. */
+export interface StripsPanel {
+  id: string
+  title?: string
+  beside?: boolean
+  kind: 'strips'
+  cols: {
+    id: string
+    name: string
+    /** The strip goes from 0 to here; the same through a run. */
+    max: number
+    /** What lies in it; the rest is free. An id is one thing in the whole panel: it glides from strip to strip. */
+    blocks: Piece[]
+    /** Free places the reader may choose, or that are looked at. */
+    holes?: { id: string; from: number; to: number; note?: string; tone?: Tone; tap?: Piece['tap'] }[]
+    /** One address in it. */
+    pointer?: { at: number; label: string; tone?: Tone }
+  }[]
+  /** It stands beside the strip, as tall as it would be inside. */
+  waits?: { id: string; name: string; note?: string; size: number; tone?: Tone }
+  /** Lines from a block of the first strip to one of the second. */
+  links?: { a: string; b: string; tone?: Tone }[]
+}
+export interface Piece {
+  id: string
+  name: string
+  /** Small, at its right end: "120 KB". */
+  note?: string
+  from: number
+  to: number
+  tone?: Tone
+  tap?: { label: string; set: { key: string; value: string } }
+}
+export type SystemPanel = StripsPanel | FramesPanel | PlacesPanel | ThreadsPanel | SharedPanel | PicksPanel | RoundPanel | GraphPanel
 
 /** Writes a run: `const s = system('…'); s.step(title, why, [panels]); return s.done()`. */
 export const system = (title: string) => net(title, 'Operating Systems')

@@ -448,6 +448,16 @@ Both spaces are cut into blocks of $s$ bytes. Byte $d$ of page $p$ is byte numbe
 :::viz{#translate-viz spec="os-mem-translate" mode="animate" depth="standard"}
 :::
 
+**Try it: flip the bits.** Tap any bit of the virtual address, or a page of the table.
+
+:::machine{#fig-pages spec="os-05-pages" depth="quick"}
+:::
+
+- **5900 is on page 5, at offset 780.** Page 5 lies in frame 1, so the byte is at 1804.
+- **Flip a bit on the right:** the page stays the same, and the same bit changes in the physical address.
+- **Flip a bit on the left:** another page, another frame, and the offset stays. With the first three bits you leave the table, and the access is a trap.
+- **Use 12 offset bits:** pages are 4 KB now. The same 5900 is on page 1, and it lies at 9996.
+
 :::viz{#mmu-flow-viz spec="os-mem-mmu-flow" mode="animate" depth="standard"}
 :::
 
