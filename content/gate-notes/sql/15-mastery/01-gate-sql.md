@@ -270,12 +270,12 @@ Nothing is missing.
 
 ## Are these queries the same?
 
-**Picture it:** two keys look alike. You do not measure them. You try them in a lock that is a little unusual.
+**Picture it:** two keys look alike. Try them in an unusual lock.
 
 :::machine{#fig-hunt spec="sql-15-g-hunt" depth="quick"}
 :::
 
-**Rule:** try three unusual tables: a **repeated** row, a **`NULL`**, an **empty** table. One difference, and they are not equivalent. If the question gives a key or `NOT NULL`, cross out the tables that this forbids.
+**Rule:** try three unusual tables: a **repeated** row, a **`NULL`**, an **empty** table. One difference decides. If a key or `NOT NULL` is given, cross out the tables that it forbids.
 
 ::::example{#ex-hunt-walk level="medium" title="A hunt with a key" depth="quick"}
 `s.a` is the primary key of s. Are `SELECT a FROM r WHERE a IN (SELECT a FROM s)` and `SELECT r.a FROM r JOIN s ON s.a = r.a` the same?

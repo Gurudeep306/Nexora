@@ -10180,50 +10180,93 @@
     2412,
     1004
    ],
-   "lessons": 19,
-   "written": 0,
+   "lessons": 52,
+   "pyqs": 53,
+   "written": 13,
    "size": {
-    "w": 1348,
+    "w": 3540,
     "h": 130
    },
    "links": [
     [
-     "z1",
-     "z2"
+     "01-first-queries",
+     "02-choosing-rows"
     ],
     [
-     "z2",
-     "z3"
+     "02-choosing-rows",
+     "03-working-with-values"
     ],
     [
-     "z3",
-     "z4"
+     "03-working-with-values",
+     "04-joining-tables"
     ],
     [
-     "z4",
-     "z5"
+     "04-joining-tables",
+     "05-groups-and-totals"
+    ],
+    [
+     "05-groups-and-totals",
+     "06-queries-inside-queries"
+    ],
+    [
+     "06-queries-inside-queries",
+     "07-window-functions"
+    ],
+    [
+     "07-window-functions",
+     "08-recursive-queries"
+    ],
+    [
+     "08-recursive-queries",
+     "09-making-and-changing-tables"
+    ],
+    [
+     "09-making-and-changing-tables",
+     "10-transactions-in-sql"
+    ],
+    [
+     "10-transactions-in-sql",
+     "13-interview-patterns"
+    ],
+    [
+     "13-interview-patterns",
+     "14-other-databases"
+    ],
+    [
+     "14-other-databases",
+     "15-mastery"
     ]
    ],
    "chapters": [
     {
-     "id": "z1",
-     "title": "Querying",
-     "written": false,
+     "id": "01-first-queries",
+     "title": "First queries",
+     "written": true,
      "lessons": [
       {
-       "id": "tables-keys",
-       "title": "Tables & keys",
-       "href": "/courses/sql/skill/tables-keys"
+       "id": "tables-and-keys",
+       "title": "Tables, rows and keys",
+       "href": "/courses/sql/tables-and-keys",
+       "minutes": 40
       },
       {
-       "id": "select-queries",
-       "title": "SELECT queries",
-       "href": "/courses/sql/skill/select-queries"
+       "id": "first-select",
+       "title": "SELECT and FROM",
+       "href": "/courses/sql/first-select",
+       "minutes": 40,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 2
       },
       {
-       "id": "filtering",
-       "title": "Filtering & NULLs",
-       "href": "/courses/sql/skill/filtering"
+       "id": "how-a-query-runs",
+       "title": "The order a query runs in",
+       "href": "/courses/sql/how-a-query-runs",
+       "minutes": 45,
+       "pyq": [
+        "db/sql"
+       ]
       }
      ],
      "zone": 1,
@@ -10233,29 +10276,47 @@
      ]
     },
     {
-     "id": "z2",
-     "title": "Combining data",
-     "written": false,
+     "id": "02-choosing-rows",
+     "title": "Choosing rows",
+     "written": true,
      "lessons": [
       {
-       "id": "aggregation",
-       "title": "Aggregation",
-       "href": "/courses/sql/skill/aggregation"
+       "id": "where-conditions",
+       "title": "WHERE: a test for every row",
+       "href": "/courses/sql/where-conditions",
+       "minutes": 40,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 1
       },
       {
-       "id": "joins",
-       "title": "Joins",
-       "href": "/courses/sql/skill/joins"
+       "id": "text-patterns",
+       "title": "Find text by its shape",
+       "href": "/courses/sql/text-patterns",
+       "minutes": 35,
+       "pyq": [
+        "db/sql"
+       ]
       },
       {
-       "id": "subqueries",
-       "title": "Subqueries",
-       "href": "/courses/sql/skill/subqueries"
+       "id": "null-logic",
+       "title": "NULL, three answers and duplicates",
+       "href": "/courses/sql/null-logic",
+       "minutes": 50,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 1
       },
       {
-       "id": "set-operations",
-       "title": "Set operations",
-       "href": "/courses/sql/skill/set-operations"
+       "id": "sort-and-limit",
+       "title": "ORDER BY, LIMIT and pages",
+       "href": "/courses/sql/sort-and-limit",
+       "minutes": 40,
+       "pyq": [
+        "db/sql"
+       ]
       }
      ],
      "zone": 2,
@@ -10265,29 +10326,45 @@
      ]
     },
     {
-     "id": "z3",
-     "title": "Modifying & designing",
-     "written": false,
+     "id": "03-working-with-values",
+     "title": "Working with values",
+     "written": true,
      "lessons": [
       {
-       "id": "dml",
-       "title": "Insert, update, delete",
-       "href": "/courses/sql/skill/dml"
+       "id": "types-and-numbers",
+       "title": "Types, numbers and rounding",
+       "href": "/courses/sql/types-and-numbers",
+       "minutes": 35,
+       "pyq": [
+        "db/sql"
+       ]
       },
       {
-       "id": "ddl-constraints",
-       "title": "DDL & constraints",
-       "href": "/courses/sql/skill/ddl-constraints"
+       "id": "text-functions",
+       "title": "Working with text",
+       "href": "/courses/sql/text-functions",
+       "minutes": 35,
+       "pyq": [
+        "db/sql"
+       ]
       },
       {
-       "id": "views",
-       "title": "Views",
-       "href": "/courses/sql/skill/views"
+       "id": "dates-and-times",
+       "title": "Dates and times",
+       "href": "/courses/sql/dates-and-times",
+       "minutes": 35,
+       "pyq": [
+        "db/sql"
+       ]
       },
       {
-       "id": "schema-design",
-       "title": "Schema design",
-       "href": "/courses/sql/skill/schema-design"
+       "id": "case-and-coalesce",
+       "title": "CASE, COALESCE and NULLIF",
+       "href": "/courses/sql/case-and-coalesce",
+       "minutes": 35,
+       "pyq": [
+        "db/sql"
+       ]
       }
      ],
      "zone": 3,
@@ -10297,29 +10374,59 @@
      ]
     },
     {
-     "id": "z4",
-     "title": "Advanced SQL",
-     "written": false,
+     "id": "04-joining-tables",
+     "title": "Joining tables",
+     "written": true,
      "lessons": [
       {
-       "id": "window-functions",
-       "title": "Window functions",
-       "href": "/courses/sql/skill/window-functions"
+       "id": "inner-join",
+       "title": "Joining two tables",
+       "href": "/courses/sql/inner-join",
+       "minutes": 45,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 3
       },
       {
-       "id": "ctes",
-       "title": "CTEs & recursion",
-       "href": "/courses/sql/skill/ctes"
+       "id": "many-tables",
+       "title": "Joining three tables and more",
+       "href": "/courses/sql/many-tables",
+       "minutes": 50,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 5
       },
       {
-       "id": "sql-transactions",
-       "title": "Transactions",
-       "href": "/courses/sql/skill/sql-transactions"
+       "id": "outer-joins",
+       "title": "LEFT, RIGHT and FULL JOIN",
+       "href": "/courses/sql/outer-joins",
+       "minutes": 50,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 1
       },
       {
-       "id": "procedures-triggers",
-       "title": "Procedures & triggers",
-       "href": "/courses/sql/skill/procedures-triggers"
+       "id": "self-joins",
+       "title": "A table joined to itself",
+       "href": "/courses/sql/self-joins",
+       "minutes": 45,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "other-joins",
+       "title": "Natural, USING, and joins without equality",
+       "href": "/courses/sql/other-joins",
+       "minutes": 45,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 2
       }
      ],
      "zone": 4,
@@ -10329,34 +10436,432 @@
      ]
     },
     {
-     "id": "z5",
-     "title": "Performance & projects",
-     "written": false,
+     "id": "05-groups-and-totals",
+     "title": "Groups and totals",
+     "written": true,
      "lessons": [
       {
-       "id": "indexes",
-       "title": "Indexes",
-       "href": "/courses/sql/skill/indexes"
+       "id": "aggregates",
+       "title": "count, sum, avg, min, max",
+       "href": "/courses/sql/aggregates",
+       "minutes": 45,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 1
       },
       {
-       "id": "query-plans",
-       "title": "EXPLAIN & tuning",
-       "href": "/courses/sql/skill/query-plans"
+       "id": "group-by",
+       "title": "GROUP BY: one row for each value",
+       "href": "/courses/sql/group-by",
+       "minutes": 55,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 4
       },
       {
-       "id": "library-db",
-       "title": "Library DB project",
-       "href": "/courses/sql/skill/library-db"
+       "id": "having",
+       "title": "HAVING against WHERE",
+       "href": "/courses/sql/having",
+       "minutes": 55,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 4
       },
       {
-       "id": "analytics-queries",
-       "title": "Analytics project",
-       "href": "/courses/sql/skill/analytics-queries"
+       "id": "conditional-aggregation",
+       "title": "Counting with a condition, and pivot",
+       "href": "/courses/sql/conditional-aggregation",
+       "minutes": 50,
+       "pyq": [
+        "db/sql"
+       ]
+      },
+      {
+       "id": "groups-after-joins",
+       "title": "Totals after a join",
+       "href": "/courses/sql/groups-after-joins",
+       "minutes": 55,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "grouping-sets",
+       "title": "ROLLUP, CUBE and GROUPING SETS",
+       "href": "/courses/sql/grouping-sets",
+       "minutes": 45,
+       "pyq": [
+        "db/sql"
+       ]
       }
      ],
      "zone": 5,
      "at": [
       1222,
+      65
+     ]
+    },
+    {
+     "id": "06-queries-inside-queries",
+     "title": "Queries inside queries",
+     "written": true,
+     "lessons": [
+      {
+       "id": "scalar-subqueries",
+       "title": "A query as one value or as a table",
+       "href": "/courses/sql/scalar-subqueries",
+       "minutes": 45,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "in-any-all",
+       "title": "IN, ANY and ALL",
+       "href": "/courses/sql/in-any-all",
+       "minutes": 60,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 10
+      },
+      {
+       "id": "correlated-and-exists",
+       "title": "Correlated subqueries and EXISTS",
+       "href": "/courses/sql/correlated-and-exists",
+       "minutes": 60,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 7
+      },
+      {
+       "id": "for-all",
+       "title": "“For all”: division in SQL",
+       "href": "/courses/sql/for-all",
+       "minutes": 50,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "set-operations",
+       "title": "UNION, INTERSECT and EXCEPT",
+       "href": "/courses/sql/set-operations",
+       "minutes": 50,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "with-queries",
+       "title": "WITH: a query in steps",
+       "href": "/courses/sql/with-queries",
+       "minutes": 55,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 2
+      },
+      {
+       "id": "algebra-to-sql",
+       "title": "One question in algebra, calculus and SQL",
+       "href": "/courses/sql/algebra-to-sql",
+       "minutes": 45,
+       "pyq": [
+        "db/sql"
+       ]
+      }
+     ],
+     "at": [
+      1496,
+      65
+     ]
+    },
+    {
+     "id": "07-window-functions",
+     "title": "Window functions",
+     "written": true,
+     "lessons": [
+      {
+       "id": "over-and-partition",
+       "title": "OVER: a total beside every row",
+       "href": "/courses/sql/over-and-partition",
+       "minutes": 45,
+       "pyq": [
+        "db/sql"
+       ]
+      },
+      {
+       "id": "ranking",
+       "title": "Ranking: row_number, rank, dense_rank, ntile",
+       "href": "/courses/sql/ranking",
+       "minutes": 50,
+       "pyq": [
+        "db/sql"
+       ]
+      },
+      {
+       "id": "lag-and-lead",
+       "title": "lag, lead, first_value, last_value",
+       "href": "/courses/sql/lag-and-lead",
+       "minutes": 50,
+       "pyq": [
+        "db/sql"
+       ]
+      },
+      {
+       "id": "frames",
+       "title": "Running totals and moving averages",
+       "href": "/courses/sql/frames",
+       "minutes": 55,
+       "pyq": [
+        "db/sql"
+       ]
+      }
+     ],
+     "at": [
+      1770,
+      65
+     ]
+    },
+    {
+     "id": "08-recursive-queries",
+     "title": "Recursive queries",
+     "written": true,
+     "lessons": [
+      {
+       "id": "recursive-with",
+       "title": "WITH RECURSIVE: a query that feeds itself",
+       "href": "/courses/sql/recursive-with",
+       "minutes": 50,
+       "pyq": [
+        "db/sql"
+       ]
+      }
+     ],
+     "at": [
+      2044,
+      65
+     ]
+    },
+    {
+     "id": "09-making-and-changing-tables",
+     "title": "Making and changing tables",
+     "written": true,
+     "lessons": [
+      {
+       "id": "create-table",
+       "title": "CREATE TABLE: from a form to a table",
+       "href": "/courses/sql/create-table",
+       "minutes": 45,
+       "pyq": [
+        "db/sql"
+       ]
+      },
+      {
+       "id": "constraints",
+       "title": "Constraints: rules the table keeps",
+       "href": "/courses/sql/constraints",
+       "minutes": 45,
+       "pyq": [
+        "db/sql"
+       ]
+      },
+      {
+       "id": "foreign-keys",
+       "title": "Foreign keys and what a delete does",
+       "href": "/courses/sql/foreign-keys",
+       "minutes": 50,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "insert-update-delete",
+       "title": "INSERT, UPDATE, DELETE, MERGE",
+       "href": "/courses/sql/insert-update-delete",
+       "minutes": 55,
+       "pyq": [
+        "db/sql"
+       ],
+       "pyqs": 1
+      },
+      {
+       "id": "views",
+       "title": "Views: a query with a name",
+       "href": "/courses/sql/views",
+       "minutes": 45,
+       "pyq": [
+        "db/sql"
+       ]
+      }
+     ],
+     "at": [
+      2318,
+      65
+     ]
+    },
+    {
+     "id": "10-transactions-in-sql",
+     "title": "Transactions",
+     "written": true,
+     "lessons": [
+      {
+       "id": "commit-and-rollback",
+       "title": "BEGIN, COMMIT and ROLLBACK",
+       "href": "/courses/sql/commit-and-rollback",
+       "minutes": 40,
+       "pyq": [
+        "db/sql"
+       ]
+      },
+      {
+       "id": "two-sessions",
+       "title": "Two sessions at once",
+       "href": "/courses/sql/two-sessions",
+       "minutes": 45,
+       "pyq": [
+        "db/sql"
+       ]
+      },
+      {
+       "id": "locks",
+       "title": "Locks, FOR UPDATE and deadlock",
+       "href": "/courses/sql/locks",
+       "minutes": 45,
+       "pyq": [
+        "db/sql"
+       ]
+      }
+     ],
+     "at": [
+      2592,
+      65
+     ]
+    },
+    {
+     "id": "13-interview-patterns",
+     "title": "Interview patterns",
+     "written": true,
+     "lessons": [
+      {
+       "id": "how-to-attack",
+       "title": "From the sentence to the query",
+       "href": "/courses/sql/how-to-attack",
+       "minutes": 60,
+       "pyq": [
+        "db/sql"
+       ]
+      },
+      {
+       "id": "nth-and-top-n",
+       "title": "The Nth highest, the top N of each group",
+       "href": "/courses/sql/nth-and-top-n",
+       "minutes": 60,
+       "pyq": [
+        "db/sql"
+       ]
+      },
+      {
+       "id": "duplicates-and-latest",
+       "title": "Duplicates and the latest row",
+       "href": "/courses/sql/duplicates-and-latest",
+       "minutes": 55,
+       "pyq": [
+        "db/sql"
+       ]
+      },
+      {
+       "id": "gaps-and-islands",
+       "title": "Gaps and islands, streaks",
+       "href": "/courses/sql/gaps-and-islands",
+       "minutes": 60,
+       "pyq": [
+        "db/sql"
+       ]
+      },
+      {
+       "id": "product-questions",
+       "title": "Growth, retention, funnels",
+       "href": "/courses/sql/product-questions",
+       "minutes": 65,
+       "pyq": [
+        "db/sql"
+       ]
+      },
+      {
+       "id": "intervals-and-schedules",
+       "title": "Overlaps and schedules",
+       "href": "/courses/sql/intervals-and-schedules",
+       "minutes": 55,
+       "pyq": [
+        "db/sql"
+       ]
+      }
+     ],
+     "at": [
+      2866,
+      65
+     ]
+    },
+    {
+     "id": "14-other-databases",
+     "title": "Other databases, JSON and arrays",
+     "written": true,
+     "lessons": [
+      {
+       "id": "dialects",
+       "title": "MySQL, Oracle, SQL Server",
+       "href": "/courses/sql/dialects",
+       "minutes": 45,
+       "pyq": [
+        "db/sql"
+       ]
+      }
+     ],
+     "at": [
+      3140,
+      65
+     ]
+    },
+    {
+     "id": "15-mastery",
+     "title": "Mastery",
+     "written": true,
+     "lessons": [
+      {
+       "id": "gate-sql",
+       "title": "GATE SQL: every kind of question",
+       "href": "/courses/sql/gate-sql",
+       "minutes": 60,
+       "pyq": [
+        "db/sql"
+       ]
+      },
+      {
+       "id": "sql-tricks",
+       "title": "Every trick on one page",
+       "href": "/courses/sql/sql-tricks",
+       "minutes": 45
+      },
+      {
+       "id": "mock-tests",
+       "title": "Timed tests",
+       "href": "/courses/sql/mock-tests",
+       "minutes": 160
+      }
+     ],
+     "at": [
+      3414,
       65
      ]
     }
