@@ -113,9 +113,9 @@ export function lessonProblems(source, { practice = [], years = {}, shortcuts, f
       if (attr(q, 'view') !== 'row' || !t) say(`${attr(q, 'id')} must be folded: view="row" title="…"`)
       else if (t.length > LIMITS.title) say(`the title “${t}” is over ${LIMITS.title} characters`)
     }
-    if (!pyqs.length && !own.length && !/\*\*Spot it:\*\*/.test(s)) continue // not a category
-    // A timed test alone is not a category either.
-    if (!pyqs.length && !/\*\*Spot it:\*\*/.test(s) && !/^:{3,}practice\{/m.test(s.replace(/^(:{4,})mock\{[^]*?^\1$/gm, ''))) continue
+    // Nor is a section that holds timed tests and nothing else to solve: a test must not say which category a question is from.
+    const loose = s.replace(/^(:{4,})mock\{[^]*?^\1$/gm, '').match(/^:{3,}practice\{/gm) ?? []
+    if (!pyqs.length && !loose.length && !/\*\*Spot it:\*\*/.test(s)) continue // not a category
     if (!/\*\*Spot it:\*\*/.test(s)) say('a category starts with **Spot it:**, the words in a question that give it away')
     const more = [...s.matchAll(MORE)]
     const levels = more.map(([, , head]) => ['easy', 'medium', 'gate'].indexOf(attr(head, 'level')))

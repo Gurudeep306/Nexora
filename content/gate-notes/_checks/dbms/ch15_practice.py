@@ -74,4 +74,4 @@ answer("nx-dbms-15-04-q04", choices(A=True, B=True, C=True, D=snowflake < star))
 sales = [40] * 30 + [80] * 10
 answer("nx-dbms-15-04-q05", sum(sales) // len(sales))
 
-all_answered("nx-dbms-15-")
+all_answered(tuple(f"nx-dbms-15-0{n}-q0" for n in (1, 2, 3, 4)))   # q11 to q55 of 15-03 are the timed tests: ch15_timed_tests.py

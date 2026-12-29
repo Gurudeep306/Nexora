@@ -67,6 +67,12 @@ function tables(d: Told, store: Store, lit?: { item: string; tone: Tone }): Rela
   })
 }
 
+/** Where the number of an item stands, for an answer that flies out of it. */
+function cell(d: Told, p: Place): string | undefined {
+  const at = d.show.find((s) => s.table === p.table && s.rows.includes(p.row) && s.cols.includes(p.col!))
+  return at && `r.${rail(at.table, { cols: at.cols, rows: at.rows }).id}.${p.row}.${at.cols.indexOf(p.col!)}`
+}
+
 /** The words of a step. */
 function tell(d: Told, moves: Move[], i: number, now: After, was: Store, known: Store): [string, string] {
   const m = moves[i]
@@ -122,7 +128,8 @@ export const sessionViews: Views = {
             const p = d.places[m.item!]
             const sql = m.act === 'c' ? 'COMMIT;' : m.act === 'a' ? 'ROLLBACK;' : m.act === 'r' ? `${where(p)};` : one && !p.states ? `UPDATE ${p.table} SET ${p.col} = ${m.expr!.replace(m.item!, p.col!)} WHERE\u00a0…;` : `${p.sql.replace('{v}', numbers(states[k].value!))};`
             const bad = states[k].trouble
-            return [{ id: m.id, who: m.t, does: sql, says: m.act === 'r' ? `${shown(p, states[k].value!)}` : undefined, tone: plain ? undefined : k === i ? (bad ? 'bad' as const : 'now' as const) : states[i].trouble?.by === k ? 'seen' as const : undefined }]
+            const from = m.act === 'r' && p.col && !plain ? cell(d, p) : undefined
+            return [{ id: m.id, who: m.t, does: sql, says: m.act === 'r' ? shown(p, states[k].value!) : undefined, from, tone: plain ? undefined : k === i ? (bad ? 'bad' as const : 'now' as const) : states[i].trouble?.by === k ? 'seen' as const : undefined }]
           }),
         ],
       })
