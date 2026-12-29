@@ -214,7 +214,23 @@ add("ex-phones", "er/tables", "Phones and an address", model=model(ent("Clinic",
 add("ex-weak-loan", "er/tables", "A weak box with two relationships", model=model(ent("Bill", "bno", "day"), ent("Line", "lno", "count"), ent("Item", "ino", "price"), rel("contains", "Bill", "Line", "1:N", total="b", weak="Line"), rel("of", "Line", "Item", "N:1", total="a")))
 
 # ── fewest-tables ───────────────────────────────────────────────────────────
-add("lab", "er/lab", "Your own diagram, counted", "Set the ratio and the double lines. Watch the number of tables.", wide=True, a="A", b="B", rel="R")
+P, TR = "Passenger: pid*, name, phone", "Train: train_no*, name"
+BOOKS = [P, TR, "Passenger M - books - N Train: day"]
+SEATS = [TR, "weak Seat: seat_no*, class", "Train 1 - has = N Seat"]
+PAIR = ["Ticket: pnr*, class", "Payment: pay_id*, amount", "Ticket 1 - pays = 1 Payment"]
+add("lab", "er/build", "Your own diagram, turned into tables", "* marks the key, + several values, - a single and = a double line. The 1 and N stand as in the drawing.", wide=True,
+    tries=[{"name": "A booking", "lines": BOOKS}, {"name": "Seats of a train", "lines": SEATS}, {"name": "Ticket and payment", "lines": PAIR}, {"name": "Station, train, run", "lines": [
+        "Station: code*, city", TR, "weak Run: day*, seats_left", "Train N = starts_at - 1 Station", "Train 1 - runs = N Run"]}],
+    goals=[
+        {"ask": "“A booking” has 3 tables. A passenger may now book only one train. Change one letter, and 2 tables are enough.", "tables": 2, "entities": ["Passenger", "Train"], "rel": "books",
+         "why": "Each passenger has at most one train, so the train number and the day fit into the passenger’s row.", "solution": {"diagram": [P, TR, "Passenger N - books - 1 Train: day"]}},
+        {"ask": "A passenger has several phones. Mark phone, and see its table.", "table": {"name": "Passenger_phone", "key": ["pid", "phone"]},
+         "why": "One cell holds one value. So each number gets a row, beside the passenger’s key.", "solution": {"diagram": [P + "+", TR, "Passenger M - books - N Train: day"]}},
+        {"ask": "Every payment needs a ticket, but not every ticket is paid. Get 1 table out of the two.", "tables": 1, "entities": ["Ticket", "Payment"],
+         "why": "Each payment fits into the row of its ticket. An unpaid ticket keeps empty cells there, so they must be allowed.", "solution": {"diagram": PAIR, "nulls": True}},
+        {"ask": "Give a train coaches: Coach is weak, and its key has two columns.", "table": {"name": "Coach", "key": ["train_no", "coach_no"]},
+         "why": "Coach B2 exists in many trains. Only with the train number does it name one coach.", "solution": {"diagram": [TR, "weak Coach: coach_no*, class", "Train 1 - has = N Coach"]}},
+    ])
 add("merge", "intro/rows", "Two tables folded into one", steps=[
     step("Each person has one passport", "And each passport one person: 1:1, both sides total.", sheet("person", "pid name", [[1, "Asha"], [2, "Omar"]]), sheet("passport", "pno until pid", [["Z7", 2030, 1], ["Z9", 2031, 2]])),
     step("Every row has exactly one partner", "So the two rows fit into one, and no cell is empty.", sheet("person", "pid name pno until", [[1, "Asha", "Z7", 2030], [2, "Omar", "Z9", 2031]], now="1 2"), result="1 table"),

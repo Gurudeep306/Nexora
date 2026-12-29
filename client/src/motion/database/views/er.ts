@@ -1,8 +1,9 @@
 /* Chapter 2, the ER model: diagrams that grow, ratios tried on real pairs, and diagrams that turn into tables. The rules are ../rules/er.ts. Guide: docs/ui/database-figures.md. */
 import { view, type Views } from '../../compiler/view.ts'
 import { draw } from '../er/draw.ts'
+import { parse } from '../er/write.ts'
 import { db, type AnyPanel, type ErLink, type ErNode, type ErPanel, type GraphPanel, type Relation, type Tone, type Value } from '../picture.ts'
-import { broken, ratioOf, rejoin, toTables, type Fact, type Model, type Pair, type Rule, type Table } from '../rules/er.ts'
+import { broken, ratioOf, rejoin, tablesOf, toTables, type Fact, type Model, type Pair, type Rule, type Table } from '../rules/er.ts'
 
 /* ------------------------------------------------------- a drawn diagram */
 
@@ -43,12 +44,12 @@ interface Mapped {
 }
 const relation = (t: Table, now: string[] | 'all' | undefined, rows?: Value[][]): Relation => ({
   id: t.id.replace(/[^A-Za-z0-9_]+/g, '-'), name: t.name, tone: now === 'all' ? 'now' : undefined,
-  cols: t.cols.map((c) => ({ name: c.name, mark: c.key ? 'key' : c.ref ? 'foreign' : undefined, tone: Array.isArray(now) && now.includes(c.name) ? 'now' : undefined })),
+  cols: t.cols.map((c) => ({ name: c.name, mark: c.key && c.ref ? 'both' : c.key ? 'key' : c.ref ? 'foreign' : undefined, tone: Array.isArray(now) && now.includes(c.name) ? 'now' : undefined })),
   rows: (rows ?? []).filter((r) => r.length === t.cols.length).map((cells, i) => ({ id: `r${i}`, cells, tones: Array.isArray(now) ? t.cols.map((c) => (now.includes(c.name) ? 'now' : undefined)) : undefined })),
 })
 const many = (n: number, w = 'table') => `${n} ${w}${n === 1 ? '' : 's'}`
 
-function mapping(m: Model, o: { nulls?: boolean; rows?: Mapped['rows'] }) {
+function mapping(m: Model, o: { nulls?: boolean; rows?: Mapped['rows']; count?: boolean }) {
   const n = db('From the diagram to tables')
   const moves = toTables(m, o)
   n.step('The diagram', 'Each symbol asks one question: does it need a table, or does it fit into a table that is there already?', [draw(m)], { result: '0 tables' })
@@ -58,7 +59,28 @@ function mapping(m: Model, o: { nulls?: boolean; rows?: Mapped['rows'] }) {
     n.step(v.title, v.why, [draw(m, tones), { id: 'tables', kind: 'relations', tables: v.tables.map((t) => relation(t, t.id === v.now.table ? (v.now.cols ?? 'all') : undefined, o.rows?.[t.name])) }], { result: many(v.tables.length) })
     for (const s of v.symbols) done[s] = 'gone'
   })
+  if (o.count) {
+    const all = moves.at(-1)!.tables
+    // Why each table is there: the move that made it.
+    const made = all.map((t) => { const v = moves.find((x) => x.now.table === t.id && !x.now.cols)!; return [t.name, m.rels.some((r) => r.name === v.symbols[0]) ? 'many on both sides' : v.symbols[0].includes('-') ? 'several values' : v.symbols.length > 1 ? 'a weak entity' : 'an entity'] })
+    n.step(`${many(all.length)}, and why each is there`, `${all.length === 1 ? 'It cannot be fewer.' : 'Leave one out and a fact has no place.'} ${m.rels.some((r) => r.ends.some((x) => x.max === '1')) ? 'A relationship with a 1 got no table: it is a column, or it folded two tables into one.' : ''}`.trim(), [draw(m), { id: 'tables', kind: 'relations', tables: all.map((t) => relation(t, undefined)) }, { id: 'why', kind: 'table', cols: ['Table', 'It is there for'], rows: made.map((c, i) => ({ id: `w${i}`, cells: c })) }], { result: many(all.length) })
+  }
   return n.done()
+}
+
+/* ------------------------------------------------- the reader's diagram */
+
+/** What a goal asks of the reader's diagram; everything that is given must hold. */
+interface Wanted { ask: string; why: string; solution: { diagram: string[]; nulls?: boolean }; tables?: number; /** These entities are still in it. */ entities?: string[]; /** This relationship is still in it. */ rel?: string; table?: { name: string; key?: string[]; cols?: string[] } }
+interface Build { tries: { name: string; lines: string[] }[]; goals?: Wanted[] }
+const same = (a: string[], b: string[]) => a.length === b.length && a.every((x) => b.includes(x))
+function reached(g: Wanted, input: Record<string, string>): boolean {
+  let m: Model
+  try { m = parse(input.diagram) } catch { return false }
+  const all = tablesOf(m, { nulls: input.nulls === 'yes' })
+  const t = g.table && all.find((x) => x.name === g.table!.name)
+  return (g.tables === undefined || all.length === g.tables) && (g.entities ?? []).every((x) => m.entities.some((e) => e.name === x)) && (!g.rel || m.rels.some((r) => r.name === g.rel)) &&
+    (!g.table || (!!t && (!g.table.key || same(g.table.key, t.cols.filter((c) => c.key).map((c) => c.name))) && (g.table.cols ?? []).every((x) => t.cols.some((c) => c.name === x))))
 }
 
 /* ---------------------------------------------------- lines between dots */
@@ -127,21 +149,14 @@ export const views: Views = {
     },
   }),
 
-  /** The reader sets the ratio and who must take part; the tables follow. */
-  lab: view<{ a: string; b: string; rel: string }>({
-    controls: () => [
-      { kind: 'choice', key: 'ratio', label: 'Ratio', options: RATIO, value: 'N:1' },
-      { kind: 'choice', key: 'part', label: 'Must take part', options: [['none', 'Nobody'], ['left', 'The left side'], ['right', 'The right side'], ['both', 'Both']] },
-      { kind: 'choice', key: 'more', label: 'Also', options: [['no', 'Nothing'], ['attr', 'A date on the relationship'], ['multi', 'Several phones']] },
-      { kind: 'choice', key: 'nulls', label: 'Empty places', options: [['no', 'Not to save a table'], ['yes', 'Allowed']] },
+  /** The reader writes the diagram (../er/write.ts); its tables follow, each with its reason. */
+  build: view<Build>({
+    controls: (d) => [
+      { kind: 'lines', key: 'diagram', label: 'Your diagram: one entity or relationship in each line', tries: d.tries, max: 420 },
+      { kind: 'choice', key: 'nulls', label: 'Empty cells', options: [['no', 'No empty cells to save a table'], ['yes', 'Empty cells allowed']] },
     ],
-    make: (d, input) => {
-      const r = ruleOf(input.ratio ?? 'N:1', input.part)
-      return mapping({
-        entities: [{ name: d.a, key: ['a'], attrs: ['x'], multi: input.more === 'multi' ? ['phone'] : undefined }, { name: d.b, key: ['b'], attrs: ['y'] }],
-        rels: [{ name: d.rel, ends: [{ e: d.a, max: r.left, total: r.leftTotal }, { e: d.b, max: r.right, total: r.rightTotal }], attrs: input.more === 'attr' ? ['since'] : undefined }],
-      }, { nulls: input.nulls === 'yes' })
-    },
+    goals: (d) => (d.goals ?? []).map((g) => ({ ask: g.ask, why: g.why, solution: { diagram: g.solution.diagram.join('\n'), nulls: g.solution.nulls ? 'yes' : 'no' }, met: (input) => reached(g, input) })),
+    make: (_, input) => mapping(parse(input.diagram), { nulls: input.nulls === 'yes', count: true }),
   }),
 
   /** Lines are drawn one after another; the ratio and the participation say which are allowed. */

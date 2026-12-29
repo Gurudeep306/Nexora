@@ -1,12 +1,117 @@
 {
   "kind": "database",
-  "view": "er/lab",
-  "title": "Your own diagram, counted",
-  "hint": "Set the ratio and the double lines. Watch the number of tables.",
+  "view": "er/build",
+  "title": "Your own diagram, turned into tables",
+  "hint": "* marks the key, + several values, - a single and = a double line. The 1 and N stand as in the drawing.",
   "wide": true,
   "data": {
-    "a": "A",
-    "b": "B",
-    "rel": "R"
+    "tries": [
+      {
+        "name": "A booking",
+        "lines": [
+          "Passenger: pid*, name, phone",
+          "Train: train_no*, name",
+          "Passenger M - books - N Train: day"
+        ]
+      },
+      {
+        "name": "Seats of a train",
+        "lines": [
+          "Train: train_no*, name",
+          "weak Seat: seat_no*, class",
+          "Train 1 - has = N Seat"
+        ]
+      },
+      {
+        "name": "Ticket and payment",
+        "lines": [
+          "Ticket: pnr*, class",
+          "Payment: pay_id*, amount",
+          "Ticket 1 - pays = 1 Payment"
+        ]
+      },
+      {
+        "name": "Station, train, run",
+        "lines": [
+          "Station: code*, city",
+          "Train: train_no*, name",
+          "weak Run: day*, seats_left",
+          "Train N = starts_at - 1 Station",
+          "Train 1 - runs = N Run"
+        ]
+      }
+    ],
+    "goals": [
+      {
+        "ask": "“A booking” has 3 tables. A passenger may now book only one train. Change one letter, and 2 tables are enough.",
+        "tables": 2,
+        "entities": [
+          "Passenger",
+          "Train"
+        ],
+        "rel": "books",
+        "why": "Each passenger has at most one train, so the train number and the day fit into the passenger’s row.",
+        "solution": {
+          "diagram": [
+            "Passenger: pid*, name, phone",
+            "Train: train_no*, name",
+            "Passenger N - books - 1 Train: day"
+          ]
+        }
+      },
+      {
+        "ask": "A passenger has several phones. Mark phone, and see its table.",
+        "table": {
+          "name": "Passenger_phone",
+          "key": [
+            "pid",
+            "phone"
+          ]
+        },
+        "why": "One cell holds one value. So each number gets a row, beside the passenger’s key.",
+        "solution": {
+          "diagram": [
+            "Passenger: pid*, name, phone+",
+            "Train: train_no*, name",
+            "Passenger M - books - N Train: day"
+          ]
+        }
+      },
+      {
+        "ask": "Every payment needs a ticket, but not every ticket is paid. Get 1 table out of the two.",
+        "tables": 1,
+        "entities": [
+          "Ticket",
+          "Payment"
+        ],
+        "why": "Each payment fits into the row of its ticket. An unpaid ticket keeps empty cells there, so they must be allowed.",
+        "solution": {
+          "diagram": [
+            "Ticket: pnr*, class",
+            "Payment: pay_id*, amount",
+            "Ticket 1 - pays = 1 Payment"
+          ],
+          "nulls": true
+        }
+      },
+      {
+        "ask": "Give a train coaches: Coach is weak, and its key has two columns.",
+        "table": {
+          "name": "Coach",
+          "key": [
+            "train_no",
+            "coach_no"
+          ]
+        },
+        "why": "Coach B2 exists in many trains. Only with the train number does it name one coach.",
+        "solution": {
+          "diagram": [
+            "Train: train_no*, name",
+            "weak Coach: coach_no*, class",
+            "Train 1 - has = N Coach"
+          ]
+        }
+      }
+    ]
   }
 }

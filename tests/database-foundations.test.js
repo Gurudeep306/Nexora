@@ -48,6 +48,26 @@ test('diagrams become as many tables, with as many columns, as the definition al
   });
 });
 
+test('a diagram written as text is the same diagram, and text that is none is refused with a sentence', async () => {
+  const W = await load('er/write.ts');
+  const E = await load('rules/er.ts');
+  let read = 0;
+  for (let i = 0; i < 300; i++) {
+    const m = diagram();
+    if (m.rels.some((r) => r.ends.length > 2)) continue;
+    for (const e of m.entities) delete e.parts;
+    let back;
+    // The drawing holds fewer things than a model may have; it then says which one is too many.
+    try { back = W.parse(W.write(m)); } catch (e) { assert.match(e.message, /fit here|has room for/, W.write(m)); continue; }
+    read++;
+    const plain = (x) => E.tablesOf(x).map((t) => `${t.name}(${t.cols.map((c) => (c.key ? `*${c.name}` : c.name)).toSorted()})`).toSorted();
+    assert.deepEqual(plain(back), plain(m), W.write(m));
+  }
+  assert.ok(read > 150, `${read} diagrams were read`);
+  for (const [text, says] of [['', /at least one entity/], ['Train: name', /no key/], ['Train: no*\nTrain 1 - has - N Seat', /no line describes Seat/], ['weak Seat: no*', /needs an owner/], ['Train no', /cannot read/],
+    ['A: a*\nB: b*\nC: c*\nA 1 - x - 1 B\nB 1 - y - 1 C\nC 1 - z - 1 A', /ring/], ['weak A: a*\nweak B: b*\nA 1 - x = N B\nB 1 - y = N A', /lend each other/], ['A: a*, a', /twice/]]) assert.throws(() => W.parse(text), says, text);
+});
+
 test('lines between two sets are refused exactly when they break the ratio', async () => {
   const E = await load('rules/er.ts');
   const [L, R] = [['a', 'b', 'c'], ['x', 'y']];
