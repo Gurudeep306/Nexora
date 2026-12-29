@@ -93,7 +93,7 @@ function Shown({ spec, view, play = false, onEnd }: { spec: Shell; view: View; p
   const small = controls.filter((c) => c.kind === 'choice' || c.kind === 'number')
   return (
     <>
-      {goals.length > 0 && <Goals goals={goals} met={met} />}
+      {goals.length > 0 && <Goals goals={goals} met={met} of={spec.title} />}
       {controls.map((c) => (c.kind === 'text' ? <Line key={c.key} c={c} value={input[c.key]} onSet={(v) => set(c.key, v)} /> : c.kind === 'lines' ? <Lines key={c.key} c={c} value={input[c.key]} onSet={(v) => set(c.key, v)} /> : null))}
       {small.length > 0 && (
         <div className="am-bar">
@@ -110,9 +110,9 @@ function Shown({ spec, view, play = false, onEnd }: { spec: Shell; view: View; p
   )
 }
 
-function Goals({ goals, met }: { goals: Goal[]; met: number[] }) {
+function Goals({ goals, met, of }: { goals: Goal[]; met: number[]; of: string }) {
   return (
-    <section className="cp-goals" aria-label="Your task">
+    <section className="cp-goals" aria-label={`Your task: ${of}`}>
       <p className="cp-goals-n">
         Your task <span>{met.length} of {goals.length}</span>
       </p>

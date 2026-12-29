@@ -35,30 +35,33 @@ function measure(steps: RelationsPanel[], width: number, icons: boolean, types: 
   const order = steps.find((s) => s.order)?.order
   if (order) ids.sort((a, b) => order.indexOf(a) - order.indexOf(b))
   const arrows = steps.some((s) => s.arrows?.length)
-  const size = new Map(ids.map((id) => {
-    const seen = steps.flatMap((s) => s.tables.filter((t) => t.id === id))
+  // A place may show one table after another ("result 1", then "result 2"): each has columns of its own.
+  const called = (t: Relation) => `${t.id} ${t.name ?? ''}`
+  const kinds = new Map(ids.map((id) => [id, [...new Set(steps.flatMap((s) => s.tables.filter((t) => t.id === id).map(called)))]]))
+  const size = new Map([...kinds.values()].flat().map((kind) => {
+    const seen = steps.flatMap((s) => s.tables.filter((t) => called(t) === kind))
     const n = Math.max(...seen.map((t) => t.cols.length))
     const least = Array.from({ length: n }, (_, c) => Math.max(14, ...seen.flatMap((t) => [t.cols[c] ? Math.max(colW(col(t.cols[c]).name), types ? sans(col(t.cols[c]).type ?? '', 9.5, 500) : 0) + mark(col(t.cols[c])) : 0, ...t.rows.map((r) => (c < r.cells.length ? cellW(r.cells[c]) : 0))])))
     const name = Math.max(0, ...seen.map((t) => (t.name ? mono(t.name, 12) + 12 : 0)))
     // A column of numbers stands at its right edge, through the whole run.
     const right = Array.from({ length: n }, (_, c) => seen.every((t) => t.rows.every((r) => c >= r.cells.length || r.cells[c] === null || typeof r.cells[c] === 'number')) && seen.some((t) => t.rows.some((r) => typeof r.cells[c] === 'number')))
-    return [id, { least, name, right, rows: Math.max(0, ...seen.map((t) => t.rows.length)), named: seen.some((t) => t.name) }]
+    return [kind, { least, name, right, rows: Math.max(0, ...seen.map((t) => t.rows.length)), named: seen.some((t) => t.name) }]
   }))
   const sum = (a: number[]) => a.reduce((x, y) => x + y, 0)
   // Room at the right for arrows that go down to a table below.
   const side = arrows ? 16 : 0
   /** The widths of the columns. A table is never narrower than its name: the columns share what is missing. */
-  const pads = (id: string, pad: number) => {
-    const { least, name } = size.get(id)!
+  const pads = (kind: string, pad: number) => {
+    const { least, name } = size.get(kind)!
     const ws = least.map((w) => w + pad * 2)
     const more = Math.max(0, name + 4 - sum(ws)) / Math.max(1, ws.length)
     return ws.map((w) => w + more)
   }
-  const wide = (id: string, pad: number) => Math.max(sum(pads(id, pad)), size.get(id)!.name + 4)
+  const wide = (id: string, pad: number) => Math.max(...kinds.get(id)!.map((k) => Math.max(sum(pads(k, pad)), size.get(k)!.name + 4)))
   const need = Math.max(...ids.map((id) => wide(id, 4))) + side
   const pad = [10, 8, 6, 5].find((p) => ids.every((id) => wide(id, p) + side <= width)) ?? 4
 
-  const place = new Map<string, { x: number; y: number; ws: number[] }>()
+  const place = new Map<string, { x: number; y: number; w: number }>()
   const gap = arrows ? GAP + 14 : GAP
   let y = 0
   let line_: string[] = []
@@ -67,10 +70,10 @@ function measure(steps: RelationsPanel[], width: number, icons: boolean, types: 
     const all = sum(line_.map((id) => wide(id, pad))) + gap * (line_.length - 1)
     let x = Math.max(0, (width - side - all) / 2)
     for (const id of line_) {
-      place.set(id, { x, y, ws: pads(id, pad) })
+      place.set(id, { x, y, w: wide(id, pad) })
       x += wide(id, pad) + gap
     }
-    y += Math.max(...line_.map((id) => { const s = size.get(id)!; return (s.named ? NAME : 0) + HEAD + s.rows * ROW })) + 18
+    y += Math.max(...line_.flatMap((id) => kinds.get(id)!.map((k) => { const s = size.get(k)!; return (s.named ? NAME : 0) + HEAD + s.rows * ROW }))) + 18
     line_ = []
   }
   const stacked = steps.some((s) => s.stack) && sum(ids.map((id) => wide(id, pad))) + gap * (ids.length - 1) > width - side
@@ -79,6 +82,13 @@ function measure(steps: RelationsPanel[], width: number, icons: boolean, types: 
     line_.push(id)
   }
   flush()
+
+  /** Where a table stands: in the middle of its place, with the widths of its own columns. */
+  const stand = (t: Relation) => {
+    const { x, y, w } = place.get(t.id)!
+    const ws = pads(called(t), pad)
+    return { x: x + (w - sum(ws)) / 2, y0: y, ws, ...size.get(called(t))! }
+  }
 
   const draw = () => ({
     need, h: y - 14,
@@ -97,11 +107,10 @@ function measure(steps: RelationsPanel[], width: number, icons: boolean, types: 
       const spot = new Map<string, { x0: number; x1: number; y: number; cells: [number, number][]; names: string[] }>()
       const texts: Item[] = []
       for (const t of s.tables) {
-        const { x, y: y0, ws } = place.get(t.id)!
+        const { x, y0, ws, right, named } = stand(t)
         const w = sum(ws)
-        const top = y0 + (size.get(t.id)!.named ? NAME : 0)
+        const top = y0 + (named ? NAME : 0)
         const xs = ws.map((_, c) => x + sum(ws.slice(0, c)))
-        const right = size.get(t.id)!.right
         const foot = top + HEAD + t.rows.length * ROW
         out.push({ k: 'rect', id: `${t.id}.frame`, cls: 'db-grid', x, y: y0, w, h: foot - y0, r: 4, tone: t.tone })
         out.push({ k: 'rect', id: `${t.id}.bar`, cls: 'db-headbar', x: x + 0.5, y: top, w: w - 1, h: HEAD, r: 0 })
@@ -134,8 +143,8 @@ function measure(steps: RelationsPanel[], width: number, icons: boolean, types: 
       }
       // The lines between columns lie over the rows, so that a marked row keeps its grid.
       for (const t of s.tables) {
-        const { x, y: y0, ws } = place.get(t.id)!
-        const top = y0 + (size.get(t.id)!.named ? NAME : 0)
+        const { x, y0, ws, named } = stand(t)
+        const top = y0 + (named ? NAME : 0)
         const d = ws.slice(1).map((_, c) => line([x + sum(ws.slice(0, c + 1)), top], [x + sum(ws.slice(0, c + 1)), top + HEAD + t.rows.length * ROW])).join('')
         if (d) out.push({ k: 'path', id: `${t.id}.lines`, cls: 'db-lines', d })
       }
