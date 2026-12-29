@@ -455,3 +455,79 @@ test('jobs in memory, threads on cores, a pipe', async () => {
     assert.equal(early.at(-1).what, at(early, 'write').length === 6 ? 'left' : 'broken');
   });
 });
+
+test('files: descriptors and names, the blocks of a file, the inode', async () => {
+  const o = await load('rules/open.ts');
+  const a = await load('rules/alloc.ts');
+  const n = await load('rules/inode.ts');
+  const opens = many(600, () => {
+    let s = o.start(); let moves = ''; const log = [];
+    for (let i = 0; i < 14; i++) {
+      const m = o.MOVES[rnd(o.MOVES.length)];
+      if (o.not(s, m)) continue;
+      const r = o.move(s, m);
+      s = r.s; moves += m;
+      if (r.failed) log.push('fail');
+      if (r.got !== undefined) log.push(r.got);
+    }
+    return { kind: 'open', moves, mine: { open: s.entries.map((e) => [e.at, e.refs]).sort((x, y) => x[0] - y[0] || x[1] - y[1]), names: s.names, gone: s.gone, log } };
+  });
+  python(opens).forEach((theirs, i) => assert.deepEqual(opens[i].mine, theirs, opens[i].moves));
+  const places = (way) => { if (way === 'row') { const at = rnd(20); return many(1 + rnd(9), (i) => at + i); } const all = many(30, (i) => i); return many(1 + rnd(9), () => all.splice(rnd(all.length), 1)[0]); };
+  const files = many(600, (i) => {
+    const way = ['row', 'linked', 'fat', 'index'][i % 4];
+    const c = { kind: 'alloc', way, places: places(way), list: 30, free: 31, add: !!rnd(2) };
+    c.k = c.add ? 1 + rnd(c.places.length) : rnd(c.places.length);
+    if (!c.add) return { ...c, mine: a.read(way, c.places, c.k, 30).length };
+    const r = a.insert(way, c.places, c.k, 30, 31);
+    return { ...c, trips: r.trips, after: r.places, mine: { same: true, count: r.trips.length } };
+  });
+  python(files).forEach((theirs, i) => assert.deepEqual(files[i].mine, theirs, JSON.stringify(files[i])));
+  const nodes = many(500, () => {
+    const s = { block: [512, 1024, 2048, 4096][rnd(4)], address: [4, 8][rnd(2)], direct: 1 + rnd(15) };
+    const k = rnd([20, 1000, 1000000, 90000000][rnd(4)]);
+    const w = n.way(s, k);
+    return { kind: 'inode', ...s, k, mine: w && { trips: w.level + 1, lines: w.lines, most: n.most(s) } };
+  });
+  python(nodes).forEach((theirs, i) => assert.deepEqual(nodes[i].mine, theirs, JSON.stringify(nodes[i])));
+});
+
+test('disks and devices: the arm, waiting, RAID, a power failure; and who may do what', async () => {
+  const { RULES, path: way, total } = await load('rules/arm.ts');
+  const { run } = await load('rules/device.ts');
+  const r = await load('rules/raid.ts');
+  const { after, judge, PLAN, restart } = await load('rules/crash.ts');
+  const { ask, clear } = await load('rules/rights.ts');
+  const arms = many(900, (i) => {
+    const last = rnd(2) ? 99 : 199;
+    const head = rnd(last + 1);
+    // A request under the head is served at once by our rule; the notes' engine leaves it for the way back when the arm goes down.
+    const queue = [...new Set(many(1 + rnd(10), () => rnd(last + 1)))].filter((x) => x !== head);
+    if (!queue.length) queue.push(head ? 0 : 1);
+    const c = { kind: 'arm', rule: RULES[i % 6].id, head, queue, last, up: !!rnd(2) };
+    const stops = way(c.rule, head, queue, last, c.up);
+    return { ...c, mine: [stops.filter((s) => s.why === 'serve').map((s) => s.at), total(head, stops)] };
+  });
+  python(arms).forEach((theirs, i) => assert.deepEqual(arms[i].mine, theirs, JSON.stringify(arms[i])));
+  assert.deepEqual(way('look', 50, [60, 50, 40], 99, false).map((s) => s.at), [50, 40, 60]);
+  const waits = many(300, (i) => { const c = { kind: 'device', how: ['poll', 'call', 'dma'][i % 3], n: 2 + rnd(7), d: 2 + rnd(11), h: 1 + rnd(6) }; const p = run(c.how, c.n, c.d, c.h); return { ...c, mine: [p.end, p.spent] }; });
+  python(waits).forEach((theirs, i) => assert.deepEqual(waits[i].mine, theirs, JSON.stringify(waits[i])));
+  const sets = many(80, (i) => {
+    const level = ['0', '10', '4', '5', '6'][i % 5];
+    const cells = r.layout(level);
+    const bytes = many(16, () => rnd(256));
+    const dead = [...new Set(many(rnd(4), () => rnd(4)))];
+    return { kind: 'raid', level, bytes, dead, mine: r.known(cells, r.fill(cells, bytes), dead) };
+  });
+  python(sets).forEach((theirs, i) => assert.deepEqual(sets[i].mine, theirs, JSON.stringify(sets[i])));
+  const fails = Object.keys(PLAN).flatMap((mode) => many(PLAN[mode].length + 1, (k) => ({ kind: 'crash', mode, k, mine: judge(restart(mode, after(mode, k)).home) })));
+  python(fails).forEach((theirs, i) => assert.equal(fails[i].mine, theirs, JSON.stringify(fails[i])));
+  const asks = many(400, () => {
+    const objects = ['a', 'b', 'c'];
+    const rights = Object.fromEntries(['u', 'v', 'w', 'x'].map((u) => [u, Object.fromEntries(objects.filter(() => rnd(2)).map((o) => [o, ['r', 'rw', 'rwx', 'x'][rnd(4)]]))]));
+    const c = { kind: 'rights', rights, kept: ['table', 'lists', 'tickets'][rnd(3)], who: 'uvwx'[rnd(4)], obj: objects[rnd(3)], op: ['r', 'w', 'x', 'clear'][rnd(4)] };
+    const x = c.op === 'clear' ? clear(rights, c.kept, c.obj) : ask(rights, c.kept, c.who, c.obj, c.op);
+    return { ...c, mine: [c.op === 'clear' ? x.gone.length : x.ok, x.looks.length] };
+  });
+  python(asks).forEach((theirs, i) => assert.deepEqual(asks[i].mine, theirs, JSON.stringify(asks[i])));
+});

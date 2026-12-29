@@ -1,0 +1,37 @@
+{
+  "kind": "system",
+  "view": "files/alloc",
+  "title": "Where does the file lie?",
+  "wide": true,
+  "hint": "Change how the file is kept, tap a block to read it, or put a new block in between.",
+  "data": {
+    "row": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "spread": [
+      9,
+      16,
+      1,
+      10,
+      25,
+      20
+    ],
+    "list": 18,
+    "free": 28,
+    "others": [
+      3,
+      4,
+      6,
+      17,
+      22,
+      23,
+      30
+    ],
+    "k": 3
+  }
+}

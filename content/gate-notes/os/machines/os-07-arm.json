@@ -1,0 +1,15 @@
+{
+  "kind": "system",
+  "view": "files/arm",
+  "title": "The way of the arm",
+  "wide": true,
+  "hint": "Tap a rule, or write your own requests: the track of the head, a colon, the requests.",
+  "data": {
+    "tries": [
+      "53: 98, 183, 37, 122, 14, 124, 65, 67",
+      "55: 10, 70, 75, 23, 65",
+      "50: 45, 20, 90, 10, 50, 60, 80, 25, 70"
+    ],
+    "rule": "fcfs"
+  }
+}

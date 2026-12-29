@@ -324,6 +324,15 @@ Silberschatz lists three classic implementations of the access matrix, plus the 
 :::viz{#storage-viz spec="os-protection-and-security-storage" mode="animate" depth="standard"}
 :::
 
+**Try it: one table, cut in two ways.** Tap a field to ask about it, and choose how the rights are kept. Count how many entries have to be looked at.
+
+:::machine{#fig-rights spec="os-07-rights" depth="quick"}
+:::
+
+- **May web read the report?** With lists, three entries of the report are looked at. With tickets only one, since web has only one.
+- **Nobody may use the report any more:** with lists, everything stands in one place. With tickets, all users have to be searched.
+- **An empty field means no.** Nobody has to write down what is forbidden.
+
 The animation works out how much is saved, for 120 domains and 800 objects:
 
 - **As a full table:** 96,000 fields × 2 bytes = 192,000 bytes ≈ 187.5 KiB.

@@ -1,0 +1,16 @@
+{
+  "kind": "system",
+  "view": "files/inode",
+  "title": "From the inode to a block",
+  "wide": true,
+  "hint": "Write the number of any block, and change the sizes.",
+  "data": {
+    "tries": [
+      "5",
+      "100",
+      "2000",
+      "1000000"
+    ],
+    "direct": 12
+  }
+}

@@ -423,3 +423,58 @@ test('processes and threads: what the lessons tell is what the figures show, and
   // A refused move is counted as a try, not as a change.
   assert.match(make('states', { go: 'five:4124' }).frames.at(-1).note.result, /^3 changes/);
 });
+
+test('files, disks and devices: what the lessons tell is what the figures show', async () => {
+  const { views } = await load('system/views/files.ts');
+  const { firstInput } = await load('compiler/view.ts');
+  const all = new Map(files());
+  const folder = path.join(root, 'content/gate-notes/os/07-files-disks-io');
+  const lesson = (n) => fs.readFileSync(path.join(folder, fs.readdirSync(folder).find((f) => f.startsWith(n))), 'utf8');
+  const data = (name) => all.get(`os-07-${name}`).data;
+  const make = (name, input = {}) => views[name].make(data(name), { ...firstInput(views[name].controls(data(name))), ...input });
+  const ask = data('arm').tries[1];
+  for (const [n, name, input, shown, told] of [
+    ['01', 'open', { go: 'of3' }, 'It moves for everybody who shares this entry', 'the place moves for P as well'],
+    ['01', 'open', { go: 'o0o' }, 'its own place in the file: 0', 'the new entry begins at 0'],
+    ['01', 'open', { go: 'ou0' }, 'P reads 10 bytes through 3', 'the file can still be read'],
+    ['01', 'open', { go: 'ouc' }, 'The file is gone', 'freed with the last close'],
+    ...[['row', 1, 7], ['linked', 4, 5], ['fat', 1, 2], ['index', 2, 3]].flatMap(([way, read, add]) => [['02', 'alloc', { way }, `${read} trip${read > 1 ? 's' : ''} to the disk`, '1 trip in a row, 4 trips when linked, 1 with a FAT in memory, 2 with an index block'], ['02', 'alloc', { way, does: 'add' }, `${add} trips to the disk`, '7 trips in a row, 5 when linked, 2 with a FAT, 3 with an index block']]),
+    ...[['5', '1 trip;', '**Block 5:** a direct pointer, 1 trip'], ['100', '2 trips;', '**Block 100:** 2 trips'], ['2000', '3 trips;', '**Block 2000:** 3 trips'], ['1000000', '4 trips;', '**Block 1,000,000:** 4 trips']].map(([k, x, t]) => ['02', 'inode', { k }, x, t]),
+    ['02', 'inode', {}, '16.06 GB', 'has 16.06 GB'],
+    ['02', 'inode', { address: '8' }, '2.02 GB', 'shrinks to 2.02 GB'],
+    ...[['fcfs', 640], ['sstf', 236], ['scan', 331], ['cscan', 382], ['look', 299], ['clook', 322]].map(([rule, t]) => ['03', 'arm', { rule }, `: ${t} tracks`, `${{ fcfs: 'FCFS', sstf: 'SSTF', scan: 'SCAN', cscan: 'C-SCAN', look: 'LOOK', clook: 'C-LOOK' }[rule]} ${t}`]),
+    ['03', 'arm', { rule: 'sstf', ask }, 'SSTF: 85 tracks', 'equal with 85'],
+    ['03', 'arm', { rule: 'look', ask }, 'LOOK: 85 tracks', 'equal with 85'],
+    ['03', 'arm', { ask }, 'FCFS: 204 tracks', 'FCFS needs 204'],
+    ['04', 'device', {}, '36 of 36: 100 %', 'polling takes the CPU 100 %'],
+    ['04', 'device', {}, '16 of 48: 33.3 %', 'interrupts 33.3 %'],
+    ['04', 'device', {}, '9 of 38: 23.7 %', 'DMA 23.7 %'],
+    ['04', 'device', { d: '2', h: '6' }, '28 of 36', '28 units of CPU time'],
+    ['04', 'device', { d: '2', h: '6' }, '12 of 12', 'polling only 12'],
+    ['05', 'raid', { go: '1' }, 'Drive 2 dead, and nothing is lost', 'RAID 5, one drive:** nothing is lost'],
+    ['05', 'raid', { go: '01' }, '6 of 12 bytes are lost', '6 of the 12 bytes are lost'],
+    ['05', 'raid', { go: '03', level: '6' }, 'dead, and nothing is lost', 'any two drives:** nothing is lost'],
+    ['05', 'raid', { go: '02', level: '10' }, 'dead, and nothing is lost', 'drives 1 and 3 may die together'],
+    ['05', 'raid', { go: '01', level: '10' }, 'bytes are lost', 'drives 1 and 2 may not'],
+    ...[['5', 4], ['6', 6], ['10', 2]].map(([level, t]) => ['05', 'raid', { go: 'a', level }, `${t} trips for one small write`, `${t} ${level === '5' ? 'trips ' : ''}with RAID ${level}`]),
+    ['05', 'crash', {}, 'The lists agree, but the file holds old bytes', 'fsck repairs the bitmap, but the file holds old bytes'],
+    ['05', 'crash', { at: 'none:2' }, 'fsck cannot see', 'fsck finds nothing wrong'],
+    ...[2, 3, 4].map((k) => ['05', 'crash', { mode: 'ordered', at: `ordered:${k}` }, 'As if the change had never begun', 'as if the change had never begun']),
+    ...[5, 6].map((k) => ['05', 'crash', { mode: 'ordered', at: `ordered:${k}` }, 'The change is there, whole', 'the change is there, whole']),
+    ['06', 'rights', { kept: 'lists' }, 'Allowed after 3 looks', 'three entries of the report'],
+    ['06', 'rights', { kept: 'tickets' }, 'Allowed after 1 look', 'With tickets only one'],
+  ]) {
+    assert.ok(JSON.stringify(make(name, input)).includes(shown), `${name} ${JSON.stringify(input)} does not show “${shown}”`);
+    assert.ok(lesson(n).includes(told), `lesson ${n} does not say “${told}”`);
+  }
+  // Whatever the reader taps leads on: there is always a next move.
+  let go = '';
+  for (let i = 0; i < 12; i++) {
+    const run = make('open', { go });
+    const keys = run.panels.at(-1).flatMap((p) => [...(p.rows ?? []).map((r) => r.set), ...(p.cols ?? []).flatMap((c) => c.cards.map((k) => k.tap?.set))]).filter(Boolean);
+    assert.ok(keys.length, `nothing to tap after ${go}`);
+    go = keys[(i * 5) % keys.length].value;
+  }
+  assert.throws(() => make('arm', { ask: '53, 98' }), /a colon/);
+  assert.throws(() => make('inode', { k: '99999999' }), /cannot have a block/);
+});
