@@ -1,0 +1,11 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "Which rows carry a blank at the end?",
+  "hint": "The dot stands for a blank.",
+  "data": {
+    "db": "empty",
+    "setup": "CREATE TABLE typed (id integer PRIMARY KEY, city text); INSERT INTO typed VALUES (1, 'Jaipur'), (2, ' Jaipur'), (3, 'JAIPUR'), (4, 'jaipur '), (5, 'Jaipur,');",
+    "sql": "SELECT id, length(city) AS letters\nFROM typed\nWHERE city <> trim(city)"
+  }
+}

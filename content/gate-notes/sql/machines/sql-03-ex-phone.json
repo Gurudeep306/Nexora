@@ -1,0 +1,30 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "A number with blanks",
+  "hint": "Somebody searches 9000011002.",
+  "data": {
+    "db": "railway",
+    "names": [
+      "As stored",
+      "Without blanks"
+    ],
+    "asks": {
+      "a": "SELECT pid, phone\nFROM passenger\nWHERE phone = '9000011002'",
+      "b": "SELECT pid, phone\nFROM passenger\nWHERE replace(phone, ' ', '')\n  = '9000011002'"
+    },
+    "lit": [
+      [
+        "phone = '9000011002'"
+      ],
+      [
+        "replace(phone, ' ', '')"
+      ]
+    ],
+    "say": [
+      "The blank in the middle makes it another text.",
+      "Both sides are written in the same way now.",
+      "Better still: clean the text once, when it is stored."
+    ]
+  }
+}

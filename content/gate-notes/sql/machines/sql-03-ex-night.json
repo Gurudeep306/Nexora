@@ -1,0 +1,31 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "A train through the night",
+  "hint": "Train 2 leaves at 19:55 and arrives at 08:40.",
+  "data": {
+    "db": "empty",
+    "names": [
+      "Only the times",
+      "With the day"
+    ],
+    "asks": {
+      "a": "SELECT id,\n  ends::time - starts::time AS takes\nFROM trip\nORDER BY id",
+      "b": "SELECT id,\n  ends - starts AS takes\nFROM trip\nORDER BY id"
+    },
+    "lit": [
+      [
+        "ends::time - starts::time"
+      ],
+      [
+        "ends - starts"
+      ]
+    ],
+    "say": [
+      "Without the day, 08:40 lies before 19:55. The trip takes less than nothing.",
+      "12 hours and 45 minutes.",
+      "Store the day together with the time, and midnight is no problem."
+    ],
+    "setup": "CREATE TABLE trip (id integer PRIMARY KEY, starts timestamp, ends timestamp); INSERT INTO trip VALUES (1, '2027-01-16 06:10', '2027-01-16 10:55'), (2, '2027-01-16 19:55', '2027-01-17 08:40');"
+  }
+}

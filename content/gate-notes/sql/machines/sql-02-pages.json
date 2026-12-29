@@ -1,0 +1,38 @@
+{
+  "kind": "sql",
+  "view": "rows/keep",
+  "title": "Four bookings on each page",
+  "hint": "Grey rows were read for nothing.",
+  "wide": true,
+  "data": {
+    "db": "railway",
+    "over": "bookings",
+    "start": "13 bookings in the order of pnr: three full pages and one row.",
+    "label": "Page",
+    "asks": {
+      "all": "SELECT pnr, pid, status FROM booking ORDER BY pnr",
+      "0": "SELECT pnr, pid, status\nFROM booking\nORDER BY pnr\nLIMIT 4",
+      "1": "SELECT pnr, pid, status\nFROM booking\nORDER BY pnr\nLIMIT 4 OFFSET 8",
+      "2": "SELECT pnr, pid, status\nFROM booking\nWHERE pnr > 4108\nORDER BY pnr\nLIMIT 4"
+    },
+    "variants": [
+      {
+        "name": "page 1",
+        "sql": "SELECT pnr, pid, status\nFROM booking\nORDER BY pnr\nLIMIT 4",
+        "why": "The first four rows. Nothing is wasted.",
+        "read": 4
+      },
+      {
+        "name": "page 3, by OFFSET",
+        "sql": "SELECT pnr, pid, status\nFROM booking\nORDER BY pnr\nLIMIT 4 OFFSET 8",
+        "why": "Eight rows are read and thrown away before the first one is printed. Page 1000 would throw away 3996.",
+        "read": 12
+      },
+      {
+        "name": "page 3, by the last row seen",
+        "sql": "SELECT pnr, pid, status\nFROM booking\nWHERE pnr > 4108\nORDER BY pnr\nLIMIT 4",
+        "why": "Page 2 ended with 4108. With an index on pnr, the database jumps right behind it."
+      }
+    ]
+  }
+}

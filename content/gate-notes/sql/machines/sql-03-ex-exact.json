@@ -1,0 +1,32 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "Search for one tag",
+  "hint": "Three posts. One has the tag sqlite.",
+  "data": {
+    "db": "empty",
+    "names": [
+      "LIKE",
+      "Commas around"
+    ],
+    "asks": {
+      "a": "SELECT id, tags\nFROM post\nWHERE tags LIKE '%sql%'\nORDER BY id",
+      "b": "SELECT id, tags\nFROM post\nWHERE ',' || tags || ','\n  LIKE '%,sql,%'\nORDER BY id"
+    },
+    "lit": [
+      [
+        "LIKE '%sql%'"
+      ],
+      [
+        "',' || tags || ','",
+        "LIKE '%,sql,%'"
+      ]
+    ],
+    "say": [
+      "sqlite is found too: the letters s, q, l stand in it.",
+      "With a comma on both sides, only the whole tag fits.",
+      "It works, but no index helps. Tags belong in a table of their own."
+    ],
+    "setup": "CREATE TABLE post (id integer PRIMARY KEY, tags text); INSERT INTO post VALUES (1, 'sql,joins'), (2, 'java,sqlite'), (3, 'index,sql');"
+  }
+}

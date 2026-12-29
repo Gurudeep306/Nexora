@@ -1,0 +1,10 @@
+{
+  "kind": "sql",
+  "view": "lens/steps",
+  "title": "How often does a stand in it?",
+  "hint": "Take the letter out and see how much shorter the text is.",
+  "data": {
+    "db": "railway",
+    "sql": "SELECT name,\n  length(name)\n  - length(replace(name, 'a', '')) AS n\nFROM passenger\nWHERE pid <= 4"
+  }
+}

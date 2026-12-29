@@ -1,0 +1,31 @@
+{
+  "kind": "sql",
+  "view": "compare/two",
+  "title": "January and January",
+  "hint": "Four visits in two years.",
+  "data": {
+    "db": "empty",
+    "names": [
+      "extract",
+      "date_trunc"
+    ],
+    "asks": {
+      "a": "SELECT\n  extract(month FROM day) AS m,\n  count(*) AS n\nFROM visit\nGROUP BY m\nORDER BY m",
+      "b": "SELECT\n  date_trunc('month', day)::date AS m,\n  count(*) AS n\nFROM visit\nGROUP BY m\nORDER BY m"
+    },
+    "lit": [
+      [
+        "extract(month FROM day)"
+      ],
+      [
+        "date_trunc('month', day)"
+      ]
+    ],
+    "say": [
+      "Only the number of the month is left: 1. The Januaries of both years fall together.",
+      "The year stays in the value, so there are two Januaries.",
+      "extract is right for “which month is the busiest”, date_trunc for a line over time."
+    ],
+    "setup": "CREATE TABLE visit (id integer PRIMARY KEY, day date); INSERT INTO visit VALUES (1, '2026-01-08'), (2, '2026-01-20'), (3, '2026-02-02'), (4, '2027-01-11');"
+  }
+}
